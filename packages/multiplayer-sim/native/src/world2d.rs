@@ -118,7 +118,7 @@ impl World2D {
             } else {
                 ensure(
                     self.physics.bodies.len() < limits::MAX_ENTITIES
-                        && self.physics.colliders.len() + d.collider_asset_ids.len()
+                        && self.physics.colliders.len() + d.colliders.len()
                             <= limits::MAX_COLLIDERS,
                 )?;
                 let body = match d.body_kind {
@@ -149,11 +149,22 @@ impl World2D {
                     body
                 };
                 let handle = self.physics.bodies.insert(body);
-                for id in &d.collider_asset_ids {
-                    let collider = super::collision_assets::collider2d(program, id)?
-                        .sensor(d.physics.sensor)
-                        .friction(d.physics.friction as f32)
-                        .restitution(d.physics.restitution as f32);
+                for attachment in &d.colliders {
+                    let angle = 2.0
+                        * libm::atan2f(
+                            attachment.rotation[2] as f32,
+                            attachment.rotation[3] as f32,
+                        );
+                    let pose = Pose::from_parts(
+                        Vector::new(attachment.position[0] as f32, attachment.position[1] as f32),
+                        Rotation::from_angle(angle),
+                    );
+                    let collider =
+                        super::collision_assets::collider2d(program, &attachment.asset_id)?
+                            .position(pose)
+                            .sensor(d.physics.sensor)
+                            .friction(d.physics.friction as f32)
+                            .restitution(d.physics.restitution as f32);
                     self.physics.colliders.insert_with_parent(
                         collider,
                         handle,

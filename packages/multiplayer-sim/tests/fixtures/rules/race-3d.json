@@ -47,7 +47,6 @@
       "controller": "vehicle",
       "maxInstances": 4,
       "fields": [],
-      "colliderAssetIds": ["car-shape"],
       "physics": {
         "sensor": false,
         "gravityScale": 1,
@@ -58,7 +57,15 @@
         "moveSpeed": 5,
         "jumpSpeed": 7,
         "maxSpeed": 20
-      }
+      },
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "car-shape",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0, 1]
+        }
+      ]
     },
     {
       "id": "ground",
@@ -67,7 +74,6 @@
       "controller": "none",
       "maxInstances": 1,
       "fields": [],
-      "colliderAssetIds": ["ground-shape"],
       "physics": {
         "sensor": false,
         "gravityScale": 1,
@@ -78,7 +84,15 @@
         "moveSpeed": 5,
         "jumpSpeed": 7,
         "maxSpeed": 20
-      }
+      },
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "ground-shape",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0, 1]
+        }
+      ]
     }
   ],
   "globals": [

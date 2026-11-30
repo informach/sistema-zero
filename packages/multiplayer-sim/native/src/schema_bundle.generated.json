@@ -182,6 +182,17 @@
     "required": ["kind", "stream", "choices"],
     "type": "object"
   },
+  "ColliderAttachment": {
+    "additionalProperties": false,
+    "properties": {
+      "assetId": { "$ref": "#/$defs/RuleId" },
+      "id": { "$ref": "#/$defs/RuleId" },
+      "position": { "$ref": "#/$defs/Vector3" },
+      "rotation": { "$ref": "#/$defs/Quaternion" }
+    },
+    "required": ["id", "assetId", "position", "rotation"],
+    "type": "object"
+  },
   "CollisionAsset": {
     "anyOf": [
       { "$ref": "#/$defs/BoxCollisionAsset" },
@@ -258,8 +269,8 @@
     "additionalProperties": false,
     "properties": {
       "bodyKind": { "enum": ["none", "static", "kinematic", "dynamic"] },
-      "colliderAssetIds": {
-        "items": { "$ref": "#/$defs/RuleId" },
+      "colliders": {
+        "items": { "$ref": "#/$defs/ColliderAttachment" },
         "maxItems": 16,
         "minItems": 0,
         "type": "array"
@@ -283,7 +294,7 @@
       "controller",
       "maxInstances",
       "fields",
-      "colliderAssetIds",
+      "colliders",
       "physics"
     ],
     "type": "object"

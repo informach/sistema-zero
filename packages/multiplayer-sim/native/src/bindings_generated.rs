@@ -1,6 +1,6 @@
-// Gerado por gen-bindings.ts. Schema d70a1a946f1ff2d593f34506247f340ee62014024a53a69cac6f4bda655ea7d6; gerador c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4. Não editar.
+// Gerado por gen-bindings.ts. Schema 32d6694ffbd2450eb1cabf870e5117f446463f258cff10c1c03b1f297942e065; gerador c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4. Não editar.
 use serde::{Deserialize, Serialize};
-pub const SCHEMA_HASH: &str = "d70a1a946f1ff2d593f34506247f340ee62014024a53a69cac6f4bda655ea7d6";
+pub const SCHEMA_HASH: &str = "32d6694ffbd2450eb1cabf870e5117f446463f258cff10c1c03b1f297942e065";
 pub const GENERATOR_HASH: &str = "c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4";
 pub const ABI_VERSION: u32 = 1;
 pub const ABI_BUFFER_BYTES: usize = 2097152;
@@ -31,6 +31,13 @@ pub const REACTION_INTERVAL_MS: usize = 2000;
 pub const MAX_ENTITIES: usize = 128;
 pub const MAX_DYNAMIC_BODIES: usize = 64;
 pub const MAX_COLLIDERS: usize = 512;
+pub const MAX_COLLISION_GEOMETRY_BYTES: usize = 1048576;
+pub const COLLISION_EXTENT_SCALE: usize = 10000;
+pub const PRIMITIVE_GEOMETRY_BYTE_BUDGET: usize = 128;
+pub const CONVEX_GEOMETRY_BASE_BYTES: usize = 256;
+pub const CONVEX_GEOMETRY_VERTEX_BYTES: usize = 256;
+pub const HEIGHTFIELD_GEOMETRY_BASE_BYTES: usize = 256;
+pub const HEIGHTFIELD_GEOMETRY_SAMPLE_BYTES: usize = 16;
 pub const MAX_ENTITY_SHARED_FIELDS: usize = 32;
 pub const MAX_GLOBAL_SHARED_FIELDS: usize = 64;
 pub const MAX_CHOICES_PER_FIELD: usize = 32;
@@ -80,7 +87,7 @@ pub const MAX_HEIGHTFIELD_SAMPLES: usize = 4225;
 pub const MAX_RULES_JSON_NODES: usize = 40000;
 pub const MAX_STATE_JSON_NODES: usize = 200000;
 pub const MAX_KERNEL_STEP_BYTES: usize = 65536;
-pub const KERNEL_TICK_FUEL: usize = 5000000;
+pub const KERNEL_TICK_FUEL: usize = 10000000;
 pub const KERNEL_SETUP_FUEL: usize = 100000000;
 pub const MAX_RULES_JSON_DEPTH: usize = 64;
 pub const MAX_RULE_EFFECT_DEPTH: usize = 16;
@@ -230,6 +237,18 @@ pub struct ChooseExpression {
     pub choices: Vec<u32>,
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ColliderAttachment {
+    #[serde(rename="id")]
+    pub id: Box<RuleId>,
+    #[serde(rename="assetId")]
+    pub asset_id: Box<RuleId>,
+    #[serde(rename="position")]
+    pub position: Box<Vector3>,
+    #[serde(rename="rotation")]
+    pub rotation: Box<Quaternion>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(untagged)]
 pub enum CollisionAsset {
     BoxCollisionAsset(Box<BoxCollisionAsset>),
@@ -313,10 +332,10 @@ pub struct EntityDefinition {
     pub max_instances: u32,
     #[serde(rename="fields")]
     pub fields: Vec<Box<SharedFieldDefinition>>,
-    #[serde(rename="colliderAssetIds")]
-    pub collider_asset_ids: Vec<Box<RuleId>>,
     #[serde(rename="physics")]
     pub physics: Box<PhysicsSettings>,
+    #[serde(rename="colliders")]
+    pub colliders: Vec<Box<ColliderAttachment>>,
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]

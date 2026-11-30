@@ -1,4 +1,4 @@
-// Gerado por gen-bindings.ts. Schema d70a1a946f1ff2d593f34506247f340ee62014024a53a69cac6f4bda655ea7d6; gerador c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4. Não editar.
+// Gerado por gen-bindings.ts. Schema 32d6694ffbd2450eb1cabf870e5117f446463f258cff10c1c03b1f297942e065; gerador c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4. Não editar.
 import {
   copyRuleWireJson,
   inspectRuleWireShape,
@@ -6,7 +6,7 @@ import {
   type RuleShapeResult,
   type RuleWireSchema,
 } from './rule-wire'
-export const RULES_SCHEMA_HASH = 'd70a1a946f1ff2d593f34506247f340ee62014024a53a69cac6f4bda655ea7d6'
+export const RULES_SCHEMA_HASH = '32d6694ffbd2450eb1cabf870e5117f446463f258cff10c1c03b1f297942e065'
 export const RULES_GENERATOR_HASH =
   'c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4'
 export const KERNEL_ABI = {
@@ -106,6 +106,12 @@ export type ChooseExpression = {
   readonly stream: 'public' | 'private'
   readonly choices: ReadonlyArray<number>
 }
+export type ColliderAttachment = {
+  readonly id: RuleId
+  readonly assetId: RuleId
+  readonly position: Vector3
+  readonly rotation: Quaternion
+}
 export type CollisionAsset =
   | BoxCollisionAsset
   | SphereCollisionAsset
@@ -139,8 +145,8 @@ export type EntityDefinition = {
   readonly controller: 'none' | 'drawing' | 'top-down' | 'platformer' | 'vehicle' | 'free-3d'
   readonly maxInstances: number
   readonly fields: ReadonlyArray<SharedFieldDefinition>
-  readonly colliderAssetIds: ReadonlyArray<RuleId>
   readonly physics: PhysicsSettings
+  readonly colliders: ReadonlyArray<ColliderAttachment>
 }
 export type EntityFieldExpression = {
   readonly kind: 'entity-field'
@@ -764,13 +770,13 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
         minItems: 0,
         maxItems: 32,
       },
-      colliderAssetIds: {
+      physics: { $ref: '#/$defs/PhysicsSettings' },
+      colliders: {
         type: 'array',
-        items: { $ref: '#/$defs/RuleId' },
+        items: { $ref: '#/$defs/ColliderAttachment' },
         minItems: 0,
         maxItems: 16,
       },
-      physics: { $ref: '#/$defs/PhysicsSettings' },
     },
     required: [
       'id',
@@ -779,7 +785,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       'controller',
       'maxInstances',
       'fields',
-      'colliderAssetIds',
+      'colliders',
       'physics',
     ],
     additionalProperties: false,
@@ -1583,6 +1589,17 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       'jumpSpeed',
       'maxSpeed',
     ],
+    additionalProperties: false,
+  },
+  ColliderAttachment: {
+    type: 'object',
+    properties: {
+      id: { $ref: '#/$defs/RuleId' },
+      assetId: { $ref: '#/$defs/RuleId' },
+      position: { $ref: '#/$defs/Vector3' },
+      rotation: { $ref: '#/$defs/Quaternion' },
+    },
+    required: ['id', 'assetId', 'position', 'rotation'],
     additionalProperties: false,
   },
   StateFieldValue: {

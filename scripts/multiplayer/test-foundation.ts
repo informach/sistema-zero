@@ -30,16 +30,18 @@ const child = Bun.spawn(
   },
 )
 if ((await child.exited) !== 0) throw new Error('A fundação Multiplayer não passou nos testes.')
-const parity = Bun.spawn(
-  [
-    process.execPath,
-    'run',
-    '--cwd',
-    'packages/multiplayer-sim',
-    'test:parity',
-    '--',
-    '--dimension=2d',
-  ],
-  { cwd: resolve(import.meta.dir, '../..'), stdout: 'inherit', stderr: 'inherit' },
-)
-process.exitCode = await parity.exited
+for (const dimension of ['2d', '3d']) {
+  const parity = Bun.spawn(
+    [
+      process.execPath,
+      'run',
+      '--cwd',
+      'packages/multiplayer-sim',
+      'test:parity',
+      '--',
+      `--dimension=${dimension}`,
+    ],
+    { cwd: resolve(import.meta.dir, '../..'), stdout: 'inherit', stderr: 'inherit' },
+  )
+  if ((await parity.exited) !== 0) throw new Error(`Paridade ${dimension} reprovada.`)
+}

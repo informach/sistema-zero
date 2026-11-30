@@ -590,3 +590,74 @@ test('a física declarada não permite velocidade de controle maior que o teto d
     }).ok,
   ).toBe(false)
 })
+
+test('reserva geometria pelo máximo de instâncias, antes de alocar um mundo irrecuperável', () => {
+  const source = {
+    ...cards,
+    dimension: '3d',
+    entities: [
+      {
+        id: 'terrain',
+        owner: 'world',
+        bodyKind: 'static',
+        controller: 'none',
+        maxInstances: 15,
+        fields: [],
+        physics: cards.entities[0]!.physics,
+        colliders: [
+          { id: 'shape', assetId: 'terrain-shape', position: [0, 0, 0], rotation: [0, 0, 0, 1] },
+        ],
+      },
+    ],
+    actions: [],
+    initialState: { entities: [], globals: [] },
+    assets: [
+      {
+        kind: 'heightfield',
+        id: 'terrain-shape',
+        rows: 65,
+        columns: 65,
+        heights: Array.from({ length: 4225 }, () => 0),
+        scale: [16, 1, 16],
+      },
+    ],
+  }
+  expect(validateRules(source).ok).toBe(true)
+  const tooLarge = { ...source, entities: source.entities.map((e) => ({ ...e, maxInstances: 16 })) }
+  expect(validateRules(tooLarge)).toMatchObject({
+    ok: false,
+    diagnostics: [{ code: 'RULES_BUDGET_EXCEEDED' }],
+  })
+  expect(
+    validateRules({
+      ...source,
+      entities: source.entities.map((e) => ({ ...e, maxInstances: 1, bodyKind: 'dynamic' })),
+    }).ok,
+  ).toBe(false)
+})
+
+test('poses dos colisores são independentes e não aceitam orientação ou escala degeneradas', () => {
+  const base = valid(cooperative)
+  const definition = base.entities[0]!,
+    collider = definition.colliders[0]!
+  expect(
+    validateRules({
+      ...base,
+      entities: [
+        { ...definition, colliders: [{ ...collider, rotation: [0, 0, 0, 0] }] },
+        ...base.entities.slice(1),
+      ],
+    }).ok,
+  ).toBe(false)
+  expect(
+    validateRules({
+      ...base,
+      entities: [
+        { ...definition, colliders: [{ ...collider, position: [0, 0, 1] }] },
+        ...base.entities.slice(1),
+      ],
+    }).ok,
+  ).toBe(false)
+  const tiny = { ...base, assets: [{ kind: 'box', id: 'round', halfExtents: [1e-300, 1, 0] }] }
+  expect(validateRules(tiny).ok).toBe(false)
+})

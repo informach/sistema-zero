@@ -1,0 +1,278 @@
+//! Estado completo do Rapier, com handles próprios preservados nos checkpoints.
+use super::bindings_generated::limits;
+use super::{
+    bindings_generated as b,
+    error::{ensure, Error, Result},
+    model::{Data, Handle},
+    program::Program,
+    rules::Contacts,
+};
+use rapier3d::prelude::*;
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
+
+#[derive(Serialize, Deserialize)]
+pub struct World3D {
+    pub physics: PhysicsWorld,
+    pub entities: BTreeMap<u32, RigidBodyHandle>,
+    pub contacts: BTreeSet<(Handle, Handle)>,
+    pub grounded: BTreeSet<Handle>,
+}
+
+impl World3D {
+    pub fn new() -> Self {
+        let mut physics = PhysicsWorld::new();
+        physics.bodies = RigidBodySet::with_capacity(limits::MAX_ENTITIES);
+        physics.colliders = ColliderSet::with_capacity(limits::MAX_COLLIDERS);
+        physics.integration_parameters.dt = 1.0 / limits::PHYSICS_HZ as f32;
+        Self {
+            physics,
+            entities: BTreeMap::new(),
+            contacts: BTreeSet::new(),
+            grounded: BTreeSet::new(),
+        }
+    }
+
+    pub fn advance(&mut self) {
+        for _ in 0..limits::PHYSICS_SUBSTEPS {
+            self.physics.step();
+        }
+        self.refresh_contacts();
+    }
+    fn handle(&self, collider: ColliderHandle) -> Option<Handle> {
+        let body = self.physics.colliders.get(collider)?.parent()?;
+        let raw = self.physics.bodies.get(body)?.user_data;
+        let id = raw as u32;
+        let generation = (raw >> 32) as u32;
+        if id > 0 && generation > 0 {
+            Some(Handle { id, generation })
+        } else {
+            None
+        }
+    }
+    pub fn refresh_contacts(&mut self) {
+        let mut contacts = BTreeSet::new();
+        let mut grounded = BTreeSet::new();
+        for pair in self.physics.narrow_phase.contact_pairs() {
+            if !pair.has_any_active_contact() {
+                continue;
+            }
+            if let (Some(a), Some(b)) = (self.handle(pair.collider1), self.handle(pair.collider2)) {
+                contacts.insert(if a < b { (a, b) } else { (b, a) });
+                for manifold in pair.manifolds() {
+                    if manifold.data.normal.y < -0.5 {
+                        grounded.insert(a);
+                    }
+                    if manifold.data.normal.y > 0.5 {
+                        grounded.insert(b);
+                    }
+                }
+            }
+        }
+        for (a, b, intersecting) in self.physics.narrow_phase.intersection_pairs() {
+            if intersecting {
+                if let (Some(a), Some(b)) = (self.handle(a), self.handle(b)) {
+                    contacts.insert(if a < b { (a, b) } else { (b, a) });
+                }
+            }
+        }
+        self.contacts = contacts;
+        self.grounded = grounded;
+    }
+    pub fn sync(&mut self, program: &Program, data: &Data) -> Result<()> {
+        let removed = self
+            .entities
+            .iter()
+            .filter(|(id, handle)| {
+                data.entity(**id).is_none_or(|e| {
+                    self.physics.bodies.get(**handle).is_none_or(|b| {
+                        b.user_data != (e.handle.id as u128 | ((e.handle.generation as u128) << 32))
+                    })
+                })
+            })
+            .map(|(id, h)| (*id, *h))
+            .collect::<Vec<_>>();
+        for (id, h) in removed {
+            self.physics.bodies.remove(
+                h,
+                &mut self.physics.islands,
+                &mut self.physics.colliders,
+                &mut self.physics.impulse_joints,
+                &mut self.physics.multibody_joints,
+                &mut self.physics.soft_bodies,
+                true,
+            );
+            self.entities.remove(&id);
+        }
+        for e in data.slots.iter().filter_map(|s| s.entity.as_ref()) {
+            let d = program.definition(&e.definition)?;
+            if d.body_kind == b::EntityDefinitionBodyKind::None {
+                continue;
+            }
+            let position = Vector::new(
+                e.position[0] as f32,
+                e.position[1] as f32,
+                e.position[2] as f32,
+            );
+            let velocity = Vector::new(
+                e.velocity[0] as f32,
+                e.velocity[1] as f32,
+                e.velocity[2] as f32,
+            );
+            if let Some(handle) = self.entities.get(&e.handle.id) {
+                let body = self.physics.bodies.get_mut(*handle).ok_or(Error::Invalid)?;
+                body.set_translation(position, true);
+                body.set_linvel(velocity, true);
+                let rotation = Rotation::from_xyzw(
+                    e.rotation[0] as f32,
+                    e.rotation[1] as f32,
+                    e.rotation[2] as f32,
+                    e.rotation[3] as f32,
+                );
+                if rotation != *body.rotation() {
+                    body.set_rotation(rotation.normalize(), true);
+                }
+                body.set_angvel(
+                    Vector::new(
+                        e.angular_velocity[0] as f32,
+                        e.angular_velocity[1] as f32,
+                        e.angular_velocity[2] as f32,
+                    ),
+                    true,
+                );
+            } else {
+                ensure(
+                    self.physics.bodies.len() < limits::MAX_ENTITIES
+                        && self.physics.colliders.len() + d.colliders.len()
+                            <= limits::MAX_COLLIDERS,
+                )?;
+                let body = match d.body_kind {
+                    b::EntityDefinitionBodyKind::Static => RigidBodyBuilder::fixed(),
+                    b::EntityDefinitionBodyKind::Kinematic => {
+                        RigidBodyBuilder::kinematic_velocity_based()
+                    }
+                    b::EntityDefinitionBodyKind::Dynamic => RigidBodyBuilder::dynamic(),
+                    _ => return Err(Error::Invalid),
+                };
+                let rotation = Rotation::from_xyzw(
+                    e.rotation[0] as f32,
+                    e.rotation[1] as f32,
+                    e.rotation[2] as f32,
+                    e.rotation[3] as f32,
+                )
+                .normalize();
+                let body = body
+                    .translation(position)
+                    .pose(Pose::from_parts(position, rotation))
+                    .linvel(velocity)
+                    .gravity_scale(d.physics.gravity_scale as f32)
+                    .linear_damping(d.physics.linear_damping as f32)
+                    .angular_damping(d.physics.angular_damping as f32)
+                    .ccd_enabled(true)
+                    .user_data(e.handle.id as u128 | ((e.handle.generation as u128) << 32));
+                let body = if matches!(
+                    d.controller,
+                    b::EntityDefinitionController::Platformer
+                        | b::EntityDefinitionController::Free3d
+                        | b::EntityDefinitionController::Vehicle
+                        | b::EntityDefinitionController::TopDown
+                ) {
+                    body.lock_rotations()
+                } else {
+                    body
+                };
+                let handle = self.physics.bodies.insert(body);
+                for attachment in &d.colliders {
+                    let pose = Pose::from_parts(
+                        Vector::new(
+                            attachment.position[0] as f32,
+                            attachment.position[1] as f32,
+                            attachment.position[2] as f32,
+                        ),
+                        Rotation::from_xyzw(
+                            attachment.rotation[0] as f32,
+                            attachment.rotation[1] as f32,
+                            attachment.rotation[2] as f32,
+                            attachment.rotation[3] as f32,
+                        )
+                        .normalize(),
+                    );
+                    let collider =
+                        super::collision_assets::collider3d(program, &attachment.asset_id)?
+                            .position(pose)
+                            .sensor(d.physics.sensor)
+                            .friction(d.physics.friction as f32)
+                            .restitution(d.physics.restitution as f32);
+                    self.physics.colliders.insert_with_parent(
+                        collider,
+                        handle,
+                        &mut self.physics.bodies,
+                    );
+                }
+                self.entities.insert(e.handle.id, handle);
+            }
+        }
+        Ok(())
+    }
+    pub fn read(&mut self, program: &Program, data: &mut Data) -> Result<()> {
+        for slot in &mut data.slots {
+            if let Some(e) = &mut slot.entity {
+                if let Some(handle) = self.entities.get(&e.handle.id) {
+                    let body = self.physics.bodies.get_mut(*handle).ok_or(Error::Invalid)?;
+                    let d = program.definition(&e.definition)?;
+                    let mut velocity = body.linvel();
+                    let norm = velocity.length();
+                    if norm > d.physics.max_speed as f32 {
+                        velocity *= d.physics.max_speed as f32 / norm;
+                        body.set_linvel(velocity, false);
+                    }
+                    let p = body.translation();
+                    e.position = [p.x as f64, p.y as f64, p.z as f64];
+                    e.velocity = [velocity.x as f64, velocity.y as f64, velocity.z as f64];
+                    e.rotation = body.rotation().to_array().map(f64::from);
+                    e.angular_velocity = body.angvel().to_array().map(f64::from);
+                } else {
+                    for i in 0..3 {
+                        e.position[i] += e.velocity[i] / limits::AUTHORITATIVE_HZ as f64;
+                    }
+                }
+            }
+        }
+        program.validate_data(data)
+    }
+    pub fn validate(&self, program: &Program, data: &Data) -> Result<()> {
+        ensure(
+            self.physics.bodies.len() == self.entities.len()
+                && self.physics.colliders.len() <= limits::MAX_COLLIDERS,
+        )?;
+        let expected = data
+            .slots
+            .iter()
+            .filter_map(|s| s.entity.as_ref())
+            .filter(|e| {
+                program
+                    .definition(&e.definition)
+                    .is_ok_and(|d| d.body_kind != b::EntityDefinitionBodyKind::None)
+            })
+            .count();
+        ensure(expected == self.entities.len())?;
+        for (id, handle) in &self.entities {
+            let e = data.entity(*id).ok_or(Error::Invalid)?;
+            let body = self.physics.bodies.get(*handle).ok_or(Error::Invalid)?;
+            ensure(
+                body.user_data == (e.handle.id as u128 | ((e.handle.generation as u128) << 32))
+                    && body.translation().is_finite()
+                    && body.linvel().is_finite(),
+            )?;
+        }
+        Ok(())
+    }
+}
+impl Contacts for World3D {
+    fn touching(&self, a: Handle, b: Handle) -> bool {
+        self.contacts.contains(&if a < b { (a, b) } else { (b, a) })
+    }
+    fn grounded(&self, a: Handle) -> bool {
+        self.grounded.contains(&a)
+    }
+}

@@ -286,16 +286,16 @@
           "minItems": 0,
           "maxItems": 32
         },
-        "colliderAssetIds": {
+        "physics": {
+          "$ref": "#/$defs/PhysicsSettings"
+        },
+        "colliders": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/RuleId"
+            "$ref": "#/$defs/ColliderAttachment"
           },
           "minItems": 0,
           "maxItems": 16
-        },
-        "physics": {
-          "$ref": "#/$defs/PhysicsSettings"
         }
       },
       "required": [
@@ -305,7 +305,7 @@
         "controller",
         "maxInstances",
         "fields",
-        "colliderAssetIds",
+        "colliders",
         "physics"
       ],
       "additionalProperties": false
@@ -1845,6 +1845,25 @@
         "jumpSpeed",
         "maxSpeed"
       ],
+      "additionalProperties": false
+    },
+    "ColliderAttachment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RuleId"
+        },
+        "assetId": {
+          "$ref": "#/$defs/RuleId"
+        },
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/Quaternion"
+        }
+      },
+      "required": ["id", "assetId", "position", "rotation"],
       "additionalProperties": false
     }
   }

@@ -14,6 +14,7 @@ pub struct Program {
     definitions: BTreeMap<String, usize>,
     actions: BTreeMap<String, usize>,
     phases: BTreeMap<String, usize>,
+    assets: BTreeMap<String, usize>,
     pool_ids: BTreeSet<u32>,
     reservations: BTreeMap<u32, u8>,
 }
@@ -50,6 +51,13 @@ impl Program {
         let definitions = ids(&rules.entities, |e| &e.id)?;
         let actions = ids(&rules.actions, |a| &a.id)?;
         let phases = ids(&rules.phases, |p| &p.id)?;
+        let assets = ids(&rules.assets, |a| match a {
+            b::CollisionAsset::BoxCollisionAsset(v) => &v.id,
+            b::CollisionAsset::SphereCollisionAsset(v) => &v.id,
+            b::CollisionAsset::CapsuleCollisionAsset(v) => &v.id,
+            b::CollisionAsset::ConvexCollisionAsset(v) => &v.id,
+            b::CollisionAsset::HeightfieldCollisionAsset(v) => &v.id,
+        })?;
         let mut pool_ids = BTreeSet::new();
         let mut reservations = BTreeMap::new();
         for entity in &rules.initial_state.entities {
@@ -72,6 +80,7 @@ impl Program {
             definitions,
             actions,
             phases,
+            assets,
             pool_ids,
             reservations,
         };
@@ -82,6 +91,12 @@ impl Program {
         self.definitions
             .get(id)
             .map(|i| self.rules.entities[*i].as_ref())
+            .ok_or(Error::Invalid)
+    }
+    pub fn asset(&self, id: &str) -> Result<&b::CollisionAsset> {
+        self.assets
+            .get(id)
+            .map(|i| self.rules.assets[*i].as_ref())
             .ok_or(Error::Invalid)
     }
     pub fn action(&self, id: &str) -> Result<&b::ActionDefinition> {
@@ -430,36 +445,77 @@ impl Program {
         ids(&self.rules.globals, |f| &f.id)?;
         ids(&self.rules.teams, |t| &t.id)?;
         ids(&self.rules.objectives, |o| &o.id)?;
-        ids(&self.rules.assets, |a| match a {
-            b::CollisionAsset::BoxCollisionAsset(v) => &v.id,
-            b::CollisionAsset::SphereCollisionAsset(v) => &v.id,
-            b::CollisionAsset::CapsuleCollisionAsset(v) => &v.id,
-            b::CollisionAsset::ConvexCollisionAsset(v) => &v.id,
-            b::CollisionAsset::HeightfieldCollisionAsset(v) => &v.id,
-        })?;
         let mut entities = 0;
         let mut colliders = 0;
         let mut dynamic = 0;
+        let mut geometry = 0usize;
+        let mut team_players = BTreeSet::new();
+        for team in &self.rules.teams {
+            for player in &team.players {
+                ensure(team_players.insert(player.0))?;
+            }
+        }
         for d in &self.rules.entities {
+            ensure(
+                d.physics.move_speed <= d.physics.max_speed
+                    && d.physics.jump_speed <= d.physics.max_speed,
+            )?;
+            ensure(d.body_kind != b::EntityDefinitionBodyKind::None || d.colliders.is_empty())?;
+            ensure(
+                d.body_kind != b::EntityDefinitionBodyKind::Static
+                    || d.controller == b::EntityDefinitionController::None,
+            )?;
+            ensure(
+                d.controller != b::EntityDefinitionController::Drawing
+                    || (*self.rules.dimension == b::RuleDimension::V2d
+                        && d.body_kind == b::EntityDefinitionBodyKind::None),
+            )?;
+            ensure(
+                !matches!(
+                    d.controller,
+                    b::EntityDefinitionController::Free3d | b::EntityDefinitionController::Vehicle
+                ) || *self.rules.dimension == b::RuleDimension::V3d,
+            )?;
+            ensure(
+                d.owner == b::EntityDefinitionOwner::Player
+                    || d.fields.iter().all(|f| *f.scope != b::FieldScope::Owner),
+            )?;
             entities += d.max_instances as usize;
-            colliders += d.max_instances as usize * d.collider_asset_ids.len();
+            colliders += d.max_instances as usize * d.colliders.len();
             if d.body_kind == b::EntityDefinitionBodyKind::Dynamic {
                 dynamic += d.max_instances as usize;
             }
             ids(&d.fields, |f| &f.id)?;
-            for id in &d.collider_asset_ids {
-                ensure(self.rules.assets.iter().any(|a| match a.as_ref() {
-                    b::CollisionAsset::BoxCollisionAsset(a) => a.id == *id,
-                    b::CollisionAsset::SphereCollisionAsset(a) => a.id == *id,
-                    b::CollisionAsset::CapsuleCollisionAsset(a) => a.id == *id,
-                    b::CollisionAsset::ConvexCollisionAsset(a) => a.id == *id,
-                    b::CollisionAsset::HeightfieldCollisionAsset(a) => a.id == *id,
-                }))?;
+            ids(&d.colliders, |c| &c.id)?;
+            for attachment in &d.colliders {
+                let id = &attachment.asset_id;
+                ensure(
+                    d.body_kind != b::EntityDefinitionBodyKind::Dynamic
+                        || !matches!(
+                            self.asset(id)?,
+                            b::CollisionAsset::HeightfieldCollisionAsset(_)
+                        ),
+                )?;
+                geometry = geometry.saturating_add(
+                    (d.max_instances as usize)
+                        .saturating_mul(super::collision_assets::estimated_asset_bytes(self, id)?),
+                );
+                ensure(
+                    (attachment.rotation.iter().map(|v| v * v).sum::<f64>() - 1.0).abs() < 0.00001,
+                )?;
+                if *self.rules.dimension == b::RuleDimension::V2d {
+                    ensure(
+                        attachment.position[2] == 0.0
+                            && attachment.rotation[0] == 0.0
+                            && attachment.rotation[1] == 0.0,
+                    )?;
+                }
             }
         }
         if entities > b::limits::MAX_ENTITIES
             || colliders > b::limits::MAX_COLLIDERS
             || dynamic > b::limits::MAX_DYNAMIC_BODIES
+            || geometry > b::limits::MAX_COLLISION_GEOMETRY_BYTES
         {
             return Err(Error::Budget);
         }
@@ -473,6 +529,11 @@ impl Program {
             }
         }
         for a in &self.rules.actions {
+            ensure(if a.trigger == b::ActionDefinitionTrigger::Input {
+                !a.allowed_roles.is_empty()
+            } else {
+                a.allowed_roles.is_empty() && a.arguments.is_empty()
+            })?;
             ids(&a.arguments, |v| &v.id)?;
             for id in &a.phase_ids {
                 self.phase(id)?;

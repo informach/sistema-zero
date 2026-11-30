@@ -1,20 +1,25 @@
-//! Identificação do artefato de simulação. Regras e física são entregas MP-04 a MP-06.
+//! Kernel determinístico: regras e física 2D/3D na mesma ABI.
 //! Nenhum import de relógio, rede, arquivo ou aleatoriedade é permitido na ABI.
+pub mod abi;
 pub mod bindings_generated;
-pub mod wire;
-pub mod world2d;
-pub mod error;
+pub mod budget;
 pub mod canonical;
-pub mod rng;
+pub mod collision_assets;
+pub mod controllers;
+pub mod controllers3d;
+pub mod error;
 pub mod model;
 pub mod program;
-pub mod budget;
-pub mod rules;
-pub mod collision_assets;
 pub mod projection;
+pub mod rng;
+pub mod rules;
 pub mod session;
-pub mod abi;
-#[cfg(test)]mod session_tests;
+pub mod wire;
+pub mod world;
+pub mod world2d;
+pub mod world3d;
+#[cfg(test)]
+mod session_tests;
 #[cfg(test)]
 mod wire_tests;
 

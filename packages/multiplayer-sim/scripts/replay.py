@@ -19,6 +19,7 @@ from python.bindings_generated import parse_kernel_init, parse_kernel_step_resul
 class Session:
     def __init__(self, engine, module, plan):
         self.store = wasmtime.Store(engine)
+        self.poisoned = False
         self.store.set_limits(memory_size=plan['memoryBytes'], instances=1, memories=1)
         self.store.set_fuel(plan['setupFuel'])
         self.instance = wasmtime.Instance(self.store, module, [])
@@ -31,13 +32,19 @@ class Session:
         self.call('sz_init', json.dumps(plan['init'], separators=(',', ':')).encode())
 
     def call(self, name, payload=None, fuel=None):
+        if self.poisoned:
+            raise RuntimeError('A trapped kernel instance cannot be reused.')
         self.store.set_fuel(fuel if fuel is not None else self.plan['setupFuel'])
         if payload is not None:
             assert len(payload) <= self.exports['sz_buffer_capacity'](self.store)
             pointer = self.exports['sz_buffer_ptr'](self.store)
             assert 0 <= pointer <= self.memory.data_len(self.store) - len(payload)
             self.memory.write(self.store, payload, pointer)
-        status = self.exports[name](self.store, *([] if payload is None else [len(payload)]))
+        try:
+            status = self.exports[name](self.store, *([] if payload is None else [len(payload)]))
+        except wasmtime.Trap:
+            self.poisoned = True
+            raise
         consumed = (fuel if fuel is not None else self.plan['setupFuel']) - self.store.get_fuel()
         assert status == 0, (name, status)
         pointer = self.exports['sz_output_ptr'](self.store)
@@ -47,8 +54,11 @@ class Session:
         return bytes(self.memory.read(self.store, pointer, pointer+size)), consumed
 
     def close(self):
-        self.call('sz_dispose')
-        self.store.close()
+        try:
+            if not self.poisoned:
+                self.call('sz_dispose')
+        finally:
+            self.store.close()
 
 
 def main():
@@ -72,7 +82,10 @@ def main():
         for frame in plan['frames']:
             payload = json.dumps(frame, separators=(',', ':')).encode()
             start = time.perf_counter()
-            raw, fuel = session.call('sz_step', payload, plan['tickFuel'])
+            try:
+                raw, fuel = session.call('sz_step', payload, plan['tickFuel'])
+            except wasmtime.Trap as error:
+                raise RuntimeError(f"Kernel trap at tick {frame['tick']}: {error.trap_code}") from error
             timings.append((time.perf_counter()-start)*1000)
             fuels.append(fuel)
             hashes.append(hashlib.sha256(raw).hexdigest())

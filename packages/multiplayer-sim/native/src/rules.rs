@@ -713,53 +713,35 @@ impl Evaluator<'_> {
                             if c.input && entity.owner.is_some() {
                                 ensure(entity.owner == c.actor)?;
                             }
-                            let settings = &self.program.definition(&entity.definition)?.physics;
-                            let speed = settings.move_speed;
-                            let jump_speed = settings.jump_speed;
+                            let previous = entity.velocity;
+                            let settings = self
+                                .program
+                                .definition(&entity.definition)?
+                                .physics
+                                .as_ref()
+                                .clone();
                             let controller =
                                 self.program.definition(&entity.definition)?.controller;
                             ensure(controller != b::EntityDefinitionController::None)?;
-                            let mut axes = self.vector(&v.axes, c)?;
-                            ensure(axes.iter().all(|v| v.abs() <= 1.0))?;
-                            // Bound intended speed before physics/position integration.
-                            // Ignored axes must not reduce movement on a platformer.
-                            let norm = match controller {
-                                b::EntityDefinitionController::Platformer => axes[0].abs(),
-                                b::EntityDefinitionController::Vehicle => {
-                                    libm::sqrt(axes[0] * axes[0] + axes[2] * axes[2])
-                                }
-                                _ => libm::sqrt(axes.iter().map(|v| v * v).sum()),
-                            };
-                            if norm > 1.0 {
-                                for value in &mut axes {
-                                    *value /= norm;
-                                }
-                            }
+                            let axes = self.vector(&v.axes, c)?;
                             let jump = self.expr(&v.jump, c, 1)?;
                             self.public(&jump, c)?;
                             let jump = jump.atom.boolean()?;
                             let grounded = self.contacts.grounded(h);
+                            let motion = super::controllers::motion(
+                                *self.program.rules.dimension,
+                                controller,
+                                &settings,
+                                axes,
+                                jump,
+                                grounded,
+                                previous,
+                            )?;
                             let entity = self.data.entity_mut(h.id)?;
-                            match controller {
-                                b::EntityDefinitionController::Platformer => {
-                                    entity.velocity[0] = axes[0] * speed;
-                                    if jump && grounded {
-                                        entity.velocity[1] = jump_speed;
-                                    }
-                                }
-                                b::EntityDefinitionController::Drawing
-                                | b::EntityDefinitionController::TopDown => {
-                                    entity.velocity = [axes[0] * speed, axes[1] * speed, 0.0];
-                                }
-                                b::EntityDefinitionController::Free3d => {
-                                    entity.velocity =
-                                        [axes[0] * speed, axes[1] * speed, axes[2] * speed]
-                                }
-                                b::EntityDefinitionController::Vehicle => {
-                                    entity.velocity =
-                                        [axes[0] * speed, entity.velocity[1], axes[2] * speed];
-                                }
-                                _ => return Err(Error::Invalid),
+                            entity.velocity = motion.velocity;
+                            if let Some(rotation) = motion.rotation {
+                                entity.rotation = rotation;
+                                entity.angular_velocity = [0.0; 3];
                             }
                         }
                         F::ScoreEffect(v) => {

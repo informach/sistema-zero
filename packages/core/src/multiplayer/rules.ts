@@ -537,12 +537,24 @@ function inspect(rules: RulesArtifact): void {
         definition.physics.jumpSpeed <= definition.physics.maxSpeed,
       path,
     )
-    unique(definition.colliderAssetIds, (id) => id, path)
+    unique(definition.colliders, (collider) => collider.id, path)
     requireRule(
-      definition.colliderAssetIds.every((id) => assets.has(id)),
+      definition.colliders.every((collider) => assets.has(collider.assetId)),
       path,
     )
-    requireRule(definition.bodyKind !== 'none' || definition.colliderAssetIds.length === 0, path)
+    requireRule(definition.bodyKind !== 'none' || definition.colliders.length === 0, path)
+    for (const collider of definition.colliders) {
+      requireRule(
+        definition.bodyKind !== 'dynamic' || assets.get(collider.assetId)?.kind !== 'heightfield',
+        path,
+      )
+      requireRule(Math.abs(collider.rotation.reduce((n, v) => n + v * v, 0) - 1) < 0.00001, path)
+      if (rules.dimension === '2d')
+        requireRule(
+          collider.position[2] === 0 && collider.rotation[0] === 0 && collider.rotation[1] === 0,
+          path,
+        )
+    }
     requireRule(definition.bodyKind !== 'static' || definition.controller === 'none', path)
     if (definition.controller === 'drawing')
       requireRule(rules.dimension === '2d' && definition.bodyKind === 'none', path)
@@ -610,9 +622,11 @@ function inspect(rules: RulesArtifact): void {
     const path = `$.assets.${asset.id}`
     if (asset.kind === 'box')
       requireRule(
-        asset.halfExtents[0] > 0 &&
-          asset.halfExtents[1] > 0 &&
-          (rules.dimension === '2d' ? asset.halfExtents[2] === 0 : asset.halfExtents[2] > 0),
+        asset.halfExtents[0] >= 1 / limits.collisionExtentScale &&
+          asset.halfExtents[1] >= 1 / limits.collisionExtentScale &&
+          (rules.dimension === '2d'
+            ? asset.halfExtents[2] === 0
+            : asset.halfExtents[2] >= 1 / limits.collisionExtentScale),
         path,
       )
     if (asset.kind === 'convex') {
@@ -627,7 +641,8 @@ function inspect(rules: RulesArtifact): void {
       requireRule(
         rules.dimension === '3d' &&
           asset.rows * asset.columns === asset.heights.length &&
-          asset.scale.every((v) => v > 0),
+          asset.scale.every((v) => v >= 1 / limits.collisionExtentScale) &&
+          asset.heights.every((v) => Math.abs(v * asset.scale[1]) <= limits.maxNumericMagnitude),
         path,
       )
   }
@@ -719,6 +734,7 @@ export function validateRules(input: unknown): ParseResult<RulesArtifact> {
     budget.maxEffectsPerCommand > limits.maxEffectsPerCommand ||
     budget.maxEntities > limits.maxEntities ||
     budget.maxColliders > limits.maxColliders ||
+    budget.collisionGeometryBytes > limits.maxCollisionGeometryBytes ||
     rules.entities.reduce((n, e) => n + (e.bodyKind === 'dynamic' ? e.maxInstances : 0), 0) >
       limits.maxDynamicBodies
   )
@@ -758,7 +774,7 @@ export function canonicalRulesBytes(rules: RulesArtifact): Uint8Array {
     entities: sorted(rules.entities).map((e) => ({
       ...e,
       fields: fields(e.fields),
-      colliderAssetIds: [...e.colliderAssetIds].sort(),
+      colliders: sorted(e.colliders),
     })),
     globals: fields(rules.globals),
     teams: sorted(rules.teams).map((t) => ({ ...t, players: [...t.players].sort() })),

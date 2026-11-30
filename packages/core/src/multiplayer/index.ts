@@ -1,4 +1,6 @@
 export { actionValuesWidth, decodeActionValues, encodeActionValues } from './action-values'
+export type { CompiledCollisionMap } from './collision-map'
+export { compileCollisionMap } from './collision-map'
 export { inspectExtensionRoles, isMultiplayerEngineId, validateComposition } from './composition'
 export type { MultiplayerErrorAudience, MultiplayerErrorCode } from './errors'
 export { MULTIPLAYER_ERRORS, multiplayerErrorView } from './errors'

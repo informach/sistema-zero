@@ -1,5 +1,6 @@
 import { MULTIPLAYER_LIMITS_V1 as limits } from './limits'
 import type {
+  CollisionAsset,
   EntityTarget,
   RuleEffect,
   RuleExpression,
@@ -11,6 +12,22 @@ export interface RuleBudget {
   maxEffectsPerCommand: number
   maxEntities: number
   maxColliders: number
+  collisionGeometryBytes: number
+}
+function geometryBytes(asset: CollisionAsset): number {
+  switch (asset.kind) {
+    case 'convex':
+      return (
+        limits.convexGeometryBaseBytes + asset.vertices.length * limits.convexGeometryVertexBytes
+      )
+    case 'heightfield':
+      return (
+        limits.heightfieldGeometryBaseBytes +
+        asset.heights.length * limits.heightfieldGeometrySampleBytes
+      )
+    default:
+      return limits.primitiveGeometryByteBudget
+  }
 }
 type Cost = { ops: number; effects: number }
 const add = (a: Cost, b: Cost): Cost => ({ ops: a.ops + b.ops, effects: a.effects + b.effects })
@@ -121,6 +138,7 @@ function effectsCost(effects: readonly RuleEffect[], rules: RulesArtifact): Cost
 
 /** Pior caso estático sobre a AST, incluindo ramos mortos e todos os eventos admissíveis do tick. */
 export function estimateRuleCost(rules: RulesArtifact): RuleBudget {
+  const assets = new Map(rules.assets.map((asset) => [asset.id, geometryBytes(asset)]))
   let maxOpsPerTick = rules.phases.reduce(
     (n, p) => n + (p.nextPhaseId === null ? 0 : expressionCost(p.transition)),
     0,
@@ -142,8 +160,10 @@ export function estimateRuleCost(rules: RulesArtifact): RuleBudget {
     maxOpsPerTick,
     maxEffectsPerCommand,
     maxEntities: rules.entities.reduce((n, d) => n + d.maxInstances, 0),
-    maxColliders: rules.entities.reduce(
-      (n, d) => n + d.maxInstances * d.colliderAssetIds.length,
+    maxColliders: rules.entities.reduce((n, d) => n + d.maxInstances * d.colliders.length, 0),
+    collisionGeometryBytes: rules.entities.reduce(
+      (n, d) =>
+        n + d.maxInstances * d.colliders.reduce((sum, c) => sum + (assets.get(c.assetId) ?? 0), 0),
       0,
     ),
   }

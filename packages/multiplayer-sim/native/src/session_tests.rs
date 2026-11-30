@@ -329,3 +329,84 @@ fn checkpoint_is_bound_to_private_seed_and_duplicate_frame_cursor_is_atomic() {
     assert_eq!(a.checkpoint().unwrap(), checkpoint);
     a.step(replay(1)).unwrap();
 }
+
+fn replay3d(tick: u32) -> b::KernelFrame {
+    let x = if (tick / 120) % 2 == 0 { 0.4 } else { -0.4 };
+    let z = if tick < 300 {
+        0.0
+    } else if (tick / 240) % 2 == 0 {
+        0.15
+    } else {
+        -0.15
+    };
+    let inputs = if tick == 1 {
+        json!([])
+    } else if tick == 2 {
+        json!([
+            {"playerSlot":1,"seatEpoch":1,"seq":tick,"tick":tick,"action":"collect","values":[10,0,1,0]},
+            {"playerSlot":2,"seatEpoch":1,"seq":tick,"tick":tick,"action":"collect","values":[10,0,1,0]}
+        ])
+    } else {
+        json!([
+            {"playerSlot":1,"seatEpoch":1,"seq":tick,"tick":tick,"action":if tick%90==0{"fire"}else{"move"},"values":if tick%90==0{json!([])}else{json!([x,z,if tick%180==30{1}else{0}])}},
+            {"playerSlot":2,"seatEpoch":1,"seq":tick,"tick":tick,"action":"move","values":[x/2.0,z/2.0,if tick%240==30{1}else{0}]},
+            {"playerSlot":3,"seatEpoch":1,"seq":tick,"tick":tick,"action":"move","values":[0,0,if tick%300==30{1}else{0}]},
+            {"playerSlot":4,"seatEpoch":1,"seq":tick,"tick":tick,"action":"move","values":[0,0,0]}
+        ])
+    };
+    frame(tick, inputs, json!([]), json!([]))
+}
+
+#[test]
+fn complete_3d_contact_state_rules_rng_and_winner_survive_new_process_restore() {
+    let source = include_str!("../../tests/fixtures/3d-race.json");
+    let mut a = game(source, 33);
+    let mut b = game(source, 33);
+    for tick in 1..=10_000 {
+        let x = a.step(replay3d(tick)).unwrap();
+        let y = b.step(replay3d(tick)).unwrap();
+        assert_eq!(
+            canonical::json(&x).unwrap(),
+            canonical::json(&y).unwrap(),
+            "3D tick {tick}"
+        );
+        if [15, 900, 3001].contains(&tick) {
+            let bytes = a.checkpoint().unwrap();
+            b = game(source, 33);
+            b.restore(&bytes).unwrap();
+            assert_eq!(bytes, b.checkpoint().unwrap());
+        }
+    }
+    assert!(a.data.finished);
+    assert_eq!(a.data.winner, Some(1));
+    assert_eq!(a.checkpoint().unwrap(), b.checkpoint().unwrap());
+}
+
+#[test]
+fn voxel_chunks_keep_512_colliders_and_local_poses_after_checkpoint() {
+    let source = include_str!("../../tests/fixtures/voxel-coop.json");
+    let mut a = game(source, 33);
+    for tick in 1..=50 {
+        a.step(frame(tick, json!([]), json!([]), json!([])))
+            .unwrap();
+    }
+    let bytes = a.checkpoint().unwrap();
+    let mut b = game(source, 33);
+    b.restore(&bytes).unwrap();
+    for tick in 51..=100 {
+        assert_eq!(
+            canonical::json(
+                &a.step(frame(tick, json!([]), json!([]), json!([])))
+                    .unwrap()
+            )
+            .unwrap(),
+            canonical::json(
+                &b.step(frame(tick, json!([]), json!([]), json!([])))
+                    .unwrap()
+            )
+            .unwrap()
+        );
+    }
+    assert!((a.data.entity(42).unwrap().position[1] - 0.3).abs() < 0.01);
+    assert_eq!(a.checkpoint().unwrap(), b.checkpoint().unwrap());
+}

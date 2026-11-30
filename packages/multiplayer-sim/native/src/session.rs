@@ -7,7 +7,7 @@ use super::{
     program::{null, nullable, Program},
     projection,
     rules::{decode_arguments, Context, Evaluator},
-    world2d::World2D,
+    world::World,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub struct Simulation {
     pub program: Program,
     pub data: Data,
-    pub physics: World2D,
+    pub physics: World,
     pub kernel_hash: String,
     pub simulation_id: String,
     checkpoint_key: [u8; 32],
@@ -70,9 +70,6 @@ impl Simulation {
                 && uuid(&init.simulation_id),
         )?;
         let program = Program::new(init.rules, init.rules_hash)?;
-        if *program.rules.dimension != b::RuleDimension::V2d {
-            return Err(Error::Protocol);
-        }
         let players = init
             .players
             .iter()
@@ -86,7 +83,7 @@ impl Simulation {
             &program.hash,
         )?;
         let data = program.initial(&init.seed, players, init.host_slot.0 as u8)?;
-        let mut physics = World2D::new();
+        let mut physics = World::new(*program.rules.dimension);
         for asset in &program.rules.assets {
             let id = match asset.as_ref() {
                 b::CollisionAsset::BoxCollisionAsset(v) => &v.id,
@@ -95,11 +92,10 @@ impl Simulation {
                 b::CollisionAsset::ConvexCollisionAsset(v) => &v.id,
                 b::CollisionAsset::HeightfieldCollisionAsset(v) => &v.id,
             };
-            drop(super::collision_assets::collider2d(&program, id)?);
+            super::collision_assets::validate_asset(&program, id)?;
         }
         physics.sync(&program, &data)?;
-        physics.physics.detect_collisions(&(), &());
-        physics.refresh_contacts();
+        physics.detect_collisions();
         let mut simulation = Self {
             program,
             data,
@@ -127,7 +123,7 @@ impl Simulation {
     fn run(
         program: &Program,
         data: &mut Data,
-        physics: &World2D,
+        physics: &World,
         action: &b::ActionDefinition,
         context: &Context,
         budget: &mut Budget,
@@ -696,7 +692,7 @@ impl Simulation {
             u32::from_le_bytes(bytes[8..12].try_into().map_err(|_| Error::Invalid)?) as usize;
         ensure(length == bytes.len() - 44)?;
         canonical::verify_checkpoint_tag(&self.checkpoint_key, &bytes[44..], &bytes[12..44])?;
-        let (snapshot, remainder): (Snapshot<Data, World2D, String>, &[u8]) =
+        let (snapshot, remainder): (Snapshot<Data, World, String>, &[u8]) =
             postcard::take_from_bytes(&bytes[44..]).map_err(|_| Error::Invalid)?;
         ensure(
             remainder.is_empty()

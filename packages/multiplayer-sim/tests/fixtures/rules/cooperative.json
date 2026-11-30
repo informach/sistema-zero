@@ -29,7 +29,6 @@
       "controller": "top-down",
       "maxInstances": 4,
       "fields": [],
-      "colliderAssetIds": ["round"],
       "physics": {
         "sensor": false,
         "gravityScale": 0,
@@ -40,7 +39,15 @@
         "moveSpeed": 5,
         "jumpSpeed": 7,
         "maxSpeed": 20
-      }
+      },
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "round",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0, 1]
+        }
+      ]
     },
     {
       "id": "coin",
@@ -58,7 +65,6 @@
           "initialValue": false
         }
       ],
-      "colliderAssetIds": ["round"],
       "physics": {
         "sensor": false,
         "gravityScale": 1,
@@ -69,7 +75,15 @@
         "moveSpeed": 5,
         "jumpSpeed": 7,
         "maxSpeed": 20
-      }
+      },
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "round",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0, 1]
+        }
+      ]
     }
   ],
   "globals": [],

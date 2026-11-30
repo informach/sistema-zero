@@ -29,7 +29,6 @@
       "controller": "drawing",
       "maxInstances": 4,
       "fields": [],
-      "colliderAssetIds": [],
       "physics": {
         "sensor": false,
         "gravityScale": 0,
@@ -40,7 +39,8 @@
         "moveSpeed": 5,
         "jumpSpeed": 7,
         "maxSpeed": 20
-      }
+      },
+      "colliders": []
     }
   ],
   "globals": [],

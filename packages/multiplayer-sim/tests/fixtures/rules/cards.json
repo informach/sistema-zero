@@ -59,7 +59,6 @@
           }
         }
       ],
-      "colliderAssetIds": [],
       "physics": {
         "sensor": false,
         "gravityScale": 1,
@@ -70,7 +69,8 @@
         "moveSpeed": 5,
         "jumpSpeed": 7,
         "maxSpeed": 20
-      }
+      },
+      "colliders": []
     }
   ],
   "globals": [
