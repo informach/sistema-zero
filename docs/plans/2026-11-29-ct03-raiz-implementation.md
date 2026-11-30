@@ -1,0 +1,31 @@
+# CT03 — raiz transacional do documento de aula
+
+**Objetivo:** tornar explícita a raiz do bloco no mesmo banco IndexedDB e na mesma autoridade que já guarda desenhos, peças e regiões. Continuação do codec puro qualificado em feec812df. Não ativa a aula nem o escritor da conta.
+
+## Contrato
+
+PintaPersistence ganha uma porta opcional lessonDocument, habilitada somente com namespace explícito e opção lessonDocument: true. A porta oferece capture(), seed(document), adopt(rootId) e replace(document,basis). document contém rootId e assets canônicos; capture devolve root, assets do fechamento e basis opaca da própria instância. A base guarda a revisão do metadado e as revisões locais de cada membro, com cópia comparável somente quando o registro ainda é legado.
+
+Metadado: pinta:local:lesson-root com version=1, rootId e revision. O codec físico existente conserva esse registro comum e continua sendo dono dos chunks. Raiz e alterações de assets entram na mesma transação, por applyAssetTransitions. O autor antigo continua sujeito às revisões e capacidades locais existentes.
+
+seed é condicional: uma raiz já existente vence o modelo, inclusive entre duas instâncias. Banco legado não vazio exige adopt(rootId) explícito; a porta não escolhe por data. replace exige uma base capturada da própria instância e recusa mudança em raiz ou dependências antes de escrever. A troca retira os membros do documento ativo anterior que não entram no novo, junto com a troca de raiz. O host deve confirmar a cópia anterior no armazenamento de recuperação antes de solicitar replace. Dados fora desse fechamento ativo são preservados; se uma cópia retida consumir um membro que sairia, a substituição é recusada. Eles não entram na captura da aula nem viram outra raiz ativa. O orçamento existente pode recusar a substituição, conservando o estado anterior.
+
+## Arquivos
+
+- Criar packages/pinta/src/state/lessonDocumentPersistence.ts: contrato, metadado, bases observadas e planejamento do documento.
+- Alterar packages/pinta/src/state/persistence.ts: habilitação explícita da porta, delegando à transação e autoridade existentes, com notificações após commit.
+- Alterar packages/pinta/src/state/workshopPersistence.ts: encaminhar a opção no mesmo armazenamento da oficina.
+- Criar packages/pinta/src/state/lessonDocumentPersistence.test.ts: seed concorrente, captura/reabertura, raiz com dependência mais recente, base de aba antiga, falha de commit e migração explícita.
+- Atualizar .github/workflows/ct03-qualification.yml: incluir as provas transacionais e a regressão workshopPersistence no runner remoto.
+
+## Passos
+
+- [ ] Escrever as provas com namespace isolado por caso e a autoridade real, usando o transporte IndexedDB descartável já existente nos testes. Asserções verificam documentos e preservação, não contadores do mock.
+- [ ] Implementar a porta sobre o snapshot e applyAssetTransitions existentes, sem abrir outro banco ou caminho de escrita.
+- [ ] Garantir que duas sementes concorrentes devolvam a mesma raiz vencedora, com todas as dependências.
+- [ ] Editar só uma dependência por outra instância e recusar replace com base anterior, preservando a edição nova.
+- [ ] Simular falha na gravação do metadado; raiz e desenhos anteriores devem continuar iguais.
+- [ ] Reabrir por outra instância, adotar um legado explicitamente e confirmar o isolamento entre namespaces.
+- [ ] Rodar provas, tipos e Biome exclusivamente no GitHub; aplicar patch exato de formatação se necessário e requalificar.
+
+Não concluir a CT03 por esta porta. Transporte de conta/entrega, autoria e consumidores ainda precisam acompanhar o documento completo.
