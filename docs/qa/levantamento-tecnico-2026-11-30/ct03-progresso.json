@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-30T12:15:19.681Z",
+  "at": "2026-11-30T13:08:08.956Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "5e700f41adc40f36aa3ad6bfac657c62a2ee6e12",
-    "run": 46415830059,
+    "source": "c1ab5bf85f4558b86361d775c5b32feb88bab3df",
+    "run": 46424164597,
     "jobs": 9,
     "conclusion": "success",
-    "includes": "All teacher/model/cloud/publication/copy/ordinary art foundations; migration12/public3/recoveryUI3; scoped and races39; native authority39 plus2jointbudget cases and isolated73; regional atomic PNG4; both SQL and six types, format/analysis."
+    "includes": "Prior complete teacher/model/storage/art baseline plus personal regional JS/Python import, shared target admission, instance-bound namespace, native Python UI/catalog and map-set gallery/export. No actual browser runtime execution or CT03 deployment."
   },
   "reviewMilestone": {
     "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
@@ -20,14 +20,14 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "5e700f41adc40f36aa3ad6bfac657c62a2ee6e12",
-    "run": 46415830059,
-    "state": "Qualified; next regional lesson-art/runtime integration pending. Not deployed."
+    "source": "f508d4d77d085dc5cbdef519c93d4220fa8cc56c",
+    "state": "Portable Python snapshot and immutable publication/review/cold-account candidate; awaiting remote qualification. Not deployed."
   },
   "remaining": [
-    "Qualify nine-job target candidate; regional material/lesson scope migration and cloud/reopen",
-    "Remote browser JavaScript/Python execution; import/restore and cached-writer retirement",
-    "Exact 13 CI/config, preserve main/campaigns, compatible canonical rollout"
+    "Complete exact same-source personal import qualification, including all six types and remote formatting",
+    "Regional cloud/delivery/review and reopen in empty local state",
+    "Actual remote JavaScript/Python execution, native import/restore and cached partial writer retirement",
+    "Merge latest main preserving campaigns, exact13 CI/config and canonical compatible promotion"
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
@@ -173,7 +173,33 @@
     },
     "run": 46394890514,
     "cases": 8,
-    "pngPortableCases": 7
+    "pngPortableCases": 7,
+    "regionalLessonArt": {
+      "source": "d394fac55d7b53c686e71cbb44b0f7470a1430c8",
+      "run": 46417457333,
+      "cases": 8,
+      "negativeAndRegressionCases": 39,
+      "counterproof": "all8fail on5e700; allcurrentpass",
+      "types": "all six passed",
+      "finalQualification": {
+        "source": "850063fc28a90cf79ef7e63f86e061811cdaaf45",
+        "run": 46419960261,
+        "result": "all9success"
+      }
+    },
+    "wholeWorlds": {
+      "source": "75f71772ffb7850111788fda40b8eac5e534ff40",
+      "run": 46418608573,
+      "counterproof": "5fail onprior source",
+      "initial": "10pass2wrongfixture field-location assertions, dimensions are in data.scene; no product relaxation",
+      "finalQualification": {
+        "source": "850063fc28a90cf79ef7e63f86e061811cdaaf45",
+        "run": 46419960261,
+        "result": "all9success",
+        "newCases": 5,
+        "portableCasesTotal": 12
+      }
+    }
   },
   "scopedStorage": {
     "source": "4a8683563c9e5960eb5af995ff85a8c8ecc598ca",
