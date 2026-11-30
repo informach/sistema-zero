@@ -68,6 +68,7 @@ async function setRanking(ctx: Ctx, profileId: string, accountId: string, rankin
         'x-internal-token': TOKEN,
         'x-auth-user-id': accountId,
         'x-auth-kids-context': 'parent',
+        'x-auth-kids-session-id': '11111111-1111-4111-8111-111111111111',
       },
       body: JSON.stringify({ ranking }),
     }),
