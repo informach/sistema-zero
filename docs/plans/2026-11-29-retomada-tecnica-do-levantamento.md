@@ -37,7 +37,7 @@ A ausência de um commit na main não basta para declarar ausência de funcional
 | --- | --- | --- | --- |
 | CT01 — publicado; aceite pendente | Criança editar o apelido público | Publicado em 385ea6a9a pela onda 46349972183, com renovação de sessão e preservação do nome privado; CI 13/13 e provas dirigidas aprovados | Sessão autenticada confirmada; falta o aceite de editar/reabrir no Kids |
 | CT02 — publicado | Gerador de voz com concorrência adequada | Concorrência 4 publicada em 385ea6a9a. Complemento do lote 24 → 12 integrado em 6e5a593af; 13/13 CI e configuração aprovados; promoção Admin 46361916726 concluída | Conservar concorrência 4, lote 12, cache e retomada; sem produzir aulas |
-| CT03 — em implementação | Pinta regional nos blocos de aula | Autoria, publicação SQL, cópia canônica, host e continuidade aprovados nos oito jobs de a58ddf63f / 46387593353. Consumidor de arte em qualificação e aplicação no Studio em preparação. Sem ativação | Fechar oito jobs da autoria/cópia canônica; conferir históricos e retirar escritas parciais no corte final; integrar arte JS/Python; provar Chromium e promover com compatibilidade e escritor único |
+| CT03 — implementado; qualificação final | Pinta regional nos blocos de aula | Nove grupos básicos aprovados na fonte39; runtime 19/19; host real 2/2 e Python nativo 3 aprovados em ensaio isolado. Escritor integral, históricos, arte JS/Python e recuperação implementados. Sem ativação | Concluir regressão de arte na aula pela autoria/conta/entrega integrais; aprovar 11 grupos dirigidos, CI 13/13 e configuração da fonte final; promover leitores antes do Admin, com escritor único |
 | CT04 — publicado para equipe | Exemplos grandes atuais para a equipe em produção | Arquivos e origem ativos em Community/Kids no commit 385ea6a9a. Três HEAD da equipe da Comunidade responderam 200; Kids sem login respondeu 401 | Concluir aceite autenticado no Kids e conservar restrição de equipe; curadoria e abertura ao aluno são conteúdo futuro |
 | CT05 — publicado | Medidor canônico de texturas | Publicado em 385ea6a9a com artefato fe7d6802 qualificado por 95 s no GitHub; cobertura completa de 4/4 texturas e 83.888.132 bytes lógicos ao final | Conservar limites: cobertura desconhecida não aprova; resultado lógico final não é pico, VRAM física ou promessa de desempenho geral |
 
@@ -52,18 +52,18 @@ CT05 é um achado técnico posterior, registrado no QA da LG09; não é apresent
 - [x] Executar testes, tipos, builds e CI nos workflows GitHub apropriados para a onda principal (13/13).
 - [x] Fazer o merge protegido e a promoção canônica da onda principal, preservando campanhas, configurações e Python ativo (PR305 / 385ea6a9a).
 - [x] Registrar fontes/deployments e concluir a onda canônica com retirada dos predecessores (46349972183).
-- [ ] Concluir aceite de editar/reabrir o apelido no Kids e o acesso autenticado não equipe; a sessão disponível está sem login.
-- [ ] Publicar o complemento de orçamento da voz: PR306, lote compartilhado 12, fonte 9b2125d01; qualificação/tipos dirigidos aprovados, CI integral pendente.
+- [ ] Concluir aceite de editar/reabrir o apelido no Kids e o acesso autenticado não equipe; sessão autenticada confirmada no recibo kids-sessao-aceite.json, ação de editar ainda pendente.
+- [x] Publicar o complemento de orçamento da voz: PR306 integrado em 6e5a593af; lote 12 e concorrência 4, CI 13/13 e configuração aprovados, onda Admin 46361916726 concluída.
 
 ## CT03 — terminar a funcionalidade, antes de preparar conteúdo
 
 Não basta retirar a recusa do teste ou trocar o armazenamento por outro. O host e os contratos de rascunho/entrega precisam transportar um documento regional completo e suas dependências sem perda.
 
 - [x] Inventariar fronteiras Admin → configuração do bloco → PintaLesson → persistência do bloco → rascunho da conta → entrega/revisão → retomada.
-- [ ] Reutilizar leitor, escritor, capturas e persistência regionais existentes. Manter um único caminho novo de autoria, com leitura compatível para os dados anteriores.
-- [ ] Preservar isolamento por bloco, perfil e público; idempotência, referências às peças/mapas e confirmação antes de substituir dados locais.
-- [ ] Qualificar tamanho, versões, integridade e leitura em outro contexto sem dados locais, sem ampliar tetos apenas para fazer o caso passar.
-- [ ] Exercitar conflito entre abas, falhas de gravação, página antiga e recuperação, preservando rascunhos e entregas existentes.
+- [x] Reutilizar leitor, escritor, capturas e persistência regionais existentes. Manter um único caminho novo de autoria, com leitura compatível para os dados anteriores.
+- [x] Preservar isolamento por bloco, perfil e público; idempotência, referências às peças/mapas e confirmação antes de substituir dados locais.
+- [x] Qualificar tamanho, versões, integridade e leitura em outro contexto sem dados locais, sem ampliar tetos apenas para fazer o caso passar.
+- [x] Exercitar conflito entre abas, falhas de gravação, página antiga e recuperação, preservando rascunhos e entregas existentes.
 - [ ] Provar por fixtures técnicas criar/abrir → editar → salvar na conta → reabrir → entregar → retomar. Não editar aulas reais nem conceder progresso.
 - [ ] Atualizar os testes que hoje documentam a recusa somente após a integração completa; manter contraprovas de documentos incompatíveis.
 - [ ] Executar CI, integrar, publicar e registrar aceite técnico. Publicar aulas que usem a capacidade continua na LG03, ao final.
