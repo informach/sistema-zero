@@ -153,12 +153,16 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
             'Uma cópia guardada ainda usa peças deste desenho. Confira a recuperação antes de substituir.',
           )
       }
-    const writes: LocalAssetTransition<Asset>[] = document.assets.map((asset) => ({
-      id: asset.id,
-      before: snapshot.assets.get(asset.id) ?? null,
-      beforeRevision: snapshot.documents.get(asset.id)?.revision ?? null,
-      after: asset,
-    }))
+    const writes: LocalAssetTransition<Asset>[] = document.assets
+      .filter((asset) =>
+        !snapshot.documents.has(asset.id) ||
+        !pintaValuesEqual(snapshot.assets.get(asset.id), asset))
+      .map((asset) => ({
+        id: asset.id,
+        before: snapshot.assets.get(asset.id) ?? null,
+        beforeRevision: snapshot.documents.get(asset.id)?.revision ?? null,
+        after: asset,
+      }))
     writes.push(
       ...removed.map((id) => ({
         id,
@@ -180,7 +184,11 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
       value.assets.some((asset) => !targets.has(asset.id))
     )
       throw new PintaLocalStorageError('Não consegui isolar todas as peças desta atividade.')
-    return { value, snapshot: next, changedIds: writes.map((change) => change.id) }
+    return {
+      value,
+      snapshot: next,
+      changedIds: [...new Set([document.rootId, ...writes.map((change) => change.id)])],
+    }
   }
   return {
     capture: () =>
