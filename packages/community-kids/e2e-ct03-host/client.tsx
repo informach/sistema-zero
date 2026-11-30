@@ -21,18 +21,21 @@ const setup: {
   content: StudioBlock
 } = await (await fetch('/setup' + location.search)).json()
 const request = globalThis.fetch.bind(globalThis)
-globalThis.fetch = (input, init) => {
-  const url = new URL(input instanceof Request ? input.url : String(input), location.href)
-  if (url.origin === 'https://ct03-storage.test')
-    return request(new URL(url.pathname, location.origin), init)
-  if (url.origin !== location.origin || !url.pathname.startsWith('/api/'))
-    return request(input, init)
-  const headers = new Headers(
-    init?.headers ?? (input instanceof Request ? input.headers : undefined),
-  )
-  headers.set('x-ct03-owner', setup.owner)
-  return request(input, { ...init, headers })
-}
+globalThis.fetch = Object.assign(
+  (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    const url = new URL(input instanceof Request ? input.url : String(input), location.href)
+    if (url.origin === 'https://ct03-storage.test')
+      return request(new URL(url.pathname, location.origin), init)
+    if (url.origin !== location.origin || !url.pathname.startsWith('/api/'))
+      return request(input, init)
+    const headers = new Headers(
+      init?.headers ?? (input instanceof Request ? input.headers : undefined),
+    )
+    headers.set('x-ct03-owner', setup.owner)
+    return request(input, { ...init, headers })
+  },
+  globalThis.fetch,
+)
 const projectId = lessonStudioProjectId(setup.blockId, setup.owner)
 const namespace = 'lesson-' + setup.owner
 const sentinelNamespace = 'ct03-unrelated'
