@@ -74,12 +74,7 @@
     "sourceClientCases": 32,
     "bffGatewayCases": 86,
     "sql": "both passed",
-    "typesPassed": [
-      "pinta",
-      "admin",
-      "member-shell",
-      "community-kids"
-    ],
+    "typesPassed": ["pinta", "admin", "member-shell", "community-kids"],
     "remainingFailures": [
       "Cloud/host fixture root workspace import; corrected to existing relative path convention",
       "Members union narrowing before reading initialAsset; explicit check added",
@@ -349,11 +344,7 @@
       "native": 9,
       "regressions": 114,
       "png": 15,
-      "counterproofs": [
-        4,
-        2,
-        1
-      ],
+      "counterproofs": [4, 2, 1],
       "format": "success",
       "types": "all six success",
       "sql": "both success"

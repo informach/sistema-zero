@@ -158,7 +158,11 @@ finally:
     ray.close_window()
 `
 
-async function projectFor(extension: { id: string; version: string }, body: string, corruptAtRuntime = false) {
+async function projectFor(
+  extension: { id: string; version: string },
+  body: string,
+  corruptAtRuntime = false,
+) {
   const project = await pintaBrowser2dProject('pinta-regional-pgzero-fornecido')
   const { project: approved, environment } = await pythonEnvironmentFixture('pro', features)
   project.runtime = approved.runtime
@@ -174,9 +178,10 @@ async function projectFor(extension: { id: string; version: string }, body: stri
   const { project: regional } = await preparePythonProjectMaterials(project)
   // The 3D module-selection probe has no 2D material; exporting that regional
   // variant must be refused separately, rather than advertising a 2D module.
-  const validated = extension.id === RAYLIB_3D_EXTENSION.id
-    ? (await preparePythonProjectMaterials({ ...project, assets: [] })).project
-    : regional
+  const validated =
+    extension.id === RAYLIB_3D_EXTENSION.id
+      ? (await preparePythonProjectMaterials({ ...project, assets: [] })).project
+      : regional
   if (validated.kind !== 'pro') throw new Error('Projeto profissional esperado')
   return { project: validated, catalog: environment.catalog, source, regional }
 }
