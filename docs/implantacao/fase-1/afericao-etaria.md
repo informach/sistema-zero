@@ -150,10 +150,42 @@ indisponibilidade explícita; política substituída conserva a referência ante
 e informa regularização. O DTO não concede guarda, licença ou consentimento.
 Provas:32SQL/185asserções +16unidade/35, HTTP134/518 e Gateway2/79. Reviews-014
 registra o RED/GREEN da janela; revisão independente sem achados remanescentes.
-Tipagem e integração dessa nova leitura na tela manual ainda pendentes.
+SQL remoto46529077565 e navegador46529077712 passaram noc67; tipos identidade,
+aprendizagem e financeiro aprovados, interfaces ainda em execução na última
+consulta. Isso não confirma rollout do Auth.
+
+A ficha do membro na lente Kids oferece "Verificar idade" à administração.
+O alvo distingue conta do responsável e perfil da criança selecionada. A entrada
+conserva a pessoa e o comando originais durante uma pendência, mesmo ao trocar a
+seleção da ficha. A finalidade é explícita; a tela consulta o caso atual e mostra
+faixa declarada, situação na última consulta, regra vigente e referências da
+última avaliação. O DTO inclui horário da leitura para calcular a validade a
+partir do relógio do servidor, sem usar o relógio do navegador como origem.
+
+Registrar exige resultado, validade dentro da regra, resumo privado e confirmação
+de que a pessoa/regra foram conferidas e o procedimento realizado. Política,
+método e versão do cadastro vêm da consulta, sem campos de UUID editáveis. Uma
+nova revisão substitui as anteriores dessa finalidade; a tela explica isso antes
+da ação. A retirada exige motivo e informa regularização/preservação do histórico.
+Não copiar documento bruto, nascimento ou nota privada para outro serviço.
+
+As rotas BFF de caso/registro/retirada usam o Gateway e contratos estritos,
+correlação e cache privado. Declaração não é apresentada como revisão humana.
+Resposta perdida conserva a operação; reabrir pode localizar o registro pelo
+operador/chave, e conferir repete o mesmo comando. A barra de retomada independe
+da política atual para permitir receber um conflito conclusivo depois de sua
+retirada. A fonte continua revalidando todos os requisitos; não há aprovação
+automática nem concessão de guarda por uma confirmação etária.
+
+Provas da UI/BFF de políticas e avaliações:27testes/160asserções. A composição
+existente da ficha passou em processo isolado; SQL/unidade48/220 passaram após
+acrescentar readAt. Reviews-015 registra um achado corrigido com RED/GREEN e
+revisão independente limpa. A prova de navegador foi ampliada com formulário
+manual, cinco larguras, perda de resposta e retirada. Qualificação desse novo
+recorte no GitHub e inspeção das imagens ainda pendentes.
 
 Faltam o registro da declaração pelo responsável real na criação, o leitor atual
-ligado aos consumidores, interface das avaliações manuais, regularização
+ligado aos consumidores, qualificação integrada das avaliações manuais, regularização
 familiar, integração de admissão e transferência manual com duas aprovações.
 O registro etário não substitui as provas próprias de guarda ou consentimento.
 Reversão operacional: manter consumidores desligados e conservar o ledger;

@@ -1,5 +1,7 @@
 import 'server-only'
 import {
+  AgeAssessmentReviewSchema,
+  AgeQualificationSelectionSchema,
   AssurancePolicyDocumentSchema,
   AssurancePolicyFilterSchema,
   AssurancePolicyInspectionSchema,
@@ -7,11 +9,15 @@ import {
   AssurancePolicyPublicationReceiptSchema,
   CreateAssurancePolicyCommandSchema,
   PublishAssurancePolicyCommandSchema,
+  RecordAgeAssessmentCommandSchema,
+  RevokeAgeAssessmentCommandSchema,
   WithdrawAssurancePolicyCommandSchema,
 } from '@sistemazero/core/assurance'
+import { AgeAssuranceDecisionSchema } from '@sistemazero/core/family-identity'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { NextResponse } from 'next/server'
+import * as assessments from './age-assessments'
 import * as policies from './assurance-policies'
 import { forwardUpstream } from './forward'
 import type { GatewayResponse } from './gateway'
@@ -28,7 +34,7 @@ function error(code: string, message: string, status = 400) {
   return privateResponse(NextResponse.json({ error: { code, message } }, { status }))
 }
 function invalid() {
-  return error('VALIDATION_ERROR', 'Revise os campos das regras de verificação.')
+  return error('VALIDATION_ERROR', 'Revise os dados da verificação de idade.')
 }
 function scope(request: Request) {
   const values = new URL(request.url).searchParams.getAll('audience')
@@ -50,7 +56,7 @@ function validated<T>(
     if (parsed.success && matches(parsed.data))
       return privateResponse(NextResponse.json(parsed.data, { status: result.status }))
   }
-  return error('UPSTREAM_ERROR', 'Não conseguimos confirmar as regras de verificação.', 502)
+  return error('UPSTREAM_ERROR', 'Não conseguimos confirmar a verificação de idade.', 502)
 }
 async function body(
   request: Request,
@@ -166,5 +172,70 @@ export async function withdrawAssurancePolicy(request: Request, context: Context
       document.id === command.policyId &&
       document.bodySha256 === command.expectedBodySha256 &&
       document.state === 'withdrawn',
+  )
+}
+
+export async function reviewAgeAssessment(request: Request) {
+  const denied = scope(request)
+  if (denied) return denied
+  const params = new URL(request.url).searchParams
+  for (const key of params.keys())
+    if (
+      !['audience', 'subjectKind', 'subjectId', 'purpose'].includes(key) ||
+      params.getAll(key).length !== 1
+    )
+      return invalid()
+  const kind = params.get('subjectKind')
+  const selection = AgeQualificationSelectionSchema.safeParse({
+    purpose: params.get('purpose'),
+    subject:
+      kind === 'profile'
+        ? { kind, profileId: params.get('subjectId') }
+        : { kind, accountId: params.get('subjectId') },
+  })
+  if (!selection.success) return invalid()
+  const { subject, purpose } = selection.data
+  return validated(
+    await assessments.reviewAgeAssessment(subject, purpose, request.signal),
+    AgeAssessmentReviewSchema,
+    (result) =>
+      result.purpose === purpose && JSON.stringify(result.subject) === JSON.stringify(subject),
+  )
+}
+export async function recordAgeAssessment(request: Request) {
+  const denied = scope(request)
+  if (denied) return denied
+  const input = await body(request)
+  if (!input.ok) return input.response
+  const parsed = RecordAgeAssessmentCommandSchema.safeParse(input.value)
+  if (!parsed.success || parsed.data.outcome === 'declared') return invalid()
+  const command = parsed.data
+  return validated(
+    await assessments.recordAgeAssessment(command, request.signal),
+    AgeAssuranceDecisionSchema,
+    (result) =>
+      JSON.stringify(result.subject) === JSON.stringify(command.subject) &&
+      result.methodRef === command.methodRef &&
+      result.ageBand === command.ageBand &&
+      result.expiresAt === command.expiresAt &&
+      result.confidence === (command.outcome === 'verified' ? 'sufficient' : 'insufficient'),
+  )
+}
+export async function revokeAgeAssessment(
+  request: Request,
+  context: { params: Promise<{ assessmentId: string }> },
+) {
+  const denied = scope(request)
+  if (denied) return denied
+  const id = IdentityUuidSchema.safeParse((await context.params).assessmentId)
+  if (!id.success) return invalid()
+  const input = await body(request)
+  if (!input.ok) return input.response
+  const parsed = RevokeAgeAssessmentCommandSchema.safeParse(input.value)
+  if (!parsed.success || parsed.data.assessmentId !== id.data) return invalid()
+  return validated(
+    await assessments.revokeAgeAssessment(parsed.data, request.signal),
+    AgeAssuranceDecisionSchema,
+    (result) => result.id === id.data && result.state === 'revoked',
   )
 }

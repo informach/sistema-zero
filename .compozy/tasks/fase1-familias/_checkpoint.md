@@ -2,6 +2,18 @@
 
 ## Diretriz atual: execução sequencial
 
+**WIP pronto para publicar UI/BFF de avaliação manual na ficha Kids.** Core/Auth
+acrescentam apenas readAt no caso; serverage-assessments e3shims/BFFcorrelacionados;
+AgeAssessmentEntry/Dialog na fichaadministrativa. Não incluiGateway32linhasfamília.
+27/160(UI15+BFF12), composiçãoficha(wrapper) eSQL48/220 passaram; Biome14/sintaxe
+aprovados. RevisãoindependenteP2retomada sempolítica corrigido:RED0/1→GREEN27/160,
+reviews015. Barra pendente ficaforaform/caso econferecomandooriginal até409.
+Browserampliadoparaprontuário/snapshot/registro/retirada e5largurasaindaNÃOexecutado;
+publicar, acompanharCI e inspecionarimagens. Tipos/SQL/fontesregra no2f2669bforam
+aprovados. c67SQL46529077565SUCCESS eUI46529077712SUCCESS; tipos3gruposaprovados,
+interfacesaindaexecutandoúltimaconsulta. NenhumprodutorAuthnovoconfirmado (último8ad),
+nenhumapolítica/avaliaçãorealregistrada. SomenteP1-01fechada; P1-02continuaativa.
+
 **Pronto para publicar leitor de caso administrativo etário.** Core AgeAssessmentReview,
 Auth reviewSubject/GETadmin e Gateway GET exato preparados com DI existente.
 Compartilha fatos atuais com qualificador privado; sem DOB/notas/segredos no DTO.

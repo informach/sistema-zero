@@ -1,9 +1,12 @@
 import { beforeEach, expect, mock, test } from 'bun:test'
 import {
+  AgeAssessmentReviewSchema,
   AssurancePolicyDocumentSchema,
   CreateAssurancePolicyCommandSchema,
   type PublishAssurancePolicyCommand,
+  RecordAgeAssessmentCommandSchema,
 } from '@sistemazero/core/assurance'
+import { AgeAssuranceDecisionSchema } from '@sistemazero/core/family-identity'
 import type { CallOpts } from '../../src/server/gateway'
 
 mock.module('server-only', () => ({}))
@@ -203,4 +206,109 @@ test('erro do serviço mantém status e respostas sem contrato não viram sucess
     nextCursor: null,
   }
   expect((await root.GET(request(undefined, 'audience=kids&subjectKind=profile'))).status).toBe(502)
+})
+
+const ageRoot = await import('../../src/app/api/age-assessments/route')
+const ageReview = await import('../../src/app/api/age-assessments/review/route')
+const ageRevoke = await import('../../src/app/api/age-assessments/[assessmentId]/revoke/route')
+const subject = { kind: 'profile' as const, profileId: '99999999-9999-4999-8999-999999999999' }
+const ageCommand = RecordAgeAssessmentCommandSchema.parse({
+  requestId,
+  subject,
+  expectedProfileAgeVersion: 1,
+  policyId,
+  methodRef: '44444444-4444-4444-8444-444444444444',
+  outcome: 'verified',
+  ageBand: 'under_13',
+  expiresAt: '2026-11-30T12:10:00.000Z',
+  reviewNote: 'Procedimento sintético, sem dados pessoais reais.',
+})
+const assessment = AgeAssuranceDecisionSchema.parse({
+  id: '88888888-8888-4888-8888-888888888888',
+  subject,
+  purpose: 'educational_access',
+  methodRef: ageCommand.methodRef,
+  evidenceRef: '77777777-7777-4777-8777-777777777777',
+  policyVersion: 'test-v1',
+  state: 'confirmed',
+  confidence: 'sufficient',
+  ageBand: 'under_13',
+  assessedAt: '2026-11-30T12:00:00.000Z',
+  expiresAt: ageCommand.expiresAt,
+  guardianAuthorityDecisionRef: null,
+})
+function ageCase() {
+  return AgeAssessmentReviewSchema.parse({
+    subject,
+    purpose: 'educational_access',
+    label: 'Perfil sintético',
+    readAt: '2026-11-30T12:00:00.000Z',
+    profileAgeVersion: 1,
+    declaredAgeBand: 'under_13',
+    policy: null,
+    qualification: { status: 'temporarily_unavailable', reason: 'policy_unavailable' },
+    latest: null,
+  })
+}
+
+test('caso etário repassa sujeito/finalidade explícitos e recusa resposta de outra pessoa', async () => {
+  responseBody = ageCase()
+  const query = `audience=kids&subjectKind=profile&subjectId=${subject.profileId}&purpose=educational_access`
+  const result = await ageReview.GET(request(undefined, query))
+  expect(result.status).toBe(200)
+  expect(result.headers.get('cache-control')).toBe('private, no-store')
+  expect(calls[0]?.path).toBe('/auth/admin/age-assessments/review')
+  expect(calls[0]?.options.query).toEqual({
+    subjectKind: 'profile',
+    subjectId: subject.profileId,
+    purpose: 'educational_access',
+  })
+  responseBody = { ...ageCase(), subject: { kind: 'profile', profileId: operatorId } }
+  expect((await ageReview.GET(request(undefined, query))).status).toBe(502)
+  responseBody = ageCase()
+  expect((await ageReview.GET(request(undefined, `${query}&actorId=${operatorId}`))).status).toBe(
+    400,
+  )
+  expect(
+    (await ageReview.GET(request(undefined, `${query}&purpose=guardian_transfer`))).status,
+  ).toBe(400)
+  expect(
+    (await ageReview.GET(request(undefined, query.replace('audience=kids', 'audience=adult'))))
+      .status,
+  ).toBe(400)
+})
+
+test('registro manual mantém comando e só confirma sujeito, método, faixa, confiança e validade correlacionados', async () => {
+  responseBody = assessment
+  expect((await ageRoot.POST(request(ageCommand))).status).toBe(200)
+  expect(calls[0]?.path).toBe('/auth/admin/age-assessments')
+  expect(calls[0]?.options.body).toEqual(ageCommand)
+  for (const patch of [
+    { subject: { kind: 'profile', profileId: operatorId } },
+    { methodRef: operatorId },
+    { ageBand: '13_to_15' },
+    { expiresAt: '2026-11-30T12:11:00.000Z' },
+    { state: 'inconclusive', confidence: 'insufficient' },
+  ]) {
+    responseBody = { ...assessment, ...patch }
+    expect((await ageRoot.POST(request(ageCommand))).status).toBe(502)
+  }
+  expect((await ageRoot.POST(request({ ...ageCommand, role: 'admin' }))).status).toBe(400)
+  expect((await ageRoot.POST(request({ ...ageCommand, outcome: 'declared' }))).status).toBe(400)
+})
+
+test('retirada manual exige alvo correlacionado e conserva o motivo/nonce', async () => {
+  const input = { requestId, assessmentId: assessment.id, reason: 'incorrect_evidence' }
+  responseBody = { ...assessment, state: 'revoked' }
+  const ctx = { params: Promise.resolve({ assessmentId: assessment.id }) }
+  expect((await ageRevoke.POST(request(input), ctx)).status).toBe(200)
+  expect(calls[0]?.options.body).toEqual({ requestId, reason: 'incorrect_evidence' })
+  expect(calls[0]?.path).toBe(`/auth/admin/age-assessments/${assessment.id}/revoke`)
+  responseBody = assessment
+  expect((await ageRevoke.POST(request(input), ctx)).status).toBe(502)
+  responseBody = { ...assessment, id: operatorId, state: 'revoked' }
+  expect((await ageRevoke.POST(request(input), ctx)).status).toBe(502)
+  expect((await ageRevoke.POST(request({ ...input, assessmentId: operatorId }), ctx)).status).toBe(
+    400,
+  )
 })

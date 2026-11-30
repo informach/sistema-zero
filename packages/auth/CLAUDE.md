@@ -39,7 +39,9 @@ operador atual, tipo/sujeito/finalidade explícitos, snapshot readonly e janela2
 contada ANTES da primeira consulta. Core AgeAssessmentReview não contém DOB,
 nota privada ou segredo. Reusa fatos/qualificador;32SQL/185 +16unit/35 passaram,
 HTTP134/518 e Gateway2/79. Não confundir faixa declarada com avaliação confirmada.
-UI manual e consumidor da criação ainda pendentes. Ver reviews-014.
+UI manual/BFF na ficha Kids integrados em código e em qualificação remota;
+consumidor da criação ainda pendente. readAt vem do snapshot servidor e não
+concede autorização nova. Ver reviews-014/015 e runbook.
 
 `members-profile-capacity.gateway.ts` e a porta ProfileCapacityGateway estão preparados
 SEM DI/worker: credencial dedicada de admissão, corpo durável e recibo correlacionado

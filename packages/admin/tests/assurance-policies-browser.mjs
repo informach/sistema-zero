@@ -43,6 +43,63 @@ let head = null,
   losePublishReply = true,
   loseWithdrawReply = true,
   conflict = true
+let casePolicy,
+  caseAssessment = null,
+  caseCommand = null,
+  loseAssessmentReply = true,
+  loseAssessmentWithdrawal = true
+const caseSubject = { kind: 'profile', profileId: '99999999-9999-4999-8999-999999999999' }
+function manualCase() {
+  if (!casePolicy) {
+    const source = [...documents.values()][0]
+    assert(source, 'A política sintética anterior precisa estar preparada.')
+    const id = randomUUID()
+    casePolicy = {
+      ...structuredClone(source),
+      id,
+      policyVersion: 'teste-manual-v1',
+      state: 'published',
+      methods: source.methods.map((method) => ({ id: randomUUID(), kind: method.kind })),
+      publication: {
+        id: randomUUID(),
+        requestId: randomUUID(),
+        policyId: id,
+        bodySha256: source.bodySha256,
+        reviewedBy: operatorId,
+        reviewedAt: timestamp,
+        previousPolicyId: null,
+      },
+    }
+  }
+  const readAt = new Date().toISOString()
+  return {
+    subject: caseSubject,
+    purpose: 'educational_access',
+    label: 'Criança da prova visual',
+    readAt,
+    profileAgeVersion: 1,
+    declaredAgeBand: 'under_13',
+    policy: casePolicy,
+    qualification: !caseAssessment
+      ? { status: 'regularization_required', reason: 'missing' }
+      : caseAssessment.state === 'revoked'
+        ? { status: 'regularization_required', reason: 'revoked' }
+        : {
+            status: 'confirmed',
+            assessment: caseAssessment,
+            validUntil: new Date(Date.parse(readAt) + 2000).toISOString(),
+          },
+    latest: caseAssessment
+      ? {
+          assessment: caseAssessment,
+          policyId: casePolicy.id,
+          profileAgeVersion: 1,
+          recordedBy: operatorId,
+          requestId: caseCommand.requestId,
+        }
+      : null,
+  }
+}
 let server, browser, page
 try {
   execFileSync(
@@ -72,6 +129,55 @@ try {
       const body = raw ? JSON.parse(raw) : null
       requests.push({ path: url.pathname, method: req.method, body })
       assert.equal(url.searchParams.get('audience'), 'kids')
+      if (url.pathname === '/api/age-assessments/review') {
+        assert.equal(url.searchParams.get('subjectKind'), 'profile')
+        assert.equal(url.searchParams.get('subjectId'), caseSubject.profileId)
+        assert.equal(url.searchParams.get('purpose'), 'educational_access')
+        return send(manualCase())
+      }
+      if (url.pathname === '/api/age-assessments') {
+        assert.deepEqual(body.subject, caseSubject)
+        assert.equal(body.expectedProfileAgeVersion, 1)
+        assert.equal(body.policyId, casePolicy.id)
+        assert.equal(
+          body.methodRef,
+          casePolicy.methods.find((method) => method.kind === 'manual_age_review').id,
+        )
+        assert.equal(body.outcome, 'verified')
+        if (!caseAssessment) {
+          caseCommand = body
+          caseAssessment = {
+            id: randomUUID(),
+            subject: caseSubject,
+            purpose: 'educational_access',
+            methodRef: body.methodRef,
+            evidenceRef: randomUUID(),
+            policyVersion: casePolicy.policyVersion,
+            state: 'confirmed',
+            confidence: 'sufficient',
+            ageBand: body.ageBand,
+            assessedAt: new Date().toISOString(),
+            expiresAt: body.expiresAt,
+            guardianAuthorityDecisionRef: null,
+          }
+        } else assert.deepEqual(body, caseCommand)
+        if (loseAssessmentReply) {
+          loseAssessmentReply = false
+          return send({ error: { code: 'UNAVAILABLE' } }, 503)
+        }
+        return send(caseAssessment, 201)
+      }
+      if (url.pathname.startsWith('/api/age-assessments/') && url.pathname.endsWith('/revoke')) {
+        assert.equal(url.pathname, `/api/age-assessments/${caseAssessment.id}/revoke`)
+        assert.equal(body.assessmentId, caseAssessment.id)
+        assert.equal(body.reason, 'incorrect_evidence')
+        caseAssessment.state = 'revoked'
+        if (loseAssessmentWithdrawal) {
+          loseAssessmentWithdrawal = false
+          return send({ error: { code: 'UNAVAILABLE' } }, 503)
+        }
+        return send(caseAssessment)
+      }
       if (url.pathname === '/api/assurance-policies' && req.method === 'GET') {
         if (failLoad) {
           failLoad = false
@@ -292,6 +398,48 @@ try {
   assert.equal(requests.length, beforeLens)
   await page.getByRole('button', { name: 'Abrir Comunidade dos Criadores', exact: true }).click()
   await page.getByRole('button', { name: 'Revisar regras', exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Verificar idade', exact: true }).click()
+  await dialog
+    .getByLabel('Finalidade da avaliação', { exact: true })
+    .selectOption('educational_access')
+  await dialog.getByText('Criança da prova visual', { exact: true }).waitFor()
+  assert.equal(
+    await dialog.getByRole('button', { name: 'Registrar avaliação', exact: true }).isDisabled(),
+    true,
+  )
+  await dialog.getByLabel('Resultado da revisão', { exact: true }).selectOption('verified')
+  await dialog.getByLabel('Validade em minutos', { exact: true }).fill('10')
+  await dialog
+    .getByLabel('Resumo privado da revisão', { exact: true })
+    .fill('Procedimento sintético para a prova da interface, sem documento ou pessoa reais.')
+  await dialog.getByRole('checkbox', { name: /Conferi a pessoa/ }).check()
+  await capture('avaliacao')
+  await dialog.getByRole('button', { name: 'Registrar avaliação', exact: true }).click()
+  await dialog.getByRole('alert').waitFor()
+  assert.equal(await dialog.getByLabel('Resultado da revisão', { exact: true }).isDisabled(), true)
+  await dialog.getByRole('button', { name: 'Fechar', exact: true }).last().click()
+  await page.getByRole('button', { name: 'Conferir avaliação pendente', exact: true }).click()
+  await dialog
+    .getByText('O registro foi localizado. Confira a situação atual abaixo.', { exact: true })
+    .waitFor()
+  assert.equal(
+    requests.filter((item) => item.path === '/api/age-assessments' && item.method === 'POST')
+      .length,
+    1,
+  )
+  await dialog.getByLabel('Motivo da retirada', { exact: true }).selectOption('incorrect_evidence')
+  await dialog.getByRole('button', { name: 'Retirar avaliação', exact: true }).click()
+  await dialog.getByRole('alert').waitFor()
+  await dialog.getByRole('button', { name: 'Conferir retirada', exact: true }).click()
+  await dialog
+    .getByText('Retirada confirmada. O histórico foi preservado.', { exact: true })
+    .waitFor()
+  const assessmentWithdrawals = requests.filter(
+    (item) => item.path.startsWith('/api/age-assessments/') && item.path.endsWith('/revoke'),
+  )
+  assert.equal(assessmentWithdrawals.length, 2)
+  assert.deepEqual(assessmentWithdrawals[0].body, assessmentWithdrawals[1].body)
+  await dialog.getByRole('button', { name: 'Fechar', exact: true }).last().click()
   const theme = await page.evaluate(() => ({
     background: getComputedStyle(document.body).backgroundColor,
     primary: getComputedStyle(document.documentElement).getPropertyValue('--primary'),
@@ -306,7 +454,7 @@ try {
   )
   assert.deepEqual(errors, [])
   console.log(
-    'OK: Console real, regras estruturadas, revisão explícita, CAS, retomada de três comandos, cinco larguras e isolamento de lente.',
+    'OK: Console real, regras estruturadas, revisão explícita, CAS, retomada de três comandos, cinco larguras, avaliação manual e isolamento de lente.',
   )
 } catch (cause) {
   if (page) {

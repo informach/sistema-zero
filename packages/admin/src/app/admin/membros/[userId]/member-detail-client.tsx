@@ -34,6 +34,7 @@ import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { copyToClipboard } from '@/app/admin/notas-fiscais/copy-to-clipboard'
+import { AgeAssessmentEntry } from '@/app/admin/verificacao-de-idade/age-assessment-entry'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { GrantAccessDialog } from '@/components/admin/grant-access-dialog'
 import { usePlatform } from '@/components/admin/platform-provider'
@@ -448,6 +449,19 @@ export function MemberDetailClient({
             </div>
           ) : null}
 
+          {canWrite && platform === 'kids' && learner ? (
+            <div className="flex justify-end">
+              <AgeAssessmentEntry
+                key={currentUser.id}
+                operatorId={currentUser.id}
+                subject={
+                  learner.kind === 'child'
+                    ? { kind: 'profile', profileId: learner.id }
+                    : { kind: 'account', accountId: userId }
+                }
+              />
+            </div>
+          ) : null}
           {tab === 'overview' && learner ? (
             <OverviewTab
               detail={detail}

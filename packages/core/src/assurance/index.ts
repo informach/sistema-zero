@@ -291,6 +291,7 @@ export const AgeAssessmentReviewSchema = z
     subject: AssuranceSubjectSchema,
     purpose: AssurancePurposeSchema,
     label: z.string().trim().min(1).max(300),
+    readAt: InstantSchema,
     profileAgeVersion: VersionSchema.nullable(),
     declaredAgeBand: AssuranceAgeBandSchema.nullable(),
     policy: AssurancePolicyDocumentSchema.nullable(),

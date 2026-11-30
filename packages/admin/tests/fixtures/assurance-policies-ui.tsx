@@ -1,6 +1,7 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import {
+  AgeAssessmentReviewSchema,
   type AssurancePolicyDocument,
   AssurancePolicyDocumentSchema,
   type AssurancePolicyInspection,
@@ -8,7 +9,10 @@ import {
   CreateAssurancePolicyCommandSchema,
   type PublishAssurancePolicyCommand,
   PublishAssurancePolicyCommandSchema,
+  type RecordAgeAssessmentCommand,
+  RecordAgeAssessmentCommandSchema,
 } from '@sistemazero/core/assurance'
+import { AgeAssuranceDecisionSchema } from '@sistemazero/core/family-identity'
 
 if (typeof document === 'undefined') GlobalRegistrator.register({ url: 'http://admin.test/' })
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -350,4 +354,213 @@ test('seletores têm rótulos próprios sem incorporar o texto das opções', as
   for (const title of ['Finalidade', 'Quem será avaliado', 'Quando a avaliação for inconclusiva'])
     expect(labeled(title).labels?.[0]?.textContent?.trim()).toBe(title)
   expect(f.commands).toHaveLength(0)
+})
+
+const { AgeAssessmentEntry } = await import(
+  '../../src/app/admin/verificacao-de-idade/age-assessment-entry'
+)
+const subject = { kind: 'profile' as const, profileId: '99999999-9999-4999-8999-999999999999' }
+async function manualFixture(
+  options: {
+    loseFirst?: boolean
+    wrongSubject?: boolean
+    failRead?: boolean
+    withdrawPolicyAfterLoss?: boolean
+  } = {},
+) {
+  const commands: RecordAgeAssessmentCommand[] = []
+  const command = CreateAssurancePolicyCommandSchema.parse({
+    requestId: policyId,
+    purpose: 'educational_access',
+    subjectKind: 'profile',
+    policyVersion: 'test-v1',
+    rules: {
+      methods: ['manual_age_review'],
+      allowedAgeBands: ['under_13'],
+      maxValiditySeconds: 86400,
+      onInconclusive: 'deny',
+      rationale: 'Regra sintética aprovada somente para esta prova de comportamento.',
+    },
+  })
+  const policy = AssurancePolicyDocumentSchema.parse({
+    ...draft(command),
+    state: 'published',
+    publication: {
+      id: '55555555-5555-4555-8555-555555555555',
+      requestId: '33333333-3333-4333-8333-333333333333',
+      policyId,
+      bodySha256: draft(command).bodySha256,
+      reviewedBy: operatorId,
+      reviewedAt: '2026-11-30T12:01:00.000Z',
+      previousPolicyId: null,
+    },
+  })
+  let review = AgeAssessmentReviewSchema.parse({
+    subject,
+    purpose: 'educational_access',
+    label: 'Criança sintética',
+    readAt: '2026-11-30T12:02:00.000Z',
+    profileAgeVersion: 1,
+    declaredAgeBand: 'under_13',
+    policy,
+    qualification: { status: 'regularization_required', reason: 'missing' },
+    latest: null,
+  })
+  globalThis.fetch = new Proxy(originalFetch, {
+    async apply(_target, _receiver, [input, init]: Parameters<typeof originalFetch>) {
+      const path = String(input)
+      if (init?.method !== 'POST') {
+        expect(path).toContain(`subjectId=${subject.profileId}`)
+        return options.failRead
+          ? Response.json({ error: { code: 'UNAVAILABLE' } }, { status: 503 })
+          : Response.json(review)
+      }
+      expect(path).toBe('/api/age-assessments?audience=kids')
+      const cmd = RecordAgeAssessmentCommandSchema.parse(JSON.parse(String(init.body)))
+      commands.push(cmd)
+      if (options.withdrawPolicyAfterLoss && commands.length > 1)
+        return Response.json({ error: { code: 'AGE_ASSESSMENT_CONFLICT' } }, { status: 409 })
+      const assessment = AgeAssuranceDecisionSchema.parse({
+        id: '88888888-8888-4888-8888-888888888888',
+        subject: cmd.subject,
+        purpose: 'educational_access',
+        methodRef: cmd.methodRef,
+        evidenceRef: '77777777-7777-4777-8777-777777777777',
+        policyVersion: 'test-v1',
+        state: cmd.outcome === 'verified' ? 'confirmed' : 'inconclusive',
+        confidence: cmd.outcome === 'verified' ? 'sufficient' : 'insufficient',
+        ageBand: cmd.ageBand,
+        assessedAt: review.readAt,
+        expiresAt: cmd.expiresAt,
+        guardianAuthorityDecisionRef: null,
+      })
+      review = AgeAssessmentReviewSchema.parse({
+        ...review,
+        qualification:
+          cmd.outcome === 'verified'
+            ? { status: 'confirmed', assessment, validUntil: '2026-11-30T12:02:02.000Z' }
+            : { status: 'regularization_required', reason: 'inconclusive' },
+        latest: {
+          assessment,
+          policyId,
+          profileAgeVersion: 1,
+          recordedBy: operatorId,
+          requestId: cmd.requestId,
+        },
+      })
+      if (options.loseFirst && commands.length === 1) {
+        if (options.withdrawPolicyAfterLoss)
+          review = AgeAssessmentReviewSchema.parse({
+            ...review,
+            policy: null,
+            latest: null,
+            qualification: { status: 'temporarily_unavailable', reason: 'policy_unavailable' },
+          })
+        throw new TypeError('Resposta perdida após persistência.')
+      }
+      return Response.json(
+        options.wrongSubject
+          ? { ...assessment, subject: { kind: 'profile', profileId: operatorId } }
+          : assessment,
+        { status: 201 },
+      )
+    },
+  })
+  const view = await render(<AgeAssessmentEntry subject={subject} operatorId={operatorId} />)
+  await click(button('Verificar idade'))
+  await change('Finalidade da avaliação', 'educational_access')
+  return { commands, view }
+}
+async function fillManual() {
+  await change('Resultado da revisão', 'verified')
+  await change('Validade em minutos', '10')
+  await change(
+    'Resumo privado da revisão',
+    'Revisão humana sintética, sem documento real nesta prova.',
+  )
+  await click(
+    labeled('Conferi a pessoa, a finalidade e a regra vigente e realizei a revisão descrita.'),
+  )
+}
+
+test('revisão manual usa referências reais do caso e exige conferência explícita', async () => {
+  const f = await manualFixture()
+  expect(button('Registrar avaliação').disabled).toBe(true)
+  await fillManual()
+  await click(button('Registrar avaliação'))
+  expect(f.commands).toHaveLength(1)
+  expect(f.commands[0]).toMatchObject({
+    subject,
+    expectedProfileAgeVersion: 1,
+    policyId,
+    methodRef: '44444444-4444-4444-8444-444444444444',
+    expiresAt: '2026-11-30T12:12:00.000Z',
+    outcome: 'verified',
+  })
+  expect(document.body.textContent).toContain('Registro confirmado.')
+})
+
+test('resposta perdida mantém o comando manual ao repetir a confirmação', async () => {
+  const f = await manualFixture({ loseFirst: true })
+  await fillManual()
+  await click(button('Registrar avaliação'))
+  alertVisible()
+  expect(labeled('Resultado da revisão').closest('fieldset')?.disabled).toBe(true)
+  await click(button('Conferir registro'))
+  expect(f.commands).toHaveLength(2)
+  expect(f.commands[0]).toEqual(f.commands[1])
+})
+
+test('fechar e trocar a criança conserva o caso pendente original, recuperado por consulta', async () => {
+  const f = await manualFixture({ loseFirst: true })
+  await fillManual()
+  await click(button('Registrar avaliação'))
+  alertVisible()
+  await click(button('Fechar'))
+  await f.view.rerender(
+    <AgeAssessmentEntry
+      subject={{ kind: 'profile', profileId: operatorId }}
+      operatorId={operatorId}
+    />,
+  )
+  await click(button('Conferir avaliação pendente'))
+  expect(document.body.textContent).toContain('Criança sintética')
+  expect(document.body.textContent).toContain('O registro foi localizado.')
+  expect(f.commands).toHaveLength(1)
+})
+
+test('resposta de outra pessoa não confirma revisão manual', async () => {
+  await manualFixture({ wrongSubject: true })
+  await fillManual()
+  await click(button('Registrar avaliação'))
+  alertVisible()
+  expect(button('Conferir registro').disabled).toBe(false)
+  expect(labeled('Resultado da revisão').closest('fieldset')?.disabled).toBe(true)
+})
+
+test('falha de leitura não cria formulário manual nem finge ausência de avaliações', async () => {
+  const f = await manualFixture({ failRead: true })
+  alertVisible()
+  expect(document.body.textContent).not.toContain('Sem avaliação registrada')
+  expect(
+    [...document.querySelectorAll('button')].some(
+      (value) => value.textContent?.trim() === 'Registrar avaliação',
+    ),
+  ).toBe(false)
+  expect(f.commands).toHaveLength(0)
+})
+
+test('regra retirada não impede conferir o comando pendente original até receber conflito conclusivo', async () => {
+  const f = await manualFixture({ loseFirst: true, withdrawPolicyAfterLoss: true })
+  await fillManual()
+  await click(button('Registrar avaliação'))
+  alertVisible()
+  await click(button('Fechar'))
+  await click(button('Conferir avaliação pendente'))
+  expect(document.body.textContent).toContain('Sem regra vigente para esta finalidade')
+  await click(button('Conferir registro'))
+  expect(f.commands).toHaveLength(2)
+  expect(f.commands[0]).toEqual(f.commands[1])
+  expect(document.body.textContent).not.toContain('Registro confirmado.')
+  expect(button('Verificar idade').disabled).toBe(false)
 })

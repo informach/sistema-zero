@@ -507,6 +507,7 @@ export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
         const result = AgeAssessmentReviewSchema.parse({
           subject,
           purpose,
+          readAt: facts.at.toISOString(),
           label:
             facts.profile?.name ??
             `${facts.account?.firstName ?? ''} ${facts.account?.lastName ?? ''}`.trim(),
