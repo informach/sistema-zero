@@ -1,0 +1,37 @@
+{
+  "certificate": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "serial": "PREVIA-SEM-VALIDADE",
+    "studentName": "EXEMPLO - SEM VALIDADE",
+    "courseTitle": "Transformando o vilão em aliado",
+    "courseRef": "transformando-o-vilao-em-aliado",
+    "completedAt": "2026-11-30T15:00:00.000Z",
+    "issuedAt": "2026-11-30T15:00:00.000Z",
+    "revokedAt": null,
+    "workloadHours": 2
+  },
+  "config": {
+    "kind": "certificate",
+    "title": "Certificado de conclusão",
+    "bodyText": "Conheceu como usar a tela para criar e treinar habilidades cognitivas para a vida, com a participação da família.",
+    "introLine": "Certificamos que",
+    "accentColor": "#38204e",
+    "baseImageUrl": "https://cdn.sistemazero.com.br/admin/blocks/c797509c-5fad-4576-94fc-666f66713d8b.webp",
+    "coursePhrase": "concluiu o curso Transformando o vilão em aliado",
+    "signatures": [
+      {
+        "name": "Júlio Felipe",
+        "role": "company",
+        "imageUrl": "https://cdn.sistemazero.com.br/admin/course-publication/cf91909b6c7f1a2ab83755db62c66b8ff27367e229d03036947861ee37e5a695/file.webp"
+      },
+      {
+        "name": "Helena Oliveira",
+        "role": "instructor",
+        "credentials": "Engenheira de software",
+        "imageUrl": "https://cdn.sistemazero.com.br/admin/course-publication/13db18d1b9dee4439582e89c91eef47bf9c6d40804f67ab4ab038158bc7d7335/file.webp"
+      }
+    ]
+  },
+  "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+  "stage": "Candidate composed from existing production block; new uploaded background and existing official signatures; before publication"
+}
