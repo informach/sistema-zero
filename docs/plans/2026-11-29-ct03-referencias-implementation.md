@@ -8,7 +8,7 @@ A rota de entrega continua com pedidos pequenos. O documento inteiro usa o envel
 
 GalleryDeliveryService já tem reserva de geração, cópia, reautorização e retenção transacional. A tabela gallery_copy_attempts guarda um snapshot JSONB tipado, sem restrição SQL de formato; o worker de limpeza usa requestId e generation no prefixo. Generalizar esse contrato para cópias duráveis de aula, com uma união fechada de snapshot de galeria e de documento Pinta. A atividade de desenho continua sendo um bloco de desenho: não preencher gallery nem fingir uma seleção da galeria pessoal.
 
-O snapshot novo precisa conter requestId, copyGeneration, revisão de conteúdo do bloco, revisão da criação lesson-pinta, chave da cópia privada e metadados verificados (raiz, tipo, tamanho, hash, capacidade e impressão de conteúdo). Esses campos são construídos pelo servidor. O cliente fornece somente IDs/revisões do pedido e o recado. A criação origem deve pertencer à mesma conta, perfil, público e bloco, estar confirmada e corresponder à revisão escolhida.
+O snapshot pequeno contém requestId, copyGeneration, revisão de conteúdo do bloco e a referência da criação lesson-pinta (bloco, revisão, capacidade e chave da cópia privada). Esses campos são construídos pelo servidor. O commit lê a cópia real, confere raiz, tipo, tamanho e dependências e calcula sua impressão; não aceita esses metadados como prova enviada pelo cliente. A geração aceita permanece imutável e não recebe outra cópia após o commit. O cliente fornece somente IDs/revisões do pedido e o recado. A criação origem deve pertencer à mesma conta, perfil, público e bloco, estar confirmada e corresponder à revisão escolhida.
 
 ## 1. Validar a cópia real
 

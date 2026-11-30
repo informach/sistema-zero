@@ -16,25 +16,47 @@ export function pintaLessonDeliveryKey(
   requestId: string,
   generation: string,
 ): string {
-  if (![userId, blockId, requestId, generation].every(value => uuid.safeParse(value).success))
+  if (![userId, blockId, requestId, generation].every((value) => uuid.safeParse(value).success))
     throw new TypeError('A referência da cópia do desenho é inválida.')
-  return ['creations', userId, 'lesson-submissions', blockId, requestId, generation, 'pinta', 'document.gz'].join('/')
+  return [
+    'creations',
+    userId,
+    'lesson-submissions',
+    blockId,
+    requestId,
+    generation,
+    'pinta',
+    'document.gz',
+  ].join('/')
 }
 
-export const PintaLessonDeliverySchema = z.strictObject({
-  kind: z.literal('pinta-lesson-delivery'),
-  version: z.literal(1),
-  requestId: uuid,
-  copyGeneration: uuid,
-  blockRevision: z.string().min(1).max(32),
-  source,
-}).superRefine((value, context) => {
-  const parts = value.source.storageKey.split('/')
-  const owner = parts[1]
-  if (!owner || !uuid.safeParse(owner).success || value.source.storageKey !==
-    pintaLessonDeliveryKey(owner, value.source.itemId, value.requestId, value.copyGeneration))
-    context.addIssue({ code: 'custom', path: ['source', 'storageKey'], message: 'A chave não corresponde à geração da entrega.' })
-})
+export const PintaLessonDeliverySchema = z
+  .strictObject({
+    kind: z.literal('pinta-lesson-delivery'),
+    version: z.literal(1),
+    requestId: uuid,
+    copyGeneration: uuid,
+    blockRevision: z.string().min(1).max(32),
+    source,
+  })
+  .superRefine((value, context) => {
+    const parts = value.source.storageKey.split('/')
+    const owner = parts[1]
+    const validIds = [owner, value.source.itemId, value.requestId, value.copyGeneration].every(
+      (value) => uuid.safeParse(value).success,
+    )
+    if (
+      !owner ||
+      !validIds ||
+      value.source.storageKey !==
+        pintaLessonDeliveryKey(owner, value.source.itemId, value.requestId, value.copyGeneration)
+    )
+      context.addIssue({
+        code: 'custom',
+        path: ['source', 'storageKey'],
+        message: 'A chave não corresponde à geração da entrega.',
+      })
+  })
 
 export type PintaLessonDelivery = z.infer<typeof PintaLessonDeliverySchema>
 
@@ -50,6 +72,13 @@ export function pintaLessonDeliveryForOwner(
   if (!uuid.safeParse(owner.userId).success || !uuid.safeParse(owner.blockId).success) return null
   const parsed = PintaLessonDeliverySchema.safeParse(raw)
   if (!parsed.success || parsed.data.source.itemId !== owner.blockId) return null
-  return parsed.data.source.storageKey === pintaLessonDeliveryKey(owner.userId, owner.blockId, parsed.data.requestId, parsed.data.copyGeneration)
-    ? parsed.data : null
+  return parsed.data.source.storageKey ===
+    pintaLessonDeliveryKey(
+      owner.userId,
+      owner.blockId,
+      parsed.data.requestId,
+      parsed.data.copyGeneration,
+    )
+    ? parsed.data
+    : null
 }

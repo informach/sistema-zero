@@ -2,6 +2,9 @@ name: CT03 documento regional das aulas
 on:
   push:
     branches: ['feature/ct03-pinta-aulas-20261129']
+concurrency:
+  group: ct03-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 defaults:

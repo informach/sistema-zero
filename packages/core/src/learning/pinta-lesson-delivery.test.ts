@@ -1,5 +1,9 @@
 import { expect, test } from 'bun:test'
-import { isPintaLessonDelivery, pintaLessonDeliveryForOwner, pintaLessonDeliveryKey } from './pinta-lesson-delivery'
+import {
+  isPintaLessonDelivery,
+  pintaLessonDeliveryForOwner,
+  pintaLessonDeliveryKey,
+} from './pinta-lesson-delivery'
 
 const userId = '11111111-1111-4111-8111-111111111111'
 const blockId = '22222222-2222-4222-8222-222222222222'
@@ -11,7 +15,12 @@ const reference = () => ({
   requestId,
   copyGeneration: generation,
   blockRevision: 'revision-1',
-  source: { itemId: blockId, revision: 2, formatVersion: 8, storageKey: pintaLessonDeliveryKey(userId, blockId, requestId, generation) },
+  source: {
+    itemId: blockId,
+    revision: 2,
+    formatVersion: 8,
+    storageKey: pintaLessonDeliveryKey(userId, blockId, requestId, generation),
+  },
 })
 
 test('a referência pequena liga dono, bloco, pedido e geração da cópia', () => {
@@ -31,7 +40,8 @@ test('uma chave de galeria, criação mutável, geração anterior ou caminho fo
     item.source.storageKey.replace('/pinta/document.gz', '/drawing-2/project.gz'),
     item.source.storageKey.replace('/pinta/', '/../pinta/'),
     'https://example.test/' + item.source.storageKey,
-  ]) expect(isPintaLessonDelivery({ ...item, source: { ...item.source, storageKey } })).toBe(false)
+  ])
+    expect(isPintaLessonDelivery({ ...item, source: { ...item.source, storageKey } })).toBe(false)
 })
 
 test('documentos inline, campos desconhecidos, versões futuras e revisões inválidas não viram referência', () => {
@@ -46,6 +56,7 @@ test('documentos inline, campos desconhecidos, versões futuras e revisões inv�
     { ...item, requestId: '../outro' },
     { ...item, copyGeneration: 'invalida' },
     { ...item, source: { ...item.source, itemId: 'outro-bloco' } },
-  ]) expect(isPintaLessonDelivery(invalid)).toBe(false)
+  ])
+    expect(isPintaLessonDelivery(invalid)).toBe(false)
   expect(() => pintaLessonDeliveryKey('../outro', blockId, requestId, generation)).toThrow()
 })
