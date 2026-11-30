@@ -8,8 +8,10 @@ import {
   IdempotencyConflictError,
   IdempotencyInFlightError,
 } from '../../src/domain/payment/payment.errors'
+import { ProviderCreationEvidenceError } from '../../src/domain/ports/provider-creation-observation'
 import { ValidationError } from '../../src/domain/shared/errors'
 import { SubscriptionDataIncompleteError } from '../../src/domain/subscription/subscription.errors'
+import { ReconciliationWorker } from '../../src/infrastructure/workers/reconciliation-worker'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import {
   FakePixGateway,
@@ -92,6 +94,86 @@ describe('CreateSubscriptionService', () => {
     expect(observations).toEqual([{ status: 'PENDING', creation: 'EXECUTING' }])
   })
 
+  test('normal creation cannot count a paid first cycle when the provider reports another amount', async () => {
+    const create = gateway.createCardSubscription.bind(gateway)
+    gateway.createCardSubscription = async (input) => {
+      const result = await create(input)
+      if (!result.firstChargeId) throw new Error('Missing first provider charge')
+      gateway.creationChargeObservations.set(result.firstChargeId, {
+        providerPaymentId: result.firstChargeId,
+        localReference: input.subscriptionId,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: 1n,
+        status: 'PAID',
+        paidAt: new Date(),
+      })
+      return result
+    }
+    const view = await buildService({ subscriptions, payments, planRegistry, gateway }).execute(
+      baseCommand,
+    )
+    expect(view.cyclesCompleted).toBe(0)
+    expect([...payments.byId.values()].some((payment) => payment.status === 'PAID')).toBe(false)
+    expect(payments.outbox.some((event) => event.eventName === 'payment.paid')).toBe(false)
+  })
+
+  test('normal creation does not invent a first capture timestamp when the source omits it', async () => {
+    const create = gateway.createCardSubscription.bind(gateway)
+    gateway.createCardSubscription = async (input) => {
+      const result = await create(input)
+      if (!result.firstChargeId) throw new Error('Missing first provider charge')
+      gateway.creationChargeObservations.set(result.firstChargeId, {
+        providerPaymentId: result.firstChargeId,
+        localReference: input.subscriptionId,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: input.amount.amountInCents,
+        status: 'PAID',
+        paidAt: null,
+      })
+      return result
+    }
+    const view = await buildService({ subscriptions, payments, planRegistry, gateway }).execute(
+      baseCommand,
+    )
+    expect(view.cyclesCompleted).toBe(0)
+    expect([...payments.byId.values()].some((payment) => payment.status === 'PAID')).toBe(false)
+    const child = [...payments.byId.values()][0]
+    if (!child?.providerPaymentId || !view.providerSubscriptionId)
+      throw new Error('Missing durable first charge')
+    const cycles = new HandleSubscriptionNotificationService(
+      subscriptions,
+      payments,
+      gateway,
+      new InMemoryWebhookInbox(),
+      silentLogger,
+    )
+    await expect(
+      cycles.handleCycle({
+        subscriptionId: view.providerSubscriptionId,
+        chargeId: child.providerPaymentId,
+      }),
+    ).rejects.toBeInstanceOf(ProviderCreationEvidenceError)
+    const providerSubscriptionId = view.providerSubscriptionId
+    let reconciled = 0
+    await new ReconciliationWorker(payments, gateway, silentLogger, {
+      intervalMs: 1000,
+      batchSize: 10,
+      staleAfterMs: 0,
+      reconcileSubscriptionPayment: async (payment) => {
+        reconciled++
+        if (!payment.providerPaymentId) throw new Error('Missing external charge')
+        await cycles.handleCycle({
+          subscriptionId: providerSubscriptionId,
+          chargeId: payment.providerPaymentId,
+        })
+      },
+    }).tick()
+    expect(reconciled).toBe(1)
+    expect((await payments.findById(child.id))?.status).toBe('PENDING')
+  })
+
   test('a lost subscription response cannot create another subscription after the HTTP lease expires', async () => {
     const idempotency = new InMemoryIdempotencyStore()
     const service = buildService({ subscriptions, payments, planRegistry, gateway, idempotency })
@@ -105,6 +187,53 @@ describe('CreateSubscriptionService', () => {
     await service.execute(baseCommand).catch(() => {})
     expect(gateway.subscriptionCreatedCount).toBe(1)
     expect(subscriptions.byId.size).toBe(1)
+  })
+
+  test('pending initial charge is reconciled through the canonical handler and counts its real cycle once', async () => {
+    gateway.firstChargeStatus = 'PENDING'
+    gateway.subscriptionStatus = 'PENDING'
+    const view = await buildService({ subscriptions, payments, planRegistry, gateway }).execute(
+      baseCommand,
+    )
+    const child = [...payments.byId.values()][0]
+    if (!child?.providerPaymentId || !view.providerSubscriptionId)
+      throw new Error('Missing first charge identity')
+    const providerSubscriptionId = view.providerSubscriptionId
+    gateway.creationChargeObservations.set(child.providerPaymentId, {
+      providerPaymentId: child.providerPaymentId,
+      localReference: view.id,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: 1000n,
+      status: 'PAID',
+      paidAt: new Date(),
+    })
+    const cycles = new HandleSubscriptionNotificationService(
+      subscriptions,
+      payments,
+      gateway,
+      new InMemoryWebhookInbox(),
+      silentLogger,
+    )
+    const worker = new ReconciliationWorker(payments, gateway, silentLogger, {
+      intervalMs: 1000,
+      batchSize: 10,
+      staleAfterMs: 0,
+      reconcileSubscriptionPayment: async (payment) => {
+        if (!payment.providerPaymentId) throw new Error('Missing external charge')
+        await cycles.handleCycle({
+          subscriptionId: providerSubscriptionId,
+          chargeId: payment.providerPaymentId,
+        })
+      },
+    })
+    await worker.tick()
+    await worker.tick()
+    expect((await payments.findById(child.id))?.status).toBe('PAID')
+    expect((await subscriptions.findById(view.id))?.cyclesCompleted).toBe(1)
+    expect(
+      subscriptions.outbox.filter((event) => event.eventName === 'subscription.charge_paid'),
+    ).toHaveLength(1)
   })
 
   test('review009: consumer não injeta operação na assinatura antes de qualquer efeito', async () => {
@@ -460,6 +589,21 @@ describe('HandleSubscriptionNotificationService (ciclos)', () => {
     providerSubId = view.providerSubscriptionId as string
 
     inbox = new InMemoryWebhookInbox()
+    // Explicit source observations for provider-generated recurring invoices in this fixture.
+    const read = gateway.getCardCharge.bind(gateway)
+    gateway.observeCreatedCharge = async ({ id }) => {
+      const charge = await read(id)
+      return {
+        providerPaymentId: charge.providerPaymentId,
+        localReference: subId,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: charge.amountInCents,
+        status: charge.status,
+        paidAt: charge.paidAt ?? null,
+        failureReason: charge.failureReason,
+      }
+    }
     handler = new HandleSubscriptionNotificationService(
       subscriptions,
       payments,

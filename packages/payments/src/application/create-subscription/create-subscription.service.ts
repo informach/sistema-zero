@@ -22,7 +22,7 @@ import { Money } from '../../domain/value-objects/money'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { type SubscriptionView, toSubscriptionView } from '../mappers/subscription-view'
 import { markPaymentNotCreated } from '../payment-creation-outcome'
-import { buildCyclePayment } from '../subscription/cycle-payment'
+import { confirmInitialCharge } from './confirm-initial-charge'
 import type { CreateSubscriptionCommand } from './create-subscription.command'
 import type { FirstChargeSetupService } from './first-charge-setup.service'
 import { PlanChangeCreditService } from './plan-change-credit.service'
@@ -370,25 +370,19 @@ export class CreateSubscriptionService {
     subscription.registerProviderSubscription(created.providerSubscriptionId)
     if (created.status === 'ACTIVE') subscription.activate()
 
-    // 1ª cobrança (quando a resposta de criação a expõe): cria o pagamento-ciclo
-    // síncrono (como o cartão avulso) e sincroniza a assinatura. Os ciclos seguintes
-    // vêm pelo handler de notificação. `recordCharge` é idempotente por chargeId.
-    let cyclePayment: ReturnType<typeof buildCyclePayment> | undefined
-    if (created.firstChargeId) {
-      const firstStatus = created.firstChargeStatus ?? 'PENDING'
-      cyclePayment = buildCyclePayment({
-        subscription,
-        chargeId: created.firstChargeId,
-        status: firstStatus,
-      })
-      if (firstStatus === 'PAID') {
-        subscription.activate()
-        subscription.recordCharge(created.firstChargeId)
-      }
-    }
-
+    // Retain the parent and first charge identity before consulting the actual settlement.
     await this.subscriptions.save(subscription)
-    if (cyclePayment) await this.payments.save(cyclePayment)
+    const cyclePayment = created.firstChargeId
+      ? await confirmInitialCharge({
+          subscription,
+          chargeId: created.firstChargeId,
+          payments: this.payments,
+          subscriptions: this.subscriptions,
+          provider: this.gateway,
+          logger: this.logger,
+        })
+      : null
+    subscription = await this.requiredSubscription(subscription.id)
 
     this.logger.info('subscription.created', {
       subscriptionId: subscription.id,

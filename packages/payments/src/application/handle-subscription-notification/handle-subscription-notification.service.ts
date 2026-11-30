@@ -9,6 +9,7 @@ import { ValidationError } from '../../domain/shared/errors'
 import { Money } from '../../domain/value-objects/money'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
+import { readSettlementCharge } from '../settlement/read-settlement-charge'
 import { buildCyclePayment } from '../subscription/cycle-payment'
 import { subscriptionCycleAccess } from '../subscription-recovery/subscription-period'
 
@@ -80,7 +81,9 @@ export class HandleSubscriptionNotificationService {
 
     const observedAt = new Date(this.clock())
     const chargeAmount = subscription.chargeAmount(chargeId)
-    const charge = await this.gateway.getCardCharge(chargeId)
+    const charge = subscription.providerCreation
+      ? await readSettlementCharge(this.gateway, { method: 'CREDIT_CARD', id: chargeId })
+      : await this.gateway.getCardCharge(chargeId)
     if (charge.providerPaymentId !== chargeId) {
       throw new ValidationError('Provedor retornou outra cobrança na confirmação do ciclo')
     }

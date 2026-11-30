@@ -84,6 +84,21 @@ describe('SubscriptionReconciliationWorker', () => {
     ).execute(command)
     const stored = await subscriptions.findById(created.id)
     providerSubscriptionId = stored?.providerSubscriptionId ?? ''
+    // These recurring invoices come from the fixture's configured provider history/read model.
+    const read = gateway.getCardCharge.bind(gateway)
+    gateway.observeCreatedCharge = async ({ id }) => {
+      const charge = await read(id)
+      return {
+        providerPaymentId: charge.providerPaymentId,
+        localReference: null,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: charge.amountInCents,
+        status: charge.status,
+        paidAt: charge.paidAt ?? null,
+        failureReason: charge.failureReason,
+      }
+    }
     cycles = new HandleSubscriptionNotificationService(
       subscriptions,
       payments,

@@ -83,3 +83,17 @@ O serviço somente confirma o vínculo e conserva PENDING, sem PAID, ativação 
 Revisão: 17 testes de aplicação, 103 assertivas, incluindo os três métodos, campos divergentes, ausência de envio, resposta vencida e estorno concorrente. Um mutante retirando a comparação do valor foi recusado pelos três casos; a guarda foi restaurada e os 17 passaram. PostgreSQL real: 16 testes, 78 assertivas no arquivo de criação. Duas conexões leem fora de locks de rede, somente uma associa e a outra reconhece o vínculo; o estado permanece PENDING, sem evento pago ou nova versão financeira.
 
 Este checkpoint não conclui a etapa B: reserva prévia do txid nos produtores, recuperação pelos handlers, confirmação estrita do primeiro ciclo, fila de notificações e diagnóstico ainda serão ligados. A configuração de observações no fake é explícita; a prova SQL é de identidade/atomicidade, sem usar uma matrícula de teste como autorização real.
+
+## Etapa 5, recibo inicial e reconciliação revisados
+
+Dois testes vermelhos reproduziram a assinatura comum contando o primeiro ciclo PAID mesmo com valor divergente ou data ausente na fonte. `confirmInitialCharge` agora conserva o pai e o filho PENDING antes da consulta estrita do ID efetivamente devolvido pela criação. Só grava PAID depois de conferir ID, método, moeda, valor e data; depois confirma o ledger pelo `recordPaidCycle` canônico. Não seleciona a primeira cobrança pela ordem do histórico. Falha de consulta conserva a identidade para acompanhamento; releitura preserva estorno ou outro resultado concorrente.
+
+A revisão encontrou que os caminhos seguintes poderiam desfazer essa proteção usando o leitor histórico. O handler de ciclos dos pais com criação durável e a reconciliação dos novos avulsos passam pelo leitor estrito `readSettlementCharge`, que não entrega PAID com data ausente. O teste negativo passou também pela notificação e pela reconciliação configurada. O teste positivo demonstrou que a reconciliação do filho chama o handler canônico e conta o ciclo apenas uma vez.
+
+O worker genérico não confirma um pagamento de assinatura por conta própria. A composição resolve o pai real, confere consumidor/provedor e delega ao handler do ciclo. Ausência desse handler mantém a cobrança pendente com diagnóstico; não existe fallback que declare o filho pago sem o ledger. Promoção/crédito conservam sua reserva de ativação; a qualificação dos seus contratos V2 continua na integração pendente.
+
+As observações do fake são conservadas após uma criação efetivamente simulada, ou configuradas explicitamente nos testes de faturas emitidas pelo provedor. Consultar um ID arbitrário continua sem produzir prova automática. Isso não qualifica a cadeia real com a Efí.
+
+Evidência: 49 testes SQL reais, 255 assertivas, nos arquivos de criação, diário e atomicidade de outbox. Os novos casos de valor divergente/data ausente mantêm filho PENDING, contador/ledger zero, nenhuma captura financeira e nenhum evento pago. Typecheck completo de Payments passou. Verificação ampliada: 9.529 testes aprovados, 1.128 opcionais pulados, 528.455 assertivas em 893 arquivos, sem falhas. Os pulos não são contados como prova SQL.
+
+Este lote ainda não conclui MP-13: faltam ligar reserva e recuperação de txid, associação no recebimento de notificações, retomada durável do token, diagnóstico e consumidor completo de direitos. O progresso global permanece em 9/64 e não houve push/deploy.

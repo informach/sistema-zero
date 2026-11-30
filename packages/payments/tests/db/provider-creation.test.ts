@@ -564,6 +564,42 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     expect(observation.snapshot.facts.captures[0]?.paymentId).toBe(view.firstPayment?.id)
   })
 
+  test.each([
+    'wrong-amount',
+    'missing-date',
+  ] as const)('initial SQL receipt stays unpaid without actual evidence: %s', async (problem) => {
+    const f = normalSubscription()
+    const create = f.gateway.createCardSubscription.bind(f.gateway)
+    f.gateway.createCardSubscription = async (input) => {
+      const created = await create(input)
+      if (!created.firstChargeId) throw new Error('Missing provider charge')
+      f.gateway.creationChargeObservations.set(created.firstChargeId, {
+        providerPaymentId: created.firstChargeId,
+        localReference: input.subscriptionId,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: problem === 'wrong-amount' ? 1n : input.amount.amountInCents,
+        status: 'PAID',
+        paidAt: problem === 'missing-date' ? null : new Date(),
+      })
+      return created
+    }
+    const view = await f.service.execute(f.command)
+    expect(view.cyclesCompleted).toBe(0)
+    expect(view.firstPayment?.status).toBe('PENDING')
+    const [ledger] =
+      await conn.sql`select count(*)::int n from payments.subscription_paid_cycles where subscription_id=${view.id}`
+    const [paid] =
+      await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+    expect(ledger?.n).toBe(0)
+    expect(paid?.n).toBe(0)
+    const source = await new DrizzleFinancialSourceJournal(conn.db).observe(
+      { kind: 'subscription', id: view.id },
+      'funnel',
+    )
+    expect(source.snapshot.facts.captures).toHaveLength(0)
+  })
+
   test('two recovery readers bind one identity outside network locks, without paid events or financial versions', async () => {
     const otherPayments = new DrizzlePaymentRepository(other.db)
     const gateway = new FakePixGateway()

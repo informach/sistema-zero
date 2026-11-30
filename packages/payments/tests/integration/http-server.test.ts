@@ -1785,6 +1785,15 @@ describe('HTTP server', () => {
     gateway.notificationEntries = [
       { chargeId: 'cycle-http-1', subscriptionId: providerSubscriptionId },
     ]
+    gateway.creationChargeObservations.set('cycle-http-1', {
+      providerPaymentId: 'cycle-http-1',
+      localReference: id,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: 1000n,
+      status: 'PAID',
+      paidAt: new Date(),
+    })
     const res = await app.handle(
       new Request('http://localhost/webhooks/efi/cobrancas', {
         method: 'POST',

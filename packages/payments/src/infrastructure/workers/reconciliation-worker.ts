@@ -1,3 +1,4 @@
+import { readSettlementCharge } from '../../application/settlement/read-settlement-charge'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import type { PaymentGateway, ProviderCharge } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
@@ -9,6 +10,8 @@ export interface ReconciliationWorkerOptions {
   batchSize: number
   /** Idade mínima sem confirmação para reconsultar. Padrão 120s. */
   staleAfterMs?: number
+  /** Only the canonical cycle handler can confirm a recurring capture and its parent ledger. */
+  reconcileSubscriptionPayment?: (payment: PaymentAggregate) => Promise<void>
 }
 
 /**
@@ -58,6 +61,15 @@ export class ReconciliationWorker {
       )
       for (const payment of stale) {
         try {
+          if (payment.subscriptionId) {
+            if (this.options.reconcileSubscriptionPayment)
+              await this.options.reconcileSubscriptionPayment(payment)
+            else
+              this.logger.warn('reconcile.subscription_handler_unavailable', {
+                paymentId: payment.id,
+              })
+            continue
+          }
           const charge = await this.consult(payment)
           if (!charge) continue
           if (charge.status === 'PAID') {
@@ -115,6 +127,12 @@ export class ReconciliationWorker {
 
   /** Re-consulta a cobrança na Efí conforme o método (Pix por txid; boleto/cartão por charge_id). */
   private consult(payment: PaymentAggregate): Promise<ProviderCharge | null> {
+    if (payment.providerCreation) {
+      const id = payment.method.type === 'PIX' ? payment.txid : payment.providerPaymentId
+      return id
+        ? readSettlementCharge(this.gateway, { method: payment.method.type, id })
+        : Promise.resolve(null)
+    }
     if (payment.method.type === 'PIX') {
       return payment.txid ? this.gateway.getPixCharge(payment.txid) : Promise.resolve(null)
     }

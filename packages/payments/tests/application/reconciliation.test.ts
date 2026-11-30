@@ -49,6 +49,19 @@ describe('ReconciliationWorker', () => {
     )
     const view = await service.execute(command)
     paymentId = view.id
+    // Explicit provider read model for these already-created Pix charges, including test-driven status changes.
+    gateway.observeCreatedCharge = async ({ id }) => {
+      const charge = await gateway.getPixCharge(id)
+      return {
+        providerPaymentId: charge.providerPaymentId,
+        localReference: id,
+        method: 'PIX',
+        currency: 'BRL',
+        amountInCents: charge.amountInCents,
+        status: charge.status,
+        paidAt: charge.paidAt ?? null,
+      }
+    }
   })
 
   const newWorker = () =>

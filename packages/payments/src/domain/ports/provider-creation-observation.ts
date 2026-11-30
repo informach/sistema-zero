@@ -28,6 +28,7 @@ export interface CreatedChargeObservation {
   amountInCents: bigint
   status: ProviderChargeStatus
   paidAt: Date | null
+  failureReason?: string
 }
 
 export interface CreatedSubscriptionObservation {

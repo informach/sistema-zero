@@ -8,6 +8,8 @@ A assinatura normal também já usa essa permissão durável; resposta tardia co
 
 `ProviderCreationReader`/`efi-creation-observation.ts` já fornecem leituras estritas separadas dos fallbacks históricos: identidade explícita, principal exato, método/plano e `paidAt` nullable. Dado ausente não vira prova; os caminhos de recuperação ainda não estão ligados. Efí considera o token recebido depois do GET de notificações, portanto a retomada precisa persistir o token antes de consultá-lo. Ver subplano `docs/superpowers/plans/2026-11-30-recuperacao-da-criacao-financeira.md`.
 
+Na assinatura comum, `confirmInitialCharge` conserva pai/filho antes da observação e só registra PAID/ledger com valor e data efetivos. O primeiro ID vem da própria criação, sem deduzir de contador/histórico. Handler de ciclos de pais com `providerCreation` e reconciliação dos novos avulsos usam `application/settlement/read-settlement-charge.ts`. O worker genérico delega filhos ao handler canônico por `reconcileSubscriptionPayment`; sem ele, conserva PENDING. Qualificação de promoção/crédito V2, recuperação Pix, fila de tokens e diagnóstico ainda estão pendentes antes de promover este lote.
+
 ## Multiplayer: fonte financeira versionada (30/11/2026, MP-13 em andamento)
 
 `DrizzleFinancialSourceJournal.transact` deve envolver toda escrita relevante, antes de locks de agregado: avulso usa pagamento, filho usa assinatura real, e `recordPaidCycle` usa a mesma fonte pai. Claims, calendário indicativo e revisão de contadores não são cobertura paga. Snapshots completos, cabeça e ponteiro `entitlement_source.changed` pertencem ao mesmo commit; hashes dos fatos evitam versões causadas por telemetria. O ledger confirma o ciclo, não o contador ou apenas o filho PAID.

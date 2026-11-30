@@ -357,6 +357,12 @@ export class FakePixGateway implements PaymentGateway {
     method: 'PIX' | 'BOLETO' | 'CREDIT_CARD'
     id: string
   }): Promise<CreatedChargeObservation> {
+    if (
+      (input.method === 'PIX' && this.failGetChargeTxids.has(input.id)) ||
+      (input.method === 'BOLETO' && this.failGetBoletoChargeIds.has(input.id)) ||
+      (input.method === 'CREDIT_CARD' && this.failGetCardChargeIds.has(input.id))
+    )
+      throw new Error('falha simulada na leitura da criação')
     const observation = this.creationChargeObservations.get(input.id)
     if (!observation) throw new Error('Prova de criação não configurada no fake')
     return structuredClone(observation)
@@ -420,6 +426,15 @@ export class FakePixGateway implements PaymentGateway {
     // txid determinístico por pagamento (como o adapter real via PUT /v2/cob/{txid}).
     const txid = this.pixCreationReference(input.paymentId)
     this.amountByTxid.set(txid, input.amount.amountInCents)
+    this.creationChargeObservations.set(txid, {
+      providerPaymentId: txid,
+      localReference: txid,
+      method: 'PIX',
+      currency: 'BRL',
+      amountInCents: input.amount.amountInCents,
+      status: this.chargeStatus,
+      paidAt: this.chargeStatus === 'PAID' ? new Date() : null,
+    })
     return {
       providerPaymentId: txid,
       txid,
@@ -446,6 +461,15 @@ export class FakePixGateway implements PaymentGateway {
     this.boletoCreatedCount++
     const chargeId = `boleto-${input.paymentId.slice(0, 8)}`
     this.amountByChargeId.set(chargeId, input.amount.amountInCents)
+    this.creationChargeObservations.set(chargeId, {
+      providerPaymentId: chargeId,
+      localReference: input.paymentId,
+      method: 'BOLETO',
+      currency: 'BRL',
+      amountInCents: input.amount.amountInCents,
+      status: this.boletoStatus,
+      paidAt: this.boletoStatus === 'PAID' ? new Date() : null,
+    })
     return {
       providerPaymentId: chargeId,
       barcode: '34191790010104351004791020150008291070026000',
@@ -483,6 +507,15 @@ export class FakePixGateway implements PaymentGateway {
     this.cardCreatedCount++
     const chargeId = `card-${input.paymentId.slice(0, 8)}`
     this.amountByCardChargeId.set(chargeId, input.amount.amountInCents)
+    this.creationChargeObservations.set(chargeId, {
+      providerPaymentId: chargeId,
+      localReference: input.paymentId,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: input.amount.amountInCents,
+      status: this.cardStatus,
+      paidAt: this.cardStatus === 'PAID' ? new Date() : null,
+    })
     return {
       providerPaymentId: chargeId,
       status: this.cardStatus,
@@ -520,7 +553,19 @@ export class FakePixGateway implements PaymentGateway {
       ? (this.firstChargeId ?? `subcharge-${input.subscriptionId.slice(0, 8)}`)
       : undefined
     // getCardCharge desta cobrança devolve o valor da assinatura (evita mismatch).
-    if (firstChargeId) this.amountByCardChargeId.set(firstChargeId, input.amount.amountInCents)
+    if (firstChargeId) {
+      this.amountByCardChargeId.set(firstChargeId, input.amount.amountInCents)
+      // This observation exists only after an actual simulated provider creation, not for arbitrary IDs.
+      this.creationChargeObservations.set(firstChargeId, {
+        providerPaymentId: firstChargeId,
+        localReference: input.subscriptionId,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: input.amount.amountInCents,
+        status: this.firstChargeStatus ?? 'PENDING',
+        paidAt: this.firstChargeStatus === 'PAID' ? new Date() : null,
+      })
+    }
     return {
       providerSubscriptionId: `sub-${input.subscriptionId.slice(0, 8)}`,
       status: this.subscriptionStatus,

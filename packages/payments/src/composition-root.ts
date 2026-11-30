@@ -216,9 +216,32 @@ export function createApplication(env: Env): Application {
     pixKey: env.EFI_PIX_KEY,
   })
 
+  const handleSubscriptionNotification = new HandleSubscriptionNotificationService(
+    subscriptions,
+    payments,
+    gateway,
+    webhookInbox,
+    logger,
+  )
   const reconciliationWorker = new ReconciliationWorker(payments, gateway, logger, {
     intervalMs: env.RECONCILE_INTERVAL_MS,
     batchSize: env.RECONCILE_BATCH_SIZE,
+    reconcileSubscriptionPayment: async (payment) => {
+      const parent = payment.subscriptionId
+        ? await subscriptions.findById(payment.subscriptionId)
+        : null
+      if (
+        !parent?.providerSubscriptionId ||
+        !payment.providerPaymentId ||
+        parent.consumerId !== payment.consumerId ||
+        parent.provider !== payment.provider
+      )
+        throw new Error('Identidade recorrente pendente na reconciliação')
+      await handleSubscriptionNotification.handleCycle({
+        subscriptionId: parent.providerSubscriptionId,
+        chargeId: payment.providerPaymentId,
+      })
+    },
   })
 
   const webhookWorker = new WebhookDeliveryWorker(webhookDeliveries, consumers, logger, {
@@ -246,13 +269,6 @@ export function createApplication(env: Env): Application {
     logger,
   )
   const getPayment = new GetPaymentService(payments)
-  const handleSubscriptionNotification = new HandleSubscriptionNotificationService(
-    subscriptions,
-    payments,
-    gateway,
-    webhookInbox,
-    logger,
-  )
   const firstChargeSetup = new FirstChargeSetupService(
     subscriptions,
     payments,

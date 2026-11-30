@@ -3,6 +3,7 @@ import type {
   CreatedSubscriptionObservation,
 } from '../../../domain/ports/provider-creation-observation'
 import { ProviderCreationEvidenceError } from '../../../domain/ports/provider-creation-observation'
+import { cardFailureReason } from './card-failure-reason'
 import {
   mapCardStatus,
   mapCobrancasStatus,
@@ -154,6 +155,9 @@ export function parseCreatedCharge(raw: unknown, expectedId: string): CreatedCha
     amountInCents,
     status,
     paidAt: status === 'PAID' ? (chargePaidAt(data, method === 'CREDIT_CARD') ?? null) : null,
+    ...(method === 'CREDIT_CARD' && status === 'FAILED'
+      ? { failureReason: cardFailureReason(data) }
+      : {}),
   }
 }
 
