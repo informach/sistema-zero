@@ -8,6 +8,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { assertKidsBrowserFonts, loadKidsBrowserFonts } from './fixtures/kids-browser-fonts.mjs'
 
 // Real parent components and CSS. Transport fixtures do not replace Auth/SQL qualification.
 const here = dirname(fileURLToPath(import.meta.url)),
@@ -24,9 +25,11 @@ const css = (
     { from },
   )
 ).css
+const fonts = await loadKidsBrowserFonts()
 const temp = mkdtempSync(join(tmpdir(), 'sz-parent-consent-browser-')),
   artifacts = resolve(root, '.cache/fase1-familias/autorizacoes-pais')
 mkdirSync(artifacts, { recursive: true })
+writeFileSync(join(artifacts, 'fontes.json'), JSON.stringify(fonts.proofs, null, 2))
 const parentId = '22222222-aaaa-4222-8222-222222222222',
   sessionId = '33333333-aaaa-4333-8333-333333333333',
   firstProfile = '44444444-aaaa-4444-8444-444444444444'
@@ -219,7 +222,11 @@ try {
     }
     if (url.pathname === '/style.css') {
       res.writeHead(200, { 'content-type': 'text/css' })
-      return res.end(css)
+      return res.end(fonts.css + css)
+    }
+    if (fonts.assets.has(url.pathname)) {
+      res.writeHead(200, { 'content-type': 'font/woff2' })
+      return res.end(fonts.assets.get(url.pathname))
     }
     if (url.pathname.startsWith('/fonts/')) {
       const base = resolve(kidsRoot, 'public'),
@@ -259,6 +266,7 @@ try {
   await page.getByRole('button', { name: 'Voltar à autorização da atividade', exact: true }).click()
   const allow = page.getByRole('button', { name: 'Autorizar esta versão', exact: true })
   await allow.waitFor()
+  await assertKidsBrowserFonts(page)
   assert.equal(await allow.isDisabled(), true)
   assert.equal(
     await allow.evaluate((element) => Number(getComputedStyle(element).opacity) < 1),
