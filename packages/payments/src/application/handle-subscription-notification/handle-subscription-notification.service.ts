@@ -81,9 +81,11 @@ export class HandleSubscriptionNotificationService {
 
     const observedAt = new Date(this.clock())
     const chargeAmount = subscription.chargeAmount(chargeId)
-    const charge = subscription.providerCreation
-      ? await readSettlementCharge(this.gateway, { method: 'CREDIT_CARD', id: chargeId })
-      : await this.gateway.getCardCharge(chargeId)
+    const purchaseReference = readPurchaseContractReference(subscription.metadata)
+    const charge =
+      subscription.providerCreation || purchaseReference
+        ? await readSettlementCharge(this.gateway, { method: 'CREDIT_CARD', id: chargeId })
+        : await this.gateway.getCardCharge(chargeId)
     if (charge.providerPaymentId !== chargeId) {
       throw new ValidationError('Provedor retornou outra cobrança na confirmação do ciclo')
     }
@@ -94,7 +96,6 @@ export class HandleSubscriptionNotificationService {
       observedAt,
     }
     const existing = await this.payments.findByProviderPaymentId(this.gateway.provider, chargeId)
-    const purchaseReference = readPurchaseContractReference(subscription.metadata)
     // Period evidence has its own event. A consumed money notification must not
     // prevent a later provider observation from completing a new purchase contract.
     if (

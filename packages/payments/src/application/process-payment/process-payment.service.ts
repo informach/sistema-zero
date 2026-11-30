@@ -19,6 +19,7 @@ import { PaymentMethod } from '../../domain/value-objects/payment-method'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { type PaymentView, toPaymentView } from '../mappers/payment-view'
 import { markPaymentNotCreated } from '../payment-creation-outcome'
+import { readSettlementCharge } from '../settlement/read-settlement-charge'
 import { buildBoletoChargeInput } from './boleto-charge-input'
 import type { ProcessPaymentCommand } from './process-payment.command'
 
@@ -452,10 +453,43 @@ export class ProcessPaymentService {
       return toPaymentView(payment)
     }
 
-    // A resposta one-step já é (quase sempre) terminal: approved→PAID, unpaid→FAILED.
-    // `waiting` permanece PENDING e é fechado pela reconciliação/notificação.
+    // Keep the returned identity before consulting settlement. A paid response
+    // alone cannot manufacture its payment date or overwrite a newer source state.
     if (charge.status === 'PAID') {
-      payment.markPaid()
+      await this.payments.save(payment)
+      const settlementStarted = Date.now()
+      let observed: Awaited<ReturnType<typeof readSettlementCharge>>
+      try {
+        observed = await readSettlementCharge(this.gateway, {
+          method: 'CREDIT_CARD',
+          id: charge.providerPaymentId,
+        })
+      } catch {
+        this.logger.warn('payment.creation_settlement_pending', { paymentId: payment.id })
+        return toPaymentView(await this.readPayment(payment.id))
+      }
+      payment = await this.readPayment(payment.id)
+      if (payment.status !== 'PENDING')
+        return this.completedConcurrentResponse(payment, charge.providerPaymentId)
+      const observationAge = Date.now() - settlementStarted
+      if (!Number.isFinite(observationAge) || observationAge < 0 || observationAge >= 15_000) {
+        this.logger.warn('payment.creation_settlement_expired', { paymentId: payment.id })
+        return toPaymentView(payment)
+      }
+      if (observed.status === 'PAID') {
+        if (observed.amountInCents !== payment.amount.amountInCents) {
+          payment.flagAmountMismatch({
+            expectedInCents: payment.amount.amountInCents,
+            paidInCents: observed.amountInCents,
+          })
+          await this.payments.save(payment)
+          return toPaymentView(payment)
+        }
+        payment.markPaid(observed.paidAt)
+      } else if (observed.status === 'FAILED')
+        payment.markFailed(observed.failureReason ?? 'Cartão recusado pelo provedor')
+      else if (observed.status === 'EXPIRED') payment.markExpired()
+      else return toPaymentView(payment)
     } else if (charge.status === 'FAILED') {
       payment.markFailed('Cartão recusado pelo provedor')
     }

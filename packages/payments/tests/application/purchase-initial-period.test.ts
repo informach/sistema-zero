@@ -56,6 +56,20 @@ async function fixture() {
   })
   await inbox.markProcessed('EFI', eventId)
   gateway.setCycleChargeAmount(chargeId, 1000n)
+  gateway.observeCreatedCharge = async (input) => {
+    if (input.method !== 'CREDIT_CARD' || input.id !== chargeId)
+      throw new Error('No provider proof for an unrelated fixture charge')
+    const actual = await gateway.getCardCharge(chargeId)
+    return {
+      providerPaymentId: actual.providerPaymentId,
+      localReference: subscription.id,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: actual.amountInCents,
+      status: actual.status,
+      paidAt: actual.status === 'PAID' ? paidAt : null,
+    }
+  }
   gateway.chargesBySubscriptionId.set(providerSubscriptionId, [
     { chargeId, status: 'PAID', createdAt: original },
   ])

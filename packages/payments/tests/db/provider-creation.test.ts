@@ -4,6 +4,8 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import type { CreateSubscriptionCommand } from '../../src/application/create-subscription/create-subscription.command'
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
+import { FirstChargeSetupService } from '../../src/application/create-subscription/first-charge-setup.service'
+import { HandleSubscriptionNotificationService } from '../../src/application/handle-subscription-notification/handle-subscription-notification.service'
 import type { ProcessPaymentCommand } from '../../src/application/process-payment/process-payment.command'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
 import { RecoverProviderCreationService } from '../../src/application/recover-provider-creation/recover-provider-creation.service'
@@ -25,6 +27,7 @@ import {
 import { payments as paymentRows } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleSubscriptionPlanRegistry } from '../../src/infrastructure/persistence/drizzle/subscription-plan-registry.repository'
+import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
 import { ChargeCreationWorker } from '../../src/infrastructure/workers/charge-creation-worker'
 import { ReconciliationWorker } from '../../src/infrastructure/workers/reconciliation-worker'
 import { FakePixGateway, silentLogger } from '../fakes/in-memory'
@@ -658,6 +661,20 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
   function normalSubscription() {
     const gateway = new FakePixGateway()
     const idempotency = new DrizzleIdempotencyStore(conn.db)
+    const cycles = new HandleSubscriptionNotificationService(
+      subscriptions,
+      payments,
+      gateway,
+      new DrizzleWebhookInbox(conn.db),
+      silentLogger,
+    )
+    const setup = new FirstChargeSetupService(
+      subscriptions,
+      payments,
+      gateway,
+      cycles,
+      silentLogger,
+    )
     const service = new CreateSubscriptionService(
       subscriptions,
       payments,
@@ -666,6 +683,7 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
       idempotency,
       { idempotencyTtlSeconds: 3600, idempotencyInFlightTtlSeconds: 120 },
       silentLogger,
+      setup,
     )
     const command: CreateSubscriptionCommand = {
       consumerId: 'funnel',
@@ -690,8 +708,123 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
         },
       },
     }
-    return { gateway, idempotency, service, command }
+    return { gateway, idempotency, service, command, setup }
   }
+
+  test.each([
+    'missing-date',
+    'wrong-amount',
+    'unavailable',
+    'refunded',
+    'valid',
+  ] as const)('direct card SQL receipt requires actual settlement before financial capture: %s', async (problem) => {
+    const f = normalSubscription()
+    const actualDate = new Date('2020-01-01T00:00:00.000Z')
+    const observe = f.gateway.observeCreatedCharge.bind(f.gateway)
+    f.gateway.observeCreatedCharge = async (input) => {
+      const retained = await payments.findByProviderPaymentId(f.gateway.provider, input.id)
+      expect(retained?.status).toBe('PENDING')
+      expect(retained?.providerCreation?.state).toBe('CONFIRMED')
+      expect(retained?.card?.token).toBeUndefined()
+      if (problem === 'unavailable') throw new Error('Controlled read failure')
+      const actual = await observe(input)
+      return {
+        ...actual,
+        paidAt: problem === 'missing-date' ? null : actualDate,
+        amountInCents: problem === 'wrong-amount' ? 1n : actual.amountInCents,
+        status: problem === 'refunded' ? 'REFUNDED' : actual.status,
+      }
+    }
+    const service = new ProcessPaymentService(
+      payments,
+      f.gateway,
+      f.idempotency,
+      {
+        pixKey: 'controlled-key',
+        idempotencyTtlSeconds: 3600,
+        idempotencyInFlightTtlSeconds: 120,
+        asyncChargeCreation: false,
+        boletoDefaultExpiresDays: 3,
+      },
+      silentLogger,
+    )
+    const view = await service.execute({
+      consumerId: 'funnel',
+      idempotencyKey: crypto.randomUUID(),
+      requestHash: 'original-direct-card',
+      method: 'CREDIT_CARD',
+      amountInCents: 2700,
+      card: { token: 'transient-card-token', brand: 'visa', last4: '4242', installments: 1 },
+      customer: f.command.customer,
+    })
+    const positive = problem === 'valid'
+    const current = await payments.findById(view.id)
+    expect(current?.status).toBe(positive ? 'PAID' : 'PENDING')
+    expect(current?.paidAt).toEqual(positive ? actualDate : null)
+    const observation = await new DrizzleFinancialSourceJournal(conn.db).observe(
+      { kind: 'payment', id: view.id },
+      'funnel',
+    )
+    expect(observation.snapshot.facts.captures).toHaveLength(positive ? 1 : 0)
+    expect(f.gateway.cardCreatedCount).toBe(1)
+    expect(
+      (
+        await service.execute({
+          consumerId: 'funnel',
+          idempotencyKey: current!.idempotencyKey,
+          requestHash: 'original-direct-card',
+          method: 'CREDIT_CARD',
+          amountInCents: 2700,
+          card: { token: 'transient-card-token', brand: 'visa', last4: '4242', installments: 1 },
+          customer: f.command.customer,
+        })
+      ).id,
+    ).toBe(view.id)
+    const [events] =
+      await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+    expect(events?.n).toBe(positive ? 1 : 0)
+  })
+
+  test.each([
+    'missing-date',
+    'wrong-amount',
+    'refunded',
+    'valid',
+  ] as const)('promotional V2 SQL contract qualifies the first payment without repeating activation: %s', async (problem) => {
+    const f = normalSubscription()
+    const actualDate = new Date('2020-01-01T00:00:00.000Z')
+    const observe = f.gateway.observeCreatedCharge.bind(f.gateway)
+    f.gateway.observeCreatedCharge = async (input) => {
+      const actual = await observe(input)
+      return {
+        ...actual,
+        paidAt: problem === 'missing-date' ? null : actualDate,
+        amountInCents: problem === 'wrong-amount' ? 1n : actual.amountInCents,
+        status: problem === 'refunded' ? 'REFUNDED' : actual.status,
+      }
+    }
+    const view = await f.service.execute({
+      ...f.command,
+      firstChargeAmountInCents: 4850,
+      metadata: { purchaseContractId: crypto.randomUUID(), purchaseContractHash: 'a'.repeat(64) },
+    })
+    const positive = problem === 'valid'
+    const child = await payments.findById(view.firstPayment!.id)
+    expect(child?.status).toBe(positive ? 'PAID' : 'PENDING')
+    expect(child?.paidAt).toEqual(positive ? actualDate : null)
+    expect((await subscriptions.findById(view.id))?.cyclesCompleted).toBe(positive ? 1 : 0)
+    const journal = new DrizzleFinancialSourceJournal(conn.db)
+    const facts = (await journal.observe({ kind: 'subscription', id: view.id }, 'funnel')).snapshot
+      .facts
+    expect(facts.captures).toHaveLength(positive ? 1 : 0)
+    if (positive) expect(facts.captures[0]?.ledgerConfirmed).toBe(true)
+    await f.setup.resume(view.id)
+    expect(f.gateway.preparationCount).toBe(1)
+    expect(f.gateway.activationCount).toBe(1)
+    const [events] =
+      await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+    expect(events?.n).toBe(positive ? 1 : 0)
+  })
 
   test('normal subscription lost response preserves one SQL source across idempotency cleanup', async () => {
     const f = normalSubscription()

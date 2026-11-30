@@ -626,9 +626,19 @@ export class FakePixGateway implements PaymentGateway {
   ): Promise<CreateCardSubscriptionOutput> {
     this.activationCount++
     if (this.failSubscriptionCreate) throw new Error('Ambiguous activation')
+    const firstChargeId = `subcharge-${input.subscriptionId.slice(0, 8)}`
+    this.creationChargeObservations.set(firstChargeId, {
+      providerPaymentId: firstChargeId,
+      localReference: input.subscriptionId,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: input.amount.amountInCents,
+      status: this.cardStatus,
+      paidAt: this.cardStatus === 'PAID' ? new Date() : null,
+    })
     return {
       providerSubscriptionId: id,
-      firstChargeId: `subcharge-${input.subscriptionId.slice(0, 8)}`,
+      firstChargeId,
       status: this.subscriptionStatus,
       firstChargeStatus: this.firstChargeStatus,
     }

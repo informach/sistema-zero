@@ -100,6 +100,49 @@ test('recusa definitiva da ativação cancela a assinatura preparada sem aguarda
   expect(f.gateway.preparationCount).toBe(1)
 })
 
+test.each([
+  'MISSING_DATE',
+  'OTHER_AMOUNT',
+  'UNAVAILABLE',
+  'REFUNDED',
+] as const)('contrato promocional novo não transforma resposta insuficiente em captura (%s)', async (reason) => {
+  const f = fixture()
+  const activate = f.gateway.activateCardSubscription.bind(f.gateway)
+  f.gateway.activateCardSubscription = async (id, input) => {
+    const result = await activate(id, input)
+    const chargeId = result.firstChargeId!
+    f.gateway.creationChargeObservations.set(chargeId, {
+      providerPaymentId: chargeId,
+      localReference: input.subscriptionId,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: reason === 'OTHER_AMOUNT' ? 1n : input.amount.amountInCents,
+      status: reason === 'REFUNDED' ? 'REFUNDED' : 'PAID',
+      paidAt: reason === 'MISSING_DATE' ? null : new Date('2026-11-20T12:00:00.000Z'),
+    })
+    if (reason === 'UNAVAILABLE') f.gateway.failGetCardChargeIds.add(chargeId)
+    return result
+  }
+  const view = await f.service.execute({
+    ...f.command,
+    metadata: {
+      ...f.command.metadata,
+      purchaseContractId: crypto.randomUUID(),
+      purchaseContractHash: 'a'.repeat(64),
+    },
+  })
+  expect(view.firstPayment?.status).toBe('PENDING')
+  expect((await f.subscriptions.findById(view.id))?.cyclesCompleted).toBe(0)
+  expect((await f.subscriptions.findById(view.id))?.firstChargePricing?.renewalPriceConfirmed).toBe(
+    false,
+  )
+  expect(f.payments.outbox.filter((e) => e.eventName === 'payment.paid')).toHaveLength(0)
+  expect(f.gateway.preparationCount).toBe(1)
+  expect(f.gateway.activationCount).toBe(1)
+  await f.setup.resume(view.id)
+  expect(f.gateway.activationCount).toBe(1)
+})
+
 test('primeira cobrança promocional com contrato novo confirma o período original sem duplicar captura', async () => {
   const f = fixture(),
     contractId = crypto.randomUUID(),

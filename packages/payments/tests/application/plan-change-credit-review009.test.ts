@@ -126,6 +126,40 @@ async function fixture() {
 }
 
 describe('review009-credit: a captura não financia estorno e troca simultaneamente', () => {
+  test.each([
+    true,
+    false,
+  ])('new credit contract preserves its activation reservation while qualifying the actual payment date (missing=%s)', async (missing) => {
+    const f = await fixture()
+    const actualDate = new Date('2026-11-20T12:00:00.000Z')
+    const observe = f.gateway.observeCreatedCharge.bind(f.gateway)
+    f.gateway.observeCreatedCharge = async (input) => ({
+      ...(await observe(input)),
+      paidAt: missing ? null : actualDate,
+    })
+    const before = f.payments.outbox.filter((event) => event.eventName === 'payment.paid').length
+    const view = await f.service.execute({
+      ...f.command,
+      metadata: {
+        ...f.command.metadata,
+        purchaseContractId: crypto.randomUUID(),
+        purchaseContractHash: 'a'.repeat(64),
+      },
+    })
+    const child = await f.payments.findById(view.firstPayment!.id)
+    expect(child?.status).toBe(missing ? 'PENDING' : 'PAID')
+    expect(child?.paidAt).toEqual(missing ? null : actualDate)
+    expect((await f.subscriptions.findById(view.id))?.cyclesCompleted).toBe(missing ? 0 : 1)
+    expect((await f.payments.findById(f.source.id))?.planChangeCredit?.state).toBe(
+      missing ? 'UNKNOWN' : 'APPLIED',
+    )
+    await f.setup.resume(view.id)
+    expect(f.gateway.activationCount).toBe(1)
+    expect(f.gateway.preparationCount).toBe(1)
+    expect(f.payments.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(
+      before + (missing ? 0 : 1),
+    )
+  })
   test('review009-credit: refund UNKNOWN venceu o CAS; assinatura com crédito não chega ao provedor', async () => {
     const f = await fixture()
     f.gateway.failRefund = true

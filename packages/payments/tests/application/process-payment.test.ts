@@ -375,6 +375,92 @@ describe('ProcessPaymentService (Cartão)', () => {
     expect(gateway.cardCreatedCount).toBe(1)
   })
 
+  test('paid card creation uses the actual source payment instant instead of the response clock', async () => {
+    const actualDate = new Date('2026-11-20T12:00:00.000Z')
+    const observe = gateway.observeCreatedCharge.bind(gateway)
+    gateway.observeCreatedCharge = async (input) => ({
+      ...(await observe(input)),
+      paidAt: actualDate,
+    })
+    const view = await service.execute(baseCard)
+    expect((await repo.findById(view.id))?.paidAt).toEqual(actualDate)
+    expect(view.status).toBe('PAID')
+  })
+
+  test('card identity is durable before settlement GET and a concurrent refund wins over the older paid read', async () => {
+    const observe = gateway.observeCreatedCharge.bind(gateway)
+    gateway.observeCreatedCharge = async (input) => {
+      const proof = await observe(input)
+      const current = await repo.findByProviderPaymentId(gateway.provider, input.id)
+      expect(current?.providerCreation?.state).toBe('CONFIRMED')
+      expect(current?.status).toBe('PENDING')
+      expect(current?.card?.token).toBeUndefined()
+      if (!current || !proof.paidAt) throw new Error('Missing retained fixture source')
+      current.markPaid(proof.paidAt)
+      current.refund({ providerRefundId: 'controlled-refund', refundedAt: new Date() })
+      await repo.save(current)
+      return proof
+    }
+    const view = await service.execute(baseCard)
+    expect(view.status).toBe('REFUNDED')
+    expect((await repo.findById(view.id))?.status).toBe('REFUNDED')
+    expect(gateway.cardCreatedCount).toBe(1)
+    expect(repo.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(1)
+  })
+
+  test('a delayed local reread cannot apply an expired card settlement observation', async () => {
+    const originalNow = Date.now
+    let now = originalNow(),
+      delayed = false
+    const find = repo.findById.bind(repo)
+    const observe = gateway.observeCreatedCharge.bind(gateway)
+    gateway.observeCreatedCharge = async (input) => {
+      const proof = await observe(input)
+      delayed = true
+      return proof
+    }
+    repo.findById = async (id) => {
+      if (delayed) {
+        now += 15_000
+        delayed = false
+      }
+      return find(id)
+    }
+    Date.now = () => now
+    try {
+      const view = await service.execute(baseCard)
+      expect(view.status).toBe('PENDING')
+      expect(repo.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(0)
+    } finally {
+      Date.now = originalNow
+    }
+  })
+
+  test.each([
+    'MISSING_DATE',
+    'UNAVAILABLE',
+    'OTHER_AMOUNT',
+    'REFUNDED',
+  ] as const)('paid one-step response without current settlement proof remains pending (%s)', async (reason) => {
+    const observe = gateway.observeCreatedCharge.bind(gateway)
+    gateway.observeCreatedCharge = async (input) => {
+      if (reason === 'UNAVAILABLE') throw new Error('Controlled provider read failure')
+      const actual = await observe(input)
+      return {
+        ...actual,
+        ...(reason === 'MISSING_DATE' ? { paidAt: null } : {}),
+        ...(reason === 'OTHER_AMOUNT' ? { amountInCents: 1n } : {}),
+        ...(reason === 'REFUNDED' ? { status: 'REFUNDED' as const } : {}),
+      }
+    }
+    const view = await service.execute(baseCard)
+    expect(view.status).toBe('PENDING')
+    expect((await repo.findById(view.id))?.providerCreation?.state).toBe('CONFIRMED')
+    expect((await service.execute(baseCard)).id).toBe(view.id)
+    expect(gateway.cardCreatedCount).toBe(1)
+    expect(repo.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(0)
+  })
+
   test('a paid card response with another total cannot authorize the original amount', async () => {
     const create = gateway.createCardCharge.bind(gateway)
     gateway.createCardCharge = async (input) => ({ ...(await create(input)), totalInCents: 1n })
