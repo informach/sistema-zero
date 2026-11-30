@@ -1,6 +1,9 @@
 # Plano de liberação gradual das novidades
 
 <!-- current-technical-state -->
+
+Atualização de 30/11, 11:45 UTC: CT03 fonte `63a7682386187e81f44cefcb7d074ea048aba0e6`, [nove verificações remotas aprovadas](https://github.com/informach/sistema-zero/actions/runs/46407687448). Migração12, recuperação/histórico69, contratos/painel, seis tipos e SQL aprovados. Host, proteção contra resposta atrasada da nuvem e troca atômica de versões em implementação; materiais regionais e execução JS/Python remota seguem pendentes. Nenhuma nova implantação CT03.
+
 **Estado técnico — 2026-11-30T11:18:23.864Z.** CT01, CT02, CT04 e CT05 publicados pela onda 46349972183 em 385ea6a9a30bc67d73f1db8c95c82250c78d6c2c. Complemento das vozes integrado pelo PR306 em 6e5a593af4a261255d79e1c88db2d4745a4dda9b e publicado no Admin pela onda 46361916726, PRODUCTION_WAVE_PASSED. Concorrência 4, lote 12. Campanhas preservadas e 19 gatilhos nativos desligados. Main conferida por fetch/leitura em 30/11: 6e5a593af; esta frente ainda não implantada.
 
 **CT03: base 2fe5d358ea9fbe66c9f5de0cb1142473cb398f4b / 46401830327 com nove jobs SUCCESS.** Inclui autoria e recuperação integral do professor, modelos privados, upload/vínculo/fila, aluno/prévias, nuvem/entrega/reabertura, revisão/continuidade, publicação SQL, cópia canônica, exportação completa de arte, imagens comuns nos destinos JavaScript/Python Classic/Pro e migração recuperável do armazenamento da aula. Sete provas da migração, três do contrato público e 32 de persistência/conflito passaram; dois Postgres e seis tipos na mesma fonte.

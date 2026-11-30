@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-30T11:18:23.864Z",
+  "at": "2026-11-30T11:46:46.317Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "f4f53b7f9ac85d495310e07e9dbecd545c0eae6a",
-    "run": 46404899016,
+    "source": "63a7682386187e81f44cefcb7d074ea048aba0e6",
+    "run": 46407687448,
     "jobs": 9,
     "conclusion": "success",
-    "includes": "Whole teacher/native cloud/publication/canonical copy/art ordinaryJS/Python plus storage migration7, publiccontract3, recoveryUI2, capturednamespace32, bothSQL and six types."
+    "includes": "Whole teacher/native cloud/publication/canonical copy/ordinary art JS+Python; migration12, public3, recoveryUI2, scoped32, native recovery/history69, two SQL suites, six package types."
   },
   "reviewMilestone": {
     "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
@@ -21,7 +21,7 @@
   },
   "candidate": {
     "source": "63a7682386187e81f44cefcb7d074ea048aba0e6",
-    "state": "Exact formatter applied to late/history/exit extension; get latest run and all9. Host not yet switched."
+    "state": "Host namespace/recovery action and conditional local replacement are uncommitted WIP, not qualified or activated."
   },
   "remaining": [
     "Qualify nine-job target candidate; regional material/lesson scope migration and cloud/reopen",
@@ -184,11 +184,11 @@
   },
   "migration": {
     "plan": "docs/plans/2026-11-30-ct03-migracao-aulas.md",
-    "state": "Unactivated candidate",
-    "tests": 7,
+    "state": "Qualified module; host integration pending",
+    "tests": 12,
     "additionalTestsWip": 0,
     "proofs": "Full source/destination read, conditional source retirement only after prepared verified target, immutable source recovery, retry from forwarded/prepared, profile and identity guards; late old-page writes block pending recovery.",
-    "remaining": "Finish six/seven-case qualification and phase-fault tests; visible recovery for divergent/late source before host activation, thread all host scopes, regional art, browser/runtime, final13CI/config/deploy.",
+    "remaining": "Qualify complete host lifecycle and explicit conflict recovery; prevent stale network replacement with captured disk token; finish native atomic active/other replacement before production; regional art/cloud/browser/runtime; final13CI/config/deploy.",
     "correction": "90a migration2pass2fail: undefined array elements not JSON; hash now keys plus defined records. Codec stays strict.",
     "wip": "Fast completed-move path reads only markers/retired active keys, not archived/target files; strict retired heads and orphan-history guard. Seventh test preserves late old-page score and keeps target unchanged.",
     "lastFunctionalSource": "03904e07128d38bbb09858d9b5fdef20dce3f6ab",
@@ -233,7 +233,7 @@
       "functionalRun": 46406900065,
       "migrationCases": 12,
       "regressionCases": 69,
-      "result": "all functional passed; final same-source types/analysis pending"
+      "result": "All nine jobs success in46407687448 on63a7682386187e81f44cefcb7d074ea048aba0e6"
     }
   },
   "mainChecked": {
