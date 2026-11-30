@@ -46,7 +46,7 @@ afterAll(async () => {
   }
 })
 
-async function fixture() {
+async function fixture(expiresAt: Date | null = new Date('2027-05-01T00:00:00.000Z')) {
   const userId = randomUUID(),
     productId = randomUUID(),
     paymentId = randomUUID(),
@@ -63,7 +63,7 @@ async function fixture() {
     sourceKind: 'payment',
     sourceId: paymentId,
     grantedAt: new Date('2026-11-01T00:00:00.000Z'),
-    expiresAt: new Date('2027-05-01T00:00:00.000Z'),
+    expiresAt,
     idempotencyKey: `payment:${paymentId}:${productId}`,
     snapshot: {
       offerId,
@@ -148,6 +148,82 @@ test('admin extend reactivates deliberately and keeps the original source plus e
   expect(new Date(action?.resulting_expires_at).toISOString()).toBe(expiresAt.toISOString())
   expect(action?.source_kind).toBe('payment')
   expect(action?.source_id).toBe(f.item.toSnapshot().sourceId)
+})
+
+test('an active extension preserves the exact requested date separately from a larger existing expiry', async () => {
+  const f = await fixture(),
+    requested = new Date('2027-04-01T00:00:00.000Z')
+  await f.service.execute({
+    id: f.item.id,
+    actorId: f.actorId,
+    action: 'extend',
+    expiresAt: requested,
+  })
+  const [action] = await rig.db
+    .sql`select record_version,requested_expires_at,resulting_expires_at from members.entitlement_admin_actions where entitlement_id=${f.item.id}`
+  expect(action?.record_version).toBe(2)
+  expect(new Date(action?.requested_expires_at).toISOString()).toBe(requested.toISOString())
+  expect(new Date(action?.resulting_expires_at).toISOString()).toBe('2027-05-01T00:00:00.000Z')
+})
+
+test('extending an active unlimited entitlement records intent without replacing lifetime access with a deadline', async () => {
+  const f = await fixture(null),
+    expiresAt = new Date('2027-06-01T00:00:00.000Z')
+  await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'extend', expiresAt })
+  expect((await f.repository.findById(f.item.id))?.expiresAt).toBeNull()
+  const [action] = await rig.db
+    .sql`select requested_expires_at,resulting_expires_at from members.entitlement_admin_actions where entitlement_id=${f.item.id}`
+  expect(new Date(action?.requested_expires_at).toISOString()).toBe(expiresAt.toISOString())
+  expect(action?.resulting_expires_at).toBeNull()
+})
+
+test('the requested deadline and actor are frozen before waiting for the transaction', async () => {
+  const f = await fixture(),
+    expiresAt = new Date('2027-06-01T00:00:00.000Z')
+  const command = { id: f.item.id, actorId: f.actorId, action: 'extend' as const, expiresAt }
+  const pending = f.service.execute(command)
+  expiresAt.setUTCFullYear(2035)
+  command.actorId = randomUUID()
+  await pending
+  const [action] = await rig.db
+    .sql`select requested_expires_at,actor_id from members.entitlement_admin_actions where entitlement_id=${f.item.id}`
+  expect(new Date(action?.requested_expires_at).toISOString()).toBe('2027-06-01T00:00:00.000Z')
+  expect(action?.actor_id).toBe(f.actorId)
+  expect((await f.repository.findById(f.item.id))?.expiresAt?.toISOString()).toBe(
+    '2027-06-01T00:00:00.000Z',
+  )
+})
+
+test('new SQL records cannot omit explicit extension intent or use the legacy format', async () => {
+  const template = await fixture()
+  await template.service.execute({
+    id: template.item.id,
+    actorId: template.actorId,
+    action: 'revoke',
+  })
+  for (const recordVersion of [1, 2]) {
+    const target = await fixture()
+    const failure = await sqlRejection(
+      rig.db.sql.begin(async (tx) => {
+        await tx`update members.entitlements set status='revoked',revoked_at=${clock().toISOString()},version=1 where id=${target.item.id}`
+        // Deliberately malformed request, with the resulting row otherwise matching the actual mutation.
+        await tx`insert into members.entitlement_admin_actions(id,record_version,entitlement_id,owner_id,actor_id,product_id,
+        source_kind,source_id,previous_version,resulting_version,action,effective_at,requested_expires_at,
+        previous_status,previous_expires_at,previous_revoked_at,resulting_status,resulting_expires_at,resulting_revoked_at,
+        snapshot_hash,payload_hash,created_at)
+        select ${randomUUID()},${recordVersion},${target.item.id},${target.item.userId},actor_id,${target.item.toSnapshot().productId},
+          source_kind,${target.item.toSnapshot().sourceId},previous_version,resulting_version,'extend',effective_at,null,
+          previous_status,previous_expires_at,previous_revoked_at,resulting_status,resulting_expires_at,resulting_revoked_at,
+          snapshot_hash,payload_hash,created_at from members.entitlement_admin_actions where entitlement_id=${template.item.id}`
+      }),
+    )
+    expect(failure.constraint).toBe(
+      recordVersion === 1
+        ? 'entitlement_admin_intent_version'
+        : 'entitlement_admin_intent_required',
+    )
+    expect((await target.repository.findById(target.item.id))?.status).toBe('active')
+  }
 })
 
 test('a real audit insertion failure rolls back the entitlement mutation and permits a complete retry', async () => {

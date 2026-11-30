@@ -16,6 +16,8 @@ O registro explícito das alterações humanas, sem inferir intenção por statu
 
 A proteção SQL das fontes financeiras já registradas está em [fence dos escritores](MP-13-fence-escritores.md). Ela impede que um escritor antigo contradiga essas fontes; ainda não substitui a observação e a aplicação completas da primeira concessão.
 
+O pedido exato de validade, separado do resultado e sem inventar o histórico, está em [intenção administrativa](MP-13-intencao-admin.md). A revisão também corrigiu a redução indevida de um acesso ativo ilimitado ao usar “Estender”.
+
 ## Implementado e revisado
 
 - A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. A revisão seguinte corrigiu a conferência do dono: o Gateway re-assina como seu consumidor no Payments, que pode diferir de `FUNNEL_CONSUMER_ID`. Após verificar o webhook, ele atesta essa identidade em um header reservado, removido de toda entrada externa.

@@ -397,6 +397,18 @@ describe('Members HTTP — admin: gestão de matrícula', () => {
     expect(res.status).toBe(400)
   })
 
+  test('estender uma matrícula ativa sem vencimento preserva o acesso ilimitado', async () => {
+    const { app, courses } = buildApp()
+    const course = seedSampleCourse(courses, 'curso-vitalicio')
+    const ent = await grantOne(app, course.slug)
+    const response = await send(app, `/members/admin/entitlements/${ent.id}`, 'PATCH', {
+      action: 'extend',
+      expiresAt: '2027-01-01T00:00:00.000Z',
+    })
+    expect(response.status).toBe(200)
+    expect((await readJson(response)).expiresAt).toBeNull()
+  })
+
   test('id inexistente → 404 ENTITLEMENT_NOT_FOUND', async () => {
     const { app } = buildApp()
     const res = await send(app, `/members/admin/entitlements/${randomUUID()}`, 'PATCH', {

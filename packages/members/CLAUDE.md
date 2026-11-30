@@ -4170,3 +4170,13 @@ eles precisam observar e aplicar a fonte atual. Ausência do escritor vira 503, 
 constraint específica. Expiração natural mantém o prazo gravado e não cria auditoria humana.
 Purga exige a fence real da conta e conserva a cabeça financeira. A primeira concessão e fontes
 legadas sem cabeça ainda dependem do consumidor completo; não habilitar o evento novo por isso.
+
+### Solicitação administrativa exata
+
+Os novos registros usam `recordVersion: 2` e `requestedExpiresAt`: o prazo PEDIDO é separado
+da validade RESULTANTE, que pode já ser maior. O pedido é copiado antes de aguardar a transação.
+`0191` é gerada; `0192` exige intenção explícita nas novas extensões. Registros V1 mantêm
+prazo solicitado desconhecido e hash original; não preencher a data com o resultado. O hash V2
+usa os campos do registro com `recordVersion` e datas ISO, sem o envelope `version: 1` anterior.
+“Estender” não pode reduzir um acesso ATIVO ilimitado. Reativar uma revogada/expirada continua
+usando o prazo pedido; o `extendTo` financeiro dos ciclos não foi alterado por essa correção.

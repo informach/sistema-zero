@@ -12,6 +12,7 @@ export const entitlementAdminActions = members.table(
   'entitlement_admin_actions',
   {
     id: uuid('id').primaryKey(),
+    recordVersion: integer('record_version').notNull().default(1),
     entitlementId: uuid('entitlement_id').notNull(),
     ownerId: uuid('owner_id').notNull(),
     actorId: uuid('actor_id').notNull(),
@@ -22,6 +23,7 @@ export const entitlementAdminActions = members.table(
     resultingVersion: integer('resulting_version').notNull(),
     action: text('action').$type<EntitlementAction>().notNull(),
     effectiveAt: timestamp('effective_at', { withTimezone: true }).notNull(),
+    requestedExpiresAt: timestamp('requested_expires_at', { withTimezone: true }),
     previousStatus: text('previous_status').$type<EntitlementStatus>().notNull(),
     previousExpiresAt: timestamp('previous_expires_at', { withTimezone: true }),
     previousRevokedAt: timestamp('previous_revoked_at', { withTimezone: true }),
@@ -34,6 +36,7 @@ export const entitlementAdminActions = members.table(
   },
   (t) => [
     unique('entitlement_admin_action_version_uq').on(t.entitlementId, t.resultingVersion),
+    check('entitlement_admin_action_record_version', sql`${t.recordVersion} in (1,2)`),
     index('entitlement_admin_action_owner_idx').on(t.ownerId, t.effectiveAt),
     index('entitlement_admin_action_source_idx').on(t.sourceKind, t.sourceId),
     check(

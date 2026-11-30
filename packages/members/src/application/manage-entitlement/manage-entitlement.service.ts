@@ -86,8 +86,11 @@ export class ManageEntitlementService {
         }
         // `extend` numa matrícula NÃO-ativa (revogada OU expirada) reativa explicitamente
         // — é o caminho documentado de recuperação. Numa ativa, só estende p/ frente.
-        if (entitlement.status === 'active') entitlement.extendTo(cmd.expiresAt, now)
-        else entitlement.reactivate(cmd.expiresAt, now)
+        if (entitlement.status === 'active') {
+          // An extension cannot replace an already unlimited active grant with a deadline.
+          // Keep billing-cycle null handling inside its own financial operation.
+          if (entitlement.expiresAt !== null) entitlement.extendTo(cmd.expiresAt, now)
+        } else entitlement.reactivate(cmd.expiresAt, now)
         break
     }
 

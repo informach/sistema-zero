@@ -1338,6 +1338,20 @@
       "when": 1796046238642,
       "tag": "0190_financial_entitlement_writer_fences",
       "breakpoints": true
+    },
+    {
+      "idx": 191,
+      "version": "7",
+      "when": 1796047099761,
+      "tag": "0191_entitlement_admin_requested_expiry",
+      "breakpoints": true
+    },
+    {
+      "idx": 192,
+      "version": "7",
+      "when": 1796047102059,
+      "tag": "0192_entitlement_admin_intent_guards",
+      "breakpoints": true
     }
   ]
 }

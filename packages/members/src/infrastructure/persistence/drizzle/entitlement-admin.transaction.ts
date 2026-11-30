@@ -26,7 +26,7 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
   ) {}
 
   async run<T>(
-    input: { id: string; actorId?: string; action: EntitlementAction },
+    input: { id: string; actorId?: string; action: EntitlementAction; expiresAt?: Date },
     work: (scope: { entitlements: EntitlementRepository; now: Date }) => Promise<T>,
   ): Promise<T> {
     const identity = IdentityUuidSchema.safeParse(input.id),
@@ -42,6 +42,17 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
     const id = identity.data,
       actorId = actor.data,
       action = input.action
+    const requestedExpiresAt =
+      action === 'extend' && input.expiresAt ? new Date(input.expiresAt.getTime()) : null
+    if (
+      action === 'extend' &&
+      (!requestedExpiresAt ||
+        !Number.isFinite(requestedExpiresAt.getTime()) ||
+        requestedExpiresAt.getUTCFullYear() > 9999)
+    )
+      throw new InvalidEntitlementCommandError(
+        'A ação "extend" exige uma validade válida no futuro.',
+      )
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`set local lock_timeout='1500ms'`)
       await tx.execute(sql`set local statement_timeout='5000ms'`)
@@ -95,6 +106,7 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
         throw new EntitlementConflictError('A alteração não corresponde à matrícula bloqueada.')
       const record = {
         id: actionId,
+        recordVersion: 2,
         entitlementId: id,
         ownerId: before.userId,
         actorId,
@@ -105,6 +117,7 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
         resultingVersion: after.version,
         action,
         effectiveAt: now,
+        requestedExpiresAt,
         previousStatus: before.status,
         previousExpiresAt: before.expiresAt,
         previousRevokedAt: before.revokedAt,
@@ -115,7 +128,6 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
         createdAt: now,
       }
       const payloadHash = hash({
-        version: 1,
         ...Object.fromEntries(
           Object.entries(record).map(([key, field]) => [
             key,
