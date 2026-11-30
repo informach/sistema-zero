@@ -7,6 +7,7 @@ import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/tes
 import { PurgeUserDataService } from '../../../members/src/application/admin/purge-user-data/purge-user-data.service'
 import { GrantEntitlementService } from '../../../members/src/application/grant-entitlement/grant-entitlement.service'
 import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
+import { RefreshFinancialSourceService } from '../../../members/src/application/studio/refresh-financial-source.service'
 import {
   financialCoverageAt,
   normalizeFinancialCoverage,
@@ -210,6 +211,237 @@ async function fixture(
     clock: () => new Date(now),
   }
 }
+
+function refreshService(
+  f: Awaited<ReturnType<typeof fixture>>,
+  authority?: {
+    refresh: (
+      input: { reference: typeof f.input.requested },
+      context: { expectedConsumerId: string },
+    ) => Promise<typeof f.input.observation>
+  },
+) {
+  return new RefreshFinancialSourceService({
+    coordination: new DrizzleFinancialRefreshCoordination(connection.db),
+    authority: authority ?? {
+      async refresh(input, context) {
+        const observed = await f.journal.resolveCurrent(input.reference, context.expectedConsumerId)
+        f.setClock(Date.parse(observed.observedAt) + 100)
+        return observed
+      },
+    },
+    financial: f.unit,
+  })
+}
+
+test('refresh composes real observation and normalization atomically without inventing a rights revision', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const binding = executionBinding(f.accountId)
+  const policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  const before = await policies.resolve(binding, f.clock)
+  const result = await refreshService(f).execute(f.accountId, f.source)
+  expect(result.status).toBe('refreshed')
+  const after = await policies.resolve(binding, f.clock)
+  expect(after.multiplayer.allowed).toBe(true)
+  expect(after.multiplayer.rightsEpoch).toBe(before.multiplayer.rightsEpoch)
+  expect(Date.parse(after.multiplayer.recheckAt)).toBeGreaterThanOrEqual(
+    Date.parse(before.multiplayer.recheckAt),
+  )
+  expect(await refreshService(f).execute(f.accountId, f.source)).toEqual({ status: 'busy' })
+})
+
+test('refresh uses the actual current refund rather than an old paid reference', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const current = await f.payments.findById(f.source.id)
+  if (!current) throw new Error('Missing controlled payment')
+  const refundedAt = new Date()
+  current.refund({ refundedAt })
+  await f.payments.save(current)
+  const result = await refreshService(f).execute(f.accountId, f.source)
+  expect(result.status).toBe('applied')
+  const decisions = await new DrizzleStudioHostingPolicyRepository(connection.db).resolve(
+    executionBinding(f.accountId),
+    f.clock,
+  )
+  expect(decisions.multiplayer.allowed).toBe(false)
+  expect(decisions.multiplayer.reason).toBe('ACCESS_ENDED')
+})
+
+test('another caller stays coalesced while the authority is pending and its SQL account lock is free', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const opened = Promise.withResolvers<void>()
+  const gate = Promise.withResolvers<void>()
+  const service = refreshService(f, {
+    async refresh(input, context) {
+      opened.resolve()
+      await gate.promise
+      const observed = await f.journal.resolveCurrent(input.reference, context.expectedConsumerId)
+      f.setClock(Date.parse(observed.observedAt) + 100)
+      return observed
+    },
+  })
+  const first = service.execute(f.accountId, f.source)
+  try {
+    await opened.promise
+    expect(await service.execute(f.accountId, f.source)).toEqual({ status: 'busy' })
+    const free = await rig.db.sql.begin(
+      async (tx) =>
+        tx<
+          { free: boolean }[]
+        >`select pg_try_advisory_xact_lock(hashtextextended(${`members-account:${f.accountId}`},0)) as free`,
+    )
+    expect(free[0]?.free).toBe(true)
+  } finally {
+    gate.resolve()
+  }
+  expect((await first).status).toBe('refreshed')
+})
+
+test('authority failure releases scheduling but cannot refresh stale financial execution', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const service = refreshService(f, {
+    async refresh() {
+      throw new Error('controlled upstream interruption')
+    },
+  })
+  expect((await applicationRejection(service.execute(f.accountId, f.source))).message).toBe(
+    'Não foi possível conferir o estado atual desta compra.',
+  )
+  f.setClock(Date.parse(f.input.observation.observedAt) + 15000)
+  const decisions = await new DrizzleStudioHostingPolicyRepository(connection.db).resolve(
+    executionBinding(f.accountId),
+    f.clock,
+  )
+  expect(decisions.multiplayer.allowed).toBe(false)
+  expect(decisions.multiplayer.reason).toBe('SERVICE_UNAVAILABLE')
+  const [claim] = await connection.db
+    .select()
+    .from(financialSourceRefreshClaims)
+    .where(eq(financialSourceRefreshClaims.sourceId, f.source.id))
+  expect(claim?.token).toBeNull()
+})
+
+test('failure after actual normalization rolls back the new financial head and releases work for retry', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const before = await rig.db
+    .sql`select source_version,snapshot_hash,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
+  const normalizedBefore = await rig.db
+    .sql`select source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`
+  const payment = await f.payments.findById(f.source.id)
+  if (!payment) throw new Error('Missing controlled payment')
+  payment.refund({ refundedAt: new Date() })
+  await f.payments.save(payment)
+  const service = new RefreshFinancialSourceService({
+    coordination: new DrizzleFinancialRefreshCoordination(connection.db),
+    authority: {
+      async refresh(input, context) {
+        const observed = await f.journal.resolveCurrent(input.reference, context.expectedConsumerId)
+        f.setClock(Date.parse(observed.observedAt) + 100)
+        return observed
+      },
+    },
+    financial: {
+      async run(input, work) {
+        return f.unit.run(input, async (scope) => {
+          await work(scope)
+          throw new Error('Controlled failure before financial commit')
+        })
+      },
+    },
+  })
+  expect((await applicationRejection(service.execute(f.accountId, f.source))).message).toBe(
+    'Não foi possível conferir o estado atual desta compra.',
+  )
+  const after = await rig.db
+    .sql`select source_version,snapshot_hash,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
+  const normalizedAfter = await rig.db
+    .sql`select source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`
+  expect(after).toEqual(before)
+  expect(normalizedAfter).toEqual(normalizedBefore)
+  const [claim] = await connection.db
+    .select()
+    .from(financialSourceRefreshClaims)
+    .where(eq(financialSourceRefreshClaims.sourceId, f.source.id))
+  expect(claim?.token).toBeNull()
+})
+
+test('a claim lock timeout is reported as unavailable without calling financial authority', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const locked = Promise.withResolvers<void>()
+  const release = Promise.withResolvers<void>()
+  const blocker = other.db.transaction(async (tx) => {
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${f.accountId}`},0))`,
+    )
+    locked.resolve()
+    await release.promise
+  })
+  let queried = false
+  const service = refreshService(f, {
+    async refresh() {
+      queried = true
+      throw new Error('Authority must not be called under the lock')
+    },
+  })
+  try {
+    await locked.promise
+    expect((await applicationRejection(service.execute(f.accountId, f.source))).message).toBe(
+      'Não foi possível conferir o estado atual desta compra.',
+    )
+    expect(queried).toBe(false)
+  } finally {
+    release.resolve()
+    await blocker
+  }
+})
+
+test('deletion during the authority call is terminal and skips financial normalization', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const before = await rig.db
+    .sql`select source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`
+  const service = refreshService(f, {
+    async refresh(input, context) {
+      await rig.db
+        .sql`insert into members.account_deletion_fences(account_id,created_at) values (${f.accountId},statement_timestamp())`
+      const observed = await f.journal.resolveCurrent(input.reference, context.expectedConsumerId)
+      f.setClock(Date.parse(observed.observedAt) + 100)
+      return observed
+    },
+  })
+  expect((await service.execute(f.accountId, f.source)).status).toBe('account-deleted')
+  const after = await rig.db
+    .sql`select source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`
+  expect(after).toEqual(before)
+  expect(await service.execute(f.accountId, f.source)).toEqual({ status: 'account-deleted' })
+})
 
 test('two replicas share one financial refresh reservation and release all SQL locks before network work', async () => {
   const f = await fixture()

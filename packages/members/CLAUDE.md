@@ -14,6 +14,13 @@ direitos. Próxima consulta usa o horário efetivamente armazenado; falha espera
 A ligação automática reserva → rede → unidade financeira ainda é obrigatória. Ver
 `docs/qa/multiplayer/MP-13-reserva-refresh-financeiro.md`.
 
+`RefreshFinancialSourceService` já compõe a atualização de uma fonte cumprida: reserva
+conferida, autoridade fora dos locks, observação/normalização na unidade financeira real e
+conclusão por token. Rollback e exclusão no meio do RPC não renovam prova nem restauram acesso.
+Falha ao obter a reserva também vira indisponibilidade de domínio, sem SQL na resposta.
+Descoberta limitada e ligação automática aos players ainda pendentes; primeira concessão e
+acesso aos cursos continuam no fluxo a integrar. Ver `MP-13-refresh-normalizacao-compostos.md`.
+
 ## O posto guardado e a linha do tempo das evidências (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6 e 15.2. Sem migration e

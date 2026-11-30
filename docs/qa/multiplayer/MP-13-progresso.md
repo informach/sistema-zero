@@ -40,6 +40,8 @@ O cliente de Members já consulta a rota privada e revalida a resposta, conforme
 
 A reserva SQL durável, com duas conexões, prazo e proteção de token contra conclusão atrasada, está em [reserva de refresh](MP-13-reserva-refresh-financeiro.md). Ela mantém a rede fora dos locks e não renova direitos. Sua composição automática continua pendente.
 
+A composição por fonte já liga reserva, autoridade e normalização pela unidade financeira real, conforme [refresh transacional](MP-13-refresh-normalizacao-compostos.md). Descoberta limitada de fontes e chamada automática pelos players continuam pendentes, junto dos demais aceites de MP-13.
+
 Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; sua ligação ao consumidor completo continua pendente.
 
 O armazenamento da versão atual, inclusive zero ou pendência, e seu histórico/outbox atômicos estão em [fontes normalizadas](MP-13-heads-normalizadas.md). A decisão de execução já usa os ponteiros atuais, conforme [leitura atual](MP-13-leitura-atual.md). A composição dos normalizadores e a prova financeira fresca continuam pendentes.
