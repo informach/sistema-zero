@@ -178,24 +178,28 @@ export function createPintaLessonModelUploader(
   f: Awaited<ReturnType<typeof pintaLessonModelFixture>>,
   afterSend?: (method: 'PUT' | 'POST', body: unknown, result: unknown) => void,
 ) {
-  return new PintaLessonModelUpload(f.lessonId, {
-    allowLoopbackHttp: true,
-    async send(method, body, signal) {
-      const response = await f.call(method, body, signal)
-      if (!response.ok) throw Error('Upload refused: ' + response.status)
-      const result = await response.json()
-      afterSend?.(method, body, result)
-      return result
+  return new PintaLessonModelUpload(
+    f.lessonId,
+    {
+      allowLoopbackHttp: true,
+      async send(method, body, signal) {
+        const response = await f.call(method, body, signal)
+        if (!response.ok) throw Error('Upload refused: ' + response.status)
+        const result = await response.json()
+        afterSend?.(method, body, result)
+        return result
+      },
+      async put(url, bytes, signal) {
+        const result = await fetch(url, {
+          method: 'PUT',
+          signal,
+          credentials: 'omit',
+          headers: { 'content-type': 'application/gzip' },
+          body: bytes,
+        })
+        if (!result.ok) throw Error('Private upload refused')
+      },
     },
-    async put(url, bytes, signal) {
-      const result = await fetch(url, {
-        method: 'PUT',
-        signal,
-        credentials: 'omit',
-        headers: { 'content-type': 'application/gzip' },
-        body: bytes,
-      })
-      if (!result.ok) throw Error('Private upload refused')
-    },
-  },f.userId)
+    f.userId,
+  )
 }

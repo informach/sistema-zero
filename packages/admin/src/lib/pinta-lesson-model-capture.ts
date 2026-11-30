@@ -89,7 +89,10 @@ export class PintaLessonModelCapture<T extends { kind: string }> {
           const previous = this.ports.session
             .getSnapshot()
             .draft?.document.blocks.find((block) => block.id === this.ports.blockId)?.content
-          const writable=()=>{this.current();this.ports.assertWritable?.()}
+          const writable = () => {
+            this.current()
+            this.ports.assertWritable?.()
+          }
           writable()
           const model = await this.ports.uploader.upload(
             snapshot.json,

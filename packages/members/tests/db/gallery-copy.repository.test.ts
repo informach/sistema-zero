@@ -913,6 +913,12 @@ test.skipIf(!url)(
         'VALIDATION_ERROR',
       )
       expect((await repo.read(id)).revision).toBe(controls.revision)
+      // The accepted model must survive the real publication canonicalizer, not only the draft DTO.
+      expect(await repo.validate(id, controls.revision, [])).toEqual([])
+      await repo.publish(id, authorId, controls.revision, randomUUID(), [])
+      const [publishedModel] = await sql`select content from members.lesson_blocks where id=${block}`
+      expect(publishedModel?.content.initialAsset).toEqual(model)
+      expect(publishedModel?.content.allowTools).toEqual(['pencil', 'fill'])
       bytes = gzipSync(file.json + ' ')
       const tampered = await source.load(model, sourceURL, AbortSignal.timeout(5000)).then(
         () => ({ accepted: true }),

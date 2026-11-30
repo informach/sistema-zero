@@ -1,9 +1,13 @@
-import {expect,test} from 'bun:test'
-import {readDraft} from '../../packages/members/tests/draft-authoring-helpers'
-import {pintaLessonDocumentFingerprint,readPintaLessonDocument,writePintaLessonDocument} from '../../packages/pinta/src/assets/lesson'
-import {automapFixture} from '../../packages/pinta/src/testing/automapFixture'
-import {prepareMapRegions} from '../../packages/pinta/src/tiles/regionMap'
-import {createPintaCaptureFixture as captureFixture} from './ct03-model-capture-fixture'
+import { expect, test } from 'bun:test'
+import { readDraft } from '../../packages/members/tests/draft-authoring-helpers'
+import {
+  pintaLessonDocumentFingerprint,
+  readPintaLessonDocument,
+  writePintaLessonDocument,
+} from '../../packages/pinta/src/assets/lesson'
+import { automapFixture } from '../../packages/pinta/src/testing/automapFixture'
+import { prepareMapRegions } from '../../packages/pinta/src/tiles/regionMap'
+import { createPintaCaptureFixture as captureFixture } from './ct03-model-capture-fixture'
 
 test('captura completa usa a fila e a rota reais, preserva controles alterados durante o upload e salva só a referência', async () => {
   const f = await captureFixture()
@@ -122,24 +126,35 @@ test('abertura aposentada não envia PUT nem recebe um comando tardio; download 
   }
 })
 
-
-test('nome de uma peça é guardado mesmo com a mesma impressão de progresso e a raiz intacta',async()=>{
-  const f=await captureFixture(),{map,sheet,book}=await automapFixture(),prepared=prepareMapRegions(map)
-  if(!prepared.ok)throw Error(prepared.reason)
-  const root={...prepared.map,schema:9 as const,automapping:book},first=await writePintaLessonDocument(root,[sheet])
-  const renamed={...sheet,name:sheet.name+'-renomeada'},second=await writePintaLessonDocument(root,[renamed])
-  if(!first.ok||!second.ok)throw Error('Missing whole fixture')
-  try{
-    expect(await pintaLessonDocumentFingerprint(first.document)).toBe(await pintaLessonDocumentFingerprint(second.document))
+test('nome de uma peça é guardado mesmo com a mesma impressão de progresso e a raiz intacta', async () => {
+  const f = await captureFixture(),
+    { map, sheet, book } = await automapFixture(),
+    prepared = prepareMapRegions(map)
+  if (!prepared.ok) throw Error(prepared.reason)
+  const root = { ...prepared.map, schema: 9 as const, automapping: book },
+    first = await writePintaLessonDocument(root, [sheet])
+  const renamed = { ...sheet, name: sheet.name + '-renomeada' },
+    second = await writePintaLessonDocument(root, [renamed])
+  if (!first.ok || !second.ok) throw Error('Missing whole fixture')
+  try {
+    expect(await pintaLessonDocumentFingerprint(first.document)).toBe(
+      await pintaLessonDocumentFingerprint(second.document),
+    )
     f.setJSON(first.json)
     await f.capture.flush()
-    const before=(await readDraft(f.env.app,f.env.lessonId)).document.blocks.find(item=>item.id===f.env.blockId)?.content.initialAsset
+    const before = (await readDraft(f.env.app, f.env.lessonId)).document.blocks.find(
+      (item) => item.id === f.env.blockId,
+    )?.content.initialAsset
     f.setJSON(second.json)
     f.capture.changed()
     await f.capture.flush()
-    const after=(await readDraft(f.env.app,f.env.lessonId)).document.blocks.find(item=>item.id===f.env.blockId)?.content.initialAsset
+    const after = (await readDraft(f.env.app, f.env.lessonId)).document.blocks.find(
+      (item) => item.id === f.env.blockId,
+    )?.content.initialAsset
     expect(after).not.toEqual(before)
     expect(f.created).toHaveLength(2)
     expect(first.document.root).toEqual(second.document.root)
-  }finally{await f.closeCapture()}
+  } finally {
+    await f.closeCapture()
+  }
 })

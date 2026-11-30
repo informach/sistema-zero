@@ -1,12 +1,18 @@
-import type { LessonDraft } from '../../packages/core/src/learning'
 import { LessonDraftSession } from '../../packages/admin/src/lib/lesson-draft-session'
 import { PintaLessonModelCapture } from '../../packages/admin/src/lib/pinta-lesson-model-capture'
-import {pintaLessonModelFixture,createPintaLessonModelUploader} from '../../packages/member-shell/tests/fixtures/pinta-lesson-model'
+import type { LessonDraft } from '../../packages/core/src/learning'
+import {
+  createPintaLessonModelUploader,
+  pintaLessonModelFixture,
+} from '../../packages/member-shell/tests/fixtures/pinta-lesson-model'
 import { PintaLessonModelSourceService } from '../../packages/members/src/application/learning/pinta-lesson-model-source.service'
 import { readDraft } from '../../packages/members/tests/draft-authoring-helpers'
 import { galleryLesson } from '../../packages/members/tests/fakes/gallery-lesson'
 import { readPintaLessonDocument } from '../../packages/pinta/src/assets/lesson'
-const {preparePintaLessonModelCommand}=await import('../../packages/member-shell/src/routes/pinta-lesson-model-upload')
+
+const { preparePintaLessonModelCommand } = await import(
+  '../../packages/member-shell/src/routes/pinta-lesson-model-upload'
+)
 
 export async function createPintaCaptureFixture() {
   let reader: PintaLessonModelSourceService | undefined
@@ -76,18 +82,18 @@ export async function createPintaCaptureFixture() {
     if (!document.ok) throw Error(document.reason)
     return { json, root: document.root, assets: document.assets }
   }
-  const captureControls=()=>{
-      const block = session
-        .getSnapshot()
-        .draft?.document.blocks.find((item) => item.id === env.blockId)
-      if (!block) throw Error('Missing current block')
-      return session.enqueue(
-        {
-          type: 'block',
-          block: { ...block, content: { ...block.content, allowTools: [...tools] } },
-        },
-        true,
-      )
+  const captureControls = () => {
+    const block = session
+      .getSnapshot()
+      .draft?.document.blocks.find((item) => item.id === env.blockId)
+    if (!block) throw Error('Missing current block')
+    return session.enqueue(
+      {
+        type: 'block',
+        block: { ...block, content: { ...block.content, allowTools: [...tools] } },
+      },
+      true,
+    )
   }
   const capture = new PintaLessonModelCapture({
     blockId: env.blockId,
