@@ -117,9 +117,13 @@ export function courseTransferProof(
     if (
       input.kind !== result.kind ||
       (result.kind === 'r2-copy' &&
-        (input.kind !== 'r2-copy' || input.key !== result.sourceKey || input.visibility !== result.visibility)) ||
+        (input.kind !== 'r2-copy' ||
+          input.key !== result.sourceKey ||
+          input.visibility !== result.visibility)) ||
       (result.kind === 'vimeo-copy' &&
-        (input.kind !== 'vimeo-copy' || input.videoId !== result.sourceVideoId || result.videoId === result.sourceVideoId))
+        (input.kind !== 'vimeo-copy' ||
+          input.videoId !== result.sourceVideoId ||
+          result.videoId === result.sourceVideoId))
     )
       throw new Error('A cópia pertence a outro recurso')
     if (input.kind === 'r2-copy' && input.destinationKind === 'pinta-model') {
