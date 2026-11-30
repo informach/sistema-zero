@@ -1,4 +1,8 @@
-import { CONSENT_PURPOSES, type ConsentPurpose } from '@sistemazero/core/consents'
+import {
+  CONSENT_POLICY_WITHDRAW_REASONS,
+  CONSENT_PURPOSES,
+  type ConsentPurpose,
+} from '@sistemazero/core/consents'
 import {
   FAMILY_MEMBER_PERMISSIONS,
   type FamilyMemberPermission,
@@ -955,6 +959,17 @@ export const consentPolicies = auth.table(
     publishedAt: timestamp('published_at', { withTimezone: true }),
   },
   (t) => [
+    foreignKey({
+      name: 'consent_policies_review_receipt_fk',
+      columns: [t.publicationRef, t.id, t.textSha256, t.publishedBy, t.publishedAt],
+      foreignColumns: [
+        consentPolicyReviews.id,
+        consentPolicyReviews.policyId,
+        consentPolicyReviews.textSha256,
+        consentPolicyReviews.reviewedBy,
+        consentPolicyReviews.reviewedAt,
+      ],
+    }).onDelete('restrict'),
     unique('consent_policies_revision_uq').on(t.purpose, t.contextKind, t.policyVersion),
     unique('consent_policies_snapshot_uq').on(
       t.id,
@@ -979,6 +994,81 @@ export const consentPolicies = auth.table(
     check(
       'consent_policies_publication_ck',
       sql`(${t.state} = 'draft' and ${t.publicationRef} is null and ${t.publishedBy} is null and ${t.publishedAt} is null) or (${t.state} in ('published','withdrawn') and ${t.publicationRef} is not null and ${t.publishedBy} is not null and ${t.publishedAt} is not null and ${t.publishedAt} >= ${t.createdAt})`,
+    ),
+  ],
+)
+
+/** Recibo de revisão explícita por admin autenticado. Sem referência arbitrária declarada pelo cliente. */
+export const consentPolicyReviews = auth.table(
+  'consent_policy_reviews',
+  {
+    id: uuid('id').primaryKey(),
+    policyId: uuid('policy_id').notNull(),
+    textSha256: text('text_sha256').notNull(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    reviewedBy: uuid('reviewed_by').notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
+    acknowledged: boolean('acknowledged').notNull(),
+    previousPolicyId: uuid('previous_policy_id'),
+  },
+  (t) => [
+    unique('consent_policy_reviews_policy_uq').on(t.policyId),
+    unique('consent_policy_reviews_request_uq').on(t.reviewedBy, t.requestId),
+    unique('consent_policy_review_receipt_uq').on(
+      t.id,
+      t.policyId,
+      t.textSha256,
+      t.reviewedBy,
+      t.reviewedAt,
+    ),
+    foreignKey({
+      name: 'consent_policy_reviews_policy_fk',
+      columns: [t.policyId],
+      foreignColumns: [consentPolicies.id],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'consent_policy_reviews_previous_fk',
+      columns: [t.previousPolicyId],
+      foreignColumns: [consentPolicies.id],
+    }).onDelete('restrict'),
+    check('consent_policy_reviews_ack_ck', sql`${t.acknowledged} = true`),
+    check(
+      'consent_policy_reviews_hash_ck',
+      sql`${t.textSha256} ~ '^[0-9a-f]{64}$' and ${t.requestHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'consent_policy_reviews_previous_ck',
+      sql`${t.previousPolicyId} is null or ${t.previousPolicyId} <> ${t.policyId}`,
+    ),
+  ],
+)
+
+/** Retirada administrativa explícita, terminal por versão e independente da revisão que a publicou. */
+export const consentPolicyWithdrawals = auth.table(
+  'consent_policy_withdrawals',
+  {
+    id: uuid('id').primaryKey(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    policyId: uuid('policy_id')
+      .notNull()
+      .references(() => consentPolicies.id, { onDelete: 'restrict' }),
+    textSha256: text('text_sha256').notNull(),
+    withdrawnBy: uuid('withdrawn_by').notNull(),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }).notNull(),
+    reason: text('reason', { enum: CONSENT_POLICY_WITHDRAW_REASONS }).notNull(),
+  },
+  (t) => [
+    unique('consent_policy_withdrawals_policy_uq').on(t.policyId),
+    unique('consent_policy_withdrawals_request_uq').on(t.withdrawnBy, t.requestId),
+    check(
+      'consent_policy_withdrawals_hash_ck',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.textSha256} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'consent_policy_withdrawals_reason_ck',
+      sql`${t.reason} in (${sqlList(CONSENT_POLICY_WITHDRAW_REASONS)})`,
     ),
   ],
 )
@@ -1151,6 +1241,8 @@ export const schema = {
   profileGuardians,
   guardianInvitations,
   consentPolicies,
+  consentPolicyReviews,
+  consentPolicyWithdrawals,
   profileConsentDecisions,
   browserSessions,
   desktopPairings,

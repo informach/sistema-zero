@@ -234,3 +234,109 @@ export function resolveCurrentConsent(input: {
       }
     : { state: 'pending', reason: 'missing_consent', decisionRefs: [] }
 }
+
+const ConsentTextBodySchema = z
+  .string()
+  .transform((value) => value.replace(/\r\n?/g, '\n').trim())
+  .pipe(z.string().min(1).max(20_000))
+export const CreateConsentPolicyCommandSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    purpose: ConsentPurposeSchema,
+    contextKind: z.enum(['platform', 'workshop_session', 'institution']),
+    policyVersion: PolicyVersionSchema,
+    textVersion: PolicyVersionSchema,
+    textBody: ConsentTextBodySchema,
+  })
+  .readonly()
+export type CreateConsentPolicyCommand = z.infer<typeof CreateConsentPolicyCommandSchema>
+export const PublishConsentPolicyCommandSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    policyId: IdentityUuidSchema,
+    expectedCurrentPolicyId: IdentityUuidSchema.nullable(),
+    textSha256: Sha256Schema,
+    reviewed: z.literal(true),
+  })
+  .readonly()
+export type PublishConsentPolicyCommand = z.infer<typeof PublishConsentPolicyCommandSchema>
+export const ConsentPolicyDocumentSchema = z
+  .strictObject({
+    policy: ConsentPolicySchema,
+    textBody: ConsentTextBodySchema,
+    createdBy: IdentityUuidSchema,
+    createdAt: InstantSchema,
+    publication: z
+      .strictObject({
+        id: IdentityUuidSchema,
+        publishedBy: IdentityUuidSchema,
+        publishedAt: InstantSchema,
+      })
+      .readonly()
+      .nullable(),
+  })
+  .superRefine((value, ctx) => {
+    if ((value.policy.state === 'draft') !== (value.publication === null))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['publication'],
+        message: 'Publicação incompatível com o estado.',
+      })
+  })
+  .readonly()
+export type ConsentPolicyDocument = z.infer<typeof ConsentPolicyDocumentSchema>
+export const ConsentPolicyPublicationReceiptSchema = z
+  .strictObject({
+    id: IdentityUuidSchema,
+    requestId: IdentityUuidSchema,
+    policyId: IdentityUuidSchema,
+    textSha256: Sha256Schema,
+    reviewedBy: IdentityUuidSchema,
+    publishedAt: InstantSchema,
+    previousPolicyId: IdentityUuidSchema.nullable(),
+  })
+  .readonly()
+export type ConsentPolicyPublicationReceipt = z.infer<typeof ConsentPolicyPublicationReceiptSchema>
+
+export const CONSENT_POLICY_WITHDRAW_REASONS = [
+  'text_correction',
+  'policy_change',
+  'safety_review',
+  'publication_error',
+] as const
+export const WithdrawConsentPolicyCommandSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    policyId: IdentityUuidSchema,
+    textSha256: Sha256Schema,
+    reason: z.enum(CONSENT_POLICY_WITHDRAW_REASONS),
+  })
+  .readonly()
+export type WithdrawConsentPolicyCommand = z.infer<typeof WithdrawConsentPolicyCommandSchema>
+export const ConsentPolicyWithdrawalReceiptSchema = z
+  .strictObject({
+    id: IdentityUuidSchema,
+    requestId: IdentityUuidSchema,
+    policyId: IdentityUuidSchema,
+    textSha256: Sha256Schema,
+    withdrawnBy: IdentityUuidSchema,
+    withdrawnAt: InstantSchema,
+    reason: z.enum(CONSENT_POLICY_WITHDRAW_REASONS),
+  })
+  .readonly()
+export type ConsentPolicyWithdrawalReceipt = z.infer<typeof ConsentPolicyWithdrawalReceiptSchema>
+export const ConsentPolicyInspectionSchema = z
+  .strictObject({
+    document: ConsentPolicyDocumentSchema,
+    currentPolicyId: IdentityUuidSchema.nullable(),
+    withdrawal: ConsentPolicyWithdrawalReceiptSchema.nullable(),
+  })
+  .readonly()
+export type ConsentPolicyInspection = z.infer<typeof ConsentPolicyInspectionSchema>
+export const ConsentPolicyPageSchema = z
+  .strictObject({
+    policies: z.array(ConsentPolicyDocumentSchema).max(100).readonly(),
+    nextCursor: IdentityUuidSchema.nullable(),
+  })
+  .readonly()
+export type ConsentPolicyPage = z.infer<typeof ConsentPolicyPageSchema>

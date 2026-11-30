@@ -26,7 +26,7 @@ Uma negativa vigente prevalece sobre o aceite de outro responsável. Retirar o a
 
 ## Persistência e concorrência
 
-`consent_policies` guarda versões de texto; só uma versão publicada por finalidade e espécie de contexto. Não há política real publicada ou texto aprovado automaticamente neste bloco. A gestão de revisão/publicação ainda deve registrar a atuação humana autenticada; UUID de referência isolado não comprova revisão.
+`consent_policies` guarda versões de texto; só uma versão publicada por finalidade e espécie de contexto. Não há política real publicada ou texto aprovado automaticamente neste bloco. A gestão de revisão/publicação registra a atuação do admin autenticado e atual, o hash revisado e a troca esperada da versão publicada. Um recibo gerado pelo servidor fica ligado por FK à política, ao texto, ao operador e ao momento. A API não aceita referência de aprovação declarada pelo cliente como prova. A qualidade/aprovação institucional do conteúdo e a homologação humana continuam sendo etapas de publicação; o recibo registra o ato autenticado, não comprova que alguém compreendeu o texto.
 
 `profile_consent_decisions` preserva o snapshot por FK composta, sem reescrever o texto aceito. Sequência e substituição pertencem ao mesmo autor/perfil/finalidade/contexto. A mesma operação repete o recibo; outra decisão com a mesma chave conflita. Concorrência do mesmo autor exige versão; escritas de autores distintos conservam a negativa. Decisão e auditoria confirmam juntas ou fazem rollback juntas. A prova e a sessão recente são verificadas novamente antes da gravação. Os repositórios expõem somente inserção e leitura; a qualificação do papel runtime/RLS e da retenção continua em P1-20.
 
@@ -39,3 +39,13 @@ A migration0035 foi gerada oficialmente. Uma consulta SSH na staging, explicitam
 A escrita pública e os formulários de responsáveis aguardam integração. O controle operacional aiChat ligado não substitui o consentimento conversational_ai. Voz para recados, microfone, câmera, transmissão e gravação são finalidades separadas; ingressos não as aceitam. Aferição proporcional, publicação qualificada dos textos, resolução supervisionada e gates reais de mídia/publicação/IA permanecem obrigatórios antes da liberação.
 
 Provas locais: Core13/35; AuthSQL83/367; verificação estática das migrations aprovada. Revisão independente do ledger sem novos achados. Tipos e CI global seguem no GitHub; esses resultados não são homologação completa da fase1.
+
+## Gestão de versões e retirada
+
+O admin cria uma versão em rascunho. O texto é normalizado em LF, recebe hash calculado no servidor e não é editado depois: correção gera outra versão. A publicação exige o hash exibido, confirmação explícita da revisão e o ID da versão atualmente publicada. O serviço revalida a conta administrativa atual, recusa suporte/perfil infantil e grava revisão, troca de versão e auditoria atomicamente. Replay confirma o recibo sem reativar versão já substituída. A FK rejeita revisão inventada, de outra política, de outro texto, operador ou momento.
+
+A retirada administrativa exige motivo explícito e atinge aquela versão publicada. Ela suspende autorizações positivas dependentes da política; negativas familiares são preservadas. Retirada e publicação concorrentes usam a mesma cerca e não passam por cima uma da outra. Recibo e auditoria da retirada são duráveis; erro faz rollback integral. Para voltar a oferecer a finalidade, criar e revisar uma nova versão e obter os aceites atuais necessários.
+
+As rotas administrativas são cinco caminhos explícitos com JWT/RBAC, conta atual admin/superadmin, limite de requisição e auditoria. Consulta interna de consentimento permanece fora do gateway público. Finalidade, contexto, ação, papel do ator e motivo não recebem valor implícito do primeiro item de uma enumeração. Somente paginação e filtros opcionais têm os padrões de consulta declarados.
+
+Migrations0036_blue_domino e0037_dashing_spot geradas oficialmente. Preflight readonly em2026-11-30T06:20:59.605Z confirmou que políticas, revisões e retiradas ainda não existiam na staging, cujo Auth estava emf7e0da71. Não há publicação real a converter. Provas atualizadas: AuthSQL99/454, Core13/35, Gateway2/29 e revisão independente sem achados remanescentes. Interface e gates de uso da finalidade permanecem em construção.

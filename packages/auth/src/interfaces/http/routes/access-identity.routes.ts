@@ -23,13 +23,13 @@ export function accessIdentityRoutes(deps: {
       body: t.Object(
         {
           profileId: id,
-          action: t.UnionEnum(ACCESS_ACTIONS),
+          action: t.Union(ACCESS_ACTIONS.map((value) => t.Literal(value))),
           actor: t.Object(
             {
               actorId: id,
               sessionId: id,
               familyId: t.Union([id, t.Null()]),
-              kind: t.UnionEnum(['adult', 'learner', 'service']),
+              kind: t.Union([t.Literal('adult'), t.Literal('learner'), t.Literal('service')]),
               effectiveProfileId: t.Union([id, t.Null()]),
               supportCaseId: t.Union([id, t.Null()]),
               authorizationVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),

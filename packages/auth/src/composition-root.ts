@@ -13,6 +13,7 @@ import { SetUserPasswordService } from './application/admin/set-password/set-use
 import { UpdateUserService } from './application/admin/update-user/update-user.service'
 import { BrowserSessionService } from './application/browser/browser-session.service'
 import { ConsentService } from './application/consents/consent.service'
+import { ConsentPolicyService } from './application/consents/consent-policy.service'
 import { DesktopSessionService } from './application/desktop/desktop-session.service'
 import { EnsureBuyerService } from './application/ensure-buyer/ensure-buyer.service'
 import { GetMeService } from './application/get-me/get-me.service'
@@ -69,6 +70,7 @@ import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/dr
 import { DrizzleAuditLogRepository } from './infrastructure/persistence/drizzle/audit-log.repository'
 import { DrizzleBrowserSessionRepository } from './infrastructure/persistence/drizzle/browser-session.repository'
 import { DrizzleConsentRepository } from './infrastructure/persistence/drizzle/consent.repository'
+import { DrizzleConsentPolicyRepository } from './infrastructure/persistence/drizzle/consent-policy.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
@@ -407,6 +409,13 @@ export async function createApplication(env: Env): Promise<Application> {
   }
 
   const server = createServer({
+    consentPolicies: new ConsentPolicyService(
+      new DrizzleConsentPolicyRepository(
+        db,
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    ),
     consents: new ConsentService(
       new DrizzleConsentRepository(
         db,

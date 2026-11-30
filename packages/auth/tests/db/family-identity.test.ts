@@ -6,7 +6,15 @@ import type {
   ConsentPurpose,
   RecordConsentCommand,
 } from '@sistemazero/core/consents'
-import { CurrentConsentStateSchema } from '@sistemazero/core/consents'
+import {
+  ConsentPolicyDocumentSchema,
+  ConsentPolicyPageSchema,
+  ConsentPolicyPublicationReceiptSchema,
+  ConsentPolicyWithdrawalReceiptSchema,
+  CurrentConsentStateSchema,
+  type PublishConsentPolicyCommand,
+  PublishConsentPolicyCommandSchema,
+} from '@sistemazero/core/consents'
 import {
   FamilyAccountSchema,
   GuardedProfilePageSchema,
@@ -15,13 +23,14 @@ import {
 } from '@sistemazero/core/family-identity'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { createLogger } from '@sistemazero/core/logging'
-import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
+import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
 import { and, eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import postgres from 'postgres'
 import { z } from 'zod'
 import { ConsentService } from '../../src/application/consents/consent.service'
+import { ConsentPolicyService } from '../../src/application/consents/consent-policy.service'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
@@ -32,6 +41,7 @@ import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
+import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
 import {
   createDbConnection,
   type DbConnection,
@@ -43,6 +53,8 @@ import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/pe
 import {
   auditLogs,
   consentPolicies,
+  consentPolicyReviews,
+  consentPolicyWithdrawals,
   familyAccounts,
   familyIdentityBackfillItems,
   familyIdentityBackfillRuns,
@@ -61,6 +73,7 @@ import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persisten
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
+import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-policies.routes'
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
@@ -2718,39 +2731,33 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     contextKind: ConsentContext['kind'] = 'platform',
     state: 'draft' | 'published' = 'published',
   ) {
+    const operator = await newUser()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, operator))
+    const policies = new DrizzleConsentPolicyRepository(current().db, () => now, randomUUID)
     const id = randomUUID(),
       textBody = `Texto sintético de autorização para teste ${id}`
-    await current()
-      .db.update(consentPolicies)
-      .set({ state: 'withdrawn' })
-      .where(
-        and(
-          eq(consentPolicies.purpose, purpose),
-          eq(consentPolicies.contextKind, contextKind),
-          eq(consentPolicies.state, 'published'),
-        ),
-      )
-    const [policy] = await current()
-      .db.insert(consentPolicies)
-      .values({
-        id,
-        purpose,
-        contextKind,
-        state,
-        policyVersion: `policy-${id}`,
-        textVersion: `text-${id}`,
-        textBody,
-        textSha256: sha256Hex(textBody),
-        createdBy: randomUUID(),
-        createdAt: now,
-        publicationRef: state === 'published' ? randomUUID() : null,
-        publishedBy: state === 'published' ? randomUUID() : null,
-        publishedAt: state === 'published' ? now : null,
+    let draft = await policies.createDraft(operator, {
+      requestId: id,
+      purpose,
+      contextKind,
+      policyVersion: `policy-${id}`,
+      textVersion: `text-${id}`,
+      textBody,
+    })
+    if (state === 'published') {
+      const inspection = await policies.inspect(operator, id)
+      await policies.publish(operator, {
+        requestId: randomUUID(),
+        policyId: id,
+        expectedCurrentPolicyId: inspection.currentPolicyId,
+        textSha256: draft.policy.textSha256,
+        reviewed: true,
       })
-      .returning()
-    if (!policy) throw new Error('Política sintética ausente.')
-    return policy
+      draft = (await policies.inspect(operator, id)).document
+    }
+    return { ...draft.policy, textBody: draft.textBody }
   }
+
   async function consentFixture() {
     const home = await household(),
       session = await parentSession(home.principalId),
@@ -3041,11 +3048,22 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect((await fixture.repository.current(fixture.selection)).state).toBe(
       'temporarily_unavailable',
     )
-    const future = await consentPolicy()
-    await current()
-      .db.update(consentPolicies)
-      .set({ publishedAt: new Date(now.getTime() + 1_000) })
-      .where(eq(consentPolicies.id, future.id))
+    const future = await consentPolicy('conversational_ai', 'platform', 'draft')
+    const operator = await newUser()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, operator))
+    const futurePublisher = new DrizzleConsentPolicyRepository(
+      current().db,
+      () => new Date(now.getTime() + 1_000),
+      randomUUID,
+    )
+    const inspection = await futurePublisher.inspect(operator, future.id)
+    await futurePublisher.publish(operator, {
+      requestId: randomUUID(),
+      policyId: future.id,
+      expectedCurrentPolicyId: inspection.currentPolicyId,
+      textSha256: future.textSha256,
+      reviewed: true,
+    })
     expect(
       await rejectionOf(() =>
         fixture.repository.record(fixture.actor, { ...fixture.command, policyId: future.id }),
@@ -3290,5 +3308,627 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       (await repository.listGuardedProfiles(fixture.actor.userId, now, { limit: 25, after: null }))
         .profiles,
     ).toHaveLength(0)
+  })
+  async function policyDraft() {
+    const operator = await newUser()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, operator))
+    const repository = new DrizzleConsentPolicyRepository(current().db, () => now, randomUUID)
+    const command = {
+      requestId: randomUUID(),
+      purpose: 'learning_followup' as const,
+      contextKind: 'platform' as const,
+      policyVersion: randomUUID(),
+      textVersion: 'text-v1',
+      textBody: 'Texto sintético que exige revisão explícita.',
+    }
+    const draft = await repository.createDraft(operator, command)
+    const inspection = await repository.inspect(operator, draft.policy.id)
+    const publication: PublishConsentPolicyCommand = {
+      requestId: randomUUID(),
+      policyId: draft.policy.id,
+      expectedCurrentPolicyId: inspection.currentPolicyId,
+      textSha256: draft.policy.textSha256,
+      reviewed: true,
+    }
+    return { operator, repository, command, draft, publication }
+  }
+
+  test('rascunho de política é imutável por versão, idempotente e não constitui publicação', async () => {
+    const fixture = await policyDraft()
+    expect(fixture.draft.policy.state).toBe('draft')
+    expect(fixture.draft.publication).toBeNull()
+    expect(await fixture.repository.createDraft(fixture.operator, fixture.command)).toEqual(
+      fixture.draft,
+    )
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.createDraft(fixture.operator, {
+          ...fixture.command,
+          textBody: 'Outro texto',
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_DRAFT_CONFLICT' })
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.createDraft(fixture.operator, {
+          ...fixture.command,
+          requestId: randomUUID(),
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_DRAFT_CONFLICT' })
+    expect(
+      await current()
+        .db.select()
+        .from(consentPolicyReviews)
+        .where(eq(consentPolicyReviews.policyId, fixture.draft.policy.id)),
+    ).toHaveLength(0)
+    const page = await fixture.repository.list(fixture.operator, {
+      limit: 100,
+      after: null,
+      purpose: 'learning_followup',
+    })
+    expect(page.policies.some((document) => document.policy.id === fixture.draft.policy.id)).toBe(
+      true,
+    )
+    expect(page.policies.every((document) => document.policy.purpose === 'learning_followup')).toBe(
+      true,
+    )
+  })
+
+  test('publicação exige revisão do hash atual, CAS da versão publicada e identidade administrativa atual', async () => {
+    const fixture = await policyDraft()
+    expect(
+      PublishConsentPolicyCommandSchema.safeParse({ ...fixture.publication, reviewed: false })
+        .success,
+    ).toBe(false)
+    expect(
+      PublishConsentPolicyCommandSchema.safeParse({
+        ...fixture.publication,
+        approvalRef: randomUUID(),
+      }).success,
+    ).toBe(false)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.publish(fixture.operator, {
+          ...fixture.publication,
+          textSha256: 'f'.repeat(64),
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_REVIEW_REQUIRED' })
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.publish(fixture.operator, {
+          ...fixture.publication,
+          expectedCurrentPolicyId: randomUUID(),
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+    const customer = await newUser()
+    expect(
+      await rejectionOf(() => fixture.repository.publish(customer, fixture.publication)),
+    ).toBeInstanceOf(ForbiddenError)
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, fixture.operator))
+    expect(
+      await rejectionOf(() => fixture.repository.publish(fixture.operator, fixture.publication)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.inspect(fixture.operator, fixture.draft.policy.id),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('recibo de revisão registra o admin real e retry não republica versão já substituída', async () => {
+    const first = await policyDraft(),
+      receipt = await first.repository.publish(first.operator, first.publication)
+    expect(receipt).toMatchObject({
+      policyId: first.draft.policy.id,
+      reviewedBy: first.operator,
+      textSha256: first.draft.policy.textSha256,
+      previousPolicyId: first.publication.expectedCurrentPolicyId,
+    })
+    const second = await policyDraft()
+    expect(second.publication.expectedCurrentPolicyId).toBe(first.draft.policy.id)
+    await second.repository.publish(second.operator, second.publication)
+    expect(await first.repository.publish(first.operator, first.publication)).toEqual(receipt)
+    const state = await first.repository.inspect(first.operator, first.draft.policy.id)
+    expect(state.document.policy.state).toBe('withdrawn')
+    expect(state.currentPolicyId).toBe(second.draft.policy.id)
+    expect(
+      await current()
+        .db.select()
+        .from(consentPolicyReviews)
+        .where(eq(consentPolicyReviews.policyId, first.draft.policy.id)),
+    ).toHaveLength(1)
+    expect(
+      await rejectionOf(() =>
+        first.repository.publish(first.operator, {
+          ...first.publication,
+          textSha256: 'b'.repeat(64),
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+  })
+
+  test('publicações concorrentes mantêm uma só versão atual e não deixam revisão órfã', async () => {
+    const one = await policyDraft(),
+      two = await policyDraft()
+    expect(one.publication.expectedCurrentPolicyId).toBe(two.publication.expectedCurrentPolicyId)
+    const results = await Promise.allSettled([
+      one.repository.publish(one.operator, one.publication),
+      two.repository.publish(two.operator, two.publication),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    if (failed?.status !== 'rejected') throw new Error('Uma publicação deveria conflitar.')
+    expect(failed.reason).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+    const reviews = await current()
+      .db.select()
+      .from(consentPolicyReviews)
+      .where(
+        sql`${consentPolicyReviews.policyId} in (${one.draft.policy.id}, ${two.draft.policy.id})`,
+      )
+    expect(reviews).toHaveLength(1)
+    const heads = await current()
+      .db.select()
+      .from(consentPolicies)
+      .where(
+        and(
+          eq(consentPolicies.purpose, 'learning_followup'),
+          eq(consentPolicies.contextKind, 'platform'),
+          eq(consentPolicies.state, 'published'),
+        ),
+      )
+    expect(heads).toHaveLength(1)
+    expect(heads[0]?.id).toBe(reviews[0]?.policyId)
+  })
+
+  test('falha depois de retirar versão antiga desfaz a publicação e o recibo inteiro', async () => {
+    const old = await policyDraft()
+    await old.repository.publish(old.operator, old.publication)
+    const next = await policyDraft(),
+      duplicate = randomUUID()
+    await current().db.insert(auditLogs).values({
+      id: duplicate,
+      actorId: next.operator,
+      action: 'test.publication',
+      method: 'POST',
+      path: '/test',
+      status: 200,
+      createdAt: now,
+    })
+    let sequence = 0
+    const broken = new DrizzleConsentPolicyRepository(
+      current().db,
+      () => now,
+      () => (sequence++ === 0 ? randomUUID() : duplicate),
+    )
+    expect(await databaseError(() => broken.publish(next.operator, next.publication))).toBe('23505')
+    expect(
+      (await next.repository.inspect(next.operator, next.draft.policy.id)).document.policy.state,
+    ).toBe('draft')
+    expect(
+      (await old.repository.inspect(old.operator, old.draft.policy.id)).document.policy.state,
+    ).toBe('published')
+    expect(
+      await current()
+        .db.select()
+        .from(consentPolicyReviews)
+        .where(eq(consentPolicyReviews.policyId, next.draft.policy.id)),
+    ).toHaveLength(0)
+  })
+
+  test('FK não aceita referência de revisão inventada nem recibo de outro texto ou autor', async () => {
+    const one = await policyDraft(),
+      receipt = await one.repository.publish(one.operator, one.publication),
+      second = await policyDraft()
+    const distinct = await second.repository.createDraft(second.operator, {
+      ...second.command,
+      requestId: randomUUID(),
+      policyVersion: randomUUID(),
+      purpose: 'live_recording',
+      contextKind: 'institution',
+    })
+    const target = { ...second, draft: distinct }
+    expect(
+      (await target.repository.inspect(target.operator, target.draft.policy.id)).currentPolicyId,
+    ).toBeNull()
+    const patch = {
+      state: 'published' as const,
+      publicationRef: randomUUID(),
+      publishedBy: target.operator,
+      publishedAt: now,
+    }
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(consentPolicies)
+          .set(patch)
+          .where(eq(consentPolicies.id, target.draft.policy.id)),
+      ),
+    ).toBe('23503')
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(consentPolicies)
+          .set({ ...patch, publicationRef: receipt.id, publishedBy: one.operator })
+          .where(eq(consentPolicies.id, target.draft.policy.id)),
+      ),
+    ).toBe('23503')
+    expect(
+      (await target.repository.inspect(target.operator, target.draft.policy.id)).document.policy
+        .state,
+    ).toBe('draft')
+  })
+
+  test('mesma chave de rascunho em autores e finalidades diferentes conflita no domínio', async () => {
+    const one = await policyDraft(),
+      other = await newUser()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, other))
+    const command = { ...one.command, requestId: randomUUID(), policyVersion: randomUUID() }
+    const results = await Promise.allSettled([
+      one.repository.createDraft(one.operator, command),
+      one.repository.createDraft(other, { ...command, purpose: 'social_publication' }),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    if (failed?.status !== 'rejected') throw new Error('Uma criação deveria conflitar.')
+    expect(failed.reason).toMatchObject({ code: 'CONSENT_POLICY_DRAFT_CONFLICT' })
+  })
+  function policyHttpApp(internalToken: string | undefined = 'policy-http-test-token') {
+    return new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        consentPoliciesRoutes({
+          service: new ConsentPolicyService(
+            new DrizzleConsentPolicyRepository(current().db, () => now, randomUUID),
+          ),
+          internalToken,
+        }),
+      )
+  }
+  function policyAdminHeaders(userId: string, extra: Record<string, string> = {}) {
+    return {
+      'content-type': 'application/json',
+      'x-internal-token': 'policy-http-test-token',
+      'x-auth-user-id': userId,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      ...extra,
+    }
+  }
+
+  test('API de políticas exige gestão atual e recusa suporte, perfil infantil e token ausente', async () => {
+    const fixture = await policyDraft(),
+      app = policyHttpApp()
+    const url = 'http://test/auth/admin/consent-policies'
+    const missing = await app.handle(new Request(url))
+    expect(missing.status).toBe(401)
+    const invalidActor = await app.handle(
+      new Request(url, { headers: policyAdminHeaders('invalid-identity') }),
+    )
+    expect(invalidActor.status).toBe(401)
+    const unconfigured = await policyHttpApp('').handle(
+      new Request(url, { headers: policyAdminHeaders(fixture.operator) }),
+    )
+    expect(unconfigured.status).toBe(401)
+    const forbidden: Record<string, string>[] = [
+      { 'x-auth-user-role': 'staff' },
+      { 'x-auth-impersonator-id': randomUUID() },
+      { 'x-auth-kids-context': 'student' },
+      { 'x-auth-account-id': fixture.operator },
+    ]
+    for (const extra of forbidden) {
+      const denied = await app.handle(
+        new Request(url, { headers: policyAdminHeaders(fixture.operator, extra) }),
+      )
+      expect(denied.status).toBe(403)
+    }
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, fixture.operator))
+    const downgraded = await app.handle(
+      new Request(url, { headers: policyAdminHeaders(fixture.operator) }),
+    )
+    expect(downgraded.status).toBe(403)
+  })
+
+  test('API de políticas calcula hash, fixa autor real e ignora tentativa de publicar pelo rascunho', async () => {
+    const fixture = await policyDraft(),
+      app = policyHttpApp(),
+      requestId = randomUUID()
+    const body = {
+      ...fixture.command,
+      requestId,
+      policyVersion: randomUUID(),
+      textBody: 'Texto de teste\r\ncom duas linhas.',
+      createdBy: randomUUID(),
+      state: 'published',
+      publicationRef: randomUUID(),
+      textSha256: 'f'.repeat(64),
+    }
+    const response = await app.handle(
+      new Request('http://test/auth/admin/consent-policies', {
+        method: 'POST',
+        headers: policyAdminHeaders(fixture.operator),
+        body: JSON.stringify(body),
+      }),
+    )
+    expect(response.status).toBe(201)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const result = ConsentPolicyDocumentSchema.parse(await response.json())
+    expect(result.createdBy).toBe(fixture.operator)
+    expect(result.policy.id).toBe(requestId)
+    expect(result.policy.state).toBe('draft')
+    expect(result.publication).toBeNull()
+    expect(result.textBody).toBe('Texto de teste\ncom duas linhas.')
+    expect(result.policy.textSha256 === body.textSha256).toBe(false)
+  })
+
+  test('API de publicação exige aceite explícito e registra operador do JWT, sem aprovação declarada no corpo', async () => {
+    const fixture = await policyDraft(),
+      app = policyHttpApp()
+    const url = `http://test/auth/admin/consent-policies/${fixture.draft.policy.id.toUpperCase()}/publish`
+    const { policyId: _policyId, ...body } = fixture.publication
+    const request = (change: Record<string, unknown>) =>
+      new Request(url, {
+        method: 'POST',
+        headers: policyAdminHeaders(fixture.operator),
+        body: JSON.stringify({ ...body, ...change }),
+      })
+    const unchecked = await app.handle(request({ reviewed: false }))
+    expect(unchecked.status).toBe(400)
+    const response = await app.handle(
+      request({ reviewedBy: randomUUID(), publicationRef: randomUUID(), policyId: randomUUID() }),
+    )
+    expect(response.status).toBe(200)
+    const receipt = ConsentPolicyPublicationReceiptSchema.parse(await response.json())
+    expect(receipt.reviewedBy).toBe(fixture.operator)
+    expect(receipt.policyId).toBe(fixture.draft.policy.id)
+    expect(receipt.textSha256).toBe(fixture.draft.policy.textSha256)
+  })
+  test('listar políticas sem filtros não presume primeira finalidade ou contexto da enumeração', async () => {
+    const fixture = await policyDraft()
+    const ai = await fixture.repository.createDraft(fixture.operator, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      policyVersion: randomUUID(),
+      purpose: 'conversational_ai',
+    })
+    const local = await fixture.repository.createDraft(fixture.operator, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      policyVersion: randomUUID(),
+      contextKind: 'institution',
+    })
+    const response = await policyHttpApp().handle(
+      new Request('http://test/auth/admin/consent-policies?limit=100', {
+        headers: policyAdminHeaders(fixture.operator),
+      }),
+    )
+    expect(response.status).toBe(200)
+    const page = ConsentPolicyPageSchema.parse(await response.json())
+    expect(page.policies.some((document) => document.policy.id === ai.policy.id)).toBe(true)
+    expect(page.policies.some((document) => document.policy.id === local.policy.id)).toBe(true)
+  })
+  test('retirada administrativa suspende positivos, conserva negativas e repete o recibo sem reativar texto', async () => {
+    const family = await consentFixture()
+    await family.repository.record(family.actor, family.command)
+    const other = await household(),
+      session = await parentSession(other.principalId)
+    const negative = await family.repository.record(
+      { userId: other.principalId, sessionId: session.sessionId },
+      { ...family.command, requestId: randomUUID(), profileId: other.profileId, decision: 'deny' },
+    )
+    const manager = await policyDraft(),
+      command = {
+        requestId: randomUUID(),
+        policyId: family.policy.id,
+        textSha256: family.policy.textSha256,
+        reason: 'safety_review' as const,
+      }
+    const receipt = await manager.repository.withdraw(manager.operator, command)
+    expect(receipt.withdrawnBy).toBe(manager.operator)
+    expect(await manager.repository.withdraw(manager.operator, command)).toEqual(receipt)
+    expect((await family.repository.current(family.selection)).state).toBe(
+      'temporarily_unavailable',
+    )
+    expect(
+      await family.repository.current({ ...family.selection, profileId: other.profileId }),
+    ).toMatchObject({ state: 'denied', decisionRefs: [negative.id] })
+    const inspection = await manager.repository.inspect(manager.operator, family.policy.id)
+    expect(inspection.currentPolicyId).toBeNull()
+    expect(inspection.document.policy.state).toBe('withdrawn')
+    expect(inspection.withdrawal).toEqual(receipt)
+    expect(
+      await rejectionOf(() =>
+        manager.repository.withdraw(manager.operator, { ...command, reason: 'text_correction' }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+  })
+
+  test('publicar nova versão e retirar a atual concorrentemente respeitam a decisão que venceu', async () => {
+    const old = await policyDraft()
+    await old.repository.publish(old.operator, old.publication)
+    const next = await policyDraft()
+    const results = await Promise.allSettled([
+      old.repository.withdraw(old.operator, {
+        requestId: randomUUID(),
+        policyId: old.draft.policy.id,
+        textSha256: old.draft.policy.textSha256,
+        reason: 'publication_error',
+      }),
+      next.repository.publish(next.operator, next.publication),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    if (failed?.status !== 'rejected') throw new Error('Uma alteração deveria conflitar.')
+    expect(failed.reason).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+    const state = await next.repository.inspect(next.operator, next.draft.policy.id)
+    expect(state.currentPolicyId).toBe(
+      results[1]?.status === 'fulfilled' ? next.draft.policy.id : null,
+    )
+    expect(
+      (await old.repository.inspect(old.operator, old.draft.policy.id)).document.policy.state,
+    ).toBe('withdrawn')
+  })
+
+  test('falha da auditoria de retirada mantém política publicada e não conserva retirada parcial', async () => {
+    const fixture = await policyDraft()
+    await fixture.repository.publish(fixture.operator, fixture.publication)
+    const duplicate = randomUUID()
+    await current().db.insert(auditLogs).values({
+      id: duplicate,
+      actorId: fixture.operator,
+      action: 'test.withdrawal',
+      method: 'POST',
+      path: '/test',
+      status: 200,
+      createdAt: now,
+    })
+    let ids = 0
+    const broken = new DrizzleConsentPolicyRepository(
+      current().db,
+      () => now,
+      () => (ids++ === 0 ? randomUUID() : duplicate),
+    )
+    expect(
+      await databaseError(() =>
+        broken.withdraw(fixture.operator, {
+          requestId: randomUUID(),
+          policyId: fixture.draft.policy.id,
+          textSha256: fixture.draft.policy.textSha256,
+          reason: 'text_correction',
+        }),
+      ),
+    ).toBe('23505')
+    expect(
+      (await fixture.repository.inspect(fixture.operator, fixture.draft.policy.id)).document.policy
+        .state,
+    ).toBe('published')
+    expect(
+      await current()
+        .db.select()
+        .from(consentPolicyWithdrawals)
+        .where(eq(consentPolicyWithdrawals.policyId, fixture.draft.policy.id)),
+    ).toHaveLength(0)
+  })
+
+  test('seletores obrigatórios não assumem valor implícito quando o cliente omite o campo', async () => {
+    const fixture = await policyDraft(),
+      app = policyHttpApp()
+    const { purpose: _purpose, ...withoutPurpose } = fixture.command
+    const { contextKind: _kind, ...withoutKind } = fixture.command
+    for (const input of [withoutPurpose, withoutKind]) {
+      const response = await app.handle(
+        new Request('http://test/auth/admin/consent-policies', {
+          method: 'POST',
+          headers: policyAdminHeaders(fixture.operator),
+          body: JSON.stringify({ ...input, requestId: randomUUID(), policyVersion: randomUUID() }),
+        }),
+      )
+      expect(response.status).toBe(400)
+    }
+    const home = await household(),
+      session = await parentSession(home.principalId)
+    const parent = { ...actor(home.principalId), sessionId: session.sessionId }
+    const base = () =>
+      new Elysia().onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+    const headers = {
+      'content-type': 'application/json',
+      'x-internal-token': 'selector-test-token',
+    }
+    const access = base().use(
+      accessIdentityRoutes({
+        service: accessIdentityService(),
+        internalToken: 'selector-test-token',
+      }),
+    )
+    const noAction = await access.handle(
+      new Request('http://test/auth/internal/access-identity', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ actor: parent, profileId: home.profileId }),
+      }),
+    )
+    expect(noAction.status).toBe(400)
+    const { kind: _actorKind, ...actorWithoutKind } = parent
+    const noKind = await access.handle(
+      new Request('http://test/auth/internal/access-identity', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          actor: actorWithoutKind,
+          profileId: home.profileId,
+          action: 'read',
+        }),
+      }),
+    )
+    expect(noKind.status).toBe(400)
+    const guardian = base().use(
+      guardianAuthorizationRoutes({
+        service: new ReadGuardianAuthorizationService(
+          new DrizzleGuardianAuthorizationRepository(current().db),
+          () => now,
+        ),
+        internalToken: 'selector-test-token',
+      }),
+    )
+    const noPermission = await guardian.handle(
+      new Request('http://test/auth/internal/guardian-authorization', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          actor: { userId: home.principalId, sessionId: session.sessionId },
+          profileId: home.profileId,
+        }),
+      }),
+    )
+    expect(noPermission.status).toBe(400)
+    const consents = base().use(
+      consentStateRoutes({
+        service: new ConsentService(
+          new DrizzleConsentRepository(current().db, () => now, randomUUID),
+        ),
+        internalToken: 'selector-test-token',
+      }),
+    )
+    const noPurpose = await consents.handle(
+      new Request('http://test/auth/internal/consent-state', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ profileId: home.profileId, context: { kind: 'platform' } }),
+      }),
+    )
+    expect(noPurpose.status).toBe(400)
+  })
+
+  test('API de retirada exige motivo explícito e preserva autoria administrativa da operação', async () => {
+    const fixture = await policyDraft()
+    await fixture.repository.publish(fixture.operator, fixture.publication)
+    const app = policyHttpApp(),
+      url = `http://test/auth/admin/consent-policies/${fixture.draft.policy.id}/withdraw`
+    const request = (body: Record<string, unknown>) =>
+      new Request(url, {
+        method: 'POST',
+        headers: policyAdminHeaders(fixture.operator),
+        body: JSON.stringify(body),
+      })
+    const body = { requestId: randomUUID(), textSha256: fixture.draft.policy.textSha256 }
+    const omitted = await app.handle(request(body))
+    expect(omitted.status).toBe(400)
+    const response = await app.handle(
+      request({ ...body, reason: 'policy_change', withdrawnBy: randomUUID() }),
+    )
+    expect(response.status).toBe(200)
+    const receipt = ConsentPolicyWithdrawalReceiptSchema.parse(await response.json())
+    expect(receipt.withdrawnBy).toBe(fixture.operator)
+    expect(receipt.reason).toBe('policy_change')
   })
 })

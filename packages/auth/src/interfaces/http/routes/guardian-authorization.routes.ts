@@ -25,7 +25,7 @@ export function guardianAuthorizationRoutes(deps: {
         {
           actor: t.Object({ userId: id, sessionId: id }, { additionalProperties: false }),
           profileId: id,
-          permission: t.UnionEnum(PROFILE_GUARDIAN_PERMISSIONS),
+          permission: t.Union(PROFILE_GUARDIAN_PERMISSIONS.map((value) => t.Literal(value))),
         },
         { additionalProperties: false },
       ),

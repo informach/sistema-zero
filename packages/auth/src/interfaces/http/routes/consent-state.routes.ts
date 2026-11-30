@@ -24,7 +24,7 @@ export function consentStateRoutes(deps: {
       body: t.Object(
         {
           profileId: id,
-          purpose: t.UnionEnum(CONSENT_PURPOSES),
+          purpose: t.Union(CONSENT_PURPOSES.map((value) => t.Literal(value))),
           context: t.Union([
             t.Object({ kind: t.Literal('platform') }, { additionalProperties: false }),
             t.Object(

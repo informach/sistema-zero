@@ -61,5 +61,15 @@
     "existingDecisions": 0,
     "transport": "Railway SSH com ambiente UUID explícito, Bun SQL, SET TRANSACTION READ ONLY e confirmação de transaction_read_only=on",
     "qualification": "0035 adiciona referência obrigatória ao texto versionado somente sobre a tabela comprovadamente vazia e ainda sem escritor público. Registro histórico não foi fabricado. Se surgir dado inesperado antes da aplicação, a migration deve bloquear e exigir levantamento; não preencher policyId com política fictícia. Nenhuma escrita remota executada."
+  },
+  "consentPolicyReviewExpansion": {
+    "observedAt": "2026-11-30T06:20:59.605Z",
+    "environment": "staging",
+    "readonly": true,
+    "sourceSha": "f7e0da71b3e11aed7a174a283425eb891fb26798",
+    "policiesRelation": null,
+    "reviewsRelation": null,
+    "withdrawalsRelation": null,
+    "counts": null
   }
 }

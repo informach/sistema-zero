@@ -14,6 +14,7 @@ import type { SetUserPasswordService } from '../../application/admin/set-passwor
 import type { UpdateUserService } from '../../application/admin/update-user/update-user.service'
 import type { BrowserSessionService } from '../../application/browser/browser-session.service'
 import type { ConsentService } from '../../application/consents/consent.service'
+import type { ConsentPolicyService } from '../../application/consents/consent-policy.service'
 import type { DesktopSessionService } from '../../application/desktop/desktop-session.service'
 import type { EnsureBuyerService } from '../../application/ensure-buyer/ensure-buyer.service'
 import type { GetMeService } from '../../application/get-me/get-me.service'
@@ -51,6 +52,7 @@ import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
 import { authRoutes } from './routes/auth.routes'
 import { browserRoutes } from './routes/browser.routes'
+import { consentPoliciesRoutes } from './routes/consent-policies.routes'
 import { consentStateRoutes } from './routes/consent-state.routes'
 import { desktopRoutes } from './routes/desktop.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
@@ -64,6 +66,7 @@ import { staffRoutes } from './routes/staff.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
+  consentPolicies?: ConsentPolicyService
   consents?: ConsentService
   readGuardianAuthorization?: ReadGuardianAuthorizationService
   readAccessIdentity: ReadAccessIdentityService
@@ -244,6 +247,14 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.consentPolicies
+        ? consentPoliciesRoutes({
+            service: deps.consentPolicies,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
     .use(
       deps.consents
         ? consentStateRoutes({

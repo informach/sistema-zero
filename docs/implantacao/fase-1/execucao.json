@@ -226,6 +226,17 @@
           "sqlAssertions": 367,
           "failed": 0,
           "qualification": "Ledger Auth, CAS por autor, idempotência, negativas persistentes, snapshot de política/texto por FK, retirada explícita e decisão/auditoria atômicas. API interna sem identidade dos autores. 0035 gerada; preflight readonly constatou zero decisões na staging. Publicação qualificada de textos, escrita pública/UX, aferição, RLS e consumidores de política ainda abertos. Não conclui P1-02/03."
+        },
+        {
+          "kind": "consent_policy_review_publication_withdrawal",
+          "sqlPassed": 99,
+          "sqlAssertions": 454,
+          "corePassed": 13,
+          "coreAssertions": 35,
+          "gatewayPassed": 2,
+          "gatewayAssertions": 29,
+          "failed": 0,
+          "qualification": "Rascunhos imutáveis, revisão explícita pelo admin atual, recibo real ligado por FK a política/texto/autor/momento, CAS da publicação, retirada terminal e auditoria atômica. API/Gateway somente gestão, sem suporte/criança/instituição. RED reproduziu filtro implícito UnionEnum; GREEN usa uniões de literais e exige seletores explícitos. Nenhum texto real publicado. UI de gestão/famílias, aferição/RLS e consumidores ainda abertos."
         }
       ],
       "limitations": [
