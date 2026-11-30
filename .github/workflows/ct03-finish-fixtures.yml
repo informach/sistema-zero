@@ -1,9 +1,9 @@
-name: CT03 fechamento SQL e tipos globais
+name: CT03 tipos das fixtures Core
 on:
   push:
     branches: [qa/ct03-fixtures-20261130]
 concurrency:
-  group: ct03-sql-final-dbfix
+  group: ct03-core-final
   cancel-in-progress: true
 permissions:
   contents: read
@@ -17,7 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -25,70 +24,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: bun install --frozen-lockfile
-      - run: mkdir -p .cache/ct03-db
-      - name: Formato exato das alterações SQL
+      - run: mkdir -p .cache/ct03-core-types
+      - name: Formato exato das três fixtures
         run: |
           status=0
-          bunx biome check --write --max-diagnostics=100 packages/members/tests/fixtures/pinta-model-authoring.ts packages/members/tests/db/lesson-draft-cases.ts packages/members/tests/db/pinta-chain-sql.test.ts packages/members/src/infrastructure/persistence/drizzle/content-admin.repository.ts || status=$?
-          git diff --binary > .cache/ct03-db/formatter.patch
+          bunx biome check --write --max-diagnostics=100 packages/core/src/learning/pinta-lesson-delivery.test.ts packages/core/src/learning/pinta-lesson-model.test.ts packages/core/src/learning/pinta-lesson-model-change.test.ts || status=$?
+          git diff --binary > .cache/ct03-core-types/formatter.patch
           test "$status" = 0
-          test ! -s .cache/ct03-db/formatter.patch
+          test ! -s .cache/ct03-core-types/formatter.patch
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ct03-db-format-${{ github.run_id }}
-          path: .cache/ct03-db/formatter.patch
+          name: ct03-core-format-${{ github.run_id }}
+          path: .cache/ct03-core-types/formatter.patch
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
-  database:
+  qualify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 15
     env:
       NODE_OPTIONS: --max-old-space-size=6144
-    services:
-      marketing-postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: marketing_review
-        ports:
-          - 15439:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d marketing_review"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-      engagement-postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: marketing_review
-        ports:
-          - 15465:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d marketing_review"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-      fiscal-postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: sistemazero
-        ports:
-          - 55432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d sistemazero"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -96,199 +56,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: bun install --frozen-lockfile
-      - name: Compilador confiável e diretório dos recibos
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
-          mkdir -p .cache/ct03-db
-          (cd packages/pensa && bunx playwright install --with-deps chromium)
-      - name: Bancos locais descartáveis dos contratos oficiais
-        run: |
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sistemazero'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sistemazero; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='payments_financial_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres payments_financial_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='messaging_recovery_ci_test'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres messaging_recovery_ci_test; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sz_gallery_qa_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sz_gallery_qa_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='pensa_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres pensa_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sz_aulas_qa_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sz_aulas_qa_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_parents_members_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_parents_members_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='studio_pro_review'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres studio_pro_review; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='studio_test_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres studio_test_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='studio_test_zappy_135'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres studio_test_zappy_135; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_adult_repository_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_adult_repository_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_purge_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_purge_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_creator_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_creator_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_creator_rewards_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_creator_rewards_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_mastery_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_mastery_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_mastery_concurrency_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_mastery_concurrency_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_mastery_retention_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_mastery_retention_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_causal_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_causal_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_causal_http_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_causal_http_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_causal_adoption_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_causal_adoption_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_palette_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_palette_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_recovery_help_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_recovery_help_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_studio_sealed_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_studio_sealed_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_course_reminders_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_course_reminders_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='cenarios_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres cenarios_ci; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 15439 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='marketing_review'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 15439 -U postgres marketing_review; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 15465 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='marketing_review'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 15465 -U postgres marketing_review; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sistemazero_ct03_chain_red'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sistemazero_ct03_chain_red; fi
-      - name: Regressão HTTP completa do Members com a fixture compartilhada
-        run: bun run --cwd packages/members test 2>&1 | tee .cache/ct03-db/members-http.log
-      - name: Contraprova da projeção SQL anterior
-        run: |
-          source=packages/members/src/infrastructure/persistence/drizzle/content-admin.repository.ts
-          cp "$source" .cache/ct03-db/repository-approved.ts
-          trap 'cp .cache/ct03-db/repository-approved.ts "$source"' EXIT
-          git show a29da6538ac53500bb31871869ba35da5b50c090:"$source" > "$source"
-          set +e
-          TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:55432/sistemazero_ct03_chain_red bun --no-env-file test ./packages/members/tests/db/pinta-chain-sql.test.ts --test-name-pattern 'modelo integral e legado usam o mesmo classificador' > .cache/ct03-db/chain-red.log 2>&1
-          result=$?
-          set -e
-          cat .cache/ct03-db/chain-red.log
-          test "$result" != 0
-          node -e 'const s=require("node:fs").readFileSync(".cache/ct03-db/chain-red.log","utf8");if(!s.includes("pinta-lesson-model")||!s.includes("1 fail"))process.exit(1)'
-      - name: Testes DB members (Postgres real)
+      - run: mkdir -p .cache/ct03-core-types
+      - name: Contratos reais das referências e mudanças do modelo
+        run: bun --no-env-file test ./packages/core/src/learning/pinta-lesson-delivery.test.ts ./packages/core/src/learning/pinta-lesson-model.test.ts ./packages/core/src/learning/pinta-lesson-model-change.test.ts 2>&1 | tee .cache/ct03-core-types/tests.log
+      - name: Typecheck completo do Core
         if: success() || failure()
-        run: cd packages/members && bun test tests/db 2>&1 | tee ../../.cache/ct03-db/members.log
-        env:
-          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
-          PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
-          LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci
-          PARENTS_LEARNERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_parents_members_ci
-          STUDIO_REVIEW_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_pro_review
-          STUDIO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_ci
-          ZAPPY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_zappy_135
-          KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
-          ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
-          KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
-          CREATOR_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_ci
-          CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
-          MASTERY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_ci
-          MASTERY_CONCURRENCY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_concurrency_ci
-          MASTERY_RETENTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_retention_ci
-          # Pinta causal, paletas e Estúdio selado: cada arquivo cria e migra o próprio banco
-          # `kids_journey_*` e, neste passo, FALHA se a variável sumir (nunca pula calado).
-          PINTA_CAUSAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_ci
-          PINTA_CAUSAL_HTTP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_http_ci
-          PINTA_CAUSAL_ADOPTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_adoption_ci
-          PINTA_PALETTE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_palette_ci
-          PINTA_RECOVERY_HELP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_recovery_help_ci
-          STUDIO_SEALED_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_studio_sealed_ci
-          COURSE_REMINDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_course_reminders_ci
-          # Molda Cenários: o teste cria o banco `cenarios_*` se ele ainda não existe.
-          CENARIOS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/cenarios_ci
-
-      - name: Pensa integrado com API e PostgreSQL reais
-        if: success() || failure()
-        working-directory: packages/pensa
-        run: |
-          bun run typecheck:e2e
-          bun run e2e:native
-        env:
-          PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
-
-      - name: Testes DB referrals (Postgres real)
-        if: success() || failure()
-        run: cd packages/referrals && bun test tests/db
-        env:
-          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
-
-      - name: Migração do preço anual (Postgres isolado)
-        if: success() || failure()
-        working-directory: packages/catalog
-        run: bun test tests/application/annual-price-migration.db.test.ts
-        env:
-          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
-
-      - name: Separação comercial Kids e Adultos (Postgres isolado)
-        if: success() || failure()
-        run: |
-          PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE catalog_audience_test"
-          PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE payments_audience_test"
-          bun test --cwd packages/catalog tests/application/catalog-audience.db.test.ts
-          bun test --cwd packages/payments tests/db/business-audience.test.ts
-        env:
-          CATALOG_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/catalog_audience_test
-          BUSINESS_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/payments_audience_test
-
-      - name: Criar banco descartável do Helpdesk
-        if: success() || failure()
-        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE helpdesk_test"
-
-      - name: Testes DB helpdesk (Postgres real)
-        if: success() || failure()
-        working-directory: packages/helpdesk
-        run: |
-          bun run db:migrate
-          bun test tests/integration/drizzle-*.test.ts
-        env:
-          DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
-          HELPDESK_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
-
-      - name: Testes DB marketing (Postgres real)
-        if: success() || failure()
-        run: |
-          cd packages/marketing
-          bun run db:migrate
-          bun test tests/*.postgres.test.ts
-        env:
-          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review
-          MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review
-          ENGAGEMENT_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15465/marketing_review
-
-      - name: Criar banco isolado das sessões de autenticação
-        if: success() || failure()
-        run: PGPASSWORD=postgres psql -h 127.0.0.1 -p 15439 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE marketing_review_tests"
-
-      - name: Testes DB auth, sessões desktop e navegador (Postgres real)
-        if: success() || failure()
-        working-directory: packages/auth
-        run: |
-          bun run db:migrate
-          bun test tests/db
-        env:
-          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-          MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-          # Fresh database is created by the guarded harness to exercise pre-existing profiles before 0023.
-          PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
-
+        run: bun run --cwd packages/core typecheck 2>&1 | tee .cache/ct03-core-types/types.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ct03-db-evidence-${{ github.run_id }}
-          path: .cache/ct03-db
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
-  types-members:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      NODE_OPTIONS: --max-old-space-size=6144
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.11
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
-      - run: bun install --frozen-lockfile
-      - run: mkdir -p .cache/ct03-db
-      - name: Tipos do pacote alterado
-        run: bun run --cwd packages/members typecheck 2>&1 | tee .cache/ct03-db/types.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ct03-db-types-${{ github.run_id }}
-          path: .cache/ct03-db/types.log
+          name: ct03-core-types-${{ github.run_id }}
+          path: .cache/ct03-core-types
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
