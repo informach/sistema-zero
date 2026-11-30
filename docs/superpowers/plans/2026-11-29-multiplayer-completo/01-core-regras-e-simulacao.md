@@ -175,21 +175,23 @@ test('conciliar não aplica o prêmio novamente', async () => {
 
 ## MP-08 · Compilação comum a blocos, JavaScript, Python e Pro
 
-**Depende de:** MP-04 a MP-07. **Produz:** `compileMultiplayerProject(input:CompileInput):CompileResult`, com sucesso `{rules,manifest,sourceMap,diagnostics:[]}` ou diagnóstico; `CompileInput={project:ValidatedProject,descriptor:EngineDescriptor,kernelHash:string}`.
+**Estado:** concluído e revisado. Código `3071318e6`; ASTs reais, 31 IDs, gate vinculado à fonte, build reproduzível e quatro replays idênticos nos cinco hosts. Ver [evidências MP-08](../../../qa/multiplayer/MP-08.md).
+
+**Depende de:** MP-04 a MP-07. **Produz:** `compileMultiplayerProject(input,services):Promise<CompileResult>`, com sucesso `{rules,manifest,sourceMap,evidence,diagnostics:[]}` ou diagnóstico; entrada com documento v3 conferido novamente, descritor aprovado, kernel e mínimo de jogadores. A porta confiável de análise Python é assíncrona. O gate de fonte entregue aqui será chamado pelo fluxo de publicação imutável em MP-31.
 
 **Arquivos:** criar `packages/studio/src/official-extensions/multiplayer/compiler/{index,lower-js,lower-python,lower-ir,source-map}.ts`, `compiler.test.ts`; criar `packages/core/src/multiplayer/compiler-contract.ts`; modificar exports de servidor do Studio para entrada dedicada ao compilador, sem importar UI.
 
-- [ ] Criar fixtures semanticamente equivalentes nas duas linguagens e teste de rejeição de código arbitrário em regra:
+- [x] Criar fixtures semanticamente equivalentes nas duas linguagens e teste de rejeição de código arbitrário em regra:
 
 ```ts
-test('a regra cooperativa produz o mesmo artefato em JS e Python', () => {
-  const js = compileMultiplayerProject(compilerFixture('javascript', 'collect-once'))
-  const py = compileMultiplayerProject(compilerFixture('python', 'collect-once'))
+test('a regra cooperativa produz o mesmo artefato em JS e Python', async () => {
+  const js = await compileMultiplayerProject(compilerFixture('javascript', 'collect-once'), services)
+  const py = await compileMultiplayerProject(compilerFixture('python', 'collect-once'), services)
   expect(successRulesBytes(js)).toEqual(successRulesBytes(py))
 })
 ```
 
 Os helpers pertencem ao arquivo de teste; `successRulesBytes` exige união de sucesso e retorna `canonicalRulesBytes`, não remove diferenças semânticas para passar.
-- [ ] Rodar o teste pelo runner Studio; implementar lowering de operações estruturadas reconhecidas para um único IR, localização de erro e distinção apresentação/regra. Cobrir os 31 IDs do catálogo do contrato, tipos compartilhados e fases combinadas. Reutilizar ASTs e contratos existentes; não analisar texto com busca de palavras.
-- [ ] Compilar sempre no servidor antes de publicar e comparar manifesto com input validado. Alteração em regras, kernel, adapter ou fonte de colisão muda hash. Código que usa APIs locais como autoridade recebe erro e instrução, preservando fontes e bloqueando só a publicação online inválida.
-- [ ] Rodar `bun run --cwd packages/studio test`, typecheck e teste de importação server-only sem DOM. Comprovar que projeto modificado depois da compilação não reutiliza manifesto antigo. Registrar MP-08 e comitar.
+- [x] Rodar o teste pelo runner Studio; implementar lowering de operações estruturadas reconhecidas para um único IR, localização de erro e distinção apresentação/regra. Cobrir os 31 IDs do catálogo do contrato, tipos compartilhados e fases combinadas. Reutilizar ASTs e contratos existentes; não analisar texto com busca de palavras.
+- [x] Fornecer compilação de servidor e gate obrigatório de comparação com o input validado para a publicação de MP-31. Alteração em regras, kernel, adapter ou fonte de colisão muda hash. Setter compartilhado local recebe erro e instrução, preservando fontes; os geradores em callbacks emitem pedido de ação. O diagnóstico das APIs nativas de autoridade será integrado em cada adaptador, sem declarar os motores homologados por este gate comum.
+- [x] Rodar `bun run --cwd packages/studio test`, typecheck e teste de importação server-only sem DOM. Comprovar que projeto modificado depois da compilação não reutiliza manifesto antigo. Registrar MP-08 e comitar.
