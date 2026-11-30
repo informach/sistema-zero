@@ -1,5 +1,7 @@
 # MP-05: preparação verificada, implementação em andamento
 
+> Registro histórico da preparação. A implementação foi concluída depois; consultar [MP-05: código, revisão e evidências finais](MP-05.md).
+
 Data: 29/11/2026. O MP-05 permanece aberto. Não existe ainda `createSimulation` nem execução multiplayer liberada.
 
 ## Preparação

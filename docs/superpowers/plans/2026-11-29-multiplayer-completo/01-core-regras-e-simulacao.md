@@ -100,13 +100,13 @@ test('recusa uma ação que pode ultrapassar o orçamento', () => {
 
 ## MP-05 · Kernel 2D e ABI determinística
 
-**Estado:** em implementação. O codec de argumentos e a qualificação nativa do checkpoint de física estão prontos. Isso não conclui nenhuma das quatro condições de aceite integrado abaixo; ver [progresso MP-05](../../../qa/multiplayer/MP-05-progresso.md).
+**Estado:** concluído e revisado. Código `131660594`; builds limpos iguais e replay idêntico nos cinco hosts. Ver [evidências MP-05](../../../qa/multiplayer/MP-05.md).
 
 **Depende de:** MP-01, MP-04. **Consome:** RulesArtifact e ABI 1; **produz:** `createSimulation({rules,kernelHash,seed}):SimulationSession`, com `step(inputs,commands):StepResult`, `checkpoint():Uint8Array`, `restore(bytes):void`, `dispose():void`.
 
 **Arquivos:** criar `packages/multiplayer-sim/native/src/{lib,abi,world2d,rules,canonical,rng,budget}.rs`, `src/{abi,bindings,session}.ts`, `tests/kernel-2d.test.ts`, `tests/fixtures/2d-race.json`, `scripts/build.ts`, `scripts/replay.py`.
 
-- [ ] Escrever replay com colisão, coleta concorrente, spawn/despawn e seed; comparar duas instâncias a cada tick:
+- [x] Escrever replay com colisão, coleta concorrente, spawn/despawn e seed; comparar duas instâncias a cada tick:
 
 ```ts
 test('duas execuções geram o mesmo estado e efeitos', async () => {
@@ -121,9 +121,9 @@ test('duas execuções geram o mesmo estado e efeitos', async () => {
 ```
 
 `load2dFixture()` e `replay2dInputs` são dados locais dos arquivos indicados, com ao menos dez mil ticks e IDs fixos. Não usar relógio ou random do host.
-- [ ] Rodar `bun test packages/multiplayer-sim/tests/kernel-2d.test.ts`; implementar ABI com ponteiros verificados, memória fixa, limites, Rapier determinístico, controladores, regras e RNG separado. Pré-alocar pools para entidades/colliders/eventos, tratar exaustão com erro. Não executar o runtime Canvas no servidor.
-- [ ] Implementar checkpoint completo com solver, regras, RNG e cursor; restaurar no meio de colisão e comparar todo o resto do replay. Testar 32 MiB, NaN, buffer truncado, hash errado, fuel excedido, dupla chamada dispose e IDs de entidade reutilizados com geração.
-- [ ] Executar `bun run --cwd packages/multiplayer-sim test:parity -- --dimension=2d` **novo** em Bun, Chromium/Firefox/WebKit e CPython/Wasmtime certificados. Exigir igualdade de estado canônico por tick, build reproduzível e zero import proibido. Registrar MP-05 e comitar.
+- [x] Rodar `bun test packages/multiplayer-sim/tests/kernel-2d.test.ts`; implementar ABI com ponteiros verificados, memória fixa, limites, Rapier determinístico, controladores, regras e RNG separado. Pré-alocar pools para entidades/colliders/eventos, tratar exaustão com erro. Não executar o runtime Canvas no servidor.
+- [x] Implementar checkpoint completo com solver, regras, RNG e cursor; restaurar no meio de colisão e comparar todo o resto do replay. Testar 32 MiB, NaN, buffer truncado, hash errado, fuel excedido, dupla chamada dispose e IDs de entidade reutilizados com geração.
+- [x] Executar `bun run --cwd packages/multiplayer-sim test:parity -- --dimension=2d` **novo** em Bun, Chromium/Firefox/WebKit e CPython/Wasmtime certificados. Exigir igualdade de estado canônico por tick, build reproduzível e zero import proibido. Registrar MP-05 e comitar.
 
 ## MP-06 · Kernel 3D, formas e controladores
 
