@@ -54,7 +54,7 @@ export async function readLegacyRegionalSource(scope: ProjectStorageScope, id: s
   })
   return { values, guards: [...guards, [applicationBudgetKey(), oldBudget] as const], oldBudget }
 }
-function classicSource(id: string, v: SourceValues) {
+export function assembleValidatedLegacyProject(id: string, v: SourceValues) {
   assertCurrentProjectParts(id, v.meta, v.files, v.state, v.blocks, v.assets)
   if (
     !isDocumentRecord(v.meta) ||
@@ -113,7 +113,7 @@ export async function promoteLocalRegionalProject(options: {
     throw Error('O perfil do projeto mudou. Abra o Estúdio novamente.')
   const replacement = copyStudioProjectJson(options.assets)
   const { values, guards, oldBudget } = await readLegacyRegionalSource(scope, id)
-  const raw = classicSource(id, values)
+  const raw = assembleValidatedLegacyProject(id, values)
   if (!isLocalHead(values.head) || values.head.token !== expectedV4Token)
     throw new ProjectWriteConflict()
   const readOptions = { [PRIVATE_REGIONAL_PROJECT]: scope }
@@ -126,7 +126,7 @@ export async function promoteLocalRegionalProject(options: {
       assets: replacement,
     }
   }
-  const authored = classicSource(id, candidate)
+  const authored = assembleValidatedLegacyProject(id, candidate)
   if (
     !Array.isArray(authored.assets) ||
     !authored.assets.some(hasRegionalPintaReference) ||
@@ -196,7 +196,7 @@ export async function preserveLegacyRegionalEdit(
     (values.head === undefined || (isLocalHead(values.head) && values.head.deleted))
   )
     return { guards }
-  const raw = classicSource(id, values)
+  const raw = assembleValidatedLegacyProject(id, values)
   const captured = await prepareRetainedParts(values)
   const origin = await authoredOrigin(captured.parts)
   // The original private measurement revision included the legacy CAS token in its origin.

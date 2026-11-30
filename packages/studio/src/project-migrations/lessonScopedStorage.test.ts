@@ -1,0 +1,84 @@
+import { beforeEach, expect, test } from 'bun:test'
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
+import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
+import { createEmptyProject } from '../core/project'
+import { prepareEditableStudioProject } from '../state/editableProjectValidation'
+import { readAllKeys, readValue, readValues, writeInOneTransaction } from '../state/idbTransaction'
+import { loadProjectById, persistProject } from '../state/persistence'
+import { projectBackupKey, projectFilesKey, projectHeadKey, projectMetaKey } from '../state/projectStorageKeys'
+import { gameStorageKey, createProjectStorageScope } from '../state/projectStorageRuntime'
+import { lessonStudioStorageNamespace, migrateLessonStudioStorage } from './lessonScopedStorage'
+
+beforeEach(() => {
+  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: new IDBFactory() })
+  Object.defineProperty(globalThis, 'IDBKeyRange', { configurable: true, value: IDBKeyRange })
+})
+async function fixture() {
+  const ownerId = crypto.randomUUID(), blockId = crypto.randomUUID()
+  const source = createProjectStorageScope(''), target = createProjectStorageScope(lessonStudioStorageNamespace(ownerId))
+  const id = lessonStudioProjectId(blockId, ownerId), otherId = id + '-outra'
+  const project = createEmptyProject(id, 'Meu jogo'), other = createEmptyProject(otherId, 'Outra versão')
+  await persistProject(project, {}, source)
+  await persistProject(other, {}, source)
+  const game = { moedas: '17', casa: 'azul' }
+  await writeInOneTransaction(source.store, { puts: [[gameStorageKey(id), game]] })
+  return { ownerId, blockId, source, target, id, otherId, project, other, game }
+}
+
+test('move projeto, outra versão e progresso, preserva recuperação e reabre no banco do perfil', async () => {
+  const f = await fixture()
+  const before = await loadProjectById(f.id, f.source)
+  expect(await migrateLessonStudioStorage(f)).toEqual({ namespace: f.target.namespace })
+  const reopened = await prepareEditableStudioProject(await loadProjectById(f.id, f.target))
+  expect(reopened?.name).toBe(f.project.name)
+  expect(reopened?.files).toEqual(before?.files)
+  expect((await loadProjectById(f.otherId, f.target))?.name).toBe(f.other.name)
+  expect(await readValue(f.target.store, gameStorageKey(f.id))).toEqual(f.game)
+  expect(await readValue(f.source.store, projectMetaKey(f.id))).toBeUndefined()
+  expect(await readValue(f.source.store, projectFilesKey(f.id))).toBeUndefined()
+  expect(await readValue(f.source.store, projectHeadKey(f.id))).toMatchObject({ kind: 'lesson-scope-forward', ownerId: f.ownerId })
+  const backups = (await readAllKeys(f.source.store)).filter(key => typeof key === 'string' && key.startsWith(projectBackupKey(f.id, '')))
+  expect(backups).toHaveLength(1)
+  expect(await readValue(f.source.store, backups[0]!)).toMatchObject({ version: 2, sourceId: f.id, records: { [gameStorageKey(f.id)]: f.game } })
+  if (!reopened) throw Error('Missing migrated work')
+  const edited = { ...reopened, name: 'Continuei no novo banco' }
+  await persistProject({ ...reopened, name: edited.name }, {}, f.target)
+  expect(await migrateLessonStudioStorage(f)).toEqual({ namespace: f.target.namespace })
+  expect((await loadProjectById(f.id, f.target))?.name).toBe(edited.name)
+})
+
+test('destino ocupado e perfil diferente não autorizam trocar nenhum projeto', async () => {
+  const f = await fixture()
+  await persistProject(createEmptyProject(f.id, 'Já estava aqui'), {}, f.target)
+  await expect(migrateLessonStudioStorage(f)).rejects.toThrow()
+  expect((await loadProjectById(f.id, f.source))?.name).toBe(f.project.name)
+  expect((await loadProjectById(f.id, f.target))?.name).toBe('Já estava aqui')
+  const stranger = createProjectStorageScope(lessonStudioStorageNamespace(crypto.randomUUID()))
+  await expect(migrateLessonStudioStorage({ ...f, target: stranger })).rejects.toThrow()
+  expect(await loadProjectById(f.id, stranger)).toBeNull()
+})
+
+test('documento futuro e cancelamento mantêm a origem inteira e o destino vazio', async () => {
+  const f = await fixture()
+  const meta = await readValue(f.source.store, projectMetaKey(f.id))
+  if (!meta || typeof meta !== 'object') throw Error('Missing source')
+  const future = { ...meta, formatVersion: 99 }
+  await writeInOneTransaction(f.source.store, { puts: [[projectMetaKey(f.id), future]] })
+  const before = await readValues(f.source.store, [projectMetaKey(f.id), projectFilesKey(f.id), gameStorageKey(f.id)])
+  await expect(migrateLessonStudioStorage(f)).rejects.toThrow()
+  expect(await readValues(f.source.store, [projectMetaKey(f.id), projectFilesKey(f.id), gameStorageKey(f.id)])).toEqual(before)
+  expect(await readAllKeys(f.target.store)).toEqual([])
+  const controller = new AbortController(), pending = migrateLessonStudioStorage({ ...f, signal: controller.signal })
+  controller.abort()
+  await expect(pending).rejects.toThrow()
+  expect(await readAllKeys(f.target.store)).toEqual([])
+})
+
+test('duas migrações concorrentes preservam uma única cópia ativa e podem repetir depois', async () => {
+  const f = await fixture()
+  const pair = await Promise.allSettled([migrateLessonStudioStorage(f), migrateLessonStudioStorage(f)])
+  expect(pair.some(result => result.status === 'fulfilled')).toBe(true)
+  expect((await loadProjectById(f.id, f.target))?.name).toBe(f.project.name)
+  expect(await migrateLessonStudioStorage(f)).toEqual({ namespace: f.target.namespace })
+  expect(await readValue(f.target.store, gameStorageKey(f.id))).toEqual(f.game)
+})

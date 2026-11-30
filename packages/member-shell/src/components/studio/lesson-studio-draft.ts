@@ -193,7 +193,8 @@ export async function prepareStudioLessonDraft(
   switch (decisao.open) {
     case 'local': {
       // A marca autoriza sobrescrever a conta: a outra versão precisa existir antes dela.
-      if (remote && decisao.backupCloud) await gravar(studio, await readRemote(), backupId, undefined, storage)
+      if (remote && decisao.backupCloud)
+        await gravar(studio, await readRemote(), backupId, undefined, storage)
       if (remote && decisao.adoptRevision !== null) {
         // A conta tem uma revisão que este aparelho ainda não conhecia: passa a ser a base da
         // próxima subida (senão ela seria recusada por base vencida).
@@ -226,7 +227,9 @@ export async function prepareStudioLessonDraft(
     case 'fallback':
       break
   }
-  const other = Boolean(await studio.loadProjectSummaryForCloud(backupId, storage).catch(() => null))
+  const other = Boolean(
+    await studio.loadProjectSummaryForCloud(backupId, storage).catch(() => null),
+  )
   return { upload, other }
 }
 
