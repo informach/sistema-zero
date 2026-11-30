@@ -1,3 +1,5 @@
+import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   creativeToolAccessRef,
   isContentFingerprint,
@@ -498,6 +500,7 @@ export class CommitCreationUploadService {
     verifiedFormatVersion?: number
     paletteProof?: PintaPaletteCommitProof & { accountId: string }
     studioProof?: StudioSealedCommitProof
+    pintaLessonProof?: PintaLessonDraftSealProof
   }): Promise<CreationCommitOutcome> {
     if (!Number.isInteger(input.revision) || input.revision <= 0) {
       throw new ValidationError('Revisão inválida')
@@ -529,7 +532,7 @@ export class CommitCreationUploadService {
       tool: input.tool,
       itemId: input.itemId,
       revision: input.revision,
-      storageRef: creationStorageKey(
+      storageRef: input.pintaLessonProof ? pintaLessonDraftSealedKey(input.userId, input.itemId, input.revision, this.creations.audience ?? 'kids') : creationStorageKey(
         input.userId,
         input.tool,
         input.itemId,
@@ -543,6 +546,7 @@ export class CommitCreationUploadService {
         : {}),
       ...(input.paletteProof ? { paletteProof: input.paletteProof } : {}),
       ...(input.studioProof ? { studioProof: input.studioProof } : {}),
+      ...(input.pintaLessonProof ? { pintaLessonProof: input.pintaLessonProof } : {}),
       now: this.clock(),
       limits: {
         maxItemBytes: CREATION_LIMITS.maxItemBytes,

@@ -1,11 +1,12 @@
 import { expect, test } from 'bun:test'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
-import { creationStorageKey } from '@sistemazero/core/creations'
+import { PINTA_LESSON_STORAGE_PROTOCOL, pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import type { PintaLessonDeliveryPlan } from '@sistemazero/core/learning'
 import { isPintaLessonDelivery } from '@sistemazero/core/learning'
 import { pintaAssetToWire } from '@sistemazero/pinta/assets'
-import { writePintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
+import { readPintaLessonDocument, writePintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
+import { pintaLessonDocumentFingerprint } from '@sistemazero/pinta/assets/lesson'
 import { automapFixture } from '../../../pinta/src/testing/automapFixture'
 import { prepareMapRegions } from '../../../pinta/src/tiles/regionMap'
 import { PintaLessonDeliveryService } from '../../src/application/learning/pinta-lesson-delivery.service'
@@ -32,6 +33,10 @@ async function fixture() {
     sheet,
   ])
   if (!encoded.ok) throw Error(encoded.reason)
+  const decoded = await readPintaLessonDocument(encoded.json)
+  if (!decoded.ok) throw Error(decoded.reason)
+  const contentFingerprint = await pintaLessonDocumentFingerprint(decoded)
+  if (!contentFingerprint) throw Error('Missing fingerprint')
   const objects = new Map<string, Uint8Array>(),
     requests: string[] = []
   let beforeRead: (() => void) | undefined
@@ -62,7 +67,8 @@ async function fixture() {
     env.galleryCopies,
     new PintaLessonSourceService({ storageBaseURL: server.url.href, allowLoopbackHttp: true }),
   )
-  const seed = async (formatVersion = 8) => {
+  const seed = async () => {
+    const formatVersion = 8 as const
     const now = new Date()
     const reservation = await env.creations.reserveUpload({
       ...env.owner,
@@ -72,6 +78,7 @@ async function fixture() {
       kind: 'tilemap',
       bytes: responseBytes.byteLength,
       formatVersion,
+      contentFingerprint,
       maxReadFormatVersion: 8,
       itemUpdatedAt: now,
       thumb: null,
@@ -79,12 +86,7 @@ async function fixture() {
       limits: CREATION_LIMITS,
     })
     if (!reservation.ok) throw Error(reservation.reason)
-    const storageRef = creationStorageKey(
-      env.owner.userId,
-      'lesson-pinta',
-      env.blockId,
-      reservation.revision,
-    )
+    const storageRef = pintaLessonDraftSealedKey(env.owner.userId, env.blockId, reservation.revision, 'kids')
     objects.set(storageRef, responseBytes)
     const committed = await env.creations.commit({
       userId: env.owner.userId,
@@ -94,7 +96,12 @@ async function fixture() {
       storageRef,
       now,
       limits: CREATION_LIMITS,
-      verifiedFormatVersion: formatVersion,
+      pintaLessonProof: {
+        ticket: { protocol: PINTA_LESSON_STORAGE_PROTOCOL, userId: env.owner.userId, accountId: env.owner.accountId, audience: 'kids', blockId: env.blockId,
+          revision: reservation.revision, formatVersion, bytes: responseBytes.byteLength,
+          name: 'Meu cenário', kind: 'tilemap', contentFingerprint },
+        sha256: createHash('sha256').update(responseBytes).digest('hex'),
+      },
     })
     if (!committed.ok) throw Error('seed commit failed')
     return reservation.revision

@@ -1,3 +1,5 @@
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
+import { authorizePintaLessonSeal } from '../../src/domain/creations/pinta-lesson-seal'
 import { randomUUID } from 'node:crypto'
 import { pintaInventoryFloor } from '@sistemazero/core/creations'
 import {
@@ -271,12 +273,15 @@ export class InMemoryCreationsRepository implements CreationsRepository {
     uploadedParts?: readonly string[]
     verifiedPartHashes?: readonly string[]
     verifiedFormatVersion?: number
+    pintaLessonProof?: PintaLessonDraftSealProof
     now: Date
     limits: CreationUploadInput['limits']
   }): Promise<CreationCommitResult> {
     const k = key(input.userId, input.tool, input.itemId, this.audience)
     const existing = this.rows.get(k)
     if (!existing) return { ok: false }
+    const lessonSeal = authorizePintaLessonSeal(existing, { ...input, audience: this.audience, otherProof: false })
+    if (!lessonSeal.ok) return lessonSeal
     // Idempotente MESMO com outra reserva em voo (igual ao Drizzle).
     if (existing.revision === input.revision && existing.storageRef) {
       if (isStudioFormatTool(input.tool) && input.verifiedFormatVersion !== existing.formatVersion)
@@ -342,7 +347,7 @@ export class InMemoryCreationsRepository implements CreationsRepository {
       .map((part) => part.hash)
     if (missing.length > 0) return { ok: false, reason: 'parts-missing', hashes: missing }
     const previous =
-      existing.storageRef && existing.storageRef !== input.storageRef ? existing.storageRef : null
+      existing.storageRef && existing.storageRef !== lessonSeal.storageRef ? existing.storageRef : null
     const nextParts: CreationPartRef[] = existing.pending.parts.map((part) => ({ ...part }))
     const nextFloor = pintaInventoryFloor(
       input.tool,
@@ -355,7 +360,7 @@ export class InMemoryCreationsRepository implements CreationsRepository {
       ...existing,
       revision: input.revision,
       formatVersion: existing.pending.formatVersion,
-      storageRef: input.storageRef,
+      storageRef: lessonSeal.storageRef,
       bytes: existing.pending.bytes,
       name: existing.pending.name,
       kind: existing.pending.kind,

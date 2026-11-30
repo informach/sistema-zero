@@ -1,4 +1,4 @@
-import { creationStorageKey } from '@sistemazero/core/creations'
+import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import {
   PintaLessonDeliveryInputSchema,
@@ -88,9 +88,8 @@ export function createPintaLessonDeliveryRoutes(
           plan.copies.length !== 1 ||
           plan.copies[0]?.destination !== snapshot.source.storageKey ||
           plan.copies[0]?.source !==
-            creationStorageKey(
+            pintaLessonDraftSealedKey(
               user.id,
-              'lesson-pinta',
               blockId,
               input.data.sourceRevision,
               session.audience,

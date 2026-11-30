@@ -1,3 +1,4 @@
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import type {
   PintaPaletteBase,
   PintaPaletteCommitProof,
@@ -217,6 +218,7 @@ export interface CreationsRepository {
     verifiedFormatVersion?: number
     paletteProof?: PintaPaletteCommitProof & { accountId: string }
     studioProof?: StudioSealedCommitProof
+    pintaLessonProof?: PintaLessonDraftSealProof
     now: Date
     /** Revalidados no commit, depois do PUT, sob lock por perfil. */
     limits: CreationUploadInput['limits']

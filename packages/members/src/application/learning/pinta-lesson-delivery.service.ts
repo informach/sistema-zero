@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { creationStorageKey } from '@sistemazero/core/creations'
+import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { DomainError, ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import {
@@ -121,9 +121,8 @@ export class PintaLessonDeliveryService {
       creation.parts.length !== 0 ||
       creation.studioSealReceipt ||
       creation.storageRef !==
-        creationStorageKey(
+        pintaLessonDraftSealedKey(
           owner.userId,
-          'lesson-pinta',
           blockId,
           creation.revision,
           course.audience,

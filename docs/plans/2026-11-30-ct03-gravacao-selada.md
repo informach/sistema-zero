@@ -1,6 +1,6 @@
 # CT03 — fechamento da gravação da conta e do modelo inicial
 
-Estado: investigação/desenho, sem implementação ou ativação desta etapa. Não concluir CT03 com o leitor, codec, produtor ou cópia de entrega isolados. Toda carga pesada continua no GitHub.
+Estado: implementação parcial em qualificação remota, sem ativação desta etapa. Não concluir CT03 com o leitor, codec, produtor ou cópia de entrega isolados. Toda carga pesada continua no GitHub.
 
 ## Lacuna conferida no código
 
@@ -27,3 +27,9 @@ Provar no GitHub: PUT falho, arquivo ausente/cortado/futuro, revisão/dono/públ
 Detalhes de implementação a conservar: validar o temporário contra tamanho e impressão da reserva antes de criar a cópia final condicional; se outro seal já venceu, ler e validar esse vencedor. Usar uma chave final única por revisão, distinta da chave PUT, para não criar variantes concorrentes não rastreadas. A prova privada do BFF deve ser conferida dentro da transação do commit contra a reserva e o dono; o caminho público sem prova não pode promover formato 8. Campos existentes de revisão/formato/storageRef/impressão podem bastar, sem nova tabela, desde que a chave final e a validação estejam fechadas.
 
 Modelo inicial: o prefixo privado global por hash evita dependência da conta do professor e permite clones/cópias entre cursos sem duplicar o objeto. Autorização continua no bloco/curso/evidência que o referencia. Referência nova precisa ser validada no serviço de autoria antes da persistência; compartilhar uma referência imutável existente não equivale a publicar conteúdo. Publicação entre ambientes precisa incluir os objetos por hash.
+
+Implementação inicial em 70e89bac4: contrato puro de bilhete e chave final por revisão; BFF sealPintaLessonDraft usa readVerifiedCreationGzip e r2CreateObjectUgc existentes, confere documento completo e intenção da reserva, e relê o vencedor de uma criação concorrente. Ainda não conectado à API nem ao commit do índice. Incluída contraprova SQL: o commit público não deve promover formato 8 sem a prova privada; espera-se falha nessa prova antes da correção do repositório. Não considerar esta etapa aprovada por existir um helper de selo.
+
+Provas remotas em 46346425302: 16/16 casos de contrato/selo/gzip passaram. A contraprova no Postgres falhou como previsto: 11 anteriores passaram, e o commit público aceitou indevidamente formato 8 sem prova privada. Candidata seguinte fecha essa passagem sob o lock existente por meio de uma regra compartilhada SQL/fake; confere dono, conta, público, revisão, chave final e metadados exatos da reserva, conserva retry já aceito com outra reserva em voo e mantém a quota. A entrega passa a exigir a origem selada. Novas provas SQL de aceite, adulteração, retry e quota ainda precisam do GitHub. API privada e host não estão conectados.
+
+A função global isContentFingerprint já admite v1/v2; o padrão v1 em dtos.ts pertence a outro contrato e não deve ser ampliado indiscriminadamente. O caminho real de reserva/commit ainda precisará de prova integrada após conectar a API privada.

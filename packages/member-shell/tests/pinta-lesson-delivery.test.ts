@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { creationStorageKey } from '@sistemazero/core/creations'
+import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { type PintaLessonDeliveryPlan, pintaLessonDeliveryKey } from '@sistemazero/core/learning'
 import type { SessionUser } from '../src/lib/types'
 import type { CallOpts } from '../src/server/gateway'
@@ -49,7 +49,7 @@ function fixture(current: SessionUser | null = user, gate: () => Promise<void> =
       source: { itemId: blockId, revision: 3, formatVersion: 8, storageKey },
     },
     copies: [
-      { source: creationStorageKey(user.id, 'lesson-pinta', blockId, 3), destination: storageKey },
+      { source: pintaLessonDraftSealedKey(user.id, blockId, 3, 'kids'), destination: storageKey },
     ],
   }
   const calls: { path: string; opts: CallOpts }[] = [],
@@ -157,7 +157,7 @@ test('plano trocado não copia fonte de outra revisão, geração ou perfil', as
       plan = f.getPlan()
     if (plan.completed) throw Error('Unexpected completion')
     if (change === 'source')
-      plan.copies[0]!.source = creationStorageKey(user.id, 'lesson-pinta', blockId, 2)
+      plan.copies[0]!.source = pintaLessonDraftSealedKey(user.id, blockId, 2, 'kids')
     if (change === 'destination') plan.copies[0]!.destination += '-other'
     if (change === 'generation') plan.copyGeneration = randomUUID()
     if (change === 'owner')
