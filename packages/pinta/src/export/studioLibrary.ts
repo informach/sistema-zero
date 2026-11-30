@@ -64,7 +64,7 @@ import { bitmapToPngDataUrl } from './png'
 import { mapAtlasSourceSize, spritesheetSourceSize, tilesetSourceSize } from './portableImageData'
 import { importPintaJson } from './projectJson'
 import { validateStudioPayloadSize } from './studioBridge'
-import { buildStudioMapBundle, StudioMapBundleError } from './studioMapBundle'
+import { buildStudioMapBundle, studioMapSource, StudioMapBundleError } from './studioMapBundle'
 
 export { capturePintaAssetForImage, setPintaStorageNamespace } from '../state/persistence'
 export type { PintaPortableImage } from './portableImage'
@@ -430,6 +430,8 @@ export interface PintaGallerySummary {
   projectName?: string
   /** PNG ou `data:image/svg+xml` pequeno; null = irrasterizável (UI usa emoji). */
   thumbDataUrl: string | null
+  /** Native world is imported whole, independently of the flat-image selection UI. */
+  regionalWorld?: true
   /** Requested only by hosts choosing a portable image; omitted for historical JS callers. */
   imageSelection?: PintaImageSelectionSummary
 }
@@ -609,6 +611,7 @@ export async function listGalleryForStudio(
       ...(asset.projectRef?.name ? { projectName: asset.projectRef.name } : {}),
       thumbDataUrl,
       ...(includeImageSelection ? { imageSelection: imageSelectionSummary(asset, findAsset) } : {}),
+      ...(includeImageSelection && !isLegacyWorkshopAsset(asset) && (asset.kind === 'tilemap' || asset.kind === 'map-set') ? { regionalWorld: true as const } : {}),
     })
   }
   return summaries
@@ -773,10 +776,7 @@ export async function exportLessonDocumentForStudio(
   if (!document.ok) throw Error('O desenho e todas as suas peças precisam estar completos.')
   // A reusable set is opened as its complete map, while its outer document owns
   // the exported identity. The authored file and dependency IDs are never changed.
-  const root =
-    document.root.kind === 'map-set'
-      ? { ...document.root.map, id: document.root.id, name: document.root.name }
-      : document.root
+  const root = studioMapSource(document.root)
   const catalog = [root, ...document.assets.filter((asset) => asset.id !== root.id)]
   const result = await exportResolvedForStudio(root, catalog, {
     includeSceneMaps: true,

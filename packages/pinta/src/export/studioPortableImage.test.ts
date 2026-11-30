@@ -403,3 +403,25 @@ for (const regional of [false, true])
       },
     )
   }
+
+test('galeria pessoal identifica o conjunto regional e exporta sua raiz externa completa', async () => {
+  const { createWorkshopPintaPersistence } = await import('../state/workshopPersistence')
+  const { listGalleryForStudio } = await import('./studioLibrary')
+  const { prepareMapRegions } = await import('../tiles/regionMap')
+  const { admitPintaRegionalMaterial } = await import('../../../studio/src/core/pintaRegionalMaterial')
+  const namespace = 'regional-summary-' + crypto.randomUUID()
+  const sheet = createTilesetAsset({ name: 'pecas', tileSize: 16 })
+  const map = createTilemapAsset({ name: 'interior', tilesetId: sheet.id, cols: 3, rows: 2 })
+  const region = prepareMapRegions(map)
+  if (!region.ok) throw Error(region.reason)
+  const group = { id: 'conjunto-pessoal', kind: 'map-set' as const, name: 'casa-pessoal', createdAt: 1, updatedAt: 2, schema: 8 as const, map: region.map }
+  await createWorkshopPintaPersistence({ namespace }).persistAssets([sheet, group])
+  const summaries = await listGalleryForStudio({ namespace, includeImageSelection: true })
+  expect(summaries.find(summary => summary.id === group.id)).toMatchObject({ regionalWorld: true, imageSelection: { kind: 'unavailable', reason: 'regional-runtime-required' } })
+  const result = await exportAssetForStudio(group.id, { namespace })
+  expect(result.ok).toBe(true)
+  if (!result.ok) throw Error(result.reason)
+  const admitted = await admitPintaRegionalMaterial({ ...result.asset, sourceId: group.id })
+  expect(admitted.world.rootId).toBe(group.id)
+  expect(admitted.world.maps.get(group.id)?.data).toMatchObject({ scene: { id: group.id, cols: 3, rows: 2 } })
+})

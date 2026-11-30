@@ -75,6 +75,7 @@ export function useStudioCreationLibraries(
           thumbDataUrl: d.thumbDataUrl,
           ...(d.projectName ? { projectName: d.projectName } : {}),
           ...(d.imageSelection ? { imageSelection: d.imageSelection } : {}),
+          ...(d.regionalWorld ? { regionalWorld: true as const } : {}),
         }))
       },
       async importDrawings(input, options) {

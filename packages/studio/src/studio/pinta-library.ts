@@ -37,6 +37,8 @@ export interface StudioPintaDrawingSummary {
   projectName?: string
   /** PNG ou SVG dataUrl pequeno; null → a UI mostra o emoji do tipo. */
   thumbDataUrl: string | null
+  /** Native world requires the complete-scene importer, not a flat image selection. */
+  regionalWorld?: true
   /** Optional, explicitly requested facts for selecting a portable Python image. */
   imageSelection?: PintaImageSelectionSummary
 }

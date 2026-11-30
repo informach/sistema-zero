@@ -2,18 +2,8 @@ import { canonicalJson } from '@sistemazero/core/creations'
 import type { ArtSlotImportMode } from '@sistemazero/core/learning'
 import type { PintaImageTargetLimits } from '@sistemazero/core/studio/pinta-image'
 import { pintaImageTargetLimits } from '../asset-library/pintaImageTarget'
-import { preparePythonExecutionSnapshot } from '../runtime/python/snapshot'
-import { prepareEditableStudioProject } from '../state/editableProjectValidation'
-import { getProjectStorageScope, regionalProjectReadOptions } from '../state/projectStorageRuntime'
-import { pythonAssetFileExtension } from './assetBinary'
 import { type EditableStudioProject, isPythonProject } from './editableProject'
-import {
-  pgzeroMediaPath,
-  pgzeroNameForPath,
-  projectUsesPgzero,
-  pythonProjectOccupiedPaths,
-} from './pgzeroMediaPaths'
-import { hasRegionalPintaReference } from './pintaRegionalReference'
+import { placePythonPintaMaterial, preparePintaProjectForTarget } from './pintaMaterialTarget'
 import { MAX_ASSETS_COUNT, MAX_ASSETS_TOTAL_CHARS } from './projectAssetBudget'
 import {
   type ProjectAsset,
@@ -23,7 +13,6 @@ import {
   sanitizeTilemapMeta,
   sanitizeTilesetMeta,
 } from './projectAssets'
-import { projectUsesRaylib, raylibPlacedAsset } from './raylibMediaPaths'
 
 /**
  * O desenho da vaga de arte entrando no jogo do bloco de Estúdio (etapa 5 de
@@ -188,7 +177,6 @@ export async function prepareLessonArt(
   } = {},
 ): Promise<{ project: EditableStudioProject; failed: boolean }> {
   const namespace = options.namespace?.trim() ?? ''
-  const scope = namespace ? getProjectStorageScope(namespace) : undefined
   try {
     options.signal?.throwIfAborted()
     let candidate: EditableStudioProject = applyLessonArt(project, slots, options)
@@ -198,83 +186,11 @@ export async function prepareLessonArt(
         assets = [...(candidate.assets ?? [])]
       for (const [index, asset] of assets.entries()) {
         if (asset.source !== 'lesson-art' || before.get(asset.id) === asset) continue
-        const mime = asset.dataUrl.slice(5).split(/[;,]/, 1)[0]!.toLowerCase(),
-          extension = pythonAssetFileExtension(mime, asset.kind)
-        if (asset.proPath) {
-          const previousExtension = asset.proPath
-            .slice(asset.proPath.lastIndexOf('.') + 1)
-            .toLowerCase()
-          if (previousExtension !== extension)
-            throw Error('O desenho precisa manter o formato do arquivo usado pelo programa.')
-          continue
-        }
-        const placedProject = { ...candidate, assets }
-        if (projectUsesRaylib(candidate)) {
-          const placed = raylibPlacedAsset(placedProject, asset, extension)
-          if ('error' in placed) throw Error(placed.error)
-          assets[index] = placed.asset
-        } else if (projectUsesPgzero(candidate)) {
-          const placed = pgzeroMediaPath({
-            entrypoint: candidate.python.entrypoint,
-            name: asset.name,
-            kind: asset.kind,
-            extension,
-            occupied: pythonProjectOccupiedPaths(placedProject, asset.id),
-          })
-          if ('error' in placed) throw Error(placed.error)
-          assets[index] = {
-            ...asset,
-            proPath: placed.path,
-            name: pgzeroNameForPath(placed.path, asset.name, assets, asset.id),
-          }
-        } else assets[index] = { ...asset, proPath: `assets/${asset.name}.${extension}` }
+        assets[index] = placePythonPintaMaterial({ ...candidate, assets }, asset)
       }
       candidate = { ...candidate, assets }
     }
-    const admitted = await prepareEditableStudioProject(
-      candidate,
-      scope ? regionalProjectReadOptions(scope) : {},
-    )
-    options.signal?.throwIfAborted()
-    if (
-      !admitted ||
-      admitted.id !== project.id ||
-      (admitted.programmingLanguage ?? 'javascript') !==
-        (project.programmingLanguage ?? 'javascript') ||
-      (admitted.kind ?? 'classic') !== (project.kind ?? 'classic')
-    )
-      throw Error('O ambiente do jogo mudou durante o preparo.')
-    const regional = admitted.assets?.some(hasRegionalPintaReference)
-    if (regional && !scope)
-      throw Error('O perfil da aula precisa ser conferido antes de preparar o cenário.')
-    if (regional && !isPythonProject(admitted)) {
-      const { regionalJavaScriptEngine } = await import(
-        '../runtime/javascript/pintaRegionalMaterials'
-      )
-      const engine = regionalJavaScriptEngine(admitted.installedExtensions)
-      if (!engine)
-        throw Error('Este cenário precisa de um só motor de jogo: Jogo 2D ou Jogo 2D Avançado.')
-      if (admitted.kind === 'pro') {
-        const { proRegionalEngineCopy } = await import('../modes/pro/pintaRegionalProRuntime')
-        if ((await proRegionalEngineCopy(admitted.tree, engine.id)) !== 'current')
-          throw Error('O motor deste projeto foi modificado. O cenário anterior foi mantido.')
-      }
-    }
-    if (isPythonProject(admitted)) {
-      if (regional) {
-        const [{ pythonCanvasExtension }, { isPythonPintaScenesCanvas }] = await Promise.all([
-          import('../runtime/python/canvasExtension'),
-          import('../runtime/python/pintaScenesContract'),
-        ])
-        if (!isPythonPintaScenesCanvas(pythonCanvasExtension(admitted.installedExtensions)))
-          throw Error('Este cenário precisa de Pygame Zero, Pygame ou Raylib 2D como único motor.')
-      }
-      await preparePythonExecutionSnapshot(admitted, {
-        ...(scope ? regionalProjectReadOptions(scope) : {}),
-        signal: options.signal,
-      })
-    }
-    options.signal?.throwIfAborted()
+    const admitted = await preparePintaProjectForTarget(candidate, { namespace, signal: options.signal })
     return { project: admitted, failed: false }
   } catch {
     if (options.signal?.aborted) throw options.signal.reason

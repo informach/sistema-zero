@@ -9,6 +9,11 @@ import type { PintaExportedAsset } from '../core/types'
 import { isLegacyWorkshopAsset, isWorkshopRegion, pintaWorkshopBody } from '../core/workshopAsset'
 import { buildStudioPayload, validateStudioPayloadSize } from './studioBridge'
 
+/** A set's outer document owns its exported identity; the complete inner map stays authored data. */
+export function studioMapSource(source: PintaWorkshopAsset): PintaWorkshopAsset {
+  return source.kind === 'map-set' ? { ...source.map, id: source.id, name: source.name } : source
+}
+
 export class StudioMapBundleError extends Error {
   constructor(readonly reason: 'asset-too-big' | 'sheet-too-big') {
     super(COPY.sendToStudio.tooBig)
@@ -23,6 +28,7 @@ export async function buildStudioMapBundle(
   frame: ActiveFrameRef = { animationId: null, frameIndex: 0 },
   options: { includeSceneMaps?: boolean; inlineLinkedWorld?: boolean } = {},
 ): Promise<PintaExportedAsset | null> {
+  source = studioMapSource(source)
   const closure =
     source.kind === 'tilemap' && options.includeSceneMaps !== false
       ? sceneMapClosure(source, assets)
@@ -30,7 +36,7 @@ export async function buildStudioMapBundle(
   const byId = new Map((closure?.assets ?? assets).map((a) => [a.id, pintaWorkshopBody(a)]))
   byId.set(source.id, pintaWorkshopBody(source))
   const regional =
-    (closure?.assets ?? [source]).some(isWorkshopRegion) ||
+    (closure?.assets ?? [source]).some(asset => isWorkshopRegion(asset) || ((asset.kind === 'tilemap' || asset.kind === 'map-set') && !isLegacyWorkshopAsset(asset))) ||
     (options.inlineLinkedWorld === true && (closure?.maps.length ?? 0) > 1)
   const targets = closure?.maps ?? [source]
   const prepared: Array<Omit<PintaExportedAsset, 'maps'>> = []

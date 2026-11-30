@@ -11,6 +11,7 @@ import { useContext } from 'react'
 import { ulid } from 'ulid'
 import { useStore } from 'zustand'
 import { createStore, type StoreApi } from 'zustand/vanilla'
+import { projectPersistence } from './projectOperations'
 import {
   createEmptyProject,
   type ExtraFile,
@@ -1444,14 +1445,17 @@ export function createProjectStore(
       },
       importRegionalPintaMaterial: async (input, signal) => {
         const project = get().project,
-          scope = captureProjectStorageScope()
+          adapter = projectPersistence(store),
+          explicitScope = adapter?.localScope,
+          scope = explicitScope ?? captureProjectStorageScope()
         if (!project || get().editingAccess !== 'author') return 'Abra um projeto para editar.'
         try {
           const { prepareRegionalPintaImport } = await import('./pintaRegionalImport')
-          const candidate = await prepareRegionalPintaImport(project, input, signal)
+          const candidate = await prepareRegionalPintaImport(project, input, signal, { namespace: scope.namespace })
           signal?.throwIfAborted()
           if (
-            scope !== captureProjectStorageScope() ||
+            projectPersistence(store) !== adapter ||
+            (!explicitScope && scope !== captureProjectStorageScope()) ||
             scope.signal?.aborted ||
             get().project !== project ||
             get().editingAccess !== 'author'
