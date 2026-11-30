@@ -1,12 +1,21 @@
-import { expect, test } from 'bun:test'
+import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { DrizzleLiveBenefitsRepository } from '../../src/infrastructure/persistence/drizzle/live-benefits.repository'
 import { openStudioReviewDatabase } from './studio-review-database'
 
 const url = process.env.STUDIO_REVIEW_DATABASE_URL
+let prepared: Awaited<ReturnType<typeof openStudioReviewDatabase>> | null = null
+beforeAll(async () => {
+  // Cold migrations are fixture setup, not part of the five-second behavior deadline.
+  if (url) prepared = await openStudioReviewDatabase(url)
+}, 60_000)
+afterAll(async () => {
+  await prepared?.close()
+})
 test.skipIf(!url)(
   'adult workshop seats never grant Kids profiles or wall access; legacy Kids seats retain their rights',
   async () => {
-    const connection = await openStudioReviewDatabase(url!)
+    const connection = prepared
+    if (!connection) throw new Error('Banco de revisão não preparado.')
     const { sql } = connection
     const accountId = crypto.randomUUID(),
       childId = crypto.randomUUID()
@@ -52,7 +61,6 @@ test.skipIf(!url)(
       await sql`delete from members.live_sessions where id in ${sql(sessionIds)}`
       await sql`delete from members.live_cohorts where id in ${sql(cohortIds)}`
       await sql`delete from members.courses where id in ${sql(courseIds)}`
-      await connection.close()
     }
   },
 )
