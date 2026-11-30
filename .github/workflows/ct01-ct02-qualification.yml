@@ -80,6 +80,9 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Tipos do Member Shell incluindo as novas provas de sessão
+        if: success() || failure()
+        run: bun run --cwd packages/member-shell typecheck 2>&1 | tee .cache/ct01-ct02/member-types.log
       - name: Tipos do Admin incluindo o fornecedor descartável
         if: success() || failure()
         run: bun run --cwd packages/admin typecheck 2>&1 | tee .cache/ct01-ct02/admin-types.log
@@ -87,6 +90,6 @@ jobs:
         if: always()
         with:
           name: ct01-ct02-types-${{ github.run_id }}
-          path: .cache/ct01-ct02/admin-types.log
+          path: .cache/ct01-ct02/*-types.log
           if-no-files-found: error
           retention-days: 14

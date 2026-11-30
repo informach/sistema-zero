@@ -161,7 +161,9 @@ test.each([
     expect(requested).toEqual([...beforeMutation, proxyTokens.refreshToken])
     const replay = await refreshTokens(ancestor)
     expect(typeof replay === 'object' && replay.accessToken).toBe('access:Raio Verde')
-    expect(typeof replay === 'object' && replay.refreshToken).toBe(cookies.at(-1)?.refreshToken)
+    const confirmed = cookies.at(-1)
+    if (!confirmed || typeof replay !== 'object') throw new Error('Missing confirmed token pair')
+    expect(replay.refreshToken).toBe(confirmed.refreshToken)
   } finally {
     globalThis.fetch = originalFetch
   }
