@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T08:38:36.692Z",
+  "at": "2026-11-30T09:09:32.146Z",
   "activation": false,
   "qualifiedBaseline": {
     "source": "dfb2127a478d60dfa35f4af85f97a2b68e0fdfde",
@@ -20,16 +20,12 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "cedf1eb22b5f7bb37641bbef46972d9187ddcc04",
-    "run": 46383339240,
-    "state": "Submitted for remote qualification; complete teacher form, native local recovery and full gzip dedup. Not yet qualified or deployed",
-    "captureServerCases": 4,
-    "localCases": 6,
-    "actualTeacherComponentCases": 3
+    "source": "a58ddf63ff288b1010b9f7a0ae892aec93459f09",
+    "run": 46387593353,
+    "state": "Consolidated teacher authoring, publication and canonical copy; exact eight-job verification pending. New art consumer/exporter remains separate uncommitted WIP."
   },
   "remaining": [
-    "Qualify the complete teacher form/local continuity; retire residual partial writers and inventory import/clone/restore",
-    "Course transfer preserving canonical immutable model key and full target verification",
+    "Finish same-source eight-job qualification of teacher authoring and canonical course copy; audit import/clone/restore and retire cached partial writers at compatible cut",
     "JavaScript/Python material destinations with target admission/runtime proofs",
     "Remote Chromium and compatible single-writer production rollout"
   ],
@@ -111,5 +107,38 @@
   "kidsSession": {
     "receipt": "kids-sessao-aceite.json",
     "state": "Authenticated home confirmed; exact Construtor identity not independently exposed; full acceptance remains pending"
+  },
+  "teacherAuthoringMilestone": {
+    "source": "122108d746f1a2d426cad2e75aeae4e547792d53",
+    "run": 46383905182,
+    "localCases": 6,
+    "actualTeacherComponentCases": 3,
+    "captureServerCases": 4,
+    "functional": "passed",
+    "adminTypes": "passed"
+  },
+  "publicationMilestone": {
+    "source": "17703937da562ac7bedd4d6fdc09c675453830fe",
+    "run": 46384626655,
+    "sqlCases": 19,
+    "sql": "all passed",
+    "functional": "all passed",
+    "overall": "not qualified; formatter/lint and remaining types must close",
+    "counterproofRun": 46383905182,
+    "counterproof": "18 pass, publication refused native model as invalid legacy seed. Existing canonicalizer now keeps strict complete model."
+  },
+  "analysisRemaining": {
+    "source": "7536317159029a8f4b03a7388bff57eedb4d04d5",
+    "run": 46386244210,
+    "functionalAndAnalysis": "success",
+    "types": "Pinta/MemberShell passed; Members/Admin found union narrowing + fixture taskKey. Fixed b5; exact formatter patch in a58; await all8."
+  },
+  "transferMilestone": {
+    "source": "0d5b75147a7412798585933d820d17efd8cd3cce",
+    "run": 46385759207,
+    "cases": 42,
+    "result": "all passed",
+    "realNativeCopyCases": 5,
+    "inventoryCases": 3
   }
 }
