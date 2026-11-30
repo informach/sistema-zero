@@ -59,7 +59,11 @@ export function createPintaModelAuthoringFixture() {
       bytes: bytes.length,
       sha256,
       contentFingerprint: fingerprint,
-      root: { id: asset.id, name: asset.name, kind: asset.kind },
+      root: {
+        id: written.document.root.id,
+        name: written.document.root.name,
+        kind: written.document.root.kind,
+      },
       storageRef: 'r2priv:' + pintaLessonModelKey(sha256),
     }
     files.set(new URL(url(model)).pathname, bytes)
