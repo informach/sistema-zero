@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   blockCheckpoint,
@@ -29,6 +29,11 @@ import {
   readDraft,
 } from '../draft-authoring-helpers'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
+
+let models: ReturnType<typeof createPintaModelAuthoringFixture>
+beforeAll(() => { models = createPintaModelAuthoringFixture() })
+afterAll(() => { models.close() })
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const OTHER = '22222222-2222-2222-2222-222222222222'
@@ -51,8 +56,8 @@ const content: InteractiveBlock = {
     explanation: 'A preparação cria o que será desenhado.',
   },
 }
-function setup() {
-  const env = buildApp()
+function setup(options: Parameters<typeof buildApp>[0] = {}) {
+  const env = buildApp(options)
   const course = seedSampleCourse(env.courses)
   grantLifetime(env.entitlements, { userId: USER, courseRef: course.slug })
   const lessonId = course.lessonIds[0]
@@ -353,7 +358,7 @@ describe('learning activities and sections', () => {
   })
   for (const kind of ['studio', 'pinta'] as const) {
     test(`${kind} experiment authoring survives the HTTP schema and never requires submission`, async () => {
-      const ctx = setup()
+      const ctx = setup({ pintaLessonModelSource: models.source })
       const experiment =
         kind === 'studio'
           ? {
@@ -366,8 +371,12 @@ describe('learning activities and sections', () => {
               purpose: 'experiment',
               initialAsset: pintaAssetToWire(createLessonAsset('pixel-sprite', 32, 'Experimento')),
             }
+      const publishExperiment = (candidate: typeof experiment & { chain?: string }, blockId?: string) =>
+        kind === 'pinta'
+          ? models.publish(ctx.app, ctx.lessonId, { content: candidate }, {}, blockId)
+          : publishBlock(ctx.app, ctx.lessonId, { content: candidate }, {}, blockId)
       const id = randomUUID()
-      const created = await publishBlock(ctx.app, ctx.lessonId, { content: experiment }, {}, id)
+      const created = await publishExperiment(experiment, id)
       expect(created.status).toBe(200)
       expect(
         (await readDraft(ctx.app, ctx.lessonId)).document.blocks.find((b) => b.id === id)?.content
@@ -375,16 +384,12 @@ describe('learning activities and sections', () => {
       ).toBe('experiment')
       expect(
         (
-          await publishBlock(ctx.app, ctx.lessonId, {
-            content: { ...experiment, chain: 'principal' },
-          })
+          await publishExperiment({ ...experiment, chain: 'principal' })
         ).status,
       ).toBe(400)
       expect(
         (
-          await publishBlock(ctx.app, ctx.lessonId, {
-            content: { ...experiment, purpose: 'unknown' },
-          })
+          await publishExperiment({ ...experiment, purpose: 'unknown' })
         ).status,
       ).toBe(400)
       // The unchanged discovery keeps its revision when another block is published.
