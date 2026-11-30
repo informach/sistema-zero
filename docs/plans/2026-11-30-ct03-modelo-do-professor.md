@@ -138,3 +138,16 @@ Corte do escritor, rodada 3d5345297 / 46427930063: 14 provas específicas passar
 2026-11-30T14:26Z — candidata6f2f76e3267cd4b774699c734109374e2fe61841 /46438528965 em qualificação: IDs de objetos derivados da cópia e guard de revisões das dependências na transação nativa existente. Nove provas novas e contraprovas 4/2/1 preparadas. Rodadabf passou79regressões/15PNG e cinco tipos; um tipo no teste e fixtures com origem inválida explicam as pendências, corrigidos sem relaxar schema. Produção conferida somente por nomes: Members e Admin mantêm deployments registrados, sem alterações staged. Faltam STUDIO_GALLERY_STORAGE_BASE_URL e STUDIO_LESSON_MODEL_STORAGE_BASE_URL no Members; verificar origens assinadas UGC/privado, provisionar sem deploy automático antes de declarar preserve/plano final. Nenhuma configuração criada nem implantação CT03.
 
 2026-11-30T14:51:48.637Z — código24947085d44a84cb9dbfc885a8663248db587f88 incorpora main6e (voz batch12), sem mudanças em funil/indicações/marketing. e83aprovou nove grupos básicos e17/19runtime; PGZero/Raylib recusavam corretamente a fixture corrompida antes do código. O arquivo negativo agora é criado pelo programa após admissão; sem relaxar guard. Host não executou: checkout sem88, corrigido fetch-depth0 e caminhos Node.2d funcional/seis tipos aprovados; só formato, patch exato aplicado. URLs Members provisionadas nos dois ambientes com skipDeploys, deployments inalterados; preserve declarado depois. Nenhuma implantaçãoCT03.
+
+
+## Complemento SQL de 30/11 — classificador único da cadeia
+
+O CI a29 concluiu 12/13 grupos e falhou em duas fixtures da suíte Members/Postgres que ainda escreviam sementes parciais. A consulta listPintaChainBlocks também mantém um espelho SQL antigo: retorna o nome do envelope pinta-lesson-model, enquanto o domínio já lê o tipo da raiz validada. Uma cadeia com dois modelos válidos do mesmo tipo seria recusada.
+
+A correção usa o classificador existente pintaAssetKindOf nos resultados da consulta. O SQL projeta a referência pequena do modelo ou somente o kind do legado, evitando transferir os bytes de imagens antigas. Modelos inválidos continuam retornando tipo nulo. Não há tipo duplicado persistido nem migração de dados.
+
+- [ ] Extrair a preparação canônica do modelo na fixture compartilhada e usá-la na autoria SQL com leitura HTTP real, prova e CAS existentes.
+- [ ] Migrar as duas fixtures sem relaxar a recusa de sementes parciais: pré-autorar os IDs canônicos antes da importação, validar a cadeia permitida e recusar tipo incompatível preservando a publicação anterior.
+- [ ] Provar no Postgres legado, modelo completo e referência inválida; contraprova com o repositório anterior e prova positiva com classificador único.
+- [ ] Qualificar a suíte Members/Postgres completa, os passos seguintes de banco do CI e o typecheck global em workflows GitHub antes de repetir os 11/13/configuração da fonte final.
+- [ ] Conservar as três ondas canônicas, campanhas e a distribuição Python ativa; nenhuma aula real ou concessão de progresso.

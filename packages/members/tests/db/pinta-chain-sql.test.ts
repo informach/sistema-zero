@@ -9,6 +9,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
 import { prepareContentReadinessTables } from './content-readiness-fixture'
 import { prepareTestDatabase } from './test-database'
 
@@ -17,9 +18,9 @@ import { prepareTestDatabase } from './test-database'
  *
  * Nenhum teste de integração as alcança: o fake in-memory reimplementa as duas em JS, então lá
  * elas não podem divergir do que eu escrevi — é justamente uma divergência do SQL que passaria
- * batida (mesma razão do `gating-block-sql.test.ts`). E aqui há dois espelhos frágeis de
- * propósito: `content->'initialAsset'->>'kind'` espelha `pintaAssetKindOf`, e o
- * `btrim(content->>'chain', JS_WHITESPACE)` espelha o `chain.trim()` do serviço.
+ * batida (mesma razão do `gating-block-sql.test.ts`). A consulta projeta a referência do
+ * modelo ou só o kind legado e reutiliza pintaAssetKindOf; o teste confirma os dois
+ * formatos e a recusa da referência inválida. O btrim espelha chain.trim().
  */
 
 const testDatabaseUrl = await prepareTestDatabase()
@@ -31,6 +32,7 @@ describe.skipIf(!testDatabaseUrl)('cadeia do Pinta: as consultas SQL de verdade'
   let conn: DbConnection
   let content: DrizzleContentAdminRepository
   let courses: DrizzleCourseRepository
+  let models: ReturnType<typeof createPintaModelAuthoringFixture>
   const courseId = randomUUID()
   const moduleId = randomUUID()
   const aula1 = randomUUID()
@@ -104,9 +106,11 @@ describe.skipIf(!testDatabaseUrl)('cadeia do Pinta: as consultas SQL de verdade'
     )
     content = new DrizzleContentAdminRepository(conn.db)
     courses = new DrizzleCourseRepository(conn.db)
+    models = createPintaModelAuthoringFixture()
   })
 
   afterAll(async () => {
+    models?.close()
     await conn?.close?.()
   })
 
@@ -200,6 +204,18 @@ describe.skipIf(!testDatabaseUrl)('cadeia do Pinta: as consultas SQL de verdade'
       expect(irmaos.map((i) => i.blockId)).toEqual([b1, b2])
       expect(irmaos.map((i) => i.assetKind)).toEqual(['pixel-sprite', 'vector-sprite'])
       expect(irmaos.map((i) => i.lessonTitle)).toEqual(['Aula 1', 'Aula 2'])
+    })
+
+    test('modelo integral e legado usam o mesmo classificador de tipo da cadeia', async () => {
+      const { model } = await models.prepare(createLessonAsset('pixel-sprite', 32, 'Modelo'))
+      const legacy = await inserirBloco(aula1, 'pinta', pinta('pixel-sprite', 'heroi'))
+      const full = await inserirBloco(aula2, 'pinta', { kind: 'pinta', chain: 'heroi', initialAsset: model })
+      const invalid = await inserirBloco(aula3, 'pinta', {
+        kind: 'pinta', chain: 'heroi', initialAsset: { ...model, root: { ...model.root, kind: 'future-kind' } },
+      })
+      const rows = await content.listPintaChainBlocks(courseId, 'heroi')
+      expect(rows.map((row) => row.blockId)).toEqual([legacy, full, invalid])
+      expect(rows.map((row) => row.assetKind)).toEqual(['pixel-sprite', 'pixel-sprite', null])
     })
 
     test('🚨 a régua do `trim` do JS vale também sobre o valor armazenado', async () => {
