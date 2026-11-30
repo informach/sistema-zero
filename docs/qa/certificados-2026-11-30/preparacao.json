@@ -14,9 +14,7 @@
   "historicalSqlUnchanged": true,
   "missingCustomSnapshot0176": {
     "reconstructed": true,
-    "delta": [
-      "enums.members.teacher_thread_context.values"
-    ]
+    "delta": ["enums.members.teacher_thread_context.values"]
   },
   "newSchemaDelta": [
     "tables.members.certificates_issued.columns.workload_hours",
