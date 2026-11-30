@@ -40,6 +40,12 @@ export {
   resolveHostingPolicy,
   resolveHostingRights,
 } from './hosting-policy'
+export type { HostingSource, HostingSourceChange } from './hosting-source-change'
+export {
+  HostingSourceChangeSchema,
+  HostingSourceSchema,
+  hostingSourceIntervalId,
+} from './hosting-source-change'
 export { MULTIPLAYER_LIMITS_V1 } from './limits'
 export type {
   PublicationBinding,

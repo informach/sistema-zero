@@ -34,6 +34,8 @@ Cancelar renovação conserva o período pago. Revogação e estorno têm efeito
 
 ## Revisão e aceite
 
+`HostingSourceChange.sourceVersion` pertence à fonte normalizada de Members. A versão bruta de Payments, o CAS das ações administrativas e a revisão da decisão de benefícios são dependências separadas, preservadas na evidência. Uma mudança de mapa comercial não se apresenta como uma nova decisão humana nem como uma nova versão financeira. O escritor da cabeça normalizada deve comparar a evidência sob o lock, atribuir sua própria revisão monotônica somente quando os fatos mudarem e conservar snapshots vazios. Um candidato calculado em memória não substitui essa persistência nem comprova autorização por si só.
+
 Exigir SQL real com duas conexões/processos, falha de outbox, pagamento filho antes do ledger, conferência posterior, replay, versão obsoleta, conteúdo conflitante, zero intervalos, estorno seguido de notícia paga antiga e fontes sobrepostas. Nenhum writer ou rota pública é liberado só porque o transporte já funciona.
 
 A revisão também identificou uma questão adjacente a reproduzir antes da homologação: nos caminhos síncronos antigos, o primeiro save local pode ocorrer depois do RPC de criação. A reserva comercial do funil não substitui a durabilidade da identidade financeira. Não chamar isso de defeito observado em produção sem reprodução, nem reenviar POST incerto para resolvê-lo.

@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
+import { normalizeAdministrativeHostingSource } from '../../../members/src/domain/entitlement/administrative-hosting-source'
 import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
 import { readEntitlementAdminAction } from '../../../members/src/domain/entitlement/entitlement-admin-action'
 import {
@@ -134,7 +135,7 @@ test('actual SQL admin history yields bounded manual windows and preserves the r
     expiresAt: new Date('2027-01-01T00:00:00.000Z'),
   })
   const actual = f.item.toSnapshot()
-  const timeline = await connection.db.transaction(async (tx) => {
+  const { timeline, hosting } = await connection.db.transaction(async (tx) => {
     await lockBillingAccount(tx, f.item.userId)
     const rows = await tx
       .select()
@@ -142,7 +143,7 @@ test('actual SQL admin history yields bounded manual windows and preserves the r
       .where(eq(entitlementAdminActions.entitlementId, f.item.id))
       .orderBy(entitlementAdminActions.resultingVersion)
       .limit(MAX_ENTITLEMENT_ADMIN_ACTIONS + 1)
-    return normalizeEntitlementAdminTimeline(
+    const timeline = normalizeEntitlementAdminTimeline(
       rows,
       {
         entitlementId: actual.id,
@@ -154,6 +155,14 @@ test('actual SQL admin history yields bounded manual windows and preserves the r
       },
       operationTime.toISOString(),
     )
+    const current = await new DrizzleEntitlementRepository(tx).findById(actual.id)
+    if (!current) throw new Error('Controlled current entitlement missing')
+    const hosting = await normalizeAdministrativeHostingSource(
+      current.toSnapshot(),
+      rows,
+      operationTime.toISOString(),
+    )
+    return { timeline, hosting }
   })
   expect(timeline).toMatchObject({ status: 'resolved' })
   if (timeline.status !== 'resolved') throw new Error('Actual SQL admin history did not resolve')
@@ -167,6 +176,18 @@ test('actual SQL admin history yields bounded manual windows and preserves the r
   ])
   expect(timeline.actions.every((row) => row.actorId === f.actorId)).toBe(true)
   expect(timeline.actions.every((row) => row.sourceId === f.item.toSnapshot().sourceId)).toBe(true)
+  expect(hosting.status).toBe('resolved')
+  if (hosting.status !== 'resolved') throw new Error('Actual admin hosting did not normalize')
+  const latestAction = timeline.actions.at(-1)
+  if (!latestAction) throw new Error('Controlled actual audit history is empty')
+  expect(hosting.source).toEqual({ kind: 'manual', id: `entitlement-admin:${actual.id}` })
+  expect(hosting.authority.revision).toBe(3)
+  expect(hosting.authority.eventId).toBe(latestAction.id)
+  expect(hosting.intervals.map(({ startsAt, endsAt }) => ({ startsAt, endsAt }))).toEqual([
+    { startsAt: clock().toISOString(), endsAt: '2026-12-01T12:00:00.000Z' },
+    { startsAt: operationTime.toISOString(), endsAt: '2027-01-01T00:00:00.000Z' },
+  ])
+  expect(hosting.intervals.every((interval) => interval.benefits.multiplayer)).toBe(true)
 })
 
 test('actual admin mutation and its explicit provenance commit together without inventing an account or subscription', async () => {

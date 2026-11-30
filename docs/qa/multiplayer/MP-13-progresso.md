@@ -24,6 +24,8 @@ A gestão administrativa exige a transação de auditoria em todo construtor, co
 
 A interpretação por matrícula com extensões, suspensões e lacunas está em [linha do tempo administrativa](MP-13-linha-do-tempo-admin.md). Sua combinação com capturas confirmadas, benefícios e fontes independentes permanece pendente.
 
+Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; o escritor da cabeça transacional ainda está pendente.
+
 ## Implementado e revisado
 
 - A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. A revisão seguinte corrigiu a conferência do dono: o Gateway re-assina como seu consumidor no Payments, que pode diferir de `FUNNEL_CONSUMER_ID`. Após verificar o webhook, ele atesta essa identidade em um header reservado, removido de toda entrada externa.
