@@ -15,9 +15,6 @@
     "title": "Certificado de conclusão",
     "bodyText": "Conheceu como usar a tela para criar e treinar habilidades cognitivas para a vida, com a participação da família.",
     "introLine": "Certificamos que",
-    "accentColor": "#38204e",
-    "baseImageUrl": "https://cdn.sistemazero.com.br/admin/blocks/93593724-7454-442a-a62c-0fa032fce6a0.webp",
-    "coursePhrase": "concluiu o curso Transformando o vilão em aliado",
     "signatures": [
       {
         "name": "Júlio Felipe",
@@ -27,11 +24,14 @@
       {
         "name": "Helena Oliveira",
         "role": "instructor",
-        "credentials": "Engenheira de software",
-        "imageUrl": "https://cdn.sistemazero.com.br/admin/course-publication/13db18d1b9dee4439582e89c91eef47bf9c6d40804f67ab4ab038158bc7d7335/file.webp"
+        "imageUrl": "https://cdn.sistemazero.com.br/admin/course-publication/13db18d1b9dee4439582e89c91eef47bf9c6d40804f67ab4ab038158bc7d7335/file.webp",
+        "credentials": "Engenheira de software"
       }
-    ]
+    ],
+    "accentColor": "#38204e",
+    "baseImageUrl": "https://cdn.sistemazero.com.br/admin/blocks/adacc917-97ca-488b-9798-52ffc538dd3f.webp",
+    "coursePhrase": "concluiu o curso Transformando o vilão em aliado"
   },
   "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
-  "stage": "Candidate composed from existing production block; new uploaded background and existing official signatures; before publication"
+  "stage": "User correction: official Helena and Dede model references and actual Studio/Farol screenshot reference; only background changes; no course or signature modifications"
 }
