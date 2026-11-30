@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-30T09:09:32.146Z",
+  "at": "2026-11-30T09:53:12.931Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "dfb2127a478d60dfa35f4af85f97a2b68e0fdfde",
-    "run": 46375884164,
+    "source": "16ce8303930e6a2135c70325063b01f21e441c4b",
+    "run": 46390848494,
     "jobs": 8,
     "conclusion": "success",
-    "includes": "Whole host/review/continuity; immutable private model upload, actual attachment, readers/previews and per-opening real queue/server capture. Main teacher form still legacy at this baseline."
+    "includes": "Whole teacher authoring, local recovery, private model, publication, canonical copy and full art consumer/exporter; both SQL and all five typechecks."
   },
   "reviewMilestone": {
     "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
@@ -20,14 +20,14 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "a58ddf63ff288b1010b9f7a0ae892aec93459f09",
-    "run": 46387593353,
-    "state": "Consolidated teacher authoring, publication and canonical copy; exact eight-job verification pending. New art consumer/exporter remains separate uncommitted WIP."
+    "source": "4bf24f9cddadfb5046408099ec9e099a181f6a9c",
+    "run": 46394890514,
+    "state": "Target candidate4bf running9 jobs; prior PNG7/7, SQL and allsix types passed; prior8 targetcases6pass2false fixture name expectations corrected. Exactformatterpatch applied."
   },
   "remaining": [
-    "Finish same-source eight-job qualification of teacher authoring and canonical course copy; audit import/clone/restore and retire cached partial writers at compatible cut",
-    "JavaScript/Python material destinations with target admission/runtime proofs",
-    "Remote Chromium and compatible single-writer production rollout"
+    "Qualify nine-job target candidate; regional material/lesson scope migration and cloud/reopen",
+    "Remote browser JavaScript/Python execution; import/restore and cached-writer retirement",
+    "Exact 13 CI/config, preserve main/campaigns, compatible canonical rollout"
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
@@ -140,5 +140,36 @@
     "result": "all passed",
     "realNativeCopyCases": 5,
     "inventoryCases": 3
+  },
+  "artFoundationMilestone": {
+    "source": "16ce8303930e6a2135c70325063b01f21e441c4b",
+    "run": 46390848494,
+    "functionalAndAnalysis": "success",
+    "exporterCases": 24,
+    "consumerCases": 17,
+    "types": "all five passed",
+    "jobs": 8,
+    "conclusion": "success"
+  },
+  "targetApplication": {
+    "state": "Committed, unqualified",
+    "source": "7fc6dad662dcd45d4a144bd12b5832139c357349",
+    "implementation": "Shared target admission, actual chosen-project budgets, PGZero/Raylib paths and real Python snapshot; portable PNG via existing derivation preserving animations and linked world metadata; NativeCanvas tests on GitHub.",
+    "nextJobs": 9,
+    "priorRun": {
+      "source": "7fc6dad662dcd45d4a144bd12b5832139c357349",
+      "run": 46393695969,
+      "pngPortable": {
+        "pass": 7,
+        "fail": 0
+      },
+      "types": "all six passed",
+      "sql": "both passed",
+      "targetCases": {
+        "pass": 6,
+        "fail": 2,
+        "cause": "Expected underscore asset name; canonical name normalizer uses hyphens, Python file path remains underscore. Fixture corrected; no product relaxation."
+      }
+    }
   }
 }
