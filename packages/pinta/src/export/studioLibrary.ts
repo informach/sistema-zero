@@ -16,6 +16,8 @@ import type {
   PintaImageTargetLimits,
 } from '@sistemazero/core/studio/pinta-image'
 import { assertPintaImageDimensions } from '@sistemazero/core/studio/pinta-image'
+import { readPngDataUrl } from '@sistemazero/core/studio/pinta-png-binary'
+import { PINTA_REGION_IMAGE_PNG_LIMITS } from '@sistemazero/core/studio/pinta-region-image-limits'
 import {
   isPintaMemoryAsset,
   isWorkshopProjectedMap,
@@ -769,21 +771,30 @@ export async function exportLessonDocumentForStudio(
   const document = await readPintaLessonDocument(json)
   options.signal?.throwIfAborted()
   if (!document.ok) throw Error('O desenho e todas as suas peças precisam estar completos.')
-  const result = await exportResolvedForStudio(document.root, document.assets, {
+  // A reusable set is opened as its complete map, while its outer document owns
+  // the exported identity. The authored file and dependency IDs are never changed.
+  const root = document.root.kind === 'map-set'
+    ? { ...document.root.map, id: document.root.id, name: document.root.name }
+    : document.root
+  const catalog = [root, ...document.assets.filter(asset => asset.id !== root.id)]
+  const result = await exportResolvedForStudio(root, catalog, {
     includeSceneMaps: true,
+    // JS receives a single admitted world instead of personal-library map associations.
+    // Python's portable legacy map-world already embeds its entire closure in the PNG.
+    inlineLinkedWorld: options.raster !== 'png',
   })
   options.signal?.throwIfAborted()
   if (!result.ok || options.raster !== 'png') return result
   try {
     if (!options.limits) throw Error('O destino precisa informar o espaço da imagem.')
-    const source = pintaWorkshopBody(document.root)
-    if (!isLegacyWorkshopAsset(source)) {
-      if (!result.asset.regional) return { ok: false, reason: 'raster-failed' }
+    const source = pintaWorkshopBody(root)
+    if (result.asset.regional) {
       assertPintaImageDimensions(result.asset.width, result.asset.height, options.limits)
-      if (result.asset.dataUrl.length > options.limits.dataUrlChars)
+      if (result.asset.dataUrl.length > options.limits.dataUrlChars || readPngDataUrl(result.asset.dataUrl, PINTA_REGION_IMAGE_PNG_LIMITS).bytes.byteLength > options.limits.imageBytes)
         return { ok: false, reason: 'asset-too-big' }
       return result
     }
+    if (!isLegacyWorkshopAsset(source)) return { ok: false, reason: 'raster-failed' }
     let selection: PintaImageRecipe['selection']
     switch (source.kind) {
       case 'pixel-sprite':
@@ -804,7 +815,7 @@ export async function exportLessonDocumentForStudio(
       default:
         return { ok: false, reason: 'raster-failed' }
     }
-    const assets = document.assets
+    const assets = catalog
       .map((asset) => pintaWorkshopBody(asset))
       .filter(isLegacyWorkshopAsset)
     const byId = new Map(assets.map((asset) => [asset.id, asset]))
@@ -843,7 +854,7 @@ export async function exportLessonDocumentForStudio(
 async function exportResolvedForStudio(
   asset: PintaWorkshopAsset,
   linked: readonly PintaWorkshopAsset[],
-  options: { includeSceneMaps?: boolean } = {},
+  options: { includeSceneMaps?: boolean; inlineLinkedWorld?: boolean } = {},
 ): Promise<ExportForStudioResult> {
   try {
     const payload = await buildStudioMapBundle(asset, [asset, ...linked], undefined, options)

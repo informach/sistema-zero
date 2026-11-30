@@ -21,7 +21,7 @@ export async function buildStudioMapBundle(
   source: PintaWorkshopAsset,
   assets: readonly PintaWorkshopAsset[],
   frame: ActiveFrameRef = { animationId: null, frameIndex: 0 },
-  options: { includeSceneMaps?: boolean } = {},
+  options: { includeSceneMaps?: boolean; inlineLinkedWorld?: boolean } = {},
 ): Promise<PintaExportedAsset | null> {
   const closure =
     source.kind === 'tilemap' && options.includeSceneMaps !== false
@@ -29,7 +29,8 @@ export async function buildStudioMapBundle(
       : null
   const byId = new Map((closure?.assets ?? assets).map((a) => [a.id, pintaWorkshopBody(a)]))
   byId.set(source.id, pintaWorkshopBody(source))
-  const regional = (closure?.assets ?? [source]).some(isWorkshopRegion)
+  const regional = (closure?.assets ?? [source]).some(isWorkshopRegion) ||
+    (options.inlineLinkedWorld === true && (closure?.maps.length ?? 0) > 1)
   const targets = closure?.maps ?? [source]
   const prepared: Array<Omit<PintaExportedAsset, 'maps'>> = []
   for (const target of targets) {
