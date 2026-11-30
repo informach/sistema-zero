@@ -666,8 +666,18 @@ test.skipIf(!url)(
       reason: 'manifest-mismatch',
     })
     expect(await f.repo.commit(f.commit)).toMatchObject({ ok: true })
-    expect(await f.repo.commit({ ...f.commit, pintaLessonProof: { ...f.commit.pintaLessonProof,
-      ticket: { ...f.commit.pintaLessonProof.ticket, name: 'metadados incompatíveis após aceite' } } })).toEqual({ ok: false, reason: 'manifest-mismatch' })
+    expect(
+      await f.repo.commit({
+        ...f.commit,
+        pintaLessonProof: {
+          ...f.commit.pintaLessonProof,
+          ticket: {
+            ...f.commit.pintaLessonProof.ticket,
+            name: 'metadados incompatíveis após aceite',
+          },
+        },
+      }),
+    ).toEqual({ ok: false, reason: 'manifest-mismatch' })
   },
 )
 
@@ -700,14 +710,16 @@ test.skipIf(!url)(
   },
 )
 
-
-test.skipIf(!url)('prova válida de reserva substituída conserva conflito de revisão e não promove bytes antigos', async () => {
-  const f = await sealedLessonReservation()
-  const newer = await f.repo.reserveUpload({ ...f.input, baseRevision: 0 })
-  if (!newer.ok) throw Error(newer.reason)
-  expect(await f.repo.commit(f.commit)).toEqual({ ok: false })
-  const row = await f.repo.get(f.input.userId, f.input.tool, pintaBlockId)
-  expect(row?.revision).toBe(0)
-  expect(row?.storageRef).toBeNull()
-  expect(row?.pending?.revision).toBe(newer.revision)
-})
+test.skipIf(!url)(
+  'prova válida de reserva substituída conserva conflito de revisão e não promove bytes antigos',
+  async () => {
+    const f = await sealedLessonReservation()
+    const newer = await f.repo.reserveUpload({ ...f.input, baseRevision: 0 })
+    if (!newer.ok) throw Error(newer.reason)
+    expect(await f.repo.commit(f.commit)).toEqual({ ok: false })
+    const row = await f.repo.get(f.input.userId, f.input.tool, pintaBlockId)
+    expect(row?.revision).toBe(0)
+    expect(row?.storageRef).toBeNull()
+    expect(row?.pending?.revision).toBe(newer.revision)
+  },
+)

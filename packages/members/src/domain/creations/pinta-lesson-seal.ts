@@ -69,11 +69,7 @@ export function authorizePintaLessonSeal(
     value.contentFingerprint === ticket.contentFingerprint &&
     value.parts.length === 0
   // A lost response is still the same committed revision with a newer reservation in flight.
-  if (
-    row.revision === input.revision &&
-    row.storageRef === storageRef &&
-    row.deletedAt === null
-  ) {
+  if (row.revision === input.revision && row.storageRef === storageRef && row.deletedAt === null) {
     if (row.formatVersion > 8) return { ok: false, reason: 'client-outdated', requiredVersion }
     return matches(row) ? { ok: true, storageRef } : mismatch
   }
