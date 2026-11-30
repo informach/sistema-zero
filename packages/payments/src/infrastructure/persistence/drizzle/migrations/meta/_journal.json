@@ -225,6 +225,20 @@
       "when": 1796036182542,
       "tag": "0031_paid_period_recovery",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796038282346,
+      "tag": "0032_entitlement_source_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796038670831,
+      "tag": "0033_entitlement_source_guards",
+      "breakpoints": true
     }
   ]
 }

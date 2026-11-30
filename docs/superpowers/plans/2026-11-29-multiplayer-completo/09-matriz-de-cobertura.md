@@ -85,7 +85,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-10 | Autoria e inventário | 09 | [x] [a21d616c6](../../../qa/multiplayer/MP-10-progresso.md) |
 | MP-11 | Política temporal | 03,09,10 | [ ] |
 | MP-12 | Benefícios e snapshots | 11 | [ ] [Checkpoint de contratos e revisão](../../../qa/multiplayer/MP-12-progresso.md) |
-| MP-13 | Ciclo financeiro V2 | 11,12 | [ ] [Recuperação e vínculo do comprador](../../../qa/multiplayer/MP-13-progresso.md) |
+| MP-13 | Ciclo financeiro V2 | 11,12 | [ ] [Recuperação e vínculo do comprador](../../../qa/multiplayer/MP-13-progresso.md), [fontes financeiras](../../../qa/multiplayer/MP-13-fontes-financeiras.md) |
 | MP-14 | Família e instituição | 11,13 | [ ] |
 | MP-15 | Convidados gratuitos | 14 | [ ] |
 | MP-16 | Dispositivo studio-play | 14,15 | [ ] |

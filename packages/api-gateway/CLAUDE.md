@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Multiplayer: autoridade financeira interna (30/11/2026, MP-13 em andamento)
+
+- `POST /payments/internal/entitlement-sources/observe`: rota exata `payments-financial-source-observe`, HMAC de borda somente `funnel`, re-assinatura pelo consumidor real do Gateway no Payments e `paymentsInternalTransforms`. Corpo de 4 KiB, timeout de 10 s. Payments revalida token interno, HMAC e propriedade da fonte. Não expor por JWT ou rota pública.
+- `verify-webhook` aceita `consumerIdEnvVar`; a rota de pagamentos usa o `GATEWAY_CONSUMER_ID` existente, o mesmo da re-assinatura. Após assinatura válida, injeta `x-payments-source-consumer-id`. Esse header é removido de toda entrada pelo conjunto `INTERNAL_TRUST_HEADERS`, inclusive em passthrough. Não confundir com o consumidor de borda `funnel`.
+- `ensureRawBody` usa o reader de texto limitado do Core, com teto efetivo global/rota e sinal da requisição, nos caminhos HMAC/resign. Conta bytes reais, não caracteres ou só Content-Length. Excesso retorna 413 e conserva finalizers. O proxy sem buffer continua com seu teto global.
+- O consumidor financeiro de Members ainda está em implementação. Funil responde 503 ao evento novo sem confirmar entrega; o produtor conserva retry. Este lote não deve ser promovido sozinho. Evidência e limites: `docs/qa/multiplayer/MP-13-fontes-financeiras.md`.
+
 ## A área das instituições (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seção 9). Tudo no módulo opcional

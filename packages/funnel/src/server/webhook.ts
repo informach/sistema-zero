@@ -3,6 +3,10 @@ import {
   readSubscriptionCycleAccess,
   type SubscriptionCycleAccess,
 } from '@sistemazero/core/billing'
+import {
+  FINANCIAL_SOURCE_CHANGED_EVENT,
+  PAYMENTS_SOURCE_CONSUMER_HEADER,
+} from '@sistemazero/core/commerce'
 import type { FunnelRepo, Lead } from '../db/repo'
 import { json, jsonError } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'
@@ -17,7 +21,7 @@ import { InvalidPurchasedOfferSnapshotError } from './purchased-offer-snapshot'
 export interface WebhookDeps {
   repo: FunnelRepo
   internalToken: string
-  /** Financial ownership must match this configured consumer before using new contract references. */
+  /** Financial owner attested by the authenticated Gateway, not the Funnel edge consumer. */
   expectedConsumerId?: string
   deliverAcceptedPurchase?: (notice: AcceptedPaymentNotice) => Promise<void>
   /** Registra o comprador no IdP após confirmar o pagamento. */
@@ -39,6 +43,17 @@ export interface WebhookDeps {
     billingPeriod?: BillingPeriod,
   ) => Promise<void>
   log?: (msg: string, meta?: Record<string, unknown>) => void
+}
+
+/** Production ingress: the verified Gateway attests its Payments-side identity. */
+export function handleGatewayPaymentWebhook(
+  request: Request,
+  deps: Omit<WebhookDeps, 'expectedConsumerId'>,
+) {
+  return handlePaymentWebhook(request, {
+    ...deps,
+    expectedConsumerId: request.headers.get(PAYMENTS_SOURCE_CONSUMER_HEADER) ?? undefined,
+  })
 }
 
 /**
@@ -72,6 +87,14 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
 
   const deliveryId = request.headers.get('x-delivery-id')
   const eventName = payload.event ?? request.headers.get('x-event-type') ?? ''
+  // Reader-first rollout: never acknowledge a financial version before the
+  // Members inbox/projection transaction is connected. The sender must retry.
+  if (eventName === FINANCIAL_SOURCE_CHANGED_EVENT)
+    return jsonError(
+      'Conferência financeira indisponível; reentregar.',
+      503,
+      'FINANCIAL_SOURCE_RETRY',
+    )
   const paymentId = payload.data?.paymentId ?? null
   const subscriptionId =
     typeof payload.data?.subscriptionId === 'string' ? payload.data.subscriptionId : null

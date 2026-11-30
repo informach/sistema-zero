@@ -142,7 +142,8 @@ export const routeConfigSchema = z.object({
    * Teto do corpo POR ROTA (bytes), checado contra o Content-Length declarado no
    * route-resolve. AFINA o teto global (`MAX_REQUEST_BODY_BYTES`) — nunca o
    * aumenta (validado no boot): o teto duro real é o `maxRequestBodySize` do
-   * Bun.serve. Corpo chunked (sem Content-Length) só é capado pelo teto global.
+   * Bun.serve. Readers HMAC/resign contam bytes de chunked pelo teto efetivo;
+   * proxy sem buffer conserva o teto global.
    */
   maxBodyBytes: z.number().int().positive().optional(),
   timeoutMs: z.number().int().positive().optional(),

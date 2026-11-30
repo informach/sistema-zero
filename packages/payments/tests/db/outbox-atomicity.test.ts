@@ -129,7 +129,8 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
 
   beforeEach(async () => {
     await conn.sql`
-      truncate table payments.subscriptions, payments.payments, payments.outbox,
+      truncate table payments.entitlement_source_heads, payments.entitlement_source_snapshots,
+                     payments.subscriptions, payments.payments, payments.outbox,
                      payments.idempotency_keys, payments.webhook_deliveries
       restart identity cascade
     `
@@ -480,7 +481,10 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
     expect(row?.status).toBe('PENDING')
     const events = await conn.sql`
       select event_name from payments.outbox where aggregate_id = ${payment.id}`
-    expect(events.map((e) => e.event_name)).toEqual(['payment.created'])
+    expect(events.map((e) => e.event_name).sort()).toEqual([
+      'entitlement_source.changed',
+      'payment.created',
+    ])
   })
 
   test('review009 SQL: B lê depois do claim persistido e não envia outro estorno; confirmação e outbox únicos', async () => {
@@ -667,11 +671,21 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
   })
 
   test('ciclo quitado conserva recusa; conferência do período e evento fazem rollback juntos', async () => {
+    const parent = SubscriptionAggregate.create({
+      consumerId: 'sys-test',
+      amount: Money.fromCents(9700),
+      card: { brand: 'visa', last4: '4242' },
+      providerPlanId: 'qa-local-plan',
+      intervalMonths: 1,
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    parent.registerProviderSubscription('qa-provider')
+    await new DrizzleSubscriptionRepository(conn.db).save(parent)
     const payment = PaymentAggregate.create({
       consumerId: 'sys-test',
       amount: Money.fromCents(9700),
       method: PaymentMethod.recurringCard({ brand: 'visa', last4: '4242' }),
-      subscriptionId: crypto.randomUUID(),
+      subscriptionId: parent.id,
       idempotencyKey: IdempotencyKey.create(`cycle-${crypto.randomUUID()}`),
     })
     payment.registerProviderCharge({ providerPaymentId: 'qa-period-charge' })

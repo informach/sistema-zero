@@ -1,3 +1,4 @@
+import { PAYMENTS_SOURCE_CONSUMER_HEADER } from '@sistemazero/core/commerce'
 import { envelope } from '@sistemazero/core/http'
 import { verifyHmacSignature } from '@sistemazero/core/security'
 import { ensureRawBody } from '../../pipeline/context'
@@ -23,6 +24,16 @@ export function verifyWebhookTransformer(options: Record<string, unknown>): Tran
   if (!secret) {
     throw new Error(`verify-webhook: variável de ambiente ${secretEnvVar} não definida`)
   }
+  let consumerId: string | undefined
+  if (options.consumerIdEnvVar !== undefined) {
+    if (typeof options.consumerIdEnvVar !== 'string' || !options.consumerIdEnvVar)
+      throw new Error('verify-webhook: identidade do consumidor financeiro inválida')
+    consumerId = process.env[options.consumerIdEnvVar]
+    if (!consumerId?.trim() || consumerId.length > 1024 || !/^[\x21-\x7e]+$/.test(consumerId))
+      throw new Error(
+        `verify-webhook: variável de ambiente ${options.consumerIdEnvVar} inválida ou ausente`,
+      )
+  }
 
   return {
     name: 'verify-webhook',
@@ -44,7 +55,9 @@ export function verifyWebhookTransformer(options: Record<string, unknown>): Tran
           JSON.stringify(envelope('UNAUTHORIZED', 'Assinatura do webhook inválida')),
           { status: 401, headers: { 'content-type': 'application/json' } },
         )
+        return
       }
+      if (consumerId) ctx.upstreamHeaders.set(PAYMENTS_SOURCE_CONSUMER_HEADER, consumerId)
     },
   }
 }

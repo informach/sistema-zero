@@ -14,6 +14,31 @@ import { createFakeGateway } from '../fakes/fake-gateway'
 import { fakePurchaseFulfillment } from '../fakes/purchase-fulfillment'
 
 const token = 'local-purchase-recovery-token'
+test('versão financeira nova não é confirmada antes da conexão da inbox transacional de Members', async () => {
+  const fake = createFakeRepo(),
+    deliveryId = crypto.randomUUID()
+  const request = () =>
+    new Request('http://funnel.test.invalid/api/webhooks/payments', {
+      method: 'POST',
+      headers: { 'x-internal-token': token, 'x-delivery-id': deliveryId },
+      body: JSON.stringify({
+        event: 'entitlement_source.changed',
+        data: { eventId: crypto.randomUUID() },
+      }),
+    })
+  const deps = {
+    repo: fake.repo,
+    internalToken: token,
+    fulfill: async () => {
+      throw new Error('Cannot grant before financial projection')
+    },
+  }
+  expect((await handlePaymentWebhook(request(), deps)).status).toBe(503)
+  expect(await fake.repo.isWebhookProcessed(deliveryId)).toBe(false)
+  // A prior generic receipt is not authority to drop a new financial version.
+  await fake.repo.markWebhookProcessed(deliveryId, null)
+  expect((await handlePaymentWebhook(request(), deps)).status).toBe(503)
+})
 async function fixture(kind: 'card' | 'subscription' = 'card') {
   const fake = createFakeRepo(),
     gw = createFakeGateway(),

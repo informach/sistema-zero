@@ -102,7 +102,8 @@ export function createRouteResolveStage(deps: RouteResolveDeps): Stage {
       }
 
       // Teto de corpo POR ROTA (afina o global, já checado acima). Vale para o
-      // Content-Length declarado; chunked é capado pelo maxRequestBodySize global.
+      // Content-Length declarado. Readers HMAC/resign também contam o stream;
+      // encaminhamento sem buffer conserva o teto global do Bun.
       const routeCap = match.route.maxBodyBytes
       if (routeCap !== undefined && Number.isFinite(declared) && declared > routeCap) {
         return errorResponse(
@@ -113,6 +114,7 @@ export function createRouteResolveStage(deps: RouteResolveDeps): Stage {
       }
 
       ctx.route = match
+      ctx.bodyLimitBytes = Math.min(deps.maxBodyBytes, routeCap ?? deps.maxBodyBytes)
       ctx.upstreamPath = `${applyRoutePathRewrite(match.route, basePath, mapping?.rewritePrefix)}${ctx.url.search}`
       return undefined
     },

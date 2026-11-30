@@ -1,7 +1,12 @@
+import {
+  FINANCIAL_SOURCE_CHANGED_EVENT,
+  FinancialSourceReferenceSchema,
+} from '@sistemazero/core/commerce'
 import type { ConsumerRepository } from '../../domain/ports/consumer-repository.port'
 import type { EventSubscriber } from '../../domain/ports/event-subscriber.port'
 import type { EventPublisher, OutboxMessage } from '../../domain/ports/outbox.port'
 import type { WebhookDeliveryRepository } from '../../domain/ports/webhook-delivery.port'
+import { ValidationError } from '../../domain/shared/errors'
 import type { Logger } from '../../infrastructure/logging/logger'
 
 /**
@@ -60,6 +65,19 @@ export function registerPaymentEventHandlers(
   }
 
   publisher
+    .on(FINANCIAL_SOURCE_CHANGED_EVENT, async (message) => {
+      const reference = FinancialSourceReferenceSchema.parse(message.payload)
+      if (reference.eventId !== message.id || reference.source.id !== message.aggregateId)
+        throw new ValidationError('Referência financeira não corresponde ao evento')
+      // This is private source evidence for its owner, not a fan-out subscription.
+      // A source has many versions; aggregateId alone would discard later refunds.
+      await deliveries.enqueue({
+        consumerId: reference.consumerId,
+        eventName: message.eventName,
+        dedupKey: reference.eventId,
+        payload: reference,
+      })
+    })
     .on('payment.paid', async (message) => {
       logger.info('handler.payment_paid', { aggregateId: message.aggregateId })
       await enqueueDelivery(message)

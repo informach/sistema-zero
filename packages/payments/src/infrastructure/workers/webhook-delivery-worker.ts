@@ -1,3 +1,4 @@
+import { FINANCIAL_SOURCE_CHANGED_EVENT } from '@sistemazero/core/commerce'
 import type { ConsumerRepository } from '../../domain/ports/consumer-repository.port'
 import type {
   WebhookDelivery,
@@ -19,7 +20,7 @@ export interface WebhookDeliveryWorkerOptions {
 /**
  * Entrega os webhooks de saída aos consumidores. Assina o corpo com HMAC (mesmo
  * esquema das requisições de entrada) e faz retry com backoff exponencial;
- * após `maxAttempts`, marca como DEAD, exceto renovação paga: ela continua
+ * após `maxAttempts`, marca como DEAD, exceto renovação paga e fonte financeira: continuam
  * pendente até a comunicação se recuperar. Entrega at-least-once → o consumidor deve
  * deduplicar (pelo `data.paymentId` ou pelo header `X-Delivery-Id`).
  */
@@ -95,22 +96,28 @@ export class WebhookDeliveryWorker {
   }
 
   private async deliver(delivery: WebhookDelivery): Promise<void> {
-    const consumer = await this.consumers.findById(delivery.consumerId)
-    if (!consumer?.webhookUrl) {
-      await this.deliveries.markDead(delivery.id, 'consumidor sem webhook_url')
-      return
-    }
-
-    const body = JSON.stringify({
-      id: delivery.id,
-      event: delivery.eventName,
-      data: delivery.payload,
-    })
-    const ts = Math.floor(Date.now() / 1000)
-    const signature = `t=${ts},v1=${signHmac(consumer.hmacSecret, body, ts)}`
-
+    const financialSource = delivery.eventName === FINANCIAL_SOURCE_CHANGED_EVENT
+    const durable =
+      financialSource ||
+      delivery.eventName === 'payment.subscription_period_confirmed' ||
+      (delivery.eventName === 'payment.paid' &&
+        typeof delivery.payload.subscriptionId === 'string' &&
+        delivery.payload.subscriptionId.length > 0)
     let statusCode: number | undefined
     try {
+      const consumer = await this.consumers.findById(delivery.consumerId)
+      if (!consumer?.webhookUrl) {
+        if (durable) throw new Error('consumidor sem webhook_url')
+        await this.deliveries.markDead(delivery.id, 'consumidor sem webhook_url')
+        return
+      }
+      const body = JSON.stringify({
+        id: delivery.id,
+        event: delivery.eventName,
+        data: delivery.payload,
+      })
+      const ts = Math.floor(Date.now() / 1000)
+      const signature = `t=${ts},v1=${signHmac(consumer.hmacSecret, body, ts)}`
       const controller = new AbortController()
       const timeout = setTimeout(() => controller.abort(), this.options.timeoutMs ?? 10_000)
       let res: Response
@@ -145,23 +152,23 @@ export class WebhookDeliveryWorker {
       // meio do processamento) → usamos o valor como veio, sem +1.
       const attempts = delivery.attempts
       const message = error instanceof Error ? error.message : String(error)
-      const renewal =
-        delivery.eventName === 'payment.subscription_period_confirmed' ||
-        (delivery.eventName === 'payment.paid' &&
-          typeof delivery.payload.subscriptionId === 'string' &&
-          delivery.payload.subscriptionId.length > 0)
-      if (attempts >= this.options.maxAttempts && !renewal) {
+      if (attempts >= this.options.maxAttempts && !durable) {
         await this.deliveries.markDead(delivery.id, message)
         this.logger.warn('webhook.dead', { id: delivery.id, attempts })
         return
       }
       if (attempts >= this.options.maxAttempts) {
-        this.logger.error('webhook.renewal_delivery_pending', {
-          id: delivery.id,
-          consumerId: delivery.consumerId,
-          attempts,
-          statusCode,
-        })
+        this.logger.error(
+          financialSource
+            ? 'webhook.financial_source_delivery_pending'
+            : 'webhook.renewal_delivery_pending',
+          {
+            id: delivery.id,
+            consumerId: delivery.consumerId,
+            attempts,
+            statusCode,
+          },
+        )
       }
       const delaySeconds = Math.min(30 * 2 ** Math.min(attempts - 1, 7), 3600)
       await this.deliveries.reschedule(

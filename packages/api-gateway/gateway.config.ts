@@ -499,6 +499,18 @@ const config: GatewayConfigInput = {
     },
   },
   routes: [
+    {
+      id: 'payments-financial-source-observe',
+      methods: ['POST'],
+      pathPattern: '/payments/internal/entitlement-sources/observe',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      upstreamAuth: 'resign',
+      transforms: paymentsInternalTransforms,
+      timeoutMs: 10_000,
+      maxBodyBytes: 4096,
+      rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+    },
     // Funil → gateway (HMAC de borda) → payments (gateway re-assina).
     {
       id: 'payments-create',
@@ -817,7 +829,10 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 600, windowMs: 60_000, by: 'ip' },
       transforms: [
-        { type: 'verify-webhook', options: { secretEnvVar: 'GATEWAY_HMAC_SECRET' } },
+        {
+          type: 'verify-webhook',
+          options: { secretEnvVar: 'GATEWAY_HMAC_SECRET', consumerIdEnvVar: 'GATEWAY_CONSUMER_ID' },
+        },
         {
           type: 'header-inject',
           options: { headers: { 'x-internal-token': FUNNEL_INTERNAL_TOKEN } },

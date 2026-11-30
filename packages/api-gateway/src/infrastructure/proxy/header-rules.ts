@@ -1,3 +1,4 @@
+import { PAYMENTS_SOURCE_CONSUMER_HEADER } from '@sistemazero/core/commerce'
 import {
   formatInstitutionLinksHeader,
   INSTITUTION_LINKS_HEADER,
@@ -134,7 +135,7 @@ export function stripIdentityHeaders(headers: Headers): void {
  * vazaria intacto nas rotas sem o inject — o contrato "este header só existe se
  * o gateway o pôs" quebraria em silêncio na primeira rota nova.
  */
-export const INTERNAL_TRUST_HEADERS = ['x-internal-token'] as const
+export const INTERNAL_TRUST_HEADERS = ['x-internal-token', PAYMENTS_SOURCE_CONSUMER_HEADER] as const
 
 /** Remove os headers de confiança interna da entrada (anti-spoof do cliente). */
 export function stripInternalTrustHeaders(headers: Headers): void {

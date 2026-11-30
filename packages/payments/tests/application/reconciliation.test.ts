@@ -181,6 +181,56 @@ describe('Webhook de saída (enqueue no payment.paid)', () => {
     expect(deliveries.enqueued[0]).toMatchObject({ consumerId: 'sys-a', eventName: 'payment.paid' })
   })
 
+  test('financial source versions reach only their owner and deduplicate by event identity', async () => {
+    const deliveries = new InMemoryWebhookDeliveryRepository()
+    const publisher = new InProcessEventPublisher(silentLogger)
+    const consumers = new InMemoryConsumerRepository().add(
+      subscriber('fiscal', ['entitlement_source.changed']),
+    )
+    registerPaymentEventHandlers(publisher, deliveries, consumers, silentLogger)
+    const source = { kind: 'subscription', id: crypto.randomUUID() },
+      eventId = crypto.randomUUID()
+    const first = {
+      id: eventId,
+      aggregateId: source.id,
+      eventName: 'entitlement_source.changed',
+      payload: {
+        version: 1,
+        eventId,
+        source,
+        consumerId: 'sys-a',
+        sourceVersion: 1,
+        snapshotHash: 'a'.repeat(64),
+      },
+      attemptCount: 0,
+      createdAt: new Date(),
+    }
+    await publisher.publish(first)
+    await publisher.publish(first)
+    const nextId = crypto.randomUUID()
+    await publisher.publish({
+      ...first,
+      id: nextId,
+      payload: {
+        ...first.payload,
+        eventId: nextId,
+        sourceVersion: 2,
+        snapshotHash: 'b'.repeat(64),
+      },
+    })
+    expect(deliveries.enqueued).toHaveLength(2)
+    expect(deliveries.enqueued.map((delivery) => delivery.consumerId)).toEqual(['sys-a', 'sys-a'])
+    expect(deliveries.enqueued.map((delivery) => delivery.dedupKey)).toEqual([eventId, nextId])
+    let rejected = false
+    try {
+      await publisher.publish({ ...first, id: crypto.randomUUID() })
+    } catch {
+      rejected = true
+    }
+    expect(rejected).toBe(true)
+    expect(deliveries.enqueued).toHaveLength(2)
+  })
+
   test('fan-out: subscriber inscrito recebe o evento ALÉM do dono (mesmo dedupKey)', async () => {
     const deliveries = new InMemoryWebhookDeliveryRepository()
     const publisher = new InProcessEventPublisher(silentLogger)

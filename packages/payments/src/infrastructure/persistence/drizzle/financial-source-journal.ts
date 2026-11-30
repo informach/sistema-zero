@@ -1,0 +1,341 @@
+import { readSubscriptionCycleAccess } from '@sistemazero/core/billing'
+import {
+  captureFinancialSourceSnapshot,
+  FINANCIAL_SOURCE_CAPTURE_LIMIT,
+  FINANCIAL_SOURCE_CHANGED_EVENT,
+  type FinancialSourceFacts,
+  FinancialSourceObservationSchema,
+  type FinancialSourceReference,
+  FinancialSourceReferenceSchema,
+  FinancialSourceSnapshotSchema,
+} from '@sistemazero/core/commerce'
+import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
+import { and, asc, eq, inArray, sql } from 'drizzle-orm'
+import { FinancialSourceNotFoundError } from '../../../domain/payment/financial-source.errors'
+import { readPurchaseContractReference } from '../../../domain/payment/purchase-contract-reference'
+import { readRefundOperation } from '../../../domain/payment/refund-operation'
+import type { FinancialSourceReader } from '../../../domain/ports/financial-source-reader.port'
+import { ValidationError } from '../../../domain/shared/errors'
+import { cancellationRecordFromWire } from './cancellation-record.mapper'
+import { PG_CHANNELS } from './channels'
+import type { Database } from './db'
+import {
+  entitlementSourceHeads as heads,
+  outbox,
+  payments,
+  entitlementSourceSnapshots as snapshots,
+  subscriptionPaidCycles,
+  subscriptions,
+} from './schema'
+
+type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+type Source = FinancialSourceReference['source']
+type PaymentRow = typeof payments.$inferSelect
+
+/** Financial evidence only. This journal never resolves accounts or grants access. */
+export class DrizzleFinancialSourceJournal implements FinancialSourceReader {
+  constructor(private readonly db: Database) {}
+
+  /**
+   * The source lock MUST precede every aggregate row lock. All business writes for
+   * one source, including its child payments and paid-cycle ledger, belong here.
+   * Claims and advisory billing calendars are deliberately outside this protocol.
+   * The callback performs local SQL only; no provider or identity RPC under locks.
+   */
+  async transact<T>(source: Source, consumerId: string, write: (tx: Transaction) => Promise<T>) {
+    const identity = FinancialSourceReferenceSchema.pick({ source: true, consumerId: true }).parse({
+      source,
+      consumerId,
+    })
+    return this.db.transaction(async (tx) => {
+      await tx.execute(sql`set local lock_timeout = '1500ms'`)
+      await tx.execute(sql`set local statement_timeout = '5000ms'`)
+      // A hash collision only serializes unrelated sources; it cannot mix their rows.
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`payments:entitlement-source:${identity.source.kind}:${identity.source.id}`}, 0))`,
+      )
+      const value = await write(tx)
+      const evidence = await this.capture(tx, identity.source, identity.consumerId)
+      return { value, ...evidence }
+    })
+  }
+
+  /** Re-observes the full current source, never an old paid pointer supplied by a caller. */
+  async observe(source: Source, consumerId: string) {
+    const result = await this.transact(source, consumerId, async () => undefined)
+    return { reference: result.reference, snapshot: result.snapshot, observedAt: result.observedAt }
+  }
+
+  async resolveCurrent(input: FinancialSourceReference, consumerId: string) {
+    const requested = FinancialSourceReferenceSchema.parse(input)
+    if (requested.consumerId !== consumerId) throw new FinancialSourceNotFoundError()
+    const current = await this.transact(requested.source, consumerId, async (tx) => {
+      const [original] = await tx
+        .select({
+          eventId: snapshots.eventId,
+          hash: snapshots.snapshotHash,
+          consumerId: snapshots.consumerId,
+        })
+        .from(snapshots)
+        .where(
+          and(
+            eq(snapshots.sourceKind, requested.source.kind),
+            eq(snapshots.sourceId, requested.source.id),
+            eq(snapshots.sourceVersion, requested.sourceVersion),
+          ),
+        )
+      if (
+        !original ||
+        original.eventId !== requested.eventId ||
+        original.hash !== requested.snapshotHash ||
+        original.consumerId !== consumerId
+      )
+        throw new FinancialSourceNotFoundError()
+    })
+    return FinancialSourceObservationSchema.parse({
+      version: 1,
+      reference: current.reference,
+      snapshot: current.snapshot,
+      observedAt: current.observedAt,
+    })
+  }
+
+  private async capture(tx: Transaction, source: Source, consumerId: string) {
+    const facts = await collectFacts(tx, source, consumerId)
+    const [head] = await tx
+      .select()
+      .from(heads)
+      .where(and(eq(heads.sourceKind, source.kind), eq(heads.sourceId, source.id)))
+    if (head && head.consumerId !== consumerId)
+      throw new ValidationError('Proprietário da fonte financeira divergente')
+    const [clock] = await tx.execute<{ now: string }>(sql`select clock_timestamp()::text as now`)
+    if (!clock) throw new Error('Relógio financeiro indisponível')
+    const now = new Date(clock.now)
+    let candidate = await captureFinancialSourceSnapshot(facts, {
+      sourceVersion: head?.sourceVersion ?? 1,
+      capturedAt: now.toISOString(),
+    })
+    let stored: typeof snapshots.$inferSelect
+    const changed = head?.contentHash !== candidate.contentHash
+    if (head && !changed) {
+      const [previous] = await tx
+        .select()
+        .from(snapshots)
+        .where(
+          and(
+            eq(snapshots.sourceKind, source.kind),
+            eq(snapshots.sourceId, source.id),
+            eq(snapshots.sourceVersion, head.sourceVersion),
+          ),
+        )
+      if (
+        !previous ||
+        previous.consumerId !== consumerId ||
+        previous.contentHash !== head.contentHash ||
+        previous.snapshotHash !== head.snapshotHash
+      )
+        throw new ValidationError('Cabeça financeira sem snapshot correspondente')
+      stored = previous
+    } else {
+      if (head)
+        candidate = await captureFinancialSourceSnapshot(facts, {
+          sourceVersion: head.sourceVersion + 1,
+          capturedAt: now.toISOString(),
+        })
+      const eventId = crypto.randomUUID()
+      const [inserted] = await tx
+        .insert(snapshots)
+        .values({
+          sourceKind: source.kind,
+          sourceId: source.id,
+          sourceVersion: candidate.snapshot.sourceVersion,
+          consumerId,
+          eventId,
+          contentHash: candidate.contentHash,
+          snapshotHash: candidate.snapshotHash,
+          body: candidate.snapshot,
+          capturedAt: now,
+        })
+        .returning()
+      if (!inserted) throw new Error('Snapshot financeiro não persistido')
+      stored = inserted
+      const nextHead = {
+        sourceKind: source.kind,
+        sourceId: source.id,
+        sourceVersion: stored.sourceVersion,
+        consumerId,
+        contentHash: stored.contentHash,
+        snapshotHash: stored.snapshotHash,
+        updatedAt: stored.capturedAt,
+      }
+      if (head) {
+        const updated = await tx
+          .update(heads)
+          .set(nextHead)
+          .where(
+            and(
+              eq(heads.sourceKind, source.kind),
+              eq(heads.sourceId, source.id),
+              eq(heads.sourceVersion, head.sourceVersion),
+            ),
+          )
+          .returning({ version: heads.sourceVersion })
+        if (updated.length !== 1)
+          throw new ValidationError('Cabeça financeira alterada por outro writer')
+      } else await tx.insert(heads).values(nextHead)
+      await tx.insert(outbox).values({
+        id: eventId,
+        aggregateId: source.id,
+        eventName: FINANCIAL_SOURCE_CHANGED_EVENT,
+        payload: referenceOf(stored),
+      })
+      await tx.execute(sql`select pg_notify(${PG_CHANNELS.outbox}, '')`)
+    }
+    const snapshot = FinancialSourceSnapshotSchema.parse(stored.body)
+    if (
+      (await sha256Hex(canonicalJson(snapshot))) !== stored.snapshotHash ||
+      (await sha256Hex(canonicalJson(snapshot.facts))) !== stored.contentHash
+    )
+      throw new ValidationError('Integridade do snapshot financeiro divergente')
+    return { changed, reference: referenceOf(stored), snapshot, observedAt: now.toISOString() }
+  }
+}
+
+function referenceOf(row: typeof snapshots.$inferSelect): FinancialSourceReference {
+  return FinancialSourceReferenceSchema.parse({
+    version: 1,
+    eventId: row.eventId,
+    source: { kind: row.sourceKind, id: row.sourceId },
+    consumerId: row.consumerId,
+    sourceVersion: row.sourceVersion,
+    snapshotHash: row.snapshotHash,
+  })
+}
+
+async function collectFacts(
+  tx: Transaction,
+  source: Source,
+  consumerId: string,
+): Promise<FinancialSourceFacts> {
+  if (source.kind === 'payment') {
+    const [payment] = await tx
+      .select()
+      .from(payments)
+      .where(and(eq(payments.id, source.id), eq(payments.consumerId, consumerId)))
+    if (!payment || payment.subscriptionId) throw new FinancialSourceNotFoundError()
+    return {
+      source,
+      consumerId,
+      status: financialPaymentStatus(payment.status),
+      billingIntervalMonths: null,
+      renewalStoppedAt: null,
+      purchaseContract: readPurchaseContractReference(payment.metadata) ?? null,
+      captures:
+        payment.status === 'PAID' || payment.status === 'REFUNDED'
+          ? [captureOf(payment, true, false)]
+          : [],
+    }
+  }
+  const [parent] = await tx
+    .select()
+    .from(subscriptions)
+    .where(and(eq(subscriptions.id, source.id), eq(subscriptions.consumerId, consumerId)))
+  if (!parent) throw new FinancialSourceNotFoundError()
+  const children = await tx
+    .select({ payment: payments, ledgerId: subscriptionPaidCycles.providerPaymentId })
+    .from(payments)
+    .leftJoin(
+      subscriptionPaidCycles,
+      and(
+        eq(subscriptionPaidCycles.subscriptionId, parent.id),
+        eq(subscriptionPaidCycles.providerPaymentId, payments.providerPaymentId),
+      ),
+    )
+    .where(
+      and(eq(payments.subscriptionId, parent.id), inArray(payments.status, ['PAID', 'REFUNDED'])),
+    )
+    .orderBy(asc(payments.id))
+    .limit(FINANCIAL_SOURCE_CAPTURE_LIMIT + 1)
+  if (children.length > FINANCIAL_SOURCE_CAPTURE_LIMIT)
+    throw new ValidationError('Fonte financeira excede o limite de capturas')
+  const contract = readPurchaseContractReference(parent.metadata) ?? null
+  const cancellation = cancellationRecordFromWire(parent.cancellationRecord)
+  return {
+    source,
+    consumerId,
+    status: parent.status,
+    billingIntervalMonths: parent.intervalMonths,
+    renewalStoppedAt:
+      cancellation?.confirmedAt?.toISOString() ?? parent.canceledAt?.toISOString() ?? null,
+    purchaseContract: contract,
+    captures: children.map(({ payment, ledgerId }) => {
+      const childContract = readPurchaseContractReference(payment.metadata) ?? null
+      if (
+        payment.consumerId !== consumerId ||
+        payment.provider !== parent.provider ||
+        payment.currency !== parent.currency ||
+        canonicalJson(childContract) !== canonicalJson(contract)
+      )
+        throw new ValidationError('Captura não corresponde à fonte financeira')
+      return captureOf(payment, ledgerId !== null, true)
+    }),
+  }
+}
+
+function financialPaymentStatus(status: PaymentRow['status']) {
+  if (status === 'AUTHORIZED') throw new ValidationError('Situação financeira legada não suportada')
+  return status
+}
+
+function captureOf(
+  payment: PaymentRow,
+  ledgerConfirmed: boolean,
+  recurring: boolean,
+): FinancialSourceFacts['captures'][number] {
+  if (payment.status !== 'PAID' && payment.status !== 'REFUNDED')
+    throw new ValidationError('Captura financeira não liquidada')
+  if (payment.currency !== 'BRL') throw new ValidationError('Moeda financeira não suportada')
+  const cycle = readSubscriptionCycleAccess(payment.cycleAccess)
+  const operation = readRefundOperation(payment.metadata.refundOperation)
+  const recordedRefund = payment.metadata.refundedAt
+  if (
+    recordedRefund !== undefined &&
+    (typeof recordedRefund !== 'string' ||
+      !Number.isFinite(Date.parse(recordedRefund)) ||
+      new Date(recordedRefund).toISOString() !== recordedRefund)
+  )
+    throw new ValidationError('Instante de estorno registrado inválido')
+  if (
+    operation &&
+    (operation.paymentId !== payment.id ||
+      operation.consumerId !== payment.consumerId ||
+      operation.amountInCents !== payment.amountInCents.toString() ||
+      operation.provider !== payment.provider ||
+      operation.currency !== payment.currency ||
+      operation.providerPaymentId !== payment.providerPaymentId ||
+      operation.txid !== payment.txid ||
+      (operation.state === 'SUCCEEDED') !== (payment.status === 'REFUNDED') ||
+      (operation.state === 'SUCCEEDED' &&
+        recordedRefund !== undefined &&
+        recordedRefund !== operation.completedAt))
+  )
+    throw new ValidationError('Operação de estorno não corresponde à captura')
+  return {
+    paymentId: payment.id,
+    providerPaymentId: payment.providerPaymentId,
+    state: payment.status,
+    amountInCents: payment.amountInCents.toString(),
+    currency: payment.currency,
+    paidAt: payment.paidAt?.toISOString() ?? null,
+    refundedAt:
+      payment.status === 'REFUNDED'
+        ? typeof recordedRefund === 'string'
+          ? new Date(recordedRefund).toISOString()
+          : operation?.state === 'SUCCEEDED'
+            ? operation.completedAt
+            : null
+        : null,
+    billingPeriod: recurring && cycle?.kind === 'VERIFIED_PERIOD' ? cycle.period : null,
+    ledgerConfirmed,
+  }
+}

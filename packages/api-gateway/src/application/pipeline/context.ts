@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto'
+import { RequestBodyTooLargeError, readTextBodyWithLimit } from '@sistemazero/core/http'
 import type { Logger } from '@sistemazero/core/logging'
 import { ipMatchesAny } from '@sistemazero/core/security'
 import type { HttpMethod } from '../../domain/routing/route'
@@ -83,8 +84,20 @@ export function createContext(input: CreateContextInput): GatewayContext {
  * o corpo de saída passa a ser a string (não mais o stream). Para GET/HEAD é ''.
  */
 export async function ensureRawBody(ctx: GatewayContext): Promise<string> {
-  if (ctx.rawBody !== undefined) return ctx.rawBody
-  const text = ctx.method === 'GET' || ctx.method === 'HEAD' ? '' : await ctx.request.text()
+  if (ctx.rawBody !== undefined) {
+    if (
+      ctx.bodyLimitBytes !== undefined &&
+      Buffer.byteLength(ctx.rawBody, 'utf8') > ctx.bodyLimitBytes
+    )
+      throw new RequestBodyTooLargeError(ctx.bodyLimitBytes)
+    return ctx.rawBody
+  }
+  const text =
+    ctx.method === 'GET' || ctx.method === 'HEAD'
+      ? ''
+      : ctx.bodyLimitBytes === undefined
+        ? await ctx.request.text()
+        : await readTextBodyWithLimit(ctx.request, ctx.bodyLimitBytes, ctx.request.signal)
   ctx.rawBody = text
   ctx.upstreamBody = text
   return text

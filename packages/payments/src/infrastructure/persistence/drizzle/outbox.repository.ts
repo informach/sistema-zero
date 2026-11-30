@@ -1,4 +1,5 @@
-import { and, asc, eq, lt, ne } from 'drizzle-orm'
+import { FINANCIAL_SOURCE_CHANGED_EVENT } from '@sistemazero/core/commerce'
+import { and, asc, eq, lt, ne, or } from 'drizzle-orm'
 import type { OutboxMessage, OutboxRepository } from '../../../domain/ports/outbox.port'
 import type { Database } from './db'
 import { outbox } from './schema'
@@ -81,12 +82,19 @@ export class DrizzleOutboxRepository implements OutboxRepository {
   /**
    * Retenção: remove eventos já terminais (PUBLISHED/DEAD) mais antigos que
    * `olderThan`. PENDING nunca é tocado. Roda num job periódico (fora do hot path)
-   * para a tabela não crescer sem limite. Retorna quantas linhas foram removidas.
+   * para a tabela não crescer sem limite. DEAD de fonte financeira exige revisão
+   * e nunca é apagado pela retenção automática. Retorna o número removido.
    */
   async cleanup(olderThan: Date): Promise<number> {
     const deleted = await this.db
       .delete(outbox)
-      .where(and(ne(outbox.status, 'PENDING'), lt(outbox.createdAt, olderThan)))
+      .where(
+        and(
+          ne(outbox.status, 'PENDING'),
+          lt(outbox.createdAt, olderThan),
+          or(ne(outbox.eventName, FINANCIAL_SOURCE_CHANGED_EVENT), eq(outbox.status, 'PUBLISHED')),
+        ),
+      )
       .returning({ id: outbox.id })
     return deleted.length
   }

@@ -47,6 +47,7 @@ import { CachingConsumerRepository } from './infrastructure/persistence/caching-
 import { PG_CHANNELS } from './infrastructure/persistence/drizzle/channels'
 import { DrizzleConsumerRepository } from './infrastructure/persistence/drizzle/consumer.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
+import { DrizzleFinancialSourceJournal } from './infrastructure/persistence/drizzle/financial-source-journal'
 import { DrizzleIdempotencyStore } from './infrastructure/persistence/drizzle/idempotency.store'
 import { DrizzleMetricsRepository } from './infrastructure/persistence/drizzle/metrics.repository'
 import { DrizzleOutboxRepository } from './infrastructure/persistence/drizzle/outbox.repository'
@@ -480,6 +481,7 @@ export function createApplication(env: Env): Application {
 
   // Borda HTTP
   const server = createServer({
+    financialSourceReader: new DrizzleFinancialSourceJournal(db),
     recoveryPolicy,
     env,
     logger,

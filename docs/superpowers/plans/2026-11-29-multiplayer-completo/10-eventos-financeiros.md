@@ -1,0 +1,39 @@
+# MP-13: fronteira financeira e normalização de direitos
+
+Detalhamento técnico do contrato já aprovado. Não reduz a entrega e não habilita o recurso. A publicação continua condicionada ao aceite integrado da matriz.
+
+## Dois proprietários, duas provas
+
+Payments conhece o dinheiro, a assinatura e o ledger. Em um checkout anônimo, ainda não conhece a conta do Auth. Portanto, não preenche `accountId` com lead, perfil, consumidor ou UUID inventado.
+
+O produtor publica uma referência pequena a um snapshot financeiro interno versionado. O snapshot contém fonte real, consumidor, estado, referência ao contrato aceito e capturas com datas/períodos efetivamente registrados. Não contém contato, cartão, token ou metadata livre. O adaptador de entrega resolve a conta confirmada e produz o contrato final de direitos V2 com `accountId` real. O benefício vem do snapshot de compra, ou do mapa legado aprovado, nunca do preço ou do nome do produto atual.
+
+## Versão e imutabilidade
+
+- Uma fence por fonte financeira: pagamento avulso ou assinatura real. Pagamento de ciclo usa a fence da assinatura.
+- O lock de fonte precede os locks de agregado em `save` e em `recordPaidCycle`. A gravação do pai também deve publicar a mudança da confirmação no ledger.
+- Comparar fatos canônicos para evitar versões causadas somente por timestamps de claim, cartão futuro ou telemetria. O contador da assinatura não é prova de período pago.
+- Snapshot completo, cabeça e evento de outbox pertencem à mesma transação financeira. Hash dos fatos separado do hash do snapshot versionado. Snapshots publicados são imutáveis.
+- O evento aponta para fonte, versão e hash. Sua deduplicação inclui a identidade do evento/versão, pois o agregado terá várias mudanças ao longo da vida.
+
+## Limites e leitura
+
+O snapshot financeiro pode conter até 4.096 capturas e tem limite explícito de 2 MiB. Não truncar datas, fontes ou intervalos para caber no evento de 64 KiB. A outbox transporta somente a referência, e a leitura S2S privada confere o consumidor proprietário.
+
+A leitura deve informar a cabeça atual e a observação fresca, não apenas devolver uma versão paga antiga. Uma versão exata antiga comprova história; não comprova o direito atual depois de um estorno. Observar de novo após resolver o comprador e recusar prova vencida depois da espera pelos locks. O lease deve respeitar o limite já aprovado de quinze segundos e o instante T conhecido.
+
+Captura PAID sem confirmação no ledger do pai não autoriza cobertura. Período ou instante de revogação desconhecido permanece explícito; o consumidor não deriva prova de `updatedAt`, data de recebimento ou maior vencimento encontrado.
+
+## Consumidor
+
+Inbox com identidade, versão e hash; cabeça persistente por fonte mesmo com zero intervalos; resultado aplicado ou obsoleto registrado. Concessão, intervalos, projeção, época e outbox de direitos pertencem à mesma transação de Members. Conteúdo diferente na mesma versão/evento é conflito, não replay bem-sucedido.
+
+O grant V2 deve respeitar a mesma fence financeira. Proteger só a projeção de hospedagem deixaria uma notícia antiga restaurar outra parte do acesso. Compras avulsas empilhadas usam a âncora efetivamente gravada em Members, sem recalcular do pagamento quando o novo período começa no futuro.
+
+Cancelar renovação conserva o período pago. Revogação e estorno têm efeito explícito e mantêm a proveniência de cada fonte. Concessões manuais e licenças não ganham `subscriptionId`; uma licença independente não some com o cancelamento familiar. Exclusão da conta é terminal pela fence existente.
+
+## Revisão e aceite
+
+Exigir SQL real com duas conexões/processos, falha de outbox, pagamento filho antes do ledger, conferência posterior, replay, versão obsoleta, conteúdo conflitante, zero intervalos, estorno seguido de notícia paga antiga e fontes sobrepostas. Nenhum writer ou rota pública é liberado só porque o transporte já funciona.
+
+A revisão também identificou uma questão adjacente a reproduzir antes da homologação: nos caminhos síncronos antigos, o primeiro save local pode ocorrer depois do RPC de criação. A reserva comercial do funil não substitui a durabilidade da identidade financeira. Não chamar isso de defeito observado em produção sem reprodução, nem reenviar POST incerto para resolvê-lo.

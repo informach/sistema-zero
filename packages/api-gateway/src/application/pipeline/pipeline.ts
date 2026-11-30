@@ -1,4 +1,4 @@
-import { envelope } from '@sistemazero/core/http'
+import { envelope, RequestBodyTooLargeError } from '@sistemazero/core/http'
 import { serializeError } from '@sistemazero/core/logging'
 import type { GatewayContext, Stage } from './stage.port'
 
@@ -26,20 +26,32 @@ export function createPipeline(stages: readonly Stage[], finalizers: readonly St
           if (ctx.response) break
         }
       } catch (error) {
-        // Exceção INESPERADA num stage não pode pular os finalizers (log/métricas/
-        // refund). Vira 500 e segue para o pós-processamento.
-        ctx.logger.error('pipeline.stage_failed', {
-          requestId: ctx.requestId,
-          route: ctx.route?.route.id,
-          error: serializeError(error),
-        })
-        ctx.response = new Response(
-          JSON.stringify(envelope('INTERNAL_ERROR', 'Erro interno do gateway')),
-          {
-            status: 500,
-            headers: { 'content-type': 'application/json' },
-          },
-        )
+        if (error instanceof RequestBodyTooLargeError) {
+          ctx.response = new Response(
+            JSON.stringify(
+              envelope('PAYLOAD_TOO_LARGE', 'Corpo da requisição excede o limite permitido'),
+            ),
+            {
+              status: 413,
+              headers: { 'content-type': 'application/json' },
+            },
+          )
+        } else {
+          // Exceção INESPERADA num stage não pode pular os finalizers (log/métricas/
+          // refund). Vira 500 e segue para o pós-processamento.
+          ctx.logger.error('pipeline.stage_failed', {
+            requestId: ctx.requestId,
+            route: ctx.route?.route.id,
+            error: serializeError(error),
+          })
+          ctx.response = new Response(
+            JSON.stringify(envelope('INTERNAL_ERROR', 'Erro interno do gateway')),
+            {
+              status: 500,
+              headers: { 'content-type': 'application/json' },
+            },
+          )
+        }
       }
 
       if (!ctx.response) {

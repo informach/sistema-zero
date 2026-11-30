@@ -44,6 +44,8 @@ export interface GatewayContext {
   upstreamHeaders: Headers
   upstreamBody: RequestInit['body']
   rawBody?: string
+  /** Effective global/route ceiling for raw-body readers, including chunked HMAC. */
+  bodyLimitBytes?: number
 
   // Resposta
   response?: Response

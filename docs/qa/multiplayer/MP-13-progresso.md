@@ -2,11 +2,11 @@
 
 Data: 30/11/2026. Estado: **em andamento**. Este checkpoint trata correlação, entrega e propriedade da compra. Não encerra o ciclo financeiro V2 nem autoriza promover o lote isoladamente. Não houve push, deploy, pagamento real ou alteração de dados de clientes.
 
-Código da correlação e do comprador: `eef78f698`. A evolução seguinte do período inicial e da fila está registrada em [períodos e recuperação](MP-13-periodos.md).
+Código da correlação e do comprador: `eef78f698`. A evolução seguinte do período inicial e da fila está registrada em [períodos e recuperação](MP-13-periodos.md). O produtor versionado e a leitura da cabeça financeira atual estão em [fontes financeiras](MP-13-fontes-financeiras.md).
 
 ## Implementado e revisado
 
-- A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. O consumidor confere o dono financeiro contra `FUNNEL_CONSUMER_ID`, além da autenticação do webhook.
+- A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. A revisão seguinte corrigiu a conferência do dono: o Gateway re-assina como seu consumidor no Payments, que pode diferir de `FUNNEL_CONSUMER_ID`. Após verificar o webhook, ele atesta essa identidade em um header reservado, removido de toda entrada externa.
 - Um aviso recupera a resposta de criação perdida usando o contrato salvo antes do RPC. ID, hash, tipo e fonte precisam corresponder. Referência ausente continua sendo legado; nula, inválida ou futura não vira legado.
 - O comprador é resolvido no Auth com o contato congelado e vinculado uma única vez ao contrato. Há recibo de concessão por compra. Guards SQL impedem trocar conta, evidência de registro ou recibo. Os dados atuais do lead não decidem a renovação.
 - Cada ciclo ganha fatura vinculada ao contrato original, sem substituir primeiro pagamento ou ponteiros de outra compra já paga. A assinatura exige período confirmado na fonte, sem calcular cobertura pelo relógio do consumidor.
@@ -31,7 +31,7 @@ Biome: 23 arquivos próprios limpos, sem avisos ou erros. `git diff --check` lim
 ## Próxima parte obrigatória
 
 1. **Período inicial na fonte.** Implementado e verificado no [lote seguinte](MP-13-periodos.md), incluindo primeira cobrança promocional, dedupe anterior, fila durável e pais cancelados/expirados. O aceite financeiro integrado ainda depende dos itens seguintes.
-2. **Versão financeira por fonte.** Fence própria e snapshot completo durável na mesma transação dos fatos relevantes. A versão do pai não basta. Um filho PAID sem confirmação no ledger do pai não prova ciclo concluído. Estorno de ciclo precisa gerar nova versão da fonte pai.
+2. **Versão financeira por fonte.** Produtor, fence, snapshots, heads, outbox e leitura fresca implementados no [lote de fontes](MP-13-fontes-financeiras.md). O filho PAID sem ledger continua explícito; sua confirmação e seu estorno avançam a mesma fonte pai. Ainda falta conectar a normalização e o consumidor transacional de Members.
 3. **Semântica.** `renewal-stopped` preserva cobertura paga, inclusive por cliente, Admin e troca de plano. `access-revoked` usa instante efetivo explícito. O endpoint legado `members/webhooks/subscription` corta imediatamente, mas o funil atual não encaminha automaticamente `subscription.canceled` para ele. Não inferir defeito publicado nem usá-lo como cancelamento normal V2.
 4. **Inbox e projeção.** Evento, versão, hash, cobertura completa, resultado obsoleto/aplicado, projeção e outbox na mesma transação. Zero intervalos exige uma cabeça de versão persistida: procurar só a maior versão dos intervalos ressuscitaria a cobertura antiga. Mesmo evento/versão com conteúdo diferente deve falhar.
 5. **Fontes independentes.** Compras, concessões manuais e licenças mantêm origem própria, sem assinatura fictícia. Licença escolar depende da autoridade de MP-14. Benefício aprovado não substitui licença, matrícula ou supervisão.
@@ -41,4 +41,4 @@ Biome: 23 arquivos próprios limpos, sem avisos ou erros. `git diff --check` lim
 
 Payments grava agregado e eventos em `DrizzlePaymentRepository.save` e `DrizzleSubscriptionRepository.write`. O ledger `subscription_paid_cycles` é confirmado na escrita da assinatura. Pagamento filho e confirmação podem estar em transações diferentes. Cancelamento compartilha operação durável entre origens e emite eventos pela assinatura. Estorno confirmado grava estado e evento pela mesma outbox do pagamento.
 
-`registerPaymentEventHandlers` entrega ao dono e assinantes. Sua deduplicação atual por agregado serve aos eventos antigos de uma ocorrência. O evento versionado precisa de chave por versão/evento para conservar renovações posteriores. O Gateway valida a assinatura e encaminha ao funil, que entrega ao Members. A inbox versionada completa de hospedagem ainda precisa ser implementada. Estes testes não substituem esse restante.
+`registerPaymentEventHandlers` mantém o fan-out antigo. O evento novo `entitlement_source.changed` vai somente ao dono, com dedupe pelo eventId da versão, sem inscrever outros consumidores na fonte. O Gateway valida a assinatura e atesta a identidade financeira. O funil ainda responde 503 a esse evento novo, sem marcá-lo como processado, até conectar a inbox versionada de Members. O remetente conserva o retry, inclusive após o teto normal e durante ausência de configuração do consumidor. Estes testes não substituem o restante.

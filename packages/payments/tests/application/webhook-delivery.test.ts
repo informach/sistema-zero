@@ -75,6 +75,46 @@ afterEach(() => {
 })
 
 describe('WebhookDeliveryWorker', () => {
+  test('fonte financeira conserva evento e retry após teto, ausência de consumidor e recuperação', async () => {
+    const item = delivery({
+      attempts: 1000,
+      eventName: 'entitlement_source.changed',
+      payload: {
+        version: 1,
+        eventId: crypto.randomUUID(),
+        source: { kind: 'subscription', id: crypto.randomUUID() },
+        consumerId: 'sys-a',
+        sourceVersion: 7,
+        snapshotHash: 'a'.repeat(64),
+      },
+    })
+    const options = { intervalMs: 1000, batchSize: 10, maxAttempts: 8 },
+      before = Date.now()
+    const unavailable = new StubDeliveryRepo([item])
+    await new WebhookDeliveryWorker(
+      unavailable,
+      new InMemoryConsumerRepository(),
+      silentLogger,
+      options,
+    ).tick()
+    expect(unavailable.dead).toEqual([])
+    expect(unavailable.rescheduled).toHaveLength(1)
+    expect(unavailable.rescheduled[0]!.nextAttemptAt.getTime() - before).toBeGreaterThanOrEqual(
+      3600000,
+    )
+    expect(lastCall).toBeNull()
+    mockFetch(503)
+    const pending = new StubDeliveryRepo([item])
+    await new WebhookDeliveryWorker(pending, consumers, silentLogger, options).tick()
+    const originalBody = lastCall?.init.body
+    expect(pending.dead).toEqual([])
+    expect(pending.rescheduled).toHaveLength(1)
+    mockFetch(200)
+    const ready = new StubDeliveryRepo([{ ...item, attempts: 1001 }])
+    await new WebhookDeliveryWorker(ready, consumers, silentLogger, options).tick()
+    expect(ready.succeeded).toEqual([{ id: item.id, statusCode: 200 }])
+    expect(lastCall?.init.body).toEqual(originalBody)
+  })
   test.each([401, 500])('renovação paga continua pendente após o teto, HTTP %s', async (status) => {
     mockFetch(status)
     const repo = new StubDeliveryRepo([

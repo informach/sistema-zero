@@ -1,9 +1,11 @@
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
+import type { FinancialSourceSnapshot } from '@sistemazero/core/commerce'
 import { sql } from 'drizzle-orm'
 import {
   bigint,
   boolean,
   check,
+  foreignKey,
   index,
   integer,
   jsonb,
@@ -250,6 +252,71 @@ export const paidPeriodRecovery = paymentsSchema.table(
     check(
       'paid_period_recovery_dates',
       sql`isfinite(${t.createdAt}) and isfinite(${t.nextAttemptAt})`,
+    ),
+  ],
+)
+
+/** Immutable financial evidence. Account ownership is resolved by the delivery boundary. */
+export const entitlementSourceSnapshots = paymentsSchema.table(
+  'entitlement_source_snapshots',
+  {
+    sourceKind: text('source_kind').$type<'payment' | 'subscription'>().notNull(),
+    sourceId: uuid('source_id').notNull(),
+    sourceVersion: bigint('source_version', { mode: 'number' }).notNull(),
+    consumerId: text('consumer_id').notNull(),
+    eventId: uuid('event_id').notNull().unique(),
+    contentHash: text('content_hash').notNull(),
+    snapshotHash: text('snapshot_hash').notNull(),
+    body: jsonb('body').$type<FinancialSourceSnapshot>().notNull(),
+    capturedAt: timestamp('captured_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.sourceKind, t.sourceId, t.sourceVersion] }),
+    check('entitlement_source_snapshot_kind', sql`${t.sourceKind} in ('payment','subscription')`),
+    check(
+      'entitlement_source_snapshot_version',
+      sql`${t.sourceVersion} between 1 and 9007199254740991`,
+    ),
+    check(
+      'entitlement_source_snapshot_hashes',
+      sql`${t.contentHash} ~ '^[a-f0-9]{64}$' and ${t.snapshotHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'entitlement_source_snapshot_body',
+      sql`(jsonb_typeof(${t.body})='object' and ${t.body}->'version'='1'::jsonb and octet_length(${t.body}::text)<=3145728) is true`,
+    ),
+    check('entitlement_source_snapshot_time', sql`isfinite(${t.capturedAt})`),
+  ],
+)
+
+export const entitlementSourceHeads = paymentsSchema.table(
+  'entitlement_source_heads',
+  {
+    sourceKind: text('source_kind').$type<'payment' | 'subscription'>().notNull(),
+    sourceId: uuid('source_id').notNull(),
+    sourceVersion: bigint('source_version', { mode: 'number' }).notNull(),
+    consumerId: text('consumer_id').notNull(),
+    contentHash: text('content_hash').notNull(),
+    snapshotHash: text('snapshot_hash').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.sourceKind, t.sourceId] }),
+    foreignKey({
+      columns: [t.sourceKind, t.sourceId, t.sourceVersion],
+      foreignColumns: [
+        entitlementSourceSnapshots.sourceKind,
+        entitlementSourceSnapshots.sourceId,
+        entitlementSourceSnapshots.sourceVersion,
+      ],
+    }),
+    check(
+      'entitlement_source_head_version',
+      sql`${t.sourceVersion} between 1 and 9007199254740991`,
+    ),
+    check(
+      'entitlement_source_head_hashes',
+      sql`${t.contentHash} ~ '^[a-f0-9]{64}$' and ${t.snapshotHash} ~ '^[a-f0-9]{64}$'`,
     ),
   ],
 )
@@ -893,6 +960,8 @@ export const schema = {
   consumers,
   payments,
   paidPeriodRecovery,
+  entitlementSourceHeads,
+  entitlementSourceSnapshots,
   subscriptions,
   subscriptionPlans,
   subscriptionOperations,

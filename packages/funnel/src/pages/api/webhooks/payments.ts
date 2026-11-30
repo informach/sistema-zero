@@ -13,7 +13,7 @@ import {
   makeGrantMembers,
 } from '../../../server/members-grant'
 import { makeResolveOffer } from '../../../server/offer'
-import { handlePaymentWebhook } from '../../../server/webhook'
+import { handleGatewayPaymentWebhook } from '../../../server/webhook'
 import { makeSendWelcome } from '../../../server/welcome-email'
 
 export const prerender = false
@@ -37,10 +37,9 @@ export const POST: APIRoute = ({ request }) => {
     repo,
     log,
   })
-  return handlePaymentWebhook(request, {
+  return handleGatewayPaymentWebhook(request, {
     repo,
     internalToken: env.FUNNEL_INTERNAL_TOKEN,
-    expectedConsumerId: env.FUNNEL_CONSUMER_ID,
     deliverAcceptedPurchase: makeAcceptedPurchaseDelivery({
       repo,
       gateway,

@@ -10,6 +10,7 @@ import type { Currency } from '../../../domain/value-objects/money'
 import { PG_CHANNELS } from './channels'
 import { ConcurrencyConflictError } from './concurrency.error'
 import type { Database } from './db'
+import { DrizzleFinancialSourceJournal } from './financial-source-journal'
 import {
   outbox,
   paidPeriodRecovery,
@@ -28,96 +29,105 @@ type PaymentRow = typeof payments.$inferSelect
  * nada é. O poller publica os eventos depois.
  */
 export class DrizzlePaymentRepository implements PaymentRepository {
-  constructor(private readonly db: Database) {}
+  private readonly financialSources: DrizzleFinancialSourceJournal
+  constructor(private readonly db: Database) {
+    this.financialSources = new DrizzleFinancialSourceJournal(db)
+  }
 
   async save(payment: PaymentAggregate): Promise<void> {
     const snap = payment.toSnapshot()
     const events = [...payment.events]
     const values = snapshotToRow(snap)
 
-    await this.db.transaction(async (tx) => {
-      if (payment.isNew) {
-        // Renovações de assinaturas históricas herdam a classificação já conferida.
-        // É só uma projeção de relatórios: não escreve metadata nem autoriza cobrança/acesso.
-        if (snap.subscriptionId) {
-          const [parent] = await tx
-            .select({ audience: subscriptions.reportingAudience })
-            .from(subscriptions)
-            .where(
-              and(
-                eq(subscriptions.id, snap.subscriptionId),
-                eq(subscriptions.consumerId, snap.consumerId),
-              ),
-            )
-            .limit(1)
-          if (parent?.audience) {
-            values.reportingAudience =
-              values.reportingAudience && values.reportingAudience !== parent.audience
-                ? null
-                : parent.audience
+    await this.financialSources.transact(
+      snap.subscriptionId
+        ? { kind: 'subscription', id: snap.subscriptionId }
+        : { kind: 'payment', id: snap.id },
+      snap.consumerId,
+      async (tx) => {
+        if (payment.isNew) {
+          // Renovações de assinaturas históricas herdam a classificação já conferida.
+          // É só uma projeção de relatórios: não escreve metadata nem autoriza cobrança/acesso.
+          if (snap.subscriptionId) {
+            const [parent] = await tx
+              .select({ audience: subscriptions.reportingAudience })
+              .from(subscriptions)
+              .where(
+                and(
+                  eq(subscriptions.id, snap.subscriptionId),
+                  eq(subscriptions.consumerId, snap.consumerId),
+                ),
+              )
+              .limit(1)
+            if (parent?.audience) {
+              values.reportingAudience =
+                values.reportingAudience && values.reportingAudience !== parent.audience
+                  ? null
+                  : parent.audience
+            }
           }
+          // Primeiro INSERT (version 0). A unique (consumer_id, idempotency_key)
+          // protege contra duplicação por mesma chave.
+          await tx.insert(payments).values(values)
+        } else {
+          // UPDATE com controle de concorrência otimista: só grava se a versão
+          // não mudou desde a leitura → evita lost-update e eventos duplicados de
+          // dois writers (ex.: reconciliação vs webhook) sobre o mesmo pagamento.
+          const updated = await tx
+            .update(payments)
+            .set({
+              version: snap.version + 1,
+              status: values.status,
+              amountInCents: values.amountInCents,
+              providerPaymentId: values.providerPaymentId,
+              txid: values.txid,
+              card: values.card,
+              pixQrCode: values.pixQrCode,
+              boleto: values.boleto,
+              boletoRequest: values.boletoRequest,
+              customer: values.customer,
+              description: values.description,
+              metadata: values.metadata,
+              failureReason: values.failureReason,
+              cycleAccess: values.cycleAccess,
+              periodConfirmation: values.periodConfirmation,
+              priorFailureReason: values.priorFailureReason,
+              priorFailedAt: values.priorFailedAt,
+              updatedAt: values.updatedAt,
+              paidAt: values.paidAt,
+              expiresAt: values.expiresAt,
+            })
+            .where(and(eq(payments.id, snap.id), eq(payments.version, snap.version)))
+            .returning({ id: payments.id })
+
+          if (updated.length === 0) throw new ConcurrencyConflictError(snap.id)
         }
-        // Primeiro INSERT (version 0). A unique (consumer_id, idempotency_key)
-        // protege contra duplicação por mesma chave.
-        await tx.insert(payments).values(values)
-      } else {
-        // UPDATE com controle de concorrência otimista: só grava se a versão
-        // não mudou desde a leitura → evita lost-update e eventos duplicados de
-        // dois writers (ex.: reconciliação vs webhook) sobre o mesmo pagamento.
-        const updated = await tx
-          .update(payments)
-          .set({
-            version: snap.version + 1,
-            status: values.status,
-            amountInCents: values.amountInCents,
-            providerPaymentId: values.providerPaymentId,
-            txid: values.txid,
-            card: values.card,
-            pixQrCode: values.pixQrCode,
-            boleto: values.boleto,
-            boletoRequest: values.boletoRequest,
-            customer: values.customer,
-            description: values.description,
-            metadata: values.metadata,
-            failureReason: values.failureReason,
-            cycleAccess: values.cycleAccess,
-            periodConfirmation: values.periodConfirmation,
-            priorFailureReason: values.priorFailureReason,
-            priorFailedAt: values.priorFailedAt,
-            updatedAt: values.updatedAt,
-            paidAt: values.paidAt,
-            expiresAt: values.expiresAt,
-          })
-          .where(and(eq(payments.id, snap.id), eq(payments.version, snap.version)))
-          .returning({ id: payments.id })
 
-        if (updated.length === 0) throw new ConcurrencyConflictError(snap.id)
-      }
+        if (
+          snap.status === 'PAID' &&
+          snap.subscriptionId &&
+          readPurchaseContractReference(snap.metadata) &&
+          snap.cycleAccess?.kind !== 'VERIFIED_PERIOD'
+        ) {
+          await tx.insert(paidPeriodRecovery).values({ paymentId: snap.id }).onConflictDoNothing()
+        } else {
+          await tx.delete(paidPeriodRecovery).where(eq(paidPeriodRecovery.paymentId, snap.id))
+        }
 
-      if (
-        snap.status === 'PAID' &&
-        snap.subscriptionId &&
-        readPurchaseContractReference(snap.metadata) &&
-        snap.cycleAccess?.kind !== 'VERIFIED_PERIOD'
-      ) {
-        await tx.insert(paidPeriodRecovery).values({ paymentId: snap.id }).onConflictDoNothing()
-      } else {
-        await tx.delete(paidPeriodRecovery).where(eq(paidPeriodRecovery.paymentId, snap.id))
-      }
-
-      if (events.length > 0) {
-        await tx.insert(outbox).values(
-          events.map((event) => ({
-            aggregateId: event.aggregateId,
-            eventName: event.eventName,
-            payload: event.toPayload(),
-          })),
-        )
-        // NOTIFY transacional: só é entregue se a transação commitar (eventos já
-        // visíveis). Acorda o OutboxPoller na hora; o poll é a rede de segurança.
-        await tx.execute(sql`select pg_notify(${PG_CHANNELS.outbox}, '')`)
-      }
-    })
+        if (events.length > 0) {
+          await tx.insert(outbox).values(
+            events.map((event) => ({
+              aggregateId: event.aggregateId,
+              eventName: event.eventName,
+              payload: event.toPayload(),
+            })),
+          )
+          // NOTIFY transacional: só é entregue se a transação commitar (eventos já
+          // visíveis). Acorda o OutboxPoller na hora; o poll é a rede de segurança.
+          await tx.execute(sql`select pg_notify(${PG_CHANNELS.outbox}, '')`)
+        }
+      },
+    )
     payment.pullEvents()
   }
 

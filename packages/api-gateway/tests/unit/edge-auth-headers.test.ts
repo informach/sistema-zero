@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { PAYMENTS_SOURCE_CONSUMER_HEADER } from '@sistemazero/core/commerce'
 import { createRequestTransformStage } from '../../src/application/pipeline/stages/request-transform.stage'
 import type { RouteConfig } from '../../src/infrastructure/config/gateway-config.schema'
 import {
@@ -306,12 +307,16 @@ describe('request-transform stage: credenciais de borda', () => {
       const ctx = makeContext({
         method: 'POST',
         body: '{}',
-        headers: { 'x-internal-token': 'forjado' },
+        headers: {
+          'x-internal-token': 'forjado',
+          [PAYMENTS_SOURCE_CONSUMER_HEADER]: 'forged-owner',
+        },
       })
       ctx.route = routeMatch(upstreamAuth ? { upstreamAuth } : {})
       const stage = createRequestTransformStage({ getTransformers: () => [] })
       await stage.run(ctx)
       expect(ctx.upstreamHeaders.get('x-internal-token')).toBe(null)
+      expect(ctx.upstreamHeaders.get(PAYMENTS_SOURCE_CONSUMER_HEADER)).toBe(null)
     }
   })
 })

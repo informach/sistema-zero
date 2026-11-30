@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Multiplayer: fonte financeira versionada (30/11/2026, MP-13 em andamento)
+
+`DrizzleFinancialSourceJournal.transact` deve envolver toda escrita relevante, antes de locks de agregado: avulso usa pagamento, filho usa assinatura real, e `recordPaidCycle` usa a mesma fonte pai. Claims, calendário indicativo e revisão de contadores não são cobertura paga. Snapshots completos, cabeça e ponteiro `entitlement_source.changed` pertencem ao mesmo commit; hashes dos fatos evitam versões causadas por telemetria. O ledger confirma o ciclo, não o contador ou apenas o filho PAID.
+
+Migrations `0032_entitlement_source_snapshots` gerada e `0033_entitlement_source_guards` customizada só criam estruturas novas. Snapshots são imutáveis; head não regride nem desaparece com zero capturas; constraint diferida exige head e outbox. Limite de 4.096 capturas e 2 MiB, sem truncamento. Os fatos não contêm contato, cartão, token ou conta Auth inventada.
+
+`POST /payments/internal/entitlement-sources/observe` exige token interno configurado e HMAC do dono. Confere evento/hash históricos e devolve a cabeça atual, nunca usa a versão paga antiga como prova atual. Sem configuração, falha fechado também em dev. O novo evento só vai ao consumidor proprietário e deduplica por eventId da versão; conserva retry após o teto normal e durante ausência do consumidor. O funil ainda não o confirma até terminar a inbox/projeção de Members.
+
+Na publicação da outbox, a dead letter de `entitlement_source.changed` exige revisão: `cleanup` só remove esse tipo após PUBLISHED, nunca DEAD. A fila HTTP já enfileirada conserva PENDING e retry. O teste SQL de replay controlado não representa um endpoint operacional pronto.
+
+Lote privado em andamento, sem deploy ou habilitação. Não promover isoladamente. Ver `docs/qa/multiplayer/MP-13-fontes-financeiras.md` e o plano técnico `10-eventos-financeiros.md`.
+
 ## Estorno integral durável (revisão 001, 29/11/2026)
 
 - A correção é de um risco herdado: o antigo bump de versão não reservava o pagamento durante o

@@ -16,6 +16,7 @@ import { cancellationRecordFromWire, cancellationRecordToWire } from './cancella
 import { PG_CHANNELS } from './channels'
 import { ConcurrencyConflictError } from './concurrency.error'
 import type { Database } from './db'
+import { DrizzleFinancialSourceJournal } from './financial-source-journal'
 import { outbox, payments, subscriptionPaidCycles, subscriptions } from './schema'
 
 type SubscriptionRow = typeof subscriptions.$inferSelect
@@ -27,10 +28,17 @@ type SubscriptionTransaction = Parameters<Parameters<Database['transaction']>[0]
  * transação (transactional outbox), com concorrência otimista por `version`.
  */
 export class DrizzleSubscriptionRepository implements SubscriptionRepository {
-  constructor(private readonly db: Database) {}
+  private readonly financialSources: DrizzleFinancialSourceJournal
+  constructor(private readonly db: Database) {
+    this.financialSources = new DrizzleFinancialSourceJournal(db)
+  }
 
   async save(subscription: SubscriptionAggregate): Promise<void> {
-    await this.db.transaction((tx) => this.write(tx, subscription))
+    await this.financialSources.transact(
+      { kind: 'subscription', id: subscription.id },
+      subscription.consumerId,
+      (tx) => this.write(tx, subscription),
+    )
     subscription.pullEvents()
   }
 
@@ -39,55 +47,59 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
   ): Promise<void> {
     if (!input.chargeId || input.chargeId.length > 200)
       throw new ValidationError('Identidade do ciclo inválida')
-    await this.db.transaction(async (tx) => {
-      const [row] = await tx
-        .select()
-        .from(subscriptions)
-        .where(
-          and(
-            eq(subscriptions.id, input.subscriptionId),
-            eq(subscriptions.consumerId, input.consumerId),
-            eq(subscriptions.provider, input.provider),
-            eq(subscriptions.providerSubscriptionId, input.providerSubscriptionId),
-          ),
-        )
-        .for('update')
-      if (!row) throw new ValidationError('A assinatura mudou durante a confirmação do ciclo')
-      const [recorded] = await tx
-        .select({ id: subscriptionPaidCycles.providerPaymentId })
-        .from(subscriptionPaidCycles)
-        .where(
-          and(
-            eq(subscriptionPaidCycles.subscriptionId, row.id),
-            eq(subscriptionPaidCycles.providerPaymentId, input.chargeId),
-          ),
-        )
-      if (recorded) return
-      // During a rolling deploy, an older writer may have recorded the parent
-      // after the migration snapshot. Its committed event is exact evidence,
-      // unlike a paid child alone (which can precede a failed parent write).
-      const [oldWriter] = await tx
-        .select({ id: outbox.id })
-        .from(outbox)
-        .where(
-          and(
-            eq(outbox.aggregateId, row.id),
-            eq(outbox.eventName, 'subscription.charge_paid'),
-            sql`${outbox.payload}->>'chargeId' = ${input.chargeId}`,
-          ),
-        )
-        .limit(1)
-      if (row.lastChargeId === input.chargeId || oldWriter) {
-        await tx
-          .insert(subscriptionPaidCycles)
-          .values({ subscriptionId: row.id, providerPaymentId: input.chargeId })
-        return
-      }
-      const subscription = SubscriptionAggregate.restore(rowToSnapshot(row))
-      if (subscription.status === 'PENDING') subscription.activate()
-      subscription.recordCharge(input.chargeId, input.paidAt)
-      await this.write(tx, subscription)
-    })
+    await this.financialSources.transact(
+      { kind: 'subscription', id: input.subscriptionId },
+      input.consumerId,
+      async (tx) => {
+        const [row] = await tx
+          .select()
+          .from(subscriptions)
+          .where(
+            and(
+              eq(subscriptions.id, input.subscriptionId),
+              eq(subscriptions.consumerId, input.consumerId),
+              eq(subscriptions.provider, input.provider),
+              eq(subscriptions.providerSubscriptionId, input.providerSubscriptionId),
+            ),
+          )
+          .for('update')
+        if (!row) throw new ValidationError('A assinatura mudou durante a confirmação do ciclo')
+        const [recorded] = await tx
+          .select({ id: subscriptionPaidCycles.providerPaymentId })
+          .from(subscriptionPaidCycles)
+          .where(
+            and(
+              eq(subscriptionPaidCycles.subscriptionId, row.id),
+              eq(subscriptionPaidCycles.providerPaymentId, input.chargeId),
+            ),
+          )
+        if (recorded) return
+        // During a rolling deploy, an older writer may have recorded the parent
+        // after the migration snapshot. Its committed event is exact evidence,
+        // unlike a paid child alone (which can precede a failed parent write).
+        const [oldWriter] = await tx
+          .select({ id: outbox.id })
+          .from(outbox)
+          .where(
+            and(
+              eq(outbox.aggregateId, row.id),
+              eq(outbox.eventName, 'subscription.charge_paid'),
+              sql`${outbox.payload}->>'chargeId' = ${input.chargeId}`,
+            ),
+          )
+          .limit(1)
+        if (row.lastChargeId === input.chargeId || oldWriter) {
+          await tx
+            .insert(subscriptionPaidCycles)
+            .values({ subscriptionId: row.id, providerPaymentId: input.chargeId })
+          return
+        }
+        const subscription = SubscriptionAggregate.restore(rowToSnapshot(row))
+        if (subscription.status === 'PENDING') subscription.activate()
+        subscription.recordCharge(input.chargeId, input.paidAt)
+        await this.write(tx, subscription)
+      },
+    )
   }
 
   private async write(

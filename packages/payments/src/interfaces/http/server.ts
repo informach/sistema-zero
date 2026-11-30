@@ -27,6 +27,7 @@ import type { ListRecoveryReviewService } from '../../application/subscription-r
 import type { RecoveryPolicyService } from '../../application/subscription-recovery/recovery-policy.service'
 import type { ReviewHistoricalAdmissionService } from '../../application/subscription-recovery/review-historical-admission.service'
 import type { ConsumerRepository } from '../../domain/ports/consumer-repository.port'
+import type { FinancialSourceReader } from '../../domain/ports/financial-source-reader.port'
 import type { PaidOffersReader } from '../../domain/ports/paid-offers-read.port'
 import type { Env } from '../../infrastructure/config/env'
 import type { Logger } from '../../infrastructure/logging/logger'
@@ -36,6 +37,7 @@ import { buildErrorResponse } from './error-handler'
 import { TooManyRequestsError } from './errors'
 import { markOversizeBody, storeRawBody } from './raw-body'
 import { adminRoutes } from './routes/admin.routes'
+import { financialSourcesRoutes } from './routes/financial-sources.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { metricsRoutes } from './routes/metrics.routes'
@@ -48,6 +50,7 @@ export interface HttpDeps {
   env: Env
   logger: Logger
   consumers: ConsumerRepository
+  financialSourceReader?: FinancialSourceReader
   rateLimiter: RateLimiter
   /** Teto global de backpressure das rotas de webhook da Efí (separado do limiter por consumidor). */
   webhookRateLimiter: RateLimiter
@@ -192,6 +195,20 @@ export function createServer(deps: HttpDeps) {
 
   return app
     .use(healthRoutes(deps.readiness))
+    .use(
+      financialSourcesRoutes({
+        auth: {
+          consumers: deps.consumers,
+          logger: deps.logger,
+          trustProxy: deps.env.TRUST_PROXY,
+          trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+        },
+        internalToken: deps.internalToken,
+        reader: deps.financialSourceReader,
+        rateLimiter: deps.rateLimiter,
+      }),
+    )
     .use(metricsRoutes(deps.getMetrics, deps.env.METRICS_TOKEN))
     .use(
       webhooksRoutes({

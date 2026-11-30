@@ -2,6 +2,24 @@ import { z } from 'zod'
 import { MAX_EXTRA_PROFILES_PER_ACCOUNT } from '../family-plan'
 import { OFFER_MAX_EXTRA_PROFILES } from './limits'
 
+export type {
+  FinancialSourceFacts,
+  FinancialSourceObservation,
+  FinancialSourceReference,
+  FinancialSourceSnapshot,
+} from './financial-source-snapshot'
+export {
+  captureFinancialSourceSnapshot,
+  FINANCIAL_SOURCE_CAPTURE_LIMIT,
+  FINANCIAL_SOURCE_CHANGED_EVENT,
+  FINANCIAL_SOURCE_MAX_BYTES,
+  FinancialSourceFactsSchema,
+  FinancialSourceObservationSchema,
+  FinancialSourceReferenceSchema,
+  FinancialSourceSnapshotSchema,
+  PAYMENTS_SOURCE_CONSUMER_HEADER,
+  verifyFinancialSourceObservation,
+} from './financial-source-snapshot'
 export type { PurchaseFulfillmentSnapshot } from './fulfillment-snapshot'
 export {
   PURCHASE_FULFILLMENT_MAX_BYTES,

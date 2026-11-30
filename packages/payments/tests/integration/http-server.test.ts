@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { captureFinancialSourceSnapshot } from '@sistemazero/core/commerce'
 import { CancelSubscriptionService } from '../../src/application/cancel-subscription/cancel-subscription.service'
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
 import { GetAdminPaymentService } from '../../src/application/get-admin-payment/get-admin-payment.service'
@@ -28,6 +29,7 @@ import { RecoveryPolicyService } from '../../src/application/subscription-recove
 import { RecoverySourceService } from '../../src/application/subscription-recovery/recovery-source.service'
 import { ResolveSupersededRecoveryService } from '../../src/application/subscription-recovery/resolve-superseded-recovery.service'
 import { ReviewHistoricalAdmissionService } from '../../src/application/subscription-recovery/review-historical-admission.service'
+import type { FinancialSourceReader } from '../../src/domain/ports/financial-source-reader.port'
 import type {
   PaidOffersQuery,
   PaidOffersReader,
@@ -59,6 +61,7 @@ import { InMemorySubscriptionBillingRepository } from '../fakes/subscription-bil
 import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 interface BuildOpts {
+  financialSourceReader?: FinancialSourceReader
   recoveryConfigurationReady?: boolean
   async?: boolean
   rateLimit?: number
@@ -201,6 +204,7 @@ function buildApp(opts: BuildOpts = {}) {
   }
 
   const app = createServer({
+    financialSourceReader: opts.financialSourceReader,
     resolveSupersededRecovery: new ResolveSupersededRecoveryService(
       { findById: async () => null },
       {
@@ -540,6 +544,84 @@ function sig(secret: string, msg: string): string {
   const t = now()
   return `t=${t},v1=${signHmac(secret, msg, t)}`
 }
+
+test('financial authority requires internal token plus owner HMAC and has no unconfigured fallback', async () => {
+  const path = '/payments/internal/entitlement-sources/observe',
+    token = 'local-source-read-token'
+  const evidence = await captureFinancialSourceSnapshot(
+    {
+      source: { kind: 'payment', id: crypto.randomUUID() },
+      consumerId: 'sys-a',
+      status: 'PENDING',
+      billingIntervalMonths: null,
+      renewalStoppedAt: null,
+      purchaseContract: null,
+      captures: [],
+    },
+    { sourceVersion: 1, capturedAt: '2026-11-30T10:00:00.000Z' },
+  )
+  const reference = {
+    version: 1 as const,
+    eventId: crypto.randomUUID(),
+    source: evidence.snapshot.facts.source,
+    consumerId: 'sys-a',
+    sourceVersion: 1,
+    snapshotHash: evidence.snapshotHash,
+  }
+  const observed = {
+    version: 1 as const,
+    reference,
+    snapshot: evidence.snapshot,
+    observedAt: '2026-11-30T10:00:01.000Z',
+  }
+  const calls: { consumerId: string; reference: unknown }[] = []
+  const financialSourceReader: FinancialSourceReader = {
+    async resolveCurrent(value, consumerId) {
+      calls.push({ consumerId, reference: value })
+      return observed
+    },
+  }
+  const { app } = buildApp({ internalToken: token, financialSourceReader })
+  const request = (
+    input: { token?: string; signedPath?: string; body?: unknown; validSignature?: boolean } = {},
+  ) => {
+    const body = JSON.stringify(input.body ?? reference)
+    return new Request(`http://localhost${path}`, {
+      method: 'POST',
+      body,
+      headers: {
+        'content-type': 'application/json',
+        'x-consumer-id': 'sys-a',
+        'x-forwarded-for': '203.0.113.40',
+        'x-signature': sig(
+          'secret-a',
+          canonical('POST', input.signedPath ?? path, input.validSignature === false ? '{}' : body),
+        ),
+        ...(input.token ? { 'x-internal-token': input.token } : {}),
+      },
+    })
+  }
+  expect((await app.handle(request())).status).toBe(401)
+  expect((await app.handle(request({ token: 'wrong-token' }))).status).toBe(401)
+  expect((await app.handle(request({ token, validSignature: false }))).status).toBe(401)
+  expect((await app.handle(request({ token, signedPath: '/payments' }))).status).toBe(401)
+  expect((await app.handle(request({ token, body: { ...reference, version: 2 } }))).status).toBe(
+    400,
+  )
+  expect(calls).toHaveLength(0)
+  const unconfigured = buildApp({ financialSourceReader }).app
+  expect((await unconfigured.handle(request({ token }))).status).toBe(401)
+  const missingReader = buildApp({ internalToken: token }).app
+  expect((await missingReader.handle(request({ token }))).status).toBe(503)
+  const success = await app.handle(request({ token }))
+  expect(success.status).toBe(200)
+  expect(success.headers.get('cache-control')).toBe('no-store')
+  expect(await success.json()).toEqual(observed)
+  expect(calls).toEqual([{ consumerId: 'sys-a', reference }])
+  const bounded = buildApp({ internalToken: token, financialSourceReader, maxBodyBytes: 128 }).app
+  expect((await bounded.handle(request({ token }))).status).toBe(413)
+  expect(calls).toHaveLength(1)
+})
 
 /** Mensagem canônica do consumer auth: "<MÉTODO>.<path>[.<key>].<body>". */
 function canonical(method: string, path: string, body: string, key?: string): string {
