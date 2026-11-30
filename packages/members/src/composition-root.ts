@@ -85,6 +85,7 @@ import { KidsJourneyConfigurationService } from './application/kids-journey/kids
 import { KidsJourneyProfilesService } from './application/kids-journey/kids-journey-profiles.service'
 import { KidsJourneyQueryService } from './application/kids-journey/kids-journey-query.service'
 import { KidsProfileAdmissionService } from './application/kids-journey/kids-profile-admission.service'
+import { ProfileCapacityService } from './application/kids-journey/profile-capacity.service'
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
@@ -243,6 +244,7 @@ import { DrizzlePensaRewardsRepository } from './infrastructure/persistence/driz
 import { DrizzlePensaTeamRepository } from './infrastructure/persistence/drizzle/pensa-team.repository'
 import { DrizzlePintaCausalRepository } from './infrastructure/persistence/drizzle/pinta-causal-units.repository'
 import { DrizzleProcessedWebhookRepository } from './infrastructure/persistence/drizzle/processed-webhook.repository'
+import { DrizzleProfileCapacityRepository } from './infrastructure/persistence/drizzle/profile-capacity.repository'
 import { DrizzleProgressRepository } from './infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizzle/quiz-attempt.repository'
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
@@ -508,6 +510,9 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
   )
   const kidsProfileAdmission = new KidsProfileAdmissionService(kidsJourneyRepo)
+  const profileCapacity = new ProfileCapacityService(
+    new DrizzleProfileCapacityRepository(db, clock),
+  )
   const studioUnlockRepo = new DrizzleStudioUnlockRepository(db)
   const getStudioUnlocks = new GetStudioUnlocksService(gamificationRepo, studioUnlockRepo, logger)
   const freeStudioAccess = new FreeStudioAccessService(
@@ -1567,6 +1572,10 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     kidsProfileAdmission: {
       service: kidsProfileAdmission,
+      admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+    },
+    profileCapacity: {
+      service: profileCapacity,
       admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
     },
     adultJourney: {

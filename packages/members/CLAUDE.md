@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: reserva familiar por fonte (30/11/2026, em integração)
+
+`ProfileCapacityService`/`DrizzleProfileCapacityRepository` têm DI real em produção.
+POST exato privado `/members/internal/profile-admission/reservations` exige
+MEMBERS_PROFILE_ADMISSION_TOKEN configurado e recusa Bearer/x-auth-*; sem Gateway.
+Core/profile-admission valida corpo estrito. Reserva não é acesso ao conteúdo.
+Ledger e alocação usam helpers extraídos compartilhados com access-rights.repository:
+operação→fonte, mesmo contador, replay com fonte/família/alocação atuais, rollback ao
+vencer janela/vigência. TimeoutSQL vira503; conflito409. Nenhuma migração nova.
+SQL29/118 e revisão independente sem novos achados. Authworker/UX ainda não consomem:
+confirmar produtor implantado antes da integração. Ver docs/implantacao/fase-1/admissao-por-fonte.md.
+
 
 ## Certificado: carga horária, empresa emissora e ministrante (30/11/2026, migration `0184`)
 

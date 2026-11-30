@@ -1,7 +1,7 @@
 import { AccessDecisionSchema, AccessGrantSchema } from '@sistemazero/core/access-rights'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, gt, inArray, isNotNull, isNull, lte, or, sql } from 'drizzle-orm'
+import { and, eq, inArray, isNotNull, lte, or, sql } from 'drizzle-orm'
 import {
   type AccessSelection,
   AccessSelectionSchema,
@@ -16,58 +16,15 @@ import {
   ReleaseAccessProfileSchema,
 } from '../../../domain/access-rights/source-command'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
-import type {
-  AccessRightsRepository,
-  AccessWriteReceipt,
-} from '../../../domain/ports/access-rights-repository.port'
+import type { AccessRightsRepository } from '../../../domain/ports/access-rights-repository.port'
+import { finish, lockSource, replay, sourceKey } from './access-source-ledger'
 import type { Database } from './db'
-import {
-  accessDecisionAudit,
-  accessGrantSources,
-  accessGrants,
-  accessRightsOperations,
-  profileAllocations,
-} from './schema'
-
-type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+import { allocateProfileInSource } from './profile-allocation-state'
+import { accessDecisionAudit, accessGrantSources, accessGrants, profileAllocations } from './schema'
 
 function clock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio de concessão inválido.')
 }
-function sourceKey(source: { kind: string; id: string }) {
-  return and(eq(accessGrantSources.kind, source.kind), eq(accessGrantSources.id, source.id))
-}
-async function lockSource(tx: Transaction, source: { kind: string; id: string }) {
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${`access-source:${source.kind}:${source.id}`}, 0))`,
-  )
-}
-async function replay(tx: Transaction, operationId: string, requestHash: string) {
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${`access-operation:${operationId}`}, 0))`,
-  )
-  const [previous] = await tx
-    .select()
-    .from(accessRightsOperations)
-    .where(eq(accessRightsOperations.id, operationId))
-  if (!previous) return null
-  if (previous.requestHash !== requestHash)
-    throw new EntitlementConflictError('Esta operação já foi usada com outro comando.')
-  return { operationId, version: previous.resultVersion }
-}
-async function finish(
-  tx: Transaction,
-  operationId: string,
-  requestHash: string,
-  version: number,
-  now: Date,
-): Promise<AccessWriteReceipt> {
-  await tx
-    .insert(accessRightsOperations)
-    .values({ id: operationId, requestHash, resultVersion: version, createdAt: now })
-  return { operationId, version }
-}
-
 /** Persistência em sombra; chamadas são internas e dependem de autorização no caso de uso. */
 export class DrizzleAccessRightsRepository implements AccessRightsRepository {
   constructor(private readonly db: Database) {}
@@ -204,58 +161,7 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
       const prior = await replay(tx, command.operationId, hash)
       if (prior) return prior
       await lockSource(tx, command.source)
-      const [source] = await tx.select().from(accessGrantSources).where(sourceKey(command.source))
-      if (
-        source?.state !== 'confirmed' ||
-        source.version !== command.source.version ||
-        source.profileCapacity === null
-      )
-        throw new EntitlementConflictError('A fonte não está disponível para esta alocação.')
-      const available = await tx
-        .select({ id: accessGrants.id })
-        .from(accessGrants)
-        .where(
-          and(
-            eq(accessGrants.sourceKind, source.kind),
-            eq(accessGrants.sourceId, source.id),
-            eq(accessGrants.sourceVersion, source.version),
-            eq(accessGrants.status, 'active'),
-            or(gt(accessGrants.endsAt, now), isNull(accessGrants.endsAt)),
-          ),
-        )
-        .limit(1)
-      if (!available.length)
-        throw new EntitlementConflictError('Não há concessão vigente ou futura nesta fonte.')
-      const allocations = await tx
-        .select({ profileId: profileAllocations.profileId })
-        .from(profileAllocations)
-        .where(
-          and(
-            eq(profileAllocations.sourceKind, source.kind),
-            eq(profileAllocations.sourceId, source.id),
-            eq(profileAllocations.state, 'active'),
-          ),
-        )
-      if (allocations.some((allocation) => allocation.profileId === command.profileId))
-        throw new EntitlementConflictError('O perfil já tem alocação ativa nesta fonte.')
-      if (allocations.length >= source.profileCapacity)
-        throw new EntitlementConflictError('Todas as vagas desta fonte estão alocadas.')
-      const [used] = await tx
-        .select({ id: profileAllocations.id })
-        .from(profileAllocations)
-        .where(eq(profileAllocations.id, command.allocationId))
-      if (used) throw new EntitlementConflictError('Identidade de alocação já utilizada.')
-      await tx.insert(profileAllocations).values({
-        id: command.allocationId,
-        sourceKind: source.kind,
-        sourceId: source.id,
-        beneficiaryKind: source.beneficiaryKind,
-        beneficiaryId: source.beneficiaryId,
-        profileId: command.profileId,
-        version: 1,
-        state: 'active',
-        startsAt: now,
-      })
+      await allocateProfileInSource(tx, command, now)
       return finish(tx, command.operationId, hash, 1, now)
     })
   }

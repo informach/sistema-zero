@@ -22,6 +22,7 @@ embaixo do nome no PDF). O manifesto de aula confere as assinaturas do bloco de 
 - Prova focada: `tests/family-platform-contracts.test.ts`. Tipos, builds e suítes completas ficam no GitHub, conforme regra da frente.
 - `/family-identity` também define o cadastro privado parental: mudanças de metadados, versões de cadastro/guarda, pedido idempotente e recibo mínimo. Voz, visibilidade e direitos não entram nesses comandos. O schema de entrada valida edição não vazia; a leitura conserva nomes legados sem truncar. Autoridade atual é conferida no Auth, não concedida pelo DTO. A factory preparada ainda não implica integração da área dos pais.
 - Autoedição no estudo usa contratos próprios: somente apelido/telefone, versões de cadastro/autorização e recibo mínimo. O alvo é derivado do JWT pelo Auth; DTO não concede poder nem expõe nome completo/nascimento. O backend está registrado aditivamente; interface e ativação familiar continuam pendentes.
+- `/profile-admission` define reserva familiar por fonte para identidade pendente e recibo de provisionamento. Depende de access-rights/family-identity sem import inverso/ciclo. Não é licença, sessão ou prova aceita do navegador. Members revalida fonte/capacidade; Auth deve produzir a custódia real da intenção durável. Não presumir que DTO/recibo conclui a admissão ou concede Jornada.
 
 ## A área das instituições, o cartão da criança e o acompanhamento da família (29/11/2026, Famílias e Escolas, lote 19)
 

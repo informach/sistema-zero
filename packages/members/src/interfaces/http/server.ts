@@ -66,6 +66,7 @@ import {
   type PintaRecoveryHelpRoutesDeps,
   pintaRecoveryHelpRoutes,
 } from './routes/pinta-recovery-help.routes'
+import { profileCapacityRoutes } from './routes/profile-capacity.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
@@ -75,6 +76,7 @@ import { studioSealedWriteRoutes } from './routes/studio-sealed-writes.routes'
 import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
   kidsJourney?: Parameters<typeof kidsJourneyRoutes>[0]
@@ -393,6 +395,7 @@ export function createServer(deps: HttpDeps) {
         ? kidsProfileAdmissionRoutes(deps.kidsProfileAdmission)
         : new Elysia(),
     )
+    .use(deps.profileCapacity ? profileCapacityRoutes(deps.profileCapacity) : new Elysia())
     .use(helpRoutes(deps.help))
     .use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
     .use(deps.live ? liveRoutes(deps.live) : new Elysia())

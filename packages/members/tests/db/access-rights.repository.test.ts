@@ -4,23 +4,28 @@ import path from 'node:path'
 import { ACCESS_ACTIONS, type AccessGrant, type ResourceRef } from '@sistemazero/core/access-rights'
 import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import { createLogger } from '@sistemazero/core/logging'
-import { eq } from 'drizzle-orm'
+import type { FamilyProfileReservationCommand } from '@sistemazero/core/profile-admission'
+import { eq, sql } from 'drizzle-orm'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
+import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import { AccessDecisionService } from '../../src/application/access-rights/access-decision.service'
+import { ProfileCapacityService } from '../../src/application/kids-journey/profile-capacity.service'
 import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
 import {
   accessDecisionAudit,
   accessGrantSources,
   accessGrants,
   accessRightsOperations,
   profileAllocations,
+  schema,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 
 const configuredUrl = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
@@ -606,5 +611,428 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
           .sql`update members.access_grant_sources set profile_capacity = null where id = ${input.source.id}`,
     )
     expect(rejected).toContain('access_sources_capacity_check')
+  })
+
+  function reservation(
+    source: AccessGrant['source'],
+    child = randomUUID(),
+  ): FamilyProfileReservationCommand {
+    return {
+      operationId: randomUUID(),
+      allocationId: randomUUID(),
+      source,
+      learner: {
+        profileId: child,
+        admission: 'pending',
+        custody: { kind: 'family_account', familyId },
+      },
+    }
+  }
+
+  test.each([
+    game,
+    { kind: 'activity_library', libraryId: randomUUID(), catalogAudience: 'family' },
+    {
+      kind: 'official_workshop_participation',
+      occurrenceId: randomUUID(),
+      participantId: randomUUID(),
+    },
+  ] satisfies ResourceRef[])('reserva avulsa usa só sua fonte e não presume assinatura ou direito à Jornada (%j)', async (resource) => {
+    const input = command({ kind: 'family', familyId }, [resource]),
+      cmd = reservation(input.source)
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      first = await sut.reserve(cmd)
+    expect(first).toEqual({
+      operationId: cmd.operationId,
+      allocationId: cmd.allocationId,
+      profileId: cmd.learner.profileId,
+      source: cmd.source,
+      allocationVersion: 1,
+      status: 'reserved',
+    })
+    expect(await sut.reserve(cmd)).toEqual(first)
+    const evidence = await repository.evidence({
+      profileId: cmd.learner.profileId,
+      resource,
+      action: 'start',
+    })
+    expect(evidence).toHaveLength(1)
+    expect(evidence[0]?.grant.resource).toEqual(resource)
+    expect(
+      await repository.evidence({
+        profileId: cmd.learner.profileId,
+        resource: { kind: 'journey', audience: 'kids' },
+        action: 'start',
+      }),
+    ).toEqual([])
+  })
+
+  test('reserva recusa família alheia, custódia provisória e perfil pronto sem consumir capacidade', async () => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source)
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now)
+    expect(
+      await failureMessage(() =>
+        sut.reserve({
+          ...cmd,
+          learner: { ...cmd.learner, custody: { kind: 'family_account', familyId: randomUUID() } },
+        }),
+      ),
+    ).toContain('não está disponível')
+    for (const learner of [
+      { ...cmd.learner, admission: 'ready' as const },
+      {
+        ...cmd.learner,
+        custody: {
+          kind: 'institutional_provisional' as const,
+          institutionId: randomUUID(),
+          registrationId: randomUUID(),
+        },
+      },
+    ])
+      expect(await failureMessage(() => sut.reserve({ ...cmd, learner }))).toContain(
+        'perfil familiar pendente',
+      )
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, input.source.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(accessRightsOperations)
+        .where(eq(accessRightsOperations.id, cmd.operationId)),
+    ).toHaveLength(0)
+  })
+
+  test('última vaga disputa entre reserva de admissão e alocação comum na mesma cerca', async () => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source)
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      outcomes = await Promise.allSettled([
+        sut.reserve(cmd),
+        repository.allocate(
+          {
+            operationId: randomUUID(),
+            allocationId: randomUUID(),
+            source: input.source,
+            profileId: randomUUID(),
+          },
+          now,
+        ),
+      ])
+    expect(outcomes.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    expect(outcomes.filter((result) => result.status === 'rejected')).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, input.source.id)),
+    ).toHaveLength(1)
+  })
+
+  test('reservas simultâneas do mesmo pedido compartilham uma alocação e um recibo', async () => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source)
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      results = await Promise.all([sut.reserve(cmd), sut.reserve(cmd)])
+    expect(results[0]).toEqual(results[1])
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, input.source.id)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(accessRightsOperations)
+        .where(eq(accessRightsOperations.id, cmd.operationId)),
+    ).toHaveLength(1)
+  })
+
+  test('timeout real de lock retorna indisponibilidade sem recibo nem vaga parcial', async () => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source)
+    await repository.applySource(input, now)
+    const ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`access-source:${input.source.kind}:${input.source.id}`}, 0))`,
+        )
+        ready.resolve()
+        await release.promise
+      })
+    try {
+      await ready.promise
+      expect(
+        await failureMessage(() =>
+          new DrizzleProfileCapacityRepository(current().db, () => now).reserve(cmd),
+        ),
+      ).toContain('Não foi possível confirmar')
+      expect(
+        await current()
+          .db.select()
+          .from(profileAllocations)
+          .where(eq(profileAllocations.id, cmd.allocationId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(accessRightsOperations)
+          .where(eq(accessRightsOperations.id, cmd.operationId)),
+      ).toHaveLength(0)
+    } finally {
+      release.resolve()
+      await holder
+    }
+  })
+
+  test('nonce de reserva não aceita payload diferente nem colide com operação de alocação comum', async () => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source)
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now)
+    await sut.reserve(cmd)
+    expect(
+      await failureMessage(() => sut.reserve({ ...cmd, allocationId: randomUUID() })),
+    ).toContain('outro comando')
+    expect(
+      await failureMessage(() =>
+        repository.allocate(
+          {
+            operationId: cmd.operationId,
+            allocationId: cmd.allocationId,
+            source: cmd.source,
+            profileId: cmd.learner.profileId,
+          },
+          now,
+        ),
+      ),
+    ).toContain('outro comando')
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, input.source.id)),
+    ).toHaveLength(1)
+  })
+
+  test('replay após liberação ou revogação não confirma reserva encerrada', async () => {
+    for (const terminate of ['release', 'revoke']) {
+      const input = command({ kind: 'family', familyId }),
+        cmd = reservation(input.source)
+      await repository.applySource(input, now)
+      const sut = new DrizzleProfileCapacityRepository(current().db, () => now)
+      await sut.reserve(cmd)
+      if (terminate === 'release')
+        await repository.release(
+          { operationId: randomUUID(), allocationId: cmd.allocationId, expectedVersion: 1 },
+          now,
+        )
+      else
+        await repository.applySource(
+          {
+            ...input,
+            operationId: randomUUID(),
+            expectedVersion: 1,
+            source: { ...input.source, version: 2 },
+            state: 'revoked',
+            grants: [],
+          },
+          now,
+        )
+      expect(await failureMessage(() => sut.reserve(cmd))).toContain('não está')
+      const rows = await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.id, cmd.allocationId))
+      expect(rows).toHaveLength(1)
+      expect(rows[0]?.state).toBe('ended')
+    }
+  })
+
+  test('reserva futura não antecipa vigência; revisão antiga e grant já vencido não reservam', async () => {
+    const future = command({ kind: 'family', familyId }),
+      cmd = reservation(future.source)
+    future.grants = future.grants.map((grant) => ({
+      ...grant,
+      startsAt: '2026-12-01T00:00:00.000Z',
+    }))
+    await repository.applySource(future, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now)
+    await sut.reserve(cmd)
+    const evidence = await repository.evidence({
+      profileId: cmd.learner.profileId,
+      resource: game,
+      action: 'start',
+    })
+    expect(evidence[0]?.grant.startsAt).toBe('2026-12-01T00:00:00.000Z')
+    expect(
+      await failureMessage(() =>
+        sut.reserve({ ...reservation(future.source), source: { ...future.source, version: 2 } }),
+      ),
+    ).toContain('não está disponível')
+    const expired = command({ kind: 'family', familyId })
+    expired.grants = expired.grants.map((grant) => ({ ...grant, endsAt: now.toISOString() }))
+    await repository.applySource(expired, now)
+    expect(await failureMessage(() => sut.reserve(reservation(expired.source)))).toContain(
+      'Não há concessão',
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, expired.source.id)),
+    ).toHaveLength(0)
+  })
+
+  async function reservationHttp(
+    sut: DrizzleProfileCapacityRepository,
+    token: string | undefined = 'admission-synthetic-token',
+  ) {
+    const { buildApp } = await import('../helpers')
+    return buildApp({
+      profileCapacity: { service: new ProfileCapacityService(sut), admissionToken: token },
+    }).app
+  }
+  function reservationRequest(body: unknown, headers: Record<string, string> = {}) {
+    return new Request('http://members.test/members/internal/profile-admission/reservations', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-internal-token': 'admission-synthetic-token',
+        ...headers,
+      },
+      body: JSON.stringify(body),
+    })
+  }
+
+  test('API privada registrada no servidor usa serviço e PostgreSQL reais, com recibo repetível', async () => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source)
+    await repository.applySource(input, now)
+    const app = await reservationHttp(new DrizzleProfileCapacityRepository(current().db, () => now))
+    const first = await app.handle(reservationRequest(cmd)),
+      second = await app.handle(reservationRequest(cmd))
+    expect(first.status).toBe(200)
+    expect(first.headers.get('cache-control')).toBe('private, no-store')
+    expect(await first.json()).toEqual(await second.json())
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.id, cmd.allocationId)),
+    ).toHaveLength(1)
+  })
+
+  test('API privada exige configuração/token e recusa identidade de navegador ou suporte', async () => {
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      cmd = reservation({ kind: 'purchase', id: randomUUID(), version: 1 })
+    const configured = await reservationHttp(sut),
+      unconfigured = await reservationHttp(sut, '')
+    expect((await unconfigured.handle(reservationRequest(cmd))).status).toBe(401)
+    for (const headers of [
+      { 'x-internal-token': '' },
+      { 'x-internal-token': 'wrong-token' },
+      { 'x-auth-user-id': randomUUID() },
+      { 'x-auth-account-id': randomUUID() },
+      { 'x-auth-impersonator-id': randomUUID() },
+      { authorization: 'Bearer forged' },
+    ])
+      expect((await configured.handle(reservationRequest(cmd, headers))).status).toBe(401)
+    expect(
+      await current()
+        .db.select()
+        .from(accessRightsOperations)
+        .where(eq(accessRightsOperations.id, cmd.operationId)),
+    ).toHaveLength(0)
+  })
+
+  test('API privada não normaliza fora campos extras nem transforma validação em500', async () => {
+    const app = await reservationHttp(
+        new DrizzleProfileCapacityRepository(current().db, () => now),
+      ),
+      cmd = reservation({ kind: 'purchase', id: randomUUID(), version: 1 })
+    for (const input of [
+      { ...cmd, accountId: randomUUID() },
+      { ...cmd, learner: { ...cmd.learner, ownerId: randomUUID() } },
+      { ...cmd, source: { ...cmd.source, version: 0 } },
+      { ...cmd, learner: { ...cmd.learner, admission: 'ready' } },
+    ])
+      expect((await app.handle(reservationRequest(input))).status).toBe(400)
+    expect(
+      await current()
+        .db.select()
+        .from(accessRightsOperations)
+        .where(eq(accessRightsOperations.id, cmd.operationId)),
+    ).toHaveLength(0)
+  })
+
+  test('API privada diferencia capacidade em conflito de janela indisponível', async () => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source)
+    await repository.applySource(input, now)
+    const app = await reservationHttp(new DrizzleProfileCapacityRepository(current().db, () => now))
+    expect((await app.handle(reservationRequest(cmd))).status).toBe(200)
+    expect((await app.handle(reservationRequest(reservation(input.source)))).status).toBe(409)
+    let reads = 0
+    const late = await reservationHttp(
+      new DrizzleProfileCapacityRepository(
+        current().db,
+        () => new Date(now.getTime() + (reads++ > 0 ? 2000 : 0)),
+      ),
+    )
+    expect((await late.handle(reservationRequest(cmd))).status).toBe(503)
+  })
+
+  test.each([
+    'window',
+    'grant',
+    'backwards',
+  ] as const)('reserva faz rollback integral quando %s invalida depois do recibo SQL', async (kind) => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source)
+    if (kind === 'grant')
+      input.grants = input.grants.map((grant) => ({
+        ...grant,
+        endsAt: new Date(now.getTime() + 1000).toISOString(),
+      }))
+    await repository.applySource(input, now)
+    let finished = false
+    const observed = drizzle(current().sql, {
+        schema,
+        logger: {
+          logQuery(query) {
+            if (query.startsWith('insert into "members"."access_rights_operations"'))
+              finished = true
+          },
+        },
+      }),
+      sut = new DrizzleProfileCapacityRepository(observed, () =>
+        !finished
+          ? now
+          : new Date(now.getTime() + (kind === 'window' ? 2000 : kind === 'grant' ? 1000 : -1)),
+      )
+    expect(await failureMessage(() => sut.reserve(cmd))).toContain('Não foi possível confirmar')
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.id, cmd.allocationId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(accessRightsOperations)
+        .where(eq(accessRightsOperations.id, cmd.operationId)),
+    ).toHaveLength(0)
   })
 })

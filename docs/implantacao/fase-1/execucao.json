@@ -403,6 +403,16 @@
           "uiRegressionAssertions": 73,
           "failed": 0,
           "qualification": "BFF e formulário preparados, sem export/shim/montagem. Snapshot real, CAS, nonce após perda e remount com abort. Falha de introspecção reproduzida RED0/1 e corrigida; revisão independente confirmou. Auth staging permanece8ad confirmado via Railway. Consumidor só será integrado após rollout do produtor e prova visual; P1-02 continua aberta."
+        },
+        {
+          "kind": "family_profile_source_capacity_producer",
+          "runbook": "docs/implantacao/fase-1/admissao-por-fonte.md",
+          "sqlPassed": 29,
+          "sqlAssertions": 118,
+          "failed": 0,
+          "privateRoute": "POST /members/internal/profile-admission/reservations",
+          "review": "Revisão independente somente leitura da persistência, transporte e DI sem novos achados; sem round vazio.",
+          "qualification": "Produtor Members registrado com DI real e token de admissão já existente, corpo Core estrito, sem rota Gateway. Mesma trava/contador da alocação; source/family/version/grant atuais, replay sem ressurreição, janela/timeout e rollback integral. Nenhuma migração nova. Reserva de fontes avulsas não concede Jornada. Tipos/SQL remotos do novo SHA e rollout pendentes; consumidor Auth, criação canônica, worker e UX ainda não integrados. Dependência de alocação estritamente necessária à P1-02; P1-03 preservada."
         }
       ],
       "limitations": [
