@@ -6,7 +6,7 @@
   200 (`isWorkloadHours` do core), SEMPRE no payload (`workloadHours`). `CourseView.workloadHours?` opcional.
 - Bloco de certificado (`lib/lesson-block-form.ts` + editor): cada assinatura ganhou "Assina como" (Só o
   nome / Pela empresa / Ministrante, `certSig{1,2}Role`) e, só no ministrante, "Formação e registro"
-  (`certSig{1,2}Credentials`, até 2 linhas). A razão social e o CNPJ não se digitam: vêm do core
+  (`certSig{1,2}Credentials`, até 2 linhas de até 60 caracteres). A razão social e o CNPJ não se digitam: vêm do core
   (`CERTIFICATE_ISSUER`). O nome ganhou rótulo de verdade (`cert-sig-<n>-name`).
 - Ficha do membro, aba Certificados: coluna "Carga horária".
 - Testes: `tests/certificate-block-form.test.ts` e o caso em `tests/course-form-default.test.tsx`.

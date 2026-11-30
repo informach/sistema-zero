@@ -43,5 +43,7 @@ describe('assinaturas do certificado', () => {
     expect(signatureCredentialsIssue('A\n\nB')).toBeNull()
     expect(signatureCredentialsIssue('A\nB\nC')).toContain('2 linhas')
     expect(signatureCredentialsIssue('x'.repeat(201))).toContain('200 caracteres')
+    expect(signatureCredentialsIssue('x'.repeat(61))).toContain('60 caracteres')
+    expect(signatureCredentialsIssue(`${'x'.repeat(60)}\n${'y'.repeat(60)}`)).toBeNull()
   })
 })

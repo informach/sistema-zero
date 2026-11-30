@@ -72,4 +72,16 @@ describe('formulário do bloco de certificado', () => {
       ),
     ).toBeNull()
   })
+
+  test('linha da formação com mais de 60 caracteres é recusada (passaria por cima da outra assinatura)', () => {
+    expect(
+      validateBlock(
+        certificate({
+          certSig2Name: 'Vivianne',
+          certSig2Role: 'instructor',
+          certSig2Credentials: 'x'.repeat(61),
+        }),
+      ),
+    ).toContain('60 caracteres')
+  })
 })

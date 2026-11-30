@@ -100,7 +100,7 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
                 </p>
                 <p className="font-bold text-lg text-primary">{v.courseTitle}</p>
               </div>
-              <p className="text-sm">Emitido pelo Sistema Zero em {formatDate(v.issuedAt)}</p>
+              <p className="text-sm">Emitido em {formatDate(v.issuedAt)}</p>
               <CertificateFacts v={v} />
               {v.serial ? <Serial serial={v.serial} /> : null}
             </>

@@ -3049,7 +3049,7 @@ function LessonEditorSession({
                                 <Field
                                   label="Formação e registro"
                                   htmlFor={`cert-sig-${n}-credentials`}
-                                  hint="Até 2 linhas, embaixo do nome. Ex.: Psicóloga Infantil / Neuropsicóloga, e na linha de baixo CRP-04/19096."
+                                  hint="Até 2 linhas de até 60 caracteres, embaixo do nome. Ex.: Psicóloga Infantil / Neuropsicóloga, e na linha de baixo CRP-04/19096."
                                 >
                                   <Textarea
                                     id={`cert-sig-${n}-credentials`}

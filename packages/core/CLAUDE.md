@@ -6,7 +6,8 @@ Subpath novo `@sistemazero/core/course/certificate` (sem dependências; roda no 
 `MIN/MAX/DEFAULT_WORKLOAD_HOURS` (1, 200, 1), `isWorkloadHours`, `formatWorkloadHours` ("1 hora" /
 "N horas"), `CERTIFICATE_ISSUER` (razão social e CNPJ da Informach, os mesmos do rodapé do funil),
 `CERTIFICATE_SIGNATURE_ROLES` (`company`, `instructor`), `signatureCredentialLines`,
-`signatureCredentialsIssue` (até 2 linhas, 200 caracteres) e `certificateSignatureCaption` (as linhas
+`signatureCredentialsIssue` (até 2 linhas, 200 caracteres e 60 por linha: mais que isso a linha passava
+por cima da outra assinatura no PDF) e `certificateSignatureCaption` (as linhas
 embaixo do nome no PDF). O manifesto de aula confere as assinaturas do bloco de certificado
 (`isManifestCertificateSignatures`).
 

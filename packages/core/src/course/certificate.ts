@@ -44,9 +44,14 @@ export function isCertificateSignatureRole(value: unknown): value is Certificate
   return CERTIFICATE_SIGNATURE_ROLES.some((role) => role === value)
 }
 
-/** Formação e registro do ministrante: até 2 linhas (separadas por `\n`), 200 caracteres. */
+/**
+ * Formação e registro do ministrante: até 2 linhas (separadas por `\n`), 200 caracteres no total e
+ * 60 por linha (a linha cabe embaixo do nome no PDF; mais que isso passava por cima da outra
+ * assinatura, full review de 30/11/2026).
+ */
 export const MAX_SIGNATURE_CREDENTIALS_CHARS = 200
 export const MAX_SIGNATURE_CREDENTIALS_LINES = 2
+export const MAX_SIGNATURE_CREDENTIALS_LINE_CHARS = 60
 
 /** As linhas não vazias da formação, aparadas. */
 export function signatureCredentialLines(credentials: string | null | undefined): string[] {
@@ -60,8 +65,11 @@ export function signatureCredentialLines(credentials: string | null | undefined)
 export function signatureCredentialsIssue(credentials: string): string | null {
   if (credentials.length > MAX_SIGNATURE_CREDENTIALS_CHARS)
     return `A formação e o registro cabem em ${MAX_SIGNATURE_CREDENTIALS_CHARS} caracteres.`
-  if (signatureCredentialLines(credentials).length > MAX_SIGNATURE_CREDENTIALS_LINES)
+  const lines = signatureCredentialLines(credentials)
+  if (lines.length > MAX_SIGNATURE_CREDENTIALS_LINES)
     return `A formação e o registro cabem em ${MAX_SIGNATURE_CREDENTIALS_LINES} linhas.`
+  if (lines.some((line) => line.length > MAX_SIGNATURE_CREDENTIALS_LINE_CHARS))
+    return `Cada linha da formação cabe em ${MAX_SIGNATURE_CREDENTIALS_LINE_CHARS} caracteres. Divida em duas linhas.`
   return null
 }
 

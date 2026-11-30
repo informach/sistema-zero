@@ -87,6 +87,22 @@ function fitSize(font: PDFFont, text: string, ideal: number, maxWidth: number): 
   return size
 }
 
+/**
+ * Tamanho das linhas embaixo do nome de quem assina (empresa e CNPJ, ou a formação): encolhe de
+ * 0,25 em 0,25 pt até caber em `maxWidth`, com piso de 5 pt. Sem isso uma formação longa passava
+ * por cima da outra assinatura e da arte (full review de 30/11/2026).
+ */
+export function fitCaptionSize(
+  font: Pick<PDFFont, 'widthOfTextAtSize'>,
+  text: string,
+  ideal: number,
+  maxWidth: number,
+): number {
+  let size = ideal
+  while (size > 5 && font.widthOfTextAtSize(text, size) > maxWidth) size -= 0.25
+  return size
+}
+
 /** Quebra `text` em linhas que cabem em `maxWidth` (por palavra). */
 function wrapText(font: PDFFont, text: string, size: number, maxWidth: number): string[] {
   const words = text.split(/\s+/).filter(Boolean)
@@ -397,6 +413,11 @@ async function drawOverlayLayout(
   const signatures = (config.signatures ?? []).slice(0, 2)
   // Uma assinatura só → centralizada; duas → ladeiam o centro (constantes do OVERLAY).
   const sigCentersX: readonly number[] = signatures.length === 1 ? [0.5] : OVERLAY.sigCentersX
+  // Largura máxima das linhas embaixo do nome: até perto do meio entre as duas colunas.
+  const captionMaxW =
+    signatures.length === 1
+      ? OVERLAY.contentW
+      : ((sigCentersX[1] ?? 0.64) - (sigCentersX[0] ?? 0.35)) * pageW - 12
   for (const [i, sig] of signatures.entries()) {
     const colCx = pageW * (sigCentersX[i] ?? 0.5)
     const lineY = yTop(OVERLAY.sigTopY) - OVERLAY.sigImgH - 6
@@ -430,11 +451,12 @@ async function drawOverlayLayout(
     }
     // Embaixo do nome: empresa e CNPJ, ou "Ministrante · <formação>" e o registro.
     for (const [j, line] of certificateSignatureCaption(sig).entries()) {
-      const w = helv.widthOfTextAtSize(line, OVERLAY.sigCaptionSize)
+      const size = fitCaptionSize(helv, line, OVERLAY.sigCaptionSize, captionMaxW)
+      const w = helv.widthOfTextAtSize(line, size)
       page.drawText(line, {
         x: colCx - w / 2,
         y: lineY - 24 - j * OVERLAY.sigCaptionLeading,
-        size: OVERLAY.sigCaptionSize,
+        size,
         font: helv,
         color: MUTED,
       })
@@ -559,7 +581,8 @@ async function drawBrandedLayout(
   // da data desce o que elas ocuparem.
   const caption = config.signatures?.[0] ? certificateSignatureCaption(config.signatures[0]) : []
   caption.forEach((line, i) => {
-    page.drawText(line, { x: leftX, y: 88 - i * 10, size: 8, font: helv, color: MUTED })
+    const size = fitCaptionSize(helv, line, 8, 300)
+    page.drawText(line, { x: leftX, y: 88 - i * 10, size, font: helv, color: MUTED })
   })
   const workload = formatWorkloadHours(certificate.workloadHours)
   const issued = `Emitido em ${formatDate(certificate.issuedAt)}`
