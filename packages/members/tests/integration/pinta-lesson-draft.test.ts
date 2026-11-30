@@ -63,8 +63,10 @@ test('reserva real negocia leitor 8 apenas para a aula e commit privado publica 
   )
   const download = await f.request(f.path + '/download')
   expect(download.status).toBe(200)
-  expect(await download.json()).toMatchObject({ pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL,
-    storageKey: pintaLessonDraftSealedKey(f.owner.userId, f.blockId, f.revision, 'kids') })
+  expect(await download.json()).toMatchObject({
+    pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL,
+    storageKey: pintaLessonDraftSealedKey(f.owner.userId, f.blockId, f.revision, 'kids'),
+  })
   const legacy = await f.request(f.path + '/commit', {
     revision: f.revision,
     verifiedFormatVersion: 8,
@@ -119,7 +121,7 @@ test('despublicar entre preparo e commit revalida o acesso sem consumir a reserv
 test('reserva posterior impede prova antiga de virar corrente', async () => {
   const f = await fixture()
   const newer = await f.reserve()
-  expect((await f.commit()).status).toBe(400)
+  expect((await f.commit()).status).toBe(409)
   const row = await f.creations.get(f.owner.userId, 'lesson-pinta', f.blockId)
   expect(row?.revision).toBe(0)
   expect(row?.pending?.revision).toBe(newer)

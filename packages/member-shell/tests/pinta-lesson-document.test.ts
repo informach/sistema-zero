@@ -1,8 +1,11 @@
-import { creationStorageKey } from '@sistemazero/core/creations'
-import { PINTA_LESSON_STORAGE_PROTOCOL, pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
+import { creationStorageKey } from '@sistemazero/core/creations'
+import {
+  PINTA_LESSON_STORAGE_PROTOCOL,
+  pintaLessonDraftSealedKey,
+} from '@sistemazero/core/creations/pinta-lesson-storage'
 import { pintaLessonDeliveryKey } from '@sistemazero/core/learning'
 import { createLessonAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import {
@@ -12,7 +15,11 @@ import {
 import { automapFixture } from '../../pinta/src/testing/automapFixture'
 import { prepareMapRegions } from '../../pinta/src/tiles/regionMap'
 import { LessonDraftOutdatedError } from '../src/lib/lesson-draft-cloud'
-import { decodePintaLessonSeed, loadPintaLessonDelivery, loadPintaLessonDraft } from '../src/lib/pinta-lesson-document'
+import {
+  decodePintaLessonSeed,
+  loadPintaLessonDelivery,
+  loadPintaLessonDraft,
+} from '../src/lib/pinta-lesson-document'
 
 async function fixture() {
   const { map, sheet, book } = await automapFixture(),
@@ -219,51 +226,90 @@ test('semente histórica continua legível e versão futura exige atualização 
   await expect(decodePintaLessonSeed(future)).rejects.toBeInstanceOf(LessonDraftOutdatedError)
 })
 
-
-function draftTicket(f: Awaited<ReturnType<typeof fixture>>, audience: 'kids' | 'adult', sealed = true) {
-  const key = sealed ? pintaLessonDraftSealedKey(f.owner.userId, f.owner.blockId, 3, audience)
+function draftTicket(
+  f: Awaited<ReturnType<typeof fixture>>,
+  audience: 'kids' | 'adult',
+  sealed = true,
+) {
+  const key = sealed
+    ? pintaLessonDraftSealedKey(f.owner.userId, f.owner.blockId, 3, audience)
     : creationStorageKey(f.owner.userId, 'lesson-pinta', f.owner.blockId, 3, audience)
-  return { downloadUrl: new URL('/' + key, f.view.document.downloadUrl).href,
-    revision: 3, bytes: gzipSync(f.json).length, parts: [],
+  return {
+    downloadUrl: new URL('/' + key, f.view.document.downloadUrl).href,
+    revision: 3,
+    bytes: gzipSync(f.json).length,
+    parts: [],
     item: { tool: 'lesson-pinta', itemId: f.owner.blockId, revision: 3, formatVersion: 8 },
-    ...(sealed ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL } : {}) }
+    ...(sealed ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL } : {}),
+  }
 }
 
 test('rascunho próprio usa o mesmo leitor integral, com namespace adulto/kids e arquivo histórico ou selado', async () => {
   const f = await fixture()
   try {
-    for (const audience of ['kids', 'adult'] as const) for (const sealed of [true, false]) {
-      const view = draftTicket(f, audience, sealed)
-      const result = await loadPintaLessonDraft(view, { ...f.owner, audience }, f.options)
-      expect(result.json).toBe(f.json)
-      expect(result.root).toEqual(f.root)
-      expect(result.assets.find(asset => asset.id === f.sheet.id)).toEqual(f.sheet)
-    }
+    for (const audience of ['kids', 'adult'] as const)
+      for (const sealed of [true, false]) {
+        const view = draftTicket(f, audience, sealed)
+        const result = await loadPintaLessonDraft(view, { ...f.owner, audience }, f.options)
+        expect(result.json).toBe(f.json)
+        expect(result.root).toEqual(f.root)
+        expect(result.assets.find((asset) => asset.id === f.sheet.id)).toEqual(f.sheet)
+      }
     expect(f.requests).toHaveLength(4)
-  } finally { f.close() }
+  } finally {
+    f.close()
+  }
 })
 
 test('rascunho troca de dono/bloco/revisão/peças não faz HTTP para outro arquivo', async () => {
-  const f = await fixture(), owner = { ...f.owner, audience: 'kids' as const }, view = draftTicket(f, 'kids')
+  const f = await fixture(),
+    owner = { ...f.owner, audience: 'kids' as const },
+    view = draftTicket(f, 'kids')
   try {
-    for (const changes of [{ userId: randomUUID() }, { blockId: randomUUID() }, { audience: 'adult' as const }])
-      await expect(loadPintaLessonDraft(view, { ...owner, ...changes }, f.options)).rejects.toThrow()
-    for (const changes of [{ revision: 4 }, { item: { ...view.item, itemId: randomUUID() } },
-      { item: { ...view.item, tool: 'pinta' } }, { parts: [{ hash: 'a'.repeat(64) }] },
-      { downloadUrl: 'https://storage.test/other?signature=secret' }])
-      await expect(loadPintaLessonDraft({ ...view, ...changes }, owner, f.options)).rejects.toThrow()
+    for (const changes of [
+      { userId: randomUUID() },
+      { blockId: randomUUID() },
+      { audience: 'adult' as const },
+    ])
+      await expect(
+        loadPintaLessonDraft(view, { ...owner, ...changes }, f.options),
+      ).rejects.toThrow()
+    for (const changes of [
+      { revision: 4 },
+      { item: { ...view.item, itemId: randomUUID() } },
+      { item: { ...view.item, tool: 'pinta' } },
+      { parts: [{ hash: 'a'.repeat(64) }] },
+      { downloadUrl: 'https://storage.test/other?signature=secret' },
+    ])
+      await expect(
+        loadPintaLessonDraft({ ...view, ...changes }, owner, f.options),
+      ).rejects.toThrow()
     expect(f.requests).toEqual([])
-  } finally { f.close() }
+  } finally {
+    f.close()
+  }
 })
 
 test('protocolo futuro e cancelamento preservam o rascunho sem baixar arquivo', async () => {
-  const f = await fixture(), owner = { ...f.owner, audience: 'kids' as const }, view = draftTicket(f, 'kids')
+  const f = await fixture(),
+    owner = { ...f.owner, audience: 'kids' as const },
+    view = draftTicket(f, 'kids')
   try {
-    for (const changes of [{ pintaLessonStorage: 'pinta-lesson-sealed-v2' }, { item: { ...view.item, formatVersion: 9 } }])
-      await expect(loadPintaLessonDraft({ ...view, ...changes }, owner, f.options)).rejects.toBeInstanceOf(LessonDraftOutdatedError)
-    const controller = new AbortController(), reason = new Error('owner ended')
+    for (const changes of [
+      { pintaLessonStorage: 'pinta-lesson-sealed-v2' },
+      { item: { ...view.item, formatVersion: 9 } },
+    ])
+      await expect(
+        loadPintaLessonDraft({ ...view, ...changes }, owner, f.options),
+      ).rejects.toBeInstanceOf(LessonDraftOutdatedError)
+    const controller = new AbortController(),
+      reason = new Error('owner ended')
     controller.abort(reason)
-    await expect(loadPintaLessonDraft(view, owner, { ...f.options, signal: controller.signal })).rejects.toBe(reason)
+    await expect(
+      loadPintaLessonDraft(view, owner, { ...f.options, signal: controller.signal }),
+    ).rejects.toBe(reason)
     expect(f.requests).toEqual([])
-  } finally { f.close() }
+  } finally {
+    f.close()
+  }
 })

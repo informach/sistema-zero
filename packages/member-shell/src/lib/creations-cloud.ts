@@ -872,12 +872,13 @@ export function createCreationsCloud(options: {
     // Bytes gzip das partes que o servidor PEDIU (só essas são comprimidas): hash → bytes.
     const gzipped = new Map<string, Uint8Array>()
     const nativeLesson = tool === 'lesson-pinta' && meta.formatVersion === 8
-    const requestedReader = nativeLesson ? 8 :
-      !meta.paletteHead &&
-      tool === 'pinta' &&
-      maxFormatVersion !== undefined &&
-      maxFormatVersion >= PINTA_MIN_INVENTORY_FORMAT_VERSION &&
-      (meta.formatVersion ?? 1) <= PINTA_INVENTORY_READER_VERSION
+    const requestedReader = nativeLesson
+      ? 8
+      : !meta.paletteHead &&
+          tool === 'pinta' &&
+          maxFormatVersion !== undefined &&
+          maxFormatVersion >= PINTA_MIN_INVENTORY_FORMAT_VERSION &&
+          (meta.formatVersion ?? 1) <= PINTA_INVENTORY_READER_VERSION
         ? Math.min(maxFormatVersion, PINTA_INVENTORY_READER_VERSION)
         : undefined
     const reserveBody = () =>
@@ -1035,7 +1036,16 @@ export function createCreationsCloud(options: {
         confirmPalette(meta.paletteHead!, reserved.revision, paletteCapability),
       )
     const committed = await perfSpanAsync('kids:cloud:commit', () =>
-      api<{ item?: { tool?: unknown; itemId?: unknown; revision?: unknown; formatVersion?: unknown; contentFingerprint?: unknown; bytes?: unknown } }>(`/${encodeURIComponent(meta.itemId)}/commit`, {
+      api<{
+        item?: {
+          tool?: unknown
+          itemId?: unknown
+          revision?: unknown
+          formatVersion?: unknown
+          contentFingerprint?: unknown
+          bytes?: unknown
+        }
+      }>(`/${encodeURIComponent(meta.itemId)}/commit`, {
         method: 'POST',
         body: JSON.stringify({
           revision: reserved.revision,
@@ -1044,11 +1054,19 @@ export function createCreationsCloud(options: {
         }),
       }),
     )
-    if (nativeLesson && (!committed?.item || committed.item.tool !== 'lesson-pinta' ||
-      committed.item.itemId !== meta.itemId || committed.item.revision !== reserved.revision ||
-      committed.item.formatVersion !== 8 || committed.item.contentFingerprint !== meta.fingerprint ||
-      committed.item.bytes !== bytes.byteLength)) {
-      const error = new Error('Não consegui conferir a revisão do desenho guardada na conta.') as CloudError
+    if (
+      nativeLesson &&
+      (!committed?.item ||
+        committed.item.tool !== 'lesson-pinta' ||
+        committed.item.itemId !== meta.itemId ||
+        committed.item.revision !== reserved.revision ||
+        committed.item.formatVersion !== 8 ||
+        committed.item.contentFingerprint !== meta.fingerprint ||
+        committed.item.bytes !== bytes.byteLength)
+    ) {
+      const error = new Error(
+        'Não consegui conferir a revisão do desenho guardada na conta.',
+      ) as CloudError
       error.status = 503
       error.code = 'PINTA_LESSON_RECEIPT_INVALID'
       throw error
@@ -1103,7 +1121,9 @@ export function createCreationsCloud(options: {
     const serverNow = ticket.serverNow ? Date.parse(ticket.serverNow) : Number.NaN
     return {
       summary: toSummary(ticket.item),
-      ...(ticket.pintaLessonStorage === undefined ? {} : { pintaLessonStorage: ticket.pintaLessonStorage }),
+      ...(ticket.pintaLessonStorage === undefined
+        ? {}
+        : { pintaLessonStorage: ticket.pintaLessonStorage }),
       serverNow: Number.isFinite(serverNow) ? serverNow : now(),
       load: () => materialize(ticket, options, itemId),
     }
@@ -1160,16 +1180,26 @@ export function createCreationsCloud(options: {
     }
     const signal = options?.signal ? anySignal(abort.signal, options.signal) : abort.signal
     const lessonFormat = ticket.item.formatVersion ?? 1
-    if (tool === 'lesson-pinta' && (!Number.isSafeInteger(lessonFormat) || lessonFormat < 1 || (lessonFormat > PINTA_MAX_READ_FORMAT_VERSION && lessonFormat !== 8))) {
+    if (
+      tool === 'lesson-pinta' &&
+      (!Number.isSafeInteger(lessonFormat) ||
+        lessonFormat < 1 ||
+        (lessonFormat > PINTA_MAX_READ_FORMAT_VERSION && lessonFormat !== 8))
+    ) {
       const error = new Error('Atualize a página para abrir este desenho completo.') as CloudError
       error.code = 'CREATION_CLIENT_OUTDATED'
       throw error
     }
     let json: string
     if (tool === 'lesson-pinta' && lessonFormat === 8) {
-      if (!optionsViewerId || !expectedItemId) throw Error('O perfil e o bloco do desenho não foram confirmados.')
+      if (!optionsViewerId || !expectedItemId)
+        throw Error('O perfil e o bloco do desenho não foram confirmados.')
       const { loadPintaLessonDraft } = await import('./pinta-lesson-document')
-      const document = await loadPintaLessonDraft(ticket, { userId: optionsViewerId, blockId: expectedItemId, audience: optionsAudience }, { signal, request: doFetch })
+      const document = await loadPintaLessonDraft(
+        ticket,
+        { userId: optionsViewerId, blockId: expectedItemId, audience: optionsAudience },
+        { signal, request: doFetch },
+      )
       json = document.json
     } else json = await getBlobText(ticket.downloadUrl, signal)
     const partUrls = new Map((ticket.parts ?? []).map((part) => [part.hash, part]))

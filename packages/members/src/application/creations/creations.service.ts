@@ -649,9 +649,18 @@ export class GetCreationDownloadService {
       }
     }
     return {
-      ...(tool === 'lesson-pinta' && record.formatVersion === 8 && record.parts.length === 0 &&
-        record.storageRef === pintaLessonDraftSealedKey(userId, itemId, record.revision, this.creations.audience ?? 'kids')
-        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL } : {}),
+      ...(tool === 'lesson-pinta' &&
+      record.formatVersion === 8 &&
+      record.parts.length === 0 &&
+      record.storageRef ===
+        pintaLessonDraftSealedKey(
+          userId,
+          itemId,
+          record.revision,
+          this.creations.audience ?? 'kids',
+        )
+        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
+        : {}),
       storageKey: record.storageRef,
       revision: record.revision,
       bytes: record.bytes,

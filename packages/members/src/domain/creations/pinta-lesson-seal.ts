@@ -6,6 +6,7 @@ import type { CreationRecord, CreationTool } from './creation'
 
 type Decision =
   | { ok: true; storageRef: string }
+  | { ok: false }
   | { ok: false; reason: 'manifest-mismatch' }
   | { ok: false; reason: 'client-outdated'; requiredVersion: number }
 
@@ -71,12 +72,13 @@ export function authorizePintaLessonSeal(
   if (
     row.revision === input.revision &&
     row.storageRef === storageRef &&
-    row.deletedAt === null &&
-    matches(row)
-  )
-    return { ok: true, storageRef }
+    row.deletedAt === null
+  ) {
+    if (row.formatVersion > 8) return { ok: false, reason: 'client-outdated', requiredVersion }
+    return matches(row) ? { ok: true, storageRef } : mismatch
+  }
   if (requiredVersion > 8) return { ok: false, reason: 'client-outdated', requiredVersion }
-  if (!row.pending || row.pending.revision !== input.revision || !matches(row.pending))
-    return mismatch
+  if (!row.pending || row.pending.revision !== input.revision) return { ok: false }
+  if (!matches(row.pending)) return mismatch
   return { ok: true, storageRef }
 }

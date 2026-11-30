@@ -33,10 +33,10 @@ import { createStoredSyncedMarks, type SyncedMarks } from './creations-sync'
 import {
   createLessonDraftCoordinator,
   LESSON_DRAFT_OUTDATED,
-  LessonDraftOutdatedError,
   type LessonDraftChannel,
   type LessonDraftCloud,
   type LessonDraftConflictOutcome,
+  LessonDraftOutdatedError,
   type LessonDraftRemote,
   type LessonDraftState,
   type LessonDraftUpload,
@@ -64,10 +64,15 @@ function canal(
   marks: SyncedMarks,
   ferramenta: Ferramenta,
 ): LessonDraftChannel {
-  const fingerprints = new Map<string, { revision: number; fingerprint: string | null; sealed: boolean }>()
+  const fingerprints = new Map<
+    string,
+    { revision: number; fingerprint: string | null; sealed: boolean }
+  >()
   const remoto = (espiada: CloudPeek): LessonDraftRemote => ({
     revision: espiada.summary.revision,
-    ...(espiada.pintaLessonStorage === undefined ? {} : { pintaLessonStorage: espiada.pintaLessonStorage }),
+    ...(espiada.pintaLessonStorage === undefined
+      ? {}
+      : { pintaLessonStorage: espiada.pintaLessonStorage }),
     ...(espiada.summary.formatVersion !== undefined
       ? { formatVersion: espiada.summary.formatVersion }
       : {}),
@@ -78,7 +83,9 @@ function canal(
       const baixado = await espiada.load()
       return ferramenta === 'studio'
         ? resolveStudioCloudDocument(baixado, localAssets)
-        : espiada.summary.formatVersion === 8 ? baixado.json : (JSON.parse(baixado.json) as unknown)
+        : espiada.summary.formatVersion === 8
+          ? baixado.json
+          : (JSON.parse(baixado.json) as unknown)
     },
   })
 
@@ -93,8 +100,13 @@ function canal(
       fingerprints.delete(id)
       return null
     }
-    if (ferramenta === 'pinta' && (((espiada.summary.formatVersion ?? 1) > PINTA_MAX_READ_FORMAT_VERSION && espiada.summary.formatVersion !== 8) ||
-      (espiada.pintaLessonStorage !== undefined && espiada.pintaLessonStorage !== PINTA_LESSON_STORAGE_PROTOCOL)))
+    if (
+      ferramenta === 'pinta' &&
+      (((espiada.summary.formatVersion ?? 1) > PINTA_MAX_READ_FORMAT_VERSION &&
+        espiada.summary.formatVersion !== 8) ||
+        (espiada.pintaLessonStorage !== undefined &&
+          espiada.pintaLessonStorage !== PINTA_LESSON_STORAGE_PROTOCOL))
+    )
       throw new LessonDraftOutdatedError()
     fingerprints.set(id, {
       revision: espiada.summary.revision,
