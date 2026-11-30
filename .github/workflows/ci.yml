@@ -128,7 +128,9 @@ jobs:
         run: bun --no-env-file test ./packages/member-shell/tests/studio-regional-build.test.ts
 
       - name: Lint (biome ci)
-        run: bun run ci
+        # Exibir todos os erros: centenas de avisos/infos podem consumir o teto
+        # de diagnósticos e esconder a causa da reprovação. Não altera as regras.
+        run: bun run ci --diagnostic-level=error --max-diagnostics=none
 
       # Studio's isolated unit runner intentionally discovers only src/. These QA
       # helpers live beside Playwright specs and local CLIs, so select them explicitly.
