@@ -1192,3 +1192,5 @@ export * from './manifest-destination'
 export * from './platform-action'
 
 import { isManifestQuiz, type ManifestQuiz } from './manifest-quiz'
+
+export * from './pinta-lesson-delivery'
