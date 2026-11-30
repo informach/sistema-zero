@@ -11,6 +11,16 @@ const env = loadEnv({})
 const service = { name: 'p', upstreamGroups: { default: [{ url: 'http://p' }] } }
 
 describe('loadGatewayConfig', () => {
+  test('documento Pinta da aula prepara por JWT e confirma só pelo BFF HMAC, com corpos pequenos', () => {
+    const registry = new RouteRegistry(realConfig.routes.map((route) => routeConfigSchema.parse(route)))
+    const base = '/lessons/11111111-1111-4111-8111-111111111111/blocks/22222222-2222-4222-8222-222222222222'
+    expect(registry.resolve('POST', '/members' + base + '/pinta-document-prepare', 'v1')?.route).toMatchObject({
+      auth: { required: true, strategies: ['jwt'] }, authorize: { statuses: ['active'] }, maxBodyBytes: 8192,
+    })
+    expect(registry.resolve('POST', '/members/internal' + base + '/pinta-document-commit', 'v1')?.route).toMatchObject({
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] }, maxBodyBytes: 16384, timeoutMs: 55_000,
+    })
+  })
   test('operações comerciais de membro exigem o BFF assinado; consulta de assinatura é restrita ao funil', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),

@@ -1,3 +1,5 @@
+import { PintaLessonDeliveryService } from '../src/application/learning/pinta-lesson-delivery.service'
+import { PintaLessonSourceService } from '../src/application/learning/pinta-lesson-source.service'
 import { randomUUID } from 'node:crypto'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import { CheckAccessService } from '../src/application/access/check-access.service'
@@ -201,6 +203,7 @@ export function buildApp(
       import('../src/application/live/live-workspace.service').LiveWorkspaceService,
       'forSession'
     >
+    pintaLessonSource?: Pick<PintaLessonSourceService, 'load'>
     galleryStudioSource?: Pick<
       import('../src/application/learning/studio-gallery-source.service').StudioGallerySourceService,
       'load'
@@ -540,6 +543,7 @@ export function buildApp(
     }),
     learning: {
       gallery,
+      pintaDelivery: new PintaLessonDeliveryService(courses, checkAccess, progress, sectionProgression, creations, studioSubmissions, submitStudio, galleryCopies, opts.pintaLessonSource ?? new PintaLessonSourceService()),
       preferences: new ProfilePreferencesService(preferencesRepository, clock),
       learning,
       imports: new LearningImportService(drafts, courses),

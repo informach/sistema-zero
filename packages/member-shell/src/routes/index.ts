@@ -1,3 +1,4 @@
+import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
 import { createHash } from 'node:crypto'
 import { isContentFingerprint } from '@sistemazero/core/creations'
 import { createAvatarFileRoutes } from './avatar-files'
@@ -2013,6 +2014,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningProgress,
     profilePreferences: createProfilePreferencesRoutes(session, gateway, paletteCookie),
     galleryDelivery: createGalleryDeliveryRoutes(session, gateway),
+    pintaLessonDelivery: createPintaLessonDeliveryRoutes(session, gateway),
     learningAttempt,
     learningHelp,
     studioSubmit,

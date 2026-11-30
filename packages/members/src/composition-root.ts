@@ -1,3 +1,5 @@
+import { PintaLessonDeliveryService } from './application/learning/pinta-lesson-delivery.service'
+import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { randomUUID } from 'node:crypto'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
 import { CheckAccessService } from './application/access/check-access.service'
@@ -1151,7 +1153,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     sectionProgression,
     studioBindings,
-    creations,
+    creationsRepo,
   )
   const getStudioCarryover = new GetStudioCarryoverService(
     checkAccess,
@@ -1407,6 +1409,7 @@ export async function createApplication(env: Env): Promise<Application> {
     liveMedia,
     liveRecording,
     learning: {
+      pintaDelivery: new PintaLessonDeliveryService(courses, checkAccess, progress, sectionProgression, creationsRepo, studioSubmissions, submitStudio, new DrizzleGalleryCopyRepository(db), new PintaLessonSourceService({ storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL, allowLoopbackHttp: env.NODE_ENV !== 'production' })),
       gallery: new GalleryDeliveryService(
         courses,
         checkAccess,

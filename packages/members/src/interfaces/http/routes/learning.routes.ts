@@ -42,10 +42,13 @@ import {
   draftCommand,
 } from '../lesson-draft.dtos'
 import { galleryDeliveryRoutes } from './gallery-delivery.routes'
+import { pintaLessonDeliveryRoutes } from './pinta-lesson-delivery.routes'
+import type { PintaLessonDeliveryService } from '../../../application/learning/pinta-lesson-delivery.service'
 
 export interface LearningRoutesDeps {
   learning: LearningService
   gallery: GalleryDeliveryService
+  pintaDelivery: PintaLessonDeliveryService
   preferences: ProfilePreferencesService
   imports: LearningImportService
   drafts: LessonDraftRepository
@@ -63,6 +66,7 @@ export function learningRoutes(deps: LearningRoutesDeps) {
   return (
     new Elysia({ name: 'learning', prefix: '/members' })
       .use(galleryDeliveryRoutes(deps))
+      .use(pintaLessonDeliveryRoutes(deps))
       .onTransform(({ headers }) =>
         assertInternalCaller(headers['x-internal-token'], deps.internalToken),
       )

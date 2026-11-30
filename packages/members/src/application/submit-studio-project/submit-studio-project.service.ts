@@ -2,7 +2,13 @@ import { createHash } from 'node:crypto'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal, PayloadTooLargeError } from '@sistemazero/core/http'
-import { type GallerySubmission, isGallerySubmission, type PintaLessonDelivery, isPintaLessonDelivery, pintaLessonDeliveryForOwner } from '@sistemazero/core/learning'
+import {
+  type GallerySubmission,
+  isGallerySubmission,
+  isPintaLessonDelivery,
+  type PintaLessonDelivery,
+  pintaLessonDeliveryForOwner,
+} from '@sistemazero/core/learning'
 import type { Logger } from '@sistemazero/core/logging'
 import {
   STUDIO_PROJECT_FORMAT_VERSION,
@@ -148,11 +154,22 @@ export class SubmitStudioProjectService {
       pintaDocument,
       fingerprint = null,
     } = options
-    const documentSnapshot = pintaDocument && pintaLessonDeliveryForOwner(pintaDocument.snapshot, { userId, blockId })
-    if (pintaDocument && (!documentSnapshot || kind !== 'pinta' || gallery || !/^v[12]:[a-f0-9]{64}$/.test(pintaDocument.fingerprint)))
+    const documentSnapshot =
+      pintaDocument && pintaLessonDeliveryForOwner(pintaDocument.snapshot, { userId, blockId })
+    if (
+      pintaDocument &&
+      (!documentSnapshot ||
+        kind !== 'pinta' ||
+        gallery ||
+        !/^v[12]:[a-f0-9]{64}$/.test(pintaDocument.fingerprint))
+    )
       throw new ValidationError('A cópia do desenho desta aula é inválida.')
     const project = kind === 'studio' ? copyStudioProjectJson(rawProject) : rawProject
-    const contentFingerprint = documentSnapshot ? pintaDocument!.fingerprint : gallery ? null : fingerprint
+    const contentFingerprint = documentSnapshot
+      ? pintaDocument!.fingerprint
+      : gallery
+        ? null
+        : fingerprint
     const limits = SUBMISSION_LIMITS[kind]
     // Recado do aluno ao professor: trim → vazio vira null (não guarda " ").
     const note = message?.trim() ? message.trim() : null
@@ -206,7 +223,8 @@ export class SubmitStudioProjectService {
     )
       throw new ValidationError('Use a seleção da galeria para enviar esta atividade.')
     if (gallery && gallery.revision !== block.contentRevision) throw new LearningConflictError()
-    if (documentSnapshot && documentSnapshot.blockRevision !== block.contentRevision) throw new LearningConflictError()
+    if (documentSnapshot && documentSnapshot.blockRevision !== block.contentRevision)
+      throw new LearningConflictError()
 
     // O desenho cruza HTTP/jsonb como arrays JSON. A borda restaura os typed arrays,
     // valida toda a estrutura e serializa novamente no formato estável de transporte.
@@ -279,12 +297,19 @@ export class SubmitStudioProjectService {
     const reauthorizeSubmission = async (signal: AbortSignal) => {
       signal.throwIfAborted()
       if (kind === 'pinta' && !gallery && !documentSnapshot) {
-        const [saved, draft] = await owned(() => Promise.all([
-          this.submissions.getOne(userId, blockId),
-          this.creations?.get(userId, 'lesson-pinta', blockId, course.audience) ?? Promise.resolve(null),
-        ]), signal)
+        const [saved, draft] = await owned(
+          () =>
+            Promise.all([
+              this.submissions.getOne(userId, blockId),
+              this.creations?.get(userId, 'lesson-pinta', blockId, course.audience) ??
+                Promise.resolve(null),
+            ]),
+          signal,
+        )
         if (isPintaLessonDelivery(saved?.project) || (draft && draft.formatVersion >= 8))
-          throw new ValidationError('Atualize a página para enviar o desenho completo. Seu trabalho foi preservado.')
+          throw new ValidationError(
+            'Atualize a página para enviar o desenho completo. Seu trabalho foi preservado.',
+          )
       }
       if (!isPythonSubmission) {
         if (pintaDocument) await owned(() => pintaDocument.authorize(signal), signal)
@@ -399,7 +424,10 @@ export class SubmitStudioProjectService {
           messageSpoken: noteSpoken,
           contentFingerprint,
         },
-        { revision: authoredRevision, galleryRequestId: documentSnapshot?.requestId ?? gallery?.snapshot.requestId },
+        {
+          revision: authoredRevision,
+          galleryRequestId: documentSnapshot?.requestId ?? gallery?.snapshot.requestId,
+        },
       ),
     )
     if (write?.duplicateGallery) return write.receipt

@@ -101,4 +101,9 @@ export const PintaLessonDeliveryInputSchema = z.strictObject({
 export type PintaLessonDeliveryInput = z.infer<typeof PintaLessonDeliveryInputSchema>
 export type PintaLessonDeliveryPlan =
   | { completed: true; result: { submittedAt: string; passed?: boolean; score?: number } }
-  | { completed: false; copyGeneration: string; snapshot: PintaLessonDelivery; copies: { source: string; destination: string }[] }
+  | {
+      completed: false
+      copyGeneration: string
+      snapshot: PintaLessonDelivery
+      copies: { source: string; destination: string }[]
+    }
