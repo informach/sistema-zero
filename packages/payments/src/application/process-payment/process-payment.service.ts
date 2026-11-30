@@ -438,6 +438,20 @@ export class ProcessPaymentService {
       return this.completedConcurrentResponse(payment, charge.providerPaymentId)
     payment.registerProviderCharge({ providerPaymentId: charge.providerPaymentId })
 
+    if (charge.totalInCents !== payment.amount.amountInCents) {
+      payment.flagAmountMismatch({
+        expectedInCents: payment.amount.amountInCents,
+        paidInCents: charge.totalInCents,
+      })
+      await this.payments.save(payment)
+      this.logger.error('payment.creation_amount_mismatch', {
+        paymentId: payment.id,
+        expectedInCents: payment.amount.amountInCents.toString(),
+        observedInCents: charge.totalInCents.toString(),
+      })
+      return toPaymentView(payment)
+    }
+
     // A resposta one-step já é (quase sempre) terminal: approved→PAID, unpaid→FAILED.
     // `waiting` permanece PENDING e é fechado pela reconciliação/notificação.
     if (charge.status === 'PAID') {

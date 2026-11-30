@@ -369,6 +369,15 @@ describe('ProcessPaymentService (Cartão)', () => {
     expect(gateway.cardCreatedCount).toBe(1)
   })
 
+  test('a paid card response with another total cannot authorize the original amount', async () => {
+    const create = gateway.createCardCharge.bind(gateway)
+    gateway.createCardCharge = async (input) => ({ ...(await create(input)), totalInCents: 1n })
+    const view = await service.execute(baseCard)
+    expect(view.status).toBe('PENDING')
+    expect(repo.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(0)
+    expect((await repo.findById(view.id))?.metadata.amountMismatch).toBeDefined()
+  })
+
   test('cartão em análise (waiting) → permanece PENDING', async () => {
     gateway.cardStatus = 'PENDING'
     const view = await service.execute(baseCard)
