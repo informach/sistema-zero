@@ -25,6 +25,7 @@ import {
   index,
   integer,
   jsonb,
+  type PgTableExtraConfigValue,
   pgSchema,
   primaryKey,
   text,
@@ -958,7 +959,7 @@ export const consentPolicies = auth.table(
     publishedBy: uuid('published_by'),
     publishedAt: timestamp('published_at', { withTimezone: true }),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
     foreignKey({
       name: 'consent_policies_review_receipt_fk',
       columns: [t.publicationRef, t.id, t.textSha256, t.publishedBy, t.publishedAt],
@@ -1012,7 +1013,7 @@ export const consentPolicyReviews = auth.table(
     acknowledged: boolean('acknowledged').notNull(),
     previousPolicyId: uuid('previous_policy_id'),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
     unique('consent_policy_reviews_policy_uq').on(t.policyId),
     unique('consent_policy_reviews_request_uq').on(t.reviewedBy, t.requestId),
     unique('consent_policy_review_receipt_uq').on(
