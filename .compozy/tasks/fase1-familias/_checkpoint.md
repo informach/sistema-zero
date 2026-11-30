@@ -2,6 +2,19 @@
 
 ## Diretriz atual: execução sequencial
 
+**UI/BFF de responsabilidade inicial prontos para qualificação remota.** Menu Kids
+admin/superadmin, editor explícito, revisão/CAS, retirada com aviso e três retomadas
+idempotentes. Core canonical puro compartilhado com Auth. Revisão independente
+P2clonagem61/90segundos corrigida (RED0/2→GREEN20/92), reviews-016. Wrappers+nav21/111,
+Auth17/99 e Biome23/sintaxe passaram. Browser real+fontesConsole+cincolarguras adicionado
+ao workflow; executar no GitHub e inspecionar imagens antes de qualificar UI.
+Backend a07tipos46535452267/SQL46535452214/UI46535452164 SUCCESS. CIglobal a07pending
+atrás de ed36746530856511in_progress, sem falha na última consulta. Sem rolloutnovo
+confirmado. Gateway32linhas+teste continuam FORA. P1-01 única fechada, P1-02 ativa;
+próximo aceite real/guarda e intenção/worker porfonte, demaisfluxos parentais eV2.
+
+As notas abaixo são histórico; o estado acima substitui pendências já resolvidas.
+
 **Pronto para publicar produtor da política de responsabilidade inicial.** ADR004,
 Coreguardianship, domínio puro, repo3tabelas0042_graceful_human_cannonball e serviço/
 DI/5rotasadmin/Gateway exato. Só nova persistência; sem política real/declaração ou

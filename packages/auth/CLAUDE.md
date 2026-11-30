@@ -25,7 +25,8 @@ Cinco rotasadmin têm DI real e Gateway exato; guard compartilhado com aferiçã
 preserva token obrigatório/papelatual/recusasKids/suporte/desktop. Novos17/99 e
 regressão48/220 (65/319), servidor135/524, Gateway3/122 passaram. Preflight readonly
 23:15UTC confirmou tabelas ausentes e sha256 nativo em ambos ambientes. SEM política
-operacional aprovada, UI ou declaração/guarda inicial persistida; criação/worker
+operacional aprovada ou declaração/guarda inicial persistida; UI administrativa
+implementada no Console, ainda em qualificação remota; criação/worker
 por fonte continuam abertos. Ver ADR004 e responsabilidade-inicial.md.
 
 `Core/assurance`, domínio `assurance` e `DrizzleAssurancePolicyRepository` preparam

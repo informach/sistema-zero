@@ -1,8 +1,8 @@
 import {
+  canonicalGuardianshipPolicy,
   type GuardianCreationDeclarationCommand,
   GuardianCreationDeclarationCommandSchema,
   type GuardianshipPolicyBody,
-  GuardianshipPolicyBodySchema,
   type GuardianshipPolicyDocument,
   GuardianshipPolicyDocumentSchema,
   INITIAL_GUARDIAN_BASIS,
@@ -15,19 +15,6 @@ import {
   GuardianshipPolicyIntegrityError,
 } from './guardianship-policy.errors'
 
-/** Exact, inspectable document; permission order has no meaning. */
-export function canonicalGuardianshipPolicy(input: GuardianshipPolicyBody): string {
-  const body = GuardianshipPolicyBodySchema.parse({
-    policyVersion: input.policyVersion,
-    textVersion: input.textVersion,
-    textBody: input.textBody,
-    rules: input.rules,
-  })
-  return JSON.stringify({
-    ...body,
-    rules: { ...body.rules, permissions: [...body.rules.permissions].sort() },
-  })
-}
 export function guardianshipPolicyHash(body: GuardianshipPolicyBody) {
   return sha256Hex(canonicalGuardianshipPolicy(body))
 }

@@ -51,6 +51,7 @@ describe('nav — grupos e helpers de seção', () => {
       'Atendimento',
       'Autorizações',
       'Verificação de idade',
+      'Responsabilidade inicial',
       'Auditoria',
     ])
   })

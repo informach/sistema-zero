@@ -1,6 +1,7 @@
 import {
   type CreateGuardianshipPolicyCommand,
   CreateGuardianshipPolicyCommandSchema,
+  canonicalGuardianshipPolicy,
   GuardianshipPolicyBodySchema,
   type GuardianshipPolicyDocument,
   GuardianshipPolicyDocumentSchema,
@@ -17,10 +18,7 @@ import {
 } from '@sistemazero/core/guardianship'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { and, asc, eq, gt, inArray, sql } from 'drizzle-orm'
-import {
-  canonicalGuardianshipPolicy,
-  guardianshipPolicyHash,
-} from '../../../domain/family/guardianship-policy'
+import { guardianshipPolicyHash } from '../../../domain/family/guardianship-policy'
 import {
   GuardianshipPolicyConflictError,
   GuardianshipPolicyIntegrityError,

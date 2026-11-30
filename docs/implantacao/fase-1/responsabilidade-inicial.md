@@ -52,16 +52,48 @@ nonce não muda de ação. Repetir publicação devolve recibo histórico sem
 republicar versão retirada/substituída. Auditoria e mudança são atômicas; falha
 da auditoria desfaz o rascunho. Nenhuma chamada HTTP ocorre sob locks.
 
+## Gestão no Console
+
+O menu Responsabilidade inicial abre a gestão na lente Kids, somente para admin
+e superadmin. Preserva componentes, fontes, cores e responsividade do Console.
+Na lente adulta não consulta essa API. A lista diferencia falha de leitura de
+lista vazia, filtra quatro estados e pagina25documentos por vez.
+
+O editor exige texto e versões, tratamento da declaração, permissões explícitas
+e duração explícita. Regularização não concede permissões. Clonar preserva as
+regras, inclusive prazos inteiros em segundos, e exige novas versões. O corpo
+canônico compartilhado no Core mantém a mesma comparação no navegador e Auth.
+
+A inspeção apresenta texto literal, regras e recibo. Publicar exige confirmação
+da revisão e CAS da política vigente; conflitos exigem nova leitura e confirmação.
+Retirar apresenta antes da ação o impacto nas declarações e exige motivo. Uma
+resposta perdida conserva comando e chave, inclusive ao fechar/reabrir; a retomada
+não depende de a política ainda estar disponível. Replay histórico não é descrito
+como nova publicação nem muda o estado atual da política.
+
+Quatro shims encaminham ao BFF administrativo, que usa o Gateway, sessão e defesa
+de origem existentes. Valida corpo32KiB, contratos estritos, escopo Kids explícito
+e correlação dos recibos; respostas são privadas e sem cache. Não há token novo
+nem acesso direto do navegador ao Auth.
+
 ## Evidência e próximos consumidores
 
 Novos testes17/99, incluindo PostgreSQL real e HTTP com serviço/repositório
 reais. Regressão etária48/220; conjunto65/319. Servidor135/524 e Gateway3/122
 passaram. Guard de migrações e consistência de snapshots passaram. Revisão
-independente sem achados novos na persistência, DI e bordas. Tipagem/SQL remotos
-do novo SHA ainda necessários.
+independente sem achados novos na persistência, DI e bordas. O backend a07f19c
+passou tipos46535452267, SQL46535452214 e interfaces46535452164 no GitHub.
 
-Ainda integrar interface administrativa e texto efetivamente apresentado no
-cadastro. Depois persistir aceite com sessão/ator/perfil/família reais e sua
+UI12+BFF8 passaram com92assertivas; wrappers e navegação21/111. Auth17/99
+passou após compartilhar o corpo canônico; Biome23arquivos e sintaxe do navegador
+passaram. A revisão independente encontrou a clonagem de prazos fracionários,
+corrigida com prova RED/GREEN em reviews-016. O novo navegador cobre cinco larguras,
+fontes reais, texto literal, CAS, retomada dos três comandos, clonagem de90segundos,
+retirada da substituída sem retirar a vigente e isolamento da lente. Sua execução
+remota e a inspeção das capturas ainda estão pendentes.
+
+Ainda integrar o texto efetivamente apresentado no cadastro. Depois persistir
+aceite com sessão/ator/perfil/família reais e sua
 referência de política/revisão, acrescentar método/base próprios de guarda,
 registrar a idade declarada separadamente e ligar intenção/worker por fonte.
 O avaliador puro não é autorização recebida do navegador: somente o escritor

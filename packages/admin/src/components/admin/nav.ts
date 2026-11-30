@@ -196,6 +196,12 @@ export const NAV_GROUPS: NavGroup[] = [
         roles: ['superadmin', 'admin'],
       },
       {
+        label: 'Responsabilidade inicial',
+        href: '/admin/responsabilidade-inicial',
+        icon: Contact,
+        roles: ['superadmin', 'admin'],
+      },
+      {
         label: 'Auditoria',
         href: '/admin/auditoria',
         icon: ScrollText,
@@ -322,6 +328,7 @@ export function homeForRole(role: string): string {
  */
 const PLATFORM_SCOPED_PREFIXES = [
   '/admin/verificacao-de-idade',
+  '/admin/responsabilidade-inicial',
   '/admin/autorizacoes',
   '/admin/catalogo',
   '/admin/embaixadores',

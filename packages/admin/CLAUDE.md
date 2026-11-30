@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Responsabilidade inicial (fase1,30/11/2026)
+
+`/admin/responsabilidade-inicial` e menu homônimo: admin/superadmin, lenteKids;
+lenteadulta não consulta essa API. Editor estruturado, revisão explícita, CAS,
+retirada com aviso prévio, clonagem e retomada do comando original após resposta
+ambígua. Texto sempre literal. Prazos de61/90segundos preservados ao clonar.
+Core `/guardianship` compartilha a canonicalização; servidor/BFF encaminham somente
+ao Gateway existente. Não há política operacional publicada nem criação canônica
+ativada. UI12+BFF8=20/92; wrapper+navegação21/111; reviews-016. Navegador real adicionado
+ao workflow de interfaces; qualificação remota/visual pendente. Runbook:
+`docs/implantacao/fase-1/responsabilidade-inicial.md`.
+
 
 ## Certificado: carga horária do curso e papéis das assinaturas (30/11/2026)
 

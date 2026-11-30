@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   CreateGuardianshipPolicyCommandSchema,
+  canonicalGuardianshipPolicy,
   GuardianCreationDeclarationCommandSchema,
   type GuardianshipPolicyBody,
   GuardianshipPolicyDocumentSchema,
@@ -9,7 +10,6 @@ import {
   GuardianshipPolicyRulesSchema,
 } from '@sistemazero/core/guardianship'
 import {
-  canonicalGuardianshipPolicy,
   evaluateInitialDeclaration,
   guardianshipPolicyHash,
 } from '../../src/domain/family/guardianship-policy'

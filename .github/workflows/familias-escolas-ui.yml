@@ -37,6 +37,8 @@ jobs:
         run: node packages/admin/tests/consent-policies-browser.mjs
       - name: Verificação de idade, revisão das regras e retomada das operações
         run: node packages/admin/tests/assurance-policies-browser.mjs
+      - name: Responsabilidade inicial, texto, permissões e versões
+        run: node packages/admin/tests/guardianship-policies-browser.mjs
       - name: Autorizações na identidade visual dos responsáveis
         run: node packages/community-kids/tests/parent-consent-browser.mjs
       - name: Autoedição na identidade visual Kids e retomada de conflitos

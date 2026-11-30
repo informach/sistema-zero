@@ -43,6 +43,20 @@ export const GuardianshipPolicyBodySchema = z
   })
   .readonly()
 export type GuardianshipPolicyBody = z.infer<typeof GuardianshipPolicyBodySchema>
+
+/** Exact, inspectable document; permission order has no meaning. */
+export function canonicalGuardianshipPolicy(input: GuardianshipPolicyBody): string {
+  const body = GuardianshipPolicyBodySchema.parse({
+    policyVersion: input.policyVersion,
+    textVersion: input.textVersion,
+    textBody: input.textBody,
+    rules: input.rules,
+  })
+  return JSON.stringify({
+    ...body,
+    rules: { ...body.rules, permissions: [...body.rules.permissions].sort() },
+  })
+}
 export const CreateGuardianshipPolicyCommandSchema = GuardianshipPolicyBodySchema.unwrap()
   .extend({
     requestId: IdentityUuidSchema,
