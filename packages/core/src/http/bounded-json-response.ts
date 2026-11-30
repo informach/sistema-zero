@@ -1,4 +1,4 @@
-/** A transport limit, applied before decoding/parsing an internal authority response. */
+/** Strict authority transport; legacy text/HMAC readers keep their existing decoding contract. */
 export class InvalidAuthorityResponseError extends Error {
   constructor() {
     super('Resposta da autoridade interna inválida ou acima do limite.')

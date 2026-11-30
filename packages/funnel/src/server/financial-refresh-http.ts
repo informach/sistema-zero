@@ -1,5 +1,5 @@
 import { PAYMENTS_SOURCE_CONSUMER_HEADER } from '@sistemazero/core/commerce'
-import { readBoundedJsonResponse } from '../lib/bounded-json-response'
+import { readBoundedJsonResponse } from '@sistemazero/core/http'
 import type { GatewayClient } from '../lib/gateway-client'
 import { json } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'

@@ -5,9 +5,9 @@ import {
   FinancialSourceReferenceSchema,
 } from '@sistemazero/core/commerce'
 import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
+import { InvalidAuthorityResponseError, readBoundedJsonResponse } from '@sistemazero/core/http'
 import type { ConfirmInstitutionEnrollmentInput } from '@sistemazero/core/institutions'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
-import { InvalidAuthorityResponseError, readBoundedJsonResponse } from './bounded-json-response'
 
 // Cliente do funil → api-gateway (BFF). Assina por HMAC de borda exatamente como
 // o gateway espera (mensagem canônica "<ts>.<MÉTODO>.<path>.<idempotencyKey>.<corpo>"

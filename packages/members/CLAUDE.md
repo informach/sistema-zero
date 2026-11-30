@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/members
 
+## MP-13: porta de atualização financeira (30/11/2026)
+
+- `FinancialSourceRefreshGateway` usa HMAC próprio de `members` na rota privada do Funil pelo Gateway. Sem token de Funil nem credencial de Payments no cliente. Origem validada, redirects recusados, teto de doze segundos com cancelamento de resposta tardia e leitura limitada antes de JSON.
+- Pedido único `FinancialSourceRefreshRequestSchema` em Core/commerce. `readBoundedJsonResponse` estrito em Core/http é compartilhado com Funil; o contrato antigo do leitor textual/HMAC não mudou. Cliente revalida fonte, consumidor de contexto confiável, versão/eventId/hash, contrato e lease original de quinze segundos.
+- A porta é de rede, antes dos locks SQL. Coordenação durável entre réplicas, composição com a unidade financeira e concessão/revogação completas ainda pendentes. Não ligar polling sem esses requisitos. Evidência em `docs/qa/multiplayer/MP-13-cliente-refresh-members.md`.
+
 ## O posto guardado e a linha do tempo das evidências (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6 e 15.2. Sem migration e

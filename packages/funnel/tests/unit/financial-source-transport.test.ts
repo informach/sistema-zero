@@ -3,11 +3,8 @@ import {
   FINANCIAL_SOURCE_MAX_BYTES,
   type FinancialSourceReference,
 } from '@sistemazero/core/commerce'
+import { InvalidAuthorityResponseError, readBoundedJsonResponse } from '@sistemazero/core/http'
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
-import {
-  InvalidAuthorityResponseError,
-  readBoundedJsonResponse,
-} from '../../src/lib/bounded-json-response'
 import { createGatewayClient } from '../../src/lib/gateway-client'
 
 const secret = 'financial-source-transport-boundary'

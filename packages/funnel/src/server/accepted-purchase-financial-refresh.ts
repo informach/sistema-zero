@@ -1,10 +1,8 @@
 import {
   type FinancialSourceObservation,
-  FinancialSourceReferenceSchema,
+  FinancialSourceRefreshRequestSchema,
   verifyFinancialSourceObservation,
 } from '@sistemazero/core/commerce'
-import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { z } from 'zod'
 import type { GatewayClient } from '../lib/gateway-client'
 import type { AcceptedPurchasesPort } from './accepted-purchase'
 import { purchasedOfferFingerprint } from './purchased-offer-snapshot'
@@ -14,12 +12,6 @@ export class AcceptedPurchaseFinancialRefreshError extends Error {
     super('Não foi possível conferir a autorização financeira desta compra.')
   }
 }
-
-const requestSchema = z.strictObject({
-  accountId: IdentityUuidSchema,
-  contractId: IdentityUuidSchema,
-  reference: FinancialSourceReferenceSchema,
-})
 
 /**
  * Invoked only behind the authenticated owning-service boundary, outside SQL locks.
@@ -33,7 +25,7 @@ export function makeAcceptedPurchaseFinancialRefresh(deps: {
   clock?: () => Date
 }) {
   return async (input: unknown) => {
-    const request = requestSchema.safeParse(input)
+    const request = FinancialSourceRefreshRequestSchema.safeParse(input)
     if (!request.success) throw new AcceptedPurchaseFinancialRefreshError(400)
     if (!deps.expectedConsumerId) throw new AcceptedPurchaseFinancialRefreshError(503)
     const { accountId, contractId, reference } = request.data

@@ -155,6 +155,14 @@ export const FinancialSourceReferenceSchema = z.strictObject({
 })
 export type FinancialSourceReference = z.infer<typeof FinancialSourceReferenceSchema>
 
+/** Internal refresh request, not proof of account ownership or an authenticated consumer. */
+export const FinancialSourceRefreshRequestSchema = z.strictObject({
+  accountId: IdentityUuidSchema,
+  contractId: IdentityUuidSchema,
+  reference: FinancialSourceReferenceSchema,
+})
+export type FinancialSourceRefreshRequest = z.infer<typeof FinancialSourceRefreshRequestSchema>
+
 export const FinancialSourceObservationSchema = z
   .strictObject({
     version: z.literal(1),

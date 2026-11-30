@@ -6,6 +6,7 @@ export type {
   FinancialSourceFacts,
   FinancialSourceObservation,
   FinancialSourceReference,
+  FinancialSourceRefreshRequest,
   FinancialSourceSnapshot,
 } from './financial-source-snapshot'
 export {
@@ -16,6 +17,7 @@ export {
   FinancialSourceFactsSchema,
   FinancialSourceObservationSchema,
   FinancialSourceReferenceSchema,
+  FinancialSourceRefreshRequestSchema,
   FinancialSourceSnapshotSchema,
   PAYMENTS_SOURCE_CONSUMER_HEADER,
   verifyFinancialSourceObservation,
