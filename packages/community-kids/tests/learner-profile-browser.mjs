@@ -108,7 +108,11 @@ try {
         }
         if (loseResponse) {
           loseResponse = false
-          return res.destroy()
+          // Headers confirmados + corpo interrompido: evita retry HTTP transparente do Chromium.
+          res.writeHead(200, { 'content-type': 'application/json', 'content-length': '1024' })
+          res.flushHeaders()
+          res.write('{')
+          return setImmediate(() => res.destroy())
         }
         return send(receipts.get(command.requestId))
       }
@@ -206,6 +210,7 @@ try {
   if (page) {
     await page.screenshot({ path: join(artifacts, 'falha.png'), fullPage: true })
     writeFileSync(join(artifacts, 'falha.html'), await page.content())
+    writeFileSync(join(artifacts, 'pedidos-fixture.json'), JSON.stringify(commands, null, 2))
   }
   throw cause
 } finally {
