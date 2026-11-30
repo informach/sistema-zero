@@ -1,0 +1,322 @@
+import { and, asc, eq, inArray, sql } from 'drizzle-orm'
+import type {
+  GuardianInvitationAcceptResult,
+  GuardianInvitationIssue,
+  GuardianInvitationIssueResult,
+  GuardianInvitationRepository,
+} from '../../../domain/ports/guardian-invitation-repository.port'
+import type { Database } from './db'
+import { readGuardian } from './family.repository'
+import {
+  auditLogs,
+  guardianAuthorities,
+  guardianInvitations,
+  profileGuardians,
+  profiles,
+  users,
+} from './schema'
+
+/** A entrega do segredo pertence ao caso de uso; esta porta persiste somente seu hash. */
+export class DrizzleGuardianInvitationRepository implements GuardianInvitationRepository {
+  constructor(
+    private readonly db: Database,
+    private readonly newId: () => string,
+  ) {}
+
+  async issue(input: GuardianInvitationIssue): Promise<GuardianInvitationIssueResult> {
+    return this.db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${input.actorUserId}`}, 0))`,
+      )
+      await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.id, input.actorUserId))
+        .for('update')
+      const [profile] = await tx
+        .select({ id: profiles.id })
+        .from(profiles)
+        .where(eq(profiles.id, input.profileId))
+        .for('update')
+      if (!profile) return { outcome: 'not_found' }
+      const actor = await readGuardian(
+        tx,
+        input.actorUserId,
+        input.profileId,
+        'manage_consents',
+        input.now,
+        false,
+      )
+      if (actor?.role !== 'principal') return { outcome: 'not_found' }
+      const [replay] = await tx
+        .select()
+        .from(guardianInvitations)
+        .where(
+          and(
+            eq(guardianInvitations.issuedBy, input.actorUserId),
+            eq(guardianInvitations.requestId, input.requestId),
+          ),
+        )
+        .limit(1)
+      if (replay)
+        return replay.requestHash === input.requestHash
+          ? { outcome: 'replayed', invitationId: replay.id, version: replay.version }
+          : { outcome: 'conflict' }
+      const [issuer] = await tx
+        .select({ email: users.email })
+        .from(users)
+        .where(eq(users.id, input.actorUserId))
+      if (!issuer || issuer.email === input.recipientEmail) return { outcome: 'conflict' }
+      const [recipient] = await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.email, input.recipientEmail))
+        .limit(1)
+      const [recipientGuardian] = recipient
+        ? await tx
+            .select({ version: profileGuardians.authorizationVersion })
+            .from(profileGuardians)
+            .where(
+              and(
+                eq(profileGuardians.profileId, input.profileId),
+                eq(profileGuardians.userId, recipient.id),
+              ),
+            )
+            .limit(1)
+        : []
+      // Não permite delegar uma permissão que o principal não tem no estado atual.
+      if (input.permissions.some((permission) => !actor.permissions.includes(permission)))
+        return { outcome: 'conflict' }
+      if (
+        input.expiresAt <= input.now ||
+        input.expiresAt.getTime() - input.now.getTime() > 7 * 86_400_000
+      )
+        return { outcome: 'conflict' }
+      let generation = 1
+      if (input.replaces) {
+        const [previous] = await tx
+          .select()
+          .from(guardianInvitations)
+          .where(
+            and(
+              eq(guardianInvitations.id, input.replaces.invitationId),
+              eq(guardianInvitations.issuedBy, input.actorUserId),
+              eq(guardianInvitations.profileId, input.profileId),
+            ),
+          )
+          .limit(1)
+        if (
+          !previous ||
+          previous.version !== input.replaces.expectedVersion ||
+          previous.state !== 'pending'
+        )
+          return { outcome: 'conflict' }
+        generation = previous.generation + 1
+        await tx
+          .update(guardianInvitations)
+          .set({ state: 'withdrawn', version: previous.version + 1 })
+          .where(eq(guardianInvitations.id, previous.id))
+      }
+      await tx.insert(guardianInvitations).values({
+        id: input.id,
+        profileId: input.profileId,
+        issuedBy: input.actorUserId,
+        recipientEmail: input.recipientEmail,
+        recipientUserId: recipient?.id ?? null,
+        recipientGuardianVersion: recipientGuardian?.version ?? 0,
+        permissions: [...input.permissions],
+        issuerAuthorityRef: actor.authorityDecisionRef,
+        tokenHash: input.tokenHash,
+        generation,
+        state: 'pending',
+        expiresAt: input.expiresAt,
+        requestId: input.requestId,
+        requestHash: input.requestHash,
+        createdAt: input.now,
+      })
+      await tx.insert(auditLogs).values({
+        id: this.newId(),
+        actorId: input.actorUserId,
+        action: 'auth.guardian.invitation_issued',
+        method: 'POST',
+        path: '/auth/profile-guardian-invitations',
+        targetId: input.id,
+        status: 201,
+        requestId: input.requestId,
+        createdAt: input.now,
+      })
+      return { outcome: 'issued', invitationId: input.id, version: 1 }
+    })
+  }
+
+  async accept(
+    input: Parameters<GuardianInvitationRepository['accept']>[0],
+  ): Promise<GuardianInvitationAcceptResult> {
+    // Só descobre as chaves dos locks; todas as decisões são relidas sob lock.
+    const [hint] = await this.db
+      .select({ profileId: guardianInvitations.profileId, issuedBy: guardianInvitations.issuedBy })
+      .from(guardianInvitations)
+      .where(eq(guardianInvitations.tokenHash, input.tokenHash))
+      .limit(1)
+    if (!hint) return { outcome: 'unavailable' }
+    return this.db.transaction(async (tx) => {
+      const accountIds = [...new Set([input.actorUserId, hint.issuedBy])].sort()
+      for (const userId of accountIds)
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${userId}`}, 0))`,
+        )
+      const accounts = await tx
+        .select()
+        .from(users)
+        .where(inArray(users.id, accountIds))
+        .orderBy(asc(users.id))
+        .for('update')
+      const [profile] = await tx
+        .select({ id: profiles.id })
+        .from(profiles)
+        .where(eq(profiles.id, hint.profileId))
+        .for('update')
+      if (!profile) return { outcome: 'unavailable' }
+      const [invitation] = await tx
+        .select()
+        .from(guardianInvitations)
+        .where(eq(guardianInvitations.tokenHash, input.tokenHash))
+        .limit(1)
+      const recipient = accounts.find((account) => account.id === input.actorUserId)
+      if (
+        !invitation ||
+        !recipient ||
+        recipient.status !== 'active' ||
+        recipient.email !== invitation.recipientEmail
+      )
+        return { outcome: 'unavailable' }
+      if (invitation.recipientUserId !== null && invitation.recipientUserId !== input.actorUserId)
+        return { outcome: 'unavailable' }
+      const [existing] = await tx
+        .select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, invitation.profileId),
+            eq(profileGuardians.userId, input.actorUserId),
+          ),
+        )
+        .limit(1)
+      if (invitation.state === 'accepted') {
+        // Replay não recria um vínculo que foi retirado após o primeiro aceite.
+        if (
+          invitation.acceptedBy !== input.actorUserId ||
+          existing?.authorityDecisionRef !== invitation.id
+        )
+          return { outcome: 'unavailable' }
+        const current = await readGuardian(
+          tx,
+          input.actorUserId,
+          invitation.profileId,
+          existing.permissions[0] ?? 'read_progress',
+          input.now,
+          false,
+        )
+        return current
+          ? {
+              outcome: 'accepted',
+              profileId: invitation.profileId,
+              authorizationVersion: current.authorizationVersion,
+            }
+          : { outcome: 'unavailable' }
+      }
+      if (
+        invitation.state !== 'pending' ||
+        invitation.expiresAt <= input.now ||
+        existing?.state === 'active'
+      )
+        return { outcome: 'unavailable' }
+      if ((existing?.authorizationVersion ?? 0) !== invitation.recipientGuardianVersion)
+        return { outcome: 'unavailable' }
+      const issuer = await readGuardian(
+        tx,
+        invitation.issuedBy,
+        invitation.profileId,
+        'manage_consents',
+        input.now,
+        false,
+      )
+      if (
+        issuer?.role !== 'principal' ||
+        issuer.authorityDecisionRef !== invitation.issuerAuthorityRef ||
+        invitation.permissions.some((permission) => !issuer.permissions.includes(permission))
+      )
+        return { outcome: 'unavailable' }
+      const [authority] = await tx
+        .select()
+        .from(guardianAuthorities)
+        .where(eq(guardianAuthorities.id, issuer.authorityDecisionRef))
+        .limit(1)
+      if (!authority) return { outcome: 'unavailable' }
+      // A referência estável da prova de aceite é o ID do convite, nunca seu segredo.
+      await tx.insert(guardianAuthorities).values({
+        id: invitation.id,
+        profileId: invitation.profileId,
+        userId: input.actorUserId,
+        method: 'invitation_chain',
+        purpose: 'profile_guardianship',
+        state: 'confirmed',
+        policyVersion: 'guardian-invitation-v1',
+        evidenceRef: invitation.id,
+        parentAuthorityId: issuer.authorityDecisionRef,
+        assessedAt: input.now,
+        expiresAt: authority.expiresAt,
+      })
+      const authorizationVersion = (existing?.authorizationVersion ?? 0) + 1
+      await tx
+        .insert(profileGuardians)
+        .values({
+          profileId: invitation.profileId,
+          userId: input.actorUserId,
+          role: 'companion',
+          state: 'active',
+          permissions: invitation.permissions,
+          authorityDecisionRef: invitation.id,
+          activationBasis: 'accepted_invitation',
+          acceptedAt: input.now,
+          startsAt: input.now,
+          authorizationVersion,
+        })
+        .onConflictDoUpdate({
+          target: [profileGuardians.profileId, profileGuardians.userId],
+          set: {
+            role: 'companion',
+            state: 'active',
+            permissions: invitation.permissions,
+            authorityDecisionRef: invitation.id,
+            activationBasis: 'accepted_invitation',
+            acceptedAt: input.now,
+            startsAt: input.now,
+            endsAt: null,
+            authorizationVersion,
+          },
+        })
+      await tx
+        .update(guardianInvitations)
+        .set({
+          state: 'accepted',
+          acceptedBy: input.actorUserId,
+          acceptedAt: input.now,
+          version: invitation.version + 1,
+        })
+        .where(eq(guardianInvitations.id, invitation.id))
+      await tx.insert(auditLogs).values({
+        id: this.newId(),
+        actorId: input.actorUserId,
+        action: 'auth.guardian.invitation_accepted',
+        method: 'POST',
+        path: '/auth/profile-guardian-invitations/accept',
+        targetId: invitation.id,
+        status: 200,
+        requestId: input.requestId,
+        createdAt: input.now,
+      })
+      return { outcome: 'accepted', profileId: invitation.profileId, authorizationVersion }
+    })
+  }
+}

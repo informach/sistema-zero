@@ -49,6 +49,8 @@ jobs:
             MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
             TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
             PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
+            FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+            FAMILY_IDENTITY_TEST_REQUIRED: '1'
         - service: Institutions
           package: packages/institutions
           port: '55432'

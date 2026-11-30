@@ -59,9 +59,30 @@
       "dependencies": ["P1-01"],
       "requirements": ["R19", "R20", "R23", "R28", "R31", "R55", "R59", "R77", "R80", "R95"],
       "acceptance": ["T01", "T02", "T03", "T04", "T27", "T36"],
-      "status": "pending",
-      "evidence": [],
-      "limitations": []
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "postgresql_focused_integration",
+          "command": "bun test tests/db/family-identity.test.ts",
+          "cwd": "packages/auth",
+          "passed": 25,
+          "failed": 0,
+          "assertions": 98,
+          "scope": "Persistência, ponte de proprietários legados, permissões, sessão parental atual, revogação e convites de uso único; concorrência e rollback de auditoria."
+        },
+        {
+          "kind": "independent_invitation_review",
+          "findings": 1,
+          "corrected": 1,
+          "regression_red": "Aceite de convite pendente anterior à retirada permitido sem conferência de versão.",
+          "regression_green": "Versão atual conferida sob lock; convite novo após retirada permite restabelecimento explícito."
+        }
+      ],
+      "limitations": [
+        "Persistência e casos de uso aditivos; novas rotas ainda não registradas na aplicação pública.",
+        "Integração dos leitores e dispositivos, exclusão adulta sem apagar perfis, admissão por todas as fontes, aferição, consentimentos, backfill operacional e interface de responsáveis ainda em construção.",
+        "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente."
+      ]
     },
     {
       "id": "P1-03",
