@@ -518,15 +518,24 @@ export function r2PublicUrl(key: string): string {
   return `${requireR2Config().publicBaseUrl}/${normalizeKey(key)}`
 }
 
-
 function isTeachingModelKey(key: string, finalOnly = false): boolean {
   if (/^admin\/pinta-lesson-models\/[a-f0-9]{64}\.pinta-lesson\.gz$/.test(key)) return true
   if (finalOnly) return false
   const parts = key.split('/')
-  if (parts.length !== 6 || parts[0] !== 'admin' || parts[1] !== 'pinta-lesson-model-uploads' || parts[5] !== 'document.gz') return false
+  if (
+    parts.length !== 6 ||
+    parts[0] !== 'admin' ||
+    parts[1] !== 'pinta-lesson-model-uploads' ||
+    parts[5] !== 'document.gz'
+  )
+    return false
   const [, , userId, lessonId, requestId] = parts
   if (!userId || !lessonId || !requestId) return false
-  try { return pintaLessonModelUploadKey(userId, lessonId, requestId) === key } catch { return false }
+  try {
+    return pintaLessonModelUploadKey(userId, lessonId, requestId) === key
+  } catch {
+    return false
+  }
 }
 
 /** Didactic model files share one private-bucket adapter, separate from account creations. */
@@ -535,21 +544,46 @@ export const r2TeachingModelStorage = {
     if (!isTeachingModelKey(key)) throw Error('Chave do modelo didático inválida.')
     const cfg = requirePrivateR2Config()
     try {
-      const object = await getClient(cfg).send(new GetObjectCommand({ Bucket: cfg.bucket, Key: key }), { abortSignal: signal })
+      const object = await getClient(cfg).send(
+        new GetObjectCommand({ Bucket: cfg.bucket, Key: key }),
+        { abortSignal: signal },
+      )
       if (!object.Body) throw Error('Modelo sem conteúdo.')
-      return { body: object.Body.transformToWebStream(), contentLength: object.ContentLength ?? null, contentType: object.ContentType ?? null }
+      return {
+        body: object.Body.transformToWebStream(),
+        contentLength: object.ContentLength ?? null,
+        contentType: object.ContentType ?? null,
+      }
     } catch (error) {
       const name = error && typeof error === 'object' && 'name' in error ? error.name : null
       if (name === 'NoSuchKey' || name === 'NotFound' || name === '404') return null
       throw error
     }
   },
-  async create(input: { key: string; body: Uint8Array; contentType: string }, signal?: AbortSignal): Promise<boolean> {
-    if (!isTeachingModelKey(input.key, true) || input.contentType !== 'application/gzip' || input.body.byteLength < 1 || input.body.byteLength > 40 * 1024 * 1024) throw Error('Arquivo do modelo didático inválido.')
+  async create(
+    input: { key: string; body: Uint8Array; contentType: string },
+    signal?: AbortSignal,
+  ): Promise<boolean> {
+    if (
+      !isTeachingModelKey(input.key, true) ||
+      input.contentType !== 'application/gzip' ||
+      input.body.byteLength < 1 ||
+      input.body.byteLength > 40 * 1024 * 1024
+    )
+      throw Error('Arquivo do modelo didático inválido.')
     const cfg = requirePrivateR2Config()
     try {
-      await getClient(cfg).send(new PutObjectCommand({ Bucket: cfg.bucket, Key: input.key, Body: input.body,
-        ContentType: input.contentType, CacheControl: 'private, max-age=31536000, immutable', IfNoneMatch: '*' }), { abortSignal: signal })
+      await getClient(cfg).send(
+        new PutObjectCommand({
+          Bucket: cfg.bucket,
+          Key: input.key,
+          Body: input.body,
+          ContentType: input.contentType,
+          CacheControl: 'private, max-age=31536000, immutable',
+          IfNoneMatch: '*',
+        }),
+        { abortSignal: signal },
+      )
       return true
     } catch (error) {
       const name = error && typeof error === 'object' && 'name' in error ? error.name : null
