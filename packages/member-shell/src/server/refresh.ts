@@ -132,27 +132,52 @@ async function resolveCurrentRefreshToken(
  * isso, uma request que reaproveitasse o single-flight poderia regravar um
  * access readonly antigo por cima do access recém-elevado.
  */
+function settledRefreshAncestors(current: string): InflightEntry[] {
+  const tokens = new Set([current]),
+    entries = new Set<InflightEntry>()
+  const now = Date.now()
+  for (let hops = 0; hops < 8; hops++) {
+    let found = false
+    for (const [token, entry] of inflightMap()) {
+      const result = entry.result
+      if (
+        !entry.settled ||
+        !result ||
+        typeof result === 'string' ||
+        now - entry.at >= TTL_MS ||
+        !tokens.has(result.refreshToken)
+      )
+        continue
+      entries.add(entry)
+      if (!tokens.has(token)) {
+        tokens.add(token)
+        found = true
+      }
+    }
+    if (!found) break
+  }
+  return [...entries]
+}
+
 export async function replaceCachedAccessToken(
   presented: string,
   access: AuthSessionAccessToken,
 ): Promise<void> {
-  const inflight = inflightMap()
-  let current = presented
-  for (let hops = 0; hops < 8; hops++) {
-    const entry = inflight.get(current)
-    if (!entry || Date.now() - entry.at >= TTL_MS) return
-    const result = await entry.promise
-    if (typeof result === 'string') return
-    entry.promise = Promise.resolve({
-      ...result,
+  // Mode changes already hold the current token's lock. A pending rotation there may be
+  // queued behind that same lock; update settled aliases without awaiting that rotation.
+  const current = await resolveCurrentRefreshToken(presented, false)
+  for (const entry of settledRefreshAncestors(current)) {
+    const prior = entry.result
+    if (!prior || typeof prior === 'string') continue
+    const result = {
+      ...prior,
       accessToken: access.accessToken,
       tokenType: access.tokenType,
       expiresIn: access.expiresIn,
       refreshExpiresIn: access.refreshExpiresIn,
-    })
-    entry.settled = true
-    entry.result = await entry.promise
-    current = result.refreshToken
+    }
+    entry.promise = Promise.resolve(result)
+    entry.result = result
   }
 }
 
@@ -190,6 +215,46 @@ export function refreshTokens(
     if (now - v.at >= TTL_MS) inflight.delete(k)
   }
   return promise
+}
+
+/** After a committed profile change, follow the proxy's successor before rotating again.
+ * The normal single-flight remains intact; cached ancestors then receive the complete new pair,
+ * so another bundle cannot reinstall the access or refresh token from before the mutation. */
+export async function refreshTokensAfterMutation(
+  presented: string,
+  forward: ForwardHeaders = {},
+): Promise<RefreshResult> {
+  const current = await resolveCurrentRefreshToken(presented, true)
+  const refreshed = await refreshTokens(current, forward)
+  if (typeof refreshed === 'string') return refreshed
+  const inflight = inflightMap()
+  let issuer = current,
+    latest = refreshed
+  const visited = new Set([current])
+  for (let hops = 0; hops < 8; hops++) {
+    // A mode change can replace the issued access without rotating its refresh. Re-read
+    // that settled pair before publishing aliases, instead of restoring a captured access.
+    const issued = inflight.get(issuer)
+    const value = issued?.settled && Date.now() - issued.at < TTL_MS ? issued.result : latest
+    if (!value) return 'unavailable'
+    if (typeof value === 'string') return value
+    latest = value
+    if (visited.has(latest.refreshToken)) return 'unavailable'
+    visited.add(latest.refreshToken)
+    const next = inflight.get(latest.refreshToken)
+    if (!next || Date.now() - next.at >= TTL_MS) break
+    issuer = latest.refreshToken
+    const result = next.settled ? next.result : await next.promise
+    if (!result) return 'unavailable'
+    if (typeof result === 'string') return result
+    latest = result
+    if (hops === 7) return 'unavailable'
+  }
+  for (const entry of settledRefreshAncestors(latest.refreshToken)) {
+    entry.result = latest
+    entry.promise = Promise.resolve(latest)
+  }
+  return latest
 }
 
 async function doRefresh(refreshToken: string, forward: ForwardHeaders): Promise<RefreshResult> {

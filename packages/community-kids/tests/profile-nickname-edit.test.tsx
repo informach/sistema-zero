@@ -114,3 +114,21 @@ describe('Meu perfil: a criança edita o próprio apelido', () => {
     expect(screen.getByText(/Mural, no Clube e no ranking/)).toBeTruthy()
   })
 })
+
+it('perfil antigo sem apelido pode atualizar somente o telefone', async () => {
+  stubFetch()
+  abrir(perfil({ name: 'Criador(a)', publicNickname: null, identityConfirmed: false }))
+  fireEvent.change(screen.getByLabelText('Telefone'), { target: { value: '11999990000' } })
+  salvar()
+  await waitFor(() => expect(bodies).toHaveLength(1))
+  expect(bodies[0]).toEqual({ whatsapp: '11999990000' })
+})
+
+it('apagar o apelido já existente continua sendo uma mudança inválida', async () => {
+  stubFetch()
+  const field = abrir()
+  fireEvent.change(field, { target: { value: '   ' } })
+  salvar()
+  expect(await screen.findByText('O apelido precisa de ao menos 2 letras')).toBeTruthy()
+  expect(bodies).toHaveLength(0)
+})
