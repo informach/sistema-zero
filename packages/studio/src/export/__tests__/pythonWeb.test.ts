@@ -62,9 +62,13 @@ async function fixture(
     contents.set(path, new TextEncoder().encode(`inert:${path}`))
   if (regionalReader) {
     const { buildPythonPintaScenesModule } = await import('../../runtime/python/pintaScenesModule')
-    const legacySource = await Bun.file(new URL('../../runtime/python/pygame/py/pinta.py', import.meta.url)).text()
+    const legacySource = await Bun.file(
+      new URL('../../runtime/python/pygame/py/pinta.py', import.meta.url),
+    ).text()
     for (const canvas of ['python-pygame', 'python-pgzero', 'python-raylib-2d'] as const) {
-      const source = buildPythonPintaScenesModule(canvas === 'python-pygame' ? { canvas, legacySource } : { canvas, environment: 'browser' })
+      const source = buildPythonPintaScenesModule(
+        canvas === 'python-pygame' ? { canvas, legacySource } : { canvas, environment: 'browser' },
+      )
       contents.set(PYTHON_PINTA_SCENE_MODULE_PATHS[canvas], new TextEncoder().encode(source))
     }
   }
@@ -413,8 +417,8 @@ for (const kind of ['classic', 'pro'] as const)
           await result.revalidate()
           expect(f.revisions).toEqual([payload.snapshot.revision, payload.snapshot.revision])
           for (const [path, bytes] of f.contents)
-        expect(result.files['runtime/' + f.release.manifestSha256 + '/' + path]).toEqual(bytes)
-      const attributions = JSON.parse(result.files['asset-attributions.json'] as string)
+            expect(result.files['runtime/' + f.release.manifestSha256 + '/' + path]).toEqual(bytes)
+          const attributions = JSON.parse(result.files['asset-attributions.json'] as string)
           expect(
             attributions.assets.some((asset: { path: string }) => asset.path === material.proPath),
           ).toBe(true)

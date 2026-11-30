@@ -1,5 +1,6 @@
 import { isLessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { type EditableStudioProject, isPythonProject } from '../core/editableProject'
+import { preparePintaProjectForTarget } from '../core/pintaMaterialTarget'
 import { type PintaRegionalMarker, pintaRegionalMarkerOf } from '../core/pintaRegionalMaterial'
 import { admitRegionalProjectAssets } from '../core/pintaRegionalProjectAdmission'
 import { checkRegionalProjectPixels } from '../core/pintaRegionalProjectPixels'
@@ -16,11 +17,10 @@ import {
 import { projectPersistence } from './projectOperations'
 import { advanceLocalRevision, readLocalRevision } from './projectStorageRevision'
 import {
-  isPrivateRegionalProjectScope,
   isRegionalProjectScope,
   type ProjectStorageScope,
 } from './projectStorageRuntime'
-import type { ProjectStoreApi } from './projectStore'
+import { loadSanitizedProjectById, type ProjectStoreApi } from './projectStore'
 
 export { privateRegionalProjectScope } from './projectStorageRuntime'
 
@@ -36,8 +36,16 @@ async function runsRegionalMaterial(
   environment: { programmingLanguage: string; kind?: string },
   installedExtensions: unknown,
 ): Promise<boolean> {
-  if (environment.programmingLanguage !== 'javascript' || (open && isPythonProject(open)))
-    return isPrivateRegionalProjectScope(scope)
+  if (environment.programmingLanguage === 'python') {
+    const [{ pythonCanvasExtension }, { isPythonPintaScenesCanvas }] = await Promise.all([
+      import('../runtime/python/canvasExtension'),
+      import('../runtime/python/pintaScenesContract'),
+    ])
+    try {
+      return isPythonPintaScenesCanvas(pythonCanvasExtension(open ? open.installedExtensions : Array.isArray(installedExtensions) ? installedExtensions : []))
+    } catch { return false }
+  }
+  if (environment.programmingLanguage !== 'javascript' || (open && isPythonProject(open))) return false
   const engine = regionalJavaScriptEngine(open ? open.installedExtensions : installedExtensions)
   if (!engine) return false
   if ((open ? open.kind : environment.kind) !== 'pro') return true
@@ -141,6 +149,11 @@ export async function refreshPrivateRegionalProjectAsset(options: {
       ? (await import('../core/pythonAssets')).sanitizePythonProjectAssets(next, admitted)
       : sanitizeProjectAssets(next, { regionalMaterials: admitted })
   assertProjectContentPreserved({ assets: next }, { assets: materials })
+  if (environment.programmingLanguage === 'python') {
+    const complete = open ?? await loadSanitizedProjectById(projectId, scope)
+    if (!complete || !isPythonProject(complete)) return 'kept'
+    await preparePintaProjectForTarget({ ...complete, assets: materials }, { namespace: scope.namespace, signal })
+  }
   const version =
     open && advanceLocalRevision(open, { ...open, assets: materials, updatedAt: Date.now() })
   const ownsEditor = () =>

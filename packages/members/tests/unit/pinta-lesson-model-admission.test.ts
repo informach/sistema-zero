@@ -102,9 +102,15 @@ test('escritor legado só preserva o seed existente; criação e alteração exi
   const controls = document(structuredClone(seed))
   controls.blocks[0]!.content.allowTools = ['fill']
   expect(() => assertPintaModelReferences(before, controls)).not.toThrow()
-  expect(() => assertPintaModelReferences(before, document({ ...seed, name: 'edição parcial' }))).toThrow('guardar o desenho completo')
-  expect(() => assertPintaModelReferences(document(null), document(seed))).toThrow('guardar o desenho completo')
-  expect(() => assertPintaModelReferences(before, document(null))).toThrow('guardar o desenho completo')
+  expect(() =>
+    assertPintaModelReferences(before, document({ ...seed, name: 'edição parcial' })),
+  ).toThrow('guardar o desenho completo')
+  expect(() => assertPintaModelReferences(document(null), document(seed))).toThrow(
+    'guardar o desenho completo',
+  )
+  expect(() => assertPintaModelReferences(before, document(null))).toThrow(
+    'guardar o desenho completo',
+  )
   expect(() => assertPintaModelReferences(before, document(model), [model])).not.toThrow()
   expect(before.blocks[0]?.content.initialAsset).toEqual(seed)
 })

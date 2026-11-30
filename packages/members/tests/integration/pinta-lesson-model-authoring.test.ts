@@ -291,13 +291,26 @@ test('página antiga não cria novo seed parcial pelo PATCH nem muda o CAS; auto
   try {
     const block = f.initial.document.blocks[0]
     if (!block) throw Error('Missing fixture block')
-    const response = await changeDraft(f.app, f.lessonId, { type: 'block', block: { ...block, content: { ...block.content, initialAsset: createLessonAsset('vector-background', 16, 'parcial') } } })
+    const response = await changeDraft(f.app, f.lessonId, {
+      type: 'block',
+      block: {
+        ...block,
+        content: {
+          ...block.content,
+          initialAsset: createLessonAsset('vector-background', 16, 'parcial'),
+        },
+      },
+    })
     expect(response.status).toBe(400)
     expect(await response.text()).toContain('guardar o desenho completo')
     expect((await readDraft(f.app, f.lessonId)).document).toEqual(f.initial.document)
     expect((await readDraft(f.app, f.lessonId)).revision).toBe(f.initial.revision)
     expect(f.requests).toEqual([])
     expect((await f.send()).status).toBe(200)
-    expect((await readDraft(f.app, f.lessonId)).document.blocks[0]?.content.initialAsset).toEqual(f.model)
-  } finally { f.close() }
+    expect((await readDraft(f.app, f.lessonId)).document.blocks[0]?.content.initialAsset).toEqual(
+      f.model,
+    )
+  } finally {
+    f.close()
+  }
 })
