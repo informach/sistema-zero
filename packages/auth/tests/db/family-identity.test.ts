@@ -17,6 +17,7 @@ import { z } from 'zod'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { GuardianVersionConflictError } from '../../src/domain/family/family.errors'
 import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/family-identity-backfill'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
@@ -28,6 +29,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
+import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import {
   auditLogs,
@@ -49,6 +51,7 @@ import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persisten
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
+import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -2415,5 +2418,247 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .set({ revokedAt: now })
       .where(eq(refreshTokenFamilies.id, sessionId))
     expect((await app.handle(request())).status).toBe(401)
+  })
+  test('autorização parental atual distingue progresso, consentimentos e pagador', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      payer = await newUser()
+    await current()
+      .db.insert(familyMembers)
+      .values({
+        familyId: home.family.id,
+        userId: payer,
+        permissions: ['manage_billing'],
+        startsAt: now,
+      })
+    const auth = new DrizzleGuardianAuthorizationRepository(current().db)
+    const guestSession = await parentSession(guest.userId),
+      payerSession = await parentSession(payer)
+    const request = {
+      actor: { userId: guest.userId, sessionId: guestSession.sessionId },
+      profileId: home.profileId,
+      permission: 'read_progress' as const,
+    }
+    expect((await auth.authorize(request, now)).allowed).toBe(true)
+    expect((await auth.authorize({ ...request, permission: 'manage_consents' }, now)).allowed).toBe(
+      false,
+    )
+    expect(
+      (
+        await auth.authorize(
+          { ...request, actor: { userId: payer, sessionId: payerSession.sessionId } },
+          now,
+        )
+      ).allowed,
+    ).toBe(false)
+    expect(
+      (
+        await auth.authorize(
+          { ...request, actor: { userId: home.principalId, sessionId: guestSession.sessionId } },
+          now,
+        )
+      ).allowed,
+    ).toBe(false)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      guardianUserId: guest.userId,
+      profileId: home.profileId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+      now,
+    })
+    expect((await auth.authorize(request, now)).allowed).toBe(false)
+  })
+
+  test('ponte parental usa dono legado só antes da custódia e preserva guarda durante recuperação', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      session = await parentSession(owner)
+    const auth = new DrizzleGuardianAuthorizationRepository(current().db)
+    const request = {
+      actor: { userId: owner, sessionId: session.sessionId },
+      profileId,
+      permission: 'manage_consents' as const,
+    }
+    const legacy = await auth.authorize(request, now)
+    expect(legacy.allowed).toBe(true)
+    expect(legacy.validUntil).toBe(new Date(now.getTime() + 2_000).toISOString())
+    await repository.preserveLegacyOwner(owner, profileId, now)
+    await current()
+      .db.update(profiles)
+      .set({
+        custodyKind: 'recovery_pending',
+        custodyInstitutionId: null,
+        custodyRegistrationId: null,
+        recoveryCaseId: randomUUID(),
+        familyId: null,
+      })
+      .where(eq(profiles.id, profileId))
+    expect((await auth.authorize(request, now)).allowed).toBe(true)
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, owner)))
+    expect((await auth.authorize(request, now)).allowed).toBe(false)
+  })
+
+  test('autorização parental limita validade pela prova e recusa SID revogado e autenticação futura', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, ['manage_consents'])
+    const session = await parentSession(guest.userId),
+      auth = new DrizzleGuardianAuthorizationRepository(current().db)
+    const request = {
+      actor: { userId: guest.userId, sessionId: session.sessionId },
+      profileId: home.profileId,
+      permission: 'manage_consents' as const,
+    }
+    const end = new Date(now.getTime() + 500)
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: end })
+      .where(eq(guardianAuthorities.id, guest.authorityId))
+    expect((await auth.authorize(request, now)).validUntil).toBe(end.toISOString())
+    expect((await auth.authorize(request, end)).allowed).toBe(false)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, session.sessionId))
+    expect((await auth.authorize(request, now)).allowed).toBe(false)
+    const future = await parentSession(home.principalId, Math.floor(now.getTime() / 1_000) + 1)
+    expect(
+      (
+        await auth.authorize(
+          { ...request, actor: { userId: home.principalId, sessionId: future.sessionId } },
+          now,
+        )
+      ).allowed,
+    ).toBe(false)
+  })
+
+  test('endpoint de autorização parental só aceita chamada S2S e não expõe prova ou pagador', async () => {
+    const home = await household(),
+      session = await parentSession(home.principalId)
+    const app = new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        guardianAuthorizationRoutes({
+          service: new ReadGuardianAuthorizationService(
+            new DrizzleGuardianAuthorizationRepository(current().db),
+            () => now,
+          ),
+          internalToken: 'family-http-test-internal-token',
+        }),
+      )
+    const body = {
+      actor: { userId: home.principalId, sessionId: session.sessionId },
+      profileId: home.profileId,
+      permission: 'manage_consents',
+    }
+    const request = (headers: Record<string, string>) =>
+      new Request('http://test/auth/internal/guardian-authorization', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify(body),
+      })
+    expect((await app.handle(request({}))).status).toBe(401)
+    expect((await app.handle(request(session.headers))).status).toBe(401)
+    const response = await app.handle(
+      request({ 'x-internal-token': 'family-http-test-internal-token' }),
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toEqual({
+      ...body,
+      allowed: true,
+      authorizationVersion: 1,
+      validUntil: new Date(now.getTime() + 2_000).toISOString(),
+    })
+  })
+  test('ponte legada não ignora guarda canônica revogada, restrita, vencida ou de outro principal', async () => {
+    const results: { reason: string; guardianAllowed: boolean; accessAllowed: boolean }[] = []
+    for (const reason of ['revoked', 'missing_permission', 'expired_proof', 'other_principal']) {
+      const home = await household(),
+        session = await parentSession(home.principalId)
+      const guest = reason === 'other_principal' ? await companion(home.profileId) : null
+      await current()
+        .db.update(profiles)
+        .set({ custodyKind: null, familyId: null })
+        .where(eq(profiles.id, home.profileId))
+      if (reason === 'revoked' || reason === 'other_principal')
+        await current()
+          .db.update(profileGuardians)
+          .set({ state: 'revoked', endsAt: now })
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, home.principalId),
+            ),
+          )
+      if (guest)
+        await current()
+          .db.update(profileGuardians)
+          .set({ role: 'principal' })
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, guest.userId),
+            ),
+          )
+      if (reason === 'missing_permission')
+        await current()
+          .db.update(profileGuardians)
+          .set({ permissions: ['read_progress'] })
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, home.principalId),
+            ),
+          )
+      if (reason === 'expired_proof')
+        await current()
+          .db.update(guardianAuthorities)
+          .set({ assessedAt: new Date(now.getTime() - 1_000), expiresAt: now })
+          .where(
+            and(
+              eq(guardianAuthorities.profileId, home.profileId),
+              eq(guardianAuthorities.userId, home.principalId),
+            ),
+          )
+      const guardian = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
+        {
+          actor: { userId: home.principalId, sessionId: session.sessionId },
+          profileId: home.profileId,
+          permission: 'manage_consents',
+        },
+        now,
+      )
+      const access = await new DrizzleAccessIdentityRepository(
+        current().db,
+        new DrizzleStudyAccessRepository(current().db),
+      ).scope(
+        {
+          actor: { ...actor(home.principalId), sessionId: session.sessionId },
+          profileId: home.profileId,
+          action: 'manage',
+        },
+        now,
+      )
+      results.push({
+        reason,
+        guardianAllowed: guardian.allowed,
+        accessAllowed: access.actorAllowed,
+      })
+    }
+    expect(results).toEqual(
+      ['revoked', 'missing_permission', 'expired_proof', 'other_principal'].map((reason) => ({
+        reason,
+        guardianAllowed: false,
+        accessAllowed: false,
+      })),
+    )
   })
 })

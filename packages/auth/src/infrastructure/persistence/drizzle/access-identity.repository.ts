@@ -11,6 +11,7 @@ import type { StudyAccessRepository } from '../../../domain/ports/study-access-r
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
+import { profileHasGuardianHistory } from './guardian-authority-state'
 import {
   familyAccounts,
   guardianAuthorities,
@@ -65,11 +66,12 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
     if (!session) return result()
     const claim = parseKidsSessionClaim(session.session.kidsContext)
     if (!claim || claim.sessionId !== actor.sessionId) return result()
-    const [profile] = await this.db
-      .select()
+    const [profileRow] = await this.db
+      .select({ profile: profiles, hasGuardianHistory: profileHasGuardianHistory() })
       .from(profiles)
       .where(and(eq(profiles.id, request.profileId), eq(profiles.status, 'active')))
       .limit(1)
+    const profile = profileRow?.profile
     if (
       !profile ||
       profile.custodyKind === 'recovery_pending' ||
@@ -148,7 +150,10 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
       allowed = true
     } else {
       // Ponte estrita: depois de custódia explícita, não ressuscitar pelo antigo account_user_id.
-      allowed = profile.custodyKind === null && profile.accountUserId === actor.actorId
+      allowed =
+        !profileRow?.hasGuardianHistory &&
+        profile.custodyKind === null &&
+        profile.accountUserId === actor.actorId
     }
     return result()
   }

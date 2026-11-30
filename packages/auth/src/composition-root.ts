@@ -22,6 +22,7 @@ import { ExchangeImpersonationTokenService } from './application/impersonation/e
 import { ImpersonationSessionValidator } from './application/impersonation/impersonation-session-validator'
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
 import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
+import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
@@ -68,6 +69,7 @@ import { DrizzleAuditLogRepository } from './infrastructure/persistence/drizzle/
 import { DrizzleBrowserSessionRepository } from './infrastructure/persistence/drizzle/browser-session.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
+import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
@@ -403,6 +405,10 @@ export async function createApplication(env: Env): Promise<Application> {
   }
 
   const server = createServer({
+    readGuardianAuthorization: new ReadGuardianAuthorizationService(
+      new DrizzleGuardianAuthorizationRepository(db),
+      () => new Date(),
+    ),
     readAccessIdentity: new ReadAccessIdentityService(
       new DrizzleAccessIdentityRepository(db, studyAccessRepository),
       () => new Date(),

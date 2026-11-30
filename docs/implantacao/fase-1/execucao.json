@@ -200,6 +200,14 @@
           "failed": 0,
           "assertions": 282,
           "qualification": "Leitor privado com prova vigente, paginação, guarda independente da associação financeira e revogação com SID aberto. Revisão independente sem novos achados. Rotas públicas ainda sem integração no main; não encerra P1-02."
+        },
+        {
+          "kind": "current_guardian_authorization_sql",
+          "passed": 67,
+          "failed": 0,
+          "assertions": 301,
+          "command": "bun test packages/auth/tests/db/family-identity.test.ts",
+          "qualification": "Consulta interna aditiva com sessão/prova/permissão atuais; reconhece preservação histórica sem inventar aceite. RED reproduziu bypass em quatro conflitos com custódia NULL; GREEN impede fallback na presença de qualquer histórico canônico. API Auth publicada antes da troca do consumidor Members; não encerra identidade nem fase."
         }
       ],
       "limitations": [

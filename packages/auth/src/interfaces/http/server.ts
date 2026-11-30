@@ -22,6 +22,7 @@ import type { CreateImpersonationTokenService } from '../../application/imperson
 import type { ExchangeImpersonationTokenService } from '../../application/impersonation/exchange-impersonation-token.service'
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
+import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
@@ -50,6 +51,7 @@ import { adminRoutes } from './routes/admin.routes'
 import { authRoutes } from './routes/auth.routes'
 import { browserRoutes } from './routes/browser.routes'
 import { desktopRoutes } from './routes/desktop.routes'
+import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { impersonationRoutes } from './routes/impersonation.routes'
 import { institutionLinksRoutes } from './routes/institution-links.routes'
@@ -60,6 +62,7 @@ import { staffRoutes } from './routes/staff.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
+  readGuardianAuthorization?: ReadGuardianAuthorizationService
   readAccessIdentity: ReadAccessIdentityService
   staffOperations?: StaffOperationsService
   browserSessions?: BrowserSessionService
@@ -238,6 +241,14 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.readGuardianAuthorization
+        ? guardianAuthorizationRoutes({
+            service: deps.readGuardianAuthorization,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
     .use(
       accessIdentityRoutes({
         service: deps.readAccessIdentity,

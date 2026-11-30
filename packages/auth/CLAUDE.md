@@ -838,3 +838,9 @@ A única mutação institucional S2S é `POST /auth/internal/institution-link-so
 `applySource` trava conta→perfil antes de gravar a projeção para serializar com exclusão/arquivamento. `check` e emissão de JWT continuam relendo o vínculo ativo; o contrato existente de renovação do JWT (até 15 minutos) permanece. Migrações 0029/0030 fazem a troca coordenada: links legados ativos viram pendentes, e o reconciliador Institutions entrega as fontes comprovadas. Executar junto das migrações 0012/0013 de Institutions e do Gateway novo; não usar binário antigo após a troca. IDs de perfil e produtos familiares são preservados.
 
 Prova SQL do protocolo: `TEST_DATABASE_URL=<banco isolado> bun test tests/db/institution-links.test.ts`. Métodos de semente de projeção existem somente em `tests/fakes/institution-link-projection.ts`, não no serviço/porta/repositório produtivo.
+
+## Autoridade parental atual (fase1, 30/11/2026)
+
+`POST /auth/internal/guardian-authorization` é S2S com token obrigatório, sem headers X-Auth-* públicos. Uma consulta valida SID parental atual, conta ativa sem intenção de exclusão, perfil ativo, permissão específica, guarda e prova vigente. Retorno mínimo ligado ao usuário/SID/perfil/permissão; validade máxima2s, limitada pela sessão, guarda e prova. `manage_consents` não decorre de `read_progress` nem de associação financeira. Recuperação mantém ações de responsáveis já autorizados; não libera sessão de estudo.
+
+A prova legada preserva método/finalidade/activationBasis originais: não equivale a novo aceite. A ponte pelo proprietário antigo exige custódia NULL **e ausência de qualquer histórico de guardião no perfil**. Revogação, permissão restrita, prova vencida ou outro principal não podem voltar ao antigo account_user_id. Essa cerca também vale em `/auth/internal/access-identity`. SQL67/301, incluindo RED/GREEN dos quatro conflitos.

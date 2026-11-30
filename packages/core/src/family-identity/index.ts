@@ -201,3 +201,39 @@ export const AgeAssuranceDecisionSchema = z
       })
   })
 export type AgeAssuranceDecision = Readonly<z.infer<typeof AgeAssuranceDecisionSchema>>
+
+/** Consulta interna de autoridade parental: não concede direitos comerciais nem delegação de estudo. */
+export const ParentProfileActorSchema = z
+  .strictObject({
+    userId: IdentityUuidSchema,
+    sessionId: IdentityUuidSchema,
+  })
+  .readonly()
+export type ParentProfileActor = z.infer<typeof ParentProfileActorSchema>
+export const GuardianAuthorizationRequestSchema = z
+  .strictObject({
+    actor: ParentProfileActorSchema,
+    profileId: IdentityUuidSchema,
+    permission: ProfileGuardianPermissionSchema,
+  })
+  .readonly()
+export type GuardianAuthorizationRequest = z.infer<typeof GuardianAuthorizationRequestSchema>
+export const GuardianAuthorizationDecisionSchema = z
+  .strictObject({
+    actor: ParentProfileActorSchema,
+    profileId: IdentityUuidSchema,
+    permission: ProfileGuardianPermissionSchema,
+    allowed: z.boolean(),
+    authorizationVersion: VersionSchema.nullable(),
+    validUntil: InstantSchema,
+  })
+  .superRefine((value, ctx) => {
+    if (value.allowed !== (value.authorizationVersion !== null))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['authorizationVersion'],
+        message: 'Versão incompatível com a decisão.',
+      })
+  })
+  .readonly()
+export type GuardianAuthorizationDecision = z.infer<typeof GuardianAuthorizationDecisionSchema>
