@@ -41,3 +41,7 @@ Estado: porta implementada com Blob do envelope completo e troca na transação 
 Reconhecer conteúdo integralmente igual é um no-op: não troca a raiz, não substitui a outra versão e não invalida bases observadas. A prova verifica que uma seleção feita antes desse reconhecimento ainda pode ser trocada.
 
 Primeira rodada 697ec64bf / 46343179317: 25 casos passaram e 11 provas novas pararam em comparação textual de JSON (ordem de kind/name), antes de concluir seus percursos. Os campos/arrays serão comparados integralmente como JSON; ordem de propriedades do objeto não é conteúdo autoral. O caso da dependência concorrente e o teto do escritor passaram. Formatação remota aplicada. Nova rodada integral obrigatória; ainda não há aceite da recuperação.
+
+Rodada 295198b31 / 46343473799: os 36 casos de base e recuperação passaram, incluindo todos os 13 novos. Nenhum campo nem ordem de array foi omitido das comparações. O runner indicou apenas formatação na prova; patch aplicado. Pinta e Members passaram nos tipos; demais consumidores ainda em andamento. A integração visual do host e o navegador real continuam pendentes.
+
+Fechamento da rodada 46343473799: 236 casos funcionais totais e os cinco typechecks (Pinta, Members, Member Shell, Kids, Admin) passaram. O workflow inteiro ficou em failure somente pela formatação da prova; não chamá-lo de verde. Patch exato aplicado antes da próxima fonte.

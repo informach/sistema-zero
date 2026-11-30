@@ -1,0 +1,25 @@
+# CT03 — fechamento da gravação da conta e do modelo inicial
+
+Estado: investigação/desenho, sem implementação ou ativação desta etapa. Não concluir CT03 com o leitor, codec, produtor ou cópia de entrega isolados. Toda carga pesada continua no GitHub.
+
+## Lacuna conferida no código
+
+O commit genérico de criações só lê e valida o manifesto quando isStudioFormat(tool). lesson-pinta passa pelo caminho antigo, com arquivo por revisão e PUT temporário; os campos verifiedFormatVersion/verifiedPartHashes do contrato antigo não são um atestado privado. Antes do escritor novo, conferir a reserva real, os bytes gzip, UTF8, documento inteiro e sua impressão, mantendo a origem temporária separada da cópia final que já não recebe PUT do navegador.
+
+## Conta
+
+Reutilizar a operação R2 condicional r2CreateObjectUgc, os codecs da oficina e o índice/reserva/commit existentes; não abrir outra fila causal da galeria pessoal. Uma chave final fixa e selada por revisão evita múltiplos objetos concorrentes para a mesma reserva. O BFF deve ler a cópia vencedora, validar documento/tamanho/impressão e conferir a intenção da reserva antes do commit interno autenticado. O commit público antigo não pode promover formato 8 sem essa confirmação. A conta precisa receber metadados que correspondam aos bytes efetivamente selados.
+
+O Members deve revalidar curso, bloco, perfil, público e revisão da reserva, com idempotência e quota transacionais. Commit já aceito retorna o recibo/índice vencedor antes de exigir o temporário, que pode ter sido limpo. Falhas e resposta perdida não apagam uma cópia aceita. Limpeza definitiva precisa respeitar revisão corrente/pending e a exclusão da conta. Leitores A aceitam origem histórica e final; escritor B usa só a final. A entrega de aula deve exigir a revisão confirmada final e copiar os bytes dessa origem.
+
+## Modelo inicial
+
+O arquivo precisa ser independente da conta pessoal do professor. Preferir objeto privado imutável endereçado por hash em learning/pinta-models, usando o mesmo codec e criação condicional do R2. A referência pequena inclui os dados conferidos no servidor; o DTO/cliente não transforma uma alegação de hash, raiz ou tamanho em prova. O serviço de autoria autoriza o bloco/draft e valida os bytes antes de aceitar uma referência nova. A leitura parte do bloco ou evidência já autorizado, nunca de uma chave arbitrária do navegador.
+
+Investigar os comandos de rascunho e o transporte de publicação existentes antes de fechar o contrato: o arquivo precisa acompanhar publicação entre ambientes, clones e leitura histórica sem depender do criador. O prefixo global por conteúdo permite compartilhar o mesmo objeto imutável entre cursos e públicos, com autorização pelo conteúdo que o referencia. Não usar criações pessoais como destino durável nem criar duplicações de cursos/conteúdo para testar.
+
+## Integração e prova
+
+Conectar produtor, marca confirmada, reabertura, conflito atômico, entrega e retomada ao host comum. Inspecionar todos os consumidores PintaAssetFromWire, inclusive professor/previous, evidências, maestria, vagas de arte e ao vivo. Documento grande deve continuar fora de HTTP/JSONB, com leitura privada direta e limite por codec. A fonte A precisa abrir a forma nova; a fonte B retira a escrita histórica do fluxo ativo e conserva somente leitores/guardas compatíveis.
+
+Provar no GitHub: PUT falho, arquivo ausente/cortado/futuro, revisão/dono/público trocados, temporário alterado, dois seals/commits, retry após temporário removido, quota e limpeza, reabertura sem armazenamento local e duas abas. A gravação falha não autoriza subir o estado antigo nem remontar por cima de uma edição viva sem preservá-la.

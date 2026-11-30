@@ -41,20 +41,24 @@ test('troca raiz e recuperação juntas; outra instância reabre as duas com pe�
     f = storage()
   const active = await f.port.seed(a)
   await f.port.rememberRecovery(b.json, active.basis)
-  expect((await pair(f.port)).map(documentValue)).toEqual(([a.json, b.json]).map(documentValue))
+  expect((await pair(f.port)).map(documentValue)).toEqual([a.json, b.json].map(documentValue))
   const other = await f.port.captureRecovery()
   if (!other) throw Error('Missing recovery')
   await f.port.swapRecovery(active.basis, other.basis)
-  expect((await pair(f.port)).map(documentValue)).toEqual(([b.json, a.json]).map(documentValue))
+  expect((await pair(f.port)).map(documentValue)).toEqual([b.json, a.json].map(documentValue))
   expect(await f.store.loadAssetById(a.rootId)).toBeNull()
   expect(await f.store.loadAssetById(a.sheet.id)).toBeNull()
   const reopened = storage(f.namespace)
-  expect((await pair(reopened.port)).map(documentValue)).toEqual(([b.json, a.json]).map(documentValue))
+  expect((await pair(reopened.port)).map(documentValue)).toEqual(
+    [b.json, a.json].map(documentValue),
+  )
   const current = await reopened.port.capture(),
     previous = await reopened.port.captureRecovery()
   if (!current || !previous) throw Error('Missing pair')
   await reopened.port.swapRecovery(current.basis, previous.basis)
-  expect((await pair(reopened.port)).map(documentValue)).toEqual(([a.json, b.json]).map(documentValue))
+  expect((await pair(reopened.port)).map(documentValue)).toEqual(
+    [a.json, b.json].map(documentValue),
+  )
 })
 
 test('documentos com os mesmos IDs conservam os conteúdos diferentes nas duas posições', async () => {
@@ -67,12 +71,12 @@ test('documentos com os mesmos IDs conservam os conteúdos diferentes nas duas p
   const file = await writePintaLessonDocument(root, [sheet])
   if (!file.ok) throw Error(file.reason)
   await f.port.replaceRemembering(file.json, active.basis)
-  expect((await pair(f.port)).map(documentValue)).toEqual(([file.json, a.json]).map(documentValue))
+  expect((await pair(f.port)).map(documentValue)).toEqual([file.json, a.json].map(documentValue))
   const current = await f.port.capture(),
     other = await f.port.captureRecovery()
   if (!current || !other) throw Error('Missing pair')
   await f.port.swapRecovery(current.basis, other.basis)
-  expect((await pair(f.port)).map(documentValue)).toEqual(([a.json, file.json]).map(documentValue))
+  expect((await pair(f.port)).map(documentValue)).toEqual([a.json, file.json].map(documentValue))
 })
 
 test('reconhecer um documento igual conserva a outra versão e suas bases observadas', async () => {
@@ -85,9 +89,9 @@ test('reconhecer um documento igual conserva a outra versão e suas bases observ
   if (!recovery) throw Error('Missing recovery')
   await f.port.rememberRecovery(b.json, active.basis)
   await f.port.replaceRemembering(a.json, active.basis)
-  expect((await pair(f.port)).map(documentValue)).toEqual(([a.json, b.json]).map(documentValue))
+  expect((await pair(f.port)).map(documentValue)).toEqual([a.json, b.json].map(documentValue))
   await f.port.swapRecovery(active.basis, recovery.basis)
-  expect((await pair(f.port)).map(documentValue)).toEqual(([b.json, a.json]).map(documentValue))
+  expect((await pair(f.port)).map(documentValue)).toEqual([b.json, a.json].map(documentValue))
 })
 
 test.each([
@@ -112,7 +116,7 @@ test.each([
     })
     await expect(f.port.replaceRemembering(c.json, active.basis)).rejects.toThrow('disk full')
     setIdbWriteGuard(null)
-    expect((await pair(f.port)).map(documentValue)).toEqual(([a.json, b.json]).map(documentValue))
+    expect((await pair(f.port)).map(documentValue)).toEqual([a.json, b.json].map(documentValue))
     expect(await f.store.loadAssetById(c.rootId)).toBeNull()
     expect(await f.store.loadAssetById(c.sheet.id)).toBeNull()
   } finally {
@@ -155,7 +159,7 @@ test('recuperação alterada sem trocar a raiz invalida a seleção antiga', asy
   if (!secondActive) throw Error('Missing active')
   await second.port.rememberRecovery(c.json, secondActive.basis)
   await expect(f.port.swapRecovery(active.basis, selected.basis)).rejects.toThrow('outra janela')
-  expect((await pair(f.port)).map(documentValue)).toEqual(([a.json, c.json]).map(documentValue))
+  expect((await pair(f.port)).map(documentValue)).toEqual([a.json, c.json].map(documentValue))
 })
 
 test.each([
@@ -197,7 +201,9 @@ test.each([
     else await second.port.rememberRecovery(d.json, current.basis)
     release()
     await expect(pending).rejects.toThrow('outra janela')
-    expect((await pair(f.port)).map(documentValue)).toEqual((target === 'active' ? [d.json, a.json] : [a.json, d.json]).map(documentValue))
+    expect((await pair(f.port)).map(documentValue)).toEqual(
+      (target === 'active' ? [d.json, a.json] : [a.json, d.json]).map(documentValue),
+    )
   } finally {
     release()
     Blob.prototype.text = original
@@ -242,13 +248,13 @@ test('entrada cortada, futura ou sem peças conserva o par e bases de outra inst
   )
   for (const json of ['{', JSON.stringify(future), JSON.stringify(missing)]) {
     await expect(f.port.replaceRemembering(json, active.basis)).rejects.toThrow()
-    expect((await pair(f.port)).map(documentValue)).toEqual(([a.json, b.json]).map(documentValue))
+    expect((await pair(f.port)).map(documentValue)).toEqual([a.json, b.json].map(documentValue))
   }
   const other = await f.port.captureRecovery(),
     second = storage(f.namespace)
   if (!other) throw Error('Missing recovery')
   await expect(second.port.swapRecovery(active.basis, other.basis)).rejects.toThrow('outra janela')
-  expect((await pair(f.port)).map(documentValue)).toEqual(([a.json, b.json]).map(documentValue))
+  expect((await pair(f.port)).map(documentValue)).toEqual([a.json, b.json].map(documentValue))
 })
 
 test('autoridade com escritor 8 não promove documento 9 pela porta de recuperação', async () => {
