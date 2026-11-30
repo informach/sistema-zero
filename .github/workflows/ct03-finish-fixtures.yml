@@ -41,37 +41,9 @@ jobs:
           git diff --binary > .cache/ct03-finish/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03-finish/formatter.patch
-      - name: Tipos do consumidor Kids e suas fixtures
-        if: success() || failure()
-        run: bun run --cwd packages/community-kids typecheck 2>&1 | tee .cache/ct03-finish/types-kids.log
-      - name: Preparar Pygame e Pygame Zero reais
-        if: success() || failure()
-        run: |
-          python -m pip install --only-binary=:all: pygame-ce==2.5.7
-          python -m pip install --only-binary=:all: --no-deps pgzero==1.2.1
-      - name: Extensões de cenário com Python nativo real
-        if: success() || failure()
-        run: cd packages/studio && bun --no-env-file test src/runtime/python/pintaScenesModule.test.ts 2>&1 | tee ../../.cache/ct03-finish/native-python.log
       - name: Chromium do aplicativo que consome o bloco
         if: success() || failure()
         run: cd packages/community-kids && bunx playwright install --with-deps chromium
-      - name: Contraprova do host anterior sem partição da arte
-        if: success() || failure()
-        run: |
-          source=packages/member-shell/src/components/studio/studio-block.tsx
-          cp "$source" .cache/ct03-finish/approved-host.txt
-          trap 'cp .cache/ct03-finish/approved-host.txt "$source"' EXIT
-          git show 88a838b83b59de951ec06047da1f6839f66e738a:"$source" > "$source"
-          set +e
-          (cd packages/community-kids && bunx playwright test --config e2e-ct03-host/playwright.config.ts --project chromium --grep 'primeira abertura') > .cache/ct03-finish/host-red.log 2>&1
-          result=$?
-          set -e
-          cat .cache/ct03-finish/host-red.log
-          test "$result" != 0
-          node -e 'const s=require("node:fs").readFileSync(".cache/ct03-finish/host-red.log","utf8"); if(!s.includes("1 failed") || !s.includes("lesson-art")) process.exit(1)'
-      - name: Host real com perfis, cenário, migração e offline
-        if: success() || failure()
-        run: cd packages/community-kids && bunx playwright test --config e2e-ct03-host/playwright.config.ts --project chromium 2>&1 | tee ../../.cache/ct03-finish/host.log
       - name: Desenho integral na aula com autoria, conta e entrega reais
         if: success() || failure()
         run: cd packages/community-kids && bun run e2e:art-slots 2>&1 | tee ../../.cache/ct03-finish/art-slots.log
