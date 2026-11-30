@@ -103,11 +103,11 @@ describe('o desenho entra no jogo', () => {
     expect(applyLessonArt(comDesenho, [vaga({ image: null })])).toBe(comDesenho)
   })
 
-  test('projeto Pro ou Python fica como está', () => {
+  test('o candidato também leva imagens para Pro e Python antes da admissão do destino', () => {
     const pro = { ...projeto(), kind: 'pro' } as unknown as Project
-    expect(applyLessonArt(pro, [vaga()])).toBe(pro)
+    expect(applyLessonArt(pro, [vaga()]).assets?.[0]?.source).toBe('lesson-art')
     const python = { ...projeto(), programmingLanguage: 'python' } as unknown as Project
-    expect(applyLessonArt(python, [vaga()])).toBe(python)
+    expect(applyLessonArt(python, [vaga()]).assets?.[0]?.source).toBe('lesson-art')
   })
 
   test('as animações do desenho viajam junto (o seletor por nome no bloco Animar sprite)', () => {

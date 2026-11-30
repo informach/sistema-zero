@@ -43,7 +43,7 @@ import { cn } from '../../lib/cn'
 import { dataUrlBase64ToBlob } from '../../lib/data-url'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
 import { loadLessonArt } from '../../lib/lesson-art-load'
-import { applyLessonArt, type LessonArtSlot } from '../../lib/lesson-art-slots'
+import { prepareLessonArt, lessonArtImageTargetLimits, type LessonArtSlot } from '../../lib/lesson-art-slots'
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
 import {
@@ -381,12 +381,15 @@ function LessonStudioBlockView({
   // no projeto que reabre (22/11/2026). Sem isso, recomeçar tirava o desenho dos materiais até a
   // próxima abertura, e o "Criar sprite" da criança não achava mais a imagem.
   const lessonArtRef = useRef<readonly LessonArtSlot[] | null>(null)
-  const withLessonArt = useCallback((project: Project): Project => {
-    const slots = lessonArtRef.current
-    return slots ? applyLessonArt(project, slots) : project
-  }, [])
   // O desenho de uma vaga de arte não chegou nesta abertura (o jogo abriu sem ele).
   const [artNote, setArtNote] = useState(false)
+  const withLessonArt = useCallback(async (project: Project): Promise<Project> => {
+    const slots = lessonArtRef.current
+    if (!slots) return project
+    const prepared = await prepareLessonArt(project, slots)
+    if (prepared.failed) setArtNote(true)
+    return prepared.project
+  }, [])
   const [seed, setSeed] = useState<Project | null>(null)
   const lessonRuntime = useLessonRuntime({
     project: seed,
@@ -523,7 +526,7 @@ function LessonStudioBlockView({
       local: () => studioMod.createLocalPersistenceAdapter().load(projectId),
       initial: { ...(content.initialProject as Project), id: projectId },
     })
-    setSeed(withLessonArt(project))
+    setSeed(await withLessonArt(project))
     setStudioVersion((version) => version + 1)
   }, [studioMod, projectId, content.initialProject, withLessonArt])
   // O conflito na subida (`resolveStudioConflict`). Num ref porque a fila guarda o callback e ele
@@ -619,19 +622,14 @@ function LessonStudioBlockView({
       // leitura começa JÁ, junto com a escolha da versão (review de 29/10/2026), e fica de fora
       // sem internet: o desenho da abertura anterior já está no projeto guardado.
       const artSlotsNow = sementeRef.current.artSlots
-      const artPromise =
-        artSlotsNow && lessonId && player?.viewerId && !resumeOffline
-          ? loadLessonArt(
-              () =>
-                apiGet<ArtSlotsView>(
-                  `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/art-slots`,
-                  undefined,
-                  { signal: admissionController.signal },
-                ),
-              undefined,
-              { viewerId: player.viewerId, signal: admissionController.signal },
-            )
-          : null
+      const artViewerId = player?.viewerId
+      const artPromise = artSlotsNow && lessonId && artViewerId && !resumeOffline
+        ? apiGet<ArtSlotsView>(
+            `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/art-slots`,
+            undefined,
+            { signal: admissionController.signal },
+          ).then(view => ({ ok: true as const, view }), (error: unknown) => ({ ok: false as const, error }))
+        : null
       let enqueuePrepared: (() => void) | undefined
       // A versão da CONTA entra antes de o editor montar (uma vez por rascunho): depois disto a
       // ordem de sempre, com o local primeiro, já abre a versão mais nova.
@@ -701,12 +699,30 @@ function LessonStudioBlockView({
       })
       if (!active) return
       if (artPromise) {
-        const art = await artPromise
+        const readArt = await artPromise
+        if (!active) return
+        const targetProject = project
+        const art = await loadLessonArt(async () => {
+          if (!readArt.ok) throw readArt.error
+          return readArt.view
+        }, undefined, {
+          viewerId: artViewerId ?? undefined,
+          signal: admissionController.signal,
+          raster: targetProject.programmingLanguage === 'python' ? 'png' : undefined,
+          imageLimits: targetProject.programmingLanguage === 'python'
+            ? (slot, prepared) => lessonArtImageTargetLimits(targetProject, slot, prepared)
+            : undefined,
+        })
         if (!active) return
         lessonArtRef.current = art.slots
         let tooBig = false
-        project = applyLessonArt(project, art.slots, { onTooBig: () => (tooBig = true) })
-        setArtNote(art.failed || tooBig)
+        const preparedArt = await prepareLessonArt(project, art.slots, {
+          onTooBig: () => (tooBig = true),
+          signal: admissionController.signal,
+        })
+        if (!active) return
+        project = preparedArt.project
+        setArtNote(art.failed || tooBig || preparedArt.failed)
       }
       if (admission && !resumeOffline)
         await confirmStudioLessonContext({
@@ -900,7 +916,7 @@ function LessonStudioBlockView({
       // apaga também partições de blocos/capa que o projeto inicial não possui.
       await handle.save()
       // Data de agora: o recomeço é a versão mais nova, também diante de outro computador.
-      const initial = withLessonArt({
+      const initial = await withLessonArt({
         ...(content.initialProject as Project),
         id: projectId,
         updatedAt: Date.now(),

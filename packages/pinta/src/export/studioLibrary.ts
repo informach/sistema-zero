@@ -61,6 +61,8 @@ import { bitmapToPngDataUrl } from './png'
 import { mapAtlasSourceSize, spritesheetSourceSize, tilesetSourceSize } from './portableImageData'
 import { importPintaJson } from './projectJson'
 import { buildStudioMapBundle, StudioMapBundleError } from './studioMapBundle'
+import { validateStudioPayloadSize } from './studioBridge'
+import { assertPintaImageDimensions } from '@sistemazero/core/studio/pinta-image'
 
 export { capturePintaAssetForImage, setPintaStorageNamespace } from '../state/persistence'
 export type { PintaPortableImage } from './portableImage'
@@ -760,7 +762,7 @@ export async function exportLoadedAssetForStudio(
 /** Full lesson closure already downloaded by an authorized host; never reads the personal gallery. */
 export async function exportLessonDocumentForStudio(
   json: string,
-  options: { signal?: AbortSignal } = {},
+  options: { signal?: AbortSignal; raster?: 'png'; limits?: PintaImageTargetLimits } = {},
 ): Promise<ExportForStudioResult> {
   options.signal?.throwIfAborted()
   const { readPintaLessonDocument } = await import('../assets/lesson')
@@ -771,7 +773,39 @@ export async function exportLessonDocumentForStudio(
     includeSceneMaps: true,
   })
   options.signal?.throwIfAborted()
-  return result
+  if (!result.ok || options.raster !== 'png') return result
+  try {
+    if (!options.limits) throw Error('O destino precisa informar o espaço da imagem.')
+    const source = pintaWorkshopBody(document.root)
+    if (!isLegacyWorkshopAsset(source)) {
+      if (!result.asset.regional) return { ok: false, reason: 'raster-failed' }
+      assertPintaImageDimensions(result.asset.width, result.asset.height, options.limits)
+      if (result.asset.dataUrl.length > options.limits.dataUrlChars) return { ok: false, reason: 'asset-too-big' }
+      return result
+    }
+    let selection: PintaImageRecipe['selection']
+    switch (source.kind) {
+      case 'pixel-sprite': case 'vector-sprite': selection = { kind: 'spritesheet' }; break
+      case 'tileset': case 'vector-tileset': selection = { kind: 'tileset' }; break
+      case 'pixel-background': case 'vector-background': selection = { kind: 'background' }; break
+      case 'tilemap': selection = { kind: 'map-world' }; break
+      default: return { ok: false, reason: 'raster-failed' }
+    }
+    const assets = document.assets.map(asset => pintaWorkshopBody(asset)).filter(isLegacyWorkshopAsset)
+    const byId = new Map(assets.map(asset => [asset.id, asset]))
+    const tilesets = source.kind === 'tilemap' ? collectMapTilesets(source, id => byId.get(id) ?? null) : []
+    const { deriveLoadedPintaImage } = await import('./portableImage')
+    const image = await deriveLoadedPintaImage(source, { version: selection.kind === 'map-world' ? 2 : 1, algorithm: 'pinta-image-1', drawingId: source.id, selection, scale: 1 }, options.limits, { assets, tilesets, signal: options.signal })
+    options.signal?.throwIfAborted()
+    // The existing map-world derivation embeds every linked destination in the PNG itself.
+    const { maps: _maps, ...canonical } = result.asset
+    const asset = { ...canonical, dataUrl: image.dataUrl, width: image.derivation.output.width, height: image.derivation.output.height }
+    const size = validateStudioPayloadSize(asset)
+    return size === 'ok' ? { ok: true, asset } : { ok: false, reason: size }
+  } catch {
+    options.signal?.throwIfAborted()
+    return { ok: false, reason: 'raster-failed' }
+  }
 }
 
 async function exportResolvedForStudio(

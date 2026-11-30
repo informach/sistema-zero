@@ -1,6 +1,7 @@
+import type { PintaImageTargetLimits } from '@sistemazero/core/studio/pinta-image'
 import type { FetchLike } from './creations-cloud'
 import type { LessonArtImage, LessonArtSlot } from './lesson-art-slots'
-import { loadPintaLessonDelivery } from './pinta-lesson-document'
+import { decodePintaLessonSeed, loadPintaLessonDelivery } from './pinta-lesson-document'
 import type { ArtSlotsView } from './types'
 
 /**
@@ -15,22 +16,24 @@ export interface LessonArtLoad {
   failed: boolean
 }
 
-export type LessonArtConvert = (wire: unknown) => Promise<LessonArtImage | null>
+interface LessonArtConvertOptions {
+  signal?: AbortSignal
+  raster?: 'png'
+  limits?: PintaImageTargetLimits
+}
+export type LessonArtConvert = (wire: unknown, options?: LessonArtConvertOptions) => Promise<LessonArtImage | null>
 
-/** A conversão de verdade (navegador): o desenho guardado → `PintaAsset` → imagem do Estúdio. */
-export const convertPintaWire: LessonArtConvert = async (wire) => {
-  const [{ pintaAssetFromWire }, { exportLoadedAssetForStudio }] = await Promise.all([
-    import('@sistemazero/pinta/assets'),
-    import('@sistemazero/pinta/studio-library'),
-  ])
-  const asset = pintaAssetFromWire(wire)
-  if (!asset) return null
-  const result = await exportLoadedAssetForStudio(asset)
-  if (!result.ok) return null
-  return result.asset
+/** Historical single assets enter the same complete-document codec and exporter. */
+export const convertPintaWire: LessonArtConvert = async (wire, options = {}) => {
+  const document = await decodePintaLessonSeed(wire)
+  options.signal?.throwIfAborted()
+  const { exportLessonDocumentForStudio } = await import('@sistemazero/pinta/studio-library')
+  const result = await exportLessonDocumentForStudio(document.json, options)
+  return result.ok ? result.asset : null
 }
 
-interface LessonArtLoadOptions {
+interface LessonArtLoadOptions extends LessonArtConvertOptions {
+  imageLimits?(slot:Pick<LessonArtSlot,'name'|'mode'|'replaces'>,prepared:readonly LessonArtSlot[]):PintaImageTargetLimits
   viewerId?: string
   signal?: AbortSignal
   request?: FetchLike
@@ -43,7 +46,7 @@ async function convertCompleteSlot(
   if (!options.viewerId) throw Error('O perfil precisa ser conferido antes de abrir o desenho.')
   const document = await loadPintaLessonDelivery(slot, { userId: options.viewerId }, options)
   const { exportLessonDocumentForStudio } = await import('@sistemazero/pinta/studio-library')
-  const result = await exportLessonDocumentForStudio(document.json, { signal: options.signal })
+  const result = await exportLessonDocumentForStudio(document.json, { signal: options.signal, raster: options.raster, limits: options.limits })
   return result.ok ? result.asset : null
 }
 
@@ -74,7 +77,10 @@ export async function loadLessonArt(
     const asset = slot.asset
     const native =
       typeof asset === 'object' && 'kind' in asset && asset.kind === 'pinta-lesson-delivery'
-    const image = await (native ? convertCompleteSlot(slot, options) : convert(asset)).catch(() => {
+    const image = await (async () => {
+      const conversion = { ...options, limits: options.imageLimits?.(base(slot), slots) ?? options.limits }
+      return native ? convertCompleteSlot(slot, conversion) : convert(asset, conversion)
+    })().catch(() => {
       if (options.signal?.aborted) throw options.signal.reason
       return null
     })
