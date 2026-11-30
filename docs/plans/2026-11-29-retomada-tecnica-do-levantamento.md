@@ -205,3 +205,12 @@ As correções foram incorporadas na CT05, fonte 47203814630cee0cd3663b37aaeb649
 Na CT03, a rodada 46337450756 passou integralmente na fonte 43890a3ba: 95 casos (71 base/host/transporte, 3 referência, 11 HTTP e 10 SQL), formatação e tipos Pinta, Members, Member Shell, Kids e Admin. As duas contraprovas SQL falharam antes da correção, em 46336990136 (8 antigos verdes, 2 novos vermelhos). Agora o protocolo existente retém a cópia exata junto da entrega/evidência e devolve o recibo vencedor nos retries, sem migration nem protocolo paralelo. A fonte 2449fe1e1 incorpora as correções de sessão. Ainda faltam serviço de entrega e bordas, autoria inicial, produtor/recuperação completos e leitores/retomada. Sem ativação CT03.
 
 Mantidas as campanhas e as abas originais. Instalações, suítes, tipos, compilação e renderização somente no GitHub; LG03/conteúdo e LG10/Arquipélago permanecem ao final.
+
+
+### Acompanhamento — 30/11, 02:34 UTC (29/11 em São Paulo)
+
+A candidata CT01/CT02 89dc7eeae passou na qualificação 46340081045, com 160 casos funcionais e tipos Member Shell/Admin. O narrowing da asserção de tokens foi corrigido após o typecheck da CT05 apontar string opcional; os dois workflows agora verificam esse consumidor. CI completo 46340086779 em andamento e plano 46340086531 aprovado. A CT05 7a1ef7ca1 incorpora essa correção; seu job técnico passou em 46340085576, com prova do artefato ainda rodando, CI 46340094343 em andamento e plano 46340092960 aprovado. Sem merge, variável ou implantação.
+
+Na CT03, a fonte 772d3432b tem serviço, bordas Members/BFF, rotas dos dois apps e gateway. Na rodada 46340549852 passaram oito casos de envio nativo, dez de regressão da galeria, 72 de BFF/configuração/HMAC e os 11 SQL. O formato do runner foi aplicado; a etapa de tipos Members falhou e seu diagnóstico precisa ser lido antes de qualificar a nova fonte. O produtor de rascunho completo está em implementação, ainda sem uso na interface. Autoria, recuperação completa, consumidores e retomada permanecem pendentes.
+
+Consulta de produção em 02:33 UTC: staged=null, deployments de Community/Kids, Members/Auth/Admin e campanhas inalterados; main permanece f45209fca. Não iniciar a origem CT04 antes de concluir a primeira onda. A sessão Kids ainda pede login; a aba original do Pinta continua preservada.

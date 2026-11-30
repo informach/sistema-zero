@@ -20,12 +20,14 @@ seed é condicional: uma raiz já existente vence o modelo, inclusive entre duas
 
 ## Passos
 
-- [ ] Escrever as provas com namespace isolado por caso e a autoridade real, usando o transporte IndexedDB descartável já existente nos testes. Asserções verificam documentos e preservação, não contadores do mock.
-- [ ] Implementar a porta sobre o snapshot e applyAssetTransitions existentes, sem abrir outro banco ou caminho de escrita.
-- [ ] Garantir que duas sementes concorrentes devolvam a mesma raiz vencedora, com todas as dependências.
-- [ ] Editar só uma dependência por outra instância e recusar replace com base anterior, preservando a edição nova.
-- [ ] Simular falha na gravação do metadado; raiz e desenhos anteriores devem continuar iguais.
-- [ ] Reabrir por outra instância, adotar um legado explicitamente e confirmar o isolamento entre namespaces.
-- [ ] Rodar provas, tipos e Biome exclusivamente no GitHub; aplicar patch exato de formatação se necessário e requalificar.
+- [x] Escrever as provas com namespace isolado por caso e a autoridade real, usando o transporte IndexedDB descartável já existente nos testes. Asserções verificam documentos e preservação, não contadores do mock.
+- [x] Implementar a porta sobre o snapshot e applyAssetTransitions existentes, sem abrir outro banco ou caminho de escrita.
+- [x] Garantir que duas sementes concorrentes devolvam a mesma raiz vencedora, com todas as dependências.
+- [x] Editar só uma dependência por outra instância e recusar replace com base anterior, preservando a edição nova.
+- [x] Simular falha na gravação do metadado; raiz e desenhos anteriores devem continuar iguais.
+- [x] Reabrir por outra instância, adotar um legado explicitamente e confirmar o isolamento entre namespaces.
+- [x] Rodar provas, tipos e Biome exclusivamente no GitHub; aplicar patch exato de formatação se necessário e requalificar.
 
 Não concluir a CT03 por esta porta. Transporte de conta/entrega, autoria e consumidores ainda precisam acompanhar o documento completo.
+
+Base concluída e qualificada: 3f8747bc4 / 46332341799, incorporada na rodada integral 43890a3ba / 46337450756. A porta não substitui a recuperação completa de conflitos do host.

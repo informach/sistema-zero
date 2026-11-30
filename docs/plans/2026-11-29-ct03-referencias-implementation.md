@@ -43,3 +43,5 @@ O snapshot pequeno contém requestId, copyGeneration, revisão de conteúdo do b
 - [ ] Provar criação, salvamento, reabertura em outro contexto, edição, entrega imutável e retomada no navegador do GitHub, incluindo falha e duas abas. Publicar pelo controlador canônico e conferir produção sem render pesado local.
 
 CT03 só encerra com esse percurso completo em produção. A existência do codec, do editor ou do transporte isoladamente não equivale à entrega.
+
+Serviço e bordas implementados em 772d3432b / 46340549852: 8 casos de entrega e 72 de BFF/configuração/HMAC passaram, além dos 11 SQL. Formatação indicada pelo runner foi aplicada; há erro de tipos no Members a inspecionar quando seu recibo estiver disponível. A interface ainda não usa o novo envio. Não marcar esta etapa como concluída nem ativada.

@@ -20,11 +20,11 @@ Não atualizar a base da edição apenas por uma leitura de fundo. A troca da ra
 
 ## Ordem
 
-- [ ] Ler os testes públicos existentes de PintaLesson e manter seu contrato de memória, isolamento, semeadura, handle, erro e StrictMode.
-- [ ] Estender a persistência de memória tipada e o boot para o documento completo, com recusa inteira de entrada inválida.
-- [ ] Acrescentar handle de captura completa e aviso de revisão confirmada para todos os ramos do EditorScreen.
-- [ ] Conservar o limite antigo enquanto o escritor novo não estiver qualificado. O leitor de rollback precisa saber abrir o documento regional antes da promoção do escritor.
-- [ ] Provar fonte inicial com peças, regiões/regras e projeção, flush falho, semeadura que preserva rascunho e captura cuja raiz não é a dependência mais recente.
+- [x] Ler os testes públicos existentes de PintaLesson e manter seu contrato de memória, isolamento, semeadura, handle, erro e StrictMode.
+- [x] Estender a persistência de memória tipada e o boot para o documento completo, com recusa inteira de entrada inválida.
+- [x] Acrescentar handle de captura completa e aviso de revisão confirmada para todos os ramos do EditorScreen.
+- [x] Conservar o limite antigo enquanto o escritor novo não estiver qualificado. O leitor de rollback precisa saber abrir o documento regional antes da promoção do escritor.
+- [x] Provar fonte inicial com peças, regiões/regras e projeção, flush falho, semeadura que preserva rascunho e captura cuja raiz não é a dependência mais recente.
 - [ ] Integrar conflito e captura da edição viva sem perder o que foi desenhado durante uma gravação.
 - [ ] Rodar testes e tipos no GitHub e qualificar a montagem do editor em navegador remoto.
 
@@ -37,3 +37,5 @@ O transporte deve receber o JSON canônico já produzido, sem stringificar uma s
 Documentos legados de um asset conservam sua impressão v1 calculada pelo mesmo pintaAssetToWire, para não invalidar entregas históricas. Documentos completos novos usam uma regra versionada que cobre o grafo; nomes e relógios de assets são metadados, enquanto nomes/propriedades de objetos, IDs/referências, regras, projeção e conteúdo são autoria. Não remover genericamente todo campo name ou id em profundidade.
 
 A entrega e o modelo inicial continuam exigindo cópia imutável, validação do arquivo e autorização próprias do bloco; uma referência de criação sozinha não prova que o documento é válido. Inspecionar os contratos existentes de GalleryDelivery/Creations e suas provas de armazenamento antes de reutilizá-los. Não confiar em chaves R2 ou alegações de formato fornecidas pelo cliente.
+
+Base de editor qualificada em 878b1f00b / 46334782606 e 43890a3ba / 46337450756. Captura completa, StrictMode, regras/regiões, projeções e falhas locais passaram. Recuperação integral e navegador do fluxo completo continuam pendentes. Não há ativação do escritor 8.

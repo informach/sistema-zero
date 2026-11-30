@@ -91,11 +91,11 @@ Entregas exclusivamente técnicas avançam primeiro, sem esperar LG03 ou LG10. L
 
 | ID / ordem | Funcionalidade | Falta confirmada | Entrega necessária |
 | --- | --- | --- | --- |
-| CT01 — primeira onda | Criança editar o apelido público | Integrada no PR304; revisão acrescentou dois casos a corrigir/qualificar (telefone sem apelido e sessão com cache); sem produção | Integrar e qualificar Auth/Kids/renovação de sessão; publicar preservando nome privado e certificados |
+| CT01 — primeira onda | Criança editar o apelido público | Fonte 89dc7eeae no PR304; 160 provas dirigidas e tipos aprovados em 46340081045; CI completo em andamento, sem produção | Integrar e qualificar Auth/Kids/renovação de sessão; publicar preservando nome privado e certificados |
 | CT02 — primeira onda | Gerador de voz com concorrência adequada | Correção para 4 integrada no PR 304 e qualificada; produção ainda usa 8 | Integrar, qualificar concorrência/429/retomada e publicar código; sem produzir aulas |
-| CT03 — implementação | Pinta regional nos blocos de aula | Editor/captura/transporte qualificados na base 878b1f00b (71 testes e tipos de quatro consumidores); entrega imutável/conta/retomada em implementação | Completar editor, persistência, conta, reabertura, entrega e retomada com dependências regionais; provar com fixtures técnicas |
+| CT03 — implementação | Pinta regional nos blocos de aula | Base 43890a3ba qualificada (95 casos e cinco typechecks); serviço/rotas/SQL de entrega com provas funcionais verdes, tipos pendentes; produtor/conta/retomada em implementação | Completar editor, persistência, conta, reabertura, entrega e retomada com dependências regionais; provar com fixtures técnicas |
 | CT04 — entrega técnica | Exemplos grandes atuais e medição para a equipe em produção | Três arquivos publicados e conferidos no CDN pela rodada 46326984038; origem dos apps ainda não ativada | Publicar/conferir artefatos e configurar os caminhos existentes; manter a restrição de equipe |
-| CT05 — correção em curso | Medidor de texturas da página existente | Correção, artefato e CI completo 13/13 verdes em 8bc157807; precisa incorporar a revisão CT01 antes da promoção; sem produção | Integrar o manifesto qualificado, publicar o artefato novo e promover o medidor canônico junto da CT04 |
+| CT05 — correção em curso | Medidor de texturas da página existente | Fonte 7a1ef7ca1 incorpora as correções finais da CT01; qualificação técnica e plano verdes, artefato/CI completo em andamento; sem ativação | Integrar o manifesto qualificado, publicar o artefato novo e promover o medidor canônico junto da CT04 |
 
 O fechamento do mundo regional da oficina livre nas LG04/LG05 não incluiu o bloco de aula CT03. A qualificação simulada LG09 não entregou a infraestrutura de produção CT04 nem corrigiu o medidor CT05. Essas lacunas técnicas não dependem da criação de aulas ou do Arquipélago.
 
@@ -359,3 +359,12 @@ As correções foram incorporadas na CT05, fonte 47203814630cee0cd3663b37aaeb649
 Na CT03, a rodada 46337450756 passou integralmente na fonte 43890a3ba: 95 casos (71 base/host/transporte, 3 referência, 11 HTTP e 10 SQL), formatação e tipos Pinta, Members, Member Shell, Kids e Admin. As duas contraprovas SQL falharam antes da correção, em 46336990136 (8 antigos verdes, 2 novos vermelhos). Agora o protocolo existente retém a cópia exata junto da entrega/evidência e devolve o recibo vencedor nos retries, sem migration nem protocolo paralelo. A fonte 2449fe1e1 incorpora as correções de sessão. Ainda faltam serviço de entrega e bordas, autoria inicial, produtor/recuperação completos e leitores/retomada. Sem ativação CT03.
 
 Mantidas as campanhas e as abas originais. Instalações, suítes, tipos, compilação e renderização somente no GitHub; LG03/conteúdo e LG10/Arquipélago permanecem ao final.
+
+
+### Acompanhamento — 30/11, 02:34 UTC (29/11 em São Paulo)
+
+A candidata CT01/CT02 89dc7eeae passou na qualificação 46340081045, com 160 casos funcionais e tipos Member Shell/Admin. O narrowing da asserção de tokens foi corrigido após o typecheck da CT05 apontar string opcional; os dois workflows agora verificam esse consumidor. CI completo 46340086779 em andamento e plano 46340086531 aprovado. A CT05 7a1ef7ca1 incorpora essa correção; seu job técnico passou em 46340085576, com prova do artefato ainda rodando, CI 46340094343 em andamento e plano 46340092960 aprovado. Sem merge, variável ou implantação.
+
+Na CT03, a fonte 772d3432b tem serviço, bordas Members/BFF, rotas dos dois apps e gateway. Na rodada 46340549852 passaram oito casos de envio nativo, dez de regressão da galeria, 72 de BFF/configuração/HMAC e os 11 SQL. O formato do runner foi aplicado; a etapa de tipos Members falhou e seu diagnóstico precisa ser lido antes de qualificar a nova fonte. O produtor de rascunho completo está em implementação, ainda sem uso na interface. Autoria, recuperação completa, consumidores e retomada permanecem pendentes.
+
+Consulta de produção em 02:33 UTC: staged=null, deployments de Community/Kids, Members/Auth/Admin e campanhas inalterados; main permanece f45209fca. Não iniciar a origem CT04 antes de concluir a primeira onda. A sessão Kids ainda pede login; a aba original do Pinta continua preservada.
