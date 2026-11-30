@@ -162,6 +162,15 @@ export interface ProviderNotificationEntry {
   chargeId: string
   /** Presente quando a cobrança é um ciclo de assinatura (recorrência). */
   subscriptionId?: string
+  /** Candidate from authenticated token details; never payment authority by itself. */
+  localReference?: string
+  referenceConflict?: true
+}
+
+export interface ProviderSubscriptionNotificationEntry {
+  subscriptionId: string
+  localReference?: string
+  referenceConflict?: true
 }
 
 /** Resultado da resolução de um token de notificação (cobranças afetadas). */
@@ -174,6 +183,8 @@ export interface ProviderNotification {
    * caminho recorrente) e cai em `chargeIds` apenas como compatibilidade.
    */
   entries?: ProviderNotificationEntry[]
+  /** Parent identities also appear in notifications without a charge entry. */
+  subscriptions?: ProviderSubscriptionNotificationEntry[]
 }
 
 // ── Assinaturas (recorrência via cartão, API Cobranças) ──────────────────────

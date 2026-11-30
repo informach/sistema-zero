@@ -1,7 +1,6 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: any */
 import type {
   ProviderChargeStatus,
-  ProviderNotificationEntry,
   ProviderSubscription,
   ProviderSubscriptionCharge,
   ProviderSubscriptionStatus,
@@ -384,51 +383,7 @@ function cardPaidAtRaw(data: any): unknown {
   return last?.created_at ?? last?.date
 }
 
-/** Normaliza a lista de eventos de um `GET /notification/:token` (tolera variações). */
-function notificationList(raw: any): any[] {
-  const data = raw?.data ?? raw
-  return Array.isArray(data) ? data : Array.isArray(data?.notifications) ? data.notifications : []
-}
-
-/**
- * Extrai os `charge_id` afetados de um `GET /notification/:token`. A resposta é
- * um histórico de eventos; cada um aponta uma cobrança via `identifiers.charge_id`
- * (formato a confirmar no sandbox — toleramos variações). Mantido para o caminho
- * de boleto/cartão avulso; ciclos de assinatura usam `parseNotificationEntries`.
- */
-export function parseNotification(raw: any): string[] {
-  const ids = new Set<string>()
-  for (const entry of notificationList(raw)) {
-    const id = entry?.identifiers?.charge_id ?? entry?.charge_id
-    if (id != null) ids.add(String(id))
-  }
-  return [...ids]
-}
-
-/**
- * Extrai as entradas (cobrança + assinatura-pai, quando houver) de um
- * `GET /notification/:token`. Um ciclo de assinatura traz `identifiers.charge_id`
- * **e** `identifiers.subscription_id`; cobrança avulsa traz só `charge_id`. O
- * handler usa `subscriptionId` para rotear ao caminho recorrente. Defensivo:
- * confirme os nomes exatos no sandbox.
- */
-export function parseNotificationEntries(raw: any): ProviderNotificationEntry[] {
-  const seen = new Set<string>()
-  const entries: ProviderNotificationEntry[] = []
-  for (const entry of notificationList(raw)) {
-    const chargeId = entry?.identifiers?.charge_id ?? entry?.charge_id
-    if (chargeId == null) continue
-    const subscriptionRaw =
-      entry?.identifiers?.subscription_id ?? entry?.subscription_id ?? undefined
-    const subscriptionId = subscriptionRaw != null ? String(subscriptionRaw) : undefined
-    // Dedup por (charge, subscription) — o mesmo par pode repetir no histórico.
-    const key = `${chargeId}:${subscriptionId ?? ''}`
-    if (seen.has(key)) continue
-    seen.add(key)
-    entries.push({ chargeId: String(chargeId), subscriptionId })
-  }
-  return entries
-}
+export { parseNotification, parseNotificationEntries } from './efi-notification.mapper'
 
 /**
  * Mapeia o status de uma ASSINATURA da Efí para o nosso vocabulário.

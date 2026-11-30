@@ -157,7 +157,7 @@ export class EfiCobrancasClient {
 
   /** A Efí POSTa um TOKEN ao `notification_url`; aqui buscamos o histórico de status. */
   getNotification(token: string): Promise<any> {
-    return this.request('GET', `/notification/${token}`)
+    return this.request('GET', `/notification/${encodeURIComponent(token)}`)
   }
 
   // ── Assinaturas (recorrência) ─────────────────────────────────────────────

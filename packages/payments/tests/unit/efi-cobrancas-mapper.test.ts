@@ -203,4 +203,19 @@ describe('efi-cobrancas.mapper', () => {
     expect(entries).toContainEqual({ chargeId: '10', subscriptionId: '500' })
     expect(entries).toContainEqual({ chargeId: '11', subscriptionId: undefined })
   })
+
+  test('notification identity recovery retains one bounded local reference and refuses conflicting history', () => {
+    const localReference = '4edf0c09-21fd-4483-868e-4cb3a81db922'
+    const entries = parseNotificationEntries({
+      data: [
+        { identifiers: { charge_id: 10 }, custom_id: null },
+        { identifiers: { charge_id: 10 }, custom_id: localReference },
+        { identifiers: { charge_id: 11 }, custom_id: localReference },
+        { identifiers: { charge_id: 11 }, custom_id: 'another-reference' },
+      ],
+    })
+    expect(entries[0]).toMatchObject({ chargeId: '10', localReference })
+    expect(entries[1]).toMatchObject({ chargeId: '11', referenceConflict: true })
+    expect(entries[1]).not.toHaveProperty('localReference')
+  })
 })

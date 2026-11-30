@@ -38,8 +38,6 @@ import {
   parseCreatePlanResponse,
   parseCreateSubscriptionResponse,
   parseDetailCharge,
-  parseNotification,
-  parseNotificationEntries,
   parseOneStepCardResponse,
   parseOneStepResponse,
   parseSubscriptionCharges,
@@ -50,6 +48,7 @@ import {
   parseCreatedPix,
   parseCreatedSubscription,
 } from './efi-creation-observation'
+import { parseProviderNotification } from './efi-notification.mapper'
 import { readCardRefundObservation } from './refund-observation'
 
 /** Defaults aplicados às cobranças de boleto quando não vierem na requisição. */
@@ -259,11 +258,13 @@ export class EfiPaymentGateway implements PaymentGateway {
   async getNotification(token: string): Promise<ProviderNotification> {
     const client = this.requireCobrancas()
     try {
+      if (!/^[a-zA-Z0-9_-]{1,256}$/.test(token)) throw new ProviderCreationEvidenceError()
       const raw = await client.getNotification(token)
       // `entries` carrega a assinatura-pai (ciclos recorrentes); `chargeIds` mantém
       // a semântica antiga (compat. boleto/cartão avulso).
-      return { chargeIds: parseNotification(raw), entries: parseNotificationEntries(raw) }
+      return parseProviderNotification(raw)
     } catch (error) {
+      if (error instanceof ProviderCreationEvidenceError) throw error
       throw toEfiGatewayError(error)
     }
   }

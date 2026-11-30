@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { ProviderCreationEvidenceError } from '../../src/domain/ports/provider-creation-observation'
 import { SubscriptionActivationRejectedError } from '../../src/domain/subscription/activation-rejected.error'
 import { Money } from '../../src/domain/value-objects/money'
 import type { EfiClient } from '../../src/infrastructure/gateways/efi/efi.client'
@@ -385,5 +386,40 @@ describe('EfiPaymentGateway.createCardCharge', () => {
   test('sem cliente Cobranças configurado → erro claro', async () => {
     const gw = new EfiPaymentGateway(mockClient({}))
     await expect(gw.createCardCharge(cardInput)).rejects.toBeInstanceOf(EfiGatewayError)
+  })
+
+  test('notification GET validates its opaque token before the network and keeps parent identity candidates', async () => {
+    let reads = 0
+    const gateway = new EfiPaymentGateway(
+      mockClient({}),
+      mockCobrancas({
+        getNotification: async () => {
+          reads++
+          return {
+            code: 200,
+            data: [
+              { type: 'subscription', identifiers: { subscription_id: 81 }, custom_id: PAYMENT_ID },
+            ],
+          }
+        },
+      }),
+    )
+    for (const token of [
+      '',
+      '../charge/391',
+      '%2e%2e',
+      '.',
+      'token?query=1',
+      'line\ncontrol',
+      'x'.repeat(257),
+    ])
+      await expect(gateway.getNotification(token)).rejects.toBeInstanceOf(
+        ProviderCreationEvidenceError,
+      )
+    expect(reads).toBe(0)
+    expect(
+      (await gateway.getNotification('7dd52fed-3d0a-42c8-b3fb-fc24f1d75303')).subscriptions,
+    ).toEqual([{ subscriptionId: '81', localReference: PAYMENT_ID }])
+    expect(reads).toBe(1)
   })
 })
