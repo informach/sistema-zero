@@ -28,3 +28,9 @@ A revisão posterior acrescenta vínculo explícito à abertura no host para ret
 4. Conferir nuvem, entrega, reabertura em contexto vazio, revisão e progresso com esses materiais. Manter a distribuição Python exata e o anúncio da capacidade regional exigido pelo runtime existente.
 5. Qualificar o percurso em Chromium remoto com execução JavaScript e Python. Auditar importação, restauração e os escritores históricos; manter leitores/recuperação compatíveis, com uma única implementação ativa nova.
 6. Incorporar main e campanhas atuais, exigir os 13 grupos de CI e plano de configuração na fonte/árvore exatas e promover pelo workflow canônico. Implantar leitores compatíveis antes da ativação do escritor. Members/Auth juntos quando houver backend; conferir serviços e SHAs. LG03 depende de conteúdo e fica no final; LG10/Arquipélago fica por último.
+
+## Preparação do armazenamento por abertura
+
+O helper único lesson-studio-draft.ts recebe o armazenamento capturado da abertura. Produtor, preparação offline/nuvem, cópia da conta, troca de versões e resolução de conflito conservam esse namespace, sem consultar o namespace global do Estúdio. O produtor copia o namespace antes de ser enfileirado. O contrato histórico sem argumento mantém o banco padrão até o host migrar os dados; não há seletor de implementação na interface.
+
+Duas provas novas usam IndexedDB real emulado com bancos distintos e o mesmo id de projeto: trocar o perfil global não muda o produtor pendente; cópia da conta, recuperação offline e troca/conflito escrevem apenas no banco capturado. As regressões da fila e dos documentos antigos acompanham a rodada. Esta alteração prepara o contrato, ainda não troca o banco usado pelo host nem migra dados reais.

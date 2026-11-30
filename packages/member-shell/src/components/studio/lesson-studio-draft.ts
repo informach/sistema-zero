@@ -31,6 +31,8 @@ export interface StudioDraftDeps {
     | 'replaceLocalProject'
     | 'loadProjectSummaryForCloud'
   >
+  /** Captured by the opening; never resolved from the current global Studio namespace. */
+  storage?: { namespace: string }
   channel: LessonDraftChannel
   blockId: string
   /** O id do rascunho local (`lessonStudioProjectId`). */
@@ -45,8 +47,9 @@ export interface StudioDraftDeps {
 export async function diskFingerprint(
   studio: StudioDraftDeps['studio'],
   projectId: string,
+  storage: { namespace: string } = AULA,
 ): Promise<string | null> {
-  const project = await studio.loadProjectSnapshotForCloud(projectId, AULA).catch(() => null)
+  const project = await studio.loadProjectSnapshotForCloud(projectId, storage).catch(() => null)
   return project ? studioContentFingerprint(project) : null
 }
 
@@ -72,9 +75,10 @@ async function gravar(
   raw: unknown,
   id: string,
   initialProject?: Project,
+  storage: { namespace: string } = AULA,
 ) {
   const project = await conferir(studio, raw, id, initialProject)
-  await studio.replaceLocalProject(project, AULA)
+  await studio.replaceLocalProject(project, storage)
   return project
 }
 
@@ -102,10 +106,11 @@ export async function keepRemoteAsOther(
   deps: StudioDraftDeps,
   remote: LessonDraftRemote,
 ): Promise<void> {
-  const local = await deps.studio.loadProjectSnapshotForCloud(deps.projectId, AULA)
+  const storage = Object.freeze({ namespace: deps.storage?.namespace ?? AULA.namespace })
+  const local = await deps.studio.loadProjectSnapshotForCloud(deps.projectId, storage)
   const raw = await remote.load((local?.assets as unknown[] | undefined) ?? [])
   try {
-    await gravar(deps.studio, raw, deps.backupId, deps.initialProject)
+    await gravar(deps.studio, raw, deps.backupId, deps.initialProject, storage)
   } catch (cause) {
     if (paginaAntiga(cause)) throw new LessonDraftOutdatedError(cause)
     throw cause
@@ -129,13 +134,14 @@ export async function prepareStudioLessonDraft(
   },
 ): Promise<{ upload: boolean; other: boolean }> {
   const { studio, channel, blockId, projectId, backupId } = deps
-  const local = await studio.loadProjectSnapshotForCloud(projectId, AULA)
+  const storage = Object.freeze({ namespace: deps.storage?.namespace ?? AULA.namespace })
+  const local = await studio.loadProjectSnapshotForCloud(projectId, storage)
   if (local) assertStudioLessonSeedCompatibility(local, deps.initialProject, 'local')
   if (deps.offline) {
     if (!local)
       throw new Error('O projeto não está mais neste aparelho. Conecte-se para recuperá-lo.')
     // Do not acknowledge a cloud revision. The existing queue handles reconnect/conflicts.
-    const other = await studio.loadProjectSummaryForCloud(backupId, AULA).catch(() => null)
+    const other = await studio.loadProjectSummaryForCloud(backupId, storage).catch(() => null)
     return { upload: true, other: Boolean(other) }
   }
   let remote: LessonDraftRemote | null = null
@@ -187,7 +193,7 @@ export async function prepareStudioLessonDraft(
   switch (decisao.open) {
     case 'local': {
       // A marca autoriza sobrescrever a conta: a outra versão precisa existir antes dela.
-      if (remote && decisao.backupCloud) await gravar(studio, await readRemote(), backupId)
+      if (remote && decisao.backupCloud) await gravar(studio, await readRemote(), backupId, undefined, storage)
       if (remote && decisao.adoptRevision !== null) {
         // A conta tem uma revisão que este aparelho ainda não conhecia: passa a ser a base da
         // próxima subida (senão ela seria recusada por base vencida).
@@ -203,8 +209,8 @@ export async function prepareStudioLessonDraft(
     case 'cloud': {
       if (!remote) break
       const incoming = await readRemote()
-      if (decisao.backupLocal && local) await gravar(studio, local, backupId)
-      const aberto = await gravar(studio, incoming, projectId, deps.initialProject)
+      if (decisao.backupLocal && local) await gravar(studio, local, backupId, undefined, storage)
+      const aberto = await gravar(studio, incoming, projectId, deps.initialProject, storage)
       channel.setMark(blockId, { revision: remote.revision, updatedAt: aberto.updatedAt })
       break
     }
@@ -212,25 +218,26 @@ export async function prepareStudioLessonDraft(
       const enviado = await deps.readSubmission()
       if (!enviado) break
       const incoming = await conferir(studio, enviado, projectId, deps.initialProject)
-      if (decisao.backupLocal && local) await gravar(studio, local, backupId)
-      await gravar(studio, incoming, projectId, deps.initialProject)
+      if (decisao.backupLocal && local) await gravar(studio, local, backupId, undefined, storage)
+      await gravar(studio, incoming, projectId, deps.initialProject, storage)
       upload = conheceConta
       break
     }
     case 'fallback':
       break
   }
-  const other = Boolean(await studio.loadProjectSummaryForCloud(backupId, AULA).catch(() => null))
+  const other = Boolean(await studio.loadProjectSummaryForCloud(backupId, storage).catch(() => null))
   return { upload, other }
 }
 
 /** O produtor da subida: relê o disco na hora (sempre o estado mais recente). */
 export function studioDraftProducer(
-  deps: Pick<StudioDraftDeps, 'studio' | 'blockId' | 'projectId' | 'initialProject'>,
+  deps: Pick<StudioDraftDeps, 'studio' | 'storage' | 'blockId' | 'projectId' | 'initialProject'>,
   onFingerprint?: (fingerprint: string | null) => void,
 ) {
+  const storage = Object.freeze({ namespace: deps.storage?.namespace ?? AULA.namespace })
   return async () => {
-    const project = await deps.studio.loadProjectSnapshotForCloud(deps.projectId, AULA)
+    const project = await deps.studio.loadProjectSnapshotForCloud(deps.projectId, storage)
     if (!project) throw new Error('Não foi possível ler o projeto salvo')
     assertStudioLessonSeedCompatibility(project, deps.initialProject, 'local')
     const fingerprint = await studioContentFingerprint(project)
@@ -250,18 +257,19 @@ export function studioDraftProducer(
 /** Troca o rascunho de agora e a "outra versão" de lugar; devolve o que passa a abrir. */
 export async function swapOtherVersion(deps: StudioDraftDeps): Promise<Project | null> {
   const { studio, projectId, backupId } = deps
+  const storage = Object.freeze({ namespace: deps.storage?.namespace ?? AULA.namespace })
   const [atual, outra] = await Promise.all([
-    studio.loadProjectSnapshotForCloud(projectId, AULA),
-    studio.loadProjectSnapshotForCloud(backupId, AULA),
+    studio.loadProjectSnapshotForCloud(projectId, storage),
+    studio.loadProjectSnapshotForCloud(backupId, storage),
   ])
   if (!outra) return null
-  const aberta = await gravar(studio, outra, projectId, deps.initialProject)
+  const aberta = await gravar(studio, outra, projectId, deps.initialProject, storage)
   if (atual) {
     try {
-      await gravar(studio, atual, backupId)
+      await gravar(studio, atual, backupId, undefined, storage)
     } catch (error) {
       // Sem isto as duas posições ficariam com a mesma versão e a de agora sumiria.
-      await gravar(studio, atual, projectId).catch(() => {})
+      await gravar(studio, atual, projectId, undefined, storage).catch(() => {})
       throw error
     }
   }
@@ -281,7 +289,8 @@ export async function resolveStudioConflict(
   remote: LessonDraftRemote,
   firstContact: boolean,
 ): Promise<{ kept: boolean; opened: Project | null; adoptedAt: number | null }> {
-  const local = await deps.studio.loadProjectSnapshotForCloud(deps.projectId, AULA)
+  const storage = Object.freeze({ namespace: deps.storage?.namespace ?? AULA.namespace })
+  const local = await deps.studio.loadProjectSnapshotForCloud(deps.projectId, storage)
   if (local) assertStudioLessonSeedCompatibility(local, deps.initialProject, 'local')
   if (
     local &&
@@ -298,8 +307,8 @@ export async function resolveStudioConflict(
     )
     return { kept: false, opened: null, adoptedAt: local.updatedAt }
   }
-  await keepRemoteAsOther(deps, remote)
+  await keepRemoteAsOther({ ...deps, storage }, remote)
   if (!firstContact) return { kept: true, opened: null, adoptedAt: null }
-  const opened = await swapOtherVersion(deps)
+  const opened = await swapOtherVersion({ ...deps, storage })
   return { kept: true, opened, adoptedAt: opened?.updatedAt ?? null }
 }
