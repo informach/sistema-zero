@@ -3,6 +3,7 @@ import { isPintaLessonDelivery, pintaLessonDeliveryForOwner } from '@sistemazero
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import type { MembersClient } from '../server/clients'
+import { pintaLessonReadView } from '../server/pinta-lesson-read-view'
 import { r2PresignGetUgc } from '../server/r2'
 import type { SessionModule } from '../server/session'
 
@@ -56,13 +57,7 @@ export function createPintaLessonReadRoutes(
           kind === 'own' ? blockId : isPintaLessonDelivery(raw) ? raw.source.itemId : blockId
         const snapshot = pintaLessonDeliveryForOwner(raw, { userId: user.id, blockId: expected })
         if (!snapshot) throw Error('Invalid authorized snapshot')
-        const downloadUrl = await owned(() =>
-          sign(snapshot.source.storageKey, {
-            expiresInSeconds: 300,
-            responseContentType: 'application/gzip',
-          }),
-        )
-        return respond(200, { asset: snapshot, document: { snapshot, downloadUrl } })
+        return respond(200, await pintaLessonReadView(snapshot, { userId: user.id, blockId: expected }, sign, signal))
       } catch {
         return request.signal.aborted
           ? respond(499, {

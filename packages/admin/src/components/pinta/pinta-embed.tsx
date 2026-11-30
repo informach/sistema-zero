@@ -11,16 +11,21 @@ type PintaHandle = import('@sistemazero/pinta/lesson').PintaHandle
 /** O desenho já vem SANEADO de quem monta o embed (`sanitizePintaAsset` na borda). */
 type PintaAsset = import('@sistemazero/pinta/lesson').PintaAsset
 
-interface Props {
+interface Options {
   allowTools?: readonly string[]
   features?: import('@sistemazero/pinta/lesson').PintaLessonProps['features']
   onChange?: (asset: PintaAsset) => void
+  onDocumentChange?: () => void
   /** Desenho que o editor abre — já criado pelo form (tipo + tamanho) ou o do bloco salvo. */
-  initialAsset: PintaAsset
   /** Handle imperativo: o pai lê `getAsset()` ao salvar o bloco. */
   handleRef: RefObject<PintaHandle | null>
   className?: string
 }
+
+type Props = Options & (
+  | { initialAsset: PintaAsset; initialDocument?: never }
+  | { initialDocument: string; initialAsset?: never }
+)
 
 /**
  * Pinta embutido no painel — a professora DESENHA o ponto de partida da aula aqui.
@@ -34,8 +39,10 @@ interface Props {
  */
 export function PintaEmbed({
   initialAsset,
+  initialDocument,
   handleRef,
   onChange,
+  onDocumentChange,
   allowTools,
   features = { resize: true, export: true },
   className = 'h-[36rem]',
@@ -82,9 +89,10 @@ export function PintaEmbed({
       ) : PintaLesson ? (
         <PintaLesson
           handleRef={handleRef}
-          initialAsset={initialAsset}
+          {...(initialDocument !== undefined ? { initialDocument } : { initialAsset })}
           persistence="none"
           onChange={onChange}
+          onDocumentChange={onDocumentChange}
           features={features}
           allowTools={allowTools}
         />

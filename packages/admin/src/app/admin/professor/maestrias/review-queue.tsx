@@ -317,6 +317,7 @@ export function MasteryReviewForm({
         </div>
         <MasteryProjectEvidence
           payload={detail.evidence.payload}
+          ownerId={detail.userId}
           reviewerId={reviewerId}
           submissionId={detail.submission.id}
         />

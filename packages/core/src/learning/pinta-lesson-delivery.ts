@@ -60,6 +60,10 @@ export const PintaLessonDeliverySchema = z
   })
 
 export type PintaLessonDelivery = z.infer<typeof PintaLessonDeliverySchema>
+export interface PintaLessonDeliveryReadView {
+  asset: PintaLessonDelivery
+  document: { snapshot: PintaLessonDelivery; downloadUrl: string }
+}
 
 export function isPintaLessonDelivery(raw: unknown): raw is PintaLessonDelivery {
   return PintaLessonDeliverySchema.safeParse(raw).success

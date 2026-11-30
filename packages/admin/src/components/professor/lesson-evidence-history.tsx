@@ -1,9 +1,10 @@
 'use client'
 
-import type { LessonEvidencePage } from '@sistemazero/core/learning'
+import { type LessonEvidencePage, isPintaLessonDelivery } from '@sistemazero/core/learning'
 import { Button } from '@sistemazero/ui/button'
 import { useEffect, useRef, useState } from 'react'
 import { apiGet } from '@/lib/api'
+import { PintaEvidencePreview } from '@/components/pinta/pinta-submission-document'
 
 export function LessonEvidenceHistory({
   initial,
@@ -62,6 +63,7 @@ export function LessonEvidenceHistory({
       {page.items.map((evidence) => {
         const payload =
           evidence.payload && typeof evidence.payload === 'object' ? evidence.payload : {}
+        const drawing = 'pintaDocument' in payload ? payload.pintaDocument : 'project' in payload ? payload.project : null
         const title =
           'sectionTitle' in payload && typeof payload.sectionTitle === 'string'
             ? payload.sectionTitle
@@ -90,6 +92,7 @@ export function LessonEvidenceHistory({
             <pre className="max-h-48 overflow-auto whitespace-pre-wrap text-xs">
               {JSON.stringify(evidence.payload, null, 2)}
             </pre>
+            {isPintaLessonDelivery(drawing) && <PintaEvidencePreview snapshot={drawing} scope={{ kind: 'evidence', userId, accountId, lessonId, evidenceId: evidence.id }} />}
             <button
               type="button"
               className="underline"

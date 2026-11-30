@@ -1,11 +1,12 @@
 'use client'
-import { isGallerySubmission } from '@sistemazero/core/learning'
+import { isGallerySubmission, isPintaLessonDelivery } from '@sistemazero/core/learning'
 import { sanitizePintaAsset } from '@sistemazero/pinta/assets'
 import type { PintaHandle } from '@sistemazero/pinta/lesson'
 import type { EditableStudioProject, StudioHandle } from '@sistemazero/studio'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { PintaEmbed } from '@/components/pinta/pinta-embed'
+import { PintaSubmissionDocument } from '@/components/pinta/pinta-submission-document'
 import { GallerySubmissionViewer } from '@/components/professor/gallery-submission-viewer'
 import { StudioEmbed } from '@/components/studio/studio-embed'
 import { StudioReviewSource } from '@/components/studio/studio-review-source'
@@ -14,16 +15,20 @@ import { StudioReviewSource } from '@/components/studio/studio-review-source'
 export function MasteryProjectEvidence({
   payload,
   reviewerId,
+  ownerId,
   submissionId,
 }: {
   payload: unknown
   reviewerId: string
+  ownerId: string
   submissionId: string
 }) {
   const raw =
     payload && typeof payload === 'object' && 'project' in payload ? payload.project : null
   const pinta = useMemo(() => sanitizePintaAsset(raw), [raw])
   const gallery = isGallerySubmission(raw) ? raw : null
+  const nativePinta = isPintaLessonDelivery(raw) ? raw : null
+  const newerPinta = raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery' && !nativePinta
   const studioRef = useRef<StudioHandle | null>(null)
   const pintaRef = useRef<PintaHandle | null>(null)
   const [project, setProject] = useState<EditableStudioProject | null>(null)
@@ -32,7 +37,7 @@ export function MasteryProjectEvidence({
     let active = true
     setProject(null)
     setError(null)
-    if (!pinta && !gallery && raw)
+    if (!pinta && !gallery && !nativePinta && !newerPinta && raw)
       void prepareEditableStudioProject(raw)
         .then((value) => {
           if (active) {
@@ -46,7 +51,9 @@ export function MasteryProjectEvidence({
     return () => {
       active = false
     }
-  }, [raw, pinta, gallery])
+  }, [raw, pinta, gallery, nativePinta, newerPinta])
+  if (newerPinta) return <p role="alert">Atualize o painel para abrir esta versão do desenho. A cópia foi mantida.</p>
+  if (nativePinta) return <PintaSubmissionDocument snapshot={nativePinta} scope={{ kind: 'mastery', userId: ownerId, submissionId }} />
   if (gallery)
     return (
       <GallerySubmissionViewer

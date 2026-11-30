@@ -843,7 +843,8 @@ export interface StudioSubmissionCourseRow extends StudioSubmissionRow {
 
 /** Projeto enviado por um aluno (abrir no Estúdio embutido do admin). */
 export interface StudioSubmissionDetailView {
-  project: EditableStudioProject
+  /** Opaque until the legacy drawing, native delivery or Studio reader admits it. */
+  project: unknown
   submittedAt: string
   /** Recado OPCIONAL do aluno ao professor. `null` = sem recado. */
   message: string | null
@@ -862,7 +863,8 @@ export interface StudioSubmissionDetailView {
 
 /** A versão anterior de uma entrega (backup do reenvio) — baixar/inspecionar. */
 export interface StudioSubmissionPreviousView {
-  project: EditableStudioProject
+  /** Opaque until the legacy drawing, native delivery or Studio reader admits it. */
+  project: unknown
   submittedAt: string
 }
 
