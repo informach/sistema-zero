@@ -37,7 +37,7 @@ jobs:
       - name: Formato exato dos recibos e fixtures finais
         run: |
           status=0
-          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/admin/tests/fixtures/studio-submission-viewer.fixture.tsx packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts || status=$?
+          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/admin/tests/fixtures/studio-submission-viewer.fixture.tsx packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts packages/members/tests/integration/meu-desenho-extra-import.test.ts packages/members/tests/integration/learning.test.ts packages/member-shell/tests/pinta-lesson-document-draft.test.ts packages/member-shell/tests/pinta-lesson-draft-document.test.ts packages/member-shell/tests/fixtures/pinta-lesson-document-draft.fixture.ts packages/member-shell/tests/fixtures/pinta-lesson-draft-document.fixture.ts packages/member-shell/tests/pinta-regions-studio-library.test.ts || status=$?
           git diff --binary > .cache/ct03-finish/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03-finish/formatter.patch
@@ -66,6 +66,56 @@ jobs:
             .cache/ct03-finish
             .cache/ct03-host
             packages/community-kids/.cache/art-slots-results
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  packages:
+    name: pacote integral (${{ matrix.package }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [members, member-shell, pinta, studio]
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+      STUDIO_STORAGE_BROWSER: chromium
+      PYTHON: python
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - name: Preparar executores reais e mídia
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+          node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
+          cd packages/studio
+          bunx playwright install --with-deps chromium
+      - run: mkdir -p .cache/ct03-packages
+      - name: Suíte completa do pacote
+        run: bun run --cwd packages/${{ matrix.package }} test 2>&1 | tee .cache/ct03-packages/tests.log
+      - name: Tipos do pacote completo
+        if: success() || failure()
+        run: bun run --cwd packages/${{ matrix.package }} typecheck 2>&1 | tee .cache/ct03-packages/types.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-package-${{ matrix.package }}-${{ github.run_id }}
+          path: .cache/ct03-packages
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
