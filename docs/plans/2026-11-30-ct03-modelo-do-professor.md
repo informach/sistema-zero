@@ -65,3 +65,35 @@ Rodada 6835534bd / 46369822048: seis provas novas de vínculo HTTP e sete do upl
 Rodada 22e4d6182 / 46370981629: sete casos de autoria/leitura do aluno, três casos novos do leitor completo do cliente e três da assinatura do modelo aprovados; 32 casos de fonte/leitor e 86 de BFF/gateway aprovados, além das duas suítes SQL. As provas de nuvem/host não chegaram a executar porque a fixture sob scripts/qa importou um workspace não declarado no package raiz; o import foi corrigido para o caminho relativo já usado nessa fixture. Não houve falha de documento ou ajuste de regra. Formatação do runner aplicada. Tipos ainda devem ser lidos ao concluir.
 
 O typecheck Members da rodada 22 apontou que Array.find não estreita sozinho a união de conteúdo. Acrescentada a checagem explícita kind=pinta antes de ler initialAsset. Produtor da autoria candidato, ainda não conectado à interface: captura/codec completos, gzip/SHA, PUT privado e confirmação pelo handler real, preservando requestId e bytes em confirmação incerta; capturas do mesmo formulário são serializadas. Provas candidatas incluem sucesso/deduplicação, retry após ACK perdido e troca de abertura antes do PUT.
+
+Rodada 88c0ce9c5 / 46371748467: todos os percursos funcionais passaram, incluindo quatro de nuvem, o host real com modelo privado/entrega/reabertura sem contexto e dez do produtor/upload. As duas suítes Postgres e os cinco tipos passaram; restava somente formatação, aplicada. Candidata seguinte completa a leitura nas prévias do Admin e na aula ao vivo por uma rota que seleciona o bloco no documento autorizado de rascunho/publicado, sem chave livre. PintaEmbed aceita essa referência e usa o mesmo leitor integral; duas provas do embed real cobrem documento completo e ausência de arquivo sem criar desenho vazio. Escritor do professor ainda não conectado.
+
+Rodada c4c27add0 / 46372509892: doze percursos de upload/assinatura/prévia e demais provas funcionais passaram; a prévia real não executou por usar testing-library no pacote Admin, que não declara essa dependência. A integração foi movida para scripts do Pinta, que já possui a biblioteca e o preload DOM usados no host real, sem nova dependência ou instalação local. Patch do formatter aplicado. Tipos ainda em conclusão.
+
+
+## Detalhamento obrigatório — transferência do modelo entre ambientes
+
+A cópia genérica de arquivos produz admin/course-publication/<versão>/file.gz. Isso não serve para o modelo: sua referência estrita exige admin/pinta-lesson-models/<sha>.pinta-lesson.gz. Não relaxar esse contrato nem mudar só a URI.
+
+- Core/course/publication-transfer.ts: papel explícito pinta-model dentro da tarefa R2 privada, com PintaLessonModel estrito e validação cruzada de chave/hash/tamanho. Um executor antigo deve recusar a tarefa, sem convertê-la em arquivo genérico.
+- Members/domain/course-publication/transfer.ts: inventariar as referências dos modelos nos documentos publicados e vincular todos os aliases ao mesmo modelo. Recusar metadados conflitantes para o mesmo hash e formatos futuros. A prova de transferência deve conservar a referência canônica inteira.
+- Admin/server/course-transfer.ts: ramo específico para esse papel, mantendo os buckets derivados da configuração. Ler a origem sob o ETag preparado, validar gzip/codec/raiz/impressão/SHA e conferir o arquivo final no destino antes do aceite. O caminho canônico permanece igual nos buckets distintos.
+- Admin/server/r2.ts: porta privada específica com criação condicional do destino, reaproveitando o leitor/selador completo existente. Destino preexistente só é reutilizado após conferir seu conteúdo integral; metadado course-source sozinho não prova um modelo. ACK incerto não autoriza apagar ou sobrescrever o arquivo.
+- Admin/api/internal/course-publication/transfer: compor a porta específica no executor durável existente. Não criar protocolo, fila ou serviço de publicação paralelo.
+- Provas GitHub: mesmo arquivo/duas preparações/retry sem duplicação, arquivo preexistente incompatível, origem alterada, modelo pessoal/futuro, raiz ou impressão falsa, curso clonado e staging→destino com a chave canônica. Preservar todas as provas da cópia de arquivos/animações/vídeos e do job durável. Sem publicar curso real durante a qualificação.
+
+A ligação do escritor novo continua depois da disponibilidade dos leitores; nenhuma opção permanente entre escritor antigo e novo será mantida.
+
+
+## Detalhamento obrigatório — único escritor da autoria
+
+- lesson-editor-client.tsx: captureBlock deve preservar o initialAsset da fila atual ao salvar controles; retirar o getAsset/pintaAssetToWire desse escritor. Um bloco novo pode guardar initialAsset=null enquanto o modelo é preparado, mas o editor não pode fechar/publicar antes do vínculo completo.
+- Captura do documento: usar captureDocument do handle da mesma abertura, com guarda de lessonId/blockId, objeto de abertura do formulário, identidade do editor e modo galeria. Um upload demorado só enfileira pinta-model, nunca reaplica controles antigos. Mudanças durante o upload exigem outra captura antes de fechar.
+- Um produtor por abertura, serializado e com debounce, reaproveita PintaLessonModelUpload. Estado de erro mantém o editor aberto e oferece captureUnsavedDocument para baixar o envelope completo. Não substituir isso pelo exportador de um asset parcial.
+- captureEditors: aguardar essa captura e o flush da mesma LessonDraftSession antes de fechar, trocar área, trocar o modo de envio, revisar/publicar ou iniciar uma reconciliação. A abertura aposentada não pode receber ACK, inserir outro comando ou limpar o trabalho da abertura atual.
+- Modelos históricos continuam legíveis. Depois da implantação dos leitores e da troca do editor, concluir o bloqueio de escrita parcial pelas páginas antigas, inclusive entradas diretas de conteúdo; inventariar importação/clone/restauração para preservarem os históricos completos. Não criar escolha permanente entre os escritores.
+- Provas GitHub: controles alterados enquanto o modelo sobe, duas aberturas/blocos, dependência alterada com raiz igual, fechamento durante captura, erro/ACK incerto/retry e recuperação por download completo. Exercitar o componente e a fila reais; não substituir o editor ou o serviço por uma cópia de suas regras.
+
+Os quatro tipos fora do Admin passaram em c4; o Admin esgotou o heap de 6 GiB ao incluir a nova fixture, que importava o servidor HTTP completo do Members. A realocação dessa integração ao workflow do Pinta também retira esse grafo de teste do projeto de tipos do Admin. Manter o mesmo limite de memória e conferir o resultado na próxima rodada; não aumentar o heap como solução.
+
+Rodada 256c247b4 / 46373454292: a prévia real do Admin passou nos dois casos, todas as demais provas funcionais e as duas suítes SQL passaram. Admin voltou a passar no mesmo limite de 6 GiB após isolar a fixture; Members, MemberShell, Pinta e Kids também passaram. Restava uma linha de formatter no arquivo realocado, aplicada. Captura por abertura/fila em preparação separada, ainda não conectada à interface nem qualificada.

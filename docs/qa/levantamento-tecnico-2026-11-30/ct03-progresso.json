@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T07:11:27.442Z",
+  "at": "2026-11-30T07:31:36.703Z",
   "activation": false,
   "qualifiedBaseline": {
     "source": "b0530cf135a79a6785200651ae7f2adfa0e66084",
@@ -20,14 +20,14 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "88c0ce9c53a7b15c0220e3c6caa478c23ed3814b",
-    "run": 46371748467,
-    "state": "Player private model read, lazy seed and complete authoring producer; pending remote qualification. Writer UI inactive."
+    "source": "3920039b89bde1a37519db0b60e79cab6309e6f6",
+    "run": 46374216543,
+    "state": "Final formatting-only reader/preview baseline qualification running; capture per opening is separate uncommitted WIP, UI inactive"
   },
   "remaining": [
-    "Qualify private-model reader and complete authoring producer",
-    "Connect single writer to current form/queue and complete all previews",
-    "Course transfer of immutable model",
+    "Final exact-source reader/preview baseline qualification",
+    "Connect single writer to current form/queue; capture by opening candidate in preparation",
+    "Course transfer preserving canonical immutable model key and full target verification",
     "JavaScript/Python material destinations with target admission/runtime proofs",
     "Remote Chromium and compatible single-writer production rollout"
   ],
@@ -86,5 +86,24 @@
       "Members union narrowing before reading initialAsset; explicit check added",
       "Exact runner formatter patch applied"
     ]
+  },
+  "producerAndHostMilestone": {
+    "source": "88c0ce9c53a7b15c0220e3c6caa478c23ed3814b",
+    "run": 46371748467,
+    "functional": "all passed",
+    "host": "real private model, edit, cloud, immutable delivery, clear local and reopen account",
+    "uploadProducerCases": 10,
+    "sql": "both passed",
+    "types": 5,
+    "remaining": "Formatter only; exact patch applied in following candidate"
+  },
+  "previewMilestone": {
+    "source": "256c247b43f7f9b8022bdc855671f6e6bb586c73",
+    "run": 46373454292,
+    "functional": "all passed",
+    "realAdminPreviewCases": 2,
+    "sql": "both passed",
+    "types": 5,
+    "remaining": "One formatter import order line, exact patch applied in 3920039b8"
   }
 }
