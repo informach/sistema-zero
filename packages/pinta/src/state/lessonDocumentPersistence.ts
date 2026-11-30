@@ -154,9 +154,11 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
           )
       }
     const writes: LocalAssetTransition<Asset>[] = document.assets
-      .filter((asset) =>
-        !snapshot.documents.has(asset.id) ||
-        !pintaValuesEqual(snapshot.assets.get(asset.id), asset))
+      .filter(
+        (asset) =>
+          !snapshot.documents.has(asset.id) ||
+          !pintaValuesEqual(snapshot.assets.get(asset.id), asset),
+      )
       .map((asset) => ({
         id: asset.id,
         before: snapshot.assets.get(asset.id) ?? null,
