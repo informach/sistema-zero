@@ -97,6 +97,9 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
 
   // 6. Redesenhar: um dente a mais, Enviar de novo, e o jogo traz a chave nova ao abrir a aula.
   await page.getByRole('button', { name: 'Anterior' }).click()
+  // Navigation first saves the current editor; wait for the new part before targeting its button.
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Desenhe a sua chave')
+  await expect(page.getByRole('img', { name: 'Área de desenho' })).toBeVisible()
   await page.getByRole('button', { name: 'Expandir' }).click()
   await page.getByRole('button', { name: 'Retângulo', exact: true }).click()
   await arrastar(page, [0.7, 0.55], [0.8, 0.8])
