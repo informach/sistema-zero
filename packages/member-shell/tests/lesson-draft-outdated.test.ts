@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test'
-import { studioReplacementPort } from './fixtures/studio-replacement-port'
 import { createEmptyProject } from '@sistemazero/studio/project'
 import { ProjectDocumentError } from '@sistemazero/studio/project-document'
 import {
@@ -7,6 +6,7 @@ import {
   type StudioDraftDeps,
 } from '../src/components/studio/lesson-studio-draft'
 import { LESSON_DRAFT_OUTDATED, type LessonDraftRemote } from '../src/lib/lesson-draft-cloud'
+import { studioReplacementPort } from './fixtures/studio-replacement-port'
 
 /** Um Estúdio de mentira cuja conferência da versão da conta recusa com o erro dado. */
 function deps(recusa: unknown): StudioDraftDeps {

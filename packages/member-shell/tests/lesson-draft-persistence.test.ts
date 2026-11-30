@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test'
-import { studioReplacementPort } from './fixtures/studio-replacement-port'
 import {
   pintaContentFingerprint,
   pintaWriteFormatVersion,
@@ -29,6 +28,7 @@ import {
   type LessonDraftRemote,
 } from '../src/lib/lesson-draft-cloud'
 import { StudioLessonSeedCompatibilityError } from '../src/lib/studio-lesson-seed'
+import { studioReplacementPort } from './fixtures/studio-replacement-port'
 
 test('rascunho Pinta com frações usa documento 5 e capacidade de nuvem 4', async () => {
   const asset = createAsset({
@@ -176,9 +176,12 @@ for (const failure of ['download', 'storage'] as const) {
         backedUp = true
       }
       const studio = studioReplacementPort({
-        loadProjectSnapshotForCloud: async (id) => id === project.id ? project : null,
+        loadProjectSnapshotForCloud: async (id) => (id === project.id ? project : null),
         loadProjectSummaryForCloud: async () => null,
-        validateCloudProjectSnapshot: async (raw) => ({ project: raw as EditableStudioProject, warnings: [] }),
+        validateCloudProjectSnapshot: async (raw) => ({
+          project: raw as EditableStudioProject,
+          warnings: [],
+        }),
         replaceLocalProject: saveBackup,
       })
       const persistence = (assets: PintaAsset[], persist: () => Promise<void>) => ({

@@ -3,12 +3,12 @@ import { assertLegacyStudioProjectMaterials } from '../core/pintaRegionalReferen
 import { isDocumentRecord } from '../core/projectDocumentGuards'
 import { encodeExitJournal } from './exitJournalCodec'
 import {
+  commitConditionalWritePlans,
   conditionalGeneration,
   conditionalWrite,
   type IdbWrite,
-  type PreparedConditionalWrite,
-  commitConditionalWritePlans,
   interruptConditionalTransactions,
+  type PreparedConditionalWrite,
   prepareProjectStorageWrite,
   readAllKeys,
   readValues,
@@ -350,7 +350,14 @@ export async function commitProjectRecovery(
   unchangedRecovery?: (stored: unknown) => boolean,
   version: ProjectStorageVersion = PROJECT_STORAGE_VERSION,
 ): Promise<void> {
-  const plan = await prepareProjectRecoveryCommit(scope, incoming, generation, rejectEqualSequence, unchangedRecovery, version)
+  const plan = await prepareProjectRecoveryCommit(
+    scope,
+    incoming,
+    generation,
+    rejectEqualSequence,
+    unchangedRecovery,
+    version,
+  )
   await commitConditionalWritePlans(scope.store, scope.identity, generation, [plan])
 }
 

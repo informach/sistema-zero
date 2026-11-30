@@ -121,7 +121,15 @@ export async function keepRemoteAsOther(
   ])
   const raw = await remote.load((local.project?.assets as unknown[] | undefined) ?? [])
   try {
-    await gravar(deps.studio, raw, deps.backupId, deps.initialProject, storage, other.baseline, deps.signal)
+    await gravar(
+      deps.studio,
+      raw,
+      deps.backupId,
+      deps.initialProject,
+      storage,
+      other.baseline,
+      deps.signal,
+    )
   } catch (cause) {
     if (paginaAntiga(cause)) throw new LessonDraftOutdatedError(cause)
     throw cause
@@ -163,7 +171,11 @@ export async function prepareStudioLessonDraft(
   let remote: LessonDraftRemote | null = null
   let conheceConta = true
   try {
-    remote = await channel.peek(blockId, { signal: deps.signal ? AbortSignal.any([deps.signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000) })
+    remote = await channel.peek(blockId, {
+      signal: deps.signal
+        ? AbortSignal.any([deps.signal, AbortSignal.timeout(15_000)])
+        : AbortSignal.timeout(15_000),
+    })
   } catch (error) {
     if (deps.signal?.aborted || deps.requireRemoteCheck) throw error
     // Sem resposta da conta (sem internet): segue com o que há aqui; a fila resolve depois.
@@ -212,7 +224,15 @@ export async function prepareStudioLessonDraft(
     case 'local': {
       // A marca autoriza sobrescrever a conta: a outra versão precisa existir antes dela.
       if (remote && decisao.backupCloud)
-        await gravar(studio, await readRemote(), backupId, undefined, storage, otherObserved.baseline, deps.signal)
+        await gravar(
+          studio,
+          await readRemote(),
+          backupId,
+          undefined,
+          storage,
+          otherObserved.baseline,
+          deps.signal,
+        )
       if (remote && decisao.adoptRevision !== null) {
         // A conta tem uma revisão que este aparelho ainda não conhecia: passa a ser a base da
         // próxima subida (senão ela seria recusada por base vencida).
@@ -229,8 +249,25 @@ export async function prepareStudioLessonDraft(
     case 'cloud': {
       if (!remote) break
       const incoming = await readRemote()
-      if (decisao.backupLocal && local) await gravar(studio, local, backupId, undefined, storage, otherObserved.baseline, deps.signal)
-      const { project: aberto } = await gravar(studio, incoming, projectId, deps.initialProject, storage, observed.baseline, deps.signal)
+      if (decisao.backupLocal && local)
+        await gravar(
+          studio,
+          local,
+          backupId,
+          undefined,
+          storage,
+          otherObserved.baseline,
+          deps.signal,
+        )
+      const { project: aberto } = await gravar(
+        studio,
+        incoming,
+        projectId,
+        deps.initialProject,
+        storage,
+        observed.baseline,
+        deps.signal,
+      )
       deps.signal?.throwIfAborted()
       channel.setMark(blockId, { revision: remote.revision, updatedAt: aberto.updatedAt })
       break
@@ -239,8 +276,25 @@ export async function prepareStudioLessonDraft(
       const enviado = await deps.readSubmission()
       if (!enviado) break
       const incoming = await conferir(studio, enviado, projectId, deps.initialProject)
-      if (decisao.backupLocal && local) await gravar(studio, local, backupId, undefined, storage, otherObserved.baseline, deps.signal)
-      await gravar(studio, incoming, projectId, deps.initialProject, storage, observed.baseline, deps.signal)
+      if (decisao.backupLocal && local)
+        await gravar(
+          studio,
+          local,
+          backupId,
+          undefined,
+          storage,
+          otherObserved.baseline,
+          deps.signal,
+        )
+      await gravar(
+        studio,
+        incoming,
+        projectId,
+        deps.initialProject,
+        storage,
+        observed.baseline,
+        deps.signal,
+      )
       upload = conheceConta
       break
     }
@@ -288,7 +342,11 @@ export async function swapOtherVersion(deps: StudioDraftDeps): Promise<Project |
   if (!outra.project) return null
   const aberta = await conferir(studio, outra.project, projectId, deps.initialProject)
   const replacements = [{ project: aberta, expected: atual.baseline }]
-  if (atual.project) replacements.push({ project: await conferir(studio, atual.project, backupId), expected: outra.baseline })
+  if (atual.project)
+    replacements.push({
+      project: await conferir(studio, atual.project, backupId),
+      expected: outra.baseline,
+    })
   deps.signal?.throwIfAborted()
   await studio.replaceLocalProjects(replacements, { ...storage, signal: deps.signal })
   return aberta

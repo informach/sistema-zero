@@ -1,16 +1,22 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { IDBFactory, IDBKeyRange, IDBObjectStore } from 'fake-indexeddb'
 import { createEmptyProject } from '../../studio/src/core/project'
-import { readLocalProjectForReplacement, replaceLocalProject } from '../../studio/src/persistence/local'
+import {
+  readLocalProjectForReplacement,
+  replaceLocalProject,
+} from '../../studio/src/persistence/local'
 import { replaceLocalProjects } from '../../studio/src/persistence/localReplacement'
 import {
   loadProjectSnapshotForCloud,
   loadProjectSummaryForCloud,
   validateCloudProjectSnapshot,
 } from '../../studio/src/projects/importSnapshot'
-import { setProjectStorageNamespace, getProjectStorageScope } from '../../studio/src/state/projectStorageRuntime'
-import { projectHeadKey, applicationBudgetKey } from '../../studio/src/state/projectStorageKeys'
 import { readValue } from '../../studio/src/state/idbTransaction'
+import { applicationBudgetKey, projectHeadKey } from '../../studio/src/state/projectStorageKeys'
+import {
+  getProjectStorageScope,
+  setProjectStorageNamespace,
+} from '../../studio/src/state/projectStorageRuntime'
 import {
   diskFingerprint,
   keepRemoteAsOther,
@@ -135,35 +141,89 @@ test('recuperação offline, cópia da conta e troca de versões operam só no b
 
 function deferred<T>() {
   let resolve!: (value: T) => void
-  const promise = new Promise<T>(done => { resolve = done })
+  const promise = new Promise<T>((done) => {
+    resolve = done
+  })
   return { promise, resolve }
 }
 for (const present of [true, false]) {
-  test('resposta antiga da conta não substitui uma edição ou criação concorrente: ' + present, async () => {
-    const f = await fixture()
-    const id = present ? f.id : f.id + '-novo'
-    const cloud = { ...f.a, id, name: 'Resposta atrasada', updatedAt: Date.now() + 100000 }
-    const started = deferred<void>(), download = deferred<unknown>()
-    let acknowledged = false
-    const account = { ...remote(cloud), syncedAt: Date.now() + 100000, load: async () => { started.resolve(); return download.promise } }
-    const operation = prepareStudioLessonDraft({ ...f.deps, projectId: id, submission: null, readSubmission: async () => null, channel: { ...offlineChannel, mark: () => null, peek: async () => account, setMark: () => { acknowledged = true } } })
-    const result = operation.then(() => null, error => error)
-    await started.promise
-    await replaceLocalProject({ ...f.a, id, name: 'Edição mais recente' }, f.storage)
-    download.resolve(cloud)
-    expect((await result)?.name).toBe('ProjectWriteConflict')
-    expect((await loadProjectSnapshotForCloud(id, f.storage))?.name).toBe('Edição mais recente')
-    expect(acknowledged).toBe(false)
-  })
+  test(
+    'resposta antiga da conta não substitui uma edição ou criação concorrente: ' + present,
+    async () => {
+      const f = await fixture()
+      const id = present ? f.id : f.id + '-novo'
+      const cloud = { ...f.a, id, name: 'Resposta atrasada', updatedAt: Date.now() + 100000 }
+      const started = deferred<void>(),
+        download = deferred<unknown>()
+      let acknowledged = false
+      const account = {
+        ...remote(cloud),
+        syncedAt: Date.now() + 100000,
+        load: async () => {
+          started.resolve()
+          return download.promise
+        },
+      }
+      const operation = prepareStudioLessonDraft({
+        ...f.deps,
+        projectId: id,
+        submission: null,
+        readSubmission: async () => null,
+        channel: {
+          ...offlineChannel,
+          mark: () => null,
+          peek: async () => account,
+          setMark: () => {
+            acknowledged = true
+          },
+        },
+      })
+      const result = operation.then(
+        () => null,
+        (error) => error,
+      )
+      await started.promise
+      await replaceLocalProject({ ...f.a, id, name: 'Edição mais recente' }, f.storage)
+      download.resolve(cloud)
+      expect((await result)?.name).toBe('ProjectWriteConflict')
+      expect((await loadProjectSnapshotForCloud(id, f.storage))?.name).toBe('Edição mais recente')
+      expect(acknowledged).toBe(false)
+    },
+  )
 }
 
 test('abertura encerrada durante download não grava nem confirma revisão da conta', async () => {
-  const f = await fixture(), controller = new AbortController()
-  const started = deferred<void>(), download = deferred<unknown>()
+  const f = await fixture(),
+    controller = new AbortController()
+  const started = deferred<void>(),
+    download = deferred<unknown>()
   let acknowledged = false
   const cloud = { ...f.a, name: 'Resposta da abertura encerrada', updatedAt: Date.now() + 100000 }
-  const operation = prepareStudioLessonDraft({ ...f.deps, signal: controller.signal, submission: null, readSubmission: async () => null, channel: { ...offlineChannel, mark: () => null, peek: async () => ({ ...remote(cloud), syncedAt: Date.now() + 100000, load: async () => { started.resolve(); return download.promise } }), setMark: () => { acknowledged = true } } })
-  const result = operation.then(() => null, error => error)
+  const operation = prepareStudioLessonDraft({
+    ...f.deps,
+    signal: controller.signal,
+    submission: null,
+    readSubmission: async () => null,
+    channel: {
+      ...offlineChannel,
+      mark: () => null,
+      peek: async () => ({
+        ...remote(cloud),
+        syncedAt: Date.now() + 100000,
+        load: async () => {
+          started.resolve()
+          return download.promise
+        },
+      }),
+      setMark: () => {
+        acknowledged = true
+      },
+    },
+  })
+  const result = operation.then(
+    () => null,
+    (error) => error,
+  )
   await started.promise
   controller.abort()
   download.resolve(cloud)
@@ -176,13 +236,25 @@ test('abertura encerrada durante download não grava nem confirma revisão da co
 test('precondição de reposição pertence ao banco e a confirmação não autoriza desfazer uma revisão posterior', async () => {
   const f = await fixture()
   const observed = await readLocalProjectForReplacement(f.id, f.storage)
-  await expect(replaceLocalProject({ ...f.a, name: 'Banco errado' }, { ...f.sibling, expected: observed.baseline })).rejects.toMatchObject({ name: 'ProjectWriteConflict' })
-  const committed = await replaceLocalProject({ ...f.a, name: 'Minha troca' }, { ...f.storage, expected: observed.baseline })
+  await expect(
+    replaceLocalProject(
+      { ...f.a, name: 'Banco errado' },
+      { ...f.sibling, expected: observed.baseline },
+    ),
+  ).rejects.toMatchObject({ name: 'ProjectWriteConflict' })
+  const committed = await replaceLocalProject(
+    { ...f.a, name: 'Minha troca' },
+    { ...f.storage, expected: observed.baseline },
+  )
   expect(committed.token).not.toBe(observed.baseline.token)
   expect((await readLocalProjectForReplacement(f.id, f.storage)).baseline).toEqual(committed)
   await replaceLocalProject({ ...f.a, name: 'Outra aba depois da troca' }, f.storage)
-  await expect(replaceLocalProject(f.a, { ...f.storage, expected: committed })).rejects.toMatchObject({ name: 'ProjectWriteConflict' })
-  expect((await loadProjectSnapshotForCloud(f.id, f.storage))?.name).toBe('Outra aba depois da troca')
+  await expect(
+    replaceLocalProject(f.a, { ...f.storage, expected: committed }),
+  ).rejects.toMatchObject({ name: 'ProjectWriteConflict' })
+  expect((await loadProjectSnapshotForCloud(f.id, f.storage))?.name).toBe(
+    'Outra aba depois da troca',
+  )
   expect((await loadProjectSnapshotForCloud(f.id, f.sibling))?.name).toBe(f.b.name)
 })
 
@@ -194,12 +266,21 @@ for (const changed of ['active', 'backup'] as const) {
     const backup = await readLocalProjectForReplacement(f.backupId, f.storage)
     const id = changed === 'active' ? f.id : f.backupId
     await replaceLocalProject({ ...f.a, id, name: 'Edição de outra aba' }, f.storage)
-    await expect(replaceLocalProjects([
-      { project: { ...f.a, name: 'Troca principal' }, expected: active.baseline },
-      { project: { ...f.a, id: f.backupId, name: 'Troca reserva' }, expected: backup.baseline },
-    ], f.storage)).rejects.toMatchObject({ name: 'ProjectWriteConflict' })
-    expect((await loadProjectSnapshotForCloud(f.id, f.storage))?.name).toBe(changed === 'active' ? 'Edição de outra aba' : f.a.name)
-    expect((await loadProjectSnapshotForCloud(f.backupId, f.storage))?.name).toBe(changed === 'backup' ? 'Edição de outra aba' : 'Outra versão')
+    await expect(
+      replaceLocalProjects(
+        [
+          { project: { ...f.a, name: 'Troca principal' }, expected: active.baseline },
+          { project: { ...f.a, id: f.backupId, name: 'Troca reserva' }, expected: backup.baseline },
+        ],
+        f.storage,
+      ),
+    ).rejects.toMatchObject({ name: 'ProjectWriteConflict' })
+    expect((await loadProjectSnapshotForCloud(f.id, f.storage))?.name).toBe(
+      changed === 'active' ? 'Edição de outra aba' : f.a.name,
+    )
+    expect((await loadProjectSnapshotForCloud(f.backupId, f.storage))?.name).toBe(
+      changed === 'backup' ? 'Edição de outra aba' : 'Outra versão',
+    )
   })
 }
 
@@ -212,7 +293,7 @@ test('quota na segunda posição aborta as duas trocas, cabeças e orçamento se
   const beforeBudget = await readValue(scope.store, applicationBudgetKey())
   const originalPut = IDBObjectStore.prototype.put
   let injected = false
-  IDBObjectStore.prototype.put = function(value: unknown, key?: IDBValidKey) {
+  IDBObjectStore.prototype.put = function (value: unknown, key?: IDBValidKey) {
     if (this.transaction.db.name === scope.identity && key === projectHeadKey(f.backupId)) {
       injected = true
       throw new DOMException('Disco cheio na segunda posição', 'QuotaExceededError')
@@ -221,7 +302,9 @@ test('quota na segunda posição aborta as duas trocas, cabeças e orçamento se
   }
   try {
     await expect(swapOtherVersion(f.deps)).rejects.toMatchObject({ name: 'QuotaExceededError' })
-  } finally { IDBObjectStore.prototype.put = originalPut }
+  } finally {
+    IDBObjectStore.prototype.put = originalPut
+  }
   expect(injected).toBe(true)
   expect((await loadProjectSnapshotForCloud(f.id, f.storage))?.name).toBe(f.a.name)
   expect((await loadProjectSnapshotForCloud(f.backupId, f.storage))?.name).toBe('Outra versão')
