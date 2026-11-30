@@ -349,7 +349,10 @@ export class DrizzleConsentRepository implements ConsentRepository {
     )
   }
 
-  private async readState(tx: Pick<Database, 'select'>, selection: ConsentSelection) {
+  private async readState(
+    tx: Pick<Database, 'select' | 'selectDistinctOn'>,
+    selection: ConsentSelection,
+  ) {
     const contextKey = consentContextKey(selection.context)
     const now = this.clock()
     if (!Number.isFinite(now.getTime())) throw new Error('Relógio de consentimento inválido.')

@@ -2975,11 +2975,12 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       )
     const url = `http://test/auth/profiles/${fixture.home.profileId}/consents`
     const query = '/review?purpose=conversational_ai&contextKind=platform'
-    for (const patch of [
+    const deniedHeaders: Record<string, string>[] = [
       { 'x-auth-impersonator-id': randomUUID() },
       { 'x-auth-desktop-device-id': randomUUID() },
       { [KIDS_IDENTITY_HEADERS.context]: 'student' },
-    ])
+    ]
+    for (const patch of deniedHeaders)
       expect(
         (await app.handle(new Request(url + query, { headers: { ...session.headers, ...patch } })))
           .status,
