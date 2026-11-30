@@ -1,11 +1,9 @@
 /** The lesson's complete document, using its existing root/CAS/recovery authority. */
 import { pintaCanReadFormatVersion } from '@sistemazero/core/creations'
 import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
-import { pintaAssetFromWire } from '@sistemazero/pinta/assets'
 import {
   type PintaWorkshopAsset,
   pintaLessonDocumentFingerprint,
-  readPintaLessonDocument,
   writePintaLessonDocument,
 } from '@sistemazero/pinta/assets/lesson'
 import type { PintaPersistence } from '@sistemazero/pinta/lesson'
@@ -15,8 +13,8 @@ import {
   type LessonDraftRemote,
 } from '../../lib/lesson-draft-cloud'
 import { decideLessonDraftSeed } from '../../lib/lesson-draft-seed'
+import { decodePintaLessonSeed } from '../../lib/pinta-lesson-document'
 
-type Document = Extract<Awaited<ReturnType<typeof readPintaLessonDocument>>, { ok: true }>
 export interface PintaDocumentDraftDeps {
   channel: LessonDraftChannel
   blockId: string
@@ -39,18 +37,6 @@ async function encoded(root: PintaWorkshopAsset, assets: readonly PintaWorkshopA
     updatedAt: Math.max(...assets.map((asset) => asset.updatedAt)),
   }
 }
-export async function readPintaDocumentSeed(raw: unknown): Promise<Document> {
-  if (typeof raw === 'string') {
-    const document = await readPintaLessonDocument(raw)
-    if (document.ok) return document
-    if (document.reason === 'unsupported') throw new LessonDraftOutdatedError()
-    throw Error('O documento da aula está incompleto. Seus dados foram mantidos.')
-  }
-  // Historical seeds remain readable; a regional object never enters the lossy legacy codec.
-  const asset = pintaAssetFromWire(raw)
-  if (!asset) throw new LessonDraftOutdatedError()
-  return (await encoded(asset, [asset])).document
-}
 function canReadRemote(remote: LessonDraftRemote) {
   if (
     remote.pintaLessonStorage !== undefined &&
@@ -60,7 +46,7 @@ function canReadRemote(remote: LessonDraftRemote) {
 }
 async function download(remote: LessonDraftRemote) {
   if (!canReadRemote(remote)) throw new LessonDraftOutdatedError()
-  return readPintaDocumentSeed(await remote.load())
+  return decodePintaLessonSeed(await remote.load())
 }
 async function localDocument(deps: Pick<PintaDocumentDraftDeps, 'store' | 'historicalRootId'>) {
   const port = authority(deps.store)
@@ -127,7 +113,7 @@ export async function preparePintaDocumentDraft(
   } else if (decision.open === 'cloud' || decision.open === 'submission') {
     const incoming = decision.open === 'cloud' && remote
       ? await download(remote)
-      : await deps.readSubmission().then((raw) => raw === null ? null : readPintaDocumentSeed(raw))
+      : await deps.readSubmission().then((raw) => raw === null ? null : decodePintaLessonSeed(raw))
     if (incoming) {
       const file = await encoded(incoming.root, incoming.assets)
       opened = local
