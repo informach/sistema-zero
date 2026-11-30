@@ -1,0 +1,153 @@
+import { z } from 'zod'
+import { InstantSchema, PolicyVersionSchema, VersionSchema } from '../contracts'
+import { IdentityUuidSchema } from './index'
+
+export const LearnerCustodySchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('family_account'), familyId: IdentityUuidSchema }),
+  z.strictObject({
+    kind: z.literal('institutional_provisional'),
+    institutionId: IdentityUuidSchema,
+    registrationId: IdentityUuidSchema,
+  }),
+  z.strictObject({ kind: z.literal('recovery_pending'), recoveryCaseId: IdentityUuidSchema }),
+])
+export type LearnerCustody = Readonly<z.infer<typeof LearnerCustodySchema>>
+
+export const LearnerIdentitySchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  admission: z.enum(['pending', 'ready']),
+  custody: LearnerCustodySchema,
+})
+export type LearnerIdentity = Readonly<z.infer<typeof LearnerIdentitySchema>>
+
+/** Identidade resolvida pelo Auth, nunca uma prova de autoridade enviada pelo navegador. */
+export const VerifiedActorSchema = z
+  .strictObject({
+    actorId: IdentityUuidSchema,
+    sessionId: IdentityUuidSchema,
+    familyId: IdentityUuidSchema.nullable(),
+    kind: z.enum(['adult', 'learner', 'service']),
+    effectiveProfileId: IdentityUuidSchema.nullable(),
+    supportCaseId: IdentityUuidSchema.nullable(),
+    authorizationVersion: VersionSchema,
+  })
+  .superRefine((actor, ctx) => {
+    if (actor.kind === 'learner' && actor.effectiveProfileId === null)
+      ctx.addIssue({ code: 'custom', path: ['effectiveProfileId'], message: 'Perfil obrigatório.' })
+    if (actor.kind !== 'adult' && actor.supportCaseId !== null)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['supportCaseId'],
+        message: 'Ator de suporte inválido.',
+      })
+  })
+export type VerifiedActor = Readonly<z.infer<typeof VerifiedActorSchema>>
+
+/** Comprar ou administrar uma família não comprova responsabilidade por uma criança. */
+export const FAMILY_MEMBER_PERMISSIONS = ['manage_family', 'manage_billing'] as const
+export const PROFILE_GUARDIAN_PERMISSIONS = [
+  'read_progress',
+  'communicate',
+  'organize_activities',
+  'manage_consents',
+] as const
+export const FamilyMemberPermissionSchema = z.enum(FAMILY_MEMBER_PERMISSIONS)
+export const ProfileGuardianPermissionSchema = z.enum(PROFILE_GUARDIAN_PERMISSIONS)
+export type FamilyMemberPermission = z.infer<typeof FamilyMemberPermissionSchema>
+export type ProfileGuardianPermission = z.infer<typeof ProfileGuardianPermissionSchema>
+
+export const FamilyAccountSchema = z
+  .strictObject({
+    id: IdentityUuidSchema,
+    state: z.enum(['active', 'recovery_pending', 'closed']),
+    principalUserId: IdentityUuidSchema.nullable(),
+    version: VersionSchema,
+    createdAt: InstantSchema,
+    updatedAt: InstantSchema,
+  })
+  .superRefine((family, ctx) => {
+    if (family.state === 'active' && family.principalUserId === null)
+      ctx.addIssue({ code: 'custom', path: ['principalUserId'], message: 'Principal obrigatório.' })
+    if (Date.parse(family.updatedAt) < Date.parse(family.createdAt))
+      ctx.addIssue({ code: 'custom', path: ['updatedAt'], message: 'Data anterior à criação.' })
+  })
+export type FamilyAccount = Readonly<z.infer<typeof FamilyAccountSchema>>
+
+export const FamilyMemberSchema = z
+  .strictObject({
+    familyId: IdentityUuidSchema,
+    userId: IdentityUuidSchema,
+    permissions: z.array(FamilyMemberPermissionSchema).min(1).max(FAMILY_MEMBER_PERMISSIONS.length),
+    startsAt: InstantSchema,
+    endsAt: InstantSchema.nullable(),
+    version: VersionSchema,
+  })
+  .superRefine((member, ctx) => {
+    if (new Set(member.permissions).size !== member.permissions.length)
+      ctx.addIssue({ code: 'custom', path: ['permissions'], message: 'Permissão repetida.' })
+    if (member.endsAt !== null && Date.parse(member.endsAt) <= Date.parse(member.startsAt))
+      ctx.addIssue({ code: 'custom', path: ['endsAt'], message: 'Vigência inválida.' })
+  })
+export type FamilyMember = Readonly<z.infer<typeof FamilyMemberSchema>>
+
+export const ProfileGuardianSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    userId: IdentityUuidSchema,
+    role: z.enum(['principal', 'companion']),
+    state: z.enum(['pending', 'active', 'revoked']),
+    permissions: z
+      .array(ProfileGuardianPermissionSchema)
+      .min(1)
+      .max(PROFILE_GUARDIAN_PERMISSIONS.length),
+    authorityDecisionRef: IdentityUuidSchema,
+    acceptedAt: InstantSchema.nullable(),
+    startsAt: InstantSchema,
+    endsAt: InstantSchema.nullable(),
+    authorizationVersion: VersionSchema,
+  })
+  .superRefine((guardian, ctx) => {
+    if (new Set(guardian.permissions).size !== guardian.permissions.length)
+      ctx.addIssue({ code: 'custom', path: ['permissions'], message: 'Permissão repetida.' })
+    if (guardian.state === 'active' && guardian.acceptedAt === null)
+      ctx.addIssue({ code: 'custom', path: ['acceptedAt'], message: 'Aceite obrigatório.' })
+    if (guardian.state === 'revoked' && guardian.endsAt === null)
+      ctx.addIssue({ code: 'custom', path: ['endsAt'], message: 'Retirada sem data.' })
+    if (guardian.endsAt !== null && Date.parse(guardian.endsAt) < Date.parse(guardian.startsAt))
+      ctx.addIssue({ code: 'custom', path: ['endsAt'], message: 'Vigência inválida.' })
+  })
+export type ProfileGuardian = Readonly<z.infer<typeof ProfileGuardianSchema>>
+
+/** O consumidor recebe a decisão e a referência, sem documento ou prova bruta. */
+export const AgeAssuranceDecisionSchema = z
+  .strictObject({
+    id: IdentityUuidSchema,
+    subject: z.discriminatedUnion('kind', [
+      z.strictObject({ kind: z.literal('account'), accountId: IdentityUuidSchema }),
+      z.strictObject({ kind: z.literal('profile'), profileId: IdentityUuidSchema }),
+    ]),
+    purpose: z.string().trim().min(1).max(100),
+    methodRef: IdentityUuidSchema,
+    evidenceRef: IdentityUuidSchema,
+    policyVersion: PolicyVersionSchema,
+    state: z.enum(['confirmed', 'inconclusive', 'expired', 'revoked']),
+    ageBand: z.enum(['under_13', '13_to_15', '16_to_17', 'adult']).nullable(),
+    confidence: z.enum(['insufficient', 'sufficient']),
+    assessedAt: InstantSchema,
+    expiresAt: InstantSchema,
+    guardianAuthorityDecisionRef: IdentityUuidSchema.nullable(),
+  })
+  .superRefine((decision, ctx) => {
+    if (Date.parse(decision.expiresAt) <= Date.parse(decision.assessedAt))
+      ctx.addIssue({ code: 'custom', path: ['expiresAt'], message: 'Vigência inválida.' })
+    if (
+      decision.state === 'confirmed' &&
+      (decision.confidence !== 'sufficient' || decision.ageBand === null)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['state'],
+        message: 'Confirmação sem prova suficiente.',
+      })
+  })
+export type AgeAssuranceDecision = Readonly<z.infer<typeof AgeAssuranceDecisionSchema>>

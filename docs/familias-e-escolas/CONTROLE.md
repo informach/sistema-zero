@@ -1,5 +1,7 @@
 # Famílias e Escolas: controle
 
+> **Nova autorização da direção, 29/11/2026:** implementar a fase 1 completa da nova proposta, conforme o planejamento e o levantamento da staging corrigida. A pausa histórica abaixo não impede essa execução. O controle vigente é [Execução da fase 1](../implantacao/fase-1/README.md), com [21 tarefas e provas](../implantacao/fase-1/execucao.json). Não retomar o lote 20 automaticamente. O quadro antigo permanece como histórico dos lotes 1–19.
+
 > Atualize este arquivo a cada tarefa concluída, e não só no fim do lote. Ele vai no mesmo commit do código.
 > Detalhe de cada lote (arquivos, peças a reaproveitar, cuidados): [PLANO.md](PLANO.md), seção 6.
 

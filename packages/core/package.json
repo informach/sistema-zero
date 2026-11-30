@@ -8,6 +8,10 @@
   "exports": {
     "./commerce": "./src/commerce/index.ts",
     "./identity": "./src/identity/index.ts",
+    "./identity/family": "./src/identity/family.ts",
+    "./contracts": "./src/contracts/index.ts",
+    "./access-rights": "./src/access-rights/index.ts",
+    "./learning-context": "./src/learning-context/index.ts",
     "./pensa": "./src/pensa/index.ts",
     "./live": "./src/live/index.ts",
     ".": "./src/index.ts",
