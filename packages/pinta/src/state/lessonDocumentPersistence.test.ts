@@ -9,7 +9,11 @@ import {
   PINTA_LESSON_ROOT_KEY,
   PintaLessonDocumentConflictError,
 } from './lessonDocumentPersistence'
-import { createPintaPersistence, getPintaStorageNamespace, setPintaStorageNamespace } from './persistence'
+import {
+  createPintaPersistence,
+  getPintaStorageNamespace,
+  setPintaStorageNamespace,
+} from './persistence'
 import { createWorkshopPintaPersistence } from './workshopPersistence'
 
 // Compare every authorial field through the native file, excluding local CAS origin metadata.
