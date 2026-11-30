@@ -41,6 +41,7 @@ import { GuardianInvitationService } from '../../src/application/guardians/guard
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
+import { SelectProfileService } from '../../src/application/profiles/select-profile.service'
 import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { StudyAccessService } from '../../src/application/study-access/study-access.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
@@ -165,7 +166,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       migrationsTable: 'auth_migrations',
       migrationsSchema: 'drizzle',
     })
-    repository = new DrizzleFamilyRepository(connection.db, randomUUID)
+    repository = new DrizzleFamilyRepository(connection.db, randomUUID, () => now)
   })
 
   afterAll(async () => {
@@ -246,6 +247,13 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       claims,
       issuer,
       ownProfile: new GetOwnProfileService(profiles, studies),
+      legacySelect: new SelectProfileService(
+        profiles,
+        people,
+        tokens,
+        new ImpersonationSessionValidator(people),
+        refresh,
+      ),
       service: new StudyAccessService(
         studies,
         profiles,
@@ -1237,6 +1245,145 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await rejectionOf(() => flow.service.enter({ deviceToken, profileId: home.profileId })),
     ).toBeInstanceOf(StudyAccessRequiredError)
+  })
+
+  test.each([
+    'me',
+    'refresh',
+    'select',
+  ] as const)('sessão legada não mantém acesso por propriedade financeira após retirada da guarda: %s', async (action) => {
+    const principalId = await newUser(),
+      profileId = await legacyProfile(principalId),
+      flow = await publicStudyServices(principalId)
+    const selected = await flow.legacySelect.execute({ accountUserId: principalId, profileId })
+    const claims = await flow.issuer.verifyAccessToken(selected.tokens.accessToken)
+    if (!claims) throw new Error('Sessão legada ausente.')
+    expect(await flow.ownProfile.execute(claims)).toMatchObject({ id: profileId })
+    const family = await repository.preserveLegacyOwner(principalId, profileId, now)
+    if (!family) throw new Error('Família ausente.')
+    const delegate = await companion(profileId, ['organize_activities'])
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: new Date(), authorizationVersion: 2 })
+      .where(
+        and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, principalId)),
+      )
+    if (action === 'me') expect(await flow.ownProfile.execute(claims)).toBeNull()
+    if (action === 'refresh')
+      expect(
+        await rejectionOf(() =>
+          flow.refresh.execute({ refreshToken: selected.tokens.refreshToken }),
+        ),
+      ).toMatchObject({ code: 'INVALID_REFRESH_TOKEN' })
+    if (action === 'select')
+      expect(
+        await rejectionOf(() =>
+          flow.legacySelect.execute({ accountUserId: principalId, profileId }),
+        ),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    const second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await second.service.create(second.claims, {
+      profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Acesso pelo responsável que continua',
+    })
+    expect(await second.service.enter({ deviceToken, profileId })).toHaveProperty('tokens')
+    const [profile] = await current().db.select().from(profiles).where(eq(profiles.id, profileId))
+    expect(profile?.accountUserId).toBe(principalId)
+    expect(profile?.familyId).toBe(family.id)
+  })
+
+  test('diretório parental não reutiliza o ator depois de revogar sua sessão', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['read_progress']),
+      parent = await parentSession(delegate.userId),
+      service = new GuardianService(repository, () => now)
+    const resolved = await service.resolveParentSession(delegate.userId, parent.sessionId)
+    expect((await service.listGuardedProfiles(resolved.actor)).profiles).toHaveLength(1)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, parent.sessionId))
+    expect(await rejectionOf(() => service.listGuardedProfiles(resolved.actor))).toBeInstanceOf(
+      UnauthorizedError,
+    )
+  })
+
+  async function directoryActor(userId: string): Promise<VerifiedActor> {
+    const parent = await parentSession(userId)
+    return { ...actor(userId), sessionId: parent.sessionId }
+  }
+
+  test.each([
+    'proof',
+    'guardian',
+    'session',
+    'window',
+  ] as const)('diretório parental conserva o prazo %s até devolver nomes e cursor', async (kind) => {
+    const home = await household(),
+      parent = await parentSession(home.principalId),
+      deadline = new Date(now.getTime() + 500)
+    if (kind === 'proof') {
+      const [guardian] = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+      if (!guardian) throw new Error('Guarda ausente.')
+      await current()
+        .db.update(guardianAuthorities)
+        .set({ expiresAt: deadline })
+        .where(eq(guardianAuthorities.id, guardian.authorityDecisionRef))
+    }
+    if (kind === 'guardian')
+      await current()
+        .db.update(profileGuardians)
+        .set({ endsAt: deadline })
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+    if (kind === 'session')
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({ expiresAt: deadline })
+        .where(eq(refreshTokenFamilies.id, parent.sessionId))
+    let observed = false
+    const observedDb = observedDatabase((query) => {
+        if (query.includes('from "auth"."profile_guardians"')) observed = true
+      }),
+      finish = new Date(now.getTime() + (kind === 'window' ? 2001 : 1000))
+    const bounded = new DrizzleFamilyRepository(observedDb, randomUUID, () => finish),
+      service = new GuardianService(bounded, () => now),
+      resolved = await service.resolveParentSession(home.principalId, parent.sessionId)
+    expect(await rejectionOf(() => service.listGuardedProfiles(resolved.actor))).toMatchObject({
+      code: 'FAMILY_AUTHORITY_UNAVAILABLE',
+    })
+    expect(observed).toBe(true)
+  })
+
+  test('diretório parental aceita leitura concluída antes de todos os prazos', async () => {
+    const home = await household(),
+      parent = await parentSession(home.principalId),
+      bounded = new DrizzleFamilyRepository(
+        current().db,
+        randomUUID,
+        () => new Date(now.getTime() + 1000),
+      ),
+      service = new GuardianService(bounded, () => now),
+      resolved = await service.resolveParentSession(home.principalId, parent.sessionId)
+    expect((await service.listGuardedProfiles(resolved.actor)).profiles).toEqual([
+      expect.objectContaining({ profileId: home.profileId }),
+    ])
   })
 
   async function companion(
@@ -3355,7 +3502,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const sibling = await legacyProfile(home.principalId)
     await repository.preserveLegacyOwner(home.principalId, sibling, now)
     const guest = await companion(home.profileId)
-    const page = await repository.listGuardedProfiles(guest.userId, now, { limit: 25, after: null })
+    const page = await repository.listGuardedProfiles(await directoryActor(guest.userId), now, {
+      limit: 25,
+      after: null,
+    })
     expect(page.profiles.map((profile) => profile.profileId)).toEqual([home.profileId])
     expect(page.profiles[0]?.guardian).toMatchObject({
       role: 'companion',
@@ -3386,7 +3536,12 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       await repository.authorizeMember(home.family.id, payer, 'manage_billing', now),
     ).not.toBeNull()
     expect(
-      (await repository.listGuardedProfiles(payer, now, { limit: 25, after: null })).profiles,
+      (
+        await repository.listGuardedProfiles(await directoryActor(payer), now, {
+          limit: 25,
+          after: null,
+        })
+      ).profiles,
     ).toHaveLength(0)
   })
 
@@ -3395,18 +3550,26 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       second = await legacyProfile(home.principalId)
     await repository.preserveLegacyOwner(home.principalId, second, now)
     await legacyProfile(home.principalId)
-    const firstPage = await repository.listGuardedProfiles(home.principalId, now, {
-      limit: 1,
-      after: null,
-    })
+    const firstPage = await repository.listGuardedProfiles(
+      await directoryActor(home.principalId),
+      now,
+      {
+        limit: 1,
+        after: null,
+      },
+    )
     expect(firstPage.profiles).toHaveLength(1)
     const firstProfile = firstPage.profiles[0]
     if (!firstProfile) throw new Error('A primeira página deveria conter um perfil.')
     expect(firstPage.nextCursor).toBe(firstProfile.profileId)
-    const nextPage = await repository.listGuardedProfiles(home.principalId, now, {
-      limit: 1,
-      after: firstPage.nextCursor,
-    })
+    const nextPage = await repository.listGuardedProfiles(
+      await directoryActor(home.principalId),
+      now,
+      {
+        limit: 1,
+        after: firstPage.nextCursor,
+      },
+    )
     expect(nextPage.profiles).toHaveLength(1)
     expect(nextPage.nextCursor).toBeNull()
     expect(
@@ -3416,21 +3579,32 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     await current().db.update(profiles).set({ status: 'archived' }).where(eq(profiles.id, second))
     expect(
       (
-        await repository.listGuardedProfiles(home.principalId, now, { limit: 25, after: null })
+        await repository.listGuardedProfiles(await directoryActor(home.principalId), now, {
+          limit: 25,
+          after: null,
+        })
       ).profiles.map((profile) => profile.profileId),
     ).toEqual([home.profileId])
     const guest = await companion(home.profileId, ['manage_consents'])
     expect(
-      (await repository.listGuardedProfiles(guest.userId, now, { limit: 25, after: null }))
-        .profiles,
+      (
+        await repository.listGuardedProfiles(await directoryActor(guest.userId), now, {
+          limit: 25,
+          after: null,
+        })
+      ).profiles,
     ).toHaveLength(1)
     await current()
       .db.update(guardianAuthorities)
       .set({ assessedAt: new Date(now.getTime() - 1_000), expiresAt: now })
       .where(eq(guardianAuthorities.id, guest.authorityId))
     expect(
-      (await repository.listGuardedProfiles(guest.userId, now, { limit: 25, after: null }))
-        .profiles,
+      (
+        await repository.listGuardedProfiles(await directoryActor(guest.userId), now, {
+          limit: 25,
+          after: null,
+        })
+      ).profiles,
     ).toHaveLength(0)
   })
 
@@ -4612,8 +4786,12 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       ),
     ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
     expect(
-      (await repository.listGuardedProfiles(fixture.actor.userId, now, { limit: 25, after: null }))
-        .profiles,
+      (
+        await repository.listGuardedProfiles(await directoryActor(fixture.actor.userId), now, {
+          limit: 25,
+          after: null,
+        })
+      ).profiles,
     ).toHaveLength(0)
   })
   async function policyDraft() {

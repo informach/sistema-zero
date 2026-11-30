@@ -31,7 +31,13 @@ export class GetOwnProfileService {
         ))
       )
         return null
-    } else if (!profile.belongsTo(claims.pfl.accountId)) return null
+    } else if (
+      !(await this.profiles.canUseLegacySession({
+        profileId: claims.sub,
+        accountUserId: claims.pfl.accountId,
+      }))
+    )
+      return null
     return toProfileView(profile, false)
   }
 }

@@ -9,10 +9,13 @@ import {
   type ProfileGuardianPermission,
   ProfileGuardianPermissionSchema,
   ProfileGuardianSchema,
+  type VerifiedActor,
   VerifiedActorSchema,
 } from '@sistemazero/core/family-identity'
+import { UnauthorizedError } from '@sistemazero/core/http'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
 import { and, asc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
+import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import { FamilyAccountAggregate } from '../../../domain/family/family-account'
 import type {
   FamilyRepository,
@@ -37,6 +40,7 @@ import {
 } from './schema'
 
 type ReadDb = Pick<Database, 'select'>
+type ReadTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 function familyView(row: typeof familyAccounts.$inferSelect): FamilyAccount {
   return FamilyAccountSchema.parse({
@@ -169,7 +173,41 @@ export class DrizzleFamilyRepository implements FamilyRepository {
   constructor(
     private readonly db: Database,
     private readonly newId: () => string,
+    private readonly clock: () => Date = () => new Date(),
   ) {}
+
+  private async readForParent<T>(
+    actorInput: VerifiedActor,
+    now: Date,
+    read: (tx: ReadTransaction, userId: string) => Promise<{ value: T; validUntil: number }>,
+  ): Promise<T> {
+    const actor = VerifiedActorSchema.parse(actorInput)
+    if (actor.kind !== 'adult' || actor.effectiveProfileId !== null || actor.supportCaseId !== null)
+      throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
+    if (!Number.isFinite(now.getTime())) throw new FamilyAuthorityUnavailableError()
+    return this.db.transaction(
+      async (tx) => {
+        const session = await readCurrentParentSession(tx, actor.actorId, actor.sessionId, now)
+        if (!session || session.authenticatedAt > Math.floor(now.getTime() / 1000))
+          throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
+        const result = await read(tx, actor.actorId),
+          completedAt = this.clock()
+        const validUntil = Math.min(
+          now.getTime() + 2000,
+          Date.parse(session.expiresAt),
+          result.validUntil,
+        )
+        if (
+          !Number.isFinite(completedAt.getTime()) ||
+          completedAt < now ||
+          validUntil <= completedAt.getTime()
+        )
+          throw new FamilyAuthorityUnavailableError()
+        return result.value
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
 
   async resolveParentSessionActor(
     userId: string,
@@ -264,49 +302,63 @@ export class DrizzleFamilyRepository implements FamilyRepository {
   }
 
   /** Guarda atual do perfil, independente da associação administrativa/financeira à família. */
-  async listGuardedProfiles(userId: string, now: Date, page: FamilyPageRequest) {
-    const rows = await this.db
-      .select({
-        profileId: profiles.id,
-        label: profiles.name,
-        avatarUrl: profiles.avatarUrl,
-        admission: profiles.admissionState,
-        custodyKind: profiles.custodyKind,
-        guardian: {
-          role: profileGuardians.role,
-          permissions: profileGuardians.permissions,
-          authorizationVersion: profileGuardians.authorizationVersion,
-        },
-      })
-      .from(profileGuardians)
-      .innerJoin(users, eq(users.id, profileGuardians.userId))
-      .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
-      .innerJoin(
-        guardianAuthorities,
-        eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
-      )
-      .where(
-        and(
-          eq(profileGuardians.userId, userId),
-          activeAccountPredicate(),
-          eq(profileGuardians.state, 'active'),
-          eq(profiles.status, 'active'),
-          inArray(profiles.custodyKind, ['family_account', 'recovery_pending']),
-          page.after ? gt(profiles.id, page.after) : undefined,
-          lte(profileGuardians.startsAt, now),
-          or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
-          guardianAuthorityMatchesActivation(),
-          eq(guardianAuthorities.state, 'confirmed'),
-          lte(guardianAuthorities.assessedAt, now),
-          or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
+  async listGuardedProfiles(actor: VerifiedActor, now: Date, page: FamilyPageRequest) {
+    return this.readForParent(actor, now, async (tx, userId) => {
+      const rows = await tx
+        .select({
+          profileId: profiles.id,
+          label: profiles.name,
+          avatarUrl: profiles.avatarUrl,
+          admission: profiles.admissionState,
+          custodyKind: profiles.custodyKind,
+          guardianEndsAt: profileGuardians.endsAt,
+          authorityExpiresAt: guardianAuthorities.expiresAt,
+          guardian: {
+            role: profileGuardians.role,
+            permissions: profileGuardians.permissions,
+            authorizationVersion: profileGuardians.authorizationVersion,
+          },
+        })
+        .from(profileGuardians)
+        .innerJoin(users, eq(users.id, profileGuardians.userId))
+        .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
+        .innerJoin(
+          guardianAuthorities,
+          eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
+        )
+        .where(
+          and(
+            eq(profileGuardians.userId, userId),
+            activeAccountPredicate(),
+            eq(profileGuardians.state, 'active'),
+            eq(profiles.status, 'active'),
+            inArray(profiles.custodyKind, ['family_account', 'recovery_pending']),
+            page.after ? gt(profiles.id, page.after) : undefined,
+            lte(profileGuardians.startsAt, now),
+            or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
+            guardianAuthorityMatchesActivation(),
+            eq(guardianAuthorities.state, 'confirmed'),
+            lte(guardianAuthorities.assessedAt, now),
+            or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
+          ),
+        )
+        .orderBy(asc(profiles.id))
+        .limit(page.limit + 1)
+      const selected = rows
+        .slice(0, page.limit)
+        .map(({ guardianEndsAt, authorityExpiresAt, ...summary }) => summary)
+      return {
+        value: GuardedProfilePageSchema.parse({
+          profiles: selected,
+          nextCursor: rows.length > page.limit ? (selected.at(-1)?.profileId ?? null) : null,
+        }),
+        validUntil: Math.min(
+          ...rows.flatMap((row) => [
+            row.guardianEndsAt?.getTime() ?? Number.POSITIVE_INFINITY,
+            row.authorityExpiresAt?.getTime() ?? Number.POSITIVE_INFINITY,
+          ]),
         ),
-      )
-      .orderBy(asc(profiles.id))
-      .limit(page.limit + 1)
-    const selected = rows.slice(0, page.limit)
-    return GuardedProfilePageSchema.parse({
-      profiles: selected,
-      nextCursor: rows.length > page.limit ? (selected.at(-1)?.profileId ?? null) : null,
+      }
     })
   }
 

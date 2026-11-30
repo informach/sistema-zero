@@ -124,7 +124,12 @@ export class RefreshService {
         ))
       if (
         profile?.isSelectable &&
-        (delegatedStudy || (!record.kidsContext && profile.belongsTo(user.id)))
+        (delegatedStudy ||
+          (!record.kidsContext &&
+            (await this.profiles.canUseLegacySession({
+              profileId: profile.id,
+              accountUserId: user.id,
+            }))))
       ) {
         // Re-deriva a flag a cada rotação → o pai liga/desliga e a próxima carga reflete.
         profileSession = {

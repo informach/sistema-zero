@@ -4,6 +4,19 @@ Etapa ativa. A fundação já existente será integrada até cumprir os cenário
 
 ## Controle de entrega
 
+| Bloco da P1-02 | Estado atual |
+|---|---|
+| Família, guardas, provas, convites e migrador | Fundação persistida/revisada; integração completa ainda aberta |
+| Autoridade S2S e controles parentais | Código qualificado; produtor8ad provado, rollout dos consumidores ainda precisa confirmação |
+| Aparelhos familiares e arquivo terminal | a6d01d99f publicado, tipos14/SQL7 aprovados; ativação aguarda produtor implantado |
+| Sessões genéricas e diretório parental | [Leitores preparados](leitores-parentais.md), SQL140/614 e revisão; qualificação remota pendente |
+| Comandos com SID/recência até o commit | Em implementação antes de montar as rotas públicas |
+| BFF e experiência de responsáveis/convidados | Integração pendente |
+| Admissão por fonte/capacidade e ingresso sem assinatura | Pendente |
+| Aferição e regularização por risco | Pendente |
+| Remoção adulta V2 sem apagar a criança | Pendente |
+| Revisão completa e aceite da P1-02 | Pendente; nenhuma das pendências acima é dispensada |
+
 - [x] Persistência durável de família, guardiões, convites, prova de autoridade e revogação, com SQL e revisão independente.
 - [x] Migrador retomável e cerca contra exclusão legada de identidades canônicas; nenhum apply produtivo realizado.
 - [x] Produtor de autorização parental atual implantado no Auth de staging e provado por HTTP somente leitura com IDs sintéticos.

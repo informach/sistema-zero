@@ -53,7 +53,7 @@ export class GuardianService {
   ) {
     this.assertParent(actor)
     return this.families.listGuardedProfiles(
-      actor.actorId,
+      actor,
       this.clock(),
       FamilyPageRequestSchema.parse(page),
     )

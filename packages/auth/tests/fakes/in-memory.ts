@@ -612,6 +612,15 @@ export class InMemoryProfileRepository implements ProfileRepository, ProfileAdmi
   /** `accounts` alimenta o LEFT JOIN do `searchWithAccount` (ausente → `account: null`). */
   constructor(private readonly accounts?: InMemoryUserRepository) {}
 
+  async canUseLegacySession(owner: ProfileOwner): Promise<boolean> {
+    // These fixtures only model legacy profiles. Canonical custody and history use real SQL tests.
+    const profile = await this.findById(owner.profileId)
+    return (
+      this.accountActive(owner.accountUserId) &&
+      Boolean(profile?.isSelectable && profile.belongsTo(owner.accountUserId))
+    )
+  }
+
   async searchWithAccount(
     filter: SearchProfilesFilter,
   ): Promise<{ items: ProfileWithAccountRow[]; total: number }> {

@@ -344,6 +344,19 @@
           "runbook": "docs/implantacao/fase-1/dispositivos-estudo.md",
           "preflight": "docs/implantacao/fase-1/evidencias/p1-02/device-migration-preflight.json",
           "qualification": "Aparelho ligado à família, autorizadores distintos por criança, gestão por guarda atual, auditoria real, snapshot terminal separado e índice produtivo original preservado. Esquecimento integral respeita todos os prazos até a última leitura. Recuperação bloqueia estudo e mantém regularização parental. SQL do escritor anterior, rollback arquivo/sessão, retenção original e exclusão legada provados. Quatro achados corrigidos e revisão independente sem novos impedimentos no código. Tipos/SQL remotos deste novo commit e implantação ainda pendentes. Somente publicação aditiva; não executar backfill/ensaio remoto ou integrar rotas públicas antes do Auth preparado sem escritores antigos. Sem aplicação manual remota, sem ativação da oferta ou fechamento de P1-02."
+        },
+        {
+          "kind": "parent_directory_and_legacy_session_fence",
+          "authSqlPassed": 140,
+          "authSqlAssertions": 614,
+          "httpPassed": 73,
+          "httpAssertions": 306,
+          "unitPassed": 7,
+          "unitAssertions": 22,
+          "failed": 0,
+          "review": ".compozy/tasks/fase1-familias/reviews-007",
+          "runbook": "docs/implantacao/fase-1/leitores-parentais.md",
+          "qualification": "Sem fallback do proprietário em me/select/refresh genéricos após custódia ou histórico. Diretório parental exige SID e conserva todos os prazos até nomes/cursor. SQL RED0/3 e0/1 seguido de GREEN; revisão independente confirmou callers Kids usam Study e lista financeira/layout não mudam. Nenhuma nova rota montada, sem DDL; comandos atuais com SID até o commit e integração da UX ainda abertos. Tipos/SQL remotos deste bloco e rollout pendentes; não encerra P1-02 ou autorização global dos consumidores."
         }
       ],
       "limitations": [

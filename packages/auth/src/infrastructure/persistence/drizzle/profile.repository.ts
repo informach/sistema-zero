@@ -1,4 +1,4 @@
-import { and, asc, eq, ilike, inArray, ne, or, type SQL, sql } from 'drizzle-orm'
+import { and, asc, eq, ilike, inArray, isNull, ne, or, type SQL, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type {
   CreateProfileOutcome,
@@ -21,6 +21,7 @@ import {
 } from '../../../domain/profile/profile-details'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
+import { profileHasGuardianHistory } from './guardian-authority-state'
 import {
   institutionLinks,
   profileAdmissions,
@@ -76,6 +77,27 @@ function fromRow(row: Row): ProfileAggregate {
 /** Repositório de perfis (Drizzle/Postgres). */
 export class DrizzleProfileRepository implements ProfileRepository {
   constructor(private readonly db: Database) {}
+
+  async canUseLegacySession(input: ProfileOwner): Promise<boolean> {
+    const owner = OwnerSchema.parse(input)
+    const [row] = await this.db
+      .select({ id: profiles.id })
+      .from(profiles)
+      .innerJoin(users, eq(users.id, profiles.accountUserId))
+      .where(
+        and(
+          eq(profiles.id, owner.profileId),
+          eq(profiles.accountUserId, owner.accountUserId),
+          eq(profiles.status, 'active'),
+          eq(profiles.admissionState, 'ready'),
+          isNull(profiles.custodyKind),
+          sql`not (${profileHasGuardianHistory()})`,
+          activeAccountPredicate(),
+        ),
+      )
+      .limit(1)
+    return Boolean(row)
+  }
 
   async listForParent(accountUserId: string): Promise<ProfileAggregate[]> {
     const rows = await this.db

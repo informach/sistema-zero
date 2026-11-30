@@ -1,5 +1,12 @@
 import { DomainError } from '@sistemazero/core/errors'
 
+export class FamilyAuthorityUnavailableError extends DomainError {
+  readonly code = 'FAMILY_AUTHORITY_UNAVAILABLE'
+  constructor() {
+    super('Não foi possível conferir o acesso à família agora. Tente novamente.')
+  }
+}
+
 export class FamilyStateConflictError extends DomainError {
   readonly code = 'FAMILY_STATE_CONFLICT'
   constructor() {

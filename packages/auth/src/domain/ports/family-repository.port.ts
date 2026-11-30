@@ -35,7 +35,7 @@ export interface FamilyRepository {
     now: Date,
   ): Promise<VerifiedParentSession | null>
   listGuardedProfiles(
-    userId: string,
+    actor: VerifiedActor,
     now: Date,
     page: FamilyPageRequest,
   ): Promise<GuardedProfilePage>
