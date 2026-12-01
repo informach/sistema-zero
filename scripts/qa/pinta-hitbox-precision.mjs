@@ -21,11 +21,7 @@ try {
     { encoding: 'utf8' },
   )
   const output = `${result.stdout}\n${result.stderr}`
-  if (
-    result.status !== 1 ||
-    !output.includes('(fail)') ||
-    !output.includes('formas minúsculas')
-  )
+  if (result.status !== 1 || !output.includes('(fail)') || !output.includes('formas minúsculas'))
     throw Error(`A contraprova não reproduziu a falha esperada: ${output}`)
   console.log('Contraprova confirmada: a fonte anterior perde a caixa da forma minúscula.')
 } finally {

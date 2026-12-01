@@ -38,7 +38,7 @@ Arquivos: `packages/core/src/learning/scene/**`; componentes `scene-*`, `scene-l
 - [x] Integrar as cenas de Meu Jeito e Poderes do Construtor na última revisão selecionada, preservando cenas/tipos existentes.
 - [x] Conferir conexões do catálogo → schema → seleção de componente → controles/objetivos → avaliação/retomada.
 - [x] Trazer somente assets/gerados de execução necessários, sem documentos de curso/manifests/editorial de autoria nem importadores/seed.
-- [ ] Corrigir lacunas concretas identificadas na revisão e reproduzi-las nos testes remotos pertinentes.
+- [x] Corrigir lacunas concretas identificadas na revisão e reproduzi-las nos testes remotos pertinentes.
 
 Provas remotas: suíte Core de cenas/guias/perguntas; testes de renderização e controle do shell; validação de esquemas Admin/Members; navegador das novas cenas e regressões dos percursos Pinta/Molda → Estúdio. Inspecionar capturas produzidas no GitHub e preservar tema/responsividade da plataforma.
 
@@ -46,7 +46,7 @@ Provas remotas: suíte Core de cenas/guias/perguntas; testes de renderização e
 
 - [x] Acrescentar workflow focado para esta branch, incluindo geração oficial de artefatos, testes direcionados, bancos descartáveis e capturas; nenhum comando de deploy no workflow de geração.
 - [ ] Obter provas focadas na fonte exata e corrigir falhas reais. Não enfraquecer testes, contratos, prazos ou guardas.
-- [ ] Conferir o delta contra main: somente as funcionalidades selecionadas e documentação; campanhas/CT03/certificados/configuração preservados e nenhuma escrita de curso.
+- [x] Conferir o delta contra main: somente as funcionalidades selecionadas e documentação; campanhas/CT03/certificados/configuração preservados e nenhuma escrita de curso.
 - [ ] Abrir PR para main e obter todos os grupos oficiais, plano de configuração e equivalência necessários ao controlador.
 - [ ] Integrar por merge commit; executar ondas canônicas de Gateway, Members/Auth e apps compatíveis, mantendo Admin depois do produtor.
 - [ ] Conferir fonte, SUCCESS/ready, retirada dos anteriores e aceite técnico publicado; testar com dados próprios isolados, preservar cursos e remover apenas artefatos próprios criados para QA após backup quando houver.
@@ -99,3 +99,10 @@ A prova de schema completo passou (bloco Molda, ferramenta lesson-molda, coluna 
 A revisão encontrou uma borda real adicional no hitbox: uma forma vetorial de0,01num quadro32podia arredondar a posição para1e o tamanho para0. A quantização agora conserva tamanho mínimo positivo e espaço para a caixa na borda. Acrescentados teste de centro/borda e contraprova executável contraf17ff7c no GitHub, seguida da suíte verde na fonte nova. Sem validações suprimidas ou mudança do contrato de caixa cheia.
 
 A baseline paginada do Admin continha297linhas, mas296ids únicos; todos esses registros coincidem com a leitura SQL. A referência pré-deploy foi refeita por SELECT readonly ordenado e limitado, com297ids únicos, sem diferenças nos campos comuns. O recibo de preservação final usará essa baseline completa; a fonte/serviço/deployment reais também foram conferidos. Produção ainda executa d726d4cd, migration0177; não há publicação de código ou curso nesta fase.
+
+
+### Qualificação dirigida integral aprovada — 2a45db10e
+
+Workflow46606368564:12/12grupos aprovados,9pacotes em tipos,6.582testes funcionais,38SQL, prova real do schema migrado, contraprova vermelha/verde de precisão do Pinta e420rotas/hooks equivalentes. Navegador:28/28cenas e3/3percursos Pinta/Molda para o Estúdio. O modelo foi criado, salvo, reaberto e entregue; entrou como GLB no jogo real, os objetivos foram avaliados e o mesmo material seguiu no envio. As capturas e traces são artefatos do GitHub, sem navegador pesado local.
+
+O runner produziu somente uma mudança de quebra de linha no script de contraprova; ela foi aplicada. O CI canônico da árvore que inclui essa formatação ainda precisa passar integralmente antes do merge/deploy. Plano46606374907 aprovado com zero alterações, vinculado à mesma árvore Railway e estado remoto. Nenhum curso publicado.
