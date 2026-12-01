@@ -22,6 +22,7 @@ import {
   DesafioMudouError,
   DesafioNaoEncontradoError,
   DesafiosDesligadosError,
+  DireitoIndisponivelError,
   IrmaoNaoEncontradoError,
   ManifestoDesatualizadoError,
   ManifestoExcedeLimiteError,
@@ -89,7 +90,7 @@ import {
   LimiteDeCasasError,
   VisitasDeAmigosDesligadasError,
 } from '../../domain/visitas-de-amigos.port'
-import { exigirDegrau, type PortaDoDegrau } from './degrau'
+import { exigirDireito, type PortaDoDireito } from './direito'
 import { rotasDaEquipe } from './rotas-da-equipe'
 import { rotasDaFamilia } from './rotas-da-familia'
 import { rotasDaGaleria } from './rotas-da-galeria'
@@ -141,10 +142,10 @@ export interface DependenciasHttp {
   visitas?: ServicoDasVisitas
   cliente: { dir: string; servirMapas: boolean }
   /**
-   * A porta do degrau da família (lote 12), um `onBeforeHandle` antes de toda rota de quem joga
-   * (ver `degrau.ts`); ausente (sem Members), nenhuma rota fecha por ele.
+   * A porta do direito positivo ao jogo (P1-03), um `onBeforeHandle` antes de toda rota de quem
+   * joga (ver `direito.ts`). A composição sempre a liga: sem Members, a criança não joga.
    */
-  degrau?: PortaDoDegrau
+  direito?: PortaDoDireito
   tokenInterno?: string
   maxRequestBodyBytes?: number
   readiness: () => Promise<void>
@@ -320,6 +321,11 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
         set.status = 403
         return { ...envelope('ACESSO_BLOQUEADO', error.message), motivo: error.motivo }
       }
+      if (error instanceof DireitoIndisponivelError) {
+        // 424, como a plataforma: a queda do Members não conta contra o jogo no disjuntor.
+        set.status = 424
+        return envelope('DIREITO_INDISPONIVEL', error.message)
+      }
       if (error instanceof PlataformaIndisponivelError) {
         // 424, não 5xx: o disjuntor do gateway contaria a queda do Members contra o jogo inteiro.
         set.status = 424
@@ -430,8 +436,8 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
       return envelope('INTERNAL_ERROR', 'Erro interno')
     })
     .onBeforeHandle(({ request, headers }) =>
-      exigirDegrau(new URL(request.url).pathname, headers, {
-        porta: deps.degrau,
+      exigirDireito(new URL(request.url).pathname, headers, {
+        porta: deps.direito,
         tokenInterno: deps.tokenInterno,
       }),
     )

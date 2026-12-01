@@ -1,5 +1,5 @@
 import { createLogger, type Logger } from '@sistemazero/core/logging'
-import { DegrauDaFamilia } from './application/degrau-da-familia'
+import { DireitoAoJogo } from './application/direito-ao-jogo'
 import { LeiturasDosMembros } from './application/leituras-dos-membros'
 import { ConferenciaDoMapa } from './application/mapa-das-ilhas'
 import { ServicoDaEquipe } from './application/servico-da-equipe'
@@ -74,15 +74,15 @@ export function createApplication(env: Env): Application {
     env.MEMBERS_URL && env.ARQUIPELAGO_MEMBERS_TOKEN
       ? new MembrosHttp({ url: env.MEMBERS_URL, token: env.ARQUIPELAGO_MEMBERS_TOKEN })
       : null
-  // Degrau da família (lote 12): sem Members, nada fecha por ele (a régua é negativa).
-  const degrau = new DegrauDaFamilia({ leitor: membros, logger })
+  // Direito positivo ao jogo (P1-03): sem Members, a criança do Kids não joga (nunca por ausência).
+  const direito = new DireitoAoJogo({ leitor: membros, logger })
   const servico = new ServicoDoJogo(
     new DrizzleRepositorioDoJogo(connection.db),
     politica,
     undefined,
     new RepositorioDeSessoesDeTempo(connection.db),
     (jogador) => galeria.aparenciasPagas(jogador),
-    degrau,
+    direito,
   )
   const mapa = new ConferenciaDoMapa(membros, logger)
   const leituras = new LeiturasDosMembros(membros)
@@ -121,7 +121,7 @@ export function createApplication(env: Env): Application {
     modoDosDesafios: env.ARQUIPELAGO_DESAFIOS,
     leituras,
     logger,
-    degrau,
+    direito,
   })
   // O andar de cima e o terreno de quem é visitado (lacunas, 01/11/2026), só para ver.
   const obrasEstendidas = new DrizzleRepositorioDaObraEstendida(connection.db)
@@ -140,7 +140,7 @@ export function createApplication(env: Env): Application {
       membros,
       obras: obrasEstendidas,
       logger,
-      degrau,
+      direito,
     }),
     visitasAdultas: new ServicoDasVisitasAdultas({
       repo: new DrizzleRepositorioDasVisitasAdultas(connection.db),
@@ -217,7 +217,7 @@ export function createApplication(env: Env): Application {
     galeria,
     visitas,
     cliente: { dir: env.ARQUIPELAGO_CLIENTE_DIR, servirMapas: env.ARQUIPELAGO_SERVIR_MAPAS },
-    degrau: membros ? { familia: degrau, politica } : undefined,
+    direito: { direito, politica },
     tokenInterno: env.INTERNAL_API_TOKEN,
     maxRequestBodyBytes: env.MAX_REQUEST_BODY_BYTES,
     readiness: async () => {

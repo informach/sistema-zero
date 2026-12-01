@@ -13,16 +13,22 @@ export interface Jogador {
   equipe: boolean
   /** Suporte navegando como a pessoa sem permissão de escrita: só lê. */
   somenteLeitura: boolean
+  /** A sessão do Kids (`x-auth-kids-session-id`), que o Members prova de novo no Auth. */
+  sessaoId?: string | null
   /**
-   * O degrau da família da conta (29/11/2026, Famílias e Escolas, lote 12): `false` = só
-   * matrículas da instituição e/ou do plano pelo código, e o jogo fecha. Ausente = não lido (sem
-   * Members, ou quem decide não precisou): não fecha nada.
+   * Direito positivo ao jogo (P1-03): só `liberado` joga; `negado` fecha com o motivo do jogo e
+   * `indisponivel` (Members ou Auth fora) responde indisponível, nunca liberado. Ausente = não
+   * lido (equipe, adulto, ou quem decide não precisou).
    */
-  planoCompleto?: boolean
+  direito?: DireitoNoJogo
 }
+
+export type DireitoNoJogo = 'liberado' | 'negado' | 'indisponivel'
 
 export interface Responsavel {
   contaId: string
+  /** A sessão do responsável no Kids; a cobertura de cada perfil exige `read_progress` atual. */
+  sessaoId?: string | null
   /** Papel de equipe na conta: os perfis das crianças entram com o mesmo papel. */
   equipe: boolean
   somenteLeitura: boolean
