@@ -59,6 +59,14 @@ próprias por finalidade. As tabelas antigas só são retiradas após a reconcil
 
 ## Evidências e pendências
 
+A porta própria de armazenamento da equipe está preparada: leitura, resposta e
+marca individual, com prova de sessão própria atual e alvo explícito. Não usa
+StudySID nem marca a leitura da criança. O gateway correlaciona o pedido com o
+produtor privado Auth. O destino precisa de autorização de atendimento antes
+de integrar a borda pública; o seletor de armazenamento não a substitui.
+Detalhes e limites em `autoridade-equipe-recados.md`. SQL160/753, gateway/HTTP
+29/118 e revisão independente sem novos achados. Sem DDL ou DI nova de consumidor.
+
 A caixa de entrada canônica agora lista somente o sujeito/vitrine/escopo
 capturados, com preview, papel da última mensagem, contagem e não lidas. Usa
 cursor `(lastMessageAt,id)` com os seis dígitos de microssegundos devolvidos pelo
@@ -78,7 +86,7 @@ concorrência, nonce, paginação, terminal infantil e prazo vencido durante INS
 O journal passou em3/3. Review027: uma falha adicional na correspondência histórica
 reproduzida RED0/1, corrigida e confirmada independentemente;1/1/0.
 
-Ainda faltam importador, portas de equipe/jobs/responsáveis, integração de inbox/badges,
+Ainda faltam importador, composição das portas de equipe e portas de jobs/responsáveis, integração de inbox/badges,
 composição com licença e roteamento reais, efeitos de entregas, UI, remoçãoV2 e
 cutover. Este componente não encerraP1-02 ou021001. A reconciliação do journal de
 produção de Members é gate separado da P1-20; o upgrade isolado não a comprova.

@@ -165,6 +165,40 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_history_durable_capture_prepared",
+          "migration": "0191_clever_sentinels; official CLI; two new tables and FK only",
+          "sql": "169pass/0fail/807asserts",
+          "historyFocused": "9pass/0fail/54asserts",
+          "journal": "3pass/0fail/3asserts",
+          "independentReview": "clean; no empty review round",
+          "scope": "Atomic bounded capture of source references/hash and actual administrative actor/session/version. Immutable replay even after source changes or empty capture; ledger integrity checked. No payload backup, identity classification, import, DI/routes or operational apply. Existing tables unchanged in snapshot comparison. Does not close P1-02 or021001; production journal reconciliation remains separate."
+        },
+        {
+          "kind": "conversation_history_preview_prepared",
+          "sql": "164pass/0fail/779asserts",
+          "historyAndStaffFocused": "12pass/0fail/67asserts",
+          "authFixtureRegression": "5pass/0fail/29asserts",
+          "independentReview": "clean; no empty review round",
+          "scope": "Administrative readonly source preview with exact SQL JSONB hash, UTC microseconds and bounded UUID pages. No private message payload, classification, materialization, copy, DDL, DI or routes. Work bound is not a frozen cohort. Ledger/classification/importer and full cutover remain mandatory; P1-02 and021001 open. Fixture typing corrections after CI46615773317 await remote qualification."
+        },
+        {
+          "kind": "staff_learning_conversation_storage_prepared",
+          "sql": "160pass/0fail/753asserts; 8 new scenarios",
+          "gatewayAndLegacyHttp": "29pass/0fail/118asserts",
+          "authFixtureRegression": "5pass/0fail/29asserts; logger level fixed after CI46613978026",
+          "independentReview": "clean; no empty review round",
+          "scope": "Own current staff purpose, explicit storage subject/scope, real authorship and individual staff watermark, atomic nonce/sequence, terminality and bounded SQL. Shared pure message pagination. No DDL/consumer DI/routes; attendance/resource authorization, importer and full cutover remain mandatory. Does not close P1-02 or021001."
+        },
+        {
+          "kind": "current_staff_conversation_authority_producer",
+          "core": "2pass/0fail/12asserts",
+          "sql": "190pass/0fail/894asserts",
+          "newFocusedSql": "5pass/0fail/29asserts",
+          "httpRegression": "135pass/0fail/524asserts",
+          "independentReview": "clean; no empty review round",
+          "scope": "Private Auth producer with actual DI, fresh own regular staff session, current role/version and bounded purpose window. No DDL or public consumer; Members resource/routing authorization and full cutover remain mandatory. Does not close P1-02 or021001."
+        },
+        {
           "kind": "guardian_course_progress_prepared",
           "sql": "152pass/0fail/712asserts",
           "publicRegression": "24pass/0fail/77asserts; 3 exact public files",

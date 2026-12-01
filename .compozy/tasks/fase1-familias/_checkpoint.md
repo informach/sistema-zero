@@ -2,6 +2,65 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: coorte histórica durável preparada, sem DI.**
+0191_clever_sentinels CLI oficial:2tabelas novas eFKnova, snapshot sem nenhuma
+alteração existente/outroDDL. Captura<=200 refs/hash numSELECT, plano/itens/hash
+agregado e conta/SID/version reais atômicos. Nonce por comando/operador, replay
+conserva captura original/vazia após nova sessão e fonte editada/excluída; read
+confere integridade sem reparar. Não classifica/copiapayload/fazbackup. Helpers
+de fonte/contexto compartilhados com preview. SQL169/807, foco9/54, journal3/3,
+review independente limpo. Sem DML/DI/rotas/apply real. Após publicação191 fica
+imutável; produção journalgateP120 continua separado. c8ddSQL7GitHub46617487924,
+SSH46617488235 e tipos aprendizagem/identidade/financeiro46617487980 aprovados;
+interfaces ainda ativas. Globalcf6 todoschecks de código passou, deployativo;
+Railwayreadonly mostra buildscf6 emandamento, não é Auth7ac READY confirmado.
+Próximo: classificação por evidência/importador, jobs/consumidores/efeitos,
+licença/V2/UX/corte. P102/021001 abertos, P104 outra sessão. Preservar WIP LOCAL.
+
+**P1-02 ativa: conferência histórica readonly preparada, sem DI.**
+Preview por prova própria manage/admin atual, cerca do operador e janela SQL.
+Hash integral PostgreSQL JSONB/UTC cobre thread/mensagens/staffReads com µs;
+retorno só referências/origem NULL/count/hash, sem texto/nome/contexto. UpperBound
+é limite de trabalho, NÃO coorte congelada. Não classifica/copia/materializa.
+SQL164/779, foco histórico+staff12/67, review independente limpo. SemDDL/DI/rota.
+Plano/guia importacao-conversas. CI da0SQL7 GitHub46615772986 aprovado; tipos
+46615773317: fixture Members inferiu UUID template em vez de ator string, anotado
+pelo contrato real; fixture Auth service inválido no logger removido, foco5/29.
+Correções aguardam tipos remotos. SSH46615773014 falhou members-inventory durante
+deploy globalcf6 (operação readonly, não instalação); não presumir runtime novo.
+Globalcf6 passou todos13checks de código, deploy ainda ativo. Próximo: coorte e
+classificação duráveis/importador, jobs/consumidores/efeitos/licença/V2/UX/corte.
+P102/021001 abertos; P104 outra sessão. Preservar Gateway/prefs/provider LOCAL.
+
+**P1-02 ativa: consumidor/armazenamento de equipe preparado, sem DI.**
+Gateway correlaciona conta/SID/finalidade e prazo do produtor7ac. Staff read/
+reply/markRead usa sessão própria e sujeito/vitrine/escopo explícitos, não Study.
+Target é seletor, não grant de atendimento. Canonical existente fornece origem;
+escrita trava contas ordenadas/perfil/quota/conversa e reconfere terminalidade.
+Autoria staff real, nonce/seq/workflow/watermark próprio atômicos; replay não lê
+novo recado, leitura infantil separada. Paginação pura compartilhada; requestJSON
+union TS semDDL. SQL160/753 (8novos), gateway/HTTP29/118, review independente limpo.
+7acSQL7GitHub46613977406 e interfaces46613977421 aprovados; tipos-identidade
+46613978026 falhou só fixture Auth level silent inválido, corrigidoerror; foco
+Auth5/29 passou. Tipos demais aguardam status final. Globalcf6: todos13checks
+de código aprovados, deploy-staging rodando; usa instalador anterior ao3c, não
+presumir rollout/READY. Próximo: importador/jobs, consumidores/efeitos, licença,
+V2/UX/corte. SemDI/rota pública ou fechamentoP102/021001. Preservar WIP local.
+
+**P1-02 ativa: produtor de autorização atual da equipe registrado.**
+Auth privado staff-conversation-authority tem DI/token obrigatório/no-store,
+recusa Bearer/x-auth-*. Consulta SID regular próprio e papel/version reais com
+status/senha/remoção/Kids/desktop/impersonação/revogação; janela2s desde antes da
+TX e até expiração da sessão, timeout real503. Só prova global de equipe;
+Members ainda deve autorizar destino/roteamento, sem StudySID/privileged.
+Core2/12, SQL190/894 (5novos/29), HTTP135/524, review independente limpo. SemDDL
+ou consumidor público. Plano/guia autoridade-equipe-recados. bea5adSQL/tipos
+aprendizagem/identidade/financeiro GitHub46612746818 aprovados; interfaces ainda
+ativas. Integração ff de1ecf3ae13 preserva frente Morada publicada por outra sessão.
+Auth READY novo não confirmado; globalcf6 continua rodando. Próximo: consumidor
+e porta staff/conversas, jobs/importador, entregas/licença,V2/UX/corte. P102/021001
+abertos; preservar WIP Gateway/prefs/provider, P104 em outra sessão.
+
 **P1-02 ativa: progresso do responsável preparado, sem DI.**
 Autorização Auth real existente, fresca por operação, correlaciona conta/SID/
 perfil/finalidade. GetGuardianCourseProgress usa read_progress e sessão própria;

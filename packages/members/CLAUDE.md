@@ -1,5 +1,43 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: coorte histórica durável preparada (01/12/2026, sem DI)
+
+0191_clever_sentinels oficial cria só conversation_history_plans/items e FKnova.
+Captura<=200 referências/hashes em um SELECT, plano/itens/prova do operador
+atômicos. Guarda conta/SID/users.version reais, origemNULL intacta. Nonce exige
+mesmo comando/operador; nova sessão repete captura original, inclusive vazia,
+sem atualizar pela fonte. Read reconfere integridade/limites/contagens. Fonte/
+contexto administrativo compartilhados com preview; readonly RR, escrita com
+cerca de conta e prazo até final. Não é classificação, cópia ou backup de payload.
+SQL169/807, foco9/54, journal3/3 e review independente limpo. Snapshot190→191:
+2tabelas novas, existentes intactas. Sem DI/rotas/apply real; classificação/
+importador/corte e P102/021001 abertos. Journalprod continua gateP120 separado.
+
+## P1-02: conferência histórica de conversas preparada (01/12/2026, sem DI)
+
+ConversationHistoryReader.preview exige prova staff manage atual e admin/superadmin,
+cerca do ator, readonly RR e janela/timeout. SHA256 integral no PostgreSQL/UTC de
+thread+mensagens ordenadas+staffReads conserva µs e todos campos; retorno só tem
+referências/origem nullable/count/hash, sem conteúdo privado. Paginação UUID e
+upperBound delimitam trabalho, NÃO congelam coorte nem classificam identidade.
+Não materializa/copia/preenche origem. SQL164/779, foco histórico/equipe12/67,
+review independente limpo. Sem DDL/DI; ledger/classificação/importação/corte
+continuam obrigatórios. Guia importacao-conversas.md; P102/021001 abertos.
+
+## P1-02: armazenamento de conversas da equipe preparado (01/12/2026, sem DI)
+
+StaffConversationRepository tem read/reply/markRead por prova atual Auth própria,
+sem StudySID. Target seleciona sujeito/vitrine/escopo; NÃO é grant de atendimento.
+Identidade infantil vem de canonicalLearnerProfiles, sem materialização; escrita
+trava contas ordenadas/perfil/quota/conversa e reconfere terminalidade/origem.
+Autor teacher é conta staff real, não criança/guardião. Mensagem/seq/workflow/
+watermark staff atômicos, nonce integral; replay não lê mensagem nova do aluno.
+Watermark infantil não muda com leitura/resposta staff. Helper puro de paginação
+compartilhado com learner; JSON request tem union TS de comandos, sem DDL.
+Gateway privado correlaciona SID/conta/finalidade/prazo; SQL160/753, gateway/HTTP
+29/118, review independente limpo. Sem DI/rotas; roteamento real/importador/jobs/
+V2/UX/cutover continuam pendentes. P102/021001 abertos.
+
 ## P1-02: progresso do responsável preparado (01/12/2026, sem DI)
 
 GetGuardianCourseProgressService usa autorização Auth read_progress real existente

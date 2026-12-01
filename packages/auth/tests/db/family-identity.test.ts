@@ -42,6 +42,7 @@ import { ParentProfileDetailsService } from '../../src/application/guardians/par
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
+import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
 import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
 import { LearnerProfileDetailsService } from '../../src/application/profiles/learner-profile-details.service'
 import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
@@ -74,6 +75,7 @@ import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/d
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
 import {
+  accountDeletionPreparations,
   auditLogs,
   schema as authSchema,
   consentPolicies,
@@ -95,8 +97,10 @@ import {
   studyDevices,
   studyGrantHistory,
   studyGrants,
+  userDeletionReceipts,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleStaffConversationAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation-authority.repository'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
@@ -110,6 +114,7 @@ import { learnerProfileDetailsRoutes } from '../../src/interfaces/http/routes/le
 import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
 import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/parent-profile-details.routes'
 import { resolveParentGatewaySession } from '../../src/interfaces/http/routes/parent-session'
+import { staffConversationAuthorityRoutes } from '../../src/interfaces/http/routes/staff-conversation-authority.routes'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -230,6 +235,236 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     if (!family) throw new Error('Família não preservada.')
     return { principalId, profileId, family }
   }
+
+  async function staffConversationFixture() {
+    const userId = await newUser(),
+      sessionId = randomUUID()
+    await current()
+      .db.update(users)
+      .set({ role: 'staff', passwordSetAt: now })
+      .where(eq(users.id, userId))
+    await current()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: sessionId,
+        userId,
+        expiresAt: new Date(now.getTime() + 3600000),
+        createdAt: now,
+        updatedAt: now,
+      })
+    return { actor: { userId, sessionId }, action: 'read' as const }
+  }
+
+  test('autoridade de equipe lê papel e sessão atuais, sem promover cliente ou aceitar SID alheio', async () => {
+    const request = await staffConversationFixture(),
+      repo = new DrizzleStaffConversationAuthorityRepository(current().db, () => now)
+    for (const role of ['staff', 'admin', 'superadmin'] as const) {
+      await current()
+        .db.update(users)
+        .set({ role, version: 7 })
+        .where(eq(users.id, request.actor.userId))
+      expect(await repo.read(request)).toMatchObject({
+        state: 'resolved',
+        request,
+        role,
+        userVersion: 7,
+        checkedAt: now.toISOString(),
+        validUntil: new Date(now.getTime() + 2000).toISOString(),
+      })
+    }
+    const other = await staffConversationFixture()
+    expect(
+      await repo.read({
+        ...request,
+        actor: { ...request.actor, sessionId: other.actor.sessionId },
+      }),
+    ).toEqual({
+      state: 'denied',
+      request: { ...request, actor: { ...request.actor, sessionId: other.actor.sessionId } },
+    })
+    for (const change of [
+      { role: 'customer' },
+      { status: 'suspended' },
+      { passwordSetAt: null },
+    ] satisfies Array<Partial<typeof users.$inferInsert>>) {
+      await current()
+        .db.update(users)
+        .set({ role: 'staff', status: 'active', passwordSetAt: now, ...change })
+        .where(eq(users.id, request.actor.userId))
+      expect((await repo.read(request)).state).toBe('denied')
+    }
+    await current()
+      .db.update(users)
+      .set({ role: 'staff', status: 'active', passwordSetAt: now })
+      .where(eq(users.id, request.actor.userId))
+    await current()
+      .db.insert(accountDeletionPreparations)
+      .values({ userId: request.actor.userId, profileIds: [] })
+    expect((await repo.read(request)).state).toBe('denied')
+    await current()
+      .db.delete(accountDeletionPreparations)
+      .where(eq(accountDeletionPreparations.userId, request.actor.userId))
+    await current()
+      .db.insert(userDeletionReceipts)
+      .values({ userId: request.actor.userId, profileIds: [] })
+    expect((await repo.read(request)).state).toBe('denied')
+  })
+
+  test('autoridade de equipe recusa sessão Kids, desktop, suporte, expirada ou revogada', async () => {
+    const request = await staffConversationFixture(),
+      repo = new DrizzleStaffConversationAuthorityRepository(current().db, () => now)
+    for (const change of [
+      { revokedAt: now },
+      { expiresAt: now },
+      { impersonatorUserId: randomUUID() },
+      {
+        kidsContext: {
+          kind: 'parent',
+          sessionId: request.actor.sessionId,
+          authenticatedAt: Math.floor(now.getTime() / 1000),
+        },
+      },
+    ] satisfies Array<Partial<typeof refreshTokenFamilies.$inferInsert>>) {
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({
+          revokedAt: null,
+          expiresAt: new Date(now.getTime() + 3600000),
+          impersonatorUserId: null,
+          kidsContext: null,
+          ...change,
+        })
+        .where(eq(refreshTokenFamilies.id, request.actor.sessionId))
+      expect((await repo.read(request)).state).toBe('denied')
+    }
+    // Even malformed persisted desktop/Kids context is not a regular own staff browser session.
+    await current()
+      .sql`update auth.refresh_token_families set kids_context=null, desktop_context='{}'::jsonb where id=${request.actor.sessionId}`
+    expect((await repo.read(request)).state).toBe('denied')
+    await current()
+      .sql`update auth.refresh_token_families set desktop_context=null, kids_context='{}'::jsonb where id=${request.actor.sessionId}`
+    expect((await repo.read(request)).state).toBe('denied')
+  })
+
+  test('autoridade de equipe limita janela à sessão real e recusa relógio inválido ou consulta vencida', async () => {
+    const request = await staffConversationFixture(),
+      shortExpiry = new Date(now.getTime() + 500)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: shortExpiry })
+      .where(eq(refreshTokenFamilies.id, request.actor.sessionId))
+    const repo = new DrizzleStaffConversationAuthorityRepository(current().db, () => now)
+    expect(await repo.read({ ...request, action: 'reply' })).toMatchObject({
+      state: 'resolved',
+      validUntil: shortExpiry.toISOString(),
+      request: { ...request, action: 'reply' },
+    })
+    for (const end of [now.getTime() - 1, now.getTime() + 500, Number.NaN]) {
+      let calls = 0
+      const delayed = new DrizzleStaffConversationAuthorityRepository(
+        current().db,
+        () => new Date(++calls < 3 ? now : end),
+      )
+      expect(await rejectionOf(() => delayed.read(request))).toMatchObject({
+        code: 'STAFF_AUTHORITY_UNAVAILABLE',
+      })
+    }
+    const invalid = new DrizzleStaffConversationAuthorityRepository(
+      current().db,
+      () => new Date(Number.NaN),
+    )
+    expect(await rejectionOf(() => invalid.read(request))).toMatchObject({
+      code: 'STAFF_AUTHORITY_UNAVAILABLE',
+    })
+  })
+
+  test('autoridade de equipe tem endpoint apenas interno e decisão real sem cache ou identidade de estudo', async () => {
+    const request = await staffConversationFixture(),
+      repo = new DrizzleStaffConversationAuthorityRepository(current().db, () => now),
+      service = new ReadStaffConversationAuthorityService(repo),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          staffConversationAuthorityRoutes({ service, internalToken: 'staff-authority-sql-token' }),
+        ),
+      url = 'http://localhost/auth/internal/staff-conversation-authority',
+      headers = {
+        'content-type': 'application/json',
+        'x-internal-token': 'staff-authority-sql-token',
+      }
+    for (const values of [
+      { 'content-type': 'application/json' },
+      { ...headers, authorization: 'Bearer supplied-by-browser' },
+      { ...headers, 'x-auth-user-id': request.actor.userId },
+    ])
+      expect(
+        (
+          await app.handle(
+            new Request(url, { method: 'POST', headers: values, body: JSON.stringify(request) }),
+          )
+        ).status,
+      ).toBe(401)
+    const accepted = await app.handle(
+      new Request(url, { method: 'POST', headers, body: JSON.stringify(request) }),
+    )
+    expect(accepted.status).toBe(200)
+    expect(accepted.headers.get('cache-control')).toBe('private, no-store')
+    expect(await accepted.json()).toMatchObject({ state: 'resolved', request, role: 'staff' })
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, request.actor.sessionId))
+    const revoked = await app.handle(
+      new Request(url, { method: 'POST', headers, body: JSON.stringify(request) }),
+    )
+    expect(await revoked.json()).toEqual({ state: 'denied', request })
+    const invalid = await app.handle(
+      new Request(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ ...request, privileged: true }),
+      }),
+    )
+    expect(invalid.status).toBe(400)
+  })
+
+  test('autoridade de equipe transforma timeout SQL real em indisponibilidade sem devolver permissão', async () => {
+    const request = await staffConversationFixture()
+    let release!: () => void, ready!: () => void
+    const held = new Promise<void>((resolve) => {
+        ready = resolve
+      }),
+      released = new Promise<void>((resolve) => {
+        release = resolve
+      }),
+      holder = current().sql.begin(async (tx) => {
+        await tx`lock table auth.refresh_token_families in access exclusive mode`
+        ready()
+        await released
+      })
+    await held
+    try {
+      let calls = 0
+      const repo = new DrizzleStaffConversationAuthorityRepository(
+        current().db,
+        () => new Date(now.getTime() + (++calls === 1 ? 0 : 1800)),
+      )
+      expect(await rejectionOf(() => repo.read(request))).toMatchObject({
+        code: 'STAFF_AUTHORITY_UNAVAILABLE',
+      })
+    } finally {
+      release()
+      await holder
+    }
+  })
 
   test('ponte legada de cadastro não permite ao comprador editar perfil com guarda explícita', async () => {
     const home = await household(),

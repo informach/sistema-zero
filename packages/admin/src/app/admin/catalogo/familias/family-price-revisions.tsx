@@ -345,6 +345,8 @@ function RevisionDialog({
       : null
   if (action.kind === 'revoke' ? !approval : !offer) return null
   const latest = offer?.revisions[0]
+  // Capturado aqui: dentro da função assíncrona o TypeScript não mantém o estreitamento.
+  const currentSourceSha256 = view.sourceSha256
   const value = (name: string) => fields[name] ?? ''
   const field = (name: string, label: string, props: Record<string, unknown> = {}) => (
     <label htmlFor={`${id}-${name}`} className="block space-y-2 text-sm font-medium">
@@ -413,7 +415,7 @@ function RevisionDialog({
             throw new Error(
               'Informe o endereço https e o SHA-256 (64 caracteres) dos dois documentos de aceite.',
             )
-        if (latest.sourceSha256 !== view.sourceSha256)
+        if (latest.sourceSha256 !== currentSourceSha256)
           throw new Error('Rascunho feito com outra versão da tabela de preços. Descarte-o.')
         // Cada aceite tem id próprio: corrigir um documento não duplica o outro aceite.
         const refs: Record<string, string> = {}

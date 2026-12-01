@@ -2163,11 +2163,11 @@ export const learningConversationMessages = members.table(
       jsonb('help_context').$type<
         import('../../../domain/ports/teacher-thread-repository.port').TeacherHelpContext
       >(),
-    /** No learner-command receipt for imported/staff events; never adopted by the learner writer. */
-    request:
-      jsonb('request').$type<
-        import('../../../domain/conversations/learning-conversation').LearningConversationPost
-      >(),
+    /** Purpose-specific receipt; imports have NULL. Each writer checks role and the full command. */
+    request: jsonb('request').$type<
+      | import('../../../domain/conversations/learning-conversation').LearningConversationPost
+      | import('../../../domain/conversations/learning-conversation').StaffConversationReply
+    >(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
@@ -2191,6 +2191,69 @@ export const learningConversationStaffReads = members.table(
     check('learning_conversation_staff_reads_sequence_check', sql`${t.readSequence}>=0`),
     primaryKey({ columns: [t.conversationId, t.staffUserId] }),
     index('learning_conversation_staff_reads_staff_idx').on(t.staffUserId, t.readAt),
+  ],
+)
+
+/** Immutable administrative source captures. No learner classification is implied by these rows. */
+export const conversationHistoryPlans = members.table(
+  'conversation_history_plans',
+  {
+    id: uuid('id').primaryKey(),
+    sourceVersion: varchar('source_version', { length: 40 }).notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    command: jsonb('command')
+      .$type<
+        import('../../../domain/conversations/conversation-history').CaptureConversationHistory
+      >()
+      .notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    afterId: uuid('after_id'),
+    upperBound: uuid('upper_bound'),
+    itemCount: integer('item_count').notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'conversation_history_plans_source_check',
+      sql`${t.sourceVersion}='teacher-conversations-v1'`,
+    ),
+    check('conversation_history_plans_actor_version_check', sql`${t.actorVersion}>=0`),
+    check('conversation_history_plans_count_check', sql`${t.itemCount} between 0 and 200`),
+    check(
+      'conversation_history_plans_bounds_check',
+      sql`(${t.itemCount}=0 and ${t.upperBound} is null) or (${t.itemCount}>0 and ${t.upperBound} is not null and (${t.afterId} is null or ${t.upperBound}>${t.afterId}))`,
+    ),
+    check(
+      'conversation_history_plans_hash_check',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+  ],
+)
+
+export const conversationHistoryItems = members.table(
+  'conversation_history_items',
+  {
+    planId: uuid('plan_id')
+      .notNull()
+      .references(() => conversationHistoryPlans.id, { onDelete: 'cascade' }),
+    conversationId: uuid('conversation_id').notNull(),
+    sourceUserId: uuid('source_user_id').notNull(),
+    historicalAccountId: uuid('historical_account_id'),
+    audience: courseAudienceEnum('audience').notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    messageCount: integer('message_count').notNull(),
+    staffReadCount: integer('staff_read_count').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.planId, t.conversationId] }),
+    check('conversation_history_items_hash_check', sql`${t.sourceHash} ~ '^[a-f0-9]{64}$'`),
+    check(
+      'conversation_history_items_counts_check',
+      sql`${t.messageCount}>=0 and ${t.staffReadCount}>=0`,
+    ),
   ],
 )
 
@@ -4527,6 +4590,8 @@ export const schema = {
   learningConversations,
   learningConversationMessages,
   learningConversationStaffReads,
+  conversationHistoryPlans,
+  conversationHistoryItems,
   zappyConversations,
   zappyMessages,
   zappyKnowledgeSources,

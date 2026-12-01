@@ -17,6 +17,13 @@ esta sessão não alterou os arquivos comerciais. O mesmo CI apontou três IDs d
 fixture possivelmente ausentes no teste de inbox Members, tratados na P1-02.
 Esses registros não constituem aceite ou fechamento de nenhuma das etapas.
 
+Após integrar as correções P1-04 `474f9431f` e publicar o componente parental
+`bea5ad62b`, os grupos de tipos aprendizagem, identidade/comunidade e financeiro
+passaram no run `46612746818`; interfaces ainda em andamento na consulta. Isso
+qualifica a correção dos erros citados nesses três grupos, sem presumir o aceite
+integral da P1-04. A publicação Morada `1ecf3ae13` foi incorporada sem conflito;
+esta frente não alterou sua implementação.
+
 | Frente | Escopo autorizado | Limite |
 |---|---|---|
 | Sessão atual | P1-02: família durável, responsáveis, admissão e separação entre aprendiz, origem e autorizador | Integração completa dos consumidores e remoção preservando o perfil; P1-02 permanece aberta. |

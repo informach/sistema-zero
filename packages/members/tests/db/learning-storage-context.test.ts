@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
 import {
@@ -10,6 +10,7 @@ import {
   type LearningBlockProgress,
 } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
 import { and, eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
 import { GetGuardianCourseProgressService } from '../../src/application/guardians/get-guardian-course-progress.service'
@@ -22,6 +23,7 @@ import { LearnerStudioBindingService } from '../../src/application/learning/lear
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { generateSerial } from '../../src/domain/certificate/certificate'
 import type { LearningConversationPost } from '../../src/domain/conversations/learning-conversation'
+import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
 import {
   CertificateGateNotIssuedError,
   ContentNotFoundError,
@@ -56,6 +58,8 @@ import { defaultRoomState } from '../../src/domain/room/room-catalog'
 import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
+import { DrizzleConversationHistoryReader } from '../../src/infrastructure/persistence/drizzle/conversation-history.reader'
+import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
@@ -85,11 +89,14 @@ import {
   avatarConfigs,
   canonicalLearnerProfiles,
   certificatesIssued,
+  conversationHistoryItems,
+  conversationHistoryPlans,
   courses,
   creations,
   galleryCopyAttempts,
   learningAttempts,
   learningConversationMessages,
+  learningConversationStaffReads,
   learningConversations,
   learningLessonSubjects,
   learningPreferences,
@@ -111,6 +118,7 @@ import {
   studioSubmissions,
   teacherThreads,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleStaffConversationRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { openKidsJourneyTestDatabase } from './kids-journey-database'
 
@@ -237,6 +245,867 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   }
   const conversations = (now: () => Date = clock) =>
     new DrizzleLearningConversationRepository(current().db, now)
+
+  function staffProof(
+    action: ResolvedStaffConversationAuthorization['request']['action'] = 'read',
+    actor: ResolvedStaffConversationAuthorization['request']['actor'] = {
+      userId: randomUUID(),
+      sessionId: randomUUID(),
+    },
+  ): ResolvedStaffConversationAuthorization {
+    return {
+      state: 'resolved',
+      request: { actor, action },
+      role: 'staff',
+      userVersion: 0,
+      checkedAt: new Date(base).toISOString(),
+      validUntil: new Date(base + 2000).toISOString(),
+    }
+  }
+  function staffTarget(c: ReturnType<typeof child>) {
+    return {
+      subject: { kind: 'learner_profile' as const, profileId: c.profileId },
+      scope: conversationScope,
+    }
+  }
+
+  describe('conferência histórica', () => {
+    afterEach(async () => {
+      await current().sql`delete from members.teacher_threads where id in (
+        '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000002',
+        '00000000-0000-0000-0000-000000000003', 'ffffffff-ffff-ffff-ffff-ffffffffffff')`
+    })
+
+    test('prévia histórica captura referências e hash SQL exato sem conteúdo, origem inventada ou classificação', async () => {
+      const repo = new DrizzleConversationHistoryReader(current().db, clock),
+        proof = { ...staffProof('manage'), role: 'admin' as const }
+      expect(await repo.preview(proof, { kind: 'start', limit: 2 })).toEqual({
+        sourceVersion: 'teacher-conversations-v1',
+        upperBound: null,
+        cursor: null,
+        done: true,
+        candidates: [],
+      })
+      const id = '00000000-0000-0000-0000-000000000001',
+        subjectId = randomUUID(),
+        staffId = randomUUID(),
+        messageId = randomUUID(),
+        exact = '2026-12-01T00:00:00.123456Z'
+      await current()
+        .sql`insert into members.teacher_threads(id,user_id,account_id,audience,context_type,context_ref,workflow_status,last_message_at,student_last_read_at,created_at)
+      values(${id},${subjectId},NULL,'kids','general',NULL,'waiting_teacher',${exact},${exact},${exact})`
+      await current()
+        .sql`insert into members.teacher_messages(id,thread_id,author_role,author_id,author_name,body,spoken,created_at)
+      values(${messageId},${id},'student',${subjectId},'Nome privado','Texto privado original',false,${exact})`
+      await current()
+        .sql`insert into members.teacher_thread_staff_reads(thread_id,staff_user_id,read_at) values(${id},${staffId},${exact})`
+      const page = await repo.preview(proof, { kind: 'start', limit: 2 }),
+        row = page.candidates[0]
+      if (!row) throw new Error('Fonte de teste ausente.')
+      expect(row).toMatchObject({
+        id,
+        subjectId,
+        historicalAccountId: null,
+        audience: 'kids',
+        messageCount: 1,
+        staffReadCount: 1,
+      })
+      expect(row.sourceHash).toMatch(/^[a-f0-9]{64}$/)
+      expect(JSON.stringify(page).includes('Texto privado')).toBe(false)
+      expect(JSON.stringify(page).includes('Nome privado')).toBe(false)
+      let hash = row.sourceHash
+      for (const change of [
+        () =>
+          current()
+            .sql`update members.teacher_messages set body='Texto privado editado' where id=${messageId}`,
+        () =>
+          current()
+            .sql`update members.teacher_messages set created_at='2026-12-01T00:00:00.123457Z' where id=${messageId}`,
+        () =>
+          current()
+            .sql`update members.teacher_messages set author_id=NULL,spoken=true where id=${messageId}`,
+        () =>
+          current()
+            .sql`update members.teacher_thread_staff_reads set read_at='2026-12-01T00:00:00.123457Z' where thread_id=${id}`,
+        () =>
+          current()
+            .sql`update members.teacher_threads set workflow_status='resolved' where id=${id}`,
+        () =>
+          current()
+            .sql`update members.teacher_threads set teacher_last_read_at='2026-12-01T00:00:00.123457Z' where id=${id}`,
+      ]) {
+        await change()
+        const updated = (await repo.preview(proof, { kind: 'start', limit: 2 })).candidates[0]
+        if (!updated) throw new Error('Fonte desapareceu.')
+        expect(updated.sourceHash).not.toBe(hash)
+        hash = updated.sourceHash
+      }
+      expect(
+        (await repo.preview(proof, { kind: 'start', limit: 2 })).candidates[0]?.sourceHash,
+      ).toBe(hash)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, subjectId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, id)),
+      ).toHaveLength(0)
+    })
+
+    test('prévia histórica pagina limite capturado, sem apresentá-lo como snapshot congelado', async () => {
+      const repo = new DrizzleConversationHistoryReader(current().db, clock),
+        proof = { ...staffProof('manage'), role: 'admin' as const }
+      for (const id of [
+        '00000000-0000-0000-0000-000000000001',
+        '00000000-0000-0000-0000-000000000002',
+        '00000000-0000-0000-0000-000000000003',
+      ])
+        await current().db.insert(teacherThreads).values({
+          id,
+          userId: randomUUID(),
+          accountId: null,
+          audience: 'kids',
+          contextType: 'general',
+          contextRef: null,
+          lastMessageAt: clock(),
+          createdAt: clock(),
+        })
+      const first = await repo.preview(proof, { kind: 'start', limit: 1 })
+      if (!first.upperBound || !first.cursor) throw new Error('Limite/cursor ausentes.')
+      expect(first.done).toBe(false)
+      const laterId = 'ffffffff-ffff-ffff-ffff-ffffffffffff'
+      await current().db.insert(teacherThreads).values({
+        id: laterId,
+        userId: randomUUID(),
+        accountId: null,
+        audience: 'kids',
+        contextType: 'general',
+        contextRef: null,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      const second = await repo.preview(proof, {
+        kind: 'continue',
+        upperBound: first.upperBound,
+        cursor: first.cursor,
+        limit: 1,
+      })
+      expect(second.candidates.map((r) => r.id)).toEqual(['00000000-0000-0000-0000-000000000002'])
+      const third = await repo.preview(proof, {
+        kind: 'continue',
+        upperBound: first.upperBound,
+        cursor: second.cursor,
+        limit: 1,
+      })
+      expect(third.candidates.map((r) => r.id)).toEqual(['00000000-0000-0000-0000-000000000003'])
+      expect(third.done).toBe(true)
+      expect(
+        (await repo.preview(proof, { kind: 'start', limit: 10 })).candidates.map((r) => r.id),
+      ).toContain(laterId)
+      const firstId = first.candidates[0]?.id
+      if (!firstId) throw new Error('Primeiro candidato ausente.')
+      await current()
+        .db.update(teacherThreads)
+        .set({ title: 'Mudou após a primeira página' })
+        .where(eq(teacherThreads.id, firstId))
+      expect(
+        (await repo.preview(proof, { kind: 'start', limit: 1 })).candidates[0]?.sourceHash,
+      ).not.toBe(first.candidates[0]?.sourceHash)
+    })
+
+    test('prévia histórica exige administração e finalidade atuais e recusa ator cercado', async () => {
+      const repo = new DrizzleConversationHistoryReader(current().db, clock),
+        staff = staffProof('manage')
+      expect(await rejected(() => repo.preview(staff, { kind: 'start', limit: 1 }))).toBeInstanceOf(
+        ForbiddenError,
+      )
+      expect(
+        await rejected(() =>
+          repo.preview({ ...staffProof('read'), role: 'admin' }, { kind: 'start', limit: 1 }),
+        ),
+      ).toBeInstanceOf(ForbiddenError)
+      const admin = { ...staff, role: 'superadmin' as const }
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: admin.request.actor.userId, createdAt: clock() })
+      expect(await rejected(() => repo.preview(admin, { kind: 'start', limit: 1 }))).toBeInstanceOf(
+        ForbiddenError,
+      )
+    })
+
+    test('prévia histórica recusa prazo vencido e timeout real sem copiar ou classificar', async () => {
+      await current().db.insert(teacherThreads).values({
+        id: '00000000-0000-0000-0000-000000000001',
+        userId: randomUUID(),
+        accountId: null,
+        audience: 'kids',
+        contextType: 'general',
+        contextRef: null,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      let calls = 0
+      const proof = { ...staffProof('manage'), role: 'admin' as const },
+        expired = new DrizzleConversationHistoryReader(
+          current().db,
+          () => new Date(base + (++calls < 5 ? 0 : 2000)),
+        )
+      expect(
+        await rejected(() => expired.preview(proof, { kind: 'start', limit: 1 })),
+      ).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      const repo = new DrizzleConversationHistoryReader(current().db, clock),
+        locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(sql`lock table members.teacher_messages in access exclusive mode`)
+        locked.resolve()
+        await release.promise
+      })
+      await locked.promise
+      const pending = rejectedOrNull(() =>
+        repo.preview(
+          { ...proof, validUntil: new Date(base + 250).toISOString() },
+          { kind: 'start', limit: 1 },
+        ),
+      )
+      try {
+        await waitForDatabaseWait('relation')
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+      }
+      expect(await current().db.select().from(learningConversations)).toHaveLength(0)
+    })
+
+    async function historicalCaptureFixture() {
+      const id = '00000000-0000-0000-0000-000000000001',
+        userId = randomUUID()
+      await current().db.insert(teacherThreads).values({
+        id,
+        userId,
+        accountId: null,
+        audience: 'kids',
+        contextType: 'general',
+        contextRef: null,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      const proof = { ...staffProof('manage'), role: 'admin' as const },
+        command = {
+          id: randomUUID(),
+          after: null,
+          limit: 2,
+          reason: 'Conferir histórico com origem ausente.',
+        },
+        repo = new DrizzleConversationHistoryPlanRepository(current().db, clock)
+      return { id, userId, proof, command, repo }
+    }
+
+    test('captura histórica guarda coorte e hashes imutáveis sem classificar, copiar mensagens ou renovar fonte', async () => {
+      const { id, userId, proof, command, repo } = await historicalCaptureFixture(),
+        first = await repo.capture(proof, command)
+      expect(first.state).toBe('recorded')
+      expect(first.plan.candidates).toHaveLength(1)
+      expect(first.plan.candidates[0]).toMatchObject({
+        id,
+        subjectId: userId,
+        historicalAccountId: null,
+      })
+      expect(first.plan.sourceHash).toMatch(/^[a-f0-9]{64}$/)
+      expect(await repo.read(proof, command.id)).toEqual(first.plan)
+      await current()
+        .db.update(teacherThreads)
+        .set({ title: 'Fonte mudou após captura' })
+        .where(eq(teacherThreads.id, id))
+      const latest = await new DrizzleConversationHistoryReader(current().db, clock).preview(
+        proof,
+        { kind: 'start', limit: 2 },
+      )
+      expect(latest.candidates[0]?.sourceHash).not.toBe(first.plan.candidates[0]?.sourceHash)
+      const renewed = {
+        ...proof,
+        request: { ...proof.request, actor: { ...proof.request.actor, sessionId: randomUUID() } },
+        userVersion: 9,
+      }
+      expect(
+        await new DrizzleConversationHistoryPlanRepository(current().db, clock).capture(
+          renewed,
+          command,
+        ),
+      ).toEqual({ plan: first.plan, state: 'replayed' })
+      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, id))
+      expect(await repo.read(renewed, command.id)).toEqual(first.plan)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, id)),
+      ).toHaveLength(0)
+      const [stored] = await current()
+        .db.select()
+        .from(conversationHistoryPlans)
+        .where(eq(conversationHistoryPlans.id, command.id))
+      expect(stored).toMatchObject({
+        actorId: proof.request.actor.userId,
+        actorSessionSnapshotId: proof.request.actor.sessionId,
+        actorVersion: 0,
+        itemCount: 1,
+      })
+    })
+
+    test('captura histórica correlaciona nonce, pedido e operador e serializa repetição concorrente', async () => {
+      const { proof, command, repo } = await historicalCaptureFixture(),
+        outcomes = await Promise.all([repo.capture(proof, command), repo.capture(proof, command)])
+      expect(outcomes.map((r) => r.state).sort()).toEqual(['recorded', 'replayed'])
+      expect(outcomes[0]?.plan).toEqual(outcomes[1]?.plan)
+      for (const changed of [
+        { ...command, limit: 1 },
+        { ...command, reason: 'Outro motivo de captura.' },
+        { ...command, after: randomUUID() },
+      ])
+        expect(await rejected(() => repo.capture(proof, changed))).toBeInstanceOf(
+          LearningConflictError,
+        )
+      expect(
+        await rejected(() => repo.capture({ ...staffProof('manage'), role: 'admin' }, command)),
+      ).toBeInstanceOf(LearningConflictError)
+      expect((await repo.capture(proof, { ...command, id: command.id.toUpperCase() })).state).toBe(
+        'replayed',
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryItems)
+          .where(eq(conversationHistoryItems.planId, command.id)),
+      ).toHaveLength(1)
+    })
+
+    test('captura histórica vazia mantém resultado aceito mesmo com nova fonte posterior', async () => {
+      const proof = { ...staffProof('manage'), role: 'admin' as const },
+        command = {
+          id: randomUUID(),
+          after: 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee',
+          limit: 2,
+          reason: 'Conferir faixa sem histórico.',
+        },
+        repo = new DrizzleConversationHistoryPlanRepository(current().db, clock),
+        empty = await repo.capture(proof, command)
+      expect(empty.plan).toMatchObject({ after: command.after, upperBound: null, candidates: [] })
+      await current().db.insert(teacherThreads).values({
+        id: 'ffffffff-ffff-ffff-ffff-ffffffffffff',
+        userId: randomUUID(),
+        accountId: null,
+        audience: 'kids',
+        contextType: 'general',
+        contextRef: null,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      expect(await repo.capture(proof, command)).toEqual({ plan: empty.plan, state: 'replayed' })
+      expect(
+        (await repo.capture(proof, { ...command, id: randomUUID() })).plan.candidates,
+      ).toHaveLength(1)
+    })
+
+    test('captura histórica detecta ledger divergente sem reconstruir ou reparar pela fonte atual', async () => {
+      const { proof, command, repo } = await historicalCaptureFixture()
+      await repo.capture(proof, command)
+      await current()
+        .db.update(conversationHistoryItems)
+        .set({ messageCount: 1 })
+        .where(eq(conversationHistoryItems.planId, command.id))
+      expect(await rejected(() => repo.read(proof, command.id))).toBeInstanceOf(
+        LearningConflictError,
+      )
+      expect(await rejected(() => repo.capture(proof, command))).toBeInstanceOf(
+        LearningConflictError,
+      )
+      await current()
+        .db.update(conversationHistoryItems)
+        .set({ messageCount: 0 })
+        .where(eq(conversationHistoryItems.planId, command.id))
+      await current()
+        .db.update(conversationHistoryPlans)
+        .set({ command: { ...command, reason: 'Motivo adulterado após captura.' } })
+        .where(eq(conversationHistoryPlans.id, command.id))
+      expect(await rejected(() => repo.read(proof, command.id))).toBeInstanceOf(
+        LearningConflictError,
+      )
+    })
+
+    test('captura histórica desfaz plano e itens se o prazo vence durante INSERT, apesar de mutação externa', async () => {
+      const { proof, command } = await historicalCaptureFixture()
+      let time = base
+      const repo = new DrizzleConversationHistoryPlanRepository(current().db, () => new Date(time)),
+        locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      await current().db.execute(
+        sql`create function members.test_block_history_capture() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:history-capture',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_block_history_capture before insert on members.conversation_history_items for each row execute function members.test_block_history_capture()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:history-capture',0))`,
+        )
+        locked.resolve()
+        await release.promise
+      })
+      await locked.promise
+      const pending = rejectedOrNull(() => repo.capture(proof, command))
+      try {
+        await waitForDatabaseWait()
+        time = base + 2000
+        proof.validUntil = new Date(base + 4000).toISOString()
+        command.reason = 'Motivo alterado durante espera.'
+        release.resolve()
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_block_history_capture on members.conversation_history_items`,
+        )
+        await current().db.execute(sql`drop function members.test_block_history_capture()`)
+      }
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryPlans)
+          .where(eq(conversationHistoryPlans.id, command.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryItems)
+          .where(eq(conversationHistoryItems.planId, command.id)),
+      ).toHaveLength(0)
+    })
+  })
+
+  test('armazenamento staff lê e responde com autoria própria, sem sessão infantil ou watermark do aluno', async () => {
+    const c = child(),
+      learner = conversations(),
+      receipt = await learner.post(
+        c.scope,
+        conversationScope,
+        conversationPost(),
+        conversationMetadata,
+      ),
+      repo = new DrizzleStaffConversationRepository(current().db, clock),
+      read = staffProof(),
+      target = staffTarget(c)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    const initial = await repo.read(read, target, receipt.conversationId)
+    expect(initial.conversation.unread).toBe(true)
+    expect(initial.messages).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, receipt.conversationId)),
+    ).toHaveLength(0)
+    const command = {
+        id: randomUUID(),
+        conversationId: receipt.conversationId,
+        body: 'Vamos conferir juntos.',
+        authorName: 'Professora',
+      },
+      reply = staffProof('reply', read.request.actor)
+    expect((await repo.reply(reply, target, command)).state).toBe('recorded')
+    const own = await repo.read(read, target, receipt.conversationId),
+      childView = await learner.read(c.scope, conversationScope, receipt.conversationId)
+    expect(own.conversation.unread).toBe(false)
+    expect(own.messages[1]).toMatchObject({
+      authorRole: 'teacher',
+      authorId: read.request.actor.userId,
+      body: command.body,
+    })
+    expect(childView.conversation.unread).toBe(true)
+    expect(
+      (await repo.read(staffProof(), target, receipt.conversationId)).conversation.unread,
+    ).toBe(true)
+    const [row] = await current()
+      .db.select()
+      .from(learningConversations)
+      .where(eq(learningConversations.id, receipt.conversationId))
+    expect(row).toMatchObject({
+      studentReadSequence: 1,
+      lastMessageSequence: 2,
+      creatorAccountSnapshotId: c.creator,
+      workflowStatus: 'waiting_student',
+    })
+  })
+
+  test('armazenamento staff isola sujeito, vitrine, escopo e finalidade e não assume namespace pelo UUID', async () => {
+    const c = child(true),
+      learner = conversations(),
+      receipt = await learner.post(
+        c.scope,
+        conversationScope,
+        conversationPost(),
+        conversationMetadata,
+      ),
+      repo = new DrizzleStaffConversationRepository(current().db, clock),
+      proof = staffProof(),
+      target = staffTarget(c)
+    for (const wrong of [
+      { ...target, subject: { kind: 'adult_account' as const, accountId: c.profileId } },
+      { ...target, scope: { ...conversationScope, scopeKey: 'outra-execucao' } },
+    ])
+      expect(await rejected(() => repo.read(proof, wrong, receipt.conversationId))).toBeInstanceOf(
+        ContentNotFoundError,
+      )
+    expect(
+      await rejected(() =>
+        repo.read(
+          proof,
+          { ...target, scope: { ...conversationScope, audience: 'adult' } },
+          receipt.conversationId,
+        ),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejected(() =>
+        repo.reply(proof, target, {
+          id: randomUUID(),
+          conversationId: receipt.conversationId,
+          body: 'Resposta',
+          authorName: null,
+        }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('armazenamento staff preserva nonce completo e leitura individual após mensagem nova do aluno', async () => {
+    const c = child(),
+      learner = conversations(),
+      receipt = await learner.post(
+        c.scope,
+        conversationScope,
+        conversationPost(),
+        conversationMetadata,
+      ),
+      repo = new DrizzleStaffConversationRepository(current().db, clock),
+      read = staffProof(),
+      target = staffTarget(c),
+      reply = staffProof('reply', read.request.actor),
+      command = {
+        id: randomUUID(),
+        conversationId: receipt.conversationId,
+        body: 'Primeira resposta',
+        authorName: 'Equipe',
+      }
+    const results = await Promise.all([
+      repo.reply(reply, target, command),
+      repo.reply(reply, target, command),
+    ])
+    expect(results.map((r) => r.state).sort()).toEqual(['recorded', 'replayed'])
+    for (const change of [{ body: 'Outro texto' }, { authorName: 'Outro nome' }])
+      expect(
+        await rejected(() => repo.reply(reply, target, { ...command, ...change })),
+      ).toBeInstanceOf(LearningConflictError)
+    expect(await rejected(() => repo.reply(staffProof('reply'), target, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    await learner.post(
+      c.scope,
+      conversationScope,
+      {
+        ...conversationPost('Ainda tenho dúvida'),
+        target: { kind: 'conversation', conversationId: receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    expect((await repo.reply(reply, target, command)).state).toBe('replayed')
+    expect((await repo.read(read, target, receipt.conversationId)).conversation.unread).toBe(true)
+    await repo.markRead(read, target, receipt.conversationId)
+    expect((await repo.read(read, target, receipt.conversationId)).conversation.unread).toBe(false)
+    expect(
+      (await repo.read(staffProof(), target, receipt.conversationId)).conversation.unread,
+    ).toBe(true)
+    const [row] = await current()
+      .db.select()
+      .from(learningConversations)
+      .where(eq(learningConversations.id, receipt.conversationId))
+    expect(row).toMatchObject({
+      studentReadSequence: 3,
+      lastMessageSequence: 3,
+      workflowStatus: 'waiting_teacher',
+    })
+  })
+
+  test('armazenamento staff recusa classificação ausente, origem divergente, ator excluído e criança terminal', async () => {
+    const c = child(),
+      repo = new DrizzleStaffConversationRepository(current().db, clock),
+      read = staffProof(),
+      target = staffTarget(c)
+    expect(await rejected(() => repo.read(read, target, randomUUID()))).toBeInstanceOf(
+      LearningSubjectClassificationRequiredError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+    const receipt = await conversations().post(
+      c.scope,
+      conversationScope,
+      conversationPost(),
+      conversationMetadata,
+    )
+    await current()
+      .db.update(learningConversations)
+      .set({ creatorAccountSnapshotId: randomUUID() })
+      .where(eq(learningConversations.id, receipt.conversationId))
+    expect(await rejected(() => repo.read(read, target, receipt.conversationId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    await current()
+      .db.update(learningConversations)
+      .set({ creatorAccountSnapshotId: c.creator })
+      .where(eq(learningConversations.id, receipt.conversationId))
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: read.request.actor.userId, createdAt: clock() })
+    expect(await rejected(() => repo.read(read, target, receipt.conversationId))).toBeInstanceOf(
+      ForbiddenError,
+    )
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, c.profileId))
+    expect(
+      await rejected(() => repo.read(staffProof(), target, receipt.conversationId)),
+    ).toBeInstanceOf(LearnerProfileConflictError)
+    expect(
+      await rejected(() =>
+        repo.reply(staffProof('reply'), target, {
+          id: randomUUID(),
+          conversationId: receipt.conversationId,
+          body: 'Não gravar',
+          authorName: null,
+        }),
+      ),
+    ).toBeInstanceOf(LearnerProfileConflictError)
+  })
+
+  test('armazenamento staff revalida terminalidade depois de aguardar quota, sem recriar perfil', async () => {
+    const c = child(),
+      receipt = await conversations().post(
+        c.scope,
+        conversationScope,
+        conversationPost(),
+        conversationMetadata,
+      ),
+      repo = new DrizzleStaffConversationRepository(current().db, clock),
+      proof = staffProof('reply'),
+      target = staffTarget(c),
+      command = {
+        id: randomUUID(),
+        conversationId: receipt.conversationId,
+        body: 'Resposta atrasada',
+        authorName: null,
+      },
+      failure = await failureWhileQuotaHeld(
+        c.profileId,
+        () => repo.reply(proof, target, command),
+        async () => {
+          await current()
+            .db.update(canonicalLearnerProfiles)
+            .set({ deletedAt: clock() })
+            .where(eq(canonicalLearnerProfiles.profileId, c.profileId))
+        },
+      )
+    expect(failure).toBeInstanceOf(LearnerProfileConflictError)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.id, command.id)),
+    ).toHaveLength(0)
+  })
+
+  test('armazenamento staff desfaz resposta e watermark quando prazo vence no INSERT, sem renovar prova mutada', async () => {
+    const c = child(),
+      receipt = await conversations().post(
+        c.scope,
+        conversationScope,
+        conversationPost(),
+        conversationMetadata,
+      )
+    let time = base
+    const repo = new DrizzleStaffConversationRepository(current().db, () => new Date(time)),
+      proof = staffProof('reply'),
+      target = staffTarget(c),
+      command = {
+        id: randomUUID(),
+        conversationId: receipt.conversationId,
+        body: 'Resposta atrasada',
+        authorName: null,
+      },
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    await current().db.execute(
+      sql`create function members.test_block_staff_reply() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:staff-reply',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_staff_reply before insert on members.learning_conversation_messages for each row execute function members.test_block_staff_reply()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended('storage-test:staff-reply',0))`,
+      )
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => repo.reply(proof, target, command))
+    try {
+      await waitForDatabaseWait()
+      time = base + 2000
+      proof.validUntil = new Date(base + 4000).toISOString()
+      command.body = 'Texto alterado durante espera'
+      release.resolve()
+      expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_staff_reply on members.learning_conversation_messages`,
+      )
+      await current().db.execute(sql`drop function members.test_block_staff_reply()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.id, command.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, receipt.conversationId)),
+    ).toHaveLength(0)
+    const [row] = await current()
+      .db.select()
+      .from(learningConversations)
+      .where(eq(learningConversations.id, receipt.conversationId))
+    expect(row).toMatchObject({
+      lastMessageSequence: 1,
+      studentReadSequence: 1,
+      workflowStatus: 'waiting_teacher',
+    })
+  })
+
+  test('armazenamento staff e aluno mantêm sequência única quando respondem concorrentemente', async () => {
+    const c = child(),
+      learner = conversations(),
+      receipt = await learner.post(
+        c.scope,
+        conversationScope,
+        conversationPost(),
+        conversationMetadata,
+      ),
+      repo = new DrizzleStaffConversationRepository(current().db, clock),
+      proof = staffProof('reply'),
+      target = staffTarget(c),
+      command = {
+        id: randomUUID(),
+        conversationId: receipt.conversationId,
+        body: 'Resposta concorrente',
+        authorName: null,
+      },
+      result = await Promise.all([
+        repo.reply(proof, target, command),
+        learner.post(
+          c.scope,
+          conversationScope,
+          {
+            ...conversationPost('Novo recado'),
+            target: { kind: 'conversation', conversationId: receipt.conversationId },
+          },
+          conversationMetadata,
+        ),
+      ])
+    expect(result.map((r) => r.state)).toEqual(['recorded', 'recorded'])
+    const rows = await current()
+      .db.select()
+      .from(learningConversationMessages)
+      .where(eq(learningConversationMessages.conversationId, receipt.conversationId))
+      .orderBy(learningConversationMessages.sequence)
+    expect(rows.map((r) => r.sequence)).toEqual([1, 2, 3])
+    expect(rows.filter((r) => r.authorId === proof.request.actor.userId)).toHaveLength(1)
+    expect(rows.filter((r) => r.authorId === c.profileId)).toHaveLength(2)
+  })
+
+  test('armazenamento staff limita espera SQL real ao prazo e não conserva resposta parcial', async () => {
+    const c = child(),
+      receipt = await conversations().post(
+        c.scope,
+        conversationScope,
+        conversationPost(),
+        conversationMetadata,
+      ),
+      repo = new DrizzleStaffConversationRepository(current().db, clock),
+      proof = { ...staffProof('reply'), validUntil: new Date(base + 250).toISOString() },
+      command = {
+        id: randomUUID(),
+        conversationId: receipt.conversationId,
+        body: 'Não gravar',
+        authorName: null,
+      },
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${c.profileId}`},0))`,
+      )
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => repo.reply(proof, staffTarget(c), command))
+    try {
+      await waitForDatabaseWait()
+      expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.id, command.id)),
+    ).toHaveLength(0)
+    const [row] = await current()
+      .db.select()
+      .from(learningConversations)
+      .where(eq(learningConversations.id, receipt.conversationId))
+    expect(row).toMatchObject({ lastMessageSequence: 1, studentReadSequence: 1 })
+  })
 
   test('conversa canônica distingue criança, adulto e responsável no Kids com o mesmo UUID real', async () => {
     const c = child(true),

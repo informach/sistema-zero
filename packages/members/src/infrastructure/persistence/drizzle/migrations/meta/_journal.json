@@ -1338,6 +1338,13 @@
       "when": 1796113312008,
       "tag": "0190_thankful_baron_strucker",
       "breakpoints": true
+    },
+    {
+      "idx": 191,
+      "version": "7",
+      "when": 1796117822789,
+      "tag": "0191_clever_sentinels",
+      "breakpoints": true
     }
   ]
 }
