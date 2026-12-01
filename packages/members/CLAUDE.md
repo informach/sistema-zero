@@ -35,17 +35,20 @@ textos no core (`@sistemazero/core/course/certificate`).
   30/11/2026). DDLs à mão de `tests/db/*` ganharam `workload_hours`.
 
 
-## Bloco de aula do Molda (29/11/2026, migration `0179_molda_block`)
+## Bloco de aula do Molda (01/12/2026, migration `0178_molda_lesson` em main)
 
 Espelho do bloco `pinta`, para modelagem 3D. Forma e régua no core (`MoldaLessonBlock`,
 `moldaLessonBlockIssue`): `{kind:'molda', start:{kind:'empty'}|{kind:'template',templateId},
 modelName, purpose?, allowTools?: 'basic'|'intermediate'|'professional', maxTriangles?, artSlot?:
 {name}}`. Sem documento autorado, sem galeria e sem cadeia.
 
-- **Migration**: `ADD VALUE IF NOT EXISTS 'molda'` (`lesson_block_kind`) e `'lesson-molda'`
-  (`creation_tool`), os dois no FIM do array do schema. O `db:generate` re-propôs o `pinta_recovery`
-  da 0176 e ele foi tirado. Aplicada num Postgres 16 descartável (histórico real até a 0176, depois
-  `db:migrate` só com a 0179) e conferida por `pg_enum`.
+- **Migration de produção**: `0178_molda_lesson` foi gerada oficialmente no GitHub sobre o
+  histórico de main até a 0177 dos certificados. Acrescenta somente `ADD VALUE 'molda'`
+  (`lesson_block_kind`) e `ADD VALUE 'lesson-molda'` (`creation_tool`), ambos no fim do enum.
+  A idempotência vem do journal do migrador; não editar o SQL gerado para acrescentar cláusulas.
+  Migração, reexecução e uso dos dois valores passaram num Postgres 16 descartável com o schema
+  completo, conservando `workload_hours`. A staging original usa outra sequência: não copiar
+  sua `0179_molda_block` nem seus snapshots/journal para main.
 - **Entrega**: `POST /members/lessons/:lessonId/blocks/:blockId/molda-submission`
   `{scene (sceneToJson, formatVersion 2), message?, messageSpoken?, fingerprint?}` →
   `{submittedAt}`; `GET` → `{scene | null}`. Mesma tabela/service do Estúdio e do Pinta
