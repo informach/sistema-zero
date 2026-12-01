@@ -28,6 +28,17 @@ export const StaffConversationReplySchema = z.strictObject({
 })
 export type StaffConversationReply = z.infer<typeof StaffConversationReplySchema>
 
+/** Compare the observed operational state; never resolves over a newer message. */
+export const StaffConversationWorkflowSchema = z.strictObject({
+  conversationId: IdentityUuidSchema,
+  expected: z.strictObject({
+    lastMessageSequence: z.number().int().min(0).max(2_147_483_647),
+    workflowStatus: z.enum(['waiting_teacher', 'waiting_student', 'resolved']),
+  }),
+  workflowStatus: z.enum(['waiting_teacher', 'waiting_student', 'resolved']),
+})
+export type StaffConversationWorkflow = z.infer<typeof StaffConversationWorkflowSchema>
+
 const contextTarget = z
   .strictObject({
     kind: z.literal('context'),

@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "system_team_conversation_inbox_workflow_prepared",
+          "sql": "251pass/0fail/1146asserts; inbox/workflow10/34; reconnect protocol1/6",
+          "unit": "Inbox service2/8; historical services, journal and disposable target21/79 in9files",
+          "review": "Functional review clean; reviews-030 reconnect race resolved, observed initial249pass/1fail, final251pass/0fail; independent delta confirmation",
+          "guide": "docs/implantacao/fase-1/caixa-equipe-conversas.md",
+          "scope": "Private own global TEAM_ROLE Auth read authority, RR readonly fixed personal inbox with exact subject namespace, local lifecycle, individual staff sequence unread, filters, preview140 and UTC6/UUID cursor; totals precede cursor. Broadcast without student reply excluded; live course title never reclassifies subject. Pending legacy import fails closed. Staff workflow manage CAS on observed last message/status under existing locks, no messages/watermarks, final authority guard rolls back expired SQL effect. Test-only measured backend disconnect barrier for three upgrade reopens preserves original client refusal and never kills backends/retries DDL. No DDL/DI/routes/actual cutover or institutional grant. Bulk reads, broadcasts/jobs/effects/license/V2/UX/full cutover mandatory; P1-02 and021001 open. New commit remote qualification pending."
+        },
+        {
           "kind": "conversation_history_current_reconciliation_prepared",
           "sql": "240pass/0fail/1106asserts; new17/46",
           "unit": "Reconciliation service2/9; six services plus journal16/62 in7files",

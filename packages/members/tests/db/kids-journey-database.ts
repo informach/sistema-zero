@@ -38,6 +38,35 @@ export function kidsJourneyTestTarget(raw: string): URL {
   return target
 }
 
+/** A local socket close is not a server-side quiescence acknowledgement. Never terminates other clients. */
+export async function waitForKidsJourneyTestDatabaseDisconnect(raw: string) {
+  const target = kidsJourneyTestTarget(raw),
+    name = target.pathname.slice(1)
+  target.pathname = '/postgres'
+  const observer = postgres(target.toString(), {
+      max: 1,
+      connect_timeout: 2,
+      onnotice: () => {},
+      connection: {
+        application_name: `kids-journey-disconnect:${name.slice(-16)}`,
+        statement_timeout: 2000,
+      },
+    }),
+    deadline = Date.now() + 2000
+  try {
+    while (true) {
+      const [row] =
+        await observer`select count(*)::int as count from pg_stat_activity where datname=${name}`
+      if (Number(row?.count ?? 0) === 0) return
+      if (Date.now() >= deadline)
+        throw new Error(`Disposable ${name} still has connected clients after close`)
+      await new Promise((resolve) => setTimeout(resolve, 10))
+    }
+  } finally {
+    await observer.end()
+  }
+}
+
 /**
  * The opt-in disposable database of one proof file. A skip is never silent: it warns, and a CI
  * database step (the one that sets TEST_DATABASE_URL) that forgot to declare it fails. The

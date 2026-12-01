@@ -2,6 +2,21 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: caixa da equipe e workflow preparados, sem DI.**
+StaffAuthread real próprio/TEAM_ROLEglobal; readerRRreadonly profile, filtros,
+namespace explícito/lifecycle, unreadstaffseq, preview140 e cursorUTC6/UUID/totais
+antescursor. Broadcastsemresposta fora; cursovivo não reclassifica. Histórico
+pendente bloqueia caixa. Manageworkflow CASseq+status soblock/rollbackpósUPDATE,
+semwatermarks/mensagens. SQL251/1146 caixa10/34 e serviço2/8/regressão9files21/79.
+Reviewfuncional limpo;030corrida doensaioclose/reopen corrigida comobservação real
+pg_stat_activity até0/2s semkill/force/retryDDL e guardopen mantido, prova com
+clienteexterno. Trêsupgrades usam barreira; inicial249/1 preservado/final251/0.
+SemDDL/DI/rota/applyreal/cutover. Próximo: marcaçãoemlote e broadcasts/jobs/
+efeitos/licença/V2/UX/corte conjunto; P102/021001 abertos. cbb tipos46642417060,
+SQL46642417440/SSH46642417213 aprovados.1bf SQL46644568188/SSH46644568260 verdes;
+tipos46644568222 interfacespendentes. Globald560ativo; Authhistórico nãoREADY
+confirmado. WIPLOCAL preservado; P104outrafrente nãoalterada.
+
 **P1-02 ativa: reconciliação atual das coortes preparada, sem DI.**
 ServiçoAuthmanage/admin atual; readerRRreadonly verifica fonte/captura/head/
 recibo/backup/identidadelocal/destino. EsperadoSQL independente preservaµs/NULL/

@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: caixa global da equipe e workflow preparados (01/12/2026, sem DI)
+
+GetSystemTeamConversationInboxService consulta Authstaffread próprio/TEAM_ROLE
+global real; NÃO é grant institucional. ReaderRRreadonly escopofixo profile,
+kind/UUID explícitos, lifecycle pornamespace, semORcriador/pagador. Filtroscurso/
+contexto/workflow/unread; preview140/contagens e cursordataUTC6/UUID; totaisantes
+cursor, leituraindividual staff/seq. Broadcastsemresposta fora, cursovivo não
+reclassifica sujeito. Histórico semimportação bloqueiacaixa na preparação.
+setWorkflow usa manage/targetexistente/lock e CASseq+status observados, semtocar
+watermarks; timeoutpósUPDATE reverte. SQL251/1146, caixa10/34, serviço2/8 e unit
+9arquivos21/79. Reviewfuncional limpo;030corrige corrida doensaioclose/reopen:
+waitForKidsJourneyTestDatabaseDisconnect local/2s consulta pg_stat_activity até0,
+semkill/force/retryDDL; guardopen mantido, prova real comclienteexterno. Três
+upgrades usam barreira. Falhainicial249/1 preservada, final251/0. SemDDL/DI/rota/
+cutover. Marcaçãoemlote/broadcasts/jobs/efeitos/licença/V2/UX/corte aindaabertos.
+Guia caixa-equipe-conversas.md; P102/021001 continuamabertos.
+
 ## P1-02: reconciliação atual das coortes preparada (01/12/2026, sem DI)
 
 ReconcileConversationHistoryService exige Authstaffmanage próprio/admin atual.

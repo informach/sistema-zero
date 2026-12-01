@@ -166,11 +166,15 @@ import {
   teacherThreads,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffConversationRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation.repository'
+import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader'
 import { DrizzleTeacherBroadcastRepository } from '../../src/infrastructure/persistence/drizzle/teacher-broadcast.repository'
 import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persistence/drizzle/teacher-thread.repository'
 import { sqlFailureMatches } from '../../src/infrastructure/persistence/drizzle/transient-sql-failure'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
-import { openKidsJourneyTestDatabase } from './kids-journey-database'
+import {
+  openKidsJourneyTestDatabase,
+  waitForKidsJourneyTestDatabaseDisconnect,
+} from './kids-journey-database'
 
 const target = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !target)
@@ -3560,6 +3564,383 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     })
   })
 
+  async function teamInboxFixture() {
+    const c = child(),
+      learner = conversations(),
+      receipt = await learner.post(
+        c.scope,
+        conversationScope,
+        conversationPost('Texto da pergunta'),
+        conversationMetadata,
+      )
+    return {
+      c,
+      learner,
+      receipt,
+      target: staffTarget(c),
+      proof: staffProof(),
+      staff: new DrizzleStaffConversationRepository(current().db, clock),
+      inbox: new DrizzleSystemTeamConversationInboxReader(current().db, clock),
+      query: {
+        audience: 'kids' as const,
+        subject: { kind: 'learner_profile' as const, profileId: c.profileId },
+      },
+    }
+  }
+
+  test('caixa canônica da equipe preserva preview, filtros e contadores por staff sem marcar lido', async () => {
+    const f = await teamInboxFixture(),
+      first = await f.inbox.read(f.proof, f.query)
+    expect(first).toMatchObject({
+      total: 1,
+      unreadCount: 1,
+      nextCursor: null,
+      conversations: [
+        {
+          id: f.receipt.conversationId,
+          unread: true,
+          messageCount: 1,
+          lastMessagePreview: 'Texto da pergunta',
+          lastMessageRole: 'student',
+        },
+      ],
+    })
+    expect((await f.inbox.read(f.proof, { ...f.query, workflowStatus: 'resolved' })).total).toBe(0)
+    expect((await f.inbox.read(f.proof, { ...f.query, contextType: 'general' })).total).toBe(0)
+    expect((await f.inbox.read(f.proof, { ...f.query, courseId: randomUUID() })).total).toBe(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+    await f.staff.markRead(f.proof, f.target, f.receipt.conversationId)
+    expect(await f.inbox.read(f.proof, { ...f.query, unreadOnly: true })).toMatchObject({
+      total: 0,
+      unreadCount: 0,
+      conversations: [],
+    })
+    expect((await f.inbox.read(staffProof(), f.query)).unreadCount).toBe(1)
+  })
+
+  test('caixa canônica da equipe pagina com microssegundos e mantém totais além do cursor', async () => {
+    const f = await teamInboxFixture(),
+      second = await f.learner.post(
+        f.c.scope,
+        conversationScope,
+        {
+          ...conversationPost('x'.repeat(200)),
+          target: { kind: 'context', contextType: 'general', contextRef: null },
+        },
+        conversationMetadata,
+      )
+    await current()
+      .sql`update members.learning_conversations set last_message_at='2026-12-01T00:00:00.123456Z' where id=${f.receipt.conversationId}`
+    await current()
+      .sql`update members.learning_conversations set last_message_at='2026-12-01T00:00:00.123457Z' where id=${second.conversationId}`
+    const first = await f.inbox.read(f.proof, { ...f.query, limit: 1 })
+    expect(first).toMatchObject({
+      total: 2,
+      unreadCount: 2,
+      nextCursor: { lastMessageAt: '2026-12-01T00:00:00.123457Z', id: second.conversationId },
+      conversations: [
+        { id: second.conversationId, messageCount: 1, lastMessagePreview: 'x'.repeat(140) },
+      ],
+    })
+    if (!first.nextCursor) throw new Error('Cursor ausente.')
+    expect(
+      await f.inbox.read(f.proof, { ...f.query, limit: 1, before: first.nextCursor }),
+    ).toMatchObject({
+      total: 2,
+      unreadCount: 2,
+      nextCursor: null,
+      conversations: [
+        { id: f.receipt.conversationId, lastMessageAt: '2026-12-01T00:00:00.123456Z' },
+      ],
+    })
+  })
+
+  test('caixa canônica da equipe separa UUID adulto/criança, escopo e lifecycle sem cerca do criador', async () => {
+    const f = await teamInboxFixture(),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: f.c.profileId },
+      adultReceipt = await f.learner.post(
+        adult,
+        conversationScope,
+        conversationPost('Pergunta adulta'),
+        conversationMetadata,
+      )
+    await f.learner.post(
+      f.c.scope,
+      { ...conversationScope, scopeKey: 'workshop:outra' },
+      conversationPost('Outra oficina'),
+      conversationMetadata,
+    )
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.c.creator, createdAt: clock() })
+    expect((await f.inbox.read(f.proof, f.query)).conversations.map((row) => row.id)).toEqual([
+      f.receipt.conversationId,
+    ])
+    expect(
+      (
+        await f.inbox.read(f.proof, {
+          ...f.query,
+          subject: { kind: 'adult_account', accountId: f.c.profileId },
+        })
+      ).conversations.map((row) => row.id),
+    ).toEqual([adultReceipt.conversationId])
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.c.profileId, createdAt: clock() })
+    expect(
+      (
+        await f.inbox.read(f.proof, {
+          ...f.query,
+          subject: { kind: 'adult_account', accountId: f.c.profileId },
+        })
+      ).total,
+    ).toBe(0)
+    expect((await f.inbox.read(f.proof, f.query)).total).toBe(1)
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, f.c.profileId))
+    expect((await f.inbox.read(f.proof, f.query)).total).toBe(0)
+  })
+
+  test('caixa canônica da equipe omite broadcast sem resposta e conserva o filtro após resposta do aluno', async () => {
+    const f = await teamInboxFixture()
+    // Simulates the persisted shape of a delivered broadcast; no synthetic worker authority.
+    await current()
+      .sql`update members.learning_conversations set broadcast_id=${randomUUID()} where id=${f.receipt.conversationId}`
+    await current()
+      .sql`update members.learning_conversation_messages set author_role='teacher',author_id=${f.proof.request.actor.userId} where conversation_id=${f.receipt.conversationId}`
+    expect((await f.inbox.read(f.proof, f.query)).total).toBe(0)
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost('Respondendo ao recado'),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    expect(await f.inbox.read(f.proof, f.query)).toMatchObject({
+      total: 1,
+      unreadCount: 1,
+      conversations: [{ messageCount: 2, lastMessageRole: 'student' }],
+    })
+  })
+
+  test('caixa canônica da equipe bloqueia histórico pendente em vez de apresentar caixa parcial', async () => {
+    const f = await teamInboxFixture(),
+      id = randomUUID()
+    try {
+      await current().db.insert(teacherThreads).values({
+        id,
+        userId: randomUUID(),
+        audience: 'kids',
+        contextType: 'general',
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      expect(await rejected(() => f.inbox.read(f.proof, f.query))).toBeInstanceOf(
+        LearningSubjectClassificationRequiredError,
+      )
+    } finally {
+      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, id))
+    }
+  })
+
+  test('caixa canônica da equipe exige finalidade, prazo e operador ativo', async () => {
+    const f = await teamInboxFixture()
+    expect(await rejected(() => f.inbox.read(staffProof('reply'), f.query))).toBeInstanceOf(
+      ForbiddenError,
+    )
+    expect(
+      await rejected(() =>
+        f.inbox.read(
+          {
+            ...f.proof,
+            checkedAt: new Date(base - 1000).toISOString(),
+            validUntil: new Date(base).toISOString(),
+          },
+          f.query,
+        ),
+      ),
+    ).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+    expect(await rejected(() => f.inbox.read(f.proof, f.query))).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('workflow canônico da equipe compara estado observado sem alterar mensagens ou watermarks', async () => {
+    const f = await teamInboxFixture(),
+      command = {
+        conversationId: f.receipt.conversationId,
+        expected: { lastMessageSequence: 1, workflowStatus: 'waiting_teacher' as const },
+        workflowStatus: 'resolved' as const,
+      },
+      before = await current()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.id, f.receipt.conversationId)),
+      result = await f.staff.setWorkflow(
+        staffProof('manage', f.proof.request.actor),
+        f.target,
+        command,
+      )
+    expect(result).toMatchObject({ workflowStatus: 'resolved', unread: true })
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.id, f.receipt.conversationId)),
+    ).toEqual(before.map((row) => ({ ...row, workflowStatus: 'resolved' })))
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+    expect(
+      await rejected(() =>
+        f.staff.setWorkflow(staffProof('manage', f.proof.request.actor), f.target, command),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(await rejected(() => f.staff.setWorkflow(f.proof, f.target, command))).toBeInstanceOf(
+      ForbiddenError,
+    )
+  })
+
+  test('workflow canônico da equipe não resolve sobre nova mensagem e rejeita sujeito diferente', async () => {
+    const f = await teamInboxFixture(),
+      proof = staffProof('manage', f.proof.request.actor),
+      command = {
+        conversationId: f.receipt.conversationId,
+        expected: { lastMessageSequence: 1, workflowStatus: 'waiting_teacher' as const },
+        workflowStatus: 'resolved' as const,
+      }
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost('Pergunta nova'),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    expect(await rejected(() => f.staff.setWorkflow(proof, f.target, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    const other = child()
+    await f.learner.post(other.scope, conversationScope, conversationPost(), conversationMetadata)
+    expect(
+      await rejected(() =>
+        f.staff.setWorkflow(proof, staffTarget(other), {
+          ...command,
+          expected: { ...command.expected, lastMessageSequence: 2 },
+        }),
+      ),
+    ).toBeInstanceOf(ContentNotFoundError)
+    expect(
+      (await f.staff.read(f.proof, f.target, f.receipt.conversationId)).conversation.workflowStatus,
+    ).toBe('waiting_teacher')
+  })
+
+  test('caixa canônica da equipe mostra título atual sem reclassificar conversa quando curso muda ou é apagado', async () => {
+    const f = await teamInboxFixture(),
+      courseId = randomUUID()
+    await current()
+      .db.insert(courses)
+      .values({
+        id: courseId,
+        slug: `inbox-${courseId}`,
+        title: 'Curso original',
+        audience: 'kids',
+        status: 'published',
+        createdAt: clock(),
+        updatedAt: clock(),
+      })
+    await current()
+      .db.update(learningConversations)
+      .set({ courseId })
+      .where(eq(learningConversations.id, f.receipt.conversationId))
+    expect(
+      (await f.inbox.read(f.proof, { ...f.query, courseId })).conversations[0]?.courseTitle,
+    ).toBe('Curso original')
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult', title: 'Título atual' })
+      .where(eq(courses.id, courseId))
+    expect((await f.inbox.read(f.proof, f.query)).conversations[0]).toMatchObject({
+      courseTitle: 'Título atual',
+      subject: f.query.subject,
+      audience: 'kids',
+    })
+    await current().db.delete(courses).where(eq(courses.id, courseId))
+    expect((await f.inbox.read(f.proof, { ...f.query, courseId })).conversations[0]).toMatchObject({
+      courseTitle: null,
+      courseId,
+      subject: f.query.subject,
+    })
+  })
+
+  test('workflow canônico da equipe reverte UPDATE se autorização vence durante efeito SQL', async () => {
+    const f = await teamInboxFixture(),
+      command = {
+        conversationId: f.receipt.conversationId,
+        expected: { lastMessageSequence: 1, workflowStatus: 'waiting_teacher' as const },
+        workflowStatus: 'resolved' as const,
+      },
+      entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleStaffConversationRepository(current().db, () => new Date(time))
+    await current().db.execute(
+      sql`create function members.test_block_staff_workflow() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:staff-workflow',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_staff_workflow before update on members.learning_conversations for each row execute function members.test_block_staff_workflow()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended('storage-test:staff-workflow',0))`,
+      )
+      entered.resolve()
+      await release.promise
+    })
+    await entered.promise
+    const pending = rejectedOrNull(() =>
+      repo.setWorkflow(staffProof('manage', f.proof.request.actor), f.target, command),
+    )
+    try {
+      await waitForDatabaseWait()
+      time = base + 2000
+      command.workflowStatus = 'resolved'
+      release.resolve()
+      expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_staff_workflow on members.learning_conversations`,
+      )
+      await current().db.execute(sql`drop function members.test_block_staff_workflow()`)
+    }
+    expect(
+      (await f.staff.read(f.proof, f.target, f.receipt.conversationId)).conversation.workflowStatus,
+    ).toBe('waiting_teacher')
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+  })
+
   test('armazenamento staff lê e responde com autoria própria, sem sessão infantil ou watermark do aluno', async () => {
     const c = child(),
       learner = conversations(),
@@ -4514,6 +4895,62 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toHaveLength(0)
   })
 
+  test('reabertura do ensaio espera desconexão real e mantém recusa de outro cliente sem terminá-lo', async () => {
+    if (!target || !admin) throw new Error('Banco próprio ausente.')
+    const authority = admin,
+      url = new URL(target),
+      ownedName = `kids_journey_disconnect_${randomUUID().replaceAll('-', '')}`
+    if (!/^kids_journey_disconnect_[a-f0-9]{32}$/.test(ownedName))
+      throw new Error('Banco não próprio.')
+    url.pathname = `/${ownedName}`
+    await authority.unsafe(`create database "${ownedName}"`)
+    const held = postgres(url.toString(), { max: 1, onnotice: () => {} })
+    let pending: Promise<unknown> | undefined,
+      settled = false
+    try {
+      await held`select 1`
+      pending = waitForKidsJourneyTestDatabaseDisconnect(url.toString()).then(
+        () => {
+          settled = true
+          return null
+        },
+        (error: unknown) => {
+          settled = true
+          return error
+        },
+      )
+      let observed = false
+      for (let i = 0; i < 100; i++) {
+        const [row] =
+          await authority`select exists(select 1 from pg_stat_activity where application_name=${`kids-journey-disconnect:${ownedName.slice(-16)}`}) as present`
+        if (row?.present) {
+          observed = true
+          break
+        }
+        await new Promise((resolve) => setTimeout(resolve, 5))
+      }
+      expect(observed).toBe(true)
+      expect(settled).toBe(false)
+      expect(
+        String(await rejected(() => openKidsJourneyTestDatabase(url.toString(), 0))),
+      ).toContain('another database client is connected')
+      expect(await held`select 1 as alive`).toMatchObject([{ alive: 1 }])
+      await held.end({ timeout: 2 })
+      expect(await pending).toBeNull()
+      const [row] =
+        await authority`select count(*)::int as count from pg_stat_activity where datname=${ownedName}`
+      expect(row?.count).toBe(0)
+      const reopened = await openKidsJourneyTestDatabase(url.toString(), 0)
+      await reopened.close()
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
+    } finally {
+      await held.end({ timeout: 2 })
+      await pending
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
+      await authority.unsafe(`drop database "${ownedName}"`)
+    }
+  })
+
   test('upgrade populado 192 para controle da fonte preserva histórico e inicia legacy com triggers reais', async () => {
     if (!target || !admin) throw new Error('Banco isolado ausente.')
     const authority = admin,
@@ -4551,6 +4988,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       const before = await snapshot(upgrade)
       await upgrade.close()
       upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
       upgrade = await openKidsJourneyTestDatabase(url.toString(), 194)
       expect(await snapshot(upgrade)).toEqual(before)
       expect(await upgrade.db.select().from(conversationSourceControls)).toEqual([
@@ -4634,6 +5072,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       ).toMatchObject([{ target: null }])
       await upgrade.close()
       upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
       upgrade = await openKidsJourneyTestDatabase(url.toString(), 190)
       expect(await snapshot(upgrade)).toEqual(before)
       const [row] =
@@ -8303,6 +8742,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         await upgrade.sql`select to_jsonb(c) as snapshot from members.certificates_issued c where id=${id}`
       await upgrade.close()
       upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
       upgrade = await openKidsJourneyTestDatabase(url.toString(), 189)
       const [after] =
         await upgrade.sql`select to_jsonb(c)-'subject_kind' as snapshot,subject_kind from members.certificates_issued c where id=${id}`
