@@ -27,6 +27,8 @@ import { liveRecordingRoutes } from '../../infrastructure/live/live-recording.ro
 import type { OwnRecordingProvider } from '../../infrastructure/live/own-recording.provider'
 import { buildErrorResponse } from './error-handler'
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
+import { accessRightsAdminRoutes } from './routes/access-rights-admin.routes'
+import { accessRightsInternalRoutes } from './routes/access-rights-internal.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adultJourneyRoutes } from './routes/adult-journey.routes'
 import { adultProfileRoutes } from './routes/adult-profile.routes'
@@ -45,6 +47,7 @@ import {
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
 import { type CreationsRoutesDeps, creationsRoutes } from './routes/creations.routes'
+import { familyAccessRoutes } from './routes/family-access.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type HelpRoutesDeps, helpRoutes } from './routes/help.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
@@ -76,6 +79,10 @@ import { studioSealedWriteRoutes } from './routes/studio-sealed-writes.routes'
 import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  /** P1-03: direitos positivos (S2S, equipe e responsável). */
+  accessRightsInternal?: Parameters<typeof accessRightsInternalRoutes>[0]
+  accessRightsAdmin?: Parameters<typeof accessRightsAdminRoutes>[0]
+  familyAccess?: Parameters<typeof familyAccessRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
@@ -397,6 +404,13 @@ export function createServer(deps: HttpDeps) {
       : new Elysia(),
   )
   app.use(deps.profileCapacity ? profileCapacityRoutes(deps.profileCapacity) : new Elysia())
+  app.use(
+    deps.accessRightsInternal
+      ? accessRightsInternalRoutes(deps.accessRightsInternal)
+      : new Elysia(),
+  )
+  app.use(deps.accessRightsAdmin ? accessRightsAdminRoutes(deps.accessRightsAdmin) : new Elysia())
+  app.use(deps.familyAccess ? familyAccessRoutes(deps.familyAccess) : new Elysia())
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())

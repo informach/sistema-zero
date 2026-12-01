@@ -1,0 +1,546 @@
+import {
+  type AccessAction,
+  AccessGrantSchema,
+  type ResourceRef,
+} from '@sistemazero/core/access-rights'
+import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm'
+import { stableAccessId } from '../../../domain/access-rights/stable-id'
+import { ContentNotFoundError } from '../../../domain/course/course.errors'
+import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
+import type {
+  AccessRightsOperations,
+  ContinuityCandidate,
+  ManualGrantCommand,
+  ManualRevokeCommand,
+  ProfileAccessState,
+  WorkStartRow,
+} from '../../../domain/ports/access-rights-operations.port'
+import { applyAccessSourceInTransaction } from './access-rights.repository'
+import { lockSource } from './access-source-ledger'
+import type { Database } from './db'
+import {
+  accessDecisionAudit,
+  accessGrantSources,
+  accessGrants,
+  accessManualSources,
+  accessShadowObservations,
+  accessSourceEndings,
+  accessWorkContinuity,
+  accessWorkStarts,
+  entitlements,
+  profileAllocations,
+} from './schema'
+
+export const MANUAL_ACCESS_POLICY = 'manual-access-v1'
+
+const ms = (column: unknown) => sql<number>`(extract(epoch from ${column}) * 1000)::float8`
+const iso = (value: Date | null | undefined) => value?.toISOString() ?? null
+
+/** Operação da equipe, continuidade, sombra e inventário. Sem leitura de outro schema. */
+export class DrizzleAccessRightsOperationsRepository implements AccessRightsOperations {
+  constructor(private readonly db: Database) {}
+
+  async grantManual(command: ManualGrantCommand, now: Date) {
+    const sourceId = stableAccessId('manual-source', command.operationId)
+    const grantId = stableAccessId('manual-grant', command.operationId)
+    return this.db.transaction(async (tx) => {
+      const receipt = await applyAccessSourceInTransaction(
+        tx,
+        {
+          operationId: command.operationId,
+          expectedVersion: 0,
+          source: { kind: 'manual', id: sourceId, version: 1 },
+          beneficiary: { kind: 'profile', profileId: command.profileId },
+          profileCapacity: null,
+          state: 'confirmed',
+          grants: [
+            AccessGrantSchema.parse({
+              id: grantId,
+              beneficiary: { kind: 'profile', profileId: command.profileId },
+              source: { kind: 'manual', id: sourceId, version: 1 },
+              resource: command.resource,
+              actions: [...command.actions],
+              startsAt: command.startsAt.toISOString(),
+              endsAt: iso(command.endsAt),
+              policyVersion: MANUAL_ACCESS_POLICY,
+              status: 'active',
+            }),
+          ],
+        },
+        now,
+      )
+      await tx
+        .insert(accessManualSources)
+        .values({
+          sourceId,
+          profileId: command.profileId,
+          reason: command.reason,
+          createdBy: command.actorUserId,
+          createdAt: now,
+        })
+        .onConflictDoNothing()
+      const [row] = await tx
+        .select()
+        .from(accessManualSources)
+        .where(eq(accessManualSources.sourceId, sourceId))
+      if (
+        !row ||
+        row.profileId !== command.profileId ||
+        row.createdBy !== command.actorUserId ||
+        row.reason !== command.reason
+      )
+        throw new EntitlementConflictError('Esta operação já foi usada com outro comando.')
+      return { ...receipt, sourceId, grantId }
+    })
+  }
+
+  async revokeManual(command: ManualRevokeCommand, now: Date) {
+    return this.db.transaction(async (tx) => {
+      await lockSource(tx, { kind: 'manual', id: command.sourceId })
+      const [manual] = await tx
+        .select()
+        .from(accessManualSources)
+        .where(eq(accessManualSources.sourceId, command.sourceId))
+        .for('update')
+      if (!manual) throw new ContentNotFoundError('Concessão manual não encontrada.')
+      const [source] = await tx
+        .select()
+        .from(accessGrantSources)
+        .where(
+          and(eq(accessGrantSources.kind, 'manual'), eq(accessGrantSources.id, command.sourceId)),
+        )
+      if (!source) throw new ContentNotFoundError('Concessão manual não encontrada.')
+      if (manual.revokedAt) {
+        if (manual.revokedBy === command.actorUserId && manual.revokeReason === command.reason)
+          return { operationId: command.operationId, version: source.version }
+        throw new EntitlementConflictError('Esta concessão já foi revogada.')
+      }
+      const receipt = await applyAccessSourceInTransaction(
+        tx,
+        {
+          operationId: command.operationId,
+          expectedVersion: source.version,
+          source: { kind: 'manual', id: command.sourceId, version: source.version + 1 },
+          beneficiary: { kind: 'profile', profileId: manual.profileId },
+          profileCapacity: null,
+          state: 'revoked',
+          endCause: command.cause,
+          grants: [],
+        },
+        now,
+      )
+      await tx
+        .update(accessManualSources)
+        .set({ revokedAt: now, revokedBy: command.actorUserId, revokeReason: command.reason })
+        .where(eq(accessManualSources.sourceId, command.sourceId))
+      return receipt
+    })
+  }
+
+  /** Estado do perfil para a equipe: fontes, concessões, alocações, continuidade e decisões. */
+  async profileState(profileId: string): Promise<ProfileAccessState> {
+    const allocations = await this.db
+      .select()
+      .from(profileAllocations)
+      .where(eq(profileAllocations.profileId, profileId))
+      .orderBy(desc(profileAllocations.startsAt))
+      .limit(200)
+    const allocatedSources = allocations.map((row) => row.sourceId)
+    const sources = await this.db
+      .select()
+      .from(accessGrantSources)
+      .where(
+        or(
+          and(
+            eq(accessGrantSources.beneficiaryKind, 'profile'),
+            eq(accessGrantSources.beneficiaryId, profileId),
+          ),
+          allocatedSources.length ? inArray(accessGrantSources.id, allocatedSources) : sql`false`,
+        ),
+      )
+      .orderBy(desc(accessGrantSources.updatedAt))
+      .limit(200)
+    const sourceIds = sources.map((row) => row.id)
+    const grants = sourceIds.length
+      ? await this.db
+          .select()
+          .from(accessGrants)
+          .where(inArray(accessGrants.sourceId, sourceIds))
+          .orderBy(desc(accessGrants.startsAt))
+          .limit(500)
+      : []
+    const endings = sourceIds.length
+      ? await this.db
+          .select()
+          .from(accessSourceEndings)
+          .where(inArray(accessSourceEndings.sourceId, sourceIds))
+      : []
+    const manual = await this.db
+      .select()
+      .from(accessManualSources)
+      .where(eq(accessManualSources.profileId, profileId))
+      .orderBy(desc(accessManualSources.createdAt))
+      .limit(100)
+    const works = await this.db
+      .select()
+      .from(accessWorkStarts)
+      .where(eq(accessWorkStarts.profileId, profileId))
+      .orderBy(desc(accessWorkStarts.startedAt))
+      .limit(100)
+    const continuity = works.length
+      ? await this.db
+          .select()
+          .from(accessWorkContinuity)
+          .where(
+            inArray(
+              accessWorkContinuity.workStartId,
+              works.map((row) => row.id),
+            ),
+          )
+      : []
+    const decisions = await this.db
+      .select()
+      .from(accessDecisionAudit)
+      .where(eq(accessDecisionAudit.profileId, profileId))
+      .orderBy(desc(accessDecisionAudit.decidedAt))
+      .limit(20)
+    return {
+      profileId,
+      sources: sources.map((row) => {
+        const ending = endings.find(
+          (item) => item.sourceKind === row.kind && item.sourceId === row.id,
+        )
+        const manualRow = manual.find((item) => item.sourceId === row.id && row.kind === 'manual')
+        return {
+          kind: row.kind,
+          id: row.id,
+          version: row.version,
+          state: row.state,
+          beneficiary: { kind: row.beneficiaryKind, id: row.beneficiaryId },
+          profileCapacity: row.profileCapacity,
+          updatedAt: row.updatedAt.toISOString(),
+          ending: ending ? { cause: ending.cause, endedAt: ending.endedAt.toISOString() } : null,
+          manual: manualRow
+            ? {
+                reason: manualRow.reason,
+                createdBy: manualRow.createdBy,
+                createdAt: manualRow.createdAt.toISOString(),
+                revokedBy: manualRow.revokedBy,
+                revokeReason: manualRow.revokeReason,
+                revokedAt: iso(manualRow.revokedAt),
+              }
+            : null,
+        }
+      }),
+      grants: grants.map((row) => ({
+        id: row.id,
+        source: { kind: row.sourceKind, id: row.sourceId, version: row.sourceVersion },
+        resource: row.resource,
+        actions: row.actions,
+        startsAt: row.startsAt.toISOString(),
+        endsAt: iso(row.endsAt),
+        status: row.status,
+        policyVersion: row.policyVersion,
+      })),
+      allocations: allocations.map((row) => ({
+        id: row.id,
+        source: { kind: row.sourceKind, id: row.sourceId },
+        state: row.state,
+        version: row.version,
+        startsAt: row.startsAt.toISOString(),
+        endsAt: iso(row.endsAt),
+      })),
+      works: works.map((row) => ({
+        id: row.id,
+        work: row.work,
+        licensedResource: row.licensedResource,
+        source: { kind: row.sourceKind, id: row.sourceId },
+        startedAt: row.startedAt.toISOString(),
+        continuity: continuity
+          .filter((item) => item.workStartId === row.id)
+          .map((item) => ({
+            receiptId: item.receiptId,
+            cause: item.cause,
+            coveredUntil: item.coveredUntil.toISOString(),
+            issuedGrantIds: item.issuedGrantIds,
+          })),
+      })),
+      decisions: decisions.map((row) => ({
+        id: row.id,
+        resource: row.resource,
+        action: row.action,
+        decision: row.decision,
+        decidedAt: row.decidedAt.toISOString(),
+      })),
+    }
+  }
+
+  /** Idempotente pela chave (perfil, trabalho, fonte): o primeiro início coberto vale. */
+  async insertWorkStarts(rows: readonly WorkStartRow[], now: Date) {
+    if (!rows.length) return []
+    await this.db
+      .insert(accessWorkStarts)
+      .values(
+        rows.map((row) => ({ ...row, allowedActions: [...row.allowedActions], createdAt: now })),
+      )
+      .onConflictDoNothing()
+    const stored = await this.db
+      .select({
+        id: accessWorkStarts.id,
+        sourceKind: accessWorkStarts.sourceKind,
+        sourceId: accessWorkStarts.sourceId,
+      })
+      .from(accessWorkStarts)
+      .where(
+        and(
+          eq(accessWorkStarts.profileId, rows[0]?.profileId ?? ''),
+          sql`${accessWorkStarts.work} = ${JSON.stringify(rows[0]?.work)}::jsonb`,
+        ),
+      )
+    return stored
+  }
+
+  /**
+   * Inícios cuja fonte terminou (fim do período, fim da alocação ou revogação) e que ainda não
+   * têm recibo para a última concessão da fonte. A ordem por id torna o lote estável.
+   */
+  async continuityCandidates(now: Date, limit: number): Promise<ContinuityCandidate[]> {
+    const at = now.toISOString()
+    const rows = await this.db.execute<Record<string, unknown>>(sql`
+      select ws.id as "workStartId", ws.profile_id as "profileId", ws.work, ws.licensed_resource as "licensedResource",
+        ${ms(sql`ws.started_at`)} as "startedAtMs", ws.allowed_actions as "allowedActions",
+        ws.source_kind as "sourceKind", ws.source_id as "sourceId",
+        s.state as "sourceState", ${ms(sql`s.updated_at`)} as "sourceUpdatedAtMs",
+        g.id as "grantId", g.source_version as "grantSourceVersion", g.beneficiary_kind as "grantBeneficiaryKind",
+        g.beneficiary_id as "grantBeneficiaryId", g.actions as "grantActions", ${ms(sql`g.starts_at`)} as "grantStartsAtMs",
+        case when g.ends_at is null then null else ${ms(sql`g.ends_at`)} end as "grantEndsAtMs",
+        g.policy_version as "grantPolicyVersion", g.status as "grantStatus",
+        a.id as "allocationId", a.version as "allocationVersion", a.state as "allocationState",
+        a.beneficiary_kind as "allocationOwnerKind", a.beneficiary_id as "allocationOwnerId",
+        case when a.id is null then null else ${ms(sql`a.starts_at`)} end as "allocationStartsAtMs",
+        case when a.ends_at is null then null else ${ms(sql`a.ends_at`)} end as "allocationEndsAtMs",
+        e.cause as "endingCause", case when e.ended_at is null then null else ${ms(sql`e.ended_at`)} end as "endingAtMs"
+      from ${accessWorkStarts} ws
+      join ${accessGrantSources} s on s.kind = ws.source_kind and s.id = ws.source_id
+      join lateral (
+        select * from ${accessGrants} g
+        where g.source_kind = ws.source_kind and g.source_id = ws.source_id
+          and g.resource = ws.licensed_resource
+          and (g.beneficiary_kind <> 'profile' or g.beneficiary_id = ws.profile_id)
+        order by g.source_version desc, g.starts_at desc
+        limit 1
+      ) g on true
+      left join lateral (
+        select * from ${profileAllocations} a
+        where a.source_kind = ws.source_kind and a.source_id = ws.source_id and a.profile_id = ws.profile_id
+        order by a.starts_at desc
+        limit 1
+      ) a on true
+      left join ${accessSourceEndings} e on e.source_kind = ws.source_kind and e.source_id = ws.source_id
+      where (
+          s.state = 'revoked'
+          or (g.ends_at is not null and g.ends_at <= ${at}::timestamptz)
+          or (a.state = 'ended' and a.ends_at <= ${at}::timestamptz)
+        )
+        and not exists (
+          select 1 from ${accessWorkContinuity} c where c.work_start_id = ws.id and c.grant_id = g.id
+        )
+      order by ws.id
+      limit ${limit}
+    `)
+    return [...rows].map((row) => ({
+      workStartId: String(row.workStartId),
+      profileId: String(row.profileId),
+      work: row.work as ResourceRef,
+      licensedResource: row.licensedResource as ResourceRef,
+      startedAtMs: Number(row.startedAtMs),
+      allowedActions: row.allowedActions as AccessAction[],
+      sourceKind: String(row.sourceKind),
+      sourceId: String(row.sourceId),
+      sourceState: String(row.sourceState),
+      sourceUpdatedAtMs: Number(row.sourceUpdatedAtMs),
+      grant: {
+        id: String(row.grantId),
+        sourceVersion: Number(row.grantSourceVersion),
+        beneficiaryKind: String(row.grantBeneficiaryKind),
+        beneficiaryId: String(row.grantBeneficiaryId),
+        actions: row.grantActions as AccessAction[],
+        startsAtMs: Number(row.grantStartsAtMs),
+        endsAtMs: row.grantEndsAtMs === null ? null : Number(row.grantEndsAtMs),
+        policyVersion: String(row.grantPolicyVersion),
+        status: String(row.grantStatus),
+      },
+      allocation:
+        row.allocationId === null
+          ? null
+          : {
+              id: String(row.allocationId),
+              version: Number(row.allocationVersion),
+              state: String(row.allocationState),
+              ownerKind: String(row.allocationOwnerKind),
+              ownerId: String(row.allocationOwnerId),
+              startsAtMs: Number(row.allocationStartsAtMs),
+              endsAtMs: row.allocationEndsAtMs === null ? null : Number(row.allocationEndsAtMs),
+            },
+      ending:
+        row.endingCause === null
+          ? null
+          : { cause: String(row.endingCause), endedAtMs: Number(row.endingAtMs) },
+    }))
+  }
+
+  /** Emite a continuidade e o recibo na mesma transação; o retry reencontra os mesmos ids. */
+  async issueContinuity(
+    input: Readonly<{
+      receiptId: string
+      workStartId: string
+      grantId: string
+      cause: 'period_ended' | 'commercial_end' | 'security_revoked'
+      coveredFrom: Date
+      coveredUntil: Date
+      profileId: string
+      grants: readonly ReturnType<typeof AccessGrantSchema.parse>[]
+    }>,
+    now: Date,
+  ) {
+    await this.db.transaction(async (tx) => {
+      if (input.grants.length)
+        await applyAccessSourceInTransaction(
+          tx,
+          {
+            operationId: stableAccessId('continuity-operation', input.receiptId),
+            expectedVersion: 0,
+            source: { kind: 'work_continuity', id: input.receiptId, version: 1 },
+            beneficiary: { kind: 'profile', profileId: input.profileId },
+            profileCapacity: null,
+            state: 'confirmed',
+            grants: [...input.grants],
+          },
+          now,
+        )
+      await tx
+        .insert(accessWorkContinuity)
+        .values({
+          receiptId: input.receiptId,
+          workStartId: input.workStartId,
+          grantId: input.grantId,
+          cause: input.cause,
+          coveredFrom: input.coveredFrom,
+          coveredUntil: input.coveredUntil,
+          issuedGrantIds: input.grants.map((grant) => grant.id),
+          issuedAt: now,
+        })
+        .onConflictDoNothing()
+    })
+  }
+
+  async recordShadow(
+    input: Readonly<{
+      id: string
+      surface: string
+      profileId: string
+      resource: ResourceRef
+      action: AccessAction
+      legacyAllowed: boolean
+      licenseState: string
+      outcome: string
+      observedAt: Date
+    }>,
+  ) {
+    await this.db.insert(accessShadowObservations).values({ ...input })
+  }
+
+  async shadowSummary(since: Date) {
+    const counts = await this.db
+      .select({
+        surface: accessShadowObservations.surface,
+        outcome: accessShadowObservations.outcome,
+        total: sql<number>`count(*)::int`,
+      })
+      .from(accessShadowObservations)
+      .where(sql`${accessShadowObservations.observedAt} >= ${since.toISOString()}::timestamptz`)
+      .groupBy(accessShadowObservations.surface, accessShadowObservations.outcome)
+    const samples = await this.db
+      .select()
+      .from(accessShadowObservations)
+      .where(
+        and(
+          inArray(accessShadowObservations.outcome, ['license_only', 'legacy_only']),
+          sql`${accessShadowObservations.observedAt} >= ${since.toISOString()}::timestamptz`,
+        ),
+      )
+      .orderBy(desc(accessShadowObservations.observedAt))
+      .limit(20)
+    return {
+      since: since.toISOString(),
+      counts: counts.map((row) => ({ ...row, total: Number(row.total) })),
+      samples: samples.map((row) => ({
+        surface: row.surface,
+        profileId: row.profileId,
+        resource: row.resource,
+        action: row.action,
+        legacyAllowed: row.legacyAllowed,
+        licenseState: row.licenseState,
+        outcome: row.outcome,
+        observedAt: row.observedAt.toISOString(),
+      })),
+    }
+  }
+
+  async prune(cutoffs: Readonly<{ shadow: Date; decisions: Date }>, limit: number) {
+    const shadow = await this.db
+      .delete(accessShadowObservations)
+      .where(
+        inArray(
+          accessShadowObservations.id,
+          this.db
+            .select({ id: accessShadowObservations.id })
+            .from(accessShadowObservations)
+            .where(lt(accessShadowObservations.observedAt, cutoffs.shadow))
+            .limit(limit),
+        ),
+      )
+      .returning({ id: accessShadowObservations.id })
+    const decisions = await this.db
+      .delete(accessDecisionAudit)
+      .where(
+        inArray(
+          accessDecisionAudit.id,
+          this.db
+            .select({ id: accessDecisionAudit.id })
+            .from(accessDecisionAudit)
+            .where(lt(accessDecisionAudit.decidedAt, cutoffs.decisions))
+            .limit(limit),
+        ),
+      )
+      .returning({ id: accessDecisionAudit.id })
+    return { shadow: shadow.length, decisions: decisions.length }
+  }
+
+  /** Matrículas ativas agrupadas para o inventário semântico (somente leitura). */
+  async legacyRightGroups(now: Date) {
+    const rows = await this.db.execute<{
+      accessType: string
+      courseRef: string | null
+      institution: boolean
+      rights: number
+      accounts: number
+    }>(sql`
+      select access_type as "accessType", course_ref as "courseRef",
+        (source_id like 'institution:%') as institution,
+        count(*)::int as rights, count(distinct user_id)::int as accounts
+      from ${entitlements}
+      where status = 'active' and (expires_at is null or expires_at > ${now.toISOString()}::timestamptz)
+      group by 1, 2, 3
+      order by rights desc
+      limit 500
+    `)
+    return [...rows].map((row) => ({
+      accessType: String(row.accessType),
+      courseRef: row.courseRef === null ? null : String(row.courseRef),
+      institution: Boolean(row.institution),
+      rights: Number(row.rights),
+      accounts: Number(row.accounts),
+    }))
+  }
+}

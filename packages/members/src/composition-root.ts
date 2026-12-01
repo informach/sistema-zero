@@ -1383,7 +1383,17 @@ export async function createApplication(env: Env): Promise<Application> {
   // exigindo o token do gateway e o consumidor `member-shell`.
   const pintaCausal = new DrizzlePintaCausalRepository(db, clock)
   const lessonSetRepository = new DrizzleLessonSetRepository(db)
+  // P1-03: direitos positivos (módulo próprio; ver access-rights.composition.ts).
+  const accessRights = createAccessRights({
+    db,
+    env,
+    clock,
+    logger,
+    parentControls,
+    usage: usageTime,
+  })
   const server = createServer({
+    ...accessRightsHttpDeps(accessRights, env),
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN
         ? {
@@ -1428,6 +1438,7 @@ export async function createApplication(env: Env): Promise<Application> {
         ? new ArquipelagoRuntimeService(studioRuntimePolicy)
         : undefined,
       degrau: accessCheck,
+      direito: accessRights.arquipelago,
       token: env.ARQUIPELAGO_MEMBERS_TOKEN,
     },
     liveMaterials,
@@ -1478,6 +1489,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accountDeletionFence: userDataPurgeRepository,
     readiness,
     members: {
+      accessShadow: accessRights.shadow,
       adultJourney,
       listMyCourses,
       listCatalog,
@@ -1839,6 +1851,7 @@ export async function createApplication(env: Env): Promise<Application> {
     logger,
     async start() {
       publicationWorker?.start()
+      accessRights.start()
       if (studioBuilder.executionAvailable || studioBuilder.adultExecutionAvailable)
         studioBuilderCoordinator.start()
       stopLiveRecording = liveRecording?.start()
@@ -1919,6 +1932,7 @@ export async function createApplication(env: Env): Promise<Application> {
       if (parentReportTimer) clearInterval(parentReportTimer)
       if (renewalReminderTimer) clearInterval(renewalReminderTimer)
       if (bootCycleTimer) clearTimeout(bootCycleTimer)
+      await accessRights.stop()
       await studioBuilderCoordinator.stop()
       await stopLiveRecording?.()
       if (adultJourneySeed) await adultJourneySeed
@@ -1934,6 +1948,7 @@ export async function createApplication(env: Env): Promise<Application> {
   }
 }
 
+import { accessRightsHttpDeps, createAccessRights } from './access-rights.composition'
 import { GalleryDeliveryService } from './application/learning/gallery-delivery.service'
 import { PlatformActionService } from './application/learning/platform-action.service'
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'

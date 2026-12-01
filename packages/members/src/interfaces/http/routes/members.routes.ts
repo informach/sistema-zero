@@ -147,6 +147,10 @@ import {
 } from '../dtos'
 
 export interface MembersRoutesDeps {
+  /** P1-03: comparação em sombra das ferramentas livres; nunca muda a resposta. */
+  accessShadow?: {
+    observeTools(profileId: string, legacy: Readonly<Record<string, boolean>>): void
+  }
   /** Chaves dos pais por criança; sem elas (testes antigos), nada é desligado. */
   parentControls?: ParentControlsService
   /** Tempo de uso da área da criança (lote 4); sem ele, as rotas recusam. */
@@ -447,6 +451,13 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               (result.grants.includes(creativeToolAccessRef(ref, audience)) ||
                 result.communities.includes(creativeToolAccessRef(ref, audience)))
           }
+          // P1-03: sombra só na sessão da própria criança, depois de decidida a resposta antiga.
+          if (
+            audience === 'kids' &&
+            headers['x-auth-kids-context'] === 'student' &&
+            headers['x-auth-impersonator-id'] === undefined
+          )
+            deps.accessShadow?.observeTools(resolveUserId(headers), access)
           return { access }
         },
         { query: AccessQuery },

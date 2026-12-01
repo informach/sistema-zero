@@ -145,6 +145,10 @@ const EnvSchema = z
       .optional(),
     // Dedicated Auth→Members admission credential; missing always denies this private route.
     MEMBERS_PROFILE_ADMISSION_TOKEN: z.string().min(16).optional(),
+    // P1-03: produtores de fonte e donos de conteúdo (S2S, sem Gateway). Ausente = rotas recusam.
+    MEMBERS_ACCESS_RIGHTS_TOKEN: z.string().min(32).optional(),
+    // P1-03: fração das observações de sombra gravadas (a métrica de log conta todas).
+    ACCESS_SHADOW_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0.1),
 
     // Carência (dias) somada ao fim do ciclo da assinatura ao calcular `expiresAt`.
     SUBSCRIPTION_GRACE_DAYS: z.coerce.number().int().nonnegative().default(3),

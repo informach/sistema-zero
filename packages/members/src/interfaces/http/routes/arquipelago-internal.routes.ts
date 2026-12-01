@@ -1,4 +1,8 @@
 import { ValidationError } from '@sistemazero/core/errors'
+import {
+  LearnerProfileActorSchema,
+  ParentProfileActorSchema,
+} from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
 import { ProjectStructureAnalysisLimitError } from '@sistemazero/core/learning'
@@ -6,6 +10,8 @@ import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
+import type { GuardianCoverageService } from '../../../application/access-rights/guardian-coverage.service'
+import type { LearnerAccessService } from '../../../application/access-rights/learner-access.service'
 import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import {
   type ArquipelagoCourseActivityService,
@@ -45,6 +51,28 @@ const PerguntaDoJogador = z.object({
 const PerguntaDoQuarto = z.object({ userId: z.uuid(), audience: Publico })
 /** O degrau da família (lote 12): sempre da CONTA (no Kids, a responsável). */
 const PerguntaDoDegrau = z.object({ accountId: z.uuid() })
+/** P1-03: a sessão de estudo que o jogo recebeu da borda e a ação pedida. */
+const PerguntaDoDireito = z.strictObject({
+  actor: LearnerProfileActorSchema,
+  action: z.enum(['start', 'continue', 'execute', 'read']).default('execute'),
+})
+/** P1-03: os perfis anfitriões das casas de amigos (até 20). */
+const PerguntaDasCasas = z.strictObject({
+  perfis: z
+    .array(z.uuid())
+    .min(1)
+    .max(20)
+    .refine((ids) => new Set(ids).size === ids.length),
+})
+/** P1-03: o responsável na própria sessão e os perfis do cartão (até 20). */
+const PerguntaDaCobertura = z.strictObject({
+  actor: ParentProfileActorSchema,
+  perfis: z
+    .array(z.uuid())
+    .min(1)
+    .max(20)
+    .refine((ids) => new Set(ids).size === ids.length),
+})
 
 /**
  * Corpo de `/objetivos/*`: só a forma e os tamanhos. O sentido da regra, Python, Pro e os tetos
@@ -152,6 +180,14 @@ export function arquipelagoInternalRoutes(deps: {
   ambiente?: Pick<ArquipelagoRuntimeService, 'autorizar'>
   /** O degrau da família da conta (lote 12, Famílias e Escolas); ausente, 424. */
   degrau?: Pick<AccessCheckService, 'familyTier'>
+  /**
+   * P1-03: direito positivo ao jogo pela sessão de estudo (decisão atual, com o Auth) e a
+   * cobertura de cada perfil para o cartão do responsável. Ausente, 424 (o jogo fecha).
+   */
+  direito?: {
+    learner: Pick<LearnerAccessService, 'decide'>
+    cobertura: Pick<GuardianCoverageService, 'coverage' | 'coveredProfiles'>
+  }
   token?: string
 }) {
   const jornadaIndisponivel = (error: unknown) =>
@@ -204,6 +240,73 @@ export function arquipelagoInternalRoutes(deps: {
         }
         const { familyTier, fullPlan } = await deps.degrau.familyTier(pergunta.data.accountId)
         return { degrau: familyTier, planoCompleto: fullPlan }
+      })
+      /**
+       * P1-03: o direito ao jogo da criança, positivo e atual (`ResourceRef` arquipelago). A sessão
+       * de estudo é provada de novo no Auth pelo Members; ids do pedido não são autoridade. A
+       * resposta é a própria `AccessDecision` (negada e indisponível também são 200).
+       */
+      .post('/direito', async ({ body, set }) => {
+        const pergunta = PerguntaDoDireito.safeParse(body)
+        if (!pergunta.success) {
+          set.status = 400
+          return { error: { code: 'INVALID_BODY' } }
+        }
+        if (!deps.direito) {
+          set.status = 424
+          return { error: { code: 'DIREITO_INDISPONIVEL' } }
+        }
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.direito.learner.decide({
+          actor: pergunta.data.actor,
+          resource: { kind: 'arquipelago', worldRef: 'vagalume' },
+          action: pergunta.data.action,
+        })
+      })
+      /** Cobertura do jogo por perfil para o cartão do responsável (`read_progress` atual). */
+      .post('/cobertura', async ({ body, set }) => {
+        const pergunta = PerguntaDaCobertura.safeParse(body)
+        if (!pergunta.success) {
+          set.status = 400
+          return { error: { code: 'INVALID_BODY' } }
+        }
+        if (!deps.direito) {
+          set.status = 424
+          return { error: { code: 'DIREITO_INDISPONIVEL' } }
+        }
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.direito.cobertura.coverage({
+          actor: pergunta.data.actor,
+          profileIds: pergunta.data.perfis,
+          resource: { kind: 'arquipelago', worldRef: 'vagalume' },
+          action: 'execute',
+        })
+      })
+      /**
+       * Casas visitáveis: só o fato de licença do jogo de cada perfil anfitrião (sem ator, sem
+       * fonte nem prazo). Leitura indisponível = 503 e nenhuma casa aparece.
+       */
+      .post('/cobertura-das-casas', async ({ body, set }) => {
+        const pergunta = PerguntaDasCasas.safeParse(body)
+        if (!pergunta.success) {
+          set.status = 400
+          return { error: { code: 'INVALID_BODY' } }
+        }
+        if (!deps.direito) {
+          set.status = 424
+          return { error: { code: 'DIREITO_INDISPONIVEL' } }
+        }
+        const cobertos = await deps.direito.cobertura.coveredProfiles(
+          pergunta.data.perfis,
+          { kind: 'arquipelago', worldRef: 'vagalume' },
+          'execute',
+        )
+        if (cobertos === null) {
+          set.status = 503
+          return { error: { code: 'DIREITO_INDISPONIVEL' } }
+        }
+        set.headers['cache-control'] = 'private, no-store'
+        return { cobertos }
       })
       /** Posto (posição) e blocos conquistados de quem joga. 424 = jornada do Kids indisponível. */
       .get('/jogador', async ({ query, set }) => {

@@ -32,6 +32,33 @@ continuidade30/90dias, não da identidade, origem histórica ou autorização at
 do responsável. Avatar/quarto permanecem nativos. O gate de reconciliação do
 journal Members e a qualificação conjunta não são dispensados pelo paralelismo.
 
+### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
+
+Assumida pela sessão que concluiu a P1-04, no checkout `D:/sz-p104-20261201`. A
+sessão da P1-02 não é alcançável por mensagem; a coordenação é feita aqui.
+
+- Migration Members `0198_orange_joshua_kane` (commit `a964ba5c7`), gerada pelo
+  drizzle-kit sobre a staging com 0197 como última. Só tabelas novas
+  (`access_source_endings`, `access_work_starts`, `access_work_continuity`,
+  `access_manual_sources`, `access_shadow_observations`) e um índice em
+  `access_decision_audit`. Nenhuma tabela existente muda; o gate de reconciliação
+  do journal continua valendo. Migration local inédita da P1-02 deve ser gerada
+  de novo sobre a staging (drop oficial e `db:generate`).
+- Sem mudança no Auth nem migration do Auth. Identidade só pelas portas já
+  publicadas (`access-identity`, `learner-storage` com `verifiedActor`,
+  `guardian-authorization`), conferidas como implantadas na staging.
+- Members: DI em módulo próprio (`access-rights.composition.ts`) e poucas linhas no
+  `composition-root.ts` (antes do `createServer`, no `start/stop` e na dep do jogo),
+  longe das regiões da P1-02. `learning.routes.ts`, `platform-action.service.ts`,
+  avatar/quarto e o bloco de rotas familiares do `gateway.config.ts` não são tocados.
+- `access_grant_sources`/`profile_allocations` continuam compartilhadas com a
+  reserva de capacidade: a P1-03 não muda suas colunas; a revogação passa a gravar
+  o primeiro encerramento (`access_source_endings`) na mesma transação.
+- Contratos da P1-02 de que o aceite integrado depende: D1 ator adulto atestado
+  pelo Auth; D2 autoridade familiar (`manage_family`) para escolher perfis cobertos;
+  D3 leitura perfil → família durável → conta dona antiga para migrar direitos
+  antigos; D4 admissão `ready` dos perfis novos. Detalhe em `direitos-acesso.md`.
+
 Decisão da direção em 01/12/2026: outra sessão pode executar a P1-04 enquanto a
 sessão atual continua a P1-02. Cada frente conclui a própria etapa, revisa e
 corrige os achados antes de assumir outra. Continua obrigatório o full review

@@ -1,0 +1,190 @@
+import { randomUUID } from 'node:crypto'
+import type { Logger } from '@sistemazero/core/logging'
+import type { ParentControls } from '@sistemazero/core/parent-controls'
+import { AccessDecisionService } from './application/access-rights/access-decision.service'
+import { AccessOperationsService } from './application/access-rights/access-operations.service'
+import { MembersAccessPolicyAuthority } from './application/access-rights/access-policy.authority'
+import { AccessShadowService } from './application/access-rights/access-shadow.service'
+import { GuardianCoverageService } from './application/access-rights/guardian-coverage.service'
+import { LearnerAccessService } from './application/access-rights/learner-access.service'
+import { WorkAccessResolver } from './application/access-rights/work-access.resolver'
+import { WorkContinuityService } from './application/access-rights/work-continuity.service'
+import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
+import { LearningIdentityUnavailableError } from './domain/learning/learning-identity.errors'
+import type { AccessIdentityAuthority } from './domain/ports/access-scope.port'
+import type { LearnerStorageAuthority } from './domain/ports/learner-storage-authority.port'
+import { createAccessIdentityHttpGateway } from './infrastructure/gateways/access-identity-http.gateway'
+import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
+import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
+import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleAccessRightsOperationsRepository } from './infrastructure/persistence/drizzle/access-rights-operations.repository'
+import { DrizzleWorkOwnership } from './infrastructure/persistence/drizzle/access-work-ownership.repository'
+import type { Database } from './infrastructure/persistence/drizzle/db'
+
+const DAY = 86_400_000
+/** Retenção das observações de sombra e da auditoria de decisões. */
+export const ACCESS_SHADOW_RETENTION_DAYS = 30
+export const ACCESS_DECISION_RETENTION_DAYS = 180
+const CONTINUITY_INTERVAL_MS = 60_000
+const PRUNE_INTERVAL_MS = 3_600_000
+
+/**
+ * Composição dos direitos positivos (P1-03), separada do `composition-root` para não disputar
+ * as regiões das outras frentes. Sem Auth configurado, a identidade responde indisponível:
+ * nenhuma decisão é liberada por falta de dependência.
+ */
+export function createAccessRights(input: {
+  db: Database
+  env: Readonly<{
+    AUTH_BASE_URL?: string
+    AUTH_INTERNAL_TOKEN?: string
+    MEMBERS_ACCESS_RIGHTS_TOKEN?: string
+    ACCESS_SHADOW_SAMPLE_RATE?: number
+  }>
+  clock: () => Date
+  logger: Logger
+  parentControls: { forChild(profileId: string): Promise<ParentControls> }
+  usage: {
+    today(actor: { userId: string; accountId: string; counted: boolean }): Promise<{
+      blocked: boolean
+    }>
+  }
+}) {
+  const { db, env, clock, logger } = input
+  const auth =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? { baseUrl: env.AUTH_BASE_URL, internalToken: env.AUTH_INTERNAL_TOKEN }
+      : null
+  const identity: AccessIdentityAuthority = auth
+    ? createAccessIdentityHttpGateway(auth)
+    : { scope: async () => null }
+  const learnerStorage: LearnerStorageAuthority = auth
+    ? createLearnerStorageHttpGateway({ ...auth, clock })
+    : {
+        read: async () => {
+          throw new LearningIdentityUnavailableError()
+        },
+      }
+  const guardian = auth ? createGuardianAuthorizationHttpGateway(auth) : undefined
+  const rights = new DrizzleAccessRightsRepository(db)
+  const operations = new DrizzleAccessRightsOperationsRepository(db)
+  const ownership = new DrizzleWorkOwnership(db)
+  const id = () => randomUUID()
+  const decisions = new AccessDecisionService({
+    identity,
+    policy: new MembersAccessPolicyAuthority({
+      parentControls: input.parentControls,
+      usage: input.usage,
+      ownership,
+      clock,
+      logger,
+    }),
+    rights,
+    clock,
+    id,
+    logger,
+  })
+  const learner = new LearnerAccessService({
+    learner: new ResolveLearnerExecutionService(learnerStorage),
+    decisions,
+    rights,
+    clock,
+    id,
+    logger,
+  })
+  const guardianCoverage = new GuardianCoverageService({
+    guardian,
+    rights,
+    operations,
+    clock,
+    logger,
+  })
+  const continuity = new WorkContinuityService({ rights, operations, ownership, clock, logger })
+  const operationsService = new AccessOperationsService({ operations, rights, clock, logger })
+  const shadow = new AccessShadowService({
+    rights,
+    operations,
+    clock,
+    id,
+    logger,
+    sampleRate: env.ACCESS_SHADOW_SAMPLE_RATE ?? 0.1,
+  })
+  const works = new WorkAccessResolver({ decisions, ownership })
+
+  let continuityTimer: ReturnType<typeof setInterval> | null = null
+  let cycle: Promise<void> | null = null
+  let lastPrune = 0
+  const runCycle = () => {
+    if (cycle) return
+    cycle = (async () => {
+      await continuity.runCycle()
+      const now = clock().getTime()
+      if (now - lastPrune >= PRUNE_INTERVAL_MS) {
+        lastPrune = now
+        const pruned = await operations.prune(
+          {
+            shadow: new Date(now - ACCESS_SHADOW_RETENTION_DAYS * DAY),
+            decisions: new Date(now - ACCESS_DECISION_RETENTION_DAYS * DAY),
+          },
+          5_000,
+        )
+        if (pruned.shadow || pruned.decisions) logger.info('access.retention.pruned', pruned)
+      }
+    })()
+      .catch((error) =>
+        logger.error('access.continuity.cycle_failed', {
+          error: error instanceof Error ? error.name : 'unknown',
+        }),
+      )
+      .finally(() => {
+        cycle = null
+      })
+  }
+
+  return {
+    rights,
+    operations,
+    decisions,
+    learner,
+    guardianCoverage,
+    continuity,
+    operationsService,
+    shadow,
+    works,
+    internalRoutes: {
+      learner,
+      guardianCoverage,
+      continuity,
+      rights,
+      clock,
+      token: env.MEMBERS_ACCESS_RIGHTS_TOKEN,
+    },
+    arquipelago: { learner, cobertura: guardianCoverage },
+    start() {
+      continuityTimer = setInterval(runCycle, CONTINUITY_INTERVAL_MS)
+    },
+    async stop() {
+      if (continuityTimer) clearInterval(continuityTimer)
+      if (cycle) await cycle
+    },
+  }
+}
+
+/** Rotas HTTP dos direitos para o `createServer` (S2S, equipe e responsável). */
+export function accessRightsHttpDeps(
+  accessRights: ReturnType<typeof createAccessRights>,
+  env: Readonly<{ INTERNAL_API_TOKEN?: string; REQUIRE_ADMIN: boolean }>,
+) {
+  return {
+    accessRightsInternal: accessRights.internalRoutes,
+    accessRightsAdmin: {
+      service: accessRights.operationsService,
+      internalToken: env.INTERNAL_API_TOKEN,
+      requireAdminEnabled: env.REQUIRE_ADMIN,
+    },
+    familyAccess: {
+      service: accessRights.guardianCoverage,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
+  }
+}
