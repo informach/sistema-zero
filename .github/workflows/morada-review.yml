@@ -62,12 +62,12 @@
         },
         {
           "name": "Formatar arquivos alterados e guardar delta",
-          "run": "bun x --no-install biome check --write 'packages/arquipelago/src/interface/morada.tsx' 'packages/arquipelago/src/sistemas/morada-editor.ts' 'packages/arquipelago/tests/morada-editor.test.ts' 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/core/src/morada/build.test.ts' 'packages/core/src/morada/build.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx' 'packages/member-shell/qa/room-client.tsx' 'packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts' 'packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx' 'packages/member-shell/tests/morada-editor.test.ts'\ngit diff --binary > ../formatting.patch",
+          "run": "bun x --no-install biome check --write 'packages/arquipelago/src/interface/morada.tsx' 'packages/arquipelago/src/sistemas/morada-editor.ts' 'packages/arquipelago/tests/morada-editor.test.ts' 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/core/src/morada/build.test.ts' 'packages/core/src/morada/build.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx' 'packages/member-shell/qa/room-client.tsx' 'packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts' 'packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx' 'packages/member-shell/tests/morada-editor.test.ts' 'scripts/ci/typecheck-workflow.test.ts'\ngit diff --binary > ../formatting.patch",
           "working-directory": "code"
         },
         {
           "name": "Core, servidor e editores",
-          "run": "bun test packages/core/src/morada packages/members/tests/unit/morada-house.service.test.ts packages/arquipelago/tests/morada.test.ts packages/arquipelago/tests/morada-editor.test.ts packages/arquipelago/tests/morada-authority.test.ts packages/arquipelago/tests/morada-descanso-pose.test.ts packages/arquipelago/tests/primeiros-passos.test.ts packages/arquipelago/tests/primeiros-passos-loja.test.ts packages/avatar-quarto/tests/morada-slot-base.test.ts packages/member-shell/tests/morada-editor.test.ts",
+          "run": "bun test packages/core/src/morada packages/members/tests/unit/morada-house.service.test.ts packages/arquipelago/tests/morada.test.ts packages/arquipelago/tests/morada-editor.test.ts packages/arquipelago/tests/morada-authority.test.ts packages/arquipelago/tests/morada-descanso-pose.test.ts packages/arquipelago/tests/primeiros-passos.test.ts packages/arquipelago/tests/primeiros-passos-loja.test.ts packages/avatar-quarto/tests/morada-slot-base.test.ts packages/member-shell/tests/morada-editor.test.ts scripts/ci/typecheck-workflow.test.ts",
           "working-directory": "code"
         },
         {
@@ -124,7 +124,7 @@
         },
         {
           "name": "Formatar arquivos alterados e guardar delta",
-          "run": "bun x --no-install biome check --write 'packages/arquipelago/src/interface/morada.tsx' 'packages/arquipelago/src/sistemas/morada-editor.ts' 'packages/arquipelago/tests/morada-editor.test.ts' 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/core/src/morada/build.test.ts' 'packages/core/src/morada/build.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx' 'packages/member-shell/qa/room-client.tsx' 'packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts' 'packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx' 'packages/member-shell/tests/morada-editor.test.ts'\ngit diff --binary > ../formatting.patch",
+          "run": "bun x --no-install biome check --write 'packages/arquipelago/src/interface/morada.tsx' 'packages/arquipelago/src/sistemas/morada-editor.ts' 'packages/arquipelago/tests/morada-editor.test.ts' 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/core/src/morada/build.test.ts' 'packages/core/src/morada/build.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx' 'packages/member-shell/qa/room-client.tsx' 'packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts' 'packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx' 'packages/member-shell/tests/morada-editor.test.ts' 'scripts/ci/typecheck-workflow.test.ts'\ngit diff --binary > ../formatting.patch",
           "working-directory": "code"
         },
         {
