@@ -6,6 +6,8 @@ import type { FunnelRepo } from '../db/repo'
  */
 export type CheckoutPlan = {
   id: string
+  /** Set only by authenticated server commerce; never resolve its owner again by email. */
+  buyerAccountId?: string
   leadId: string
   offerRef: string
   couponCode: string | null

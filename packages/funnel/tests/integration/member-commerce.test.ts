@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
+import {
+  type CommerceCatalogOffer,
+  captureFinancialSourceSnapshot,
+  purchasedOfferFingerprint,
+} from '@sistemazero/core/commerce'
+import { makeAcceptedPurchaseDelivery } from '../../src/server/accepted-purchase-delivery'
 import { clearOfferCache } from '../../src/server/catalog'
 import { handleMemberCommerce, type MemberCommerceDeps } from '../../src/server/member-commerce'
 import { makeGrantMembers } from '../../src/server/members-grant'
@@ -67,6 +72,116 @@ function setup() {
 }
 describe('checkout da conta autenticada', () => {
   beforeEach(() => clearOfferCache())
+  test('the authenticated account owns delivery even when its former email now resolves to another account', async () => {
+    const { deps, gw, state } = setup(),
+      paymentId = crypto.randomUUID(),
+      otherAccountId = crypto.randomUUID(),
+      now = '2027-02-01T12:00:00.000Z'
+    gw.setCreateResult(201, { id: paymentId, status: 'PENDING' })
+    const checkout = await (await handleMemberCommerce(request(input), 'inspect', deps)).json()
+    const create = gw.gateway.createPayment
+    gw.gateway.createPayment = async (...args) => {
+      const reserved = [...state.acceptedPurchases.values()][0]!
+      expect(reserved.context.buyerAccountId).toBe(accountId)
+      expect(reserved.buyer).toBeNull()
+      expect(
+        (await deps.store.owned(checkout.checkoutId, accountId))?.dispatchPlan?.buyerAccountId,
+      ).toBe(accountId)
+      return create(...args)
+    }
+    const response = await handleMemberCommerce(
+      request({
+        ...input,
+        checkoutId: checkout.checkoutId,
+        data: {
+          method: 'card',
+          acceptedTerms: true,
+          termsVersion: 'qa',
+          token: 'provider-token',
+          brand: 'visa',
+          last4: '1111',
+          installments: 1,
+          contact: { cpf: '52998224725', telefone: '11988887777' },
+        },
+      }),
+      'pay',
+      deps,
+    )
+    expect(response.status).toBe(200)
+    const accepted = [...state.acceptedPurchases.values()][0]!
+    expect(accepted.paymentId).toBe(paymentId)
+    // The original account changed its email. The old address now belongs to a different account.
+    gw.setEnsureBuyerStatus(200, { userId: otherAccountId, created: false })
+    const captured = await captureFinancialSourceSnapshot(
+      {
+        source: { kind: 'payment', id: paymentId },
+        consumerId: 'actual-money-owner',
+        status: 'PAID',
+        billingIntervalMonths: null,
+        renewalStoppedAt: null,
+        purchaseContract: {
+          version: 1,
+          id: accepted.id,
+          hash: await purchasedOfferFingerprint(accepted.context.offerSnapshot),
+        },
+        captures: [
+          {
+            paymentId,
+            providerPaymentId: 'owned-native-capture',
+            state: 'PAID',
+            amountInCents: String(accepted.context.offerSnapshot.chargedPriceCents),
+            currency: 'BRL',
+            paidAt: now,
+            refundedAt: null,
+            ledgerConfirmed: true,
+            billingPeriod: null,
+          },
+        ],
+      },
+      { sourceVersion: 1, capturedAt: now },
+    )
+    gw.gateway.readCurrentFinancialSource = async () => ({
+      status: 200,
+      financialConsumerId: 'actual-money-owner',
+      body: {
+        version: 1,
+        reference: {
+          version: 1,
+          eventId: '12345678-1234-4234-8234-123456789012',
+          source: { kind: 'payment', id: paymentId },
+          consumerId: 'actual-money-owner',
+          sourceVersion: 1,
+          snapshotHash: captured.snapshotHash,
+        },
+        snapshot: captured.snapshot,
+        observedAt: now,
+      },
+    })
+    const deliver = makeAcceptedPurchaseDelivery({
+      repo: state.repo,
+      gateway: gw.gateway,
+      clock: () => new Date(now),
+    })
+    const bind = state.repo.bindAcceptedPurchaseBuyer
+    let failBinding = true
+    state.repo.bindAcceptedPurchaseBuyer = async (owner) => {
+      if (failBinding) {
+        failBinding = false
+        throw new Error('controlled-buyer-binding-outage')
+      }
+      return bind(owner)
+    }
+    const notice = { contractId: accepted.id, paymentId, subscriptionId: null, paidAt: now }
+    await expect(deliver(notice, { mode: 'authenticated-response' })).rejects.toThrow(
+      'controlled-buyer-binding-outage',
+    )
+    expect(gw.calls.grant).toHaveLength(0)
+    expect(gw.calls.ensureBuyer).toHaveLength(0)
+    await deliver(notice, { mode: 'authenticated-response' })
+    expect(gw.calls.grant[0]?.input).toMatchObject({ userId: accountId })
+    expect((await state.repo.acceptedPurchase(accepted.id))?.buyer?.accountId).toBe(accountId)
+    expect(gw.calls.ensureBuyer).toHaveLength(0)
+  })
   test('status remove o token quando a entrega concluiu antes de falhar a limpeza local', async () => {
     const { deps, gw, state } = setup()
     gw.setStatus('PAID')

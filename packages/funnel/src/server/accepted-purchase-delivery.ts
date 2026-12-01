@@ -102,8 +102,26 @@ export function makeAcceptedPurchaseDelivery(deps: {
       throw new PurchasePaymentRecoveryError(409)
     const snapshot = stored.context.offerSnapshot,
       originalContextHash = stored.contextHash
+    if (
+      stored.context.buyerAccountId &&
+      stored.buyer &&
+      stored.context.buyerAccountId !== stored.buyer.accountId
+    )
+      throw new PurchasePaymentRecoveryError(409)
     const firstProof = await qualify(stored, notice, expectedConsumerId, requireResponsePeer)
-    if (!stored.buyer) {
+    if (!stored.buyer && stored.context.buyerAccountId) {
+      try {
+        stored = await deps.repo.bindAcceptedPurchaseBuyer({
+          id: stored.id,
+          accountId: stored.context.buyerAccountId,
+          created: false,
+        })
+      } catch (error) {
+        if (error instanceof AcceptedPurchaseConflictError)
+          throw new PurchasePaymentRecoveryError(409)
+        throw error
+      }
+    } else if (!stored.buyer) {
       const email = stored.context.email
       if (!email) throw new PurchasePaymentRecoveryError(502)
       const names = splitName(stored.context.nome ?? null),

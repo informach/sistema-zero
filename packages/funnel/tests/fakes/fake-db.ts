@@ -96,7 +96,12 @@ export function createFakeRepo(): FakeRepoState {
   const repo: FunnelRepo = {
     async bindAcceptedPurchaseBuyer(input) {
       const stored = acceptedPurchases.get(input.id)
-      if (!stored?.paymentId || (stored.buyer && stored.buyer.accountId !== input.accountId))
+      if (
+        !stored?.paymentId ||
+        (stored.context.buyerAccountId !== undefined &&
+          stored.context.buyerAccountId !== input.accountId) ||
+        (stored.buyer && stored.buyer.accountId !== input.accountId)
+      )
         throw new AcceptedPurchaseConflictError()
       stored.buyer ??= {
         accountId: input.accountId,

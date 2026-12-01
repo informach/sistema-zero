@@ -16,6 +16,8 @@ export class AcceptedPurchaseConflictError extends Error {
 }
 export interface AcceptedPurchaseContext {
   offerRef: string
+  /** Frozen only by the authenticated mini checkout server, never inferred from a current lead. */
+  buyerAccountId?: string
   nome?: string | null
   email?: string | null
   telefone?: string | null
@@ -111,6 +113,7 @@ const reservationSchema = z.strictObject({
   requestHash: z.string().regex(/^[a-f0-9]{64}$/),
   context: z.strictObject({
     offerRef: z.string().min(1).max(200),
+    buyerAccountId: IdentityUuidSchema.optional(),
     nome: z.string().max(200).nullable().optional(),
     email: z.string().max(320).nullable().optional(),
     telefone: z.string().max(60).nullable().optional(),

@@ -232,6 +232,13 @@
       "when": 1796035023946,
       "tag": "0032_accepted_purchase_cycle_coupon",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796122136919,
+      "tag": "0033_authenticated_purchase_buyer",
+      "breakpoints": true
     }
   ]
 }

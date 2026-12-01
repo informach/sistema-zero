@@ -102,6 +102,57 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       }
       throw new Error('Expected rejection')
     }
+    test('authenticated original account survives SQL and cannot be rebound by an older writer', async () => {
+      const input = await fixture(),
+        accountId = randomUUID(),
+        otherAccountId = randomUUID(),
+        paymentId = randomUUID()
+      input.context.buyerAccountId = accountId
+      const reserved = await repository.reserveAcceptedPurchase(input)
+      expect(reserved.context.buyerAccountId).toBe(accountId)
+      expect(reserved.buyer).toBeNull()
+      expect((await repository.acceptedPurchase(reserved.id))?.context.buyerAccountId).toBe(
+        accountId,
+      )
+      expect(
+        await rejected(
+          repository.reserveAcceptedPurchase({
+            ...input,
+            context: { ...input.context, buyerAccountId: otherAccountId },
+          }),
+        ),
+      ).toBeInstanceOf(AcceptedPurchaseConflictError)
+      await repository.recordAcceptedPurchaseSource({
+        id: reserved.id,
+        leadId: input.leadId,
+        paymentId,
+      })
+      expect(
+        await rejected(
+          repository.bindAcceptedPurchaseBuyer({
+            id: reserved.id,
+            accountId: otherAccountId,
+            created: false,
+          }),
+        ),
+      ).toBeInstanceOf(AcceptedPurchaseConflictError)
+      expect(
+        await sqlRejection(sql`update funil.accepted_purchase_contracts
+          set buyer_account_id=${otherAccountId},buyer_is_new=false,buyer_registered_at=clock_timestamp()
+          where id=${reserved.id}`),
+      ).toMatchObject({ code: '23514', constraint: 'accepted_purchase_authenticated_buyer' })
+      const bound = await repository.bindAcceptedPurchaseBuyer({
+        id: reserved.id,
+        accountId,
+        created: false,
+      })
+      expect(bound.buyer?.accountId).toBe(accountId)
+      expect(
+        await sqlRejection(sql`update funil.accepted_purchase_contracts
+          set context=jsonb_set(context,'{buyerAccountId}',to_jsonb(${otherAccountId}::text))
+          where id=${reserved.id}`),
+      ).toMatchObject({ code: '23514' })
+    })
     test('reserva concorrente captura o mesmo contrato antes de haver fonte financeira', async () => {
       const input = await fixture(),
         [first, second] = await Promise.all([

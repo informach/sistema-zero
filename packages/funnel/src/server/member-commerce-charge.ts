@@ -308,7 +308,7 @@ export async function chargeMemberCheckout(
       const prepared = await unit.savePlan(
         { ...current, presentation: checkout.presentation },
         request,
-        plan,
+        { ...plan, buyerAccountId: account.userId },
         {
           contact: billing.data,
           ...(addressParsed.success ? { address: addressParsed.data } : {}),
@@ -324,7 +324,20 @@ export async function chargeMemberCheckout(
   // O COMMIT do plano/reivindicação acontece antes da chamada externa. Não ocupar uma
   // transação durante cobrança/fulfillment: também funciona com pool de uma conexão.
   if (selected.dispatch && target.dispatchPlan) {
-    const result = await executeCheckoutPlan(target.dispatchPlan, executionDeps)
+    if (
+      target.dispatchPlan.buyerAccountId !== undefined &&
+      target.dispatchPlan.buyerAccountId !== target.accountId
+    )
+      return jsonError(
+        'O titular desta compra não corresponde ao plano salvo.',
+        409,
+        'OFFER_CHANGED',
+      )
+    // Older durable plans can use their immutable owning checkout row, never a current lead/email.
+    const result = await executeCheckoutPlan(
+      { ...target.dispatchPlan, buyerAccountId: target.accountId },
+      executionDeps,
+    )
     if (result.outcome === 'rejected') {
       await store.rejectPlan(target.id, account.userId, target.dispatchPlan.id)
       if (result.rejectionCode === 'CREDIT_SOURCE_BUSY') return result.response

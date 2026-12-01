@@ -1,4 +1,5 @@
 import { sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { FunnelRepo, PaymentSnapshot } from '../db/repo'
 import { AcceptedPurchaseConflictError, acceptedPurchaseId } from './accepted-purchase'
 import {
@@ -16,8 +17,13 @@ export async function reserveCheckoutPurchaseContract(
     kind: 'pix' | 'card' | 'boleto' | 'subscription'
     bodyJson: string
     paymentContext: PaymentSnapshot
+    buyerAccountId?: string
   },
 ) {
+  input = { ...input, paymentContext: { ...input.paymentContext } }
+  const buyerAccountId = input.buyerAccountId
+  if (buyerAccountId !== undefined && !IdentityUuidSchema.safeParse(buyerAccountId).success)
+    throw new AcceptedPurchaseConflictError()
   const raw = input.paymentContext.offerSnapshot,
     snapshot = parsePurchasedOfferSnapshot(raw)
   if (raw != null && !snapshot) throw new InvalidPurchasedOfferSnapshotError()
@@ -39,6 +45,11 @@ export async function reserveCheckoutPurchaseContract(
     idempotencyKey: input.idempotencyKey,
     kind: input.kind,
     requestHash: await sha256Hex(input.bodyJson),
-    context: { ...input.paymentContext, offerRef: snapshot.offerSlug, offerSnapshot: snapshot },
+    context: {
+      ...input.paymentContext,
+      offerRef: snapshot.offerSlug,
+      offerSnapshot: snapshot,
+      ...(buyerAccountId === undefined ? {} : { buyerAccountId }),
+    },
   })
 }

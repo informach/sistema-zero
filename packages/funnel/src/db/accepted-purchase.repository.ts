@@ -60,6 +60,7 @@ export class DrizzleAcceptedPurchaseRepository implements AcceptedPurchasesPort 
       if (
         !row ||
         row.paymentId === null ||
+        (row.context.buyerAccountId !== undefined && row.context.buyerAccountId !== accountId) ||
         (row.buyerAccountId !== null && row.buyerAccountId !== accountId)
       )
         throw new AcceptedPurchaseConflictError()
