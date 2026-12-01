@@ -3,7 +3,7 @@ import {
   INSTITUTION_LINKS_HEADER,
   type InstitutionLinkClaim,
 } from '@sistemazero/core/institutions'
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
+import { KIDS_IDENTITY_HEADERS, REGULAR_SESSION_HEADER } from '@sistemazero/core/security'
 
 /**
  * Headers hop-by-hop (RFC 7230 §6.1) — não devem ser repassados por um proxy.
@@ -94,6 +94,7 @@ export const IDENTITY_HEADERS = {
   desktopDeviceId: 'x-auth-desktop-device-id',
   kidsAuthTime: KIDS_IDENTITY_HEADERS.authTime,
   kidsSessionId: KIDS_IDENTITY_HEADERS.sessionId,
+  regularSessionId: REGULAR_SESSION_HEADER,
   // Vínculos ATIVOS com instituições (claim `inst`, lote 10), no formato do core
   // (`id:tipo:papel[:ano]` separados por vírgula). Presente só quando há algum, também no
   // aluno do Kids. De IDENTIDADE: o que o navegador mandar é removido antes da injeção.
@@ -104,6 +105,7 @@ const IDENTITY_HEADER_NAMES = Object.values(IDENTITY_HEADERS)
 
 /** Identidade resolvida a injetar (subset estrutural de AuthenticatedUser). */
 export interface IdentityHeaderInput {
+  regularSessionId?: string
   id: string
   email: string
   firstName: string
@@ -185,6 +187,14 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
     headers.set(IDENTITY_HEADERS.impersonatorId, headerSafeValue(user.impersonatorId))
   }
   if (user.kidsContext) headers.set(IDENTITY_HEADERS.kidsContext, user.kidsContext)
+  if (
+    user.regularSessionId &&
+    !user.kidsContext &&
+    !user.desktopDeviceId &&
+    !user.impersonatorId &&
+    !user.accountId
+  )
+    headers.set(IDENTITY_HEADERS.regularSessionId, user.regularSessionId)
   if (user.kidsContext && user.kidsSessionId)
     headers.set(IDENTITY_HEADERS.kidsSessionId, user.kidsSessionId)
   if (user.desktopDeviceId) headers.set(IDENTITY_HEADERS.desktopDeviceId, user.desktopDeviceId)

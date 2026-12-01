@@ -57,7 +57,10 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
-import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staff'
+import {
+  canonicalStaffRecipientDirectorySnapshot,
+  StaffAccessRightsRequestSchema,
+} from '@sistemazero/core/staff'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -78,6 +81,7 @@ import { ReadAdultRemovalPreflightService } from '../../src/application/internal
 import { ReadAdultRemovalPurposeService } from '../../src/application/internal/read-adult-removal-purpose.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
+import { ReadStaffAccessRightsAuthorityService } from '../../src/application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
@@ -165,6 +169,7 @@ import {
   profiles,
   profileVoiceInputEvents,
   refreshTokenFamilies,
+  refreshTokens,
   studyCodes,
   studyDevices,
   studyGrantHistory,
@@ -172,6 +177,7 @@ import {
   userDeletionReceipts,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleStaffAccessRightsAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation-authority.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from '../../src/infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
@@ -194,6 +200,7 @@ import { learnerProfileDetailsRoutes } from '../../src/interfaces/http/routes/le
 import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
 import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/parent-profile-details.routes'
 import { resolveParentGatewaySession } from '../../src/interfaces/http/routes/parent-session'
+import { staffAccessRightsAuthorityRoutes } from '../../src/interfaces/http/routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from '../../src/interfaces/http/routes/staff-conversation-authority.routes'
 import { staffRecipientDirectoryRoutes } from '../../src/interfaces/http/routes/staff-recipient-directory.routes'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
@@ -318,6 +325,19 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     return { principalId, profileId, family }
   }
 
+  async function regularStaffRefresh(actor: { userId: string; sessionId: string }, at: Date) {
+    await current()
+      .db.insert(refreshTokens)
+      .values({
+        id: randomUUID(),
+        userId: actor.userId,
+        familyId: actor.sessionId,
+        tokenHash: sha256Hex(randomUUID()),
+        expiresAt: new Date(at.getTime() + 3600000),
+        createdAt: at,
+      })
+  }
+
   async function staffConversationFixture() {
     const userId = await newUser(),
       sessionId = randomUUID()
@@ -334,6 +354,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         createdAt: now,
         updatedAt: now,
       })
+    await regularStaffRefresh({ userId, sessionId }, now)
     return { actor: { userId, sessionId }, action: 'read' as const }
   }
 
@@ -666,6 +687,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         updatedAt: new Date(time),
         expiresAt: new Date(time + 3600000),
       })
+    await regularStaffRefresh(actor, new Date(time))
     const expired = await repo.capture({ ...f.request, actor })
     expect(expired).toEqual({ ...first, snapshotState: 'expired' })
     const sweep = await repo.purgeExpired({ operationId: randomUUID(), limit: 200 })
@@ -1902,6 +1924,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         updatedAt: new Date(time),
         expiresAt: new Date(time + 3600000),
       })
+    await regularStaffRefresh(actor, new Date(time))
     const operations = new DrizzleAdultRemovalOperationRepository(
       current().db,
       () => new Date(time),
@@ -2038,6 +2061,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       operationId: randomUUID(),
       limit: 200,
     })
+    await regularStaffRefresh(actor, new Date(time))
     expect(
       await new DrizzleAdultRemovalOperationRepository(current().db, () => new Date(time)).confirm({
         ...f.confirmation,
@@ -2249,6 +2273,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         updatedAt: new Date(time),
         expiresAt: new Date(time + 3600000),
       })
+    await regularStaffRefresh(actor, new Date(time))
     const db = observedDatabase((query) => {
         if (query.startsWith('update "auth"."users"')) time = expiry
       }),
@@ -3673,6 +3698,229 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       await holder
       await pending
     }
+  })
+
+  test('direitos administrativos usam papel atual e SID próprio, com finalidade independente', async () => {
+    const f = await staffConversationFixture(),
+      repo = new DrizzleStaffAccessRightsAuthorityRepository(current().db, () => now),
+      request = { purpose: 'access_rights_admin' as const, actor: f.actor, action: 'read' as const }
+    for (const role of ['staff', 'admin', 'superadmin'] as const) {
+      await current()
+        .db.update(users)
+        .set({ role, version: 11 })
+        .where(eq(users.id, f.actor.userId))
+      expect(await repo.read(request)).toMatchObject({
+        state: 'resolved',
+        request,
+        role,
+        userVersion: 11,
+      })
+      for (const action of ['grant_manual', 'revoke_manual'] as const)
+        expect((await repo.read({ ...request, action })).state).toBe(
+          role === 'staff' ? 'denied' : 'resolved',
+        )
+    }
+    const other = await staffConversationFixture()
+    expect(
+      (await repo.read({ ...request, actor: { ...f.actor, sessionId: other.actor.sessionId } }))
+        .state,
+    ).toBe('denied')
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, f.actor.userId))
+    expect((await repo.read(request)).state).toBe('denied')
+    expect(
+      StaffAccessRightsRequestSchema.safeParse({ ...request, purpose: 'conversation' }).success,
+    ).toBe(false)
+  })
+
+  test('direitos administrativos negam sessão encerrada, expirada, suporte, Kids, desktop e conta cercada', async () => {
+    const f = await staffConversationFixture(),
+      repo = new DrizzleStaffAccessRightsAuthorityRepository(current().db, () => now),
+      request = { purpose: 'access_rights_admin' as const, actor: f.actor, action: 'read' as const }
+    for (const change of [
+      { revokedAt: now },
+      { expiresAt: now },
+      { impersonatorUserId: randomUUID() },
+      {
+        kidsContext: {
+          kind: 'parent' as const,
+          sessionId: f.actor.sessionId,
+          authenticatedAt: Math.floor(now.getTime() / 1000),
+        },
+      },
+      {
+        desktopContext: {
+          app: 'marketing' as const,
+          deviceId: randomUUID(),
+          sessionId: f.actor.sessionId,
+        },
+      },
+    ]) {
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({
+          revokedAt: null,
+          expiresAt: new Date(now.getTime() + 3600000),
+          kidsContext: null,
+          desktopContext: null,
+          impersonatorUserId: null,
+          ...change,
+        })
+        .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+      expect((await repo.read(request)).state).toBe('denied')
+    }
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ desktopContext: null })
+      .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+    await current()
+      .db.insert(accountDeletionPreparations)
+      .values({ userId: f.actor.userId, profileIds: [] })
+    expect((await repo.read(request)).state).toBe('denied')
+  })
+
+  test('direitos administrativos recusam família com refresh de perfil ainda atual', async () => {
+    const f = await staffConversationFixture(),
+      profileId = await legacyProfile(f.actor.userId),
+      user = await new DrizzleUserRepository(current().db).findById(f.actor.userId)
+    if (!user) throw new Error('Conta esperada')
+    const refresh = new DrizzleRefreshTokenRepository(current().db),
+      issuer = createJoseTokenIssuer({
+        signing: hs256Signing(),
+        issuer: TEST_ISSUER,
+        audience: TEST_AUDIENCE,
+        accessTtlSeconds: 900,
+      }),
+      tokens = new AuthTokenService(issuer, refresh, {
+        refreshTtlDays: 30,
+        impersonationRefreshTtlSeconds: 7200,
+      }),
+      issued = await tokens.issueForUser(user, {
+        profile: { profileId, claim: { accountId: user.id } },
+      }),
+      claims = await issuer.verifyAccessToken(issued.accessToken),
+      persisted = await refresh.findByHash(sha256Hex(issued.refreshToken))
+    if (!persisted) throw new Error('Refresh real ausente')
+    expect(claims?.sid).toBeUndefined()
+    expect(claims?.pfl?.accountId).toBe(user.id)
+    expect(persisted.activeProfileId).toBe(profileId)
+    const repo = new DrizzleStaffAccessRightsAuthorityRepository(current().db, () => new Date()),
+      request = {
+        purpose: 'access_rights_admin' as const,
+        actor: { userId: user.id, sessionId: persisted.familyId },
+        action: 'read' as const,
+      }
+    expect((await repo.read(request)).state).toBe('denied')
+    await current()
+      .sql`update auth.refresh_tokens set rotated_at=${new Date().toISOString()} where id=${persisted.id}`
+    expect((await repo.read(request)).state).toBe('denied')
+    await tokens.rotate(user, persisted.familyId)
+    expect((await repo.read(request)).state).toBe('resolved')
+  })
+
+  test('direitos administrativos limitam lease ao SID e recusam atraso no final da leitura', async () => {
+    const f = await staffConversationFixture(),
+      until = new Date(now.getTime() + 250),
+      request = { purpose: 'access_rights_admin' as const, actor: f.actor, action: 'read' as const }
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: until })
+      .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+    expect(
+      await new DrizzleStaffAccessRightsAuthorityRepository(current().db, () => now).read(request),
+    ).toMatchObject({ state: 'resolved', validUntil: until.toISOString() })
+    let ticks = 0
+    const late = new DrizzleStaffAccessRightsAuthorityRepository(
+      current().db,
+      () => new Date(now.getTime() + (++ticks >= 3 ? 250 : 0)),
+    )
+    expect(await rejectionOf(() => late.read(request))).toMatchObject({
+      code: 'STAFF_AUTHORITY_UNAVAILABLE',
+    })
+  })
+
+  test('JWT regular real aponta ao refresh persistido e papel ou revogação atuais invalidam autoridade', async () => {
+    const userId = await newUser(),
+      at = new Date()
+    await current()
+      .db.update(users)
+      .set({ role: 'admin', passwordSetAt: at })
+      .where(eq(users.id, userId))
+    const user = await new DrizzleUserRepository(current().db).findById(userId)
+    if (!user) throw new Error('Conta esperada')
+    const refresh = new DrizzleRefreshTokenRepository(current().db),
+      issuer = createJoseTokenIssuer({
+        signing: hs256Signing(),
+        issuer: TEST_ISSUER,
+        audience: TEST_AUDIENCE,
+        accessTtlSeconds: 900,
+      }),
+      tokens = new AuthTokenService(issuer, refresh, {
+        refreshTtlDays: 30,
+        impersonationRefreshTtlSeconds: 7200,
+      }),
+      issued = await tokens.issueForUser(user),
+      claims = await issuer.verifyAccessToken(issued.accessToken),
+      persisted = await refresh.findByHash(sha256Hex(issued.refreshToken))
+    if (!claims?.sid || !persisted) throw new Error('SID real ausente')
+    expect(claims.sid).toBe(persisted.familyId)
+    const repo = new DrizzleStaffAccessRightsAuthorityRepository(current().db, () => new Date()),
+      request = {
+        purpose: 'access_rights_admin' as const,
+        actor: { userId, sessionId: claims.sid },
+        action: 'grant_manual' as const,
+      }
+    expect((await repo.read(request)).state).toBe('resolved')
+    await current().db.update(users).set({ role: 'staff' }).where(eq(users.id, userId))
+    expect((await issuer.verifyAccessToken(issued.accessToken))?.role).toBe('admin')
+    expect((await repo.read(request)).state).toBe('denied')
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, userId))
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: new Date() })
+      .where(eq(refreshTokenFamilies.id, claims.sid))
+    expect((await repo.read(request)).state).toBe('denied')
+  })
+
+  test('fonte privada de direitos exige token interno sem identidade de browser', async () => {
+    const f = await staffConversationFixture(),
+      secret = 'synthetic-private-rights-token',
+      repo = new DrizzleStaffAccessRightsAuthorityRepository(current().db, () => now),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const mapped = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = mapped.status
+          return mapped.body
+        })
+        .use(
+          staffAccessRightsAuthorityRoutes({
+            service: new ReadStaffAccessRightsAuthorityService(repo),
+            internalToken: secret,
+          }),
+        ),
+      body = { purpose: 'access_rights_admin', actor: f.actor, action: 'read' },
+      send = (headers: Record<string, string>, payload = body) =>
+        app.handle(
+          new Request('http://local/auth/internal/staff-access-rights-authority', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body: JSON.stringify(payload),
+          }),
+        )
+    const invalidHeaders: Record<string, string>[] = [
+      {},
+      { 'x-internal-token': 'wrong' },
+      { 'x-internal-token': secret, authorization: 'Bearer synthetic' },
+      { 'x-internal-token': secret, 'x-auth-user-id': f.actor.userId },
+    ]
+    for (const headers of invalidHeaders) expect((await send(headers)).status).toBe(401)
+    const valid = await send({ 'x-internal-token': secret })
+    expect(valid.status).toBe(200)
+    expect(valid.headers.get('cache-control')).toBe('private, no-store')
+    expect(await valid.json()).toMatchObject({ state: 'resolved', request: body })
   })
 
   test('autoridade de equipe lê papel e sessão atuais, sem promover cliente ou aceitar SID alheio', async () => {

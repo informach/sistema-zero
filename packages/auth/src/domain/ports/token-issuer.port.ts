@@ -37,6 +37,7 @@ export interface ProfileClaim {
 
 /** Claims de identidade carregadas no access token (lidas pelo gateway p/ resolver o usuário). */
 export interface AccessTokenClaims {
+  sid?: string
   desktop?: DesktopSessionClaim
   kids?: KidsSessionClaim
   sub: string
@@ -60,6 +61,7 @@ export interface AccessTokenClaims {
 
 /** Contexto opcional do access token: impersonação (`act`) e/ou sessão de perfil. */
 export interface IssueAccessTokenOptions {
+  regularSessionId?: string
   desktop?: DesktopSessionClaim
   kids?: KidsSessionClaim
   act?: ActClaim

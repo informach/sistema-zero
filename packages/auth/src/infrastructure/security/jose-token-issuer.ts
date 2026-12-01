@@ -1,5 +1,9 @@
 import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
-import { parseDesktopSessionClaim, parseKidsSessionClaim } from '@sistemazero/core/security'
+import {
+  parseDesktopSessionClaim,
+  parseKidsSessionClaim,
+  parseRegularSessionId,
+} from '@sistemazero/core/security'
 import { type JWTPayload, jwtVerify, SignJWT } from 'jose'
 import type {
   AccessTokenClaims,
@@ -40,6 +44,12 @@ export function createJoseTokenIssuer(opts: JoseTokenIssuerOptions): TokenIssuer
         role: student && !isPrivilegedUserRole(user.role) ? 'customer' : user.role,
         status: user.status,
         typ: 'access',
+      }
+      if (opts?.regularSessionId !== undefined) {
+        const sid = parseRegularSessionId(opts.regularSessionId)
+        if (!sid || opts.kids || opts.desktop || opts.act || opts.profile)
+          throw new Error('Sessão regular incompatível com o contexto')
+        claims.sid = sid
       }
       // ⚠️ O token do ALUNO não carrega e-mail, telefone nem nome do RESPONSÁVEL: o JWT fica
       // no navegador da criança. Quem precisa do nome dela usa `pfl.name`.
@@ -140,6 +150,16 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
   const status = asString(payload.status)
   const kids = parseKidsSessionClaim(payload.kids)
   const desktop = parseDesktopSessionClaim(payload.desktop)
+  const sid = parseRegularSessionId(payload.sid)
+  if (
+    payload.sid !== undefined &&
+    (!sid ||
+      payload.kids !== undefined ||
+      payload.desktop !== undefined ||
+      payload.act !== undefined ||
+      payload.pfl !== undefined)
+  )
+    return null
   if (payload.desktop !== undefined && (!desktop || payload.kids || payload.act || payload.pfl))
     return null
   if (payload.kids !== undefined && !kids) return null
@@ -154,6 +174,7 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
 
   return {
     sub,
+    ...(sid ? { sid } : {}),
     email: email ?? '',
     firstName: firstName ?? '',
     lastName: lastName ?? '',

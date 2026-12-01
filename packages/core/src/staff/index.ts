@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '../identity'
 import { parseStudioBuildSubmission, studioBuildSchema } from '../studio/build-contract'
 
+export * from './access-rights-authority'
 export * from './conversation-authority'
 export * from './recipient-directory'
 

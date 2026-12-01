@@ -1,5 +1,23 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — P1-02: produtor de sessão regular e autoridade de direitos preparado.**
+Plano2026-12-01-p1-02-sessao-equipe-direitos.md. Auth emite sid=RFfamily real no
+JWT regular, preserva na rotação; semSID avulso/perfil/Kids/desktop/suporte. Gateway
+injeta x-auth-regular-session-id só de contexto regular, strip/redact automáticos.
+Nova finalidade privateaccess_rights_admin lê próprioSID/papel atuais e cerca,
+readTEAM/writeADMIN, RR/2s/timeout/guarda final; DI real Auth, semDDL. Review040
+fechou perfil legado e intervalo de rotação: exige refresh regular atual positivo,
+não só ausência de perfil. JWT/refresh reais SQL; fixtures de novas sessões agora
+persistem também refresh vigente, sem alterar política. SQL282/1489, HTTP/token/
+borda190/742, revisão delta limpa. Consumidor Members NÃO ativado; depende de
+AuthSHA implantado e janela até commit. Reviews039/002/P102/P103 ainda abertas.
+Tipos e implantação deste produtor pendentes. e194 SQL/interfaces passaram;
+aprendizagem falhou em2fixtures agora corrigidas (IDsstring/índiceobrigatório),
+interfaces tipos passaram. Morada7ab6 integrado sem conflitos. WIPlearning intacto.
+Direção perguntou por paralelo: P105 recomendada com escopo comercial/contratos
+reais e coordenação de Members/Auth/Gateway; não atribuída automaticamente nem
+aceita antecipadamente. Foco principal continua fechar P102, revisar/integrarP103.
+
 **01/12 — Gestão de responsáveis: navegador remoto aprovado; revisão P1-03 avançou.**
 02a interfaces46719336418/SQL46719336275 success: componentes reais em5larguras, criação/entrega
 perdida/reemissão, segredo no fragmento, prévia/aceite/retirada repetíveis, cadastro
