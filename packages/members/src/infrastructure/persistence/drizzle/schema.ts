@@ -2336,6 +2336,69 @@ export const conversationHistoryClassificationHeads = members.table(
   ],
 )
 
+/** Durable source transition evidence; does not classify or import any conversation. */
+export const conversationSourceOperations = members.table(
+  'conversation_source_operations',
+  {
+    id: uuid('id').primaryKey(),
+    source: text('source').notNull(),
+    expectedVersion: integer('expected_version').notNull(),
+    version: integer('version').notNull(),
+    mode: text('mode').$type<'legacy' | 'frozen' | 'canonical'>().notNull(),
+    command: jsonb('command')
+      .$type<
+        import('../../../domain/conversations/conversation-source-control').FreezeConversationSource
+      >()
+      .notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    actorRole: text('actor_role').notNull(),
+    authorityCheckedAt: timestamp('authority_checked_at', { withTimezone: true }).notNull(),
+    authorityValidUntil: timestamp('authority_valid_until', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('conversation_source_operations_version_uq').on(t.source, t.version, t.mode, t.id),
+    unique('conversation_source_operations_source_version_uq').on(t.source, t.version),
+    check(
+      'conversation_source_operations_state_check',
+      sql`${t.source}='teacher-conversations-v1' and ${t.mode} in ('legacy','frozen','canonical') and ${t.expectedVersion}>=0 and ${t.version}>0 and ${t.version}=${t.expectedVersion}+1`,
+    ),
+    check('conversation_source_operations_hash_check', sql`${t.requestHash} ~ '^[a-f0-9]{64}$'`),
+    check(
+      'conversation_source_operations_actor_check',
+      sql`${t.actorVersion}>=0 and ${t.actorRole} in ('admin','superadmin') and ${t.createdAt}>=${t.authorityCheckedAt} and ${t.createdAt}<${t.authorityValidUntil} and ${t.authorityValidUntil}<=${t.authorityCheckedAt}+interval '2 seconds'`,
+    ),
+  ],
+)
+export const conversationSourceControls = members.table(
+  'conversation_source_controls',
+  {
+    source: text('source').primaryKey(),
+    mode: text('mode').$type<'legacy' | 'frozen' | 'canonical'>().notNull(),
+    version: integer('version').notNull(),
+    operationId: uuid('operation_id'),
+  },
+  (t) => [
+    foreignKey({
+      name: 'conversation_source_controls_operation_fk',
+      columns: [t.source, t.version, t.mode, t.operationId],
+      foreignColumns: [
+        conversationSourceOperations.source,
+        conversationSourceOperations.version,
+        conversationSourceOperations.mode,
+        conversationSourceOperations.id,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'conversation_source_controls_state_check',
+      sql`${t.source}='teacher-conversations-v1' and ${t.mode} in ('legacy','frozen','canonical') and ((${t.version}=0 and ${t.mode}='legacy' and ${t.operationId} is null) or (${t.version}>0 and ${t.operationId} is not null))`,
+    ),
+  ],
+)
+
 // ── Zappy do Studio: histórico por PERFIL + projeto local ───────────────────
 // O snapshot do projeto NUNCA é persistido. Só pergunta, resposta validada e
 // metadados agregáveis; `expires_at` é renovado no uso (retenção deslizante 30d).
@@ -4673,6 +4736,8 @@ export const schema = {
   conversationHistoryItems,
   conversationHistoryClassifications,
   conversationHistoryClassificationHeads,
+  conversationSourceOperations,
+  conversationSourceControls,
   zappyConversations,
   zappyMessages,
   zappyKnowledgeSources,

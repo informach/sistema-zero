@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: pausa/drenagem da fonte preparada (01/12/2026, sem DI)
+
+193_past_santa_claus oficial cria source_operations/controls;194_custom CLI
+inicializa legacy0 e triggers BEFORESTATEMENT CRUD/TRUNCATE das3tabelas antigas.
+VOLATILE +advisoryshared atéfimTX +controleFORSHARE: RR antigo falha40001;
+controle ausente falhafechada. Freezeadmin atual/conta antesglobalexclusive,
+CAS/nonce/recibo e prazo atéfim; drena writers e bloqueia posteriores. Legacy
+wrappers sótraduzem PZ001/PZ002/40001; broadcast pausa antes failed, purge rollback
+inteiro. Nãoadquirir novascontas apósglobal. Semfreeze real/DI/rota/importação.
+SQL195/938, foco9/51, snapshotRR RED0/1 semFORSHARE→GREEN, unidade2/9, regressão
+10/32 e fixturespurga1/23+Jornada1/1.193só2tabelas;194custom estruturalmenteigual.
+Restauração docontrole apósTRUNCATE sófixture, nunca reparo runtime. Sem thaw/
+ativação canônica antes backup/importador/V2/reconciliação. P102aberta. Guia
+pausa-fonte-conversas.md. f056 tipos46630238455/SQL46630238499/SSH46630238775 verdes.
+
 ## P1-02: leitura administrativa do caso preparada (01/12/2026, sem DI)
 
 GetConversationHistoryCaseService captura ator/consulta antes da rede Auth. Reader

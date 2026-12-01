@@ -165,6 +165,18 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_source_freeze_drain_prepared",
+          "migrations": [
+            "0193_past_santa_claus; official generated schema",
+            "0194_conversation_source_drain; official custom scaffold filled with operational seed and source triggers"
+          ],
+          "sql": "195pass/0fail/938asserts; new9/51 including populated192 to194 upgrade",
+          "focused": "Service2/9, three services and journal10/32, fixture resets purge1/23 and journey1/1 in owned DBs",
+          "redGreen": "Removed FOR SHARE temporarily only from unpublished custom: stale RR test0pass/1fail. Restored in finally, final focus9pass/51asserts.",
+          "independentReview": "clean, including final populated upgrade and snapshot delta; no empty review round",
+          "scope": "Durable source mode initialized legacy; no actual pause. BEFORE STATEMENT triggers share lock through commit and lock seeded control row; administrative exclusive freeze drains writers with CAS/nonce/deadline. Direct writes/FK effects fenced, missing control fails closed, stale RR fails serialization. Real legacy adapters preserve pending broadcast and whole purge rollback. No source data/index changes, DI/public command route, backup/import or canonical activation. P1-02 and021001 open, production journal gate separate. New commit remote qualification pending."
+        },
+        {
           "kind": "conversation_history_case_reader_prepared",
           "sql": "186pass/0fail/887asserts; 5 new cases and27asserts",
           "focused": "11pass/0fail/52asserts; case service2/6 plus classification service and source gateway",

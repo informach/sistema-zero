@@ -2,6 +2,19 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: pausa/drenagem da fonte preparada, sem DI.**
+193schema oficial só2tabelas;194CUSTOMCLI seedlegacy0+triggers3tabelas. Advisory
+shared atéfimTX/controleFORSHARE/funcVOLATILE impedeRRantigo; controleausente
+falhafechada. Freezeadmin/exclusive drena writers, CAS/nonce/janela. Wrappers
+traduzemerro503; broadcastpending e purga rollbackintegral. Semfreeze real,
+DI/rota/importador. SQL195/938, foco9/51, controleRED0/1 semFORSHARE→GREEN;
+unidade2/9, regressão10/32, fixturespurga1/23+Jornada1/1. Snapshot193só2tabelas;
+194semalteraçãoestrutural. Reviewindependente limpo inclusiveupgrade. Próximo:
+backup/importador/reconciliação, consumidores/
+efeitos/licença/V2/UX/corte. P102/021001 abertos. f056tipos46630238455,
+SQL46630238499 eSSH46630238775 aprovados; globalpendente. Authhistórico5b
+implantação não confirmada. Fonte legacy continuaaberta na instalação.
+
 **P1-02 ativa: leitura do caso histórico preparada, sem DI.**
 Serviço Auth antesSQL, RRreadonly confere item/sujeito/captura/hash. Missing/
 changed sempayload/fatos; current com mensagens1..100/cursorSQLUTC6, fatos mínimos

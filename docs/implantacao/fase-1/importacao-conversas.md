@@ -70,6 +70,9 @@ O plano detalhado está em
 deverá registrar coorte/provas/checkpoints, preservar os mesmos IDs e datas por
 SQL, recusar fonte alterada ou destino divergente e comparar o conjunto inteiro.
 Freeze/drain e corte conjunto de consumidores continuam condições de ativação.
+O bloqueio durável e a drenagem da fonte estão preparados sem DI/rota em
+`pausa-fonte-conversas.md`. Sua instalação mantém legacy; o importador deverá
+exigir pausa explícita e versão frozen antes de copiar qualquer item.
 Não retornar ao writer antigo depois de novas mensagens canônicas sem uma
 migração reversa explícita. A reconciliação do journal produtivo Members permanece
 um gate separado da P1-20.

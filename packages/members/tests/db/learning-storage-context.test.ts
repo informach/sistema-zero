@@ -34,6 +34,11 @@ import {
   HistoryClassificationConflictError,
   HistoryClassificationReviewRequiredError,
 } from '../../src/domain/conversations/conversation-history-classification'
+import {
+  ConversationSourceConflictError,
+  ConversationSourceUnavailableError,
+  type FreezeConversationSource,
+} from '../../src/domain/conversations/conversation-source-control'
 import { HistoryIdentitySourceUnavailableError } from '../../src/domain/conversations/history-identity-source'
 import type { LearningConversationPost } from '../../src/domain/conversations/learning-conversation'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
@@ -75,6 +80,7 @@ import { DrizzleConversationHistoryReader } from '../../src/infrastructure/persi
 import { DrizzleConversationHistoryCaseReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-case.reader'
 import { DrizzleConversationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-classification.repository'
 import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
+import { DrizzleConversationSourceControlRepository } from '../../src/infrastructure/persistence/drizzle/conversation-source-control.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
@@ -108,6 +114,8 @@ import {
   conversationHistoryClassifications,
   conversationHistoryItems,
   conversationHistoryPlans,
+  conversationSourceControls,
+  conversationSourceOperations,
   courses,
   creations,
   galleryCopyAttempts,
@@ -133,9 +141,14 @@ import {
   studioLessonBaselines,
   studioLessonBindings,
   studioSubmissions,
+  teacherBroadcastRecipients,
+  teacherBroadcasts,
   teacherThreads,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffConversationRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation.repository'
+import { DrizzleTeacherBroadcastRepository } from '../../src/infrastructure/persistence/drizzle/teacher-broadcast.repository'
+import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persistence/drizzle/teacher-thread.repository'
+import { sqlFailureMatches } from '../../src/infrastructure/persistence/drizzle/transient-sql-failure'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { openKidsJourneyTestDatabase } from './kids-journey-database'
 
@@ -287,7 +300,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   }
 
   describe('conferência histórica', () => {
+    const ownedBroadcastIds = new Set<string>()
     afterEach(async () => {
+      // Explicit reset of the only source control in this owned disposable database.
+      await current()
+        .db.update(conversationSourceControls)
+        .set({ mode: 'legacy', version: 0, operationId: null })
+      await current().db.delete(conversationSourceOperations)
+      for (const id of ownedBroadcastIds)
+        await current().db.delete(teacherBroadcasts).where(eq(teacherBroadcasts.id, id))
+      ownedBroadcastIds.clear()
       // Only the fixed conversation owned by these disposable history fixtures.
       await current()
         .db.delete(conversationHistoryClassificationHeads)
@@ -607,6 +629,369 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     function rehashInspection(input: HistoryIdentityInspection): HistoryIdentityInspection {
       return { ...input, snapshotHash: sha256Hex(canonicalHistoryIdentityRecords(input.records)) }
     }
+
+    async function sourceFreezeFixture() {
+      const f = await historicalCaptureFixture(),
+        freezeCommand: FreezeConversationSource = {
+          id: randomUUID(),
+          action: 'freeze',
+          expectedVersion: 0,
+          reason: 'Pausa revisada para preservar a fonte durante a importação.',
+        }
+      return {
+        ...f,
+        freezeCommand,
+        control: new DrizzleConversationSourceControlRepository(current().db, clock),
+        legacy: new DrizzleTeacherThreadRepository(current().db),
+      }
+    }
+
+    test('pausa da fonte preserva uso legacy inicial e bloqueia mensagens, workflow, leituras e SQL direto após freeze', async () => {
+      const f = await sourceFreezeFixture(),
+        staffId = randomUUID()
+      await f.legacy.appendMessage({
+        threadId: f.id,
+        authorRole: 'student',
+        authorId: f.userId,
+        authorName: 'Aluno',
+        body: 'Mensagem anterior à pausa',
+        now: clock(),
+      })
+      await f.legacy.markReadByTeacher(f.id, staffId)
+      expect(await f.legacy.findById(f.id)).toMatchObject({ workflowStatus: 'waiting_teacher' })
+      const receipt = await f.control.freeze(f.proof, f.freezeCommand)
+      expect(receipt).toMatchObject({
+        state: 'recorded',
+        source: { mode: 'frozen', version: 1, operationId: f.freezeCommand.id },
+      })
+      for (const action of [
+        () =>
+          f.legacy.appendMessage({
+            threadId: f.id,
+            authorRole: 'student',
+            authorId: f.userId,
+            authorName: 'Aluno',
+            body: 'Não deve ser gravada',
+            now: clock(),
+          }),
+        () =>
+          f.legacy.ensureThread({
+            userId: f.userId,
+            accountId: null,
+            audience: 'kids',
+            contextType: 'general',
+            contextRef: null,
+            now: clock(),
+          }),
+        () => f.legacy.setWorkflowStatus(f.id, 'resolved'),
+        () => f.legacy.markReadByStudent(f.id, f.userId, 'kids'),
+        () => f.legacy.markReadByTeacher(f.id, staffId),
+        () => f.legacy.markAllReadByTeacher(randomUUID(), { userIds: [f.userId] }),
+      ])
+        expect(await rejected(action)).toBeInstanceOf(ConversationSourceUnavailableError)
+      for (const action of [
+        () =>
+          current()
+            .sql`update members.teacher_threads set title='Alteração direta' where id=${f.id}`,
+        () => current().sql`delete from members.teacher_messages where thread_id=${f.id}`,
+        () => current().sql`truncate members.teacher_messages`,
+        () =>
+          current()
+            .sql`insert into members.teacher_thread_staff_reads(thread_id,staff_user_id,read_at) values(${f.id},${randomUUID()},${clock().toISOString()})`,
+      ])
+        expect(sqlFailureMatches(await rejected(action), ['PZ001'])).toBe(true)
+      expect((await f.legacy.listMessages(f.id)).messages).toHaveLength(1)
+      expect(await f.legacy.findById(f.id)).toMatchObject({
+        workflowStatus: 'waiting_teacher',
+        title: null,
+      })
+    })
+
+    test('pausa da fonte serializa nonce, conserva SID original e exige corpo, versão e operador corretos', async () => {
+      const f = await sourceFreezeFixture(),
+        results = await Promise.all([
+          f.control.freeze(f.proof, f.freezeCommand),
+          f.control.freeze(f.proof, f.freezeCommand),
+        ])
+      expect(results.map((row) => row.state).sort()).toEqual(['recorded', 'replayed'])
+      const renewed = {
+        ...f.proof,
+        request: {
+          ...f.proof.request,
+          actor: { ...f.proof.request.actor, sessionId: randomUUID() },
+        },
+      }
+      expect(await f.control.freeze(renewed, f.freezeCommand)).toMatchObject({
+        state: 'replayed',
+        source: { mode: 'frozen', version: 1 },
+      })
+      for (const command of [
+        { ...f.freezeCommand, reason: 'Outro motivo exige uma operação distinta e nova revisão.' },
+        { ...f.freezeCommand, expectedVersion: 1 },
+        { ...f.freezeCommand, id: randomUUID() },
+      ])
+        expect(await rejected(() => f.control.freeze(renewed, command))).toBeInstanceOf(
+          ConversationSourceConflictError,
+        )
+      expect(
+        await rejected(() =>
+          f.control.freeze({ ...staffProof('manage'), role: 'admin' }, f.freezeCommand),
+        ),
+      ).toBeInstanceOf(ConversationSourceConflictError)
+      expect(await current().db.select().from(conversationSourceOperations)).toMatchObject([
+        { actorSessionSnapshotId: f.proof.request.actor.sessionId },
+      ])
+    })
+
+    test('pausa da fonte espera escritor iniciado e recusa escritor que aguardou a transição', async () => {
+      const f = await sourceFreezeFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        messageId = randomUUID(),
+        holder = current().db.transaction(async (tx) => {
+          await tx.execute(
+            sql`insert into members.teacher_messages(id,thread_id,author_role,body,created_at) values(${messageId}::uuid,${f.id}::uuid,'student','Escritor já iniciado',${clock().toISOString()}::timestamptz)`,
+          )
+          entered.resolve()
+          await release.promise
+        })
+      await entered.promise
+      const freeze = f.control.freeze(f.proof, f.freezeCommand),
+        observed = freeze.then(
+          (value) => ({ value }),
+          (error: unknown) => ({ error }),
+        )
+      let waiter: Promise<unknown> | undefined
+      try {
+        await waitForDatabaseWait()
+        waiter = rejectedOrNull(() =>
+          f.legacy.appendMessage({
+            threadId: f.id,
+            authorRole: 'student',
+            authorId: f.userId,
+            authorName: null,
+            body: 'Escritor aguardando a pausa',
+            now: clock(),
+          }),
+        )
+        release.resolve()
+        expect(await observed).toMatchObject({ value: { source: { mode: 'frozen' } } })
+        expect(await waiter).toBeInstanceOf(ConversationSourceUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await observed
+        await waiter
+      }
+      expect((await f.legacy.listMessages(f.id)).messages.map((row) => row.id)).toEqual([messageId])
+    })
+
+    test('pausa da fonte não permite que REPEATABLE READ anterior ignore o controle atualizado', async () => {
+      const f = await sourceFreezeFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        stale = current().db.transaction(
+          async (tx) => {
+            await tx.select().from(conversationSourceControls)
+            entered.resolve()
+            await release.promise
+            await tx.execute(
+              sql`insert into members.teacher_messages(id,thread_id,author_role,body,created_at) values(${randomUUID()}::uuid,${f.id}::uuid,'student','Snapshot antigo não pode escrever',${clock().toISOString()}::timestamptz)`,
+            )
+          },
+          { isolationLevel: 'repeatable read' },
+        ),
+        failure = stale.then(
+          () => null,
+          (error: unknown) => error,
+        )
+      await entered.promise
+      try {
+        await f.control.freeze(f.proof, f.freezeCommand)
+        release.resolve()
+        expect(sqlFailureMatches(await failure, ['40001'])).toBe(true)
+      } finally {
+        release.resolve()
+        await failure
+      }
+      expect((await f.legacy.listMessages(f.id)).messages).toHaveLength(0)
+    })
+
+    test('pausa da fonte falha fechada se o controle obrigatório desaparece', async () => {
+      const f = await sourceFreezeFixture()
+      await current().db.delete(conversationSourceControls)
+      try {
+        expect(await rejected(() => f.legacy.setWorkflowStatus(f.id, 'resolved'))).toBeInstanceOf(
+          ConversationSourceUnavailableError,
+        )
+        expect(await rejected(() => f.control.freeze(f.proof, f.freezeCommand))).toBeInstanceOf(
+          ConversationSourceUnavailableError,
+        )
+        expect(await current().db.select().from(conversationSourceOperations)).toHaveLength(0)
+      } finally {
+        await current().db.insert(conversationSourceControls).values({
+          source: 'teacher-conversations-v1',
+          mode: 'legacy',
+          version: 0,
+          operationId: null,
+        })
+      }
+    })
+
+    test('pausa da fonte desfaz operação e estado se a autorização expira durante INSERT', async () => {
+      const f = await sourceFreezeFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      let time = base
+      const repo = new DrizzleConversationSourceControlRepository(
+        current().db,
+        () => new Date(time),
+      )
+      await current().db.execute(
+        sql`create function members.test_expire_source_freeze() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:source-freeze-expiry',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_expire_source_freeze before insert on members.conversation_source_operations for each row execute function members.test_expire_source_freeze()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:source-freeze-expiry',0))`,
+        )
+        entered.resolve()
+        await release.promise
+      })
+      await entered.promise
+      const pending = rejectedOrNull(() => repo.freeze(f.proof, f.freezeCommand))
+      try {
+        await waitForDatabaseWait()
+        time = base + 2000
+        f.proof.validUntil = new Date(base + 4000).toISOString()
+        f.freezeCommand.reason = 'Motivo alterado não amplia a autorização capturada.'
+        release.resolve()
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_expire_source_freeze on members.conversation_source_operations`,
+        )
+        await current().db.execute(sql`drop function members.test_expire_source_freeze()`)
+      }
+      expect(await current().db.select().from(conversationSourceOperations)).toHaveLength(0)
+      expect(await current().db.select().from(conversationSourceControls)).toMatchObject([
+        { mode: 'legacy', version: 0, operationId: null },
+      ])
+      await f.legacy.setWorkflowStatus(f.id, 'resolved')
+      expect(await f.legacy.findById(f.id)).toMatchObject({ workflowStatus: 'resolved' })
+    })
+
+    test('pausa da fonte mantém destinatário pending e faz rollback integral da purga antiga', async () => {
+      const f = await sourceFreezeFixture(),
+        broadcast = new DrizzleTeacherBroadcastRepository(current().db),
+        broadcastId = randomUUID(),
+        authorId = randomUUID()
+      ownedBroadcastIds.add(broadcastId)
+      await broadcast.create(
+        {
+          id: broadcastId,
+          authorId,
+          authorName: 'Equipe',
+          audience: { kind: 'student', profileId: f.userId },
+          title: 'Recado',
+          body: 'Envio aguardando',
+          createdAt: clock(),
+        },
+        [
+          {
+            profileId: f.userId,
+            accountId: f.userId,
+            name: 'Aluno',
+            accountName: 'Responsável',
+            accountEmail: 'fixture@example.test',
+          },
+        ],
+      )
+      expect(await broadcast.confirm(broadcastId, authorId, clock())).toBe(true)
+      await current()
+        .db.insert(profilePreferences)
+        .values({ userId: f.userId, accountId: f.userId, palette: 'orange', updatedAt: clock() })
+      await f.control.freeze(f.proof, f.freezeCommand)
+      expect(await rejected(() => broadcast.deliverBatch(clock(), 1))).toBeInstanceOf(
+        ConversationSourceUnavailableError,
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(teacherBroadcastRecipients)
+          .where(eq(teacherBroadcastRecipients.broadcastId, broadcastId)),
+      ).toMatchObject([{ status: 'pending', deliveredAt: null }])
+      expect(
+        await rejected(() =>
+          new DrizzleUserDataPurgeRepository(current().db).purgeForUser({
+            accountId: f.userId,
+            userIds: [f.userId],
+            cleanup: {
+              id: randomUUID(),
+              prefixes: ['fixture/'],
+              createdAt: clock(),
+              notBefore: clock(),
+            },
+          }),
+        ),
+      ).toBeInstanceOf(ConversationSourceUnavailableError)
+      expect(
+        await current()
+          .db.select()
+          .from(profilePreferences)
+          .where(eq(profilePreferences.userId, f.userId)),
+      ).toMatchObject([{ palette: 'orange' }])
+      expect(
+        await current()
+          .db.select()
+          .from(accountDeletionFences)
+          .where(eq(accountDeletionFences.accountId, f.userId)),
+      ).toHaveLength(0)
+      expect(await f.legacy.findById(f.id)).toMatchObject({ id: f.id })
+      expect(
+        await current()
+          .db.select()
+          .from(teacherBroadcastRecipients)
+          .where(eq(teacherBroadcastRecipients.broadcastId, broadcastId)),
+      ).toHaveLength(1)
+    })
+
+    test('pausa da fonte tem timeout real durante drenagem sem alterar o estado inicial', async () => {
+      const f = await sourceFreezeFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        holder = current().db.transaction(async (tx) => {
+          await tx.execute(
+            sql`update members.teacher_threads set title='Escritor lento' where id=${f.id}::uuid`,
+          )
+          entered.resolve()
+          await release.promise
+        })
+      await entered.promise
+      const pending = rejectedOrNull(() =>
+        f.control.freeze(
+          { ...f.proof, validUntil: new Date(base + 250).toISOString() },
+          f.freezeCommand,
+        ),
+      )
+      try {
+        await waitForDatabaseWait()
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+      }
+      expect(await current().db.select().from(conversationSourceOperations)).toHaveLength(0)
+      expect(await current().db.select().from(conversationSourceControls)).toMatchObject([
+        { mode: 'legacy', version: 0 },
+      ])
+    })
 
     async function historicalCaseFixture() {
       const f = await historicalClassificationFixture(),
@@ -2495,6 +2880,83 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
     ).toHaveLength(0)
   })
+
+  test('upgrade populado 192 para controle da fonte preserva histórico e inicia legacy com triggers reais', async () => {
+    if (!target || !admin) throw new Error('Banco isolado ausente.')
+    const authority = admin,
+      url = new URL(target),
+      upgradeName = `kids_journey_source_upgrade_${randomUUID().replaceAll('-', '')}`,
+      threadId = randomUUID(),
+      subjectId = randomUUID(),
+      messageId = randomUUID(),
+      staffId = randomUUID(),
+      exactTime = '2026-11-30T12:34:56.123456Z'
+    if (!/^kids_journey_source_upgrade_[0-9a-f]{32}$/.test(upgradeName))
+      throw new Error('Nome inválido.')
+    url.pathname = `/${upgradeName}`
+    let upgrade: DbConnection | null = null,
+      owned = false
+    const snapshot = async (client: DbConnection) => ({
+      threads:
+        await client.sql`select to_jsonb(t) as row from members.teacher_threads t order by id`,
+      messages:
+        await client.sql`select to_jsonb(m) as row from members.teacher_messages m order by id`,
+      reads:
+        await client.sql`select to_jsonb(r) as row from members.teacher_thread_staff_reads r order by thread_id,staff_user_id`,
+      indexes:
+        await client.sql`select tablename,indexname,indexdef from pg_indexes where schemaname='members' and tablename in ('teacher_threads','teacher_messages','teacher_thread_staff_reads') order by tablename,indexname`,
+    })
+    try {
+      await authority.unsafe(`create database "${upgradeName}"`)
+      owned = true
+      upgrade = await openKidsJourneyTestDatabase(url.toString(), 192)
+      await upgrade.sql`insert into members.teacher_threads(id,user_id,account_id,audience,context_type,context_ref,last_message_at,created_at)
+        values(${threadId},${subjectId},NULL,'kids','general',NULL,${exactTime},${exactTime})`
+      await upgrade.sql`insert into members.teacher_messages(id,thread_id,author_role,author_id,body,created_at)
+        values(${messageId},${threadId},'student',${subjectId},'Histórico anterior preservado',${exactTime})`
+      await upgrade.sql`insert into members.teacher_thread_staff_reads(thread_id,staff_user_id,read_at) values(${threadId},${staffId},${exactTime})`
+      const before = await snapshot(upgrade)
+      await upgrade.close()
+      upgrade = null
+      upgrade = await openKidsJourneyTestDatabase(url.toString(), 194)
+      expect(await snapshot(upgrade)).toEqual(before)
+      expect(await upgrade.db.select().from(conversationSourceControls)).toEqual([
+        { source: 'teacher-conversations-v1', mode: 'legacy', version: 0, operationId: null },
+      ])
+      expect(await upgrade.db.select().from(conversationSourceOperations)).toHaveLength(0)
+      expect(
+        await upgrade.sql`select tgname from pg_trigger where tgname in ('teacher_threads_source_guard','teacher_messages_source_guard','teacher_thread_staff_reads_source_guard') and not tgisinternal`,
+      ).toHaveLength(3)
+      expect(
+        await upgrade.sql`select provolatile from pg_proc where pronamespace='members'::regnamespace and proname='guard_legacy_conversation_source'`,
+      ).toMatchObject([{ provolatile: 'v' }])
+      await new DrizzleTeacherThreadRepository(upgrade.db).setWorkflowStatus(threadId, 'resolved')
+      expect(
+        await upgrade.sql`select workflow_status from members.teacher_threads where id=${threadId}`,
+      ).toMatchObject([{ workflow_status: 'resolved' }])
+      await new DrizzleConversationSourceControlRepository(upgrade.db, clock).freeze(
+        { ...staffProof('manage'), role: 'admin' },
+        {
+          id: randomUUID(),
+          action: 'freeze',
+          expectedVersion: 0,
+          reason: 'Pausa explícita no ensaio de atualização populada.',
+        },
+      )
+      const client = upgrade
+      expect(
+        await rejected(() =>
+          new DrizzleTeacherThreadRepository(client.db).setWorkflowStatus(
+            threadId,
+            'waiting_teacher',
+          ),
+        ),
+      ).toBeInstanceOf(ConversationSourceUnavailableError)
+    } finally {
+      await upgrade?.close()
+      if (owned) await authority.unsafe(`drop database "${upgradeName}"`)
+    }
+  }, 60_000)
 
   test('upgrade populado 189 para conversas canônicas preserva mensagens, origens ausentes, microssegundos e índices antigos', async () => {
     if (!target || !admin) throw new Error('Banco isolado ausente.')
