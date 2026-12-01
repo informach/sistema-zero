@@ -93,6 +93,23 @@ Mudanças compartilhadas, cada uma em commit pequeno e separado:
 - A P1-05 não fabrica D1–D4: família de quem compra, escolha de perfis e cobertura ficam em portas
   que recusam com 503 e o nome da dependência até a P1-02 publicar o contrato.
 
+### Registro da frente P1-02 (sessão Claude Code ex-P1-10, 01/12/2026)
+
+Base `3e4aac46` (fast-forward, sem mudanças locais). Ordem do repasse: reviews021/001 e
+consumidores nativos → admissão/D4 → D1–D3 → autoridade administrativa (reviews039/002) →
+remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvolvimento paralelo.
+
+- **Áreas compartilhadas assumidas, em commits pequenos por bloco:** Members
+  `composition-root.ts`/`server.ts` (consumidores de aprendizagem, sem tocar `commerce.composition.ts`),
+  `learning.routes.ts`/`members.routes.ts` e BFF `member-shell`; Auth `composition-root.ts`/`server.ts`;
+  Gateway `family-identity-routes.ts` (factory própria da identidade familiar).
+- **Contrato com a P1-05:** D1/D2/D4 entram como produtores Auth + portas Members reais; a troca das
+  portas 503 da P1-05 pelos produtores será um commit pequeno e separado, sem alterar o fluxo comercial.
+- **Migrations:** próximas Auth `0048+`, Members `0201+` e Hub (próxima livre) são desta frente
+  enquanto nenhum outro registro aparecer aqui. Sempre `db:generate` sobre a staging atual; cada número
+  efetivamente gerado será anotado nesta seção antes do push.
+- Passos no staging real (SHA implantado, backfill, sessão real) vão em roteiro para a coordenação.
+
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 
 Assumida pela sessão que concluiu a P1-04, no checkout `D:/sz-p104-20261201`. A
