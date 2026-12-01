@@ -303,6 +303,12 @@ export function createFakeGateway(): FakeGatewayState {
   }
 
   const gateway: GatewayClient = {
+    async postSigned() {
+      throw new Error('Pedido V2 requer o dublê específico da P1-05.')
+    },
+    async claimFamilyQuote() {
+      throw new Error('Cotação familiar requer o dublê específico da P1-05.')
+    },
     async getSubscription() {
       return { status: 200, body: { status: 'PENDING' } }
     },

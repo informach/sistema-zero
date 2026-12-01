@@ -392,15 +392,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         profileIds: [a],
       }
       const receipt = await service.selectProfiles(selection)
+      const oldAllocation = receipt.allocationIds[0]
+      if (!oldAllocation) throw new Error('Fixture sem alocação.')
       const both = await service.selectProfiles({
         ...selection,
         operationId: randomUUID(),
         profileIds: [a, b],
       })
       expect(both.allocated).toBe(2)
-      expect(both.allocationIds).toContain(receipt.allocationIds[0])
-      const oldAllocation = receipt.allocationIds[0]
-      if (!oldAllocation) throw new Error('Fixture sem alocação.')
+      expect(both.allocationIds).toContain(oldAllocation)
       await new DrizzleAccessRightsRepository(database.connection.db).release(
         {
           operationId: randomUUID(),
