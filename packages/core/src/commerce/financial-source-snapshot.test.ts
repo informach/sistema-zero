@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { canonicalJson, sha256Hex } from '../creations/content-fingerprint'
 import {
   captureFinancialSourceSnapshot,
   FINANCIAL_SOURCE_CAPTURE_LIMIT,
@@ -51,6 +52,50 @@ test('fatos financeiros são completos e separados da conta ainda não resolvida
   expect(FinancialSourceFactsSchema.safeParse({ ...facts(), purchaseContract: null }).success).toBe(
     true,
   )
+})
+
+test.each([
+  'PROVIDER_REVIEW_HISTORY_LIMIT',
+  'CAPTURE_LIMIT',
+  'SOURCE_BYTES_LIMIT',
+] as const)('unavailable %s is explicit missing evidence, retains its real header and never carries a partial capture set', async (reason) => {
+  const original = facts()
+  const unavailable = { ...original, unavailable: reason, captures: [] }
+  expect(FinancialSourceFactsSchema.safeParse(unavailable).success).toBe(true)
+  expect(FinancialSourceFactsSchema.safeParse({ ...original, unavailable: reason }).success).toBe(
+    false,
+  )
+  const purchase = {
+    ...unavailable,
+    source: { kind: 'payment', id: paymentId },
+    status: 'PAID',
+    billingIntervalMonths: null,
+    renewalStoppedAt: null,
+  }
+  const captured = await captureFinancialSourceSnapshot(purchase, {
+    sourceVersion: 9,
+    capturedAt: '2026-11-30T12:00:00.000Z',
+  })
+  expect(captured.snapshot.facts.status).toBe('PAID')
+  expect(captured.snapshot.facts.captures).toEqual([])
+  expect(captured.snapshot.facts.unavailable).toBe(reason)
+  const noEvidence: Record<string, unknown> = { ...purchase }
+  delete noEvidence.unavailable
+  expect(FinancialSourceFactsSchema.safeParse(noEvidence).success).toBe(false)
+})
+
+test('availability absence keeps the exact historical facts/hash while null and unknown reasons fail closed', async () => {
+  const original = facts(),
+    captured = await captureFinancialSourceSnapshot(original, {
+      sourceVersion: 1,
+      capturedAt: '2026-11-30T12:00:00.000Z',
+    })
+  expect(captured.snapshot.facts).not.toHaveProperty('unavailable')
+  expect(captured.contentHash).toBe(await sha256Hex(canonicalJson(original)))
+  for (const unavailable of [null, false, '', 'UNKNOWN'])
+    expect(
+      FinancialSourceFactsSchema.safeParse({ ...original, captures: [], unavailable }).success,
+    ).toBe(false)
 })
 
 test('current lookup binds actual source, configured owner, body hash and original lease without inventing a notice', async () => {

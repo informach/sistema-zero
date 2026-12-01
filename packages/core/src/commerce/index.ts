@@ -9,12 +9,14 @@ export type {
   FinancialSourceReference,
   FinancialSourceRefreshRequest,
   FinancialSourceSnapshot,
+  FinancialSourceUnavailableReason,
 } from './financial-source-snapshot'
 export {
   captureFinancialSourceSnapshot,
   FINANCIAL_SOURCE_CAPTURE_LIMIT,
   FINANCIAL_SOURCE_CHANGED_EVENT,
   FINANCIAL_SOURCE_MAX_BYTES,
+  FINANCIAL_SOURCE_UNAVAILABLE_REASONS,
   FinancialSourceFactsSchema,
   FinancialSourceLookupRequestSchema,
   FinancialSourceObservationSchema,

@@ -43,6 +43,25 @@ const fixedTerms = {
   accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' },
   oneTimeStartsAt: at(1),
 }
+
+test.each([
+  'PROVIDER_REVIEW_HISTORY_LIMIT',
+  'CAPTURE_LIMIT',
+  'SOURCE_BYTES_LIMIT',
+] as const)('source unavailability %s is review without a fabricated capture or monetary window', (reason) => {
+  for (const [raw, terms] of [
+    [subscription(), recurringTerms],
+    [purchase(), fixedTerms],
+  ] as const) {
+    const snapshot = { ...raw, facts: { ...raw.facts, captures: [], unavailable: reason } }
+    const result = normalizeFinancialCoverage(snapshot, terms)
+    expect(result.windows).toEqual([])
+    expect(result.review).toEqual([
+      { paymentId: null, reason: 'SOURCE_UNAVAILABLE', unavailable: reason },
+    ])
+    expect(financialCoverageAt(result, at(30)).current).toBeNull()
+  }
+})
 function purchase(): FinancialSourceSnapshot {
   const value = subscription(),
     capture = value.facts.captures[0]!

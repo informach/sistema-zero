@@ -21,7 +21,7 @@ Dinheiro e capacidade de representar sua fonte são fatos distintos. O orçament
 ## Sequência e aceite
 
 - [x] Marcador reservado e imutável nos produtores do domínio: entradas/DTOs, cópias defensivas, leitor canônico e limites 63/64, repetição e PAID posterior. Revisado com sete testes direcionados; Payments completo 754 passaram, zero falhas executadas; tipos passaram. O guard SQL e a projeção indisponível continuam nos blocos seguintes. Não publicar esse checkpoint sozinho.
-- [ ] Contrato opcional de indisponibilidade, compatibilidade de hashes, rejeição de representação parcial e critérios explícitos de normalização/leitura. Revisar.
+- [x] Contrato opcional de indisponibilidade, compatibilidade de hashes, rejeição de representação parcial e resultado explícito de revisão na cobertura. Revisado: 55 testes direcionados, 7.614 testes Core/Members completos e tipos completos passaram. O ponto público de exportação do Core também foi corrigido na revisão. Ligação com produtor SQL e normalizador V3/leitor de execução permanece nos blocos seguintes. Recibo `MP-13-contrato-de-fonte-indisponivel.md`.
 - [ ] Projeção SQL limitada, preflight de quantidade/bytes, salvamento do alerta/dinheiro com cabeça/outbox indisponíveis e guards de writer anterior. SQL descartável, concorrência e rollback. Revisar.
 - [ ] Normalizador V3/política V7, recusa de produtor anterior, fonte independente preservada e invalidação de época/outbox. Conferir com SQL/Redis e tipos dos pacotes afetados. Revisar.
 - [ ] Matriz de limites, testes completos apropriados, recibo e atualização dos planos. Só então concluir o bloco 4 e retornar à entrega 5/primeira concessão. A revisão completa das 64 tarefas continua obrigatória.

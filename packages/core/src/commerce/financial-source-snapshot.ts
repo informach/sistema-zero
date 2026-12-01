@@ -9,6 +9,12 @@ import { PurchaseContractReferenceSchema } from './purchase-contract-reference'
 export const FINANCIAL_SOURCE_CAPTURE_LIMIT = 4096
 export const FINANCIAL_SOURCE_MAX_BYTES = 2 * 1024 * 1024
 export const FINANCIAL_SOURCE_CHANGED_EVENT = 'entitlement_source.changed'
+export const FINANCIAL_SOURCE_UNAVAILABLE_REASONS = [
+  'PROVIDER_REVIEW_HISTORY_LIMIT',
+  'CAPTURE_LIMIT',
+  'SOURCE_BYTES_LIMIT',
+] as const
+export type FinancialSourceUnavailableReason = (typeof FINANCIAL_SOURCE_UNAVAILABLE_REASONS)[number]
 /** Injected only by the verified payments-webhook boundary; never an input identity. */
 export const PAYMENTS_SOURCE_CONSUMER_HEADER = 'x-payments-source-consumer-id'
 const version = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
@@ -43,6 +49,8 @@ export const FinancialSourceFactsSchema = z
     billingIntervalMonths: z.number().int().positive().max(2147483647).nullable(),
     renewalStoppedAt: instant.nullable(),
     purchaseContract: PurchaseContractReferenceSchema.nullable(),
+    /** An unavailable set is not an authoritative empty set. No default preserves historical hashes. */
+    unavailable: z.enum(FINANCIAL_SOURCE_UNAVAILABLE_REASONS).optional(),
     captures: z
       .array(
         z.strictObject({
@@ -62,6 +70,12 @@ export const FinancialSourceFactsSchema = z
       .max(FINANCIAL_SOURCE_CAPTURE_LIMIT),
   })
   .superRefine((facts, ctx) => {
+    if (facts.unavailable && facts.captures.length !== 0)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['captures'],
+        message: 'Fonte indisponível não aceita um conjunto parcial de capturas.',
+      })
     const ids = new Set<string>()
     const providerIds = new Set<string>()
     for (const [index, capture] of facts.captures.entries()) {
@@ -135,6 +149,7 @@ export const FinancialSourceFactsSchema = z
       )
         ctx.addIssue({ code: 'custom', message: 'Fonte avulsa não corresponde às suas capturas.' })
       if (
+        !facts.unavailable &&
         (facts.status === 'PAID' || facts.status === 'REFUNDED') &&
         (facts.captures.length !== 1 || facts.captures[0]?.state !== facts.status)
       )

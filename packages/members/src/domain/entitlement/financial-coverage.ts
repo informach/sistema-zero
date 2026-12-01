@@ -1,5 +1,6 @@
 import {
   FinancialSourceSnapshotSchema,
+  type FinancialSourceUnavailableReason,
   PurchasedAccessPolicySchema,
 } from '@sistemazero/core/commerce'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
@@ -27,7 +28,7 @@ export interface FinancialCoverageWindow {
   endsAt: string | null
   paymentIds: string[]
 }
-export type FinancialCoverageReviewReason =
+export type FinancialCaptureReviewReason =
   | 'LEDGER_UNCONFIRMED'
   | 'PAYMENT_TIME_UNAVAILABLE'
   | 'PERIOD_UNAVAILABLE'
@@ -38,6 +39,11 @@ export type FinancialCoverageReviewReason =
   | 'PROVIDER_MANUAL_SETTLEMENT'
   | 'PROVIDER_CONTESTED'
   | 'PROVIDER_REFUND_OBSERVED'
+
+export type FinancialCoverageReviewReason = FinancialCaptureReviewReason | 'SOURCE_UNAVAILABLE'
+export type FinancialCoverageReview =
+  | { paymentId: string; reason: FinancialCaptureReviewReason }
+  | { paymentId: null; reason: 'SOURCE_UNAVAILABLE'; unavailable: FinancialSourceUnavailableReason }
 
 const providerReviewReasons = {
   MANUAL_SETTLEMENT: 'PROVIDER_MANUAL_SETTLEMENT',
@@ -57,7 +63,7 @@ export interface FinancialCoverage {
   source: { kind: 'purchase' | 'subscription'; id: string }
   sourceVersion: number
   windows: FinancialCoverageWindow[]
-  review: { paymentId: string; reason: FinancialCoverageReviewReason }[]
+  review: FinancialCoverageReview[]
 }
 export interface FinancialCaptureCoverage extends Omit<FinancialCoverage, 'windows'> {
   captures: {
@@ -114,8 +120,16 @@ export function normalizeFinancialCaptures(
     review: [],
   }
   const capturedAt = Date.parse(snapshot.capturedAt)
+  if (facts.unavailable) {
+    result.review.push({
+      paymentId: null,
+      reason: 'SOURCE_UNAVAILABLE',
+      unavailable: facts.unavailable,
+    })
+    return result
+  }
   for (const capture of facts.captures) {
-    const review = (reason: FinancialCoverageReviewReason) =>
+    const review = (reason: FinancialCaptureReviewReason) =>
       result.review.push({ paymentId: capture.paymentId, reason })
     if (!capture.ledgerConfirmed) {
       review('LEDGER_UNCONFIRMED')

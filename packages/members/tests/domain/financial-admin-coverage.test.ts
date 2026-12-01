@@ -133,6 +133,16 @@ function resolved(f: ReturnType<typeof fixture>) {
   return result
 }
 
+test.each([
+  'PROVIDER_REVIEW_HISTORY_LIMIT',
+  'CAPTURE_LIMIT',
+  'SOURCE_BYTES_LIMIT',
+] as const)('administrative financial scoping retains %s as review instead of confirmed zero money', (reason) => {
+  const f = fixture()
+  f.snapshot.facts.unavailable = reason
+  expect(f.resolve()).toEqual({ status: 'review', reason: 'financial-captures-unresolved' })
+})
+
 test('confirmed capture identity and paidAt survive until administrative scoping, before union', () => {
   const f = fixture(),
     first = f.capture(1, 1, 20),
