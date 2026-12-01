@@ -7,6 +7,11 @@ export {
   FINANCIAL_PURCHASE_DELIVERY_MAX_BYTES,
   FinancialPurchaseDeliverySchema,
 } from './financial-purchase-delivery'
+export type { FinancialPurchaseGrant } from './financial-purchase-grant'
+export {
+  FINANCIAL_PURCHASE_GRANT_MAX_BYTES,
+  FinancialPurchaseGrantSchema,
+} from './financial-purchase-grant'
 
 export type {
   FinancialSourceFacts,
