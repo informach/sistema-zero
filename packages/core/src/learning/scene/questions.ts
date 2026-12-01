@@ -121,36 +121,13 @@ export const SCENE_PREDICTION_CONTEXTS: Record<SceneId, LearningPredictionContex
     explanation:
       'Nesta experiência, você move um marcador entre -12 e 0 e observa a resposta de uma comparação com -9.',
   },
-  'unique-names': {
-    label: 'Um nome para cada coisa',
-    explanation:
-      'Nesta experiência, os blocos procuram o nome nave. Você muda quem o cria e escolhe o nome da folha.',
-  },
-  'motion-amount': {
-    label: 'A diferença entre dois quadros',
-    explanation:
-      'Nesta experiência, dois desenhos da pedra alternam na Prévia. Você escolhe o quanto uma cratera e o corpo mudam de lugar.',
-  },
-  'two-clocks': {
-    label: 'Nascimento e giro',
-    explanation:
-      'Nesta experiência, um relógio cria pedras e outro troca o desenho de cada pedra. Você mexe em cada ritmo separadamente.',
-  },
+
   'copy-vs-original': {
     label: 'Um arquivo entre dois jogos',
     explanation:
       'Nesta experiência, você exporta um jogo da aula e importa o arquivo no Estúdio. Depois pode mudar cada lado separadamente.',
   },
-  'published-copy': {
-    label: 'O projeto e o Mural',
-    explanation:
-      'Nesta experiência, Publicar cria uma cópia do jogo no Mural. O projeto continua com você para mudar.',
-  },
-  'same-rules-new-skin': {
-    label: 'As regras e os desenhos do mesmo jogo',
-    explanation:
-      'Nesta experiência, você troca os desenhos de um jogo sem mudar suas regras. Depois desliga uma regra e joga de novo.',
-  },
+
   coordinates: {
     label: 'Os números x e y',
     explanation:
@@ -171,31 +148,7 @@ export const SCENE_PREDICTION_CONTEXTS: Record<SceneId, LearningPredictionContex
     explanation:
       'Nesta experiência, vamos observar o que acontece quando o jogo desenha de novo em cada quadro.',
   },
-  frames: {
-    label: 'Os quadros da animação',
-    explanation:
-      'Nesta experiência, vamos olhar os quadros de uma animação antes de deixar a prévia tocar.',
-  },
-  'onion-skin': {
-    label: 'O fantasma da animação',
-    explanation:
-      'Nesta experiência, vamos usar o fantasma que deixa um quadro antigo aparecer junto do quadro atual.',
-  },
-  symmetry: {
-    label: 'O espelho do desenho',
-    explanation:
-      'Nesta experiência, vamos usar um espelho para copiar um traço para o outro lado do desenho.',
-  },
-  'pixel-vector': {
-    label: 'A lupa das pedras',
-    explanation:
-      'Nesta experiência, vamos aproximar duas pedras para comparar como cada uma fica de perto.',
-  },
-  'sheet-vs-sprite': {
-    label: 'O recorte da folha de sprites',
-    explanation:
-      'Nesta experiência, vamos escolher um pedaço de uma folha de desenhos para colocar no jogo.',
-  },
+
   world: {
     label: 'Bastidores e tela do jogo',
     explanation:
@@ -321,105 +274,13 @@ export const SCENE_PREDICTION_CONTEXTS: Record<SceneId, LearningPredictionContex
     explanation:
       'Nesta experiência, vamos comparar para onde o personagem vai quando a velocidade muda.',
   },
-  'hold-vs-press': {
-    label: 'A tecla apertada e segurada',
-    explanation:
-      'Nesta experiência, vamos comparar apertar uma tecla uma vez com manter a mesma tecla segurada.',
-  },
+
   variable: {
     label: 'A caixa que guarda um número',
     explanation:
       'Nesta experiência, vamos observar uma caixa que guarda um número e muda durante o jogo.',
   },
-  'group-loop': {
-    label: 'O grupo de inimigos',
-    explanation:
-      'Nesta experiência, vamos observar como o jogo passa por cada inimigo de um grupo.',
-  },
-  'enemy-type': {
-    label: 'O tipo de inimigo',
-    explanation:
-      'Nesta experiência, vamos escolher um tipo de inimigo e observar o que os novos inimigos recebem.',
-  },
-  camera: {
-    label: 'A câmera do jogo',
-    explanation:
-      'Nesta experiência, vamos observar como a câmera mostra só uma parte de um mundo maior.',
-  },
-  contact: {
-    label: 'O contato entre objetos',
-    explanation:
-      'Nesta experiência, vamos observar o que o jogo percebe quando dois objetos encostam.',
-  },
-  cooldown: {
-    label: 'O tempo de espera',
-    explanation:
-      'Nesta experiência, vamos observar o tempo que o jogo espera antes de deixar uma ação acontecer de novo.',
-  },
-  aim: {
-    label: 'A mira',
-    explanation:
-      'Nesta experiência, vamos apontar uma mira para descobrir o que ela consegue alcançar.',
-  },
-  diagonal: {
-    label: 'O movimento na diagonal',
-    explanation:
-      'Nesta experiência, vamos comparar um movimento reto com um movimento que vai para dois lados ao mesmo tempo.',
-  },
-  tilemap: {
-    label: 'O mapa de quadradinhos',
-    explanation:
-      'Nesta experiência, vamos observar como letras em um mapa viram partes do cenário do jogo.',
-  },
-  pool: {
-    label: 'A caixa de objetos prontos',
-    explanation:
-      'Nesta experiência, vamos observar como o jogo guarda e reaproveita objetos que não estão na tela.',
-  },
-  'entity-state': {
-    label: 'O estado de um personagem',
-    explanation:
-      'Nesta experiência, vamos observar como um personagem muda de estado durante o jogo.',
-  },
-  'delta-time': {
-    label: 'O tempo entre os quadros',
-    explanation:
-      'Nesta experiência, vamos comparar como dois computadores podem deixar o jogo andar no mesmo ritmo.',
-  },
-  'circle-collision': {
-    label: 'Dois círculos que encostam',
-    explanation:
-      'Nesta experiência, vamos observar a distância entre dois círculos para descobrir quando eles encostam.',
-  },
-  'axis-z': {
-    label: 'O eixo z',
-    explanation:
-      'Nesta experiência, vamos usar o eixo z para escolher se algo fica mais perto ou mais longe.',
-  },
-  'camera-3d': {
-    label: 'A câmera em três dimensões',
-    explanation:
-      'Nesta experiência, vamos girar uma câmera para observar o mesmo objeto por lados diferentes.',
-  },
-  mesh: {
-    label: 'A malha do objeto',
-    explanation:
-      'Nesta experiência, vamos observar os pontos e as linhas que formam um objeto em três dimensões.',
-  },
-  'pick-ray': {
-    label: 'O raio da mira',
-    explanation:
-      'Nesta experiência, vamos apontar um raio para descobrir qual objeto ele alcança primeiro.',
-  },
-  'fill-stroke': {
-    label: 'Preenchimento e contorno',
-    explanation: 'Nesta experiência, vamos comparar o miolo e a borda de um mesmo desenho.',
-  },
-  shading: {
-    label: 'Luz e sombra',
-    explanation:
-      'Nesta experiência, vamos observar como luz e sombra mudam a aparência de uma forma.',
-  },
+
   'score-goal': {
     label: 'O placar e a placa da meta',
     explanation:
@@ -597,82 +458,7 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
         'Com o igual, a pergunta só diz sim no -9 exato. A base começa no -5, então a resposta é não já na primeira vez e ela fica parada.',
     },
   },
-  'unique-names': {
-    prediction: {
-      prompt: 'Os dois blocos vão criar o nome nave. O que acontece?',
-      choices: [
-        {
-          id: 'substitui',
-          label: 'O segundo substitui o primeiro',
-          shows: 'O nome “nave” já foi criado neste trecho; escolha um nome diferente.',
-        },
-        { id: 'aviso', label: 'O Estúdio pede um nome diferente' },
-      ],
-      correctChoiceId: 'aviso',
-      revealOn: 'clash',
-    },
-    explain: {
-      prompt: 'No seu jogo, o sprite já se chama nave. Que nome dar para a folha de quadros dele?',
-      choices: [
-        { id: 'folha', label: 'folha-nave, um nome só dela' },
-        { id: 'nave', label: 'nave, porque é o desenho da nave' },
-      ],
-      correctChoiceId: 'folha',
-      explanation:
-        'Quando dois blocos criam o mesmo nome no mesmo trecho, o Estúdio para e pede um nome diferente. Por isso a folha recebe o nome dela e a nave continua com o nome dela.',
-    },
-  },
-  'motion-amount': {
-    prediction: {
-      prompt: 'Os dois quadros são iguais. O que a Prévia mostra?',
-      choices: [
-        {
-          id: 'gira',
-          label: 'Uma pedra girando',
-          shows: 'Trocar depressa dois desenhos iguais não faz movimento nenhum.',
-        },
-        { id: 'parada', label: 'Uma pedra parada' },
-      ],
-      correctChoiceId: 'parada',
-      revealOn: 'no-change',
-    },
-    explain: {
-      prompt: 'Você quer que a sua pedra pareça rolando. O que muda no segundo quadro?',
-      choices: [
-        { id: 'detalhe', label: 'Uma cratera e uma ponta do fogo, um pouquinho' },
-        { id: 'corpo', label: 'A pedra inteira, para um canto bem diferente' },
-      ],
-      correctChoiceId: 'detalhe',
-      explanation:
-        'O olho lê rolagem quando o corpo fica no lugar e os detalhes andam um pouco. Quando o corpo inteiro muda de lugar, o olho lê um pulo.',
-    },
-  },
-  'two-clocks': {
-    prediction: {
-      prompt: 'Se as pedras nascerem mais juntas, o giro de cada uma fica mais rápido?',
-      choices: [
-        {
-          id: 'sim',
-          label: 'Fica, porque é o mesmo relógio',
-          shows:
-            'Nasceram mais pedras, mas o número de desenhos por segundo de cada uma ficou em 8.',
-        },
-        { id: 'nao', label: 'Não, o giro continua igual' },
-      ],
-      correctChoiceId: 'nao',
-      revealOn: 'more-rocks',
-    },
-    explain: {
-      prompt: 'Onde encaixar o bloco que manda a pedra girar?',
-      choices: [
-        { id: 'depois', label: 'Logo depois do bloco que cria a pedra, dentro do mesmo relógio' },
-        { id: 'inicio', label: 'Uma vez só, no Ao iniciar' },
-      ],
-      correctChoiceId: 'depois',
-      explanation:
-        'A pedra só existe depois de nascer. O bloco de animar precisa estar logo depois do de criar, dentro do mesmo relógio, para alcançar cada pedra nova.',
-    },
-  },
+
   'copy-vs-original': {
     prediction: {
       prompt:
@@ -699,58 +485,7 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
         'O arquivo levou uma cópia. Depois de importar, são dois jogos separados: cada um guarda o que você fizer nele.',
     },
   },
-  'published-copy': {
-    prediction: {
-      prompt:
-        'Depois de publicar, você troca a cor da nave no seu projeto. O que acontece com a do Mural?',
-      choices: [
-        {
-          id: 'junto',
-          label: 'Ela troca de cor junto',
-          shows: 'A do Mural é uma cópia. Ela ficou como estava quando você publicou.',
-        },
-        { id: 'antes', label: 'Ela continua com a cor de antes' },
-      ],
-      correctChoiceId: 'antes',
-      revealOn: 'only-project',
-    },
-    explain: {
-      prompt:
-        'Uma semana depois de publicar, você melhora o seu jogo. Como o Mural passa a mostrar a versão nova?',
-      choices: [
-        { id: 'de-novo', label: 'Publicando de novo' },
-        { id: 'sozinho', label: 'Sozinho, assim que você salva' },
-      ],
-      correctChoiceId: 'de-novo',
-      explanation:
-        'Publicar tira uma cópia do jogo naquele momento. Para mostrar a versão nova, você publica de novo: o Mural ganha outro cartão, e a publicação anterior continua lá.',
-    },
-  },
-  'same-rules-new-skin': {
-    prediction: {
-      prompt: 'Trocando a nave por um carrinho, o que muda no jogo?',
-      choices: [
-        { id: 'desenho', label: 'O desenho, e as regras continuam' },
-        {
-          id: 'regras',
-          label: 'As regras também, porque é outro jogo',
-          shows: 'Nenhuma regra apagou. O que mudou foram os desenhos.',
-        },
-      ],
-      correctChoiceId: 'desenho',
-      revealOn: 'skin-only',
-    },
-    explain: {
-      prompt: 'Um criador trocou a nave por um carrinho e tirou o tiro. O que ele mudou?',
-      choices: [
-        { id: 'tema', label: 'Só o tema, porque ele só trocou desenho' },
-        { id: 'ambos', label: 'O tema e também a mecânica, porque uma regra saiu' },
-      ],
-      correctChoiceId: 'ambos',
-      explanation:
-        'Trocar desenho muda o tema. Tirar, pôr ou mudar uma regra muda a mecânica. Dá para fazer uma sem a outra, e dá para fazer as duas.',
-    },
-  },
+
   'once-vs-always': {
     prediction: {
       prompt: 'Uma ficha em Ao iniciar age quantas vezes quando o jogo começa?',
@@ -882,148 +617,6 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
   },
 
   /* ── Desenho e animação ──────────────────────────────────────────────────────────────────── */
-  frames: {
-    prediction: {
-      // ⚠️⚠️ Lote 5 do Raio-X: a pergunta é sobre o fogo que PULSA rápido, e a resposta aparece quando
-      // a prévia rápida para. Ids novos: "Com a troca ligada" perguntava outra coisa.
-      prompt: 'Quando o fogo pulsa rápido, o que está na tela?',
-      choices: [
-        {
-          id: 'misturados',
-          label: 'Os dois quadros misturados',
-          shows: 'Quando a prévia rápida parou, ficou um quadro só na tela.',
-        },
-        { id: 'um-de-cada-vez', label: 'Um quadro de cada vez' },
-      ],
-      correctChoiceId: 'um-de-cada-vez',
-      revealOn: 'paused-one',
-    },
-    explain: {
-      prompt: 'Duplicar o quadro já basta para o fogo parecer pulsar?',
-      choices: [
-        { id: 'mudar', label: 'É preciso mudar o fogo num dos dois quadros.' },
-        { id: 'iguais', label: 'Sim, dois desenhos iguais trocando depressa já pulsam.' },
-      ],
-      correctChoiceId: 'mudar',
-      explanation:
-        'Com dois quadros iguais, a prévia troca sem mudar a imagem. O fogo só pulsa quando os quadros mostram fogos diferentes.',
-    },
-  },
-  'onion-skin': {
-    prediction: {
-      // ⚠️⚠️ Lote 5: o que muda entre os quadros é o FOGO. Ids novos: "o passo" era outra pergunta.
-      prompt:
-        'No quadro 2 só aparece o fogo novo. Dá para saber se ele ficou maior que o do quadro 1?',
-      choices: [
-        // ⚠️ Sem a justificativa (full review de experiência, B8): "o fogo 1 não está na tela" entregava a
-        // certa pelo jeito de escrever. Mesmo sentido, mesmos ids.
-        { id: 'nao-da', label: 'Não dá para saber' },
-        {
-          id: 'olhar',
-          label: 'Dá, é só olhar o fogo 2',
-          // ⚠️ "Tracejado" (consertos do review da onda B do lote 5, A2): o fantasma é o contorno do fogo
-          // 1 por cima do fogo 2, e não um fogo clarinho por baixo.
-          shows:
-            'Com o fantasma ligado, o fogo 1 apareceu tracejado. Sem o fantasma, o fogo 1 não aparecia.',
-        },
-      ],
-      correctChoiceId: 'nao-da',
-      revealOn: 'ghost-on',
-    },
-    explain: {
-      prompt: 'Para que serve o fantasma do quadro anterior?',
-      choices: [
-        { id: 'aparecer', label: 'Para aparecer no jogo junto com o desenho.' },
-        { id: 'comparar', label: 'Para comparar sem precisar decorar.' },
-      ],
-      correctChoiceId: 'comparar',
-      explanation:
-        'O fantasma só ajuda quem desenha a comparar, não é parte do jogo. Ele deixa você ver o fogo de antes e o de agora juntos.',
-    },
-  },
-  symmetry: {
-    prediction: {
-      // ⚠️⚠️ Lote 5: o espelho do Pinta, no meio. "Um, só que mais grosso" era o que o desenho
-      // mostrava de verdade quando o traço encostava no eixo. Ids novos: a pergunta mudou.
-      prompt:
-        'Você pinta a asa do lado esquerdo com o Espelho lado a lado ligado. Onde aparece a outra asa?',
-      choices: [
-        {
-          id: 'grudada',
-          label: 'Grudada na primeira, deixando a asa mais grossa',
-          shows: 'A outra asa apareceu do outro lado do meio, virada.',
-        },
-        { id: 'outro-lado', label: 'Do outro lado do meio, virada' },
-      ],
-      correctChoiceId: 'outro-lado',
-      revealOn: 'two-sides',
-    },
-    explain: {
-      prompt: 'Com o Espelho lado a lado ligado, o que aparece dos dois lados?',
-      choices: [
-        { id: 'tracos', label: 'O que você pinta com o Lápis, com a Linha e com a Borracha.' },
-        { id: 'tudo', label: 'Tudo, inclusive o que você enche com o Balde de tinta.' },
-      ],
-      correctChoiceId: 'tracos',
-      explanation:
-        'O espelho copia os traços enquanto você pinta. O Balde preenche uma região só, mesmo com o espelho ligado.',
-    },
-  },
-  'pixel-vector': {
-    prediction: {
-      // ⚠️ O erro típico é o de quem amplia foto: achar que TODA borda vira degrau de perto.
-      // ⚠️ Lote 5: revela em `stairs`, com as duas pedras na MESMA lupa a partir de 3.
-      prompt: 'Se você aproximar muito, o que acontece com as bordas?',
-      choices: [
-        { id: 'so-pixel', label: 'Só a de pixel vira degraus' },
-        {
-          id: 'as-duas',
-          label: 'As duas viram degraus',
-          shows: 'De perto, a borda da pedra de vetor continuou lisa.',
-        },
-      ],
-      correctChoiceId: 'so-pixel',
-      revealOn: 'stairs',
-    },
-    explain: {
-      prompt: 'Qual é a diferença entre as duas pedras?',
-      choices: [
-        // ⚠️ "A cor e o tamanho" era espantalho: as duas pedras têm a mesma cor. Id novo: outro sentido.
-        { id: 'menores', label: 'A de vetor é feita de quadradinhos bem menores.' },
-        { id: 'como', label: 'Como cada uma é guardada: quadradinhos ou pontos e curvas.' },
-      ],
-      correctChoiceId: 'como',
-      explanation:
-        'Uma é feita de quadradinhos, e aproximar mostra os quadradinhos. A outra guarda os pontos e as curvas, e é refeita do tamanho que precisar.',
-    },
-  },
-  'sheet-vs-sprite': {
-    prediction: {
-      // ⚠️⚠️ Lote 5: a demonstração da Aula 6 já respondia "a folha muda?" e a experimentação fazia a
-      // mesma pergunta. A do modelo agora é a da largura do recorte. Ids novos.
-      prompt: 'Os quadros da nave têm 32 de largura. Com um recorte de 16, o que aparece no jogo?',
-      choices: [
-        { id: 'metade', label: 'Metade da nave, esticada' },
-        {
-          id: 'inteira',
-          label: 'A nave inteira, menor',
-          shows: 'Com o recorte de 16, o jogo mostrou só metade da nave, esticada.',
-        },
-      ],
-      correctChoiceId: 'metade',
-      revealOn: 'crop-half',
-    },
-    explain: {
-      prompt: 'Por que o recorte da folha da nave precisa ter 32 de largura?',
-      choices: [
-        { id: 'jogo', label: 'Porque a nave aparece com 32 no jogo.' },
-        { id: 'quadro', label: 'Porque cada quadro da folha tem 32 de largura.' },
-      ],
-      correctChoiceId: 'quadro',
-      explanation:
-        'A folha tem dois quadros de 32 lado a lado. Um recorte de 32 pega um quadro inteiro; o tamanho no jogo é escolhido à parte.',
-    },
-  },
 
   /* ── O mundo do jogo ─────────────────────────────────────────────────────────────────────── */
   world: {
@@ -1059,12 +652,12 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
       // não flexiona o que vem depois de "for".
       prompt: 'Na ordem de desenhar, o Dino vem DEPOIS da floresta. Onde o Dino aparece?',
       choices: [
+        { id: 'frente', label: 'Na frente da floresta' },
         {
           id: 'atras',
           label: 'Atrás da floresta',
           shows: 'O Dino ficou na frente da floresta.',
         },
-        { id: 'frente', label: 'Na frente da floresta' },
       ],
       correctChoiceId: 'frente',
       revealOn: 'front',
@@ -1201,7 +794,6 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
     prediction: {
       prompt: 'Um cacto sai pela esquerda da tela. E agora?',
       choices: [
-        { id: 'fica', label: 'Continua no grupo, fora da vista' },
         {
           id: 'some',
           label: 'Some do jogo',
@@ -1210,6 +802,7 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
           // desenho dos bastidores, e não os números da faixa.
           shows: 'Os cactos que saíram foram para a prateleira dos bastidores.',
         },
+        { id: 'fica', label: 'Continua no grupo, fora da vista' },
       ],
       correctChoiceId: 'fica',
       revealOn: 'invisible-stored',
@@ -1748,37 +1341,7 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
         'A cada quadro o jogo faz posição mais velocidade. Por isso zero não move o Dino, e o sinal decide para que lado anda.',
     },
   },
-  'hold-vs-press': {
-    prediction: {
-      // ⚠️⚠️ Lote 5 do Raio-X (G5): sobre COMO a raquete de cima anda com a tecla segurada, e não sobre
-      // quanto anda ("anda mais?" dependia de quantas vezes ela apertava). Ids novos: mudou de sentido.
-      prompt: 'Você vai segurar a tecla e contar até três. O que a raquete de cima faz?',
-      choices: [
-        { id: 'um-passo', label: 'Dá um passo só' },
-        {
-          id: 'anda-junto',
-          label: 'Anda o tempo todo, igual à de baixo',
-          shows: 'Com a tecla segurada, a de cima deu um passo só e a de baixo continuou andando.',
-        },
-      ],
-      correctChoiceId: 'um-passo',
-      revealOn: 'while-held',
-    },
-    explain: {
-      prompt: 'Por que as duas raquetes pararam em lugares diferentes?',
-      choices: [
-        { id: 'rapida', label: 'A raquete de baixo é mais rápida.' },
-        {
-          id: 'tipo',
-          label:
-            'A de cima escuta o momento do aperto. A de baixo pergunta em todo quadro se a tecla está apertada.',
-        },
-      ],
-      correctChoiceId: 'tipo',
-      explanation:
-        'O aperto acontece uma vez só. A pergunta "está apertada?" é feita de novo em todo quadro, e por isso a de baixo anda enquanto você segura.',
-    },
-  },
+
   variable: {
     prediction: {
       // ⚠️ "com a tela desligada" era a metáfora errada: quem fica desligado é o MOSTRAR.
@@ -1791,12 +1354,12 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
       prompt:
         'Imagine: a caixa pontos guarda 0. Um acerto soma 1, com Mostrar placar desligado. Quanto a caixa guarda?',
       choices: [
+        { id: 'um', label: '1' },
         {
           id: 'zero',
           label: '0, porque ninguém viu',
           shows: 'O número da caixa mudou, mesmo sem aparecer na tela.',
         },
-        { id: 'um', label: '1' },
       ],
       correctChoiceId: 'um',
       revealOn: 'changed-hidden',
@@ -1812,526 +1375,9 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
         'O valor existe guardado, muda sem ninguém ver, e mostrar só copia para a tela o que já estava lá.',
     },
   },
-  'group-loop': {
-    prediction: {
-      // ⚠️⚠️ Lote 5 do Raio-X (G5): as distâncias são parecidas e ficam escondidas até medir, então
-      // "o primeiro já serve" deixa de ser óbvio de descartar.
-      prompt:
-        'Os cactos parecem estar à mesma distância da torre. Dá para achar o mais perto medindo um cacto só?',
-      choices: [
-        {
-          id: 'primeiro',
-          label: 'Sim, medir um já basta',
-          shows: 'Os três números eram parecidos, e só comparando os três deu para achar o menor.',
-        },
-        { id: 'todos', label: 'Não, é preciso medir o grupo inteiro' },
-      ],
-      correctChoiceId: 'todos',
-      revealOn: 'nearest',
-    },
-    explain: {
-      prompt: 'O que o laço faz?',
-      choices: [
-        // ⚠️ "Sabe de antemão qual é o mais perto" era espantalho; o atalho de verdade é parar no
-        // primeiro.
-        { id: 'primeiro', label: 'Olha só o primeiro cacto do grupo e para.' },
-        { id: 'percorre', label: 'Passa por todos do grupo para poder comparar.' },
-      ],
-      correctChoiceId: 'percorre',
-      explanation:
-        'Não dá para escolher o menor sem ver todos. O laço mede o grupo inteiro em todo quadro, e por isso a escolha muda quando outro chega mais perto.',
-    },
-  },
-  'enemy-type': {
-    prediction: {
-      // ⚠️ "cada cacto que já nasceu" (review do lote 2): "os três" e "todos" não passam pelo elenco.
-      prompt:
-        'Três cactos já estão andando. Você muda a velocidade na ficha. O que acontece com cada cacto que já nasceu?',
-      choices: [
-        {
-          id: 'novos',
-          label: 'Só muda quem nascer depois',
-          // ⚠️ "mudou junto com a ficha" (consertos do review da onda B do lote 5): o palpite também volta
-          // quando a criança muda só a VIDA, e "passou a andar com o número novo" era falso ali.
-          shows: 'Cada cacto que já andava mudou junto com a ficha, no mesmo quadro.',
-        },
-        { id: 'todos', label: 'Todo cacto que já nasceu muda junto' },
-      ],
-      correctChoiceId: 'todos',
-      revealOn: 'all-change',
-    },
-    explain: {
-      // ⚠️⚠️ Pergunta pela DIFERENÇA (consertos do review da onda B do lote 5, T3). A chave da cópia só
-      // abre depois de `all-change`, então `copied` é sempre a última meta e a pergunta chega com a cópia
-      // LIGADA: "Por que cada cacto mudou junto com a ficha?" tinha na tela a resposta errada ("guarda a
-      // própria cópia"). Ids novos: a pergunta mudou de sentido.
-      prompt: 'Qual é a diferença entre ler a ficha e copiar a ficha ao nascer?',
-      choices: [
-        {
-          id: 'muda-junto',
-          label:
-            'Quem lê a ficha muda junto com ela. Quem copiou ao nascer fica com o número de quando nasceu.',
-        },
-        { id: 'mais-rapido', label: 'Quem copiou ao nascer anda mais rápido que os outros.' },
-      ],
-      correctChoiceId: 'muda-junto',
-      // ⚠️⚠️ Lote 5 do Raio-X: as DUAS regras, e a ponte com a `acceleration` do Corre Dino, em que os
-      // cactos que já andavam guardam a velocidade que receberam.
-      explanation:
-        'Os números moram na ficha, e quem lê a ficha em todo quadro vê o número novo. Quem copia ao nascer guarda o número daquele instante, como na aceleração do Corre Dino.',
-    },
-  },
-  camera: {
-    prediction: {
-      prompt:
-        'A câmera está parada. O Dino anda até a bandeira, lá no fim do mundo. Onde o Dino aparece na tela?',
-      choices: [
-        { id: 'fora', label: 'Fora da tela' },
-        {
-          id: 'meio',
-          label: 'No meio da tela',
-          shows: 'Sem a câmera, o Dino saiu da tela, e só a seta mostrou para onde foi.',
-        },
-      ],
-      correctChoiceId: 'fora',
-      revealOn: 'lost',
-    },
-    explain: {
-      prompt: 'O que a câmera é, dentro do jogo?',
-      choices: [
-        { id: 'janela', label: 'Uma janela que mostra um pedaço do mundo.' },
-        { id: 'tamanho', label: 'O tamanho total do mundo.' },
-      ],
-      correctChoiceId: 'janela',
-      explanation:
-        'O mundo é maior que a tela o tempo todo. A câmera escolhe qual pedaço aparece, e é por isso que ela precisa seguir o Dino.',
-    },
-  },
-  contact: {
-    prediction: {
-      // ⚠️⚠️ Lote 5 do Raio-X (G5): corações, e a regra de CIMA nomeada ("está encostando?"): as duas
-      // pistas ficam à vista durante o palpite.
-      prompt:
-        'O cacto encosta e fica parado ali. Com a regra "está encostando?", quantos corações o Dino perde?',
-      choices: [
-        { id: 'muitas', label: 'Um a cada quadro, sem parar' },
-        {
-          id: 'uma',
-          label: 'Um só',
-          shows: 'Na pista de cima, saiu um coração a cada quadro.',
-        },
-      ],
-      correctChoiceId: 'muitas',
-      revealOn: 'drain',
-    },
-    explain: {
-      prompt: 'Qual é a diferença entre as duas regras do jogo?',
-      choices: [
-        {
-          id: 'quando',
-          label:
-            '"Está encostando?" é respondida em todo quadro. "Começar a encostar" só no instante em que encosta.',
-        },
-        // ⚠️ "Uma delas é mais precisa" ninguém escolhe. O erro típico é ligar o acontecimento à
-        // velocidade de quem chega.
-        { id: 'rapido', label: '"Começar a encostar" só funciona se o cacto vier rápido.' },
-      ],
-      correctChoiceId: 'quando',
-      explanation:
-        'A pergunta "está encostando?" é feita em todo quadro, então cobra em todo quadro. "Começar a encostar" acontece uma vez, e só volta a valer depois de afastar.',
-    },
-  },
-  cooldown: {
-    prediction: {
-      prompt:
-        // ⚠️ "Imagine" (full review de experiência, M5): a faixa de abertura diz "recarga: nenhuma".
-        'Imagine a recarga em 1 segundo. Você aperta Atirar três vezes bem rápido. Quantos tiros saem?',
-      choices: [
-        {
-          id: 'tres',
-          label: 'Os três, um atrás do outro',
-          // ⚠️ "o aperto seguinte": o palpite volta na PRIMEIRA recusa, com um aperto só recusado.
-          shows: 'Saiu 1 tiro, e o aperto seguinte não virou tiro.',
-        },
-        { id: 'um', label: 'Só um' },
-      ],
-      correctChoiceId: 'um',
-      revealOn: 'waiting',
-    },
-    explain: {
-      prompt: 'Para que serve a recarga?',
-      choices: [
-        { id: 'forca', label: 'Para deixar o tiro mais forte.' },
-        { id: 'espera', label: 'Para fazer o jogo ESPERAR entre um tiro e o outro.' },
-      ],
-      correctChoiceId: 'espera',
-      explanation:
-        'Durante a recarga, o aperto não vira tiro e não fica guardado para depois. É assim que o jogo faz o tiro esperar a vez.',
-    },
-  },
-  aim: {
-    prediction: {
-      // ⚠️⚠️ Lote 5 do Raio-X (G5): sobre o CAMINHO do tiro com a mira desligada. Ids novos: mudou de
-      // sentido (antes: "o tiro passa a ir atrás do alvo sozinho?").
-      prompt: 'O alvo está lá embaixo e a mira está desligada. Para onde vai o tiro?',
-      choices: [
-        {
-          id: 'alvo',
-          label: 'Direto no alvo',
-          shows: 'Sem a mira, o tiro foi reto e passou longe do alvo.',
-        },
-        { id: 'reto', label: 'Reto para a frente' },
-      ],
-      correctChoiceId: 'reto',
-      revealOn: 'straight-miss',
-    },
-    explain: {
-      // ⚠️ A errada antiga ("virar o desenho na direção do alvo") é o que faz o bloco "Apontar o
-      // sprite para…" do Jogo 2D: a pergunta marcava como erro um bloco que a criança vai usar.
-      prompt: 'O que a mira usa para o tiro acertar?',
-      choices: [
-        { id: 'seta', label: 'A direção de quem atira até o alvo.' },
-        { id: 'distancia', label: 'A distância até o alvo.' },
-      ],
-      correctChoiceId: 'seta',
-      explanation:
-        'A mira acha a seta entre dois pontos, e o tiro anda por ela. O bloco "Apontar o sprite para…" usa essa mesma seta para virar o desenho.',
-    },
-  },
-  diagonal: {
-    prediction: {
-      // ⚠️⚠️ Lote 5 do Raio-X (G5): sobre ONDE o Dino para, com o círculo do reto no palco. Ids novos.
-      prompt: 'Com direita e baixo apertadas, onde o Dino para depois de 1 segundo?',
-      choices: [
-        { id: 'fora', label: 'Fora do círculo' },
-        {
-          id: 'circulo',
-          label: 'Em cima do círculo, igual ao reto',
-          shows: 'Na diagonal, o Dino passou do círculo.',
-        },
-      ],
-      correctChoiceId: 'fora',
-      revealOn: 'faster',
-    },
-    explain: {
-      prompt: 'Por que a diagonal passou do círculo?',
-      choices: [
-        { id: 'baixo', label: 'Porque a seta de baixo é mais rápida.' },
-        { id: 'soma', label: 'Porque o Dino andou para o lado e para baixo ao mesmo tempo.' },
-      ],
-      correctChoiceId: 'soma',
-      explanation:
-        'Os dois movimentos juntos fazem um caminho mais comprido, quase uma vez e meia o reto. A correção encurta cada passo. No Estúdio, o bloco "Mover sprite em 4 direções com setas" já faz essa correção.',
-    },
-  },
-  tilemap: {
-    prediction: {
-      // ⚠️⚠️ Lote 5 do Raio-X (G5): um caso NOVO para ler, com a meta que o mostra (`coin-row`). A legenda
-      // do palco diz que "o" é moeda: a pergunta é ONDE as moedas aparecem, no ar ou caídas no chão.
-      // Ids novos: a pergunta mudou de sentido.
-      prompt: 'Se uma linha do meio virar ...ooo...., o que aparece no desenho?',
-      choices: [
-        { id: 'no-ar', label: 'Três moedas no ar, na mesma linha' },
-        {
-          id: 'no-chao',
-          label: 'Três moedas caídas no chão',
-          shows: 'As moedas ficaram na linha em que foram escritas, no ar.',
-        },
-      ],
-      correctChoiceId: 'no-ar',
-      revealOn: 'coin-row',
-    },
-    explain: {
-      prompt: 'O que o mapa do jogo é, na verdade?',
-      choices: [
-        { id: 'imagem', label: 'Uma imagem grande, desenhada de uma vez.' },
-        // ⚠️ "Um dado": para quem tem 9 anos, dado é o de jogar.
-        { id: 'dado', label: 'Um texto: letras que o jogo lê e transforma em peças.' },
-      ],
-      correctChoiceId: 'dado',
-      explanation:
-        'Cada letra vale uma peça, sempre a mesma, e fica no lugar em que foi escrita. Por isso escrever o mapa é construir a fase.',
-    },
-  },
 
   /* ── O motor, o 3D e o ateliê ────────────────────────────────────────────────────────────── */
-  pool: {
-    prediction: {
-      // ⚠️ "O contador pode diminuir?" repetia o título da cena ("O contador que só sobe").
-      // ⚠️⚠️ 3, e não 5 (review do lote 2): a meta que responde cai com três fabricados, e o palpite
-      // "5, um novo para cada vez" voltava com 3 na tela. Id novo: o número mudou.
-      // ⚠️ "fabricou" (lote 5 do Raio-X), a palavra da faixa ("fabricados desde o começo"). Mesmo
-      // sentido, mesmos ids.
-      prompt:
-        'Na tela só cabe um cacto por vez. Depois de 3 cactos passarem, quantos o jogo fabricou?',
-      choices: [
-        {
-          id: 'um',
-          label: 'Só 1, o que está na tela',
-          shows: 'Cada cacto que entrou chegou com um número novo pintado.',
-        },
-        { id: 'tres', label: '3, um novo para cada vez' },
-      ],
-      correctChoiceId: 'tres',
-      revealOn: 'grows',
-    },
-    explain: {
-      prompt: 'O que a reciclagem muda?',
-      choices: [
-        { id: 'apaga', label: 'Apaga da conta os que já saíram.' },
-        { id: 'reaproveita', label: 'Usa de novo o cacto que saiu, em vez de fabricar outro.' },
-      ],
-      correctChoiceId: 'reaproveita',
-      explanation:
-        'Um número conta quem está na tela agora. O outro conta quantos o jogo já fabricou. Reciclando, o jogo não fabrica mais nenhum: usa de novo o que saiu.',
-    },
-  },
-  'entity-state': {
-    prediction: {
-      // ⚠️ Lote 5 do Raio-X: as TORRES, e o ▶ que a bancada tem.
-      prompt:
-        'As três torres são iguais e estão paradas. Você manda SÓ a 1ª atirar e aperta ▶. O que as outras duas fazem?',
-      choices: [
-        { id: 'parados', label: 'Continuam paradas' },
-        // ⚠️⚠️ Verdade em QUALQUER caminho (review do lote 2): pela instrução, as torres mudam de estado
-        // antes do relógio, e "só a 1ª mudou de estado" ficava falso.
-        {
-          id: 'atiram',
-          label: 'Atiram também',
-          shows: 'Só a torre que estava atirando soltou tiro.',
-        },
-      ],
-      correctChoiceId: 'parados',
-      revealOn: 'acts',
-    },
-    explain: {
-      // ⚠️⚠️ Pela DIFERENÇA, e não por onde a chave parou (consertos do review da onda B do lote 5). A
-      // última descoberta é o contraste (`shared`), então a cena conclui com "O estado mora: no jogo" e
-      // as três torres iguais, e "Onde o estado de cada torre mora?" tinha o distrator "No jogo inteiro"
-      // à vista na tela. A pergunta cita o caso de cada torre, e a explicação, os DOIS lados. Mesmo
-      // sentido, mesmos ids.
-      prompt: 'Com o estado em cada torre, mudar só a 2ª não mexeu na 1ª. Por quê?',
-      choices: [
-        { id: 'cada', label: 'Cada torre guarda o próprio estado.' },
-        { id: 'jogo', label: 'O jogo guarda um estado só para as três.' },
-      ],
-      correctChoiceId: 'cada',
-      explanation:
-        'Cada torre guarda o próprio estado, e é esse estado que decide o que a torre faz agora. Com o estado no jogo, mudar uma muda as três.',
-    },
-  },
-  'delta-time': {
-    prediction: {
-      // ⚠️ A certa antiga ("depende do que o jogo conta") era o nome do controle, não um palpite.
-      // ⚠️ Lote 5 do Raio-X: uma CORRIDA com chegada, e o passo dito na pergunta.
-      prompt:
-        'O mesmo jogo num computador rápido e num devagar. O Dino dá um passo a cada quadro desenhado. Quem chega primeiro?',
-      choices: [
-        { id: 'rapido', label: 'O do computador rápido' },
-        {
-          id: 'juntos',
-          label: 'Chegam juntos, é o mesmo jogo',
-          shows: 'Andando a cada quadro, o computador rápido foi mais longe.',
-        },
-      ],
-      correctChoiceId: 'rapido',
-      revealOn: 'apart',
-    },
-    explain: {
-      prompt: 'Como o Dino deve andar para o jogo ficar igual em qualquer computador?',
-      choices: [
-        { id: 'tempo', label: 'Um tanto a cada segundo.' },
-        { id: 'quadros', label: 'Um tanto a cada quadro desenhado.' },
-      ],
-      correctChoiceId: 'tempo',
-      explanation:
-        'O computador rápido desenha mais quadros no mesmo segundo. Andando um tanto por quadro, o Dino do rápido vai mais longe. Andando um tanto por segundo, os dois chegam juntos.',
-    },
-  },
-  'circle-collision': {
-    prediction: {
-      // ⚠️ "Os DESENHOS parecem encostar?" era falso neste palco: os desenhos SÃO os círculos da
-      // conta. Um palpite com números sobe um degrau em relação à `hitbox`.
-      prompt:
-        // ⚠️ "Imagine" (full review de experiência, M5): a faixa de abertura diz "distância entre os
-        // centros: 140".
-        'Imagine os centros a 70 de distância, com cada raio medindo 30. Os dois círculos já bateram?',
-      choices: [
-        { id: 'nao', label: 'Ainda não bateram' },
-        {
-          id: 'sim',
-          label: 'Já bateram, estão bem pertinho',
-          shows: 'Com os raios 30 e 30, o "bateu" só apareceu quando a distância chegou em 60.',
-        },
-      ],
-      correctChoiceId: 'nao',
-      revealOn: 'touch',
-    },
-    explain: {
-      prompt: 'Qual é a conta da batida entre dois círculos?',
-      choices: [
-        { id: 'soma', label: 'A distância entre os centros contra a soma dos dois raios.' },
-        { id: 'tamanho', label: 'O tamanho de um comparado com o do outro.' },
-      ],
-      correctChoiceId: 'soma',
-      explanation:
-        'Some os dois raios. Se a distância entre os centros for igual ou menor que essa soma, os dois batem. Mudar um raio muda a resposta sem mover ninguém.',
-    },
-  },
-  'axis-z': {
-    prediction: {
-      prompt: 'No 3D, aumentar o y leva o objeto para onde?',
-      choices: [
-        {
-          id: 'baixo',
-          label: 'Para baixo, como no jogo 2D',
-          shows: 'Com o y maior, o cubo subiu.',
-        },
-        { id: 'cima', label: 'Para cima' },
-      ],
-      correctChoiceId: 'cima',
-      revealOn: 'up',
-    },
-    explain: {
-      prompt: 'O que o terceiro eixo acrescenta?',
-      choices: [
-        { id: 'altura', label: 'A altura, que a tela não tinha.' },
-        { id: 'fundo', label: 'A frente e o fundo: perto e longe.' },
-      ],
-      correctChoiceId: 'fundo',
-      explanation:
-        'O z diz o quanto para a frente ou para o fundo. E atenção: aqui o y cresce para CIMA, ao contrário do jogo 2D.',
-    },
-  },
-  'camera-3d': {
-    prediction: {
-      prompt: 'Com a câmera bem de frente para o cubo, quantas cores você vê?',
-      choices: [
-        {
-          id: 'tres',
-          label: 'Três, como no desenho de um cubo',
-          shows: 'De frente, apareceu uma cor só.',
-        },
-        { id: 'uma', label: 'Uma' },
-      ],
-      correctChoiceId: 'uma',
-      revealOn: 'one-face',
-    },
-    explain: {
-      prompt: 'O que decide o que aparece na tela do 3D?',
-      choices: [
-        { id: 'objeto', label: 'O tamanho do objeto.' },
-        { id: 'camera', label: 'De onde a câmera está olhando.' },
-      ],
-      correctChoiceId: 'camera',
-      explanation:
-        'O cubo não mudou nenhuma vez. Quem mudou foi o lugar da câmera, e é esse lugar que decide quantos lados aparecem.',
-    },
-  },
-  mesh: {
-    prediction: {
-      prompt: 'Embaixo da pele colorida, do que um modelo 3D é feito?',
-      choices: [
-        {
-          id: 'macico',
-          label: 'Um bloco cheio por dentro, como massinha',
-          // ⚠️ Sem "transparente" (consertos do review da onda B do lote 5): a revelação também volta para
-          // quem tirou a pele inteira.
-          shows: 'Embaixo da pele apareceram pontos e linhas, e nada cheio por dentro.',
-        },
-        { id: 'pontos', label: 'Pontos ligados por linhas, formando faces' },
-      ],
-      correctChoiceId: 'pontos',
-      revealOn: 'points',
-    },
-    explain: {
-      prompt: 'O que a pele é, num modelo 3D?',
-      choices: [
-        { id: 'roupa', label: 'A cor pintada por cima das faces.' },
-        { id: 'forma', label: 'A forma do modelo.' },
-      ],
-      correctChoiceId: 'roupa',
-      explanation:
-        'A forma vem dos pontos e das linhas. A pele só pinta as faces por cima: dá para trocar a pele sem mudar a forma.',
-    },
-  },
-  'pick-ray': {
-    prediction: {
-      prompt: 'Mirando onde uma caixa cobre a outra, qual delas acende?',
-      choices: [
-        { id: 'frente', label: 'A que está mais perto de você' },
-        // ⚠️ Lote 5 do Raio-X: a caixa da frente passou a ser a MENOR, e "a maior" virou um erro que o
-        // palco desmente.
-        { id: 'maior', label: 'A maior das duas', shows: 'Acendeu a caixa menor, a mais perto.' },
-        { id: 'duas', label: 'As duas', shows: 'Só uma caixa acendeu.' },
-      ],
-      correctChoiceId: 'frente',
-      revealOn: 'first',
-    },
-    explain: {
-      prompt: 'O que acontece com a reta da mira?',
-      choices: [
-        { id: 'atravessa', label: 'Ela atravessa e acende todas do caminho.' },
-        { id: 'para', label: 'Ela sai do seu olho e para na primeira coisa do caminho.' },
-      ],
-      correctChoiceId: 'para',
-      explanation:
-        'A mira é uma reta que sai do seu olho. A primeira coisa que ela encontra é a escolhida, e o resto fica escondido atrás.',
-    },
-  },
-  'fill-stroke': {
-    prediction: {
-      // ⚠️ Lote 5: com as palavras do Pinta (Contorno, Sem cor, Preenchimento). Mesmo sentido, mesmos ids.
-      prompt: 'Com o contorno em Sem cor, ainda sobra desenho?',
-      choices: [
-        {
-          id: 'some',
-          label: 'Some tudo',
-          shows: 'Com o contorno em Sem cor, o preenchimento continuou pintado.',
-        },
-        { id: 'sobra', label: 'Sobra o preenchimento' },
-      ],
-      correctChoiceId: 'sobra',
-      revealOn: 'only-fill',
-    },
-    explain: {
-      prompt: 'A pedra de vetor tem quantas partes com cor própria?',
-      choices: [
-        { id: 'dois', label: 'Duas: o preenchimento e o contorno.' },
-        { id: 'um', label: 'Uma só, com uma borda.' },
-      ],
-      correctChoiceId: 'dois',
-      explanation:
-        'O preenchimento pinta por dentro e o contorno pinta a borda. Cada um pode ficar em Sem cor, e a forma continua a mesma.',
-    },
-  },
-  shading: {
-    prediction: {
-      // ⚠️ Lote 5: os TRÊS tons da família do azul. Mesmo sentido, mesmos ids.
-      prompt: 'O que faz a bola chapada parecer redonda?',
-      choices: [
-        { id: 'sombra', label: 'Um tom mais escuro de um lado e um mais claro do outro' },
-        {
-          id: 'contorno',
-          label: 'Um contorno mais grosso',
-          // ⚠️ Sem "deu volume": é o rótulo da meta, a conclusão.
-          shows: 'Nenhum contorno apareceu. Surgiram um azul mais escuro e um azul mais claro.',
-        },
-      ],
-      correctChoiceId: 'sombra',
-      revealOn: 'volume',
-    },
-    explain: {
-      prompt: 'De que lado fica a sombra?',
-      choices: [
-        { id: 'contrario', label: 'Do lado contrário ao do sol.' },
-        { id: 'baixo', label: 'Sempre embaixo.' },
-      ],
-      correctChoiceId: 'contrario',
-      explanation:
-        'O sol clareia um lado e o outro fica mais escuro. Esses tons da mesma cor fazem o olho ver volume onde só há desenho plano.',
-    },
-  },
+
   // A meta do jogo (Nave, Dia 5, 02/11/2026): o erro típico é achar que chegar à meta sempre vale.
   'score-goal': {
     prediction: {
@@ -2379,8 +1425,8 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
     explain: {
       prompt: 'O Escudo chegou a 0 e outra pedra bateu. O que aconteceu com as vidas?',
       choices: [
-        { id: 'nada', label: 'Nada: o escudo protege até o fim da partida.' },
         { id: 'perdeu', label: 'A nave perdeu uma vida, como sem escudo.' },
+        { id: 'nada', label: 'Nada: o escudo protege até o fim da partida.' },
       ],
       correctChoiceId: 'perdeu',
       explanation:

@@ -7,7 +7,6 @@ import {
   JEITO_CENAS,
   JEITO_SCENE_IDS,
   LIGHTHOUSE_POSITION,
-  MAP_TILES,
   SCENE_LIMITS,
   SCENE_PORTS,
   type SceneAction,
@@ -32,13 +31,6 @@ const PORTAS: Record<ScenePort, string> = {
   restart: 'Recomeço',
   limit: 'Limite de velocidade',
   life: 'Vida na batida',
-  loop: 'Laço sobre o grupo',
-  camera: 'Câmera que segue',
-  aim: 'Mira no alvo',
-  even: 'Correção da diagonal',
-  recycle: 'Reciclagem do nascedouro',
-  // Lote 5 do Raio-X (G5): o nome da chave da bancada da `enemy-type`.
-  copy: 'Copiar a ficha ao nascer',
 }
 
 const labelDaConexao = (port: ScenePort, enabled: boolean) =>
@@ -177,38 +169,18 @@ const TODAS: { label: string; value: SceneAction }[] = [
     label: `Comparar com ${operator}`,
     value: { type: 'compare-op' as const, operator },
   })),
-  { label: 'Pôr o bloco que cria nave', value: { type: 'toggle-block', present: true } },
-  { label: 'Tirar o bloco que cria nave', value: { type: 'toggle-block', present: false } },
-  ...(['', 'nave', 'folha-nave', 'nave2'] as const).map((name) => ({
-    label: `Nome da folha: ${name || 'vazio'}`,
-    value: { type: 'name-field' as const, name },
-  })),
-  { label: 'Mover só a cratera', value: { type: 'nudge', piece: 'crater', amount: 4 } },
-  { label: 'Mover a pedra inteira', value: { type: 'nudge', piece: 'body', amount: 10 } },
-  ...([20, 40, 80] as const).map((frames) => ({
-    label: `Nascer a cada ${frames} quadros`,
-    value: { type: 'birth-every' as const, frames },
-  })),
+
   { label: 'Voltar ao começo (guarda as descobertas)', value: { type: 'restart-case' } },
   { label: 'Exportar um arquivo', value: { type: 'export-file' } },
   { label: 'Importar o arquivo', value: { type: 'import-file' } },
-  { label: 'Publicar no Mural', value: { type: 'publish' } },
-  { label: 'Abrir a publicação do Mural', value: { type: 'open-mural' } },
+
   ...(['lesson', 'studio', 'project'] as const).flatMap((side) =>
     (['azul', 'rosa', 'verde', 'laranja'] as const).map((color) => ({
       label: `Pintar ${side === 'lesson' ? 'a aula' : side === 'studio' ? 'o Estúdio' : 'o projeto'} de ${color}`,
       value: { type: 'recolor' as const, side, color },
     })),
   ),
-  ...(['space', 'road', 'sea'] as const).map((theme) => ({
-    label: `Tema: ${{ space: 'nave', road: 'carrinho', sea: 'submarino' }[theme]}`,
-    value: { type: 'skin' as const, theme },
-  })),
-  { label: 'Ligar a regra de atirar', value: { type: 'rule-toggle', enabled: true } },
-  { label: 'Desligar a regra de atirar', value: { type: 'rule-toggle', enabled: false } },
-  { label: 'Mover para a esquerda', value: { type: 'play-move', direction: -1 } },
-  { label: 'Mover para a direita', value: { type: 'play-move', direction: 1 } },
-  { label: 'Atirar no jogo', value: { type: 'play-shoot' } },
+
   ...(['paint', 'create', 'move', 'event', 'lives', 'panel'] as const).flatMap((card) =>
     (['outside', 'start', 'loop', 'event'] as const).map((area) => ({
       label: `${card} → ${area === 'outside' ? 'Fora' : area === 'start' ? 'Ao iniciar' : area === 'loop' ? 'Enquanto estiver rodando' : 'Quando acontecer'}`,
@@ -239,34 +211,22 @@ const TODAS: { label: string; value: SceneAction }[] = [
   { label: 'Restaurar a cena', value: { type: 'reset' } },
   // O núcleo do Iniciante 2D (15/09/2026).
   { label: 'Mudar a velocidade', value: { type: 'velocity', vx: 5, vy: 0 } },
-  { label: 'Apertar uma vez', value: { type: 'press' } },
-  { label: 'Segurar a tecla', value: { type: 'hold', on: true } },
-  { label: 'Soltar a tecla', value: { type: 'hold', on: false } },
+
   { label: 'Guardar um número', value: { type: 'store', value: 10 } },
   { label: 'Somar no número', value: { type: 'change', by: 5 } },
   { label: 'Mostrar na tela', value: { type: 'show', on: true } },
   { label: 'Parar de mostrar', value: { type: 'show', on: false } },
-  { label: 'Olhar um do grupo', value: { type: 'look', id: 1 } },
-  { label: 'Escolher um do grupo', value: { type: 'choose', id: 2 } },
-  { label: 'Mudar a velocidade da ficha', value: { type: 'define', field: 'speed', value: 7 } },
-  { label: 'Mudar a vida da ficha', value: { type: 'define', field: 'life', value: 3 } },
-  { label: 'Fazer nascer mais um', value: { type: 'spawnOne' } },
-  { label: 'Levar o herói pelo mundo', value: { type: 'walk', x: 700 } },
+
   // ⚠️ Lote 5 do Raio-X (G5): o padrão é ENCOSTADOS (0). Na `contact` o encosto é a distância 0 dos
   // desenhos, e com 20 o primeiro passo do roteiro deixava de mostrar a batida que ele promete.
-  { label: 'Mudar a distância entre os dois', value: { type: 'approach', distance: 0 } },
+
   { label: 'Atirar', value: { type: 'shoot' } },
-  { label: 'Mudar a recarga', value: { type: 'recharge', seconds: 1 } },
-  { label: 'Mover o alvo da mira', value: { type: 'target', x: 120, y: 220 } },
-  { label: 'Apertar as setas', value: { type: 'direction', x: 1, y: 1 } },
+
   // Lote 5 do Raio-X (G5): o gesto da `diagonal`, com o nome do botão da bancada.
-  { label: 'Andar 1 segundo', value: { type: 'stride' } },
+
   // ⚠️ Uma opção por LETRA: com uma só, o professor conseguia pintar mas nunca apagar nem pôr
   // a moeda, e a cena inteira é sobre a letra decidir o que aparece.
-  ...MAP_TILES.map((tile) => ({
-    label: `Escrever "${tile}" no mapa`,
-    value: { type: 'paint-tile' as const, row: 3, col: 4, tile },
-  })),
+
   // As duas cenas de 14/09/2026. O endereço vai com os números da Aula 1 (x 110, y 150) e a
   // frase da descrição é a canônica do roteiro — o professor edita as duas no próprio passo.
   { label: 'Levar o Dino a um endereço', value: { type: 'place', x: 110, y: 150 } },
@@ -299,25 +259,10 @@ const TODAS: { label: string; value: SceneAction }[] = [
   // As seis cenas do lote 4. Os valores de fábrica são os do roteiro de cada uma: o passo
   // grande do fantasma, a lupa que revela a borda, o pedaço 1 da folha.
   // ⚠️ Lote 5 do Raio-X (G4): o ateliê com os nomes do Pinta.
-  { label: 'Mostrar o quadro 1', value: { type: 'frame', index: 1 } },
-  { label: 'Mostrar o quadro 2', value: { type: 'frame', index: 2 } },
-  { label: 'Ligar a prévia', value: { type: 'play', on: true } },
-  { label: 'Parar a prévia', value: { type: 'play', on: false } },
-  { label: 'Mudar a velocidade da prévia', value: { type: 'rate', perSecond: 8 } },
-  { label: 'Ligar o fantasma', value: { type: 'onion', on: true } },
-  { label: 'Desligar o fantasma', value: { type: 'onion', on: false } },
-  { label: 'Mudar o tamanho do fogo 2', value: { type: 'shift', offset: 20 } },
-  { label: 'Desligar o espelho', value: { type: 'mirror-mode', mode: 'off' } },
-  { label: 'Ligar o Espelho lado a lado', value: { type: 'mirror-mode', mode: 'x' } },
-  { label: 'Ligar o espelho de cima e de baixo', value: { type: 'mirror-mode', mode: 'y' } },
+
   // ⚠️ Os dois espelhos são duas chaves no Pinta (consertos do review da onda B do lote 5): com as duas
   // ligadas, cada traço deixa três cópias.
-  { label: 'Ligar os dois espelhos', value: { type: 'mirror-mode', mode: 'xy' } },
-  { label: 'Pintar a asa', value: { type: 'trace', piece: 'asa' } },
-  { label: 'Pintar a ponta', value: { type: 'trace', piece: 'ponta' } },
-  { label: 'Pintar a cabine', value: { type: 'trace', piece: 'cabine' } },
-  { label: 'Pintar um quadradinho', value: { type: 'dot', x: 3, y: 10 } },
-  { label: 'Apagar o papel', value: { type: 'clear-paper' } },
+
   {
     label: 'Somar ponto a cada quadro',
     value: { type: 'score-place', clock: 'frame', guarded: false },
@@ -335,46 +280,16 @@ const TODAS: { label: string; value: SceneAction }[] = [
     label: 'Somar ponto a cada segundo dentro do Se',
     value: { type: 'score-place', clock: 'second', guarded: true },
   },
-  { label: 'Deixar os dois quadros iguais', value: { type: 'same-frames', on: true } },
-  { label: 'Voltar a diferenciar os quadros', value: { type: 'same-frames', on: false } },
-  { label: 'Encher a asa com Balde de tinta', value: { type: 'fill' } },
-  { label: 'Aproximar as duas pedras', value: { type: 'inspect', kind: 'pixel', zoom: 4 } },
-  { label: 'Mostrar a folha inteira no jogo (64)', value: { type: 'crop', width: 64 } },
-  { label: 'Recortar a folha em 16', value: { type: 'crop', width: 16 } },
-  { label: 'Recortar a folha em 32', value: { type: 'crop', width: 32 } },
-  { label: 'Levar o recorte a um quadro', value: { type: 'cut', cell: 2 } },
-  { label: 'Mudar o tamanho no jogo', value: { type: 'sprite', size: 54 } },
+
   // O motor, o 3D e o ateliê (15/09/2026). Os valores de fábrica são os do roteiro de cada uma.
-  { label: 'Pôr o 1º a mirar', value: { type: 'brain', id: 1, state: 'mirar' } },
-  { label: 'Pôr o 1º a atirar', value: { type: 'brain', id: 1, state: 'atirar' } },
-  { label: 'Pôr o 1º a recarregar', value: { type: 'brain', id: 1, state: 'recarregar' } },
-  { label: 'Pôr o 1º parado', value: { type: 'brain', id: 1, state: 'parado' } },
-  { label: 'Contar quadros', value: { type: 'count', kind: 'frames' } },
-  { label: 'Contar segundos', value: { type: 'count', kind: 'seconds' } },
-  { label: 'Mudar o raio do primeiro', value: { type: 'radius', which: 'a', value: 30 } },
-  { label: 'Mudar o raio do segundo', value: { type: 'radius', which: 'b', value: 30 } },
+
   // ⚠️ z NEGATIVO é o fundo (lote 5 do Raio-X, como o kit Desvie do Jogo 3D): o valor de fábrica leva o
   // cubo para o fundo, que é o que o roteiro do modelo mostra primeiro.
-  { label: 'Levar o objeto no espaço', value: { type: 'place3d', x: 0, y: 0, z: -80 } },
-  { label: 'Girar a câmera (ou o modelo)', value: { type: 'orbit', yaw: 1, pitch: 1 } },
+
   // ⚠️ Os nomes da bancada (consertos do review da onda B do lote 5, G6).
-  { label: 'Voltar para onde a câmera começou', value: { type: 'recenter' } },
+
   // Lote 5 do Raio-X (G6): os nomes da bancada nova ("A pele", "O estado mora"). ⚠️ "A pele" desde os
   // consertos do review da onda B: "Ver os pontos" respondia a previsão da `mesh`.
-  { label: 'A pele: inteira', value: { type: 'see-points', level: 'nada' } },
-  { label: 'A pele: transparente', value: { type: 'see-points', level: 'metade' } },
-  { label: 'A pele: sem pele', value: { type: 'see-points', level: 'tudo' } },
-  { label: 'O estado mora: em cada torre', value: { type: 'brain-scope', shared: false } },
-  { label: 'O estado mora: no jogo', value: { type: 'brain-scope', shared: true } },
-  { label: 'Apontar a mira', value: { type: 'point', x: 300, y: 110 } },
-  { label: 'Pintar o miolo', value: { type: 'ink', part: 'fill', on: true } },
-  { label: 'Tirar a cor do miolo', value: { type: 'ink', part: 'fill', on: false } },
-  { label: 'Desenhar o contorno', value: { type: 'ink', part: 'stroke', on: true } },
-  { label: 'Tirar o contorno', value: { type: 'ink', part: 'stroke', on: false } },
-  { label: 'Trazer a luz da esquerda', value: { type: 'light', side: 'left' } },
-  { label: 'Trazer a luz da direita', value: { type: 'light', side: 'right' } },
-  { label: 'Ligar a sombra', value: { type: 'shade', on: true } },
-  { label: 'Desligar a sombra', value: { type: 'shade', on: false } },
 ]
 
 /**
@@ -388,13 +303,9 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
   'command-target': ['subject', 'target'],
   shield: ['frames'],
   'compare-op': ['operator'],
-  'toggle-block': ['present'],
-  'name-field': ['name'],
-  nudge: ['piece'],
-  'birth-every': ['frames'],
+
   recolor: ['side', 'color'],
-  skin: ['theme'],
-  'rule-toggle': ['enabled'],
+
   'key-state': ['hasKey'],
   'door-question': ['not'],
   'goal-op': ['op'],
@@ -404,10 +315,10 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
   'walk-pace': ['pace'],
   'keep-on-screen': ['enabled'],
   'key-position': ['axis'],
-  'play-move': ['direction'],
+
   'place-in-area': ['card', 'area'],
   'score-place': ['clock', 'guarded'],
-  'same-frames': ['on'],
+
   connect: ['port', 'enabled'],
   border: ['visible'],
   layer: ['front'],
@@ -416,26 +327,12 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
   sample: ['kind'],
   // ⚠️ Sem `inspect: ['kind']` desde o lote 5 (G4): a lupa vale para as DUAS pedras, então o tipo
   // sozinho já é a identidade e a lista tem uma opção só.
-  'mirror-mode': ['mode'],
-  trace: ['piece'],
-  crop: ['width'],
-  count: ['kind'],
-  frame: ['index'],
-  define: ['field'],
-  brain: ['state'],
-  radius: ['which'],
-  light: ['side'],
-  ink: ['part', 'on'],
-  'paint-tile': ['tile'],
+
   loop: ['on'],
   erase: ['on'],
-  hold: ['on'],
+
   show: ['on'],
-  play: ['on'],
-  onion: ['on'],
-  'see-points': ['level'],
-  'brain-scope': ['shared'],
-  shade: ['on'],
+
   // Os Poderes do Construtor (28/11/2026): sem estas, "Desvio 0", "Desvio 1" e "Desvio 2" eram uma
   // opção só, e o mesmo com as duas origens, as três naves e as duas guardas.
   'spread-triple': ['on'],
@@ -571,8 +468,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
     }
   if (action.type === 'step-value')
     return { label: 'Lugar na régua', field: 'value', min: -12, max: 0, value: action.value }
-  if (action.type === 'nudge')
-    return { label: 'Quanto mover', field: 'amount', min: 0, max: 12, value: action.amount }
+
   if (action.type === 'advance')
     return {
       label: 'Tempo em segundos',
@@ -610,24 +506,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
       inteiro: false,
       value: action.unit,
     }
-  if (action.type === 'rate')
-    return {
-      label: 'Velocidade (quadros por segundo)',
-      field: 'perSecond' as const,
-      ...L.rate,
-      value: action.perSecond,
-    }
-  if (action.type === 'shift')
-    return {
-      label: 'Tamanho do fogo 2 (4 por quadradinho)',
-      field: 'offset' as const,
-      ...L.shift,
-      value: action.offset,
-    }
-  if (action.type === 'cut')
-    return { label: 'Quadro do recorte', field: 'cell' as const, ...L.cell, value: action.cell }
-  if (action.type === 'sprite')
-    return { label: 'Tamanho no jogo', field: 'size' as const, ...L.sprite, value: action.size }
+
   /* ── O núcleo, o motor e o 3D ─────────────────────────────────────────────────────────────
      ⚠️⚠️ Ação com número e SEM campo aqui é uma ação que o professor escolhe e não consegue
      ajustar: ela fica cravada no valor de fábrica da lista, para sempre, naquele bloco. Foi
@@ -643,43 +522,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
     }
   if (action.type === 'change')
     return { label: 'Quanto somar', field: 'by' as const, ...L.boxChange, value: action.by }
-  if (action.type === 'look')
-    return { label: 'Qual do grupo', field: 'id' as const, ...L.targetId, value: action.id }
-  if (action.type === 'choose')
-    return { label: 'Qual escolher', field: 'id' as const, ...L.targetId, value: action.id }
-  if (action.type === 'define')
-    return {
-      label: action.field === 'speed' ? 'Velocidade da ficha' : 'Vida da ficha',
-      field: 'value' as const,
-      ...(action.field === 'speed' ? L.typeSpeed : L.typeLife),
-      value: action.value,
-    }
-  if (action.type === 'walk')
-    return { label: 'Lugar no mundo', field: 'x' as const, ...L.worldX, value: action.x }
-  if (action.type === 'approach')
-    return {
-      label: 'Distância de quem bate',
-      field: 'distance' as const,
-      ...L.approach,
-      value: action.distance,
-    }
-  if (action.type === 'recharge')
-    return {
-      label: 'Tempo de recarga',
-      field: 'seconds' as const,
-      ...L.recharge,
-      inteiro: false,
-      value: action.seconds,
-    }
-  if (action.type === 'brain')
-    return { label: 'Qual dos três', field: 'id' as const, ...L.brainId, value: action.id }
-  if (action.type === 'radius')
-    return {
-      label: action.which === 'a' ? 'Raio do primeiro' : 'Raio do segundo',
-      field: 'value' as const,
-      ...L.radius,
-      value: action.value,
-    }
+
   // ⚠️ O `place` tem DOIS números, e não é mais o único: `mirror` (interruptor + eixo),
   // `inspect` (qual pedra + lupa), `velocity`, `target`, `direction`, `point`, `orbit`,
   // `place3d` e `paint-tile` também misturam números com outro campo. Quem monta o campo
@@ -694,7 +537,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
  * ⚠️ Recebe a `scene` porque uma mesma ação pode ter campos diferentes por cena — é o caso do
  * `orbit`, cuja altura só existe em `camera-3d`.
  */
-export function camposDoEndereco(action: SceneAction, scene: SceneId) {
+export function camposDoEndereco(action: SceneAction) {
   // ⚠️ Até a MAIOR tela de um caso (lote 5 do Raio-X): o Desafio abre em 800 × 480, com "Mudar o
   // tamanho da tela" ANTES. O motor prende o endereço na tela do caso.
   if (action.type === 'place')
@@ -704,16 +547,9 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
     ]
   // ⚠️ A lupa entra AQUI, e não no campo numérico solto: o zoom viaja junto do interruptor
   // (`kind`), e separá-los deixaria a ação meio escolhida.
-  if (action.type === 'inspect')
-    return [
-      { label: 'aproximar', field: 'zoom' as const, ...SCENE_LIMITS.zoom, value: action.zoom },
-    ]
+
   // O quadradinho tocado na grade 16 × 16 do espelho (lote 5, G4).
-  if (action.type === 'dot')
-    return [
-      { label: 'coluna (0 a 15)', field: 'x' as const, ...SCENE_LIMITS.paperCell, value: action.x },
-      { label: 'linha (0 a 15)', field: 'y' as const, ...SCENE_LIMITS.paperCell, value: action.y },
-    ]
+
   if (action.type === 'stage')
     return [
       {
@@ -734,57 +570,14 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
       { label: 'para o lado', field: 'vx' as const, ...SCENE_LIMITS.velocity, value: action.vx },
       { label: 'para baixo', field: 'vy' as const, ...SCENE_LIMITS.velocity, value: action.vy },
     ]
-  if (action.type === 'target')
-    return [
-      { label: 'x do alvo', field: 'x' as const, ...SCENE_LIMITS.aimX, value: action.x },
-      { label: 'y do alvo', field: 'y' as const, ...SCENE_LIMITS.aimY, value: action.y },
-    ]
+
   // ⚠️ A ÚNICA exceção à regra "os limites vêm de `SCENE_LIMITS`": o `direction` não tem
   // entrada lá (o `isSceneAction` escreve o −1..1 à mão, porque é a forma da ação e não uma
   // faixa ajustável). Se um dia virar entrada, esta linha vai junto.
-  if (action.type === 'direction')
-    return [
-      { label: 'seta horizontal (−1 a 1)', field: 'x' as const, min: -1, max: 1, value: action.x },
-      { label: 'seta vertical (−1 a 1)', field: 'y' as const, min: -1, max: 1, value: action.y },
-    ]
-  if (action.type === 'point')
-    return [
-      { label: 'x da mira', field: 'x' as const, ...SCENE_LIMITS.pointX, value: action.x },
-      { label: 'y da mira', field: 'y' as const, ...SCENE_LIMITS.pointY, value: action.y },
-    ]
+
   // ⚠️ No `mesh` a altura fica travada no meio (lá quem gira é o MODELO, não uma câmera), então
   // o campo dela não aparece: um campo que o domínio recusa é pior que campo nenhum.
-  if (action.type === 'orbit')
-    return [
-      { label: 'volta da câmera', field: 'yaw' as const, ...SCENE_LIMITS.yaw, value: action.yaw },
-      ...(action.pitch === 1 && scene === 'mesh'
-        ? []
-        : [
-            {
-              label: 'altura da câmera',
-              field: 'pitch' as const,
-              ...SCENE_LIMITS.pitch,
-              value: action.pitch,
-            },
-          ]),
-    ]
-  if (action.type === 'place3d')
-    return [
-      { label: 'x (lados)', field: 'x' as const, ...SCENE_LIMITS.spaceX, value: action.x },
-      { label: 'y (para cima)', field: 'y' as const, ...SCENE_LIMITS.spaceY, value: action.y },
-      // ⚠️ Lote 5 do Raio-X: o fundo é o z NEGATIVO.
-      {
-        label: 'z (negativo é o fundo)',
-        field: 'z' as const,
-        ...SCENE_LIMITS.spaceZ,
-        value: action.z,
-      },
-    ]
-  if (action.type === 'paint-tile')
-    return [
-      { label: 'linha', field: 'row' as const, ...SCENE_LIMITS.mapRow, value: action.row },
-      { label: 'casa', field: 'col' as const, ...SCENE_LIMITS.mapCol, value: action.col },
-    ]
+
   return null
 }
 
@@ -831,9 +624,8 @@ export function SceneActionEditor({
   return (
     <div className="space-y-3">
       {value.map((action, index) => {
-        const numero =
-          scene === 'two-clocks' && action.type === 'rate' ? null : campoNumerico(action)
-        const endereco = camposDoEndereco(action, scene)
+        const numero = campoNumerico(action)
+        const endereco = camposDoEndereco(action)
         return (
           // As ações têm identidade posicional; todo campo é controlado.
           // biome-ignore lint/suspicious/noArrayIndexKey: o caso não tem id de ação.
@@ -879,23 +671,7 @@ export function SceneActionEditor({
                 />
               </label>
             )}
-            {scene === 'two-clocks' && action.type === 'rate' && (
-              <label className="block space-y-1 text-xs">
-                Desenhos por segundo
-                <Select
-                  value={action.perSecond}
-                  onChange={(event) =>
-                    replace(index, { type: 'rate', perSecond: Number(event.target.value) })
-                  }
-                >
-                  {[2, 8, 16].map((rate) => (
-                    <option key={rate} value={rate}>
-                      {rate}
-                    </option>
-                  ))}
-                </Select>
-              </label>
-            )}
+            {false}
             {action.type === 'advance' && avisoDoTempo(scene, action.seconds, true) && (
               <p className="text-xs text-amber-700" role="status">
                 {avisoDoTempo(scene, action.seconds, true)}

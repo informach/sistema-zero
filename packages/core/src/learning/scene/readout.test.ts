@@ -22,13 +22,8 @@ const toqueRecusado = (scene: SceneId): SceneState =>
 const ligaTudo = (scene: SceneId): SceneState[] => {
   const acoes: SceneAction[] = [
     ...scenePorts(scene).map((port): SceneAction => ({ type: 'connect', port, enabled: true })),
-    { type: 'see-points', level: 'tudo' },
-    { type: 'shade', on: true },
-    { type: 'loop', on: true },
     { type: 'erase', on: true },
-    { type: 'onion', on: true },
-    { type: 'mirror-mode', mode: 'x' },
-    { type: 'rule-toggle', enabled: true },
+    { type: 'jeito-pixel-espelho', on: true },
   ]
   return [acoes.reduce((e, a) => stepScene({ scene }, e, a), nasce(scene))]
 }
@@ -39,7 +34,7 @@ const ligaTudo = (scene: SceneId): SceneState[] => {
 const desligaTudo = (scene: SceneId): SceneState[] => [
   [
     ...scenePorts(scene).map((port): SceneAction => ({ type: 'connect', port, enabled: false })),
-    { type: 'rule-toggle', enabled: false } as SceneAction,
+    { type: 'jeito-pixel-espelho', on: false } as SceneAction,
   ].reduce((e, a) => stepScene({ scene }, e, a), nasce(scene)),
 ]
 
@@ -168,12 +163,9 @@ describe('a faixa de estado', () => {
     // nela, e a guarda de que a varredura LEU as chaves impede o laço que aprova tudo.
     const GENERO: Record<string, 'm' | 'f'> = {
       // ⚠️ O `world` não expõe uma chave: a faixa diz se o Dino apareceu na tela do jogo.
-      fantasma: 'm',
-      // ⚠️ Mudou de propósito (lote 5, G4): o espelho virou ESCOLHA (desligado, lado a lado, cima e
-      // baixo), e só o "desligado" é chave. Ele fica na tabela pelo gênero, sem a posição "ligado".
+      // O espelho atual é o da cena nova jeito-pixel-grade: ambas as posições são chaves.
       espelho: 'm',
       gravidade: 'f',
-      'regra de atirar': 'f',
       // ⚠️ Mudou de propósito (review do lote 2): "som no salto", "relógio dentro de Se jogando" e
       // "Somar ponto dentro de Se jogando" saíram da tabela porque deixaram de ser chaves ("o som
       // escuta: a tecla Espaço", "Relógio: fora de Se jogando"), com as palavras da frase.
@@ -184,18 +176,13 @@ describe('a faixa de estado', () => {
       // o início") e a placa de limite da `acceleration` virou a condição do Estúdio.
       'a condição': 'f',
       'reação ao toque': 'f',
-      laço: 'm',
-      mira: 'f',
-      correção: 'f',
       // ⚠️ Mudou de propósito (lote 5 do Raio-X): a `pool` diz o nome da chave ("reciclar quem saiu") e a
       // `mesh` saiu da tabela (a faixa diz o degrau de "ver os pontos", que não é ligado/desligado).
-      'reciclar quem saiu': 'm',
       // ⚠️ Mudou de propósito (full review de experiência, B9): "remover quem sai: desligado", a palavra
       // da chave logo abaixo, e não "não".
       'remover quem sai': 'm',
       // ⚠️ Mudou de propósito (lote 5, G4): a `shading` diz "o sol está na" e "tons de azul".
     }
-    const SO_DESLIGADO = new Set(['espelho'])
     const CHAVE = /^(des)?ligad[oa]$/
     const lidas = new Set<string>()
     for (const scene of SCENE_IDS)
@@ -215,7 +202,7 @@ describe('a faixa de estado', () => {
           lidas.add(`${label} ${value}`)
         }
     // Todo rótulo da tabela apareceu, nas DUAS posições.
-    expect(lidas.size).toBe(Object.keys(GENERO).length * 2 - SO_DESLIGADO.size)
+    expect(lidas.size).toBe(Object.keys(GENERO).length * 2)
   })
 
   test('o par de comparação usa os tons do desenho; cenas de um número focam nele', () => {

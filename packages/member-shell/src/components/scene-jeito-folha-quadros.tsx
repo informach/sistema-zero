@@ -20,11 +20,11 @@ import {
 import { useEffect, useState } from 'react'
 import { SceneButton } from './exploration-stage'
 import { FundoDoCenario } from './scene-arte'
-import { FolhaDaNave } from './scene-atelie-stages'
 import { Escolha } from './scene-bench'
 import { type Palco, SceneCanvas, Texto } from './scene-canvas'
 import { useSceneCenario } from './scene-cenario-context'
 import { ActorFigure } from './scene-figures'
+import { FolhaDaNave } from './scene-folha-da-nave'
 
 /**
  * ⭐ O palco da folha de quadros da nave (`jeito-folha-quadros`, Aula 6 de O Jogo do Meu Jeito,
@@ -36,7 +36,7 @@ import { ActorFigure } from './scene-figures'
  * do herói), a imagem simples espremida ou o quadro da folha esticado no tamanho da nave, como o
  * Estúdio desenha. A caixa de colisão (75%) aparece por cima quando a criança a mostra.
  *
- * ⚠️ O desenho é o MESMO do ateliê (`FolhaDaNave` do `scene-atelie-stages.tsx`): é a nave que a
+ * ⚠️ O desenho é o MESMO do ateliê (`FolhaDaNave` do `scene-folha-da-nave.tsx`): é a nave que a
  * criança fez nas Aulas 2 e 3, e não uma figura do elenco. Só a nave de ANTES é o herói do elenco.
  * ⚠️ A animação troca os quadros no palco (um intervalo no navegador): o motor só guarda a chave e a
  * velocidade, e no servidor (e no `renderToStaticMarkup`) o quadro na tela é o primeiro.

@@ -30,8 +30,14 @@ const PALCOS = [
   'scene-stages.tsx',
   'scene-art-stages.tsx',
   'scene-core-stages.tsx',
-  // Lote 5 do Raio-X (G4): o ateliê de O Jogo do Meu Jeito, as sete cenas de desenho.
-  'scene-atelie-stages.tsx',
+  'scene-jeito-aparencia-regra.tsx',
+  'scene-jeito-pixel-grade.tsx',
+  'scene-jeito-quadros.tsx',
+  'scene-jeito-vetor-formas.tsx',
+  'scene-jeito-camadas.tsx',
+  'scene-jeito-folha-quadros.tsx',
+  'scene-jeito-pedras-animadas.tsx',
+  'scene-jeito-versao-publicada.tsx',
   'scene-world-stage.tsx',
   // ⚠️⚠️ O SEXTO cromo, achado no full review: as quatro cenas de salto e colisão desenhavam a
   // própria moldura (na verdade nem isso — um `rounded-2xl` sem borda nenhuma), e são as mais
@@ -42,12 +48,6 @@ const PALCOS = [
   'scene-dino-stages.tsx',
   // Lote 5 do Raio-X: o Corre Dino, segunda metade (reiniciar, placar, sorteio e aceleração).
   'scene-dino-numbers-stages.tsx',
-  // Lote 5 do Raio-X (G6): o motor (reciclagem, estado, tempo, círculos) e a porta do 3D.
-  'scene-motor-stages.tsx',
-  'scene-3d-stages.tsx',
-  // Lote 5 do Raio-X (G5): o núcleo do Iniciante 2D (a tecla, o laço, a ficha, a câmera, o encosto,
-  // os tiros, a mira, a diagonal e o mapa).
-  'scene-nucleo-stages.tsx',
 ] as const
 
 /** As bancadas: os controles de cada cena. */
@@ -55,32 +55,22 @@ const BANCADAS = [
   'scene-discovery-controls.tsx',
   'scene-lesson-controls.tsx',
   'scene-core-controls.tsx',
-  // Lote 5 do Raio-X (G4): o ateliê, com os nomes do Pinta.
-  'scene-atelie-controls.tsx',
   // Lote 5 do Raio-X: a ordem de desenhar, as marcas do impulso e a peça que muda de caixa.
   'scene-dino-controls.tsx',
   // Lote 5 do Raio-X: o toque na tela, a próxima tela, os sorteios e o relógio de 5 segundos.
   'scene-dino-numbers-controls.tsx',
-  // Lote 5 do Raio-X (G6): o motor e a porta do 3D.
-  'scene-motor-controls.tsx',
-  // Lote 5 do Raio-X (G5): a tecla que se segura, o "Andar", o "Atirar" e o "Andar 1 segundo".
-  'scene-nucleo-controls.tsx',
 ] as const
 
 const CROMO = [
   'scene-discovery-controls.tsx',
   'scene-activity.tsx',
   'scene-core-controls.tsx',
-  'scene-atelie-controls.tsx',
   // ⚠️ Lote 2 do Raio-X: as peças que saíram do player continuam sendo cromo, e a régua as alcança.
   'scene-frame.tsx',
   'scene-prediction.tsx',
   'scene-conclusion.tsx',
   'scene-dino-controls.tsx',
   'scene-dino-numbers-controls.tsx',
-  'scene-motor-controls.tsx',
-  // Lote 5 do Raio-X (G5).
-  'scene-nucleo-controls.tsx',
 ] as const
 
 /**
@@ -104,7 +94,10 @@ describe('cromo é do app, mundo é da cena', () => {
     // (moldura única, `Texto` do palco, tokens do cromo), em silêncio.
     const pasta = readdirSync(join(import.meta.dir, '../src/components'))
     const palcos = pasta.filter(
-      (f) => /^scene-.+-stages?\.tsx$/.test(f) || f === 'scene-stages.tsx',
+      (f) =>
+        /^scene-.+-stages?\.tsx$/.test(f) ||
+        f === 'scene-stages.tsx' ||
+        (f.startsWith('scene-jeito-') && fonte(f).includes('<SceneCanvas')),
     )
     const palcosListados: readonly string[] = PALCOS
     expect(palcosListados.filter((f) => f !== 'experience-scene.tsx').sort()).toEqual(palcos.sort())

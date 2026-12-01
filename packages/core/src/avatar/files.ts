@@ -17,7 +17,8 @@ export const AVATAR_BUCKET_FOLDER = 'avatar'
 const NOME = /^(base|pecas|miniaturas)\/[a-z0-9_.-]+\.(glb|webp|png)$/
 
 export function avatarFileUrl(file: string): string {
-  return `${AVATAR_FILE_ROUTE}${file}`
+  // O 302 desta entrega assina uma URL própria da origem, sem reaproveitar redirects anteriores.
+  return `${AVATAR_FILE_ROUTE}${file}?cors=1`
 }
 
 export function avatarBucketKey(file: string): string {

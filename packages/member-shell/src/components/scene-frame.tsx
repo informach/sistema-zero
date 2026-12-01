@@ -298,8 +298,7 @@ export function botoesDoMundo({
   // ⚠️⚠️ Na `frames` a PRÉVIA é o relógio (lote 5 do Raio-X, G4): a chave "Prévia: tocando/parada" da
   // bancada liga o tempo do player. O ▶, o "Um passo" e o "Mais devagar" eram um segundo interruptor
   // para a mesma coisa, e com a prévia parada não mudavam nada na tela.
-  const relogio =
-    !semRelogio && scene !== 'frames' && isSceneAction({ type: 'advance', seconds: 0.2 }, scene)
+  const relogio = !semRelogio && isSceneAction({ type: 'advance', seconds: 0.2 }, scene)
   const tempoContinuo = relogio && sceneHasContinuousTimeControl(scene)
   const tempoDoPasso = sceneStepSeconds(scene)
   const nomeDoPasso = sceneStepLabel(scene)

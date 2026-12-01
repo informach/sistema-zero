@@ -18,11 +18,6 @@ import { hydrateSceneState, initialScene, isSceneState, type SceneState } from '
  */
 
 describe('cena: o catálogo', () => {
-  test('a sombra aparece antes de pedir para desligá-la', () => {
-    const goals = sceneGoals('shading', openScene({ scene: 'shading' }))
-    expect(goals.map((goal) => goal.id)).toEqual(['volume', 'flat', 'side'])
-  })
-
   test('o placar espera no início antes de pedir para jogar', () => {
     const targets = [
       'score-runaway',
@@ -343,19 +338,5 @@ describe('consertos do review do lote 1 (Raio-X)', () => {
       { type: 'advance' as const, seconds: 2 },
     ].reduce((e, a) => stepScene(start, e, a), openScene(start))
     expect(comRelogio.evidence.discoveries).toContain('with-timer')
-  })
-
-  test('⚠️⚠️ `circle-collision`: com o quadro fixo a distância anda INTEIRA e para EXATA em 60', () => {
-    // ⚠️ Mudou de propósito (lote 4 do Raio-X). A ponte do lote 1 guardava a distância crua e
-    // arredondava a COMPARAÇÃO no milionésimo, porque cem fatias de 0,04 s paravam em 60,0000001. O
-    // relógio de quadro fixo anda 2 inteiros por quadro: as mesmas cem fatias dão 60 exato, a
-    // comparação sem arredondar dá a batida, e a faixa (que nunca arredondou) diz o mesmo.
-    const start = { scene: 'circle-collision' } as const
-    let s = openScene(start)
-    for (let i = 0; i < 100; i++) s = stepScene(start, s, { type: 'advance', seconds: 0.04 })
-    expect(s.circles.distance).toBe(60)
-    expect(s.evidence.discoveries).toContain('touch')
-    expect(sceneReadout('circle-collision', s).some((l) => l.value === 'bateu')).toBe(true)
-    expect(isSceneState(s)).toBe(true)
   })
 })

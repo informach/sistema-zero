@@ -110,8 +110,8 @@ describe('learning contracts', () => {
     // catálogo esvaziaria essa lista em todo manifesto que a cita — e `find` numa lista vazia
     // devolve `undefined`, que o avaliador lia como "não falta nada".
     const vazia = evaluateExperimentation(
-      'tilemap',
-      initialScene({ scene: 'tilemap' }),
+      'world',
+      initialScene({ scene: 'world' }),
       true,
       undefined,
       ['meta-que-sumiu-do-catalogo'],
