@@ -112,6 +112,7 @@ import { SendParentReportsService } from './application/parent-report/send-paren
 import { GetPensaFunnelService } from './application/pensa/pensa-funnel.service'
 import { PensaProjectService } from './application/pensa/project.service'
 import { PensaTeamService } from './application/pensa/team.service'
+import { FamilyProfileSourcesService } from './application/profile-admission/family-profile-sources.service'
 import { GetProfileAllowanceService } from './application/profile-allowance/get-profile-allowance.service'
 import { AdultProfileService } from './application/profiles/adult-profile.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
@@ -171,6 +172,7 @@ import {
 } from './infrastructure/course-publication/promotion-peer.client'
 import { createAuthHttpGateway } from './infrastructure/gateways/auth-http.gateway'
 import { createCatalogHttpGateway } from './infrastructure/gateways/catalog-http.gateway'
+import { createFamilyAuthorityHttpGateway } from './infrastructure/gateways/family-authority-http.gateway'
 import { FunnelChallengeAnalyticsGateway } from './infrastructure/gateways/funnel-challenge-analytics.gateway'
 import { createGatewayMessagingClient } from './infrastructure/gateways/gateway-messaging-client'
 import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
@@ -210,6 +212,7 @@ import { DrizzleCreationCleanupRepository } from './infrastructure/persistence/d
 import { DrizzleCreationsRepository } from './infrastructure/persistence/drizzle/creations.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleFamilyProfileSourcesReader } from './infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzleGalleryCopyRepository } from './infrastructure/persistence/drizzle/gallery-copy.repository'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
 import {
@@ -1400,8 +1403,20 @@ export async function createApplication(env: Env): Promise<Application> {
     parentControls,
     usage: usageTime,
   })
+  // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
+  const familyProfileSources = new FamilyProfileSourcesService(
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? createFamilyAuthorityHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+        })
+      : undefined,
+    new DrizzleFamilyProfileSourcesReader(db),
+    clock,
+  )
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
+    familyProfileSources: { service: familyProfileSources, internalToken: env.INTERNAL_API_TOKEN },
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN

@@ -59,6 +59,8 @@ import { ResetPasswordService } from './application/password-reset/reset-passwor
 import { ArchiveProfileService } from './application/profiles/archive-profile.service'
 import { CreateProfileService } from './application/profiles/create-profile.service'
 import { ExitProfileSessionService } from './application/profiles/exit-profile-session.service'
+import { FamilyAdmissionService } from './application/profiles/family-admission.service'
+import { FamilyProfileCreationService } from './application/profiles/family-profile-creation.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
 import { LearnerProfileDetailsService } from './application/profiles/learner-profile-details.service'
 import { ListProfilesService } from './application/profiles/list-profiles.service'
@@ -73,6 +75,8 @@ import { StudyAccessService } from './application/study-access/study-access.serv
 import { AuthTokenService } from './application/tokens/auth-token.service'
 import type { Env } from './infrastructure/config/env'
 import { createMembersAllowanceGateway } from './infrastructure/gateways/members-allowance.gateway'
+import { createMembersLearnerMaterializationGateway } from './infrastructure/gateways/members-learner-materialization.gateway'
+import { createMembersProfileCapacityGateway } from './infrastructure/gateways/members-profile-capacity.gateway'
 import { createMembersProfileJourneyGateway } from './infrastructure/gateways/members-profile-journey.gateway'
 import {
   createGatewayMessagingClient,
@@ -94,6 +98,9 @@ import { DrizzleConversationDeliveryLifecycleRepository } from './infrastructure
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
 import { DrizzleFamilyRepository } from './infrastructure/persistence/drizzle/family.repository'
+import { DrizzleFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/family-admission.repository'
+import { DrizzleFamilyAuthorityRepository } from './infrastructure/persistence/drizzle/family-authority.repository'
+import { DrizzleFamilyProfileCreationRepository } from './infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from './infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistence/drizzle/guardianship-policy.repository'
@@ -108,6 +115,7 @@ import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/p
 import { DrizzleProfileAdmissionRepository } from './infrastructure/persistence/drizzle/profile-admission.repository'
 import { DrizzleProfileAdultNoticeRepository } from './infrastructure/persistence/drizzle/profile-adult-notice.repository'
 import { DrizzleProfileCohortRepository } from './infrastructure/persistence/drizzle/profile-cohort.repository'
+import { DrizzleProfileCreationTermsRepository } from './infrastructure/persistence/drizzle/profile-creation-terms.repository'
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleStaffAccessRightsAuthorityRepository } from './infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
@@ -393,6 +401,35 @@ export async function createApplication(env: Env): Promise<Application> {
     impersonationSessions,
     logger,
   )
+  // Admissão canônica por fonte (P1-02): reserva de capacidade e materialização no Members,
+  // sempre pelo worker existente (sem HTTP sob locks). A credencial é a dedicada de admissão.
+  const familyAdmissionRepository = new DrizzleFamilyAdmissionRepository(db, () => new Date())
+  const familyAdmission = new FamilyAdmissionService(
+    familyAdmissionRepository,
+    createMembersProfileCapacityGateway({
+      baseUrl: env.MEMBERS_BASE_URL,
+      admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+      timeoutMs: env.MEMBERS_REQUEST_TIMEOUT_MS,
+    }),
+    createMembersLearnerMaterializationGateway({
+      baseUrl: env.MEMBERS_BASE_URL,
+      admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+      timeoutMs: env.MEMBERS_REQUEST_TIMEOUT_MS,
+    }),
+    () => new Date(),
+    logger,
+  )
+  const familyProfileCreation = new FamilyProfileCreationService(
+    new DrizzleFamilyProfileCreationRepository(
+      db,
+      () => new Date(),
+      () => randomUUID(),
+    ),
+    familyAdmissionRepository,
+    () => new Date(),
+    logger,
+    familyAdmission,
+  )
   // Perfis (estilo Netflix) gerenciados pelo responsável.
   const profileAdmission = new ProfileAdmissionService(
     new DrizzleProfileAdmissionRepository(db),
@@ -403,6 +440,7 @@ export async function createApplication(env: Env): Promise<Application> {
     }),
     () => new Date(),
     logger,
+    familyAdmission,
   )
   const profileAdmissionWorker = new ProfileAdmissionWorker(profileAdmission, logger)
   const listProfiles = new ListProfilesService(profilesRepo)
@@ -455,6 +493,10 @@ export async function createApplication(env: Env): Promise<Application> {
         () => crypto.randomUUID(),
       ),
     },
+    familyProfiles: {
+      creation: familyProfileCreation,
+      terms: new DrizzleProfileCreationTermsRepository(db),
+    },
     guardianshipPolicies: new GuardianshipPolicyService(
       new DrizzleGuardianshipPolicyRepository(
         db,
@@ -488,6 +530,7 @@ export async function createApplication(env: Env): Promise<Application> {
         () => crypto.randomUUID(),
       ),
     ),
+    familyAuthority: new DrizzleFamilyAuthorityRepository(db),
     readGuardianAuthorization: new ReadGuardianAuthorizationService(
       new DrizzleGuardianAuthorizationRepository(db),
       () => new Date(),

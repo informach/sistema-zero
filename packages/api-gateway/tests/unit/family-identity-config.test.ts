@@ -34,6 +34,10 @@ test('família e guardiões: rotas reais exigem JWT e ficam fechadas ao aluno', 
     ],
     ['POST', '/auth/profile-guardian-invitations/preview', 'auth-guardian-invitation-preview'],
     ['POST', '/auth/profile-guardian-invitations/accept', 'auth-guardian-invitation-accept'],
+    ['GET', '/auth/parents/profile-creation-terms', 'auth-profile-creation-terms'],
+    ['POST', `/auth/families/${userId}/profiles`, 'auth-family-profile-create'],
+    ['GET', `/auth/profiles/${profileId}/admission`, 'auth-profile-admission-read'],
+    ['POST', `/auth/profiles/${profileId}/admission/changes`, 'auth-profile-admission-change'],
   ] as const) {
     const route = registry.resolve(method, path, 'v1')?.route
     expect(route?.id).toBe(routeId)

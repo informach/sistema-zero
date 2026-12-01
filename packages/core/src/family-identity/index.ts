@@ -243,6 +243,44 @@ export const GuardianAuthorizationDecisionSchema = z
   .readonly()
 export type GuardianAuthorizationDecision = z.infer<typeof GuardianAuthorizationDecisionSchema>
 
+/**
+ * D2 — autoridade familiar atual (gestão ou cobrança) de um adulto com a sessão parental própria.
+ * É distinta de guarda e de consentimento; não concede acesso a perfis nem licença. O consumidor
+ * usa a decisão só dentro de `validUntil` (no máximo 2s) e só para a família consultada.
+ */
+export const FamilyAuthorityRequestSchema = z
+  .strictObject({
+    actor: ParentProfileActorSchema,
+    familyId: IdentityUuidSchema,
+    permission: FamilyMemberPermissionSchema,
+  })
+  .readonly()
+export type FamilyAuthorityRequest = z.infer<typeof FamilyAuthorityRequestSchema>
+export const FamilyAuthorityDecisionSchema = z
+  .strictObject({
+    actor: ParentProfileActorSchema,
+    familyId: IdentityUuidSchema,
+    permission: FamilyMemberPermissionSchema,
+    allowed: z.boolean(),
+    familyVersion: VersionSchema.nullable(),
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+  })
+  .superRefine((value, ctx) => {
+    if (value.allowed !== (value.familyVersion !== null))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['familyVersion'],
+        message: 'Versão incompatível com a decisão.',
+      })
+    const start = Date.parse(value.checkedAt),
+      end = Date.parse(value.validUntil)
+    if (!(end > start && end <= start + 2_000))
+      ctx.addIssue({ code: 'custom', path: ['validUntil'], message: 'Janela inválida.' })
+  })
+  .readonly()
+export type FamilyAuthorityDecision = z.infer<typeof FamilyAuthorityDecisionSchema>
+
 /** Cadastro privado: consentimentos e direitos de acesso têm seus próprios comandos. */
 export const ParentProfileDetailsChangesSchema = z
   .strictObject({

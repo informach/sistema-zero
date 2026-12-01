@@ -53,3 +53,22 @@ test('o responsável lê a cobertura na área dos pais; a criança não', () => 
     ),
   ).toBe(false)
 })
+
+test('fontes da família para criar perfil: só o responsável, nunca a criança', () => {
+  const path = `/members/parents/families/${ID}/profile-sources`
+  const route = registry.resolve('GET', path, 'v1')?.route
+  expect(route?.id).toBe('members-parents-family-profile-sources')
+  expect(route?.authorize?.statuses).toEqual(['active'])
+  const sessionId = crypto.randomUUID()
+  expect(kidsMayAccess({ kind: 'parent', sessionId, authenticatedAt: 1 }, path, 'GET', ID)).toBe(
+    true,
+  )
+  expect(
+    kidsMayAccess(
+      { kind: 'student', sessionId, deviceId: crypto.randomUUID(), grantId: crypto.randomUUID() },
+      path,
+      'GET',
+      ID,
+    ),
+  ).toBe(false)
+})

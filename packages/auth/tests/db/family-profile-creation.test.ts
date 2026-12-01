@@ -14,13 +14,16 @@ import {
   type PrepareFamilyProfileCommand,
   PrepareFamilyProfileCommandSchema,
 } from '@sistemazero/core/profile-admission'
+import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
 import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import postgres from 'postgres'
+import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ReadLearnerStorageService } from '../../src/application/internal/read-learner-storage.service'
 import { FamilyAdmissionService } from '../../src/application/profiles/family-admission.service'
+import { FamilyProfileCreationService } from '../../src/application/profiles/family-profile-creation.service'
 import type { LearnerMaterializationGateway } from '../../src/domain/ports/learner-materialization-gateway.port'
 import type { ProfileCapacityGateway } from '../../src/domain/ports/profile-capacity-gateway.port'
 import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
@@ -31,14 +34,17 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/family-admission.repository'
+import { DrizzleFamilyAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/family-authority.repository'
 import { DrizzleFamilyProfileCreationRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleProfileAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/profile-admission.repository'
+import { DrizzleProfileCreationTermsRepository } from '../../src/infrastructure/persistence/drizzle/profile-creation-terms.repository'
 import {
   assuranceEvidence,
   auditLogs,
+  familyAccounts,
   familyMembers,
   guardianAuthorities,
   guardianCreationDeclarations,
@@ -53,6 +59,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { familyProfilesRoutes } from '../../src/interfaces/http/routes/family-profiles.routes'
 import { learnerStorageRoutes } from '../../src/interfaces/http/routes/learner-storage.routes'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -1585,5 +1592,308 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         false,
       ),
     ).toBeNull()
+  })
+  describe('rotas públicas da criação por fonte (P1-02)', () => {
+    const internalToken = 'family-profile-routes-internal-token'
+    const silent = { debug() {}, info() {}, warn() {}, error() {} }
+    function headers(actor: VerifiedActor, extra: Record<string, string> = {}) {
+      return {
+        'x-internal-token': internalToken,
+        'x-auth-user-id': actor.actorId,
+        'x-auth-user-role': 'customer',
+        'x-auth-user-status': 'active',
+        [KIDS_IDENTITY_HEADERS.context]: 'parent',
+        [KIDS_IDENTITY_HEADERS.authTime]: String(Math.floor(now.getTime() / 1000)),
+        [KIDS_IDENTITY_HEADERS.sessionId]: actor.sessionId,
+        'content-type': 'application/json',
+        ...extra,
+      }
+    }
+    function app(
+      admissions: DrizzleFamilyAdmissionRepository,
+      worker?: Pick<FamilyAdmissionService, 'processNext'>,
+      clock: () => Date = () => now,
+    ) {
+      return new Elysia()
+        .onError({ as: 'global' }, ({ code: errorCode, error, set }) => {
+          const result = buildErrorResponse({ code: errorCode, error, logger: silent })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          familyProfilesRoutes({
+            guardians: new GuardianService(
+              new DrizzleFamilyRepository(db().db, randomUUID, clock),
+              clock,
+            ),
+            creation: new FamilyProfileCreationService(
+              new DrizzleFamilyProfileCreationRepository(db().db, clock, randomUUID),
+              admissions,
+              clock,
+              silent,
+              worker,
+            ),
+            terms: new DrizzleProfileCreationTermsRepository(db().db),
+            internalToken,
+          }),
+        )
+    }
+    async function call(
+      target: { handle(request: Request): Promise<Response> },
+      method: string,
+      url: string,
+      init: { headers: Record<string, string>; body?: unknown },
+    ) {
+      const response = await target.handle(
+        new Request(`http://auth.test${url}`, {
+          method,
+          headers: init.headers,
+          body: init.body === undefined ? undefined : JSON.stringify(init.body),
+        }),
+      )
+      return { status: response.status, body: (await response.json()) as Record<string, unknown> }
+    }
+
+    test('responsável lê os termos publicados, prepara pela rota e o worker admite a criança', async () => {
+      const p = await published(),
+        h = await home(p.document)
+      const admissions = new DrizzleFamilyAdmissionRepository(db().db, () => now, randomUUID)
+      const reserved: string[] = []
+      const worker = new FamilyAdmissionService(
+        admissions,
+        {
+          async reserve(command) {
+            reserved.push(command.operationId)
+            return {
+              state: 'reserved',
+              receipt: {
+                operationId: command.operationId,
+                allocationId: command.allocationId,
+                profileId: command.learner.profileId,
+                source: command.source,
+                allocationVersion: 1,
+                status: 'reserved',
+                checkedAt: now.toISOString(),
+                validUntil: new Date(now.getTime() + 1500).toISOString(),
+              },
+            }
+          },
+          async cancel() {
+            return { state: 'unavailable' }
+          },
+        },
+        {
+          async materialize(command) {
+            if (command.learner.custody.kind !== 'family_account') throw new Error('Fixture.')
+            return {
+              state: 'materialized',
+              receipt: {
+                operationId: command.operationId,
+                profileId: command.learner.profileId,
+                familyId: command.learner.custody.familyId,
+                creatorAccountSnapshotId: command.creatorAccountSnapshotId,
+                policyVersion: 1,
+                status: 'materialized',
+              },
+            }
+          },
+        },
+        () => now,
+        silent,
+      )
+      const target = app(admissions, worker)
+      const terms = await call(target, 'GET', '/auth/parents/profile-creation-terms', {
+        headers: headers(h.actor),
+      })
+      expect(terms.status).toBe(200)
+      expect(terms.body).toMatchObject({
+        guardianship: {
+          id: h.command.declaration.policyId,
+          bodySha256: h.command.declaration.reviewedBodySha256,
+        },
+        ageDeclaration: {
+          policyId: h.command.ageDeclaration.policyId,
+          methodRef: h.command.ageDeclaration.methodRef,
+          bodySha256: h.command.ageDeclaration.reviewedBodySha256,
+        },
+      })
+      const { familyId, ...body } = h.command
+      const created = await call(target, 'POST', `/auth/families/${familyId}/profiles`, {
+        headers: headers(h.actor),
+        body,
+      })
+      expect(created.status).toBe(202)
+      expect(created.body).toMatchObject({
+        familyId,
+        admission: 'pending',
+        responsibility: 'confirmed',
+      })
+      const profileId = String(created.body.profileId)
+      // O worker real rodou depois do commit: reserva reconferida (duas chamadas) e perfil pronto.
+      expect(reserved).toHaveLength(2)
+      const [profile] = await db().db.select().from(profiles).where(eq(profiles.id, profileId))
+      expect(profile?.admissionState).toBe('ready')
+      const view = await call(target, 'GET', `/auth/profiles/${profileId}/admission`, {
+        headers: headers(h.actor),
+      })
+      expect(view.status).toBe(200)
+      expect(view.body).toMatchObject({ profileId, state: 'admitted', source: h.command.source })
+      // Repetir o mesmo pedido devolve a mesma criança, sem outra reserva.
+      const replay = await call(target, 'POST', `/auth/families/${familyId}/profiles`, {
+        headers: headers(h.actor),
+        body,
+      })
+      expect(replay.status).toBe(202)
+      expect(replay.body).toMatchObject({ profileId, admission: 'ready' })
+      expect(reserved).toHaveLength(2)
+    })
+
+    test('consulta da admissão exige guarda atual; outra conta e suporte são recusados', async () => {
+      const h = await admission()
+      const target = app(h.repository)
+      const own = await call(target, 'GET', `/auth/profiles/${h.prepared.profileId}/admission`, {
+        headers: headers(h.actor),
+      })
+      expect(own.status).toBe(200)
+      expect(own.body).toMatchObject({ profileId: h.prepared.profileId, state: 'pending' })
+      const stranger = await home(h.policy.document)
+      const other = await call(target, 'GET', `/auth/profiles/${h.prepared.profileId}/admission`, {
+        headers: headers(stranger.actor),
+      })
+      expect(other.status).toBe(403)
+      const support = await call(
+        target,
+        'GET',
+        `/auth/profiles/${h.prepared.profileId}/admission`,
+        {
+          headers: headers(h.actor, { 'x-auth-impersonator-id': randomUUID() }),
+        },
+      )
+      expect(support.status).toBe(403)
+      const forged = await call(target, 'GET', `/auth/profiles/${h.prepared.profileId}/admission`, {
+        headers: headers(h.actor, { 'x-internal-token': 'wrong-token-value-for-test' }),
+      })
+      expect(forged.status).toBe(401)
+    })
+
+    test('fonte cheia pede ação e a troca pela rota admite a mesma criança com a nova fonte', async () => {
+      const h = await admission()
+      h.setSourceFull(true)
+      await h.next()
+      await h.next()
+      const previous = await h.currentAttempt()
+      expect(previous.state).toBe('needs_action')
+      const target = app(h.repository, h.service, h.clock)
+      const source = { kind: 'scholarship' as const, id: randomUUID(), version: 1 }
+      h.setSourceFull(false)
+      const changed = await call(
+        target,
+        'POST',
+        `/auth/profiles/${h.prepared.profileId}/admission/changes`,
+        {
+          headers: headers(h.actor),
+          body: {
+            requestId: randomUUID(),
+            expectedAttemptId: previous.id,
+            expectedVersion: previous.version,
+            action: 'replace_source',
+            source,
+          },
+        },
+      )
+      expect(changed.status).toBe(202)
+      expect(changed.body).toMatchObject({ profileId: h.prepared.profileId, source })
+      const view = await call(target, 'GET', `/auth/profiles/${h.prepared.profileId}/admission`, {
+        headers: headers(h.actor),
+      })
+      expect(view.body).toMatchObject({ state: 'admitted', source })
+      const stale = await call(
+        target,
+        'POST',
+        `/auth/profiles/${h.prepared.profileId}/admission/changes`,
+        {
+          headers: headers(h.actor),
+          body: {
+            requestId: randomUUID(),
+            expectedAttemptId: previous.id,
+            expectedVersion: previous.version,
+            action: 'cancel',
+          },
+        },
+      )
+      expect(stale.status).toBe(409)
+    })
+  })
+  describe('D2: autoridade familiar atual (P1-02)', () => {
+    test('gestor com sessão parental própria é atestado; demais casos negam sem fatos', async () => {
+      const p = await published(),
+        h = await home(p.document),
+        repository = new DrizzleFamilyAuthorityRepository(db().db),
+        request = {
+          actor: { userId: h.actor.actorId, sessionId: h.actor.sessionId },
+          familyId: h.command.familyId,
+          permission: 'manage_family' as const,
+        }
+      const allowed = await repository.authorize(request, now)
+      expect(allowed).toMatchObject({
+        allowed: true,
+        familyVersion: h.command.expectedFamilyVersion,
+      })
+      expect(Date.parse(allowed.validUntil) - now.getTime()).toBeLessThanOrEqual(2_000)
+      // Outra conta, mesma família: sem associação, sem autoridade.
+      const stranger = await home(p.document)
+      expect(
+        (
+          await repository.authorize(
+            {
+              ...request,
+              actor: { userId: stranger.actor.actorId, sessionId: stranger.actor.sessionId },
+            },
+            now,
+          )
+        ).allowed,
+      ).toBe(false)
+      // SID de outra conta não serve ao adulto.
+      expect(
+        (
+          await repository.authorize(
+            { ...request, actor: { ...request.actor, sessionId: stranger.actor.sessionId } },
+            now,
+          )
+        ).allowed,
+      ).toBe(false)
+      // Associação encerrada nega também a cobrança.
+      await db()
+        .db.update(familyMembers)
+        .set({ endsAt: new Date(now.getTime() + 500) })
+        .where(eq(familyMembers.userId, h.actor.actorId))
+      const ending = await repository.authorize({ ...request, permission: 'manage_billing' }, now)
+      if (ending.allowed)
+        expect(Date.parse(ending.validUntil)).toBeLessThanOrEqual(now.getTime() + 500)
+      expect((await repository.authorize(request, new Date(now.getTime() + 600))).allowed).toBe(
+        false,
+      )
+      // Sessão de suporte e família fechada negam.
+      await db()
+        .db.update(familyMembers)
+        .set({ endsAt: null })
+        .where(eq(familyMembers.userId, h.actor.actorId))
+      await db()
+        .db.update(refreshTokenFamilies)
+        .set({ impersonatorUserId: stranger.actor.actorId })
+        .where(eq(refreshTokenFamilies.id, h.actor.sessionId))
+      expect((await repository.authorize(request, now)).allowed).toBe(false)
+      await db()
+        .db.update(refreshTokenFamilies)
+        .set({ impersonatorUserId: null })
+        .where(eq(refreshTokenFamilies.id, h.actor.sessionId))
+      expect((await repository.authorize(request, now)).allowed).toBe(true)
+      await db()
+        .db.update(familyAccounts)
+        .set({ state: 'closed' })
+        .where(eq(familyAccounts.id, h.command.familyId))
+      const closed = await repository.authorize(request, now)
+      expect(closed).toMatchObject({ allowed: false, familyVersion: null })
+    })
   })
 })

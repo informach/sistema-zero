@@ -1,5 +1,6 @@
 import { swagger } from '@elysiajs/swagger'
 import type { Logger } from '@sistemazero/core/logging'
+import type { ProfileCreationTerms } from '@sistemazero/core/profile-admission'
 import { Elysia } from 'elysia'
 import type { BatchGetProfilesService } from '../../application/admin/batch-get-profiles/batch-get-profiles.service'
 import type { BatchGetUsersService } from '../../application/admin/batch-get-users/batch-get-users.service'
@@ -50,6 +51,7 @@ import type { VerifyOtpService } from '../../application/otp/verify-otp.service'
 import type { CreatePasswordTokenService } from '../../application/password-reset/create-password-token.service'
 import type { ForgotPasswordService } from '../../application/password-reset/forgot-password.service'
 import type { ResetPasswordService } from '../../application/password-reset/reset-password.service'
+import type { FamilyProfileCreationService } from '../../application/profiles/family-profile-creation.service'
 import type { LearnerProfileDetailsService } from '../../application/profiles/learner-profile-details.service'
 import type { RefreshService } from '../../application/refresh/refresh.service'
 import type { RegisterService } from '../../application/register/register.service'
@@ -74,6 +76,8 @@ import { consentPoliciesRoutes } from './routes/consent-policies.routes'
 import { consentStateRoutes } from './routes/consent-state.routes'
 import { conversationDeliveryLifecycleRoutes } from './routes/conversation-delivery-lifecycle.routes'
 import { desktopRoutes } from './routes/desktop.routes'
+import { familyAuthorityRoutes } from './routes/family-authority.routes'
+import { familyProfilesRoutes } from './routes/family-profiles.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianManagementRoutes } from './routes/guardian-management.routes'
 import { guardiansRoutes } from './routes/guardians.routes'
@@ -95,6 +99,11 @@ import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
   familyManagement?: { guardians: GuardianService; invitations: GuardianInvitationService }
+  /** Criação por fonte + admissão canônica (P1-02); exige também `familyManagement`. */
+  familyProfiles?: {
+    creation: FamilyProfileCreationService
+    terms: { current(): Promise<ProfileCreationTerms> }
+  }
   learnerStorage?: ReadLearnerStorageService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
@@ -109,6 +118,8 @@ export interface HttpDeps {
   consentPolicies?: ConsentPolicyService
   consents?: ConsentService
   readGuardianAuthorization?: ReadGuardianAuthorizationService
+  /** D2 (P1-02): autoridade familiar atual para consumidores internos. */
+  familyAuthority?: Parameters<typeof familyAuthorityRoutes>[0]['authority']
   readAccessIdentity: ReadAccessIdentityService
   staffOperations?: StaffOperationsService
   browserSessions?: BrowserSessionService
@@ -232,6 +243,14 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+    if (deps.familyProfiles)
+      app.use(
+        familyProfilesRoutes({
+          guardians: deps.familyManagement.guardians,
+          ...deps.familyProfiles,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
   }
   if (deps.guardianshipPolicies)
     app.use(
@@ -422,6 +441,15 @@ export function createServer(deps: HttpDeps) {
       deps.readGuardianAuthorization
         ? guardianAuthorizationRoutes({
             service: deps.readGuardianAuthorization,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.familyAuthority
+        ? familyAuthorityRoutes({
+            authority: deps.familyAuthority,
+            clock: () => new Date(),
             internalToken: deps.env.AUTH_INTERNAL_TOKEN,
           })
         : new Elysia(),

@@ -49,6 +49,7 @@ import {
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
 import { type CreationsRoutesDeps, creationsRoutes } from './routes/creations.routes'
 import { familyAccessRoutes } from './routes/family-access.routes'
+import { familyProfileSourcesRoutes } from './routes/family-profile-sources.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type HelpRoutesDeps, helpRoutes } from './routes/help.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
@@ -84,6 +85,8 @@ export interface HttpDeps {
   accessRightsInternal?: Parameters<typeof accessRightsInternalRoutes>[0]
   accessRightsAdmin?: Parameters<typeof accessRightsAdminRoutes>[0]
   familyAccess?: Parameters<typeof familyAccessRoutes>[0]
+  /** P1-02: fontes da família para a criação de perfil (D2 atestado pelo Auth). */
+  familyProfileSources?: Parameters<typeof familyProfileSourcesRoutes>[0]
   /** P1-05: entrega de componentes comprados (só o funil, pelo Gateway). */
   commerceFulfillment?: Parameters<typeof commerceFulfillmentRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
@@ -414,6 +417,11 @@ export function createServer(deps: HttpDeps) {
   )
   app.use(deps.accessRightsAdmin ? accessRightsAdminRoutes(deps.accessRightsAdmin) : new Elysia())
   app.use(deps.familyAccess ? familyAccessRoutes(deps.familyAccess) : new Elysia())
+  app.use(
+    deps.familyProfileSources
+      ? familyProfileSourcesRoutes(deps.familyProfileSources)
+      : new Elysia(),
+  )
   app.use(
     deps.commerceFulfillment ? commerceFulfillmentRoutes(deps.commerceFulfillment) : new Elysia(),
   )
