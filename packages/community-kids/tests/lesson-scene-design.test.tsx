@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import { type InteractiveBlock, publicInteractiveBlock } from '@sistemazero/core/learning'
 import {
   castText,
@@ -6,6 +6,7 @@ import {
   packExperiment,
   SCENE_IDS,
   SCENE_MODELS,
+  SCENE_PORTS,
   SCENE_QUESTIONS,
   type SceneAction,
   type SceneId,
@@ -820,241 +821,6 @@ describe('as cinco cenas de desenho e a das vidas', () => {
     )
   }
 
-  /**
-   * ⚠️⚠️ Mudaram de propósito (lote 5 do Raio-X, G4): o ateliê foi REDESENHADO com o desenho e os
-   * nomes do Pinta (a nave 32 × 32, a Prévia, o fogo que cresce, os dois espelhos no meio da grade,
-   * uma lupa para as duas pedras, a largura do recorte). Os cinco testes antigos exercitavam a troca
-   * do Dino que andava, o passo do quadro 2, a coluna e a linha do eixo, a pedra escolhida e o pedaço
-   * de uma folha de 64 × 64: controles que não existem mais.
-   */
-  /**
-   * ⚠️⚠️ O relógio falso sai depois de cada teste (full review de 16/09/2026): sem o `afterEach`, o
-   * `requestAnimationFrame` deste `describe` sobrevivia ao arquivo, e o arquivo seguinte o guardava como
-   * "original" no carregamento (`lesson-scene-motor-3d`) e o "restaurava" para sempre.
-   */
-  const rafOriginal = window.requestAnimationFrame
-  const cafOriginal = window.cancelAnimationFrame
-  afterEach(() => {
-    window.requestAnimationFrame = rafOriginal
-    window.cancelAnimationFrame = cafOriginal
-  })
-  const relogio = () => {
-    let fila: FrameRequestCallback[] = []
-    window.requestAnimationFrame = (cb) => {
-      fila.push(cb)
-      return fila.length
-    }
-    window.cancelAnimationFrame = () => {}
-    let agora = 0
-    return async (quadros: number) => {
-      for (let i = 0; i < quadros; i++) {
-        agora += 1000 / 60
-        const chamados = fila
-        fila = []
-        await act(async () => {
-          for (const cb of chamados) cb(agora)
-        })
-      }
-    }
-  }
-  const medidor = () => screen.getByRole('meter').getAttribute('aria-valuenow')
-
-  test('⚠️⚠️ a prévia: a chave É o relógio (sem ▶ nem "Um passo"), e parar a rápida mostra um quadro', async () => {
-    const tocar = relogio()
-    montar('frames')
-    fireEvent.click(await screen.findByRole('button', { name: 'Quadro 2' }))
-    await waitFor(() => expect(medidor()).toBe('1'))
-    // O ▶ e o passo eram um segundo interruptor para a mesma coisa, e mudos com a prévia parada.
-    expect(screen.queryByRole('button', { name: 'Soltar o tempo' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Um passo' })).toBeNull()
-    // Os dois quadros com MINIATURA na faixa: é "cada quadro guarda um desenho inteiro" à vista.
-    expect(document.querySelectorAll('[data-miniatura]')).toHaveLength(2)
-    expect(document.querySelector('[data-previa]')?.getAttribute('data-quadro')).toBe('2')
-    fireEvent.click(screen.getByRole('button', { name: '8' }))
-    const previa = screen.getByRole('button', { name: 'Prévia: parada' })
-    expect(previa.getAttribute('aria-pressed')).toBe('false')
-    fireEvent.click(previa)
-    await tocar(60)
-    await waitFor(() => expect(medidor()).toBe('2'))
-    // Parar a prévia RÁPIDA é a meta que responde a previsão: fica um quadro só na tela.
-    fireEvent.click(screen.getByRole('button', { name: 'Prévia: tocando' }))
-    await waitFor(() => expect(medidor()).toBe('3'))
-    const faixa = (await screen.findByText('prévia')).closest('dl')
-    expect(faixa?.textContent).toContain('parada')
-    fireEvent.click(screen.getByRole('button', { name: '2' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Prévia: parada' }))
-    await tocar(70)
-    await waitFor(() => expect(medidor()).toBe('4'))
-  })
-
-  test('⚠️⚠️ o fantasma: o fogo 2 fecha no quadro 1, e o deslizante só conta quando a mão SOLTA', async () => {
-    montar('onion-skin')
-    const fogo = (await screen.findByRole('slider', {
-      name: 'tamanho do fogo 2',
-    })) as HTMLInputElement
-    expect(fogo.getAttribute('aria-disabled')).toBe('true')
-    expect(screen.getByText('Vá para o quadro 2 para mudar o fogo dele.')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Quadro 2' }))
-    await waitFor(() => expect(fogo.getAttribute('aria-disabled')).toBeNull())
-    // Sem o fantasma, nem régua nem número do fogo 1 no desenho.
-    expect(document.querySelector('[data-pontas]')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Fantasma: desligado' }))
-    await waitFor(() => expect(medidor()).toBe('1'))
-    expect(document.querySelector('[data-fantasma]')).toBeTruthy()
-    expect(document.querySelector('[data-pontas]')).toBeTruthy()
-    // ⚠️ Arrastar de 40 até 0 passa pelo "um pouco maior" (20) SEM soltar: não é gesto terminado.
-    // ⚠️ Mudou de propósito (full review de 16/09/2026): o dedo APERTA antes (`pointerdown`), como no
-    // navegador; um `change` sem dedo nem tecla é o ajuste do leitor de tela e vai na hora.
-    fireEvent.pointerDown(fogo)
-    fireEvent.change(fogo, { target: { value: '20' } })
-    fireEvent.change(fogo, { target: { value: '0' } })
-    expect(medidor()).toBe('1')
-    expect(screen.getByText('5 quadradinhos')).toBeTruthy()
-    fireEvent.pointerUp(fogo)
-    await waitFor(() => expect(fogo.value).toBe('0'))
-    expect(medidor()).toBe('1')
-    // A seta do teclado é um gesto inteiro: o valor vai ao soltar a tecla.
-    fireEvent.keyDown(fogo, { key: 'ArrowRight' })
-    fireEvent.change(fogo, { target: { value: '20' } })
-    fireEvent.keyUp(fogo, { key: 'ArrowRight' })
-    await waitFor(() => expect(medidor()).toBe('2'))
-    const faixa = (await screen.findByText('fantasma')).closest('dl')
-    expect(faixa?.textContent).toContain('um pouco')
-    expect(screen.queryByRole('button', { name: 'Um passo' })).toBeNull()
-  })
-
-  test('⚠️⚠️ os espelhos do Pinta: DUAS chaves, a de cima e de baixo fechada até o lado a lado', async () => {
-    // ⚠️ Mudou de propósito (consertos do review da onda B do lote 5): a escolha de três virou as duas
-    // chaves independentes do Pinta, e a cópia COLADA no meio (a cabine) não conta como a outra asa.
-    montar('symmetry')
-    const cimaBaixo = await screen.findByRole('button', {
-      name: 'Espelho de cima e de baixo: desligado',
-    })
-    expect(cimaBaixo.getAttribute('aria-disabled')).toBe('true')
-    const motivo = document.getElementById(cimaBaixo.getAttribute('aria-describedby') ?? '')
-    expect(motivo?.textContent).toBe('Abre depois que você pintar a asa com o Espelho lado a lado.')
-    // O eixo móvel e a coluna do traço saíram: o Pinta reflete sempre no meio.
-    expect(screen.queryByRole('slider', { name: 'linha do eixo' })).toBeNull()
-    expect(screen.queryByRole('slider', { name: 'coluna do traço' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Pintar a asa' }))
-    await waitFor(() => expect(medidor()).toBe('1'))
-    expect(document.querySelectorAll('[data-casa]')).toHaveLength(10)
-    expect(document.querySelector('[data-meio]')).toBeNull()
-    const lado = screen.getByRole('button', { name: 'Espelho lado a lado: desligado' })
-    expect(lado.getAttribute('aria-pressed')).toBe('false')
-    fireEvent.click(lado)
-    await screen.findByRole('button', { name: 'Espelho lado a lado: ligado' })
-    // A cabine mora no meio: a cópia ENCOSTA no traço, e é o desenho da resposta errada da previsão.
-    fireEvent.click(screen.getByRole('button', { name: 'Pintar a cabine' }))
-    await waitFor(() => expect(document.querySelectorAll('[data-casa]')).toHaveLength(16))
-    expect(medidor()).toBe('1')
-    fireEvent.click(screen.getByRole('button', { name: 'Pintar a asa' }))
-    await waitFor(() => expect(medidor()).toBe('2'))
-    expect(document.querySelector('[data-meio]')?.getAttribute('data-meio')).toBe('x')
-    // A cópia do último traço tem o destaque desenhado (sem animação).
-    expect(document.querySelectorAll('[data-copia-nova]')).toHaveLength(10)
-    await waitFor(() => expect(cimaBaixo.getAttribute('aria-disabled')).toBeNull())
-    // Com as DUAS ligadas: três cópias da asa, e nenhuma meta (o de cima e de baixo pede ele só).
-    fireEvent.click(cimaBaixo)
-    await screen.findByRole('button', { name: 'Espelho de cima e de baixo: ligado' })
-    fireEvent.click(screen.getByRole('button', { name: 'Pintar a asa' }))
-    await waitFor(() => expect(document.querySelectorAll('[data-copia-nova]')).toHaveLength(30))
-    expect(medidor()).toBe('2')
-    fireEvent.click(screen.getByRole('button', { name: 'Espelho lado a lado: ligado' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Pintar a ponta' }))
-    await waitFor(() => expect(medidor()).toBe('3'))
-    expect(document.querySelector('[data-meio]')?.getAttribute('data-meio')).toBe('y')
-    fireEvent.click(screen.getByRole('button', { name: 'Apagar o papel' }))
-    await waitFor(() => expect(document.querySelectorAll('[data-casa]')).toHaveLength(0))
-  })
-
-  test('⚠️⚠️ a lupa: UMA medida para as duas pedras, e a faixa não escreve o que a borda virou', async () => {
-    montar('pixel-vector')
-    const faixa = (await screen.findByText('aproximar')).closest('dl')
-    expect(faixa?.textContent).toContain('1 vez')
-    expect(faixa?.textContent).toContain('de longe')
-    // A escolha "Qual pedra olhar" saiu: a comparação acontece na MESMA lupa.
-    expect(screen.queryByRole('button', { name: 'Olhar a de vetor' })).toBeNull()
-    const lupa = screen.getByRole('slider', { name: 'Aproximar' })
-    // ⚠️ Mudou de propósito (consertos do review da onda B do lote 5, M5): "de perto" é a partir de 4.
-    fireEvent.change(lupa, { target: { value: '3' } })
-    await waitFor(() => expect(faixa?.textContent).toContain('3 vezes'))
-    expect(faixa?.textContent).toContain('de longe')
-    fireEvent.change(lupa, { target: { value: '4' } })
-    await waitFor(() => expect(faixa?.textContent).toContain('4 vezes'))
-    expect(faixa?.textContent).toContain('de perto')
-    expect(faixa?.textContent).not.toMatch(/escadinha|degrau|lisa|igual/)
-    expect(
-      [...document.querySelectorAll('[data-pedra]')].map((p) => p.getAttribute('data-lupa')),
-    ).toEqual(['4', '4'])
-    expect(document.querySelector('[data-grade-da-pedra]')).toBeNull()
-    expect(document.querySelector('svg desc')?.textContent ?? '').toContain('lisa')
-    expect(document.querySelectorAll('[data-ponto]')).toHaveLength(0)
-    fireEvent.change(lupa, { target: { value: '6' } })
-    await waitFor(() => expect(document.querySelectorAll('[data-ponto]')).toHaveLength(4))
-    fireEvent.change(lupa, { target: { value: '1' } })
-    await waitFor(() => expect(medidor()).toBe('3'))
-  })
-
-  test('⚠️⚠️ a folha: a largura do recorte muda o jogo, a folha fica, e o tamanho no jogo espera a nave inteira', async () => {
-    montar('sheet-vs-sprite')
-    const faixa = (await screen.findByText('recorte')).closest('dl')
-    // ⚠️ Mudou de propósito (consertos do review da onda B do lote 5, A4): o jogo abre VAZIO, sem
-    // recorte e sem largura em destaque na bancada.
-    expect(faixa?.textContent).toContain('nenhum')
-    expect(faixa?.textContent).toContain('54 por 54')
-    expect(document.querySelector('[data-jogo-vazio]')).toBeTruthy()
-    expect(screen.getByRole('button', { name: '64' }).getAttribute('aria-current')).toBeNull()
-    const tamanho = screen.getByRole('slider', { name: 'tamanho no jogo' })
-    expect(tamanho.getAttribute('aria-disabled')).toBe('true')
-    expect(
-      screen.getByText('Abre depois que você achar o recorte que mostra uma nave inteira.'),
-    ).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Quadro 2' }).getAttribute('aria-disabled')).toBe(
-      'true',
-    )
-    const sprite = () => document.querySelector('[data-sprite-no-jogo]')
-    expect(sprite()).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: '16' }))
-    await waitFor(() => expect(sprite()?.getAttribute('viewBox')).toBe('0 0 16 32'))
-    fireEvent.click(screen.getByRole('button', { name: '32' }))
-    await waitFor(() => expect(tamanho.getAttribute('aria-disabled')).toBeNull())
-    fireEvent.click(screen.getByRole('button', { name: 'Quadro 2' }))
-    await waitFor(() => expect(sprite()?.getAttribute('viewBox')).toBe('32 0 32 32'))
-    fireEvent.change(tamanho, { target: { value: '80' } })
-    await waitFor(() => expect(faixa?.textContent).toContain('80 por 80'))
-    // A folha e o recorte continuam os mesmos: é a cena inteira nestas linhas.
-    expect(faixa?.textContent).toContain('32 por 32')
-    expect(screen.getByText('folha 64 por 32')).toBeTruthy()
-    expect(document.querySelector('[data-recorte]')?.getAttribute('data-recorte')).toBe('32')
-    // `crop-half`, `crop-whole` e `size-apart` (a folha inteira, `squeezed`, não foi escolhida).
-    expect(medidor()).toBe('3')
-  })
-
-  test('Preenchimento, Contorno e Sem cor; o sol e os três tons de azul', async () => {
-    montar('fill-stroke')
-    fireEvent.click(await screen.findByRole('button', { name: 'Contorno: com cor' }))
-    const semCor = await screen.findByRole('button', { name: 'Contorno: Sem cor' })
-    expect(semCor.getAttribute('aria-pressed')).toBe('false')
-    expect(document.querySelector('[data-amostra="stroke"]')?.hasAttribute('data-acesa')).toBe(true)
-    expect(document.querySelector('[data-xadrez]')).toBeTruthy()
-    cleanup()
-    montar('shading')
-    expect(document.querySelectorAll('[data-tom="sombra"]')).toHaveLength(0)
-    fireEvent.click(await screen.findByRole('button', { name: 'A sombra e a luz: desligadas' }))
-    await waitFor(() =>
-      expect(document.querySelectorAll('[data-tom="sombra"]').length).toBeGreaterThan(0),
-    )
-    expect(document.querySelectorAll('[data-tom="luz"]').length).toBeGreaterThan(0)
-    const sol = screen.getByRole('button', { name: 'O sol: na esquerda' })
-    // Um SELETOR: nenhum dos dois lados é "desligado".
-    expect(sol.getAttribute('aria-pressed')).toBeNull()
-    fireEvent.click(sol)
-    await waitFor(() =>
-      expect(document.querySelector('[data-sol]')?.getAttribute('data-sol')).toBe('right'),
-    )
-  })
-
   test('as vidas: os dois fios mudam contagens diferentes', async () => {
     montar('lives')
     const faixa = (await screen.findByText('vidas')).closest('dl')
@@ -1417,52 +1183,7 @@ describe('o elenco veste a cena INTEIRA, não só o texto do catálogo', () => {
 })
 
 describe('o vocabulário da bancada', () => {
-  /**
-   * A ESCOLHA existe separada da CHAVE por uma razão de acessibilidade, e ela precisa de rede
-   * própria: a migração de cinco grupos (quadro 1/2 nas duas cenas de animação, pixel×vetor, o
-   * pedaço da folha, o modo da batida e os estados do motor) não quebrou teste nenhum — ou seja,
-   * ninguém estava olhando.
-   */
-  test('⚠️⚠️ escolha de dois valores NÃO usa `aria-pressed`', async () => {
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X, G4): a escolha "pixel × vetor" saiu (uma lupa para as
-    // duas pedras). O mesmo contrato, na escolha do quadro da `onion-skin`.
-    render(
-      <InteractiveLessonBlock block={block('onion-skin')} previewContent={content('onion-skin')} />,
-    )
-    const pixel = await screen.findByRole('button', { name: 'Quadro 1' })
-    const vetor = screen.getByRole('button', { name: 'Quadro 2' })
-    // Nenhum dos dois valores é "desligado": o leitor de tela anunciava "não pressionado" para a
-    // alternativa que a criança não escolheu, como se ela estivesse apagada.
-    expect(pixel.getAttribute('aria-pressed')).toBeNull()
-    expect(vetor.getAttribute('aria-pressed')).toBeNull()
-    // Quem vale diz que vale, e só um de cada vez.
-    expect(pixel.getAttribute('aria-current')).toBe('true')
-    expect(vetor.getAttribute('aria-current')).toBeNull()
-
-    fireEvent.click(vetor)
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Quadro 2' }).getAttribute('aria-current')).toBe(
-        'true',
-      ),
-    )
-    expect(screen.getByRole('button', { name: 'Quadro 1' }).getAttribute('aria-current')).toBeNull()
-  })
-
-  test('⚠️⚠️ todo deslizante tem os dois botões de passo, e eles dizem o salto', async () => {
-    // A régua da casa é que toque, teclado e leitor de tela levem ao MESMO lugar. As quatorze
-    // bancadas que moravam dentro do player escreviam o deslizante à mão e não tinham nenhum.
-    render(
-      <InteractiveLessonBlock
-        block={block('pixel-vector')}
-        previewContent={content('pixel-vector')}
-      />,
-    )
-    // ⚠️ Mudou de propósito (lote 5, G4): a lupa se chama "Aproximar", como na proposta do g4.
-    expect(await screen.findByRole('button', { name: 'Aumentar Aproximar' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Diminuir Aproximar' })).toBeTruthy()
-    // O salto só entra no nome quando ele é MAIOR que o passo do deslizante ("aumentar a lupa
-    // em 1" seria ruído); na cena do endereço, onde o botão pula 20, ele entra.
-    cleanup()
+  test('o deslizante de coordenadas mantém os dois botões de passo com o salto anunciado', async () => {
     render(
       <InteractiveLessonBlock
         block={block('coordinates')}
@@ -1470,6 +1191,7 @@ describe('o vocabulário da bancada', () => {
       />,
     )
     expect(await screen.findByRole('button', { name: 'Aumentar x em 20' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Diminuir x em 20' })).toBeTruthy()
   })
 
   test('⚠️ fechado NÃO é escondido: o controle trancado fica na tela com o motivo', async () => {
@@ -1624,7 +1346,7 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
    * controle. As metas travavam em 1 de 2 para sempre, e os testes do core passavam porque chamam
    * `connect` direto — um caminho que a criança não tem.
    *
-   * O contrato, varrido nas 45 cenas a partir de `scenePorts` (nunca de uma lista escrita aqui):
+   * O contrato percorre o catálogo atual a partir de `scenePorts`:
    * 1. na ABERTURA, operando cada botão da bancada, a porta é ligada; ou
    * 2. o controle que a liga depois das descobertas JÁ ESTAVA na abertura, fechado e dizendo o
    *    motivo ao leitor de tela (`aria-describedby`). Fechado não é escondido.
@@ -1702,8 +1424,9 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
     }
   }
 
-  test('⚠️⚠️ nas 45 cenas, nenhuma porta fica sem controle', () => {
+  test('no catálogo atual, nenhuma porta fica sem controle', () => {
     const falhas: string[] = []
+    const tiposVarridos = new Set<ScenePort>()
     let portasVarridas = 0
     let abertasNaChegada = 0
     let fechadasComMotivo = 0
@@ -1714,6 +1437,7 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
       const depois = operar(scene, depoisDasDescobertas(scene))
       for (const port of portas) {
         portasVarridas++
+        tiposVarridos.add(port)
         if (chegada.portas.has(port)) {
           abertasNaChegada++
           continue
@@ -1735,47 +1459,10 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
     }
     expect(falhas).toEqual([])
     // Anti-vácuo: a varredura mediu portas de verdade, e passou pelos DOIS caminhos do contrato.
-    expect(portasVarridas).toBeGreaterThanOrEqual(17)
+    expect(tiposVarridos).toEqual(new Set(SCENE_PORTS))
+    expect(portasVarridas).toBeGreaterThanOrEqual(SCENE_PORTS.length)
     expect(abertasNaChegada).toBeGreaterThan(0)
     expect(fechadasComMotivo).toBeGreaterThan(0)
-  })
-
-  test('⚠️ a chave diz o ESTADO e o elenco, e a fechada diz o motivo', async () => {
-    const NAVE = { hero: { name: 'nave', gender: 'f' as const } }
-    const c: InteractiveBlock = {
-      ...content('camera'),
-      activity: { type: 'experimentation', scene: 'camera', cast: NAVE },
-    }
-    render(
-      <InteractiveLessonBlock
-        block={{ id: 'b', blockRevision: 'r', kind: 'interactive', sortOrder: 0, content: c }}
-        previewContent={c}
-      />,
-    )
-    const chave = await screen.findByRole('button', { name: 'A câmera segue a nave: desligada' })
-    expect(chave.getAttribute('aria-pressed')).toBe('false')
-    fireEvent.click(chave)
-    const ligada = await screen.findByRole('button', { name: 'A câmera segue a nave: ligada' })
-    expect(ligada.getAttribute('aria-pressed')).toBe('true')
-    cleanup()
-
-    render(
-      <InteractiveLessonBlock block={block('diagonal')} previewContent={content('diagonal')} />,
-    )
-    const correcao = await screen.findByRole('button', {
-      name: 'A correção da diagonal: desligada',
-    })
-    expect(correcao.getAttribute('aria-disabled')).toBe('true')
-    // No Tab, e sem responder: tocar na chave fechada não liga a correção.
-    expect((correcao as HTMLButtonElement).disabled).toBe(false)
-    fireEvent.click(correcao)
-    expect(
-      screen
-        .getByRole('button', { name: 'A correção da diagonal: desligada' })
-        .getAttribute('aria-pressed'),
-    ).toBe('false')
-    const nota = document.getElementById(correcao.getAttribute('aria-describedby') ?? '')
-    expect(nota?.textContent).toMatch(/^Abre depois/)
   })
 })
 
@@ -2237,252 +1924,5 @@ describe('⚠️⚠️ consertos do review do lote 1 (Raio-X)', () => {
     fireEvent.pointerUp(origem, { pointerId: 3, button: 0, clientX: 300, clientY: 100 })
     fireEvent.click(destino)
     expect(acoes).toEqual([])
-  })
-})
-
-describe('⚠️⚠️ consertos do review do lote 4 (Raio-X): as cenas de quadro longo não parecem travadas', () => {
-  const rafOriginal = window.requestAnimationFrame
-  const cafOriginal = window.cancelAnimationFrame
-  let fila: FrameRequestCallback[] = []
-  /** O relógio do navegador na mão: cada chamada toca os quadros pedidos, a 60 Hz. */
-  const relogioManual = () => {
-    fila = []
-    window.requestAnimationFrame = (cb) => {
-      fila.push(cb)
-      return fila.length
-    }
-    window.cancelAnimationFrame = () => {}
-    let agora = 0
-    return async (quantos: number) => {
-      for (let i = 0; i < quantos; i++) {
-        agora += 1000 / 60
-        const chamados = fila.splice(0)
-        await act(async () => {
-          for (const cb of chamados) cb(agora)
-        })
-      }
-    }
-  }
-  /**
-   * ⚠️⚠️ "Menos movimento" DESLIGADO de propósito (full review de 16/09/2026): com ele o relógio anda em
-   * passos de 0,2 s e a barra não recomeça nos 33 quadros abaixo. A suíte inteira reprovava aqui quando
-   * um arquivo anterior deixava um `matchMedia` falso respondendo `true` a toda consulta.
-   */
-  const matchMediaOriginal = window.matchMedia
-  beforeEach(() => {
-    window.matchMedia = ((query: string) => ({
-      matches: false,
-      media: query,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      addListener: () => {},
-      removeListener: () => {},
-    })) as unknown as typeof window.matchMedia
-  })
-  afterEach(() => {
-    window.requestAnimationFrame = rafOriginal
-    window.cancelAnimationFrame = cafOriginal
-    window.matchMedia = matchMediaOriginal
-  })
-  const barra = () => document.querySelector<HTMLElement>('[data-quadro-em-andamento]')
-  const largura = () => Number.parseFloat(barra()?.querySelector('div')?.style.width ?? 'NaN')
-
-  // ⚠️ Mudou de propósito (lote 5 do Raio-X, G6): era a `pool`, que passou a 10 quadros por segundo (o
-  // cacto atravessa a pista em pedaços à vista) e saiu das cenas de quadro longo. A `entity-state`
-  // segue a 1 por segundo, e é nela que a barra continua sendo o único sinal de que o ▶ anda.
-  test('⚠️⚠️ entity-state: com o ▶ rodando, a faixa mostra o quadro em andamento, e ele zera no quadro', async () => {
-    // A primeira mudança do palco vinha 1,1 s depois do ▶, e o único retorno era o ícone virar ⏸.
-    const tocar = relogioManual()
-    render(
-      <InteractiveLessonBlock
-        block={block('entity-state')}
-        previewContent={content('entity-state')}
-      />,
-    )
-    // Parado, não há barra: ela é do tempo CORRENDO.
-    expect(barra()).toBeNull()
-    fireEvent.click(await screen.findByRole('button', { name: 'Soltar o tempo' }))
-    await tocar(31)
-    await waitFor(() => expect(barra()).not.toBeNull())
-    // ⚠️ Decorativa: quem usa leitor de tela não ouve a barra a cada fatia.
-    expect(barra()?.getAttribute('aria-hidden')).toBe('true')
-    // Meio segundo de ▶: a barra está no meio do caminho do quadro de 1 s.
-    const meio = largura()
-    expect(meio).toBeGreaterThan(30)
-    expect(meio).toBeLessThan(70)
-    // Passou do segundo: o quadro fechou e a barra recomeçou.
-    await tocar(33)
-    await waitFor(() => expect(largura()).toBeLessThan(meio))
-    // Pausado, ela sai.
-    fireEvent.click(screen.getByRole('button', { name: 'Parar o tempo' }))
-    await waitFor(() => expect(barra()).toBeNull())
-  })
-
-  test('⚠️ nas de 4 quadros por segundo em diante a barra não existe: o palco já muda à vista', async () => {
-    const tocar = relogioManual()
-    render(<InteractiveLessonBlock block={block('contact')} previewContent={content('contact')} />)
-    fireEvent.click(await screen.findByRole('button', { name: 'Soltar o tempo' }))
-    await tocar(20)
-    expect(screen.getByRole('button', { name: 'Parar o tempo' })).toBeTruthy()
-    expect(barra()).toBeNull()
-  })
-})
-
-describe('⚠️⚠️ consertos do review da onda B do lote 5 (G4): a prévia, o espelho e a bancada', () => {
-  const rafOriginal = window.requestAnimationFrame
-  const cafOriginal = window.cancelAnimationFrame
-  const matchMediaOriginal = window.matchMedia
-  const medirOriginal = Element.prototype.getBoundingClientRect
-  const escondidaOriginal = Object.getOwnPropertyDescriptor(document, 'hidden')
-  afterEach(() => {
-    window.requestAnimationFrame = rafOriginal
-    window.cancelAnimationFrame = cafOriginal
-    window.matchMedia = matchMediaOriginal
-    Element.prototype.getBoundingClientRect = medirOriginal
-    if (escondidaOriginal) Object.defineProperty(document, 'hidden', escondidaOriginal)
-    else Reflect.deleteProperty(document, 'hidden')
-  })
-  /**
-   * O relógio do navegador na mão, a 60 Hz: cada chamada toca os quadros pedidos. ⚠️ Com o
-   * `cancelAnimationFrame` de verdade: a fatia da prévia muda com a velocidade, o laço do relógio é
-   * refeito, e um cancelamento mudo deixaria DOIS laços andando o mesmo motor.
-   */
-  const relogioManual = () => {
-    let fila = new Map<number, FrameRequestCallback>()
-    let proximo = 0
-    window.requestAnimationFrame = (cb) => {
-      proximo += 1
-      fila.set(proximo, cb)
-      return proximo
-    }
-    window.cancelAnimationFrame = (id) => {
-      fila.delete(id)
-    }
-    let agora = 0
-    return async (quadros: number) => {
-      for (let i = 0; i < quadros; i++) {
-        agora += 1000 / 60
-        const chamados = [...fila.values()]
-        fila = new Map()
-        await act(async () => {
-          for (const cb of chamados) cb(agora)
-        })
-      }
-    }
-  }
-  const menosMovimento = () => {
-    window.matchMedia = ((query: string) => ({
-      matches: query.includes('prefers-reduced-motion'),
-      media: query,
-      onchange: null,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      addListener: () => {},
-      removeListener: () => {},
-      dispatchEvent: () => false,
-    })) as unknown as typeof window.matchMedia
-  }
-  const montar = (scene: SceneId) => {
-    const c = content(scene)
-    render(
-      <InteractiveLessonBlock
-        block={{ id: 'b', blockRevision: 'r', kind: 'interactive', sortOrder: 0, content: c }}
-        previewContent={c}
-      />,
-    )
-  }
-  const medidor = () => screen.getByRole('meter').getAttribute('aria-valuenow')
-  const quadroDaPrevia = () => document.querySelector('[data-previa]')?.getAttribute('data-quadro')
-
-  test('frames (A1): com MENOS MOVIMENTO, a 8 por segundo a prévia troca 8 vezes por segundo', async () => {
-    // Com a fatia de 0,2 s o motor passava 1,6 troca por fatia, e a prévia a 8 trocava ~2 vezes por
-    // segundo, igual ao "devagar" (medido na banca: 5 trocas em 2 s).
-    menosMovimento()
-    const tocar = relogioManual()
-    montar('frames')
-    const trocasEmDoisSegundos = async () => {
-      const vistos: (string | null | undefined)[] = []
-      for (let i = 0; i < 120; i++) {
-        await tocar(1)
-        vistos.push(quadroDaPrevia())
-      }
-      return vistos.filter((q, i) => i > 0 && q !== vistos[i - 1]).length
-    }
-    fireEvent.click(await screen.findByRole('button', { name: '8' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Prévia: parada' }))
-    const oito = await trocasEmDoisSegundos()
-    expect(oito).toBeGreaterThanOrEqual(14)
-    expect(oito).toBeLessThanOrEqual(17)
-    // ⚠️ A 12 por segundo a fatia vai EXATA ao motor: com o tempo medido, a cada cinco fatias duas trocas
-    // caíam juntas, e o fogo ficava parado uma fatia.
-    fireEvent.click(screen.getByRole('button', { name: '12' }))
-    const doze = await trocasEmDoisSegundos()
-    expect(doze).toBeGreaterThanOrEqual(22)
-    expect(doze).toBeLessThanOrEqual(25)
-  })
-
-  test('frames (B1): com a prévia tocando, a escolha do quadro fica FECHADA, sem destaque, com o motivo', async () => {
-    const tocar = relogioManual()
-    montar('frames')
-    fireEvent.click(await screen.findByRole('button', { name: 'Prévia: parada' }))
-    await tocar(30)
-    const um = screen.getByRole('button', { name: 'Quadro 1' })
-    const dois = screen.getByRole('button', { name: 'Quadro 2' })
-    expect(um.getAttribute('aria-disabled')).toBe('true')
-    expect(um.getAttribute('aria-current')).toBeNull()
-    expect(dois.getAttribute('aria-current')).toBeNull()
-    const motivo = document.getElementById(um.getAttribute('aria-describedby') ?? '')
-    expect(motivo?.textContent).toBe('Pare a prévia para escolher um quadro.')
-    fireEvent.click(screen.getByRole('button', { name: 'Prévia: tocando' }))
-    await waitFor(() => expect(um.getAttribute('aria-disabled')).toBeNull())
-  })
-
-  test('frames (MÉDIO-4): a aba escondida para o relógio, a tela diz "parada", e passar do quadro 1 ao 2 conta', async () => {
-    const tocar = relogioManual()
-    montar('frames')
-    fireEvent.click(await screen.findByRole('button', { name: '8' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Prévia: parada' }))
-    await tocar(40)
-    await waitFor(() => expect(medidor()).toBe('1'))
-    // A aba some: o player para o relógio sem passar pelo motor, que segue "tocando".
-    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
-    await act(async () => {
-      document.dispatchEvent(new Event('visibilitychange'))
-    })
-    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false })
-    const faixa = (await screen.findByText('prévia')).closest('dl')
-    await waitFor(() => expect(faixa?.textContent).toContain('parada'))
-    expect(screen.getByRole('button', { name: 'Prévia: parada' })).toBeTruthy()
-    // O pedido de `two-drawings` ao pé da letra: com a prévia parada, do quadro 1 para o quadro 2.
-    fireEvent.click(screen.getByRole('button', { name: 'Quadro 1' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Quadro 2' }))
-    await waitFor(() => expect(medidor()).toBe('2'))
-    // E parar assim não é `paused-one`: ninguém parou a prévia rápida.
-    expect(medidor()).toBe('2')
-  })
-
-  test('symmetry (M3, BAIXO-12): o convite ao toque e o dedo que pinta só com casa de dedo', async () => {
-    montar('symmetry')
-    const convite = await screen.findByText('Ou toque num quadradinho da grade.')
-    const grade = document.querySelector('[data-toque-na-grade]') as SVGElement | null
-    // Sem medida (a grade de 8 px do celular), o convite some e a página rola com o dedo na grade.
-    expect(convite.hasAttribute('hidden')).toBe(true)
-    expect(grade?.style.touchAction).toBe('auto')
-    cleanup()
-    // Com a coluna larga, cada casa passa de 16 px: a grade vira papel de desenho.
-    Element.prototype.getBoundingClientRect = () =>
-      ({ width: 320, height: 320, x: 0, y: 0, top: 0, left: 0, right: 320, bottom: 320 }) as DOMRect
-    montar('symmetry')
-    const largo = await screen.findByText('Ou toque num quadradinho da grade.')
-    await waitFor(() => expect(largo.hasAttribute('hidden')).toBe(false))
-    expect(
-      (document.querySelector('[data-toque-na-grade]') as SVGElement | null)?.style.touchAction,
-    ).toBe('none')
-  })
-
-  test('as escolhas de NÚMERO (velocidade, recorte) têm 44 px de largura (M2)', async () => {
-    montar('frames')
-    for (const numero of ['2', '4', '8', '12'])
-      expect((await screen.findByRole('button', { name: numero })).className).toContain('min-w-11')
   })
 })

@@ -103,7 +103,8 @@ test('referência de recibo é projetada antes de lembrar e retirar; resultado e
       (value) => value.includes('Criança') || value.includes('state'),
     ),
   ).toBe(false)
-  journal.forget({ ...receipt, state: 'closed_without_effect' })
+  const closedReceipt = { ...receipt, state: 'closed_without_effect' }
+  journal.forget(closedReceipt)
   expect(journal.read()).toEqual([])
 })
 

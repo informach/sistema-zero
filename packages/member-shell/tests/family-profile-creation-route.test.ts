@@ -257,7 +257,11 @@ test('recuperação, fechamento e ACK correlacionam tipo/nonce e mantêm respost
 test('recuperação exige sessão do documento, CSRF e corpo vazio; 404 não prova ausência', async () => {
   const ref = { kind: 'change', requestId: randomUUID() },
     ctx = { params: Promise.resolve(ref) }
-  for (const headers of [{ origin: 'https://outro.test' }, { 'x-sz-session': randomUUID() }]) {
+  const invalidHeaders: Record<string, string>[] = [
+    { origin: 'https://outro.test' },
+    { 'x-sz-session': randomUUID() },
+  ]
+  for (const headers of invalidHeaders) {
     const f = fixture()
     expect(
       (await f.routes.closeProfileRequest.POST(request('POST', {}, headers), ctx)).status,

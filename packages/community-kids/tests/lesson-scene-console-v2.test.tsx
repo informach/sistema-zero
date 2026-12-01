@@ -146,12 +146,12 @@ describe('o console v2: o momento, as descobertas e o pé do mundo', () => {
   })
 
   test('um valor longo na faixa é marcado (`data-medida`) para o CSS não o quebrar em três linhas', async () => {
-    // A `frames` lê "4 quadros por segundo" (21 caracteres): é `longa`; "1 de 2" e "parada" não.
-    const { container } = abrir(bloco({ type: 'experimentation', scene: 'frames' }))
+    // A proteção da cena atual produz "0 quadros restando", mantendo a régua genérica de largura.
+    const { container } = abrir(bloco({ type: 'experimentation', scene: 'invincibility' }))
     await screen.findByRole('meter')
     const longos = [...container.querySelectorAll('.sz-scene-hud-tile[data-medida="longa"]')]
     expect(longos.length).toBe(1)
-    expect(longos[0]?.querySelector('dd')?.textContent).toBe('4 quadros por segundo')
+    expect(longos[0]?.querySelector('dd')?.textContent).toBe('0 quadros restando')
     expect(container.querySelectorAll('.sz-scene-hud-tile:not([data-medida])').length).toBe(2)
   })
 })

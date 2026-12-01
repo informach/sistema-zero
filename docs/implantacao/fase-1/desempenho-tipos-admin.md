@@ -26,6 +26,12 @@ com evidência do compilador. Não aumentar heap nem transformar falha em skip.
 
 ## Rastreio e segunda hipótese
 
+Retorno46766925219/e501: Admin terminou sem OOM também na lane conjunta.
+Interfaces falhou em fixtures de headers/recibo e testes Kids de cenas retiradas
+pela outra frente. Esses resíduos foram ajustados pela coordenação; ver
+integracao-testes-cenas-retiradas.md. Não atribuir essas falhas à memória nem
+declarar o grupo inteiro verde antes do novo CI.
+
 Run46765276643/SHA37d4dc429 compilou Admin inteiro com generateTrace,
 extendedDiagnostics, Node24 e heap8GB: SIGABRT em319.40s, RSS8721400KB.
 O trace parcial tem90788 eventos/21.6MB. O arquivo com maior check completo é
