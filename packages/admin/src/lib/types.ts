@@ -134,6 +134,9 @@ export interface AdminEntitlementView {
    * cai no comportamento anterior em vez de chamar tudo de vencido.
    */
   activeNow?: boolean
+  accessStatus?: 'active' | 'inactive' | 'review'
+  accessWindow?: Readonly<{ startsAt: string; endsAt: string | null }> | null
+  accessEvaluatedAt?: string
 }
 
 /** Rótulo do TIPO de produto (kind do catálogo) — a subcoluna "o que é isto". */

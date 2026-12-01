@@ -680,7 +680,14 @@ test('concurrent signed delivery commits for only one owner and rolls back the c
 
 function courseReadHttp(ownerId: string, at: string) {
   const repository = new DrizzleEntitlementRepository(members.db),
-    built = buildApp({ now: new Date(at), courseAccessEntitlements: repository })
+    token = 'native-course-read-gateway-32chars',
+    built = buildApp({
+      now: new Date(at),
+      courseAccessEntitlements: repository,
+      memberDetailEntitlements: repository,
+      requireAdmin: true,
+      internalToken: token,
+    })
   seedSampleCourse(built.courses, 'native-course', 'published', 'kids')
   const course = built.courses.courses.find((item) => item.slug === 'native-course')
   if (!course) throw new Error('Expected the recorded parent course fixture')
@@ -688,10 +695,21 @@ function courseReadHttp(ownerId: string, at: string) {
   const get = () =>
     built.app.handle(
       new Request('http://local/members/courses/native-course?audience=kids', {
-        headers: { 'x-auth-user-id': ownerId },
+        headers: { 'x-auth-user-id': ownerId, 'x-internal-token': token },
       }),
     )
-  return { ...built, repository, get }
+  const adminGet = () =>
+    built.app.handle(
+      new Request(`http://local/members/admin/members/${ownerId}`, {
+        headers: {
+          'x-internal-token': token,
+          'x-auth-user-id': ownerId,
+          'x-auth-user-role': 'admin',
+          'x-auth-user-status': 'active',
+        },
+      }),
+    )
+  return { ...built, repository, get, adminGet }
 }
 
 test('real course HTTP consumes native read proofs, keeps writer aggregates separate and reflects revoke and finite restoration', async () => {
@@ -730,6 +748,15 @@ test('real course HTTP consumes native read proofs, keeps writer aggregates sepa
   const restored = await http.get()
   expect(restored.status).toBe(200)
   expect((await restored.json()).access.expiresAt).toBe('2026-11-15T12:00:00.000Z')
+  const restoredAdmin = await http.adminGet()
+  expect(restoredAdmin.status).toBe(200)
+  expect((await restoredAdmin.json()).entitlements[0]).toMatchObject({
+    status: 'active',
+    activeNow: true,
+    accessStatus: 'active',
+    expiresAt: '2026-11-15T12:00:00.000Z',
+    accessWindow: { startsAt: '2026-11-10T12:00:00.000Z', endsAt: '2026-11-15T12:00:00.000Z' },
+  })
   http.clockRef.now = new Date('2026-11-16T12:00:00.000Z')
   expect((await http.get()).status).toBe(403)
   expect((await http.repository.findById(f.item.id))?.status).toBe('active')
@@ -746,6 +773,18 @@ test('real course HTTP distinguishes unqualified legacy authority from known abs
   const unavailable = await http.get()
   expect(unavailable.status).toBe(503)
   expect((await unavailable.json()).error.code).toBe('ENTITLEMENT_ACCESS_UNAVAILABLE')
+  const detail = await http.adminGet()
+  expect(detail.status).toBe(200)
+  const storedDetail = await detail.json()
+  expect(storedDetail.entitlements).toHaveLength(1)
+  expect(storedDetail.entitlements[0]).toMatchObject({
+    status: 'active',
+    activeNow: false,
+    accessStatus: 'review',
+    accessWindow: null,
+    expiresAt: '2027-05-01T12:00:00.000Z',
+    accessEvaluatedAt: '2026-11-03T12:00:00.000Z',
+  })
   expect(
     await http.repository.listActiveByUser(f.item.userId, new Date('2026-11-03T12:00:00.000Z')),
   ).toHaveLength(0)

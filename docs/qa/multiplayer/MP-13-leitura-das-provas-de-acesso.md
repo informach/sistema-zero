@@ -65,3 +65,18 @@ O cenário financeiro de três compras reais também atravessa o HTTP de Members
 Recibos: `.cache/mp13-runtime-read-targeted-final.log`, `.cache/mp13-runtime-course-http-final-sql.log`, `.cache/mp13-runtime-read-members-final-types.log` e `.cache/mp13-runtime-read-test-final-types.log`. A execução SQL conjunta do fechamento passou com 77 testes, 444 verificações e zero falhas em 49,15 s, registrada em `.cache/mp13-runtime-course-consolidated-sql.log`. A revisão adicional do SHA anterior passou no checkout fixado em `28f0c9a16`: 20 ensaios de Admin e hospedagem, 97 verificações, sem depender dos arquivos editados deste lote.
 
 O item 4 permanece aberto para a união futura dos cards em lote e os leitores administrativos/DTOs de confirmação; SQL direto, lembretes e contagens estão no item 5. Também permanecem a recuperação histórica e a ativação do consumidor financeiro. Esses pendentes impedem promover este checkpoint isolado para um ambiente público.
+
+
+## Leitura administrativa e estados compreensíveis
+
+O detalhe administrativo lê os originais e a resolução efetiva pelo reader limitado, com relógio explícito. O DTO mantém `status`, versão, origem e datas do registro. Expõe separadamente `accessStatus`, `accessWindow` e `accessEvaluatedAt`. Um registro físico ativo com autoridade não qualificada retorna `activeNow: false` e estado de conferência, mantendo sua data registrada intacta.
+
+O painel usa os estados efetivos do serviço. `Verificar acesso` não é apresentado como ativo nem como vencido. `Sem acesso agora` distingue uma lacuna conhecida de uma prova indisponível. A coluna identifica a validade do registro; quando a janela confirmada difere, mostra seu prazo em uma segunda linha. Respostas de serviços antigos mantêm a compatibilidade anterior.
+
+Passaram 43 testes de Admin/Members (144 verificações), os tipos completos de Members, testes Multiplayer e Admin, e 16 testes SQL/HTTP reais (111 verificações, 7,88 s). Os testes usam o gateway sintético completo, incluindo token interno, papel e situação ativa; a autoridade da matrícula e as consultas do Admin são SQL reais. O caso legado comprova simultaneamente o 503 do curso e o DTO administrativo em revisão. A restauração finita aparece com sua janela própria e conserva a origem.
+
+A conferência visual usou a célula JSX extraída do componente atual, os componentes reais de tabela/selo e o CSS compilado do Admin. Os dados são sintéticos, sem registros em ambientes públicos. Conferidos os tamanhos 1.100 e 390 px: [desktop](assets/MP-13-admin-access-desktop.png) e [tela estreita](assets/MP-13-admin-access-mobile.png). É uma conferência do trecho alterado, não uma homologação do login no navegador. A captura usou Playwright em Node com Chrome isolado; o processo foi fechado.
+
+Recibos: `.cache/mp13-admin-read-closing-targeted.log`, `.cache/mp13-admin-read-wired-http-sql.log`, `.cache/mp13-admin-read-wired-members-types.log`, `.cache/mp13-admin-read-wired-test-types.log` e `.cache/mp13-admin-read-admin-types.log`. A regressão ampla do checkpoint `88837e55f` passou no checkout fixado enquanto este lote era implementado: 3.056 testes, 861 ignorados sem SQL, 27.318 verificações, zero falhas, 101,89 s.
+
+O mapper ainda aceita os agregados dos DTOs de confirmação de escrita existentes; esses chamadores continuam no item 4. Também faltam a união futura dos cards em lote, SQL direto/contagens/lembretes, recuperação histórica e consumidor financeiro. Nenhuma dessas pendências foi marcada como concluída. A revisão e integração dos sete commits da MP-29 iniciaram em branch isolada; a autoria Python da MP-30 pode seguir na outra sessão, sem SDK provisório nem aceite antes de suas dependências.

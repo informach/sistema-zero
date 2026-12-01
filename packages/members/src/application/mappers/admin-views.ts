@@ -1,5 +1,6 @@
 import type { CertificateRecord } from '../../domain/certificate/certificate'
 import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
+import { EntitlementReadModel } from '../../domain/entitlement/entitlement-read-model'
 import type { MemberCourseRating } from '../../domain/ports/course-rating-repository.port'
 import type { MemberSummary } from '../../domain/ports/entitlement-repository.port'
 
@@ -41,19 +42,31 @@ export interface AdminEntitlementView {
    * A regra vem de QUEM É O DONO dela, em vez de ser recalculada na tela.
    */
   activeNow: boolean
+  /** Effective state, separate from the persisted CAS status and original dates. */
+  accessStatus?: 'active' | 'inactive' | 'review'
+  accessWindow?: Readonly<{ startsAt: string; endsAt: string | null }> | null
+  accessEvaluatedAt?: string
 }
 
 export function toAdminEntitlementView(
-  e: EntitlementAggregate,
+  e: EntitlementAggregate | EntitlementReadModel,
   now: Date = new Date(),
 ): AdminEntitlementView {
-  const s = e.toSnapshot()
+  const s = e.toSnapshot(),
+    resolution = e instanceof EntitlementReadModel ? e.resolution : null
   return {
     id: s.id,
     userId: s.userId,
     version: s.version,
     status: s.status,
-    activeNow: e.isActiveAt(now),
+    activeNow: resolution ? resolution.status === 'active' : e.isActiveAt(now),
+    ...(resolution
+      ? {
+          accessStatus: resolution.status,
+          accessWindow: resolution.status === 'active' ? resolution.window : null,
+          accessEvaluatedAt: resolution.evaluatedAt,
+        }
+      : {}),
     accessType: s.accessType,
     productId: s.productId,
     productKind: s.productKind,

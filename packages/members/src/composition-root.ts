@@ -1309,7 +1309,13 @@ export async function createApplication(env: Env): Promise<Application> {
 
   // Gestão admin (painel)
   const listMembers = new ListMembersService(entitlements, clock)
-  const getMemberDetail = new GetMemberDetailService(entitlements, courses, progress, positions)
+  const getMemberDetail = new GetMemberDetailService(
+    entitlements,
+    courses,
+    progress,
+    positions,
+    clock,
+  )
   // Uso por ferramenta (ficha admin) — hub best-effort (noop sem HUB_BASE_URL → cartões null).
   const toolUsage = new DrizzleToolUsageRepository(db)
   const getMemberToolUsage = new GetMemberToolUsageService(toolUsage, hub)

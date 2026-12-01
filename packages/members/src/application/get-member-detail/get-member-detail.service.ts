@@ -38,9 +38,11 @@ export class GetMemberDetailService {
     private readonly courses: CourseRepository,
     private readonly progress: ProgressRepository,
     private readonly videoPositions: VideoPositionRepository,
+    private readonly clock: () => Date,
   ) {}
 
   async execute(userId: string, profileIds: string[] = []): Promise<MemberDetailView> {
+    const now = new Date(this.clock().getTime())
     const uniqueProfileIds = [...new Set(profileIds)].filter((profileId) => profileId !== userId)
     const learnerIds = [userId, ...uniqueProfileIds]
     const [ents, lastCompletedByLearner, lastAccessedByLearner] = await Promise.all([
@@ -114,7 +116,15 @@ export class GetMemberDetailService {
       return views
     }
 
-    const entitlementViews = ents.map((e) => toAdminEntitlementView(e))
+    const proofs = await this.entitlements.readAccessByIds(
+      userId,
+      ents.map((item) => item.id),
+      now,
+    )
+    const entitlementViews = ents.flatMap((item) => {
+      const proof = proofs.get(item.id)
+      return proof ? [toAdminEntitlementView(proof, now)] : []
+    })
     const accountProgress = progressFor(userId)
 
     // Sem perfis (conta nunca criou) → comportamento de sempre (só `progress`).

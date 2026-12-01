@@ -762,7 +762,7 @@ function OverviewTab({
               <TableHead>Situação</TableHead>
               <TableHead>Origem</TableHead>
               <TableHead>Liberado em</TableHead>
-              <TableHead>Validade</TableHead>
+              <TableHead>Validade do registro</TableHead>
               <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
@@ -797,7 +797,20 @@ function OverviewTab({
                   </TableCell>
                   <TableCell className="text-muted-foreground">{formatDate(e.grantedAt)}</TableCell>
                   <TableCell className="text-muted-foreground">
-                    {e.expiresAt ? formatDate(e.expiresAt) : 'Vitalícia'}
+                    <div className="space-y-1">
+                      <div>{e.expiresAt ? formatDate(e.expiresAt) : 'Sem prazo'}</div>
+                      {e.accessStatus === 'active' &&
+                      e.accessWindow &&
+                      e.accessWindow.endsAt !== e.expiresAt ? (
+                        <div className="text-foreground text-xs">
+                          {e.accessWindow.endsAt
+                            ? `Acesso atual até ${formatDate(e.accessWindow.endsAt)}`
+                            : 'Acesso atual sem prazo'}
+                        </div>
+                      ) : e.accessStatus === 'review' ? (
+                        <div className="text-xs">Acesso aguardando conferência</div>
+                      ) : null}
+                    </div>
                   </TableCell>
                   <TableCell className="text-right">
                     {busyId === e.id ? (

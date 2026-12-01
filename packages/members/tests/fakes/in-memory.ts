@@ -312,6 +312,26 @@ export class InMemoryEntitlementRepository implements EntitlementRepository {
       .map((state) => fixtureAccessModel(state, now))
   }
 
+  async readAccessByIds(userId: string, ids: readonly string[], now: Date) {
+    const result = new Map<string, EntitlementReadModel | null>()
+    for (const id of ids) {
+      const state = this.byId.get(id)
+      result.set(
+        id,
+        !state || state.userId !== userId
+          ? null
+          : isActive(state, now) && state.grantedAt <= now
+            ? fixtureAccessModel(state, now)
+            : EntitlementReadModel.capture(structuredClone(state), {
+                status: 'inactive',
+                evaluatedAt: now.toISOString(),
+                reason: 'fixture-inactive',
+              }),
+      )
+    }
+    return result
+  }
+
   async listByUserId(userId: string): Promise<EntitlementAggregate[]> {
     return [...this.byId.values()]
       .filter((s) => s.userId === userId)
