@@ -54,6 +54,7 @@ export function toPaymentView(payment: PaymentAggregate): PaymentView {
             'refundOperation',
             'providerFinancialReview',
             'providerFullRefundEvidence',
+            'providerFinancialReviewLimit',
             'refundOperationHistory',
             'planChangeCredit',
             'planChangeCreditHistory',

@@ -101,6 +101,8 @@ describe('ProcessPaymentService (Pix)', () => {
   test.each([
     'refundOperation',
     'providerFinancialReview',
+    'providerFullRefundEvidence',
+    'providerFinancialReviewLimit',
   ])('consumer não injeta %s antes de criar cobrança', async (field) => {
     await expect(service.execute({ ...baseCommand, metadata: { [field]: null } })).rejects.toThrow(
       'reservados',

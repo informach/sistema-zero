@@ -36,5 +36,7 @@ Continuação da entrega 4 de `2026-11-30-qualificacao-financeira-e-estornos-ext
 
 - [ ] Matriz de integral, conjunto de parciais, parcial, pendente, recusado, ausente, futuro, duplicado, captura já estornada, operação local incerta, crédito em uso, ciclos e fonte manual independente.
 - [ ] Exercitar também os limites de histórico/revisões e de tamanho da fonte: exceder um orçamento não pode renovar autoridade positiva antiga. Corrigir qualquer achado comprovado antes da habilitação.
+
+  Reprodução do limite de 64 e correção em execução no subplano `2026-12-01-capacidade-da-fonte-financeira.md`. Os blocos 1–3 acima permanecem revisados; este achado impede concluir a revisão integrada.
 - [ ] Tipos/testes/formatação dos pacotes afetados, PostgreSQL descartável, recibo de QA e atualização dos planos. Nenhum teste financeiro real ou dado de cliente.
 - [ ] Voltar à entrega 5 e depois à primeira concessão/consumidor de MP-13. A revisão completa do Multiplayer permanece exigida ao final das 64 tarefas.

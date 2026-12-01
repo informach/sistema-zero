@@ -265,6 +265,8 @@ describe('CreateSubscriptionService', () => {
   test.each([
     'refundOperation',
     'providerFinancialReview',
+    'providerFullRefundEvidence',
+    'providerFinancialReviewLimit',
   ])('consumer não injeta %s na assinatura antes de qualquer efeito', async (field) => {
     const service = buildService({ subscriptions, payments, planRegistry, gateway })
     await expect(service.execute({ ...baseCommand, metadata: { [field]: null } })).rejects.toThrow(

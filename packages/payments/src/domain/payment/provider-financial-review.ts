@@ -75,5 +75,8 @@ export function copyProviderFinancialMetadata(
     ...(Object.hasOwn(metadata, 'providerFullRefundEvidence')
       ? { providerFullRefundEvidence: structuredClone(metadata.providerFullRefundEvidence) }
       : {}),
+    ...(Object.hasOwn(metadata, 'providerFinancialReviewLimit')
+      ? { providerFinancialReviewLimit: structuredClone(metadata.providerFinancialReviewLimit) }
+      : {}),
   }
 }

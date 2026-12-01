@@ -4,6 +4,7 @@ import {
   type SubscriptionCycleAccess,
 } from '@sistemazero/core/billing'
 import {
+  PROVIDER_FINANCIAL_REVIEW_OCCURRENCE_LIMIT,
   type ProviderFinancialReview,
   ProviderFinancialReviewSchema,
 } from '@sistemazero/core/commerce'
@@ -59,6 +60,10 @@ import {
   providerReviewInstant,
   readPaymentProviderFinancialReview,
 } from './provider-financial-review'
+import {
+  type ProviderFinancialReviewLimit,
+  readPaymentProviderFinancialReviewLimit,
+} from './provider-financial-review-limit'
 import {
   type NativeFullRefundEvidence,
   type PaymentFullRefundEvidence,
@@ -271,6 +276,10 @@ export class PaymentAggregate extends AggregateRoot<string> {
    */
   static restore(snapshot: PaymentSnapshot): PaymentAggregate {
     readPaymentProviderFinancialReview(snapshot.metadata.providerFinancialReview, snapshot)
+    readPaymentProviderFinancialReviewLimit(
+      snapshot.metadata.providerFinancialReviewLimit,
+      snapshot,
+    )
     const fullRefund = readPaymentFullRefundEvidence(
       snapshot.metadata.providerFullRefundEvidence,
       snapshot,
@@ -558,7 +567,19 @@ export class PaymentAggregate extends AggregateRoot<string> {
 
   get providerFinancialReviewPending(): boolean {
     return (
-      this.providerFinancialReview?.occurrences.some((item) => item.resolution === null) ?? false
+      this.providerFinancialReviewLimit !== null ||
+      (this.providerFinancialReview?.occurrences.some((item) => item.resolution === null) ?? false)
+    )
+  }
+
+  get providerFinancialReviewLimit(): ProviderFinancialReviewLimit | null {
+    return readPaymentProviderFinancialReviewLimit(
+      this.state.metadata.providerFinancialReviewLimit,
+      {
+        ...this.providerFinancialReviewOwner(),
+        version: this.version,
+        metadata: this.state.metadata,
+      },
     )
   }
 
@@ -574,9 +595,36 @@ export class PaymentAggregate extends AggregateRoot<string> {
     const current = this.providerFinancialReview
     if (
       this.state.status === PaymentStatus.REFUNDED ||
+      this.providerFinancialReviewLimit !== null ||
       current?.occurrences.some((item) => item.reason === reason && item.resolution === null)
     )
       return false
+    if (current && current.occurrences.length >= PROVIDER_FINANCIAL_REVIEW_OCCURRENCE_LIMIT) {
+      if (this.isNew) throw new ValidationError('Limite financeiro exige uma fonte já persistida')
+      const limit = readPaymentProviderFinancialReviewLimit(
+        {
+          version: 1,
+          id: crypto.randomUUID(),
+          origin: 'AUTHENTICATED_PROVIDER_DETAIL',
+          paymentId: this.id,
+          paymentVersion: this.version,
+          consumerId: this.consumerId,
+          provider: this.provider,
+          method: this.method.type,
+          providerPaymentId: this.providerPaymentId,
+          txid: this.txid,
+          amountInCents: this.amount.amountInCents.toString(),
+          currency: this.amount.currency,
+          reason,
+          observedAt,
+          occurrenceLimit: PROVIDER_FINANCIAL_REVIEW_OCCURRENCE_LIMIT,
+        },
+        this.toSnapshot(),
+      )
+      this.state.metadata = { ...this.state.metadata, providerFinancialReviewLimit: limit }
+      this.touch()
+      return true
+    }
     const candidate = current
       ? { ...current, occurrences: [...current.occurrences] }
       : {
@@ -826,6 +874,9 @@ export class PaymentAggregate extends AggregateRoot<string> {
     if (elapsed < 0 || elapsed >= 15_000 || confirmedAt < observedAt)
       throw new ValidationError('A leitura da devolução integral venceu')
     const source = this.toSnapshot()
+    const capacity = this.providerFinancialReviewLimit
+    if (capacity && capacity.observedAt > readStartedAt)
+      throw new ValidationError('A confirmação começou antes do limite financeiro atual')
     const record = readPaymentFullRefundEvidence(
       {
         version: 1,
