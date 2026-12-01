@@ -2178,23 +2178,37 @@ Guia: `docs/implantacao/fase-1/checkout-entrega.md`. Nada disso libera venda: as
 (P1-02), da biblioteca publicada (P1-10) e do ingresso (P1-16) recusam com 503 e o nome da
 dependência, e o Catalog não cota com `FAMILY_COMMERCE_ENABLED=false`.
 
-- **Código:** serviço em `src/server/checkout-components.ts`; montagem do snapshot V2, store, portas,
-  adaptadores do Gateway, DI e rota em `src/server/family-order/`. Rota interna
+- **Código:** serviço em `src/server/checkout-components.ts`; em `src/server/family-order/`, as
+  regras puras (`plan.ts`), o snapshot e o hash (`snapshot.ts`), o store, as portas, os adaptadores
+  do Gateway, a DI e a rota. `payment-creation.ts` é a regra, comum ao checkout antigo, de quando o
+  Payments prova que nada foi criado. Rota interna
   `POST /api/internal/family-orders/{create,status,select-profiles,attention}` com
   `FUNNEL_INTERNAL_TOKEN` (a tela é da P1-18).
 - **Migration 0026:** `family_orders` (snapshot gravado uma vez, com sha), `purchased_components`,
   `component_acceptances` (aceite por componente), `order_charges`, `order_fundings` e
   `fulfillment_operations` (única por pedido, componente e geração; lease e recibo).
-- **Webhook:** `handlePaymentWebhook` pergunta primeiro ao `familyOrders.handlePayment`. `handled`
-  marca o evento como processado; erro devolve 502 `FAMILY_ORDER_RETRY` para o Payments reentregar.
-  Pagamento que não é de pedido segue o fluxo V1 de lead sem mudança.
+  **0027:** `order_cycles` (um por cobrança paga da assinatura), `attempted_at`, `review_reason`,
+  `cycle_payment_id` e crédito `pending`.
+- **Webhook:** `handlePaymentWebhook` pergunta primeiro ao pedido (`handlePayment`; `handleClosed`
+  em recusa, vencimento ou fim da assinatura). `adoptPayment` só roda quando nem o pedido nem um
+  lead reconhecem o pagamento. Erro devolve 502 `FAMILY_ORDER_RETRY`. O resto segue o fluxo V1.
 - **Armadilhas:**
-  - nunca regravar o snapshot: V2 inválido ou adulterado vai para `needs_review`, sem reler o
-    catálogo;
-  - o `orderId` sai da chave de idempotência e o `operationId` da operação é estável; repetir
-    webhook, ciclo ou chamada cai na mesma entrega;
-  - uma família só tem um pedido `awaiting_payment` por vez (trava advisory por família);
-  - o ciclo de retomada (30 s, `SKIP LOCKED`) sobe em `server/deps.ts`.
+  - **o Payments não manda `cycleAccess` no primeiro `payment.paid` da assinatura.** Não invente
+    campo em teste: use `paymentEvents` das fixtures, conferidos com as classes reais do Payments em
+    `family-order-payments-contract.test.ts`;
+  - toda escrita do pedido passa por `change()` no store (trava do pedido, efeito e `settle` na
+    mesma transação). Estado e operação são **derivados** do que está gravado; não grave à parte;
+  - a geração é a versão da fonte no Members: só nasce com vigência conhecida e só sai depois das
+    anteriores. `REVIEW_REQUIRED` fica em `order_cycles` e não gasta geração;
+  - `pending` com `attempted_at` é resposta perdida, nunca "não cobrada". `beginDispatch` abre a
+    tentativa sob a trava, antes de chamar o Payments;
+  - crédito: grava o pedido, reserva, cobra e só então aplica ou devolve. A decisão segue o
+    financiamento gravado, e pagamento atrasado nunca aplica crédito já encerrado;
+  - `awaiting_payment` vale enquanto houver financiamento em aberto, mesmo com entrega parcial. É
+    isso que impede compra paralela da família;
+  - nunca regravar o snapshot: V2 inválido ou com outro hash vai para `needs_review`;
+  - só 409/422 do Members viram revisão. Outros erros seguem em tentativa e aparecem em `attention`;
+  - o ciclo (30 s) sobe em `server/deps.ts`: crédito, compras vencidas e entregas em lotes de 5.
 - **Testes com banco:** `FAMILY_ORDERS_TEST_DATABASE_URL` (cria um banco novo por bateria) e, no
   probe `tests/proposta/p1-05.test.ts`, também `ACCESS_RIGHTS_TEST_DATABASE_URL` (o probe sobe o
   Members completo em outro processo). `FAMILY_ORDERS_TEST_REQUIRED=1` faz faltar a variável

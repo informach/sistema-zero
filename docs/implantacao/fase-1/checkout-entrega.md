@@ -1,118 +1,166 @@
 # Checkout misto e entrega idempotente (P1-05)
 
 Um pedido familiar junta componentes com contratos diferentes (plano mensal, biblioteca anual,
-oficina, perfil extra) e entrega cada um com os próprios termos e a própria vigência. Este documento
-descreve o que a P1-05 implementou, como provar e o que ainda depende de outras etapas. **Nada aqui
-libera venda:** `FAMILY_COMMERCE_ENABLED` continua `false`, o Catalog recusa cotação nova e as portas
-da família (P1-02) recusam o pedido na staging. Nenhuma cobrança real foi feita.
+oficina, perfil extra) e entrega cada um com os próprios termos e a própria vigência. Este guia
+descreve o pedido, o financiamento e a recuperação, no Funnel. A entrega no Members está em
+[ajustes-entrega-comercial.md](ajustes-entrega-comercial.md).
+
+**Nada aqui libera venda:** `FAMILY_COMMERCE_ENABLED` continua `false`, o Catalog recusa cotação
+nova e as portas da família (P1-02) recusam o pedido. Nenhuma cobrança real foi feita.
 
 ## Fluxo
 
-1. **Cotação reservada.** O Funnel reserva a cotação do Catalog (P1-04) para o pedido
-   (`POST /catalog/internal/family-prices/quotes/:id/claim`). O preço, os benefícios e os termos vêm
-   da cotação, nunca do catálogo atual nem da página.
-2. **Snapshot V2 gravado uma vez.** `buildFamilyOrder` monta o `PurchasedOfferSnapshotV2` com um
-   componente por linha da cotação, o aceite de termos de cada componente e a entrega congelada
-   (`benefitDelivery`, no Core). O snapshot e o seu sha256 não mudam depois de gravados.
-3. **Financiamento.**
-   - O crédito é reservado primeiro e só financia componentes avulsos (`applyCreditToQuote`).
-   - A recorrência compatível (mesmo acordo e frequência) vira uma assinatura no cartão.
-   - O anual e a oficina vão numa cobrança única.
-   - Se o crédito cobre tudo, o pedido é financiado pela aplicação do crédito, sem chamar o
-     Payments e sem `payment.paid`.
-4. **Webhook.** `payment.paid` de um pagamento que pertence a um pedido confirma o financiamento dos
-   componentes que ele cobre, **antes** do fluxo antigo de lead (que continua intacto). Cada
-   componente financiado gera uma operação de entrega, única por (pedido, componente, geração).
-   `payment.subscription_period_confirmed` com período verificado gera a geração seguinte só dos
-   componentes recorrentes.
-5. **Entrega no Members.** O módulo `fulfill-purchased-components` recebe o componente congelado e
-   grava uma fonte `purchase` estável por (pedido, componente), com versão = geração, recursos,
-   ações e capacidade do snapshot. A oficina responde `awaiting_dependency` (P1-16).
-6. **Recuperação.** Um ciclo a cada 30 s (`SKIP LOCKED` + lease de 60 s, espera crescente até
-   30 min) retoma operações pendentes ou com falha. Members fora do ar não perde a entrega nem
-   duplica a licença quando volta.
+1. **Cotação reservada.** O Funnel reserva no Catalog (P1-04) a cotação para o pedido. Preço,
+   benefícios e termos vêm da cotação, nunca do catálogo atual nem da página.
+2. **Pedido gravado antes de qualquer efeito externo.** O snapshot V2 tem um componente por linha
+   da cotação, o aceite de termos de cada um e a entrega congelada. O hash dele (chaves ordenadas,
+   porque o `jsonb` não preserva a ordem) é conferido a cada leitura.
+3. **Crédito, depois cobrança.**
+   - O crédito é reservado antes de cobrar: sem saldo, o pedido acaba sem nenhuma cobrança.
+   - Ele só financia componentes avulsos e é aplicado quando a cobrança avulsa é paga. Se os
+     avulsos forem 100% crédito, espera a assinatura do mesmo pedido; sem assinatura, aplica já.
+   - A assinatura é cobrada primeiro. Se ela for recusada ou ficar sem resposta, os avulsos não
+     são cobrados.
+   - 100% crédito não chama cobrança nem cria `payment.paid`.
+4. **Webhook.** O pagamento de um pedido é reconhecido antes do fluxo antigo de lead, que não
+   mudou. O dinheiro, a operação de entrega e os estados são gravados na **mesma transação**.
+5. **Entrega.** Uma operação por pedido, componente e geração. Uma geração só sai depois que as
+   anteriores daquele componente foram concluídas, porque ela é a versão da fonte no Members.
+6. **Ciclo (30 s).** Retoma entregas, conclui crédito interrompido e vence compras abandonadas.
+
+### O que falta é derivado do que está gravado
+
+Depois de cada mudança, sob a trava do pedido, o store relê o que está gravado e calcula
+(`family-order/plan.ts`, regras puras) quais componentes estão pagos, quais operações faltam e os
+estados. Nenhum passo depende de o anterior ter terminado. Reentrega do webhook, repetição da mesma
+chave e ciclo completam o que um processo interrompido deixou, sem duplicar.
+
+| Interrupção | Como se resolve |
+|---|---|
+| Crédito reservado, aplicado ou devolvido, mas com a resposta perdida | Mesma chave, webhook ou ciclo repetem a chamada, que é idempotente. |
+| Cobrança criada, mas com a resposta perdida | A mesma chave repete a mesma cobrança. Se o `payment.paid` chegar antes, o Funnel pergunta ao Payments (`GET /payments/:id`) a qual cobrança ele pertence. Só adota se pedido, cobrança, tipo e valor conferirem e a cobrança tiver sido tentada. Isso só acontece quando nem o pedido nem o fluxo antigo reconhecem o pagamento. |
+| Members fora do ar ou resposta perdida depois da entrega | O ciclo repete a mesma operação, e o Members devolve o mesmo recibo. |
+| Réplica lenta termina depois de outra | `attempts` é a cerca: só quem tem a reivindicação grava. A exceção é um recibo `completed`, que é verdade no Members em qualquer tentativa. |
+
+## Assinatura: primeiro ciclo e renovações
+
+Cada pagamento da assinatura vira uma linha em `order_cycles`, com o `paymentId` como chave.
+Reentrega, com qualquer `x-delivery-id`, não cria outra.
+
+- **Primeiro ciclo.** O Payments **não envia `cycleAccess`** na captura inicial: ele só confere o
+  período nas renovações. A vigência segue o contrato aceito no snapshot: a licença nova começa no
+  financiamento confirmado (`new_license.startsOn = financing_confirmed`) e dura um intervalo
+  contratado, no calendário de São Paulo. Isso só vale para o primeiro pagamento, já confirmado, e
+  sem `cycleAccess`. Se vier `REVIEW_REQUIRED`, nada é calculado.
+- **Renovação.** Só entrega com `VERIFIED_PERIOD`. Com `REVIEW_REQUIRED`, o dinheiro fica gravado
+  como `awaiting_period`, aparece em `attention` e **não gasta geração**. O evento
+  `payment.subscription_period_confirmed` libera a entrega.
+- **Ciclo antigo que chega depois de um mais novo** fica registrado, mas não volta a vigência.
+- **Assinatura sem `firstPayment` na resposta** (permitido pelo Payments) é reconhecida pelo id.
+
+> **Para conferência da coordenação.** O guia da entrega diz que não se estima um ciclo para
+> aprovar um pagamento incompleto. Aqui o pagamento está confirmado, e o período vem do contrato
+> aceito, não de uma estimativa do ciclo da operadora. Se a decisão for exigir prova da operadora
+> também no primeiro ciclo, o Payments precisa enviar o período na captura inicial. Até lá, sem a
+> regra do contrato, **nenhum plano mensal pago seria entregue**.
+
+## Recusa, vencimento e pagamento atrasado
+
+| Situação | Resultado |
+|---|---|
+| O Payments prova que nada foi criado, cartão avulso recusado, PIX vencido (`payment.expired`/`payment.failed`) ou assinatura encerrada sem pagar (`subscription.canceled`/`expired`) | A cobrança é encerrada e o crédito dos avulsos volta. Se nada mais foi cobrado nem tentado, o pedido vira `canceled` e a família pode comprar de novo. |
+| Primeira cobrança da assinatura recusada (`payment.failed` com assinatura) | Não encerra: a operadora ainda pode recuperar. Se for paga depois, entrega. |
+| Assinatura já paga e depois cancelada | Fora desta etapa (P1-06). |
+| Nenhuma cobrança registrada em 24 h (abandono ou chamada perdida) | `expired`, crédito devolvido e família livre. |
+| Dinheiro que chega depois do encerramento | `needs_review`, sem entrega automática. O crédito volta inteiro, mesmo que a devolução estivesse interrompida. |
+| Crédito recusado de vez pelo Payments depois de o dinheiro entrar | Os componentes que usam crédito vão para `needs_review`. |
 
 ## Estados
 
 | Pedido | Quando |
 |---|---|
-| `awaiting_payment` | Criado, com financiamento pendente. Só um por família ao mesmo tempo. |
-| `paid_pending_fulfillment` | Tudo financiado, alguma entrega ainda não concluída (inclui `awaiting_dependency`). |
-| `fulfilled` | Todas as operações concluídas. |
-| `needs_review` | Snapshot inválido ou alterado, ou entrega recusada pelo Members. Nunca recobra. |
-| `expired` / `canceled` | Reservados no contrato; o fluxo de expiração e cancelamento é da P1-06. |
+| `awaiting_payment` | Há financiamento em aberto, **mesmo com outro componente já pago e entregue**. É o que impede uma compra paralela da família. |
+| `paid_pending_fulfillment` | Nada em aberto para pagar, mas falta entrega (inclui renovação, `awaiting_dependency` e período em conferência). |
+| `fulfilled` | Tudo o que foi pago está entregue. |
+| `needs_review` | Snapshot inválido ou alterado, recusa definitiva do Members, dinheiro atrasado, crédito recusado, perfil extra sem o plano do pedido ou vigência inválida. Nunca cobra de novo. Um novo evento não tira o pedido da revisão. |
+| `canceled` / `expired` | Nenhum financiamento vale mais. |
 
-| Operação de entrega | Quando |
-|---|---|
-| `pending` | Criada pelo financiamento; aguarda o ciclo ou a chamada imediata. |
-| `running` | Com lease ativo. Lease vencido volta a ser retomado. |
-| `completed` | Recibo do Members com fonte, concessões e alocações. Equivale ao `succeeded` da proposta. |
-| `awaiting_dependency` | Pago, mas a entrega depende de outra etapa (oficina: P1-16). |
-| `needs_review` | O Members recusou o comando (ex.: perfil extra sobre licença já existente, P1-06). |
-
-## Vigência por componente
-
-- `calendar_months` (anual): conta meses de calendário a partir do financiamento confirmado.
-- `billing_cycle` (mensal): só com o período verificado do ciclo, vindo do Payments.
-- `co_termed` (perfil extra): acompanha o componente principal do mesmo pedido.
-- `workshop_occurrences` (oficina): sem período até a P1-16.
-
-O plano mensal e a biblioteca anual comprados juntos não compartilham vigência: a prova confere um
-mês no plano e doze meses na biblioteca, cada um a partir do próprio pagamento.
+A entrega mostrada para cada componente é a da primeira geração ainda não concluída, inclusive a de
+uma renovação. Um componente retido não para os outros. Recusa do Members com **409 ou 422** vai
+para revisão, e a próxima geração espera. Os demais erros (inclusive 400/404, comuns durante um
+deploy) continuam sendo tentados, com espera de até 30 min, e aparecem em `attention` com o erro.
 
 ## Rotas
 
 | Rota | Quem chama | Observação |
 |---|---|---|
-| `POST /api/internal/family-orders/{create,status,select-profiles,attention}` (Funnel) | BFF com `FUNNEL_INTERNAL_TOKEN` | A tela da família é da P1-18. `attention` lista pagos sem entrega há mais de 5 min. |
-| `POST /members/internal/commerce/fulfillments` | Funnel, pelo Gateway (HMAC `funnel`) | Exige token interno e `x-consumer-id: funnel`; recusa `x-auth-*`. |
-| `POST /members/internal/commerce/profile-selections` | Funnel, pelo Gateway | Aloca perfis na fonte comprada até a capacidade, sem cobrança. |
-| `GET /payments/credit-applications/balance`, `POST /payments/credit-applications`, `POST .../:id/apply`, `POST .../:id/release` | Funnel, pelo Gateway | Aplicação mínima de crédito; emissão fica com P1-06/P1-07. |
+| `POST /api/internal/family-orders/{create,status,select-profiles,attention}` (Funnel) | BFF com `FUNNEL_INTERNAL_TOKEN` | A tela da família é da P1-18. `create` com a mesma chave retoma a compra. `charges[].paymentId` serve para o BFF buscar o PIX. |
+| `POST /members/internal/commerce/{fulfillments,profile-selections}` | Funnel, pelo Gateway (HMAC `funnel`) | Ver o guia da entrega. |
+| `GET /payments/credit-applications/balance`, `POST /payments/credit-applications`, `POST .../:id/{apply,release}` | Funnel, pelo Gateway | Só aplicação mínima. A emissão é da P1-06/P1-07. |
+
+A escolha posterior dos perfis não cobra nada e aceita renovação em andamento. A porta da P1-02
+recebe a **lista de perfis**: precisa confirmar a autoridade e que todos são daquela família.
+
+## Migrations do Funnel
+
+- `0026_silky_doctor_strange`: pedido, componentes, aceites, cobranças, financiamentos e operações.
+- `0027_foamy_shen`: `order_cycles`; `cycle_payment_id` nas operações; `attempted_at` nas cobranças;
+  `review_reason` nos componentes; crédito `pending`. Refaz duas restrições das tabelas do próprio
+  pedido. O financiamento por crédito agora existe antes da reserva, mas só é confirmado com ela.
 
 ## Provas
 
 | Prova | Onde | Resultado local (01/12) |
 |---|---|---|
-| Contratos, vigências, grupos, crédito e entrega congelada | `packages/core/tests/family-order.test.ts` | 7/7 |
-| Crédito: corrida pelo último saldo, retry, liberar depois de aplicar | `packages/payments/tests/db/credit-applications.test.ts` | 3/3 (Postgres real) |
-| Entrega no Members: uma fonte por operação, extensão, escolha tardia, capacidade | `packages/members/tests/db/commerce-fulfillment.test.ts` | 5/5 (Postgres real) |
-| Rota interna do Members (token, consumer, `x-auth-*`) | `packages/members/tests/commerce-fulfillment-routes.test.ts` | 1/1 |
-| Rotas no Gateway só para o consumer `funnel` | `packages/api-gateway/tests/unit/family-order-config.test.ts` | verde |
-| Os cinco cenários do pedido, renovação, idempotência, trava por família, snapshot adulterado | `packages/funnel/tests/integration/family-order-postgres.test.ts` | 6/6 (Postgres real) |
-| Rota interna do pedido (token, 503 com a dependência, 404, 422, 409) | `packages/funnel/tests/unit/family-order-http.test.ts` | 3/3 |
-| **Probe da P1-05:** pagamento entregue duas vezes → `{grantCount: 1, sourceTermsPreserved: true, operationStatus: 'completed'}` | `packages/funnel/tests/proposta/p1-05.test.ts` | 1/1 |
+| **Probe da P1-05:** pagamento entregue duas vezes → `{grantCount: 1, sourceTermsPreserved: true, operationStatus: 'completed'}`. Também plano mensal com o aviso real do primeiro ciclo e renovação, ambos repetidos | `packages/funnel/tests/proposta/p1-05.test.ts` | 2/2, 27 verificações (Funnel e Members completo em outro processo, migrations oficiais) |
+| Cinco cenários do aceite, assinatura, retomada, recusa, vencimento, compra paralela e integridade, pelo webhook real | `packages/funnel/tests/integration/family-order-postgres.test.ts` | 32/32, 222 verificações (Postgres real) |
+| **Contrato com o Payments:** eventos criados pelas classes reais, corpos validados pelos DTOs reais, respostas e origem do pagamento | `packages/funnel/tests/integration/family-order-payments-contract.test.ts` | 6/6, 37 verificações |
+| Regras puras | `packages/funnel/tests/unit/family-order-plan.test.ts` | 9/9 |
+| Rota interna do pedido | `packages/funnel/tests/unit/family-order-http.test.ts` | 3/3 |
+| Fluxo antigo (checkout, assinatura, webhook, troca de plano, instituição) | cinco arquivos em `packages/funnel/tests/integration` | 146/146 |
+| Entrega no Members e crédito no Payments | suítes da coordenação | Members 16/16; crédito no guia dela |
 
-O probe sobe o **Members completo** em outro processo (`createApplication`, migrations oficiais) e
-liga o Funnel real a ele por um repassador que faz o papel do Gateway (token interno e consumer
-`funnel`). Não foi preciso dividir a prova. As provas com banco rodam no GitHub (`ci.yml` e
-"Famílias e Escolas — SQL") com `FAMILY_ORDERS_TEST_REQUIRED=1`; sem as variáveis, pulam.
+Antes da correção, o primeiro ciclo com o aviso real ficava com período nulo (0/1). Depois, cada uma
+de 12 proteções foi quebrada de propósito, uma por vez. Uma quebra passou despercebida, e o cenário
+foi reforçado. Agora os testes acusam as 12. As provas com banco rodam no GitHub (`ci.yml` e
+"Famílias e Escolas — SQL") com `FAMILY_ORDERS_TEST_REQUIRED=1`. Sem as variáveis, elas pulam.
 
-**Dublês rotulados**, só para o que ainda não existe: família de quem compra, escolha de perfis e
-cobertura (P1-02), id da biblioteca publicada (P1-10), ingresso da oficina (P1-16), o Payments na
-borda HTTP (nenhuma cobrança real) e o saldo de crédito (a prova SQL real do crédito é a do Payments).
+**Dublês rotulados:** família, escolha de perfis e cobertura (P1-02); id da biblioteca (P1-10);
+ingresso (P1-16); Payments na borda HTTP (nenhuma cobrança real); e saldo de crédito. O dublê do
+Members valida o comando com o schema real e exige a versão seguinte da fonte. No probe, um
+repassador faz o papel do Gateway (injeta o token e o consumer). As rotas reais do Gateway têm teste
+de configuração próprio, mas não estão nesse percurso.
 
 ## Dependências pendentes
 
 | Dep. | Dono | Para quê | Até lá |
 |---|---|---|---|
-| D5 | P1-02 | Família durável de quem compra, com `manage_billing` | `pendingFamilyAuthority` recusa com 503 `P1-02`. |
-| D2 | P1-02 | `manage_family` para escolher os perfis cobertos | `select-profiles` recusa com 503 `P1-02`. |
-| D3/D4 | P1-02 | Perfis admitidos e cobertura da família para a cotação | Sem cobertura, sem pedido. |
-| L1 | P1-10 | Id publicado de cada biblioteca | `pendingLibraryDirectory` devolve nada e a biblioteca é recusada. |
-| W1 | P1-16 | Ocorrência, participação, lotação e preço do ingresso | Oficina recusada na criação; entrega `awaiting_dependency`. |
-| C1 | P1-06/P1-07 | Emissão de crédito e razão completo | `issue()` existe sem rota; ninguém tem crédito na staging. |
+| D5 | P1-02 | Família de quem compra, com `manage_billing` | 503 `P1-02`. |
+| D2 | P1-02 | `manage_family` e perfis da própria família | 503 `P1-02`. O Auth já publicou a autoridade (`c16aa05ef`). Pelo registro da P1-02, a troca das portas é um commit dela. |
+| D3/D4 | P1-02 | Perfis admitidos e cobertura para a cotação | Sem cobertura, sem pedido. |
+| L1 | P1-10 | Id publicado de cada biblioteca | 503 `P1-10`, antes de cobrar ou gravar. |
+| W1 | P1-16 | Ocorrência, participação, lotação e preço do ingresso | Oficina recusada na criação. Nas provas, a entrega fica `awaiting_dependency`. |
+| C1 | P1-06/P1-07 | Emissão de crédito e razão completo | `issue()` sem rota. Ninguém tem crédito na staging. |
 | A1 | P1-21 | Venda ativada | `FAMILY_COMMERCE_ENABLED=false`. |
 
-Também ficam fora desta etapa: a tela do checkout e do "pagamento confirmado, liberando acesso"
-(P1-18), carência, troca e cancelamento de recorrência (P1-06) e o crédito recorrente.
+**Decisões pendentes:** a vigência do primeiro ciclo (acima) e um token próprio para a rota de
+entrega do Members. Hoje ela aceita o `INTERNAL_API_TOKEN` geral, que Auth e Hub também têm, e o
+`x-consumer-id` é só um cabeçalho. Um token próprio exige variável nova no Railway.
+
+**Fora desta etapa:** telas do checkout e do "pagamento confirmado, liberando acesso" (P1-18);
+carência, troca e cancelamento (P1-06); estorno (`payment.refunded`) e crédito recorrente
+(P1-06/P1-07); e uma ação para reabrir um pedido em revisão.
 
 ## Procedimento: pagamento confirmado sem entrega
 
-1. Consultar `POST /api/internal/family-orders/attention` (token interno do Funnel). Cada pedido
-   listado mostra os componentes, o estado da entrega e a dependência, se houver.
-2. Conferir no log do Funnel `order.paid_without_delivery` e `family_order.cycle_error`, e na tabela
-   `funil.fulfillment_operations` as colunas `attempts`, `last_error` e `lease_until`.
-3. Se o Members estava fora, nada a fazer: o ciclo retoma sozinho e a operação tem o mesmo
-   `operationId`, então não duplica licença.
-4. `awaiting_dependency` é esperado para oficina até a P1-16. `needs_review` exige análise do
-   snapshot ou do recibo; **nunca** cobrar de novo nem regravar o snapshot.
+1. Consultar `POST /api/internal/family-orders/attention`. Cada pedido traz os componentes, o motivo
+   da revisão, a dependência e as operações abertas, com `attempts` e `lastError`.
+2. Conferir no log do Funnel: `order.paid_without_delivery`, `family_order.fulfillment_retry`,
+   `family_order.resume_failed`, `family_order.credit_refused`, `family_order.payment_not_adopted`
+   e `family_order.cycle_error`.
+3. **Operação `pending` com `lastError`:** corrigir o serviço. O ciclo retoma com o mesmo
+   `operationId` e não duplica licença.
+4. **`dependency: payments_period`:** conferir o período no Payments. A confirmação libera a entrega.
+5. **`awaiting_dependency`:** esperado para oficina até a P1-16.
+6. **`needs_review`:** analisar o motivo. **Nunca** cobrar de novo, regravar o snapshot ou apagar a
+   operação. O dinheiro atrasado precisa de decisão: entregar ou devolver.
