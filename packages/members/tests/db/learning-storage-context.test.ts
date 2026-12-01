@@ -167,6 +167,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffConversationRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation.repository'
 import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader'
+import { DrizzleSystemTeamConversationReadRepository } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-read.repository'
 import { DrizzleTeacherBroadcastRepository } from '../../src/infrastructure/persistence/drizzle/teacher-broadcast.repository'
 import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persistence/drizzle/teacher-thread.repository'
 import { sqlFailureMatches } from '../../src/infrastructure/persistence/drizzle/transient-sql-failure'
@@ -3933,6 +3934,410 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(
       (await f.staff.read(f.proof, f.target, f.receipt.conversationId)).conversation.workflowStatus,
     ).toBe('waiting_teacher')
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+  })
+
+  function teamReadFixture(f: Awaited<ReturnType<typeof teamInboxFixture>>) {
+    return {
+      repo: new DrizzleSystemTeamConversationReadRepository(current().db, clock),
+      command: {
+        audience: 'kids' as const,
+        items: [
+          {
+            subject: f.query.subject,
+            conversationId: f.receipt.conversationId,
+            throughSequence: 1,
+          },
+        ],
+      },
+    }
+  }
+
+  test('leitura em lote da equipe marca só o corte observado e mantém mensagens novas não lidas', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f)
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost('Pergunta chegou depois de abrir a caixa'),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    expect(await g.repo.mark(f.proof, g.command)).toEqual({
+      conversations: [{ id: f.receipt.conversationId, readSequence: 1, changed: true }],
+    })
+    expect((await f.inbox.read(f.proof, f.query)).unreadCount).toBe(1)
+    expect(
+      await g.repo.mark(f.proof, {
+        ...g.command,
+        items: g.command.items.map((item) => ({ ...item, throughSequence: 2 })),
+      }),
+    ).toEqual({ conversations: [{ id: f.receipt.conversationId, readSequence: 2, changed: true }] })
+    expect((await f.inbox.read(f.proof, f.query)).unreadCount).toBe(0)
+    expect((await f.inbox.read(staffProof(), f.query)).unreadCount).toBe(1)
+    expect(
+      (await f.staff.read(f.proof, f.target, f.receipt.conversationId)).conversation.workflowStatus,
+    ).toBe('waiting_teacher')
+  })
+
+  test('leitura em lote da equipe não reduz watermark individual superior e repetir estado é idempotente', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f)
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost('Mais uma mensagem'),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    await f.staff.markRead(f.proof, f.target, f.receipt.conversationId)
+    const [before] = await current()
+      .db.select()
+      .from(learningConversations)
+      .where(eq(learningConversations.id, f.receipt.conversationId))
+    expect(await g.repo.mark(f.proof, g.command)).toEqual({
+      conversations: [{ id: f.receipt.conversationId, readSequence: 2, changed: false }],
+    })
+    expect(await g.repo.mark(f.proof, g.command)).toEqual({
+      conversations: [{ id: f.receipt.conversationId, readSequence: 2, changed: false }],
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.receipt.conversationId))
+      )[0],
+    ).toEqual(before)
+  })
+
+  test('leitura em lote da equipe preserva timestamp SQL com microssegundos sem tocar leitura infantil', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      exact = '2026-12-01T00:00:00.123456Z'
+    await current()
+      .sql`update members.learning_conversation_messages set created_at=${exact} where id=${f.receipt.messageId}`
+    await g.repo.mark(f.proof, g.command)
+    const [row] = await current()
+      .sql`select to_char(read_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as exact from members.learning_conversation_staff_reads where conversation_id=${f.receipt.conversationId} and staff_user_id=${f.proof.request.actor.userId}`
+    expect(row?.exact).toBe(exact)
+    const [conversation] = await current()
+      .db.select()
+      .from(learningConversations)
+      .where(eq(learningConversations.id, f.receipt.conversationId))
+    expect(conversation).toMatchObject({
+      studentReadSequence: 1,
+      lastMessageSequence: 1,
+      studentLastReadAt: clock(),
+      workflowStatus: 'waiting_teacher',
+    })
+  })
+
+  test('leitura em lote da equipe separa namespaces UUIDigual e ignora cerca do criador para criança', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: f.c.profileId },
+      adultReceipt = await f.learner.post(
+        adult,
+        conversationScope,
+        conversationPost('Adulto'),
+        conversationMetadata,
+      )
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.c.creator, createdAt: clock() })
+    const result = await g.repo.mark(f.proof, {
+      audience: 'kids',
+      items: [
+        ...g.command.items,
+        {
+          subject: { kind: 'adult_account', accountId: f.c.profileId },
+          conversationId: adultReceipt.conversationId,
+          throughSequence: 1,
+        },
+      ],
+    })
+    expect(result.conversations).toHaveLength(2)
+    expect(result.conversations.every((item) => item.readSequence === 1)).toBe(true)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.c.profileId, createdAt: clock() })
+    expect(await g.repo.mark(f.proof, g.command)).toMatchObject({
+      conversations: [{ changed: false }],
+    })
+    expect(
+      await rejected(() =>
+        g.repo.mark(f.proof, {
+          audience: 'kids',
+          items: [
+            {
+              subject: { kind: 'adult_account', accountId: f.c.profileId },
+              conversationId: adultReceipt.conversationId,
+              throughSequence: 1,
+            },
+          ],
+        }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('leitura em lote da equipe desfaz primeiro watermark quando outra sequência do lote é inválida', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      second = await f.learner.post(
+        f.c.scope,
+        conversationScope,
+        {
+          ...conversationPost(),
+          target: { kind: 'context', contextType: 'general', contextRef: null },
+        },
+        conversationMetadata,
+      ),
+      ordered = [f.receipt.conversationId, second.conversationId].sort(),
+      command = {
+        audience: 'kids' as const,
+        items: ordered.map((id, index) => ({
+          subject: f.query.subject,
+          conversationId: id,
+          throughSequence: index === 0 ? 1 : 2,
+        })),
+      }
+    expect(await rejected(() => g.repo.mark(f.proof, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(
+          sql`${learningConversationStaffReads.conversationId} in(${f.receipt.conversationId}::uuid,${second.conversationId}::uuid)`,
+        ),
+    ).toHaveLength(0)
+  })
+
+  test('leitura em lote da equipe recusa alvo de outro sujeito e perfil terminal sem materializar', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      other = child()
+    expect(
+      await rejected(() =>
+        g.repo.mark(f.proof, {
+          ...g.command,
+          items: g.command.items.map((item) => ({
+            ...item,
+            subject: { kind: 'learner_profile', profileId: other.profileId },
+          })),
+        }),
+      ),
+    ).toBeInstanceOf(ContentNotFoundError)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, other.profileId)),
+    ).toHaveLength(0)
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, f.c.profileId))
+    expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+  })
+
+  test('leitura em lote da equipe serializa concorrência inversa e preserva o maior corte', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      second = await f.learner.post(
+        f.c.scope,
+        conversationScope,
+        {
+          ...conversationPost(),
+          target: { kind: 'context', contextType: 'general', contextRef: null },
+        },
+        conversationMetadata,
+      )
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost(),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    const item = {
+        subject: f.query.subject,
+        conversationId: second.conversationId,
+        throughSequence: 1,
+      },
+      lower = { ...g.command, items: [...g.command.items, item] },
+      higher = {
+        ...g.command,
+        items: [item, ...g.command.items.map((row) => ({ ...row, throughSequence: 2 }))],
+      }
+    await Promise.all([g.repo.mark(f.proof, lower), g.repo.mark(f.proof, higher)])
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(learningConversationStaffReads)
+          .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId))
+      )[0]?.readSequence,
+    ).toBe(2)
+    expect((await f.inbox.read(f.proof, f.query)).unreadCount).toBe(0)
+  })
+
+  test('leitura em lote da equipe exige finalidade atual, ator sem cerca e nenhuma fonte pendente', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      id = randomUUID()
+    expect(await rejected(() => g.repo.mark(staffProof('reply'), g.command))).toBeInstanceOf(
+      ForbiddenError,
+    )
+    try {
+      await current().db.insert(teacherThreads).values({
+        id,
+        userId: randomUUID(),
+        audience: 'kids',
+        contextType: 'general',
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(
+        LearningSubjectClassificationRequiredError,
+      )
+    } finally {
+      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, id))
+    }
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+    expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(ForbiddenError)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+  })
+
+  test('leitura em lote da equipe conserva conversa vazia sem inventar leitor de mensagens', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      id = randomUUID()
+    await current().db.insert(learningConversations).values({
+      id,
+      subjectKind: 'learner_profile',
+      subjectId: f.c.profileId,
+      creatorAccountSnapshotId: f.c.creator,
+      audience: 'kids',
+      scopeKey: 'profile',
+      contextType: 'general',
+      workflowStatus: 'waiting_teacher',
+      lastMessageSequence: 0,
+      studentReadSequence: 0,
+      lastMessageAt: clock(),
+      createdAt: clock(),
+    })
+    const command = {
+      ...g.command,
+      items: [{ subject: f.query.subject, conversationId: id, throughSequence: 0 }],
+    }
+    expect(await g.repo.mark(f.proof, command)).toEqual({
+      conversations: [{ id, readSequence: 0, changed: true }],
+    })
+    expect(await g.repo.mark(f.proof, command)).toEqual({
+      conversations: [{ id, readSequence: 0, changed: false }],
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.conversationId, id)),
+    ).toHaveLength(0)
+  })
+
+  test('leitura em lote da equipe aceita cinquenta cortes explícitos sem misturar outras conversas', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      items = [...g.command.items]
+    for (let i = 1; i < 50; i++) {
+      const receipt = await f.learner.post(
+        f.c.scope,
+        conversationScope,
+        {
+          ...conversationPost(`Recado ${i}`),
+          target: { kind: 'context', contextType: 'general', contextRef: null },
+        },
+        conversationMetadata,
+      )
+      items.push({
+        subject: f.query.subject,
+        conversationId: receipt.conversationId,
+        throughSequence: 1,
+      })
+    }
+    expect((await g.repo.mark(f.proof, { ...g.command, items })).conversations).toHaveLength(50)
+    expect((await f.inbox.read(f.proof, f.query)).unreadCount).toBe(0)
+  })
+
+  test('leitura em lote da equipe reverte lote inteiro quando prazo vence durante gravação e captura o corte original', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      proof = staffProof(),
+      command = structuredClone(g.command)
+    let time = base
+    const repo = new DrizzleSystemTeamConversationReadRepository(current().db, () => new Date(time))
+    await current().db.execute(
+      sql`create function members.test_block_team_bulk_read() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:team-bulk-read',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_team_bulk_read before insert on members.learning_conversation_staff_reads for each row execute function members.test_block_team_bulk_read()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended('storage-test:team-bulk-read',0))`,
+      )
+      entered.resolve()
+      await release.promise
+    })
+    await entered.promise
+    const pending = rejectedOrNull(() => repo.mark(proof, command))
+    try {
+      await waitForDatabaseWait()
+      time = base + 2000
+      proof.validUntil = new Date(base + 4000).toISOString()
+      const item = command.items[0]
+      if (item) item.throughSequence = 0
+      release.resolve()
+      expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_team_bulk_read on members.learning_conversation_staff_reads`,
+      )
+      await current().db.execute(sql`drop function members.test_block_team_bulk_read()`)
+    }
     expect(
       await current()
         .db.select()

@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "system_team_conversation_bulk_read_prepared",
+          "sql": "262pass/0fail/1180asserts; bulk11/34 including50targets, reverse concurrent ordering and expiry during INSERT",
+          "unit": "Bulk service2/11; conversation services, journal and disposable target23/90 in10files",
+          "independentReview": "clean; no new issue or empty review round",
+          "guide": "docs/implantacao/fase-1/leitura-equipe-em-lote.md",
+          "scope": "Current own global TEAM_ROLE Auth read purpose, strict unique1..50 explicit subject/UUID/conversation/observed sequence batch in fixed personal scope. One transaction sorts all accounts before deduplicated consistent profiles/quota and conversations; provenance/lifecycle rechecked after locks, existing child only. Adult fence isolated from child with same UUID; creator fence preserves independent child. SQL exact message timestamp and monotonic GREATEST update only real staff watermark through observed cut, preserving new unread messages/other staff/learner/workflow. Invalid item or expiry rolls back whole batch. Repetition is monotonic state, not a synthetic message nonce. Global historical import fence extracted literally and shared with inbox. No DDL/DI/routes/real operations or cutover; broadcasts/jobs/effects/license/V2/UX/full cutover and P1-02/021001 remain open. New commit remote qualification pending."
+        },
+        {
           "kind": "system_team_conversation_inbox_workflow_prepared",
           "sql": "251pass/0fail/1146asserts; inbox/workflow10/34; reconnect protocol1/6",
           "unit": "Inbox service2/8; historical services, journal and disposable target21/79 in9files",

@@ -5,18 +5,16 @@ import {
   SystemTeamConversationInboxQuerySchema,
   type SystemTeamConversationSummary,
 } from '../../../domain/conversations/system-team-conversation-inbox'
-import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type { SystemTeamConversationInboxReader } from '../../../domain/ports/system-team-conversation-inbox-reader.port'
+import { assertConversationHistoryImported } from './conversation-history-import-fence'
 import type { Database } from './db'
 import {
   accountDeletionFences,
   canonicalLearnerProfiles,
-  conversationHistoryImports,
   courses,
   learningConversationMessages,
   learningConversationStaffReads,
   learningConversations,
-  teacherThreads,
 } from './schema'
 import { withSystemTeamConversationRead } from './system-team-conversation-context'
 
@@ -34,14 +32,7 @@ export class DrizzleSystemTeamConversationInboxReader implements SystemTeamConve
   read(authority: ResolvedStaffConversationAuthorization, input: SystemTeamConversationInboxQuery) {
     const query = SystemTeamConversationInboxQuerySchema.parse(input)
     return withSystemTeamConversationRead(this.db, authority, this.clock, async (tx, staffId) => {
-      const [pending] = await tx.execute<{ present: boolean }>(sql`select exists(
-        select 1 from ${teacherThreads} legacy where not exists(
-          select 1 from ${conversationHistoryImports} i join ${learningConversations} c on c.id=i.conversation_id
-          where i.conversation_id=legacy.id and i.source_user_id=legacy.user_id and i.audience=legacy.audience
-            and c.subject_kind=i.subject_kind and c.subject_id=i.source_user_id and c.audience=i.audience
-            and c.creator_account_snapshot_id=i.creator_account_snapshot_id and c.scope_key=i.scope_key
-        )) as present`)
-      if (pending?.present) throw new LearningSubjectClassificationRequiredError()
+      await assertConversationHistoryImported(tx)
       const unread = sql`exists(select 1 from ${learningConversationMessages} incoming where incoming.conversation_id=c.id
         and incoming.author_role='student' and incoming.sequence>coalesce(r.read_sequence,0))`,
         base = sql`from ${learningConversations} c

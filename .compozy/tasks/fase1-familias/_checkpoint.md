@@ -2,6 +2,19 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: leitura da equipe em lote preparada, sem DI.**
+Authread globalteam próprio atual; batch1..50 explícitos kind/UUID/vitrine/
+profile/seqobservada. Contas sorted→perfis/quota sorted/deduporigem→conversas
+sorted, rechecagem apóslocks, semmaterialização. TimestampSQLµs/GREATEST sóstaff
+real; mensagensnovas permanecem não lidas, nooprepetido, rollbackintegral por
+destino/seq/terminal/expiry. Guardglobal extraído literalmente da inbox. SQL
+262/1180 foco11/34 (incl50,concorrência inversa,vazio,expiryINSERT), serviço2/11/
+regressão10files23/90. Reviewindependente limpo; semDDL/DI/rota/applyreal/cutover.
+Próximo: broadcasts/jobs/efeitos e consumidores restantes/licença/V2/UX/corte;
+P102/021001 abertos. a8 SQL46647169759/SSH46647169812 verdes; tipos46647169773
+interfacespendentes, outros3aprovados.1bf tipos46644568222 aprovado. Globald560
+ativo/Authhistórico nãoREADYconfirmado. WIPLOCAL preservado/P104nãoalterada.
+
 **P1-02 ativa: caixa da equipe e workflow preparados, sem DI.**
 StaffAuthread real próprio/TEAM_ROLEglobal; readerRRreadonly profile, filtros,
 namespace explícito/lifecycle, unreadstaffseq, preview140 e cursorUTC6/UUID/totais

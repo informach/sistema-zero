@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: leitura da equipe em lote preparada (01/12/2026, sem DI)
+
+MarkSystemTeamConversationsReadService usa Authread próprio/TEAM_ROLEglobal.
+Comando1..50 únicos porconversationId, subjectkind/UUID e throughSequence observado;
+profile/vitrine fixos, semcreator/prova nocorpo. TXúnica: contas sorted→perfis/
+quota sorted/deduporigemconsistente→conversas sorted, relêproveniência e lifecycle
+apóslocks, não materializa. Adulto cercado nega; cercaA/contaUUIDigual nãoexclui
+criança. Seq precisaexistir/ou0 e<=última; upsertGREATEST staffreal conservaµsSQL,
+mensagensnovas continuam não lidas. Nada altera aluno/workflow/mensagens/outros
+staff. Repetição éestado monotônico, não noncefalso; resultado id/seq/changed por
+UUID. Guardglobal extraído literalmente para conversation-history-import-fence,
+inboxusaigual. SQL262/1180 foco11/34, serviço2/11/regressão10arquivos23/90; review
+independente limpo. SemDDL/DI/rota/cutover. Broadcasts/jobs/efeitos/licença/V2/UX/
+corte eP102/021001 abertos. Guia leitura-equipe-em-lote.md.
+
 ## P1-02: caixa global da equipe e workflow preparados (01/12/2026, sem DI)
 
 GetSystemTeamConversationInboxService consulta Authstaffread próprio/TEAM_ROLE
