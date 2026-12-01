@@ -25,7 +25,7 @@ export const SystemTeamBroadcastRecipientsQuerySchema = z.strictObject({
 export type SystemTeamBroadcastRecipientsQuery = z.input<
   typeof SystemTeamBroadcastRecipientsQuerySchema
 >
-export interface SystemTeamBroadcastCounts {
+export type SystemTeamBroadcastCounts = {
   recipients: number
   pending: number
   delivered: number

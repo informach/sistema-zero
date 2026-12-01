@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_broadcast_query_type_fix_pending_qualification",
+          "failedRun": 46666186985,
+          "failedJob": 142708647788,
+          "review": ".compozy/tasks/fase1-familias/reviews-032; two pending until corrected GitHub types",
+          "focused": "SQL26pass/0fail/106asserts",
+          "scope": "Closed object type preserves all five numeric count fields and satisfies SQL Record mapping without casts or generic index. Preview uses the shared recipients count once, removing duplicate overwrite. Prior b5 SQL46666187912 passed. Auth financial continuity is separate WIP: RED0/1 business failure, GREEN3/33, full211/1042 and unit10/44; no V2 remote claim. Publish type fix separately before Auth work; P1-02/021001 remain open."
+        },
+        {
           "kind": "native_system_team_broadcast_queries_prepared",
           "sql": "288pass/0fail/1286asserts in2files; broadcast26/106; new query6/39 including real RR concurrency with table lock",
           "unit": "28pass/0fail/119asserts in10files; broadcast service8/38; query new2/15",

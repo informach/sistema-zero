@@ -229,7 +229,6 @@ export class DrizzleSystemTeamBroadcastRepository implements SystemTeamBroadcast
           id,
           state: row.state,
           manifestHash: manifest.hash,
-          recipients: manifest.count,
           ...(counts.get(id) ?? emptyBroadcastCounts),
         }
       },

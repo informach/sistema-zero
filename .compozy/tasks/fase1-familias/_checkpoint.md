@@ -1,5 +1,17 @@
 # Checkpoint de execução — fase 1 inteira
 
+**P1-02 ativa: corrigir qualificação estática das consultas antes de publicar Auth.**
+Run46666186985/b5f37137f falhou só aprendizagem/job142708647788: TS2344 no row SQL
+usando interface aberta e TS2783 no recipients duplicado da prévia. DTO agora é
+type de objeto com os mesmos cinco campos; contagem vem uma vez da agregação.
+Sem cast/índice genérico ou mudança de regra. SQLfoco26/106 verde; review032 dois
+pendentes até qualificação corrigida no GitHub. Publicar somente esse fix isolado.
+Continuidade financeira Auth está LOCAL, não nesta correção: RED0/1 comprovou
+após DELETE físico A emfixture; GREEN3/33 e full211/1042, unit10/44, reviewlimpo.
+Não é V2 remota. Retomar publicação Auth após qualificação do fix. P102/021001,
+consumidores/V2/UX/corte e gatejournal continuam abertos; WIP antigo/P104 intactos.
+
+
 **P1-02 ativa: consultas nativas dos envios preparadas e revisadas.**
 List/detail com própria autoridade staffread atual, RRreadonly/cerca/timeout/
 prazo final; confirmado global e draft/cancelado semconfirmação só autor. Cursor
