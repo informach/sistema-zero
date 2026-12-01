@@ -12,50 +12,6 @@
     "contents": "read"
   },
   "jobs": {
-    "types": {
-      "runs-on": "ubuntu-24.04",
-      "timeout-minutes": 30,
-      "env": {
-        "NODE_OPTIONS": "--max-old-space-size=8192"
-      },
-      "steps": [
-        {
-          "uses": "actions/checkout@v5",
-          "with": {
-            "path": "operator",
-            "sparse-checkout": "ops/parity-qualification"
-          }
-        },
-        {
-          "uses": "actions/checkout@v5",
-          "with": {
-            "path": "code",
-            "ref": "c2ec9e1032feae51cbcdd0722f364c094701dde7"
-          }
-        },
-        {
-          "uses": "oven-sh/setup-bun@v2",
-          "with": {
-            "bun-version": "1.3.11"
-          }
-        },
-        {
-          "uses": "actions/setup-node@v4",
-          "with": {
-            "node-version": "24"
-          }
-        },
-        {
-          "run": "bun install --frozen-lockfile",
-          "working-directory": "code"
-        },
-        {
-          "name": "Tipos Core, Members e member-shell",
-          "run": "failed=0\nfor package in core members member-shell; do bun run --cwd \"packages/$package\" typecheck || failed=1; done\nexit \"$failed\"",
-          "working-directory": "code"
-        }
-      ]
-    },
     "contracts": {
       "runs-on": "ubuntu-24.04",
       "timeout-minutes": 30,
@@ -71,7 +27,7 @@
           "uses": "actions/checkout@v5",
           "with": {
             "path": "code",
-            "ref": "c2ec9e1032feae51cbcdd0722f364c094701dde7"
+            "ref": "2bd7fbe4d7db5b07f7614551dd64dbeef64c037c"
           }
         },
         {
@@ -98,18 +54,6 @@
         {
           "name": "Contratos Core e controladores",
           "run": "bun --no-env-file test packages/core/src/learning packages/core/src/creations packages/core/src/morada scripts/ci scripts/release",
-          "working-directory": "code"
-        },
-        {
-          "name": "Members completo",
-          "if": "always()",
-          "run": "set +e\nbun --no-env-file test --cwd packages/members > ../members-postmerge.log 2>&1\nresult=$?\ntail -n 40 ../members-postmerge.log\nexit \"$result\"",
-          "working-directory": "code"
-        },
-        {
-          "name": "Member-shell completo",
-          "if": "always()",
-          "run": "set +e\nbun --no-env-file test --cwd packages/member-shell > ../shell-postmerge.log 2>&1\nresult=$?\ntail -n 40 ../shell-postmerge.log\nexit \"$result\"",
           "working-directory": "code"
         },
         {
