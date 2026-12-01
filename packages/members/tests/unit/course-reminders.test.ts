@@ -21,6 +21,7 @@ const candidate = (over: Partial<CourseReminderCandidate> = {}): CourseReminderC
   entitlementId: 'ent-1',
   accountId: 'conta-1',
   grantedAt: new Date(NOW.getTime() - 3 * DAY),
+  accessStartedAt: over.grantedAt ?? new Date(NOW.getTime() - 3 * DAY),
   courseRef: 'cade-todo-mundo',
   courseTitle: 'Cadê Todo Mundo',
   audience: 'kids',
@@ -34,6 +35,23 @@ const candidate = (over: Partial<CourseReminderCandidate> = {}): CourseReminderC
 })
 
 describe('qual lembrete cabe agora', () => {
+  test('a cadência acompanha o início comprovado do acesso, mesmo quando a compra é antiga', () => {
+    const oldPurchase = new Date(NOW.getTime() - 200 * DAY)
+    expect(
+      dueCourseReminder(
+        candidate({ grantedAt: oldPurchase, accessStartedAt: new Date(NOW.getTime() - DAY) }),
+        NOW,
+        WINDOW,
+      ),
+    ).toBeNull()
+    expect(
+      dueCourseReminder(
+        candidate({ grantedAt: oldPurchase, accessStartedAt: new Date(NOW.getTime() - 3 * DAY) }),
+        NOW,
+        WINDOW,
+      ),
+    ).toBe('course_not_started')
+  })
   test('não começou: 2 dias depois do acesso, dentro da janela, uma vez', () => {
     expect(dueCourseReminder(candidate(), NOW, WINDOW)).toBe('course_not_started')
     // Antes dos 2 dias, nada; muito depois da janela (estreia do job), nada.
@@ -163,6 +181,17 @@ const identity = (id: string): AccountIdentity => ({
 })
 
 describe('envio dos lembretes', () => {
+  test('o começo comprovado do acesso não reescreve a data original usada na deduplicação', async () => {
+    const original = new Date(NOW.getTime() - 200 * DAY)
+    const item = candidate({
+      grantedAt: original,
+      accessStartedAt: new Date(NOW.getTime() - 3 * DAY),
+    })
+    const { service, marks } = setup([item], { 'conta-1': identity('conta-1') })
+    expect(await service.runCycle()).toEqual({ sent: 1, skipped: 0, failed: 0 })
+    expect(marks[0]?.dedupeOn).toBe(original.toISOString().slice(0, 10))
+    expect(item.grantedAt).toEqual(original)
+  })
   test('Kids vai ao responsável, com o link da entrada; o guia dos pais leva à área dos pais', async () => {
     const { service, sent, marks } = setup(
       [

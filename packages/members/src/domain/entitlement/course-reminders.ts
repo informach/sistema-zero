@@ -33,7 +33,7 @@ export function dueCourseReminder(
   }
   if (!candidate.started) {
     if (sent.has('course_not_started')) return null
-    return inWindow(new Date(candidate.grantedAt.getTime() + COURSE_NOT_STARTED_AFTER_MS))
+    return inWindow(new Date(candidate.accessStartedAt.getTime() + COURSE_NOT_STARTED_AFTER_MS))
       ? 'course_not_started'
       : null
   }

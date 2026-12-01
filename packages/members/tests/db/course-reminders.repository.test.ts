@@ -1,25 +1,44 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { addUtcCalendarMonths } from '@sistemazero/core/time'
+import { and, desc, inArray } from 'drizzle-orm'
+import { PurgeUserDataService } from '../../src/application/admin/purge-user-data/purge-user-data.service'
+import { ManageEntitlementService } from '../../src/application/manage-entitlement/manage-entitlement.service'
+import { dueCourseReminder } from '../../src/domain/entitlement/course-reminders'
 import type { CourseReminderCandidate } from '../../src/domain/ports/course-reminders-repository.port'
 import {
   DrizzleCourseRemindersRepository,
   DrizzleCourseStartsRepository,
 } from '../../src/infrastructure/persistence/drizzle/course-reminders.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleEntitlementAdminUnitOfWork } from '../../src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
+import { entitlementGrantCursor } from '../../src/infrastructure/persistence/drizzle/entitlement-pagination'
 import { DrizzleRenewalReminderRepository } from '../../src/infrastructure/persistence/drizzle/renewal-reminder.repository'
+import { entitlements } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
+import { FakeCatalogGateway } from '../fakes/in-memory'
+import { grantProvedFinancialFixture } from '../fixtures/proved-financial-purchase'
+import { grantProvedIndependentCourse } from '../fixtures/proved-independent-course'
 import { openKidsJourneyTestDatabase, optInKidsJourneyDatabase } from './kids-journey-database'
 
 /**
  * O SQL dos lembretes do curso, do "começaram o curso do presente" e dos dias de surpresa
  * (25/11/2026) sobre o histórico REAL de migrations (os fakes reimplementam as consultas).
  * Banco local descartável `kids_journey_*` em `COURSE_REMINDERS_TEST_DATABASE_URL`; sem ela, pula.
- * Relógio em 2033 e ids sorteados: nada de outro arquivo cai nas janelas daqui.
+ * Datas originais rebasedas para o relógio do ensaio, com ids sorteados em banco próprio.
  */
 const url = optInKidsJourneyDatabase('COURSE_REMINDERS_TEST_DATABASE_URL')
 
 describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', () => {
   let conn: DbConnection
-  const NOW = new Date('2033-05-10T15:00:00Z')
+  const NOW = new Date()
+  const fixtureDate = (raw: string) =>
+    new Date(Date.parse(raw) + NOW.getTime() - Date.parse('2033-05-10T15:00:00Z'))
+  const fixtureTimestamp = (raw: string) => {
+    const extra = /\.\d{3}(\d{1,3})Z$/.exec(raw)?.[1] ?? ''
+    return fixtureDate(raw).toISOString().replace('Z', `${extra}Z`)
+  }
   const DAY = 86_400_000
   const course = { id: randomUUID(), slug: `curso-${randomUUID().slice(0, 8)}` }
   const parents = { id: randomUUID(), slug: `pais-${randomUUID().slice(0, 8)}` }
@@ -65,19 +84,21 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
       values (${randomUUID()}, ${profile}, ${lesson1}, ${course.id}, ${new Date(NOW.getTime() - 3 * DAY).toISOString()}),
              (${randomUUID()}, ${profile}, ${lesson2}, ${course.id}, ${new Date(NOW.getTime() - 2 * DAY).toISOString()}),
              (${randomUUID()}, ${acc[5]!}, ${parentsLesson}, ${parents.id}, ${new Date(NOW.getTime() - DAY).toISOString()})`
-  })
+  }, 60_000)
 
   afterAll(async () => {
     if (!conn) return
     await conn.sql`delete from members.entitlement_lifecycle_messages_sent where entitlement_id in (
       select id from members.entitlements where user_id in ${conn.sql(acc)})`
-    await conn.sql`delete from members.entitlements where user_id in ${conn.sql(acc)}`
+    const purge = new PurgeUserDataService(new DrizzleUserDataPurgeRepository(conn.db))
+    for (const userId of acc) await purge.execute({ userId, profileIds: [] })
     await conn.sql`delete from members.courses where id in ${conn.sql([course.id, parents.id])}`
     await conn.close()
   })
 
-  async function grant(row: {
+  async function unqualifiedGrant(row: {
     account: string
+    id?: string
     courseRef?: string
     grantedAt: string
     sourceKind?: 'payment' | 'manual'
@@ -88,22 +109,102 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
     snapshot?: Record<string, unknown>
     accessType?: string
   }) {
-    const id = randomUUID()
+    const id = row.id ?? randomUUID()
     await conn.sql`insert into members.entitlements
       (id, user_id, product_id, product_kind, access_type, course_ref, snapshot, status, source_kind,
        source_id, subscription_id, granted_at, expires_at, idempotency_key, created_at, updated_at)
       values (${id}, ${row.account}, ${randomUUID()}, 'course', ${row.accessType ?? 'course'},
         ${row.courseRef ?? course.slug}, ${JSON.stringify(row.snapshot ?? {})}::jsonb, ${row.status ?? 'active'},
         ${row.sourceKind ?? 'payment'}, ${row.sourceId ?? 'pay'}, ${row.subscriptionId ?? null},
-        ${row.grantedAt}::timestamptz, ${row.expiresAt?.toISOString() ?? null}, ${id}, now(), now())`
+        ${fixtureTimestamp(row.grantedAt)}::timestamptz, ${row.expiresAt?.toISOString() ?? null}, ${id}, now(), now())`
     return id
+  }
+
+  async function grant(row: {
+    account: string
+    courseRef?: string
+    grantedAt: string
+    sourceKind?: 'payment' | 'manual'
+    sourceId?: string
+    subscriptionId?: string | null
+    expiresAt?: Date | null
+    status?: 'active' | 'revoked'
+  }) {
+    const grantedAt = fixtureDate(row.grantedAt),
+      courseRef = row.courseRef ?? course.slug,
+      repo = new DrizzleEntitlementRepository(conn.db)
+    if (row.sourceKind === 'manual') {
+      const item = await grantProvedIndependentCourse(conn.db, {
+        userId: row.account,
+        courseRef,
+        grantedAt,
+        asOf: new Date(),
+        sourceId: row.sourceId,
+        expiresAt: row.expiresAt,
+      })
+      return item.id
+    }
+    const productId = randomUUID(),
+      offerSlug = `reminder-${randomUUID()}`,
+      catalog = new FakeCatalogGateway()
+    catalog.set(offerSlug, {
+      offerId: randomUUID(),
+      offerSlug,
+      items: [
+        {
+          productId,
+          sku: 'reminder-course',
+          name: 'Curso de teste',
+          kind: 'course',
+          isPrimary: true,
+          fulfillment: { accessType: 'course', courseRef },
+        },
+      ],
+    })
+    const paymentId = randomUUID(),
+      subscriptionId = row.subscriptionId ? randomUUID() : null
+    const duration = row.expiresAt ? (row.expiresAt.getTime() - grantedAt.getTime()) / DAY : null
+    if (duration !== null && (!Number.isInteger(duration) || duration <= 0))
+      throw new Error('Fixture needs an exact original purchased term')
+    await grantProvedFinancialFixture(
+      conn.db,
+      {
+        userId: row.account,
+        offerRef: offerSlug,
+        paymentId,
+        grantedAt,
+        ...(subscriptionId
+          ? { subscription: { subscriptionId, intervalMonths: 1 } }
+          : duration !== null
+            ? { accessPolicy: { mode: 'fixed', durationValue: duration, durationUnit: 'days' } }
+            : {}),
+      },
+      catalog,
+    )
+    const item = await repo.findByIdempotencyKey(
+      `${subscriptionId ? 'subscription' : 'payment'}:${subscriptionId ?? paymentId}:${productId}`,
+    )
+    if (!item) throw new Error('Original reminder fixture did not produce its receipt')
+    if (row.status === 'revoked')
+      await new ManageEntitlementService(
+        new DrizzleEntitlementAdminUnitOfWork(conn.db),
+        repo,
+      ).execute({ id: item.id, actorId: randomUUID(), action: 'revoke' })
+    return item.id
+  }
+
+  async function proofClock() {
+    const [clock] = await conn.sql<{ at: string }[]>`select clock_timestamp() as at`
+    if (!clock) throw new Error('SQL clock unavailable')
+    return new Date(Math.max(new Date(clock.at).getTime(), Date.now()))
   }
 
   async function allCandidates(repo: DrizzleCourseRemindersRepository, limit: number) {
     const seen: CourseReminderCandidate[] = []
+    const now = await proofClock()
     let cursor = null
     for (let page = 0; page < 50; page++) {
-      const { candidates, next } = await repo.listCandidates(NOW, limit, cursor)
+      const { candidates, next } = await repo.listCandidates(now, limit, cursor)
       seen.push(...candidates)
       if (!next) break
       cursor = next
@@ -113,7 +214,8 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
 
   test('candidatos: régua da matrícula, progresso por conta, keyset sem perder linha e conclusão por qualquer matrícula', async () => {
     const repo = new DrizzleCourseRemindersRepository(conn.db)
-    // O mesmo milissegundo com microssegundos diferentes, na fronteira das páginas.
+    // As concessões atuais usam Date (milissegundos). A paginação de registros SQL antigos
+    // com microssegundos é conferida separadamente, sem lhes inventar permissão.
     const ids = {
       started: await grant({ account: acc[0]!, grantedAt: '2033-05-01T10:00:00.123456Z' }),
       idle: await grant({
@@ -140,7 +242,7 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
     await grant({ account: acc[7]!, grantedAt: '2033-05-02T00:00:00Z', subscriptionId: 'sub-1' })
     await grant({
       account: acc[8]!,
-      grantedAt: '2033-05-02T00:00:00Z',
+      grantedAt: '2033-05-02T15:00:00Z',
       expiresAt: new Date(NOW.getTime() - DAY),
     })
     await grant({ account: acc[9]!, grantedAt: '2033-05-02T00:00:00Z', status: 'revoked' })
@@ -182,8 +284,18 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
     })
 
     // Enviados: por conta e curso, de qualquer matrícula; a conclusão tira a conta do lote.
-    await repo.markSent(ids.idle, '2033-05-01', 'course_not_started', NOW)
-    await repo.markSent(ids.idle, '2033-05-01', 'course_not_started', NOW) // idempotente
+    await repo.markSent(
+      ids.idle,
+      fixtureDate('2033-05-01T00:00:00Z').toISOString().slice(0, 10),
+      'course_not_started',
+      NOW,
+    )
+    await repo.markSent(
+      ids.idle,
+      fixtureDate('2033-05-01T00:00:00Z').toISOString().slice(0, 10),
+      'course_not_started',
+      NOW,
+    ) // idempotente
     const again = await grant({
       account: acc[1]!,
       grantedAt: '2033-04-01T00:00:00Z',
@@ -193,7 +305,12 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
     const idle = (await allCandidates(repo, 500)).filter((c) => c.accountId === acc[1])
     expect(idle.map((c) => c.entitlementId).sort()).toEqual([ids.idle, again].sort())
     expect(idle.every((c) => c.sentKinds.join() === 'course_not_started')).toBe(true)
-    await repo.markSent(again, '2033-04-01', 'course_completed', NOW)
+    await repo.markSent(
+      again,
+      fixtureDate('2033-04-01T00:00:00Z').toISOString().slice(0, 10),
+      'course_completed',
+      NOW,
+    )
     expect((await allCandidates(repo, 500)).some((c) => c.accountId === acc[1])).toBe(false)
 
     // "Começaram o curso do presente": entre as contas pedidas, as que começaram.
@@ -205,6 +322,117 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
     expect(await starts.startedAccounts(course.slug, [])).toEqual([])
   })
 
+  test('keyset conserva microssegundos legados no metadado sem promovê-los a acesso', async () => {
+    const prefix = randomUUID().slice(0, -2)
+    const ids = [`${prefix}01`, `${prefix}03`, `${prefix}02`]
+    const times = [
+      '2033-05-01T10:00:00.123456Z',
+      '2033-05-01T10:00:00.123400Z',
+      '2033-05-01T10:00:00.123300Z',
+    ]
+    for (const [index, id] of ids.entries()) {
+      const grantedAt = times[index]
+      if (!grantedAt) throw new Error('Legacy metadata timestamp is missing')
+      await unqualifiedGrant({ id, account: acc[0]!, grantedAt })
+    }
+    const firstCursor = entitlementGrantCursor(entitlements)
+    const first = await conn.db
+      .select({ id: entitlements.id, grantedAt: entitlements.grantedAt })
+      .from(entitlements)
+      .where(inArray(entitlements.id, ids))
+      .orderBy(desc(firstCursor.timestamp), desc(entitlements.id))
+      .limit(2)
+    const last = first.at(-1)
+    if (!last) throw new Error('Metadata page is empty')
+    const nextCursor = entitlementGrantCursor(entitlements, {
+      grantedAt: last.grantedAt,
+      entitlementId: last.id,
+    })
+    const next = await conn.db
+      .select({ id: entitlements.id })
+      .from(entitlements)
+      .where(and(inArray(entitlements.id, ids), nextCursor.predicate))
+      .orderBy(desc(nextCursor.timestamp), desc(entitlements.id))
+      .limit(2)
+    expect([...first, ...next].map((row) => row.id)).toEqual([...ids].sort().reverse())
+    const active = await allCandidates(new DrizzleCourseRemindersRepository(conn.db), 500)
+    expect(active.some((row) => ids.includes(row.entitlementId))).toBe(false)
+    const recentUnknown = await unqualifiedGrant({
+      account: acc[0]!,
+      grantedAt: '2033-05-10T15:00:00Z',
+    })
+    const page = await new DrizzleCourseRemindersRepository(conn.db).listCandidates(
+      await proofClock(),
+      1,
+    )
+    expect(page.candidates).toHaveLength(1)
+    expect(page.candidates[0]?.entitlementId).not.toBe(recentUnknown)
+  })
+
+  test('período pago futuro espera começar e mantém o recibo original separado da cadência', async () => {
+    const account = randomUUID(),
+      productId = randomUUID(),
+      paymentId = randomUUID(),
+      secondPayment = randomUUID(),
+      offerSlug = `reminder-stack-${randomUUID()}`,
+      catalog = new FakeCatalogGateway(),
+      paidAt = new Date(NOW.getTime() - 10 * DAY)
+    acc.push(account)
+    catalog.set(offerSlug, {
+      offerId: randomUUID(),
+      offerSlug,
+      items: [
+        {
+          productId,
+          sku: 'reminder-course',
+          name: 'Curso de teste',
+          kind: 'course',
+          isPrimary: true,
+          fulfillment: { accessType: 'course', courseRef: course.slug },
+        },
+      ],
+    })
+    const command = {
+      userId: account,
+      offerRef: offerSlug,
+      paymentId,
+      grantedAt: paidAt,
+      accessPolicy: { mode: 'fixed' as const, durationValue: 6, durationUnit: 'months' as const },
+    }
+    await grantProvedFinancialFixture(conn.db, command, catalog)
+    await grantProvedFinancialFixture(
+      conn.db,
+      { ...command, paymentId: secondPayment, stackOnActiveSameOffer: true },
+      catalog,
+    )
+    const repo = new DrizzleEntitlementRepository(conn.db),
+      reminders = new DrizzleCourseRemindersRepository(conn.db)
+    const first = await repo.findByIdempotencyKey(`payment:${paymentId}:${productId}`),
+      second = await repo.findByIdempotencyKey(`payment:${secondPayment}:${productId}`)
+    if (!first || !second) throw new Error('Original stacked receipts are missing')
+    const now = await proofClock()
+    expect(
+      (await reminders.listCandidates(now, 500)).candidates
+        .filter((row) => row.accountId === account)
+        .map((row) => row.entitlementId),
+    ).toEqual([first.id])
+    const startsAt = addUtcCalendarMonths(paidAt, 6),
+      future = new Date(startsAt.getTime() + 3 * DAY)
+    const entries = (await reminders.listCandidates(future, 500)).candidates.filter(
+      (row) => row.accountId === account,
+    )
+    expect(entries).toHaveLength(1)
+    const candidate = entries[0]
+    if (!candidate) throw new Error('Future paid access did not become eligible')
+    expect(candidate.entitlementId).toBe(second.id)
+    expect(candidate.grantedAt).toEqual(paidAt)
+    expect(candidate.accessStartedAt).toEqual(startsAt)
+    expect(dueCourseReminder(candidate, future, 72 * 3_600_000)).toBe('course_not_started')
+    expect((await repo.findById(second.id))?.toSnapshot().grantedAt).toEqual(paidAt)
+  })
+
+  // This legacy calendar-only fixture is not evidence of access authority. The bonus reader
+  // remains on the pending lifecycle migration; never reuse these rows as qualified originals.
   test('dias de surpresa: fim divulgado gravado ou calculado, janela de 72 h, uma vez por matrícula', async () => {
     const repo = new DrizzleRenewalReminderRepository(conn.db)
     const WINDOW = 72 * 3_600_000
@@ -212,7 +440,7 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
     const account = acc[11]!
     const realEnd = new Date(NOW.getTime() + 8 * DAY)
     // Gravado: divulgado acabou há 1 h.
-    const recorded = await grant({
+    const recorded = await unqualifiedGrant({
       account,
       grantedAt: '2033-05-03T15:00:00Z',
       sourceKind: 'manual',
@@ -225,7 +453,7 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
       },
     })
     // Sem o campo gravado: conta antiga (fim real menos 8 dias = agora menos 1 dia).
-    const computed = await grant({
+    const computed = await unqualifiedGrant({
       account,
       courseRef: parents.slug,
       grantedAt: '2033-05-02T15:00:00Z',
@@ -235,13 +463,13 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
       snapshot: { advertisedAccessDays: 7, accessPolicy: policy, giftAudience: 'adult' },
     })
     // Fora: ainda no prazo divulgado, fora da janela, sem dias a mais, prazo em meses.
-    await grant({
+    await unqualifiedGrant({
       account,
       grantedAt: '2033-05-09T15:00:00Z',
       expiresAt: new Date(NOW.getTime() + 14 * DAY),
       snapshot: { advertisedAccessDays: 7, accessPolicy: policy },
     })
-    await grant({
+    await unqualifiedGrant({
       account,
       grantedAt: '2033-04-20T15:00:00Z',
       expiresAt: new Date(NOW.getTime() + DAY),
@@ -251,13 +479,13 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
         advertisedEndsAt: new Date(NOW.getTime() - 4 * DAY).toISOString(),
       },
     })
-    await grant({
+    await unqualifiedGrant({
       account,
       grantedAt: '2033-05-03T15:00:00Z',
       expiresAt: new Date(NOW.getTime() + 8 * DAY),
       snapshot: { advertisedAccessDays: 15, accessPolicy: policy },
     })
-    await grant({
+    await unqualifiedGrant({
       account,
       grantedAt: '2033-05-03T15:00:00Z',
       expiresAt: new Date(NOW.getTime() + 8 * DAY),

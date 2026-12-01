@@ -9,6 +9,17 @@ Continuação do item 5 da cobertura e do item 6 do recibo de reconciliação. A
 5. [ ] Aplicar os predicados compartilhados ao SQL direto: gamificação e aliases do plano, lembretes, ciclo do Desafio, renovação, contagens/filtros do Admin, compra empilhada e pagantes pelo código. Rever cada alias e os critérios de seleção, sem usar status físico como atalho. Vagas ao vivo permanecem com sua própria autoridade.
 6. [ ] Qualificar com SQL real, tipos e fluxos HTTP: lacunas/futuro, carência original, estorno, manual independente, visita, recibo/cabeça ausentes, natural expiry, versões concorrentes, fonte em revisão e exclusão. Medir leitura isolada e agregações. Rever a compatibilidade com presentes/manuais/licenças e fontes históricas antes da ativação pública, conforme o bloco 7 da cobertura.
 
+## Andamento do item 5
+
+- [x] Ranking/liga e alias do plano completo, com provas SQL reais.
+- [x] Contagens/filtros ativos do Admin e pagantes pelo código.
+- [x] Alocações financeiras futuras, relógio de processamento e falha diante de compra anterior desconhecida.
+- [x] Base SQL para ponto histórico/futuro, prova corrente e continuidade por recurso.
+- [x] Lembretes de curso, início de acesso separado do recibo, keyset e cadência.
+- [ ] Ciclo comportamental do Desafio e seus aliases.
+- [ ] Renovação, expiração, fim de assinatura/presente e dias extras.
+- [ ] Revisão conjunta dos SQL diretos antes de concluir o item 5.
+
 ## Decisões de leitura
 
 A licença de curso é durável e depende da versão/hash corrente da fonte registrada, conforme o modelo de projeção. O lease de quinze segundos é a validade da observação monetária usada na transação e da hospedagem executável. Não transformar a licença de curso em uma chamada obrigatória ao Payments a cada quinze segundos. O consumidor financeiro precisa manter as cabeças locais atualizadas; sua ativação continua condicionada à revisão completa. Manual auditado não renova essa observação nem depende de dinheiro disponível.
@@ -80,3 +91,12 @@ O resultado por recurso informa `complete_proof`: outra matrícula relevante em 
 Passaram 128 cenários SQL (1.075 asserções), incluindo cortes/restaurações, lacunas, expiração conhecida, guarda de recibos/cabeças, três compras reais e os HTTP de curso, e os 12 cenários no caminho DB do CI. O lote de 128 cursos nativos resolveu em 117 ms nessa rodada. Tipos completos de Members e do grafo de testes Multiplayer passaram. O snapshot ORM novo tem o mesmo corpo do anterior e encadeamento correto: não há alteração de tabelas nem backfill. A prova inicial reproduziu a ausência da função, e os casos passaram com a migration.
 
 As consultas produtivas dos lembretes ainda não foram migradas. O item 5 e o item 6 permanecem abertos. Não ativar o consumidor financeiro público por causa deste checkpoint. O roteiro do restante continua sendo o bloco anterior; conferir os avisos pela autoridade de cada recurso que o Hub efetivamente usa (a chave-mestra cobre cursos, não comunidades).
+
+
+Checkpoint dos lembretes de curso do item 5 (01/12): o SQL de `DrizzleCourseRemindersRepository` consulta a janela atual comprovada em uma relação lateral antes do limite/paginação, sem status/deadline físicos como permissão. `grantedAt` continua sendo o recibo original e o cursor/dedupe; `accessStartedAt` é o início da janela real usado pela cadência de dois dias. Uma renovação paga futura só entra na lista quando começa. Progresso, posse ambígua, público, curso para pais, exclusão do Desafio, conclusão por conta/curso e histórico de envios foram mantidos.
+
+A paginação de metadados tem predicado compartilhado, com a mesma precisão de milissegundos na ordem e no cursor. Um teste SQL com microssegundos antigos confere essa ordem sem promover os registros desconhecidos em originais. Outro desconhecido mais recente não ocupa o primeiro lugar da lista de envio. As fixtures positivas usam compras originais normalizadas, concessões nativas e corte administrativo real. A parte antiga do teste de dias extras foi rotulada como cálculo de calendário, sem afirmar autoridade; o leitor de bônus ainda está pendente.
+
+Passaram 14 testes de domínio/envio (37 asserções), os quatro cenários SQL do arquivo no caminho DB do CI (30 asserções, incluindo o cálculo legado de calendário), os tipos completos de Members/testes Multiplayer e a regressão completa de Members (3.066 testes, 27.349 asserções). A negativa da cadência reproduziu a perda do lembrete de uma compra antiga cujo acesso começou agora; passou com o início separado. Nenhuma matrícula nem data original foi reescrita pelo leitor.
+
+Ainda faltam no item 5: ciclo comportamental do Desafio, renovação e mensagens de fim/dias extras, com seus aliases. O item 6 e a ativação pública seguem pendentes.

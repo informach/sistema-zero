@@ -166,3 +166,21 @@ Verificação:
 - O snapshot `0211_snapshot.json` conserva o corpo ORM de `0210_snapshot.json` e aponta para o predecessor correto; o journal tem 212 entradas. São funções de leitura, sem backfill, alteração de tabelas, remoção de originais ou mudança nos normalizadores selados. Os arquivos gerados de metadata ficam fora do Biome pela configuração existente.
 
 Aplicação: publicar a migration antes dos consumidores que chamarem as novas funções. As APIs atuais de matrícula/curso permanecem compatíveis com o código anterior. Reverter a aplicação não exige desfazer dados; não remover as funções auxiliares enquanto as APIs atuais delegarem a elas. Não há nova variável de ambiente. A compatibilidade com o acervo histórico real, a recuperação, os leitores de mensagens e a qualificação de capacidade continuam no roteiro antes de qualquer ativação pública. Nenhum deploy ou acesso a banco de staging/produção foi feito.
+
+
+## Lembretes de curso com atividade comprovada (01/12/2026)
+
+O leitor de candidatos de curso passou a usar a janela comprovada antes de aplicar o limite e o keyset. Recibo ativo desconhecido, período futuro e corte real não entram na lista. Concessões manuais de presente continuam elegíveis pelo resgate, e compras são conferidas pelo original financeiro; assinaturas, Desafio e cortesias avulsas do Admin conservam seus filtros próprios. A consulta de progresso por conta, o caso de posse ambígua, o responsável que estuda, a audiência e o histórico de conclusão não foram substituídos por status físicos.
+
+A data original permanece em `grantedAt`, no cursor e na chave de deduplicação. O início comprovado tem campo próprio (`accessStartedAt`) e rege o lembrete de não ter começado dois dias após o acesso. O teste negativo mostrava que usar a compra de 200 dias atrás perdia o lembrete do período que acabou de começar. Depois da correção, ele passou e a confirmação do envio continua usando a data original no dedupe. O SQL real com duas compras de seis meses confere que a segunda espera o início e, três dias depois, gera a cadência com a janela nova, preservando seu recibo antigo.
+
+`entitlementGrantCursor` compartilha a expressão de milissegundos entre ordem e comparação. O ensaio de metadados antigos preserva os microssegundos físicos e espera a ordenação por cursor JS, sem lhes conceder acesso. Um desconhecido de data mais recente não toma a única posição de uma página de envio. As fixtures positivas foram refeitas a partir de compras e concessões originais; expiração é um prazo realmente encerrado e revogação passa pelo serviço administrativo. A purga real remove os originais de teste pelas cercas próprias.
+
+Verificação final deste trecho:
+
+- **14 passam, zero falhas, 37 asserções** nos testes de domínio/envio (`.cache/mp13-course-reminder-cadence-green.log`), após a negativa reproduzida (`.cache/mp13-course-reminder-cadence-red.log`).
+- **4 passam, zero falhas, 30 asserções** no SQL do banco próprio do CI (`.cache/mp13-course-reminder-authority-reviewed-sql.log`). Três casos conferem os leitores atuais e a paginação. O quarto conserva o cálculo de calendário dos dias extras com dados legados explicitamente não qualificados; não certifica autoridade nem encerra a migração do leitor de bônus.
+- Members completo: **3.066 passam, 862 pulados, zero falhas, 27.349 asserções**, 450 arquivos (`.cache/mp13-course-reminder-full-members.log`). Os quatro casos SQL deste leitor foram conferidos no ensaio específico; a execução geral não qualifica os demais testes de banco pulados.
+- Tipos completos de Members e do grafo de testes Multiplayer: sem erros (`.cache/mp13-course-reminder-members-types.log`, `.cache/mp13-course-reminder-test-types.log`). Biome e diff sem erros nos sete arquivos TypeScript alterados.
+
+Este código usa a migration 0211 já revisada. Não há nova migration nem variável. O restante dos leitores de ciclo/renovação/fim, o acervo histórico e a capacidade continuam pendentes; o consumidor financeiro público continua fechado. Não houve push ou deploy.

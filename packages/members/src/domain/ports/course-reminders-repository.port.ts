@@ -16,6 +16,8 @@ export interface CourseReminderCandidate {
   /** A conta dona da matrícula (no Kids, o responsável; quem estuda pode ser um perfil dela). */
   accountId: string
   grantedAt: Date
+  /** Início da janela de acesso comprovada, separado da data original da matrícula. */
+  accessStartedAt: Date
   courseRef: string
   courseTitle: string
   audience: 'kids' | 'adult'

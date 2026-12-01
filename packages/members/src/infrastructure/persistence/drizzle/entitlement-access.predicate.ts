@@ -12,6 +12,18 @@ export function activeEntitlementAccess(
   return sql<boolean>`members.projected_entitlement_access_active(${row.userId},${row.id},${at}::timestamptz)`
 }
 
+/** SQL relation for a verified window, with an explicit processing clock and examined point.
+ * A historical point is for lifecycle questions; current authorization uses the default point. */
+export function entitlementAccessWindowAt(
+  row: Readonly<{ id: SQLWrapper; userId: SQLWrapper }>,
+  asOf: Date,
+  point: Date | SQLWrapper = asOf,
+): SQL {
+  const proofAt = accessInstant(asOf),
+    pointAt = point instanceof Date ? accessInstant(point) : point
+  return sql`members.projected_entitlement_access_at(${row.userId},${row.id},${proofAt}::timestamptz,${pointAt}::timestamptz)`
+}
+
 /** A paying account requires money-backed access, independently of an Admin restoration. */
 export function activeLicensedEntitlementAccess(
   row: Readonly<{ id: SQLWrapper; userId: SQLWrapper }>,

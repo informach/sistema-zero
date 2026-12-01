@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNull, notInArray, or, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNull, notInArray, sql } from 'drizzle-orm'
 import { CHALLENGE_COURSE_REFS } from '../../../domain/entitlement/challenge-courses'
 import {
   COURSE_REMINDER_KINDS,
@@ -10,6 +10,8 @@ import {
 import type { CourseStartsReader } from '../../../domain/ports/course-starts.port'
 import { loadOwnerClaims } from './challenge-lifecycle.repository'
 import type { Database } from './db'
+import { entitlementAccessWindowAt } from './entitlement-access.predicate'
+import { entitlementGrantCursor } from './entitlement-pagination'
 import {
   courses,
   entitlementLifecycleMessagesSent,
@@ -31,6 +33,7 @@ type Base = {
   entitlementId: string
   accountId: string
   grantedAt: Date
+  accessStartedAt: Date
   courseRef: string
 }
 
@@ -249,8 +252,6 @@ export async function loadCourseAccountProgress(
  * Desafio (`loadOwnerClaims`: só colunas `account_id` autoritativas; perfil ligado a duas contas
  * fica de fora); a própria conta também conta, para o guia dos pais (o responsável estuda).
  */
-const grantedAtMs = sql`date_trunc('milliseconds', ${entitlements.grantedAt})`
-
 export class DrizzleCourseRemindersRepository implements CourseRemindersRepository {
   constructor(private readonly db: Database) {}
 
@@ -259,21 +260,33 @@ export class DrizzleCourseRemindersRepository implements CourseRemindersReposito
     limit: number,
     after?: CourseReminderCursor | null,
   ): Promise<{ candidates: CourseReminderCandidate[]; next: CourseReminderCursor | null }> {
+    const cursor = entitlementGrantCursor(entitlements, after)
+    const access = this.db
+      .select({
+        startedAt: sql<Date>`access_window.starts_at`
+          .mapWith(entitlements.grantedAt)
+          .as('access_started_at'),
+      })
+      .from(sql`${entitlementAccessWindowAt(entitlements, now)} as access_window`)
+      .where(sql`access_window.status = 'active'`)
+      .as('current_entitlement_access')
     const rows = await this.db
       .select({
         entitlementId: entitlements.id,
         accountId: entitlements.userId,
         grantedAt: entitlements.grantedAt,
+        accessStartedAt: sql<Date>`"current_entitlement_access"."access_started_at"`.mapWith(
+          entitlements.grantedAt,
+        ),
         courseRef: entitlements.courseRef,
       })
       .from(entitlements)
+      .innerJoinLateral(access, sql`true`)
       .where(
         and(
-          eq(entitlements.status, 'active'),
           eq(entitlements.accessType, 'course'),
           isNull(entitlements.subscriptionId),
           notInArray(entitlements.courseRef, CHALLENGE_COURSE_REFS),
-          sql`(${entitlements.expiresAt} is null or ${entitlements.expiresAt} > ${now.toISOString()}::timestamptz)`,
           // Compra única ou presente (resgate `scholarship:`); cortesia do admin fica de fora.
           sql`(${entitlements.sourceKind} = 'payment' or (${entitlements.sourceKind} = 'manual' and ${entitlements.sourceId} like 'scholarship:%'))`,
           // A conclusão é o último lembrete: a conta que já o recebeu deste curso, por QUALQUER
@@ -290,18 +303,10 @@ export class DrizzleCourseRemindersRepository implements CourseRemindersReposito
           // JS (milissegundos) e o Postgres guarda microssegundos: comparar com `granted_at` cru
           // PULAVA as matrículas do mesmo milissegundo da fronteira. Ordem e comparação usam o
           // instante truncado ao milissegundo.
-          after
-            ? or(
-                sql`${grantedAtMs} < ${after.grantedAt.toISOString()}::timestamptz`,
-                and(
-                  sql`${grantedAtMs} = ${after.grantedAt.toISOString()}::timestamptz`,
-                  sql`${entitlements.id} < ${after.entitlementId}::uuid`,
-                ),
-              )
-            : undefined,
+          cursor.predicate,
         ),
       )
-      .orderBy(desc(grantedAtMs), desc(entitlements.id))
+      .orderBy(desc(cursor.timestamp), desc(entitlements.id))
       .limit(limit)
     const last = rows.at(-1)
     const next =
