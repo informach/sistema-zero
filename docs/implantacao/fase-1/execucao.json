@@ -163,6 +163,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "learning_submission_and_gallery_intent_by_subject_prepared",
+          "sql": "58pass/0fail/269asserts",
+          "legacyGallerySql": "8pass/0fail/41asserts",
+          "legacyGalleryConfirmationSql": "1pass/0fail/4asserts",
+          "httpAndLifetime": "14pass/0fail/97asserts",
+          "review": "reviews-022:1 finding resolved,0 pending; historical ACK RED0/1 to GREEN1/4 and independent confirmation.",
+          "scope": "Submission nonce/evidence metadata prevents replay from replacing current project or backup, including after content revision changes. New effects require current block/revision. Gallery reserve qualifies subject/binding before object copies, distinguishes reserved/existing/retained and enforces namespace pending quota with unknown-fact409. Origin/course/time derived; retention/evidence/current+previous snapshot atomic under final scope deadline. Sixth provenance check covers studio submissions. Shared legacy SQL preserved except typed evidence/generation collision conflict. No migration/DI, no jobs/R2/BFF activation;021001 and P1-02 remain open."
+        },
+        {
           "kind": "learning_quiz_attempts_by_subject_prepared",
           "sql": "45pass/0fail/200asserts",
           "legacyAndHttpRegression": "93pass/0fail/376asserts",

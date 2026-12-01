@@ -203,3 +203,55 @@ adulto/infantil de UUID igual, catálogo alterado, fatos sem binding, encerramen
 infantil, revisão e rollback. Revisão independente sem novos achados. A integração
 com correção, entrega de XP, player e licença ainda precisa ser concluída; não é
 fechamento da P1-02 nem resolução do021001 no action-check local.
+
+
+## Entregas de projetos e cópias de galeria
+
+LearningSubmissionRepository exige contexto, aula, bloco, revisão e nonce.
+Projeto, mensagem, indicação de fala e fingerprint são validados pela aplicação
+no servidor. Sujeito, proveniência, curso e horário vêm da execução qualificada;
+o consumidor não escolhe conta responsável ou autor da entrega. Os leitores
+retornam detalhe/resumo limitado à aula, sem IDs financeiros ou de origem.
+
+O nonce identifica a evidência imutável da operação, que também guarda metadados
+da entrega. Um replay compara conteúdo, mensagem, fala, fingerprint, revisão e
+identidade. Confirma o recebimento original sem sobrescrever a entrega mais nova
+ou deslocar o backup para a mesma versão. O recibo correspondente é consultado
+antes da revisão atual do bloco: uma publicação posterior não invalida o ACK de
+algo já aceito. Uma tentativa inédita continua exigindo bloco e revisão atuais.
+O wrapper conserva contexto atual, binding, lifecycle, namespace e janela; o ACK
+não concede acesso comercial ou dispensa os critérios de visibilidade da aula.
+
+A evidência, a retenção da geração da galeria e a atualização de projeto/backup
+continuam atômicas. Prazo vencido durante INSERT da entrega desfaz seus efeitos
+e a retenção; conserva a reserva e o binding que já existiam antes da tentativa.
+O relógio da retenção é o mesmo da execução; o adapter legado usa relógio real.
+A sexta conferência de proveniência do helper inclui studio_submissions, com
+recusa de origem divergente ou desconhecida mesmo se outra atividade já criou
+um binding. Isso exige qualificar também entregas históricas com accountId null.
+
+LearningGalleryCopyRepository reserva a geração antes de copiar arquivos. Essa
+reserva cria a classificação da aula na mesma transação, sem depender de uma
+visita anterior da criança. Uma inserção antiga sem binding não é reinterpretada
+pelo consumidor. O snapshot é vinculado a sujeito, origem, bloco, geração e
+requestId; tipo, revisão e limites da galeria são conferidos no conteúdo atual.
+TTL e limite de pendências vêm do servidor. A quota distingue os dois namespaces
+quando adulto e criança têm o mesmo UUID; pendências sem classificação exigem
+regularização e não desaparecem da contagem por filtro implícito.
+
+A reserva retorna reserved, existing ou retained. O chamador deve usar existing
+para retomar a intenção sem estender seu prazo e retained para reconhecer que
+ela já foi aceita, sem copiar novamente. assertActive recusa gerações retidas,
+retiradas, expiradas ou com outro snapshot. Uma entrega nativa de galeria exige
+geração registrada e o mesmo nonce do requestId. Não adota recibos incompletos
+de writers antigos. O cleanup continua usando identidade durável, nunca SID de
+estudo fabricado; a conversão desse worker e do transporte/R2 ainda está aberta.
+
+studio-submission-store e gallery-copy-store compartilham as primitivas com os
+adapters antigos, preservando backup, limite de pendências e comportamento de
+cleanup. Conflitos de ID são recusados com rollback. Não houve migração nova ou
+ativação de DI neste recorte. Review022001 foi reproduzido (RED0/1), corrigido
+(GREEN1/4) e confirmado independentemente; o conjunto SQL final passou58/269.
+Galeria legada passou8/41, confirmação SQL1/4 e HTTP/lifetime14/97. Essas provas
+não aprovam cutover, jobs/R2/BFF, player, remoção adultaV2 ou fechamento da etapa.
+O021001 segue aberto no action-check local, fora deste recorte.

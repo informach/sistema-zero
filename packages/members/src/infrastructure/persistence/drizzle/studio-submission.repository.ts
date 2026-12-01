@@ -1,23 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { isGallerySubmission } from '@sistemazero/core/learning'
-import {
-  and,
-  asc,
-  count,
-  desc,
-  eq,
-  gt,
-  gte,
-  inArray,
-  isNotNull,
-  isNull,
-  lt,
-  or,
-  sql,
-} from 'drizzle-orm'
+import { and, asc, count, desc, eq, gte, inArray, isNotNull, lt, or, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
-import { gallerySubmissionReceipt } from '../../../domain/learning/gallery-receipt'
-import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type {
   RecentStudioSubmission,
   StudioSubmissionCourseRow,
@@ -34,15 +17,18 @@ import type { Database } from './db'
 import { lockLearningOwner } from './learning-owner-lock'
 import {
   courses,
-  galleryCopyAttempts,
   lessonBlocks,
-  lessonEvidence,
   lessons,
   modules,
   studioSubmissions,
   teacherMessages,
   teacherThreads,
 } from './schema'
+import {
+  readSubmissionDetail,
+  readSubmissionStates,
+  writeStudioSubmission,
+} from './studio-submission-store'
 
 export class DrizzleStudioSubmissionRepository implements StudioSubmissionRepository {
   constructor(private readonly db: Database) {}
@@ -51,121 +37,18 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
     submission: StudioSubmissionRecord & { accountId: string },
     options?: { revision?: string; galleryRequestId?: string },
   ): Promise<StudioSubmissionWriteResult> {
-    // Reenvio = último vence: atualiza projeto + data + recado, preservando a linha (e o id).
-    // ⚠️ As colunas da antiga auto-correção (`score/results/checked_at/passed_at`) não são
-    // escritas nem lidas desde 18/10/2026: ficam com o que já existia.
-    const values = {
-      ...submission,
-      message: submission.message ?? null,
-      messageSpoken: submission.messageSpoken ?? false,
-      contentFingerprint: submission.contentFingerprint ?? null,
-    }
-
-    // ⭐ Backup de 1 passo: o SET do ON CONFLICT copia o projeto/data que estavam
-    // na linha para `previous_*` ANTES de sobrescrever. Referenciar a COLUNA DA
-    // TABELA dentro do SET lê o valor ANTIGO da linha (≠ `excluded.*`, que é o
-    // valor proposto) — é o que torna a cópia atômica, sem SELECT prévio. O
-    // INSERT novo deixa `previous_*` null (nunca houve reenvio).
-    const previousBackupSet = {
-      previousProject: sql`${studioSubmissions.project}`,
-      previousSubmittedAt: sql`${studioSubmissions.submittedAt}`,
-    }
-
     return this.db.transaction(async (tx) => {
       await lockLearningOwner(tx, submission)
-      // serializa concorrência de submit por aluno+bloco.
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`${submission.userId}:${submission.blockId}`}, 0))`,
       )
-
-      const rows = await tx
-        .select({ project: studioSubmissions.project, submittedAt: studioSubmissions.submittedAt })
-        .from(studioSubmissions)
-        .where(
-          and(
-            eq(studioSubmissions.userId, submission.userId),
-            eq(studioSubmissions.blockId, submission.blockId),
-          ),
-        )
-        .limit(1)
-
-      if (options?.galleryRequestId) {
-        const current = rows[0]?.project
-        if (isGallerySubmission(current) && current.requestId === options.galleryRequestId)
-          return { duplicateGallery: true as const, receipt: gallerySubmissionReceipt(rows[0]!) }
-        const [alreadySubmitted] = await tx
-          .select({ id: lessonEvidence.id })
-          .from(lessonEvidence)
-          .where(
-            and(
-              eq(lessonEvidence.userId, submission.userId),
-              eq(lessonEvidence.blockId, submission.blockId),
-              sql`${lessonEvidence.payload}->'project'->>'requestId' = ${options.galleryRequestId}`,
-            ),
-          )
-          .limit(1)
-        if (alreadySubmitted) throw new LearningConflictError()
-      }
-      // The same owner lock fences cleanup. Retain the exact registered generation
-      // in this transaction, so an uncertain response cannot lose its accepted files.
-      if (isGallerySubmission(submission.project) && submission.project.copyGeneration) {
-        const retained = await tx
-          .update(galleryCopyAttempts)
-          .set({ retainedAt: new Date() })
-          .where(
-            and(
-              eq(galleryCopyAttempts.generation, submission.project.copyGeneration),
-              eq(galleryCopyAttempts.userId, submission.userId),
-              eq(galleryCopyAttempts.accountId, submission.accountId),
-              eq(galleryCopyAttempts.blockId, submission.blockId),
-              sql`${galleryCopyAttempts.snapshot} = ${JSON.stringify(submission.project)}::jsonb`,
-              isNull(galleryCopyAttempts.retiredAt),
-              gt(galleryCopyAttempts.expiresAt, new Date()),
-            ),
-          )
-          .returning({ generation: galleryCopyAttempts.generation })
-        if (!retained.length) throw new LearningConflictError()
-      }
-      const [block] = await tx
-        .select()
-        .from(lessonBlocks)
-        .where(eq(lessonBlocks.id, submission.blockId))
-        .for('share')
-      if (
-        options?.revision &&
-        (!block || block.archivedAt || block.contentRevision !== options.revision)
+      return writeStudioSubmission(
+        tx,
+        submission,
+        options,
+        { id: randomUUID(), metadata: null },
+        () => new Date(),
       )
-        throw new LearningConflictError()
-      if (block)
-        await tx.insert(lessonEvidence).values({
-          id: randomUUID(),
-          userId: submission.userId,
-          accountId: submission.accountId,
-          lessonId: block.lessonId,
-          blockId: block.id,
-          kind: 'studio',
-          revision: block.contentRevision,
-          createdAt: submission.submittedAt,
-          payload: {
-            project: submission.project,
-            definition: block.content,
-          },
-        })
-
-      await tx
-        .insert(studioSubmissions)
-        .values(values)
-        .onConflictDoUpdate({
-          target: [studioSubmissions.userId, studioSubmissions.blockId],
-          set: {
-            ...previousBackupSet,
-            project: values.project,
-            submittedAt: values.submittedAt,
-            message: values.message,
-            messageSpoken: values.messageSpoken,
-            contentFingerprint: values.contentFingerprint,
-          },
-        })
     })
   }
 
@@ -173,27 +56,7 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
     userId: string,
     blockIds: string[],
   ): Promise<Map<string, StudioSubmissionState>> {
-    if (blockIds.length === 0) return new Map()
-    const rows = await this.db
-      .select({
-        blockId: studioSubmissions.blockId,
-        submittedAt: studioSubmissions.submittedAt,
-        reviewedAt: studioSubmissions.reviewedAt,
-        contentFingerprint: studioSubmissions.contentFingerprint,
-      })
-      .from(studioSubmissions)
-      .where(
-        and(eq(studioSubmissions.userId, userId), inArray(studioSubmissions.blockId, blockIds)),
-      )
-    const map = new Map<string, StudioSubmissionState>()
-    for (const r of rows) {
-      map.set(r.blockId, {
-        submittedAt: r.submittedAt,
-        reviewedAt: r.reviewedAt ?? null,
-        contentFingerprint: r.contentFingerprint ?? null,
-      })
-    }
-    return map
+    return readSubmissionStates(this.db, userId, { kind: 'blocks', blockIds })
   }
 
   async listByBlock(blockId: string): Promise<StudioSubmissionSummary[]> {
@@ -392,31 +255,7 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
   }
 
   async getOne(userId: string, blockId: string): Promise<StudioSubmissionDetail | null> {
-    const rows = await this.db
-      .select({
-        project: studioSubmissions.project,
-        submittedAt: studioSubmissions.submittedAt,
-        message: studioSubmissions.message,
-        messageSpoken: studioSubmissions.messageSpoken,
-        reviewedAt: studioSubmissions.reviewedAt,
-        // ⚠️ SÓ o timestamp da versão anterior — o jsonb `previous_project` fica de
-        // fora de propósito: este detalhe alimenta também o seed do aluno e o
-        // carryover (projetos de até 1,5M chars; dois jsonb dobrariam o payload).
-        previousSubmittedAt: studioSubmissions.previousSubmittedAt,
-      })
-      .from(studioSubmissions)
-      .where(and(eq(studioSubmissions.userId, userId), eq(studioSubmissions.blockId, blockId)))
-      .limit(1)
-    const row = rows[0]
-    if (!row) return null
-    return {
-      project: row.project,
-      submittedAt: row.submittedAt,
-      message: row.message ?? null,
-      messageSpoken: row.messageSpoken,
-      reviewedAt: row.reviewedAt ?? null,
-      previousSubmittedAt: row.previousSubmittedAt ?? null,
-    }
+    return readSubmissionDetail(this.db, userId, blockId, { kind: 'legacy' })
   }
 
   async getPrevious(

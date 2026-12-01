@@ -1,0 +1,19 @@
+import type { GallerySubmission } from '@sistemazero/core/learning'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+
+export interface ReserveLearningGalleryCopy {
+  lessonId: string
+  blockId: string
+  revision: string
+  generation: string
+  snapshot: GallerySubmission
+}
+
+/** Intent is persisted before object copies; cleanup uses its durable identity, not a Study SID. */
+export interface LearningGalleryCopyRepository {
+  reserve(
+    context: LearningStorageContext,
+    input: ReserveLearningGalleryCopy,
+  ): Promise<'reserved' | 'existing' | 'retained'>
+  assertActive(context: LearningStorageContext, input: ReserveLearningGalleryCopy): Promise<void>
+}

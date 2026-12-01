@@ -1,6 +1,24 @@
 # CLAUDE.md — @sistemazero/members
 
 
+## P1-02: entregas e cópias de galeria por sujeito (01/12/2026, preparadas)
+
+LearningSubmissionRepository exige contexto+aula/bloco/revisão/nonce, sem DI.
+Metadados do recibo incluem recado, fala e fingerprint; aplicação valida projeto
+no servidor. Replay compara evidência antes da revisão atual: confirma ACK de
+uma entrega aceita sem regravar último projeto/backup após nova publicação. Nova
+entrega exige revisão atual. Retenção da geração, evidência e upsert/backup na
+mesma TX; relógio injetado na retenção (legado usa relógio real). Sixth provenance
+check do helper inclui studioSubmissions, null/divergência não é adotada.
+LearningGalleryCopyRepository prepara reserva ANTES de cópias, com binding188,
+origem/TTL do servidor e quota por namespace; desconhecido exige classificação.
+Retorna reserved/existing/retained; assertActive recusa retained. Geração e nonce
+correlacionados, gallery nativa requer geração. SharedSQL preserva legados; erros
+de colisão tipados. SemDDL/DI/jobs/R2/BFF novos. SQL58/269; legacy8/41+1/4;
+HTTP/lifetime14/97.022001 corrigidoRED0/1→GREEN1/4 e confirmado pelo revisor.
+021001, demais consumidores eP102 abertos; job não pode fabricar StudySID.
+
+
 ## P1-02: quizzes por sujeito (01/12/2026, preparados)
 
 LearningQuizAttemptRepository exige contexto+aula/bloco/revisão, grade e retry

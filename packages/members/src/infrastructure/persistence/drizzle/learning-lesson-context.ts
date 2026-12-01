@@ -19,6 +19,7 @@ import {
   lessonNavigation,
   lessonSectionProgress,
   lessons,
+  studioSubmissions,
 } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -34,6 +35,7 @@ async function assertFactProvenance(
     union all select 1 from ${lessonNavigation} where ${lessonNavigation.userId}=${owner.userId}::uuid and ${lessonNavigation.lessonId}=${lessonId}::uuid and ${lessonNavigation.accountId} is distinct from ${owner.accountId}::uuid
     union all select 1 from ${lessonBlockProgress} where ${lessonBlockProgress.userId}=${owner.userId}::uuid and ${lessonBlockProgress.lessonId}=${lessonId}::uuid and ${lessonBlockProgress.accountId} is distinct from ${owner.accountId}::uuid
     union all select 1 from ${learningAttempts} where ${learningAttempts.userId}=${owner.userId}::uuid and ${learningAttempts.lessonId}=${lessonId}::uuid and ${learningAttempts.accountId} is distinct from ${owner.accountId}::uuid
+    union all select 1 from ${studioSubmissions} where ${studioSubmissions.userId}=${owner.userId}::uuid and ${studioSubmissions.lessonId}=${lessonId}::uuid and ${studioSubmissions.accountId} is distinct from ${owner.accountId}::uuid
   ) as invalid`)
   if (row?.invalid) throw new LearningConflictError()
 }

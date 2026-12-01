@@ -705,7 +705,9 @@ describe.skipIf(!url)(
         { ...submission, project: next },
         { ...options, galleryRequestId: nextId },
       )
-      await expect(submissions.upsert(submission, options)).rejects.toThrow('atualizada')
+      expect(await rejected(() => submissions.upsert(submission, options))).toBeInstanceOf(
+        LearningConflictError,
+      )
       expect((await submissions.getOne(learner.userId, block.id))?.project).toEqual(next)
     })
     afterAll(async () => {

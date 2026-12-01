@@ -4,6 +4,7 @@ import { ForbiddenError } from '@sistemazero/core/http'
 import {
   defaultLessonSection,
   evaluateLearning,
+  type GallerySubmission,
   type InteractiveBlock,
   type LearningAttemptView,
   type LearningBlockProgress,
@@ -12,6 +13,7 @@ import type { LearningStorageContext } from '@sistemazero/core/learning-identity
 import { eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
 import { LessonNotFoundError, QuizBlockNotFoundError } from '../../src/domain/course/course.errors'
+import type { LessonBlockContent, SubmissionBlockKind } from '../../src/domain/course/lesson-block'
 import { gradeQuizAttempt, QUIZ_RETRY_COOLDOWN_MS } from '../../src/domain/course/quiz'
 import {
   CanonicalAccountRemovalRequiredError,
@@ -22,13 +24,16 @@ import { LearningIdentityUnavailableError } from '../../src/domain/learning/lear
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import type { SaveLearningQuizAttempt } from '../../src/domain/ports/learning-quiz-attempt-repository.port'
 import type { SaveLearningSectionProgress } from '../../src/domain/ports/learning-section-progress-repository.port'
+import type { SaveLearningSubmission } from '../../src/domain/ports/learning-submission-repository.port'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLearningActivityRepository } from '../../src/infrastructure/persistence/drizzle/learning-activity.repository'
+import { DrizzleLearningGalleryCopyRepository } from '../../src/infrastructure/persistence/drizzle/learning-gallery-copy.repository'
 import { DrizzleLearningLessonStateRepository } from '../../src/infrastructure/persistence/drizzle/learning-lesson-state.repository'
 import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLearningQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/learning-quiz-attempt.repository'
 import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructure/persistence/drizzle/learning-section-progress.repository'
+import { DrizzleLearningSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission.repository'
 import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
 import { DrizzleQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/quiz-attempt.repository'
 import {
@@ -36,6 +41,7 @@ import {
   accountDeletionFences,
   canonicalLearnerProfiles,
   courses,
+  galleryCopyAttempts,
   learningAttempts,
   learningLessonSubjects,
   learningPreferences,
@@ -51,6 +57,7 @@ import {
   modules,
   profilePreferences,
   quizAttempts,
+  studioSubmissions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { openKidsJourneyTestDatabase } from './kids-journey-database'
@@ -1036,6 +1043,476 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .db.select()
         .from(canonicalLearnerProfiles)
         .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  async function submissionFixture(
+    kind: SubmissionBlockKind = 'studio',
+    audience: 'kids' | 'adult' = 'kids',
+  ) {
+    const fixture = await sectionFixture(audience),
+      blockId = randomUUID(),
+      revision = '9'.repeat(32)
+    const content: LessonBlockContent =
+      kind === 'studio'
+        ? { kind, initialProject: null, gallery: { minItems: 1, maxItems: 1 } }
+        : kind === 'pinta'
+          ? { kind, initialAsset: null, gallery: { minItems: 1, maxItems: 2 } }
+          : { kind, start: { kind: 'empty' }, modelName: 'meu-modelo' }
+    await current().db.insert(lessonBlocks).values({
+      id: blockId,
+      lessonId: fixture.lessonId,
+      kind,
+      content,
+      contentRevision: revision,
+    })
+    function command(version = 1): SaveLearningSubmission {
+      return {
+        id: randomUUID(),
+        lessonId: fixture.lessonId,
+        blockId,
+        revision,
+        project: { version, authorWork: true },
+        message: 'Meu projeto',
+        messageSpoken: false,
+        contentFingerprint: `synthetic-${version}`,
+      }
+    }
+    return { ...fixture, blockId, revision, command }
+  }
+
+  async function galleryFixture(
+    c: ReturnType<typeof child>,
+    fixture: Awaited<ReturnType<typeof submissionFixture>>,
+    origin = c.creator,
+    context: LearningStorageContext = c.scope,
+  ) {
+    const id = randomUUID(),
+      generation = randomUUID()
+    const project: GallerySubmission = {
+      kind: 'gallery-delivery',
+      version: 1,
+      tool: 'studio',
+      requestId: id,
+      copyGeneration: generation,
+      items: [
+        {
+          itemId: 'synthetic',
+          revision: 1,
+          name: 'Projeto',
+          kind: 'program',
+          storageKey: `creations/${c.profileId}/lesson-submissions/${fixture.blockId}/${id}/${generation}/synthetic/project.gz`,
+          parts: [],
+        },
+      ],
+    }
+    await new DrizzleLearningGalleryCopyRepository(current().db, clock).reserve(context, {
+      lessonId: fixture.lessonId,
+      blockId: fixture.blockId,
+      revision: fixture.revision,
+      generation,
+      snapshot: project,
+    })
+    if (origin !== c.creator)
+      await current()
+        .db.update(galleryCopyAttempts)
+        .set({ accountId: origin })
+        .where(eq(galleryCopyAttempts.generation, generation))
+    return { ...fixture.command(), id, project: { ...project, copyGeneration: generation } }
+  }
+
+  test.each([
+    'studio',
+    'pinta',
+    'molda',
+  ] as const)('entrega %s preserva origem e backup em replay anterior ao projeto atual', async (kind) => {
+    const c = child(),
+      fixture = await submissionFixture(kind),
+      next = withAnotherAuthorizer(c.scope)
+    let time = base
+    const repo = new DrizzleLearningSubmissionRepository(current().db, () => new Date(time)),
+      first = fixture.command(),
+      second = fixture.command(2)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    expect(await repo.find(c.scope, fixture.lessonId, fixture.blockId)).toBeNull()
+    expect((await repo.save(c.scope, first)).state).toBe('recorded')
+    expect((await repo.save(next, first)).state).toBe('replayed')
+    expect(
+      (await repo.find(next, fixture.lessonId, fixture.blockId))?.previousSubmittedAt,
+    ).toBeNull()
+    time = base + 100
+    await repo.save(next, second)
+    expect(await repo.save(next, first)).toEqual({ state: 'replayed', submittedAt: clock() })
+    expect(await repo.find(next, fixture.lessonId, fixture.blockId)).toMatchObject({
+      project: second.project,
+      previousSubmittedAt: clock(),
+      submittedAt: new Date(base + 100),
+    })
+    expect((await repo.summarize(next, fixture.lessonId)).get(fixture.blockId)).toMatchObject({
+      contentFingerprint: second.contentFingerprint,
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, fixture.blockId)),
+    ).toMatchObject([
+      {
+        userId: c.profileId,
+        accountId: c.creator,
+        previousProject: first.project,
+        project: second.project,
+      },
+    ])
+    expect(
+      await current()
+        .db.select()
+        .from(lessonEvidence)
+        .where(eq(lessonEvidence.lessonId, fixture.lessonId)),
+    ).toHaveLength(2)
+  })
+
+  test('entrega repetida simultaneamente guarda um só recibo e mantém o backup vazio', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = fixture.command(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock)
+    const receipts = await Promise.all([
+      repo.save(c.scope, command),
+      repo.save(withAnotherAuthorizer(c.scope), command),
+    ])
+    expect(receipts.map((x) => x.state).sort()).toEqual(['recorded', 'replayed'])
+    expect(
+      (await repo.find(c.scope, fixture.lessonId, fixture.blockId))?.previousSubmittedAt,
+    ).toBeNull()
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(1)
+  })
+
+  test('recibo da entrega correlaciona conteúdo, recado, sujeito, aula e revisão', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      other = await submissionFixture(),
+      command = fixture.command(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock)
+    await repo.save(c.scope, command)
+    expect(
+      await rejected(() => repo.save(c.scope, { ...command, project: { altered: true } })),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      await rejected(() => repo.save(c.scope, { ...command, message: 'Outro recado' })),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(await rejected(() => repo.save(child().scope, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(
+      await rejected(() => repo.save(c.scope, { ...other.command(), id: command.id })),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(await repo.find(c.scope, other.lessonId, fixture.blockId)).toBeNull()
+    expect(await repo.summarize(c.scope, other.lessonId)).toEqual(new Map())
+    await current()
+      .db.update(lessonBlocks)
+      .set({ contentRevision: '8'.repeat(32) })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    expect(
+      await rejected(() => repo.save(c.scope, { ...command, id: randomUUID() })),
+    ).toBeInstanceOf(LearningConflictError)
+  })
+
+  test('origem divergente na entrega não é escondida por binding de outra atividade', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock)
+    await repo.save(c.scope, fixture.command())
+    await current()
+      .db.update(studioSubmissions)
+      .set({ accountId: randomUUID() })
+      .where(eq(studioSubmissions.blockId, fixture.blockId))
+    expect(
+      await rejected(() => repo.find(c.scope, fixture.lessonId, fixture.blockId)),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(await rejected(() => repo.summarize(c.scope, fixture.lessonId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(await rejected(() => repo.save(c.scope, fixture.command(2)))).toBeInstanceOf(
+      LearningConflictError,
+    )
+  })
+
+  test('recibo aceito da entrega confirma replay após nova publicação sem regravar projeto ou backup', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = fixture.command(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock)
+    await repo.save(c.scope, command)
+    await current()
+      .db.update(lessonBlocks)
+      .set({ contentRevision: '8'.repeat(32) })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    expect(await repo.save(withAnotherAuthorizer(c.scope), command)).toEqual({
+      state: 'replayed',
+      submittedAt: clock(),
+    })
+    expect(
+      await rejected(() => repo.save(c.scope, { ...command, id: randomUUID() })),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      (await repo.find(c.scope, fixture.lessonId, fixture.blockId))?.previousSubmittedAt,
+    ).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(lessonEvidence)
+        .where(eq(lessonEvidence.lessonId, fixture.lessonId)),
+    ).toHaveLength(1)
+  })
+
+  test('entrega recusa encerramento infantil e não adota mesmo UUID em outro público', async () => {
+    const c = child(true),
+      fixture = await submissionFixture(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId }
+    await repo.save(c.scope, fixture.command())
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult' })
+      .where(eq(courses.id, fixture.courseId))
+    expect(await rejected(() => repo.summarize(adult, fixture.lessonId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(await rejected(() => repo.save(adult, fixture.command()))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, c.profileId))
+    expect(await rejected(() => repo.summarize(c.scope, fixture.lessonId))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+    expect(await rejected(() => repo.save(c.scope, fixture.command()))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+  })
+
+  test('galeria exige geração registrada, nonce correlacionado e origem Auth antes de reter arquivos', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock),
+      command = await galleryFixture(c, fixture),
+      foreign = await galleryFixture(c, fixture, randomUUID())
+    expect(
+      await rejected(() => repo.save(c.scope, { ...command, id: randomUUID() })),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(await rejected(() => repo.save(c.scope, foreign))).toBeInstanceOf(LearningConflictError)
+    expect((await repo.save(c.scope, command)).state).toBe('recorded')
+    expect((await repo.save(withAnotherAuthorizer(c.scope), command)).state).toBe('replayed')
+    expect(
+      await current()
+        .db.select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.generation, command.project.copyGeneration)),
+    ).toMatchObject([{ userId: c.profileId, accountId: c.creator, retainedAt: expect.any(Date) }])
+  })
+
+  test('expiração durante gravação da entrega desfaz também evidência e retenção da galeria', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = await galleryFixture(c, fixture),
+      lock = 'storage-test:submission-insert',
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleLearningSubmissionRepository(current().db, () => new Date(time))
+    await current().db.execute(
+      sql`create function members.test_block_submission() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:submission-insert',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_submission before insert on members.studio_submissions for each row execute function members.test_block_submission()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${lock},0))`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => repo.save(c.scope, command))
+    try {
+      await waitForWrite()
+      time = base + 2001
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_submission on members.studio_submissions`,
+      )
+      await current().db.execute(sql`drop function members.test_block_submission()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, fixture.blockId)),
+    ).toHaveLength(0)
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.generation, command.project.copyGeneration)),
+    ).toMatchObject([{ retainedAt: null }])
+  })
+
+  test('reserva de cópia é idempotente e proíbe reabrir arquivos já retidos', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = await galleryFixture(c, fixture),
+      repo = new DrizzleLearningGalleryCopyRepository(current().db, clock),
+      reservation = {
+        lessonId: fixture.lessonId,
+        blockId: fixture.blockId,
+        revision: fixture.revision,
+        generation: command.project.copyGeneration,
+        snapshot: command.project,
+      }
+    expect(await repo.reserve(withAnotherAuthorizer(c.scope), reservation)).toBe('existing')
+    await repo.assertActive(c.scope, reservation)
+    expect(await rejected(() => repo.reserve(child().scope, reservation))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(
+      await rejected(() =>
+        repo.reserve(c.scope, {
+          ...reservation,
+          snapshot: { ...command.project, requestId: randomUUID() },
+        }),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+    await new DrizzleLearningSubmissionRepository(current().db, clock).save(c.scope, command)
+    expect(await repo.reserve(c.scope, reservation)).toBe('retained')
+    expect(await rejected(() => repo.assertActive(c.scope, reservation))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.userId, c.profileId)),
+    ).toHaveLength(1)
+  })
+
+  test('limite de cópias pendentes distingue adulto e criança com UUID igual', async () => {
+    const c = child(true),
+      adultFixture = await submissionFixture('studio', 'adult'),
+      fixture = await submissionFixture(),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      first = await galleryFixture(c, adultFixture, c.creator, adult)
+    const seedPending = async (blockId: string, count: number, snapshot: GallerySubmission) => {
+      await current()
+        .db.insert(galleryCopyAttempts)
+        .values(
+          Array.from({ length: count }, () => {
+            const generation = randomUUID(),
+              requestId = randomUUID()
+            return {
+              generation,
+              userId: c.profileId,
+              accountId: c.creator,
+              blockId,
+              snapshot: {
+                ...snapshot,
+                requestId,
+                copyGeneration: generation,
+                items: snapshot.items.map((item) => ({
+                  ...item,
+                  storageKey: `creations/${c.profileId}/lesson-submissions/${blockId}/${requestId}/${generation}/synthetic/project.gz`,
+                })),
+              },
+              createdAt: clock(),
+              expiresAt: new Date(base + 3_600_000),
+              notBefore: new Date(base + 86_400_000),
+            }
+          }),
+        )
+    }
+    await seedPending(adultFixture.blockId, 127, first.project)
+    const childCopy = await galleryFixture(c, fixture)
+    await seedPending(fixture.blockId, 127, childCopy.project)
+    const generation = randomUUID(),
+      repo = new DrizzleLearningGalleryCopyRepository(current().db, clock)
+    const failure = await rejected(() =>
+      repo.reserve(c.scope, {
+        lessonId: fixture.lessonId,
+        blockId: fixture.blockId,
+        revision: fixture.revision,
+        generation,
+        snapshot: { ...childCopy.project, requestId: randomUUID(), copyGeneration: generation },
+      }),
+    )
+    expect(failure).toHaveProperty('code', 'VALIDATION_ERROR')
+    expect(
+      await current()
+        .db.select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.userId, c.profileId)),
+    ).toHaveLength(256)
+  })
+
+  test('cópia antiga sem classificação não é escondida no limite por sujeito', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      other = await submissionFixture(),
+      command = await galleryFixture(c, fixture),
+      generation = randomUUID()
+    await current()
+      .db.insert(galleryCopyAttempts)
+      .values({
+        generation: randomUUID(),
+        userId: c.profileId,
+        accountId: c.creator,
+        blockId: other.blockId,
+        snapshot: command.project,
+        createdAt: clock(),
+        expiresAt: new Date(base + 3_600_000),
+        notBefore: clock(),
+      })
+    const repo = new DrizzleLearningGalleryCopyRepository(current().db, clock)
+    expect(
+      await rejected(() =>
+        repo.reserve(c.scope, {
+          lessonId: fixture.lessonId,
+          blockId: fixture.blockId,
+          revision: fixture.revision,
+          generation,
+          snapshot: { ...command.project, requestId: randomUUID(), copyGeneration: generation },
+        }),
+      ),
+    ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
+    expect(
+      await current()
+        .db.select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.generation, generation)),
     ).toHaveLength(0)
   })
 

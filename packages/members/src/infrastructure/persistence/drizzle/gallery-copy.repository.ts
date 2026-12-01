@@ -1,16 +1,13 @@
-import { ValidationError } from '@sistemazero/core/errors'
-import { and, asc, count, eq, gt, isNotNull, isNull, lt, lte, or } from 'drizzle-orm'
+import { and, asc, eq, gt, isNotNull, isNull, lt, lte, or } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
-import {
-  GALLERY_COPY_CLEANUP_DELAY_MS,
-  GALLERY_COPY_COMMIT_TTL_MS,
-  GALLERY_COPY_PENDING_LIMIT,
-  type GalleryCopyAttempt,
-  type GalleryCopyRepository,
+import type {
+  GalleryCopyAttempt,
+  GalleryCopyRepository,
 } from '../../../domain/ports/gallery-copy-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
 import type { Database } from './db'
+import { reserveGalleryCopy } from './gallery-copy-store'
 import { lockLearningOwner } from './learning-owner-lock'
 import { galleryCopyAttempts } from './schema'
 
@@ -20,26 +17,7 @@ export class DrizzleGalleryCopyRepository implements GalleryCopyRepository {
   async reserve(attempt: GalleryCopyAttempt, now: Date): Promise<void> {
     await this.db.transaction(async (tx) => {
       await lockLearningOwner(tx, attempt)
-      const [pending] = await tx
-        .select({ total: count() })
-        .from(galleryCopyAttempts)
-        .where(
-          and(
-            eq(galleryCopyAttempts.userId, attempt.userId),
-            isNull(galleryCopyAttempts.retainedAt),
-            isNull(galleryCopyAttempts.completedAt),
-          ),
-        )
-      if ((pending?.total ?? 0) >= GALLERY_COPY_PENDING_LIMIT)
-        throw new ValidationError(
-          'Há muitos envios em andamento. Aguarde antes de tentar novamente.',
-        )
-      await tx.insert(galleryCopyAttempts).values({
-        ...attempt,
-        createdAt: now,
-        expiresAt: new Date(now.getTime() + GALLERY_COPY_COMMIT_TTL_MS),
-        notBefore: new Date(now.getTime() + GALLERY_COPY_CLEANUP_DELAY_MS),
-      })
+      return reserveGalleryCopy(tx, attempt, now, null)
     })
   }
 

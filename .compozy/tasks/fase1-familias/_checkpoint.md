@@ -3,6 +3,30 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa. Recorte qualificado: entregas e intenções de galeria por sujeito,
+SEM DI.** Novas LearningSubmissionRepository/Drizzle e LearningGalleryCopyRepository/
+Drizzle. Evidência usa nonce+metadados; replay conserva projeto atual e backup,
+inclusive ACK após nova publicação. Nova entrega exige revisão atual. Reserva
+antes de copiar arquivos cria binding188 na mesmaTX, preserva origem e quota
+por namespace; estados reserved/existing/retained, assertActive recusa retained.
+Não registra geração viaSQLcru em fixture canônica (vira fato antigo sembinding):
+o próprio produtor nativo qualificado agora faz a reserva. Nenhum bypass.
+SharedSQL extraído do legado; retenção usa clock injetado (legado relógio real).
+Helper aula confere6ªorigem:studioSubmissions. NenhumaDDL. SQL58/269; gallerylegacy
+8/41; confirmaçãolegacy1/4; HTTP/lifetime14/97.022001 resolvido comRED0/1→GREEN1/4,
+revisor confirmou.021001 continua aberto. Jobs/R2/BFF/nonceplayer/limpezanativa
+não convertidos e não ativados. Publicar sóesse delta+docs+SQLtests/review022;
+preferências/Gateway local continuam fora.
+
+5a62ada0f e84d1a86fd publicados; tipos14/SQL7/SSH GitHub aprovados em ambos
+(5a tipos46573396739;84 tipos46572523638). Globala75246566274583 ainda em
+Typecheck todos pacotes, desde04:16:32Z;5a46573396598pending. Substituições de
+pending são automáticas; sem cancelamento manual. Rollout novo não confirmado.
+PróximoP102: integrar pipeline mantendo contexto resultado→efeito021001; ainda
+certificados/rascunhos/appearance, leitores/threads/cohort/jobs/Hub, remoçãoV2 eUX.
+Não fechar etapa por este recorte nem ampliarP103/04/10.
+
+
 **P1-02 ativa. Quizzes por sujeito preparados, sem DI.** Porta exige contexto,
 aula/bloco/revisão e nonce; aplicação calcula nota/cooldown no servidor. SQL
 comum preserva histórico/resumo; colisão de receipt agora409 e rollback integral,
