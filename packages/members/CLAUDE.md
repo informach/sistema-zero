@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: reconciliação atual das coortes preparada (01/12/2026, sem DI)
+
+ReconcileConversationHistoryService exige Authstaffmanage próprio/admin atual.
+Reader RRreadonly verifica captura/head/recibo/backup/identidade local/conteúdo;
+helpers backup/import aceitam access=snapshot semlocks, default locked mantido.
+EsperadoSQL recompõe transformação da fonte independentemente doINSERT/destino:
+campos/µs/NULL/seq/watermarks/leitores. Baseline regravado não esconde cópiaerrada.
+Intervalo(after,upperBound], extras<=201/truncamento/cauda; vazio verifica cauda.
+cohortMatches sófrozenversão/semextras/pendências; wholeSourceMatches ainda exige
+inícioNULL/semcauda. activationAllowed semprefalse: diagnóstico não é capacidade
+de corte. Semtexto/SID/GETefeitos/materialização/DDL. SQL240/1106, novos17/46,
+serviço2/9 e regressão7arquivos16/62; revisãoindependente semnovoachado. SemDI/
+rotas/aplicação real. Manifesto/corte, consumidores/jobs/efeitos/licença/V2/UX e
+P102/021001 continuam abertos. Guia reconciliacao-conversas.md.
+
 ## P1-02: importador transacional preparado (01/12/2026, sem DI)
 
 0196_wet_machine_man oficial cria sóledger/FKs/uniqueconversa, semFKcanônica.

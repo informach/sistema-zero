@@ -2,6 +2,19 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: reconciliação atual das coortes preparada, sem DI.**
+ServiçoAuthmanage/admin atual; readerRRreadonly verifica fonte/captura/head/
+recibo/backup/identidadelocal/destino. EsperadoSQL independente preservaµs/NULL/
+seq/watermarks, detecta cópiaerrada mesmo combaselineregravado. Helperssnapshot
+semlocks; escritoresdefaultlocked. Intervalo/extras<=201/truncamento/cauda e
+coortevazia; wholeSourceMatches exigeinícioNULL/semcauda. activationAllowed=false
+sempre; diagnóstico nãoautorizacorte. SQL240/1106 novos17/46, serviço2/9 e
+regressão7arquivos16/62, revisãoindependente limpa. SemDDL/DI/rota/applyreal.
+Próximo: manifesto/corte conjunto e consumidores/jobs/efeitos/licença/V2/UX/
+retiradalegado; P102/021001 abertos. Importadorcbb SQL46642417440 eSSH46642417213
+aprovados; tipos46642417060 interfacespendentes, demais3aprovados. Globald560
+46633020250 ativo; produtorhistóricoAuth nãoREADYconfirmado. WIPLOCAL preservado.
+
 **P1-02 ativa: importador transacional preparado, sem DI.**
 0196_wet_machine_man oficial sóledger/FKs/uniqueconv, semFKcanônica. SourceAuth,
 headaprovada/frozenversão/backupretido/lifecycleexistente; qualificador/locks

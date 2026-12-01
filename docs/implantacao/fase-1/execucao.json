@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_history_current_reconciliation_prepared",
+          "sql": "240pass/0fail/1106asserts; new17/46",
+          "unit": "Reconciliation service2/9; six services plus journal16/62 in7files",
+          "independentReview": "clean; no new finding or empty review round",
+          "guide": "docs/implantacao/fase-1/reconciliacao-conversas.md",
+          "scope": "Private bounded RR readonly snapshot under current actual administrative staff authority. Independent expected SQL source transformation compared with captured source, current head, verified receipt, backup, local identity, destination hashes and counts; altered baseline does not conceal wrong copy. Explicit interval extras<=201/truncation/tail and empty tail; partial cohort never implies whole-source coverage. Shared receipt readers use snapshot with existing locked default preserved for writers. activationAllowed literal false, no materialization/read watermark/DDL/DI/routes/real operations. Durable manifest and atomic cutover/current Auth/consumers/V2/UX mandatory; P1-02 and021001 remain open. New commit remote qualification pending."
+        },
+        {
           "kind": "conversation_history_transactional_import_prepared",
           "migration": "0196_wet_machine_man; official CLI; one new receipt table/FKs/unique source conversation, no canonical row FK",
           "sql": "223pass/0fail/1060asserts; import focus16/77",

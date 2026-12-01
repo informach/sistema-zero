@@ -69,6 +69,7 @@ export async function readConversationHistoryImport(
   tx: ConversationHistoryTransaction,
   id: string,
   clock: () => Date,
+  access: 'locked' | 'snapshot' = 'locked',
 ) {
   const [row] = await tx.select().from(imports).where(eq(imports.id, id))
   if (!row) return null
@@ -101,7 +102,7 @@ export async function readConversationHistoryImport(
     candidate = plan.candidates.find((entry) => entry.id === row.conversationId),
     [reviewed] = await tx.select().from(decisions).where(eq(decisions.id, row.classificationId)),
     view = reviewed ? conversationHistoryClassificationView(reviewed) : null,
-    backup = await readConversationHistoryBackup(tx, row.backupId, clock)
+    backup = await readConversationHistoryBackup(tx, row.backupId, clock, access)
   if (
     creator !== row.creatorAccountSnapshotId ||
     row.scopeKey !== 'profile' ||

@@ -29,8 +29,9 @@ export async function readConversationHistoryBackup(
   tx: ConversationHistoryTransaction,
   id: string,
   clock: () => Date,
+  access: 'locked' | 'snapshot' = 'locked',
 ) {
-  const [row] = await tx
+  const query = tx
     .select({
       id: backups.id,
       sourceVersion: backups.sourceVersion,
@@ -63,7 +64,7 @@ export async function readConversationHistoryBackup(
     })
     .from(backups)
     .where(eq(backups.id, id))
-    .for('update')
+  const [row] = await (access === 'locked' ? query.for('update') : query)
   if (!row) return null
   const command = BackupConversationHistorySchema.parse(row.command),
     records = HistoryIdentityRecordsSchema.parse(row.identityRecords),

@@ -94,7 +94,10 @@ import { DrizzleConversationHistoryBackupRetention } from '../../src/infrastruct
 import { DrizzleConversationHistoryCaseReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-case.reader'
 import { DrizzleConversationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-classification.repository'
 import { DrizzleConversationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-import.repository'
+import { conversationImportResultHash } from '../../src/infrastructure/persistence/drizzle/conversation-history-import-record'
 import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
+import { DrizzleConversationHistoryReconciliationReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-reconciliation.reader'
+import { readConversationHistoryTargetHash } from '../../src/infrastructure/persistence/drizzle/conversation-history-target'
 import { DrizzleConversationSourceControlRepository } from '../../src/infrastructure/persistence/drizzle/conversation-source-control.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
@@ -1192,6 +1195,437 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         },
       }
     }
+
+    function reconciliationFixture(f: Awaited<ReturnType<typeof historicalImportFixture>>) {
+      return {
+        reader: new DrizzleConversationHistoryReconciliationReader(current().db, clock),
+        proof: f.inspection.operator,
+        query: {
+          planId: f.importCommand.planId,
+          expectedPlanHash: f.importCommand.expectedPlanHash,
+          expectedFreezeVersion: 1,
+        },
+      }
+    }
+
+    test('reconciliação histórica compara transformação independente e retorna só diagnóstico sem conteúdo ou efeitos', async () => {
+      const f = await historicalImportFixture({
+        setup: async (seed) => {
+          await current()
+            .sql`update members.teacher_messages set created_at='2026-12-01T00:00:00.123456Z',author_id=NULL where thread_id=${seed.id}`
+          await current()
+            .sql`update members.teacher_threads set student_last_read_at='2026-12-01T00:00:00.123456Z',teacher_last_read_at='2026-12-01T00:00:00.999999Z' where id=${seed.id}`
+        },
+      })
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f),
+        before = await current()
+          .sql`select to_jsonb(c) as document from members.learning_conversations c where id=${f.id}`,
+        result = await g.reader.read(g.proof, g.query)
+      expect(result).toMatchObject({
+        cohortMatches: true,
+        wholeSourceMatches: true,
+        activationAllowed: false,
+        range: { after: null, through: f.id, uncapturedIds: [], hasMore: false },
+        items: [{ conversationId: f.id, issues: [], messageCount: 2, staffReadCount: 1 }],
+      })
+      expect(result.items[0]?.expectedTargetHash).toBe(result.items[0]?.recordedTargetHash)
+      expect(result.items[0]?.currentTargetHash).toBe(result.items[0]?.recordedTargetHash)
+      expect(
+        await current()
+          .sql`select to_jsonb(c) as document from members.learning_conversations c where id=${f.id}`,
+      ).toEqual(before)
+      for (const secret of [
+        'Texto privado',
+        'Nome privado',
+        f.proof.request.actor.sessionId,
+        'identityRecords',
+        'payload',
+      ])
+        expect(JSON.stringify(result).includes(secret)).toBe(false)
+    })
+
+    test('reconciliação histórica bloqueia item aprovado ainda não importado e captura incompleta não vira cobertura total', async () => {
+      const f = await historicalImportFixture(),
+        g = reconciliationFixture(f),
+        result = await g.reader.read(g.proof, g.query)
+      expect(result).toMatchObject({
+        cohortMatches: false,
+        wholeSourceMatches: false,
+        activationAllowed: false,
+        items: [{ issues: ['import_missing'] }],
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await rejected(() =>
+          g.reader.read(g.proof, { ...g.query, expectedPlanHash: '0'.repeat(64) }),
+        ),
+      ).toBeInstanceOf(HistoryClassificationConflictError)
+    })
+
+    test('reconciliação histórica detecta conteúdo e contagens alterados sem mudar o ACK da importação', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      await current()
+        .sql`update members.learning_conversation_messages set body='Alteração posterior' where id=${f.firstId}`
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toEqual([
+        'target_changed',
+        'transformation_mismatch',
+      ])
+      expect(await f.importer.import(f.inspection, f.importCommand)).toMatchObject({
+        state: 'replayed',
+      })
+      await current().sql`delete from members.learning_conversation_messages where id=${f.firstId}`
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toContain('counts_mismatch')
+    })
+
+    test('reconciliação histórica não confia só no baseline regravado de um destino incorreto', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      await current()
+        .sql`update members.learning_conversations set title='Título copiado incorretamente' where id=${f.id}`
+      await current().db.transaction(async (tx) => {
+        const hash = await readConversationHistoryTargetHash(tx, f.id)
+        if (!hash) throw new Error('Destino ausente.')
+        const [row] = await tx
+          .select()
+          .from(conversationHistoryImports)
+          .where(eq(conversationHistoryImports.id, f.importCommand.id))
+        if (!row) throw new Error('Recibo ausente.')
+        const changed = { ...row, targetHash: hash }
+        await tx
+          .update(conversationHistoryImports)
+          .set({ targetHash: hash, resultHash: conversationImportResultHash(changed) })
+          .where(eq(conversationHistoryImports.id, row.id))
+      })
+      const g = reconciliationFixture(f),
+        result = await g.reader.read(g.proof, g.query)
+      expect(result.cohortMatches).toBe(false)
+      expect(result.items[0]?.issues).toEqual(['transformation_mismatch'])
+    })
+
+    test('reconciliação histórica não ressuscita destino eliminado nem ignora perfil terminal ou versão incorreta', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      await current()
+        .db.update(canonicalLearnerProfiles)
+        .set({ deletedAt: clock() })
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      await current().db.delete(learningConversations).where(eq(learningConversations.id, f.id))
+      const result = await g.reader.read(g.proof, { ...g.query, expectedFreezeVersion: 2 })
+      expect(result.cohortMatches).toBe(false)
+      expect(result.items[0]?.issues).toEqual([
+        'freeze_version_changed',
+        'identity_unavailable',
+        'target_missing',
+        'transformation_mismatch',
+        'counts_mismatch',
+      ])
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+    })
+
+    test('reconciliação histórica exige backup retido antes do corte sem renovar TTL ou invalidar recibo antigo', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f),
+        time = base + 86_400_000,
+        proof = renewedHistoryInspection(f.inspection, time).operator,
+        reader = new DrizzleConversationHistoryReconciliationReader(
+          current().db,
+          () => new Date(time),
+        )
+      expect((await reader.read(proof, g.query)).items[0]?.issues).toEqual(['backup_unavailable'])
+      await new DrizzleConversationHistoryBackupRetention(
+        current().db,
+        () => new Date(time),
+      ).expire(10)
+      expect((await reader.read(proof, g.query)).items[0]?.issues).toEqual(['backup_unavailable'])
+      expect(
+        await new DrizzleConversationHistoryImportRepository(
+          current().db,
+          () => new Date(time),
+        ).import(renewedHistoryInspection(f.inspection, time), f.importCommand),
+      ).toMatchObject({ state: 'replayed' })
+    })
+
+    test('reconciliação histórica distingue revisão pendente, fonte alterada e fonte ausente sem criar identidade', async () => {
+      const f = await historicalCaseFixture(),
+        query = {
+          planId: f.query.planId,
+          expectedPlanHash: f.query.expectedPlanHash,
+          expectedFreezeVersion: 1,
+        },
+        reader = new DrizzleConversationHistoryReconciliationReader(current().db, clock)
+      expect((await reader.read(f.inspection.operator, query)).items[0]?.issues).toEqual([
+        'review_missing',
+        'import_missing',
+      ])
+      await f.classifier.classify(f.inspection, {
+        ...f.classificationCommand,
+        planId: query.planId,
+        expectedPlanHash: query.expectedPlanHash,
+        expectedSourceHash: f.query.expectedSourceHash,
+        decision: { state: 'needs_review' },
+      })
+      await current()
+        .sql`update members.teacher_messages set body='Fonte editada depois da captura' where id=${f.firstId}`
+      expect((await reader.read(f.inspection.operator, query)).items[0]?.issues).toEqual([
+        'source_changed',
+        'review_required',
+        'import_missing',
+      ])
+      await current().sql`delete from members.teacher_threads where id=${f.id}`
+      expect((await reader.read(f.inspection.operator, query)).items[0]?.issues).toEqual([
+        'source_missing',
+        'review_required',
+        'import_missing',
+      ])
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+    })
+
+    test('reconciliação histórica detecta fonte extra no intervalo e cauda fora dele', async () => {
+      const f = await historicalCaseFixture(),
+        extra = '00000000-0000-0000-0000-000000000002',
+        reader = new DrizzleConversationHistoryReconciliationReader(current().db, clock),
+        query = {
+          planId: f.query.planId,
+          expectedPlanHash: f.query.expectedPlanHash,
+          expectedFreezeVersion: 1,
+        }
+      await current()
+        .sql`insert into members.teacher_threads(id,user_id,audience,context_type,created_at,last_message_at) values(${extra},${f.userId},'kids','general',${clock().toISOString()},${clock().toISOString()})`
+      expect((await reader.read(f.inspection.operator, query)).range).toMatchObject({
+        uncapturedIds: [],
+        hasMore: true,
+      })
+      // Capture the two rows, then insert a third reference within the captured interval.
+      const plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID(), limit: 2 }))
+          .plan,
+        within = '00000000-0000-0000-0000-000000000000'
+      try {
+        await current()
+          .sql`insert into members.teacher_threads(id,user_id,audience,context_type,created_at,last_message_at) values(${within},${f.userId},'kids','general',${clock().toISOString()},${clock().toISOString()})`
+        expect(
+          (
+            await reader.read(f.inspection.operator, {
+              ...query,
+              planId: plan.id,
+              expectedPlanHash: plan.sourceHash,
+            })
+          ).range,
+        ).toMatchObject({ uncapturedIds: [within], hasMore: false })
+      } finally {
+        await current().sql`delete from members.teacher_threads where id=${within}`
+      }
+    })
+
+    test('reconciliação histórica de captura vazia verifica cauda e modo frozen sem ativar nada', async () => {
+      const f = await historicalCaseFixture(),
+        after = 'ffffffff-ffff-ffff-ffff-fffffffffffe',
+        plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID(), after })).plan,
+        query = { planId: plan.id, expectedPlanHash: plan.sourceHash, expectedFreezeVersion: 1 },
+        reader = new DrizzleConversationHistoryReconciliationReader(current().db, clock)
+      expect(await reader.read(f.inspection.operator, query)).toMatchObject({
+        cohortMatches: false,
+        wholeSourceMatches: false,
+        range: { through: null, hasMore: false },
+      })
+      await new DrizzleConversationSourceControlRepository(current().db, clock).freeze(f.proof, {
+        id: randomUUID(),
+        action: 'freeze',
+        expectedVersion: 0,
+        reason: 'Pausa antes da conferência da cauda vazia capturada.',
+      })
+      expect(await reader.read(f.inspection.operator, query)).toMatchObject({
+        cohortMatches: true,
+        wholeSourceMatches: false,
+        activationAllowed: false,
+      })
+    })
+
+    test('reconciliação histórica exige administração atual, finalidade e cerca do operador', async () => {
+      const f = await historicalImportFixture(),
+        g = reconciliationFixture(f)
+      expect(
+        await rejected(() => g.reader.read({ ...g.proof, role: 'staff' }, g.query)),
+      ).toBeInstanceOf(ForbiddenError)
+      expect(
+        await rejected(() =>
+          g.reader.read({ ...g.proof, request: { ...g.proof.request, action: 'read' } }, g.query),
+        ),
+      ).toBeInstanceOf(ForbiddenError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: g.proof.request.actor.userId, createdAt: clock() })
+      expect(await rejected(() => g.reader.read(g.proof, g.query))).toBeInstanceOf(ForbiddenError)
+    })
+
+    test('reconciliação histórica mantém timeout SQL e prazo da autoridade até terminar projeção', async () => {
+      const f = await historicalImportFixture(),
+        g = reconciliationFixture(f)
+      let calls = 0
+      const expired = new DrizzleConversationHistoryReconciliationReader(
+        current().db,
+        () => new Date(base + (++calls < 5 ? 0 : 2000)),
+      )
+      expect(await rejected(() => expired.read(g.proof, g.query))).toBeInstanceOf(
+        StaffConversationAuthorityUnavailableError,
+      )
+      const locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        holder = current().db.transaction(async (tx) => {
+          await tx.execute(sql`lock table members.teacher_messages in access exclusive mode`)
+          locked.resolve()
+          await release.promise
+        })
+      await locked.promise
+      try {
+        const error = await rejected(() =>
+          g.reader.read({ ...g.proof, validUntil: new Date(base + 250).toISOString() }, g.query),
+        )
+        expect(error).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+      }
+    })
+
+    test('reconciliação histórica recusa recibo adulterado sem recalcular o efeito para aceitar divergência', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      await current()
+        .db.update(conversationHistoryImports)
+        .set({ targetHash: '0'.repeat(64) })
+        .where(eq(conversationHistoryImports.id, f.importCommand.id))
+      expect(await rejected(() => g.reader.read(g.proof, g.query))).toBeInstanceOf(
+        ConversationHistoryImportConflictError,
+      )
+    })
+
+    test('reconciliação histórica separa conta adulta e criança UUIDigual sem usar cerca do criador para negar criança', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.creator, createdAt: clock() })
+      expect((await g.reader.read(g.proof, g.query)).cohortMatches).toBe(true)
+      // The child UUID also names an account; its account fence does not erase the child.
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.userId, createdAt: clock() })
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toEqual([])
+    })
+
+    test('reconciliação histórica de adulto verifica cerca adulta mesmo que o perfil infantil coexistente esteja ativo', async () => {
+      const f = await historicalImportFixture({ subjectKind: 'adult_account' })
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      expect((await g.reader.read(g.proof, g.query)).cohortMatches).toBe(true)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.userId, createdAt: clock() })
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toEqual([
+        'identity_unavailable',
+      ])
+    })
+
+    test('reconciliação histórica descreve um único snapshot mesmo com mudança concorrente do destino', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f),
+        db = current().db,
+        snapshotDb = new Proxy(db, {
+          get(target, property, receiver) {
+            if (property === 'transaction')
+              return (
+                work: Parameters<typeof db.transaction>[0],
+                options: Parameters<typeof db.transaction>[1],
+              ) =>
+                target.transaction(async (tx) => {
+                  await tx.execute(sql`select count(*) from members.learning_conversations`)
+                  await current()
+                    .sql`update members.learning_conversations set title='Mudança concorrente' where id=${f.id}`
+                  return work(tx)
+                }, options)
+            return Reflect.get(target, property, receiver)
+          },
+        }),
+        reader = new DrizzleConversationHistoryReconciliationReader(snapshotDb, clock)
+      expect((await reader.read(g.proof, g.query)).cohortMatches).toBe(true)
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toEqual([
+        'target_changed',
+        'transformation_mismatch',
+      ])
+    })
+
+    test('reconciliação histórica conserva conversa vazia sem fabricar mensagens ou leitores', async () => {
+      const f = await historicalImportFixture({
+        setup: async (seed) => {
+          await current().sql`delete from members.teacher_messages where thread_id=${seed.id}`
+          await current()
+            .sql`delete from members.teacher_thread_staff_reads where thread_id=${seed.id}`
+          await current()
+            .sql`update members.teacher_threads set student_last_read_at=NULL,teacher_last_read_at=NULL where id=${seed.id}`
+        },
+      })
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      expect(await g.reader.read(g.proof, g.query)).toMatchObject({
+        cohortMatches: true,
+        wholeSourceMatches: true,
+        items: [{ issues: [], messageCount: 0, staffReadCount: 0 }],
+      })
+    })
+
+    test('reconciliação histórica limita referências extras e sinaliza truncamento sem ocultar cobertura incompleta', async () => {
+      const f = await historicalCaseFixture(),
+        plan = (
+          await f.repo.capture(f.proof, {
+            ...f.command,
+            id: randomUUID(),
+            after: '00000000-0000-0000-0000-000000000003',
+          })
+        ).plan,
+        reader = new DrizzleConversationHistoryReconciliationReader(current().db, clock)
+      try {
+        await current()
+          .sql`insert into members.teacher_threads(id,user_id,audience,context_type,created_at,last_message_at)
+          select (lpad(to_hex(g),8,'0')||'-0000-4000-8000-000000000000')::uuid,${f.userId}::uuid,'kids','general',${clock().toISOString()}::timestamptz,${clock().toISOString()}::timestamptz from generate_series(1,210) g`
+        const result = await reader.read(f.inspection.operator, {
+          planId: plan.id,
+          expectedPlanHash: plan.sourceHash,
+          expectedFreezeVersion: 1,
+        })
+        expect(result.range.uncapturedIds).toHaveLength(201)
+        expect(result).toMatchObject({
+          cohortMatches: false,
+          wholeSourceMatches: false,
+          range: { hasMore: true, uncapturedTruncated: true },
+        })
+      } finally {
+        await current()
+          .sql`delete from members.teacher_threads where id in(select(lpad(to_hex(g),8,'0')||'-0000-4000-8000-000000000000')::uuid from generate_series(1,210) g)`
+      }
+    })
 
     test('importação histórica preserva IDs, microssegundos, autoria NULL e cortes temporais de leitura', async () => {
       const thirdId = randomUUID(),
