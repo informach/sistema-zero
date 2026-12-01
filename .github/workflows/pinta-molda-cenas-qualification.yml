@@ -28,6 +28,9 @@ jobs:
       - name: Colisão do Pinta
         if: success() || failure()
         run: bun --no-env-file test ./packages/pinta/src/export/spriteHitbox.test.ts
+      - name: Destinos JavaScript e Python para os materiais das aulas
+        if: success() || failure()
+        run: cd packages/studio && bun --no-env-file test src/core/lessonArt.test.ts
       - name: Oficina e persistência do bloco Molda
         if: success() || failure()
         run: cd packages/molda && bun --no-env-file test ./src/lesson

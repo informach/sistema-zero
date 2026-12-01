@@ -4,6 +4,8 @@ import {
   decimal,
   isSceneAction,
   isSceneSetupAction,
+  JEITO_CENAS,
+  JEITO_SCENE_IDS,
   LIGHTHOUSE_POSITION,
   MAP_TILES,
   SCENE_LIMITS,
@@ -65,6 +67,42 @@ const TODAS: { label: string; value: SceneAction }[] = [
   { label: 'Acertar uma pedra', value: { type: 'goal-hit' } },
   { label: 'Jogar de novo', value: { type: 'goal-restart' } },
   { label: 'Tentar mudar a placa', value: { type: 'goal-edit' } },
+  // O escudo temporário (28/11/2026): os nomes são os da tela da criança. O caso não aceita nenhum.
+  { label: 'Pegar o item do escudo', value: { type: 'pick-shield' } },
+  { label: 'Avançar 1 segundo', value: { type: 'tick-second' } },
+  { label: 'Avançar até a próxima pedra', value: { type: 'next-rock' } },
+  // O tiro triplo (28/11/2026): os nomes são os da tela da criança. O caso não aceita nenhum.
+  // ⚠️ Na tela da criança é UM botão, "Tiro triplo", que liga e desliga (como "Guardar a coleta").
+  { label: 'Ligar Tiro triplo', value: { type: 'spread-triple', on: true } },
+  { label: 'Desligar Tiro triplo', value: { type: 'spread-triple', on: false } },
+  { label: 'Desvio 0', value: { type: 'spread-deviation', deviation: 0 } },
+  { label: 'Desvio 1', value: { type: 'spread-deviation', deviation: 1 } },
+  { label: 'Desvio 2', value: { type: 'spread-deviation', deviation: 2 } },
+  { label: 'Disparar', value: { type: 'spread-fire' } },
+  { label: 'Ver os lasers chegarem', value: { type: 'spread-arrive' } },
+  // O inimigo que atira (28/11/2026): os nomes são os da tela da criança. O caso não aceita nenhum.
+  { label: 'Origem do tiro: No meio', value: { type: 'enemy-origin', origin: 'middle' } },
+  { label: 'Origem do tiro: Na inimiga', value: { type: 'enemy-origin', origin: 'enemy' } },
+  { label: 'Nave à esquerda', value: { type: 'enemy-ship', x: 200 } },
+  { label: 'Nave no meio', value: { type: 'enemy-ship', x: 400 } },
+  { label: 'Nave à direita', value: { type: 'enemy-ship', x: 600 } },
+  { label: 'Avançar meio segundo', value: { type: 'enemy-tick' } },
+  { label: 'Avançar até o próximo tiro', value: { type: 'enemy-next-shot' } },
+  { label: 'Recomeçar a partida', value: { type: 'enemy-restart' } },
+  // O chefão com resistência (28/11/2026): os nomes são os da tela da criança. O caso não aceita nenhum.
+  { label: 'Disparar', value: { type: 'boss-fire' } },
+  { label: 'Guarda do prêmio: Ligada', value: { type: 'boss-guard', on: true } },
+  { label: 'Guarda do prêmio: Desligada', value: { type: 'boss-guard', on: false } },
+  { label: 'Avançar um quadro', value: { type: 'boss-frame' } },
+  { label: 'Recomeçar a partida', value: { type: 'boss-restart' } },
+  // A troca de arma (28/11/2026): os nomes são os da tela da criança. O caso não aceita nenhum.
+  { label: 'Pegar o item de plasma', value: { type: 'weapon-pickup' } },
+  { label: 'Apertar E', value: { type: 'weapon-key-e' } },
+  { label: 'Apertar Espaço', value: { type: 'weapon-fire' } },
+  { label: 'Nova partida', value: { type: 'weapon-new-match' } },
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito reescrito, 29/11/2026): os botões de cada cena, com o
+  // nome da tela da criança, moram no arquivo dela no core (`botoes`). Cena nova entra sozinha.
+  ...JEITO_SCENE_IDS.flatMap((id) => JEITO_CENAS[id].botoes),
   { label: 'Ligar Guardar a coleta', value: { type: 'remember-collection', enabled: true } },
   { label: 'Desligar Guardar a coleta', value: { type: 'remember-collection', enabled: false } },
   { label: 'Encostar na chave', value: { type: 'collect-key' } },
@@ -398,6 +436,26 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
   'see-points': ['level'],
   'brain-scope': ['shared'],
   shade: ['on'],
+  // Os Poderes do Construtor (28/11/2026): sem estas, "Desvio 0", "Desvio 1" e "Desvio 2" eram uma
+  // opção só, e o mesmo com as duas origens, as três naves e as duas guardas.
+  'spread-triple': ['on'],
+  'spread-deviation': ['deviation'],
+  'enemy-origin': ['origin'],
+  'enemy-ship': ['x'],
+  'boss-guard': ['on'],
+  // Os Poderes do Faísca: as moedas, as peças da cabana, o "depois de" da ponte e os símbolos do
+  // baú eram uma opção só por tipo ("Tocar a lua" selecionava "Tocar o sol").
+  'touch-coin': ['coin'],
+  'coin-disappears': ['enabled'],
+  'chest-rule': ['rule'],
+  'take-piece': ['piece'],
+  'cabin-rule': ['rule'],
+  'timer-place': ['place'],
+  'touch-symbol': ['symbol'],
+  'sequence-mode': ['mode'],
+  // ⭐ As cenas `jeito-*` (29/11/2026): os campos que distinguem os botões irmãos de cada cena
+  // ("Quadro 16" e "Quadro 32") vêm do arquivo dela no core (`distingue`).
+  ...Object.assign({}, ...JEITO_SCENE_IDS.map((id) => JEITO_CENAS[id].distingue)),
 }
 
 /**

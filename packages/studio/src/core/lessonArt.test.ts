@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { PGZERO_EXTENSION } from '../runtime/python/pgzero/contract'
+import { RAYLIB_3D_EXTENSION } from '../runtime/python/raylib/contract'
 import { preparePythonExecutionSnapshot } from '../runtime/python/snapshot'
 import { prepareEditableStudioProject } from '../state/editableProjectValidation'
 import { documentFixture } from '../state/fixtures/projectDocuments'
@@ -9,6 +10,9 @@ import { type LessonArtSlot, lessonArtImageTargetLimits, prepareLessonArt } from
 
 const PNG =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jH1QAAAAASUVORK5CYII='
+// A prova aqui cobre a admissão/transporte dos bytes; o GLB real e seu carregamento
+// no jogo são conferidos pelo ensaio de navegador do bloco Molda.
+const MODEL = 'data:model/gltf-binary;base64,Z0xURg=='
 const slot = (over: Partial<LessonArtSlot> = {}): LessonArtSlot => ({
   name: 'minha-chave',
   mode: 'add',
@@ -27,6 +31,39 @@ async function project(language: 'javascript' | 'python', kind: 'classic' | 'pro
   if (!ready) throw Error('Missing project fixture')
   return ready
 }
+
+test.each([
+  ['javascript', 'classic'],
+  ['javascript', 'pro'],
+  ['python', 'classic'],
+  ['python', 'pro'],
+] as const)('%s %s conserva o modelo da aula e os arquivos do programa ao reabrir', async (language, kind) => {
+  const original = await project(language, kind)
+  if (isPythonProject(original))
+    original.installedExtensions = [{ ...RAYLIB_3D_EXTENSION, installedAt: 1 }]
+  const before = structuredClone(original)
+  const model = slot({
+    name: 'minha-peca',
+    image: { kind: 'model3d', dataUrl: MODEL, originalFileName: 'minha-peca.glb' },
+  })
+  const out = await prepareLessonArt(original, [model])
+  expect(out.failed).toBe(false)
+  expect(out.project.id).toBe(original.id)
+  expect(out.project.files).toEqual(original.files)
+  expect(out.project.tree).toEqual(original.tree)
+  const asset = out.project.assets?.find((item) => item.name === 'minha-peca')
+  expect(asset).toMatchObject({ kind: 'model3d', dataUrl: MODEL, source: 'lesson-art' })
+  if (isPythonProject(out.project)) {
+    expect(asset?.proPath?.endsWith('models/minha_peca.glb')).toBe(true)
+    const snapshot = await preparePythonExecutionSnapshot(out.project)
+    expect(snapshot.files.find((file) => file.path === asset?.proPath)?.bytes).toEqual(
+      Uint8Array.from(Buffer.from(MODEL.split(',')[1]!, 'base64')),
+    )
+  }
+  expect((await prepareLessonArt(out.project, [model])).project).toBe(out.project)
+  expect(out.project.assets).toHaveLength(1)
+  expect(original).toEqual(before)
+})
 test.each([
   'classic',
   'pro',

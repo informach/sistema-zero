@@ -23,11 +23,11 @@ Pedido autorizado em 01/12/2026: concluir e promover os itens 3, 4 e 15 do resum
 
 Arquivos: `packages/pinta/src/export/spriteHitbox{,.test}.ts`; `packages/molda/src/lesson/*`; `packages/core/src/{learning,creations}`; serviços/DTOs/repos/schema/testes de Members; configuração/testes do Gateway; componentes/lib/rotas de member-shell; editor/visor/tipos/testes do Admin; shims e mensagens de Kids/Comunidade; dependências e Dockerfiles necessários.
 
-- [ ] Aplicar o commit `3df2cb90b` e sua regressão do arredondamento sobre o Pinta atual.
-- [ ] Integrar os patches Molda `76f6c87ce`, `71542e817`, `1336eadb2`, `a3fc0c6b2`, `52d101474`, `423fc35eb`, `93c389220` e a correção de texto `39f60636f`, resolvendo conflitos com CT03 por semântica.
-- [ ] Conservar leitura/rascunho/entrega Pinta integrais; adicionar `lesson-molda`, impressão digital própria, isolamento perfil/bloco, confirmação do salvamento, conflito, recusa de versão/tetos e revisão somente leitura.
-- [ ] Gerar migration oficial no runner a partir do schema integrado; revisar que altera apenas os enums de bloco/criação exigidos pelo Molda.
-- [ ] Conferir dependências, lockfile, cópia do pacote puro no Dockerfile e gatilhos de imagem sem incluir Famílias.
+- [x] Aplicar o commit `3df2cb90b` e sua regressão do arredondamento sobre o Pinta atual.
+- [x] Integrar os patches Molda `76f6c87ce`, `71542e817`, `1336eadb2`, `a3fc0c6b2`, `52d101474`, `423fc35eb`, `93c389220` e a correção de texto `39f60636f`, resolvendo conflitos com CT03 por semântica.
+- [x] Conservar leitura/rascunho/entrega Pinta integrais; adicionar `lesson-molda`, impressão digital própria, isolamento perfil/bloco, confirmação do salvamento, conflito, recusa de versão/tetos e revisão somente leitura.
+- [x] Gerar migration oficial no runner a partir do schema integrado; revisar que altera apenas os enums de bloco/criação exigidos pelo Molda.
+- [x] Conferir dependências, lockfile, cópia do pacote puro no Dockerfile e gatilhos de imagem sem incluir Famílias.
 
 Provas remotas: `spriteHitbox.test.ts`; arquivos `molda-block`, `molda-lesson`, `molda-submission-routes`, `art-slots`, `submission-up-to-date`; testes de oficina/armazenamento Molda; HTTP/SQL Members completos e regressões CT03; tipos dos produtores/consumidores.
 
@@ -35,16 +35,16 @@ Provas remotas: `spriteHitbox.test.ts`; arquivos `molda-block`, `molda-lesson`, 
 
 Arquivos: `packages/core/src/learning/scene/**`; componentes `scene-*`, `scene-livre/*`, `quiz-*-scene`, `prediction-quiz` e controller no member-shell; enum/contrato de quiz e formulário Admin; testes de cenas; registro/modelos derivados de Studio somente quando realmente referenciados por esse código.
 
-- [ ] Integrar as cenas de Meu Jeito e Poderes do Construtor na última revisão selecionada, preservando cenas/tipos existentes.
-- [ ] Conferir conexões do catálogo → schema → seleção de componente → controles/objetivos → avaliação/retomada.
-- [ ] Trazer somente assets/gerados de execução necessários, sem documentos de curso/manifests/editorial de autoria nem importadores/seed.
+- [x] Integrar as cenas de Meu Jeito e Poderes do Construtor na última revisão selecionada, preservando cenas/tipos existentes.
+- [x] Conferir conexões do catálogo → schema → seleção de componente → controles/objetivos → avaliação/retomada.
+- [x] Trazer somente assets/gerados de execução necessários, sem documentos de curso/manifests/editorial de autoria nem importadores/seed.
 - [ ] Corrigir lacunas concretas identificadas na revisão e reproduzi-las nos testes remotos pertinentes.
 
 Provas remotas: suíte Core de cenas/guias/perguntas; testes de renderização e controle do shell; validação de esquemas Admin/Members; navegador das novas cenas e regressões dos percursos Pinta/Molda → Estúdio. Inspecionar capturas produzidas no GitHub e preservar tema/responsividade da plataforma.
 
 ## Tarefa 3 — Qualificação e promoção
 
-- [ ] Acrescentar workflow focado para esta branch, incluindo geração oficial de artefatos, testes direcionados, bancos descartáveis e capturas; nenhum comando de deploy no workflow de geração.
+- [x] Acrescentar workflow focado para esta branch, incluindo geração oficial de artefatos, testes direcionados, bancos descartáveis e capturas; nenhum comando de deploy no workflow de geração.
 - [ ] Obter provas focadas na fonte exata e corrigir falhas reais. Não enfraquecer testes, contratos, prazos ou guardas.
 - [ ] Conferir o delta contra main: somente as funcionalidades selecionadas e documentação; campanhas/CT03/certificados/configuração preservados e nenhuma escrita de curso.
 - [ ] Abrir PR para main e obter todos os grupos oficiais, plano de configuração e equivalência necessários ao controlador.
@@ -55,3 +55,12 @@ Provas remotas: suíte Core de cenas/guias/perguntas; testes de renderização e
 ## Critério de encerramento
 
 A criança consegue criar/editar um modelo do bloco, guardar, reabrir e enviar o mesmo conteúdo; o modelo entra no destino 3D admitido e a entrega permanece íntegra. O Pinta não exporta hitbox fora do quadro por arredondamento. O código novo das cenas/quizzes está disponível e qualificado, conservando os cursos publicados e sem liberar automaticamente conteúdo novo. Uma implantação saudável isoladamente não substitui esses aceites.
+
+## Execução e evidências parciais
+
+- Base preservada: main d726d4cd; fontes de código selecionadas até staging644806e7, sem Famílias/Instituições/financeiro ou escrita em cursos.
+- Pinta integrado em09f76985d; dependências/schema em4597d5c1f; primeira integração completa em412449c97.
+- Geração oficial no GitHub46599935349 aprovada:0178_molda_lesson acrescenta somente os dois valores de enum. Prefixo do journal anterior comparado e preservado integralmente. O lockfile conserva as resoluções externas anteriores e incorpora somente os dois vínculos de workspace gerados necessários.
+- O bloco Molda usa o construtor/admissão canônicos de materiais do Studio, estendidos para model3d. Não foi restaurado o antigo construtor duplicado do shell, que ignorava Python/Pro e não preservava todo o documento Pinta.
+- A candidata traz60modelos de execução adicionais, sem retirar as38entradas anteriores. As quatro entradas de curso para o navegador ficam somente em fixtures de teste, sem mudar a autoria ou os registros remotos dos cursos.
+- Primeira prova dirigida em46601041708: em execução no GitHub, ainda sem aceite. A compilação, SQL, componentes e navegador são gates separados; nenhum resultado parcial fecha esta entrega.

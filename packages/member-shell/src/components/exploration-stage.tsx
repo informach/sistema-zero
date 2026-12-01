@@ -6,7 +6,7 @@ import type {
   ScenePredictionPreview,
   SceneState,
 } from '@sistemazero/core/learning/scene'
-import { oncePreset } from '@sistemazero/core/learning/scene'
+import { isJeitoSceneId, oncePreset } from '@sistemazero/core/learning/scene'
 import { Button } from '@sistemazero/ui/button'
 import type { ComponentProps } from 'react'
 import { cn } from '../lib/cn'
@@ -22,6 +22,7 @@ import {
   SheetStage,
   SymmetryStage,
 } from './scene-atelie-stages'
+import { BossHealthStage } from './scene-boss-health'
 import { SceneCenarioProvider } from './scene-cenario-context'
 import { CoinCounterStage } from './scene-coin-counter'
 import { CollectionMemoryStage } from './scene-collect-and-remember'
@@ -42,10 +43,12 @@ import {
   LayersStage,
   SpawnStage,
 } from './scene-dino-stages'
+import { EnemyFireStage } from './scene-enemy-fire'
 import { FixedVsReadStage } from './scene-fixed-vs-read'
 import { FoundCounterStage } from './scene-found-counter'
 import { InvincibilityStage } from './scene-invincibility'
 import { IslandWorld } from './scene-island-world'
+import { TELAS_DO_JEITO } from './scene-jeito'
 import { LighthouseKeyStage } from './scene-lighthouse-key'
 import { LighthousePositionStage } from './scene-lighthouse-position'
 import { LighthouseWalkStage } from './scene-lighthouse-walk'
@@ -71,13 +74,16 @@ import { NumberLineStage } from './scene-number-line'
 import { OnceVsAlwaysStage } from './scene-once-vs-always'
 import { SameRulesStage } from './scene-same-rules'
 import { ScoreGoalStage } from './scene-score-goal'
+import { SpreadShotStage } from './scene-spread-shot'
 import { CoordinatesStage, DrawLoopStage, ScreenReaderStage, StageSizeStage } from './scene-stages'
 import { SymbolSequenceStage } from './scene-symbol-sequence'
 import { TimedBridgeStage } from './scene-timed-bridge'
+import { TimedShieldStage } from './scene-timed-shield'
 import { TouchResponseStage } from './scene-touch-response'
 import { TwoClocksStage } from './scene-two-clocks'
 import { TwoPiecesStage } from './scene-two-pieces'
 import { UniqueNamesStage } from './scene-unique-names'
+import { WeaponSwapStage } from './scene-weapon-swap'
 import { WorldStage } from './scene-world-stage'
 
 // ⚠️⚠️ O Dino, o cacto e a árvore moravam AQUI e eram exportados (Raio-X, lote 3, 16/09/2026):
@@ -215,6 +221,11 @@ function ExplorationStageContent({ activity, state, dispatch, preview }: Explora
   const podeInteragir = activity.type === 'experimentation' && !preview ? dispatch : undefined
   const ocultarOrdemDasCamadas = preview?.conceal.includes('layers-order') === true
   const ocultarCoresDaCamera = preview?.conceal.includes('camera-colors') === true
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): o palco vem do registro (`scene-jeito.tsx`).
+  if (isJeitoSceneId(m)) {
+    const { Palco } = TELAS_DO_JEITO[m]
+    return <Palco state={state} cast={cast} />
+  }
   if (m === 'once-vs-always')
     return (
       <OnceVsAlwaysStage state={state} cast={cast} preset={oncePreset(activity.setup?.preset)} />
@@ -401,6 +412,16 @@ function ExplorationStageContent({ activity, state, dispatch, preview }: Explora
   if (m === 'island-3d') return <IslandWorld state={state.island3d!} />
   // A meta do jogo (Nave, Dia 5, 02/11/2026).
   if (m === 'score-goal') return <ScoreGoalStage state={state} />
+  // O escudo temporário (Construtor, 28/11/2026).
+  if (m === 'timed-shield') return <TimedShieldStage state={state} cast={cast} />
+  // O tiro triplo (Construtor, 28/11/2026).
+  if (m === 'spread-shot') return <SpreadShotStage state={state} cast={cast} />
+  // O inimigo que atira (Construtor, 28/11/2026).
+  if (m === 'enemy-fire') return <EnemyFireStage state={state} cast={cast} />
+  // O chefão com resistência (Construtor, 28/11/2026).
+  if (m === 'boss-health') return <BossHealthStage state={state} cast={cast} />
+  // A troca de arma (Construtor, 28/11/2026).
+  if (m === 'weapon-swap') return <WeaponSwapStage state={state} cast={cast} />
   return semPalco(m)
 }
 
