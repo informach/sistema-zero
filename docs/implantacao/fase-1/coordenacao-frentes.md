@@ -56,6 +56,17 @@ gerar/publicar, conferir novamente staging e preservar avanços concorrentes;
 colisão ainda não publicada será resolvida pela coordenadora pelo gerador.
 Não é aceite da P1-05 nem liberação de D1–D4/financiamento.
 
+### Ajustes da coordenação sobre c16aa05ef — fontes de perfil P1-02
+
+Incorporada a entrega c16aa05ef/3077c6fe2. A coordenadora assume os ajustes em
+`family-profile-sources.service.ts`, reader/rota/teste de fontes, gateway D2
+Members e somente os contratos de paginação em Core/profile-admission.
+Recorte: fonte futura elegível, limite depois da elegibilidade com continuação
+e janela D2 conferida depois de RPC/SQL/projeção, sem aceitar relógio futuro ou
+recuado. Sem DDL. Os demais produtores/escritores/UX permanecem na implementação
+geral da P1-02; a coordenadora não devolve estes ajustes à implementadora.
+Crédito corrigido em095362188; migration Members0201 já publicada por912e680e0.
+
 As seções abaixo registram o histórico e não substituem esta direção vigente.
 
 ## Histórico da primeira indicação: P1-03
