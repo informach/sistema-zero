@@ -170,10 +170,11 @@ export async function compileMultiplayerProject(
         ok: false,
         diagnostics: checked.diagnostics.map((d) => ({
           ...d,
+          // A entrada mais específica vence. `$` (a configuração) serve a todo caminho e pode vir
+          // depois da regra, na ordem dos arquivos ou do código.
           location: sourceMap
-            .slice()
-            .reverse()
-            .find((m) => m.rulePath !== null && d.path.startsWith(m.rulePath)),
+            .filter((m) => m.rulePath !== null && d.path.startsWith(m.rulePath))
+            .sort((a, b) => b.rulePath!.length - a.rulePath!.length)[0],
         })),
       }
     const expectedDimension = [
