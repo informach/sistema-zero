@@ -32,6 +32,16 @@ const path=join(code,'packages/member-shell/qa/room-serve.ts'),original=await re
 const needle="return (await f.exists()) ? new Response(f) : new Response('não baixado', { status: 404 })"
 if(!original.includes(needle))throw Error('QA asset route changed')
 await writeFile(path,original.replace(needle,"return fetch('http://127.0.0.1:5285/' + file)"))
+const builderPath=join(code,'packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx')
+const builderOriginal=await readFile(builderPath,'utf8')
+if(process.env.ROOM_QA_SCRIPT?.endsWith('room-review-smoke.ts')){
+  const instrumented=builderOriginal
+    .replace('const placeTrophy = (piece: MoradaPiece) => {', `const placeTrophy = (piece: MoradaPiece) => {
+      console.log('MORADA_REVIEW_TROPHY='+JSON.stringify({piece:piece.id,ownedShelf:owned.has(MORADA_TROPHY_SHELF),shelves:draft?.instances.filter(i=>i.pieceId===MORADA_TROPHY_SHELF).length}));`)
+    .replace(/(const startPlacing = [\s\S]*?=> \{\n\s*if \(!draft \|\| locked\) return\n)/, `$1console.log('MORADA_REVIEW_START='+JSON.stringify({pieceId,moving,deferred:typeof trophyAfterShelf==='string'?trophyAfterShelf:null}));\n`)
+    .replace('usedSession.current = placing.session', `console.log('MORADA_REVIEW_CONFIRM='+JSON.stringify({placing,pending:typeof pendingTrophy==='string'?pendingTrophy:null}));\nusedSession.current = placing.session`)
+  await writeFile(builderPath,instrumented)
+}
 const children=[]
 let status=1
 const server=spawn('bun',['--no-env-file','packages/member-shell/qa/room-serve.ts'],{cwd:code,env:process.env,stdio:['ignore','pipe','pipe']});children.push(server)
@@ -59,6 +69,7 @@ try{
 }finally{
   for(const child of children)if(child.exitCode===null)child.kill('SIGTERM')
   proxy.close();await s3.destroy();await writeFile(path,original)
+  await writeFile(builderPath,builderOriginal)
   await writeFile(join(evidence,'private-assets.json'),JSON.stringify({state:status===0?(process.env.ROOM_REVIEW_EXPECTED_FAILURES?'RED_REPRODUCTION_VERIFIED':'BROWSER_AND_ASSETS_VERIFIED'):'BROWSER_QUALIFICATION_FAILED',assetsRead:cache.size,failures,mutations:0,artSource:catalog.source},null,2))
 }
 process.exitCode=status

@@ -1,9 +1,9 @@
 diff --git a/packages/community-kids/scripts/room-review-smoke.ts b/packages/community-kids/scripts/room-review-smoke.ts
 new file mode 100644
-index 000000000..9e90aac0a
+index 000000000..854cf3d4f
 --- /dev/null
 +++ b/packages/community-kids/scripts/room-review-smoke.ts
-@@ -0,0 +1,136 @@
+@@ -0,0 +1,140 @@
 +import { chromium } from '@playwright/test'
 +import { mkdir, writeFile } from 'node:fs/promises'
 +import { join } from 'node:path'
@@ -30,6 +30,9 @@ index 000000000..9e90aac0a
 +  const page = await context.newPage()
 +  const errors: string[] = []
 +  page.on('pageerror', error => errors.push(error.message))
++  page.on('console', message => {
++    if (message.text().startsWith('MORADA_REVIEW_')) console.log(message.text())
++  })
 +  const base = process.env.ROOM_QA_URL ?? 'http://127.0.0.1:5284'
 +  const chair = MORADA_CATALOG.pieces['moveis/cadeiras/cadeira_escritorio_rosa_pacote']
 +  if (!chair) throw new Error('Cadeira ausente do catálogo')
@@ -91,6 +94,7 @@ index 000000000..9e90aac0a
 +  const selectTrophy = async () => {
 +    await page.getByRole('button', { name: 'Troféus', exact: true }).click()
 +    await page.getByRole('button', { name: trophy.label }).first().click()
++    console.log(JSON.stringify({ event: 'trophy-selected', asksForShelf: await page.getByText('Primeiro, a vitrine. Depois o troféu vai direto para ela.').isVisible() }))
 +  }
 +  const dropShelf = async () => {
 +    const at = await page.evaluate(() => {
@@ -130,7 +134,7 @@ index 000000000..9e90aac0a
 +  }, shelf.id)
 +  const restored = await roomHouse()
 +  check('one-undo-for-shelf-and-trophy', hasBoth && await undo.isDisabled() && !restored.instances.some(i => i.pieceId === trophy.id),
-+    { hasBoth, undoDisabled: await undo.isDisabled() })
++    { hasBoth, undoDisabled: await undo.isDisabled(), placed: combined.instances.map(i => ({ id: i.id, pieceId: i.pieceId, parentId: i.parentId })) })
 +  await page.screenshot({ path: join(evidence, 'one-undo.png') })
 +  if (errors.length) check('page-errors', false, errors)
 +} catch (error) {

@@ -190,10 +190,10 @@ index 44425b658..662b4f607 100644
                    Girar próxima peça
                  </button>
 diff --git a/packages/arquipelago/src/sistemas/morada-editor.ts b/packages/arquipelago/src/sistemas/morada-editor.ts
-index 73adc68a6..f1b48e1b3 100644
+index 73adc68a6..ebb5ca990 100644
 --- a/packages/arquipelago/src/sistemas/morada-editor.ts
 +++ b/packages/arquipelago/src/sistemas/morada-editor.ts
-@@ -6,19 +6,20 @@
+@@ -6,19 +6,21 @@
   */
  import {
    MORADA_CATALOG,
@@ -208,6 +208,7 @@ index 73adc68a6..f1b48e1b3 100644
    moradaFloorSpotNear,
    moradaFreeSpot,
    moradaInstanceWorld,
++  moradaMoveTarget,
 +  moradaPlaceTarget,
 +  moradaSetHeight,
    moradaSurfaces,
@@ -216,7 +217,7 @@ index 73adc68a6..f1b48e1b3 100644
  } from '@sistemazero/avatar-quarto/morada/catalog'
  
  /** Quantas peças a bandeja mostra de cada vez ("Mostrar mais" traz as seguintes). */
-@@ -133,12 +134,24 @@ export function comAltura(
+@@ -133,12 +135,24 @@ export function comAltura(
  ): MoradaInstance {
    const piece = catalog.pieces[instance.pieceId]
    if (!piece || !alturaAjustavel(piece) || instance.parentId) return instance
@@ -238,10 +239,10 @@ index 73adc68a6..f1b48e1b3 100644
 +): MoradaPlacement | null {
 +  const base = options.movingId ? house.instances.find((i) => i.id === options.movingId && i.pieceId === pieceId) : undefined
 +  if (options.movingId && !base) return null
++  if (base) return moradaMoveTarget(house, base.id, target, { roomId: options.roomId })
 +  return moradaPlaceTarget(house, pieceId, target, {
 +    roomId: options.roomId,
-+    rotation: base?.rotation ?? options.rotation,
-+    ...(base ? { base } : {}),
++    rotation: options.rotation,
 +  })
  }
  
@@ -454,7 +455,7 @@ index 09203b457..27423b18d 100644
    const CACTUS = 'moveis/plantas/planta_mini_cacto_flor'
    const FRAME = 'moveis/objetos/porta_retrato_rosa'
 diff --git a/packages/core/src/morada/build.ts b/packages/core/src/morada/build.ts
-index 4db24716b..c606da109 100644
+index 4db24716b..7639603d2 100644
 --- a/packages/core/src/morada/build.ts
 +++ b/packages/core/src/morada/build.ts
 @@ -643,7 +643,9 @@ function placeInRoom(
@@ -468,7 +469,31 @@ index 4db24716b..c606da109 100644
      const y =
        opts.height !== undefined
          ? clamp(snap(opts.height, MORADA_HEIGHT_STEP) - middle, -piece.min[1], top - piece.max[1])
-@@ -1004,6 +1006,30 @@ export function moradaWallTop(
+@@ -986,6 +988,23 @@ export function moradaPlaceTarget(
+   })
+ }
+ 
++/** Move uma instância que ainda existe, usando os atributos da casa atual. */
++export function moradaMoveTarget(
++  house: MoradaHouse,
++  instanceId: string,
++  target: MoradaTarget,
++  opts: MoradaPlaceOptions = {},
++): MoradaPlacement | null {
++  const base = house.instances.find((instance) => instance.id === instanceId)
++  if (!base) return null
++  return moradaPlaceTarget(house, base.pieceId, target, {
++    ...opts,
++    base,
++    rotation: opts.rotation ?? base.rotation,
++    roomId: opts.roomId ?? base.roomId ?? house.roomId,
++  })
++}
++
+ /**
+  * A peça vai em cima de móveis quando a criança a solta sobre um (01/12/2026): as de apoio (vaso,
+  * livro, brinquedo, troféu). Móvel de chão e peça de parede ficam no chão e na parede.
+@@ -1004,6 +1023,30 @@ export function moradaWallTop(
    return walls.length ? Math.max(...walls.map((w) => w.piece.size[1])) : 3
  }
  
@@ -500,7 +525,7 @@ index 4db24716b..c606da109 100644
  export function moradaSize(piece: MoradaPiece): { classe: 'P' | 'M' | 'G'; cm: number } {
    const meters = Math.max(...piece.size)
 diff --git a/packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts b/packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts
-index ad891f4c4..e9305f799 100644
+index ad891f4c4..ab4e7012d 100644
 --- a/packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts
 +++ b/packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts
 @@ -1,8 +1,8 @@
@@ -513,17 +538,47 @@ index ad891f4c4..e9305f799 100644
    MORADA_TROPHY_SHELF,
    type MoradaCatalog,
    type MoradaHouse,
-@@ -13,8 +13,8 @@ import {
+@@ -13,10 +13,38 @@ import {
    type MoradaTarget,
    moradaBoundaryMargin,
    moradaFreeSpot,
++  moradaMoveTarget,
++  moradaPlaceTarget,
 +  moradaSetHeight,
    moradaSurfaces,
 -  moradaWallTop,
  } from '@sistemazero/core/morada'
  
++export interface MoradaPlacementSession {
++  pieceId: string
++  rotation: number
++  base: MoradaInstance
++  moving: boolean
++  session: number
++  drag?: boolean
++  trophyAfterShelf?: string
++}
++
++/** A prévia e o pouso leem as edições atuais; só um giro explícito da peça na mão as substitui. */
++export function currentMoradaPlacement(
++  house: MoradaHouse,
++  session: MoradaPlacementSession,
++  target: MoradaTarget,
++): MoradaPlacement | null {
++  if (session.moving)
++    return moradaMoveTarget(house, session.base.id, target, {
++      ...(session.rotation !== session.base.rotation ? { rotation: session.rotation } : {}),
++    })
++  return moradaPlaceTarget(house, session.pieceId, target, {
++    base: session.base,
++    rotation: session.rotation,
++  })
++}
++
  /** Preserva tudo fora do quarto, inclusive quando o jogo gravou durante a edição. */
-@@ -125,6 +125,11 @@ export function nearestSmallMoradaPiece(
+ export function replaceMoradaRoom(current: MoradaHouse, draft: MoradaHouse): MoradaHouse {
+   const roomId = current.roomId
+@@ -125,6 +153,11 @@ export function nearestSmallMoradaPiece(
  /** O ladrilho de troféu na loja (01/12/2026): um de cada na casa toda. */
  export type TrophyTileState = 'locked' | 'available' | 'inRoom' | 'otherRoom'
  
@@ -535,7 +590,7 @@ index ad891f4c4..e9305f799 100644
  export function trophyTileState(
    house: MoradaHouse,
    pieceId: string,
-@@ -132,7 +137,7 @@ export function trophyTileState(
+@@ -132,7 +165,7 @@ export function trophyTileState(
    catalog: MoradaCatalog = MORADA_CATALOG,
  ): TrophyTileState | null {
    if (!isMoradaTrophyTier(pieceId, catalog)) return null
@@ -544,7 +599,7 @@ index ad891f4c4..e9305f799 100644
    if (placed) return placed.roomId === house.roomId ? 'inRoom' : 'otherRoom'
    return allowed ? 'available' : 'locked'
  }
-@@ -157,8 +162,8 @@ export function nextTrophyPlacement(
+@@ -157,8 +190,8 @@ export function nextTrophyPlacement(
  }
  
  /** Só peça de parede e de teto muda de altura à mão; móvel de chão fica no chão (01/12/2026). */
@@ -555,7 +610,7 @@ index ad891f4c4..e9305f799 100644
  }
  
  /** A peça de parede ou de teto com a altura mudada (centro em passos de 10 cm), entre o chão e o alto. */
-@@ -169,16 +174,29 @@ export function withMoradaHeight(
+@@ -169,16 +202,29 @@ export function withMoradaHeight(
    catalog: MoradaCatalog = MORADA_CATALOG,
  ): MoradaInstance {
    const piece = catalog.pieces[instance.pieceId]
@@ -593,18 +648,22 @@ index ad891f4c4..e9305f799 100644
  
  /** Os filtros da loja que a criança entende (01/12/2026). */
 diff --git a/packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx b/packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx
-index 3d5b85e38..51cf0f16d 100644
+index 3d5b85e38..a15d9c6b8 100644
 --- a/packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx
 +++ b/packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx
-@@ -73,6 +73,7 @@ import { SONS, sonsLigados } from '../../../lib/scene-sons'
+@@ -73,15 +73,19 @@ import { SONS, sonsLigados } from '../../../lib/scene-sons'
  import { KidsMascot } from '../presentation'
  import { adultPrice, adultUnlock } from '../skin'
  import {
 +  completeMoradaPlacement,
++  currentMoradaPlacement,
    hiddenFromKidsShop,
    isSmallMoradaPiece,
    MORADA_SHOP_FILTERS,
-@@ -82,6 +83,7 @@ import {
+   type MoradaShopFilter,
++  type MoradaPlacementSession,
+   matchesMoradaShopFilter,
+   moradaDropHint,
    moradaFitsRoom,
    moradaHeightAdjustable,
    moradaSurfaceOptions,
@@ -612,12 +671,21 @@ index 3d5b85e38..51cf0f16d 100644
    nextRoomGuideStep,
    nextTrophyPlacement,
    ROOM_GUIDE_TEXT,
-@@ -153,14 +155,13 @@ export function MoradaRoomBuilder({
-     session: number
-     /** Veio de apertar e arrastar a peça (01/12/2026): soltar põe ou desiste. */
-     drag?: boolean
-+    trophyAfterShelf?: string
-   } | null>(null)
+@@ -144,23 +148,12 @@ export function MoradaRoomBuilder({
+    * ponteiro como fantasma e só entra na casa com o clique num lugar que serve; o desfazer guarda
+    * a casa antes de cada gesto.
+    */
+-  const [placing, setPlacing] = useState<{
+-    pieceId: string
+-    rotation: number
+-    base: MoradaInstance
+-    moving: boolean
+-    /** Cada peça em andamento é uma sessão: só o primeiro clique que serve dela vale. */
+-    session: number
+-    /** Veio de apertar e arrastar a peça (01/12/2026): soltar põe ou desiste. */
+-    drag?: boolean
+-  } | null>(null)
++  const [placing, setPlacing] = useState<MoradaPlacementSession | null>(null)
    const sessions = useRef(0)
    /** Onde o ponteiro está: o chão, a superfície de um móvel ou a face de uma parede. */
    const [target, setTarget] = useState<MoradaTarget | null>(null)
@@ -628,7 +696,7 @@ index 3d5b85e38..51cf0f16d 100644
    /** O motivo de um arraste que não deu, perto do ponteiro. */
    const [dropNotice, setDropNotice] = useState<{ text: string; x: number; y: number } | null>(null)
    const [shopFilter, setShopFilter] = useState<MoradaShopFilter>('todos')
-@@ -269,7 +270,7 @@ export function MoradaRoomBuilder({
+@@ -269,7 +262,7 @@ export function MoradaRoomBuilder({
        }
      return { kind: 'floor', point: [x, z] }
    }
@@ -637,7 +705,7 @@ index 3d5b85e38..51cf0f16d 100644
      if (!draft || locked) return
      const instance: MoradaInstance = base ?? {
        id: crypto.randomUUID(),
-@@ -286,6 +287,7 @@ export function MoradaRoomBuilder({
+@@ -286,6 +279,7 @@ export function MoradaRoomBuilder({
        moving,
        session: sessions.current,
        drag,
@@ -645,7 +713,31 @@ index 3d5b85e38..51cf0f16d 100644
      })
      setTarget(base ? targetOf(draft, base) : null)
      setStackPicker(false)
-@@ -341,11 +343,12 @@ export function MoradaRoomBuilder({
+@@ -295,10 +289,7 @@ export function MoradaRoomBuilder({
+   const placement = useMemo(
+     () =>
+       placing && draft && target
+-        ? moradaPlaceTarget(draft, placing.pieceId, target, {
+-            rotation: placing.rotation,
+-            base: placing.base,
+-          })
++        ? currentMoradaPlacement(draft, placing, target)
+         : null,
+     [placing, draft, target],
+   )
+@@ -330,10 +321,7 @@ export function MoradaRoomBuilder({
+   const confirmPlacement = (at?: MoradaTarget) => {
+     if (!placing || !draft || usedSession.current === placing.session) return
+     const result = at
+-      ? moradaPlaceTarget(draft, placing.pieceId, at, {
+-          rotation: placing.rotation,
+-          base: placing.base,
+-        })
++      ? currentMoradaPlacement(draft, placing, at)
+       : placement
+     if (!result) return
+     if (!result.valid) {
+@@ -341,11 +329,12 @@ export function MoradaRoomBuilder({
        return
      }
      usedSession.current = placing.session
@@ -661,7 +753,7 @@ index 3d5b85e38..51cf0f16d 100644
      // Parede, janela e piso continuam na mão (como no The Sims); móvel e peça movida soltam.
      if (piece?.kind === 'construction' && !placing.moving) {
        sessions.current += 1
-@@ -355,18 +358,6 @@ export function MoradaRoomBuilder({
+@@ -355,18 +344,6 @@ export function MoradaRoomBuilder({
          session: sessions.current,
        })
      } else setPlacing(null)
@@ -680,7 +772,7 @@ index 3d5b85e38..51cf0f16d 100644
    }
    /**
     * O arraste (01/12/2026): apertar numa peça e passar de 6 px abre a mesma sessão do "Mover";
-@@ -460,8 +451,7 @@ export function MoradaRoomBuilder({
+@@ -460,8 +437,7 @@ export function MoradaRoomBuilder({
        owned.has(MORADA_TROPHY_SHELF) &&
        !draft.instances.some((i) => i.pieceId === MORADA_TROPHY_SHELF)
      ) {
@@ -690,7 +782,7 @@ index 3d5b85e38..51cf0f16d 100644
        editor.setMessage('Primeiro, a vitrine. Depois o troféu vai direto para ela.')
        return
      }
-@@ -548,7 +538,7 @@ export function MoradaRoomBuilder({
+@@ -548,7 +524,7 @@ export function MoradaRoomBuilder({
    /** A altura da peça de parede ou de teto, em passos de 10 cm (01/12/2026). */
    const changeHeight = (delta: number) => {
      if (!selected || !draft || locked) return
@@ -699,7 +791,7 @@ index 3d5b85e38..51cf0f16d 100644
      const next = withMoradaHeight(draft, selected, selected.position[1] + delta)
      if (next.position[1] === selected.position[1]) return
      commit(
-@@ -634,7 +624,6 @@ export function MoradaRoomBuilder({
+@@ -634,7 +610,6 @@ export function MoradaRoomBuilder({
          R: rotate,
          Escape: () => {
            setPlacing(null)
@@ -707,7 +799,7 @@ index 3d5b85e38..51cf0f16d 100644
          },
          Enter: () => confirmPlacement(),
        }
-@@ -776,7 +765,7 @@ export function MoradaRoomBuilder({
+@@ -776,7 +751,7 @@ export function MoradaRoomBuilder({
          className="flex min-w-0 flex-col items-center gap-1 rounded-2xl border-2 border-border p-2 text-xs transition-colors hover:border-primary disabled:opacity-60"
          onClick={() => {
            if (inRoom) {
@@ -716,7 +808,7 @@ index 3d5b85e38..51cf0f16d 100644
              if (placed) select(placed)
              return
            }
-@@ -1075,7 +1064,7 @@ export function MoradaRoomBuilder({
+@@ -1075,7 +1050,7 @@ export function MoradaRoomBuilder({
        </button>
        {adult ? null : (
          <>
