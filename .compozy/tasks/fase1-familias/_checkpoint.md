@@ -2,6 +2,21 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: progresso do responsável preparado, sem DI.**
+Autorização Auth real existente, fresca por operação, correlaciona conta/SID/
+perfil/finalidade. GetGuardianCourseProgress usa read_progress e sessão própria;
+identidade vem do perfil canônico persistido no Members, GET não materializa.
+Snapshot readonly com timeout SQL e guard final na projeção; criador A cercado
+não encerra criança de autorizador B, mas B cercado e perfil terminal recusam.
+Não devolve conteúdo/ferramentas ou converte autorização em licença de estudo.
+SQL152/712, regressão pública exata24/77, review independente limpo. Sem DDL/
+DI/rotas/UI. CI46609368261 apontou IDs possivelmente undefined em fixture inbox:
+guard explícito, focoSQL2/11 passou; tipagem corrigida aguarda GitHub. Erros
+Catalog da P1-04 registrados em coordenacao-frentes.md, sem alterar sua frente.
+85dSQL7 aprovado. Globalcf6 ainda em andamento; Auth READY novo não confirmado.
+Próximo: autoridade atual de equipe e conversas, jobs/importador, consumidores,
+licença real,V2/UX/corte.021001/P102 abertos. Gateway/prefs/provider LOCAL.
+
 **P1-02 ativa: inbox canônica preparada, sem DI.**
 list readonly por sujeito/vitrine/scope com preview/papel/count/unread. Cursor
 temtimestampSQL6dígitos+UUID, não Date; read/list compartilhamprojeção. Ensaio

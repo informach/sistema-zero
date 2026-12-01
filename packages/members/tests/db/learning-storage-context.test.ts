@@ -12,6 +12,7 @@ import {
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { and, eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
+import { GetGuardianCourseProgressService } from '../../src/application/guardians/get-guardian-course-progress.service'
 import { LearnerActivityService } from '../../src/application/learning/learner-activity.service'
 import { LearnerLessonStateService } from '../../src/application/learning/learner-lesson-state.service'
 import { LearnerLessonViewService } from '../../src/application/learning/learner-lesson-view.service'
@@ -32,6 +33,7 @@ import {
 } from '../../src/domain/course/course.errors'
 import type { LessonBlockContent, SubmissionBlockKind } from '../../src/domain/course/lesson-block'
 import { gradeQuizAttempt, QUIZ_RETRY_COOLDOWN_MS } from '../../src/domain/course/quiz'
+import type { GuardianActionAuthorization } from '../../src/domain/guardians/guardian-action-authorization'
 import {
   CanonicalAccountRemovalRequiredError,
   LearnerProfileConflictError,
@@ -44,6 +46,8 @@ import {
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { LiveConflictError } from '../../src/domain/live/live.errors'
+import { ParentAuthorityUnavailableError } from '../../src/domain/parent-controls/errors'
+import type { GuardianAuthorizationAuthority } from '../../src/domain/ports/guardian-authorization.port'
 import type { IssueLearningCertificate } from '../../src/domain/ports/learning-certificate-repository.port'
 import type { SaveLearningQuizAttempt } from '../../src/domain/ports/learning-quiz-attempt-repository.port'
 import type { SaveLearningSectionProgress } from '../../src/domain/ports/learning-section-progress-repository.port'
@@ -55,6 +59,7 @@ import { DrizzleCertificateRepository } from '../../src/infrastructure/persisten
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleGuardianCourseProgressReader } from '../../src/infrastructure/persistence/drizzle/guardian-course-progress.reader'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLearningActivityRepository } from '../../src/infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
@@ -596,6 +601,8 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       await current()
         .sql`update members.learning_conversations set last_message_at=${exactTime} where id=${result.conversationId}`
     }
+    const [oldest, middle, newest] = ids
+    if (!oldest || !middle || !newest) throw new Error('Conversas de teste ausentes.')
     await repo.post(
       other.scope,
       conversationScope,
@@ -603,20 +610,20 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       conversationMetadata,
     )
     const first = await repo.list(withAnotherAuthorizer(c.scope), conversationScope, { limit: 1 })
-    expect(first.conversations.map((r) => r.id)).toEqual([ids[2]])
+    expect(first.conversations.map((r) => r.id)).toEqual([newest])
     expect(first.nextCursor?.lastMessageAt).toBe('2026-12-01T00:00:00.000003Z')
     if (!first.nextCursor) throw new Error('Cursor ausente.')
     const second = await repo.list(c.scope, conversationScope, {
       limit: 1,
       before: first.nextCursor,
     })
-    expect(second.conversations.map((r) => r.id)).toEqual([ids[1]])
+    expect(second.conversations.map((r) => r.id)).toEqual([middle])
     if (!second.nextCursor) throw new Error('Cursor ausente.')
     const third = await repo.list(c.scope, conversationScope, {
       limit: 1,
       before: second.nextCursor,
     })
-    expect(third.conversations.map((r) => r.id)).toEqual([ids[0]])
+    expect(third.conversations.map((r) => r.id)).toEqual([oldest])
     expect(third.nextCursor).toBeNull()
     expect(first.conversations[0]).toMatchObject({
       lastMessagePreview: 'Recado 3',
@@ -844,6 +851,199 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       if (owned) await authority.unsafe(`drop database "${upgradeName}"`)
     }
   }, 60_000)
+
+  function guardianSelection(c: ReturnType<typeof child>): GuardianActionAuthorization {
+    return {
+      actor: { userId: randomUUID(), sessionId: randomUUID() },
+      profileId: c.profileId,
+      permission: 'read_progress',
+      validUntil: new Date(base + 1000).toISOString(),
+      authorizationVersion: 3,
+    }
+  }
+
+  test('responsável lê progresso com sessão própria após expirar estudo e cercar criador, sem assumir origem ou expor conteúdo', async () => {
+    const c = child(),
+      fixture = await platformActionFixture(),
+      selection = guardianSelection(c)
+    await preferences().setPalette(c.scope, 'green')
+    await nativeSections().checkAction(c.scope, fixture.lesson, fixture.command)
+    await nativeLessonState().complete(c.scope, fixture.lesson)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    let calls = 0
+    const now = () => new Date(base + 2001),
+      authority: GuardianAuthorizationAuthority = {
+        async authorize(request) {
+          calls++
+          expect(request).toEqual({
+            actor: selection.actor,
+            profileId: c.profileId,
+            permission: 'read_progress',
+          })
+          return {
+            ...request,
+            allowed: true,
+            authorizationVersion: 3,
+            validUntil: new Date(base + 3001).toISOString(),
+          }
+        },
+      }
+    const service = new GetGuardianCourseProgressService({
+      authority,
+      reader: new DrizzleGuardianCourseProgressReader(current().db, now),
+      clock: now,
+    })
+    expect(await service.execute(selection.actor, c.profileId, fixture.courseId)).toEqual({
+      courseId: fixture.courseId,
+      title: 'Aula sintética',
+      totalLessons: 1,
+      completedLessons: 1,
+      lastCompletedAt: clock().toISOString(),
+      lastAccess: null,
+      lessons: [{ id: fixture.lessonId, title: 'Aula', completed: true }],
+    })
+    expect(calls).toBe(1)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toMatchObject([{ creatorAccountSnapshotId: c.creator }])
+  })
+
+  test('relatório parental reautoriza a cada leitura e nunca materializa identidade ausente no GET', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      selection = guardianSelection(c)
+    let allowed = false,
+      calls = 0
+    const authority: GuardianAuthorizationAuthority = {
+      async authorize(request) {
+        calls++
+        return {
+          ...request,
+          allowed,
+          authorizationVersion: allowed ? 3 : null,
+          validUntil: selection.validUntil,
+        }
+      },
+    }
+    const service = new GetGuardianCourseProgressService({
+      authority,
+      reader: new DrizzleGuardianCourseProgressReader(current().db, clock),
+      clock,
+    })
+    expect(
+      await rejected(() => service.execute(selection.actor, c.profileId, fixture.courseId)),
+    ).toBeInstanceOf(ContentNotFoundError)
+    allowed = true
+    expect(
+      await rejected(() => service.execute(selection.actor, c.profileId, fixture.courseId)),
+    ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+    await preferences().setPalette(c.scope, 'green')
+    expect(
+      (await service.execute(selection.actor, c.profileId, fixture.courseId)).completedLessons,
+    ).toBe(0)
+    allowed = false
+    expect(
+      await rejected(() => service.execute(selection.actor, c.profileId, fixture.courseId)),
+    ).toBeInstanceOf(ContentNotFoundError)
+    expect(calls).toBe(4)
+  })
+
+  test('leitor parental exige finalidade exata e cerca guardião atual e criança separadamente do criador histórico', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      selection = guardianSelection(c),
+      reader = new DrizzleGuardianCourseProgressReader(current().db, clock)
+    await preferences().setPalette(c.scope, 'green')
+    expect(
+      await rejected(() =>
+        reader.read({ ...selection, permission: 'manage_consents' }, fixture.courseId),
+      ),
+    ).toBeInstanceOf(ContentNotFoundError)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    expect((await reader.read(selection, fixture.courseId)).totalLessons).toBe(1)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: selection.actor.userId, createdAt: clock() })
+    expect(await rejected(() => reader.read(selection, fixture.courseId))).toBeInstanceOf(
+      ContentNotFoundError,
+    )
+    const next = { ...selection, actor: { userId: randomUUID(), sessionId: randomUUID() } }
+    expect((await reader.read(next, fixture.courseId)).totalLessons).toBe(1)
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, c.profileId))
+    expect(await rejected(() => reader.read(next, fixture.courseId))).toBeInstanceOf(
+      ContentNotFoundError,
+    )
+  })
+
+  test('leitor parental não devolve snapshot após janela vencer no SQL nem aceita renovação do objeto do chamador', async () => {
+    let time = base
+    const c = child(),
+      fixture = await sectionFixture(),
+      selection = { ...guardianSelection(c) },
+      reader = new DrizzleGuardianCourseProgressReader(current().db, () => new Date(time)),
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    await preferences().setPalette(c.scope, 'green')
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`lock table members.lesson_completions in access exclusive mode`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => reader.read(selection, fixture.courseId))
+    try {
+      await waitForDatabaseWait('relation')
+      time = base + 1001
+      selection.validUntil = new Date(base + 2000).toISOString()
+      release.resolve()
+      expect(await pending).toBeInstanceOf(ParentAuthorityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+  })
+
+  test('leitor parental converte timeout SQL real em indisponibilidade sem devolver progresso', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      selection = { ...guardianSelection(c), validUntil: new Date(base + 250).toISOString() },
+      reader = new DrizzleGuardianCourseProgressReader(current().db, clock),
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    await preferences().setPalette(c.scope, 'green')
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`lock table members.lesson_completions in access exclusive mode`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => reader.read(selection, fixture.courseId))
+    try {
+      await waitForDatabaseWait('relation')
+      expect(await pending).toBeInstanceOf(ParentAuthorityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+  })
 
   test('adulto e criança com mesmo UUID conservam preferências independentes', async () => {
     const c = child(true),

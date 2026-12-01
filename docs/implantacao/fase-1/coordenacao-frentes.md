@@ -5,6 +5,18 @@ sessão atual continua a P1-02. Cada frente conclui a própria etapa, revisa e
 corrige os achados antes de assumir outra. Continua obrigatório o full review
 integrado ao final. Paralelismo não altera critérios de aceite ou libera venda.
 
+## Integração em 01/12/2026
+
+Os commits P1-04 `3c15ddc2d` e `f0b43a29c` foram incorporados por fast-forward
+pela sessão P1-02, sem conflito com seu trabalho local. O CI de tipos do commit
+integrado `85d530e82` (run `46609368261`) identificou pendências da P1-04 no
+Catalog: `tests/family-pricing-schedules.test.ts:229` recebe `number | undefined`;
+`tests/proposta/p1-04.test.ts:145,180,184,185` usa respostas `unknown` sem validar
+os respectivos contratos. A frente P1-04 deve corrigir e qualificar esses testes;
+esta sessão não alterou os arquivos comerciais. O mesmo CI apontou três IDs de
+fixture possivelmente ausentes no teste de inbox Members, tratados na P1-02.
+Esses registros não constituem aceite ou fechamento de nenhuma das etapas.
+
 | Frente | Escopo autorizado | Limite |
 |---|---|---|
 | Sessão atual | P1-02: família durável, responsáveis, admissão e separação entre aprendiz, origem e autorizador | Integração completa dos consumidores e remoção preservando o perfil; P1-02 permanece aberta. |

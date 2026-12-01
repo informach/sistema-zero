@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: progresso do responsável preparado (01/12/2026, sem DI)
+
+GetGuardianCourseProgressService usa autorização Auth read_progress real existente
+e sessão própria do responsável. authorizeGuardianAction compartilha correlação
+exata request/decision com ParentControlsService; não aceita pagador como guarda.
+withGuardianLearningRead lê identidade canônica persistida em snapshot readonly,
+timeout SQL até prazo restante e guard pósconsulta; GET não cria perfil/namespace.
+Criador histórico cercado não impede criança; ator atual cercado/perfil terminal
+recusam. Compartilha apenas query de progresso, sem StudySID sintético ou licença.
+Projeção mínima sem conteúdo/URLs, com guard final. SQL152/712, público exato24/77,
+review independente limpo. Sem DDL/DI/rotas/UI; P102 e021001 continuam abertos.
+
 ## P1-02: inbox canônica preparada (01/12/2026, sem DI)
 
 LearningConversationRepository.list readonly usa sujeito/vitrine/scope, preview,

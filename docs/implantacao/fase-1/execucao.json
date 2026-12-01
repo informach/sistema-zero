@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "guardian_course_progress_prepared",
+          "sql": "152pass/0fail/712asserts",
+          "publicRegression": "24pass/0fail/77asserts; 3 exact public files",
+          "inboxFixtureNarrowing": "2pass/0fail/11asserts; fixes TS2769 from run46609368261",
+          "independentReview": "clean; no empty review round",
+          "scope": "Fresh guardian read_progress authority with own real session, canonical persisted learner identity, bounded readonly SQL and final projection guard. No synthetic Study actor, payer authority, content payload, DDL, DI, routes or UI. Does not close P1-02."
+        },
+        {
           "kind": "native_learning_conversation_inbox_prepared",
           "sql": "147pass/0fail/695asserts",
           "newFocusedSql": "2pass/0fail/11asserts",

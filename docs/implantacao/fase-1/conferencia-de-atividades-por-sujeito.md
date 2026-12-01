@@ -3,6 +3,36 @@
 P1-02 em implementação. Os componentes descritos aqui estão preparados, sem
 registro nas rotas públicas ou na composição da aplicação.
 
+## Progresso para o responsável
+
+`GetGuardianCourseProgressService` consulta a autoridade de guarda já existente
+no Auth a cada operação. Exige `read_progress`, com a conta e a sessão reais do
+responsável, correlacionadas ao perfil solicitado e à decisão recebida. Ser
+pagador, criador histórico ou gestor financeiro não fornece essa permissão.
+
+`withGuardianLearningRead` obtém a identidade do perfil canônico persistido no
+Members. Um perfil ainda não classificado precisa do processo de admissão ou
+migração; a consulta não cria registros nem transforma o guardião em origem.
+Não fabrica sessão infantil para reaproveitar um guard de estudo. Uma cerca de
+exclusão do criador histórico não impede o responsável atual, mas a cerca do
+próprio solicitante e o encerramento do perfil recusam a leitura.
+
+A consulta usa um snapshot somente de leitura e limita cada instrução SQL ao
+prazo restante da decisão. Confere novamente o prazo após a consulta e após a
+projeção. Compartilha com o leitor infantil somente a consulta dos fatos de
+progresso qualificados: curso e grade publicada atuais, conclusões e última
+atividade. A resposta contém títulos, IDs e progresso; não inclui conteúdo de
+aula, URLs de mídia ou ferramentas. Não é licença para executar o curso nem
+relatório histórico de certificação.
+
+Cinco casos novos com PostgreSQL real verificaram permissão renovada por
+operação, falta de classificação, substituição do responsável, perfil terminal,
+expiração durante espera SQL e timeout real. Suíte consolidada: 152 testes e
+712 asserções. A extração do autorizador preservou os três arquivos públicos de
+regressão dos controles parentais: 24 testes e 77 asserções. Revisão independente
+sem novos achados. DI, rota e integração visual da área dos pais permanecem
+pendentes; este componente não encerra P1-02.
+
 ## Fluxo preparado
 
 `LearnerSectionProgressionService` recebe a aula carregada e autorizada pelo
