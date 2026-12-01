@@ -705,6 +705,30 @@ export const lessonSetItems = members.table(
   ],
 )
 
+/** Immutable namespace of a physical (user_id, lesson_id) key; catalogue edits cannot reassign it. */
+export const learningLessonSubjects = members.table(
+  'learning_lesson_subjects',
+  {
+    subjectId: uuid('subject_id').notNull(),
+    /** Historical snapshot: evidence/attempts/completions survive catalogue deletion. */
+    lessonId: uuid('lesson_id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectId, t.lessonId] }),
+    check(
+      'learning_lesson_subjects_kind_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile')`,
+    ),
+    check(
+      'learning_lesson_subjects_adult_provenance_ck',
+      sql`${t.subjectKind} <> 'adult_account' or ${t.subjectId} = ${t.creatorAccountSnapshotId}`,
+    ),
+  ],
+)
+
 /** Section milestones are independent of navigation and survive later review. */
 export const lessonSectionProgress = members.table(
   'lesson_section_progress',
@@ -4282,6 +4306,7 @@ export const accessDecisionAudit = members.table(
 
 export const schema = {
   learningPreferences,
+  learningLessonSubjects,
   learnerMaterializationOperations,
   canonicalLearnerProfiles,
   profileReservationCancellations,

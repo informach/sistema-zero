@@ -31,6 +31,7 @@ import {
   kidsJourneyPreparationOwners,
   leagueMembership,
   learningAttempts,
+  learningLessonSubjects,
   learningPreferences,
   lessonBlockProgress,
   lessonCompletions,
@@ -414,6 +415,14 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           and(
             eq(learningPreferences.subjectKind, 'adult_account'),
             eq(learningPreferences.subjectId, accountId),
+          ),
+        )
+      await tx
+        .delete(learningLessonSubjects)
+        .where(
+          and(
+            eq(learningLessonSubjects.subjectKind, 'adult_account'),
+            eq(learningLessonSubjects.subjectId, accountId),
           ),
         )
       const pensaStore = new DrizzlePensaProjectRepository(this.db, () => cleanup.createdAt)

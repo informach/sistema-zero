@@ -1317,6 +1317,13 @@
       "when": 1796090304062,
       "tag": "0187_perpetual_energizer",
       "breakpoints": true
+    },
+    {
+      "idx": 188,
+      "version": "7",
+      "when": 1796093786227,
+      "tag": "0188_dry_solo",
+      "breakpoints": true
     }
   ]
 }

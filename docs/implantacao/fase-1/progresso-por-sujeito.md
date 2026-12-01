@@ -1,0 +1,110 @@
+# Progresso por sujeito — P1-02 em implementação
+
+LearningSectionProgressRepository exige LearningStorageContext em cada leitura e
+escrita. Não recebe userId/accountId escolhidos pelo consumidor. O repositório
+deriva as coordenadas físicas do sujeito e de sua proveniência Auth: criança usa
+profileId e creatorAccountSnapshotId; adulto usa sua própria conta. A conta que
+autoriza a sessão ou paga o plano não substitui esse snapshot.
+
+## Namespace histórico
+
+As chaves atuais de progresso/evidência não contêm subjectKind. Audience/learner
+do catálogo são editáveis e, portanto, não provam o namespace de um fato antigo.
+0188_dry_solo cria somente learning_lesson_subjects: PK(subjectId,lessonId), kind,
+proveniência e createdAt. Não inventa outro UUID nem muda índices ou chaves das
+tabelas ativas. A unicidade da coordenada impede reinterpretar o mesmo histórico
+como outro sujeito quando os UUIDs adulto/criança coincidem.
+
+O binding é imutável e nasce na mesma transação da primeira escrita qualificada.
+GET não cria classificação. Leitura/escrita recusam namespace ou proveniência
+divergentes. A classificação atual do curso continua sendo conferida para a
+execução, mas não transfere o histórico depois de uma edição do catálogo. Uma
+aula reclassificada não concede ao novo público o progresso do público anterior.
+
+LessonId é snapshot sem FK: learning_attempts, lesson_evidence e
+lesson_completions preservam histórico após excluir a aula. Uma FK com cascade
+apagaria a classificação desses fatos; restrict mudaria a exclusão do catálogo.
+O binding permanece enquanto houver histórico. O encerramento infantil usa sua
+cerca terminal própria. A purga antiga continua recusando escopo infantil
+canônico; para bindings novos apaga somente kind=adult_account e o accountId
+exato, nunca OR pelo criador.
+
+Antes de criar um binding, o helper verifica onze fontes: progresso de seção,
+evidência, navegação, progresso de bloco, tentativas, conclusões, posição de vídeo,
+quiz, entregas, cópias de galeria e vínculos de aula do Estúdio. Fato sem binding
+produz LEARNING_SUBJECT_CLASSIFICATION_REQUIRED/409. Não adota legado pela conta,
+pelo catálogo atual ou pela igualdade de UUIDs; não copia, apaga ou redefine
+silenciosamente o progresso. O texto público orienta regularização sem expor
+detalhes de infraestrutura.
+
+## Transação e concorrência
+
+withLearningStorageRead/Write preservam lifecycle e janela até o retorno/efeito
+SQL final. Login do criador encerrado não encerra a criança; cerca infantil não
+encerra o adulto de UUID igual. Nenhum HTTP acontece sob locks.
+
+A escrita segue a ordem de publicação do conteúdo: locks do sujeito, linha do
+curso SHARE, advisory da estrutura, linha da aula SHARE. Revalida courseId depois
+das esperas e confere namespace, proveniência e revisão. Curso/aula ficam
+estáveis durante o efeito. A janela vencida desfaz classificação infantil,
+binding, evidência e conclusão juntos. O comando de gravação é capturado antes
+do primeiro await.
+
+section-progress-store contém somente primitivas SQL compartilhadas. Os dois
+callers assumem explicitamente seus locks; não existe duplicação da regra de
+milestones nem adapter que tente a persistência antiga depois de uma recusa.
+LearningRepository legado conserva seu contrato neste bloco por delegar às
+mesmas primitivas. Sua retirada depende da conversão completa dos consumidores.
+
+## Verificações
+
+SQL22/83 passou no banco local descartável com migrations reais. Inclui UUIDs
+iguais, troca de autorizador sem trocar origem, cerca do login, encerramento da
+criança, curso para pais, público incompatível, edição do catálogo, histórico
+após excluir aula e recusa de fatos legados isolados. Provas usam fixtures Core
+do contrato Auth; não são um E2E entre serviços.
+
+A edição do catálogo reproduziu o achado de namespace (RED0/1). Sem a conferência
+pósSQL, a espera durante INSERT de evidência confirma fora do prazo (RED0/1);
+com ela, há rollback completo (GREEN1/4 antes do novo assert do binding). A
+inversão de locks reproduziu timeout no UPDATE do Admin (RED0/1); a ordem
+corrigida passou (GREEN1/3). Regressão focada de milestones, mapa e preferência
+SQL3/26 passou; a captura explícita de exceções evita a incompatibilidade já
+documentada de Bun.rejects com postgres, sem ampliar deadlines.
+
+O conjunto de namespace, materialização e capacidade passou78 testes/329
+asserções. Jornada e purga legadas passaram49/256. Revisão independente confirmou as correções002/003 de reviews-021
+sem novo achado no delta de persistência. O001 permanece aberto no consumidor
+local ainda não publicado; não é um aceite da integração ou da P1-02.
+
+Drizzle check e guard de índices da0188 passaram. A primeira geração188 com FK
+foi retirada pelo drizzle-kit drop ANTES de qualquer aplicação; a versão final
+0188_dry_solo foi gerada oficialmente. Migrações publicadas até187 não mudaram.
+Preflight de03:00UTC em01/12/2026 somente leitura: nome novo ausente nos dois
+ambientes; Members staging8ad/prodd726, sem186/187 implantadas. Nenhuma escrita
+remota, backfill ou classificação operacional foi executada.
+
+## Gates ainda abertos
+
+O novo repositório ainda não está na DI. O corte local de preferências e
+action-check NÃO pode ser publicado enquanto descartar a prova antes de salvar
+a evidência (reviews-021/issue_001). A mesma janela que fundamentou o resultado
+precisa sobreviver à transação; renovar uma prova apenas para gravar uma decisão
+obtida sob outra janela não corrige esse problema.
+
+É necessário converter conjuntamente os leitores e writers das aulas para
+sujeito/proveniência, sem gravar com a origem A e ler com o autorizador B. Antes
+da ativação, todos os writers dessas coordenadas devem participar do protocolo
+de namespace. Código legado ainda escrevendo depois de um binding é impeditivo
+para ativar famílias, não uma compatibilidade permanente.
+
+Também resta construir a classificação qualificada dos fatos produtivos antigos,
+com coorte, evidências históricas suficientes, auditoria, conflito observável e
+retomada. Catálogo atual e correspondência de UUIDs não bastam. Ambiguidades
+precisam de regularização explícita; não há seed ou reparo automático no boot.
+Só depois da qualificação e da reconciliação do journal Members pode ocorrer a
+promoção produtiva. Recursos ativos e histórico dos clientes devem ser mantidos.
+
+Auth produtor realmente implantado, integração do consumidor, demais recursos,
+coorte/jobs/Hub, remoçãoV2 e UX dos responsáveis continuam na P1-02. Este bloco
+de persistência não conclui a etapa nem libera a oferta familiar.

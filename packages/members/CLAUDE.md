@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: progresso por sujeito e binding histórico (01/12/2026, preparado)
+
+DrizzleLearningSectionProgressRepository exige contexto em toda read/save, sem
+fallback. Coordenadas físicas usam sujeito+criador histórico, nunca autorizador.
+0188_dry_solo CLI cria learning_lesson_subjects, PK(subjectId,lessonId), kind e
+proveniência imutáveis. Sem FKlesson: evidence/attempts/completions preservam
+histórico quando o catálogo some. Catálogo atual editável não reclassifica fatos.
+Onze fontes legadas sem binding exigem classificação qualificada409, sem inferir
+por UUID ou copiar dados. GET não classifica. Novo repo SEM DI; todos os writers
+dessas coordenadas precisam ser convertidos antes da ativação, com migração
+qualificada dos fatos antigos. Não ligar só o escritor e manter leitores por
+autorizador B. SQLprimitivas section-progress-store compartilhadas com legado.
+Ordem de escrita: sujeito→curso SHARE→advisory estrutura→aula SHARE, courseId
+revalidado e prazo até pósSQL. Os dois callers adquirem advisory explicitamente.
+Purga legada só apaga bindings adultosexatos depois de recusar canônico.
+SQL22/83, conjunto78/329; regressão milestones/mapa/paleta3/26. Review021:002/003
+corrigidos com RED/GREEN;001 continua aberto no cutover LOCAL de preferências.
+Guia docs/implantacao/fase-1/progresso-por-sujeito.md. Não publicar esse cutover
+enquanto não conservar janela e proveniência até progresso/evidência e alinhar
+leitores; produtor Auth precisa estar implantado antes do consumidor.
+
 ## P1-02: contexto por requisição (01/12/2026, preparado)
 
 createLearningStorageRequest captura os headers confiáveis e exige token interno

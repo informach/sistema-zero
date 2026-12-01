@@ -2,15 +2,49 @@
 
 ## Diretriz atual: execução sequencial
 
-**WIP atual: resolvedor por requisição + borda de preferências preparada.**
+**WIP atual: persistência de progresso por sujeito, aditiva SEM DI.**
+0188_dry_solo CLI cria learning_lesson_subjects, PKphysical(subjectId,lessonId),
+kind/proveniência. SEMFKlesson para preservar classificação de histórico semFK.
+Rascunho188fair_thor retirado viaCLI antes de qualqueraplicação;188final inédita,
+187publicadaimutável. Read/write exigemcontexto e recusam11fonteslegadas sem
+binding(classificaçãoqualificada409), sem inferirporcatálogo/UUID. GETnãoclassifica.
+Dados novos e binding/classificação na mesmaTX, deadlinepósSQL. Catálogoeditável
+nãotransferehistórico. Ordem sujeito→cursoSHARE→advisoryestrutura→lessonSHARE;
+courseIdrevalidado. SQLprimitivasread/write extraídas deLearningRepository sem
+duplicação; callers adquiremadvisoryexplicitamente. Purgaantiga sóbindingsadultos
+exatos depoisrecusarcanônico. SQL22/83; conjunto78/329; milestone/mapa/paleta3/26.
+Jornada/purgalegadas49/256 passaram. Review021:3achados,002namespace/003deadlockcorrigidos+confirmadosindependente;
+001 ABERTO no cutoverLOCAL. REDcatálogo0/1, REDlock0/1→GREEN1/3;
+REDpósSQL0/1→GREEN1/4(antesassertbinding). Drizzlecheck/guard188/Biome12passaram.
+Preflight03:00Zreadonly Membersstaging8ad/prodd726,186/187/188ausentes. Gateprod
+journalMembersmantido. Fechar docs/checks e publicar SÓ persistência preparada,
+reviews e SQLtestes; EXCLUIR consumidorlocal/Gateway. Depoisconcluir001 e todo
+pipeline LearningOwner/readers/writers, com classificaçãoqualificadadoslegados,
+Jornada/coorte/jobs/mensagens/Hub/remoçãoV2/UX. P1-02ativa, P1-01únicafechada.
+
+**ATENÇÃO WIP local NÃO PUBLICAR:** composition-root/learning.routes/checkAction/
+PlatformActionService/SectionProgressionService, remoção3fontespreferências,
+providerinterface novo, helpers/fake preferências e4testesArquipélago: corte de
+preferências em preparação. HTTP8/58 passou, incluindoUUIDigual/mudançaautorizador/
+denied/unavailable, mas 001 perdeprovaaté gravaçãolegada e usaautorBcomoowner.
+Precisa consumirnova persistência com mesmajanela de resultado (não renovação
+cega pósdecisão), alinhar leitores/proveniência e demaiswriters. Sem opcional/
+fallback de novo sujeito para legado. Não publicar antes de confirmarprodutor
+Authimplantado. Tabelaantigapreservada; preferênciasprodreconferirnocorte.
+SQL learning-migrations.test alterado paletanova e2matcherslegados corrigidos
+para capturaexplícita(exigênciaCLAUDE), test3/26. Esse arquivo podepublicar com
+persistência preparada: novo repo depreferências jápublicado669, semDIprod.
+
+**800390598 publicado: resolvedor por requisição + borda preparada.**
 createLearningStorageRequest captura headers/token; student não depende de UUIDs
 distintos. Deduplica consulta em andamento, sem cache global; renova prova vencida
 fora de locks, ator/proveniência fixos, falha terminal na requisição. Recusa clock
 inválido/recuado e prova futura/vencida ao retorno. Preferência do responsável é
 própria, sem convertê-lo em aluno. LearningPreferencesService/routes preparados
 SEM DI/registro. Corpo estrito e no-store; conjunto foco56/109 (request31/74,
-adapter25/35). Revisão independente limpa. Fechar checks/docs e publicar somente
-esse delta; EXCLUIR Gateway32linhas/teste. Integração futura retira GET/PUT antigos
+adapter25/35). Revisão independente limpa. Tipos80046561964154 SUCCESS14,
+SQL46561964145 eSSH46561964183 SUCCESS. Global80046561964147pending atrás669
+46559709402queestátypecheckglobal. Integração futura retira GET/PUT antigos
 e troca também PlatformActionService no mesmo corte, após confirmar produtor Auth
 implantado e preflight de dados produtivos. Não duplicar handlers nem ler tabela
 velha depois de mudar escritor. Demaiswriters/readers/coorte/jobs/conversas/Hub,

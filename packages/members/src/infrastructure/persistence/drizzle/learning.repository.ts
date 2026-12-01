@@ -39,6 +39,11 @@ import {
   lessonStructures,
   lessons,
 } from './schema'
+import {
+  assertLearningBlockRevision,
+  readSectionProgress,
+  writeSectionProgress,
+} from './section-progress-store'
 import { assertPublishedStudioExamples } from './studio-examples-publication-gate'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -149,41 +154,11 @@ export class DrizzleLearningRepository implements LearningRepository {
       return work(tx)
     })
   }
-  private async assertRevision(
-    tx: Transaction,
-    lessonId: string,
-    blockId: string,
-    revision: string,
-  ) {
-    const [block] = await tx
-      .select({ revision: lessonBlocks.contentRevision })
-      .from(lessonBlocks)
-      .where(and(eq(lessonBlocks.id, blockId), eq(lessonBlocks.lessonId, lessonId)))
-      .for('share')
-    if (!block) throw new LessonNotFoundError()
-    if (block.revision !== revision) throw new LearningConflictError()
-  }
   async getSectionProgress(
     owner: LearningOwner,
     lessonId: string,
   ): Promise<SectionProgressRecord[]> {
-    const rows = await this.db
-      .select()
-      .from(lessonSectionProgress)
-      .where(
-        and(
-          eq(lessonSectionProgress.userId, owner.userId),
-          eq(lessonSectionProgress.accountId, owner.accountId),
-          eq(lessonSectionProgress.lessonId, lessonId),
-        ),
-      )
-    return rows.map((r) => ({
-      sectionId: r.sectionId,
-      revision: r.revision,
-      completedAt: r.completedAt?.toISOString() ?? null,
-      projectPassed: r.projectPassed,
-      objectiveResults: r.objectiveResults ?? null,
-    }))
+    return readSectionProgress(this.db, owner, lessonId)
   }
   async saveSectionProgress(
     owner: LearningOwner,
@@ -196,75 +171,13 @@ export class DrizzleLearningRepository implements LearningRepository {
     if (!records.length) return
     await this.withOwner(owner, async (tx) => {
       await lockLessonStructure(tx, lessonId)
-      const [structure] = await tx
-        .select()
-        .from(lessonStructures)
-        .where(eq(lessonStructures.lessonId, lessonId))
-      if (
-        !structure ||
-        structure.revision !== structureRevision ||
-        records.some((r) => !structure.sections.some((s) => s.id === r.sectionId))
-      )
-        throw new LearningConflictError()
-      for (const b of blockRevisions) await this.assertRevision(tx, lessonId, b.id, b.revision)
-      if (evidence)
-        await tx
-          .insert(lessonEvidence)
-          .values({ ...evidence, ...owner, lessonId, createdAt: new Date(evidence.createdAt) })
-      for (const r of records) {
-        await tx
-          .insert(lessonSectionProgress)
-          .values({
-            ...owner,
-            lessonId,
-            sectionId: r.sectionId,
-            revision: r.revision,
-            projectPassed: r.projectPassed,
-            completedAt: r.completedAt ? new Date(r.completedAt) : null,
-            objectiveResults: r.objectiveResults ?? null,
-          })
-          .onConflictDoUpdate({
-            target: [
-              lessonSectionProgress.userId,
-              lessonSectionProgress.lessonId,
-              lessonSectionProgress.sectionId,
-            ],
-            set: {
-              revision: r.revision,
-              completedAt: r.completedAt ? new Date(r.completedAt) : null,
-              projectPassed: sql`case when ${lessonSectionProgress.revision} = ${r.revision} then ${lessonSectionProgress.projectPassed} or ${r.projectPassed} else ${r.projectPassed} end`,
-              // Só a verificação escreve o último resultado; quem só conclui a parte o mantém
-              // (na mesma revisão). Revisão nova: o resultado guardado era de outra regra.
-              objectiveResults:
-                r.objectiveResults === null
-                  ? sql`null`
-                  : r.objectiveResults !== undefined
-                    ? sql`${JSON.stringify(r.objectiveResults)}::jsonb`
-                    : sql`case when ${lessonSectionProgress.revision} = ${r.revision} then ${lessonSectionProgress.objectiveResults} else null end`,
-            },
-            setWhere: and(
-              eq(lessonSectionProgress.accountId, owner.accountId),
-              sql`${lessonSectionProgress.completedAt} is null`,
-            ),
-          })
-        // A memória da lista segue a criança DEPOIS de a parte fechar: ela continua verificando
-        // (um extra, por exemplo), e a parte concluída nunca é reaberta por isto. Só na mesma
-        // revisão, que é a da regra que gerou o resultado.
-        if (r.objectiveResults !== undefined)
-          await tx
-            .update(lessonSectionProgress)
-            .set({ objectiveResults: r.objectiveResults })
-            .where(
-              and(
-                eq(lessonSectionProgress.userId, owner.userId),
-                eq(lessonSectionProgress.accountId, owner.accountId),
-                eq(lessonSectionProgress.lessonId, lessonId),
-                eq(lessonSectionProgress.sectionId, r.sectionId),
-                eq(lessonSectionProgress.revision, r.revision),
-                sql`${lessonSectionProgress.completedAt} is not null`,
-              ),
-            )
-      }
+      await writeSectionProgress(tx, owner, {
+        lessonId,
+        structureRevision,
+        records,
+        blockRevisions,
+        evidence,
+      })
     })
   }
   async getStructure(lessonId: string) {
@@ -381,7 +294,7 @@ export class DrizzleLearningRepository implements LearningRepository {
   async saveProgress(input: SaveLearningProgress) {
     return this.withOwner(input, async (tx) => {
       const p = input.progress
-      await this.assertRevision(tx, input.lessonId, p.blockId, p.revision)
+      await assertLearningBlockRevision(tx, input.lessonId, p.blockId, p.revision)
       const [current] = await tx
         .select({ answers: lessonBlockProgress.answers, revision: lessonBlockProgress.revision })
         .from(lessonBlockProgress)
@@ -437,7 +350,7 @@ export class DrizzleLearningRepository implements LearningRepository {
     },
   ) {
     return this.withOwner(input, async (tx) => {
-      await this.assertRevision(tx, input.lessonId, input.blockId, input.revision)
+      await assertLearningBlockRevision(tx, input.lessonId, input.blockId, input.revision)
       const [current] = await tx
         .select()
         .from(lessonBlockProgress)
@@ -492,7 +405,7 @@ export class DrizzleLearningRepository implements LearningRepository {
   }
   async recordAttempt(owner: LearningOwner, lessonId: string, attempt: LearningAttemptView) {
     return this.withOwner(owner, async (tx) => {
-      await this.assertRevision(tx, lessonId, attempt.blockId, attempt.revision)
+      await assertLearningBlockRevision(tx, lessonId, attempt.blockId, attempt.revision)
       const [inserted] = await tx
         .insert(learningAttempts)
         .values({ ...attempt, ...owner, lessonId, createdAt: new Date(attempt.createdAt) })

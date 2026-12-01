@@ -163,6 +163,18 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "learning_section_progress_subject_binding_prepared",
+          "migration": "0188_dry_solo",
+          "sql": "22pass/0fail/83asserts",
+          "focusedSqlWithMaterializationAndCapacity": "78pass/0fail/329asserts",
+          "legacyJourneyAndPurge": "49pass/0fail/256asserts",
+          "legacyMilestonesMapAndPaletteSql": "3pass/0fail/26asserts",
+          "review": "reviews-021: 002/003 fixed with red-green and independent confirmation; 001 remains open in uncommitted consumer cutover.",
+          "guide": "docs/implantacao/fase-1/progresso-por-sujeito.md",
+          "preflight": "docs/implantacao/fase-1/evidencias/p1-02/learning-lesson-subject-migration-preflight.json",
+          "scope": "Prepared typed section read/write with immutable physical lesson namespace, no catalogue FK, no implicit legacy classification, course/advisory/lesson lock order and final SQL deadline. No DI or public consumer integration; legacy facts qualification and full writer/reader conversion required before activation. P1-02 remains open."
+        },
+        {
           "kind": "request_scoped_learning_storage_and_preferences_boundary_prepared",
           "focusedUnitHttpAndTransport": "56pass/0fail/109asserts",
           "requestUnitHttp": "31pass/0fail/74asserts",
