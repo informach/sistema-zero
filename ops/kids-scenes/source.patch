@@ -1,0 +1,145 @@
+diff --git a/packages/community-kids/tests/lesson-scene-console-v2.test.tsx b/packages/community-kids/tests/lesson-scene-console-v2.test.tsx
+index 2577d6697..ea17f7800 100644
+--- a/packages/community-kids/tests/lesson-scene-console-v2.test.tsx
++++ b/packages/community-kids/tests/lesson-scene-console-v2.test.tsx
+@@ -146,12 +146,12 @@ describe('o console v2: o momento, as descobertas e o pé do mundo', () => {
+   })
+ 
+   test('um valor longo na faixa é marcado (`data-medida`) para o CSS não o quebrar em três linhas', async () => {
+-    // A `frames` lê "4 quadros por segundo" (21 caracteres): é `longa`; "1 de 2" e "parada" não.
+-    const { container } = abrir(bloco({ type: 'experimentation', scene: 'frames' }))
++    // A proteção lê "0 quadros restando": é longa; as vidas e o quadro são valores curtos.
++    const { container } = abrir(bloco({ type: 'experimentation', scene: 'invincibility' }))
+     await screen.findByRole('meter')
+     const longos = [...container.querySelectorAll('.sz-scene-hud-tile[data-medida="longa"]')]
+     expect(longos.length).toBe(1)
+-    expect(longos[0]?.querySelector('dd')?.textContent).toBe('4 quadros por segundo')
++    expect(longos[0]?.querySelector('dd')?.textContent).toBe('0 quadros restando')
+     expect(container.querySelectorAll('.sz-scene-hud-tile:not([data-medida])').length).toBe(2)
+   })
+ })
+diff --git a/packages/community-kids/tests/lesson-scene-design.test.tsx b/packages/community-kids/tests/lesson-scene-design.test.tsx
+index 07e8e5a17..2baed05f3 100644
+--- a/packages/community-kids/tests/lesson-scene-design.test.tsx
++++ b/packages/community-kids/tests/lesson-scene-design.test.tsx
+@@ -1423,14 +1423,13 @@ describe('o vocabulário da bancada', () => {
+    * pedaço da folha, o modo da batida e os estados do motor) não quebrou teste nenhum — ou seja,
+    * ninguém estava olhando.
+    */
+-  test('⚠️⚠️ escolha de dois valores NÃO usa `aria-pressed`', async () => {
+-    // ⚠️ Mudou de propósito (lote 5 do Raio-X, G4): a escolha "pixel × vetor" saiu (uma lupa para as
+-    // duas pedras). O mesmo contrato, na escolha do quadro da `onion-skin`.
++  test('⚠️⚠️ escolhas de valores NÃO usam `aria-pressed`', async () => {
++    // O contrato de acessibilidade continua nas escolhas do impulso da cena atual.
+     render(
+-      <InteractiveLessonBlock block={block('onion-skin')} previewContent={content('onion-skin')} />,
++      <InteractiveLessonBlock block={block('impulse')} previewContent={content('impulse')} />,
+     )
+-    const pixel = await screen.findByRole('button', { name: 'Quadro 1' })
+-    const vetor = screen.getByRole('button', { name: 'Quadro 2' })
++    const pixel = await screen.findByRole('button', { name: 'Impulso 9' })
++    const vetor = screen.getByRole('button', { name: 'Impulso 14' })
+     // Nenhum dos dois valores é "desligado": o leitor de tela anunciava "não pressionado" para a
+     // alternativa que a criança não escolheu, como se ela estivesse apagada.
+     expect(pixel.getAttribute('aria-pressed')).toBeNull()
+@@ -1441,11 +1440,11 @@ describe('o vocabulário da bancada', () => {
+ 
+     fireEvent.click(vetor)
+     await waitFor(() =>
+-      expect(screen.getByRole('button', { name: 'Quadro 2' }).getAttribute('aria-current')).toBe(
++      expect(screen.getByRole('button', { name: 'Impulso 14' }).getAttribute('aria-current')).toBe(
+         'true',
+       ),
+     )
+-    expect(screen.getByRole('button', { name: 'Quadro 1' }).getAttribute('aria-current')).toBeNull()
++    expect(screen.getByRole('button', { name: 'Impulso 9' }).getAttribute('aria-current')).toBeNull()
+   })
+ 
+   test('⚠️⚠️ todo deslizante tem os dois botões de passo, e eles dizem o salto', async () => {
+@@ -1453,13 +1452,13 @@ describe('o vocabulário da bancada', () => {
+     // bancadas que moravam dentro do player escreviam o deslizante à mão e não tinham nenhum.
+     render(
+       <InteractiveLessonBlock
+-        block={block('pixel-vector')}
+-        previewContent={content('pixel-vector')}
++        block={block('impulse')}
++        previewContent={content('impulse')}
+       />,
+     )
+-    // ⚠️ Mudou de propósito (lote 5, G4): a lupa se chama "Aproximar", como na proposta do g4.
+-    expect(await screen.findByRole('button', { name: 'Aumentar Aproximar' })).toBeTruthy()
+-    expect(screen.getByRole('button', { name: 'Diminuir Aproximar' })).toBeTruthy()
++    // O impulso usa o mesmo controle de passos acessível das bancadas atuais.
++    expect(await screen.findByRole('button', { name: 'Aumentar Impulso do salto' })).toBeTruthy()
++    expect(screen.getByRole('button', { name: 'Diminuir Impulso do salto' })).toBeTruthy()
+     // O salto só entra no nome quando ele é MAIOR que o passo do deslizante ("aumentar a lupa
+     // em 1" seria ruído); na cena do endereço, onde o botão pula 20, ele entra.
+     cleanup()
+@@ -2287,16 +2286,14 @@ describe('⚠️⚠️ consertos do review do lote 4 (Raio-X): as cenas de quadr
+   const barra = () => document.querySelector<HTMLElement>('[data-quadro-em-andamento]')
+   const largura = () => Number.parseFloat(barra()?.querySelector('div')?.style.width ?? 'NaN')
+ 
+-  // ⚠️ Mudou de propósito (lote 5 do Raio-X, G6): era a `pool`, que passou a 10 quadros por segundo (o
+-  // cacto atravessa a pista em pedaços à vista) e saiu das cenas de quadro longo. A `entity-state`
+-  // segue a 1 por segundo, e é nela que a barra continua sendo o único sinal de que o ▶ anda.
+-  test('⚠️⚠️ entity-state: com o ▶ rodando, a faixa mostra o quadro em andamento, e ele zera no quadro', async () => {
++  // A cena atual de pontuação segue a 1 quadro por segundo: a barra mostra o tempo em andamento.
++  test('⚠️⚠️ score: com o ▶ rodando, a faixa mostra o quadro em andamento, e ele zera no quadro', async () => {
+     // A primeira mudança do palco vinha 1,1 s depois do ▶, e o único retorno era o ícone virar ⏸.
+     const tocar = relogioManual()
+     render(
+       <InteractiveLessonBlock
+-        block={block('entity-state')}
+-        previewContent={content('entity-state')}
++        block={block('score')}
++        previewContent={content('score')}
+       />,
+     )
+     // Parado, não há barra: ela é do tempo CORRENDO.
+@@ -2320,7 +2317,7 @@ describe('⚠️⚠️ consertos do review do lote 4 (Raio-X): as cenas de quadr
+ 
+   test('⚠️ nas de 4 quadros por segundo em diante a barra não existe: o palco já muda à vista', async () => {
+     const tocar = relogioManual()
+-    render(<InteractiveLessonBlock block={block('contact')} previewContent={content('contact')} />)
++    render(<InteractiveLessonBlock block={block('velocity')} previewContent={content('velocity')} />)
+     fireEvent.click(await screen.findByRole('button', { name: 'Soltar o tempo' }))
+     await tocar(20)
+     expect(screen.getByRole('button', { name: 'Parar o tempo' })).toBeTruthy()
+@@ -2481,8 +2478,8 @@ describe('⚠️⚠️ consertos do review da onda B do lote 5 (G4): a prévia,
+   })
+ 
+   test('as escolhas de NÚMERO (velocidade, recorte) têm 44 px de largura (M2)', async () => {
+-    montar('frames')
+-    for (const numero of ['2', '4', '8', '12'])
+-      expect((await screen.findByRole('button', { name: numero })).className).toContain('min-w-11')
++    montar('impulse')
++    for (const numero of ['5', '9', '14'])
++      expect((await screen.findByRole('button', { name: `Impulso ${numero}` })).className).toContain('min-w-11')
+   })
+ })
+diff --git a/packages/community-kids/tests/lesson-scene-motor-3d.test.tsx b/packages/community-kids/tests/lesson-scene-motor-3d.test.tsx
+index 2934a1b3b..af152f2b9 100644
+--- a/packages/community-kids/tests/lesson-scene-motor-3d.test.tsx
++++ b/packages/community-kids/tests/lesson-scene-motor-3d.test.tsx
+@@ -148,13 +148,16 @@ describe('⚠️⚠️ soltar é regra da PEÇA, em toda cena (full review de 16
+   test('⚠️ sem dedo nem tecla apertados (o ajuste do leitor de tela), o valor vai na hora', async () => {
+     // No VoiceOver do iOS deslizar para cima ou para baixo muda o valor sem `pointerup` nem `keyup`: se a
+     // peça esperasse a soltura, a cena só mudaria quando o foco saísse do deslizante.
+-    abrir('camera-3d')
++    abrir('hitbox')
+     const volta = (await screen.findByRole('slider', {
+-      name: 'volta da câmera',
++      name: 'Distância do cacto',
+     })) as HTMLInputElement
+-    await waitFor(() => expect(medidor()).toBe('0'))
+-    fireEvent.change(volta, { target: { value: '5' } })
+-    await waitFor(() => expect(medidor()).toBe('1'))
++    await waitFor(() => expect(volta.value).toBe('149'))
++    expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveProperty('disabled', true)
++    fireEvent.change(volta, { target: { value: '120' } })
++    await waitFor(() =>
++      expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveProperty('disabled', false),
++    )
+   })
+ })
+ 

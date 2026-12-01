@@ -1,0 +1,92 @@
+{
+  "name": "Cenas — cobertura Kids do catálogo atual",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/kids-scene-coverage-20261201"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "qualify": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 35,
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=8192"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "path": "operator",
+            "sparse-checkout": "ops/kids-scenes"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "bac923e7b0ad2d968717310e1acc4b609a571253",
+            "path": "code"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Preparar somente as migrações de cobertura Kids",
+          "run": "git apply ../operator/ops/kids-scenes/source.patch\ncp ../operator/ops/kids-scenes/prune-kids-scenes.mjs ../prune-kids-scenes.mjs",
+          "working-directory": "code"
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile",
+          "working-directory": "code"
+        },
+        {
+          "name": "Retirar cobertura exclusiva das cenas aposentadas",
+          "run": "node ../prune-kids-scenes.mjs\nnode ../operator/ops/kids-scenes/format-scenes.mjs\ngit diff --binary > ../kids-qualified.patch\ngit diff --stat",
+          "working-directory": "code"
+        },
+        {
+          "name": "Conferir todos os tipos Kids",
+          "run": "bun run --cwd packages/community-kids typecheck > ../kids-types.log 2>&1",
+          "working-directory": "code"
+        },
+        {
+          "name": "Suíte completa Kids",
+          "if": "always()",
+          "run": "bun --no-env-file test --cwd packages/community-kids > ../kids-tests.log 2>&1",
+          "working-directory": "code"
+        },
+        {
+          "name": "Estilo completo sem reduzir critérios",
+          "if": "always()",
+          "run": "bun x --no-install biome ci . --diagnostic-level=error --max-diagnostics=100 > ../kids-style.log 2>&1",
+          "working-directory": "code"
+        },
+        {
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "kids-scenes-${{ github.run_id }}",
+            "path": "kids-qualified.patch\nscene-pruning-report.json\nscene-style-fix.log\nkids-types.log\nkids-tests.log\nkids-style.log\nprune-invalid-source.tsx\nprune-syntax-errors.json",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
