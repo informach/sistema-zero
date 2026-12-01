@@ -2,6 +2,22 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: armazenamento canônico de conversas preparado, sem DI.**
+ADR008 e plano2026-12-01-p1-02-conversas-por-sujeito: 3tabelas novas com índices
+somente novos; 0190_thankful_baron_strucker oficial. IDsreais/origemseparada,
+adultoparentKids explícito, chave completa no UNIQUE/advisory/lookup. Post/read/
+markRead atômicos, nonceintegral, sequência resolve paginação/unread simultâneos,
+replay não marca novas mensagens. Legado não vira fallback; cerca histórica
+exige ID+sujeito+vitrine. Falha IDisolado RED0/1 corrigida/confirmada review0271/1/0.
+SQL145/684, journal3/3, upgrade189populado→190 preserva dadosNULL/datasµs/índices.
+Preflight08:07Z staging6threads7mensagens/prod14threads28mensagens,2origensNULL;
+apenascontagens/esquema, sem classificação ou alteração real. Guia conversas-por-sujeito.
+3cbaa36df actionCLI Linuxreal+SSHreadonly GitHub46603719251 SUCCESS.23872tipos14
+46602952839 eSQL746602952906 aprovados. Globalcf6 emtestesStudio, semAuthREADYnovo.
+Próximo: importador auditado/portasstaff/jobs/inbox/badges, consumidores eefeitos
+deentregas, licençareal,V2/UX e corte completo.021001/P102 abertos; P104outrasessão.
+Publicar só delta qualificado; Gateway/prefs/provider LOCAL mantidos separados.
+
 **Dependência de implantação P1-02: instalador CLI em revisão.**
 Global a07 passou todos checks de código, mas deploy falhou no npm postinstall:
 GitHubreleaseasset618jwt:expired antes do Railway. setup-railway usa agora API

@@ -1,0 +1,77 @@
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { z } from 'zod'
+
+/** Presentation/operational scope, never an authorization or a substitute subject ID. */
+export const LearningConversationScopeSchema = z.strictObject({
+  audience: z.enum(['kids', 'adult']),
+  scopeKey: z
+    .string()
+    .min(1)
+    .max(200)
+    .regex(/^[a-z0-9][a-z0-9:._/-]*$/),
+})
+export type LearningConversationScope = z.infer<typeof LearningConversationScopeSchema>
+
+const contextTarget = z
+  .strictObject({
+    kind: z.literal('context'),
+    contextType: z.enum([
+      'studio_submission',
+      'mural_publication',
+      'general',
+      'lesson_section',
+      'pinta_recovery',
+    ]),
+    contextRef: z.string().min(1).max(500).nullable(),
+  })
+  .superRefine((target, ctx) => {
+    if ((target.contextType === 'general') !== (target.contextRef === null))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['contextRef'],
+        message: 'Referência incompatível com o contexto.',
+      })
+  })
+
+export const LearningConversationPostSchema = z.strictObject({
+  id: IdentityUuidSchema,
+  target: z.discriminatedUnion('kind', [
+    contextTarget,
+    z.strictObject({ kind: z.literal('conversation'), conversationId: IdentityUuidSchema }),
+  ]),
+  body: z.string().trim().min(1).max(8000),
+  spoken: z.boolean(),
+  /** Server-supplied display snapshot. Author ID is always derived from the subject. */
+  authorName: z.string().max(200).nullable(),
+  helpContext: z
+    .strictObject({
+      courseSlug: z.string(),
+      lessonId: IdentityUuidSchema,
+      sectionId: IdentityUuidSchema,
+      sectionTitle: z.string(),
+      revision: z.string().nullable(),
+      pending: z.array(z.string()),
+    })
+    .nullable(),
+})
+export type LearningConversationPost = z.infer<typeof LearningConversationPostSchema>
+
+export const LearningConversationMetadataSchema = z.strictObject({
+  courseId: IdentityUuidSchema.nullable(),
+  lessonId: IdentityUuidSchema.nullable(),
+  title: z.string().nullable(),
+})
+export type LearningConversationMetadata = z.infer<typeof LearningConversationMetadataSchema>
+
+/** Per-conversation sequence is stable even when two messages have the same timestamp. */
+export const LearningConversationCursorSchema = z.strictObject({
+  sequence: z.number().int().positive().max(2_147_483_647),
+})
+export type LearningConversationCursor = z.infer<typeof LearningConversationCursorSchema>
+
+export interface LearningConversationReceipt {
+  conversationId: string
+  messageId: string
+  createdAt: string
+  state: 'recorded' | 'replayed'
+}

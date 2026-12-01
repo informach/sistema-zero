@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: conversas canônicas preparadas (01/12/2026, sem DI)
+
+0190_thankful_baron_strucker CLI cria learning_conversations/messages/staff_reads,
+índices somente dessas tabelas. Não altera recados antigos. Chavecompleta
+kind/id/audience/scope/type/ref no UNIQUE/advisory/lookup; adulto responsável no
+Kids não vira criança. Post/read/markRead com janela Auth e origem, sem fallback.
+Sequência por conversa dá paginação/unread sem confundir horários iguais. Replay
+não toca watermark; apresentação fica no primeiro snapshot. Cerca de migração
+exige ID+sujeito+vitrine correspondentes, sem inferir kind;027 corrigidoRED0/1,
+SQL145/684 e journal3/3, confirmação independente. Upgrade populado189→190 conserva
+legado/origemNULL/microssegundos/índices. Não classifica dados reais.
+ADR008/plano2026-12-01-p1-02-conversas-por-sujeito/guia conversas-por-sujeito.md.
+Importador, staff/jobs, inbox, todos consumidores/V2/UX/cutover ainda abertos.
+Nenhuma ativação antes do corte conjunto;021001/P102 e journalprodgateP120 abertos.
+
 ## P1-02: publicação e prazo da cópia de galeria (01/12/2026, sem DI)
 
 LearningGalleryCopyRepository reserve/assertActive exigem publicação completa.
