@@ -1,0 +1,26 @@
+# Recibo da reconciliação de acesso
+
+Decisão de continuidade do item 5 da normalização conjunta. Não ativar este lote antes de contemplar o visitante derivado. O consumidor público permanece fechado.
+
+## Problema confirmado
+
+A FK de versão financeira impede avançar a fonte deixando uma cabeça antiga. Ela não impede um writer antigo de alterar uma matrícula na mesma versão financeira e omitir a normalização. A revisão de negócio da cabeça não deve subir só porque uma linha teve CAS novo ou ocorreu expiração natural. O estado persistido da matrícula também não deve virar uma dependência monetária ou uma autorização manual.
+
+## Modelo
+
+Acrescentar um recibo corrente por matrícula, separado do histórico de permissão. Ele registra a versão física conferida, o hash do estado real da linha e o ponteiro exato para a cabeça atual. Não concede acesso, não renova lease e não cria revisão de negócio. Uma reconciliação pode manter a mesma cabeça e observar uma nova versão física.
+
+Usar FK composta deferida para o ponteiro atual da cabeça. Gerar a chave única do pai antes da migration da tabela, pois a geração conjunta do Drizzle coloca alterações no pai depois das FKs. O recibo deve corresponder a dono/fonte, CAS, status/datas reais e cabeça atual; será escrito pelo armazenamento junto das cabeças, inclusive quando a normalização for `unchanged`. Hash e instante de observação são bookkeeping local, nunca prova de pagamento.
+
+Uma constraint deferida na matrícula exige recibo atual para qualquer concessão ou alteração financeira registrada. Uma constraint na fonte verifica, ao final do commit, todas as matrículas de um contrato cumprido, inclusive as que já existiam antes do registro financeiro. Cabeça ausente não permite fallback legado. Uma fonte ainda sem contrato cumprido pode registrar sua evidência sem conceder acesso.
+
+A exceção de expiração natural comprovada permanece: uma redução física no fim já decorrido não exige job de reconciliação para manter os intervalos futuros já conhecidos. O leitor efetivo usa períodos e dependências atuais, sem exigir igualdade entre o CAS físico e um recibo anterior após essa redução autorizada. Uma ação administrativa real continua exigindo sua auditoria e reconciliação no mesmo commit.
+
+## Sequência
+
+1. [ ] Concluir os períodos e a autoridade do visitante derivado do Mural, para que nenhuma matrícula de um contrato cumprido fique fora da projeção.
+2. [ ] Definir e testar o hash limitado do recibo de estado físico, separado dos hashes históricos e da revisão de negócio. Mudança em versão/status/datas ou no ponteiro precisa mudar o recibo; atualização só do relógio não cria uma nova permissão.
+3. [ ] Gerar chave do pai, tabela e guards customizadas, nessa ordem. Não reescrever migrations anteriores. Preservar exclusão terminal com cascade do recibo e retenção do histórico mínimo existente.
+4. [ ] Gravar/conferir o recibo no armazenamento transacional das cabeças, inclusive no replay e no caso de cabeça inalterada com CAS físico novo. Conferir o conjunto inteiro antes de reconhecer sucesso.
+5. [ ] Ensaiar escritor antigo na mesma versão financeira, primeira concessão sem projeção, contrato antigo já cumprido, registro vazio, replay, expiração natural, Admin concorrente, avanço da fonte, falha depois das escritas e exclusão. Exigir rollback completo sem apagar dinheiro registrado.
+6. [ ] Rever leitores e implantação em conjunto: readers compatíveis e reconciliação explícita de fontes registradas antes da ativação pública. A ausência de recibo em dados antigos requer reconciliação, sem promoção positiva silenciosa.

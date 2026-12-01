@@ -14,7 +14,11 @@ import { GrantEntitlementService } from '../../../members/src/application/grant-
 import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
 import { readPurchasedHostingBenefits } from '../../../members/src/domain/entitlement/hosting-snapshot-benefits'
 import { capturePurchaseContract } from '../../../members/src/domain/entitlement/purchase-contract'
-import { assertHostingSourceSnapshot } from '../../../members/src/domain/studio/hosting-source-state'
+import type { EntitlementAdminUnitOfWork } from '../../../members/src/domain/ports/entitlement-admin-transaction.port'
+import {
+  assertHostingSourceSnapshot,
+  HostingSourceUnavailableError,
+} from '../../../members/src/domain/studio/hosting-source-state'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
@@ -96,7 +100,10 @@ async function fixture(
   hosting = true,
   ownerId?: string,
   oneTimeMethod: 'BOLETO' | 'PIX' = 'BOLETO',
+  productCount = 1,
 ) {
+  if (!Number.isInteger(productCount) || productCount < 1 || productCount > 128)
+    throw new Error('Invalid controlled product count')
   const accountId = ownerId ?? randomUUID(),
     consumerId = 'review-financial-owner',
     payments = new DrizzlePaymentRepository(money.db),
@@ -196,20 +203,21 @@ async function fixture(
     offerId: randomUUID(),
     offerSlug: `review-${randomUUID()}`,
     advertisedAccessDays: null,
-    items: [
-      {
+    items: Array.from(
+      { length: productCount },
+      (_, index): PurchaseFulfillmentSnapshot['items'][number] => ({
         productId: randomUUID(),
-        sku: 'studio',
-        name: 'Estúdio',
+        sku: index === 0 ? 'studio' : `studio-${index}`,
+        name: index === 0 ? 'Estúdio' : `Estúdio ${index + 1}`,
         kind: 'tool',
-        isPrimary: true,
+        isPrimary: index === 0,
         fulfillment: {
           accessType: 'course',
           courseRef: 'studio',
           studioHosting: { version: 1, singlePlayer: hosting, multiplayer: hosting },
         },
-      },
-    ],
+      }),
+    ),
   }
   const accessPolicy: PurchasedAccessPolicy = parent
     ? { mode: 'billing_cycle', durationValue: null, durationUnit: null }
@@ -818,3 +826,256 @@ test.each([
   expect(failure).toMatchObject({ code: 'HOSTING_SOURCE_CONFLICT' })
   expect((await policies.resolve(f.binding, f.clock)).multiplayer.allowed).toBe(false)
 })
+
+const historicalCoursePolicies: Array<[string, unknown]> = [
+  ['absent', undefined],
+  ['null', null],
+  ['scalar', 'not-a-policy'],
+  ['future', { version: 2, subscriptionGraceDays: 3 }],
+]
+test.each(
+  historicalCoursePolicies,
+)('a historical recurring receipt with %s grace needs review and preserves an audited manual course window', async (_name, originalPolicy) => {
+  const f = await fixture(true)
+  // A real historical grant/contract predates financial heads. Only the new optional field is
+  // removed/replaced to model receipts produced before the original grace was frozen.
+  await new DrizzleGrantEntitlementUnitOfWork(members.db).run(f.accountId, (scope) =>
+    f.prepared.apply(scope),
+  )
+  if (originalPolicy === undefined) {
+    await rig.db
+      .sql`update members.entitlements set snapshot=snapshot-'courseAccessPolicy' where user_id=${f.accountId}`
+  } else {
+    await rig.db
+      .sql`update members.entitlements set snapshot=jsonb_set(snapshot,'{courseAccessPolicy}',${JSON.stringify(originalPolicy)}::jsonb) where user_id=${f.accountId}`
+  }
+  await f.apply()
+  const [before] = await rig.db
+    .sql`select h.entitlement_id,h.course_policy_version,d.status,d.interval_count,s.source_version,s.source_observed_at
+    from members.entitlement_access_heads h join members.entitlement_access_definitions d on d.definition_hash=h.licensed_definition_hash
+    join members.financial_entitlement_source_heads s on s.source_kind=h.source_kind and s.source_id=h.source_id where h.account_id=${f.accountId}`
+  expect(before?.course_policy_version).toBeNull()
+  expect(before).toMatchObject({ status: 'review', interval_count: 0 })
+  const until = new Date(f.clock().getTime() + 3_600_000)
+  if (!before?.entitlement_id) throw new Error('Historical course projection missing')
+  await new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+  ).execute({
+    id: String(before.entitlement_id),
+    actorId: randomUUID(),
+    action: 'extend',
+    expiresAt: until,
+  })
+  const [after] = await rig.db
+    .sql`select h.course_policy_version,l.status as licensed,m.status as manual,i.ends_at,s.source_version,s.source_observed_at
+    from members.entitlement_access_heads h join members.entitlement_access_definitions l on l.definition_hash=h.licensed_definition_hash
+    join members.entitlement_access_definitions m on m.definition_hash=h.manual_definition_hash
+    join members.entitlement_access_intervals i on i.definition_hash=m.definition_hash
+    join members.financial_entitlement_source_heads s on s.source_kind=h.source_kind and s.source_id=h.source_id where h.account_id=${f.accountId}`
+  expect(after).toMatchObject({
+    course_policy_version: null,
+    licensed: 'review',
+    manual: 'resolved',
+  })
+  expect(new Date(String(after?.ends_at)).toISOString()).toBe(until.toISOString())
+  expect(after?.source_version).toBe(before?.source_version)
+  expect(String(after?.source_observed_at)).toBe(String(before?.source_observed_at))
+})
+
+test('2800 actual ledger captures with disjoint future periods normalize without filling gaps inside the original proof lease', async () => {
+  const f = await fixture(true)
+  await appendControlledFinancialCaptures(f.journal, {
+    sourceId: f.source.id,
+    consumerId: f.payment.consumerId,
+    templatePaymentId: f.payment.id,
+    total: 2800,
+    reviewed: false,
+    disjointPeriodStartAt: f.secondPeriod.endsAt,
+  })
+  const input = await f.observe()
+  expect(input.observation.snapshot.facts.unavailable).toBeUndefined()
+  expect(input.observation.snapshot.facts.captures).toHaveLength(2800)
+  const started = performance.now()
+  const result = await f.unit.run(input, async (scope) => {
+    await f.prepared.apply(scope)
+    return scope.normalizeRights()
+  })
+  expect(result.value?.access).toHaveLength(1)
+  const [stored] = await rig.db.sql`select d.interval_count,
+      (select ends_at from members.entitlement_access_intervals i where i.definition_hash=d.definition_hash and starts_at<=clock_timestamp() order by starts_at desc limit 1) as current_end
+    from members.entitlement_access_heads h join members.entitlement_access_definitions d on d.definition_hash=h.licensed_definition_hash where h.account_id=${f.accountId}`
+  expect(stored?.interval_count).toBe(2799)
+  expect(new Date(String(stored?.current_end)).toISOString()).toBe(f.secondPeriod.endsAt)
+  console.info(
+    `joint-normalization: 2800 captures and 2799 periods preserved in ${Math.round(performance.now() - started)}ms`,
+  )
+})
+
+test('a 128-product source above the joint byte budget rolls back the whole delivery and retains recorded Payments evidence', async () => {
+  const f = await fixture(true, true, undefined, 'BOLETO', 128)
+  await appendControlledFinancialCaptures(f.journal, {
+    sourceId: f.source.id,
+    consumerId: f.payment.consumerId,
+    templatePaymentId: f.payment.id,
+    total: 2800,
+    reviewed: false,
+    disjointPeriodStartAt: f.secondPeriod.endsAt,
+  })
+  const input = await f.observe()
+  expect(input.observation.snapshot.facts.unavailable).toBeUndefined()
+  expect(input.observation.snapshot.facts.captures).toHaveLength(2800)
+  const [definitionsBefore] = await rig.db.sql`select
+    (select count(*)::int from members.entitlement_access_definitions) as definitions,
+    (select count(*)::int from members.entitlement_access_intervals) as intervals`
+  const normalizationStarted = performance.now()
+  const failed = await rejection(
+    f.unit.run(input, async (scope) => {
+      await f.prepared.apply(scope)
+      return scope.normalizeRights()
+    }),
+  )
+  expect(failed).toBeInstanceOf(HostingSourceUnavailableError)
+  const elapsed = performance.now() - normalizationStarted
+  expect(elapsed).toBeLessThan(15_000)
+  for (const table of [
+    'entitlement_access_heads',
+    'entitlement_access_snapshots',
+    'studio_hosting_source_heads',
+    'purchase_fulfillment_contracts',
+    'financial_entitlement_source_heads',
+  ])
+    expect(
+      await rig.db.sql.unsafe(`select 1 from members.${table} where account_id=$1`, [f.accountId]),
+    ).toHaveLength(0)
+  expect(
+    await rig.db.sql`select 1 from members.entitlements where user_id=${f.accountId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select 1 from members.hosting_inbox where event_id=${input.observation.reference.eventId}`,
+  ).toHaveLength(0)
+  const [definitionsAfter] = await rig.db.sql`select
+    (select count(*)::int from members.entitlement_access_definitions) as definitions,
+    (select count(*)::int from members.entitlement_access_intervals) as intervals`
+  expect(definitionsAfter).toEqual(definitionsBefore)
+  expect(
+    await rig.db.sql`select 1 from members.hosting_outbox where aggregate_id=${f.accountId}`,
+  ).toHaveLength(0)
+  const retained = await f.journal.resolveCurrent(input.requested, input.expectedConsumerId)
+  expect(retained.reference).toEqual(input.observation.reference)
+  expect(retained.snapshot.facts.captures).toHaveLength(2800)
+  console.info(
+    `joint-normalization: oversized 128-product batch refused before writes in ${Math.round(elapsed)}ms`,
+  )
+}, 20_000) // Includes fixture setup; the real financial proof remains fifteen seconds.
+
+test('4096 captures may hit the source byte ceiling first and cannot masquerade as a known empty set', async () => {
+  const f = await fixture(true)
+  await f.apply(true)
+  await appendControlledFinancialCaptures(f.journal, {
+    sourceId: f.source.id,
+    consumerId: f.payment.consumerId,
+    templatePaymentId: f.payment.id,
+    total: 4096,
+    reviewed: false,
+  })
+  const input = await f.observe()
+  expect(input.observation.snapshot.facts.unavailable).toBe('SOURCE_BYTES_LIMIT')
+  expect(input.observation.snapshot.facts.captures).toHaveLength(0)
+  const [money] = await rig.db
+    .sql`select count(*)::int as n from payments.payments where subscription_id=${f.source.id}`
+  expect(money?.n).toBe(4096)
+  const applied = await f.apply()
+  expect(applied.value?.normalized.access[0]?.licensed).toBe('review')
+  expect(applied.value?.normalized.hosting[0]?.status).toBe('review')
+  const [course] = await rig.db
+    .sql`select d.status,d.interval_count from members.entitlement_access_heads h
+    join members.entitlement_access_definitions d on d.definition_hash=h.licensed_definition_hash where h.account_id=${f.accountId}`
+  expect(course).toMatchObject({ status: 'review', interval_count: 0 })
+})
+
+test.each([
+  'financial-first',
+  'admin-first',
+] as const)('a real %s lock order preserves manual course and hosting authority across unavailable money', async (order) => {
+  const f = await fixture(true)
+  await f.apply(true)
+  await makeUnavailable(f, 'CAPTURE_LIMIT')
+  const input = await f.observe()
+  const [owned] = await rig.db.sql`select id from members.entitlements where user_id=${f.accountId}`
+  if (!owned?.id) throw new Error('Actual owned course missing')
+  const second = createDbConnection(assertDisposableEnvironment(process.env).databaseUrl, {
+    max: 1,
+  })
+  let entered!: () => void, release!: () => void
+  const held = new Promise<void>((resolve) => {
+      entered = resolve
+    }),
+    barrier = new Promise<void>((resolve) => {
+      release = resolve
+    })
+  const realAdmin = new DrizzleEntitlementAdminUnitOfWork(second.db, f.clock)
+  const pausedAdmin: EntitlementAdminUnitOfWork = {
+    run(command, work) {
+      return realAdmin.run(command, async (scope) => {
+        entered()
+        await barrier
+        return work(scope)
+      })
+    },
+  }
+  const until = new Date(f.clock().getTime() + 3_600_000)
+  const command = {
+    id: String(owned.id),
+    actorId: randomUUID(),
+    action: 'extend' as const,
+    expiresAt: until,
+  }
+  const work: Promise<unknown>[] = []
+  try {
+    const first =
+      order === 'financial-first'
+        ? f.unit.run(input, async (scope) => {
+            entered()
+            await barrier
+            return scope.normalizeRights()
+          })
+        : new ManageEntitlementService(pausedAdmin).execute(command)
+    work.push(first)
+    await Promise.race([
+      held,
+      first.then(() => {
+        throw new Error('The real writer completed before acquiring its controlled lock')
+      }),
+    ])
+    const competing =
+      order === 'financial-first'
+        ? new ManageEntitlementService(realAdmin).execute(command)
+        : f.unit.run(input, (scope) => scope.normalizeRights())
+    work.push(competing)
+    release()
+    await Promise.all(work)
+    const [current] = await rig.db
+      .sql`select h.revision,h.admin_version,h.financial_version,l.status as licensed,m.status as manual,i.ends_at,
+        (select count(*)::int from members.entitlement_admin_actions a where a.entitlement_id=h.entitlement_id) as actions
+      from members.entitlement_access_heads h
+      join members.entitlement_access_definitions l on l.definition_hash=h.licensed_definition_hash
+      join members.entitlement_access_definitions m on m.definition_hash=h.manual_definition_hash
+      join members.entitlement_access_intervals i on i.definition_hash=m.definition_hash where h.account_id=${f.accountId}`
+    expect(Number(current?.revision)).toBe(3)
+    expect(Number(current?.admin_version)).toBe(1)
+    expect(Number(current?.financial_version)).toBe(input.observation.reference.sourceVersion)
+    expect(current).toMatchObject({ licensed: 'review', manual: 'resolved', actions: 1 })
+    expect(new Date(String(current?.ends_at)).toISOString()).toBe(until.toISOString())
+    const decisions = await new DrizzleStudioHostingPolicyRepository(members.db).resolve(
+      f.binding,
+      f.clock,
+    )
+    expect(decisions.multiplayer.allowed).toBe(true)
+    expect(decisions.multiplayer.effectiveEnd).toBe(until.toISOString())
+  } finally {
+    release()
+    await Promise.allSettled(work)
+    await second.close()
+  }
+}, 20_000)
