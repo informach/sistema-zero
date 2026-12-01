@@ -56,8 +56,9 @@ jobs:
         run: |
           mkdir -p .cache/pinta-molda-cenas
           result=0
-          node -e 'const cp=require("node:child_process");const paths=cp.execFileSync("git",["diff","--name-only","--diff-filter=ACMR","origin/main...HEAD"],{encoding:"utf8"}).trim().split("\n").filter(p=>/\.(tsx?|[cm]?js|json|css|ya?ml)$/.test(p)&&!p.includes("/migrations/")&&!p.includes(".generated.")&&!p.startsWith("docs/qa/"));const r=cp.spawnSync("bunx",["--no-install","biome","check","--write","--files-ignore-unknown=true","--no-errors-on-unmatched",...paths],{stdio:"inherit"});process.exit(r.status??1)' || result=$?
+          node -e 'const cp=require("node:child_process");const paths=cp.execFileSync("git",["diff","--name-only","--diff-filter=ACMR","origin/main...HEAD"],{encoding:"utf8"}).trim().split("\n").filter(p=>/\.(tsx?|[cm]?js|json|css|ya?ml)$/.test(p)&&!p.includes("/migrations/")&&!p.includes(".generated."));const r=cp.spawnSync("bunx",["--no-install","biome","check","--write","--files-ignore-unknown=true","--no-errors-on-unmatched",...paths],{stdio:"inherit"});process.exit(r.status??1)' || result=$?
           git diff --binary > .cache/pinta-molda-cenas/formatting.patch
+          if test -s .cache/pinta-molda-cenas/formatting.patch; then result=1; fi
           exit "$result"
       - uses: actions/upload-artifact@v4
         if: always()

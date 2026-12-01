@@ -6,6 +6,12 @@
 
 <!-- /current-global-staging-audit -->
 
+<!-- current-selected-code-promotion -->
+
+**Promoção em andamento — itens 3, 4 e 15 escolhidos pela usuária (SP05, SP06 e SP28).** Pinta, bloco de aula Molda e código das cenas/quizzes estão integrados na candidata b046991a2 ([PR309](https://github.com/informach/sistema-zero/pull/309)). Qualificação dirigida aprovada em12/12grupos, incluindo conta/entrega Molda→Estúdio, destinos JavaScript/Python, SQL, tipos e navegador. Os três erros de formato de recibos foram corrigidos com dados preservados; o lint integral no GitHub passou em 18.676 arquivos. A candidata com esse formato ainda precisa passar no CI oficial completo. Sem merge ou deploy de aplicativo. Configuração conciliada por mudança exclusiva de watchPatterns, com plano posterior vazio. Não publicar cursos; preservar campanhas, certificados, CT03 e a frente concorrente de Famílias/Escolas. [Plano detalhado](2026-12-01-pinta-molda-cenas-promocao.md).
+
+<!-- /current-selected-code-promotion -->
+
 <!-- current-technical-state -->
 
 **Fechamento técnico confirmado após a retomada.** CT01–CT05 estão concluídas em produção. Conferência final dos gates existentes e dos oito serviços: seis promovidos saudáveis emd726d4cd, seis predecessores retirados e duas campanhas preservadas na fonte5400ea1d. As listas antigas dos oito subplanos CT03 foram reconciliadas com essas provas; nenhum novo deploy ou teste pesado foi iniciado nesta retomada. [Recibo consolidado](../qa/levantamento-tecnico-2026-11-30/fechamento-codigo-producao.json). Esse fechamento cobre CT01–CT05; a nova fila técnica global está no levantamento de staging acima, mantendo conteúdo/LG03 na fase final e Arquipélago/LG10 por último. A staging pertence à frente Famílias e Escolas ainda em execução; sua preservação e o espelhamento posterior dos certificados ficam registrados separadamente.
@@ -407,3 +413,10 @@ Escopo ativo: SP05 (hitbox Pinta), SP06 (bloco de aula Molda) e SP28 (motor/cena
 A rodada dirigida7fb0556 aprovou os nove pacotes em tipos e os contratos HTTP/Core/shell/Admin/Pinta/Molda. Migração0178 e reexecução idempotente passaram no Postgres completo descartável. Ajustes em expectativas Python e separação das fixtures SQL seguem para repetição remota. Acrescentada prova de navegador das 13 cenas novas em390/1280px e interação completa da grade/troca de arma. CI integral e aceite de navegador ainda pendentes; nenhum deploy de aplicação iniciado.
 
 Fase operacional restrita: o plano46603066023 mostrou apenas dois acréscimos de watchPatterns; foram aplicados via configuração sem redeploy e verificados (Members7bfe4e1f, Admin524bd295, ambos SUCCESS, nenhuma outra configuração alterada). A próxima geração de plano deve comprovar delta zero. O guard canônico não foi alterado. Todos os processos pesados continuam exclusivamente no GitHub.
+
+
+### Aceite dirigido de Pinta, Molda e cenas — 01/12, 08:33 UTC
+
+Candidata final b046991a2, PR309. A qualificação dirigida46606368564 aprovou12/12grupos:9pacotes em tipos,6.582casos funcionais,38SQL, schema completo migrado, contraprova de precisão do Pinta,28ensaios de cenas e3percursos Pinta/Molda→Estúdio com executor real. O modelo criado no Molda chegou ao jogo, cumpriu objetivos e foi entregue com os mesmos bytes. A única mudança posterior foi formatação/documentação; os gates da árvore final são46607422689 (dirigido),46607430736 (CI),46607430312 (plano) e46607430323 (equivalência).
+
+Ainda sem merge/deploy de aplicação. A configuração está conciliada (plano anterior com delta zero). A referência para preservação dos cursos é a leitura SQL readonly completa de297ids únicos, fonte d726d4cd, migration0177. A paginação anterior do Admin tinha uma linha duplicada; os296registros únicos dela coincidem com a referência completa. Nenhum curso será publicado por esta entrega. Detalhes no [plano de execução](2026-12-01-pinta-molda-cenas-promocao.md).

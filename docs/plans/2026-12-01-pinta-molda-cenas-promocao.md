@@ -106,3 +106,10 @@ A baseline paginada do Admin continha297linhas, mas296ids únicos; todos esses r
 Workflow46606368564:12/12grupos aprovados,9pacotes em tipos,6.582testes funcionais,38SQL, prova real do schema migrado, contraprova vermelha/verde de precisão do Pinta e420rotas/hooks equivalentes. Navegador:28/28cenas e3/3percursos Pinta/Molda para o Estúdio. O modelo foi criado, salvo, reaberto e entregue; entrou como GLB no jogo real, os objetivos foram avaliados e o mesmo material seguiu no envio. As capturas e traces são artefatos do GitHub, sem navegador pesado local.
 
 O runner produziu somente uma mudança de quebra de linha no script de contraprova; ela foi aplicada. O CI canônico da árvore que inclui essa formatação ainda precisa passar integralmente antes do merge/deploy. Plano46606374907 aprovado com zero alterações, vinculado à mesma árvore Railway e estado remoto. Nenhum curso publicado.
+
+
+### Diagnóstico dos três recibos e lint integral
+
+A rodada46608593026 identificou somente formatação em vilao-carga-corrigida.json, ct03-progresso.json e fechamento-codigo-producao.json. O operador46609197186 produziu o patch no GitHub, comprovou igualdade dos três objetos JSON antes/depois e repetiu o lint em18.676arquivos: zero erros. As alterações de formato foram aplicadas aos recibos próprios. O workflow dirigido passa a incluir os JSON de QA modificados e a reprovar quando seu patch de formato não é vazio, para detectar essa diferença antes do CI integral. Sem redução de regras, exclusões novas ou alteração de dados.
+
+A árvore b046991a2 aprovou novamente12/12grupos dirigidos, plano vazio e equivalência. Os grupos oficiais Windows/macOS/Firefox/WebKit/Python/imagem passaram; os demais ensaios ainda são acompanhados. A próxima candidata conserva o mesmo código funcional e acrescenta somente o formato dos recibos, documentação e melhoria de diagnóstico; CI integral da nova árvore continua obrigatório. Nenhum deploy iniciado.

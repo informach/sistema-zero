@@ -73,12 +73,7 @@
     "sourceClientCases": 32,
     "bffGatewayCases": 86,
     "sql": "both passed",
-    "typesPassed": [
-      "pinta",
-      "admin",
-      "member-shell",
-      "community-kids"
-    ],
+    "typesPassed": ["pinta", "admin", "member-shell", "community-kids"],
     "remainingFailures": [
       "Cloud/host fixture root workspace import; corrected to existing relative path convention",
       "Members union narrowing before reading initialAsset; explicit check added",
@@ -349,11 +344,7 @@
       "native": 9,
       "regressions": 114,
       "png": 15,
-      "counterproofs": [
-        4,
-        2,
-        1
-      ],
+      "counterproofs": [4, 2, 1],
       "format": "success",
       "types": "all six success",
       "sql": "both success"
@@ -459,11 +450,7 @@
   "production": {
     "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
     "pr": 307,
-    "waves": [
-      46511036507,
-      46512190949,
-      46515498240
-    ],
+    "waves": [46511036507, 46512190949, 46515498240],
     "allSixServicesSuccess": true,
     "allSixPredecessorsRemoved": true,
     "receipt": "ct03-certificados-aceite-publicado.json"

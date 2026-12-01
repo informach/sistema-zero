@@ -24,9 +24,7 @@
     "courseTitle": "Transformando o vilão em aliado",
     "instructor": {
       "name": "Helena Oliveira",
-      "credentials": [
-        "Engenheira de software"
-      ]
+      "credentials": ["Engenheira de software"]
     }
   },
   "publicAfter": {
@@ -39,9 +37,7 @@
     "courseTitle": "Transformando o vilão em aliado",
     "instructor": {
       "name": "Helena Oliveira",
-      "credentials": [
-        "Engenheira de software"
-      ]
+      "credentials": ["Engenheira de software"]
     }
   },
   "activeCourseCohortsAfter": [
