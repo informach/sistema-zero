@@ -82,7 +82,7 @@ test('responsáveis BFF: exige sessão própria e documento atual antes de consu
   for (const user of [
     null,
     { ...parent, kids: undefined },
-    { ...parent, act: { sub: randomUUID(), mode: 'writable' as const } },
+    { ...parent, act: { sub: randomUUID(), mode: 'write' as const } },
     {
       ...parent,
       kids: { kind: 'student' as const, sessionId, deviceId: randomUUID(), grantId: randomUUID() },

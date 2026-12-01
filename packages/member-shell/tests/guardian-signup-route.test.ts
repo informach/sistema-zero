@@ -122,7 +122,7 @@ test('cadastro do convidado recusa outra origem, suporte, injeção de papel e c
   expect((await f.route.POST(request({ ...input, role: 'admin' }))).status).toBe(400)
   expect((await f.route.POST(request({ ...input, password: 'a'.repeat(9000) }))).status).toBe(413)
   expect(f.calls).toHaveLength(0)
-  const support = fixture({ current: { ...user, act: { sub: randomUUID(), mode: 'writable' } } })
+  const support = fixture({ current: { ...user, act: { sub: randomUUID(), mode: 'write' } } })
   expect((await support.route.POST(request())).status).toBe(403)
   expect(support.calls).toHaveLength(0)
 })
