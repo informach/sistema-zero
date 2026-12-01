@@ -143,6 +143,7 @@ describe.skipIf(!target)(
         .db.select()
         .from(canonicalLearnerProfiles)
         .where(eq(canonicalLearnerProfiles.profileId, input.learner.profileId))
+      if (!before) throw new Error('Identidade materializada ausente.')
       expect(await service.initializeLearner(input)).toEqual(first)
       expect(
         await service.initializeLearner({ ...input, operationId: randomUUID() }),
@@ -244,8 +245,9 @@ describe.skipIf(!target)(
         .db.select()
         .from(learnerMaterializationOperations)
         .where(eq(learnerMaterializationOperations.id, input.operationId))
-      expect(completed?.firstPolicyVersion).toBe(1)
-      expect(completed?.completedAt instanceof Date).toBe(true)
+      if (!completed) throw new Error('Checkpoint materializado ausente.')
+      expect(completed.firstPolicyVersion).toBe(1)
+      expect(completed.completedAt instanceof Date).toBe(true)
       await service.initializeLearner(input)
       expect(
         await current()
@@ -350,6 +352,7 @@ describe.skipIf(!target)(
         .db.select()
         .from(kidsJourneyEarned)
         .where(eq(kidsJourneyEarned.userId, input.learner.profileId))
+      if (!before) throw new Error('Projeção pedagógica ausente.')
       await current()
         .db.update(canonicalLearnerProfiles)
         .set({ deletedAt: new Date() })
