@@ -4,7 +4,7 @@ import type { Sql } from 'postgres'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 
 /** Explicitly reviewed owner history; unexpected additions still fail before replay. */
-export const REVIEWED_MEMBERS_MIGRATION_COUNT = 197
+export const REVIEWED_MEMBERS_MIGRATION_COUNT = 199
 
 /** Replays the real owner history in disposable SQL. Historical enum additions need commits. */
 export async function applyMembersHistory(client: Sql, beforeHosting = false) {

@@ -1,10 +1,18 @@
 import type { StudioAiFundingSource } from '@sistemazero/core/ai-credits'
+import {
+  entitlementAccessDefinitions,
+  entitlementAccessIntervals,
+} from './entitlement-access-schema'
 import { entitlementAdminActions } from './entitlement-admin-schema'
 import { financialSourceRefreshClaims } from './financial-refresh-schema'
 import { financialEntitlementSourceHeads } from './financial-source-schema'
 import { studioHostingSourceHeads, studioHostingSourceSnapshots } from './hosting-source-schema'
 import { purchaseFulfillmentContracts } from './purchase-contract-schema'
 
+export {
+  entitlementAccessDefinitions,
+  entitlementAccessIntervals,
+} from './entitlement-access-schema'
 export { entitlementAdminActions } from './entitlement-admin-schema'
 export { financialSourceRefreshClaims } from './financial-refresh-schema'
 export { financialEntitlementSourceHeads } from './financial-source-schema'
@@ -4066,6 +4074,8 @@ export const cenarioPerfisPublicados = members.table(
 )
 
 export const schema = {
+  entitlementAccessDefinitions,
+  entitlementAccessIntervals,
   studioHostingSourceHeads,
   studioHostingSourceSnapshots,
   entitlementAdminActions,
