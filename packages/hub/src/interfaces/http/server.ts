@@ -11,6 +11,7 @@ import { buildErrorResponse } from './error-handler'
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accountDeletionRoutes } from './routes/account-deletion.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
+import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { type AttachmentsRoutesDeps, attachmentsRoutes } from './routes/attachments.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type InstitutionRoutesDeps, institutionRoutes } from './routes/institution.routes'
@@ -27,6 +28,8 @@ export interface HttpDeps {
   env: Env
   logger: Logger
   accountDeletionFence: AccountDeletionFence
+  /** P1-02/A6: par Hub da remoção adulta V2 (só com o Auth configurado). */
+  adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
   /** Probe de readiness (`/readyz`): banco alcançável. */
   readiness: ReadinessProbe
   spaces: SpacesRoutesDeps
@@ -121,6 +124,7 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.admin.internalToken,
       }),
     )
+    .use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
     .use(adminRoutes(deps.admin))
     .use(moderationRoutes(deps.moderation))
     .use(webhooksRoutes(deps.webhooks))
