@@ -17,7 +17,7 @@ import { lockBillingAccount } from './billing-owner-lock'
 import type { Database } from './db'
 import { DrizzleEntitlementRepository } from './entitlement.repository'
 import { entitlementAdminActions } from './entitlement-admin-schema'
-import { reactToFinancialEntitlementAdmin } from './financial-hosting-admin-reaction'
+import { reactToFinancialEntitlementAdmin } from './financial-entitlement-admin-reaction'
 import { invalidateHostingPoliciesAfterAdmin } from './hosting-policy-invalidation'
 import { entitlements } from './schema'
 

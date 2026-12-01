@@ -24,15 +24,22 @@ export interface FinancialSourceApplicationResult<T> {
 type ReadonlyEvidence<T> = T extends object
   ? { readonly [K in keyof T]: ReadonlyEvidence<T[K]> }
   : T
+export interface FinancialRightsNormalization {
+  hosting: { source: HostingSource; sourceVersion: number; status: 'resolved' | 'review' }[]
+  access: {
+    entitlementId: string
+    revision: number
+    licensed: 'resolved' | 'review'
+    manual: 'none' | 'resolved' | 'review'
+  }[]
+}
 export interface FinancialSourceScope extends GrantEntitlementScope {
   /** Verified inside this transaction. Never normalize a mutable request captured by a closure. */
   readonly observation: ReadonlyEvidence<FinancialSourceObservation>
+  /** Courses/tools and hosting, from the same original receipt and private audit in this commit. */
+  normalizeRights(): Promise<FinancialRightsNormalization>
   /** Local projection, same account/SQL transaction and trusted clock as the financial receipt. */
   readonly hosting: {
-    /** Reads and normalizes actual frozen source entitlements in this transaction, never a body. */
-    normalize(): Promise<
-      { source: HostingSource; sourceVersion: number; status: 'resolved' | 'review' }[]
-    >
     project(binding: PublicationBinding): ReturnType<StudioHostingPolicyRepository['resolve']>
   }
 }

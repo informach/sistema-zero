@@ -45,7 +45,7 @@ export class ReceiveFinancialPurchaseService {
       if (!result.offerFound || result.itemsResolved === 0)
         throw new PurchaseContractUnavailableError()
       // This reads the actual frozen rows and writes source heads/outbox in this same transaction.
-      await scope.hosting.normalize()
+      await scope.normalizeRights()
       signal?.throwIfAborted()
       return result
     })

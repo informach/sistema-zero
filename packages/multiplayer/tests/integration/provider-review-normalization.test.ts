@@ -46,6 +46,16 @@ import {
 } from '../../../payments/tests/helpers/native-refund-pipeline'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
+import { sqlRejection } from '../helpers/sql-error'
+
+async function rejection(operation: Promise<unknown>) {
+  try {
+    await operation
+  } catch (error) {
+    return error
+  }
+  throw new Error('Expected the attempted write to reject')
+}
 
 let rig: Awaited<ReturnType<typeof createMultiplayerRig>>,
   members: ReturnType<typeof createDbConnection>,
@@ -261,7 +271,7 @@ async function fixture(
   async function apply(grantFirst = false) {
     return unit.run(await observe(), async (scope) => {
       if (grantFirst) await prepared.apply(scope)
-      const normalized = await scope.hosting.normalize()
+      const normalized = await scope.normalizeRights()
       return { normalized, policy: await scope.hosting.project(binding) }
     })
   }
@@ -414,7 +424,7 @@ test.each([
     }
     await makeUnavailable(f, reason)
     const after = await f.apply()
-    expect(after.value?.normalized[0]?.status).toBe('review')
+    expect(after.value?.normalized.hosting[0]?.status).toBe('review')
     expect(after.value?.policy.multiplayer.allowed).toBe(restore)
     expect(after.value?.policy.individual.allowed).toBe(restore)
     expect(after.value?.policy.multiplayer.effectiveEnd).toBe(restore ? until.toISOString() : null)
@@ -429,8 +439,8 @@ test.each([
     expect(heads[0]?.snapshot.dependencies).toContainEqual({
       kind: 'normalizer',
       id: 'hosting',
-      version: 3,
-      hash: digest('financial-hosting-normalizer-v3'),
+      version: 4,
+      hash: digest('financial-hosting-normalizer-v4-shared-admin-context'),
     })
     const [events] = await rig.db
       .sql`select count(*)::int n from members.hosting_outbox where aggregate_id=${f.accountId}`
@@ -466,7 +476,7 @@ test('unavailability in one source preserves a separately paid source owned by t
   await makeUnavailable(unavailable, 'CAPTURE_LIMIT')
   await independent.apply()
   const result = await unavailable.apply()
-  expect(result.value?.normalized[0]?.status).toBe('review')
+  expect(result.value?.normalized.hosting[0]?.status).toBe('review')
   expect(result.value?.policy.multiplayer.allowed).toBe(true)
   expect(result.value?.policy.multiplayer.effectiveEnd).toBe(
     addUtcCalendarMonths(independent.firstPaidAt, 6).toISOString(),
@@ -482,28 +492,33 @@ test('a current unavailable financial head cannot back a positive proposal even 
   const previous = assertHostingSourceSnapshot(row?.snapshot)
   await makeUnavailable(f, 'CAPTURE_LIMIT')
   const input = await f.observe()
-  // Store the fresh financial receipt without invoking normalization. A separately persisted,
-  // structurally valid positive proposal still must not turn this receipt into money proof.
-  await f.unit.run(input, async () => undefined)
-  await members.db.transaction((tx) =>
-    new DrizzleHostingSourceStore(
-      tx,
-      { accountId: f.accountId, source: previous.definition.source },
-      f.clock,
-    ).write({
-      definition: previous.definition,
-      resolution: previous.resolution,
-      dependencies: previous.dependencies.map((entry) =>
-        entry.kind === 'payments'
-          ? {
-              ...entry,
-              version: input.observation.reference.sourceVersion,
-              hash: input.observation.reference.snapshotHash,
-            }
-          : entry,
-      ),
-    }),
+  expect(await sqlRejection(f.unit.run(input, async () => undefined))).toMatchObject({
+    code: '23503',
+    constraint: 'entitlement_access_head_current_financial_fk',
+  })
+  await f.apply()
+  const forged = await rejection(
+    members.db.transaction((tx) =>
+      new DrizzleHostingSourceStore(
+        tx,
+        { accountId: f.accountId, source: previous.definition.source },
+        f.clock,
+      ).write({
+        definition: previous.definition,
+        resolution: previous.resolution,
+        dependencies: previous.dependencies.map((entry) =>
+          entry.kind === 'payments'
+            ? {
+                ...entry,
+                version: input.observation.reference.sourceVersion,
+                hash: input.observation.reference.snapshotHash,
+              }
+            : entry,
+        ),
+      }),
+    ),
   )
+  expect(forged).toMatchObject({ code: 'HOSTING_SOURCE_CONFLICT' })
   const result = await new DrizzleStudioHostingPolicyRepository(members.db).resolve(
     f.binding,
     f.clock,
@@ -650,7 +665,7 @@ test('review rollback preserves all Members heads and a retry removes the old in
   let failure: unknown
   try {
     await f.unit.run(input, async (scope) => {
-      await scope.hosting.normalize()
+      await scope.normalizeRights()
       await scope.hosting.project(f.binding)
       throw new Error('Controlled rollback')
     })
@@ -710,6 +725,8 @@ test.each([
   [false, 1],
   [true, 2],
   [false, 2],
+  [true, 3],
+  [false, 3],
 ] as const)('a valid old normalizer cannot authorize a reviewed source and cannot overwrite its replacement, positive: %s, version: %s', async (hosting, oldVersion) => {
   const f = await fixture(false, hosting)
   await f.warn()

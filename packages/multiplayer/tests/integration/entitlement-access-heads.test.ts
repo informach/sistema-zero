@@ -241,7 +241,24 @@ async function fixture() {
   }
 }
 
-test('a real first purchase projects the actual frozen receipt; two executors and replay allocate one revision', async () => {
+function reviewInput(f: { proposal: EntitlementAccessProposal }) {
+  const definition = {
+    version: 1,
+    status: 'review',
+    reason: `administrative-history-unresolved-${randomUUID()}`,
+    intervals: [],
+  }
+  const captured = captureEntitlementAccessDefinition(definition),
+    proposal = structuredClone(f.proposal)
+  proposal.licensed = { hash: captured.definitionHash, status: 'review', intervalCount: 0 }
+  proposal.manual = { ...proposal.licensed }
+  proposal.dependencies = proposal.dependencies.map((dep) =>
+    dep.kind === 'admin' ? { ...dep, version: null, hash: '1'.repeat(64) } : dep,
+  )
+  return { definition, proposal, captured }
+}
+
+test('a real first purchase projects its frozen receipt; two more executors replay without another revision', async () => {
   const f = await fixture()
   const results = await Promise.all([f.write(), f.write(other)])
   expect(
@@ -249,7 +266,7 @@ test('a real first purchase projects the actual frozen receipt; two executors an
       .flat()
       .map((entry) => entry.outcome)
       .sort(),
-  ).toEqual(['changed', 'unchanged'])
+  ).toEqual(['unchanged', 'unchanged'])
   const read = await members.db.transaction((tx) =>
     new DrizzleEntitlementAccessStore(tx, f.context, f.clock).readMany([f.row.id]),
   )
@@ -290,7 +307,7 @@ test('foreign owner, product, original snapshot and financial input cannot be pr
     expect(
       await rig.db
         .sql`select 1 from members.entitlement_access_heads where entitlement_id=${f.row.id}`,
-    ).toHaveLength(0)
+    ).toHaveLength(1)
   }
 })
 
@@ -356,7 +373,7 @@ test('the store checks exact sealed pointers and rejects unused definitions befo
   expect(
     await rig.db
       .sql`select 1 from members.entitlement_access_heads where entitlement_id=${f.row.id}`,
-  ).toHaveLength(0)
+  ).toHaveLength(1)
 })
 
 test('normalized history is immutable and a head cannot change owner, skip revision or disappear', async () => {
@@ -375,13 +392,14 @@ test('normalized history is immutable and a head cannot change owner, skip revis
     expect(await sqlRejection(operation)).toMatchObject({ code: '23514' })
 })
 
-test('a failure after the head write rolls back history, definitions and all indexed periods', async () => {
+test('a failure after a changed head preserves the previous receipt and removes the new history and definition', async () => {
   const f = await fixture()
+  const next = reviewInput(f)
   await rejected(
     members.db.transaction(async (tx) => {
       await new DrizzleEntitlementAccessStore(tx, f.context, f.clock).writeAll(
-        [f.proposal],
-        [f.definition],
+        [next.proposal],
+        [next.definition],
       )
       throw new Error('Later financial work failed')
     }),
@@ -389,29 +407,30 @@ test('a failure after the head write rolls back history, definitions and all ind
   for (const table of ['entitlement_access_heads', 'entitlement_access_snapshots'])
     expect(
       await rig.db.sql.unsafe(`select 1 from members.${table} where entitlement_id=$1`, [f.row.id]),
-    ).toHaveLength(0)
+    ).toHaveLength(1)
   expect(
     await rig.db
-      .sql`select 1 from members.entitlement_access_definitions where definition_hash=${f.captured.definitionHash}`,
+      .sql`select 1 from members.entitlement_access_definitions where definition_hash=${next.captured.definitionHash}`,
   ).toHaveLength(0)
   expect(
     await rig.db
-      .sql`select 1 from members.entitlement_access_intervals where definition_hash=${f.captured.definitionHash}`,
+      .sql`select 1 from members.entitlement_access_intervals where definition_hash=${next.captured.definitionHash}`,
   ).toHaveLength(0)
 })
 
 test('an immutable snapshot cannot commit without its head', async () => {
   const f = await fixture()
+  const next = reviewInput(f)
   let history: Record<string, unknown> | undefined
   await rejected(
     members.db.transaction(async (tx) => {
       await new DrizzleEntitlementAccessStore(tx, f.context, f.clock).writeAll(
-        [f.proposal],
-        [f.definition],
+        [next.proposal],
+        [next.definition],
       )
       const rows = await tx.execute<{ value: Record<string, unknown> }>(
         // SQL expression uses the actual stored record, including the full normalized proof.
-        sql`select to_jsonb(s) as value from members.entitlement_access_snapshots s where entitlement_id=${f.row.id}`,
+        sql`select to_jsonb(s) as value from members.entitlement_access_snapshots s where entitlement_id=${f.row.id} and revision=2`,
       )
       history = rows[0]?.value
       throw new Error('Capture uncommitted proof for the missing-head test')
@@ -421,7 +440,7 @@ test('an immutable snapshot cannot commit without its head', async () => {
   expect(
     await sqlRejection(
       members.db.transaction(async (tx) => {
-        await new DrizzleEntitlementAccessDefinitionStore(tx).sealAll([f.definition], f.clock())
+        await new DrizzleEntitlementAccessDefinitionStore(tx).sealAll([next.definition], f.clock())
         await tx.execute(
           sql`insert into members.entitlement_access_snapshots select * from jsonb_populate_record(null::members.entitlement_access_snapshots,${JSON.stringify(history)}::jsonb)`,
         )
@@ -452,7 +471,7 @@ test('a newer real refund cannot commit while leaving the former course projecti
           observation,
           contractHash: f.financial.contractHash,
         },
-        (scope) => scope.hosting.normalize(),
+        async () => {},
       ),
     ),
   ).toMatchObject({ code: '23503', constraint: 'entitlement_access_head_current_financial_fk' })

@@ -377,6 +377,10 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       expect(hosting?.snapshot.resolution.intervals[0]?.endsAt).toBe(
         new Date(paidPeriodEnd).toISOString(),
       )
+      const [licensed] = await rig.db.sql`select i.ends_at from members.entitlement_access_heads h
+        join members.entitlement_access_intervals i on i.definition_hash=h.licensed_definition_hash
+        where h.account_id=${f.grant.userId}`
+      expect(new Date(String(licensed?.ends_at)).getTime()).toBe(paidPeriodEnd + 3 * 86_400_000)
       expect(
         (await f.receiver(members, undefined, 12).execute(f.grant, f.context)).value?.granted,
       ).toBe(0)
@@ -384,6 +388,9 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         .sql`select snapshot,expires_at from members.entitlements where user_id=${f.grant.userId}`
       expect(String(replayed?.expires_at)).toBe(oldDeadline)
       expect(replayed?.snapshot.courseAccessPolicy).toEqual(original?.snapshot.courseAccessPolicy)
+      const [accessRevisions] = await rig.db
+        .sql`select count(*)::int as n from members.entitlement_access_snapshots where account_id=${f.grant.userId}`
+      expect(accessRevisions?.n).toBe(1)
       expect(await f.counts()).toEqual({
         entitlements: 1,
         contracts: 1,
@@ -402,12 +409,9 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
             return real.run(input, (scope) =>
               work({
                 ...scope,
-                hosting: {
-                  ...scope.hosting,
-                  async normalize() {
-                    await scope.hosting.normalize()
-                    throw new Error('controlled-after-source-outbox-failure')
-                  },
+                async normalizeRights() {
+                  await scope.normalizeRights()
+                  throw new Error('controlled-after-source-outbox-failure')
                 },
               }),
             )

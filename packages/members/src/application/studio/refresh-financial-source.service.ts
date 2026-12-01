@@ -60,7 +60,7 @@ export class RefreshFinancialSourceService {
         async (scope) => {
           signal?.throwIfAborted()
           // Read and apply actual stored facts. The RPC cannot submit normalized intervals.
-          await scope.hosting.normalize()
+          await scope.normalizeRights()
           signal?.throwIfAborted()
         },
       )

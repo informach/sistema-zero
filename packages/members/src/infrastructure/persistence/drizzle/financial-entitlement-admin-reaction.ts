@@ -7,7 +7,7 @@ import { and, eq, sql } from 'drizzle-orm'
 import { FinancialSourceConflictError } from '../../../domain/entitlement/financial-source.errors'
 import { HostingSourceUnavailableError } from '../../../domain/studio/hosting-source-state'
 import type { Database } from './db'
-import { normalizeFinancialHosting } from './financial-hosting-normalizer'
+import { normalizeFinancialEntitlementsAndHosting } from './financial-entitlement-normalizer'
 import { assertFinancialSourceHeadRecord } from './financial-source-record'
 import { financialEntitlementSourceHeads as heads } from './financial-source-schema'
 import { DrizzlePurchaseContractRepository } from './purchase-contract.repository'
@@ -64,7 +64,7 @@ export async function reactToFinancialEntitlementAdmin(
   }
   // The old observation remains old. Readers still enforce its absolute lease;
   // a new independent manual intent can be applied without refreshing money.
-  await normalizeFinancialHosting(
+  await normalizeFinancialEntitlementsAndHosting(
     tx,
     { accountId: head.accountId, source, observation, contracts },
     clock,
