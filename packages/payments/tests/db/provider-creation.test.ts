@@ -6,6 +6,8 @@ import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/tes
 import type { CreateSubscriptionCommand } from '../../src/application/create-subscription/create-subscription.command'
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
 import { FirstChargeSetupService } from '../../src/application/create-subscription/first-charge-setup.service'
+import { HandleBoletoNotificationService } from '../../src/application/handle-boleto-notification/handle-boleto-notification.service'
+import { HandleProviderWebhookService } from '../../src/application/handle-provider-webhook/handle-provider-webhook.service'
 import { HandleSubscriptionNotificationService } from '../../src/application/handle-subscription-notification/handle-subscription-notification.service'
 import type { ProcessPaymentCommand } from '../../src/application/process-payment/process-payment.command'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
@@ -307,6 +309,7 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     'CREDIT_CARD',
   ] as const)('real producer retains %s identity after a lost response and reservation cleanup', async (method) => {
     const gateway = new FakePixGateway()
+    let externalId = ''
     const observations: unknown[] = []
     async function inspect(id: string) {
       const actual = await payments.findById(id)
@@ -320,21 +323,21 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
       const create = gateway.createPixCharge.bind(gateway)
       gateway.createPixCharge = async (input) => {
         await inspect(input.paymentId)
-        await create(input)
+        externalId = (await create(input)).providerPaymentId
         throw new Error('Controlled lost reply')
       }
     } else if (method === 'BOLETO') {
       const create = gateway.createBoletoCharge.bind(gateway)
       gateway.createBoletoCharge = async (input) => {
         await inspect(input.paymentId)
-        await create(input)
+        externalId = (await create(input)).providerPaymentId
         throw new Error('Controlled lost reply')
       }
     } else {
       const create = gateway.createCardCharge.bind(gateway)
       gateway.createCardCharge = async (input) => {
         await inspect(input.paymentId)
-        await create(input)
+        externalId = (await create(input)).providerPaymentId
         throw new Error('Controlled lost reply')
       }
     }
@@ -384,6 +387,56 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     expect(gateway.createdCount + gateway.boletoCreatedCount + gateway.cardCreatedCount).toBe(1)
     const [count] = await conn.sql`select count(*)::int n from payments.payments`
     expect(count?.n).toBe(1)
+    const inbox = new DrizzleWebhookInbox(conn.db)
+    const recovery = new RecoverProviderCreationService(payments, subscriptions, gateway)
+    const cycles = new HandleSubscriptionNotificationService(
+      subscriptions,
+      payments,
+      gateway,
+      inbox,
+      silentLogger,
+      undefined,
+      recovery,
+    )
+    const handler = new HandleBoletoNotificationService(
+      payments,
+      gateway,
+      inbox,
+      silentLogger,
+      cycles,
+      recovery,
+    )
+    const pix = new HandleProviderWebhookService(payments, gateway, inbox, silentLogger, recovery)
+    const eventId = method === 'PIX' ? 'controlled-pix-event' : `cobrancas:${externalId}:PAID`
+    await inbox.registerIfNew({
+      provider: 'EFI',
+      eventId,
+      eventType: 'controlled-fixture-claim',
+      payload: {},
+    })
+    gateway.notificationChargeIds = [externalId]
+    if (method === 'PIX') await pix.execute({ items: [{ txid: externalId, endToEndId: eventId }] })
+    else
+      expect(await handler.execute({ token: 'controlled-token' })).toEqual({
+        kind: 'RETRY',
+        reason: 'EVENT_BUSY',
+      })
+    expect(await inbox.isProcessed('EFI', eventId)).toBe(false)
+    expect((await payments.findById(first.id))?.status).toBe('PENDING')
+    await conn.sql`update payments.webhook_events set payload = jsonb_set(payload, '{__processingStartedAt}', '"2020-01-01T00:00:00.000Z"'::jsonb) where provider='EFI' and provider_event_id=${eventId}`
+    for (let repeat = 0; repeat < 2; repeat++) {
+      if (method === 'PIX')
+        await pix.execute({ items: [{ txid: externalId, endToEndId: eventId }] })
+      else
+        expect(await handler.execute({ token: 'controlled-token' })).toEqual({ kind: 'COMPLETE' })
+    }
+    expect(await inbox.isProcessed('EFI', eventId)).toBe(true)
+    expect((await payments.findById(first.id))?.status).toBe('PAID')
+    expect((await payments.findById(first.id))?.providerCreation?.state).toBe('CONFIRMED')
+    expect(gateway.createdCount + gateway.boletoCreatedCount + gateway.cardCreatedCount).toBe(1)
+    const [events] =
+      await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+    expect(events?.n).toBe(1)
   })
 
   test('concurrent asynchronous claims exclude sync and uncertain legacy rows, and cannot resume after a crash', async () => {
@@ -1018,6 +1071,75 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     expect(f.gateway.subscriptionCreatedCount).toBe(1)
     const [count] = await conn.sql`select count(*)::int n from payments.subscriptions`
     expect(count?.n).toBe(1)
+  })
+
+  test('lost subscription response is recovered by parent and cycle notifications with one SQL ledger entry', async () => {
+    const f = normalSubscription()
+    const create = f.gateway.createCardSubscription.bind(f.gateway)
+    let providerId = '',
+      chargeId = ''
+    f.gateway.createCardSubscription = async (input) => {
+      const actual = await create(input)
+      providerId = actual.providerSubscriptionId
+      chargeId = actual.firstChargeId!
+      f.gateway.creationSubscriptionObservations.set(providerId, {
+        providerSubscriptionId: providerId,
+        localReference: input.subscriptionId,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: input.amount.amountInCents,
+        status: actual.status,
+        planId: input.planId,
+        intervalMonths: 1,
+        repeats: null,
+      })
+      throw new Error('Controlled lost provider reply')
+    }
+    const view = await f.service.execute(f.command)
+    const inbox = new DrizzleWebhookInbox(conn.db)
+    const recovery = new RecoverProviderCreationService(payments, subscriptions, f.gateway)
+    const cycles = new HandleSubscriptionNotificationService(
+      subscriptions,
+      payments,
+      f.gateway,
+      inbox,
+      silentLogger,
+      undefined,
+      recovery,
+    )
+    const handler = new HandleBoletoNotificationService(
+      payments,
+      f.gateway,
+      inbox,
+      silentLogger,
+      cycles,
+      recovery,
+    )
+    f.gateway.getNotification = async () => ({
+      chargeIds: [],
+      entries: [],
+      subscriptions: [{ subscriptionId: providerId }],
+    })
+    expect(await handler.execute({ token: 'controlled-token' })).toEqual({ kind: 'COMPLETE' })
+    expect((await subscriptions.findById(view.id))?.status).toBe('PENDING')
+    expect((await subscriptions.findById(view.id))?.cyclesCompleted).toBe(0)
+    f.gateway.getNotification = async () => ({
+      chargeIds: [chargeId],
+      entries: [{ chargeId, subscriptionId: providerId }],
+    })
+    for (let repeat = 0; repeat < 2; repeat++)
+      expect(await handler.execute({ token: 'controlled-token' })).toEqual({ kind: 'COMPLETE' })
+    expect((await subscriptions.findById(view.id))?.cyclesCompleted).toBe(1)
+    expect((await subscriptions.findById(view.id))?.firstChargePricing).toBeNull()
+    const journal = new DrizzleFinancialSourceJournal(conn.db)
+    const facts = (await journal.observe({ kind: 'subscription', id: view.id }, 'funnel')).snapshot
+      .facts
+    expect(facts.captures).toHaveLength(1)
+    expect(facts.captures[0]?.ledgerConfirmed).toBe(true)
+    expect(f.gateway.subscriptionCreatedCount).toBe(1)
+    const [events] =
+      await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+    expect(events?.n).toBe(1)
   })
 
   test('normal confirmed creation preserves the actual child and ledger in financial evidence', async () => {

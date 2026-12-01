@@ -97,6 +97,15 @@ export class DrizzleWebhookInbox implements WebhookInbox {
       .where(and(eq(webhookEvents.provider, provider), eq(webhookEvents.providerEventId, eventId)))
   }
 
+  async isProcessed(provider: string, eventId: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ processedAt: webhookEvents.processedAt })
+      .from(webhookEvents)
+      .where(and(eq(webhookEvents.provider, provider), eq(webhookEvents.providerEventId, eventId)))
+      .limit(1)
+    return row?.processedAt != null
+  }
+
   /**
    * Retenção: remove eventos já processados mais antigos que `olderThan`. Linhas
    * não processadas (reprocessáveis) nunca são tocadas. Retorna quantas removeu.

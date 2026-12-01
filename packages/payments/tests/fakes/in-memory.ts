@@ -814,6 +814,9 @@ export class InMemoryWebhookInbox implements WebhookInbox {
   async markProcessed(provider: string, eventId: string): Promise<void> {
     this.processed.set(`${provider}:${eventId}`, true)
   }
+  async isProcessed(provider: string, eventId: string): Promise<boolean> {
+    return this.processed.get(`${provider}:${eventId}`) === true
+  }
 }
 
 /** Repositório de assinaturas em memória (espelha o de pagamento). */

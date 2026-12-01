@@ -217,14 +217,16 @@ export function createApplication(env: Env): Application {
     pixKey: env.EFI_PIX_KEY,
   })
 
+  const creationRecovery = new RecoverProviderCreationService(payments, subscriptions, gateway)
   const handleSubscriptionNotification = new HandleSubscriptionNotificationService(
     subscriptions,
     payments,
     gateway,
     webhookInbox,
     logger,
+    undefined,
+    creationRecovery,
   )
-  const creationRecovery = new RecoverProviderCreationService(payments, subscriptions, gateway)
   const reconciliationWorker = new ReconciliationWorker(payments, gateway, logger, {
     creationRecovery,
     intervalMs: env.RECONCILE_INTERVAL_MS,
@@ -416,6 +418,7 @@ export function createApplication(env: Env): Application {
     webhookInbox,
     logger,
     handleSubscriptionNotification,
+    creationRecovery,
   )
 
   // Rede de segurança das RENOVAÇÕES: descobre na Efí o ciclo pago que nunca virou

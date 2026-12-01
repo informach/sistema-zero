@@ -37,7 +37,10 @@ export class RecoverProviderCreationService {
   ) {}
 
   /** An authenticated notification supplies only the external ID. A missing token reference is never guessed. */
-  async recoverNotifiedCharge(chargeId: string): Promise<CreationRecoveryResult> {
+  async recoverNotifiedCharge(
+    chargeId: string,
+    expectedLocalReference?: string,
+  ): Promise<CreationRecoveryResult> {
     const attached = await this.payments.findByProviderPaymentId(this.provider.provider, chargeId)
     if (attached) return { kind: 'ALREADY_BOUND', sourceId: attached.id }
     const proof = await this.provider.observeInvoiceCharge(chargeId).catch((error) => {
@@ -49,12 +52,15 @@ export class RecoverProviderCreationService {
       return review('PROVIDER_MISMATCH')
     if (!proof.localReference || !localId.test(proof.localReference))
       return review('SOURCE_MISSING')
+    if (expectedLocalReference !== undefined && proof.localReference !== expectedLocalReference)
+      return review('PROVIDER_MISMATCH')
     // The first GET discovers a candidate only. Association performs its own fresh GET and all source checks.
     return this.recoverCharge({ kind: 'COBRANCAS', chargeId, localReference: proof.localReference })
   }
 
   async recoverNotifiedSubscription(
     providerSubscriptionId: string,
+    expectedLocalReference?: string,
   ): Promise<CreationRecoveryResult> {
     const attached = await this.subscriptions.findByProviderSubscriptionId(
       this.provider.provider,
@@ -71,6 +77,8 @@ export class RecoverProviderCreationService {
     if (proof.providerSubscriptionId !== providerSubscriptionId) return review('PROVIDER_MISMATCH')
     if (!proof.localReference || !localId.test(proof.localReference))
       return review('SOURCE_MISSING')
+    if (expectedLocalReference !== undefined && proof.localReference !== expectedLocalReference)
+      return review('PROVIDER_MISMATCH')
     return this.recoverSubscription({
       providerSubscriptionId,
       localReference: proof.localReference,

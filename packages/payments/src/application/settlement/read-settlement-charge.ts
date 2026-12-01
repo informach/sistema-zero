@@ -2,6 +2,7 @@ import type { ProviderCharge } from '../../domain/ports/payment-gateway.port'
 import {
   ProviderCreationEvidenceError,
   type ProviderCreationReader,
+  ProviderObservationExpiredError,
 } from '../../domain/ports/provider-creation-observation'
 
 /** A new source cannot turn a missing payment instant into markPaid(undefined). */
@@ -12,10 +13,9 @@ export async function readSettlementCharge(
   const started = Date.now()
   const proof = await provider.observeCreatedCharge(input)
   const elapsed = Date.now() - started
+  if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= 15_000)
+    throw new ProviderObservationExpiredError()
   if (
-    !Number.isFinite(elapsed) ||
-    elapsed < 0 ||
-    elapsed >= 15_000 ||
     proof.providerPaymentId !== input.id ||
     proof.method !== input.method ||
     proof.currency !== 'BRL' ||

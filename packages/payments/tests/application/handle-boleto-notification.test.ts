@@ -69,6 +69,17 @@ describe('HandleBoletoNotificationService', () => {
     paymentId = view.id
     chargeId = (await repo.findById(paymentId))!.providerPaymentId as string
     gateway.notificationChargeIds = [chargeId]
+    gateway.observeCreatedCharge = async (input) => {
+      const proof = gateway.creationChargeObservations.get(input.id)
+      if (!proof) throw new Error('No created fixture invoice')
+      const actual = await gateway.getBoletoCharge(input.id)
+      return {
+        ...proof,
+        status: actual.status,
+        amountInCents: actual.amountInCents,
+        paidAt: actual.paidAt ?? null,
+      }
+    }
   })
 
   test('token resolve → boleto pago confirma o pagamento', async () => {

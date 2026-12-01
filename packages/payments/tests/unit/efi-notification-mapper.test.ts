@@ -37,6 +37,24 @@ test('documented notification keeps parent and child candidates without trusting
   expect(JSON.stringify(result)).not.toContain('99999')
 })
 
+test('parent and invoice local references retain their own scopes', () => {
+  const childReference = 'c73280a9-7ddd-457a-82c3-d65283171237'
+  const result = parseProviderNotification({
+    data: [
+      { type: 'subscription', identifiers: { subscription_id: 81 }, custom_id: localReference },
+      {
+        type: 'subscription_charge',
+        identifiers: { subscription_id: 81, charge_id: 391 },
+        custom_id: childReference,
+      },
+    ],
+  })
+  expect(result.subscriptions).toEqual([{ subscriptionId: '81', localReference }])
+  expect(result.entries).toEqual([
+    { chargeId: '391', subscriptionId: '81', localReference: childReference },
+  ])
+})
+
 test('a subscription-only token retains the actual parent identity without inventing a charge', () => {
   const result = parseProviderNotification({
     data: [
@@ -52,6 +70,7 @@ test('conflicting history is explicit, never resolved by first or last entry', (
   const data = [
     { identifiers: { subscription_id: 81, charge_id: 391 }, custom_id: localReference },
     { identifiers: { subscription_id: 82, charge_id: 391 }, custom_id: localReference },
+    { identifiers: { subscription_id: 81 }, custom_id: localReference },
     { identifiers: { subscription_id: 81 }, custom_id: 'another-reference' },
   ]
   for (const values of [data, data.toReversed()]) {

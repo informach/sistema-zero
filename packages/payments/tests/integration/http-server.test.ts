@@ -1529,6 +1529,10 @@ describe('HTTP server', () => {
     const chargeId = (await repo.findById(id))!.providerPaymentId as string
     gateway.notificationChargeIds = [chargeId]
     gateway.cardStatus = 'PAID'
+    const observed = gateway.creationChargeObservations.get(chargeId)
+    if (!observed) throw new Error('Missing created fixture charge')
+    observed.status = 'PAID'
+    observed.paidAt = new Date()
 
     const notifBody = JSON.stringify({ notification: 'token-card' })
     const res = await app.handle(

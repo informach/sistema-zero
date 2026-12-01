@@ -1,12 +1,21 @@
 import { TooManyRequestsError } from '@sistemazero/core/http'
+import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import type {
   PaymentGateway,
   ProviderNotificationEntry,
 } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
+import type { NotificationResult } from '../../domain/ports/provider-notification-queue.port'
 import type { WebhookInbox } from '../../domain/ports/webhook-inbox.port'
 import type { Logger } from '../../infrastructure/logging/logger'
 import type { HandleSubscriptionNotificationService } from '../handle-subscription-notification/handle-subscription-notification.service'
+import {
+  combineNotificationOutcomes,
+  creationNotificationOutcome,
+  notificationFailure,
+} from '../provider-notification-outcome'
+import type { RecoverProviderCreationService } from '../recover-provider-creation/recover-provider-creation.service'
+import { readSettlementCharge } from '../settlement/read-settlement-charge'
 
 export interface HandleBoletoNotificationInput {
   /** Token que a Efí POSTa ao `notification_url` (resolvido na fonte). */
@@ -31,8 +40,9 @@ const MAX_CHARGES_PER_NOTIFICATION = 100
  *    4. confere o valor pago contra o valor local (defesa em profundidade);
  *    5. transiciona o pagamento (PAID/EXPIRED/FAILED) de forma segura.
  *
- * O handler de assinatura é **opcional**: um deploy sem recorrência não o injeta e
- * eventuais ciclos caem no caminho avulso (no-op até existir o pagamento).
+ * O resultado distingue conclusão, nova tentativa e conferência. Ciclo conhecido
+ * pelo vínculo local segue o handler canônico mesmo sem pai no token. Ausência
+ * desse handler conserva conferência, sem confirmar o ciclo pelo caminho avulso.
  */
 export class HandleBoletoNotificationService {
   constructor(
@@ -41,59 +51,126 @@ export class HandleBoletoNotificationService {
     private readonly inbox: WebhookInbox,
     private readonly logger: Logger,
     private readonly subscriptions?: HandleSubscriptionNotificationService,
+    private readonly creationRecovery?: Pick<
+      RecoverProviderCreationService,
+      'recoverNotifiedCharge'
+    >,
   ) {}
 
-  async execute(input: HandleBoletoNotificationInput): Promise<void> {
+  async execute(input: HandleBoletoNotificationInput): Promise<NotificationResult> {
     const notification = await this.gateway.getNotification(input.token)
     // Prefere `entries` (carrega a assinatura-pai); cai em `chargeIds` p/ compat.
     const all: ProviderNotificationEntry[] =
       notification.entries && notification.entries.length > 0
         ? notification.entries
         : notification.chargeIds.map((chargeId) => ({ chargeId }))
-    if (all.length > MAX_CHARGES_PER_NOTIFICATION) {
+    const parents = notification.subscriptions ?? []
+    if (all.length + parents.length > MAX_CHARGES_PER_NOTIFICATION) {
       this.logger.warn('cobrancas.notification.too_many_entries', {
-        received: all.length,
+        received: all.length + parents.length,
         max: MAX_CHARGES_PER_NOTIFICATION,
       })
       throw new TooManyRequestsError()
     }
+    if (all.length === 0 && parents.length === 0)
+      return { kind: 'RETRY', reason: 'SOURCE_NOT_READY' }
+    const results: NotificationResult[] = []
+    const blockedParents = new Map<string, NotificationResult>()
+    for (const parent of parents) {
+      let result: NotificationResult
+      try {
+        result = this.subscriptions
+          ? await this.subscriptions.handleParentNotification(parent)
+          : { kind: 'REVIEW', reason: 'SUBSCRIPTION_HANDLER_UNAVAILABLE' }
+      } catch (error) {
+        result = notificationFailure(error)
+      }
+      results.push(result)
+      if (result.kind !== 'COMPLETE') blockedParents.set(parent.subscriptionId, result)
+    }
     for (const entry of all) {
       // Isolamento por cobrança: um erro não derruba o lote nem consome o dedupe.
       try {
-        if (entry.subscriptionId && this.subscriptions) {
-          await this.subscriptions.handleCycle({
-            subscriptionId: entry.subscriptionId,
-            chargeId: entry.chargeId,
-          })
+        const blocked = entry.subscriptionId ? blockedParents.get(entry.subscriptionId) : undefined
+        if (blocked) {
+          results.push(blocked)
+          continue
+        }
+        if (entry.subscriptionId) {
+          results.push(
+            this.subscriptions
+              ? await this.subscriptions.handleNotificationCycle({
+                  subscriptionId: entry.subscriptionId,
+                  chargeId: entry.chargeId,
+                  referenceConflict: entry.referenceConflict,
+                })
+              : { kind: 'REVIEW', reason: 'SUBSCRIPTION_HANDLER_UNAVAILABLE' },
+          )
         } else {
-          await this.handleCharge(entry.chargeId)
+          results.push(await this.handleCharge(entry))
         }
       } catch (error) {
         this.logger.error('cobrancas.notification.item_failed', {
           chargeId: entry.chargeId,
           subscriptionId: entry.subscriptionId,
-          error: error instanceof Error ? error.message : String(error),
+          errorName: error instanceof Error ? error.name : 'UnknownError',
         })
+        results.push(notificationFailure(error))
       }
     }
+    return combineNotificationOutcomes(results)
   }
 
-  private async handleCharge(chargeId: string): Promise<void> {
+  private async handleCharge(entry: ProviderNotificationEntry): Promise<NotificationResult> {
+    const { chargeId } = entry
     // Localiza o pagamento ANTES de consultar, para escolher o endpoint certo por
     // método (boleto e cartão divergem no mapeamento de status: `approved` é
     // PENDING no boleto e PAID no cartão).
-    const payment = await this.payments.findByProviderPaymentId(this.gateway.provider, chargeId)
+    let payment = await this.payments.findByProviderPaymentId(this.gateway.provider, chargeId)
     if (!payment) {
-      // No modo assíncrono o charge_id pode ainda não ter sido persistido — reprocessável.
-      this.logger.warn('cobrancas.notification.payment_not_found', { chargeId })
-      return
+      if (entry.referenceConflict) return { kind: 'REVIEW', reason: 'REFERENCE_CONFLICT' }
+      if (!this.creationRecovery) return { kind: 'REVIEW', reason: 'SOURCE_MISSING' }
+      const recovered = await this.creationRecovery.recoverNotifiedCharge(
+        chargeId,
+        entry.localReference,
+      )
+      if (recovered.kind === 'REVIEW') return creationNotificationOutcome(recovered)
+      payment = await this.payments.findById(recovered.sourceId)
+      if (!payment?.providerPaymentId || payment.providerPaymentId !== chargeId)
+        return { kind: 'RETRY', reason: 'SOURCE_CHANGED' }
     }
+    if (payment.subscriptionId)
+      return this.subscriptions
+        ? this.subscriptions.handleNotificationCycle({
+            chargeId,
+            referenceConflict: entry.referenceConflict,
+          })
+        : { kind: 'REVIEW', reason: 'SUBSCRIPTION_HANDLER_UNAVAILABLE' }
+    if (payment.method.type === 'PIX') return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
 
     // Re-consulta na fonte da verdade conforme o método.
     const charge =
-      payment.method.type === 'CREDIT_CARD'
-        ? await this.gateway.getCardCharge(chargeId)
-        : await this.gateway.getBoletoCharge(chargeId)
+      payment.providerCreation || readPurchaseContractReference(payment.metadata)
+        ? await readSettlementCharge(this.gateway, { method: payment.method.type, id: chargeId })
+        : payment.method.type === 'CREDIT_CARD'
+          ? await this.gateway.getCardCharge(chargeId)
+          : await this.gateway.getBoletoCharge(chargeId)
+    if (charge.providerPaymentId !== chargeId)
+      return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
+    if (payment.status === 'REFUNDED') return { kind: 'COMPLETE' }
+    if (charge.status === 'REFUNDED') return { kind: 'REVIEW', reason: 'REFUND_REQUIRES_REVIEW' }
+    if ((charge.status === 'FAILED' || charge.status === 'EXPIRED') && payment.status === 'PAID')
+      return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
+    if (charge.status === 'PAID' && charge.amountInCents !== payment.amount.amountInCents) {
+      if (
+        payment.flagAmountMismatch({
+          expectedInCents: payment.amount.amountInCents,
+          paidInCents: charge.amountInCents,
+        })
+      )
+        await this.payments.save(payment)
+      return { kind: 'REVIEW', reason: 'AMOUNT_MISMATCH' }
+    }
 
     // Dedupe por (cobrança + status): o token só é consumido em markProcessed →
     // falha no meio NÃO descarta a reentrega. Status diferentes reprocessam.
@@ -106,40 +183,14 @@ export class HandleBoletoNotificationService {
     })
     if (!isNew) {
       this.logger.info('cobrancas.notification.duplicate_ignored', { eventId })
-      return
+      if (!(await this.inbox.isProcessed(this.gateway.provider, eventId)))
+        return { kind: 'RETRY', reason: 'EVENT_BUSY' }
+      return charge.status === 'PAID' && payment.status !== 'PAID'
+        ? { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
+        : { kind: 'COMPLETE' }
     }
 
     if (charge.status === 'PAID') {
-      // Defesa em profundidade: o valor pago tem que bater com o cobrado.
-      if (charge.amountInCents !== payment.amount.amountInCents) {
-        // Mismatch determinístico → consome o dedupe p/ não reprocessar a cada
-        // reentrega. Log ERROR alertável; pagamento fica PENDING (revisão manual).
-        this.logger.error('cobrancas.notification.amount_mismatch', {
-          paymentId: payment.id,
-          chargeId,
-          expected: payment.amount.amountInCents.toString(),
-          got: charge.amountInCents.toString(),
-        })
-        // Flag durável (contador no /metrics + revisão no admin). Best-effort:
-        // o consumo do dedupe não pode depender do save (mismatch determinístico).
-        try {
-          if (
-            payment.flagAmountMismatch({
-              expectedInCents: payment.amount.amountInCents,
-              paidInCents: charge.amountInCents,
-            })
-          ) {
-            await this.payments.save(payment)
-          }
-        } catch (error) {
-          this.logger.warn('cobrancas.notification.amount_mismatch_flag_failed', {
-            paymentId: payment.id,
-            error: error instanceof Error ? error.message : String(error),
-          })
-        }
-        await this.inbox.markProcessed(this.gateway.provider, eventId)
-        return
-      }
       payment.markPaid(charge.paidAt)
     } else if (charge.status === 'EXPIRED' && payment.status === 'PENDING') {
       payment.markExpired()
@@ -152,7 +203,8 @@ export class HandleBoletoNotificationService {
         chargeStatus: charge.status,
         paymentStatus: payment.status,
       })
-      return
+      await this.inbox.markProcessed(this.gateway.provider, eventId)
+      return { kind: 'COMPLETE' }
     }
 
     await this.payments.save(payment)
@@ -162,5 +214,6 @@ export class HandleBoletoNotificationService {
       chargeId,
       status: payment.status,
     })
+    return { kind: 'COMPLETE' }
   }
 }

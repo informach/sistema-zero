@@ -60,7 +60,8 @@ export function parseProviderNotification(raw: unknown): ProviderNotification {
       return invalid()
     if (subscriptionId) {
       const refs = parents.get(subscriptionId) ?? new Set<string>()
-      if (localReference) refs.add(localReference)
+      // Invoice metadata is not the subscription's own identity reference.
+      if (localReference && !chargeId) refs.add(localReference)
       parents.set(subscriptionId, refs)
     }
     if (!chargeId) continue

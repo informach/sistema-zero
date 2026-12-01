@@ -3,12 +3,15 @@ import type { BillingPeriod, SubscriptionCycleAccess } from '@sistemazero/core/b
 import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import type { PaymentGateway, ProviderChargeStatus } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
+import type { NotificationResult } from '../../domain/ports/provider-notification-queue.port'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import type { WebhookInbox } from '../../domain/ports/webhook-inbox.port'
 import { ValidationError } from '../../domain/shared/errors'
 import { Money } from '../../domain/value-objects/money'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
+import { creationNotificationOutcome } from '../provider-notification-outcome'
+import type { RecoverProviderCreationService } from '../recover-provider-creation/recover-provider-creation.service'
 import { readSettlementCharge } from '../settlement/read-settlement-charge'
 import { buildCyclePayment } from '../subscription/cycle-payment'
 import { subscriptionCycleAccess } from '../subscription-recovery/subscription-period'
@@ -32,7 +35,100 @@ export class HandleSubscriptionNotificationService {
     private readonly inbox: WebhookInbox,
     private readonly logger: Logger,
     private readonly clock: () => Date = () => new Date(),
+    private readonly creationRecovery?: Pick<
+      RecoverProviderCreationService,
+      'recoverNotifiedSubscription'
+    >,
   ) {}
+
+  async handleParentNotification(input: {
+    subscriptionId: string
+    referenceConflict?: true
+    localReference?: string
+  }): Promise<NotificationResult> {
+    const known = await this.subscriptions.findByProviderSubscriptionId(
+      this.gateway.provider,
+      input.subscriptionId,
+    )
+    if (known) return { kind: 'COMPLETE' }
+    if (input.referenceConflict) return { kind: 'REVIEW', reason: 'REFERENCE_CONFLICT' }
+    if (!this.creationRecovery)
+      return { kind: 'REVIEW', reason: 'SUBSCRIPTION_HANDLER_UNAVAILABLE' }
+    return creationNotificationOutcome(
+      await this.creationRecovery.recoverNotifiedSubscription(
+        input.subscriptionId,
+        input.localReference,
+      ),
+    )
+  }
+
+  /** Queue disposition around the same canonical cycle settlement; never bypass the parent ledger. */
+  async handleNotificationCycle(input: {
+    chargeId: string
+    subscriptionId?: string
+    referenceConflict?: true
+  }): Promise<NotificationResult> {
+    const known = await this.payments.findByProviderPaymentId(this.gateway.provider, input.chargeId)
+    if (known && !known.subscriptionId) return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
+    let parent = known?.subscriptionId
+      ? await this.subscriptions.findById(known.subscriptionId)
+      : input.subscriptionId
+        ? await this.subscriptions.findByProviderSubscriptionId(
+            this.gateway.provider,
+            input.subscriptionId,
+          )
+        : null
+    if (!known && input.referenceConflict) return { kind: 'REVIEW', reason: 'REFERENCE_CONFLICT' }
+    if (!parent && input.subscriptionId) {
+      const result = await this.handleParentNotification({
+        subscriptionId: input.subscriptionId,
+        referenceConflict: input.referenceConflict,
+      })
+      if (result.kind !== 'COMPLETE') return result
+      parent = await this.subscriptions.findByProviderSubscriptionId(
+        this.gateway.provider,
+        input.subscriptionId,
+      )
+    }
+    if (!parent?.providerSubscriptionId) return { kind: 'REVIEW', reason: 'SOURCE_MISSING' }
+    if (
+      parent.provider !== this.gateway.provider ||
+      (input.subscriptionId && input.subscriptionId !== parent.providerSubscriptionId) ||
+      (known &&
+        (known.consumerId !== parent.consumerId ||
+          known.subscriptionId !== parent.id ||
+          known.method.type !== 'CREDIT_CARD'))
+    )
+      return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
+    if (known?.status === 'REFUNDED') return { kind: 'COMPLETE' }
+    const observation = await this.reconcileCycle({
+      subscriptionId: parent.providerSubscriptionId,
+      chargeId: input.chargeId,
+    })
+    if (!observation) return { kind: 'RETRY', reason: 'SOURCE_CHANGED' }
+    if (
+      observation.status === 'PAID' &&
+      observation.amountInCents !== parent.chargeAmount(input.chargeId).amountInCents
+    )
+      return { kind: 'REVIEW', reason: 'AMOUNT_MISMATCH' }
+    const actual = await this.payments.findByProviderPaymentId(
+      this.gateway.provider,
+      input.chargeId,
+    )
+    if (observation.status === 'REFUNDED' && actual?.status !== 'REFUNDED')
+      return { kind: 'REVIEW', reason: 'REFUND_REQUIRES_REVIEW' }
+    const eventId = `sub:${parent.providerSubscriptionId}:charge:${input.chargeId}:${observation.status}`
+    if (!(await this.inbox.isProcessed(this.gateway.provider, eventId)))
+      return { kind: 'RETRY', reason: 'EVENT_BUSY' }
+    if (observation.status === 'PAID' && actual?.status !== 'PAID' && actual?.status !== 'REFUNDED')
+      return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
+    if (
+      (observation.status === 'FAILED' || observation.status === 'EXPIRED') &&
+      actual?.status === 'PAID'
+    )
+      return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
+    return { kind: 'COMPLETE' }
+  }
 
   async handleCycle(input: { subscriptionId: string; chargeId: string }): Promise<void> {
     await this.reconcileCycle(input)
@@ -237,7 +333,6 @@ export class HandleSubscriptionNotificationService {
       if (charge.status === 'PAID') {
         if (charge.amountInCents !== chargeAmount.amountInCents) {
           this.logAmountMismatch(subscription.id, chargeId, subscription, charge)
-          await this.inbox.markProcessed(this.gateway.provider, eventId)
           return observation
         }
         existing.confirmSubscriptionChargePaid({
@@ -267,9 +362,8 @@ export class HandleSubscriptionNotificationService {
     } else {
       // 1ª vez que vemos esta cobrança: cria o pagamento-ciclo.
       if (charge.status === 'PAID' && charge.amountInCents !== chargeAmount.amountInCents) {
-        // Mismatch determinístico → consome o dedupe e NÃO cria a linha (revisão manual).
+        // Keep the unresolved receipt available for a later, fresh administrative review.
         this.logAmountMismatch(subscription.id, chargeId, subscription, charge)
-        await this.inbox.markProcessed(this.gateway.provider, eventId)
         return observation
       }
       const cyclePayment = buildCyclePayment({

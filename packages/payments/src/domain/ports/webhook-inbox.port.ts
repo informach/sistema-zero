@@ -19,4 +19,6 @@ export interface WebhookInbox {
   }): Promise<boolean>
 
   markProcessed(provider: string, eventId: string): Promise<void>
+  /** A busy reservation is not a completed receipt. */
+  isProcessed(provider: string, eventId: string): Promise<boolean>
 }

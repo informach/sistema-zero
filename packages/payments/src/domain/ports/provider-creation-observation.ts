@@ -10,6 +10,13 @@ export class ProviderCreationEvidenceError extends DomainError {
   }
 }
 
+export class ProviderObservationExpiredError extends DomainError {
+  readonly code = 'PROVIDER_OBSERVATION_EXPIRED'
+  constructor() {
+    super('A conferência na operadora venceu. É necessário consultar novamente.')
+  }
+}
+
 export interface ProviderCreationReader {
   readonly provider: string
   pixCreationReference(paymentId: string): string

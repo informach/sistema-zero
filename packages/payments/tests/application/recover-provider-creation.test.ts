@@ -294,6 +294,20 @@ test.each([
   expect(f.gateway.boletoCreatedCount + f.gateway.cardCreatedCount).toBe(0)
 })
 
+test('a reference already present in the authenticated token must match the current discovered source', async () => {
+  const f = await fixture('BOLETO')
+  expect(
+    await f.service.recoverNotifiedCharge(f.proof.providerPaymentId, crypto.randomUUID()),
+  ).toEqual({ kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' })
+  expect((await f.payments.findById(f.payment.id))?.providerPaymentId).toBeNull()
+  const s = await subscriptionFixture()
+  expect(await s.service.recoverNotifiedSubscription('81', crypto.randomUUID())).toEqual({
+    kind: 'REVIEW',
+    reason: 'PROVIDER_MISMATCH',
+  })
+  expect((await s.subscriptions.findById(s.subscription.id))?.providerSubscriptionId).toBeNull()
+})
+
 test('charge candidate discovery does not replace its fresh association proof', async () => {
   const f = await fixture('BOLETO')
   const discover = f.gateway.observeInvoiceCharge.bind(f.gateway)
