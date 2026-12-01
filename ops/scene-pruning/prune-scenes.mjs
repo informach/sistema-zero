@@ -235,6 +235,23 @@ for (const path of files) {
       edit(n, '', 'retired-control-family'); return
     }
     if (ts.isArrayLiteralExpression(n)) {
+      if (path.endsWith('/learning.dtos.ts') && ts.isCallExpression(n.parent) && text(n.parent.expression) === 't.Union' && ts.isVariableDeclaration(n.parent.parent) && n.parent.parent.name.getText(tree) === 'SceneActionSchema') {
+        for (const element of n.elements) {
+          if (!ts.isCallExpression(element) || text(element.expression) !== 't.Object' || !ts.isObjectLiteralExpression(element.arguments[0])) continue
+          const discriminant = element.arguments[0].properties.find(p => ts.isPropertyAssignment(p) && text(p.name) === 'type')
+          const types = new Set()
+          function literals(node) {
+            if (ts.isCallExpression(node) && text(node.expression) === 't.Literal' && string(node.arguments[0])) types.add(string(node.arguments[0]))
+            ts.forEachChild(node, literals)
+          }
+          if (discriminant) literals(discriminant.initializer)
+          if (!types.size || [...types].some(type => !retiredActionTypes.has(type))) continue
+          let end = element.end
+          while (/\s/.test(source[end] ?? '')) end++
+          if (source[end] === ',') end++
+          edits.push({ start: element.getFullStart(), end, replacement: '', kind: 'retired-http-action-schema' })
+        }
+      }
       let parent = n.parent, typedScenes = false
       while (ts.isParenthesizedExpression(parent) || ts.isAsExpression(parent) || ts.isSatisfiesExpression(parent)) {
         if (parent.type && /\bSceneId\b/.test(text(parent.type))) typedScenes = true

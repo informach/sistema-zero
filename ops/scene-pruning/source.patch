@@ -87211,7 +87211,7 @@ index 0844b2223..f1bc49d0d 100644
                      <option value="moedas-igual">Moedas: igual ou pelo menos</option>
                      <option value="moedas-volta">Moedas: voltar ao lugar na ilha</option>
 diff --git a/packages/admin/src/components/editor/scene-action-editor.tsx b/packages/admin/src/components/editor/scene-action-editor.tsx
-index d4fd10703..8fab64626 100644
+index d4fd10703..0fa2cd2ec 100644
 --- a/packages/admin/src/components/editor/scene-action-editor.tsx
 +++ b/packages/admin/src/components/editor/scene-action-editor.tsx
 @@ -7,7 +7,6 @@ import {
@@ -87222,7 +87222,21 @@ index d4fd10703..8fab64626 100644
    SCENE_LIMITS,
    SCENE_PORTS,
    type SceneAction,
-@@ -177,38 +176,18 @@ const TODAS: { label: string; value: SceneAction }[] = [
+@@ -32,13 +31,6 @@ const PORTAS: Record<ScenePort, string> = {
+   restart: 'Recomeço',
+   limit: 'Limite de velocidade',
+   life: 'Vida na batida',
+-  loop: 'Laço sobre o grupo',
+-  camera: 'Câmera que segue',
+-  aim: 'Mira no alvo',
+-  even: 'Correção da diagonal',
+-  recycle: 'Reciclagem do nascedouro',
+-  // Lote 5 do Raio-X (G5): o nome da chave da bancada da `enemy-type`.
+-  copy: 'Copiar a ficha ao nascer',
+ }
+ 
+ const labelDaConexao = (port: ScenePort, enabled: boolean) =>
+@@ -177,38 +169,18 @@ const TODAS: { label: string; value: SceneAction }[] = [
      label: `Comparar com ${operator}`,
      value: { type: 'compare-op' as const, operator },
    })),
@@ -87264,7 +87278,7 @@ index d4fd10703..8fab64626 100644
    ...(['paint', 'create', 'move', 'event', 'lives', 'panel'] as const).flatMap((card) =>
      (['outside', 'start', 'loop', 'event'] as const).map((area) => ({
        label: `${card} → ${area === 'outside' ? 'Fora' : area === 'start' ? 'Ao iniciar' : area === 'loop' ? 'Enquanto estiver rodando' : 'Quando acontecer'}`,
-@@ -239,34 +218,22 @@ const TODAS: { label: string; value: SceneAction }[] = [
+@@ -239,34 +211,22 @@ const TODAS: { label: string; value: SceneAction }[] = [
    { label: 'Restaurar a cena', value: { type: 'reset' } },
    // O núcleo do Iniciante 2D (15/09/2026).
    { label: 'Mudar a velocidade', value: { type: 'velocity', vx: 5, vy: 0 } },
@@ -87305,7 +87319,7 @@ index d4fd10703..8fab64626 100644
    // As duas cenas de 14/09/2026. O endereço vai com os números da Aula 1 (x 110, y 150) e a
    // frase da descrição é a canônica do roteiro — o professor edita as duas no próprio passo.
    { label: 'Levar o Dino a um endereço', value: { type: 'place', x: 110, y: 150 } },
-@@ -299,25 +266,10 @@ const TODAS: { label: string; value: SceneAction }[] = [
+@@ -299,25 +259,10 @@ const TODAS: { label: string; value: SceneAction }[] = [
    // As seis cenas do lote 4. Os valores de fábrica são os do roteiro de cada uma: o passo
    // grande do fantasma, a lupa que revela a borda, o pedaço 1 da folha.
    // ⚠️ Lote 5 do Raio-X (G4): o ateliê com os nomes do Pinta.
@@ -87333,7 +87347,7 @@ index d4fd10703..8fab64626 100644
    {
      label: 'Somar ponto a cada quadro',
      value: { type: 'score-place', clock: 'frame', guarded: false },
-@@ -335,46 +287,16 @@ const TODAS: { label: string; value: SceneAction }[] = [
+@@ -335,46 +280,16 @@ const TODAS: { label: string; value: SceneAction }[] = [
      label: 'Somar ponto a cada segundo dentro do Se',
      value: { type: 'score-place', clock: 'second', guarded: true },
    },
@@ -87384,7 +87398,7 @@ index d4fd10703..8fab64626 100644
  ]
  
  /**
-@@ -388,13 +310,9 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
+@@ -388,13 +303,9 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
    'command-target': ['subject', 'target'],
    shield: ['frames'],
    'compare-op': ['operator'],
@@ -87400,7 +87414,7 @@ index d4fd10703..8fab64626 100644
    'key-state': ['hasKey'],
    'door-question': ['not'],
    'goal-op': ['op'],
-@@ -404,10 +322,10 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
+@@ -404,10 +315,10 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
    'walk-pace': ['pace'],
    'keep-on-screen': ['enabled'],
    'key-position': ['axis'],
@@ -87413,7 +87427,7 @@ index d4fd10703..8fab64626 100644
    connect: ['port', 'enabled'],
    border: ['visible'],
    layer: ['front'],
-@@ -416,26 +334,12 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
+@@ -416,26 +327,12 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
    sample: ['kind'],
    // ⚠️ Sem `inspect: ['kind']` desde o lote 5 (G4): a lupa vale para as DUAS pedras, então o tipo
    // sozinho já é a identidade e a lista tem uma opção só.
@@ -87443,7 +87457,7 @@ index d4fd10703..8fab64626 100644
    // Os Poderes do Construtor (28/11/2026): sem estas, "Desvio 0", "Desvio 1" e "Desvio 2" eram uma
    // opção só, e o mesmo com as duas origens, as três naves e as duas guardas.
    'spread-triple': ['on'],
-@@ -571,8 +475,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
+@@ -571,8 +468,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
      }
    if (action.type === 'step-value')
      return { label: 'Lugar na régua', field: 'value', min: -12, max: 0, value: action.value }
@@ -87453,7 +87467,7 @@ index d4fd10703..8fab64626 100644
    if (action.type === 'advance')
      return {
        label: 'Tempo em segundos',
-@@ -610,24 +513,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
+@@ -610,24 +506,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
        inteiro: false,
        value: action.unit,
      }
@@ -87479,7 +87493,7 @@ index d4fd10703..8fab64626 100644
    /* ── O núcleo, o motor e o 3D ─────────────────────────────────────────────────────────────
       ⚠️⚠️ Ação com número e SEM campo aqui é uma ação que o professor escolhe e não consegue
       ajustar: ela fica cravada no valor de fábrica da lista, para sempre, naquele bloco. Foi
-@@ -643,43 +529,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
+@@ -643,43 +522,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
      }
    if (action.type === 'change')
      return { label: 'Quanto somar', field: 'by' as const, ...L.boxChange, value: action.by }
@@ -87524,7 +87538,7 @@ index d4fd10703..8fab64626 100644
    // ⚠️ O `place` tem DOIS números, e não é mais o único: `mirror` (interruptor + eixo),
    // `inspect` (qual pedra + lupa), `velocity`, `target`, `direction`, `point`, `orbit`,
    // `place3d` e `paint-tile` também misturam números com outro campo. Quem monta o campo
-@@ -704,16 +554,9 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
+@@ -704,16 +547,9 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
      ]
    // ⚠️ A lupa entra AQUI, e não no campo numérico solto: o zoom viaja junto do interruptor
    // (`kind`), e separá-los deixaria a ação meio escolhida.
@@ -87543,7 +87557,7 @@ index d4fd10703..8fab64626 100644
    if (action.type === 'stage')
      return [
        {
-@@ -734,57 +577,14 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
+@@ -734,57 +570,14 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
        { label: 'para o lado', field: 'vx' as const, ...SCENE_LIMITS.velocity, value: action.vx },
        { label: 'para baixo', field: 'vy' as const, ...SCENE_LIMITS.velocity, value: action.vy },
      ]
@@ -87604,7 +87618,7 @@ index d4fd10703..8fab64626 100644
    return null
  }
  
-@@ -831,8 +631,7 @@ export function SceneActionEditor({
+@@ -831,8 +624,7 @@ export function SceneActionEditor({
    return (
      <div className="space-y-3">
        {value.map((action, index) => {
@@ -87614,7 +87628,7 @@ index d4fd10703..8fab64626 100644
          const endereco = camposDoEndereco(action, scene)
          return (
            // As ações têm identidade posicional; todo campo é controlado.
-@@ -879,23 +678,7 @@ export function SceneActionEditor({
+@@ -879,23 +671,7 @@ export function SceneActionEditor({
                  />
                </label>
              )}
@@ -87777,7 +87791,7 @@ index 14b8173f1..bbfb01d7f 100644
    })
    try {
 diff --git a/packages/admin/tests/scene-once-vs-always-authoring.test.tsx b/packages/admin/tests/scene-once-vs-always-authoring.test.tsx
-index 8a26b517b..e1c1499fe 100644
+index 8a26b517b..040f6670b 100644
 --- a/packages/admin/tests/scene-once-vs-always-authoring.test.tsx
 +++ b/packages/admin/tests/scene-once-vs-always-authoring.test.tsx
 @@ -67,12 +67,7 @@ test('o editor oferece os gestos novos para preparar cada cena', () => {
@@ -87793,7 +87807,7 @@ index 8a26b517b..e1c1499fe 100644
    }
    for (const [scene, types] of Object.entries(required) as [SceneId, SceneAction['type'][]][]) {
      const offered = sceneActionChoices(scene).map((choice) => choice.value.type)
-@@ -80,13 +75,16 @@ test('o editor oferece os gestos novos para preparar cada cena', () => {
+@@ -80,13 +75,14 @@ test('o editor oferece os gestos novos para preparar cada cena', () => {
    }
    const html = renderToStaticMarkup(
      <SceneActionEditor
@@ -87806,11 +87820,9 @@ index 8a26b517b..e1c1499fe 100644
    )
 -  expect(html).toContain('value="16"')
 -  expect(html).toContain('Desenhos por segundo')
-+  const container = document.createElement('div')
-+  container.innerHTML = html
-+  const select = container.querySelector('select')
-+  expect(select?.value).toBe('shield:45')
-+  expect(select?.selectedOptions[0]?.textContent).toBe('Proteção por 45 quadros')
++  expect(html).toContain(
++    '<option value="shield:45" selected="">Proteção por 45 quadros</option>',
++  )
  })
  
  test('o professor escolhe os casos de sorteio e nascimento do Desafio', async () => {
@@ -87873,10 +87885,22 @@ index 1dad4aaf3..c2f0b2095 100644
            'moedas-igual',
            'moedas-volta',
 diff --git a/packages/core/src/learning/scene/actions.ts b/packages/core/src/learning/scene/actions.ts
-index 17d89ce67..d10b55ef1 100644
+index 17d89ce67..ea7ca1b9e 100644
 --- a/packages/core/src/learning/scene/actions.ts
 +++ b/packages/core/src/learning/scene/actions.ts
-@@ -30,11 +30,6 @@ export const SCENE_IDS = [
+@@ -19,22 +19,13 @@ import type { SceneCopyColor } from './state'
+  * (o `interval` do servidor não tinha limite, o do editor ia de 0,5 a 2).
+  */
+ 
+-/** As 45 cenas. Uma lista só: antes havia 13 "cenas" na v1 e 14 "missões" na v2/v3, com a
+- *  v1 tratando salto como um conceito único e a v2 separando gravidade de impulso. As quatro
+- *  primeiras nasceram em 14/09/2026 (a tela e quem a lê) e as cinco de desenho logo depois,
+- *  para O Jogo do Meu Jeito, que não tinha UMA cena nativa. As onze últimas são o NÚCLEO do
+- *  Iniciante 2D (15/09/2026): os degraus da escada que faltavam para os outros sete cursos. */
++/** Catálogo único das 52 cenas previstas nos manifestos ou ainda usadas em aulas guardadas. */
+ export const SCENE_IDS = [
+   'island-3d',
+   'coordinates',
    'screen-reader',
    'stage-size',
    'draw-loop',
@@ -87888,7 +87912,7 @@ index 17d89ce67..d10b55ef1 100644
    'world',
    'layers',
    'gravity',
-@@ -45,12 +40,7 @@ export const SCENE_IDS = [
+@@ -45,12 +36,7 @@ export const SCENE_IDS = [
    'collision-pair',
    'invincibility',
    'number-line',
@@ -87901,7 +87925,7 @@ index 17d89ce67..d10b55ef1 100644
    'spawn',
    'cleanup',
    'game-state',
-@@ -83,28 +73,9 @@ export const SCENE_IDS = [
+@@ -83,28 +69,7 @@ export const SCENE_IDS = [
    // Elas nasceram para o Corre Dino, que é o curso 1; estas servem os oito cursos do nível e
    // voltam nos níveis 2 e 3, vestidas com outro elenco.
    'velocity',
@@ -87915,12 +87939,12 @@ index 17d89ce67..d10b55ef1 100644
 -  'aim',
 -  'diagonal',
 -  'tilemap',
-   // O MOTOR (níveis 2 e 3): o que aparece quando o jogo deixa de ser uma tela só de blocos.
+-  // O MOTOR (níveis 2 e 3): o que aparece quando o jogo deixa de ser uma tela só de blocos.
 -  'pool',
 -  'entity-state',
 -  'delta-time',
 -  'circle-collision',
-   // A porta do 3D (níveis 4 a 6) e as duas do ateliê.
+-  // A porta do 3D (níveis 4 a 6) e as duas do ateliê.
 -  'axis-z',
 -  'camera-3d',
 -  'mesh',
@@ -87930,7 +87954,30 @@ index 17d89ce67..d10b55ef1 100644
    // Nave contra Asteroides, Dia 5 (02/11/2026): a placa da meta (uma constante) e o sinal > ou ≥.
    'score-goal',
    // Poder "Escudo temporário" (Construtor, Nave contra Asteroides, 28/11/2026): o escudo que conta
-@@ -248,10 +219,7 @@ export type SceneAction =
+@@ -157,22 +122,6 @@ export const SCENE_PORTS = [
+   'limit',
+   /** O fio que faz a batida custar uma vida. Só a cena `lives` o oferece. */
+   'life',
+-  /** O laço que percorre o grupo antes de escolher um. Só `group-loop`. */
+-  'loop',
+-  /** A câmera que segue o herói. Só `camera`. */
+-  'camera',
+-  /** A mira que aponta para o alvo. Só `aim`. */
+-  'aim',
+-  /** A correção que deixa a diagonal do mesmo tamanho. Só `diagonal`. */
+-  'even',
+-  /** O nascedouro que reaproveita o corpo de quem morreu. Só `pool`. */
+-  'recycle',
+-  /**
+-   * Cada cacto COPIA a ficha ao nascer, em vez de lê-la sempre (lote 5 do Raio-X). Só `enemy-type`.
+-   * ⚠️ É uma porta, e não uma ação nova, pela mesma razão do laço e da mira: é uma regra que liga e
+-   * desliga, com o estado no rótulo da chave.
+-   */
+-  'copy',
+ ] as const
+ export type ScenePort = (typeof SCENE_PORTS)[number]
+ 
+@@ -248,10 +197,7 @@ export type SceneAction =
    | { type: 'step-value'; value: number }
    | { type: 'sum-minus-one' }
    | { type: 'compare-op'; operator: '>' | '=' | '<' }
@@ -87942,7 +87989,7 @@ index 17d89ce67..d10b55ef1 100644
    /**
     * "Voltar ao começo" no MEIO dos controles da exploração livre (02/11/2026): recomeça o caso como o
     * `reset` do motor (o mundo volta, as escolhas que o motor guarda ficam: os dois relógios, os alvos
-@@ -262,10 +230,6 @@ export type SceneAction =
+@@ -262,10 +208,6 @@ export type SceneAction =
    | { type: 'restart-case' }
    | { type: 'export-file' | 'import-file' | 'publish' | 'open-mural' }
    | { type: 'recolor'; side: 'lesson' | 'studio' | 'project'; color: SceneCopyColor }
@@ -87953,142 +88000,155 @@ index 17d89ce67..d10b55ef1 100644
    | { type: 'create' }
    | { type: 'connect'; port: ScenePort; enabled: boolean }
    | { type: 'layer'; front: boolean }
-@@ -295,101 +259,94 @@ export type SceneAction =
+@@ -294,102 +236,16 @@ export type SceneAction =
+   /** Desenhar a cada quadro (o laço) e limpar antes de desenhar (a borracha). */
    | { type: 'loop'; on: boolean }
    | { type: 'erase'; on: boolean }
-   /** Qual dos dois quadros está na tela. */
+-  /** Qual dos dois quadros está na tela. */
 -  | { type: 'frame'; index: number }
-+
-   /** Faz o quadro 2 mostrar o mesmo fogo do quadro 1, ou restaura a diferença. */
+-  /** Faz o quadro 2 mostrar o mesmo fogo do quadro 1, ou restaura a diferença. */
 -  | { type: 'same-frames'; on: boolean }
-+
-   /** A troca automática entre os quadros, e a velocidade dela. */
+-  /** A troca automática entre os quadros, e a velocidade dela. */
 -  | { type: 'play'; on: boolean }
 -  | { type: 'rate'; perSecond: number }
-+
-   /** O fantasma do quadro anterior, e onde o desenho do segundo quadro fica. */
+-  /** O fantasma do quadro anterior, e onde o desenho do segundo quadro fica. */
 -  | { type: 'onion'; on: boolean }
 -  | { type: 'shift'; offset: number }
-+
-   /** A lupa: qual desenho ela está olhando, e de quão perto. */
+-  /** A lupa: qual desenho ela está olhando, e de quão perto. */
 -  | { type: 'inspect'; kind: 'pixel' | 'vector'; zoom: number }
-+
-   /** Onde cortar a folha, e o tamanho que o recorte tem DENTRO do jogo. */
+-  /** Onde cortar a folha, e o tamanho que o recorte tem DENTRO do jogo. */
 -  | { type: 'cut'; cell: number }
 -  | { type: 'sprite'; size: number }
-+
-   /* ── O ateliê, redesenhado no lote 5 do Raio-X (16/09/2026) ──────────────────────────── */
-   /** O espelho do Pinta, sempre no MEIO do desenho: desligado, lado a lado (`x`), de cima e de
-    *  baixo (`y`) ou os DOIS (`xy`, consertos do review da onda B do lote 5: no Pinta são duas chaves
-    *  independentes). ⚠️ O Pinta não tem eixo móvel: o espelho mora no meio do desenho, e a cena não
-    *  pede à criança que procure um eixo que não existe. */
+-  /* ── O ateliê, redesenhado no lote 5 do Raio-X (16/09/2026) ──────────────────────────── */
+-  /** O espelho do Pinta, sempre no MEIO do desenho: desligado, lado a lado (`x`), de cima e de
+-   *  baixo (`y`) ou os DOIS (`xy`, consertos do review da onda B do lote 5: no Pinta são duas chaves
+-   *  independentes). ⚠️ O Pinta não tem eixo móvel: o espelho mora no meio do desenho, e a cena não
+-   *  pede à criança que procure um eixo que não existe. */
 -  | { type: 'mirror-mode'; mode: 'off' | 'x' | 'y' | 'xy' }
-+
-   /** Um traço pronto da nave na grade 16 × 16: a asa, a ponta ou a cabine. */
+-  /** Um traço pronto da nave na grade 16 × 16: a asa, a ponta ou a cabine. */
 -  | { type: 'trace'; piece: 'asa' | 'ponta' | 'cabine' }
-+
-   /** O Balde enche a asa esquerda; o espelho não copia preenchimentos. */
+-  /** O Balde enche a asa esquerda; o espelho não copia preenchimentos. */
 -  | { type: 'fill' }
-+
-   /** Um quadradinho tocado direto na grade 16 × 16. */
+-  /** Um quadradinho tocado direto na grade 16 × 16. */
 -  | { type: 'dot'; x: number; y: number }
-+
-   /** Apagar o papel, para refazer a comparação. */
+-  /** Apagar o papel, para refazer a comparação. */
 -  | { type: 'clear-paper' }
-+
-   /** A largura do recorte na folha de 64 × 32 da nave: 16, 32 ou 64 (a altura fica 32). */
+-  /** A largura do recorte na folha de 64 × 32 da nave: 16, 32 ou 64 (a altura fica 32). */
 -  | { type: 'crop'; width: number }
-+
    /* ── O núcleo do Iniciante 2D (15/09/2026) ───────────────────────────────────────────── */
    /** A velocidade do sprite: quanto ele anda em cada quadro, e para que lado. */
    | { type: 'velocity'; vx: number; vy: number }
-   /** O gesto que dispara UMA vez, e o que vale ENQUANTO durar. */
+-  /** O gesto que dispara UMA vez, e o que vale ENQUANTO durar. */
 -  | { type: 'press' }
 -  | { type: 'hold'; on: boolean }
-+
    /** A caixa que guarda um número: guardar, mudar e mostrar são três coisas. */
    | { type: 'store'; value: number }
    | { type: 'change'; by: number }
    | { type: 'show'; on: boolean }
-   /** O laço sobre o grupo: olhar um por um antes de escolher. */
+-  /** O laço sobre o grupo: olhar um por um antes de escolher. */
 -  | { type: 'look'; id: number }
 -  | { type: 'choose'; id: number }
-+
-   /** A ficha do tipo de inimigo, e o nascimento de mais um dela. */
+-  /** A ficha do tipo de inimigo, e o nascimento de mais um dela. */
 -  | { type: 'define'; field: 'speed' | 'life'; value: number }
 -  | { type: 'spawnOne' }
-+
-   /** Onde o herói está no mundo — que é maior que a tela. */
+-  /** Onde o herói está no mundo — que é maior que a tela. */
 -  | { type: 'walk'; x: number }
-+
-   /** Aproximar quem bate, e QUAL pergunta o jogo faz sobre o contato. */
+-  /** Aproximar quem bate, e QUAL pergunta o jogo faz sobre o contato. */
 -  | { type: 'approach'; distance: number }
-+
-   /** O tiro e a recarga entre dois tiros. */
+-  /** O tiro e a recarga entre dois tiros. */
++  /** O acerto do tiro nas cenas de vidas e de leitura da caixa. */
    | { type: 'shoot' }
 -  | { type: 'recharge'; seconds: number }
-+
-   /** Onde está o alvo da mira. */
+-  /** Onde está o alvo da mira. */
 -  | { type: 'target'; x: number; y: number }
-+
-   /** Para que lado a criança empurra o personagem: −1, 0 ou 1 em cada eixo. */
+-  /** Para que lado a criança empurra o personagem: −1, 0 ou 1 em cada eixo. */
 -  | { type: 'direction'; x: number; y: number }
-+
-   /**
-    * Andar 1 segundo com as setas apertadas, a partir do começo (lote 5 do Raio-X). Só `diagonal`.
-    * ⚠️ É o gesto que tomou o lugar do relógio nesta cena: "o passo deste quadro" dependia do botão
-    * (3,39 no ▶, 84,85 no roteiro), e andar 1 segundo é sempre o mesmo caminho.
-    */
+-  /**
+-   * Andar 1 segundo com as setas apertadas, a partir do começo (lote 5 do Raio-X). Só `diagonal`.
+-   * ⚠️ É o gesto que tomou o lugar do relógio nesta cena: "o passo deste quadro" dependia do botão
+-   * (3,39 no ▶, 84,85 no roteiro), e andar 1 segundo é sempre o mesmo caminho.
+-   */
 -  | { type: 'stride' }
-+
-   /** A letra de uma casa do mapa escrito em texto. */
+-  /** A letra de uma casa do mapa escrito em texto. */
 -  | { type: 'paint-tile'; row: number; col: number; tile: string }
-+
-   /* ── O motor, o 3D e o ateliê (15/09/2026) ───────────────────────────────────────────── */
-   /** O cérebro de UM personagem: o estado em que ele está agora. */
+-  /* ── O motor, o 3D e o ateliê (15/09/2026) ───────────────────────────────────────────── */
+-  /** O cérebro de UM personagem: o estado em que ele está agora. */
 -  | { type: 'brain'; id: number; state: 'parado' | 'mirar' | 'atirar' | 'recarregar' }
-+
-   /** O que o jogo conta para medir o tempo: quadros ou segundos. */
+-  /** O que o jogo conta para medir o tempo: quadros ou segundos. */
 -  | { type: 'count'; kind: 'frames' | 'seconds' }
-+
-   /** O raio de um dos dois círculos da colisão escrita à mão. */
+-  /** O raio de um dos dois círculos da colisão escrita à mão. */
 -  | { type: 'radius'; which: 'a' | 'b'; value: number }
-+
-   /** O lugar de um objeto no espaço. ⚠️ Aqui o y cresce para CIMA. */
+-  /** O lugar de um objeto no espaço. ⚠️ Aqui o y cresce para CIMA. */
 -  | { type: 'place3d'; x: number; y: number; z: number }
-+
-   /** De onde a câmera olha: a volta e a altura. */
+-  /** De onde a câmera olha: a volta e a altura. */
 -  | { type: 'orbit'; yaw: number; pitch: number }
-+
-   /** A câmera de volta à vista de sempre. */
+-  /** A câmera de volta à vista de sempre. */
 -  | { type: 'recenter' }
-+
-   /**
-    * "Ver os pontos" do modelo, em TRÊS degraus (lote 5 do Raio-X): `nada` (só a pele), `metade` (a
-    * pele transparente, com os pontos logo embaixo) e `tudo` (só a malha). Só `mesh`.
-    */
+-  /**
+-   * "Ver os pontos" do modelo, em TRÊS degraus (lote 5 do Raio-X): `nada` (só a pele), `metade` (a
+-   * pele transparente, com os pontos logo embaixo) e `tudo` (só a malha). Só `mesh`.
+-   */
 -  | { type: 'see-points'; level: MeshLevel }
-+
-   /**
-    * Onde o estado das torres MORA (lote 5 do Raio-X): em cada uma (`shared: false`) ou um só para o
-    * jogo inteiro (`shared: true`). É a crença errada que a criança testa. Só `entity-state`.
-    */
+-  /**
+-   * Onde o estado das torres MORA (lote 5 do Raio-X): em cada uma (`shared: false`) ou um só para o
+-   * jogo inteiro (`shared: true`). É a crença errada que a criança testa. Só `entity-state`.
+-   */
 -  | { type: 'brain-scope'; shared: boolean }
-+
-   /** Onde a mira está apontando na tela. */
+-  /** Onde a mira está apontando na tela. */
 -  | { type: 'point'; x: number; y: number }
-+
-   /** O miolo e o contorno da mesma forma. */
+-  /** O miolo e o contorno da mesma forma. */
 -  | { type: 'ink'; part: 'fill' | 'stroke'; on: boolean }
-+
-   /** De que lado vem a luz, e se a sombra está pintada. */
+-  /** De que lado vem a luz, e se a sombra está pintada. */
 -  | { type: 'light'; side: 'left' | 'right' }
 -  | { type: 'shade'; on: boolean }
 +
    /**
     * `lighthouse-key`, a pergunta com o "não" (Ilha do Farol, aula 3, 02/11/2026): a porta pergunta
     * "a porta está trancada?" (`not: false`) ou "a porta não está trancada?" (`not: true`). Só muda
-@@ -641,21 +598,14 @@ const PORTS: Record<SceneId, readonly ScenePort[]> = {
+@@ -445,11 +301,6 @@ export type SceneAction =
+   /** `weapon-swap`: Nova partida. A arma volta ao laser, o plasma volta a trancado e o tiro sai. */
+   | { type: 'weapon-new-match' }
+ 
+-/**
+- * As duas velocidades da `lighthouse-walk`: a do projeto do Desafio (3, a do bloco "Mover sprite
+- * personagem em 4 direções com setas, velocidade 3") e a de comparação (1). O DTO do servidor e o
+- * editor do admin leem daqui.
+- */
+ /**
+  * O escudo temporário (`timed-shield`, Poder "Escudo temporário" do Construtor, 28/11/2026): pegar o
+  * item liga o Escudo em 5, ele desce 1 por segundo, e as pedras batem na nave nos segundos fixos de
+@@ -563,6 +414,11 @@ export type WeaponSwapWeapon = (typeof WEAPON_SWAP_WEAPONS)[number]
+ export const SCORE_GOAL_OPS = ['>', '>='] as const
+ export type ScoreGoalOp = (typeof SCORE_GOAL_OPS)[number]
+ 
++/**
++ * As duas velocidades da `lighthouse-walk`: a do projeto do Desafio (3, a do bloco "Mover sprite
++ * personagem em 4 direções com setas, velocidade 3") e a de comparação (1). O DTO do servidor e o
++ * editor do admin leem daqui.
++ */
+ export const LIGHTHOUSE_WALK_SPEEDS = [1, 3] as const
+ export type LighthouseWalkSpeed = (typeof LIGHTHOUSE_WALK_SPEEDS)[number]
+ 
+@@ -621,18 +477,6 @@ export const LIGHTHOUSE_POSITION = {
+ /** Os três degraus do "Ver os pontos" da cena `mesh`, do que mostra menos ao que mostra mais. */
+ export const MESH_LEVELS = ['nada', 'metade', 'tudo'] as const
+ export type MeshLevel = (typeof MESH_LEVELS)[number]
+-/**
+- * Como a criança lê cada degrau: o que acontece com a PELE (consertos do review da onda B do lote 5).
+- * ⚠️⚠️ "Ver os pontos: metade" no controle e "ver os pontos" na faixa, logo embaixo de "do que um
+- * modelo 3D é feito?", respondiam a previsão antes do palpite. Os ids não mudam (sessões salvas).
+- * Faixa, bancada e editor do admin leem esta tabela.
+- */
+-export const MESH_SKIN_LABELS: Record<MeshLevel, string> = {
+-  nada: 'inteira',
+-  metade: 'transparente',
+-  tudo: 'sem pele',
+-}
+-
+ /** Quais portas cada cena oferece. Cena sem porta não tem bancada de fios. */
+ const PORTS: Record<SceneId, readonly ScenePort[]> = {
+   'island-3d': [],
+@@ -641,21 +485,14 @@ const PORTS: Record<SceneId, readonly ScenePort[]> = {
    'collision-pair': [],
    invincibility: [],
    'number-line': [],
@@ -88113,7 +88173,7 @@ index 17d89ce67..d10b55ef1 100644
    world: ['draw'],
    layers: [],
    gravity: ['gravity'],
-@@ -682,26 +632,9 @@ const PORTS: Record<SceneId, readonly ScenePort[]> = {
+@@ -682,26 +519,9 @@ const PORTS: Record<SceneId, readonly ScenePort[]> = {
    random: [],
    acceleration: ['limit'],
    velocity: [],
@@ -88142,7 +88202,7 @@ index 17d89ce67..d10b55ef1 100644
    'score-goal': [],
    'timed-shield': [],
    'spread-shot': [],
-@@ -864,16 +797,13 @@ const oneOf = (scenes: readonly SceneId[], scene: SceneId) => scenes.includes(sc
+@@ -864,16 +684,13 @@ const oneOf = (scenes: readonly SceneId[], scene: SceneId) => scenes.includes(sc
   * roteiros de demonstração (`playsOut`) precisam continuar valendo: rode `clock.test.ts`.
   */
  export const SCENE_FRAME_RATE = {
@@ -88161,7 +88221,7 @@ index 17d89ce67..d10b55ef1 100644
    lives: 1,
    gravity: 30,
    impulse: 30,
-@@ -889,23 +819,16 @@ export const SCENE_FRAME_RATE = {
+@@ -889,23 +706,16 @@ export const SCENE_FRAME_RATE = {
    restart: 20,
    // O núcleo do Iniciante 2D: todas estas mostram o que acontece COM O TEMPO.
    velocity: 5,
@@ -88188,7 +88248,7 @@ index 17d89ce67..d10b55ef1 100644
    // ⚠️ 30 por segundo, o ritmo que a criança vê no Rodar (05/10/2026): com velocidade 3 o personagem
    // anda 90 por segundo e chega à borda do Farol em pouco mais de 2 s; o "Avançar 1 quadro" anda UM.
    'lighthouse-walk': 30,
-@@ -928,8 +851,7 @@ const QUADRO_E_O_ASSUNTO: readonly SceneId[] = [
+@@ -928,8 +738,7 @@ const QUADRO_E_O_ASSUNTO: readonly SceneId[] = [
    'draw-loop',
    'spawn',
    'velocity',
@@ -88198,7 +88258,7 @@ index 17d89ce67..d10b55ef1 100644
    'lighthouse-walk',
  ]
  
-@@ -992,7 +914,6 @@ export function sceneLongFrame(scene: SceneId): boolean {
+@@ -992,7 +801,6 @@ export function sceneLongFrame(scene: SceneId): boolean {
  const JUMPS: readonly SceneId[] = ['gravity', 'impulse', 'jump-sound']
  const MATCHES: readonly SceneId[] = ['controls', 'touch-response', 'restart', 'game-state', 'score']
  /** As duas cenas que mostram os mesmos dois quadros: a troca e o fantasma. */
@@ -88206,7 +88266,7 @@ index 17d89ce67..d10b55ef1 100644
  
  /**
   * Uma ação só é legal na cena que a oferece. O motor trata ação ilegal como no-op em vez de
-@@ -1000,7 +921,6 @@ const ANIMATIONS: readonly SceneId[] = ['frames', 'onion-skin']
+@@ -1000,7 +808,6 @@ const ANIMATIONS: readonly SceneId[] = ['frames', 'onion-skin']
   */
  /** As cenas livres com "Voltar ao começo" no meio dos controles (a ação `restart-case`). */
  export const RESTART_CASE_SCENES: readonly SceneId[] = [
@@ -88214,7 +88274,7 @@ index 17d89ce67..d10b55ef1 100644
    'velocity',
    'collision-pair',
    'invincibility',
-@@ -1182,47 +1102,20 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
+@@ -1182,47 +989,20 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
          scene === 'number-line' &&
          (value.operator === '>' || value.operator === '=' || value.operator === '<')
        )
@@ -88268,7 +88328,7 @@ index 17d89ce67..d10b55ef1 100644
      case 'create':
        return scene === 'world'
      case 'connect':
-@@ -1301,63 +1194,9 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
+@@ -1301,63 +1081,9 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
        return scene === 'draw-loop' && typeof value.on === 'boolean'
      case 'erase':
        return scene === 'draw-loop' && typeof value.on === 'boolean'
@@ -88334,7 +88394,7 @@ index 17d89ce67..d10b55ef1 100644
      // ── O núcleo do Iniciante 2D ──────────────────────────────────────────────────────────
      case 'velocity':
        return (
-@@ -1367,10 +1206,7 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
+@@ -1367,10 +1093,7 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
          Number.isInteger(value.vx) &&
          Number.isInteger(value.vy)
        )
@@ -88346,7 +88406,7 @@ index 17d89ce67..d10b55ef1 100644
      case 'store':
        return (
          scene === 'variable' &&
-@@ -1386,136 +1222,15 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
+@@ -1386,136 +1109,14 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
        )
      case 'show':
        return scene === 'variable' && typeof value.on === 'boolean'
@@ -88388,7 +88448,7 @@ index 17d89ce67..d10b55ef1 100644
      case 'shoot':
        // ⚠️ Nas `lives` o tiro é o ACERTO que soma ponto (lote 5): no Desafio o ponto vem do tiro no
        // asteroide, e não do tempo jogado.
-       // ⚠️ E na `aim` (lote 5, G5): o tiro sai com o GESTO "Atirar" e voa pela seta ou reto.
+-      // ⚠️ E na `aim` (lote 5, G5): o tiro sai com o GESTO "Atirar" e voa pela seta ou reto.
 -      return (
 -        scene === 'cooldown' || scene === 'lives' || scene === 'aim' || scene === 'fixed-vs-read'
 -      )
@@ -114304,10 +114364,38 @@ index e4cbd01c8..45c4a71ba 100644
 -})
 +  })
 diff --git a/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts b/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts
-index d1eb09c70..58cd93c4c 100644
+index d1eb09c70..039277592 100644
 --- a/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts
 +++ b/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts
-@@ -69,12 +69,7 @@ function acoesConhecidas(): Map<SceneId, SceneAction[]> {
+@@ -33,6 +33,27 @@ const app = new Elysia().post('/', ({ body }) => body, {
+   body: t.Object({ content: InteractiveBlockSchema }),
+ })
+ 
++test.each([
++  { type: 'frame', index: 1 },
++  { type: 'rate', perSecond: 2 },
++  { type: 'mirror-mode', mode: 'x' },
++  { type: 'recharge', seconds: 1 },
++  { type: 'see-points', level: 'metade' },
++])('a borda HTTP recusa o comando retirado $type mesmo em uma cena mantida', async (action) => {
++  const content = {
++    ...blocoCom('draw-loop', []),
++    activity: { type: 'experimentation', scene: 'draw-loop', setup: { actions: [action] } },
++  }
++  const response = await app.handle(
++    new Request('http://localhost/', {
++      method: 'POST',
++      headers: { 'content-type': 'application/json' },
++      body: JSON.stringify({ content }),
++    }),
++  )
++  expect(response.status).toBe(422)
++})
++
+ /** Um bloco de experimentação que carrega as ações na configuração inicial da cena. */
+ function blocoCom(scene: SceneId, actions: SceneAction[]): InteractiveBlock {
+   return {
+@@ -69,12 +90,7 @@ function acoesConhecidas(): Map<SceneId, SceneAction[]> {
      { type: 'command-target', subject: 'shot', target: 'group' },
      { type: 'shield', frames: 15 },
      { type: 'step-value', value: -5 },
