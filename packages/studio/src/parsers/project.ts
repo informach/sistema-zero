@@ -10,6 +10,7 @@ import {
   splitLegacyBehavior,
 } from '#ir'
 import { requiredRuntimeExtensions } from '../ir/runtimeDependencies'
+import { MULTIPLAYER_TOP_LEVEL_MARKER } from '../official-extensions/multiplayer/classicCodec'
 import { routeBehaviorSections } from './behaviorSections'
 import { parseCSS } from './css'
 import { extractInlineAssets } from './html'
@@ -124,12 +125,23 @@ function parseBehaviorSource(source: string): {
   behavior: BehaviorIR
   diagnostics: ReturnType<typeof parseJSWithDiagnostics>['diagnostics']
 } {
-  const sourceLines = source.split(/\r?\n/)
-  const lines = stripGeneratedLifecycleEnvelope(sourceLines)
+  const envelope = stripGeneratedLifecycleEnvelope(source.split(/\r?\n/))
+  const lines = envelope.lines
   // As seções que estavam DENTRO do envelope da partida não são o nível principal do arquivo:
   // uma regra do Multiplayer escrita ali continua dentro da função (o compilador a recusa).
-  const insideEnvelope = lines.length !== sourceLines.length
-  const sectionOptions = insideEnvelope ? { multiplayerTopLevelLines: 0 } : {}
+  // O que estava fora (antes da abertura ou colado depois do fechamento) continua sendo.
+  const sectionOptions = envelope.stripped ? { multiplayerTopLevel: 'none' as const } : {}
+  const marker = `// ${MULTIPLAYER_TOP_LEVEL_MARKER}`
+  const loopsSection = (loopsIndex: number) => {
+    const after = envelope.afterEnvelope
+    if (after === undefined || after <= loopsIndex) {
+      return parseJSWithDiagnostics(lines.slice(loopsIndex + 1).join('\n'), sectionOptions)
+    }
+    const text = [...lines.slice(loopsIndex + 1, after), marker, ...lines.slice(after)]
+    return parseJSWithDiagnostics(text.join('\n'), {
+      multiplayerTopLevel: { after: MULTIPLAYER_TOP_LEVEL_MARKER },
+    })
+  }
   const moldsIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.molds)
   const startIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.start)
   const eventsIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.events)
@@ -152,7 +164,7 @@ function parseBehaviorSource(source: string): {
     const molds = section(moldsIndex + 1, startIndex)
     const start = section(startIndex + 1, eventsIndex)
     const events = section(eventsIndex + 1, loopsIndex)
-    const loops = section(loopsIndex + 1)
+    const loops = loopsSection(loopsIndex)
     return {
       behavior: routeBehaviorSections({
         preamble: preamble.statements,
@@ -172,16 +184,22 @@ function parseBehaviorSource(source: string): {
   }
 
   // Sem marcador de moldes, mantém a recuperação legada por tipo.
-  const start = parseJSWithDiagnostics(
-    [...lines.slice(0, startIndex), ...lines.slice(startIndex + 1, eventsIndex)].join('\n'),
-    // Só o preâmbulo (antes do marcador) estava fora do envelope.
-    insideEnvelope ? { multiplayerTopLevelLines: startIndex } : {},
-  )
+  // Só o preâmbulo (antes do marcador de Ao iniciar) estava fora do envelope.
+  const start = envelope.stripped
+    ? parseJSWithDiagnostics(
+        [...lines.slice(0, startIndex), marker, ...lines.slice(startIndex + 1, eventsIndex)].join(
+          '\n',
+        ),
+        { multiplayerTopLevel: { before: MULTIPLAYER_TOP_LEVEL_MARKER } },
+      )
+    : parseJSWithDiagnostics(
+        [...lines.slice(0, startIndex), ...lines.slice(startIndex + 1, eventsIndex)].join('\n'),
+      )
   const events = parseJSWithDiagnostics(
     lines.slice(eventsIndex + 1, loopsIndex).join('\n'),
     sectionOptions,
   )
-  const loops = parseJSWithDiagnostics(lines.slice(loopsIndex + 1).join('\n'), sectionOptions)
+  const loops = loopsSection(loopsIndex)
   return {
     behavior: routeBehaviorSections({
       start: start.statements,
@@ -236,7 +254,15 @@ const GENERATED_MULTIPLAYER_ATTACH =
   /^SZMultiplayer\.attachRun\((__szProjectRunContext(?:_\d+)?)\);$/
 
 /** Remove somente a casca exata emitida pelo gerador; código do aluno fica intacto. */
-function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
+interface StrippedEnvelope {
+  lines: string[]
+  /** O envelope gerado foi removido: as seções estavam DENTRO da função da partida. */
+  stripped: boolean
+  /** Índice (em `lines`) do código que o aluno colou DEPOIS do fechamento, no nível principal. */
+  afterEnvelope?: number
+}
+
+function stripGeneratedLifecycleEnvelope(sourceLines: string[]): StrippedEnvelope {
   const lines = [...sourceLines]
   // ⚠️ A âncora é a PRIMEIRA seção do envelope, não a de Ao iniciar: desde que
   // 🧩 Meus moldes existe, ela é que abre o corpo quando o projeto tem moldes, e
@@ -245,18 +271,19 @@ function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
   const moldMarker = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.molds)
   const startMarker = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.start)
   const firstMarker = moldMarker >= 0 ? moldMarker : startMarker
-  if (firstMarker < 1) return lines
+  if (firstMarker < 1) return { lines, stripped: false }
   const companion = GENERATED_MULTIPLAYER_ATTACH.exec(lines[firstMarker - 1]?.trim() ?? '')
   const managedRun = GENERATED_PROJECT_RUN_CONTEXT.exec(
     lines[firstMarker - (companion ? 2 : 1)]?.trim() ?? '',
   )
   // Só a sequência exata do gerador é infraestrutura. Um attach escrito pelo aluno fica intacto.
-  if (companion && (!managedRun || companion[1] !== managedRun[1])) return lines
+  if (companion && (!managedRun || companion[1] !== managedRun[1]))
+    return { lines, stripped: false }
   const prefixLength = 1 + (managedRun ? 1 : 0) + (companion ? 1 : 0)
   const openerIndex = firstMarker - prefixLength
-  if (openerIndex < 0) return lines
+  if (openerIndex < 0) return { lines, stripped: false }
   const opener = lines[openerIndex]?.trim() ?? ''
-  if (!GENERATED_LIFECYCLE_OPENERS.has(opener)) return lines
+  if (!GENERATED_LIFECYCLE_OPENERS.has(opener)) return { lines, stripped: false }
 
   const expectedClose = opener.startsWith('SZGame2D.')
     ? '}, "__sz-project");'
@@ -274,7 +301,7 @@ function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
     while (tail.length > 0 && tail.at(-1)?.trim() === '') tail.pop()
     if (tail.at(-1)?.trim() === expectedClose) {
       tail.pop()
-      return tail
+      return { lines: tail, stripped: true }
     }
   }
 
@@ -285,14 +312,14 @@ function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
   // virava UM rawJS contendo o próprio fechamento, que se re-embrulhava e
   // DUPLICAVA os blocos a cada ida e volta da Ponte — bug 25/07).
   const closerIndex = envelopeCloserIndexViaAst(lines, openerIndex, expectedClose)
-  if (closerIndex === null) return lines
+  if (closerIndex === null) return { lines, stripped: false }
   lines.splice(closerIndex, 1)
   // O boot do motor (quando existir) vem logo após o fechamento — some junto.
   let bootProbe = closerIndex
   while (bootProbe < lines.length && lines[bootProbe]?.trim() === '') bootProbe += 1
   if (GENERATED_ENGINE_BOOTS.has(lines[bootProbe]?.trim() ?? '')) lines.splice(bootProbe, 1)
   lines.splice(openerIndex, prefixLength)
-  return lines
+  return { lines, stripped: true, afterEnvelope: closerIndex - prefixLength }
 }
 
 /**

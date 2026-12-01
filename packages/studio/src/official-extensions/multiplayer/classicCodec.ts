@@ -1008,29 +1008,56 @@ export function multiplayerSimpleValue(
 }
 
 /**
- * Prelúdio do parser: quais statements estão no nível principal DO ARQUIVO e quais constantes
+ * Onde fica o nível principal DO ARQUIVO dentro da unidade que o parser está lendo. A Ponte
+ * lê cada seção da partida separadamente: o que estava DENTRO do envelope não pode virar
+ * declaração içada (o compilador recusa regra dentro de função), e o que estava fora dele
+ * (antes da abertura ou colado depois do fechamento) continua no nível principal.
+ *
+ * A fronteira é uma linha de comentário {@link MULTIPLAYER_TOP_LEVEL_MARKER} inserida pela
+ * Ponte, comparada por posição na MESMA AST: as preparações do parser (macros do Canvas 3D,
+ * imagens) removem trechos e deslocam linhas, então contar linhas daria a resposta errada.
+ */
+export type MultiplayerTopLevelScope = 'all' | 'none' | { before: string } | { after: string }
+
+export const MULTIPLAYER_TOP_LEVEL_MARKER = '__szMultiplayerNivelPrincipal'
+
+function topLevelStatements(
+  body: readonly unknown[],
+  comments: readonly unknown[],
+  scope: MultiplayerTopLevelScope,
+): Set<unknown> {
+  if (scope === 'all') return new Set(body)
+  if (scope === 'none') return new Set()
+  const marker = 'before' in scope ? scope.before : scope.after
+  const comment = comments
+    .map(asNode)
+    .find((node) => typeof node?.value === 'string' && node.value.trim() === marker)
+  // Sem a fronteira (não deveria acontecer), nada é içado: é o lado seguro.
+  if (typeof comment?.start !== 'number' || typeof comment.end !== 'number') return new Set()
+  const { start, end } = comment
+  return new Set(
+    body.filter((statement) => {
+      const node = asNode(statement)
+      if (typeof node?.start !== 'number' || typeof node.end !== 'number') return false
+      return 'before' in scope ? node.end <= start : node.start >= end
+    }),
+  )
+}
+
+/**
+ * Prelúdio do parser: quais statements estão no nível principal do arquivo e quais constantes
  * do nível principal as declarações de regra usam (com as que essas constantes usam, até
  * fechar), do mesmo jeito que o compilador resolve uma constante.
- *
- * `topLevelLines` limita o nível principal às primeiras linhas da unidade analisada: a Ponte
- * analisa cada seção da partida separadamente, e o que estava DENTRO do envelope não pode
- * virar declaração içada (o compilador recusa regra dentro de função). Sem limite, a unidade
- * inteira é o arquivo.
  */
 export function multiplayerParseContext(
   body: readonly unknown[],
-  topLevelLines: number = Number.POSITIVE_INFINITY,
+  comments: readonly unknown[] = [],
+  scope: MultiplayerTopLevelScope = 'all',
 ): {
   topLevel: ReadonlySet<unknown>
   ruleConstants: ReadonlySet<string>
 } {
-  const topLevel = new Set(
-    body.filter((statement) => {
-      const line = (asNode(statement)?.loc as { start?: { line?: number } } | undefined)?.start
-        ?.line
-      return typeof line !== 'number' || line <= topLevelLines
-    }),
-  )
+  const topLevel = topLevelStatements(body, comments, scope)
   const constants = new Map<string, unknown>()
   for (const statement of topLevel) {
     const node = asNode(statement)

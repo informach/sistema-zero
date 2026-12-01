@@ -98,17 +98,17 @@ export function parseJS(source: string): JSStatement[] {
   return parseJSWithDiagnostics(source).statements
 }
 
-/** `multiplayerTopLevelLines`: só as N primeiras linhas são o nível principal do arquivo. */
+/** `multiplayerTopLevel`: que parte da unidade é o nível principal do arquivo (Ponte). */
 export function parseJSWithDiagnostics(
   source: string,
-  options: { multiplayerTopLevelLines?: number } = {},
+  options: { multiplayerTopLevel?: multiplayer.MultiplayerTopLevelScope } = {},
 ): ParseJSResult {
   return executeProgrammingCodeToIR(source, (input) => parseJSWithDiagnosticsCore(input, options))
 }
 
 function parseJSWithDiagnosticsCore(
   source: string,
-  options: { multiplayerTopLevelLines?: number },
+  options: { multiplayerTopLevel?: multiplayer.MultiplayerTopLevelScope },
 ): ParseJSResult {
   if (!source.trim()) return { statements: [], diagnostics: [] }
   const prepared = prepareCanvas3DSourceForParse(prepareCanvasImageSourceForParse(source))
@@ -156,7 +156,8 @@ function parseJSWithDiagnosticsCore(
     eventParamAliases: [],
     multiplayer: multiplayer.multiplayerParseContext(
       ast.program.body,
-      options.multiplayerTopLevelLines,
+      (ast as { comments?: unknown[] }).comments,
+      options.multiplayerTopLevel,
     ),
   }
   // A descida recursiva também precisa estar protegida: o Babel parseia

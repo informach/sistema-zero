@@ -22,7 +22,11 @@ import {
   workspaceStateOf,
 } from './__tests__/harness'
 import { multiplayerBlocks } from './blocks'
-import { MULTIPLAYER_COMPOSITION_MESSAGE, multiplayerCompositionIssue } from './composition'
+import {
+  MULTIPLAYER_COMPOSITION_MESSAGE,
+  multiplayerCompositionIssue,
+  withInstalledPrimaryForCompanion,
+} from './composition'
 
 /**
  * Regressões dos achados da revisão completa da MP-29 (um teste por achado). Cada um falhava
@@ -234,5 +238,72 @@ describe('revisão da MP-29: nada some, nada é inventado', () => {
     })
     expect(code).toContain('player: { kind: "player", source: "iterator", iteratorId: "jogador" }')
     expect(code).toContain('mp.rules.passTurn({ player: pontos })')
+  })
+})
+
+describe('revisão da MP-29: conferência das correções', () => {
+  test('N1. regra colada DEPOIS do envelope continua no nível principal e aceita', async () => {
+    const generated = generateScript(withComposition(parseScript(CONFIGURE), 'game-2d'))
+    const pasted = `${generated.trimEnd()}\n${actionWith('effects: []')}\n`
+    const expected = await rulesBytesOf(pasted, 'game-2d')
+    const again = generateScript(withComposition(parseScript(pasted), 'game-2d'))
+    expect(again.indexOf('mp.rules.action(')).toBeLessThan(again.indexOf('__szProjectRun'))
+    expect(await rulesBytesOf(again, 'game-2d')).toEqual(expected)
+  })
+
+  test('N2. trechos removidos pela preparação do parser não deslocam a fronteira', async () => {
+    const base = withComposition(parseScript(CONFIGURE), 'game-3d')
+    const ir = {
+      ...base,
+      behavior: {
+        ...base.behavior,
+        start: [
+          {
+            type: 'physicsLiteSetup' as const,
+            world: 'mundo',
+            gravity: { type: 'num' as const, value: -9.8 },
+            maxSubSteps: { type: 'num' as const, value: 3 },
+          },
+        ],
+      },
+    }
+    const generated = generateScript(ir)
+    expect(generated.split('\n').length).toBeGreaterThan(100)
+    const inside = generated.replace(
+      '// Ao iniciar',
+      `// Ao iniciar\n  ${actionWith('effects: []')}`,
+    )
+    expect(inside).not.toBe(generated)
+    const statements = statementsOf(withComposition(parseScript(inside), 'game-3d'))
+    const actions = statements.filter(
+      (statement) =>
+        statement.type === 'mp:declaration' && (statement as { op: string }).op === 'action',
+    )
+    expect(actions).toHaveLength(0)
+  })
+
+  test('N4. projeto com o motor instalado e só blocos Multiplayer gera com o motor', () => {
+    const ir = withWorkspace((workspace) => {
+      connectStatement(
+        frame(workspace, 'events'),
+        'CHILDREN',
+        workspace.newBlock('multiplayer_when_started'),
+      )
+      return withComposition(irFromWorkspace(workspace, 'game-2d'), 'game-2d')
+    })
+    const onlyCompanion = { ...ir, extensions: [{ extensionId: 'multiplayer' }] }
+    const completed = withInstalledPrimaryForCompanion(onlyCompanion, [
+      { id: 'game-2d' },
+      { id: 'multiplayer' },
+    ])
+    expect(completed.extensions.map((extension) => extension.extensionId)).toEqual([
+      'game-2d',
+      'multiplayer',
+    ])
+    expect(multiplayerCompositionIssue(completed.extensions)).toBeNull()
+    expect(generateScript(completed)).toContain('SZMultiplayer.attachRun(')
+    expect(withInstalledPrimaryForCompanion(onlyCompanion, [{ id: 'multiplayer' }])).toBe(
+      onlyCompanion,
+    )
   })
 })
