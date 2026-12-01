@@ -147,6 +147,26 @@ export function lowerPython(tree: PythonNode, path: string, sourceLength: number
     }
     return fail(n)
   }
+  // Nomes que apontam para o módulo `builtins` (`import builtins as b` incluso): só sobre eles
+  // `getattr(..., 'sz')` e `.sz` alcançam o namespace. `getattr(sprite, 'sz')` é do aluno.
+  const builtinsNames = new Set(['builtins', '__builtins__'])
+  {
+    const pending: PythonNode[] = [tree]
+    for (let seen = 0; pending.length && seen <= compilerLimits.nodes; seen++) {
+      const current = pending.pop()!
+      if (current.kind === 'Import' && Array.isArray(current.fields.names))
+        for (const item of current.fields.names.map(node))
+          if (item?.fields.name === 'builtins')
+            builtinsNames.add(
+              typeof item.fields.asname === 'string' ? item.fields.asname : 'builtins',
+            )
+      for (const v of Object.values(current.fields))
+        for (const child of Array.isArray(v) ? v : [v]) {
+          const item = node(child)
+          if (item) pending.push(item)
+        }
+    }
+  }
   let count = 0
   const stack: { n: PythonNode; parent: PythonNode | null; depth: number; rules: boolean }[] = [
     { n: tree, parent: null, depth: 0, rules: false },
@@ -203,8 +223,18 @@ export function lowerPython(tree: PythonNode, path: string, sourceLength: number
       typeof value === 'string' && (value === 'sz' || value.startsWith('sz.'))
     if (namespaceName(imported))
       fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
+    // `from builtins import sz as r` é o mesmo apelido por outro caminho.
+    if (
+      n.kind === 'ImportFrom' &&
+      absolute &&
+      n.fields.module === 'builtins' &&
+      Array.isArray(n.fields.names) &&
+      n.fields.names.some((item) => namespaceName(node(item)?.fields.name))
+    )
+      fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
     // Os mesmos apelidos por caminhos dinâmicos: `__import__('sz')`, `importlib.import_module`,
-    // `getattr(builtins, 'sz')` e `builtins.sz` também esconderiam as regras.
+    // `getattr(builtins, 'sz')` e `builtins.sz` (inclusive com `builtins` apelidado) também
+    // esconderiam as regras.
     if (n.kind === 'Call') {
       const callee = member(n.fields.func)
       const args = Array.isArray(n.fields.args) ? n.fields.args.map(node) : []
@@ -214,14 +244,16 @@ export function lowerPython(tree: PythonNode, path: string, sourceLength: number
       if (
         ((calleeName === '__import__' || calleeName === 'import_module') &&
           namespaceName(literalAt(0))) ||
-        (calleeName === 'getattr' && literalAt(1) === 'sz')
+        (calleeName === 'getattr' &&
+          literalAt(1) === 'sz' &&
+          builtinsNames.has(member(args[0] ?? undefined)?.join('.') ?? ''))
       )
         fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
     }
     if (
       n.kind === 'Attribute' &&
       n.fields.attr === 'sz' &&
-      ['builtins', '__builtins__'].includes(member(n.fields.value)?.[0] ?? '')
+      builtinsNames.has(member(n.fields.value)?.join('.') ?? '')
     )
       fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
     if (

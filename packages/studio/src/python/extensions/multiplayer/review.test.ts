@@ -63,6 +63,10 @@ describe('revisão da MP-30', () => {
       `import importlib\nr = importlib.import_module("sz")\n${EXTRA_RULE}`,
       'import builtins\nbuiltins.sz.rules.define_objective(id="extra", target=3, initialProgress=0)',
       `import builtins\nr = getattr(builtins, "sz")\n${EXTRA_RULE}`,
+      'import builtins as b\nb.sz.rules.define_objective(id="extra", target=3, initialProgress=0)',
+      `import builtins as b\nr = getattr(b, "sz")\n${EXTRA_RULE}`,
+      `from builtins import sz as r\n${EXTRA_RULE}`,
+      `from builtins import sz\n${EXTRA_RULE}`,
     ]) {
       const result = await compilePython(`${BASE}\n${alias}`, 'python-pgzero')
       expect(result.ok, alias).toBe(false)
@@ -70,6 +74,16 @@ describe('revisão da MP-30', () => {
         expect(JSON.stringify(result.diagnostics), alias).toContain(
           'sem importar nem dar outro nome',
         )
+    }
+  })
+
+  test('2b. `getattr` de um objeto do aluno com o nome sz não é confundido com o namespace', async () => {
+    for (const line of [
+      'from types import SimpleNamespace\nsprite = SimpleNamespace(sz=2)\ntamanho = getattr(sprite, "sz")',
+      'import os as builtins_do_aluno\nvalor = getattr(builtins_do_aluno, "sz", 0)',
+    ]) {
+      const result = await compilePython(`${BASE}\n${line}`, 'python-pgzero')
+      expect(JSON.stringify(result.ok ? [] : result.diagnostics), line).toBe('[]')
     }
   })
 
