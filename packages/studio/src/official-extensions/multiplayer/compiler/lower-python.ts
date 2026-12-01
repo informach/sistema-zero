@@ -190,13 +190,39 @@ export function lowerPython(tree: PythonNode, path: string, sourceLength: number
     if (n.kind === 'arg' && n.fields.arg === 'sz') fail(n)
     // `sz` é fornecido pelo complemento, nunca importado: `import sz as x`, `import sz.rules`
     // e `from sz import rules` criariam um apelido, e as regras escritas por ele sumiriam.
+    // `from .sz import x` é um módulo do próprio aluno, não o namespace.
+    const level = n.fields.level as { literal?: string; value?: string } | null | undefined
+    const absolute = !level || (level.literal === 'int' && level.value === '0')
     const imported =
-      n.kind === 'ImportFrom'
+      n.kind === 'ImportFrom' && absolute
         ? n.fields.module
         : n.kind === 'alias' && parent?.kind === 'Import'
           ? n.fields.name
           : undefined
-    if (typeof imported === 'string' && (imported === 'sz' || imported.startsWith('sz.')))
+    const namespaceName = (value: unknown) =>
+      typeof value === 'string' && (value === 'sz' || value.startsWith('sz.'))
+    if (namespaceName(imported))
+      fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
+    // Os mesmos apelidos por caminhos dinâmicos: `__import__('sz')`, `importlib.import_module`,
+    // `getattr(builtins, 'sz')` e `builtins.sz` também esconderiam as regras.
+    if (n.kind === 'Call') {
+      const callee = member(n.fields.func)
+      const args = Array.isArray(n.fields.args) ? n.fields.args.map(node) : []
+      const literalAt = (index: number) =>
+        args[index]?.kind === 'Constant' ? args[index]?.fields.value : undefined
+      const calleeName = callee?.at(-1)
+      if (
+        ((calleeName === '__import__' || calleeName === 'import_module') &&
+          namespaceName(literalAt(0))) ||
+        (calleeName === 'getattr' && literalAt(1) === 'sz')
+      )
+        fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
+    }
+    if (
+      n.kind === 'Attribute' &&
+      n.fields.attr === 'sz' &&
+      ['builtins', '__builtins__'].includes(member(n.fields.value)?.[0] ?? '')
+    )
       fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
     if (
       (['FunctionDef', 'AsyncFunctionDef', 'ClassDef'].includes(n.kind) &&

@@ -192,6 +192,51 @@ function guardsForProgram(
   return importsProvider(tree) ? withProviders() : guardedAttributes(ordinary)
 }
 
+/** An absolute import (`from sz import x`); `from .sz import x` is the child's own module. */
+function absoluteImport(value: PythonNode): boolean {
+  const level = value.fields.level
+  return (
+    level === null ||
+    level === undefined ||
+    (typeof level === 'object' &&
+      !Array.isArray(level) &&
+      'literal' in level &&
+      level.literal === 'int' &&
+      level.value === '0')
+  )
+}
+
+/**
+ * Owner of the reserved namespace (Multiplayer `sz`) this node is rooted at, if any: a call,
+ * attribute chain or name from it, or an absolute import of it (`import sz as x`, `from sz
+ * import rules`), which its compiler refuses. Only the owner's codecs may read such a node.
+ */
+export function pythonReservedNamespaceOwner(
+  value: PythonNode,
+  reserved: ReadonlyMap<string, string> | undefined,
+): string | undefined {
+  if (!reserved?.size) return undefined
+  const importedOwner = (module: unknown) =>
+    typeof module === 'string' ? reserved.get(module.split('.')[0]!) : undefined
+  if (value.kind === 'ImportFrom')
+    return absoluteImport(value) ? importedOwner(value.fields.module) : undefined
+  if (value.kind === 'Import' && nodes(value.fields.names))
+    for (const alias of value.fields.names) {
+      const owner = importedOwner(alias.fields.name)
+      if (owner) return owner
+    }
+  let current: PythonNode | undefined = value
+  if (current.kind === 'Expr')
+    current = isNode(current.fields.value) ? current.fields.value : undefined
+  if (current?.kind === 'Call')
+    current = isNode(current.fields.func) ? current.fields.func : undefined
+  while (current?.kind === 'Attribute')
+    current = isNode(current.fields.value) ? current.fields.value : undefined
+  return current?.kind === 'Name' && typeof current.fields.id === 'string'
+    ? reserved.get(current.fields.id)
+    : undefined
+}
+
 export function pythonASTToVisual(
   tree: PythonNode,
   options: {
@@ -214,30 +259,7 @@ export function pythonASTToVisual(
   const context = { isModule: resolves.isModule, functionParams: resolves.functionParams }
   const index = pythonCodecIndex(codecs)
   const reserved = pythonResolverOptionsOf(codecs).reservedNamespaces
-  /** Owner of the reserved namespace this call/attribute/name is rooted at, if any. */
-  function reservedOwner(value: PythonNode): string | undefined {
-    if (!reserved?.size) return undefined
-    // Importing a reserved namespace (`import sz as x`, `from sz import rules`) is refused by its
-    // compiler: it stays as preserved source, never a generic import block.
-    const importedOwner = (module: unknown) =>
-      typeof module === 'string' ? reserved.get(module.split('.')[0]!) : undefined
-    if (value.kind === 'ImportFrom') return importedOwner(value.fields.module)
-    if (value.kind === 'Import' && nodes(value.fields.names))
-      for (const alias of value.fields.names) {
-        const owner = importedOwner(alias.fields.name)
-        if (owner) return owner
-      }
-    let current: PythonNode | undefined = value
-    if (current.kind === 'Expr')
-      current = isNode(current.fields.value) ? current.fields.value : undefined
-    if (current?.kind === 'Call')
-      current = isNode(current.fields.func) ? current.fields.func : undefined
-    while (current?.kind === 'Attribute')
-      current = isNode(current.fields.value) ? current.fields.value : undefined
-    return current?.kind === 'Name' && typeof current.fields.id === 'string'
-      ? reserved.get(current.fields.id)
-      : undefined
-  }
+  const reservedOwner = (value: PythonNode) => pythonReservedNamespaceOwner(value, reserved)
   let count = 0
   function project(value: PythonNode, role: PythonBlockRole, depth = 0): PythonVisualNode {
     if (++count > 20_000 || depth > 80) throw new Error('O programa excede o limite visual.')
