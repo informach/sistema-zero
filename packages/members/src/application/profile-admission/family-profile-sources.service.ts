@@ -1,17 +1,27 @@
 import type { ParentProfileActor } from '@sistemazero/core/family-identity'
-import { ParentProfileActorSchema } from '@sistemazero/core/family-identity'
+import {
+  FamilyAuthorityDecisionSchema,
+  ParentProfileActorSchema,
+} from '@sistemazero/core/family-identity'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   type FamilyProfileSources,
+  type FamilyProfileSourcesPage,
+  type FamilyProfileSourcesQuery,
+  FamilyProfileSourcesQuerySchema,
   FamilyProfileSourcesSchema,
-  type FamilyProfileSourceView,
 } from '@sistemazero/core/profile-admission'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { FamilyAuthority } from '../../domain/ports/family-authority.port'
 
 export interface FamilyProfileSourcesReader {
-  list(familyId: string, now: Date, deadline: () => void): Promise<FamilyProfileSourceView[]>
+  list(
+    familyId: string,
+    now: Date,
+    deadline: () => void,
+    query: FamilyProfileSourcesQuery,
+  ): Promise<FamilyProfileSourcesPage>
 }
 
 /**
@@ -26,13 +36,22 @@ export class FamilyProfileSourcesService {
     private readonly clock: () => Date,
   ) {}
 
-  async list(actorInput: ParentProfileActor, familyInput: string): Promise<FamilyProfileSources> {
+  async list(
+    actorInput: ParentProfileActor,
+    familyInput: string,
+    queryInput: { cursor?: string | null; limit?: number } = {},
+  ): Promise<FamilyProfileSources> {
     const actor = ParentProfileActorSchema.parse(actorInput),
       familyId = IdentityUuidSchema.parse(familyInput)
     if (!this.authority) throw new ParentAuthorityUnavailableError()
+    const query = FamilyProfileSourcesQuerySchema.parse(queryInput)
+    const startedAt = this.clock().getTime()
+    if (!Number.isFinite(startedAt)) throw new ParentAuthorityUnavailableError()
     let decision: Awaited<ReturnType<FamilyAuthority['authorize']>>
     try {
-      decision = await this.authority.authorize({ actor, familyId, permission: 'manage_family' })
+      decision = FamilyAuthorityDecisionSchema.parse(
+        await this.authority.authorize({ actor, familyId, permission: 'manage_family' }),
+      )
     } catch (cause) {
       throw new ParentAuthorityUnavailableError(cause)
     }
@@ -43,14 +62,20 @@ export class FamilyProfileSourcesService {
       decision.permission !== 'manage_family'
     )
       throw new ParentAuthorityUnavailableError()
-    if (!decision.allowed) throw new AccessDeniedError('Esta conta não gerencia esta família.')
+    const checkedAt = Date.parse(decision.checkedAt)
     const validUntil = Date.parse(decision.validUntil)
+    let lastAt = startedAt
     const assertWindow = () => {
       const at = this.clock().getTime()
-      if (!Number.isFinite(at) || at >= validUntil) throw new ParentAuthorityUnavailableError()
+      if (!Number.isFinite(at) || at < lastAt || checkedAt > at || at >= validUntil)
+        throw new ParentAuthorityUnavailableError()
+      lastAt = at
     }
     assertWindow()
-    const sources = await this.reader.list(familyId, this.clock(), assertWindow)
-    return FamilyProfileSourcesSchema.parse({ familyId, sources })
+    if (!decision.allowed) throw new AccessDeniedError('Esta conta não gerencia esta família.')
+    const page = await this.reader.list(familyId, new Date(lastAt), assertWindow, query)
+    const result = FamilyProfileSourcesSchema.parse({ familyId, ...page })
+    assertWindow()
+    return result
   }
 }

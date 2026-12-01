@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: seleção paginada de fonte e janela D2 (01/12/2026)
+
+Fonte familiar informativa inclui grant presente ou futuro, nunca vencido ou
+de versão/beneficiário diferente. Elegibilidade no SQL ANTES de limit+1; cursor
+kind:UUID preserva namespace. GET profile-sources recebe limit1..100 (default50)
+e cursor; resposta page.limit/nextCursor, percorrer até null. Não antecipar uso
+por mostrar fonte futura. D2 usa eco exato, clock antesRPC/futuro/recuo/prazo,
+guard depois do reader+DTO; gateway recebe clock real na DI. Token da rota
+configurado em todos os ambientes; private no-store nas recusas. SQL6/24 e
+transporte4/37; revisão independente limpa. SemDDL/aceite de P1-02 inteira.
+Guia ajustes-fontes-perfis.md; qualificação/deploy remotos ainda necessários.
+
 ## P1-05: entrega comercial atômica e cobertura financiada (01/12/2026)
 
 `commerce.composition.ts` compõe PurchaseFulfillment, com o comando integral,
