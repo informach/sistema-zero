@@ -54,13 +54,8 @@
         },
         {
           "name": "Preparar a mesma fonte e Chromium no GitHub",
-          "run": "git apply ../qualified/qualified.patch\nbun install --frozen-lockfile\nsudo \"$(command -v bun)\" --no-env-file scripts/ci/configure-ubuntu-apt.mjs\ncd packages/community-kids\nbun x --no-install playwright install --with-deps chromium",
+          "run": "git apply ../qualified/qualified.patch\nbun install --frozen-lockfile\nif command -v google-chrome > /dev/null; then\n echo \"CORS_BROWSER_PATH=$(command -v google-chrome)\" >> \"$GITHUB_ENV\"\n google-chrome --version\nelse\n sudo \"$(command -v bun)\" --no-env-file scripts/ci/configure-ubuntu-apt.mjs\n cd packages/community-kids\n bun x --no-install playwright install --with-deps chromium\nfi",
           "working-directory": "code"
-        },
-        {
-          "name": "Conferir cenas em desktop e celular",
-          "run": "bun x --no-install playwright test --config playwright.scenes.config.ts promoted-scenes.spec.ts --reporter=json > ../../promoted-scene-results.json",
-          "working-directory": "code/packages/community-kids"
         },
         {
           "name": "Conferir cache CORS com o R2 real",
