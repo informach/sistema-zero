@@ -165,3 +165,15 @@ index 8fd3cf157..0a646c444 100644
          </Canvas>
        </div>
      </>
+diff --git a/scripts/ci/staging-deploy-workflow.test.ts b/scripts/ci/staging-deploy-workflow.test.ts
+index bb5b7e639..3477bcf99 100644
+--- a/scripts/ci/staging-deploy-workflow.test.ts
++++ b/scripts/ci/staging-deploy-workflow.test.ts
+@@ -98,6 +98,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
+         .map(([name, job]) => [name, job['timeout-minutes']]),
+     ),
+   ).toEqual({
++    typecheck: 50,
+     ci: 90,
+     arquipelago: 20,
+     'studio-python-extensions': 15,

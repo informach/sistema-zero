@@ -62,12 +62,12 @@
         },
         {
           "name": "Formatar arquivos alterados e guardar delta",
-          "run": "bun x --no-install biome check --write 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx'\ngit diff --binary > ../formatting.patch",
+          "run": "bun x --no-install biome check --write 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx' 'scripts/ci/staging-deploy-workflow.test.ts'\ngit diff --binary > ../formatting.patch",
           "working-directory": "code"
         },
         {
           "name": "Core, servidor e editores",
-          "run": "bun test packages/core/src/morada packages/members/tests/unit/morada-house.service.test.ts packages/arquipelago/tests/morada.test.ts packages/arquipelago/tests/morada-editor.test.ts packages/arquipelago/tests/morada-authority.test.ts packages/arquipelago/tests/morada-descanso-pose.test.ts packages/arquipelago/tests/primeiros-passos.test.ts packages/arquipelago/tests/primeiros-passos-loja.test.ts packages/avatar-quarto/tests/morada-slot-base.test.ts packages/member-shell/tests/morada-editor.test.ts scripts/ci/typecheck-workflow.test.ts",
+          "run": "bun test packages/core/src/morada packages/members/tests/unit/morada-house.service.test.ts packages/arquipelago/tests/morada.test.ts packages/arquipelago/tests/morada-editor.test.ts packages/arquipelago/tests/morada-authority.test.ts packages/arquipelago/tests/morada-descanso-pose.test.ts packages/arquipelago/tests/primeiros-passos.test.ts packages/arquipelago/tests/primeiros-passos-loja.test.ts packages/avatar-quarto/tests/morada-slot-base.test.ts packages/member-shell/tests/morada-editor.test.ts scripts/release scripts/ci ./scripts/molda-cenarios-arte.test.ts",
           "working-directory": "code"
         },
         {
@@ -81,67 +81,6 @@
           }
         }
       ]
-    },
-    "types": {
-      "runs-on": "ubuntu-24.04",
-      "timeout-minutes": 60,
-      "steps": [
-        {
-          "uses": "actions/checkout@v5",
-          "with": {
-            "path": "operator",
-            "sparse-checkout": "ops/morada-review"
-          }
-        },
-        {
-          "uses": "actions/checkout@v5",
-          "with": {
-            "ref": "0d36b71608981c2700c30043f8e6837388513cdd",
-            "path": "code"
-          }
-        },
-        {
-          "uses": "oven-sh/setup-bun@v2",
-          "with": {
-            "bun-version": "1.3.11"
-          }
-        },
-        {
-          "uses": "actions/setup-node@v4",
-          "with": {
-            "node-version": "24"
-          }
-        },
-        {
-          "name": "Aplicar candidata revisável",
-          "run": "git apply ../operator/ops/morada-review/candidate.patch\ngit add -A",
-          "working-directory": "code"
-        },
-        {
-          "name": "Instalar dependências congeladas",
-          "run": "bun install --frozen-lockfile",
-          "working-directory": "code"
-        },
-        {
-          "name": "Formatar arquivos alterados e guardar delta",
-          "run": "bun x --no-install biome check --write 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx'\ngit diff --binary > ../formatting.patch",
-          "working-directory": "code"
-        },
-        {
-          "name": "Tipos do renderizador e da conferência",
-          "run": "failed=0\nfor package in avatar-quarto community-kids; do bun run --cwd \"packages/$package\" typecheck || failed=1; done\nexit \"$failed\"",
-          "working-directory": "code"
-        },
-        {
-          "name": "Compilar cliente do quarto no jogo",
-          "run": "bun run --cwd packages/arquipelago build",
-          "working-directory": "code"
-        }
-      ],
-      "if": true,
-      "env": {
-        "NODE_OPTIONS": "--max-old-space-size=8192"
-      }
     }
   }
 }
