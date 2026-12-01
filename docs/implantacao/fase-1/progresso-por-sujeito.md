@@ -255,3 +255,45 @@ ativação de DI neste recorte. Review022001 foi reproduzido (RED0/1), corrigido
 Galeria legada passou8/41, confirmação SQL1/4 e HTTP/lifetime14/97. Essas provas
 não aprovam cutover, jobs/R2/BFF, player, remoção adultaV2 ou fechamento da etapa.
 O021001 segue aberto no action-check local, fora deste recorte.
+
+
+## Leitores de aparência e rascunhos da aula
+
+LearningAppearanceReader lê avatar e quarto no espaço derivado do sujeito Auth.
+Não usa curso ou pagador para escolher essa chave. A origem da configuração deve
+coincidir com a proveniência do perfil; divergência causa conflito, sem corrigir
+a linha para o guardião atual. O quarto e seu inventário são lidos no mesmo
+snapshot. A leitura não cria perfil, avatar ou quarto quando não existem.
+
+LearningLessonDraftReader exige aula e blocos ativos do tipo correspondente a
+lesson-studio, lesson-pinta ou lesson-molda. Confere a origem e devolve apenas
+fingerprint e data da versão confirmada/viva, nunca os campos pending*. O serviço
+de seção usa essa informação para comparar rascunho e entrega. Contexto da aula,
+namespace, lifecycle e validade são conferidos até o retorno da consulta.
+
+Os UUIDs dos blocos são normalizados antes da deduplicação. A busca em item_id,
+que é uma coluna textual, usa os IDs canônicos retornados pelo conteúdo. Assim,
+maiúsculas e minúsculas do mesmo UUID não escondem o rascunho ou criam conflito
+artificial. O023001 foi reproduzido(RED0/1), corrigido(GREEN3/21) e confirmado
+pelo revisor. Isso não reescreve IDs ou chaves R2 dos registros existentes.
+
+A inspeção READ ONLY de05:04UTC encontrou21 rascunhos em staging e25 em produção,
+todos com IDs UUID canônicos, sem grafias duplicadas. Foram coletadas só contagens
+por ferramenta/espaço, sem projeto ou identificadores pessoais. A consulta trata
+rótulos do enum como texto porque os ambientes estão em versões diferentes;
+o produto não recebeu fallback para ferramenta ausente. Repetir a inspeção antes
+do cutover e regularizar explicitamente qualquer divergência posterior, sem
+mesclar projetos ou alterar recibos de storage assinados pelo primeiro acesso.
+
+appearance-store e creation-draft-state-store compartilham as primitivas com os
+leitores anteriores. A projeção legada continua sem a coluna de origem adicionada
+internamente à consulta. O predicado de índice confirmado/vivo é único e conserva
+o comportamento da listagem e do cálculo de uso das criações.
+
+SQL73/355 passou, incluindo alias adulto/criança, continuidade com criador cercado,
+origem divergente, rascunhos dos três editores, escopo da aula, versões pendentes,
+encerramento infantil e validade vencida durante SELECT bloqueado. Criações
+legadas passaramSQL1/39 e as regressõesHTTP73/648. Não houve DDL ou composição.
+Escritores, transporte/R2, jobs e o restante do pipeline ainda precisam ser
+convertidos; o021001 continua aberto. São leitores privados de execução, sem
+substituir a autorização própria de relatórios para responsáveis ou equipe.

@@ -1,0 +1,61 @@
+{
+  "classification": "lesson-draft UUID text inventory before prepared reader activation; no normalization or data change",
+  "observations": [
+    {
+      "environment": "staging",
+      "service": "members",
+      "commit": "a75227070a0c7fd31c70a63630572fb5e303dd6d",
+      "observedAt": "2026-12-01T05:04:08.073Z",
+      "mode": "read-only; aggregate counts only; no identity or project payload",
+      "result": {
+        "draftIds": [
+          {
+            "audience": "adult",
+            "tool": "lesson-studio",
+            "total": 2,
+            "alive_committed": 2,
+            "noncanonical_uuid_case": 0,
+            "non_uuid_shape": 0
+          },
+          {
+            "audience": "kids",
+            "tool": "lesson-studio",
+            "total": 19,
+            "alive_committed": 19,
+            "noncanonical_uuid_case": 0,
+            "non_uuid_shape": 0
+          }
+        ],
+        "foldedDuplicates": []
+      }
+    },
+    {
+      "environment": "production",
+      "service": "members",
+      "commit": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "observedAt": "2026-12-01T05:04:11.805Z",
+      "mode": "read-only; aggregate counts only; no identity or project payload",
+      "result": {
+        "draftIds": [
+          {
+            "audience": "adult",
+            "tool": "lesson-studio",
+            "total": 2,
+            "alive_committed": 2,
+            "noncanonical_uuid_case": 0,
+            "non_uuid_shape": 0
+          },
+          {
+            "audience": "kids",
+            "tool": "lesson-studio",
+            "total": 23,
+            "alive_committed": 23,
+            "noncanonical_uuid_case": 0,
+            "non_uuid_shape": 0
+          }
+        ],
+        "foldedDuplicates": []
+      }
+    }
+  ]
+}

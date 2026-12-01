@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
-import { and, eq } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
 import type { RoomRepository } from '../../../domain/ports/room-repository.port'
 import type { RoomState } from '../../../domain/room/room-catalog'
+import { readRoomConfiguration, readRoomInventory } from './appearance-store'
 import type { Database } from './db'
 import { roomInventory, roomState } from './schema'
 
@@ -10,11 +10,7 @@ export class DrizzleRoomRepository implements RoomRepository {
   constructor(private readonly db: Database) {}
 
   async getState(userId: string, audience: CourseAudience): Promise<RoomState | null> {
-    const [row] = await this.db
-      .select({ state: roomState.state })
-      .from(roomState)
-      .where(and(eq(roomState.userId, userId), eq(roomState.audience, audience)))
-      .limit(1)
+    const row = await readRoomConfiguration(this.db, userId, audience)
     return row?.state ?? null
   }
 
@@ -44,11 +40,7 @@ export class DrizzleRoomRepository implements RoomRepository {
   }
 
   async listInventory(userId: string, audience: CourseAudience): Promise<string[]> {
-    const rows = await this.db
-      .select({ itemId: roomInventory.itemId })
-      .from(roomInventory)
-      .where(and(eq(roomInventory.userId, userId), eq(roomInventory.audience, audience)))
-    return rows.map((r) => r.itemId)
+    return readRoomInventory(this.db, userId, audience)
   }
 
   async addToInventory(

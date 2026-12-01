@@ -1,6 +1,22 @@
 # CLAUDE.md — @sistemazero/members
 
 
+## P1-02: aparência e rascunhos por sujeito (01/12/2026, leitores preparados)
+
+LearningAppearanceReader exige contexto Auth, deriva espaço do kind e valida
+accountId como origem histórica. Quarto/inventário no mesmo snapshot. O
+LearningLessonDraftReader exige aula, blocos ativos do tipo e origem; lê só
+índice confirmado/vivo, não pending*. Canonicaliza UUIDs antes do Set e usa os
+IDs retornados do conteúdo na coluna textual item_id.023001 corrigidoRED0/1→
+GREEN3/21 e confirmado. Shared appearance-store/creation-draft-state-store
+preservam leitores legados e sua projeção. Leitura não materializa/corrige dados.
+SQL73/355; criações SQL1/39; HTTP73/648. SemDDL/DI/escritores/jobs novos.
+Inventário readonly05:04Z staging21/prod25 rascunhos canônicos, sem duplicatas;
+consultar evidencias/p1-02/appearance-draft-preflight.json. Não é prova de posse
+por catálogo nem autorização de cutover. Writers/R2/jobs e021001 permanecem
+abertos; não religar autorizador atual como origem em outros caminhos.
+
+
 ## P1-02: certificados por sujeito (01/12/2026, preparados)
 
 LearningCertificateRepository exige contexto Auth; DTO sem userId/accountId.

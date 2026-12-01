@@ -55,6 +55,7 @@ import type {
   CreationUploadReservation,
   CreationUsage,
 } from '../../../domain/ports/creations-repository.port'
+import { aliveCommittedCreations, readCreationDraftStateRows } from './creation-draft-state-store'
 import type { Database } from './db'
 import { clearPending, expirePintaUnits } from './pinta-causal-leases'
 import { retirePintaPointer, trackPaletteTicket } from './pinta-causal-retirement'
@@ -299,9 +300,8 @@ const whereItem = (userId: string, tool: CreationTool, itemId: string, audience:
   )
 
 /** Só o que já COMMITOU alguma vez e está vivo: reserva sem upload não é uma criação guardada. */
-const whereAliveCommitted = () => and(isNull(creations.deletedAt), isNotNull(creations.storageRef))
 /** Itens vivos confirmados + lápides que precisam convergir nos outros aparelhos. */
-const whereIndexed = () => or(whereAliveCommitted(), isNotNull(creations.deletedAt))
+const whereIndexed = () => or(aliveCommittedCreations(), isNotNull(creations.deletedAt))
 
 /**
  * Índice das criações "guardadas na conta". Toda operação é keyada por
@@ -597,24 +597,12 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     itemIds: readonly string[],
     audience: CourseAudience = this.audience,
   ): Promise<CreationDraftState[]> {
-    if (itemIds.length === 0) return []
-    const rows = await this.db
-      .select({
-        itemId: creations.itemId,
-        fingerprint: creations.contentFingerprint,
-        syncedAt: creations.syncedAt,
-      })
-      .from(creations)
-      .where(
-        and(
-          eq(creations.userId, userId),
-          eq(creations.audience, audience),
-          eq(creations.tool, tool),
-          inArray(creations.itemId, [...itemIds]),
-          whereAliveCommitted(),
-        ),
-      )
-    return rows
+    const rows = await readCreationDraftStateRows(this.db, userId, tool, itemIds, audience)
+    return rows.map((row) => ({
+      itemId: row.itemId,
+      fingerprint: row.fingerprint,
+      syncedAt: row.syncedAt,
+    }))
   }
 
   async reserveUpload(input: CreationUploadInput): Promise<CreationUploadReservation> {
@@ -1470,7 +1458,11 @@ export async function usageWith(
     })
     .from(creations)
     .where(
-      and(eq(creations.userId, userId), eq(creations.audience, audience), whereAliveCommitted()),
+      and(
+        eq(creations.userId, userId),
+        eq(creations.audience, audience),
+        aliveCommittedCreations(),
+      ),
     )
     .groupBy(creations.tool)
   const countByTool = emptyCountByTool()

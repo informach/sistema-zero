@@ -3,6 +3,7 @@ import { and, eq, inArray } from 'drizzle-orm'
 import { type AvatarConfig, defaultAvatarConfig } from '../../../domain/avatar/avatar-config'
 import type { CourseAudience } from '../../../domain/course/course'
 import type { AvatarRepository } from '../../../domain/ports/avatar-repository.port'
+import { readAvatarConfiguration } from './appearance-store'
 import type { Database } from './db'
 import { avatarConfigs, avatarInventory } from './schema'
 
@@ -10,11 +11,7 @@ export class DrizzleAvatarRepository implements AvatarRepository {
   constructor(private readonly db: Database) {}
 
   async getConfig(userId: string, audience: CourseAudience): Promise<AvatarConfig | null> {
-    const [row] = await this.db
-      .select({ equipped: avatarConfigs.equipped })
-      .from(avatarConfigs)
-      .where(and(eq(avatarConfigs.userId, userId), eq(avatarConfigs.audience, audience)))
-      .limit(1)
+    const row = await readAvatarConfiguration(this.db, userId, audience)
     return row?.equipped ?? null
   }
 

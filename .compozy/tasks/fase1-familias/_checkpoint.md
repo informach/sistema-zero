@@ -3,6 +3,31 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa. Leitores de aparência e rascunhos preparados, sem DI.**
+LearningAppearanceReader deriva espaço pelo kind Auth, valida origem e lê quarto
++inventário no mesmo snapshot. LearningLessonDraftReader exige aula/blocos ativos
+do tipo correto, origem Auth e só índice confirmado/vivo; nunca pending*. IDs
+normalizados antes de Set, busca textual usa IDs canônicos do conteúdo.023001
+corrigidoRED0/1→GREEN3/21, revisor confirmou. SQL73/355; criações legado1/39;
+HTTPavatar/quarto/criações73/648. Primitivas SQL compartilhadas; nenhumaDDL.
+READONLY05:04Z: staging21 e produção25 rascunhos de aula, todos UUIDs canônicos,
+sem duplicatas por case; sem normalização de dados. Inventário compara tool::text
+porque o enum de produção ainda não tem lesson-molda (22P02 confirmado antes do
+ajuste somente da consulta de inventário). Não é fallback no produto.
+Publicar só este delta+tests/docs/review023; preferências e Gateway LOCAL fora.
+Próximo: cálculo puro de seções e coordenação nativa de leitura/conferência/
+persistência, mantendo a MESMA janela para021001. Depois demais consumidores,
+writers, jobs/threads/cohort/Hub, V2 e UX. Não fecharP102; P101 única fechada.
+
+9fbce1a3e publicado:189 é agora imutável, sem reescrever SQL/snapshot/journal.
+SQL7 eSSH desse SHA aprovados; tipos46577979365 ainda ativos na última consulta.
+773 tipos14/SQL7 aprovados eSSH repetido somente readonly passou. StagingMembers
+já estáa75227070 (preflight05:04Z), produção d726. Não é o produtor Auth98 com
+verifiedActor; confirmar AuthREADY/SHA antes de compor consumidor. A752global
+46566274583 avançou para deploy-staging, demais jobs concluíram. Sem cancelamento
+ou deploy manual. Global9fb46577979367pending atrás da implantação ativa.
+
+
 **P1-02 ativa. Certificados por sujeito qualificados, ainda sem DI.**
 LearningCertificateRepository exige contexto Auth; nova emissão grava kind e
 proveniência, snapshots de curso sob lock e clock do wrapper. DTO nativo não

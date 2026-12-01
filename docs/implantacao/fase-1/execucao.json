@@ -163,6 +163,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "learning_appearance_and_lesson_draft_readers_prepared",
+          "sql": "73pass/0fail/355asserts",
+          "legacyCreationSql": "1pass/0fail/39asserts",
+          "httpRegression": "73pass/0fail/648asserts",
+          "review": "reviews-023:1 resolved,0 pending; uppercase UUID RED0/1 to GREEN3/21, independent confirmation",
+          "readonlyInventory": "docs/implantacao/fase-1/evidencias/p1-02/appearance-draft-preflight.json; staging21 and production25 lesson drafts, no noncanonical UUID case, non-UUID shape or folded duplicates at observation",
+          "scope": "Read-only Auth-context appearance/draft ports, no DI or DDL. Stored profile namespace and origin checked; room state/inventory share read snapshot. Drafts require active blocks of the specified lesson/tool, confirmed alive creations only and canonical DB block IDs. Legacy SQL primitives shared without response-shape change. Terminal lifecycle and final deadline preserved even after blocked SELECT. Writes, jobs, storage/R2, native pipeline composition and021001 remain open."
+        },
+        {
           "kind": "learning_certificate_subject_persistence_prepared",
           "sql": "66pass/0fail/313asserts",
           "populatedUpgrade": "1pass/0fail/6asserts, official188 to189; original snapshot and serial unchanged; null namespace and CHECK23514 verified",

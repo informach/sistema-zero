@@ -10,8 +10,9 @@ import {
   type LearningBlockProgress,
 } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
-import { eq, sql } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
+import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { generateSerial } from '../../src/domain/certificate/certificate'
 import { LessonNotFoundError, QuizBlockNotFoundError } from '../../src/domain/course/course.errors'
 import type { LessonBlockContent, SubmissionBlockKind } from '../../src/domain/course/lesson-block'
@@ -27,12 +28,17 @@ import type { IssueLearningCertificate } from '../../src/domain/ports/learning-c
 import type { SaveLearningQuizAttempt } from '../../src/domain/ports/learning-quiz-attempt-repository.port'
 import type { SaveLearningSectionProgress } from '../../src/domain/ports/learning-section-progress-repository.port'
 import type { SaveLearningSubmission } from '../../src/domain/ports/learning-submission-repository.port'
+import { defaultRoomState } from '../../src/domain/room/room-catalog'
+import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
+import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLearningActivityRepository } from '../../src/infrastructure/persistence/drizzle/learning-activity.repository'
+import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningCertificateRepository } from '../../src/infrastructure/persistence/drizzle/learning-certificate.repository'
 import { DrizzleLearningGalleryCopyRepository } from '../../src/infrastructure/persistence/drizzle/learning-gallery-copy.repository'
+import { DrizzleLearningLessonDraftReader } from '../../src/infrastructure/persistence/drizzle/learning-lesson-draft.reader'
 import { DrizzleLearningLessonStateRepository } from '../../src/infrastructure/persistence/drizzle/learning-lesson-state.repository'
 import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLearningQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/learning-quiz-attempt.repository'
@@ -40,12 +46,15 @@ import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructu
 import { DrizzleLearningSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission.repository'
 import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
 import { DrizzleQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/quiz-attempt.repository'
+import { DrizzleRoomRepository } from '../../src/infrastructure/persistence/drizzle/room.repository'
 import {
   accessGrants,
   accountDeletionFences,
+  avatarConfigs,
   canonicalLearnerProfiles,
   certificatesIssued,
   courses,
+  creations,
   galleryCopyAttempts,
   learningAttempts,
   learningLessonSubjects,
@@ -62,6 +71,7 @@ import {
   modules,
   profilePreferences,
   quizAttempts,
+  roomState,
   studioSubmissions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
@@ -369,15 +379,15 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await repo.getPalette(c.scope)).toBe('green')
   })
 
-  async function waitForWrite() {
+  async function waitForDatabaseWait(waitEvent: 'advisory' | 'relation' = 'advisory') {
     for (let i = 0; i < 200; i++) {
       const rows = await current().db.execute(
-        sql`select 1 from pg_stat_activity where datname = current_database() and wait_event = 'advisory'`,
+        sql`select 1 from pg_stat_activity where datname = current_database() and wait_event = ${waitEvent}`,
       )
       if (rows.length) return
       await new Promise((resolve) => setTimeout(resolve, 5))
     }
-    throw new Error('Escrita não esperou a trava real.')
+    throw new Error('Consulta não esperou a trava real.')
   }
 
   async function sectionFixture(
@@ -650,7 +660,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         : repo.savePosition(c.scope, fixture.lessonId, 66),
     )
     try {
-      await waitForWrite()
+      await waitForDatabaseWait()
       time = base + 2001
       release.resolve()
       expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
@@ -1018,7 +1028,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     await locked.promise
     const pending = rejectedOrNull(() => repo.save(c.scope, command))
     try {
-      await waitForWrite()
+      await waitForDatabaseWait()
       time = base + 2001
       release.resolve()
       expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
@@ -1346,7 +1356,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     await locked.promise
     const pending = rejectedOrNull(() => repo.save(c.scope, command))
     try {
-      await waitForWrite()
+      await waitForDatabaseWait()
       time = base + 2001
       release.resolve()
       expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
@@ -1732,7 +1742,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     await locked.promise
     const pending = rejectedOrNull(() => repo.issue(c.scope, command))
     try {
-      await waitForWrite()
+      await waitForDatabaseWait()
       time = base + 2001
       release.resolve()
       expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
@@ -1815,6 +1825,212 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       if (owned) await authority.unsafe(`drop database "${migrationName}"`)
     }
   }, 30_000)
+
+  test('leitura de avatar e quarto mantém origem entre guardiões e não cria perfil ou estado ausente', async () => {
+    const c = child(),
+      repo = new DrizzleLearningAppearanceReader(current().db, clock),
+      avatars = new DrizzleAvatarRepository(current().db),
+      rooms = new DrizzleRoomRepository(current().db),
+      avatar = { ...defaultAvatarConfig(c.profileId), customized: true },
+      room = defaultRoomState()
+    expect(await repo.avatar(c.scope)).toBeNull()
+    expect(await repo.room(c.scope)).toEqual({ state: null, inventory: [] })
+    await avatars.upsertConfig(c.profileId, c.creator, 'kids', avatar, clock())
+    await rooms.upsertState(c.profileId, c.creator, 'kids', room, clock())
+    await rooms.addToInventory(c.profileId, 'kids', 'synthetic-chair', clock())
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    const next = withAnotherAuthorizer(c.scope)
+    expect(await repo.avatar(next)).toEqual(avatar)
+    expect(await repo.room(next)).toEqual({ state: room, inventory: ['synthetic-chair'] })
+    expect(await avatars.getConfig(c.profileId, 'kids')).toEqual(avatar)
+    expect(await rooms.getState(c.profileId, 'kids')).toEqual(room)
+    expect(await rooms.listInventory(c.profileId, 'kids')).toEqual(['synthetic-chair'])
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('aparência separa UUID adulto/infantil e não usa o autorizador para corrigir proveniência divergente', async () => {
+    const c = child(true),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      repo = new DrizzleLearningAppearanceReader(current().db, clock),
+      avatars = new DrizzleAvatarRepository(current().db),
+      rooms = new DrizzleRoomRepository(current().db),
+      childAvatar = { ...defaultAvatarConfig(c.profileId), customized: true },
+      adultAvatar = defaultAvatarConfig(c.profileId),
+      childRoom = { ...defaultRoomState(), wallColors: { left: '#112233', right: '#445566' } }
+    await avatars.upsertConfig(c.profileId, c.creator, 'kids', childAvatar, clock())
+    await avatars.upsertConfig(c.profileId, c.profileId, 'adult', adultAvatar, clock())
+    await rooms.upsertState(c.profileId, c.creator, 'kids', childRoom, clock())
+    await rooms.upsertState(c.profileId, c.profileId, 'adult', defaultRoomState(), clock())
+    expect(await repo.avatar(c.scope)).toEqual(childAvatar)
+    expect(await repo.avatar(adult)).toEqual(adultAvatar)
+    expect((await repo.room(c.scope)).state).toEqual(childRoom)
+    expect((await repo.room(adult)).state).toEqual(defaultRoomState())
+    await current()
+      .db.update(avatarConfigs)
+      .set({ accountId: c.scope.scope.actor.userId })
+      .where(and(eq(avatarConfigs.audience, 'kids'), eq(avatarConfigs.userId, c.profileId)))
+    expect(await rejected(() => repo.avatar(c.scope))).toBeInstanceOf(LearningConflictError)
+    await current()
+      .db.update(roomState)
+      .set({ accountId: c.scope.scope.actor.userId })
+      .where(and(eq(roomState.audience, 'kids'), eq(roomState.userId, c.profileId)))
+    expect(await rejected(() => repo.room(c.scope))).toBeInstanceOf(LearningConflictError)
+    expect(await repo.avatar(adult)).toEqual(adultAvatar)
+  })
+
+  test.each([
+    'studio',
+    'pinta',
+    'molda',
+  ] as const)('rascunho %s usa só conteúdo confirmado e vivo da aula com origem correta', async (kind) => {
+    const c = child(),
+      fixture = await submissionFixture(kind),
+      missing = await submissionFixture(kind),
+      deleted = await submissionFixture(kind),
+      repo = new DrizzleLearningLessonDraftReader(current().db, clock),
+      tool =
+        kind === 'studio' ? 'lesson-studio' : kind === 'pinta' ? 'lesson-pinta' : 'lesson-molda'
+    const seed = (blockId: string, storageRef: string | null, deletedAt: Date | null = null) => ({
+      id: randomUUID(),
+      userId: c.profileId,
+      accountId: c.creator,
+      audience: 'kids' as const,
+      tool,
+      itemId: blockId,
+      name: 'Rascunho sintético',
+      kind,
+      itemUpdatedAt: clock(),
+      createdAt: clock(),
+      syncedAt: clock(),
+      storageRef,
+      deletedAt,
+      contentFingerprint: `v1:${'1'.repeat(64)}`,
+      pendingContentFingerprint: `v1:${'2'.repeat(64)}`,
+    })
+    await current()
+      .db.insert(creations)
+      .values([
+        seed(fixture.blockId, 'synthetic/current.gz'),
+        seed(missing.blockId, null),
+        seed(deleted.blockId, null, clock()),
+      ])
+    const expected = [
+      { itemId: fixture.blockId, fingerprint: `v1:${'1'.repeat(64)}`, syncedAt: clock() },
+    ]
+    expect(
+      await repo.read(c.scope, fixture.lessonId, tool, [fixture.blockId.toUpperCase()]),
+    ).toEqual(expected)
+    expect(
+      await repo.read(withAnotherAuthorizer(c.scope), fixture.lessonId, tool, [
+        fixture.blockId.toUpperCase(),
+        fixture.blockId,
+      ]),
+    ).toEqual(expected)
+    expect(await repo.read(c.scope, missing.lessonId, tool, [missing.blockId])).toEqual([])
+    expect(await repo.read(c.scope, deleted.lessonId, tool, [deleted.blockId])).toEqual([])
+    expect(
+      await rejected(() => repo.read(c.scope, missing.lessonId, tool, [fixture.blockId])),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      await new DrizzleCreationsRepository(current().db).getDraftStates(c.profileId, tool, [
+        fixture.blockId,
+      ]),
+    ).toEqual(expected)
+    await current()
+      .db.update(creations)
+      .set({ accountId: c.scope.scope.actor.userId })
+      .where(eq(creations.itemId, fixture.blockId))
+    expect(
+      await rejected(() => repo.read(c.scope, fixture.lessonId, tool, [fixture.blockId])),
+    ).toBeInstanceOf(LearningConflictError)
+  })
+
+  test('rascunhos separam audiência armazenada sem reclassificar pelo curso e encerramento infantil fecha os leitores', async () => {
+    const c = child(true),
+      fixture = await submissionFixture(),
+      repo = new DrizzleLearningLessonDraftReader(current().db, clock),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId }
+    await current()
+      .db.insert(creations)
+      .values(
+        ['kids', 'adult'].map((audience) => ({
+          id: randomUUID(),
+          userId: c.profileId,
+          accountId: c.creator,
+          audience: audience === 'kids' ? ('kids' as const) : ('adult' as const),
+          tool: 'lesson-studio' as const,
+          itemId: fixture.blockId,
+          name: 'Rascunho',
+          kind: 'classic',
+          itemUpdatedAt: clock(),
+          createdAt: clock(),
+          syncedAt: clock(),
+          storageRef: `synthetic/${audience}.gz`,
+          contentFingerprint: audience,
+        })),
+      )
+    expect(
+      (await repo.read(c.scope, fixture.lessonId, 'lesson-studio', [fixture.blockId]))[0]
+        ?.fingerprint,
+    ).toBe('kids')
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult' })
+      .where(eq(courses.id, fixture.courseId))
+    expect(
+      (await repo.read(adult, fixture.lessonId, 'lesson-studio', [fixture.blockId]))[0]
+        ?.fingerprint,
+    ).toBe('adult')
+    await preferences().setPalette(c.scope, 'green')
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, c.profileId))
+    expect(
+      await rejected(() => repo.read(c.scope, fixture.lessonId, 'lesson-studio', [])),
+    ).toBeInstanceOf(LearnerProfileConflictError)
+    expect(
+      await rejected(() =>
+        new DrizzleLearningAppearanceReader(current().db, clock).avatar(c.scope),
+      ),
+    ).toBeInstanceOf(LearnerProfileConflictError)
+    expect(
+      (await repo.read(adult, fixture.lessonId, 'lesson-studio', [fixture.blockId]))[0]
+        ?.fingerprint,
+    ).toBe('adult')
+  })
+
+  test('leitor de avatar não devolve estado quando a autorização vence durante SELECT bloqueado', async () => {
+    const c = child(),
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleLearningAppearanceReader(current().db, () => new Date(time)),
+      holder = current().db.transaction(async (tx) => {
+        await tx.execute(sql`lock table members.avatar_configs in access exclusive mode`)
+        locked.resolve()
+        await release.promise
+      })
+    await locked.promise
+    const pending = rejectedOrNull(() => repo.avatar(c.scope))
+    try {
+      await waitForDatabaseWait('relation')
+      time = base + 2001
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+  })
 
   async function activityFixture(audience: 'kids' | 'adult' = 'kids') {
     const fixture = await sectionFixture(audience),
@@ -2088,7 +2304,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       scope: { ...second.scope.scope, validUntil: new Date(base + 800).toISOString() },
     }
     try {
-      await waitForWrite()
+      await waitForDatabaseWait()
       expect(
         await rejectedOrNull(() =>
           repo.save(secondScope, { lessonId: fixture.lessonId, progress: fixture.progress }),
@@ -2336,7 +2552,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       (e) => e,
     )
     try {
-      await waitForWrite()
+      await waitForDatabaseWait()
       release.resolve()
       expect(await admin).toBeNull()
       expect(await pending).toBeNull()
@@ -2373,7 +2589,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       (e) => e,
     )
     try {
-      await waitForWrite()
+      await waitForDatabaseWait()
       time = base + 2000
       release.resolve()
       expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
@@ -2446,7 +2662,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       (e) => e,
     )
     try {
-      await waitForWrite()
+      await waitForDatabaseWait()
       // Caller mutation after the await must not extend the captured proof or replace origin.
       context.scope.validUntil = new Date(base + 2000).toISOString()
       context.scope.identity = { ...context.scope.identity, creatorAccountSnapshotId: randomUUID() }
@@ -2506,7 +2722,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         (e) => e,
       )
     try {
-      await waitForWrite()
+      await waitForDatabaseWait()
       expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
     } finally {
       release.resolve()
