@@ -2,6 +2,11 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-04 concluída na frente própria (01/12).** Provas, revisões e limites em
+docs/implantacao/fase-1/catalogo-cotacoes.md e na entrada P1-04 do execucao.json. A P1-05 recebe:
+cotação com cobertura (vinda do AccessDecision da P1-03), claim com cobertura medida na hora,
+serialização por família no pedido e entrega V2 pelos benefícios congelados.
+
 **P1-02 ativa: consumidor de fontes históricas preparado, sem DI.**
 Gateway privado correlaciona conta/SID/IDs/operador, recalcula hash e valida janela.
 Captura antes da rede e congela profundamente fatos sem escolher namespace/origem;

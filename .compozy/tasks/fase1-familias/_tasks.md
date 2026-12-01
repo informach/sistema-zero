@@ -7,7 +7,7 @@ Diretriz atualizada01/12: cada frente conclui uma etapa, revisa e corrige antes 
 - [x] P1-01: Fixar baseline, contratos e decisões de transição
 - [ ] P1-02: Família durável, responsáveis e admissão por fonte
 - [ ] P1-03: Direitos positivos, contexto e recursos nativos
-- [ ] P1-04: Preço versionado, catálogo e cotações
+- [x] P1-04: Preço versionado, catálogo e cotações
 - [ ] P1-05: Checkout misto, snapshot e entrega idempotente
 - [ ] P1-06: Assinatura familiar, extras, trocas e inadimplência
 - [ ] P1-07: Razão de crédito e estorno parcial durável

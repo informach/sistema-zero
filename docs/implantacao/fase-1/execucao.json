@@ -41,7 +41,7 @@
       "P1-20",
       "P1-21"
     ],
-    "partialWorkPreserved": ["P1-03", "P1-04", "P1-10"],
+    "partialWorkPreserved": ["P1-03", "P1-10"],
     "rule": "in_progress registra trabalho parcial existente; activeTask e parallelAuthorizedTasks podem receber desenvolvimento em checkouts separados. Dependência cruzada é coordenada entre as frentes, sem ampliar outras etapas. Nenhum aceite é presumido.",
     "checkpoint": "docs/implantacao/fase-1/frentes-preservadas.md"
   },
@@ -882,7 +882,7 @@
       "dependencies": ["P1-01"],
       "requirements": ["R29", "R32", "R36", "R69", "R74", "R75", "R76", "R80", "R88", "R92"],
       "acceptance": ["T13", "T26", "T29", "T33", "T34"],
-      "status": "in_progress",
+      "status": "completed",
       "evidence": [
         {
           "kind": "focused_core_pricing_tests",
@@ -986,12 +986,75 @@
           "browserSha": "8db63e62fe8401c9c456674464ced9103749344e",
           "viewports": [1440, 1024, 768, 390, 320],
           "visualInspection": "Capturas inspecionadas; cobertura adaptada para ficar junto ao preço em celular. Tema único do Console mantido. Homologação integrada e aceite humano pendentes."
+        },
+        {
+          "kind": "p104_closure_front",
+          "date": "2026-12-01",
+          "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
+          "commits": ["3c15ddc2d", "f0b43a29c", "474f9431f", "1006d3b9f"],
+          "migrations": ["0017_shocking_silvermane", "0018_worried_namora", "0019_demonic_bucky"],
+          "document": "docs/implantacao/fase-1/catalogo-cotacoes.md (Conclusão da P1-04)",
+          "scope": "Cotação completa (unidade, prazo, autoRenew, renovação, termos, garantia, origem), elegibilidade por cobertura com soma por recurso e reconferência na reserva, tabelas preparadas da mesma fonte (parceria, Flex/Reserva com piso, adicionais institucionais, oficinas), aceites amarrados à revisão, leitura administrativa e tela de revisões, seed plan/status só de inspeção."
+        },
+        {
+          "kind": "p104_probe_and_scenarios",
+          "probe": "packages/catalog/tests/proposta/p1-04.test.ts",
+          "probeResult": "{totalCents:97000, autoRenew:false, profileCapacity:2, gameIncluded:true}",
+          "scenarios": {
+            "catalogEditAfterQuote": "tests/db/family-pricing.test.ts: nova revisão e edição no editor antigo; cotação e reserva iguais",
+            "libraryDoesNotRaiseCapacity": "tests/family-pricing-eligibility.test.ts e SQL",
+            "directPlanNoRebuy": "tests/family-pricing-eligibility.test.ts e SQL cenário 3",
+            "newAnnualOneTimeOldNotConverted": "tests/db/family-pricing.test.ts cenário 4",
+            "parametersChangeTableAndQuote": "tests/family-pricing-schedules.test.ts: motor de cotação, delta 2900"
+          },
+          "localPostgres": "32pass/0fail (suíte SQL) + probe 1pass; seed SQL 1pass"
+        },
+        {
+          "kind": "p104_local_focused_tests",
+          "core": "29pass/0fail",
+          "catalog": "110pass/0fail",
+          "gateway": "40pass/0fail",
+          "exportCheck": "python packages/catalog/scripts/export-family-pricing.py check: ok",
+          "notRunLocally": "typecheck, suítes globais e navegador ficam no GitHub"
+        },
+        {
+          "kind": "p104_github",
+          "sqlRunId": 46612127706,
+          "sqlSha": "474f9431f",
+          "sqlResult": "success",
+          "uiRunId": 46621080553,
+          "uiSha": "1006d3b9f",
+          "uiResult": "success",
+          "uiScope": "tela de revisões: criar, aceites com retomada, publicar, retirar, revogar; cinco larguras",
+          "typesRunId": 46621080569,
+          "typesSha": "1006d3b9f",
+          "typesResult": "success",
+          "canonicalCi": "Execuções canceladas por pushes posteriores de outras frentes; o deploy de staging do Catalog e do Admin sai na próxima onda verde do CI."
+        },
+        {
+          "kind": "p104_reviews",
+          "codeReviewHigh": {
+            "findings": 10,
+            "corrected": 9,
+            "noChange": 1
+          },
+          "codeReviewNoChange": "Recibo de reserva antiga: nenhuma cotação familiar foi reservada (nenhum consumidor chama o claim).",
+          "independentReview": {
+            "findings": 11,
+            "corrected": 9,
+            "documentedLimitations": 2
+          },
+          "independentLimitations": [
+            "Compras de plano paralelas e ainda não pagas da mesma família: a cotação não tem chave de família; o pedido da P1-05 serializa por família.",
+            "Separação de funções no aceite (quem aceita e quem publica): decisão pendente da direção."
+          ]
         }
       ],
       "limitations": [
-        "Seed de preparação/inspeção, leitura administrativa, verificação efetiva de qualificação/beneficiário e integração do checkout/UI ainda pendentes.",
-        "Referências de aprovação são auditáveis, mas não substituem os aceites reais de preço, conteúdo e operação; preços permanecem hipóteses até esse aceite.",
-        "Nenhuma oferta nova ativada e nenhum pagamento criado. FAMILY_COMMERCE_ENABLED inicia false."
+        "Ativação e venda não fazem parte da P1-04: entrega V2 pela cotação na P1-05; aceite de venda (escopo sale) e publicação dos preços aprovados na P1-21. Na staging o fluxo vai até publicar a revisão; nenhuma oferta é ativada.",
+        "A cobertura usada na cotação e na reserva é informada pelo checkout interno; na P1-05 ela vem do AccessDecision (P1-03). Compras paralelas da mesma família ainda não pagas são serializadas pelo pedido da P1-05.",
+        "Preços continuam hipóteses até o aceite de produto e financeiro (gate G7). O aceite é registrado por qualquer administrador, com hash de documento declarado; separação de funções pendente de decisão da direção.",
+        "FAMILY_COMMERCE_ENABLED continua false; nenhuma variável do Railway foi alterada."
       ]
     },
     {
