@@ -1041,6 +1041,41 @@ describe('gateway.config.ts (configuração real)', () => {
     expect(byId.get('members-admin-gamification-ranking')?.transforms).toBeDefined()
   })
 
+  test('entrega do bloco de Molda espelha a do Pinta (POST 30/min, GET 120/min, conta ativa)', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const path = '/members/lessons/lesson-1/blocks/block-1/molda-submission'
+    const pinta = '/members/lessons/lesson-1/blocks/block-1/pinta-submission'
+    const post = registry.resolve('POST', path, 'v1')?.route
+    const get = registry.resolve('GET', path, 'v1')?.route
+    const common = {
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+    }
+    expect(post).toMatchObject({
+      ...common,
+      id: 'members-molda-submission',
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    })
+    expect(get).toMatchObject({
+      ...common,
+      id: 'members-molda-submission-get',
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    })
+    // Mesmo teto de corpo e mesmas transformações (token interno) da entrega do Pinta.
+    const pintaPost = registry.resolve('POST', pinta, 'v1')?.route
+    expect(post?.maxBodyBytes).toBe(pintaPost?.maxBodyBytes)
+    // Teto PRÓPRIO (o global é 9 MB): o documento de 1,8 milhão de caracteres mais o recado,
+    // abaixo dos 2 MiB que o members aceita (acima disso a recusa seria um 413 de transporte).
+    expect(post?.maxBodyBytes).toBe(2_032_768)
+    expect(pintaPost?.maxBodyBytes).toBe(2_032_768)
+    expect(post?.transforms).toEqual(pintaPost?.transforms)
+    expect(get?.transforms).toEqual(pintaPost?.transforms)
+    expect(registry.resolve('DELETE', path, 'v1')).toBeFalsy()
+  })
+
   test('restauração de entrega tem rota explícita e auditada; review não usa wildcard', () => {
     const byId = new Map(realConfig.routes.map((route) => [route.id, route]))
     const review = byId.get('members-admin-studio-submissions-write')

@@ -14,5 +14,5 @@ test('submission viewer scenarios keep their editor doubles outside the authorin
     child.exited,
   ])
   expect(status, output + errors).toBe(0)
-  expect(errors).toContain('3 pass')
+  expect(errors).toContain('5 pass')
 }, 30_000)

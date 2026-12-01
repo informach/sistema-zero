@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import type { AtalhosDoEnsaio } from './fixtures/client'
 
 async function arrastar(page: Page, de: [number, number], ate: [number, number]) {
   const palco = page.getByRole('img', { name: 'Área de desenho' })
@@ -19,6 +20,21 @@ function campoDoSprite(page: Page, nome: string) {
   return page
     .locator('.sz_g2d_create_image_sprite .blocklyEditableField')
     .filter({ hasText: new RegExp(`^${nome}$`) })
+}
+
+// Os atalhos da página do ensaio (`fixtures/client.tsx`), no banco local do navegador.
+function ensaio<K extends keyof AtalhosDoEnsaio>(
+  page: Page,
+  nome: K,
+  ...args: Parameters<AtalhosDoEnsaio[K]>
+): Promise<Awaited<ReturnType<AtalhosDoEnsaio[K]>>> {
+  return page.evaluate(
+    ([nome, args]) => {
+      const atalhos = (window as unknown as { __ensaio: AtalhosDoEnsaio }).__ensaio
+      return (atalhos[nome] as (...a: unknown[]) => Promise<never>)(...args)
+    },
+    [nome, args] as const,
+  ) as never
 }
 
 // O segundo caso continua a aula do primeiro (o members em memória é o mesmo servidor).
@@ -207,5 +223,152 @@ test('o envio que cai não perde nada, o reenvio entra e recomeçar avisa antes 
   await expect(confirmar.getByText(/você está enviando o projeto inicial da aula/)).toBeVisible()
   await page.screenshot({ path: '.cache/art-slots-08.png' })
   await confirmar.getByRole('button', { name: 'Cancelar' }).click()
+  expect(errors).toEqual([])
+})
+
+// O extra do Construtor "Minha primeira peça": a peça nasce na oficina 3D de verdade (Aula 1, o
+// bloco de Molda) e chega ao jogo do Estúdio da Aula 2 como modelo 3D, convertido em GLB no
+// navegador pelo exportador do Molda para o Estúdio (o worker de verdade).
+test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.setViewportSize({ width: 1440, height: 900 })
+
+  // 1. A Aula 1: a oficina abre (o palco 3D em WebGL), a criança junta uma caixa e um cone e envia.
+  await page.goto('/?curso=peca&aula=1')
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: /^Conhecer o Molda e fazer a peça\s*,\s*Faça a sua peça$/,
+    }),
+  ).toBeVisible()
+
+  const triangulos = page.getByText(/^\d+ de 2000 triângulos$/)
+  await expect(triangulos).toHaveText('0 de 2000 triângulos', { timeout: 60_000 })
+  await expect(page.locator('[data-molda-block] canvas').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Expandir' }).click()
+  // A contagem acompanha o SALVO (o autosave é adiado): cada leitura só vale depois de assentar.
+  const lerTriangulos = async () => Number((await triangulos.textContent())?.split(' ')[0])
+  await page.getByRole('button', { name: 'Caixa', exact: true }).click()
+  await expect(triangulos).not.toHaveText('0 de 2000 triângulos')
+  const soCaixa = await lerTriangulos()
+  await page.getByRole('button', { name: 'Cone', exact: true }).click()
+  await expect.poll(lerTriangulos, { timeout: 30_000 }).toBeGreaterThan(soCaixa)
+  // E parou de mudar: duas leituras seguidas iguais.
+  let anterior = -1
+  await expect
+    .poll(
+      async () => {
+        const agora = await lerTriangulos()
+        const assentou = agora === anterior
+        anterior = agora
+        return assentou
+      },
+      { timeout: 30_000, intervals: [250] },
+    )
+    .toBe(true)
+  const naTela = await lerTriangulos()
+  await page.screenshot({ path: '.cache/art-slots-09.png' })
+  await page.getByRole('button', { name: 'Reduzir' }).click()
+  // O envio grava a oficina (`flush`), mede o GLB da vaga e só então manda o modelo.
+  const envio = page.waitForResponse(
+    (r) => r.url().includes('/molda-submission') && r.request().method() === 'POST',
+    { timeout: 60_000 },
+  )
+  await page.getByRole('button', { name: 'Enviar meu modelo' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Enviar', exact: true }).click()
+  expect((await envio).ok()).toBe(true)
+  await expect(page.getByText(/^Modelo enviado!/)).toBeVisible({ timeout: 30_000 })
+  // O members guardou um modelo que o leitor estrito do Molda abre, com as duas peças.
+  expect(await ensaio(page, 'entregaDoMolda')).toEqual({
+    status: 'valid',
+    name: 'minha-peca',
+    meshes: 2,
+    triangles: naTela,
+    submitted: true,
+  })
+
+  // 2. A Aula 2: a peça chegou aos materiais do jogo como modelo 3D, em GLB.
+  await page.goto('/?curso=peca&aula=2')
+  await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
+  await page.getByRole('button', { name: 'Mais opções' }).click()
+  await page.getByRole('menuitem', { name: 'Modelos 3D' }).click()
+  const materiais = page.getByRole('dialog')
+  await expect(materiais.getByText('minha-peca.glb', { exact: true })).toBeVisible()
+  await page.screenshot({ path: '.cache/art-slots-10.png' })
+  await materiais.getByRole('button', { name: 'Fechar' }).click()
+  await expect(materiais).toHaveCount(0)
+  const pecaNoProjeto = async () =>
+    (await ensaio(page, 'materiaisDoEstudio', 'aula-2')).find((a) => a.name === 'minha-peca')
+  await expect.poll(async () => (await pecaNoProjeto())?.kind, { timeout: 30_000 }).toBe('model3d')
+  const peca = await pecaNoProjeto()
+  expect(peca).toMatchObject({
+    source: 'lesson-art',
+    originalFileName: 'minha-peca.glb',
+    glb: { magic: 'glTF' },
+  })
+  // Duas formas simples: alguns KB, longe do teto da aula (600 KB).
+  expect(peca?.glb?.bytes).toBeGreaterThan(1_000)
+  expect(peca?.glb?.bytes).toBeLessThan(600 * 1024)
+  // É o modelo da criança, não o foguete de exemplo do gabarito.
+  const gabarito = (await (await page.request.get('/gabarito-peca.json')).json()) as {
+    assets: { name: string; dataUrl: string }[]
+  }
+  const foguete = gabarito.assets.find((a) => a.name === 'minha-peca')?.dataUrl
+  expect(foguete).toMatch(/^data:model\/gltf-binary;base64,/)
+  expect(peca?.dataUrl).not.toBe(foguete)
+
+  // 3. O projeto de entrada não cria a peça: o executor reprova o objetivo de execução.
+  const objetivo = (texto: string) => page.getByRole('listitem').filter({ hasText: texto })
+  const pecaCarregada = objetivo('No jogo, a peca aparece com a forma que você fez no Molda.')
+  await page.getByRole('button', { name: 'Verificar projeto' }).click()
+  // O "0 de 4" já aparece antes de verificar: quem diz que o executor respondeu é a lista.
+  await expect(pecaCarregada).toHaveAttribute('data-state', 'failed', { timeout: 180_000 })
+  await expect(page.getByText('0 de 4 cumpridos')).toBeVisible()
+
+  // 4. Os blocos do gabarito (a peça criada acima da base, caindo nela com a gravidade), com os
+  // materiais da criança. Numa página sem o Estúdio montado, para o salvamento dele não gravar por cima.
+  await page.goto('/?curso=peca&aula=1')
+  await expect(triangulos).toBeVisible({ timeout: 60_000 })
+  await ensaio(page, 'blocosDoGabarito', 'aula-2')
+  await page.goto('/?curso=peca&aula=2')
+  await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
+  await expect(
+    page
+      .locator('.blocklyEditableField')
+      .filter({ hasText: /^peca$/ })
+      .first(),
+  ).toBeVisible()
+
+  // 5. O executor de verdade roda o jogo: a peca nasce com o modelo minha-peca CARREGADO. E o
+  // desafio extra passa com a peça da criança: a Caixa e o Cone lado a lado formam uma peça larga
+  // e baixa, que parada em y 1 flutuava acima da base, fora do alcance do herói; com a gravidade
+  // ela pousa na base e o herói encosta nela.
+  await page.getByRole('button', { name: 'Verificar projeto' }).click()
+  await expect(page.getByText('4 de 4 cumpridos')).toBeVisible({ timeout: 180_000 })
+  // Com tudo cumprido, inclusive o extra (+35 XP), o cartão se recolhe: abre-se para ler a lista.
+  await expect(page.getByText('+35 XP')).toBeVisible()
+  await page.getByRole('button', { name: 'Objetivos do projeto 4 de 4 cumpridos' }).click()
+  await expect(pecaCarregada).toHaveAttribute('data-state', 'passed')
+  await expect(
+    objetivo('Extra: quando o herói encosta na peça, a mensagem do canto muda.'),
+  ).toHaveAttribute('data-state', 'passed')
+  await page.screenshot({ path: '.cache/art-slots-11.png' })
+
+  // 6. O envio leva o modelo da criança dentro do projeto.
+  const envioDoProjeto = page.waitForRequest(
+    (r) => r.url().includes('/studio-submission') && r.method() === 'POST',
+    { timeout: 30_000 },
+  )
+  await page.getByRole('button', { name: 'Enviar meu projeto' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Enviar', exact: true }).click()
+  const enviado = (await envioDoProjeto).postDataJSON() as {
+    project: { assets: { name: string; kind: string; dataUrl: string }[] }
+  }
+  expect(enviado.project.assets.find((a) => a.name === 'minha-peca')).toMatchObject({
+    kind: 'model3d',
+    dataUrl: peca?.dataUrl,
+  })
+  await expect(page.getByText(/^Projeto enviado!/)).toBeVisible({ timeout: 30_000 })
   expect(errors).toEqual([])
 })

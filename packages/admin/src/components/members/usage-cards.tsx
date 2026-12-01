@@ -145,7 +145,11 @@ export function EstudioUsageCard({
   )
 }
 
-/** Molda: só criações na nuvem (modelos, texturas e céus); `null` = members sem o campo ainda. */
+/**
+ * Molda: criações na nuvem (modelos, texturas e céus) e, como no Pinta, as entregas do bloco de
+ * aula. `null` = members sem o campo `molda`; sem `deliveries` (members anterior às entregas do
+ * Molda), só as criações.
+ */
 export function MoldaUsageCard({ name, usage }: { name: string; usage: MoldaUsage | null }) {
   return (
     <UsageCardShell icon={Box} name={name}>
@@ -155,6 +159,12 @@ export function MoldaUsageCard({ name, usage }: { name: string; usage: MoldaUsag
         <>
           <p className="text-sm">
             {usage.creations} {usage.creations === 1 ? 'criação na nuvem' : 'criações na nuvem'}
+            {typeof usage.deliveries === 'number' ? (
+              <>
+                {' '}
+                · {usage.deliveries} {usage.deliveries === 1 ? 'entrega' : 'entregas'}
+              </>
+            ) : null}
           </p>
           <LastActivity iso={usage.lastActivityAt} />
         </>

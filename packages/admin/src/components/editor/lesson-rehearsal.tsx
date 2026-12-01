@@ -151,7 +151,7 @@ export function LessonRehearsal({
   const externalBlockIds =
     section?.completion?.blockIds.filter((id) => {
       const block = lesson.blocks.find((b) => b.id === id)
-      return block && ['studio', 'pinta', 'video', 'ebook'].includes(block.kind)
+      return block && ['studio', 'pinta', 'molda', 'video', 'ebook'].includes(block.kind)
     }) ?? []
   const fixtureApplicable = Boolean(section?.completion?.platformAction || externalBlockIds.length)
   return (

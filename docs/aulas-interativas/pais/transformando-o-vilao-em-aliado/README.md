@@ -2,6 +2,13 @@
 
 Minicurso gratuito **para pais e responsáveis**, com a Helena na câmera, em **Cursos para pais** na área dos pais do Kids. Refação de 18/11/2026: o curso passa a ser o conteúdo integral do encontro de 13/11/2026, na voz da Helena, organizado em sete aulas na mesma ordem em que foi apresentado.
 
+**Vídeos atualizados em 27/11/2026:** Aula 1, Parte 2; Aula 2, Parte 4; Aula 3, Parte 3;
+Aula 4, Parte 3; Aula 5, Parte 4; Aula 6, Parte 4; e Aula 7, Parte 3. Os arquivos corrigidos foram
+publicados em staging e produção, com as capas originais reenviadas e ativadas, durações corrigidas
+e legendas atuais anexadas às aulas. Consulte o [registro da atualização](troca-videos-2026-11-27.md),
+o [comprovante técnico](troca-videos-2026-11-27.json), as [capas](capas-das-aulas/) e as
+[transcrições atuais](transcricoes/2026-11-27/).
+
 **Regra desta versão:** tudo o que foi dito no encontro está no curso, com os mesmos exemplos, argumentos e jeito de explicar. Saíram apenas as repetições, as perguntas a quem assistia ao vivo, a logística do encontro e a segunda oferta. A ordem foi corrigida onde o encontro se adiantou ou deixou uma promessa sem fechar; as correções estão listadas em Fontes. As explicações da psicóloga que participou do encontro viraram fala da Helena; os casos de consultório são contados como relatos da psicóloga que acompanha o André, sem nome. O detalhamento está em [Fontes](fontes.md).
 
 **Convite único:** o Cadê Todo Mundo por sete dias, na Aula 7. Nenhuma outra aula oferece nada, e nenhum outro projeto, cupom ou plano é oferecido.
@@ -96,3 +103,11 @@ A página `/kids/vilao-em-aliado` está publicada nos dois funis, com campanha K
 **Tema visual (18/11/2026):** a ilustração da capa (a menina com o tablet e a sombra que aponta para os blocos e o jogo) define as cores do curso: roxo, lilás, rosa e amarelo, com o painel azul-marinho. A arte fica em `docs/aulas-interativas-tecnico/recursos/caderno-visual/arte/capa-transformando-o-vilao-em-aliado.jpg`, recortada da capa enviada pela dona (1049 px de largura; se houver o original maior, basta trocar o arquivo e gerar de novo).
 
 **Apostila:** refeita em 18/11/2026 para espelhar as sete aulas e atualizada em 21/11 com a capa integral fornecida pelo responsável e uma página com o modelo do certificado. São 19 páginas, sem campos para preencher. A emissão do certificado na Aula 7 é independente da ativação do presente. O texto mora em `docs/aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/caderno-conteudo.json`; as imagens fornecidas ficam no mesmo diretório, em `capa-apostila.png` e `certificado.png`. Para gerar o PDF, `bun docs/aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/gerar-caderno.ts` (usa Chrome ou Edge no Windows, ou o Chromium do ambiente no Linux).
+
+## Ajuste do certificado em 30/11/2026
+
+Por orientação da responsável: carga horária de **2 horas**, **Júlio Felipe** assinando pela Informach e **Helena Oliveira** como ministrante, com a formação **Engenheira de software**. O fundo canônico certificado.png no diretório técnico foi substituído por uma composição no padrão visual aprovado de Frustrações, com tema próprio deste curso e área livre para dados e assinaturas. Geração da imagem remota pelo image_gen; PDF e renderização exclusivamente no GitHub. A apostila de19páginas continua como publicada e não foi regenerada nesta alteração.
+
+Produção: **publicado e verificado**, carga2horas salva com controle de versão, assinaturas e fundo novos ativos. PDF remoto46533824241 aprovado e conferido visualmente; configuração do PDF idêntica à publicação. Demais conteúdos, inclusive o presente, ficaram idênticos. [Recibo](../../../qa/certificados-2026-11-30/vilao-producao.json). Staging aguarda código compatível da frente Famílias e Escolas em andamento; não restaurar o certificado antigo por importação enquanto essa reconciliação estiver pendente. [Plano e recibos](../../../plans/2026-11-30-certificados-producao.md).
+
+Correção visual posterior em30/11: Helena e Dedé passam a seguir as referências oficiais hero.webp e dede-fala.webp; a tela à direita é adaptada da captura real farol-estudio-real.webp. Substituído somente o fundo do certificado em produção, preservando curso,2horas e assinaturas. A prévia canônica e o recibo acima já correspondem à nova publicação.

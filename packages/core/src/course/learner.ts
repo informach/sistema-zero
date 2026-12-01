@@ -27,8 +27,8 @@ export function isParentsCourse(course: { learner?: unknown } | null | undefined
   return courseLearnerOf(course?.learner) === 'parents'
 }
 
-/** Blocos que só abrem na sessão de uma criança (precisam do Estúdio ou do Pinta dela). */
-const CHILD_ONLY_BLOCK_KINDS = new Set(['studio', 'pinta'])
+/** Blocos que só abrem na sessão de uma criança (precisam do Estúdio, do Pinta ou do Molda dela). */
+const CHILD_ONLY_BLOCK_KINDS = new Set(['studio', 'pinta', 'molda'])
 
 /**
  * A aula de um curso para pais não publica Estúdio nem Pinta: a conta do responsável não abre as
@@ -43,6 +43,6 @@ export function parentsLessonIssues(
     .map((block) => ({
       blockId: block.id,
       message:
-        'Curso para pais não usa Estúdio nem Pinta: essas ferramentas abrem só para as crianças. Use vídeo, texto, quiz, materiais ou certificado.',
+        'Curso para pais não usa Estúdio, Pinta nem Molda: essas ferramentas abrem só para as crianças. Use vídeo, texto, quiz, materiais ou certificado.',
     }))
 }

@@ -1,6 +1,7 @@
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type { StudioSealedReceipt } from '@sistemazero/core/creations/studio-sealed-storage'
 import type {
+  JeitoPredictionScene,
   LessonLearningProgress,
   LessonRequirement,
   LessonSection,
@@ -531,6 +532,28 @@ export interface QuizQuestion {
     | 'simbolos-ordem'
     | 'simbolos-fora'
     | 'simbolos-recomeca'
+    | 'escudo-protege'
+    | 'escudo-acabou'
+    | 'escudo-renova'
+    | 'escudo-sem-guarda'
+    | 'triplo-juntos'
+    | 'triplo-leque'
+    | 'triplo-um'
+    | 'triplo-grupos'
+    | 'inimigo-meio'
+    | 'inimigo-segue'
+    | 'inimigo-acerta'
+    | 'inimigo-limpeza'
+    | 'chefao-um-tiro'
+    | 'chefao-sem-retirada'
+    | 'chefao-sem-guarda'
+    | 'chefao-guarda'
+    | 'arma-trancada'
+    | 'arma-plasma'
+    | 'arma-reinicio'
+    | 'arma-placar'
+    // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core (`jeito/previsoes.ts`).
+    | JeitoPredictionScene
   prompt: string
   choices: { id: string; label: string }[]
   /** Pronúncia da pergunta na voz do Zappy (a da explicação não vem no GET). */
@@ -636,6 +659,13 @@ export interface PintaBlock {
   artSlot?: import('@sistemazero/core/learning').PintaArtSlot
 }
 /**
+ * Bloco MOLDA (29/11/2026): o Molda (modelagem 3D) embarcado na aula, espelho do bloco de Pinta.
+ * Não há documento autorado: o professor escolhe só como começa (`start`), o nome do modelo, a
+ * faixa de ferramentas e o teto de triângulos; o documento nasce no navegador da criança
+ * (`createLessonSceneDocument`). A entrega bloqueia a conclusão da aula (`moldaState`).
+ */
+export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
+/**
  * "Em breve": a aula está EM PRODUÇÃO. Quando este bloco existe, o members devolve
  * SÓ ele (os demais blocos e os anexos nem saem do servidor) e recusa a conclusão
  * com `LESSON_COMING_SOON`. A equipe recebe a aula inteira. `message` sobrescreve o
@@ -691,6 +721,7 @@ export type LessonBlockContent =
   | EbookBlock
   | StudioBlock
   | PintaBlock
+  | MoldaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock
@@ -746,6 +777,19 @@ export interface OwnPintaSubmissionView {
   }
 }
 
+/** Entrega do bloco de MOLDA: a mesma forma do Estúdio e do Pinta, em campo próprio. */
+export type MoldaStateView = StudioStateView
+
+/** `POST /members/lessons/:lessonId/blocks/:blockId/molda-submission`. */
+export interface MoldaSubmissionResultView {
+  submittedAt: string
+}
+
+/** `GET` do mesmo path: o modelo (`sceneToJson`) que a criança já enviou. `null` = nunca enviou. */
+export interface OwnMoldaSubmissionView {
+  scene: unknown | null
+}
+
 /** Uma vaga que o bloco de Estúdio importa, com o desenho que a criança entregou para ela. */
 export interface ArtSlotView {
   /** Signed only after the containing lesson and source submission have been authorized. */
@@ -754,8 +798,13 @@ export interface ArtSlotView {
   mode: import('@sistemazero/core/learning').ArtSlotImportMode
   /** A imagem do jogo que o desenho substitui (o `replaces` da vaga no bloco de Pinta). */
   replaces: string | null
-  /** O `PintaAsset` (formato de arquivo) da última entrega do perfil; `null` sem desenho. */
+  /**
+   * A última entrega do perfil; `null` sem nada. `image`: o `PintaAsset` (formato de arquivo).
+   * `model3d`: o documento do Molda (`sceneToJson`); o GLB nasce no navegador.
+   */
   asset: unknown | null
+  /** O que preenche a vaga (29/11/2026). Ausente (members antigo) = imagem do Pinta. */
+  assetKind?: import('@sistemazero/core/learning').ArtSlotAssetKind | null
 }
 
 export interface ArtSlotsView {
@@ -764,7 +813,13 @@ export interface ArtSlotsView {
 
 // ── "Guardado na sua conta": criações do Estúdio Completo e do Pinta (18/08/2026) ──
 /** `lesson-*` = o rascunho do Estúdio/Pinta DENTRO da aula (um item por bloco, 10/10/2026). */
-export type CreationToolView = 'studio' | 'pinta' | 'molda' | 'lesson-studio' | 'lesson-pinta'
+export type CreationToolView =
+  | 'studio'
+  | 'pinta'
+  | 'molda'
+  | 'lesson-studio'
+  | 'lesson-pinta'
+  | 'lesson-molda'
 
 /** Uma linha do índice `GET /members/creations/:tool` (sem o blob). */
 export interface CreationSummaryView {
@@ -1574,6 +1629,8 @@ export interface LessonBlockView {
   studioState?: StudioStateView | null
   /** Presente só em blocos de Pinta (mesma forma; campo separado — ver `PintaStateView`). */
   pintaState?: PintaStateView | null
+  /** Presente só em blocos de Molda (mesma forma; campo separado). */
+  moldaState?: MoldaStateView | null
   /**
    * Presente só em blocos de certificado de aula SEM progresso por seção (equipe, layout antigo):
    * os requisitos são recalculados aqui bloco a bloco e o certificado pego libera a conclusão.

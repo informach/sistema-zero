@@ -1,0 +1,3406 @@
+{
+  "schemaVersion": 1,
+  "auditObservedAt": "2026-11-30T23:55:14Z",
+  "readOnlyAudit": true,
+  "heavyLocalProcesses": false,
+  "scope": {
+    "main": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+    "stagingInitial": "a07f19caed22d6b82f563c368d7740e1be80f37e",
+    "stagingIncludedThrough": "644806e7fee58b3480059df5ad1f41c31b5f819f",
+    "deployedStaging": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+    "mainOnlyCommits": 320,
+    "stagingOnlyCommits": 607,
+    "stagingOnlyNonMergeCommits": 531,
+    "changedPathsBetweenBranches": 3558
+  },
+  "latestBranchCI": [
+    {
+      "conclusion": "",
+      "databaseId": 46539522804,
+      "headSha": "644806e7fee58b3480059df5ad1f41c31b5f819f",
+      "status": "pending",
+      "workflowName": "CI"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46539522993,
+      "headSha": "644806e7fee58b3480059df5ad1f41c31b5f819f",
+      "status": "completed",
+      "workflowName": "Diagnóstico SSH do staging"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 46539522931,
+      "headSha": "644806e7fee58b3480059df5ad1f41c31b5f819f",
+      "status": "in_progress",
+      "workflowName": "Tipos dos contratos de Famílias e Escolas"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46539522881,
+      "headSha": "644806e7fee58b3480059df5ad1f41c31b5f819f",
+      "status": "completed",
+      "workflowName": "Famílias e Escolas — interfaces"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46539522792,
+      "headSha": "644806e7fee58b3480059df5ad1f41c31b5f819f",
+      "status": "completed",
+      "workflowName": "Famílias e Escolas — SQL"
+    }
+  ],
+  "deploymentSources": [
+    {
+      "env": "production",
+      "name": "messaging",
+      "serviceId": "93fb9f5c-3d08-43da-a3cb-4c0207bd2ee0",
+      "deployments": [
+        {
+          "id": "7d7e9a76-6fdc-4e27-bffc-fa3f7783e138",
+          "status": "SUCCESS",
+          "source": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+          "createdAt": "2026-11-26T14:14:08.947Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "fiscal",
+      "serviceId": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e",
+      "deployments": [
+        {
+          "id": "fa01a01e-4733-4906-a557-d8205674daa0",
+          "status": "SUCCESS",
+          "source": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+          "createdAt": "2026-11-09T22:16:46.068Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "auth",
+      "serviceId": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+      "deployments": [
+        {
+          "id": "7325ca6a-72db-416f-bdb3-5de3c65d018c",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+          "createdAt": "2026-11-30T21:05:09.007Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "live-recorder",
+      "serviceId": "a4e0c11a-03be-4ada-bd79-d8f4cdf8d3fd",
+      "deployments": [
+        {
+          "id": "2964768f-bfe1-4883-9ba6-3b7a5a2ac061",
+          "status": "SUCCESS",
+          "source": "e3ebe7ef6209ce6fb993d662a1629eea2afa5ced",
+          "createdAt": "2026-11-08T20:05:52.070Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "marketing",
+      "serviceId": "7b8a87e6-a92f-4a5c-adc1-c4d2fe23b737",
+      "deployments": [
+        {
+          "id": "8f003cc5-0de3-45ff-8a56-6afdc965f55e",
+          "status": "SUCCESS",
+          "source": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+          "createdAt": "2026-11-19T18:03:20.601Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "funnel",
+      "serviceId": "a617f2d2-6a58-46a2-8669-2eaf192712f0",
+      "deployments": [
+        {
+          "id": "6ca19265-8499-4835-9536-f51baa9c0580",
+          "status": "SUCCESS",
+          "source": "5400ea1d105390390a376444c2aecf9adc7ffa99",
+          "createdAt": "2026-11-27T20:28:51.758Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "arquipelago-api",
+      "serviceId": "ee19a264-7708-471a-adf9-c9db1cfdb9a2",
+      "deployments": [
+        {
+          "id": "24c83e30-f0db-4058-91fa-1ac9403497ba",
+          "status": "SUCCESS",
+          "source": "6b102721d54ad848c1337da3e4270ff2d4342b57",
+          "createdAt": "2026-11-26T17:46:43.316Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "payments",
+      "serviceId": "1d2455ac-05cd-436b-a39d-3f07392713f3",
+      "deployments": [
+        {
+          "id": "e9f980a1-6e35-406b-8825-da431b4eb985",
+          "status": "SUCCESS",
+          "source": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+          "createdAt": "2026-11-26T14:08:19.996Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "helpdesk-app",
+      "serviceId": "dfa706a7-bebf-44c8-96bb-1248ca685b4e",
+      "deployments": [
+        {
+          "id": "f3ef7680-d583-4093-abaf-e0357b09209f",
+          "status": "SUCCESS",
+          "source": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+          "createdAt": "2026-11-09T22:17:06.311Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "api-gateway",
+      "serviceId": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+      "deployments": [
+        {
+          "id": "e4ca7c72-da9b-4c06-b349-6f2b458a15b0",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+          "createdAt": "2026-11-30T20:55:47.379Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "helpdesk",
+      "serviceId": "9afe3810-715b-48a8-9772-108d576293b4",
+      "deployments": [
+        {
+          "id": "172b1093-c01e-45e3-a6f5-e2eee93f9e29",
+          "status": "SUCCESS",
+          "source": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+          "createdAt": "2026-11-19T18:03:19.760Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "catalog",
+      "serviceId": "0e59f903-6bd8-4c3e-8792-34ea7479c13c",
+      "deployments": [
+        {
+          "id": "aacbde86-7d24-422b-865d-bc38d9934918",
+          "status": "SUCCESS",
+          "source": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+          "createdAt": "2026-11-26T14:08:17.575Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "hub",
+      "serviceId": "00b27b18-0587-460b-ba90-b6b24c423e45",
+      "deployments": [
+        {
+          "id": "52056bbc-bb89-4d1d-844a-b564e235d172",
+          "status": "SUCCESS",
+          "source": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+          "createdAt": "2026-11-29T01:59:06.781Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "referrals",
+      "serviceId": "1ad1c5ce-977c-4d7d-95a4-b8b08f2dc258",
+      "deployments": [
+        {
+          "id": "40819834-0d4e-422e-8156-8bf2b56f7d63",
+          "status": "SUCCESS",
+          "source": "5400ea1d105390390a376444c2aecf9adc7ffa99",
+          "createdAt": "2026-11-27T20:25:06.749Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "admin",
+      "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+      "deployments": [
+        {
+          "id": "524bd295-4e82-4cd6-a1f9-3b3bf7290237",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+          "createdAt": "2026-11-30T21:20:47.180Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "community",
+      "serviceId": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+      "deployments": [
+        {
+          "id": "0da798e3-f7e4-48fd-942d-7be66e0dc52e",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+          "createdAt": "2026-11-30T21:07:51.688Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "community-kids",
+      "serviceId": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+      "deployments": [
+        {
+          "id": "438d8eab-88f2-4b7c-bb5b-640c25a65687",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+          "createdAt": "2026-11-30T21:07:49.261Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "marketing-app",
+      "serviceId": "95f3752d-95f7-45ab-a52a-19aa126d77ab",
+      "deployments": [
+        {
+          "id": "67493e8f-7720-4bf2-a74c-b6d8421398ca",
+          "status": "SUCCESS",
+          "source": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+          "createdAt": "2026-11-09T22:17:01.765Z"
+        }
+      ]
+    },
+    {
+      "env": "production",
+      "name": "members",
+      "serviceId": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+      "deployments": [
+        {
+          "id": "7bfe4e1f-3e12-47fd-974d-070a297edc02",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+          "createdAt": "2026-11-30T21:02:11.927Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "api-gateway",
+      "serviceId": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+      "deployments": [
+        {
+          "id": "d7f627c4-85e4-48cf-8474-129172c4c2b2",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:14:38.653Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "admin",
+      "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+      "deployments": [
+        {
+          "id": "89d43c2d-1186-4701-9376-241d381ec969",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:28.232Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "community-kids",
+      "serviceId": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+      "deployments": [
+        {
+          "id": "979067d7-5c01-4815-9099-a24b331c5dcc",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:22.367Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "community",
+      "serviceId": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+      "deployments": [
+        {
+          "id": "392c0e51-0125-4609-bf90-4673fd18f3b4",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:28.848Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "live-recorder",
+      "serviceId": "a4e0c11a-03be-4ada-bd79-d8f4cdf8d3fd",
+      "deployments": [
+        {
+          "id": "66efd82d-8915-482d-ba9e-443fb09ef49a",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:21.710Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "payments",
+      "serviceId": "1d2455ac-05cd-436b-a39d-3f07392713f3",
+      "deployments": [
+        {
+          "id": "c3269f55-43d2-4c4c-8d51-fee5fbb97577",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:33:14.615Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "catalog",
+      "serviceId": "0e59f903-6bd8-4c3e-8792-34ea7479c13c",
+      "deployments": [
+        {
+          "id": "2218a80b-62e8-41b7-9ef3-6c78b12436df",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:33:13.851Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "arquipelago-api",
+      "serviceId": "ee19a264-7708-471a-adf9-c9db1cfdb9a2",
+      "deployments": [
+        {
+          "id": "61e40507-1267-42ae-86d5-1f22f23ffb4e",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:27:41.396Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "members",
+      "serviceId": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+      "deployments": [
+        {
+          "id": "bb32040d-e9d5-4bec-8b70-8497ceea0524",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:19:14.018Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "referrals",
+      "serviceId": "1ad1c5ce-977c-4d7d-95a4-b8b08f2dc258",
+      "deployments": [
+        {
+          "id": "663a01de-2376-497c-b7cc-c1917dfaa015",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:33:15.384Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "marketing",
+      "serviceId": "7b8a87e6-a92f-4a5c-adc1-c4d2fe23b737",
+      "deployments": [
+        {
+          "id": "68a4b50b-1fc8-43e0-849c-c37bdb35f4e8",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:19.984Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "auth",
+      "serviceId": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+      "deployments": [
+        {
+          "id": "17375882-963d-47b3-9a85-6fb475582ce0",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:22:02.169Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "palco-gravacao",
+      "serviceId": "a9c67d3c-9880-4707-bb16-22a5e7a52c30",
+      "deployments": [
+        {
+          "id": "442851ce-abbd-480c-8e31-58bb15f97394",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:19.018Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "funnel",
+      "serviceId": "a617f2d2-6a58-46a2-8669-2eaf192712f0",
+      "deployments": [
+        {
+          "id": "142e4c44-9e35-4597-9329-0da9d204e0bb",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:24.704Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "hub",
+      "serviceId": "00b27b18-0587-460b-ba90-b6b24c423e45",
+      "deployments": [
+        {
+          "id": "111e2e02-fd7c-4f31-8995-e8de1331990f",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:18.262Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "helpdesk",
+      "serviceId": "9afe3810-715b-48a8-9772-108d576293b4",
+      "deployments": [
+        {
+          "id": "3a410f6a-2261-4b9f-8608-d92936b5a0cf",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:20.812Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "fiscal",
+      "serviceId": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e",
+      "deployments": [
+        {
+          "id": "9c331d87-88cc-4cf6-b6de-1446be3704bd",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:27.389Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "messaging",
+      "serviceId": "93fb9f5c-3d08-43da-a3cb-4c0207bd2ee0",
+      "deployments": [
+        {
+          "id": "6e9228cd-5af8-46cb-9d43-b1a765c5265c",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:25.599Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "institutions",
+      "serviceId": "3c791a84-6eff-49a1-b282-8953447eab9b",
+      "deployments": [
+        {
+          "id": "60bb10b1-9c93-4cd7-97bf-c0a67b963f23",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:23.187Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "marketing-app",
+      "serviceId": "95f3752d-95f7-45ab-a52a-19aa126d77ab",
+      "deployments": [
+        {
+          "id": "90800e4b-1c4f-43b9-9672-f1fc85c1d6f6",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:26.405Z"
+        }
+      ]
+    },
+    {
+      "env": "staging",
+      "name": "helpdesk-app",
+      "serviceId": "dfa706a7-bebf-44c8-96bb-1248ca685b4e",
+      "deployments": [
+        {
+          "id": "72a3cc03-ce92-41e2-9f0e-ad8afb4c79d5",
+          "status": "SUCCESS",
+          "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+          "createdAt": "2026-11-30T08:40:23.986Z"
+        }
+      ]
+    }
+  ],
+  "servicePackageComparisons": [
+    {
+      "service": "messaging",
+      "productionSource": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 4,
+      "ownPackagePaths": [
+        "M\tpackages/messaging/CLAUDE.md",
+        "M\tpackages/messaging/scripts/seed-templates.ts",
+        "A\tpackages/messaging/tests/institutions-copy.test.ts",
+        "A\tpackages/messaging/tests/plans-copy.test.ts"
+      ]
+    },
+    {
+      "service": "fiscal",
+      "productionSource": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 0,
+      "ownPackagePaths": []
+    },
+    {
+      "service": "auth",
+      "productionSource": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 93,
+      "ownPackagePaths": [
+        "M\tpackages/auth/CLAUDE.md",
+        "M\tpackages/auth/package.json",
+        "A\tpackages/auth/scripts/backfill-family-identity.ts",
+        "A\tpackages/auth/src/application/consents/consent-policy.service.ts",
+        "A\tpackages/auth/src/application/consents/consent.service.ts",
+        "A\tpackages/auth/src/application/guardians/guardian-invitation.service.ts",
+        "A\tpackages/auth/src/application/guardians/guardian.service.ts",
+        "M\tpackages/auth/src/application/impersonation/create-impersonation-token.service.ts",
+        "A\tpackages/auth/src/application/institution-links/institution-links.service.ts",
+        "A\tpackages/auth/src/application/internal/read-access-identity.service.ts",
+        "A\tpackages/auth/src/application/internal/read-guardian-authorization.service.ts",
+        "M\tpackages/auth/src/application/tokens/auth-token.service.ts",
+        "M\tpackages/auth/src/composition-root.ts",
+        "A\tpackages/auth/src/domain/consents/consent-policy.errors.ts",
+        "A\tpackages/auth/src/domain/consents/consent.errors.ts",
+        "A\tpackages/auth/src/domain/family/family-account.ts",
+        "A\tpackages/auth/src/domain/family/family-identity-backfill.ts",
+        "A\tpackages/auth/src/domain/family/family.errors.ts",
+        "M\tpackages/auth/src/domain/impersonation/impersonation.policy.ts",
+        "A\tpackages/auth/src/domain/institution-links/institution-link.ts",
+        "A\tpackages/auth/src/domain/ports/access-identity-repository.port.ts",
+        "A\tpackages/auth/src/domain/ports/consent-policy-repository.port.ts",
+        "A\tpackages/auth/src/domain/ports/consent-repository.port.ts",
+        "A\tpackages/auth/src/domain/ports/family-repository.port.ts",
+        "A\tpackages/auth/src/domain/ports/guardian-authorization-repository.port.ts",
+        "A\tpackages/auth/src/domain/ports/guardian-invitation-repository.port.ts",
+        "A\tpackages/auth/src/domain/ports/institution-link-repository.port.ts",
+        "M\tpackages/auth/src/domain/ports/token-issuer.port.ts",
+        "M\tpackages/auth/src/domain/ports/user-repository.port.ts",
+        "M\tpackages/auth/src/domain/user/user.errors.ts",
+        "M\tpackages/auth/src/domain/user/user.role.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/access-identity.repository.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/account-deletion-state.ts",
+        "M\tpackages/auth/src/infrastructure/persistence/drizzle/browser-session.repository.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/consent-policy.repository.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/consent.repository.ts",
+        "M\tpackages/auth/src/infrastructure/persistence/drizzle/desktop-session.repository.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/family-bootstrap.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/family-identity-backfill.repository.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/family-study-revocation.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/family.repository.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/guardian-authority-state.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/guardian-authorization.repository.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/guardian-invitation.repository.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/institution-link.repository.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/legacy-account-deletion-guard.ts",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0028_institution_links.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0029_faulty_mysterio.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0030_institution_source_authority_cutover.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0031_illegal_matthew_murdock.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0032_mighty_plazm.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0033_groovy_wendell_rand.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0034_cold_hydra.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0035_aberrant_adam_warlock.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0036_blue_domino.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/0037_dashing_spot.sql",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0028_snapshot.json",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0029_snapshot.json",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0030_snapshot.json",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0031_snapshot.json",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0032_snapshot.json",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0033_snapshot.json",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0034_snapshot.json",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0035_snapshot.json",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0036_snapshot.json",
+        "A\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/0037_snapshot.json",
+        "M\tpackages/auth/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json",
+        "M\tpackages/auth/src/infrastructure/persistence/drizzle/profile-admission.repository.ts",
+        "M\tpackages/auth/src/infrastructure/persistence/drizzle/profile-adult-notice.repository.ts",
+        "M\tpackages/auth/src/infrastructure/persistence/drizzle/profile.repository.ts",
+        "M\tpackages/auth/src/infrastructure/persistence/drizzle/schema.ts",
+        "M\tpackages/auth/src/infrastructure/persistence/drizzle/study-access.repository.ts",
+        "M\tpackages/auth/src/infrastructure/persistence/drizzle/user.repository.ts",
+        "M\tpackages/auth/src/infrastructure/security/jose-token-issuer.ts",
+        "M\tpackages/auth/src/interfaces/http/dtos.ts",
+        "M\tpackages/auth/src/interfaces/http/error-handler.ts",
+        "A\tpackages/auth/src/interfaces/http/routes/access-identity.routes.ts",
+        "M\tpackages/auth/src/interfaces/http/routes/admin.routes.ts",
+        "A\tpackages/auth/src/interfaces/http/routes/consent-policies.routes.ts",
+        "A\tpackages/auth/src/interfaces/http/routes/consent-state.routes.ts",
+        "A\tpackages/auth/src/interfaces/http/routes/guardian-authorization.routes.ts",
+        "A\tpackages/auth/src/interfaces/http/routes/guardians.routes.ts",
+        "A\tpackages/auth/src/interfaces/http/routes/institution-links.routes.ts",
+        "M\tpackages/auth/src/interfaces/http/routes/internal.routes.ts",
+        "M\tpackages/auth/src/interfaces/http/server.ts",
+        "A\tpackages/auth/tests/db/family-identity.test.ts",
+        "A\tpackages/auth/tests/db/institution-links.test.ts",
+        "M\tpackages/auth/tests/fakes/in-memory.ts",
+        "A\tpackages/auth/tests/fakes/institution-link-projection.ts",
+        "A\tpackages/auth/tests/fakes/institution-links.ts",
+        "M\tpackages/auth/tests/integration/http-server.test.ts",
+        "A\tpackages/auth/tests/unit/institution-links.test.ts",
+        "A\tpackages/auth/tests/unit/user-role-core.test.ts"
+      ]
+    },
+    {
+      "service": "live-recorder",
+      "productionSource": "e3ebe7ef6209ce6fb993d662a1629eea2afa5ced",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 0,
+      "ownPackagePaths": []
+    },
+    {
+      "service": "marketing",
+      "productionSource": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 0,
+      "ownPackagePaths": []
+    },
+    {
+      "service": "funnel",
+      "productionSource": "5400ea1d105390390a376444c2aecf9adc7ffa99",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 77,
+      "ownPackagePaths": [
+        "M\tpackages/funnel/CLAUDE.md",
+        "M\tpackages/funnel/package.json",
+        "M\tpackages/funnel/scripts/espelho-quiz-vida.ts",
+        "M\tpackages/funnel/src/components/Footer.astro",
+        "A\tpackages/funnel/src/components/codigo/CodigoCampo.astro",
+        "A\tpackages/funnel/src/components/codigo/CodigoLayout.astro",
+        "M\tpackages/funnel/src/components/funnel/resultado/ResultadoLeitura.astro",
+        "M\tpackages/funnel/src/content/compartilhamento.ts",
+        "A\tpackages/funnel/src/content/entrar.ts",
+        "M\tpackages/funnel/src/content/presente.ts",
+        "A\tpackages/funnel/src/content/termos-perfil-extra.ts",
+        "A\tpackages/funnel/src/content/termos-plano-codigo.ts",
+        "A\tpackages/funnel/src/db/migrations/0025_plan_changes.sql",
+        "A\tpackages/funnel/src/db/migrations/meta/0025_snapshot.json",
+        "M\tpackages/funnel/src/db/migrations/meta/_journal.json",
+        "M\tpackages/funnel/src/db/schema.ts",
+        "M\tpackages/funnel/src/funnels/comunidade-dos-criadores/oferta/pagina-9a17.ts",
+        "M\tpackages/funnel/src/funnels/comunidade-dos-criadores/quiz/result-copy-9a17.ts",
+        "M\tpackages/funnel/src/funnels/desafio-primeiro-jogo/index.ts",
+        "M\tpackages/funnel/src/funnels/desafio-primeiro-jogo/oferta/pagina-9a17.ts",
+        "M\tpackages/funnel/src/funnels/kids-vida/narrative.ts",
+        "M\tpackages/funnel/src/lib/gateway-client.ts",
+        "M\tpackages/funnel/src/lib/rate-limit-paths.ts",
+        "A\tpackages/funnel/src/pages/api/codigo.ts",
+        "M\tpackages/funnel/src/pages/api/internal/commerce/[action].ts",
+        "M\tpackages/funnel/src/pages/api/webhooks/payments.ts",
+        "A\tpackages/funnel/src/pages/codigo/[codigo].astro",
+        "A\tpackages/funnel/src/pages/codigo/index.astro",
+        "A\tpackages/funnel/src/pages/entrar.astro",
+        "M\tpackages/funnel/src/pages/index.astro",
+        "A\tpackages/funnel/src/pages/termos/perfil-extra.astro",
+        "A\tpackages/funnel/src/pages/termos/plano-pelo-codigo.astro",
+        "M\tpackages/funnel/src/server/catalog.ts",
+        "M\tpackages/funnel/src/server/checkout-dispatch.ts",
+        "M\tpackages/funnel/src/server/checkout.ts",
+        "A\tpackages/funnel/src/server/codigo-page.ts",
+        "M\tpackages/funnel/src/server/deps.ts",
+        "A\tpackages/funnel/src/server/extra-profile-slots.ts",
+        "A\tpackages/funnel/src/server/family-plan.ts",
+        "A\tpackages/funnel/src/server/institution-enrollment.ts",
+        "M\tpackages/funnel/src/server/member-commerce-charge.ts",
+        "M\tpackages/funnel/src/server/member-commerce-claim.ts",
+        "M\tpackages/funnel/src/server/member-commerce-origin.ts",
+        "A\tpackages/funnel/src/server/member-commerce-plan-group.ts",
+        "M\tpackages/funnel/src/server/member-commerce-state.ts",
+        "M\tpackages/funnel/src/server/member-commerce-store.ts",
+        "M\tpackages/funnel/src/server/member-commerce.ts",
+        "M\tpackages/funnel/src/server/members-grant.ts",
+        "M\tpackages/funnel/src/server/page-offer.ts",
+        "A\tpackages/funnel/src/server/plan-change-cycle.ts",
+        "M\tpackages/funnel/src/server/purchased-offer-snapshot.ts",
+        "M\tpackages/funnel/tests/browser/comunidade-oferta.ts",
+        "M\tpackages/funnel/tests/fakes/fake-gateway.ts",
+        "A\tpackages/funnel/tests/fakes/fake-member-commerce-store.ts",
+        "M\tpackages/funnel/tests/fixtures/kids-vida-approved.json",
+        "A\tpackages/funnel/tests/integration/checkout-payment-methods.test.ts",
+        "A\tpackages/funnel/tests/integration/extra-profile-slots-postgres.test.ts",
+        "A\tpackages/funnel/tests/integration/family-plan-change.test.ts",
+        "A\tpackages/funnel/tests/integration/member-commerce-institution.test.ts",
+        "M\tpackages/funnel/tests/integration/member-commerce-postgres.test.ts",
+        "M\tpackages/funnel/tests/integration/member-commerce.test.ts",
+        "M\tpackages/funnel/tests/unit/bio.test.ts",
+        "A\tpackages/funnel/tests/unit/codigo-page.test.ts",
+        "M\tpackages/funnel/tests/unit/comunidade-funnel.test.ts",
+        "M\tpackages/funnel/tests/unit/desafio-offer-copy.test.ts",
+        "A\tpackages/funnel/tests/unit/entrar-page.test.ts",
+        "A\tpackages/funnel/tests/unit/extra-profile-slots.test.ts",
+        "A\tpackages/funnel/tests/unit/family-plan-funnel.test.ts",
+        "M\tpackages/funnel/tests/unit/gateway-client.test.ts",
+        "M\tpackages/funnel/tests/unit/kids-vida.test.ts",
+        "A\tpackages/funnel/tests/unit/member-commerce-origin.test.ts",
+        "A\tpackages/funnel/tests/unit/member-commerce-plan-group.test.ts",
+        "M\tpackages/funnel/tests/unit/message-templates-contract.test.ts",
+        "M\tpackages/funnel/tests/unit/offer.test.ts",
+        "A\tpackages/funnel/tests/unit/plan-change-cycle.test.ts",
+        "M\tpackages/funnel/tests/unit/rate-limit-paths.test.ts",
+        "M\tpackages/funnel/tests/unit/referral-gift-copy.test.tsx"
+      ]
+    },
+    {
+      "service": "arquipelago-api",
+      "productionSource": "6b102721d54ad848c1337da3e4270ff2d4342b57",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 17,
+      "ownPackagePaths": [
+        "M\tpackages/arquipelago-api/CLAUDE.md",
+        "A\tpackages/arquipelago-api/src/application/degrau-da-familia.ts",
+        "M\tpackages/arquipelago-api/src/application/servico-da-familia.ts",
+        "M\tpackages/arquipelago-api/src/application/servico-das-visitas-de-amigos.ts",
+        "M\tpackages/arquipelago-api/src/application/servico-do-jogo.ts",
+        "M\tpackages/arquipelago-api/src/composition-root.ts",
+        "M\tpackages/arquipelago-api/src/domain/acesso.ts",
+        "M\tpackages/arquipelago-api/src/domain/jogador.ts",
+        "M\tpackages/arquipelago-api/src/infrastructure/config/repertorio-planejado.json",
+        "M\tpackages/arquipelago-api/src/infrastructure/members/membros-http.ts",
+        "A\tpackages/arquipelago-api/src/interfaces/http/degrau.ts",
+        "M\tpackages/arquipelago-api/src/interfaces/http/server.ts",
+        "A\tpackages/arquipelago-api/tests/integration/degrau.test.ts",
+        "M\tpackages/arquipelago-api/tests/unit/acesso.test.ts",
+        "A\tpackages/arquipelago-api/tests/unit/degrau-da-familia.test.ts",
+        "A\tpackages/arquipelago-api/tests/unit/degrau-familia-amigos.test.ts",
+        "M\tpackages/arquipelago-api/tests/unit/repertorio-planejado.test.ts"
+      ]
+    },
+    {
+      "service": "payments",
+      "productionSource": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 53,
+      "ownPackagePaths": [
+        "M\tpackages/payments/CLAUDE.md",
+        "M\tpackages/payments/package.json",
+        "M\tpackages/payments/src/application/cancel-subscription/cancel-subscription.service.ts",
+        "M\tpackages/payments/src/application/create-subscription/create-subscription.command.ts",
+        "M\tpackages/payments/src/application/create-subscription/create-subscription.service.ts",
+        "M\tpackages/payments/src/application/create-subscription/first-charge-setup.service.ts",
+        "A\tpackages/payments/src/application/create-subscription/plan-change-credit.service.ts",
+        "M\tpackages/payments/src/application/get-subscription/get-subscription.service.ts",
+        "M\tpackages/payments/src/application/mappers/admin-payment-view.ts",
+        "M\tpackages/payments/src/application/mappers/payment-view.ts",
+        "M\tpackages/payments/src/application/mappers/subscription-view.ts",
+        "M\tpackages/payments/src/application/process-payment/process-payment.service.ts",
+        "M\tpackages/payments/src/application/refund-payment/refund-payment.service.ts",
+        "M\tpackages/payments/src/application/subscription/cycle-payment.ts",
+        "M\tpackages/payments/src/composition-root.ts",
+        "M\tpackages/payments/src/domain/payment/payment.aggregate.ts",
+        "A\tpackages/payments/src/domain/payment/plan-change-credit.ts",
+        "A\tpackages/payments/src/domain/payment/refund-operation.ts",
+        "M\tpackages/payments/src/domain/ports/payment-gateway.port.ts",
+        "M\tpackages/payments/src/domain/ports/payment-repository.port.ts",
+        "M\tpackages/payments/src/domain/subscription/cancellation-record.ts",
+        "M\tpackages/payments/src/domain/subscription/subscription-billing.ts",
+        "M\tpackages/payments/src/domain/subscription/subscription.aggregate.ts",
+        "M\tpackages/payments/src/infrastructure/gateways/efi/efi.client.ts",
+        "M\tpackages/payments/src/infrastructure/gateways/efi/efi.gateway.ts",
+        "A\tpackages/payments/src/infrastructure/gateways/efi/refund-observation.ts",
+        "A\tpackages/payments/src/infrastructure/persistence/drizzle/migrations/0029_plan_change_cancellation_origin.sql",
+        "A\tpackages/payments/src/infrastructure/persistence/drizzle/migrations/0030_bright_gideon.sql",
+        "A\tpackages/payments/src/infrastructure/persistence/drizzle/migrations/meta/0029_snapshot.json",
+        "A\tpackages/payments/src/infrastructure/persistence/drizzle/migrations/meta/0030_snapshot.json",
+        "M\tpackages/payments/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json",
+        "M\tpackages/payments/src/infrastructure/persistence/drizzle/payment.repository.ts",
+        "M\tpackages/payments/src/infrastructure/persistence/drizzle/schema.ts",
+        "M\tpackages/payments/src/infrastructure/persistence/drizzle/subscription-billing.repository.ts",
+        "M\tpackages/payments/src/infrastructure/persistence/drizzle/subscription.repository.ts",
+        "A\tpackages/payments/src/infrastructure/workers/refund-reconciliation-worker.ts",
+        "M\tpackages/payments/src/interfaces/http/dtos.ts",
+        "M\tpackages/payments/src/interfaces/http/error-handler.ts",
+        "M\tpackages/payments/src/interfaces/http/routes/subscriptions.routes.ts",
+        "A\tpackages/payments/tests/application/cancel-plan-change.test.ts",
+        "A\tpackages/payments/tests/application/plan-change-credit-review009.test.ts",
+        "M\tpackages/payments/tests/application/process-payment.test.ts",
+        "A\tpackages/payments/tests/application/refund-operation-review009.test.ts",
+        "M\tpackages/payments/tests/application/refund-payment.test.ts",
+        "M\tpackages/payments/tests/application/subscription.test.ts",
+        "M\tpackages/payments/tests/db/outbox-atomicity.test.ts",
+        "M\tpackages/payments/tests/db/subscription-billing.test.ts",
+        "M\tpackages/payments/tests/db/subscription-cancellation-audit.test.ts",
+        "M\tpackages/payments/tests/fakes/in-memory.ts",
+        "M\tpackages/payments/tests/fakes/subscription-billing-repository.ts",
+        "M\tpackages/payments/tests/integration/http-server.test.ts",
+        "M\tpackages/payments/tests/unit/cancellation-record.test.ts",
+        "A\tpackages/payments/tests/unit/refund-observation.test.ts"
+      ]
+    },
+    {
+      "service": "helpdesk-app",
+      "productionSource": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 0,
+      "ownPackagePaths": []
+    },
+    {
+      "service": "api-gateway",
+      "productionSource": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 23,
+      "ownPackagePaths": [
+        "M\tpackages/api-gateway/.env.example",
+        "M\tpackages/api-gateway/CLAUDE.md",
+        "M\tpackages/api-gateway/gateway.config.ts",
+        "M\tpackages/api-gateway/src/application/auth/authenticated-user.ts",
+        "M\tpackages/api-gateway/src/application/auth/claims-user-resolver.ts",
+        "M\tpackages/api-gateway/src/application/auth/kids-access-policy.ts",
+        "M\tpackages/api-gateway/src/infrastructure/config/arquipelago-routes.ts",
+        "A\tpackages/api-gateway/src/infrastructure/config/consent-policy-routes.ts",
+        "M\tpackages/api-gateway/src/infrastructure/config/env.ts",
+        "A\tpackages/api-gateway/src/infrastructure/config/family-pricing-routes.ts",
+        "A\tpackages/api-gateway/src/infrastructure/config/institutions-routes.ts",
+        "M\tpackages/api-gateway/src/infrastructure/config/subscription-recovery-routes.ts",
+        "M\tpackages/api-gateway/src/infrastructure/proxy/header-rules.ts",
+        "M\tpackages/api-gateway/tests/integration/studio-publication-provenance.test.ts",
+        "M\tpackages/api-gateway/tests/unit/config.test.ts",
+        "A\tpackages/api-gateway/tests/unit/consent-policy-config.test.ts",
+        "A\tpackages/api-gateway/tests/unit/family-pricing-config.test.ts",
+        "A\tpackages/api-gateway/tests/unit/institution-links-header.test.ts",
+        "A\tpackages/api-gateway/tests/unit/institutions-config.test.ts",
+        "M\tpackages/api-gateway/tests/unit/kids-access-consertos.test.ts",
+        "M\tpackages/api-gateway/tests/unit/kids-access-policy.test.ts",
+        "A\tpackages/api-gateway/tests/unit/role-lists.test.ts",
+        "M\tpackages/api-gateway/tests/unit/route-registry.test.ts"
+      ]
+    },
+    {
+      "service": "helpdesk",
+      "productionSource": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 0,
+      "ownPackagePaths": []
+    },
+    {
+      "service": "catalog",
+      "productionSource": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 39,
+      "ownPackagePaths": [
+        "M\tpackages/catalog/CLAUDE.md",
+        "M\tpackages/catalog/package.json",
+        "M\tpackages/catalog/scripts/catalog-seed-definitions.ts",
+        "A\tpackages/catalog/scripts/export-family-pricing.py",
+        "A\tpackages/catalog/src/application/family-pricing/family-pricing.service.ts",
+        "M\tpackages/catalog/src/application/get-offer/get-offer.service.ts",
+        "M\tpackages/catalog/src/application/mappers/entitlement-view.ts",
+        "M\tpackages/catalog/src/application/quote-offer/quote-offer.service.ts",
+        "M\tpackages/catalog/src/application/update-offer/update-offer.service.ts",
+        "M\tpackages/catalog/src/composition-root.ts",
+        "M\tpackages/catalog/src/domain/offer/offer.aggregate.ts",
+        "A\tpackages/catalog/src/domain/ports/family-pricing-repository.port.ts",
+        "A\tpackages/catalog/src/domain/pricing/family-catalog.ts",
+        "A\tpackages/catalog/src/domain/pricing/family-price-revision.ts",
+        "A\tpackages/catalog/src/domain/pricing/family-pricing.source.json",
+        "A\tpackages/catalog/src/domain/pricing/pricing-table.ts",
+        "M\tpackages/catalog/src/infrastructure/config/env.ts",
+        "A\tpackages/catalog/src/infrastructure/persistence/drizzle/family-catalog.repository.ts",
+        "A\tpackages/catalog/src/infrastructure/persistence/drizzle/family-pricing.repository.ts",
+        "A\tpackages/catalog/src/infrastructure/persistence/drizzle/migrations/0014_third_rumiko_fujikawa.sql",
+        "A\tpackages/catalog/src/infrastructure/persistence/drizzle/migrations/0015_useful_morbius.sql",
+        "A\tpackages/catalog/src/infrastructure/persistence/drizzle/migrations/0016_large_korvac.sql",
+        "A\tpackages/catalog/src/infrastructure/persistence/drizzle/migrations/meta/0014_snapshot.json",
+        "A\tpackages/catalog/src/infrastructure/persistence/drizzle/migrations/meta/0015_snapshot.json",
+        "A\tpackages/catalog/src/infrastructure/persistence/drizzle/migrations/meta/0016_snapshot.json",
+        "M\tpackages/catalog/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json",
+        "M\tpackages/catalog/src/infrastructure/persistence/drizzle/schema.ts",
+        "M\tpackages/catalog/src/interfaces/http/dtos.ts",
+        "M\tpackages/catalog/src/interfaces/http/error-handler.ts",
+        "A\tpackages/catalog/src/interfaces/http/routes/family-pricing.routes.ts",
+        "M\tpackages/catalog/src/interfaces/http/server.ts",
+        "M\tpackages/catalog/tests/application/catalog-seed.db.test.ts",
+        "M\tpackages/catalog/tests/application/catalog-seed.test.ts",
+        "A\tpackages/catalog/tests/db/family-pricing.test.ts",
+        "A\tpackages/catalog/tests/family-pricing-source.test.ts",
+        "M\tpackages/catalog/tests/integration/server.test.ts",
+        "M\tpackages/catalog/tests/unit/env.test.ts",
+        "M\tpackages/catalog/tests/unit/offer.aggregate.test.ts",
+        "M\tpackages/catalog/tsconfig.json"
+      ]
+    },
+    {
+      "service": "hub",
+      "productionSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 84,
+      "ownPackagePaths": [
+        "M\tpackages/hub/CLAUDE.md",
+        "M\tpackages/hub/scripts/community-seed-plan.ts",
+        "M\tpackages/hub/scripts/seed-community-spaces.ts",
+        "M\tpackages/hub/src/application/access/access-resolution.service.ts",
+        "M\tpackages/hub/src/application/attachments/attachment.service.ts",
+        "M\tpackages/hub/src/application/community-admin/community-admin.service.ts",
+        "A\tpackages/hub/src/application/institution-walls/institution-wall.service.ts",
+        "M\tpackages/hub/src/application/mappers/admin-views.ts",
+        "M\tpackages/hub/src/application/mappers/thread-views.ts",
+        "M\tpackages/hub/src/application/mappers/views.ts",
+        "A\tpackages/hub/src/application/moderation/feedback.service.ts",
+        "M\tpackages/hub/src/application/moderation/moderation.service.ts",
+        "M\tpackages/hub/src/application/moderation/report.service.ts",
+        "M\tpackages/hub/src/application/reactions/reaction.service.ts",
+        "M\tpackages/hub/src/application/read-community/read-community.service.ts",
+        "M\tpackages/hub/src/application/showcase/showcase.service.ts",
+        "M\tpackages/hub/src/application/threads/thread.service.ts",
+        "M\tpackages/hub/src/composition-root.ts",
+        "M\tpackages/hub/src/domain/hub-errors.ts",
+        "M\tpackages/hub/src/domain/ports/community-admin-repository.port.ts",
+        "M\tpackages/hub/src/domain/ports/community-read-repository.port.ts",
+        "A\tpackages/hub/src/domain/ports/institution-wall-repository.port.ts",
+        "M\tpackages/hub/src/domain/ports/members-gateway.port.ts",
+        "M\tpackages/hub/src/domain/ports/moderation-repository.port.ts",
+        "M\tpackages/hub/src/domain/ports/reaction-repository.port.ts",
+        "M\tpackages/hub/src/domain/ports/thread-repository.port.ts",
+        "A\tpackages/hub/src/domain/space/institution-wall.ts",
+        "M\tpackages/hub/src/domain/space/space.ts",
+        "M\tpackages/hub/src/domain/thread/thread.ts",
+        "M\tpackages/hub/src/infrastructure/cache/micro-cache.ts",
+        "M\tpackages/hub/src/infrastructure/config/env.ts",
+        "M\tpackages/hub/src/infrastructure/gateways/members-http.gateway.ts",
+        "M\tpackages/hub/src/infrastructure/persistence/drizzle/community-admin.repository.ts",
+        "M\tpackages/hub/src/infrastructure/persistence/drizzle/community-read.repository.ts",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/content-lock.ts",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/institution-wall.repository.ts",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/0025_moderation_feedback.sql",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/0026_institution_walls.sql",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/0027_walls_mark.sql",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/0028_comment_move_source.sql",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/0029_condemned_thunderball.sql",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/meta/0025_snapshot.json",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/meta/0026_snapshot.json",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/meta/0027_snapshot.json",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/meta/0028_snapshot.json",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/meta/0029_snapshot.json",
+        "M\tpackages/hub/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json",
+        "M\tpackages/hub/src/infrastructure/persistence/drizzle/moderation.repository.ts",
+        "M\tpackages/hub/src/infrastructure/persistence/drizzle/reaction.repository.ts",
+        "M\tpackages/hub/src/infrastructure/persistence/drizzle/schema.ts",
+        "A\tpackages/hub/src/infrastructure/persistence/drizzle/space-mapping.ts",
+        "M\tpackages/hub/src/infrastructure/persistence/drizzle/thread.repository.ts",
+        "M\tpackages/hub/src/infrastructure/persistence/drizzle/user-data-purge.repository.ts",
+        "M\tpackages/hub/src/interfaces/http/auth.ts",
+        "M\tpackages/hub/src/interfaces/http/dtos.ts",
+        "M\tpackages/hub/src/interfaces/http/error-handler.ts",
+        "A\tpackages/hub/src/interfaces/http/routes/institution.routes.ts",
+        "M\tpackages/hub/src/interfaces/http/routes/moderation.routes.ts",
+        "M\tpackages/hub/src/interfaces/http/routes/report.routes.ts",
+        "M\tpackages/hub/src/interfaces/http/routes/showcase.routes.ts",
+        "M\tpackages/hub/src/interfaces/http/routes/spaces.routes.ts",
+        "M\tpackages/hub/src/interfaces/http/routes/threads.routes.ts",
+        "M\tpackages/hub/src/interfaces/http/server.ts",
+        "A\tpackages/hub/tests/db/institution-walls-repository.test.ts",
+        "M\tpackages/hub/tests/db/moderation-repository.test.ts",
+        "A\tpackages/hub/tests/db/moderation-wall-races.test.ts",
+        "M\tpackages/hub/tests/db/showcase-source-repository.test.ts",
+        "M\tpackages/hub/tests/db/studio-python-play-repository.test.ts",
+        "M\tpackages/hub/tests/fakes/in-memory.ts",
+        "M\tpackages/hub/tests/helpers.ts",
+        "A\tpackages/hub/tests/institution-walls.ts",
+        "A\tpackages/hub/tests/integration/clube-parent-control.test.ts",
+        "A\tpackages/hub/tests/integration/institution-moderation.test.ts",
+        "A\tpackages/hub/tests/integration/institution-walls-admin.test.ts",
+        "A\tpackages/hub/tests/integration/institution-walls-clinic.test.ts",
+        "A\tpackages/hub/tests/integration/institution-walls-filters.test.ts",
+        "A\tpackages/hub/tests/integration/institution-walls-isolation.test.ts",
+        "A\tpackages/hub/tests/integration/moderation-feedback.test.ts",
+        "A\tpackages/hub/tests/integration/showcase-family-tier.test.ts",
+        "A\tpackages/hub/tests/integration/showcase-one-wall.test.ts",
+        "M\tpackages/hub/tests/integration/showcase.test.ts",
+        "M\tpackages/hub/tests/unit/community-seed.test.ts",
+        "M\tpackages/hub/tests/unit/env.test.ts",
+        "M\tpackages/hub/tests/unit/members-gateway.test.ts"
+      ]
+    },
+    {
+      "service": "referrals",
+      "productionSource": "5400ea1d105390390a376444c2aecf9adc7ffa99",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 0,
+      "ownPackagePaths": []
+    },
+    {
+      "service": "admin",
+      "productionSource": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 146,
+      "ownPackagePaths": [
+        "M\tpackages/admin/CLAUDE.md",
+        "M\tpackages/admin/next.config.ts",
+        "M\tpackages/admin/package.json",
+        "A\tpackages/admin/src/app/admin/catalogo/familias/family-catalog-client.tsx",
+        "A\tpackages/admin/src/app/admin/catalogo/familias/page.tsx",
+        "M\tpackages/admin/src/app/admin/comunidade/moderacao/moderation-client.tsx",
+        "A\tpackages/admin/src/app/admin/comunidade/moderacao/reason-field.tsx",
+        "A\tpackages/admin/src/app/admin/conjuntos/lesson-set-form.tsx",
+        "A\tpackages/admin/src/app/admin/conjuntos/lesson-sets-client.tsx",
+        "A\tpackages/admin/src/app/admin/conjuntos/page.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/[id]/institution-assignments.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/[id]/institution-codes.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/[id]/institution-courtesy.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/[id]/institution-detail-client.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/[id]/institution-entries.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/[id]/institution-mural.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/[id]/institution-people.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/[id]/page.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/institutions-client.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/new-institution-form.tsx",
+        "A\tpackages/admin/src/app/admin/instituicoes/page.tsx",
+        "A\tpackages/admin/src/app/admin/mapa-de-habilidades/page.tsx",
+        "A\tpackages/admin/src/app/admin/mapa-de-habilidades/skills-map-client.tsx",
+        "M\tpackages/admin/src/app/admin/membros/[userId]/member-detail-client.tsx",
+        "M\tpackages/admin/src/app/admin/membros/cursos/[courseId]/aulas/[lessonId]/lesson-editor-client.tsx",
+        "M\tpackages/admin/src/app/admin/membros/cursos/[courseId]/aulas/[lessonId]/quiz-builder.tsx",
+        "M\tpackages/admin/src/app/admin/membros/cursos/[courseId]/studio-submission-viewer.tsx",
+        "M\tpackages/admin/src/app/admin/membros/cursos/course-form-dialog.tsx",
+        "M\tpackages/admin/src/app/admin/pagamentos/transacoes/transactions-client.tsx",
+        "M\tpackages/admin/src/app/admin/professor/ao-vivo/[id]/teacher-live-room.tsx",
+        "M\tpackages/admin/src/app/admin/professor/entregas/entregas-client.tsx",
+        "M\tpackages/admin/src/app/admin/professor/maestrias/project-evidence.tsx",
+        "M\tpackages/admin/src/app/admin/professor/maestrias/review-queue.tsx",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/assignments/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/codes/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/courtesies/[courtesyId]/cancel/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/courtesies/[courtesyId]/stop/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/courtesies/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/courtesy/recount/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/courtesy/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/entries/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/invitations/[invitationId]/resend/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/invitations/[invitationId]/revoke/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/invitations/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/mural/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/people/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/[id]/route.ts",
+        "A\tpackages/admin/src/app/api/admin/institutions/route.ts",
+        "A\tpackages/admin/src/app/api/catalog/family-prices/prepare/route.ts",
+        "A\tpackages/admin/src/app/api/catalog/family-prices/source/route.ts",
+        "A\tpackages/admin/src/app/api/hub/admin/appeals/[id]/resolve/route.ts",
+        "A\tpackages/admin/src/app/api/hub/admin/appeals/route.ts",
+        "M\tpackages/admin/src/app/api/hub/admin/comments/[id]/[action]/route.ts",
+        "M\tpackages/admin/src/app/api/internal/course-publication/transfer/route.ts",
+        "D\tpackages/admin/src/app/api/members/blocks/[id]/studio-submissions/[userId]/pinta-document/route.ts",
+        "D\tpackages/admin/src/app/api/members/journey/masteries/submissions/[id]/pinta-document/route.ts",
+        "A\tpackages/admin/src/app/api/members/lesson-sets/[id]/route.ts",
+        "A\tpackages/admin/src/app/api/members/lesson-sets/courses/route.ts",
+        "A\tpackages/admin/src/app/api/members/lesson-sets/route.ts",
+        "D\tpackages/admin/src/app/api/members/lessons/[id]/draft/pinta-model/route.ts",
+        "M\tpackages/admin/src/app/api/members/lessons/[id]/draft/route.ts",
+        "D\tpackages/admin/src/app/api/members/lessons/[id]/learning-evidence/[evidenceId]/pinta-document/route.ts",
+        "A\tpackages/admin/src/app/api/members/skills/marcacao/route.ts",
+        "M\tpackages/admin/src/components/admin/nav.ts",
+        "M\tpackages/admin/src/components/admin/section-tabs.tsx",
+        "M\tpackages/admin/src/components/editor/art-slot-fields.tsx",
+        "M\tpackages/admin/src/components/editor/lesson-block-kind.tsx",
+        "M\tpackages/admin/src/components/editor/lesson-content-catalog.tsx",
+        "M\tpackages/admin/src/components/editor/lesson-rehearsal.tsx",
+        "M\tpackages/admin/src/components/editor/lesson-section-authoring.tsx",
+        "M\tpackages/admin/src/components/editor/lesson-structure-editor.tsx",
+        "A\tpackages/admin/src/components/editor/molda-activity-card.tsx",
+        "M\tpackages/admin/src/components/editor/python-section-objectives.tsx",
+        "M\tpackages/admin/src/components/editor/scene-action-editor.tsx",
+        "M\tpackages/admin/src/components/editor/section-completion-editor.tsx",
+        "A\tpackages/admin/src/components/editor/section-skills-field.tsx",
+        "M\tpackages/admin/src/components/members/usage-cards.tsx",
+        "M\tpackages/admin/src/components/pinta/pinta-embed.tsx",
+        "D\tpackages/admin/src/components/pinta/pinta-lesson-authoring.tsx",
+        "D\tpackages/admin/src/components/pinta/pinta-submission-document.tsx",
+        "M\tpackages/admin/src/components/professor/lesson-evidence-history.tsx",
+        "M\tpackages/admin/src/components/professor/lesson-learning-panel.tsx",
+        "A\tpackages/admin/src/components/professor/molda-submission-card.tsx",
+        "M\tpackages/admin/src/lib/art-slot-authoring.ts",
+        "M\tpackages/admin/src/lib/hub-types.ts",
+        "A\tpackages/admin/src/lib/institutions.ts",
+        "M\tpackages/admin/src/lib/lesson-authoring.ts",
+        "M\tpackages/admin/src/lib/lesson-block-form.ts",
+        "M\tpackages/admin/src/lib/lesson-block-import.ts",
+        "M\tpackages/admin/src/lib/lesson-draft-session.ts",
+        "M\tpackages/admin/src/lib/lesson-form-content.ts",
+        "M\tpackages/admin/src/lib/lesson-manifest-export.ts",
+        "A\tpackages/admin/src/lib/lesson-sets.ts",
+        "A\tpackages/admin/src/lib/molda-submission.ts",
+        "D\tpackages/admin/src/lib/pinta-lesson-model-capture.ts",
+        "D\tpackages/admin/src/lib/pinta-lesson-model-local.ts",
+        "D\tpackages/admin/src/lib/pinta-lesson-model-upload.ts",
+        "D\tpackages/admin/src/lib/pinta-lesson-review.ts",
+        "M\tpackages/admin/src/lib/referral-origin.ts",
+        "M\tpackages/admin/src/lib/tool-usage.ts",
+        "M\tpackages/admin/src/lib/types.ts",
+        "M\tpackages/admin/src/lib/voz-zappy-limites.ts",
+        "D\tpackages/admin/src/server/course-pinta-model-copy.ts",
+        "M\tpackages/admin/src/server/course-transfer-endpoint.ts",
+        "M\tpackages/admin/src/server/course-transfer.ts",
+        "A\tpackages/admin/src/server/family-catalog.ts",
+        "M\tpackages/admin/src/server/hub.ts",
+        "A\tpackages/admin/src/server/institutions.ts",
+        "M\tpackages/admin/src/server/members.ts",
+        "M\tpackages/admin/src/server/r2.ts",
+        "M\tpackages/admin/src/server/voz-zappy.ts",
+        "M\tpackages/admin/tests/art-slot-authoring.test.ts",
+        "M\tpackages/admin/tests/art-slot-fields.test.tsx",
+        "D\tpackages/admin/tests/certificate-block-form.test.ts",
+        "M\tpackages/admin/tests/course-form-default.test.tsx",
+        "D\tpackages/admin/tests/course-pinta-model-copy.test.ts",
+        "A\tpackages/admin/tests/family-catalog-browser.mjs",
+        "A\tpackages/admin/tests/fixtures/family-catalog-browser.tsx",
+        "M\tpackages/admin/tests/fixtures/mastery-evidence.fixture.tsx",
+        "A\tpackages/admin/tests/fixtures/moderation-appeals.fixture.tsx",
+        "M\tpackages/admin/tests/fixtures/studio-submission-viewer.fixture.tsx",
+        "D\tpackages/admin/tests/fixtures/voz-zappy-runtime.fixture.ts",
+        "M\tpackages/admin/tests/help-route-handlers.test.ts",
+        "M\tpackages/admin/tests/hub-route-handlers.test.ts",
+        "A\tpackages/admin/tests/institution-entries.test.tsx",
+        "A\tpackages/admin/tests/institutions-assignments.test.tsx",
+        "A\tpackages/admin/tests/institutions-bff.test.ts",
+        "A\tpackages/admin/tests/institutions-courtesy.test.tsx",
+        "A\tpackages/admin/tests/institutions-mural.test.tsx",
+        "A\tpackages/admin/tests/institutions-screens.test.tsx",
+        "M\tpackages/admin/tests/lesson-draft-session.test.ts",
+        "M\tpackages/admin/tests/lesson-form-content.test.ts",
+        "A\tpackages/admin/tests/lesson-sets-bff.test.ts",
+        "A\tpackages/admin/tests/lesson-sets.test.tsx",
+        "A\tpackages/admin/tests/moderation-appeals.test.ts",
+        "A\tpackages/admin/tests/molda-block-authoring.test.ts",
+        "A\tpackages/admin/tests/molda-block-ui.test.tsx",
+        "M\tpackages/admin/tests/nav.test.ts",
+        "M\tpackages/admin/tests/referral-origin.test.ts",
+        "A\tpackages/admin/tests/refund-confirmation.test.tsx",
+        "M\tpackages/admin/tests/scene-action-fields.test.tsx",
+        "A\tpackages/admin/tests/section-skills.test.tsx",
+        "M\tpackages/admin/tests/studio-submission-viewer.test.tsx",
+        "M\tpackages/admin/tests/usage-cards.test.tsx",
+        "M\tpackages/admin/tests/user-deletion.test.ts",
+        "D\tpackages/admin/tests/voz-zappy-runtime.test.ts"
+      ]
+    },
+    {
+      "service": "community",
+      "productionSource": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 76,
+      "ownPackagePaths": [
+        "M\tpackages/community/CLAUDE.md",
+        "M\tpackages/community/src/app/(app)/comunidade/[slug]/space-view-client.tsx",
+        "M\tpackages/community/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx",
+        "M\tpackages/community/src/app/(app)/layout.tsx",
+        "M\tpackages/community/src/app/(app)/progresso/progress-client.tsx",
+        "M\tpackages/community/src/app/(auth)/login/login-form.tsx",
+        "M\tpackages/community/src/app/(auth)/login/page.tsx",
+        "A\tpackages/community/src/app/api/convite/instituicao/aceitar/route.ts",
+        "A\tpackages/community/src/app/api/convite/instituicao/conta/route.ts",
+        "A\tpackages/community/src/app/api/hub/comments/[id]/appeal/route.ts",
+        "A\tpackages/community/src/app/api/hub/my-moderation/route.ts",
+        "A\tpackages/community/src/app/api/hub/my-moderation/seen/route.ts",
+        "A\tpackages/community/src/app/api/hub/threads/[id]/appeal/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/convites/[invitationId]/cancelar/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/convites/[invitationId]/reenviar/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/convites/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/cortesias/[courtesyId]/cancelar/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/cortesias/[courtesyId]/parar/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/cortesias/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/criancas/[profileId]/resumo/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/inscricoes/[enrollmentId]/encerrar/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/inscricoes/[enrollmentId]/profissional/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/mural/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/planos/[assignmentId]/combinar/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/planos/[assignmentId]/encerrar/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/planos/[assignmentId]/route.ts",
+        "A\tpackages/community/src/app/api/instituicao/[institutionId]/planos/route.ts",
+        "D\tpackages/community/src/app/api/members/gamification/streak-freeze/buy/route.ts",
+        "A\tpackages/community/src/app/api/members/lessons/[lessonId]/blocks/[blockId]/molda-submission/route.ts",
+        "D\tpackages/community/src/app/api/members/lessons/[lessonId]/blocks/[blockId]/pinta-document-delivery/route.ts",
+        "D\tpackages/community/src/app/api/members/lessons/[lessonId]/blocks/[blockId]/pinta-model/route.ts",
+        "A\tpackages/community/src/app/convite/instituicao/invitation-acceptance.tsx",
+        "A\tpackages/community/src/app/convite/instituicao/invited-signup-form.tsx",
+        "A\tpackages/community/src/app/convite/instituicao/page.tsx",
+        "M\tpackages/community/src/app/globals.generated.css",
+        "A\tpackages/community/src/app/instituicao/[institutionId]/criancas/[profileId]/page.tsx",
+        "A\tpackages/community/src/app/instituicao/[institutionId]/criancas/[profileId]/plano/page.tsx",
+        "A\tpackages/community/src/app/instituicao/[institutionId]/criancas/page.tsx",
+        "A\tpackages/community/src/app/instituicao/[institutionId]/layout.tsx",
+        "A\tpackages/community/src/app/instituicao/[institutionId]/page.tsx",
+        "A\tpackages/community/src/app/instituicao/[institutionId]/planos/page.tsx",
+        "A\tpackages/community/src/app/instituicao/[institutionId]/profissionais/page.tsx",
+        "A\tpackages/community/src/app/instituicao/[institutionId]/vagas/page.tsx",
+        "A\tpackages/community/src/app/instituicao/layout.tsx",
+        "A\tpackages/community/src/app/instituicao/page.tsx",
+        "M\tpackages/community/src/app/validar/[id]/page.tsx",
+        "M\tpackages/community/src/components/community/community-frame.tsx",
+        "M\tpackages/community/src/components/community/community-nav.tsx",
+        "M\tpackages/community/src/components/community/nav.ts",
+        "A\tpackages/community/src/components/institution/area-actions.ts",
+        "A\tpackages/community/src/components/institution/area-format.ts",
+        "A\tpackages/community/src/components/institution/area-read-problem.tsx",
+        "A\tpackages/community/src/components/institution/area-ui.tsx",
+        "A\tpackages/community/src/components/institution/attended-children.tsx",
+        "A\tpackages/community/src/components/institution/attended-page.tsx",
+        "A\tpackages/community/src/components/institution/coordination-children.tsx",
+        "A\tpackages/community/src/components/institution/coordination-home.tsx",
+        "A\tpackages/community/src/components/institution/coordination-professionals.tsx",
+        "A\tpackages/community/src/components/institution/coordination-vagas.tsx",
+        "A\tpackages/community/src/components/institution/copy-family-link.tsx",
+        "A\tpackages/community/src/components/institution/institution-choice.tsx",
+        "A\tpackages/community/src/components/institution/institution-frame.tsx",
+        "A\tpackages/community/src/components/institution/plan-editor.tsx",
+        "A\tpackages/community/src/components/institution/plans-list.tsx",
+        "A\tpackages/community/src/components/institution/professional-home.tsx",
+        "A\tpackages/community/src/components/institution/retry-button.tsx",
+        "A\tpackages/community/src/lib/institution-area.ts",
+        "A\tpackages/community/src/lib/institution-invitation.ts",
+        "M\tpackages/community/src/proxy.ts",
+        "A\tpackages/community/src/server/institution-area.ts",
+        "A\tpackages/community/src/server/institution-invitation-bff.ts",
+        "A\tpackages/community/src/server/institution-invitation.ts",
+        "A\tpackages/community/tests/fixtures/institution-area.ts",
+        "A\tpackages/community/tests/institution-area-nav.test.tsx",
+        "A\tpackages/community/tests/institution-area-pages.test.tsx",
+        "A\tpackages/community/tests/institution-invitation.test.tsx"
+      ]
+    },
+    {
+      "service": "community-kids",
+      "productionSource": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 161,
+      "ownPackagePaths": [
+        "M\tpackages/community-kids/CLAUDE.md",
+        "M\tpackages/community-kids/e2e-art-slots/art-slots.spec.ts",
+        "M\tpackages/community-kids/e2e-art-slots/fixtures/client.tsx",
+        "M\tpackages/community-kids/e2e-art-slots/fixtures/serve.ts",
+        "D\tpackages/community-kids/e2e-art-slots/fixtures/storage.ts",
+        "D\tpackages/community-kids/e2e-ct03-host/client.tsx",
+        "D\tpackages/community-kids/e2e-ct03-host/host.spec.ts",
+        "D\tpackages/community-kids/e2e-ct03-host/playwright.config.ts",
+        "D\tpackages/community-kids/e2e-ct03-host/serve.ts",
+        "M\tpackages/community-kids/e2e-lesson-layout/fixtures/client.tsx",
+        "M\tpackages/community-kids/e2e-scenes/fixtures/client.tsx",
+        "A\tpackages/community-kids/e2e-scenes/fixtures/nave-experiencias-legado.json",
+        "M\tpackages/community-kids/e2e-scenes/trail-animation.spec.ts",
+        "M\tpackages/community-kids/src/app/(app)/clube-dos-criadores/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/comunidade/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx",
+        "M\tpackages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/cursos/[slug]/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/estudio/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/estudio/pro/[id]/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/layout.tsx",
+        "A\tpackages/community-kids/src/app/(app)/murais/[instituicao]/loading.tsx",
+        "A\tpackages/community-kids/src/app/(app)/murais/[instituicao]/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/mural-dos-criadores/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/pensa/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/perfil/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/perfil/profile-client.tsx",
+        "M\tpackages/community-kids/src/app/(app)/ranking/page.tsx",
+        "M\tpackages/community-kids/src/app/(app)/ranking/ranking-hub.tsx",
+        "A\tpackages/community-kids/src/app/(auth)/codigo/[codigo]/codigo-conta.tsx",
+        "A\tpackages/community-kids/src/app/(auth)/codigo/[codigo]/codigo-publico.tsx",
+        "A\tpackages/community-kids/src/app/(auth)/codigo/[codigo]/page.tsx",
+        "A\tpackages/community-kids/src/app/api/codigo/conta/route.ts",
+        "A\tpackages/community-kids/src/app/api/codigo/inscricoes/[id]/cortesia/route.ts",
+        "A\tpackages/community-kids/src/app/api/codigo/inscricoes/[id]/crianca/route.ts",
+        "A\tpackages/community-kids/src/app/api/codigo/inscricoes/[id]/encerrar/route.ts",
+        "A\tpackages/community-kids/src/app/api/codigo/inscricoes/[id]/mural/route.ts",
+        "A\tpackages/community-kids/src/app/api/codigo/inscricoes/[id]/plano-existente/route.ts",
+        "A\tpackages/community-kids/src/app/api/codigo/inscricoes/[id]/route.ts",
+        "A\tpackages/community-kids/src/app/api/codigo/inscricoes/route.ts",
+        "A\tpackages/community-kids/src/app/api/hub/comments/[id]/appeal/route.ts",
+        "A\tpackages/community-kids/src/app/api/hub/my-moderation/route.ts",
+        "A\tpackages/community-kids/src/app/api/hub/my-moderation/seen/route.ts",
+        "A\tpackages/community-kids/src/app/api/hub/my-walls/route.ts",
+        "A\tpackages/community-kids/src/app/api/hub/threads/[id]/appeal/route.ts",
+        "D\tpackages/community-kids/src/app/api/members/gamification/streak-freeze/buy/route.ts",
+        "A\tpackages/community-kids/src/app/api/members/lessons/[lessonId]/blocks/[blockId]/molda-submission/route.ts",
+        "D\tpackages/community-kids/src/app/api/members/lessons/[lessonId]/blocks/[blockId]/pinta-document-delivery/route.ts",
+        "D\tpackages/community-kids/src/app/api/members/lessons/[lessonId]/blocks/[blockId]/pinta-model/route.ts",
+        "A\tpackages/community-kids/src/app/api/parents/children/[id]/controls/route.ts",
+        "A\tpackages/community-kids/src/app/api/parents/children/[id]/usage/route.ts",
+        "A\tpackages/community-kids/src/app/api/parents/codigo/route.ts",
+        "A\tpackages/community-kids/src/app/api/parents/planos/cancelar/route.ts",
+        "A\tpackages/community-kids/src/app/api/parents/planos/route.ts",
+        "A\tpackages/community-kids/src/app/api/parents/planos/troca/route.ts",
+        "A\tpackages/community-kids/src/app/api/usage/heartbeat/route.ts",
+        "M\tpackages/community-kids/src/app/jogar/[id]/page.tsx",
+        "M\tpackages/community-kids/src/app/pais/_components/attention-list.tsx",
+        "M\tpackages/community-kids/src/app/pais/_components/child-card.tsx",
+        "A\tpackages/community-kids/src/app/pais/_components/child-limits.tsx",
+        "A\tpackages/community-kids/src/app/pais/_components/child-plan-block.tsx",
+        "M\tpackages/community-kids/src/app/pais/_components/child-progress.tsx",
+        "A\tpackages/community-kids/src/app/pais/_components/child-skills.tsx",
+        "A\tpackages/community-kids/src/app/pais/_components/enrollment-checkout.tsx",
+        "A\tpackages/community-kids/src/app/pais/_components/institution-follow-up-card.tsx",
+        "M\tpackages/community-kids/src/app/pais/_components/parent-shell.tsx",
+        "M\tpackages/community-kids/src/app/pais/_components/use-children-stats.ts",
+        "A\tpackages/community-kids/src/app/pais/codigo/[codigo]/inscricao-client.tsx",
+        "A\tpackages/community-kids/src/app/pais/codigo/[codigo]/page.tsx",
+        "A\tpackages/community-kids/src/app/pais/conta/_components/account-data.tsx",
+        "A\tpackages/community-kids/src/app/pais/conta/_components/cancel-plan-dialog.tsx",
+        "A\tpackages/community-kids/src/app/pais/conta/_components/children-access.tsx",
+        "A\tpackages/community-kids/src/app/pais/conta/_components/code-dialog.tsx",
+        "A\tpackages/community-kids/src/app/pais/conta/_components/if-something-changes.tsx",
+        "A\tpackages/community-kids/src/app/pais/conta/_components/paying-today.tsx",
+        "A\tpackages/community-kids/src/app/pais/conta/_components/planos-checkout.tsx",
+        "M\tpackages/community-kids/src/app/pais/conta/account-client.tsx",
+        "M\tpackages/community-kids/src/app/pais/conta/page.tsx",
+        "A\tpackages/community-kids/src/app/pais/conta/planos/page.tsx",
+        "A\tpackages/community-kids/src/app/pais/conta/planos/planos-client.tsx",
+        "M\tpackages/community-kids/src/app/pais/crianca/[id]/child-client.tsx",
+        "M\tpackages/community-kids/src/app/pais/crianca/[id]/page.tsx",
+        "M\tpackages/community-kids/src/app/pais/familia/family-client.tsx",
+        "M\tpackages/community-kids/src/app/pais/familia/page.tsx",
+        "A\tpackages/community-kids/src/app/pais/inscricao/[id]/inscricao-status-client.tsx",
+        "A\tpackages/community-kids/src/app/pais/inscricao/[id]/page.tsx",
+        "M\tpackages/community-kids/src/app/pais/page.tsx",
+        "M\tpackages/community-kids/src/app/pais/parent-routes.ts",
+        "M\tpackages/community-kids/src/app/pais/parents-client.tsx",
+        "M\tpackages/community-kids/src/app/pais/profile-allowance-note.tsx",
+        "M\tpackages/community-kids/src/app/validar/[id]/page.tsx",
+        "M\tpackages/community-kids/src/components/kids/app-sidebar.tsx",
+        "M\tpackages/community-kids/src/components/kids/badge-showcase.tsx",
+        "A\tpackages/community-kids/src/components/kids/child-plan-card.tsx",
+        "A\tpackages/community-kids/src/components/kids/codigo-retry-field.tsx",
+        "A\tpackages/community-kids/src/components/kids/community-hero.tsx",
+        "M\tpackages/community-kids/src/components/kids/creator-journey-card.tsx",
+        "A\tpackages/community-kids/src/components/kids/family-watch-notice.tsx",
+        "A\tpackages/community-kids/src/components/kids/institution-seal.tsx",
+        "A\tpackages/community-kids/src/components/kids/kids-clube-off.tsx",
+        "A\tpackages/community-kids/src/components/kids/kids-institution-wall.tsx",
+        "M\tpackages/community-kids/src/components/kids/kids-journey-locked-product.tsx",
+        "A\tpackages/community-kids/src/components/kids/kids-pensa-ai-off.tsx",
+        "M\tpackages/community-kids/src/components/kids/kids-space-content.tsx",
+        "M\tpackages/community-kids/src/components/kids/kids-space-detail.tsx",
+        "M\tpackages/community-kids/src/components/kids/kids-space-sections.tsx",
+        "M\tpackages/community-kids/src/components/kids/kids-space-view-client.tsx",
+        "M\tpackages/community-kids/src/components/kids/mobile-nav.tsx",
+        "M\tpackages/community-kids/src/components/kids/mural-sort.ts",
+        "M\tpackages/community-kids/src/components/kids/nav.ts",
+        "M\tpackages/community-kids/src/components/kids/publication-status.tsx",
+        "M\tpackages/community-kids/src/components/kids/space-channel.ts",
+        "M\tpackages/community-kids/src/components/kids/streak-protection.tsx",
+        "A\tpackages/community-kids/src/components/kids/usage-chrome.tsx",
+        "A\tpackages/community-kids/src/components/kids/usage-guard.tsx",
+        "M\tpackages/community-kids/src/components/kids/use-thread-pages.ts",
+        "A\tpackages/community-kids/src/lib/codigo-inscricao.ts",
+        "D\tpackages/community-kids/src/lib/gamification-prices.ts",
+        "A\tpackages/community-kids/src/lib/kids-walls-screens.ts",
+        "A\tpackages/community-kids/src/lib/lesson-completion-message.ts",
+        "A\tpackages/community-kids/src/lib/planos.ts",
+        "M\tpackages/community-kids/src/proxy.ts",
+        "A\tpackages/community-kids/src/server/family-plans.ts",
+        "A\tpackages/community-kids/src/server/hub.ts",
+        "A\tpackages/community-kids/src/server/institution-enrollments.ts",
+        "M\tpackages/community-kids/src/server/members.ts",
+        "A\tpackages/community-kids/src/server/remix-tier.ts",
+        "M\tpackages/community-kids/src/server/studio-services.ts",
+        "A\tpackages/community-kids/tests/b10-follow-up.test.tsx",
+        "A\tpackages/community-kids/tests/child-limits.test.tsx",
+        "A\tpackages/community-kids/tests/child-plan-card.test.tsx",
+        "A\tpackages/community-kids/tests/clube-parent-off.test.tsx",
+        "A\tpackages/community-kids/tests/codigo-cortesia.test.tsx",
+        "A\tpackages/community-kids/tests/codigo-inscricao.test.tsx",
+        "A\tpackages/community-kids/tests/comunidade-walls.test.tsx",
+        "A\tpackages/community-kids/tests/conta-planos.test.tsx",
+        "A\tpackages/community-kids/tests/fixtures/codigo-cortesia-guard.fixture.tsx",
+        "A\tpackages/community-kids/tests/fixtures/conta-planos-guard.fixture.tsx",
+        "A\tpackages/community-kids/tests/fixtures/family-plan-options.ts",
+        "A\tpackages/community-kids/tests/fixtures/institution-wall-page.fixture.tsx",
+        "A\tpackages/community-kids/tests/inscricao-mural.test.tsx",
+        "A\tpackages/community-kids/tests/inscricao-pronto.test.tsx",
+        "A\tpackages/community-kids/tests/institution-wall-page.test.tsx",
+        "M\tpackages/community-kids/tests/journey-canonical-ui.test.tsx",
+        "A\tpackages/community-kids/tests/kids-nav-walls.test.ts",
+        "M\tpackages/community-kids/tests/kids-space-content.test.tsx",
+        "A\tpackages/community-kids/tests/lesson-completion-message.test.ts",
+        "M\tpackages/community-kids/tests/lesson-draft-cloud.test.ts",
+        "A\tpackages/community-kids/tests/moderation-notices.test.tsx",
+        "M\tpackages/community-kids/tests/molda-conformance.test.ts",
+        "M\tpackages/community-kids/tests/nav-back.test.ts",
+        "A\tpackages/community-kids/tests/parent-skills.test.tsx",
+        "A\tpackages/community-kids/tests/parent-streak.test.tsx",
+        "M\tpackages/community-kids/tests/parents-area.test.tsx",
+        "A\tpackages/community-kids/tests/parents-follow-up-card.test.tsx",
+        "A\tpackages/community-kids/tests/planos-troca.test.tsx",
+        "M\tpackages/community-kids/tests/profile-nickname-edit.test.tsx",
+        "M\tpackages/community-kids/tests/ranking-hub.test.tsx",
+        "M\tpackages/community-kids/tests/space-channel.test.ts",
+        "A\tpackages/community-kids/tests/usage-time.test.tsx"
+      ]
+    },
+    {
+      "service": "marketing-app",
+      "productionSource": "b4690f70d664ceab2fbaef02fe751a2c5d4e6e4a",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 0,
+      "ownPackagePaths": []
+    },
+    {
+      "service": "members",
+      "productionSource": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "stagingSource": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "ownPackageChangedPaths": 260,
+      "ownPackagePaths": [
+        "M\tpackages/members/CLAUDE.md",
+        "M\tpackages/members/Dockerfile",
+        "M\tpackages/members/package.json",
+        "M\tpackages/members/src/application/access-check/access-check.service.ts",
+        "A\tpackages/members/src/application/access-rights/access-decision.service.ts",
+        "M\tpackages/members/src/application/children-stats/get-children-stats.service.ts",
+        "A\tpackages/members/src/application/code-plan-payers/code-plan-payers.service.ts",
+        "M\tpackages/members/src/application/content-admin/content-admin.service.ts",
+        "M\tpackages/members/src/application/creations/creations.service.ts",
+        "D\tpackages/members/src/application/creations/pinta-lesson-draft.service.ts",
+        "M\tpackages/members/src/application/creator-journey/creator-journey-seed.ts",
+        "D\tpackages/members/src/application/gamification/buy-streak-freeze.service.ts",
+        "A\tpackages/members/src/application/gamification/general-ranking-access.ts",
+        "M\tpackages/members/src/application/gamification/get-gamification.service.ts",
+        "M\tpackages/members/src/application/gamification/get-league.service.ts",
+        "M\tpackages/members/src/application/gamification/get-ranking-leaderboard.service.ts",
+        "M\tpackages/members/src/application/get-art-slots/get-art-slots.service.ts",
+        "M\tpackages/members/src/application/get-lesson/get-lesson.service.ts",
+        "M\tpackages/members/src/application/get-member-activity/get-member-activity.service.ts",
+        "M\tpackages/members/src/application/get-own-studio-submission/get-own-studio-submission.service.ts",
+        "M\tpackages/members/src/application/get-studio-carryover/get-studio-carryover.service.ts",
+        "M\tpackages/members/src/application/grant-entitlement/grant-entitlement.service.ts",
+        "M\tpackages/members/src/application/issue-certificate/issue-certificate.service.ts",
+        "M\tpackages/members/src/application/learning/learning-import.service.ts",
+        "M\tpackages/members/src/application/learning/learning.service.ts",
+        "D\tpackages/members/src/application/learning/pinta-lesson-delivery.service.ts",
+        "D\tpackages/members/src/application/learning/pinta-lesson-model-authoring.service.ts",
+        "D\tpackages/members/src/application/learning/pinta-lesson-model-read.service.ts",
+        "D\tpackages/members/src/application/learning/pinta-lesson-model-source.service.ts",
+        "D\tpackages/members/src/application/learning/pinta-lesson-source.service.ts",
+        "D\tpackages/members/src/application/learning/private-snapshot-reader.ts",
+        "M\tpackages/members/src/application/learning/section-progression.service.ts",
+        "M\tpackages/members/src/application/learning/studio-gallery-source.service.ts",
+        "A\tpackages/members/src/application/lesson-sets/journey-levels.service.ts",
+        "A\tpackages/members/src/application/lesson-sets/lesson-evidence.service.ts",
+        "A\tpackages/members/src/application/lesson-sets/lesson-set-admin.service.ts",
+        "A\tpackages/members/src/application/lesson-sets/lesson-set-catalog.service.ts",
+        "A\tpackages/members/src/application/lesson-sets/lesson-set-views.ts",
+        "M\tpackages/members/src/application/mappers/admin-content-views.ts",
+        "M\tpackages/members/src/application/mappers/admin-views.ts",
+        "M\tpackages/members/src/application/mappers/views.ts",
+        "M\tpackages/members/src/application/mark-lesson-complete/mark-lesson-complete.service.ts",
+        "A\tpackages/members/src/application/parent-controls/parent-controls.service.ts",
+        "M\tpackages/members/src/application/parent-report/send-parent-reports.service.ts",
+        "M\tpackages/members/src/application/profile-allowance/get-profile-allowance.service.ts",
+        "M\tpackages/members/src/application/renewal-reminder/send-access-ended-messages.service.ts",
+        "M\tpackages/members/src/application/renewal-reminder/send-renewal-reminders.service.ts",
+        "M\tpackages/members/src/application/submit-studio-project/submit-studio-project.service.ts",
+        "M\tpackages/members/src/application/tool-usage/get-member-tool-usage.service.ts",
+        "A\tpackages/members/src/application/usage-time/usage-time.service.ts",
+        "M\tpackages/members/src/application/validate-certificate/validate-certificate.service.ts",
+        "M\tpackages/members/src/composition-root.ts",
+        "A\tpackages/members/src/domain/access-rights/access-decision.ts",
+        "A\tpackages/members/src/domain/access-rights/access-facts.ts",
+        "A\tpackages/members/src/domain/access-rights/source-command.ts",
+        "A\tpackages/members/src/domain/access-rights/work-continuity.ts",
+        "M\tpackages/members/src/domain/certificate/certificate.ts",
+        "M\tpackages/members/src/domain/course-publication/transfer.ts",
+        "M\tpackages/members/src/domain/course/art-slot-course.ts",
+        "M\tpackages/members/src/domain/course/block-revision.ts",
+        "M\tpackages/members/src/domain/course/course.errors.ts",
+        "M\tpackages/members/src/domain/course/course.ts",
+        "M\tpackages/members/src/domain/course/lesson-block.ts",
+        "M\tpackages/members/src/domain/course/quiz.ts",
+        "M\tpackages/members/src/domain/creations/creation.ts",
+        "D\tpackages/members/src/domain/creations/pinta-lesson-seal.ts",
+        "M\tpackages/members/src/domain/entitlement/entitlement-snapshot.ts",
+        "A\tpackages/members/src/domain/entitlement/family-tier.ts",
+        "M\tpackages/members/src/domain/entitlement/fulfillment.ts",
+        "M\tpackages/members/src/domain/gamification/coins.ts",
+        "M\tpackages/members/src/domain/gamification/gamification.errors.ts",
+        "D\tpackages/members/src/domain/learning/pinta-lesson-model.ts",
+        "A\tpackages/members/src/domain/learning/skill-practice.ts",
+        "A\tpackages/members/src/domain/learning/skills-coverage.ts",
+        "A\tpackages/members/src/domain/lesson-sets/lesson-evidence.ts",
+        "A\tpackages/members/src/domain/lesson-sets/lesson-set.ts",
+        "A\tpackages/members/src/domain/ports/access-rights-repository.port.ts",
+        "A\tpackages/members/src/domain/ports/access-scope.port.ts",
+        "M\tpackages/members/src/domain/ports/auth-gateway.port.ts",
+        "M\tpackages/members/src/domain/ports/content-admin-repository.port.ts",
+        "M\tpackages/members/src/domain/ports/course-repository.port.ts",
+        "M\tpackages/members/src/domain/ports/creations-repository.port.ts",
+        "M\tpackages/members/src/domain/ports/entitlement-repository.port.ts",
+        "M\tpackages/members/src/domain/ports/gallery-copy-repository.port.ts",
+        "M\tpackages/members/src/domain/ports/gamification-repository.port.ts",
+        "M\tpackages/members/src/domain/ports/learning-repository.port.ts",
+        "M\tpackages/members/src/domain/ports/lesson-draft-repository.port.ts",
+        "A\tpackages/members/src/domain/ports/lesson-evidence-reader.port.ts",
+        "A\tpackages/members/src/domain/ports/lesson-set-repository.port.ts",
+        "A\tpackages/members/src/domain/ports/parent-controls-repository.port.ts",
+        "M\tpackages/members/src/domain/ports/renewal-reminder-repository.port.ts",
+        "M\tpackages/members/src/domain/ports/tool-usage-repository.port.ts",
+        "A\tpackages/members/src/domain/ports/usage-time-repository.port.ts",
+        "M\tpackages/members/src/infrastructure/config/creator-journey-curriculum.json",
+        "M\tpackages/members/src/infrastructure/config/env.ts",
+        "A\tpackages/members/src/infrastructure/gateways/access-identity-http.gateway.ts",
+        "M\tpackages/members/src/infrastructure/gateways/auth-http.gateway.ts",
+        "M\tpackages/members/src/infrastructure/gateways/catalog-http.gateway.ts",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/access-rights.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/art-slots.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/certificate.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/content-admin.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/course.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/creations.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/entitlement.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/gamification.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/learning.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/lesson-draft.repository.ts",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/lesson-evidence.repository.ts",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/lesson-set.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/lesson-structure.ts",
+        "D\tpackages/members/src/infrastructure/persistence/drizzle/migrations/0177_certificate_workload.sql",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/0177_parent_controls.sql",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/0178_usage_time.sql",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/0179_molda_block.sql",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/0180_lesson_sets.sql",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/0181_ambitious_nuke.sql",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/0182_charming_rocket_racer.sql",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/migrations/meta/0177_snapshot.json",
+        "R094\tpackages/members/src/infrastructure/persistence/drizzle/migrations/meta/0176_snapshot.json\tpackages/members/src/infrastructure/persistence/drizzle/migrations/meta/0178_snapshot.json",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/meta/0179_snapshot.json",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/meta/0180_snapshot.json",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/meta/0181_snapshot.json",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/migrations/meta/0182_snapshot.json",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/parent-controls.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/renewal-reminder.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/schema.ts",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/skills-coverage.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/studio-submission-restore.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/studio-submission.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/tool-usage.repository.ts",
+        "A\tpackages/members/src/infrastructure/persistence/drizzle/usage-time.repository.ts",
+        "M\tpackages/members/src/infrastructure/persistence/drizzle/user-data-purge.repository.ts",
+        "M\tpackages/members/src/interfaces/http/course-publication-source.dtos.ts",
+        "M\tpackages/members/src/interfaces/http/dtos.ts",
+        "M\tpackages/members/src/interfaces/http/error-handler.ts",
+        "M\tpackages/members/src/interfaces/http/learning.dtos.ts",
+        "M\tpackages/members/src/interfaces/http/lesson-draft.dtos.ts",
+        "M\tpackages/members/src/interfaces/http/routes/admin.routes.ts",
+        "M\tpackages/members/src/interfaces/http/routes/arquipelago-internal.routes.ts",
+        "M\tpackages/members/src/interfaces/http/routes/content.routes.ts",
+        "M\tpackages/members/src/interfaces/http/routes/creations.routes.ts",
+        "M\tpackages/members/src/interfaces/http/routes/internal.routes.ts",
+        "M\tpackages/members/src/interfaces/http/routes/learning.routes.ts",
+        "A\tpackages/members/src/interfaces/http/routes/lesson-sets.routes.ts",
+        "M\tpackages/members/src/interfaces/http/routes/members.routes.ts",
+        "M\tpackages/members/src/interfaces/http/routes/pensa.routes.ts",
+        "D\tpackages/members/src/interfaces/http/routes/pinta-lesson-delivery.routes.ts",
+        "D\tpackages/members/src/interfaces/http/routes/pinta-lesson-draft.routes.ts",
+        "M\tpackages/members/src/interfaces/http/routes/studio-ai-usage.routes.ts",
+        "M\tpackages/members/src/interfaces/http/routes/webhooks.routes.ts",
+        "M\tpackages/members/src/interfaces/http/server.ts",
+        "A\tpackages/members/tests/access-decision-service.test.ts",
+        "A\tpackages/members/tests/access-rights-decision.test.ts",
+        "M\tpackages/members/tests/application/list-catalog.test.ts",
+        "M\tpackages/members/tests/db/access-ended-messages.repository.test.ts",
+        "A\tpackages/members/tests/db/access-rights.repository.test.ts",
+        "M\tpackages/members/tests/db/art-slots-sql.test.ts",
+        "M\tpackages/members/tests/db/block-update-preserves-submissions.test.ts",
+        "D\tpackages/members/tests/db/certificate-workload.test.ts",
+        "A\tpackages/members/tests/db/code-plan-payers.test.ts",
+        "M\tpackages/members/tests/db/content-readiness-fixture.ts",
+        "M\tpackages/members/tests/db/expire-lapsed.test.ts",
+        "M\tpackages/members/tests/db/gallery-copy.repository.test.ts",
+        "M\tpackages/members/tests/db/gating-block-sql.test.ts",
+        "M\tpackages/members/tests/db/journey-readiness.test.ts",
+        "M\tpackages/members/tests/db/learning-evidence-purge.test.ts",
+        "M\tpackages/members/tests/db/learning-migrations.test.ts",
+        "M\tpackages/members/tests/db/lesson-draft-cases.ts",
+        "A\tpackages/members/tests/db/lesson-evidence.test.ts",
+        "A\tpackages/members/tests/db/parent-controls.repository.test.ts",
+        "M\tpackages/members/tests/db/pinta-chain-sql.test.ts",
+        "M\tpackages/members/tests/db/ranking-sql.test.ts",
+        "M\tpackages/members/tests/db/renewal-reminder.repository.test.ts",
+        "M\tpackages/members/tests/db/studio-submission-restore.test.ts",
+        "M\tpackages/members/tests/db/studio-unlock-eligibility.test.ts",
+        "M\tpackages/members/tests/db/tool-usage-sql.test.ts",
+        "A\tpackages/members/tests/db/usage-time.repository.test.ts",
+        "M\tpackages/members/tests/db/user-data-purge.test.ts",
+        "M\tpackages/members/tests/fakes/creations-in-memory.ts",
+        "M\tpackages/members/tests/fakes/in-memory.ts",
+        "M\tpackages/members/tests/fakes/learning-in-memory.ts",
+        "M\tpackages/members/tests/fakes/lesson-draft-in-memory.ts",
+        "A\tpackages/members/tests/fakes/lesson-sets-in-memory.ts",
+        "A\tpackages/members/tests/fakes/parent-controls-in-memory.ts",
+        "M\tpackages/members/tests/fakes/tool-usage-in-memory.ts",
+        "A\tpackages/members/tests/fakes/usage-time-in-memory.ts",
+        "A\tpackages/members/tests/fixtures/coordenadas-caso-professor.json",
+        "A\tpackages/members/tests/fixtures/family-tier-cases.ts",
+        "D\tpackages/members/tests/fixtures/pinta-model-authoring.ts",
+        "M\tpackages/members/tests/helpers.ts",
+        "M\tpackages/members/tests/integration/access-check.test.ts",
+        "M\tpackages/members/tests/integration/admin-member-360.test.ts",
+        "M\tpackages/members/tests/integration/admin-parent-history.test.ts",
+        "A\tpackages/members/tests/integration/arma-poder-import.test.ts",
+        "M\tpackages/members/tests/integration/art-slots-course.test.ts",
+        "M\tpackages/members/tests/integration/art-slots-read.test.ts",
+        "M\tpackages/members/tests/integration/certificate-manifest-import.test.ts",
+        "M\tpackages/members/tests/integration/certificate.test.ts",
+        "A\tpackages/members/tests/integration/chefao-poder-import.test.ts",
+        "M\tpackages/members/tests/integration/children-stats.test.ts",
+        "A\tpackages/members/tests/integration/code-plan-payers.test.ts",
+        "D\tpackages/members/tests/integration/course-workload.test.ts",
+        "A\tpackages/members/tests/integration/escudo-poder-import.test.ts",
+        "A\tpackages/members/tests/integration/estacao-missao-import.test.ts",
+        "M\tpackages/members/tests/integration/gamification.test.ts",
+        "A\tpackages/members/tests/integration/grant-courtesy.test.ts",
+        "A\tpackages/members/tests/integration/grant-stack.test.ts",
+        "A\tpackages/members/tests/integration/inimigo-poder-import.test.ts",
+        "M\tpackages/members/tests/integration/jardim-missao-import.test.ts",
+        "A\tpackages/members/tests/integration/journey-levels.test.ts",
+        "M\tpackages/members/tests/integration/learning-scene-setup.test.ts",
+        "M\tpackages/members/tests/integration/learning.test.ts",
+        "M\tpackages/members/tests/integration/lesson-drafts.test.ts",
+        "A\tpackages/members/tests/integration/lesson-evidence.test.ts",
+        "A\tpackages/members/tests/integration/lesson-sets-admin.test.ts",
+        "M\tpackages/members/tests/integration/member-tool-usage.test.ts",
+        "M\tpackages/members/tests/integration/meu-desenho-extra-import.test.ts",
+        "M\tpackages/members/tests/integration/meu-jeito-import.test.ts",
+        "A\tpackages/members/tests/integration/minha-peca-extra-import.test.ts",
+        "A\tpackages/members/tests/integration/molda.test.ts",
+        "M\tpackages/members/tests/integration/nave-e-desafio-import.test.ts",
+        "A\tpackages/members/tests/integration/parent-controls.test.ts",
+        "M\tpackages/members/tests/integration/parents-course.test.ts",
+        "D\tpackages/members/tests/integration/pinta-lesson-continuity.test.ts",
+        "D\tpackages/members/tests/integration/pinta-lesson-delivery.test.ts",
+        "D\tpackages/members/tests/integration/pinta-lesson-draft.test.ts",
+        "D\tpackages/members/tests/integration/pinta-lesson-model-authoring.test.ts",
+        "M\tpackages/members/tests/integration/pinta.test.ts",
+        "M\tpackages/members/tests/integration/privileged-coins.test.ts",
+        "A\tpackages/members/tests/integration/ranking-hidden-by-parent.test.ts",
+        "A\tpackages/members/tests/integration/ranking-not-in-plan.test.ts",
+        "A\tpackages/members/tests/integration/skills-marking.test.ts",
+        "A\tpackages/members/tests/integration/tartaruga-extra-import.test.ts",
+        "A\tpackages/members/tests/integration/triplo-poder-import.test.ts",
+        "A\tpackages/members/tests/integration/usage-time.test.ts",
+        "A\tpackages/members/tests/unit/access-check-clube.test.ts",
+        "M\tpackages/members/tests/unit/access-ended-messages.test.ts",
+        "M\tpackages/members/tests/unit/arquipelago-repertorio-local.test.ts",
+        "M\tpackages/members/tests/unit/catalog-conformance.test.ts",
+        "M\tpackages/members/tests/unit/catalog-http-gateway.test.ts",
+        "M\tpackages/members/tests/unit/course-audience-sync.test.ts",
+        "M\tpackages/members/tests/unit/creator-journey-seed.test.ts",
+        "A\tpackages/members/tests/unit/family-tier-regression.test.ts",
+        "M\tpackages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts",
+        "A\tpackages/members/tests/unit/lesson-evidence-build.test.ts",
+        "M\tpackages/members/tests/unit/message-templates-contract.test.ts",
+        "A\tpackages/members/tests/unit/molda-block.test.ts",
+        "A\tpackages/members/tests/unit/parent-controls.service.test.ts",
+        "M\tpackages/members/tests/unit/parent-report.test.ts",
+        "D\tpackages/members/tests/unit/pinta-lesson-model-admission.test.ts",
+        "D\tpackages/members/tests/unit/pinta-lesson-source.test.ts",
+        "M\tpackages/members/tests/unit/profile-allowance.test.ts",
+        "M\tpackages/members/tests/unit/quiz.test.ts",
+        "M\tpackages/members/tests/unit/renewal-reminder.test.ts",
+        "A\tpackages/members/tests/unit/skill-practice.test.ts",
+        "A\tpackages/members/tests/unit/skills-coverage.test.ts",
+        "A\tpackages/members/tests/unit/studio-ai-usage-parent-controls.test.ts",
+        "A\tpackages/members/tests/work-continuity.test.ts"
+      ]
+    }
+  ],
+  "phase1": {
+    "releaseState": "not_released",
+    "tasks": [
+      {
+        "id": "P1-01",
+        "title": "Fixar baseline, contratos e decisões de transição",
+        "status": "completed"
+      },
+      {
+        "id": "P1-02",
+        "title": "Família durável, responsáveis e admissão por fonte",
+        "status": "in_progress"
+      },
+      {
+        "id": "P1-03",
+        "title": "Direitos positivos, contexto e recursos nativos",
+        "status": "in_progress"
+      },
+      {
+        "id": "P1-04",
+        "title": "Preço versionado, catálogo e cotações",
+        "status": "in_progress"
+      },
+      {
+        "id": "P1-05",
+        "title": "Checkout misto, snapshot e entrega idempotente",
+        "status": "pending"
+      },
+      {
+        "id": "P1-06",
+        "title": "Assinatura familiar, extras, trocas e inadimplência",
+        "status": "pending"
+      },
+      {
+        "id": "P1-07",
+        "title": "Razão de crédito e estorno parcial durável",
+        "status": "pending"
+      },
+      {
+        "id": "P1-08",
+        "title": "Obrigações fiscais por financiamento e tomador",
+        "status": "pending"
+      },
+      {
+        "id": "P1-09",
+        "title": "Bolsas próprias do Sistema Zero",
+        "status": "pending"
+      },
+      {
+        "id": "P1-10",
+        "title": "Autoria central e publicação das bibliotecas",
+        "status": "in_progress"
+      },
+      {
+        "id": "P1-11",
+        "title": "Player de atividades e execução contextual da Jornada",
+        "status": "pending"
+      },
+      {
+        "id": "P1-12",
+        "title": "Salvar, executar e importar projetos com consentimento",
+        "status": "pending"
+      },
+      {
+        "id": "P1-13",
+        "title": "Ferramentas livres, Arquipélago e fronteiras do jogo",
+        "status": "pending"
+      },
+      {
+        "id": "P1-14",
+        "title": "Ajuda familiar, recados e moderação Sistema Zero",
+        "status": "pending"
+      },
+      {
+        "id": "P1-15",
+        "title": "Montador e player de oficinas oficiais em dois modos",
+        "status": "pending"
+      },
+      {
+        "id": "P1-16",
+        "title": "Ingressos, confirmação e grupos exclusivos oficiais",
+        "status": "pending"
+      },
+      {
+        "id": "P1-17",
+        "title": "Mídia oficial, supervisão, gravação e limites",
+        "status": "pending"
+      },
+      {
+        "id": "P1-18",
+        "title": "Oferta familiar, compra e área dos responsáveis completa",
+        "status": "pending"
+      },
+      {
+        "id": "P1-19",
+        "title": "Produzir e publicar o conteúdo vendido às famílias",
+        "status": "pending"
+      },
+      {
+        "id": "P1-20",
+        "title": "Migração familiar, controles, privacidade e operação",
+        "status": "pending"
+      },
+      {
+        "id": "P1-21",
+        "title": "Homologar e implantar a oferta familiar inteira",
+        "status": "pending"
+      }
+    ]
+  },
+  "catalog": {
+    "production": {
+      "total": 297,
+      "counts": {
+        "draft": 283,
+        "published": 13,
+        "archived": 1
+      },
+      "selectedCourseTrees": [
+        {
+          "slug": "jornada-construtor-missao",
+          "title": "A Estação de Reciclagem",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-construtor-missao-adulto",
+          "title": "A Estação de Reciclagem",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-faisca-base-3d",
+          "title": "A Ilha do Farol",
+          "status": "published",
+          "audience": "kids",
+          "lessons": 3,
+          "publishedLessons": 3,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 3
+          }
+        },
+        {
+          "slug": "jornada-faisca-base-3d-adulto",
+          "title": "A Ilha do Farol",
+          "status": "published",
+          "audience": "adult",
+          "lessons": 3,
+          "publishedLessons": 3,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 3
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-3",
+          "title": "A porta fica aberta por um tempo",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-3-adulto",
+          "title": "A porta fica aberta por um tempo",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-4-adulto",
+          "title": "A sequência dos símbolos",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-4",
+          "title": "A sequência dos símbolos",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-extra-2",
+          "title": "A Tartaruga",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-extra-2-adulto",
+          "title": "A Tartaruga",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-4-adulto",
+          "title": "Chefão com resistência",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-4",
+          "title": "Chefão com resistência",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-2",
+          "title": "Duas peças para abrir",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-2-adulto",
+          "title": "Duas peças para abrir",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-1-adulto",
+          "title": "Escudo temporário",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-1",
+          "title": "Escudo temporário",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-3-adulto",
+          "title": "Inimigo que atira",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-3",
+          "title": "Inimigo que atira",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-faisca-extra-2-adulto",
+          "title": "Meu primeiro desenho no Pinta",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-extra-2",
+          "title": "Meu primeiro desenho no Pinta",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-extra-3-adulto",
+          "title": "Minha primeira peça",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-extra-3",
+          "title": "Minha primeira peça",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-1-adulto",
+          "title": "Moedas no caminho",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-1",
+          "title": "Moedas no caminho",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-maestria-arte2d-1-oficina-1-adulto",
+          "title": "Nave animada",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-maestria-arte2d-1-oficina-1",
+          "title": "Nave animada",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "nave-contra-asteroides-adulto",
+          "title": "Nave Contra Asteroides",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 9,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 9
+          }
+        },
+        {
+          "slug": "nave-contra-asteroides-modelo-arquivado",
+          "title": "Nave Contra Asteroides",
+          "status": "archived",
+          "audience": "kids",
+          "lessons": 9,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 9
+          }
+        },
+        {
+          "slug": "nave-contra-asteroides",
+          "title": "Nave Contra Asteroides",
+          "status": "published",
+          "audience": "kids",
+          "lessons": 10,
+          "publishedLessons": 10,
+          "modules": 3
+        },
+        {
+          "slug": "jornada-faisca-missao",
+          "title": "O Jardim Secreto",
+          "status": "published",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 2,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-faisca-missao-adulto",
+          "title": "O Jardim Secreto",
+          "status": "published",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 2,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "o-jogo-do-meu-jeito",
+          "title": "O Jogo do Meu Jeito",
+          "status": "published",
+          "audience": "kids",
+          "lessons": 9,
+          "publishedLessons": 9,
+          "modules": 3
+        },
+        {
+          "slug": "o-jogo-do-meu-jeito-adulto",
+          "title": "O Jogo do Meu Jeito",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-base-3d",
+          "title": "Patrulha Espacial",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 5,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 5
+          }
+        },
+        {
+          "slug": "jornada-construtor-base-3d-adulto",
+          "title": "Patrulha Espacial",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 5,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 5
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-2-adulto",
+          "title": "Tiro triplo",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-2",
+          "title": "Tiro triplo",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-5",
+          "title": "Troca de arma",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-5-adulto",
+          "title": "Troca de arma",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        }
+      ]
+    },
+    "staging": {
+      "total": 304,
+      "counts": {
+        "draft": 283,
+        "published": 15,
+        "archived": 6
+      },
+      "selectedCourseTrees": [
+        {
+          "slug": "jornada-construtor-missao",
+          "title": "A Estação de Reciclagem",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-construtor-missao-adulto",
+          "title": "A Estação de Reciclagem",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-faisca-base-3d-adulto",
+          "title": "A Ilha do Farol",
+          "status": "published",
+          "audience": "adult",
+          "lessons": 3,
+          "publishedLessons": 3,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 3
+          }
+        },
+        {
+          "slug": "jornada-faisca-base-3d",
+          "title": "A Ilha do Farol",
+          "status": "published",
+          "audience": "kids",
+          "lessons": 3,
+          "publishedLessons": 3,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 3
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-3-adulto",
+          "title": "A porta fica aberta por um tempo",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-3",
+          "title": "A porta fica aberta por um tempo",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-4-adulto",
+          "title": "A sequência dos símbolos",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-4",
+          "title": "A sequência dos símbolos",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-extra-2",
+          "title": "A Tartaruga",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-extra-2-adulto",
+          "title": "A Tartaruga",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-4-adulto",
+          "title": "Chefão com resistência",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-4",
+          "title": "Chefão com resistência",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-2",
+          "title": "Duas peças para abrir",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-2-adulto",
+          "title": "Duas peças para abrir",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-1",
+          "title": "Escudo temporário",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-1-adulto",
+          "title": "Escudo temporário",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-3-adulto",
+          "title": "Inimigo que atira",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-3",
+          "title": "Inimigo que atira",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-faisca-extra-2-adulto",
+          "title": "Meu primeiro desenho no Pinta",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-extra-2",
+          "title": "Meu primeiro desenho no Pinta",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-extra-3-adulto",
+          "title": "Minha primeira peça",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-extra-3",
+          "title": "Minha primeira peça",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-1-adulto",
+          "title": "Moedas no caminho",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-faisca-poder-1",
+          "title": "Moedas no caminho",
+          "status": "published",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 2,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-maestria-arte2d-1-oficina-1-adulto",
+          "title": "Nave animada",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-maestria-arte2d-1-oficina-1",
+          "title": "Nave animada",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "nave-contra-asteroides",
+          "title": "Nave Contra Asteroides",
+          "status": "published",
+          "audience": "kids",
+          "lessons": 7,
+          "publishedLessons": 7,
+          "modules": 3
+        },
+        {
+          "slug": "nave-contra-asteroides-adulto",
+          "title": "Nave Contra Asteroides",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 9,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 9
+          }
+        },
+        {
+          "slug": "jornada-faisca-missao-adulto",
+          "title": "O Jardim Secreto",
+          "status": "published",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 2,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-faisca-missao",
+          "title": "O Jardim Secreto",
+          "status": "published",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 2,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "o-jogo-do-meu-jeito",
+          "title": "O jogo do meu jeito",
+          "status": "published",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 1,
+          "modules": 1
+        },
+        {
+          "slug": "o-jogo-do-meu-jeito-adulto",
+          "title": "O Jogo do Meu Jeito",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-base-3d",
+          "title": "Patrulha Espacial",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 5,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 5
+          }
+        },
+        {
+          "slug": "jornada-construtor-base-3d-adulto",
+          "title": "Patrulha Espacial",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 5,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 5
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-2-adulto",
+          "title": "Tiro triplo",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-2",
+          "title": "Tiro triplo",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 1,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 1
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-5-adulto",
+          "title": "Troca de arma",
+          "status": "draft",
+          "audience": "adult",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        },
+        {
+          "slug": "jornada-construtor-poder-5",
+          "title": "Troca de arma",
+          "status": "draft",
+          "audience": "kids",
+          "lessons": 2,
+          "publishedLessons": 0,
+          "modules": 1,
+          "planning": {
+            "requiredLessonCount": 2
+          }
+        }
+      ]
+    },
+    "stagingOnly": [
+      {
+        "id": "09259b56-56de-47ad-bec5-fb4ac832f92a",
+        "slug": "qa-aula7-certificado-20261120",
+        "title": "QA interno: nome no certificado",
+        "status": "archived",
+        "audience": "kids",
+        "learner": "child",
+        "careerSlot": null,
+        "updatedAt": "2026-11-20T09:16:01.320Z"
+      },
+      {
+        "id": "5224ee8b-b1cf-4fb3-b929-62d87c419e69",
+        "slug": "qa-aula7-certificado-20261119",
+        "title": "QA interno: nome no certificado",
+        "status": "archived",
+        "audience": "kids",
+        "learner": "child",
+        "careerSlot": null,
+        "updatedAt": "2026-11-19T20:13:09.846Z"
+      },
+      {
+        "id": "706225f4-5747-491b-b9e3-a516a957d659",
+        "slug": "qa-aula7-20261120",
+        "title": "QA interno: presente Aula 7",
+        "status": "archived",
+        "audience": "kids",
+        "learner": "parents",
+        "careerSlot": null,
+        "updatedAt": "2026-11-20T09:16:01.291Z"
+      },
+      {
+        "id": "67729b59-2dd0-493d-883c-68e489744742",
+        "slug": "qa-aula7-20261119",
+        "title": "QA interno: presente Aula 7",
+        "status": "archived",
+        "audience": "kids",
+        "learner": "parents",
+        "careerSlot": null,
+        "updatedAt": "2026-11-19T20:13:09.825Z"
+      },
+      {
+        "id": "3028f30c-6dbd-4211-aad9-546f31fac277",
+        "slug": "qa-vilao-presente-20261121",
+        "title": "QA privado: presente do curso para pais",
+        "status": "archived",
+        "audience": "kids",
+        "learner": "parents",
+        "careerSlot": null,
+        "updatedAt": "2026-11-21T14:57:25.591Z"
+      },
+      {
+        "id": "ef071a57-89e6-49f9-8aef-cf8d7b04c998",
+        "slug": "qa-staging-2026-10-23-oficina-python",
+        "title": "QA staging 2026-10-23 oficina Python",
+        "status": "published",
+        "audience": "kids",
+        "learner": "child",
+        "careerSlot": null,
+        "updatedAt": "2026-11-19T17:47:09.553Z"
+      },
+      {
+        "id": "173fd400-2316-4eb3-93bb-317048df636f",
+        "slug": "qa-staging-2026-10-23-python-admin",
+        "title": "QA staging 2026-10-23 Python Admin",
+        "status": "draft",
+        "audience": "kids",
+        "learner": "child",
+        "careerSlot": null,
+        "updatedAt": "2026-11-19T17:47:09.553Z"
+      },
+      {
+        "id": "8605fba3-bc14-4d81-b22b-615d0bb7359f",
+        "slug": "qa-gravacao-vilao-aula7-20261120",
+        "title": "Transformando o vilão em aliado",
+        "status": "archived",
+        "audience": "kids",
+        "learner": "parents",
+        "careerSlot": null,
+        "updatedAt": "2026-11-21T16:32:40.469Z"
+      }
+    ],
+    "productionOnly": [
+      {
+        "id": "90258c95-3810-5bc2-a7d6-5bae92376fe3",
+        "slug": "nave-contra-asteroides-modelo-arquivado",
+        "title": "Nave Contra Asteroides",
+        "status": "archived",
+        "audience": "kids",
+        "learner": "child",
+        "careerSlot": null,
+        "updatedAt": "2026-11-19T17:47:33.952Z"
+      }
+    ],
+    "statusDifferences": [
+      {
+        "slug": "jornada-faisca-poder-1",
+        "staging": "published",
+        "production": "draft"
+      }
+    ]
+  },
+  "environmentRefresh": [
+    {
+      "name": "production",
+      "staged": null,
+      "services": [
+        {
+          "id": "9df05175-e77a-4843-934a-eaee66d412a3",
+          "name": "evolution-api",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-10-22T09:23:12.487Z",
+            "id": "2242f935-66e2-49d0-b360-408b54c3b796",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e",
+          "name": "fiscal",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-09T22:16:46.068Z",
+            "id": "fa01a01e-4733-4906-a557-d8205674daa0",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "1d2455ac-05cd-436b-a39d-3f07392713f3",
+          "name": "payments",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-26T14:08:19.996Z",
+            "id": "e9f980a1-6e35-406b-8825-da431b4eb985",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "00b27b18-0587-460b-ba90-b6b24c423e45",
+          "name": "hub",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-29T01:59:06.781Z",
+            "id": "52056bbc-bb89-4d1d-844a-b564e235d172",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "6c5d1cb9-3756-443a-a352-06068d34ca30",
+          "name": "Postgres",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-10-22T08:52:50.927Z",
+            "id": "03647ac9-88bd-449e-852d-4ce80137177c",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+          "name": "auth",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T21:05:09.007Z",
+            "id": "7325ca6a-72db-416f-bdb3-5de3c65d018c",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "0e59f903-6bd8-4c3e-8792-34ea7479c13c",
+          "name": "catalog",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-26T14:08:17.575Z",
+            "id": "aacbde86-7d24-422b-865d-bc38d9934918",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "1ad1c5ce-977c-4d7d-95a4-b8b08f2dc258",
+          "name": "referrals",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-27T20:25:06.749Z",
+            "id": "40819834-0d4e-422e-8156-8bf2b56f7d63",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "a617f2d2-6a58-46a2-8669-2eaf192712f0",
+          "name": "funnel",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-27T20:28:51.758Z",
+            "id": "6ca19265-8499-4835-9536-f51baa9c0580",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "ee19a264-7708-471a-adf9-c9db1cfdb9a2",
+          "name": "arquipelago-api",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-26T17:46:43.316Z",
+            "id": "24c83e30-f0db-4058-91fa-1ac9403497ba",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "dfa706a7-bebf-44c8-96bb-1248ca685b4e",
+          "name": "helpdesk-app",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-09T22:17:06.311Z",
+            "id": "f3ef7680-d583-4093-abaf-e0357b09209f",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+          "name": "admin",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T21:20:47.180Z",
+            "id": "524bd295-4e82-4cd6-a1f9-3b3bf7290237",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+          "name": "community",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T21:07:51.688Z",
+            "id": "0da798e3-f7e4-48fd-942d-7be66e0dc52e",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "7b8a87e6-a92f-4a5c-adc1-c4d2fe23b737",
+          "name": "marketing",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-19T18:03:20.601Z",
+            "id": "8f003cc5-0de3-45ff-8a56-6afdc965f55e",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+          "name": "api-gateway",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T20:55:47.379Z",
+            "id": "e4ca7c72-da9b-4c06-b349-6f2b458a15b0",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+          "name": "community-kids",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T21:07:49.261Z",
+            "id": "438d8eab-88f2-4b7c-bb5b-640c25a65687",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "9afe3810-715b-48a8-9772-108d576293b4",
+          "name": "helpdesk",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-19T18:03:19.760Z",
+            "id": "172b1093-c01e-45e3-a6f5-e2eee93f9e29",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "93fb9f5c-3d08-43da-a3cb-4c0207bd2ee0",
+          "name": "messaging",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-26T14:14:08.947Z",
+            "id": "7d7e9a76-6fdc-4e27-bffc-fa3f7783e138",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "a4e0c11a-03be-4ada-bd79-d8f4cdf8d3fd",
+          "name": "live-recorder",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-08T20:05:52.070Z",
+            "id": "2964768f-bfe1-4883-9ba6-3b7a5a2ac061",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "95f3752d-95f7-45ab-a52a-19aa126d77ab",
+          "name": "marketing-app",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-09T22:17:01.765Z",
+            "id": "67493e8f-7720-4bf2-a74c-b6d8421398ca",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+          "name": "members",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T21:02:11.927Z",
+            "id": "7bfe4e1f-3e12-47fd-974d-070a297edc02",
+            "status": "SUCCESS",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "staging",
+      "staged": null,
+      "services": [
+        {
+          "id": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+          "name": "api-gateway",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:14:38.653Z",
+            "id": "d7f627c4-85e4-48cf-8474-129172c4c2b2",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+          "name": "members",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:19:14.018Z",
+            "id": "bb32040d-e9d5-4bec-8b70-8497ceea0524",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "9afe3810-715b-48a8-9772-108d576293b4",
+          "name": "helpdesk",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:20.812Z",
+            "id": "3a410f6a-2261-4b9f-8608-d92936b5a0cf",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "a9c67d3c-9880-4707-bb16-22a5e7a52c30",
+          "name": "palco-gravacao",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:19.018Z",
+            "id": "442851ce-abbd-480c-8e31-58bb15f97394",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "7b8a87e6-a92f-4a5c-adc1-c4d2fe23b737",
+          "name": "marketing",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:19.984Z",
+            "id": "68a4b50b-1fc8-43e0-849c-c37bdb35f4e8",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+          "name": "community",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:28.848Z",
+            "id": "392c0e51-0125-4609-bf90-4673fd18f3b4",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e",
+          "name": "fiscal",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:27.389Z",
+            "id": "9c331d87-88cc-4cf6-b6de-1446be3704bd",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "a4e0c11a-03be-4ada-bd79-d8f4cdf8d3fd",
+          "name": "live-recorder",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:21.710Z",
+            "id": "66efd82d-8915-482d-ba9e-443fb09ef49a",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+          "name": "admin",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:28.232Z",
+            "id": "89d43c2d-1186-4701-9376-241d381ec969",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "9df05175-e77a-4843-934a-eaee66d412a3",
+          "name": "evolution-api",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-10-22T08:38:44.750Z",
+            "id": "49e99efa-5f8f-4bfc-a3af-12d7c28f0030",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "0e59f903-6bd8-4c3e-8792-34ea7479c13c",
+          "name": "catalog",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:33:13.851Z",
+            "id": "2218a80b-62e8-41b7-9ef3-6c78b12436df",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "93fb9f5c-3d08-43da-a3cb-4c0207bd2ee0",
+          "name": "messaging",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:25.599Z",
+            "id": "6e9228cd-5af8-46cb-9d43-b1a765c5265c",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "a617f2d2-6a58-46a2-8669-2eaf192712f0",
+          "name": "funnel",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:24.704Z",
+            "id": "142e4c44-9e35-4597-9329-0da9d204e0bb",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+          "name": "auth",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:22:02.169Z",
+            "id": "17375882-963d-47b3-9a85-6fb475582ce0",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "1ad1c5ce-977c-4d7d-95a4-b8b08f2dc258",
+          "name": "referrals",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:33:15.384Z",
+            "id": "663a01de-2376-497c-b7cc-c1917dfaa015",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+          "name": "community-kids",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:22.367Z",
+            "id": "979067d7-5c01-4815-9099-a24b331c5dcc",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "00b27b18-0587-460b-ba90-b6b24c423e45",
+          "name": "hub",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:18.262Z",
+            "id": "111e2e02-fd7c-4f31-8995-e8de1331990f",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "6c5d1cb9-3756-443a-a352-06068d34ca30",
+          "name": "Postgres",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-10-22T08:52:06.066Z",
+            "id": "ffc23b03-8301-4084-9242-bff1896571c9",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "ee19a264-7708-471a-adf9-c9db1cfdb9a2",
+          "name": "arquipelago-api",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:27:41.396Z",
+            "id": "61e40507-1267-42ae-86d5-1f22f23ffb4e",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "1d2455ac-05cd-436b-a39d-3f07392713f3",
+          "name": "payments",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:33:14.615Z",
+            "id": "c3269f55-43d2-4c4c-8d51-fee5fbb97577",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "3c791a84-6eff-49a1-b282-8953447eab9b",
+          "name": "institutions",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:23.187Z",
+            "id": "60bb10b1-9c93-4cd7-97bf-c0a67b963f23",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "95f3752d-95f7-45ab-a52a-19aa126d77ab",
+          "name": "marketing-app",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:26.405Z",
+            "id": "90800e4b-1c4f-43b9-9672-f1fc85c1d6f6",
+            "status": "SUCCESS",
+            "url": null
+          }
+        },
+        {
+          "id": "dfa706a7-bebf-44c8-96bb-1248ca685b4e",
+          "name": "helpdesk-app",
+          "state": "live",
+          "latestDeployment": {
+            "createdAt": "2026-11-30T08:40:23.986Z",
+            "id": "72a3cc03-ce92-41e2-9f0e-ad8afb4c79d5",
+            "status": "SUCCESS",
+            "url": null
+          }
+        }
+      ]
+    }
+  ],
+  "deployedStagingCI": {
+    "headSha": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+    "databaseId": 46367979346,
+    "status": "completed",
+    "conclusion": "success",
+    "sqlRun": 46367979338,
+    "typesRun": 46367979275
+  }
+}

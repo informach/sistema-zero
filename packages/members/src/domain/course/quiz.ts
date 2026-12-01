@@ -1,4 +1,4 @@
-import { validatePredictionQuiz } from '@sistemazero/core/learning'
+import { type JeitoPredictionScene, validatePredictionQuiz } from '@sistemazero/core/learning'
 import {
   type QuizQuestionSpeech,
   type SceneVozes,
@@ -117,6 +117,28 @@ export interface MemberQuizContent {
       | 'simbolos-ordem'
       | 'simbolos-fora'
       | 'simbolos-recomeca'
+      | 'escudo-protege'
+      | 'escudo-acabou'
+      | 'escudo-renova'
+      | 'escudo-sem-guarda'
+      | 'triplo-juntos'
+      | 'triplo-leque'
+      | 'triplo-um'
+      | 'triplo-grupos'
+      | 'inimigo-meio'
+      | 'inimigo-segue'
+      | 'inimigo-acerta'
+      | 'inimigo-limpeza'
+      | 'chefao-um-tiro'
+      | 'chefao-sem-retirada'
+      | 'chefao-sem-guarda'
+      | 'chefao-guarda'
+      | 'arma-trancada'
+      | 'arma-plasma'
+      | 'arma-reinicio'
+      | 'arma-placar'
+      // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
+      | JeitoPredictionScene
     prompt: string
     choices: QuizChoice[]
     /** Só a pronúncia da PERGUNTA: a da explicação contaria o gabarito. */

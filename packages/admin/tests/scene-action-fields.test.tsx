@@ -10,6 +10,7 @@ import {
   avisoDoTempo,
   campoNumerico,
   camposDoEndereco,
+  rotuloDaAcaoIncompativel,
   sceneActionChoices,
 } from '../src/components/editor/scene-action-editor'
 
@@ -174,5 +175,116 @@ describe('⚠️⚠️ os nomes por cena (consertos do review da onda A do lote 
   test('hitbox: a largura diz a porcentagem da bancada', () => {
     const campo = campoNumerico({ type: 'resize', width: 64 })
     expect(campo?.label).toBe('Largura da área (100% do Dino)')
+  })
+})
+
+describe('⚠️⚠️ duas opções da mesma cena nunca têm a mesma identidade', () => {
+  // A identidade é o `value` do `<select>`: duas opções iguais nele e a escolha de uma seleciona a
+  // outra. O nome que o editor dá a um passo sai da identidade (`rotuloDaAcaoIncompativel`), então
+  // nomes repetidos dentro de uma cena são identidades repetidas.
+  // Todas as cenas: as dos Poderes (Faísca e Construtor) já entraram sem as linhas do `DISTINGUE`,
+  // e uma cena nova sem elas reprova aqui.
+  for (const scene of SCENE_IDS)
+    test(`${scene}: cada opção tem a sua identidade`, () => {
+      const nomes = sceneActionChoices(scene).map((c) => rotuloDaAcaoIncompativel(c.value, scene))
+      expect(new Set(nomes).size, nomes.join(' | ')).toBe(nomes.length)
+    })
+
+  test('os Poderes do Construtor: os nomes são os da tela da criança', () => {
+    const nomes = (scene: SceneId) => sceneActionChoices(scene).map((c) => c.label)
+    expect(nomes('spread-shot')).toEqual([
+      'Ligar Tiro triplo',
+      'Desligar Tiro triplo',
+      'Desvio 0',
+      'Desvio 1',
+      'Desvio 2',
+      'Disparar',
+      'Ver os lasers chegarem',
+      'Voltar ao começo (guarda as descobertas)',
+      'Restaurar a cena',
+    ])
+    expect(nomes('boss-health')).toEqual([
+      'Disparar',
+      'Guarda do prêmio: Ligada',
+      'Guarda do prêmio: Desligada',
+      'Avançar um quadro',
+      'Recomeçar a partida',
+      'Restaurar a cena',
+    ])
+    expect(
+      rotuloDaAcaoIncompativel({ type: 'spread-deviation', deviation: 2 }, 'spread-shot'),
+    ).toBe('Desvio 2 · não cabe aqui')
+    expect(rotuloDaAcaoIncompativel({ type: 'enemy-ship', x: 600 }, 'coordinates')).toBe(
+      'Nave à direita · não vale nesta cena',
+    )
+  })
+  test('as cenas jeito-* do Meu Jeito: os botões vêm do core, com os nomes da tela da criança', () => {
+    const nomes = sceneActionChoices('jeito-folha-quadros').map((c) => c.label)
+    expect(nomes).toEqual([
+      'Imagem simples',
+      'Quadro 16',
+      'Quadro 32',
+      'Quadro 64',
+      'Animar',
+      'Parar a animação',
+      '2 quadros por segundo',
+      '4 quadros por segundo',
+      '8 quadros por segundo',
+      '12 quadros por segundo',
+      'Mostrar caixa',
+      'Esconder caixa',
+      'Restaurar a cena',
+    ])
+    expect(
+      rotuloDaAcaoIncompativel({ type: 'jeito-folha-carregar', quadro: 64 }, 'jeito-folha-quadros'),
+    ).toBe('Quadro 64 · não cabe aqui')
+    expect(rotuloDaAcaoIncompativel({ type: 'jeito-folha-caixa', on: false }, 'weapon-swap')).toBe(
+      'Esconder caixa · não vale nesta cena',
+    )
+    // As ações da folha não aparecem em outra cena.
+    expect(sceneActionChoices('weapon-swap').some((c) => c.value.type.startsWith('jeito-'))).toBe(
+      false,
+    )
+  })
+  test('a pedra de vetor e as camadas (Aulas 4 e 5 do Meu Jeito): os botões da tela da criança', () => {
+    expect(sceneActionChoices('jeito-vetor-formas').map((c) => c.label)).toEqual([
+      'Ponto 1',
+      'Ponto 2',
+      'Ponto 3',
+      'Ponto 4',
+      'Ponto 5',
+      'Ponto 6',
+      'Ponto suave',
+      'Ponto de canto',
+      'Abrir o caminho',
+      'Fechar o caminho',
+      'Preenchimento cinza',
+      'Preenchimento marrom',
+      'Preenchimento Sem cor',
+      'Contorno escuro',
+      'Contorno laranja',
+      'Contorno Sem cor',
+      'Tamanho 48',
+      'Tamanho 64',
+      'Tamanho 128',
+      'Tamanho 192',
+      'Restaurar a cena',
+    ])
+    expect(sceneActionChoices('jeito-camadas').map((c) => c.label)).toEqual([
+      'Escolher a chama',
+      'Escolher as crateras',
+      'Escolher a pedra',
+      'Trazer bem para a frente',
+      'Levar bem para o fundo',
+      'Quadro 2: Nada',
+      'Quadro 2: Só as crateras e as pontas',
+      'Quadro 2: A pedra inteira',
+      'Reproduzir',
+      'Parar a Prévia',
+      'Restaurar a cena',
+    ])
+    expect(
+      rotuloDaAcaoIncompativel({ type: 'jeito-vetor-contorno', cor: 'sem-cor' }, 'jeito-camadas'),
+    ).toBe('Contorno Sem cor · não vale nesta cena')
   })
 })

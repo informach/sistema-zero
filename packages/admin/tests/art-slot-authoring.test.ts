@@ -45,7 +45,9 @@ describe('autoria das vagas de arte', () => {
       { id: 'p3', content: { kind: 'pinta' } },
     ]
     expect(lessonGameImageNames(blocks)).toEqual(['chave-dourada', 'veleiro'])
-    expect(lessonArtSlots(blocks)).toEqual([{ name: 'minha-chave', replaces: 'chave-dourada' }])
+    expect(lessonArtSlots(blocks)).toEqual([
+      { name: 'minha-chave', replaces: 'chave-dourada', assetKind: 'image' },
+    ])
     expect(lessonArtSlots(blocks, 'p1')).toEqual([])
   })
 

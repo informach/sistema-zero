@@ -129,12 +129,13 @@ const ADMIN_BLOCK_CREATE_PATH = /\/members\/admin\/lessons\/[^/]+\/blocks$/
 const ADMIN_BLOCK_UPDATE_PATH = /\/members\/admin\/blocks\/[^/]+$/
 
 /**
- * A entrega do PINTA carrega o desenho inteiro, como a do Estúdio, e usa o MESMO teto — que é o
- * do gateway (2 MB): a borda não deixa passar mais, então aceitar mais aqui só trocaria um 413
- * na frente por um 413 atrás. O teto de NEGÓCIO (`MAX_PINTA_ASSET_CHARS`) mora no service e é
- * mais apertado de propósito, para a recusa vir com mensagem em vez de código de transporte.
+ * A entrega do PINTA (e a do MOLDA, 29/11/2026) carrega o documento inteiro, como a do Estúdio,
+ * e usa o MESMO teto — que é o do gateway (2 MB): a borda não deixa passar mais, então aceitar
+ * mais aqui só trocaria um 413 na frente por um 413 atrás. O teto de NEGÓCIO
+ * (`MAX_PINTA_ASSET_CHARS`/`MAX_MOLDA_LESSON_CHARS`) mora no service e é mais apertado de
+ * propósito, para a recusa vir com mensagem em vez de código de transporte.
  */
-const PINTA_SUBMISSION_PATH = /\/pinta-submission$/
+const PINTA_SUBMISSION_PATH = /\/(pinta|molda)-submission$/
 
 /**
  * Objetivos dos desafios do Arquipélago (S2S, fora do gateway): o corpo leva DOIS projetos do
@@ -307,122 +308,124 @@ export function createServer(deps: HttpDeps) {
   // building an unused, monolithic Eden type containing every teaching capture and public route.
   if (deps.coursePromotion) app.use(coursePromotionPeerRoutes(deps.coursePromotion))
   if (deps.coursePromotionSource) app.use(coursePromotionSourceRoutes(deps.coursePromotionSource))
+  // Registra a mesma instância e ordem sem acumular o tipo Eden de todos os controladores.
+  // Cada factory continua validando integralmente seus próprios handlers e contratos.
+  app.use(healthRoutes(deps.readiness))
+  app.use(membersRoutes(deps.members))
+  app.use(
+    studioAiAccountRoutes({
+      service: deps.members.studioAiAccount,
+      internalToken: deps.members.internalToken,
+    }),
+  )
+  app.use(
+    studioAiUsageRoutes({
+      service: deps.members.studioAiUsage,
+      internalToken: deps.members.internalToken,
+      accessCheck: deps.members.accessCheck,
+      adultJourney: deps.members.adultJourney,
+    }),
+  )
+  app.use(learningRoutes(deps.learning))
+  app.use(
+    studioBuilderRoutes({
+      service: deps.members.studioBuilder,
+      internalToken: deps.members.internalToken,
+      accessCheck: deps.members.accessCheck,
+      adultJourney: deps.members.adultJourney,
+    }),
+  )
+  app.use(pensaRoutes(deps.pensa))
+  app.use(pensaRoutes(deps.pensa, 'adult'))
+  app.use(
+    studioPythonAnalysisRoutes({
+      service: deps.pythonAnalysis,
+      internalToken: deps.env.INTERNAL_API_TOKEN,
+    }),
+  )
+  app.use(
+    studioPublicRuntimeRoutes({
+      service: deps.publicRuntime,
+      internalToken: deps.env.INTERNAL_API_TOKEN,
+    }),
+  )
+  app.use(creationsRoutes(deps.creations))
+  app.use(pintaLessonDraftRoutes(deps.creations))
+  app.use(pintaCausalRoutes(deps.creations))
+  app.use(pintaPaletteWriteRoutes(deps.creations))
+  app.use(studioSealedWriteRoutes(deps.creations))
+  app.use(cenariosRoutes(deps.cenarios))
+  app.use(cenariosPublicacoesRoutes(deps.cenarios))
+  app.use(deps.adultProfiles ? adultProfileRoutes(deps.adultProfiles) : new Elysia())
+  app.use(deps.adultJourney ? adultJourneyRoutes(deps.adultJourney) : new Elysia())
+  app.use(deps.masteries ? masteryRoutes(deps.masteries) : new Elysia())
+  app.use(deps.kidsJourney ? kidsJourneyRoutes(deps.kidsJourney) : new Elysia())
+  app.use(
+    creationCleanupRoutes({
+      cleanup: deps.admin.creationCleanup,
+      internalToken: deps.creations.internalToken,
+    }),
+  )
+  app.use(webhooksRoutes(deps.webhooks))
+  app.use(adminRoutes(deps.admin))
+  app.use(contentRoutes(deps.content))
+  app.use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
+  app.use(internalRoutes(deps.internal))
+  app.use(deps.pintaRecoveryHelp ? pintaRecoveryHelpRoutes(deps.pintaRecoveryHelp) : new Elysia())
+  app.use(deps.arquipelagoCoins ? arquipelagoCoinsRoutes(deps.arquipelagoCoins) : new Elysia())
+  app.use(
+    deps.arquipelagoInternal ? arquipelagoInternalRoutes(deps.arquipelagoInternal) : new Elysia(),
+  )
+  app.use(
+    deps.kidsProfileAdmission
+      ? kidsProfileAdmissionRoutes(deps.kidsProfileAdmission)
+      : new Elysia(),
+  )
+  app.use(helpRoutes(deps.help))
+  app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
+  app.use(deps.live ? liveRoutes(deps.live) : new Elysia())
+  app.use(deps.liveCourse ? liveCourseRoutes(deps.liveCourse) : new Elysia())
+  app.use(
+    deps.liveWorkspace
+      ? liveWorkspaceRoutes({
+          workspace: deps.liveWorkspace,
+          runtime: deps.liveRuntime,
+          internalToken: deps.env.INTERNAL_API_TOKEN,
+          requireAdminEnabled: deps.env.REQUIRE_ADMIN,
+        })
+      : new Elysia(),
+  )
+  app.use(
+    deps.livePublication
+      ? livePublicationRoutes({
+          publication: deps.livePublication,
+          runtime: deps.livePublicationRuntime,
+          benefits: deps.liveBenefits,
+          internalToken: deps.env.INTERNAL_API_TOKEN,
+        })
+      : new Elysia(),
+  )
+  app.use(
+    deps.liveMaterials
+      ? liveMaterialsRoutes({
+          materials: deps.liveMaterials,
+          internalToken: deps.env.INTERNAL_API_TOKEN,
+        })
+      : new Elysia(),
+  )
+  app.use(
+    deps.liveMedia
+      ? liveMediaRoutes({ media: deps.liveMedia, internalToken: deps.env.INTERNAL_API_TOKEN })
+      : new Elysia(),
+  )
+  app.use(
+    deps.liveRecording && deps.env.LIVE_RECORDER_TOKEN
+      ? liveRecordingRoutes({
+          recording: deps.liveRecording,
+          token: deps.env.LIVE_RECORDER_TOKEN,
+          internalToken: deps.env.INTERNAL_API_TOKEN,
+        })
+      : new Elysia(),
+  )
   return app
-    .use(healthRoutes(deps.readiness))
-    .use(membersRoutes(deps.members))
-    .use(
-      studioAiAccountRoutes({
-        service: deps.members.studioAiAccount,
-        internalToken: deps.members.internalToken,
-      }),
-    )
-    .use(
-      studioAiUsageRoutes({
-        service: deps.members.studioAiUsage,
-        internalToken: deps.members.internalToken,
-        accessCheck: deps.members.accessCheck,
-        adultJourney: deps.members.adultJourney,
-      }),
-    )
-    .use(learningRoutes(deps.learning))
-    .use(
-      studioBuilderRoutes({
-        service: deps.members.studioBuilder,
-        internalToken: deps.members.internalToken,
-        accessCheck: deps.members.accessCheck,
-        adultJourney: deps.members.adultJourney,
-      }),
-    )
-    .use(pensaRoutes(deps.pensa))
-    .use(pensaRoutes(deps.pensa, 'adult'))
-    .use(
-      studioPythonAnalysisRoutes({
-        service: deps.pythonAnalysis,
-        internalToken: deps.env.INTERNAL_API_TOKEN,
-      }),
-    )
-    .use(
-      studioPublicRuntimeRoutes({
-        service: deps.publicRuntime,
-        internalToken: deps.env.INTERNAL_API_TOKEN,
-      }),
-    )
-    .use(creationsRoutes(deps.creations))
-    .use(pintaLessonDraftRoutes(deps.creations))
-    .use(pintaCausalRoutes(deps.creations))
-    .use(pintaPaletteWriteRoutes(deps.creations))
-    .use(studioSealedWriteRoutes(deps.creations))
-    .use(cenariosRoutes(deps.cenarios))
-    .use(cenariosPublicacoesRoutes(deps.cenarios))
-    .use(deps.adultProfiles ? adultProfileRoutes(deps.adultProfiles) : new Elysia())
-    .use(deps.adultJourney ? adultJourneyRoutes(deps.adultJourney) : new Elysia())
-    .use(deps.masteries ? masteryRoutes(deps.masteries) : new Elysia())
-    .use(deps.kidsJourney ? kidsJourneyRoutes(deps.kidsJourney) : new Elysia())
-    .use(
-      creationCleanupRoutes({
-        cleanup: deps.admin.creationCleanup,
-        internalToken: deps.creations.internalToken,
-      }),
-    )
-    .use(webhooksRoutes(deps.webhooks))
-    .use(adminRoutes(deps.admin))
-    .use(contentRoutes(deps.content))
-    .use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
-    .use(internalRoutes(deps.internal))
-    .use(deps.pintaRecoveryHelp ? pintaRecoveryHelpRoutes(deps.pintaRecoveryHelp) : new Elysia())
-    .use(deps.arquipelagoCoins ? arquipelagoCoinsRoutes(deps.arquipelagoCoins) : new Elysia())
-    .use(
-      deps.arquipelagoInternal ? arquipelagoInternalRoutes(deps.arquipelagoInternal) : new Elysia(),
-    )
-    .use(
-      deps.kidsProfileAdmission
-        ? kidsProfileAdmissionRoutes(deps.kidsProfileAdmission)
-        : new Elysia(),
-    )
-    .use(helpRoutes(deps.help))
-    .use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
-    .use(deps.live ? liveRoutes(deps.live) : new Elysia())
-    .use(deps.liveCourse ? liveCourseRoutes(deps.liveCourse) : new Elysia())
-    .use(
-      deps.liveWorkspace
-        ? liveWorkspaceRoutes({
-            workspace: deps.liveWorkspace,
-            runtime: deps.liveRuntime,
-            internalToken: deps.env.INTERNAL_API_TOKEN,
-            requireAdminEnabled: deps.env.REQUIRE_ADMIN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.livePublication
-        ? livePublicationRoutes({
-            publication: deps.livePublication,
-            runtime: deps.livePublicationRuntime,
-            benefits: deps.liveBenefits,
-            internalToken: deps.env.INTERNAL_API_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.liveMaterials
-        ? liveMaterialsRoutes({
-            materials: deps.liveMaterials,
-            internalToken: deps.env.INTERNAL_API_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.liveMedia
-        ? liveMediaRoutes({ media: deps.liveMedia, internalToken: deps.env.INTERNAL_API_TOKEN })
-        : new Elysia(),
-    )
-    .use(
-      deps.liveRecording && deps.env.LIVE_RECORDER_TOKEN
-        ? liveRecordingRoutes({
-            recording: deps.liveRecording,
-            token: deps.env.LIVE_RECORDER_TOKEN,
-            internalToken: deps.env.INTERNAL_API_TOKEN,
-          })
-        : new Elysia(),
-    )
 }

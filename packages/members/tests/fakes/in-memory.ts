@@ -739,7 +739,12 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
   async listPublishedLessonTitlesWithChildOnlyBlocks(courseId: string): Promise<string[]> {
     const titles = new Set<string>()
     for (const block of this.blocks) {
-      if (block.content.kind !== 'studio' && block.content.kind !== 'pinta') continue
+      if (
+        block.content.kind !== 'studio' &&
+        block.content.kind !== 'pinta' &&
+        block.content.kind !== 'molda'
+      )
+        continue
       const lesson = this.lessons.find((l) => l.id === block.lessonId)
       if (
         lesson?.isPublished &&
@@ -2151,10 +2156,9 @@ export class InMemoryStudioSubmissionRepository implements StudioSubmissionRepos
       .slice(0, limit)
       .map((s) => ({
         blockId: s.blockId,
-        blockKind:
-          this.courses?.blocks.find((block) => block.id === s.blockId)?.kind === 'pinta'
-            ? ('pinta' as const)
-            : ('studio' as const),
+        blockKind: ((kind) => (kind === 'pinta' || kind === 'molda' ? kind : 'studio'))(
+          this.courses?.blocks.find((block) => block.id === s.blockId)?.kind,
+        ),
         lessonId: s.lessonId,
         lessonTitle: null,
         courseTitle: this.courses?.courses.find((c) => c.id === s.courseId)?.title ?? null,

@@ -1,6 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import { and, asc, count, desc, eq, inArray, isNull, sql } from 'drizzle-orm'
-import { artSlotFillers } from '../../../domain/course/art-slot-course'
+import { type ArtSlotFiller, artSlotFillers } from '../../../domain/course/art-slot-course'
 import type {
   Course,
   CourseAudience,
@@ -477,7 +477,7 @@ export class DrizzleCourseRepository implements CourseRepository {
   async findArtSlotFillers(
     courseId: string,
     names: readonly string[],
-  ): Promise<Map<string, { blockId: string; replaces: string | null }>> {
+  ): Promise<Map<string, ArtSlotFiller>> {
     if (!names.length) return new Map()
     // A mesma leitura da conferência do curso: sem blocos arquivados e com a parte da aula.
     return artSlotFillers(await listArtSlotBlocks(this.db, courseId), names)

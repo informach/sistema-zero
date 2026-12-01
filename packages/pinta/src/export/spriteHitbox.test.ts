@@ -122,8 +122,34 @@ describe('vectorSpriteHitbox', () => {
     expect(caixa).toEqual({ x: 0.25, y: 0.25, w: 0.25, h: 0.25 })
   })
 
+  it('⭐ o arredondamento nunca empurra a caixa para fora do quadro', () => {
+    // y = 1/16 (.0625) e h = 15/16 (.9375) arredondam para .063 + .938 = 1,001:
+    // o Estúdio e o jogo recusam `y + h > 1` e a caixa sumiria calada.
+    const frame: VectorShape[] = [rect({ x: 2, y: 2, w: 26, h: 30 })]
+    const caixa = vectorSpriteHitbox([frame], 32, 32)
+    if (!caixa) throw new Error('caixa esperada')
+    expect(caixa.y).toBe(0.063)
+    expect(caixa.y + caixa.h).toBeLessThanOrEqual(1)
+    expect(caixa.x + caixa.w).toBeLessThanOrEqual(1)
+    expect(caixa.h).toBe(0.937)
+  })
+
   it('quadro vetorial vazio não declara caixa', () => {
     expect(vectorSpriteHitbox([[]], 64, 64)).toBeNull()
+  })
+
+  it('formas minúsculas conservam caixa positiva no meio e na borda do quadro', () => {
+    for (const [position, expected] of [
+      [16, 0.5],
+      [31.99, 0.999],
+    ] as const) {
+      const frame = [rect({ x: position, y: position, w: 0.01, h: 0.01 })]
+      const caixa = vectorSpriteHitbox([frame], 32, 32)
+      if (!caixa) throw new Error('uma forma pintada precisa de caixa')
+      expect(caixa).toEqual({ x: expected, y: expected, w: 0.001, h: 0.001 })
+      expect(caixa.x + caixa.w).toBeLessThanOrEqual(1)
+      expect(caixa.y + caixa.h).toBeLessThanOrEqual(1)
+    }
   })
 
   it('⭐⭐ a forma GIRADA cresce a caixa (o svg.ts renderiza o rotate)', () => {

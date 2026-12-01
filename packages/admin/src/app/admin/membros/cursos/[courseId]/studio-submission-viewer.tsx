@@ -7,9 +7,10 @@ import {
   type PintaLessonDelivery,
 } from '@sistemazero/core/learning'
 /**
- * A entrega do Pinta e a do Estúdio moram na MESMA tabela (`studio_submissions`), e a linha não
- * carrega o kind do bloco. O PAYLOAD discrimina: desenho tem `kind` num dos 7 tipos do Pinta;
- * projeto do Estúdio tem `files`. A régua vem do PACOTE (`isPintaAssetLike`) — copiar a lista
+ * A entrega do Pinta, a do Molda e a do Estúdio moram na MESMA tabela (`studio_submissions`), e a
+ * linha não carrega o kind do bloco. O PAYLOAD discrimina: desenho tem `kind` num dos 7 tipos do
+ * Pinta; modelo do Molda tem `kind: 'model'` e um `formatVersion` numérico (`isMoldaSceneLike`); projeto do
+ * Estúdio tem `files`. A régua vem do PACOTE (`isPintaAssetLike`) — copiar a lista
  * aqui seria a terceira cópia dos mesmos 7 nomes.
  */
 import { isPintaAssetLike, pintaAssetFromWire } from '@sistemazero/pinta/assets'
@@ -37,8 +38,10 @@ import { useConfirm } from '@/components/admin/use-confirm'
 import { PintaEmbed } from '@/components/pinta/pinta-embed'
 import { PintaSubmissionDocument } from '@/components/pinta/pinta-submission-document'
 import { GallerySubmissionViewer } from '@/components/professor/gallery-submission-viewer'
+import { MoldaSubmissionCard } from '@/components/professor/molda-submission-card'
 import { StudioEmbed } from '@/components/studio/studio-embed'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import { isMoldaSceneLike, prepareMoldaDownload } from '@/lib/molda-submission'
 import { preparePintaDownload } from '@/lib/pinta-download'
 import type { StudioSubmissionDetailView, StudioSubmissionPreviousView } from '@/lib/types'
 import { TeacherThreadPanel } from './teacher-thread-panel'
@@ -61,6 +64,24 @@ function downloadPintaJson(asset: unknown): void {
   URL.revokeObjectURL(url)
 }
 
+/** Baixa o modelo 3D entregue como `.molda.json` (o JSON canônico que o members guardou). */
+function downloadMoldaJson(scene: unknown): void {
+  const download = prepareMoldaDownload(scene)
+  if (!download) {
+    toast.error('Este envio não tem um modelo do Molda que dê para baixar.')
+    return
+  }
+  const blob = new Blob([download.content], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = download.filename
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  URL.revokeObjectURL(url)
+}
+
 async function downloadProjectJson(raw: unknown): Promise<void> {
   const project = await prepareEditableStudioProject(raw).catch(() => null)
   if (!project) {
@@ -68,6 +89,7 @@ async function downloadProjectJson(raw: unknown): Promise<void> {
     return
   }
   const name = project.name || 'projeto'
+
   const safe = name.replace(/[^\w.-]+/g, '-').slice(0, 60) || 'projeto'
   const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
@@ -166,6 +188,7 @@ export function StudioSubmissionViewer({
         const raw = res.project
         const recognized =
           isGallerySubmission(raw) ||
+          isMoldaSceneLike(raw) ||
           isPintaLessonDelivery(raw) ||
           isPintaAssetLike(raw) ||
           (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery')
@@ -227,6 +250,7 @@ export function StudioSubmissionViewer({
       if (isPintaLessonDelivery(prev.project)) setPreviousPinta(prev.project)
       else if (isGallerySubmission(prev.project)) setPreviousGallery(prev.project)
       else if (isPintaAssetLike(prev.project)) downloadPintaJson(prev.project)
+      else if (isMoldaSceneLike(prev.project)) downloadMoldaJson(prev.project)
       else downloadProjectJson(prev.project)
     } catch (err) {
       toast.error((err as ApiError).message ?? 'Não conseguimos abrir a versão anterior.')
@@ -318,6 +342,14 @@ export function StudioSubmissionViewer({
                   onClick={() => downloadPintaJson(detail.project)}
                 >
                   <Download className="size-4" /> Baixar o arquivo do desenho
+                </Button>
+              ) : isMoldaSceneLike(detail.project) ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => downloadMoldaJson(detail.project)}
+                >
+                  <Download className="size-4" /> Baixar modelo (.json)
                 </Button>
               ) : (
                 <Button
@@ -425,6 +457,11 @@ export function StudioSubmissionViewer({
             <p role="alert">
               Atualize o painel para abrir esta versão do desenho. A cópia foi mantida.
             </p>
+          ) : isMoldaSceneLike(detail.project) ? (
+            <MoldaSubmissionCard
+              key={`${userId}:${blockId}:${detail.submittedAt}`}
+              project={detail.project}
+            />
           ) : studioProject ? (
             <StudioEmbed
               key={`${userId}:${blockId}:${detail.submittedAt}`}

@@ -35,6 +35,46 @@ textos no core (`@sistemazero/core/course/certificate`).
   30/11/2026). DDLs à mão de `tests/db/*` ganharam `workload_hours`.
 
 
+## Bloco de aula do Molda (01/12/2026, migration `0178_molda_lesson` em main)
+
+Espelho do bloco `pinta`, para modelagem 3D. Forma e régua no core (`MoldaLessonBlock`,
+`moldaLessonBlockIssue`): `{kind:'molda', start:{kind:'empty'}|{kind:'template',templateId},
+modelName, purpose?, allowTools?: 'basic'|'intermediate'|'professional', maxTriangles?, artSlot?:
+{name}}`. Sem documento autorado, sem galeria e sem cadeia.
+
+- **Migration de produção**: `0178_molda_lesson` foi gerada oficialmente no GitHub sobre o
+  histórico de main até a 0177 dos certificados. Acrescenta somente `ADD VALUE 'molda'`
+  (`lesson_block_kind`) e `ADD VALUE 'lesson-molda'` (`creation_tool`), ambos no fim do enum.
+  A idempotência vem do journal do migrador; não editar o SQL gerado para acrescentar cláusulas.
+  Migração, reexecução e uso dos dois valores passaram num Postgres 16 descartável com o schema
+  completo, conservando `workload_hours`. A staging original usa outra sequência: não copiar
+  sua `0179_molda_block` nem seus snapshots/journal para main.
+- **Entrega**: `POST /members/lessons/:lessonId/blocks/:blockId/molda-submission`
+  `{scene (sceneToJson, formatVersion 2), message?, messageSpoken?, fingerprint?}` →
+  `{submittedAt}`; `GET` → `{scene | null}`. Mesma tabela/service do Estúdio e do Pinta
+  (`SubmissionBlockKind` com `molda`, `SUBMISSION_LIMITS.molda` = `MAX_MOLDA_LESSON_CHARS`
+  1.800.000). O service passa o modelo pelo `readSceneDocument` de `@sistemazero/molda/scene-document`,
+  confere `maxTriangles` (`sceneTriangleCount`) e guarda o JSON canônico. Erros: 404
+  `MOLDA_BLOCK_NOT_FOUND`, 400 (modelo inválido, outra geração, acima do teto), gate da conclusão 409
+  `MOLDA_GATE_NOT_SUBMITTED`. Projeção: `moldaState` (forma do `studioState`). Ficha 360:
+  `molda_submission`. Rascunho na conta: tool `lesson-molda` (`itemId` = bloco).
+- **Vaga de arte**: o Molda preenche vagas como o Pinta (`ArtSlotCourseBlock` `molda`); o modelo
+  entra nos MATERIAIS do jogo (só `add`; `replace` é o problema `replace-model:…`). Colisão em
+  modo `add` (`add-collision:…`) é contra imagem OU modelo 3D do jogo, para o Molda e para o Pinta
+  (review de 29/11/2026: o member-shell acha o material pelo nome em todos os tipos). `studioGameModelNames` (domínio) e o `modelNames` do SQL
+  de `listArtSlotBlocks` (`asset->>'kind' = 'model3d'`) se espelham. `GET …/art-slots` traz
+  `assetKind: 'image' | 'model3d' | null` por vaga.
+- **Review de 29/11/2026**: o DTO só exige `formatVersion` INTEIRO (a geração é do leitor, então
+  outra geração recebe "Atualize a página e abra o modelo no Molda antes de enviar."); o uso das
+  ferramentas conta as entregas de bloco `molda` (`molda.deliveries`); o restauro
+  (`studio-submission-restore.ts`) confere também o `maxTriangles` do bloco e o
+  `MAX_MOLDA_LESSON_CHARS`.
+- Testes: `tests/unit/molda-block.test.ts`, `tests/integration/molda.test.ts` (outra geração, 413,
+  POST da rota do Pinta), o bloco Molda de `lesson-drafts.test.ts` (rascunho `lesson-molda`,
+  `MOLDA_GATE_NOT_SUBMITTED`, "modelo 3D" desatualizado), os blocos Molda de
+  `art-slots-course`/`art-slots-read` e, contra Postgres, `tests/db/{art-slots-sql,gating-block-sql,
+  block-update-preserves-submissions,studio-submission-restore,tool-usage-sql}.test.ts`.
+
 ## Política aceita no resgate de presente (27/11/2026)
 
 `POST /members/webhooks/grant-manual`, `mode: offer` e `useOfferAccessPolicy: true`, aceita
@@ -3119,8 +3159,9 @@ que não passou pela borda → 403). Rotas em `interfaces/http/routes/admin.rout
   `tests/integration/admin-member-detail.test.ts`.
 - **`GET /members/admin/members/:userId/tool-usage[?profileIds=<csv>]` (08/2026)** → USO das
   ferramentas por aprendiz da FAMÍLIA (cartões da ficha; 1 chamada por família):
-  `pensa {projects, projectsCompleted, lastActivityAt}` (projetos e marcos funcionais) · `pinta`/`estudio
-  {drawings|creations, deliveries, lastActivityAt}` (creations VIVAS E CONFIRMADAS — predicado do
+  `pensa {projects, projectsCompleted, lastActivityAt}` (projetos e marcos funcionais) · `pinta`/`estudio`/`molda`
+  {drawings|creations, deliveries, lastActivityAt}` (o `molda.deliveries`, entregas de bloco `molda`,
+  desde 29/11/2026) (creations VIVAS E CONFIRMADAS — predicado do
   `creations_usage_idx`: `deleted_at is null AND storage_ref is not null` — e **nega somente a
   identidade exata** da biblioteca (tool+itemId+kind; 27/08). Um kind reservado isolado continua
   contando como desenho e como atividade. A fonte das três constantes e do classificador é

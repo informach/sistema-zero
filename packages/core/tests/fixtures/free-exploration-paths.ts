@@ -2,12 +2,18 @@ import type { SceneAction, SceneId } from '../../src/learning/scene'
 import { comOsCaminhosDoDino } from './caminhos-livres/dino-a'
 import { CAMINHOS_LIVRES_DINO_B } from './caminhos-livres/dino-b'
 import { CAMINHOS_LIVRES_DINO_C } from './caminhos-livres/dino-c'
+import { CAMINHOS_LIVRES_JEITO } from './caminhos-livres/jeito'
 import { CAMINHOS_LIVRES_MEU_JEITO_D } from './caminhos-livres/meu-jeito-d'
 import { CAMINHOS_LIVRES_MEU_JEITO_E } from './caminhos-livres/meu-jeito-e'
 import { CAMINHOS_LIVRES_NAVE_A } from './caminhos-livres/nave-a'
+import { CAMINHOS_LIVRES_NAVE_ARMA } from './caminhos-livres/nave-arma'
 import { CAMINHOS_LIVRES_NAVE_B } from './caminhos-livres/nave-b'
 import { CAMINHOS_LIVRES_NAVE_C } from './caminhos-livres/nave-c'
+import { CAMINHOS_LIVRES_NAVE_CHEFAO } from './caminhos-livres/nave-chefao'
+import { CAMINHOS_LIVRES_NAVE_ESCUDO } from './caminhos-livres/nave-escudo'
+import { CAMINHOS_LIVRES_NAVE_INIMIGO } from './caminhos-livres/nave-inimigo'
 import { CAMINHO_DO_PASSINHO } from './caminhos-livres/nave-passinho'
+import { CAMINHOS_LIVRES_NAVE_TRIPLO } from './caminhos-livres/nave-triplo'
 import { scenePaths } from './exploration-paths'
 
 /** Current free-exploration lessons require comparisons beyond the original guided journeys. */
@@ -17,6 +23,18 @@ export const freeExplorationPaths: Partial<Record<SceneId, SceneAction[]>> = {
   ...CAMINHOS_LIVRES_NAVE_A,
   ...CAMINHOS_LIVRES_NAVE_B,
   ...CAMINHOS_LIVRES_NAVE_C,
+  // O Poder "Escudo temporário" do Construtor (28/11/2026).
+  ...CAMINHOS_LIVRES_NAVE_ESCUDO,
+  // O Poder "Tiro triplo" do Construtor (28/11/2026).
+  ...CAMINHOS_LIVRES_NAVE_TRIPLO,
+  // O Poder "Inimigo que atira" do Construtor (28/11/2026).
+  ...CAMINHOS_LIVRES_NAVE_INIMIGO,
+  // O Poder "Chefão com resistência" do Construtor (28/11/2026).
+  ...CAMINHOS_LIVRES_NAVE_CHEFAO,
+  // O Poder "Troca de arma" do Construtor (28/11/2026).
+  ...CAMINHOS_LIVRES_NAVE_ARMA,
+  // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): as cenas `jeito-*`.
+  ...CAMINHOS_LIVRES_JEITO,
   ...CAMINHOS_LIVRES_MEU_JEITO_D,
   ...CAMINHOS_LIVRES_MEU_JEITO_E,
   // O Corre Dino, frente B (02/11/2026): tela, leitor de tela, gravidade, impulso e som do pulo.

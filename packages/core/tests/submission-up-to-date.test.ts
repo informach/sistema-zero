@@ -6,6 +6,7 @@ import {
   sha256Hex,
   studioContentFingerprint,
 } from '../src/creations'
+import { moldaContentFingerprint } from '../src/creations/molda-content-fingerprint'
 import {
   defaultLessonSection,
   isSectionCompletion,
@@ -171,6 +172,43 @@ describe('impressão digital do conteúdo', () => {
     expect(await pintaContentFingerprint({ ...desenho, cels: [{ data: [1, 1] }] })).not.toBe(base)
   })
 
+  test('o Molda ignora id, nome, datas e a foto, e muda com uma peça', async () => {
+    const modelo = {
+      id: 'a',
+      name: 'minha-peca',
+      createdAt: 1,
+      updatedAt: 2,
+      thumb: 'data:image/png;base64,AAAA',
+      formatVersion: 2,
+      kind: 'model',
+      nodes: [{ id: 'n1', kind: 'mesh' }],
+    }
+    const base = await moldaContentFingerprint(modelo)
+    expect(isContentFingerprint(base)).toBe(true)
+    expect(
+      await moldaContentFingerprint({ ...modelo, id: 'b', name: 'x', updatedAt: 9, thumb: 'y' }),
+    ).toBe(base)
+    expect(await moldaContentFingerprint({ ...modelo, nodes: [] })).not.toBe(base)
+    // A geração antiga (formato 1) não tem impressão comparável.
+    expect(await moldaContentFingerprint({ ...modelo, formatVersion: 1 })).toBeNull()
+  })
+
+  test('Molda: pixels que não são texto (o documento em memória) não têm impressão', async () => {
+    const camada = (pixels: unknown) => ({ id: 'c1', name: 'c', visible: true, opacity: 1, pixels })
+    const comImagem = (pixels: unknown) => ({
+      id: 'a',
+      name: 'nave',
+      formatVersion: 2,
+      kind: 'model',
+      nodes: [],
+      images: [{ id: 'i1', name: 'pele', width: 1, height: 1, layers: [camada(pixels)] }],
+    })
+    expect(isContentFingerprint(await moldaContentFingerprint(comImagem('AA==')))).toBe(true)
+    expect(await moldaContentFingerprint(comImagem(new Uint8Array([0])))).toBeNull()
+    expect(await moldaContentFingerprint(comImagem([0]))).toBeNull()
+    expect(await moldaContentFingerprint({ ...comImagem('AA=='), images: 'x' })).toBeNull()
+  })
+
   test('o que não é projeto não tem impressão', async () => {
     expect(await studioContentFingerprint(null)).toBeNull()
     expect(await pintaContentFingerprint('desenho')).toBeNull()
@@ -304,6 +342,28 @@ describe('a autoria do envio em dia', () => {
       ...cade({ version: 1, blockIds: ['video-b'] }),
     ]
     expect(submissionUpToDateWorkspace(antesDaEntrega, blocks, 'aquecer')).toBeNull()
+  })
+
+  test('o Molda incorporado também é um espaço de trabalho do envio em dia', () => {
+    const molda = blocks.map((block) =>
+      block.id === 'projeto'
+        ? {
+            ...block,
+            content: {
+              kind: 'molda',
+              purpose: 'submission',
+              start: { kind: 'empty' },
+              modelName: 'minha-peca',
+            },
+          }
+        : block,
+    )
+    const sections = cade({ version: 1, blockIds: ['video-b'], submissionUpToDate: true })
+    expect(sectionCompletionIssues(sections, molda)).toEqual([])
+    expect(submissionUpToDateWorkspace(sections, molda, 'personalizar')).toEqual({
+      blockId: 'projeto',
+      kind: 'molda',
+    })
   })
 
   test('a galeria não é um espaço de trabalho do envio em dia', () => {

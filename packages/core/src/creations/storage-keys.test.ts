@@ -27,5 +27,9 @@ describe('chaves das criações no R2 (compartilhadas entre members e member-she
     ).toBe(true)
     // O Molda (oficina 3D) é a terceira ferramenta, no mesmo layout.
     expect(creationStorageKey('u1', 'molda', 'casa', 1)).toBe('creations/u1/molda/casa/1.json.gz')
+    // O rascunho do bloco de Molda: um item por bloco, ao lado dos do Estúdio e do Pinta.
+    expect(creationStorageKey('u1', 'lesson-molda', 'bloco', 2)).toBe(
+      'creations/u1/lesson-molda/bloco/2.json.gz',
+    )
   })
 })

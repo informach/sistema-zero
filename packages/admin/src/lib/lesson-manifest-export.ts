@@ -15,7 +15,8 @@ import { LESSON_BLOCK_KIND_LABELS, type LessonBlockContent, type LessonBlockKind
  * aula pode receber em OUTRO ambiente (o caso real: montar no staging e levar para produção sem
  * remontar tudo à mão).
  *
- * O manifesto leva Estúdio, Pinta, certificado e materiais como conteúdo. Arquivos privados
+ * O manifesto leva Estúdio, Pinta, Molda (só a configuração: o bloco não guarda modelo),
+ * certificado e materiais como conteúdo. Arquivos privados
  * associados aos materiais continuam precisando de upload no destino.
  *
  * ⚠️ A função é PURA e roda no navegador: o editor já tem o `draft.document` em memória, então
@@ -136,6 +137,7 @@ export function buildLessonManifest(
         return { tipo: 'video' }
       case 'studio':
       case 'pinta':
+      case 'molda':
       case 'certificate':
       case 'gift':
       case 'purchase':

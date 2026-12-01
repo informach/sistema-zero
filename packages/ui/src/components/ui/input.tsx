@@ -1,7 +1,7 @@
 import type * as React from 'react'
 import { cn } from '../../lib/cn'
 
-export function Input({ className, type, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
+export function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
   return (
     <input
       type={type ?? 'text'}

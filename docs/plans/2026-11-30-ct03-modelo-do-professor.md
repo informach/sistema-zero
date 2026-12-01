@@ -1,5 +1,9 @@
 # CT03 — modelo completo do professor
 
+**Concluído em produção — 30/11/2026.** Este subplano integra a PR307/main `d726d4cd4b6d3e379eab9fb0557f6d479922dfb7`, com árvore da candidata51b qualificada em [11/11 grupos dirigidos](https://github.com/informach/sistema-zero/actions/runs/46499237520), [13/13 oficiais](https://github.com/informach/sistema-zero/actions/runs/46499252151), configuração e equivalência. As três ondas canônicas concluíram, os seis serviços novos estão saudáveis e os seis predecessores foram retirados. O escritor novo é o único ativo; leitores e recuperação históricos permanecem. [Recibo de fechamento](../qa/levantamento-tecnico-2026-11-30/fechamento-codigo-producao.json).
+
+Os relatos intermediários abaixo são históricos da implementação; expressões como WIP, pendente ou sem implantação descrevem a rodada datada, não uma pendência atual deste subplano. Conteúdo de aulas continua na LG03 e Arquipélago/LG10 por último.
+
 Execução no plano técnico já autorizado, em linha nesta sessão, sem delegação. Desenho de referência: [Pinta regional nas aulas](2026-11-29-ct03-pinta-aulas-design.md). Nenhuma aula real será criada ou publicada. Toda verificação pesada roda no workflow CT03 do GitHub.
 
 Objetivo: a autoria captura o mesmo documento completo do aluno, guarda um modelo didático privado e imutável e reabre esse arquivo nas prévias, na aula e na edição. O modelo não pertence ao inventário pessoal da professora nem ao ciclo de exclusão de uma conta de aluno.
@@ -27,18 +31,18 @@ Arquivos: core/src/learning/pinta-lesson-model.ts e teste; member-shell/src/serv
 Arquivos: admin/server/r2.ts (portas privadas de leitura e criação condicional); Admin API da aula para preparar e confirmar o upload; Members aplicação/rota da autoria e contratos de draft; gateway.config.ts.
 
 - [x] Preparar PUT temporário depois de reler a sessão da equipe e o rascunho autorizado; limitar 40 MiB comprimidos, 32 MiB + cabeçalho descomprimido e prazo de 50 s.
-- [ ] Selar o arquivo completo; no Members, conferir novamente a localização R2 e os bytes antes de construir a referência canônica e aplicar expectedRevision/operationId ao mesmo serviço de rascunho.
-- [ ] Recusar referência nova via PATCH comum. Preservar uma referência previamente aceita ao alterar controles. URLs assinadas nunca entram no conteúdo salvo.
-- [ ] Provar fluxo HTTP e CAS: arquivo ausente, referência pessoal/externa, aluno, sessão inativa, revisão trocada durante a leitura, retry de confirmação e cancelamento. Não apagar um resultado de confirmação incerta.
+- [x] Selar o arquivo completo; no Members, conferir novamente a localização R2 e os bytes antes de construir a referência canônica e aplicar expectedRevision/operationId ao mesmo serviço de rascunho.
+- [x] Recusar referência nova via PATCH comum. Preservar uma referência previamente aceita ao alterar controles. URLs assinadas nunca entram no conteúdo salvo.
+- [x] Provar fluxo HTTP e CAS: arquivo ausente, referência pessoal/externa, aluno, sessão inativa, revisão trocada durante a leitura, retry de confirmação e cancelamento. Não apagar um resultado de confirmação incerta.
 
 ## Etapa 3 — captura, leitores e transporte do curso
 
 Arquivos: lesson-editor-client.tsx e registro de formulários existente; PintaEmbed; PintaPreview/autoria/aula ao vivo; PintaBlockView e rotas de leitura; course-transfer.ts/course-object-copy.ts/publication-media.ts.
 
-- [ ] Capturar captureDocument do handle completo; manter a identidade da abertura/formulário durante upload. Fechar, trocar aba e salvar aguardam a mesma operação de captura; falha mantém a edição aberta e permite baixar o documento completo.
-- [ ] O player pede o modelo pelo bloco/aula autorizados e abre o documento completo; não aceita chave ou proprietário via query. Prévias e aulas ao vivo usam esse leitor e preservam leitura histórica.
-- [ ] Inventariar a referência privada como recurso de modelo. Copiar bytes imutáveis ao bucket do destino, conservando hash/raiz/impressão e chave canônica; conferir gzip/codec no destino antes de concluir a publicação. Clonar curso preserva o modelo didático completo.
-- [ ] Provar autoria → modelo → aluno → edição → nuvem → entrega → revisão → retomada em Chromium remoto, além do fluxo HTTP/SQL.
+- [x] Capturar captureDocument do handle completo; manter a identidade da abertura/formulário durante upload. Fechar, trocar aba e salvar aguardam a mesma operação de captura; falha mantém a edição aberta e permite baixar o documento completo.
+- [x] O player pede o modelo pelo bloco/aula autorizados e abre o documento completo; não aceita chave ou proprietário via query. Prévias e aulas ao vivo usam esse leitor e preservam leitura histórica.
+- [x] Inventariar a referência privada como recurso de modelo. Copiar bytes imutáveis ao bucket do destino, conservando hash/raiz/impressão e chave canônica; conferir gzip/codec no destino antes de concluir a publicação. Clonar curso preserva o modelo didático completo.
+- [x] Provar autoria → modelo → aluno → edição → nuvem → entrega → revisão → retomada em Chromium remoto, além do fluxo HTTP/SQL.
 
 A integração dos materiais JavaScript/Python é uma etapa própria ainda aberta. A leitura assinada das vagas não autoriza retirar os gates de motor: prepareRegionalPintaImport recusa projeto de aula e Python; os destinos precisam de admissão/runtime e provas antes dessa liberação. Não transformar uma miniatura regional em imagem plana do mundo.
 
@@ -150,5 +154,5 @@ A correção usa o classificador existente pintaAssetKindOf nos resultados da co
 - [x] Migrar as duas fixtures sem relaxar a recusa de sementes parciais: pré-autorar os IDs canônicos antes da importação, validar a cadeia permitida e recusar tipo incompatível preservando a publicação anterior.
 - [x] Provar no Postgres legado, modelo completo e referência inválida; contraprova com o repositório anterior e prova positiva com classificador único.
 - [x] Qualificar Members/Postgres completo e os passos seguintes de banco do CI em QA817, incluindo Pensa e Auth.
-- [ ] Concluir o typecheck global antecipado em paralelo à nova bateria 11/13/configuração; ambos são exigidos antes do merge.
-- [ ] Conservar as três ondas canônicas, campanhas e a distribuição Python ativa; nenhuma aula real ou concessão de progresso.
+- [x] Concluir o typecheck global antecipado em paralelo à nova bateria 11/13/configuração; ambos são exigidos antes do merge.
+- [x] Conservar as três ondas canônicas, campanhas e a distribuição Python ativa; nenhuma aula real ou concessão de progresso.

@@ -5,7 +5,7 @@ import {
 } from '@sistemazero/core/learning'
 import type { CourseAudience } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
-import { hasComingSoonBlock } from '../../domain/course/lesson-block'
+import { hasComingSoonBlock, isSubmissionBlockKind } from '../../domain/course/lesson-block'
 import { computeRetryAvailableAt } from '../../domain/course/quiz'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -61,10 +61,10 @@ export class GetLessonService {
     }
 
     const quizBlockIds = lesson.blocks.filter((b) => b.content.kind === 'quiz').map((b) => b.id)
-    // Estúdio e Pinta entregam na MESMA tabela, então uma consulta só cobre os dois; o mapper
-    // separa em `studioState`/`pintaState` pelo kind do bloco.
+    // Estúdio, Pinta e Molda entregam na MESMA tabela, então uma consulta só cobre os três; o
+    // mapper separa em `studioState`/`pintaState`/`moldaState` pelo kind do bloco.
     const studioBlockIds = lesson.blocks
-      .filter((b) => b.content.kind === 'studio' || b.content.kind === 'pinta')
+      .filter((b) => isSubmissionBlockKind(b.content.kind))
       .map((b) => b.id)
     // O outline só alimenta o gate da trava sequencial; equipe (privileged) e curso
     // com a trava desligada ignoram o estado (early-return em assertLessonUnlockedFromState).

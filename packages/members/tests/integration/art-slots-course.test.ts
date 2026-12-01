@@ -142,7 +142,7 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
       await publicar(app, aulas[0].id, estudio([{ name: 'minha-chave', mode: 'add' }])),
     )
     expect(message).toContain('"Aula 1"')
-    expect(message).toContain('nenhum desenho do curso preenche')
+    expect(message).toContain('nenhum desenho ou modelo 3D do curso preenche')
   })
 
   test('duas aulas preenchendo a mesma vaga → 409 nomeando as duas', async () => {
@@ -316,7 +316,9 @@ describe('vaga de arte no curso: o "Conferir" avisa antes de publicar', () => {
     })
     expect(res.status).toBe(200)
     const issues: { message: string }[] = await readJson(res)
-    expect(issues.some((i) => i.message.includes('nenhum desenho do curso preenche'))).toBe(true)
+    expect(
+      issues.some((i) => i.message.includes('nenhum desenho ou modelo 3D do curso preenche')),
+    ).toBe(true)
   })
 })
 
@@ -359,5 +361,85 @@ describe('vaga de arte: review de 29/10/2026', () => {
     const published = await readJson(response)
     expect(published.document.blocks.at(-1).content.initialAsset.root.kind).toBe('tilemap')
     expect(published.document.blocks.at(-1).content.artSlot).toEqual({ name: 'meu-mapa' })
+  })
+})
+
+describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () => {
+  const molda = (name: string) => ({
+    kind: 'molda',
+    start: { kind: 'empty' },
+    modelName: name,
+    artSlot: { name },
+  })
+  const modelo3d = (name: string) => ({
+    id: name,
+    name,
+    kind: 'model3d',
+    source: 'upload',
+    dataUrl: 'data:model/gltf-binary;base64,Z2xURg==',
+  })
+  const jogo3d = (artSlots: { name: string; mode: 'add' | 'replace' }[]) => ({
+    ...estudio(artSlots),
+    initialProject: {
+      ...estudio(artSlots).initialProject,
+      assets: [imagem('farol'), modelo3d('nave')],
+    },
+  })
+
+  test('o modelo numa aula e o jogo que o importa nos materiais na seguinte passam', async () => {
+    const { app } = authoringApp()
+    const { aulas } = await curso(app)
+    expect((await publicar(app, aulas[0].id, molda('minha-nave'))).status).toBe(200)
+    expect(
+      (await publicar(app, aulas[1].id, jogo3d([{ name: 'minha-nave', mode: 'add' }]))).status,
+    ).toBe(200)
+  })
+
+  test('trocar uma imagem pelo modelo, colidir com um modelo do jogo ou vir depois → 409', async () => {
+    const { app } = authoringApp()
+    const { aulas } = await curso(app)
+    await publicar(app, aulas[0].id, molda('minha-nave'))
+    expect(
+      await conflito(
+        await publicar(app, aulas[1].id, jogo3d([{ name: 'minha-nave', mode: 'replace' }])),
+      ),
+    ).toContain('Um modelo 3D entra nos materiais do jogo')
+
+    await publicar(app, aulas[0].id, molda('nave'))
+    expect(
+      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'nave', mode: 'add' }]))),
+    ).toContain('já tem um modelo 3D chamado "nave"')
+
+    await publicar(app, aulas[2].id, molda('foguete'))
+    expect(
+      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'foguete', mode: 'add' }]))),
+    ).toContain('O modelo 3D precisa vir antes do jogo')
+  })
+
+  test('em modo materiais a vaga colide com o material de qualquer tipo → 409', async () => {
+    // O member-shell procura o material pelo nome em todos os tipos e pula o tipo diferente:
+    // o modelo com o nome de uma imagem (ou o desenho com o de um modelo) sumiria calado.
+    const { app } = authoringApp()
+    const { aulas } = await curso(app)
+    await publicar(app, aulas[0].id, molda('farol'))
+    const modeloContraImagem = await conflito(
+      await publicar(app, aulas[1].id, jogo3d([{ name: 'farol', mode: 'add' }])),
+    )
+    expect(modeloContraImagem).toContain('já tem uma imagem chamada "farol"')
+    expect(modeloContraImagem).not.toContain('trocar a imagem')
+
+    expect((await publicar(app, aulas[0].id, pinta({ name: 'nave' }))).status).toBe(200)
+    expect(
+      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'nave', mode: 'add' }]))),
+    ).toContain('já tem um modelo 3D chamado "nave"')
+  })
+
+  test('um desenho e um modelo não preenchem a mesma vaga', async () => {
+    const { app } = authoringApp()
+    const { aulas } = await curso(app)
+    expect((await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))).status).toBe(200)
+    expect(await conflito(await publicar(app, aulas[1].id, molda('minha-chave')))).toContain(
+      '"Aula 1" e "Aula 2"',
+    )
   })
 })

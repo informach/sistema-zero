@@ -1,5 +1,9 @@
 # CT03 — editor e captura completa no bloco
 
+**Concluído em produção — 30/11/2026.** Este subplano integra a PR307/main `d726d4cd4b6d3e379eab9fb0557f6d479922dfb7`, com árvore da candidata51b qualificada em [11/11 grupos dirigidos](https://github.com/informach/sistema-zero/actions/runs/46499237520), [13/13 oficiais](https://github.com/informach/sistema-zero/actions/runs/46499252151), configuração e equivalência. As três ondas canônicas concluíram, os seis serviços novos estão saudáveis e os seis predecessores foram retirados. O escritor novo é o único ativo; leitores e recuperação históricos permanecem. [Recibo de fechamento](../qa/levantamento-tecnico-2026-11-30/fechamento-codigo-producao.json).
+
+Os relatos intermediários abaixo são históricos da implementação; expressões como WIP, pendente ou sem implantação descrevem a rodada datada, não uma pendência atual deste subplano. Conteúdo de aulas continua na LG03 e Arquipélago/LG10 por último.
+
 Continuação da raiz transacional. Base funcional anterior: 1b0f06b59, 19 testes/tipos/Biome. A prova adicional 46331045550 reproduziu regravação indevida de membros inalterados; a correção 6ea976348 está em qualificação.
 
 ## Decisões do host
@@ -25,8 +29,8 @@ Não atualizar a base da edição apenas por uma leitura de fundo. A troca da ra
 - [x] Acrescentar handle de captura completa e aviso de revisão confirmada para todos os ramos do EditorScreen.
 - [x] Conservar o limite antigo enquanto o escritor novo não estiver qualificado. O leitor de rollback precisa saber abrir o documento regional antes da promoção do escritor.
 - [x] Provar fonte inicial com peças, regiões/regras e projeção, flush falho, semeadura que preserva rascunho e captura cuja raiz não é a dependência mais recente.
-- [ ] Integrar conflito e captura da edição viva sem perder o que foi desenhado durante uma gravação.
-- [ ] Rodar testes e tipos no GitHub e qualificar a montagem do editor em navegador remoto.
+- [x] Integrar conflito e captura da edição viva sem perder o que foi desenhado durante uma gravação.
+- [x] Rodar testes e tipos no GitHub e qualificar a montagem do editor em navegador remoto.
 
 ## Transporte que deve acompanhar o host
 

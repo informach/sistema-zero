@@ -1,4 +1,5 @@
 import type { SceneAction, SceneId } from '../../src/learning/scene'
+import { CAMINHOS_DO_JEITO } from './caminhos-livres/jeito'
 
 /**
  * Segundos de relógio como a criança os manda: em passos de no máximo 1 s. ⚠️ Desde o review do lote
@@ -600,4 +601,66 @@ export const scenePaths: Record<SceneId, SceneAction[]> = {
     { type: 'goal-hit' },
     { type: 'goal-edit' },
   ],
+  // O escudo temporário (28/11/2026): a batida sem escudo, a pedra que só sai, o escudo que chega a 0
+  // antes da pedra do segundo 8 e a pegada de novo com o Escudo em 4.
+  'timed-shield': [
+    { type: 'next-rock' },
+    { type: 'pick-shield' },
+    { type: 'next-rock' },
+    { type: 'tick-second' },
+    { type: 'tick-second' },
+    { type: 'next-rock' },
+    { type: 'pick-shield' },
+    { type: 'tick-second' },
+    { type: 'pick-shield' },
+  ],
+  // O tiro triplo (28/11/2026): o tiro simples, o triplo com desvio 0, o leque com desvio 2 e o
+  // desvio 1 que passa entre as pedras, cada rajada vista até chegar.
+  'spread-shot': [
+    { type: 'spread-fire' },
+    { type: 'spread-arrive' },
+    { type: 'spread-triple', on: true },
+    { type: 'spread-fire' },
+    { type: 'spread-arrive' },
+    { type: 'spread-deviation', deviation: 2 },
+    { type: 'spread-fire' },
+    { type: 'spread-arrive' },
+    { type: 'spread-deviation', deviation: 1 },
+    { type: 'spread-fire' },
+    { type: 'spread-arrive' },
+  ],
+  // O inimigo que atira (28/11/2026): dois tiros com a origem no meio, dois na inimiga (os do meio
+  // encostam na nave no meio do caminho) e o recomeço com um tiro no ar.
+  'enemy-fire': [
+    { type: 'enemy-next-shot' },
+    { type: 'enemy-next-shot' },
+    { type: 'enemy-origin', origin: 'enemy' },
+    { type: 'enemy-next-shot' },
+    { type: 'enemy-next-shot' },
+    { type: 'enemy-restart' },
+  ],
+  // O chefão com resistência (28/11/2026): cinco lasers (o primeiro, o terceiro e o que zera), um
+  // quadro sem a guarda, a guarda ligada (a partida recomeça), mais cinco lasers e um quadro.
+  'boss-health': [
+    ...Array.from({ length: 5 }, (): SceneAction => ({ type: 'boss-fire' })),
+    { type: 'boss-frame' },
+    { type: 'boss-guard', on: true },
+    ...Array.from({ length: 5 }, (): SceneAction => ({ type: 'boss-fire' })),
+    { type: 'boss-frame' },
+  ],
+  // A troca de arma (28/11/2026): o E sem o item, o item e o E, um tiro de cada arma e a Nova
+  // partida com o plasma escolhido.
+  'weapon-swap': [
+    { type: 'weapon-key-e' },
+    { type: 'weapon-pickup' },
+    { type: 'weapon-key-e' },
+    { type: 'weapon-fire' },
+    { type: 'weapon-key-e' },
+    { type: 'weapon-fire' },
+    { type: 'weapon-key-e' },
+    { type: 'weapon-new-match' },
+  ],
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): os caminhos moram em
+  // `caminhos-livres/jeito.ts`.
+  ...CAMINHOS_DO_JEITO,
 }

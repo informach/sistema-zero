@@ -5,6 +5,7 @@ import {
   artSlotCourseIssues,
   isArtSlotName,
   MAX_STUDIO_ART_SLOTS,
+  moldaArtSlotIssue,
   newArtSlotCourseIssues,
   pintaArtSlotIssue,
   studioArtSlotsIssue,
@@ -214,5 +215,111 @@ describe('vagas de arte no curso', () => {
         jogo('s', [0, 2], [{ name: 'minha-chave', mode: 'add' }]),
       ]),
     ).toEqual(['duplicate:minha-chave:p', 'duplicate:minha-chave:q'])
+  })
+})
+
+describe('vaga de arte do bloco de Molda (modelo 3D)', () => {
+  const modelo = (
+    blockId: string,
+    order: number[],
+    name: string,
+    lessonTitle = `Aula ${blockId}`,
+  ): ArtSlotCourseBlock => ({
+    kind: 'molda',
+    blockId,
+    lessonId: `l-${blockId}`,
+    lessonTitle,
+    order,
+    slot: { name },
+  })
+  const jogo3d = (
+    blockId: string,
+    order: number[],
+    slots: { name: string; mode: 'add' | 'replace' }[],
+    modelNames: string[] = [],
+  ): ArtSlotCourseBlock => ({
+    kind: 'studio',
+    blockId,
+    lessonId: `l-${blockId}`,
+    lessonTitle: `Aula ${blockId}`,
+    order,
+    slots,
+    imageNames: [],
+    modelNames,
+  })
+
+  it('aceita só o nome, e recusa replaces ou nome fora da régua', () => {
+    expect(moldaArtSlotIssue(undefined)).toBeNull()
+    expect(moldaArtSlotIssue({ name: 'minha-peca' })).toBeNull()
+    expect(moldaArtSlotIssue({ name: 'minha-peca', replaces: 'x' })).not.toBeNull()
+    expect(moldaArtSlotIssue({ name: 'Minha Peça' })).toContain('letras minúsculas')
+    expect(moldaArtSlotIssue('minha-peca')).not.toBeNull()
+  })
+
+  it('o modelo antes do jogo 3D em modo add passa', () => {
+    expect(
+      chaves([
+        modelo('m', [0, 0, 1, 0], 'minha-peca'),
+        jogo3d('s', [0, 1, 0, 0], [{ name: 'minha-peca', mode: 'add' }], ['nave']),
+      ]),
+    ).toEqual([])
+  })
+
+  it('recusa trocar uma imagem por um modelo e a colisão com um modelo do jogo', () => {
+    expect(
+      chaves([
+        modelo('m', [0, 1], 'minha-peca'),
+        jogo3d('s', [0, 2], [{ name: 'minha-peca', mode: 'replace' }]),
+      ]),
+    ).toEqual(['replace-model:s:minha-peca'])
+    expect(
+      chaves([
+        modelo('m', [0, 1], 'nave'),
+        jogo3d('s', [0, 2], [{ name: 'nave', mode: 'add' }], ['nave']),
+      ]),
+    ).toEqual(['add-collision:s:nave'])
+  })
+
+  it('em modo add, a vaga colide com o material de qualquer tipo (Molda × imagem, Pinta × modelo)', () => {
+    // O member-shell procura o material pelo nome em todos os tipos e pula o tipo diferente.
+    const moldaContraImagem = artSlotCourseIssues([
+      modelo('m', [0, 1], 'farol'),
+      { ...jogo3d('s', [0, 2], [{ name: 'farol', mode: 'add' }]), imageNames: ['farol'] },
+    ] as ArtSlotCourseBlock[])
+    expect(moldaContraImagem.map((i) => i.key)).toEqual(['add-collision:s:farol'])
+    expect(moldaContraImagem[0]?.message).toContain('já tem uma imagem chamada "farol"')
+    // O modelo 3D não troca imagem: a frase não oferece essa saída.
+    expect(moldaContraImagem[0]?.message).not.toContain('trocar a imagem')
+    const pintaContraModelo = artSlotCourseIssues([
+      desenho('p', [0, 1], { name: 'nave' }),
+      jogo3d('s', [0, 2], [{ name: 'nave', mode: 'add' }], ['nave']),
+    ])
+    expect(pintaContraModelo.map((i) => i.key)).toEqual(['add-collision:s:nave'])
+    expect(pintaContraModelo[0]?.message).toContain('já tem um modelo 3D chamado "nave"')
+    // Em modo replace o desenho não entra com o nome da vaga: o modelo homônimo não colide.
+    expect(
+      chaves([
+        desenho('p', [0, 1], { name: 'nave', replaces: 'farol' }),
+        {
+          ...jogo3d('s', [0, 2], [{ name: 'nave', mode: 'replace' }], ['nave']),
+          imageNames: ['farol'],
+        },
+      ] as ArtSlotCourseBlock[]),
+    ).toEqual([])
+  })
+
+  it('ordem, publicação e repetição valem também entre Pinta e Molda', () => {
+    expect(
+      chaves([
+        modelo('m', [0, 3], 'minha-peca'),
+        jogo3d('s', [0, 2], [{ name: 'minha-peca', mode: 'add' }]),
+      ]),
+    ).toEqual(['order:s:minha-peca'])
+    const issues = artSlotCourseIssues([
+      modelo('m', [0, 1], 'minha-chave', 'Primeira'),
+      desenho('p', [0, 2], { name: 'minha-chave' }, 'Segunda'),
+    ])
+    expect(issues.map((i) => i.key)).toEqual(['duplicate:minha-chave:m', 'duplicate:minha-chave:p'])
+    expect(issues[0]?.message).toContain('uma criação')
   })
 })

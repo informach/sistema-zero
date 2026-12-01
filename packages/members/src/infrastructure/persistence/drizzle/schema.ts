@@ -206,6 +206,8 @@ export const lessonBlockKindEnum = members.enum('lesson_block_kind', [
   'materials',
   'gift',
   'purchase',
+  // Bloco do MOLDA (29/11/2026) — modelagem 3D dentro da aula, com entrega ao professor.
+  'molda',
 ])
 export const accessTypeEnum = members.enum('access_type', [
   'download',
@@ -2250,6 +2252,8 @@ export const creationToolEnum = members.enum('creation_tool', [
   'molda',
   'lesson-studio',
   'lesson-pinta',
+  // O rascunho do bloco de Molda (29/11/2026), um item por bloco, como os dois de cima.
+  'lesson-molda',
 ])
 
 export const creations = members.table(

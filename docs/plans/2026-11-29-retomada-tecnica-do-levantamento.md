@@ -2,25 +2,23 @@
 
 <!-- current-technical-state -->
 
-**Prioridade atual — 30/11, 19:27 UTC:** publicar o código dos certificados originado nos commits b7ab9bbcf e ea044b054 da staging, preservando a CT03 e as campanhas. Depois ajustar um curso por vez, em produção e staging, com os dados indicados pela usuária. Integração seletiva preparada e qualificação/migração em execução no GitHub; nenhuma implantação CT03/certificados iniciada. A candidata anterior 7df continua como evidência de baseline, sem autorizar a publicação da nova fonte. [Plano dos certificados](2026-11-30-certificados-producao.md).
+**Fechamento técnico confirmado após a retomada.** CT01–CT05 estão concluídas em produção. Conferência final dos gates existentes e dos oito serviços: seis promovidos saudáveis emd726d4cd, seis predecessores retirados e duas campanhas preservadas na fonte5400ea1d. As listas antigas dos oito subplanos CT03 foram reconciliadas com essas provas; nenhum novo deploy ou teste pesado foi iniciado nesta retomada. [Recibo consolidado](../qa/levantamento-tecnico-2026-11-30/fechamento-codigo-producao.json). O próximo trabalho funcional do plano depende de conteúdo (LG03), mantendo Arquipélago/LG10 por último. A staging pertence à frente Famílias e Escolas ainda em execução; sua preservação e o espelhamento posterior dos certificados ficam registrados separadamente.
 
 
 
-**Gates finais — 19:07 UTC:** 7df4bdde26c57ab1e47dc51ff812861b38bdfdd7, [11 dirigidos aprovados](https://github.com/informach/sistema-zero/actions/runs/46486117723), [13 oficiais, 12 aprovados e bateria geral em andamento, sem falhas](https://github.com/informach/sistema-zero/actions/runs/46486127675), [configuração aprovada sem mudanças](https://github.com/informach/sistema-zero/actions/runs/46486127665) e [equivalência aprovada](https://github.com/informach/sistema-zero/actions/runs/46486127946). Fonte congelada durante a execução; nenhuma promoção CT03 iniciada.
+**Estado atual — 30/11/2026:** CT01–CT05 e o código novo dos certificados estão em produção. A [PR307](https://github.com/informach/sistema-zero/pull/307) foi integrada em `d726d4cd4b6d3e379eab9fb0557f6d479922dfb7`, com árvore idêntica à candidata51b aprovada em 13/13 grupos oficiais, 11/11 dirigidos, configuração e equivalência. As três ondas canônicas passaram: [Gateway](https://github.com/informach/sistema-zero/actions/runs/46511036507), [Members/Auth e Comunidade/Kids](https://github.com/informach/sistema-zero/actions/runs/46512190949), [Admin por último](https://github.com/informach/sistema-zero/actions/runs/46515498240). Os seis serviços novos estão saudáveis e os seis predecessores foram retirados. Há um único escritor novo ativo; leitores históricos permitem abrir e recuperar materiais anteriores.
 
-**Estado técnico — 30/11/2026, 18:22 UTC.** CT01, CT02, CT04 e CT05 estão em produção, com aceite de aluno concluído, apelido restaurado, exemplos restritos e campanhas preservadas. **CT03 ainda não foi implantada.**
+Campanhas preservadas: 119 arquivos idênticos e dois arquivos compartilhados com acréscimos exclusivos dos certificados, sem remoções. Funnel e Referrals continuam na fonte comercial5400ea1d. Jornada permanece na versão4 e a distribuição Python6c99885a… continua única e inalterada. O [aceite publicado](../qa/levantamento-tecnico-2026-11-30/ct03-certificados-aceite-publicado.json) confirmou as rotas novas, a recusa de modelos inexistentes e os três exemplos restritos à equipe.
 
-**Correção SQL qualificada na [rodada 46481708770](https://github.com/informach/sistema-zero/actions/runs/46481708770), SUCCESS nos três jobs.** Formato exato e tipos Members aprovados. Members HTTP: 2493 casos aprovados, zero falhas, entre 3287 selecionados; Members/Postgres: 563 aprovados, zero falhas, entre 669 selecionados. Os contratos de banco usam ambientes próprios. Pensa com API/Postgres/navegador, bancos seguintes do CI e Auth/admissão também passaram. O [typecheck global da rodada 800](https://github.com/informach/sistema-zero/actions/runs/46480027685) terminou: 50 pacotes aprovados, e três erros de tipos nas fixtures Core. A correção usa as referências tipadas e exige a presença da fixture editada, sem casts nem alteração das asserções. [QA857 do Core](https://github.com/informach/sistema-zero/actions/runs/46485732947): testes de referência e typecheck completo aprovados; formato dos dois imports aplicado. A fonte 7df repete os gates completos.
+**Primeiro curso: Frustrações.** Já publicado em produção com **1 hora**, o fundo enviado pela usuária, Helena pela empresa e Vivianne Lima C. Moura como ministrante, formação e CRP. Somente o bloco do certificado foi alterado; vídeos, demais blocos, seções e metadados foram preservados. Nenhuma emissão, revogação ou concessão de progresso foi realizada. [Recibo de produção](../qa/certificados-2026-11-30/primeiro-curso-producao.json). O [PDF com as URLs efetivamente publicadas](https://github.com/informach/sistema-zero/actions/runs/46519935012) passou no GitHub; a imagem foi conferida visualmente, com1hora e ambas as assinaturas legíveis.
 
-A consulta das cadeias reutiliza o classificador canônico do domínio, lendo a referência pequena do modelo ou somente o kind legado. A contraprova com o repositório anterior falha no caso esperado; o novo SQL reconhece modelos e legado e recusa referência inválida. A autoria SQL usa preparação canônica, HTTP real, prova e CAS; modelos do mesmo tipo publicam, o incompatível preserva a publicação anterior. Importação, repetição e reimportação conservam vídeos e trabalho. A fixture deriva a identidade da raiz efetivamente normalizada no arquivo. [Complemento do plano](2026-11-30-ct03-modelo-do-professor.md). Código qualificado equivalente à fonte local 9f088b982; o workflow temporário só existe na branch QA.
+**Pendente deste curso:** aplicar o mesmo ajuste na staging e reconciliar seus materiais canônicos. Members e Admin da staging ainda servem8ad59ead, anterior aos novos campos. A outra sessão está concluindo Famílias e Escolas nessa branch; sua entrega deve ser preservada. A sincronização automática de main para staging46510795544 encontrou conflito e não alterou a branch. Não copiar a produção por cima dessa frente nem mesclar os journals de migração sem reconciliação explícita. [Plano dos certificados](2026-11-30-certificados-producao.md).
 
-A fonte anterior a29 passou nos 11 grupos dirigidos, configuração sem mudanças, equivalência e 12/13 oficiais; o job geral parou nas duas fixtures SQL agora corrigidas. Pacotes web/serviços, Studio completo, fontes e exportadores já tinham passado nessa rodada. A nova fonte precisa repetir os gates completos. [CI anterior](https://github.com/informach/sistema-zero/actions/runs/46469941288).
+Toda instalação, teste, build, geração e renderização pesada permanece no GitHub. A aba original do Pinta foi preservada. LG03 e demais conteúdos ficam na fase final; LG10/Arquipélago permanece por último.
 
-Permanecem comprovados autoria integral, modelo privado selado, conta, entrega imutável, migração/recuperação, arte e edição JavaScript/Python. Host 2/2, runtime 19/19, recuperação 3/3, viewer Admin e dois percursos completos da aula passaram. Escritor parcial retirado e armazenamento explícito da aula exigido mesmo com perfil global ativo. Python conserva a distribuição exata 6c99885a… já publicada, uma release ativa.
+**Segundo curso: Transformando o vilão em aliado.** Publicado e verificado em produção com **2 horas**, Júlio Felipe pela Informach e Helena Oliveira como ministrante, formação Engenheira de software. Fundo corrigido a pedido da usuária com referências oficiais de Helena/Dedé e tela adaptada de uma captura real do Estúdio/Farol; PDF aprovado no GitHub46533824241 e inspecionado visualmente. Curso e aula comparados integralmente: somente carga e certificado alterados; vídeos, presente e demais conteúdos preservados. [Recibo](../qa/certificados-2026-11-30/vilao-producao.json). Staging dos dois certificados aguarda a conclusão da outra sessão, confirmada pela usuária; produção está concluída.
 
-As duas URLs do Members foram provisionadas com skipDeploys/preserve em produção e staging, sem implantação. [Produção](../qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json), [staging](../qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json), [aceite CT01/CT04](../qa/levantamento-tecnico-2026-11-30/ct01-ct04-aceite-producao.json).
-
-**Restam:** aprovar 11 dirigidos + 13 oficiais + configuração na nova fonte; merge protegido com prova fresca dos 19 gatilhos desligados; três ondas canônicas — Gateway, Members/Auth + Comunidade/Kids, Admin/escritor por último — e conferência de fontes, predecessores, rotas e recibos. A nova bateria integral pode rodar em paralelo à checagem antecipada de tipos, mantendo ambas concluídas antes do merge. Toda carga pesada no GitHub; nenhuma aula real ou concessão de progresso alterada; aba original do Pinta preservada. LG03/conteúdo ao final e LG10/Arquipélago por último.
+**Certificado emitido: carga corrigida.** O registro apontado pela usuária guardava1hora por ter sido emitido antes da edição do curso. Corrigido somente seu snapshot para2horas, preservando série/datas/demais campos; validação pública confirmou2horas. Nenhum outro ativo do curso permanece com1hora. [Recibo](../qa/certificados-2026-11-30/vilao-carga-corrigida.json).
 
 <!-- /current-technical-state -->
 
@@ -45,7 +43,7 @@ A ausência de um commit na main não basta para declarar ausência de funcional
 | --- | --- | --- | --- |
 | CT01 — publicado e aceito | Criança editar o apelido público | Publicado em 385ea6a9a; renovação de sessão e preservação do nome privado; CI 13/13 | Aceite Kids concluído em 30/11: edição, recarga e restauração do apelido |
 | CT02 — publicado | Gerador de voz com concorrência adequada | Concorrência 4 e lote 12 publicados; complemento PR306/main 6e5a593af, onda Admin 46361916726 | Conservar cache e retomada; sem produzir aulas |
-| CT03 — SQL qualificado; gates finais | Pinta regional nos blocos de aula | SQL, Members HTTP/Postgres completos, Pensa, demais bancos, Auth e tipos Members aprovados em QA817; tipos globais em paralelo | Nova fonte com 11+13/config; merge protegido, três ondas e aceite técnico publicado |
+| CT03 — publicado e aceito | Pinta regional nos blocos de aula | Fonte d726d4cd; 13 oficiais e 11 dirigidos aprovados, três ondas concluídas e seis predecessores retirados | Conservar o escritor único novo e os leitores históricos; conteúdo e Arquipélago aguardam a fase final |
 | CT04 — publicado para equipe e aceito | Exemplos grandes atuais para a equipe | Origem ativa em Community/Kids 385ea6a9a; equipe HEAD 200, anônimo 401 e aluno autenticado 404 nos três arquivos | Conservar restrição de equipe; curadoria e abertura ao aluno são conteúdo futuro |
 | CT05 — publicado | Medidor canônico de texturas | Publicado em 385ea6a9a com artefato fe7d6802 qualificado por 95 s no GitHub; cobertura completa de 4/4 texturas e 83.888.132 bytes lógicos ao final | Conservar limites: cobertura desconhecida não aprova; resultado lógico final não é pico, VRAM física ou promessa de desempenho geral |
 
@@ -74,7 +72,7 @@ Não basta retirar a recusa do teste ou trocar o armazenamento por outro. O host
 - [x] Exercitar conflito entre abas, falhas de gravação, página antiga e recuperação, preservando rascunhos e entregas existentes.
 - [x] Provar por fixtures técnicas criar/abrir → editar → salvar na conta → reabrir → entregar → retomar. Não editar aulas reais nem conceder progresso.
 - [x] Atualizar os testes que hoje documentam a recusa somente após a integração completa; manter contraprovas de documentos incompatíveis.
-- [ ] Executar CI, integrar, publicar e registrar aceite técnico. Publicar aulas que usem a capacidade continua na LG03, ao final.
+- [x] Executar CI, integrar, publicar e registrar aceite técnico. Publicar aulas que usem a capacidade continua na LG03, ao final.
 
 ## CT04 e CT05 — concluir a entrega técnica dos exemplos
 
@@ -99,16 +97,16 @@ Não basta retirar a recusa do teste ou trocar o armazenamento por outro. O host
 | Salvamento do Studio | Caminho regional/manifesto selado implementado e qualificado nas LG04/LG05 | Manter leitor, escritor e reabertura já entregues; distinguir o bloco de aula CT03 |
 | Nuvem e recuperação do Pinta | Gravador causal único e formatos novos entregues pela LG05 | Preservar dados, recuperação e permissões; não restaurar o gravador substituído |
 | Criação de mapas no Pinta | Oficina e editor regional existentes | Preservar os modos focal e avançado; a integração regional de aula continua em CT03 |
-| Mundo gigante do Pinta | Funciona na oficina livre; recusa permanece no bloco da aula | **CT03 — implementar integração faltante** |
+| Mundo gigante do Pinta | Documento regional completo integrado no bloco da aula pela CT03; autoria, conta, entrega, recuperação e destinos qualificados | **CT03 concluída em produção**; criar/publicar aulas permanece na fase de conteúdo |
 | Formatos e motores do Pinta | Regras/projeções e destinos entregues na LG05 | Preservar compatibilidade; tetos e formatos não implicam capacidades ilimitadas |
 | Molda Cenários 3D | Aberto aos alunos com Molda e qualificado em JS/Python pela LG06 | Conservar regra; Arquipélago continua restrito à equipe |
 | Histórico/publicação dos cenários | Percursos da LG06 concluídos, incluindo conta/reabertura/retrato | Conservar recibos; autoria do mundo do Arquipélago é uma entrega de conteúdo separada |
 | Mundos grandes no jogo | Exemplos atuais qualificados por simulação na LG09 | **CT04 — entrega técnica para equipe; CT05 — medidor**. Ampliações e curadoria ficam para o final |
 | Arquipélago Faísca | Mundo ainda não está pronto para integração, conforme a usuária | **LG10 por último**, após construção e validação |
 | Aulas e guias | Publicações seletivas já feitas; aulas restantes dependem de conteúdo | **LG03 na fase final**, sem bloquear código |
-| Identidade e privacidade | Regras de nome privado/certificado existem; edição do apelido posterior ficou na staging | **CT01 — integrar e promover**, sem alterar as regras de privacidade |
+| Identidade e privacidade | Edição do apelido integrada e publicada com renovação de sessão; nome privado/certificado preservados | **CT01 concluída e aceita em produção** |
 | Mural | Atualização do mesmo post/link entregue nas LG01/LG04/LG05 | Preservar publicação e vínculo; sem uma nova fila de liberação |
-| Retomada das aulas | Fluxos existentes integram o recorte; o Pinta regional da aula está fora desse percurso | Preservar os rascunhos existentes ao implementar **CT03** |
+| Retomada das aulas | CT03 integra documento completo, conta, entrega/revisão e retomada; provas de concorrência e recuperação aprovadas | **CT03 concluída em produção**; preservar rascunhos e leitores históricos |
 | Experiência dos responsáveis | Compra/presente e autorização são regras do produto; campanhas tiveram promoções próprias | Preservar campanhas e limites do responsável, sem confundir novas ofertas/conteúdos com integração de código |
 | Operação e qualidade | Gates e promoções das LG encerradas têm recibos; nem toda observação residual ficou mapeada | Exigir código → qualificação → implantação → aceite por CT, sem generalizar um lote encerrado para todas as funcionalidades |
 
@@ -131,7 +129,7 @@ Cada CT só conclui quando sua implementação está integrada à fonte qualific
 
 Toda carga pesada fica no GitHub. A estação local serve para edição, Git, consultas leves e leitura de recibos. As abas originais do Pinta permanecem preservadas.
 
-## Execução em andamento
+## Histórico da execução concluída
 
 ### CT01/CT02 — primeira onda
 
@@ -244,4 +242,4 @@ Consulta de produção em 02:33 UTC: staged=null, deployments de Community/Kids,
 
 ## Publicação de 30/11/2026
 
-Onda [46349972183](https://github.com/informach/sistema-zero/actions/runs/46349972183) concluída na fonte 385ea6a9a: os cinco serviços selecionados estão SUCCESS, a versão publicada da Jornada permaneceu 4 e as campanhas não tiveram seus deployments alterados. [Recibo de produção e aceite leve](../qa/levantamento-tecnico-2026-11-30/ct01-ct02-ct04-ct05-production.json). A correção adicional da voz foi publicada pelo PR306, onda 46361916726; CT03 continua no ramo de implementação.
+Onda [46349972183](https://github.com/informach/sistema-zero/actions/runs/46349972183) concluída na fonte 385ea6a9a: os cinco serviços selecionados estão SUCCESS, a versão publicada da Jornada permaneceu 4 e as campanhas não tiveram seus deployments alterados. [Recibo de produção e aceite leve](../qa/levantamento-tecnico-2026-11-30/ct01-ct02-ct04-ct05-production.json). A correção adicional da voz foi publicada pelo PR306, onda46361916726. CT03 foi concluída posteriormente pela PR307 e suas três ondas, conforme o estado vigente e o recibo de fechamento.

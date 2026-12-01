@@ -7,10 +7,12 @@ import {
   CertificateGateNotIssuedError,
   LessonComingSoonError,
   LessonNotFoundError,
+  MoldaGateNotSubmittedError,
   PintaGateNotSubmittedError,
   QuizGateNotPassedError,
   StudioGateNotSubmittedError,
 } from '../../domain/course/course.errors'
+import { isSubmissionBlockKind } from '../../domain/course/lesson-block'
 import { LearningGateError, SectionGateError } from '../../domain/learning/learning.errors'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
@@ -82,7 +84,7 @@ export class MarkLessonCompleteService {
         ),
         this.studioSubmissions.summarizeByBlockIds(
           userId,
-          lesson.blocks.filter((b) => b.kind === 'studio' || b.kind === 'pinta').map((b) => b.id),
+          lesson.blocks.filter((b) => isSubmissionBlockKind(b.kind)).map((b) => b.id),
         ),
         // Aula sem critério de seção (layout antigo) julga o certificado bloco a bloco.
         this.learning.sections.certificateIssued(userId, lesson),
@@ -116,6 +118,7 @@ export class MarkLessonCompleteService {
           quizState: { passed: quizStates.get(b.id)?.everPassed ?? false },
           studioState: { submitted: studioStates.has(b.id) },
           pintaState: { submitted: studioStates.has(b.id) },
+          moldaState: { submitted: studioStates.has(b.id) },
           certificateState: { issued: certificateIssued },
         })),
       })
@@ -136,6 +139,8 @@ export class MarkLessonCompleteService {
             throw new StudioGateNotSubmittedError()
           case 'PINTA_GATE_NOT_SUBMITTED':
             throw new PintaGateNotSubmittedError()
+          case 'MOLDA_GATE_NOT_SUBMITTED':
+            throw new MoldaGateNotSubmittedError()
           case 'CERTIFICATE_GATE_NOT_ISSUED':
             throw new CertificateGateNotIssuedError()
         }

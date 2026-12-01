@@ -268,8 +268,12 @@ describe('o desenho veste o elenco', () => {
     for (const cast of BORDAS) expect(isSceneCast(cast)).toBe(true)
     // A `stage-size` também é abstrata: ela mostra a página e o viewport, sem personagem ou cenário.
     // As demais exceções são `entity-state` (torres), `frames`/`onion-skin`/`sheet-vs-sprite` (nave
-    // do ateliê) e as cenas que desenham só instrumentos.
-    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(39)
+    // do ateliê) e as cenas que desenham só instrumentos. O escudo temporário, o tiro triplo e o
+    // inimigo que atira (28/11/2026) desenham a nave e as pedras; o chefão com resistência e a troca
+    // de arma (28/11/2026), a nave e o chefão ou a pedra. A folha de quadros do Meu Jeito
+    // (29/11/2026) desenha a nave de antes (o herói); a nave nova é o desenho da criança.
+    // A aparência e a regra (Aula 1) e a versão publicada (Aula 8) desenham a nave e a pedra.
+    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(47)
   })
 
   test('⚠️⚠️ a tabela SCENE_ROLES é EXATAMENTE o que cada palco desenha', () => {
@@ -314,7 +318,8 @@ describe('o desenho veste o elenco', () => {
         falhas.push(`${arquivo} ${f}`)
     }
     expect(falhas).toEqual([])
-    // Os elencos customizados atuais cobrem os três cenários dos cursos.
+    // A produção conserva os manifestos atuais, inclusive as cenas antigas de Meu Jeito.
+    // As cenas novas ficam disponíveis sem publicar a reescrita do curso.
     const mundos = new Set(
       USOS.map((u) => sceneCenario(u.activity.cast, u.activity.scene, u.activity.cenario)),
     )

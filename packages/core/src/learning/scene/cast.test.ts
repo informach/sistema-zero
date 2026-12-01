@@ -296,8 +296,12 @@ describe('a figura do elenco: o desenho segue o nome', () => {
     // O CONTEÚDO é conferido pelo desenho (a varredura do member-shell); aqui, a contagem.
     // ⚠️ Mudou de propósito (lote 5 do Raio-X): a `entity-state` desenha TORRES, e não o elenco (G6);
     // `frames`, `onion-skin` e `sheet-vs-sprite` desenham a nave do ateliê (G4); a `diagonal` e a
-    // `tilemap` ganharam o personagem (G5).
-    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(39)
+    // `tilemap` ganharam o personagem (G5). O escudo temporário, o tiro triplo e o inimigo que atira
+    // (28/11/2026) desenham a nave e as pedras; o chefão com resistência e a troca de arma
+    // (28/11/2026), a nave e o chefão ou a pedra. A folha de quadros do Meu Jeito (29/11/2026)
+    // desenha a nave de antes (o herói); a nave nova é o desenho da criança.
+    // A aparência e a regra (Aula 1) e a versão publicada (Aula 8) desenham a nave e a pedra.
+    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(47)
   })
 
   test('um espaço no fim do nome não entra na frase', () => {

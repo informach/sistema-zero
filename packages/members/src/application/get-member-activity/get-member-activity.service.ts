@@ -59,7 +59,11 @@ export class GetMemberActivityService {
       })),
       ...submissions.map((s) => ({
         kind:
-          s.blockKind === 'pinta' ? ('pinta_submission' as const) : ('studio_submission' as const),
+          s.blockKind === 'pinta'
+            ? ('pinta_submission' as const)
+            : s.blockKind === 'molda'
+              ? ('molda_submission' as const)
+              : ('studio_submission' as const),
         at: s.submittedAt.toISOString(),
         lessonId: s.lessonId,
         lessonTitle: s.lessonTitle,

@@ -15,8 +15,13 @@ export interface CreationToolUsage {
   lastActivityAt: string | null
 }
 export interface MoldaUsage {
-  /** Criações vivas na nuvem (modelos, texturas e céus). O Molda não tem bloco de aula. */
+  /** Criações vivas na nuvem (modelos, texturas e céus). */
   creations: number
+  /**
+   * Entregas de bloco `molda` (o bloco de aula de 29/11/2026), como as do Pinta. OPCIONAL: um
+   * members anterior ao campo não o manda, e o cartão mostra só as criações.
+   */
+  deliveries?: number
   lastActivityAt: string | null
 }
 export interface ClubeUsage {

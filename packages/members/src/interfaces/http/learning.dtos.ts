@@ -20,6 +20,27 @@ import {
   CABIN_PIECES,
   CABIN_RULES,
   CHEST_RULES,
+  ENEMY_FIRE_ORIGINS,
+  ENEMY_FIRE_SHIP_XS,
+  JEITO_APARENCIA_CENARIOS,
+  JEITO_APARENCIA_METAS,
+  JEITO_APARENCIA_NAVES,
+  JEITO_APARENCIA_TITULOS,
+  JEITO_CAMADAS_FORMAS,
+  JEITO_CAMADAS_MUDANCAS,
+  JEITO_FOLHA_QPS,
+  JEITO_FOLHA_QUADROS,
+  JEITO_PEDRAS_CAIXAS,
+  JEITO_PEDRAS_NASCER,
+  JEITO_PEDRAS_QPS,
+  JEITO_PIXEL_TAMANHOS,
+  JEITO_PUBLICADA_FRASES,
+  JEITO_QUADROS_FPS,
+  JEITO_QUADROS_QUADRO2,
+  JEITO_VETOR_CONTORNOS,
+  JEITO_VETOR_NUMEROS,
+  JEITO_VETOR_PREENCHIMENTOS,
+  JEITO_VETOR_TAMANHOS,
   LIGHTHOUSE_POSITION,
   LIGHTHOUSE_WALK_PACES,
   LIGHTHOUSE_WALK_SPEEDS,
@@ -37,6 +58,7 @@ import {
   SEQUENCE_SYMBOLS,
   SETUP_LIMITS,
   SHEET_CROP_WIDTHS,
+  SPREAD_SHOT_DEVIATIONS,
   SYMMETRY_PIECES,
 } from '@sistemazero/core/learning/scene'
 import { getSchemaValidator, t } from 'elysia'
@@ -98,6 +120,152 @@ const SceneActionSchema = t.Union([
   t.Object({ type: t.Literal('goal-op'), op: t.Union(SCORE_GOAL_OPS.map((op) => t.Literal(op))) }),
   t.Object({ type: t.Literal('goal-restart') }),
   t.Object({ type: t.Literal('goal-edit') }),
+  // O escudo temporário (Poder "Escudo temporário" do Construtor, 28/11/2026).
+  t.Object({ type: t.Literal('pick-shield') }),
+  t.Object({ type: t.Literal('tick-second') }),
+  t.Object({ type: t.Literal('next-rock') }),
+  // O tiro triplo (Poder "Tiro triplo" do Construtor, 28/11/2026).
+  t.Object({ type: t.Literal('spread-triple'), on: t.Boolean() }),
+  t.Object({
+    type: t.Literal('spread-deviation'),
+    deviation: t.Union(SPREAD_SHOT_DEVIATIONS.map((d) => t.Literal(d))),
+  }),
+  t.Object({ type: t.Literal('spread-fire') }),
+  t.Object({ type: t.Literal('spread-arrive') }),
+  // O inimigo que atira (Poder "Inimigo que atira" do Construtor, 28/11/2026).
+  t.Object({
+    type: t.Literal('enemy-origin'),
+    origin: t.Union(ENEMY_FIRE_ORIGINS.map((o) => t.Literal(o))),
+  }),
+  t.Object({
+    type: t.Literal('enemy-ship'),
+    x: t.Union(ENEMY_FIRE_SHIP_XS.map((x) => t.Literal(x))),
+  }),
+  t.Object({ type: t.Literal('enemy-tick') }),
+  t.Object({ type: t.Literal('enemy-next-shot') }),
+  t.Object({ type: t.Literal('enemy-restart') }),
+  // O chefão com resistência (Poder "Chefão com resistência" do Construtor, 28/11/2026).
+  t.Object({ type: t.Literal('boss-fire') }),
+  t.Object({ type: t.Literal('boss-guard'), on: t.Boolean() }),
+  t.Object({ type: t.Literal('boss-frame') }),
+  t.Object({ type: t.Literal('boss-restart') }),
+  // A troca de arma (Poder "Troca de arma" do Construtor, 28/11/2026).
+  t.Object({ type: t.Literal('weapon-pickup') }),
+  t.Object({ type: t.Literal('weapon-key-e') }),
+  t.Object({ type: t.Literal('weapon-fire') }),
+  t.Object({ type: t.Literal('weapon-new-match') }),
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito reescrito, 29/11/2026), uma linha por ação; as listas
+  // vêm do arquivo da cena no core (`jeito/<cena>.ts`). Cena nova: as ações dela AQUI, no fim do bloco.
+  // A folha de quadros da nave (Aula 6).
+  t.Object({ type: t.Literal('jeito-folha-simples') }),
+  t.Object({
+    type: t.Literal('jeito-folha-carregar'),
+    quadro: t.Union(JEITO_FOLHA_QUADROS.map((q) => t.Literal(q))),
+  }),
+  t.Object({ type: t.Literal('jeito-folha-animar'), on: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-folha-qps'),
+    qps: t.Union(JEITO_FOLHA_QPS.map((q) => t.Literal(q))),
+  }),
+  t.Object({ type: t.Literal('jeito-folha-caixa'), on: t.Boolean() }),
+  // A aparência e a regra (Aula 1).
+  t.Object({
+    type: t.Literal('jeito-aparencia-nave'),
+    nave: t.Union(JEITO_APARENCIA_NAVES.map((n) => t.Literal(n))),
+  }),
+  t.Object({
+    type: t.Literal('jeito-aparencia-cenario'),
+    cenario: t.Union(JEITO_APARENCIA_CENARIOS.map((c) => t.Literal(c))),
+  }),
+  t.Object({
+    type: t.Literal('jeito-aparencia-titulo'),
+    titulo: t.Union(JEITO_APARENCIA_TITULOS.map((titulo) => t.Literal(titulo))),
+  }),
+  t.Object({
+    type: t.Literal('jeito-aparencia-meta'),
+    meta: t.Union(JEITO_APARENCIA_METAS.map((m) => t.Literal(m))),
+  }),
+  t.Object({ type: t.Literal('jeito-aparencia-enter') }),
+  t.Object({ type: t.Literal('jeito-aparencia-acertar') }),
+  t.Object({ type: t.Literal('jeito-aparencia-batida') }),
+  t.Object({ type: t.Literal('jeito-aparencia-recomecar') }),
+  t.Object({ type: t.Literal('jeito-aparencia-caixa'), on: t.Boolean() }),
+  // A versão publicada (Aula 8).
+  t.Object({
+    type: t.Literal('jeito-publicada-frase'),
+    frase: t.Union(JEITO_PUBLICADA_FRASES.map((f) => t.Literal(f))),
+  }),
+  t.Object({ type: t.Literal('jeito-publicada-publicar') }),
+  t.Object({ type: t.Literal('jeito-publicada-enter') }),
+  t.Object({ type: t.Literal('jeito-publicada-acertar') }),
+  t.Object({ type: t.Literal('jeito-publicada-batida') }),
+  // A grade de pixels (Aula 2).
+  t.Object({ type: t.Literal('jeito-pixel-espelho'), on: t.Boolean() }),
+  t.Object({ type: t.Literal('jeito-pixel-pintar') }),
+  t.Object({ type: t.Literal('jeito-pixel-limpar') }),
+  t.Object({ type: t.Literal('jeito-pixel-borda'), buraco: t.Boolean() }),
+  t.Object({ type: t.Literal('jeito-pixel-balde') }),
+  t.Object({
+    type: t.Literal('jeito-pixel-tamanho'),
+    tamanho: t.Union(JEITO_PIXEL_TAMANHOS.map((v) => t.Literal(v))),
+  }),
+  // Os quadros da animação (Aula 3).
+  t.Object({
+    type: t.Literal('jeito-quadros-quadro2'),
+    quadro2: t.Union(JEITO_QUADROS_QUADRO2.map((v) => t.Literal(v))),
+  }),
+  t.Object({ type: t.Literal('jeito-quadros-tocar'), on: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-quadros-fps'),
+    fps: t.Union(JEITO_QUADROS_FPS.map((v) => t.Literal(v))),
+  }),
+  // As pedras que nascem animadas (Aula 7).
+  t.Object({
+    type: t.Literal('jeito-pedras-nascer'),
+    segundos: t.Union(JEITO_PEDRAS_NASCER.map((n) => t.Literal(n))),
+  }),
+  t.Object({ type: t.Literal('jeito-pedras-tempo') }),
+  t.Object({
+    type: t.Literal('jeito-pedras-qps'),
+    qps: t.Union(JEITO_PEDRAS_QPS.map((q) => t.Literal(q))),
+  }),
+  t.Object({ type: t.Literal('jeito-pedras-animar'), on: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-pedras-caixa'),
+    caixa: t.Union(JEITO_PEDRAS_CAIXAS.map((c) => t.Literal(c))),
+  }),
+  t.Object({ type: t.Literal('jeito-pedras-mostrar-caixa'), on: t.Boolean() }),
+  // A pedra de vetor (Aula 4).
+  t.Object({
+    type: t.Literal('jeito-vetor-ponto'),
+    ponto: t.Union(JEITO_VETOR_NUMEROS.map((p) => t.Literal(p))),
+  }),
+  t.Object({ type: t.Literal('jeito-vetor-curva'), on: t.Boolean() }),
+  t.Object({ type: t.Literal('jeito-vetor-caminho'), aberto: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-vetor-preenchimento'),
+    cor: t.Union(JEITO_VETOR_PREENCHIMENTOS.map((c) => t.Literal(c))),
+  }),
+  t.Object({
+    type: t.Literal('jeito-vetor-contorno'),
+    cor: t.Union(JEITO_VETOR_CONTORNOS.map((c) => t.Literal(c))),
+  }),
+  t.Object({
+    type: t.Literal('jeito-vetor-tamanho'),
+    tamanho: t.Union(JEITO_VETOR_TAMANHOS.map((n) => t.Literal(n))),
+  }),
+  // As camadas e o quadro 2 da pedra (Aula 5).
+  t.Object({
+    type: t.Literal('jeito-camadas-escolher'),
+    forma: t.Union(JEITO_CAMADAS_FORMAS.map((f) => t.Literal(f))),
+  }),
+  t.Object({ type: t.Literal('jeito-camadas-frente') }),
+  t.Object({ type: t.Literal('jeito-camadas-fundo') }),
+  t.Object({
+    type: t.Literal('jeito-camadas-quadro2'),
+    mudanca: t.Union(JEITO_CAMADAS_MUDANCAS.map((m) => t.Literal(m))),
+  }),
+  t.Object({ type: t.Literal('jeito-camadas-previa'), on: t.Boolean() }),
   t.Object({ type: t.Literal('remember-collection'), enabled: t.Boolean() }),
   t.Object({ type: t.Literal('collect-key') }),
   t.Object({ type: t.Literal('leave-key') }),

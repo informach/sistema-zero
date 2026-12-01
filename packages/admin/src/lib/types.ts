@@ -1,7 +1,7 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
-import type { InteractiveBlock } from '@sistemazero/core/learning'
+import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
 import type {
   QuizQuestionSpeech,
   SceneVozes,
@@ -229,6 +229,7 @@ export const MEMBER_ACTIVITY_KINDS = [
   'quiz_attempt',
   'studio_submission',
   'pinta_submission',
+  'molda_submission',
 ] as const
 export type MemberActivityKind = (typeof MEMBER_ACTIVITY_KINDS)[number]
 
@@ -533,6 +534,7 @@ export const LESSON_BLOCK_KINDS = [
   'materials',
   'gift',
   'purchase',
+  'molda',
 ] as const
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
 
@@ -565,6 +567,7 @@ export const LESSON_BLOCK_KIND_LABELS: Record<LessonBlockKind, string> = {
   materials: 'Materiais complementares',
   gift: 'Presente / bolsa',
   purchase: 'Compra / assinatura',
+  molda: 'Molda (modelo 3D)',
 }
 
 /** Poses que o balão de fala oferece (subconjunto do elenco do mascote). */
@@ -641,6 +644,28 @@ export interface QuizQuestion {
     | 'simbolos-ordem'
     | 'simbolos-fora'
     | 'simbolos-recomeca'
+    | 'escudo-protege'
+    | 'escudo-acabou'
+    | 'escudo-renova'
+    | 'escudo-sem-guarda'
+    | 'triplo-juntos'
+    | 'triplo-leque'
+    | 'triplo-um'
+    | 'triplo-grupos'
+    | 'inimigo-meio'
+    | 'inimigo-segue'
+    | 'inimigo-acerta'
+    | 'inimigo-limpeza'
+    | 'chefao-um-tiro'
+    | 'chefao-sem-retirada'
+    | 'chefao-sem-guarda'
+    | 'chefao-guarda'
+    | 'arma-trancada'
+    | 'arma-plasma'
+    | 'arma-reinicio'
+    | 'arma-placar'
+    // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
+    | JeitoPredictionScene
   prompt: string
   choices: { id: string; label: string }[]
   correctChoiceIds: string[]
@@ -774,6 +799,13 @@ export interface PintaBlock {
   artSlot?: import('@sistemazero/core/learning').PintaArtSlot
 }
 
+/**
+ * Bloco Molda (29/11/2026): a oficina 3D na aula. Sem documento autorado: só como começa (vazio ou
+ * um modelo pronto), o nome do modelo, a faixa de ferramentas, o teto de triângulos e a vaga de
+ * arte. Forma e régua no core (`moldaLessonBlockIssue`), a mesma que o members aplica.
+ */
+export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
+
 /** Os tipos de item que cabem num bloco de materiais complementares. */
 export const MATERIAL_ITEM_KINDS = ['file', 'image', 'text', 'link', 'video'] as const
 export type MaterialItemKind = (typeof MATERIAL_ITEM_KINDS)[number]
@@ -811,6 +843,7 @@ export type LessonBlockContent =
   | EbookBlock
   | StudioBlock
   | PintaBlock
+  | MoldaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock

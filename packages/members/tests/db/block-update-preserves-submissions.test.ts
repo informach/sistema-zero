@@ -263,4 +263,22 @@ describe.skipIf(!testDatabaseUrl)('updateBlock preserva as entregas (Postgres re
     expect(entrega).not.toBeNull()
     expect(entrega?.project).toMatchObject({ name: 'meu jogo' })
   })
+
+  test('molda: trocar o começo, a faixa ou o teto não toca a entrega do modelo', async () => {
+    const moldaV1 = { kind: 'molda', start: { kind: 'empty' }, modelName: 'peca' }
+    const blockId = await insereBloco(moldaV1, 'molda')
+    await insereEntrega(blockId)
+
+    await repo.updateBlock(blockId, 'molda', {
+      ...moldaV1,
+      start: { kind: 'template', templateId: 'nave' },
+      allowTools: 'basic',
+      maxTriangles: 100,
+    } as never)
+
+    const entrega = await leEntrega(blockId)
+    expect(entrega).not.toBeNull()
+    expect(entrega?.project).toMatchObject({ name: 'meu jogo' })
+    expect(entrega?.message).toBe('terminei!')
+  })
 })

@@ -15,14 +15,20 @@ import { DialogueBlockView } from './dialogue-block'
 import { SceneButton } from './exploration-stage'
 import { useLessonPlayer } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
+import { ArmaQuizScene } from './quiz-arma-scene'
 import { CabanaQuizScene } from './quiz-cabana-scene'
+import { ChefaoQuizScene } from './quiz-chefao-scene'
+import { EscudoQuizScene } from './quiz-escudo-scene'
 import { GardenQuizScene } from './quiz-garden-scene'
+import { InimigoQuizScene } from './quiz-inimigo-scene'
 import { IslandQuizScene } from './quiz-island-scene'
 import { JardimQuizScene } from './quiz-jardim-scene'
+import { JeitoQuizScene } from './quiz-jeito-scene'
 import { LighthouseQuizScene } from './quiz-lighthouse-scene'
 import { MoedasQuizScene } from './quiz-moedas-scene'
 import { PonteQuizScene } from './quiz-ponte-scene'
 import { SimbolosQuizScene } from './quiz-simbolos-scene'
+import { TriploQuizScene } from './quiz-triplo-scene'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 /** Same radio-card recipe as KidsQuiz; the approved prediction flow needs immediate feedback. */
 export function PredictionQuiz(props: {
@@ -336,6 +342,19 @@ function PredictionQuizSession({
             <CabanaQuizScene key={question.id} scene={question.predictionScene} result={checked} />
           ) : question.predictionScene.startsWith('moedas-') ? (
             <MoedasQuizScene key={question.id} scene={question.predictionScene} result={checked} />
+          ) : question.predictionScene.startsWith('escudo-') ? (
+            <EscudoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
+          ) : question.predictionScene.startsWith('triplo-') ? (
+            <TriploQuizScene key={question.id} scene={question.predictionScene} result={checked} />
+          ) : question.predictionScene.startsWith('inimigo-') ? (
+            <InimigoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
+          ) : question.predictionScene.startsWith('chefao-') ? (
+            <ChefaoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
+          ) : question.predictionScene.startsWith('arma-') ? (
+            <ArmaQuizScene key={question.id} scene={question.predictionScene} result={checked} />
+          ) : question.predictionScene.startsWith('jeito-') ? (
+            // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): o registro de `quiz-jeito-scene.tsx`.
+            <JeitoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
           ) : question.predictionScene.startsWith('jardim-') ? (
             <JardimQuizScene key={question.id} scene={question.predictionScene} result={checked} />
           ) : question.predictionScene.startsWith('island-') ? (

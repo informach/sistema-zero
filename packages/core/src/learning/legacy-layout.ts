@@ -22,7 +22,13 @@ export function isLegacyLessonLayout(
 /** Keep all material, with the original order within each group: watch, consult, create, quiz. */
 export function legacyLessonBlockOrder<T extends { kind: string }>(blocks: readonly T[]): T[] {
   const rank = (kind: string) =>
-    kind === 'video' ? 0 : kind === 'studio' || kind === 'pinta' ? 2 : kind === 'quiz' ? 3 : 1
+    kind === 'video'
+      ? 0
+      : kind === 'studio' || kind === 'pinta' || kind === 'molda'
+        ? 2
+        : kind === 'quiz'
+          ? 3
+          : 1
   return [...blocks].sort((a, b) => rank(a.kind) - rank(b.kind))
 }
 
@@ -43,7 +49,9 @@ export function legacyLessonSections(
   const ordered = legacyLessonBlockOrder(blocks)
   const activity = ordered.filter((b) => b.kind !== 'quiz')
   const quizzes = ordered.filter((b) => b.kind === 'quiz')
-  const workspace = activity.find((b) => b.kind === 'studio' || b.kind === 'pinta')
+  const workspace = activity.find(
+    (b) => b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda',
+  )
   const first = {
     ...defaultLessonSection(
       lessonId,

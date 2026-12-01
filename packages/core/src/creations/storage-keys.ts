@@ -9,9 +9,16 @@
  * Espelho de `CREATION_TOOLS` do members (`molda` = a oficina 3D, 04/09/2026). `lesson-studio` e
  * `lesson-pinta` (10/10/2026) são os rascunhos do Estúdio e do Pinta DENTRO da fase, um item por
  * bloco (`itemId` = id do bloco): ferramentas à parte para não aparecerem em "Meus jogos", na
- * galeria de entrega nem no portão de produto.
+ * galeria de entrega nem no portão de produto. `lesson-molda` (29/11/2026) é o mesmo para o bloco
+ * de Molda.
  */
-export type CreationStorageTool = 'studio' | 'pinta' | 'molda' | 'lesson-studio' | 'lesson-pinta'
+export type CreationStorageTool =
+  | 'studio'
+  | 'pinta'
+  | 'molda'
+  | 'lesson-studio'
+  | 'lesson-pinta'
+  | 'lesson-molda'
 
 /**
  * O blob principal (o item inteiro, ou o MANIFESTO quando há partes): imutável por revisão —

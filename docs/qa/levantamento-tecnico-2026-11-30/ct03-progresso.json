@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-30T18:22:50.570Z",
-  "activation": false,
+  "at": "2026-11-30T21:45:58.028Z",
+  "activation": true,
   "qualifiedBaseline": {
     "source": "99c90edc0b26be4255e0c071859f4c1574bbe1af",
     "run": 46451875277,
@@ -20,25 +20,25 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "9f088b9828566afcaef1dfebfe0a1dd85b2824bf",
+    "source": "51b0729f318c9786701c3cb8e992974ab4472648",
     "branch": "feature/ct03-pinta-aulas-20261129",
-    "state": "Código equivalente ao QA817, exceto workflow temporário excluído. SQL, HTTP, Postgres e tipos Members aprovados; checagem global antecipada em paralelo. Nova fonte repetirá 11/13/configuração; sem ativação."
+    "state": "PRODUCTION_COMPLETE: 13official/11directed/config/equivalence approved; protected merge and three canonical waves passed; published acceptance saved."
   },
   "remaining": [
-    "Concluir tipos globais antecipados e aprovar 11 grupos dirigidos, 13 oficiais e configuração na fonte final exata.",
-    "Merge protegido com 19 gatilhos desligados; três ondas canônicas Gateway, serviços/comunidades e Admin por último.",
-    "Conferir fontes, retirada dos predecessores, rotas, aceite técnico publicado e documentos finais."
+    "First certificate course: production published1h and onlycertificatechanged; final realCDN PDF preview onGitHub.",
+    "Same course staging pending compatible deployed code from other active Families/Schools front; preserve their work.",
+    "LG03 content final; LG10 Arquipelago last."
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
     "originalPintaTab": "Preserved",
-    "realContent": "Not changed"
+    "realContent": "Only user-authorized existing Frustracoes certificate block changed after production code deploy; no progress or issuance changes."
   },
   "continuity": {
     "cases": 39,
     "postgres": 18,
     "counterproof": "Old implementation: two normal paths pass, two origin-guard cases fail with 200 instead of 400. Current implementation passes all four and legacy regressions.",
-    "remaining": "Image/regional material import implemented and qualified in nine basic groups and19 runtime browser cases; final-source full regression and production acceptance remain."
+    "remaining": "Final11/13/config and production acceptance complete; all historical milestones retained below."
   },
   "modelSealMilestone": {
     "source": "bc8c13d5f2f0c865b952e7807318e6a94843aa89",
@@ -439,5 +439,20 @@
     "change": "Preserve originalstorageoptions forlessonDocument; only ordinaryworkshop resolvesprofilefallback",
     "proof": "Newisolatedglobalprofiletest, oldbb3counterproof andpositivefullroot/workshop suitependingremoteQA",
     "production": false
+  },
+  "finalSourceGates": {
+    "source": "51b0729f318c9786701c3cb8e992974ab4472648",
+    "directed": 46499237520,
+    "official": 46499252151,
+    "configuration": 46499252037,
+    "equivalence": 46499252010
+  },
+  "production": {
+    "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+    "pr": 307,
+    "waves": [46511036507, 46512190949, 46515498240],
+    "allSixServicesSuccess": true,
+    "allSixPredecessorsRemoved": true,
+    "receipt": "ct03-certificados-aceite-publicado.json"
   }
 }

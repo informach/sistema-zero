@@ -254,7 +254,9 @@ describe('entrega nativa completa nas vagas de arte', () => {
       { viewerId: f.userId, request: f.request },
     )
     expect(out.failed).toBe(false)
-    expect(out.slots[0]?.image?.id).toBe(f.root.id)
+    const image = out.slots[0]?.image
+    if (!image || image.kind === 'model3d') throw Error('Desenho integral esperado')
+    expect(image.id).toBe(f.root.id)
     expect(out.slots[0]?.image?.dataUrl).toStartWith('data:image/svg+xml')
     expect(f.requests).toEqual([f.slot.document.downloadUrl])
     expect(partial).toBe(0)

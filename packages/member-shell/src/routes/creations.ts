@@ -75,7 +75,7 @@ const PartHash = z.string().regex(/^[a-f0-9]{64}$/)
  * Espelho de `CREATION_TOOLS` do members (`molda` = a oficina 3D, 04/09/2026; `lesson-*` = o
  * rascunho do Estúdio/Pinta dentro da aula, um item por bloco, 10/10/2026).
  */
-const Tool = z.enum(['studio', 'pinta', 'molda', 'lesson-studio', 'lesson-pinta'])
+const Tool = z.enum(['studio', 'pinta', 'molda', 'lesson-studio', 'lesson-pinta', 'lesson-molda'])
 type ToolName = z.infer<typeof Tool>
 /** O documento é um projeto do Estúdio (conferido no commit): o livre e o da aula. */
 const isStudioFormat = (tool: ToolName) => tool === 'studio' || tool === 'lesson-studio'
@@ -321,7 +321,9 @@ export function createCreationsRoutes(deps: {
     const itemId = ItemId.safeParse(raw.itemId)
     if (!tool.success || !itemId.success) return null
     if (
-      (tool.data === 'lesson-studio' || tool.data === 'lesson-pinta') &&
+      (tool.data === 'lesson-studio' ||
+        tool.data === 'lesson-pinta' ||
+        tool.data === 'lesson-molda') &&
       !LessonBlockId.safeParse(itemId.data).success
     )
       return null

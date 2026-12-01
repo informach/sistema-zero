@@ -20,20 +20,42 @@ import {
 const ROOT = join(import.meta.dir, '..', '..')
 const read = (relative: string) => readFileSync(join(ROOT, relative), 'utf8')
 const MIGRATIONS = 'members/src/infrastructure/persistence/drizzle/migrations'
+/** Os literais de um union de tipo (`export type X = 'a' | 'b'`), em uma linha ou quebrado pelo Biome. */
+const unionOf = (source: string, name: string) =>
+  [
+    ...(
+      new RegExp(`export type ${name} =([^;]*?)\\n\\n`).exec(`${source}\n\n`)?.[1] ?? ''
+    ).matchAll(/'([^']+)'/g),
+  ].map((match) => match[1])
+/** Os literais do `z.enum([...])` da ferramenta, em uma linha ou quebrado pelo Biome. */
+const toolEnumOf = (source: string) =>
+  [...(/const Tool = z\.enum\(\[([^\]]*)\]\)/.exec(source)?.[1] ?? '').matchAll(/'([^']+)'/g)].map(
+    (match) => match[1],
+  )
 
 describe('a tool `molda` no members (fonte)', () => {
   test('a lista só cresce no FIM (o enum do Postgres) e o Molda exige o produto `molda`', () => {
-    // `lesson-*` (10/10/2026): os rascunhos do Estúdio e do Pinta dentro da aula.
-    expect(CREATION_TOOLS).toEqual(['studio', 'pinta', 'molda', 'lesson-studio', 'lesson-pinta'])
+    // `lesson-*` (10/10/2026): os rascunhos do Estúdio e do Pinta dentro da aula; `lesson-molda`
+    // (01/12/2026, migration oficial 0178 sobre main) o do bloco de Molda.
+    expect(CREATION_TOOLS).toEqual([
+      'studio',
+      'pinta',
+      'molda',
+      'lesson-studio',
+      'lesson-pinta',
+      'lesson-molda',
+    ])
     expect(CREATION_ACCESS_REF.molda).toBe('molda')
     expect(Object.keys(emptyCountByTool())).toEqual([...CREATION_TOOLS])
   })
 
-  test('schema, DTO e migrations 0072/0100 com ADD VALUE IF NOT EXISTS (no journal)', () => {
+  test('schema, DTO e migrations oficiais preservam os valores e o journal', () => {
     const schema = read('members/src/infrastructure/persistence/drizzle/schema.ts')
     const enumText = /members\.enum\('creation_tool', \[([^\]]*)\]\)/.exec(schema)?.[1] ?? ''
+    // Só os literais: o array pode ter comentário entre os valores.
     expect(
       enumText
+        .replace(/\/\/[^\n]*/g, '')
         .split(',')
         .map((v) => v.trim().replace(/'/g, ''))
         .filter(Boolean),
@@ -47,6 +69,9 @@ describe('a tool `molda` no members (fonte)', () => {
     expect(dosRascunhos).toContain(
       `ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-pinta';`,
     )
+    const doMolda = read(`${MIGRATIONS}/0178_molda_lesson.sql`)
+    expect(doMolda).toContain(`ALTER TYPE "members"."creation_tool" ADD VALUE 'lesson-molda';`)
+    expect(doMolda).toContain(`ALTER TYPE "members"."lesson_block_kind" ADD VALUE 'molda';`)
     const files = readdirSync(join(ROOT, MIGRATIONS)).filter((f) => f.endsWith('.sql'))
     const withMolda = files.filter((f) =>
       read(`${MIGRATIONS}/${f}`).includes(
@@ -62,6 +87,10 @@ describe('a tool `molda` no members (fonte)', () => {
     // `when` crescente: uma migration abaixo da marca d'água é PULADA em silêncio (03/08).
     const previous = journal.entries.find((e) => e.idx === 71)
     expect((entry?.when ?? 0) > (previous?.when ?? 0)).toBe(true)
+    const moldaEntry = journal.entries.find((e) => e.tag === '0178_molda_lesson')
+    const moldaPrevious = journal.entries.find((e) => e.idx === 177)
+    expect(moldaEntry?.idx).toBe(178)
+    expect((moldaEntry?.when ?? 0) > (moldaPrevious?.when ?? 0)).toBe(true)
   })
 
   test('cache de posse e contagem por ferramenta são DERIVADOS da lista (nada listado à mão)', () => {
@@ -86,19 +115,16 @@ describe('a tool `molda` no members (fonte)', () => {
 
 describe('os espelhos fora do members', () => {
   test('core (chaves do R2), member-shell (BFF) e kids (fila) conhecem a tool', () => {
-    const uniao = CREATION_TOOLS.map((tool) => `'${tool}'`).join(' | ')
-    expect(read('core/src/creations/storage-keys.ts')).toContain(
-      `export type CreationStorageTool = ${uniao}`,
-    )
-    expect(read('member-shell/src/routes/creations.ts')).toContain(
-      `z.enum([${CREATION_TOOLS.map((tool) => `'${tool}'`).join(', ')}])`,
-    )
-    expect(read('member-shell/src/lib/types.ts')).toContain(
-      `export type CreationToolView = ${uniao}`,
-    )
-    expect(read('member-shell/src/lib/creations-cloud.ts')).toContain(
-      `export type CreationTool = ${uniao}`,
-    )
+    expect(unionOf(read('core/src/creations/storage-keys.ts'), 'CreationStorageTool')).toEqual([
+      ...CREATION_TOOLS,
+    ])
+    expect(toolEnumOf(read('member-shell/src/routes/creations.ts'))).toEqual([...CREATION_TOOLS])
+    expect(unionOf(read('member-shell/src/lib/types.ts'), 'CreationToolView')).toEqual([
+      ...CREATION_TOOLS,
+    ])
+    expect(unionOf(read('member-shell/src/lib/creations-cloud.ts'), 'CreationTool')).toEqual([
+      ...CREATION_TOOLS,
+    ])
   })
 
   test('o host do Molda liga a fila com a tool certa, o espelho e o selo; rota, proxy e prefixo embarcado', () => {
@@ -128,7 +154,7 @@ describe('o card do Molda no admin e o read-model de uso (06/09)', () => {
   test('o port do members usa a lista única (CreationTool) e o admin mapeia o sku molda ao cartão', () => {
     const port = read('members/src/domain/ports/tool-usage-repository.port.ts')
     expect(port).toContain('tool: CreationTool')
-    // As ENTREGAS seguem só studio|pinta (o Molda não tem bloco de aula); as CRIAÇÕES não.
+    // A entrega do Molda também participa; nenhum union fixo pode reduzir a lista canônica.
     expect(port).not.toContain("tool: 'studio' | 'pinta'")
     expect(read('members/src/application/tool-usage/get-member-tool-usage.service.ts')).toContain(
       "creationsUsageByUsers(learners, 'molda')",

@@ -1,3 +1,14 @@
+import { JEITO_PREDICTION_SCENE_IDS, type JeitoPredictionScene } from './scene/jeito/previsoes'
+
+// ⭐ As cenas de previsão de O Jogo do Meu Jeito (29/11/2026): a lista ÚNICA, lida pelo members, pelo
+// member-shell e pelo admin pelo `@sistemazero/core/learning`.
+export {
+  isJeitoPredictionScene,
+  JEITO_PREDICTION_SCENE_IDS,
+  JEITO_PREDICTION_SCENES,
+  type JeitoPredictionScene,
+} from './scene/jeito/previsoes'
+
 /** Same Markdown fields as the native lesson quiz; validated again by members on import. */
 export interface ManifestQuiz {
   kind: 'quiz'
@@ -31,6 +42,28 @@ export interface ManifestQuiz {
       | 'simbolos-ordem'
       | 'simbolos-fora'
       | 'simbolos-recomeca'
+      | 'escudo-protege'
+      | 'escudo-acabou'
+      | 'escudo-renova'
+      | 'escudo-sem-guarda'
+      | 'triplo-juntos'
+      | 'triplo-leque'
+      | 'triplo-um'
+      | 'triplo-grupos'
+      | 'inimigo-meio'
+      | 'inimigo-segue'
+      | 'inimigo-acerta'
+      | 'inimigo-limpeza'
+      | 'chefao-um-tiro'
+      | 'chefao-sem-retirada'
+      | 'chefao-sem-guarda'
+      | 'chefao-guarda'
+      | 'arma-trancada'
+      | 'arma-plasma'
+      | 'arma-reinicio'
+      | 'arma-placar'
+      // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista mora em `scene/jeito/previsoes.ts`.
+      | JeitoPredictionScene
     prompt: string
     choices: { id: string; label: string }[]
     correctChoiceIds: string[]
@@ -78,6 +111,27 @@ export function validatePredictionQuiz(
           'simbolos-ordem',
           'simbolos-fora',
           'simbolos-recomeca',
+          'escudo-protege',
+          'escudo-acabou',
+          'escudo-renova',
+          'escudo-sem-guarda',
+          'triplo-juntos',
+          'triplo-leque',
+          'triplo-um',
+          'triplo-grupos',
+          'inimigo-meio',
+          'inimigo-segue',
+          'inimigo-acerta',
+          'inimigo-limpeza',
+          'chefao-um-tiro',
+          'chefao-sem-retirada',
+          'chefao-sem-guarda',
+          'chefao-guarda',
+          'arma-trancada',
+          'arma-plasma',
+          'arma-reinicio',
+          'arma-placar',
+          ...JEITO_PREDICTION_SCENE_IDS,
         ].includes(q.predictionScene ?? ''),
     )
   )
@@ -134,6 +188,27 @@ export function isManifestQuiz(v: unknown): v is ManifestQuiz {
           'simbolos-ordem',
           'simbolos-fora',
           'simbolos-recomeca',
+          'escudo-protege',
+          'escudo-acabou',
+          'escudo-renova',
+          'escudo-sem-guarda',
+          'triplo-juntos',
+          'triplo-leque',
+          'triplo-um',
+          'triplo-grupos',
+          'inimigo-meio',
+          'inimigo-segue',
+          'inimigo-acerta',
+          'inimigo-limpeza',
+          'chefao-um-tiro',
+          'chefao-sem-retirada',
+          'chefao-sem-guarda',
+          'chefao-guarda',
+          'arma-trancada',
+          'arma-plasma',
+          'arma-reinicio',
+          'arma-placar',
+          ...JEITO_PREDICTION_SCENE_IDS,
         ].includes(q.predictionScene as string)) ||
       !Array.isArray(q.choices) ||
       q.choices.length < 2 ||

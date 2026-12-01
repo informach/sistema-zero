@@ -469,19 +469,29 @@ function LessonStudioBlockView({
       opening.signal.throwIfAborted()
       if (!opening.slots) return project
       let tooBig = false
+      let modelTooBig = false
       const prepared = await prepareLessonArt(project, opening.slots, {
         namespace: opening.namespace,
         signal: opening.signal,
-        onTooBig: () => (tooBig = true),
+        onTooBig: (name) => {
+          if (opening.slots?.some((slot) => slot.name === name && slot.image?.kind === 'model3d'))
+            modelTooBig = true
+          else tooBig = true
+        },
       })
       if (lessonArtRef.current !== opening)
         throw new DOMException('A abertura do projeto mudou.', 'AbortError')
       opening.signal.throwIfAborted()
       if (prepared.failed || tooBig) setArtNote(true)
+      if (modelTooBig) setModelNote('permanent')
       return prepared.project
     },
     [],
   )
+  // O modelo 3D de uma vaga (bloco de Molda) não chegou: o recado é outro (29/11/2026).
+  // O modelo 3D da vaga não entrou: passageiro (abrir de novo) ou definitivo (enviar outro no Molda).
+  const [modelNote, setModelNote] = useState<'temporary' | 'permanent' | null>(null)
+
   const [seed, setSeed] = useState<Project | null>(null)
   const lessonRuntime = useLessonRuntime({
     project: seed,
@@ -850,14 +860,20 @@ function LessonStudioBlockView({
         if (!active) return
         artOpening.slots = art.slots
         let tooBig = false
+        let modelTooBig = false
         const preparedArt = await prepareLessonArt(project, art.slots, {
           namespace: artOpening.namespace,
-          onTooBig: () => (tooBig = true),
+          onTooBig: (name) => {
+            if (art.slots.some((slot) => slot.name === name && slot.image?.kind === 'model3d'))
+              modelTooBig = true
+            else tooBig = true
+          },
           signal: admissionController.signal,
         })
         if (!active) return
         project = preparedArt.project
         setArtNote(art.failed || tooBig || preparedArt.failed)
+        setModelNote(modelTooBig ? 'permanent' : (art.failedModel ?? null))
       }
       if (admission && !resumeOffline)
         await confirmStudioLessonContext({
@@ -1461,6 +1477,11 @@ function LessonStudioBlockView({
       {artNote ? (
         <p role="status" className="text-sm text-muted-foreground">
           {estudio.desenhoNaoVeio}
+        </p>
+      ) : null}
+      {modelNote ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          {modelNote === 'permanent' ? estudio.modeloNaoServe : estudio.modeloNaoVeio}
         </p>
       ) : null}
 

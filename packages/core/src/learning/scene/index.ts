@@ -11,12 +11,14 @@ import { isSceneAudioUrl } from './audio-url'
 import { castText, isSceneCast, type SceneCast } from './cast'
 import { type SceneModel, sceneDefaultGoalIds, sceneGoalIds, sceneModel } from './catalog'
 import { isSceneCenario, type SceneCenarioId } from './cenario'
+import { JEITO_SCENE_IDS } from './jeito/ids'
 import { LAYERS_CAMADAS, SCENE_PILHAS, type ScenePilha, scenePilhaAceita } from './pilha'
 import {
   isCleanupPreset,
   isGameStatePreset,
   isOnceVsAlwaysPreset,
   isRandomPreset,
+  isScoreGoalPreset,
   isSpawnPreset,
   ONCE_GOALS_BY_PRESET,
   oncePreset,
@@ -44,6 +46,8 @@ export * from './engine'
 export * from './evaluate'
 export * from './garden'
 export * from './island-3d'
+// ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): o registro das cenas `jeito-*` e cada cena dele.
+export * from './jeito'
 // O núcleo do Iniciante 2D do lote 5 do Raio-X: as réguas da tecla, do laço, da ficha, da câmera,
 // do encosto, da recarga, da mira, da diagonal e do mapa escrito.
 export * from './nucleo'
@@ -205,6 +209,18 @@ export function isSceneSetup(value: unknown, scene: SceneId): value is SceneSetu
         'acceleration',
         // A meta do jogo (Nave, Dia 5, frente D, 02/11/2026).
         'score-goal',
+        // O Poder "Escudo temporário" do Construtor (Nave, 28/11/2026).
+        'timed-shield',
+        // O Poder "Tiro triplo" do Construtor (Nave, 28/11/2026).
+        'spread-shot',
+        // O Poder "Inimigo que atira" do Construtor (Nave, 28/11/2026).
+        'enemy-fire',
+        // O Poder "Chefão com resistência" do Construtor (Nave, 28/11/2026).
+        'boss-health',
+        // O Poder "Troca de arma" do Construtor (Nave, 28/11/2026).
+        'weapon-swap',
+        // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): todas em exploração livre.
+        ...JEITO_SCENE_IDS,
       ].includes(scene))
   )
     return false
@@ -220,7 +236,8 @@ export function isSceneSetup(value: unknown, scene: SceneId): value is SceneSetu
       (scene === 'random' && isRandomPreset(preset)) ||
       (scene === 'spawn' && isSpawnPreset(preset)) ||
       (scene === 'cleanup' && isCleanupPreset(preset)) ||
-      (scene === 'game-state' && isGameStatePreset(preset))
+      (scene === 'game-state' && isGameStatePreset(preset)) ||
+      (scene === 'score-goal' && isScoreGoalPreset(preset))
     )
   )
     return false
@@ -381,7 +398,24 @@ export function sceneActivityForReading(value: unknown): unknown {
  * cru: ele é o conteúdo de fábrica, e é contra ele que o professor escolhe a cena no admin.
  */
 export function sceneModelFor(activity: SceneActivity) {
-  const m = sceneModel(activity.scene)
+  const original = sceneModel(activity.scene)
+  const preset = activity.setup?.preset
+  const m =
+    activity.scene === 'score-goal' && isScoreGoalPreset(preset)
+      ? {
+          ...original,
+          success: `A placa da meta é fixa durante a partida. Com maior ou igual, chegar a ${preset.goal} já vale; com maior que, é preciso passar de ${preset.goal}.`,
+          goals: original.goals.map((g) => ({
+            ...g,
+            label:
+              g.id === 'igual-conta'
+                ? `Com maior ou igual, chegar a ${preset.goal} já deu a vitória`
+                : g.id === 'maior-pula'
+                  ? `Com maior que, o ${preset.goal} não deu a vitória; só o ${preset.goal + 1}`
+                  : g.label,
+          })),
+        }
+      : original
   if (!activity.cast)
     return activity.pilha === 'camadas'
       ? { ...m, hints: sceneHintsFor(activity) as unknown as SceneModel['hints'] }

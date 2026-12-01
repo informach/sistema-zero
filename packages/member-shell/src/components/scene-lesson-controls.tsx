@@ -8,20 +8,29 @@ import type {
   ScenePreset,
   SceneState,
 } from '@sistemazero/core/learning/scene'
-import { castText, oncePreset, SCENE_LIMITS } from '@sistemazero/core/learning/scene'
+import {
+  castText,
+  isJeitoSceneId,
+  type JeitoSceneId,
+  oncePreset,
+  SCENE_LIMITS,
+} from '@sistemazero/core/learning/scene'
 import { Ear } from 'lucide-react'
 import { SceneButton } from './exploration-stage'
 import { AtelieSceneControls } from './scene-atelie-controls'
 import { Escolha, Medida } from './scene-bench'
+import { BossHealthControls } from './scene-boss-health'
 import { CoinCounterControls } from './scene-coin-counter'
 import { CollectionMemoryControls } from './scene-collect-and-remember'
 import { CollisionPairControls } from './scene-collision-pair'
 import { CopyVsOriginalControls, PublishedCopyControls } from './scene-copies'
 import { CoreSceneControls } from './scene-core-controls'
 import { DinoNumbersControls } from './scene-dino-numbers-controls'
+import { EnemyFireControls } from './scene-enemy-fire'
 import { FixedVsReadControls } from './scene-fixed-vs-read'
 import { GardenLearningControls } from './scene-garden-learning'
 import { InvincibilityControls } from './scene-invincibility'
+import { TELAS_DO_JEITO } from './scene-jeito'
 import { LighthouseKeyControls } from './scene-lighthouse-key'
 import { LighthousePositionControls } from './scene-lighthouse-position'
 import { LighthouseWalkControls } from './scene-lighthouse-walk'
@@ -32,11 +41,14 @@ import { NumberLineControls } from './scene-number-line'
 import { OnceVsAlwaysControls } from './scene-once-vs-always'
 import { SameRulesControls } from './scene-same-rules'
 import { ScoreGoalControls } from './scene-score-goal'
+import { SpreadShotControls } from './scene-spread-shot'
 import { SymbolSequenceControls } from './scene-symbol-sequence'
 import { TimedBridgeControls } from './scene-timed-bridge'
+import { TimedShieldControls } from './scene-timed-shield'
 import { TwoClocksControls } from './scene-two-clocks'
 import { TwoPiecesControls } from './scene-two-pieces'
 import { UniqueNamesControls } from './scene-unique-names'
+import { WeaponSwapControls } from './scene-weapon-swap'
 
 /**
  * A BANCADA das cenas de aula: os controles de cada cena, fora do player.
@@ -142,6 +154,13 @@ export function LessonSceneControls({
       {m === 'copy-vs-original' && <CopyVsOriginalControls state={state} dispatch={dispatch} />}
       {m === 'published-copy' && <PublishedCopyControls state={state} dispatch={dispatch} />}
       {m === 'score-goal' && <ScoreGoalControls state={state} dispatch={dispatch} />}
+      {m === 'timed-shield' && <TimedShieldControls state={state} dispatch={dispatch} />}
+      {m === 'spread-shot' && <SpreadShotControls state={state} dispatch={dispatch} />}
+      {m === 'enemy-fire' && <EnemyFireControls state={state} dispatch={dispatch} />}
+      {m === 'boss-health' && <BossHealthControls state={state} dispatch={dispatch} />}
+      {m === 'weapon-swap' && <WeaponSwapControls state={state} dispatch={dispatch} />}
+      {/* ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): a bancada vem do registro. */}
+      {isJeitoSceneId(m) && <BancadaDoJeito scene={m} state={state} dispatch={dispatch} />}
       {m === 'same-rules-new-skin' && (
         <SameRulesControls state={state} dispatch={dispatch} onRunning={onRunning} />
       )}
@@ -340,4 +359,18 @@ export function LessonSceneControls({
       />
     </>
   )
+}
+
+/** A bancada de uma cena `jeito-*`, pelo registro (`scene-jeito.tsx`). */
+function BancadaDoJeito({
+  scene,
+  state,
+  dispatch,
+}: {
+  scene: JeitoSceneId
+  state: SceneState
+  dispatch: (action: SceneAction) => void
+}) {
+  const { Bancada } = TELAS_DO_JEITO[scene]
+  return <Bancada state={state} dispatch={dispatch} />
 }

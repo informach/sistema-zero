@@ -1,4 +1,5 @@
 import {
+  BOSS_HEALTH,
   BRIDGE_TIMER_PLACES,
   type BridgeTimerPlace,
   CABIN_PIECES,
@@ -8,6 +9,11 @@ import {
   CHEST_RULES,
   type ChestRule,
   COIN_COUNTER,
+  ENEMY_FIRE,
+  ENEMY_FIRE_ORIGINS,
+  ENEMY_FIRE_SHIP_XS,
+  type EnemyFireOrigin,
+  type EnemyFireShipX,
   isRecord,
   LIGHTHOUSE_POSITION,
   LIGHTHOUSE_WALK_PACES,
@@ -26,11 +32,25 @@ import {
   type SequenceMode,
   type SequenceSymbol,
   SHEET_CROP_WIDTHS,
+  SPREAD_SHOT,
+  SPREAD_SHOT_DEVIATIONS,
+  type SpreadShotDeviation,
   TIMED_BRIDGE,
+  TIMED_SHIELD,
+  WEAPON_SWAP,
+  WEAPON_SWAP_WEAPONS,
+  type WeaponSwapWeapon,
 } from './actions'
 import { GESTOS_NO_PAPEL, MARCA_DO_PAPEL, MARCAS_NO_PAPEL, type MirrorAxis } from './atelie'
 import type { SceneCenarioId } from './cenario'
 import { type IslandState, initialIsland, isIslandState } from './island-3d'
+import {
+  type JeitoStates,
+  jeitoClonarEstados,
+  jeitoEstadosIniciais,
+  jeitoEstadosValidos,
+  jeitoGruposComPadrao,
+} from './jeito'
 import {
   AIM_ORIGIN,
   CONTACT_HEARTS,
@@ -42,7 +62,13 @@ import {
   TILEMAP_MARKS_MAX,
 } from './nucleo'
 import { cloneOnce, initialOnce, isSceneOnce, type SceneOnce } from './once-vs-always'
-import { cleanupPreset, gameStatePreset, isRandomPreset, oncePreset } from './presets'
+import {
+  cleanupPreset,
+  gameStatePreset,
+  isRandomPreset,
+  isScoreGoalPreset,
+  oncePreset,
+} from './presets'
 
 /**
  * O estado de uma cena, agrupado por assunto.
@@ -1343,11 +1369,491 @@ function isSceneScoreGoal(value: unknown): value is SceneScoreGoal {
   return (
     inteiro(value.points, SCORE_GOAL.max) &&
     inteiro(value.hits, SCORE_GOAL.max) &&
-    value.goal === SCORE_GOAL.goal &&
+    (value.goal === SCORE_GOAL.goal || value.goal === 20) &&
     SCORE_GOAL_OPS.some((op) => op === value.op) &&
     typeof value.won === 'boolean' &&
-    value.won === scoreGoalReached(value.points as number, value.op as ScoreGoalOp, SCORE_GOAL.goal)
+    value.won ===
+      scoreGoalReached(value.points as number, value.op as ScoreGoalOp, value.goal as number)
   )
+}
+
+/**
+ * O escudo temporário (`timed-shield`, Poder "Escudo temporário" do Construtor, 28/11/2026): o tempo
+ * é DISCRETO, em segundos inteiros (0 a `TIMED_SHIELD.lastSecond`). A cada segundo o Escudo desce 1
+ * (se é maior que 0) e, DEPOIS, a pedra daquele segundo (`TIMED_SHIELD.rocks`) bate: com o Escudo
+ * maior que 0 ela só sai; com 0, tira uma vida. Pegar o item volta o Escudo a 5.
+ *
+ * As batidas são derivadas do segundo (as pedras dos segundos já passados bateram: a partida para
+ * com 0 vidas, então nenhuma pedra fica para trás); `damaged` guarda as que tiraram vida, e as vidas
+ * são sempre `lives − damaged.length`.
+ */
+export interface SceneTimedShield {
+  second: number
+  lives: number
+  shield: number
+  /** O Escudo ANTES da última pegada desta partida; `null` se a nave ainda não pegou o item nela. */
+  shieldBefore: number | null
+  /** Os segundos em que a pedra tirou vida. */
+  damaged: number[]
+  /** O último gesto desta partida: o que a tela e o Zappy comentam (`null` na partida que abriu). */
+  last: 'pick' | 'tick' | null
+}
+const TIMED_SHIELD_PADRAO: SceneTimedShield = {
+  second: 0,
+  lives: TIMED_SHIELD.lives,
+  shield: 0,
+  shieldBefore: null,
+  damaged: [],
+  last: null,
+}
+/** A pedra deste segundo (se houver uma): ela bate quando o tempo chega nele. */
+export function timedShieldRock(second: number): boolean {
+  return (TIMED_SHIELD.rocks as readonly number[]).includes(second)
+}
+/** As pedras que já bateram até este segundo, na ordem. */
+export function timedShieldStruck(second: number): number[] {
+  return TIMED_SHIELD.rocks.filter((rock) => rock <= second)
+}
+/** A próxima pedra depois deste segundo, ou `null` quando não vem mais nenhuma. */
+export function timedShieldNextRock(second: number): number | null {
+  return TIMED_SHIELD.rocks.find((rock) => rock > second) ?? null
+}
+/** A partida acabou: sem vidas, ou no último segundo. Nada mais avança (nem o item é pego). */
+export function timedShieldOver(t: Pick<SceneTimedShield, 'second' | 'lives'>): boolean {
+  return t.lives === 0 || t.second >= TIMED_SHIELD.lastSecond
+}
+function isSceneTimedShield(value: unknown): value is SceneTimedShield {
+  if (!isRecord(value)) return false
+  const inteiro = (v: unknown, max: number): v is number =>
+    typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= max
+  const { second, lives, shield, shieldBefore, damaged, last } = value
+  if (!inteiro(second, TIMED_SHIELD.lastSecond) || !inteiro(shield, TIMED_SHIELD.shield))
+    return false
+  if (shieldBefore !== null && !inteiro(shieldBefore, TIMED_SHIELD.shield)) return false
+  // Sem pegar o item, o Escudo nunca saiu do 0.
+  if (shieldBefore === null && shield !== 0) return false
+  if (last !== null && last !== 'pick' && last !== 'tick') return false
+  // A pegada é o último gesto só com o Escudo cheio; sem gesto, a partida está no começo.
+  if (last === 'pick' && (shield !== TIMED_SHIELD.shield || shieldBefore === null)) return false
+  if (last === null && (second !== 0 || shieldBefore !== null)) return false
+  const batidas = timedShieldStruck(second)
+  if (
+    !Array.isArray(damaged) ||
+    damaged.length > TIMED_SHIELD.lives ||
+    !damaged.every(
+      (s, i) =>
+        batidas.includes(s as number) && (i === 0 || (s as number) > (damaged[i - 1] as number)),
+    )
+  )
+    return false
+  return lives === TIMED_SHIELD.lives - damaged.length
+}
+
+/**
+ * O tiro triplo (`spread-shot`, Poder "Tiro triplo" do Construtor, 28/11/2026). O Tiro triplo e o
+ * desvio são as ESCOLHAS (valem para o próximo disparo; trocar com lasers no ar não mexe neles). O
+ * Disparar põe as três pedras de volta e cria a rajada: um laser com o tiro simples, três com o tiro
+ * triplo (vx −desvio, 0 e +desvio), todos na ponta da nave. "Ver os lasers chegarem" anda os quadros
+ * até cada laser acertar uma pedra (os dois saem) ou deixar a tela; `volley.ends` guarda onde cada
+ * um terminou, e é o que o palco desenha como o caminho de cada laser.
+ */
+export interface SceneSpreadShotLaser {
+  x: number
+  y: number
+  /** Quanto o laser anda para o lado a cada quadro (negativo é para a esquerda). */
+  vx: number
+}
+export interface SceneSpreadShotEnd {
+  x: number
+  y: number
+  /** A pedra que o laser acertou (0 esquerda, 1 meio, 2 direita), ou `null` se saiu da tela. */
+  rock: number | null
+}
+export interface SceneSpreadShotVolley {
+  triple: boolean
+  deviation: SpreadShotDeviation
+  /** O vx de cada laser da rajada, na ordem em que saíram. */
+  vx: number[]
+  /** Onde cada laser terminou, na mesma ordem; vazio enquanto os lasers estão no ar. */
+  ends: SceneSpreadShotEnd[]
+}
+export interface SceneSpreadShot {
+  triple: boolean
+  deviation: SpreadShotDeviation
+  /** As três pedras (esquerda, meio, direita): `true` enquanto está no lugar. */
+  rocks: boolean[]
+  /** Os lasers no ar, saídos do último Disparar. */
+  lasers: SceneSpreadShotLaser[]
+  /** A última rajada; `null` antes do primeiro Disparar (e depois de Voltar ao começo). */
+  volley: SceneSpreadShotVolley | null
+}
+const SPREAD_SHOT_PADRAO: SceneSpreadShot = {
+  triple: false,
+  deviation: 0,
+  rocks: [true, true, true],
+  lasers: [],
+  volley: null,
+}
+/** Os vx da rajada: um laser reto com o tiro simples; três com o triplo. */
+export function spreadShotVx(triple: boolean, deviation: SpreadShotDeviation): number[] {
+  // ⚠️ `0 - desvio`, e não `-desvio`: com desvio 0 o `-` dava −0, que o retrato JSON grava como 0.
+  return triple ? [0 - deviation, 0, deviation] : [0]
+}
+/** A rajada chegou: houve um disparo e nenhum laser dele está mais no ar. */
+export function spreadShotArrived(sp: Pick<SceneSpreadShot, 'lasers' | 'volley'>): boolean {
+  return sp.volley !== null && sp.lasers.length === 0
+}
+/** As pedras que a última rajada acertou (0, 1 e 2), na ordem dos lasers. */
+export function spreadShotHits(sp: Pick<SceneSpreadShot, 'volley'>): number[] {
+  return (sp.volley?.ends ?? []).flatMap((end) => (end.rock === null ? [] : [end.rock]))
+}
+function isSceneSpreadShot(value: unknown): value is SceneSpreadShot {
+  if (!isRecord(value)) return false
+  const { triple, deviation, rocks, lasers, volley } = value
+  const desvio = (v: unknown): v is SpreadShotDeviation =>
+    SPREAD_SHOT_DEVIATIONS.some((d) => d === v)
+  const inteiro = (v: unknown, min: number, max: number): v is number =>
+    typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max
+  if (typeof triple !== 'boolean' || !desvio(deviation)) return false
+  if (!Array.isArray(rocks) || rocks.length !== SPREAD_SHOT.rocks.length) return false
+  if (!rocks.every((r) => typeof r === 'boolean')) return false
+  if (!Array.isArray(lasers)) return false
+  const ladoMax = Math.max(...SPREAD_SHOT_DEVIATIONS)
+  for (const l of lasers)
+    if (
+      !isRecord(l) ||
+      !inteiro(l.x, 0, SPREAD_SHOT.width) ||
+      !inteiro(l.y, 0, SPREAD_SHOT.height) ||
+      !inteiro(l.vx, -ladoMax, ladoMax)
+    )
+      return false
+  if (volley === null) return lasers.length === 0 && rocks.every(Boolean)
+  if (!isRecord(volley) || typeof volley.triple !== 'boolean' || !desvio(volley.deviation))
+    return false
+  const vx = spreadShotVx(volley.triple, volley.deviation)
+  if (!Array.isArray(volley.vx) || volley.vx.join() !== vx.join()) return false
+  if (!Array.isArray(volley.ends)) return false
+  // No ar: os lasers da rajada, as pedras todas no lugar e nenhum fim ainda.
+  if (lasers.length > 0)
+    return (
+      lasers.length === vx.length &&
+      lasers.every((l, i) => l.vx === vx[i]) &&
+      volley.ends.length === 0 &&
+      rocks.every(Boolean)
+    )
+  // Chegou: um fim por laser, cada pedra acertada uma vez só, e fora do lugar.
+  if (volley.ends.length !== vx.length) return false
+  const acertadas: number[] = []
+  for (const end of volley.ends) {
+    if (!isRecord(end) || !inteiro(end.x, -1000, 1000) || !inteiro(end.y, -1000, 1000)) return false
+    if (end.rock === null) continue
+    if (!inteiro(end.rock, 0, SPREAD_SHOT.rocks.length - 1) || acertadas.includes(end.rock))
+      return false
+    acertadas.push(end.rock)
+  }
+  return rocks.every((r, i) => r === !acertadas.includes(i))
+}
+
+/**
+ * O inimigo que atira (`enemy-fire`, Poder "Inimigo que atira" do Construtor, 28/11/2026). O tempo é
+ * DISCRETO, em tiques de meio segundo (`ENEMY_FIRE.tickSeconds`). A cada tique, nesta ordem: a
+ * inimiga dá um passo no caminho (`enemyFireX`), os tiros no ar descem `ENEMY_FIRE.fall` (o que passa
+ * do fim da tela sai; o que chega à fileira da nave no x dela encosta, sai e tira uma vida) e, no
+ * tique de tiro (`enemyFireFires`), a inimiga atira. A origem é a ESCOLHA: vale para o próximo tiro,
+ * e o tiro que já saiu continua descendo onde nasceu.
+ *
+ * `middleFrom` e `enemyFrom` guardam, nesta partida, os lugares DIFERENTES onde a inimiga estava nos
+ * tiros de cada origem: é a memória das duas primeiras metas (dois tiros, a inimiga em dois lugares).
+ */
+export interface SceneEnemyFireShot {
+  x: number
+  y: number
+  /** A origem com que o tiro saiu. */
+  origin: EnemyFireOrigin
+  /** Onde a inimiga estava quando o tiro saiu. */
+  from: number
+}
+export interface SceneEnemyFire {
+  tick: number
+  origin: EnemyFireOrigin
+  shipX: EnemyFireShipX
+  lives: number
+  /** Os tiros no ar, do mais antigo ao mais novo. */
+  shots: SceneEnemyFireShot[]
+  /** Os lugares diferentes da inimiga nos tiros com a origem no meio, nesta partida. */
+  middleFrom: number[]
+  /** Os lugares diferentes da inimiga nos tiros com a origem na inimiga, nesta partida. */
+  enemyFrom: number[]
+  /**
+   * O que o último gesto mostrou, para a tela e o Zappy: um tiro que saiu, um tiro que encostou na
+   * nave, o recomeço que limpou a partida; `null` quando o gesto não mostrou nenhum desses.
+   */
+  last: 'fire' | 'hit' | 'restart' | null
+}
+const ENEMY_FIRE_PADRAO: SceneEnemyFire = {
+  tick: 0,
+  origin: 'middle',
+  shipX: 400,
+  lives: ENEMY_FIRE.lives,
+  shots: [],
+  middleFrom: [],
+  enemyFrom: [],
+  last: null,
+}
+/** A partida nova, com as escolhas da criança (a origem e o lugar da nave). */
+export function enemyFireStart(
+  origin: EnemyFireOrigin,
+  shipX: EnemyFireShipX,
+  last: SceneEnemyFire['last'] = null,
+): SceneEnemyFire {
+  return { ...ENEMY_FIRE_PADRAO, origin, shipX, shots: [], middleFrom: [], enemyFrom: [], last }
+}
+/** Onde a inimiga está no tique `tick`: um passo do caminho fixo por tique. */
+export function enemyFireX(tick: number): number {
+  const path: readonly number[] = ENEMY_FIRE.path
+  return path[tick % path.length] ?? ENEMY_FIRE.middle
+}
+/** A inimiga atira neste tique (a cada `ENEMY_FIRE.fireEvery`, nunca no tique 0). */
+export function enemyFireFires(tick: number): boolean {
+  return tick > 0 && tick % ENEMY_FIRE.fireEvery === 0
+}
+/** Quantos tiques faltam para o próximo tiro da inimiga. */
+export function enemyFireTicksToShot(tick: number): number {
+  return ENEMY_FIRE.fireEvery - (tick % ENEMY_FIRE.fireEvery)
+}
+/** A partida acabou: sem vidas, ou no último tique. Nada mais avança. */
+export function enemyFireOver(f: Pick<SceneEnemyFire, 'tick' | 'lives'>): boolean {
+  return f.lives === 0 || f.tick >= ENEMY_FIRE.lastTick
+}
+/**
+ * Onde fica um x da tela, como a criança diz ("na ponta esquerda", "no meio"...): o da inimiga no alto
+ * e o da nave embaixo, com o mesmo nome para o mesmo x.
+ */
+export function enemyFirePlace(x: number): string {
+  if (x <= 200) return 'na ponta esquerda'
+  if (x < ENEMY_FIRE.middle) return 'à esquerda'
+  if (x === ENEMY_FIRE.middle) return 'no meio'
+  if (x < 600) return 'à direita'
+  return 'na ponta direita'
+}
+/** O tempo da partida, em segundos (o tique é meio segundo). */
+export function enemyFireSeconds(tick: number): number {
+  return tick * ENEMY_FIRE.tickSeconds
+}
+function isSceneEnemyFire(value: unknown): value is SceneEnemyFire {
+  if (!isRecord(value)) return false
+  const { tick, origin, shipX, lives, shots, middleFrom, enemyFrom, last } = value
+  const inteiro = (v: unknown, max: number): v is number =>
+    typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= max
+  const origem = (v: unknown): v is EnemyFireOrigin => ENEMY_FIRE_ORIGINS.some((o) => o === v)
+  const lugar = (v: unknown): boolean => (ENEMY_FIRE.path as readonly unknown[]).includes(v)
+  if (!inteiro(tick, ENEMY_FIRE.lastTick) || !inteiro(lives, ENEMY_FIRE.lives)) return false
+  if (!origem(origin) || !ENEMY_FIRE_SHIP_XS.some((x) => x === shipX)) return false
+  // Um tiro vive cinco tiques e a inimiga atira a cada três: no máximo dois no ar.
+  if (!Array.isArray(shots) || shots.length > 2) return false
+  for (const shot of shots)
+    if (
+      !isRecord(shot) ||
+      !origem(shot.origin) ||
+      !lugar(shot.from) ||
+      shot.x !== (shot.origin === 'middle' ? ENEMY_FIRE.middle : shot.from) ||
+      !inteiro(shot.y, ENEMY_FIRE.shipY) ||
+      shot.y < ENEMY_FIRE.enemyY ||
+      (shot.y - ENEMY_FIRE.enemyY) % ENEMY_FIRE.fall !== 0
+    )
+      return false
+  // Os lugares guardados são do caminho e não se repetem.
+  const lugares = (v: unknown) =>
+    Array.isArray(v) &&
+    v.length <= new Set(ENEMY_FIRE.path).size &&
+    v.every(lugar) &&
+    new Set(v).size === v.length
+  if (!lugares(middleFrom) || !lugares(enemyFrom)) return false
+  // No tique 0 a partida está no começo: nenhum tiro saiu.
+  if (
+    tick === 0 &&
+    (shots.length > 0 || (middleFrom as unknown[]).length > 0 || (enemyFrom as unknown[]).length)
+  )
+    return false
+  if (last === null) return true
+  if (last === 'restart') return tick === 0 && lives === ENEMY_FIRE.lives
+  if (last === 'fire') return shots.at(-1)?.y === ENEMY_FIRE.enemyY && enemyFireFires(tick)
+  if (last === 'hit') return lives < ENEMY_FIRE.lives
+  return false
+}
+
+/**
+ * O chefão com resistência (`boss-health`, Poder "Chefão com resistência" do Construtor, 28/11/2026).
+ * O chefão tem a vida própria (`vidaDoChefao`, de `BOSS_HEALTH.life` a 0): cada "Disparar" é um
+ * laser que sobe, acerta, sai e tira 1. No 0 o chefão cai e o placar ganha o prêmio. Depois, cada
+ * "Avançar um quadro" roda a regra do jogo de novo: sem a guarda, a vida no 0 soma o prêmio outra
+ * vez; com a guarda (`chefaoDerrotado`), o prêmio já saiu e não soma mais.
+ *
+ * A Guarda do prêmio é a ESCOLHA: trocar recomeça a partida (o prêmio de uma partida nunca é decidido
+ * por duas regras). `seenGuarded` e `seenUnguarded` são a memória da comparação da última meta:
+ * um quadro depois da queda com a guarda ligada (o placar ficou) e com ela desligada (o placar
+ * subiu), em qualquer ordem e em partidas diferentes.
+ */
+export interface SceneBossHealth {
+  life: number
+  score: number
+  guard: boolean
+  /** `chefaoDerrotado`: o prêmio já saiu com a guarda ligada. Sem a guarda, nada o liga. */
+  defeated: boolean
+  /** Os quadros que passaram nesta partida depois da queda do chefão. */
+  framesAfter: number
+  /** Já viu, num quadro depois da queda com a guarda ligada, o placar ficar no prêmio. */
+  seenGuarded: boolean
+  /** Já viu, num quadro depois da queda com a guarda desligada, o placar subir de novo. */
+  seenUnguarded: boolean
+  /** O último gesto, para a tela e o Zappy (`null` na partida que abriu). */
+  last: 'hit' | 'defeat' | 'frame' | 'restart' | 'guard' | null
+}
+const BOSS_HEALTH_PADRAO: SceneBossHealth = {
+  life: BOSS_HEALTH.life,
+  score: 0,
+  guard: false,
+  defeated: false,
+  framesAfter: 0,
+  seenGuarded: false,
+  seenUnguarded: false,
+  last: null,
+}
+/** A partida nova: a vida cheia e o placar em 0, com a guarda e a memória da criança. */
+export function bossHealthStart(
+  b: Pick<SceneBossHealth, 'guard' | 'seenGuarded' | 'seenUnguarded'>,
+  last: SceneBossHealth['last'],
+): SceneBossHealth {
+  return {
+    ...BOSS_HEALTH_PADRAO,
+    guard: b.guard,
+    seenGuarded: b.seenGuarded,
+    seenUnguarded: b.seenUnguarded,
+    last,
+  }
+}
+/** Quantos lasers acertaram o chefão nesta partida. */
+export function bossHealthHits(b: Pick<SceneBossHealth, 'life'>): number {
+  return BOSS_HEALTH.life - b.life
+}
+/** O chefão caiu: a vida chegou a 0 e ele saiu da tela. */
+export function bossHealthDown(b: Pick<SceneBossHealth, 'life'>): boolean {
+  return b.life <= 0
+}
+/** Ainda dá para avançar um quadro nesta partida (depois da queda, até `BOSS_HEALTH.maxFrames`). */
+export function bossHealthCanAdvance(b: Pick<SceneBossHealth, 'life' | 'framesAfter'>): boolean {
+  return !bossHealthDown(b) || b.framesAfter < BOSS_HEALTH.maxFrames
+}
+/** O placar que a regra dá, com o chefão caído há `framesAfter` quadros. */
+export function bossHealthScore(
+  b: Pick<SceneBossHealth, 'life' | 'guard' | 'framesAfter'>,
+): number {
+  if (!bossHealthDown(b)) return 0
+  return b.guard ? BOSS_HEALTH.prize : BOSS_HEALTH.prize * (1 + b.framesAfter)
+}
+function isSceneBossHealth(value: unknown): value is SceneBossHealth {
+  if (!isRecord(value)) return false
+  const { life, score, guard, defeated, framesAfter, seenGuarded, seenUnguarded, last } = value
+  const inteiro = (v: unknown, max: number): v is number =>
+    typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= max
+  if (!inteiro(life, BOSS_HEALTH.life) || !inteiro(framesAfter, BOSS_HEALTH.maxFrames)) return false
+  if (typeof guard !== 'boolean' || typeof defeated !== 'boolean') return false
+  if (typeof seenGuarded !== 'boolean' || typeof seenUnguarded !== 'boolean') return false
+  if (!['hit', 'defeat', 'frame', 'restart', 'guard', null].includes(last as string | null))
+    return false
+  if (life > 0 && (framesAfter !== 0 || defeated)) return false
+  if (life === 0 && defeated !== guard) return false
+  if (score !== bossHealthScore({ life, guard, framesAfter })) return false
+  if (last === 'hit') return life > 0 && life < BOSS_HEALTH.life
+  if (last === 'defeat') return life === 0 && framesAfter === 0
+  if (last === 'restart' || last === 'guard' || last === null) return life === BOSS_HEALTH.life
+  return true
+}
+
+/**
+ * A troca de arma (`weapon-swap`, Poder "Troca de arma" do Construtor, 28/11/2026). A arma de agora
+ * (`arma`) é o laser ou o plasma; o plasma começa trancado (`plasmaLiberado` falso) e o item o libera.
+ * A tecla E troca laser ⇄ plasma só com o plasma liberado; sem ele, nada muda. O Espaço dispara a
+ * arma de agora: o tiro sobe da nave até a pedra, e `shot` guarda o último (a arma e em quantos
+ * quadros chegou). `fired` é a memória da comparação dos tiros: as armas já disparadas, que ficam na
+ * Nova partida (como as descobertas).
+ */
+export interface SceneWeaponSwapShot {
+  weapon: WeaponSwapWeapon
+  /** Em quantos quadros o tiro foi da ponta da nave até a pedra. */
+  frames: number
+}
+export interface SceneWeaponSwap {
+  weapon: WeaponSwapWeapon
+  unlocked: boolean
+  /** O último tiro desta partida, que já chegou à pedra; `null` antes do primeiro Espaço. */
+  shot: SceneWeaponSwapShot | null
+  /** As armas já disparadas, na ordem do primeiro disparo de cada uma. */
+  fired: WeaponSwapWeapon[]
+  /**
+   * O último gesto, para a tela e o Zappy (`null` na partida que abriu). `back-to-laser` é a Nova
+   * partida que saiu do plasma (a arma MUDOU de volta à vista); `new-match`, a que saiu do laser.
+   */
+  last: 'pickup' | 'locked' | 'swap' | 'fire' | 'new-match' | 'back-to-laser' | null
+}
+const WEAPON_SWAP_PADRAO: SceneWeaponSwap = {
+  weapon: 'laser',
+  unlocked: false,
+  shot: null,
+  fired: [],
+  last: null,
+}
+/** Em quantos quadros o tiro desta arma vai da ponta da nave até a pedra. */
+export function weaponSwapFrames(weapon: WeaponSwapWeapon): number {
+  return Math.ceil((WEAPON_SWAP.ship.y - WEAPON_SWAP.rockY) / WEAPON_SWAP.shots[weapon].speed)
+}
+/** A partida nova: o laser, o plasma trancado e nenhum tiro; a memória dos tiros fica. */
+export function weaponSwapStart(
+  fired: readonly WeaponSwapWeapon[],
+  last: SceneWeaponSwap['last'],
+): SceneWeaponSwap {
+  return { ...WEAPON_SWAP_PADRAO, fired: [...fired], last }
+}
+/** A partida está como abriu: nada a recomeçar. */
+export function weaponSwapFresh(w: Pick<SceneWeaponSwap, 'weapon' | 'unlocked' | 'shot'>): boolean {
+  return w.weapon === 'laser' && !w.unlocked && w.shot === null
+}
+function isSceneWeaponSwap(value: unknown): value is SceneWeaponSwap {
+  if (!isRecord(value)) return false
+  const { weapon, unlocked, shot, fired, last } = value
+  const arma = (v: unknown): v is WeaponSwapWeapon => WEAPON_SWAP_WEAPONS.some((w) => w === v)
+  if (!arma(weapon) || typeof unlocked !== 'boolean') return false
+  // O plasma só é a arma com o plasma liberado.
+  if (weapon === 'plasma' && !unlocked) return false
+  if (
+    !Array.isArray(fired) ||
+    fired.length > WEAPON_SWAP_WEAPONS.length ||
+    !fired.every(arma) ||
+    new Set(fired).size !== fired.length
+  )
+    return false
+  if (shot !== null) {
+    if (!isRecord(shot) || !arma(shot.weapon) || shot.frames !== weaponSwapFrames(shot.weapon))
+      return false
+    if (!fired.includes(shot.weapon)) return false
+  }
+  const fresh = weapon === 'laser' && !unlocked && shot === null
+  switch (last) {
+    case null:
+      return fresh && fired.length === 0
+    case 'new-match':
+    case 'back-to-laser':
+      return fresh
+    case 'locked':
+      return weapon === 'laser' && !unlocked
+    case 'pickup':
+    case 'swap':
+      return unlocked
+    case 'fire':
+      return shot !== null && shot.weapon === weapon
+    default:
+      return false
+  }
 }
 
 export interface SceneTwoClockRock {
@@ -1578,7 +2084,12 @@ function isSceneSkinGame(value: unknown): value is SceneSkinGame {
   return typeof value.shootEnabled === 'boolean' && typeof value.disabledTried === 'boolean'
 }
 
-export interface SceneState {
+/**
+ * ⭐ O estado das cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026) vem de `JeitoStates`: um grupo
+ * por cena, declarado no arquivo dela (`jeito/`). O padrão, a cópia e a régua de cada grupo também
+ * moram lá; `gruposComPadrao`, `initialScene`, `cloneScene` e `isSceneState` só chamam o registro.
+ */
+export interface SceneState extends JeitoStates {
   island3d?: IslandState
   evidence: SceneEvidence
   lighthouse: SceneLighthouseKey
@@ -1600,6 +2111,11 @@ export interface SceneState {
   copies: SceneCopies
   skinGame: SceneSkinGame
   scoreGoal: SceneScoreGoal
+  timedShield: SceneTimedShield
+  spreadShot: SceneSpreadShot
+  enemyFire: SceneEnemyFire
+  bossHealth: SceneBossHealth
+  weaponSwap: SceneWeaponSwap
   world: SceneWorld
   flight: SceneFlight
   sound: SceneSound
@@ -1999,6 +2515,11 @@ function gruposComPadrao() {
     ['copies', COPIES_PADRAO],
     ['skinGame', SKIN_GAME_PADRAO],
     ['scoreGoal', SCORE_GOAL_PADRAO],
+    ['timedShield', TIMED_SHIELD_PADRAO],
+    ['spreadShot', SPREAD_SHOT_PADRAO],
+    ['enemyFire', ENEMY_FIRE_PADRAO],
+    ['bossHealth', BOSS_HEALTH_PADRAO],
+    ['weaponSwap', WEAPON_SWAP_PADRAO],
     ['place', PLACE_PADRAO],
     ['description', DESCRIPTION_PADRAO],
     ['stage', STAGE_PADRAO],
@@ -2030,6 +2551,8 @@ function gruposComPadrao() {
     ['ink', INK_PADRAO],
     ['light', LIGHT_PADRAO],
     ['clock', CLOCK_PADRAO],
+    // ⭐ Os grupos das cenas `jeito-*` (29/11/2026), um por cena, com o padrão de cada arquivo.
+    ...jeitoGruposComPadrao(),
   ] as const
 }
 
@@ -2166,7 +2689,17 @@ export function initialScene({ scene, initialImpulse, setup }: SceneStart): Scen
     twoClocks: { ...TWO_CLOCKS_PADRAO, rocks: [] },
     copies: { ...COPIES_PADRAO, posts: [] },
     skinGame: { ...SKIN_GAME_PADRAO, visited: ['space'], shots: [] },
-    scoreGoal: { ...SCORE_GOAL_PADRAO },
+    scoreGoal: {
+      ...SCORE_GOAL_PADRAO,
+      ...(scene === 'score-goal' && isScoreGoalPreset(setup?.preset)
+        ? { goal: setup.preset.goal, points: setup.preset.start }
+        : {}),
+    },
+    timedShield: { ...TIMED_SHIELD_PADRAO, damaged: [] },
+    spreadShot: { ...SPREAD_SHOT_PADRAO, rocks: [...SPREAD_SHOT_PADRAO.rocks], lasers: [] },
+    enemyFire: enemyFireStart(ENEMY_FIRE_PADRAO.origin, ENEMY_FIRE_PADRAO.shipX),
+    bossHealth: { ...BOSS_HEALTH_PADRAO },
+    weaponSwap: { ...WEAPON_SWAP_PADRAO, fired: [] },
     // ⚠️ Duas cenas começam DESMONTADAS de propósito: em `world` a criança cria o Dino, e em
     // `gravity` ela liga a gravidade. Nas outras, isso já vem pronto para não roubar o foco.
     world: { created: scene !== 'world', drawn: scene !== 'world', front: false },
@@ -2195,7 +2728,9 @@ export function initialScene({ scene, initialImpulse, setup }: SceneStart): Scen
           ? gameStatePreset(setup?.preset).clockFrames / 30
           : scene === 'spawn' && setup?.preset?.id === 'pedra-quadros'
             ? 40 / 30
-            : 1,
+            : scene === 'spawn' && setup?.preset?.id === 'pedra-segundos'
+              ? 1.5
+              : 1,
       cleanup: false,
       remainder: 0,
       // ⚠️⚠️ A `cleanup` abre com três cactos já na pista (lote 5 do Raio-X): a pista vazia pedia ~5 s
@@ -2307,6 +2842,8 @@ export function initialScene({ scene, initialImpulse, setup }: SceneStart): Scen
     ink: { ...INK_PADRAO, seen: [] },
     light: { ...LIGHT_PADRAO, sides: [] },
     clock: { ...CLOCK_PADRAO },
+    // ⭐ As cenas `jeito-*` (29/11/2026): o padrão de cada grupo, copiado.
+    ...jeitoEstadosIniciais(),
     caption: '',
   }
 }
@@ -2369,6 +2906,29 @@ export function cloneScene(state: SceneState): SceneState {
       shots: state.skinGame.shots.map((shot) => ({ ...shot })),
     },
     scoreGoal: { ...state.scoreGoal },
+    timedShield: { ...state.timedShield, damaged: [...state.timedShield.damaged] },
+    spreadShot: {
+      ...state.spreadShot,
+      rocks: [...state.spreadShot.rocks],
+      lasers: state.spreadShot.lasers.map((laser) => ({ ...laser })),
+      volley: state.spreadShot.volley && {
+        ...state.spreadShot.volley,
+        vx: [...state.spreadShot.volley.vx],
+        ends: state.spreadShot.volley.ends.map((end) => ({ ...end })),
+      },
+    },
+    enemyFire: {
+      ...state.enemyFire,
+      shots: state.enemyFire.shots.map((shot) => ({ ...shot })),
+      middleFrom: [...state.enemyFire.middleFrom],
+      enemyFrom: [...state.enemyFire.enemyFrom],
+    },
+    bossHealth: { ...state.bossHealth },
+    weaponSwap: {
+      ...state.weaponSwap,
+      shot: state.weaponSwap.shot && { ...state.weaponSwap.shot },
+      fired: [...state.weaponSwap.fired],
+    },
     world: { ...state.world },
     flight: { ...state.flight },
     sound: { ...state.sound, beats: state.sound.beats.map((b) => ({ ...b })) },
@@ -2441,6 +3001,8 @@ export function cloneScene(state: SceneState): SceneState {
     ink: { ...state.ink, seen: [...state.ink.seen] },
     light: { ...state.light, sides: [...state.light.sides] },
     clock: { ...state.clock },
+    // ⭐ As cenas `jeito-*` (29/11/2026): a cópia à mão de cada grupo mora no arquivo da cena.
+    ...jeitoClonarEstados(state),
     caption: state.caption,
   }
 }
@@ -2728,6 +3290,13 @@ export function isSceneState(value: unknown): value is SceneState {
   if (!isSceneCopies(value.copies)) return false
   if (!isSceneSkinGame(value.skinGame)) return false
   if (!isSceneScoreGoal(value.scoreGoal)) return false
+  if (!isSceneTimedShield(value.timedShield)) return false
+  if (!isSceneSpreadShot(value.spreadShot)) return false
+  if (!isSceneEnemyFire(value.enemyFire)) return false
+  if (!isSceneBossHealth(value.bossHealth)) return false
+  if (!isSceneWeaponSwap(value.weaponSwap)) return false
+  // ⭐ As cenas `jeito-*` (29/11/2026): a régua de cada grupo mora no arquivo da cena.
+  if (!jeitoEstadosValidos(value)) return false
   const { evidence, world, flight, sound, crowd, match, contact, speed, place, description } = value
   const { stage, render, animation, mirror, pixels, sheet, lifeline } = value
   const { drive, input, box, hunt, blueprint, view, hit, weapon, sight, walkPad, grid } = value
