@@ -1,0 +1,99 @@
+{
+  "name": "Staging — qualificar código conciliado",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/staging-code-qualification-20261201"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "types": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 40,
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "73dc022a4e9e226ecc2d7cf411a4aa42aeafdc30"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile"
+        },
+        {
+          "name": "Tipos Core e Members após conciliação",
+          "run": "failed=0\nfor package in core members; do\n  bun run --cwd \"packages/$package\" typecheck || failed=1\ndone\nexit \"$failed\""
+        }
+      ]
+    },
+    "tests": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 40,
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "73dc022a4e9e226ecc2d7cf411a4aa42aeafdc30"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile"
+        },
+        {
+          "name": "Core: contratos, leitura, escrita e aulas",
+          "run": "bun --no-env-file test packages/core/src/learning packages/core/src/creations packages/core/src/morada"
+        },
+        {
+          "name": "Members completo com os serviços reais e fakes sem env",
+          "if": "always()",
+          "run": "set +e\nbun --no-env-file test --cwd packages/members > members-tests.log 2>&1\nstatus=$?\ntail -n 65 members-tests.log\nexit \"$status\""
+        },
+        {
+          "name": "Lint e formatação completos",
+          "if": "always()",
+          "run": "bun run ci"
+        },
+        {
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "staging-code-${{ github.run_id }}",
+            "path": "members-tests.log",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
