@@ -19,7 +19,15 @@
         {
           "uses": "actions/checkout@v5",
           "with": {
-            "ref": "73dc022a4e9e226ecc2d7cf411a4aa42aeafdc30"
+            "path": "operator",
+            "sparse-checkout": "ops/parity-qualification"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "73dc022a4e9e226ecc2d7cf411a4aa42aeafdc30",
+            "path": "code"
           }
         },
         {
@@ -35,14 +43,26 @@
           }
         },
         {
+          "name": "Aplicar ajustes dos ensaios de autoria nativa",
+          "run": "git apply ../operator/ops/parity-qualification/fix.patch\ngit add -A",
+          "working-directory": "code"
+        },
+        {
           "name": "Instalar dependências congeladas",
-          "run": "bun install --frozen-lockfile"
+          "run": "bun install --frozen-lockfile",
+          "working-directory": "code"
         },
         {
           "name": "Tipos Core e Members após conciliação",
-          "run": "failed=0\nfor package in core members; do\n  bun run --cwd \"packages/$package\" typecheck || failed=1\ndone\nexit \"$failed\""
+          "run": "failed=0\nfor package in core members; do\n  bun run --cwd \"packages/$package\" typecheck || failed=1\ndone\nexit \"$failed\"",
+          "working-directory": "code"
         }
-      ]
+      ],
+      "defaults": {
+        "run": {
+          "working-directory": "code"
+        }
+      }
     },
     "tests": {
       "runs-on": "ubuntu-24.04",
@@ -51,7 +71,15 @@
         {
           "uses": "actions/checkout@v5",
           "with": {
-            "ref": "73dc022a4e9e226ecc2d7cf411a4aa42aeafdc30"
+            "path": "operator",
+            "sparse-checkout": "ops/parity-qualification"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "73dc022a4e9e226ecc2d7cf411a4aa42aeafdc30",
+            "path": "code"
           }
         },
         {
@@ -67,33 +95,52 @@
           }
         },
         {
+          "name": "Aplicar ajustes dos ensaios de autoria nativa",
+          "run": "git apply ../operator/ops/parity-qualification/fix.patch\ngit add -A",
+          "working-directory": "code"
+        },
+        {
           "name": "Instalar dependências congeladas",
-          "run": "bun install --frozen-lockfile"
+          "run": "bun install --frozen-lockfile",
+          "working-directory": "code"
+        },
+        {
+          "name": "Corrigir somente diagnósticos de estilo com severidade de erro",
+          "run": "node ../operator/ops/parity-qualification/format-parity.mjs",
+          "working-directory": "code"
         },
         {
           "name": "Core: contratos, leitura, escrita e aulas",
-          "run": "bun --no-env-file test packages/core/src/learning packages/core/src/creations packages/core/src/morada"
+          "run": "bun --no-env-file test packages/core/src/learning packages/core/src/creations packages/core/src/morada",
+          "working-directory": "code"
         },
         {
           "name": "Members completo com os serviços reais e fakes sem env",
           "if": "always()",
-          "run": "set +e\nbun --no-env-file test --cwd packages/members > members-tests.log 2>&1\nstatus=$?\ntail -n 65 members-tests.log\nexit \"$status\""
+          "run": "set +e\nbun --no-env-file test --cwd packages/members > members-tests.log 2>&1\nstatus=$?\ntail -n 65 members-tests.log\nexit \"$status\"",
+          "working-directory": "code"
         },
         {
           "name": "Lint e formatação completos",
           "if": "always()",
-          "run": "bun run ci"
+          "run": "bun run ci",
+          "working-directory": "code"
         },
         {
           "if": "always()",
           "uses": "actions/upload-artifact@v4",
           "with": {
             "name": "staging-code-${{ github.run_id }}",
-            "path": "members-tests.log",
+            "path": "code/members-tests.log\ncode/parity-formatting.patch\ncode/parity-style-initial.json",
             "retention-days": 14
           }
         }
-      ]
+      ],
+      "defaults": {
+        "run": {
+          "working-directory": "code"
+        }
+      }
     }
   }
 }

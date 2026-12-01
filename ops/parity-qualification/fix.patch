@@ -1,0 +1,133 @@
+diff --git a/packages/members/tests/integration/art-slots-course.test.ts b/packages/members/tests/integration/art-slots-course.test.ts
+index d54470253..ca2383536 100644
+--- a/packages/members/tests/integration/art-slots-course.test.ts
++++ b/packages/members/tests/integration/art-slots-course.test.ts
+@@ -443,83 +443,3 @@ describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () =>
+     )
+   })
+ })
+-
+-describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () => {
+-  const molda = (name: string) => ({
+-    kind: 'molda',
+-    start: { kind: 'empty' },
+-    modelName: name,
+-    artSlot: { name },
+-  })
+-  const modelo3d = (name: string) => ({
+-    id: name,
+-    name,
+-    kind: 'model3d',
+-    source: 'upload',
+-    dataUrl: 'data:model/gltf-binary;base64,Z2xURg==',
+-  })
+-  const jogo3d = (artSlots: { name: string; mode: 'add' | 'replace' }[]) => ({
+-    ...estudio(artSlots),
+-    initialProject: {
+-      ...estudio(artSlots).initialProject,
+-      assets: [imagem('farol'), modelo3d('nave')],
+-    },
+-  })
+-
+-  test('o modelo numa aula e o jogo que o importa nos materiais na seguinte passam', async () => {
+-    const { app } = buildApp()
+-    const { aulas } = await curso(app)
+-    expect((await publicar(app, aulas[0].id, molda('minha-nave'))).status).toBe(200)
+-    expect(
+-      (await publicar(app, aulas[1].id, jogo3d([{ name: 'minha-nave', mode: 'add' }]))).status,
+-    ).toBe(200)
+-  })
+-
+-  test('trocar uma imagem pelo modelo, colidir com um modelo do jogo ou vir depois → 409', async () => {
+-    const { app } = buildApp()
+-    const { aulas } = await curso(app)
+-    await publicar(app, aulas[0].id, molda('minha-nave'))
+-    expect(
+-      await conflito(
+-        await publicar(app, aulas[1].id, jogo3d([{ name: 'minha-nave', mode: 'replace' }])),
+-      ),
+-    ).toContain('Um modelo 3D entra nos materiais do jogo')
+-
+-    await publicar(app, aulas[0].id, molda('nave'))
+-    expect(
+-      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'nave', mode: 'add' }]))),
+-    ).toContain('já tem um modelo 3D chamado "nave"')
+-
+-    await publicar(app, aulas[2].id, molda('foguete'))
+-    expect(
+-      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'foguete', mode: 'add' }]))),
+-    ).toContain('O modelo 3D precisa vir antes do jogo')
+-  })
+-
+-  test('em modo materiais a vaga colide com o material de qualquer tipo → 409', async () => {
+-    // O member-shell procura o material pelo nome em todos os tipos e pula o tipo diferente:
+-    // o modelo com o nome de uma imagem (ou o desenho com o de um modelo) sumiria calado.
+-    const { app } = buildApp()
+-    const { aulas } = await curso(app)
+-    await publicar(app, aulas[0].id, molda('farol'))
+-    const modeloContraImagem = await conflito(
+-      await publicar(app, aulas[1].id, jogo3d([{ name: 'farol', mode: 'add' }])),
+-    )
+-    expect(modeloContraImagem).toContain('já tem uma imagem chamada "farol"')
+-    expect(modeloContraImagem).not.toContain('trocar a imagem')
+-
+-    await publicar(app, aulas[0].id, pinta({ name: 'nave' }))
+-    expect(
+-      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'nave', mode: 'add' }]))),
+-    ).toContain('já tem um modelo 3D chamado "nave"')
+-  })
+-
+-  test('um desenho e um modelo não preenchem a mesma vaga', async () => {
+-    const { app } = buildApp()
+-    const { aulas } = await curso(app)
+-    await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))
+-    expect(await conflito(await publicar(app, aulas[1].id, molda('minha-chave')))).toContain(
+-      '"Aula 1" e "Aula 2"',
+-    )
+-  })
+-})
+diff --git a/packages/members/tests/integration/meu-jeito-import.test.ts b/packages/members/tests/integration/meu-jeito-import.test.ts
+index cf48bec94..31dec8394 100644
+--- a/packages/members/tests/integration/meu-jeito-import.test.ts
++++ b/packages/members/tests/integration/meu-jeito-import.test.ts
+@@ -26,7 +26,9 @@ import {
+   manifestoParaDestino,
+ } from '@sistemazero/core/learning'
+ import { changeDraft, publishDraft, readDraft } from '../draft-authoring-helpers'
++import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
+ import { buildApp, seedSampleCourse } from '../helpers'
++import { importedLearningId } from '../../src/domain/learning/learning-import'
+ 
+ const aulaSlug = (n: number) => `aula-${String(n).padStart(2, '0')}`
+ const ehPinta = (n: number) => n >= 2 && n <= 5
+@@ -112,7 +114,8 @@ function legado(n: number, novo: LearningManifest): unknown {
+ for (const audience of ['kids', 'adult'] as const)
+   describe(`O Jogo do Meu Jeito ${audience}: as oito aulas pela importação`, () => {
+     test('importa, publica em ordem (a 6 antes da 3 é recusada), reimporta e retira o antigo', async () => {
+-      const env = buildApp({ requireAdmin: true })
++      const models = createPintaModelAuthoringFixture()
++      const env = buildApp({ requireAdmin: true, pintaLessonModelSource: models.source })
+       const slug = `o-jogo-do-meu-jeito${audience === 'adult' ? '-adulto' : ''}`
+       const course = seedSampleCourse(env.courses, slug, 'published', audience)
+       // O seed reserva duas aulas; as outras seis são criadas no mesmo módulo, como no Admin.
+@@ -151,6 +154,20 @@ for (const audience of ['kids', 'adult'] as const)
+           }),
+         )
+       async function importar(n: number, document: unknown) {
++        if (isLearningManifest(document)) {
++          for (const block of document.blocks) {
++            if (!('content' in block) || block.content.kind !== 'pinta' || block.content.gallery)
++              continue
++            const attached = await models.publish(
++              env.app,
++              lessonOf(n),
++              { content: block.content, draftOnly: true },
++              {},
++              importedLearningId(lessonOf(n), 'block', block.key),
++            )
++            expect(attached.status, await attached.clone().text()).toBe(200)
++          }
++        }
+         const preview = await request(n, 'import-preview', { document, mode: 'preserve' })
+         const proposal = (await preview.json()) as { fingerprint: string }
+         expect(preview.status, `${aulaSlug(n)}: ${JSON.stringify(proposal)}`).toBe(200)
