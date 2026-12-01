@@ -34,7 +34,7 @@
         {
           "uses": "actions/checkout@v5",
           "with": {
-            "ref": "04817f100ea84e2bc83f644a2bb1e7df3f653cda",
+            "ref": "0d36b71608981c2700c30043f8e6837388513cdd",
             "path": "code"
           }
         },
@@ -62,7 +62,7 @@
         },
         {
           "name": "Formatar arquivos alterados e guardar delta",
-          "run": "bun x --no-install biome check --write 'packages/arquipelago/src/interface/morada.tsx' 'packages/arquipelago/src/sistemas/morada-editor.ts' 'packages/arquipelago/tests/morada-editor.test.ts' 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/core/src/morada/build.test.ts' 'packages/core/src/morada/build.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx' 'packages/member-shell/qa/room-client.tsx' 'packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts' 'packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx' 'packages/member-shell/tests/morada-editor.test.ts' 'scripts/ci/typecheck-workflow.test.ts'\ngit diff --binary > ../formatting.patch",
+          "run": "bun x --no-install biome check --write 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx'\ngit diff --binary > ../formatting.patch",
           "working-directory": "code"
         },
         {
@@ -96,7 +96,7 @@
         {
           "uses": "actions/checkout@v5",
           "with": {
-            "ref": "04817f100ea84e2bc83f644a2bb1e7df3f653cda",
+            "ref": "0d36b71608981c2700c30043f8e6837388513cdd",
             "path": "code"
           }
         },
@@ -124,12 +124,12 @@
         },
         {
           "name": "Formatar arquivos alterados e guardar delta",
-          "run": "bun x --no-install biome check --write 'packages/arquipelago/src/interface/morada.tsx' 'packages/arquipelago/src/sistemas/morada-editor.ts' 'packages/arquipelago/tests/morada-editor.test.ts' 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/core/src/morada/build.test.ts' 'packages/core/src/morada/build.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx' 'packages/member-shell/qa/room-client.tsx' 'packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts' 'packages/member-shell/src/components/cosmetics/room/morada-room-builder.tsx' 'packages/member-shell/tests/morada-editor.test.ts' 'scripts/ci/typecheck-workflow.test.ts'\ngit diff --binary > ../formatting.patch",
+          "run": "bun x --no-install biome check --write 'packages/avatar-quarto/src/morada/piece.tsx' 'packages/community-kids/scripts/room-review-smoke.ts' 'packages/member-shell/qa/morada-pointer-preview.tsx'\ngit diff --binary > ../formatting.patch",
           "working-directory": "code"
         },
         {
-          "name": "Tipos dos seis pacotes afetados",
-          "run": "failed=0\nfor package in core members avatar-quarto member-shell arquipelago community-kids; do\n  bun run --cwd \"packages/$package\" typecheck || failed=1\ndone\nexit \"$failed\"",
+          "name": "Tipos do renderizador e da conferência",
+          "run": "failed=0\nfor package in avatar-quarto community-kids; do bun run --cwd \"packages/$package\" typecheck || failed=1; done\nexit \"$failed\"",
           "working-directory": "code"
         },
         {
