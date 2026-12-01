@@ -30,7 +30,7 @@
           "uses": "actions/checkout@v5",
           "with": {
             "path": "code",
-            "ref": "14aa23e0de53758c1199b735a7211d3f5784e160"
+            "ref": "98dc74b8c9075619bc818e67323d85047b5520c6"
           }
         },
         {
@@ -44,11 +44,6 @@
           "with": {
             "node-version": "24"
           }
-        },
-        {
-          "name": "Aplicar correções qualificadas da conciliação",
-          "run": "git apply ../operator/ops/parity-qualification/postmerge.patch\ngit add -A",
-          "working-directory": "code"
         },
         {
           "run": "bun install --frozen-lockfile",
@@ -76,7 +71,7 @@
           "uses": "actions/checkout@v5",
           "with": {
             "path": "code",
-            "ref": "14aa23e0de53758c1199b735a7211d3f5784e160"
+            "ref": "98dc74b8c9075619bc818e67323d85047b5520c6"
           }
         },
         {
@@ -90,11 +85,6 @@
           "with": {
             "node-version": "24"
           }
-        },
-        {
-          "name": "Aplicar correções qualificadas da conciliação",
-          "run": "git apply ../operator/ops/parity-qualification/postmerge.patch\ngit add -A",
-          "working-directory": "code"
         },
         {
           "run": "bun install --frozen-lockfile",
