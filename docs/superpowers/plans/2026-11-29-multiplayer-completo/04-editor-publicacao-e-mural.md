@@ -83,11 +83,13 @@ test('rodar a migração novamente não reinicia os doze meses', async () => {
 
 ## MP-29 · Paleta, blocos e ida/volta JavaScript
 
+**Estado:** implementado e revisado em `b5a57af8e` a `58507a585`, na branch `feat/multiplayer-editor-mp29`. Aguarda a suíte completa do Estúdio e o typecheck na integração para o aceite final. Ver [evidências MP-29](../../../qa/multiplayer/MP-29.md).
+
 **Depende de:** MP-02, MP-03, MP-08. **Produz:** as cinco subcategorias e os 31 IDs do contrato §5.1; geração e parsing reverso sem perda, com modalidades combináveis.
 
 **Arquivos:** criar `packages/studio/src/official-extensions/multiplayer/{manifest,blocks,blockContracts,classicIR,classicCodec,toolbox}.ts`, `blocks.test.ts`; modificar `blockly/blocks/index.ts`, `blockly/types.ts`, `buildIR.ts`, `blockCatalog.ts`, `blockContracts.ts`, `toolbox.ts`, `paletteEntries.ts`, `ir/schema.ts`, `runtimeDependencies.ts`, `generators/{js,expr,project}.ts`, `parsers/{js,project}.ts`.
 
-- [ ] Criar teste de roundtrip sem mudar regras:
+- [x] Criar teste de roundtrip sem mudar regras:
 
 ```ts
 test('bloco, código e bloco preservam entidade e ação compartilhada', () => {
@@ -100,8 +102,8 @@ test('bloco, código e bloco preservam entidade e ação compartilhada', () => {
 ```
 
 Helpers chamam geradores/parsers reais e recusam diagnóstico inesperado; não normalizam perda de blocos.
-- [ ] Rodar runner Studio; registrar cada bloco no catálogo canônico, tipos de conexão e contratos de linguagem. Separar declarar regra compartilhada de callback local de efeito. Blocos de turno/ação aparecem por subcategoria e ajuda progressiva sem quebrar documentos que já os usam.
-- [ ] Implementar gerador, parsing reverso, IR e dependências; assinaturas correspondem à API do contrato §5. Número de jogador é 1..4. Edição em Ponte/Código incompatível com bloco mostra diagnóstico e preserva fonte; não transforma função arbitrária em regra de servidor.
+- [x] Rodar runner Studio; registrar cada bloco no catálogo canônico, tipos de conexão e contratos de linguagem. Separar declarar regra compartilhada de callback local de efeito. Blocos de turno/ação aparecem por subcategoria e ajuda progressiva sem quebrar documentos que já os usam.
+- [x] Implementar gerador, parsing reverso, IR e dependências; assinaturas correspondem à API do contrato §5. Número de jogador é 1..4. Edição em Ponte/Código incompatível com bloco mostra diagnóstico e preserva fonte; não transforma função arbitrária em regra de servidor.
 - [ ] Rodar suite Studio, check de catálogo/contratos e fixtures nos três modos. Testar instalar/remover extensão, undo/redo e abertura de arquivo em computador sem consentimento. Registrar MP-29 e comitar.
 
 ## MP-30 · Catálogo e codecs Python completos
