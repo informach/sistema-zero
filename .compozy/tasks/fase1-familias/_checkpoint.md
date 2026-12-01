@@ -2,6 +2,20 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: fonte atual de destinatários preparada.**
+Authstaff-recipient-directory tem DIreal/tokenconfig obrigatório, semBearer/
+x-auth/no-store; própria sessãoTEAM_ROLE/read atual, RRreadonly/janela2s até
+projeção. Busca literal/cursorUUID/100 e selectIDs únicos/ordem/ausência. Semjoin
+nocriador; perfilpersistido preservaorigem apósbloqueio/ausência deA, sempromoverB.
+Sódisplaypúblico, status/admission/custodyNULLoureal/familyState/µsSQL, semPIIextra;
+fatosnãoelegibilidade/licença/ausênciavínculo. CoreSchema/hashv1 records/page.
+GatewayMemberscaptura/validaator/consulta/proof/hash/prazo/deepfreeze SEMDI até
+confirmarAuthprodutorSUCCESS. SQL202/973 foco7/45, HTTP136/530 (registroDIrota
+provado), Core+3gateways26/133/novos10/42; reviewindependente limpo. SemDDL/envio/
+materialização/V2/cutover. Próximo broadcasts/efeitos/licença/consumidores/V2/UX/
+corte; P102/021001 abertos. WIPLOCAL preservado/P104nãoalterada. NovoSHAremoto
+pendente; produtoratualnovo ainda nãoimplantado porserpreparação destepush.
+
 **P1-02 ativa: leitura da equipe em lote preparada, sem DI.**
 Authread globalteam próprio atual; batch1..50 explícitos kind/UUID/vitrine/
 profile/seqobservada. Contas sorted→perfis/quota sorted/deduporigem→conversas

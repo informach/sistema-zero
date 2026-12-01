@@ -31,6 +31,7 @@ import { ReadGuardianAuthorizationService } from './application/internal/read-gu
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
+import { ReadStaffRecipientDirectoryService } from './application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
 import { LogoutService } from './application/logout/logout.service'
@@ -97,6 +98,7 @@ import { DrizzleProfileCohortRepository } from './infrastructure/persistence/dri
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/persistence/drizzle/staff-conversation-authority.repository'
+import { DrizzleStaffRecipientDirectoryRepository } from './infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from './infrastructure/security/bun-password-hasher'
@@ -494,6 +496,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     staffConversationAuthority: new ReadStaffConversationAuthorityService(
       new DrizzleStaffConversationAuthorityRepository(db, () => new Date()),
+    ),
+    staffRecipientDirectory: new ReadStaffRecipientDirectoryService(
+      new DrizzleStaffRecipientDirectoryRepository(db, () => new Date()),
     ),
     historyIdentityInspection: new InspectHistoryIdentitiesService(
       new DrizzleHistoryIdentityInspectionRepository(db, () => new Date()),

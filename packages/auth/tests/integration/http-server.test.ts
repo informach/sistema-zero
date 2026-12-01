@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ForbiddenError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { decodeJwt } from 'jose'
@@ -25,6 +26,7 @@ import { ExchangeImpersonationTokenService } from '../../src/application/imperso
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
+import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from '../../src/application/login/login.service'
 import { LogoutService } from '../../src/application/logout/logout.service'
@@ -85,6 +87,7 @@ function buildApp(
     resetCooldownSeconds?: number
     ready?: boolean
     journeyReady?: boolean
+    staffRecipientDirectory?: ReadStaffRecipientDirectoryService
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -273,6 +276,7 @@ function buildApp(
     )
   }
   const app = createServer({
+    staffRecipientDirectory: opts.staffRecipientDirectory,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
       publish: unexpectedAssuranceCall,
@@ -3916,6 +3920,31 @@ describe('Auth — idades dos perfis (rota interna)', () => {
     )
     expect(atLimit.status).toBe(200)
   })
+})
+
+test('diretório atual da equipe está registrado no servidor com origem privada e serviço selecionado', async () => {
+  let calls = 0
+  const service = new ReadStaffRecipientDirectoryService({
+      read: async () => {
+        calls++
+        throw new ForbiddenError('Ator de ensaio sem sessão real.')
+      },
+    }),
+    { app } = buildApp({ staffRecipientDirectory: service }),
+    path = '/auth/internal/staff-recipient-directory',
+    body = {
+      actor: { userId: randomUUID(), sessionId: randomUUID() },
+      query: { kind: 'select', profileIds: [randomUUID()] },
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, authorization: 'Bearer browser' }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, privileged: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  expect((await app.handle(post(path, body, headers))).status).toBe(403)
+  expect(calls).toBe(1)
 })
 
 test('aferição está registrada no servidor e recusa origem inválida antes do caso de uso', async () => {

@@ -165,6 +165,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "current_staff_recipient_directory_source_prepared",
+          "authSql": "202pass/0fail/973asserts; new7/45",
+          "authHttp": "136pass/0fail/530asserts; includes full-server private route registration",
+          "coreAndGateway": "26pass/0fail/133asserts in6files; new Core4/23 and gateway6/19",
+          "independentReview": "clean, including final integration/correlation/lease test delta; no new issue or empty review round",
+          "guide": "docs/implantacao/fase-1/destinatarios-atuais.md",
+          "scope": "Actual own regular global TEAM_ROLE session and current minimal profile facts in one Auth RR readonly snapshot with at most2s lease reduced to SID expiry and final guard. Literal bounded search/keyset UUID/total before page and ordered unique ID selection with explicit absence. No dependency on creator account existence/activity or substitution by guardian/payer; existing public display rule preserved, private name only search input, no extra PII. Explicit nullable custody/status/admission/family state and exact SQL microseconds are facts, never audience eligibility/grant/attendance. Core correlation and versioned facts/page digest; real private token-required no-Bearer/no-xauth/no-store route composed in Auth. Members gateway verifies full request/proof/hash/window and freezes captured facts; no consumer DI until actual producer SHA confirmed deployed. No DDL/source writes/messages/classification/materialization or real V2 removal claim. Broadcasts/effects/actual license/routing/V2/UX/joint cutover remain mandatory; P1-02/021001 open. New commit remote qualification pending."
+        },
+        {
           "kind": "system_team_conversation_bulk_read_prepared",
           "sql": "262pass/0fail/1180asserts; bulk11/34 including50targets, reverse concurrent ordering and expiry during INSERT",
           "unit": "Bulk service2/11; conversation services, journal and disposable target23/90 in10files",

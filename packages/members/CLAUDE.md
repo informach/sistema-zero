@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: consumidor do diretório atual preparado (01/12/2026, sem DI)
+
+staff-recipient-directory gateway envia sórequest/tokenprivado, confereCoreSchema/
+ator/SID/consulta/operadorread/hash/prazo, deepfreeze/cópia antesretorno. Captura
+não renova janela por mutação e não aceita outra respostacoerente válida. Fonte
+Authreal compõeproducer; confirmá-loSUCCESS antesDI. Perfil não dependecreator
+loginativo, origemnãoéguardião/pagador; nomeprivado não éfallbackpúblico. Fatos
+status/admission/custodyNULL/familyState nãoelegibilidade/grant/ausênciadevínculo.
+Gateway6/19+Core4/23, regressãoCore/3gateways26/133; AuthSQL202/973 HTTP136/530,
+reviewindependente limpo. SemDDL/DI/rota/envio/materialização; broadcasts/jobs/
+efeitos/licença/V2/UX/corte eP102/021001 abertos. Guia destinatarios-atuais.md.
+
 ## P1-02: leitura da equipe em lote preparada (01/12/2026, sem DI)
 
 MarkSystemTeamConversationsReadService usa Authread próprio/TEAM_ROLEglobal.
