@@ -186,7 +186,7 @@ const RULE_ID = /^[a-z][a-z0-9_-]{0,63}$/
  * trocar por um padrão em silêncio mudaria o programa. Quem recusa nome desconhecido ou fora
  * do formato é o servidor, na regra publicada.
  */
-const AUTHOR_NAME = /^[^\r\n]{1,64}$/
+const AUTHOR_NAME = /^[^\r\n]{0,64}$/
 const JS_IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]{0,63}$/
 
 export function multiplayerStatementSchemas(

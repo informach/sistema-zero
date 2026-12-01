@@ -406,6 +406,7 @@ export function projectCheckAuthoring(workspace: unknown) {
     if (parent.contract.domain === 'frame') return placement.root.some((root) => root === area)
     const eligible = placement.directNested || placement.role === 'event' ? local : next
     return (
+      !(next.has('multiplayer-rule') && !placement.nested.includes('multiplayer-rule')) &&
       !placement.forbiddenNested?.some((context) => next.has(context)) &&
       !placement.forbiddenDirectNested?.some((context) => local.has(context)) &&
       placement.nested.some((context) => eligible.has(context))

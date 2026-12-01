@@ -46,11 +46,6 @@ const VALUE_TYPE_OPTIONS = [
   ['verdadeiro ou falso', 'boolean'],
 ] as const
 
-const OWNER_POLICY_OPTIONS = [
-  ['começa do zero', 'reset'],
-  ['leva os segredos junto', 'transfer-private'],
-] as const
-
 const YES_NO_OPTIONS = [
   ['não', 'false'],
   ['sim', 'true'],
@@ -160,14 +155,14 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
   {
     type: 'multiplayer_bind_player',
     placement: MULTIPLAYER_BRIDGE_PLACEMENT,
-    message0: 'Associar %1 ao jogador %2 e quando trocar de dono %3',
-    args0: [value('TARGET'), value('PLAYER'), dropdown('OWNER', OWNER_POLICY_OPTIONS)],
+    message0: 'Associar %1 ao jogador %2',
+    args0: [value('TARGET'), value('PLAYER')],
     inputsInline: true,
     previousStatement: JS_STMT,
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Liga um personagem a um jogador. Na sua tela, o personagem mostra o que o servidor confirmou; dentro de uma regra, a ligação vale para todos.',
+      'Liga um personagem a um jogador. Na sua tela, ele mostra o que o servidor confirmou; numa regra, a ligação vale para todos e a troca de dono fica no código.',
   },
   {
     type: 'multiplayer_spawn_shared',
@@ -385,14 +380,12 @@ const multiplayerBlockDefinitions: BlockDefinition[] = [
     placement: MULTIPLAYER_BRIDGE_PLACEMENT,
     message0: 'Usar os controles do meu jogador em %1',
     args0: [value('TARGET')],
-    message1: 'na regra: direção %1 pulo %2',
-    args1: [value('AXES'), value('JUMP')],
     inputsInline: true,
     previousStatement: JS_STMT,
     nextStatement: JS_STMT,
     colour: C,
     tooltip:
-      'Na sua tela, as teclas mandam só a intenção de andar. Dentro de uma regra, o servidor move o personagem com a direção e o pulo.',
+      'Na sua tela, as teclas mandam só a intenção de andar. Numa regra, o servidor move o personagem com a direção e o pulo escritos no código.',
   },
   {
     type: 'multiplayer_follow_player',

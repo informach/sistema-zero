@@ -98,11 +98,18 @@ export function parseJS(source: string): JSStatement[] {
   return parseJSWithDiagnostics(source).statements
 }
 
-export function parseJSWithDiagnostics(source: string): ParseJSResult {
-  return executeProgrammingCodeToIR(source, parseJSWithDiagnosticsCore)
+/** `multiplayerTopLevelLines`: só as N primeiras linhas são o nível principal do arquivo. */
+export function parseJSWithDiagnostics(
+  source: string,
+  options: { multiplayerTopLevelLines?: number } = {},
+): ParseJSResult {
+  return executeProgrammingCodeToIR(source, (input) => parseJSWithDiagnosticsCore(input, options))
 }
 
-function parseJSWithDiagnosticsCore(source: string): ParseJSResult {
+function parseJSWithDiagnosticsCore(
+  source: string,
+  options: { multiplayerTopLevelLines?: number },
+): ParseJSResult {
   if (!source.trim()) return { statements: [], diagnostics: [] }
   const prepared = prepareCanvas3DSourceForParse(prepareCanvasImageSourceForParse(source))
   const parseSource = prepared.source
@@ -147,7 +154,10 @@ function parseJSWithDiagnosticsCore(source: string): ParseJSResult {
     instanceVars: new Set(),
     spriteVars: new Set(),
     eventParamAliases: [],
-    multiplayer: multiplayer.multiplayerParseContext(ast.program.body),
+    multiplayer: multiplayer.multiplayerParseContext(
+      ast.program.body,
+      options.multiplayerTopLevelLines,
+    ),
   }
   // A descida recursiva também precisa estar protegida: o Babel parseia
   // aninhamentos profundos sem reclamar e só a recursão do mapeamento estoura a

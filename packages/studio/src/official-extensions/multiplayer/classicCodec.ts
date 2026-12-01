@@ -174,10 +174,8 @@ const RULE_SLOTS: Readonly<Record<string, readonly Slot[]>> = {
   multiplayer_bind_player: [
     expr('player', 'PLAYER', myPlayer),
     expr('target', 'TARGET', ACTOR_TARGET),
-    {
-      key: 'ownerPolicy',
-      spec: { kind: 'enum', field: 'OWNER', options: ['reset', 'transfer-private'] },
-    },
+    // Só existe na regra (a ponte local não troca dono): fica no código, sem campo no bloco.
+    fixed('ownerPolicy', () => lit.str('reset')),
   ],
   multiplayer_spawn_shared: [
     text('definitionId', 'KIND', 'estrela'),
@@ -203,10 +201,9 @@ const RULE_SLOTS: Readonly<Record<string, readonly Slot[]>> = {
   ],
   multiplayer_use_player_controls: [
     expr('target', 'TARGET', ACTOR_TARGET),
-    expr('axes', 'AXES', () =>
-      lit.arr([0, 0, 0].map((value) => literalExpression(lit.num(value)))),
-    ),
-    expr('jump', 'JUMP', () => literalExpression(lit.bool(false))),
+    // Direção e pulo só existem na regra (vêm dos argumentos da ação): ficam no código.
+    fixed('axes', () => lit.arr([0, 0, 0].map((value) => literalExpression(lit.num(value))))),
+    fixed('jump', () => literalExpression(lit.bool(false))),
   ],
   multiplayer_pass_turn: [expr('player', 'PLAYER', () => lit.call('current_player', null))],
   multiplayer_declare_winner: [expr('winner', 'WINNER', () => lit.null())],
@@ -265,19 +262,20 @@ const ARITHMETIC_TO_RULE: Readonly<Record<string, string>> = {
   '%': 'modulo',
 }
 const LOGIC_TO_RULE: Readonly<Record<string, string>> = { '&&': 'and', '||': 'or' }
-const RULE_TO_BLOCK: Readonly<Record<string, { type: string; op: string }>> = {
-  eq: { type: 'sz_val_compare', op: '===' },
-  lt: { type: 'sz_val_compare', op: '<' },
-  lte: { type: 'sz_val_compare', op: '<=' },
-  add: { type: 'sz_math_arithmetic', op: '+' },
-  subtract: { type: 'sz_math_arithmetic', op: '-' },
-  multiply: { type: 'sz_math_arithmetic', op: '*' },
-  divide: { type: 'sz_math_arithmetic', op: '/' },
-  modulo: { type: 'sz_math_arithmetic', op: '%' },
-  min: { type: 'sz_math_minmax', op: 'min' },
-  max: { type: 'sz_math_minmax', op: 'max' },
-  and: { type: 'sz_val_logic', op: '&&' },
-  or: { type: 'sz_val_logic', op: '||' },
+/** Bloco comum de cada operador da regra. O "menor/maior valor" chama o campo de `FN`. */
+const RULE_TO_BLOCK: Readonly<Record<string, { type: string; field: string; op: string }>> = {
+  eq: { type: 'sz_val_compare', field: 'OP', op: '===' },
+  lt: { type: 'sz_val_compare', field: 'OP', op: '<' },
+  lte: { type: 'sz_val_compare', field: 'OP', op: '<=' },
+  add: { type: 'sz_math_arithmetic', field: 'OP', op: '+' },
+  subtract: { type: 'sz_math_arithmetic', field: 'OP', op: '-' },
+  multiply: { type: 'sz_math_arithmetic', field: 'OP', op: '*' },
+  divide: { type: 'sz_math_arithmetic', field: 'OP', op: '/' },
+  modulo: { type: 'sz_math_arithmetic', field: 'OP', op: '%' },
+  min: { type: 'sz_math_minmax', field: 'FN', op: 'min' },
+  max: { type: 'sz_math_minmax', field: 'FN', op: 'max' },
+  and: { type: 'sz_val_logic', field: 'OP', op: '&&' },
+  or: { type: 'sz_val_logic', field: 'OP', op: '||' },
 }
 const BINARY_INPUTS: Readonly<Record<string, readonly [string, string]>> = {
   sz_val_compare: ['LEFT', 'RIGHT'],
@@ -285,13 +283,20 @@ const BINARY_INPUTS: Readonly<Record<string, readonly [string, string]>> = {
   sz_math_arithmetic: ['A', 'B'],
   sz_math_minmax: ['A', 'B'],
 }
+const BINARY_FIELD: Readonly<Record<string, string>> = {
+  sz_val_compare: 'OP',
+  sz_val_logic: 'OP',
+  sz_math_arithmetic: 'OP',
+  sz_math_minmax: 'FN',
+}
 
 // ================================================================ dados guardados no bloco
 
 /**
  * O que um bloco de regra guarda além dos campos visíveis (`block.data`, serializado pelo
- * próprio Blockly): os campos que o código tinha e o bloco não mostra (`extra`) e os campos
- * que o código NÃO tinha (`absent`), para a volta não inventar nenhum.
+ * próprio Blockly): os campos que o código tinha e o bloco não mostra (`extra`), os campos
+ * que o código NÃO tinha (`absent`), a ordem das chaves e, para esses dois casos, como o
+ * campo visível estava ao abrir (`pinned`). Se a criança mexe no campo, vale o que ela fez.
  */
 interface RuleBlockData {
   mp: 1
@@ -299,7 +304,9 @@ interface RuleBlockData {
   absent?: string[]
   /** Ordem das chaves no código, quando difere da ordem padrão do bloco. */
   order?: string[]
-  /** Configuração da partida inteira (só no bloco de configuração). */
+  /** Assinatura do campo visível ao abrir, para os campos em `extra`/`absent`. */
+  pinned?: Record<string, string>
+  /** Configuração da partida inteira (bloco de configuração) ou estrutura de um trecho. */
   value?: RuleLit
 }
 
@@ -309,6 +316,7 @@ const RuleBlockDataSchema = z.object({
   extra: z.array(z.object({ key: z.string().min(1).max(128), value: STORED_RULE_LIT })).optional(),
   absent: z.array(z.string().min(1).max(128)).optional(),
   order: z.array(z.string().min(1).max(128)).max(512).optional(),
+  pinned: z.record(z.string().max(128), z.string().max(256)).optional(),
   value: STORED_RULE_LIT.optional(),
 })
 
@@ -328,6 +336,7 @@ function writeData(data: RuleBlockData): string | undefined {
   if (data.extra?.length) compact.extra = data.extra
   if (data.absent?.length) compact.absent = data.absent
   if (data.order?.length) compact.order = data.order
+  if (data.pinned && Object.keys(data.pinned).length) compact.pinned = data.pinned
   if (data.value) compact.value = data.value
   return Object.keys(compact).length > 1 ? JSON.stringify(compact) : undefined
 }
@@ -339,6 +348,10 @@ export interface MultiplayerBlockTools {
   expression(block: Blockly.Block, name: string, fallback: JSExpr): JSExpr
   statements(block: Blockly.Block, name: string): JSStatement[]
 }
+
+/** Nomes dos "Para cada jogador" que envolvem o ponto da regra que está sendo convertido. */
+type IteratorScope = ReadonlySet<string>
+const NO_ITERATORS: IteratorScope = new Set()
 
 const live = (block: Blockly.Block | null): Blockly.Block | null =>
   block && !block.isInsertionMarker() && block.isEnabled() ? block : null
@@ -359,60 +372,70 @@ function ruleValueFromBlock(
   input: string,
   fallback: () => RuleLit,
   tools: MultiplayerBlockTools,
+  scope: IteratorScope,
 ): RuleLit {
   const child = live(parent.getInputTargetBlock(input))
   if (!child) return fallback()
   const type = child.type
   const op = opOfBlockType(type)
-  if (op && EXPRESSION_OPS.has(op)) return ruleBuilderFromBlock(child, op, tools)
+  if (op && EXPRESSION_OPS.has(op)) return ruleBuilderFromBlock(child, op, tools, scope)
+  const zero = () => literalExpression(lit.num(0))
   switch (type) {
     case 'multiplayer_rule_value':
-      return storedOrCode(child, fallback)
+      return storedOrCode(child) ?? fallback()
     case 'sz_val_number':
       return literalExpression(lit.num(numberField(child, 'NUM', 0)))
     case 'sz_val_bool':
       return literalExpression(lit.bool(fieldOf(child, 'VALUE') === 'true'))
     case 'sz_val_null':
       return lit.null()
-    case 'sz_val_variable':
-      return lit.obj([
-        entry('kind', lit.str('player')),
-        entry('source', lit.str('iterator')),
-        entry('iteratorId', lit.str(fieldOf(child, 'NAME'))),
-      ])
+    case 'sz_val_variable': {
+      // Só o jogador de um "Para cada jogador" que envolve a regra vira referência de
+      // jogador; outra variável é código local e o compilador recusa a mistura.
+      const name = fieldOf(child, 'NAME')
+      if (scope.has(name)) return iteratorPlayer(name)
+      break
+    }
     case 'sz_val_not':
       return lit.obj([
         entry('kind', lit.str('unary')),
         entry('op', lit.str('not')),
-        entry(
-          'value',
-          ruleValueFromBlock(child, 'VALUE', () => literalExpression(lit.bool(false)), tools),
-        ),
+        entry('value', ruleValueFromBlock(child, 'VALUE', zero, tools, scope)),
       ])
     default:
       break
   }
-  const binary = ruleBinaryFromBlock(child, tools)
+  const binary = ruleBinaryFromBlock(child, tools, scope)
   if (binary) return binary
   // Bloco comum sem equivalente na regra: vai como está e o compilador explica a recusa.
   return { t: 'js', expr: tools.expression(parent, input, { type: 'null' }) }
 }
 
-function ruleBinaryFromBlock(block: Blockly.Block, tools: MultiplayerBlockTools): RuleLit | null {
+function iteratorPlayer(name: string): RuleLit {
+  return lit.obj([
+    entry('kind', lit.str('player')),
+    entry('source', lit.str('iterator')),
+    entry('iteratorId', lit.str(name)),
+  ])
+}
+
+function ruleBinaryFromBlock(
+  block: Blockly.Block,
+  tools: MultiplayerBlockTools,
+  scope: IteratorScope,
+): RuleLit | null {
   const inputs = BINARY_INPUTS[block.type]
-  if (!inputs) return null
-  const opField = fieldOf(block, 'OP')
-  const zero = () => literalExpression(lit.num(0))
-  let left = ruleValueFromBlock(block, inputs[0], zero, tools)
-  let right = ruleValueFromBlock(block, inputs[1], zero, tools)
+  const fieldName = BINARY_FIELD[block.type]
+  if (!inputs || !fieldName) return null
+  const opField = fieldOf(block, fieldName)
   let op: string | undefined
   let negate = false
+  let swap = false
   if (block.type === 'sz_val_compare') {
     const mapped = COMPARE_TO_RULE[opField]
-    if (!mapped) return null
-    op = mapped.op
-    negate = mapped.negate === true
-    if (mapped.swap) [left, right] = [right, left]
+    op = mapped?.op
+    negate = mapped?.negate === true
+    swap = mapped?.swap === true
   } else if (block.type === 'sz_val_logic') {
     op = LOGIC_TO_RULE[opField]
   } else if (block.type === 'sz_math_arithmetic') {
@@ -421,6 +444,10 @@ function ruleBinaryFromBlock(block: Blockly.Block, tools: MultiplayerBlockTools)
     op = opField
   }
   if (!op) return null
+  const zero = () => literalExpression(lit.num(0))
+  let left = ruleValueFromBlock(block, inputs[0], zero, tools, scope)
+  let right = ruleValueFromBlock(block, inputs[1], zero, tools, scope)
+  if (swap) [left, right] = [right, left]
   const binary = lit.obj([
     entry('kind', lit.str('binary')),
     entry('op', lit.str(op)),
@@ -438,13 +465,14 @@ function ruleBinaryFromBlock(block: Blockly.Block, tools: MultiplayerBlockTools)
 
 /**
  * Trecho de regra mostrado como texto. Enquanto a criança não edita o campo, volta a estrutura
- * guardada (a mesma IR); editado, vale o texto novo, que o compilador confere.
+ * guardada (a mesma IR, inclusive `null`); editado, vale o texto novo, que o compilador
+ * confere. `null` (de JavaScript) quando o campo está vazio e não há nada guardado.
  */
-function storedOrCode(block: Blockly.Block, fallback: () => RuleLit): RuleLit {
+function storedOrCode(block: Blockly.Block): RuleLit | null {
   const code = fieldOf(block, 'CODE').trim()
   const stored = readData(block).value
   if (stored && printedCode(stored) === code) return stored
-  return code ? lit.code(code) : fallback()
+  return code ? lit.code(code) : null
 }
 
 /** Valor compartilhado fixo (`initialValue`): número ou verdadeiro/falso sem embrulho. */
@@ -458,7 +486,7 @@ function sharedValueFromBlock(
   if (!child) return fallback()
   if (child.type === 'sz_val_number') return lit.num(numberField(child, 'NUM', 0))
   if (child.type === 'sz_val_bool') return lit.bool(fieldOf(child, 'VALUE') === 'true')
-  if (child.type === 'multiplayer_rule_value') return storedOrCode(child, fallback)
+  if (child.type === 'multiplayer_rule_value') return storedOrCode(child) ?? fallback()
   return { t: 'js', expr: tools.expression(parent, input, { type: 'null' }) }
 }
 
@@ -467,29 +495,36 @@ function ruleEffectsFromBlock(
   parent: Blockly.Block,
   input: string,
   tools: MultiplayerBlockTools,
+  scope: IteratorScope,
 ): RuleLit {
   const effects: RuleLit[] = []
   for (let current = parent.getInputTargetBlock(input); current; current = current.getNextBlock()) {
     const block = live(current)
     if (!block) continue
     const op = opOfBlockType(block.type)
-    if (op && EFFECT_OPS.has(op)) effects.push(ruleBuilderFromBlock(block, op, tools))
+    if (op && EFFECT_OPS.has(op)) effects.push(ruleBuilderFromBlock(block, op, tools, scope))
     else if (block.type === 'multiplayer_rule_code') {
-      const value = storedOrCode(block, () => lit.null())
-      if (value.t !== 'null') effects.push(value)
+      const value = storedOrCode(block)
+      if (value) effects.push(value)
     } else {
-      // Comando comum não é efeito de regra: o compilador recusa com localização.
+      // Comando local numa regra (o encaixe já recusa): o compilador recusa com localização.
       effects.push(lit.code('undefined'))
     }
   }
   return lit.arr(effects)
 }
 
-function slotValue(block: Blockly.Block, slot: Slot, tools: MultiplayerBlockTools): RuleLit {
+function slotValue(
+  block: Blockly.Block,
+  slot: Slot,
+  tools: MultiplayerBlockTools,
+  scope: IteratorScope,
+): RuleLit {
   const spec = slot.spec
   switch (spec.kind) {
     case 'text':
-      return lit.str(fieldOf(block, spec.field) || spec.fallback)
+      // O texto da criança vale como está, inclusive vazio: o servidor recusa nome inválido.
+      return lit.str(fieldOf(block, spec.field))
     case 'enum': {
       const value = fieldOf(block, spec.field)
       return lit.str(spec.options.includes(value) ? value : (spec.options[0] ?? ''))
@@ -499,11 +534,11 @@ function slotValue(block: Blockly.Block, slot: Slot, tools: MultiplayerBlockTool
     case 'number':
       return lit.num(numberField(block, spec.field, spec.fallback))
     case 'expr':
-      return ruleValueFromBlock(block, spec.input, spec.fallback, tools)
+      return ruleValueFromBlock(block, spec.input, spec.fallback, tools, scope)
     case 'shared':
       return sharedValueFromBlock(block, spec.input, spec.fallback, tools)
     case 'effects':
-      return ruleEffectsFromBlock(block, spec.input, tools)
+      return ruleEffectsFromBlock(block, spec.input, tools, scopeWithIterator(block, scope))
     case 'valueType':
       return fieldOf(block, 'TYPE') === 'boolean'
         ? lit.obj([entry('kind', lit.str('boolean'))])
@@ -517,21 +552,55 @@ function slotValue(block: Blockly.Block, slot: Slot, tools: MultiplayerBlockTool
   }
 }
 
+/** O corpo de "Para cada jogador" enxerga o nome escolhido como jogador da vez. */
+function scopeWithIterator(block: Blockly.Block, scope: IteratorScope): IteratorScope {
+  if (block.type !== 'multiplayer_for_each_player') return scope
+  const name = fieldOf(block, 'VAR')
+  return name ? new Set([...scope, name]) : scope
+}
+
+/**
+ * Como o campo visível de um slot está agora. Comparada com `pinned` (o mesmo cálculo na
+ * abertura), diz se a criança mexeu num campo que o código não tinha ou tinha com outra forma.
+ */
+function liveSignature(block: Blockly.Block, spec: SlotSpec): string {
+  switch (spec.kind) {
+    case 'text':
+    case 'enum':
+    case 'bool':
+    case 'number':
+      return `campo:${fieldOf(block, spec.field)}`
+    case 'valueType':
+      return `tipo:${fieldOf(block, 'TYPE')}:${fieldOf(block, 'MIN')}:${fieldOf(block, 'MAX')}`
+    case 'expr':
+    case 'shared':
+    case 'effects':
+      return live(block.getInputTargetBlock(spec.input)) ? 'cheio' : 'vazio'
+    case 'fixed':
+      return 'fixo'
+  }
+}
+
 /** Monta o objeto da regra: campos do bloco + o que o código tinha guardado. */
-function ruleObjectFromBlock(block: Blockly.Block, tools: MultiplayerBlockTools): RuleLit {
+function ruleObjectFromBlock(
+  block: Blockly.Block,
+  tools: MultiplayerBlockTools,
+  scope: IteratorScope,
+): RuleLit {
   const slots = RULE_SLOTS[block.type] ?? []
   const data = readData(block)
   const extra = new Map((data.extra ?? []).map((item) => [item.key, item.value]))
   const absent = new Set(data.absent ?? [])
+  const pinned = data.pinned ?? {}
   const entries: RuleEntry[] = []
   for (const slot of slots) {
     const stored = extra.get(slot.key)
-    if (stored) {
-      entries.push(entry(slot.key, stored))
-      extra.delete(slot.key)
-    } else if (!absent.has(slot.key)) {
-      entries.push(entry(slot.key, slotValue(block, slot, tools)))
-    }
+    const kept = stored !== undefined || absent.has(slot.key)
+    const baseline = pinned[slot.key]
+    const edited = kept && baseline !== undefined && baseline !== liveSignature(block, slot.spec)
+    extra.delete(slot.key)
+    if (edited || !kept) entries.push(entry(slot.key, slotValue(block, slot, tools, scope)))
+    else if (stored !== undefined) entries.push(entry(slot.key, stored))
   }
   for (const [key, value] of extra) entries.push(entry(key, value))
   if (data.order?.length) {
@@ -546,12 +615,15 @@ function ruleBuilderFromBlock(
   block: Blockly.Block,
   op: MultiplayerOperationName,
   tools: MultiplayerBlockTools,
+  scope: IteratorScope,
 ): RuleLit {
   if (EMPTY_BUILDERS.has(op)) {
     const data = readData(block)
-    return data.extra?.length ? lit.call(op, ruleObjectFromBlock(block, tools)) : lit.call(op, null)
+    return data.extra?.length
+      ? lit.call(op, ruleObjectFromBlock(block, tools, scope))
+      : lit.call(op, null)
   }
-  return lit.call(op, ruleObjectFromBlock(block, tools))
+  return lit.call(op, ruleObjectFromBlock(block, tools, scope))
 }
 
 function declaration(op: MultiplayerDeclarationOp, value: RuleLit): MultiplayerDeclarationNode {
@@ -581,11 +653,11 @@ function multiplayerBlockStatement(
     case 'multiplayer_code':
       return declaration('code', lit.code(field('CODE').trim() || '/* regra vazia */'))
     case 'multiplayer_define_action_rule':
-      return declaration('action', ruleObjectFromBlock(block, tools))
+      return declaration('action', ruleObjectFromBlock(block, tools, NO_ITERATORS))
     case 'multiplayer_define_shared':
-      return declaration('define_shared', ruleObjectFromBlock(block, tools))
+      return declaration('define_shared', ruleObjectFromBlock(block, tools, NO_ITERATORS))
     case 'multiplayer_define_objective':
-      return declaration('define_objective', ruleObjectFromBlock(block, tools))
+      return declaration('define_objective', ruleObjectFromBlock(block, tools, NO_ITERATORS))
     default:
       break
   }
@@ -637,7 +709,7 @@ function multiplayerBlockStatement(
   }
   if (kind === 'effect') {
     // Efeito de regra fora de uma regra: fica como código e o compilador diz onde ele cabe.
-    const arg = EMPTY_BUILDERS.has(op) ? null : ruleObjectFromBlock(block, tools)
+    const arg = EMPTY_BUILDERS.has(op) ? null : ruleObjectFromBlock(block, tools, NO_ITERATORS)
     const code = `${MP_GLOBAL}.${camelOperation(op)}(${arg ? printRuleLit(arg, '', SIMPLE_PRINT) : ''})`
     return { type: 'rawJS', code, advanced: true } as JSStatement
   }
@@ -817,11 +889,14 @@ export function multiplayerStatementToIR(
     if (op && plain && !call.optional && tools.isTopLevel(node)) {
       return declaration(op, parseRuleLit(args[0], tools)) as unknown as JSStatement
     }
-    return raw(node, tools)
+    // Declaração ou builder fora do lugar: fica como código (o compilador explica a recusa).
+    // Método que não é do catálogo segue o parser comum.
+    return op || catalogOperation(rulesMethod) ? raw(node, tools) : undefined
   }
-  const localMethod = localMethodName(call.callee)
-  if (localMethod === null) return undefined
-  const local = call.optional ? null : localCallToIR(catalogOperation(localMethod), args, tools)
+  const localOp = catalogOperation(localMethodName(call.callee))
+  // Só os 31 IDs são do Multiplayer: `mp.andar()` de um objeto do aluno segue o parser comum.
+  if (localOp === null) return undefined
+  const local = call.optional ? null : localCallToIR(localOp, args, tools)
   return (local as JSStatement | null) ?? raw(node, tools)
 }
 
@@ -858,7 +933,12 @@ function localCallToIR(
     if (withId && (id === null || id === undefined || !isAuthorName(id))) return null
     const fn = args[args.length - 1]
     if (!tools.isInlineFunction(fn) || functionParams(fn).length !== 0) return null
-    return { type: 'mp:on', op: eventOp, ...(id ? { id } : {}), body: tools.bodyOfFn(fn) }
+    return {
+      type: 'mp:on',
+      op: eventOp,
+      ...(typeof id === 'string' ? { id } : {}),
+      body: tools.bodyOfFn(fn),
+    }
   }
   if (!(op in MULTIPLAYER_CALL_ARITY)) return null
   const callOp = op as MultiplayerCallOp
@@ -885,7 +965,7 @@ function localCallToIR(
   return {
     type: 'mp:call',
     op: callOp,
-    ...(id ? { id } : {}),
+    ...(typeof id === 'string' ? { id } : {}),
     args: values as JSExpr[],
   }
 }
@@ -913,7 +993,7 @@ export function multiplayerExpressionToIR(
   const result: MultiplayerExprNode = {
     type: 'mp:expr',
     op: exprOp,
-    ...(id ? { id } : {}),
+    ...(typeof id === 'string' ? { id } : {}),
     args: values as JSExpr[],
   }
   return result as unknown as JSExpr
@@ -928,32 +1008,95 @@ export function multiplayerSimpleValue(
 }
 
 /**
- * Prelúdio do parser: os statements do nível principal e as constantes citadas pelas
- * declarações de regra. Só olha `mp.rules.<declaração>(…)` no nível principal.
+ * Prelúdio do parser: quais statements estão no nível principal DO ARQUIVO e quais constantes
+ * do nível principal as declarações de regra usam (com as que essas constantes usam, até
+ * fechar), do mesmo jeito que o compilador resolve uma constante.
+ *
+ * `topLevelLines` limita o nível principal às primeiras linhas da unidade analisada: a Ponte
+ * analisa cada seção da partida separadamente, e o que estava DENTRO do envelope não pode
+ * virar declaração içada (o compilador recusa regra dentro de função). Sem limite, a unidade
+ * inteira é o arquivo.
  */
-export function multiplayerParseContext(body: readonly unknown[]): {
+export function multiplayerParseContext(
+  body: readonly unknown[],
+  topLevelLines: number = Number.POSITIVE_INFINITY,
+): {
   topLevel: ReadonlySet<unknown>
   ruleConstants: ReadonlySet<string>
 } {
-  const ruleConstants = new Set<string>()
-  const visit = (value: unknown, depth: number): void => {
-    const node = asNode(value)
-    if (!node || depth > 200) return
-    if (node.type === 'Identifier' && typeof node.name === 'string') ruleConstants.add(node.name)
-    for (const [key, child] of Object.entries(node)) {
-      if (key === 'loc' || key === 'start' || key === 'end' || key === 'extra') continue
-      if (Array.isArray(child)) for (const item of child) visit(item, depth + 1)
-      else if (child && typeof child === 'object') visit(child, depth + 1)
+  const topLevel = new Set(
+    body.filter((statement) => {
+      const line = (asNode(statement)?.loc as { start?: { line?: number } } | undefined)?.start
+        ?.line
+      return typeof line !== 'number' || line <= topLevelLines
+    }),
+  )
+  const constants = new Map<string, unknown>()
+  for (const statement of topLevel) {
+    const node = asNode(statement)
+    if (node?.type !== 'VariableDeclaration' || node.kind !== 'const') continue
+    for (const declarator of Array.isArray(node.declarations) ? node.declarations : []) {
+      const id = asNode(asNode(declarator)?.id)
+      if (id?.type === 'Identifier' && typeof id.name === 'string')
+        constants.set(id.name, asNode(declarator)?.init)
     }
   }
-  for (const statement of body) {
+  const referenced = new Set<string>()
+  const pending: unknown[] = []
+  for (const statement of topLevel) {
     const node = asNode(statement)
     const call = asNode(node?.type === 'ExpressionStatement' ? node.expression : null)
     if (call?.type !== 'CallExpression' || !declarationOp(rulesMethodName(call.callee))) continue
-    for (const arg of Array.isArray(call.arguments) ? call.arguments : []) visit(arg, 0)
+    pending.push(...(Array.isArray(call.arguments) ? call.arguments : []))
   }
-  ruleConstants.delete(MP_GLOBAL)
-  return { topLevel: new Set(body), ruleConstants }
+  while (pending.length > 0) {
+    for (const name of referencedIdentifiers(pending.pop())) {
+      if (referenced.has(name)) continue
+      referenced.add(name)
+      if (constants.has(name)) pending.push(constants.get(name))
+    }
+  }
+  referenced.delete(MP_GLOBAL)
+  const ruleConstants = new Set([...referenced].filter((name) => constants.has(name)))
+  return { topLevel, ruleConstants }
+}
+
+/**
+ * Identificadores LIDOS por uma expressão: ignora chaves de objeto e nomes de propriedade
+ * (`{ mode: … }`, `a.mode`), que não são referências a constantes.
+ */
+function referencedIdentifiers(root: unknown): string[] {
+  const names: string[] = []
+  const stack: Array<{ value: unknown; depth: number }> = [{ value: root, depth: 0 }]
+  while (stack.length > 0) {
+    const current = stack.pop()
+    const node = asNode(current?.value)
+    const depth = current?.depth ?? 0
+    if (!node || depth > 200) continue
+    const push = (child: unknown) => stack.push({ value: child, depth: depth + 1 })
+    switch (node.type) {
+      case 'Identifier':
+        if (typeof node.name === 'string') names.push(node.name)
+        continue
+      case 'ObjectProperty':
+        if (node.computed) push(node.key)
+        push(node.value)
+        continue
+      case 'MemberExpression':
+      case 'OptionalMemberExpression':
+        push(node.object)
+        if (node.computed) push(node.property)
+        continue
+      default:
+        break
+    }
+    for (const [key, child] of Object.entries(node)) {
+      if (key === 'loc' || key === 'start' || key === 'end' || key === 'extra') continue
+      if (Array.isArray(child)) for (const item of child) push(item)
+      else if (child && typeof child === 'object') push(child)
+    }
+  }
+  return names
 }
 
 // ================================================================ IR → bloco
@@ -1015,17 +1158,22 @@ function strValue(value: RuleLit | undefined): string | null {
 }
 
 /** Valor de regra → bloco de valor. Sempre devolve um bloco (o trecho de código no pior caso). */
-function ruleValueToBlock(value: RuleLit, t: MultiplayerWorkspaceTools): SerializedBlocklyBlock {
+function ruleValueToBlock(
+  value: RuleLit,
+  t: MultiplayerWorkspaceTools,
+  scope: IteratorScope,
+): SerializedBlocklyBlock {
   const codeBlock = () => codeFragmentBlock('multiplayer_rule_value', value)
   if (value.t === 'js') return t.expression(value.expr) ?? codeBlock()
   if (value.t === 'null') return { type: 'sz_val_null' }
   if (value.t === 'call') {
     return EXPRESSION_OPS.has(value.op)
-      ? (ruleBuilderToBlock(value, t) ?? codeBlock())
+      ? (ruleBuilderToBlock(value, t, scope) ?? codeBlock())
       : codeBlock()
   }
   const literal = literalOf(value)
-  if (literal?.t === 'num') return { type: 'sz_val_number', fields: { NUM: literal.v } }
+  if (literal?.t === 'num' && !Object.is(literal.v, -0))
+    return { type: 'sz_val_number', fields: { NUM: literal.v } }
   if (literal?.t === 'bool')
     return { type: 'sz_val_bool', fields: { VALUE: literal.v ? 'true' : 'false' } }
   const fields = objectFields(value)
@@ -1039,10 +1187,10 @@ function ruleValueToBlock(value: RuleLit, t: MultiplayerWorkspaceTools): Seriali
     if (mapped && leftName && rightName && left && right) {
       return {
         type: mapped.type,
-        fields: { OP: mapped.op },
+        fields: { [mapped.field]: mapped.op },
         inputs: {
-          [leftName]: { block: ruleValueToBlock(left, t) },
-          [rightName]: { block: ruleValueToBlock(right, t) },
+          [leftName]: { block: ruleValueToBlock(left, t, scope) },
+          [rightName]: { block: ruleValueToBlock(right, t, scope) },
         },
       }
     }
@@ -1054,21 +1202,24 @@ function ruleValueToBlock(value: RuleLit, t: MultiplayerWorkspaceTools): Seriali
   ) {
     const inner = fields.get('value')
     if (inner)
-      return { type: 'sz_val_not', inputs: { VALUE: { block: ruleValueToBlock(inner, t) } } }
+      return { type: 'sz_val_not', inputs: { VALUE: { block: ruleValueToBlock(inner, t, scope) } } }
   }
   if (
     kind === 'player' &&
     hasExactKeys(fields, ['kind', 'source', 'iteratorId']) &&
     strValue(fields.get('source')) === 'iterator'
   ) {
+    // Só vira o bloco de variável quando o nome é de um "Para cada jogador" que envolve.
     const name = strValue(fields.get('iteratorId'))
-    if (name && isJsIdentifier(name)) return { type: 'sz_val_variable', fields: { NAME: name } }
+    if (name && scope.has(name) && isJsIdentifier(name))
+      return { type: 'sz_val_variable', fields: { NAME: name } }
   }
   return codeBlock()
 }
 
 function sharedValueToBlock(value: RuleLit, t: MultiplayerWorkspaceTools): SerializedBlocklyBlock {
-  if (value.t === 'num') return { type: 'sz_val_number', fields: { NUM: value.v } }
+  if (value.t === 'num' && !Object.is(value.v, -0))
+    return { type: 'sz_val_number', fields: { NUM: value.v } }
   if (value.t === 'bool')
     return { type: 'sz_val_bool', fields: { VALUE: value.v ? 'true' : 'false' } }
   if (value.t === 'js') {
@@ -1078,9 +1229,13 @@ function sharedValueToBlock(value: RuleLit, t: MultiplayerWorkspaceTools): Seria
   return codeFragmentBlock('multiplayer_rule_value', value)
 }
 
-function ruleEffectToBlock(value: RuleLit, t: MultiplayerWorkspaceTools): SerializedBlocklyBlock {
+function ruleEffectToBlock(
+  value: RuleLit,
+  t: MultiplayerWorkspaceTools,
+  scope: IteratorScope,
+): SerializedBlocklyBlock {
   if (value.t === 'call' && EFFECT_OPS.has(value.op)) {
-    const block = ruleBuilderToBlock(value, t)
+    const block = ruleBuilderToBlock(value, t, scope)
     if (block) return block
   }
   return codeFragmentBlock('multiplayer_rule_code', value)
@@ -1092,14 +1247,57 @@ function codeFragmentBlock(type: string, value: RuleLit): SerializedBlocklyBlock
   return value.t === 'code' ? block : withData(block, { mp: 1, value })
 }
 
+/** O campo visível que o bloco mostra quando a chave não vem do código (ou vem com outra forma). */
+function defaultSlotFields(spec: SlotSpec): Record<string, string | number> {
+  switch (spec.kind) {
+    case 'text':
+      return { [spec.field]: spec.fallback }
+    case 'enum':
+      return { [spec.field]: spec.options[0] ?? '' }
+    case 'bool':
+      return { [spec.field]: spec.fallback ? 'true' : 'false' }
+    case 'number':
+      return { [spec.field]: spec.fallback }
+    case 'valueType':
+      return { TYPE: 'number', MIN: 0, MAX: 100 }
+    default:
+      return {}
+  }
+}
+
+/** A mesma conta de `liveSignature`, sobre o bloco serializado que está sendo montado. */
+function serializedSignature(
+  spec: SlotSpec,
+  fields: Record<string, string | number>,
+  inputs: Record<string, { block: SerializedBlocklyBlock }>,
+): string {
+  switch (spec.kind) {
+    case 'text':
+    case 'enum':
+    case 'bool':
+    case 'number':
+      return `campo:${String(fields[spec.field] ?? '')}`
+    case 'valueType':
+      return `tipo:${String(fields.TYPE ?? '')}:${String(fields.MIN ?? '')}:${String(fields.MAX ?? '')}`
+    case 'expr':
+    case 'shared':
+    case 'effects':
+      return inputs[spec.input] ? 'cheio' : 'vazio'
+    case 'fixed':
+      return 'fixo'
+  }
+}
+
 /**
  * Objeto de regra → campos e entradas do bloco. O que não cabe num campo (forma diferente,
- * chave desconhecida) vai para `data.extra`; chave ausente vai para `data.absent`.
+ * chave desconhecida) vai para `data.extra`; chave ausente vai para `data.absent`; para essas,
+ * `data.pinned` guarda como o campo visível ficou, para saber depois se a criança mexeu nele.
  */
 function ruleObjectToBlock(
   type: string,
   value: RuleLit | null,
   t: MultiplayerWorkspaceTools,
+  scope: IteratorScope,
 ): SerializedBlocklyBlock | null {
   const slots = RULE_SLOTS[type]
   if (!slots) return null
@@ -1109,14 +1307,17 @@ function ruleObjectToBlock(
   const inputs: Record<string, { block: SerializedBlocklyBlock }> = {}
   const extra: RuleEntry[] = []
   const absent: string[] = []
+  const pinned: Record<string, string> = {}
+  const innerScope = innerIteratorScope(type, fieldsByKey, scope)
   for (const slot of slots) {
     const stored = fieldsByKey.get(slot.key)
     fieldsByKey.delete(slot.key)
-    if (!stored) {
-      if (value !== null) absent.push(slot.key)
-      continue
-    }
-    if (!placeSlot(slot, stored, fields, inputs, t)) extra.push(entry(slot.key, stored))
+    if (stored && placeSlot(slot, stored, fields, inputs, t, innerScope)) continue
+    if (value === null) continue
+    if (stored) extra.push(entry(slot.key, stored))
+    else absent.push(slot.key)
+    Object.assign(fields, defaultSlotFields(slot.spec))
+    pinned[slot.key] = serializedSignature(slot.spec, fields, inputs)
   }
   for (const [key, remaining] of fieldsByKey) extra.push(entry(key, remaining))
   const written = (value?.entries ?? []).map((item) => item.key)
@@ -1130,7 +1331,18 @@ function ruleObjectToBlock(
     ...(Object.keys(fields).length ? { fields } : {}),
     ...(Object.keys(inputs).length ? { inputs } : {}),
   }
-  return withData(block, { mp: 1, extra, absent, ...(order ? { order } : {}) })
+  return withData(block, { mp: 1, extra, absent, pinned, ...(order ? { order } : {}) })
+}
+
+/** O corpo de "Para cada jogador" (na regra) enxerga o nome do jogador da vez. */
+function innerIteratorScope(
+  type: string,
+  fields: ReadonlyMap<string, RuleLit>,
+  scope: IteratorScope,
+): IteratorScope {
+  if (type !== 'multiplayer_for_each_player') return scope
+  const name = strValue(fields.get('iteratorId'))
+  return name ? new Set([...scope, name]) : scope
 }
 
 function placeSlot(
@@ -1139,6 +1351,7 @@ function placeSlot(
   fields: Record<string, string | number>,
   inputs: Record<string, { block: SerializedBlocklyBlock }>,
   t: MultiplayerWorkspaceTools,
+  scope: IteratorScope,
 ): boolean {
   const spec = slot.spec
   switch (spec.kind) {
@@ -1155,18 +1368,18 @@ function placeSlot(
       fields[spec.field] = value.v ? 'true' : 'false'
       return true
     case 'number':
-      if (value.t !== 'num') return false
+      if (value.t !== 'num' || Object.is(value.v, -0)) return false
       fields[spec.field] = value.v
       return true
     case 'expr':
-      inputs[spec.input] = { block: ruleValueToBlock(value, t) }
+      inputs[spec.input] = { block: ruleValueToBlock(value, t, scope) }
       return true
     case 'shared':
       inputs[spec.input] = { block: sharedValueToBlock(value, t) }
       return true
     case 'effects': {
       if (value.t !== 'arr') return false
-      const first = chain(value.items.map((item) => ruleEffectToBlock(item, t)))
+      const first = chain(value.items.map((item) => ruleEffectToBlock(item, t, scope)))
       if (first) inputs[spec.input] = { block: first }
       return true
     }
@@ -1184,7 +1397,9 @@ function placeSlot(
         kind === 'number' &&
         hasExactKeys(object, ['kind', 'minimum', 'maximum']) &&
         minimum?.t === 'num' &&
-        maximum?.t === 'num'
+        maximum?.t === 'num' &&
+        !Object.is(minimum.v, -0) &&
+        !Object.is(maximum.v, -0)
       ) {
         fields.TYPE = 'number'
         fields.MIN = minimum.v
@@ -1201,11 +1416,12 @@ function placeSlot(
 function ruleBuilderToBlock(
   value: Extract<RuleLit, { t: 'call' }>,
   t: MultiplayerWorkspaceTools,
+  scope: IteratorScope,
 ): SerializedBlocklyBlock | null {
   const type = blockTypeOf(value.op)
   if (EMPTY_BUILDERS.has(value.op) && value.arg === null) return { type }
   if (value.arg === null) return null
-  return ruleObjectToBlock(type, value.arg, t)
+  return ruleObjectToBlock(type, value.arg, t, scope)
 }
 
 function summaryOf(value: RuleLit): string {
@@ -1243,7 +1459,7 @@ export function multiplayerStatementToBlock(
         ),
       )
     }
-    const block = ruleObjectToBlock(DECLARATION_BLOCK[s.op], s.value, t)
+    const block = ruleObjectToBlock(DECLARATION_BLOCK[s.op], s.value, t, NO_ITERATORS)
     return identify(
       block ?? {
         type: 'multiplayer_code',

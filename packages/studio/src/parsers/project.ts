@@ -124,7 +124,12 @@ function parseBehaviorSource(source: string): {
   behavior: BehaviorIR
   diagnostics: ReturnType<typeof parseJSWithDiagnostics>['diagnostics']
 } {
-  const lines = stripGeneratedLifecycleEnvelope(source.split(/\r?\n/))
+  const sourceLines = source.split(/\r?\n/)
+  const lines = stripGeneratedLifecycleEnvelope(sourceLines)
+  // As seções que estavam DENTRO do envelope da partida não são o nível principal do arquivo:
+  // uma regra do Multiplayer escrita ali continua dentro da função (o compilador a recusa).
+  const insideEnvelope = lines.length !== sourceLines.length
+  const sectionOptions = insideEnvelope ? { multiplayerTopLevelLines: 0 } : {}
   const moldsIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.molds)
   const startIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.start)
   const eventsIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.events)
@@ -142,10 +147,12 @@ function parseBehaviorSource(source: string): {
   // ou escrito à mão.
   if (moldsIndex >= 0 && moldsIndex < startIndex) {
     const preamble = parseJSWithDiagnostics(lines.slice(0, moldsIndex).join('\n'))
-    const molds = parseJSWithDiagnostics(lines.slice(moldsIndex + 1, startIndex).join('\n'))
-    const start = parseJSWithDiagnostics(lines.slice(startIndex + 1, eventsIndex).join('\n'))
-    const events = parseJSWithDiagnostics(lines.slice(eventsIndex + 1, loopsIndex).join('\n'))
-    const loops = parseJSWithDiagnostics(lines.slice(loopsIndex + 1).join('\n'))
+    const section = (from: number, to?: number) =>
+      parseJSWithDiagnostics(lines.slice(from, to).join('\n'), sectionOptions)
+    const molds = section(moldsIndex + 1, startIndex)
+    const start = section(startIndex + 1, eventsIndex)
+    const events = section(eventsIndex + 1, loopsIndex)
+    const loops = section(loopsIndex + 1)
     return {
       behavior: routeBehaviorSections({
         preamble: preamble.statements,
@@ -167,9 +174,14 @@ function parseBehaviorSource(source: string): {
   // Sem marcador de moldes, mantém a recuperação legada por tipo.
   const start = parseJSWithDiagnostics(
     [...lines.slice(0, startIndex), ...lines.slice(startIndex + 1, eventsIndex)].join('\n'),
+    // Só o preâmbulo (antes do marcador) estava fora do envelope.
+    insideEnvelope ? { multiplayerTopLevelLines: startIndex } : {},
   )
-  const events = parseJSWithDiagnostics(lines.slice(eventsIndex + 1, loopsIndex).join('\n'))
-  const loops = parseJSWithDiagnostics(lines.slice(loopsIndex + 1).join('\n'))
+  const events = parseJSWithDiagnostics(
+    lines.slice(eventsIndex + 1, loopsIndex).join('\n'),
+    sectionOptions,
+  )
+  const loops = parseJSWithDiagnostics(lines.slice(loopsIndex + 1).join('\n'), sectionOptions)
   return {
     behavior: routeBehaviorSections({
       start: start.statements,
