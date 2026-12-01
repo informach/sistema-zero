@@ -70,8 +70,12 @@ describe('a tool `molda` no members (fonte)', () => {
       `ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-pinta';`,
     )
     const doMolda = read(`${MIGRATIONS}/0179_molda_block.sql`)
-    expect(doMolda).toContain(`ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-molda';`)
-    expect(doMolda).toContain(`ALTER TYPE "members"."lesson_block_kind" ADD VALUE IF NOT EXISTS 'molda';`)
+    expect(doMolda).toContain(
+      `ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-molda';`,
+    )
+    expect(doMolda).toContain(
+      `ALTER TYPE "members"."lesson_block_kind" ADD VALUE IF NOT EXISTS 'molda';`,
+    )
     const files = readdirSync(join(ROOT, MIGRATIONS)).filter((f) => f.endsWith('.sql'))
     const withMolda = files.filter((f) =>
       read(`${MIGRATIONS}/${f}`).includes(

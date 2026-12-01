@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import type { AccessDecision } from '@sistemazero/core/access-rights'
 import { randomUUID } from 'node:crypto'
+import type { AccessDecision } from '@sistemazero/core/access-rights'
 import { createLogger } from '@sistemazero/core/logging'
 import { type AnyElysia, Elysia } from 'elysia'
 import type { AccessOperationsService } from '../src/application/access-rights/access-operations.service'
@@ -275,8 +275,11 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
       'x-auth-kids-session-id': randomUUID(),
     }
     expect(
-      (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers: parent }))
-        .status,
+      (
+        await call(app, `/members/parents/family-access?profileId=${profileId}`, {
+          headers: parent,
+        })
+      ).status,
     ).toBe(200)
     for (const headers of [
       { ...parent, 'x-auth-account-id': randomUUID() },
@@ -285,7 +288,8 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
       { ...parent, 'x-auth-kids-session-id': 'sem-sessao' },
     ])
       expect(
-        (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers })).status,
+        (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers }))
+          .status,
       ).not.toBe(200)
     expect(reads).toHaveLength(1)
   })

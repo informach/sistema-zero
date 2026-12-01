@@ -230,7 +230,6 @@ const authoringApp: MembersApp = {
   },
 }
 
-
 /**
  * Prepara o curso de exemplo do helper com as aulas do extra (só os slugs e os blocos dele). O
  * helper traz duas aulas; as que passam disso são cópias da última, nas posições seguintes.
