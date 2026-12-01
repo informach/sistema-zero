@@ -2,6 +2,7 @@ import { createRequire } from 'node:module'
 const ts = createRequire(new URL('./code/packages/core/package.json', import.meta.url))('typescript')
 import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { execFileSync } from 'node:child_process'
 
 // One-shot source edit in GitHub. No runtime alias, fallback, flags or data writes.
 const root = process.cwd()
@@ -28,6 +29,10 @@ for (const name of ['consertos-onda-b-nucleo.test.tsx', 'scene-atelie.test.tsx',
 for (const name of readdirSync(join(root, 'packages/member-shell/src/components')))
   if (/^(scene-|experience-scene|exploration-stage|prediction-quiz|quiz-jardim)/.test(name) && /\.tsx?$/.test(name)) files.push('packages/member-shell/src/components/' + name)
 files.push('packages/core/src/learning/manifest-quiz.ts', 'packages/core/src/learning/index.ts', 'packages/admin/src/components/editor/scene-action-editor.tsx', 'packages/members/src/interfaces/http/learning.dtos.ts', 'packages/member-shell/src/components/use-scene-clock.ts')
+try {
+  const callers = execFileSync('rg', ['-l', 'estadoVistoDaCena', 'packages/member-shell/src', 'packages/member-shell/tests', '-g', '*.ts', '-g', '*.tsx'], { encoding: 'utf8' }).trim().split('\n')
+  for (const path of callers) if (path && !files.includes(path)) files.push(path)
+} catch (error) { if (error.status !== 1) throw error }
 
 for (const path of files) {
   const source = readFileSync(join(root, path), 'utf8')
@@ -41,6 +46,7 @@ for (const path of files) {
   function sceneType(type) { return type && [...sceneTypeNames].some(name => new RegExp('\\b' + name + '\\b').test(text(type))) }
   function findSceneTypes(n) {
     if (ts.isTypeAliasDeclaration(n) && sceneType(n.type)) sceneTypeNames.add(n.name.text)
+    if (ts.isTypeAliasDeclaration(n) && n.name.text === 'Cena' && ts.isLiteralTypeNode(n.type) && (kept.has(string(n.type.literal)) || retired.has(string(n.type.literal)))) sceneTypeNames.add(n.name.text)
     ts.forEachChild(n, findSceneTypes)
   }
   findSceneTypes(tree)
@@ -105,10 +111,14 @@ for (const path of files) {
   function visit(n) {
     if (ts.isCallExpression(n) && /(?:^|\.)test$|(?:^|\.)describe$/.test(text(n.expression)) && ts.isExpressionStatement(n.parent)) {
       const title = n.arguments[0]
-      const byTitle = title && ts.isStringLiteral(title) && [...retired].some(id => title.text.startsWith(id + ':'))
+      const byTitle = title && ts.isStringLiteral(title) && [...retired].some(id => title.text.startsWith(id + ':') || title.text.startsWith('em ' + id + ','))
       const subjects = new Set()
       function collect(c) {
         if (ts.isIdentifier(c) && c.text === 'SCENE_IDS') subjects.add('__current_catalog__')
+        if (ts.isCallExpression(c) && c.arguments[0] && string(c.arguments[0])) {
+          const id = [...retired, ...kept].find(id => string(c.arguments[0]).startsWith(id + '-'))
+          if (id) subjects.add(id)
+        }
         if (ts.isPropertyAssignment(c) && text(c.name) === 'scene' && string(c.initializer)) subjects.add(string(c.initializer))
         if (ts.isShorthandPropertyAssignment(c) && c.name.text === 'scene' && bindingScene(c.name)) subjects.add(bindingScene(c.name))
         if (ts.isCallExpression(c) && ts.isIdentifier(c.expression)) {
@@ -184,12 +194,18 @@ for (const path of files) {
       }
       typedScenes ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
       typedScenes ||= n.elements.length && n.elements.every(e => ts.isStringLiteral(e) && (retired.has(e.text) || kept.has(e.text)))
-      if (typedScenes) for (const element of n.elements) if (retired.has(string(element)) || ts.isArrayLiteralExpression(element) && retired.has(string(element.elements[0]))) {
+      for (const element of n.elements) if ((typedScenes && retired.has(string(element))) || ts.isArrayLiteralExpression(element) && (retired.has(string(element.elements[0])) || /\.test\.tsx?$/.test(path) && [...retired].some(id => string(element.elements[0])?.startsWith(id + '-')))) {
         let end = element.end
         while (/\s/.test(source[end] ?? '')) end++
         if (source[end] === ',') end++
         edits.push({ start: element.getStart(tree), end, replacement: '', kind: 'scene-array-entry' })
       }
+    }
+    if (ts.isFunctionDeclaration(n) && n.name?.text === 'estadoVistoDaCena') {
+      edit(n, '', 'retired-frame-only-state-projection'); return
+    }
+    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'estadoVistoDaCena' && n.arguments[1]) {
+      edit(n, '(' + text(n.arguments[1]) + ')', 'use-current-state-directly'); return
     }
     if (ts.isBinaryExpression(n)) {
       const result = expr(n)
@@ -233,6 +249,37 @@ for (const path of files) {
     writeFileSync(join(root, path), result)
     report.push({ path, edits: selected.length, removedBytes: source.length - result.length })
   }
+}
+
+// Reorder four retained defaults after the catalog shrinks. IDs, labels and answer keys
+// stay byte-for-byte unchanged; the current anti-pattern checks remain in force.
+{
+  const path = 'packages/core/src/learning/scene/questions.ts'
+  const source = readFileSync(join(root, path), 'utf8')
+  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true)
+  const name = node => node && (ts.isIdentifier(node) || ts.isStringLiteral(node)) ? node.text : undefined
+  const property = (object, key) => ts.isObjectLiteralExpression(object) ? object.properties.find(p => ts.isPropertyAssignment(p) && name(p.name) === key)?.initializer : undefined
+  let definitions
+  for (const statement of tree.statements) if (ts.isVariableStatement(statement))
+    for (const declaration of statement.declarationList.declarations) if (name(declaration.name) === 'SCENE_QUESTION_DEFINITIONS') definitions = declaration.initializer
+  const flips = JSON.parse(readFileSync(join(root, '../operator/ops/scene-pruning/question-order-flips.json')))
+  const edits = []
+  for (const flip of flips) {
+    const question = property(property(definitions, flip.scene), flip.part)
+    const choices = property(question, 'choices'), correct = property(question, 'correctChoiceId')
+    if (!choices || !ts.isArrayLiteralExpression(choices) || !correct || !ts.isStringLiteral(correct)) throw Error('Unsupported question order edit: ' + flip.scene)
+    const index = choices.elements.findIndex(choice => property(choice, 'id')?.text === correct.text)
+    if (index < 0 || choices.elements.length < 2) throw Error('Missing answer key')
+    if ((index === 0) === flip.first) continue
+    const elements = [...choices.elements]
+    const other = index === 0 ? 1 : index
+    ;[elements[0], elements[other]] = [elements[other], elements[0]]
+    edits.push({ start: choices.getStart(tree), end: choices.end, replacement: '[\n' + elements.map(e => e.getText(tree)).join(',\n') + '\n]' })
+    report.push({ path, questionOrder: flip, preservedIdsLabelsAndAnswerKey: true })
+  }
+  let result = source
+  for (const edit of edits.sort((a, b) => b.start - a.start)) result = result.slice(0, edit.start) + edit.replacement + result.slice(edit.end)
+  writeFileSync(join(root, path), result)
 }
 
 // Explicit module boundaries: these exports only serve the retired scenes. The paper
@@ -288,8 +335,30 @@ for (const name of removedModules) {
 // Imported side effects are preserved; only unused bindings from these closed source files go.
 for (const path of files.filter(p => !removedModules.some(name => p.endsWith('/' + name)))) {
   if (path.endsWith('quiz-jardim-scene.tsx')) continue
-  const source = readFileSync(join(root, path), 'utf8')
-  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+  let source = readFileSync(join(root, path), 'utf8')
+  let tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+  // Remove pure, unreferenced test helpers left by retired test rows. Never remove a
+  // test, an exported declaration, or an initializer that could perform a side effect.
+  if (/\.test\.tsx?$/.test(path)) for (let pass = 0; pass < 20; pass++) {
+    const counts = new Map(), dead = []
+    function count(node) {
+      if (ts.isImportDeclaration(node)) return
+      if (ts.isIdentifier(node)) counts.set(node.text, (counts.get(node.text) ?? 0) + 1)
+      ts.forEachChild(node, count)
+    }
+    count(tree)
+    function unused(node) {
+      if (node.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) return
+      if (ts.isFunctionDeclaration(node) && node.name && counts.get(node.name.text) === 1) { dead.push(node); return }
+      if (ts.isVariableStatement(node) && node.declarationList.declarations.every(d => ts.isIdentifier(d.name) && counts.get(d.name.text) === 1 && d.initializer && (ts.isArrowFunction(d.initializer) || ts.isFunctionExpression(d.initializer)))) { dead.push(node); return }
+      ts.forEachChild(node, unused)
+    }
+    unused(tree)
+    if (!dead.length) break
+    for (const node of dead.sort((a, b) => b.getStart(tree) - a.getStart(tree))) source = source.slice(0, node.getStart(tree)) + source.slice(node.end)
+    tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+  }
+  writeFileSync(join(root, path), source)
   let testCalls = 0
   const used = new Set()
   function references(node) {
