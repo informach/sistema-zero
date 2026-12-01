@@ -1,16 +1,11 @@
 import { z } from 'zod'
 import { IdentityUuidSchema } from '../identity'
-import { StudioExactVersionSchema, StudioSha256Schema } from '../studio/project-environment'
 import { type MultiplayerErrorCode, multiplayerErrorView } from './errors'
 import { MULTIPLAYER_LIMITS_V1 as limits } from './limits'
-import {
-  MULTIPLAYER_ENGINE_LANGUAGES,
-  type MultiplayerManifest,
-  type MultiplayerMode,
-  type ParseResult,
-  type PlayerInput,
-  type RuleCommand,
-} from './types'
+import { MultiplayerManifestSchema } from './manifest-schema'
+import type { MultiplayerManifest, ParseResult, PlayerInput, RuleCommand } from './types'
+
+export { dominantMultiplayerMode, MultiplayerManifestSchema } from './manifest-schema'
 
 const uint32 = z.number().int().min(0).max(limits.maxUint32)
 const action = z
@@ -21,48 +16,6 @@ const action = z
 const values = z
   .array(z.number().min(-limits.maxNumericMagnitude).max(limits.maxNumericMagnitude))
   .max(limits.maxActionValues)
-const mode = z.enum(['cooperative', 'turn-based', 'competitive-action'])
-const engineId = z.enum(
-  Object.keys(MULTIPLAYER_ENGINE_LANGUAGES) as [
-    keyof typeof MULTIPLAYER_ENGINE_LANGUAGES,
-    ...Array<keyof typeof MULTIPLAYER_ENGINE_LANGUAGES>,
-  ],
-)
-
-export function dominantMultiplayerMode(modes: readonly MultiplayerMode[]): MultiplayerMode | null {
-  if (modes.includes('competitive-action')) return 'competitive-action'
-  if (modes.includes('cooperative')) return 'cooperative'
-  return modes.includes('turn-based') ? 'turn-based' : null
-}
-
-const manifestSchema = z
-  .strictObject({
-    formatVersion: z.literal(1),
-    mode,
-    enabledModes: z.array(mode).min(1).max(3),
-    minimumPlayers: z.union([z.literal(2), z.literal(3), z.literal(4)]),
-    engine: z.strictObject({
-      engineId,
-      language: z.enum(['javascript', 'python']),
-      engineVersion: StudioExactVersionSchema,
-      adapterVersion: StudioExactVersionSchema,
-      engineHash: StudioSha256Schema,
-      protocolVersion: z.literal(1),
-    }),
-    rulesHash: StudioSha256Schema,
-    kernelHash: StudioSha256Schema,
-    protocolVersion: z.literal(1),
-    limitsVersion: z.literal(1),
-  })
-  .superRefine((value, context) => {
-    if (MULTIPLAYER_ENGINE_LANGUAGES[value.engine.engineId] !== value.engine.language)
-      context.addIssue({ code: 'custom', path: ['engine', 'language'], message: 'language' })
-    if (new Set(value.enabledModes).size !== value.enabledModes.length)
-      context.addIssue({ code: 'custom', path: ['enabledModes'], message: 'duplicate' })
-    if (dominantMultiplayerMode(value.enabledModes) !== value.mode)
-      context.addIssue({ code: 'custom', path: ['mode'], message: 'dominant' })
-  })
-
 const playerInputSchema = z.strictObject({ seq: uint32, tick: uint32, action, values })
 const ruleCommandSchema = z.strictObject({
   operationId: IdentityUuidSchema,
@@ -104,7 +57,7 @@ function parseBoundary<T>(schema: z.ZodType<T>, input: unknown): ParseResult<T> 
 
 /** Estrutura e coerência; hashes aprovados, identidade e direito exigem prova na aplicação. */
 export function parseMultiplayerManifest(input: unknown): ParseResult<MultiplayerManifest> {
-  return parseBoundary(manifestSchema, input)
+  return parseBoundary(MultiplayerManifestSchema, input)
 }
 
 export function parsePlayerInput(input: unknown): ParseResult<PlayerInput> {
