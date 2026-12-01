@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/arquipelago
 
+## Encaixe pela base (01/12/2026)
+
+`moradaTransform` (`sistemas/morada.ts`) não desconta mais metade da altura do encaixe: o
+`center` do catálogo é a BASE (o mesmo conserto da peça compartilhada do `avatar-quarto`, que
+desenha a casa do jogo). A física já segue os nós desenhados; a conta serve à reserva, ao acesso e
+ao descanso. Teste: `tests/morada.test.ts` ("a base do slot do jogo é a mesma do core"). As regras
+novas do core (vários objetos por encaixe, troféu único na casa, móvel de chão sempre no chão,
+`height` da peça de parede) vêm compiladas no bundle: publicar o jogo junto.
+
 ## Modo construção compartilhado com o quarto (26/11/2026)
 
 O editor da casa (`interface/morada.tsx`) usa o motor do core (`moradaPlace`, `applyMoradaPlacement`,

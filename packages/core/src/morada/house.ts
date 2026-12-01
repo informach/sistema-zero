@@ -3,7 +3,94 @@ import { MORADA_LIMITS, MoradaHouseSchema } from './schema'
 export { MORADA_LIMITS, MoradaHouseSchema } from './schema'
 
 import { MORADA_CATALOG } from './catalog.generated'
-import type { MoradaCatalog, MoradaHouse, MoradaPiece, MoradaVector } from './types'
+import { isMoradaTrophyTier } from './pricing'
+import type {
+  MoradaCatalog,
+  MoradaHouse,
+  MoradaInstance,
+  MoradaPiece,
+  MoradaSlot,
+  MoradaVector,
+} from './types'
+
+/**
+ * A caixa de uma peça apoiada, no chão do encaixe (01/12/2026). O `center` do encaixe no catálogo
+ * é o centro da BASE (a arte: `slot(nome, centro_base, tamanho)` no `moveis_base.py`), e a
+ * `position` do filho é o deslocamento a partir dela: X e Z em volta do centro, Y para cima.
+ */
+export function moradaSlotBox(child: MoradaInstance, piece: MoradaPiece) {
+  const cx = (piece.min[0] + piece.max[0]) / 2
+  const cz = (piece.min[2] + piece.max[2]) / 2
+  const c = Math.cos(child.rotation),
+    s = Math.sin(child.rotation)
+  const [w, , d] = moradaFootprint(piece.size, child.rotation)
+  const x = child.position[0] + cx * c + cz * s
+  const z = child.position[2] - cx * s + cz * c
+  return {
+    x0: x - w / 2,
+    x1: x + w / 2,
+    z0: z - d / 2,
+    z1: z + d / 2,
+    y0: child.position[1] + piece.min[1],
+    y1: child.position[1] + piece.max[1],
+  }
+}
+
+/**
+ * A peça cabe no encaixe. Vale a régua de antes (`|posição| × 2 + pegada`, que tratava o encaixe
+ * como centrado nos três eixos) OU a caixa de verdade sobre a base: nunca recusa uma casa que
+ * antes passava (a leitura valida e uma casa recusada não abriria mais).
+ */
+export function moradaFitsSlot(child: MoradaInstance, piece: MoradaPiece, slot: MoradaSlot) {
+  const footprint = moradaFootprint(piece.size, child.rotation)
+  const before = footprint.every(
+    (v, i) => v + Math.abs(child.position[i] ?? 0) * 2 <= (slot.size[i] ?? 0) + 0.001,
+  )
+  if (before) return true
+  const box = moradaSlotBox(child, piece)
+  const [sx, sy, sz] = slot.size
+  return (
+    box.x0 >= -sx / 2 - 0.001 &&
+    box.x1 <= sx / 2 + 0.001 &&
+    box.z0 >= -sz / 2 - 0.001 &&
+    box.z1 <= sz / 2 + 0.001 &&
+    box.y0 >= -0.001 &&
+    box.y1 <= sy + 0.001
+  )
+}
+
+/** Duas peças do mesmo encaixe se encostam (mais de 1 cm de cada lado). */
+export function moradaSlotOverlap(
+  a: MoradaInstance,
+  pieceA: MoradaPiece,
+  b: MoradaInstance,
+  pieceB: MoradaPiece,
+): boolean {
+  const p = moradaSlotBox(a, pieceA)
+  const q = moradaSlotBox(b, pieceB)
+  return (
+    Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0) > 0.01 &&
+    Math.min(p.z1, q.z1) - Math.max(p.z0, q.z0) > 0.01 &&
+    Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0) > 0.01
+  )
+}
+
+/**
+ * Troféu e vitrine de troféus valem UMA vez na casa toda (decisão da dona, 01/12/2026): a frase
+ * para a criança quando a peça já está na casa (fora `ignoreId`), ou `null`.
+ */
+export function moradaUniqueProblem(
+  house: MoradaHouse,
+  pieceId: string,
+  ignoreId?: string,
+  catalog: MoradaCatalog = MORADA_CATALOG,
+): string | null {
+  if (!isMoradaTrophyTier(pieceId, catalog)) return null
+  if (!house.instances.some((i) => i.pieceId === pieceId && i.id !== ignoreId)) return null
+  return catalog.pieces[pieceId]?.tags.includes('trophy')
+    ? 'Este troféu já está na sua casa. Cada troféu entra uma vez.'
+    : 'A vitrine de troféus já está na sua casa.'
+}
 
 /**
  * A folga da borda do cômodo (ou do lote) para uma peça: móvel 1 mm; construção 0,2 m; janela e
@@ -105,9 +192,25 @@ export function reconcileMoradaHouse(
   catalog: MoradaCatalog = MORADA_CATALOG,
 ): MoradaHouse {
   const normalized: MoradaHouse = MoradaHouseSchema.parse(house)
+  // Troféu e vitrine repetidos (antes de 01/12/2026 dava para pôr o mesmo várias vezes): fica um,
+  // de preferência o do quarto (a página Meu quarto não "perde" o troféu) e, entre iguais, o que
+  // tem mais peças em cima, depois a ordem do documento. Os dependentes dos que saem saem no laço
+  // de baixo.
+  const children = new Map<string, number>()
+  for (const i of normalized.instances)
+    if (i.parentId) children.set(i.parentId, (children.get(i.parentId) ?? 0) + 1)
+  const keep = new Map<string, MoradaInstance>()
+  for (const instance of normalized.instances) {
+    if (!isMoradaTrophyTier(instance.pieceId, catalog)) continue
+    const chosen = keep.get(instance.pieceId)
+    const score = (i: MoradaInstance) =>
+      (i.roomId === normalized.roomId ? 1000 : 0) + (children.get(i.id) ?? 0)
+    if (!chosen || score(instance) > score(chosen)) keep.set(instance.pieceId, instance)
+  }
   normalized.instances = normalized.instances.filter((instance) => {
     const piece = catalog.pieces[instance.pieceId]
-    return piece && piece.kind !== 'pet'
+    if (!piece || piece.kind === 'pet') return false
+    return !keep.has(instance.pieceId) || keep.get(instance.pieceId) === instance
   })
   let removed: boolean
   do {
@@ -157,8 +260,14 @@ export function validateMoradaHouse(
   }
   const instances = new Map(house.instances.map((instance) => [instance.id, instance]))
   if (instances.size !== house.instances.length) errors.push('Instâncias com id repetido.')
-  const usedSlots = new Set<string>()
+  // Vários objetos por encaixe (01/12/2026): sem encostar um no outro.
+  const bySlot = new Map<string, MoradaInstance[]>()
+  const unique = new Set<string>()
   for (const instance of house.instances) {
+    if (isMoradaTrophyTier(instance.pieceId, catalog)) {
+      if (unique.has(instance.pieceId)) errors.push(`${instance.id}: troféu repetido na casa.`)
+      unique.add(instance.pieceId)
+    }
     const piece = catalog.pieces[instance.pieceId]
     if (!piece) errors.push(`${instance.id}: peça desconhecida.`)
     if (piece?.kind === 'pet') errors.push(`${instance.id}: pet não é uma peça posicionada.`)
@@ -174,16 +283,19 @@ export function validateMoradaHouse(
       if (parent && parent.roomId !== instance.roomId)
         errors.push(`${instance.id}: pai em outro cômodo.`)
       const key = `${instance.parentId}:${instance.slotId}`
-      if (usedSlots.has(key)) errors.push(`${instance.id}: encaixe já ocupado.`)
-      usedSlots.add(key)
       if (piece && slot) {
-        const footprint = moradaFootprint(piece.size, instance.rotation)
-        if (
-          footprint.some(
-            (v, i) => v + Math.abs(instance.position[i] ?? 0) * 2 > (slot.size[i] ?? 0) + 0.001,
-          )
-        )
+        if (!moradaFitsSlot(instance, piece, slot))
           errors.push(`${instance.id}: peça não cabe no encaixe.`)
+        const siblings = bySlot.get(key) ?? []
+        for (const other of siblings) {
+          const model = catalog.pieces[other.pieceId]
+          if (model && moradaSlotOverlap(instance, piece, other, model)) {
+            errors.push(`${instance.id}: encosta em outra peça do mesmo encaixe.`)
+            break
+          }
+        }
+        siblings.push(instance)
+        bySlot.set(key, siblings)
       }
     } else {
       const room = instance.roomId ? rooms.get(instance.roomId) : undefined

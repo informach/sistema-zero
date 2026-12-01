@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/avatar-quarto
 
+## Encaixe pela base, arrastar e pulinho (01/12/2026)
+
+Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu).
+- ⚠️ **O que vai em cima de um móvel fica na BASE do encaixe** (o `center` do catálogo e o nó
+  `slot_*` do GLB já são a base). Até 01/12/2026 `piece.tsx` descia metade da altura do encaixe e a
+  peça afundava no móvel (o abajur de 27 cm aparecia 5 cm acima da escrivaninha). O jogo tinha a
+  mesma conta em `moradaTransform` (consertado junto). Trava: `tests/morada-slot-base.test.ts`.
+- Vários por encaixe: `MoradaHouseView` agrupa os filhos por encaixe (um portal por encaixe, cada
+  peça com a chave dela; antes uma chave por `slot.id` repetiria).
+- Props opcionais novas (sem elas, nada muda): `onGrab(instance, ponteiro)` (apertar e arrastar
+  mais de `MORADA_GRAB_PX`, 6 px: a câmera fica parada desde o apertar, o consumidor assume o
+  arraste, e o clique que fecha o arraste não escolhe a peça), `bounce` na peça e
+  `bounce: {id, n}` na casa (pulinho de 150 ms; nada com `paused`). `onSelect` recebe também
+  `{clientX, clientY, pointerType}` (o "tocar perto" do quarto Kids).
+
 ## Quarto, casa e pets Morada (14/11/2026)
 
 - O desenho aprovado está em `docs/plans/2026-11-14-morada-design.md`.

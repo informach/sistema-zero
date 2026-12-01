@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/core
 
+## Morada: encaixe pela base, vários por encaixe, troféu único (01/12/2026)
+
+Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu). Vale para o
+quarto da plataforma, o jogo e o members (todos validam pelo core).
+- ⚠️ **O `center` do encaixe é o centro da BASE** (arte: `slot(nome, centro_base, tamanho)` no
+  `artes-3d/codigo/arte/moveis_base.py`). A `position` do filho é o deslocamento a partir dela: X/Z
+  em volta do centro, Y para cima (peça em pé = `-min[1]`). `moradaSlotBox` dá a caixa do filho.
+- `validateMoradaHouse`: saiu "encaixe já ocupado"; vários objetos por encaixe, sem encostar
+  (`moradaSlotOverlap`, > 1 cm nos três eixos). `moradaFitsSlot` aceita a régua de antes
+  (`|pos|×2 + pegada`) OU a caixa sobre a base: ⚠️ nunca pode ficar mais estrita que antes, porque
+  a leitura do members valida e casa recusada não abre mais. Troféu e vitrine
+  (`isMoradaTrophyTier`) valem UMA vez na casa toda ("troféu repetido").
+- `reconcileMoradaHouse` deixa um troféu/vitrine de cada (o do quarto primeiro, depois o que tem
+  mais peças em cima) e tira os dependentes dos outros, sem mudar o documento recebido.
+- `build.ts`: `moradaInstanceWorld` (posição no cômodo subindo pelos pais), `moradaSurfaces`
+  (encaixes sem `part`; `exclude` tira a peça e o que está em cima dela), `moradaPlaceOnSurface`
+  (passos de `MORADA_SURFACE_STEP`, 5 cm), `moradaFreeSpot` (de baixo para cima, da esquerda para
+  a direita: "Em cima…" e o troféu que vai direto para a vitrine), `moradaFloorSpotNear` (o
+  "Descer" ao lado do móvel), `moradaUniqueProblem`, `moradaSize` (P < 30 cm, M < 1 m, G),
+  `isMoradaMiudeza` (< 5 cm) e `moradaTrayTab` (as abas da loja, saiu do `matchesTab` do
+  member-shell para o jogo usar).
+- `moradaPlace`: móvel e peça de apoio no chão voltam SEMPRE ao chão (a base não passa mais a
+  altura; só a peça de teto guarda a dela); opção `height` (centro da peça de parede, passo
+  `MORADA_HEIGHT_STEP` de 10 cm, preso entre o chão e o alto da parede); troféu repetido recusa;
+  base vinda de um encaixe sai dele. `moradaOverlap` compara também a faixa de altura e conta a
+  peça de apoio solta no chão.
+- ⚠️ Deploy: a regra nova é mais permissiva (vários por encaixe): o members precisa estar no ar
+  antes de uma tela gravar isso; o jogo compila o core no bundle (publicar junto).
+- Testes: `house.test.ts` (base, régua antiga aceita, troféu repetido e leitura) e o bloco
+  "quarto mais fácil" de `build.test.ts`.
+
 ## P1-02: ator real no contexto de aprendizagem (01/12/2026)
 
 ResolvedLearnerStorageScopeSchema exige verifiedActor readonly, produzido pelo

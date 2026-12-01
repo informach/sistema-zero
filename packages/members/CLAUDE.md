@@ -1013,6 +1013,15 @@ Espaço (a conta, ou o da equipe) → Bibliotecas → Modelos
   `curso` (título do curso do grupo, via `members.courses` no SQL) e `mural` (frase pronta quando o
   grupo inclui o Mural completo, vazia se não). Deploy do members ANTES do seed do messaging.
 
+## Casa Morada: vários por encaixe e troféu único (01/12/2026)
+
+O serviço não mudou de forma: grava e lê pela régua do core (ver o CLAUDE.md de lá). Agora
+aceita vários objetos no mesmo encaixe (sem encostar), recusa troféu ou vitrine repetidos na casa
+toda ("troféu repetido", também quando o outro está num cômodo que o PUT `scope: 'room'` não
+mandou) e, na leitura, `reconcileMoradaHouse` deixa um de cada sem mudar a revisão. ⚠️ A regra de
+vários por encaixe é mais permissiva: este serviço precisa estar no ar antes do quarto e do jogo
+que gravam isso. Testes: os três casos de 01/12/2026 em `tests/unit/morada-house.service.test.ts`.
+
 ## Casa Morada (14/11/2026, implementação local)
 
 - **Revisão de 26/11/2026 (full review do modo construção):**

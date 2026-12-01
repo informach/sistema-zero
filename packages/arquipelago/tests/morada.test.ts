@@ -5,6 +5,7 @@ import {
   createMoradaHouse,
   MORADA_CATALOG,
   type MoradaInstance,
+  moradaInstanceWorld,
   moradaPlace,
   moradaRemove,
 } from '@sistemazero/avatar-quarto/morada/catalog'
@@ -81,7 +82,7 @@ describe('casa nativa, catálogo e física', () => {
     expect(boxes[0]!.center[2]).toBeCloseTo(-piece.colliders[0]!.center[0])
     expect(boxes[0]!.size).toEqual(piece.colliders[0]!.size)
   })
-  test('filho acompanha o fundo do slot, cômodo e giro do pai', () => {
+  test('filho acompanha a base do slot, cômodo e giro do pai', () => {
     const parentPiece = Object.values(MORADA_CATALOG.pieces).find((p) => p.slots.length > 0)!
     const slot = parentPiece.slots[0]!
     const parent: MoradaInstance = {
@@ -114,9 +115,42 @@ describe('casa nativa, catálogo e física', () => {
     }
     const transform = moradaTransform(house, child)
     expect(transform.position[0]).toBeCloseTo(7 + slot.center[2])
-    expect(transform.position[1]).toBeCloseTo(3.2 + slot.center[1] - slot.size[1] / 2)
+    expect(transform.position[1]).toBeCloseTo(3.2 + slot.center[1])
     expect(transform.position[2]).toBeCloseTo(5 - slot.center[0])
     expect(transform.rotation).toBeCloseTo(Math.PI / 2)
+  })
+  test('a base do slot do jogo é a mesma do core (moradaInstanceWorld) mais a origem do cômodo', () => {
+    const shelf = 'moveis/estantes/estante_nichos_8_azul'
+    const house = {
+      ...createMoradaHouse(),
+      rooms: [
+        {
+          id: 'quarto',
+          label: 'Q',
+          origin: [1, 3.2, -2] as [number, number, number],
+          size: [8, 6] as [number, number],
+        },
+      ],
+      instances: [
+        { id: 'estante', pieceId: shelf, position: [1, 0, -1], rotation: 0.7, roomId: 'quarto' },
+        {
+          id: 'brinquedo',
+          pieceId: 'moveis/objetos/brinquedo_bola_azul',
+          position: [0.02, 0, -0.01],
+          rotation: 0.3,
+          roomId: 'quarto',
+          parentId: 'estante',
+          slotId: 'slot_nicho_2_3',
+        },
+      ] as MoradaInstance[],
+    }
+    const world = moradaInstanceWorld(house, 'brinquedo')
+    if (!world) throw new Error('mundo')
+    const game = moradaTransform(house, house.instances[1]!)
+    expect(game.position[0]).toBeCloseTo(1 + world.position[0])
+    expect(game.position[1]).toBeCloseTo(3.2 + world.position[1])
+    expect(game.position[2]).toBeCloseTo(-2 + world.position[2])
+    expect(game.rotation).toBeCloseTo(world.rotation)
   })
   test('quarto sem saída é recusado e não depende da escala da ilha antiga', () => {
     const house = createMoradaHouse()
