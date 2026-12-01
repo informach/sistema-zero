@@ -8,6 +8,7 @@ import postgres from 'postgres'
 import { createFunnelRepo } from '../../src/db/repo'
 import { componentAcceptances, familyOrders, schema } from '../../src/db/schema'
 import { createFamilyOrderService } from '../../src/server/checkout-components'
+import { OrderDependencyUnavailableError } from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import {
@@ -24,6 +25,8 @@ import {
 
 /** Banco isolado fornecido explicitamente (cria um banco novo por bateria). */
 const url = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
+if (process.env.FAMILY_ORDERS_TEST_REQUIRED === '1' && !url)
+  throw new Error('FAMILY_ORDERS_TEST_DATABASE_URL obrigatória nesta bateria.')
 const TOKEN = 'funnel-internal-token-p105'
 const payer = {
   name: 'Responsável Teste',
@@ -374,5 +377,43 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     const view = await ctx.service.status(accountId, first.orderId)
     expect(view.state).toBe('needs_review')
     expect(ctx.members.commands).toHaveLength(0)
+  }, 60_000)
+
+  test('biblioteca sem id publicado recusa com a dependência P1-10, sem cobrar nem gravar pedido', async () => {
+    now = new Date('2026-12-01T12:03:00.000Z')
+    const ctx = setup()
+    const quote = familyQuote([ANNUAL_LIBRARY])
+    const service = createFamilyOrderService({
+      store: createFamilyOrderStore(db),
+      catalog: { claim: async () => quote },
+      family: ctx.stages.family,
+      libraries: { publishedLibraryId: async () => null },
+      workshops: ctx.stages.workshops,
+      payments: ctx.payments.port,
+      credits: ctx.credits.port,
+      members: ctx.members.port,
+      clock,
+      log: () => {},
+    })
+    const accountId = randomUUID()
+    const failure = await service
+      .create({
+        accountId,
+        idempotencyKey: randomUUID(),
+        quoteId: quote.snapshot.id,
+        checkoutContextId: quote.checkoutContextId,
+        acceptances: acceptancesFor(quote),
+        payer,
+        oneTimeMethod: { kind: 'pix' },
+      })
+      .then(
+        () => null,
+        (error: unknown) => error,
+      )
+    expect(failure instanceof OrderDependencyUnavailableError).toBe(true)
+    expect((failure as OrderDependencyUnavailableError).dependency).toBe('P1-10')
+    expect(ctx.payments.calls).toHaveLength(0)
+    const stored = await db.select().from(familyOrders).where(eq(familyOrders.accountId, accountId))
+    expect(stored).toHaveLength(0)
   }, 60_000)
 })

@@ -322,11 +322,18 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         coverage,
       })
       const libraryIds: Record<string, string | null> = {}
-      for (const component of quote.components)
-        if (component.benefits.library)
-          libraryIds[component.benefits.library] = await deps.libraries.publishedLibraryId(
-            component.benefits.library,
+      for (const component of quote.components) {
+        const library = component.benefits.library
+        if (!library) continue
+        const libraryId = await deps.libraries.publishedLibraryId(library)
+        // Sem id publicado não há o que entregar: recusa com a dependência, sem inventar recurso.
+        if (!libraryId)
+          throw new OrderDependencyUnavailableError(
+            'P1-10',
+            `A biblioteca "${component.description}" ainda não foi publicada (P1-10).`,
           )
+        libraryIds[library] = libraryId
+      }
       const workshops = []
       for (const workshopRef of input.workshopRefs)
         workshops.push(await deps.workshops.priced({ accountId: input.accountId, workshopRef }))

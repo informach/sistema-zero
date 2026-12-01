@@ -67,6 +67,8 @@ function membersReady(stdout: ReadableStream<Uint8Array>) {
 const P105_READY = 'P105_MEMBERS_READY '
 const funnelUrl = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
 const membersUrl = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
+if (process.env.FAMILY_ORDERS_TEST_REQUIRED === '1' && (!funnelUrl || !membersUrl))
+  throw new Error('FAMILY_ORDERS_TEST_DATABASE_URL e ACCESS_RIGHTS_TEST_DATABASE_URL obrigatórias.')
 const MEMBERS_TOKEN = 'p105-members-internal-token-0123456789'
 const FUNNEL_TOKEN = 'p105-funnel-internal-token'
 
