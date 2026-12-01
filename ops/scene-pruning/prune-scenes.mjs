@@ -17,6 +17,7 @@ const files = []
 const actionSource = readFileSync(join(root, 'packages/core/src/learning/scene/actions.ts'), 'utf8')
 const actionTree = ts.createSourceFile('actions.ts', actionSource, ts.ScriptTarget.Latest, true)
 const retiredActionTypes = new Set()
+for (const type of policy.removedActionTypes ?? []) retiredActionTypes.add(type)
 function falseOnly(node) {
   if (ts.isReturnStatement(node)) return node.expression?.kind === ts.SyntaxKind.FalseKeyword
   if (ts.isBlock(node)) return node.statements.length > 0 && node.statements.every(falseOnly)
@@ -52,7 +53,7 @@ for (const name of ['consertos-onda-b-nucleo.test.tsx', 'scene-atelie.test.tsx',
 }
 for (const name of readdirSync(join(root, 'packages/member-shell/src/components')))
   if (/^(scene-|experience-scene|exploration-stage|prediction-quiz|quiz-jardim)/.test(name) && /\.tsx?$/.test(name)) files.push('packages/member-shell/src/components/' + name)
-files.push('packages/core/src/learning/manifest-quiz.ts', 'packages/core/src/learning/index.ts', 'packages/admin/src/components/editor/scene-action-editor.tsx', 'packages/members/src/interfaces/http/learning.dtos.ts', 'packages/member-shell/src/components/use-scene-clock.ts')
+files.push('packages/core/src/learning/manifest-quiz.ts', 'packages/core/src/learning/index.ts', 'packages/admin/src/components/editor/scene-action-editor.tsx', 'packages/admin/src/components/professor/lesson-learning-panel.tsx', 'packages/members/src/interfaces/http/learning.dtos.ts', 'packages/member-shell/src/components/use-scene-clock.ts')
 try {
   const callers = execFileSync('git', ['grep', '-l', '-F', 'estadoVistoDaCena', '--', 'packages/member-shell/src', 'packages/member-shell/tests'], { encoding: 'utf8' }).trim().split('\n')
   for (const path of callers) if (/\.tsx?$/.test(path) && !files.includes(path)) files.push(path)
@@ -240,6 +241,20 @@ for (const path of files) {
         parent = parent.parent
       }
       typedScenes ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
+      if (path.endsWith('/scene-action-editor.tsx')) for (const element of n.elements) {
+        if (!ts.isSpreadElement(element)) continue
+        const types = new Set()
+        function collectTypes(node) {
+          if (ts.isPropertyAssignment(node) && text(node.name) === 'type' && string(node.initializer)) types.add(string(node.initializer))
+          ts.forEachChild(node, collectTypes)
+        }
+        collectTypes(element)
+        if (!types.size || [...types].some(type => !retiredActionTypes.has(type))) continue
+        let end = element.end
+        while (/\s/.test(source[end] ?? '')) end++
+        if (source[end] === ',') end++
+        edits.push({ start: element.getStart(tree), end, replacement: '', kind: 'retired-editor-action-spread' })
+      }
       if (path.endsWith('/scene-action-editor.tsx')) for (const element of n.elements) {
         if (!ts.isObjectLiteralExpression(element)) continue
         const value = element.properties.find(p => ts.isPropertyAssignment(p) && text(p.name) === 'value')
