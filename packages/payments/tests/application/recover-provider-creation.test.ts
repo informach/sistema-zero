@@ -267,6 +267,125 @@ test('an edited provider reference cannot transfer a subscription already attach
   expect((await f.subscriptions.findById(f.subscription.id))?.providerSubscriptionId).toBeNull()
 })
 
+test.each([
+  'BOLETO',
+  'CREDIT_CARD',
+] as const)('a notification with no local reference discovers the %s source from actual details, then verifies it freshly', async (method) => {
+  const f = await fixture(method)
+  let discoveryReads = 0,
+    verificationReads = 0
+  const discover = f.gateway.observeInvoiceCharge.bind(f.gateway)
+  const verify = f.gateway.observeCreatedCharge.bind(f.gateway)
+  f.gateway.observeInvoiceCharge = async (id) => {
+    discoveryReads++
+    return discover(id)
+  }
+  f.gateway.observeCreatedCharge = async (input) => {
+    verificationReads++
+    return verify(input)
+  }
+  expect(await f.service.recoverNotifiedCharge(f.proof.providerPaymentId)).toEqual({
+    kind: 'BOUND',
+    sourceId: f.payment.id,
+  })
+  expect(discoveryReads).toBe(1)
+  expect(verificationReads).toBe(1)
+  expect((await f.payments.findById(f.payment.id))?.status).toBe('PENDING')
+  expect(f.gateway.boletoCreatedCount + f.gateway.cardCreatedCount).toBe(0)
+})
+
+test('charge candidate discovery does not replace its fresh association proof', async () => {
+  const f = await fixture('BOLETO')
+  const discover = f.gateway.observeInvoiceCharge.bind(f.gateway)
+  f.gateway.observeInvoiceCharge = async (id) => {
+    const proof = await discover(id)
+    f.gateway.creationChargeObservations.set(id, { ...proof, localReference: crypto.randomUUID() })
+    return proof
+  }
+  expect(await f.service.recoverNotifiedCharge(f.proof.providerPaymentId)).toEqual({
+    kind: 'REVIEW',
+    reason: 'PROVIDER_MISMATCH',
+  })
+  expect((await f.payments.findById(f.payment.id))?.providerPaymentId).toBeNull()
+})
+
+test('missing or non-UUID provider references cannot be guessed from price, plan or payer', async () => {
+  for (const reference of [null, 'human-label']) {
+    const f = await fixture('BOLETO')
+    f.gateway.creationChargeObservations.set(f.proof.providerPaymentId, {
+      ...f.proof,
+      localReference: reference,
+    })
+    expect(await f.service.recoverNotifiedCharge(f.proof.providerPaymentId)).toEqual({
+      kind: 'REVIEW',
+      reason: 'SOURCE_MISSING',
+    })
+    expect((await f.payments.findById(f.payment.id))?.providerPaymentId).toBeNull()
+  }
+})
+
+test('known charge identity is recognized without creating or observing another resource', async () => {
+  const f = await fixture('BOLETO')
+  await f.service.recoverCharge(f.input)
+  f.gateway.observeInvoiceCharge = async () => {
+    throw new Error('Must not read a known identity for discovery')
+  }
+  expect(await f.service.recoverNotifiedCharge(f.proof.providerPaymentId)).toEqual({
+    kind: 'ALREADY_BOUND',
+    sourceId: f.payment.id,
+  })
+  expect((await f.payments.findById(f.payment.id))?.status).toBe('PENDING')
+})
+
+test('candidate discovery distinguishes invalid provider evidence from an unavailable source', async () => {
+  const f = await fixture('BOLETO')
+  f.gateway.observeInvoiceCharge = async () => {
+    throw new ProviderCreationEvidenceError()
+  }
+  expect(await f.service.recoverNotifiedCharge(f.proof.providerPaymentId)).toEqual({
+    kind: 'REVIEW',
+    reason: 'PROVIDER_EVIDENCE_INVALID',
+  })
+  const unavailable = new Error('Controlled unavailable source')
+  f.gateway.observeInvoiceCharge = async () => {
+    throw unavailable
+  }
+  await expect(f.service.recoverNotifiedCharge(f.proof.providerPaymentId)).rejects.toBe(unavailable)
+})
+
+test('subscription-only notification discovers its source but cannot activate it or count money', async () => {
+  const f = await subscriptionFixture()
+  let reads = 0
+  const observe = f.gateway.observeCreatedSubscription.bind(f.gateway)
+  f.gateway.observeCreatedSubscription = async (id) => {
+    reads++
+    return observe(id)
+  }
+  expect(await f.service.recoverNotifiedSubscription('81')).toEqual({
+    kind: 'BOUND',
+    sourceId: f.subscription.id,
+  })
+  expect(reads).toBe(2)
+  expect((await f.subscriptions.findById(f.subscription.id))?.status).toBe('PENDING')
+  expect((await f.subscriptions.findById(f.subscription.id))?.cyclesCompleted).toBe(0)
+  expect(f.gateway.subscriptionCreatedCount).toBe(0)
+})
+
+test('subscription candidate discovery does not authorize a later divergent plan', async () => {
+  const f = await subscriptionFixture()
+  let reads = 0
+  const observe = f.gateway.observeCreatedSubscription.bind(f.gateway)
+  f.gateway.observeCreatedSubscription = async (id) => {
+    const proof = await observe(id)
+    return ++reads === 1 ? proof : { ...proof, planId: 'another-plan' }
+  }
+  expect(await f.service.recoverNotifiedSubscription('81')).toEqual({
+    kind: 'REVIEW',
+    reason: 'PROVIDER_MISMATCH',
+  })
+  expect((await f.subscriptions.findById(f.subscription.id))?.providerSubscriptionId).toBeNull()
+})
+
 test('subscription recovery binds its original plan without activating or counting paid cycles', async () => {
   const f = await subscriptionFixture()
   expect(await f.service.recoverSubscription(f.subscriptionInput)).toEqual({

@@ -95,11 +95,12 @@ test('creation recovery uses actual read clients and never sends a resource-crea
     (await gateway.observeCreatedCharge({ method: 'CREDIT_CARD', id: '391' })).localReference,
   ).toBe(localReference)
   expect((await gateway.observeCreatedSubscription('81')).planId).toBe('3')
+  expect((await gateway.observeInvoiceCharge('391')).method).toBe('CREDIT_CARD')
   expect(
     calls
       .filter((call) => !call.url.endsWith('/oauth/token') && !call.url.endsWith('/authorize'))
       .map((call) => call.method),
-  ).toEqual(['GET', 'GET', 'GET'])
+  ).toEqual(['GET', 'GET', 'GET', 'GET'])
 })
 
 test('creation reader refuses a foreign method and missing response identity', async () => {
@@ -129,6 +130,9 @@ test('creation reader refuses a foreign method and missing response identity', a
     gateway.observeCreatedCharge({ method: 'CREDIT_CARD', id: '../other' }),
   ).rejects.toBeInstanceOf(ProviderCreationEvidenceError)
   await expect(gateway.observeCreatedSubscription('81/../391')).rejects.toBeInstanceOf(
+    ProviderCreationEvidenceError,
+  )
+  await expect(gateway.observeInvoiceCharge('../391')).rejects.toBeInstanceOf(
     ProviderCreationEvidenceError,
   )
   expect(calls.length).toBe(before)

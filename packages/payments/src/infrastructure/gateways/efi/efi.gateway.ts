@@ -112,7 +112,7 @@ export class EfiPaymentGateway implements PaymentGateway {
       const observed =
         input.method === 'PIX'
           ? parseCreatedPix(await this.client.detailCharge(input.id), input.id)
-          : parseCreatedCharge(await this.requireCobrancas().detailCharge(input.id), input.id)
+          : await this.observeInvoiceCharge(input.id)
       if (observed.method !== null && observed.method !== input.method)
         throw new ProviderCreationEvidenceError()
       return observed
@@ -126,6 +126,16 @@ export class EfiPaymentGateway implements PaymentGateway {
     try {
       if (!/^[1-9]\d{0,63}$/.test(id)) throw new ProviderCreationEvidenceError()
       return parseCreatedSubscription(await this.requireCobrancas().detailSubscription(id), id)
+    } catch (error) {
+      if (error instanceof ProviderCreationEvidenceError) throw error
+      throw toEfiGatewayError(error)
+    }
+  }
+
+  async observeInvoiceCharge(id: string): Promise<CreatedChargeObservation> {
+    try {
+      if (!/^[1-9]\d{0,63}$/.test(id)) throw new ProviderCreationEvidenceError()
+      return parseCreatedCharge(await this.requireCobrancas().detailCharge(id), id)
     } catch (error) {
       if (error instanceof ProviderCreationEvidenceError) throw error
       throw toEfiGatewayError(error)

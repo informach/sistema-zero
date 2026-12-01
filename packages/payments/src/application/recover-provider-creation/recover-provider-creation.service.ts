@@ -36,6 +36,47 @@ export class RecoverProviderCreationService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
+  /** An authenticated notification supplies only the external ID. A missing token reference is never guessed. */
+  async recoverNotifiedCharge(chargeId: string): Promise<CreationRecoveryResult> {
+    const attached = await this.payments.findByProviderPaymentId(this.provider.provider, chargeId)
+    if (attached) return { kind: 'ALREADY_BOUND', sourceId: attached.id }
+    const proof = await this.provider.observeInvoiceCharge(chargeId).catch((error) => {
+      if (error instanceof ProviderCreationEvidenceError) return null
+      throw error
+    })
+    if (!proof) return review('PROVIDER_EVIDENCE_INVALID')
+    if (proof.providerPaymentId !== chargeId || proof.method === 'PIX')
+      return review('PROVIDER_MISMATCH')
+    if (!proof.localReference || !localId.test(proof.localReference))
+      return review('SOURCE_MISSING')
+    // The first GET discovers a candidate only. Association performs its own fresh GET and all source checks.
+    return this.recoverCharge({ kind: 'COBRANCAS', chargeId, localReference: proof.localReference })
+  }
+
+  async recoverNotifiedSubscription(
+    providerSubscriptionId: string,
+  ): Promise<CreationRecoveryResult> {
+    const attached = await this.subscriptions.findByProviderSubscriptionId(
+      this.provider.provider,
+      providerSubscriptionId,
+    )
+    if (attached) return { kind: 'ALREADY_BOUND', sourceId: attached.id }
+    const proof = await this.provider
+      .observeCreatedSubscription(providerSubscriptionId)
+      .catch((error) => {
+        if (error instanceof ProviderCreationEvidenceError) return null
+        throw error
+      })
+    if (!proof) return review('PROVIDER_EVIDENCE_INVALID')
+    if (proof.providerSubscriptionId !== providerSubscriptionId) return review('PROVIDER_MISMATCH')
+    if (!proof.localReference || !localId.test(proof.localReference))
+      return review('SOURCE_MISSING')
+    return this.recoverSubscription({
+      providerSubscriptionId,
+      localReference: proof.localReference,
+    })
+  }
+
   async recoverCharge(input: ChargeInput): Promise<CreationRecoveryResult> {
     if (input.kind === 'PIX' && input.paymentId !== undefined && !localId.test(input.paymentId))
       return review('SOURCE_MISSING')

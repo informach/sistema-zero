@@ -391,6 +391,13 @@ export class FakePixGateway implements PaymentGateway {
     if (!observation) throw new Error('Prova de assinatura não configurada no fake')
     return structuredClone(observation)
   }
+  async observeInvoiceCharge(id: string): Promise<CreatedChargeObservation> {
+    if (this.failGetCardChargeIds.has(id) || this.failGetBoletoChargeIds.has(id))
+      throw new Error('Falha simulada ao consultar a cobrança desconhecida')
+    const observation = this.creationChargeObservations.get(id)
+    if (!observation) throw new Error('Prova de criação não configurada no fake')
+    return structuredClone(observation)
+  }
   chargeStatus: ProviderChargeStatus = 'PAID'
   createdCount = 0
   /** Total de chamadas a createPixCharge (inclui as que falharam). */

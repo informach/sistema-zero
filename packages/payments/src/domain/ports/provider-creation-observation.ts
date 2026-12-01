@@ -18,6 +18,8 @@ export interface ProviderCreationReader {
     id: string
   }): Promise<CreatedChargeObservation>
   observeCreatedSubscription(id: string): Promise<CreatedSubscriptionObservation>
+  /** Boleto/card invoice details when the local source and its method are not known yet. */
+  observeInvoiceCharge(id: string): Promise<CreatedChargeObservation>
 }
 
 /** Sanitized source observations. Missing reference/date is never synthesized by the reader. */
