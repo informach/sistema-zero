@@ -784,7 +784,9 @@ jobs:
   studio-e2e-chromium:
     name: studio-e2e-chromium-${{ matrix.shard }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 166 cases in shard 3 plus compiler/browser setup exceeded 30m on 01/12.
+    # Keep per-test deadlines and the full three-shard suite unchanged.
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
