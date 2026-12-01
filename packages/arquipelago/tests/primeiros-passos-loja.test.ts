@@ -17,8 +17,6 @@ const LEITURA: Leitura = {
   pedido: 'porta',
   temGeladeira: false,
   geladeiraPosta: false,
-  comodoNovo: false,
-  portaNoComodo: false,
   construindo: false,
   menuAberto: false,
   alvo: null,
@@ -134,19 +132,10 @@ describe('a loja dos primeiros passos', () => {
       indice: INICIO_DA_OBRA,
       soObra: true,
     })
-    passos.getState().relogio({ ...construindo, obra: 'agora', comodoNovo: true }, 1)
-    passos.getState().relogio({ ...construindo, obra: 'agora', comodoNovo: true }, 1 + ISSO_MS)
-    expect(passos.getState().indice).toBe(i('porta-do-comodo'))
-    const comPorta = {
-      ...construindo,
-      obra: 'agora' as const,
-      comodoNovo: true,
-      portaNoComodo: true,
-    }
-    passos.getState().relogio(comPorta, 5)
-    passos.getState().relogio(comPorta, 5 + ISSO_MS)
+    // Sem fechar um cômodo novo (01/12/2026): a obra começa na geladeira.
     expect(passos.getState().indice).toBe(i('objetos'))
-    const posta = { ...comPorta, geladeiraPosta: true }
+    const obraAgora = { ...construindo, obra: 'agora' as const }
+    const posta = { ...obraAgora, geladeiraPosta: true }
     passos.getState().relogio(posta, 10)
     passos.getState().relogio(posta, 10 + ISSO_MS)
     expect(passos.getState().indice).toBe(i('pronto'))

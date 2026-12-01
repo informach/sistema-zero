@@ -4,7 +4,8 @@ import zappyNoQuarto from '../assets/abertura/zappy.webp'
 import { type Controle, ultimaEntrada } from '../controles/controle'
 import { lojaDaConstrucao, PAINEL_DE_CONSTRUIR } from '../estado/construcao'
 import { type ContextoDoJogo, type Rastro, useEstado, useJogo } from '../estado/contexto'
-import type { EstadoDoJogo } from '../estado/loja'
+import type { EstadoDoJogo, LojaDoJogo } from '../estado/loja'
+import { casaMoradaStore, PAINEL_DA_MORADA, useCasaMorada } from '../estado/morada'
 import { useToque } from '../estado/preferencias'
 import {
   type EstadoDosPassos,
@@ -17,7 +18,6 @@ import {
 import type { RegistroDeInterativos } from '../mundo/interativos'
 import { ilhasEmVolta } from '../mundo/medidas'
 import { ID_DA_LANTERNA } from '../sistemas/borroes'
-import { planta } from '../sistemas/construcao/comodos'
 import { entradaDaObra, frenteDaEntrada } from '../sistemas/construcao/entrada'
 import { LOTE_DA_CASA_GRANDE } from '../sistemas/construcao/lote'
 import { type ContextoDaDica, DICAS, type Dica, type Fala } from '../sistemas/dicas'
@@ -70,33 +70,16 @@ function lerJogo(
   controle: Controle,
   construindo: boolean,
   agora: number,
+  geladeiraNaMorada = false,
 ): Leitura {
   const salv = s.salvamento
   const obra = salv.construcao.casa
-  const passo = PASSOS[p.indice]?.id
-  // A planta da obra só é calculada nos passos da obra (é a conta mais cara daqui).
-  const precisaDaPlanta =
-    passo === 'parede' ||
-    passo === 'porta-do-comodo' ||
-    passo === 'objetos' ||
-    passo === 'construir'
   const b = p.base
   return {
     portaNova: salv.casa.portaNova,
     pedido: primeiroPedido(salv, agora)?.etapa ?? null,
     temGeladeira: Boolean(salv.projetos.geladeira),
-    geladeiraPosta: obra?.objetos.some((o) => o.id === 'geladeira') ?? false,
-    comodoNovo:
-      precisaDaPlanta && obra
-        ? planta(obra, LOTE_DA_CASA_GRANDE).comodos.some((c) => !c.quarto)
-        : false,
-    // Uma porta além da porta de entrada (a entrada pode ter mudado de lugar, 31/10/2026).
-    portaNoComodo:
-      precisaDaPlanta && obra
-        ? obra.aberturas.some(
-            (a, i) => a.tipo === 'porta' && i !== entradaDaObra(obra, LOTE_DA_CASA_GRANDE)?.indice,
-          )
-        : false,
+    geladeiraPosta: geladeiraNaMorada || (obra?.objetos.some((o) => o.id === 'geladeira') ?? false),
     construindo,
     menuAberto: s.menuAberto,
     alvo: s.alvo?.id ?? null,
@@ -154,10 +137,30 @@ function semNadaPorCima(s: EstadoDoJogo): boolean {
   )
 }
 
+/**
+ * A casa Morada (01/12/2026): o Construir dela é o painel `casa-morada` em edição, e a geladeira
+ * está posta quando uma peça da casa tem a função `objeto:geladeira`.
+ */
+function lerMorada(
+  loja: LojaDoJogo,
+  plataforma: Parameters<typeof casaMoradaStore>[1],
+): { construindo: boolean; geladeira: boolean } {
+  const casa = casaMoradaStore(loja, plataforma).getState()
+  return {
+    construindo: loja.getState().painelAberto === PAINEL_DA_MORADA && casa.open && casa.editing,
+    geladeira: casa.house?.instances.some((i) => i.behavior === 'objeto:geladeira') ?? false,
+  }
+}
+
 function cartaoDoPassoPodeAparecer(s: EstadoDoJogo, passo: Passo, l: Leitura): boolean {
   if (!semNadaPorCima(s)) return false
   const painel = s.painelAberto
-  if (painel !== null && painel !== PAINEL_DE_CONSTRUIR && painel !== PAINEL_DOS_PASSOS)
+  if (
+    painel !== null &&
+    painel !== PAINEL_DE_CONSTRUIR &&
+    painel !== PAINEL_DOS_PASSOS &&
+    painel !== PAINEL_DA_MORADA
+  )
     return false
   return passo.esperar ? passo.esperar(l) : true
 }
@@ -174,8 +177,10 @@ function useLeitura(): () => Leitura {
   const { loja, plataforma, rastro, controle } = useJogo()
   return useCallback(() => {
     const s = loja.getState()
+    const morada = lerMorada(loja, plataforma)
     const construindo =
-      s.painelAberto === PAINEL_DE_CONSTRUIR && lojaDaConstrucao(loja).getState().onde === 'casa'
+      morada.construindo ||
+      (s.painelAberto === PAINEL_DE_CONSTRUIR && lojaDaConstrucao(loja).getState().onde === 'casa')
     return lerJogo(
       s,
       lojaDosPassos(loja, plataforma).getState(),
@@ -183,6 +188,7 @@ function useLeitura(): () => Leitura {
       controle,
       construindo,
       Date.now(),
+      morada.geladeira,
     )
   }, [loja, plataforma, rastro, controle])
 }
@@ -234,8 +240,10 @@ export function PrimeirosPassos() {
     const conferir = () => {
       const s = loja.getState()
       const agora = Date.now()
+      const morada = lerMorada(loja, plataforma)
       const construindo =
-        s.painelAberto === PAINEL_DE_CONSTRUIR && construcao.getState().onde === 'casa'
+        morada.construindo ||
+        (s.painelAberto === PAINEL_DE_CONSTRUIR && construcao.getState().onde === 'casa')
       let p = passos.getState()
       const andandoAntes = p.situacao === 'andando'
       // A base do passo: andar, olhar e pular contam a partir de onde a fala apareceu.
@@ -250,7 +258,7 @@ export function PrimeirosPassos() {
       else if (p.base)
         p.base.girou = Math.max(p.base.girou, Math.abs(diferencaDeAngulo(p.base.giro, rastro.giro)))
       p = passos.getState()
-      const l = lerJogo(s, p, rastro, controle, construindo, agora)
+      const l = lerJogo(s, p, rastro, controle, construindo, agora, morada.geladeira)
       p.relogio(l, agora)
       p = passos.getState()
       // Escolheu "Depois": a obra da geladeira volta quando o Construir da casa abrir.
@@ -360,7 +368,7 @@ export function PrimeirosPassos() {
       guia.circulo = null
       passos.getState().definirTela({ anel: null, dica: false, cartao: false })
     }
-  }, [loja, passos, rastro, controle, interativos, ambiente])
+  }, [loja, plataforma, passos, rastro, controle, interativos, ambiente])
 
   // Enter fecha a fala (sem roubar o Enter de um botão ou campo com foco).
   useEffect(() => {
@@ -387,9 +395,14 @@ export function PrimeirosPassos() {
   const falaDaDica = usePassos(passos, (s) => s.falaDaDica)
   const confirmandoDesligar = usePassos(passos, (s) => s.confirmandoDesligar)
   const noFim = useEstado((s) => s.painelAberto === PAINEL_DOS_PASSOS)
-  const geladeiraPosta = useEstado(
+  const geladeiraNaObra = useEstado(
     (s) => s.salvamento.construcao.casa?.objetos.some((o) => o.id === 'geladeira') ?? false,
   )
+  const geladeiraNaMorada = useCasaMorada(
+    casaMoradaStore(loja, plataforma),
+    (c) => c.house?.instances.some((i) => i.behavior === 'objeto:geladeira') ?? false,
+  )
+  const geladeiraPosta = geladeiraNaObra || geladeiraNaMorada
   const recado = useRecado(passos)
 
   const mostrarPasso = vista.passo && aberta && situacao === 'andando'
