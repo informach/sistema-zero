@@ -19,6 +19,7 @@ import { SubscriptionAggregate } from '../../src/domain/subscription/subscriptio
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
 import { PaymentMethod } from '../../src/domain/value-objects/payment-method'
+import { parseCreatedCharge } from '../../src/infrastructure/gateways/efi/efi-creation-observation'
 import {
   createDbConnection,
   type DbConnection,
@@ -87,6 +88,101 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     if (!stored) throw new Error('Missing durable payment')
     return stored
   }
+
+  test.each([
+    'BOLETO',
+    'CREDIT_CARD',
+  ] as const)('manual settlement binds the same SQL %s identity but cannot create money; later actual paid receipt settles once', async (method) => {
+    const chargeId = (
+      1n + BigInt(`0x${crypto.randomUUID().replaceAll('-', '').slice(0, 12)}`)
+    ).toString()
+    const draft = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(2700),
+      method:
+        method === 'BOLETO'
+          ? PaymentMethod.boleto()
+          : PaymentMethod.creditCard({
+              token: 'transient-fixture',
+              brand: 'visa',
+              last4: '4242',
+              installments: 1,
+            }),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    draft.prepareProviderCreation('SYNC', 'original-fixture-hash')
+    await payments.save(draft)
+    let current = (await payments.findById(draft.id))!
+    current.startProviderCreation(crypto.randomUUID(), new Date())
+    await payments.save(current)
+    current = (await payments.findById(draft.id))!
+    current.markProviderCreationUnknown()
+    await payments.save(current)
+    const native = {
+      data: {
+        charge_id: Number(chargeId),
+        custom_id: draft.id,
+        total: 2700,
+        items: [{ value: 2700, amount: 1 }],
+        status: 'settled',
+        paid_at: new Date().toISOString(),
+        payment: {
+          method: method === 'BOLETO' ? 'banking_billet' : 'credit_card',
+          created_at: new Date().toISOString(),
+        },
+      },
+    }
+    const gateway = new FakePixGateway()
+    gateway.notificationChargeIds = [chargeId]
+    gateway.observeInvoiceCharge = async (id) => parseCreatedCharge(native, id)
+    gateway.observeCreatedCharge = async (input) => parseCreatedCharge(native, input.id)
+    const recovery = new RecoverProviderCreationService(payments, subscriptions, gateway)
+    const handler = new HandleBoletoNotificationService(
+      payments,
+      gateway,
+      new DrizzleWebhookInbox(conn.db),
+      silentLogger,
+      undefined,
+      recovery,
+    )
+    const queue = new DrizzleProviderNotificationQueue(conn.db)
+    const worker = new ProviderNotificationWorker(queue, handler, silentLogger)
+    await queue.enqueue('controlled-manual-settlement')
+    await worker.tick()
+    expect((await payments.findById(draft.id))?.providerPaymentId).toBe(chargeId)
+    expect((await payments.findById(draft.id))?.status).toBe('PENDING')
+    expect((await payments.findById(draft.id))?.paidAt).toBeNull()
+    const [review] =
+      await conn.sql`select last_outcome,last_reason from payments.provider_notification_requests`
+    expect(review).toMatchObject({
+      last_outcome: 'REVIEW',
+      last_reason: 'PROVIDER_EVIDENCE_INVALID',
+    })
+    const journal = new DrizzleFinancialSourceJournal(conn.db)
+    expect(
+      (await journal.observe({ kind: 'payment', id: draft.id }, 'funnel')).snapshot.facts.captures,
+    ).toEqual([])
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+      )[0]!.n,
+    ).toBe(0)
+    native.data.status = 'paid'
+    native.data.paid_at = new Date().toISOString()
+    await queue.enqueue('controlled-manual-settlement')
+    await worker.tick()
+    expect((await payments.findById(draft.id))?.status).toBe('PAID')
+    expect((await payments.findById(draft.id))?.paidAt).toEqual(new Date(native.data.paid_at))
+    expect(
+      (await journal.observe({ kind: 'payment', id: draft.id }, 'funnel')).snapshot.facts.captures,
+    ).toHaveLength(1)
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+      )[0]!.n,
+    ).toBe(1)
+    expect(gateway.createdCount + gateway.boletoCreatedCount + gateway.cardCreatedCount).toBe(0)
+  })
 
   test('operational permission survives reload without inventing financial changes', async () => {
     let stored = await payment()

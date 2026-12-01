@@ -105,17 +105,15 @@ function recordedDate(value: unknown): Date {
 }
 
 function chargePaidAt(data: ObjectValue, card: boolean): Date | undefined {
+  // Efí `settled` is a manual mark, not a confirmed receipt. It can bind identity but never prove cash.
+  if (data.status === 'settled') return undefined
   if (data.paid_at !== undefined && data.paid_at !== null) return recordedDate(data.paid_at)
   if (data.history !== undefined) {
     if (!Array.isArray(data.history) || data.history.length > 4096) return invalid()
     const recorded = new Map<number, Date>()
     for (const entry of data.history) {
       const item = object(entry)
-      if (
-        item.status === 'paid' ||
-        item.status === 'settled' ||
-        (card && item.status === 'approved')
-      ) {
+      if (item.status === 'paid' || (card && item.status === 'approved')) {
         const date = recordedDate(item.created_at)
         recorded.set(date.getTime(), date)
       }

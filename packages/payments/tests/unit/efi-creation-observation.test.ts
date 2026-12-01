@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test'
+import { readSettlementCharge } from '../../src/application/settlement/read-settlement-charge'
 import {
   parseCreatedCharge,
   parseCreatedPix,
   parseCreatedSubscription,
 } from '../../src/infrastructure/gateways/efi/efi-creation-observation'
+import { FakePixGateway } from '../fakes/in-memory'
 
 const localReference = '4edf0c09-21fd-4483-868e-4cb3a81db922'
 function card() {
@@ -41,6 +43,46 @@ function pix() {
 }
 
 describe('strict creation observations from Efí', () => {
+  test.each([
+    'banking_billet',
+    'credit_card',
+  ] as const)('manual settled is not actual paid evidence for %s even with a recorded date', async (method) => {
+    const raw = {
+      data: {
+        ...card().data,
+        status: 'settled',
+        paid_at: '2026-11-30T13:00:00.000Z',
+        payment: { method, created_at: '2026-11-30T13:00:00.000Z' },
+        history: [{ status: 'settled', created_at: '2026-11-30T13:00:00.000Z' }],
+      },
+    }
+    const observation = parseCreatedCharge(raw, '391')
+    expect(observation.providerPaymentId).toBe('391')
+    expect(observation.localReference).toBe(localReference)
+    expect(observation.paidAt).toBeNull()
+    const gateway = new FakePixGateway()
+    gateway.observeCreatedCharge = async () => parseCreatedCharge(raw, '391')
+    await expect(
+      readSettlementCharge(gateway, {
+        method: method === 'banking_billet' ? 'BOLETO' : 'CREDIT_CARD',
+        id: '391',
+      }),
+    ).rejects.toMatchObject({ code: 'PROVIDER_CREATION_EVIDENCE_INVALID' })
+    expect(gateway.createdCount + gateway.boletoCreatedCount + gateway.cardCreatedCount).toBe(0)
+  })
+  test('a manual history entry cannot supply or conflict with the actual later paid instant', () => {
+    const raw = {
+      data: {
+        ...card().data,
+        status: 'paid',
+        payment: { method: 'banking_billet' },
+        history: [{ status: 'settled', created_at: '2026-11-29T13:00:00.000Z' }],
+      },
+    }
+    expect(parseCreatedCharge(raw, '391').paidAt).toBeNull()
+    raw.data.history.push({ status: 'paid', created_at: '2026-11-30T13:00:00.000Z' })
+    expect(parseCreatedCharge(raw, '391').paidAt).toEqual(new Date('2026-11-30T13:00:00.000Z'))
+  })
   test('recovers payable instructions and Pix expiry only from the recorded provider response', () => {
     const observed = parseCreatedPix(
       {
