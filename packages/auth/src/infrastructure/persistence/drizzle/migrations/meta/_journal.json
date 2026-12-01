@@ -337,6 +337,13 @@
       "when": 1796143790255,
       "tag": "0047_damp_wild_pack",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1796159286748,
+      "tag": "0048_magenta_jane_foster",
+      "breakpoints": true
     }
   ]
 }

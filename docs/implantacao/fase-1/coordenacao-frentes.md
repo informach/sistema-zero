@@ -190,6 +190,22 @@ Mudanças compartilhadas, cada uma em commit pequeno e separado:
     sem essa ligação): `buyer_family`, `select_profiles` e `admitted_profiles`. A escolha confere
     cada perfil contra a lista de admitidos. A `coverage` continua fechada: faltam o plano legado
     (P1-03/D3) e a relação entre biblioteca e id publicado (P1-10). Sem ela, `create` segue com 503.
+- **Registro acima SUSPENSO (01/12).** Ele saiu às 17:50; a "Recuperação financeira assumida pela
+  coordenação", às 17:53, sobre os mesmos arquivos e a mesma Funnel `0028`. **Nada daquela correção
+  foi publicado.** Até a direção decidir, esta frente não gera nem publica Funnel `0028`, não altera
+  os arquivos do pedido e não cria a rota `DELETE /subscriptions/:id`. A coordenação pode usar a `0028`.
+  - O trabalho está só no commit local `6bfa7a7f4` (checkout `D:/sz-p104-20261201`). **Não integrar
+    inteiro:** ele contraria as decisões de não vencer cobrança incerta (`c98a2bb47`), não cancelar
+    assinatura recuperável (045/003) e não calcular o primeiro período (045/004). Também não trata o
+    snapshot inválido antes da cobrança (045/005).
+  - Achados da segunda revisão além da 045, para a coordenação avaliar: `payment.paid` avulso vira
+    DEAD no Payments, e o pedido não tem outra fonte; dinheiro confirmado com o crédito travado não
+    aparece em `attention()`; o crédito trata 4xx sem código próprio como recusa definitiva; crédito
+    retido é chamado a cada ciclo; Payments lento atrasa as entregas; ciclo pago e já coberto some
+    sem decisão; 100 casos antigos escondem os novos; e o hash do snapshot é calculado depois do
+    parse. O commit local traz provas para esses pontos.
+  - O adaptador de `/auth/internal/family-commerce-authority` não contraria essas decisões, mas
+    também está só no commit local. Será publicado à parte só se a direção pedir.
 
 ### Registro da frente P1-02 (sessão Claude Code ex-P1-10, 01/12/2026)
 
@@ -240,6 +256,14 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
     **Migration Hub `0030_outstanding_ender_wiggin` (só a tabela de recibos) assumida por esta frente.**
     A rota só existe com `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN` no Hub (opcionais, ainda NÃO
     criados no Railway nem em `.railway/variables.ts`: a coordenação cria no painel primeiro).
+  - A6, finalização e worker no Auth: `DrizzleAdultRemovalFinalizationRepository` só apaga o login
+    adulto (e as credenciais dele) com a operação confirmada, o encerramento dos vínculos gravado e
+    um recibo íntegro de cada par (Members e Hub, hash recalculado). Perfis não têm FK para
+    `users`: a criança fica, a família vai a `recovery_pending` sem principal e B mantém guarda e
+    estudo. **Migration Auth `0048_magenta_jane_foster` (só a tabela de finalizações) assumida.**
+    O worker (`AdultRemovalWorker`, 60 s) só sobe com `HUB_BASE_URL`, `HUB_INTERNAL_TOKEN` e
+    `MEMBERS_INTERNAL_TOKEN` no Auth; `HUB_*` são opcionais novos, ainda não criados no Railway.
+    Par fora do ar deixa a operação pendente (nunca finaliza sem os dois recibos).
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

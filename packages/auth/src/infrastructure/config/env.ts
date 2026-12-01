@@ -116,6 +116,14 @@ const EnvSchema = z
       .min(16, 'MEMBERS_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
       .optional(),
 
+    // P1-02/A6: par Hub da remoção adulta V2 (S2S direto, = INTERNAL_API_TOKEN do hub). Opcionais:
+    // sem as duas o worker da remoção V2 não sobe. Criar no painel antes do .railway/variables.ts.
+    HUB_BASE_URL: z.string().url().optional(),
+    HUB_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'HUB_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
+
     // Envio de e-mail via gateway → messaging (HMAC de borda, consumer `auth`).
     // Sem GATEWAY_URL + AUTH_HMAC_SECRET, o cliente vira no-op (envio desligado).
     GATEWAY_URL: z.string().url().optional(),
