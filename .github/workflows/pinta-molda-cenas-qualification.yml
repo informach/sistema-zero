@@ -27,7 +27,9 @@ jobs:
         run: bun --no-env-file test ./packages/core/src/learning ./packages/core/src/creations
       - name: Colisão do Pinta
         if: success() || failure()
-        run: bun --no-env-file test ./packages/pinta/src/export/spriteHitbox.test.ts
+        run: |
+          bun --no-env-file scripts/qa/pinta-hitbox-precision.mjs
+          bun --no-env-file test ./packages/pinta/src/export/spriteHitbox.test.ts
       - name: Destinos JavaScript e Python para os materiais das aulas
         if: success() || failure()
         run: cd packages/studio && bun --no-env-file test src/core/lessonArt.test.ts

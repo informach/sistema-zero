@@ -90,3 +90,12 @@ A fase operacional de configuração aplicou somente watchPatterns de Admin/Memb
 Os contratos dirigidos passaram sem falhas: Core3121, Pinta16, destinos JavaScript/Python14, Molda17, Members75, shell3214, Admin41 e Gateway83. A prova HTTP contou420rotas, com mesma ordem e hooks. O plano46604755656 confirmou zero mudanças reais após a fase restrita de watchPatterns.
 
 O script novo de prova do schema completo precisava enviar JSON serializado ao cliente bruto já configurado pelo Drizzle; a correção conserva a mesma verificação de conteúdo, agora com JSON textual explícito. O formato remoto foi aplicado somente nas duas fixtures próprias. Para reduzir a espera do diagnóstico, o workflow dirigido abre as13cenas novas e os percursos Pinta/Molda; o CI oficial permanece integral, incluindo toda a regressão de cenas e os demais navegadores. Nenhum teste/gate canônico foi removido ou flexibilizado.
+
+
+### Rodada f17ff7c e fechamento da revisão
+
+A prova de schema completo passou (bloco Molda, ferramenta lesson-molda, coluna do certificado), assim como38testes SQL reais em banco próprio. As13cenas novas passaram em28ensaios Chromium, incluindo390/1280px e os dois percursos completos de descobertas. As capturas foram inspecionadas. Os dois percursos nativos do Pinta para o Estúdio passaram. O ensaio Molda parou num seletor de teste que confundia o título da aula com o título da oficina; a correção seleciona o nome acessível completo, com espaços flexíveis só ao redor da vírgula.
+
+A revisão encontrou uma borda real adicional no hitbox: uma forma vetorial de0,01num quadro32podia arredondar a posição para1e o tamanho para0. A quantização agora conserva tamanho mínimo positivo e espaço para a caixa na borda. Acrescentados teste de centro/borda e contraprova executável contraf17ff7c no GitHub, seguida da suíte verde na fonte nova. Sem validações suprimidas ou mudança do contrato de caixa cheia.
+
+A baseline paginada do Admin continha297linhas, mas296ids únicos; todos esses registros coincidem com a leitura SQL. A referência pré-deploy foi refeita por SELECT readonly ordenado e limitado, com297ids únicos, sem diferenças nos campos comuns. O recibo de preservação final usará essa baseline completa; a fonte/serviço/deployment reais também foram conferidos. Produção ainda executa d726d4cd, migration0177; não há publicação de código ou curso nesta fase.
