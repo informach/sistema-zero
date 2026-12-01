@@ -6,7 +6,7 @@ Continuação da revisão integrada da recuperação, dentro de MP-13. Execuçã
 
 - [x] `settled` é uma marcação manual na [fonte primária da Efí](https://dev.efipay.com.br/docs/api-cobrancas/status/), e não prova de recebimento. Três testes vermelhos reproduziram data paga indevida. O leitor estrito foi corrigido e testado até a fila, recuperação e diário SQL, conservando vínculo e zero dinheiro até um `paid` qualificado. Checkpoint `73195844b`.
 - [ ] Qualificar formato de boleto/Bolix efetivamente pago. Leituras readonly de até dois candidatos em staging e produção não encontraram nenhuma linha BOLETO/PAID com ID nativo numérico do provedor. Não houve GET financeiro, criação, liquidação ou alteração de cliente nessas sondagens. O SDK foi instanciado seguindo as mesmas credenciais/configuração da composição, sem imprimir valores. Não converter essa ausência em homologação concluída. O `paid_at` da listagem beta não comprova que o detalhe tem o mesmo formato; pesquisar o contrato exato antes de oferecer um leitor alternativo documentado.
-- [ ] Estorno externo: o resultado REVIEW da notificação ainda não muda os fatos financeiros locais de uma captura PAID. Isso não basta para impedir uma autoridade paga antiga de continuar positiva. Precisamos registrar a incerteza/negativa na mesma fonte, sem inventar pedido de estorno nem data efetiva.
+- [x] A advertência externa agora muda a própria fonte e sua projeção por captura. REVIEW não mantém aquela autoridade positiva nem inventa pedido/data de estorno. Checkpoints de consumidores e normalização concluídos; a comprovação externa integral ainda é a entrega 4.
 - [x] Pix: reproduzido e corrigido o dedupe antes do GET e o processamento direto no HTTP. A mesma fila agora conserva recibos TOKEN/PIX e consulta antes do dedupe financeiro. Evidência em `docs/qa/multiplayer/MP-13-recibos-pix-duraveis.md`. A persistência da revisão na autoridade ainda pertence à entrega 3.
 
 ## Regras que continuam valendo
@@ -36,12 +36,12 @@ Pedido de cancelamento não encerra o período já pago. Reembolso parcial não 
 
 **Arquivos:** agregado Payment e metadados reservados, leitores/handlers canônicos, `financial-source-journal.ts`, contrato do Core, normalizadores de Members e migrations oficiais necessárias.
 
-- [ ] Definir registro estrito e saneado de revisão por captura na própria fonte: identidade local/nativa, método, moeda, principal, motivo finito, observação e sua proveniência. Registrar apenas a partir do leitor autenticado, com releitura/CAS da fonte. Entrada de usuário/consumidor não injeta esse campo; dado malformado não vira ausência.
-- [ ] Guardar a revisão e a nova cabeça/evento financeiro no mesmo commit, preservando a captura histórica. Se o contrato crescer, campo opcional sem default mantém a representação/hash de snapshots históricos sem esse campo. Nunca reescrever história para acrescentá-lo. Testar explicitamente hashes antigos.
-- [ ] Normalizar a captura em revisão sem apresentar autoridade monetária atual indevida. Preservar outras capturas verificadas e permissões independentes conforme o plano aprovado. Versionar a dependência do normalizador e conferir invalidação/época/outbox existentes.
-- [ ] Uma resposta positiva antiga não limpa revisão ou negativa posterior. Limpeza/resolução exige nova prova identificada do mesmo motivo/fonte, não um `markPaid` idempotente. A auditoria permanece.
-- [ ] Proteger contra escritor anterior: a guarda SQL deve impedir que uma cabeça nova omita a revisão persistida ou que um save comum a remova. Falha de writer incompatível precisa reverter fonte/diário/outbox juntos. Não criar um motor financeiro paralelo.
-- [ ] Provar callbacks repetidos/fora de ordem, CAS concorrente, negativa durante leitura, rollback real e reflexão no consumidor de execução. Revisar antes da próxima entrega.
+- [x] Definir registro estrito e saneado de revisão por captura, com identidade/principal/motivo/proveniência e leitura/CAS autenticados. Entrada pública não injeta a chave reservada; malformado não vira ausência. Contrato e agregado revisados no subplano `2026-11-30-revisao-financeira-na-fonte.md`.
+- [x] Guardar revisão, cabeça e evento no mesmo diário existente; campo opcional sem default preserva JSON/hash históricos. Snapshots antigos não foram reescritos. Rollback e old-writer conferidos em PostgreSQL.
+- [x] Projetar somente capturas válidas, preservar ciclos e fontes administrativas independentes e manter falha fechada estrutural. Normalizador financeiro V2 e política V6, com leitura da dependência atual e invalidação de época/outbox.
+- [x] Resposta positiva antiga não resolve advertência posterior. CAS e prazo original até o commit exigem nova consulta; resolução manual qualificada conserva auditoria. Contestação/devolução observada não são resolvidas por `markPaid`.
+- [x] Migration customizada 0041 protege JSON/histórico/identidade/revisão e correspondência com a cabeça atual. O watermark do normalizador impede regredir após a atualização. Auditoria histórica readonly antes de eventual implantação continua obrigatória.
+- [x] Conferir repetição, reordenação, concorrência e rollback nos respectivos componentes e reflexão SQL real na execução. Payments: 694 testes e 285 SQL; Core/Members: 7.604 testes; Multiplayer completo: 159 testes com SQL/Redis; zero falhas executadas. Tipos completos passaram. Recibos de consumidores e projeção por captura registram os limites. A matriz HTTP integrada completa continua na entrega 5, antes de habilitar o fluxo.
 
 ## Entrega 4: prova externa de reembolso
 
