@@ -7,6 +7,7 @@ import { join } from 'node:path'
 const root = process.cwd()
 const policy = JSON.parse(readFileSync(join(root, 'docs/qa/scene-cleanup-20261201/usage-policy.json')))
 const retired = new Set(policy.removedScenes)
+const kept = new Set([...policy.manifestScenes, 'copy-vs-original', 'lives'])
 const quiz = new Set(policy.removedQuizScenes)
 const report = []
 const files = []
@@ -28,9 +29,15 @@ for (const path of files) {
   const source = readFileSync(join(root, path), 'utf8')
   const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const edits = []
-  const sceneName = n => ts.isIdentifier(n) && n.text === 'scene' || ts.isPropertyAccessExpression(n) && n.name.text === 'scene'
+  const sceneVariables = new Set(['scene'])
+  const sceneName = n => ts.isIdentifier(n) && sceneVariables.has(n.text) || ts.isPropertyAccessExpression(n) && n.name.text === 'scene'
   const string = n => ts.isStringLiteral(n) ? n.text : undefined
   const text = n => n.getText(tree)
+  function aliases(n) {
+    if ((ts.isVariableDeclaration(n) || ts.isParameter(n)) && ts.isIdentifier(n.name) && (n.type && /\bSceneId\b/.test(text(n.type)) || n.initializer && sceneName(n.initializer))) sceneVariables.add(n.name.text)
+    ts.forEachChild(n, aliases)
+  }
+  aliases(tree)
   const edit = (n, replacement, kind) => edits.push({ start: n.getStart(tree), end: n.end, replacement, kind })
   function expr(n) {
     if (ts.isParenthesizedExpression(n)) {
@@ -70,7 +77,8 @@ for (const path of files) {
       const subjects = new Set()
       function collect(c) {
         if (ts.isPropertyAssignment(c) && text(c.name) === 'scene' && ts.isStringLiteral(c.initializer)) subjects.add(c.initializer.text)
-        if (ts.isCallExpression(c) && /^(rodar|openScene|initialScene|sceneModel|sceneReadout|sceneSituation|sceneGoals|scenePrediction|sceneCheckpoint|playsOut|isSceneAction)$/.test(text(c.expression)) && c.arguments[0] && ts.isStringLiteral(c.arguments[0])) subjects.add(c.arguments[0].text)
+        if (ts.isCallExpression(c) && ts.isIdentifier(c.expression) && c.arguments[0] && ts.isStringLiteral(c.arguments[0]) && (retired.has(c.arguments[0].text) || kept.has(c.arguments[0].text))) subjects.add(c.arguments[0].text)
+        if (ts.isArrayLiteralExpression(c) && c.elements.length && c.elements.every(e => ts.isStringLiteral(e) && (retired.has(e.text) || kept.has(e.text)))) for (const element of c.elements) subjects.add(element.text)
         ts.forEachChild(c, collect)
       }
       for (const arg of n.arguments.slice(1)) collect(arg)
@@ -103,10 +111,10 @@ for (const path of files) {
       let parent = n.parent
       let typedSceneMap = false
       while (ts.isParenthesizedExpression(parent) || ts.isAsExpression(parent) || ts.isSatisfiesExpression(parent)) {
-        if (parent.type && /\bSceneId\b/.test(text(parent.type))) typedSceneMap = true
+        if (parent.type && /\bSceneId\b|\bSCENE_FRAME_RATE\b/.test(text(parent.type))) typedSceneMap = true
         parent = parent.parent
       }
-      typedSceneMap ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
+      typedSceneMap ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b|\bSCENE_FRAME_RATE\b/.test(text(parent.type))
       if (typedSceneMap) {
         for (const prop of n.properties) {
           const id = prop.name && (ts.isStringLiteral(prop.name) || ts.isIdentifier(prop.name)) ? prop.name.text : undefined
@@ -126,12 +134,17 @@ for (const path of files) {
         parent = parent.parent
       }
       typedScenes ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
-      if (typedScenes) for (const element of n.elements) if (retired.has(string(element))) {
+      typedScenes ||= n.elements.length && n.elements.every(e => ts.isStringLiteral(e) && (retired.has(e.text) || kept.has(e.text)))
+      if (typedScenes) for (const element of n.elements) if (retired.has(string(element)) || ts.isArrayLiteralExpression(element) && retired.has(string(element.elements[0]))) {
         let end = element.end
         while (/\s/.test(source[end] ?? '')) end++
         if (source[end] === ',') end++
         edits.push({ start: element.getStart(tree), end, replacement: '', kind: 'scene-array-entry' })
       }
+    }
+    if (ts.isBinaryExpression(n)) {
+      const result = expr(n)
+      if (result.changed) { edit(n, result.code, 'scene-expression'); return }
     }
     if (ts.isLiteralTypeNode(n) && quiz.has(string(n.literal))) {
       let start = n.getStart(tree), end = n.end
