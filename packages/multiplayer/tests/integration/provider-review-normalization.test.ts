@@ -1,7 +1,11 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
-import type { PurchasedAccessPolicy, PurchaseFulfillmentSnapshot } from '@sistemazero/core/commerce'
+import type {
+  FinancialSourceUnavailableReason,
+  PurchasedAccessPolicy,
+  PurchaseFulfillmentSnapshot,
+} from '@sistemazero/core/commerce'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import type { PublicationBinding } from '@sistemazero/core/multiplayer'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
@@ -10,6 +14,7 @@ import { GrantEntitlementService } from '../../../members/src/application/grant-
 import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
 import { readPurchasedHostingBenefits } from '../../../members/src/domain/entitlement/hosting-snapshot-benefits'
 import { capturePurchaseContract } from '../../../members/src/domain/entitlement/purchase-contract'
+import { assertHostingSourceSnapshot } from '../../../members/src/domain/studio/hosting-source-state'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
@@ -34,6 +39,7 @@ import { DrizzleSubscriptionRepository } from '../../../payments/src/infrastruct
 import { DrizzleWebhookInbox } from '../../../payments/src/infrastructure/persistence/drizzle/webhook-inbox.repository'
 import { migrate } from '../../../payments/tests/drizzle-migrator'
 import { FakePixGateway, silentLogger } from '../../../payments/tests/fakes/in-memory'
+import { appendControlledFinancialCaptures } from '../../../payments/tests/helpers/financial-capacity'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
 
@@ -71,8 +77,8 @@ afterAll(async () => {
 const nativeId = () => BigInt(`0x${randomUUID().replaceAll('-', '')}`).toString()
 const digest = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
 
-async function fixture(recurring = false, hosting = true) {
-  const accountId = randomUUID(),
+async function fixture(recurring = false, hosting = true, ownerId?: string) {
+  const accountId = ownerId ?? randomUUID(),
     consumerId = 'review-financial-owner',
     payments = new DrizzlePaymentRepository(money.db),
     subscriptions = new DrizzleSubscriptionRepository(money.db),
@@ -304,6 +310,195 @@ async function fixture(recurring = false, hosting = true) {
   }
 }
 
+async function makeUnavailable(
+  f: Awaited<ReturnType<typeof fixture>>,
+  reason: FinancialSourceUnavailableReason,
+) {
+  if (reason === 'PROVIDER_REVIEW_HISTORY_LIMIT') {
+    for (let index = 0; index < 64; index++) {
+      let payment = await f.payments.findById(f.payment.id)
+      if (!payment?.paidAt || !payment.providerPaymentId) throw new Error('Expected owned source')
+      const observation = {
+        providerPaymentId: payment.providerPaymentId,
+        localReference: payment.id,
+        method: payment.method.type,
+        currency: 'BRL' as const,
+        amountInCents: payment.amount.amountInCents,
+        status: 'PAID' as const,
+        paidAt: payment.paidAt,
+        reviewReason: 'MANUAL_SETTLEMENT' as const,
+      }
+      payment.recordProviderFinancialReview({ observation, observedAt: new Date() })
+      await f.payments.save(payment)
+      payment = await f.payments.findById(payment.id)
+      if (!payment) throw new Error('Expected persisted source')
+      const readStartedAt = new Date()
+      payment.resolveManualProviderFinancialReview({
+        observation: { ...observation, reviewReason: undefined },
+        expectedVersion: payment.version,
+        readStartedAt,
+        observedAt: new Date(),
+      })
+      await f.payments.save(payment, { providerReadStartedAt: readStartedAt })
+    }
+    const payment = await f.payments.findById(f.payment.id)
+    if (!payment) throw new Error('Expected retained history')
+    payment.recordProviderFinancialReview({
+      observation: {
+        providerPaymentId: payment.providerPaymentId!,
+        localReference: payment.id,
+        method: payment.method.type,
+        currency: 'BRL',
+        amountInCents: payment.amount.amountInCents,
+        status: 'REFUNDED',
+        paidAt: null,
+        reviewReason: 'REFUND_OBSERVED',
+      },
+      observedAt: new Date(),
+    })
+    await f.payments.save(payment)
+  } else {
+    if (f.source.kind !== 'subscription') throw new Error('Expected recurring capacity fixture')
+    const total = reason === 'CAPTURE_LIMIT' ? 4097 : 3200
+    await appendControlledFinancialCaptures(f.journal, {
+      sourceId: f.source.id,
+      consumerId: f.payment.consumerId,
+      templatePaymentId: f.payment.id,
+      total,
+      reviewed: reason === 'SOURCE_BYTES_LIMIT',
+    })
+  }
+  const current = await f.observe()
+  expect(current.observation.snapshot.facts.unavailable).toBe(reason)
+  expect(current.observation.snapshot.facts.captures).toEqual([])
+}
+
+test.each([
+  ['PROVIDER_REVIEW_HISTORY_LIMIT', false],
+  ['PROVIDER_REVIEW_HISTORY_LIMIT', true],
+  ['CAPTURE_LIMIT', false],
+  ['CAPTURE_LIMIT', true],
+  ['SOURCE_BYTES_LIMIT', false],
+  ['SOURCE_BYTES_LIMIT', true],
+] as const)(
+  'unavailable source %s removes financial hosting and preserves independent restoration: %s',
+  async (reason, restore) => {
+    const f = await fixture(reason !== 'PROVIDER_REVIEW_HISTORY_LIMIT'),
+      before = await f.apply(true)
+    expect(before.value?.policy.multiplayer.allowed).toBe(true)
+    const until = new Date(Date.now() + 3600_000)
+    if (restore) {
+      const row = await new DrizzleEntitlementRepository(members.db).findByIdempotencyKey(
+        `${f.source.kind === 'subscription' ? 'subscription' : 'payment'}:${f.source.id}:${f.fulfillment.items[0]?.productId}`,
+      )
+      if (!row) throw new Error('Expected actual entitlement')
+      const admin = new ManageEntitlementService(
+        new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+      )
+      await admin.execute({ id: row.id, actorId: randomUUID(), action: 'revoke' })
+      await admin.execute({ id: row.id, actorId: randomUUID(), action: 'extend', expiresAt: until })
+    }
+    await makeUnavailable(f, reason)
+    const after = await f.apply()
+    expect(after.value?.normalized[0]?.status).toBe('review')
+    expect(after.value?.policy.multiplayer.allowed).toBe(restore)
+    expect(after.value?.policy.individual.allowed).toBe(restore)
+    expect(after.value?.policy.multiplayer.effectiveEnd).toBe(restore ? until.toISOString() : null)
+    expect(after.value?.policy.multiplayer.policyVersion).toBe(7)
+    expect(after.value?.policy.multiplayer.rightsEpoch).toBeGreaterThan(
+      before.value?.policy.multiplayer.rightsEpoch ?? 0,
+    )
+    const heads = await rig.db.sql`select s.snapshot from members.studio_hosting_source_heads h
+    join members.studio_hosting_source_snapshots s using(source_kind,source_id,source_version)
+    where h.account_id=${f.accountId} and h.source_kind in ('purchase','subscription')`
+    expect(heads).toHaveLength(1)
+    expect(heads[0]?.snapshot.dependencies).toContainEqual({
+      kind: 'normalizer',
+      id: 'hosting',
+      version: 3,
+      hash: digest('financial-hosting-normalizer-v3'),
+    })
+    const [events] = await rig.db
+      .sql`select count(*)::int n from members.hosting_outbox where aggregate_id=${f.accountId}`
+    const [projectionEvents] = await rig.db
+      .sql`select count(*)::int n from members.hosting_outbox where aggregate_id=${f.binding.profileId}`
+    expect(events?.n).toBeGreaterThan(1)
+    expect(projectionEvents?.n).toBeGreaterThan(1)
+    const replay = await f.apply()
+    expect(replay.value?.policy.multiplayer.rightsEpoch).toBe(
+      after.value?.policy.multiplayer.rightsEpoch,
+    )
+    expect(
+      (
+        await rig.db
+          .sql`select count(*)::int n from members.hosting_outbox where aggregate_id=${f.accountId}`
+      )[0]?.n,
+    ).toBe(events?.n)
+    expect(
+      (
+        await rig.db
+          .sql`select count(*)::int n from members.hosting_outbox where aggregate_id=${f.binding.profileId}`
+      )[0]?.n,
+    ).toBe(projectionEvents?.n)
+  },
+  60000,
+)
+
+test('unavailability in one source preserves a separately paid source owned by the same account', async () => {
+  const unavailable = await fixture(true),
+    independent = await fixture(false, true, unavailable.accountId)
+  await unavailable.apply(true)
+  await independent.apply(true)
+  await makeUnavailable(unavailable, 'CAPTURE_LIMIT')
+  await independent.apply()
+  const result = await unavailable.apply()
+  expect(result.value?.normalized[0]?.status).toBe('review')
+  expect(result.value?.policy.multiplayer.allowed).toBe(true)
+  expect(result.value?.policy.multiplayer.effectiveEnd).toBe(
+    addUtcCalendarMonths(independent.firstPaidAt, 6).toISOString(),
+  )
+}, 60000)
+
+test('a current unavailable financial head cannot back a positive proposal even with the current normalizer identity', async () => {
+  const f = await fixture(true)
+  await f.apply(true)
+  const [row] = await rig.db.sql`select s.snapshot from members.studio_hosting_source_heads h
+    join members.studio_hosting_source_snapshots s using(source_kind,source_id,source_version)
+    where h.account_id=${f.accountId} and h.source_kind='subscription'`
+  const previous = assertHostingSourceSnapshot(row?.snapshot)
+  await makeUnavailable(f, 'CAPTURE_LIMIT')
+  const input = await f.observe()
+  // Store the fresh financial receipt without invoking normalization. A separately persisted,
+  // structurally valid positive proposal still must not turn this receipt into money proof.
+  await f.unit.run(input, async () => undefined)
+  await members.db.transaction((tx) =>
+    new DrizzleHostingSourceStore(
+      tx,
+      { accountId: f.accountId, source: previous.definition.source },
+      f.clock,
+    ).write({
+      definition: previous.definition,
+      resolution: previous.resolution,
+      dependencies: previous.dependencies.map((entry) =>
+        entry.kind === 'payments'
+          ? {
+              ...entry,
+              version: input.observation.reference.sourceVersion,
+              hash: input.observation.reference.snapshotHash,
+            }
+          : entry,
+      ),
+    }),
+  )
+  const result = await new DrizzleStudioHostingPolicyRepository(members.db).resolve(
+    f.binding,
+    f.clock,
+  )
+  expect(result.multiplayer.allowed).toBe(false)
+  expect(result.individual.allowed).toBe(false)
+  expect(result.multiplayer.reason).toBe('SERVICE_UNAVAILABLE')
+})
+
 test('reviewing one actual paid cycle removes only its authority and advances execution atomically', async () => {
   const f = await fixture(true)
   const before = await f.apply(true)
@@ -395,9 +590,11 @@ test('an independently audited restoration survives a provider review with its o
 })
 
 test.each([
-  true,
-  false,
-])('a valid old normalizer cannot authorize a reviewed source and cannot overwrite its replacement, positive: %s', async (hosting) => {
+  [true, 1],
+  [false, 1],
+  [true, 2],
+  [false, 2],
+] as const)('a valid old normalizer cannot authorize a reviewed source and cannot overwrite its replacement, positive: %s, version: %s', async (hosting, oldVersion) => {
   const f = await fixture(false, hosting)
   await f.warn()
   const input = await f.observe()
@@ -411,13 +608,13 @@ test.each([
   const snapshot = row.toSnapshot().snapshot
   const source = { kind: 'purchase' as const, id: `${f.source.id}:entitlement:${row.id}` }
   // Exact previous writer protocol: correct owner, contract/benefits and current financial hash,
-  // but v1 ignored the captured provider warning when constructing its positive interval.
+  // Previous writers cannot renew a financial permission after the new capacity protocol.
   const dependencies = [
     {
       kind: 'normalizer' as const,
       id: 'hosting',
-      version: 1,
-      hash: digest('financial-hosting-normalizer-v1'),
+      version: oldVersion,
+      hash: digest(`financial-hosting-normalizer-v${oldVersion}`),
     },
     { kind: 'admin' as const, id: row.id, version: 0, hash: digest([]) },
     {

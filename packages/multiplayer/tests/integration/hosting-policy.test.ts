@@ -303,3 +303,25 @@ test('uma réplica antiga não sobrescreve projeção de política futura', asyn
     await rig.dispose()
   }
 }, 60000)
+
+test('a política 7 substitui o cache 6, avança a época uma vez e publica seu evento', async () => {
+  const rig = await hostingRig()
+  try {
+    await rig.source()
+    await rig.sql`insert into members.studio_hosting_projection
+      (profile_id,account_id,policy_version,rights_epoch,single_player_allowed,multiplayer_allowed,
+       recheck_at,interval_ids,source_event_ids,projection_hash,updated_at)
+      values(${rig.binding.profileId},${rig.binding.accountId},6,3,true,true,
+       '2027-12-31T00:00:00Z','{}','{}',${'a'.repeat(64)},'2027-01-01T00:00:00Z')`
+    const result = await rig.repository.resolve(rig.binding, () => new Date('2027-01-02T00:00:00Z'))
+    expect(result.multiplayer.policyVersion).toBe(7)
+    expect(result.multiplayer.rightsEpoch).toBe(4)
+    expect(result.multiplayer.effectiveEnd).toBe('2027-02-01T00:00:00.000Z')
+    expect(await rig.events()).toHaveLength(1)
+    const replay = await rig.repository.resolve(rig.binding, () => new Date('2027-01-02T00:00:01Z'))
+    expect(replay.multiplayer.rightsEpoch).toBe(4)
+    expect(await rig.events()).toHaveLength(1)
+  } finally {
+    await rig.dispose()
+  }
+}, 60000)

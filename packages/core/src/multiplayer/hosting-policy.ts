@@ -6,7 +6,7 @@ import { type PublicationBinding, PublicationBindingSchema } from './publication
 import { parseMultiplayerManifest } from './schemas'
 import type { MultiplayerManifest } from './types'
 
-export const HOSTING_POLICY_VERSION = 6 as const
+export const HOSTING_POLICY_VERSION = 7 as const
 const instant = z.iso
   .datetime({ offset: true })
   .refine((value) => {

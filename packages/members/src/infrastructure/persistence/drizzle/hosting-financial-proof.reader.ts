@@ -95,6 +95,9 @@ export async function readStoredFinancialHostingProofs(
       if (error instanceof FinancialSourceConflictError) continue
       throw error
     }
+    // Integrity/freshness proves what was observed, not that money is available.
+    // No producer identity can turn an explicitly unknown capture set into positive authority.
+    if (head.snapshot.facts.unavailable) continue
     proofs.set(financialProofKey(head.sourceKind, head.sourceId), {
       sourceVersion: head.sourceVersion,
       snapshotHash: head.snapshotHash,

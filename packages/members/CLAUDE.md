@@ -1,5 +1,9 @@
 # CLAUDE.md — @sistemazero/members
 
+## MP-13: capacidade financeira explícita (01/12/2026, lote privado)
+
+`facts.unavailable` significa conjunto de capturas desconhecido, não dinheiro zero. A cobertura fica em revisão e não produz hospedagem ou cauda individual financeira. Normalizador V3 e política V7 recusam produtores anteriores; o leitor recusa diretamente usar uma cabeça financeira indisponível como prova positiva, inclusive com normalizador V3. Admin e outra compra independentes preservam sua autoridade e prazo. Hashes históricos sem o campo continuam iguais. Rede/kernel V1. SQL/Redis completo: 170 passaram; tipos completos passaram. Ver `docs/qa/multiplayer/MP-13-capacidade-na-execucao.md`. Consumidor e primeira concessão ainda pendentes; não habilitar/publicar este lote isoladamente.
+
 ## MP-13: porta de atualização financeira (30/11/2026)
 
 - `FinancialSourceRefreshGateway` usa HMAC próprio de `members` na rota privada do Funil pelo Gateway. Sem token de Funil nem credencial de Payments no cliente. Origem validada, redirects recusados, teto de doze segundos com cancelamento de resposta tardia e leitura limitada antes de JSON.
