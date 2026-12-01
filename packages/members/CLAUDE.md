@@ -4905,10 +4905,11 @@ Guia: `docs/implantacao/fase-1/checkout-entrega.md`. DI em `src/commerce.composi
 `purchase-source.reader.ts`; rotas `POST /members/internal/commerce/{fulfillments,profile-selections}`
 só com token interno e `x-consumer-id: funnel`, recusando `x-auth-*`.
 
-- Usa os direitos da P1-03 só por chamada em processo (`applySource`/`allocate`); o módulo
-  `access-rights` não muda.
-- Uma fonte `purchase` estável por (pedido, componente), com versão = geração. Renovação fora de
-  ordem conflita e o Funnel tenta de novo, sem pular geração.
+- Transação, recibo durável, seleção em lote e cobertura financiada: ver a nota da coordenação no
+  topo deste arquivo e `ajustes-entrega-comercial.md`, que prevalecem sobre este resumo.
+- Uma fonte `purchase` estável por (pedido, componente), com versão = geração. O Funnel só envia uma
+  geração depois que as anteriores do componente foram concluídas; um 409/422 aqui vira
+  `needs_review` lá, sem nova tentativa.
 - Perfil extra vira fonte própria, com os recursos do plano principal e capacidade
   `additionalProfiles`. Perfil extra sobre licença já existente responde `needs_review` (P1-06).
 - Oficina responde `awaiting_dependency` (P1-16) sem gravar nada.

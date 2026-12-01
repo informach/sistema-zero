@@ -57,9 +57,14 @@ export function FamilyClient({
         title="Família"
         text="Cada filho tem a sua página, com o que aprendeu, os aparelhos em que entra, o que fez no jogo e o perfil."
         action={
-          <Link href="/pais/responsaveis" className={SECONDARY_ACTION}>
-            Gerenciar responsáveis
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/pais/familia/nova" className={SECONDARY_ACTION}>
+              Adicionar pela família
+            </Link>
+            <Link href="/pais/responsaveis" className={SECONDARY_ACTION}>
+              Gerenciar responsáveis
+            </Link>
+          </div>
         }
       />
       <ParentSection title="Seus filhos" id="children-title">

@@ -2,19 +2,18 @@ import { createHash } from 'node:crypto'
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import {
   type ComponentFulfillmentReceipt,
-  componentPeriod,
   type FamilyOrderState,
+  type FulfillmentOperationState,
   fundingGroups,
 } from '@sistemazero/core/commerce/family-order'
-import {
-  type PurchasedOfferComponent,
-  PurchasedOfferSnapshotV2Schema,
-} from '@sistemazero/core/family-commerce'
+import type { PurchasedOfferComponent } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
+import { creditDecision } from './family-order/plan'
 import {
   type CatalogQuotes,
   type CreditsPort,
+  DeliveryRefusedError,
   type FamilyAuthority,
   FamilyOrderConflictError,
   FamilyOrderNotFoundError,
@@ -25,7 +24,8 @@ import {
   type PaymentsPort,
   type WorkshopQuotes,
 } from './family-order/ports'
-import type { FamilyOrderStore, OperationRow, OrderDetail } from './family-order/store'
+import { readOrderSnapshot } from './family-order/snapshot'
+import type { ChargeRow, FamilyOrderStore, OperationRow, OrderDetail } from './family-order/store'
 
 const uuid = z.uuid()
 const card = z.strictObject({
@@ -51,14 +51,28 @@ export const CreateFamilyOrderInputSchema = z.strictObject({
     .max(100),
   workshopRefs: z.array(z.string().min(1).max(200)).max(20).default([]),
   creditCents: z.number().int().min(0).default(0),
+  // Os mesmos limites do `POST /payments` e `POST /subscriptions` (dtos.ts do Payments): dado que
+  // o Payments recusaria para aqui, antes de reservar crédito ou gravar o pedido.
   payer: z
     .strictObject({
       name: z.string().min(1).max(200),
-      email: z.string().min(3).max(320),
+      email: z
+        .string()
+        .min(3)
+        .max(320)
+        .regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/),
       document: z.string().min(11).max(18),
       phone: z.string().min(8).max(20),
       birth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      address: z.record(z.string(), z.string().max(200)),
+      address: z.strictObject({
+        street: z.string().min(1).max(200),
+        number: z.string().min(1).max(20),
+        neighborhood: z.string().min(1).max(120),
+        zipcode: z.string().min(1).max(16),
+        city: z.string().min(1).max(120),
+        state: z.string().length(2),
+        complement: z.string().max(120).optional(),
+      }),
     })
     .nullable()
     .default(null),
@@ -72,6 +86,7 @@ export const CreateFamilyOrderInputSchema = z.strictObject({
   recurringCard: card.nullable().default(null),
 })
 export type CreateFamilyOrderInput = z.input<typeof CreateFamilyOrderInputSchema>
+type ParsedOrderInput = z.output<typeof CreateFamilyOrderInputSchema>
 
 export const SelectOrderProfilesInputSchema = z.strictObject({
   accountId: uuid,
@@ -93,12 +108,32 @@ export type FamilyOrderView = Readonly<{
     description: string
     fundingKind: 'recurring' | 'one_time'
     fundingState: 'pending' | 'funded'
-    deliveryState: string
+    deliveryState: FulfillmentOperationState
     period: { startsAt: string; endsAt: string | null } | null
+    /** Por que o componente está em revisão; nunca pede outro pagamento. */
+    reviewReason: string | null
+    /** Etapa que falta (`P1-16`) ou `payments_period`: pago, aguardando a conferência do período. */
     dependency: string | null
   }>[]
-  charges: readonly Readonly<{ kind: string; state: string; amountCents: number }>[]
+  charges: readonly Readonly<{
+    kind: 'subscription' | 'one_time'
+    state: string
+    amountCents: number
+    /** Para o BFF buscar o PIX da cobrança no Payments. */
+    paymentId: string | null
+  }>[]
 }>
+/** Pedido pago sem entrega, com o que a operação precisa para agir. */
+export type FamilyOrderAttention = FamilyOrderView &
+  Readonly<{
+    operations: readonly Readonly<{
+      componentId: string
+      generation: number
+      state: FulfillmentOperationState
+      attempts: number
+      lastError: string | null
+    }>[]
+  }>
 
 export type FamilyOrderDeps = Readonly<{
   store: FamilyOrderStore
@@ -114,19 +149,32 @@ export type FamilyOrderDeps = Readonly<{
 }>
 
 const LEASE_MS = 60_000
+/** Lote pequeno: 5 chamadas de até 10 s ao Members cabem dentro do lease de 60 s. */
+const CLAIM_BATCH = 5
 /** Pago sem entrega há mais que isto aparece para a operação (proposta: alerta em 5 min). */
 export const PAID_WITHOUT_DELIVERY_ALERT_MS = 5 * 60_000
+/** Chamada de crédito interrompida: o ciclo espera a requisição original terminar ou morrer. */
+const CREDIT_RESUME_MS = 2 * 60_000
+/** Compra sem nenhuma cobrança registrada: depois disso a família volta a poder comprar. */
+export const STALE_ORDER_MS = 24 * 60 * 60_000
 
 function retryDelay(attempts: number) {
   return Math.min(30_000 * 2 ** Math.max(0, attempts - 1), 30 * 60_000)
 }
 
+function errorText(error: unknown) {
+  return error instanceof Error ? error.message : String(error)
+}
+
+/** Recusa definitiva (4xx do pedido), diferente de serviço fora do ar. */
+function definitive(error: unknown) {
+  return error instanceof FamilyOrderConflictError || error instanceof FamilyOrderValidationError
+}
+
 function view(detail: OrderDetail): FamilyOrderView {
-  const snapshot = PurchasedOfferSnapshotV2Schema.safeParse(detail.order.snapshot)
+  const read = readOrderSnapshot(detail.order)
   const descriptions = new Map(
-    snapshot.success
-      ? snapshot.data.components.map((component) => [component.id, component.description])
-      : [],
+    read.ok ? read.snapshot.components.map((item) => [item.id, item.description]) : [],
   )
   return {
     orderId: detail.order.id,
@@ -136,30 +184,47 @@ function view(detail: OrderDetail): FamilyOrderView {
     appliedCreditCents: detail.order.appliedCreditCents,
     newMoneyCents: detail.order.newMoneyCents,
     components: detail.components.map((component) => {
-      const last = detail.operations.filter((op) => op.componentId === component.componentId).at(-1)
+      const operations = detail.operations.filter(
+        (item) => item.componentId === component.componentId,
+      )
+      const receipt = operations.find((item) => item.state === component.deliveryState)?.receipt
+      const charge = detail.charges.find((item) =>
+        item.componentIds.includes(component.componentId),
+      )
+      const awaitingPeriod = detail.cycles.some(
+        (item) => item.chargeId === charge?.id && item.state === 'awaiting_period',
+      )
       return {
         componentId: component.componentId,
         description: descriptions.get(component.componentId) ?? '',
         fundingKind: component.fundingKind,
         fundingState: component.fundingState,
         deliveryState: component.deliveryState,
-        period: last?.period ?? null,
+        period: operations.at(-1)?.period ?? null,
+        reviewReason:
+          component.reviewReason ?? (receipt?.status === 'needs_review' ? receipt.reason : null),
         dependency:
-          last?.receipt?.status === 'awaiting_dependency' ? last.receipt.dependency : null,
+          receipt?.status === 'awaiting_dependency'
+            ? receipt.dependency
+            : awaitingPeriod
+              ? 'payments_period'
+              : null,
       }
     }),
     charges: detail.charges.map((charge) => ({
       kind: charge.kind,
       state: charge.state,
       amountCents: charge.amountCents,
+      paymentId: charge.paymentId,
     })),
   }
 }
 
 /**
  * Checkout misto da família (P1-05): plano mensal, biblioteca anual e oficina no mesmo pedido, cada
- * um com termos, vigência e financiamento próprios. Webhook repetido ou fora de ordem cai na mesma
- * operação; pago sem entrega fica visível e o ciclo retoma; 100% crédito entrega sem cobrança.
+ * um com termos, vigência e financiamento próprios. O pedido é gravado antes de qualquer efeito
+ * externo, e cada passo (reservar crédito, cobrar, aplicar crédito, entregar) pode ser repetido:
+ * a mesma chave retoma a compra, o webhook confirma o dinheiro e o ciclo conclui o que ficou aberto.
  */
 export function createFamilyOrderService(deps: FamilyOrderDeps) {
   async function detailOrThrow(orderId: string) {
@@ -168,74 +233,35 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     return detail
   }
 
-  async function startOperations(orderId: string, access: SubscriptionCycleAccess | null) {
-    const now = deps.clock()
-    const funded = await deps.store.fundComplete(orderId, now)
-    const detail = await detailOrThrow(orderId)
-    const snapshot = PurchasedOfferSnapshotV2Schema.safeParse(detail.order.snapshot)
-    if (!snapshot.success) {
-      await deps.store.markReview(orderId, 'Snapshot V2 inválido; não relê o catálogo.', now)
-      return
+  /** `retry` = o Members não respondeu; o ciclo tenta de novo. */
+  async function deliver(operation: OperationRow): Promise<'done' | 'retry'> {
+    const { order } = await detailOrThrow(operation.orderId)
+    const review = async (reason: string) => {
+      const receipt: ComponentFulfillmentReceipt = {
+        status: 'needs_review',
+        operationId: operation.id,
+        reason: reason.slice(0, 500),
+      }
+      await deps.store.finishOperation(operation, { receipt }, deps.clock())
+      return 'done' as const
     }
-    const byId = new Map(snapshot.data.components.map((component) => [component.id, component]))
-    for (const item of funded) {
-      const component = byId.get(item.componentId)
-      if (!component) continue
-      const verified = access?.kind === 'VERIFIED_PERIOD' ? access.period : null
-      await deps.store.ensureOperation(
-        {
-          id: stableUuid(orderId, 'fulfillment', item.componentId, '1'),
-          orderId,
-          componentId: item.componentId,
-          generation: 1,
-          fundedAt: item.fundedAt,
-          period: componentPeriod(component, item.fundedAt.toISOString(), verified),
-        },
-        now,
-      )
-    }
-  }
-
-  async function deliver(operation: OperationRow) {
-    const now = deps.clock()
-    const detail = await detailOrThrow(operation.orderId)
-    const parsed = PurchasedOfferSnapshotV2Schema.safeParse(detail.order.snapshot)
-    const fail = (reason: string): ComponentFulfillmentReceipt => ({
-      status: 'needs_review',
-      operationId: operation.id,
-      reason,
-    })
-    if (!parsed.success) {
-      await deps.store.finishOperation(
-        operation,
-        { receipt: fail('Snapshot V2 inválido; entrega parada sem reler o catálogo.') },
-        now,
-      )
-      return
-    }
-    const snapshot = parsed.data
-    const component = snapshot.components.find((item) => item.id === operation.componentId)
-    if (!component) {
-      await deps.store.finishOperation(
-        operation,
-        { receipt: fail('Componente ausente do snapshot.') },
-        now,
-      )
-      return
-    }
-    const recurring = component.duration.kind === 'billing_cycle'
-    if (recurring && !operation.period) {
-      await deps.store.finishOperation(
-        operation,
-        { receipt: fail('Período da assinatura não verificado pelo Payments.') },
-        now,
-      )
-      return
-    }
+    const read = readOrderSnapshot(order)
+    if (!read.ok) return review(read.reason)
+    const components = read.snapshot.components
+    const component = components.find((item) => item.id === operation.componentId)
+    if (!component) return review('Componente ausente do snapshot.')
+    const fundedAt = operation.fundedAt.toISOString()
+    // Só a oficina não tem vigência aqui (o Members não abre licença para ela, P1-16).
+    const period =
+      operation.period ??
+      (component.duration.kind === 'workshop_occurrences'
+        ? { startsAt: fundedAt, endsAt: null }
+        : null)
+    if (!period) return review('Operação sem vigência comprada.')
     const delivery = component.delivery
     const parent: PurchasedOfferComponent | null =
       delivery.kind === 'family_profile_extension' && delivery.parent.kind === 'purchase_component'
-        ? (snapshot.components.find(
+        ? (components.find(
             (item) =>
               delivery.parent.kind === 'purchase_component' &&
               item.id === delivery.parent.componentId,
@@ -247,62 +273,242 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         orderId: operation.orderId,
         componentId: operation.componentId,
         generation: operation.generation,
-        snapshotSha256: detail.order.snapshotSha256,
+        snapshotSha256: order.snapshotSha256,
         component,
         parentComponent: parent,
-        beneficiary: { kind: 'family', familyId: detail.order.familyId },
-        fundedAt: operation.fundedAt.toISOString(),
-        period: operation.period ?? { startsAt: operation.fundedAt.toISOString(), endsAt: null },
+        beneficiary: { kind: 'family', familyId: order.familyId },
+        fundedAt,
+        period,
       })
-      await deps.store.finishOperation(operation, { receipt }, now)
+      await deps.store.finishOperation(operation, { receipt }, deps.clock())
+      return 'done'
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
+      if (error instanceof DeliveryRefusedError) return review(error.message)
+      const now = deps.clock()
       deps.log('family_order.fulfillment_retry', {
         orderId: operation.orderId,
         componentId: operation.componentId,
         generation: operation.generation,
-        attempts: operation.attempts + 1,
+        attempts: operation.attempts,
       })
       await deps.store.finishOperation(
         operation,
-        { retryAt: new Date(now.getTime() + retryDelay(operation.attempts + 1)), error: message },
+        {
+          retryAt: new Date(now.getTime() + retryDelay(operation.attempts)),
+          error: errorText(error),
+        },
         now,
       )
+      return 'retry'
     }
   }
 
-  async function runCycle(limit = 50): Promise<number> {
-    const operations = await deps.store.claimOperations(deps.clock(), limit, LEASE_MS)
-    for (const operation of operations) await deliver(operation)
-    return operations.length
-  }
-
+  /** Entrega já na requisição, uma a uma. Se o Members não responde, o ciclo assume o resto. */
   async function deliverOrder(orderId: string) {
-    const detail = await detailOrThrow(orderId)
-    for (const operation of detail.operations)
-      if (operation.state === 'pending' && !operation.leaseUntil) await deliver(operation)
+    for (;;) {
+      const [operation] = await deps.store.claimOperations({
+        now: deps.clock(),
+        limit: 1,
+        leaseMs: LEASE_MS,
+        orderId,
+      })
+      if (!operation || (await deliver(operation)) === 'retry') return
+    }
   }
 
-  async function applyCreditIfDue(detail: OrderDetail) {
-    const order = detail.order
+  /**
+   * Reserva, aplica ou devolve o crédito conforme o que está gravado. Cada chamada ao Payments é
+   * idempotente; resposta perdida é retomada aqui pela mesma chave, pelo webhook ou pelo ciclo.
+   */
+  async function settleCredit(orderId: string) {
+    let detail = await detailOrThrow(orderId)
+    if (detail.order.creditState === 'pending') {
+      let reserved: Awaited<ReturnType<CreditsPort['reserve']>>
+      try {
+        reserved = await deps.credits.reserve({
+          operationId: stableUuid(orderId, 'credit'),
+          accountId: detail.order.accountId,
+          orderId,
+          amountCents: detail.order.appliedCreditCents,
+        })
+      } catch (error) {
+        if (!definitive(error)) throw error
+        // Nada foi reservado e nada foi cobrado: o pedido acaba aqui e a família fica livre.
+        await deps.store.closeUncharged(orderId, 'canceled', deps.clock())
+        await deps.store.creditReleased(orderId, deps.clock())
+        throw error
+      }
+      await deps.store.attachCredit(orderId, reserved.application.id, deps.clock())
+      detail = await detailOrThrow(orderId)
+    }
+    const { order } = detail
     if (order.creditState !== 'reserved' || !order.creditApplicationId) return
-    const unpaidOneTime = detail.charges.some(
-      (charge) => charge.kind === 'one_time' && charge.state !== 'paid',
+    const decision = creditDecision(detail)
+    if (decision === 'wait') return
+    let application: Awaited<ReturnType<CreditsPort['apply']>>['application']
+    try {
+      const receipt =
+        decision === 'apply'
+          ? await deps.credits.apply(order.creditApplicationId)
+          : await deps.credits.release(order.creditApplicationId)
+      application = receipt.application
+    } catch (error) {
+      if (!definitive(error)) throw error
+      // Recusa definitiva com dinheiro possivelmente já recebido: uma pessoa precisa conferir.
+      deps.log('family_order.credit_refused', { orderId, decision, message: errorText(error) })
+      await deps.store.holdCredit(
+        orderId,
+        `O Payments recusou ${decision === 'apply' ? 'aplicar' : 'devolver'} o crédito: ${errorText(error)}`,
+        deps.clock(),
+      )
+      return
+    }
+    if (decision === 'apply' && application.state === 'applied')
+      await deps.store.creditApplied(orderId, new Date(application.updatedAt), deps.clock())
+    else if (decision === 'release' && application.state === 'released')
+      await deps.store.creditReleased(orderId, deps.clock())
+    else throw new OrderDependencyUnavailableError('payments', 'Estado do crédito não confirmado.')
+  }
+
+  /**
+   * Cobra o que falta, a assinatura primeiro. Para na primeira cobrança recusada ou sem resposta:
+   * não cobra os avulsos de uma compra cujo plano ainda está indefinido.
+   */
+  async function dispatch(detail: OrderDetail, input: ParsedOrderInput) {
+    const charges = [...detail.charges].sort(
+      (a, b) => Number(a.kind === 'one_time') - Number(b.kind === 'one_time'),
     )
-    if (unpaidOneTime) return
-    const receipt = await deps.credits.apply(order.creditApplicationId)
-    if (receipt.application.state !== 'applied')
-      throw new FamilyOrderConflictError('A reserva de crédito não pôde ser aplicada.')
-    await deps.store.setCredit(
-      order.id,
-      'applied',
-      new Date(receipt.application.updatedAt),
+    for (const charge of charges) {
+      if (charge.state !== 'pending') continue
+      const { payer, recurringCard, oneTimeMethod } = input
+      if (!payer) return
+      const metadata = { familyOrderId: charge.orderId, chargeId: charge.id }
+      const common = {
+        idempotencyKey: charge.idempotencyKey,
+        amountCents: charge.amountCents,
+        payer,
+        metadata,
+      }
+      let send: () => ReturnType<PaymentsPort['createOneTime']>
+      if (charge.kind === 'subscription') {
+        if (!recurringCard) return
+        const intervalMonths = chargeInterval(detail, charge)
+        if (intervalMonths === null) return
+        send = () =>
+          deps.payments.createSubscription({
+            ...common,
+            intervalMonths,
+            description: 'Sistema Zero — plano da família',
+            card: recurringCard,
+          })
+      } else {
+        if (!oneTimeMethod) return
+        send = () =>
+          deps.payments.createOneTime({
+            ...common,
+            description: 'Sistema Zero — compra da família',
+            method: oneTimeMethod,
+          })
+      }
+      if (!(await deps.store.beginDispatch(charge, deps.clock()))) return
+      const result = await send()
+      if (result.state === 'unknown') {
+        deps.log('family_order.charge_unknown', { orderId: charge.orderId, chargeId: charge.id })
+        return
+      }
+      if (result.state === 'rejected') {
+        await deps.store.closeCharge(charge, deps.clock())
+        return
+      }
+      await deps.store.recordDispatch(
+        charge,
+        { paymentId: result.paymentId, subscriptionId: result.subscriptionId },
+        deps.clock(),
+      )
+      if (result.outcome === 'closed') await deps.store.closeCharge(charge, deps.clock())
+      if (result.outcome !== 'open') return
+    }
+  }
+
+  function chargeInterval(detail: OrderDetail, charge: ChargeRow): number | null {
+    const read = readOrderSnapshot(detail.order)
+    const duration = read.ok
+      ? read.snapshot.components.find((item) => charge.componentIds.includes(item.id))?.duration
+      : null
+    return duration?.kind === 'billing_cycle' ? duration.intervalMonths : null
+  }
+
+  /** Continua o pedido de onde parou. Criar e repetir a mesma chave passam por aqui. */
+  async function proceed(orderId: string, input: ParsedOrderInput): Promise<FamilyOrderView> {
+    await deps.store.settle(orderId, deps.clock())
+    // Crédito reservado antes de cobrar: sem saldo, nenhuma cobrança é criada.
+    await settleCredit(orderId)
+    const detail = await detailOrThrow(orderId)
+    if (detail.order.state === 'awaiting_payment') {
+      await dispatch(detail, input)
+      await settleCredit(orderId)
+    }
+    await deliverOrder(orderId)
+    return view(await detailOrThrow(orderId))
+  }
+
+  async function confirmPayment(
+    charge: ChargeRow,
+    event: Readonly<{
+      paymentId: string
+      paidAt: Date
+      access: SubscriptionCycleAccess | null
+    }>,
+  ) {
+    await deps.store.recordPayment(
+      {
+        orderId: charge.orderId,
+        chargeId: charge.id,
+        paymentId: event.paymentId,
+        paidAt: event.paidAt,
+        access: event.access,
+      },
       deps.clock(),
     )
+    await settleCredit(charge.orderId)
+    await deliverOrder(charge.orderId)
+  }
+
+  async function resumeOrders() {
+    const now = deps.clock().getTime()
+    const guarded = async (orderId: string, step: () => Promise<unknown>) => {
+      try {
+        await step()
+      } catch (error) {
+        deps.log('family_order.resume_failed', { orderId, message: errorText(error) })
+      }
+    }
+    for (const orderId of await deps.store.staleOrders(new Date(now - STALE_ORDER_MS)))
+      await guarded(orderId, async () => {
+        if (await deps.store.closeUncharged(orderId, 'expired', deps.clock()))
+          deps.log('family_order.expired', { orderId })
+      })
+    for (const orderId of await deps.store.creditDue(new Date(now - CREDIT_RESUME_MS)))
+      await guarded(orderId, () => settleCredit(orderId))
   }
 
   return {
-    runCycle,
+    /** Ciclo: crédito interrompido, compra abandonada e entregas pendentes. Devolve as entregas. */
+    async runCycle(limit = 50): Promise<number> {
+      await resumeOrders()
+      let claimed = 0
+      while (claimed < limit) {
+        const operations = await deps.store.claimOperations({
+          now: deps.clock(),
+          limit: Math.min(CLAIM_BATCH, limit - claimed),
+          leaseMs: LEASE_MS,
+        })
+        if (!operations.length) break
+        claimed += operations.length
+        for (const operation of operations) await deliver(operation)
+      }
+      return claimed
+    },
 
     async create(rawInput: CreateFamilyOrderInput): Promise<FamilyOrderView> {
       const input = CreateFamilyOrderInputSchema.parse(rawInput)
@@ -311,7 +517,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       if (known) {
         if (known.requestHash !== requestHash)
           throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
-        return view(await detailOrThrow(known.id))
+        return proceed(known.id, input)
       }
       const { familyId } = await deps.family.buyerFamily(input.accountId)
       const orderId = stableUuid(input.accountId, input.idempotencyKey)
@@ -390,32 +596,19 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             ]
           : []),
       ]
-      let creditApplicationId: string | null = null
-      if (snapshot.appliedCreditCents > 0) {
-        const reserved = await deps.credits.reserve({
-          operationId: stableUuid(orderId, 'credit'),
-          accountId: input.accountId,
-          orderId,
-          amountCents: snapshot.appliedCreditCents,
-        })
-        creditApplicationId = reserved.application.id
-      }
-      const chargeFor = (componentId: string) =>
-        charges.find((charge) => charge.componentIds.includes(componentId))
       const fundings = snapshot.components.flatMap((component) => {
         const line = lines.get(component.id)
         const rows = []
-        if (line && line.creditAppliedCents > 0 && creditApplicationId)
+        if (line && line.creditAppliedCents > 0)
           rows.push({
             id: stableUuid(orderId, 'funding', component.id, 'credit'),
             orderId,
             componentId: component.id,
             sourceKind: 'credit' as const,
             chargeId: null,
-            creditApplicationId,
             amountCents: line.creditAppliedCents,
           })
-        const charge = chargeFor(component.id)
+        const charge = charges.find((item) => item.componentIds.includes(component.id))
         if (line && line.newMoneyCents > 0 && charge)
           rows.push({
             id: stableUuid(orderId, 'funding', component.id, charge.id),
@@ -423,7 +616,6 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             componentId: component.id,
             sourceKind: 'payment' as const,
             chargeId: charge.id,
-            creditApplicationId: null,
             amountCents: line.newMoneyCents,
           })
         return rows
@@ -439,7 +631,6 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             snapshot,
             snapshotSha256: built.sha256,
             quoteId: input.quoteId,
-            creditApplicationId,
           },
           components: snapshot.components.map((component, position) => ({
             orderId,
@@ -467,45 +658,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         },
         now,
       )
-      // 100% crédito nos avulsos: aplica já, sem cobrança externa nem payment.paid fictício.
-      if (charges.length === 0 || !charges.some((charge) => charge.kind === 'one_time')) {
-        await applyCreditIfDue(await detailOrThrow(order.id))
-        await startOperations(order.id, null)
-        await deliverOrder(order.id)
-      }
-      for (const charge of charges) {
-        if (!input.payer) break
-        const result =
-          charge.kind === 'subscription' && input.recurringCard
-            ? await deps.payments.createSubscription({
-                idempotencyKey: charge.idempotencyKey,
-                amountCents: charge.amountCents,
-                intervalMonths: 1,
-                description: 'Sistema Zero — plano da família',
-                payer: input.payer,
-                card: input.recurringCard,
-                metadata: { familyOrderId: orderId, chargeId: charge.id },
-              })
-            : input.oneTimeMethod
-              ? await deps.payments.createOneTime({
-                  idempotencyKey: charge.idempotencyKey,
-                  amountCents: charge.amountCents,
-                  description: 'Sistema Zero — compra da família',
-                  payer: input.payer,
-                  method: input.oneTimeMethod,
-                  metadata: { familyOrderId: orderId, chargeId: charge.id },
-                })
-              : ({ state: 'unknown' } as const)
-        if (result.state === 'recorded')
-          await deps.store.recordCharge(
-            charge.id,
-            { paymentId: result.paymentId, subscriptionId: result.subscriptionId },
-            deps.clock(),
-          )
-        else if (result.state === 'rejected')
-          await deps.store.recordCharge(charge.id, 'failed', deps.clock())
-      }
-      return view(await detailOrThrow(order.id))
+      return proceed(order.id, input)
     },
 
     /** Webhook `payment.paid`/`subscription_period_confirmed`: `not_order` = segue o fluxo V1. */
@@ -519,41 +672,60 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     ): Promise<'handled' | 'not_order'> {
       const charge = await deps.store.chargeForPayment(event.paymentId, event.subscriptionId)
       if (!charge) return 'not_order'
-      const now = deps.clock()
-      const firstFunding =
-        charge.kind === 'one_time' ||
-        charge.state !== 'paid' ||
-        charge.paymentId === event.paymentId
-      if (firstFunding) {
-        await deps.store.confirmCharge(charge.id, event.paymentId, event.paidAt, now)
-        await applyCreditIfDue(await detailOrThrow(charge.orderId))
-        await startOperations(charge.orderId, event.access)
-      } else {
-        // Renovação verificada: geração seguinte só dos componentes recorrentes deste acordo.
-        const detail = await detailOrThrow(charge.orderId)
-        const snapshot = PurchasedOfferSnapshotV2Schema.parse(detail.order.snapshot)
-        const verified = event.access?.kind === 'VERIFIED_PERIOD' ? event.access.period : null
-        for (const componentId of charge.componentIds) {
-          const component = snapshot.components.find((item) => item.id === componentId)
-          if (!component) continue
-          const operations = await deps.store.operationsOf(charge.orderId, componentId)
-          if (verified && operations.some((op) => op.period?.startsAt === verified.startsAt))
-            continue
-          const generation = (operations.at(-1)?.generation ?? 0) + 1
-          await deps.store.ensureOperation(
-            {
-              id: stableUuid(charge.orderId, 'fulfillment', componentId, String(generation)),
-              orderId: charge.orderId,
-              componentId,
-              generation,
-              fundedAt: event.paidAt,
-              period: verified ? { startsAt: verified.startsAt, endsAt: verified.endsAt } : null,
-            },
-            now,
-          )
-        }
+      await confirmPayment(charge, event)
+      return 'handled'
+    },
+
+    /**
+     * Pagamento que ninguém reconheceu (nem pedido, nem lead): pode ser de uma cobrança cuja
+     * resposta se perdeu. Pergunta ao Payments de quem ele é e, se for nosso, confirma.
+     */
+    async adoptPayment(
+      event: Readonly<{
+        paymentId: string
+        subscriptionId: string | null
+        paidAt: Date
+        access: SubscriptionCycleAccess | null
+      }>,
+    ): Promise<'handled' | 'not_order'> {
+      const origin = await deps.payments.origin(event.paymentId)
+      if (!origin || origin.subscriptionId !== event.subscriptionId) return 'not_order'
+      const charge = await deps.store.adoptPayment(
+        { ...origin, paymentId: event.paymentId },
+        deps.clock(),
+      )
+      if (!charge) {
+        deps.log('family_order.payment_not_adopted', {
+          orderId: origin.orderId,
+          chargeId: origin.chargeId,
+          paymentId: event.paymentId,
+        })
+        return 'not_order'
       }
-      await deliverOrder(charge.orderId)
+      await confirmPayment(charge, event)
+      return 'handled'
+    },
+
+    /**
+     * Cobrança encerrada no Payments (recusa ou vencimento). Recusa do 1º ciclo da assinatura não
+     * entra aqui: a operadora ainda pode recuperar; o encerramento vem no evento da assinatura.
+     * Assinatura já paga também não: cancelamento é da P1-06.
+     */
+    async handleClosed(
+      event:
+        | Readonly<{ kind: 'payment'; paymentId: string }>
+        | Readonly<{ kind: 'subscription'; subscriptionId: string }>,
+    ): Promise<'handled' | 'not_order'> {
+      const charge =
+        event.kind === 'payment'
+          ? await deps.store.chargeForPayment(event.paymentId, null)
+          : await deps.store.chargeForPayment(null, event.subscriptionId)
+      if (!charge) return 'not_order'
+      const closes = event.kind === 'payment' ? 'one_time' : 'subscription'
+      if (charge.kind === closes) {
+        await deps.store.closeCharge(charge, deps.clock())
+        await settleCredit(charge.orderId)
+      }
       return 'handled'
     },
 
@@ -561,18 +733,23 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     async selectProfiles(raw: z.input<typeof SelectOrderProfilesInputSchema>) {
       const input = SelectOrderProfilesInputSchema.parse(raw)
       const detail = await detailOrThrow(input.orderId)
+      const { familyId } = detail.order
       if (detail.order.accountId !== input.accountId)
         throw new FamilyOrderNotFoundError('Pedido não encontrado.')
-      if (!(await deps.family.canSelectProfiles(input.accountId, detail.order.familyId)))
-        throw new FamilyOrderConflictError('Só quem administra a família escolhe os perfis.')
-      const component = detail.components.find((item) => item.componentId === input.componentId)
-      if (component?.deliveryState !== 'completed')
-        throw new FamilyOrderConflictError('Este componente ainda não foi entregue.')
+      if (!(await deps.family.canSelectProfiles(input.accountId, familyId, input.profileIds)))
+        throw new FamilyOrderConflictError(
+          'Só quem administra a família escolhe os perfis, e todos precisam ser dela.',
+        )
+      // Uma geração já entregue basta: renovação a caminho não impede a escolha.
+      const delivered = detail.operations.some(
+        (item) => item.componentId === input.componentId && item.state === 'completed',
+      )
+      if (!delivered) throw new FamilyOrderConflictError('Este componente ainda não foi entregue.')
       return deps.members.selectProfiles({
         operationId: input.operationId,
         orderId: input.orderId,
         componentId: input.componentId,
-        beneficiary: { kind: 'family', familyId: detail.order.familyId },
+        beneficiary: { kind: 'family', familyId },
         profileIds: input.profileIds,
       })
     },
@@ -584,14 +761,28 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       return view(detail)
     },
 
-    async attention(): Promise<FamilyOrderView[]> {
-      const rows = await deps.store.attention(
+    async attention(): Promise<FamilyOrderAttention[]> {
+      const ids = await deps.store.attention(
         new Date(deps.clock().getTime() - PAID_WITHOUT_DELIVERY_ALERT_MS),
       )
-      if (rows.length) deps.log('order.paid_without_delivery', { count: rows.length })
-      const views: FamilyOrderView[] = []
-      for (const row of rows) views.push(view(await detailOrThrow(row.id)))
-      return views
+      if (ids.length) deps.log('order.paid_without_delivery', { count: ids.length })
+      const orders: FamilyOrderAttention[] = []
+      for (const id of ids) {
+        const detail = await detailOrThrow(id)
+        orders.push({
+          ...view(detail),
+          operations: detail.operations
+            .filter((item) => item.state !== 'completed')
+            .map((item) => ({
+              componentId: item.componentId,
+              generation: item.generation,
+              state: item.state,
+              attempts: item.attempts,
+              lastError: item.lastError,
+            })),
+        })
+      }
+      return orders
     },
   }
 }
