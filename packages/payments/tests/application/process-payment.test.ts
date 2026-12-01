@@ -390,6 +390,32 @@ describe('ProcessPaymentService (Cartão)', () => {
     expect(view.status).toBe('PAID')
   })
 
+  test('a manual card settlement persists review without publishing payment or exposing private evidence', async () => {
+    const create = gateway.createCardCharge.bind(gateway)
+    gateway.createCardCharge = async (input) => ({
+      ...(await create(input)),
+      providerPaymentId: '391',
+    })
+    gateway.observeCreatedCharge = async (input) => ({
+      providerPaymentId: input.id,
+      localReference: null,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: BigInt(baseCard.amountInCents),
+      status: 'PAID',
+      paidAt: null,
+      reviewReason: 'MANUAL_SETTLEMENT',
+    })
+    const view = await service.execute(baseCard)
+    expect(view.status).toBe('PENDING')
+    expect((await repo.findById(view.id))?.providerFinancialReview?.occurrences[0]?.reason).toBe(
+      'MANUAL_SETTLEMENT',
+    )
+    expect(view.metadata).not.toHaveProperty('providerFinancialReview')
+    expect(repo.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(0)
+    expect(gateway.cardCreatedCount).toBe(1)
+  })
+
   test('card identity is durable before settlement GET and a concurrent refund wins over the older paid read', async () => {
     const observe = gateway.observeCreatedCharge.bind(gateway)
     gateway.observeCreatedCharge = async (input) => {

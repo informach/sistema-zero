@@ -1,7 +1,8 @@
+import { notificationFailure } from '../../application/provider-notification-outcome'
 import type { RecoverProviderCreationService } from '../../application/recover-provider-creation/recover-provider-creation.service'
-import { readSettlementCharge } from '../../application/settlement/read-settlement-charge'
+import { readPaymentSettlement } from '../../application/settlement/read-payment-settlement'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
-import type { PaymentGateway, ProviderCharge } from '../../domain/ports/payment-gateway.port'
+import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import type { Logger } from '../logging/logger'
 import { ConcurrencyConflictError } from '../persistence/drizzle/concurrency.error'
@@ -83,34 +84,19 @@ export class ReconciliationWorker {
               })
             continue
           }
-          const charge = await this.consult(payment)
-          if (!charge) continue
+          if (!payment.providerPaymentId || (payment.method.type === 'PIX' && !payment.txid))
+            continue
+          const settlement = await readPaymentSettlement(this.payments, this.gateway, payment)
+          if (settlement.kind === 'REFUNDED') continue
+          payment = settlement.payment
+          const charge = settlement.charge
           if (charge.status === 'PAID') {
-            // Defesa em profundidade: o valor pago tem que bater com o cobrado.
-            if (charge.amountInCents !== payment.amount.amountInCents) {
-              this.logger.error('reconcile.amount_mismatch', {
-                paymentId: payment.id,
-                expected: payment.amount.amountInCents.toString(),
-                got: charge.amountInCents.toString(),
-              })
-              // Flag durável (contador no /metrics + revisão no admin); o no-op
-              // do já-flagado evita re-salvar a cada varredura da reconciliação.
-              if (
-                payment.flagAmountMismatch({
-                  expectedInCents: payment.amount.amountInCents,
-                  paidInCents: charge.amountInCents,
-                })
-              ) {
-                await this.payments.save(payment)
-              }
-              continue
-            }
             payment.markPaid(charge.paidAt)
-            await this.payments.save(payment)
+            await settlement.save()
             this.logger.info('reconcile.paid', { paymentId: payment.id })
           } else if (charge.status === 'EXPIRED') {
             payment.markExpired()
-            await this.payments.save(payment)
+            await settlement.save()
             this.logger.info('reconcile.expired', { paymentId: payment.id })
           }
         } catch (error) {
@@ -121,6 +107,14 @@ export class ReconciliationWorker {
           // log info, sem alarme.
           if (error instanceof ConcurrencyConflictError) {
             this.logger.info('reconcile.lost_race', { paymentId: payment.id })
+            continue
+          }
+          const disposition = notificationFailure(error)
+          if (disposition.kind === 'REVIEW') {
+            this.logger.warn('reconcile.provider_review', {
+              paymentId: payment.id,
+              reason: disposition.reason,
+            })
             continue
           }
           this.logger.error('reconcile.item_failed', {
@@ -136,30 +130,5 @@ export class ReconciliationWorker {
     } finally {
       this.running = false
     }
-  }
-
-  /** Re-consulta a cobrança na Efí conforme o método (Pix por txid; boleto/cartão por charge_id). */
-  private consult(payment: PaymentAggregate): Promise<ProviderCharge | null> {
-    if (payment.providerCreation) {
-      const id = payment.method.type === 'PIX' ? payment.txid : payment.providerPaymentId
-      return id
-        ? readSettlementCharge(this.gateway, { method: payment.method.type, id })
-        : Promise.resolve(null)
-    }
-    if (payment.method.type === 'PIX') {
-      return payment.txid ? this.gateway.getPixCharge(payment.txid) : Promise.resolve(null)
-    }
-    if (payment.method.type === 'BOLETO') {
-      return payment.providerPaymentId
-        ? this.gateway.getBoletoCharge(payment.providerPaymentId)
-        : Promise.resolve(null)
-    }
-    if (payment.method.type === 'CREDIT_CARD') {
-      // Cartão-aware (`approved` → PAID): usa getCardCharge, não getBoletoCharge.
-      return payment.providerPaymentId
-        ? this.gateway.getCardCharge(payment.providerPaymentId)
-        : Promise.resolve(null)
-    }
-    return Promise.resolve(null)
   }
 }

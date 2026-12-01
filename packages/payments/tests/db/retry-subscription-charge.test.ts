@@ -22,7 +22,7 @@ import { DrizzleSubscriptionBillingRepository } from '../../src/infrastructure/p
 import { DrizzleSubscriptionMyReadRepository } from '../../src/infrastructure/persistence/drizzle/subscription-my-read.repository'
 import { DrizzleSubscriptionOperationRepository } from '../../src/infrastructure/persistence/drizzle/subscription-operation.repository'
 import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
-import { FakePixGateway, silentLogger } from '../fakes/in-memory'
+import { FakePixGateway, observeCurrentCardCharges, silentLogger } from '../fakes/in-memory'
 import { prepareTestDatabase } from './test-database'
 
 const url = await prepareTestDatabase('sistemazero_retry_test')
@@ -112,6 +112,7 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
     await payments.save(payment)
     paymentId = payment.id
     gateway = new FakePixGateway()
+    observeCurrentCardCharges(gateway)
     gateway.subscriptionStatus = 'ACTIVE'
     gateway.cardStatus = 'FAILED'
     gateway.overrideAmountInCents = 9700n

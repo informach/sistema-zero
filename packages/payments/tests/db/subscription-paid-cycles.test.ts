@@ -13,7 +13,7 @@ import {
 import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
-import { FakePixGateway, silentLogger } from '../fakes/in-memory'
+import { FakePixGateway, observeCurrentCardCharges, silentLogger } from '../fakes/in-memory'
 import { prepareTestDatabase } from './test-database'
 
 const url = await prepareTestDatabase('sistemazero_paid_cycle_test')
@@ -124,6 +124,7 @@ describe.skipIf(!url)('Identidade permanente de ciclos — PostgreSQL real', () 
     const a = `qa-a-${crypto.randomUUID()}`,
       b = `qa-b-${crypto.randomUUID()}`
     const gateway = new FakePixGateway()
+    observeCurrentCardCharges(gateway)
     gateway.cardStatus = 'PAID'
     gateway.overrideAmountInCents = 9700n
     gateway.subscriptionStatus = 'ACTIVE'

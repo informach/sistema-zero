@@ -25,7 +25,7 @@ import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persiste
 import { DrizzleSubscriptionOperationRepository } from '../../src/infrastructure/persistence/drizzle/subscription-operation.repository'
 import { DrizzleSubscriptionRecoveryRepository } from '../../src/infrastructure/persistence/drizzle/subscription-recovery.repository'
 import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
-import { FakePixGateway, silentLogger } from '../fakes/in-memory'
+import { FakePixGateway, observeCurrentCardCharges, silentLogger } from '../fakes/in-memory'
 import { prepareTestDatabase } from './test-database'
 
 const url = await prepareTestDatabase('sistemazero_reviewed_admission_test')
@@ -154,6 +154,7 @@ describe.skipIf(!url)('Entrada histórica revisada — PostgreSQL real', () => {
     paymentId = payment.id
     await connection.sql`update payments.payments set created_at=${chargeCreatedAt.toISOString()}, updated_at=${chargeCreatedAt.toISOString()} where id=${paymentId}`
     gateway = new FakePixGateway()
+    observeCurrentCardCharges(gateway)
     gateway.cardStatus = 'FAILED'
     gateway.subscriptionStatus = 'ACTIVE'
     gateway.overrideAmountInCents = 9700n

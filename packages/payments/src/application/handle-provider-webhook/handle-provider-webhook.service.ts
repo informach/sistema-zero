@@ -1,7 +1,6 @@
 import { TooManyRequestsError } from '@sistemazero/core/http'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
-import { ProviderObservationExpiredError } from '../../domain/ports/provider-creation-observation'
 import type { NotificationResult } from '../../domain/ports/provider-notification-queue.port'
 import type { WebhookInbox } from '../../domain/ports/webhook-inbox.port'
 import type { Logger } from '../../infrastructure/logging/logger'
@@ -11,7 +10,7 @@ import {
   notificationFailure,
 } from '../provider-notification-outcome'
 import type { RecoverProviderCreationService } from '../recover-provider-creation/recover-provider-creation.service'
-import { readSettlementCharge } from '../settlement/read-settlement-charge'
+import { readPaymentSettlement } from '../settlement/read-payment-settlement'
 
 export interface PixWebhookItem {
   txid: string
@@ -95,51 +94,15 @@ export class HandleProviderWebhookService {
       (payment.providerPaymentId !== null && payment.providerPaymentId !== item.txid)
     )
       return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
-    const started = Date.now()
-    const charge = await readSettlementCharge(this.gateway, { method: 'PIX', id: item.txid })
+    const settlement = await readPaymentSettlement(this.payments, this.gateway, payment)
+    if (settlement.kind === 'REFUNDED') return { kind: 'COMPLETE' }
+    payment = settlement.payment
+    const charge = settlement.charge
     if (charge.status === 'REFUNDED') return { kind: 'REVIEW', reason: 'REFUND_REQUIRES_REVIEW' }
     if (charge.status !== 'PAID') {
       this.logger.info('webhook.charge_not_paid', { txid: item.txid, status: charge.status })
       return { kind: 'RETRY', reason: 'SOURCE_NOT_READY' }
     }
-    if (charge.providerPaymentId !== (payment.providerPaymentId ?? item.txid))
-      throw new Error('A observação Pix pertence a outra cobrança')
-
-    // Defesa em profundidade: o valor pago tem que bater com o valor cobrado.
-    if (charge.amountInCents !== payment.amount.amountInCents) {
-      // The durable receipt remains in REVIEW. Never consume a later provider change.
-      this.logger.error('webhook.amount_mismatch', {
-        paymentId: payment.id,
-        txid: item.txid,
-        expected: payment.amount.amountInCents.toString(),
-        got: charge.amountInCents.toString(),
-      })
-      if (
-        payment.flagAmountMismatch({
-          expectedInCents: payment.amount.amountInCents,
-          paidInCents: charge.amountInCents,
-        })
-      ) {
-        await this.payments.save(payment)
-      }
-      return { kind: 'REVIEW', reason: 'AMOUNT_MISMATCH' }
-    }
-
-    const current = await this.payments.findById(payment.id)
-    if (
-      !current ||
-      current.provider !== payment.provider ||
-      current.consumerId !== payment.consumerId ||
-      current.method.type !== 'PIX' ||
-      current.providerPaymentId !== payment.providerPaymentId ||
-      current.txid !== payment.txid ||
-      current.amount.amountInCents !== payment.amount.amountInCents
-    )
-      return { kind: 'RETRY', reason: 'SOURCE_CHANGED' }
-    if (current.status === 'REFUNDED') return { kind: 'COMPLETE' }
-    if (Date.now() - started < 0 || Date.now() - started >= 15_000)
-      throw new ProviderObservationExpiredError()
-    payment = current
     const isNew = await this.inbox.registerIfNew({
       provider: this.gateway.provider,
       eventId,
@@ -150,10 +113,9 @@ export class HandleProviderWebhookService {
       return (await this.inbox.isProcessed(this.gateway.provider, eventId))
         ? { kind: 'COMPLETE' }
         : { kind: 'RETRY', reason: 'EVENT_BUSY' }
-    if (Date.now() - started < 0 || Date.now() - started >= 15_000)
-      throw new ProviderObservationExpiredError()
+    settlement.assertFresh()
     payment.markPaid(charge.paidAt)
-    await this.payments.save(payment)
+    await settlement.save()
     await this.inbox.markProcessed(this.gateway.provider, eventId)
 
     this.logger.info('webhook.payment_confirmed', { paymentId: payment.id, txid: item.txid })

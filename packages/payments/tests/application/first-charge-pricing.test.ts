@@ -11,6 +11,7 @@ import {
   InMemorySubscriptionPlanRegistry,
   InMemorySubscriptionRepository,
   InMemoryWebhookInbox,
+  observeCurrentCardCharges,
   silentLogger,
 } from '../fakes/in-memory'
 
@@ -198,6 +199,7 @@ for (const interval of [1, 12])
       BigInt(f.command.amountInCents),
     )
     f.gateway.setCycleChargeAmount('renewal-full', BigInt(f.command.amountInCents))
+    observeCurrentCardCharges(f.gateway)
     await f.cycles.handleCycle({
       subscriptionId: view.providerSubscriptionId!,
       chargeId: 'renewal-full',
@@ -226,6 +228,7 @@ test('resposta perdida e atualização indisponível deixam trabalho durável, s
     false,
   )
   f.gateway.failUpdateSubscriptionAmount = false
+  observeCurrentCardCharges(f.gateway)
   const worker = new FirstChargeSetupWorker(f.subscriptions, f.setup, silentLogger)
   await worker.tick()
   expect((await f.subscriptions.findById(view.id))?.firstChargePricing?.renewalPriceConfirmed).toBe(
@@ -276,6 +279,7 @@ test('primeira cobrança em análise mantém reconciliação durável até a apr
   )
   expect(f.gateway.recurringAmounts.get(view.providerSubscriptionId!)).toBe(9700n)
   f.gateway.cardStatus = 'PAID'
+  observeCurrentCardCharges(f.gateway)
   await f.setup.resume(view.id)
   expect((await f.subscriptions.findById(view.id))?.firstChargePricing?.renewalPriceConfirmed).toBe(
     true,

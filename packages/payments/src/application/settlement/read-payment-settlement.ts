@@ -14,8 +14,9 @@ export async function readPaymentSettlement(
   payments: Pick<PaymentRepository, 'findById' | 'save'>,
   provider: ProviderCreationReader,
   original: PaymentAggregate,
-  clock: () => Date = () => new Date(Date.now()),
+  options: { clock?: () => Date; expectedLocalReference?: string } = {},
 ) {
+  const clock = options.clock ?? (() => new Date(Date.now()))
   const initial = await payments.findById(original.id)
   if (!initial || !sameSource(initial, original) || initial.version !== original.version)
     throw new ConcurrencyConflictError(original.id)
@@ -30,6 +31,12 @@ export async function readPaymentSettlement(
     },
     clock,
   )
+  if (
+    options.expectedLocalReference !== undefined &&
+    frame.proof.localReference !== null &&
+    frame.proof.localReference !== options.expectedLocalReference
+  )
+    throw new ProviderCreationEvidenceError()
   let current = await payments.findById(original.id)
   frame.assertFresh()
   if (!current || !sameSource(current, initial)) throw new ConcurrencyConflictError(original.id)

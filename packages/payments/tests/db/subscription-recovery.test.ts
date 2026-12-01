@@ -38,7 +38,7 @@ import { DrizzleSubscriptionOperationRepository } from '../../src/infrastructure
 import { DrizzleSubscriptionRecoveryRepository } from '../../src/infrastructure/persistence/drizzle/subscription-recovery.repository'
 import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
 import { RecoveryCaseWorker } from '../../src/infrastructure/workers/recovery-case-worker'
-import { FakePixGateway, silentLogger } from '../fakes/in-memory'
+import { FakePixGateway, observeCurrentCardCharges, silentLogger } from '../fakes/in-memory'
 import { prepareTestDatabase } from './test-database'
 
 const databaseUrl = await prepareTestDatabase('sistemazero_recovery_cases_test')
@@ -181,6 +181,7 @@ describe.skipIf(!databaseUrl)('Casos de regularização — PostgreSQL real', ()
     const subscriptions = new DrizzleSubscriptionRepository(connection.db)
     const operations = new DrizzleSubscriptionOperationRepository(connection.db)
     const gateway = new FakePixGateway()
+    observeCurrentCardCharges(gateway)
     gateway.cardStatus = 'FAILED'
     gateway.setSubscriptionCharges(source.providerSubscriptionId, [
       { chargeId: source.providerPaymentId, status: 'FAILED', createdAt: now },

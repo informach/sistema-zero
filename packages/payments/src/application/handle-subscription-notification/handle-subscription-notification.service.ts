@@ -1,7 +1,12 @@
 import { randomUUID } from 'node:crypto'
 import type { BillingPeriod, SubscriptionCycleAccess } from '@sistemazero/core/billing'
+import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
-import type { PaymentGateway, ProviderChargeStatus } from '../../domain/ports/payment-gateway.port'
+import type {
+  PaymentGateway,
+  ProviderCharge,
+  ProviderChargeStatus,
+} from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import type { NotificationResult } from '../../domain/ports/provider-notification-queue.port'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
@@ -9,10 +14,13 @@ import type { WebhookInbox } from '../../domain/ports/webhook-inbox.port'
 import { ValidationError } from '../../domain/shared/errors'
 import { Money } from '../../domain/value-objects/money'
 import type { Logger } from '../../infrastructure/logging/logger'
-import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
 import { creationNotificationOutcome } from '../provider-notification-outcome'
 import type { RecoverProviderCreationService } from '../recover-provider-creation/recover-provider-creation.service'
-import { readSettlementCharge } from '../settlement/read-settlement-charge'
+import { readPaymentSettlement } from '../settlement/read-payment-settlement'
+import {
+  observeSettlementCharge,
+  settlementChargeFromObservation,
+} from '../settlement/read-settlement-charge'
 import { buildCyclePayment } from '../subscription/cycle-payment'
 import { subscriptionCycleAccess } from '../subscription-recovery/subscription-period'
 
@@ -178,10 +186,41 @@ export class HandleSubscriptionNotificationService {
     const observedAt = new Date(this.clock())
     const chargeAmount = subscription.chargeAmount(chargeId)
     const purchaseReference = readPurchaseContractReference(subscription.metadata)
-    const charge =
-      subscription.providerCreation || purchaseReference
-        ? await readSettlementCharge(this.gateway, { method: 'CREDIT_CARD', id: chargeId })
-        : await this.gateway.getCardCharge(chargeId)
+    let existing = await this.payments.findByProviderPaymentId(this.gateway.provider, chargeId)
+    if (
+      existing &&
+      (existing.subscriptionId !== subscription.id ||
+        existing.consumerId !== subscription.consumerId ||
+        existing.method.type !== 'CREDIT_CARD')
+    )
+      throw new ValidationError('Cobrança já vinculada a outra assinatura')
+    let charge: ProviderCharge
+    let assertFresh: () => void
+    let save: (target: PaymentAggregate) => Promise<void>
+    if (existing) {
+      const settlement = await readPaymentSettlement(this.payments, this.gateway, existing)
+      if (settlement.kind === 'REFUNDED') return
+      existing = settlement.payment
+      charge = settlement.charge
+      assertFresh = settlement.assertFresh
+      save = async (target) => {
+        if (target !== settlement.payment)
+          throw new ValidationError('Observação pertence a outra captura')
+        await settlement.save()
+      }
+    } else {
+      // No owned capture exists to invalidate: retain warnings in the receipt, without a fake child.
+      const frame = await observeSettlementCharge(this.gateway, {
+        method: 'CREDIT_CARD',
+        id: chargeId,
+      })
+      charge = settlementChargeFromObservation(frame.proof)
+      assertFresh = frame.assertFresh
+      save = async (target) => {
+        frame.assertFresh()
+        await this.payments.save(target, { providerReadStartedAt: new Date(frame.readStartedAt) })
+      }
+    }
     if (charge.providerPaymentId !== chargeId) {
       throw new ValidationError('Provedor retornou outra cobrança na confirmação do ciclo')
     }
@@ -191,7 +230,6 @@ export class HandleSubscriptionNotificationService {
       amountInCents: charge.amountInCents,
       observedAt,
     }
-    const existing = await this.payments.findByProviderPaymentId(this.gateway.provider, chargeId)
     // Period evidence has its own event. A consumed money notification must not
     // prevent a later provider observation from completing a new purchase contract.
     if (
@@ -234,8 +272,9 @@ export class HandleSubscriptionNotificationService {
           confirmedAt: this.clock(),
           observationId: randomUUID(),
         })
-        await this.payments.save(existing)
+        await save(existing)
       }
+      assertFresh()
       await this.subscriptions.recordPaidCycle({
         subscriptionId: subscription.id,
         consumerId: subscription.consumerId,
@@ -322,6 +361,7 @@ export class HandleSubscriptionNotificationService {
       }
     }
 
+    assertFresh()
     if (existing) {
       if (
         existing.subscriptionId !== subscription.id ||
@@ -358,7 +398,7 @@ export class HandleSubscriptionNotificationService {
         await this.inbox.markProcessed(this.gateway.provider, eventId)
         return observation
       }
-      await this.payments.save(existing)
+      await save(existing)
     } else {
       // 1ª vez que vemos esta cobrança: cria o pagamento-ciclo.
       if (charge.status === 'PAID' && charge.amountInCents !== chargeAmount.amountInCents) {
@@ -374,40 +414,15 @@ export class HandleSubscriptionNotificationService {
         failureReason: charge.failureReason,
         cycleAccess: access.kind === 'INITIAL_CAPTURE' ? undefined : access,
       })
-      try {
-        await this.payments.save(cyclePayment)
-      } catch (error) {
-        // Corrida: a unique (consumerId, idempotencyKey) / version barrou um 2º insert.
-        // Recarrega e transiciona o ciclo existente (idempotente).
-        if (error instanceof ConcurrencyConflictError) {
-          const reloaded = await this.payments.findByProviderPaymentId(
-            this.gateway.provider,
-            chargeId,
-          )
-          if (reloaded && charge.status === 'PAID') {
-            if (reloaded.consumerId !== subscription.consumerId) {
-              throw new ValidationError('Cobrança já vinculada a outro consumidor')
-            }
-            reloaded.confirmSubscriptionChargePaid({
-              access,
-              subscriptionId: subscription.id,
-              provider: this.gateway.provider,
-              providerPaymentId: chargeId,
-              amount: Money.fromCents(charge.amountInCents, subscription.amount.currency),
-              paidAt: charge.paidAt,
-            })
-            await this.payments.save(reloaded)
-          }
-        } else {
-          throw error
-        }
-      }
+      // A concurrent insert requires a fresh provider GET on retry, never positive-proof rebasing.
+      await save(cyclePayment)
     }
 
     // Sincroniza a assinatura-pai apenas em cobrança PAGA. Um ciclo FALHO/EXPIRADO
     // NÃO cancela a assinatura (a Efí pode tentar de novo) — o status da assinatura
     // só muda por sinal próprio (cancelamento/expiração).
     if (charge.status === 'PAID') {
+      assertFresh()
       await this.subscriptions.recordPaidCycle({
         subscriptionId: subscription.id,
         consumerId: subscription.consumerId,

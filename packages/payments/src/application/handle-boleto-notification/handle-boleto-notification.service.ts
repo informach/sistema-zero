@@ -1,5 +1,4 @@
 import { TooManyRequestsError } from '@sistemazero/core/http'
-import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import type {
   PaymentGateway,
   ProviderNotificationEntry,
@@ -15,7 +14,7 @@ import {
   notificationFailure,
 } from '../provider-notification-outcome'
 import type { RecoverProviderCreationService } from '../recover-provider-creation/recover-provider-creation.service'
-import { readSettlementCharge } from '../settlement/read-settlement-charge'
+import { readPaymentSettlement } from '../settlement/read-payment-settlement'
 
 export interface HandleBoletoNotificationInput {
   /** Token que a Efí POSTa ao `notification_url` (resolvido na fonte). */
@@ -148,29 +147,13 @@ export class HandleBoletoNotificationService {
         : { kind: 'REVIEW', reason: 'SUBSCRIPTION_HANDLER_UNAVAILABLE' }
     if (payment.method.type === 'PIX') return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
 
-    // Re-consulta na fonte da verdade conforme o método.
-    const charge =
-      payment.providerCreation || readPurchaseContractReference(payment.metadata)
-        ? await readSettlementCharge(this.gateway, { method: payment.method.type, id: chargeId })
-        : payment.method.type === 'CREDIT_CARD'
-          ? await this.gateway.getCardCharge(chargeId)
-          : await this.gateway.getBoletoCharge(chargeId)
-    if (charge.providerPaymentId !== chargeId)
-      return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
-    if (payment.status === 'REFUNDED') return { kind: 'COMPLETE' }
+    const settlement = await readPaymentSettlement(this.payments, this.gateway, payment)
+    if (settlement.kind === 'REFUNDED') return { kind: 'COMPLETE' }
+    payment = settlement.payment
+    const charge = settlement.charge
     if (charge.status === 'REFUNDED') return { kind: 'REVIEW', reason: 'REFUND_REQUIRES_REVIEW' }
     if ((charge.status === 'FAILED' || charge.status === 'EXPIRED') && payment.status === 'PAID')
       return { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' }
-    if (charge.status === 'PAID' && charge.amountInCents !== payment.amount.amountInCents) {
-      if (
-        payment.flagAmountMismatch({
-          expectedInCents: payment.amount.amountInCents,
-          paidInCents: charge.amountInCents,
-        })
-      )
-        await this.payments.save(payment)
-      return { kind: 'REVIEW', reason: 'AMOUNT_MISMATCH' }
-    }
 
     // Dedupe por (cobrança + status): o token só é consumido em markProcessed →
     // falha no meio NÃO descarta a reentrega. Status diferentes reprocessam.
@@ -190,6 +173,7 @@ export class HandleBoletoNotificationService {
         : { kind: 'COMPLETE' }
     }
 
+    settlement.assertFresh()
     if (charge.status === 'PAID') {
       payment.markPaid(charge.paidAt)
     } else if (charge.status === 'EXPIRED' && payment.status === 'PENDING') {
@@ -207,7 +191,7 @@ export class HandleBoletoNotificationService {
       return { kind: 'COMPLETE' }
     }
 
-    await this.payments.save(payment)
+    await settlement.save()
     await this.inbox.markProcessed(this.gateway.provider, eventId)
     this.logger.info('cobrancas.notification.processed', {
       paymentId: payment.id,

@@ -118,6 +118,32 @@ describe('CreateSubscriptionService', () => {
     expect(payments.outbox.some((event) => event.eventName === 'payment.paid')).toBe(false)
   })
 
+  test('a manually marked first subscription charge retains review without confirming a paid cycle', async () => {
+    const create = gateway.createCardSubscription.bind(gateway)
+    gateway.createCardSubscription = async (input) => {
+      const result = await create(input)
+      gateway.creationChargeObservations.set('391', {
+        providerPaymentId: '391',
+        localReference: input.subscriptionId,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: input.amount.amountInCents,
+        status: 'PAID',
+        paidAt: null,
+        reviewReason: 'MANUAL_SETTLEMENT',
+      })
+      return { ...result, firstChargeId: '391' }
+    }
+    const view = await buildService({ subscriptions, payments, planRegistry, gateway }).execute(
+      baseCommand,
+    )
+    const child = await payments.findByProviderPaymentId('EFI', '391')
+    expect(child?.status).toBe('PENDING')
+    expect(child?.providerFinancialReview?.occurrences[0]?.reason).toBe('MANUAL_SETTLEMENT')
+    expect(view.cyclesCompleted).toBe(0)
+    expect(payments.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(0)
+  })
+
   test('normal creation does not invent a first capture timestamp when the source omits it', async () => {
     const create = gateway.createCardSubscription.bind(gateway)
     gateway.createCardSubscription = async (input) => {
@@ -700,7 +726,9 @@ describe('HandleSubscriptionNotificationService (ciclos)', () => {
     await handler.handleCycle({ subscriptionId: providerSubId, chargeId: 'mismatched-cycle' })
     gateway.cardStatus = 'PAID'
     gateway.setCycleChargeAmount('mismatched-cycle', 500n)
-    await handler.handleCycle({ subscriptionId: providerSubId, chargeId: 'mismatched-cycle' })
+    await expect(
+      handler.handleCycle({ subscriptionId: providerSubId, chargeId: 'mismatched-cycle' }),
+    ).rejects.toMatchObject({ code: 'PROVIDER_SETTLEMENT_AMOUNT_MISMATCH' })
     expect((await payments.findByProviderPaymentId('EFI', 'mismatched-cycle'))?.status).toBe(
       'FAILED',
     )

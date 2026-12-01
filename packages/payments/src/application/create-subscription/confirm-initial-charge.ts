@@ -1,14 +1,12 @@
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
-import type {
-  CreatedChargeObservation,
-  ProviderCreationReader,
-} from '../../domain/ports/provider-creation-observation'
+import type { ProviderCreationReader } from '../../domain/ports/provider-creation-observation'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
 import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import type { Logger } from '../../infrastructure/logging/logger'
+import { readPaymentSettlement } from '../settlement/read-payment-settlement'
 import { buildCyclePayment } from '../subscription/cycle-payment'
 
 /** The ID is supplied by this creation response, never selected from a later history/counter. */
@@ -51,10 +49,11 @@ export async function confirmInitialCharge(input: {
   if (!payment) throw new ValidationError('A primeira cobrança não está disponível')
   assertOwned(payment)
   if (payment.status === 'REFUNDED') return payment
-  const started = Date.now()
-  let proof: CreatedChargeObservation
+  let settlement: Awaited<ReturnType<typeof readPaymentSettlement>>
   try {
-    proof = await provider.observeCreatedCharge({ method: 'CREDIT_CARD', id: chargeId })
+    settlement = await readPaymentSettlement(payments, provider, payment, {
+      expectedLocalReference: subscription.id,
+    })
   } catch {
     logger.warn('subscription.initial_charge.observation_pending', {
       subscriptionId: subscription.id,
@@ -62,46 +61,11 @@ export async function confirmInitialCharge(input: {
     })
     return freshPayment(payment.id)
   }
-  payment = await freshPayment(payment.id)
-  if (payment.status === 'REFUNDED') return payment
-  const elapsed = Date.now() - started
-  if (
-    !Number.isFinite(elapsed) ||
-    elapsed < 0 ||
-    elapsed >= 15_000 ||
-    proof.providerPaymentId !== chargeId ||
-    proof.method !== 'CREDIT_CARD' ||
-    proof.currency !== payment.amount.currency ||
-    (proof.localReference !== null && proof.localReference !== subscription.id)
-  ) {
-    logger.error('subscription.initial_charge.observation_mismatch', {
-      subscriptionId: subscription.id,
-      paymentId: payment.id,
-    })
-    return payment
-  }
-  if (proof.amountInCents !== payment.amount.amountInCents) {
-    if (
-      payment.flagAmountMismatch({
-        expectedInCents: payment.amount.amountInCents,
-        paidInCents: proof.amountInCents,
-      })
-    )
-      await payments.save(payment)
-    logger.error('subscription.initial_charge.amount_mismatch', {
-      subscriptionId: subscription.id,
-      paymentId: payment.id,
-    })
-    return payment
-  }
+  payment = settlement.payment
+  if (settlement.kind === 'REFUNDED') return payment
+  const proof = settlement.charge
+  settlement.assertFresh()
   if (proof.status === 'PAID') {
-    if (!proof.paidAt || !Number.isFinite(proof.paidAt.getTime())) {
-      logger.warn('subscription.initial_charge.payment_date_unavailable', {
-        subscriptionId: subscription.id,
-        paymentId: payment.id,
-      })
-      return payment
-    }
     payment.confirmSubscriptionChargePaid({
       subscriptionId: subscription.id,
       provider: subscription.provider,
@@ -112,9 +76,10 @@ export async function confirmInitialCharge(input: {
         ? { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' }
         : { kind: 'INITIAL_CAPTURE' },
     })
-    await payments.save(payment)
+    await settlement.save()
     const paidAt = payment.paidAt
     if (!paidAt) throw new ValidationError('A confirmação não conservou a data efetiva da captura')
+    settlement.assertFresh()
     await subscriptions.recordPaidCycle({
       subscriptionId: subscription.id,
       consumerId: subscription.consumerId,
@@ -125,10 +90,10 @@ export async function confirmInitialCharge(input: {
     })
   } else if (proof.status === 'FAILED' && payment.status === 'PENDING') {
     payment.markFailed('Primeira cobrança recusada pelo provedor')
-    await payments.save(payment)
+    await settlement.save()
   } else if (proof.status === 'EXPIRED' && payment.status === 'PENDING') {
     payment.markExpired()
-    await payments.save(payment)
+    await settlement.save()
   }
   const stored = await payments.findById(payment.id)
   if (!stored) throw new ValidationError('A primeira cobrança não está disponível')

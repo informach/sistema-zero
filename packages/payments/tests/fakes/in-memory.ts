@@ -759,6 +759,24 @@ export class FakePixGateway implements PaymentGateway {
   }
 }
 
+/** Opt-in native read model for lifecycle fixtures that change a configured card invoice's status. */
+export function observeCurrentCardCharges(gateway: FakePixGateway): void {
+  gateway.observeCreatedCharge = async ({ method, id }) => {
+    if (method !== 'CREDIT_CARD') throw new Error('Expected configured card invoice')
+    const charge = await gateway.getCardCharge(id)
+    return {
+      providerPaymentId: charge.providerPaymentId,
+      localReference: gateway.creationChargeObservations.get(id)?.localReference ?? null,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: charge.amountInCents,
+      status: charge.status,
+      paidAt: charge.paidAt ?? null,
+      failureReason: charge.failureReason,
+    }
+  }
+}
+
 export class InMemoryConsumerRepository implements ConsumerRepository {
   private readonly byId = new Map<string, Consumer>()
 

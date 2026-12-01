@@ -19,7 +19,7 @@ import { PaymentMethod } from '../../domain/value-objects/payment-method'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { type PaymentView, toPaymentView } from '../mappers/payment-view'
 import { markPaymentNotCreated } from '../payment-creation-outcome'
-import { readSettlementCharge } from '../settlement/read-settlement-charge'
+import { readPaymentSettlement } from '../settlement/read-payment-settlement'
 import { buildBoletoChargeInput } from './boleto-charge-input'
 import type { ProcessPaymentCommand } from './process-payment.command'
 
@@ -455,36 +455,24 @@ export class ProcessPaymentService {
 
     // Keep the returned identity before consulting settlement. A paid response
     // alone cannot manufacture its payment date or overwrite a newer source state.
+    let settlement: Awaited<ReturnType<typeof readPaymentSettlement>> | undefined
     if (charge.status === 'PAID') {
       await this.payments.save(payment)
-      const settlementStarted = Date.now()
-      let observed: Awaited<ReturnType<typeof readSettlementCharge>>
       try {
-        observed = await readSettlementCharge(this.gateway, {
-          method: 'CREDIT_CARD',
-          id: charge.providerPaymentId,
-        })
+        payment = await this.readPayment(payment.id)
+        settlement = await readPaymentSettlement(this.payments, this.gateway, payment)
       } catch {
         this.logger.warn('payment.creation_settlement_pending', { paymentId: payment.id })
         return toPaymentView(await this.readPayment(payment.id))
       }
-      payment = await this.readPayment(payment.id)
+      payment = settlement.payment
+      if (settlement.kind === 'REFUNDED')
+        return this.completedConcurrentResponse(payment, charge.providerPaymentId)
       if (payment.status !== 'PENDING')
         return this.completedConcurrentResponse(payment, charge.providerPaymentId)
-      const observationAge = Date.now() - settlementStarted
-      if (!Number.isFinite(observationAge) || observationAge < 0 || observationAge >= 15_000) {
-        this.logger.warn('payment.creation_settlement_expired', { paymentId: payment.id })
-        return toPaymentView(payment)
-      }
+      const observed = settlement.charge
+      settlement.assertFresh()
       if (observed.status === 'PAID') {
-        if (observed.amountInCents !== payment.amount.amountInCents) {
-          payment.flagAmountMismatch({
-            expectedInCents: payment.amount.amountInCents,
-            paidInCents: observed.amountInCents,
-          })
-          await this.payments.save(payment)
-          return toPaymentView(payment)
-        }
         payment.markPaid(observed.paidAt)
       } else if (observed.status === 'FAILED')
         payment.markFailed(observed.failureReason ?? 'Cartão recusado pelo provedor')
@@ -494,7 +482,8 @@ export class ProcessPaymentService {
       payment.markFailed('Cartão recusado pelo provedor')
     }
 
-    await this.payments.save(payment)
+    if (settlement?.kind === 'OBSERVED') await settlement.save()
+    else await this.payments.save(payment)
 
     this.logger.info('payment.created', {
       paymentId: payment.id,

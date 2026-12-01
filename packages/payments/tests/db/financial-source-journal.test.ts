@@ -6,6 +6,7 @@ import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { registerPaymentEventHandlers } from '../../src/application/event-handlers/payment-event-handlers'
+import { HandleBoletoNotificationService } from '../../src/application/handle-boleto-notification/handle-boleto-notification.service'
 import { readPaymentSettlement } from '../../src/application/settlement/read-payment-settlement'
 import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
@@ -25,9 +26,12 @@ import {
 import { DrizzleFinancialSourceJournal } from '../../src/infrastructure/persistence/drizzle/financial-source-journal'
 import { DrizzleOutboxRepository } from '../../src/infrastructure/persistence/drizzle/outbox.repository'
 import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
+import { DrizzleProviderNotificationQueue } from '../../src/infrastructure/persistence/drizzle/provider-notification-queue.repository'
 import { payments, subscriptions } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleWebhookDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/webhook-delivery.repository'
+import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
+import { ProviderNotificationWorker } from '../../src/infrastructure/workers/provider-notification-worker'
 import { FakePixGateway, InMemoryConsumerRepository, silentLogger } from '../fakes/in-memory'
 
 // No legacy localhost/default database fallback. Only the owned disposable harness.
@@ -56,7 +60,8 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
   })
   beforeEach(async () => {
     await conn.sql`truncate payments.entitlement_source_heads, payments.entitlement_source_snapshots,
-      payments.payments, payments.subscriptions, payments.outbox, payments.webhook_deliveries restart identity cascade`
+      payments.payments, payments.subscriptions, payments.outbox, payments.webhook_deliveries,
+      payments.provider_notification_requests, payments.webhook_events restart identity cascade`
   })
 
   async function oneTime() {
@@ -322,6 +327,70 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     expect(
       (await f.repository.findById(id))?.providerFinancialReview?.occurrences[0]?.resolution,
     ).toBeNull()
+  })
+  test.each([
+    'contested',
+    'refunded',
+    'settled',
+  ])('durable receipt publishes native %s to its financial source before recording REVIEW', async (status) => {
+    const f = await reviewableOneTime(),
+      gateway = new FakePixGateway()
+    const queue = new DrizzleProviderNotificationQueue(conn.db)
+    const handler = new HandleBoletoNotificationService(
+      f.repository,
+      gateway,
+      new DrizzleWebhookInbox(conn.db),
+      silentLogger,
+    )
+    const worker = new ProviderNotificationWorker(queue, handler, silentLogger)
+    let nativeStatus: string = status
+    gateway.notificationChargeIds = ['391']
+    gateway.observeCreatedCharge = async (input) =>
+      parseCreatedCharge(
+        {
+          data: {
+            charge_id: 391,
+            custom_id: f.payment.id,
+            total: 1000,
+            items: [{ value: 1000, amount: 1 }],
+            status: nativeStatus,
+            paid_at: nativeStatus === 'paid' ? f.payment.paidAt?.toISOString() : undefined,
+            payment: { method: 'banking_billet' },
+          },
+        },
+        input.id,
+      )
+    const before = await journal.observe(f.source, 'funnel')
+    await queue.enqueue('owned-financial-receipt')
+    await worker.tick()
+    const reviewed = await journal.observe(f.source, 'funnel')
+    expect(reviewed.reference.sourceVersion).toBe(before.reference.sourceVersion + 1)
+    expect(
+      reviewed.snapshot.facts.captures[0]?.providerReview?.occurrences[0]?.resolution,
+    ).toBeNull()
+    expect(
+      (await conn.sql`select last_outcome from payments.provider_notification_requests`)[0]
+        ?.last_outcome,
+    ).toBe('REVIEW')
+    // A positive GET alone cannot erase a contestation or attest a full refund.
+    nativeStatus = 'paid'
+    await queue.enqueue('owned-financial-receipt')
+    await worker.tick()
+    const current = await f.repository.findById(f.payment.id)
+    expect(current?.status).toBe('PAID')
+    expect(current?.providerFinancialReview?.occurrences[0]?.resolution?.kind ?? null).toBe(
+      status === 'settled' ? 'ACTUAL_PAYMENT' : null,
+    )
+    expect(
+      (await conn.sql`select last_outcome from payments.provider_notification_requests`)[0]
+        ?.last_outcome,
+    ).toBe(status === 'settled' ? 'COMPLETE' : 'REVIEW')
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+      )[0]?.n,
+    ).toBe(1)
+    expect(gateway.createdCount + gateway.cardCreatedCount + gateway.boletoCreatedCount).toBe(0)
   })
   test('owned reader persists manual review then settles the same pending source with the original lease', async () => {
     const payment = PaymentAggregate.create({

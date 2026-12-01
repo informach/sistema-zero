@@ -45,6 +45,17 @@ test('a qualified negative observation is committed to its owned source before r
   expect(current?.version).toBe(f.payment.version + 1)
   expect(current?.status).toBe('PENDING')
 })
+test('an expected creation reference is verified before persisting warning or cash', async () => {
+  const f = await fixture()
+  await expect(
+    readPaymentSettlement(f.repository, f.gateway, f.payment, {
+      expectedLocalReference: crypto.randomUUID(),
+    }),
+  ).rejects.toMatchObject({ code: 'PROVIDER_CREATION_EVIDENCE_INVALID' })
+  const current = await f.repository.findById(f.payment.id)
+  expect(current?.providerFinancialReview).toBeNull()
+  expect(current?.version).toBe(f.payment.version)
+})
 test('manual marking resolves through a new actual paid read and returns the reloaded payment revision', async () => {
   const f = await fixture()
   await expect(readPaymentSettlement(f.repository, f.gateway, f.payment)).rejects.toMatchObject({
@@ -119,7 +130,7 @@ test('the original read lease also covers a later local source lookup', async ()
     return { ...f.observation, reviewReason: undefined, paidAt: new Date(now) }
   }
   await expect(
-    readPaymentSettlement(f.repository, f.gateway, f.payment, () => new Date(now)),
+    readPaymentSettlement(f.repository, f.gateway, f.payment, { clock: () => new Date(now) }),
   ).rejects.toMatchObject({ code: 'PROVIDER_OBSERVATION_EXPIRED' })
   expect(f.repository.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(0)
 })
@@ -131,12 +142,9 @@ test('the bound save cannot start a new lease after returning its observed payme
     reviewReason: undefined,
     paidAt: new Date(now),
   })
-  const result = await readPaymentSettlement(
-    f.repository,
-    f.gateway,
-    f.payment,
-    () => new Date(now),
-  )
+  const result = await readPaymentSettlement(f.repository, f.gateway, f.payment, {
+    clock: () => new Date(now),
+  })
   if (result.kind !== 'OBSERVED') throw new Error('Expected current settlement')
   result.payment.markPaid(result.charge.paidAt)
   now += 15_000
