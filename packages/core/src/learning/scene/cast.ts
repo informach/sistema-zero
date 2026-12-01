@@ -171,13 +171,9 @@ export function sceneNativeCast(scene: SceneId, cast?: SceneCast): SceneCast | u
       ...(semFigura ? { obstacle: { ...chefao, figure: 'asteroide' as const } } : {}),
     }
   }
-  if (scene === 'motion-amount')
-    return { hero: { name: 'pedra', gender: 'f', figure: 'pedra' }, ...cast }
-  if (scene === 'two-clocks')
-    return { hero: TIROS_E_PEDRAS_CAST.hero, obstacle: TIROS_E_PEDRAS_CAST.obstacle, ...cast }
-  if (scene === 'copy-vs-original' || scene === 'published-copy')
-    return { hero: TIROS_E_PEDRAS_CAST.hero, ...cast }
-  if (scene === 'same-rules-new-skin') return { ...TIROS_E_PEDRAS_CAST, ...cast }
+
+  if (scene === 'copy-vs-original') return { hero: TIROS_E_PEDRAS_CAST.hero, ...cast }
+
   return cast
 }
 
@@ -334,12 +330,9 @@ export const SCENE_ROLES: Readonly<Record<SceneId, readonly SceneRole[]>> = {
   'collision-pair': ['hero', 'obstacle', 'scenery'],
   invincibility: ['hero', 'obstacle'],
   'number-line': [],
-  'unique-names': [],
-  'motion-amount': ['hero'],
-  'two-clocks': ['hero', 'obstacle'],
+
   'copy-vs-original': ['hero'],
-  'published-copy': ['hero'],
-  'same-rules-new-skin': ['hero', 'obstacle'],
+
   coordinates: ['hero'],
   'screen-reader': ['hero', 'obstacle'],
   // A experiência é só a página e o viewport do jogo: nenhum personagem ou cenário disputa com a
@@ -349,11 +342,7 @@ export const SCENE_ROLES: Readonly<Record<SceneId, readonly SceneRole[]>> = {
   // ⚠️⚠️ Sem papel desde o lote 5 do Raio-X: `frames`, `onion-skin` e `sheet-vs-sprite` desenham a
   // NAVE 32 × 32 da aula (o desenho que a criança fez no Pinta), e não uma figura do elenco. Com o
   // Dino do papel, a animação ensinava o personagem ANDANDO entre os quadros.
-  frames: [],
-  'onion-skin': [],
-  symmetry: [],
-  'pixel-vector': [],
-  'sheet-vs-sprite': [],
+
   world: ['hero'],
   layers: ['hero', 'scenery'],
   gravity: ['hero'],
@@ -384,31 +373,17 @@ export const SCENE_ROLES: Readonly<Record<SceneId, readonly SceneRole[]>> = {
   random: ['obstacle'],
   acceleration: ['obstacle'],
   velocity: ['hero'],
-  'hold-vs-press': [],
+
   // ⚠️ Lote 5: a `variable` desenha os alvos que o tiro acerta (cada acerto soma 1).
   variable: ['hero', 'obstacle'],
-  'group-loop': ['obstacle'],
-  'enemy-type': ['obstacle'],
-  camera: ['hero'],
-  contact: ['hero', 'obstacle'],
-  cooldown: ['hero'],
-  aim: ['hero'],
+
   // ⚠️ Lote 5 do Raio-X (G5): a `diagonal` e a `tilemap` ganharam o personagem (o Dino que anda 1
   // segundo com o rastro, e o que cai até o primeiro bloco da coluna dele).
-  diagonal: ['hero'],
-  tilemap: ['hero'],
-  pool: ['obstacle'],
+
   // ⚠️ Lote 5 do Raio-X: as TORRES do Jogo 3D Avançado, com a pose de cada estado. Não é papel do elenco.
-  'entity-state': [],
-  'delta-time': ['hero'],
-  'circle-collision': [],
+
   'island-3d': [],
-  'axis-z': [],
-  'camera-3d': [],
-  mesh: [],
-  'pick-ray': [],
-  'fill-stroke': [],
-  shading: [],
+
   'score-goal': [],
   // O escudo temporário (28/11/2026): a nave e as pedras; o item e a bolha são enfeite do palco.
   'timed-shield': ['hero', 'obstacle'],
@@ -493,10 +468,7 @@ export function sceneCenario(
   cast = sceneNativeCast(scene, cast)
   const papeis = SCENE_ROLES[scene] ?? []
   const figuras = papeis.map((p) => actorFigure(cast, p))
-  if (scene === 'two-clocks' && figuras[0] === 'nave' && figuras[1] === 'asteroide')
-    return 'meu-jeito'
-  if (scene === 'published-copy' && figuras[0] === 'nave') return 'meu-jeito'
-  if (scene === 'same-rules-new-skin') return 'meu-jeito'
+
   for (const f of figuras) {
     const id = cenarioDaFigura(f, CENARIOS_IMEDIATOS)
     if (id) return id

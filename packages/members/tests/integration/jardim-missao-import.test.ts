@@ -53,7 +53,10 @@ for (const audience of ['kids', 'adult'] as const)
         else expect(ids).toEqual(firstIds)
         expect(JSON.stringify(draft)).toContain('collectionMemory')
         expect(JSON.stringify(draft)).toContain('changedGamePosition')
-        if (n === 2) expect(JSON.stringify(draft)).toContain('jardim-height')
+        if (n === 2) {
+          expect(JSON.stringify(draft)).toContain('jardim-acolhedor')
+          expect(JSON.stringify(draft)).toContain('project-play')
+        }
         expect(env.courses.lessons.find((l) => l.id === lessonId)?.slug).toBe(`aula-${n}`)
       }
     })

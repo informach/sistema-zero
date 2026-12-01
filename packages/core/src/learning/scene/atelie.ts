@@ -185,32 +185,6 @@ export interface SymmetryCell {
   nova: boolean
 }
 
-/**
- * Os quadradinhos do papel, na ordem de pintura. ⚠️ Quadradinho que é original E cópia conta como
- * original: foi a criança que o pintou. `nova` marca as cópias do ÚLTIMO traço, que o palco destaca.
- * ⚠️ São as cópias DEPOIS da última marca da criança (com os dois espelhos um traço deixa três), e não
- * só a última da lista: o motor põe o traço e em seguida as cópias dele no fim (`pintarMarca`).
- */
-export function symmetryCells(marcas: readonly string[]): SymmetryCell[] {
-  const porCasa = new Map<string, SymmetryCell>()
-  let ultimoTraco = -1
-  marcas.forEach((marca, i) => {
-    if (!marca.includes('|')) ultimoTraco = i
-  })
-  marcas.forEach((marca, i) => {
-    const copia = marca.includes('|')
-    const nova = copia && ultimoTraco >= 0 && i > ultimoTraco
-    for (const [x, y] of symmetryMarkCells(marca)) {
-      const chave = `${x},${y}`
-      const antes = porCasa.get(chave)
-      if (!antes) porCasa.set(chave, { x, y, copia, nova })
-      else if (antes.copia && !copia) porCasa.set(chave, { x, y, copia: false, nova: false })
-      else if (nova) porCasa.set(chave, { ...antes, nova: antes.copia })
-    }
-  })
-  return [...porCasa.values()]
-}
-
 /** O teto dos dois contadores de gesto do espelho: o motor corta aqui, e o validador também. */
 export const GESTOS_NO_PAPEL = 999
 

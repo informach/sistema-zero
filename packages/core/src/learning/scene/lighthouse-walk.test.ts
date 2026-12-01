@@ -72,7 +72,7 @@ describe('lighthouse-walk: o mundo', () => {
     expect(isSceneAction({ type: 'hold-arrow', held: 'sim' }, 'lighthouse-walk')).toBe(false)
     expect(isSceneAction(LIMITE, 'lighthouse-walk')).toBe(true)
     expect(isSceneAction({ type: 'restart-walk' }, 'lighthouse-walk')).toBe(true)
-    for (const outra of ['lighthouse-key', 'velocity', 'hold-vs-press'] as const) {
+    for (const outra of ['lighthouse-key', 'velocity'] as const) {
       expect(isSceneAction(SETA, outra)).toBe(false)
       expect(isSceneAction({ type: 'restart-walk' }, outra)).toBe(false)
     }

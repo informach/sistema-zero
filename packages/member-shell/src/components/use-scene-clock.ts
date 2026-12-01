@@ -1,6 +1,5 @@
 'use client'
 
-import { framesPreviewSlice, type SceneId, type SceneState } from '@sistemazero/core/learning/scene'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 
 /**
@@ -24,11 +23,7 @@ export function useSceneClock({
   ativo: boolean
   /** Quantos segundos juntar antes de mandar um tique (0,04 normal; 0,2 com menos movimento). */
   limiar: number
-  /**
-   * Manda EXATAMENTE o limiar e guarda a sobra (`relogioDaCena`: a prévia da `frames` com menos
-   * movimento). ⚠️ Sem isso, o tempo medido passa do limiar por até um quadro do navegador, e numa
-   * fatia do tamanho de UM quadro da animação duas trocas caíam juntas de vez em quando.
-   */
+  /** Passo fixo, usado pela câmera lenta do Farol, conservando a sobra até o próximo quadro. */
   exato?: boolean
   /** "🐢 Mais devagar": o tempo da cena anda pela metade. */
   lento: boolean
@@ -58,8 +53,6 @@ export function useSceneClock({
       last = now
       if (elapsed >= limiar - (exato ? 1e-6 : 0)) {
         const continuar = tique.current(exato ? limiar : elapsed)
-        // ⚠️ Com `exato`, a sobra fica para a próxima fatia, com teto de UMA fatia: uma aba lenta
-        // não despeja várias trocas de uma vez.
         elapsed = exato ? Math.min(Math.max(0, elapsed - limiar), limiar) : 0
         if (!continuar) return
       }
@@ -82,44 +75,6 @@ export function useSceneClock({
  */
 export function limiarDoRelogio(menosMovimento: boolean): number {
   return menosMovimento ? 0.2 : 0.04
-}
-
-/**
- * O relógio DESTA cena: o limiar comum, e a única exceção.
- *
- * ⚠️⚠️ A `frames` com menos movimento (consertos do review da onda B do lote 5, A1; decisão da
- * orquestração): a prévia É o conteúdo que a criança mandou tocar, e com a fatia de 0,2 s a 8 quadros
- * por segundo o que aparecia era a paridade amostrada (5 trocas em 2 s, igual ao "devagar"). A fatia
- * vira UM quadro da animação (`framesPreviewSlice`, no core), mandada exata: cada fatia mostra um
- * quadro, no ritmo pedido. As outras 44 cenas seguem a régua comum (o motor sabe o ritmo delas).
- */
-export function relogioDaCena(
-  scene: SceneId,
-  state: SceneState,
-  menosMovimento: boolean,
-): { limiar: number; exato: boolean } {
-  if (scene === 'frames' && menosMovimento)
-    return { limiar: framesPreviewSlice(state.animation.rate), exato: true }
-  return { limiar: limiarDoRelogio(menosMovimento), exato: false }
-}
-
-/**
- * O estado como a criança o VÊ: na `frames`, a prévia só toca com o relógio do player andando.
- *
- * ⚠️⚠️ Consertos do review da onda B do lote 5 (MÉDIO-4). A aba escondida, um F5, o vídeo da aula e
- * o Recomeçar param o relógio sem passar pelo motor, e o motor seguia "tocando": a chave dizia
- * "parada", a faixa dizia "prévia: tocando" e a frase "a prévia troca 8 quadros por segundo" sobre um
- * fogo parado. Mandar `play off` nessas horas derrubaria `paused-one` sem a criança ter parado nada,
- * então quem para é o DESENHO: a faixa, o palco, a frase e a bancada leem este estado, e os comandos
- * seguem indo ao motor de verdade (o toque num quadro para a prévia lá, ver o `frame` do core).
- */
-export function estadoVistoDaCena(
-  scene: SceneId,
-  state: SceneState,
-  relogioAndando: boolean,
-): SceneState {
-  if (scene !== 'frames' || relogioAndando || !state.animation.playing) return state
-  return { ...state, animation: { ...state.animation, playing: false } }
 }
 
 /**

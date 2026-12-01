@@ -261,7 +261,7 @@ describe('M5 · a previsão que afirma um estado que a tela ainda não mostra co
   })
 
   test('as cinco da tabela do review (e a das vidas do modelo) começam com "Imagine"', () => {
-    for (const scene of ['world', 'circle-collision', 'cooldown', 'variable', 'lives'] as const)
+    for (const scene of ['world', 'variable', 'lives'] as const)
       expect(SCENE_QUESTIONS[scene].prediction.prompt, scene).toMatch(/^Imagine\b/)
     // O elenco veste a da `world`.
     const nave = { hero: { name: 'nave', gender: 'f' as const } }
@@ -306,28 +306,7 @@ describe('M5 · a previsão que afirma um estado que a tela ainda não mostra co
   })
 })
 
-describe('M6 · a faixa não entrega o veredito da conta antes da primeira meta', () => {
-  test('circle-collision: sem "a conta diz" até `touch`', () => {
-    const s = openScene({ scene: 'circle-collision' })
-    expect(sceneReadout('circle-collision', s).map((r) => r.label)).toEqual([
-      'distância entre os centros',
-      'soma dos raios',
-    ])
-    const tocou = { ...s, evidence: { ...s.evidence, discoveries: ['touch'] } }
-    expect(sceneReadout('circle-collision', tocou).map((r) => r.label)).toContain('a conta diz')
-  })
-})
-
 describe('M7 e textos · o que a tela diz', () => {
-  test('⚠️ onion-skin: sem o fantasma, a legenda não afirma que o fogo mudou de tamanho', () => {
-    const start = { scene: 'onion-skin' as const }
-    let s = openScene(start)
-    s = stepScene(start, s, { type: 'frame', index: 2 })
-    s = stepScene(start, s, { type: 'shift', offset: 12 })
-    expect(s.caption).toBe('Sem o fantasma, só o fogo 2 está na tela.')
-    expect(s.caption).not.toContain('mudou')
-  })
-
   test('B9 · cleanup: "remover quem sai: desligado", a palavra da chave', () => {
     const s = openScene({ scene: 'cleanup' })
     expect(sceneReadout('cleanup', s).find((r) => r.label === 'remover quem sai')?.value).toBe(
@@ -336,10 +315,6 @@ describe('M7 e textos · o que a tela diz', () => {
   })
 
   test('B8 e B11 · as opções e as frases do review', () => {
-    expect(SCENE_QUESTIONS['onion-skin'].prediction.choices.map((c) => c.label)).toEqual([
-      'Não dá para saber',
-      'Dá, é só olhar o fogo 2',
-    ])
     expect(SCENE_QUESTIONS['stage-size'].explain.explanation).toContain(
       'A borda só mostra esse limite. Ela não cria o limite.',
     )

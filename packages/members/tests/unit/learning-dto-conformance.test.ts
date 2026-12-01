@@ -63,16 +63,8 @@ const validos: Array<[string, InteractiveBlock]> = [
       ...base,
       activity: {
         type: 'experimentation',
-        scene: 'published-copy',
-        setup: {
-          actions: [
-            { type: 'publish' },
-            { type: 'recolor', side: 'project', color: 'verde' },
-            { type: 'publish' },
-            { type: 'open-mural' },
-          ],
-          goals: ['first-publish', 'only-project', 'republish'],
-        },
+        scene: 'jeito-versao-publicada',
+        setup: { freeExploration: true },
       },
     },
   ],
@@ -82,16 +74,8 @@ const validos: Array<[string, InteractiveBlock]> = [
       ...base,
       activity: {
         type: 'experimentation',
-        scene: 'same-rules-new-skin',
-        setup: {
-          actions: [
-            { type: 'skin', theme: 'road' },
-            { type: 'rule-toggle', enabled: false },
-            { type: 'play-move', direction: 1 },
-            { type: 'play-shoot' },
-          ],
-          goals: ['skin-only', 'three-skins', 'rule-off'],
-        },
+        scene: 'jeito-aparencia-regra',
+        setup: { freeExploration: true },
       },
     },
   ],
@@ -252,24 +236,24 @@ const validos: Array<[string, InteractiveBlock]> = [
     },
   ],
   [
-    'cena do 3D, com o caso montado no espaço',
+    'cena da Ilha 3D em exploração livre',
     {
       ...base,
       activity: {
         type: 'experimentation',
-        scene: 'axis-z',
-        setup: { actions: [{ type: 'place3d', x: 0, y: 0, z: 80 }], goals: ['up'] },
+        scene: 'island-3d',
+        setup: { freeExploration: true },
       },
     },
   ],
   [
-    'experimentação da folha com a largura do recorte no caso',
+    'experimentação atual da folha de quadros',
     {
       ...base,
       activity: {
         type: 'experimentation',
-        scene: 'sheet-vs-sprite',
-        setup: { actions: [{ type: 'crop', width: 16 }], goals: ['crop-whole', 'size-apart'] },
+        scene: 'jeito-folha-quadros',
+        setup: { freeExploration: true },
       },
     },
   ],
@@ -357,8 +341,8 @@ const invalidos: Array<[string, unknown]> = [
       ...base,
       activity: {
         type: 'experimentation',
-        scene: 'shading',
-        setup: { actions: [{ type: 'shade', on: true }], goals: ['meta-inexistente'] },
+        scene: 'hitbox',
+        setup: { actions: [{ type: 'move', distance: 100 }], goals: ['meta-inexistente'] },
       },
     },
   ],
