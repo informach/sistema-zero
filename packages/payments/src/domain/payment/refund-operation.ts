@@ -115,7 +115,8 @@ export function assertRefundMetadataNotSupplied(
 ): void {
   if (
     metadata &&
-    (Object.hasOwn(metadata, 'refundOperation') ||
+    (Object.hasOwn(metadata, 'providerFinancialReview') ||
+      Object.hasOwn(metadata, 'refundOperation') ||
       Object.hasOwn(metadata, 'refundOperationHistory') ||
       Object.hasOwn(metadata, 'planChangeCredit') ||
       Object.hasOwn(metadata, 'planChangeCreditHistory') ||

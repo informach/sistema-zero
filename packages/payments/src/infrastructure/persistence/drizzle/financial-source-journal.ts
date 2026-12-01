@@ -13,6 +13,7 @@ import {
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import { FinancialSourceNotFoundError } from '../../../domain/payment/financial-source.errors'
+import { readPaymentProviderFinancialReview } from '../../../domain/payment/provider-financial-review'
 import { readPurchaseContractReference } from '../../../domain/payment/purchase-contract-reference'
 import { readRefundOperation } from '../../../domain/payment/refund-operation'
 import type { FinancialSourceReader } from '../../../domain/ports/financial-source-reader.port'
@@ -225,6 +226,11 @@ function latestCaptureInstant(facts: FinancialSourceFacts): number {
   for (const capture of facts.captures) {
     if (capture.paidAt !== null) latest = Math.max(latest, Date.parse(capture.paidAt))
     if (capture.refundedAt !== null) latest = Math.max(latest, Date.parse(capture.refundedAt))
+    for (const occurrence of capture.providerReview?.occurrences ?? []) {
+      latest = Math.max(latest, Date.parse(occurrence.observedAt))
+      if (occurrence.resolution)
+        latest = Math.max(latest, Date.parse(occurrence.resolution.observedAt))
+    }
   }
   return latest
 }
@@ -324,6 +330,19 @@ function captureOf(
     throw new ValidationError('Captura financeira não liquidada')
   if (payment.currency !== 'BRL') throw new ValidationError('Moeda financeira não suportada')
   const cycle = readSubscriptionCycleAccess(payment.cycleAccess)
+  const providerReview = readPaymentProviderFinancialReview(
+    payment.metadata.providerFinancialReview,
+    {
+      id: payment.id,
+      consumerId: payment.consumerId,
+      provider: payment.provider,
+      methodType: payment.method,
+      providerPaymentId: payment.providerPaymentId,
+      txid: payment.txid,
+      amountInCents: payment.amountInCents,
+      currency: payment.currency,
+    },
+  )
   const operation = readRefundOperation(payment.metadata.refundOperation)
   const recordedRefund = payment.metadata.refundedAt
   if (
@@ -365,5 +384,6 @@ function captureOf(
         : null,
     billingPeriod: recurring && cycle?.kind === 'VERIFIED_PERIOD' ? cycle.period : null,
     ledgerConfirmed,
+    ...(providerReview ? { providerReview } : {}),
   }
 }

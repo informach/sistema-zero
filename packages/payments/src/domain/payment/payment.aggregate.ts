@@ -3,7 +3,15 @@ import {
   readSubscriptionCycleAccess,
   type SubscriptionCycleAccess,
 } from '@sistemazero/core/billing'
+import {
+  type ProviderFinancialReview,
+  ProviderFinancialReviewSchema,
+} from '@sistemazero/core/commerce'
 import { type PlanChangeCreditInput, planChangeCredit } from '@sistemazero/core/family-plan'
+import {
+  type CreatedChargeObservation,
+  ProviderFinancialReviewRequiredError,
+} from '../ports/provider-creation-observation'
 import { AggregateRoot } from '../shared/aggregate-root'
 import { InvalidStateTransitionError, ValidationError } from '../shared/errors'
 import {
@@ -44,6 +52,13 @@ import {
   readPlanChangeCredit,
   readPlanChangeCreditHistory,
 } from './plan-change-credit'
+import {
+  assertProviderReviewObservation,
+  copyProviderFinancialReviewMetadata,
+  type ProviderFinancialReviewOwner,
+  providerReviewInstant,
+  readPaymentProviderFinancialReview,
+} from './provider-financial-review'
 import { readPurchaseContractReference } from './purchase-contract-reference'
 import {
   assertRefundMetadataNotSupplied,
@@ -250,6 +265,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
    * estruturalmente impossível, em vez de mascarar corrupção.
    */
   static restore(snapshot: PaymentSnapshot): PaymentAggregate {
+    readPaymentProviderFinancialReview(snapshot.metadata.providerFinancialReview, snapshot)
     const credit = readPlanChangeCredit(snapshot.metadata.planChangeCredit)
     for (const claim of [
       ...readPlanChangeCreditHistory(snapshot.metadata.planChangeCreditHistory),
@@ -325,7 +341,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
         boletoRequest: snapshot.boletoRequest,
         customer,
         description: snapshot.description,
-        metadata: { ...snapshot.metadata },
+        metadata: copyProviderFinancialReviewMetadata(snapshot.metadata),
         failureReason: snapshot.failureReason,
         subscriptionId: snapshot.subscriptionId,
         createdAt: snapshot.createdAt,
@@ -444,6 +460,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
   }
 
   markPaid(paidAt?: Date): void {
+    this.assertProviderFinancialSettlementAllowed(paidAt)
     // Idempotente: se já está pago, não reprocessa nem reemite evento.
     if (this.state.status === PaymentStatus.PAID) return
     this.transitionTo(PaymentStatus.PAID)
@@ -476,6 +493,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     ) {
       throw new ValidationError('Confirmação não corresponde ao ciclo de assinatura')
     }
+    this.assertProviderFinancialSettlementAllowed(input.paidAt)
     if (this.state.status === PaymentStatus.PAID) return
     if (input.access?.kind === 'INITIAL_CAPTURE') this.state.cycleAccess = null
     else if (input.access) this.state.cycleAccess = decodeCycleAccess(input.access)
@@ -496,6 +514,131 @@ export class PaymentAggregate extends AggregateRoot<string> {
   private purchaseContractEventReference() {
     const reference = readPurchaseContractReference(this.state.metadata)
     return reference ? { purchaseContract: reference } : {}
+  }
+
+  private providerFinancialReviewOwner(): ProviderFinancialReviewOwner {
+    return {
+      id: this.id,
+      consumerId: this.state.consumerId,
+      provider: this.state.provider,
+      methodType: this.state.method.type,
+      providerPaymentId: this.state.providerPaymentId,
+      txid: this.state.txid,
+      amountInCents: this.state.amount.amountInCents,
+      currency: this.state.amount.currency,
+    }
+  }
+
+  get providerFinancialReview(): ProviderFinancialReview | null {
+    return readPaymentProviderFinancialReview(
+      this.state.metadata.providerFinancialReview,
+      this.providerFinancialReviewOwner(),
+    )
+  }
+
+  recordProviderFinancialReview(input: {
+    observation: CreatedChargeObservation
+    observedAt: Date
+  }): boolean {
+    const source = this.providerFinancialReviewOwner()
+    assertProviderReviewObservation(source, input.observation)
+    const observedAt = providerReviewInstant(input.observedAt),
+      reason = input.observation.reviewReason
+    if (!reason) throw new ValidationError('Observação não contém advertência financeira')
+    const current = this.providerFinancialReview
+    if (
+      this.state.status === PaymentStatus.REFUNDED ||
+      current?.occurrences.some((item) => item.reason === reason && item.resolution === null)
+    )
+      return false
+    const candidate = current
+      ? { ...current, occurrences: [...current.occurrences] }
+      : {
+          version: 1,
+          origin: 'AUTHENTICATED_PROVIDER_DETAIL',
+          paymentId: source.id,
+          consumerId: source.consumerId,
+          provider: source.provider,
+          method: source.methodType,
+          providerPaymentId: source.providerPaymentId,
+          txid: source.txid,
+          amountInCents: source.amountInCents.toString(),
+          currency: source.currency,
+          occurrences: [],
+        }
+    const parsed = ProviderFinancialReviewSchema.safeParse({
+      ...candidate,
+      occurrences: [
+        ...candidate.occurrences,
+        { id: crypto.randomUUID(), reason, observedAt, resolution: null },
+      ],
+    })
+    if (!parsed.success)
+      throw new ValidationError('Advertência financeira inválida ou fora do limite')
+    this.state.metadata = { ...this.state.metadata, providerFinancialReview: parsed.data }
+    this.touch()
+    return true
+  }
+
+  /** Only the trusted reader may call this after a new GET from the current persisted version. */
+  resolveManualProviderFinancialReview(input: {
+    observation: CreatedChargeObservation
+    expectedVersion: number
+    readStartedAt: Date
+    observedAt: Date
+  }): boolean {
+    assertProviderReviewObservation(this.providerFinancialReviewOwner(), input.observation)
+    const started = providerReviewInstant(input.readStartedAt),
+      observedAt = providerReviewInstant(input.observedAt)
+    const paidAt = input.observation.paidAt ? providerReviewInstant(input.observation.paidAt) : null
+    if (
+      input.expectedVersion !== this.version ||
+      input.observation.reviewReason ||
+      input.observation.status !== 'PAID' ||
+      !paidAt ||
+      paidAt > observedAt ||
+      observedAt < started ||
+      input.observedAt.getTime() - input.readStartedAt.getTime() >= 15_000 ||
+      (this.state.status === PaymentStatus.PAID && this.state.paidAt?.toISOString() !== paidAt)
+    )
+      throw new ValidationError('Resolução financeira sem leitura paga atual suficiente')
+    const current = this.providerFinancialReview
+    if (this.state.status === PaymentStatus.REFUNDED) return false
+    if (!current) return false
+    const open = current.occurrences.filter(
+      (item) => item.reason === 'MANUAL_SETTLEMENT' && item.resolution === null,
+    )
+    if (!open.length) return false
+    if (open.some((item) => started < item.observedAt))
+      throw new ValidationError('Leitura paga começou antes da advertência financeira')
+    const parsed = ProviderFinancialReviewSchema.safeParse({
+      ...current,
+      occurrences: current.occurrences.map((item) =>
+        item.reason === 'MANUAL_SETTLEMENT' && item.resolution === null
+          ? { ...item, resolution: { kind: 'ACTUAL_PAYMENT', observedAt, paidAt } }
+          : item,
+      ),
+    })
+    if (!parsed.success) throw new ValidationError('Resolução financeira persistida inválida')
+    this.state.metadata = { ...this.state.metadata, providerFinancialReview: parsed.data }
+    this.touch()
+    return true
+  }
+
+  private assertProviderFinancialSettlementAllowed(paidAt?: Date): void {
+    const review = this.providerFinancialReview
+    const open = review?.occurrences.find((item) => item.resolution === null)
+    if (open) throw new ProviderFinancialReviewRequiredError(open.reason)
+    if (
+      review &&
+      this.state.status !== PaymentStatus.PAID &&
+      review.occurrences.some(
+        (item) =>
+          item.resolution?.kind === 'ACTUAL_PAYMENT' &&
+          item.resolution.paidAt !== paidAt?.toISOString(),
+      )
+    )
+      throw new ValidationError('Liquidação não corresponde à resolução financeira registrada')
   }
 
   private recordPaid(paidAt?: Date): void {
@@ -1029,7 +1172,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
 
   /** Cópia rasa — mutar o retorno não altera o estado interno do agregado. */
   get metadata(): Record<string, unknown> {
-    return { ...this.state.metadata }
+    return copyProviderFinancialReviewMetadata(this.state.metadata)
   }
 
   /** Id da assinatura-pai quando este pagamento é um ciclo recorrente (senão null). */
@@ -1089,7 +1232,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
       boletoRequest: this.state.boletoRequest,
       customer,
       description: this.state.description,
-      metadata: { ...this.state.metadata },
+      metadata: copyProviderFinancialReviewMetadata(this.state.metadata),
       failureReason: this.state.failureReason,
       subscriptionId: this.state.subscriptionId,
       createdAt: this.state.createdAt,

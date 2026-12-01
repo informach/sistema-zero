@@ -19,10 +19,10 @@ Arquivos: `packages/core/src/commerce/provider-financial-review.ts`, `financial-
 
 Arquivos: `packages/payments/src/domain/payment/provider-financial-review.ts`, `payment.aggregate.ts`, `refund-operation.ts` (guard de metadata reservada), `application/mappers/payment-view.ts`, `infrastructure/persistence/drizzle/financial-source-journal.ts` e testes.
 
-- [ ] Reservar `providerFinancialReview` em entradas públicas de pagamento e assinatura; restaurar/validar esse campo com identidade completa e cópias defensivas. Não publicar o JSON em self-service.
-- [ ] Registrar/mesclar advertências somente por leitura autenticada com principal/identidade/método/moeda e prazo originais. Repetição da mesma ocorrência aberta não muda fatos; nova ocorrência após resolução é outro registro de auditoria.
-- [ ] `markPaid` idempotente não limpa revisão. Retomar dinheiro exige prova positiva específica atual. REFUNDED não regride. Persistência e captura do diário pertencem ao save/CAS existente.
-- [ ] Incluir registro opcional na captura atual. Não atualizar snapshots históricos. Provar head e outbox no mesmo commit, inclusive falhas e duas conexões.
+- [x] Reservar `providerFinancialReview` em entradas públicas de pagamento e assinatura; restaurar/validar esse campo com identidade completa e cópias defensivas. Não publicar o JSON em self-service.
+- [x] Agregado registra/mescla advertências com principal/identidade/método/moeda; resolução manual confere versão, início e prazo original da prova paga. A autenticação/releitura real e a gravação automática pelo chamador ainda são o checkpoint 3. Repetição aberta não muda fatos; reabertura conserva auditoria nova.
+- [x] `markPaid` idempotente e confirmação especial de ciclo não limpam revisão. Resolução manual exige prova positiva específica atual. REFUNDED não regride. Persistência e captura do diário pertencem ao save/CAS existente.
+- [x] Incluir registro opcional na captura atual, sem alterar snapshots históricos. Head/outbox no mesmo commit, falhas e duas conexões comprovadas. Payments: 679 passaram/zero falhas; SQL completo: 272 passaram/cinco pulados/zero falhas; tipos passaram. Recibo: `docs/qa/multiplayer/MP-13-revisao-no-pagamento-e-diario.md`. Não promover antes de concluir 3/4/5.
 
 ## 3. Handlers e proteção de writers anteriores
 
@@ -31,6 +31,7 @@ Arquivos: leitores estritos e handlers Pix/Cobranças/assinatura/reconciliação
 - [ ] Separar observação de identidade e aplicação financeira. Obter o dado na borda confiável, reler a fonte, persistir o sinal negativo antes do resultado REVIEW da fila. Não construir prova com dados do callback ou com a mensagem de uma exceção.
 - [ ] Uma leitura positiva iniciada antes de uma revisão concorrente não a resolve. Se a versão mudar durante a rede, repetir GET pelo retry existente; nunca reaproveitar a resposta como se fosse nova.
 - [ ] Gerar migration customizada com guard de metadata reservada e check diferido: a cabeça atual deve refletir as revisões persistidas de suas capturas. Impedir remoção/substituição de ocorrência e omissão no snapshot por writer anterior. Histórico anterior permanece intocado.
+- [ ] Antes de eventual publicação, auditar somente por leitura colisões históricas da chave reservada nova. Não inferir ausência de uso anterior nem apagar dado desconhecido em migration automática.
 - [ ] Provar old-writer que preserva metadata mas publica captura sem advertência, tentativa de limpar JSON, rollback fonte/head/outbox e sinais fora de ordem. Documentar ordem de rollout.
 
 ## 4. Normalização e autoridade

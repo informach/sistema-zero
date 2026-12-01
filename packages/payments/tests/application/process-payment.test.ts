@@ -98,10 +98,13 @@ describe('ProcessPaymentService (Pix)', () => {
     expect(repo.byId.size).toBe(1)
   })
 
-  test('review009: consumer não injeta operação de estorno antes de criar cobrança', async () => {
-    await expect(
-      service.execute({ ...baseCommand, metadata: { refundOperation: null } }),
-    ).rejects.toThrow('reservados')
+  test.each([
+    'refundOperation',
+    'providerFinancialReview',
+  ])('consumer não injeta %s antes de criar cobrança', async (field) => {
+    await expect(service.execute({ ...baseCommand, metadata: { [field]: null } })).rejects.toThrow(
+      'reservados',
+    )
     expect(gateway.createdCount).toBe(0)
     expect(repo.byId.size).toBe(0)
   })

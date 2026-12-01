@@ -6,6 +6,7 @@ import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/tes
 import { registerPaymentEventHandlers } from '../../src/application/event-handlers/payment-event-handlers'
 import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
+import type { CreatedChargeObservation } from '../../src/domain/ports/provider-creation-observation'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
@@ -95,6 +96,113 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     await new DrizzlePaymentRepository(conn.db).save(child)
     return { parent, child, source: { kind: 'subscription' as const, id: parent.id } }
   }
+  async function reviewableOneTime() {
+    const payment = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(1000),
+      method: PaymentMethod.boleto(),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    payment.registerProviderCharge({ providerPaymentId: '391' })
+    payment.markPaid(new Date('2026-11-29T10:00:00.000Z'))
+    const repository = new DrizzlePaymentRepository(conn.db)
+    await repository.save(payment)
+    const observation: CreatedChargeObservation = {
+      providerPaymentId: '391',
+      localReference: payment.id,
+      method: 'BOLETO',
+      currency: 'BRL',
+      amountInCents: 1000n,
+      status: 'FAILED',
+      paidAt: null,
+      reviewReason: 'CONTESTED',
+    }
+    return {
+      payment,
+      repository,
+      observation,
+      source: { kind: 'payment' as const, id: payment.id },
+    }
+  }
+  test('provider warning advances the same head and pointer without rewriting the paid snapshot', async () => {
+    const f = await reviewableOneTime()
+    const before = await journal.observe(f.source, 'funnel')
+    const payment = await f.repository.findById(f.payment.id)
+    if (!payment) throw new Error('Missing controlled payment')
+    expect(
+      payment.recordProviderFinancialReview({ observation: f.observation, observedAt: new Date() }),
+    ).toBe(true)
+    await f.repository.save(payment)
+    const after = await journal.observe(f.source, 'funnel')
+    expect(after.reference.sourceVersion).toBe(before.reference.sourceVersion + 1)
+    const review = payment.providerFinancialReview
+    if (!review) throw new Error('Expected recorded provider review')
+    expect(after.snapshot.facts.captures[0]?.providerReview).toEqual(review)
+    expect(after.snapshot.facts.captures[0]?.paidAt).toBe(before.snapshot.facts.captures[0]?.paidAt)
+    expect(before.snapshot.facts.captures[0]).not.toHaveProperty('providerReview')
+    const [original] =
+      await conn.sql`select body from payments.entitlement_source_snapshots where source_id=${f.payment.id} and source_version=1`
+    expect(original?.body).toEqual(before.snapshot)
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='entitlement_source.changed'`
+      )[0]?.n,
+    ).toBe(2)
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+      )[0]?.n,
+    ).toBe(1)
+  })
+  test('failed financial pointer rolls the provider review back with its payment, head and snapshot', async () => {
+    const f = await reviewableOneTime()
+    const before = await journal.observe(f.source, 'funnel')
+    const payment = await f.repository.findById(f.payment.id)
+    if (!payment) throw new Error('Missing controlled payment')
+    payment.recordProviderFinancialReview({ observation: f.observation, observedAt: new Date() })
+    await conn.sql`create function payments.reject_review_pointer() returns trigger language plpgsql as $$
+      begin if new.event_name='entitlement_source.changed' then raise exception 'controlled review pointer failure'; end if; return new; end $$`
+    await conn.sql`create trigger reject_review_pointer before insert on payments.outbox for each row execute function payments.reject_review_pointer()`
+    try {
+      expect(await rejection(f.repository.save(payment))).not.toBeNull()
+      expect((await f.repository.findById(payment.id))?.providerFinancialReview).toBeNull()
+      expect((await journal.observe(f.source, 'funnel')).reference).toEqual(before.reference)
+      expect(
+        (
+          await conn.sql`select count(*)::int n from payments.entitlement_source_snapshots where source_id=${payment.id}`
+        )[0]?.n,
+      ).toBe(1)
+    } finally {
+      await conn.sql`drop trigger reject_review_pointer on payments.outbox`
+      await conn.sql`drop function payments.reject_review_pointer()`
+    }
+    const current = await f.repository.findById(payment.id)
+    if (!current) throw new Error('Missing controlled payment')
+    current.recordProviderFinancialReview({ observation: f.observation, observedAt: new Date() })
+    await f.repository.save(current)
+    expect((await journal.observe(f.source, 'funnel')).reference.sourceVersion).toBe(2)
+  })
+  test('a positive writer read before the warning cannot overwrite its committed provenance', async () => {
+    const f = await reviewableOneTime()
+    const second = new DrizzlePaymentRepository(other.db)
+    const [first, stale] = await Promise.all([
+      f.repository.findById(f.payment.id),
+      second.findById(f.payment.id),
+    ])
+    if (!first || !stale) throw new Error('Missing controlled payment')
+    first.recordProviderFinancialReview({ observation: f.observation, observedAt: new Date() })
+    await f.repository.save(first)
+    stale.markPaid(stale.paidAt ?? undefined)
+    expect(await rejection(second.save(stale))).not.toBeNull()
+    const current = await f.repository.findById(first.id)
+    expect(current?.providerFinancialReview).toEqual(first.providerFinancialReview)
+    expect((await journal.observe(f.source, 'funnel')).reference.sourceVersion).toBe(2)
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+      )[0]?.n,
+    ).toBe(1)
+  })
   test('snapshot, head and small pointer commit together; unchanged observations retain version', async () => {
     const { source } = await oneTime()
     const first = await journal.observe(source, 'funnel')

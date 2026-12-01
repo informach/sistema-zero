@@ -236,11 +236,14 @@ describe('CreateSubscriptionService', () => {
     ).toHaveLength(1)
   })
 
-  test('review009: consumer não injeta operação na assinatura antes de qualquer efeito', async () => {
+  test.each([
+    'refundOperation',
+    'providerFinancialReview',
+  ])('consumer não injeta %s na assinatura antes de qualquer efeito', async (field) => {
     const service = buildService({ subscriptions, payments, planRegistry, gateway })
-    await expect(
-      service.execute({ ...baseCommand, metadata: { refundOperation: null } }),
-    ).rejects.toThrow('reservados')
+    await expect(service.execute({ ...baseCommand, metadata: { [field]: null } })).rejects.toThrow(
+      'reservados',
+    )
     expect(gateway.subscriptionCreatedCount).toBe(0)
     expect(subscriptions.byId.size).toBe(0)
     expect(payments.byId.size).toBe(0)

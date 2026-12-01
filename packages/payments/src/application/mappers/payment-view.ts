@@ -52,6 +52,7 @@ export function toPaymentView(payment: PaymentAggregate): PaymentView {
         ([key]) =>
           ![
             'refundOperation',
+            'providerFinancialReview',
             'refundOperationHistory',
             'planChangeCredit',
             'planChangeCreditHistory',
