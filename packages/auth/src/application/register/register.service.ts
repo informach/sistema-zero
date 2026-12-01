@@ -2,6 +2,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import type { Logger } from '@sistemazero/core/logging'
 import type { PasswordHasher } from '../../domain/ports/password-hasher.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
+import { newParentKidsSession } from '../../domain/study-access/policy'
 import { UserAggregate } from '../../domain/user/user.aggregate'
 import { EmailAlreadyInUseError } from '../../domain/user/user.errors'
 import { Email } from '../../domain/value-objects/email'
@@ -53,6 +54,7 @@ export class RegisterService {
     for (const event of user.pullEvents()) this.logger.info(event.eventName, event.toPayload())
 
     const tokens = await this.tokens.issueForUser(user, {
+      ...(command.platform === 'kids' ? newParentKidsSession() : {}),
       userAgent: command.userAgent,
       ip: command.ip,
     })

@@ -19,6 +19,8 @@ import { DesktopSessionService } from './application/desktop/desktop-session.ser
 import { EnsureBuyerService } from './application/ensure-buyer/ensure-buyer.service'
 import { GetMeService } from './application/get-me/get-me.service'
 import { GetOwnProfileService } from './application/get-me/get-own-profile.service'
+import { GuardianService } from './application/guardians/guardian.service'
+import { GuardianInvitationService } from './application/guardians/guardian-invitation.service'
 import { GuardianshipPolicyService } from './application/guardians/guardianship-policy.service'
 import { ChangeImpersonationModeService } from './application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from './application/impersonation/create-impersonation-token.service'
@@ -90,7 +92,9 @@ import { DrizzleConsentPolicyRepository } from './infrastructure/persistence/dri
 import { DrizzleConversationDeliveryLifecycleRepository } from './infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
+import { DrizzleFamilyRepository } from './infrastructure/persistence/drizzle/family.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleGuardianInvitationRepository } from './infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistence/drizzle/guardianship-policy.repository'
 import { DrizzleHistoryIdentityInspectionRepository } from './infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
@@ -438,6 +442,17 @@ export async function createApplication(env: Env): Promise<Application> {
   }
 
   const server = createServer({
+    familyManagement: {
+      guardians: new GuardianService(
+        new DrizzleFamilyRepository(db, () => crypto.randomUUID()),
+        () => new Date(),
+      ),
+      invitations: new GuardianInvitationService(
+        new DrizzleGuardianInvitationRepository(db, () => crypto.randomUUID()),
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    },
     guardianshipPolicies: new GuardianshipPolicyService(
       new DrizzleGuardianshipPolicyRepository(
         db,

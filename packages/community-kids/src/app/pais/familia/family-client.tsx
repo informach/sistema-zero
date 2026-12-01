@@ -1,10 +1,12 @@
 'use client'
 
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
+import Link from 'next/link'
 import { canAddProfile, type ProfileAllowance } from '@/lib/profile-allowance'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoLimitCard } from '../_components/arquipelago-limit-card'
 import { AddChildCard, ChildCard } from '../_components/child-card'
+import { SECONDARY_ACTION } from '../_components/parent-actions'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
 import { useChildrenStats } from '../_components/use-children-stats'
@@ -54,6 +56,11 @@ export function FamilyClient({
       <ParentPageTitle
         title="Família"
         text="Cada filho tem a sua página, com o que aprendeu, os aparelhos em que entra, o que fez no jogo e o perfil."
+        action={
+          <Link href="/pais/responsaveis" className={SECONDARY_ACTION}>
+            Gerenciar responsáveis
+          </Link>
+        }
       />
       <ParentSection title="Seus filhos" id="children-title">
         <ul className="kids-grade-centrada [--grade-vao:1.25rem] md:[--grade-colunas:2] xl:[--grade-colunas:3]">

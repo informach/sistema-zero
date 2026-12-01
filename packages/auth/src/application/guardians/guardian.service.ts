@@ -4,6 +4,7 @@ import {
   FamilyPageRequestSchema,
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
+import { GuardianManagementRequestSchema } from '@sistemazero/core/family-identity/guardian-management'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
@@ -52,6 +53,15 @@ export class GuardianService {
       actor,
       this.clock(),
       FamilyPageRequestSchema.parse(page),
+    )
+  }
+
+  async readManagement(actor: VerifiedActor, input: unknown) {
+    this.assertParent(actor)
+    return this.families.readManagement(
+      actor,
+      GuardianManagementRequestSchema.parse(input),
+      this.clock(),
     )
   }
 

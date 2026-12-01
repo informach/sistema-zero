@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
-import { sha256Hex } from '@sistemazero/core/security'
+import { parseKidsSessionClaim, sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { decodeJwt } from 'jose'
+import { z } from 'zod'
 import { BatchGetProfilesService } from '../../src/application/admin/batch-get-profiles/batch-get-profiles.service'
 import { BatchGetUsersService } from '../../src/application/admin/batch-get-users/batch-get-users.service'
 import { CreateUserService } from '../../src/application/admin/create-user/create-user.service'
@@ -510,6 +511,27 @@ describe('Auth HTTP server', () => {
     expect(json.tokens.accessToken).toBeTruthy()
     expect(json.tokens.refreshToken).toBeTruthy()
     expect(json.tokens.tokenType).toBe('Bearer')
+  })
+
+  test('POST /auth/register Kids abre uma única sessão parental sem criar perfil ou direito comercial', async () => {
+    const { app, refreshTokens, profilesRepo } = buildApp(),
+      response = await app.handle(post('/auth/register', { ...REGISTER_BODY, platform: 'kids' }))
+    expect(response.status).toBe(201)
+    const data = z
+        .object({
+          user: z.object({ id: z.string() }),
+          tokens: z.object({ accessToken: z.string(), refreshToken: z.string() }),
+        })
+        .parse(await response.json()),
+      claims = decodeJwt(data.tokens.accessToken),
+      kids = parseKidsSessionClaim(claims.kids),
+      refresh = await refreshTokens.findByHash(sha256Hex(data.tokens.refreshToken))
+    expect(kids?.kind).toBe('parent')
+    expect(claims?.pfl).toBeUndefined()
+    expect(claims?.act).toBeUndefined()
+    expect(refresh?.kidsContext).toMatchObject({ kind: 'parent', sessionId: kids?.sessionId })
+    expect(refresh?.activeProfileId).toBeNull()
+    expect(await profilesRepo.listLegacyForSession(data.user.id, true)).toEqual([])
   })
 
   test('POST /auth/register com senha curta → 400', async () => {

@@ -62,6 +62,7 @@ export function authRoutes(deps: AuthRoutesDeps) {
       '/register',
       async ({ body, request, server, headers, set }) => {
         const result = await deps.register.execute({
+          platform: body.platform,
           email: body.email,
           password: body.password,
           firstName: body.firstName,

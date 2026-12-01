@@ -7,7 +7,7 @@ export async function resolveParentGatewaySession(
   headers: Record<string, string | undefined>,
   deps: { service: GuardianService; internalToken: string | undefined },
 ) {
-  if (!deps.internalToken) throw new UnauthorizedError('Origem interna inválida.')
+  if (!deps.internalToken?.trim()) throw new UnauthorizedError('Origem interna inválida.')
   requireInternalToken(headers, deps.internalToken)
   const actor = resolveGatewayActor(headers)
   if (actor?.status !== 'active') throw new UnauthorizedError('Sessão inválida.')

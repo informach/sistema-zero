@@ -16,6 +16,7 @@ const platformLiteral = t.Union([t.Literal('main'), t.Literal('kids')])
 
 /** Corpo de `POST /auth/register`. `phone`/`source` são opcionais. */
 export const RegisterBody = t.Object({
+  platform: t.Optional(platformLiteral),
   email: t.String({ minLength: 3, maxLength: 320, pattern: EMAIL_PATTERN }),
   // O mínimo real é a política de senha (configurável); aqui só o teto + piso defensivo.
   password: t.String({ minLength: 1, maxLength: 200 }),

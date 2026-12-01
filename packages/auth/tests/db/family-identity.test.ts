@@ -41,6 +41,11 @@ import {
   type ProfileGuardianPermission,
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
+import {
+  GuardianInvitationIssuedSchema,
+  GuardianInvitationPreviewSchema,
+  GuardianManagementViewSchema,
+} from '@sistemazero/core/family-identity/guardian-management'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import {
   INSTITUTION_STAFF_ROLES,
@@ -82,6 +87,7 @@ import { ListSiblingsService } from '../../src/application/profiles/list-sibling
 import { SelectProfileService } from '../../src/application/profiles/select-profile.service'
 import { UpdateProfileDetailsService } from '../../src/application/profiles/update-profile.service'
 import { RefreshService } from '../../src/application/refresh/refresh.service'
+import { RegisterService } from '../../src/application/register/register.service'
 import { StudyAccessService } from '../../src/application/study-access/study-access.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import { GuardianVersionConflictError } from '../../src/domain/family/family.errors'
@@ -170,6 +176,7 @@ import { DrizzleStaffConversationAuthorityRepository } from '../../src/infrastru
 import { DrizzleStaffRecipientDirectoryRepository } from '../../src/infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
+import { createBunPasswordHasher } from '../../src/infrastructure/security/bun-password-hasher'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
@@ -180,6 +187,7 @@ import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
 import { conversationDeliveryLifecycleRoutes } from '../../src/interfaces/http/routes/conversation-delivery-lifecycle.routes'
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
+import { guardianManagementRoutes } from '../../src/interfaces/http/routes/guardian-management.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 import { historyIdentityInspectionRoutes } from '../../src/interfaces/http/routes/history-identity-inspection.routes'
 import { learnerProfileDetailsRoutes } from '../../src/interfaces/http/routes/learner-profile-details.routes'
@@ -5969,6 +5977,498 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     if (!issued.delivery) throw new Error('Primeira emissão deveria entregar o segredo uma vez.')
     return { ...home, recipientId, command, service, issued, token: issued.delivery.token }
   }
+
+  test('gestão de responsáveis lista só o perfil autorizado com páginas independentes e sem segredos', async () => {
+    const f = await invitationFixture()
+    await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)
+    const service = new GuardianService(repository, () => now),
+      first = await service.readManagement(actor(f.principalId), {
+        profileId: f.profileId,
+        limit: 1,
+      })
+    expect(first.guardians).toHaveLength(1)
+    expect(first.guardiansNextCursor).not.toBeNull()
+    expect(first.invitations).toMatchObject([{ id: f.issued.invitationId, state: 'accepted' }])
+    const second = await service.readManagement(actor(f.principalId), {
+      profileId: f.profileId,
+      limit: 1,
+      guardiansAfter: first.guardiansNextCursor,
+    })
+    expect(second.guardians).toHaveLength(1)
+    expect(second.guardiansNextCursor).toBeNull()
+    expect(
+      new Set([...first.guardians, ...second.guardians].map((guardian) => guardian.userId)),
+    ).toEqual(new Set([f.principalId, f.recipientId]))
+    for (const secret of [
+      'tokenHash',
+      'requestHash',
+      'issuerAuthorityRef',
+      f.token,
+      'passwordHash',
+    ])
+      expect(JSON.stringify(first)).not.toContain(secret)
+    expect(
+      await current()
+        .db.select()
+        .from(guardianInvitations)
+        .where(eq(guardianInvitations.id, f.issued.invitationId)),
+    ).toHaveLength(1)
+  })
+
+  test('gestão de responsáveis recusa acompanhante invasor e SID encerrada sem revelar outras famílias', async () => {
+    const f = await invitationFixture(),
+      stranger = await newUser(),
+      service = new GuardianService(repository, () => now)
+    await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)
+    for (const userId of [f.recipientId, stranger])
+      expect(
+        await rejectionOf(() => service.readManagement(actor(userId), { profileId: f.profileId })),
+      ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() =>
+        service.readManagement(actor(f.principalId), { profileId: randomUUID() }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    await closeParentSession(actor(f.principalId))
+    expect(
+      await rejectionOf(() =>
+        service.readManagement(actor(f.principalId), { profileId: f.profileId }),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+  })
+
+  test('gestão de responsáveis confere prazo após SQL e apresenta convite expirado sem alterar a origem', async () => {
+    const f = await invitationFixture(),
+      expiresAt = new Date(now.getTime() + 1)
+    await current()
+      .db.update(guardianInvitations)
+      .set({ expiresAt })
+      .where(eq(guardianInvitations.id, f.issued.invitationId))
+    const later = new Date(now.getTime() + 2),
+      reader = new GuardianService(
+        new DrizzleFamilyRepository(current().db, randomUUID, () => later),
+        () => later,
+      )
+    expect(
+      (await reader.readManagement(actor(f.principalId), { profileId: f.profileId })).invitations,
+    ).toMatchObject([{ state: 'expired' }])
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianInvitations)
+          .where(eq(guardianInvitations.id, f.issued.invitationId))
+      )[0]?.state,
+    ).toBe('pending')
+    let time = now.getTime()
+    const db = observedDatabase((query) => {
+        if (query.includes('from "auth"."guardian_invitations"')) time += 2000
+      }),
+      clock = () => new Date(time),
+      service = new GuardianService(new DrizzleFamilyRepository(db, randomUUID, clock), clock)
+    expect(
+      await rejectionOf(() =>
+        service.readManagement(actor(f.principalId), { profileId: f.profileId }),
+      ),
+    ).toHaveProperty('code', 'FAMILY_AUTHORITY_UNAVAILABLE')
+  })
+
+  test('gestão de responsáveis distingue registro ativo de acesso expirado sem modificar a guarda', async () => {
+    const f = await invitationFixture()
+    await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)
+    await current()
+      .db.update(profileGuardians)
+      .set({ endsAt: new Date(now.getTime() + 1) })
+      .where(
+        and(
+          eq(profileGuardians.profileId, f.profileId),
+          eq(profileGuardians.userId, f.recipientId),
+        ),
+      )
+    const later = new Date(now.getTime() + 2),
+      service = new GuardianService(
+        new DrizzleFamilyRepository(current().db, randomUUID, () => later),
+        () => later,
+      ),
+      view = await service.readManagement(actor(f.principalId), { profileId: f.profileId })
+    expect(view.guardians.find((guardian) => guardian.userId === f.recipientId)).toMatchObject({
+      state: 'active',
+      current: false,
+    })
+    expect(view.guardians.find((guardian) => guardian.userId === f.principalId)?.current).toBe(true)
+  })
+
+  test('gestão de responsáveis permite novo link de convite já marcado como expirado com CAS e novo segredo', async () => {
+    const f = await invitationFixture()
+    await current()
+      .db.update(guardianInvitations)
+      .set({ state: 'expired', expiresAt: new Date(now.getTime() + 1) })
+      .where(eq(guardianInvitations.id, f.issued.invitationId))
+    const service = invitationService(new Date(now.getTime() + 2)),
+      renewed = await service.issue(
+        actor(f.principalId),
+        {
+          ...f.command,
+          requestId: randomUUID(),
+          replaces: { invitationId: f.issued.invitationId, expectedVersion: 1 },
+        },
+        true,
+      )
+    expect(renewed.delivery?.token).not.toBe(f.token)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianInvitations)
+          .where(eq(guardianInvitations.id, f.issued.invitationId))
+      )[0],
+    ).toMatchObject({ state: 'withdrawn', version: 2 })
+    expect(await rejectionOf(() => service.preview(actor(f.recipientId), f.token))).toBeInstanceOf(
+      ForbiddenError,
+    )
+  })
+
+  test('prévia privada do convite exige destinatário e não aceita nem cria guarda ao ler', async () => {
+    const f = await invitationFixture(),
+      stranger = await newUser(),
+      before = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(eq(profileGuardians.profileId, f.profileId)),
+      preview = await f.service.preview(actor(f.recipientId), f.token)
+    expect(preview).toMatchObject({
+      invitationId: f.issued.invitationId,
+      profileId: f.profileId,
+      profileLabel: 'Criança Teste',
+      permissions: [...f.command.permissions].sort(),
+      state: 'pending',
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(eq(profileGuardians.profileId, f.profileId)),
+    ).toEqual(before)
+    for (const userId of [stranger, f.principalId])
+      expect(await rejectionOf(() => f.service.preview(actor(userId), f.token))).toBeInstanceOf(
+        ForbiddenError,
+      )
+    expect(
+      await rejectionOf(() =>
+        f.service.preview(actor(f.recipientId), randomBytes(32).toString('base64url')),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    for (const secret of [
+      f.token,
+      'tokenHash',
+      'recipientEmail',
+      'issuerAuthorityRef',
+      'requestHash',
+    ])
+      expect(JSON.stringify(preview)).not.toContain(secret)
+  })
+
+  test('prévia privada do convite acompanha retirada e prazo da autoridade e da resposta', async () => {
+    const f = await invitationFixture()
+    let time = now.getTime()
+    const db = observedDatabase((query) => {
+        if (
+          query.includes('from "auth"."users"') &&
+          query.includes('"last_name"') &&
+          !query.includes('"email"')
+        )
+          time += 2000
+      }),
+      clock = () => new Date(time),
+      service = new GuardianInvitationService(
+        new DrizzleGuardianInvitationRepository(db, randomUUID, clock),
+        clock,
+        randomUUID,
+      )
+    expect(await rejectionOf(() => service.preview(actor(f.recipientId), f.token))).toHaveProperty(
+      'code',
+      'FAMILY_AUTHORITY_UNAVAILABLE',
+    )
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now, authorizationVersion: 2 })
+      .where(
+        and(
+          eq(profileGuardians.profileId, f.profileId),
+          eq(profileGuardians.userId, f.principalId),
+        ),
+      )
+    expect(
+      await rejectionOf(() => f.service.preview(actor(f.recipientId), f.token)),
+    ).toBeInstanceOf(ForbiddenError)
+    const expired = await invitationFixture()
+    await current()
+      .db.update(guardianInvitations)
+      .set({ expiresAt: new Date(now.getTime() + 1) })
+      .where(eq(guardianInvitations.id, expired.issued.invitationId))
+    expect(
+      await rejectionOf(() =>
+        invitationService(new Date(now.getTime() + 2)).preview(
+          actor(expired.recipientId),
+          expired.token,
+        ),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('prévia privada de convite já aceito preserva B após desvincular A e recusa B revogado', async () => {
+    const f = await invitationFixture()
+    await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)
+    const removal = await confirmedDetachment(f.principalId)
+    await removal.detachment.detach(removal.command)
+    expect(await f.service.preview(actor(f.recipientId), f.token)).toMatchObject({
+      state: 'accepted',
+      profileId: f.profileId,
+    })
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now, authorizationVersion: 2 })
+      .where(
+        and(
+          eq(profileGuardians.profileId, f.profileId),
+          eq(profileGuardians.userId, f.recipientId),
+        ),
+      )
+    expect(
+      await rejectionOf(() => f.service.preview(actor(f.recipientId), f.token)),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  function guardianManagementHttpApp(internalToken = 'family-http-test-internal-token') {
+    const service = new GuardianService(repository, () => now),
+      logger = createLogger({ level: 'error' })
+    return new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger })
+        set.status = result.status
+        return result.body
+      })
+      .use(guardiansRoutes({ service, internalToken }))
+      .use(
+        guardianManagementRoutes({
+          guardians: service,
+          invitations: invitationService(),
+          internalToken,
+        }),
+      )
+  }
+
+  test('API de responsáveis emite mostra aceita e retira usando sessões próprias e SQL reais', async () => {
+    const home = await household(),
+      recipientId = await newUser(),
+      [recipient] = await current().db.select().from(users).where(eq(users.id, recipientId)),
+      a = await parentSession(home.principalId),
+      b = await parentSession(recipientId),
+      app = guardianManagementHttpApp()
+    if (!recipient) throw new Error('Destinatário ausente.')
+    const command = {
+        profileId: home.profileId,
+        recipientEmail: recipient.email,
+        permissions: ['read_progress', 'organize_activities'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      post = (path: string, headers: Record<string, string>, body: unknown) =>
+        app.handle(
+          new Request(`http://auth.test${path}`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(body),
+          }),
+        ),
+      emitted = await post('/auth/profile-guardian-invitations', a.headers, command)
+    expect(emitted.status).toBe(200)
+    expect(emitted.headers.get('cache-control')).toBe('private, no-store')
+    const issued = GuardianInvitationIssuedSchema.parse(await emitted.json())
+    if (!issued.delivery) throw new Error('Segredo é entregue só uma vez.')
+    expect(
+      GuardianInvitationIssuedSchema.parse(
+        await (await post('/auth/profile-guardian-invitations', a.headers, command)).json(),
+      ).delivery,
+    ).toBeNull()
+    const listed = await app.handle(
+      new Request(`http://auth.test/auth/profiles/${home.profileId}/guardian-management`, {
+        headers: a.headers,
+      }),
+    )
+    expect(listed.status).toBe(200)
+    expect(GuardianManagementViewSchema.parse(await listed.json()).invitations).toMatchObject([
+      { id: issued.invitationId, state: 'pending' },
+    ])
+    const preview = await post('/auth/profile-guardian-invitations/preview', b.headers, {
+      token: issued.delivery.token,
+    })
+    expect(preview.status).toBe(200)
+    expect(GuardianInvitationPreviewSchema.parse(await preview.json()).profileId).toBe(
+      home.profileId,
+    )
+    const accepted = await post('/auth/profile-guardian-invitations/accept', b.headers, {
+      token: issued.delivery.token,
+      requestId: randomUUID(),
+    })
+    expect(accepted.status).toBe(200)
+    const [guard] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, recipientId),
+        ),
+      )
+    if (!guard) throw new Error('Guarda persistida ausente.')
+    const revoked = await app.handle(
+      new Request(`http://auth.test/auth/profiles/${home.profileId}/guardians/${recipientId}`, {
+        method: 'DELETE',
+        headers: a.headers,
+        body: JSON.stringify({
+          expectedVersion: guard.authorizationVersion,
+          requestId: randomUUID(),
+        }),
+      }),
+    )
+    expect(revoked.status).toBe(200)
+    expect(
+      (
+        await post('/auth/profile-guardian-invitations/preview', b.headers, {
+          token: issued.delivery.token,
+        })
+      ).status,
+    ).toBe(403)
+  })
+
+  test('API de responsáveis recusa sessão infantil suporte token ausente corpo com ator e SID encerrada', async () => {
+    const f = await invitationFixture(),
+      parent = await parentSession(f.principalId),
+      app = guardianManagementHttpApp(),
+      path = 'http://auth.test/auth/profile-guardian-invitations',
+      post = (headers: Record<string, string>, body: unknown = f.command) =>
+        app.handle(new Request(path, { method: 'POST', headers, body: JSON.stringify(body) }))
+    for (const headers of [
+      { ...parent.headers, 'x-internal-token': '' },
+      { ...parent.headers, [KIDS_IDENTITY_HEADERS.context]: 'student' },
+      { ...parent.headers, 'x-auth-impersonator-id': randomUUID() },
+    ]) {
+      const response = await post(headers)
+      expect([401, 403]).toContain(response.status)
+      expect(response.headers.get('cache-control')).toBe('private, no-store')
+    }
+    expect(
+      (await post(parent.headers, { ...f.command, actor: { userId: randomUUID() } })).status,
+    ).toBe(400)
+    await closeParentSession({ ...actor(f.principalId), sessionId: parent.sessionId })
+    expect((await post(parent.headers)).status).toBe(401)
+    expect(
+      await current()
+        .db.select()
+        .from(guardianInvitations)
+        .where(eq(guardianInvitations.profileId, f.profileId)),
+    ).toHaveLength(1)
+  })
+
+  test('convidado sem assinatura cria conta e aceita com JWT e sessão parental reais sem virar gestor financeiro', async () => {
+    const home = await household(),
+      at = new Date(),
+      email = `${randomUUID()}@example.test`,
+      principalSession = await parentSession(home.principalId, Math.floor(at.getTime() / 1000), at),
+      service = new GuardianInvitationService(
+        new DrizzleGuardianInvitationRepository(current().db, randomUUID),
+        () => new Date(),
+        randomUUID,
+      ),
+      issued = await service.issue(
+        { ...actor(home.principalId), sessionId: principalSession.sessionId },
+        {
+          profileId: home.profileId,
+          recipientEmail: email,
+          permissions: ['read_progress', 'organize_activities'],
+          requestId: randomUUID(),
+          replaces: null,
+        },
+        true,
+      )
+    if (!issued.delivery) throw new Error('Convite real ausente.')
+    const studies = new DrizzleStudyAccessRepository(current().db),
+      refresh = new DrizzleRefreshTokenRepository(current().db),
+      issuer = createJoseTokenIssuer({
+        signing: hs256Signing(),
+        issuer: TEST_ISSUER,
+        audience: TEST_AUDIENCE,
+        accessTtlSeconds: 900,
+        validateKidsSession: (claims) =>
+          claims.kids
+            ? studies.validateSession(
+                claims.kids,
+                claims.pfl?.accountId ?? claims.sub,
+                claims.pfl ? claims.sub : null,
+                new Date(),
+              )
+            : Promise.resolve(false),
+      }),
+      tokens = new AuthTokenService(issuer, refresh, {
+        refreshTtlDays: 30,
+        impersonationRefreshTtlSeconds: 7200,
+      }),
+      register = new RegisterService(
+        new DrizzleUserRepository(current().db),
+        createBunPasswordHasher(),
+        tokens,
+        { passwordMinLength: 10 },
+        createLogger({ level: 'error' }),
+      ),
+      created = await register.execute({
+        platform: 'kids',
+        email,
+        password: 'senha-real-de-teste-123',
+        firstName: 'Responsável',
+        lastName: 'Convidado',
+        source: 'guardian-invitation',
+        userAgent: null,
+        ip: null,
+      }),
+      claims = await issuer.verifyAccessToken(created.tokens.accessToken)
+    if (claims?.kids?.kind !== 'parent')
+      throw new Error('Sessão parental não foi validada no Auth real.')
+    const recipient: VerifiedActor = {
+      actorId: claims.sub,
+      sessionId: claims.kids.sessionId,
+      kind: 'adult',
+      effectiveProfileId: null,
+      supportCaseId: null,
+      familyId: null,
+      authorizationVersion: 1,
+    }
+    expect(await service.preview(recipient, issued.delivery.token)).toMatchObject({
+      state: 'pending',
+      profileId: home.profileId,
+    })
+    expect(
+      await service.accept(recipient, issued.delivery.token, randomUUID(), true),
+    ).toMatchObject({ profileId: home.profileId })
+    expect(
+      await current().db.select().from(familyMembers).where(eq(familyMembers.userId, claims.sub)),
+    ).toEqual([])
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.principalUserId, claims.sub)),
+    ).toEqual([])
+    expect(
+      (
+        await new DrizzleFamilyRepository(current().db, randomUUID).listGuardedProfiles(
+          recipient,
+          new Date(),
+          { limit: 25, after: null },
+        )
+      ).profiles,
+    ).toMatchObject([{ profileId: home.profileId, guardian: { role: 'companion' } }])
+  })
 
   async function closeParentSession(parent: VerifiedActor) {
     await current()

@@ -16,6 +16,8 @@
     "./components/billing/use-my-subscriptions": "./src/components/billing/use-my-subscriptions.ts",
     "./components/commerce/commerce-copy": "./src/components/commerce/commerce-copy.ts",
     "./routes": "./src/routes/index.ts",
+    "./routes/guardian-management": "./src/routes/guardian-management.ts",
+    "./routes/guardian-signup": "./src/routes/guardian-signup.ts",
     "./routes/live": "./src/routes/live.ts",
     "./routes/live-pro-runtime": "./src/routes/live-pro-runtime.ts",
     "./routes/live-materials": "./src/routes/live-materials.ts",

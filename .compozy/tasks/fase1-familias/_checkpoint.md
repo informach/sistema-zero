@@ -1,5 +1,23 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — P1-02: fluxo completo de gestão de responsáveis preparado para CI.**
+Core/Auth/Gateway/BFF/Kids: lista própria de crianças sob guarda, diretório por
+criança com autoridade atual e paginação, emissão/retirada/prévia/aceite de convite,
+revogação versionada e cadastro comum com sessão parental Kids. Principal com
+manage_consents administra; acompanhante não ganha poderes financeiros. Segredo
+no fragmento/POST, removido do endereço e guardado na aba por no máximo1h; nenhum
+email automático prometido. Reemissão explícita para entrega perdida/expirada.
+UI mantém ParentShell/tokens/Baloo e confirma ações sensíveis. Review038 corrigiu
+compensação da sessão emitida quando pedido/cookies falham; delta independente
+limpo. SQL276/1451; HTTP141/570; BFF/Gateway/link32/225; Biome52 limpo. Nenhuma DDL.
+Navegador real e tipos deste bloco ainda pendentes no GitHub; fixtures controladas
+não qualificam autoridade. Sem ações em contas reais. Plano de gestão detalha o
+escopo. P1-02 segue aberta: consumidores/admissão/corte/remoção distribuída/021001.
+Entrega externa bb2 integrada preservando WIP Members; P1-03 não aceita, achados
+de continuidade/namespace/prazos/admin/retry/CHECKs ainda exigem correção. Outra
+frente termina tipos/registro somente. CI502 real tratado com retry limitado de
+GET, testes99/242 e revisão limpa; sem bypass nem implantação manual.
+
 **01/12 — P1-02 ativa; encerramento dos vínculos Auth preparado e revisado.**
 Nova Auth0047 oficial acrescenta somente adult_auth_detachments; snapshot e
 journal anteriores intactos. Propósito confirmado real, alvo bloqueado/versionado,
