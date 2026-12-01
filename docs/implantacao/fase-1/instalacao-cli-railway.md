@@ -40,6 +40,7 @@ não alcançam a extração nem publicam PATH. Com os contratos dos workflows de
 staging/produção, passaram 27 testes e 176 asserções. O YAML foi parseado pelos
 testes; Biome não processa esse arquivo.
 
-Revisão independente sem novo achado. A execução integral da action em Linux e o rollout aguardam a qualificação
-GitHub posterior à publicação deste ajuste. Não há deploy manual, alteração
-produtiva ou declaração antecipada de produtor READY por esta mudança.
+Revisão independente sem novo achado. A execução integral da action em Linux
+passou em `46603719251`, incluindo o preflight SSH readonly. O rollout continua
+dependendo da CI global; não há deploy manual, alteração produtiva ou declaração
+antecipada de produtor READY por esta mudança.

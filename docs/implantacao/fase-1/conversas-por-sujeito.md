@@ -59,6 +59,18 @@ próprias por finalidade. As tabelas antigas só são retiradas após a reconcil
 
 ## Evidências e pendências
 
+A caixa de entrada canônica agora lista somente o sujeito/vitrine/escopo
+capturados, com preview, papel da última mensagem, contagem e não lidas. Usa
+cursor `(lastMessageAt,id)` com os seis dígitos de microssegundos devolvidos pelo
+SQL; não reconstrói o cursor a partir da Date de apresentação. A leitura não
+altera workflow, perfil ou watermark. A consulta da última mensagem usa JOIN e
+as contagens usam subqueries do builder para conservar a correlação explícita.
+
+Dois testes adicionais verificam paginação com diferenças de um microssegundo,
+separação entre sujeitos, contagens, preview e não lidas no mesmo instante.
+Regressão SQL147/695 e review independente sem novo achado. Sem DDL, rota ou DI
+nova. Os badges, leitores de equipe e integração pública ainda permanecem pendentes.
+
 O repositório antigo reproduziu a colisão de namespace em banco próprio:RED0/1.
 A nova implementação passou com SQL145 testes/684 asserções, incluindo upgrade
 populado189→190, precisão de microssegundos, preservação integral do legado,
@@ -66,7 +78,7 @@ concorrência, nonce, paginação, terminal infantil e prazo vencido durante INS
 O journal passou em3/3. Review027: uma falha adicional na correspondência histórica
 reproduzida RED0/1, corrigida e confirmada independentemente;1/1/0.
 
-Ainda faltam importador, portas de equipe/jobs/responsáveis, inbox/badges,
+Ainda faltam importador, portas de equipe/jobs/responsáveis, integração de inbox/badges,
 composição com licença e roteamento reais, efeitos de entregas, UI, remoçãoV2 e
 cutover. Este componente não encerraP1-02 ou021001. A reconciliação do journal de
 produção de Members é gate separado da P1-20; o upgrade isolado não a comprova.

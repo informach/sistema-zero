@@ -566,6 +566,107 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
   })
 
+  test('inbox canônica é readonly e pagina microssegundos sem perder conversas ou misturar sujeitos', async () => {
+    const c = child(),
+      other = child(),
+      repo = conversations()
+    expect(await repo.list(c.scope, conversationScope)).toEqual({
+      conversations: [],
+      nextCursor: null,
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+    const ids: string[] = []
+    for (let i = 1; i <= 3; i++) {
+      const result = await repo.post(
+        c.scope,
+        conversationScope,
+        {
+          ...conversationPost(`Recado ${i}`),
+          target: { kind: 'context', contextType: 'general', contextRef: null },
+        },
+        conversationMetadata,
+      )
+      ids.push(result.conversationId)
+      const exactTime = `2026-12-01T00:00:00.00000${i}Z`
+      await current()
+        .sql`update members.learning_conversations set last_message_at=${exactTime} where id=${result.conversationId}`
+    }
+    await repo.post(
+      other.scope,
+      conversationScope,
+      conversationPost('Outro perfil'),
+      conversationMetadata,
+    )
+    const first = await repo.list(withAnotherAuthorizer(c.scope), conversationScope, { limit: 1 })
+    expect(first.conversations.map((r) => r.id)).toEqual([ids[2]])
+    expect(first.nextCursor?.lastMessageAt).toBe('2026-12-01T00:00:00.000003Z')
+    if (!first.nextCursor) throw new Error('Cursor ausente.')
+    const second = await repo.list(c.scope, conversationScope, {
+      limit: 1,
+      before: first.nextCursor,
+    })
+    expect(second.conversations.map((r) => r.id)).toEqual([ids[1]])
+    if (!second.nextCursor) throw new Error('Cursor ausente.')
+    const third = await repo.list(c.scope, conversationScope, {
+      limit: 1,
+      before: second.nextCursor,
+    })
+    expect(third.conversations.map((r) => r.id)).toEqual([ids[0]])
+    expect(third.nextCursor).toBeNull()
+    expect(first.conversations[0]).toMatchObject({
+      lastMessagePreview: 'Recado 3',
+      lastMessageRole: 'student',
+      messageCount: 1,
+      unread: false,
+    })
+  })
+
+  test('inbox canônica projeta não lidas pela sequência, sem alterar workflow ou watermark', async () => {
+    const c = child(),
+      repo = conversations(),
+      receipt = await repo.post(
+        c.scope,
+        conversationScope,
+        conversationPost(),
+        conversationMetadata,
+      )
+    await current().db.insert(learningConversationMessages).values({
+      id: randomUUID(),
+      conversationId: receipt.conversationId,
+      sequence: 2,
+      authorRole: 'teacher',
+      authorId: randomUUID(),
+      body: 'Resposta da professora',
+      spoken: false,
+      createdAt: clock(),
+    })
+    await current()
+      .db.update(learningConversations)
+      .set({ lastMessageSequence: 2, workflowStatus: 'waiting_student' })
+      .where(eq(learningConversations.id, receipt.conversationId))
+    expect((await repo.list(c.scope, conversationScope)).conversations).toMatchObject([
+      {
+        id: receipt.conversationId,
+        messageCount: 2,
+        lastMessageRole: 'teacher',
+        lastMessagePreview: 'Resposta da professora',
+        unread: true,
+        workflowStatus: 'waiting_student',
+      },
+    ])
+    await repo.markRead(c.scope, conversationScope, receipt.conversationId)
+    expect((await repo.list(c.scope, conversationScope)).conversations[0]?.unread).toBe(false)
+    expect(
+      (await repo.list(c.scope, { ...conversationScope, scopeKey: 'outra-execucao' }))
+        .conversations,
+    ).toHaveLength(0)
+  })
+
   test('conversa canônica recusa origem divergente, conversa de outro escopo e encerramento infantil', async () => {
     const c = child(),
       repo = conversations(),

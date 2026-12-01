@@ -69,6 +69,17 @@ export const LearningConversationCursorSchema = z.strictObject({
 })
 export type LearningConversationCursor = z.infer<typeof LearningConversationCursorSchema>
 
+export const LearningConversationInboxCursorSchema = z.strictObject({
+  lastMessageAt: z.iso.datetime({ precision: 6 }),
+  id: IdentityUuidSchema,
+})
+export const LearningConversationInboxQuerySchema = z.strictObject({
+  limit: z.number().int().min(1).max(100).default(50),
+  before: LearningConversationInboxCursorSchema.optional(),
+})
+export type LearningConversationInboxQuery = z.input<typeof LearningConversationInboxQuerySchema>
+export type LearningConversationInboxCursor = z.infer<typeof LearningConversationInboxCursorSchema>
+
 export interface LearningConversationReceipt {
   conversationId: string
   messageId: string

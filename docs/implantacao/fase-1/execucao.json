@@ -165,6 +165,13 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_learning_conversation_inbox_prepared",
+          "sql": "147pass/0fail/695asserts",
+          "newFocusedSql": "2pass/0fail/11asserts",
+          "independentReview": "clean; no empty reviews-028",
+          "scope": "Readonly inbox with exact SQL timestamp cursor, qualified previews/counts/unread and subject/audience/scope. No DDL/DI/routes; public inbox/badges/staff/importer/cutover still pending. Does not close P1-02."
+        },
+        {
           "kind": "native_learning_conversation_storage_prepared",
           "migration": "0190_thankful_baron_strucker",
           "sql": "145pass/0fail/684asserts",

@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: inbox canônica preparada (01/12/2026, sem DI)
+
+LearningConversationRepository.list readonly usa sujeito/vitrine/scope, preview,
+papel/contagem e unread por sequência. Inboxcursor conserva SQLtimestamp6dígitos
+e UUID, não Date truncada. Última mensagem por JOIN; contadores/subqueries usam
+builder/$count: SQL cru no SELECT de uma única tabela pode perder qualificação
+dos Column chunks e correlacionar id da tabela errada. Dois testes de µs/totais/
+unread passaram; SQL147/695, review independente limpo. Sem DDL/DI/rotas. Inbox
+pública/badges/staff/importador e demais consumidores continuam pendentes.
+
 ## P1-02: conversas canônicas preparadas (01/12/2026, sem DI)
 
 0190_thankful_baron_strucker CLI cria learning_conversations/messages/staff_reads,

@@ -9,6 +9,8 @@ import { and, desc, eq, gt, isNull, lt, sql } from 'drizzle-orm'
 import {
   type LearningConversationCursor,
   LearningConversationCursorSchema,
+  type LearningConversationInboxQuery,
+  LearningConversationInboxQuerySchema,
   type LearningConversationMetadata,
   LearningConversationMetadataSchema,
   type LearningConversationPost,
@@ -32,6 +34,22 @@ import {
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Conversation = typeof conversations.$inferSelect
+
+function toView(row: Conversation, unread: boolean) {
+  return {
+    id: row.id,
+    contextType: row.contextType,
+    contextRef: row.contextRef,
+    courseId: row.courseId,
+    lessonId: row.lessonId,
+    title: row.title,
+    workflowStatus: row.workflowStatus,
+    lastMessageAt: row.lastMessageAt,
+    studentLastReadAt: row.studentLastReadAt,
+    unread,
+    createdAt: row.createdAt,
+  }
+}
 
 /** Migration fence, never a legacy read fallback. Removed only after qualified cutover. */
 async function assertNoUnclassifiedHistory(tx: Transaction, identity: LearningStorageIdentity) {
@@ -107,6 +125,69 @@ export class DrizzleLearningConversationRepository implements LearningConversati
     private readonly db: Database,
     private readonly clock: () => Date,
   ) {}
+
+  async list(
+    context: LearningStorageContext,
+    scopeInput: LearningConversationScope,
+    input: LearningConversationInboxQuery = {},
+  ) {
+    const scope = LearningConversationScopeSchema.parse(scopeInput),
+      query = LearningConversationInboxQuerySchema.parse(input),
+      before = query.before
+    return withLearningStorageRead(this.db, context, this.clock, async (tx, identity) => {
+      await assertNoUnclassifiedHistory(tx, identity)
+      const unreadMessages = tx
+        .select({ id: messages.id })
+        .from(messages)
+        .where(
+          and(
+            eq(messages.conversationId, conversations.id),
+            eq(messages.authorRole, 'teacher'),
+            gt(messages.sequence, conversations.studentReadSequence),
+          ),
+        )
+      const rows = await tx
+        .select({
+          conversation: conversations,
+          exactTime: sql<string>`to_char(${conversations.lastMessageAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+          lastMessagePreview: sql<string | null>`left(${messages.body},140)`,
+          lastMessageRole: messages.authorRole,
+          messageCount: tx.$count(messages, eq(messages.conversationId, conversations.id)),
+          unread: sql<boolean>`exists(${unreadMessages})`,
+        })
+        .from(conversations)
+        .leftJoin(
+          messages,
+          and(
+            eq(messages.conversationId, conversations.id),
+            eq(messages.sequence, conversations.lastMessageSequence),
+          ),
+        )
+        .where(
+          and(
+            subjectWhere(identity, scope),
+            before
+              ? sql`(${conversations.lastMessageAt},${conversations.id})<(${before.lastMessageAt}::timestamptz,${before.id}::uuid)`
+              : undefined,
+          ),
+        )
+        .orderBy(desc(conversations.lastMessageAt), desc(conversations.id))
+        .limit(query.limit + 1)
+      for (const row of rows) assertProvenance(row.conversation, identity, scope)
+      const page = rows.slice(0, query.limit),
+        last = page[page.length - 1]
+      return {
+        conversations: page.map(({ conversation, exactTime: _exactTime, unread, ...summary }) => ({
+          ...toView(conversation, unread),
+          ...summary,
+        })),
+        nextCursor:
+          rows.length > query.limit && last
+            ? { lastMessageAt: last.exactTime, id: last.conversation.id }
+            : null,
+      }
+    })
+  }
 
   async post(
     context: LearningStorageContext,
@@ -290,19 +371,7 @@ export class DrizzleLearningConversationRepository implements LearningConversati
       const page = rows.slice(0, 50),
         oldest = page[page.length - 1]
       return {
-        conversation: {
-          id: row.id,
-          contextType: row.contextType,
-          contextRef: row.contextRef,
-          courseId: row.courseId,
-          lessonId: row.lessonId,
-          title: row.title,
-          workflowStatus: row.workflowStatus,
-          lastMessageAt: row.lastMessageAt,
-          studentLastReadAt: row.studentLastReadAt,
-          unread: Boolean(unread),
-          createdAt: row.createdAt,
-        },
+        conversation: toView(row, Boolean(unread)),
         messages: page.reverse().map((message) => ({
           id: message.id,
           threadId: message.conversationId,

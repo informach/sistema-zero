@@ -2,6 +2,18 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: inbox canônica preparada, sem DI.**
+list readonly por sujeito/vitrine/scope com preview/papel/count/unread. Cursor
+temtimestampSQL6dígitos+UUID, não Date; read/list compartilhamprojeção. Ensaio
+inicial2casos reprovou contadores: toSQL mostrou scalarraw whereconversation_id=id
+semqualificação. JOIN última mensagem+builder/$count corrigem fonte. SQL147/695
+e review independente limpo; sem reviews-028 vazio, DDL/rotas/DI. a13SQL7GitHub
+46608126392 aprovado; tiposMembers/identidade/financeiro46608126698 aprovados,
+interfaces ainda ativas. Globalcf6 emDBMembers, semnovoAuthREADY. SQL190/ADR008
+publicados em a13b4d4db; migrations≤190 agora imutáveis. Próximo: staff/jobs,
+badges/importador e consumidores de entregas, licença,V2/UX/corte.021001/P102
+abertos. P104outrasessão autorizada. Preservar Gateway/prefs/provider LOCAL.
+
 **P1-02 ativa: armazenamento canônico de conversas preparado, sem DI.**
 ADR008 e plano2026-12-01-p1-02-conversas-por-sujeito: 3tabelas novas com índices
 somente novos; 0190_thankful_baron_strucker oficial. IDsreais/origemseparada,

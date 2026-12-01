@@ -1,6 +1,8 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type {
   LearningConversationCursor,
+  LearningConversationInboxCursor,
+  LearningConversationInboxQuery,
   LearningConversationMetadata,
   LearningConversationPost,
   LearningConversationReceipt,
@@ -24,6 +26,20 @@ export interface LearningConversationView extends LearningConversationMetadata {
 }
 
 export interface LearningConversationRepository {
+  list(
+    context: LearningStorageContext,
+    scope: LearningConversationScope,
+    input?: LearningConversationInboxQuery,
+  ): Promise<{
+    conversations: Array<
+      LearningConversationView & {
+        lastMessagePreview: string | null
+        lastMessageRole: 'teacher' | 'student' | null
+        messageCount: number
+      }
+    >
+    nextCursor: LearningConversationInboxCursor | null
+  }>
   /** One transaction for the message, context, receipt and student watermark. No legacy fallback. */
   post(
     context: LearningStorageContext,
