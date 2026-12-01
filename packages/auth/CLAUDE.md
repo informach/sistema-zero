@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: ciclo atual dos destinatários para jobs (01/12/2026)
+
+POST interno conversation-delivery-lifecycle temDIreal/tokenconfig obrigatório,
+semBearer/x-auth/no-store. Requestpurposeconversation_delivery/opUUID/1..50IDs,
+semator/SID/flags. Fontefactualmínima parajob, NÃO aprovaoperaçãoMember nematendimento.
+RRreadonly/janela<=2s/finalguard; erropróprio503. Perfis conservamorigem/status/
+admission/UTC6/custodyNULL, ordem/ausência, semnomes/DOB/telefone/email/financeiro.
+Worker deveconferir ledgerconfirmado real antesefeito. CustodySQLpuroextraído
+compartilhaStaffDirectoryv1semalterarhash/projeção. sql-window-failure mantém
+55P03/57014/causewalk, cadafonteerropróprio. SQL208/1009 foco6/36, HTTP137/536,
+Core/gateways34/168; reviewindependente limpo. SemDDL, consumidorMemberssemDI.
+Authstagingd560SUCCESS97526526 confirmado, sóprodutoresanteriores; novoSource
+necessitaconfirmação deploy. P102/021001 abertos; guia ciclo-destinatarios-jobs.md.
+
 ## P1-02: diretório atual de destinatários (01/12/2026)
 
 Novo POST privado staff-recipient-directory, DIreal/tokenconfig obrigatório,

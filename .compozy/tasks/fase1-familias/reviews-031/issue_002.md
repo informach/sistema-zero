@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/members/tests/unit/staff-recipient-directory-http.gateway.test.ts
 line: 71
 severity: medium
@@ -23,4 +23,6 @@ cast do resultado nem enfraquecer as unions ou o contrato de produção.
 - Notes: Fixture usa satisfies StaffRecipientDirectoryRecord[]. Gateway6/19
   aprovado dentro de11/35 com o novo source ainda local. O mesmo cuidado foi
   aplicado à fixture local do ciclo de entregas. Tipos completos ficam no GitHub;
-  resolução aguarda o novo run remoto.
+  run46658085737 confirmou a lane aprendizagem aprovada no commit75e0452e3;
+  Members compilado semTS2769. Interfaces estavam pendentes, sem alegar
+  aprovação geral dessa lane ou do novo componente local.

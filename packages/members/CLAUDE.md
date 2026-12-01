@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: fonte de ciclo dos destinatários para worker preparada (01/12/2026)
+
+ConversationDeliveryLifecycleSource/gateway/capture exige purpose/op/IDs atuais,
+confereCore/eco/hashrequest+records/clock/lease/deepfreeze e503próprio, semfallback.
+SemSID/pessoa/role/nome nosfatos; nãoéaprovação dejob ougrant. Futuro worker deve
+validarpropósito confirmado real/lease/nonce/namespace/lifecycle soblocks antes
+efeito; só lêAuthantesTX. GatewaySEM DI atéproducerAuthconfirmadoimplantado.
+Core3/19/gateway5/16, regressão8files34/168, AuthSQL208/1009 HTTP137/536, review
+independente limpo; semDDL/job/envio/materialização/cutover. Review031fixtures
+dircorrigido:75e045 lanesGHTypesaprendizagem/identidade verdes46658085737,
+interfacespendentes. P102/021001/broadcasts/V2/UX/corteabertos. Guia
+ciclo-destinatarios-jobs.md.
+
 ## P1-02: consumidor do diretório atual preparado (01/12/2026, sem DI)
 
 staff-recipient-directory gateway envia sórequest/tokenprivado, confereCoreSchema/

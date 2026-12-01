@@ -76,4 +76,6 @@ A checagem remota46652645544 de fbee44ca4 encontrou dois erros nas fixtures:
 cursor esperado potencialmente undefined no Auth e enums ampliadas para string
 no gateway Members. Review031 registra o guard explícito e satisfies com o
 contrato real. SQLfocado1/7 e gateway6/19 seguem aprovados; a correção de tipos
-será confirmada pelo próximo run do GitHub, sem presumir aprovação estática.
+foi confirmada nas lanes aprendizagem e identidade/comunidade do run46658085737,
+commit75e0452e3. Financeiro passou e interfaces ainda estavam em execução na
+consulta, sem presumir aprovação geral do pipeline.

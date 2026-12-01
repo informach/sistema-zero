@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/auth/tests/db/family-identity.test.ts
 line: 377
 severity: medium
@@ -22,4 +22,5 @@ primeiro ID antes da asserção; não mascarar a fixture vazia com null ou cast.
 - Decision: `VALID`
 - Notes: Guard explícito do cursor implementado. Caso SQL focado1/7 aprovado;
   log staff-recipient-directory-type-fix-sql.log. Checagem de tipos somente no
-  GitHub, conforme regra da sessão; resolução aguarda o novo run remoto.
+  GitHub, conforme regra da sessão. Run46658085737 confirmou a lane
+  identidade/comunidade aprovada no commit75e0452e3; Auth compilado semTS2769.

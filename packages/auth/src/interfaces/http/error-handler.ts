@@ -65,6 +65,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   STUDY_AUTHORITY_UNAVAILABLE: 503,
   FAMILY_AUTHORITY_UNAVAILABLE: 503,
   STAFF_AUTHORITY_UNAVAILABLE: 503,
+  CONVERSATION_DELIVERY_LIFECYCLE_UNAVAILABLE: 503,
   STUDY_GRANT_CLOSED: 409,
   PARENT_REAUTH_REQUIRED: 403,
   // Navegador preso a OUTRA família com acesso vivo (a interface explica "use outro navegador").

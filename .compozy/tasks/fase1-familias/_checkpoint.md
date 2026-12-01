@@ -2,6 +2,23 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: fatos de ciclo dos destinatários para worker preparados.**
+AuthSourceprivadopurposeconversation_delivery/op/IDs1..50, DIreal/tokenmandatory,
+semBearer/x-auth/noStore; semPessoa/SID/nome/boolGrant. Fatosperfilorigem/status/
+admission/UTC6/custodyNULL/ausência ordenados, lease2s/digestrequest+records.
+AuthnãoaprovaledgerMember: workerfuturovalidará propósito confirmado real/lease/
+nonce/namespace/lifecycle soblocks antesefeito. GatewayMembersSEM DI, captura/
+confereop/seleção/hash/prazo/deepfreeze/fail503. CustodySQL compartilhado preserva
+StaffDirv1; SQLfailurepredicate mantémcodes/causewalk. SQL208/1009 foco6/36,
+HTTP137/536, Core/4gateways34/168, reviewindependente limpo; semDDL/envio/job/
+V2/cutover. Review0312resolvidos porGHTypes46658085737 aprendizagem+identidade
+verdes; financeiro e interfaces também aprovados: quatro lanes concluídas. Fixisoladob8a617 integrado com
+Morada1bf25a/24d5 semconflito, publicado75e0452e3 (SQL46658085745/SSH46658085995
+verdes). Authd560SUCCESS97526526 contémstaff7ac/history5b16 (ancestralidade
+verificada); NÃO contémnovosDirectory/Lifecycle. Próximo ledger/worker de
+broadcasts, efeitos/licença/V2/UX/corte; P102/021001 abertos. WIPantigo/P104
+preservados; novoSHAremoto aguardaráchecks.
+
 **P1-02 ativa: correção da qualificação de tipos do diretório.**
 fbeeSQL46652645819/interfaces46652645587/SSH46652645470 aprovados; tipos
 46652645544 reprovam sófixtures: cursorarraypodeundefined noAuth(142660634844) e

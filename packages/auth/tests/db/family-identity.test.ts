@@ -25,7 +25,10 @@ import {
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
-import { canonicalHistoryIdentityRecords } from '@sistemazero/core/learning-identity'
+import {
+  canonicalConversationDeliveryLifecycle,
+  canonicalHistoryIdentityRecords,
+} from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
 import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staff'
@@ -44,6 +47,7 @@ import { ParentProfileDetailsService } from '../../src/application/guardians/par
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { InspectHistoryIdentitiesService } from '../../src/application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
@@ -66,6 +70,7 @@ import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
+import { DrizzleConversationDeliveryLifecycleRepository } from '../../src/infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
 import {
   createDbConnection,
   type DbConnection,
@@ -115,6 +120,7 @@ import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
 import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-policies.routes'
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
+import { conversationDeliveryLifecycleRoutes } from '../../src/interfaces/http/routes/conversation-delivery-lifecycle.routes'
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 import { historyIdentityInspectionRoutes } from '../../src/interfaces/http/routes/history-identity-inspection.routes'
@@ -601,6 +607,269 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         return result.body
       })
       .use(staffRecipientDirectoryRoutes({ service, internalToken: undefined }))
+    expect(
+      (
+        await unconfigured.handle(
+          new Request(url, { method: 'POST', headers, body: JSON.stringify(request) }),
+        )
+      ).status,
+    ).toBe(401)
+  })
+
+  test('estado de destinatários para entregas conserva criança com criador bloqueado e só fatos mínimos sem sessão de pessoa', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      repo = new DrizzleConversationDeliveryLifecycleRepository(current().db, () => now),
+      request = {
+        purpose: 'conversation_delivery' as const,
+        operationId: randomUUID(),
+        profileIds: [home.profileId],
+      }
+    await current()
+      .db.update(users)
+      .set({ status: 'blocked' })
+      .where(eq(users.id, home.principalId))
+    await current()
+      .db.update(profiles)
+      .set({
+        name: 'Nome privado da criança',
+        publicNickname: 'Apelido privado para este propósito',
+      })
+      .where(eq(profiles.id, home.profileId))
+    const result = await repo.read(request)
+    expect(result).toMatchObject({
+      request,
+      records: [
+        {
+          profileId: home.profileId,
+          profile: {
+            creatorAccountSnapshotId: home.principalId,
+            status: 'active',
+            admissionState: 'ready',
+            custody: { kind: 'family_account', familyId: home.family.id },
+          },
+        },
+      ],
+      checkedAt: now.toISOString(),
+      validUntil: new Date(now.getTime() + 2000).toISOString(),
+    })
+    expect(result.records[0]?.profile?.creatorAccountSnapshotId).not.toBe(guest.userId)
+    for (const secret of [
+      'Nome privado',
+      'Apelido privado',
+      'displayName',
+      'birthDate',
+      'email',
+      'sessionId',
+      'actorId',
+      'payer',
+    ])
+      expect(JSON.stringify(result).includes(secret)).toBe(false)
+    expect(result.snapshotHash).toBe(sha256Hex(canonicalConversationDeliveryLifecycle(result)))
+  })
+
+  test('estado de destinatários para entregas mantém ordem, ausência, archived, pending e µs sem adotar conta UUIDigual', async () => {
+    const creator = randomUUID(),
+      shared = await newUser(),
+      parent = await newUser(),
+      other = await legacyProfile(parent),
+      missing = randomUUID(),
+      repo = new DrizzleConversationDeliveryLifecycleRepository(current().db, () => now),
+      exact = '2026-11-29T12:00:00.123456Z'
+    await legacyProfile(creator, shared)
+    await current()
+      .sql`update auth.profiles set status='archived',admission_state='pending',created_at=${exact} where id=${shared}`
+    const result = await repo.read({
+      purpose: 'conversation_delivery',
+      operationId: randomUUID(),
+      profileIds: [missing, shared, other],
+    })
+    expect(result.records.map((row) => row.profileId)).toEqual([missing, shared, other])
+    expect(result.records[0]).toEqual({ profileId: missing, profile: null })
+    expect(result.records[1]?.profile).toMatchObject({
+      profileId: shared,
+      creatorAccountSnapshotId: creator,
+      status: 'archived',
+      admissionState: 'pending',
+      createdAt: exact,
+      custody: null,
+    })
+    expect(result.records[2]?.profile?.creatorAccountSnapshotId).toBe(parent)
+  })
+
+  test('estado de destinatários para entregas aceita cinquenta IDs, distingue operação e não escreve perfil', async () => {
+    const home = await household(),
+      ids = [home.profileId, ...Array.from({ length: 49 }, () => randomUUID())],
+      request = {
+        purpose: 'conversation_delivery' as const,
+        operationId: randomUUID(),
+        profileIds: ids,
+      },
+      repo = new DrizzleConversationDeliveryLifecycleRepository(current().db, () => now),
+      before = await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
+      first = await repo.read(request),
+      second = await repo.read({ ...request, operationId: randomUUID() })
+    expect(first.records).toHaveLength(50)
+    expect(first.records.filter((row) => row.profile === null)).toHaveLength(49)
+    expect(first.snapshotHash).not.toBe(second.snapshotHash)
+    expect(second.records).toEqual(first.records)
+    expect(
+      await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
+    ).toEqual(before)
+  })
+
+  test('estado de destinatários para entregas compartilha custódia sem mudar fatos ou hash do diretório da equipe', async () => {
+    const home = await household(),
+      staff = await staffConversationFixture(),
+      legacy = await legacyProfile(home.principalId),
+      provisional = await legacyProfile(home.principalId),
+      recovery = await legacyProfile(home.principalId),
+      institutionId = randomUUID(),
+      registrationId = randomUUID(),
+      caseId = randomUUID(),
+      profileIds = [home.profileId, legacy, provisional, recovery],
+      staffRepo = new DrizzleStaffRecipientDirectoryRepository(current().db, () => now),
+      staffRequest = { actor: staff.actor, query: { kind: 'select' as const, profileIds } }
+    await current()
+      .db.update(profiles)
+      .set({
+        custodyKind: 'institutional_provisional',
+        custodyInstitutionId: institutionId,
+        custodyRegistrationId: registrationId,
+      })
+      .where(eq(profiles.id, provisional))
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: 'recovery_pending', recoveryCaseId: caseId })
+      .where(eq(profiles.id, recovery))
+    const before = await staffRepo.read(staffRequest),
+      facts = await new DrizzleConversationDeliveryLifecycleRepository(
+        current().db,
+        () => now,
+      ).read({ purpose: 'conversation_delivery', operationId: randomUUID(), profileIds }),
+      after = await staffRepo.read(staffRequest)
+    expect(facts.records.map((row) => row.profile?.custody)).toEqual([
+      { kind: 'family_account', familyId: home.family.id },
+      null,
+      { kind: 'institutional_provisional', institutionId, registrationId },
+      { kind: 'recovery_pending', recoveryCaseId: caseId },
+    ])
+    expect(after).toEqual(before)
+  })
+
+  test('estado de destinatários para entregas não retorna consulta vencida e traduz timeout SQL real em indisponibilidade', async () => {
+    const request = {
+      purpose: 'conversation_delivery' as const,
+      operationId: randomUUID(),
+      profileIds: [randomUUID()],
+    }
+    for (const end of [now.getTime() + 2000, now.getTime() - 1, Number.NaN]) {
+      let calls = 0
+      const repo = new DrizzleConversationDeliveryLifecycleRepository(
+        current().db,
+        () => new Date(++calls < 4 ? now.getTime() : end),
+      )
+      expect(await rejectionOf(() => repo.read(request))).toMatchObject({
+        code: 'CONVERSATION_DELIVERY_LIFECYCLE_UNAVAILABLE',
+      })
+    }
+    const entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      holder = current().db.transaction(async (tx) => {
+        await tx.execute(sql`lock table auth.profiles in access exclusive mode`)
+        entered.resolve()
+        await release.promise
+      })
+    await entered.promise
+    let calls = 0
+    try {
+      const repo = new DrizzleConversationDeliveryLifecycleRepository(
+        current().db,
+        () => new Date(now.getTime() + (++calls < 3 ? 0 : 1900)),
+      )
+      expect(await rejectionOf(() => repo.read(request))).toMatchObject({
+        code: 'CONVERSATION_DELIVERY_LIFECYCLE_UNAVAILABLE',
+      })
+    } finally {
+      release.resolve()
+      await holder
+    }
+  })
+
+  test('estado de destinatários para entregas tem rota privada com propósito fechado sem ator ou flags de exceção', async () => {
+    const request = {
+        purpose: 'conversation_delivery',
+        operationId: randomUUID(),
+        profileIds: [randomUUID()],
+      },
+      service = new ReadConversationDeliveryLifecycleService(
+        new DrizzleConversationDeliveryLifecycleRepository(current().db, () => now),
+      ),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          conversationDeliveryLifecycleRoutes({
+            service,
+            internalToken: 'delivery-lifecycle-test-token',
+          }),
+        ),
+      url = 'http://localhost/auth/internal/conversation-delivery-lifecycle',
+      headers = {
+        'content-type': 'application/json',
+        'x-internal-token': 'delivery-lifecycle-test-token',
+      }
+    for (const supplied of [
+      { 'content-type': 'application/json' },
+      { ...headers, authorization: 'Bearer browser' },
+      { ...headers, 'x-auth-user-id': randomUUID() },
+    ])
+      expect(
+        (
+          await app.handle(
+            new Request(url, { method: 'POST', headers: supplied, body: JSON.stringify(request) }),
+          )
+        ).status,
+      ).toBe(401)
+    const accepted = await app.handle(
+      new Request(url, { method: 'POST', headers, body: JSON.stringify(request) }),
+    )
+    expect(accepted.status).toBe(200)
+    expect(accepted.headers.get('cache-control')).toBe('private, no-store')
+    expect(await accepted.json()).toMatchObject({
+      request,
+      records: [{ profileId: request.profileIds[0], profile: null }],
+    })
+    for (const change of [
+      { purpose: 'study' },
+      { actor: { userId: randomUUID(), sessionId: randomUUID() } },
+      { allowDeleted: true },
+    ])
+      expect(
+        (
+          await app.handle(
+            new Request(url, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({ ...request, ...change }),
+            }),
+          )
+        ).status,
+      ).toBe(400)
+    const unconfigured = new Elysia()
+      .onError(({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+      .use(conversationDeliveryLifecycleRoutes({ service, internalToken: undefined }))
     expect(
       (
         await unconfigured.handle(

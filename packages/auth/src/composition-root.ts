@@ -27,6 +27,7 @@ import { ImpersonationSessionValidator } from './application/impersonation/imper
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
 import { InspectHistoryIdentitiesService } from './application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
+import { ReadConversationDeliveryLifecycleService } from './application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
@@ -80,6 +81,7 @@ import { DrizzleAuditLogRepository } from './infrastructure/persistence/drizzle/
 import { DrizzleBrowserSessionRepository } from './infrastructure/persistence/drizzle/browser-session.repository'
 import { DrizzleConsentRepository } from './infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from './infrastructure/persistence/drizzle/consent-policy.repository'
+import { DrizzleConversationDeliveryLifecycleRepository } from './infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
@@ -499,6 +501,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     staffRecipientDirectory: new ReadStaffRecipientDirectoryService(
       new DrizzleStaffRecipientDirectoryRepository(db, () => new Date()),
+    ),
+    conversationDeliveryLifecycle: new ReadConversationDeliveryLifecycleService(
+      new DrizzleConversationDeliveryLifecycleRepository(db, () => new Date()),
     ),
     historyIdentityInspection: new InspectHistoryIdentitiesService(
       new DrizzleHistoryIdentityInspectionRepository(db, () => new Date()),

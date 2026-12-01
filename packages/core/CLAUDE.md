@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## P1-02: fatos de ciclo dos destinatários para jobs (01/12/2026)
+
+Core/learning-identity exporta conversation-delivery-lifecycle: purpose literal,
+operationId/1..50IDs únicos, ordem/ausência e origem/status/admission/versão/UTC6/
+custodyNULL mínimos, sem pessoa/SID/nome ouboolautorização. Framelease<=2s e
+documento canônico request+records; fatos NÃO aprovamjob/existêncialedger/licença.
+WorkerMembers deverá validar propósito confirmado real antesefeito. Contrato3/19
+gateway5/16, regressãoCore/4gateways34/168; AuthSQL208/1009 eHTTP137/536, review
+independente limpo. SemDDL/DI operacional doconsumidor; produtor temDI noAuth.
+Guia ciclo-destinatarios-jobs.md, P102/021001 abertos.
+
 ## P1-02: fonte atual de destinatários (01/12/2026)
 
 Core/staff exporta recipient-directory: search literal/cursorUUID/limit1..100 e

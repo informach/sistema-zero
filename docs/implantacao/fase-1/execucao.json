@@ -165,9 +165,18 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_delivery_current_lifecycle_source_prepared",
+          "authSql": "208pass/0fail/1009asserts; new6/36",
+          "authHttp": "137pass/0fail/536asserts; includes server registration and purpose-specific503",
+          "coreAndGateway": "34pass/0fail/168asserts in8files; new Core3/19 and gateway5/16",
+          "review": "Independent review clean; review031 prior fixture fixes confirmed in corrected learning/identity lanes46658085737, interfaces still running in query",
+          "guide": "docs/implantacao/fase-1/ciclo-destinatarios-jobs.md",
+          "scope": "Minimal actual current profile lifecycle facts for explicit conversation_delivery operation and ordered unique1..50 profile IDs, with absent/archived/pending states intact and exact SQL origin/custody/timestamps. No user/session/name or authorization booleans. Auth private token-required no-Bearer/no-xauth/no-store producer with real DI, RR readonly, at most2s lease/final guard, request+records digest and own503. Does not approve that a Members job exists: future worker must validate actual persisted accepted purpose/lease/nonce/namespace/lifecycle before effects. Pure custody projection shared without changing staff directory v1; exact prior SQL timeout code/cause classifier shared while preserving per-purpose errors. Members gateway/capture verifies operation/selection/hash/window and freezes facts, no consumer DI until actual producer deployment. No DDL/operational queue/messages/materialization/cutover; broadcasts/worker/effects/license/V2/UX and P1-02/021001 remain open. New commit remote qualification pending."
+        },
+        {
           "kind": "staff_directory_test_type_qualification_fix",
           "failedRun": 46652645544,
-          "findings": ".compozy/tasks/fase1-familias/reviews-031; 2 pending remote type confirmation",
+          "findings": ".compozy/tasks/fase1-familias/reviews-031; 2 resolved; corrected learning/identity lanes passed46658085737; interfaces still running at query",
           "focused": "Auth SQL search1/7; directory gateway6/19 within11/35 with local worker source gateway",
           "scope": "Explicitly validate expected cursor array element; fixture satisfies actual Core record contract instead of widening enum strings. No production behavior/contract relaxation or cast. SQL46652645819, interfaces46652645587 and SSH46652645470 passed for fbee; corrected type run pending. Worker lifecycle source WIP remains local, not part of isolated fix. P1-02/021001 open."
         },

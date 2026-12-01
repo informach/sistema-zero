@@ -25,6 +25,7 @@ import { CreateImpersonationTokenService } from '../../src/application/impersona
 import { ExchangeImpersonationTokenService } from '../../src/application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
@@ -52,6 +53,7 @@ import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { RegisterService } from '../../src/application/register/register.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import type { AccessIdentityRepository } from '../../src/domain/ports/access-identity-repository.port'
+import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/profile/conversation-delivery-lifecycle.errors'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
@@ -88,6 +90,7 @@ function buildApp(
     ready?: boolean
     journeyReady?: boolean
     staffRecipientDirectory?: ReadStaffRecipientDirectoryService
+    conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -277,6 +280,7 @@ function buildApp(
   }
   const app = createServer({
     staffRecipientDirectory: opts.staffRecipientDirectory,
+    conversationDeliveryLifecycle: opts.conversationDeliveryLifecycle,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
       publish: unexpectedAssuranceCall,
@@ -3944,6 +3948,32 @@ test('diretório atual da equipe está registrado no servidor com origem privada
   expect((await app.handle(post(path, { ...body, privileged: true }, headers))).status).toBe(400)
   expect(calls).toBe(0)
   expect((await app.handle(post(path, body, headers))).status).toBe(403)
+  expect(calls).toBe(1)
+})
+
+test('estado de destinatários para entregas está registrado no servidor e traduz falha sem conferir aprovação de job', async () => {
+  let calls = 0
+  const service = new ReadConversationDeliveryLifecycleService({
+      read: async () => {
+        calls++
+        throw new ConversationDeliveryLifecycleUnavailableError()
+      },
+    }),
+    { app } = buildApp({ conversationDeliveryLifecycle: service }),
+    path = '/auth/internal/conversation-delivery-lifecycle',
+    body = {
+      purpose: 'conversation_delivery',
+      operationId: randomUUID(),
+      profileIds: [randomUUID()],
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, authorization: 'Bearer browser' }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, allowDeleted: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  expect((await app.handle(post(path, body, headers))).status).toBe(503)
   expect(calls).toBe(1)
 })
 

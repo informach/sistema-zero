@@ -27,6 +27,7 @@ import type { ExchangeImpersonationTokenService } from '../../application/impers
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
 import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
+import type { ReadConversationDeliveryLifecycleService } from '../../application/internal/read-conversation-delivery-lifecycle.service'
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
@@ -62,6 +63,7 @@ import { authRoutes } from './routes/auth.routes'
 import { browserRoutes } from './routes/browser.routes'
 import { consentPoliciesRoutes } from './routes/consent-policies.routes'
 import { consentStateRoutes } from './routes/consent-state.routes'
+import { conversationDeliveryLifecycleRoutes } from './routes/conversation-delivery-lifecycle.routes'
 import { desktopRoutes } from './routes/desktop.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianshipPolicyRoutes } from './routes/guardianship-policy.routes'
@@ -83,6 +85,7 @@ export interface HttpDeps {
   learnerStorage?: ReadLearnerStorageService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
+  conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   historyIdentityInspection?: InspectHistoryIdentitiesService
   guardianshipPolicies?: GuardianshipPolicyService
   assurance?: AssuranceService
@@ -289,6 +292,14 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.conversationDeliveryLifecycle
+        ? conversationDeliveryLifecycleRoutes({
+            service: deps.conversationDeliveryLifecycle,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
     .use(
       deps.staffRecipientDirectory
         ? staffRecipientDirectoryRoutes({

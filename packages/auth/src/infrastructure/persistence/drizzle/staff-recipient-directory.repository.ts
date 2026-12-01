@@ -12,6 +12,7 @@ import { sql } from 'drizzle-orm'
 import type { StaffRecipientDirectoryRepository } from '../../../domain/ports/staff-recipient-directory.port'
 import { StaffAuthorityUnavailableError } from '../../../domain/staff/staff-authority.errors'
 import type { Database } from './db'
+import { learnerProfileCustodySql } from './learner-profile-custody'
 import { familyAccounts, profiles } from './schema'
 import { readCurrentStaffSession, throwStaffAuthoritySqlError } from './staff-session-state'
 
@@ -54,9 +55,7 @@ export class DrizzleStaffRecipientDirectoryRepository implements StaffRecipientD
           'profileId',p.id,'creatorAccountSnapshotId',p.account_user_id,'displayName',coalesce(p.public_nickname,'Criador(a)'),
           'status',p.status,'admissionState',p.admission_state,'detailsVersion',p.details_version,
           'createdAt',to_char(p.created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),
-          'custody',case p.custody_kind when 'family_account' then jsonb_build_object('kind',p.custody_kind,'familyId',p.family_id)
-            when 'institutional_provisional' then jsonb_build_object('kind',p.custody_kind,'institutionId',p.custody_institution_id,'registrationId',p.custody_registration_id)
-            when 'recovery_pending' then jsonb_build_object('kind',p.custody_kind,'recoveryCaseId',p.recovery_case_id) else null end,
+          'custody',${learnerProfileCustodySql()},
           'familyState',f.state
         ) end`,
             query = request.query
