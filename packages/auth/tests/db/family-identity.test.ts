@@ -6,6 +6,10 @@ import {
   AdultRemovalPreflightSchema,
   canonicalAdultRemovalPreflight,
 } from '@sistemazero/core/account-removal'
+import {
+  AdultRemovalAdminPreflightSchema,
+  AdultRemovalAdminStatusSchema,
+} from '@sistemazero/core/account-removal/admin'
 import { DetachAdultAuthRequestSchema } from '@sistemazero/core/account-removal/auth-detachment'
 import {
   ADULT_REMOVAL_DRAFT_RETENTION_MS,
@@ -80,6 +84,7 @@ import { GuardianInvitationService } from '../../src/application/guardians/guard
 import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { AdultRemovalCaseService } from '../../src/application/internal/adult-removal-case.service'
+import { AdultRemovalOperationService } from '../../src/application/internal/adult-removal-operation.service'
 import { AdultRemovalOrchestratorService } from '../../src/application/internal/adult-removal-orchestrator.service'
 import { InspectHistoryIdentitiesService } from '../../src/application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
@@ -194,6 +199,7 @@ import { createBunPasswordHasher } from '../../src/infrastructure/security/bun-p
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
+import { adultRemovalAdminRoutes } from '../../src/interfaces/http/routes/adult-removal-admin.routes'
 import { adultRemovalCaseRoutes } from '../../src/interfaces/http/routes/adult-removal-case.routes'
 import { adultRemovalPreflightRoutes } from '../../src/interfaces/http/routes/adult-removal-preflight.routes'
 import { adultRemovalPurposeRoutes } from '../../src/interfaces/http/routes/adult-removal-purpose.routes'
@@ -1310,6 +1316,61 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
     ).toHaveLength(1)
+  })
+
+  test('painel V2 informa execução pausada antes e depois da confirmação, sem executar remoção', async () => {
+    const f = await removalConfirmationFixture(),
+      routes = new Elysia().use(
+        adultRemovalAdminRoutes({
+          preflight: new ReadAdultRemovalPreflightService(
+            new DrizzleAdultRemovalPreflightRepository(current().db, () => now),
+          ),
+          cases: new AdultRemovalCaseService(f.repo),
+          operations: new AdultRemovalOperationService(f.operations),
+          finalizations: new DrizzleAdultRemovalFinalizationRepository(current().db, () => now),
+          executionState: 'paused',
+          internalToken: 'adult-removal-admin-test-token',
+        }),
+      ),
+      headers = {
+        'content-type': 'application/json',
+        'x-internal-token': 'adult-removal-admin-test-token',
+        'x-auth-user-id': f.confirmation.actor.userId,
+        'x-auth-regular-session-id': f.confirmation.actor.sessionId,
+      },
+      send = (path: string, body?: unknown) =>
+        routes.handle(
+          new Request(`http://auth.test/auth/admin/adult-removal${path}`, {
+            method: body ? 'POST' : 'GET',
+            headers,
+            ...(body ? { body: JSON.stringify(body) } : {}),
+          }),
+        ),
+      target = f.confirmation.command.target.accountId,
+      preflight = await send('/preflight', { accountId: target })
+    expect(preflight.status).toBe(200)
+    const before = AdultRemovalAdminPreflightSchema.parse(await preflight.json())
+    expect(before.executionState).toBe('paused')
+    expect(before.preflight.facts.account?.accountId).toBe(target)
+    const command = f.confirmation.command
+    const confirmed = await send('/operations', {
+      operationId: command.operationId,
+      caseId: command.caseId,
+      accountId: target,
+      expectedCaptureHash: command.expectedCaptureHash,
+      expectedScopeHash: command.expectedScopeHash,
+      reason: command.reason,
+    })
+    expect(confirmed.status).toBe(200)
+    const response = await send(`/operations/${command.operationId}`)
+    expect(response.status).toBe(200)
+    const after = AdultRemovalAdminStatusSchema.parse(await response.json())
+    expect(after.executionState).toBe('paused')
+    expect(after.operation.target.accountId).toBe(target)
+    expect(after.finalization).toBeNull()
+    expect((await current().db.select().from(users).where(eq(users.id, target)))[0]?.status).toBe(
+      'blocked',
+    )
   })
 
   test('orquestrador da remoção V2 não finaliza com um par fora do ar e completa quando ele volta', async () => {

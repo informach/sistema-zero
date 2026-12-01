@@ -1,5 +1,10 @@
 'use client'
 
+import {
+  AdultRemovalAdminPreflightSchema,
+  AdultRemovalAdminStatusSchema,
+  type AdultRemovalExecutionState,
+} from '@sistemazero/core/account-removal/admin'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Textarea } from '@sistemazero/ui/textarea'
@@ -31,16 +36,17 @@ type CaseReceipt = {
   expiresAt: string
   counts: Counts
 }
-type OperationStatus = {
-  operation: { operationId: string; confirmedAt: string }
-  finalization: { finalizedAt: string } | null
-}
 type Step =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
-  | { kind: 'review'; preflight: Preflight }
-  | { kind: 'case'; receipt: CaseReceipt }
-  | { kind: 'running'; operationId: string; finalizedAt: string | null }
+  | { kind: 'review'; preflight: Preflight; executionState: AdultRemovalExecutionState }
+  | { kind: 'case'; receipt: CaseReceipt; executionState: AdultRemovalExecutionState }
+  | {
+      kind: 'running'
+      operationId: string
+      finalizedAt: string | null
+      executionState: AdultRemovalExecutionState | null
+    }
 
 const COUNT_LABELS: [keyof Counts, string][] = [
   ['profiles', 'Perfis de criança que ficam (não são apagados)'],
@@ -74,8 +80,16 @@ export function AdultRemovalDialog({
     if (!account) return
     let alive = true
     setStep({ kind: 'loading' })
-    apiSend<Preflight>(path, 'POST', { action: 'preflight' })
-      .then((preflight) => alive && setStep({ kind: 'review', preflight }))
+    apiSend<unknown>(path, 'POST', { action: 'preflight' })
+      .then((result) => {
+        const view = AdultRemovalAdminPreflightSchema.parse(result)
+        if (alive)
+          setStep({
+            kind: 'review',
+            preflight: view.preflight,
+            executionState: view.executionState,
+          })
+      })
       .catch(
         (err: ApiError) =>
           alive &&
@@ -86,7 +100,7 @@ export function AdultRemovalDialog({
     }
   }, [account, path])
 
-  async function capture(preflight: Preflight) {
+  async function capture(preflight: Preflight, executionState: AdultRemovalExecutionState) {
     const accountFacts = preflight.facts.account
     if (!accountFacts) return
     setBusy(true)
@@ -98,7 +112,7 @@ export function AdultRemovalDialog({
         expectedAccountCreatedAt: accountFacts.createdAt,
         reason: reason.trim(),
       })
-      setStep({ kind: 'case', receipt })
+      setStep({ kind: 'case', receipt, executionState })
     } catch (err) {
       toast.error((err as ApiError).message ?? 'A análise não foi registrada.')
     } finally {
@@ -116,7 +130,13 @@ export function AdultRemovalDialog({
         expectedScopeHash: receipt.scopeHash,
         reason: reason.trim(),
       })
-      setStep({ kind: 'running', operationId: ids.operationId, finalizedAt: null })
+      setStep({
+        kind: 'running',
+        operationId: ids.operationId,
+        finalizedAt: null,
+        executionState: null,
+      })
+      await refresh(ids.operationId)
     } catch (err) {
       toast.error((err as ApiError).message ?? 'A remoção não foi confirmada.')
     } finally {
@@ -126,11 +146,14 @@ export function AdultRemovalDialog({
   async function refresh(operationId: string) {
     setBusy(true)
     try {
-      const status = await apiGet<OperationStatus>(`${path}?operationId=${operationId}`)
+      const status = AdultRemovalAdminStatusSchema.parse(
+        await apiGet<unknown>(`${path}?operationId=${operationId}`),
+      )
       setStep({
         kind: 'running',
         operationId,
         finalizedAt: status.finalization?.finalizedAt ?? null,
+        executionState: status.executionState,
       })
     } catch (err) {
       toast.error((err as ApiError).message ?? 'Não foi possível conferir agora.')
@@ -169,7 +192,7 @@ export function AdultRemovalDialog({
               <ReasonField value={reason} onChange={setReason} />
             )}
             <Button
-              onClick={() => capture(step.preflight)}
+              onClick={() => capture(step.preflight, step.executionState)}
               disabled={busy || !reasonOk || step.preflight.facts.account === null}
             >
               Registrar a análise
@@ -179,8 +202,11 @@ export function AdultRemovalDialog({
         {step.kind === 'case' && (
           <>
             <p>
-              Análise registrada. Ao confirmar, a conta é bloqueada na hora e os serviços apagam os
-              dados desta pessoa. <strong>Não dá para desfazer.</strong>
+              Análise registrada. Ao confirmar, a conta é bloqueada imediatamente.
+              {step.executionState === 'paused'
+                ? ' A execução automática está pausada; o pedido de remoção ficará pendente de liberação operacional.'
+                : ' A execução automática está habilitada; a remoção depende da confirmação dos serviços.'}{' '}
+              <strong>O bloqueio confirmado não pode ser desfeito por esta tela.</strong>
             </p>
             <p>A análise vale até {new Date(step.receipt.expiresAt).toLocaleString('pt-BR')}.</p>
             <Button
@@ -188,7 +214,7 @@ export function AdultRemovalDialog({
               onClick={() => confirm(step.receipt)}
               disabled={busy || !reasonOk}
             >
-              Confirmar a remoção
+              Confirmar e bloquear a conta
             </Button>
           </>
         )}
@@ -201,8 +227,12 @@ export function AdultRemovalDialog({
           ) : (
             <>
               <p>
-                Remoção confirmada. A conta está bloqueada e os serviços estão apagando os dados.
-                Isso pode levar alguns minutos.
+                Pedido confirmado. A conta está bloqueada.
+                {step.executionState === 'paused'
+                  ? ' A execução automática está pausada; a remoção permanece pendente.'
+                  : step.executionState === 'enabled'
+                    ? ' A execução automática está habilitada; aguardamos a confirmação dos serviços.'
+                    : ' Não foi possível conferir o estado da execução. Consulte novamente.'}
               </p>
               <Button variant="outline" onClick={() => refresh(step.operationId)} disabled={busy}>
                 Conferir agora

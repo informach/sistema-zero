@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Remoção adulta V2: confirmação não equivale à execução
+
+Preflight e acompanhamento usam Core/account-removal/admin; execução vem do
+worker composto no Auth (paused/enabled), não de configuração do BFF. Explicar
+bloqueio imediato antes de confirmar, sem prometer prazo de limpeza. BFF
+correlaciona alvo/caso/operação e canonicaliza IDs com IdentityUuidSchema;
+private,no-store também nos erros. AuthSQL4/30, HTTP143/592 e BFF5/31;
+047002 corrigida,047001durabilidade e046 continuam abertas. Não habilitar
+remoção automática por esta entrega nem presumir rollout.
+
 ## Direitos de acesso (P1-03, 01/12/2026)
 
 `/admin/membros/direitos` (aba Direitos em Alunos, só no Kids): consulta do perfil, conferência da

@@ -1,3 +1,8 @@
+import {
+  AdultRemovalAdminPreflightSchema,
+  AdultRemovalAdminStatusSchema,
+  type AdultRemovalExecutionState,
+} from '@sistemazero/core/account-removal/admin'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { REGULAR_SESSION_HEADER } from '@sistemazero/core/security'
@@ -61,6 +66,7 @@ export function adultRemovalAdminRoutes(deps: {
   cases: AdultRemovalCaseService
   operations: AdultRemovalOperationService
   finalizations: Pick<DrizzleAdultRemovalFinalizationRepository, 'read'>
+  executionState: AdultRemovalExecutionState
   internalToken: string | undefined
 }) {
   return new Elysia({ prefix: '/auth/admin/adult-removal' })
@@ -70,19 +76,22 @@ export function adultRemovalAdminRoutes(deps: {
     })
     .post(
       '/preflight',
-      ({ headers, body }) =>
-        deps.preflight.execute({
-          purpose: 'adult_removal_preflight',
-          actor: ownRegularActor(headers),
-          target: { kind: 'adult_account', accountId: body.accountId },
-          limit: 100,
-          cursors: {
-            profiles: null,
-            guardianships: null,
-            financialFamilies: null,
-            memberships: null,
-            adultInstitutionLinks: null,
-          },
+      async ({ headers, body }) =>
+        AdultRemovalAdminPreflightSchema.parse({
+          executionState: deps.executionState,
+          preflight: await deps.preflight.execute({
+            purpose: 'adult_removal_preflight',
+            actor: ownRegularActor(headers),
+            target: { kind: 'adult_account', accountId: body.accountId },
+            limit: 100,
+            cursors: {
+              profiles: null,
+              guardianships: null,
+              financialFamilies: null,
+              memberships: null,
+              adultInstitutionLinks: null,
+            },
+          }),
         }),
       { body: PreflightBody },
     )
@@ -146,7 +155,11 @@ export function adultRemovalAdminRoutes(deps: {
           actor: ownRegularActor(headers),
           operationId: params.id,
         })
-        return { operation, finalization: await deps.finalizations.read(params.id) }
+        return AdultRemovalAdminStatusSchema.parse({
+          operation,
+          finalization: await deps.finalizations.read(params.id),
+          executionState: deps.executionState,
+        })
       },
       { params: t.Object({ id: Uuid }) },
     )

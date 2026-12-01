@@ -626,6 +626,7 @@ export async function createApplication(env: Env): Promise<Application> {
       new DrizzleAdultRemovalCaseRepository(db, () => new Date()),
     ),
     adultRemovalFinalizations: new DrizzleAdultRemovalFinalizationRepository(db, () => new Date()),
+    adultRemovalExecutionState: adultRemovalWorker ? 'enabled' : 'paused',
     adultRemovalOperations: new AdultRemovalOperationService(
       new DrizzleAdultRemovalOperationRepository(db, () => new Date()),
     ),

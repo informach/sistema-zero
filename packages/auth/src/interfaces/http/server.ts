@@ -120,6 +120,7 @@ export interface HttpDeps {
   adultRemovalCases?: AdultRemovalCaseService
   adultRemovalOperations?: AdultRemovalOperationService
   adultRemovalFinalizations?: Parameters<typeof adultRemovalAdminRoutes>[0]['finalizations']
+  adultRemovalExecutionState?: Parameters<typeof adultRemovalAdminRoutes>[0]['executionState']
   adultRemovalPurpose?: ReadAdultRemovalPurposeService
   historyIdentityInspection?: InspectHistoryIdentitiesService
   guardianshipPolicies?: GuardianshipPolicyService
@@ -329,6 +330,7 @@ export function createServer(deps: HttpDeps) {
         cases: deps.adultRemovalCases,
         operations: deps.adultRemovalOperations,
         finalizations: deps.adultRemovalFinalizations,
+        executionState: deps.adultRemovalExecutionState ?? 'paused',
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
