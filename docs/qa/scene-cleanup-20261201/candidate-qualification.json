@@ -1,5 +1,5 @@
 {
-  "state": "CANDIDATE_QUALIFICATION",
+  "state": "CANDIDATE_CONSUMERS_QUALIFIED_FINAL_CI_PENDING",
   "base": "63db485727d292951e28558aabe705788960b3ce",
   "sourceManifests": 84,
   "productionManifests": 63,
@@ -24,8 +24,16 @@
     }
   },
   "browserRun": 46762226988,
-  "browser": "pending",
+  "browser": "28 retained-scene cases passed; real R2 cross-origin browser passed",
   "liveR2Probe": 46760035873,
   "courseDataWrites": 0,
-  "heavyLocalProcesses": 0
+  "heavyLocalProcesses": 0,
+  "liveR2BrowserRun": 46764390386,
+  "liveR2Browser": "BOTH_ORIGINS_AND_REPEAT_CACHE_PASSED",
+  "temporaryR2SecretDeleted": true,
+  "kidsRun": 46768137826,
+  "kidsTypes": "passed",
+  "kidsTests": 1723,
+  "kidsAssertions": 9659,
+  "kidsStyle": "passed"
 }

@@ -30,3 +30,12 @@ foi interrompida e não qualifica nada. Provas válidas usam bun test --cwd com
 caminhos de arquivo explícitos, em processos seriais. Fixtures familiares e
 transporte25/238 passaram. Revisão final somente leitura sem achado material.
 Nova checagem completa de tipos e CI ainda necessária para este SHA.
+
+Conciliação posterior: origin/staging publicouPR314/611f1a1d7 durante a revisão,
+com ajustes nos mesmos arquivos. Foram preservados os quatro casos genéricos
+portados pela outra frente (escolhas/impulso, barra/score, velocidade e tamanho
+de toque), as duas direções de coordinates, todas as categorias de portas e
+os29 negativos desta coordenação. Motor une guarda de tipo sem cast, valor
+aplicado e Desfazer fechado/aberto. Somente scaffolds sem uso foram retirados.
+Os três arquivos afetados passaram123/435; conjunto final263/1117. O histórico
+e os documentos de qualificação externos foram preservados na integração.

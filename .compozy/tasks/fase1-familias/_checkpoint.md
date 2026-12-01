@@ -1,5 +1,12 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — conciliação com PR314 da frente de cenas.**
+Publicação concorrente611f1a1d7 preservada por merge, sem force-push. Nos três
+conflitos foram mantidos quatro casos genéricos portados pela outra frente,
+SCENE_PORTS/coordinates nas duas direções, Desfazer antes/depois com tipo
+validado e29negativos. Três arquivos123/435 passaram; conjunto263/1117.
+Documentos/evidências externos preservados. NovoCI ainda obrigatório.
+
 **01/12 — regressões da integração de cenas ajustadas.**
 Tipos-e501: Admin agora conclui sem OOM; interfaces falhou somente em fixtures
 novas e positivos antigos com IDs retirados pela outra frente. Corrigidas

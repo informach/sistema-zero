@@ -72,8 +72,11 @@ describe('⚠️⚠️ soltar é regra da PEÇA, em toda cena (full review de 16
     if (!(distancia instanceof HTMLInputElement))
       throw new Error('O controle precisa ser um input.')
     await waitFor(() => expect(distancia.value).toBe('149'))
+    expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveProperty('disabled', true)
     fireEvent.change(distancia, { target: { value: '120' } })
     await waitFor(() => expect(distancia.value).toBe('120'))
-    expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveProperty('disabled', false)
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveProperty('disabled', false),
+    )
   })
 })

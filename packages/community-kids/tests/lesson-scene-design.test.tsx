@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { type InteractiveBlock, publicInteractiveBlock } from '@sistemazero/core/learning'
 import {
   castText,
@@ -1183,7 +1183,46 @@ describe('o elenco veste a cena INTEIRA, não só o texto do catálogo', () => {
 })
 
 describe('o vocabulário da bancada', () => {
-  test('o deslizante de coordenadas mantém os dois botões de passo com o salto anunciado', async () => {
+  /**
+   * A ESCOLHA existe separada da CHAVE por uma razão de acessibilidade, e ela precisa de rede
+   * própria: a migração de cinco grupos (quadro 1/2 nas duas cenas de animação, pixel×vetor, o
+   * pedaço da folha, o modo da batida e os estados do motor) não quebrou teste nenhum — ou seja,
+   * ninguém estava olhando.
+   */
+  test('⚠️⚠️ escolhas de valores NÃO usam `aria-pressed`', async () => {
+    // O contrato de acessibilidade continua nas escolhas do impulso da cena atual.
+    render(<InteractiveLessonBlock block={block('impulse')} previewContent={content('impulse')} />)
+    const inicial = await screen.findByRole('button', { name: 'Impulso 9' })
+    const alternativo = screen.getByRole('button', { name: 'Impulso 14' })
+    // Nenhum dos dois valores é "desligado": o leitor de tela anunciava "não pressionado" para a
+    // alternativa que a criança não escolheu, como se ela estivesse apagada.
+    expect(inicial.getAttribute('aria-pressed')).toBeNull()
+    expect(alternativo.getAttribute('aria-pressed')).toBeNull()
+    // Quem vale diz que vale, e só um de cada vez.
+    expect(inicial.getAttribute('aria-current')).toBe('true')
+    expect(alternativo.getAttribute('aria-current')).toBeNull()
+
+    fireEvent.click(alternativo)
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Impulso 14' }).getAttribute('aria-current')).toBe(
+        'true',
+      ),
+    )
+    expect(
+      screen.getByRole('button', { name: 'Impulso 9' }).getAttribute('aria-current'),
+    ).toBeNull()
+  })
+
+  test('⚠️⚠️ todo deslizante tem os dois botões de passo, e eles dizem o salto', async () => {
+    // A régua da casa é que toque, teclado e leitor de tela levem ao MESMO lugar. As quatorze
+    // bancadas que moravam dentro do player escreviam o deslizante à mão e não tinham nenhum.
+    render(<InteractiveLessonBlock block={block('impulse')} previewContent={content('impulse')} />)
+    // O impulso usa o mesmo controle de passos acessível das bancadas atuais.
+    expect(await screen.findByRole('button', { name: 'Aumentar Impulso do salto' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Diminuir Impulso do salto' })).toBeTruthy()
+    // O salto só entra no nome quando ele é MAIOR que o passo do deslizante ("aumentar a lupa
+    // em 1" seria ruído); na cena do endereço, onde o botão pula 20, ele entra.
+    cleanup()
     render(
       <InteractiveLessonBlock
         block={block('coordinates')}
@@ -1424,7 +1463,7 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
     }
   }
 
-  test('no catálogo atual, nenhuma porta fica sem controle', () => {
+  test('⚠️⚠️ no catálogo atual, nenhuma porta fica sem controle', () => {
     const falhas: string[] = []
     const tiposVarridos = new Set<ScenePort>()
     let portasVarridas = 0
@@ -1458,9 +1497,10 @@ describe('⚠️⚠️ toda porta da cena tem controle na BANCADA', () => {
       }
     }
     expect(falhas).toEqual([])
-    // Anti-vácuo: a varredura mediu portas de verdade, e passou pelos DOIS caminhos do contrato.
+    // O catálogo mantido oferece 13 conexões, contando as repetidas entre cenas.
+    // A varredura continua completa e passa pelos DOIS caminhos do contrato.
     expect(tiposVarridos).toEqual(new Set(SCENE_PORTS))
-    expect(portasVarridas).toBeGreaterThanOrEqual(SCENE_PORTS.length)
+    expect(portasVarridas).toBe(13)
     expect(abertasNaChegada).toBeGreaterThan(0)
     expect(fechadasComMotivo).toBeGreaterThan(0)
   })
@@ -1924,5 +1964,108 @@ describe('⚠️⚠️ consertos do review do lote 1 (Raio-X)', () => {
     fireEvent.pointerUp(origem, { pointerId: 3, button: 0, clientX: 300, clientY: 100 })
     fireEvent.click(destino)
     expect(acoes).toEqual([])
+  })
+})
+
+describe('⚠️⚠️ consertos do review do lote 4 (Raio-X): as cenas de quadro longo não parecem travadas', () => {
+  const rafOriginal = window.requestAnimationFrame
+  const cafOriginal = window.cancelAnimationFrame
+  let fila: FrameRequestCallback[] = []
+  /** O relógio do navegador na mão: cada chamada toca os quadros pedidos, a 60 Hz. */
+  const relogioManual = () => {
+    fila = []
+    window.requestAnimationFrame = (cb) => {
+      fila.push(cb)
+      return fila.length
+    }
+    window.cancelAnimationFrame = () => {}
+    let agora = 0
+    return async (quantos: number) => {
+      for (let i = 0; i < quantos; i++) {
+        agora += 1000 / 60
+        const chamados = fila.splice(0)
+        await act(async () => {
+          for (const cb of chamados) cb(agora)
+        })
+      }
+    }
+  }
+  /**
+   * ⚠️⚠️ "Menos movimento" DESLIGADO de propósito (full review de 16/09/2026): com ele o relógio anda em
+   * passos de 0,2 s e a barra não recomeça nos 33 quadros abaixo. A suíte inteira reprovava aqui quando
+   * um arquivo anterior deixava um `matchMedia` falso respondendo `true` a toda consulta.
+   */
+  const matchMediaOriginal = window.matchMedia
+  beforeEach(() => {
+    window.matchMedia = ((query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+    })) as unknown as typeof window.matchMedia
+  })
+  afterEach(() => {
+    window.requestAnimationFrame = rafOriginal
+    window.cancelAnimationFrame = cafOriginal
+    window.matchMedia = matchMediaOriginal
+  })
+  const barra = () => document.querySelector<HTMLElement>('[data-quadro-em-andamento]')
+  const largura = () => Number.parseFloat(barra()?.querySelector('div')?.style.width ?? 'NaN')
+
+  // A cena atual de pontuação segue a 1 quadro por segundo: a barra mostra o tempo em andamento.
+  test('⚠️⚠️ score: com o ▶ rodando, a faixa mostra o quadro em andamento, e ele zera no quadro', async () => {
+    // A primeira mudança do palco vinha 1,1 s depois do ▶, e o único retorno era o ícone virar ⏸.
+    const tocar = relogioManual()
+    render(<InteractiveLessonBlock block={block('score')} previewContent={content('score')} />)
+    // Parado, não há barra: ela é do tempo CORRENDO.
+    expect(barra()).toBeNull()
+    fireEvent.click(await screen.findByRole('button', { name: 'Soltar o tempo' }))
+    await tocar(31)
+    await waitFor(() => expect(barra()).not.toBeNull())
+    // ⚠️ Decorativa: quem usa leitor de tela não ouve a barra a cada fatia.
+    expect(barra()?.getAttribute('aria-hidden')).toBe('true')
+    // Meio segundo de ▶: a barra está no meio do caminho do quadro de 1 s.
+    const meio = largura()
+    expect(meio).toBeGreaterThan(30)
+    expect(meio).toBeLessThan(70)
+    // Passou do segundo: o quadro fechou e a barra recomeçou.
+    await tocar(33)
+    await waitFor(() => expect(largura()).toBeLessThan(meio))
+    // Pausado, ela sai.
+    fireEvent.click(screen.getByRole('button', { name: 'Parar o tempo' }))
+    await waitFor(() => expect(barra()).toBeNull())
+  })
+
+  test('⚠️ nas de 4 quadros por segundo em diante a barra não existe: o palco já muda à vista', async () => {
+    const tocar = relogioManual()
+    render(
+      <InteractiveLessonBlock block={block('velocity')} previewContent={content('velocity')} />,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: 'Soltar o tempo' }))
+    await tocar(20)
+    expect(screen.getByRole('button', { name: 'Parar o tempo' })).toBeTruthy()
+    expect(barra()).toBeNull()
+  })
+})
+
+describe('⚠️⚠️ consertos do review da onda B do lote 5 (G4): a prévia, o espelho e a bancada', () => {
+  const montar = (scene: SceneId) => {
+    const c = content(scene)
+    render(
+      <InteractiveLessonBlock
+        block={{ id: 'b', blockRevision: 'r', kind: 'interactive', sortOrder: 0, content: c }}
+        previewContent={c}
+      />,
+    )
+  }
+
+  test('as escolhas de NÚMERO (velocidade, recorte) têm 44 px de largura (M2)', async () => {
+    montar('impulse')
+    for (const numero of ['5', '9', '14'])
+      expect(
+        (await screen.findByRole('button', { name: `Impulso ${numero}` })).className,
+      ).toContain('min-w-11')
   })
 })

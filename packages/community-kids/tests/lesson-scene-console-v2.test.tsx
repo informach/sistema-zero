@@ -146,7 +146,7 @@ describe('o console v2: o momento, as descobertas e o pé do mundo', () => {
   })
 
   test('um valor longo na faixa é marcado (`data-medida`) para o CSS não o quebrar em três linhas', async () => {
-    // A proteção da cena atual produz "0 quadros restando", mantendo a régua genérica de largura.
+    // A proteção lê "0 quadros restando": é longa; as vidas e o quadro são valores curtos.
     const { container } = abrir(bloco({ type: 'experimentation', scene: 'invincibility' }))
     await screen.findByRole('meter')
     const longos = [...container.querySelectorAll('.sz-scene-hud-tile[data-medida="longa"]')]

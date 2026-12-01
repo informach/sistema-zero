@@ -38,7 +38,7 @@ Onda46755049086 aprovada: Arquipélago API seguido de Kids, Comunidade e Admin, 
 
 **Aceite Kids pendente por cache CORS, identificado após a implantação.** Ao abrir Meu quarto depois da Comunidade no mesmo navegador, modelos/texturas redirecionados ao R2 reaproveitaram respostas com Access-Control-Allow-Origin da Comunidade. O probe padrão falhou com TypeError; o mesmo GET com cache=no-store retornou200. Isso é diagnóstico, não a solução adotada. A correção integra a origem à query antes da assinatura e mantém estabilidade dentro de cada app, sem abrir o bucket ou alterar permissões CORS. A revisão cors=1 dos endereços autenticados invalida os302 antigos guardados no browser. Avatar usa o mesmo emissor e recebe a mesma correção.
 
-Prova inicial com o R2 real46760035873 aprovada: URLs distintas, GET200 e Allow-Origin correto para os dois domínios, Vary:Origin e nenhuma escrita. A candidata combinada com a limpeza usa a produção63db485727 como base e será qualificada por consumidores em runners separados e navegador; operador8b62abf58. Secret temporário MORADA_CORS_R2_AUTH_20261201 ativo somente para essa qualificação, com retirada pendente. Não considerar o quarto integralmente aceito antes de repetir o Kids após a correção.
+Prova inicial com o R2 real46760035873 aprovada: URLs distintas, GET200 e Allow-Origin correto para os dois domínios, Vary:Origin e nenhuma escrita. A candidata combinada com a limpeza usa a produção63db485727 como base e será qualificada por consumidores em runners separados e navegador; operador8b62abf58. Secret temporário MORADA_CORS_R2_AUTH_20261201 removido após a qualificação; credenciais permanentes preservadas. Não considerar o quarto integralmente aceito antes de repetir o Kids após a correção.
 
 ## Em andamento: limpeza de cenas
 
@@ -57,3 +57,18 @@ Tipos/suítes usam runners separados de16GB, com um compilador por runner, reduz
 Consulta readonly repetida às22:15UTC em produção e staging:297/304 cursos, zero referências aos32 IDs retirados, nenhuma mudança nos metadados/cargas comparados, nenhuma escrita e nenhuma truncagem. Produção já está no backend63db485727; staging implantada ainda é d560c24ac, embora a branch tenha avançado. Recibo local current-usage-gate.json. Sem PR/deploy desta candidata parcial e sem edição/publicação de cursos.
 
 Antes da promoção: concluir tipos/suítes dos quatro consumidores e navegador na fonte final; repetir consultas readonly com recusa de truncamento; CI integral e plano Railway; integrar o mesmo código na staging; controlador de produção e aceites. Plano específico:2026-12-01-limpeza-de-cenas.md. Dados e artefatos privados em .cache/scene-cleanup-20261201 e .cache/morada-trofeus-20261201.
+
+## Atualização: candidata integrada e bloqueio restante do CI
+
+PR312, candidata bac923e7b0ad2d968717310e1acc4b609a571253, reúne limpeza e correção CORS sobre a produção63db485727. O mesmo código já foi integrado à staging pelo PR313, merge71f5c5c716f05013baffc1b0177b7b9f383a5002; avanços posteriores da outra frente devem ser preservados. O plano Railway46764119711 passou vazio.
+
+Prova de navegador real46764390386 aprovada: Comunidade → Kids → Comunidade → Kids, cache habilitado, GET200 nos quatro acessos, conteúdo idêntico (3.588 bytes), origem correta, assinaturas distintas entre apps e estáveis no mesmo app. Nenhuma escrita no R2. O ensaio confirma a correção candidata, ainda pendente de promoção. O secret temporário foi excluído.
+
+CI canônico46764119675 bloqueado por fixtures de cenas retiradas nos testes Kids: falha em typecheck-2 e, por consequência, no build usado pelo E2E Kids; o agregado ci foi barrado pelo gate de tipos. A cobertura genérica de HUD, acessibilidade dos controles, toque e relógio está sendo migrada para cenas mantidas. Apenas testes exclusivos das cenas retiradas serão eliminados. Qualificação completa Kids46766961719 executa no GitHub: tipos, suíte e estilo. Sem processos pesados locais, reintrodução de cenas ou redução dos gates. Após a correção: novo CI integral, paridade com a staging atual, promoção canônica e repetição do aceite no navegador publicado.
+
+
+### Cobertura Kids atualizada
+
+Qualificação46768137826 aprovada: tipos Kids, suíte completa1.723 testes/9.659 asserções e estilo integral. A rodada46766961719 tinha1.722 aprovados e uma contagem antiga de conexões: agora o teste exige exatamente13, contando duplicatas entre cenas, e continua verificando todos os controles abertos/fechados e seus motivos acessíveis. Fixtures genéricos de HUD, escolha de valor, slider, indicador de tempo e tamanho de toque usam cenas mantidas. Testes exclusivos das cenas retiradas e o módulo de testes inteiramente aposentado foram removidos. Sem aliases, reabertura dos IDs antigos ou exclusões de gates.
+
+O CI integral anterior46764119675 terminou com os14 demais grupos aprovados; typecheck-2 e E2E Kids falharam pelos fixtures retirados e o agregado ci foi barrado pelo gate de tipos. A nova candidata corrige esses fixtures e precisa passar uma rodada integral nova antes da promoção. A prova CORS de navegador46764390386 passou; o aceite publicado ainda será repetido após o deploy.
