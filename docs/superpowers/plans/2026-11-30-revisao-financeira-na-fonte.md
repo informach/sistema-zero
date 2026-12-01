@@ -40,10 +40,10 @@ Checkpoint interno concluído e revisado: leitor vinculado à fonte, CAS antes/d
 
 Arquivos: `packages/members/src/domain/entitlement/financial-coverage.ts`, `financial-admin-coverage.ts`, `infrastructure/persistence/drizzle/financial-hosting-normalizer.ts`, testes unitários e SQL de normalização real.
 
-- [ ] Captura em revisão não cria janela positiva nem cauda por data monetária inventada. Capturas verificadas de outra origem/ciclo conservam sua própria autoridade. Fontes manuais/licenças não são alteradas.
-- [ ] A combinação atual falha para a fonte inteira quando há qualquer revisão. Diferenciar a captura explicitamente isolada em revisão de uma fonte estruturalmente desconhecida. Sem captura verificada independente, manter source review; com outras capturas verificadas, projetar somente suas janelas e conservar a advertência na cobertura/proveniência.
-- [ ] Não relaxar revisões de ledger, período, vínculo, auditoria ou benefício. Nova dependência do normalizador deve invalidar resultado antigo. Não alterar semântica de cancelamento e período já pago.
-- [ ] Provar avulso, múltiplos ciclos, revisão de um ciclo, restauração administrativa, concessão independente, execução atual, hash anterior e fonte sem janelas.
+- [x] Captura em revisão não cria janela positiva nem cauda por data monetária inventada. Capturas verificadas conservam sua autoridade. Fonte manual auditada permanece independente, com prazo/snapshot próprios. Fontes de licença não foram modificadas e seguem dependentes de MP-14.
+- [x] Diferenciar advertência explicitamente isolada de uma fonte estruturalmente desconhecida. Sem outra captura válida, manter source review; com outros ciclos verificados, projetar somente suas janelas e reter a advertência na cobertura/proveniência.
+- [x] Preservar revisões estruturais e semântica de cancelamento/período pago. Normalizador financeiro V2 e leitor compartilham versão/hash; política de execução V6 invalida projeções anteriores. Ausência explícita de hospedagem continua zero conhecido, mesmo com pendência monetária.
+- [x] Conferir avulso, ciclos, restauração, execução, rollback, replay e writer anterior. SQL completo Multiplayer: 159 passaram; Core/Members: 7.604 passaram/834 pulados; zero falhas. Tipos Core/Members/Multiplayer completos passaram, incluindo testes. Recibo e correções da revisão em `docs/qa/multiplayer/MP-13-revisao-por-captura-na-hospedagem.md`.
 
 ## 5. Revisão integrada da entrega
 

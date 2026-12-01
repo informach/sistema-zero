@@ -35,6 +35,24 @@ export type FinancialCoverageReviewReason =
   | 'CAPTURE_TIME_DIVERGENCE'
   | 'PURCHASE_ANCHOR_UNAVAILABLE'
   | 'ACCESS_END_OUT_OF_RANGE'
+  | 'PROVIDER_MANUAL_SETTLEMENT'
+  | 'PROVIDER_CONTESTED'
+  | 'PROVIDER_REFUND_OBSERVED'
+
+const providerReviewReasons = {
+  MANUAL_SETTLEMENT: 'PROVIDER_MANUAL_SETTLEMENT',
+  CONTESTED: 'PROVIDER_CONTESTED',
+  REFUND_OBSERVED: 'PROVIDER_REFUND_OBSERVED',
+} as const
+
+/** Only an explicitly identified capture warning can coexist with other verified captures. */
+export function isProviderFinancialCoverageReview(reason: FinancialCoverageReviewReason): boolean {
+  return (
+    reason === 'PROVIDER_MANUAL_SETTLEMENT' ||
+    reason === 'PROVIDER_CONTESTED' ||
+    reason === 'PROVIDER_REFUND_OBSERVED'
+  )
+}
 export interface FinancialCoverage {
   source: { kind: 'purchase' | 'subscription'; id: string }
   sourceVersion: number
@@ -120,6 +138,17 @@ export function normalizeFinancialCaptures(
       review('REFUND_TIME_UNAVAILABLE')
       continue
     }
+    const providerReview = capture.providerReview
+    if (
+      providerReview?.occurrences.some(
+        (item) =>
+          Date.parse(item.observedAt) > capturedAt ||
+          (item.resolution !== null && Date.parse(item.resolution.observedAt) > capturedAt),
+      )
+    ) {
+      review('CAPTURE_TIME_DIVERGENCE')
+      continue
+    }
     let startsAt: string, endsAt: string | null
     if (recurring) {
       if (capture.billingPeriod === null) {
@@ -152,6 +181,11 @@ export function normalizeFinancialCaptures(
         }
         endsAt = end.toISOString()
       }
+    }
+    const openReviews = providerReview?.occurrences.filter((item) => item.resolution === null) ?? []
+    if (openReviews.length) {
+      for (const item of openReviews) review(providerReviewReasons[item.reason])
+      continue
     }
     // Stopping renewal never clips a confirmed period. A refund affects only its real capture.
     if (

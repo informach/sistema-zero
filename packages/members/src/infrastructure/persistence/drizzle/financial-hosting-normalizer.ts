@@ -6,6 +6,7 @@ import { normalizeAdministrativeHostingSource } from '../../../domain/entitlemen
 import { normalizeEntitlementAdminTimeline } from '../../../domain/entitlement/entitlement-admin-timeline'
 import { scopeFinancialCaptures } from '../../../domain/entitlement/financial-admin-coverage'
 import { normalizeFinancialCaptures } from '../../../domain/entitlement/financial-coverage'
+import { FINANCIAL_HOSTING_NORMALIZER as normalizer } from '../../../domain/entitlement/financial-hosting-normalization'
 import { FinancialSourceConflictError } from '../../../domain/entitlement/financial-source.errors'
 import { readPurchasedHostingBenefits } from '../../../domain/entitlement/hosting-snapshot-benefits'
 import {
@@ -24,12 +25,6 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 const MAX_SOURCE_ENTITLEMENTS = 130 // Frozen contract <=128 products, plus known derived visitor rows.
 const MAX_SOURCE_ENTITLEMENT_BYTES = 4 * 1024 * 1024
 const MAX_SOURCE_ACTIONS = 4096
-const normalizer = {
-  kind: 'normalizer' as const,
-  id: 'hosting',
-  version: 1,
-  hash: digest('financial-hosting-normalizer-v1'),
-}
 
 /**
  * Called only from the fenced financial UoW with its verified observation and confirmed Auth buyer.
@@ -273,6 +268,9 @@ export async function normalizeFinancialHosting(
       resolution = { status: 'review', reason: 'administrative-intent-unresolved' }
     else if (benefits.status !== 'resolved')
       resolution = { status: 'review', reason: 'benefits-unresolved' }
+    else if (!benefits.benefits.singlePlayer && !benefits.benefits.multiplayer)
+      // An immutable absence of hosting is a known denial, independent of monetary uncertainty.
+      resolution = { status: 'resolved', effectiveAt, intervals: [] }
     else {
       const oneTimeStartsAt =
           source.kind === 'payment'
@@ -301,17 +299,14 @@ export async function normalizeFinancialHosting(
           : {
               status: 'resolved',
               effectiveAt,
-              intervals:
-                benefits.benefits.singlePlayer || benefits.benefits.multiplayer
-                  ? coverage.coverage.windows.map(({ startsAt, endsAt }) => ({
-                      startsAt,
-                      endsAt,
-                      benefits: {
-                        singlePlayer: benefits.benefits.singlePlayer,
-                        multiplayer: benefits.benefits.multiplayer,
-                      },
-                    }))
-                  : [],
+              intervals: coverage.coverage.windows.map(({ startsAt, endsAt }) => ({
+                startsAt,
+                endsAt,
+                benefits: {
+                  singlePlayer: benefits.benefits.singlePlayer,
+                  multiplayer: benefits.benefits.multiplayer,
+                },
+              })),
             }
     }
     const stored = await store.write({

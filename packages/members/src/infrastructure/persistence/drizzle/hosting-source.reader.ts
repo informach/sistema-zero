@@ -7,6 +7,7 @@ import {
   type RightsInterval,
 } from '@sistemazero/core/multiplayer'
 import { and, asc, eq, inArray, isNull, or } from 'drizzle-orm'
+import { FINANCIAL_HOSTING_NORMALIZER } from '../../../domain/entitlement/financial-hosting-normalization'
 import {
   type HostingSourceSnapshot,
   HostingSourceUnavailableError,
@@ -200,6 +201,26 @@ async function materializeCurrentSources(
       definition = snapshot.definition
     let status = resolution.status
     const authority = definition.authority
+    const knownNegative =
+      authority.kind === 'entitlement' &&
+      noHosting.has(authority.entitlementId) &&
+      resolution.status === 'resolved' &&
+      resolution.intervals.length === 0
+    if (
+      (definition.source.kind === 'purchase' || definition.source.kind === 'subscription') &&
+      !knownNegative
+    ) {
+      const dependency = snapshot.dependencies.find(
+        (item) =>
+          item.kind === FINANCIAL_HOSTING_NORMALIZER.kind &&
+          item.id === FINANCIAL_HOSTING_NORMALIZER.id,
+      )
+      if (
+        dependency?.version !== FINANCIAL_HOSTING_NORMALIZER.version ||
+        dependency.hash !== FINANCIAL_HOSTING_NORMALIZER.hash
+      )
+        status = 'review'
+    }
     if (
       resolution.status === 'resolved' &&
       authority.kind === 'entitlement' &&

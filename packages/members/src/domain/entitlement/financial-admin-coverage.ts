@@ -4,6 +4,7 @@ import {
   type FinancialCaptureCoverage,
   type FinancialCoverage,
   type FinancialCoverageWindow,
+  isProviderFinancialCoverageReview,
   mergeFinancialCoverageWindows,
   normalizeFinancialCaptures,
 } from './financial-coverage'
@@ -62,7 +63,12 @@ export function scopeFinancialCaptures(
   const timeline = normalizeEntitlementAdminTimeline(input.actions, scope, input.asOf)
   if (timeline.status === 'unresolved')
     return { status: 'review', reason: 'administrative-history-unresolved' }
-  if (financial.review.length) return { status: 'review', reason: 'financial-captures-unresolved' }
+  if (
+    financial.review.length &&
+    (financial.captures.length === 0 ||
+      financial.review.some(({ reason }) => !isProviderFinancialCoverageReview(reason)))
+  )
+    return { status: 'review', reason: 'financial-captures-unresolved' }
 
   // Preserve every stop, including a revoke followed by a release in the same millisecond.
   // The positive manual timeline can omit that empty gap; money from before it must stay cut.
@@ -111,7 +117,7 @@ export function scopeFinancialCaptures(
       source: financial.source,
       sourceVersion: financial.sourceVersion,
       windows: mergeFinancialCoverageWindows(windows),
-      review: [],
+      review: financial.review.map((item) => ({ ...item })),
     },
     administrativeAuthority:
       timeline.status === 'none'

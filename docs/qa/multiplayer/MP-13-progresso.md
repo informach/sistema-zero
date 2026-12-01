@@ -1,10 +1,12 @@
 # MP-13: progresso do ciclo financeiro e da hospedagem
 
-Data: 30/11/2026. Estado: **em andamento**. Não encerra o ciclo financeiro V2 nem autoriza promover o lote isoladamente. Não houve push, deploy, pagamento real ou alteração de dados de clientes.
+Data: 01/12/2026. Estado: **em andamento**. Não encerra o ciclo financeiro V2 nem autoriza promover o lote isoladamente. Não houve push, deploy, pagamento real ou alteração de dados de clientes.
 
 ## Estado atual consolidado
 
-Para contratos novos já cumpridos, estão ligados os fatos financeiros atuais, benefícios congelados, histórico administrativo, fontes normalizadas e leitura de execução. A execução atualiza as fontes por transporte autenticado, com reserva durável, quatro trabalhos simultâneos, teto de doze segundos e cancelamento. O lease financeiro original continua limitado a quinze segundos. O Admin reage na própria transação, com invalidação de época e outbox; a leitura também recusa normalização atrás da auditoria atual. A política é V5, rede/kernel V1.
+Para contratos novos já cumpridos, estão ligados os fatos financeiros atuais, benefícios congelados, histórico administrativo, fontes normalizadas e leitura de execução. A execução atualiza as fontes por transporte autenticado, com reserva durável, quatro trabalhos simultâneos, teto de doze segundos e cancelamento. O lease financeiro original continua limitado a quinze segundos. O Admin reage na própria transação, com invalidação de época e outbox; a leitura também recusa normalização atrás da auditoria atual. A política é V6, rede/kernel V1; o normalizador financeiro é V2.
+
+Advertências nativas já são persistidas pelos consumidores canônicos antes de REVIEW. Sua captura não fornece hospedagem ou cauda individual; outro ciclo válido e uma restauração administrativa conservam suas próprias autoridades. Versão/hash do normalizador são conferidos na leitura e não podem regredir após a substituição. Checkpoints de [consumidores](MP-13-consumidores-da-revisao-financeira.md) e [projeção por captura](MP-13-revisao-por-captura-na-hospedagem.md) concluídos e revisados. Estorno externo integral, consumidor financeiro completo e primeira concessão continuam pendentes; MP-13 permanece aberto.
 
 Ainda faltam primeira concessão/revogação financeiras completas, autoridades manuais iniciais, reconciliação legada, licenças e consumidor financeiro integrado. A homologação de toda a cadeia e a matriz de aceite continuam obrigatórias. Os detalhes atuais estão em [atualização na execução](MP-13-refresh-automatico-na-execucao.md), [reação administrativa](MP-13-reacao-administrativa-transacional.md) e [Admin na leitura](MP-13-conferencia-admin-na-leitura.md).
 
