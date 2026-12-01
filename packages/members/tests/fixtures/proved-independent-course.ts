@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
+import type { EntitlementSnapshot } from '../../src/domain/entitlement/entitlement-snapshot'
 import type { AccessType } from '../../src/domain/entitlement/fulfillment'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleIndependentEntitlementGrantWriter } from '../../src/infrastructure/persistence/drizzle/independent-entitlement-grant.transaction'
@@ -16,6 +17,10 @@ export async function grantProvedIndependentResource(
     asOf: Date
     sourceId?: string
     expiresAt?: Date | null
+    commercial?: Pick<
+      EntitlementSnapshot,
+      'accessPolicy' | 'advertisedAccessDays' | 'advertisedEndsAt' | 'giftAudience'
+    >
   },
 ) {
   const productId = input.productId ?? randomUUID(),
@@ -46,6 +51,7 @@ export async function grantProvedIndependentResource(
       courseRef: input.courseRef,
       fulfillment: { accessType, ...(input.courseRef ? { courseRef: input.courseRef } : {}) },
       resolvedAt: input.grantedAt.toISOString(),
+      ...input.commercial,
     },
   })
   const result = await new DrizzleIndependentEntitlementGrantWriter(

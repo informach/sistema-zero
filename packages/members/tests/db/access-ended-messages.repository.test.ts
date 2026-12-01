@@ -1,480 +1,493 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { ACCESS_ENDED_WINDOW_MS } from '../../src/application/renewal-reminder/send-access-ended-messages.service'
+import { addUtcCalendarMonths } from '@sistemazero/core/time'
+import { PurgeUserDataService } from '../../src/application/admin/purge-user-data/purge-user-data.service'
+import { GrantManualEntitlementService } from '../../src/application/grant-manual-entitlement/grant-manual-entitlement.service'
+import { ManageEntitlementService } from '../../src/application/manage-entitlement/manage-entitlement.service'
+import type { AccessType } from '../../src/domain/entitlement/fulfillment'
+import { MURAL_GIFT_ACCESS } from '../../src/domain/entitlement/mural-visitor'
 import { expiresOnKey } from '../../src/domain/ports/renewal-reminder-repository.port'
-import {
-  createDbConnection,
-  type DbConnection,
-} from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleEntitlementAdminUnitOfWork } from '../../src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
+import { DrizzleIndependentEntitlementGrantWriter } from '../../src/infrastructure/persistence/drizzle/independent-entitlement-grant.transaction'
 import { DrizzleRenewalReminderRepository } from '../../src/infrastructure/persistence/drizzle/renewal-reminder.repository'
-import { prepareTestDatabase } from './test-database'
+import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
+import { FakeCatalogGateway } from '../fakes/in-memory'
+import { grantProvedFinancialFixture } from '../fixtures/proved-financial-purchase'
+import { grantProvedIndependentResource } from '../fixtures/proved-independent-course'
+import { openKidsJourneyTestDatabase, optInKidsJourneyDatabase } from './kids-journey-database'
 
-/**
- * As consultas do fim do acesso (presente de 7 dias e assinatura da Comunidade) no SQL de verdade.
- * Relógio em 2031: nenhum fixture de outro arquivo cai nas janelas daqui (o banco é compartilhado).
- */
-const url = await prepareTestDatabase()
-describe.skipIf(!url)('fim do acesso: consultas no Postgres real', () => {
+const url = optInKidsJourneyDatabase('ACCESS_ENDED_TEST_DATABASE_URL')
+const DAY = 86_400_000,
+  HOUR = 3_600_000,
+  WINDOW = 72 * HOUR
+const NOW = new Date()
+const at = (days: number) => new Date(NOW.getTime() + days * DAY)
+
+describe.skipIf(!url)('fim do acesso: originais e SQL canônico', () => {
   let conn: DbConnection
   let repo: DrizzleRenewalReminderRepository
-  const NOW = new Date('2031-03-10T15:00:00Z') // 12:00 em São Paulo
-  const HOUR = 3_600_000
-  const WINDOW = ACCESS_ENDED_WINDOW_MS
-  const users: string[] = Array.from({ length: 45 }, () => randomUUID())
-  const mine = new Set(users)
-  const u = (index: number) => users[index] as string
-
+  const accounts = new Set<string>()
+  const courses = {
+    kids: { id: randomUUID(), slug: 'cade-fixture-kids' },
+    adult: { id: randomUUID(), slug: 'cade-fixture-adult' },
+  }
   beforeAll(async () => {
-    conn = createDbConnection(url as string)
+    if (!url) throw new Error('Banco descartável não configurado')
+    conn = await openKidsJourneyTestDatabase(url)
     repo = new DrizzleRenewalReminderRepository(conn.db)
-    await conn.sql.unsafe(`create table if not exists members.entitlements (
-      id uuid primary key, user_id uuid not null)`)
-    await conn.sql.unsafe(`alter table members.entitlements
-      add column if not exists version integer not null default 0,
-      add column if not exists product_id uuid not null default gen_random_uuid(),
-      add column if not exists product_kind text not null default 'course',
-      add column if not exists access_type text not null default 'course',
-      add column if not exists course_ref text,
-      add column if not exists offer_id uuid,
-      add column if not exists snapshot jsonb not null default '{}'::jsonb,
-      add column if not exists status text not null default 'active',
-      add column if not exists source_kind text not null default 'payment',
-      add column if not exists source_id text not null default 'seed',
-      add column if not exists subscription_id text,
-      add column if not exists granted_at timestamp with time zone not null default now(),
-      add column if not exists expires_at timestamp with time zone,
-      add column if not exists revoked_at timestamp with time zone,
-      add column if not exists idempotency_key text not null default gen_random_uuid()::text,
-      add column if not exists created_at timestamp with time zone not null default now(),
-      add column if not exists updated_at timestamp with time zone not null default now()`)
-    await conn.sql.unsafe(`create table if not exists members.entitlement_lifecycle_messages_sent (
-      entitlement_id uuid not null, expires_on date not null, message_kind text not null,
-      sent_at timestamp with time zone not null default now(),
-      primary key (entitlement_id, expires_on, message_kind))`)
-    // O aviso nomeia o curso presenteado pelo título (subconsulta em members.courses).
-    await conn.sql.unsafe('create table if not exists members.courses (id uuid primary key)')
-    await conn.sql.unsafe(`alter table members.courses
-      add column if not exists slug text not null default '',
-      add column if not exists title text not null default ''`)
+    for (const audience of ['kids', 'adult'] as const) {
+      const course = courses[audience]
+      await conn.sql`insert into members.courses (id,slug,title,status,audience,created_at,updated_at)
+        values (${course.id},${course.slug},'Curso do presente','published',${audience},now(),now())`
+    }
+  }, 60_000)
+  afterEach(async () => {
+    const purge = new PurgeUserDataService(new DrizzleUserDataPurgeRepository(conn.db))
+    for (const userId of accounts) await purge.execute({ userId, profileIds: [] })
+    accounts.clear()
   })
-
-  const giftCourseId = randomUUID()
-  const giftCourseSlug = `presente-${giftCourseId}`
-
   afterAll(async () => {
-    await cleanup()
-    await conn.sql`delete from members.courses where id = ${giftCourseId}`
-    await conn.sql.end()
+    if (!conn) return
+    for (const course of Object.values(courses))
+      await conn.sql`delete from members.courses where id = ${course.id}`
+    await conn.close()
   })
-
-  async function cleanup() {
-    await conn.sql`delete from members.entitlement_lifecycle_messages_sent where entitlement_id in (
-      select id from members.entitlements where user_id in ${conn.sql(users)})`
-    await conn.sql`delete from members.entitlements where user_id in ${conn.sql(users)}`
+  async function clock() {
+    const [row] = await conn.sql<{ at: string }[]>`select clock_timestamp() as at`
+    if (!row) throw new Error('Relógio SQL indisponível')
+    return new Date(Math.max(Date.now(), new Date(row.at).getTime()))
   }
-  beforeEach(cleanup)
-
-  async function insert(row: {
-    userId: string
-    sourceKind?: string
-    sourceId?: string
-    accessType?: string
-    courseRef?: string | null
-    status?: string
-    subscriptionId?: string | null
-    expiresAt?: Date | null
-    updatedAt?: Date
-    offerSlug?: string
-    snapshot?: Record<string, unknown>
-  }) {
-    const id = randomUUID()
-    await conn.sql`insert into members.entitlements
-      (id, user_id, product_id, source_kind, source_id, access_type, course_ref, status, subscription_id,
-       expires_at, updated_at, snapshot)
-      values (${id}, ${row.userId}, ${randomUUID()}, ${row.sourceKind ?? 'payment'}, ${row.sourceId ?? 'ae-test'},
-        ${row.accessType ?? 'course'}, ${row.courseRef ?? null}, ${row.status ?? 'active'},
-        ${row.subscriptionId ?? null}, ${row.expiresAt?.toISOString() ?? null},
-        ${(row.updatedAt ?? NOW).toISOString()},
-        ${JSON.stringify({ ...(row.offerSlug ? { offerSlug: row.offerSlug } : {}), ...row.snapshot })}::jsonb)`
-    return id
-  }
-  const giftRow = (userId: string, source: string, expiresAt: Date | null, courseRef: string) =>
-    insert({
+  async function gift(end: Date, audience: 'kids' | 'adult' = 'kids', userId = randomUUID()) {
+    accounts.add(userId)
+    const sourceId = `scholarship:${randomUUID()}`,
+      offerSlug = `presente-${randomUUID()}`
+    const anchor = new Date(end.getTime() - 15 * DAY),
+      catalog = new FakeCatalogGateway()
+    catalog.set(offerSlug, {
+      offerId: randomUUID(),
+      offerSlug,
+      advertisedAccessDays: 7,
+      accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+      items: [
+        {
+          productId: randomUUID(),
+          sku: 'curso',
+          name: 'Curso do presente',
+          kind: 'course',
+          isPrimary: true,
+          fulfillment: { accessType: 'course', courseRef: courses[audience].slug },
+        },
+        {
+          productId: randomUUID(),
+          sku: 'mural',
+          name: 'Mural',
+          kind: 'community',
+          isPrimary: false,
+          fulfillment: { accessType: 'community', courseRef: MURAL_GIFT_ACCESS[audience].fullRef },
+        },
+      ],
+    })
+    // Simulate the original delivery clock. No existing receipt is promoted or edited into proof.
+    await new GrantManualEntitlementService({
+      catalog,
+      courses: new DrizzleCourseRepository(conn.db),
+      entitlements: new DrizzleEntitlementRepository(conn.db),
+      grantWriter: new DrizzleIndependentEntitlementGrantWriter(conn.db, () => anchor),
+      newId: randomUUID,
+      clock: () => anchor,
+    }).execute(
+      {
+        mode: 'offer',
+        userId,
+        offerRef: offerSlug,
+        sourceId,
+        useOfferAccessPolicy: true,
+        anchorAt: anchor,
+        audience,
+      },
+      { kind: 'internal-command', deliveryId: randomUUID() },
+    )
+    const rows = await conn.sql<{ id: string; access_type: string; expires_at: string | null }[]>`
+      select id::text as id, access_type, expires_at from members.entitlements
+      where user_id = ${userId} and source_id = ${sourceId}`
+    const course = rows.find((row) => row.access_type === 'course')
+    if (!course) throw new Error('Presente original sem curso')
+    return {
       userId,
-      sourceKind: 'manual',
-      sourceId: `scholarship:${source}`,
+      sourceId,
+      courseId: course.id,
+      ids: rows.filter((row) => row.expires_at !== null).map((row) => row.id),
+    }
+  }
+  async function independent(
+    userId: string,
+    accessType: AccessType,
+    courseRef: string | null,
+    end: Date | null = null,
+  ) {
+    accounts.add(userId)
+    return grantProvedIndependentResource(conn.db, {
+      userId,
+      accessType,
       courseRef,
-      accessType: courseRef === 'cade-todo-mundo' ? 'course' : 'community',
-      expiresAt,
-      status: expiresAt && expiresAt <= NOW ? 'expired' : 'active',
+      grantedAt: at(-10),
+      expiresAt: end,
+      asOf: await clock(),
     })
-
-  test('presente: 2 dias antes (São Paulo) e no dia, por resgate, com janela e acesso mais forte', async () => {
-    const twoDays = new Date('2031-03-12T14:00:00Z')
-    const course = await giftRow(u(0), 'a', twoDays, 'cade-todo-mundo')
-    const mural = await giftRow(u(0), 'a', twoDays, 'mural-dos-criadores')
-    await giftRow(u(0), 'a', null, 'mural-visitante') // visita permanente do mesmo resgate
-    await giftRow(u(1), 'b', new Date('2031-03-13T14:00:00Z'), 'cade-todo-mundo') // 3 dias
-    const today = await giftRow(u(2), 'c', new Date(NOW.getTime() - 5 * HOUR), 'cade-todo-mundo')
-    // Ciclos perdidos (deploys, serviço fora): ainda dentro das 72 h, o aviso sai atrasado.
-    const missed = await giftRow(u(6), 'm', new Date(NOW.getTime() - 50 * HOUR), 'cade-todo-mundo')
-    await giftRow(u(3), 'd', new Date(NOW.getTime() - 80 * HOUR), 'cade-todo-mundo') // antigo
-    // "Vai terminar" só com o presente ativo: vencido/revogado antes da hora não recebe.
-    await insert({
-      userId: u(14),
-      sourceKind: 'manual',
-      sourceId: 'scholarship:x',
-      courseRef: 'cade-todo-mundo',
-      expiresAt: twoDays,
-      status: 'expired',
+  }
+  async function plan(
+    input: {
+      userId?: string
+      code?: boolean
+      subscription?: boolean
+      audience?: 'kids' | 'adult'
+      end?: Date
+      stack?: boolean
+    } = {},
+  ) {
+    const userId = input.userId ?? randomUUID(),
+      audience = input.audience ?? 'kids'
+    accounts.add(userId)
+    const subscription = input.subscription !== false
+    const offerSlug = input.code
+      ? subscription
+        ? 'plano-familia-codigo-mensal'
+        : 'plano-familia-codigo-6-meses'
+      : audience === 'adult'
+        ? 'comunidade-dos-criadores-adulto-mensal'
+        : 'comunidade-dos-criadores-mensal'
+    const end = input.end ?? at(-1 / 24)
+    const paidAt = subscription
+      ? addUtcCalendarMonths(new Date(end.getTime() - 3 * DAY), -1)
+      : addUtcCalendarMonths(end, -6)
+    const paymentId = randomUUID(),
+      subscriptionId = subscription ? randomUUID() : null
+    const catalog = new FakeCatalogGateway()
+    catalog.set(offerSlug, {
+      offerId: randomUUID(),
+      offerSlug,
+      items: [
+        {
+          productId: randomUUID(),
+          sku: 'chave',
+          name: 'Cursos',
+          kind: 'course',
+          isPrimary: true,
+          fulfillment: { accessType: audience === 'adult' ? 'all_courses' : 'all_kids_courses' },
+        },
+        {
+          productId: randomUUID(),
+          sku: 'pinta',
+          name: 'Pinta',
+          kind: 'community',
+          isPrimary: false,
+          fulfillment: {
+            accessType: 'community',
+            courseRef: audience === 'adult' ? 'adult-pinta' : 'pinta',
+          },
+        },
+      ],
     })
-    await insert({
-      userId: u(15),
-      sourceKind: 'manual',
-      sourceId: 'scholarship:y',
-      courseRef: 'cade-todo-mundo',
-      expiresAt: twoDays,
-      status: 'revoked',
-    })
-    await giftRow(u(4), 'e', twoDays, 'cade-todo-mundo')
-    await insert({ userId: u(4), accessType: 'all_kids_courses', subscriptionId: 'sub-e' })
-    await insert({ userId: u(5), sourceKind: 'manual', sourceId: 'admin:x', expiresAt: twoDays })
-
-    const listed = (await repo.listGiftLifecycleEntitlements(NOW, WINDOW, 50)).filter((row) =>
-      mine.has(row.userId),
+    await grantProvedFinancialFixture(
+      conn.db,
+      {
+        userId,
+        paymentId,
+        offerRef: offerSlug,
+        grantedAt: paidAt,
+        ...(subscriptionId
+          ? {
+              subscription: { subscriptionId, intervalMonths: 1 },
+              accessPolicy: {
+                mode: 'billing_cycle',
+                durationValue: null,
+                durationUnit: null,
+              } as const,
+            }
+          : { accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' } as const }),
+        ...(input.stack ? { stackOnActiveSameOffer: true } : {}),
+      },
+      catalog,
     )
-    expect(listed.map((row) => [row.id, row.messageKind]).sort()).toEqual(
-      [
-        [course, 'gift_expiry_2d'],
-        [mural, 'gift_expiry_2d'],
-        [today, 'gift_expired'],
-        [missed, 'gift_expired'],
-      ].sort(),
-    )
-    expect(listed.find((row) => row.id === course)?.sourceId).toBe('scholarship:a')
-    // Resgates antigos (sem giftAudience nem chave do Mural adulto) continuam Kids.
-    expect(listed.every((row) => row.audience === 'kids')).toBe(true)
+    const sourceId = subscriptionId ?? paymentId
+    const rows = await conn.sql<{ id: string }[]>`select id::text as id from members.entitlements
+      where user_id = ${userId} and source_id = ${sourceId}`
+    return { userId, sourceId, ids: rows.map((row) => row.id) }
+  }
 
-    // Dedupe por matrícula + vencimento + tipo; no dia do vencimento, o aviso seguinte aparece.
-    for (const row of listed)
+  test('presente: calendário de São Paulo, janela, curso e Mural juntos; visitante não prolonga curso', async () => {
+    const soon = await gift(at(1)),
+      recent = await gift(at(-2 / 24)),
+      missed = await gift(at(-50 / 24))
+    await gift(at(4))
+    await gift(at(-80 / 24))
+    const rows = await repo.listGiftLifecycleEntitlements(await clock(), WINDOW, 50)
+    expect(new Set(rows.map((row) => row.id))).toEqual(
+      new Set([...soon.ids, ...recent.ids, ...missed.ids]),
+    )
+    expect(rows.find((row) => row.id === soon.courseId)).toMatchObject({
+      messageKind: 'gift_expiry_2d',
+      courseTitle: 'Curso do presente',
+    })
+    expect(
+      rows
+        .filter((row) => row.userId === recent.userId)
+        .every((row) => row.messageKind === 'gift_expired'),
+    ).toBe(true)
+    for (const row of rows)
       await repo.markAccessEndedMessageSent(
         row.id,
         expiresOnKey(row.expiresAt),
         row.messageKind,
-        NOW,
+        await clock(),
+      )
+    expect(await repo.listGiftLifecycleEntitlements(await clock(), WINDOW, 50)).toEqual([])
+  })
+
+  test('limite do presente conta resgates, sem separar curso e Mural; a faixa muda no fim', async () => {
+    const first = await gift(at(1))
+    await gift(at(1.5))
+    const rows = await repo.listGiftLifecycleEntitlements(await clock(), WINDOW, 1)
+    expect(new Set(rows.map((row) => row.id))).toEqual(new Set(first.ids))
+    // A crash after one marker must retry the full payload with the same group key.
+    await repo.markAccessEndedMessageSent(
+      first.courseId,
+      expiresOnKey(at(1)),
+      'gift_expiry_2d',
+      await clock(),
+    )
+    expect(
+      new Set(
+        (await repo.listGiftLifecycleEntitlements(await clock(), WINDOW, 1)).map((row) => row.id),
+      ),
+    ).toEqual(new Set(first.ids))
+    for (const row of rows)
+      await repo.markAccessEndedMessageSent(
+        row.id,
+        expiresOnKey(row.expiresAt),
+        row.messageKind,
+        await clock(),
       )
     expect(
-      (await repo.listGiftLifecycleEntitlements(NOW, WINDOW, 50)).filter((row) =>
-        mine.has(row.userId),
+      (await repo.listGiftLifecycleEntitlements(at(1.1), WINDOW, 50))
+        .filter((row) => row.userId === first.userId)
+        .map((row) => row.messageKind),
+    ).toEqual(['gift_expired', 'gift_expired'])
+  })
+
+  test('audiência correta e recurso exato: não enviar fim de curso já coberto só porque seu Mural acabou', async () => {
+    const adult = await gift(at(1), 'adult')
+    await independent(adult.userId, 'all_kids_courses', null)
+    expect(
+      (await repo.listGiftLifecycleEntitlements(await clock(), WINDOW, 50)).map(
+        (row) => row.audience,
       ),
-    ).toEqual([])
-    const dayOf = new Date('2031-03-12T16:00:00Z')
-    await conn.sql`update members.entitlements set status = 'expired' where id in (${course}, ${mural})`
-    const later = (await repo.listGiftLifecycleEntitlements(dayOf, WINDOW, 50)).filter(
-      (row) => row.userId === u(0),
-    )
-    expect(later.map((row) => row.messageKind)).toEqual(['gift_expired', 'gift_expired'])
+    ).toEqual(['adult', 'adult'])
+    await independent(adult.userId, 'all_courses', null)
+    expect(await repo.listGiftLifecycleEntitlements(await clock(), WINDOW, 50)).toEqual([])
+    const kids = await gift(at(1))
+    await independent(kids.userId, 'community', MURAL_GIFT_ACCESS.kids.fullRef)
+    expect(
+      (await repo.listGiftLifecycleEntitlements(await clock(), WINDOW, 50)).map((row) => row.id),
+    ).toEqual([kids.courseId])
   })
 
-  test('presente: o aviso traz o curso e o título dele', async () => {
-    await conn.sql`insert into members.courses (id, slug, title)
-      values (${giftCourseId}, ${giftCourseSlug}, 'Curso do presente') on conflict (id) do nothing`
-    const twoDays = new Date('2031-03-12T14:00:00Z')
-    const course = await giftRow(u(0), 'a', twoDays, giftCourseSlug)
-    const mural = await giftRow(u(0), 'a', twoDays, 'mural-dos-criadores')
-    const listed = (await repo.listGiftLifecycleEntitlements(NOW, WINDOW, 50)).filter((row) =>
-      mine.has(row.userId),
-    )
-    const byId = new Map(listed.map((row) => [row.id, row]))
-    expect(byId.get(course)?.courseRef).toBe(giftCourseSlug)
-    expect(byId.get(course)?.courseTitle).toBe('Curso do presente')
-    expect(byId.get(mural)?.courseTitle).toBeNull()
+  test('corte antecipado não gera aviso de fim do curso, mesmo que o Mural continue vigente', async () => {
+    const item = await gift(at(1))
+    await new ManageEntitlementService(
+      new DrizzleEntitlementAdminUnitOfWork(conn.db),
+      new DrizzleEntitlementRepository(conn.db),
+    ).execute({ id: item.courseId, action: 'revoke', actorId: randomUUID() })
+    expect(await repo.listGiftLifecycleEntitlements(await clock(), WINDOW, 50)).toEqual([])
   })
 
-  test('presente: o limite conta resgates, sem separar curso e Mural', async () => {
-    const twoDays = new Date('2031-03-12T14:00:00Z')
-    await giftRow(u(0), 'a', twoDays, 'cade-todo-mundo')
-    await giftRow(u(0), 'a', twoDays, 'mural-dos-criadores')
-    await giftRow(u(1), 'b', new Date('2031-03-12T15:00:00Z'), 'cade-todo-mundo')
-    const limited = (await repo.listGiftLifecycleEntitlements(NOW, WINDOW, 1)).filter((row) =>
-      mine.has(row.userId),
-    )
-    expect(limited.map((row) => row.userId)).toEqual([u(0), u(0)])
-  })
-
-  test('presente adulto: público pelo resgate e acesso mais forte do próprio público', async () => {
-    const twoDays = new Date('2031-03-12T14:00:00Z')
-    const adultGift = async (
-      userId: string,
-      source: string,
-      opts: { withSnapshot?: boolean; withMural?: boolean } = {},
-    ) => {
-      const { withSnapshot = true, withMural = true } = opts
-      const ids = [
-        await insert({
-          userId,
-          sourceKind: 'manual',
-          sourceId: `scholarship:${source}`,
-          courseRef: 'cade-todo-mundo-adulto',
-          accessType: 'course',
-          expiresAt: twoDays,
-          snapshot: withSnapshot ? { giftAudience: 'adult' } : {},
-        }),
-      ]
-      if (withMural) {
-        ids.push(
-          await insert({
-            userId,
-            sourceKind: 'manual',
-            sourceId: `scholarship:${source}`,
-            courseRef: 'adult-mural-dos-criadores',
-            accessType: 'community',
-            expiresAt: twoDays,
-          }),
-        )
-        await insert({
-          userId,
-          sourceKind: 'manual',
-          sourceId: `scholarship:${source}`,
-          courseRef: 'adult-mural-dos-criadores-visitante',
-          accessType: 'community',
-          expiresAt: null,
-        })
-      }
-      return ids
-    }
-    const plain = await adultGift(u(18), 'ad-a')
-    // Só a chave do Mural adulto basta (curso sem snapshot do público); só o snapshot também.
-    const muralOnly = await adultGift(u(19), 'ad-b', { withSnapshot: false })
-    const snapshotOnly = await adultGift(u(27), 'ad-c', { withMural: false })
-    // Acesso mais forte ADULTO: chave-mestra adulta, assinatura adulta, o mesmo curso por outra via.
-    await adultGift(u(20), 'ad-d')
-    await insert({ userId: u(20), accessType: 'all_courses', sourceId: 'pay-d' })
-    await adultGift(u(22), 'ad-e')
-    await insert({
-      userId: u(22),
-      subscriptionId: 'sub-ad-e',
-      sourceKind: 'subscription',
-      sourceId: 'sub-ad-e',
-      accessType: 'community',
-      courseRef: 'adult-clube-dos-criadores',
-      offerSlug: 'comunidade-dos-criadores-adulto-mensal',
-      expiresAt: new Date('2031-04-10T00:00:00Z'),
-    })
-    await adultGift(u(25), 'ad-f')
-    await insert({ userId: u(25), courseRef: 'cade-todo-mundo-adulto', sourceId: 'pay-f' })
-    // O acesso Kids não segura o presente adulto…
-    const kidsMaster = await adultGift(u(21), 'ad-g')
-    await insert({ userId: u(21), accessType: 'all_kids_courses', sourceId: 'pay-g' })
-    const kidsSubscription = await adultGift(u(23), 'ad-h')
-    await insert({
-      userId: u(23),
-      subscriptionId: 'sub-ad-h',
-      sourceKind: 'subscription',
-      sourceId: 'sub-ad-h',
-      offerSlug: 'comunidade-dos-criadores-mensal',
-      expiresAt: new Date('2031-04-10T00:00:00Z'),
-    })
-    // …e o adulto não segura o presente Kids (régua Kids intocada).
-    const kidsGift = await giftRow(u(24), 'kd-i', twoDays, 'cade-todo-mundo')
-    await insert({ userId: u(24), accessType: 'all_courses', sourceId: 'pay-i' })
-    await insert({
-      userId: u(24),
-      subscriptionId: 'sub-kd-i',
-      sourceKind: 'subscription',
-      sourceId: 'sub-kd-i',
-      offerSlug: 'comunidade-dos-criadores-adulto-anual',
-      expiresAt: new Date('2031-04-10T00:00:00Z'),
-    })
-
-    const listed = (await repo.listGiftLifecycleEntitlements(NOW, WINDOW, 50)).filter((row) =>
-      mine.has(row.userId),
-    )
-    const byId = new Map(listed.map((row) => [row.id, row]))
-    const adultIds = [...plain, ...muralOnly, ...snapshotOnly, ...kidsMaster, ...kidsSubscription]
-    expect(new Set(byId.keys())).toEqual(new Set([...adultIds, kidsGift]))
-    expect(adultIds.every((id) => byId.get(id)?.audience === 'adult')).toBe(true)
-    expect(adultIds.every((id) => byId.get(id)?.messageKind === 'gift_expiry_2d')).toBe(true)
-    expect(byId.get(kidsGift)?.audience).toBe('kids')
-  })
-
-  test('assinatura: só Comunidade vencida agora, por audiência, sem outro acesso ativo', async () => {
-    const recent = new Date(NOW.getTime() - 2 * HOUR)
-    const kidsSub = (userId: string, sub: string, extra: Partial<Parameters<typeof insert>[0]>) =>
-      insert({
-        userId,
-        subscriptionId: sub,
-        sourceKind: 'subscription',
-        offerSlug: 'comunidade-dos-criadores-mensal',
-        status: 'expired',
-        expiresAt: new Date(NOW.getTime() - 3 * HOUR),
-        updatedAt: recent,
-        ...extra,
-      })
-    const kids = [
-      await kidsSub(u(7), 's7', { accessType: 'all_kids_courses' }),
-      await kidsSub(u(7), 's7', { accessType: 'community', courseRef: 'estudio-completo' }),
-      await kidsSub(u(7), 's7', { accessType: 'community', courseRef: 'pinta' }),
-    ]
-    const adult = [
-      await kidsSub(u(8), 's8', { offerSlug: 'comunidade-dos-criadores-adulto-mensal' }),
-      await kidsSub(u(8), 's8', {
-        offerSlug: 'comunidade-dos-criadores-adulto-anual',
-        accessType: 'all_courses',
-      }),
-    ]
-    await kidsSub(u(9), 's9', { updatedAt: new Date(NOW.getTime() - 80 * HOUR) }) // histórico
-    // Venceu há 50 h (ciclos perdidos): ainda dentro da janela de 72 h.
-    const missed = await kidsSub(u(16), 's16', {
-      expiresAt: new Date(NOW.getTime() - 52 * HOUR),
-      updatedAt: new Date(NOW.getTime() - 50 * HOUR),
-    })
-    await kidsSub(u(10), 's10', {})
-    await kidsSub(u(10), 's10b', { status: 'active', expiresAt: new Date('2031-04-10T00:00:00Z') })
-    await kidsSub(u(11), 's11', { offerSlug: 'clube-mensal' }) // não é Comunidade
-    await kidsSub(u(12), 's12', { status: 'revoked' }) // cancelado
-    const crossAudience = await kidsSub(u(13), 's13', {
-      offerSlug: 'comunidade-dos-criadores-adulto-mensal',
-    })
-    await kidsSub(u(13), 's13k', { status: 'active', expiresAt: null }) // Kids ativa não segura adulto
-
-    const listed = (await repo.listEndedCommunitySubscriptions(NOW, WINDOW, 50)).filter((row) =>
-      mine.has(row.userId),
-    )
-    const byId = new Map(listed.map((row) => [row.id, row]))
-    expect(new Set(byId.keys())).toEqual(new Set([...kids, ...adult, crossAudience, missed]))
-    expect(kids.every((id) => byId.get(id)?.audience === 'kids')).toBe(true)
-    expect(adult.every((id) => byId.get(id)?.audience === 'adult')).toBe(true)
-    expect(byId.get(crossAudience)?.audience).toBe('adult')
-    expect(byId.get(kids[0] as string)?.subscriptionId).toBe('s7')
-
-    // Limite por grupo: o combo inteiro sai junto.
-    const one = await repo.listEndedCommunitySubscriptions(NOW, WINDOW, 1)
-    expect(new Set(one.map((row) => row.subscriptionId)).size).toBe(1)
-
-    for (const row of listed)
+  test('assinatura: fim natural inclui carência e independe do sweep; updated_at recente não revive fim antigo', async () => {
+    const kids = await plan(),
+      adult = await plan({ audience: 'adult' })
+    await plan({ end: at(-80 / 24) })
+    const rows = await repo.listEndedCommunitySubscriptions(await clock(), WINDOW, 50)
+    expect(new Set(rows.map((row) => row.id))).toEqual(new Set([...kids.ids, ...adult.ids]))
+    expect(
+      rows.filter((row) => row.userId === adult.userId).every((row) => row.audience === 'adult'),
+    ).toBe(true)
+    expect(
+      new Set(
+        (await repo.listEndedCommunitySubscriptions(await clock(), WINDOW, 1)).map(
+          (row) => row.subscriptionId,
+        ),
+      ).size,
+    ).toBe(1)
+    for (const row of rows)
       await repo.markAccessEndedMessageSent(
         row.id,
         expiresOnKey(row.endedAt),
         'subscription_ended',
-        NOW,
+        await clock(),
       )
-    expect(
-      (await repo.listEndedCommunitySubscriptions(NOW, WINDOW, 50)).filter((row) =>
-        mine.has(row.userId),
-      ),
-    ).toEqual([])
+    expect(await repo.listEndedCommunitySubscriptions(await clock(), WINDOW, 50)).toEqual([])
   })
 
-  test('lote 15: fim do plano pelo código (a mensal e os 6 meses), sem outro plano ativo', async () => {
-    const recent = new Date(NOW.getTime() - 2 * HOUR)
-    const SIX = { accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' } }
-    // A mensal: a assinatura venceu agora (os itens do plano juntos: a chave-mestra e o kit).
-    const monthly = (userId: string, sub: string, extra: Partial<Parameters<typeof insert>[0]>) =>
-      insert({
-        userId,
-        subscriptionId: sub,
-        sourceKind: 'subscription',
-        sourceId: sub,
-        offerSlug: 'plano-familia-codigo-mensal',
-        status: 'expired',
-        expiresAt: new Date(NOW.getTime() - 3 * HOUR),
-        updatedAt: recent,
-        ...extra,
-      })
-    // Os 6 meses: compra de prazo fixo que venceu agora.
-    const sixMonths = (
-      userId: string,
-      payment: string,
-      extra: Partial<Parameters<typeof insert>[0]>,
-    ) =>
-      insert({
-        userId,
-        sourceKind: 'payment',
-        sourceId: payment,
-        offerSlug: 'plano-familia-codigo-6-meses',
-        snapshot: SIX,
-        status: 'active',
-        expiresAt: new Date(NOW.getTime() - 5 * HOUR),
-        ...extra,
-      })
-
-    const mensal = [
-      await monthly(u(30), 'sub-30', { accessType: 'all_kids_courses' }),
-      await monthly(u(30), 'sub-30', { accessType: 'community', courseRef: 'pinta' }),
-    ]
-    const seis = await sixMonths(u(31), 'pix-31', { accessType: 'all_kids_courses' })
-    // Venceu há mais que a janela: nada (sem aviso histórico na estreia).
-    await monthly(u(32), 'sub-32', { updatedAt: new Date(NOW.getTime() - 80 * HOUR) })
-    await sixMonths(u(33), 'pix-33', { expiresAt: new Date(NOW.getTime() - 80 * HOUR) })
-    // Renovou os 6 meses antes (outra compra da mesma oferta que vai mais longe): nada.
-    await sixMonths(u(34), 'pix-34a', {})
-    await sixMonths(u(34), 'pix-34b', {
-      accessType: 'community',
-      expiresAt: new Date('2031-09-10T15:00:00Z'),
-    })
-    // Outro plano da família ativo (a Comunidade, chave-mestra Kids de outra origem): nada.
-    await monthly(u(35), 'sub-35', { accessType: 'all_kids_courses' })
-    await insert({
-      userId: u(35),
-      accessType: 'all_kids_courses',
-      sourceKind: 'subscription',
-      sourceId: 'sub-comunidade',
-      subscriptionId: 'sub-comunidade',
-      offerSlug: 'comunidade-dos-criadores-mensal',
-      expiresAt: new Date('2031-04-10T00:00:00Z'),
-    })
-    // A chave-mestra do PRÓPRIO plano que acabou não é outro plano: as linhas da mesma compra
-    // saem juntas, num grupo só.
-    const ownKey = await sixMonths(u(36), 'pix-36', {})
-    const ownKeySibling = await insert({
-      userId: u(36),
-      accessType: 'all_kids_courses',
-      sourceKind: 'payment',
-      sourceId: 'pix-36',
-      offerSlug: 'plano-familia-codigo-6-meses',
-      snapshot: SIX,
-      status: 'expired',
-      expiresAt: new Date(NOW.getTime() - 5 * HOUR),
-    })
-    // Revogada (estorno) e a Comunidade vencida não são plano pelo código que terminou.
-    await sixMonths(u(37), 'pix-37', { status: 'revoked' })
-    await monthly(u(38), 'sub-38', { offerSlug: 'comunidade-dos-criadores-mensal' })
-    // Lote 16: a cortesia (manual, `institution:`, a oferta mensal do plano pelo código) que
-    // venceu ou não renovou não manda o `code-plan-ended` (não é assinatura nem os 6 meses).
-    for (const status of ['expired', 'active']) {
-      await insert({
-        userId: u(39),
-        accessType: 'all_kids_courses',
-        sourceKind: 'manual',
-        sourceId: `institution:${randomUUID()}:cortesia:${randomUUID()}:2031-03`,
-        offerSlug: 'plano-familia-codigo-mensal',
-        status,
-        expiresAt: new Date(NOW.getTime() - 5 * HOUR),
-        updatedAt: recent,
-      })
-    }
-
-    const listed = (await repo.listEndedCodePlans(NOW, WINDOW, 50)).filter((row) =>
-      mine.has(row.userId),
-    )
-    const byId = new Map(listed.map((row) => [row.id, row]))
-    expect(new Set(byId.keys())).toEqual(new Set([...mensal, seis, ownKey, ownKeySibling]))
-    expect(byId.get(ownKeySibling)?.groupId).toBe(byId.get(ownKey)?.groupId)
-    expect(mensal.every((id) => byId.get(id)?.messageKind === 'code_plan_subscription_ended')).toBe(
-      true,
-    )
-    expect(byId.get(mensal[0] as string)?.groupId).toBe('sub-30')
-    expect(byId.get(seis)).toMatchObject({ messageKind: 'code_plan_ended', groupId: 'pix-31' })
-
-    // O limite conta grupos: a mensal inteira sai junto.
-    const one = await repo.listEndedCodePlans(NOW, WINDOW, 1)
-    expect(new Set(one.map((row) => `${row.userId}|${row.groupId}`)).size).toBe(1)
-
-    for (const row of listed)
-      await repo.markAccessEndedMessageSent(row.id, expiresOnKey(row.endedAt), row.messageKind, NOW)
+  test('assinatura: acesso de outra audiência não suprime; parte ainda coberta impede mensagem de perda total', async () => {
+    const item = await plan({ audience: 'adult' })
+    await independent(item.userId, 'all_kids_courses', null)
     expect(
-      (await repo.listEndedCodePlans(NOW, WINDOW, 50)).filter((row) => mine.has(row.userId)),
-    ).toEqual([])
+      new Set(
+        (await repo.listEndedCommunitySubscriptions(await clock(), WINDOW, 50)).map(
+          (row) => row.id,
+        ),
+      ),
+    ).toEqual(new Set(item.ids))
+    await independent(item.userId, 'community', 'adult-pinta')
+    expect(await repo.listEndedCommunitySubscriptions(await clock(), WINDOW, 50)).toEqual([])
+  })
+
+  test('plano pelo código: mensal e seis meses terminam por origem; nenhuma oferta alheia entra', async () => {
+    const monthly = await plan({ code: true }),
+      fixed = await plan({ code: true, subscription: false })
+    await plan({ code: true, end: at(-80 / 24) })
+    await plan()
+    const rows = await repo.listEndedCodePlans(await clock(), WINDOW, 50)
+    expect(new Set(rows.map((row) => row.id))).toEqual(new Set([...monthly.ids, ...fixed.ids]))
+    expect(
+      rows
+        .filter((row) => row.userId === monthly.userId)
+        .every((row) => row.messageKind === 'code_plan_subscription_ended'),
+    ).toBe(true)
+    expect(
+      rows
+        .filter((row) => row.userId === fixed.userId)
+        .every((row) => row.messageKind === 'code_plan_ended'),
+    ).toBe(true)
+    expect(
+      new Set((await repo.listEndedCodePlans(await clock(), WINDOW, 1)).map((row) => row.groupId))
+        .size,
+    ).toBe(1)
+    for (const row of rows)
+      await repo.markAccessEndedMessageSent(
+        row.id,
+        expiresOnKey(row.endedAt),
+        row.messageKind,
+        await clock(),
+      )
+    expect(await repo.listEndedCodePlans(await clock(), WINDOW, 50)).toEqual([])
+  })
+
+  test('plano renovado ou com outra chave atual não recebe fim; cortesia escolar não vira assinatura', async () => {
+    const item = await plan({ code: true, subscription: false })
+    await plan({ code: true, subscription: false, userId: item.userId, end: at(170), stack: true })
+    const other = await plan({ code: true })
+    await independent(other.userId, 'all_kids_courses', null)
+    await independent(randomUUID(), 'all_kids_courses', null, at(-1))
+    expect(await repo.listEndedCodePlans(await clock(), WINDOW, 50)).toEqual([])
+  })
+
+  test('dias extras: promessa original, ambos os públicos, uma vez por matrícula e sem renovação já coberta', async () => {
+    const kids = await gift(at(7)),
+      adult = await gift(at(7.5), 'adult')
+    await gift(at(3))
+    await gift(at(12))
+    const rows = await repo.listBonusDaysEntitlements(await clock(), WINDOW, 50)
+    expect(new Set(rows.map((row) => row.id))).toEqual(new Set([kids.courseId, adult.courseId]))
+    expect(rows.find((row) => row.id === kids.courseId)).toMatchObject({
+      audience: 'kids',
+      extraDays: 8,
+      courseTitle: 'Curso do presente',
+    })
+    expect(rows.find((row) => row.id === adult.courseId)).toMatchObject({
+      audience: 'adult',
+      extraDays: 8,
+    })
+    await independent(kids.userId, 'course', courses.kids.slug)
+    expect(
+      (await repo.listBonusDaysEntitlements(await clock(), WINDOW, 50)).map((row) => row.id),
+    ).toEqual([adult.courseId])
+    await repo.markAccessEndedMessageSent(
+      adult.courseId,
+      expiresOnKey(at(7.5)),
+      'gift_bonus_days',
+      await clock(),
+    )
+    expect(await repo.listBonusDaysEntitlements(await clock(), WINDOW, 50)).toEqual([])
+  })
+
+  test('extensão administrativa mantém o fim divulgado original ao calcular os dias extras', async () => {
+    const item = await gift(at(7))
+    await new ManageEntitlementService(
+      new DrizzleEntitlementAdminUnitOfWork(conn.db),
+      new DrizzleEntitlementRepository(conn.db),
+    ).execute({ id: item.courseId, action: 'extend', expiresAt: at(10), actorId: randomUUID() })
+    const rows = await repo.listBonusDaysEntitlements(await clock(), WINDOW, 50)
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({ id: item.courseId, extraDays: 11, expiresAt: at(10) })
+  })
+
+  test('recibos legados ativos ou vencidos não viram mensagens pela aparência do snapshot', async () => {
+    for (const kind of ['gift', 'subscription', 'code'] as const) {
+      const userId = randomUUID()
+      accounts.add(userId)
+      const sourceKind =
+        kind === 'gift' ? 'manual' : kind === 'subscription' ? 'subscription' : 'payment'
+      const sourceId = kind === 'gift' ? `scholarship:${randomUUID()}` : randomUUID()
+      const offerSlug =
+        kind === 'subscription'
+          ? 'comunidade-dos-criadores-mensal'
+          : kind === 'code'
+            ? 'plano-familia-codigo-6-meses'
+            : 'presente'
+      await conn.sql`insert into members.entitlements
+        (id,user_id,product_id,product_kind,access_type,course_ref,snapshot,status,source_kind,source_id,
+          subscription_id,granted_at,expires_at,idempotency_key,created_at,updated_at)
+        values (${randomUUID()},${userId},${randomUUID()},'course','course',${courses.kids.slug},
+          ${JSON.stringify({ offerSlug, accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' } })}::jsonb,
+          'expired',${sourceKind},${sourceId},${kind === 'subscription' ? sourceId : null},${at(-16).toISOString()},
+          ${at(-1).toISOString()},${randomUUID()},now(),now())`
+    }
+    expect(await repo.listGiftLifecycleEntitlements(await clock(), WINDOW, 50)).toEqual([])
+    expect(await repo.listEndedCommunitySubscriptions(await clock(), WINDOW, 50)).toEqual([])
+    expect(await repo.listEndedCodePlans(await clock(), WINDOW, 50)).toEqual([])
+  })
+
+  test('dias extras antigos: apenas original comprovado sem data gravada usa cálculo; dados inválidos não derrubam o job', async () => {
+    const userId = randomUUID()
+    accounts.add(userId)
+    const base = {
+      userId,
+      accessType: 'course' as const,
+      grantedAt: at(-8),
+      expiresAt: at(7),
+      asOf: await clock(),
+    }
+    const original = await grantProvedIndependentResource(conn.db, {
+      ...base,
+      courseRef: 'bonus-legado-original',
+      sourceId: `scholarship:${randomUUID()}`,
+      commercial: {
+        accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+        advertisedAccessDays: 7,
+      },
+    })
+    await grantProvedIndependentResource(conn.db, {
+      ...base,
+      courseRef: 'bonus-data-invalida',
+      commercial: {
+        accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+        advertisedAccessDays: 7,
+        advertisedEndsAt: '2026-99-99T15:00:00Z',
+      },
+    })
+    await grantProvedIndependentResource(conn.db, {
+      ...base,
+      courseRef: 'bonus-duracao-impossivel',
+      commercial: {
+        accessPolicy: { mode: 'fixed', durationValue: 2_000_000_000, durationUnit: 'days' },
+        advertisedAccessDays: 7,
+      },
+    })
+    const rows = await repo.listBonusDaysEntitlements(await clock(), WINDOW, 50)
+    expect(rows.map((row) => row.id)).toEqual([original.id])
+    expect(rows[0]?.extraDays).toBe(8)
   })
 })

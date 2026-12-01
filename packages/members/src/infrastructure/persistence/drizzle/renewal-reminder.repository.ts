@@ -1,4 +1,5 @@
 import { and, asc, eq, gte, inArray, isNull, lte, sql } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import { CHALLENGE_COURSE_REFS } from '../../../domain/entitlement/challenge-courses'
 import {
   ADULT_MURAL_FULL_REF,
@@ -24,8 +25,10 @@ import {
 import { CHALLENGE_MASTER_KEY_FOR_ROW } from './challenge-master-key'
 import type { Database } from './db'
 import { entitlementAccessWindowAt } from './entitlement-access.predicate'
-import { provedResourceDeadline } from './entitlement-lifecycle.predicate'
+import { provedResourceDeadline, provedSourceResourceEnd } from './entitlement-lifecycle.predicate'
 import { entitlementLifecycleMessagesSent, entitlements, renewalRemindersSent } from './schema'
+
+const lifecycleRow = alias(entitlements, 'e')
 
 /**
  * Repositório do lembrete de renovação (Drizzle/Postgres). O filtro "ainda sem
@@ -60,6 +63,9 @@ export class DrizzleRenewalReminderRepository
           expiresOn,
           offerSlug,
           productName,
+          needsMessage: sql<boolean>`${renewalRemindersSent.entitlementId} is null`.as(
+            'needs_message',
+          ),
         })
         .from(entitlements)
         .leftJoin(
@@ -84,7 +90,6 @@ export class DrizzleRenewalReminderRepository
             ), false)`,
             gte(entitlements.expiresAt, from),
             lte(entitlements.expiresAt, to),
-            isNull(renewalRemindersSent.entitlementId),
           ),
         ),
     )
@@ -102,6 +107,7 @@ export class DrizzleRenewalReminderRepository
         })
         .from(eligible)
         .groupBy(eligible.userId, eligibleOfferSlug, eligibleExpiresOn)
+        .having(sql`bool_or("eligible_renewal_entitlements"."needs_message")`)
         .orderBy(
           asc(sql`min("eligible_renewal_entitlements"."expires_at")`),
           asc(eligible.userId),
@@ -283,75 +289,49 @@ export class DrizzleRenewalReminderRepository
         slugs.map((slug) => sql`${slug}`),
         sql`, `,
       )
-    const kidsSubscriptions = list(COMMUNITY_SUBSCRIPTION_OFFER_SLUGS.kids)
-    const adultSubscriptions = list(COMMUNITY_SUBSCRIPTION_OFFER_SLUGS.adult)
     const adultMuralRefs = list([ADULT_MURAL_FULL_REF, ADULT_MURAL_VISITOR_REF])
     const rows = await this.db.execute(sql`
       with gifts as (
-        select e.id, e.user_id, e.source_id, e.expires_at, e.course_ref,
+        select e.id, e.user_id, e.source_id, e.expires_at, e.course_ref, e.access_type,
           -- O título do curso presenteado (15/11/2026): o e-mail nomeia o curso, sem copy fixa.
-          (select c.title from members.courses c where c.slug = e.course_ref limit 1) as course_title,
+          (select c.title from members.courses c where c.slug = e.course_ref and e.access_type = 'course') as course_title,
           case when e.expires_at <= ${nowIso}::timestamptz then 'gift_expired' else 'gift_expiry_2d' end
             as message_kind,
-          -- O público é do RESGATE inteiro (curso + Mural do mesmo source_id), lido de dados
-          -- imutáveis: o snapshot do curso presenteado (giftAudience) ou as chaves do Mural adulto.
-          -- Linha antiga sem nenhum dos dois é Kids.
-          case when exists (
-            select 1 from members.entitlements g
-             where g.user_id = e.user_id and g.source_id = e.source_id
-               and (g.snapshot ->> 'giftAudience' = 'adult' or g.course_ref in (${adultMuralRefs}))
-          ) then 'adult' else 'kids' end as audience
+          -- Read audience only from this proved receipt/resource, not an unproved sibling.
+          case when e.snapshot ->> 'giftAudience' = 'adult'
+            or e.course_ref in (${adultMuralRefs})
+            or (e.access_type = 'course' and exists (
+              select 1 from members.courses c where c.slug = e.course_ref and c.audience::text = 'adult'
+            )) then 'adult' else 'kids' end as audience
           from members.entitlements e
          where e.source_kind = 'manual'
            and e.source_id like 'scholarship:%'
            and e.expires_at is not null
-           and e.status::text in ('active', 'expired')
+           and case when e.expires_at <= ${nowIso}::timestamptz
+             then ${provedResourceDeadline(lifecycleRow, now, 'ended')}
+             else ${provedResourceDeadline(lifecycleRow, now, 'upcoming')} end
            and (
              -- No dia: venceu há pouco (a janela impede avisar presentes antigos no deploy).
              (e.expires_at <= ${nowIso}::timestamptz and e.expires_at > ${sinceIso}::timestamptz)
              -- Dois dias antes, no calendário de São Paulo, só com o presente ainda ativo.
              or (
-               e.status::text = 'active'
-               and e.expires_at > ${nowIso}::timestamptz
+               e.expires_at > ${nowIso}::timestamptz
                and (e.expires_at at time zone 'America/Sao_Paulo')::date
                  - (${nowIso}::timestamptz at time zone 'America/Sao_Paulo')::date <= 2
              )
            )
       ), eligible as (
-        select e.* from gifts e
-         where not exists (
+        select e.*, not exists (
              select 1 from members.entitlement_lifecycle_messages_sent sent
               where sent.entitlement_id = e.id
                 and sent.expires_on = (e.expires_at at time zone 'UTC')::date
                 and sent.message_kind = e.message_kind
-           )
-           -- Acesso mais forte e duradouro DO MESMO PÚBLICO (chave-mestra, assinatura da Comunidade
-           -- ou o mesmo curso/Mural por outra via) torna o fim do presente irrelevante. Mesma régua
-           -- do Desafio; o adulto espelha o Kids com as chaves adultas.
-           and not exists (
-             select 1 from members.entitlements stronger
-              where stronger.user_id = e.user_id
-                and stronger.source_id <> e.source_id
-                and stronger.status = 'active'
-                and (stronger.expires_at is null or stronger.expires_at > ${nowIso}::timestamptz)
-                and (stronger.expires_at is null or stronger.expires_at > e.expires_at)
-                and (
-                  (e.audience = 'kids' and (
-                    stronger.access_type = 'all_kids_courses'
-                    or stronger.snapshot ->> 'offerSlug' in (${kidsSubscriptions})))
-                  or (e.audience = 'adult' and (
-                    stronger.access_type = 'all_courses'
-                    or stronger.snapshot ->> 'offerSlug' in (${adultSubscriptions})))
-                  or stronger.course_ref in (
-                    select gift.course_ref from members.entitlements gift
-                     where gift.user_id = e.user_id and gift.source_id = e.source_id
-                       and gift.expires_at is not null
-                  )
-                )
-           )
+           ) as needs_message from gifts e
       ), groups as (
         select user_id, source_id, expires_at, message_kind from eligible
          group by user_id, source_id, expires_at, message_kind
+         -- These templates announce the course end. Mural-only expiry cannot claim that.
+         having bool_or(access_type = 'course') and bool_or(needs_message)
          order by expires_at, user_id, source_id
          limit ${limit}
       )
@@ -390,41 +370,55 @@ export class DrizzleRenewalReminderRepository
     const rows = await this.db.execute(sql`
       with candidates as (
         select e.id, e.user_id, e.source_id, e.expires_at,
-          coalesce(
-            (e.snapshot ->> 'advertisedEndsAt')::timestamptz,
-            e.expires_at - make_interval(days =>
-              (e.snapshot -> 'accessPolicy' ->> 'durationValue')::int
-                - (e.snapshot ->> 'advertisedAccessDays')::int)
-          ) as advertised_ends_at,
+          case when e.snapshot ? 'advertisedEndsAt' then
+            case when length(e.snapshot ->> 'advertisedEndsAt') <= 40
+              and e.snapshot ->> 'advertisedEndsAt' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$'
+              and pg_input_is_valid(e.snapshot ->> 'advertisedEndsAt', 'timestamp with time zone')
+              then (e.snapshot ->> 'advertisedEndsAt')::timestamptz end
+          else
+            -- Missing on an actual old original is different from a present, invalid promise.
+            -- Bound the arithmetic before using it; even malformed originals cannot overflow.
+            case when e.expires_at >= '0100-01-01T00:00:00Z'::timestamptz
+                + extra.days * interval '24 hours'
+              then e.expires_at - extra.days * interval '24 hours' end
+          end as advertised_ends_at,
           c.title as course_title,
           case when e.snapshot ->> 'giftAudience' = 'adult' or c.audience::text = 'adult'
             then 'adult' else 'kids' end as audience
           from members.entitlements e
           left join members.courses c on c.slug = e.course_ref
-         where e.status = 'active'
-           and e.access_type = 'course'
+          cross join lateral (select
+            case when pg_input_is_valid(e.snapshot -> 'accessPolicy' ->> 'durationValue', 'integer')
+              then (e.snapshot -> 'accessPolicy' ->> 'durationValue')::int end as real_days,
+            case when pg_input_is_valid(e.snapshot ->> 'advertisedAccessDays', 'integer')
+              then (e.snapshot ->> 'advertisedAccessDays')::int end as advertised_days
+          ) policy
+          cross join lateral (select case when policy.advertised_days > 0
+              and policy.real_days::bigint - policy.advertised_days between 1 and 3660000
+            then (policy.real_days::bigint - policy.advertised_days)::int end as days
+          ) extra
+         where e.access_type = 'course'
            and e.expires_at is not null
            and e.expires_at > ${nowIso}::timestamptz
-           and e.snapshot ->> 'advertisedAccessDays' ~ '^[0-9]+$'
+           and ${provedResourceDeadline(lifecycleRow, now, 'upcoming')}
+           and extra.days is not null
            and e.snapshot -> 'accessPolicy' ->> 'mode' = 'fixed'
            and e.snapshot -> 'accessPolicy' ->> 'durationUnit' = 'days'
-           and (e.snapshot -> 'accessPolicy' ->> 'durationValue') ~ '^[0-9]+$'
-           and (e.snapshot -> 'accessPolicy' ->> 'durationValue')::int
-             > (e.snapshot ->> 'advertisedAccessDays')::int
       ), due as (
-        select c.* from candidates c
-         where c.advertised_ends_at <= ${nowIso}::timestamptz
-           and c.advertised_ends_at > ${sinceIso}::timestamptz
-           and c.expires_at > c.advertised_ends_at
-           and not exists (
+        select c.*, not exists (
              select 1 from members.entitlement_lifecycle_messages_sent sent
               where sent.entitlement_id = c.id
                 and sent.expires_on = (c.expires_at at time zone 'UTC')::date
                 and sent.message_kind = 'gift_bonus_days'
-           )
+           ) as needs_message from candidates c
+         where c.advertised_ends_at <= ${nowIso}::timestamptz
+           and c.advertised_ends_at > ${sinceIso}::timestamptz
+           and c.expires_at > c.advertised_ends_at
+           and c.advertised_ends_at >= '0100-01-01T00:00:00Z'::timestamptz
       ), groups as (
         select user_id, source_id, expires_at from due
          group by user_id, source_id, expires_at
+         having bool_or(needs_message)
          order by expires_at, user_id, source_id
          limit ${limit}
       )
@@ -467,40 +461,26 @@ export class DrizzleRenewalReminderRepository
     const rows = await this.db.execute(sql`
       with candidates as (
         select e.id, e.user_id, e.subscription_id,
-          coalesce(e.expires_at, e.updated_at) as ended_at,
+          e.expires_at as ended_at,
           case when e.snapshot ->> 'offerSlug' in (${adult}) then 'adult' else 'kids' end as audience
           from members.entitlements e
          where e.subscription_id is not null
-           and e.status::text = 'expired'
-           -- Só o que venceu agora: nada de avisar vencimentos antigos quando o job estreia.
-           and e.updated_at > ${sinceIso}::timestamptz
-           and e.updated_at <= ${nowIso}::timestamptz
+           and e.expires_at > ${sinceIso}::timestamptz
+           and e.expires_at <= ${nowIso}::timestamptz
+           and ${provedResourceDeadline(lifecycleRow, now, 'ended')}
+           and ${provedSourceResourceEnd(lifecycleRow, now)}
            and e.snapshot ->> 'offerSlug' in (${kids}, ${adult})
       ), eligible as (
-        select c.* from candidates c
-         where not exists (
+        select c.*, not exists (
              select 1 from members.entitlement_lifecycle_messages_sent sent
               where sent.entitlement_id = c.id
                 and sent.expires_on = (c.ended_at at time zone 'UTC')::date
                 and sent.message_kind = 'subscription_ended'
-           )
-           -- Outro acesso ativo à Comunidade da mesma audiência (outra assinatura, a renovação
-           -- ou a chave-mestra) significa que o acesso não terminou.
-           and not exists (
-             select 1 from members.entitlements other
-              where other.user_id = c.user_id
-                and other.status = 'active'
-                and (other.expires_at is null or other.expires_at > ${nowIso}::timestamptz)
-                and (
-                  (c.audience = 'kids' and (
-                    other.snapshot ->> 'offerSlug' in (${kids}) or other.access_type = 'all_kids_courses'))
-                  or (c.audience = 'adult' and (
-                    other.snapshot ->> 'offerSlug' in (${adult}) or other.access_type = 'all_courses'))
-                )
-           )
+           ) as needs_message from candidates c
       ), groups as (
         select user_id, subscription_id, audience from eligible
          group by user_id, subscription_id, audience
+         having bool_or(needs_message)
          order by min(ended_at), user_id, subscription_id
          limit ${limit}
       )
@@ -529,13 +509,15 @@ export class DrizzleRenewalReminderRepository
         -- A mensal pelo código que encerrou agora (a assinatura venceu: validade + carência, ou
         -- o sinal de expiração). Nada de avisar vencimentos antigos quando o job estreia.
         select e.id, e.user_id, e.source_id, e.source_id as group_id,
-          coalesce(e.expires_at, e.updated_at) as ended_at,
+          e.expires_at as ended_at,
           'code_plan_subscription_ended' as message_kind
           from members.entitlements e
          where e.subscription_id is not null
-           and e.status::text = 'expired'
-           and e.updated_at > ${sinceIso}::timestamptz
-           and e.updated_at <= ${nowIso}::timestamptz
+           and e.source_kind = 'subscription'
+           and e.expires_at > ${sinceIso}::timestamptz
+           and e.expires_at <= ${nowIso}::timestamptz
+           and ${provedResourceDeadline(lifecycleRow, now, 'ended')}
+           and ${provedSourceResourceEnd(lifecycleRow, now)}
            and e.snapshot ->> 'offerSlug' = ${CODE_PLAN_MONTHLY_OFFER_SLUG}
         union all
         -- Os 6 meses que venceram agora, sem a renovação: outra compra ativa da mesma oferta que
@@ -546,41 +528,24 @@ export class DrizzleRenewalReminderRepository
           from members.entitlements e
          where e.subscription_id is null
            and e.source_kind = 'payment'
-           and e.status::text in ('active', 'expired')
            and e.expires_at is not null
            and e.expires_at <= ${nowIso}::timestamptz
            and e.expires_at > ${sinceIso}::timestamptz
            and e.snapshot ->> 'offerSlug' = ${CODE_PLAN_SIX_MONTHS_OFFER_SLUG}
            and e.snapshot -> 'accessPolicy' ->> 'mode' = 'fixed'
-           and not exists (
-             select 1 from members.entitlements renewed
-              where renewed.user_id = e.user_id
-                and renewed.source_id <> e.source_id
-                and renewed.status = 'active'
-                and renewed.snapshot ->> 'offerSlug' = ${CODE_PLAN_SIX_MONTHS_OFFER_SLUG}
-                and renewed.expires_at > e.expires_at
-           )
+           and ${provedResourceDeadline(lifecycleRow, now, 'ended')}
+           and ${provedSourceResourceEnd(lifecycleRow, now)}
       ), eligible as (
-        select c.* from candidates c
-         where not exists (
+        select c.*, not exists (
              select 1 from members.entitlement_lifecycle_messages_sent sent
               where sent.entitlement_id = c.id
                 and sent.expires_on = (c.ended_at at time zone 'UTC')::date
                 and sent.message_kind = c.message_kind
-           )
-           -- Outro plano da família ativo: a chave-mestra Kids FORA desta origem (a Comunidade,
-           -- outra assinatura, outra compra). A do próprio plano que acabou não conta.
-           and not exists (
-             select 1 from members.entitlements other
-              where other.user_id = c.user_id
-                and other.source_id <> c.source_id
-                and other.status = 'active'
-                and (other.expires_at is null or other.expires_at > ${nowIso}::timestamptz)
-                and other.access_type = 'all_kids_courses'
-           )
+           ) as needs_message from candidates c
       ), groups as (
         select user_id, group_id, message_kind from eligible
          group by user_id, group_id, message_kind
+         having bool_or(needs_message)
          order by min(ended_at), user_id, group_id
          limit ${limit}
       )

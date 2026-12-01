@@ -431,88 +431,27 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
     expect((await repo.findById(second.id))?.toSnapshot().grantedAt).toEqual(paidAt)
   })
 
-  // This legacy calendar-only fixture is not evidence of access authority. The bonus reader
-  // remains on the pending lifecycle migration; never reuse these rows as qualified originals.
-  test('dias de surpresa: fim divulgado gravado ou calculado, janela de 72 h, uma vez por matrícula', async () => {
-    const repo = new DrizzleRenewalReminderRepository(conn.db)
-    const WINDOW = 72 * 3_600_000
-    const policy = { mode: 'fixed', durationValue: 15, durationUnit: 'days' }
+  // Calendar/promise math now has qualified originals in access-ended-messages.repository.test.ts.
+  // A physically active legacy receipt is still not authority, even with plausible promise fields.
+  test('dias extras: metadados legados sem original não autorizam aviso', async () => {
     const account = acc[11]!
-    const realEnd = new Date(NOW.getTime() + 8 * DAY)
-    // Gravado: divulgado acabou há 1 h.
-    const recorded = await unqualifiedGrant({
+    await unqualifiedGrant({
       account,
-      grantedAt: '2033-05-03T15:00:00Z',
-      sourceKind: 'manual',
-      sourceId: 'scholarship:bonus-a',
-      expiresAt: realEnd,
-      snapshot: {
-        advertisedAccessDays: 7,
-        accessPolicy: policy,
-        advertisedEndsAt: new Date(NOW.getTime() - 3_600_000).toISOString(),
-      },
-    })
-    // Sem o campo gravado: conta antiga (fim real menos 8 dias = agora menos 1 dia).
-    const computed = await unqualifiedGrant({
-      account,
-      courseRef: parents.slug,
       grantedAt: '2033-05-02T15:00:00Z',
       sourceKind: 'manual',
-      sourceId: 'scholarship:bonus-b',
+      sourceId: 'scholarship:unqualified-bonus',
       expiresAt: new Date(NOW.getTime() + 7 * DAY),
-      snapshot: { advertisedAccessDays: 7, accessPolicy: policy, giftAudience: 'adult' },
-    })
-    // Fora: ainda no prazo divulgado, fora da janela, sem dias a mais, prazo em meses.
-    await unqualifiedGrant({
-      account,
-      grantedAt: '2033-05-09T15:00:00Z',
-      expiresAt: new Date(NOW.getTime() + 14 * DAY),
-      snapshot: { advertisedAccessDays: 7, accessPolicy: policy },
-    })
-    await unqualifiedGrant({
-      account,
-      grantedAt: '2033-04-20T15:00:00Z',
-      expiresAt: new Date(NOW.getTime() + DAY),
       snapshot: {
         advertisedAccessDays: 7,
-        accessPolicy: policy,
-        advertisedEndsAt: new Date(NOW.getTime() - 4 * DAY).toISOString(),
+        accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+        advertisedEndsAt: new Date(NOW.getTime() - DAY).toISOString(),
       },
     })
-    await unqualifiedGrant({
-      account,
-      grantedAt: '2033-05-03T15:00:00Z',
-      expiresAt: new Date(NOW.getTime() + 8 * DAY),
-      snapshot: { advertisedAccessDays: 15, accessPolicy: policy },
-    })
-    await unqualifiedGrant({
-      account,
-      grantedAt: '2033-05-03T15:00:00Z',
-      expiresAt: new Date(NOW.getTime() + 8 * DAY),
-      snapshot: { advertisedAccessDays: 7, accessPolicy: { ...policy, durationUnit: 'months' } },
-    })
-    const due = (await repo.listBonusDaysEntitlements(NOW, WINDOW, 50)).filter(
-      (r) => r.userId === account,
+    const rows = await new DrizzleRenewalReminderRepository(conn.db).listBonusDaysEntitlements(
+      NOW,
+      72 * 3_600_000,
+      50,
     )
-    expect(due.map((r) => r.id).sort()).toEqual([recorded, computed].sort())
-    expect(due.find((r) => r.id === recorded)).toMatchObject({
-      audience: 'kids',
-      courseTitle: 'Cadê',
-      extraDays: 8,
-      sourceId: 'scholarship:bonus-a',
-    })
-    expect(due.find((r) => r.id === computed)).toMatchObject({
-      audience: 'adult',
-      courseTitle: 'Guia',
-      extraDays: 8,
-    })
-    // O dedupe do envio (`gift_bonus_days` na data do fim real) tira a matrícula da lista.
-    await conn.sql`insert into members.entitlement_lifecycle_messages_sent (entitlement_id, expires_on, message_kind)
-      values (${recorded}, ${realEnd.toISOString().slice(0, 10)}, 'gift_bonus_days')`
-    expect(
-      (await repo.listBonusDaysEntitlements(NOW, WINDOW, 50))
-        .filter((r) => r.userId === account)
-        .map((r) => r.id),
-    ).toEqual([computed])
+    expect(rows.filter((row) => row.userId === account)).toEqual([])
   })
 })

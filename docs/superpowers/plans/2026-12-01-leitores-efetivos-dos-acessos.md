@@ -18,7 +18,7 @@ Continuação do item 5 da cobertura e do item 6 do recibo de reconciliação. A
 - [x] Lembretes de curso, início de acesso separado do recibo, keyset e cadência.
 - [x] Ciclo comportamental do Desafio e seus aliases.
 - [x] Renovação avulsa e expiração do Desafio pela continuidade efetiva do recurso.
-- [ ] Fim de assinatura/presente e dias extras.
+- [x] Fim de assinatura/presente e dias extras.
 - [ ] Revisão conjunta dos SQL diretos antes de concluir o item 5.
 
 ## Decisões de leitura

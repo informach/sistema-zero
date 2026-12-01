@@ -141,6 +141,17 @@ describe.skipIf(!url)('renovação: originais e continuidade no Postgres real', 
     await purchase({ paidAt: at(-24) })
     const rows = await repo.listExpiringTermEntitlements(await clock(), at(7), 1, await clock())
     expect(new Set(rows.map((row) => row.id))).toEqual(new Set(first.ids))
+    // Marking only one item after delivery must not change the next payload.
+    const marked = rows[0]
+    if (!marked) throw new Error('Combo sem itens')
+    await repo.markReminded(marked.id, marked.expiresAt.toISOString().slice(0, 10), await clock())
+    expect(
+      new Set(
+        (await repo.listExpiringTermEntitlements(await clock(), at(7), 1, await clock())).map(
+          (row) => row.id,
+        ),
+      ),
+    ).toEqual(new Set(first.ids))
     for (const row of rows)
       await repo.markReminded(row.id, row.expiresAt.toISOString().slice(0, 10), await clock())
     const remaining = await repo.listExpiringTermEntitlements(

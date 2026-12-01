@@ -106,7 +106,7 @@ export interface EndedCodePlanEntitlement {
   /** Agrupa as matrículas da mesma compra: a assinatura (mensal) ou o pagamento (6 meses). */
   groupId: string
   messageKind: CodePlanEndedKind
-  /** Data-chave do dedupe: o fim da validade (ou quando venceu, sem validade). */
+  /** Fim natural comprovado; atualização física da linha não cria essa data. */
   endedAt: Date
 }
 
@@ -157,18 +157,17 @@ export interface EndedSubscriptionEntitlement {
   userId: string
   subscriptionId: string
   audience: 'kids' | 'adult'
-  /** Data-chave do dedupe (`expires_at`, ou o momento em que venceu quando não há validade). */
+  /** Fim natural comprovado, incluindo a carência original. */
   endedAt: Date
 }
 
 export interface AccessEndedMessagesRepository {
   /**
-   * Presentes de 7 dias com aviso devido e ainda não enviado: `gift_expiry_2d` quando faltam
-   * até 2 dias no calendário de São Paulo e a matrícula segue `active` (revogada ou vencida
-   * antes da hora não recebe "vai terminar"); `gift_expired` quando venceu há no máximo `window`
-   * ms (nunca avisa presentes antigos). Pula quem tem acesso mais forte e duradouro do mesmo
-   * público: Kids = `all_kids_courses`, assinatura Kids ou o mesmo curso/Mural; adulto =
-   * `all_courses`, assinatura adulta ou o mesmo curso/Mural.
+   * Presentes com aviso devido: `gift_expiry_2d` até 2 dias antes no calendário
+   * de São Paulo; `gift_expired` no fim natural comprovado dentro de `windowMs`.
+   * A janela efetiva e a continuidade de cada recurso devem ter prova completa.
+   * Os templates anunciam o curso: Mural sozinho não produz aviso de fim do curso.
+   * Curso e itens elegíveis do mesmo resgate saem juntos; o limite conta resgates.
    */
   listGiftLifecycleEntitlements(
     now: Date,
@@ -176,8 +175,9 @@ export interface AccessEndedMessagesRepository {
     limit: number,
   ): Promise<GiftLifecycleEntitlement[]>
   /**
-   * Matrículas de assinatura da Comunidade que viraram `expired` nos últimos `windowMs` ms,
-   * sem aviso registrado, de contas SEM outro acesso ativo à Comunidade da mesma audiência.
+   * Fim natural comprovado da Comunidade nos últimos `windowMs`, incluindo carência.
+   * Não depende do sweep de status nem usa `updated_at` como fim. Só anuncia
+   * perda total quando todos os recursos finitos do combo têm fim comprovado.
    * `limit` conta grupos (conta + assinatura), nunca divide um combo entre ciclos.
    */
   listEndedCommunitySubscriptions(
@@ -187,8 +187,10 @@ export interface AccessEndedMessagesRepository {
   ): Promise<EndedSubscriptionEntitlement[]>
   /**
    * Matrículas de curso com prazo divulgado (`snapshot.advertisedAccessDays` menor que o prazo
-   * real em dias) cujo fim DIVULGADO passou há no máximo `windowMs` ms, ainda ativas e sem o aviso
-   * `gift_bonus_days`. Presente e compra de prazo fixo. `limit` conta entregas.
+   * real em dias) cujo fim DIVULGADO passou há no máximo `windowMs` ms. Exige
+   * janela ativa comprovada, sem acesso mais longo já coberto para o recurso.
+   * Promessa gravada inválida não é substituída pelo cálculo legado; só a ausência
+   * no original comprovado permite esse cálculo. `limit` conta entregas.
    */
   listBonusDaysEntitlements(
     now: Date,
@@ -196,13 +198,11 @@ export interface AccessEndedMessagesRepository {
     limit: number,
   ): Promise<BonusDaysEntitlement[]>
   /**
-   * O plano pelo código que terminou nos últimos `windowMs` ms, sem aviso registrado (lote 15):
-   * - `code_plan_subscription_ended`: a assinatura `plano-familia-codigo-mensal` virou `expired`;
-   * - `code_plan_ended`: a compra `fixed` de `plano-familia-codigo-6-meses` venceu, sem outra
-   *   compra ativa da mesma oferta que vá mais longe (a renovação antecipada).
-   * As duas pulam a conta com a chave-mestra Kids (`all_kids_courses`) ativa FORA daquela origem
-   * (outro plano da família: a Comunidade, outra assinatura ou outra compra). `limit` conta
-   * grupos (conta + origem).
+   * Fim natural comprovado do plano pelo código nos últimos `windowMs`:
+   * mensal (`code_plan_subscription_ended`) ou compra fixa (`code_plan_ended`).
+   * Todos os recursos finitos da origem precisam ter terminado, sem renovação
+   * contínua nem recurso atualmente coberto. Cortesia escolar não é assinatura.
+   * `limit` conta grupos (conta + origem); retry parcial conserva o combo inteiro.
    */
   listEndedCodePlans(
     now: Date,
