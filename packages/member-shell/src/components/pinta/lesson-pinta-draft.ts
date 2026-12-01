@@ -12,15 +12,22 @@ import {
   pintaWriteFormatVersion,
 } from '@sistemazero/core/creations'
 import {
+  isLegacyWorkshopAsset,
   type PintaAsset,
   pintaAssetFromWire,
   pintaAssetSchema,
   pintaAssetToWire,
 } from '@sistemazero/pinta/assets'
 import {
+  type PintaWorkshopAsset,
+  pintaLessonDocumentFingerprint,
+  writePintaLessonDocument,
+} from '@sistemazero/pinta/assets/lesson'
+import {
   type LessonDraftChannel,
   LessonDraftOutdatedError,
   type LessonDraftRemote,
+  type LessonDraftUpload,
 } from '../../lib/lesson-draft-cloud'
 import { decideLessonDraftSeed } from '../../lib/lesson-draft-seed'
 
@@ -183,13 +190,42 @@ export async function preparePintaLessonDraft(
 
 /** O produtor da subida: relê o banco na hora. */
 export function pintaDraftProducer(
-  deps: Pick<PintaDraftDeps, 'store'>,
+  deps: {
+    store: import('@sistemazero/pinta/lesson').PintaPersistence<PintaWorkshopAsset>
+    rootId?: string
+  },
   onFingerprint?: (fingerprint: string | null) => void,
 ) {
-  return async () => {
+  return async (): Promise<LessonDraftUpload> => {
+    if (deps.store.lessonDocument) {
+      const document = await deps.store.lessonDocument.capture()
+      if (!document || !deps.rootId || document.rootId !== deps.rootId)
+        throw new Error('O desenho aberto mudou. Abra a aula de novo antes de guardar na conta.')
+      const encoded = await writePintaLessonDocument(document.root, document.assets)
+      if (!encoded.ok) throw new Error('Não consegui conferir o desenho e todas as suas peças.')
+      const fingerprint = await pintaLessonDocumentFingerprint(encoded.document)
+      if (!fingerprint) throw new Error('Não consegui confirmar o conteúdo do desenho.')
+      try {
+        await deps.store.lessonDocument.confirm(document.basis)
+      } catch (cause) {
+        throw new Error('O desenho aberto mudou durante a gravação. Abra a aula de novo.', {
+          cause,
+        })
+      }
+      onFingerprint?.(fingerprint)
+      return {
+        documentJson: encoded.json,
+        name: encoded.document.root.name,
+        kind: encoded.document.root.kind,
+        updatedAt: Math.max(...document.assets.map((asset) => asset.updatedAt)),
+        fingerprint,
+        formatVersion: 8,
+      }
+    }
     const assets = await deps.store.listAllAssets()
     const asset = [...assets].sort((a, b) => b.updatedAt - a.updatedAt)[0]
     if (!asset) throw new Error('Não foi possível ler o desenho salvo')
+    if (!isLegacyWorkshopAsset(asset)) throw new LessonDraftOutdatedError()
     if (!pintaCanWriteNativeSchema(pintaAssetSchema(asset), pintaWriteFormatVersion(asset.kind)))
       throw new LessonDraftOutdatedError()
     const document = pintaAssetToWire(asset)

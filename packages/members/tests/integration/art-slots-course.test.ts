@@ -4,9 +4,13 @@
  * no core (`artSlotCourseIssues`); aqui o que se protege é que TODA gravação passa por ela, e que
  * o "Conferir" avisa antes de publicar.
  */
-import { describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createAsset, createLessonAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
+import {
+  assertBlockCoherent,
+  canonicalizeBlockContent,
+} from '../../src/application/content-admin/content-admin.service'
 import {
   changeDraft,
   draftRequest,
@@ -14,7 +18,17 @@ import {
   publishDraft,
   readDraft,
 } from '../draft-authoring-helpers'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
 import { buildApp } from '../helpers'
+
+let models: ReturnType<typeof createPintaModelAuthoringFixture>
+beforeAll(() => {
+  models = createPintaModelAuthoringFixture()
+})
+afterAll(() => {
+  models.close()
+})
+const authoringApp = () => buildApp({ pintaLessonModelSource: models.source })
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
@@ -92,7 +106,9 @@ async function curso(app: App) {
 }
 
 const publicar = (app: App, lessonId: string, content: Record<string, unknown>) =>
-  publishBlock(app, lessonId, { content: content as { kind: string } })
+  content.kind === 'pinta'
+    ? models.publish(app, lessonId, { content: content as { kind: string } })
+    : publishBlock(app, lessonId, { content: content as { kind: string } })
 
 async function conflito(res: Response) {
   expect(res.status).toBe(409)
@@ -103,7 +119,7 @@ async function conflito(res: Response) {
 
 describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
   test('o desenho numa aula e o jogo que o importa na seguinte passam, nos dois modos', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
     const [a1, a2, a3] = aulas.map((a) => a.id) as [string, string, string]
 
@@ -119,7 +135,7 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
   })
 
   test('jogo que importa uma vaga que nenhum desenho preenche → 409', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
 
     const message = await conflito(
@@ -130,7 +146,7 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
   })
 
   test('duas aulas preenchendo a mesma vaga → 409 nomeando as duas', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
 
     await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))
@@ -140,7 +156,7 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
   })
 
   test('vaga preenchida só DEPOIS do jogo → 409', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
 
     await publicar(app, aulas[2].id, pinta({ name: 'minha-chave' }))
@@ -151,7 +167,7 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
   })
 
   test('dentro da mesma aula, o desenho precisa vir antes do jogo', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
     const lessonId = aulas[0].id
     const sectionId = (await readDraft(app, lessonId)).document.sections[0]?.id
@@ -163,12 +179,19 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
       })
 
     await add(estudio([{ name: 'minha-chave', mode: 'add' }]))
-    await add(pinta({ name: 'minha-chave' }))
+    expect(
+      (
+        await models.publish(app, lessonId, {
+          content: pinta({ name: 'minha-chave' }),
+          draftOnly: true,
+        })
+      ).status,
+    ).toBe(200)
     await conflito(await publishDraft(app, lessonId))
   })
 
   test('modo trocar: a vaga precisa dizer a imagem, e ela precisa existir no jogo', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
 
     await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))
@@ -187,7 +210,7 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
   })
 
   test('modo materiais: o nome da vaga não pode ser uma imagem que o jogo já tem', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
 
     await publicar(app, aulas[0].id, pinta({ name: 'farol' }))
@@ -197,11 +220,11 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
   })
 
   test('tirar a vaga do desenho que um jogo importa → 409', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
     const blockId = randomUUID()
 
-    await publishBlock(
+    await models.publish(
       app,
       aulas[0].id,
       { content: pinta({ name: 'minha-chave' }) as { kind: string } },
@@ -210,7 +233,7 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
     )
     await publicar(app, aulas[1].id, estudio([{ name: 'minha-chave', mode: 'add' }]))
     await conflito(
-      await publishBlock(
+      await models.publish(
         app,
         aulas[0].id,
         { content: { kind: 'pinta', initialAsset: DESENHO } },
@@ -223,7 +246,7 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
 
 describe('vaga de arte no curso: reordenar e excluir', () => {
   test('reordenar as aulas pondo o jogo antes do desenho → 409, e a ordem fica', async () => {
-    const { app, courses } = buildApp()
+    const { app, courses } = authoringApp()
     const { moduleId, aulas } = await curso(app)
     await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))
     await publicar(app, aulas[1].id, estudio([{ name: 'minha-chave', mode: 'add' }]))
@@ -240,7 +263,7 @@ describe('vaga de arte no curso: reordenar e excluir', () => {
   })
 
   test('excluir a aula do desenho que um jogo importa → 409; a do jogo sai', async () => {
-    const { app, courses } = buildApp()
+    const { app, courses } = authoringApp()
     const { aulas } = await curso(app)
     await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))
     await publicar(app, aulas[1].id, estudio([{ name: 'minha-chave', mode: 'add' }]))
@@ -253,7 +276,7 @@ describe('vaga de arte no curso: reordenar e excluir', () => {
   })
 
   test('um curso que já nasceu torto não prende quem mexe em outra coisa', async () => {
-    const { app, courses } = buildApp()
+    const { app, courses } = authoringApp()
     const { aulas } = await curso(app)
     // Estado gravado por fora da autoria: um jogo importando uma vaga que ninguém preenche.
     courses.blocks.push({
@@ -272,7 +295,7 @@ describe('vaga de arte no curso: reordenar e excluir', () => {
 
 describe('vaga de arte no curso: o "Conferir" avisa antes de publicar', () => {
   test('o rascunho que criaria o problema já aparece na conferência', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
     const lessonId = aulas[0].id
     const sectionId = (await readDraft(app, lessonId)).document.sections[0]?.id
@@ -301,7 +324,7 @@ describe('vaga de arte no curso: o "Conferir" avisa antes de publicar', () => {
 
 describe('vaga de arte: review de 29/10/2026', () => {
   test('despublicar a aula do desenho que um jogo publicado importa → 409', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
     await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))
     await publicar(app, aulas[1].id, estudio([{ name: 'minha-chave', mode: 'add' }]))
@@ -314,19 +337,30 @@ describe('vaga de arte: review de 29/10/2026', () => {
     expect((await publishDraft(app, aulas[0].id, false)).status).toBe(200)
   })
 
-  test('vaga de arte num desenho de mapa é recusada', async () => {
-    const { app } = buildApp()
-    const { aulas } = await curso(app)
-    const mapa = pintaAssetToWire(
-      createAsset({ kind: 'tilemap', name: 'mapa', tilesetId: 'pecas', cols: 4, rows: 4 }),
-    )
-    const res = await publicar(app, aulas[0].id, {
-      kind: 'pinta',
-      initialAsset: mapa,
-      artSlot: { name: 'meu-mapa' },
+  test('vaga no mapa legado isolado continua recusada; modelo integral leva as peças e pode ser publicado', async () => {
+    const sheet = createAsset({ kind: 'tileset', name: 'pecas', tileSize: 16 })
+    const map = createAsset({
+      kind: 'tilemap',
+      name: 'mapa',
+      tilesetId: sheet.id,
+      cols: 4,
+      rows: 4,
     })
-    expect(res.status).not.toBe(200)
-    expect(JSON.stringify(await readJson(res))).toContain('Um mapa não vira imagem do jogo')
+    const content = {
+      kind: 'pinta' as const,
+      initialAsset: pintaAssetToWire(map),
+      artSlot: { name: 'meu-mapa' },
+    }
+    expect(() => assertBlockCoherent(canonicalizeBlockContent(content))).toThrow(
+      'Um mapa não vira imagem do jogo',
+    )
+    const { app } = authoringApp()
+    const { aulas } = await curso(app)
+    const response = await models.publish(app, aulas[0].id, { content, nativeAssets: [sheet, map] })
+    expect(response.status).toBe(200)
+    const published = await readJson(response)
+    expect(published.document.blocks.at(-1).content.initialAsset.root.kind).toBe('tilemap')
+    expect(published.document.blocks.at(-1).content.artSlot).toEqual({ name: 'meu-mapa' })
   })
 })
 
@@ -353,7 +387,7 @@ describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () =>
   })
 
   test('o modelo numa aula e o jogo que o importa nos materiais na seguinte passam', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
     expect((await publicar(app, aulas[0].id, molda('minha-nave'))).status).toBe(200)
     expect(
@@ -362,7 +396,7 @@ describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () =>
   })
 
   test('trocar uma imagem pelo modelo, colidir com um modelo do jogo ou vir depois → 409', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
     await publicar(app, aulas[0].id, molda('minha-nave'))
     expect(
@@ -385,7 +419,7 @@ describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () =>
   test('em modo materiais a vaga colide com o material de qualquer tipo → 409', async () => {
     // O member-shell procura o material pelo nome em todos os tipos e pula o tipo diferente:
     // o modelo com o nome de uma imagem (ou o desenho com o de um modelo) sumiria calado.
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
     await publicar(app, aulas[0].id, molda('farol'))
     const modeloContraImagem = await conflito(
@@ -394,16 +428,16 @@ describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () =>
     expect(modeloContraImagem).toContain('já tem uma imagem chamada "farol"')
     expect(modeloContraImagem).not.toContain('trocar a imagem')
 
-    await publicar(app, aulas[0].id, pinta({ name: 'nave' }))
+    expect((await publicar(app, aulas[0].id, pinta({ name: 'nave' }))).status).toBe(200)
     expect(
       await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'nave', mode: 'add' }]))),
     ).toContain('já tem um modelo 3D chamado "nave"')
   })
 
   test('um desenho e um modelo não preenchem a mesma vaga', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await curso(app)
-    await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))
+    expect((await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))).status).toBe(200)
     expect(await conflito(await publicar(app, aulas[1].id, molda('minha-chave')))).toContain(
       '"Aula 1" e "Aula 2"',
     )

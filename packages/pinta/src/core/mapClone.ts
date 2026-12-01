@@ -15,6 +15,7 @@ export function cloneMapIds<Map extends MapGraph>(
   map: Map,
   mapId = newId(),
   selectedObjectIds?: ReadonlySet<string>,
+  copiedObjectIds?: ReadonlyMap<string, string>,
 ): Map {
   const layerIds = new Map<string, string>(),
     objectIds = new Map<string, string>()
@@ -22,7 +23,8 @@ export function cloneMapIds<Map extends MapGraph>(
     layerIds.set(l.id, newId())
     if (isObjectLayer(l))
       for (const o of l.objects) {
-        if (!selectedObjectIds || selectedObjectIds.has(o.id)) objectIds.set(o.id, newId())
+        if (!selectedObjectIds || selectedObjectIds.has(o.id))
+          objectIds.set(o.id, copiedObjectIds?.get(o.id) ?? newId())
       }
   }
   const versions = resourceIdsForCopy(map.resources ?? [], objectIds, !selectedObjectIds)

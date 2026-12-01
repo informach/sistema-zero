@@ -109,3 +109,15 @@ it('the private causal asset entry reaches the native codecs without a browser r
     expect(curto(file)).not.toMatch(/^(components|lesson|state)\//)
   }
 })
+
+it('o documento da aula chega aos codecs nativos sem editor, React ou estado', () => {
+  const lesson = fechamento(resolve(import.meta.dir, 'lesson.ts'))
+  expect([...lesson.keys()].map(curto)).toContain('export/workshopDocument.ts')
+  for (const [file, trail] of lesson) {
+    expect(
+      externos(file).some((item) => item === 'react' || item.startsWith('react/')),
+      trail.map(curto).join(' → '),
+    ).toBe(false)
+    expect(curto(file)).not.toMatch(/^(components|lesson|state)\//)
+  }
+})

@@ -660,6 +660,23 @@ function AssetChangeReporter({ onChange }: { onChange: (asset: PintaAsset) => vo
   return null
 }
 
+function DocumentChangeReporter({
+  editor,
+  onChange,
+}: {
+  editor: WorkshopToolbarStore
+  onChange: () => void
+}): null {
+  const saved = useStore(editor, (state) => state.savedAsset)
+  const last = useRef(saved)
+  useEffect(() => {
+    if (saved === last.current) return
+    last.current = saved
+    onChange()
+  }, [saved, onChange])
+  return null
+}
+
 function AssetOpenMarker({ editor }: { editor: WorkshopToolbarStore }): null {
   const id = useStore(editor, (state) => state.asset.id)
   useEffect(() => {
@@ -684,6 +701,7 @@ export function EditorScreen({
     closeEditor,
     onEditorReady,
     onWorkshopEditorReady,
+    onDocumentChange,
     lesson,
   } = usePintaApp()
   const catalog = usePintaGallery((state) => state.assets)
@@ -707,6 +725,7 @@ export function EditorScreen({
           }
           if (
             lesson &&
+            !lesson.nativeDocument &&
             (!isPintaMemoryAsset(next) || isLocalRegionAsset(next) || !withinLessonMapLimits(next))
           ) {
             showToast(COPY.editor.lessonMapLimit)
@@ -733,7 +752,7 @@ export function EditorScreen({
           isPintaStorageBudgetError(error) ? COPY.gallery.storageBudget : COPY.editor.saveError,
         onSaved: (saved, linked) => gallery.getState().absorbMany([saved, ...linked]),
         recoverPersisted: (error, sourceId) => {
-          if (!(error instanceof PintaLocalConflictError)) return null
+          if (lesson?.nativeDocument || !(error instanceof PintaLocalConflictError)) return null
           const copies: ReadonlyMap<string, PintaWorkshopAsset> = error.forks
           const copy = copies.get(sourceId),
             linked = [...copies.values()].filter((a) => a.id !== copy?.id)
@@ -910,7 +929,9 @@ export function EditorScreen({
   const screen = (
     <>
       <AssetOpenMarker editor={stores.editor} />
-      {editorContext && adapter.onChange ? (
+      {onDocumentChange ? (
+        <DocumentChangeReporter editor={stores.editor} onChange={onDocumentChange} />
+      ) : editorContext && adapter.onChange ? (
         <AssetChangeReporter onChange={adapter.onChange} />
       ) : null}
       <div className="flex min-h-0 flex-1 flex-col">

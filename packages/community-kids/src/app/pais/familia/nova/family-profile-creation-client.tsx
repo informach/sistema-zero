@@ -16,6 +16,7 @@ import { ParentShell } from '../../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../../_components/parent-ui'
 import { childHref } from '../../parent-routes'
 import { GuardianFeedback, guardianErrorCode } from '../../responsaveis/guardian-ui'
+import { collectFamilyProfileSources } from './family-profile-sources'
 
 type Family = { id: string; version: number; state: string; principalUserId: string | null }
 type Source = FamilyProfileSources['sources'][number]
@@ -71,6 +72,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
   const load = useCallback(async (signal: AbortSignal) => {
     setLoading(true)
     setError(null)
+    setSources([])
     try {
       const [page, current] = await Promise.all([
         apiGet<{ families: Family[] }>('/api/parents/familias', undefined, { signal }),
@@ -80,12 +82,17 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
       setFamily(active)
       setTerms(current)
       if (active) {
-        const list = await apiGet<FamilyProfileSources>(
-          `/api/parents/familias/${active.id}/fontes`,
-          undefined,
-          { signal },
+        const available = await collectFamilyProfileSources(
+          active.id,
+          (cursor) =>
+            apiGet<FamilyProfileSources>(
+              `/api/parents/familias/${active.id}/fontes${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`,
+              undefined,
+              { signal },
+            ),
+          signal,
         )
-        setSources([...list.sources])
+        setSources(available)
       }
     } catch (cause) {
       if (!signal.aborted) setError(guardianErrorCode(cause))

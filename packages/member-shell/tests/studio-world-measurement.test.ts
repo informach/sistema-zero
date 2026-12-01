@@ -29,6 +29,7 @@ const MEDIDA = {
     texturas: 80,
     programas: 12,
     bytesDeTexturas: 3e7,
+    coberturaDeTexturas: { completa: true, contadas: 80, alocadas: 80, problemas: [] as string[] },
   },
   rota: { pontos: 17, metros: 6000, voltas: 0.15 },
 }
@@ -61,6 +62,43 @@ describe('a medida dos mundos grandes', () => {
       { ...MEDIDA, rota: { pontos: 1, metros: 2 } },
     ])
       expect(conferirMedida(ruim)).toBeNull()
+  })
+
+  it('não aprova bytes antigos ou cobertura parcial e recusa uma cobertura contraditória', () => {
+    const { coberturaDeTexturas: _antiga, ...antiga } = MEDIDA.memoria
+    const legado = conferirMedida({ ...MEDIDA, memoria: antiga })
+    expect(legado).not.toBeNull()
+    if (!legado) throw new Error('Recibo anterior deve continuar legível')
+    expect(aceiteDaMedida(legado).find((i) => i.nome.startsWith('Texturas'))?.ok).toBeNull()
+    const parcial = {
+      ...MEDIDA,
+      memoria: {
+        ...MEDIDA.memoria,
+        bytesDeTexturas: 0,
+        coberturaDeTexturas: {
+          completa: false,
+          contadas: 0,
+          alocadas: 80,
+          problemas: ['Uniforms ausentes'],
+        },
+      },
+    }
+    const recebida = conferirMedida(parcial)
+    expect(recebida?.memoria.coberturaDeTexturas).toEqual(parcial.memoria.coberturaDeTexturas)
+    expect(aceiteDaMedida(parcial).find((i) => i.nome.startsWith('Texturas'))?.ok).toBeNull()
+    for (const cobertura of [
+      { completa: true, contadas: 0, alocadas: 80, problemas: [] },
+      { completa: true, contadas: 1, alocadas: 1, problemas: [] },
+      { completa: true, contadas: 80, alocadas: 80, problemas: ['Falta'] },
+      { completa: true, contadas: -1, alocadas: -1, problemas: [] },
+      { completa: false, contadas: 0, alocadas: null, problemas: [3] },
+    ])
+      expect(
+        conferirMedida({
+          ...MEDIDA,
+          memoria: { ...MEDIDA.memoria, coberturaDeTexturas: cobertura },
+        }),
+      ).toBeNull()
   })
 
   it('a chave ordena por dia e hora', () => {
@@ -188,9 +226,9 @@ describe('o aceite do plano (notebook simples, JS)', () => {
       ...MEDIDA,
       memoria: { ...MEDIDA.memoria, ...x },
     })
-    expect(situacao(mem({ bytesDeTexturas: 97 * 1024 * 1024 }))['Texturas na placa de vídeo']).toBe(
-      false,
-    )
+    expect(
+      situacao(mem({ bytesDeTexturas: 97 * 1024 * 1024 }))['Texturas ao final (estimativa lógica)'],
+    ).toBe(false)
     expect(situacao(mem({ heapJs: 351e6 }))['Memória do JavaScript']).toBe(false)
     expect(situacao(mem({ heapJs: null as unknown as number }))['Memória do JavaScript']).toBeNull()
   })

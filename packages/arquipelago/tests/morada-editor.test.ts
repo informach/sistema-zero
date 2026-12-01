@@ -15,6 +15,7 @@ import {
   alturaDoCentro,
   apoiarNoEncaixe,
   apoiosDaPeca,
+  colocarPecaAtual,
   comAltura,
   descerParaOChao,
   entraNosMoveis,
@@ -55,6 +56,54 @@ function scenario(): MoradaHouse {
 }
 
 describe('o editor da casa do jogo com as regras do Meu quarto (01/12/2026)', () => {
+  test('mover conserva a cor, o material, a rotação e a altura editados na casa atual', () => {
+    const house = createMoradaHouse()
+    const lamp: MoradaInstance = {
+      id: 'luz-movida',
+      pieceId: 'moveis/luzes/lustre_velas',
+      roomId: house.roomId,
+      position: [0, 2, 1],
+      rotation: Math.PI / 2,
+      colors: { metal: '#112233' },
+      materials: { metal: { color: '#445566' } },
+    }
+    const ceiling = Object.values(MORADA_CATALOG.pieces).find(
+      (p) => p.mount === 'ceiling' && p.size.every((v) => v < 1),
+    )
+    if (!ceiling) throw new Error('A biblioteca precisa ter uma luminária de teto.')
+    lamp.pieceId = ceiling.id
+    house.instances.push(lamp)
+    const placed = colocarPecaAtual(
+      house,
+      lamp.pieceId,
+      { kind: 'floor', point: [-1, 1] },
+      {
+        roomId: house.roomId,
+        rotation: 0,
+        movingId: lamp.id,
+      },
+    )
+    expect(placed?.valid).toBe(true)
+    expect(placed?.instance).toMatchObject({
+      id: lamp.id,
+      rotation: lamp.rotation,
+      colors: lamp.colors,
+      materials: lamp.materials,
+    })
+    expect(placed?.instance.position[1]).toBe(lamp.position[1])
+    expect(
+      colocarPecaAtual(
+        house,
+        lamp.pieceId,
+        { kind: 'floor', point: [-1, 1] },
+        {
+          roomId: house.roomId,
+          rotation: 0,
+          movingId: 'peça-retirada',
+        },
+      ),
+    ).toBeNull()
+  })
   test('o encaixe tem o nome do móvel, sem "slot_"', () => {
     expect(nomeDoEncaixe('slot_tampo')).toBe('tampo')
     expect(nomeDoEncaixe('prateleira_2')).toBe('prateleira 2')

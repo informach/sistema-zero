@@ -1,4 +1,7 @@
-import { type PintaAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
+import {
+  type PintaLessonModel,
+  PintaLessonModelSchema,
+} from '@sistemazero/core/learning/pinta-lesson-model'
 import type { EditableStudioProject } from '@sistemazero/studio'
 import { type BlockForm, buildContent } from './lesson-block-form'
 import type { LessonFormBuffer } from './lesson-form-buffer'
@@ -7,7 +10,7 @@ import type { LessonBlockContent } from './types'
 export type LessonFormResourceSnapshot =
   | { kind: 'none' }
   | { kind: 'studio'; opening: LessonFormBuffer<BlockForm>; project: EditableStudioProject }
-  | { kind: 'pinta'; opening: LessonFormBuffer<BlockForm>; asset: PintaAsset }
+  | { kind: 'pinta'; opening: LessonFormBuffer<BlockForm>; model: PintaLessonModel }
 
 /** The existing content builder receives its own mutable fields, never the buffer's frozen
  * objects. Call only at serialization/capture, not from a form setter or every render. */
@@ -40,7 +43,7 @@ export function buildLessonFormContent(
     copyOpening(opening),
     resource.kind === 'studio' ? resource.project : undefined,
     previousContent,
-    resource.kind === 'pinta' ? pintaAssetToWire(resource.asset) : undefined,
+    resource.kind === 'pinta' ? PintaLessonModelSchema.parse(resource.model) : undefined,
   )
   if (!opening.isCurrent()) throw new Error('Esta não é mais a abertura ativa do formulário.')
   return content

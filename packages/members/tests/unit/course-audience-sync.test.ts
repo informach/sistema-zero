@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
+import { CourseTransferTaskSchema } from '@sistemazero/core/course/publication'
 import { defaultLessonSection, type LessonDraftDocument } from '@sistemazero/core/learning'
+import {
+  type PintaLessonModel,
+  pintaLessonModelKey,
+} from '@sistemazero/core/learning/pinta-lesson-model'
 import {
   adultSalesUrl,
   hash,
@@ -15,6 +20,12 @@ import {
   readPublicationSnapshot,
   storePublicationSnapshot,
 } from '../../src/domain/course-publication/jobs'
+import { promotedCourseSource } from '../../src/domain/course-publication/promotion'
+import {
+  courseTransferProof,
+  courseTransferTasks,
+} from '../../src/domain/course-publication/transfer'
+import type { PublicationWorkTask } from '../../src/domain/ports/course-publication.port'
 import { canonicalJson, stableJson } from '../../src/domain/shared/stable-json'
 
 describe('promoção do Kids staging para produção', () => {
@@ -451,5 +462,108 @@ describe('sincronizar curso publicado entre públicos', () => {
       'https://sistemazero.com.br/pro/busca',
     )
     expect(() => adultSalesUrl('https://sistemazero.com.br/outra', null)).toThrow('/kids/')
+  })
+})
+
+describe('modelo Pinta nativo na promoção e cópia de curso', () => {
+  const model: PintaLessonModel = {
+    kind: 'pinta-lesson-model',
+    version: 1,
+    formatVersion: 8,
+    sha256: 'a'.repeat(64),
+    bytes: 100,
+    root: { id: 'mapa', name: 'Modelo completo', kind: 'tilemap' },
+    contentFingerprint: 'v2:' + 'b'.repeat(64),
+    storageRef: 'r2priv:' + pintaLessonModelKey('a'.repeat(64)),
+  }
+  const context = {
+    version: 1 as const,
+    profileHash: 'c'.repeat(64),
+    origin: {
+      publicBaseUrl: 'https://stage.test',
+      publicBucket: 'stage',
+      privateBucket: 'stage-private',
+    },
+  }
+  const source = () => {
+    const value = fixture().source,
+      lesson = value.lessons[0]!
+    delete value.course.metadata?.salesPageUrl
+    lesson.published.blocks[0]!.content = { kind: 'pinta', initialAsset: structuredClone(model) }
+    lesson.draft = { revision: 'draft', document: structuredClone(lesson.published) }
+    return value
+  }
+  test('publicado e rascunho compartilham uma tarefa privada e preservam o modelo inteiro no destino', () => {
+    const value = source(),
+      tasks = courseTransferTasks(value, context)
+    expect(tasks).toHaveLength(1)
+    const task = tasks[0]!
+    expect(CourseTransferTaskSchema.safeParse(task.input).success).toBe(true)
+    expect(task.input).toMatchObject({
+      kind: 'r2-copy',
+      visibility: 'private',
+      key: model.storageRef.slice(7),
+      destinationKind: 'pinta-model',
+      model,
+    })
+    const result = {
+      kind: 'r2-copy',
+      visibility: 'private',
+      sourceKey: model.storageRef.slice(7),
+      sourceEtag: 'source',
+      bytes: model.bytes,
+      destinationKey: model.storageRef.slice(7),
+      destinationEtag: 'target',
+      url: model.storageRef,
+    }
+    const work: PublicationWorkTask = { ...task, taskKey: task.id, status: 'completed', result }
+    const proof = courseTransferProof(context, [work]),
+      promoted = promotedCourseSource(value, proof)
+    expect(promoted.lessons[0]?.published.blocks[0]?.content.initialAsset).toEqual(model)
+    expect(promoted.lessons[0]?.draft?.document.blocks[0]?.content.initialAsset).toEqual(model)
+    expect(value.lessons[0]?.published.blocks[0]?.content.initialAsset).toEqual(model)
+    expect(() =>
+      courseTransferProof(context, [
+        {
+          ...work,
+          result: {
+            ...result,
+            destinationKey: 'admin/course-publication/other/file.gz',
+            url: 'r2priv:admin/course-publication/other/file.gz',
+          },
+        },
+      ]),
+    ).toThrow('chave canônica')
+  })
+  test('mesmo hash com metadados divergentes ou modelo futuro é recusado antes de copiar', () => {
+    const value = source(),
+      draft = value.lessons[0]!.draft!
+    draft.document.blocks[0]!.content.initialAsset = {
+      ...model,
+      root: { ...model.root, name: 'Outro nome' },
+    }
+    expect(() => courseTransferTasks(value, context)).toThrow('metadados conflitantes')
+    draft.document.blocks[0]!.content.initialAsset = { ...model, version: 2 }
+    expect(() => courseTransferTasks(value, context)).toThrow()
+  })
+  test('chave didática sem modelo completo e downgrade para papel genérico são recusados', () => {
+    const value = source(),
+      lesson = value.lessons[0]!
+    lesson.published.blocks[0]!.content = {
+      kind: 'image',
+      url: model.storageRef,
+      alt: 'Não é um modelo',
+    }
+    lesson.draft = null
+    expect(() => courseTransferTasks(value, context)).toThrow('sem referência completa')
+    expect(
+      CourseTransferTaskSchema.safeParse({
+        kind: 'r2-copy',
+        visibility: 'private',
+        key: model.storageRef.slice(7),
+        destinationKind: 'file',
+        sources: [model.storageRef],
+      }).success,
+    ).toBe(false)
   })
 })

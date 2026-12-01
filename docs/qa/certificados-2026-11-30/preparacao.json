@@ -1,0 +1,30 @@
+{
+  "at": "2026-11-30T19:34:42.564Z",
+  "originCommits": [
+    "b7ab9bbcfebf894cde5f20fba6b8c5a9cc9e6a60",
+    "ea044b05450f25cd638137d27652288eb43d4128"
+  ],
+  "preservedCt03Source": "7df4bdde26c57ab1e47dc51ff812861b38bdfdd7",
+  "contractsAndSixTypesRun": 46495261326,
+  "contractsAndSixTypes": "success",
+  "migrationGenerationRun": 46496072067,
+  "migrationDatabaseProof": "success",
+  "migrationTag": "0177_certificate_workload",
+  "sqlIdenticalToStagingCertificateOnly": true,
+  "historicalSqlUnchanged": true,
+  "missingCustomSnapshot0176": {
+    "reconstructed": true,
+    "delta": ["enums.members.teacher_thread_context.values"]
+  },
+  "newSchemaDelta": [
+    "tables.members.certificates_issued.columns.workload_hours",
+    "tables.members.certificates_issued.checkConstraints.certificates_issued_workload_hours_check",
+    "tables.members.courses.columns.workload_hours",
+    "tables.members.courses.checkConstraints.courses_workload_hours_check"
+  ],
+  "journalPrefixPreserved": true,
+  "stagingOtherMigrationsImported": false,
+  "productionDeployStarted": false,
+  "courseConfigurationChanges": false,
+  "heavyWork": "GitHub only"
+}

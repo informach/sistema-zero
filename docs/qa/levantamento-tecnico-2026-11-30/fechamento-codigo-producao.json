@@ -1,0 +1,256 @@
+{
+  "at": "2026-11-30T23:23:48.600Z",
+  "state": "CODE_ONLY_BACKLOG_COMPLETE_IN_PRODUCTION",
+  "scope": "Original21front audit reconciled by CT01–CT05; no new content added",
+  "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+  "qualifiedSource": "51b0729f318c9786701c3cb8e992974ab4472648",
+  "pr": 307,
+  "qualification": [
+    {
+      "kind": "directed",
+      "run": 46499237520,
+      "source": "51b0729f318c9786701c3cb8e992974ab4472648",
+      "passed": 11,
+      "status": "success"
+    },
+    {
+      "kind": "official",
+      "run": 46499252151,
+      "source": "51b0729f318c9786701c3cb8e992974ab4472648",
+      "passed": 13,
+      "status": "success"
+    },
+    {
+      "kind": "config",
+      "run": 46499252037,
+      "source": "51b0729f318c9786701c3cb8e992974ab4472648",
+      "passed": 1,
+      "status": "success"
+    },
+    {
+      "kind": "equivalence",
+      "run": 46499252010,
+      "source": "51b0729f318c9786701c3cb8e992974ab4472648",
+      "passed": 1,
+      "status": "success"
+    }
+  ],
+  "waves": [46511036507, 46512190949, 46515498240],
+  "production": [
+    {
+      "name": "gateway",
+      "deployments": [
+        {
+          "id": "e4ca7c72-da9b-4c06-b349-6f2b458a15b0",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7"
+        },
+        {
+          "id": "3abc7900-b589-4690-8c3d-181734ec7d7a",
+          "status": "REMOVED",
+          "source": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
+        }
+      ]
+    },
+    {
+      "name": "members",
+      "deployments": [
+        {
+          "id": "7bfe4e1f-3e12-47fd-974d-070a297edc02",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7"
+        },
+        {
+          "id": "746e0a20-e092-4ccd-83a1-61c8ccd4a437",
+          "status": "REMOVED",
+          "source": "385ea6a9a30bc67d73f1db8c95c82250c78d6c2c"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "deployments": [
+        {
+          "id": "7325ca6a-72db-416f-bdb3-5de3c65d018c",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7"
+        },
+        {
+          "id": "4d3834e8-b415-4919-bacd-cffb7f79ae9a",
+          "status": "REMOVED",
+          "source": "385ea6a9a30bc67d73f1db8c95c82250c78d6c2c"
+        }
+      ]
+    },
+    {
+      "name": "kids",
+      "deployments": [
+        {
+          "id": "438d8eab-88f2-4b7c-bb5b-640c25a65687",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7"
+        },
+        {
+          "id": "d768416b-b6d7-4425-8843-f8040742be78",
+          "status": "REMOVED",
+          "source": "385ea6a9a30bc67d73f1db8c95c82250c78d6c2c"
+        }
+      ]
+    },
+    {
+      "name": "community",
+      "deployments": [
+        {
+          "id": "0da798e3-f7e4-48fd-942d-7be66e0dc52e",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7"
+        },
+        {
+          "id": "583b54b6-e101-41de-b16c-a63618f67471",
+          "status": "REMOVED",
+          "source": "385ea6a9a30bc67d73f1db8c95c82250c78d6c2c"
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "deployments": [
+        {
+          "id": "524bd295-4e82-4cd6-a1f9-3b3bf7290237",
+          "status": "SUCCESS",
+          "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7"
+        },
+        {
+          "id": "4195672d-bf47-47f6-9ad4-4c04e7c86a92",
+          "status": "REMOVED",
+          "source": "6e5a593af4a261255d79e1c88db2d4745a4dda9b"
+        }
+      ]
+    },
+    {
+      "name": "funnel",
+      "deployments": [
+        {
+          "id": "6ca19265-8499-4835-9536-f51baa9c0580",
+          "status": "SUCCESS",
+          "source": "5400ea1d105390390a376444c2aecf9adc7ffa99"
+        },
+        {
+          "id": "fa942be4-86ec-4160-876e-b5578fa77802",
+          "status": "REMOVED",
+          "source": "13f528aed7e81688586cd438e85532bb2514e547"
+        }
+      ]
+    },
+    {
+      "name": "referrals",
+      "deployments": [
+        {
+          "id": "40819834-0d4e-422e-8156-8bf2b56f7d63",
+          "status": "SUCCESS",
+          "source": "5400ea1d105390390a376444c2aecf9adc7ffa99"
+        },
+        {
+          "id": "ea3ad161-811e-4450-80cf-6345c743a969",
+          "status": "REMOVED",
+          "source": "19de0620e83c491f029344a054ee2463674a55c9"
+        }
+      ]
+    }
+  ],
+  "allSixPromotedServicesSuccess": true,
+  "allSixPredecessorsRemoved": true,
+  "campaignsUntouched": true,
+  "currentPublishedAcceptance": "ct03-certificados-aceite-publicado.json",
+  "otherAcceptance": "ct01-ct04-aceite-producao.json",
+  "technicalQueue": [
+    {
+      "id": "CT01",
+      "state": "complete",
+      "feature": "Child public nickname edit; session renewal and original nickname restored"
+    },
+    {
+      "id": "CT02",
+      "state": "complete",
+      "feature": "Voice concurrency4 and batch12; cache and resumed generation"
+    },
+    {
+      "id": "CT03",
+      "state": "complete",
+      "feature": "Full regional Pinta lesson document, teacher model, cloud/delivery/review/recovery, JS/Python destinations; one new active writer"
+    },
+    {
+      "id": "CT04",
+      "state": "complete",
+      "feature": "Current large examples for staff; ordinary student access denied"
+    },
+    {
+      "id": "CT05",
+      "state": "complete",
+      "feature": "Canonical logical texture counter; measured coverage and limitations recorded"
+    }
+  ],
+  "singleWriter": {
+    "state": "new active writer only; historical readers/recovery preserved",
+    "sourceCheck": "No pintaAssetToWire in production Admin src; PintaLessonAuthoring captures complete document or unsaved complete backup",
+    "readerAndWriterOrder": "Gateway, Members/Auth+Kids/Community, Adminlast"
+  },
+  "python": {
+    "state": "unchanged existing single active distribution",
+    "release": "2026-11-28-cenarios-1",
+    "sha256": "6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31",
+    "newPromotion": false,
+    "evidence": "Preserved canonical wave manifests and previous LG06/LG08 proof; not independently rebuilt in this closeout"
+  },
+  "journey": {
+    "publishedVersion": 4,
+    "evidence": "Allthree canonical wave manifests"
+  },
+  "staging": {
+    "observed": [
+      {
+        "serviceId": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+        "deployments": [
+          {
+            "id": "bb32040d-e9d5-4bec-8b70-8497ceea0524",
+            "status": "SUCCESS",
+            "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2"
+          }
+        ]
+      },
+      {
+        "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+        "deployments": [
+          {
+            "id": "89d43c2d-1186-4701-9376-241d381ec969",
+            "status": "SUCCESS",
+            "source": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2"
+          }
+        ]
+      }
+    ],
+    "otherOwnerLatestSource": "a07f19caed22d6b82f563c368d7740e1be80f37e",
+    "otherOwnerCi": 46535452180,
+    "state": "Separate active Families/Schools front; preserve work and do not redeploy over it",
+    "pendingPreservationPr": 308,
+    "remaining": "After compatible staging code, mirror explicitly authorized certificate course changes; keep migration lineages reconciled"
+  },
+  "deferred": [
+    {
+      "id": "LG03",
+      "reason": "Lesson/video/material production and course reconciliation; final content phase"
+    },
+    {
+      "id": "LG10",
+      "reason": "Arquipelago world not ready for integration; last delivery"
+    },
+    {
+      "id": "Future enhancements",
+      "reason": "Cloud history, physical-device benchmarking and larger audit sizes remain outside accepted scope"
+    }
+  ],
+  "heavyWork": "All tests/types/builds/rendering qualified on GitHub; this closeout only reads metadata, source and existing evidence",
+  "newProductionDeploysInCloseout": false,
+  "noNewCourseOrProgressChangesInCloseout": true,
+  "originalPintaTabPreserved": true
+}

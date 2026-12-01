@@ -3,9 +3,10 @@ import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { isDocumentRecord, ProjectDocumentError } from '../core/projectDocumentGuards'
 import { localSnapshotsEqual } from '../project-migrations/localTransaction'
 import {
+  commitConditionalWritePlans,
   conditionalGeneration,
-  conditionalWrite,
   type IdbWrite,
+  type PreparedConditionalWrite,
   readPhysicalProjectRecords,
   readValue,
   readValues,
@@ -15,7 +16,10 @@ import { BACKUP_KEY_SUFFIX, backupPrefixes } from './projectBackupKeys'
 import { applicationBudgetKey, RETAINED_PROJECT_PREFIX } from './projectStorageKeys'
 import { ProjectWriteConflict } from './projectStorageRevision'
 import { isRegionalProjectScope, type ProjectStorageScope } from './projectStorageRuntime'
-import type { RetainedApplicationBudget } from './retainedProjectApplications'
+import {
+  mergeRetainedApplicationBudget,
+  type RetainedApplicationBudget,
+} from './retainedProjectApplications'
 import { legacyProjectKeys } from './retainedProjectKeys'
 import {
   capturedRetainedBody,
@@ -127,25 +131,29 @@ type Guard = readonly [key: IDBValidKey, value: unknown]
 /** All digests and the complete new head are prepared before entering this transaction.
  * The only rows shared across projects are immutable bodies, their reference counts and the ledger.
  */
-export async function commitRetainedProject(
+export type RetainedProjectCommitOptions = {
+  id: string
+  expectedToken: string | null
+  origin: string
+  candidate: PreparedRetention | null
+  source?: ReadonlyArray<Guard>
+  retireLegacy?: true
+  /** Guarded rows (each one also in `source`) deleted in the same transaction. */
+  retire?: readonly IDBValidKey[]
+  absent?: readonly IDBKeyRange[]
+  ready?: () => boolean
+  applicationBudget?: RetainedApplicationBudget
+  builderDeletion?: boolean
+}
+
+export async function prepareRetainedProjectCommit(
   scope: ProjectStorageScope,
-  options: {
-    id: string
-    expectedToken: string | null
-    origin: string
-    candidate: PreparedRetention | null
-    source?: ReadonlyArray<Guard>
-    retireLegacy?: true
-    /** Guarded rows (each one also in `source`) deleted in the same transaction. */
-    retire?: readonly IDBValidKey[]
-    absent?: readonly IDBKeyRange[]
-    ready?: () => boolean
-    applicationBudget?: RetainedApplicationBudget
-    builderDeletion?: boolean
-  },
-): Promise<RetainedManifest> {
+  options: RetainedProjectCommitOptions,
+): Promise<PreparedConditionalWrite<RetainedManifest>> {
   assertScope(scope)
   const { id, expectedToken, origin, candidate, ready } = options
+  const retireLegacy = options.retireLegacy === true,
+    builderDeletion = options.builderDeletion === true
   const headKey = retainedProjectKey(id)
   if (!validRetainedHash(origin)) invalidRetention()
   const manifest: RetainedManifest = {
@@ -186,7 +194,7 @@ export async function commitRetainedProject(
       throw new ProjectWriteConflict()
     if (!existing) source.push([applicationBudgetKey(), budget.previous])
   }
-  const retiredLegacy = options.retireLegacy ? legacyProjectKeys(id) : undefined
+  const retiredLegacy = retireLegacy ? legacyProjectKeys(id) : undefined
   const keyChecks = {
     ranges: [...(options.absent ?? [])],
     conflict: () => new ProjectWriteConflict(),
@@ -234,17 +242,19 @@ export async function commitRetainedProject(
     ...guards,
     ...touched.flatMap((hash) => [refKey(hash), bodyKey(hash)]),
   ]
-  return conditionalWrite(
-    scope.store,
-    scope.identity,
-    conditionalGeneration(scope.identity),
-    readKeys,
-    (values) => {
+  const selectedKeys = readKeys.map((key) => {
+    if (typeof key !== 'string') invalidRetention()
+    return key
+  })
+  return {
+    keys: selectedKeys,
+    keyChecks,
+    decide: (values, observed) => {
       assertScope(scope)
       if (
         ready?.() === false ||
         values[0] !== raw ||
-        source.some(([, expected], i) => !localSnapshotsEqual(values[i + 2], expected))
+        source.some(([, expected], i) => !localSnapshotsEqual(observed[i + 2], expected))
       )
         throw new ProjectWriteConflict()
       let used = parseLedger(values[1])
@@ -252,9 +262,16 @@ export async function commitRetainedProject(
       if (!used) used = keySize(LEDGER, counter(0))
       used += keySize(headKey, nextText) - (typeof raw === 'string' ? keySize(headKey, raw) : 0)
       const puts: NonNullable<IdbWrite['puts']>[number][] = [[headKey, nextText]]
-      if (budget) puts.push([applicationBudgetKey(), budget.next])
-      if (options.builderDeletion) {
-        if (candidate !== null || !options.retireLegacy) invalidRetention()
+      if (budget)
+        puts.push([
+          applicationBudgetKey(),
+          mergeRetainedApplicationBudget(
+            budget,
+            values[2 + source.findIndex(([key]) => key === applicationBudgetKey())],
+          ),
+        ])
+      if (builderDeletion) {
+        if (candidate !== null || !retireLegacy) invalidRetention()
         puts.push([proBuilderDeletionKey(id), { version: 1, projectId: id, createdAt: Date.now() }])
       }
       const deletes: IDBValidKey[] = []
@@ -304,8 +321,17 @@ export async function commitRetainedProject(
       puts.push([LEDGER, counter(used)])
       return { write: { puts, deletes }, result: nextManifest }
     },
-    keyChecks,
-  )
+  }
+}
+
+export async function commitRetainedProject(
+  scope: ProjectStorageScope,
+  options: RetainedProjectCommitOptions,
+): Promise<RetainedManifest> {
+  const generation = conditionalGeneration(scope.identity)
+  const plan = await prepareRetainedProjectCommit(scope, options)
+  const result = await commitConditionalWritePlans(scope.store, scope.identity, generation, [plan])
+  return result[0]!
 }
 
 /** Recheck the head in the same snapshot as its bodies so concurrent GC cannot mix editions. */

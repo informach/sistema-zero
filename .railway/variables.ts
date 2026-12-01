@@ -362,13 +362,12 @@ const common: Record<string, string[]> = {
     'STUDIO_AI_CALLBACK_ORIGINS',
     'STUDIO_AUTHORING_POLICY_JSON',
     'STUDIO_AUTHORING_POLICY_SHA256',
-    // Já cadastradas no Railway: preservar valores e referências de armazenamento.
-    // A limpeza de configuração histórica é uma operação explícita, fora do deploy.
-    'STUDIO_GALLERY_STORAGE_BASE_URL',
-    'STUDIO_LESSON_MODEL_STORAGE_BASE_URL',
     'STUDIO_RUNTIME_HOSTS_JSON',
     'STUDIO_PYTHON_RUNTIME_URL',
     'STUDIO_PYTHON_RUNTIME_TOKEN',
+    // CT03: provisionadas sem deploy nos dois ambientes antes de declarar preserve.
+    'STUDIO_GALLERY_STORAGE_BASE_URL',
+    'STUDIO_LESSON_MODEL_STORAGE_BASE_URL',
     'ADULT_STUDIO_BUILDER_EXECUTOR_URL',
     'STUDIO_BUILDER_EXECUTOR_URL',
     'STUDIO_BUILDER_EXECUTOR_SECRET',
@@ -549,7 +548,7 @@ const extra: Record<string, Record<string, string[]>> = {
     'evolution-api': [],
     // Casca isolada da prévia do Clássico (etapa 4 da missão do Estúdio, 20/11/2026): só staging.
     // O endereço dos exemplos grandes da galeria do Estúdio (o R2 público do ambiente, lote 9 de
-    // 22/11/2026): só staging, até ela decidir a produção.
+    // 22/11/2026): staging; a origem própria de produção é declarada na CT04.
     community: ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     funnel: [],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
@@ -575,7 +574,13 @@ const extra: Record<string, Record<string, string[]>> = {
     'marketing-app': [],
     helpdesk: [],
     'evolution-api': [],
-    community: ['RELEASE_MAINTENANCE_MODE', 'SENTRY_DSN'],
+    // LG07: a casca existente é ativada por configuração, preservada nos dois apps.
+    community: [
+      'RELEASE_MAINTENANCE_MODE',
+      'SENTRY_DSN',
+      'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
+    ],
     funnel: ['CATALOG_OFFER_SLUG', 'SENTRY_DSN'],
     members: [
       'CENARIOS_MODO',
@@ -599,6 +604,8 @@ const extra: Record<string, Record<string, string[]>> = {
       'COURSE_PROMOTION_TARGET_FUNNEL_URL',
     ],
     'community-kids': [
+      'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
       'KIDS_REFORM_NOTICE_ENABLED',
       'OPENROUTER_MODEL',
       'RELEASE_MAINTENANCE_MODE',

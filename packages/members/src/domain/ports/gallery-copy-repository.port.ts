@@ -1,4 +1,4 @@
-import type { GallerySubmission } from '@sistemazero/core/learning'
+import type { LessonCopySnapshot } from '@sistemazero/core/learning'
 import type { CreationCleanupJob } from './creation-cleanup-repository.port'
 import type { LearningOwner } from './learning-repository.port'
 
@@ -9,7 +9,7 @@ export const GALLERY_COPY_PENDING_LIMIT = 128
 export interface GalleryCopyAttempt extends LearningOwner {
   generation: string
   blockId: string
-  snapshot: GallerySubmission
+  snapshot: LessonCopySnapshot
 }
 
 /** SQL persistence marks a generation retained atomically with its accepted submission. */

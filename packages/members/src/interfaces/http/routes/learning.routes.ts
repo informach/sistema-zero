@@ -8,6 +8,9 @@ import { Elysia, t } from 'elysia'
 import type { GalleryDeliveryService } from '../../../application/learning/gallery-delivery.service'
 import type { LearningService } from '../../../application/learning/learning.service'
 import type { LearningImportService } from '../../../application/learning/learning-import.service'
+import type { PintaLessonDeliveryService } from '../../../application/learning/pinta-lesson-delivery.service'
+import type { PintaLessonModelAuthoringService } from '../../../application/learning/pinta-lesson-model-authoring.service'
+import type { PintaLessonModelReadService } from '../../../application/learning/pinta-lesson-model-read.service'
 import type { ResolveLearnerExecutionService } from '../../../application/learning/resolve-learner-execution.service'
 import type { LearningPreferencesService } from '../../../application/profile-preferences/learning-preferences.service'
 import type { AuthorizeAuthoringRuntimeService } from '../../../application/studio/authorize-authoring-runtime.service'
@@ -44,15 +47,19 @@ import {
 } from '../lesson-draft.dtos'
 import { galleryDeliveryRoutes } from './gallery-delivery.routes'
 import { learningPreferencesRoutes } from './learning-preferences.routes'
+import { pintaLessonDeliveryRoutes } from './pinta-lesson-delivery.routes'
 
 export interface LearningRoutesDeps {
   learning: LearningService
   gallery: GalleryDeliveryService
+  pintaDelivery: PintaLessonDeliveryService
   preferences: LearningPreferencesService
   learner: Pick<ResolveLearnerExecutionService, 'resolve'>
   clock: () => Date
   imports: LearningImportService
   drafts: LessonDraftRepository
+  pintaModels: PintaLessonModelAuthoringService
+  pintaModelReader: PintaLessonModelReadService
   authorizeStudioRuntime: AuthorizeAuthoringRuntimeService
   internalToken?: string
   requireAdminEnabled: boolean
@@ -66,6 +73,7 @@ const actor = (headers: Record<string, string | undefined>) => ({
 export function learningRoutes(deps: LearningRoutesDeps) {
   return new Elysia({ name: 'learning', prefix: '/members' })
     .use(galleryDeliveryRoutes(deps))
+    .use(pintaLessonDeliveryRoutes(deps))
     .use(learningPreferencesRoutes(deps))
     .onTransform(({ headers }) =>
       assertInternalCaller(headers['x-internal-token'], deps.internalToken),
@@ -149,6 +157,19 @@ export function learningRoutes(deps: LearningRoutesDeps) {
         body: t.Object({ revision: t.String({ format: 'uuid' }) }),
       },
     )
+    .get(
+      '/lessons/:lessonId/blocks/:blockId/pinta-model',
+      ({ headers, params, request, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.pintaModelReader.read(
+          actor(headers),
+          params.lessonId,
+          params.blockId,
+          request.signal,
+        )
+      },
+      { params: LearningBlockParams },
+    )
     .group('/admin', (app) =>
       app
         .onBeforeHandle(({ headers }) => requireAdmin(headers, deps.requireAdminEnabled))
@@ -195,13 +216,31 @@ export function learningRoutes(deps: LearningRoutesDeps) {
         })
         .patch(
           '/lessons/:id/draft',
-          async ({ params, headers, body }) => {
-            const draft = await deps.drafts.change(
-              params.id,
-              resolveUserId(headers),
-              draftCommand(body),
-            )
-            return { revision: draft.revision, updatedAt: draft.updatedAt }
+          async ({ params, headers, body, request, set }) => {
+            set.headers['cache-control'] = 'private, no-store'
+            const command = draftCommand(body)
+            try {
+              const draft =
+                command.change.type === 'pinta-model'
+                  ? await deps.pintaModels.change(
+                      params.id,
+                      resolveUserId(headers),
+                      { ...command, change: command.change },
+                      body.modelSourceURL ?? '',
+                      request.signal,
+                    )
+                  : await deps.drafts.change(params.id, resolveUserId(headers), command)
+              return { revision: draft.revision, updatedAt: draft.updatedAt }
+            } catch (error) {
+              if (!request.signal.aborted) throw error
+              set.status = 499
+              return {
+                error: {
+                  code: 'REQUEST_ABORTED',
+                  message: 'A edição foi cancelada e o rascunho foi mantido.',
+                },
+              }
+            }
           },
           { params: IdParams, body: DraftCommandSchema },
         )

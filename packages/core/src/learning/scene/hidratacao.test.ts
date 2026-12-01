@@ -129,20 +129,20 @@ describe('M-1: o que o player grava hoje volta IDÊNTICO nas 45 cenas', () => {
 })
 
 describe('M-1: retrato com campo faltando é RECUSADO, nos 36 grupos', () => {
-  test('⚠️⚠️ nas 45 cenas, qualquer campo derrubado dentro de um grupo invalida o retrato', () => {
-    for (const scene of SCENE_IDS) {
-      const base = experimentacaoDoModelo(scene).state as unknown as Record<string, unknown>
-      for (const grupo of Object.keys(base)) {
-        const valor = base[grupo]
-        if (!valor || typeof valor !== 'object' || Array.isArray(valor)) continue
-        for (const campo of Object.keys(valor as Record<string, unknown>)) {
-          if (CAMPOS_COMPATIVEIS.has(`${grupo}.${campo}`)) continue
-          const truncado = clone(base)
-          delete (truncado[grupo] as Record<string, unknown>)[campo]
-          expect(isSceneState(hydrateSceneState(truncado)), `${scene} · ${grupo}.${campo}`).toBe(
-            false,
-          )
-        }
+  test.each(
+    SCENE_IDS,
+  )('%s: qualquer campo derrubado dentro de um grupo invalida o retrato', (scene) => {
+    const base = experimentacaoDoModelo(scene).state as unknown as Record<string, unknown>
+    for (const grupo of Object.keys(base)) {
+      const valor = base[grupo]
+      if (!valor || typeof valor !== 'object' || Array.isArray(valor)) continue
+      for (const campo of Object.keys(valor as Record<string, unknown>)) {
+        if (CAMPOS_COMPATIVEIS.has(`${grupo}.${campo}`)) continue
+        const truncado = clone(base)
+        delete (truncado[grupo] as Record<string, unknown>)[campo]
+        expect(isSceneState(hydrateSceneState(truncado)), `${scene} · ${grupo}.${campo}`).toBe(
+          false,
+        )
       }
     }
   })

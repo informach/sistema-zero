@@ -1,5 +1,17 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — ponte de paginação da tela incorporada; review da UI aberto.**
+Merge3b3ed5618 integra0b69c2687(criaçãoKids/BFF) e20e404b01(correçõesFunnel0027).
+BFF encaminha query de fontes; Kids percorre páginas com família/cursor/abort
+validados, sem inventário parcial. BFF também correlaciona família/nonce/perfil
+das respostas. Testes8/37; identidade visual Parent preservada. Reviews044
+registra5achados:UI4pendentes ecorrelação1resolvida. Não fecharcriaçãoKids.
+Também incorporados à fila remota fd66e2900(autoridade comércio/D3) e211eecc57
+(DIadmin), ainda a integrar/revisar. Conferência Railway: Auth/Members continuam
+d560c24ac; publicação/DI não são operação qualificada. Reviewindependente de
+Funnel encontrou UNKNOWN/TTL, expiração, recusa retomada, períodoinicial e hash
+antescobrança: root prepara ajustes, sem devolver fila. Nenhuma venda ativada.
+
 **01/12 — fontes de criação e D2 da entrega c16 corrigidas.** Reviews043:
 fonte futura elegível, SQL filtra antes do limite com paginação kind:UUID,
 janela D2 monotônica/eco/prazo e guard após reader+DTO. Token obrigatório na

@@ -1,0 +1,9 @@
+{
+  "serial": "SZ-2026-45XYSCZ6MYM30JY2",
+  "expectedWorkloadHours": 2,
+  "actualWorkloadHours": 1,
+  "reproduced": true,
+  "courseHours": 2,
+  "cause": "Certificate issued21:50:43UTCbeforecourseCAS2hours21:58UTC; snapshot1 overrides livecourse2",
+  "scope": "One active issuedcertificate with1hour; onlyotherrecord islegacyNULL andalreadyfollowsthecourse2"
+}
