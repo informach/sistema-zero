@@ -45,6 +45,8 @@ jobs:
         run: node packages/community-kids/tests/parent-consent-browser.mjs
       - name: Convites e gestão de responsáveis na identidade visual Kids
         run: node packages/community-kids/tests/guardian-management-browser.mjs
+      - name: Criação familiar, consulta indisponível e retomada da mesma fonte atualizada
+        run: node packages/community-kids/tests/family-profile-creation-browser.mjs
       - name: Autoedição na identidade visual Kids e retomada de conflitos
         run: node packages/community-kids/tests/learner-profile-browser.mjs
       - uses: actions/upload-artifact@v4

@@ -1,5 +1,14 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — retomada pela causa ajustada; browser encaminhado ao GitHub.**
+044004 ainda pending até prova da integração. UI atualiza fontes completas,
+inclui a atual com versão nova, diferencia falta de vaga de responsabilidade/
+idade/vínculos e separa erro de consulta de erro de alteração. Helpers6/26;
+review independente funcional limpo. Nova fixture usa componente/ParentShell/
+CSS/fontes reais e transporte rotulado, cobrindo503, fontev2 no POST e leitura
+antiga cancelada; workflow interfaces produz imagens tablet/celular/desktop.
+Não houve build/browser local. 044001/003,045004 e046 pendentes continuam.
+
 **01/12 — pedido não estima o primeiro período; hash antes de normalizar.**
 Retirado o fallback paidAt+interval: primeira captura sem VERIFIED_PERIOD
 continua paga/awaiting_period e não entrega licença. Confirmação posterior

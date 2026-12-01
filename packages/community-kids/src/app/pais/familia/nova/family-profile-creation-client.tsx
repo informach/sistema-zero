@@ -14,8 +14,9 @@ import { apiGet, apiSend } from '@/lib/api'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-actions'
 import { ParentShell } from '../../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../../_components/parent-ui'
-import { childHref } from '../../parent-routes'
+import { childHref, PARENT_SUPPORT_HREF } from '../../parent-routes'
 import { GuardianFeedback, guardianErrorCode } from '../../responsaveis/guardian-ui'
+import { familyAdmissionGuidance } from './family-admission-guidance'
 import { admissionNeedsFollowUp, pollFamilyAdmission } from './family-admission-poll'
 import { collectFamilyProfileSources } from './family-profile-sources'
 
@@ -35,12 +36,25 @@ const STATE_TEXT: Record<FamilyAdmissionView['state'], string> = {
   pending: 'Estamos preparando o acesso. Isso costuma levar poucos segundos.',
   waiting_predecessor: 'Estamos trocando a fonte de acesso. Aguarde um instante.',
   cancelling: 'Estamos liberando a vaga escolhida antes de seguir.',
-  needs_action: 'Esta fonte não tem vaga agora. Escolha outra fonte para continuar.',
+  needs_action: 'A preparação do acesso precisa da sua atenção.',
   cancelled: 'A criação foi cancelada. O perfil não foi admitido.',
   admitted: 'Pronto! O perfil está admitido e pode entrar.',
 }
 const sourceKey = (source: GrantSource) => `${source.kind}:${source.id}:${source.version}`
 const newId = () => crypto.randomUUID()
+
+function readAvailableSources(familyId: string, signal: AbortSignal) {
+  return collectFamilyProfileSources(
+    familyId,
+    (cursor) =>
+      apiGet<FamilyProfileSources>(
+        `/api/parents/familias/${familyId}/fontes${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`,
+        undefined,
+        { signal },
+      ),
+    signal,
+  )
+}
 
 /** Vagas livres e prazo, sem prometer o que a reserva ainda vai conferir. */
 function sourceSummary(item: Source) {
@@ -67,6 +81,9 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
     [prepared, setPrepared] = useState<FamilyProfilePreparation | null>(null),
     [admission, setAdmission] = useState<FamilyAdmissionView | null>(null),
     [pollRetry, setPollRetry] = useState(0),
+    [sourcesLoading, setSourcesLoading] = useState(false),
+    [sourcesError, setSourcesError] = useState<string | null>(null),
+    sourceRequest = useRef<AbortController | null>(null),
     requestId = useRef(newId()),
     ids = { name: useId(), nickname: useId(), birth: useId(), text: useId() },
     loginHref = `/login/responsavel?next=${encodeURIComponent('/pais/familia/nova')}`
@@ -84,16 +101,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
       setFamily(active)
       setTerms(current)
       if (active) {
-        const available = await collectFamilyProfileSources(
-          active.id,
-          (cursor) =>
-            apiGet<FamilyProfileSources>(
-              `/api/parents/familias/${active.id}/fontes${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`,
-              undefined,
-              { signal },
-            ),
-          signal,
-        )
+        const available = await readAvailableSources(active.id, signal)
         setSources(available)
       }
     } catch (cause) {
@@ -128,6 +136,29 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
     })
     return () => controller.abort()
   }, [prepared, admission?.state, pollRetry])
+
+  const refreshSources = useCallback(async (familyId: string) => {
+    sourceRequest.current?.abort()
+    const controller = new AbortController()
+    sourceRequest.current = controller
+    setSourcesLoading(true)
+    setSourcesError(null)
+    setSources([])
+    try {
+      const available = await readAvailableSources(familyId, controller.signal)
+      if (!controller.signal.aborted) setSources(available)
+    } catch (cause) {
+      if (!controller.signal.aborted) setSourcesError(guardianErrorCode(cause))
+    } finally {
+      if (!controller.signal.aborted) setSourcesLoading(false)
+    }
+  }, [])
+  const guidance = familyAdmissionGuidance(admission?.failureCode ?? null)
+  useEffect(() => {
+    if (!prepared || admission?.state !== 'needs_action' || !guidance.canChooseSource) return
+    void refreshSources(prepared.familyId)
+    return () => sourceRequest.current?.abort()
+  }, [prepared, admission?.state, guidance.canChooseSource, refreshSources])
 
   // Um pedido novo só quando o conteúdo muda: repetir após uma resposta perdida usa a mesma chave.
   const touch =
@@ -230,7 +261,11 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
       ) : prepared ? (
         <ParentSection title={`Perfil de ${name.trim() || 'sua criança'}`}>
           <p role="status" aria-live="polite" className="text-[1.0625rem]">
-            {admission ? STATE_TEXT[admission.state] : STATE_TEXT.pending}
+            {admission?.state === 'needs_action'
+              ? guidance.message
+              : admission
+                ? STATE_TEXT[admission.state]
+                : STATE_TEXT.pending}
           </p>
           {error && admissionNeedsFollowUp(admission?.state) ? (
             <button
@@ -241,23 +276,47 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
               Consultar o acesso novamente
             </button>
           ) : null}
-          {admission?.state === 'needs_action' ? (
-            <ul className="flex flex-col gap-2">
-              {sources
-                .filter((item) => sourceKey(item.source) !== sourceKey(admission.source))
-                .map((item) => (
+          {admission?.state === 'needs_action' && guidance.canChooseSource ? (
+            <>
+              <button
+                type="button"
+                className={SECONDARY_ACTION}
+                disabled={sending || sourcesLoading}
+                onClick={() => void refreshSources(prepared.familyId)}
+              >
+                {sourcesLoading ? 'Atualizando os acessos…' : 'Atualizar acessos disponíveis'}
+              </button>
+              <GuardianFeedback code={sourcesError} loginHref={loginHref} />
+              <ul className="flex flex-col gap-2">
+                {sources.map((item) => (
                   <li key={sourceKey(item.source)}>
                     <button
                       type="button"
                       className={SECONDARY_ACTION}
-                      disabled={sending}
+                      disabled={sending || sourcesLoading}
                       onClick={() => void replaceSource(item)}
                     >
-                      Usar {SOURCE_LABELS[item.source.kind]} ({sourceSummary(item)})
+                      {item.source.kind === admission.source.kind &&
+                      item.source.id === admission.source.id
+                        ? 'Tentar novamente com '
+                        : 'Usar '}
+                      {SOURCE_LABELS[item.source.kind]} ({sourceSummary(item)})
                     </button>
                   </li>
                 ))}
-            </ul>
+              </ul>
+              {!sourcesLoading && sources.length === 0 ? (
+                <p>
+                  Nenhum acesso disponível foi encontrado. Você pode atualizar novamente ou pedir
+                  ajuda.
+                </p>
+              ) : null}
+            </>
+          ) : null}
+          {admission?.state === 'needs_action' ? (
+            <Link href={PARENT_SUPPORT_HREF} className={SECONDARY_ACTION}>
+              Pedir ajuda à equipe
+            </Link>
           ) : null}
           {admission?.state === 'admitted' ? (
             <Link href={childHref(prepared.profileId)} className={PRIMARY_ACTION}>
