@@ -1,5 +1,22 @@
 # Checkpoint de execução — fase 1 inteira
 
+**P1-02 ativa: inventário Auth da remoção adulta preparado/revisado.**
+Core/account-removal e produtor Auth com DI real/token configurado obrigatório,
+noBearer/xAuth/noStore; próprio superadmin regular atual, RRreadonly/lease<=2s/
+fim da projeção/timeout/503. Conta/reciboslegados e5coleçõesUUID independentes
+<=200/totalantescursor: perfisPRESERVAR origem ouguardaA, guardasA, família
+principalA(inclclosed), membershipsA e linksaccountA(excluiperfilUUIDigual).
+Hashrequest+facts/µs/NULL/ausência, semnomes/email/DOB/corpos/aprovação deapagar;
+páginas não viram manifesto/capability. Guard privado literal4sources compartilha;
+helperstaff sódeclara actor, SQL/projeções/hashv1 mantidos. SQL218/1099(novos6/53;
+201→200+1 e timeoutreal), HTTP138/543, Core16/92(novos4/22), reviewindependente
+limpo; semDDL/Gateway/consumer/efeito/ledger/suspensão/purgaV2. P102/021001,
+V2operacional/consumidores/UX/corte/gatejournal abertos, WIP antigo/P104 intactos.
+e33414ddd passou quatro lanes tipos46669436952 eSQL46669436817; novoSHAprecisará
+checks próprios. Guia preflight-remocao-adulta.md. Próximo propósito durável
+V2/consumidores, respeitando namespace/preservação e sem cascata antiga.
+
+
 **P1-02 ativa: continuidade financeira do estudo corrigida e revisada.**
 Perda explícita do principal pelo agregado significa família recovery_pending/
 principalNULL, não custódia pendente do perfil. Predicado compartilhado Study/

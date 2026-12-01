@@ -25,6 +25,7 @@ import { CreateImpersonationTokenService } from '../../src/application/impersona
 import { ExchangeImpersonationTokenService } from '../../src/application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
@@ -56,6 +57,7 @@ import type { AccessIdentityRepository } from '../../src/domain/ports/access-ide
 import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/profile/conversation-delivery-lifecycle.errors'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
+import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adult-removal-preflight.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import type { UserRole } from '../../src/domain/user/user.role'
 import type { UserStatus } from '../../src/domain/user/user.status'
@@ -91,6 +93,7 @@ function buildApp(
     journeyReady?: boolean
     staffRecipientDirectory?: ReadStaffRecipientDirectoryService
     conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
+    adultRemovalPreflight?: ReadAdultRemovalPreflightService
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -281,6 +284,7 @@ function buildApp(
   const app = createServer({
     staffRecipientDirectory: opts.staffRecipientDirectory,
     conversationDeliveryLifecycle: opts.conversationDeliveryLifecycle,
+    adultRemovalPreflight: opts.adultRemovalPreflight,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
       publish: unexpectedAssuranceCall,
@@ -3974,6 +3978,34 @@ test('estado de destinatários para entregas está registrado no servidor e trad
   expect((await app.handle(post(path, { ...body, allowDeleted: true }, headers))).status).toBe(400)
   expect(calls).toBe(0)
   expect((await app.handle(post(path, body, headers))).status).toBe(503)
+  expect(calls).toBe(1)
+})
+
+test('inventário da remoção adulta está registrado no servidor, privado e sem autorização de apagar', async () => {
+  let calls = 0
+  const service = new ReadAdultRemovalPreflightService({
+      read: async () => {
+        calls++
+        throw new AdultRemovalPreflightUnavailableError()
+      },
+    }),
+    { app } = buildApp({ adultRemovalPreflight: service }),
+    path = '/auth/internal/adult-removal-preflight',
+    body = {
+      purpose: 'adult_removal_preflight',
+      actor: { userId: randomUUID(), sessionId: randomUUID() },
+      target: { kind: 'adult_account', accountId: randomUUID() },
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, 'x-auth-user-role': 'superadmin' }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, canDelete: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  const unavailable = await app.handle(post(path, body, headers))
+  expect(unavailable.status).toBe(503)
+  expect(unavailable.headers.get('cache-control')).toBe('private, no-store')
   expect(calls).toBe(1)
 })
 

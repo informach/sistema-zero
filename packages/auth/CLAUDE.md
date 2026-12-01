@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: inventário Auth da remoção adulta preparado (01/12/2026)
+
+adult-removal-preflight é fonte privada com DI real, token configurado obrigatório,
+sem Bearer/x-auth/no-store. Próprio superadmin regular atual, RRreadonly/janela
+<=2s/finalguard/timeout/erro503. Conta e recibos legados + cinco páginas UUID
+independentes <=200/totalantescursor: perfis a PRESERVAR por origem ou histórico
+de guardaA, guardasA, famíliasprincipalA inclusiveclosed, membershipsA e links
+explicitamenteaccountA. PerfilUUIDigualA não vira adulto; conta ausente não
+elimina perfis/origens. Sem nomes/email/DOB/corpos de consentimento ou qualquer
+aprovação de apagar. Hash request+facts; cursor parcial não é inventário completo.
+Guard privado literal dos4sources anteriores compartilhado; helperstaff declara
+sóactor pois SQL não usa finalidade. Nenhum SQL/projeção/hash anterior alterado.
+SQL218/1099(novos6/53), HTTP138/543, Core16/92(novos4/22), reviewindependente limpo,
+semDDL/mutação/Gateway/consumer/purga/remoçãoV2. Guia
+`docs/implantacao/fase-1/preflight-remocao-adulta.md`. P102/021001/V2/UX/corte abertos;
+novoSHA precisa checks/deploy próprios. e334tipos46669436952/SQL46669436817 verdes.
+
+
 ## P1-02: estudo durante recuperação financeira (01/12/2026)
 
 FamilyAccountAggregate.losePrincipal produz recovery_pending comprincipalNULL.

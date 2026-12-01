@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/core
 
+## P1-02: inventário de remoção adulta (01/12/2026)
+
+Novo subpath account-removal: pedido estrito purpose/actor/targetadult, cinco
+cursores independentes e limite1..200. Fatos privados de conta e relações,
+origem/custódia/µs/estado/versão mínimos, ausência explícita e páginas com total
+antescursor/ordem/nextCursor. Operador real superadmin próprio, correlação de
+sujeitos e janela<=2s; hash versionado request+facts. Não é aprovação de remover,
+classificação de histórico, capacidade de execução ou licença. Perfis a preservar
+não dependem da presença do criador; linksaccount excluemprofileUUIDigual.
+Core4/22/regressão5files16/92; AuthSQL218/1099 HTTP138/543, revisão independente
+limpa. SemDDL/execuçãoV2; guia `preflight-remocao-adulta.md` em docs/implantacao/
+fase-1. P102/021001/consumidores/corte permanecem abertos.
+
+
 ## P1-02: fatos de ciclo dos destinatários para jobs (01/12/2026)
 
 Core/learning-identity exporta conversation-delivery-lifecycle: purpose literal,

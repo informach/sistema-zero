@@ -1,6 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomBytes, randomUUID } from 'node:crypto'
 import path from 'node:path'
+import {
+  AdultRemovalPreflightRequestSchema,
+  canonicalAdultRemovalPreflight,
+} from '@sistemazero/core/account-removal'
 import type {
   ConsentContext,
   ConsentPurpose,
@@ -25,6 +29,7 @@ import {
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { INSTITUTION_STAFF_ROLES } from '@sistemazero/core/institutions'
 import {
   canonicalConversationDeliveryLifecycle,
   canonicalHistoryIdentityRecords,
@@ -32,7 +37,7 @@ import {
 import { createLogger } from '@sistemazero/core/logging'
 import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
 import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staff'
-import { and, eq, sql } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
@@ -47,6 +52,7 @@ import { ParentProfileDetailsService } from '../../src/application/guardians/par
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { InspectHistoryIdentitiesService } from '../../src/application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
@@ -66,9 +72,11 @@ import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/fami
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
 import { newParentKidsSession } from '../../src/domain/study-access/policy'
+import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adult-removal-preflight.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
 import { DrizzleConversationDeliveryLifecycleRepository } from '../../src/infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
@@ -99,6 +107,7 @@ import {
   familyMembers,
   guardianAuthorities,
   guardianInvitations,
+  institutionLinks,
   profileConsentDecisions,
   profileCreationIntents,
   profileDetailsOperations,
@@ -120,6 +129,7 @@ import { DrizzleUserRepository } from '../../src/infrastructure/persistence/driz
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
+import { adultRemovalPreflightRoutes } from '../../src/interfaces/http/routes/adult-removal-preflight.routes'
 import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-policies.routes'
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
 import { conversationDeliveryLifecycleRoutes } from '../../src/interfaces/http/routes/conversation-delivery-lifecycle.routes'
@@ -281,6 +291,338 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
   }
 
+  async function removalInspector(accountId: string, limit = 100) {
+    const operator = await staffConversationFixture()
+    await current()
+      .db.update(users)
+      .set({ role: 'superadmin' })
+      .where(eq(users.id, operator.actor.userId))
+    return {
+      request: AdultRemovalPreflightRequestSchema.parse({
+        purpose: 'adult_removal_preflight',
+        actor: operator.actor,
+        target: { kind: 'adult_account', accountId },
+        limit,
+      }),
+      repo: new DrizzleAdultRemovalPreflightRepository(current().db, () => now),
+    }
+  }
+  test('inventário V2 separa adulto, perfis preservados, guarda, financeiro e vínculos mesmo com UUID igual', async () => {
+    const home = await household(),
+      other = await household(),
+      b = await companion(home.profileId, ['organize_activities']),
+      shared = await legacyProfile(home.principalId, home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, shared, now)
+    await companion(other.profileId, ['read_progress'], home.principalId)
+    const closedFamily = randomUUID()
+    await current().db.insert(familyAccounts).values({
+      id: closedFamily,
+      principalUserId: home.principalId,
+      state: 'closed',
+      version: 1,
+      createdAt: now,
+      updatedAt: now,
+    })
+    const institutionId = randomUUID(),
+      accountLink = randomUUID(),
+      profileLink = randomUUID()
+    await current()
+      .db.insert(institutionLinks)
+      .values([
+        {
+          id: accountLink,
+          subjectId: home.principalId,
+          subjectKind: 'account',
+          institutionId,
+          institutionKind: 'escola',
+          role: INSTITUTION_STAFF_ROLES[0],
+          status: 'active',
+          startsAt: now,
+          createdAt: now,
+          updatedAt: now,
+        },
+        {
+          id: profileLink,
+          subjectId: shared,
+          subjectKind: 'profile',
+          institutionId,
+          institutionKind: 'escola',
+          role: 'aluno',
+          status: 'active',
+          startsAt: now,
+          createdAt: now,
+          updatedAt: now,
+        },
+      ])
+    await current()
+      .sql`update auth.profiles set created_at='2026-11-28T12:00:00.123456Z'::timestamptz where id=${home.profileId}::uuid`
+    const f = await removalInspector(home.principalId),
+      before = await current()
+        .db.select()
+        .from(profiles)
+        .where(inArray(profiles.id, [home.profileId, shared, other.profileId]))
+        .orderBy(profiles.id),
+      result = await f.repo.read(f.request)
+    expect(result.facts.account).toMatchObject({
+      accountId: home.principalId,
+      role: 'customer',
+      status: 'active',
+    })
+    expect(result.facts.profiles.items.map((p) => p.profileId)).toEqual(
+      [home.profileId, shared, other.profileId].sort(),
+    )
+    expect(result.facts.profiles.items.find((p) => p.profileId === other.profileId)).toMatchObject({
+      creatorAccountSnapshotId: other.principalId,
+      relations: { historicalCreator: false, guardianshipHistory: true },
+    })
+    expect(result.facts.profiles.items.find((p) => p.profileId === home.profileId)?.createdAt).toBe(
+      '2026-11-28T12:00:00.123456Z',
+    )
+    expect(result.facts.financialFamilies.items.map((item) => item.familyId)).toEqual(
+      [home.family.id, closedFamily].sort(),
+    )
+    expect(result.facts.memberships.items.map((item) => item.familyId)).toEqual([home.family.id])
+    expect(result.facts.guardianships.total).toBe(3)
+    expect(result.facts.adultInstitutionLinks.items.map((item) => item.id)).toEqual([accountLink])
+    expect(result.facts.adultInstitutionLinks.items[0]?.subject).toEqual({
+      kind: 'adult_account',
+      accountId: home.principalId,
+    })
+    expect(result.snapshotHash).toBe(sha256Hex(canonicalAdultRemovalPreflight(result)))
+    for (const excluded of [
+      'Criança Teste',
+      'email',
+      'phone',
+      'birthDate',
+      'canonicalBody',
+      'canDelete',
+      'approvedPurpose',
+    ])
+      expect(JSON.stringify(result)).not.toContain(excluded)
+    expect(
+      await current()
+        .db.select()
+        .from(profiles)
+        .where(inArray(profiles.id, [home.profileId, shared, other.profileId]))
+        .orderBy(profiles.id),
+    ).toEqual(before)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, b.userId),
+            ),
+          )
+      )[0]?.state,
+    ).toBe('active')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(institutionLinks)
+          .where(eq(institutionLinks.id, profileLink))
+      )[0]?.status,
+    ).toBe('active')
+  })
+  test('inventário V2 limita página a200, preserva ausência do criador e estados sem materializar custódia', async () => {
+    const accountId = randomUUID(),
+      ids = Array.from({ length: 201 }, () => randomUUID()).sort()
+    await current()
+      .db.insert(profiles)
+      .values(
+        ids.map(
+          (id) =>
+            ({
+              id,
+              accountUserId: accountId,
+              name: 'Nome privado do inventário',
+              admissionState: 'ready',
+              birthDate: '2018-01-10',
+              createdAt: now,
+              updatedAt: now,
+            }) satisfies typeof profiles.$inferInsert,
+        ),
+      )
+    const first = ids[0],
+      last = ids.at(-1)
+    if (!first || !last) throw new Error('IDs ausentes.')
+    await current().db.update(profiles).set({ status: 'archived' }).where(eq(profiles.id, first))
+    await current()
+      .db.update(profiles)
+      .set({ admissionState: 'pending' })
+      .where(eq(profiles.id, last))
+    const f = await removalInspector(accountId, 200),
+      page = await f.repo.read(f.request)
+    expect(page.facts.account).toBeNull()
+    expect(page.facts.profiles.items).toHaveLength(200)
+    expect(page.facts.profiles).toMatchObject({ total: 201, nextCursor: ids[199] })
+    expect(page.facts.profiles.items[0]).toMatchObject({
+      profileId: first,
+      status: 'archived',
+      custody: null,
+    })
+    const tail = await f.repo.read({
+      ...f.request,
+      cursors: { ...f.request.cursors, profiles: page.facts.profiles.nextCursor },
+    })
+    expect(tail.facts.profiles).toMatchObject({
+      total: 201,
+      nextCursor: null,
+      items: [{ profileId: last, admissionState: 'pending' }],
+    })
+    expect(tail.facts.legacyDeletion).toEqual({ prepared: false, completed: false })
+    expect(
+      (
+        await current()
+          .db.select({ custody: profiles.custodyKind })
+          .from(profiles)
+          .where(inArray(profiles.id, ids))
+      ).every((p) => p.custody === null),
+    ).toBe(true)
+    expect(await current().db.select().from(users).where(eq(users.id, accountId))).toHaveLength(0)
+  })
+  test('inventário V2 pagina coleções independentemente e mantém total antes de cursor', async () => {
+    const home = await household(),
+      extra = [await legacyProfile(home.principalId), await legacyProfile(home.principalId)]
+    for (const id of extra) await repository.preserveLegacyOwner(home.principalId, id, now)
+    const f = await removalInspector(home.principalId, 1),
+      a = await f.repo.read(f.request)
+    expect(a.facts.profiles).toMatchObject({ total: 3 })
+    expect(a.facts.profiles.items).toHaveLength(1)
+    expect(a.facts.guardianships.items).toHaveLength(1)
+    if (!a.facts.profiles.nextCursor) throw new Error('Cursor ausente.')
+    const b = await f.repo.read({
+      ...f.request,
+      cursors: { ...f.request.cursors, profiles: a.facts.profiles.nextCursor },
+    })
+    expect(b.facts.profiles.items[0]?.profileId).not.toBe(a.facts.profiles.items[0]?.profileId)
+    expect(b.facts.profiles.total).toBe(3)
+    expect(b.facts.guardianships).toEqual(a.facts.guardianships)
+    const empty = await f.repo.read({
+      ...f.request,
+      cursors: { ...f.request.cursors, profiles: 'ffffffff-ffff-ffff-ffff-ffffffffffff' },
+    })
+    expect(empty.facts.profiles).toEqual({ items: [], total: 3, nextCursor: null })
+    expect(b.snapshotHash).not.toBe(a.snapshotHash)
+  })
+  test('inventário V2 exige próprio superadmin regular atual e não aceita papel alegado ou sessão trocada', async () => {
+    const home = await household(),
+      f = await removalInspector(home.principalId)
+    for (const role of ['admin', 'staff', 'customer'] as const) {
+      await current().db.update(users).set({ role }).where(eq(users.id, f.request.actor.userId))
+      expect(await rejectionOf(() => f.repo.read(f.request))).toBeInstanceOf(ForbiddenError)
+    }
+    await current()
+      .db.update(users)
+      .set({ role: 'superadmin' })
+      .where(eq(users.id, f.request.actor.userId))
+    expect(
+      await rejectionOf(() =>
+        f.repo.read({ ...f.request, actor: { ...f.request.actor, sessionId: randomUUID() } }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, f.request.actor.sessionId))
+    expect(await rejectionOf(() => f.repo.read(f.request))).toBeInstanceOf(ForbiddenError)
+  })
+  test('inventário V2 mantém prazo até a projeção e timeout SQL real não vira conta ausente', async () => {
+    const home = await household(),
+      f = await removalInspector(home.principalId)
+    let time = now.getTime()
+    const observed = observedDatabase((query) => {
+        if (query.includes(' as facts')) time = now.getTime() + 2000
+      }),
+      expired = new DrizzleAdultRemovalPreflightRepository(observed, () => new Date(time))
+    expect(await rejectionOf(() => expired.read(f.request))).toBeInstanceOf(
+      AdultRemovalPreflightUnavailableError,
+    )
+    const entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      blocker = current().sql.begin(async (tx) => {
+        await tx`lock table auth.profiles in access exclusive mode`
+        entered.resolve()
+        await release.promise
+      })
+    await entered.promise
+    let error: unknown
+    try {
+      error = await rejectionOf(() => f.repo.read(f.request))
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    expect(error).toBeInstanceOf(AdultRemovalPreflightUnavailableError)
+    expect((await f.repo.read(f.request)).facts.account?.accountId).toBe(home.principalId)
+  })
+  test('inventário V2 HTTP é privado, exige token configurado e própria sessão, sem efeitos', async () => {
+    const home = await household(),
+      f = await removalInspector(home.principalId),
+      createApp = (internalToken: string | undefined) =>
+        new Elysia()
+          .onError({ as: 'global' }, ({ code, error, set }) => {
+            const result = buildErrorResponse({
+              code,
+              error,
+              logger: createLogger({ level: 'error' }),
+            })
+            set.status = result.status
+            return result.body
+          })
+          .use(
+            adultRemovalPreflightRoutes({
+              service: new ReadAdultRemovalPreflightService(f.repo),
+              internalToken,
+            }),
+          ),
+      app = createApp('removal-private-test'),
+      path = 'http://localhost/auth/internal/adult-removal-preflight',
+      headers = { 'content-type': 'application/json', 'x-internal-token': 'removal-private-test' }
+    const ok = await app.handle(
+      new Request(path, { method: 'POST', headers, body: JSON.stringify(f.request) }),
+    )
+    expect(ok.status).toBe(200)
+    expect(ok.headers.get('cache-control')).toBe('private, no-store')
+    expect((await ok.json()).facts.account.accountId).toBe(home.principalId)
+    for (const additional of [
+      { authorization: 'Bearer browser' },
+      { 'x-auth-user-id': f.request.actor.userId },
+      { 'x-internal-token': 'wrong' },
+    ]) {
+      const rejected = await app.handle(
+        new Request(path, {
+          method: 'POST',
+          headers: { ...headers, ...additional },
+          body: JSON.stringify(f.request),
+        }),
+      )
+      expect(rejected.status).toBe(401)
+    }
+    const noConfig = createApp(undefined)
+    expect(
+      (
+        await noConfig.handle(
+          new Request(path, { method: 'POST', headers, body: JSON.stringify(f.request) }),
+        )
+      ).status,
+    ).toBe(401)
+    const invalid = await app.handle(
+      new Request(path, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ ...f.request, allowDeleted: true }),
+      }),
+    )
+    expect(invalid.status).toBe(400)
+    expect(
+      (await current().db.select().from(users).where(eq(users.id, home.principalId)))[0]?.status,
+    ).toBe('active')
+  })
   test('diretório atual da equipe conserva criança com criador bloqueado e guardião B, sem assumir origem ou mostrar nome privado', async () => {
     const home = await household(),
       guest = await companion(home.profileId),

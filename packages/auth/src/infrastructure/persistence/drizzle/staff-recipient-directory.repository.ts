@@ -42,7 +42,7 @@ export class DrizzleStaffRecipientDirectoryRepository implements StaffRecipientD
           await tx.execute(sql`set local time zone 'UTC'`)
           const actor = await readCurrentStaffSession(
             tx,
-            { actor: request.actor, action: 'read' },
+            { actor: request.actor },
             new Date(started),
           )
           if (!actor)

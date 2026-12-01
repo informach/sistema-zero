@@ -10,7 +10,7 @@ import { isSqlWindowFailure } from './sql-window-failure'
 /** Shared actual own regular staff-session predicates. Caller owns transaction/window and resource purpose. */
 export async function readCurrentStaffSession(
   db: Pick<Database, 'select'>,
-  request: StaffConversationRequest,
+  request: Pick<StaffConversationRequest, 'actor'>,
   at: Date,
 ) {
   const [row] = await db

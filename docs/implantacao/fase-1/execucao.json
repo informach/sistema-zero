@@ -165,6 +165,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "auth_adult_removal_current_preflight_prepared",
+          "sql": "218pass/0fail/1099asserts; new6/53 including201profiles→200+1 and real SQL timeout",
+          "http": "138pass/0fail/543asserts including server registration; positive private endpoint uses actual SQL separately",
+          "core": "16pass/0fail/92asserts in5files; new4/22",
+          "review": "Independent read-only review clean; scoped Biome20files/diff",
+          "guide": "docs/implantacao/fase-1/preflight-remocao-adulta.md",
+          "scope": "Real own regular current superadmin SQL source with RR readonly <=2s/session expiry/final projection guard and own503. Private mandatory-config token no-Bearer/no-xauth/no-store route with real Auth DI. Explicit adult target account/legacy facts and five independent UUID pages<=200/totals before cursors: profiles to preserve by origin or guardian history, target guardianships, financial principal families including closed, memberships, and institution links explicitly account not equal-UUID profile. Absent creator does not erase profile facts; minimal references/versions/states/permissions/SQL microseconds, no names/email/DOB/consent bodies/deletion approval. Hash request+facts and full first-page/cursor validation, never a durable manifest/capability. Shared literal private-source guard preserves four earlier endpoints; staff session helper type actor-only, same SQL. No DDL/suspension/purge/deletion ledger/Gateway/consumer/production. Prior e334 all types46669436952/SQL46669436817 passed. New SHA needs own remote qualification; P1-02/021001/V2/consumers/UX/joint cutover and journal gate remain open."
+        },
+        {
           "kind": "study_continuity_during_financial_principal_recovery",
           "red": "0pass/1fail business failure: real B study recognition empty after explicit financial loss and physical A DELETE in owned local DB",
           "sql": "212pass/0fail/1046asserts; new4/37; final code fixture narrowing focused1/2",
