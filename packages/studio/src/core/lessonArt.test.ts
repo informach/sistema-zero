@@ -12,7 +12,20 @@ const PNG =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jH1QAAAAASUVORK5CYII='
 // A prova aqui cobre a admissão/transporte dos bytes; o GLB real e seu carregamento
 // no jogo são conferidos pelo ensaio de navegador do bloco Molda.
-const MODEL = 'data:model/gltf-binary;base64,Z0xURg=='
+const MODEL = (() => {
+  const json = Buffer.from(
+    JSON.stringify({ asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [] }], nodes: [] }),
+  )
+  const padded = Math.ceil(json.length / 4) * 4
+  const bytes = Buffer.alloc(20 + padded, 0x20)
+  bytes.writeUInt32LE(0x46546c67, 0)
+  bytes.writeUInt32LE(2, 4)
+  bytes.writeUInt32LE(bytes.length, 8)
+  bytes.writeUInt32LE(padded, 12)
+  bytes.writeUInt32LE(0x4e4f534a, 16)
+  json.copy(bytes, 20)
+  return 'data:model/gltf-binary;base64,' + bytes.toString('base64')
+})()
 const slot = (over: Partial<LessonArtSlot> = {}): LessonArtSlot => ({
   name: 'minha-chave',
   mode: 'add',
@@ -51,7 +64,7 @@ test.each([
   expect(out.project.id).toBe(original.id)
   expect(out.project.files).toEqual(original.files)
   expect(out.project.tree).toEqual(original.tree)
-  const asset = out.project.assets?.find((item) => item.name === 'minha-peca')
+  const asset = out.project.assets?.find((item) => item.id === 'lesson-art-minha-peca')
   expect(asset).toMatchObject({ kind: 'model3d', dataUrl: MODEL, source: 'lesson-art' })
   if (isPythonProject(out.project)) {
     expect(asset?.proPath?.endsWith('models/minha_peca.glb')).toBe(true)

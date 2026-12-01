@@ -9,7 +9,6 @@ export {
   type JeitoPredictionScene,
 } from './scene/jeito/previsoes'
 
-
 /** Same Markdown fields as the native lesson quiz; validated again by members on import. */
 export interface ManifestQuiz {
   kind: 'quiz'

@@ -61,7 +61,6 @@ export const convertPintaWire: LessonArtConvert = async (wire, options = {}) => 
   const { exportLessonDocumentForStudio } = await import('@sistemazero/pinta/studio-library')
   const result = await exportLessonDocumentForStudio(document.json, options)
   return result.ok ? result.asset : null
-
 }
 
 interface LessonArtLoadOptions extends LessonArtConvertOptions {
@@ -94,7 +93,6 @@ export async function loadLessonArt(
   convert: LessonArtConvert = convertPintaWire,
   options: LessonArtLoadOptions = {},
   convertModel: LessonArtModelConvert = convertMoldaScene,
-
 ): Promise<LessonArtLoad> {
   let view: ArtSlotsView
   try {
@@ -131,7 +129,6 @@ export async function loadLessonArt(
       const conversion = {
         ...options,
         limits: options.imageLimits?.(base(slot), slots) ?? options.limits,
-
       }
       return native ? convertCompleteSlot(slot, conversion) : convert(asset, conversion)
     })().catch(() => {
@@ -143,7 +140,6 @@ export async function loadLessonArt(
     slots.push({ ...base(slot), image })
   }
   return { slots, failed, ...(failedModel ? { failedModel } : {}) }
-
 }
 
 const base = (slot: ArtSlotsView['slots'][number]) => ({

@@ -3,7 +3,6 @@ import type { CertificateSignatureRole } from '@sistemazero/core/course/certific
 import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 
-
 export type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
 
 import type {

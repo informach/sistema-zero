@@ -474,7 +474,8 @@ function LessonStudioBlockView({
         namespace: opening.namespace,
         signal: opening.signal,
         onTooBig: (name) => {
-          if (opening.slots?.some((slot) => slot.name === name && slot.image?.kind === 'model3d')) modelTooBig = true
+          if (opening.slots?.some((slot) => slot.name === name && slot.image?.kind === 'model3d'))
+            modelTooBig = true
           else tooBig = true
         },
       })
@@ -863,7 +864,8 @@ function LessonStudioBlockView({
         const preparedArt = await prepareLessonArt(project, art.slots, {
           namespace: artOpening.namespace,
           onTooBig: (name) => {
-            if (art.slots.some((slot) => slot.name === name && slot.image?.kind === 'model3d')) modelTooBig = true
+            if (art.slots.some((slot) => slot.name === name && slot.image?.kind === 'model3d'))
+              modelTooBig = true
             else tooBig = true
           },
           signal: admissionController.signal,
@@ -872,8 +874,6 @@ function LessonStudioBlockView({
         project = preparedArt.project
         setArtNote(art.failed || tooBig || preparedArt.failed)
         setModelNote(modelTooBig ? 'permanent' : (art.failedModel ?? null))
-
-
       }
       if (admission && !resumeOffline)
         await confirmStudioLessonContext({

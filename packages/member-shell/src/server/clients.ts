@@ -1568,7 +1568,6 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       return gw.gatewayFetch(
         `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/molda-submission`,
         { method: 'GET' },
-
       )
     },
 

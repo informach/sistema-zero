@@ -188,6 +188,7 @@ export function StudioSubmissionViewer({
         const raw = res.project
         const recognized =
           isGallerySubmission(raw) ||
+          isMoldaSceneLike(raw) ||
           isPintaLessonDelivery(raw) ||
           isPintaAssetLike(raw) ||
           (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery')
@@ -462,8 +463,6 @@ export function StudioSubmissionViewer({
               project={detail.project}
             />
           ) : studioProject ? (
-
-
             <StudioEmbed
               key={`${userId}:${blockId}:${detail.submittedAt}`}
               initialProject={studioProject}

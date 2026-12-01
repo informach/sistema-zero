@@ -64,3 +64,11 @@ A criança consegue criar/editar um modelo do bloco, guardar, reabrir e enviar o
 - O bloco Molda usa o construtor/admissão canônicos de materiais do Studio, estendidos para model3d. Não foi restaurado o antigo construtor duplicado do shell, que ignorava Python/Pro e não preservava todo o documento Pinta.
 - A candidata traz60modelos de execução adicionais, sem retirar as38entradas anteriores. As quatro entradas de curso para o navegador ficam somente em fixtures de teste, sem mudar a autoria ou os registros remotos dos cursos.
 - Primeira prova dirigida em46601041708: em execução no GitHub, ainda sem aceite. A compilação, SQL, componentes e navegador são gates separados; nenhum resultado parcial fecha esta entrega.
+
+### Primeira rodada dirigida a33ffe5
+
+Colisão do Pinta e oficina Molda aprovadas; Core3120/3121, integração Members73/75. Core/Molda/Studio/Gateway passaram em tipos. A rodada detectou imports do hash antigo, classificação do modelo no visor Admin, duas fixtures Pinta sem o storage próprio e os contratos da fixture de navegador. Esses pontos foram corrigidos sem enfraquecer os asserts. A cobertura dos manifestos permanece51, a de produção mantida, e conserva o cenário antigo Meu Jeito; o teste de cenas novas continua adicional.
+
+A amostra de quatro bytes do teste de transporte não era um GLB2 e foi substituída por um contêiner GLB2 estrutural. O carregamento real continua na prova de navegador. O teste SQL expôs o agrupamento indevido de toda a história numa transação: a baseline descartável passa a ser preparada pelo migrador oficial uma release por vez, sem alterar qualquer migration/journal canônico ou gravar recibos fictícios. O incremento0178 usa o db:migrate normal.
+
+Members esgotou6GiB na composição acumulada Elysia. Adaptei somente a correção de composição já diagnosticada na staging:a3105d428, preservando40chamadas, mesma instância, ordem e argumentos. Sem casts, any, supressão ou aumento do heap. A nova prova compara o registro real de rotas/hooks antes/depois e mantém os testes HTTP. A repetição remota ainda é necessária; não há declaração de aprovação final.

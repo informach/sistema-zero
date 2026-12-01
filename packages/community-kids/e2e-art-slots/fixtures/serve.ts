@@ -232,7 +232,6 @@ const authoringApp: MembersApp = {
   },
 }
 
-
 /** Prepara o curso de exemplo do helper com as aulas do extra (só os slugs e os blocos dele). */
 function semearCurso(slug: string, aulas: string[]): Record<string, string> {
   const course = seedSampleCourse(env.courses, slug, 'published', 'adult')
@@ -304,7 +303,10 @@ async function importarEPublicar(options: {
   for (const block of document.blocks) {
     if (!('content' in block) || block.content.kind !== 'pinta') continue
     const attached = await models.publish(
-      authoringApp, options.lessonId, { content: block.content, draftOnly: true }, {},
+      authoringApp,
+      options.lessonId,
+      { content: block.content, draftOnly: true },
+      {},
       importedLearningId(options.lessonId, 'block', block.key),
     )
     if (attached.status !== 200) throw new Error(`Modelo completo: ${await attached.text()}`)
@@ -350,7 +352,6 @@ await importarEPublicar({
   manifesto:
     'docs/aulas-interativas/faisca/meu-primeiro-desenho-no-pinta/meu-desenho-aula-1.manifesto.json',
   manter: ['desenho', 'projeto'],
-
 })
 
 // O extra do Construtor "Minha primeira peça": a Aula 1 (Molda) precisa estar PUBLICADA antes de

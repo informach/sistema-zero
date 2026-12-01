@@ -649,5 +649,4 @@ describe('o rascunho do bloco de Molda (lesson-molda, 29/11/2026)', () => {
     expect(s.itens.has(`lesson-pinta/${BLOCO}`)).toBe(false)
     await nuvem.dispose()
   })
-
 })

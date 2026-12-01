@@ -11,7 +11,7 @@
  * oficina DESMONTADA: o salvamento dela compara a revisão do banco e uma gravação de fora vira
  * conflito. Quem garante isso é o bloco (`molda-block.tsx`); aqui só ficam as regras.
  */
-import { moldaContentFingerprint } from '@sistemazero/core/creations'
+import { moldaContentFingerprint } from '@sistemazero/core/creations/molda-content-fingerprint'
 import {
   LESSON_MOLDA_FORMAT_VERSION,
   type LessonDraftChannel,

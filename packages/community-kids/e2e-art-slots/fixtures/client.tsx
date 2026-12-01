@@ -166,7 +166,10 @@ function atalhosDoEnsaio(fixture: Fixture) {
     const projectId = lessonStudioProjectId(block.id, fixture.viewerId)
     const studio = await import('@sistemazero/studio')
     const { prepareLessonStudioStorage } = await import('@sistemazero/studio/lesson-storage')
-    const storage = await prepareLessonStudioStorage({ ownerId: fixture.viewerId, blockId: block.id })
+    const storage = await prepareLessonStudioStorage({
+      ownerId: fixture.viewerId,
+      blockId: block.id,
+    })
     return {
       studio,
       projectId,
@@ -230,7 +233,6 @@ function atalhosDoEnsaio(fixture: Fixture) {
 }
 
 export type AtalhosDoEnsaio = ReturnType<typeof atalhosDoEnsaio>
-
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')

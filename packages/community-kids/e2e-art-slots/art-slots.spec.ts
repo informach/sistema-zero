@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import type { AtalhosDoEnsaio } from './fixtures/client'
 
 async function arrastar(page: Page, de: [number, number], ate: [number, number]) {
   const palco = page.getByRole('img', { name: 'Área de desenho' })
@@ -19,6 +20,21 @@ function campoDoSprite(page: Page, nome: string) {
   return page
     .locator('.sz_g2d_create_image_sprite .blocklyEditableField')
     .filter({ hasText: new RegExp(`^${nome}$`) })
+}
+
+// Os atalhos da página do ensaio (`fixtures/client.tsx`), no banco local do navegador.
+function ensaio<K extends keyof AtalhosDoEnsaio>(
+  page: Page,
+  nome: K,
+  ...args: Parameters<AtalhosDoEnsaio[K]>
+): Promise<Awaited<ReturnType<AtalhosDoEnsaio[K]>>> {
+  return page.evaluate(
+    ([nome, args]) => {
+      const atalhos = (window as unknown as { __ensaio: AtalhosDoEnsaio }).__ensaio
+      return (atalhos[nome] as (...a: unknown[]) => Promise<never>)(...args)
+    },
+    [nome, args] as const,
+  ) as never
 }
 
 // O segundo caso continua a aula do primeiro (o members em memória é o mesmo servidor).
@@ -220,7 +236,10 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
 
   // 1. A Aula 1: a oficina abre (o palco 3D em WebGL), a criança junta uma caixa e um cone e envia.
   await page.goto('/?curso=peca&aula=1')
-  await expect(page.getByRole('heading', { level: 1 })).toMatch(/Conhecer o Molda e fazer a peça.*Faça a sua peça/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    /Conhecer o Molda e fazer a peça.*Faça a sua peça/,
+  )
+
   const triangulos = page.getByText(/^\d+ de 2000 triângulos$/)
   await expect(triangulos).toHaveText('0 de 2000 triângulos', { timeout: 60_000 })
   await expect(page.locator('[data-molda-block] canvas').first()).toBeVisible()

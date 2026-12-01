@@ -4,7 +4,7 @@ import {
   signatureCredentialsIssue,
 } from '@sistemazero/core/course/certificate'
 import {
-type InteractiveBlock,
+  type InteractiveBlock,
   MOLDA_LESSON_MAX_TRIANGLES,
   type MoldaLessonTemplateId,
   type MoldaLessonToolTier,
