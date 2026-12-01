@@ -2,6 +2,16 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: validação de documentos compartilhada com o caminho público.**
+submission-document extrai recado/canonicalizaçãoPinta/Molda/formatoEstúdioV3 do
+SubmitStudioProject, já usado pelo legado. Formato2 preservado. maxTriangles pode
+ser aplicado só após o ACK histórico, sem reparse; não autoriza runtime/galeria.
+Undefined é ValidationError explícito. Unit5/18, HTTP público EXATO110/442 em7
+arquivos, review independente limpo. Sem DDL/DI nova. da6fa1075: SQL7GitHub
+46600667504 aprovado, tipos46600667351 em andamento.0e4tipos46599573015 aprovados.
+Pipeline nativo completo, licença real, recados/XP, demais consumidores/jobs,V2 e
+UX seguem abertos.021001/P102 não encerrados. P1-04 em outra sessão autorizada.
+
 **P1-02 ativa: protocolo de recibo/publicação das entregas preparado.**
 findReceipt readonly correlaciona o mesmo corpo completo de save, sem
 materializar perfil/namespace. UUIDs canônicos, opacos preservados. Save exige

@@ -232,6 +232,27 @@ Revisão independente sem novo achado. Sem DI, DDL ou nova rota. A validação d
 documentos, as cópias externas e os efeitos de recados/recompensas continuam
 obrigações da composição completa; este protocolo não os simula.
 
+### Documento canônico da entrega
+
+As regras de recado e documento do serviço existente foram extraídas para
+`submission-document.ts`. O caminho público atual já usa esses helpers; o fluxo
+nativo poderá usá-los sem copiar a validação. Pinta conserva transporte canônico
+e limites de aula; Molda conserva o leitor estrito, serialização e limite de
+triângulos. O Estúdio conserva o comportamento do formato JavaScript existente
+e a validação estrutural do formato com ambiente fixado. Isso não autoriza a
+execução do projeto nem admite um snapshot de galeria vindo do navegador.
+
+No fluxo nativo, a preparação canônica pode preceder a consulta do recibo sem
+aplicar o limite de triângulos da publicação atual. Se não houver recibo, esse
+limite será conferido antes da nova gravação. Os recados são aparados e a marca
+de fala só é mantida quando existe texto. Documento ausente é explicitamente
+inválido, em vez de causar erro ao medir `JSON.stringify(undefined)`.
+
+Cinco testes diretos/18 asserções e a regressão pública exata de sete arquivos,
+110 testes/442 asserções, passaram, incluindo entregas Python e corridas de
+galeria. Revisão independente sem novo achado. Sem DDL ou DI nova; o protocolo
+completo de identidade, licença, recados e recompensas continua pendente.
+
 ### Composição pública ainda pendente
 
 Este recorte não encerra o achado 021001 no consumidor: o corte real ainda

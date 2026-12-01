@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: documento da entrega compartilhado (01/12/2026)
+
+submission-document extrai validação/canonicalização/recado do SubmitStudioProject
+existente, que já usa os helpers. Pinta/Molda e EstúdioV3 mantêm regras; formato2
+preserva semântica anterior. Não confundir estrutura com permissão de runtime ou
+admissão de galeria. maxTriangles opcional prepara documento para ACK histórico;
+aplicar assertSubmissionTriangleLimit na entrega NOVA após consulta de recibo.
+Documento undefined agora ValidationError explícito. Unit5/18 e HTTP público
+EXATO110/442 em7arquivos passaram; review independente limpo. Sem DDL/DI nova.
+Nativecoordenação e efeitos continuam pendentes; não encerra021001/P102.
+
 ## P1-02: recibo e publicação das entregas (01/12/2026, sem DI)
 
 LearningSubmissionRepository.findReceipt é readonly, não classifica nem grava.

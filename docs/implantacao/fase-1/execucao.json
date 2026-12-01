@@ -165,6 +165,13 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "shared_submission_document_validation",
+          "unit": "5pass/0fail/18asserts",
+          "exactPublicHttpRegression": "110pass/0fail/442asserts; seven files",
+          "independentReview": "clean; no empty reviews-027",
+          "scope": "Extração para uso legado/nativo de recado, transporte Pinta/Molda, limites e formato Estúdio; formato2 preservado. Sem DDL/DI nova. Coordenação nativa, licença e efeitos continuam pendentes; não conclui P1-02."
+        },
+        {
           "kind": "native_submission_receipt_probe_and_publication_prepared",
           "sql": "129pass/0fail/615asserts",
           "publicationRaceRed": "0pass/6fail; valid owned fixtures, actual quota wait",
