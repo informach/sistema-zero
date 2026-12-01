@@ -76,13 +76,15 @@ for (const path of files) {
       const byTitle = title && ts.isStringLiteral(title) && [...retired].some(id => title.text.startsWith(id + ':'))
       const subjects = new Set()
       function collect(c) {
+        if (ts.isIdentifier(c) && c.text === 'SCENE_IDS') subjects.add('__current_catalog__')
         if (ts.isPropertyAssignment(c) && text(c.name) === 'scene' && ts.isStringLiteral(c.initializer)) subjects.add(c.initializer.text)
         if (ts.isCallExpression(c) && ts.isIdentifier(c.expression) && c.arguments[0] && ts.isStringLiteral(c.arguments[0]) && (retired.has(c.arguments[0].text) || kept.has(c.arguments[0].text))) subjects.add(c.arguments[0].text)
         if (ts.isArrayLiteralExpression(c) && c.elements.length && c.elements.every(e => ts.isStringLiteral(e) && (retired.has(e.text) || kept.has(e.text)))) for (const element of c.elements) subjects.add(element.text)
         ts.forEachChild(c, collect)
       }
       for (const arg of n.arguments.slice(1)) collect(arg)
-      if (byTitle || subjects.size > 0 && [...subjects].every(id => retired.has(id))) {
+      const isTest = /(?:^|\.)test$/.test(text(n.expression))
+      if (byTitle || isTest && subjects.size > 0 && [...subjects].every(id => retired.has(id))) {
         edit(n.parent, '', 'retired-scene-test')
         return
       }
