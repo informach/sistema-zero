@@ -73,3 +73,10 @@ Core: src/learning/scene/{actions,catalog,cast,engine,evaluate,index,questions,r
 Qualificação remota na branch operacional ops/scene-pruning-20261201, workflow scene-pruning.yml: Core/Shell/Members/Admin e seus tipos, inventário completo e28 ensaios das cenas mantidas. Os gates oficiais permanecem integrais. Nenhuma exclusão de lint ou teste de cena mantida.
 
 Consulta readonly repetida às22:15UTC:297 cursos em produção e304 na staging; zero referências aos32IDs retirados em aulas ativas/arquivadas, rascunhos/revisões, respostas/resultados e snapshots. Nenhuma escrita, truncagem ou mudança nas cargas/metadados comparados. Recibo local .cache/scene-cleanup-20261201/current-usage-gate.json. Repetir se houver intervalo relevante antes da promoção.
+
+
+### Cobertura Kids atualizada
+
+Qualificação46768137826 aprovada: tipos Kids, suíte completa1.723 testes/9.659 asserções e estilo integral. A rodada46766961719 tinha1.722 aprovados e uma contagem antiga de conexões: agora o teste exige exatamente13, contando duplicatas entre cenas, e continua verificando todos os controles abertos/fechados e seus motivos acessíveis. Fixtures genéricos de HUD, escolha de valor, slider, indicador de tempo e tamanho de toque usam cenas mantidas. Testes exclusivos das cenas retiradas e o módulo de testes inteiramente aposentado foram removidos. Sem aliases, reabertura dos IDs antigos ou exclusões de gates.
+
+O CI integral anterior46764119675 terminou com os14 demais grupos aprovados; typecheck-2 e E2E Kids falharam pelos fixtures retirados e o agregado ci foi barrado pelo gate de tipos. A nova candidata corrige esses fixtures e precisa passar uma rodada integral nova antes da promoção. A prova CORS de navegador46764390386 passou; o aceite publicado ainda será repetido após o deploy.

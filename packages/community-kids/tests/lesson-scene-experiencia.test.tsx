@@ -263,21 +263,6 @@ describe('M6 · a prévia segura mostra a cena sem antecipar a descoberta', () =
     expect(screen.queryByRole('button', { name: /^Descer / })).toBeNull()
   })
 
-  test('camera-3d: a prévia não conta as cores nem entrega a regra do cubo', () => {
-    const activity: SceneActivity = { type: 'experimentation', scene: 'camera-3d' }
-    const estado = openScene({ scene: 'camera-3d' })
-    const { container, rerender } = render(
-      <ExplorationStage
-        activity={activity}
-        state={estado}
-        preview={{ initial: true, conceal: ['camera-colors'] }}
-      />,
-    )
-    expect(container.textContent).not.toMatch(/cores?\b|mesma cor/)
-    rerender(<ExplorationStage activity={activity} state={estado} dispatch={() => {}} />)
-    expect(container.textContent).toContain('Lados opostos têm a mesma cor.')
-  })
-
   test('cleanup: "Fora da tela, no grupo" só com o primeiro cacto na prateleira', () => {
     const activity: SceneActivity = { type: 'experimentation', scene: 'cleanup' }
     const start = { scene: 'cleanup' as const }
@@ -294,19 +279,6 @@ describe('M6 · a prévia segura mostra a cena sem antecipar a descoberta', () =
       depois = stepScene(start, depois, { type: 'advance', seconds: 0.05 })
     rerender(<ExplorationStage activity={activity} state={depois} dispatch={noop} />)
     expect(container.textContent).toContain('Fora da tela, no grupo')
-  })
-
-  test('aim: "caminho reto" só depois do primeiro tiro', () => {
-    const activity: SceneActivity = { type: 'experimentation', scene: 'aim' }
-    const start = { scene: 'aim' as const }
-    const antes = openScene(start)
-    const { container, rerender } = render(
-      <ExplorationStage activity={activity} state={antes} dispatch={noop} />,
-    )
-    expect(container.textContent).not.toContain('caminho reto')
-    const atirou = stepScene(start, antes, { type: 'shoot' })
-    rerender(<ExplorationStage activity={activity} state={atirou} dispatch={noop} />)
-    expect(container.textContent).toContain('caminho reto')
   })
 })
 
