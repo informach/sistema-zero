@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_history_preview_prepared",
+          "sql": "164pass/0fail/779asserts",
+          "historyAndStaffFocused": "12pass/0fail/67asserts",
+          "authFixtureRegression": "5pass/0fail/29asserts",
+          "independentReview": "clean; no empty review round",
+          "scope": "Administrative readonly source preview with exact SQL JSONB hash, UTC microseconds and bounded UUID pages. No private message payload, classification, materialization, copy, DDL, DI or routes. Work bound is not a frozen cohort. Ledger/classification/importer and full cutover remain mandatory; P1-02 and021001 open. Fixture typing corrections after CI46615773317 await remote qualification."
+        },
+        {
           "kind": "staff_learning_conversation_storage_prepared",
           "sql": "160pass/0fail/753asserts; 8 new scenarios",
           "gatewayAndLegacyHttp": "29pass/0fail/118asserts",

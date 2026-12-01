@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: conferência histórica de conversas preparada (01/12/2026, sem DI)
+
+ConversationHistoryReader.preview exige prova staff manage atual e admin/superadmin,
+cerca do ator, readonly RR e janela/timeout. SHA256 integral no PostgreSQL/UTC de
+thread+mensagens ordenadas+staffReads conserva µs e todos campos; retorno só tem
+referências/origem nullable/count/hash, sem conteúdo privado. Paginação UUID e
+upperBound delimitam trabalho, NÃO congelam coorte nem classificam identidade.
+Não materializa/copia/preenche origem. SQL164/779, foco histórico/equipe12/67,
+review independente limpo. Sem DDL/DI; ledger/classificação/importação/corte
+continuam obrigatórios. Guia importacao-conversas.md; P102/021001 abertos.
+
 ## P1-02: armazenamento de conversas da equipe preparado (01/12/2026, sem DI)
 
 StaffConversationRepository tem read/reply/markRead por prova atual Auth própria,

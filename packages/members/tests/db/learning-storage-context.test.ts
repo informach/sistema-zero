@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
 import {
@@ -58,6 +58,7 @@ import { defaultRoomState } from '../../src/domain/room/room-catalog'
 import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
+import { DrizzleConversationHistoryReader } from '../../src/infrastructure/persistence/drizzle/conversation-history.reader'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
@@ -244,7 +245,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
 
   function staffProof(
     action: ResolvedStaffConversationAuthorization['request']['action'] = 'read',
-    actor = { userId: randomUUID(), sessionId: randomUUID() },
+    actor: ResolvedStaffConversationAuthorization['request']['actor'] = {
+      userId: randomUUID(),
+      sessionId: randomUUID(),
+    },
   ): ResolvedStaffConversationAuthorization {
     return {
       state: 'resolved',
@@ -261,6 +265,222 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       scope: conversationScope,
     }
   }
+
+  describe('conferência histórica', () => {
+    afterEach(async () => {
+      await current().sql`delete from members.teacher_threads where id in (
+        '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000002',
+        '00000000-0000-0000-0000-000000000003', 'ffffffff-ffff-ffff-ffff-ffffffffffff')`
+    })
+
+    test('prévia histórica captura referências e hash SQL exato sem conteúdo, origem inventada ou classificação', async () => {
+      const repo = new DrizzleConversationHistoryReader(current().db, clock),
+        proof = { ...staffProof('manage'), role: 'admin' as const }
+      expect(await repo.preview(proof, { kind: 'start', limit: 2 })).toEqual({
+        sourceVersion: 'teacher-conversations-v1',
+        upperBound: null,
+        cursor: null,
+        done: true,
+        candidates: [],
+      })
+      const id = '00000000-0000-0000-0000-000000000001',
+        subjectId = randomUUID(),
+        staffId = randomUUID(),
+        messageId = randomUUID(),
+        exact = '2026-12-01T00:00:00.123456Z'
+      await current()
+        .sql`insert into members.teacher_threads(id,user_id,account_id,audience,context_type,context_ref,workflow_status,last_message_at,student_last_read_at,created_at)
+      values(${id},${subjectId},NULL,'kids','general',NULL,'waiting_teacher',${exact},${exact},${exact})`
+      await current()
+        .sql`insert into members.teacher_messages(id,thread_id,author_role,author_id,author_name,body,spoken,created_at)
+      values(${messageId},${id},'student',${subjectId},'Nome privado','Texto privado original',false,${exact})`
+      await current()
+        .sql`insert into members.teacher_thread_staff_reads(thread_id,staff_user_id,read_at) values(${id},${staffId},${exact})`
+      const page = await repo.preview(proof, { kind: 'start', limit: 2 }),
+        row = page.candidates[0]
+      if (!row) throw new Error('Fonte de teste ausente.')
+      expect(row).toMatchObject({
+        id,
+        subjectId,
+        historicalAccountId: null,
+        audience: 'kids',
+        messageCount: 1,
+        staffReadCount: 1,
+      })
+      expect(row.sourceHash).toMatch(/^[a-f0-9]{64}$/)
+      expect(JSON.stringify(page).includes('Texto privado')).toBe(false)
+      expect(JSON.stringify(page).includes('Nome privado')).toBe(false)
+      let hash = row.sourceHash
+      for (const change of [
+        () =>
+          current()
+            .sql`update members.teacher_messages set body='Texto privado editado' where id=${messageId}`,
+        () =>
+          current()
+            .sql`update members.teacher_messages set created_at='2026-12-01T00:00:00.123457Z' where id=${messageId}`,
+        () =>
+          current()
+            .sql`update members.teacher_messages set author_id=NULL,spoken=true where id=${messageId}`,
+        () =>
+          current()
+            .sql`update members.teacher_thread_staff_reads set read_at='2026-12-01T00:00:00.123457Z' where thread_id=${id}`,
+        () =>
+          current()
+            .sql`update members.teacher_threads set workflow_status='resolved' where id=${id}`,
+        () =>
+          current()
+            .sql`update members.teacher_threads set teacher_last_read_at='2026-12-01T00:00:00.123457Z' where id=${id}`,
+      ]) {
+        await change()
+        const updated = (await repo.preview(proof, { kind: 'start', limit: 2 })).candidates[0]
+        if (!updated) throw new Error('Fonte desapareceu.')
+        expect(updated.sourceHash).not.toBe(hash)
+        hash = updated.sourceHash
+      }
+      expect(
+        (await repo.preview(proof, { kind: 'start', limit: 2 })).candidates[0]?.sourceHash,
+      ).toBe(hash)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, subjectId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, id)),
+      ).toHaveLength(0)
+    })
+
+    test('prévia histórica pagina limite capturado, sem apresentá-lo como snapshot congelado', async () => {
+      const repo = new DrizzleConversationHistoryReader(current().db, clock),
+        proof = { ...staffProof('manage'), role: 'admin' as const }
+      for (const id of [
+        '00000000-0000-0000-0000-000000000001',
+        '00000000-0000-0000-0000-000000000002',
+        '00000000-0000-0000-0000-000000000003',
+      ])
+        await current().db.insert(teacherThreads).values({
+          id,
+          userId: randomUUID(),
+          accountId: null,
+          audience: 'kids',
+          contextType: 'general',
+          contextRef: null,
+          lastMessageAt: clock(),
+          createdAt: clock(),
+        })
+      const first = await repo.preview(proof, { kind: 'start', limit: 1 })
+      if (!first.upperBound || !first.cursor) throw new Error('Limite/cursor ausentes.')
+      expect(first.done).toBe(false)
+      const laterId = 'ffffffff-ffff-ffff-ffff-ffffffffffff'
+      await current().db.insert(teacherThreads).values({
+        id: laterId,
+        userId: randomUUID(),
+        accountId: null,
+        audience: 'kids',
+        contextType: 'general',
+        contextRef: null,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      const second = await repo.preview(proof, {
+        kind: 'continue',
+        upperBound: first.upperBound,
+        cursor: first.cursor,
+        limit: 1,
+      })
+      expect(second.candidates.map((r) => r.id)).toEqual(['00000000-0000-0000-0000-000000000002'])
+      const third = await repo.preview(proof, {
+        kind: 'continue',
+        upperBound: first.upperBound,
+        cursor: second.cursor,
+        limit: 1,
+      })
+      expect(third.candidates.map((r) => r.id)).toEqual(['00000000-0000-0000-0000-000000000003'])
+      expect(third.done).toBe(true)
+      expect(
+        (await repo.preview(proof, { kind: 'start', limit: 10 })).candidates.map((r) => r.id),
+      ).toContain(laterId)
+      const firstId = first.candidates[0]?.id
+      if (!firstId) throw new Error('Primeiro candidato ausente.')
+      await current()
+        .db.update(teacherThreads)
+        .set({ title: 'Mudou após a primeira página' })
+        .where(eq(teacherThreads.id, firstId))
+      expect(
+        (await repo.preview(proof, { kind: 'start', limit: 1 })).candidates[0]?.sourceHash,
+      ).not.toBe(first.candidates[0]?.sourceHash)
+    })
+
+    test('prévia histórica exige administração e finalidade atuais e recusa ator cercado', async () => {
+      const repo = new DrizzleConversationHistoryReader(current().db, clock),
+        staff = staffProof('manage')
+      expect(await rejected(() => repo.preview(staff, { kind: 'start', limit: 1 }))).toBeInstanceOf(
+        ForbiddenError,
+      )
+      expect(
+        await rejected(() =>
+          repo.preview({ ...staffProof('read'), role: 'admin' }, { kind: 'start', limit: 1 }),
+        ),
+      ).toBeInstanceOf(ForbiddenError)
+      const admin = { ...staff, role: 'superadmin' as const }
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: admin.request.actor.userId, createdAt: clock() })
+      expect(await rejected(() => repo.preview(admin, { kind: 'start', limit: 1 }))).toBeInstanceOf(
+        ForbiddenError,
+      )
+    })
+
+    test('prévia histórica recusa prazo vencido e timeout real sem copiar ou classificar', async () => {
+      await current().db.insert(teacherThreads).values({
+        id: '00000000-0000-0000-0000-000000000001',
+        userId: randomUUID(),
+        accountId: null,
+        audience: 'kids',
+        contextType: 'general',
+        contextRef: null,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      let calls = 0
+      const proof = { ...staffProof('manage'), role: 'admin' as const },
+        expired = new DrizzleConversationHistoryReader(
+          current().db,
+          () => new Date(base + (++calls < 3 ? 0 : 2000)),
+        )
+      expect(
+        await rejected(() => expired.preview(proof, { kind: 'start', limit: 1 })),
+      ).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      const repo = new DrizzleConversationHistoryReader(current().db, clock),
+        locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(sql`lock table members.teacher_messages in access exclusive mode`)
+        locked.resolve()
+        await release.promise
+      })
+      await locked.promise
+      const pending = rejectedOrNull(() =>
+        repo.preview(
+          { ...proof, validUntil: new Date(base + 250).toISOString() },
+          { kind: 'start', limit: 1 },
+        ),
+      )
+      try {
+        await waitForDatabaseWait('relation')
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+      }
+      expect(await current().db.select().from(learningConversations)).toHaveLength(0)
+    })
+  })
 
   test('armazenamento staff lê e responde com autoria própria, sem sessão infantil ou watermark do aluno', async () => {
     const c = child(),

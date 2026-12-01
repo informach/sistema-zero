@@ -387,7 +387,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
           const result = buildErrorResponse({
             code,
             error,
-            logger: createLogger({ service: 'staff-authority-sql', level: 'error' }),
+            logger: createLogger({ level: 'error' }),
           })
           set.status = result.status
           return result.body

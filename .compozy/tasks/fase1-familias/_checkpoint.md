@@ -2,6 +2,21 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: conferência histórica readonly preparada, sem DI.**
+Preview por prova própria manage/admin atual, cerca do operador e janela SQL.
+Hash integral PostgreSQL JSONB/UTC cobre thread/mensagens/staffReads com µs;
+retorno só referências/origem NULL/count/hash, sem texto/nome/contexto. UpperBound
+é limite de trabalho, NÃO coorte congelada. Não classifica/copia/materializa.
+SQL164/779, foco histórico+staff12/67, review independente limpo. SemDDL/DI/rota.
+Plano/guia importacao-conversas. CI da0SQL7 GitHub46615772986 aprovado; tipos
+46615773317: fixture Members inferiu UUID template em vez de ator string, anotado
+pelo contrato real; fixture Auth service inválido no logger removido, foco5/29.
+Correções aguardam tipos remotos. SSH46615773014 falhou members-inventory durante
+deploy globalcf6 (operação readonly, não instalação); não presumir runtime novo.
+Globalcf6 passou todos13checks de código, deploy ainda ativo. Próximo: coorte e
+classificação duráveis/importador, jobs/consumidores/efeitos/licença/V2/UX/corte.
+P102/021001 abertos; P104 outra sessão. Preservar Gateway/prefs/provider LOCAL.
+
 **P1-02 ativa: consumidor/armazenamento de equipe preparado, sem DI.**
 Gateway correlaciona conta/SID/finalidade e prazo do produtor7ac. Staff read/
 reply/markRead usa sessão própria e sujeito/vitrine/escopo explícitos, não Study.
