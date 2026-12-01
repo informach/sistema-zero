@@ -132,15 +132,36 @@ function parseBehaviorSource(source: string): {
   // O que estava fora (antes da abertura ou colado depois do fechamento) continua sendo.
   const sectionOptions = envelope.stripped ? { multiplayerTopLevel: 'none' as const } : {}
   const marker = `// ${MULTIPLAYER_TOP_LEVEL_MARKER}`
+  // Analisa com a linha de fronteira e garante que ela não sobra em lugar nenhum: se a unidade
+  // tem erro de sintaxe, ela inteira vira código avançado, e o marcador sai dali também.
+  const parseWithBoundary = (text: string[], side: 'before' | 'after') => {
+    const scope =
+      side === 'before'
+        ? { before: MULTIPLAYER_TOP_LEVEL_MARKER }
+        : { after: MULTIPLAYER_TOP_LEVEL_MARKER }
+    const result = parseJSWithDiagnostics(text.join('\n'), { multiplayerTopLevel: scope })
+    const statements = result.statements.map((statement) =>
+      statement.type === 'rawJS'
+        ? {
+            ...statement,
+            code: statement.code
+              .split('\n')
+              .filter((line) => line.trim() !== marker)
+              .join('\n'),
+          }
+        : statement,
+    )
+    return { ...result, statements }
+  }
   const loopsSection = (loopsIndex: number) => {
     const after = envelope.afterEnvelope
     if (after === undefined || after <= loopsIndex) {
       return parseJSWithDiagnostics(lines.slice(loopsIndex + 1).join('\n'), sectionOptions)
     }
-    const text = [...lines.slice(loopsIndex + 1, after), marker, ...lines.slice(after)]
-    return parseJSWithDiagnostics(text.join('\n'), {
-      multiplayerTopLevel: { after: MULTIPLAYER_TOP_LEVEL_MARKER },
-    })
+    return parseWithBoundary(
+      [...lines.slice(loopsIndex + 1, after), marker, ...lines.slice(after)],
+      'after',
+    )
   }
   const moldsIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.molds)
   const startIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.start)
@@ -186,11 +207,9 @@ function parseBehaviorSource(source: string): {
   // Sem marcador de moldes, mantém a recuperação legada por tipo.
   // Só o preâmbulo (antes do marcador de Ao iniciar) estava fora do envelope.
   const start = envelope.stripped
-    ? parseJSWithDiagnostics(
-        [...lines.slice(0, startIndex), marker, ...lines.slice(startIndex + 1, eventsIndex)].join(
-          '\n',
-        ),
-        { multiplayerTopLevel: { before: MULTIPLAYER_TOP_LEVEL_MARKER } },
+    ? parseWithBoundary(
+        [...lines.slice(0, startIndex), marker, ...lines.slice(startIndex + 1, eventsIndex)],
+        'before',
       )
     : parseJSWithDiagnostics(
         [...lines.slice(0, startIndex), ...lines.slice(startIndex + 1, eventsIndex)].join('\n'),

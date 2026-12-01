@@ -4,6 +4,7 @@ import cooperative from '../../../../multiplayer-sim/tests/fixtures/rules/cooper
 import { requiredExtensionsForBlockState } from '../../blockly/blockClipboard'
 import { HTMLConnectionChecker } from '../../blockly/htmlConnectionChecker'
 import { applySemanticDiagnostics } from '../../blockly/semanticDiagnostics'
+import { parseProjectFilesFromParts } from '../../parsers/project'
 import {
   compileScript,
   connectStatement,
@@ -280,6 +281,13 @@ describe('revisão da MP-29: conferência das correções', () => {
         statement.type === 'mp:declaration' && (statement as { op: string }).op === 'action',
     )
     expect(actions).toHaveLength(0)
+  })
+
+  test('a linha de fronteira da Ponte nunca sobra, nem com erro de sintaxe', () => {
+    const generated = generateScript(withComposition(parseScript(CONFIGURE), 'game-2d'))
+    const broken = generated.replace('// Ao iniciar', '// Ao iniciar\n  let = ;')
+    const result = parseProjectFilesFromParts({ html: [], cssSource: '', jsSource: broken })
+    expect(JSON.stringify(result.ir)).not.toContain('__szMultiplayerNivelPrincipal')
   })
 
   test('N4. projeto com o motor instalado e só blocos Multiplayer gera com o motor', () => {
