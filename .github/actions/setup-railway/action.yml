@@ -11,7 +11,25 @@ runs:
       run: npm ci --prefix .railway --ignore-scripts --no-audit --no-fund
     - name: Instalar CLI compatível
       shell: bash
-      run: npm install -g @railway/cli@5.62.1 --no-audit --no-fund
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        if [[ "$RUNNER_OS" != Linux || "$RUNNER_ARCH" != X64 ]]; then
+          echo 'Este instalador fixado exige runner Linux X64.' >&2
+          exit 1
+        fi
+        # Asset oficial de railwayapp/cli v5.62.1, Linux musl. A API autenticada
+        # emite o download; não reutilizar o redirect público expirado do postinstall npm.
+        cli_dir="$(mktemp -d "$RUNNER_TEMP/railway-cli.XXXXXX")"
+        gh api repos/railwayapp/cli/releases/assets/584829016 \
+          --header 'Accept: application/octet-stream' > "$cli_dir/railway.tar.gz"
+        printf '%s  %s\n' \
+          '2d04f08360b4c55f52b9e458e04987ec988261f16d2fb4fc4e7b2d43ad4a6cb2' \
+          "$cli_dir/railway.tar.gz" | sha256sum --check --strict
+        tar --extract --gzip --file "$cli_dir/railway.tar.gz" --directory "$cli_dir" railway
+        test "$("$cli_dir/railway" --version)" = 'railway 5.62.1'
+        printf '%s\n' "$cli_dir" >> "$GITHUB_PATH"
     - name: Conferir tipos da configuração
       shell: bash
       run: npm run --prefix .railway typecheck

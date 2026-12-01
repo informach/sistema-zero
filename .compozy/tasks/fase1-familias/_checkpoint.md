@@ -2,6 +2,18 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**Dependência de implantação P1-02: instalador CLI em revisão.**
+Global a07 passou todos checks de código, mas deploy falhou no npm postinstall:
+GitHubreleaseasset618jwt:expired antes do Railway. setup-railway usa agora API
+oficial autenticada gh api, asset584829016/SHA256 fixos, mesmaCLI5.62.1; SHA antes
+deextrair, --version exata antes dePATH, somenteLinuxX64. Downloadreadonly real
+confirmou9166458bytes/hash/únicoarquivo railway, semexecutarELFnoWindows.
+Shell real: downloadfalho/hashcorrompido/runnerinválido param antes de tar/PATH;
+com contratosdosworkflows27/176. YAML parseado, Biome ignoraYAML; testeTSlimpo.
+Guia instalacao-cli-railway.md. Review independente limpo; Linuxreal/GitHub pendente;
+não presumir deploy ouAuthREADY.23872SQL746602952906 aprovado, tipos emandamento.
+P102/021001 abertos; seguir integração após resolver esta dependência. P104outrasessão.
+
 **P1-02 ativa: publicação/prazo da reserva de cópia preparados.**
 Reserve/assertActive exigem publicação completa, sob locks/readonlysnapshot.
 Geração existente usa clock após espera, não started. Quatro corridas de catálogo

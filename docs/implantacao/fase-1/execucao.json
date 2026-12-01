@@ -165,6 +165,18 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "pinned_railway_cli_installation_dependency_fix",
+          "failedRun": 46592048788,
+          "failure": "All code checks passed; staging deploy failed at npm CLI postinstall with GitHub release asset 618 jwt:expired before Railway access.",
+          "version": "5.62.1",
+          "assetId": 584829016,
+          "sha256": "2d04f08360b4c55f52b9e458e04987ec988261f16d2fb4fc4e7b2d43ad4a6cb2",
+          "readonlyDownloadQualification": "9166458 bytes; digest matched; single regular railway entry; Linux binary not executed on Windows",
+          "focusedWorkflowTests": "27pass/0fail/176asserts",
+          "independentReview": "clean; no empty reviews-027",
+          "scope": "Verified official asset API installation, same CLI/SDK/gates. Actual GitHub Linux action pending. No manual deploy or READY claim; P1-02 remains open."
+        },
+        {
           "kind": "native_gallery_copy_publication_and_generation_window",
           "sql": "135pass/0fail/631asserts",
           "raceRed": "0pass/5fail; four catalogue races and generation expiry during actual quota wait",
