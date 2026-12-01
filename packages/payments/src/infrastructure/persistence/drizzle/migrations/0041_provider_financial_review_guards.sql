@@ -81,6 +81,32 @@ BEGIN
   RETURN true;
 END $$;
 --> statement-breakpoint
+-- Transaction-local evidence is set only by the repository receiving the original read lease.
+-- No environment variable, public metadata field or callback timestamp can supply this context.
+CREATE FUNCTION payments.assert_provider_settlement_read_fresh(payment_id uuid, warning_at timestamptz DEFAULT NULL) RETURNS void
+LANGUAGE plpgsql AS $$
+DECLARE raw_context text := current_setting('payments.provider_settlement_read',true); context jsonb; started timestamptz; checked timestamptz;
+BEGIN
+  IF raw_context IS NULL OR raw_context='' THEN
+    RAISE EXCEPTION 'Provider settlement requires its original read lease' USING ERRCODE='23514',CONSTRAINT='provider_settlement_read_lease';
+  END IF;
+  BEGIN context := raw_context::jsonb;
+  EXCEPTION WHEN invalid_text_representation THEN
+    RAISE EXCEPTION 'Invalid provider settlement read lease' USING ERRCODE='23514',CONSTRAINT='provider_settlement_read_lease';
+  END;
+  IF jsonb_typeof(context) IS DISTINCT FROM 'object' OR context-ARRAY['paymentId','startedAt'] <> '{}'::jsonb
+     OR context->>'paymentId' IS DISTINCT FROM payment_id::text
+     OR jsonb_typeof(context->'startedAt') IS DISTINCT FROM 'string'
+     OR NOT payments.provider_review_instant_valid(context->>'startedAt') THEN
+    RAISE EXCEPTION 'Provider settlement read lease does not own this payment' USING ERRCODE='23514',CONSTRAINT='provider_settlement_read_lease';
+  END IF;
+  started := (context->>'startedAt')::timestamptz; checked := clock_timestamp();
+  IF checked < started OR checked-started >= interval '15 seconds'
+     OR (warning_at IS NOT NULL AND started < warning_at) THEN
+    RAISE EXCEPTION 'Original provider settlement read lease expired' USING ERRCODE='23514',CONSTRAINT='provider_settlement_read_lease';
+  END IF;
+END $$;
+--> statement-breakpoint
 CREATE FUNCTION payments.guard_provider_financial_review() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE prior jsonb; current jsonb; old_row jsonb; new_row jsonb; field text; item jsonb; idx integer; prior_length integer := 0;
@@ -141,6 +167,13 @@ BEGIN
       END IF;
     END IF;
   END LOOP;
+  FOR idx IN 0..jsonb_array_length(current->'occurrences')-1 LOOP
+    item := current->'occurrences'->idx;
+    IF item->'resolution' <> 'null'::jsonb AND
+       (prior IS NULL OR prior->'occurrences'->idx->'resolution' IS NULL OR prior->'occurrences'->idx->'resolution'='null'::jsonb) THEN
+      PERFORM payments.assert_provider_settlement_read_fresh(NEW.id,(item->>'observedAt')::timestamptz);
+    END IF;
+  END LOOP;
   RETURN NEW;
 END $$;
 --> statement-breakpoint
@@ -191,3 +224,16 @@ EXECUTE FUNCTION payments.require_provider_financial_review_head();
 --> statement-breakpoint
 CREATE CONSTRAINT TRIGGER provider_review_snapshot_head_guard AFTER INSERT ON payments.entitlement_source_snapshots
 DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION payments.require_provider_financial_review_head();
+--> statement-breakpoint
+-- Recheck after the journal and outbox have run, not merely before the first UPDATE.
+CREATE FUNCTION payments.require_provider_settlement_read() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM payments.assert_provider_settlement_read_fresh(NEW.id);
+  RETURN NULL;
+END $$;
+--> statement-breakpoint
+CREATE CONSTRAINT TRIGGER provider_settlement_read_guard AFTER INSERT OR UPDATE ON payments.payments
+DEFERRABLE INITIALLY DEFERRED FOR EACH ROW
+WHEN (nullif(current_setting('payments.provider_settlement_read',true),'') IS NOT NULL)
+EXECUTE FUNCTION payments.require_provider_settlement_read();

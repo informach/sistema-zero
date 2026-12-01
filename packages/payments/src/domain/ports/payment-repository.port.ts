@@ -14,7 +14,8 @@ export interface ClaimedCharge {
  * nem seja publicado sem que o estado tenha sido persistido.
  */
 export interface PaymentRepository {
-  save(payment: PaymentAggregate): Promise<void>
+  /** A provider observation must retain its original start through local locks and commit checks. */
+  save(payment: PaymentAggregate, options?: { providerReadStartedAt: Date }): Promise<void>
   findById(id: string): Promise<PaymentAggregate | null>
   findByIdempotencyKey(consumerId: string, idempotencyKey: string): Promise<PaymentAggregate | null>
   findByTxid(txid: string): Promise<PaymentAggregate | null>

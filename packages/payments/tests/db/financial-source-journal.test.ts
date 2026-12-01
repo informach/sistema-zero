@@ -6,6 +6,7 @@ import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { registerPaymentEventHandlers } from '../../src/application/event-handlers/payment-event-handlers'
+import { readPaymentSettlement } from '../../src/application/settlement/read-payment-settlement'
 import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
 import { readPaymentProviderFinancialReview } from '../../src/domain/payment/provider-financial-review'
@@ -16,6 +17,7 @@ import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
 import { PaymentMethod } from '../../src/domain/value-objects/payment-method'
 import { InProcessEventPublisher } from '../../src/infrastructure/events/in-process-event-publisher'
+import { parseCreatedCharge } from '../../src/infrastructure/gateways/efi/efi-creation-observation'
 import {
   createDbConnection,
   type DbConnection,
@@ -26,7 +28,7 @@ import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/d
 import { payments, subscriptions } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleWebhookDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/webhook-delivery.repository'
-import { InMemoryConsumerRepository, silentLogger } from '../fakes/in-memory'
+import { FakePixGateway, InMemoryConsumerRepository, silentLogger } from '../fakes/in-memory'
 
 // No legacy localhost/default database fallback. Only the owned disposable harness.
 const environment = process.env.MP_TEST_DATABASE_URL
@@ -238,6 +240,167 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     expect((await f.repository.findById(payment.id))?.providerFinancialReview).toBeNull()
     expect((await journal.observe(f.source, 'funnel')).reference.sourceVersion).toBe(1)
   })
+  test('a manual resolution that expires while publishing cannot commit restored authority', async () => {
+    const f = await reviewableOneTime()
+    const startedAt = new Date(Date.now() - 13_000)
+    let payment = await f.repository.findById(f.payment.id)
+    if (!payment) throw new Error('Missing controlled payment')
+    const observation = {
+      ...f.observation,
+      status: 'PAID' as const,
+      reviewReason: 'MANUAL_SETTLEMENT' as const,
+    }
+    payment.recordProviderFinancialReview({
+      observation,
+      observedAt: new Date(startedAt.getTime() - 1000),
+    })
+    await f.repository.save(payment)
+    payment = await f.repository.findById(payment.id)
+    if (!payment?.paidAt) throw new Error('Missing controlled payment')
+    payment.resolveManualProviderFinancialReview({
+      observation: { ...observation, reviewReason: undefined, paidAt: payment.paidAt },
+      expectedVersion: payment.version,
+      readStartedAt: startedAt,
+      observedAt: new Date(),
+    })
+    await conn.sql`create function payments.wait_past_provider_read() returns trigger language plpgsql as $$
+      begin if new.event_name='entitlement_source.changed' then
+        perform pg_sleep(greatest(0,extract(epoch from (((current_setting('payments.provider_settlement_read')::jsonb->>'startedAt')::timestamptz+interval '15.05 seconds')-clock_timestamp()))));
+      end if; return new; end $$`
+    await conn.sql`create trigger wait_past_provider_read before insert on payments.outbox for each row execute function payments.wait_past_provider_read()`
+    try {
+      expect(
+        postgresFailure(
+          await rejection(f.repository.save(payment, { providerReadStartedAt: startedAt })),
+        ),
+      ).toEqual({
+        code: '23514',
+        constraint: 'provider_settlement_read_lease',
+      })
+      expect(
+        (await f.repository.findById(payment.id))?.providerFinancialReview?.occurrences[0]
+          ?.resolution,
+      ).toBeNull()
+      expect((await journal.observe(f.source, 'funnel')).reference.sourceVersion).toBe(2)
+    } finally {
+      await conn.sql`drop trigger wait_past_provider_read on payments.outbox`
+      await conn.sql`drop function payments.wait_past_provider_read()`
+    }
+  })
+  test('manual resolution requires its owned original read context even with a current payment revision', async () => {
+    const f = await reviewableOneTime()
+    let payment = await f.repository.findById(f.payment.id)
+    if (!payment) throw new Error('Missing controlled payment')
+    const observation = {
+      ...f.observation,
+      status: 'PAID' as const,
+      reviewReason: 'MANUAL_SETTLEMENT' as const,
+    }
+    payment.recordProviderFinancialReview({ observation, observedAt: new Date(Date.now() - 1000) })
+    await f.repository.save(payment)
+    payment = await f.repository.findById(payment.id)
+    if (!payment?.paidAt) throw new Error('Missing controlled payment')
+    const startedAt = new Date()
+    payment.resolveManualProviderFinancialReview({
+      observation: { ...observation, reviewReason: undefined, paidAt: payment.paidAt },
+      expectedVersion: payment.version,
+      readStartedAt: startedAt,
+      observedAt: new Date(),
+    })
+    expect(await rejection(f.repository.save(payment))).not.toBeNull()
+    const id = payment.id,
+      metadata = payment.metadata
+    const foreignLease = { paymentId: crypto.randomUUID(), startedAt: startedAt.toISOString() }
+    expect(
+      await rejection(
+        other.sql.begin(async (tx) => {
+          await tx`select set_config('payments.provider_settlement_read',${JSON.stringify(foreignLease)},true)`
+          await tx`update payments.payments set metadata=${JSON.stringify(metadata)}::jsonb,version=version+1 where id=${id}`
+        }),
+      ),
+    ).not.toBeNull()
+    expect(
+      (await f.repository.findById(id))?.providerFinancialReview?.occurrences[0]?.resolution,
+    ).toBeNull()
+  })
+  test('owned reader persists manual review then settles the same pending source with the original lease', async () => {
+    const payment = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(1000),
+      method: PaymentMethod.boleto(),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    payment.registerProviderCharge({ providerPaymentId: '391' })
+    const repository = new DrizzlePaymentRepository(conn.db)
+    await repository.save(payment)
+    let current = await repository.findById(payment.id)
+    if (!current) throw new Error('Missing controlled payment')
+    const gateway = new FakePixGateway()
+    let nativeStatus = 'settled',
+      nativePaidAt: string | undefined
+    gateway.observeCreatedCharge = async (input) =>
+      parseCreatedCharge(
+        {
+          data: {
+            charge_id: 391,
+            custom_id: payment.id,
+            total: 1000,
+            items: [{ value: 1000, amount: 1 }],
+            status: nativeStatus,
+            paid_at: nativePaidAt,
+            payment: { method: 'banking_billet' },
+          },
+        },
+        input.id,
+      )
+    expect(await rejection(readPaymentSettlement(repository, gateway, current))).not.toBeNull()
+    current = await repository.findById(payment.id)
+    if (!current) throw new Error('Missing controlled payment')
+    expect(current.providerFinancialReview?.occurrences[0]?.reason).toBe('MANUAL_SETTLEMENT')
+    expect(current.status).toBe('PENDING')
+    nativeStatus = 'paid'
+    nativePaidAt = new Date().toISOString()
+    const result = await readPaymentSettlement(repository, gateway, current)
+    if (result.kind !== 'OBSERVED') throw new Error('Expected owned settlement')
+    result.payment.markPaid(result.charge.paidAt)
+    await result.save()
+    const latest = await journal.observe({ kind: 'payment', id: payment.id }, 'funnel')
+    expect(
+      latest.snapshot.facts.captures[0]?.providerReview?.occurrences[0]?.resolution?.kind,
+    ).toBe('ACTUAL_PAYMENT')
+    expect(latest.snapshot.facts.captures[0]?.paidAt).toBe(nativePaidAt)
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+      )[0]?.n,
+    ).toBe(1)
+    expect(gateway.createdCount + gateway.cardCreatedCount + gateway.boletoCreatedCount).toBe(0)
+  })
+  test('an ordinary paid receipt also rolls back if its supplied provider lease already expired', async () => {
+    const payment = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(1000),
+      method: PaymentMethod.boleto(),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    payment.registerProviderCharge({ providerPaymentId: '391' })
+    const repository = new DrizzlePaymentRepository(conn.db)
+    await repository.save(payment)
+    const current = await repository.findById(payment.id)
+    if (!current) throw new Error('Missing controlled payment')
+    current.markPaid(new Date())
+    expect(
+      await rejection(
+        repository.save(current, { providerReadStartedAt: new Date(Date.now() - 15_000) }),
+      ),
+    ).not.toBeNull()
+    expect((await repository.findById(payment.id))?.status).toBe('PENDING')
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+      )[0]?.n,
+    ).toBe(0)
+  })
   test('SQL preserves occurrence identity and permits only one terminal manual resolution', async () => {
     const f = await reviewableOneTime()
     let payment = await f.repository.findById(f.payment.id)
@@ -262,15 +425,16 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
       ).not.toBeNull()
     payment = await f.repository.findById(payment.id)
     if (!payment?.paidAt) throw new Error('Missing controlled paid date')
+    const readStartedAt = new Date()
     expect(
       payment.resolveManualProviderFinancialReview({
         observation: { ...observation, reviewReason: undefined, paidAt: payment.paidAt },
         expectedVersion: payment.version,
-        readStartedAt: new Date(),
+        readStartedAt,
         observedAt: new Date(),
       }),
     ).toBe(true)
-    await f.repository.save(payment)
+    await f.repository.save(payment, { providerReadStartedAt: readStartedAt })
     const before = await journal.observe(f.source, 'funnel')
     expect(
       await rejection(
@@ -778,4 +942,20 @@ async function rejection(work: Promise<unknown> | PromiseLike<unknown>): Promise
   } catch (error) {
     return error
   }
+}
+
+function postgresFailure(value: unknown): { code?: string; constraint?: string } {
+  for (let depth = 0; depth < 4 && value !== null && typeof value === 'object'; depth++) {
+    if ('code' in value && typeof value.code === 'string')
+      return {
+        code: value.code,
+        constraint:
+          'constraint_name' in value && typeof value.constraint_name === 'string'
+            ? value.constraint_name
+            : undefined,
+      }
+    if (!('cause' in value)) break
+    value = value.cause
+  }
+  return {}
 }

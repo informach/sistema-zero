@@ -1,5 +1,6 @@
 import { and, asc, eq, gt, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
 import { PaymentAggregate, type PaymentSnapshot } from '../../../domain/payment/payment.aggregate'
+import { providerReviewInstant } from '../../../domain/payment/provider-financial-review'
 import { readPurchaseContractReference } from '../../../domain/payment/purchase-contract-reference'
 import type {
   ClaimedCharge,
@@ -38,7 +39,14 @@ export class DrizzlePaymentRepository implements PaymentRepository {
     this.financialSources = new DrizzleFinancialSourceJournal(db)
   }
 
-  async save(payment: PaymentAggregate): Promise<void> {
+  async save(payment: PaymentAggregate, options?: { providerReadStartedAt: Date }): Promise<void> {
+    const readContext =
+      options === undefined
+        ? null
+        : JSON.stringify({
+            paymentId: payment.id,
+            startedAt: providerReviewInstant(options.providerReadStartedAt),
+          })
     const snap = payment.toSnapshot()
     const events = [...payment.events]
     const values = snapshotToRow(snap)
@@ -49,6 +57,10 @@ export class DrizzlePaymentRepository implements PaymentRepository {
         : { kind: 'payment', id: snap.id },
       snap.consumerId,
       async (tx) => {
+        if (readContext !== null)
+          await tx.execute(
+            sql`select set_config('payments.provider_settlement_read', ${readContext}, true)`,
+          )
         if (payment.isNew) {
           // Renovações de assinaturas históricas herdam a classificação já conferida.
           // É só uma projeção de relatórios: não escreve metadata nem autoriza cobrança/acesso.

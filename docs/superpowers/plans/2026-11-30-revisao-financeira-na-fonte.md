@@ -28,6 +28,8 @@ Arquivos: `packages/payments/src/domain/payment/provider-financial-review.ts`, `
 
 Arquivos: leitores estritos e handlers Pix/Cobranças/assinatura/reconciliação; migrations customizadas geradas oficialmente.
 
+Checkpoint interno concluído e revisado: leitor vinculado à fonte, CAS antes/depois do GET e prazo original até o commit SQL. Recibo em `docs/qa/multiplayer/MP-13-leitura-financeira-vinculada.md`. As duas tarefas abaixo continuam abertas até integrar todos os consumidores reais; um helper isolado não encerra a etapa.
+
 - [ ] Separar observação de identidade e aplicação financeira. Obter o dado na borda confiável, reler a fonte, persistir o sinal negativo antes do resultado REVIEW da fila. Não construir prova com dados do callback ou com a mensagem de uma exceção.
 - [ ] Uma leitura positiva iniciada antes de uma revisão concorrente não a resolve. Se a versão mudar durante a rede, repetir GET pelo retry existente; nunca reaproveitar a resposta como se fosse nova.
 - [x] Gerar migration customizada 0041 com guard de metadata reservada e check diferido: a cabeça atual reflete as revisões persistidas de suas capturas. Remoção/substituição de ocorrência, resolução reaberta e omissão por writer anterior são recusadas. Histórico anterior permanece intocado.

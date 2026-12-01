@@ -21,6 +21,13 @@ export class ProviderObservationExpiredError extends DomainError {
   }
 }
 
+export class ProviderSettlementAmountMismatchError extends DomainError {
+  readonly code = 'PROVIDER_SETTLEMENT_AMOUNT_MISMATCH'
+  constructor() {
+    super('O valor confirmado pela operadora precisa de conferência.')
+  }
+}
+
 /** A qualified identity can carry a warning without proving a refund amount or effective date. */
 export class ProviderFinancialReviewRequiredError extends DomainError {
   readonly code = 'PROVIDER_FINANCIAL_REVIEW_REQUIRED'

@@ -3,6 +3,7 @@ import {
   ProviderCreationEvidenceError,
   ProviderFinancialReviewRequiredError,
   ProviderObservationExpiredError,
+  ProviderSettlementAmountMismatchError,
 } from '../domain/ports/provider-creation-observation'
 import type { NotificationResult } from '../domain/ports/provider-notification-queue.port'
 import { InvalidStateTransitionError, ValidationError } from '../domain/shared/errors'
@@ -21,6 +22,8 @@ export function creationNotificationOutcome(result: CreationRecoveryResult): Not
 }
 
 export function notificationFailure(error: unknown): NotificationResult {
+  if (error instanceof ProviderSettlementAmountMismatchError)
+    return { kind: 'REVIEW', reason: 'AMOUNT_MISMATCH' }
   if (error instanceof TooManyRequestsError) return { kind: 'REVIEW', reason: 'TOO_MANY_ENTRIES' }
   if (error instanceof ProviderObservationExpiredError)
     return { kind: 'RETRY', reason: 'SOURCE_READ_EXPIRED' }
