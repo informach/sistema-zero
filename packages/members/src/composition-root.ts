@@ -1386,6 +1386,7 @@ export async function createApplication(env: Env): Promise<Application> {
   // P1-03: direitos positivos (módulo próprio; ver access-rights.composition.ts).
   const accessRights = createAccessRights({
     db,
+    sql: connection.sql,
     env,
     clock,
     logger,

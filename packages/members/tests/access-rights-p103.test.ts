@@ -52,13 +52,25 @@ describe('P1-03: política separada da licença', () => {
   test('o limite diário tira start/edit/execute da criança, mas ler e exportar continuam', () => {
     const facts = accessPolicyFacts({
       actorKind: 'learner',
-      resource: game,
+      resource: { kind: 'free_tool', tool: 'studio' },
       controls: DEFAULT_PARENT_CONTROLS,
       dailyLimitReached: true,
       workOwnedByProfile: true,
       validUntil: until,
     })
     expect(facts?.actions).toEqual(['read', 'export', 'assist'])
+  })
+
+  test('o jogo tem o próprio limite de tempo: o limite diário da área não fecha o jogo', () => {
+    const facts = accessPolicyFacts({
+      actorKind: 'learner',
+      resource: game,
+      controls: DEFAULT_PARENT_CONTROLS,
+      dailyLimitReached: true,
+      workOwnedByProfile: true,
+      validUntil: until,
+    })
+    expect(facts?.actions).toContain('execute')
   })
 
   test('encontro ao vivo comprado não fecha pelo limite diário', () => {
@@ -343,6 +355,8 @@ describe('P1-03: decisão pela sessão de estudo', () => {
     expect(audit).toHaveLength(2)
     const other = { ...resolved, verifiedActor: { ...learner, effectiveProfileId: randomUUID() } }
     expect((await build(async () => other).decide(request)).status).toBe('temporarily_unavailable')
+    // Ator divergente também é auditado.
+    expect(audit).toHaveLength(3)
   })
 
   test('recurso nativo de outro perfil é recusado no contrato', async () => {

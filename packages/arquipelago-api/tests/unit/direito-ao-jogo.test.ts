@@ -93,7 +93,8 @@ describe('direito positivo ao jogo (P1-03)', () => {
     expect((await new DireitoAoJogo({ leitor: null }).comDireito(crianca)).direito).toBe(
       'indisponivel',
     )
-    expect((await negado.comDireito({ ...crianca, sessaoId: null })).direito).toBe('negado')
+    // Sem sessão do Kids não há como provar de novo: indisponível (entrar de novo), sem chamar o Members.
+    expect((await negado.comDireito({ ...crianca, sessaoId: null })).direito).toBe('indisponivel')
   })
 
   test('equipe e público adulto não são consultados', async () => {

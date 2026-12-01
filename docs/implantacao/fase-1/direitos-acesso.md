@@ -16,8 +16,9 @@ Um acesso só é liberado quando quatro camadas concordam, e nenhuma substitui a
    O Members pergunta ao Auth a cada decisão (`/auth/internal/access-identity`, janela de 2 s).
    Para a criança, o ator vem do `learner-storage` com `verifiedActor` atestado pelo Auth.
 2. **Política (Members):** chaves dos pais (Clube desligado fecha a comunidade), limite diário
-   (tira iniciar/continuar/editar/executar/publicar; ler e exportar continuam; encontros ao vivo
-   comprados não fecham) e escopo do trabalho próprio (a criação precisa ser do perfil).
+   da área da criança (tira iniciar/continuar/editar/executar/publicar; ler e exportar continuam;
+   encontros ao vivo comprados e o Arquipélago, que tem o próprio limite de tempo livre, não
+   fecham) e escopo do trabalho próprio (a criação precisa ser do perfil).
 3. **Licença (fontes positivas):** concessões por fonte (compra, bolsa, concessão da equipe,
    continuidade; instituição preparada e desligada até a F2), beneficiário, recurso, ação e
    vigência. União de fontes: o fim de uma não revoga as outras. Sem fonte, nada é liberado.
@@ -34,10 +35,15 @@ Falha de dependência nunca libera: Auth, Members ou leitura de licença fora re
 
 - Quando a criança começa um trabalho coberto, o dono do conteúdo registra o início
   (`access_work_starts`), conferido no servidor contra as concessões atuais.
-- Quando a fonte termina (fim do período, fim da alocação ou revogação comercial), o worker do
-  Members (a cada minuto) emite concessões só para aquele trabalho: editar, testar, jogar e salvar
-  por 30 dias; consultar e exportar por 90 dias, contados do **fim real** (o atraso do worker não
-  prolonga). Uma renovação antes do fim não gera continuidade; o recibo usa a última revisão.
+- O worker do Members (a cada minuto, uma réplica por vez) olha cada **trecho de cobertura** do
+  trabalho: concessão da fonte para o recurso (todas as versões) × alocação do perfil na licença
+  familiar. Quando um trecho termina (fim do período, fim da alocação, revogação ou revisão que
+  tirou o recurso, como numa troca de plano) e não há sucessor contínuo da mesma fonte, ele emite
+  concessões só para aquele trabalho: editar, testar, jogar e salvar por 30 dias; consultar e
+  exportar por 90 dias, contados do **fim real** (`revoked_at` da concessão ou o fim natural; o
+  atraso do worker não prolonga). As ações ficam limitadas ao que a concessão encerrada permitia.
+- Renovação sem lacuna não gera continuidade; renovação que chega depois do fim, com lacuna, gera
+  a continuidade da lacuna. Cada realocação do perfil tem o próprio recibo.
 - Revogação por segurança não gera continuidade. Nenhum início novo depois do fim.
 - O trabalho não é apagado: depois dos 90 dias ele continua guardado; só as ações param.
 
@@ -54,7 +60,7 @@ Falha de dependência nunca libera: Auth, Members ou leitura de licença fora re
 | Operação da equipe, sombra e inventário | `application/access-rights/access-operations.service.ts`, `access-shadow.service.ts` |
 | Benefícios da compra → concessões (para a P1-05) | `domain/access-rights/family-benefit-grants.ts` |
 | DI própria | `members/src/access-rights.composition.ts` |
-| Tabelas novas (migration Members 0198) | `access_source_endings`, `access_work_starts`, `access_work_continuity`, `access_manual_sources`, `access_shadow_observations` |
+| Tabelas novas (migrations Members 0198 e 0199) | `access_source_endings`, `access_work_starts`, `access_work_continuity` (com `allocation_id`), `access_manual_sources`, `access_shadow_observations`; `access_grants.revoked_at` |
 | Porta positiva do jogo | `arquipelago-api/src/application/direito-ao-jogo.ts`, `interfaces/http/direito.ts` |
 | Borda | `api-gateway/src/infrastructure/config/access-rights-routes.ts` |
 | Tela da equipe | Admin → Alunos → Direitos (`/admin/membros/direitos`) |
@@ -83,6 +89,23 @@ Falha de dependência nunca libera: Auth, Members ou leitura de licença fora re
 - O inventário classifica as matrículas ativas (Jornada, curso, ferramenta livre, adulto,
   origem institucional, visita neutra, espaço de comunidade, precisa de revisão). Não concede
   nada e não relê preço atual.
+
+## Revisões
+
+- `code-review` (nível high): 10 achados; revisão independente sem contexto: 9 achados, com
+  sobreposição. Todos corrigidos, cada um com teste:
+  - retry da concessão manual depois de resposta perdida (o início gravado vale, não o relógio);
+    as operações do Admin sobrevivem ao fechar o diálogo;
+  - revogação repetida com outra causa recusada;
+  - limite diário da área não fecha mais o jogo;
+  - criação livre só tem início e continuidade por licença de ferramenta livre;
+  - worker por trecho de cobertura (troca de plano, renovação tardia com lacuna, realocação),
+    ações limitadas à concessão encerrada, lotes repetidos e lock de réplica;
+  - retenção da auditoria em lotes até esvaziar;
+  - casas de amigos em uma leitura em lote; sessão do Kids ausente = indisponível;
+  - ator divergente também auditado; sombra nunca muda a resposta antiga;
+  - prazo da concessão manual até o mesmo dia do ano seguinte;
+  - Admin mostra só o perfil do último pedido e não reaproveita conferência de outro perfil.
 
 ## Provas
 

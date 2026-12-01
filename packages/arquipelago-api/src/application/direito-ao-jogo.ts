@@ -57,7 +57,8 @@ export class DireitoAoJogo {
   private async daSessao(jogador: Jogador): Promise<DireitoNoJogo> {
     const leitor = this.deps.leitor
     if (!leitor) return 'indisponivel'
-    if (!jogador.contaId || !jogador.sessaoId) return 'negado'
+    // Sem a sessão do Kids a prova não pode ser refeita: indisponível (entrar de novo), não "sem direito".
+    if (!jogador.contaId || !jogador.sessaoId) return 'indisponivel'
     const chave = `${jogador.id}:${jogador.sessaoId}`.toLowerCase()
     const agora = this.agora()
     const guardado = this.sessoes.get(chave)

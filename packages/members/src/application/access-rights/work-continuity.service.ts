@@ -49,6 +49,8 @@ export type RecordWorkStart = z.infer<typeof RecordWorkStartSchema>
 function licenseMatchesWork(licensed: ResourceRef, work: ResourceRef) {
   if (licensed.kind === 'free_tool')
     return work.kind === 'created_work' && work.tool === licensed.tool
+  // Criação livre só nasce de licença de ferramenta livre: Jornada, curso ou biblioteca não cobrem.
+  if (work.kind === 'created_work') return JSON.stringify(licensed) === JSON.stringify(work)
   if (
     [
       'activity_attempt',
@@ -132,47 +134,59 @@ export class WorkContinuityService {
     return this.deps.operations.insertWorkStarts(rows, now)
   }
 
-  /** Um ciclo do worker; devolve quantos recibos foram resolvidos. */
-  async runCycle(limit = 100): Promise<number> {
-    const now = this.deps.clock()
-    const candidates = await this.deps.operations.continuityCandidates(now, limit)
+  /**
+   * Um ciclo do worker: repete lotes enquanto vierem cheios (com teto), para um fim em massa não
+   * deixar crianças horas sem a própria obra. Devolve quantos recibos foram resolvidos.
+   */
+  async runCycle(limit = 100, maxBatches = 20): Promise<number> {
     let resolved = 0
-    for (const candidate of candidates) {
-      try {
-        if (await this.resolve(candidate, now)) resolved += 1
-      } catch (error) {
-        this.deps.logger.error('access.continuity.failed', {
-          error: error instanceof Error ? error.name : 'unknown',
-        })
+    for (let batch = 0; batch < maxBatches; batch += 1) {
+      const now = this.deps.clock()
+      const candidates = await this.deps.operations.continuityCandidates(now, limit)
+      let progressed = 0
+      for (const candidate of candidates) {
+        try {
+          await this.resolve(candidate, now)
+          progressed += 1
+        } catch (error) {
+          this.deps.logger.error('access.continuity.failed', {
+            error: error instanceof Error ? error.name : 'unknown',
+          })
+        }
       }
+      resolved += progressed
+      if (candidates.length < limit || progressed === 0) break
     }
     return resolved
   }
 
-  private async resolve(candidate: ContinuityCandidate, now: Date): Promise<boolean> {
+  private async resolve(candidate: ContinuityCandidate, now: Date): Promise<void> {
     const { grant, allocation, ending } = candidate
-    const grantEnd = grant.endsAtMs ?? Number.POSITIVE_INFINITY
-    const allocationEnd =
-      allocation?.state === 'ended' && allocation.endsAtMs !== null
-        ? allocation.endsAtMs
-        : Number.POSITIVE_INFINITY
-    const revokedAt =
-      candidate.sourceState === 'revoked'
-        ? (ending?.endedAtMs ?? candidate.sourceUpdatedAtMs)
-        : Number.POSITIVE_INFINITY
-    const natural = Math.min(grantEnd, allocationEnd)
-    const byRevocation = revokedAt <= natural
-    const until = byRevocation ? revokedAt : natural
-    if (!Number.isFinite(until) || until > now.getTime()) return false
-    const cause = byRevocation
-      ? ending?.cause === 'security_revoked'
+    const until = candidate.segmentEndMs
+    const from = candidate.segmentStartMs
+    // A causa do fim: a revogação da fonte (comercial ou de segurança), a substituição da concessão
+    // por uma revisão sem o recurso (comercial) ou o fim natural do período/alocação.
+    const revoked = grant.revokedAtMs !== null && grant.revokedAtMs === until
+    const cause: 'period_ended' | 'commercial_end' | 'security_revoked' = !revoked
+      ? 'period_ended'
+      : candidate.sourceState === 'revoked' && ending?.cause === 'security_revoked'
         ? 'security_revoked'
         : 'commercial_end'
-      : 'period_ended'
-    const from = Math.max(grant.startsAtMs, allocation?.startsAtMs ?? grant.startsAtMs)
-    const receiptId = stableAccessId('work-continuity', candidate.workStartId, grant.id)
+    const receiptId = stableAccessId(
+      'work-continuity',
+      candidate.workStartId,
+      grant.id,
+      allocation?.id ?? 'profile',
+    )
+    // As ações provadas no início, limitadas ao que a concessão encerrada ainda permitia.
+    const allowed = candidate.allowedActions.filter(
+      (action) =>
+        CONTINUITY_ACTIONS.includes(action) &&
+        (grant.actions.includes(action) ||
+          (action === 'continue' && grant.actions.includes('start'))),
+    ) as ('continue' | 'edit' | 'execute' | 'read' | 'export')[]
     let grants: ReturnType<typeof AccessGrantSchema.parse>[] = []
-    if (from < until && candidate.startedAtMs < until) {
+    if (allowed.length > 0 && from < until && candidate.startedAtMs < until) {
       const grantAtCoverage = AccessGrantSchema.parse({
         id: grant.id,
         beneficiary:
@@ -207,9 +221,7 @@ export class WorkContinuityService {
                 workStartedAt: new Date(candidate.startedAtMs).toISOString(),
                 coveredFrom: new Date(from).toISOString(),
                 coveredUntil: new Date(until).toISOString(),
-                allowedActions: candidate.allowedActions.filter((action) =>
-                  CONTINUITY_ACTIONS.includes(action),
-                ) as ('continue' | 'edit' | 'execute' | 'read' | 'export')[],
+                allowedActions: allowed,
               },
               grantAtCoverage,
               allocationAtCoverage: allocation
@@ -250,6 +262,7 @@ export class WorkContinuityService {
         receiptId,
         workStartId: candidate.workStartId,
         grantId: grant.id,
+        allocationId: allocation?.id ?? null,
         cause,
         coveredFrom: new Date(Math.min(from, until)),
         coveredUntil: new Date(until),
@@ -258,7 +271,6 @@ export class WorkContinuityService {
       },
       now,
     )
-    return true
   }
 }
 

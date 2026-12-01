@@ -75,6 +75,27 @@ function access(
 }
 
 describe('continuidade restrita do trabalho próprio por 30/90 dias', () => {
+  test('criação livre não tem continuidade por Jornada, curso ou biblioteca (P1-03)', () => {
+    for (const resource of [
+      { kind: 'journey', audience: 'kids' },
+      { kind: 'course', courseId: randomUUID() },
+      { kind: 'activity_library', libraryId: randomUUID(), catalogAudience: 'family' },
+    ] as const) {
+      const base = command()
+      const grant = AccessGrantSchema.parse({ ...base.grantAtCoverage, resource })
+      expect(() =>
+        buildWorkContinuity(
+          {
+            ...base,
+            grantAtCoverage: grant,
+            receipt: { ...base.receipt, licensedResource: resource },
+          },
+          now,
+        ),
+      ).toThrow()
+    }
+  })
+
   for (const [label, licensed, unrelated] of [
     [
       'tentativa',

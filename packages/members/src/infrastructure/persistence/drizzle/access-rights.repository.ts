@@ -256,7 +256,7 @@ export async function applyAccessSourceInTransaction(
     })
   await tx
     .update(accessGrants)
-    .set({ status: 'revoked' })
+    .set({ status: 'revoked', revokedAt: now })
     .where(
       and(
         eq(accessGrants.sourceKind, command.source.kind),

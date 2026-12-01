@@ -681,8 +681,12 @@ Guia: `docs/implantacao/fase-1/direitos-acesso.md`. DI própria em `src/access-r
   `access_work_continuity`, `access_manual_sources`, `access_shadow_observations` e índice de
   retenção da auditoria. `applyAccessSourceInTransaction` aplica a fonte dentro da transação do
   chamador (concessão manual e continuidade).
-- Worker (60 s, no `start`): `WorkContinuityService.runCycle` emite `work_continuity` com ids
-  estáveis (`stableAccessId`), contados do fim real; retenção de 30 dias da sombra e 180 da auditoria.
+- Worker (60 s, no `start`, sob `withSessionAdvisoryLock` com a chave
+  `ACCESS_RIGHTS_ADVISORY_LOCK_KEY`): `WorkContinuityService.runCycle` repete lotes cheios e emite
+  `work_continuity` por TRECHO (concessão × alocação, recibo único por início+concessão+alocação),
+  com o fim real = menor entre fim da concessão, `access_grants.revoked_at` (migration 0199, gravado
+  em toda revisão/revogação) e fim da alocação; trecho com sucessor contínuo da mesma fonte não gera.
+  Retenção (30 dias da sombra, 180 da auditoria) drena em lotes até esvaziar, com teto por ciclo.
 - Rotas: privadas `/members/internal/access/*` (token `MEMBERS_ACCESS_RIGHTS_TOKEN`, ausente =
   401); jogo `/members/internal/arquipelago/{direito,cobertura,cobertura-das-casas}` (a `/degrau`
   saiu); equipe `/members/admin/access-rights/*` (escrita só `superadmin|admin`, sem suporte);

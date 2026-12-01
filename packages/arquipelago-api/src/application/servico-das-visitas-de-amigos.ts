@@ -155,15 +155,26 @@ export class ServicoDasVisitasDeAmigos {
   /** As casas que valem agora: convite ativo, as duas famílias ligadas, quem mora vê o jogo. */
   private async validas(jogador: Jogador, contaId: string) {
     const casas = await this.deps.repo.casasDaConta(contaId)
-    const validas: typeof casas = []
+    const candidatas: typeof casas = []
     for (const c of casas) {
       if (!c.conviteAtivo || c.contaAnfitria === null) continue
-      if (!(await this.ligado(c.contaAnfitria))) continue
-      if (!(await this.veOJogo(c.contaAnfitria, false, c.perfilAnfitriao))) continue
       if (c.perfilAnfitriao === jogador.id) continue
-      validas.push(c)
+      if (!(await this.ligado(c.contaAnfitria))) continue
+      const pelaPolitica = decidirAcesso(this.deps.politica, {
+        id: c.perfilAnfitriao,
+        publico: 'kids',
+        contaId: c.contaAnfitria,
+        equipe: false,
+        somenteLeitura: false,
+      }).liberado
+      if (pelaPolitica) candidatas.push(c)
     }
-    return validas
+    if (!this.deps.direito || candidatas.length === 0) return candidatas
+    // Uma leitura em lote (até 20 por pedido) para todas as casas, não uma por casa.
+    const cobertos = await this.deps.direito.casasCobertas([
+      ...new Set(candidatas.map((c) => c.perfilAnfitriao)),
+    ])
+    return candidatas.filter((c) => cobertos?.has(c.perfilAnfitriao) ?? false)
   }
 
   async casas(jogador: Jogador): Promise<CasasDeAmigos> {

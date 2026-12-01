@@ -278,6 +278,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     expect(row).toEqual({ deletedAt: null })
   }, 30_000)
 
+  test('licença da Jornada não gera recibo nem continuidade para criação livre', async () => {
+    at(T0)
+    const profileId = randomUUID()
+    const journey: ResourceRef = { kind: 'journey', audience: 'kids' }
+    await rights.applySource(profileSource(profileId, 'purchase', [journey], T1), T0)
+    const work = await creation(profileId)
+    expect(
+      await failure(continuity.recordStart({ profileId, work, licensedResource: journey })),
+    ).toBe('Esta licença não cobre este trabalho.')
+  }, 30_000)
+
   test('cenário 4: ferramenta da aula não abre o editor livre', async () => {
     at(T0)
     const profileId = randomUUID()
@@ -296,7 +307,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     })
   }, 30_000)
 
-  test('renovação antes do fim não gera continuidade; o recibo usa a última revisão', async () => {
+  test('renovação sem lacuna não gera continuidade; o recibo usa a última revisão', async () => {
     at(T0)
     const profileId = randomUUID()
     const first = profileSource(profileId, 'purchase', [studio], T1)
@@ -311,8 +322,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
         operationId: randomUUID(),
         expectedVersion: 1,
         source: { ...first.source, version: 2 },
+        // A revisão substitui o conjunto inteiro: o período restante e o renovado (T0 até T2).
         grants: [
-          grant({ ...first.source, version: 2 }, first.beneficiary, studio, T2, undefined, T1),
+          grant({ ...first.source, version: 2 }, first.beneficiary, studio, T2, undefined, T0),
         ],
       },
       clockNow,
@@ -327,8 +339,74 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
       .from(accessWorkContinuity)
       .orderBy(sql`${accessWorkContinuity.issuedAt} desc`)
       .limit(1)
-    expect(receipt?.coveredFrom.toISOString()).toBe(T1.toISOString())
+    expect(receipt?.coveredFrom.toISOString()).toBe(T0.toISOString())
     expect(receipt?.coveredUntil.toISOString()).toBe(T2.toISOString())
+  }, 30_000)
+
+  test('troca de plano sem o recurso: continuidade conta da revisão, não do fim antigo', async () => {
+    at(T0)
+    const profileId = randomUUID()
+    const first = profileSource(profileId, 'purchase', [studio, game], T1)
+    await rights.applySource(first, T0)
+    const work = await creation(profileId)
+    await continuity.recordStart({ profileId, work, licensedResource: studio })
+    const R = new Date(T0.getTime() + 10 * DAY)
+    at(R)
+    await rights.applySource(
+      {
+        ...first,
+        operationId: randomUUID(),
+        expectedVersion: 1,
+        source: { ...first.source, version: 2 },
+        grants: [grant({ ...first.source, version: 2 }, first.beneficiary, game, T1)],
+      },
+      R,
+    )
+    at(new Date(R.getTime() + 60_000))
+    expect(await continuity.runCycle()).toBe(1)
+    const state = await ops.profileState(profileId)
+    expect(state.works[0]?.continuity[0]).toMatchObject({ cause: 'commercial_end' })
+    expect(state.works[0]?.continuity[0]?.coveredUntil).toBe(R.toISOString())
+    at(new Date(R.getTime() + 30 * DAY - 1))
+    expect((await works.decide(learner(profileId), profileId, work, 'edit')).status).toBe('allowed')
+    at(new Date(R.getTime() + 30 * DAY))
+    expect((await works.decide(learner(profileId), profileId, work, 'edit')).status).toBe('denied')
+  }, 30_000)
+
+  test('renovação que chega depois do fim, com lacuna: a lacuna gera continuidade', async () => {
+    at(T0)
+    const profileId = randomUUID()
+    const first = profileSource(profileId, 'purchase', [studio], T1)
+    await rights.applySource(first, T0)
+    const work = await creation(profileId)
+    await continuity.recordStart({ profileId, work, licensedResource: studio })
+    // O worker atrasou: a renovação chega dois dias depois do fim, começando só agora.
+    const late = new Date(T1.getTime() + 2 * DAY)
+    at(late)
+    await rights.applySource(
+      {
+        ...first,
+        operationId: randomUUID(),
+        expectedVersion: 1,
+        source: { ...first.source, version: 2 },
+        grants: [
+          grant(
+            { ...first.source, version: 2 },
+            first.beneficiary,
+            studio,
+            new Date(late.getTime() + 30 * DAY),
+            undefined,
+            late,
+          ),
+        ],
+      },
+      late,
+    )
+    at(new Date(late.getTime() + 60_000))
+    expect(await continuity.runCycle()).toBe(1)
+    const state = await ops.profileState(profileId)
+    expect(state.works[0]?.continuity[0]).toMatchObject({ cause: 'period_ended' })
+    expect(state.works[0]?.continuity[0]?.coveredUntil).toBe(T1.toISOString())
   }, 30_000)
 
   test('concessão manual com motivo; revogação comercial gera continuidade, a de segurança não', async () => {
@@ -345,7 +423,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
       reason: 'Homologação do Estúdio livre',
     }
     const granted = await ops.grantManual(actorUserId, input)
+    // Retry depois de resposta perdida, com o relógio já adiante: o mesmo recibo, sem conflito.
+    at(new Date(T0.getTime() + 5_000))
     expect(await ops.grantManual(actorUserId, input)).toEqual(granted)
+    at(T0)
     expect(await failure(ops.grantManual(actorUserId, { ...input, reason: 'Outro motivo' }))).toBe(
       'Esta operação já foi usada com outro comando.',
     )
@@ -373,6 +454,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     expect(
       await failure(
         ops.revokeManual(actorUserId, granted.sourceId, { ...revoke, reason: 'Outro' }),
+      ),
+    ).toBe('Esta concessão já foi revogada.')
+    // Outra causa com o mesmo motivo não vira sucesso silencioso.
+    expect(
+      await failure(
+        ops.revokeManual(actorUserId, granted.sourceId, {
+          ...revoke,
+          operationId: randomUUID(),
+          cause: 'security_revoked',
+        }),
       ),
     ).toBe('Esta concessão já foi revogada.')
     const [ending] = await database.connection.db
@@ -447,6 +538,24 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     expect(state.works[0]?.continuity[0]?.coveredUntil).toBe(released.toISOString())
     at(new Date(released.getTime() + 30 * DAY - 1))
     expect((await works.decide(learner(profileId), profileId, work, 'edit')).status).toBe('allowed')
+    // Realocada e liberada de novo: o novo trecho tem o próprio recibo (não fica bloqueado).
+    const again = new Date(T0.getTime() + 10 * DAY)
+    const second = randomUUID()
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId: second, source, profileId },
+      again,
+    )
+    const releasedAgain = new Date(T0.getTime() + 20 * DAY)
+    await rights.release(
+      { operationId: randomUUID(), allocationId: second, expectedVersion: 1 },
+      releasedAgain,
+    )
+    at(new Date(releasedAgain.getTime() + DAY))
+    expect(await continuity.runCycle()).toBe(1)
+    const after = await ops.profileState(profileId)
+    expect(after.works[0]?.continuity.map((item) => item.coveredUntil).sort()).toEqual(
+      [released.toISOString(), releasedAgain.toISOString()].sort(),
+    )
   }, 30_000)
 
   test('cobertura do responsável por perfil, sombra das ferramentas e inventário antigo', async () => {

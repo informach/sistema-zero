@@ -43,7 +43,29 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
   async grantManual(command: ManualGrantCommand, now: Date) {
     const sourceId = stableAccessId('manual-source', command.operationId)
     const grantId = stableAccessId('manual-grant', command.operationId)
+    const conflict = () =>
+      new EntitlementConflictError('Esta operação já foi usada com outro comando.')
     return this.db.transaction(async (tx) => {
+      await lockSource(tx, { kind: 'manual', id: sourceId })
+      // Retry da mesma operação (resposta perdida): o início gravado vale, não o relógio de agora.
+      const [existing] = await tx
+        .select()
+        .from(accessManualSources)
+        .where(eq(accessManualSources.sourceId, sourceId))
+      if (existing) {
+        const [stored] = await tx.select().from(accessGrants).where(eq(accessGrants.id, grantId))
+        if (
+          !stored ||
+          existing.profileId !== command.profileId ||
+          existing.createdBy !== command.actorUserId ||
+          existing.reason !== command.reason ||
+          JSON.stringify(stored.resource) !== JSON.stringify(command.resource) ||
+          JSON.stringify(stored.actions) !== JSON.stringify(command.actions) ||
+          (stored.endsAt?.getTime() ?? null) !== (command.endsAt?.getTime() ?? null)
+        )
+          throw conflict()
+        return { operationId: command.operationId, version: 1, sourceId, grantId }
+      }
       const receipt = await applyAccessSourceInTransaction(
         tx,
         {
@@ -89,7 +111,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         row.createdBy !== command.actorUserId ||
         row.reason !== command.reason
       )
-        throw new EntitlementConflictError('Esta operação já foi usada com outro comando.')
+        throw conflict()
       return { ...receipt, sourceId, grantId }
     })
   }
@@ -111,7 +133,20 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         )
       if (!source) throw new ContentNotFoundError('Concessão manual não encontrada.')
       if (manual.revokedAt) {
-        if (manual.revokedBy === command.actorUserId && manual.revokeReason === command.reason)
+        const [ending] = await tx
+          .select({ cause: accessSourceEndings.cause })
+          .from(accessSourceEndings)
+          .where(
+            and(
+              eq(accessSourceEndings.sourceKind, 'manual'),
+              eq(accessSourceEndings.sourceId, command.sourceId),
+            ),
+          )
+        if (
+          manual.revokedBy === command.actorUserId &&
+          manual.revokeReason === command.reason &&
+          ending?.cause === command.cause
+        )
           return { operationId: command.operationId, version: source.version }
         throw new EntitlementConflictError('Esta concessão já foi revogada.')
       }
@@ -301,51 +336,73 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
   }
 
   /**
-   * Inícios cuja fonte terminou (fim do período, fim da alocação ou revogação) e que ainda não
-   * têm recibo para a última concessão da fonte. A ordem por id torna o lote estável.
+   * Trechos de cobertura encerrados de cada trabalho iniciado: concessão da fonte para o recurso
+   * licenciado (todas as versões) × alocação do perfil (licença familiar). O fim real é o menor
+   * entre o fim da concessão, a revogação/substituição dela e o fim da alocação. Fica de fora o
+   * trecho que tem sucessor contínuo da mesma fonte (renovação sem lacuna) e o que já tem recibo.
    */
   async continuityCandidates(now: Date, limit: number): Promise<ContinuityCandidate[]> {
     const at = now.toISOString()
     const rows = await this.db.execute<Record<string, unknown>>(sql`
-      select ws.id as "workStartId", ws.profile_id as "profileId", ws.work, ws.licensed_resource as "licensedResource",
-        ${ms(sql`ws.started_at`)} as "startedAtMs", ws.allowed_actions as "allowedActions",
-        ws.source_kind as "sourceKind", ws.source_id as "sourceId",
-        s.state as "sourceState", ${ms(sql`s.updated_at`)} as "sourceUpdatedAtMs",
-        g.id as "grantId", g.source_version as "grantSourceVersion", g.beneficiary_kind as "grantBeneficiaryKind",
-        g.beneficiary_id as "grantBeneficiaryId", g.actions as "grantActions", ${ms(sql`g.starts_at`)} as "grantStartsAtMs",
-        case when g.ends_at is null then null else ${ms(sql`g.ends_at`)} end as "grantEndsAtMs",
-        g.policy_version as "grantPolicyVersion", g.status as "grantStatus",
-        a.id as "allocationId", a.version as "allocationVersion", a.state as "allocationState",
-        a.beneficiary_kind as "allocationOwnerKind", a.beneficiary_id as "allocationOwnerId",
-        case when a.id is null then null else ${ms(sql`a.starts_at`)} end as "allocationStartsAtMs",
-        case when a.ends_at is null then null else ${ms(sql`a.ends_at`)} end as "allocationEndsAtMs",
-        e.cause as "endingCause", case when e.ended_at is null then null else ${ms(sql`e.ended_at`)} end as "endingAtMs"
-      from ${accessWorkStarts} ws
-      join ${accessGrantSources} s on s.kind = ws.source_kind and s.id = ws.source_id
-      join lateral (
-        select * from ${accessGrants} g
-        where g.source_kind = ws.source_kind and g.source_id = ws.source_id
+      with base as (
+        select ws.id as ws_id, ws.profile_id, ws.work, ws.licensed_resource, ws.started_at,
+          ws.allowed_actions, ws.source_kind, ws.source_id, s.state as s_state,
+          g.id as g_id, g.source_version, g.beneficiary_kind, g.beneficiary_id, g.actions as g_actions,
+          g.starts_at as g_starts, g.ends_at as g_ends, g.policy_version, g.status as g_status,
+          coalesce(g.revoked_at, case when g.status = 'revoked' then coalesce(e.ended_at, s.updated_at) end) as g_revoked,
+          a.id as a_id, a.version as a_version, a.state as a_state, a.beneficiary_kind as a_kind,
+          a.beneficiary_id as a_owner, a.starts_at as a_starts, a.ends_at as a_ends,
+          e.cause as e_cause, e.ended_at as e_ended
+        from ${accessWorkStarts} ws
+        join ${accessGrantSources} s on s.kind = ws.source_kind and s.id = ws.source_id
+        join ${accessGrants} g on g.source_kind = ws.source_kind and g.source_id = ws.source_id
           and g.resource = ws.licensed_resource
           and (g.beneficiary_kind <> 'profile' or g.beneficiary_id = ws.profile_id)
-        order by g.source_version desc, g.starts_at desc
-        limit 1
-      ) g on true
-      left join lateral (
-        select * from ${profileAllocations} a
-        where a.source_kind = ws.source_kind and a.source_id = ws.source_id and a.profile_id = ws.profile_id
-        order by a.starts_at desc
-        limit 1
-      ) a on true
-      left join ${accessSourceEndings} e on e.source_kind = ws.source_kind and e.source_id = ws.source_id
-      where (
-          s.state = 'revoked'
-          or (g.ends_at is not null and g.ends_at <= ${at}::timestamptz)
-          or (a.state = 'ended' and a.ends_at <= ${at}::timestamptz)
+        left join ${profileAllocations} a on g.beneficiary_kind <> 'profile'
+          and a.source_kind = ws.source_kind and a.source_id = ws.source_id and a.profile_id = ws.profile_id
+        left join ${accessSourceEndings} e on e.source_kind = ws.source_kind and e.source_id = ws.source_id
+        where g.beneficiary_kind = 'profile' or a.id is not null
+      ), seg as (
+        select b.*,
+          greatest(b.g_starts, coalesce(b.a_starts, b.g_starts)) as seg_start,
+          least(
+            coalesce(b.g_ends, 'infinity'::timestamptz),
+            coalesce(b.g_revoked, 'infinity'::timestamptz),
+            coalesce(b.a_ends, 'infinity'::timestamptz)
+          ) as seg_end
+        from base b
+      )
+      select x.ws_id as "workStartId", x.profile_id as "profileId", x.work,
+        x.licensed_resource as "licensedResource", ${ms(sql`x.started_at`)} as "startedAtMs",
+        x.allowed_actions as "allowedActions", x.source_kind as "sourceKind", x.source_id as "sourceId",
+        x.s_state as "sourceState",
+        x.g_id as "grantId", x.source_version as "grantSourceVersion",
+        x.beneficiary_kind as "grantBeneficiaryKind", x.beneficiary_id as "grantBeneficiaryId",
+        x.g_actions as "grantActions", ${ms(sql`x.g_starts`)} as "grantStartsAtMs",
+        case when x.g_ends is null then null else ${ms(sql`x.g_ends`)} end as "grantEndsAtMs",
+        case when x.g_revoked is null then null else ${ms(sql`x.g_revoked`)} end as "grantRevokedAtMs",
+        x.policy_version as "grantPolicyVersion", x.g_status as "grantStatus",
+        x.a_id as "allocationId", x.a_version as "allocationVersion", x.a_state as "allocationState",
+        x.a_kind as "allocationOwnerKind", x.a_owner as "allocationOwnerId",
+        case when x.a_id is null then null else ${ms(sql`x.a_starts`)} end as "allocationStartsAtMs",
+        case when x.a_ends is null then null else ${ms(sql`x.a_ends`)} end as "allocationEndsAtMs",
+        x.e_cause as "endingCause", case when x.e_ended is null then null else ${ms(sql`x.e_ended`)} end as "endingAtMs",
+        ${ms(sql`x.seg_start`)} as "segmentStartMs", ${ms(sql`x.seg_end`)} as "segmentEndMs"
+      from seg x
+      where x.seg_end <= ${at}::timestamptz
+        and x.seg_end > x.started_at
+        and x.seg_start < x.seg_end
+        and not exists (
+          select 1 from ${accessWorkContinuity} c
+          where c.work_start_id = x.ws_id and c.grant_id = x.g_id
+            and c.allocation_id is not distinct from x.a_id
         )
         and not exists (
-          select 1 from ${accessWorkContinuity} c where c.work_start_id = ws.id and c.grant_id = g.id
+          select 1 from seg y
+          where y.ws_id = x.ws_id and (y.g_id <> x.g_id or y.a_id is distinct from x.a_id)
+            and y.seg_start <= x.seg_end and y.seg_end > x.seg_end
         )
-      order by ws.id
+      order by x.seg_end, x.ws_id, x.g_id
       limit ${limit}
     `)
     return [...rows].map((row) => ({
@@ -358,7 +415,6 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       sourceKind: String(row.sourceKind),
       sourceId: String(row.sourceId),
       sourceState: String(row.sourceState),
-      sourceUpdatedAtMs: Number(row.sourceUpdatedAtMs),
       grant: {
         id: String(row.grantId),
         sourceVersion: Number(row.grantSourceVersion),
@@ -367,6 +423,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         actions: row.grantActions as AccessAction[],
         startsAtMs: Number(row.grantStartsAtMs),
         endsAtMs: row.grantEndsAtMs === null ? null : Number(row.grantEndsAtMs),
+        revokedAtMs: row.grantRevokedAtMs === null ? null : Number(row.grantRevokedAtMs),
         policyVersion: String(row.grantPolicyVersion),
         status: String(row.grantStatus),
       },
@@ -386,6 +443,8 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         row.endingCause === null
           ? null
           : { cause: String(row.endingCause), endedAtMs: Number(row.endingAtMs) },
+      segmentStartMs: Number(row.segmentStartMs),
+      segmentEndMs: Number(row.segmentEndMs),
     }))
   }
 
@@ -395,6 +454,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       receiptId: string
       workStartId: string
       grantId: string
+      allocationId: string | null
       cause: 'period_ended' | 'commercial_end' | 'security_revoked'
       coveredFrom: Date
       coveredUntil: Date
@@ -424,6 +484,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           receiptId: input.receiptId,
           workStartId: input.workStartId,
           grantId: input.grantId,
+          allocationId: input.allocationId,
           cause: input.cause,
           coveredFrom: input.coveredFrom,
           coveredUntil: input.coveredUntil,

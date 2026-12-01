@@ -19,7 +19,8 @@ import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learn
 import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from './infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from './infrastructure/persistence/drizzle/access-work-ownership.repository'
-import type { Database } from './infrastructure/persistence/drizzle/db'
+import type { Database, PgClient } from './infrastructure/persistence/drizzle/db'
+import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 
 const DAY = 86_400_000
 /** Retenção das observações de sombra e da auditoria de decisões. */
@@ -27,6 +28,11 @@ export const ACCESS_SHADOW_RETENTION_DAYS = 30
 export const ACCESS_DECISION_RETENTION_DAYS = 180
 const CONTINUITY_INTERVAL_MS = 60_000
 const PRUNE_INTERVAL_MS = 3_600_000
+const PRUNE_BATCH = 5_000
+/** Teto de lotes por ciclo: o ciclo nunca segura o lock por tempo indefinido. */
+const PRUNE_MAX_BATCHES = 40
+/** Uma réplica por vez roda a continuidade e a retenção (como os outros ciclos do Members). */
+export const ACCESS_RIGHTS_ADVISORY_LOCK_KEY = '30792292938117760'
 
 /**
  * Composição dos direitos positivos (P1-03), separada do `composition-root` para não disputar
@@ -35,6 +41,8 @@ const PRUNE_INTERVAL_MS = 3_600_000
  */
 export function createAccessRights(input: {
   db: Database
+  /** Cliente SQL do pool, para o lock de sessão do ciclo; ausente (provas), sem lock. */
+  sql?: PgClient
   env: Readonly<{
     AUTH_BASE_URL?: string
     AUTH_INTERNAL_TOKEN?: string
@@ -116,21 +124,30 @@ export function createAccessRights(input: {
   let lastPrune = 0
   const runCycle = () => {
     if (cycle) return
-    cycle = (async () => {
+    const work = async () => {
       await continuity.runCycle()
       const now = clock().getTime()
-      if (now - lastPrune >= PRUNE_INTERVAL_MS) {
-        lastPrune = now
-        const pruned = await operations.prune(
-          {
-            shadow: new Date(now - ACCESS_SHADOW_RETENTION_DAYS * DAY),
-            decisions: new Date(now - ACCESS_DECISION_RETENTION_DAYS * DAY),
-          },
-          5_000,
-        )
-        if (pruned.shadow || pruned.decisions) logger.info('access.retention.pruned', pruned)
+      if (now - lastPrune < PRUNE_INTERVAL_MS) return
+      lastPrune = now
+      const cutoffs = {
+        shadow: new Date(now - ACCESS_SHADOW_RETENTION_DAYS * DAY),
+        decisions: new Date(now - ACCESS_DECISION_RETENTION_DAYS * DAY),
       }
-    })()
+      const total = { shadow: 0, decisions: 0 }
+      // Drena em lotes até esvaziar o atraso (com teto por ciclo): a auditoria cresce com o jogo.
+      for (let batch = 0; batch < PRUNE_MAX_BATCHES; batch += 1) {
+        const pruned = await operations.prune(cutoffs, PRUNE_BATCH)
+        total.shadow += pruned.shadow
+        total.decisions += pruned.decisions
+        if (pruned.shadow < PRUNE_BATCH && pruned.decisions < PRUNE_BATCH) break
+      }
+      if (total.shadow || total.decisions) logger.info('access.retention.pruned', total)
+    }
+    cycle = (
+      input.sql
+        ? withSessionAdvisoryLock(input.sql, ACCESS_RIGHTS_ADVISORY_LOCK_KEY, work).then(() => {})
+        : work()
+    )
       .catch((error) =>
         logger.error('access.continuity.cycle_failed', {
           error: error instanceof Error ? error.name : 'unknown',

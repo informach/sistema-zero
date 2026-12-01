@@ -43,7 +43,6 @@ export type ContinuityCandidate = Readonly<{
   sourceKind: string
   sourceId: string
   sourceState: string
-  sourceUpdatedAtMs: number
   grant: Readonly<{
     id: string
     sourceVersion: number
@@ -52,6 +51,8 @@ export type ContinuityCandidate = Readonly<{
     actions: AccessAction[]
     startsAtMs: number
     endsAtMs: number | null
+    /** Quando a concessão deixou de valer (revisão ou revogação); `null` = vigente. */
+    revokedAtMs: number | null
     policyVersion: string
     status: string
   }>
@@ -65,12 +66,16 @@ export type ContinuityCandidate = Readonly<{
     endsAtMs: number | null
   }> | null
   ending: Readonly<{ cause: string; endedAtMs: number }> | null
+  /** Início e fim reais do trecho (concessão × alocação); o fim já passou e não houve sucessor. */
+  segmentStartMs: number
+  segmentEndMs: number
 }>
 
 export type ContinuityIssue = Readonly<{
   receiptId: string
   workStartId: string
   grantId: string
+  allocationId: string | null
   cause: 'period_ended' | 'commercial_end' | 'security_revoked'
   coveredFrom: Date
   coveredUntil: Date

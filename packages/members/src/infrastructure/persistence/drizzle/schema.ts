@@ -4709,6 +4709,8 @@ export const accessGrants = members.table(
     endsAt: timestamp('ends_at', { withTimezone: true }),
     policyVersion: text('policy_version').notNull(),
     status: text('status').notNull(),
+    /** P1-03: quando a concessão deixou de valer (revisão ou revogação da fonte). */
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
   },
   (t) => [
     foreignKey({
@@ -4938,7 +4940,10 @@ export const accessWorkStarts = members.table(
   ],
 )
 
-/** P1-03: um recibo de continuidade por início e concessão encerrada; ids estáveis no retry. */
+/**
+ * P1-03: um recibo de continuidade por início e trecho de cobertura encerrado (concessão e, na
+ * licença familiar, a alocação do perfil); ids estáveis no retry.
+ */
 export const accessWorkContinuity = members.table(
   'access_work_continuity',
   {
@@ -4947,6 +4952,8 @@ export const accessWorkContinuity = members.table(
       .notNull()
       .references(() => accessWorkStarts.id, { onDelete: 'restrict' }),
     grantId: uuid('grant_id').notNull(),
+    /** Alocação do trecho (licença familiar/institucional); `null` na fonte do próprio perfil. */
+    allocationId: uuid('allocation_id'),
     cause: text('cause').notNull(),
     coveredFrom: timestamp('covered_from', { withTimezone: true }).notNull(),
     coveredUntil: timestamp('covered_until', { withTimezone: true }).notNull(),
@@ -4959,7 +4966,7 @@ export const accessWorkContinuity = members.table(
       sql`${t.cause} in ('period_ended', 'commercial_end', 'security_revoked')`,
     ),
     check('access_work_continuity_interval_check', sql`${t.coveredUntil} >= ${t.coveredFrom}`),
-    uniqueIndex('access_work_continuity_uq').on(t.workStartId, t.grantId),
+    index('access_work_continuity_work_idx').on(t.workStartId, t.grantId),
   ],
 )
 
