@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 import { isSceneAction, SCENE_FRAME_RATE, type SceneAction, type SceneId } from './actions'
 import {
   openScene,
-  sceneClockReachedStop,
   sceneClockShouldStop,
   sceneConnectRunsClock,
   sceneGestureRunsClock,
@@ -132,22 +131,6 @@ describe('o ▶ para sozinho (`sceneClockShouldStop`)', () => {
     }
     expect(passou).toBe(true)
     expect(estado.flight.time).not.toBeNull()
-  })
-
-  test('circle-collision: segue aproximando e para no tique da batida', () => {
-    let estado = openScene({ scene: 'circle-collision' })
-    let parouNaBatida = false
-    for (let i = 0; i < 2000; i++) {
-      const { depois, parou } = tique('circle-collision', estado)
-      estado = depois
-      if (parou) {
-        parouNaBatida = sceneClockReachedStop('circle-collision', depois)
-        break
-      }
-    }
-    expect(parouNaBatida).toBe(true)
-    // Encostados, apertar ▶ de novo para na primeira fatia.
-    expect(tique('circle-collision', estado).parou).toBe(true)
   })
 })
 

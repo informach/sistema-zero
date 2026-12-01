@@ -19,22 +19,13 @@ import type { SceneCopyColor } from './state'
  * (o `interval` do servidor não tinha limite, o do editor ia de 0,5 a 2).
  */
 
-/** As 45 cenas. Uma lista só: antes havia 13 "cenas" na v1 e 14 "missões" na v2/v3, com a
- *  v1 tratando salto como um conceito único e a v2 separando gravidade de impulso. As quatro
- *  primeiras nasceram em 14/09/2026 (a tela e quem a lê) e as cinco de desenho logo depois,
- *  para O Jogo do Meu Jeito, que não tinha UMA cena nativa. As onze últimas são o NÚCLEO do
- *  Iniciante 2D (15/09/2026): os degraus da escada que faltavam para os outros sete cursos. */
+/** Catálogo único das 52 cenas previstas nos manifestos ou ainda usadas em aulas guardadas. */
 export const SCENE_IDS = [
   'island-3d',
   'coordinates',
   'screen-reader',
   'stage-size',
   'draw-loop',
-  'frames',
-  'onion-skin',
-  'symmetry',
-  'pixel-vector',
-  'sheet-vs-sprite',
   'world',
   'layers',
   'gravity',
@@ -45,12 +36,7 @@ export const SCENE_IDS = [
   'collision-pair',
   'invincibility',
   'number-line',
-  'unique-names',
-  'motion-amount',
-  'two-clocks',
   'copy-vs-original',
-  'published-copy',
-  'same-rules-new-skin',
   'spawn',
   'cleanup',
   'game-state',
@@ -83,28 +69,7 @@ export const SCENE_IDS = [
   // Elas nasceram para o Corre Dino, que é o curso 1; estas servem os oito cursos do nível e
   // voltam nos níveis 2 e 3, vestidas com outro elenco.
   'velocity',
-  'hold-vs-press',
   'variable',
-  'group-loop',
-  'enemy-type',
-  'camera',
-  'contact',
-  'cooldown',
-  'aim',
-  'diagonal',
-  'tilemap',
-  // O MOTOR (níveis 2 e 3): o que aparece quando o jogo deixa de ser uma tela só de blocos.
-  'pool',
-  'entity-state',
-  'delta-time',
-  'circle-collision',
-  // A porta do 3D (níveis 4 a 6) e as duas do ateliê.
-  'axis-z',
-  'camera-3d',
-  'mesh',
-  'pick-ray',
-  'fill-stroke',
-  'shading',
   // Nave contra Asteroides, Dia 5 (02/11/2026): a placa da meta (uma constante) e o sinal > ou ≥.
   'score-goal',
   // Poder "Escudo temporário" (Construtor, Nave contra Asteroides, 28/11/2026): o escudo que conta
@@ -157,22 +122,6 @@ export const SCENE_PORTS = [
   'limit',
   /** O fio que faz a batida custar uma vida. Só a cena `lives` o oferece. */
   'life',
-  /** O laço que percorre o grupo antes de escolher um. Só `group-loop`. */
-  'loop',
-  /** A câmera que segue o herói. Só `camera`. */
-  'camera',
-  /** A mira que aponta para o alvo. Só `aim`. */
-  'aim',
-  /** A correção que deixa a diagonal do mesmo tamanho. Só `diagonal`. */
-  'even',
-  /** O nascedouro que reaproveita o corpo de quem morreu. Só `pool`. */
-  'recycle',
-  /**
-   * Cada cacto COPIA a ficha ao nascer, em vez de lê-la sempre (lote 5 do Raio-X). Só `enemy-type`.
-   * ⚠️ É uma porta, e não uma ação nova, pela mesma razão do laço e da mira: é uma regra que liga e
-   * desliga, com o estado no rótulo da chave.
-   */
-  'copy',
 ] as const
 export type ScenePort = (typeof SCENE_PORTS)[number]
 
@@ -248,10 +197,7 @@ export type SceneAction =
   | { type: 'step-value'; value: number }
   | { type: 'sum-minus-one' }
   | { type: 'compare-op'; operator: '>' | '=' | '<' }
-  | { type: 'toggle-block'; present: boolean }
-  | { type: 'name-field'; name: '' | 'nave' | 'folha-nave' | 'nave2' }
-  | { type: 'nudge'; piece: 'crater' | 'body'; amount: number }
-  | { type: 'birth-every'; frames: 20 | 40 | 80 }
+
   /**
    * "Voltar ao começo" no MEIO dos controles da exploração livre (02/11/2026): recomeça o caso como o
    * `reset` do motor (o mundo volta, as escolhas que o motor guarda ficam: os dois relógios, os alvos
@@ -260,12 +206,8 @@ export type SceneAction =
    * Só nas cenas que têm o botão (`RESTART_CASE_SCENES`).
    */
   | { type: 'restart-case' }
-  | { type: 'export-file' | 'import-file' | 'publish' | 'open-mural' }
+  | { type: 'export-file' | 'import-file' }
   | { type: 'recolor'; side: 'lesson' | 'studio' | 'project'; color: SceneCopyColor }
-  | { type: 'skin'; theme: 'space' | 'road' | 'sea' }
-  | { type: 'rule-toggle'; enabled: boolean }
-  | { type: 'play-move'; direction: -1 | 1 }
-  | { type: 'play-shoot' }
   | { type: 'create' }
   | { type: 'connect'; port: ScenePort; enabled: boolean }
   | { type: 'layer'; front: boolean }
@@ -294,102 +236,16 @@ export type SceneAction =
   /** Desenhar a cada quadro (o laço) e limpar antes de desenhar (a borracha). */
   | { type: 'loop'; on: boolean }
   | { type: 'erase'; on: boolean }
-  /** Qual dos dois quadros está na tela. */
-  | { type: 'frame'; index: number }
-  /** Faz o quadro 2 mostrar o mesmo fogo do quadro 1, ou restaura a diferença. */
-  | { type: 'same-frames'; on: boolean }
-  /** A troca automática entre os quadros, e a velocidade dela. */
-  | { type: 'play'; on: boolean }
-  | { type: 'rate'; perSecond: number }
-  /** O fantasma do quadro anterior, e onde o desenho do segundo quadro fica. */
-  | { type: 'onion'; on: boolean }
-  | { type: 'shift'; offset: number }
-  /** A lupa: qual desenho ela está olhando, e de quão perto. */
-  | { type: 'inspect'; kind: 'pixel' | 'vector'; zoom: number }
-  /** Onde cortar a folha, e o tamanho que o recorte tem DENTRO do jogo. */
-  | { type: 'cut'; cell: number }
-  | { type: 'sprite'; size: number }
-  /* ── O ateliê, redesenhado no lote 5 do Raio-X (16/09/2026) ──────────────────────────── */
-  /** O espelho do Pinta, sempre no MEIO do desenho: desligado, lado a lado (`x`), de cima e de
-   *  baixo (`y`) ou os DOIS (`xy`, consertos do review da onda B do lote 5: no Pinta são duas chaves
-   *  independentes). ⚠️ O Pinta não tem eixo móvel: o espelho mora no meio do desenho, e a cena não
-   *  pede à criança que procure um eixo que não existe. */
-  | { type: 'mirror-mode'; mode: 'off' | 'x' | 'y' | 'xy' }
-  /** Um traço pronto da nave na grade 16 × 16: a asa, a ponta ou a cabine. */
-  | { type: 'trace'; piece: 'asa' | 'ponta' | 'cabine' }
-  /** O Balde enche a asa esquerda; o espelho não copia preenchimentos. */
-  | { type: 'fill' }
-  /** Um quadradinho tocado direto na grade 16 × 16. */
-  | { type: 'dot'; x: number; y: number }
-  /** Apagar o papel, para refazer a comparação. */
-  | { type: 'clear-paper' }
-  /** A largura do recorte na folha de 64 × 32 da nave: 16, 32 ou 64 (a altura fica 32). */
-  | { type: 'crop'; width: number }
   /* ── O núcleo do Iniciante 2D (15/09/2026) ───────────────────────────────────────────── */
   /** A velocidade do sprite: quanto ele anda em cada quadro, e para que lado. */
   | { type: 'velocity'; vx: number; vy: number }
-  /** O gesto que dispara UMA vez, e o que vale ENQUANTO durar. */
-  | { type: 'press' }
-  | { type: 'hold'; on: boolean }
   /** A caixa que guarda um número: guardar, mudar e mostrar são três coisas. */
   | { type: 'store'; value: number }
   | { type: 'change'; by: number }
   | { type: 'show'; on: boolean }
-  /** O laço sobre o grupo: olhar um por um antes de escolher. */
-  | { type: 'look'; id: number }
-  | { type: 'choose'; id: number }
-  /** A ficha do tipo de inimigo, e o nascimento de mais um dela. */
-  | { type: 'define'; field: 'speed' | 'life'; value: number }
-  | { type: 'spawnOne' }
-  /** Onde o herói está no mundo — que é maior que a tela. */
-  | { type: 'walk'; x: number }
-  /** Aproximar quem bate, e QUAL pergunta o jogo faz sobre o contato. */
-  | { type: 'approach'; distance: number }
-  /** O tiro e a recarga entre dois tiros. */
+  /** O acerto do tiro nas cenas de vidas e de leitura da caixa. */
   | { type: 'shoot' }
-  | { type: 'recharge'; seconds: number }
-  /** Onde está o alvo da mira. */
-  | { type: 'target'; x: number; y: number }
-  /** Para que lado a criança empurra o personagem: −1, 0 ou 1 em cada eixo. */
-  | { type: 'direction'; x: number; y: number }
-  /**
-   * Andar 1 segundo com as setas apertadas, a partir do começo (lote 5 do Raio-X). Só `diagonal`.
-   * ⚠️ É o gesto que tomou o lugar do relógio nesta cena: "o passo deste quadro" dependia do botão
-   * (3,39 no ▶, 84,85 no roteiro), e andar 1 segundo é sempre o mesmo caminho.
-   */
-  | { type: 'stride' }
-  /** A letra de uma casa do mapa escrito em texto. */
-  | { type: 'paint-tile'; row: number; col: number; tile: string }
-  /* ── O motor, o 3D e o ateliê (15/09/2026) ───────────────────────────────────────────── */
-  /** O cérebro de UM personagem: o estado em que ele está agora. */
-  | { type: 'brain'; id: number; state: 'parado' | 'mirar' | 'atirar' | 'recarregar' }
-  /** O que o jogo conta para medir o tempo: quadros ou segundos. */
-  | { type: 'count'; kind: 'frames' | 'seconds' }
-  /** O raio de um dos dois círculos da colisão escrita à mão. */
-  | { type: 'radius'; which: 'a' | 'b'; value: number }
-  /** O lugar de um objeto no espaço. ⚠️ Aqui o y cresce para CIMA. */
-  | { type: 'place3d'; x: number; y: number; z: number }
-  /** De onde a câmera olha: a volta e a altura. */
-  | { type: 'orbit'; yaw: number; pitch: number }
-  /** A câmera de volta à vista de sempre. */
-  | { type: 'recenter' }
-  /**
-   * "Ver os pontos" do modelo, em TRÊS degraus (lote 5 do Raio-X): `nada` (só a pele), `metade` (a
-   * pele transparente, com os pontos logo embaixo) e `tudo` (só a malha). Só `mesh`.
-   */
-  | { type: 'see-points'; level: MeshLevel }
-  /**
-   * Onde o estado das torres MORA (lote 5 do Raio-X): em cada uma (`shared: false`) ou um só para o
-   * jogo inteiro (`shared: true`). É a crença errada que a criança testa. Só `entity-state`.
-   */
-  | { type: 'brain-scope'; shared: boolean }
-  /** Onde a mira está apontando na tela. */
-  | { type: 'point'; x: number; y: number }
-  /** O miolo e o contorno da mesma forma. */
-  | { type: 'ink'; part: 'fill' | 'stroke'; on: boolean }
-  /** De que lado vem a luz, e se a sombra está pintada. */
-  | { type: 'light'; side: 'left' | 'right' }
-  | { type: 'shade'; on: boolean }
+
   /**
    * `lighthouse-key`, a pergunta com o "não" (Ilha do Farol, aula 3, 02/11/2026): a porta pergunta
    * "a porta está trancada?" (`not: false`) ou "a porta não está trancada?" (`not: true`). Só muda
@@ -445,11 +301,6 @@ export type SceneAction =
   /** `weapon-swap`: Nova partida. A arma volta ao laser, o plasma volta a trancado e o tiro sai. */
   | { type: 'weapon-new-match' }
 
-/**
- * As duas velocidades da `lighthouse-walk`: a do projeto do Desafio (3, a do bloco "Mover sprite
- * personagem em 4 direções com setas, velocidade 3") e a de comparação (1). O DTO do servidor e o
- * editor do admin leem daqui.
- */
 /**
  * O escudo temporário (`timed-shield`, Poder "Escudo temporário" do Construtor, 28/11/2026): pegar o
  * item liga o Escudo em 5, ele desce 1 por segundo, e as pedras batem na nave nos segundos fixos de
@@ -563,6 +414,11 @@ export type WeaponSwapWeapon = (typeof WEAPON_SWAP_WEAPONS)[number]
 export const SCORE_GOAL_OPS = ['>', '>='] as const
 export type ScoreGoalOp = (typeof SCORE_GOAL_OPS)[number]
 
+/**
+ * As duas velocidades da `lighthouse-walk`: a do projeto do Desafio (3, a do bloco "Mover sprite
+ * personagem em 4 direções com setas, velocidade 3") e a de comparação (1). O DTO do servidor e o
+ * editor do admin leem daqui.
+ */
 export const LIGHTHOUSE_WALK_SPEEDS = [1, 3] as const
 export type LighthouseWalkSpeed = (typeof LIGHTHOUSE_WALK_SPEEDS)[number]
 
@@ -621,18 +477,6 @@ export const LIGHTHOUSE_POSITION = {
 /** Os três degraus do "Ver os pontos" da cena `mesh`, do que mostra menos ao que mostra mais. */
 export const MESH_LEVELS = ['nada', 'metade', 'tudo'] as const
 export type MeshLevel = (typeof MESH_LEVELS)[number]
-/**
- * Como a criança lê cada degrau: o que acontece com a PELE (consertos do review da onda B do lote 5).
- * ⚠️⚠️ "Ver os pontos: metade" no controle e "ver os pontos" na faixa, logo embaixo de "do que um
- * modelo 3D é feito?", respondiam a previsão antes do palpite. Os ids não mudam (sessões salvas).
- * Faixa, bancada e editor do admin leem esta tabela.
- */
-export const MESH_SKIN_LABELS: Record<MeshLevel, string> = {
-  nada: 'inteira',
-  metade: 'transparente',
-  tudo: 'sem pele',
-}
-
 /** Quais portas cada cena oferece. Cena sem porta não tem bancada de fios. */
 const PORTS: Record<SceneId, readonly ScenePort[]> = {
   'island-3d': [],
@@ -641,21 +485,14 @@ const PORTS: Record<SceneId, readonly ScenePort[]> = {
   'collision-pair': [],
   invincibility: [],
   'number-line': [],
-  'unique-names': [],
-  'motion-amount': [],
-  'two-clocks': [],
+
   'copy-vs-original': [],
-  'published-copy': [],
-  'same-rules-new-skin': [],
+
   coordinates: [],
   'screen-reader': [],
   'stage-size': [],
   'draw-loop': [],
-  frames: [],
-  'onion-skin': [],
-  symmetry: [],
-  'pixel-vector': [],
-  'sheet-vs-sprite': [],
+
   world: ['draw'],
   layers: [],
   gravity: ['gravity'],
@@ -682,26 +519,9 @@ const PORTS: Record<SceneId, readonly ScenePort[]> = {
   random: [],
   acceleration: ['limit'],
   velocity: [],
-  'hold-vs-press': [],
+
   variable: [],
-  'group-loop': ['loop'],
-  'enemy-type': ['copy'],
-  camera: ['camera'],
-  contact: [],
-  cooldown: [],
-  aim: ['aim'],
-  diagonal: ['even'],
-  tilemap: [],
-  pool: ['recycle'],
-  'entity-state': [],
-  'delta-time': [],
-  'circle-collision': [],
-  'axis-z': [],
-  'camera-3d': [],
-  mesh: [],
-  'pick-ray': [],
-  'fill-stroke': [],
-  shading: [],
+
   'score-goal': [],
   'timed-shield': [],
   'spread-shot': [],
@@ -864,16 +684,13 @@ const oneOf = (scenes: readonly SceneId[], scene: SceneId) => scenes.includes(sc
  * roteiros de demonstração (`playsOut`) precisam continuar valendo: rode `clock.test.ts`.
  */
 export const SCENE_FRAME_RATE = {
-  'same-rules-new-skin': 10,
   'once-vs-always': 4,
   'fixed-vs-read': 30,
   'collision-pair': 10,
   invincibility: 30,
-  'unique-names': 4,
-  'motion-amount': 8,
-  'two-clocks': 30,
+
   'draw-loop': 4,
-  frames: 24,
+
   lives: 1,
   gravity: 30,
   impulse: 30,
@@ -889,23 +706,16 @@ export const SCENE_FRAME_RATE = {
   restart: 20,
   // O núcleo do Iniciante 2D: todas estas mostram o que acontece COM O TEMPO.
   velocity: 5,
-  'hold-vs-press': 4,
+
   // ⚠️ Lote 5 do Raio-X (G5): a `group-loop` ganhou relógio (os cactos vão e voltam, e o laço mede
   // de novo em todo quadro), a `enemy-type` passou a mover os cactos, e a `diagonal` SAIU: o gesto
   // dela é "Andar 1 segundo" (`stride`), que é sempre o mesmo caminho em qualquer botão.
-  'group-loop': 10,
-  'enemy-type': 10,
-  contact: 4,
-  cooldown: 10,
-  aim: 10,
+
   // O motor: as que mostram o que o TEMPO faz.
   // ⚠️⚠️ A `pool` subiu de 1 para 10 no lote 5 do Raio-X: o cacto ANDA pela tela (a travessia é de
   // 1 s, `POOL_CROSSING`), e a um quadro por segundo ele pularia da entrada para a pilha. Continua um
   // cacto por segundo; ela deixou de ser de quadro longo (o gesto não recomeça mais o quadro).
-  pool: 10,
-  'entity-state': 1,
-  'delta-time': 10,
-  'circle-collision': 10,
+
   // ⚠️ 30 por segundo, o ritmo que a criança vê no Rodar (05/10/2026): com velocidade 3 o personagem
   // anda 90 por segundo e chega à borda do Farol em pouco mais de 2 s; o "Avançar 1 quadro" anda UM.
   'lighthouse-walk': 30,
@@ -928,8 +738,7 @@ const QUADRO_E_O_ASSUNTO: readonly SceneId[] = [
   'draw-loop',
   'spawn',
   'velocity',
-  'hold-vs-press',
-  'contact',
+
   'lighthouse-walk',
 ]
 
@@ -992,7 +801,6 @@ export function sceneLongFrame(scene: SceneId): boolean {
 const JUMPS: readonly SceneId[] = ['gravity', 'impulse', 'jump-sound']
 const MATCHES: readonly SceneId[] = ['controls', 'touch-response', 'restart', 'game-state', 'score']
 /** As duas cenas que mostram os mesmos dois quadros: a troca e o fantasma. */
-const ANIMATIONS: readonly SceneId[] = ['frames', 'onion-skin']
 
 /**
  * Uma ação só é legal na cena que a oferece. O motor trata ação ilegal como no-op em vez de
@@ -1000,7 +808,6 @@ const ANIMATIONS: readonly SceneId[] = ['frames', 'onion-skin']
  */
 /** As cenas livres com "Voltar ao começo" no meio dos controles (a ação `restart-case`). */
 export const RESTART_CASE_SCENES: readonly SceneId[] = [
-  'two-clocks',
   'velocity',
   'collision-pair',
   'invincibility',
@@ -1182,47 +989,20 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
         scene === 'number-line' &&
         (value.operator === '>' || value.operator === '=' || value.operator === '<')
       )
-    case 'toggle-block':
-      return scene === 'unique-names' && typeof value.present === 'boolean'
-    case 'name-field':
-      return (
-        scene === 'unique-names' &&
-        ['', 'nave', 'folha-nave', 'nave2'].includes(value.name as string)
-      )
-    case 'nudge':
-      return (
-        scene === 'motion-amount' &&
-        (value.piece === 'crater' || value.piece === 'body') &&
-        Number.isInteger(value.amount) &&
-        between(value.amount, 0, 12)
-      )
-    case 'birth-every':
-      return scene === 'two-clocks' && [20, 40, 80].includes(value.frames as number)
+
     case 'restart-case':
       return RESTART_CASE_SCENES.includes(scene)
     case 'export-file':
     case 'import-file':
       return scene === 'copy-vs-original'
-    case 'publish':
-    case 'open-mural':
-      return scene === 'published-copy'
+
     case 'recolor':
       return (
-        ((scene === 'copy-vs-original' && (value.side === 'lesson' || value.side === 'studio')) ||
-          (scene === 'published-copy' && value.side === 'project')) &&
-        ['azul', 'rosa', 'verde', 'laranja'].includes(value.color as string) &&
-        (scene !== 'published-copy' || value.color !== 'laranja')
+        scene === 'copy-vs-original' &&
+        (value.side === 'lesson' || value.side === 'studio') &&
+        ['azul', 'rosa', 'verde', 'laranja'].includes(value.color as string)
       )
-    case 'skin':
-      return (
-        scene === 'same-rules-new-skin' && ['space', 'road', 'sea'].includes(value.theme as string)
-      )
-    case 'rule-toggle':
-      return scene === 'same-rules-new-skin' && typeof value.enabled === 'boolean'
-    case 'play-move':
-      return scene === 'same-rules-new-skin' && (value.direction === -1 || value.direction === 1)
-    case 'play-shoot':
-      return scene === 'same-rules-new-skin'
+
     case 'create':
       return scene === 'world'
     case 'connect':
@@ -1301,63 +1081,9 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
       return scene === 'draw-loop' && typeof value.on === 'boolean'
     case 'erase':
       return scene === 'draw-loop' && typeof value.on === 'boolean'
-    case 'frame':
-      return oneOf(ANIMATIONS, scene) && (value.index === 1 || value.index === 2)
-    case 'same-frames':
-      return scene === 'frames' && typeof value.on === 'boolean'
-    case 'play':
-      return (scene === 'frames' || scene === 'motion-amount') && typeof value.on === 'boolean'
-    case 'rate':
-      return (
-        (scene === 'frames' && between(value.perSecond, L.rate.min, L.rate.max)) ||
-        (scene === 'two-clocks' && [2, 8, 16].includes(value.perSecond as number))
-      )
-    case 'onion':
-      return scene === 'onion-skin' && typeof value.on === 'boolean'
-    case 'shift':
-      return (
-        scene === 'onion-skin' &&
-        between(value.offset, L.shift.min, L.shift.max) &&
-        Number.isInteger(value.offset)
-      )
-    case 'inspect':
-      return (
-        scene === 'pixel-vector' &&
-        (value.kind === 'pixel' || value.kind === 'vector') &&
-        between(value.zoom, L.zoom.min, L.zoom.max) &&
-        Number.isInteger(value.zoom)
-      )
-    case 'cut':
-      return (
-        scene === 'sheet-vs-sprite' &&
-        between(value.cell, L.cell.min, L.cell.max) &&
-        Number.isInteger(value.cell)
-      )
-    case 'sprite':
-      return (
-        scene === 'sheet-vs-sprite' &&
-        between(value.size, L.sprite.min, L.sprite.max) &&
-        Number.isInteger(value.size)
-      )
+
     // ── O ateliê do lote 5 do Raio-X ──────────────────────────────────────────────────────
-    case 'mirror-mode':
-      return scene === 'symmetry' && MIRROR_MODES.some((m) => m === value.mode)
-    case 'trace':
-      return scene === 'symmetry' && SYMMETRY_PIECES.some((p) => p === value.piece)
-    case 'fill':
-      return scene === 'symmetry'
-    case 'dot':
-      return (
-        scene === 'symmetry' &&
-        between(value.x, L.paperCell.min, L.paperCell.max) &&
-        between(value.y, L.paperCell.min, L.paperCell.max) &&
-        Number.isInteger(value.x) &&
-        Number.isInteger(value.y)
-      )
-    case 'clear-paper':
-      return scene === 'symmetry'
-    case 'crop':
-      return scene === 'sheet-vs-sprite' && SHEET_CROP_WIDTHS.some((w) => w === value.width)
+
     // ── O núcleo do Iniciante 2D ──────────────────────────────────────────────────────────
     case 'velocity':
       return (
@@ -1367,10 +1093,7 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
         Number.isInteger(value.vx) &&
         Number.isInteger(value.vy)
       )
-    case 'press':
-      return scene === 'hold-vs-press'
-    case 'hold':
-      return scene === 'hold-vs-press' && typeof value.on === 'boolean'
+
     case 'store':
       return (
         scene === 'variable' &&
@@ -1386,136 +1109,14 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
       )
     case 'show':
       return scene === 'variable' && typeof value.on === 'boolean'
-    case 'look':
-    case 'choose':
-      return (
-        scene === 'group-loop' &&
-        between(value.id, L.targetId.min, L.targetId.max) &&
-        Number.isInteger(value.id)
-      )
-    case 'define':
-      return (
-        scene === 'enemy-type' &&
-        (value.field === 'speed' || value.field === 'life') &&
-        Number.isInteger(value.value) &&
-        (value.field === 'speed'
-          ? between(value.value, L.typeSpeed.min, L.typeSpeed.max)
-          : between(value.value, L.typeLife.min, L.typeLife.max))
-      )
-    case 'spawnOne':
-      return scene === 'enemy-type'
-    case 'walk':
-      return (
-        scene === 'camera' &&
-        between(value.x, L.worldX.min, L.worldX.max) &&
-        Number.isInteger(value.x)
-      )
-    case 'approach':
-      // ⚠️⚠️ Vale nas DUAS cenas de distância. Em `circle-collision` o relógio só aproxima, e
-      // sem um jeito de afastar a meta da conta (`formula`, que pede o resultado TROCAR com a
-      // distância parada) ficava impossível depois de ~6 segundos de ▶ — com a pista mandando
-      // fazer exatamente o que já não funcionava, e nada na tela dizendo para recomeçar.
-      return (
-        (scene === 'contact' || scene === 'circle-collision') &&
-        between(value.distance, L.approach.min, L.approach.max) &&
-        Number.isInteger(value.distance)
-      )
+
     case 'shoot':
       // ⚠️ Nas `lives` o tiro é o ACERTO que soma ponto (lote 5): no Desafio o ponto vem do tiro no
       // asteroide, e não do tempo jogado.
-      // ⚠️ E na `aim` (lote 5, G5): o tiro sai com o GESTO "Atirar" e voa pela seta ou reto.
-      return (
-        scene === 'cooldown' || scene === 'lives' || scene === 'aim' || scene === 'fixed-vs-read'
-      )
-    case 'recharge':
-      return scene === 'cooldown' && between(value.seconds, L.recharge.min, L.recharge.max)
-    case 'target':
-      return (
-        scene === 'aim' &&
-        between(value.x, L.aimX.min, L.aimX.max) &&
-        between(value.y, L.aimY.min, L.aimY.max) &&
-        Number.isInteger(value.x) &&
-        Number.isInteger(value.y)
-      )
-    case 'direction':
-      // −1, 0 ou 1 em cada eixo: é o que um teclado de setas produz.
-      return (
-        scene === 'diagonal' &&
-        [-1, 0, 1].includes(value.x as number) &&
-        [-1, 0, 1].includes(value.y as number)
-      )
-    case 'stride':
-      return scene === 'diagonal'
-    case 'paint-tile':
-      return (
-        scene === 'tilemap' &&
-        between(value.row, L.mapRow.min, L.mapRow.max) &&
-        between(value.col, L.mapCol.min, L.mapCol.max) &&
-        Number.isInteger(value.row) &&
-        Number.isInteger(value.col) &&
-        MAP_TILES.some((t) => t === value.tile)
-      )
+      return scene === 'lives' || scene === 'fixed-vs-read'
+
     // ── O motor, o 3D e o ateliê ──────────────────────────────────────────────────────────
-    case 'brain':
-      return (
-        scene === 'entity-state' &&
-        between(value.id, L.brainId.min, L.brainId.max) &&
-        Number.isInteger(value.id) &&
-        ['parado', 'mirar', 'atirar', 'recarregar'].includes(value.state as string)
-      )
-    case 'count':
-      return scene === 'delta-time' && (value.kind === 'frames' || value.kind === 'seconds')
-    case 'radius':
-      return (
-        scene === 'circle-collision' &&
-        (value.which === 'a' || value.which === 'b') &&
-        between(value.value, L.radius.min, L.radius.max) &&
-        Number.isInteger(value.value)
-      )
-    case 'place3d':
-      return (
-        scene === 'axis-z' &&
-        between(value.x, L.spaceX.min, L.spaceX.max) &&
-        between(value.y, L.spaceY.min, L.spaceY.max) &&
-        between(value.z, L.spaceZ.min, L.spaceZ.max) &&
-        Number.isInteger(value.x) &&
-        Number.isInteger(value.y) &&
-        Number.isInteger(value.z)
-      )
-    case 'orbit':
-      if (!between(value.yaw, L.yaw.min, L.yaw.max) || !Number.isInteger(value.yaw)) return false
-      // ⚠️ No `mesh` quem gira é o MODELO, não uma câmera: a altura não tem efeito nenhum lá, e
-      // aceitá-la punha um campo mudo no DTO e no editor do professor. Fica travada no meio.
-      if (scene === 'mesh') return value.pitch === 1
-      return (
-        scene === 'camera-3d' &&
-        between(value.pitch, L.pitch.min, L.pitch.max) &&
-        Number.isInteger(value.pitch)
-      )
-    case 'recenter':
-      return scene === 'camera-3d'
-    case 'see-points':
-      return scene === 'mesh' && MESH_LEVELS.some((n) => n === value.level)
-    case 'brain-scope':
-      return scene === 'entity-state' && typeof value.shared === 'boolean'
-    case 'point':
-      return (
-        scene === 'pick-ray' &&
-        between(value.x, L.pointX.min, L.pointX.max) &&
-        between(value.y, L.pointY.min, L.pointY.max) &&
-        Number.isInteger(value.x) &&
-        Number.isInteger(value.y)
-      )
-    case 'ink':
-      return (
-        scene === 'fill-stroke' &&
-        (value.part === 'fill' || value.part === 'stroke') &&
-        typeof value.on === 'boolean'
-      )
-    case 'light':
-      return scene === 'shading' && (value.side === 'left' || value.side === 'right')
-    case 'shade':
-      return scene === 'shading' && typeof value.on === 'boolean'
+
     case 'reset':
       return true
     default:

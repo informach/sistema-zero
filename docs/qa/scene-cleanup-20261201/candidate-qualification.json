@@ -1,0 +1,31 @@
+{
+  "state": "CANDIDATE_QUALIFICATION",
+  "base": "63db485727d292951e28558aabe705788960b3ce",
+  "sourceManifests": 84,
+  "productionManifests": 63,
+  "updatedManifests": 9,
+  "removedScenes": 29,
+  "removedQuizzes": 3,
+  "retainedScenes": 52,
+  "retainedQuizzes": 67,
+  "keptJeitoScenes": 8,
+  "keptJeitoPredictions": 24,
+  "consumerRun": 46761450174,
+  "types": "four passed",
+  "tests": {
+    "core": 3545,
+    "members": 2524,
+    "admin": 1116,
+    "shell": {
+      "passed": 3016,
+      "staleExpectedUrl": 1,
+      "correctedRun": 46762990532,
+      "correctedTestsPassed": 19
+    }
+  },
+  "browserRun": 46762226988,
+  "browser": "pending",
+  "liveR2Probe": 46760035873,
+  "courseDataWrites": 0,
+  "heavyLocalProcesses": 0
+}

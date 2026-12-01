@@ -60,6 +60,10 @@ for (const audience of ['kids', 'adult'] as const)
         expect(
           draft.document.sections.map((section) => section.completion?.projectChecks ?? []),
         ).toEqual(expectedChecks)
+        if (n === 2) {
+          expect(JSON.stringify(draft)).toContain('jardim-acolhedor')
+          expect(JSON.stringify(draft)).toContain('project-play')
+        }
         expect(env.courses.lessons.find((l) => l.id === lessonId)?.slug).toBe(`aula-${n}`)
       }
     })

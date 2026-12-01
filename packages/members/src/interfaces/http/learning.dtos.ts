@@ -44,9 +44,6 @@ import {
   LIGHTHOUSE_POSITION,
   LIGHTHOUSE_WALK_PACES,
   LIGHTHOUSE_WALK_SPEEDS,
-  MAP_TILES,
-  MESH_LEVELS,
-  MIRROR_MODES,
   SCENE_CENARIO_IDS,
   SCENE_FIGURES,
   SCENE_IDS,
@@ -57,9 +54,7 @@ import {
   SEQUENCE_MODES,
   SEQUENCE_SYMBOLS,
   SETUP_LIMITS,
-  SHEET_CROP_WIDTHS,
   SPREAD_SHOT_DEVIATIONS,
-  SYMMETRY_PIECES,
 } from '@sistemazero/core/learning/scene'
 import { SKILL_IDS } from '@sistemazero/core/skills'
 import { getSchemaValidator, t } from 'elysia'
@@ -382,29 +377,10 @@ const SceneActionSchema = t.Union([
     type: t.Literal('compare-op'),
     operator: t.Union([t.Literal('>'), t.Literal('='), t.Literal('<')]),
   }),
-  t.Object({ type: t.Literal('toggle-block'), present: t.Boolean() }),
-  t.Object({
-    type: t.Literal('name-field'),
-    name: t.Union([t.Literal(''), t.Literal('nave'), t.Literal('folha-nave'), t.Literal('nave2')]),
-  }),
-  t.Object({
-    type: t.Literal('nudge'),
-    piece: t.Union([t.Literal('crater'), t.Literal('body')]),
-    amount: t.Integer({ minimum: 0, maximum: 12 }),
-  }),
-  t.Object({
-    type: t.Literal('birth-every'),
-    frames: t.Union([t.Literal(20), t.Literal(40), t.Literal(80)]),
-  }),
   // "Voltar ao começo" no meio dos controles da exploração livre (02/11/2026): guarda as descobertas.
   t.Object({ type: t.Literal('restart-case') }),
   t.Object({
-    type: t.Union([
-      t.Literal('export-file'),
-      t.Literal('import-file'),
-      t.Literal('publish'),
-      t.Literal('open-mural'),
-    ]),
+    type: t.Union([t.Literal('export-file'), t.Literal('import-file')]),
   }),
   t.Object({
     type: t.Literal('recolor'),
@@ -416,13 +392,6 @@ const SceneActionSchema = t.Union([
       t.Literal('laranja'),
     ]),
   }),
-  t.Object({
-    type: t.Literal('skin'),
-    theme: t.Union([t.Literal('space'), t.Literal('road'), t.Literal('sea')]),
-  }),
-  t.Object({ type: t.Literal('rule-toggle'), enabled: t.Boolean() }),
-  t.Object({ type: t.Literal('play-move'), direction: t.Union([t.Literal(-1), t.Literal(1)]) }),
-  t.Object({ type: t.Literal('play-shoot') }),
   t.Object({ type: t.Literal('create') }),
   t.Object({
     type: t.Literal('connect'),
@@ -491,57 +460,10 @@ const SceneActionSchema = t.Union([
   t.Object({ type: t.Literal('border'), visible: t.Boolean() }),
   t.Object({ type: t.Literal('loop'), on: t.Boolean() }),
   t.Object({ type: t.Literal('erase'), on: t.Boolean() }),
-  // As seis cenas do lote 4 (desenho e vidas). Mesma regra: faixa do core, nunca literal aqui.
-  t.Object({ type: t.Literal('frame'), index: t.Union([t.Literal(1), t.Literal(2)]) }),
-  t.Object({ type: t.Literal('play'), on: t.Boolean() }),
-  t.Object({
-    type: t.Literal('rate'),
-    perSecond: t.Number({ minimum: L.rate.min, maximum: Math.max(L.rate.max, 16) }),
-  }),
-  t.Object({ type: t.Literal('onion'), on: t.Boolean() }),
-  t.Object({
-    type: t.Literal('shift'),
-    offset: t.Integer({ minimum: L.shift.min, maximum: L.shift.max }),
-  }),
-  t.Object({
-    type: t.Literal('inspect'),
-    kind: t.Union([t.Literal('pixel'), t.Literal('vector')]),
-    zoom: t.Integer({ minimum: L.zoom.min, maximum: L.zoom.max }),
-  }),
-  t.Object({
-    type: t.Literal('cut'),
-    cell: t.Integer({ minimum: L.cell.min, maximum: L.cell.max }),
-  }),
-  t.Object({
-    type: t.Literal('sprite'),
-    size: t.Integer({ minimum: L.sprite.min, maximum: L.sprite.max }),
-  }),
-  // O ateliê do lote 5 do Raio-X (G4): os dois espelhos do Pinta, os traços da nave na grade 16 × 16 e
-  // a largura do recorte da folha. Mesma regra: as listas vêm do core, nunca literais aqui.
-  t.Object({
-    type: t.Literal('mirror-mode'),
-    mode: t.Union(MIRROR_MODES.map((m) => t.Literal(m))),
-  }),
-  t.Object({
-    type: t.Literal('trace'),
-    piece: t.Union(SYMMETRY_PIECES.map((p) => t.Literal(p))),
-  }),
-  t.Object({
-    type: t.Literal('dot'),
-    x: t.Integer({ minimum: L.paperCell.min, maximum: L.paperCell.max }),
-    y: t.Integer({ minimum: L.paperCell.min, maximum: L.paperCell.max }),
-  }),
-  t.Object({ type: t.Literal('clear-paper') }),
   t.Object({
     type: t.Literal('score-place'),
     clock: t.Union([t.Literal('loose'), t.Literal('frame'), t.Literal('second')]),
     guarded: t.Boolean(),
-  }),
-  t.Object({ type: t.Literal('same-frames'), on: t.Boolean() }),
-  t.Object({ type: t.Literal('fill') }),
-  t.Object({
-    type: t.Literal('crop'),
-    width: t.Union(SHEET_CROP_WIDTHS.map((w) => t.Literal(w))),
   }),
   // As onze cenas do núcleo do Iniciante 2D (15/09/2026). Mesma regra: faixa do core.
   t.Object({
@@ -549,8 +471,6 @@ const SceneActionSchema = t.Union([
     vx: t.Integer({ minimum: L.velocity.min, maximum: L.velocity.max }),
     vy: t.Integer({ minimum: L.velocity.min, maximum: L.velocity.max }),
   }),
-  t.Object({ type: t.Literal('press') }),
-  t.Object({ type: t.Literal('hold'), on: t.Boolean() }),
   t.Object({
     type: t.Literal('store'),
     value: t.Integer({ minimum: L.boxValue.min, maximum: L.boxValue.max }),
@@ -560,82 +480,7 @@ const SceneActionSchema = t.Union([
     by: t.Integer({ minimum: L.boxChange.min, maximum: L.boxChange.max }),
   }),
   t.Object({ type: t.Literal('show'), on: t.Boolean() }),
-  t.Object({
-    type: t.Union([t.Literal('look'), t.Literal('choose')]),
-    id: t.Integer({ minimum: L.targetId.min, maximum: L.targetId.max }),
-  }),
-  t.Object({
-    type: t.Literal('define'),
-    field: t.Union([t.Literal('speed'), t.Literal('life')]),
-    // ⚠️ A faixa POR CAMPO é do core (`isSceneSetup`/`isSceneAction`): aqui vale a mais larga
-    // das duas, e o guard do domínio aperta a certa na publicação.
-    value: t.Integer({ minimum: L.typeLife.min, maximum: L.typeSpeed.max }),
-  }),
-  t.Object({ type: t.Literal('spawnOne') }),
-  t.Object({
-    type: t.Literal('walk'),
-    x: t.Integer({ minimum: L.worldX.min, maximum: L.worldX.max }),
-  }),
-  t.Object({
-    type: t.Literal('approach'),
-    distance: t.Integer({ minimum: L.approach.min, maximum: L.approach.max }),
-  }),
   t.Object({ type: t.Literal('shoot') }),
-  t.Object({
-    type: t.Literal('recharge'),
-    seconds: t.Number({ minimum: L.recharge.min, maximum: L.recharge.max }),
-  }),
-  t.Object({
-    type: t.Literal('target'),
-    x: t.Integer({ minimum: L.aimX.min, maximum: L.aimX.max }),
-    y: t.Integer({ minimum: L.aimY.min, maximum: L.aimY.max }),
-  }),
-  t.Object({
-    type: t.Literal('direction'),
-    x: t.Integer({ minimum: -1, maximum: 1 }),
-    y: t.Integer({ minimum: -1, maximum: 1 }),
-  }),
-  // Lote 5 do Raio-X (G5): "Andar 1 segundo" na `diagonal`, o gesto que tomou o lugar do relógio.
-  t.Object({ type: t.Literal('stride') }),
-  t.Object({
-    type: t.Literal('paint-tile'),
-    row: t.Integer({ minimum: L.mapRow.min, maximum: L.mapRow.max }),
-    col: t.Integer({ minimum: L.mapCol.min, maximum: L.mapCol.max }),
-    tile: t.Union(MAP_TILES.map((t2) => t.Literal(t2))),
-  }),
-  /* ── O motor, o 3D e o ateliê (15/09/2026) ─────────────────────────────────────────────── */
-  t.Object({
-    type: t.Literal('brain'),
-    id: t.Integer({ minimum: L.brainId.min, maximum: L.brainId.max }),
-    state: t.Union([
-      t.Literal('parado'),
-      t.Literal('mirar'),
-      t.Literal('atirar'),
-      t.Literal('recarregar'),
-    ]),
-  }),
-  t.Object({
-    type: t.Literal('count'),
-    kind: t.Union([t.Literal('frames'), t.Literal('seconds')]),
-  }),
-  t.Object({
-    type: t.Literal('radius'),
-    which: t.Union([t.Literal('a'), t.Literal('b')]),
-    value: t.Integer({ minimum: L.radius.min, maximum: L.radius.max }),
-  }),
-  t.Object({
-    type: t.Literal('place3d'),
-    x: t.Integer({ minimum: L.spaceX.min, maximum: L.spaceX.max }),
-    // ⚠️ O y do 3D cresce para CIMA e o piso é ZERO: a faixa não é a da tela 2D.
-    y: t.Integer({ minimum: L.spaceY.min, maximum: L.spaceY.max }),
-    z: t.Integer({ minimum: L.spaceZ.min, maximum: L.spaceZ.max }),
-  }),
-  t.Object({
-    type: t.Literal('orbit'),
-    yaw: t.Integer({ minimum: L.yaw.min, maximum: L.yaw.max }),
-    pitch: t.Integer({ minimum: L.pitch.min, maximum: L.pitch.max }),
-  }),
-  t.Object({ type: t.Literal('recenter') }),
   t.Object({
     type: t.Literal('island-view'),
     view: t.Union([t.Literal('front'), t.Literal('side'), t.Literal('top')]),
@@ -658,28 +503,6 @@ const SceneActionSchema = t.Union([
   t.Object({ type: t.Literal('island-test') }),
   t.Object({ type: t.Literal('island-restart') }),
   t.Object({ type: t.Literal('island-bounds'), visible: t.Boolean() }),
-  // Lote 5 do Raio-X (G6): "Ver os pontos" em três degraus (`mesh`) e onde o estado das torres mora
-  // (`entity-state`). Os degraus vêm do core, como as letras do mapa.
-  t.Object({
-    type: t.Literal('see-points'),
-    level: t.Union(MESH_LEVELS.map((nivel) => t.Literal(nivel))),
-  }),
-  t.Object({ type: t.Literal('brain-scope'), shared: t.Boolean() }),
-  t.Object({
-    type: t.Literal('point'),
-    x: t.Integer({ minimum: L.pointX.min, maximum: L.pointX.max }),
-    y: t.Integer({ minimum: L.pointY.min, maximum: L.pointY.max }),
-  }),
-  t.Object({
-    type: t.Literal('ink'),
-    part: t.Union([t.Literal('fill'), t.Literal('stroke')]),
-    on: t.Boolean(),
-  }),
-  t.Object({
-    type: t.Literal('light'),
-    side: t.Union([t.Literal('left'), t.Literal('right')]),
-  }),
-  t.Object({ type: t.Literal('shade'), on: t.Boolean() }),
 ])
 const SceneId = t.Union(SCENE_IDS.map((id) => t.Literal(id)))
 /**

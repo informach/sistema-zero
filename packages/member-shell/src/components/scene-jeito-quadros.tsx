@@ -15,10 +15,10 @@ import {
 import { useEffect, useState } from 'react'
 import { SceneButton } from './exploration-stage'
 import { FundoDoCenario } from './scene-arte'
-import { FolhaDaNave } from './scene-atelie-stages'
 import { Escolha } from './scene-bench'
 import { SceneCanvas, Texto } from './scene-canvas'
 import { useSceneCenario } from './scene-cenario-context'
+import { FolhaDaNave } from './scene-folha-da-nave'
 
 /**
  * ⭐ O palco dos quadros da animação (`jeito-quadros`, Aula 3 de O Jogo do Meu Jeito, 29/11/2026),

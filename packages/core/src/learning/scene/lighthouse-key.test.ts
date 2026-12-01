@@ -29,7 +29,7 @@ describe('a chave do farol', () => {
 
   test('ignora ações de outras cenas e permite refazer sem apagar descobertas', () => {
     const initial = openScene(start)
-    expect(stepScene(start, initial, { type: 'play-shoot' })).toBe(initial)
+    expect(stepScene(start, initial, { type: 'shoot' })).toBe(initial)
     const withKey = stepScene(start, initial, { type: 'key-state', hasKey: true })
     expect(withKey.evidence.discoveries).toEqual([])
     const restarted = stepScene(start, withKey, { type: 'reset' })

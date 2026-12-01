@@ -28,9 +28,6 @@ export interface ManifestQuiz {
       | 'island-position'
       | 'island-height'
       | 'island-retest'
-      | 'jardim-memory'
-      | 'jardim-view'
-      | 'jardim-height'
       | 'moedas-poucas'
       | 'moedas-igual'
       | 'moedas-volta'
@@ -99,9 +96,6 @@ export function validatePredictionQuiz(
           'island-position',
           'island-height',
           'island-retest',
-          'jardim-memory',
-          'jardim-view',
-          'jardim-height',
           'moedas-poucas',
           'moedas-igual',
           'moedas-volta',
@@ -176,9 +170,6 @@ export function isManifestQuiz(v: unknown): v is ManifestQuiz {
           'island-position',
           'island-height',
           'island-retest',
-          'jardim-memory',
-          'jardim-view',
-          'jardim-height',
           'moedas-poucas',
           'moedas-igual',
           'moedas-volta',

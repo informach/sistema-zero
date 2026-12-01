@@ -58,7 +58,7 @@ describe('personagem do diálogo da aula', () => {
   test('na experiência, não repete o personagem quando a parte já tem um diálogo', () => {
     const activity = {
       type: 'experimentation',
-      scene: 'axis-z',
+      scene: 'coordinates',
       instructionAudioUrl: '/instrucao.mp3',
     } as const
     const content = publicInteractiveBlock({
@@ -144,7 +144,7 @@ describe('personagem do diálogo da aula', () => {
   })
 
   test('o contexto e a pergunta do palpite compartilham um personagem', () => {
-    const activity = { type: 'experimentation', scene: 'axis-z' } as const
+    const activity = { type: 'experimentation', scene: 'coordinates' } as const
     const content = publicInteractiveBlock({
       kind: 'interactive',
       required: true,
