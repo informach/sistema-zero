@@ -96,7 +96,10 @@ const source = selectedScene
         activity: {
           type: 'experimentation',
           scene: selectedScene,
-          cast: { hero: { name: 'nave', gender: 'f' }, obstacle: { name: 'asteroide', gender: 'm' } },
+          cast: {
+            hero: { name: 'nave', gender: 'f' },
+            obstacle: { name: 'asteroide', gender: 'm' },
+          },
           cenario: 'nave',
           setup: { freeExploration: true, goals: sceneDefaultGoalIds(selectedScene) },
         },
@@ -104,7 +107,8 @@ const source = selectedScene
     }
   : blocks.find(
       (block) =>
-        block.key === (params.get('block') ?? (PODERES[curso] ? 'experiencia' : 'experiencia-areas')),
+        block.key ===
+        (params.get('block') ?? (PODERES[curso] ? 'experiencia' : 'experiencia-areas')),
     )
 if (!source || !isInteractiveBlock(source.content)) throw new Error('Experiência não encontrada')
 /**

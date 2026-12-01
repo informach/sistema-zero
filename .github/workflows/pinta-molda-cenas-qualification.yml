@@ -89,8 +89,8 @@ jobs:
       - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: bun install --frozen-lockfile
       - run: cd packages/community-kids && bunx playwright install --with-deps chromium
-      - name: Cenas reais e responsividade
-        run: cd packages/community-kids && bun run e2e:scenes
+      - name: Cenas novas e responsividade (regressão completa permanece no CI canônico)
+        run: cd packages/community-kids && bunx playwright test --config playwright.scenes.config.ts promoted-scenes.spec.ts
       - name: Pinta e Molda para o Estúdio com executor real
         if: success() || failure()
         run: cd packages/community-kids && bun run e2e:art-slots

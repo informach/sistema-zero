@@ -83,3 +83,10 @@ Duas expectativas de caminho Python usavam sublinhado, mas o destino Raylib can�
 O PR #309 está aberto como rascunho. O primeiro CI oficial apontou organização de imports/formatação; a correção foi produzida no GitHub e aplicada somente aos arquivos próprios. A qualificação de navegador permanece pendente.
 
 A fase operacional de configuração aplicou somente watchPatterns de Admin/Members, acrescentando /packages/molda/** conforme o plano46603066023. O API de configuração não inicia deploy para esse campo; a leitura posterior confirmou os mesmos deployments SUCCESS e nenhuma outra mudança de configuração/patch. O próximo plano do PR deve comprovar delta zero antes da promoção; os guards permanecem íntegros.
+
+
+### Rodada c9aa399 e redução de espera do diagnóstico
+
+Os contratos dirigidos passaram sem falhas: Core3121, Pinta16, destinos JavaScript/Python14, Molda17, Members75, shell3214, Admin41 e Gateway83. A prova HTTP contou420rotas, com mesma ordem e hooks. O plano46604755656 confirmou zero mudanças reais após a fase restrita de watchPatterns.
+
+O script novo de prova do schema completo precisava enviar JSON serializado ao cliente bruto já configurado pelo Drizzle; a correção conserva a mesma verificação de conteúdo, agora com JSON textual explícito. O formato remoto foi aplicado somente nas duas fixtures próprias. Para reduzir a espera do diagnóstico, o workflow dirigido abre as13cenas novas e os percursos Pinta/Molda; o CI oficial permanece integral, incluindo toda a regressão de cenas e os demais navegadores. Nenhum teste/gate canônico foi removido ou flexibilizado.

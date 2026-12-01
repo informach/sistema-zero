@@ -28,22 +28,30 @@ try {
   await conn.sql`insert into members.lessons (id,module_id,course_id,slug,title,created_at,updated_at)
     values (${lesson},${module},${course},'qa','QA',now(),now())`
   await conn.sql`insert into members.lesson_blocks (id,lesson_id,kind,content)
-    values (${block},${lesson},'molda',${conn.sql.json(content)})`
+    values (${block},${lesson},'molda',${JSON.stringify(content)}::jsonb)`
   const repo = new DrizzleContentAdminRepository(conn.db)
   assert.equal(await repo.lessonHasGatingBlock(lesson), true)
-  const [row] = await conn.sql`select kind,content from members.active_lesson_blocks where id=${block}`
+  const [row] =
+    await conn.sql`select kind,content::text as content from members.active_lesson_blocks where id=${block}`
   assert.equal(row?.kind, 'molda')
-  assert.deepEqual(row?.content, content)
+  assert.deepEqual(JSON.parse(row?.content), content)
   await conn.sql`insert into members.creations
     (id,user_id,account_id,tool,item_id,name,kind,item_updated_at,format_version,created_at,synced_at)
     values (${creation},${user},${user},'lesson-molda',${block},'Minha peça','model',now(),2,now(),now())`
-  const [saved] = await conn.sql`select tool,format_version from members.creations where id=${creation}`
+  const [saved] =
+    await conn.sql`select tool,format_version from members.creations where id=${creation}`
   assert.equal(saved?.tool, 'lesson-molda')
   assert.equal(saved?.format_version, 2)
-  const [certificate] = await conn.sql`select workload_hours from members.courses where id=${course}`
+  const [certificate] =
+    await conn.sql`select workload_hours from members.courses where id=${course}`
   assert.equal(certificate?.workload_hours, 2)
   console.log(
-    JSON.stringify({ migratedSchema: true, moldaGate: true, draftTool: true, certificateColumn: true }),
+    JSON.stringify({
+      migratedSchema: true,
+      moldaGate: true,
+      draftTool: true,
+      certificateColumn: true,
+    }),
   )
 } finally {
   await conn.close()
