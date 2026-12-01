@@ -211,6 +211,13 @@
       "when": 1795978317439,
       "tag": "0029_condemned_thunderball",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796159082960,
+      "tag": "0030_outstanding_ender_wiggin",
+      "breakpoints": true
     }
   ]
 }

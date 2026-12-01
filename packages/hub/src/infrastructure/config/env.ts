@@ -43,6 +43,13 @@ const EnvSchema = z
       .string()
       .min(16, 'MEMBERS_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
       .optional(),
+    // P1-02/A6: fonte do propósito da remoção adulta V2 no Auth (S2S direto). Opcionais: sem as
+    // duas, a rota do par Hub não existe. Criar no painel do Railway antes do .railway/variables.ts.
+    AUTH_BASE_URL: z.string().url().optional(),
+    AUTH_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'AUTH_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
     // TTL do micro-cache de acesso (userId, spaceId). Ausente → 30s em prod, 0 fora.
     ACCESS_CACHE_TTL_MS: z.coerce.number().int().nonnegative().optional(),
 

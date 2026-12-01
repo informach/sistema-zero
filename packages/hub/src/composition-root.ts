@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { AccessResolutionService } from './application/access/access-resolution.service'
+import { AdultRemovalPeerService } from './application/account-removal/adult-removal-peer.service'
 import { AttachmentService } from './application/attachments/attachment.service'
 import {
   ChannelAdminService,
@@ -29,10 +30,12 @@ import {
   type Env,
   showcaseWallChannelSlug,
 } from './infrastructure/config/env'
+import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { createMembersHttpGateway } from './infrastructure/gateways/members-http.gateway'
 import { createStudioArtifactHttpGateway } from './infrastructure/gateways/studio-artifact-http.gateway'
 import { createStudioReservationCleanupHttpGateway } from './infrastructure/gateways/studio-reservation-cleanup-http.gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import { DrizzleAttachmentRepository } from './infrastructure/persistence/drizzle/attachment.repository'
 import { DrizzleCommunityAdminRepository } from './infrastructure/persistence/drizzle/community-admin.repository'
 import { DrizzleCommunityReadRepository } from './infrastructure/persistence/drizzle/community-read.repository'
@@ -234,10 +237,25 @@ export async function createApplication(env: Env): Promise<Application> {
     return { ready: checks.db === 'ok', checks }
   }
 
+  const adultRemovalPeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new AdultRemovalPeerService(
+          createAdultRemovalPurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+            clock: () => new Date(),
+          }),
+          new DrizzleAdultRemovalPeerRepository(db, () => new Date()),
+          () => new Date(),
+        )
+      : undefined
   const server = createServer({
     env,
     logger,
     accountDeletionFence: userDataPurgeRepository,
+    ...(adultRemovalPeer
+      ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
+      : {}),
     readiness,
     spaces: {
       read: readCommunity,

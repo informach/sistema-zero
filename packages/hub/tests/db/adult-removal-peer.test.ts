@@ -1,0 +1,242 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import path from 'node:path'
+import {
+  AdultRemovalPurposeRequestSchema,
+  canonicalAdultRemovalPurpose,
+} from '@sistemazero/core/account-removal/purpose'
+import { sha256Hex } from '@sistemazero/core/security'
+import { and, eq, inArray } from 'drizzle-orm'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { AdultRemovalPeerService } from '../../src/application/account-removal/adult-removal-peer.service'
+import { createAdultRemovalPurposeHttpGateway } from '../../src/infrastructure/gateways/adult-removal-purpose-http.gateway'
+import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
+import {
+  adultRemovalPeerReceipts,
+  appeals,
+  channels,
+  reactions,
+  readState,
+  spaces,
+  threads,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+
+/**
+ * Par Hub da remoção adulta V2 (P1-02/A6). O propósito passa pelo gateway HTTP real; o conteúdo
+ * do Auth é montado aqui. A autoridade real Auth↔Hub fica para o probe de aceite (A8).
+ */
+const databaseUrl = process.env.TEST_DATABASE_URL
+const at = Date.parse('2026-12-01T12:00:00.000Z')
+
+describe.skipIf(!databaseUrl)('par Hub da remoção adulta V2 (PostgreSQL)', () => {
+  let connection: DbConnection
+  const ownedSpaces: string[] = []
+  beforeAll(async () => {
+    const url = new URL(databaseUrl as string)
+    if (!['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname))
+      throw new Error('Use a dedicated loopback test database')
+    connection = createDbConnection(databaseUrl as string, { max: 4 })
+    await migrate(connection.db, {
+      migrationsFolder: path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations',
+      ),
+      migrationsTable: 'hub_migrations',
+      migrationsSchema: 'drizzle',
+    })
+  })
+  afterAll(async () => {
+    if (connection) {
+      if (ownedSpaces.length)
+        await connection.db.delete(spaces).where(inArray(spaces.id, ownedSpaces))
+      await connection.close()
+    }
+  })
+
+  function purpose(operationId: string, accountId: string, confirmed = true) {
+    const request = AdultRemovalPurposeRequestSchema.parse({
+        purpose: 'adult_removal_purpose_v2',
+        operationId,
+        target: { kind: 'adult_account', accountId },
+      }),
+      confirmation = confirmed
+        ? {
+            operationId,
+            caseId: randomUUID(),
+            target: request.target,
+            state: 'confirmed' as const,
+            purposeHash: '1'.repeat(64),
+            confirmedAt: new Date(at - 1000).toISOString(),
+            counts: {
+              profiles: 1,
+              guardianships: 1,
+              financialFamilies: 1,
+              memberships: 1,
+              adultInstitutionLinks: 0,
+            },
+            captureHash: '2'.repeat(64),
+            scopeHash: '3'.repeat(64),
+            fencedAccountVersion: 1,
+          }
+        : null
+    return {
+      source: 'auth-adult-removal-purpose-v2' as const,
+      request,
+      confirmation,
+      checkedAt: new Date(at).toISOString(),
+      validUntil: new Date(at + 2000).toISOString(),
+      snapshotHash: sha256Hex(canonicalAdultRemovalPurpose({ request, confirmation })),
+    }
+  }
+  function peer(confirmed = true) {
+    const clock = () => new Date(at + 10)
+    return new AdultRemovalPeerService(
+      createAdultRemovalPurposeHttpGateway({
+        baseUrl: 'http://auth.test',
+        internalToken: 'token-de-teste-interno',
+        clock,
+        fetchImpl: async (_url, init) => {
+          const body = JSON.parse(String(init?.body)) as {
+            operationId: string
+            target: { accountId: string }
+          }
+          return Response.json(purpose(body.operationId, body.target.accountId, confirmed))
+        },
+      }),
+      new DrizzleAdultRemovalPeerRepository(connection.db, clock),
+      clock,
+    )
+  }
+  async function seed() {
+    const accountId = randomUUID(),
+      now = new Date(at - 60_000),
+      ids: Record<'adult' | 'kids', { space: string; channel: string; thread: string }> = {
+        adult: { space: randomUUID(), channel: randomUUID(), thread: randomUUID() },
+        kids: { space: randomUUID(), channel: randomUUID(), thread: randomUUID() },
+      }
+    for (const audience of ['adult', 'kids'] as const) {
+      const id = ids[audience]
+      ownedSpaces.push(id.space)
+      await connection.db.insert(spaces).values({
+        id: id.space,
+        slug: id.space,
+        name: 'Espaço',
+        audience,
+        accessConfig: { visibility: 'public', courses: [], roles: [] },
+        createdAt: now,
+        updatedAt: now,
+      })
+      await connection.db.insert(channels).values({
+        id: id.channel,
+        spaceId: id.space,
+        slug: id.channel,
+        name: 'Canal',
+        createdAt: now,
+        updatedAt: now,
+      })
+      // Tópico de outra pessoa; a conta (ou o perfil-padrão de UUID igual) só interagiu.
+      await connection.db.insert(threads).values({
+        id: id.thread,
+        channelId: id.channel,
+        authorId: randomUUID(),
+        title: 'Tópico',
+        slug: id.thread,
+        body: 'Olá',
+        lastActivityAt: now,
+        createdAt: now,
+      })
+      await connection.db.insert(reactions).values({
+        id: randomUUID(),
+        targetType: 'thread',
+        targetId: id.thread,
+        userId: accountId,
+        emoji: '👍',
+        createdAt: now,
+      })
+      await connection.db.insert(readState).values({
+        id: randomUUID(),
+        userId: accountId,
+        channelId: id.channel,
+        lastSeenAt: now,
+        updatedAt: now,
+      })
+      await connection.db.insert(appeals).values({
+        id: randomUUID(),
+        targetType: 'thread',
+        targetId: randomUUID(),
+        spaceId: id.space,
+        spaceAudience: audience,
+        authorId: accountId,
+        message: 'Peço revisão.',
+        createdAt: now,
+      })
+    }
+    return { accountId, ids }
+  }
+
+  test('apaga a interação em espaços adultos e preserva a do perfil Kids de UUID igual', async () => {
+    const s = await seed(),
+      command = {
+        purpose: 'adult_removal_peer_v2' as const,
+        namespace: 'hub' as const,
+        operationId: randomUUID(),
+        target: { kind: 'adult_account' as const, accountId: s.accountId },
+        expectedPurposeHash: '1'.repeat(64),
+      },
+      receipt = await peer().purge(command)
+    expect(receipt.policy).toBe('hub-adult-namespace-v1')
+    expect(receipt.deleted).toEqual({ reactions: 1, read_state: 1, mutes_bans: 0, appeals: 1 })
+    expect(receipt.retained).toEqual({ threads: 0, comments: 0, moderation_seen: 0 })
+    const kidsReactions = await connection.db
+      .select()
+      .from(reactions)
+      .where(and(eq(reactions.userId, s.accountId), eq(reactions.targetId, s.ids.kids.thread)))
+    expect(kidsReactions.length).toBe(1)
+    const kidsRead = await connection.db
+      .select()
+      .from(readState)
+      .where(and(eq(readState.userId, s.accountId), eq(readState.channelId, s.ids.kids.channel)))
+    expect(kidsRead.length).toBe(1)
+    const remainingAppeals = await connection.db
+      .select({ audience: appeals.spaceAudience })
+      .from(appeals)
+      .where(eq(appeals.authorId, s.accountId))
+    expect(remainingAppeals).toEqual([{ audience: 'kids' }])
+    const again = await peer().purge(command)
+    expect(again.receiptHash).toBe(receipt.receiptHash)
+  })
+
+  test('sem confirmação nada é apagado nem registrado', async () => {
+    const s = await seed(),
+      operationId = randomUUID(),
+      failure = await peer(false)
+        .purge({
+          purpose: 'adult_removal_peer_v2',
+          namespace: 'hub',
+          operationId,
+          target: { kind: 'adult_account', accountId: s.accountId },
+          expectedPurposeHash: '1'.repeat(64),
+        })
+        .then(
+          () => null,
+          (error: { code?: string }) => error.code,
+        )
+    expect(failure).toBe('ADULT_REMOVAL_PEER_NOT_CONFIRMED')
+    expect(
+      (await connection.db.select().from(reactions).where(eq(reactions.userId, s.accountId)))
+        .length,
+    ).toBe(2)
+    expect(
+      (
+        await connection.db
+          .select()
+          .from(adultRemovalPeerReceipts)
+          .where(eq(adultRemovalPeerReceipts.operationId, operationId))
+      ).length,
+    ).toBe(0)
+  })
+})

@@ -234,6 +234,12 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
     **Migration Members `0202_talented_loners` (só a tabela de recibos) assumida por esta frente.**
     O par lê o propósito no Auth antes da transação; enquanto o produtor do propósito não estiver
     implantado, a rota responde 503 (falha fechada).
+  - A6, par Hub: `/hub/internal/adult-removal/peer` (token `INTERNAL_API_TOKEN` do Hub) com a regra
+    `hub-adult-namespace-v1`: apaga reações, leitura, silenciamentos e pedidos de revisão da conta
+    só em espaços ADULTOS; conta (não apaga) tópicos/comentários publicados e `moderation_seen`.
+    **Migration Hub `0030_outstanding_ender_wiggin` (só a tabela de recibos) assumida por esta frente.**
+    A rota só existe com `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN` no Hub (opcionais, ainda NÃO
+    criados no Railway nem em `.railway/variables.ts`: a coordenação cria no painel primeiro).
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

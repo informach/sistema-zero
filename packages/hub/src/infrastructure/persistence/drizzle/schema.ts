@@ -553,6 +553,19 @@ export const accountDeletionFences = hub.table('account_deletion_fences', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+/** Recibo da remoção adulta V2 no Hub (P1-02), gravado na transação que apaga o namespace adulto. */
+export const adultRemovalPeerReceipts = hub.table('adult_removal_peer_receipts', {
+  operationId: uuid('operation_id').primaryKey(),
+  targetAccountId: uuid('target_account_id').notNull(),
+  purposeHash: text('purpose_hash').notNull(),
+  requestHash: text('request_hash').notNull(),
+  record: jsonb('record')
+    .$type<import('@sistemazero/core/account-removal/peer').AdultRemovalPeerRecord>()
+    .notNull(),
+  receiptHash: text('receipt_hash').notNull(),
+  completedAt: timestamp('completed_at', { withTimezone: true, precision: 6 }).notNull(),
+})
+
 /** At-least-once delivery; successful notifications remain as dedupe records. */
 export const showcaseDeliveries = hub.table(
   'showcase_deliveries',
