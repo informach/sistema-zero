@@ -219,6 +219,32 @@ export const adultRemovalOperations = auth.table(
 )
 
 /** Auth-only detachment receipt, retained independently of adult identity or child custody. */
+/**
+ * Finalização da remoção adulta V2 (P1-02/A6): recibos dos pares conferidos e login apagado na
+ * mesma transação. Sem FK para `users` (o alvo some aqui); a operação confirmada é a âncora.
+ */
+export const adultRemovalFinalizations = auth.table(
+  'adult_removal_finalizations',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    purposeHash: text('purpose_hash').notNull(),
+    requestHash: text('request_hash').notNull(),
+    record: jsonb('record')
+      .$type<import('@sistemazero/core/account-removal/peer').AdultRemovalFinalizationRecord>()
+      .notNull(),
+    recordHash: text('record_hash').notNull(),
+    finalizedAt: timestamp('finalized_at', { withTimezone: true, precision: 6 }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'adult_removal_finalizations_operation_fk',
+      columns: [t.operationId],
+      foreignColumns: [adultRemovalOperations.id],
+    }).onDelete('restrict'),
+  ],
+)
+
 export const adultAuthDetachments = auth.table(
   'adult_auth_detachments',
   {

@@ -14,6 +14,11 @@ import {
 } from '@sistemazero/core/account-removal/case'
 import { ConfirmAdultRemovalRequestSchema } from '@sistemazero/core/account-removal/confirmation'
 import {
+  type AdultRemovalPeerNamespace,
+  canonicalAdultRemovalPeerRecord,
+  canonicalAdultRemovalPeerRequest,
+} from '@sistemazero/core/account-removal/peer'
+import {
   AdultRemovalPurposeRequestSchema,
   AdultRemovalPurposeSchema,
   canonicalAdultRemovalPurpose,
@@ -75,6 +80,7 @@ import { GuardianInvitationService } from '../../src/application/guardians/guard
 import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { AdultRemovalCaseService } from '../../src/application/internal/adult-removal-case.service'
+import { AdultRemovalOrchestratorService } from '../../src/application/internal/adult-removal-orchestrator.service'
 import { InspectHistoryIdentitiesService } from '../../src/application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
@@ -110,10 +116,12 @@ import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adu
 import { AdultRemovalPurposeUnavailableError } from '../../src/domain/user/adult-removal-purpose.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
+import { createAdultRemovalPeerHttpGateway } from '../../src/infrastructure/gateways/adult-removal-peer-http.gateway'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import { assertAccountNotDeleting } from '../../src/infrastructure/persistence/drizzle/account-deletion-state'
 import { DrizzleAdultAuthDetachmentRepository } from '../../src/infrastructure/persistence/drizzle/adult-auth-detachment.repository'
 import { DrizzleAdultRemovalCaseRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
+import { DrizzleAdultRemovalFinalizationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-finalization.repository'
 import { DrizzleAdultRemovalOperationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAdultRemovalPurposeRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-purpose.repository'
@@ -1137,6 +1145,154 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       )[0]?.accountUserId,
     ).toBe(home.principalId)
     expect(await f.detachment.detach(f.command)).toEqual(receipt)
+    expect(await current().db.select().from(users).where(eq(users.id, home.principalId))).toEqual(
+      [],
+    )
+  })
+
+  function peerReceipt(
+    namespace: AdultRemovalPeerNamespace,
+    operationId: string,
+    accountId: string,
+    purposeHash: string,
+  ) {
+    const command = {
+        purpose: 'adult_removal_peer_v2' as const,
+        namespace,
+        operationId,
+        target: { kind: 'adult_account' as const, accountId },
+        expectedPurposeHash: purposeHash,
+      },
+      record = {
+        command,
+        requestHash: sha256Hex(canonicalAdultRemovalPeerRequest(command)),
+        policy: `${namespace}-adult-namespace-v1`,
+        completedAt: now.toISOString(),
+        deleted: { exemplo: 1 },
+        retained: {},
+      }
+    return {
+      namespace,
+      operationId,
+      target: command.target,
+      state: 'peer_purged' as const,
+      purposeHash,
+      policy: record.policy,
+      receiptHash: sha256Hex(canonicalAdultRemovalPeerRecord(record)),
+      completedAt: record.completedAt,
+      deleted: record.deleted,
+      retained: record.retained,
+    }
+  }
+
+  test('finalização V2 só apaga o login com os vínculos encerrados e o recibo íntegro de cada par', async () => {
+    const home = await household(),
+      f = await confirmedDetachment(home.principalId),
+      { operationId, expectedPurposeHash } = f.command,
+      finalization = new DrizzleAdultRemovalFinalizationRepository(current().db, () => now),
+      base = {
+        purpose: 'adult_removal_finalize_v2' as const,
+        operationId,
+        target: f.command.target,
+        expectedPurposeHash,
+      },
+      members = peerReceipt('members', operationId, home.principalId, expectedPurposeHash),
+      hub = peerReceipt('hub', operationId, home.principalId, expectedPurposeHash)
+    expect((await finalization.listPending(50)).map((row) => row.operationId)).toContain(
+      operationId,
+    )
+    // Sem o encerramento dos vínculos no Auth, nada acontece.
+    expect(
+      await rejectionOf(() => finalization.finalize({ ...base, peers: [members, hub] })),
+    ).toHaveProperty('code', 'ADULT_REMOVAL_FINALIZATION_PENDING')
+    await f.detachment.detach(f.command)
+    // Dois recibos do mesmo par não substituem o outro par.
+    expect(
+      await rejectionOf(() => finalization.finalize({ ...base, peers: [members, members] })),
+    ).toHaveProperty('code', 'ADULT_REMOVAL_FINALIZATION_PENDING')
+    // Recibo adulterado é recusado.
+    expect(
+      await rejectionOf(() =>
+        finalization.finalize({ ...base, peers: [members, { ...hub, deleted: { exemplo: 9 } }] }),
+      ),
+    ).toHaveProperty('code', 'ADULT_REMOVAL_CASE_CONFLICT')
+    expect(
+      await current().db.select().from(users).where(eq(users.id, home.principalId)),
+    ).toHaveLength(1)
+    const receipt = await finalization.finalize({ ...base, peers: [hub, members] })
+    expect(receipt).toMatchObject({ state: 'finalized', deleted: { users: 1 } })
+    expect(receipt.peers.map((peer) => peer.namespace)).toEqual(['hub', 'members'])
+    expect(await current().db.select().from(users).where(eq(users.id, home.principalId))).toEqual(
+      [],
+    )
+    // A criança fica, com a família em recuperação e sem principal.
+    expect(
+      await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
+    ).toHaveLength(1)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyAccounts)
+          .where(eq(familyAccounts.id, home.family.id))
+      )[0],
+    ).toMatchObject({ state: 'recovery_pending', principalUserId: null })
+    expect(await finalization.finalize({ ...base, peers: [members, hub] })).toEqual(receipt)
+    expect((await finalization.listPending(50)).map((row) => row.operationId)).not.toContain(
+      operationId,
+    )
+  })
+
+  test('orquestrador da remoção V2 não finaliza com um par fora do ar e completa quando ele volta', async () => {
+    const home = await household(),
+      f = await confirmedDetachment(home.principalId),
+      finalization = new DrizzleAdultRemovalFinalizationRepository(current().db, () => now)
+    let hubUp = false
+    const answer =
+        (namespace: AdultRemovalPeerNamespace) => async (_url: URL, init?: RequestInit) => {
+          if (namespace === 'hub' && !hubUp) return new Response('fora', { status: 503 })
+          const body = JSON.parse(String(init?.body)) as {
+            operationId: string
+            target: { accountId: string }
+            expectedPurposeHash: string
+          }
+          return Response.json(
+            peerReceipt(
+              namespace,
+              body.operationId,
+              body.target.accountId,
+              body.expectedPurposeHash,
+            ),
+          )
+        },
+      orchestrator = new AdultRemovalOrchestratorService({
+        pending: finalization,
+        detachment: f.detachment,
+        peers: (['members', 'hub'] as const).map((namespace) =>
+          createAdultRemovalPeerHttpGateway({
+            namespace,
+            baseUrl: `http://${namespace}.test`,
+            internalToken: 'token-interno-de-teste',
+            fetchImpl: answer(namespace),
+          }),
+        ),
+        finalization,
+        logger: createLogger({ level: 'error' }),
+      }),
+      operation = {
+        operationId: f.command.operationId,
+        accountId: home.principalId,
+        purposeHash: f.command.expectedPurposeHash,
+      }
+    expect(await rejectionOf(() => orchestrator.advance(operation))).toHaveProperty(
+      'code',
+      'ADULT_REMOVAL_FINALIZATION_PENDING',
+    )
+    expect(
+      await current().db.select().from(users).where(eq(users.id, home.principalId)),
+    ).toHaveLength(1)
+    hubUp = true
+    expect(await orchestrator.advance(operation)).toMatchObject({ state: 'finalized' })
     expect(await current().db.select().from(users).where(eq(users.id, home.principalId))).toEqual(
       [],
     )

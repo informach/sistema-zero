@@ -240,6 +240,14 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
     **Migration Hub `0030_outstanding_ender_wiggin` (só a tabela de recibos) assumida por esta frente.**
     A rota só existe com `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN` no Hub (opcionais, ainda NÃO
     criados no Railway nem em `.railway/variables.ts`: a coordenação cria no painel primeiro).
+  - A6, finalização e worker no Auth: `DrizzleAdultRemovalFinalizationRepository` só apaga o login
+    adulto (e as credenciais dele) com a operação confirmada, o encerramento dos vínculos gravado e
+    um recibo íntegro de cada par (Members e Hub, hash recalculado). Perfis não têm FK para
+    `users`: a criança fica, a família vai a `recovery_pending` sem principal e B mantém guarda e
+    estudo. **Migration Auth `0048_magenta_jane_foster` (só a tabela de finalizações) assumida.**
+    O worker (`AdultRemovalWorker`, 60 s) só sobe com `HUB_BASE_URL`, `HUB_INTERNAL_TOKEN` e
+    `MEMBERS_INTERNAL_TOKEN` no Auth; `HUB_*` são opcionais novos, ainda não criados no Railway.
+    Par fora do ar deixa a operação pendente (nunca finaliza sem os dois recibos).
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

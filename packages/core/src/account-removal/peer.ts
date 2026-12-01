@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { InstantSchema, Sha256Schema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { sha256Hex } from '../security'
 import { AdultRemovalPurposeRequestSchema } from './purpose'
 
 /** Serviço que guarda dados próprios do adulto e devolve um recibo por namespace. */
@@ -67,5 +68,69 @@ export function canonicalAdultRemovalPeerRecord(input: unknown) {
   return JSON.stringify({
     purpose: 'adult_removal_peer_receipt_v2',
     record: { ...record, deleted: sorted(record.deleted), retained: sorted(record.retained) },
+  })
+}
+
+/** Pedido do worker do Auth para finalizar a remoção com os recibos dos pares em mãos. */
+export const FinalizeAdultRemovalRequestSchema = z
+  .strictObject({
+    purpose: z.literal('adult_removal_finalize_v2'),
+    operationId: IdentityUuidSchema,
+    target: AdultRemovalPurposeRequestSchema.unwrap().shape.target,
+    expectedPurposeHash: Sha256Schema,
+    peers: z.array(AdultRemovalPeerReceiptSchema).length(2),
+  })
+  .readonly()
+export type FinalizeAdultRemovalRequest = z.infer<typeof FinalizeAdultRemovalRequestSchema>
+
+export const AdultRemovalFinalizationRecordSchema = z.strictObject({
+  operationId: IdentityUuidSchema,
+  target: AdultRemovalPurposeRequestSchema.unwrap().shape.target,
+  purposeHash: Sha256Schema,
+  detachmentReceiptHash: Sha256Schema,
+  peers: z.array(
+    z.strictObject({
+      namespace: AdultRemovalPeerNamespaceSchema,
+      policy: z.string(),
+      receiptHash: Sha256Schema,
+    }),
+  ),
+  deleted: CountsSchema,
+  finalizedAt: InstantSchema,
+})
+export type AdultRemovalFinalizationRecord = z.infer<typeof AdultRemovalFinalizationRecordSchema>
+
+export const AdultRemovalFinalizationReceiptSchema = AdultRemovalFinalizationRecordSchema.extend({
+  state: z.literal('finalized'),
+  recordHash: Sha256Schema,
+})
+export type AdultRemovalFinalizationReceipt = z.infer<typeof AdultRemovalFinalizationReceiptSchema>
+
+/** Recalcula o hash de um recibo de par a partir dele mesmo (o pedido é reconstruível). */
+export function adultRemovalPeerReceiptHash(input: AdultRemovalPeerReceipt) {
+  const receipt = AdultRemovalPeerReceiptSchema.parse(input),
+    command = AdultRemovalPeerRequestSchema.parse({
+      purpose: 'adult_removal_peer_v2',
+      namespace: receipt.namespace,
+      operationId: receipt.operationId,
+      target: receipt.target,
+      expectedPurposeHash: receipt.purposeHash,
+    })
+  return sha256Hex(
+    canonicalAdultRemovalPeerRecord({
+      command,
+      requestHash: sha256Hex(canonicalAdultRemovalPeerRequest(command)),
+      policy: receipt.policy,
+      completedAt: receipt.completedAt,
+      deleted: receipt.deleted,
+      retained: receipt.retained,
+    }),
+  )
+}
+export function canonicalAdultRemovalFinalization(input: unknown) {
+  const record = AdultRemovalFinalizationRecordSchema.parse(input)
+  return JSON.stringify({
+    purpose: 'adult_removal_finalization_v2',
+    record: { ...record, deleted: sorted(record.deleted) },
   })
 }

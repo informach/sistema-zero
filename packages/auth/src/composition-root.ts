@@ -29,6 +29,7 @@ import { ImpersonationSessionValidator } from './application/impersonation/imper
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
 import { AdultRemovalCaseService } from './application/internal/adult-removal-case.service'
 import { AdultRemovalOperationService } from './application/internal/adult-removal-operation.service'
+import { AdultRemovalOrchestratorService } from './application/internal/adult-removal-orchestrator.service'
 import { InspectHistoryIdentitiesService } from './application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from './application/internal/read-adult-removal-preflight.service'
@@ -43,6 +44,7 @@ import { ReadStaffRecipientDirectoryService } from './application/internal/read-
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
 import { LogoutService } from './application/logout/logout.service'
+import { AdultRemovalWorker } from './application/maintenance/adult-removal-worker'
 import {
   adultNoticeJobState,
   NotifyAdultProfilesService,
@@ -75,6 +77,7 @@ import { StaffOperationsService } from './application/staff/staff-operations.ser
 import { StudyAccessService } from './application/study-access/study-access.service'
 import { AuthTokenService } from './application/tokens/auth-token.service'
 import type { Env } from './infrastructure/config/env'
+import { createAdultRemovalPeerHttpGateway } from './infrastructure/gateways/adult-removal-peer-http.gateway'
 import { createMembersAllowanceGateway } from './infrastructure/gateways/members-allowance.gateway'
 import { createMembersLearnerMaterializationGateway } from './infrastructure/gateways/members-learner-materialization.gateway'
 import { createMembersProfileCapacityGateway } from './infrastructure/gateways/members-profile-capacity.gateway'
@@ -86,7 +89,9 @@ import {
 import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleAdultAuthDetachmentRepository } from './infrastructure/persistence/drizzle/adult-auth-detachment.repository'
 import { DrizzleAdultRemovalCaseRepository } from './infrastructure/persistence/drizzle/adult-removal-case.repository'
+import { DrizzleAdultRemovalFinalizationRepository } from './infrastructure/persistence/drizzle/adult-removal-finalization.repository'
 import { DrizzleAdultRemovalOperationRepository } from './infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from './infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAdultRemovalPurposeRepository } from './infrastructure/persistence/drizzle/adult-removal-purpose.repository'
@@ -447,6 +452,35 @@ export async function createApplication(env: Env): Promise<Application> {
     familyAdmission,
   )
   const profileAdmissionWorker = new ProfileAdmissionWorker(profileAdmission, logger)
+  // P1-02/A6: worker da remoção adulta V2. Só sobe com os DOIS pares configurados; sem eles uma
+  // operação confirmada fica pendente (nunca finaliza sem o recibo de cada par).
+  const adultRemovalWorker =
+    env.HUB_BASE_URL && env.HUB_INTERNAL_TOKEN && env.MEMBERS_INTERNAL_TOKEN
+      ? (() => {
+          const finalization = new DrizzleAdultRemovalFinalizationRepository(db, () => new Date())
+          return new AdultRemovalWorker(
+            new AdultRemovalOrchestratorService({
+              pending: finalization,
+              detachment: new DrizzleAdultAuthDetachmentRepository(db, () => new Date()),
+              peers: [
+                createAdultRemovalPeerHttpGateway({
+                  namespace: 'members',
+                  baseUrl: env.MEMBERS_BASE_URL,
+                  internalToken: env.MEMBERS_INTERNAL_TOKEN as string,
+                }),
+                createAdultRemovalPeerHttpGateway({
+                  namespace: 'hub',
+                  baseUrl: env.HUB_BASE_URL as string,
+                  internalToken: env.HUB_INTERNAL_TOKEN as string,
+                }),
+              ],
+              finalization,
+              logger,
+            }),
+            logger,
+          )
+        })()
+      : null
   const listProfiles = new ListProfilesService(profilesRepo)
   const createProfile = new CreateProfileService(
     profilesRepo,
@@ -741,6 +775,7 @@ export async function createApplication(env: Env): Promise<Application> {
     logger,
     async start() {
       profileAdmissionWorker.start()
+      adultRemovalWorker?.start()
       if (adultNoticeState === 'enabled') {
         // Boot + intervalo (deploys frequentes não deixam o job sem rodar).
         runAdultNoticeCycle()
@@ -767,6 +802,7 @@ export async function createApplication(env: Env): Promise<Application> {
       await server.stop()
       await adultNoticeCycle
       await profileAdmissionWorker.stop()
+      await adultRemovalWorker?.stop()
       await purgeCycle
       await connection.close()
       logger.info('app.stopped')
