@@ -1,179 +1,22 @@
-diff --git a/packages/avatar-quarto/src/morada/piece.tsx b/packages/avatar-quarto/src/morada/piece.tsx
-index 05ee9e6e0..21172ff3d 100644
---- a/packages/avatar-quarto/src/morada/piece.tsx
-+++ b/packages/avatar-quarto/src/morada/piece.tsx
-@@ -171,6 +171,7 @@ function LoadedPiece({
-   } | null>(null)
-   /** O clique que fecha um arraste não escolhe a peça. */
-   const justGrabbed = useRef(false)
-+  const grabCleanup = useRef<(() => void) | null>(null)
-   const drag = useRef<{
-     pointer: number
-     plane: Plane
-@@ -302,10 +303,10 @@ function LoadedPiece({
-         pointerType: e.pointerType,
-       })
-     }
--    const end = (e: PointerEvent | Event) => {
--      if ('pointerId' in e && e.pointerId !== pointerId) return
-+    const cleanup = () => {
-+      if (grabCleanup.current !== cleanup) return
-+      grabCleanup.current = null
-       const p = press.current
--      if (p && p.pointerId !== pointerId) return
-       press.current = null
-       if (p) restoreOrbit(p.orbitWasEnabled)
-       window.removeEventListener('pointermove', move)
-@@ -315,6 +316,11 @@ function LoadedPiece({
-       // Sem arraste, o clique de sempre escolhe a peça; com arraste, o próximo clique é engolido.
-       if (!p?.grabbed) justGrabbed.current = false
-     }
-+    const end = (e: PointerEvent | Event) => {
-+      if ('pointerId' in e && e.pointerId !== pointerId) return
-+      cleanup()
-+    }
-+    grabCleanup.current = cleanup
-     window.addEventListener('pointermove', move)
-     window.addEventListener('pointerup', end)
-     window.addEventListener('pointercancel', end)
-@@ -380,6 +386,7 @@ function LoadedPiece({
-     restoreOrbit(drag.current.orbitWasEnabled)
-     drag.current = null
-   }
-+  useEffect(() => () => grabCleanup.current?.(), [])
-   useEffect(
-     () => () => {
-       if (!controls || !('enabled' in controls)) return
-diff --git a/packages/community-kids/scripts/room-review-smoke.ts b/packages/community-kids/scripts/room-review-smoke.ts
-index 99ec863db..b19482715 100644
---- a/packages/community-kids/scripts/room-review-smoke.ts
-+++ b/packages/community-kids/scripts/room-review-smoke.ts
-@@ -15,6 +15,8 @@ declare global {
-       project(point: MoradaVector): { x: number; y: number }
-       zoom(): number
-       enabled(): boolean
-+      removePiece(): void
-+      grabs(): number
-     }
-     __moradaQA?: { project(point: MoradaVector): { x: number; y: number } }
-   }
-@@ -89,16 +91,32 @@ try {
-   const before = await page.evaluate(() => window.__moradaPointerQA?.zoom())
-   await page.mouse.move(point.x, point.y)
-   await page.mouse.wheel(0, -180)
-+  let zoomError: string | undefined
-   await page
-     .waitForFunction((value) => window.__moradaPointerQA?.zoom() !== value, before, {
-       timeout: 2000,
-     })
--    .catch(() => {})
-+    .catch((error: Error) => { zoomError = error.message })
-   const after = await page.evaluate(() => window.__moradaPointerQA?.zoom())
-   const enabled = await page.evaluate(() => window.__moradaPointerQA?.enabled())
--  check('two-finger-release', enabled === true, { before, after, enabled })
-+  check('two-finger-release', enabled === true && before !== undefined && after !== undefined && before !== after && zoomError === undefined, { before, after, enabled, zoomError })
-   await page.screenshot({ path: join(evidence, 'two-fingers.png') })
+diff --git a/packages/core/src/learning/scene/hidratacao.test.ts b/packages/core/src/learning/scene/hidratacao.test.ts
+index 0072dac3c..94d672ff5 100644
+--- a/packages/core/src/learning/scene/hidratacao.test.ts
++++ b/packages/core/src/learning/scene/hidratacao.test.ts
+@@ -129,8 +129,7 @@ describe('M-1: o que o player grava hoje volta IDÊNTICO nas 45 cenas', () => {
+ })
  
-+  await page.goto(`${base}/?pointer=1&grab=1`)
-+  await page.waitForFunction(() => window.__moradaPointerQA?.enabled())
-+  await page.waitForLoadState('networkidle')
-+  const heldPoint = await project(center)
-+  await page.mouse.move(heldPoint.x, heldPoint.y)
-+  await page.mouse.down()
-+  await expect.poll(() => page.evaluate(() => window.__moradaPointerQA?.enabled())).toBe(false)
-+  await page.evaluate(() => window.__moradaPointerQA?.removePiece())
-+  await expect.poll(() => page.locator('#pointer-house').innerText()).toBe('[]')
-+  await page.mouse.move(heldPoint.x + 60, heldPoint.y, { steps: 8 })
-+  await page.mouse.up()
-+  const removedGrab = await page.evaluate(() => ({ grabs: window.__moradaPointerQA?.grabs(), enabled: window.__moradaPointerQA?.enabled() }))
-+  check('unmount-during-press', removedGrab.grabs === 0 && removedGrab.enabled === true, removedGrab)
-+  await page.screenshot({ path: join(evidence, 'unmounted-press.png') })
-+
-   const trophy = MORADA_CATALOG.pieces['trophy/trofeu-console']
-   const shelf = MORADA_CATALOG.pieces[MORADA_TROPHY_SHELF]
-   const cactus = MORADA_CATALOG.pieces['moveis/plantas/planta_mini_cacto_flor']
-diff --git a/packages/member-shell/qa/morada-pointer-preview.tsx b/packages/member-shell/qa/morada-pointer-preview.tsx
-index 8fd3cf157..0a646c444 100644
---- a/packages/member-shell/qa/morada-pointer-preview.tsx
-+++ b/packages/member-shell/qa/morada-pointer-preview.tsx
-@@ -3,7 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber'
- import { moradaProjector } from '@sistemazero/avatar-quarto/morada/editor'
- import { MoradaHouseView } from '@sistemazero/avatar-quarto/morada/house'
- import { createMoradaHouse, type MoradaHouse, type MoradaVector } from '@sistemazero/core/morada'
--import { useEffect, useState } from 'react'
-+import { useCallback, useEffect, useRef, useState } from 'react'
- import { OrthographicCamera } from 'three'
- 
- declare global {
-@@ -12,11 +12,13 @@ declare global {
-       project(point: MoradaVector): { x: number; y: number }
-       zoom(): number
-       enabled(): boolean
-+      removePiece(): void
-+      grabs(): number
-     }
-   }
- }
- 
--function Projection() {
-+function Projection({ removePiece, grabs }: { removePiece(): void; grabs(): number }) {
-   const { camera, gl, size, controls } = useThree()
-   useEffect(() => {
-     if (!(camera instanceof OrthographicCamera))
-@@ -28,18 +30,22 @@ function Projection() {
-       },
-       zoom: () => camera.zoom,
-       enabled: () => Boolean(controls && 'enabled' in controls && controls.enabled === true),
-+      removePiece,
-+      grabs,
-     }
-     window.__moradaPointerQA = projection
-     return () => {
-       if (window.__moradaPointerQA === projection) delete window.__moradaPointerQA
-     }
--  }, [camera, gl, size, controls])
-+  }, [camera, gl, size, controls, removePiece, grabs])
-   return null
- }
- 
- /** Exercita as duas APIs públicas do renderizador sem o editor ou uma casa persistida. */
- export function MoradaPointerPreview() {
-   const grabbing = new URLSearchParams(location.search).has('grab')
-+  const grabCount = useRef(0)
-+  const grabs = useCallback(() => grabCount.current, [])
-   const [house, setHouse] = useState<MoradaHouse>(() => {
-     const initial = createMoradaHouse()
-     initial.instances = [
-@@ -53,6 +59,7 @@ export function MoradaPointerPreview() {
-     ]
-     return initial
+ describe('M-1: retrato com campo faltando é RECUSADO, nos 36 grupos', () => {
+-  test('⚠️⚠️ nas 45 cenas, qualquer campo derrubado dentro de um grupo invalida o retrato', () => {
+-    for (const scene of SCENE_IDS) {
++  test.each(SCENE_IDS)('%s: qualquer campo derrubado dentro de um grupo invalida o retrato', (scene) => {
+       const base = experimentacaoDoModelo(scene).state as unknown as Record<string, unknown>
+       for (const grupo of Object.keys(base)) {
+         const valor = base[grupo]
+@@ -144,7 +143,6 @@ describe('M-1: retrato com campo faltando é RECUSADO, nos 36 grupos', () => {
+           )
+         }
+       }
+-    }
    })
-+  const removePiece = useCallback(() => setHouse((current) => ({ ...current, instances: [] })), [])
-   return (
-     <>
-       <h1>Conferência dos ponteiros da Morada</h1>
-@@ -74,10 +81,10 @@ export function MoradaPointerPreview() {
-                       ),
-                     }))
-             }
--            onGrab={grabbing ? () => {} : undefined}
-+            onGrab={grabbing ? () => { grabCount.current++ } : undefined}
-           />
-           <OrbitControls makeDefault enableDamping={false} minZoom={10} maxZoom={200} />
--          <Projection />
-+          <Projection removePiece={removePiece} grabs={grabs} />
-         </Canvas>
-       </div>
-     </>
-diff --git a/scripts/ci/staging-deploy-workflow.test.ts b/scripts/ci/staging-deploy-workflow.test.ts
-index bb5b7e639..3477bcf99 100644
---- a/scripts/ci/staging-deploy-workflow.test.ts
-+++ b/scripts/ci/staging-deploy-workflow.test.ts
-@@ -98,6 +98,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
-         .map(([name, job]) => [name, job['timeout-minutes']]),
-     ),
-   ).toEqual({
-+    typecheck: 50,
-     ci: 90,
-     arquipelago: 20,
-     'studio-python-extensions': 15,
+ 
+   test('⚠️ o GRUPO inteiro ausente continua abrindo com o padrão de fábrica', () => {
