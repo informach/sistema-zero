@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/core
 
+## P1-02: fonte de propósito adulto v2 (01/12/2026)
+
+account-removal/purpose: requeststrictpurpose/op/targetadult, semator/SID/proof/
+profileIDs; respostaAuthminimalconfirmationouabsence/lease<=2s/hashrequest+facts.
+Confirmação devecorresponderop/target/temporeal, semcopiaraceitação/SID/reason/
+payload. Propósitoatestadohistoricamenteverificávelnãoégrantcomercial nem
+autorizaçãoinfantil. Missingfactual≠dependência/corrupção. AuthDIreal/Members
+gatewaypreparedSEM DIatédeploy. SQL252/1306/HTTP140/563/Core+gateway20/104,
+reviewlimpo; semDDL/execução/purga. Guiafonte-proposito-remocao-adulta.md.
+P102/021001/V2operacional/corteabertos.
+
+
 ## P1-02: confirmação adulta v2 preparada (01/12/2026)
 
 account-removal/confirmation comcommandoperation/case/targetadult/hashes/reason,

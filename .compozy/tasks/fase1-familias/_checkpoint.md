@@ -1,5 +1,26 @@
 # Checkpoint de execução — fase 1 inteira
 
+**P1-02 ativa: fonte real do propósito adulto preparada/revisada.**
+Coreaccount-removal/purpose +AuthDI/POSTprivateactualledgerreadonlyRR/<=2s
+desdeantesTX/projeção/finalguard/timeout503. Requestpurpose/op/targetadultsem
+actor/SID/proof/profileIDs; verificaOpRecordactualhashes/correlações antes
+DTOminimo purposehash/capturehash/scopehash/fencedversion/counts. Tuplemissing
+ououtrotargetnull; corrupção503nãomissing. SemSID/reason/guardas/fullsnapshot.
+HistóricoactualnãoemprestaSID: actor/targetpodemausentar/payloadexpurgar,
+hashes/datasnão renovam. Membersport/capture/gateway/503 preparados SEMDI,
+request/hash/window/clock/factsfrozen/failclosed. Consumoexigeownjob/namespace
+adulto; fonte não autoriza exclusão infantil/UUIDigual. SQL252/1306(novos6/39),
+HTTP140/563, Core+gateway8/42/regressão20/104/focoTypefix1/13; reviewlimpo;
+Biome18/diff. SemDDL/alterarschema/migration/worker/purga/execução/produção.
+Cac575502types46689347432falhouidentitysóTS2769testbefore.accountnullable;
+guardbefore/afternonnullsemcastaplicado, review035pendentequalificaçãonova.
+CacSQL46689346978/interfaces46689346959/aprendizagem+financeiroverdes;
+tiposinterfacesaindaandando. RailwayAuthconfirmadoainda d560SUCCESS97526526,
+semnovoprodutor; NÃOcomporconsumidorantesdeploy. Guiafonte-proposito-remocao-adulta.md.
+P102/021001/peers/finalização/consumidores/UX/corte/journalgateabertos. P103
+outrafrenteindicada, Members/GatewayWIPpreservado. Próximoprotocolopeeradultonly.
+
+
 **P1-02 ativa: confirmação/cerca adulta preparada, sem DI/rotas/worker.**
 Coreconfirmation +Authopledger imutável/uniqueop-case-target/semUserFK;
 ownregularSupadmin atual+autor/RCsortedaccounts-users→SID→nonce→case/

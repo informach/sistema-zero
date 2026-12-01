@@ -71,6 +71,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   ADULT_REMOVAL_CASE_REVIEW_REQUIRED: 409,
   ADULT_REMOVAL_CASE_NOT_FOUND: 404,
   ADULT_REMOVAL_CASE_UNAVAILABLE: 503,
+  ADULT_REMOVAL_PURPOSE_UNAVAILABLE: 503,
   STUDY_GRANT_CLOSED: 409,
   PARENT_REAUTH_REQUIRED: 403,
   // Navegador preso a OUTRA família com acesso vivo (a interface explica "use outro navegador").

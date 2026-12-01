@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: fonte do propósito adulto preparada (01/12/2026)
+
+AdultRemovalPurposeSource/domain/account-removal/purpose-source/gateway HTTP
+preparadosSEM DI. SóAuthactualconfirmedledger+targetadult viaS2S: sourceframe
+minimal/noSID-reason-childlist/correlation/hash/window<=2s/finalclock/frozenfacts.
+HTTP/network/JSON/hash/future-expired-backwardclock falham503, nuncaabsenceougrant.
+Confirmationnulléfactualausência, nãopermissão. Consumerfuturoexigeownjobdurável
+operationId+purposeHash/políticaadultnamespace; nuncaORaccountcreator paraapagar
+criança/UUIDigual. Sócomporapósconfirmarprodutorimplantado; Railwayaindad560,
+semesteendpoint. Core+gateway20/104, AuthSQL252/1306/HTTP140/563/reviewlimpo;
+semDDL/migration/MembersDI/worker/purga. HeldP102WIP/Gatewayintactos, P103outrafrente.
+Guiafonte-proposito-remocao-adulta.md; P102/021001/consumidores/corteabertos.
+
+
 ## P1-02: consultas nativas dos broadcasts preparadas (01/12/2026)
 
 SystemTeamBroadcastService/Repository list/detail usam ownstaffread Auth atual e

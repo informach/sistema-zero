@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: fonte real do propósito adulto (01/12/2026)
+
+POSTprivateadult-removal-purpose temDIreal/tokenconfig/nobearer-xauth/no-store;
+não confirma/executa. Ledgeractualop+target/RRreadonly/2sdesdeantesTX/guardfim/
+timeout503; checkedAtapósprojeção, validUntiloriginalnão renovado. Validaoprecord
+hashes/aceitaçãohistórica/correlações e projetaDTOmínimo semSID/reason/childIDs/
+guardas/fullsnapshot. Tuplemissing/outrotargetnull; corrupçãonãoviramissing.
+Actor/targetpodemsumir e payloadcasoexpurgar: propósitoimóvelmantido, sememprestar
+SID antiga ouexigirnovoSupadminparaworker. MembersgatewaySEM DIatéprodutordeploy.
+SQL252/1306(novos6/39), HTTP140/563, Core/gateway20/104, reviewlimpo/Biome18.
+SemDDL/migration. Typefixguardnullabletestconfirmação semcast/focoSQL1/13,
+review035esperaCI; CacSQL46689346978/interfaces46689346959verdes. AuthRailway
+continua d560SUCCESS97526526, semnovasfontes. Guiapontefonte-proposito-remocao-adulta.md.
+P102/021001/peers/finalização/consumidores/UX/corte/journalgateabertos; nãoprodução.
+
+
 ## P1-02: confirmação/cerca adulta preparada (01/12/2026)
 
 adult-removal-operation.repository não temDI/rotas/worker atécorteconsumidores.

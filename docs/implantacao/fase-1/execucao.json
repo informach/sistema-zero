@@ -165,6 +165,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "actual_auth_confirmed_adult_removal_purpose_source_prepared",
+          "sql": "252pass/0fail/1306asserts; new6/39; actualconfirmedledger/privateHTTP/absenttuple/corruption/expiry/realSQLtimeout/deletedactor+target/payloadpurge",
+          "http": "140pass/0fail/563asserts including server registration; positive endpoint uses actualSQL",
+          "coreGateway": "20pass/0fail/104asserts in5files; new8/42; typefixSQL1/13",
+          "review": "Independent read-only source/gateway/nullguard delta clean; scopedBiome18files/diff",
+          "guide": "docs/implantacao/fase-1/fonte-proposito-remocao-adulta.md",
+          "scope": "Core adult-removal/purpose explicitop/targetadult/purpose noactor-SID-proof-profileIDs. Authactualledgerop/target RRreadonly<=2s beforeTX/checkedAtatprojection/originaldeadline/finalguard/timeoutown503; validates actualimmutableconfirmedrecord/capture/request/purposehashes/correlations beforeminimalreceipt+scope/capturehash/fencedversion. Missingtuple/outrotargetnull, corrupt/errornevermissing. Historicalacceptance survivesabsentactor/target/payloadpurge withoutborrowedSID or renewal. Privateconfiguredtoken/nobearer-noxauth/no-store andrealDI. Memberscapture/gateway/error503 preparedNODI withrequest/hash/window/clock/frozenfacts/failclosed; consumerneeds ownjob+adultnamespace, nochildpurge/commercegrant. NoDDL/migrations/MembersDI/worker/purge/execution/production. Cac575502SQL46689346978/interfaces46689346959/learning+finance typespassed, identity46689347432failedonlytestnullableaccountspread; explicitbefore/afternonnullguard appliedwithoutcast, review035awaitsnewstaticCI. ActualRailwayAuthstilld560SUCCESS97526526, notnewproducer; donotcomposeconsumerbeforedeployment. P102/021001/V2operational/peers/finalization/consumers/UX/cutover/journalgate open; heldMembers/GatewayWIP preserved, P103nextotherfront."
+        },
+        {
           "kind": "auth_adult_removal_confirmation_fence_prepared_no_runtime_composition",
           "sql": "246pass/0fail/1267asserts; new14/79; TTL RED0/1→GREEN1/4 and staleaggregate refresh RED0/1→GREEN1/4",
           "http": "139pass/0fail/556asserts; no confirmation route added",

@@ -12,6 +12,11 @@ import {
   CaptureAdultRemovalCaseRequestSchema,
 } from '@sistemazero/core/account-removal/case'
 import { ConfirmAdultRemovalRequestSchema } from '@sistemazero/core/account-removal/confirmation'
+import {
+  AdultRemovalPurposeRequestSchema,
+  AdultRemovalPurposeSchema,
+  canonicalAdultRemovalPurpose,
+} from '@sistemazero/core/account-removal/purpose'
 import type {
   ConsentContext,
   ConsentPurpose,
@@ -61,6 +66,7 @@ import { AdultRemovalCaseService } from '../../src/application/internal/adult-re
 import { InspectHistoryIdentitiesService } from '../../src/application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
+import { ReadAdultRemovalPurposeService } from '../../src/application/internal/read-adult-removal-purpose.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
@@ -86,6 +92,7 @@ import {
   AdultRemovalCaseUnavailableError,
 } from '../../src/domain/user/adult-removal-case.errors'
 import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adult-removal-preflight.errors'
+import { AdultRemovalPurposeUnavailableError } from '../../src/domain/user/adult-removal-purpose.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
@@ -93,6 +100,7 @@ import { assertAccountNotDeleting } from '../../src/infrastructure/persistence/d
 import { DrizzleAdultRemovalCaseRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
 import { DrizzleAdultRemovalOperationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
+import { DrizzleAdultRemovalPurposeRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-purpose.repository'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
 import { DrizzleConversationDeliveryLifecycleRepository } from '../../src/infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
@@ -149,6 +157,7 @@ import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
 import { adultRemovalCaseRoutes } from '../../src/interfaces/http/routes/adult-removal-case.routes'
 import { adultRemovalPreflightRoutes } from '../../src/interfaces/http/routes/adult-removal-preflight.routes'
+import { adultRemovalPurposeRoutes } from '../../src/interfaces/http/routes/adult-removal-purpose.routes'
 import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-policies.routes'
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
 import { conversationDeliveryLifecycleRoutes } from '../../src/interfaces/http/routes/conversation-delivery-lifecycle.routes'
@@ -954,6 +963,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       state: 'confirmed',
       counts: f.draft.counts,
     })
+    if (!before.account || !after.account)
+      throw new Error('A confirmação preserva o registro da conta até a finalização física.')
     expect(after.account).toEqual({
       ...before.account,
       status: 'blocked',
@@ -1508,6 +1519,225 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         .where(eq(refreshTokenFamilies.userId, target))
         .orderBy(refreshTokenFamilies.id),
     ).toEqual(before)
+  })
+
+  function removalPurposeRequest(operationId: string, accountId: string) {
+    return AdultRemovalPurposeRequestSchema.parse({
+      purpose: 'adult_removal_purpose_v2',
+      operationId,
+      target: { kind: 'adult_account', accountId },
+    })
+  }
+
+  test('fonte de propósito adulto lê confirmação real mínima sem alterar conta/caso/ledger', async () => {
+    const f = await removalConfirmationFixture(),
+      receipt = await f.operations.confirm(f.confirmation),
+      request = removalPurposeRequest(receipt.operationId, receipt.target.accountId),
+      source = new DrizzleAdultRemovalPurposeRepository(current().db, () => now),
+      before = await current()
+        .db.select()
+        .from(adultRemovalOperations)
+        .where(eq(adultRemovalOperations.id, receipt.operationId)),
+      facts = await source.read(request)
+    expect(facts.confirmation).toEqual({
+      ...receipt,
+      captureHash: f.draft.captureHash,
+      scopeHash: f.draft.scopeHash,
+      fencedAccountVersion: f.request.command.expectedAccountVersion + 1,
+    })
+    expect(facts.snapshotHash).toBe(sha256Hex(canonicalAdultRemovalPurpose(facts)))
+    expect(facts.checkedAt).toBe(now.toISOString())
+    expect(Date.parse(facts.validUntil) - Date.parse(facts.checkedAt)).toBe(2000)
+    expect(
+      await current()
+        .db.select()
+        .from(adultRemovalOperations)
+        .where(eq(adultRemovalOperations.id, receipt.operationId)),
+    ).toEqual(before)
+    for (const hidden of [
+      f.request.actor.sessionId,
+      f.request.actor.userId,
+      f.confirmation.command.reason,
+      'captureRecord',
+      'acceptance',
+      'scopeSnapshot',
+      'familyId',
+      'creatorAccountSnapshotId',
+    ])
+      expect(JSON.stringify(facts)).not.toContain(hidden)
+  })
+
+  test('fonte de propósito adulto não adota rascunho, outra operação ou alvo trocado', async () => {
+    const f = await removalConfirmationFixture(),
+      source = new DrizzleAdultRemovalPurposeRepository(current().db, () => now),
+      request = removalPurposeRequest(f.confirmation.command.operationId, f.draft.target.accountId)
+    expect((await source.read(request)).confirmation).toBeNull()
+    const receipt = await f.operations.confirm(f.confirmation)
+    expect((await source.read({ ...request, operationId: randomUUID() })).confirmation).toBeNull()
+    expect(
+      (
+        await source.read({
+          ...request,
+          target: { kind: 'adult_account', accountId: randomUUID() },
+        })
+      ).confirmation,
+    ).toBeNull()
+    expect((await source.read(request)).confirmation?.purposeHash).toBe(receipt.purposeHash)
+  })
+
+  test('fonte de propósito adulto conserva aceitação durável após perda das contas e expurgo do payload', async () => {
+    const accountId = await newUser(),
+      f = await removalConfirmationFixture(accountId),
+      receipt = await f.operations.confirm(f.confirmation),
+      request = removalPurposeRequest(receipt.operationId, accountId),
+      initial = await new DrizzleAdultRemovalPurposeRepository(current().db, () => now).read(
+        request,
+      )
+    await current()
+      .db.delete(users)
+      .where(inArray(users.id, [accountId, f.request.actor.userId]))
+    const time = now.getTime() + ADULT_REMOVAL_DRAFT_RETENTION_MS
+    await new DrizzleAdultRemovalCaseRepository(current().db, () => new Date(time)).purgeExpired({
+      operationId: randomUUID(),
+      limit: 200,
+    })
+    const after = await new DrizzleAdultRemovalPurposeRepository(
+      current().db,
+      () => new Date(time),
+    ).read(request)
+    expect(after.confirmation).toEqual(initial.confirmation)
+    expect(after.snapshotHash).toBe(initial.snapshotHash)
+    expect(after.confirmation?.confirmedAt).toBe(receipt.confirmedAt)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(adultRemovalCases)
+          .where(eq(adultRemovalCases.id, f.draft.id))
+      )[0]?.scopeSnapshot,
+    ).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(users)
+        .where(inArray(users.id, [accountId, f.request.actor.userId])),
+    ).toHaveLength(0)
+  })
+
+  test('fonte de propósito adulto trata corrupção como indisponível, nunca como ausência', async () => {
+    const f = await removalConfirmationFixture(),
+      receipt = await f.operations.confirm(f.confirmation),
+      request = removalPurposeRequest(receipt.operationId, receipt.target.accountId)
+    await current()
+      .sql`update auth.adult_removal_operations set confirmation_record=jsonb_set(confirmation_record,'{fencedAccountVersion}','999'::jsonb) where id=${receipt.operationId}::uuid`
+    expect(
+      await rejectionOf(() =>
+        new DrizzleAdultRemovalPurposeRepository(current().db, () => now).read(request),
+      ),
+    ).toBeInstanceOf(AdultRemovalPurposeUnavailableError)
+  })
+
+  test('fonte de propósito adulto limita janela desde antes daTX até depois da projeção', async () => {
+    const f = await removalConfirmationFixture(),
+      receipt = await f.operations.confirm(f.confirmation),
+      request = removalPurposeRequest(receipt.operationId, receipt.target.accountId)
+    let time = now.getTime(),
+      delta = 100
+    const db = observedDatabase((query) => {
+        if (query.startsWith('select') && query.includes('"confirmation_record"'))
+          time = now.getTime() + delta
+      }),
+      source = new DrizzleAdultRemovalPurposeRepository(db, () => new Date(time)),
+      facts = await source.read(request)
+    expect(facts.checkedAt).toBe(new Date(now.getTime() + 100).toISOString())
+    expect(facts.validUntil).toBe(new Date(now.getTime() + 2000).toISOString())
+    time = now.getTime()
+    delta = 2000
+    expect(await rejectionOf(() => source.read(request))).toBeInstanceOf(
+      AdultRemovalPurposeUnavailableError,
+    )
+    expect(
+      await rejectionOf(() =>
+        new DrizzleAdultRemovalPurposeRepository(current().db, () => new Date(Number.NaN)).read(
+          request,
+        ),
+      ),
+    ).toBeInstanceOf(AdultRemovalPurposeUnavailableError)
+    const entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      blocker = current().sql.begin(async (tx) => {
+        await tx`lock table auth.adult_removal_operations in access exclusive mode`
+        entered.resolve()
+        await release.promise
+      })
+    await entered.promise
+    let error: unknown
+    try {
+      error = await rejectionOf(() =>
+        new DrizzleAdultRemovalPurposeRepository(current().db, () => now).read(request),
+      )
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    expect(error).toBeInstanceOf(AdultRemovalPurposeUnavailableError)
+    expect(
+      (await new DrizzleAdultRemovalPurposeRepository(current().db, () => now).read(request))
+        .confirmation?.purposeHash,
+    ).toBe(receipt.purposeHash)
+  })
+
+  test('fonte de propósito adulto HTTP é privada e retorna apenas confirmação persistida real', async () => {
+    const f = await removalConfirmationFixture(),
+      receipt = await f.operations.confirm(f.confirmation),
+      request = removalPurposeRequest(receipt.operationId, receipt.target.accountId),
+      makeApp = (internalToken: string | undefined) =>
+        new Elysia()
+          .onError({ as: 'global' }, ({ code, error, set }) => {
+            const result = buildErrorResponse({
+              code,
+              error,
+              logger: createLogger({ level: 'error' }),
+            })
+            set.status = result.status
+            return result.body
+          })
+          .use(
+            adultRemovalPurposeRoutes({
+              internalToken,
+              service: new ReadAdultRemovalPurposeService(
+                new DrizzleAdultRemovalPurposeRepository(current().db, () => now),
+              ),
+            }),
+          ),
+      app = makeApp('purpose-private'),
+      headers = { 'content-type': 'application/json', 'x-internal-token': 'purpose-private' },
+      send = (body: unknown, additional: Record<string, string> = {}, target = app) =>
+        target.handle(
+          new Request('http://localhost/auth/internal/adult-removal-purpose', {
+            method: 'POST',
+            headers: { ...headers, ...additional },
+            body: JSON.stringify(body),
+          }),
+        )
+    const response = await send(request)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(AdultRemovalPurposeSchema.parse(await response.json()).confirmation?.purposeHash).toBe(
+      receipt.purposeHash,
+    )
+    const invalid: Record<string, string>[] = [
+      { authorization: 'Bearer browser' },
+      { 'x-auth-user-id': f.request.actor.userId },
+      { 'x-internal-token': 'wrong' },
+    ]
+    for (const extra of invalid) expect((await send(request, extra)).status).toBe(401)
+    expect((await send(request, {}, makeApp(undefined))).status).toBe(401)
+    expect((await send({ ...request, accepted: true })).status).toBe(400)
+    expect((await send({ ...request, profileIds: [randomUUID()] })).status).toBe(400)
+    await current()
+      .sql`update auth.adult_removal_operations set purpose_hash=${'0'.repeat(64)} where id=${receipt.operationId}::uuid`
+    expect((await send(request)).status).toBe(503)
   })
 
   test('inventário V2 separa adulto, perfis preservados, guarda, financeiro e vínculos mesmo com UUID igual', async () => {

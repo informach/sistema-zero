@@ -75,5 +75,10 @@ delta de credenciais revisado sem novo achado.
 A entrega anterior acc4f863e passou as quatro lanes de tipos46684401683,
 SQL46684401044, interfaces46684400778 e SSH46684400838. Review033 resolvida por
 essa evidência. Esta confirmação preparada precisa dos seus próprios checks.
+Em cac575502, SQL46689346978/interfaces46689346959 e tipos aprendizagem/financeiro
+passaram. Tipos identidade46689347432 falharam somente no teste com spread de
+account nullable: guard explícito aplicado sem cast (focoSQL1/13), review035
+pendente do novo check. A fonte privada seguinte está descrita em
+[fonte-proposito-remocao-adulta.md](fonte-proposito-remocao-adulta.md).
 P1-02,021001, V2 operacional, consumidores, UX, corte e gate do journal Members
 continuam abertos. Nenhuma confirmação real, purga ou operação em produção.

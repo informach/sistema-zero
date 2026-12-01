@@ -166,6 +166,15 @@ export async function assertP101(sut: ProbeP101) {
 
 ### P1-02 · Família durável, responsáveis e admissão por fonte
 
+**Execução fonte S2S 01/12/2026:** propósito adulto confirmado do ledger Auth,
+readonlyRR/lease2s/hash/tupleop-target/minimal/noSID-reason-childlist,
+DIprivadareal/tokenconfig. MembersgatewaypreparedSEM DIatéprodutorimplantado;
+semDDL/worker/purga/execução. SQL252/1306/HTTP140/563/Core+gateway20/104/reviewlimpo.
+Guia [fonte-proposito-remocao-adulta.md](../../implantacao/fase-1/fonte-proposito-remocao-adulta.md).
+Guard nullabletestconfirmação corrigido semcast, review035esperaCI. Authstaging
+actualaindad560, não presumirprodutoresnovos. P102/021001/peers/finalização/
+consumidores/UX/corte/journalgateabertos.
+
 **Execução seguinte 01/12/2026:** confirmação/cerca Auth preparada semDI/rotas/worker:
 operação imutável porcaso/alvo/noncecompleto, caseconfirmed+blockadult/version++
 atômicos, snapshotintegigual/ownSupadmin atual/guardatéfimmin2s-SID-TTL.

@@ -29,6 +29,7 @@ import type { AdultRemovalCaseService } from '../../application/internal/adult-r
 import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
 import type { ReadAdultRemovalPreflightService } from '../../application/internal/read-adult-removal-preflight.service'
+import type { ReadAdultRemovalPurposeService } from '../../application/internal/read-adult-removal-purpose.service'
 import type { ReadConversationDeliveryLifecycleService } from '../../application/internal/read-conversation-delivery-lifecycle.service'
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
@@ -62,6 +63,7 @@ import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
 import { adultRemovalCaseRoutes } from './routes/adult-removal-case.routes'
 import { adultRemovalPreflightRoutes } from './routes/adult-removal-preflight.routes'
+import { adultRemovalPurposeRoutes } from './routes/adult-removal-purpose.routes'
 import { ageQualificationRoutes, assuranceAdminRoutes } from './routes/assurance.routes'
 import { authRoutes } from './routes/auth.routes'
 import { browserRoutes } from './routes/browser.routes'
@@ -92,6 +94,7 @@ export interface HttpDeps {
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalCases?: AdultRemovalCaseService
+  adultRemovalPurpose?: ReadAdultRemovalPurposeService
   historyIdentityInspection?: InspectHistoryIdentitiesService
   guardianshipPolicies?: GuardianshipPolicyService
   assurance?: AssuranceService
@@ -298,6 +301,14 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.adultRemovalPurpose
+        ? adultRemovalPurposeRoutes({
+            service: deps.adultRemovalPurpose,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
     .use(
       deps.adultRemovalCases
         ? adultRemovalCaseRoutes({
