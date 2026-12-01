@@ -1,0 +1,55 @@
+{
+  "name": "Morada — assinatura R2 separada por origem",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/morada-cors-20261201"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "probe": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 12,
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "path": "operator",
+            "sparse-checkout": "ops/morada-cors"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "63db485727d292951e28558aabe705788960b3ce",
+            "path": "code"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "name": "Instalar dependências no executor remoto",
+          "run": "bun install --frozen-lockfile",
+          "working-directory": "code"
+        },
+        {
+          "name": "Conferir GET assinado e CORS das duas origens sem gravar objetos",
+          "run": "node ../operator/ops/morada-cors/probe.mjs",
+          "working-directory": "code",
+          "env": {
+            "MORADA_CORS_R2_AUTH": "${{ secrets.MORADA_CORS_R2_AUTH_20261201 }}"
+          }
+        }
+      ]
+    }
+  }
+}
