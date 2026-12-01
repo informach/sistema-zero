@@ -1,0 +1,94 @@
+{
+  "name": "Morada — catálogo exato e assets privados",
+  "on": {
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "morada-assets-20261201",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "assets": {
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 90,
+      "env": {
+        "CODE_DIR": "${{ github.workspace }}/sistema-zero",
+        "ARTES_3D_DIR": "${{ github.workspace }}/artes-3d",
+        "EVIDENCE_DIR": "${{ runner.temp }}/morada-evidence"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "path": "operator",
+            "sparse-checkout": "ops/morada-trofeus\n.github/workflows"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "2ef1fcd8857938b4a82e75e32626a77a91fc72fb",
+            "path": "sistema-zero"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "repository": "informach/artes-3d",
+            "ref": "3b870ed773f71399ddcf5796cb588453f18a47bb",
+            "path": "artes-3d",
+            "ssh-key": "${{ secrets.MORADA_ASSETS_SSH_20261201 }}",
+            "sparse-checkout": "biblioteca/moveis\nbiblioteca/construcao\nbiblioteca/bichos\nbiblioteca/cidade/fazenda\ncodigo/arte/moveis_base.py"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": 24
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "working-directory": "sistema-zero",
+          "run": "bun install --frozen-lockfile"
+        },
+        {
+          "name": "Reproduzir catálogo e arquivos no executor remoto",
+          "working-directory": "sistema-zero",
+          "run": "bun scripts/morada/migrar.ts"
+        },
+        {
+          "name": "Recusar qualquer diferença de catálogo antes do R2",
+          "run": "bun operator/ops/morada-trofeus/upload-assets.mjs --verify-only"
+        },
+        {
+          "name": "Completar os dois buckets privados e conferir leitura",
+          "env": {
+            "MORADA_R2_AUTH": "${{ secrets.MORADA_R2_AUTH_20261201 }}"
+          },
+          "run": "bun operator/ops/morada-trofeus/upload-assets.mjs"
+        },
+        {
+          "name": "Guardar provas sem arquivos privados",
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "morada-r2-${{ github.run_id }}",
+            "path": "${{ runner.temp }}/morada-evidence",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}

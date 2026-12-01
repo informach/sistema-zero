@@ -1,0 +1,38 @@
+{
+  "sourceCode": "2ef1fcd8857938b4a82e75e32626a77a91fc72fb",
+  "sourceArt": {
+    "commit": "3b870ed773f71399ddcf5796cb588453f18a47bb",
+    "generatedAt": "2026-12-01"
+  },
+  "expectedCatalogSha256": "ce7fa06ccdd919addd692a1b288fb654504251c5782f7a9b51e6a3f873c0c63d",
+  "files": 6693,
+  "pieces": 3106,
+  "uploadKeys": [
+    "models/2adad7f05e4e5dbd382c7f3a.glb",
+    "models/2c1ba00f319091e836f208b3.glb",
+    "models/35e3497e001491b0cc3747c0.glb",
+    "models/3cc8c794d7bb71365b9a5b7e.glb",
+    "models/89f91959cdc6b63b89bb5dd4.glb",
+    "models/9a61cb226519ba43ba3fab7e.glb",
+    "models/aef26982ba22fdbaf2c24bcc.glb",
+    "models/afb3271bf8710b5f2326abcc.glb",
+    "models/bcdcdf09c8e71528bb6401d7.glb",
+    "thumbs/a72134cac32a118b9a08e63a.webp"
+  ],
+  "changedPieces": [
+    "moveis/cadeiras/cadeirinha_infantil_verde",
+    "moveis/camas/cama_solteiro_classica_azul",
+    "moveis/escola/vitrine_trofeus",
+    "moveis/sofas/sofa_classico_dois_lugares_coral",
+    "construcao/porta_2m",
+    "cidade/fazenda/moldura_canteiro_vazia",
+    "trophy/trofeu-primeiro-jogo",
+    "trophy/trofeu-diploma",
+    "trophy/trofeu-chama",
+    "trophy/trofeu-medalha-mil",
+    "trophy/trofeu-foguete",
+    "trophy/trofeu-console",
+    "trophy/trofeu-estrela-do-mural",
+    "trophy/trofeu-oficina-completa"
+  ]
+}
