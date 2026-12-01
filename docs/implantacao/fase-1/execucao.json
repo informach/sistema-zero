@@ -163,6 +163,19 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "complete_lesson_publication_snapshot_prepared",
+          "sql": "96pass/0fail/465asserts",
+          "review": "reviews-026:1 resolved,0 pending; another block changed without structure revision RED0/1 to GREEN1/3; independent confirmation",
+          "scope": "Publication includes every active block id/revision/kind/order, no duplicates. FactsReader correlates server lesson order; SQL effect checks exact set under existing publication locks. No DDL, DI or operational data changes. Specific unavailable quiz block errors remain before general snapshot qualification."
+        },
+        {
+          "kind": "auth_sql_probe_lock_observation_corrected",
+          "ciFailure": "46590961183 SQL/Auth, test expected pg_locks witness but 100 immediate observations exhausted in40ms; other6 services success",
+          "sql": "185pass/0fail/865asserts; focused1pass/4asserts",
+          "review": "Independent read-only review clean",
+          "scope": "Test coordination only: observe actual advisory wait in owned database with1s monotonic deadline and condition polling; single finally releases and awaits holder/pending and drops trigger even after failed witness assertion. Production authority deadline and implementation unchanged. New CI required."
+        },
+        {
           "kind": "native_quiz_application_coordinator_prepared",
           "documentation": "docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md",
           "sql": "95pass/0fail/462asserts",

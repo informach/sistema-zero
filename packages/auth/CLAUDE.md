@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Prova SQL de expiração no estudo (01/12/2026)
+
+family-identity.test.ts observa a espera advisory real do trigger no banco
+descartável com prazo monotônico de1s e polling condicional. Não voltar ao loop
+de100SELECTs imediatos: CI7c60 falhou por esgotar observações em40ms antes de o
+writer chegar ao INSERT. Só avança relógio após witness; finally único sempre
+libera/aguarda holder+pending e remove trigger. Não ampliou prazo de autoridade
+nem mudou produção. Foco1/4, regressão185/865; revisão independente limpa.
+
+
 ## P1-02: verifiedActor de estudo (01/12/2026)
 
 O produtor learner-storage agora emite verifiedActor obrigatório junto ao scope,

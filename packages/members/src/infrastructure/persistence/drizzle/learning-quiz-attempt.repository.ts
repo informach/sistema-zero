@@ -55,7 +55,6 @@ export class DrizzleLearningQuizAttemptRepository implements LearningQuizAttempt
       command.lessonId,
       this.clock,
       async (tx, owner, at, course) => {
-        await assertLearningLessonPublication(tx, command.lessonId, course, expected)
         const [block] = await tx
           .select()
           .from(lessonBlocks)
@@ -66,6 +65,7 @@ export class DrizzleLearningQuizAttemptRepository implements LearningQuizAttempt
         if (!block || block.archivedAt || block.kind !== 'quiz' || block.content.kind !== 'quiz')
           throw new QuizBlockNotFoundError()
         if (block.contentRevision !== command.revision) throw new LearningConflictError()
+        await assertLearningLessonPublication(tx, command.lessonId, course, expected)
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`${owner.userId}:${command.blockId}`}, 0))`,
         )

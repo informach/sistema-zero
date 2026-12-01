@@ -485,7 +485,12 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       lessonId,
       sectionId,
       input,
-      publication: { courseId, modality: 'recorded' as const, structureRevision: revision },
+      publication: {
+        courseId,
+        modality: 'recorded' as const,
+        structureRevision: revision,
+        blocks: [],
+      },
     }
   }
 
@@ -1063,7 +1068,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         cooldownMs: QUIZ_RETRY_COOLDOWN_MS,
       }
     }
-    return { ...fixture, blockId, revision, command }
+    return {
+      ...fixture,
+      blockId,
+      revision,
+      command,
+      publication: {
+        ...fixture.publication,
+        blocks: [{ id: blockId, revision, kind: 'quiz', sortOrder: 0 }],
+      },
+    }
   }
 
   async function nativeQuizFixture(formative = false, prediction = false) {
@@ -2657,6 +2671,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         courseId: fixture.courseId,
         modality: 'recorded' as const,
         structureRevision: fixture.input.structureRevision,
+        blocks: [
+          { id: videoId, revision: 'a'.repeat(32), kind: 'video', sortOrder: 0 },
+          { id: materialId, revision: 'b'.repeat(32), kind: 'materials', sortOrder: 1 },
+          { id: activityId, revision: 'c'.repeat(32), kind: 'interactive', sortOrder: 2 },
+        ],
       },
     }
   }
@@ -2766,6 +2785,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     'unpublished',
     'moved',
     'course-draft',
+    'other-block',
   ] as const)('pipeline nativo recusa publicação alterada em %s entre a guarda e a escrita', async (change) => {
     const c = child(),
       fixture = await nativeActivityFixture(),
@@ -2807,6 +2827,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           .db.update(courses)
           .set({ status: 'draft' })
           .where(eq(courses.id, fixture.courseId))
+      if (change === 'other-block')
+        await current()
+          .db.update(lessonBlocks)
+          .set({ contentRevision: 'e'.repeat(32) })
+          .where(eq(lessonBlocks.id, fixture.videoId))
       if (change === 'structure')
         await current()
           .db.update(lessonStructures)

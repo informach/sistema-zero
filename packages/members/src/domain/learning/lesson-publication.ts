@@ -8,6 +8,20 @@ export const LearningLessonPublicationSchema = z
     courseId: IdentityUuidSchema,
     modality: z.enum(COURSE_MODALITIES),
     structureRevision: IdentityUuidSchema.nullable(),
+    blocks: z
+      .array(
+        z.strictObject({
+          id: IdentityUuidSchema,
+          revision: z.string().min(1),
+          kind: z.string().min(1),
+          sortOrder: z.number().int(),
+        }),
+      )
+      .refine(
+        (blocks) => new Set(blocks.map((block) => block.id)).size === blocks.length,
+        'Blocos duplicados na publicação.',
+      )
+      .readonly(),
   })
   .readonly()
 export type LearningLessonPublication = z.infer<typeof LearningLessonPublicationSchema>

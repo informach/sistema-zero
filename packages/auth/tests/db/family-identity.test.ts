@@ -1061,19 +1061,19 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       )
     try {
       let witnessed = false
-      for (let attempt = 0; attempt < 100 && !witnessed; attempt++) {
+      const waitUntil = performance.now() + 1000
+      while (!witnessed && performance.now() < waitUntil) {
         const [row] = await current().sql<{ waiting: boolean }[]>`
           select exists (select 1 from pg_locks where locktype = 'advisory'
+            and database = (select oid from pg_database where datname = current_database())
             and classid = 9427310 and objid = 1 and not granted) as waiting`
         witnessed = row?.waiting === true
+        if (!witnessed) await new Promise((resolve) => setTimeout(resolve, 5))
       }
       expect(witnessed).toBe(true)
       observedAt = new Date(Date.parse(authority.validUntil) + 1)
-    } finally {
       release.resolve()
       await holder
-    }
-    try {
       expect(await pending).toMatchObject({
         kind: 'rejected',
         error: { code: 'STUDY_AUTHORITY_UNAVAILABLE' },
@@ -1088,6 +1088,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
           .where(eq(studyGrants.profileId, home.profileId)),
       ).toHaveLength(0)
     } finally {
+      release.resolve()
+      await holder
+      await pending
       await current().sql.unsafe(`drop trigger ${tag} on auth.study_grants`)
       await current().sql.unsafe(`drop function auth.${tag}()`)
     }

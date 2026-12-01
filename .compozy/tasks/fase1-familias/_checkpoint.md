@@ -3,6 +3,25 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa: snapshot completo e prova SQL estabilizada.**
+Publicação agora exige também todos os blocos ativos (ID/revisão/tipo/ordem),
+sem duplicatas; leitor confere a ordem da aula do servidor. Corrida de outro
+bloco alterado sem mudar revisão da estrutura reproduzida RED0/1 e corrigida
+GREEN1/3. Review026 resolvido e confirmado, 1/1/0. SQL Members96/465 passou.
+Quiz mantém erro específico de bloco ausente/retirado antes do snapshot geral.
+7c60c117d publicado: tipos Members/identidade/financeiro aprovados; interfaces
+ainda ativas. SQL7c reprovou Auth apenas no witness da trava:100 consultas
+imediatas terminaram em40ms antes de observar INSERT. Teste agora observa
+condição real por deadline monotônico1s, filtro do banco e polling condicional;
+finally único sempre limpa holder/pending/trigger. Prazo real da autorização e
+produto NÃO alterados. Foco1/4 e regressão Auth185/865 passaram; review limpo.
+Demais6 serviços SQL7c aprovados. Publicar os deltas qualificados juntos para
+nova CI, sem Gateway/preferências/provider LOCAL. Nenhuma DDL nova ou DI.
+Próximo: coordenação nativa de conclusão/retomada, curso, entregas e demais
+consumidores; Auth verifiedActor READY ainda precisa confirmação antes de DI.
+021001 segue pendente até corte real. P1-01 continua única etapa concluída.
+
+
 **P1-02 ativa: coordenador nativo de quizzes preparado, sem DI.**
 LearnerQuizService usa contexto/aula/pedido capturados, corrige no servidor e
 passa publicação obrigatória ao writer. Recibo aceito é reconhecido antes do

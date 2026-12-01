@@ -14,6 +14,7 @@ import { withLearningStorageRead, withLearningStorageWrite } from './learning-st
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import { lockLessonStructureForLearning, readLessonStructure } from './lesson-structure'
 import {
+  activeLessonBlocks,
   courses,
   learningAttempts,
   lessonBlockProgress,
@@ -112,6 +113,29 @@ export async function assertLearningLessonPublication(
   if (!lesson?.published || lesson.archivedAt) throw new LessonNotFoundError()
   const structure = await readLessonStructure(tx, lessonId)
   if ((structure?.revision ?? null) !== expected.structureRevision)
+    throw new LearningConflictError()
+  const blocks = await tx
+    .select({
+      id: activeLessonBlocks.id,
+      revision: activeLessonBlocks.contentRevision,
+      kind: activeLessonBlocks.kind,
+      sortOrder: activeLessonBlocks.sortOrder,
+    })
+    .from(activeLessonBlocks)
+    .where(eq(activeLessonBlocks.lessonId, lessonId))
+  const expectedBlocks = new Map(expected.blocks.map((block) => [block.id, block]))
+  if (
+    blocks.length !== expectedBlocks.size ||
+    blocks.some((block) => {
+      const previous = expectedBlocks.get(block.id)
+      return (
+        !previous ||
+        previous.revision !== block.revision ||
+        previous.kind !== block.kind ||
+        previous.sortOrder !== block.sortOrder
+      )
+    })
+  )
     throw new LearningConflictError()
 }
 

@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: publicação inclui todos os blocos (01/12/2026)
+
+LearningLessonPublication exige conjunto completo de blocos ativos: ID, revisão,
+tipo e ordem. FactsReader confere a ordem do serverLesson; helper SQL compara
+o conjunto sob locks existentes. Não basta lesson_structures.revision: outro
+bloco pode ter mudado. Review026 resolvido com RED0/1→GREEN1/3, confirmação
+independente; SQL96/465. Quiz ausente/retirado mantém erro específico antes da
+checagem geral. Sem DDL/DI; não confundir snapshot com licença ou origem.
+
+
 ## P1-02: coordenação nativa de quizzes (01/12/2026, sem DI)
 
 LearnerQuizService mantém contexto/aula/pedido capturados e corrige no servidor.

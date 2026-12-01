@@ -67,10 +67,18 @@ usa o estado da cena persistido e conserva as respostas às perguntas anexas.
 
 As escritas nativas de atividades, navegação, materiais, seções e ações exigem
 também um snapshot de publicação obrigatório: curso, modalidade e revisão bruta
-da estrutura (nullable quando ainda não há estrutura armazenada). Sob os locks
+da estrutura (nullable quando ainda não há estrutura armazenada), além do
+conjunto completo de blocos ativos com ID, revisão, tipo e ordem. Sob os locks
 existentes, conferem novamente esses dados, o status acessível do curso e a
 publicação da aula. Um curso `archived` mantém a semântica existente de acesso
 legítimo. Não usa o snapshot de publicação como licença ou autoria histórica.
+
+O conjunto completo evita aceitar critérios calculados antes de alterar outro
+bloco da aula, mesmo quando a revisão da estrutura não muda. Essa corrida foi
+reproduzida em RED 0/1 e corrigida em GREEN 1/3, com confirmação independente no
+review 026. O leitor também confere a ordem contra a aula carregada no servidor.
+Regressão consolidada: 96 testes SQL e 465 asserções. Erros específicos de bloco
+de quiz ausente/retirado continuam sendo qualificados antes do snapshot geral.
 
 Isso impede que uma conferência feita na publicação anterior grave depois de
 mover a aula, alterar sua modalidade ou estrutura, retirar a aula ou devolver o

@@ -50,6 +50,7 @@ export class DrizzleLearningSectionFactsReader implements LearningSectionFactsRe
             id: lessonBlocks.id,
             revision: lessonBlocks.contentRevision,
             kind: lessonBlocks.kind,
+            sortOrder: lessonBlocks.sortOrder,
           })
           .from(lessonBlocks)
           .where(eq(lessonBlocks.lessonId, lesson.id))
@@ -62,7 +63,8 @@ export class DrizzleLearningSectionFactsReader implements LearningSectionFactsRe
             return (
               !previous ||
               previous.contentRevision !== block.revision ||
-              previous.kind !== block.kind
+              previous.kind !== block.kind ||
+              previous.sortOrder !== block.sortOrder
             )
           })
         )
@@ -113,6 +115,7 @@ export class DrizzleLearningSectionFactsReader implements LearningSectionFactsRe
             courseId: metadata.course.id,
             modality: metadata.course.modality,
             structureRevision: storedStructure?.revision ?? null,
+            blocks,
           },
           structure,
           lessonCompleted: completedAt !== null,
