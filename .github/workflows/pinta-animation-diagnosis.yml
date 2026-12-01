@@ -1,0 +1,69 @@
+{
+  "name": "Pinta — observar animação no toque",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/pinta-animation-diagnosis-20261201"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "reproduce": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 25,
+      "steps": [
+        {
+          "uses": "actions/checkout@v5"
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile"
+        },
+        {
+          "name": "Preparar fontes Ubuntu verificadas",
+          "run": "sudo \"$(command -v bun)\" --no-env-file scripts/ci/configure-ubuntu-apt.mjs"
+        },
+        {
+          "name": "Instalar Chromium",
+          "run": "bun x --no-install playwright install --with-deps chromium",
+          "working-directory": "packages/studio"
+        },
+        {
+          "name": "Adicionar observação sem alterar o runtime",
+          "run": "node ops/pinta-animation/diagnose.mjs"
+        },
+        {
+          "name": "Reproduzir o fluxo exato cinco vezes no toque",
+          "run": "bun run test:e2e:pinta-scenes --project=touch --grep=\"Phaser portátil renderiza\" --repeat-each=5",
+          "working-directory": "packages/studio"
+        },
+        {
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "pinta-animation-${{ github.run_id }}",
+            "path": "packages/studio/.cache/pinta-scenes-results",
+            "include-hidden-files": true,
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
