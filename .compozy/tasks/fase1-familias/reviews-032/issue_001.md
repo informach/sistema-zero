@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/members/src/infrastructure/persistence/drizzle/system-team-broadcast-counts.ts
 line: 27
 severity: medium
@@ -20,4 +20,4 @@ permite o row mapping sem cast ou índice genérico que enfraqueça o contrato.
 ## Triage
 
 - Decision: `VALID`
-- Notes: Alterado o DTO para type de objeto com os mesmos cinco campos. SQL26/106 aprovado; checagem de tipos corrigida aguardando GitHub.
+- Notes: Alterado o DTO para type de objeto com os mesmos cinco campos. SQL26/106 aprovado; Lane aprendizagem corrigida aprovada46668177516; SQL46668177226 aprovado. Interfaces ainda em execução; não é aprovação geral presumida.

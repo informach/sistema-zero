@@ -1,5 +1,23 @@
 # Checkpoint de execução — fase 1 inteira
 
+**P1-02 ativa: continuidade financeira do estudo corrigida e revisada.**
+Perda explícita do principal pelo agregado significa família recovery_pending/
+principalNULL, não custódia pendente do perfil. Predicado compartilhado Study/
+DeviceScope conserva guarda/SID/grant/aparelho reais/perfilactive-ready. Nenhum
+financeiro, consentimento, custódia ou licença alterado; B nãoépromovido.
+RED0/1 real seguidoGREEN4/37 e fullAuth212/1046, políticas10/44/fococódigo1/2;
+reviewindependente inicial/delta limpos. ProvaAuth após DELETE físico A somente
+emfixture, inclusive perfilUUIDigualA e aparelho cadastradoA/autorizadoB; JWT/
+refresh/storage origens preservadas, list/rename/renew/novoaparelho/códigoB;
+closed/recuperação nãofinanceira/revogação/arquivo/custódia pendente negados.
+SemDDL/DI/rota/flag; V2operacional/purgas externas/consumidores/UX/corte eP102/
+021001/gatejournal abertos. WIP antigo/P104 intactos. Review0322resolvidos: fix
+f3b758e98 passou aprendizagem/identidade/financeiro46668177516 eSQL46668177226,
+interfaces ainda emexecução. NovoAuth teráchecks próprios. Authdeployconsultado
+ainda d560SUCCESS97526526, semfontesnovasDirectory/Lifecycle ouestecódigo.
+Guia continuidade-recuperacao-financeira.md. Próximo consumidores/removalV2.
+
+
 **P1-02 ativa: corrigir qualificação estática das consultas antes de publicar Auth.**
 Run46666186985/b5f37137f falhou só aprendizagem/job142708647788: TS2344 no row SQL
 usando interface aberta e TS2783 no recipients duplicado da prévia. DTO agora é

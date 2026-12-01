@@ -62,3 +62,10 @@ GitHub. A implantação dos produtores novos de Auth e a formação comercial do
 público/licença/roteamento continuam pré-requisitos da composição pública.
 Não há envio real, backfill remoto, remoção V2 ou corte. P1-02 e021001 e o gate
 de promoção do journal Members continuam abertos.
+
+Qualificação posterior: b5f37137f passou SQL46666187912, mas a lane de tipos
+de aprendizagem46666186985 encontrou dois erros de tipagem registrados em
+review032. O fix isoladof3b758e98 conservou os cinco campos do DTO como type de
+objeto e removeu recipients duplicado da prévia. SQL26/106 local e
+SQL46668177226 remoto aprovados; aprendizagem, identidade e financeiro passaram
+46668177516. Interfaces ainda em execução na consulta. Review032: dois resolvidos.

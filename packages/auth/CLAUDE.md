@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: estudo durante recuperação financeira (01/12/2026)
+
+FamilyAccountAggregate.losePrincipal produz recovery_pending comprincipalNULL.
+familyStudyStatePredicate aceita active ou esseestadofinanceiro, sem alterar
+qualquer guarda/custódia/licença. deviceStudyCustodyPredicate e
+profileStudyCustodyPredicate substituem nomes antigos nos dois consumidores de
+Study; readDeviceScope usa mesma regra. Persistemperfilactive/ready, custódia
+family_account, aparelho/grant/SID reais e guarda atual organize_activities.
+Closed, recovery comprincipalnonnull, custódiapendente, arquivo e revogação
+continuamnegados. authorizeMember financeiro não muda; B não recebe autoridade financeira.
+RED0/1 após DELETE físico A emfixture; GREEN4/37, fullAuth212/1046, políticas10/44.
+IncluiperfilUUIDigualA e aparelho criadoA/autorizadoB, refresh/storage/proveniência,
+list/rename/renew/novoaparelho/código semfinanceiro. Reviewindependente inicial/
+delta limpos. SemDDL/rotas/DI/flags. DELETE/regularização apenasnobancodescartável:
+V2operacional/purgas/UX/corte e P102/021001 permanecemabertos. Guia
+`docs/implantacao/fase-1/continuidade-recuperacao-financeira.md`. Novocheckremoto
+nãoépresumido. FixMembers032 confirmado nalaneaprendizagem46668177516/SQL46668177226;
+interfacespendentesnaúltimaconsulta.
+
+
 ## P1-02: ciclo atual dos destinatários para jobs (01/12/2026)
 
 POST interno conversation-delivery-lifecycle temDIreal/tokenconfig obrigatório,

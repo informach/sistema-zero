@@ -47,10 +47,11 @@ import {
 } from './schema'
 import {
   deviceBindingPredicate,
-  deviceCustodyActivePredicate,
-  profileCustodyActivePredicate,
+  deviceStudyCustodyPredicate,
+  familyStudyStatePredicate,
   profileDelegationScope,
   profileDelegationValid,
+  profileStudyCustodyPredicate,
 } from './study-custody-state'
 import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
 
@@ -623,7 +624,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
           and(
             eq(studyDevices.tokenHash, deviceHash),
             gt(studyDevices.expiresAt, now),
-            deviceCustodyActivePredicate(),
+            deviceStudyCustodyPredicate(),
           ),
         )
         .for('update')
@@ -902,7 +903,7 @@ async function readStudyDevice(db: Pick<Database, 'select'>, deviceHash: string,
       and(
         eq(studyDevices.tokenHash, deviceHash),
         gt(studyDevices.expiresAt, now),
-        deviceCustodyActivePredicate(),
+        deviceStudyCustodyPredicate(),
         or(isNotNull(studyDevices.familyId), activeAccountPredicate()),
       ),
     )
@@ -929,7 +930,7 @@ async function activeProfile(
         eq(profiles.id, profileId),
         eq(profiles.status, 'active'),
         eq(profiles.admissionState, 'ready'),
-        profileCustodyActivePredicate(),
+        profileStudyCustodyPredicate(),
         activeAccountPredicate(),
       ),
     )
@@ -959,7 +960,7 @@ async function familyHasLiveGrant(tx: Transaction, deviceId: string, now: Date):
       and(
         eq(studyGrants.deviceId, deviceId),
         deviceBindingPredicate(),
-        deviceCustodyActivePredicate(),
+        deviceStudyCustodyPredicate(),
         isNull(studyGrants.revokedAt),
         gt(studyGrants.expiresAt, now),
         eq(profiles.status, 'active'),
@@ -1249,7 +1250,7 @@ async function readDeviceScope(
     const [family] = await tx
       .select({ id: familyAccounts.id })
       .from(familyAccounts)
-      .where(and(eq(familyAccounts.id, profile.familyId), eq(familyAccounts.state, 'active')))
+      .where(and(eq(familyAccounts.id, profile.familyId), familyStudyStatePredicate()))
       .limit(1)
     return family ? { familyId: profile.familyId } : null
   }

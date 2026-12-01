@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/members/src/infrastructure/persistence/drizzle/system-team-broadcast.repository.ts
 line: 232
 severity: medium
@@ -19,4 +19,4 @@ snapshot readonly do manifesto, evitando sobrescrita implícita.
 ## Triage
 
 - Decision: `VALID`
-- Notes: Removida a declaração duplicada; agregação compartilhada conserva a contagem real. SQL26/106 aprovado; checagem de tipos corrigida aguardando GitHub.
+- Notes: Removida a declaração duplicada; agregação compartilhada conserva a contagem real. SQL26/106 aprovado; Lane aprendizagem corrigida aprovada46668177516; SQL46668177226 aprovado. Interfaces ainda em execução; não é aprovação geral presumida.

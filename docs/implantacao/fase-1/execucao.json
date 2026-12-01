@@ -165,10 +165,19 @@
       "status": "in_progress",
       "evidence": [
         {
-          "kind": "native_broadcast_query_type_fix_pending_qualification",
+          "kind": "study_continuity_during_financial_principal_recovery",
+          "red": "0pass/1fail business failure: real B study recognition empty after explicit financial loss and physical A DELETE in owned local DB",
+          "sql": "212pass/0fail/1046asserts; new4/37; final code fixture narrowing focused1/2",
+          "unit": "study/guardianship policies10pass/0fail/44asserts",
+          "review": "Independent initial and equal-UUID/creator-device delta clean; scoped Biome/diff",
+          "guide": "docs/implantacao/fase-1/continuidade-recuperacao-financeira.md",
+          "scope": "Existing losePrincipal model distinguishes family financial recovery (recovery_pending/principalNULL) from profile custody recovery. Shared study predicate used by device/profile checks and readDeviceScope; preserves real own guardian/session/device/grant, active-ready family-custody profile and explicit organize_activities. No finance authority change, guardian promotion, custody/origin replacement, license or allowDeleted. Real Auth JWT/refresh/profile/private storage recognizes B after local physical A deletion, including child UUID equal A and device historically registered by A. Existing study management/new device/code work; closed/nonfinancial recovery/revocation/archive/profile custody pending remain denied. Fixture-only financial setup/DELETE is NOT operational V2 or external purge qualification. No DDL/newDI/routes. Members fix f3b758e98 learning/identity/finance types46668177516 and SQL46668177226 passed; interfaces still running. Review032 two resolved on failed lane confirmation. This Auth commit needs own remote checks/deployment; P1-02/021001/consumers/V2/UX/joint cutover and journal gate remain open."
+        },
+        {
+          "kind": "native_broadcast_query_type_fix_qualified",
           "failedRun": 46666186985,
           "failedJob": 142708647788,
-          "review": ".compozy/tasks/fase1-familias/reviews-032; two pending until corrected GitHub types",
+          "review": ".compozy/tasks/fase1-familias/reviews-032; two resolved; failed learning lane passed46668177516, identity/finance passed; interfaces still running",
           "focused": "SQL26pass/0fail/106asserts",
           "scope": "Closed object type preserves all five numeric count fields and satisfies SQL Record mapping without casts or generic index. Preview uses the shared recipients count once, removing duplicate overwrite. Prior b5 SQL46666187912 passed. Auth financial continuity is separate WIP: RED0/1 business failure, GREEN3/33, full211/1042 and unit10/44; no V2 remote claim. Publish type fix separately before Auth work; P1-02/021001 remain open."
         },

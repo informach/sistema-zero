@@ -61,6 +61,7 @@ import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { StudyAccessService } from '../../src/application/study-access/study-access.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import { GuardianVersionConflictError } from '../../src/domain/family/family.errors'
+import { FamilyAccountAggregate } from '../../src/domain/family/family-account'
 import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/family-identity-backfill'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
@@ -81,6 +82,7 @@ import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleHistoryIdentityInspectionRepository } from '../../src/infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
+import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
@@ -1919,6 +1921,301 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(profile?.familyId).toBe(home.family.id)
   })
 
+  test('recuperação financeira sem principal preserva estudo real de B após remoção física de A no banco isolado', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['read_progress', 'organize_activities']),
+      flow = await publicStudyServices(delegate.userId),
+      principalFlow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await principalFlow.service.create(principalFlow.claims, {
+      profileId: home.profileId,
+      label: 'Tablet cadastrado por A',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    const created = await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      label: 'Tablet de B',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    if (!('grant' in created) || !created.grant) throw new Error('Grant real ausente.')
+    const entered = await flow.service.enter({ deviceToken, profileId: home.profileId }),
+      before = await flow.issuer.verifyAccessToken(entered.tokens.accessToken)
+    expect(before).not.toBeNull()
+    const aggregate = FamilyAccountAggregate.restore(home.family)
+    aggregate.losePrincipal(home.principalId, new Date())
+    const recovered = aggregate.toSnapshot()
+    // Fixture-only setup of a legitimate financial loss. This is not the remote removal V2 protocol.
+    await current().db.transaction(async (tx) => {
+      await tx
+        .update(familyAccounts)
+        .set({
+          state: recovered.state,
+          principalUserId: recovered.principalUserId,
+          version: recovered.version,
+          updatedAt: new Date(recovered.updatedAt),
+        })
+        .where(eq(familyAccounts.id, home.family.id))
+      await tx.delete(users).where(eq(users.id, home.principalId))
+    })
+    expect(
+      await current().db.select().from(users).where(eq(users.id, home.principalId)),
+    ).toHaveLength(0)
+    expect(
+      (await flow.service.recognize(deviceToken)).profiles.map((profile) => profile.id),
+    ).toEqual([home.profileId])
+    const claims = await flow.issuer.verifyAccessToken(entered.tokens.accessToken)
+    expect(claims).not.toBeNull()
+    if (claims?.kids?.kind !== 'student') throw new Error('Sessão real de B não preservada.')
+    expect(await flow.ownProfile.execute(claims)).toMatchObject({ id: home.profileId })
+    const scope = await new DrizzleLearnerStorageRepository(current().db, () => new Date()).read({
+      userId: delegate.userId,
+      profileId: home.profileId,
+      sessionId: claims.kids.sessionId,
+    })
+    expect(scope).toMatchObject({
+      state: 'resolved',
+      identity: {
+        kind: 'learner_profile',
+        profileId: home.profileId,
+        creatorAccountSnapshotId: home.principalId,
+      },
+      verifiedActor: { actorId: delegate.userId, familyId: home.family.id },
+    })
+    const refresh = await flow.refresh.execute({ refreshToken: entered.tokens.refreshToken })
+    expect(await flow.issuer.verifyAccessToken(refresh.accessToken)).not.toBeNull()
+    const [profile] = await current()
+        .db.select()
+        .from(profiles)
+        .where(eq(profiles.id, home.profileId)),
+      [family] = await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.id, home.family.id)),
+      [guardian] = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, delegate.userId),
+          ),
+        )
+    expect(profile).toMatchObject({
+      accountUserId: home.principalId,
+      custodyKind: 'family_account',
+      familyId: home.family.id,
+      status: 'active',
+    })
+    expect(family).toMatchObject({ state: 'recovery_pending', principalUserId: null })
+    expect(guardian).toMatchObject({
+      role: 'companion',
+      state: 'active',
+      permissions: ['read_progress', 'organize_activities'],
+    })
+    expect(
+      await repository.authorizeMember(
+        home.family.id,
+        delegate.userId,
+        'manage_billing',
+        new Date(),
+      ),
+    ).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(familyMembers)
+        .where(
+          and(
+            eq(familyMembers.familyId, home.family.id),
+            eq(familyMembers.userId, delegate.userId),
+          ),
+        ),
+    ).toHaveLength(0)
+    const [device] = await current()
+      .db.select()
+      .from(studyDevices)
+      .where(eq(studyDevices.id, claims.kids.deviceId))
+    expect(device).toMatchObject({ accountUserId: home.principalId, familyId: home.family.id })
+    expect((await flow.service.list(flow.claims, home.profileId, deviceToken)).grants).toHaveLength(
+      1,
+    )
+    await flow.service.update(flow.claims, created.grant.id, {
+      action: 'rename',
+      label: 'Aparelho familiar preservado',
+    })
+    await flow.service.update(flow.claims, created.grant.id, { action: 'renew', durationDays: 7 })
+    const nextDevice = randomBytes(32).toString('base64url'),
+      next = await flow.service.create(flow.claims, {
+        profileId: home.profileId,
+        label: 'Novo aparelho de B',
+        durationDays: 7,
+        deviceToken: nextDevice,
+        mode: 'current',
+      })
+    expect('grant' in next).toBe(true)
+    expect(
+      (await flow.service.recognize(nextDevice)).profiles.map((profile) => profile.id),
+    ).toEqual([home.profileId])
+  })
+  test('recuperação financeira preserva criança com UUID igual ao adulto A fisicamente removido', async () => {
+    const principalId = await newUser(),
+      profileId = await legacyProfile(principalId, principalId),
+      family = await repository.preserveLegacyOwner(principalId, profileId, now)
+    if (!family) throw new Error('Família real ausente.')
+    const delegate = await companion(profileId, ['organize_activities']),
+      flow = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId,
+      label: 'Perfil com UUID legado',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    const entered = await flow.service.enter({ deviceToken, profileId }),
+      aggregate = FamilyAccountAggregate.restore(family)
+    aggregate.losePrincipal(principalId, new Date())
+    const snapshot = aggregate.toSnapshot()
+    await current().db.transaction(async (tx) => {
+      await tx
+        .update(familyAccounts)
+        .set({
+          state: snapshot.state,
+          principalUserId: null,
+          version: snapshot.version,
+          updatedAt: new Date(snapshot.updatedAt),
+        })
+        .where(eq(familyAccounts.id, family.id))
+      await tx.delete(users).where(eq(users.id, principalId))
+    })
+    const claims = await flow.issuer.verifyAccessToken(entered.tokens.accessToken)
+    expect(claims).toMatchObject({ sub: profileId, pfl: { accountId: delegate.userId } })
+    if (claims?.kids?.kind !== 'student') throw new Error('Sessão real ausente.')
+    expect(
+      await new DrizzleLearnerStorageRepository(current().db, () => new Date()).read({
+        userId: delegate.userId,
+        profileId,
+        sessionId: claims.kids.sessionId,
+      }),
+    ).toMatchObject({
+      state: 'resolved',
+      identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: principalId },
+    })
+    expect(await current().db.select().from(users).where(eq(users.id, profileId))).toHaveLength(0)
+    expect(
+      await current().db.select().from(profiles).where(eq(profiles.id, profileId)),
+    ).toHaveLength(1)
+  })
+  test('recuperação financeira permite código/aparelho por guarda atual, sem novo principal ou licença', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['organize_activities']),
+      flow = await publicStudyServices(delegate.userId),
+      aggregate = FamilyAccountAggregate.restore(home.family)
+    aggregate.losePrincipal(home.principalId, new Date())
+    const family = aggregate.toSnapshot()
+    await current()
+      .db.update(familyAccounts)
+      .set({
+        state: family.state,
+        principalUserId: null,
+        version: family.version,
+        updatedAt: new Date(family.updatedAt),
+      })
+      .where(eq(familyAccounts.id, home.family.id))
+    const issued = await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      label: 'Código para aparelho',
+      durationDays: 7,
+      mode: 'code',
+    })
+    if (!('code' in issued) || !issued.code) throw new Error('Código real ausente.')
+    const deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.redeem({ code: issued.code, deviceToken, ip: '127.0.0.1' })
+    const entered = await flow.service.enter({ deviceToken, profileId: home.profileId })
+    expect(await flow.issuer.verifyAccessToken(entered.tokens.accessToken)).toMatchObject({
+      sub: home.profileId,
+      pfl: { accountId: delegate.userId },
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyAccounts)
+          .where(eq(familyAccounts.id, home.family.id))
+      )[0]?.principalUserId,
+    ).toBeNull()
+  })
+  test('recuperação financeira não supera família fechada, pendência não financeira, guarda revogada, arquivo ou custódia pendente', async () => {
+    for (const blocked of [
+      'closed',
+      'non_financial_recovery',
+      'revoked_guardian',
+      'archived_profile',
+      'custody_pending',
+    ]) {
+      const home = await household(),
+        delegate = await companion(home.profileId, ['organize_activities']),
+        flow = await publicStudyServices(delegate.userId),
+        deviceToken = randomBytes(32).toString('base64url')
+      await flow.service.create(flow.claims, {
+        profileId: home.profileId,
+        label: 'Aparelho antes do bloqueio',
+        durationDays: 7,
+        deviceToken,
+        mode: 'current',
+      })
+      const entered = await flow.service.enter({ deviceToken, profileId: home.profileId }),
+        aggregate = FamilyAccountAggregate.restore(home.family)
+      aggregate.losePrincipal(home.principalId, new Date())
+      const family = aggregate.toSnapshot()
+      await current()
+        .db.update(familyAccounts)
+        .set({
+          state: blocked === 'closed' ? 'closed' : family.state,
+          principalUserId: blocked === 'non_financial_recovery' ? home.principalId : null,
+          version: family.version,
+          updatedAt: new Date(family.updatedAt),
+        })
+        .where(eq(familyAccounts.id, home.family.id))
+      if (blocked === 'revoked_guardian')
+        await current()
+          .db.update(profileGuardians)
+          .set({ state: 'revoked', endsAt: new Date(), authorizationVersion: 2 })
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, delegate.userId),
+            ),
+          )
+      if (blocked === 'archived_profile')
+        await current()
+          .db.update(profiles)
+          .set({ status: 'archived' })
+          .where(eq(profiles.id, home.profileId))
+      if (blocked === 'custody_pending')
+        await current()
+          .db.update(profiles)
+          .set({ custodyKind: 'recovery_pending', familyId: null, recoveryCaseId: randomUUID() })
+          .where(eq(profiles.id, home.profileId))
+      expect(await flow.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+      expect((await flow.service.recognize(deviceToken)).profiles).toEqual([])
+      expect(
+        await rejectionOf(() =>
+          flow.service.create(flow.claims, {
+            profileId: home.profileId,
+            label: 'Não pode autorizar',
+            durationDays: 7,
+            deviceToken: randomBytes(32).toString('base64url'),
+            mode: 'current',
+          }),
+        ),
+      ).toBeInstanceOf(StudyAccessRequiredError)
+    }
+  })
   test('estudo público não reconhece nem lista nomes depois de expirar a prova da guarda', async () => {
     const home = await household(),
       publicFlow = await publicStudyServices(home.principalId)

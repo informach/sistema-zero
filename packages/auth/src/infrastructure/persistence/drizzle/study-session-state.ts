@@ -6,9 +6,9 @@ import { profileHasGuardianHistory } from './guardian-authority-state'
 import { profiles, refreshTokenFamilies, studyDevices, studyGrants, users } from './schema'
 import {
   deviceBindingPredicate,
-  deviceCustodyActivePredicate,
-  profileCustodyActivePredicate,
+  deviceStudyCustodyPredicate,
   profileDelegationScope,
+  profileStudyCustodyPredicate,
 } from './study-custody-state'
 
 type ReadDb = Pick<Database, 'select'>
@@ -70,10 +70,10 @@ export async function readCurrentStudyAuthorization(
         eq(studyGrants.accountUserId, userId),
         eq(profiles.status, 'active'),
         eq(profiles.admissionState, 'ready'),
-        profileCustodyActivePredicate(),
+        profileStudyCustodyPredicate(),
         eq(studyDevices.id, claim.deviceId),
         deviceBindingPredicate(),
-        deviceCustodyActivePredicate(),
+        deviceStudyCustodyPredicate(),
         eq(studyDevices.activeSessionId, claim.sessionId),
         or(isNull(studyDevices.activeGrantId), eq(studyDevices.activeGrantId, claim.grantId)),
         gt(studyDevices.expiresAt, now),
