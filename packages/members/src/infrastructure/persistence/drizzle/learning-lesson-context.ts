@@ -103,13 +103,15 @@ export async function withLearningLessonWrite<T>(
     tx: Transaction,
     coordinates: ReturnType<typeof learningSubjectCoordinates>,
     at: Date,
+    course: Awaited<ReturnType<typeof readLessonCourse>>,
   ) => Promise<T>,
 ): Promise<T> {
   return withLearningStorageWrite(db, context, clock, async (tx, identity, at) => {
     await readLearningLessonSubject(tx, identity, lessonId)
-    assertLessonSubject(identity, await lockLessonCourse(tx, lessonId))
+    const course = await lockLessonCourse(tx, lessonId)
+    assertLessonSubject(identity, course)
     await assertFactProvenance(tx, learningSubjectCoordinates(identity), lessonId)
     await bindLearningLessonSubject(tx, identity, lessonId, at)
-    return work(tx, learningSubjectCoordinates(identity), at)
+    return work(tx, learningSubjectCoordinates(identity), at, course)
   })
 }

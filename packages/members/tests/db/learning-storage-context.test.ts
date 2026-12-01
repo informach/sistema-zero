@@ -23,6 +23,7 @@ import type { SaveLearningSectionProgress } from '../../src/domain/ports/learnin
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLearningActivityRepository } from '../../src/infrastructure/persistence/drizzle/learning-activity.repository'
+import { DrizzleLearningLessonStateRepository } from '../../src/infrastructure/persistence/drizzle/learning-lesson-state.repository'
 import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructure/persistence/drizzle/learning-section-progress.repository'
 import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
@@ -440,6 +441,236 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     }
     return { courseId, lessonId, sectionId, input }
   }
+
+  test('conclusão e retomada preservam sujeito e origem entre guardiões sem depender do login do criador', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      repo = new DrizzleLearningLessonStateRepository(current().db, clock),
+      next = withAnotherAuthorizer(c.scope)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    expect(await repo.read(c.scope, fixture.lessonId)).toEqual({
+      completedAt: null,
+      positionSeconds: null,
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(0)
+    await repo.savePosition(c.scope, fixture.lessonId, 72)
+    const completed = await Promise.all([
+      repo.complete(c.scope, fixture.lessonId),
+      repo.complete(next, fixture.lessonId),
+    ])
+    expect(completed.filter(Boolean)).toHaveLength(1)
+    await repo.savePosition(next, fixture.lessonId, 18)
+    expect(await repo.read(next, fixture.lessonId)).toEqual({
+      completedAt: clock(),
+      positionSeconds: 18,
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(lessonCompletions)
+        .where(eq(lessonCompletions.lessonId, fixture.lessonId)),
+    ).toMatchObject([{ userId: c.profileId, courseId: fixture.courseId, completedAt: clock() }])
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toMatchObject([{ subjectKind: 'learner_profile', creatorAccountSnapshotId: c.creator }])
+    expect(
+      await rejected(() =>
+        repo.read({ kind: 'adult_account', accountId: c.creator }, fixture.lessonId),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('estado da aula não mistura adulto e criança com mesmo UUID após mudar público do catálogo', async () => {
+    const c = child(true),
+      childLesson = await sectionFixture(),
+      adultLesson = await sectionFixture('adult'),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      repo = new DrizzleLearningLessonStateRepository(current().db, clock)
+    await repo.savePosition(c.scope, childLesson.lessonId, 12)
+    await repo.complete(c.scope, childLesson.lessonId)
+    await repo.savePosition(adult, adultLesson.lessonId, 45)
+    expect(await repo.read(adult, adultLesson.lessonId)).toEqual({
+      completedAt: null,
+      positionSeconds: 45,
+    })
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult' })
+      .where(eq(courses.id, childLesson.courseId))
+    expect(await rejected(() => repo.read(adult, childLesson.lessonId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(await rejected(() => repo.complete(adult, childLesson.lessonId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(await rejected(() => repo.savePosition(adult, childLesson.lessonId, 99))).toBeInstanceOf(
+      LearningConflictError,
+    )
+  })
+
+  test.each([
+    'completion',
+    'position',
+  ] as const)('fato antigo de %s sem classificação não é adotado pela nova porta', async (kind) => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      repo = new DrizzleLearningLessonStateRepository(current().db, clock)
+    const coordinates = {
+      id: randomUUID(),
+      userId: c.profileId,
+      lessonId: fixture.lessonId,
+      courseId: fixture.courseId,
+    }
+    if (kind === 'completion')
+      await current()
+        .db.insert(lessonCompletions)
+        .values({ ...coordinates, completedAt: clock() })
+    else
+      await current()
+        .db.insert(lessonProgress)
+        .values({ ...coordinates, positionSeconds: 17, updatedAt: clock() })
+    expect(await rejected(() => repo.read(c.scope, fixture.lessonId))).toBeInstanceOf(
+      LearningSubjectClassificationRequiredError,
+    )
+    expect(await rejected(() => repo.complete(c.scope, fixture.lessonId))).toBeInstanceOf(
+      LearningSubjectClassificationRequiredError,
+    )
+    expect(await rejected(() => repo.savePosition(c.scope, fixture.lessonId, 77))).toBeInstanceOf(
+      LearningSubjectClassificationRequiredError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('encerramento infantil recusa leitura, conclusão e posição sem encerrar adulto de UUID igual', async () => {
+    const c = child(true),
+      fixture = await sectionFixture(),
+      adultLesson = await sectionFixture('adult'),
+      repo = new DrizzleLearningLessonStateRepository(current().db, clock)
+    await repo.savePosition(c.scope, fixture.lessonId, 17)
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, c.profileId))
+    expect(await rejected(() => repo.read(c.scope, fixture.lessonId))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+    expect(await rejected(() => repo.complete(c.scope, fixture.lessonId))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+    expect(await rejected(() => repo.savePosition(c.scope, fixture.lessonId, 50))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+    expect(
+      await repo.complete({ kind: 'adult_account', accountId: c.profileId }, adultLesson.lessonId),
+    ).toBe(true)
+    expect(
+      await current()
+        .db.select()
+        .from(lessonCompletions)
+        .where(eq(lessonCompletions.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+  })
+
+  test('posição inválida não grava nem classifica o sujeito', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      repo = new DrizzleLearningLessonStateRepository(current().db, clock)
+    for (const value of [-1, 1.5, Number.NaN, Infinity, 2_147_483_648]) {
+      const failure = await rejected(() => repo.savePosition(c.scope, fixture.lessonId, value))
+      expect(failure).toBeInstanceOf(Error)
+      expect(failure).toHaveProperty('code', 'VALIDATION_ERROR')
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test.each([
+    'completion',
+    'position',
+  ] as const)('prazo vence no INSERT de %s e desfaz fato, namespace e materialização', async (kind) => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      table = kind === 'completion' ? 'lesson_completions' : 'lesson_progress',
+      lock = 'storage-test:lesson-state',
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleLearningLessonStateRepository(current().db, () => new Date(time))
+    await current().db.execute(
+      sql`create function members.test_block_lesson_state() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended(TG_ARGV[0],0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_lesson_state before insert on ${sql.identifier('members')}.${sql.identifier(table)} for each row execute function members.test_block_lesson_state('storage-test:lesson-state')`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${lock},0))`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() =>
+      kind === 'completion'
+        ? repo.complete(c.scope, fixture.lessonId)
+        : repo.savePosition(c.scope, fixture.lessonId, 66),
+    )
+    try {
+      await waitForWrite()
+      time = base + 2001
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_lesson_state on ${sql.identifier('members')}.${sql.identifier(table)}`,
+      )
+      await current().db.execute(sql`drop function members.test_block_lesson_state()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(lessonCompletions)
+        .where(eq(lessonCompletions.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(lessonProgress)
+        .where(eq(lessonProgress.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
 
   async function activityFixture(audience: 'kids' | 'adult' = 'kids') {
     const fixture = await sectionFixture(audience),

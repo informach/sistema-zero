@@ -1,10 +1,10 @@
-import { randomUUID } from 'node:crypto'
 import { and, count, desc, eq, inArray, isNull, max } from 'drizzle-orm'
 import type {
   ProgressRepository,
   RecentLessonActivity,
 } from '../../../domain/ports/progress-repository.port'
 import type { Database } from './db'
+import { recordLessonCompletion } from './lesson-state-store'
 import { courses, lessonCompletions, lessons } from './schema'
 
 export class DrizzleProgressRepository implements ProgressRepository {
@@ -16,12 +16,7 @@ export class DrizzleProgressRepository implements ProgressRepository {
     courseId: string,
     now: Date,
   ): Promise<boolean> {
-    const inserted = await this.db
-      .insert(lessonCompletions)
-      .values({ id: randomUUID(), userId, lessonId, courseId, completedAt: now })
-      .onConflictDoNothing({ target: [lessonCompletions.userId, lessonCompletions.lessonId] })
-      .returning({ id: lessonCompletions.id })
-    return inserted.length > 0
+    return recordLessonCompletion(this.db, userId, lessonId, courseId, now)
   }
 
   async countCompleted(userId: string, courseId: string): Promise<number> {

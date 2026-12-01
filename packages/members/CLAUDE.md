@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+
+## P1-02: conclusão e retomada por sujeito (01/12/2026, preparadas)
+
+LearningLessonStateRepository exige contexto+aula, sem DI. O helper entrega o
+curso bloqueado, sem courseId/pagador/horário escolhidos pelo consumidor. Read
+usa o mesmo snapshot para conclusão e posição. Retry mantém primeira conclusão;
+posição pode retroceder e exige inteiro não negativo no limite PostgreSQL.
+lesson-state-store compartilha SQL com os dois repositórios legados, sem alterar
+os seus contratos. Binding188/lifecycle/prazo final protegem também esses fatos
+sem coluna accountId; não adota fatos sem classificação. SQL36/156, vídeo legado
+1/9 e regressão17/28 aprovados. Revisão independente limpa; nenhuma DDL nova.
+Não confundir com licença ou critérios de conclusão. Leitores de curso, quiz,
+consumidores,021001 e restanteP102 continuam abertos.
+
 ## P1-02: ator atestado no scope de estudo (01/12/2026)
 
 Core exige verifiedActor readonly e correlacionado no scope Auth. O consumidor

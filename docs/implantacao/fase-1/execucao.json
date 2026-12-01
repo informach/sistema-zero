@@ -163,6 +163,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "learning_lesson_state_by_subject_prepared",
+          "sql": "36pass/0fail/156asserts",
+          "legacyVideoSql": "1pass/0fail/9asserts",
+          "regression": "17pass/0fail/28asserts",
+          "review": "Independent read-only review clean; no empty round022.",
+          "scope": "Completion and playback require explicit Auth storage context and derive course from locked catalogue. Immutable namespace/provenance, lifecycle and final deadline; simultaneous completion retries preserve original timestamp. Shared SQL primitives preserve legacy behavior. No DI, migration or activation. Course reports, quizzes and consumer conversion still open, including021001."
+        },
+        {
           "kind": "current_verified_study_actor_from_auth_prepared",
           "core": "13pass/0fail/17asserts",
           "authFamilySql": "46pass/0fail/173asserts",

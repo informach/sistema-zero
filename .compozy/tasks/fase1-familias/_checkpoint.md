@@ -2,6 +2,21 @@
 
 ## Diretriz atual: execução sequencial
 
+
+**P1-02 continua ativa. Conclusão/retomada por sujeito preparadas, sem DI.**
+LearningLessonStateRepository exige contexto+aula, deriva curso travado e usa
+binding188, lifecycle e prazo até pósSQL. Retry concorrente preserva primeira
+conclusão; posição aceita recuo e valida inteiro PostgreSQL. Primitivas comuns
+com legado, sem nova DDL. SQL36/156; vídeo legado1/9; regressão17/28. Revisão
+independente limpa, sem022. Cutover local/Gateway continuam FORA;021001 aberto.
+Próximo: quizzes e integração do pipeline com mesma janela/proveniência,
+leitores e licença separados. Não concluirP102 nem avançarP103.
+
+98e1967cf publicado: ator real Auth/Core. SQL7 e interfaces GitHub aprovados;
+tipos46570533774 ainda ativos na última consulta. Globala75246566274583 ativo,
+98global46570533697pending. Nenhum rollout novo confirmado. As notas de WIP
+abaixo descrevem o bloco98 já publicado; não repetí-lo nem inventar ator.
+
 **WIP atual: verifiedActor real junto ao scope Auth, sem consumidor composto.**
 Core exige ator readonly kindlearner/IDs/perfil/versãocorrelacionados. Auth produz
 de readCurrentStudentSession/StudyAuthorization existentes: ator/SID atuais,

@@ -147,3 +147,29 @@ LOCAL ainda não publicada e não aprova o cutover pendente. Revisão independen
 somente leitura sem novo achado; nenhum review022 vazio criado. Não há nova
 migration:0188 publicada em a75227070 permanece imutável. Tipos14 e SQL7 desse
 commit passaram no GitHub; o novo delta ainda precisa de seus próprios checks.
+
+
+## Conclusão da aula e retomada do vídeo
+
+LearningLessonStateRepository exige contexto e aula para ler conclusão/posição,
+concluir e salvar posição. Não aceita identificadores de pagador, autor atual ou
+curso nem timestamp fornecido pelo consumidor. O curso é resolvido e travado
+pelo helper de aula; as primitivas SQL são compartilhadas com ProgressRepository
+e VideoPositionRepository legados. Não há nova migração ou DI neste bloco.
+
+A primeira conclusão é idempotente, com timestamp preservado inclusive em duas
+requisições simultâneas de guardiões distintos. A posição pode retroceder e deve
+ser inteira, não negativa e suportada pelo PostgreSQL. O curso salvo é snapshot:
+a extração preserva a semântica anterior e não reescreve fatos ao editar catálogo.
+
+Read não cria binding. A namespace histórica, a proveniência Auth, lifecycle e
+janela final são conferidos pelo helper comum. Quaisquer fatos antigos sem
+classificação exigem regularização, sem adoção implícita. Vencimento no INSERT
+de conclusão ou posição desfaz também binding e materialização canônica.
+
+SQL36/156 aprovado, incluindo continuidade com login do criador cercado, troca
+de autorizador, retry concorrente, UUID compartilhado, alteração de público,
+encerramento infantil e prazo durante INSERT. O cenário de vídeo legado passou
+1/9; regressão de progresso/HTTP passou17/28. Revisão independente sem achados.
+Essas provas não substituem remoção física adultaV2, decisão de licença, critérios
+da aula, relatórios por curso, integração de consumidores ou fechamentoP1-02.
