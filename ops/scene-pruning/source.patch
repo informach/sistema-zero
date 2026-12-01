@@ -87777,7 +87777,7 @@ index 14b8173f1..bbfb01d7f 100644
    })
    try {
 diff --git a/packages/admin/tests/scene-once-vs-always-authoring.test.tsx b/packages/admin/tests/scene-once-vs-always-authoring.test.tsx
-index 8a26b517b..8ce46c896 100644
+index 8a26b517b..e1c1499fe 100644
 --- a/packages/admin/tests/scene-once-vs-always-authoring.test.tsx
 +++ b/packages/admin/tests/scene-once-vs-always-authoring.test.tsx
 @@ -67,12 +67,7 @@ test('o editor oferece os gestos novos para preparar cada cena', () => {
@@ -87793,7 +87793,7 @@ index 8a26b517b..8ce46c896 100644
    }
    for (const [scene, types] of Object.entries(required) as [SceneId, SceneAction['type'][]][]) {
      const offered = sceneActionChoices(scene).map((choice) => choice.value.type)
-@@ -80,13 +75,13 @@ test('o editor oferece os gestos novos para preparar cada cena', () => {
+@@ -80,13 +75,16 @@ test('o editor oferece os gestos novos para preparar cada cena', () => {
    }
    const html = renderToStaticMarkup(
      <SceneActionEditor
@@ -87806,8 +87806,11 @@ index 8a26b517b..8ce46c896 100644
    )
 -  expect(html).toContain('value="16"')
 -  expect(html).toContain('Desenhos por segundo')
-+  expect(html).toContain('value="45"')
-+  expect(html).toContain('Proteção')
++  const container = document.createElement('div')
++  container.innerHTML = html
++  const select = container.querySelector('select')
++  expect(select?.value).toBe('shield:45')
++  expect(select?.selectedOptions[0]?.textContent).toBe('Proteção por 45 quadros')
  })
  
  test('o professor escolhe os casos de sorteio e nascimento do Desafio', async () => {
@@ -104570,18 +104573,22 @@ index 107837466..d88beb191 100644
    const tempoDoPasso = sceneStepSeconds(scene)
    const nomeDoPasso = sceneStepLabel(scene)
 diff --git a/packages/member-shell/src/components/scene-jeito-folha-quadros.tsx b/packages/member-shell/src/components/scene-jeito-folha-quadros.tsx
-index e5920c409..85c9afe11 100644
+index e5920c409..0f6b77ef6 100644
 --- a/packages/member-shell/src/components/scene-jeito-folha-quadros.tsx
 +++ b/packages/member-shell/src/components/scene-jeito-folha-quadros.tsx
-@@ -20,7 +20,7 @@ import {
+@@ -20,11 +20,11 @@ import {
  import { useEffect, useState } from 'react'
  import { SceneButton } from './exploration-stage'
  import { FundoDoCenario } from './scene-arte'
 -import { FolhaDaNave } from './scene-atelie-stages'
-+import { FolhaDaNave } from './scene-folha-da-nave'
  import { Escolha } from './scene-bench'
  import { type Palco, SceneCanvas, Texto } from './scene-canvas'
  import { useSceneCenario } from './scene-cenario-context'
+ import { ActorFigure } from './scene-figures'
++import { FolhaDaNave } from './scene-folha-da-nave'
+ 
+ /**
+  * ⭐ O palco da folha de quadros da nave (`jeito-folha-quadros`, Aula 6 de O Jogo do Meu Jeito,
 @@ -36,7 +36,7 @@ import { ActorFigure } from './scene-figures'
   * do herói), a imagem simples espremida ou o quadro da folha esticado no tamanho da nave, como o
   * Estúdio desenha. A caixa de colisão (75%) aparece por cima quando a criança a mostra.
@@ -104592,31 +104599,36 @@ index e5920c409..85c9afe11 100644
   * ⚠️ A animação troca os quadros no palco (um intervalo no navegador): o motor só guarda a chave e a
   * velocidade, e no servidor (e no `renderToStaticMarkup`) o quadro na tela é o primeiro.
 diff --git a/packages/member-shell/src/components/scene-jeito-pixel-grade.tsx b/packages/member-shell/src/components/scene-jeito-pixel-grade.tsx
-index fb251570b..158fdf5c2 100644
+index fb251570b..072e87c8a 100644
 --- a/packages/member-shell/src/components/scene-jeito-pixel-grade.tsx
 +++ b/packages/member-shell/src/components/scene-jeito-pixel-grade.tsx
-@@ -15,7 +15,7 @@ import {
+@@ -15,9 +15,9 @@ import {
  } from '@sistemazero/core/learning/scene'
  import { SceneButton } from './exploration-stage'
  import { FundoDoCenario } from './scene-arte'
 -import { FolhaDaNave } from './scene-atelie-stages'
-+import { FolhaDaNave } from './scene-folha-da-nave'
  import { SceneCanvas, Texto, usePalco } from './scene-canvas'
  import { useSceneCenario } from './scene-cenario-context'
++import { FolhaDaNave } from './scene-folha-da-nave'
  import { useQuebra } from './scene-jeito-partida'
+ 
+ /**
 diff --git a/packages/member-shell/src/components/scene-jeito-quadros.tsx b/packages/member-shell/src/components/scene-jeito-quadros.tsx
-index 9ebc053c0..830ddc7a3 100644
+index 9ebc053c0..7129b6bcb 100644
 --- a/packages/member-shell/src/components/scene-jeito-quadros.tsx
 +++ b/packages/member-shell/src/components/scene-jeito-quadros.tsx
-@@ -15,7 +15,7 @@ import {
+@@ -15,10 +15,10 @@ import {
  import { useEffect, useState } from 'react'
  import { SceneButton } from './exploration-stage'
  import { FundoDoCenario } from './scene-arte'
 -import { FolhaDaNave } from './scene-atelie-stages'
-+import { FolhaDaNave } from './scene-folha-da-nave'
  import { Escolha } from './scene-bench'
  import { SceneCanvas, Texto } from './scene-canvas'
  import { useSceneCenario } from './scene-cenario-context'
++import { FolhaDaNave } from './scene-folha-da-nave'
+ 
+ /**
+  * ⭐ O palco dos quadros da animação (`jeito-quadros`, Aula 3 de O Jogo do Meu Jeito, 29/11/2026),
 diff --git a/packages/member-shell/src/components/scene-lesson-controls.tsx b/packages/member-shell/src/components/scene-lesson-controls.tsx
 index 1adfaa65e..ac68c1717 100644
 --- a/packages/member-shell/src/components/scene-lesson-controls.tsx
