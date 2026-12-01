@@ -1,5 +1,13 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — acompanhamento da admissão recupera consultas indisponíveis.**
+044002 corrigida com loop serial cancelável, backoff2–30s, validação do
+perfil, descarte tardio e retry manual; estados de ação/sucesso encerram.
+RED reproduziu consulta única após503; GREEN5/16 junto das fontes paginadas,
+review independente limpo. Mantida identidade Parent e sem POST/novo nonce.
+044001/003/004 e aceite P1-02 continuam abertos; UI ainda exige browser e
+tipos do novo SHA. Nenhuma oferta, remoção ou produção ativada.
+
 **01/12 — integração adulta V2 revisada, execução não qualificada.**
 d76ecc37a publica a recuperação financeira c94a557fd e integra1f8a58afb/
 63663f979 com gate explícito default-off: credenciais não ativam remoção.

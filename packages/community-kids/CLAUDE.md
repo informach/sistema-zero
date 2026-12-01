@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Acompanhamento da admissão familiar
+
+family-admission-poll faz consultas seriais privadas, backoff2–30s após erro,
+abort/descarta resposta tardia e valida perfil/contrato. Para em needs_action,
+admitted ou cancelled; retry manual aborta acompanhamento anterior. Não faz
+POST nem cria nonce. UI usa ParentShell/ações existentes. Testes5/16, review
+independente limpo;044002 resolvida, recuperação durável/seleção de família/
+retomada pela causa continuam abertas. Sem aceite de browser ou implantação.
+
 ## Montar o quarto: o ensaio no navegador (01/12/2026)
 
 As telas e as regras moram no member-shell (seção "Quarto: montar o quarto"). Aqui fica

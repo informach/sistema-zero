@@ -16,6 +16,7 @@ import { ParentShell } from '../../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../../_components/parent-ui'
 import { childHref } from '../../parent-routes'
 import { GuardianFeedback, guardianErrorCode } from '../../responsaveis/guardian-ui'
+import { admissionNeedsFollowUp, pollFamilyAdmission } from './family-admission-poll'
 import { collectFamilyProfileSources } from './family-profile-sources'
 
 type Family = { id: string; version: number; state: string; principalUserId: string | null }
@@ -65,6 +66,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
     [sending, setSending] = useState(false),
     [prepared, setPrepared] = useState<FamilyProfilePreparation | null>(null),
     [admission, setAdmission] = useState<FamilyAdmissionView | null>(null),
+    [pollRetry, setPollRetry] = useState(0),
     requestId = useRef(newId()),
     ids = { name: useId(), nickname: useId(), birth: useId(), text: useId() },
     loginHref = `/login/responsavel?next=${encodeURIComponent('/pais/familia/nova')}`
@@ -108,30 +110,24 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
 
   // Acompanha a admissão até um estado em que a família decide ou já pode entrar.
   useEffect(() => {
-    if (!prepared || admission?.state === 'admitted' || admission?.state === 'cancelled') return
-    if (admission?.state === 'needs_action') return
+    if (!prepared || !admissionNeedsFollowUp(admission?.state)) return
     const controller = new AbortController()
-    const timer = window.setTimeout(
-      async () => {
-        try {
-          setAdmission(
-            await apiGet<FamilyAdmissionView>(
-              `/api/parents/children/${prepared.profileId}/admissao`,
-              undefined,
-              { signal: controller.signal },
-            ),
-          )
-        } catch (cause) {
-          if (!controller.signal.aborted) setError(guardianErrorCode(cause))
-        }
+    if (pollRetry > 0) setError(null)
+    void pollFamilyAdmission({
+      profileId: prepared.profileId,
+      signal: controller.signal,
+      read: (signal) =>
+        apiGet<unknown>(`/api/parents/children/${prepared.profileId}/admissao`, undefined, {
+          signal,
+        }),
+      onAdmission: (view) => {
+        setAdmission(view)
+        setError(null)
       },
-      admission ? 2000 : 0,
-    )
-    return () => {
-      controller.abort()
-      window.clearTimeout(timer)
-    }
-  }, [prepared, admission])
+      onUnavailable: (cause) => setError(guardianErrorCode(cause)),
+    })
+    return () => controller.abort()
+  }, [prepared, admission?.state, pollRetry])
 
   // Um pedido novo só quando o conteúdo muda: repetir após uma resposta perdida usa a mesma chave.
   const touch =
@@ -236,6 +232,15 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
           <p role="status" aria-live="polite" className="text-[1.0625rem]">
             {admission ? STATE_TEXT[admission.state] : STATE_TEXT.pending}
           </p>
+          {error && admissionNeedsFollowUp(admission?.state) ? (
+            <button
+              type="button"
+              className={SECONDARY_ACTION}
+              onClick={() => setPollRetry((value) => value + 1)}
+            >
+              Consultar o acesso novamente
+            </button>
+          ) : null}
           {admission?.state === 'needs_action' ? (
             <ul className="flex flex-col gap-2">
               {sources
