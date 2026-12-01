@@ -809,6 +809,22 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       expect(new Date(String(window!.ends_at)).toISOString()).toBe(
         new Date(manual[0]!.endsAt).toISOString(),
       )
+      const model = (
+        await new DrizzleEntitlementAccessReader(members.db, f.grant.userId).readMany(
+          [visitor.id],
+          new Date(at),
+        )
+      ).get(visitor.id)
+      expect(model?.resolution).toEqual({
+        status: 'active',
+        authority: 'manual',
+        evaluatedAt: at,
+        window: {
+          startsAt: new Date(manual[0]!.startsAt).toISOString(),
+          endsAt: new Date(manual[0]!.endsAt).toISOString(),
+        },
+      })
+      expect(model?.expiresAt).toEqual(new Date(manual[0]!.endsAt))
     })
 
     test('the real HMAC route commits financial access despite an old generic delivery marker', async () => {

@@ -25,6 +25,7 @@ import type { FinancialSourceScope } from '../../../members/src/domain/ports/fin
 import { lockBillingAccount } from '../../../members/src/infrastructure/persistence/drizzle/billing-owner-lock'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleEntitlementAccessReader } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-access.reader'
 import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
 import { entitlementAdminActions } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin-schema'
 import { DrizzleFinancialRefreshCoordination } from '../../../members/src/infrastructure/persistence/drizzle/financial-refresh-coordination.repository'
@@ -1548,6 +1549,30 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
       (w) => w.status === 'inactive' && !w.active && w.starts_at === null && w.ends_at === null,
     ),
   ).toBe(true)
+  const reader = new DrizzleEntitlementAccessReader(connection.db, first.accountId),
+    course = await reader.resolveCourse('studio-0', new Date())
+  expect(course.status).toBe('active')
+  if (course.status !== 'active') throw new Error('Actual paid course must remain active')
+  expect(course.window).toEqual({
+    startsAt: '2026-11-29T10:00:00.000Z',
+    endsAt: '2028-05-29T10:00:00.000Z',
+  })
+  expect(course.entitlement.toSnapshot().sourceId).toBe(first.source.id)
+  expect(course.entitlement.expiresAt?.toISOString()).toBe('2027-05-29T10:00:00.000Z')
+  expect(course.entitlement.resolution).toMatchObject({
+    status: 'active',
+    window: { endsAt: '2027-05-29T10:00:00.000Z' },
+  })
+  const continuation = await reader.resolveCourse('studio-0', new Date('2027-11-29T10:00:00.000Z'))
+  expect(continuation.status).toBe('active')
+  if (continuation.status !== 'active')
+    throw new Error('Future paid continuation must reopen at its actual start')
+  expect(continuation.entitlement.toSnapshot().sourceId).toBe(third.source.id)
+  expect(continuation.window).toEqual(course.window)
+  expect(await reader.resolveCourse('studio-0', new Date('2028-05-29T10:00:00.000Z'))).toEqual({
+    status: 'inactive',
+    reason: 'outside-current-window',
+  })
 })
 
 test('grant, financial inbox and hosting projection share one transaction with rollback of the rights epoch and outbox', async () => {
@@ -1931,6 +1956,11 @@ test('all 128 frozen products normalize and project without truncation inside th
     const sources = await scope.normalizeRights()
     return { sources, policy: await scope.hosting.project(executionBinding(f.accountId)) }
   })
+  const elapsedFromObservation = Date.now() - Date.parse(f.input.observation.observedAt)
+  expect(elapsedFromObservation).toBeLessThan(15000)
+  console.info(
+    `financial-capacity: 128 products committed ${elapsedFromObservation}ms after the original observation`,
+  )
   expect(result.value?.sources.hosting).toHaveLength(128)
   expect(result.value?.policy.individual.allowed).toBe(true)
   expect(result.value?.policy.multiplayer.allowed).toBe(false)
@@ -1940,7 +1970,7 @@ test('all 128 frozen products normalize and project without truncation inside th
   const [count] = await rig.db
     .sql`select count(*)::int as total from members.studio_hosting_source_heads where account_id=${f.accountId}`
   expect(count?.total).toBe(128)
-})
+}, 20_000)
 
 test('a financial transaction cannot project another account using its acquired billing lock', async () => {
   const f = await fixture()

@@ -8,6 +8,7 @@ import { GrantEntitlementService } from '../../../members/src/application/grant-
 import { PrepareFinancialPurchaseService } from '../../../members/src/application/grant-entitlement/prepare-financial-purchase.service'
 import { ReceiveFinancialPurchaseService } from '../../../members/src/application/grant-entitlement/receive-financial-purchase.service'
 import { captureEntitlementCoursePolicyDependency } from '../../../members/src/domain/entitlement/course-access-policy'
+import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
 import { captureEntitlementAccessDefinition } from '../../../members/src/domain/entitlement/entitlement-access-definition'
 import {
   assertEntitlementAccessReconciliation,
@@ -96,9 +97,25 @@ async function rejected(operation: Promise<unknown>) {
   }
   throw new Error('Expected rejection')
 }
-async function fixture(paidAt = new Date(Date.now() - 100)) {
+async function fixture(
+  paidAt = new Date(Date.now() - 100),
+  ownerId?: string,
+  masterType?: 'all_courses' | 'all_kids_courses',
+) {
   const grant = financialPurchaseGrantFixture(),
     consumerId = 'actual-money-owner'
+  if (ownerId) grant.userId = ownerId
+  if (masterType) {
+    for (const fulfillment of [
+      grant.purchaseFulfillment,
+      grant.financialPurchase.commercial.purchaseFulfillment,
+    ]) {
+      const item = fulfillment.items[0]
+      if (!item?.fulfillment) throw new Error('Actual original fulfillment is missing')
+      item.fulfillment.accessType = masterType
+      delete item.fulfillment.courseRef
+    }
+  }
   const payments = new DrizzlePaymentRepository(money.db),
     journal = new DrizzleFinancialSourceJournal(money.db)
   const payment = PaymentAggregate.create({
@@ -155,7 +172,7 @@ async function fixture(paidAt = new Date(Date.now() - 100)) {
   const [row] = await members.db
     .select()
     .from(entitlements)
-    .where(eq(entitlements.userId, grant.userId))
+    .where(eq(entitlements.sourceId, source.id))
   const [financial] = await members.db
     .select()
     .from(financialEntitlementSourceHeads)
@@ -280,6 +297,37 @@ async function reconciliation(id: string) {
   })
 }
 
+function independentReceipt(userId: string, name = 'Concessão manual histórica') {
+  const id = randomUUID(),
+    productId = randomUUID(),
+    now = new Date()
+  return EntitlementAggregate.grant({
+    id,
+    userId,
+    productId,
+    productKind: 'course',
+    accessType: 'course',
+    courseRef: 'historical-manual-course',
+    offerId: null,
+    sourceKind: 'manual',
+    sourceId: 'manual',
+    grantedAt: now,
+    idempotencyKey: `manual:${userId}:${productId}`,
+    snapshot: {
+      offerId: 'manual',
+      offerSlug: 'manual',
+      productId,
+      sku: 'manual',
+      name,
+      kind: 'course',
+      accessType: 'course',
+      courseRef: 'historical-manual-course',
+      fulfillment: null,
+      resolvedAt: now.toISOString(),
+    },
+  })
+}
+
 async function accessAt(owner: string, id: string, at: string) {
   const [result] = await rig.db.sql`select w.*,
     members.projected_entitlement_access_active(${owner}::uuid,${id}::uuid,${at}::timestamptz) as active
@@ -318,6 +366,61 @@ test('the projection reader scopes the owner and follows durable current proofs 
     ends_at: f.captured.definition.intervals[0]!.endsAt,
     reason: null,
   })
+  const reader = new DrizzleEntitlementAccessReader(members.db, f.row.userId),
+    absent = randomUUID(),
+    models = await reader.readMany([f.row.id, absent], new Date(at)),
+    model = models.get(f.row.id)
+  expect(models.size).toBe(2)
+  expect(models.get(absent)).toBeNull()
+  expect(model?.resolution).toEqual({
+    status: 'active',
+    evaluatedAt: at,
+    authority: 'licensed',
+    window: f.captured.definition.intervals[0]!,
+  })
+  expect(model?.toSnapshot()).toMatchObject({
+    id: f.row.id,
+    status: f.row.status,
+    expiresAt: f.row.expiresAt,
+  })
+  expect(model?.isActiveAt(new Date(at))).toBe(true)
+  expect(
+    (
+      await new DrizzleEntitlementAccessReader(members.db, randomUUID()).readMany(
+        [f.row.id],
+        new Date(at),
+      )
+    ).get(f.row.id),
+  ).toBeNull()
+  const ended = (
+    await reader.readMany([f.row.id], new Date(f.captured.definition.intervals[0]!.endsAt!))
+  ).get(f.row.id)
+  expect(ended?.resolution.status).toBe('inactive')
+  expect(ended?.status).toBe('active')
+  expect(ended?.isActiveAt(new Date(at))).toBe(false)
+  const course = await reader.resolveCourse(f.row.courseRef!, new Date(at))
+  expect(course.status).toBe('active')
+  if (course.status !== 'active') throw new Error('Actual course must be proved active')
+  expect(course.entitlement.id).toBe(f.row.id)
+  expect(course.window).toEqual(f.captured.definition.intervals[0]!)
+  expect(Object.isFrozen(course)).toBe(true)
+  expect(Object.isFrozen(course.window)).toBe(true)
+  expect(await reader.resolveCourse('another-course', new Date(at))).toEqual({
+    status: 'inactive',
+    reason: 'no-course-entitlement',
+  })
+  expect(
+    await new DrizzleEntitlementAccessReader(members.db, randomUUID()).resolveCourse(
+      f.row.courseRef!,
+      new Date(at),
+    ),
+  ).toEqual({ status: 'inactive', reason: 'no-course-entitlement' })
+  expect(
+    await reader.resolveCourse(
+      f.row.courseRef!,
+      new Date(f.captured.definition.intervals[0]!.endsAt!),
+    ),
+  ).toEqual({ status: 'inactive', reason: 'outside-current-window' })
   expect(
     await accessAt(f.row.userId, f.row.id, f.captured.definition.intervals[0]!.endsAt!),
   ).toMatchObject({ status: 'inactive', active: false, starts_at: null, ends_at: null })
@@ -383,6 +486,21 @@ test('the projection reader never falls back to a physically active receipt thro
     starts_at: null,
     ends_at: null,
   })
+  const reviewed = (
+    await new DrizzleEntitlementAccessReader(members.db, f.row.userId).readMany(
+      [f.row.id],
+      new Date(Date.now() + 1000),
+    )
+  ).get(f.row.id)
+  expect(reviewed?.resolution.status).toBe('review')
+  expect(reviewed?.status).toBe('active')
+  expect(reviewed?.isActiveAt(new Date())).toBe(false)
+  expect(
+    await new DrizzleEntitlementAccessReader(members.db, f.row.userId).resolveCourse(
+      f.row.courseRef!,
+      new Date(Date.now() + 1000),
+    ),
+  ).toEqual({ status: 'review', reason: 'course-access-proof-unavailable' })
   await f.write()
   await rig.db
     .sql`insert into members.account_deletion_fences(account_id,created_at) values(${f.row.userId},clock_timestamp())`
@@ -401,6 +519,59 @@ test('the projection reader never falls back to a physically active receipt thro
     starts_at: null,
     ends_at: null,
   })
+  const deleted = (
+    await new DrizzleEntitlementAccessReader(members.db, f.row.userId).readMany(
+      [f.row.id],
+      new Date(),
+    )
+  ).get(f.row.id)
+  expect(deleted?.resolution).toMatchObject({ status: 'inactive', reason: 'account-deleted' })
+  expect(
+    await new DrizzleEntitlementAccessReader(members.db, f.row.userId).resolveCourse(
+      f.row.courseRef!,
+      new Date(),
+    ),
+  ).toEqual({ status: 'inactive', reason: 'account-deleted' })
+})
+
+test('one unavailable purchase cannot erase a separate current proof for the same course and account', async () => {
+  const first = await fixture(),
+    second = await fixture(new Date(Date.now() - 100), first.row.userId),
+    review = reviewInput(second)
+  await second.write(members, review.proposal, [review.definition])
+  const course = await new DrizzleEntitlementAccessReader(
+    members.db,
+    first.row.userId,
+  ).resolveCourse(first.row.courseRef!, new Date(Date.now() + 1000))
+  expect(course.status).toBe('active')
+  if (course.status !== 'active')
+    throw new Error('Independent actual purchase must remain available')
+  expect(course.entitlement.id).toBe(first.row.id)
+  expect(course.window).toEqual(first.captured.definition.intervals[0]!)
+})
+
+test.each([
+  'all_courses',
+  'all_kids_courses',
+] as const)('a real purchased master %s covers only the selected audience and never substitutes a missing direct course', async (masterType) => {
+  const f = await fixture(undefined, undefined, masterType),
+    reader = new DrizzleEntitlementAccessReader(members.db, f.row.userId),
+    at = new Date(Date.now() + 1000),
+    opposite = masterType === 'all_courses' ? 'all_kids_courses' : 'all_courses'
+  expect(await reader.resolveCourse('course-without-a-direct-purchase', at)).toEqual({
+    status: 'inactive',
+    reason: 'no-course-entitlement',
+  })
+  expect(
+    await reader.resolveCourse('course-without-a-direct-purchase', at, { masterType: opposite }),
+  ).toEqual({ status: 'inactive', reason: 'no-course-entitlement' })
+  const matched = await reader.resolveCourse('course-without-a-direct-purchase', at, { masterType })
+  expect(matched.status).toBe('active')
+  if (matched.status !== 'active')
+    throw new Error('The actual matching master must cover its audience')
+  expect(matched.entitlement.id).toBe(f.row.id)
+  expect(matched.entitlement.accessType).toBe(masterType)
+  expect(matched.entitlement.courseRef).toBeNull()
 })
 
 test('bounded access metadata stays scoped, detached and immutable and cannot renew the financial observation', async () => {
@@ -451,12 +622,104 @@ test('access metadata preflight rejects an oversized set, aliases, invalid ident
     [['not-an-identity'], new Date()],
     [[f.row.id], new Date(NaN)],
     [[f.row.id], new Date(Date.UTC(10000, 0, 1))],
-  ] as const)
+  ] as const) {
     expect(await rejected(reader.readMetadata(ids, at))).toMatchObject({
       code: 'ENTITLEMENT_ACCESS_UNAVAILABLE',
     })
+    expect(await rejected(reader.readMany(ids, at))).toMatchObject({
+      code: 'ENTITLEMENT_ACCESS_UNAVAILABLE',
+    })
+  }
   expect(() => new DrizzleEntitlementAccessReader(members.db, 'unknown')).toThrow()
   expect((await reader.readMetadata([], new Date())).size).toBe(0)
+  expect((await reader.readMany([], new Date())).size).toBe(0)
+})
+
+test('original manual receipts remain explicit review until their historical authority is qualified', async () => {
+  const owner = randomUUID(),
+    item = independentReceipt(owner),
+    repository = new DrizzleEntitlementRepository(members.db)
+  expect(await repository.save(item)).toBe(true)
+  const reader = new DrizzleEntitlementAccessReader(members.db, owner),
+    at = new Date(Date.now() + 1000),
+    model = (await reader.readMany([item.id], at)).get(item.id)
+  expect(model?.status).toBe('active')
+  expect(model?.resolution).toEqual({
+    status: 'review',
+    evaluatedAt: at.toISOString(),
+    reason: 'original-authority-required',
+  })
+  expect(model?.isActiveAt(at)).toBe(false)
+  expect(await reader.resolveCourse('historical-manual-course', at)).toEqual({
+    status: 'review',
+    reason: 'course-access-proof-unavailable',
+  })
+})
+
+test('one excessive original body and an excessive aggregate refuse the whole bounded read', async () => {
+  const owner = randomUUID(),
+    repository = new DrizzleEntitlementRepository(members.db),
+    large = independentReceipt(owner, 'x'.repeat(300 * 1024)),
+    reader = new DrizzleEntitlementAccessReader(members.db, owner)
+  expect(await repository.save(large)).toBe(true)
+  expect(await rejected(reader.readMany([large.id], new Date()))).toMatchObject({
+    code: 'ENTITLEMENT_ACCESS_UNAVAILABLE',
+  })
+  const items = Array.from({ length: 260 }, () => independentReceipt(owner, 'x'.repeat(64 * 1024)))
+  expect(await repository.saveMany(items)).toBe(true)
+  expect(
+    await rejected(
+      reader.readMany(
+        items.map((item) => item.id),
+        new Date(),
+      ),
+    ),
+  ).toMatchObject({ code: 'ENTITLEMENT_ACCESS_UNAVAILABLE' })
+}, 30_000)
+
+test('a resource exceeding 4096 owned candidates is review before qualifying or truncating any receipt', async () => {
+  const owner = randomUUID(),
+    repository = new DrizzleEntitlementRepository(members.db),
+    items = Array.from({ length: 4097 }, () => independentReceipt(owner))
+  expect(await repository.saveMany(items)).toBe(true)
+  const started = performance.now(),
+    result = await new DrizzleEntitlementAccessReader(members.db, owner).resolveCourse(
+      'historical-manual-course',
+      new Date(),
+    )
+  expect(result).toEqual({ status: 'review', reason: 'course-access-budget' })
+  console.info(
+    `access-resource: excessive 4097-candidate set refused in ${Math.round(performance.now() - started)}ms`,
+  )
+}, 60_000)
+
+test('course scope and clock are captured and invalid scopes cannot broaden a requested master', async () => {
+  const f = await fixture(),
+    reader = new DrizzleEntitlementAccessReader(members.db, f.row.userId),
+    at = new Date(Date.now() + 1000),
+    ids = [f.row.id],
+    expectedAt = at.toISOString(),
+    pending = reader.readMany(ids, at)
+  ids[0] = randomUUID()
+  at.setTime(0)
+  const result = (await pending).get(f.row.id)
+  expect(result?.resolution).toMatchObject({ status: 'active', evaluatedAt: expectedAt })
+  for (const scope of ['', 'x'.repeat(4097), 'course\0suffix'])
+    expect(await rejected(reader.resolveCourse(scope, new Date()))).toMatchObject({
+      code: 'ENTITLEMENT_ACCESS_UNAVAILABLE',
+    })
+  expect(await rejected(reader.resolveCourse('studio', new Date(NaN)))).toMatchObject({
+    code: 'ENTITLEMENT_ACCESS_UNAVAILABLE',
+  })
+  const [invalid] = await rig.db
+    .sql`select * from members.resolve_projected_course_access(${f.row.userId}::uuid,'studio','community',${new Date().toISOString()}::timestamptz)`
+  expect(invalid).toMatchObject({
+    status: 'review',
+    primary_entitlement_id: null,
+    starts_at: null,
+    ends_at: null,
+    reason: 'invalid-course-access-scope',
+  })
 })
 
 test('the complete 4096-row metadata budget preserves known missing results and one owned proof without materializing financial snapshots', async () => {

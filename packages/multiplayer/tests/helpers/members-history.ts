@@ -4,7 +4,7 @@ import type { Sql } from 'postgres'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 
 /** Explicitly reviewed owner history; unexpected additions still fail before replay. */
-export const REVIEWED_MEMBERS_MIGRATION_COUNT = 208
+export const REVIEWED_MEMBERS_MIGRATION_COUNT = 209
 
 /** Replays the real owner history in disposable SQL. Historical enum additions need commits. */
 export async function applyMembersHistory(client: Sql, beforeHosting = false) {
@@ -17,23 +17,42 @@ export async function applyMembersHistory(client: Sql, beforeHosting = false) {
   })
   if (files.length !== REVIEWED_MEMBERS_MIGRATION_COUNT)
     throw new Error('Revisar a base de migrações Members antes de atualizar o ensaio MP-09.')
-  for (const [position, file] of files.entries()) {
-    if (beforeHosting && position === 181) break
+  const verifyPrefix = (applied: { hash: string; created_at: string }[]) => {
+    for (let i = 0; i < applied.length; i++)
+      if (
+        applied[i]!.hash !== files[i]?.hash ||
+        Number(applied[i]!.created_at) !== files[i]?.folderMillis
+      )
+        throw new Error('Journal de ensaio Members divergente.')
+    return applied.length
+  }
+  // Every file used to open one transaction per historical migration even when the database
+  // was already current. Verify the complete prefix once; only missing migrations need replay.
+  const appliedCount = await client.begin(async (tx) => {
+    await tx`set local lock_timeout='1500ms'`
+    await tx`set local statement_timeout='5000ms'`
+    await tx`select pg_advisory_xact_lock(hashtextextended('mp.test.members-history.v1',0))`
+    await tx`create schema if not exists drizzle`
+    await tx`create table if not exists drizzle.members_migrations(id serial primary key,hash text not null,created_at bigint not null)`
+    return verifyPrefix(
+      await tx<
+        { hash: string; created_at: string }[]
+      >`select hash,created_at from drizzle.members_migrations order by id limit ${files.length + 1}`,
+    )
+  })
+  const targetCount = beforeHosting ? 181 : files.length
+  for (let position = appliedCount; position < targetCount; position++) {
+    const file = files[position]!
     await client.begin(async (tx) => {
       await tx`set local lock_timeout='1500ms'`
       await tx`set local statement_timeout='5000ms'`
       await tx`select pg_advisory_xact_lock(hashtextextended('mp.test.members-history.v1',0))`
-      await tx`create schema if not exists drizzle`
-      await tx`create table if not exists drizzle.members_migrations(id serial primary key,hash text not null,created_at bigint not null)`
       const applied = await tx<
         { hash: string; created_at: string }[]
-      >`select hash,created_at from drizzle.members_migrations order by id`
-      for (let i = 0; i < applied.length; i++)
-        if (
-          applied[i]!.hash !== files[i]?.hash ||
-          Number(applied[i]!.created_at) !== files[i]?.folderMillis
-        )
-          throw new Error('Journal de ensaio Members divergente.')
+      >`select hash,created_at from drizzle.members_migrations order by id limit ${files.length + 1}`
+      // A concurrent caller may have advanced the journal after the initial verification.
+      // Recheck its exact prefix under the same transaction lock before applying a missing entry.
+      verifyPrefix(applied)
       if (position < applied.length) return
       if (position !== applied.length) throw new Error('Lacuna no journal de ensaio Members.')
       for (const statement of file.sql) if (statement.trim()) await tx.unsafe(statement)

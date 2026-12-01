@@ -106,6 +106,14 @@ Cada MP é uma unidade revisável que pode conter commits menores. As caixas int
 
 Os comandos marcados como **novos** são scripts a criar pela tarefa indicada, com contrato de saída definido. Não são apresentados como ferramentas já disponíveis. `MP_TEST_DATABASE_URL` e `MP_TEST_REDIS_URL` devem apontar a instâncias descartáveis verificadas por um guard; o runner remove `DATABASE_URL` herdada e recusa host real antes de chamar testes dos pacotes. O guard cobre também os testes antigos que usam `DATABASE_URL` como fallback.
 
+### Execução e validação em paralelo, decisão de 01/12
+
+A dona autorizou avançar em trabalho independente enquanto uma validação está em execução. Revisão continua obrigatória para concluir cada etapa; iniciar uma frente independente não transforma uma dependência pendente em concluída. A MP-29 foi reservada para uma segunda sessão em worktree própria. Esta frente mantém acessos, financeiro e infraestrutura.
+
+Durante a implementação, rodar formatação e testes diretamente afetados. Consolidar regressões SQL e tipos dos consumidores no fechamento de um lote de comportamento completo, evitando repetir suítes amplas a cada helper. Repetir verificação ampla quando uma mudança, falha ou dúvida nova justificar. Não iniciar dois compiladores pesados com grafos quase iguais como padrão: Members e testes Multiplayer compartilham 4.216 arquivos na medição local. Usar a validação que cobre a alteração durante o ciclo e conferir o projeto completo relevante no fechamento.
+
+Registrar o resultado da validação contra os arquivos que ela efetivamente conferiu. Não editar os mesmos arquivos durante sua validação nem interpretar um processo ainda rodando como aprovação. Enquanto isso, avançar no próximo trabalho sem dependência de aprovação pendente, incluindo implementação em arquivos independentes, levantamento de consumidores e revisão do lote seguinte. O preparo do banco verifica o histórico já aplicado em uma transação; somente migrations ausentes percorrem o replay, conservando hashes, commits separados de enum e a proteção contra concorrência.
+
 ## 6. Marcos de integração da versão completa
 
 | Marco | Prova para encerrar | Ainda não é conclusão do produto |

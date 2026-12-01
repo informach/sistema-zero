@@ -1,12 +1,20 @@
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { sql } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import { z } from 'zod'
 import { EntitlementAccessUnavailableError } from '../../../domain/entitlement/entitlement-access-definition'
+import { EntitlementReadModel } from '../../../domain/entitlement/entitlement-read-model'
+import type {
+  CourseEntitlementReadDecision,
+  EntitlementAccessReadPort,
+} from '../../../domain/ports/entitlement-access-read.port'
 import type { MembersDatabaseExecutor } from './db'
+import { entitlements } from './schema'
 
 export const ENTITLEMENT_ACCESS_READ_LIMIT = 4096
 const METADATA_BYTES = 4 * 1024 * 1024,
+  READ_MODEL_BYTES = 16 * 1024 * 1024,
   hash = z
     .string()
     .regex(/^[a-f0-9]{64}$/)
@@ -49,8 +57,100 @@ const rowSchema = z
 
 export type StoredEntitlementAccessProof = Readonly<z.infer<typeof rowSchema>>
 
-/** Current metadata only. A flag is not a window, and unregistered never means authorized legacy. */
-export class DrizzleEntitlementAccessReader {
+const windowSchema = z
+  .strictObject({
+    classification: z.enum(['missing', 'invalid', 'terminal', 'unregistered', 'financial']),
+    status: z.enum(['active', 'inactive', 'review']),
+    authority: z.enum(['licensed', 'manual', 'licensed-and-manual']).nullable(),
+    starts_at: z.iso.datetime({ offset: true }).max(40).nullable(),
+    ends_at: z.iso.datetime({ offset: true }).max(40).nullable(),
+    reason: z
+      .string()
+      .regex(/^[a-z][a-z0-9-]{0,199}$/)
+      .nullable(),
+  })
+  .superRefine((value, ctx) => {
+    const active = value.status === 'active'
+    if (
+      active
+        ? value.classification !== 'financial' ||
+          value.authority === null ||
+          value.starts_at === null ||
+          value.reason !== null
+        : value.authority !== null ||
+          value.starts_at !== null ||
+          value.ends_at !== null ||
+          value.reason === null ||
+          (['missing', 'terminal'].includes(value.classification)
+            ? value.status !== 'inactive'
+            : value.classification !== 'financial' && value.status !== 'review')
+    )
+      ctx.addIssue({ code: 'custom', message: 'Janela de acesso inconsistente.' })
+  })
+
+const courseWindowSchema = z
+  .strictObject({
+    status: z.enum(['active', 'inactive', 'review']),
+    primary_entitlement_id: IdentityUuidSchema.nullable(),
+    starts_at: z.iso.datetime({ offset: true }).max(40).nullable(),
+    ends_at: z.iso.datetime({ offset: true }).max(40).nullable(),
+    reason: z
+      .string()
+      .regex(/^[a-z][a-z0-9-]{0,199}$/)
+      .nullable(),
+  })
+  .superRefine((value, ctx) => {
+    if (
+      value.status === 'active'
+        ? value.primary_entitlement_id === null || value.starts_at === null || value.reason !== null
+        : value.primary_entitlement_id !== null ||
+          value.starts_at !== null ||
+          value.ends_at !== null ||
+          value.reason === null
+    )
+      ctx.addIssue({ code: 'custom', message: 'Decisão do curso inconsistente.' })
+  })
+
+function captureModel(original: typeof entitlements.$inferSelect, rawDecision: unknown, at: Date) {
+  const decision = windowSchema.safeParse(rawDecision)
+  if (!decision.success || decision.data.classification === 'missing')
+    throw new EntitlementAccessUnavailableError()
+  const value = decision.data,
+    resolution =
+      value.status === 'active'
+        ? {
+            status: value.status,
+            evaluatedAt: at.toISOString(),
+            authority: value.authority,
+            window: { startsAt: value.starts_at, endsAt: value.ends_at },
+          }
+        : { status: value.status, evaluatedAt: at.toISOString(), reason: value.reason }
+  return EntitlementReadModel.capture(original, resolution)
+}
+
+function captureRequest(rawIds: readonly string[], now: Date) {
+  if (rawIds.length > ENTITLEMENT_ACCESS_READ_LIMIT) throw new EntitlementAccessUnavailableError()
+  const ids = rawIds
+      .map((value) => {
+        const id = IdentityUuidSchema.safeParse(value)
+        if (!id.success) throw new EntitlementAccessUnavailableError()
+        return id.data.toLowerCase()
+      })
+      .sort(),
+    requested = new Set(ids),
+    at = new Date(now.getTime())
+  if (
+    requested.size !== ids.length ||
+    !Number.isFinite(at.getTime()) ||
+    at.getUTCFullYear() < 100 ||
+    at.getUTCFullYear() > 9999
+  )
+    throw new EntitlementAccessUnavailableError()
+  return { ids, requested, at }
+}
+
+/** Current proofs and immutable read models. Unregistered never means authorized legacy. */
+export class DrizzleEntitlementAccessReader implements EntitlementAccessReadPort {
   private readonly accountId: string
   constructor(
     private readonly db: MembersDatabaseExecutor,
@@ -66,23 +166,7 @@ export class DrizzleEntitlementAccessReader {
     rawIds: readonly string[],
     now: Date,
   ): Promise<ReadonlyMap<string, StoredEntitlementAccessProof>> {
-    if (rawIds.length > ENTITLEMENT_ACCESS_READ_LIMIT) throw new EntitlementAccessUnavailableError()
-    const ids = rawIds
-        .map((value) => {
-          const id = IdentityUuidSchema.safeParse(value)
-          if (!id.success) throw new EntitlementAccessUnavailableError()
-          return id.data.toLowerCase()
-        })
-        .sort(),
-      requested = new Set(ids),
-      at = new Date(now.getTime())
-    if (
-      requested.size !== ids.length ||
-      !Number.isFinite(at.getTime()) ||
-      at.getUTCFullYear() < 100 ||
-      at.getUTCFullYear() > 9999
-    )
-      throw new EntitlementAccessUnavailableError()
+    const { ids, requested, at } = captureRequest(rawIds, now)
     if (!ids.length) return new Map()
     const values = ids.map((id) => sql`(${id}::uuid)`),
       rows = await this.db.execute(sql`with requested(id) as (values ${sql.join(values, sql`,`)})
@@ -104,5 +188,167 @@ export class DrizzleEntitlementAccessReader {
       result.set(parsed.data.entitlement_id, Object.freeze(parsed.data))
     }
     return result
+  }
+
+  /** Original receipt and current decision share one MVCC statement. A missing/foreign id is null;
+   * an owned receipt with unavailable proof remains an explicit review model, never absence.
+   * This projected path intentionally does not qualify unregistered historical authority. */
+  async readMany(
+    rawIds: readonly string[],
+    now: Date,
+  ): Promise<ReadonlyMap<string, EntitlementReadModel | null>> {
+    const { ids, requested, at } = captureRequest(rawIds, now),
+      result = new Map<string, EntitlementReadModel | null>(ids.map((id) => [id, null]))
+    if (!ids.length) return result
+    // Bound original receipts on the server before transferring JSON bodies. This subquery and
+    // the outer decisions use the same statement snapshot; a separate preflight could race a writer.
+    const receipt = alias(entitlements, 'access_receipt'),
+      budget = this.db
+        .select({
+          totalBytes: sql<number>`coalesce(sum(octet_length(to_jsonb(${receipt})::text)),0)`
+            .mapWith(Number)
+            .as('total_bytes'),
+          maxRowBytes: sql<number>`coalesce(max(octet_length(to_jsonb(${receipt})::text)),0)`
+            .mapWith(Number)
+            .as('max_row_bytes'),
+          count: sql<number>`count(*)`.mapWith(Number).as('receipt_count'),
+        })
+        .from(receipt)
+        .where(and(eq(receipt.userId, this.accountId), inArray(receipt.id, ids)))
+        .as('receipt_budget')
+    const rows = await this.db
+      .select({
+        original: entitlements,
+        decision: sql<unknown>`to_jsonb(decision)`,
+        totalBytes: budget.totalBytes,
+        maxRowBytes: budget.maxRowBytes,
+        count: budget.count,
+      })
+      .from(budget)
+      .leftJoin(
+        entitlements,
+        and(
+          eq(entitlements.userId, this.accountId),
+          inArray(entitlements.id, ids),
+          sql`${budget.totalBytes}<=${READ_MODEL_BYTES} and ${budget.maxRowBytes}<=${256 * 1024}`,
+        ),
+      )
+      .leftJoin(
+        sql`lateral members.projected_entitlement_access_window(${this.accountId}::uuid,${entitlements.id},${at.toISOString()}::timestamptz) decision`,
+        sql`true`,
+      )
+    const bounds = rows[0]
+    if (
+      !bounds ||
+      !Number.isSafeInteger(bounds.totalBytes) ||
+      bounds.totalBytes < 0 ||
+      bounds.totalBytes > READ_MODEL_BYTES ||
+      !Number.isSafeInteger(bounds.maxRowBytes) ||
+      bounds.maxRowBytes < 0 ||
+      bounds.maxRowBytes > 256 * 1024 ||
+      !Number.isSafeInteger(bounds.count) ||
+      bounds.count < 0 ||
+      bounds.count > ids.length ||
+      rows.length !== Math.max(1, bounds.count)
+    )
+      throw new EntitlementAccessUnavailableError()
+    let bytes = 0
+    for (const row of rows) {
+      if (row.original === null) {
+        if (bounds.count !== 0) throw new EntitlementAccessUnavailableError()
+        continue
+      }
+      const id = row.original.id
+      if (!requested.has(id) || result.get(id) !== null || row.original.userId !== this.accountId)
+        throw new EntitlementAccessUnavailableError()
+      bytes += new TextEncoder().encode(JSON.stringify(row)).byteLength
+      if (bytes > READ_MODEL_BYTES) throw new EntitlementAccessUnavailableError()
+      result.set(id, captureModel(row.original, row.decision, at))
+    }
+    return result
+  }
+
+  /** One statement proves all eligible branches and returns an unchanged primary receipt plus
+   * a separate continuous course window. Unavailable independent receipts do not erase a valid one. */
+  async resolveCourse(
+    courseRef: string,
+    now: Date,
+    options?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
+  ): Promise<CourseEntitlementReadDecision> {
+    const { at } = captureRequest([], now),
+      scope = z
+        .strictObject({
+          courseRef: z
+            .string()
+            .min(1)
+            .max(4096)
+            .refine((value) => !value.includes('\0')),
+          masterType: z.enum(['all_courses', 'all_kids_courses']).nullable(),
+        })
+        .safeParse({ courseRef, masterType: options?.masterType ?? null })
+    if (!scope.success) throw new EntitlementAccessUnavailableError()
+    const rows = await this.db
+      .select({
+        original: entitlements,
+        decision: sql<unknown>`to_jsonb(course_decision)`,
+        ownDecision: sql<unknown>`to_jsonb(own_decision)`,
+      })
+      .from(
+        sql`members.resolve_projected_course_access(${this.accountId}::uuid,${scope.data.courseRef},${scope.data.masterType}::text,${at.toISOString()}::timestamptz) course_decision`,
+      )
+      .leftJoin(
+        entitlements,
+        sql`${entitlements.id}=course_decision.primary_entitlement_id and ${entitlements.userId}=${this.accountId}::uuid`,
+      )
+      .leftJoin(
+        sql`lateral members.projected_entitlement_access_window(${this.accountId}::uuid,${entitlements.id},${at.toISOString()}::timestamptz) own_decision`,
+        sql`true`,
+      )
+    const row = rows[0],
+      decision = courseWindowSchema.safeParse(row?.decision)
+    if (rows.length !== 1 || !row || !decision.success)
+      throw new EntitlementAccessUnavailableError()
+    const value = decision.data
+    if (value.status !== 'active') {
+      if (row.original !== null || value.reason === null)
+        throw new EntitlementAccessUnavailableError()
+      return Object.freeze({ status: value.status, reason: value.reason })
+    }
+    if (
+      value.starts_at === null ||
+      !row.original ||
+      row.original.id !== value.primary_entitlement_id ||
+      row.original.userId !== this.accountId ||
+      !(
+        (row.original.accessType === 'course' && row.original.courseRef === scope.data.courseRef) ||
+        (scope.data.masterType !== null && row.original.accessType === scope.data.masterType)
+      )
+    )
+      throw new EntitlementAccessUnavailableError()
+    const entitlement = captureModel(row.original, row.ownDecision, at),
+      own = entitlement.resolution,
+      start = new Date(value.starts_at).getTime(),
+      end = value.ends_at === null ? null : new Date(value.ends_at).getTime()
+    if (
+      own.status !== 'active' ||
+      !Number.isFinite(start) ||
+      new Date(start).getUTCFullYear() < 100 ||
+      start > Date.parse(own.window.startsAt) ||
+      (end !== null &&
+        (!Number.isFinite(end) ||
+          new Date(end).getUTCFullYear() > 9999 ||
+          end <= at.getTime() ||
+          own.window.endsAt === null ||
+          end < Date.parse(own.window.endsAt)))
+    )
+      throw new EntitlementAccessUnavailableError()
+    return Object.freeze({
+      status: 'active',
+      entitlement,
+      window: Object.freeze({
+        startsAt: new Date(start).toISOString(),
+        endsAt: end === null ? null : new Date(end).toISOString(),
+      }),
+    })
   }
 }
