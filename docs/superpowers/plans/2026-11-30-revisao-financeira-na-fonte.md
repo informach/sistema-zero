@@ -10,10 +10,10 @@
 
 Arquivos: `packages/core/src/commerce/provider-financial-review.ts`, `financial-source-snapshot.ts`, exports e testes.
 
-- [ ] Criar registro estrito com versão, origem `AUTHENTICATED_PROVIDER_DETAIL`, identidade local/nativa, consumidor, método, moeda e principal; até 64 ocorrências com ID local de auditoria, motivo finito e instante de observação explícito.
-- [ ] Ocorrência conserva observação original. Resolução, quando disponível, é terminal e identificada; hora da observação nunca é hora monetária. Resposta PAID comum não resolve contestação/devolução. Marcação manual só pode ser resolvida por leitura efetivamente paga nova, iniciada a partir da versão atual, sem rebasing sobre advertência concorrente.
-- [ ] Acrescentar `providerReview?` por captura, sem null/default para históricos. Conferir vínculo exato da revisão com captura/consumidor/principal. Malformado não vira ausência.
-- [ ] Provar regressão vermelha/verde, hash/JSON canônicos anteriores idênticos, limites e vínculos. Revisar antes da integração.
+- [x] Criar registro estrito com versão, origem `AUTHENTICATED_PROVIDER_DETAIL`, identidade local/nativa, consumidor, método, moeda e principal; até 64 ocorrências com ID local de auditoria, motivo finito e instante de observação explícito.
+- [x] Contrato conserva observação original e resolução identificada. Hora da observação não é hora monetária; resposta positiva não resolve contestação/devolução. A transição terminal e a exigência de GET novo/versão atual ainda serão impostas pelo agregado/chamador e SQL nos checkpoints 2/3, não por um JSON do usuário.
+- [x] Acrescentar `providerReview?` por captura, sem null/default para históricos. Conferir vínculo exato da revisão com captura/consumidor/principal. Malformado não vira ausência.
+- [x] Provar regressão vermelha/verde, hash/JSON canônicos anteriores idênticos, limites e vínculos. Core/Payments: 5.353 passaram, zero falhas. Tipos completos Core/Payments/Members passaram. Revisão registrada em `docs/qa/multiplayer/MP-13-contrato-revisao-por-captura.md`.
 
 ## 2. Agregado e diário existentes
 

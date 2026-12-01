@@ -3,6 +3,7 @@ import { readBillingPeriod } from '../billing'
 import { canonicalJson, sha256Hex } from '../creations/content-fingerprint'
 import { IdentityUuidSchema } from '../identity'
 import { MULTIPLAYER_LIMITS_V1 } from '../multiplayer/limits'
+import { ProviderFinancialReviewSchema } from './provider-financial-review'
 import { PurchaseContractReferenceSchema } from './purchase-contract-reference'
 
 export const FINANCIAL_SOURCE_CAPTURE_LIMIT = 4096
@@ -54,6 +55,8 @@ export const FinancialSourceFactsSchema = z
           refundedAt: instant.nullable(),
           billingPeriod,
           ledgerConfirmed: z.boolean(),
+          // No default: historical financial snapshots must retain their exact canonical body/hash.
+          providerReview: ProviderFinancialReviewSchema.optional(),
         }),
       )
       .max(FINANCIAL_SOURCE_CAPTURE_LIMIT),
@@ -62,6 +65,28 @@ export const FinancialSourceFactsSchema = z
     const ids = new Set<string>()
     const providerIds = new Set<string>()
     for (const [index, capture] of facts.captures.entries()) {
+      const review = capture.providerReview
+      if (
+        review &&
+        (review.paymentId !== capture.paymentId ||
+          review.consumerId !== facts.consumerId ||
+          review.providerPaymentId !== capture.providerPaymentId ||
+          review.amountInCents !== capture.amountInCents ||
+          review.currency !== capture.currency ||
+          review.occurrences.some(
+            (item) =>
+              item.resolution &&
+              (item.resolution.kind === 'ACTUAL_PAYMENT'
+                ? item.resolution.paidAt !== capture.paidAt
+                : capture.state !== 'REFUNDED' ||
+                  item.resolution.refundedAt !== capture.refundedAt),
+          ))
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['captures', index, 'providerReview'],
+          message: 'Revisão financeira não corresponde à captura.',
+        })
       if (ids.has(capture.paymentId))
         ctx.addIssue({
           code: 'custom',

@@ -1,4 +1,8 @@
+import type { ProviderFinancialReviewReason } from '@sistemazero/core/commerce'
 import type { BoletoDetails, PixQrCode } from '../payment/payment.aggregate'
+
+export type { ProviderFinancialReviewReason } from '@sistemazero/core/commerce'
+
 import { DomainError } from '../shared/errors'
 import type { ProviderChargeStatus, ProviderSubscriptionStatus } from './payment-gateway.port'
 
@@ -18,8 +22,6 @@ export class ProviderObservationExpiredError extends DomainError {
 }
 
 /** A qualified identity can carry a warning without proving a refund amount or effective date. */
-export type ProviderFinancialReviewReason = 'MANUAL_SETTLEMENT' | 'CONTESTED' | 'REFUND_OBSERVED'
-
 export class ProviderFinancialReviewRequiredError extends DomainError {
   readonly code = 'PROVIDER_FINANCIAL_REVIEW_REQUIRED'
   constructor(readonly reason: ProviderFinancialReviewReason) {
