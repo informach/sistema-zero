@@ -48,4 +48,15 @@ Instalação frozen-lockfile passou com Admin/Core resolvendo a mesma instalaç�
 Mesmos testes BFF antes/depois: remoção5/31 e três wrappers isolados1/1 cada,
 com suas assertions internas. Nenhum schema/DTO, ordenação, relógio, aleatoriedade
 ou efeito de aplicação foi alterado. Nova medição remota mantém heap, escopo e
-checks: ganho e resolução do OOM ainda precisam ser medidos no novo SHA.
+checks.
+
+Resultado medido: run46766925294/SHAe5017b870 **passou**. Mesmo Node24,
+heap8GB e programa Admin inteiro, inclusive E2E/backends. Check153.18s,
+total162.40s, parede187.30s incluindo dump de tipos; RSS7034128KB e memória
+TypeScript6807836K. O handler caiu de63.422s para0.02604s (~2435x nesse ponto).
+RSS caiu19.35% em relação ao processo que abortou. Não comparar o tempo de
+uma falha como conclusão válida anterior: baseline abortava em319.40s; agora
+há conclusão exit0 com a mesma cobertura. Tipos de identidade/aprendizagem/
+financeiro também passaram no workflow dirigido; interfaces globais ainda
+precisam terminar. Browser46766925224 passou novamente. O CI global e a onda
+de deploy continuam obrigatórios, sem cancelamento manual ou bypass.

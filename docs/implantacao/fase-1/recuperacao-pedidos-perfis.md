@@ -29,11 +29,22 @@ famílias. O inventário financeiro anterior não foi alterado nem usado como
 autoridade de criação. A área mantém ParentShell, fontes, cartões e ações
 da identidade dos responsáveis. Atualizar fontes invalida a seleção anterior.
 
-Provas locais frescas: AuthSQL62/298, helpers11/39, BFF+Gateway13/196 e Biome
+Provas locais: AuthSQL62/298, helpers11/39, BFF+Gateway13/196 e Biome
 dirigido. Revisões independentes somente leitura do backend/diretório limpas;
 quatro resíduos da UI corrigidos pela coordenação e delta novamente revisado.
 Browser ampliado no GitHub cobre commits com resposta perdida, recarga, ACK
 perdido sem journal inicial, duas abas enfileiradas no lock real, versão de
-fonte atualizada, fechamento e cancelamento. Prova de navegador, tipos e SHA
-implantado ainda pendentes nesta publicação. Ofertas/worker destrutivo não
-foram habilitados; nenhum dado produtivo foi alterado.
+fonte atualizada, fechamento e cancelamento. O primeiro browser encontrou uma
+projeção ausente no journal: recibo completo não é referência estrita. Root
+corrigiu a projeção e adicionou regressão que também proíbe persistir rótulos.
+AuthSQLdirigido3/31 passou após fixtures precisas para a checagem de tipos.
+
+Browser46766129843/SHAec2d05dba passou todos os cenários ampliados. Os quatro
+artefatos foram inspecionados em tablet/mobile/desktop; identidade preservada,
+sem overflow horizontal móvel. A fixture foi ajustada para capturar do topo,
+pois a imagem do pedido incerto reteve scroll anterior. SQL46766129668 passou
+os sete serviços. Tipos identidade, aprendizagem e financeiro passaram; Admin
+continua sob diagnóstico/medição isolada. Os cinco achados044 estão resolvidos
+no código e na prova funcional; isso não é aceite integrado ou operacional da
+P1-02. RailwayAuth ainda estava emd560c24/97526526 SUCCESS na consulta atual.
+Ofertas/worker destrutivo não foram habilitados; nenhum dado produtivo alterado.

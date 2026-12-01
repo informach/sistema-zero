@@ -194,6 +194,10 @@ await runKidsComponentBrowser(
     },
   },
   async ({ page, origin, artifacts, assertFonts }) => {
+    const capture = async (name) => {
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await page.screenshot({ path: join(artifacts, name), fullPage: true })
+    }
     await page.goto(`${origin}/pais/familia/nova`)
     await page.getByRole('radio', { name: /Família de Ana/ }).waitFor()
     assert.equal(sourceReads, 0)
@@ -214,7 +218,7 @@ await runKidsComponentBrowser(
     )
     await updatedSource.check()
     await assertFonts()
-    await page.screenshot({ path: join(artifacts, 'formulario-tablet.png'), fullPage: true })
+    await capture('formulario-tablet.png')
     await page.getByRole('button', { name: 'Criar o perfil', exact: true }).click()
     await page.getByText(/Na tentativa anterior, não havia vaga/).waitFor()
     await page.getByRole('button', { name: 'Atualizar acessos disponíveis', exact: true }).waitFor()
@@ -227,7 +231,7 @@ await runKidsComponentBrowser(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       true,
     )
-    await page.screenshot({ path: join(artifacts, 'retomada-celular.png'), fullPage: true })
+    await capture('retomada-celular.png')
     // Reload after a lost creation ACK resumes the same profile, without a new POST.
     await page.reload()
     await page.getByRole('heading', { name: 'Perfil de Lia', exact: true }).waitFor()
@@ -249,7 +253,7 @@ await runKidsComponentBrowser(
     for (const [, value] of journal)
       assert.deepEqual(Object.keys(JSON.parse(value)).sort(), ['kind', 'requestId', 'version'])
     await page.setViewportSize({ width: 1366, height: 900 })
-    await page.screenshot({ path: join(artifacts, 'admitido-desktop.png'), fullPage: true })
+    await capture('admitido-desktop.png')
     // A new session/device has no journal. Recovering the server-only receipt must
     // persist its reference before an ACK which can commit and lose its response.
     await page.evaluate(() => localStorage.clear())
@@ -319,7 +323,7 @@ await runKidsComponentBrowser(
       await page.getByLabel('Nome completo (só a família e o certificado veem)').count(),
       0,
     )
-    await page.screenshot({ path: join(artifacts, 'pedido-incerto.png'), fullPage: true })
+    await capture('pedido-incerto.png')
     await page
       .getByRole('button', { name: 'Encerrar esta tentativa com segurança', exact: true })
       .click()

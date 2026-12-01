@@ -169,6 +169,12 @@
       "evidence": [
         {
           "kind": "coordinator_profile_request_recovery_and_family_directory",
+          "functionalProofCommit": "ec2d05dba1b46dd5b84a539d70e251da555ed7a3",
+          "browserRun": 46766129843,
+          "browserConclusion": "success",
+          "sqlRun": 46766129668,
+          "sqlConclusion": "success_all_seven_services",
+          "functionalFindings": "reviews-044 all five resolved; phase and rollout acceptance still open",
           "guide": "docs/implantacao/fase-1/recuperacao-pedidos-perfis.md",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-044",
           "migration": "0049_cold_forgotten_one",

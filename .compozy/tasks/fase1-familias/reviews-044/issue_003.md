@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/community-kids/src/app/pais/familia/nova/family-profile-creation-client.tsx
 severity: medium
 author: codex
@@ -16,5 +16,8 @@ Diretório canônico próprio filtra manage_family/vigência/família ativa ante
 do limite; BFF/Gateway preservam cursor/contrato privado. UI percorre todas
 as páginas e exige escolha entre múltiplas famílias, sem fallback financeiro
 ou promoção de permissões. AuthSQL62/298 e BFF/Gateway13/196 passaram; revisão
-backend limpa. Browser ampliado ainda pendente; não marcar aceite por código.
+backend limpa. Browser46766129843/SHAec2d05dba passou a escolha explícita da
+família na segunda página, sem consultar fontes antes da escolha. SQL dos sete
+serviços e tipos de identidade passaram. Resolvida no código e prova funcional;
+implantação/aceite integrado da P1-02 permanecem abertos.
 

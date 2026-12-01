@@ -1,5 +1,25 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — gargalo Admin corrigido e medido.**
+Run46766925294/e501 passou Admin inteiro no mesmo heap8GB, sem excluir
+arquivos/E2E: check153.18s, parede187.30s, RSS7034128KB. Antes abortava em
+319.40s/RSS8721400KB. Handler caiu63.422s→0.02604s ao usar Zod4.3.6 comum
+ao Core; regressões BFF antes/depois preservadas e lock mínimo/frozen válido.
+Browser46766925224 passou novamente; três grupos dirigidos de tipos passaram,
+interfaces globais ainda executam. CI global/rollout ainda não concluídos.
+
+**01/12 — revisão044 funcionalmente fechada, sem fechar P1-02.**
+Browser46766129843/SHAec2d05dba passou toda a recuperação (commit/ACK perdido,
+recarga, ACK server-only perdido, duas abas no lock real, mesmo corpo, versão
+atualizada, fechamento e cancelled). Quatro capturas inspecionadas; fixture
+ajustada para fotografar do topo. SQL46766129668 passou sete serviços; tipos
+identidade/aprendizagem/financeiro passaram. Cinco achados044 resolvidos no
+código/prova funcional; demais reviews, tipos globais e rollout permanecem.
+Auth real ainda d560c24/SUCCESS97526526 na leitura atual, sem confundir push
+com implantação. Admin medido: trace37d63.422s no handler, versões Zod
+4.5.4vs4.3.6; alinhamentoe501+lock mínimo/frozen e BFFantes/depois verdes,
+comparação remota pendente. Nenhuma oferta/worker destrutivo habilitado.
+
 **01/12 — retorno do primeiro CI da recuperação.**
 Browser37d chegou à retomada após perda de ACK, mas falhou ao reconhecer:
 journal recebia recibo estrutural completo e parser estrito de referência o

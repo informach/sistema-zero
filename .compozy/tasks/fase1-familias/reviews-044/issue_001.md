@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/community-kids/src/app/pais/familia/nova/family-profile-creation-client.tsx
 severity: high
 author: codex
@@ -17,6 +17,12 @@ oficial (ACK+encerramento negativo cercado). Corpo imutável em memória; refs
 opacas por conta/nonce, Web Locks no check+registro, retomada server-only antes
 de ACK. Cancelled reconhecido explicitamente. AuthSQL62/298, helpers11/39,
 BFF/Gateway13/196. Quatro resíduos UI corrigidos e novo delta revisto limpo.
-Pendente prova browser ampliada e tipos/deploy do novo SHA. Ver runbook
-docs/implantacao/fase-1/recuperacao-pedidos-perfis.md.
+Prova browser ampliada passou em run46766129843/SHAec2d05dba, com duas abas
+enfileiradas no lock real, criação/troca com resposta perdida e recarga, ACK
+server-only perdido, reenvio do mesmo corpo, fechamento e cancelled. Resíduo
+real do journal encontrado nessa prova foi corrigido com regressão específica.
+SQL46766129668 passou os sete serviços; tipos identidade/aprendizagem/financeiro
+passaram. Revisão funcional resolvida; gate global de tipos/implantação da
+P1-02 continua separado e aberto, sem afirmar que o novo Auth está implantado.
+Ver docs/implantacao/fase-1/recuperacao-pedidos-perfis.md.
 

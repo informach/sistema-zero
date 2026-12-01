@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/community-kids/src/app/pais/familia/nova/family-profile-creation-client.tsx
 severity: medium
 author: codex
@@ -20,4 +20,14 @@ prova de integração:** nova fixture React/Chromium no workflow de interfaces
 exercita503, atualização, mesma fonte/v2 no POST e resposta antiga cancelada
 após remontagem. Não rodar build/browser local; aguardar evidência GitHub e
 inspecionar as imagens. 044001/003 continuam abertas.
+
+Provas recebidas: primeiro browser1fcc90f29/run46755483320 passou a consulta
+503→refresh→fonte atual v2 e resposta antiga cancelada. Após integração da
+recuperação durável, browserec2d05dba/run46766129843 passou a mesma causa,
+invalidação da seleção antiga no refresh e fonte atual v3 enviada na troca,
+além da recarga/ACK perdido. Quatro capturas foram inspecionadas: identidade
+ParentShell/fontes/ações preservada, mobile sem overflow horizontal. Captura
+do pedido incerto reteve scroll anterior; fixture foi ajustada para fotografar
+do topo, sem mudar produto. Revisão funcional resolvida; CI/rollout globais e
+P1-02 continuam abertos.
 
