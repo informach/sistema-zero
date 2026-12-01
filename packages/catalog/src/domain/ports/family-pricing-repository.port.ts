@@ -1,9 +1,15 @@
 import type {
   FamilyCatalogPreparation,
+  FamilyPriceApproval,
   FamilyPricingQuote,
+  FamilyPricingStateView,
   FamilyQuoteClaim,
   PrepareFamilyCatalogCommand,
 } from '@sistemazero/core/family-commerce'
+import type {
+  RegisterFamilyPriceApproval,
+  RevokeFamilyPriceApproval,
+} from '../pricing/family-price-approval'
 import type {
   ClaimFamilyQuote,
   FamilyPriceDraftCommand,
@@ -17,6 +23,9 @@ import type {
 export interface FamilyPricingRepository {
   prepareCatalog(command: PrepareFamilyCatalogCommand, now: Date): Promise<FamilyCatalogPreparation>
   createDraft(command: FamilyPriceDraftCommand, now: Date): Promise<FamilyPriceRevision>
+  state(now: Date): Promise<FamilyPricingStateView>
+  registerApproval(command: RegisterFamilyPriceApproval, now: Date): Promise<FamilyPriceApproval>
+  revokeApproval(command: RevokeFamilyPriceApproval, now: Date): Promise<FamilyPriceApproval>
   publish(command: PublishFamilyPrice, now: Date): Promise<FamilyPriceRevision>
   withdraw(command: WithdrawFamilyPrice, now: Date): Promise<void>
   quote(command: QuoteFamilyPrices, now: Date): Promise<FamilyPricingQuote>

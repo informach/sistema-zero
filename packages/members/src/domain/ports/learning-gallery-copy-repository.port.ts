@@ -1,5 +1,6 @@
 import type { GallerySubmission } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { LearningLessonPublication } from '../learning/lesson-publication'
 
 export interface ReserveLearningGalleryCopy {
   lessonId: string
@@ -14,6 +15,11 @@ export interface LearningGalleryCopyRepository {
   reserve(
     context: LearningStorageContext,
     input: ReserveLearningGalleryCopy,
+    publication: LearningLessonPublication,
   ): Promise<'reserved' | 'existing' | 'retained'>
-  assertActive(context: LearningStorageContext, input: ReserveLearningGalleryCopy): Promise<void>
+  assertActive(
+    context: LearningStorageContext,
+    input: ReserveLearningGalleryCopy,
+    publication: LearningLessonPublication,
+  ): Promise<void>
 }

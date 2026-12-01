@@ -1,17 +1,13 @@
-import {
-  type GuardianAuthorizationDecision,
-  GuardianAuthorizationDecisionSchema,
-  type GuardianAuthorizationRequest,
-  GuardianAuthorizationRequestSchema,
-  type ParentProfileActor,
-  type ProfileGuardianPermission,
+import type {
+  GuardianAuthorizationRequest,
+  ParentProfileActor,
+  ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
 import {
   DEFAULT_PARENT_CONTROLS,
   type ParentControls,
   parseParentControlsPatch,
 } from '@sistemazero/core/parent-controls'
-import { ContentNotFoundError } from '../../domain/course/course.errors'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
 import type {
@@ -19,6 +15,7 @@ import type {
   ParentControlsRepository,
 } from '../../domain/ports/parent-controls-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
+import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
 
 /** Quem pede uma conversa com IA, como as portas de IA o conhecem. */
 export interface AiChatActor {
@@ -90,33 +87,7 @@ export class ParentControlsService {
     profileId: string,
     permission: ProfileGuardianPermission,
   ): Promise<GuardianAuthorizationRequest & ParentControlsAuthorization> {
-    const request = GuardianAuthorizationRequestSchema.parse({ actor, profileId, permission })
-    if (!this.authority) throw new ParentAuthorityUnavailableError()
-    let decision: GuardianAuthorizationDecision
-    try {
-      decision = GuardianAuthorizationDecisionSchema.parse(await this.authority.authorize(request))
-    } catch (cause) {
-      throw new ParentAuthorityUnavailableError(cause)
-    }
-    const now = this.clock().getTime(),
-      until = Date.parse(decision.validUntil)
-    if (
-      !Number.isFinite(now) ||
-      until <= now ||
-      until > now + 2_000 ||
-      decision.actor.userId !== request.actor.userId ||
-      decision.actor.sessionId !== request.actor.sessionId ||
-      decision.profileId !== request.profileId ||
-      decision.permission !== request.permission
-    )
-      throw new ParentAuthorityUnavailableError()
-    if (!decision.allowed) throw new ContentNotFoundError('Perfil não encontrado.')
-    if (decision.authorizationVersion === null) throw new ParentAuthorityUnavailableError()
-    return {
-      ...request,
-      validUntil: decision.validUntil,
-      authorizationVersion: decision.authorizationVersion,
-    }
+    return authorizeGuardianAction(this.authority, this.clock, { actor, profileId, permission })
   }
 
   assertCurrent(authorization: ParentControlsAuthorization) {

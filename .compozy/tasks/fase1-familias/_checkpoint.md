@@ -1,6 +1,108 @@
 # Checkpoint de execução — fase 1 inteira
 
-## Diretriz atual: execução sequencial
+## Diretriz atual: etapas completas por frente
+
+**P1-02 ativa: progresso do responsável preparado, sem DI.**
+Autorização Auth real existente, fresca por operação, correlaciona conta/SID/
+perfil/finalidade. GetGuardianCourseProgress usa read_progress e sessão própria;
+identidade vem do perfil canônico persistido no Members, GET não materializa.
+Snapshot readonly com timeout SQL e guard final na projeção; criador A cercado
+não encerra criança de autorizador B, mas B cercado e perfil terminal recusam.
+Não devolve conteúdo/ferramentas ou converte autorização em licença de estudo.
+SQL152/712, regressão pública exata24/77, review independente limpo. Sem DDL/
+DI/rotas/UI. CI46609368261 apontou IDs possivelmente undefined em fixture inbox:
+guard explícito, focoSQL2/11 passou; tipagem corrigida aguarda GitHub. Erros
+Catalog da P1-04 registrados em coordenacao-frentes.md, sem alterar sua frente.
+85dSQL7 aprovado. Globalcf6 ainda em andamento; Auth READY novo não confirmado.
+Próximo: autoridade atual de equipe e conversas, jobs/importador, consumidores,
+licença real,V2/UX/corte.021001/P102 abertos. Gateway/prefs/provider LOCAL.
+
+**P1-02 ativa: inbox canônica preparada, sem DI.**
+list readonly por sujeito/vitrine/scope com preview/papel/count/unread. Cursor
+temtimestampSQL6dígitos+UUID, não Date; read/list compartilhamprojeção. Ensaio
+inicial2casos reprovou contadores: toSQL mostrou scalarraw whereconversation_id=id
+semqualificação. JOIN última mensagem+builder/$count corrigem fonte. SQL147/695
+e review independente limpo; sem reviews-028 vazio, DDL/rotas/DI. a13SQL7GitHub
+46608126392 aprovado; tiposMembers/identidade/financeiro46608126698 aprovados,
+interfaces ainda ativas. Globalcf6 emDBMembers, semnovoAuthREADY. SQL190/ADR008
+publicados em a13b4d4db; migrations≤190 agora imutáveis. Próximo: staff/jobs,
+badges/importador e consumidores de entregas, licença,V2/UX/corte.021001/P102
+abertos. P104outrasessão autorizada. Preservar Gateway/prefs/provider LOCAL.
+
+**P1-02 ativa: armazenamento canônico de conversas preparado, sem DI.**
+ADR008 e plano2026-12-01-p1-02-conversas-por-sujeito: 3tabelas novas com índices
+somente novos; 0190_thankful_baron_strucker oficial. IDsreais/origemseparada,
+adultoparentKids explícito, chave completa no UNIQUE/advisory/lookup. Post/read/
+markRead atômicos, nonceintegral, sequência resolve paginação/unread simultâneos,
+replay não marca novas mensagens. Legado não vira fallback; cerca histórica
+exige ID+sujeito+vitrine. Falha IDisolado RED0/1 corrigida/confirmada review0271/1/0.
+SQL145/684, journal3/3, upgrade189populado→190 preserva dadosNULL/datasµs/índices.
+Preflight08:07Z staging6threads7mensagens/prod14threads28mensagens,2origensNULL;
+apenascontagens/esquema, sem classificação ou alteração real. Guia conversas-por-sujeito.
+3cbaa36df actionCLI Linuxreal+SSHreadonly GitHub46603719251 SUCCESS.23872tipos14
+46602952839 eSQL746602952906 aprovados. Globalcf6 emtestesStudio, semAuthREADYnovo.
+Próximo: importador auditado/portasstaff/jobs/inbox/badges, consumidores eefeitos
+deentregas, licençareal,V2/UX e corte completo.021001/P102 abertos; P104outrasessão.
+Publicar só delta qualificado; Gateway/prefs/provider LOCAL mantidos separados.
+
+**Dependência de implantação P1-02: instalador CLI em revisão.**
+Global a07 passou todos checks de código, mas deploy falhou no npm postinstall:
+GitHubreleaseasset618jwt:expired antes do Railway. setup-railway usa agora API
+oficial autenticada gh api, asset584829016/SHA256 fixos, mesmaCLI5.62.1; SHA antes
+deextrair, --version exata antes dePATH, somenteLinuxX64. Downloadreadonly real
+confirmou9166458bytes/hash/únicoarquivo railway, semexecutarELFnoWindows.
+Shell real: downloadfalho/hashcorrompido/runnerinválido param antes de tar/PATH;
+com contratosdosworkflows27/176. YAML parseado, Biome ignoraYAML; testeTSlimpo.
+Guia instalacao-cli-railway.md. Review independente limpo; Linuxreal/GitHub pendente;
+não presumir deploy ouAuthREADY.23872SQL746602952906 aprovado, tipos emandamento.
+P102/021001 abertos; seguir integração após resolver esta dependência. P104outrasessão.
+
+**P1-02 ativa: publicação/prazo da reserva de cópia preparados.**
+Reserve/assertActive exigem publicação completa, sob locks/readonlysnapshot.
+Geração existente usa clock após espera, não started. Quatro corridas de catálogo
+e geração expirada com Auth ainda válido RED0/5→SQL135/631. Review independente
+limpo. Sem DDL/DI/rotas; fonte/chaves/cópiasR2/jobs ainda abertos.
+da6fa tipos46600667351 eSQL746600667504 aprovados. Global a07 CI46592048788:
+TODOS testes/SQL/tipos/E2E/imagem passaram; deploy-staging falhou07:56UTC ANTES de
+Railway por instalador npm daCLI5.62.1, GitHubasset618jwt:expired. Log externo
+a07-deploy-staging-failed.log. Não presumir Auth READY nem reexecutar cegamente;
+investigar instalação oficial verificada sem alterar versão ou bypassar checks.
+Próximo: corrigir dependência de implantação e seguir integração nativa de
+documentos/galeria/efeitos, licença real/V2/UX.021001/P102 abertos; P104outrasessão.
+
+**P1-02 ativa: validação de documentos compartilhada com o caminho público.**
+submission-document extrai recado/canonicalizaçãoPinta/Molda/formatoEstúdioV3 do
+SubmitStudioProject, já usado pelo legado. Formato2 preservado. maxTriangles pode
+ser aplicado só após o ACK histórico, sem reparse; não autoriza runtime/galeria.
+Undefined é ValidationError explícito. Unit5/18, HTTP público EXATO110/442 em7
+arquivos, review independente limpo. Sem DDL/DI nova. da6fa1075: SQL7GitHub
+46600667504 aprovado, tipos46600667351 em andamento.0e4tipos46599573015 aprovados.
+Pipeline nativo completo, licença real, recados/XP, demais consumidores/jobs,V2 e
+UX seguem abertos.021001/P102 não encerrados. P1-04 em outra sessão autorizada.
+
+**P1-02 ativa: protocolo de recibo/publicação das entregas preparado.**
+findReceipt readonly correlaciona o mesmo corpo completo de save, sem
+materializar perfil/namespace. UUIDs canônicos, opacos preservados. Save exige
+publicação completa para novo efeito DEPOIS do ACK aceito; não regrava projeto/
+backup em replay após republicação. Seis corridas reais RED0/6→GREEN6: curso,
+aula, estrutura, modalidade, curso movido, outro bloco. Primeiro ensaio com enum
+inválido da fixture não foi contado; corrigido antes da reprodução real.
+SQL129/615 passou; review independente limpo, sem reviews-027 vazio. Sem DDL,
+DI/rotas/efeitos externos. Documento/galeria/recados/XP ecomposição seguem abertos.
+0e4d SQL7 GitHub46599572915 aprovado; tipos46599573015 em andamento na última
+consulta. Global a07: todos E2E/SQL/testes passaram, typecheck ainda ativo. Auth
+verifiedActor READY não presumido. Próximo: validação compartilhada dos documentos
+e demais consumidores/efeitos, autorização real, V2 eUX.021001/P102 abertos.
+P1-04 autorizada em OUTRA sessão; preservar essa frente nos acompanhamentos.
+
+**Atualização da direção em01/12: P1-04 autorizada em outra sessão.**
+Esta sessão continua P1-02; outra sessão assume a etapa inteira de preços,
+catálogo e cotações. Cada frente revisa/corrige antes de outra etapa. Regras em
+docs/implantacao/fase-1/coordenacao-frentes.md eexecucao.json. Checkouts separados,
+contratos compartilhados coordenados e integração staging sem sobrescritas.
+Nenhuma outra etapa ganha nova frente por esta autorização; full review mantido.
+Blocos históricos abaixo que proíbem toda frente paralela foram superados
+somente para P1-04. P1-01 segue única concluída; P102 segue aberta.
 
 **P1-02 ativa: vínculo nativo do Estúdio preparado, sem DI.**
 Prepare readonly sem perfil/namespace/baseline; confirmação exige hash e ambiente

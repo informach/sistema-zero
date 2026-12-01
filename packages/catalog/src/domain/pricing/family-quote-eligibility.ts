@@ -1,0 +1,103 @@
+import {
+  FAMILY_COVERAGE_CLOCK_SKEW_SECONDS,
+  type FamilyQuoteCoverage,
+} from '@sistemazero/core/family-commerce'
+import type { FamilyDraftOffer } from './pricing-table'
+
+export type EligibilityItem = Readonly<{ draft: FamilyDraftOffer; quantity: number }>
+type Term = FamilyDraftOffer['accessPolicy']
+
+function sameTerm(a: Term, b: Term) {
+  return a.mode === b.mode && (a.mode !== 'fixed' || (b.mode === 'fixed' && a.months === b.months))
+}
+
+/** Recurso coberto por um item avulso; mensal e anual do mesmo recurso somam juntos. */
+function resourceOf(draft: FamilyDraftOffer) {
+  switch (draft.schedule.unit) {
+    case 'game_profile':
+      return { key: 'game', label: 'O Arquipélago Vagalume', profilesPerUnit: 1 }
+    case 'free_tool_profile':
+      return { key: 'free_tools', label: 'A criação livre', profilesPerUnit: 1 }
+    case 'library_family_license':
+      return {
+        key: `library:${draft.benefits.library}`,
+        label: 'Esta biblioteca',
+        profilesPerUnit: Math.max(1, draft.benefits.libraryProfileCapacity),
+      }
+    default:
+      return null
+  }
+}
+
+/**
+ * Regras de cotação familiar (política `family-quote-eligibility-v1`). Devolve o motivo
+ * da recusa, em linguagem de responsável, ou `null` quando a seleção pode ser cotada.
+ * Continuidade/renovação explícita de licença e escolha tardia de perfis são da P1-05.
+ *
+ * Perfis considerados: os admitidos (ou a capacidade do plano escolhido, se maior) mais os
+ * perfis extras do mesmo carrinho. Família ainda sem perfis e sem plano no carrinho não tem
+ * limite aqui; a alocação tardia (P1-05) recusa licença a mais. As unidades de um mesmo
+ * recurso (jogo, criação livre, cada biblioteca) somam juntas, inclusive mensal com anual.
+ */
+export function familyQuoteIneligibility(
+  items: readonly EligibilityItem[],
+  coverage: FamilyQuoteCoverage,
+  options: Readonly<{ now: Date; maxCoverageAgeSeconds: number }>,
+): string | null {
+  const asOf = Date.parse(coverage.asOf)
+  if (asOf > options.now.getTime() + FAMILY_COVERAGE_CLOCK_SKEW_SECONDS * 1_000)
+    return 'A cobertura da família está com data futura.'
+  if (options.now.getTime() - asOf > options.maxCoverageAgeSeconds * 1_000)
+    return 'A cobertura da família está desatualizada; confira de novo antes de cotar.'
+  // Quantidade e unicidade do plano base são validadas antes, na estrutura da cotação.
+  const base = items.find((item) => item.draft.benefits.familyProfileCapacity > 0)?.draft ?? null
+  const plan = coverage.activeFamilyPlan
+  if (base && plan) return 'A família já tem um plano; a troca de plano tem fluxo próprio.'
+  for (const { draft } of items) {
+    if (draft.schedule.unit !== 'additional_profile') continue
+    // Perfil extra num plano vigente entra no mesmo contrato, com valor proporcional (P1-06).
+    if (plan)
+      return 'Para incluir um perfil no plano atual, use a mudança de plano, que calcula o valor proporcional.'
+    if (!base) return 'O perfil extra amplia um plano familiar; escolha o plano junto com ele.'
+    if (!sameTerm(base.accessPolicy, draft.accessPolicy))
+      return 'O perfil extra acompanha a forma de pagamento e o prazo do plano escolhido.'
+  }
+  const cartExtras = items.reduce(
+    (sum, item) => sum + item.draft.benefits.additionalProfileCapacity * item.quantity,
+    0,
+  )
+  const profiles =
+    Math.max(coverage.admittedProfiles, base?.benefits.familyProfileCapacity ?? 0) + cartExtras
+  const requested = new Map<
+    string,
+    { label: string; profilesPerUnit: number; units: number; covered: number }
+  >()
+  for (const { draft, quantity } of items) {
+    const resource = resourceOf(draft)
+    if (!resource) continue
+    if (resource.key === 'game' && (base?.benefits.game || plan?.includesGame))
+      return 'O Arquipélago Vagalume já está incluído no plano da família.'
+    if (resource.key === 'free_tools' && (base?.benefits.freeTools || plan?.includesFreeTools))
+      return 'A criação livre já está incluída no plano da família.'
+    const covered =
+      resource.key === 'game'
+        ? coverage.gameCoveredProfiles
+        : resource.key === 'free_tools'
+          ? coverage.freeToolsCoveredProfiles
+          : (coverage.libraries.find((entry) => entry.library === draft.benefits.library)
+              ?.coveredProfiles ?? 0)
+    const entry = requested.get(resource.key) ?? { ...resource, units: 0, covered }
+    if (entry.profilesPerUnit !== resource.profilesPerUnit)
+      return `${resource.label}: escolha uma única forma de licença por cotação.`
+    entry.units += quantity
+    requested.set(resource.key, entry)
+  }
+  if (profiles === 0) return null
+  for (const entry of requested.values()) {
+    const uncovered = Math.max(0, profiles - entry.covered)
+    if (uncovered === 0) return `${entry.label} já cobre todos os perfis da família.`
+    if (entry.units > Math.ceil(uncovered / entry.profilesPerUnit))
+      return `${entry.label}: a quantidade passa dos perfis que ainda não têm acesso.`
+  }
+  return null
+}

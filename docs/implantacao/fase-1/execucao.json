@@ -14,8 +14,10 @@
   "releaseState": "not_released",
   "executionProtocol": {
     "changedOn": "2026-11-30",
-    "direction": "Concluir uma etapa, revisar e corrigir seus achados antes da próxima; full review integrado ao final.",
+    "direction": "Cada frente conclui uma etapa, revisa e corrige seus achados antes da próxima; P1-02 e P1-04 podem avançar em sessões separadas conforme autorização de 01/12/2026. Full review integrado ao final.",
     "activeTask": "P1-02",
+    "parallelAuthorizedTasks": ["P1-04"],
+    "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
     "order": [
       "P1-01",
       "P1-02",
@@ -40,7 +42,7 @@
       "P1-21"
     ],
     "partialWorkPreserved": ["P1-03", "P1-04", "P1-10"],
-    "rule": "in_progress registra trabalho parcial existente; apenas activeTask recebe novo desenvolvimento. Dependência cruzada estritamente necessária é registrada na etapa ativa, sem ampliar a outra frente. Nenhum aceite é presumido.",
+    "rule": "in_progress registra trabalho parcial existente; activeTask e parallelAuthorizedTasks podem receber desenvolvimento em checkouts separados. Dependência cruzada é coordenada entre as frentes, sem ampliar outras etapas. Nenhum aceite é presumido.",
     "checkpoint": "docs/implantacao/fase-1/frentes-preservadas.md"
   },
   "reviewPrerequisite": {
@@ -162,6 +164,67 @@
       "acceptance": ["T01", "T02", "T03", "T04", "T27", "T36"],
       "status": "in_progress",
       "evidence": [
+        {
+          "kind": "guardian_course_progress_prepared",
+          "sql": "152pass/0fail/712asserts",
+          "publicRegression": "24pass/0fail/77asserts; 3 exact public files",
+          "inboxFixtureNarrowing": "2pass/0fail/11asserts; fixes TS2769 from run46609368261",
+          "independentReview": "clean; no empty review round",
+          "scope": "Fresh guardian read_progress authority with own real session, canonical persisted learner identity, bounded readonly SQL and final projection guard. No synthetic Study actor, payer authority, content payload, DDL, DI, routes or UI. Does not close P1-02."
+        },
+        {
+          "kind": "native_learning_conversation_inbox_prepared",
+          "sql": "147pass/0fail/695asserts",
+          "newFocusedSql": "2pass/0fail/11asserts",
+          "independentReview": "clean; no empty reviews-028",
+          "scope": "Readonly inbox with exact SQL timestamp cursor, qualified previews/counts/unread and subject/audience/scope. No DDL/DI/routes; public inbox/badges/staff/importer/cutover still pending. Does not close P1-02."
+        },
+        {
+          "kind": "native_learning_conversation_storage_prepared",
+          "migration": "0190_thankful_baron_strucker",
+          "sql": "145pass/0fail/684asserts",
+          "journal": "3pass/0fail/3asserts",
+          "legacyRed": "0pass/1fail: same UUID namespaces reuse one legacy conversation",
+          "populatedUpgrade": "189 to190; legacy rows, null provenance, microseconds, watermarks and indexes unchanged",
+          "review": ".compozy/tasks/fase1-familias/reviews-027",
+          "classificationGuardRed": "0pass/1fail; wrong canonical subject with copied legacy ID",
+          "preflight": "docs/implantacao/fase-1/evidencias/p1-02/thread-namespace-preflight.json",
+          "scope": "Canonical tables and learner post/read/markRead prepared, full namespace and sequence-based cursors/watermarks. No DI/importer/staff/jobs/inbox/public cutover. Migration of real history and all consumers still mandatory; does not close P1-02 or021001."
+        },
+        {
+          "kind": "pinned_railway_cli_installation_dependency_fix",
+          "failedRun": 46592048788,
+          "failure": "All code checks passed; staging deploy failed at npm CLI postinstall with GitHub release asset 618 jwt:expired before Railway access.",
+          "version": "5.62.1",
+          "assetId": 584829016,
+          "sha256": "2d04f08360b4c55f52b9e458e04987ec988261f16d2fb4fc4e7b2d43ad4a6cb2",
+          "readonlyDownloadQualification": "9166458 bytes; digest matched; single regular railway entry; Linux binary not executed on Windows",
+          "focusedWorkflowTests": "27pass/0fail/176asserts",
+          "independentReview": "clean; no empty reviews-027",
+          "githubLinuxQualification": "46603719251 SUCCESS, setup-railway and SSH readonly preflight",
+          "scope": "Verified official asset API installation, same CLI/SDK/gates; actual Linux action passed. No manual deploy or producer READY claim; P1-02 remains open."
+        },
+        {
+          "kind": "native_gallery_copy_publication_and_generation_window",
+          "sql": "135pass/0fail/631asserts",
+          "raceRed": "0pass/5fail; four catalogue races and generation expiry during actual quota wait",
+          "independentReview": "clean; no empty reviews-027",
+          "scope": "Publicação obrigatória reserve/assertActive e prazo próprio pós-espera. Sem DDL/DI/rotas; ownership de fonte, chaves/R2/jobs e021001 continuam pendentes. Não conclui P1-02."
+        },
+        {
+          "kind": "shared_submission_document_validation",
+          "unit": "5pass/0fail/18asserts",
+          "exactPublicHttpRegression": "110pass/0fail/442asserts; seven files",
+          "independentReview": "clean; no empty reviews-027",
+          "scope": "Extração para uso legado/nativo de recado, transporte Pinta/Molda, limites e formato Estúdio; formato2 preservado. Sem DDL/DI nova. Coordenação nativa, licença e efeitos continuam pendentes; não conclui P1-02."
+        },
+        {
+          "kind": "native_submission_receipt_probe_and_publication_prepared",
+          "sql": "129pass/0fail/615asserts",
+          "publicationRaceRed": "0pass/6fail; valid owned fixtures, actual quota wait",
+          "independentReview": "clean; no empty reviews-027",
+          "scope": "ACK readonly antes da validação de novo efeito, correlação integral compartilhada, publicação completa obrigatória em nova entrega. Sem DDL/DI/rotas; validação documental/cópias/recados/XP e021001 continuam abertos. Não conclui P1-02."
+        },
         {
           "kind": "native_recorded_studio_binding_prepared",
           "sql": "119pass/0fail/564asserts",

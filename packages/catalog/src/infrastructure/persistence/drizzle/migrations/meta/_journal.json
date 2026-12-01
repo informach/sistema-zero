@@ -120,6 +120,27 @@
       "when": 1796012382180,
       "tag": "0016_large_korvac",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796113582310,
+      "tag": "0017_shocking_silvermane",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796114062634,
+      "tag": "0018_worried_namora",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796115196920,
+      "tag": "0019_demonic_bucky",
+      "breakpoints": true
     }
   ]
 }

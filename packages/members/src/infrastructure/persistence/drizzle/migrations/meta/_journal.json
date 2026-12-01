@@ -1331,6 +1331,13 @@
       "when": 1796099503486,
       "tag": "0189_harsh_peter_quill",
       "breakpoints": true
+    },
+    {
+      "idx": 190,
+      "version": "7",
+      "when": 1796113312008,
+      "tag": "0190_thankful_baron_strucker",
+      "breakpoints": true
     }
   ]
 }

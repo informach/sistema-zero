@@ -2089,6 +2089,111 @@ export const teacherThreadStaffReads = members.table(
   ],
 )
 
+/** Canonical conversation replacement. Legacy threads remain inactive only after qualified cutover. */
+export const learningConversations = members.table(
+  'learning_conversations',
+  {
+    id: uuid('id').primaryKey(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    audience: courseAudienceEnum('audience').notNull(),
+    scopeKey: varchar('scope_key', { length: 200 }).notNull(),
+    contextType: teacherThreadContextEnum('context_type').notNull(),
+    contextRef: varchar('context_ref', { length: 500 }),
+    broadcastId: uuid('broadcast_id'),
+    workflowStatus: text('workflow_status')
+      .$type<'waiting_teacher' | 'waiting_student' | 'resolved'>()
+      .notNull(),
+    lastMessageSequence: integer('last_message_sequence').notNull(),
+    studentReadSequence: integer('student_read_sequence').notNull(),
+    courseId: uuid('course_id'),
+    lessonId: uuid('lesson_id'),
+    title: text('title'),
+    lastMessageAt: timestamp('last_message_at', { withTimezone: true }).notNull(),
+    studentLastReadAt: timestamp('student_last_read_at', { withTimezone: true }),
+    teacherLastReadAt: timestamp('teacher_last_read_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'learning_conversations_subject_check',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.creatorAccountSnapshotId}=${t.subjectId}) and (${t.subjectKind}<>'learner_profile' or ${t.audience}='kids')`,
+    ),
+    check(
+      'learning_conversations_context_check',
+      sql`(${t.contextType}='general' and ${t.contextRef} is null) or (${t.contextType}<>'general' and ${t.contextRef} is not null and length(${t.contextRef})>0)`,
+    ),
+    check('learning_conversations_scope_check', sql`${t.scopeKey} ~ '^[a-z0-9][a-z0-9:._/-]*$'`),
+    check(
+      'learning_conversations_workflow_check',
+      sql`${t.workflowStatus} in ('waiting_teacher','waiting_student','resolved')`,
+    ),
+    check(
+      'learning_conversations_sequence_check',
+      sql`${t.lastMessageSequence}>=0 and ${t.studentReadSequence}>=0 and ${t.studentReadSequence}<=${t.lastMessageSequence}`,
+    ),
+    uniqueIndex('learning_conversations_context_uq')
+      .on(t.subjectKind, t.subjectId, t.audience, t.scopeKey, t.contextType, t.contextRef)
+      .where(sql`${t.contextType}<>'general'`),
+    index('learning_conversations_subject_latest_idx').on(
+      t.subjectKind,
+      t.subjectId,
+      t.audience,
+      t.lastMessageAt,
+    ),
+    index('learning_conversations_latest_idx').on(t.lastMessageAt),
+  ],
+)
+
+export const learningConversationMessages = members.table(
+  'learning_conversation_messages',
+  {
+    id: uuid('id').primaryKey(),
+    sequence: integer('sequence').notNull(),
+    conversationId: uuid('conversation_id')
+      .notNull()
+      .references(() => learningConversations.id, { onDelete: 'cascade' }),
+    authorRole: teacherMessageRoleEnum('author_role').notNull(),
+    authorId: uuid('author_id'),
+    authorName: text('author_name'),
+    body: varchar('body', { length: 8000 }).notNull(),
+    spoken: boolean('spoken').notNull(),
+    helpContext:
+      jsonb('help_context').$type<
+        import('../../../domain/ports/teacher-thread-repository.port').TeacherHelpContext
+      >(),
+    /** No learner-command receipt for imported/staff events; never adopted by the learner writer. */
+    request:
+      jsonb('request').$type<
+        import('../../../domain/conversations/learning-conversation').LearningConversationPost
+      >(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('learning_conversation_messages_sequence_check', sql`${t.sequence}>0`),
+    uniqueIndex('learning_conversation_messages_sequence_uq').on(t.conversationId, t.sequence),
+    index('learning_conversation_messages_role_idx').on(t.conversationId, t.authorRole, t.sequence),
+  ],
+)
+
+export const learningConversationStaffReads = members.table(
+  'learning_conversation_staff_reads',
+  {
+    conversationId: uuid('conversation_id')
+      .notNull()
+      .references(() => learningConversations.id, { onDelete: 'cascade' }),
+    staffUserId: uuid('staff_user_id').notNull(),
+    readAt: timestamp('read_at', { withTimezone: true }).notNull(),
+    readSequence: integer('read_sequence').notNull(),
+  },
+  (t) => [
+    check('learning_conversation_staff_reads_sequence_check', sql`${t.readSequence}>=0`),
+    primaryKey({ columns: [t.conversationId, t.staffUserId] }),
+    index('learning_conversation_staff_reads_staff_idx').on(t.staffUserId, t.readAt),
+  ],
+)
+
 // ── Zappy do Studio: histórico por PERFIL + projeto local ───────────────────
 // O snapshot do projeto NUNCA é persistido. Só pergunta, resposta validada e
 // metadados agregáveis; `expires_at` é renovado no uso (retenção deslizante 30d).
@@ -4419,6 +4524,9 @@ export const schema = {
   aiUsageReservations,
   teacherThreads,
   teacherMessages,
+  learningConversations,
+  learningConversationMessages,
+  learningConversationStaffReads,
   zappyConversations,
   zappyMessages,
   zappyKnowledgeSources,

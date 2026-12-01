@@ -7,10 +7,14 @@ const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchem
 test('catálogo familiar: escrita e leitura da fonte exigem gestão ativa por JWT', () => {
   for (const [method, path] of [
     ['GET', 'source'],
+    ['GET', 'prepared'],
+    ['GET', 'state'],
     ['POST', 'prepare'],
     ['POST', 'revisions'],
     ['POST', 'revisions/11111111-1111-4111-8111-111111111111/publish'],
     ['POST', 'revisions/11111111-1111-4111-8111-111111111111/withdraw'],
+    ['POST', 'approvals'],
+    ['POST', 'approvals/11111111-1111-4111-8111-111111111111/revoke'],
   ] as const) {
     const route = registry.resolve(method, `/catalog/admin/family-prices/${path}`, 'v1')?.route
     expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })

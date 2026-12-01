@@ -1,5 +1,73 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: progresso do responsável preparado (01/12/2026, sem DI)
+
+GetGuardianCourseProgressService usa autorização Auth read_progress real existente
+e sessão própria do responsável. authorizeGuardianAction compartilha correlação
+exata request/decision com ParentControlsService; não aceita pagador como guarda.
+withGuardianLearningRead lê identidade canônica persistida em snapshot readonly,
+timeout SQL até prazo restante e guard pósconsulta; GET não cria perfil/namespace.
+Criador histórico cercado não impede criança; ator atual cercado/perfil terminal
+recusam. Compartilha apenas query de progresso, sem StudySID sintético ou licença.
+Projeção mínima sem conteúdo/URLs, com guard final. SQL152/712, público exato24/77,
+review independente limpo. Sem DDL/DI/rotas/UI; P102 e021001 continuam abertos.
+
+## P1-02: inbox canônica preparada (01/12/2026, sem DI)
+
+LearningConversationRepository.list readonly usa sujeito/vitrine/scope, preview,
+papel/contagem e unread por sequência. Inboxcursor conserva SQLtimestamp6dígitos
+e UUID, não Date truncada. Última mensagem por JOIN; contadores/subqueries usam
+builder/$count: SQL cru no SELECT de uma única tabela pode perder qualificação
+dos Column chunks e correlacionar id da tabela errada. Dois testes de µs/totais/
+unread passaram; SQL147/695, review independente limpo. Sem DDL/DI/rotas. Inbox
+pública/badges/staff/importador e demais consumidores continuam pendentes.
+
+## P1-02: conversas canônicas preparadas (01/12/2026, sem DI)
+
+0190_thankful_baron_strucker CLI cria learning_conversations/messages/staff_reads,
+índices somente dessas tabelas. Não altera recados antigos. Chavecompleta
+kind/id/audience/scope/type/ref no UNIQUE/advisory/lookup; adulto responsável no
+Kids não vira criança. Post/read/markRead com janela Auth e origem, sem fallback.
+Sequência por conversa dá paginação/unread sem confundir horários iguais. Replay
+não toca watermark; apresentação fica no primeiro snapshot. Cerca de migração
+exige ID+sujeito+vitrine correspondentes, sem inferir kind;027 corrigidoRED0/1,
+SQL145/684 e journal3/3, confirmação independente. Upgrade populado189→190 conserva
+legado/origemNULL/microssegundos/índices. Não classifica dados reais.
+ADR008/plano2026-12-01-p1-02-conversas-por-sujeito/guia conversas-por-sujeito.md.
+Importador, staff/jobs, inbox, todos consumidores/V2/UX/cutover ainda abertos.
+Nenhuma ativação antes do corte conjunto;021001/P102 e journalprodgateP120 abertos.
+
+## P1-02: publicação e prazo da cópia de galeria (01/12/2026, sem DI)
+
+LearningGalleryCopyRepository reserve/assertActive exigem publicação completa.
+Reserve confere sob locks; assertActive usa readonlysnapshot. Não basta revisão
+do bloco isolado. Geração existente compara expiresAt com clock depois da espera,
+não com o início da operação; sessão Auth válida não reabre geração expirada.
+RED0/5 real→SQL135/631; review independente limpo. Sem DDL/DI/rotas. Ownership
+de fonte/chavesR2/cópias/jobs ainda requerem composição nativa.021001/P102 abertos.
+
+## P1-02: documento da entrega compartilhado (01/12/2026)
+
+submission-document extrai validação/canonicalização/recado do SubmitStudioProject
+existente, que já usa os helpers. Pinta/Molda e EstúdioV3 mantêm regras; formato2
+preserva semântica anterior. Não confundir estrutura com permissão de runtime ou
+admissão de galeria. maxTriangles opcional prepara documento para ACK histórico;
+aplicar assertSubmissionTriangleLimit na entrega NOVA após consulta de recibo.
+Documento undefined agora ValidationError explícito. Unit5/18 e HTTP público
+EXATO110/442 em7arquivos passaram; review independente limpo. Sem DDL/DI nova.
+Nativecoordenação e efeitos continuam pendentes; não encerra021001/P102.
+
+## P1-02: recibo e publicação das entregas (01/12/2026, sem DI)
+
+LearningSubmissionRepository.findReceipt é readonly, não classifica nem grava.
+Correlaciona mesmo corpo/metadados/sujeito/origem/revisão que save; UUID canônico,
+fingerprint opaco intacto. Save exige LearningLessonPublication completa, mas
+reconhece nonce aceito antes de conferir publicação atual. Não usar save para
+sondar replay: validar documento novo na aplicação antes do efeito. Seis corridas
+de catálogo reproduzidas RED0/6 e corrigidas; SQL129/615 e review independente
+limpo. Sem DDL/DI; validação de documentos/cópias/recados/XP seguem pendentes.
+Não encerra021001/P102. Ver conferencia-de-atividades-por-sujeito.md.
+
 ## P1-02: vínculo nativo do Estúdio (01/12/2026, sem DI)
 
 LearnerStudioBindingService prepara/confirmar via LearningStudioBindingRepository.

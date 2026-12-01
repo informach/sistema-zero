@@ -31,6 +31,7 @@ import { useConfirm } from '@/components/admin/use-confirm'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { formatCents } from '@/lib/format'
 import type { Platform } from '@/lib/platform'
+import { FamilyPriceRevisions } from './family-price-revisions'
 
 function coverage(benefits: FamilyOfferBenefits): string {
   if (benefits.familyProfileCapacity)
@@ -235,6 +236,7 @@ function FamilyCatalog({ audience }: { audience: Platform }) {
               </Table>
             </div>
           </Card>
+          <FamilyPriceRevisions audience="kids" refreshKey={receipt?.operationId ?? null} />
           <details className="rounded-xl border border-border px-5 py-4 text-sm">
             <summary className="cursor-pointer font-bold">Origem e versão da tabela</summary>
             <dl className="mt-4 grid gap-2 text-muted-foreground">

@@ -1,6 +1,7 @@
 import type {
   FamilyCatalogPreparation,
   FamilyPricingQuote,
+  FamilyQuoteCoverage,
 } from '@sistemazero/core/family-commerce'
 import { sql } from 'drizzle-orm'
 import {
@@ -325,6 +326,8 @@ export const familyPricingQuotes = catalog.table(
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     claimedOrderId: uuid('claimed_order_id'),
     claimedAt: timestamp('claimed_at', { withTimezone: true }),
+    /** Cobertura medida pelo checkout no momento da reserva (prova da reconferência). */
+    claimCoverage: jsonb('claim_coverage').$type<FamilyQuoteCoverage>(),
   },
   (t) => [
     check(
@@ -349,8 +352,46 @@ export const familyCatalogPreparations = catalog.table('family_catalog_preparati
   preparedAt: timestamp('prepared_at', { withTimezone: true }).notNull(),
 })
 
+/**
+ * Aceite auditável que autoriza publicar uma revisão: preço (produto/financeiro) e qualificação
+ * da entrega. Escopo `homologation` publica na staging; `sale` é exigido na ativação (P1-21).
+ * Revogar não desfaz publicação já feita; para parar a venda, retire a revisão.
+ */
+export const familyPriceApprovals = catalog.table(
+  'family_price_approvals',
+  {
+    id: uuid('id').primaryKey(),
+    kind: text('kind').notNull(),
+    scope: text('scope').notNull(),
+    sourceSha256: text('source_sha256').notNull(),
+    // Registros anteriores a esta coluna ficam com lista vazia e não autorizam nenhuma revisão.
+    revisionIds: jsonb('revision_ids').$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    offerIds: jsonb('offer_ids').$type<string[]>().notNull(),
+    documentUrl: text('document_url').notNull(),
+    documentSha256: text('document_sha256').notNull(),
+    actorUserId: uuid('actor_user_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    state: text('state').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    revokedBy: uuid('revoked_by'),
+    revokeReason: text('revoke_reason'),
+  },
+  (t) => [
+    check('family_price_approval_kind_ck', sql`${t.kind} in ('pricing', 'delivery_qualification')`),
+    check('family_price_approval_scope_ck', sql`${t.scope} in ('homologation', 'sale')`),
+    check('family_price_approval_state_ck', sql`${t.state} in ('active', 'revoked')`),
+    check(
+      'family_price_approval_revocation_ck',
+      sql`(${t.state} = 'active' and ${t.revokedAt} is null and ${t.revokedBy} is null and ${t.revokeReason} is null) or (${t.state} = 'revoked' and ${t.revokedAt} is not null and ${t.revokedBy} is not null and ${t.revokeReason} is not null)`,
+    ),
+    index('family_price_approval_source_idx').on(t.sourceSha256, t.state),
+  ],
+)
+
 export const schema = {
   familyCatalogPreparations,
+  familyPriceApprovals,
   familyPriceRevisions,
   familyPriceHeads,
   familyPricePublications,

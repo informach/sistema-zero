@@ -3,6 +3,36 @@
 P1-02 em implementação. Os componentes descritos aqui estão preparados, sem
 registro nas rotas públicas ou na composição da aplicação.
 
+## Progresso para o responsável
+
+`GetGuardianCourseProgressService` consulta a autoridade de guarda já existente
+no Auth a cada operação. Exige `read_progress`, com a conta e a sessão reais do
+responsável, correlacionadas ao perfil solicitado e à decisão recebida. Ser
+pagador, criador histórico ou gestor financeiro não fornece essa permissão.
+
+`withGuardianLearningRead` obtém a identidade do perfil canônico persistido no
+Members. Um perfil ainda não classificado precisa do processo de admissão ou
+migração; a consulta não cria registros nem transforma o guardião em origem.
+Não fabrica sessão infantil para reaproveitar um guard de estudo. Uma cerca de
+exclusão do criador histórico não impede o responsável atual, mas a cerca do
+próprio solicitante e o encerramento do perfil recusam a leitura.
+
+A consulta usa um snapshot somente de leitura e limita cada instrução SQL ao
+prazo restante da decisão. Confere novamente o prazo após a consulta e após a
+projeção. Compartilha com o leitor infantil somente a consulta dos fatos de
+progresso qualificados: curso e grade publicada atuais, conclusões e última
+atividade. A resposta contém títulos, IDs e progresso; não inclui conteúdo de
+aula, URLs de mídia ou ferramentas. Não é licença para executar o curso nem
+relatório histórico de certificação.
+
+Cinco casos novos com PostgreSQL real verificaram permissão renovada por
+operação, falta de classificação, substituição do responsável, perfil terminal,
+expiração durante espera SQL e timeout real. Suíte consolidada: 152 testes e
+712 asserções. A extração do autorizador preservou os três arquivos públicos de
+regressão dos controles parentais: 24 testes e 77 asserções. Revisão independente
+sem novos achados. DI, rota e integração visual da área dos pais permanecem
+pendentes; este componente não encerra P1-02.
+
 ## Fluxo preparado
 
 `LearnerSectionProgressionService` recebe a aula carregada e autorizada pelo
@@ -204,6 +234,74 @@ SQL 119 testes/564 asserções, incluindo oito novos testes do vínculo. Regress
 local de baseline/runtime: 8 testes/105 asserções. Revisão independente sem novo
 achado. Sem migration, rota ou DI nova. Autorizações de execução, entregas,
 criações e efeitos derivados ainda precisam da integração completa.
+
+### Recibo de entrega antes da validação de um novo efeito
+
+`LearningSubmissionRepository.findReceipt` consulta o recibo em transação
+somente leitura. Um pedido desconhecido retorna ausência sem materializar perfil
+ou namespace. Um pedido aceito precisa corresponder ao sujeito, origem, aula,
+bloco, revisão, documento, recado, marca de fala e fingerprint originais. UUIDs
+são normalizados; hashes e fingerprints opacos não são alterados.
+
+A aplicação pode consultar esse ACK antes de validar uma entrega nova contra
+limites ou conteúdo que tenham mudado. A consulta não executa `save` como
+sondagem e não cria efeito. O próprio `save` compartilha a mesma correlação e
+reconhece o recibo antes da publicação atual, preservando projeto e backup.
+
+Toda entrega nova exige o snapshot completo usado nas guardas: curso,
+modalidade, estrutura e todos os blocos ativos. Essa conferência acontece sob
+as travas de publicação. Se outra alteração ocorrer durante a espera, o pedido
+não é redirecionado silenciosamente ao conteúdo novo. Seis testes reproduziram
+a aceitação indevida no componente preparado: retirar curso/aula, alterar
+estrutura/modalidade, mover a aula e modificar outro bloco. Antes da correção,
+0/6; depois, todos passam com rollback da materialização e dos fatos.
+
+SQL 129 testes/615 asserções, incluindo consulta de recibos inline/galeria,
+correlação integral, normalização de UUIDs, sessão vencida e perfil encerrado.
+Revisão independente sem novo achado. Sem DI, DDL ou nova rota. A validação dos
+documentos, as cópias externas e os efeitos de recados/recompensas continuam
+obrigações da composição completa; este protocolo não os simula.
+
+### Documento canônico da entrega
+
+As regras de recado e documento do serviço existente foram extraídas para
+`submission-document.ts`. O caminho público atual já usa esses helpers; o fluxo
+nativo poderá usá-los sem copiar a validação. Pinta conserva transporte canônico
+e limites de aula; Molda conserva o leitor estrito, serialização e limite de
+triângulos. O Estúdio conserva o comportamento do formato JavaScript existente
+e a validação estrutural do formato com ambiente fixado. Isso não autoriza a
+execução do projeto nem admite um snapshot de galeria vindo do navegador.
+
+No fluxo nativo, a preparação canônica pode preceder a consulta do recibo sem
+aplicar o limite de triângulos da publicação atual. Se não houver recibo, esse
+limite será conferido antes da nova gravação. Os recados são aparados e a marca
+de fala só é mantida quando existe texto. Documento ausente é explicitamente
+inválido, em vez de causar erro ao medir `JSON.stringify(undefined)`.
+
+Cinco testes diretos/18 asserções e a regressão pública exata de sete arquivos,
+110 testes/442 asserções, passaram, incluindo entregas Python e corridas de
+galeria. Revisão independente sem novo achado. Sem DDL ou DI nova; o protocolo
+completo de identidade, licença, recados e recompensas continua pendente.
+
+### Publicação na reserva da cópia de galeria
+
+Reservar uma geração e conferir se ela ainda está ativa agora exigem a publicação
+completa. Uma alteração no curso, na aula ou na estrutura não pode liberar a cópia
+com base apenas na revisão do bloco da galeria. A escrita confere o catálogo sob
+as travas compartilhadas de publicação; a leitura usa o mesmo snapshot.
+
+A validade da geração é comparada ao relógio após a espera pelas travas. Uma
+janela Auth ainda válida não reabre uma geração cujo próprio prazo já terminou.
+Gerações retidas continuam sem permissão de novas cópias pelo `assertActive`.
+Isso não substitui a consulta do recibo aceito antes de tentar novo envio.
+
+Cinco cenários reproduziram a falha no componente preparado, 0/5 antes da
+correção: curso/aula/estrutura/modalidade alterados durante a espera e geração
+que expira nessa espera. A regressão SQL passou em 135 testes/631 asserções,
+incluindo revalidação readonly após alterar a estrutura e retirar o curso.
+Revisão independente sem novo achado. Sem DDL ou DI; construção das chaves,
+posse do projeto fonte, operações R2 e cleanup por finalidade continuam na
+integração pendente.
 
 ### Composição pública ainda pendente
 

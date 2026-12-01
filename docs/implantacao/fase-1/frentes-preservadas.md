@@ -1,5 +1,10 @@
 # Retomada por etapa
 
+Atualização de01/12/2026: a direção autorizou outra sessão a executar P1-04
+em paralelo à P1-02. Ver `coordenacao-frentes.md`. A diretriz histórica abaixo
+permanece válida para outras etapas; cada frente conclui e revisa a própria
+etapa, com full review integrado ao final. Não descartar os trabalhos preservados.
+
 Diretriz da direção em30/11/2026: concluir e revisar uma etapa antes da próxima; full review integrado ao terminar a fase. P1-01 foi concluída e revisada; a etapa ativa agora é P1-02. Os estados in_progress de P1-03/04/10 conservam a verdade histórica de trabalho parcial, sem indicar desenvolvimento simultâneo autorizado pelo novo protocolo.
 
 ## Código publicado

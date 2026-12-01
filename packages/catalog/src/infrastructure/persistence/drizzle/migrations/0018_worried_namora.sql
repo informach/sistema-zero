@@ -1,0 +1,1 @@
+ALTER TABLE "catalog"."family_pricing_quotes" ADD COLUMN "claim_coverage" jsonb;
