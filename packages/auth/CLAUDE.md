@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: sessão atual de equipe para recados (01/12/2026)
+
+Produtor privado staff-conversation-authority com DI real, token obrigatório,
+sem Bearer/x-auth-* e no-store. SQL readonly confere SID próprio regular, papel
+TEAM_ROLES atual, status, senha definida, ausência de remoção/recibo terminal,
+revogação/Kids/desktop/impersonação. Resposta inclui pedido, papel e users.version
+real (pode ser0); janela <=2s começa antes daTX e respeita expiração da sessão.
+Clock/timeout recusam503. Core/staff define read/reply/manage, sem StudySID ou
+privileged; Members ainda deve autorizar destino e roteamento, não conceder
+acesso às instituições por papel global. Core2/12, SQL190/894, HTTP135/524,
+review independente limpo. Sem DDL/consumidor público; confirmar SHA implantado
+antes de integrar. Guia autoridade-equipe-recados.md; P102/021001 abertos.
+
 ## Prova SQL de expiração no estudo (01/12/2026)
 
 family-identity.test.ts observa a espera advisory real do trigger no banco

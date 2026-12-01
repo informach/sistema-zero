@@ -165,6 +165,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "current_staff_conversation_authority_producer",
+          "core": "2pass/0fail/12asserts",
+          "sql": "190pass/0fail/894asserts",
+          "newFocusedSql": "5pass/0fail/29asserts",
+          "httpRegression": "135pass/0fail/524asserts",
+          "independentReview": "clean; no empty review round",
+          "scope": "Private Auth producer with actual DI, fresh own regular staff session, current role/version and bounded purpose window. No DDL or public consumer; Members resource/routing authorization and full cutover remain mandatory. Does not close P1-02 or021001."
+        },
+        {
           "kind": "guardian_course_progress_prepared",
           "sql": "152pass/0fail/712asserts",
           "publicRegression": "24pass/0fail/77asserts; 3 exact public files",

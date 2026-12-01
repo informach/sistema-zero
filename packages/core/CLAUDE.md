@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/core
 
+## P1-02: contrato de autoridade da equipe para conversas (01/12/2026)
+
+Core/staff exporta conversation-authority: pedido estrito com conta/SID reais e
+finalidade read/reply/manage, UUID canônico e ator readonly. Decisão resolved
+tem papel TEAM_ROLES, users.version real >=0 e janela <=2s; denied não tem
+autoridade. Prova global de sessão, não licença ou autorização de instituição/
+conversa. Não converter em StudySID/VerifiedActor infantil. Core2/12; produtor
+Auth SQL190/894 e HTTP135/524, review independente limpo; consumidor pendente.
+
 ## Morada: encaixe pela base, vários por encaixe, troféu único (01/12/2026)
 
 Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu). Vale para o

@@ -29,6 +29,7 @@ import { ReadAccessIdentityService } from './application/internal/read-access-id
 import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
+import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
 import { LogoutService } from './application/logout/logout.service'
@@ -93,6 +94,7 @@ import { DrizzleProfileAdultNoticeRepository } from './infrastructure/persistenc
 import { DrizzleProfileCohortRepository } from './infrastructure/persistence/drizzle/profile-cohort.repository'
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
+import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/persistence/drizzle/staff-conversation-authority.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from './infrastructure/security/bun-password-hasher'
@@ -487,6 +489,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     learnerStorage: new ReadLearnerStorageService(
       new DrizzleLearnerStorageRepository(db, () => new Date()),
+    ),
+    staffConversationAuthority: new ReadStaffConversationAuthorityService(
+      new DrizzleStaffConversationAuthorityRepository(db, () => new Date()),
     ),
     // Vínculos com instituições (S2S; o serviço `institutions` passa a chamar no lote 11).
     institutionLinks: new InstitutionLinksService(

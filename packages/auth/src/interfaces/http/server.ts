@@ -29,6 +29,7 @@ import type { ReadAccessIdentityService } from '../../application/internal/read-
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
+import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
 import type { LogoutService } from '../../application/logout/logout.service'
@@ -71,10 +72,12 @@ import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { staffRoutes } from './routes/staff.routes'
+import { staffConversationAuthorityRoutes } from './routes/staff-conversation-authority.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
   learnerStorage?: ReadLearnerStorageService
+  staffConversationAuthority?: ReadStaffConversationAuthorityService
   guardianshipPolicies?: GuardianshipPolicyService
   assurance?: AssuranceService
   consentPolicies?: ConsentPolicyService
@@ -280,6 +283,14 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.staffConversationAuthority
+        ? staffConversationAuthorityRoutes({
+            service: deps.staffConversationAuthority,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
     .use(
       deps.learnerStorage
         ? learnerStorageRoutes({

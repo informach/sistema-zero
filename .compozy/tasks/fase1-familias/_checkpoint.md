@@ -2,6 +2,20 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: produtor de autorização atual da equipe registrado.**
+Auth privado staff-conversation-authority tem DI/token obrigatório/no-store,
+recusa Bearer/x-auth-*. Consulta SID regular próprio e papel/version reais com
+status/senha/remoção/Kids/desktop/impersonação/revogação; janela2s desde antes da
+TX e até expiração da sessão, timeout real503. Só prova global de equipe;
+Members ainda deve autorizar destino/roteamento, sem StudySID/privileged.
+Core2/12, SQL190/894 (5novos/29), HTTP135/524, review independente limpo. SemDDL
+ou consumidor público. Plano/guia autoridade-equipe-recados. bea5adSQL/tipos
+aprendizagem/identidade/financeiro GitHub46612746818 aprovados; interfaces ainda
+ativas. Integração ff de1ecf3ae13 preserva frente Morada publicada por outra sessão.
+Auth READY novo não confirmado; globalcf6 continua rodando. Próximo: consumidor
+e porta staff/conversas, jobs/importador, entregas/licença,V2/UX/corte. P102/021001
+abertos; preservar WIP Gateway/prefs/provider, P104 em outra sessão.
+
 **P1-02 ativa: progresso do responsável preparado, sem DI.**
 Autorização Auth real existente, fresca por operação, correlaciona conta/SID/
 perfil/finalidade. GetGuardianCourseProgress usa read_progress e sessão própria;
