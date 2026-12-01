@@ -6,6 +6,7 @@ import {
   type ProviderNotificationQueue,
 } from '../../../domain/ports/provider-notification-queue.port'
 import { validateProviderNotificationToken } from '../../../domain/ports/provider-notification-token'
+import { validateProviderPixBatch } from '../../../domain/ports/provider-pix-receipt'
 import { ValidationError } from '../../../domain/shared/errors'
 import type { Database } from './db'
 import { providerNotificationRequests as rows } from './schema'
@@ -28,6 +29,29 @@ export class DrizzleProviderNotificationQueue implements ProviderNotificationQue
       .values({ provider: this.provider, token })
       .onConflictDoUpdate({
         target: [rows.provider, rows.token],
+        set: {
+          requestedVersion: sql`${rows.requestedVersion} + 1`,
+          nextAttemptAt: clock,
+          lastReceivedAt: clock,
+          updatedAt: clock,
+        },
+      })
+  }
+
+  async enqueuePix(txids: readonly string[]): Promise<void> {
+    validateProviderPixBatch(txids)
+    // A single statement is atomic, including conflict increments. Sort to avoid inverted row locks.
+    await this.db
+      .insert(rows)
+      .values(
+        [...new Set(txids)].sort().map((pixTxid) => ({
+          provider: this.provider,
+          targetKind: 'PIX' as const,
+          pixTxid,
+        })),
+      )
+      .onConflictDoUpdate({
+        target: [rows.provider, rows.pixTxid],
         set: {
           requestedVersion: sql`${rows.requestedVersion} + 1`,
           nextAttemptAt: clock,
@@ -76,6 +100,8 @@ export class DrizzleProviderNotificationQueue implements ProviderNotificationQue
         .returning({
           id: rows.id,
           token: rows.token,
+          kind: rows.targetKind,
+          txid: rows.pixTxid,
           requestedVersion: rows.leasedVersion,
           leaseId: rows.leaseId,
           leaseUntil: rows.leaseUntil,
@@ -84,12 +110,17 @@ export class DrizzleProviderNotificationQueue implements ProviderNotificationQue
           claimed.map((row) => {
             if (row.requestedVersion === null || !row.leaseId || !row.leaseUntil)
               throw new Error('Invalid notification lease')
-            return {
-              ...row,
+            const identity = {
+              id: row.id,
               requestedVersion: row.requestedVersion,
               leaseId: row.leaseId,
               leaseUntil: row.leaseUntil,
             }
+            if (row.kind === 'TOKEN' && row.token !== null && row.txid === null)
+              return { ...identity, kind: 'TOKEN' as const, token: row.token, txid: null }
+            if (row.kind === 'PIX' && row.txid !== null && row.token === null)
+              return { ...identity, kind: 'PIX' as const, token: null, txid: row.txid }
+            throw new Error('Invalid notification target')
           }),
         )
     })
@@ -156,7 +187,8 @@ export class DrizzleProviderNotificationQueue implements ProviderNotificationQue
     return and(
       eq(rows.id, lease.id),
       eq(rows.provider, this.provider),
-      eq(rows.token, lease.token),
+      eq(rows.targetKind, lease.kind),
+      lease.kind === 'TOKEN' ? eq(rows.token, lease.token) : eq(rows.pixTxid, lease.txid),
       eq(rows.leaseId, lease.leaseId),
       eq(rows.leasedVersion, lease.requestedVersion),
       sql`${rows.leaseUntil} > ${clock}`,

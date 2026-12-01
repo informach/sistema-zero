@@ -19,12 +19,15 @@ function fixture(size = 1) {
   const items: NotificationLease[] = Array.from({ length: size }, (_, i) => ({
     id: crypto.randomUUID(),
     token: `private-${i}`,
+    kind: 'TOKEN',
+    txid: null,
     requestedVersion: 1n,
     leaseId: crypto.randomUUID(),
     leaseUntil: new Date(Date.now() + 1_000),
   }))
   const queue = {
     enqueue: mock(async (_token: string) => {}),
+    enqueuePix: mock(async (_txids: readonly string[]) => {}),
     claim: mock(async (limit: number, _leaseMs: number) => items.splice(0, limit)),
     renew: mock(async (_lease: NotificationLease, _leaseMs: number) => true),
     finish: mock(async (_lease: NotificationLease, _result: NotificationResult) => true),
@@ -36,13 +39,80 @@ function fixture(size = 1) {
 }
 
 describe('provider notification reception and read worker', () => {
+  test('Pix receipt waits for its batch commit and sanitizes a failed persistence attempt', async () => {
+    const persisted = deferred<void>()
+    const f = fixture(0)
+    f.queue.enqueuePix.mockImplementation(async () => persisted.promise)
+    const receive = new ReceiveProviderNotificationService(f.queue)
+    const txid = '4edf0c0921fd4483868e4cb3a81db922'
+    let done = false
+    const work = receive.executePix({ txids: [txid] }).then(() => {
+      done = true
+    })
+    expect(done).toBe(false)
+    persisted.resolve()
+    await work
+    expect(done).toBe(true)
+    f.queue.enqueuePix.mockImplementation(async () => {
+      throw new Error('SQL includes private txid')
+    })
+    let failure: unknown
+    try {
+      await receive.executePix({ txids: [txid] })
+    } catch (error) {
+      failure = error
+    }
+    expect(failure).toMatchObject({ code: 'PROVIDER_NOTIFICATION_RECEIPT_UNAVAILABLE' })
+    expect(failure instanceof Error && failure.cause === undefined).toBe(true)
+    expect(String(failure)).not.toContain('SQL')
+    expect(f.queue.enqueue).not.toHaveBeenCalled()
+  })
+
+  test('worker dispatches Pix to its own read handler, never to the token GET', async () => {
+    const f = fixture(0)
+    const lease: NotificationLease = {
+      id: crypto.randomUUID(),
+      kind: 'PIX',
+      token: null,
+      txid: '4edf0c0921fd4483868e4cb3a81db922',
+      requestedVersion: 1n,
+      leaseId: crypto.randomUUID(),
+      leaseUntil: new Date(Date.now() + 1_000),
+    }
+    let claimed = false
+    f.queue.claim.mockImplementation(async () => {
+      if (claimed) return []
+      claimed = true
+      return [lease]
+    })
+    const tokenHandler = { execute: mock(async () => ({ kind: 'COMPLETE' as const })) }
+    const pixHandler = {
+      execute: mock(async (_input: { items: { txid: string }[] }) => ({
+        kind: 'REVIEW' as const,
+        reason: 'REFUND_REQUIRES_REVIEW' as const,
+      })),
+    }
+    await new ProviderNotificationWorker(
+      f.queue,
+      tokenHandler,
+      silentLogger,
+      f.options,
+      pixHandler,
+    ).tick()
+    expect(tokenHandler.execute).not.toHaveBeenCalled()
+    expect(pixHandler.execute.mock.calls).toEqual([[{ items: [{ txid: lease.txid }] }]])
+    expect(f.queue.finish.mock.calls[0]?.[1]).toEqual({
+      kind: 'REVIEW',
+      reason: 'REFUND_REQUIRES_REVIEW',
+    })
+  })
   test.each([
     'token\n',
     'token\r\n',
     'token\u0000',
     'a'.repeat(257),
   ])('invalid token cannot reach persistence: %j', async (token) => {
-    const queue = { enqueue: mock(async () => {}) }
+    const queue = { enqueue: mock(async () => {}), enqueuePix: mock(async () => {}) }
     await expect(new ReceiveProviderNotificationService(queue).execute({ token })).rejects.toThrow(
       'inválido',
     )
@@ -50,7 +120,10 @@ describe('provider notification reception and read worker', () => {
   })
   test('receive waits for persistence and replaces SQL parameter errors with a finite safe error', async () => {
     const persisted = deferred<void>()
-    const queue = { enqueue: mock(async (_token: string) => persisted.promise) }
+    const queue = {
+      enqueue: mock(async (_token: string) => persisted.promise),
+      enqueuePix: mock(async () => {}),
+    }
     const receive = new ReceiveProviderNotificationService(queue)
     let done = false
     const work = receive.execute({ token: 'private-token' }).then(() => {

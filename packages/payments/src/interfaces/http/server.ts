@@ -7,7 +7,6 @@ import type { GetAdminSubscriptionService } from '../../application/get-admin-su
 import type { GetMyPaymentService } from '../../application/get-my-payment/get-my-payment.service'
 import type { GetPaymentService } from '../../application/get-payment/get-payment.service'
 import type { GetSubscriptionService } from '../../application/get-subscription/get-subscription.service'
-import type { HandleProviderWebhookService } from '../../application/handle-provider-webhook/handle-provider-webhook.service'
 import type { ListMyPaymentsService } from '../../application/list-my-payments/list-my-payments.service'
 import type { ListMySubscriptionsService } from '../../application/list-my-subscriptions/list-my-subscriptions.service'
 import type { ListPaymentsService } from '../../application/list-payments/list-payments.service'
@@ -73,7 +72,6 @@ export interface HttpDeps {
   resolveSupersededRecovery: import('../../application/subscription-recovery/resolve-superseded-recovery.service').ResolveSupersededRecoveryService
   retrySubscriptionCharge: RetrySubscriptionChargeService
   updateSubscriptionCard: UpdateSubscriptionCardService
-  handleWebhook: HandleProviderWebhookService
   receiveProviderNotification: ReceiveProviderNotificationService
   getMetrics: () => Promise<MetricsSnapshot>
   // Leitura admin (painel @sistemazero/admin) — RBAC no gateway + `requireAdmin` aqui.
@@ -216,7 +214,6 @@ export function createServer(deps: HttpDeps) {
     .use(metricsRoutes(deps.getMetrics, deps.env.METRICS_TOKEN))
     .use(
       webhooksRoutes({
-        handleWebhook: deps.handleWebhook,
         receiveProviderNotification: deps.receiveProviderNotification,
         logger: deps.logger,
         webhookSecret: deps.env.EFI_WEBHOOK_SECRET,

@@ -370,7 +370,7 @@ export class FakePixGateway implements PaymentGateway {
   readonly creationChargeObservations = new Map<string, CreatedChargeObservation>()
   readonly creationSubscriptionObservations = new Map<string, CreatedSubscriptionObservation>()
   pixCreationReference(paymentId: string): string {
-    return `txid-${paymentId.slice(0, 8)}`
+    return paymentId.replaceAll('-', '')
   }
   async observeCreatedCharge(input: {
     method: 'PIX' | 'BOLETO' | 'CREDIT_CARD'

@@ -987,7 +987,9 @@ export const providerNotificationRequests = paymentsSchema.table(
   {
     id: uuid('id').primaryKey().defaultRandom(),
     provider: text('provider').notNull(),
-    token: text('token').notNull(),
+    targetKind: text('target_kind').$type<'TOKEN' | 'PIX'>().notNull().default('TOKEN'),
+    token: text('token'),
+    pixTxid: text('pix_txid'),
     requestedVersion: bigint('requested_version', { mode: 'bigint' }).notNull().default(sql`1`),
     completedVersion: bigint('completed_version', { mode: 'bigint' }).notNull().default(sql`0`),
     leasedVersion: bigint('leased_version', { mode: 'bigint' }),
@@ -1005,12 +1007,13 @@ export const providerNotificationRequests = paymentsSchema.table(
   },
   (t) => [
     uniqueIndex('provider_notification_token_uq').on(t.provider, t.token),
+    uniqueIndex('provider_notification_pix_uq').on(t.provider, t.pixTxid),
     index('provider_notification_due_idx')
       .on(t.nextAttemptAt, t.id)
       .where(sql`${t.completedVersion} < ${t.requestedVersion} and ${t.nextAttemptAt} is not null`),
     check(
       'provider_notification_identity_check',
-      sql`length(${t.provider}) between 1 and 64 and length(${t.token}) between 1 and 256 and ${t.token} ~ '^[a-zA-Z0-9_-]+$'`,
+      sql`length(${t.provider}) between 1 and 64 and ((${t.targetKind} = 'TOKEN' and ${t.token} is not null and ${t.pixTxid} is null and length(${t.token}) between 1 and 256 and ${t.token} ~ '^[a-zA-Z0-9_-]+$') or (${t.targetKind} = 'PIX' and ${t.token} is null and ${t.pixTxid} is not null and length(${t.pixTxid}) between 26 and 35 and ${t.pixTxid} ~ '^[a-zA-Z0-9]+$'))`,
     ),
     check(
       'provider_notification_versions_check',

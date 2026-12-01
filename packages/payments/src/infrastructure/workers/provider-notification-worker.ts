@@ -30,6 +30,9 @@ export class ProviderNotificationWorker {
       leaseMs: 60_000,
       renewEveryMs: 20_000,
     },
+    private readonly pixHandler?: {
+      execute(input: { items: { txid: string }[] }): Promise<NotificationResult>
+    },
   ) {
     const o = options
     if (
@@ -118,7 +121,12 @@ export class ProviderNotificationWorker {
     }, this.options.renewEveryMs)
     let result: NotificationResult
     try {
-      result = await this.handler.execute({ token: lease.token })
+      result =
+        lease.kind === 'TOKEN'
+          ? await this.handler.execute({ token: lease.token })
+          : this.pixHandler
+            ? await this.pixHandler.execute({ items: [{ txid: lease.txid }] })
+            : { kind: 'RETRY', reason: 'LOCAL_FAILURE' }
     } catch (error) {
       result = notificationFailure(error)
     } finally {

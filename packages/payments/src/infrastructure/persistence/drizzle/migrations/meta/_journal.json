@@ -281,6 +281,13 @@
       "when": 1796087751965,
       "tag": "0039_provider_notification_review",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796091514305,
+      "tag": "0040_provider_notification_pix_targets",
+      "breakpoints": true
     }
   ]
 }

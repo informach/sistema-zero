@@ -201,6 +201,35 @@ describe.skipIf(!environment)(
       expect((await conn.sql`select count(*)::int n from payments.outbox`)[0]!.n).toBe(0)
     })
 
+    test('Pix review and audited recheck use receipt identity without exposing either target key', async () => {
+      const txid = '4edf0c0921fd4483868e4cb3a81db922'
+      await queue.enqueuePix([txid])
+      const [lease] = await queue.claim(1, 60_000)
+      if (lease?.kind !== 'PIX') throw new Error('Expected Pix receipt')
+      await queue.finish(lease, { kind: 'REVIEW', reason: 'REFUND_REQUIRES_REVIEW' })
+      const page = await ops.list({ kind: 'NOTIFICATION', limit: 20, offset: 0 })
+      expect(page.items[0]).toMatchObject({
+        id: lease.id,
+        state: 'REVIEW',
+        lastReason: 'REFUND_REQUIRES_REVIEW',
+      })
+      expect(JSON.stringify(page)).not.toContain(txid)
+      expect(JSON.stringify(page)).not.toContain('pixTxid')
+      expect(await ops.requestNotificationRecheck(request(lease.id))).toEqual({
+        receiptId: lease.id,
+        requestedVersion: '2',
+      })
+      expect(
+        (await competing.list({ kind: 'NOTIFICATION', limit: 20, offset: 0 })).items[0],
+      ).toMatchObject({ state: 'PENDING' })
+      expect((await queue.claim(1, 60_000))[0]).toMatchObject({
+        id: lease.id,
+        kind: 'PIX',
+        txid,
+        requestedVersion: 2n,
+      })
+    })
+
     test('same request replay across two connections increments once, including after receipt retention', async () => {
       const row = await receipt(),
         input = request(row.id)

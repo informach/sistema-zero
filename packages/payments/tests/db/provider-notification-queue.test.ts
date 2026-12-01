@@ -50,6 +50,105 @@ describe.skipIf(!environment)('durable provider receipts: owned PostgreSQL', () 
     expect(await queue.claim(1, 60_000)).toEqual([])
   })
 
+  test('Pix batch is durable, typed, deduplicated per arrival and isolated from tokens', async () => {
+    const txid = '4edf0c0921fd4483868e4cb3a81db922'
+    await queue.enqueue(txid)
+    await queue.enqueuePix([txid, txid])
+    const leases = await competing.claim(10, 60_000)
+    expect(leases).toHaveLength(2)
+    const pix = leases.find((row) => row.kind === 'PIX')
+    const token = leases.find((row) => row.kind === 'TOKEN')
+    expect(pix).toMatchObject({ kind: 'PIX', txid, token: null, requestedVersion: 1n })
+    expect(token).toMatchObject({ kind: 'TOKEN', token: txid, txid: null, requestedVersion: 1n })
+    if (!pix || !token) throw new Error('Missing typed receipts')
+    expect(await queue.finish({ ...pix, id: token.id }, { kind: 'COMPLETE' })).toBe(false)
+    await queue.enqueuePix([txid])
+    expect(await competing.finish(pix, { kind: 'COMPLETE' })).toBe(true)
+    expect((await queue.claim(1, 60_000))[0]).toMatchObject({ kind: 'PIX', requestedVersion: 2n })
+  })
+
+  test('invalid Pix batches never persist a prefix; SQL rejects a mixed target', async () => {
+    const txid = '4edf0c0921fd4483868e4cb3a81db922'
+    for (const batch of [[], [txid, 'bad/txid'], Array.from({ length: 101 }, () => txid)]) {
+      let failure: unknown
+      try {
+        await queue.enqueuePix(batch)
+      } catch (error) {
+        failure = error
+      }
+      expect(failure).toBeDefined()
+    }
+    expect(
+      (await conn.sql`select count(*)::int count from payments.provider_notification_requests`)[0]
+        ?.count,
+    ).toBe(0)
+    await queue.enqueuePix([txid])
+    for (const fragment of [
+      "target_kind = 'OTHER'",
+      "token = 'also-a-token'",
+      'pix_txid = null',
+      "pix_txid = 'bad/txid'",
+      "target_kind = 'TOKEN'",
+    ]) {
+      let failure: unknown
+      try {
+        await conn.sql.unsafe(`update payments.provider_notification_requests set ${fragment}`)
+      } catch (error) {
+        failure = error
+      }
+      expect(failure).toBeDefined()
+    }
+  })
+
+  test.each([
+    'COMPLETE',
+    'RETRY',
+    'REVIEW',
+  ] as const)('two Pix readers and a later arrival preserve the next generation after %s', async (kind) => {
+    const txids = ['4edf0c0921fd4483868e4cb3a81db922', '5edf0c0921fd4483868e4cb3a81db922']
+    await queue.enqueuePix(txids)
+    const batches = await Promise.all([queue.claim(2, 60_000), competing.claim(2, 60_000)])
+    const leases = batches.flat()
+    expect(leases).toHaveLength(2)
+    expect(new Set(leases.map((row) => row.id)).size).toBe(2)
+    const first = leases[0]
+    if (first?.kind !== 'PIX') throw new Error('Expected Pix lease')
+    await competing.enqueuePix([first.txid])
+    expect(await queue.renew(first, 60_000)).toBe(true)
+    expect(
+      await queue.finish(first, kind === 'COMPLETE' ? { kind } : { kind, reason: 'LOCAL_FAILURE' }),
+    ).toBe(true)
+    const [next] = await competing.claim(1, 60_000)
+    expect(next).toMatchObject({ kind: 'PIX', txid: first.txid, requestedVersion: 2n })
+    expect(next?.leaseId).not.toBe(first.leaseId)
+    expect(await queue.finish(first, { kind: 'COMPLETE' })).toBe(false)
+  })
+
+  test('a SQL failure in one Pix row rolls the entire batch back', async () => {
+    const a = '4edf0c0921fd4483868e4cb3a81db922',
+      b = '5edf0c0921fd4483868e4cb3a81db922'
+    await conn.sql`create function payments.controlled_pix_receipt_failure() returns trigger language plpgsql as $$
+      begin if new.pix_txid like '5%' then raise exception 'controlled receipt failure'; end if; return new; end $$`
+    await conn.sql`create trigger controlled_pix_receipt_failure before insert on payments.provider_notification_requests
+      for each row execute function payments.controlled_pix_receipt_failure()`
+    try {
+      let failure: unknown
+      try {
+        await queue.enqueuePix([a, b])
+      } catch (error) {
+        failure = error
+      }
+      expect(failure).toBeDefined()
+      expect(
+        (await conn.sql`select count(*)::int count from payments.provider_notification_requests`)[0]
+          ?.count,
+      ).toBe(0)
+    } finally {
+      await conn.sql`drop trigger controlled_pix_receipt_failure on payments.provider_notification_requests`
+      await conn.sql`drop function payments.controlled_pix_receipt_failure()`
+    }
+  })
+
   test.each([
     'COMPLETE',
     'RETRY',
@@ -93,6 +192,7 @@ describe.skipIf(!environment)('durable provider receipts: owned PostgreSQL', () 
     expect(new Set(leases.map((l) => l.leaseId)).size).toBe(2)
     const first = leases[0]!,
       second = leases[1]!
+    if (first.kind !== 'TOKEN' || second.kind !== 'TOKEN') throw new Error('Expected token leases')
     await queue.enqueue(first.token)
     expect(await queue.finish({ ...first, requestedVersion: 2n }, { kind: 'COMPLETE' })).toBe(false)
     expect(await queue.renew({ ...first, requestedVersion: 2n }, 60_000)).toBe(false)
@@ -132,7 +232,9 @@ describe.skipIf(!environment)('durable provider receipts: owned PostgreSQL', () 
     expect(batches.flat()).toHaveLength(5)
     expect(new Set(batches.flat().map((l) => l.id)).size).toBe(5)
     // An independent connection can update while all read leases remain live.
-    await competing.enqueue(batches[0][0]!.token)
+    const first = batches[0][0]!
+    if (first.kind !== 'TOKEN') throw new Error('Expected token lease')
+    await competing.enqueue(first.token)
     expect(await queue.renew(batches[0][0]!, 60_000)).toBe(true)
   })
 

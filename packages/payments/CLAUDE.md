@@ -14,6 +14,8 @@ Diagnóstico: `GET /payments/admin/creation-review` projeta fontes incertas e av
 
 ## Multiplayer: fonte financeira versionada (30/11/2026, MP-13 em andamento)
 
+Recibos Pix: migration gerada `0040_provider_notification_pix_targets` evolui a mesma fila com alvo discriminado TOKEN/PIX, colunas próprias e constraints exclusivas. Lote validado inteiro e gravado atomicamente antes do 200; falha retorna 503 saneado. O worker escolhe o GET correto; o handler Pix consulta antes do dedupe do efeito, inclusive para legado. A composição liga ambos os handlers. REVIEW operacional não revoga sozinho uma captura paga. Aplicar 0040 antes do binário e drenar workers anteriores; não reverter o schema com recibos Pix pendentes. Nenhuma variável nova. Provas e fronteira: `docs/qa/multiplayer/MP-13-recibos-pix-duraveis.md`.
+
 `DrizzleFinancialSourceJournal.transact` deve envolver toda escrita relevante, antes de locks de agregado: avulso usa pagamento, filho usa assinatura real, e `recordPaidCycle` usa a mesma fonte pai. Claims, calendário indicativo e revisão de contadores não são cobertura paga. Snapshots completos, cabeça e ponteiro `entitlement_source.changed` pertencem ao mesmo commit; hashes dos fatos evitam versões causadas por telemetria. O ledger confirma o ciclo, não o contador ou apenas o filho PAID.
 
 Migrations `0032_entitlement_source_snapshots` gerada e `0033_entitlement_source_guards` customizada só criam estruturas novas. Snapshots são imutáveis; head não regride nem desaparece com zero capturas; constraint diferida exige head e outbox. Limite de 4.096 capturas e 2 MiB, sem truncamento. Os fatos não contêm contato, cartão, token ou conta Auth inventada.

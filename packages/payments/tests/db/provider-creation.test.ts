@@ -509,7 +509,7 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
       recovery,
     )
     const pix = new HandleProviderWebhookService(payments, gateway, inbox, silentLogger, recovery)
-    const eventId = method === 'PIX' ? 'controlled-pix-event' : `cobrancas:${externalId}:PAID`
+    const eventId = method === 'PIX' ? externalId : `cobrancas:${externalId}:PAID`
     await inbox.registerIfNew({
       provider: 'EFI',
       eventId,
@@ -527,56 +527,65 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     expect((await payments.findById(first.id))?.status).toBe('PENDING')
     await conn.sql`update payments.webhook_events set payload = jsonb_set(payload, '{__processingStartedAt}', '"2020-01-01T00:00:00.000Z"'::jsonb) where provider='EFI' and provider_event_id=${eventId}`
     for (let repeat = 0; repeat < 2; repeat++) {
-      if (method === 'PIX')
-        await pix.execute({ items: [{ txid: externalId, endToEndId: eventId }] })
-      else {
-        const queue = new DrizzleProviderNotificationQueue(conn.db)
-        const app = new Elysia().use(
-          webhooksRoutes({
-            receiveProviderNotification: new ReceiveProviderNotificationService(queue),
-            handleWebhook: pix,
-            logger: silentLogger,
-            rateLimiter: new InMemoryRateLimiter(600),
-          }),
-        )
-        const response = await app.handle(
-          new Request('http://localhost/webhooks/efi/cobrancas', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ notification: 'controlled-token' }),
-          }),
-        )
-        expect(response.status).toBe(200)
-        if (repeat === 0) expect((await payments.findById(first.id))?.status).toBe('PENDING')
-        const [interrupted] = await queue.claim(1, 60_000)
-        // Efí already considers this token received. Simulate process loss before local handling/ACK.
-        await gateway.getNotification(interrupted!.token)
-        await conn.sql`update payments.provider_notification_requests set lease_until=clock_timestamp()-interval '1 second'`
-        const restartedQueue = new DrizzleProviderNotificationQueue(other.db)
-        if (repeat === 0)
-          restartedQueue.finish = async () => {
-            throw new Error('Controlled ACK loss after financial commit')
-          }
-        const restarted = new ProviderNotificationWorker(restartedQueue, handler, silentLogger)
-        await restarted.tick()
-        if (repeat === 0) {
-          expect((await payments.findById(first.id))?.status).toBe('PAID')
-          const [unfinished] =
-            await conn.sql`select completed_version from payments.provider_notification_requests`
-          expect(unfinished!.completed_version).toBe(0n)
-          await conn.sql`update payments.provider_notification_requests set lease_until=clock_timestamp()-interval '1 second'`
-          await new ProviderNotificationWorker(
-            new DrizzleProviderNotificationQueue(other.db),
-            handler,
-            silentLogger,
-          ).tick()
+      const queue = new DrizzleProviderNotificationQueue(conn.db)
+      const app = new Elysia().use(
+        webhooksRoutes({
+          receiveProviderNotification: new ReceiveProviderNotificationService(queue),
+          logger: silentLogger,
+          rateLimiter: new InMemoryRateLimiter(600),
+        }),
+      )
+      const response = await app.handle(
+        new Request(`http://localhost/webhooks/efi/${method === 'PIX' ? 'pix' : 'cobrancas'}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(
+            method === 'PIX'
+              ? { pix: [{ txid: externalId }] }
+              : { notification: 'controlled-token' },
+          ),
+        }),
+      )
+      expect(response.status).toBe(200)
+      if (repeat === 0) expect((await payments.findById(first.id))?.status).toBe('PENDING')
+      const [interrupted] = await queue.claim(1, 60_000)
+      // Efí already considers this token received. Simulate process loss before local handling/ACK.
+      if (!interrupted) throw new Error('Expected durable receipt')
+      if (interrupted.kind === 'TOKEN') await gateway.getNotification(interrupted.token)
+      else await gateway.observeCreatedCharge({ method: 'PIX', id: interrupted.txid })
+      await conn.sql`update payments.provider_notification_requests set lease_until=clock_timestamp()-interval '1 second'`
+      const restartedQueue = new DrizzleProviderNotificationQueue(other.db)
+      if (repeat === 0)
+        restartedQueue.finish = async () => {
+          throw new Error('Controlled ACK loss after financial commit')
         }
-        expect(await queue.finish(interrupted!, { kind: 'COMPLETE' })).toBe(false)
-        const [receipt] =
-          await conn.sql`select requested_version,completed_version,last_outcome from payments.provider_notification_requests`
-        expect(receipt!.completed_version).toBe(receipt!.requested_version)
-        expect(receipt!.last_outcome).toBe('COMPLETE')
+      const restarted = new ProviderNotificationWorker(
+        restartedQueue,
+        handler,
+        silentLogger,
+        undefined,
+        pix,
+      )
+      await restarted.tick()
+      if (repeat === 0) {
+        expect((await payments.findById(first.id))?.status).toBe('PAID')
+        const [unfinished] =
+          await conn.sql`select completed_version from payments.provider_notification_requests`
+        expect(unfinished!.completed_version).toBe(0n)
+        await conn.sql`update payments.provider_notification_requests set lease_until=clock_timestamp()-interval '1 second'`
+        await new ProviderNotificationWorker(
+          new DrizzleProviderNotificationQueue(other.db),
+          handler,
+          silentLogger,
+          undefined,
+          pix,
+        ).tick()
       }
+      expect(await queue.finish(interrupted!, { kind: 'COMPLETE' })).toBe(false)
+      const [receipt] =
+        await conn.sql`select requested_version,completed_version,last_outcome from payments.provider_notification_requests`
+      expect(receipt!.completed_version).toBe(receipt!.requested_version)
+      expect(receipt!.last_outcome).toBe('COMPLETE')
     }
     expect(await inbox.isProcessed('EFI', eventId)).toBe(true)
     expect((await payments.findById(first.id))?.status).toBe('PAID')
@@ -585,6 +594,31 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     const [events] =
       await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
     expect(events?.n).toBe(1)
+    if (method === 'PIX') {
+      const observation = gateway.creationChargeObservations.get(externalId)
+      if (!observation) throw new Error('Expected actual created Pix observation')
+      gateway.creationChargeObservations.set(externalId, {
+        ...observation,
+        reviewReason: 'REFUND_OBSERVED',
+        paidAt: null,
+      })
+      const queue = new DrizzleProviderNotificationQueue(other.db)
+      await queue.enqueuePix([externalId])
+      await new ProviderNotificationWorker(queue, handler, silentLogger, undefined, pix).tick()
+      const [receipt] =
+        await conn.sql`select last_outcome,last_reason,requested_version,completed_version
+        from payments.provider_notification_requests where pix_txid=${externalId}`
+      expect(receipt).toMatchObject({
+        last_outcome: 'REVIEW',
+        last_reason: 'REFUND_REQUIRES_REVIEW',
+      })
+      expect(receipt!.completed_version).toBeLessThan(receipt!.requested_version)
+      expect(
+        (
+          await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+        )[0]?.n,
+      ).toBe(1)
+    }
   })
 
   test('concurrent asynchronous claims exclude sync and uncertain legacy rows, and cannot resume after a crash', async () => {

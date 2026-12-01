@@ -40,7 +40,10 @@ import type {
 } from '../../src/domain/ports/paid-offers-read.port'
 import type { PaymentAdminReadRepository } from '../../src/domain/ports/payment-admin-read.port'
 import type { PaymentMyReadRepository } from '../../src/domain/ports/payment-my-read.port'
-import type { ProviderNotificationQueue } from '../../src/domain/ports/provider-notification-queue.port'
+import type {
+  NotificationLease,
+  ProviderNotificationQueue,
+} from '../../src/domain/ports/provider-notification-queue.port'
 import type { ProviderOperationsRepository } from '../../src/domain/ports/provider-operations.port'
 import type { SubscriptionAdminReadRepository } from '../../src/domain/ports/subscription-admin-read.port'
 import type { SubscriptionMyReadRepository } from '../../src/domain/ports/subscription-my-read.port'
@@ -124,19 +127,47 @@ function buildApp(opts: BuildOpts = {}) {
   )
   // HTTP tests replace only the persistence port. The owned SQL suite proves durable generations/fencing.
   const receipts: string[] = []
+  const pixReceipts: string[] = []
+  const pixNotifications = new HandleProviderWebhookService(
+    repo,
+    gateway,
+    inbox,
+    silentLogger,
+    recovery,
+  )
   const receiptQueue: ProviderNotificationQueue = {
     async enqueue(token) {
       if (opts.receiptWriteFails) throw new Error('SQL unavailable, sensitive parameters')
       receipts.push(token)
     },
-    async claim(limit, leaseMs) {
-      return receipts.splice(0, limit).map((token) => ({
+    async enqueuePix(txids) {
+      if (opts.receiptWriteFails) throw new Error('SQL unavailable, sensitive parameters')
+      pixReceipts.push(...new Set(txids))
+    },
+    async claim(limit, leaseMs): Promise<NotificationLease[]> {
+      const tokens: NotificationLease[] = receipts.splice(0, limit).map((token) => ({
         id: crypto.randomUUID(),
+        kind: 'TOKEN',
+        txid: null,
         token,
         requestedVersion: 1n,
         leaseId: crypto.randomUUID(),
         leaseUntil: new Date(Date.now() + leaseMs),
       }))
+      return [
+        ...tokens,
+        ...pixReceipts.splice(0, limit - tokens.length).map(
+          (txid): NotificationLease => ({
+            id: crypto.randomUUID(),
+            kind: 'PIX',
+            token: null,
+            txid,
+            requestedVersion: 1n,
+            leaseId: crypto.randomUUID(),
+            leaseUntil: new Date(Date.now() + leaseMs),
+          }),
+        ),
+      ]
     },
     async renew() {
       return true
@@ -149,6 +180,8 @@ function buildApp(opts: BuildOpts = {}) {
     receiptQueue,
     notifications,
     silentLogger,
+    undefined,
+    pixNotifications,
   )
   const consumers = new InMemoryConsumerRepository()
     .add({
@@ -391,7 +424,6 @@ function buildApp(opts: BuildOpts = {}) {
       subscriptionOperations,
       subscriptionsMyRead,
     ),
-    handleWebhook: new HandleProviderWebhookService(repo, gateway, inbox, silentLogger, recovery),
     receiveProviderNotification: new ReceiveProviderNotificationService(receiptQueue),
     getMetrics: async () => ({
       outboxPending: 0,
@@ -430,6 +462,7 @@ function buildApp(opts: BuildOpts = {}) {
     providerReviewQueries,
     notificationWorker,
     receipts,
+    pixReceipts,
     app,
     repo,
     subscriptionRepo,
@@ -1060,9 +1093,74 @@ function getHeaders(
 
 const PIX_BODY = JSON.stringify({ amountInCents: 1000, method: 'PIX', description: 'Pedido' })
 
+test('Pix HTTP acknowledges only durable receipt; its worker performs the first native read', async () => {
+  const { app, repo, gateway, notificationWorker } = buildApp()
+  const created = await app.handle(
+    new Request('http://localhost/payments', {
+      method: 'POST',
+      headers: postHeaders(PIX_BODY),
+      body: PIX_BODY,
+    }),
+  )
+  const { id } = (await created.json()) as { id: string }
+  const payment = await repo.findById(id)
+  if (!payment?.txid) throw new Error('Expected retained Pix source')
+  let reads = 0
+  const observe = gateway.observeCreatedCharge.bind(gateway)
+  gateway.observeCreatedCharge = async (input) => {
+    reads++
+    return observe(input)
+  }
+  const received = await app.handle(
+    new Request('http://localhost/webhooks/efi/pix', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ pix: [{ txid: payment.txid }] }),
+    }),
+  )
+  expect(received.status).toBe(200)
+  expect(reads).toBe(0)
+  expect((await repo.findById(id))?.status).toBe('PENDING')
+  await notificationWorker.tick()
+  expect(reads).toBe(1)
+  expect((await repo.findById(id))?.status).toBe('PAID')
+  expect(repo.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(1)
+})
+
+test('Pix receipt failure returns sanitized 503 and malformed batches cannot receive success', async () => {
+  const txid = '4edf0c0921fd4483868e4cb3a81db922'
+  const bad = buildApp({ receiptWriteFails: true })
+  const post = (app: ReturnType<typeof buildApp>['app'], pix: unknown) =>
+    app.handle(
+      new Request('http://localhost/webhooks/efi/pix', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pix }),
+      }),
+    )
+  const response = await post(bad.app, [{ txid }])
+  expect(response.status).toBe(503)
+  const text = await response.text()
+  expect(text).toContain('PROVIDER_NOTIFICATION_RECEIPT_UNAVAILABLE')
+  expect(text).not.toContain(txid)
+  expect(text).not.toContain('SQL')
+  const f = buildApp()
+  for (const pix of [{}, [{ txid }, {}], [{ txid: 'bad/txid' }]])
+    expect((await post(f.app, pix)).status).toBe(400)
+  expect(
+    (
+      await post(
+        f.app,
+        Array.from({ length: 101 }, () => ({ txid })),
+      )
+    ).status,
+  ).toBe(429)
+  expect(f.pixReceipts).toHaveLength(0)
+})
+
 test('authenticated Pix webhook recovers a lost creation response; polling and repeated delivery keep one purchase', async () => {
   const secret = 'controlled-webhook-secret'
-  const { app, repo, gateway } = buildApp({ webhookSecret: secret })
+  const { app, repo, gateway, notificationWorker } = buildApp({ webhookSecret: secret })
   const create = gateway.createPixCharge.bind(gateway)
   gateway.createPixCharge = async (input) => {
     await create(input)
@@ -1091,6 +1189,8 @@ test('authenticated Pix webhook recovers a lost creation response; polling and r
   expect((await repo.findById(result.id))?.providerPaymentId).toBeNull()
   expect((await hook(secret)).status).toBe(200)
   expect((await hook(secret)).status).toBe(200)
+  expect((await repo.findById(result.id))?.status).toBe('PENDING')
+  await notificationWorker.tick()
   const path = `/payments/${result.id}`
   const polled = await app.handle(
     new Request(`http://localhost${path}`, { headers: getHeaders({ path }) }),

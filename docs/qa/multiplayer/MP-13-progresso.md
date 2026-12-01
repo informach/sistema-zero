@@ -14,6 +14,8 @@ A revisão reproduziu uma falha de durabilidade na criação financeira quando a
 
 ## Histórico dos checkpoints
 
+A revisão financeira agora separa marcação manual, contestação e devolução observada em [sinais explícitos](MP-13-sinais-de-revisao-financeira.md). O [recibo Pix durável](MP-13-recibos-pix-duraveis.md) também está ligado: a rota guarda antes do ACK e o worker relê mesmo após o pagamento já deduplicado. A revisão operacional continua distinta da autoridade financeira; registrar essa incerteza na captura/diário e normalizá-la ainda é obrigatório antes de concluir MP-13.
+
 As pendências citadas a seguir descrevem o estado de cada checkpoint quando ele foi registrado. O estado consolidado acima indica quais ligações já avançaram.
 
 Código da correlação e do comprador: `eef78f698`. A evolução seguinte do período inicial e da fila está registrada em [períodos e recuperação](MP-13-periodos.md). O produtor versionado e a leitura da cabeça financeira atual estão em [fontes financeiras](MP-13-fontes-financeiras.md).

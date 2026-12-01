@@ -7,7 +7,7 @@ Continuação da revisão integrada da recuperação, dentro de MP-13. Execuçã
 - [x] `settled` é uma marcação manual na [fonte primária da Efí](https://dev.efipay.com.br/docs/api-cobrancas/status/), e não prova de recebimento. Três testes vermelhos reproduziram data paga indevida. O leitor estrito foi corrigido e testado até a fila, recuperação e diário SQL, conservando vínculo e zero dinheiro até um `paid` qualificado. Checkpoint `73195844b`.
 - [ ] Qualificar formato de boleto/Bolix efetivamente pago. Leituras readonly de até dois candidatos em staging e produção não encontraram nenhuma linha BOLETO/PAID com ID nativo numérico do provedor. Não houve GET financeiro, criação, liquidação ou alteração de cliente nessas sondagens. O SDK foi instanciado seguindo as mesmas credenciais/configuração da composição, sem imprimir valores. Não converter essa ausência em homologação concluída. O `paid_at` da listagem beta não comprova que o detalhe tem o mesmo formato; pesquisar o contrato exato antes de oferecer um leitor alternativo documentado.
 - [ ] Estorno externo: o resultado REVIEW da notificação ainda não muda os fatos financeiros locais de uma captura PAID. Isso não basta para impedir uma autoridade paga antiga de continuar positiva. Precisamos registrar a incerteza/negativa na mesma fonte, sem inventar pedido de estorno nem data efetiva.
-- [ ] Pix: o inbox atual deduplica pelo e2eId antes do GET e o HTTP ainda processa itens diretamente. Uma mudança posterior relativa ao mesmo recebimento pode ser ignorada. Evoluir a fila operacional existente para conservar também recibos Pix e consultar antes do dedupe financeiro, sem criar outro motor de pagamentos.
+- [x] Pix: reproduzido e corrigido o dedupe antes do GET e o processamento direto no HTTP. A mesma fila agora conserva recibos TOKEN/PIX e consulta antes do dedupe financeiro. Evidência em `docs/qa/multiplayer/MP-13-recibos-pix-duraveis.md`. A persistência da revisão na autoridade ainda pertence à entrega 3.
 
 ## Regras que continuam valendo
 
@@ -27,10 +27,10 @@ Pedido de cancelamento não encerra o período já pago. Reembolso parcial não 
 
 **Arquivos:** port da fila, schema/migration oficial, repositório, receive/worker existentes, handler Pix, rota HTTP, composição e testes SQL/HTTP. Preservar o recibo de tokens e auditoria 0039 já revisados.
 
-- [ ] Modelar alvo discriminado TOKEN ou PIX, com chave própria e constraints inequívocas. Conservar gerações, lease SQL por linha, backoff e retenção já revisados. Não disfarçar txid como token nem invocar GET de notificações com outro identificador.
-- [ ] Guardar o lote Pix validado antes do ACK HTTP, em transação curta. Worker executa apenas leituras pelo alvo correto. Falha por item precisa de resultado explícito, não sucesso silencioso. O e2eId já consumido não dispensa a leitura de uma mudança posterior.
-- [ ] Provar duas conexões, nova chegada durante leitura, queda antes/depois do GET e depois do commit pago, perda de reserva e evento Pix posterior ao pagamento. Nenhum segundo envio nem evento pago duplicado. Conferir diagnóstico/recheck para ambos os alvos sem expor suas chaves.
-- [ ] Revisar/validar o lote inteiro antes de seguir.
+- [x] Modelar alvo discriminado TOKEN ou PIX, com chave própria e constraints inequívocas. Migration gerada 0040 conserva gerações, lease SQL, backoff e retenção. Tokens anteriores permanecem TOKEN, sem dados inventados.
+- [x] Guardar o lote Pix validado antes do ACK HTTP, em uma instrução atômica. Worker executa apenas leituras pelo alvo correto. Falhas por item têm resultado explícito. GET precede o dedupe financeiro, inclusive depois de e2eId já processado.
+- [x] Provar duas conexões, nova chegada durante leitura, queda antes/depois do GET e depois do commit pago, perda de reserva e evento Pix posterior ao pagamento. Sem segundo envio ou evento pago duplicado. Diagnóstico/recheck SQL validado também para PIX, sem chaves públicas.
+- [x] Revisar/validar o lote inteiro antes de seguir. SQL completo: 269 passaram/cinco pulados/zero falhas. Regressão Core/Members/Gateway/Funil/Payments: 9.624 passaram/1.177 pulados/zero falhas. Tipos completos de Payments passaram. Evidência e plano de implantação futura no recibo; nenhuma publicação ocorreu.
 
 ## Entrega 3: revisão financeira na fonte e no diário
 

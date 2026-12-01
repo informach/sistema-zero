@@ -82,6 +82,23 @@ describe('HandleProviderWebhookService (Pix)', () => {
     expect(paidEvents).toHaveLength(1)
   })
 
+  test('a processed e2eId cannot hide a later native refund warning', async () => {
+    gateway.chargeStatus = 'PAID'
+    await webhook.execute({ items: [{ txid, endToEndId: 'E2E-1' }] })
+    const observe = gateway.observeCreatedCharge.bind(gateway)
+    let reads = 0
+    gateway.observeCreatedCharge = async (input) => {
+      reads++
+      return { ...(await observe(input)), paidAt: null, reviewReason: 'REFUND_OBSERVED' }
+    }
+    expect(await webhook.execute({ items: [{ txid, endToEndId: 'E2E-1' }] })).toEqual({
+      kind: 'REVIEW',
+      reason: 'REFUND_REQUIRES_REVIEW',
+    })
+    expect(reads).toBe(1)
+    expect(repo.outbox.filter((e) => e.eventName === 'payment.paid')).toHaveLength(1)
+  })
+
   test('não confirma se a cobrança ainda não está paga na fonte', async () => {
     gateway.chargeStatus = 'PENDING'
     await webhook.execute({ items: [{ txid, endToEndId: 'E2E-2' }] })

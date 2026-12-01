@@ -433,6 +433,8 @@ export function createApplication(env: Env): Application {
     providerNotificationQueue,
     handleBoletoNotification,
     logger,
+    undefined,
+    handleWebhook,
   )
 
   // Rede de segurança das RENOVAÇÕES: descobre na Efí o ciclo pago que nunca virou
@@ -570,7 +572,6 @@ export function createApplication(env: Env): Application {
     ),
     updateSubscriptionCard,
     retrySubscriptionCharge,
-    handleWebhook,
     receiveProviderNotification,
     getMetrics: () => metrics.getMetrics(),
     requireAdminEnabled: env.REQUIRE_ADMIN,

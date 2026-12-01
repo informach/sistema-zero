@@ -1,9 +1,7 @@
 import { Elysia } from 'elysia'
-import type {
-  HandleProviderWebhookService,
-  PixWebhookItem,
-} from '../../../application/handle-provider-webhook/handle-provider-webhook.service'
 import type { ReceiveProviderNotificationService } from '../../../application/receive-provider-notification/receive-provider-notification.service'
+import { validateProviderPixBatch } from '../../../domain/ports/provider-pix-receipt'
+import { ValidationError } from '../../../domain/shared/errors'
 import type { Logger } from '../../../infrastructure/logging/logger'
 import type { RateLimiter } from '../../../infrastructure/security/rate-limiter'
 import { PayloadTooLargeError, TooManyRequestsError } from '../errors'
@@ -11,7 +9,6 @@ import { isOversizeBody } from '../raw-body'
 import { safeEqual } from '../safe-equal'
 
 export interface WebhooksRoutesDeps {
-  handleWebhook: HandleProviderWebhookService
   receiveProviderNotification: ReceiveProviderNotificationService
   logger: Logger
   /**
@@ -36,8 +33,8 @@ const WEBHOOK_RATE_KEY = 'efi-webhook'
 /**
  * Webhook do Pix (Efí). A autenticidade vem do mTLS na borda, da **re-consulta da
  * cobrança na Efí** dentro do caso de uso e, opcionalmente, de um segredo
- * compartilhado (`EFI_WEBHOOK_SECRET`). Sempre responde 200 quando autorizado
- * (inclusive para a notificação de teste enviada pela Efí ao configurar o webhook).
+ * compartilhado (`EFI_WEBHOOK_SECRET`). Responde 200 depois do recibo durável;
+ * falha ao guardá-lo responde 503 para a operadora reenviar. Teste vazio continua 200.
  */
 export function webhooksRoutes(deps: WebhooksRoutesDeps) {
   const checkSecret = (query: unknown, headers: Record<string, string | undefined>): boolean => {
@@ -64,7 +61,7 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
 
         const items = extractPixItems(body)
         if (items.length > 0) {
-          await deps.handleWebhook.execute({ items })
+          await deps.receiveProviderNotification.executePix({ txids: items })
         } else {
           deps.logger.info('webhook.empty_or_test_notification')
         }
@@ -96,23 +93,26 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
   )
 }
 
-/** Extrai os itens de Pix recebido do payload da Efí: `{ pix: [{ txid, endToEndId }] }`. */
-function extractPixItems(body: unknown): PixWebhookItem[] {
+/** Only txid selects the authenticated charge GET. Callback amounts/e2eId never authorize money. */
+function extractPixItems(body: unknown): string[] {
   if (!body || typeof body !== 'object') return []
   const pix = (body as { pix?: unknown }).pix
-  if (!Array.isArray(pix)) return []
+  if (pix === undefined) return []
+  if (!Array.isArray(pix)) throw new ValidationError('Lote de avisos Pix inválido')
+  if (pix.length === 0) return []
+  if (pix.length > 100) throw new TooManyRequestsError()
 
-  const items: PixWebhookItem[] = []
+  const items: string[] = []
   for (const entry of pix) {
     if (
       entry &&
       typeof entry === 'object' &&
       typeof (entry as { txid?: unknown }).txid === 'string'
     ) {
-      const e = entry as { txid: string; endToEndId?: string; e2eId?: string }
-      items.push({ txid: e.txid, endToEndId: e.endToEndId ?? e.e2eId })
-    }
+      items.push((entry as { txid: string }).txid)
+    } else throw new ValidationError('Lote de avisos Pix inválido')
   }
+  validateProviderPixBatch(items)
   return items
 }
 
