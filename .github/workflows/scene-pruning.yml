@@ -54,7 +54,12 @@
         },
         {
           "name": "Retirar somente ramos e mapas das cenas sem uso",
-          "run": "node ../prune-scenes.mjs\ngit diff --binary > ../scene-pruning.patch",
+          "run": "node ../prune-scenes.mjs\nnode ../operator/ops/scene-pruning/format-scenes.mjs\ngit diff --binary > ../scene-pruning.patch",
+          "working-directory": "code"
+        },
+        {
+          "name": "Registrar posições das alternativas atuais",
+          "run": "cp ../operator/ops/scene-pruning/question-positions.ts packages/core/scene-question-positions.ts\nbun --no-env-file packages/core/scene-question-positions.ts\nrm packages/core/scene-question-positions.ts",
           "working-directory": "code"
         },
         {
@@ -67,7 +72,7 @@
           "uses": "actions/upload-artifact@v4",
           "with": {
             "name": "scene-pruning-${{ github.run_id }}",
-            "path": "scene-pruning.patch\nscene-pruning-report.json\ncore-types.log\nmember-shell-types.log\nscene-tests.log\nprune-invalid-source.tsx\nprune-syntax-errors.json",
+            "path": "scene-pruning.patch\nscene-pruning-report.json\ncore-types.log\nmember-shell-types.log\nscene-tests.log\nprune-invalid-source.tsx\nprune-syntax-errors.json\nquestion-positions.json\nscene-style-fix.log",
             "retention-days": 14
           }
         }

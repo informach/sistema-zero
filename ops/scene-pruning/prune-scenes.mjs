@@ -21,13 +21,13 @@ function scan(dir) {
 scan('packages/core/src/learning/scene')
 scan('packages/core/tests/fixtures')
 scan('packages/member-shell/src/components/scene-livre')
-for (const name of ['consertos-onda-b-nucleo.test.tsx', 'scene-atelie.test.tsx', 'scene-camera-3d.test.tsx', 'scene-copies-skins.test.tsx', 'scene-motor-3d-consertos-5b.test.tsx', 'scene-motor-3d.test.tsx', 'scene-nucleo.test.tsx']) {
+for (const name of ['consertos-onda-b-nucleo.test.tsx', 'scene-atelie.test.tsx', 'scene-camera-3d.test.tsx', 'scene-copies-skins.test.tsx', 'scene-motor-3d-consertos-5b.test.tsx', 'scene-motor-3d.test.tsx', 'scene-nucleo.test.tsx', 'scene-despacho.test.tsx', 'scene-figures.test.tsx', 'scene-livre-meu-jeito-e.test.tsx']) {
   const path = 'packages/member-shell/tests/' + name
   if (existsSync(join(root, path))) files.push(path)
 }
 for (const name of readdirSync(join(root, 'packages/member-shell/src/components')))
   if (/^(scene-|experience-scene|exploration-stage|prediction-quiz|quiz-jardim)/.test(name) && /\.tsx?$/.test(name)) files.push('packages/member-shell/src/components/' + name)
-files.push('packages/core/src/learning/manifest-quiz.ts', 'packages/core/src/learning/index.ts', 'packages/admin/src/components/editor/scene-action-editor.tsx', 'packages/members/src/interfaces/http/learning.dtos.ts')
+files.push('packages/core/src/learning/manifest-quiz.ts', 'packages/core/src/learning/index.ts', 'packages/admin/src/components/editor/scene-action-editor.tsx', 'packages/members/src/interfaces/http/learning.dtos.ts', 'packages/member-shell/src/components/use-scene-clock.ts')
 
 for (const path of files) {
   const source = readFileSync(join(root, path), 'utf8')
