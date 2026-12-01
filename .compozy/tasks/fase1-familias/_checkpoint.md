@@ -2,6 +2,20 @@
 
 ## Diretriz atual: execução sequencial
 
+**WIP Members: consumidor learner-storage preparado, sem DI/rota.** Porta,
+adapter, ResolveLearnerExecutionService e erro503. Valida três IDs/contrato,
+janela, relógio finito sem recuo; sem credencial não há HTTP. Denied é recusa,
+dependência inválida é indisponibilidade, sem inferir plano/pagador.25/35 passaram
+com awaits nas rejeições; Biome6 passou e revisão independente limpa. Fechar
+documentos/publicar esse delta e seguir identidade de escrita por namespace,
+com prazo até efeito; não trocar resolveAccountId globalmente. Core sujeito
+e produtor Auth foram publicados c55bd7aeb. Tipos c55 GitHub46555908452 três
+grupos SUCCESS/interfaces rodando; UI46555908469 e SSH46555908362 SUCCESS.
+Deb SQL7 GitHub46554107417 SUCCESS. Último runtime conhecido Auth/Members8ad:
+**consumidor só compor depois de confirmar produtor.** Novoswriters/portas,
+preferências/conversas com namespace, Jornada/coorte/jobs, remoçãoV2 e UX ainda
+abertos. Gateprod journalMembers permanece. P1-02 ativa; P1-01 única fechada.
+
 **WIP atual: Core learning-identity e produtor Auth learner-storage.** Contratos
 adult_account/learner_profile separados de autor atual e proveniência histórica;
 RPC privado estrito, DI real, sem Gateway/consumidor, sem migration. Reusa Study

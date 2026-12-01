@@ -164,6 +164,7 @@
       "evidence": [
         {
           "kind": "learner_storage_identity_auth_producer",
+          "membersPreparedTransport": "25pass/0fail/35asserts; independent review clean; no DI or productive route change",
           "sql": "46pass/0fail/171asserts",
           "core": "6pass/0fail/7asserts",
           "httpRegression": "135pass/0fail/524asserts",

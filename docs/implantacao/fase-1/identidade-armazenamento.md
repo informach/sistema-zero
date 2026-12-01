@@ -40,3 +40,23 @@ evidencias/p1-02/learning-storage-*.json. Preferências de produção estavam va
 na leitura de01:36UTC de01/12/2026; isso não autoriza presumir vazio no rollout.
 Staging Members/Auth ainda8ad na última confirmação; o produtor precisa passar
 CI e ser implantado antes do consumidor. P1-02 continua aberta.
+
+## Consumidor Members preparado
+
+LearnerStorageAuthority e createLearnerStorageHttpGateway enviam somente os três
+IDs da sessão e a credencial interna. Correlacionam ator/perfil/SID inclusive na
+negativa; o Core também confere o perfil da identidade. Exigem relógio finito
+antes/depois, sem recuo, checkedAt não futuro e validUntil ainda vigente. O
+timeout total da RPC é separado da janela: uma fila antes da leitura pode
+terminar em resposta recém-conferida. Não há cache global.
+
+Somente state=denied produz recusa. HTTP diferente de200, transporte, JSON,
+contrato ou prazo inválidos produzem LEARNING_IDENTITY_UNAVAILABLE/503, sem
+interpretar falta de plano. ResolveLearnerExecutionService conserva o scope
+resolvido para o chamador; a persistência ainda deverá conferir a janela até o
+efeito. Não transforma origem em pagador nem inventa VerifiedActor.
+
+25 testes/35 asserções de transporte/aplicação/mapeamento passaram; revisão
+independente sem achado. Sem DI, mudança de rota produtiva ou montagem do
+resolvedor por requisição: confirmar o produtor Auth implantado antes dessa
+integração. Não representar esse adapter isolado como conversão dos writers.
