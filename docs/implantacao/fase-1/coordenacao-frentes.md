@@ -2,6 +2,13 @@
 
 ## Próxima frente indicada: P1-03
 
+Confirmação da direção: a outra frente executa somente a P1-03 descrita na
+mensagem de encaminhamento. Ao terminar, aguarda definição do próximo escopo;
+não assume automaticamente P1-05 ou outras etapas. A frente atual deve revisar
+a entrega inteira, conferir evidências e testes, corrigir os achados e integrar
+sem perder o trabalho preservado. Depois desse fechamento a direção decide o
+que mais encaminhar.
+
 Após o registro de conclusão da P1-04, a direção pediu a próxima etapa para a
 outra sessão e aceitou seguir. A indicação é P1-03 inteira: direitos positivos,
 contexto e recursos nativos. A frente atual continua P1-02; concluir e revisar
@@ -56,6 +63,16 @@ esta frente não alterou sua implementação.
 | Próxima etapa da outra sessão | P1-03: direitos positivos, contexto e recursos nativos | Implementação/review completos; integração e aceite dependem da P1-02. Coordenar contratos e arquivos compartilhados; sem permissões ou fontes fictícias. |
 
 ## Trabalho separado e integração
+
+Entrega aditiva inicial P1-03 a964ba5c7 foi revisada independentemente: cinco
+tabelas novas, índice de access_decision_audit, journal0198 bem encadeado e sem
+serviço novo ativado. Dois CHECKs têm escape SQL NULL (work sem kind e revogação
+sem motivo), registrados em reviews-036 e pendentes de correção por avanço e
+prova SQL. A tabela de auditoria vem da0181 e não está em origin/main; não houve
+evidência para classificar o índice como intervenção em tabela produtiva ativa.
+Verificar condição operacional da staging antes da aplicação. Integração aditiva
+não fecha P1-03. Não editar0198 publicada nem gerar journal concorrente enquanto
+a frente proprietária continua; a revisão final cobrará as correções.
 
 - Usar um checkout/worktree próprio. A sessão P1-02 trabalha em
   `C:/Users/tocha/projects/sistema-zero-fase1-20261129`; não alterar seus arquivos,

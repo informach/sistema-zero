@@ -13,11 +13,14 @@
   "proposalContractsSha256": "ea39e5fa309746aed052dd3717426328886a35493d6a235f385e498ac732f831",
   "releaseState": "not_released",
   "executionProtocol": {
-    "changedOn": "2026-11-30",
+    "changedOn": "2026-12-01",
     "direction": "Cada frente conclui uma etapa, revisa e corrige seus achados antes da próxima. P1-04 concluída; próxima frente indicada/aceita P1-03 em coordenação com P1-02. Aceite integrado da P1-03 depende da P1-02. Full review integrado ao final.",
     "activeTask": "P1-02",
     "parallelAuthorizedTasks": ["P1-03"],
+    "externalFrontHandoff": "Outra frente somente P1-03 conforme mensagem encaminhada; ao terminar aguarda novo escopo. Esta frente revisa integralmente, confere testes, corrige e integra a entrega antes de decidir com a direção a próxima atribuição.",
     "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
+    "efficiencyDocument": "docs/implantacao/fase-1/eficiencia-execucao.md",
+    "efficiencyPolicy": "Manter a organização atual até fechar P1-02. Blocos funcionais completos, no máximo dois em construção/revisão; avançar trabalho independente enquanto CI/review roda. Testes dirigidos durante construção, regressão no fechamento ou após nova mudança funcional. Registrar uma vez por bloco; não repetir documentos/revisões integrais por microajuste. Nenhum aceite, teste ou gate de implantação dispensado.",
     "order": [
       "P1-01",
       "P1-02",

@@ -1,5 +1,23 @@
 # Checkpoint de execução — fase 1 inteira
 
+**Direção 01/12: otimizar processo, manter organização até fechar P1-02.**
+Não trocar agora para implementador de todasetapas/coordenador separado. Seguir
+eficiencia-execucao.md: blocosfuncionais completos/max2emconstrução-review,
+avançarindependente enquantoCI/reviewroda, casosdirigidos e regressãonofechamento,
+documentar1vezporbloco/CLAUDEsóinvariantesnovas. P103outrafrenteconformeautorizado.
+CItypes52pacotesseq1483.44s medidos→4runners/1compiladorcada8GiB, estima370–371s
+porgrupo; novotemporealaindapendente. ci requiredsemprefalhasequalquergrupofalha/
+skip/cancel. 64outrossteps/11outrosjobs/concurrency/deployidênticos; testes27/176,
+reviewlimpo. Semvalidacaopesadalocal/bypass/cancelmanual. PublicarsóCI/processo,
+semAuth0047WIP. H984types46692266042success; review035podeserresolvida.
+AuthdesvinculaçãoEMCONSTRUÇÃO/NÃOTESTADA: nova0047oficialdraft/unpublished,
+Coreauth-detachment/domainFamily/helperOpProjection/context/record/mutations/
+repository. SemDI/rotas/worker/produção. PrecisaSQLsmoke+Breal/review efixordem
+desktopconsume/revoke antesdetocarpairings/desktopcredenciais (ordematualinversa).
+Plano2026-12-01-p1-02-desvinculacao-auth-remocao-adulta.md. Members/GatewayWIP
+preservado. RetomarimediatamentefluxoAuth, semnovoscomponentesauxiliaresdesnecessários.
+
+
 **P1-02 ativa: fonte real do propósito adulto preparada/revisada.**
 Coreaccount-removal/purpose +AuthDI/POSTprivateactualledgerreadonlyRR/<=2s
 desdeantesTX/projeção/finalguard/timeout503. Requestpurpose/op/targetadultsem

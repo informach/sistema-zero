@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/auth/tests/db/family-identity.test.ts
 line: 957
 severity: medium
@@ -22,5 +22,6 @@ enfraquecer o tipo esperado.
 
 - Decision: VALID
 - Notes: Guard explícito aplicado; SQL/HTTP do commit anterior passaram.
-  Pendente qualificação estática do novoSHA. Log preservado em
+  Corrigido em984273efa e confirmado nas quatro lanes de tipos46692266042.
+  Log original preservado em
   adult-removal-confirmation-types-identity.log na pasta de evidências.
