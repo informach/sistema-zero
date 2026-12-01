@@ -1,4 +1,5 @@
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import { STUDIO_PROJECT_SESSION_KEYS } from '@sistemazero/core/studio/project-multiplayer-format'
 
 const PARTITION_FIELDS = new Set([
   'files',
@@ -39,6 +40,8 @@ export function projectMetadataSnapshot(project: object) {
   const metadata: Array<[string, unknown]> = []
   const unknown: Array<[string, unknown]> = []
   for (const key of Object.keys(project)) {
+    // Dados de uma sala nunca são gravados, nem como campo desconhecido de um projeto antigo.
+    if (STUDIO_PROJECT_SESSION_KEYS.has(key)) continue
     const descriptor = Object.getOwnPropertyDescriptor(project, key)
     if (!descriptor || !('value' in descriptor))
       throw new Error('O projeto contém uma propriedade executável.')

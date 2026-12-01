@@ -3,6 +3,7 @@ import { inspectExtensionRoles } from '@sistemazero/core/multiplayer'
 import { isStudioPublicationId } from '@sistemazero/core/studio/project-format'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { encodeProjectJsonGraph } from '@sistemazero/core/studio/project-json-graph'
+import type { StudioProjectMultiplayer } from '@sistemazero/core/studio/project-multiplayer'
 import { STUDIO_PYTHON_MATERIAL_DATA_LIMITS } from '@sistemazero/core/studio/python-material-policy'
 import {
   type StudioStudentTest,
@@ -338,6 +339,12 @@ interface ProjectStore {
    * a chave do projeto. Bumpa `updatedAt`, como qualquer edição. Devolve erro legível ou `null`.
    */
   setStudentTests: (tests: StudioStudentTest[]) => string | null
+  /**
+   * Guarda ou apaga (`null`) o registro Multiplayer do projeto (formato 3), depois da conferência
+   * completa. Bumpa `updatedAt`: a conta sincroniza pela data. Remover a extensão NÃO apaga o
+   * registro, para o desfazer continuar funcionando. Devolve erro legível ou `null`.
+   */
+  setMultiplayer: (record: StudioProjectMultiplayer | null) => Promise<string | null>
   // --- Modo profissional (project.kind === 'pro') ---
   /** Cria arquivo na árvore pro. Devolve mensagem de erro ou null se ok. */
   addProFile: (path: string) => string | null
@@ -2002,6 +2009,37 @@ export function createProjectStore(
           saveError: null,
         })
         return null
+      },
+      setMultiplayer: async (record) => {
+        const readOnly = () =>
+          get().editingAccess === 'author' ? null : 'Este projeto está aberto somente para leitura.'
+        const denied = readOnly()
+        if (denied) return denied
+        const id = get().project?.id
+        if (!id) return 'Nenhum projeto carregado.'
+        const scope = captureProjectStorageScope()
+        try {
+          const { assertMultiplayerRecord, projectWithMultiplayer } = await import(
+            '../core/multiplayerProject'
+          )
+          const checked = record === null ? null : await assertMultiplayerRecord(record)
+          assertProjectCreationScope(scope)
+          // A edição feita durante a conferência fica: o registro entra no projeto de AGORA.
+          const p = get().project
+          if (p?.id !== id) return 'O projeto aberto mudou. Nada foi guardado.'
+          const changed = readOnly()
+          if (changed) return changed
+          if (!checked && p.multiplayer === undefined) return null
+          if (isPythonProject(p)) return commitPython(projectWithMultiplayer(p, checked))
+          set({
+            project: bump(projectWithMultiplayer(p, checked)),
+            isDirty: true,
+            saveError: null,
+          })
+          return null
+        } catch (error) {
+          return error instanceof Error ? error.message : 'Não foi possível guardar o Multiplayer.'
+        }
       },
       setStudentTests: (tests) => {
         const p = get().project

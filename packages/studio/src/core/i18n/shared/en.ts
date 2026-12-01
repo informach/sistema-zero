@@ -233,6 +233,7 @@ export const en: Record<string, string> = {
   'projects.preserved.restoredPartial': 'Copy restored, but some parts were left out',
   'projects.preserved.noBackup': 'Could not build a copy; download what was preserved',
   'projects.preserved.failed': 'That did not work; nothing was deleted',
+  'projects.rename.failed': 'The name did not change. Refresh the page and try again',
   'projects.duplicate': 'Duplicate',
   'projects.rename': 'Rename',
   'projects.delete': 'Delete',

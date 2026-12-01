@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button, IconCheckCircle, IconLink, Modal } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { projectPublicationId } from '../../core/projectPublication'
+import { withoutProjectSession } from '../../core/projectSession'
 import { captureCoverFromProject } from '../../cover/coverCapture'
 import { flushProjectOperations } from '../../state/projectOperations'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
@@ -409,7 +410,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
       const latest = store.getState().project
       if (!latest) return
       const input = {
-        project: structuredClone(latest),
+        project: structuredClone(withoutProjectSession(latest)),
         title: title.trim() || latest.name,
         description: description.trim().slice(0, MAX_DESCRIPTION),
         coverDataUrl: cover?.kind === 'image' ? cover.dataUrl : null,
