@@ -75,7 +75,7 @@ export async function nativeRefundPipelineFixture(input: {
     const refunds = [
       {
         id: 'externalRefund1',
-        rtrId: 'D12345678202009091000abcde123456',
+        rtrId: `D12345678202009091000${txid.slice(0, 10)}1`,
         valor:
           control.mode === 'PARTIAL' || control.mode === 'COMPLETED_PARTIAL'
             ? '1.00'
@@ -107,13 +107,13 @@ export async function nativeRefundPipelineFixture(input: {
       refunds.push({
         ...refunds[0]!,
         id: control.mode === 'DUPLICATE' ? refunds[0]!.id : 'externalRefund2',
-        rtrId: 'D12345678202009091000abcde123457',
+        rtrId: `D12345678202009091000${txid.slice(0, 10)}2`,
       })
     if (control.mode === 'COMPLETED_PARTIAL')
       refunds.push({
         ...refunds[0]!,
         id: 'externalRefund2',
-        rtrId: 'D12345678202009091000abcde123457',
+        rtrId: `D12345678202009091000${txid.slice(0, 10)}2`,
         valor: '9.00',
         horario: {
           solicitacao: new Date(refundedAt.getTime() + 500).toISOString(),
@@ -123,7 +123,7 @@ export async function nativeRefundPipelineFixture(input: {
     const pix = [
       {
         txid,
-        endToEndId: 'E12345678202009091221abcdef12345',
+        endToEndId: `E12345678202009091221${txid.slice(0, 10)}1`,
         valor: control.mode === 'RECEIPTS' ? '5.00' : '10.00',
         horario: paidAt.toISOString(),
         ...(control.mode === 'PAID' ? {} : { devolucoes: refunds }),
@@ -132,8 +132,8 @@ export async function nativeRefundPipelineFixture(input: {
     if (control.mode === 'RECEIPTS')
       pix.push({
         ...pix[0]!,
-        endToEndId: 'E12345678202009091221abcdef12346',
-        devolucoes: [{ ...refunds[0]!, rtrId: 'D12345678202009091000abcde123457' }],
+        endToEndId: `E12345678202009091221${txid.slice(0, 10)}2`,
+        devolucoes: [{ ...refunds[0]!, rtrId: `D12345678202009091000${txid.slice(0, 10)}2` }],
       })
     return {
       txid,
@@ -202,7 +202,7 @@ export async function nativeRefundPipelineFixture(input: {
           'x-webhook-token': 'controlled-webhook-secret',
         },
         body: JSON.stringify({
-          pix: [{ txid, endToEndId: 'forged-callback-identity', valor: '999999.99' }],
+          pix: [{ txid, endToEndId: `forged-callback-${txid}`, valor: '999999.99' }],
         }),
       }),
     )

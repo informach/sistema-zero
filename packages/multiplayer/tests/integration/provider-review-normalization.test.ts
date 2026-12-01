@@ -40,6 +40,10 @@ import { DrizzleWebhookInbox } from '../../../payments/src/infrastructure/persis
 import { migrate } from '../../../payments/tests/drizzle-migrator'
 import { FakePixGateway, silentLogger } from '../../../payments/tests/fakes/in-memory'
 import { appendControlledFinancialCaptures } from '../../../payments/tests/helpers/financial-capacity'
+import {
+  type NativeRefundMode,
+  nativeRefundPipelineFixture,
+} from '../../../payments/tests/helpers/native-refund-pipeline'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
 
@@ -77,7 +81,12 @@ afterAll(async () => {
 const nativeId = () => BigInt(`0x${randomUUID().replaceAll('-', '')}`).toString()
 const digest = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
 
-async function fixture(recurring = false, hosting = true, ownerId?: string) {
+async function fixture(
+  recurring = false,
+  hosting = true,
+  ownerId?: string,
+  oneTimeMethod: 'BOLETO' | 'PIX' = 'BOLETO',
+) {
   const accountId = ownerId ?? randomUUID(),
     consumerId = 'review-financial-owner',
     payments = new DrizzlePaymentRepository(money.db),
@@ -123,12 +132,17 @@ async function fixture(recurring = false, hosting = true, ownerId?: string) {
   } else {
     payment = PaymentAggregate.create({
       consumerId,
-      amount: Money.fromCents(9700),
-      method: PaymentMethod.boleto(),
+      amount: Money.fromCents(oneTimeMethod === 'PIX' ? 1000 : 9700),
+      method: oneTimeMethod === 'PIX' ? PaymentMethod.pix() : PaymentMethod.boleto(),
       idempotencyKey: IdempotencyKey.create(randomUUID()),
       metadata,
     })
-    payment.registerProviderCharge({ providerPaymentId: nativeId() })
+    const txid = payment.id.replaceAll('-', '')
+    payment.registerProviderCharge(
+      oneTimeMethod === 'PIX'
+        ? { providerPaymentId: txid, txid }
+        : { providerPaymentId: nativeId() },
+    )
     payment.markPaid(firstPaidAt)
   }
   await payments.save(payment)
@@ -498,6 +512,108 @@ test('a current unavailable financial head cannot back a positive proposal even 
   expect(result.individual.allowed).toBe(false)
   expect(result.multiplayer.reason).toBe('SERVICE_UNAVAILABLE')
 })
+
+const nativeRefundMatrix: Array<[NativeRefundMode, boolean]> = (
+  [
+    'FULL',
+    'PARTS',
+    'RECEIPTS',
+    'PARTIAL',
+    'PENDING',
+    'REJECTED',
+    'UNDATED',
+    'FUTURE',
+    'DUPLICATE',
+  ] as const
+).flatMap((mode) => [
+  [mode, false] as [NativeRefundMode, boolean],
+  [mode, true] as [NativeRefundMode, boolean],
+])
+
+test.each(nativeRefundMatrix)(
+  'native HTTP/worker refund %s reaches actual Members coverage, independent restoration: %s',
+  async (mode, restore) => {
+    const realFetch = globalThis.fetch
+    try {
+      const f = await fixture(false, true, undefined, 'PIX'),
+        before = await f.apply(true),
+        complete = ['FULL', 'PARTS', 'RECEIPTS'].includes(mode),
+        until = new Date(Date.now() + 3600_000)
+      expect(before.value?.policy.multiplayer.allowed).toBe(true)
+      if (restore) {
+        const row = await new DrizzleEntitlementRepository(members.db).findByIdempotencyKey(
+          `payment:${f.source.id}:${f.fulfillment.items[0]?.productId}`,
+        )
+        if (!row) throw new Error('Expected real purchased entitlement')
+        const admin = new ManageEntitlementService(
+          new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+        )
+        await admin.execute({ id: row.id, actorId: randomUUID(), action: 'revoke' })
+        await admin.execute({
+          id: row.id,
+          actorId: randomUUID(),
+          action: 'extend',
+          expiresAt: until,
+        })
+      }
+      const native = await nativeRefundPipelineFixture({
+        conn: money,
+        repository: f.payments,
+        payment: f.payment,
+        mode,
+      })
+      await native.notify()
+      expect(native.reads()).toBe(0)
+      await native.worker().tick()
+      expect(native.reads()).toBe(complete ? 2 : 1)
+      const stored = await f.payments.findById(f.payment.id)
+      expect(stored?.status).toBe(complete ? 'REFUNDED' : 'PAID')
+      expect(stored?.refundOperation).toBeNull()
+      expect(stored?.providerFinancialReviewPending).toBe(!complete)
+      const after = await f.apply(),
+        policy = after.value?.policy
+      expect(policy?.multiplayer.allowed).toBe(restore)
+      expect(policy?.multiplayer.effectiveEnd).toBe(
+        restore ? until.toISOString() : complete ? native.refundedAt.toISOString() : null,
+      )
+      // A proven past financial interval has the approved one-year individual grace.
+      // An unresolved capture does not invent an interval or such a grace period.
+      expect(policy?.individual.allowed).toBe(restore || complete)
+      expect(policy?.individual.effectiveEnd).toBe(
+        restore
+          ? addUtcCalendarMonths(until, 12).toISOString()
+          : complete
+            ? addUtcCalendarMonths(native.refundedAt, 12).toISOString()
+            : null,
+      )
+      expect(policy?.multiplayer.rightsEpoch).toBeGreaterThan(
+        before.value?.policy.multiplayer.rightsEpoch ?? 0,
+      )
+      const counts = async () =>
+        (
+          await money.sql`select count(*) filter(where event_name='payment.paid')::int paid,
+      count(*) filter(where event_name='payment.refunded')::int refunded from payments.outbox where aggregate_id=${f.payment.id}`
+        )[0]
+      expect(await counts()).toEqual({ paid: 1, refunded: complete ? 1 : 0 })
+      native.control.mode = 'PAID'
+      await native.notify()
+      await native.worker().tick()
+      const replay = await f.apply()
+      expect(replay.value?.policy.multiplayer.rightsEpoch).toBe(policy?.multiplayer.rightsEpoch)
+      expect(replay.value?.policy.multiplayer.allowed).toBe(restore)
+      expect(replay.value?.policy.multiplayer.effectiveEnd).toBe(policy?.multiplayer.effectiveEnd)
+      expect(await counts()).toEqual({ paid: 1, refunded: complete ? 1 : 0 })
+      expect(
+        native.calls
+          .filter((call) => call.path !== '/oauth/token')
+          .every((call) => call.method === 'GET'),
+      ).toBe(true)
+    } finally {
+      globalThis.fetch = realFetch
+    }
+  },
+  60000,
+)
 
 test('reviewing one actual paid cycle removes only its authority and advances execution atomically', async () => {
   const f = await fixture(true)

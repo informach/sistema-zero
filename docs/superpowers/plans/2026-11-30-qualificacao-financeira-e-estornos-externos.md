@@ -47,12 +47,14 @@ Pedido de cancelamento não encerra o período já pago. Reembolso parcial não 
 
 **Arquivos:** leitores estritos de devolução existentes e serviço de conciliação canônico, sem transformar ausência de pedido local em execução autorizada.
 
-- [ ] Distinguir devolução parcial, pendente, recusada, contestação e integral confirmada. Só aplicar REFUNDED com prova completa de fonte/valor/identidade e instante efetivo qualificado. Ausência mantém REVIEW durável, sem preservar autoridade positiva indevida nem inventar data.
-- [ ] Reutilizar transição/evento canônicos quando houver prova completa. Não fabricar refundOperation, ator administrativo, ID externo ou relógio. O pedido local de refund e o leitor de efeitos externos mantêm seus próprios papéis.
-- [ ] Provar integral/parcial/pendente, retorno pago antigo, crédito em uso e múltiplos ciclos. Uma observação negativa de uma captura não elimina uma concessão manual independente.
-- [ ] Revisar aplicação, SQL real, diário e projeção. Documentar limites efetivos da API.
+- [x] Pix integral qualificado por fonte/valor/identidade/data reais; parcial, pendente, recusado, contestação e prova ausente mantêm REVIEW. Cartão sem prova adicional não usa o total original como estorno. Revisão concluída no subplano `2026-12-01-prova-de-estorno-integral.md`.
+- [x] Transição/evento canônicos e prova reservada, sem refundOperation ou ator fictícios; operação local correspondente ou supersessão auditada, sem novo envio. CAS/lease e guards SQL conferidos.
+- [x] Integral/parcial/pendente, retorno pago antigo, crédito em uso, ciclos e fonte manual independente exercitados nas matrizes dos respectivos componentes e na ligação nativa até Members.
+- [x] Aplicação, SQL, diário e projeção revisados, incluindo limites de capacidade e leitor V3/política V7. Recibo `MP-13-estorno-nativo-ate-members.md`. A primeira concessão e o consumidor público permanecem na entrega seguinte; não habilitar o lote.
 
 ## Entrega 5: revisão integrada e retorno ao consumidor de MP-13
+
+Parte da matriz já comprovada: HTTP/worker nativos até observação, unidade financeira e normalização reais de Members, dezoito casos novos e 48 direcionados juntos sem falhas. Ainda falta a integração pública entre serviços, Auth/primeira concessão e recebimento de `entitlement_source.changed`; não marcar essa entrega pela prova controlada de armazenamento.
 
 - [ ] Matriz completa com HTTP real, worker, leitura qualificada, fonte, diário, inbox/outbox e normalização, com bancos descartáveis e dois executores. Provar zero intervalos, source review, estorno e notícia paga antiga.
 - [ ] Tipos/testes completos dos pacotes afetados; consultas e budgets separados do checkout; nenhuma API financeira real de criação ou QA em dados de clientes. Diagnóstico deve mostrar o trabalho retido sem contato/token.

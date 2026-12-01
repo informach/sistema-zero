@@ -34,9 +34,9 @@ Continuação da entrega 4 de `2026-11-30-qualificacao-financeira-e-estornos-ext
 
 ## 4. Revisão integrada
 
-- [ ] Matriz de integral, conjunto de parciais, parcial, pendente, recusado, ausente, futuro, duplicado, captura já estornada, operação local incerta, crédito em uso, ciclos e fonte manual independente.
-- [ ] Exercitar também os limites de histórico/revisões e de tamanho da fonte: exceder um orçamento não pode renovar autoridade positiva antiga. Corrigir qualquer achado comprovado antes da habilitação.
+- [x] Matriz de integral, conjunto de parciais, parcial, pendente, recusado, ausente, futuro, duplicado, captura já estornada, operação local incerta, crédito em uso, ciclos e fonte manual independente. Dezoito casos novos ligam HTTP/worker/cliente/parser nativos a dinheiro/diário e normalização reais de Members, com replay pago e Admin independente. Casos de crédito, operação, concorrência e rollback continuam no SQL completo anterior. Recibo `MP-13-estorno-nativo-ate-members.md`.
+- [x] Limites de histórico/revisões, quantidade e bytes corrigidos e revisados no subplano de capacidade. Fonte indisponível não renova autoridade positiva antiga; produtor V3, leitor atual e política V7 conferidos em SQL/Redis.
 
-  Reprodução do limite de 64 e correção em execução no subplano `2026-12-01-capacidade-da-fonte-financeira.md`. Os blocos 1–3 acima permanecem revisados; este achado impede concluir a revisão integrada.
-- [ ] Tipos/testes/formatação dos pacotes afetados, PostgreSQL descartável, recibo de QA e atualização dos planos. Nenhum teste financeiro real ou dado de cliente.
-- [ ] Voltar à entrega 5 e depois à primeira concessão/consumidor de MP-13. A revisão completa do Multiplayer permanece exigida ao final das 64 tarefas.
+  Subplano `2026-12-01-capacidade-da-fonte-financeira.md` concluído. Os blocos 1–3 e a matriz desse bloco estão revisados. Isso não habilita o consumidor público nem qualifica o detalhe externo de boleto pago.
+- [x] Tipos/testes/formatação dos pacotes afetados e PostgreSQL descartável conferidos. Matriz ampliada: 48 passaram/zero falhas; tipos completos Payments e testes Multiplayer passaram. Referências das suítes completas e limites no recibo. Nenhum teste financeiro real ou dado de cliente.
+- [x] Retorno à entrega 5 e depois à primeira concessão/consumidor de MP-13. A integração pública permanece aberta e a revisão completa do Multiplayer continua obrigatória ao final das 64 tarefas.
