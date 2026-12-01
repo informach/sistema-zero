@@ -19,6 +19,7 @@ import { GetDailyPaymentsStatsService } from '../../src/application/payments-sta
 import { GetPaymentsStatsService } from '../../src/application/payments-stats/get-payments-stats.service'
 import { GetSubscriptionStatsService } from '../../src/application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
+import { ReceiveProviderNotificationService } from '../../src/application/receive-provider-notification/receive-provider-notification.service'
 import { RecoverProviderCreationService } from '../../src/application/recover-provider-creation/recover-provider-creation.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
 import { RetrySubscriptionChargeService } from '../../src/application/subscription-card/retry-subscription-charge.service'
@@ -38,6 +39,7 @@ import type {
 } from '../../src/domain/ports/paid-offers-read.port'
 import type { PaymentAdminReadRepository } from '../../src/domain/ports/payment-admin-read.port'
 import type { PaymentMyReadRepository } from '../../src/domain/ports/payment-my-read.port'
+import type { ProviderNotificationQueue } from '../../src/domain/ports/provider-notification-queue.port'
 import type { SubscriptionAdminReadRepository } from '../../src/domain/ports/subscription-admin-read.port'
 import type { SubscriptionMyReadRepository } from '../../src/domain/ports/subscription-my-read.port'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
@@ -47,6 +49,7 @@ import { Money } from '../../src/domain/value-objects/money'
 import type { Env } from '../../src/infrastructure/config/env'
 import { signHmac } from '../../src/infrastructure/security/hmac'
 import { InMemoryRateLimiter } from '../../src/infrastructure/security/rate-limiter'
+import { ProviderNotificationWorker } from '../../src/infrastructure/workers/provider-notification-worker'
 import { createServer } from '../../src/interfaces/http/server'
 import {
   FakePixGateway,
@@ -63,6 +66,7 @@ import { InMemorySubscriptionBillingRepository } from '../fakes/subscription-bil
 import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 interface BuildOpts {
+  receiptWriteFails?: boolean
   financialSourceReader?: FinancialSourceReader
   recoveryConfigurationReady?: boolean
   async?: boolean
@@ -93,6 +97,53 @@ function buildApp(opts: BuildOpts = {}) {
   const recoveryPolicies = new InMemoryRecoveryPolicyRepository()
   const planRegistry = new InMemorySubscriptionPlanRegistry()
   const gateway = new FakePixGateway()
+  const inbox = new InMemoryWebhookInbox()
+  const recovery = new RecoverProviderCreationService(repo, subscriptionRepo, gateway)
+  const cycles = new HandleSubscriptionNotificationService(
+    subscriptionRepo,
+    repo,
+    gateway,
+    inbox,
+    silentLogger,
+    undefined,
+    recovery,
+  )
+  const notifications = new HandleBoletoNotificationService(
+    repo,
+    gateway,
+    inbox,
+    silentLogger,
+    cycles,
+    recovery,
+  )
+  // HTTP tests replace only the persistence port. The owned SQL suite proves durable generations/fencing.
+  const receipts: string[] = []
+  const receiptQueue: ProviderNotificationQueue = {
+    async enqueue(token) {
+      if (opts.receiptWriteFails) throw new Error('SQL unavailable, sensitive parameters')
+      receipts.push(token)
+    },
+    async claim(limit, leaseMs) {
+      return receipts.splice(0, limit).map((token) => ({
+        id: crypto.randomUUID(),
+        token,
+        requestedVersion: 1n,
+        leaseId: crypto.randomUUID(),
+        leaseUntil: new Date(Date.now() + leaseMs),
+      }))
+    },
+    async renew() {
+      return true
+    },
+    async finish() {
+      return true
+    },
+  }
+  const notificationWorker = new ProviderNotificationWorker(
+    receiptQueue,
+    notifications,
+    silentLogger,
+  )
   const consumers = new InMemoryConsumerRepository()
     .add({
       id: 'sys-a',
@@ -321,26 +372,8 @@ function buildApp(opts: BuildOpts = {}) {
       subscriptionOperations,
       subscriptionsMyRead,
     ),
-    handleWebhook: new HandleProviderWebhookService(
-      repo,
-      gateway,
-      new InMemoryWebhookInbox(),
-      silentLogger,
-      new RecoverProviderCreationService(repo, subscriptionRepo, gateway),
-    ),
-    handleBoletoNotification: new HandleBoletoNotificationService(
-      repo,
-      gateway,
-      new InMemoryWebhookInbox(),
-      silentLogger,
-      new HandleSubscriptionNotificationService(
-        subscriptionRepo,
-        repo,
-        gateway,
-        new InMemoryWebhookInbox(),
-        silentLogger,
-      ),
-    ),
+    handleWebhook: new HandleProviderWebhookService(repo, gateway, inbox, silentLogger, recovery),
+    receiveProviderNotification: new ReceiveProviderNotificationService(receiptQueue),
     getMetrics: async () => ({
       outboxPending: 0,
       outboxDead: 0,
@@ -374,6 +407,8 @@ function buildApp(opts: BuildOpts = {}) {
   })
 
   return {
+    notificationWorker,
+    receipts,
     app,
     repo,
     subscriptionRepo,
@@ -383,6 +418,29 @@ function buildApp(opts: BuildOpts = {}) {
     paidOfferQueries,
   }
 }
+
+test.each([
+  false,
+  true,
+])('receipt boundary rejects invalid input or failed persistence before provider GET (database failure=%s)', async (fail) => {
+  const { app, gateway, receipts } = buildApp({ receiptWriteFails: fail })
+  let providerReads = 0
+  gateway.getNotification = async () => {
+    providerReads++
+    throw new Error('Unexpected provider read')
+  }
+  const response = await app.handle(
+    new Request('http://localhost/webhooks/efi/cobrancas', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ notification: fail ? 'private-token' : 'invalid/token' }),
+    }),
+  )
+  expect(response.status).toBe(fail ? 503 : 400)
+  expect(providerReads).toBe(0)
+  expect(receipts).toEqual([])
+  expect(await response.text()).not.toContain('sensitive parameters')
+})
 
 describe('Admin: política de regularização autenticada e auditada', () => {
   const path = 'http://localhost/payments/admin/subscription-recovery/policy'
@@ -1365,8 +1423,8 @@ describe('HTTP server', () => {
     expect(json.boleto).toBeUndefined()
   })
 
-  test('POST /webhooks/efi/cobrancas confirma o boleto pago', async () => {
-    const { app, repo, gateway } = buildApp()
+  test('POST /webhooks/efi/cobrancas guarda antes de consultar e confirma o boleto pelo worker', async () => {
+    const { app, repo, gateway, notificationWorker } = buildApp()
     const created = await app.handle(
       new Request('http://localhost/payments', {
         method: 'POST',
@@ -1388,6 +1446,8 @@ describe('HTTP server', () => {
       }),
     )
     expect(res.status).toBe(200)
+    expect((await repo.findById(id))!.status).toBe('PENDING')
+    await notificationWorker.tick()
     expect((await repo.findById(id))!.status).toBe('PAID')
   })
 
@@ -1512,7 +1572,7 @@ describe('HTTP server', () => {
   })
 
   test('POST /webhooks/efi/cobrancas confirma um cartão em análise (waiting) que vira pago', async () => {
-    const { app, repo, gateway } = buildApp()
+    const { app, repo, gateway, notificationWorker } = buildApp()
     // Cartão criado "em análise" → permanece PENDING com a cobrança registrada.
     gateway.cardStatus = 'PENDING'
     const created = await app.handle(
@@ -1543,6 +1603,8 @@ describe('HTTP server', () => {
       }),
     )
     expect(res.status).toBe(200)
+    expect((await repo.findById(id))!.status).toBe('PENDING')
+    await notificationWorker.tick()
     expect((await repo.findById(id))!.status).toBe('PAID')
   })
 
@@ -1813,7 +1875,7 @@ describe('HTTP server', () => {
   })
 
   test('webhook de assinatura cria o pagamento de um ciclo recorrente', async () => {
-    const { app, repo, subscriptionRepo, gateway } = buildApp()
+    const { app, repo, subscriptionRepo, gateway, notificationWorker } = buildApp()
     // Sem 1ª cobrança na criação → o webhook cria o ciclo.
     gateway.firstChargeStatus = undefined
     gateway.subscriptionStatus = 'PENDING'
@@ -1850,7 +1912,8 @@ describe('HTTP server', () => {
       }),
     )
     expect(res.status).toBe(200)
-
+    expect(await repo.findByProviderPaymentId('EFI', 'cycle-http-1')).toBeNull()
+    await notificationWorker.tick()
     const cycle = await repo.findByProviderPaymentId('EFI', 'cycle-http-1')
     expect(cycle?.status).toBe('PAID')
     expect(cycle?.subscriptionId).toBe(id)

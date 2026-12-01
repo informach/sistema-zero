@@ -7,7 +7,6 @@ import type { GetAdminSubscriptionService } from '../../application/get-admin-su
 import type { GetMyPaymentService } from '../../application/get-my-payment/get-my-payment.service'
 import type { GetPaymentService } from '../../application/get-payment/get-payment.service'
 import type { GetSubscriptionService } from '../../application/get-subscription/get-subscription.service'
-import type { HandleBoletoNotificationService } from '../../application/handle-boleto-notification/handle-boleto-notification.service'
 import type { HandleProviderWebhookService } from '../../application/handle-provider-webhook/handle-provider-webhook.service'
 import type { ListMyPaymentsService } from '../../application/list-my-payments/list-my-payments.service'
 import type { ListMySubscriptionsService } from '../../application/list-my-subscriptions/list-my-subscriptions.service'
@@ -18,6 +17,7 @@ import type { GetDailyPaymentsStatsService } from '../../application/payments-st
 import type { GetPaymentsStatsService } from '../../application/payments-stats/get-payments-stats.service'
 import type { GetSubscriptionStatsService } from '../../application/payments-stats/get-subscription-stats.service'
 import type { ProcessPaymentService } from '../../application/process-payment/process-payment.service'
+import type { ReceiveProviderNotificationService } from '../../application/receive-provider-notification/receive-provider-notification.service'
 import type { RefundPaymentService } from '../../application/refund-payment/refund-payment.service'
 import type { RetrySubscriptionChargeService } from '../../application/subscription-card/retry-subscription-charge.service'
 import type { UpdateSubscriptionCardService } from '../../application/subscription-card/update-subscription-card.service'
@@ -72,7 +72,7 @@ export interface HttpDeps {
   retrySubscriptionCharge: RetrySubscriptionChargeService
   updateSubscriptionCard: UpdateSubscriptionCardService
   handleWebhook: HandleProviderWebhookService
-  handleBoletoNotification: HandleBoletoNotificationService
+  receiveProviderNotification: ReceiveProviderNotificationService
   getMetrics: () => Promise<MetricsSnapshot>
   // Leitura admin (painel @sistemazero/admin) — RBAC no gateway + `requireAdmin` aqui.
   requireAdminEnabled: boolean
@@ -215,7 +215,7 @@ export function createServer(deps: HttpDeps) {
     .use(
       webhooksRoutes({
         handleWebhook: deps.handleWebhook,
-        handleBoletoNotification: deps.handleBoletoNotification,
+        receiveProviderNotification: deps.receiveProviderNotification,
         logger: deps.logger,
         webhookSecret: deps.env.EFI_WEBHOOK_SECRET,
         rateLimiter: deps.webhookRateLimiter,

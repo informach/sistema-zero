@@ -23,6 +23,10 @@ import type {
 } from '../../../domain/payment/payment.aggregate'
 import type { PaymentStatus } from '../../../domain/payment/payment.status'
 import type { PeriodConfirmationAudit } from '../../../domain/payment/period-confirmation'
+import {
+  NOTIFICATION_REASONS,
+  type NotificationReason,
+} from '../../../domain/ports/provider-notification-queue.port'
 import type { ProviderCreation } from '../../../domain/shared/provider-creation'
 import type { CancellationOrigin } from '../../../domain/subscription/cancellation-record'
 import type { CycleHistoryReview } from '../../../domain/subscription/cycle-history-review'
@@ -971,7 +975,70 @@ export const subscriptionRecoveryAdmissions = paymentsSchema.table(
   ],
 )
 
+/** Operational receipts only. These versions never authorize a financial creation or access. */
+export const providerNotificationRequests = paymentsSchema.table(
+  'provider_notification_requests',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    provider: text('provider').notNull(),
+    token: text('token').notNull(),
+    requestedVersion: bigint('requested_version', { mode: 'bigint' }).notNull().default(sql`1`),
+    completedVersion: bigint('completed_version', { mode: 'bigint' }).notNull().default(sql`0`),
+    leasedVersion: bigint('leased_version', { mode: 'bigint' }),
+    leaseId: uuid('lease_id'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).defaultNow(),
+    attempts: integer('attempts').notNull().default(0),
+    lastOutcome: text('last_outcome').$type<'COMPLETE' | 'RETRY' | 'REVIEW'>(),
+    lastReason: text('last_reason').$type<NotificationReason>(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastReceivedAt: timestamp('last_received_at', { withTimezone: true }).notNull().defaultNow(),
+    lastAttemptAt: timestamp('last_attempt_at', { withTimezone: true }),
+    lastFinishedAt: timestamp('last_finished_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('provider_notification_token_uq').on(t.provider, t.token),
+    index('provider_notification_due_idx')
+      .on(t.nextAttemptAt, t.id)
+      .where(sql`${t.completedVersion} < ${t.requestedVersion} and ${t.nextAttemptAt} is not null`),
+    check(
+      'provider_notification_identity_check',
+      sql`length(${t.provider}) between 1 and 64 and length(${t.token}) between 1 and 256 and ${t.token} ~ '^[a-zA-Z0-9_-]+$'`,
+    ),
+    check(
+      'provider_notification_versions_check',
+      sql`${t.requestedVersion} > 0 and ${t.completedVersion} >= 0 and ${t.completedVersion} <= ${t.requestedVersion}`,
+    ),
+    check(
+      'provider_notification_lease_check',
+      sql`(${t.leaseId} is null and ${t.leaseUntil} is null and ${t.leasedVersion} is null) or (${t.leaseId} is not null and ${t.leaseUntil} is not null and ${t.leasedVersion} is not null and ${t.leasedVersion} > ${t.completedVersion} and ${t.leasedVersion} <= ${t.requestedVersion})`,
+    ),
+    check(
+      'provider_notification_completed_check',
+      sql`${t.completedVersion} < ${t.requestedVersion} or (${t.nextAttemptAt} is null and ${t.leaseId} is null)`,
+    ),
+    check('provider_notification_attempts_check', sql`${t.attempts} >= 0`),
+    check(
+      'provider_notification_outcome_check',
+      sql`(${t.lastOutcome} is null and ${t.lastReason} is null) or (${t.lastOutcome} is not null and ((${t.lastOutcome} = 'COMPLETE' and ${t.lastReason} is null) or (${t.lastOutcome} in ('RETRY','REVIEW') and ${t.lastReason} is not null)))`,
+    ),
+    check(
+      'provider_notification_reason_check',
+      sql`${t.lastReason} is null or ${t.lastReason} in (${sql.join(
+        NOTIFICATION_REASONS.map((reason) => sql.raw(`'${reason}'`)),
+        sql`, `,
+      )})`,
+    ),
+    check(
+      'provider_notification_dates_check',
+      sql`isfinite(${t.createdAt}) and isfinite(${t.updatedAt}) and isfinite(${t.lastReceivedAt}) and (${t.nextAttemptAt} is null or isfinite(${t.nextAttemptAt})) and (${t.leaseUntil} is null or isfinite(${t.leaseUntil})) and (${t.lastAttemptAt} is null or isfinite(${t.lastAttemptAt})) and (${t.lastFinishedAt} is null or isfinite(${t.lastFinishedAt}))`,
+    ),
+  ],
+)
+
 export const schema = {
+  providerNotificationRequests,
   consumers,
   payments,
   paidPeriodRecovery,

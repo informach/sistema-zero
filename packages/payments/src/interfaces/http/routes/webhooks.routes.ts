@@ -1,9 +1,9 @@
 import { Elysia } from 'elysia'
-import type { HandleBoletoNotificationService } from '../../../application/handle-boleto-notification/handle-boleto-notification.service'
 import type {
   HandleProviderWebhookService,
   PixWebhookItem,
 } from '../../../application/handle-provider-webhook/handle-provider-webhook.service'
+import type { ReceiveProviderNotificationService } from '../../../application/receive-provider-notification/receive-provider-notification.service'
 import type { Logger } from '../../../infrastructure/logging/logger'
 import type { RateLimiter } from '../../../infrastructure/security/rate-limiter'
 import { PayloadTooLargeError, TooManyRequestsError } from '../errors'
@@ -12,7 +12,7 @@ import { safeEqual } from '../safe-equal'
 
 export interface WebhooksRoutesDeps {
   handleWebhook: HandleProviderWebhookService
-  handleBoletoNotification: HandleBoletoNotificationService
+  receiveProviderNotification: ReceiveProviderNotificationService
   logger: Logger
   /**
    * Segredo compartilhado opcional em dev; em produção o boot o EXIGE (refine no
@@ -86,7 +86,7 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
 
         const token = extractNotificationToken(body, query)
         if (token) {
-          await deps.handleBoletoNotification.execute({ token })
+          await deps.receiveProviderNotification.execute({ token })
         } else {
           deps.logger.info('webhook.empty_or_test_notification')
         }

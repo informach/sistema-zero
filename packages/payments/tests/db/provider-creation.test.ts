@@ -2,6 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { Elysia } from 'elysia'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import type { CreateSubscriptionCommand } from '../../src/application/create-subscription/create-subscription.command'
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
@@ -11,6 +12,7 @@ import { HandleProviderWebhookService } from '../../src/application/handle-provi
 import { HandleSubscriptionNotificationService } from '../../src/application/handle-subscription-notification/handle-subscription-notification.service'
 import type { ProcessPaymentCommand } from '../../src/application/process-payment/process-payment.command'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
+import { ReceiveProviderNotificationService } from '../../src/application/receive-provider-notification/receive-provider-notification.service'
 import { RecoverProviderCreationService } from '../../src/application/recover-provider-creation/recover-provider-creation.service'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
@@ -27,12 +29,16 @@ import {
   DrizzlePaymentRepository,
   snapshotToRow,
 } from '../../src/infrastructure/persistence/drizzle/payment.repository'
+import { DrizzleProviderNotificationQueue } from '../../src/infrastructure/persistence/drizzle/provider-notification-queue.repository'
 import { payments as paymentRows } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleSubscriptionPlanRegistry } from '../../src/infrastructure/persistence/drizzle/subscription-plan-registry.repository'
 import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
+import { InMemoryRateLimiter } from '../../src/infrastructure/security/rate-limiter'
 import { ChargeCreationWorker } from '../../src/infrastructure/workers/charge-creation-worker'
+import { ProviderNotificationWorker } from '../../src/infrastructure/workers/provider-notification-worker'
 import { ReconciliationWorker } from '../../src/infrastructure/workers/reconciliation-worker'
+import { webhooksRoutes } from '../../src/interfaces/http/routes/webhooks.routes'
 import { FakePixGateway, silentLogger } from '../fakes/in-memory'
 
 const environment = process.env.MP_TEST_DATABASE_URL
@@ -65,7 +71,7 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
   })
   beforeEach(async () => {
     await conn.sql`truncate payments.entitlement_source_heads, payments.entitlement_source_snapshots,
-      payments.payments, payments.subscriptions, payments.outbox, payments.idempotency_keys restart identity cascade`
+      payments.payments, payments.subscriptions, payments.outbox, payments.idempotency_keys, payments.provider_notification_requests restart identity cascade`
   })
 
   async function payment(mode: 'SYNC' | 'ASYNC' = 'SYNC') {
@@ -427,8 +433,54 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     for (let repeat = 0; repeat < 2; repeat++) {
       if (method === 'PIX')
         await pix.execute({ items: [{ txid: externalId, endToEndId: eventId }] })
-      else
-        expect(await handler.execute({ token: 'controlled-token' })).toEqual({ kind: 'COMPLETE' })
+      else {
+        const queue = new DrizzleProviderNotificationQueue(conn.db)
+        const app = new Elysia().use(
+          webhooksRoutes({
+            receiveProviderNotification: new ReceiveProviderNotificationService(queue),
+            handleWebhook: pix,
+            logger: silentLogger,
+            rateLimiter: new InMemoryRateLimiter(600),
+          }),
+        )
+        const response = await app.handle(
+          new Request('http://localhost/webhooks/efi/cobrancas', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ notification: 'controlled-token' }),
+          }),
+        )
+        expect(response.status).toBe(200)
+        if (repeat === 0) expect((await payments.findById(first.id))?.status).toBe('PENDING')
+        const [interrupted] = await queue.claim(1, 60_000)
+        // Efí already considers this token received. Simulate process loss before local handling/ACK.
+        await gateway.getNotification(interrupted!.token)
+        await conn.sql`update payments.provider_notification_requests set lease_until=clock_timestamp()-interval '1 second'`
+        const restartedQueue = new DrizzleProviderNotificationQueue(other.db)
+        if (repeat === 0)
+          restartedQueue.finish = async () => {
+            throw new Error('Controlled ACK loss after financial commit')
+          }
+        const restarted = new ProviderNotificationWorker(restartedQueue, handler, silentLogger)
+        await restarted.tick()
+        if (repeat === 0) {
+          expect((await payments.findById(first.id))?.status).toBe('PAID')
+          const [unfinished] =
+            await conn.sql`select completed_version from payments.provider_notification_requests`
+          expect(unfinished!.completed_version).toBe(0n)
+          await conn.sql`update payments.provider_notification_requests set lease_until=clock_timestamp()-interval '1 second'`
+          await new ProviderNotificationWorker(
+            new DrizzleProviderNotificationQueue(other.db),
+            handler,
+            silentLogger,
+          ).tick()
+        }
+        expect(await queue.finish(interrupted!, { kind: 'COMPLETE' })).toBe(false)
+        const [receipt] =
+          await conn.sql`select requested_version,completed_version,last_outcome from payments.provider_notification_requests`
+        expect(receipt!.completed_version).toBe(receipt!.requested_version)
+        expect(receipt!.last_outcome).toBe('COMPLETE')
+      }
     }
     expect(await inbox.isProcessed('EFI', eventId)).toBe(true)
     expect((await payments.findById(first.id))?.status).toBe('PAID')

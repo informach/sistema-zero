@@ -114,7 +114,7 @@ Tabela `payments.provider_notification_requests`: UUID `id`; `provider`, `token`
 
 No processamento por cobrança, o dedupe precisa distinguir evento já concluído de evento ainda reservado por outro executor. `registerIfNew:false` sozinho não é prova de conclusão: o segundo caso exige nova tentativa durável. Um pagamento de assinatura, inclusive se o token não trouxer o pai, deve ser encaminhado ao handler canônico pelo vínculo local; não pode cair no caminho avulso e omitir o ledger.
 
-- [ ] Reproduzir: queda após consultar token, falha por item, duas conexões reivindicando, lease vencido, conclusão zumbi e novo recebimento durante processamento. Exemplo:
+- [x] Reproduzir: queda após consultar token, falha por item, duas conexões reivindicando, lease vencido, conclusão zumbi e novo recebimento durante processamento. SQL real também cobre perda do ACK local depois do commit pago e retomada sem outro evento. Exemplo:
 
 ```ts
 await queue.enqueue(token)
@@ -124,10 +124,10 @@ await queue.finish(lease,{kind:'COMPLETE'})
 expect(await queue.claim(1,60000)).toHaveLength(1)
 ```
 
-- [ ] Gerar migration com índices de trabalho devido e constraints de versões/lease. Nunca apagar ou dar backfill por suposição. `enqueue` confirma antes do GET; erro de banco não responde recebimento bem-sucedido.
-- [ ] Worker faz somente leituras no provedor. Lease com UUID e CAS de geração; renova enquanto o processamento continua. Perda da reserva impede ACK pelo executor antigo. Falha transitória e `SOURCE_READ_EXPIRED` agendam nova leitura com backoff limitado; dado não associável fica em conferência durável. Nova chegada preserva trabalho mesmo se a execução anterior termina.
-- [ ] Refatorar o handler para devolver `NotificationResult` e não esconder item incompleto como sucesso. Limitar lotes e concorrência; não consumir reserva de checkout, não segurar SQL em GET e não registrar respostas brutas. Retenção exclui somente concluídos, nunca pendentes/conferência.
-- [ ] Ligar a rota e o ciclo de start/stop somente depois dos testes SQL/HTTP; testar ACK durável, reinício e atualização posterior do mesmo token. Revisar e comitar.
+- [x] Gerar migration 0038 com índices de trabalho devido e constraints de versões/lease, sem backfill. `enqueue` confirma antes do GET; erro de banco responde 503, com erro saneado sem parâmetros SQL/token nos logs.
+- [x] Worker faz somente leituras no provedor. Lease com UUID por linha e CAS de geração; renova enquanto o processamento continua. Perda da reserva impede ACK pelo executor antigo. Falha transitória e `SOURCE_READ_EXPIRED` agendam nova leitura com backoff limitado; dado não associável fica em conferência durável. Nova chegada preserva trabalho mesmo se a execução anterior termina.
+- [x] Handler devolve `NotificationResult`. Lote de 20, concorrência 2, polling 1s, lease 60s/renovação 20s; somente os lugares imediatamente disponíveis são reivindicados. Não consome reserva de checkout, não segura SQL em GET e não registra respostas brutas. Retenção exclui somente concluídos antigos, nunca pendentes/conferência.
+- [x] Rota e ciclo de start/stop ligados após SQL/HTTP. Shutdown drena handlers e continua renovando a reserva. Revisão da etapa C: 252 SQL aprovados (cinco opcionais de outro banco pulados); reforço posterior da janela após commit pago: 46 SQL e 330 assertivas; suíte ampliada 9.595 aprovados, sem falhas. Evidências e limites no recibo de durabilidade. O diagnóstico administrativo da etapa D e homologação do boleto pago continuam pendentes; não promover este lote isoladamente.
 
 ## Etapa D: diagnóstico e revisão integrada
 

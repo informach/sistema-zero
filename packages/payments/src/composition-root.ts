@@ -20,6 +20,7 @@ import { GetDailyPaymentsStatsService } from './application/payments-stats/get-d
 import { GetPaymentsStatsService } from './application/payments-stats/get-payments-stats.service'
 import { GetSubscriptionStatsService } from './application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from './application/process-payment/process-payment.service'
+import { ReceiveProviderNotificationService } from './application/receive-provider-notification/receive-provider-notification.service'
 import { RecoverProviderCreationService } from './application/recover-provider-creation/recover-provider-creation.service'
 import { RefundPaymentService } from './application/refund-payment/refund-payment.service'
 import { RetrySubscriptionChargeService } from './application/subscription-card/retry-subscription-charge.service'
@@ -57,6 +58,7 @@ import { DrizzlePaymentRepository } from './infrastructure/persistence/drizzle/p
 import { DrizzlePaymentAdminReadRepository } from './infrastructure/persistence/drizzle/payment-admin-read.repository'
 import { DrizzlePaymentMyReadRepository } from './infrastructure/persistence/drizzle/payment-my-read.repository'
 import { PgNotificationListener } from './infrastructure/persistence/drizzle/pg-notification-listener'
+import { DrizzleProviderNotificationQueue } from './infrastructure/persistence/drizzle/provider-notification-queue.repository'
 import { DrizzleRecoveryAdmissionRepository } from './infrastructure/persistence/drizzle/recovery-admission.repository'
 import { DrizzleRecoveryNoticeRepository } from './infrastructure/persistence/drizzle/recovery-notice.repository'
 import { DrizzleRecoveryPolicyRepository } from './infrastructure/persistence/drizzle/recovery-policy.repository'
@@ -77,6 +79,7 @@ import { WebhookRateLimiter } from './infrastructure/security/webhook-rate-limit
 import { ChargeCreationWorker } from './infrastructure/workers/charge-creation-worker'
 import { FirstChargeSetupWorker } from './infrastructure/workers/first-charge-setup-worker'
 import { PaidPeriodRecoveryWorker } from './infrastructure/workers/paid-period-recovery-worker'
+import { ProviderNotificationWorker } from './infrastructure/workers/provider-notification-worker'
 import { ReconciliationWorker } from './infrastructure/workers/reconciliation-worker'
 import { RecoveryAdmissionWorker } from './infrastructure/workers/recovery-admission-worker'
 import { RecoveryCaseWorker } from './infrastructure/workers/recovery-case-worker'
@@ -420,6 +423,15 @@ export function createApplication(env: Env): Application {
     handleSubscriptionNotification,
     creationRecovery,
   )
+  const providerNotificationQueue = new DrizzleProviderNotificationQueue(db)
+  const receiveProviderNotification = new ReceiveProviderNotificationService(
+    providerNotificationQueue,
+  )
+  const providerNotificationWorker = new ProviderNotificationWorker(
+    providerNotificationQueue,
+    handleBoletoNotification,
+    logger,
+  )
 
   // Rede de segurança das RENOVAÇÕES: descobre na Efí o ciclo pago que nunca virou
   // linha aqui (notificação perdida) e o registra pelo MESMO caminho da notificação.
@@ -556,7 +568,7 @@ export function createApplication(env: Env): Application {
     updateSubscriptionCard,
     retrySubscriptionCharge,
     handleWebhook,
-    handleBoletoNotification,
+    receiveProviderNotification,
     getMetrics: () => metrics.getMetrics(),
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
@@ -585,6 +597,7 @@ export function createApplication(env: Env): Application {
       await recoveryPolicies.initialize(new Date())
       outboxPoller.start()
       reconciliationWorker.start()
+      providerNotificationWorker.start()
       refundReconciliationWorker.start()
       subscriptionReconciliationWorker.start()
       paidPeriodRecoveryWorker.start()
@@ -620,16 +633,18 @@ export function createApplication(env: Env): Application {
             }),
           )
           const cutoff = new Date(Date.now() - env.RETENTION_DAYS * 24 * 60 * 60 * 1000)
-          const [outboxRows, webhookEventRows, deliveryRows] = await Promise.all([
+          const [outboxRows, webhookEventRows, deliveryRows, receiptRows] = await Promise.all([
             outboxRepo.cleanup(cutoff),
             webhookInbox.cleanup(cutoff),
             webhookDeliveries.cleanup(cutoff),
+            providerNotificationQueue.cleanup(cutoff),
           ])
-          if (outboxRows + webhookEventRows + deliveryRows > 0) {
+          if (outboxRows + webhookEventRows + deliveryRows + receiptRows > 0) {
             logger.info('retention.cleaned', {
               outbox: outboxRows,
               webhookEvents: webhookEventRows,
               deliveries: deliveryRows,
+              providerReceipts: receiptRows,
             })
           }
         })
@@ -690,6 +705,7 @@ export function createApplication(env: Env): Application {
       await Promise.all([
         chargeWorker.stop(),
         reconciliationWorker.stop(),
+        providerNotificationWorker.stop(),
         refundReconciliationWorker.stop(),
         subscriptionReconciliationWorker.stop(),
         paidPeriodRecoveryWorker.stop(),
