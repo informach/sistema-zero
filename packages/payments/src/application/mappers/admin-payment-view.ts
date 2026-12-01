@@ -64,9 +64,7 @@ export function toAdminPaymentView(payment: PaymentAggregate): AdminPaymentView 
     refundedAt: typeof meta.refundedAt === 'string' ? meta.refundedAt : null,
     providerRefundId: typeof meta.providerRefundId === 'string' ? meta.providerRefundId : null,
     refundOperation: payment.refundOperation,
-    financialReviewPending:
-      payment.providerFinancialReview?.occurrences.some((item) => item.resolution === null) ??
-      false,
+    financialReviewPending: payment.providerFinancialReviewPending,
     planChangeCredit: payment.planChangeCredit
       ? {
           changeId: payment.planChangeCredit.changeId,

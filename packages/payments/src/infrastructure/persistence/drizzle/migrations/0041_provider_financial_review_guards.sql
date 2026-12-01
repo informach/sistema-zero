@@ -136,6 +136,13 @@ BEGIN
        OR NEW.metadata->'refundOperation'->'executionId' IS DISTINCT FROM OLD.metadata->'refundOperation'->'executionId') THEN
     RAISE EXCEPTION 'Source under review cannot authorize another refund effect' USING ERRCODE='23514',CONSTRAINT='provider_review_new_refund';
   END IF;
+  IF NEW.metadata->'planChangeCredit'->>'state' IN ('RESERVED','EXECUTING')
+     AND EXISTS (SELECT 1 FROM jsonb_array_elements(current->'occurrences') c WHERE c->'resolution'='null'::jsonb)
+     AND (NEW.metadata->'planChangeCredit'->'state' IS DISTINCT FROM OLD.metadata->'planChangeCredit'->'state'
+       OR NEW.metadata->'planChangeCredit'->'changeId' IS DISTINCT FROM OLD.metadata->'planChangeCredit'->'changeId'
+       OR NEW.metadata->'planChangeCredit'->'executionId' IS DISTINCT FROM OLD.metadata->'planChangeCredit'->'executionId') THEN
+    RAISE EXCEPTION 'Source under review cannot authorize another credit effect' USING ERRCODE='23514',CONSTRAINT='provider_review_new_credit';
+  END IF;
   FOREACH field IN ARRAY ARRAY['id','consumer_id','provider','method','provider_payment_id','txid','amount_in_cents','currency','subscription_id'] LOOP
     IF new_row->field IS DISTINCT FROM old_row->field THEN
       RAISE EXCEPTION 'Financial review source cannot change' USING ERRCODE='23514',CONSTRAINT='provider_review_identity';
@@ -423,3 +430,90 @@ END $$;
 --> statement-breakpoint
 CREATE TRIGGER provider_full_refund_guard BEFORE INSERT OR UPDATE OR DELETE ON payments.payments
 FOR EACH ROW EXECUTE FUNCTION payments.guard_provider_full_refund();
+--> statement-breakpoint
+-- A reversal is also permission to spend the source again. Bind its dependent rows through COMMIT.
+CREATE FUNCTION payments.guard_credit_reversal_read() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE prior jsonb; current jsonb := NEW.metadata->'planChangeCredit'; raw_context text;
+  context jsonb; target payments.subscriptions%ROWTYPE; cash payments.payments%ROWTYPE;
+BEGIN
+  IF current->>'state' IS DISTINCT FROM 'RELEASED' THEN RETURN NEW; END IF;
+  IF TG_OP='UPDATE' THEN prior := OLD.metadata->'planChangeCredit'; END IF;
+  IF current IS NOT DISTINCT FROM prior THEN RETURN NEW; END IF;
+  IF TG_OP='INSERT' OR prior IS NULL OR NEW.version <> OLD.version+1
+     OR prior->>'sourcePaymentId' IS DISTINCT FROM OLD.id::text
+     OR prior->>'consumerId' IS DISTINCT FROM OLD.consumer_id
+     OR prior->>'sourceAmountInCents' IS DISTINCT FROM OLD.amount_in_cents::text
+     OR prior->'sourcePeriod' IS DISTINCT FROM OLD.cycle_access->'period'
+     OR current-ARRAY['state','observedAt','targetPaymentId','releaseReason'] IS DISTINCT FROM prior-ARRAY['state','observedAt','targetPaymentId','releaseReason'] THEN
+    RAISE EXCEPTION 'Credit release requires its original owned claim' USING ERRCODE='23514',CONSTRAINT='credit_reversal_source';
+  END IF;
+  IF current->>'releaseReason'='BEFORE_TARGET_EXECUTION' THEN
+    IF prior->>'state' IS DISTINCT FROM 'RESERVED' OR prior->'executionId' IS DISTINCT FROM 'null'::jsonb
+       OR prior->'startedAt' IS DISTINCT FROM 'null'::jsonb OR current->'targetPaymentId' IS DISTINCT FROM prior->'targetPaymentId' THEN
+      RAISE EXCEPTION 'Executed credit cannot be released as unstarted' USING ERRCODE='23514',CONSTRAINT='credit_reversal_source';
+    END IF;
+    RETURN NEW;
+  END IF;
+  IF (current->>'releaseReason' IN ('TARGET_REFUNDED_AND_CANCELED','TARGET_UNPAID_AND_CANCELED')) IS NOT TRUE
+     OR (prior->>'state' IN ('EXECUTING','UNKNOWN','APPLIED')) IS NOT TRUE THEN
+    RAISE EXCEPTION 'Credit reversal requires actual execution provenance' USING ERRCODE='23514',CONSTRAINT='credit_reversal_source';
+  END IF;
+  PERFORM payments.assert_provider_settlement_read_fresh(NEW.id);
+  raw_context := nullif(current_setting('payments.credit_reversal_read',true),'');
+  IF raw_context IS NULL THEN
+    RAISE EXCEPTION 'Credit reversal requires its original dependency read' USING ERRCODE='23514',CONSTRAINT='credit_reversal_read';
+  END IF;
+  BEGIN context := raw_context::jsonb;
+  EXCEPTION WHEN invalid_text_representation THEN
+    RAISE EXCEPTION 'Invalid credit reversal dependency read' USING ERRCODE='23514',CONSTRAINT='credit_reversal_read';
+  END;
+  IF jsonb_typeof(context) IS DISTINCT FROM 'object'
+     OR context-ARRAY['sourcePaymentId','sourcePaymentVersion','targetSubscriptionId','targetSubscriptionVersion','targetPaymentId','targetPaymentVersion'] <> '{}'::jsonb
+     OR context->>'sourcePaymentId' IS DISTINCT FROM OLD.id::text
+     OR context->'sourcePaymentVersion' IS DISTINCT FROM to_jsonb(OLD.version)
+     OR context->'targetSubscriptionId' IS DISTINCT FROM prior->'targetSubscriptionId'
+     OR context->'targetPaymentId' IS DISTINCT FROM current->'targetPaymentId'
+     OR NOT payments.provider_review_instant_valid(current->>'observedAt')
+     OR (current->>'observedAt')::timestamptz > clock_timestamp()
+     OR current->>'observedAt' < current_setting('payments.provider_settlement_read')::jsonb->>'startedAt' THEN
+    RAISE EXCEPTION 'Credit reversal read does not own the source and target' USING ERRCODE='23514',CONSTRAINT='credit_reversal_read';
+  END IF;
+  -- Writers take both source advisory locks in sorted order before any row lock.
+  -- Row locks also fence older writers that have not adopted the journal protocol.
+  SELECT * INTO target FROM payments.subscriptions WHERE id=(context->>'targetSubscriptionId')::uuid FOR SHARE;
+  SELECT * INTO cash FROM payments.payments WHERE id=(context->>'targetPaymentId')::uuid FOR SHARE;
+  IF target.id IS NULL OR cash.id IS NULL
+     OR context->'targetSubscriptionVersion' IS DISTINCT FROM to_jsonb(target.version)
+     OR context->'targetPaymentVersion' IS DISTINCT FROM to_jsonb(cash.version)
+     OR target.consumer_id IS DISTINCT FROM OLD.consumer_id OR cash.consumer_id IS DISTINCT FROM OLD.consumer_id
+     OR cash.subscription_id IS DISTINCT FROM target.id OR cash.provider IS DISTINCT FROM target.provider
+     OR target.provider IS DISTINCT FROM 'EFI' OR cash.method IS DISTINCT FROM 'CREDIT_CARD'
+     OR target.currency IS DISTINCT FROM 'BRL' OR cash.currency IS DISTINCT FROM 'BRL'
+     OR target.status NOT IN ('CANCELED','EXPIRED')
+     OR target.idempotency_key IS DISTINCT FROM prior->>'targetIdempotencyKey'
+     OR target.metadata->'accountUserId' IS DISTINCT FROM prior->'accountId'
+     OR target.metadata->'leadId' IS DISTINCT FROM prior->'targetLeadId'
+     OR target.metadata->'planChangeId' IS DISTINCT FROM prior->'changeId'
+     OR target.metadata->>'planChangeCreditSource' IS DISTINCT FROM OLD.id::text
+     OR target.first_charge_pricing->>'providerChargeId' IS DISTINCT FROM cash.provider_payment_id
+     OR cash.amount_in_cents IS DISTINCT FROM (target.first_charge_pricing->>'amountInCents')::bigint
+     OR target.amount_in_cents-cash.amount_in_cents IS DISTINCT FROM (prior->>'amountInCents')::bigint
+     OR EXISTS (SELECT 1 FROM jsonb_array_elements(coalesce(cash.metadata->'providerFinancialReview'->'occurrences','[]'::jsonb)) c WHERE c->'resolution'='null'::jsonb) THEN
+    RAISE EXCEPTION 'Credit reversal dependencies changed or do not own the claim' USING ERRCODE='23514',CONSTRAINT='credit_reversal_dependencies';
+  END IF;
+  IF current->>'releaseReason'='TARGET_REFUNDED_AND_CANCELED' THEN
+    IF NOT payments.provider_full_refund_valid(cash.metadata->'providerFullRefundEvidence',to_jsonb(cash)) THEN
+      RAISE EXCEPTION 'Credit reversal needs qualified full returned cash' USING ERRCODE='23514',CONSTRAINT='credit_reversal_money';
+    END IF;
+  ELSIF cash.status NOT IN ('FAILED','EXPIRED','CANCELED') OR cash.paid_at IS NOT NULL
+     OR EXISTS (SELECT 1 FROM payments.subscription_paid_cycles c WHERE c.subscription_id=target.id AND c.provider_payment_id=cash.provider_payment_id)
+     OR NOT payments.provider_review_instant_valid(prior->>'startedAt')
+     OR clock_timestamp()-(prior->>'startedAt')::timestamptz < interval '120 seconds' THEN
+    RAISE EXCEPTION 'Credit reversal cannot treat a paid or executing target as unpaid' USING ERRCODE='23514',CONSTRAINT='credit_reversal_money';
+  END IF;
+  RETURN NEW;
+END $$;
+--> statement-breakpoint
+CREATE TRIGGER credit_reversal_read_guard BEFORE INSERT OR UPDATE ON payments.payments
+FOR EACH ROW EXECUTE FUNCTION payments.guard_credit_reversal_read();

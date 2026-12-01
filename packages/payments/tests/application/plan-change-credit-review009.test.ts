@@ -94,7 +94,7 @@ async function fixture() {
   const endsAt = new Date(startsAt.getTime() + 30 * 86_400_000)
   const source = buildCyclePayment({
     subscription: sourceSub,
-    chargeId: 'old-paid-capture',
+    chargeId: '391',
     status: 'PAID',
     cycleAccess: {
       version: 1,
@@ -126,6 +126,162 @@ async function fixture() {
 }
 
 describe('review009-credit: a captura não financia estorno e troca simultaneamente', () => {
+  test.each([
+    'new',
+    'reserved',
+    'executing',
+  ] as const)('a source under financial review cannot authorize fresh credit execution: %s', async (state) => {
+    const f = await fixture()
+    let claim = state === 'new' ? null : await f.credits.reserve(f.command)
+    if (state === 'executing' && claim) claim = await f.credits.start(claim)
+    const source = await f.payments.findById(f.source.id)
+    if (!source) throw new Error('Expected source')
+    source.recordProviderFinancialReview({
+      observation: {
+        providerPaymentId: '391',
+        localReference: null,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: 6990n,
+        status: 'PAID',
+        paidAt: null,
+        reviewReason: 'CONTESTED',
+      },
+      observedAt: new Date(),
+    })
+    await f.payments.save(source)
+    if (state === 'new') {
+      await expect(f.credits.reserve(f.command)).rejects.toMatchObject({
+        code: 'CREDIT_SOURCE_BUSY',
+      })
+      expect((await f.payments.findById(source.id))?.planChangeCredit).toBeNull()
+    } else {
+      if (!claim) throw new Error('Expected owned claim')
+      if (state === 'reserved') expect(await f.credits.start(claim)).toBeNull()
+      else
+        await expect(f.credits.assertExecuting(claim)).rejects.toMatchObject({
+          code: 'CREDIT_SOURCE_BUSY',
+        })
+      expect((await f.payments.findById(source.id))?.planChangeCredit?.state).toBe(
+        state === 'reserved' ? 'RESERVED' : 'EXECUTING',
+      )
+    }
+    expect(f.gateway.preparationCount + f.gateway.activationCount).toBe(0)
+  })
+
+  test('a historical REFUNDED target plus current original card total cannot release applied source credit', async () => {
+    const f = await fixture(),
+      view = await f.service.execute(f.command)
+    if (!view.firstPayment) throw new Error('Expected target cash')
+    const cash = await f.payments.findById(view.firstPayment.id),
+      target = await f.subscriptions.findById(view.id)
+    if (!cash || !target?.providerSubscriptionId) throw new Error('Expected historical target')
+    // Historical fixture only, with no claim that the legacy REFUNDED status proves full native cash.
+    cash.refund({ refundedAt: new Date(), providerRefundId: cash.providerPaymentId ?? undefined })
+    await f.payments.save(cash)
+    await f.gateway.cancelSubscription(target.providerSubscriptionId)
+    target.cancel()
+    await f.subscriptions.save(target)
+    f.gateway.cardStatus = 'REFUNDED'
+    await expect(f.refund.execute(f.source.id)).rejects.toMatchObject({ code: 'CREDIT_IN_USE' })
+    expect((await f.payments.findById(f.source.id))?.planChangeCredit?.state).toBe('APPLIED')
+    expect(f.gateway.refundedCard).toHaveLength(0)
+  })
+
+  test('a source warning during an already authorized effect retains the actual target payment and applied credit', async () => {
+    const f = await fixture(),
+      activate = f.gateway.activateCardSubscription.bind(f.gateway)
+    f.gateway.activateCardSubscription = async (...args) => {
+      const result = await activate(...args),
+        source = await f.payments.findById(f.source.id)
+      if (!source) throw new Error('Expected source of the authorized effect')
+      source.recordProviderFinancialReview({
+        observation: {
+          providerPaymentId: '391',
+          localReference: null,
+          method: 'CREDIT_CARD',
+          currency: 'BRL',
+          amountInCents: 6990n,
+          status: 'PAID',
+          paidAt: null,
+          reviewReason: 'CONTESTED',
+        },
+        observedAt: new Date(),
+      })
+      await f.payments.save(source)
+      return result
+    }
+    const view = await f.service.execute(f.command)
+    if (!view.firstPayment) throw new Error('Expected actual target capture')
+    expect((await f.payments.findById(view.firstPayment.id))?.status).toBe('PAID')
+    expect((await f.payments.findById(f.source.id))?.planChangeCredit?.state).toBe('APPLIED')
+    expect((await f.payments.findById(f.source.id))?.providerFinancialReviewPending).toBe(true)
+    await f.service.execute(f.command)
+    expect(f.gateway.activationCount).toBe(1)
+    expect(f.gateway.refundedCard).toHaveLength(0)
+  })
+
+  test('a late target payment during the reversal GET prevents releasing its original credit', async () => {
+    const f = await fixture()
+    f.gateway.firstChargeStatus = 'PENDING'
+    f.gateway.cardStatus = 'PENDING'
+    f.gateway.firstChargeId = '492'
+    const view = await f.service.execute(f.command)
+    if (!view.firstPayment) throw new Error('Expected pending target cash')
+    const cash = await f.payments.findById(view.firstPayment.id),
+      target = await f.subscriptions.findById(view.id)
+    if (!cash || !target?.providerSubscriptionId) throw new Error('Expected target')
+    cash.markFailed('controlled initial failure')
+    await f.payments.save(cash)
+    await f.gateway.cancelSubscription(target.providerSubscriptionId)
+    target.cancel()
+    await f.subscriptions.save(target)
+    f.gateway.observeCreatedSubscription = async (id) => ({
+      providerSubscriptionId: id,
+      localReference: target.id,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: target.amount.amountInCents,
+      status: 'CANCELED',
+      planId: target.providerPlanId ?? '',
+      intervalMonths: target.intervalMonths,
+      repeats: null,
+    })
+    f.gateway.observeCreatedCharge = async ({ id }) => {
+      const changed = await f.payments.findById(cash.id)
+      if (!changed) throw new Error('Expected late financial capture')
+      if (!changed.subscriptionId || !changed.providerPaymentId)
+        throw new Error('Expected owned cycle')
+      changed.confirmSubscriptionChargePaid({
+        subscriptionId: changed.subscriptionId,
+        provider: changed.provider,
+        providerPaymentId: changed.providerPaymentId,
+        amount: changed.amount,
+        paidAt: new Date(),
+      })
+      await f.payments.save(changed)
+      return {
+        providerPaymentId: id,
+        localReference: target.id,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: 2710n,
+        status: 'FAILED',
+        paidAt: null,
+      }
+    }
+    const source = await f.payments.findById(f.source.id)
+    if (!source) throw new Error('Expected original source')
+    const credits = new PlanChangeCreditService(
+      f.payments,
+      f.subscriptions,
+      f.gateway,
+      () => new Date(Date.now() + 180_000),
+    )
+    expect(await credits.releaseIfReverted(source)).toBe(false)
+    expect(source.planChangeCredit?.state).toBe('UNKNOWN')
+    expect((await f.payments.findById(cash.id))?.status).toBe('PAID')
+  })
   test.each([
     true,
     false,

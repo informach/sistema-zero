@@ -5,11 +5,19 @@ import {
   readPlanChangeCreditHistory,
 } from '../../domain/payment/plan-change-credit'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
-import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
+import type {
+  PaymentProviderRead,
+  PaymentRepository,
+} from '../../domain/ports/payment-repository.port'
+import {
+  ProviderFinancialReviewRequiredError,
+  ProviderObservationExpiredError,
+} from '../../domain/ports/provider-creation-observation'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
 import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
+import { readPaymentSettlement } from '../settlement/read-payment-settlement'
 import type { CreateSubscriptionCommand } from './create-subscription.command'
 
 /** Cerca local à captura: nenhum RPC financeiro novo entre Funnel e Payments. */
@@ -103,6 +111,9 @@ export class PlanChangeCreditService {
     const now = this.clock().getTime()
     if (
       !current ||
+      source?.status !== 'PAID' ||
+      source.providerFinancialReviewPending ||
+      (source.refundOperation !== null && source.refundOperation.state !== 'REJECTED') ||
       current.changeId !== claim.changeId ||
       current.executionId !== claim.executionId ||
       current.targetSubscriptionId !== claim.targetSubscriptionId ||
@@ -186,8 +197,8 @@ export class PlanChangeCreditService {
     return true
   }
 
-  /** Só muta a fonte após observar o desfazimento. O refund grava liberação+reserva no mesmo CAS. */
-  async releaseIfReverted(source: PaymentAggregate): Promise<boolean> {
+  /** The returned dependency/read fence must accompany the SAME source save and refund reservation. */
+  async releaseIfReverted(source: PaymentAggregate): Promise<PaymentProviderRead | false> {
     const claim = source.planChangeCredit
     if (!claim || claim.state === 'RELEASED' || claim.state === 'RESERVED') return false
     const target = await this.subscriptions.findById(claim.targetSubscriptionId)
@@ -212,36 +223,97 @@ export class PlanChangeCreditService {
       !cash ||
       cash.consumerId !== claim.consumerId ||
       cash.subscriptionId !== target.id ||
+      cash.method.type !== 'CREDIT_CARD' ||
+      cash.providerFinancialReviewPending ||
       cash.amount.amountInCents !==
         target.chargeAmount(target.firstChargePricing.providerChargeId).amountInCents ||
       target.amount.amountInCents - cash.amount.amountInCents !== BigInt(claim.amountInCents) ||
       !['REFUNDED', 'FAILED', 'EXPIRED', 'CANCELED'].includes(cash.status)
     )
       return false
-    const [subscription, payment] = await Promise.all([
-      this.gateway.getSubscription(target.providerSubscriptionId),
-      this.gateway.getCardRefund(target.firstChargePricing.providerChargeId),
-    ])
+    // A legacy REFUNDED label plus the original card total does not establish full returned money.
+    // Qualified recorded cash is immutable truth; it does not need a fabricated new refund execution.
+    if (cash.status === 'REFUNDED' && !cash.providerFullRefundEvidence) return false
+    // Cover BOTH RPCs and local waits; neither the child read nor a later lookup can restart it.
+    const readStartedAt = new Date(Date.now())
+    const assertFresh = () => {
+      const elapsed = Date.now() - readStartedAt.getTime()
+      if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= 15_000)
+        throw new ProviderObservationExpiredError()
+    }
+    const observed = await Promise.all([
+      readPaymentSettlement(this.payments, this.gateway, cash, {
+        expectedLocalReference: target.id,
+      }),
+      this.gateway.observeCreatedSubscription(target.providerSubscriptionId),
+    ]).catch((error) => {
+      if (
+        error instanceof ConcurrencyConflictError ||
+        error instanceof ProviderFinancialReviewRequiredError ||
+        error instanceof ProviderObservationExpiredError
+      )
+        return null
+      throw error
+    })
+    if (!observed) return false
+    const [payment, subscription] = observed
+    assertFresh()
     if (
       subscription.providerSubscriptionId !== target.providerSubscriptionId ||
       !['CANCELED', 'EXPIRED'].includes(subscription.status) ||
-      payment.providerRefundId !== target.firstChargePricing.providerChargeId ||
-      payment.amountInCents !== cash.amount.amountInCents
+      subscription.method !== 'CREDIT_CARD' ||
+      subscription.currency !== 'BRL' ||
+      subscription.amountInCents !== target.amount.amountInCents ||
+      subscription.planId !== target.providerPlanId ||
+      subscription.intervalMonths !== target.intervalMonths ||
+      subscription.repeats !== target.repeats ||
+      (subscription.localReference !== null && subscription.localReference !== target.id) ||
+      (payment.kind === 'OBSERVED' && payment.charge.amountInCents !== cash.amount.amountInCents)
     )
       return false
-    const refunded = cash.status === 'REFUNDED' && payment.status === 'REFUNDED'
+    const refunded =
+      cash.status === 'REFUNDED' &&
+      payment.kind === 'REFUNDED' &&
+      cash.providerFullRefundEvidence !== null
     const unpaid =
       ['FAILED', 'EXPIRED', 'CANCELED'].includes(cash.status) &&
-      ['CANCELED', 'EXPIRED'].includes(payment.status) &&
+      cash.paidAt === null &&
+      payment.kind === 'OBSERVED' &&
+      !payment.charge.paidAt &&
+      ['FAILED', 'EXPIRED'].includes(payment.charge.status) &&
       claim.startedAt !== null &&
       this.clock().getTime() - Date.parse(claim.startedAt) >= 120_000
     if (!refunded && !unpaid) return false
-    return source.releaseRevertedPlanChangeCredit(
-      claim.changeId,
-      target.id,
-      cash.id,
-      refunded ? 'TARGET_REFUNDED_AND_CANCELED' : 'TARGET_UNPAID_AND_CANCELED',
-      this.clock(),
+    const [currentCash, currentTarget] = await Promise.all([
+      this.payments.findById(cash.id),
+      this.subscriptions.findById(target.id),
+    ])
+    assertFresh()
+    if (
+      !currentCash ||
+      !currentTarget ||
+      currentCash.version !== cash.version ||
+      currentTarget.version !== target.version
     )
+      return false
+    if (
+      !source.releaseRevertedPlanChangeCredit(
+        claim.changeId,
+        target.id,
+        cash.id,
+        refunded ? 'TARGET_REFUNDED_AND_CANCELED' : 'TARGET_UNPAID_AND_CANCELED',
+        new Date(),
+      )
+    )
+      return false
+    return {
+      providerReadStartedAt: readStartedAt,
+      creditReversal: {
+        targetSubscriptionId: target.id,
+        targetSubscriptionVersion: target.version,
+        targetPaymentId: cash.id,
+        targetPaymentVersion: cash.version,
+      },
+    }
   }
 }

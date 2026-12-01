@@ -556,6 +556,12 @@ export class PaymentAggregate extends AggregateRoot<string> {
     return readPaymentFullRefundEvidence(source.metadata.providerFullRefundEvidence, source)
   }
 
+  get providerFinancialReviewPending(): boolean {
+    return (
+      this.providerFinancialReview?.occurrences.some((item) => item.resolution === null) ?? false
+    )
+  }
+
   recordProviderFinancialReview(input: {
     observation: CreatedChargeObservation
     observedAt: Date
@@ -923,7 +929,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
   requestRefund(now: Date): RefundOperation | null {
     const prior = this.refundOperation
     if (prior && prior.state !== 'REJECTED') return null
-    if (this.providerFinancialReview?.occurrences.some((item) => item.resolution === null))
+    if (this.providerFinancialReviewPending)
       throw new ValidationError('A situação financeira exige conferência antes de um novo estorno')
     const credit = this.planChangeCredit
     if (credit && credit.state !== 'RELEASED') {
@@ -1030,6 +1036,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     const refund = this.refundOperation
     if (
       this.state.status !== 'PAID' ||
+      this.providerFinancialReviewPending ||
       (refund && refund.state !== 'REJECTED') ||
       input.sourcePaymentId !== this.id ||
       input.consumerId !== this.consumerId
@@ -1103,6 +1110,8 @@ export class PaymentAggregate extends AggregateRoot<string> {
       claim.changeId !== changeId ||
       claim.targetSubscriptionId !== targetSubscriptionId ||
       claim.state !== 'RESERVED' ||
+      this.status !== 'PAID' ||
+      this.providerFinancialReviewPending ||
       (this.refundOperation && this.refundOperation.state !== 'REJECTED')
     )
       return null

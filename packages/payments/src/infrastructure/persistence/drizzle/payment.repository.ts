@@ -4,6 +4,7 @@ import { providerReviewInstant } from '../../../domain/payment/provider-financia
 import { readPurchaseContractReference } from '../../../domain/payment/purchase-contract-reference'
 import type {
   ClaimedCharge,
+  PaymentProviderRead,
   PaymentRepository,
 } from '../../../domain/ports/payment-repository.port'
 import {
@@ -39,7 +40,7 @@ export class DrizzlePaymentRepository implements PaymentRepository {
     this.financialSources = new DrizzleFinancialSourceJournal(db)
   }
 
-  async save(payment: PaymentAggregate, options?: { providerReadStartedAt: Date }): Promise<void> {
+  async save(payment: PaymentAggregate, options?: PaymentProviderRead): Promise<void> {
     const readContext =
       options === undefined
         ? null
@@ -49,6 +50,14 @@ export class DrizzlePaymentRepository implements PaymentRepository {
           })
     const snap = payment.toSnapshot()
     const events = [...payment.events]
+    const creditContext =
+      options?.creditReversal === undefined
+        ? null
+        : JSON.stringify({
+            sourcePaymentId: snap.id,
+            sourcePaymentVersion: snap.version,
+            ...options.creditReversal,
+          })
     const values = snapshotToRow(snap)
 
     await this.financialSources.transact(
@@ -60,6 +69,10 @@ export class DrizzlePaymentRepository implements PaymentRepository {
         if (readContext !== null)
           await tx.execute(
             sql`select set_config('payments.provider_settlement_read', ${readContext}, true)`,
+          )
+        if (creditContext !== null)
+          await tx.execute(
+            sql`select set_config('payments.credit_reversal_read', ${creditContext}, true)`,
           )
         if (payment.isNew) {
           // Renovações de assinaturas históricas herdam a classificação já conferida.
@@ -144,6 +157,9 @@ export class DrizzlePaymentRepository implements PaymentRepository {
           await tx.execute(sql`select pg_notify(${PG_CHANNELS.outbox}, '')`)
         }
       },
+      options?.creditReversal
+        ? [{ kind: 'subscription', id: options.creditReversal.targetSubscriptionId }]
+        : [],
     )
     payment.pullEvents()
   }

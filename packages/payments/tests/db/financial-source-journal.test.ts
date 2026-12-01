@@ -462,6 +462,18 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
           conn.sql`update payments.payments set metadata=jsonb_set(metadata,'{refundOperation}',${JSON.stringify(operation)}::jsonb),version=version+1 where id=${current.id}`,
         ),
       ).toMatchObject({ code: '23514', constraint_name: 'provider_review_new_refund' })
+      for (const state of ['RESERVED', 'EXECUTING']) {
+        const claim = {
+          changeId: crypto.randomUUID(),
+          executionId: state === 'EXECUTING' ? crypto.randomUUID() : null,
+          state,
+        }
+        expect(
+          await rejection(
+            conn.sql`update payments.payments set metadata=jsonb_set(metadata,'{planChangeCredit}',${JSON.stringify(claim)}::jsonb),version=version+1 where id=${current.id}`,
+          ),
+        ).toMatchObject({ code: '23514', constraint_name: 'provider_review_new_credit' })
+      }
     }
     const native = assessPixFullRefund(
       {

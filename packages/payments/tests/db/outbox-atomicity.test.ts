@@ -293,6 +293,223 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
     return { subscription, source, input, required, period }
   }
 
+  async function unpaidCreditReversal() {
+    const f = await creditSource(),
+      subscriptions = new DrizzleSubscriptionRepository(conn.db)
+    const reserved = await f.required(),
+      past = new Date(Date.now() - 180_000)
+    const { claim } = reserved.reservePlanChangeCredit(f.input, past)
+    await repo.save(reserved)
+    const executing = await f.required()
+    const started = executing.startPlanChangeCredit(
+      claim.changeId,
+      claim.targetSubscriptionId,
+      past,
+    )
+    if (!started) throw new Error('Expected original credit execution')
+    await repo.save(executing)
+    const unknown = await f.required()
+    unknown.observePlanChangeCredit(
+      started.changeId,
+      started.targetSubscriptionId,
+      started.executionId,
+      'UNKNOWN',
+      null,
+      past,
+    )
+    await repo.save(unknown)
+    const target = SubscriptionAggregate.create({
+      id: claim.targetSubscriptionId,
+      consumerId: 'funnel',
+      amount: Money.fromCents(9700),
+      firstChargeAmountInCents: 2710,
+      intervalMonths: 1,
+      card: { brand: 'visa', last4: '4242' },
+      providerPlanId: '31',
+      idempotencyKey: IdempotencyKey.create(claim.targetIdempotencyKey),
+      metadata: {
+        accountUserId: claim.accountId,
+        leadId: claim.targetLeadId,
+        planChangeId: claim.changeId,
+        planChangeCreditSource: f.source.id,
+      },
+    })
+    target.registerProviderSubscription('811')
+    target.registerFirstCharge('492')
+    target.activate()
+    target.cancel()
+    await subscriptions.save(target)
+    const cash = buildCyclePayment({ subscription: target, chargeId: '492', status: 'FAILED' })
+    await repo.save(cash)
+    const gateway = new FakePixGateway()
+    gateway.observeCreatedCharge = async ({ id }) => ({
+      providerPaymentId: id,
+      localReference: target.id,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: 2710n,
+      status: 'FAILED',
+      paidAt: null,
+    })
+    gateway.observeCreatedSubscription = async (id) => ({
+      providerSubscriptionId: id,
+      localReference: target.id,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: 9700n,
+      status: 'CANCELED',
+      planId: '31',
+      intervalMonths: 1,
+      repeats: null,
+    })
+    const source = await f.required(),
+      credits = new PlanChangeCreditService(repo, subscriptions, gateway)
+    const basis = await credits.releaseIfReverted(source)
+    if (!basis) throw new Error('Expected qualified unpaid reversal basis')
+    source.requestRefund(new Date())
+    return { ...f, source, cash, target, basis, subscriptions, gateway }
+  }
+
+  test.each([
+    'unchanged',
+    'paid',
+    'revised',
+    'poison',
+    'expired',
+  ] as const)('credit reversal persists only with its original dependency read through commit: %s', async (scenario) => {
+    const f = await unpaidCreditReversal()
+    if (scenario === 'unchanged') {
+      expect(await rejectionOf(repo.save(f.source))).not.toBeNull()
+      expect(
+        await rejectionOf(
+          repo.save(f.source, { providerReadStartedAt: f.basis.providerReadStartedAt }),
+        ),
+      ).not.toBeNull()
+      await repo.save(f.source, f.basis)
+      expect((await f.required()).planChangeCredit?.state).toBe('RELEASED')
+      expect((await f.required()).refundOperation?.state).toBe('EXECUTING')
+    } else {
+      if (scenario === 'paid') {
+        const cash = await repo.findById(f.cash.id)
+        if (!cash?.subscriptionId || !cash.providerPaymentId)
+          throw new Error('Expected owned target cash')
+        cash.confirmSubscriptionChargePaid({
+          subscriptionId: cash.subscriptionId,
+          provider: 'EFI',
+          providerPaymentId: cash.providerPaymentId,
+          amount: cash.amount,
+          paidAt: new Date(),
+        })
+        await repo.save(cash)
+      } else if (scenario === 'revised') {
+        const target = await f.subscriptions.findById(f.target.id)
+        if (!target) throw new Error('Expected target')
+        await f.subscriptions.save(target)
+      } else if (scenario === 'poison') addPoisonEvent(f.source)
+      const basis =
+        scenario === 'expired'
+          ? { ...f.basis, providerReadStartedAt: new Date(Date.now() - 15_000) }
+          : f.basis
+      expect(await rejectionOf(repo.save(f.source, basis))).not.toBeNull()
+      expect((await f.required()).planChangeCredit?.state).toBe('UNKNOWN')
+      expect((await f.required()).refundOperation).toBeNull()
+    }
+    expect(f.gateway.refundedCard).toHaveLength(0)
+  })
+
+  test('credit reversal holds the target source until its own commit across two connections', async () => {
+    if (!testDatabaseUrl) throw new Error('Expected owned disposable database')
+    const f = await unpaidCreditReversal(),
+      other = createDbConnection(testDatabaseUrl, { max: 2 })
+    let announce = () => {},
+      release = () => {}
+    const entered = new Promise<void>((resolve) => {
+        announce = resolve
+      }),
+      gate = new Promise<void>((resolve) => {
+        release = resolve
+      })
+    let saving: Promise<unknown> | undefined,
+      writing: Promise<unknown> | undefined,
+      holding: Promise<unknown> | undefined
+    let saveComplete = false,
+      writeComplete = false
+    const waiters = async (count: number) => {
+      const deadline = Date.now() + 1000
+      while (Date.now() < deadline) {
+        const [row] =
+          await conn.sql`select count(*)::int n from pg_locks where locktype='advisory' and not granted and database=(select oid from pg_database where datname=current_database())`
+        if (row && row.n >= count) return
+        await Bun.sleep(5)
+      }
+      throw new Error(`Expected ${count} actual advisory lock waiters`)
+    }
+    try {
+      await conn.sql`create function payments.mp13_pause_credit_reversal() returns trigger language plpgsql as $$ begin
+        if NEW.metadata->'planChangeCredit'->>'releaseReason'='TARGET_UNPAID_AND_CANCELED' then
+          perform pg_advisory_xact_lock(hashtextextended('mp13-credit-reversal-test',0));
+        end if; return NEW; end $$`
+      await conn.sql`create trigger hold_credit_reversal_commit before update on payments.payments for each row execute function payments.mp13_pause_credit_reversal()`
+      holding = Promise.resolve(
+        other.sql.begin(async (tx) => {
+          await tx`select pg_advisory_xact_lock(hashtextextended('mp13-credit-reversal-test',0))`
+          announce()
+          await gate
+        }),
+      )
+      await Promise.race([
+        entered,
+        holding.then(() => {
+          throw new Error('Gate ended before entering')
+        }),
+      ])
+      saving = repo.save(f.source, f.basis).then(() => {
+        saveComplete = true
+      })
+      await waiters(1)
+      const competing = new DrizzlePaymentRepository(other.db),
+        cash = await competing.findById(f.cash.id)
+      if (!cash) throw new Error('Expected current target cash')
+      writing = competing.save(cash).then(() => {
+        writeComplete = true
+      })
+      await waiters(2)
+      expect(saveComplete).toBe(false)
+      expect(writeComplete).toBe(false)
+      expect((await f.required()).planChangeCredit?.state).toBe('UNKNOWN')
+      release()
+      await saving
+      await writing
+      expect((await f.required()).planChangeCredit?.state).toBe('RELEASED')
+      expect((await repo.findById(f.cash.id))?.version).toBe(
+        f.basis.creditReversal!.targetPaymentVersion + 1,
+      )
+    } finally {
+      release()
+      await Promise.allSettled([holding, saving, writing])
+      await conn.sql`drop trigger if exists hold_credit_reversal_commit on payments.payments`
+      await conn.sql`drop function if exists payments.mp13_pause_credit_reversal()`
+      await other.close()
+    }
+  }, 10_000)
+
+  test('credit reversal SQL rejects a missing release reason even with an otherwise current read', async () => {
+    const f = await unpaidCreditReversal(),
+      claim = f.source.planChangeCredit
+    if (!claim) throw new Error('Expected owned release')
+    const metadata = { ...f.source.metadata, planChangeCredit: { ...claim, releaseReason: null } }
+    expect(
+      await rejectionOf(
+        conn.sql.begin(async (tx) => {
+          await tx`select set_config('payments.provider_settlement_read',${JSON.stringify({ paymentId: f.source.id, startedAt: f.basis.providerReadStartedAt.toISOString() })},true)`
+          await tx`select set_config('payments.credit_reversal_read',${JSON.stringify({ sourcePaymentId: f.source.id, sourcePaymentVersion: f.source.version, ...f.basis.creditReversal })},true)`
+          await tx`update payments.payments set metadata=${JSON.stringify(metadata)}::jsonb,version=version+1 where id=${f.source.id}`
+        }),
+      ),
+    ).toMatchObject({ code: '23514', constraint_name: 'credit_reversal_source' })
+    expect((await f.required()).planChangeCredit?.state).toBe('UNKNOWN')
+  })
+
   test('review011 SQL: crédito venceu CAS; refund concorrente não chama banco e projeção conserva valor/período busy', async () => {
     const f = await creditSource()
     const credit = await f.required(),

@@ -7,7 +7,10 @@ import {
 } from '../../domain/payment/payment.errors'
 import type { RefundOperation } from '../../domain/payment/refund-operation'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
-import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
+import type {
+  PaymentProviderRead,
+  PaymentRepository,
+} from '../../domain/ports/payment-repository.port'
 import {
   ProviderFinancialReviewRequiredError,
   ProviderObservationExpiredError,
@@ -33,11 +36,12 @@ export class RefundPaymentService {
     if (payment.status === 'REFUNDED') return toAdminPaymentView(payment)
     if (payment.status !== 'PAID') throw new PaymentNotRefundableError(payment.status)
     this.assertSupported(payment)
+    let creditRead: PaymentProviderRead | false | undefined
     if (
       payment.planChangeCredit &&
       !['RESERVED', 'RELEASED'].includes(payment.planChangeCredit.state)
     )
-      await this.credits?.releaseIfReverted(payment)
+      creditRead = await this.credits?.releaseIfReverted(payment)
     // Reserva e identidade de execução são uma única gravação. Não existe READY durável.
     const operation = payment.requestRefund(this.clock())
     if (!operation) {
@@ -53,7 +57,7 @@ export class RefundPaymentService {
     }
     try {
       // A execução identificada precisa estar durável ANTES do efeito externo.
-      await this.payments.save(payment)
+      await this.payments.save(payment, creditRead || undefined)
     } catch (error) {
       if (error instanceof ConcurrencyConflictError) return this.resolveRace(id)
       throw error
@@ -67,9 +71,7 @@ export class RefundPaymentService {
       authority.executionId !== operation.executionId ||
       authority.state !== 'EXECUTING' ||
       !authority.startedAt ||
-      executionSource.providerFinancialReview?.occurrences.some(
-        (item) => item.resolution === null,
-      ) ||
+      executionSource.providerFinancialReviewPending ||
       this.clock().getTime() - Date.parse(authority.startedAt) >= 120_000 ||
       this.clock().getTime() < Date.parse(authority.startedAt)
     )

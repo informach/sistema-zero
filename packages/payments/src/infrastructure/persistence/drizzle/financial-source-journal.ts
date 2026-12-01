@@ -45,18 +45,43 @@ export class DrizzleFinancialSourceJournal implements FinancialSourceReader {
    * Claims and advisory billing calendars are deliberately outside this protocol.
    * The callback performs local SQL only; no provider or identity RPC under locks.
    */
-  async transact<T>(source: Source, consumerId: string, write: (tx: Transaction) => Promise<T>) {
+  async transact<T>(
+    source: Source,
+    consumerId: string,
+    write: (tx: Transaction) => Promise<T>,
+    dependencies: Source[] = [],
+  ) {
     const identity = FinancialSourceReferenceSchema.pick({ source: true, consumerId: true }).parse({
       source,
       consumerId,
     })
+    if (dependencies.length > 1) throw new ValidationError('Dependência financeira excede o limite')
+    const keys = [
+      ...new Set(
+        [
+          identity.source,
+          ...dependencies.map(
+            (dependency) =>
+              FinancialSourceReferenceSchema.pick({ source: true }).parse({ source: dependency })
+                .source,
+          ),
+        ].map((item) => `payments:entitlement-source:${item.kind}:${item.id}`),
+      ),
+    ].sort()
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`set local lock_timeout = '1500ms'`)
       await tx.execute(sql`set local statement_timeout = '5000ms'`)
-      // A hash collision only serializes unrelated sources; it cannot mix their rows.
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`payments:entitlement-source:${identity.source.kind}:${identity.source.id}`}, 0))`,
-      )
+      // Order the actual lock identities, including aliases caused by a hash collision.
+      const locks = await tx.execute<{ key: string }>(sql`
+        select lock_key::text as key from (
+          select distinct hashtextextended(value,0) as lock_key
+          from unnest(array[${sql.join(
+            keys.map((key) => sql`${key}`),
+            sql`, `,
+          )}]::text[]) as item(value)
+        ) ordered order by lock_key`)
+      for (const lock of locks)
+        await tx.execute(sql`select pg_advisory_xact_lock(${lock.key}::bigint)`)
       const value = await write(tx)
       const evidence = await this.capture(tx, identity.source, identity.consumerId)
       return { value, ...evidence }
