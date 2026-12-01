@@ -1,6 +1,7 @@
 import * as P from '@sistemazero/core/pensa'
 import { and, eq, inArray, or, sql } from 'drizzle-orm'
 import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
+import { assertLegacyPurgeHasNoCanonicalLearners } from './canonical-learner-profile'
 import type { Database } from './db'
 import { purgeLiveAccount } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
@@ -159,6 +160,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         )
         await lockPensaAccount(tx, payerId)
       }
+      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
       if (
         (await readScope()).some((p) => !projectIds.includes(p.id)) ||
         (await readPayers()).some((p) => !lockedAccounts.includes(p.accountId))
@@ -170,6 +172,14 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         .insert(accountDeletionFences)
         .values({ accountId, createdAt: cleanup.createdAt })
         .onConflictDoNothing()
+      // Keep the capture-table fence first, then drain all target owners before checking
+      // canonical scope again. A materialization may have committed while this purge waited.
+      for (const ownerId of [...new Set(userIds)].sort()) {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${ownerId}`}, 0))`,
+        )
+      }
+      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
       if (projectIds.length)
         await tx
           .select({ id: pensaProjects.id })
@@ -226,14 +236,6 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
             inArray(teacherBroadcastRecipients.profileId, userIds),
           ),
         )
-      // Usa o mesmo lock das reservas/commits, em ordem estável para evitar
-      // deadlock entre duas purgas. Assim uma operação que já começou termina
-      // antes do DELETE; as seguintes só prosseguem depois de enxergar a cerca.
-      for (const ownerId of [...userIds].sort()) {
-        await tx.execute(
-          sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${ownerId}`}, 0))`,
-        )
-      }
       // Same account -> owner -> gamification order as award; drain an in-flight
       // reward before erasing its ledger. Future deliveries observe the fence.
       for (const ownerId of [...userIds].sort()) {

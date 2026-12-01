@@ -2,6 +2,23 @@
 
 ## Diretriz atual: execução sequencial
 
+**Produtor canônico Members qualificado localmente, ainda sem consumidor Auth.**
+0186_third_fabian_cortez gerada oficialmente: classificação infantil e vínculo
+imutável operationId/profile/hash; snapshot do criador não é guarda/licença.
+RPC privado materializations com DI real, sem Gateway, independente da cerca do
+login; inicializador/purga legados recusam identidade canônica. Purga conserva
+ordem da cerca de captura, antecipa quota e reconfere escopo antes de qualquer
+DELETE. Reviews019: disputa da purga, nonce e CHECK nullable resolvidos com
+RED/GREEN; revisão independente confirmou os dois primeiros. SQL14/60,
+regressão SQL49/256 e unidade5/18 passaram. Rascunhos0186 retirados somente pelo
+CLI oficial;185 e demais publicadas intactas. Preflight01:03UTC somente leitura:
+Members staging ainda8ad, produção d726; duas tabelas ausentes. Gate de
+reconciliação do journal produção continua obrigatório. 1f01 tipos46546044747,
+SQL46546044735, UI46546044811 e SSH46546044641 SUCCESS; global pending atrás de62bb.
+Próximo P1-02: tentativas append-only + worker existente + transporte canônico,
+sem HTTP sob locks; depois integrar LearningOwner/arquivo/remoçãoV2/BFF/UX.
+P1-01 única fechada; não encerrar etapa por esse produtor. Gateway32linhas fora.
+
 **f7cd3f172 publicado; WIP Authtransporte cancel + janelaatualdeconferência.**
 ProfileCapacityGateway.cancel e adaptercompartilhado send/conflict, reciboexato
 nonce/resOp/allocation/profile/sourceversion. Só409RESERVATION_CONFLICT reconhecido

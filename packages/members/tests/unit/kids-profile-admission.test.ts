@@ -17,6 +17,9 @@ const owner = { userId: randomUUID(), accountId: randomUUID() }
 function app(expected: string | undefined = token, published = true) {
   const calls: KidsJourneyOwner[] = []
   const service = new KidsProfileAdmissionService({
+    async initializeLearner() {
+      throw new Error('Fixture dedicada ao contrato legado.')
+    },
     async initializeProfile(input): Promise<KidsJourneyPolicyRecord | null> {
       calls.push({ ...input })
       return published

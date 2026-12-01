@@ -198,6 +198,7 @@ export function buildApp(
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
     coursePromotionSource?: Parameters<typeof createServer>[0]['coursePromotionSource']
     profileCapacity?: Parameters<typeof createServer>[0]['profileCapacity']
+    kidsProfileAdmission?: Parameters<typeof createServer>[0]['kidsProfileAdmission']
     zappy?: ZappyHistoryService
     /** Contas já cercadas por exclusão (simula a barreira durável do Postgres). */
     deletedAccountIds?: string[]
@@ -558,6 +559,7 @@ export function buildApp(
   )
   const app = createServer({
     profileCapacity: opts.profileCapacity,
+    kidsProfileAdmission: opts.kidsProfileAdmission,
     kidsJourney: opts.kidsJourneyConfiguration
       ? { service: opts.kidsJourneyConfiguration, internalToken: opts.internalToken }
       : undefined,

@@ -16,13 +16,18 @@ import {
   pauseKidsJourneyPolicy,
   projectKidsJourney,
 } from '@sistemazero/core/journey'
-import { and, asc, desc, eq, exists, gt, inArray, lt, sql } from 'drizzle-orm'
+import {
+  type FamilyLearnerMaterializationCommand,
+  FamilyLearnerMaterializationCommandSchema,
+} from '@sistemazero/core/profile-admission'
+import { and, asc, desc, eq, exists, gt, inArray, isNull, lt, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { COURSE_LEVELS, COURSE_TRACKS } from '../../../domain/course/course'
 import {
   KidsJourneyInitializingError,
   KidsJourneyUnavailableError,
 } from '../../../domain/kids-journey/kids-journey.errors'
+import { LearnerProfileConflictError } from '../../../domain/kids-journey/learner-profile.errors'
 import {
   KIDS_JOURNEY_PREPARATION_STATUSES,
   type KidsJourneyCatalogCourse,
@@ -33,6 +38,7 @@ import {
   type KidsJourneyRepository,
   type KidsJourneySnapshot,
 } from '../../../domain/ports/kids-journey-repository.port'
+import { lockCanonicalLearnerForMaterialization } from './canonical-learner-profile'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
 import type { Database } from './db'
 import { withKidsJourneyCatalogPublicationFence } from './kids-journey-catalog-fence'
@@ -42,6 +48,7 @@ import { lessonContentAvailable } from './lesson-availability'
 import { readMasteryJourneyFacts } from './mastery-journey-facts'
 import {
   activeLessonBlocks,
+  canonicalLearnerProfiles,
   courses,
   gamificationProfiles,
   kidsJourneyEarned,
@@ -49,6 +56,7 @@ import {
   kidsJourneyPreparationOwners,
   kidsJourneyPreparations,
   kidsJourneyRevisions,
+  learnerMaterializationOperations,
   lessons,
   xpEvents,
 } from './schema'
@@ -804,9 +812,60 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
 
   async initializeProfile(inputOwner: KidsJourneyOwner) {
     const owner = OwnerSchema.parse(inputOwner)
+    return this.materialize(owner, { kind: 'legacy' })
+  }
+
+  async initializeLearner(input: FamilyLearnerMaterializationCommand) {
+    const command = FamilyLearnerMaterializationCommandSchema.parse(input)
+    return this.materialize(
+      { userId: command.learner.profileId, accountId: command.creatorAccountSnapshotId },
+      { kind: 'canonical', command },
+    )
+  }
+
+  private async materialize(
+    owner: KidsJourneyOwner,
+    context:
+      | { kind: 'legacy' }
+      | { kind: 'canonical'; command: FamilyLearnerMaterializationCommand },
+  ) {
     return this.db.transaction(async (tx) => {
       try {
-        await lockLearningOwner(tx, owner)
+        if (context.kind === 'canonical') {
+          const command = context.command,
+            requestHash = hash({ purpose: 'learner_materialization', command })
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtextextended(${`learner-materialization:${command.operationId}`},0))`,
+          )
+          const [previous] = await tx
+            .select()
+            .from(learnerMaterializationOperations)
+            .where(eq(learnerMaterializationOperations.id, command.operationId))
+          if (
+            previous &&
+            (previous.requestHash !== requestHash || previous.profileId !== owner.userId)
+          )
+            throw new LearnerProfileConflictError()
+          await lockCanonicalLearnerForMaterialization(
+            tx,
+            { profileId: owner.userId, creatorAccountSnapshotId: owner.accountId },
+            new Date(),
+          )
+          if (!previous)
+            await tx.insert(learnerMaterializationOperations).values({
+              id: command.operationId,
+              profileId: owner.userId,
+              requestHash,
+              createdAt: new Date(),
+            })
+        } else {
+          await lockLearningOwner(tx, owner)
+          const [canonical] = await tx
+            .select({ profileId: canonicalLearnerProfiles.profileId })
+            .from(canonicalLearnerProfiles)
+            .where(eq(canonicalLearnerProfiles.profileId, owner.userId))
+          if (canonical) return null
+        }
       } catch (error) {
         if (error instanceof ForbiddenError) return null
         throw error
@@ -818,6 +877,16 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
       const policy = await readPolicy(tx, true)
       if (policy.phase !== 'published') return null
       await reconcileProfile(tx, owner, policy)
+      if (context.kind === 'canonical')
+        await tx
+          .update(learnerMaterializationOperations)
+          .set({ firstPolicyVersion: policy.version, completedAt: new Date() })
+          .where(
+            and(
+              eq(learnerMaterializationOperations.id, context.command.operationId),
+              isNull(learnerMaterializationOperations.completedAt),
+            ),
+          )
       return policy
     })
   }

@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: materialização canônica infantil (01/12/2026, produtor preparado)
+
+RPC privado `/members/internal/kids-journey/materializations`, mesma credencial
+dedicada de admissão e DI real. Não existe no Gateway. Learner pendente/família,
+nonce e snapshot histórico do criador; nenhum produto/conquista recebida.0186
+third_fabian_cortez gerada oficialmente cria classificação/cerca infantil própria
+e vínculo imutável operationId/perfil/hash inclusive enquanto seed indisponível.
+Login removido não exclui criança. Inicializador/purga legados recusam canônico;
+purga reconfere após esperar quota, antes de qualquer DELETE, conservando cerca de
+captura antes das quotas. SQL14/60, legado SQL49/256 e HTTP5/18 aprovados localmente.
+Consumidor Auth, demais LearningOwner writers, arquivo e remoçãoV2 ainda abertos.
+Guia: docs/implantacao/fase-1/materializacao-infantil.md. Não ativar famílias por
+esse produtor isolado; journalprodução exige reconciliação antes da promoção.
+
 ## P1-02: reserva familiar por fonte (30/11/2026, em integração)
 
 Cancelamento privado `/members/internal/profile-admission/reservations/cancel`

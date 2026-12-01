@@ -163,6 +163,16 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "canonical_learner_materialization_producer",
+          "migration": "0186_third_fabian_cortez",
+          "sql": "14pass/0fail/60asserts",
+          "legacySql": "49pass/0fail/256asserts",
+          "legacyHttp": "5pass/0fail/18asserts",
+          "review": ".compozy/tasks/fase1-familias/reviews-019",
+          "preflight": "docs/implantacao/fase-1/evidencias/p1-02/canonical-materialization-migration-preflight.json",
+          "scope": "RPC privado com DI real; identidade infantil e nonce duráveis, sem guarda/licença pelo criador. Consumidor Auth, demais escritores LearningOwner e remoção V2 ainda abertos. Não conclui P1-02."
+        },
+        {
           "kind": "postgresql_focused_integration",
           "command": "bun test tests/db/family-identity.test.ts",
           "cwd": "packages/auth",

@@ -86,6 +86,31 @@ export const ProfileCapacityCancellationSchema = z
   .readonly()
 export type ProfileCapacityCancellation = z.infer<typeof ProfileCapacityCancellationSchema>
 
+export const FamilyLearnerMaterializationCommandSchema = z
+  .strictObject({
+    operationId: IdentityUuidSchema,
+    learner: FamilyProfileReservationCommandSchema.unwrap().shape.learner,
+    /** Historical provenance only. Never a financial owner or current guardian. */
+    creatorAccountSnapshotId: IdentityUuidSchema,
+  })
+  .readonly()
+export type FamilyLearnerMaterializationCommand = z.infer<
+  typeof FamilyLearnerMaterializationCommandSchema
+>
+export const FamilyLearnerMaterializationReceiptSchema = z
+  .strictObject({
+    operationId: IdentityUuidSchema,
+    profileId: IdentityUuidSchema,
+    familyId: IdentityUuidSchema,
+    creatorAccountSnapshotId: IdentityUuidSchema,
+    policyVersion: VersionSchema,
+    status: z.literal('materialized'),
+  })
+  .readonly()
+export type FamilyLearnerMaterializationReceipt = z.infer<
+  typeof FamilyLearnerMaterializationReceiptSchema
+>
+
 /** The caller selects a source; Auth resolves custody, session and responsibility itself. */
 export const PrepareFamilyProfileCommandSchema = z
   .strictObject({

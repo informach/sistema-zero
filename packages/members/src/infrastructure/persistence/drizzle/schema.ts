@@ -4202,6 +4202,46 @@ export const profileReservationCancellations = members.table(
   ],
 )
 
+/** Canonical child classification and terminal identity fence; this projection grants no access. */
+export const canonicalLearnerProfiles = members.table(
+  'canonical_learner_profiles',
+  {
+    profileId: uuid('profile_id').primaryKey(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('canonical_learner_profiles_creator_idx').on(t.creatorAccountSnapshotId),
+    check(
+      'canonical_learner_profiles_dates_ck',
+      sql`${t.deletedAt} is null or ${t.deletedAt} >= ${t.createdAt}`,
+    ),
+  ],
+)
+
+/** Immutable command binding plus the first successful pedagogical materialization checkpoint. */
+export const learnerMaterializationOperations = members.table(
+  'learner_materialization_operations',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => canonicalLearnerProfiles.profileId, { onDelete: 'restrict' }),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    firstPolicyVersion: integer('first_policy_version'),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+  },
+  (t) => [
+    check('learner_materialization_operations_hash_ck', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+    check(
+      'learner_materialization_operations_completion_ck',
+      sql`(${t.firstPolicyVersion} is null and ${t.completedAt} is null) or (${t.firstPolicyVersion} is not null and ${t.firstPolicyVersion} >= 1 and ${t.completedAt} is not null and ${t.completedAt} >= ${t.createdAt})`,
+    ),
+  ],
+)
+
 export const accessDecisionAudit = members.table(
   'access_decision_audit',
   {
@@ -4217,6 +4257,8 @@ export const accessDecisionAudit = members.table(
 )
 
 export const schema = {
+  learnerMaterializationOperations,
+  canonicalLearnerProfiles,
   profileReservationCancellations,
   accessGrantSources,
   accessGrants,
