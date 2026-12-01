@@ -18,7 +18,7 @@ import {
   createFamilyOrderService,
 } from '../../src/server/checkout-components'
 import { OrderDependencyUnavailableError } from '../../src/server/family-order/ports'
-import { createFamilyOrderStore, LATE_PAYMENT_REASON } from '../../src/server/family-order/store'
+import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import {
   ANNUAL_LIBRARY,
@@ -686,7 +686,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(ctx.payments.calls).toHaveLength(1)
     }, 60_000)
 
-    test('compra sem cobrança registrada vence em 24 h; dinheiro que chegar depois vai para revisão', async () => {
+    test('tentativa com resposta perdida mantém pedido e crédito além de24h e concilia pagamento tardio', async () => {
       const ctx = setup([ANNUAL_LIBRARY], 10_000)
       ctx.payments.behavior.one_time = 'lost'
       const order = await ctx.create({ creditCents: 5_000 })
@@ -695,29 +695,38 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
       now = new Date('2026-12-02T12:10:00.000Z')
       await ctx.service.runCycle()
-      expect((await ctx.status(order.orderId)).state).toBe('expired')
-      // A devolução do crédito cai no meio: o pagamento atrasado chega com a reserva ainda aberta.
-      ctx.credits.fail({ call: 'release', mode: 'down' })
+      expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
       now = new Date('2026-12-02T12:15:00.000Z')
       await ctx.service.runCycle()
       expect(ctx.credits.states()).toEqual(['reserved'])
-      ctx.credits.fail(null)
       ctx.requote([ANNUAL_LIBRARY])
+      expect(await failure(ctx.create())).not.toBeNull()
       ctx.payments.behavior.one_time = 'open'
       const late = paymentEvents.oneTimePaid(ctx.payments.oneTime(), '2026-12-02T12:16:00.000Z')
       for (let time = 0; time < 2; time++) expect(await ctx.webhook(late)).toBe(200)
-      expect(await ctx.status(order.orderId)).toMatchObject({
-        state: 'needs_review',
-        components: [{ reviewReason: LATE_PAYMENT_REASON, deliveryState: 'needs_review' }],
-        charges: [{ state: 'paid' }],
-      })
-      expect(ctx.members.commands).toHaveLength(0)
-      // O dinheiro entrou, mas o crédito volta inteiro: nunca é aplicado num pedido encerrado.
+      await ctx.service.runCycle()
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      expect(ctx.members.commands).toHaveLength(1)
+      expect(ctx.credits.states()).toEqual(['applied'])
+      expect(ctx.credits.available()).toBe(5_000)
+    }, 60_000)
+
+    test('intenção nunca tentada pode expirar e devolver crédito sem liberar uma cobrança incerta', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10_000)
+      const input = ctx.input({ creditCents: 5_000 })
+      ctx.credits.fail({ call: 'reserve', mode: 'lost' })
+      expect(await failure(ctx.service.create(input))).not.toBeNull()
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (!order) throw new Error('Pedido não persistido na fixture.')
+      ctx.credits.fail(null)
+      expect(ctx.payments.calls).toHaveLength(0)
+      now = new Date('2026-12-02T12:10:00.000Z')
+      await ctx.service.runCycle()
+      now = new Date('2026-12-02T12:13:00.000Z')
+      await ctx.service.runCycle()
+      expect((await ctx.status(order.id)).state).toBe('expired')
       expect(ctx.credits.states()).toEqual(['released'])
       expect(ctx.credits.available()).toBe(10_000)
-      expect(await ctx.attention()).toContain(order.orderId)
-      // O dinheiro em revisão não impede a família de comprar de novo.
-      expect((await ctx.create()).state).toBe('awaiting_payment')
     }, 60_000)
 
     test('crédito que o Payments recusa depois do pagamento para em revisão, sem repetir para sempre', async () => {
