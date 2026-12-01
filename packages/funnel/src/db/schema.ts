@@ -485,7 +485,7 @@ export const familyOrders = funil.table(
     newMoneyCents: integer('new_money_cents').notNull(),
     creditApplicationId: uuid('credit_application_id'),
     creditState: text('credit_state')
-      .$type<'none' | 'reserved' | 'applied' | 'released'>()
+      .$type<'none' | 'pending' | 'reserved' | 'applied' | 'released'>()
       .notNull(),
     reviewReason: text('review_reason'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
@@ -498,7 +498,7 @@ export const familyOrders = funil.table(
     check('family_orders_state_check', sql`${t.state} in (${sqlList(FAMILY_ORDER_STATES)})`),
     check(
       'family_orders_credit_state_check',
-      sql`${t.creditState} in ('none', 'reserved', 'applied', 'released')`,
+      sql`${t.creditState} in ('none', 'pending', 'reserved', 'applied', 'released')`,
     ),
     check(
       'family_orders_money_check',
@@ -528,6 +528,8 @@ export const purchasedComponents = funil.table(
     fundingState: text('funding_state').$type<'pending' | 'funded'>().notNull(),
     fundedAt: timestamp('funded_at', { withTimezone: true }),
     deliveryState: text('delivery_state').$type<FulfillmentOperationState>().notNull(),
+    /** Retido para conferência humana: nenhuma operação nova é criada para este componente. */
+    reviewReason: text('review_reason'),
   },
   (t) => [
     primaryKey({ columns: [t.orderId, t.componentId], name: 'purchased_components_pk' }),
@@ -576,6 +578,8 @@ export const orderCharges = funil.table(
     paymentId: uuid('payment_id'),
     subscriptionId: uuid('subscription_id'),
     state: text('state').$type<'pending' | 'dispatched' | 'paid' | 'failed'>().notNull(),
+    /** Primeira chamada ao Payments. `pending` com valor = resposta perdida, nunca "não cobrada". */
+    attemptedAt: timestamp('attempted_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
@@ -623,7 +627,7 @@ export const orderFundings = funil.table(
     check('order_fundings_kind_check', sql`${t.sourceKind} in ('payment', 'credit')`),
     check(
       'order_fundings_source_check',
-      sql`(${t.sourceKind} = 'payment' and ${t.chargeId} is not null) or (${t.sourceKind} = 'credit' and ${t.creditApplicationId} is not null)`,
+      sql`(${t.sourceKind} = 'payment' and ${t.chargeId} is not null) or (${t.sourceKind} = 'credit' and ${t.chargeId} is null and (${t.state} <> 'confirmed' or ${t.creditApplicationId} is not null))`,
     ),
     check('order_fundings_state_check', sql`${t.state} in ('pending', 'confirmed', 'failed')`),
     check(
@@ -631,6 +635,33 @@ export const orderFundings = funil.table(
       sql`(${t.state} = 'confirmed') = (${t.confirmedAt} is not null)`,
     ),
     check('order_fundings_amount_check', sql`${t.amountCents} > 0`),
+  ],
+)
+
+/**
+ * Cobrança paga de uma assinatura do pedido, uma linha por pagamento (reentrega não duplica).
+ * `awaiting_period` = dinheiro confirmado, mas o Payments ainda não conferiu o período.
+ */
+export const orderCycles = funil.table(
+  'order_cycles',
+  {
+    paymentId: uuid('payment_id').primaryKey(),
+    orderId: uuid('order_id').notNull(),
+    chargeId: uuid('charge_id').notNull(),
+    paidAt: timestamp('paid_at', { withTimezone: true }).notNull(),
+    state: text('state').$type<'verified' | 'awaiting_period'>().notNull(),
+    period: jsonb('period').$type<{ startsAt: string; endsAt: string } | null>(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('order_cycles_order_idx').on(t.orderId),
+    index('order_cycles_state_idx').on(t.state, t.createdAt),
+    check('order_cycles_state_check', sql`${t.state} in ('verified', 'awaiting_period')`),
+    check(
+      'order_cycles_period_check',
+      sql`(${t.state} = 'verified') = (${t.period} is not null and jsonb_typeof(${t.period}) = 'object')`,
+    ),
   ],
 )
 
@@ -642,6 +673,8 @@ export const fulfillmentOperations = funil.table(
     orderId: uuid('order_id').notNull(),
     componentId: uuid('component_id').notNull(),
     generation: integer('generation').notNull(),
+    /** Ciclo da assinatura que esta geração entrega (nulo nos componentes avulsos). */
+    cyclePaymentId: uuid('cycle_payment_id'),
     state: text('state').$type<FulfillmentOperationState>().notNull(),
     fundedAt: timestamp('funded_at', { withTimezone: true }).notNull(),
     period: jsonb('period').$type<{ startsAt: string; endsAt: string | null } | null>(),
@@ -654,6 +687,9 @@ export const fulfillmentOperations = funil.table(
   },
   (t) => [
     uniqueIndex('fulfillment_operations_generation_uq').on(t.orderId, t.componentId, t.generation),
+    uniqueIndex('fulfillment_operations_payment_uq')
+      .on(t.orderId, t.componentId, t.cyclePaymentId)
+      .where(sql`${t.cyclePaymentId} is not null`),
     index('fulfillment_operations_cycle_idx').on(t.state, t.leaseUntil),
     check(
       'fulfillment_operations_state_check',
@@ -670,6 +706,7 @@ export const schema = {
   componentAcceptances,
   orderCharges,
   orderFundings,
+  orderCycles,
   fulfillmentOperations,
   memberCustomers,
   memberCheckouts,

@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto'
-import type {
-  ComponentFulfillmentCommand,
-  ComponentFulfillmentReceipt,
-  CreditApplicationReceipt,
-  ProfileSelectionCommand,
-  ReserveCreditCommand,
+import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
+import {
+  type ComponentFulfillmentCommand,
+  ComponentFulfillmentCommandSchema,
+  type ComponentFulfillmentReceipt,
+  type CreditApplicationReceipt,
+  type ProfileSelectionCommand,
+  type ReserveCreditCommand,
 } from '@sistemazero/core/commerce/family-order'
 import {
   FAMILY_PRICE_INCREASE_NOTICE_DAYS,
@@ -15,17 +17,113 @@ import {
   type PurchasedOfferComponent,
   PurchasedOfferComponentSchema,
 } from '@sistemazero/core/family-commerce'
-import type {
-  ChargeResult,
-  CreditsPort,
-  FamilyAuthority,
-  LibraryDirectory,
-  MembersDelivery,
-  PaymentsPort,
-  WorkshopQuotes,
+import {
+  type ChargeResult,
+  type CreditsPort,
+  DeliveryRefusedError,
+  type FamilyAuthority,
+  FamilyOrderConflictError,
+  FamilyOrderValidationError,
+  type LibraryDirectory,
+  type MembersDelivery,
+  OrderDependencyUnavailableError,
+  type PaymentOrigin,
+  type PaymentsPort,
+  type WorkshopQuotes,
 } from '../../src/server/family-order/ports'
 
 export const QUOTED_AT = '2026-12-01T12:00:00.000Z'
+
+/** Pagador e cartão fictícios, completos como o Payments exige. */
+export const PAYER = {
+  name: 'Responsável Teste',
+  email: 'responsavel@example.invalid',
+  document: '00000000000',
+  phone: '11999999999',
+  birth: '1990-01-01',
+  address: {
+    street: 'Rua de Teste',
+    number: '1',
+    neighborhood: 'Centro',
+    zipcode: '01000000',
+    city: 'São Paulo',
+    state: 'SP',
+  },
+}
+export const CARD = { token: 'tok', brand: 'visa', last4: '4242' }
+
+/**
+ * Corpos do webhook com os mesmos campos que o Payments envia. O teste de contrato
+ * (`family-order-payments-contract.test.ts`) compara estes corpos com os eventos reais do Payments:
+ * a captura inicial da assinatura **não** traz `cycleAccess`.
+ */
+export const paymentEvents = {
+  oneTimePaid: (paymentId: string, paidAt: string) => ({
+    event: 'payment.paid',
+    data: {
+      paymentId,
+      consumerId: 'funnel',
+      providerPaymentId: null,
+      txid: 'txid-teste',
+      paidAt,
+      subscriptionId: null,
+    },
+  }),
+  firstCyclePaid: (paymentId: string, subscriptionId: string, paidAt: string) => ({
+    event: 'payment.paid',
+    data: {
+      paymentId,
+      consumerId: 'funnel',
+      providerPaymentId: 'cobranca-1',
+      txid: null,
+      paidAt,
+      subscriptionId,
+    },
+  }),
+  renewalPaid: (
+    paymentId: string,
+    subscriptionId: string,
+    paidAt: string,
+    cycleAccess: SubscriptionCycleAccess,
+  ) => ({
+    event: 'payment.paid',
+    data: {
+      paymentId,
+      consumerId: 'funnel',
+      providerPaymentId: 'cobranca-2',
+      txid: null,
+      paidAt,
+      subscriptionId,
+      cycleAccess,
+    },
+  }),
+  periodConfirmed: (
+    paymentId: string,
+    subscriptionId: string,
+    paidAt: string,
+    cycleAccess: SubscriptionCycleAccess,
+  ) => ({
+    event: 'payment.subscription_period_confirmed',
+    data: { paymentId, consumerId: 'funnel', subscriptionId, paidAt, cycleAccess },
+  }),
+  expired: (paymentId: string) => ({
+    event: 'payment.expired',
+    data: { paymentId, consumerId: 'funnel' },
+  }),
+  failed: (paymentId: string, subscriptionId: string | null) => ({
+    event: 'payment.failed',
+    data: { paymentId, consumerId: 'funnel', reason: 'recusada', subscriptionId },
+  }),
+  subscriptionCanceled: (subscriptionId: string) => ({
+    event: 'subscription.canceled',
+    data: { subscriptionId, consumerId: 'funnel' },
+  }),
+}
+export const verifiedPeriod = (startsAt: string, endsAt: string): SubscriptionCycleAccess => ({
+  version: 1,
+  kind: 'VERIFIED_PERIOD',
+  period: { startsAt, endsAt },
+})
 const terms = (name: string) => ({
   version: `${name}-v1`,
   sha256: Buffer.from(name.padEnd(32, '.')).toString('hex').slice(0, 64).padEnd(64, '0'),
@@ -242,9 +340,11 @@ export function workshopTicket(): Awaited<ReturnType<WorkshopQuotes['priced']>> 
  * biblioteca publicada (P1-10) e ingresso (P1-16). A prova integrada fica pendente delas.
  */
 export function pendingStageDoubles(familyId = randomUUID(), libraryId = randomUUID()) {
+  const familyProfiles = new Set<string>()
   const family: FamilyAuthority = {
     buyerFamily: async () => ({ familyId }),
-    canSelectProfiles: async (_accountId, id) => id === familyId,
+    canSelectProfiles: async (_accountId, id, profileIds) =>
+      id === familyId && profileIds.every((profileId) => familyProfiles.has(profileId)),
     coverage: async () => ({
       asOf: QUOTED_AT,
       activeFamilyPlan: null,
@@ -263,132 +363,224 @@ export function pendingStageDoubles(familyId = randomUUID(), libraryId = randomU
       return ticket
     },
   }
-  return { family, libraries, workshops, familyId, libraryId }
+  return { family, libraries, workshops, familyId, libraryId, familyProfiles }
 }
 
-/** Payments simulado só na borda HTTP (as cobranças nunca são reais nos testes). */
+type ChargeKind = 'one_time' | 'subscription'
+type PaymentBehavior =
+  /** Padrão: cobrança criada e em andamento. */
+  | 'open'
+  /** Assinatura criada sem o pagamento do 1º ciclo na resposta (contrato real do Payments). */
+  | 'no_first_payment'
+  /** 1ª cobrança da assinatura recusada: a operadora ainda pode recuperar. */
+  | 'refused'
+  /** Cobrança criada e já encerrada (cartão avulso recusado). */
+  | 'closed'
+  /** O Payments prova que nada foi criado. */
+  | 'rejected'
+  /** A cobrança existe no Payments, mas a resposta se perdeu. */
+  | 'lost'
+
+/** Payments simulado só na borda HTTP, idempotente pela chave (nenhuma cobrança é real). */
 export function recordingPayments() {
-  const calls: {
-    kind: 'one_time' | 'subscription'
-    idempotencyKey: string
-    amountCents: number
-  }[] = []
-  const ids = new Map<string, { paymentId: string; subscriptionId: string | null }>()
+  const calls: { kind: ChargeKind; idempotencyKey: string; amountCents: number }[] = []
+  /** Cobranças que existem no Payments, inclusive as que tiveram a resposta perdida. */
+  const created: (PaymentOrigin & { kind: ChargeKind; paymentId: string })[] = []
+  const byKey = new Map<string, (typeof created)[number]>()
+  const behavior: Record<ChargeKind, PaymentBehavior> = { one_time: 'open', subscription: 'open' }
+  let lookups = 0
+  function charge(
+    kind: ChargeKind,
+    input: Readonly<{
+      idempotencyKey: string
+      amountCents: number
+      metadata: Readonly<Record<string, string>>
+    }>,
+  ): ChargeResult {
+    calls.push({ kind, idempotencyKey: input.idempotencyKey, amountCents: input.amountCents })
+    const mode = behavior[kind]
+    if (mode === 'rejected') return { state: 'rejected', reason: 'Dados recusados.' }
+    let payment = byKey.get(input.idempotencyKey)
+    if (!payment) {
+      payment = {
+        kind,
+        paymentId: randomUUID(),
+        subscriptionId: kind === 'subscription' ? randomUUID() : null,
+        orderId: input.metadata.familyOrderId ?? '',
+        chargeId: input.metadata.chargeId ?? '',
+        amountCents: input.amountCents,
+      }
+      created.push(payment)
+      byKey.set(input.idempotencyKey, payment)
+    }
+    if (mode === 'lost') return { state: 'unknown' }
+    return {
+      state: 'recorded',
+      paymentId: mode === 'no_first_payment' ? null : payment.paymentId,
+      subscriptionId: payment.subscriptionId,
+      outcome: mode === 'refused' || mode === 'closed' ? mode : 'open',
+    }
+  }
   const port: PaymentsPort = {
-    async createOneTime(input): Promise<ChargeResult> {
-      calls.push({
-        kind: 'one_time',
-        idempotencyKey: input.idempotencyKey,
-        amountCents: input.amountCents,
-      })
-      const known = ids.get(input.idempotencyKey) ?? {
-        paymentId: randomUUID(),
-        subscriptionId: null,
-      }
-      ids.set(input.idempotencyKey, known)
-      return { state: 'recorded', ...known, paid: false }
-    },
-    async createSubscription(input): Promise<ChargeResult> {
-      calls.push({
-        kind: 'subscription',
-        idempotencyKey: input.idempotencyKey,
-        amountCents: input.amountCents,
-      })
-      const known = ids.get(input.idempotencyKey) ?? {
-        paymentId: randomUUID(),
-        subscriptionId: randomUUID(),
-      }
-      ids.set(input.idempotencyKey, known)
-      return { state: 'recorded', ...known, paid: false }
+    createOneTime: async (input) => charge('one_time', input),
+    createSubscription: async (input) => charge('subscription', input),
+    async origin(paymentId) {
+      lookups += 1
+      const payment = created.find((item) => item.paymentId === paymentId)
+      if (!payment) return null
+      const { orderId, chargeId, amountCents, subscriptionId } = payment
+      return { orderId, chargeId, amountCents, subscriptionId }
     },
   }
-  return { port, calls, ids }
+  const paymentOf = (kind: ChargeKind) => {
+    const payment = created.find((item) => item.kind === kind)
+    if (!payment) throw new Error(`Nenhuma cobrança ${kind} foi criada.`)
+    return payment
+  }
+  return {
+    port,
+    calls,
+    created,
+    behavior,
+    lookups: () => lookups,
+    oneTime: () => paymentOf('one_time').paymentId,
+    subscription: () => {
+      const payment = paymentOf('subscription')
+      return { paymentId: payment.paymentId, subscriptionId: payment.subscriptionId as string }
+    },
+  }
 }
+
+/** `down` = a chamada não chegou; `lost` = executou, mas a resposta se perdeu. */
+type CreditFailure = Readonly<{
+  call: 'reserve' | 'apply' | 'release'
+  mode: 'down' | 'lost'
+}>
 
 /**
  * Dublê do contrato do Payments para crédito (a prova SQL real está em
- * packages/payments/tests/db/credit-applications.test.ts): mesmo comportamento observável.
+ * packages/payments/tests/db/credit-applications.test.ts): mesmo comportamento observável,
+ * inclusive devolver o recibo da mesma operação e recusar a transição depois do fim.
  */
 export function inMemoryCredits(balance: number) {
   const applications = new Map<string, CreditApplicationReceipt['application']>()
   const byOperation = new Map<string, string>()
   let available = balance
+  let failure: CreditFailure | null = null
   const receipt = (id: string): CreditApplicationReceipt => {
     const application = applications.get(id)
-    if (!application) throw new Error('Aplicação de crédito não encontrada.')
+    if (!application) throw new FamilyOrderValidationError('Aplicação de crédito não encontrada.')
     return { application, availableCents: available }
   }
+  async function guarded(call: CreditFailure['call'], run: () => CreditApplicationReceipt) {
+    const unavailable = new OrderDependencyUnavailableError('payments', 'Payments fora do ar.')
+    if (failure?.call === call && failure.mode === 'down') throw unavailable
+    const result = run()
+    if (failure?.call === call) throw unavailable
+    return result
+  }
+  function finish(id: string, state: 'applied' | 'released') {
+    const current = receipt(id).application
+    if (current.state !== 'reserved' && current.state !== state)
+      throw new FamilyOrderConflictError('A aplicação de crédito já terminou de outro jeito.')
+    if (current.state === 'reserved') {
+      if (state === 'released') available += current.amountCents
+      applications.set(id, { ...current, state, updatedAt: new Date().toISOString() })
+    }
+    return receipt(id)
+  }
   const port: CreditsPort = {
-    async reserve(command: ReserveCreditCommand) {
-      const known = byOperation.get(command.operationId)
-      if (known) return receipt(known)
-      if (available < command.amountCents) throw new Error('Crédito insuficiente para este pedido.')
-      available -= command.amountCents
-      const id = randomUUID()
-      const at = new Date().toISOString()
-      applications.set(id, {
-        id,
-        accountId: command.accountId,
-        orderId: command.orderId,
-        amountCents: command.amountCents,
-        state: 'reserved',
-        operationId: command.operationId,
-        createdAt: at,
-        updatedAt: at,
-      })
-      byOperation.set(command.operationId, id)
-      return receipt(id)
-    },
-    async apply(id) {
-      const current = applications.get(id)
-      if (current && current.state === 'reserved')
-        applications.set(id, { ...current, state: 'applied', updatedAt: new Date().toISOString() })
-      return receipt(id)
-    },
-    async release(id) {
-      const current = applications.get(id)
-      if (current && current.state === 'reserved') {
-        available += current.amountCents
-        applications.set(id, { ...current, state: 'released', updatedAt: new Date().toISOString() })
-      }
-      return receipt(id)
+    reserve: (command: ReserveCreditCommand) =>
+      guarded('reserve', () => {
+        const known = byOperation.get(command.operationId)
+        if (known) return receipt(known)
+        if (available < command.amountCents)
+          throw new FamilyOrderValidationError('Crédito insuficiente para este pedido.')
+        available -= command.amountCents
+        const id = randomUUID()
+        const at = new Date().toISOString()
+        applications.set(id, {
+          id,
+          accountId: command.accountId,
+          orderId: command.orderId,
+          amountCents: command.amountCents,
+          state: 'reserved',
+          operationId: command.operationId,
+          createdAt: at,
+          updatedAt: at,
+        })
+        byOperation.set(command.operationId, id)
+        return receipt(id)
+      }),
+    apply: (id) => guarded('apply', () => finish(id, 'applied')),
+    release: (id) => guarded('release', () => finish(id, 'released')),
+  }
+  return {
+    port,
+    applications,
+    available: () => available,
+    states: () => [...applications.values()].map((item) => item.state),
+    /** Encerra por fora (simula uma divergência que só uma pessoa resolve). */
+    forceRelease: (id: string) => finish(id, 'released'),
+    fail: (value: CreditFailure | null) => {
+      failure = value
     },
   }
-  return { port, applications, available: () => available }
 }
+
+type MembersMode = 'up' | 'down' | 'lost'
 
 /**
  * Dublê do contrato do módulo de entrega do Members (a prova SQL real, com uma licença por
- * operação, está em packages/members/tests/db/commerce-fulfillment.test.ts). Repete o recibo da
- * mesma operação e pode simular o Members fora do ar.
+ * operação, está em packages/members/tests/db/commerce-fulfillment.test.ts). Valida o comando com
+ * o schema real, repete o recibo da mesma operação e exige a versão seguinte da fonte, como o
+ * Members. Pode ficar fora do ar, perder a resposta depois de entregar ou recusar.
  */
 export function membersDouble() {
   const receipts = new Map<string, ComponentFulfillmentReceipt>()
+  const versions = new Map<string, number>()
   const commands: ComponentFulfillmentCommand[] = []
   const selections: ProfileSelectionCommand[] = []
-  let down = false
+  let mode: MembersMode = 'up'
+  let refusal: string | null = null
+  const unavailable = () => new OrderDependencyUnavailableError('members', 'Members indisponível.')
   const port: MembersDelivery = {
-    async fulfill(command) {
-      if (down) throw new Error('Members indisponível.')
+    async fulfill(raw) {
+      if (mode === 'down') throw unavailable()
+      const parsed = ComponentFulfillmentCommandSchema.safeParse(raw)
+      if (!parsed.success)
+        throw new OrderDependencyUnavailableError(
+          'members',
+          parsed.error.issues[0]?.message ?? 'Comando inválido.',
+        )
+      const command = parsed.data
       commands.push(command)
       const known = receipts.get(command.operationId)
       if (known) return known
-      const receipt: ComponentFulfillmentReceipt =
-        command.component.duration.kind === 'workshop_occurrences'
-          ? {
-              status: 'awaiting_dependency',
-              operationId: command.operationId,
-              dependency: 'P1-16',
-              reason: 'Ingresso da oficina: ocorrência e participação são da P1-16.',
-            }
-          : {
-              status: 'completed',
-              operationId: command.operationId,
-              source: { kind: 'purchase', id: randomUUID(), version: command.generation },
-              grantIds: [randomUUID()],
-              allocationIds: [],
-            }
+      if (refusal) throw new DeliveryRefusedError(refusal)
+      let receipt: ComponentFulfillmentReceipt
+      if (command.component.duration.kind === 'workshop_occurrences')
+        receipt = {
+          status: 'awaiting_dependency',
+          operationId: command.operationId,
+          dependency: 'P1-16',
+          reason: 'Ingresso da oficina: ocorrência e participação são da P1-16.',
+        }
+      else {
+        const source = `${command.orderId}:${command.componentId}`
+        if ((versions.get(source) ?? 0) !== command.generation - 1)
+          throw new DeliveryRefusedError('A fonte foi alterada; recarregue antes de continuar.')
+        versions.set(source, command.generation)
+        receipt = {
+          status: 'completed',
+          operationId: command.operationId,
+          source: { kind: 'purchase', id: randomUUID(), version: command.generation },
+          grantIds: [randomUUID()],
+          allocationIds: [],
+        }
+      }
       receipts.set(command.operationId, receipt)
+      if (mode === 'lost') throw unavailable()
       return receipt
     },
     async selectProfiles(command) {
@@ -406,8 +598,13 @@ export function membersDouble() {
     receipts,
     commands,
     selections,
-    setDown: (value: boolean) => {
-      down = value
+    versionOf: (orderId: string, componentId: string) =>
+      versions.get(`${orderId}:${componentId}`) ?? 0,
+    setMode: (value: MembersMode) => {
+      mode = value
+    },
+    refuse: (reason: string | null) => {
+      refusal = reason
     },
   }
 }
