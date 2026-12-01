@@ -82,6 +82,8 @@ export interface PythonBlockCodec {
   role: PythonBlockRole
   help: string
   api: string
+  /** `api` é um exemplo em palavras, sem código: a dica não o apresenta como Python. */
+  plainApi?: true
   dependencies?: readonly string[]
   /** API availability is release-owned; an installed extension alone cannot add engine support. */
   requiredRuntimeFeatures?: readonly StudioPythonRuntimeFeature[]
@@ -138,6 +140,13 @@ export interface PythonBlockCodec {
    */
   decode(node: PythonNode, context?: PythonDecodeContext): PythonBlockShape | undefined
   encode(shape: PythonBlockShape): PythonNode
+}
+
+/** A dica do bloco: a ajuda e, embaixo, o código que ele escreve ou um exemplo em palavras. */
+export function pythonBlockTooltip(
+  codec: Pick<PythonBlockCodec, 'help' | 'api' | 'plainApi'>,
+): string {
+  return `${codec.help}\n${codec.plainApi ? '' : 'Python: '}${codec.api}`
 }
 
 export interface PythonDecodeContext {

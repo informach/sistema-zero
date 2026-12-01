@@ -729,6 +729,8 @@ interface ValueSpec {
   id: string
   title: string
   help: string
+  /** Um exemplo em palavras, sem o dicionário que fica no código. */
+  example: string
   /** Chaves em ordem; `fixed` = valor de texto fixo, `field` = campo do bloco, `input` = encaixe. */
   keys: readonly (
     | { key: string; fixed: string }
@@ -752,7 +754,8 @@ function ruleValueCodec(spec: ValueSpec): PythonBlockCodec {
     category: 'Valores da regra',
     level: 2,
     role: 'value',
-    api: `{${keys.map((key) => `'${key}': …`).join(', ')}}`,
+    api: spec.example,
+    plainApi: true,
     help: spec.help,
     match: { kinds: ['Dict'] },
     defaultNode: spec.defaultNode,
@@ -804,8 +807,9 @@ function ruleValueCodec(spec: ValueSpec): PythonBlockCodec {
 const RULE_VALUE_CODECS: PythonBlockCodec[] = [
   ruleValueCodec({
     id: 'sz_py_multiplayer_rule_literal',
-    title: 'valor fixo',
-    help: 'Um número ou verdadeiro/falso usado dentro de uma regra.',
+    title: 'valor que não muda',
+    help: 'Um número, ou verdadeiro ou falso, para usar dentro da regra.',
+    example: 'Por exemplo: 3 ou verdadeiro.',
     keys: [
       { key: 'kind', fixed: 'literal' },
       { key: 'value', input: 'VALUE', label: 'valor' },
@@ -814,18 +818,19 @@ const RULE_VALUE_CODECS: PythonBlockCodec[] = [
   }),
   ruleValueCodec({
     id: 'sz_py_multiplayer_rule_binary',
-    title: 'conta ou comparação da regra',
-    help: 'Compara ou combina dois valores dentro de uma regra, como o servidor entende.',
+    title: 'comparar ou fazer conta',
+    help: 'Compara dois valores, ou faz uma conta com eles, dentro da regra.',
+    example: 'Por exemplo: os pontos são iguais a 10, ou os pontos mais 1.',
     keys: [
       { key: 'kind', fixed: 'binary' },
       {
         key: 'op',
         field: 'OP',
-        label: 'operação',
+        label: 'o que fazer',
         options: RULE_OPERATORS.map(([label, op]) => [label, op] as const),
       },
-      { key: 'left', input: 'LEFT', label: 'esquerda' },
-      { key: 'right', input: 'RIGHT', label: 'direita' },
+      { key: 'left', input: 'LEFT', label: 'primeiro valor' },
+      { key: 'right', input: 'RIGHT', label: 'segundo valor' },
     ],
     defaultNode: () =>
       dict([
@@ -837,8 +842,9 @@ const RULE_VALUE_CODECS: PythonBlockCodec[] = [
   }),
   ruleValueCodec({
     id: 'sz_py_multiplayer_rule_not',
-    title: 'não (na regra)',
-    help: 'Inverte uma condição dentro de uma regra.',
+    title: 'o contrário de',
+    help: 'Troca verdadeiro por falso, e falso por verdadeiro, dentro da regra.',
+    example: 'Por exemplo: o contrário de "a moeda já foi pega".',
     keys: [
       { key: 'kind', fixed: 'unary' },
       { key: 'op', fixed: 'not' },
@@ -853,8 +859,9 @@ const RULE_VALUE_CODECS: PythonBlockCodec[] = [
   }),
   ruleValueCodec({
     id: 'sz_py_multiplayer_rule_iterator_player',
-    title: 'jogador da repetição',
-    help: 'O jogador da vez dentro de "Para cada jogador (na regra)".',
+    title: 'jogador desta repetição',
+    help: 'Cada jogador, um por vez, dentro de "Para cada jogador (na regra)".',
+    example: 'Por exemplo: dar 1 ponto para cada jogador.',
     keys: [
       { key: 'kind', fixed: 'player' },
       { key: 'source', fixed: 'iterator' },

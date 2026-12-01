@@ -56,6 +56,37 @@ describe('catálogo Python do Multiplayer', () => {
     expect(() => describePythonCatalog(codecsFor('python-pygame'))).not.toThrow()
   })
 
+  test('os valores da regra se explicam em palavras, sem mostrar o dicionário do código', () => {
+    const values = PYTHON_MULTIPLAYER_CODECS.filter((codec) => codec.match?.kinds?.includes('Dict'))
+    expect(values.map((codec) => codec.id)).toEqual([
+      'sz_py_multiplayer_rule_literal',
+      'sz_py_multiplayer_rule_binary',
+      'sz_py_multiplayer_rule_not',
+      'sz_py_multiplayer_rule_iterator_player',
+    ])
+    registerPythonBlocks(PYTHON_MULTIPLAYER_CODECS)
+    const workspace = new Blockly.Workspace()
+    try {
+      for (const codec of values) {
+        const shape = codec.decode(codec.defaultNode())!
+        const tooltip = String(workspace.newBlock(codec.id).getTooltip())
+        const shown = [
+          codec.title,
+          tooltip,
+          ...shape.fields.map((field) => field.label),
+          ...shape.inputs.map((input) => input.label),
+        ].join(' ')
+        expect(tooltip, codec.id).toContain('Por exemplo: ')
+        expect(shown, codec.id).not.toMatch(/Python:|[{}—–]|\b(?:kind|literal|binary|unary|op)\b/u)
+      }
+      // Os outros blocos continuam mostrando o código que escrevem.
+      const player = workspace.newBlock('sz_py_multiplayer_my_player').getTooltip()
+      expect(String(player)).toContain('Python: sz.my_player()')
+    } finally {
+      workspace.dispose()
+    }
+  })
+
   test('cada bloco abre do seu modelo e volta à mesma árvore', () => {
     registerPythonBlocks(PYTHON_MULTIPLAYER_CODECS)
     const workspace = new Blockly.Workspace()
