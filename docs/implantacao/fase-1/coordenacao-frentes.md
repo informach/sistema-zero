@@ -1,6 +1,35 @@
 # Coordenação das frentes — fase 1
 
-## Próxima frente indicada: P1-03
+## Direção vigente — implementação transferida, coordenação central
+
+Em01/12 a direção pediu integrar o estado atual na staging e passar a
+implementação da P1-02 à sessão Claude Code que estava na P1-10. Esta sessão
+fica na coordenação, revisão, validações, correções e integração. As duas sessões
+externas são Claude Code e não estão acessíveis pelos canais Codex desta sessão.
+A direção encaminha mensagens; decisões e bloqueios ficam neste documento.
+
+| Frente | Responsabilidade atual | Limite |
+|---|---|---|
+| Claude Code anteriormente P1-10 | Concluir P1-02 como prioridade, conforme repasse | Preservar P1-10, sem avançar duas etapas em paralelo ou declarar aceite antecipado |
+| Claude Code P1-05, checkout D:/sz-p104-20261201 | Checkout/compra/entrega comercial | Não fabricar D1–D4 nem fechar dependências da P1-02/P1-03 |
+| Esta sessão Codex | Revisão de código e integração, testes, correções e aderência ao plano | Não abrir outra linha de implementação; aceitar etapas só após provas reais |
+
+**[Repasse completo e mensagem para a P1-02](repasse-implementacao-p1-02.md).**
+WIP integrado em40d90efad; merge1828706d6 preserva P1-05 atéfff917c90. Conflito
+de imports Members resolvido mantendo módulos nativo e comercial. Nenhum aceite
+ou deploy é presumido. P1-02/P1-03 continuam abertas; P1-01/P1-04 concluídas.
+
+P1-02 cuida de Auth/identidade/consumidores nativos; P1-05 cuida de comércio.
+Core compartilhado, Gateway, Members/schema/composition-root/server e journals
+exigem coordenação antes de alterações concorrentes. Cada frente registra o
+arquivo/número de migration que assume. Atualizar staging antes de publicar,
+preservar ambas as mudanças e não editar worktree/índice/HEAD de outra frente.
+Migrations publicadas atéAuth0047/Members0200/Payments0031 são imutáveis; consultar
+o remoto vigente antes do próximo número. A coordenadora revisa P1-05 incorporada.
+
+As seções abaixo registram o histórico e não substituem esta direção vigente.
+
+## Histórico da primeira indicação: P1-03
 
 Confirmação da direção: a outra frente executa somente a P1-03 descrita na
 mensagem de encaminhamento. Ao terminar, aguarda definição do próximo escopo;

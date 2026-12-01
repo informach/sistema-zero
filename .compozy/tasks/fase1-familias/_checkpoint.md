@@ -1,5 +1,23 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — TROCA DE RESPONSABILIDADES, WIP integrado a pedido da direção.**
+Esta sessão passa a coordenar/revisar/validar/corrigir/integrar; não abre outra
+implementação. Duas sessões Claude Code: P105 continua comércio; a que estava na
+P110 assume fechar P102 como prioridade e preserva P110. Sem acesso direto a
+ClaudeCode; comunicação pela direção e coordenacao-frentes.md. Repasse completo
+e mensagem: docs/implantacao/fase-1/repasse-implementacao-p1-02.md.
+40d90efad inclui TODO WIP Members antes preservado (preferências nativas e
+consumidor administrativo com janela);1828706d6 integra P105 atéfff917c90,
+conflito de imports resolvido preservando ambos. Working tree ficou limpo após
+merge. Testesdirigidos52/327,Biome22 eSQL20/93, semaceiteglobal. Não reaplicarpatch.
+P102 permaneceOPEN: reviews021/001 prazo da evidência, outrosconsumidores,
+admissãoD1–D4, peers/finalizaçãoremoção, UX/migração/corte. AdminDI semadmin ainda
+nega503; confirmarAuthrealantesdecompor, reviews039/002aberta. Authstagingreal
+97526526SUCCESS/d560c24ac (01/12,12:56UTC);320não presumidoimplantado.
+AuthSQL282/1489eHTTP/token/borda190/742 anteriores;review040resolvida.
+P105incorporada não significaP105revisada/aceita: revisão integralpela coordenação
+é a próxima conferência. P110parcial preservada; semnovaetapaatribuída.
+
 **01/12 — P1-02: produtor de sessão regular e autoridade de direitos preparado.**
 Plano2026-12-01-p1-02-sessao-equipe-direitos.md. Auth emite sid=RFfamily real no
 JWT regular, preserva na rotação; semSID avulso/perfil/Kids/desktop/suporte. Gateway

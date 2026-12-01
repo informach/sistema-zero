@@ -1,9 +1,12 @@
 # Eficiência da implementação — decisão de01/12/2026
 
-A organização atual permanece até concluir P1-02. A outra frente pode trabalhar
-na P1-03 conforme coordenação existente; a proposta de separar uma frente para
-todas as implementações e outra para validação fica para depois desse fechamento.
-Não iniciar outras etapas para contornar pendências da identidade.
+A direção mudou a organização em01/12: duas sessões Claude Code implementam
+e esta sessão coordena, revisa, valida, corrige e integra. A sessão da P1-10
+assume fechar P1-02 como prioridade, preservando sua P1-10; a outra continua
+P1-05. O estado local foi integrado conforme solicitação expressa, sem aceite
+presumido. Repasse em repasse-implementacao-p1-02.md; coordenação compartilhada
+em coordenacao-frentes.md. Esta decisão substitui a orientação anterior de
+manter a distribuição até fechar P1-02. Não contornar dependências de identidade.
 
 ## Gargalos medidos
 
