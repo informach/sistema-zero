@@ -1,5 +1,7 @@
 name: Diagnóstico da tipagem Admin
 
+# Segunda medição: mesma configuração/heap/cobertura, Zod Admin alinhado ao Core4.3.6.
+
 on:
   push:
     branches: [staging]
