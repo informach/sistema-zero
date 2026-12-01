@@ -1,5 +1,23 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — regressões da integração de cenas ajustadas.**
+Tipos-e501: Admin agora conclui sem OOM; interfaces falhou somente em fixtures
+novas e positivos antigos com IDs retirados pela outra frente. Corrigidas
+fixtures semcast. Casos somente obsoletos removidos conforme usage-policy,
+preservados atuais/lives/copy-vs-original e partes mistas; controles genéricos
+portados para coordinates/hitbox/invincibility. Negativos reais29 na borda
+UI e52guardspositivos. Seis suítes259/1096 e familiares/transporte25/238 verdes;
+review final limpo. Nenhum componente produtivo/decisão de retirada alterado.
+Novo CI obrigatório; fase/rollout continuam abertos.
+
+**01/12 — agendamento de remoção corrigido, execução continua pausada.**
+046005 funcionalmente resolvida: metadados Auth0050 oficiais, seleção devida
+com lease/token/contador, review/backoff, SKIP LOCKED e retomada após reinício.
+P2 de janela reproduzido com lock real e apósUPDATE (RED2/2), corrigido com
+transação/finalguard original sem renovação. SQLdirigido6/32 e regressão
+292/1551 passaram, reviews finais limpos. Não executar purga: 046001/002/003
+abertas, gate false, novoCI/rollout pendentes. P1-02 continua in_progress.
+
 **01/12 — gargalo Admin corrigido e medido.**
 Run46766925294/e501 passou Admin inteiro no mesmo heap8GB, sem excluir
 arquivos/E2E: check153.18s, parede187.30s, RSS7034128KB. Antes abortava em

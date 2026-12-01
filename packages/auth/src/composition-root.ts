@@ -96,6 +96,7 @@ import { DrizzleAdultRemovalFinalizationRepository } from './infrastructure/pers
 import { DrizzleAdultRemovalOperationRepository } from './infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from './infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAdultRemovalPurposeRepository } from './infrastructure/persistence/drizzle/adult-removal-purpose.repository'
+import { DrizzleAdultRemovalSchedule } from './infrastructure/persistence/drizzle/adult-removal-schedule.repository'
 import { DrizzleAgeAssessmentRepository } from './infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from './infrastructure/persistence/drizzle/assurance-policy.repository'
 import { DrizzleAuditLogRepository } from './infrastructure/persistence/drizzle/audit-log.repository'
@@ -469,7 +470,7 @@ export async function createApplication(env: Env): Promise<Application> {
           const finalization = new DrizzleAdultRemovalFinalizationRepository(db, () => new Date())
           return new AdultRemovalWorker(
             new AdultRemovalOrchestratorService({
-              pending: finalization,
+              schedule: new DrizzleAdultRemovalSchedule(db, () => new Date(), randomUUID),
               detachment: new DrizzleAdultAuthDetachmentRepository(db, () => new Date()),
               peers: [
                 createAdultRemovalPeerHttpGateway({

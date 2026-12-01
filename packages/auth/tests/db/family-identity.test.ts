@@ -19,6 +19,7 @@ import {
 import { ConfirmAdultRemovalRequestSchema } from '@sistemazero/core/account-removal/confirmation'
 import {
   type AdultRemovalPeerNamespace,
+  type AdultRemovalPeerRequest,
   canonicalAdultRemovalPeerRecord,
   canonicalAdultRemovalPeerRequest,
 } from '@sistemazero/core/account-removal/peer'
@@ -130,6 +131,10 @@ import { DrizzleAdultRemovalFinalizationRepository } from '../../src/infrastruct
 import { DrizzleAdultRemovalOperationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAdultRemovalPurposeRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-purpose.repository'
+import {
+  ADULT_REMOVAL_LEASE_MS,
+  DrizzleAdultRemovalSchedule,
+} from '../../src/infrastructure/persistence/drizzle/adult-removal-schedule.repository'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
 import { DrizzleConversationDeliveryLifecycleRepository } from '../../src/infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
@@ -156,6 +161,7 @@ import {
   accountDeletionPreparations,
   adultAuthDetachments,
   adultRemovalCases,
+  adultRemovalExecution,
   adultRemovalOperations,
   auditLogs,
   schema as authSchema,
@@ -1023,6 +1029,244 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
   }
 
+  // One disposable database is shared by this file. Prior fixtures are not this scheduler cohort.
+  async function isolateRemovalSchedule() {
+    await current().sql`insert into auth.adult_removal_execution
+      (operation_id,state,next_attempt_at,attempt_count,last_attempt_at,last_failure_code,lease_token,lease_until)
+      select id,'review',${now.toISOString()}::timestamptz,1,${now.toISOString()}::timestamptz,'TEST_COHORT',null,null
+      from auth.adult_removal_operations
+      on conflict(operation_id) do update set state='review',next_attempt_at=excluded.next_attempt_at,
+        last_attempt_at=excluded.last_attempt_at,last_failure_code='TEST_COHORT',lease_token=null,lease_until=null`
+  }
+
+  test('agendamento: cinco casos em revisão não escondem o sexto após reinício do orquestrador', async () => {
+    await isolateRemovalSchedule()
+    const cases: Awaited<ReturnType<typeof confirmedDetachment>>[] = []
+    for (let i = 0; i < 6; i++) cases.push(await confirmedDetachment())
+    cases.sort((a, b) => a.command.operationId.localeCompare(b.command.operationId))
+    for (const item of cases.slice(0, 5))
+      await current()
+        .db.update(familyAccounts)
+        .set({ state: 'recovery_pending' })
+        .where(eq(familyAccounts.principalUserId, item.command.target.accountId))
+    const last = cases.at(-1)
+    if (!last) throw new Error('Coorte sem caso elegível.')
+    const finalization = new DrizzleAdultRemovalFinalizationRepository(current().db, () => now)
+    const build = () =>
+      new AdultRemovalOrchestratorService({
+        schedule: new DrizzleAdultRemovalSchedule(current().db, () => now, randomUUID),
+        detachment: new DrizzleAdultAuthDetachmentRepository(current().db, () => now),
+        peers: (['members', 'hub'] as const).map((namespace) => ({
+          namespace,
+          purge: async (request: AdultRemovalPeerRequest) =>
+            peerReceipt(
+              namespace,
+              request.operationId,
+              request.target.accountId,
+              request.expectedPurposeHash,
+            ),
+        })),
+        finalization,
+        logger: createLogger({ level: 'error' }),
+      })
+    expect(await build().runCycle(() => true)).toEqual({ seen: 5, finalized: 0 })
+    expect(await build().runCycle(() => true)).toEqual({ seen: 1, finalized: 1 })
+    const rows = await current()
+      .db.select()
+      .from(adultRemovalExecution)
+      .where(
+        inArray(
+          adultRemovalExecution.operationId,
+          cases.map((item) => item.command.operationId),
+        ),
+      )
+    expect(rows.filter((row) => row.state === 'review')).toHaveLength(5)
+    expect(rows.every((row) => row.leaseToken === null && row.attemptCount === 1)).toBe(true)
+    expect(await finalization.read(last.command.operationId)).not.toBeNull()
+    expect(await build().runCycle(() => true)).toEqual({ seen: 0, finalized: 0 })
+  })
+
+  test('agendamento: duas réplicas não reivindicam a mesma operação e lease vencido rejeita resposta antiga', async () => {
+    await isolateRemovalSchedule()
+    await confirmedDetachment()
+    await confirmedDetachment()
+    let time = now.getTime()
+    const first = new DrizzleAdultRemovalSchedule(current().db, () => new Date(time), randomUUID),
+      second = new DrizzleAdultRemovalSchedule(current().db, () => new Date(time), randomUUID),
+      claims = await Promise.all([first.claim(), second.claim()]),
+      old = claims[0],
+      other = claims[1]
+    if (!old || !other) throw new Error('Duas operações reais precisam de dois claims.')
+    expect(old.operationId).not.toBe(other.operationId)
+    expect(old.leaseToken).not.toBe(other.leaseToken)
+    expect(await first.claim()).toBeNull()
+    expect(await first.completed(old)).toBe(false) // Metadata cannot invent finalization.
+    time += ADULT_REMOVAL_LEASE_MS
+    expect(await first.failed(old, 'UNKNOWN')).toBe(false)
+    const resumed = await new DrizzleAdultRemovalSchedule(
+      current().db,
+      () => new Date(time),
+      randomUUID,
+    ).claim()
+    if (!resumed) throw new Error('Lease expirado não retomou.')
+    expect(resumed.attemptCount).toBe(2)
+    expect(resumed.leaseToken).not.toBe(old.leaseToken)
+    expect(await first.failed(old, 'ADULT_REMOVAL_CASE_CONFLICT')).toBe(false)
+    expect(await first.failed(resumed, 'UNKNOWN')).toBe(true)
+  })
+
+  test('agendamento: resposta aguardando lock não altera tentativa depois do vencimento do lease', async () => {
+    await isolateRemovalSchedule()
+    await confirmedDetachment()
+    let time = now.getTime()
+    const schedule = new DrizzleAdultRemovalSchedule(
+        current().db,
+        () => new Date(time),
+        randomUUID,
+      ),
+      claim = await schedule.claim()
+    if (!claim) throw new Error('Claim ausente.')
+    const ready = Promise.withResolvers<number>(),
+      release = Promise.withResolvers<void>(),
+      holder = current().sql.begin(async (tx) => {
+        await tx`select operation_id from auth.adult_removal_execution where operation_id=${claim.operationId}::uuid for update`
+        const [pid] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+        if (!pid) throw new Error('PID ausente.')
+        ready.resolve(pid.pid)
+        await release.promise
+      }),
+      holderPid = await ready.promise,
+      pending = schedule.failed(claim, 'ADULT_REMOVAL_CASE_CONFLICT').then(
+        (value) => value,
+        (error) => error,
+      )
+    try {
+      let waiting = false
+      const deadline = performance.now() + 1000
+      while (!waiting && performance.now() < deadline) {
+        const [row] = await current().sql<
+          { waiting: boolean }[]
+        >`select exists(select 1 from pg_stat_activity where datname=current_database() and ${holderPid}::int=any(pg_blocking_pids(pid))) as waiting`
+        waiting = row?.waiting === true
+        if (!waiting) await new Promise((resolve) => setTimeout(resolve, 5))
+      }
+      expect(waiting).toBe(true)
+      time += ADULT_REMOVAL_LEASE_MS
+    } finally {
+      release.resolve()
+      await holder
+    }
+    expect(await pending).toBe(false)
+    const row = (
+      await current()
+        .db.select()
+        .from(adultRemovalExecution)
+        .where(eq(adultRemovalExecution.operationId, claim.operationId))
+    )[0]
+    expect(row).toMatchObject({
+      state: 'pending',
+      leaseToken: claim.leaseToken,
+      lastFailureCode: null,
+    })
+  })
+
+  test('agendamento: vencimento depois do UPDATE desfaz agendamento e liberação do lease juntos', async () => {
+    await isolateRemovalSchedule()
+    await confirmedDetachment()
+    const claim = await new DrizzleAdultRemovalSchedule(current().db, () => now, randomUUID).claim()
+    if (!claim) throw new Error('Claim ausente.')
+    let reads = 0
+    const schedule = new DrizzleAdultRemovalSchedule(
+      current().db,
+      () => new Date(now.getTime() + (reads++ < 2 ? 0 : ADULT_REMOVAL_LEASE_MS)),
+      randomUUID,
+    )
+    expect(
+      await rejectionOf(() => schedule.failed(claim, 'ADULT_REMOVAL_CASE_CONFLICT')),
+    ).toHaveProperty('message', 'Janela do resultado vencida.')
+    const row = (
+      await current()
+        .db.select()
+        .from(adultRemovalExecution)
+        .where(eq(adultRemovalExecution.operationId, claim.operationId))
+    )[0]
+    expect(row).toMatchObject({
+      state: 'pending',
+      leaseToken: claim.leaseToken,
+      lastFailureCode: null,
+    })
+  })
+
+  test('agendamento: backoff durável deixa caso nunca tentado passar antes da repetição', async () => {
+    await isolateRemovalSchedule()
+    const initial = await confirmedDetachment()
+    let time = now.getTime()
+    const schedule = new DrizzleAdultRemovalSchedule(
+        current().db,
+        () => new Date(time),
+        randomUUID,
+      ),
+      first = await schedule.claim()
+    if (!first) throw new Error('Claim inicial ausente.')
+    expect(first.operationId).toBe(initial.command.operationId)
+    expect(await schedule.failed(first, 'UNKNOWN')).toBe(true)
+    const later = await confirmedDetachment(),
+      next = await schedule.claim()
+    expect(next?.operationId).toBe(later.command.operationId)
+    expect(await schedule.claim()).toBeNull()
+    time += 60_000
+    const retry = await new DrizzleAdultRemovalSchedule(
+      current().db,
+      () => new Date(time),
+      randomUUID,
+    ).claim()
+    expect(retry?.operationId).toBe(first.operationId)
+    expect(retry?.attemptCount).toBe(2)
+    const row = (
+      await current()
+        .db.select()
+        .from(adultRemovalExecution)
+        .where(eq(adultRemovalExecution.operationId, first.operationId))
+    )[0]
+    expect(row?.lastFailureCode).toBe('UNKNOWN')
+  })
+
+  test('agendamento: parada não reivindica trabalho, relógio anterior não antecipa confirmação e janela vencida desfaz claim', async () => {
+    await isolateRemovalSchedule()
+    const f = await confirmedDetachment(),
+      schedule = new DrizzleAdultRemovalSchedule(current().db, () => now, randomUUID),
+      finalization = new DrizzleAdultRemovalFinalizationRepository(current().db, () => now),
+      orchestrator = new AdultRemovalOrchestratorService({
+        schedule,
+        detachment: f.detachment,
+        peers: [],
+        finalization,
+        logger: createLogger({ level: 'error' }),
+      })
+    expect(await orchestrator.runCycle(() => false)).toEqual({ seen: 0, finalized: 0 })
+    expect(
+      await new DrizzleAdultRemovalSchedule(
+        current().db,
+        () => new Date(now.getTime() - 1),
+        randomUUID,
+      ).claim(),
+    ).toBeNull()
+    let calls = 0
+    const expired = new DrizzleAdultRemovalSchedule(
+      current().db,
+      () => new Date(now.getTime() + (calls++ === 0 ? 0 : ADULT_REMOVAL_LEASE_MS)),
+      randomUUID,
+    )
+    expect(await rejectionOf(() => expired.claim())).toBeInstanceOf(Error)
+    expect(
+      await current()
+        .db.select()
+        .from(adultRemovalExecution)
+        .where(eq(adultRemovalExecution.operationId, f.command.operationId)),
+    ).toHaveLength(0)
+    expect((await schedule.claim())?.operationId).toBe(f.command.operationId)
+  })
+
   test('desvinculação adulta preserva guarda por convite e estudo real de B no aparelho registrado por A', async () => {
     const home = await household(),
       recipientId = await newUser(),
@@ -1396,7 +1640,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
           )
         },
       orchestrator = new AdultRemovalOrchestratorService({
-        pending: finalization,
+        schedule: new DrizzleAdultRemovalSchedule(current().db, () => now, randomUUID),
         detachment: f.detachment,
         peers: (['members', 'hub'] as const).map((namespace) =>
           createAdultRemovalPeerHttpGateway({

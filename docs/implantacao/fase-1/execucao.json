@@ -168,6 +168,16 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_durable_adult_removal_schedule",
+          "guide": "docs/implantacao/fase-1/agendamento-remocao-adulta.md",
+          "reviewPath": ".compozy/tasks/fase1-familias/reviews-046/issue_005.md",
+          "migration": "0050_stale_bulldozer",
+          "directedSql": { "passed": 6, "failed": 0, "assertions": 32 },
+          "fullFamilyIdentitySql": { "passed": 292, "failed": 0, "assertions": 1551 },
+          "independentReview": "Post-lock/post-UPDATE window finding reproduced RED2/2, fixed with rollback; final delta clean.",
+          "scope": "Canonical confirmation unchanged; operational metadata only. One due claim at a time, lease/token/counter, review/backoff and restart fairness. Actual worker composition uses schedule; default-off gate preserved. No remote/production purge or activation. Other046 findings, global static checks, rollout and P1-02 remain open."
+        },
+        {
           "kind": "coordinator_profile_request_recovery_and_family_directory",
           "functionalProofCommit": "ec2d05dba1b46dd5b84a539d70e251da555ed7a3",
           "browserRun": 46766129843,

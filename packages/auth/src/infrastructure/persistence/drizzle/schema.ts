@@ -245,6 +245,42 @@ export const adultRemovalFinalizations = auth.table(
   ],
 )
 
+/** Mutable scheduling metadata; never changes the immutable confirmed purpose or grants execution. */
+export const adultRemovalExecution = auth.table(
+  'adult_removal_execution',
+  {
+    operationId: uuid('operation_id')
+      .primaryKey()
+      .references(() => adultRemovalOperations.id, { onDelete: 'restrict' }),
+    state: text('state').$type<'pending' | 'review'>().notNull(),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
+    attemptCount: integer('attempt_count').notNull(),
+    lastAttemptAt: timestamp('last_attempt_at', { withTimezone: true }).notNull(),
+    lastFailureCode: text('last_failure_code'),
+    leaseToken: uuid('lease_token'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+  },
+  (t) => [
+    index('adult_removal_execution_due_idx').on(t.state, t.nextAttemptAt),
+    check(
+      'adult_removal_execution_state_ck',
+      sql`${t.state} in ('pending','review') and ${t.attemptCount} between 1 and 2147483647`,
+    ),
+    check(
+      'adult_removal_execution_lease_ck',
+      sql`(${t.leaseToken} is null) = (${t.leaseUntil} is null) and (${t.leaseUntil} is null or (isfinite(${t.leaseUntil}) and ${t.leaseUntil} > ${t.lastAttemptAt}))`,
+    ),
+    check(
+      'adult_removal_execution_time_ck',
+      sql`isfinite(${t.nextAttemptAt}) and isfinite(${t.lastAttemptAt}) and ${t.nextAttemptAt} >= ${t.lastAttemptAt}`,
+    ),
+    check(
+      'adult_removal_execution_code_ck',
+      sql`${t.lastFailureCode} is null or ${t.lastFailureCode} ~ '^[A-Z][A-Z0-9_]{0,95}$'`,
+    ),
+  ],
+)
+
 export const adultAuthDetachments = auth.table(
   'adult_auth_detachments',
   {

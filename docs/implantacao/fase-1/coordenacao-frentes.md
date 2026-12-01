@@ -1,5 +1,11 @@
 # Coordenação das frentes — fase 1
 
+Reserva da coordenação01/12: Auth0050 para metadados de agendamento das
+operações adultas já confirmadas (046005), sobre0049 publicada. Nenhuma frente
+deve gerar outra0050 até integrar essa unidade. Plano em
+docs/superpowers/plans/2026-12-01-agendamento-remocao-adulta.md. Gate destrutivo
+continua desabilitado; demais achados046 não são requalificados pelo agendamento.
+
 ## Direção vigente — implementação transferida, coordenação central
 
 **Alvo de aceite:** as propostas indicadas pela direção em
