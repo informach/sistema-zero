@@ -193,7 +193,6 @@ for (const path of files) {
         parent = parent.parent
       }
       typedScenes ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
-      typedScenes ||= n.elements.length && n.elements.every(e => ts.isStringLiteral(e) && (retired.has(e.text) || kept.has(e.text)))
       for (const element of n.elements) if ((typedScenes && retired.has(string(element))) || ts.isArrayLiteralExpression(element) && (retired.has(string(element.elements[0])) || /\.test\.tsx?$/.test(path) && [...retired].some(id => string(element.elements[0])?.startsWith(id + '-')))) {
         let end = element.end
         while (/\s/.test(source[end] ?? '')) end++

@@ -3761,7 +3761,7 @@ index 6bc64ece7..0bdfada49 100644
    for (const scene of nucleo)
      test(`${scene}: abre sem nenhuma meta fechada`, () => {
 diff --git a/packages/core/src/learning/scene/engine-scenes.test.ts b/packages/core/src/learning/scene/engine-scenes.test.ts
-index 47225f605..89b5e9e3f 100644
+index 47225f605..b15edeaa3 100644
 --- a/packages/core/src/learning/scene/engine-scenes.test.ts
 +++ b/packages/core/src/learning/scene/engine-scenes.test.ts
 @@ -1,9 +1,9 @@
@@ -3777,7 +3777,13 @@ index 47225f605..89b5e9e3f 100644
  import type { SceneState } from './state'
  
  /**
-@@ -26,542 +26,6 @@ function rodar(scene: SceneId, acoes: SceneAction[]): SceneState {
+@@ -20,548 +20,9 @@ import type { SceneState } from './state'
+  * este arquivo cobre o que é PRÓPRIO de cada uma.
+  */
+ 
+-function rodar(scene: SceneId, acoes: SceneAction[]): SceneState {
+-  return acoes.reduce((estado, acao) => stepScene({ scene }, estado, acao), openScene({ scene }))
+-}
  const descobertas = (s: SceneState) => s.evidence.discoveries
  const passo: SceneAction = { type: 'advance', seconds: 1 }
  
@@ -4320,7 +4326,7 @@ index 47225f605..89b5e9e3f 100644
  describe('⚠️⚠️ o caso do professor abre um mundo COERENTE', () => {
    test('os contadores dos cactos falam dos cactos que ficaram', () => {
      // Zerando só os números e deixando a população, `outside = born − removed − vivos` virava
-@@ -582,30 +46,10 @@ describe('⚠️⚠️ o caso do professor abre um mundo COERENTE', () => {
+@@ -582,30 +43,10 @@ describe('⚠️⚠️ o caso do professor abre um mundo COERENTE', () => {
      ].reduce((e, a) => stepScene({ scene: 'cleanup' }, e, a), caso)
      expect(depois.crowd.removed).toBeGreaterThanOrEqual(0)
    })
@@ -5610,19 +5616,6 @@ index 8b662161c..b3fe6aafd 100644
        expect(isSceneAction(SETA, outra)).toBe(false)
        expect(isSceneAction({ type: 'restart-walk' }, outra)).toBe(false)
      }
-diff --git a/packages/core/src/learning/scene/livre-dino-c.test.ts b/packages/core/src/learning/scene/livre-dino-c.test.ts
-index b30b30fd3..11a479f72 100644
---- a/packages/core/src/learning/scene/livre-dino-c.test.ts
-+++ b/packages/core/src/learning/scene/livre-dino-c.test.ts
-@@ -37,7 +37,7 @@ const caso = (scene: SceneId, goals?: string[]): ExperimentationActivity => ({
- 
- /** As experiências como o manifesto as terá (a `hitbox` em duas: aulas 9 e 10). */
- export const CONVITE = caso('controls', ['missing-touch', 'start-key', 'start-tap'])
--export const CONTATO = caso('hitbox', ['contact'])
-+export const CONTATO = caso('hitbox', [])
- export const AREA = caso('hitbox', ['contact', 'area-contrast', 'too-small'])
- export const PLACAR = caso('score', [
-   'score-runaway',
 diff --git a/packages/core/src/learning/scene/livre-meu-jeito-d.test.ts b/packages/core/src/learning/scene/livre-meu-jeito-d.test.ts
 deleted file mode 100644
 index 505d81ca1..000000000
@@ -5959,7 +5952,7 @@ index 505d81ca1..000000000
 -  })
 -})
 diff --git a/packages/core/src/learning/scene/livre-meu-jeito-e.test.ts b/packages/core/src/learning/scene/livre-meu-jeito-e.test.ts
-index 7532ff7dc..e2e996ed6 100644
+index 7532ff7dc..ca2053c18 100644
 --- a/packages/core/src/learning/scene/livre-meu-jeito-e.test.ts
 +++ b/packages/core/src/learning/scene/livre-meu-jeito-e.test.ts
 @@ -1,10 +1,7 @@
@@ -6015,7 +6008,62 @@ index 7532ff7dc..e2e996ed6 100644
    setup: { freeExploration: true, goals: METAS[scene] },
  })
  /**
-@@ -189,189 +167,4 @@ describe('Meu Jeito (E): a fala acompanha a ordem da criança', () => {
+@@ -95,54 +73,11 @@ describe('Meu Jeito (E): o Zappy fala só da ideia', () => {
+     expect(falas.get(id)).not.toMatch(/\bregra|\bcódigo|\bcomando/i)
+   })
+ 
+-  test('em two-clocks, "quadro" é só o do jogo: o desenho da animação é "desenho"', () => {
+-    for (const [id, texto] of falas)
+-      if (id.startsWith('two-clocks-')) {
+-        expect(texto).not.toMatch(/quadro \d|quadros? por segundo|quadro 0/i)
+-        expect(texto).toMatch(/desenho/)
+-      }
+-  })
+-
+-  test('em same-rules-new-skin, a ideia é dita com palavras do jogo', () => {
+-    expect(falas.get('same-rules-new-skin-skins')).toContain(
+-      'o que o jogo faz quando você aperta a tecla continua o mesmo; só a aparência muda',
+-    )
+-  })
+-
+   /** Cada fala de ANTES de um teste não conta o resultado dele. */
+   const ANTES: [string, RegExp][] = [
+     ['copy-vs-original-start', /continuou|cópia|ficou na aula/i],
+     ['copy-vs-original-exported', /apareceu|o mesmo jogo|projeto seu/i],
+     ['copy-vs-original-imported', /ficou como estava|não mud|cada um segue/i],
+-    ['published-copy-start', /mesma nave|cópia/i],
+-    ['published-copy-first', /só (a tela da esquerda|o seu projeto)|ficou como estava|não mud/i],
+-    ['published-copy-only', /publicação nova|continua lá|anterior continua/i],
+-    ['same-rules-new-skin-start', /continuou|mesmas coisas|só a aparência mudou|apag/i],
+-    ['same-rules-new-skin-after-off', /continuou|mesmas coisas|só a aparência mudou/i],
+-    ['same-rules-new-skin-road', /três histórias|nenhuma apagou|nada apagou/i],
+-    ['same-rules-new-skin-skins', /não soltou|não sai|mudou de verdade/i],
+-    ['same-rules-new-skin-off', /não soltou|não sai|mudou/i],
+-    ['unique-names-start', /aviso|parou|para de mudar|acend/i],
+-    ['unique-names-missing', /nome diferente|já existe|pede/i],
+-    ['unique-names-clash', /sem aviso|sem briga|volt(ou|a) a andar/i],
+-    ['unique-names-own-first', /acend|parou|para\b/i],
+-    ['sheet-vs-sprite-start-64', /espremid/i],
+-    ['sheet-vs-sprite-start-16', /metade|meia/i],
+-    ['sheet-vs-sprite-start-32', /nave inteira/i],
+-    ['sheet-vs-sprite-64-16', /metade|meia/i],
+-    ['sheet-vs-sprite-64-32', /nave inteira/i],
+-    ['sheet-vs-sprite-16-32', /nave inteira/i],
+-    ['sheet-vs-sprite-16-64', /espremid/i],
+-    ['sheet-vs-sprite-32-64', /espremid/i],
+-    ['sheet-vs-sprite-32-16', /metade|meia/i],
+-    ['sheet-vs-sprite-size', /folha continua|não muda a folha|cresce|encolhe/i],
+-    ['two-clocks-start', /desenho 1|começa na hora/i],
+-    ['two-clocks-each-more', /nasceu mais|mesmo ritmo/i],
+-    ['two-clocks-each-faster', /giraram mais rápido|mesma hora/i],
+-    ['two-clocks-more-faster', /giraram mais rápido/i],
+-    ['two-clocks-faster-more', /nasceu mais/i],
+-    ['two-clocks-more-each', /nasceu mostrando|começa na hora/i],
+-    ['two-clocks-faster-each', /nasceu mostrando|começa na hora/i],
+   ]
+   test.each(ANTES)('%s não conta o resultado do próximo teste', (id, resultado) => {
+     expect(falas.get(id)).toBeString()
+@@ -189,189 +124,4 @@ describe('Meu Jeito (E): a fala acompanha a ordem da criança', () => {
      )
      expect(viu('copy-vs-original', [{ type: 'import-file' }])).toEqual([])
    })
@@ -7196,7 +7244,7 @@ index 29f13b13f..000000000
 -  })
 -})
 diff --git a/packages/core/src/learning/scene/pedidos-no-motor.test.ts b/packages/core/src/learning/scene/pedidos-no-motor.test.ts
-index 20533a91c..1d8d7f078 100644
+index 20533a91c..681b69e71 100644
 --- a/packages/core/src/learning/scene/pedidos-no-motor.test.ts
 +++ b/packages/core/src/learning/scene/pedidos-no-motor.test.ts
 @@ -5,25 +5,17 @@ import {
@@ -8216,6 +8264,24 @@ index 20533a91c..1d8d7f078 100644
    })
  })
  
+@@ -3488,16 +2552,9 @@ describe('⚠️⚠️ meio gesto NÃO derruba a meta (varredura gerada dos pedi
+    * passa por construção. Exceção nova precisa de motivo aqui.
+    */
+   const EXCECOES: Record<string, string> = {
+-    // Todas as cinco são o mesmo caso: o pedido pede FOLGA (um gesto a mais, ou um fim de gesto que a
+-    // meta não afirma), e a meta cai quando o que ela diz já está na tela.
++    // O pedido pede um gesto a mais; a meta cai quando o que ela diz já está na tela.
+     'acceleration · old-speed':
+       'dois cactos na pista já mostram o velho com o número dele; o terceiro aperto é folga para quem olha devagar',
+-    'hold-vs-press · while-held':
+-      'a meta é do tempo COM a tecla segurada ("conte até três"); soltar a tecla é o fim do gesto, não o que a meta afirma',
+-    'entity-state · own':
+-      '`parado` também é estado: com duas torres mudadas as três já ficam diferentes na tela, e a terceira ordem é folga',
+-    'fill-stroke · both':
+-      'o miolo nunca perdeu a cor: ligar o contorno de volta já deixa as duas partes com cor, e o último gesto não muda nada',
+   }
+ 
+   class Gravador extends Maos {
 diff --git a/packages/core/src/learning/scene/pistas.ts b/packages/core/src/learning/scene/pistas.ts
 index ce5fa8117..977eb1787 100644
 --- a/packages/core/src/learning/scene/pistas.ts
@@ -8296,7 +8362,7 @@ index ce5fa8117..977eb1787 100644
      ['igual-conta', 'maior-pula'],
      ['igual-conta', 'maior-pula', 'placa-fixa'],
 diff --git a/packages/core/src/learning/scene/questions.ts b/packages/core/src/learning/scene/questions.ts
-index b197408cc..f7d5babc1 100644
+index b197408cc..e753bd287 100644
 --- a/packages/core/src/learning/scene/questions.ts
 +++ b/packages/core/src/learning/scene/questions.ts
 @@ -121,36 +121,13 @@ export const SCENE_PREDICTION_CONTEXTS: Record<SceneId, LearningPredictionContex
@@ -8772,6 +8838,36 @@ index b197408cc..f7d5babc1 100644
  
    /* ── O mundo do jogo ─────────────────────────────────────────────────────────────────────── */
    world: {
+@@ -1059,12 +652,12 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
+       // não flexiona o que vem depois de "for".
+       prompt: 'Na ordem de desenhar, o Dino vem DEPOIS da floresta. Onde o Dino aparece?',
+       choices: [
++        { id: 'frente', label: 'Na frente da floresta' },
+         {
+           id: 'atras',
+           label: 'Atrás da floresta',
+           shows: 'O Dino ficou na frente da floresta.',
+         },
+-        { id: 'frente', label: 'Na frente da floresta' },
+       ],
+       correctChoiceId: 'frente',
+       revealOn: 'front',
+@@ -1201,7 +794,6 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
+     prediction: {
+       prompt: 'Um cacto sai pela esquerda da tela. E agora?',
+       choices: [
+-        { id: 'fica', label: 'Continua no grupo, fora da vista' },
+         {
+           id: 'some',
+           label: 'Some do jogo',
+@@ -1210,6 +802,7 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
+           // desenho dos bastidores, e não os números da faixa.
+           shows: 'Os cactos que saíram foram para a prateleira dos bastidores.',
+         },
++        { id: 'fica', label: 'Continua no grupo, fora da vista' },
+       ],
+       correctChoiceId: 'fica',
+       revealOn: 'invisible-stored',
 @@ -1748,37 +1341,7 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
          'A cada quadro o jogo faz posição mais velocidade. Por isso zero não move o Dino, e o sinal decide para que lado anda.',
      },
@@ -8811,6 +8907,20 @@ index b197408cc..f7d5babc1 100644
    variable: {
      prediction: {
        // ⚠️ "com a tela desligada" era a metáfora errada: quem fica desligado é o MOSTRAR.
+@@ -1791,12 +1354,12 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
+       prompt:
+         'Imagine: a caixa pontos guarda 0. Um acerto soma 1, com Mostrar placar desligado. Quanto a caixa guarda?',
+       choices: [
++        { id: 'um', label: '1' },
+         {
+           id: 'zero',
+           label: '0, porque ninguém viu',
+           shows: 'O número da caixa mudou, mesmo sem aparecer na tela.',
+         },
+-        { id: 'um', label: '1' },
+       ],
+       correctChoiceId: 'um',
+       revealOn: 'changed-hidden',
 @@ -1812,526 +1375,9 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
          'O valor existe guardado, muda sem ninguém ver, e mostrar só copia para a tela o que já estava lá.',
      },
@@ -9339,6 +9449,16 @@ index b197408cc..f7d5babc1 100644
    // A meta do jogo (Nave, Dia 5, 02/11/2026): o erro típico é achar que chegar à meta sempre vale.
    'score-goal': {
      prediction: {
+@@ -2379,8 +1425,8 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
+     explain: {
+       prompt: 'O Escudo chegou a 0 e outra pedra bateu. O que aconteceu com as vidas?',
+       choices: [
+-        { id: 'nada', label: 'Nada: o escudo protege até o fim da partida.' },
+         { id: 'perdeu', label: 'A nave perdeu uma vida, como sem escudo.' },
++        { id: 'nada', label: 'Nada: o escudo protege até o fim da partida.' },
+       ],
+       correctChoiceId: 'perdeu',
+       explanation:
 diff --git a/packages/core/src/learning/scene/readout.test.ts b/packages/core/src/learning/scene/readout.test.ts
 index e3f1a84be..a94c901a5 100644
 --- a/packages/core/src/learning/scene/readout.test.ts
@@ -12079,6 +12199,28 @@ index 9e3dbea94..000000000
 -
 -/** A exportação da projeção usada nos testes do palco, para conferir a régua sem desenhar. */
 -export { CAMERA_DO_EIXO, projetorPerspectiva as projecaoDoEixo }
+diff --git a/packages/member-shell/src/components/scene-activity.tsx b/packages/member-shell/src/components/scene-activity.tsx
+index 8bac14048..66ba142c2 100644
+--- a/packages/member-shell/src/components/scene-activity.tsx
++++ b/packages/member-shell/src/components/scene-activity.tsx
+@@ -124,7 +124,7 @@ import { WalkNaBeirada } from './scene-walk-beirada'
+ import { WalkEmCameraLenta } from './scene-walk-camera-lenta'
+ import { WalkComPassinho } from './scene-walk-passinho'
+ import { SceneWorkspace } from './scene-workspace'
+-import { estadoVistoDaCena, relogioDaCena, tempoDeLeitura, useSceneClock } from './use-scene-clock'
++import { relogioDaCena, tempoDeLeitura, useSceneClock } from './use-scene-clock'
+ 
+ /**
+  * O player das experimentações da aula.
+@@ -336,7 +336,7 @@ export function SceneActivityView({
+   const state = session.state
+   const m = activity.scene
+   /** O que a criança VÊ (`estadoVistoDaCena`): a prévia da `frames` parada com o relógio parado. */
+-  const visto = estadoVistoDaCena(m, state, running && ready && !conflict)
++  const visto = state
+   // ⚠️⚠️ A lista ÚNICA do core (`SCENE_COMPARISONS`), a mesma que o admin lê para oferecer "Comparação"
+   // (full review de 16/09/2026): duas cópias já tinham divergido DUAS vezes. Hoje só a `hitbox`: a
+   // `impulse` guarda as duas marcas no próprio palco, e na `gravity` a comparação é o pulo pontilhado.
 diff --git a/packages/member-shell/src/components/scene-atelie-controls.tsx b/packages/member-shell/src/components/scene-atelie-controls.tsx
 deleted file mode 100644
 index aa269947d..000000000
@@ -20705,7 +20847,7 @@ index a0a4cd4cd..000000000
 -  )
 -}
 diff --git a/packages/member-shell/src/components/use-scene-clock.ts b/packages/member-shell/src/components/use-scene-clock.ts
-index fbd3ae0ea..1fceb48cb 100644
+index fbd3ae0ea..ff18bfec0 100644
 --- a/packages/member-shell/src/components/use-scene-clock.ts
 +++ b/packages/member-shell/src/components/use-scene-clock.ts
 @@ -1,6 +1,6 @@
@@ -20725,15 +20867,21 @@ index fbd3ae0ea..1fceb48cb 100644
    return { limiar: limiarDoRelogio(menosMovimento), exato: false }
  }
  
-@@ -118,7 +116,7 @@ export function estadoVistoDaCena(
-   state: SceneState,
-   relogioAndando: boolean,
- ): SceneState {
+@@ -113,14 +111,6 @@ export function relogioDaCena(
+  * então quem para é o DESENHO: a faixa, o palco, a frase e a bancada leem este estado, e os comandos
+  * seguem indo ao motor de verdade (o toque num quadro para a prévia lá, ver o `frame` do core).
+  */
+-export function estadoVistoDaCena(
+-  scene: SceneId,
+-  state: SceneState,
+-  relogioAndando: boolean,
+-): SceneState {
 -  if (scene !== 'frames' || relogioAndando || !state.animation.playing) return state
-+  return state
-   return { ...state, animation: { ...state.animation, playing: false } }
- }
+-  return { ...state, animation: { ...state.animation, playing: false } }
+-}
  
+ /**
+  * Quanto tempo uma legenda fica na tela antes de a parte seguinte tocar sozinha (demonstração
 diff --git a/packages/member-shell/src/lib/types.ts b/packages/member-shell/src/lib/types.ts
 index bf7ad8671..385065958 100644
 --- a/packages/member-shell/src/lib/types.ts
@@ -22080,18 +22228,43 @@ index a00b2bf0a..000000000
 -  })
 -})
 diff --git a/packages/member-shell/tests/scene-livre-meu-jeito-e.test.tsx b/packages/member-shell/tests/scene-livre-meu-jeito-e.test.tsx
-index 758ef7e71..6248e65f9 100644
+index 758ef7e71..89330e546 100644
 --- a/packages/member-shell/tests/scene-livre-meu-jeito-e.test.tsx
 +++ b/packages/member-shell/tests/scene-livre-meu-jeito-e.test.tsx
-@@ -19,7 +19,6 @@ import {
- import {
-   LivrePublishedCopy,
-   METAS_DA_PUBLICACAO,
+@@ -16,32 +16,6 @@ import {
+   METAS_DA_COPIA,
+   proximoGestoDaCopia,
+ } from '../src/components/scene-livre/copy-vs-original'
+-import {
+-  LivrePublishedCopy,
+-  METAS_DA_PUBLICACAO,
 -  proximoGestoDaPublicacao,
- } from '../src/components/scene-livre/published-copy'
- import {
-   LivreSameRulesNewSkin,
-@@ -49,13 +48,7 @@ import {
+-} from '../src/components/scene-livre/published-copy'
+-import {
+-  LivreSameRulesNewSkin,
+-  METAS_DO_TEMA,
+-  proximoGestoDoTema,
+-} from '../src/components/scene-livre/same-rules-new-skin'
+-import {
+-  LivreSheetVsSprite,
+-  METAS_DA_FOLHA,
+-  proximoGestoDaFolha,
+-  TAMANHOS_DA_NAVE,
+-} from '../src/components/scene-livre/sheet-vs-sprite'
+-import {
+-  LivreTwoClocks,
+-  METAS_DOS_RELOGIOS,
+-  proximoGestoDosRelogios,
+-} from '../src/components/scene-livre/two-clocks'
+-import {
+-  LivreUniqueNames,
+-  METAS_DOS_NOMES,
+-  proximoGestoDosNomes,
+-} from '../src/components/scene-livre/unique-names'
+ 
+ /**
+  * O Jogo do Meu Jeito em exploração livre (02/11/2026): `copy-vs-original`, `published-copy`,
+@@ -49,28 +23,12 @@ import {
   * exceção das aulas 6 e 7, em que o bloco é o conceito); o que cada caso faz só aparece depois do teste
   * daquele caso, e o botão em destaque é o gesto que a fala do Zappy pede.
   */
@@ -22105,8 +22278,33 @@ index 758ef7e71..6248e65f9 100644
 +type Cena = 'copy-vs-original'
  const METAS: Record<Cena, readonly string[]> = {
    'copy-vs-original': METAS_DA_COPIA,
-   'published-copy': METAS_DA_PUBLICACAO,
-@@ -182,38 +175,12 @@ describe('Meu Jeito (E): as telas falam só da ideia', () => {
+-  'published-copy': METAS_DA_PUBLICACAO,
+-  'same-rules-new-skin': METAS_DO_TEMA,
+-  'sheet-vs-sprite': METAS_DA_FOLHA,
+-  'two-clocks': METAS_DOS_RELOGIOS,
+-  'unique-names': METAS_DOS_NOMES,
+ }
+ const TELAS: Record<Cena, ComponentType> = {
+   'copy-vs-original': LivreCopyVsOriginal,
+-  'published-copy': LivrePublishedCopy,
+-  'same-rules-new-skin': LivreSameRulesNewSkin,
+-  'sheet-vs-sprite': LivreSheetVsSprite,
+-  'two-clocks': LivreTwoClocks,
+-  'unique-names': LivreUniqueNames,
+ }
+ const caso = (scene: Cena) => {
+   const activity: ExperimentationActivity = {
+@@ -172,48 +130,17 @@ describe('Meu Jeito (E): as telas falam só da ideia', () => {
+       'copy-vs-original',
+       [[], [{ type: 'export-file' }], [{ type: 'export-file' }, { type: 'import-file' }]],
+     ],
+-    ['published-copy', [[], [{ type: 'publish' }]]],
+-    [
+-      'same-rules-new-skin',
+-      [[], [{ type: 'skin', theme: 'road' }], [{ type: 'rule-toggle', enabled: false }]],
+-    ],
+   ]
+   test.each(casos)('%s: sem regra, bloco nem código', (scene, estados) => {
      const { play, tela } = caso(scene)
      for (const acoes of estados) expect(texto(tela(play(acoes)))).not.toMatch(SO_A_IDEIA)
    })
@@ -22148,7 +22346,103 @@ index 758ef7e71..6248e65f9 100644
  })
  
  describe('Meu Jeito (E): os rótulos de todos os controles', () => {
-@@ -354,18 +321,6 @@ describe('Meu Jeito (E): o destaque é o gesto do Zappy, e segui-lo completa as
+@@ -229,48 +156,6 @@ describe('Meu Jeito (E): os rótulos de todos os controles', () => {
+       'laranja',
+       'Recomeçar experiência',
+     ],
+-    'published-copy': [
+-      'Cor da nave no seu projeto',
+-      'Publicar',
+-      'Abrir a versão do Mural',
+-      'Recomeçar experiência',
+-    ],
+-    'same-rules-new-skin': [
+-      'Nave no espaço',
+-      'Carrinho na estrada',
+-      'Submarino no mar',
+-      'Desligar o tiro',
+-      '← Mover',
+-      'Mover →',
+-      'Tecla de tiro',
+-      'Jogar',
+-    ],
+-    'sheet-vs-sprite': [
+-      'Recorte de 16',
+-      'Recorte de 32',
+-      'Recorte de 64',
+-      'Quadro 1',
+-      'Quadro 2',
+-      ...TAMANHOS_DA_NAVE.map((t) => t.rotulo),
+-    ],
+-    'two-clocks': [
+-      'A cada 20 quadros',
+-      'A cada 40 quadros',
+-      'A cada 80 quadros',
+-      '2 desenhos por segundo',
+-      '8 desenhos por segundo',
+-      '16 desenhos por segundo',
+-      'Passar o tempo',
+-      'Voltar ao começo',
+-    ],
+-    'unique-names': [
+-      'Tirar o bloco de cima',
+-      'Ver a prévia andando',
+-      'Sem nome',
+-      'nave',
+-      'folha-nave',
+-      'nave2',
+-    ],
+   }
+   test.each(Object.keys(ROTULOS) as Cena[])('%s', (scene) => {
+     const { play, tela } = caso(scene)
+@@ -287,46 +172,6 @@ describe('Meu Jeito (E): o que cada caso faz só aparece depois do teste', () =>
+       'Sai um arquivo com uma cópia; o jogo continua na aula',
+       ['A cópia vira um projeto seu no Estúdio', 'Só aquele lado muda; o outro fica como estava'],
+     ],
+-    [
+-      'published-copy',
+-      [{ type: 'publish' }],
+-      'Uma cópia do jogo daquele momento vai para o Mural',
+-      [
+-        'Só o seu projeto muda; o Mural guarda a cópia como estava',
+-        'Entra uma publicação nova; a anterior continua lá',
+-      ],
+-    ],
+-    [
+-      'same-rules-new-skin',
+-      [{ type: 'skin', theme: 'road' }],
+-      'Muda só a aparência; o que o jogo faz continua o mesmo',
+-      ['A tecla não solta tiro: o jogo muda de verdade'],
+-    ],
+-    [
+-      'sheet-vs-sprite',
+-      [{ type: 'crop', width: 64 }],
+-      'A folha inteira, com as duas naves espremidas',
+-      [
+-        'Metade de uma nave, esticada',
+-        'Uma nave inteira: um quadro da folha',
+-        'A nave do jogo muda; a folha continua igual',
+-      ],
+-    ],
+-    [
+-      'two-clocks',
+-      [{ type: 'advance', seconds: 1 }, ...Array(4).fill({ type: 'advance', seconds: 0.8 })],
+-      'Começa no desenho 1: o giro dela começa quando ela nasce',
+-      [
+-        'Mais rápido, nasce mais pedra; o giro de cada uma fica igual',
+-        'Mais rápido, cada pedra gira mais rápido; a hora de nascer fica igual',
+-      ],
+-    ],
+-    [
+-      'unique-names',
+-      [{ type: 'toggle-block', present: false }],
+-      'Os blocos que procuram nave avisam, e a prévia para',
+-      ['O Estúdio avisa e pede um nome diferente', 'Cada um com o seu nome, sem aviso'],
+-    ],
+   ]
+   test.each(REVELA)('%s', (scene, primeiro, resposta, outras) => {
+     const { play, tela } = caso(scene)
+@@ -354,155 +199,4 @@ describe('Meu Jeito (E): o destaque é o gesto do Zappy, e segui-lo completa as
      })
    })
  
@@ -22164,13 +22458,29 @@ index 758ef7e71..6248e65f9 100644
 -    })
 -  })
 -
-   const HISTORIA = { space: 'Nave no espaço', road: 'Carrinho na estrada', sea: 'Submarino no mar' }
-   const gestoDoTema = (fala: string | undefined, s: SceneState, rodando: boolean) => {
-     const g = proximoGestoDoTema(fala, s.skinGame, rodando)
-@@ -389,27 +344,6 @@ describe('Meu Jeito (E): o destaque é o gesto do Zappy, e segui-lo completa as
-         return { acao: 'rodar' as const, rotulo: 'Jogar' }
-     }
-   }
+-  const HISTORIA = { space: 'Nave no espaço', road: 'Carrinho na estrada', sea: 'Submarino no mar' }
+-  const gestoDoTema = (fala: string | undefined, s: SceneState, rodando: boolean) => {
+-    const g = proximoGestoDoTema(fala, s.skinGame, rodando)
+-    if (!g) return null
+-    switch (g.gesto) {
+-      case 'historia':
+-        return { acao: { type: 'skin', theme: g.tema } as SceneAction, rotulo: HISTORIA[g.tema] }
+-      case 'desligar':
+-        return {
+-          acao: { type: 'rule-toggle', enabled: false } as SceneAction,
+-          rotulo: 'Desligar o tiro',
+-        }
+-      case 'ligar':
+-        return {
+-          acao: { type: 'rule-toggle', enabled: true } as SceneAction,
+-          rotulo: 'Ligar o tiro de volta',
+-        }
+-      case 'atirar':
+-        return { acao: { type: 'play-shoot' } as SceneAction, rotulo: 'Tecla de tiro' }
+-      case 'jogar':
+-        return { acao: 'rodar' as const, rotulo: 'Jogar' }
+-    }
+-  }
 -  test('same-rules-new-skin (o jogo anda sozinho)', () => {
 -    seguirODestaque('same-rules-new-skin', gestoDoTema, { rodando: true, tempoPorGesto: 0.3 })
 -  })
@@ -22192,13 +22502,25 @@ index 758ef7e71..6248e65f9 100644
 -    }
 -    expect(fala(s)).toBe('same-rules-new-skin-complete')
 -  })
- 
-   const gestoDosNomes = (fala: string | undefined, s: SceneState) => {
-     const g = proximoGestoDosNomes(fala, s.uniqueNames)
-@@ -429,19 +363,6 @@ describe('Meu Jeito (E): o destaque é o gesto do Zappy, e segui-lo completa as
-       rotulo: `Bloco de baixo: ${g.nome || 'sem nome'}`,
-     }
-   }
+-
+-  const gestoDosNomes = (fala: string | undefined, s: SceneState) => {
+-    const g = proximoGestoDosNomes(fala, s.uniqueNames)
+-    if (!g) return null
+-    if (g.gesto === 'tirar')
+-      return {
+-        acao: { type: 'toggle-block', present: false } as SceneAction,
+-        rotulo: 'Tirar o bloco de cima',
+-      }
+-    if (g.gesto === 'por')
+-      return {
+-        acao: { type: 'toggle-block', present: true } as SceneAction,
+-        rotulo: 'Pôr o bloco de cima de volta',
+-      }
+-    return {
+-      acao: { type: 'name-field', name: g.nome } as SceneAction,
+-      rotulo: `Bloco de baixo: ${g.nome || 'sem nome'}`,
+-    }
+-  }
 -  test('unique-names', () => {
 -    seguirODestaque('unique-names', gestoDosNomes)
 -  })
@@ -22212,13 +22534,20 @@ index 758ef7e71..6248e65f9 100644
 -    expect(fala(s)).toBe('unique-names-missing')
 -    expect(destaques(tela(s))).toEqual(['Bloco de baixo: nave'])
 -  })
- 
-   const gestoDaFolha = (fala: string | undefined, s: SceneState) => {
-     const g = proximoGestoDaFolha(fala, s.sheet)
-@@ -456,19 +377,6 @@ describe('Meu Jeito (E): o destaque é o gesto do Zappy, e segui-lo completa as
-       rotulo: TAMANHOS_DA_NAVE.find((t) => t.id === g.tamanho)?.rotulo ?? null,
-     }
-   }
+-
+-  const gestoDaFolha = (fala: string | undefined, s: SceneState) => {
+-    const g = proximoGestoDaFolha(fala, s.sheet)
+-    if (!g) return null
+-    if (g.gesto === 'recorte')
+-      return {
+-        acao: { type: 'crop', width: g.largura } as SceneAction,
+-        rotulo: `Recorte de ${g.largura}`,
+-      }
+-    return {
+-      acao: { type: 'sprite', size: g.tamanho } as SceneAction,
+-      rotulo: TAMANHOS_DA_NAVE.find((t) => t.id === g.tamanho)?.rotulo ?? null,
+-    }
+-  }
 -  test('sheet-vs-sprite', () => {
 -    seguirODestaque('sheet-vs-sprite', gestoDaFolha)
 -  })
@@ -22232,13 +22561,30 @@ index 758ef7e71..6248e65f9 100644
 -    const aberto = tela(play([{ type: 'crop', width: 32 }]))
 -    expect(aberto).not.toMatch(/aria-disabled="true"[^>]*>Bem maior/)
 -  })
- 
-   const gestoDosRelogios = (fala: string | undefined, s: SceneState, rodando: boolean) => {
-     const g = proximoGestoDosRelogios(fala, s.twoClocks, rodando)
-@@ -493,16 +401,4 @@ describe('Meu Jeito (E): o destaque é o gesto do Zappy, e segui-lo completa as
-         return { acao: 'esperar' as const, rotulo: null }
-     }
-   }
+-
+-  const gestoDosRelogios = (fala: string | undefined, s: SceneState, rodando: boolean) => {
+-    const g = proximoGestoDosRelogios(fala, s.twoClocks, rodando)
+-    if (!g) return null
+-    switch (g.gesto) {
+-      case 'nascer':
+-        return {
+-          acao: { type: 'birth-every', frames: g.quadros } as SceneAction,
+-          rotulo: `A cada ${g.quadros} quadros`,
+-        }
+-      case 'girar':
+-        return {
+-          acao: { type: 'rate', perSecond: g.porSegundo } as SceneAction,
+-          rotulo: `${g.porSegundo} desenhos por segundo`,
+-        }
+-      case 'comeco':
+-        return { acao: { type: 'restart-case' } as SceneAction, rotulo: 'Voltar ao começo' }
+-      case 'tempo':
+-        return { acao: 'rodar' as const, rotulo: 'Passar o tempo' }
+-      case 'esperar':
+-        // Com o tempo passando, nada fica aceso: o pedido é olhar.
+-        return { acao: 'esperar' as const, rotulo: null }
+-    }
+-  }
 -  test('two-clocks', () => {
 -    seguirODestaque('two-clocks', gestoDosRelogios)
 -  })
