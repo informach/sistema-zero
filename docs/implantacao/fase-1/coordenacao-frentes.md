@@ -1,5 +1,30 @@
 # Coordenação das frentes — fase 1
 
+## Próxima frente indicada: P1-03
+
+Após o registro de conclusão da P1-04, a direção pediu a próxima etapa para a
+outra sessão e aceitou seguir. A indicação é P1-03 inteira: direitos positivos,
+contexto e recursos nativos. A frente atual continua P1-02; concluir e revisar
+a própria etapa antes de assumir outra continua sendo a regra.
+
+A implementação da P1-03 pode avançar sobre os contratos reais já publicados,
+mas o aceite integrado aguarda a P1-02. Não substituir a dependência por fake de
+identidade, permissão ampla, pagamento simulado ou flags de aprovação. P1-05
+depende de P1-03/P1-04 e fica para depois. Não declarar a P1-03 concluída apenas
+pelos componentes isolados.
+
+Usar outro checkout; coordenar Core/identidade, Members/schema/composition-root,
+Gateway e migrations antes de alterar contratos compartilhados. Há trabalho
+local preservado da frente P1-02 nesses arquivos: não substituir seus bytes,
+índice ou HEAD. Cada frente publica apenas seu delta revisado. Members<=0197 e
+Auth<=0045 publicados são imutáveis nesta fotografia; números seguintes exigem
+consultar a staging atual e o dono do schema. Não gerar dois journals divergentes.
+
+P1-03 é dona das regras de licença/fonte/beneficiário/recurso/ação/vigência e
+continuidade30/90dias, não da identidade, origem histórica ou autorização atual
+do responsável. Avatar/quarto permanecem nativos. O gate de reconciliação do
+journal Members e a qualificação conjunta não são dispensados pelo paralelismo.
+
 Decisão da direção em 01/12/2026: outra sessão pode executar a P1-04 enquanto a
 sessão atual continua a P1-02. Cada frente conclui a própria etapa, revisa e
 corrige os achados antes de assumir outra. Continua obrigatório o full review
@@ -28,6 +53,7 @@ esta frente não alterou sua implementação.
 |---|---|---|
 | Sessão atual | P1-02: família durável, responsáveis, admissão e separação entre aprendiz, origem e autorizador | Integração completa dos consumidores e remoção preservando o perfil; P1-02 permanece aberta. |
 | Outra sessão | P1-04: preço versionado, catálogo e cotações | Aproveitar código parcial; concluir o contrato Catalog/Core, persistência, APIs, provas e review previstos no plano. Sem iniciar checkout ou cobrança. |
+| Próxima etapa da outra sessão | P1-03: direitos positivos, contexto e recursos nativos | Implementação/review completos; integração e aceite dependem da P1-02. Coordenar contratos e arquivos compartilhados; sem permissões ou fontes fictícias. |
 
 ## Trabalho separado e integração
 

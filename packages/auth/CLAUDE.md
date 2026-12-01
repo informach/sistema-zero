@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: confirmação/cerca adulta preparada (01/12/2026)
+
+adult-removal-operation.repository não temDI/rotas/worker atécorteconsumidores.
+Actualownregularsupadmin+autor/RCcontas-users→SID→opnonce→case; draftpayload
+vigente/scopeinteg1SQLhashigual/self-adminprotegidos/MAXversionnegado. TXatomic
+opimmutable+caseconfirmed+usersblocked/version++. NovaAuth0046geradaoficialmente:
+1tabelanova/uniqueop-case-target/noUserFK/FKcasecurta +somentecheckstatecase.
+ACKantesalvo/TTL/apósnovaSIDoualvoausente, não reabre/renova/restaura. Caso
+confirmed não cancela; readcasematchingopqueryseparadaevitaoutercolumnstripping
+doDrizzle emSQLexpressionselected; snapshotRRourowlockmantémconsistência.
+Context.restrictUntil reduzmesmodeadline/timeout/finalguard aoTTL: RED0/1→GREEN1/4.
+Fencesactiveaccount/assertnotDeleting/legacyguard consultamopledgerterminal.
+Refresh.create agoraaccountadvisory→usersSHARE→currentactive/fences/receipt antes
+INSERT: staleaggregate nãoemitefamilies/tokens RED0/1→GREEN1/4; SQLerrorspropagam.
+Não é prova de todoaccess-only. SQL246/1267/HTTP139/556/Core12/62/review034dois
+corrigidos+deltaslimpos. JWT Anegado/BcontinuaemtabletA comUUIDadult=profile,
+semalterarorigem/guardas/família/licença. Guia confirmacao-remocao-adulta.md.
+acc4todos4types46684401683/SQL46684401044/interfaces46684400778/SSH46684400838verdes;
+novocódigoexigepróprioschecks. P102/021001/peers/finalização/consumidores/UX/
+corte/journalgateabertos; semconfirmaçãoreal/purga/produção.
+
+
 ## P1-02: casos de remoção adulta preparados (01/12/2026)
 
 adult-removal-case captura/cancela/lê drafts, não confirma/executa remoçãoV2.

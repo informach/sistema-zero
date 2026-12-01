@@ -14,9 +14,9 @@
   "releaseState": "not_released",
   "executionProtocol": {
     "changedOn": "2026-11-30",
-    "direction": "Cada frente conclui uma etapa, revisa e corrige seus achados antes da próxima; P1-02 e P1-04 podem avançar em sessões separadas conforme autorização de 01/12/2026. Full review integrado ao final.",
+    "direction": "Cada frente conclui uma etapa, revisa e corrige seus achados antes da próxima. P1-04 concluída; próxima frente indicada/aceita P1-03 em coordenação com P1-02. Aceite integrado da P1-03 depende da P1-02. Full review integrado ao final.",
     "activeTask": "P1-02",
-    "parallelAuthorizedTasks": ["P1-04"],
+    "parallelAuthorizedTasks": ["P1-03"],
     "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
     "order": [
       "P1-01",
@@ -164,6 +164,15 @@
       "acceptance": ["T01", "T02", "T03", "T04", "T27", "T36"],
       "status": "in_progress",
       "evidence": [
+        {
+          "kind": "auth_adult_removal_confirmation_fence_prepared_no_runtime_composition",
+          "sql": "246pass/0fail/1267asserts; new14/79; TTL RED0/1→GREEN1/4 and staleaggregate refresh RED0/1→GREEN1/4",
+          "http": "139pass/0fail/556asserts; no confirmation route added",
+          "core": "12pass/0fail/62asserts; new4/18",
+          "review": "Independent review foundTTL corrected; TTL/securitytoken deltas clean; official0046snapshot1newtable+onlycaseStateConstraint/lineageverified",
+          "guide": "docs/implantacao/fase-1/confirmacao-remocao-adulta.md",
+          "scope": "Prepared confirm/read operation repository and immutable unique operation/case/adulttarget purpose, noUserFK. Own current regular superadmin+captureauthor, RCsortedaccounts/users→ownSID→nonce→case; same fullscopeSQLhash and retainedunexpiredcapture; wholeeffectwindow min2s/SID/caseTTL withtimeout/finalguard. Atomic operation+caseconfirmed+adultblocked/version++, nochild/guardian/custody/finance/license/device mutation. HistoricalACK beforetarget/TTL checks survivesabsenttarget/newownSID/payloadpurge, no renewal/reopen/recreate. Sharedactiveaccount/assertnotDeleting/legacycascade fence terminal ledger; refreshcreate accountadvisory→usersSHARE→actualcurrentstate/fences/receipt beforeanyINSERT preventsstaleaggregate credentials. Does not qualify allaccess-only emitters. RealJWT A denied afterstatusreset and B publicStudy continues samecreatorA/tabletA, includingequaladult/profileUUID. Auth0046official adds onlyoperations+caseStateCheck. NoDI/routes/Gateway/worker/peerpurge/finalphysicalremoval/production. Prioracc4 all4types46684401683/SQL46684401044/interfaces46684400778/SSH46684400838passed, review033resolved; newSHAneedsqualification. Directionaccepted nextparallelP103, integrationdependsP102. P102/021001/V2operational/peers/consumers/UX/cutover/journalgate remainopen; heldMembers/GatewayWIPunchanged."
+        },
         {
           "kind": "auth_adult_removal_draft_cases_prepared",
           "sql": "232pass/0fail/1188asserts; new14/89; concurrency RED23505→GREEN1/3",

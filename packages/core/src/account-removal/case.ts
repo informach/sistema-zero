@@ -79,7 +79,11 @@ export type ReadAdultRemovalCaseRequest = z.infer<typeof ReadAdultRemovalCaseReq
 /** Server-recorded actual own administrative acceptance. Capture/cancel never authorizes deletion. */
 export const AdultRemovalCaseAcceptanceSchema = z
   .strictObject({
-    purpose: z.enum(['adult_removal_case_capture_v1', 'adult_removal_case_cancel_v1']),
+    purpose: z.enum([
+      'adult_removal_case_capture_v1',
+      'adult_removal_case_cancel_v1',
+      'adult_removal_confirm_v2',
+    ]),
     actorId: IdentityUuidSchema,
     sessionSnapshotId: IdentityUuidSchema,
     role: z.literal('superadmin'),
@@ -105,7 +109,7 @@ export const AdultRemovalCaseReceiptSchema = z
   .strictObject({
     id: IdentityUuidSchema,
     target: TargetSchema,
-    state: z.enum(['draft', 'cancelled']),
+    state: z.enum(['draft', 'cancelled', 'confirmed']),
     scopeHash: Sha256Schema,
     captureHash: Sha256Schema,
     capturedAt: InstantSchema,

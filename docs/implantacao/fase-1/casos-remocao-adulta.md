@@ -60,10 +60,14 @@ Revisão independente inicial e delta sem achados; não qualificam execução V2
 O check de tipos do preflight publicado em fde59f23 falhou no teste HTTP
 (run46673751480): resposta JSON unknown e union de headers com undefined. Ambos
 foram corrigidos por validação Core e anotação explícita, sem casts; qualificação
-estática nova ainda é obrigatória. SQL46673751442 e interfaces46673751268 passaram.
+estática foi confirmada nas quatro lanes46684401683/acc4f863e. Também passaram
+SQL46684401044/interfaces46684400778/SSH46684400838. Review033 resolvida.
+SQL46673751442 e interfaces46673751268 passaram na entrega anterior.
 O CI global e334/run46669436899 falhou em quatro jobs ao instalar navegadores por
 falha de rede/apt; não houve deploy desse run. Logs foram preservados, sem
 cancelar runs nem dispensar o gate. Esta entrega exige seus próprios checks.
 
-P1-02,021001, UX, consumidores, confirmação/execução V2, corte conjunto e gate
+Confirmação/cerca Auth preparada depois deste bloco está descrita em
+[confirmacao-remocao-adulta.md](confirmacao-remocao-adulta.md), sem composição
+operacional. P1-02,021001, UX, consumidores, execução V2, corte conjunto e gate
 do journal Members continuam abertos. Nenhuma operação em produção foi feita.

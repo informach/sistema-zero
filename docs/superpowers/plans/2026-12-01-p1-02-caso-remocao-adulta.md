@@ -29,4 +29,4 @@
 - [x] APIs privadas/DI reais com boundary S2S estrito, próprias sessões e guardas; sem autoridade do navegador.
 - [x] PostgreSQL real: caso>200 perfis sem truncar, nonce/ator/cancel/replay após alvo removido, proteção self/admin, versão/µs, nenhum efeito foraledger, janela/concorrência/rollback e vazio. Preflight v1/HTTP anteriores preservados.
 - [x] Review independente inicial/delta limpos, SQL232/1188/HTTP139/556/Core8/44, Biome/diff e docs/checkpoint/execução. Correção dos doisTS de testeHTTP do preflight anterior, aguardando checks novos.
-- [ ] Publicação staging e qualificação GitHub do novoSHA. P1-02/021001/V2 operacional abertos.
+- [x] Publicação staging acc4f863e; quatro lanes de tipos46684401683/SQL46684401044/interfaces46684400778/SSH46684400838 verdes. CI global/corte conjunto permanecem obrigatórios. P1-02/021001/V2 operacional abertos.

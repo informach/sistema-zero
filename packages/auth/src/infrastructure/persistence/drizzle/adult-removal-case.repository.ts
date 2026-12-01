@@ -35,7 +35,7 @@ import {
 } from './adult-removal-case-record'
 import { adultRemovalInventoryDocument } from './adult-removal-inventory'
 import type { Database } from './db'
-import { adultRemovalCases as cases, users } from './schema'
+import { adultRemovalOperations, adultRemovalCases as cases, users } from './schema'
 
 /** Drafts/cancellation only. No credential suspension, family mutation, job or deletion authorization. */
 export class DrizzleAdultRemovalCaseRepository implements AdultRemovalCaseRepository {
@@ -68,6 +68,12 @@ export class DrizzleAdultRemovalCaseRepository implements AdultRemovalCaseReposi
         }
         if (actor.userId === command.target.accountId)
           throw new ForbiddenError('Você não pode preparar a própria remoção.')
+        const [confirmed] = await tx
+          .select({ id: adultRemovalOperations.id })
+          .from(adultRemovalOperations)
+          .where(eq(adultRemovalOperations.targetAccountId, command.target.accountId))
+          .limit(1)
+        if (confirmed) throw new AdultRemovalCaseConflictError()
         const [target] = await tx.select().from(users).where(eq(users.id, command.target.accountId))
         if (!target) throw new UserNotFoundError()
         if (target.role === 'admin' || target.role === 'superadmin')
@@ -159,6 +165,7 @@ export class DrizzleAdultRemovalCaseRepository implements AdultRemovalCaseReposi
         if (row.actorId !== actor.userId)
           throw new ForbiddenError('Somente o autor pode cancelar este rascunho.')
         if (row.scopeHash !== command.expectedScopeHash) throw new AdultRemovalCaseConflictError()
+        if (row.state === 'confirmed') throw new AdultRemovalCaseConflictError()
         if (row.state === 'cancelled') {
           if (!stored.cancellation) throw new AdultRemovalCaseUnavailableError()
           if (JSON.stringify(stored.cancellation.command) !== JSON.stringify(command))

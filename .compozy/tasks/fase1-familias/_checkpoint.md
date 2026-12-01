@@ -1,5 +1,25 @@
 # Checkpoint de execução — fase 1 inteira
 
+**P1-02 ativa: confirmação/cerca adulta preparada, sem DI/rotas/worker.**
+Coreconfirmation +Authopledger imutável/uniqueop-case-target/semUserFK;
+ownregularSupadmin atual+autor/RCsortedaccounts-users→SID→nonce→case/
+scopeinteg1SQLigual/guard2s+SID+TTL atéfim. Atomicop+caseconfirmed+blockadult/
+version++; nãotoca perfis/guarda/família/custódia/licença/aparelho. ACKhistórico
+antesalvo/TTL/novaSID/ausência; não renova/reabre/restaura; cancel/newcapturerecusados.
+Auth0046oficial1newtable+somentecheckstatecase/snaplineage0outrosDDL.
+Activeaccount/assertnotDeleting/legacyguard reconhecemV2terminal; refreshemission
+agoraaccountadvisory→usersSHARE→fatosatuais antesqualquerINSERT, nostaleaggregate.
+Review034TTL RED0/1→GREEN1/4; securitytoken RED0/1→GREEN1/4; deltasindependentes
+confirmadoslimpos. SQL246/1267(novos14/79), HTTP139/556, Core12/62(novos4/18).
+JWT Anegado apósfence/statusreset, Bcontinuaestudopúblico/JWTreal noaparelhoA/
+origemA, inclusiveadultUUID=profile. SetupSQL30s sómigrations, produto2s mantido.
+acc4passoutodos4tipos46684401683/SQL46684401044/interfaces46684400778/SSH46684400838,
+review033resolvida; novoSHAprecisa checks. Guia confirmacao-remocao-adulta.md.
+DireçãoaceitoupróximafrenteP103, coordatualizada; P104concluída. P102/021001/
+finalizaçãofísica/peers/consumidores/UX/corte/journalgateabertos. WIPMembers/Gateway
+intacto. ContinuarprotocoloV2compeersreais/consumidores, semcascataantiga/fakeprova.
+
+
 **P1-02 ativa: caso adulto draft/cancel/read/retenção implementado e revisado.**
 Core/account-removal/case +AuthDI/3rotas privadas/tokenconfig/noBearer/xauth,
 ownregularSupadmin real/lease<=2s. WritesRC+locks ordenados+scope1SQL; readsRR.

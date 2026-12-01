@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/core
 
+## P1-02: confirmação adulta v2 preparada (01/12/2026)
+
+account-removal/confirmation comcommandoperation/case/targetadult/hashes/reason,
+actualownSupadminconfirmacceptance<=2s+TTL/autor/versãocercada/capturemetadata
+correlacionados; nonceUID+comandocompleto e propósito hashversionado. Case ganha
+confirmed/aceitaçãoadult_removal_confirm_v2; payloadcapture/cancelmantêmrefines.
+ReceiptmínimonãoexpõeSID/prova/snapshot/reason. NãoaceitaallowDeleted/nativeReady.
+Core12/62(new4/18), Auth246/1267/HTTP139/556, reviewTTLcorrigido e deltafactory
+credenciaisemSQLreal. OpconfirmAuthSEM DI/rotas/worker/finalizaçãofísica.
+Guia confirmacao-remocao-adulta.md. P102/021001/V2operacional/corteabertos.
+
+
 ## P1-02: caso adulto durável (01/12/2026)
 
 account-removal/case usa projeções factuais existentes em arrays integrais,

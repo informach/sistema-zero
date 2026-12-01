@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/auth/tests/db/family-identity.test.ts
 line: 598
 severity: medium
@@ -19,4 +19,5 @@ a coleção Record<string,string>[] mantém entradas reais sem casts/undefined.
 
 - Decision: VALID
 - Notes: Anotação explícita aplicada; HTTP139/556 e SQL232/1188 verdes.
-  Pendente confirmação do check remoto corrigido; mesmo run/log do issue001.
+  Correção confirmada no check de identidade46684401683/acc4f863e; quatro lanes
+  de tipos/SQL46684401044/interfaces46684400778 passaram. Mesmo log do issue001.

@@ -13,7 +13,7 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { eq, sql } from 'drizzle-orm'
 import { AdultRemovalCaseUnavailableError } from '../../../domain/user/adult-removal-case.errors'
 import type { AdultRemovalCaseTransaction } from './adult-removal-case-context'
-import { adultRemovalCases as cases } from './schema'
+import { adultRemovalOperations, adultRemovalCases as cases } from './schema'
 
 export function removalScopeCounts(
   scope: import('@sistemazero/core/account-removal/case').AdultRemovalScope,
@@ -49,6 +49,26 @@ export async function readAdultRemovalCase(
     parsed = AdultRemovalCaseCaptureRecordSchema.safeParse(row.captureRecord)
   if (!parsed.success) throw new AdultRemovalCaseUnavailableError()
   const capture = parsed.data
+  // Explicit lookup avoids unqualified outer-column resolution inside a selected SQL expression.
+  // Writers hold the case row; readonly callers retain their RR snapshot across both statements.
+  const [confirmation] = await tx
+    .select({
+      target: adultRemovalOperations.targetAccountId,
+      actor: adultRemovalOperations.actorId,
+      captureHash: adultRemovalOperations.captureHash,
+      scopeHash: adultRemovalOperations.scopeHash,
+    })
+    .from(adultRemovalOperations)
+    .where(eq(adultRemovalOperations.caseId, row.id))
+  if (
+    (row.state === 'confirmed') !== (confirmation !== undefined) ||
+    (confirmation &&
+      (confirmation.target !== row.targetAccountId ||
+        confirmation.actor !== row.actorId ||
+        confirmation.captureHash !== row.captureHash ||
+        confirmation.scopeHash !== row.scopeHash))
+  )
+    throw new AdultRemovalCaseUnavailableError()
   if (
     capture.command.id !== row.id ||
     capture.command.target.accountId !== row.targetAccountId ||

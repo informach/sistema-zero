@@ -1,7 +1,13 @@
 import { and, eq, isNotNull, ne, or } from 'drizzle-orm'
 import { AccountRemovalRequiredError } from '../../../domain/family/family.errors'
 import type { Database } from './db'
-import { familyAccounts, familyMembers, profileGuardians, profiles } from './schema'
+import {
+  adultRemovalOperations,
+  familyAccounts,
+  familyMembers,
+  profileGuardians,
+  profiles,
+} from './schema'
 
 /**
  * A cascata legada elimina dados por userId/accountId e não distingue sujeito adulto/perfil.
@@ -12,6 +18,12 @@ export async function assertLegacyAccountCascadeAllowed(
   db: Pick<Database, 'select'>,
   userId: string,
 ) {
+  const [operation] = await db
+    .select({ id: adultRemovalOperations.id })
+    .from(adultRemovalOperations)
+    .where(eq(adultRemovalOperations.targetAccountId, userId))
+    .limit(1)
+  if (operation) throw new AccountRemovalRequiredError()
   const [family] = await db
     .select({ id: familyAccounts.id })
     .from(familyAccounts)

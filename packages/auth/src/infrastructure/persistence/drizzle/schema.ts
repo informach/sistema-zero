@@ -127,7 +127,7 @@ export const adultRemovalCases = auth.table(
     id: uuid('id').primaryKey(),
     targetAccountId: uuid('target_account_id').notNull(),
     actorId: uuid('actor_id').notNull(),
-    state: text('state').$type<'draft' | 'cancelled'>().notNull(),
+    state: text('state').$type<'draft' | 'cancelled' | 'confirmed'>().notNull(),
     requestHash: text('request_hash').notNull(),
     scopeHash: text('scope_hash').notNull(),
     captureHash: text('capture_hash').notNull(),
@@ -158,7 +158,7 @@ export const adultRemovalCases = auth.table(
       .where(sql`${t.scopeSnapshot} is not null`),
     check(
       'adult_removal_cases_state_ck',
-      sql`(${t.state}='draft' and ${t.cancellationRecord} is null and ${t.cancellationHash} is null and ${t.cancelledAt} is null) or (${t.state}='cancelled' and ${t.cancellationRecord} is not null and ${t.cancellationHash} is not null and ${t.cancelledAt} is not null)`,
+      sql`(${t.state} in ('draft','confirmed') and ${t.cancellationRecord} is null and ${t.cancellationHash} is null and ${t.cancelledAt} is null) or (${t.state}='cancelled' and ${t.cancellationRecord} is not null and ${t.cancellationHash} is not null and ${t.cancelledAt} is not null)`,
     ),
     check(
       'adult_removal_cases_hash_ck',
@@ -175,6 +175,45 @@ export const adultRemovalCases = auth.table(
     check(
       'adult_removal_cases_payload_ck',
       sql`(${t.scopeSnapshot} is not null and ${t.payloadPurgedAt} is null and ${t.payloadPurgeOperationId} is null and ${t.payloadPurgeReason} is null) or (${t.scopeSnapshot} is null and ${t.payloadPurgedAt} is not null and isfinite(${t.payloadPurgedAt}) and ${t.payloadPurgedAt}>=${t.expiresAt} and ${t.payloadPurgeOperationId} is not null and ${t.payloadPurgeReason} is not null and ${t.payloadPurgeReason}='retention')`,
+    ),
+  ],
+)
+
+/** Immutable adult-only purpose/fence. No user FK; survives physical identity removal. */
+export const adultRemovalOperations = auth.table(
+  'adult_removal_operations',
+  {
+    id: uuid('id').primaryKey(),
+    caseId: uuid('case_id').notNull(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    captureHash: text('capture_hash').notNull(),
+    scopeHash: text('scope_hash').notNull(),
+    requestHash: text('request_hash').notNull(),
+    purposeHash: text('purpose_hash').notNull(),
+    confirmationRecord: jsonb('confirmation_record')
+      .$type<
+        import('@sistemazero/core/account-removal/confirmation').AdultRemovalConfirmationRecord
+      >()
+      .notNull(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'adult_removal_operations_case_fk',
+      columns: [t.caseId],
+      foreignColumns: [adultRemovalCases.id],
+    }).onDelete('restrict'),
+    uniqueIndex('adult_removal_operations_case_uq').on(t.caseId),
+    uniqueIndex('adult_removal_operations_target_uq').on(t.targetAccountId),
+    check('adult_removal_operations_target_ck', sql`${t.targetAccountId} <> ${t.actorId}`),
+    check(
+      'adult_removal_operations_hash_ck',
+      sql`${t.captureHash} ~ '^[a-f0-9]{64}$' and ${t.scopeHash} ~ '^[a-f0-9]{64}$' and ${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.purposeHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'adult_removal_operations_record_ck',
+      sql`jsonb_typeof(${t.confirmationRecord})='object' and isfinite(${t.confirmedAt})`,
     ),
   ],
 )
@@ -1955,6 +1994,7 @@ export const schema = {
   accountDeletionPreparations,
   userDeletionReceipts,
   adultRemovalCases,
+  adultRemovalOperations,
   refreshTokenFamilies,
   refreshTokens,
   passwordResetTokens,

@@ -25,6 +25,7 @@ export async function withAdultRemovalCaseAdministrator<T>(
     tx: AdultRemovalCaseTransaction,
     context: {
       assertCurrent: () => number
+      restrictUntil: (validUntil: number) => Promise<void>
       acceptance: (purpose: AdultRemovalCaseAcceptance['purpose']) => AdultRemovalCaseAcceptance
     },
   ) => Promise<T>,
@@ -83,6 +84,12 @@ export async function withAdultRemovalCaseAdministrator<T>(
         await tx.execute(
           sql`select set_config('statement_timeout',${`${Math.max(1, deadline - assertCurrent())}ms`},true)`,
         )
+        const restrictUntil = async (validUntil: number) => {
+          deadline = Math.min(deadline, validUntil)
+          await tx.execute(
+            sql`select set_config('statement_timeout',${`${Math.max(1, deadline - assertCurrent())}ms`},true)`,
+          )
+        }
         const acceptance = (purpose: AdultRemovalCaseAcceptance['purpose']) =>
             AdultRemovalCaseAcceptanceSchema.parse({
               purpose,
@@ -93,7 +100,7 @@ export async function withAdultRemovalCaseAdministrator<T>(
               checkedAt: new Date(started).toISOString(),
               validUntil: new Date(deadline).toISOString(),
             }),
-          result = await work(tx, { assertCurrent, acceptance })
+          result = await work(tx, { assertCurrent, restrictUntil, acceptance })
         assertCurrent()
         return result
       },

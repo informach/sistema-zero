@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/auth/tests/db/family-identity.test.ts
 line: 591
 severity: medium
@@ -19,5 +19,7 @@ inspecionar o DTO conserva o contrato runtime e elimina casts.
 
 - Decision: VALID
 - Notes: Corrigido localmente com schema real; HTTP139/556 e SQL232/1188 verdes.
-  Pendente confirmação do check remoto corrigido. Log preservado em
+  Correção confirmada no check de identidade46684401683/acc4f863e; as quatro
+  lanes de tipos passaram, assim como SQL46684401044 e interfaces46684400778.
+  Log original preservado em
   adult-removal-preflight-types-identity.log na pasta de evidências da execução.

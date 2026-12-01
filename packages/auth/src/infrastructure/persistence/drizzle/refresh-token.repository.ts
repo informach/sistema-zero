@@ -1,14 +1,21 @@
 import { sameKidsSession } from '@sistemazero/core/security'
-import { and, eq, exists, gt, inArray, isNotNull, isNull, lt, notExists } from 'drizzle-orm'
+import { and, eq, exists, gt, inArray, isNotNull, isNull, lt, notExists, sql } from 'drizzle-orm'
 import type { CreateAuditLogInput } from '../../../domain/ports/audit-log-repository.port'
 import type {
   CreateRefreshTokenInput,
   RefreshTokenRecord,
   RefreshTokenRepository,
 } from '../../../domain/ports/refresh-token-repository.port'
+import { activeAccountPredicate } from './account-deletion-state'
 import { auditLogInsertValues } from './audit-log.repository'
 import type { Database } from './db'
-import { auditLogs, refreshTokenFamilies, refreshTokens } from './schema'
+import {
+  auditLogs,
+  refreshTokenFamilies,
+  refreshTokens,
+  userDeletionReceipts,
+  users,
+} from './schema'
 
 type RefreshRow = typeof refreshTokens.$inferSelect
 type RefreshFamilyRow = typeof refreshTokenFamilies.$inferSelect
@@ -26,6 +33,27 @@ export class DrizzleRefreshTokenRepository implements RefreshTokenRepository {
 
   async create(input: CreateRefreshTokenInput): Promise<boolean> {
     return this.db.transaction(async (tx) => {
+      // Serialize issuance with account removal. A previously read aggregate is not current authority.
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${input.userId}`},0))`,
+      )
+      const [account] = await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(
+          and(
+            eq(users.id, input.userId),
+            activeAccountPredicate(),
+            notExists(
+              tx
+                .select({ id: userDeletionReceipts.userId })
+                .from(userDeletionReceipts)
+                .where(eq(userDeletionReceipts.userId, users.id)),
+            ),
+          ),
+        )
+        .for('share')
+      if (!account) return false
       await tx
         .insert(refreshTokenFamilies)
         .values({
