@@ -1395,6 +1395,7 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
+    ...commerceFulfillmentHttpDeps({ db, clock, env }),
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN
         ? {
@@ -1953,6 +1954,7 @@ import { GalleryDeliveryService } from './application/learning/gallery-delivery.
 import { PlatformActionService } from './application/learning/platform-action.service'
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import { ProfilePreferencesService } from './application/profile-preferences/profile-preferences.service'
+import { commerceFulfillmentHttpDeps } from './commerce.composition'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleProfilePreferencesRepository } from './infrastructure/persistence/drizzle/profile-preferences.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'
