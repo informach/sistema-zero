@@ -1,4 +1,5 @@
-import ts from './code/node_modules/typescript/lib/typescript.js'
+import { createRequire } from 'node:module'
+const ts = createRequire(new URL('./code/packages/core/package.json', import.meta.url))('typescript')
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
