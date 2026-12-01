@@ -108,11 +108,13 @@ Helpers chamam geradores/parsers reais e recusam diagnóstico inesperado; não n
 
 ## MP-30 · Catálogo e codecs Python completos
 
+**Estado:** catálogo, codecs, ida e volta e revisão implementados em `55a06f69d` a `f6a80393c`, na branch `feat/multiplayer-python-mp30`. Não concluída: falta a MP-22 (aprovação dos blocos e release que declara o complemento), o aceite da MP-29, a suíte completa e o typecheck. Errata do exemplo abaixo: a chamada é `sz.request_action(...)` (bloco `sz_py_multiplayer_request_action`); `sz.multiplayer.send_action` e o alias de import são recusados pelo compilador e ficam como código. Ver [evidências MP-30](../../../qa/multiplayer/MP-30.md).
+
 **Depende de:** MP-08, MP-22, MP-29. **Produz:** PythonBlockCodec e módulo autoral de multiplayer com equivalência de IR.
 
 **Arquivos:** criar `packages/studio/src/python/blocks/multiplayerCodec.ts`, `multiplayerCodec.test.ts`; modificar `python/blocks/{contract,catalog,apiCallCodec,codecIndex,structuralCodec,syntaxCatalog}.ts`, `python/language/types.ts`, `python/extensions/{catalog,operations}.ts`, `runtime/python/canvasExtensionContract.ts`.
 
-- [ ] Testar que codec genérico não absorve chamada multiplayer:
+- [x] Testar que codec genérico não absorve chamada multiplayer:
 
 ```ts
 test('a chamada fornecida retorna ao bloco específico', () => {
@@ -123,9 +125,9 @@ test('a chamada fornecida retorna ao bloco específico', () => {
 ```
 
 Helper usa provider/parser real da linguagem e alias de import declarado no fixture; testar também `import ... as ...` e chamada qualificada.
-- [ ] Rodar runner Studio; adicionar ownership de blocos para o complemento, ordem de codecs antes dos genéricos e catálogo de assinaturas/tipos. Não inventar um `python/blocks/generator.ts` que não faz parte desta arquitetura.
+- [x] Rodar runner Studio; adicionar ownership de blocos para o complemento, ordem de codecs antes dos genéricos e catálogo de assinaturas/tipos. Não inventar um `python/blocks/generator.ts` que não faz parte desta arquitetura.
 - [ ] Implementar as mesmas primitivas de regra e apresentação das categorias JS, source maps e mensagens Python. Instalação exige um dos cinco motores compatíveis e respeita composição única; importação sem adapter não perde nós.
-- [ ] Rodar catálogo/roundtrip/compilador e lint Python; comparar artefatos semânticos entre linguagens. Gerar fontes Python pelo gerador dono, conferir diff e checks. Registrar MP-30 e comitar.
+- [x] Rodar catálogo/roundtrip/compilador e lint Python; comparar artefatos semânticos entre linguagens. Gerar fontes Python pelo gerador dono, conferir diff e checks. Registrar MP-30 e comitar.
 
 ## MP-31 · Formato do projeto e publicação imutável
 
