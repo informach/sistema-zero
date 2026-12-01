@@ -2,6 +2,16 @@
 
 ## Diretriz atual: execução sequencial
 
+**7459f850f publicado; CIglobaled367 bloqueado no deploy por drift de configuração.**
+46530856511 concluiu código semfalhas e falhou antesapply/deploy: plano propôs
+variable.delete Members.STUDIO_GALLERY_STORAGE_BASE_URL/STUDIO_LESSON_MODEL_STORAGE_BASE_URL.
+LeituraconfigsomenteNOMES confirmou ambasstaging/prod; nenhumvalorimpresso.
+RuntimeSSHstagingantigo não contém ambas; produção contém: nãoconfundirconfigcom
+containerantigo. WIPfixpreservaambasemcommon .railway/variables, semalterarvalores
+ouguard. Testesgate10/57+Biomepassaram. Commitfixisolado e depoisplanoREALreadonly
+comCLI5.62.1/árvorecommitada, semapply/redeploy/bypass. Runbookdiagnostico-configuracao-storage.md.
+7459WIPageanteriorjápublicado;0043continuaimutável. P1-02ativa, sóP1-01fechada.
+
 **62bb1433b publicado; WIP seguinte integra declaração etária real.** Corecomando
 exige ageDeclaration separada. Helper initial-profile-age-declaration usa política
 educational_access/profile publicada/hash/métododeclared_age reais e lockcompartilhado;

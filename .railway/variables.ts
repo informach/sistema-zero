@@ -362,6 +362,10 @@ const common: Record<string, string[]> = {
     'STUDIO_AI_CALLBACK_ORIGINS',
     'STUDIO_AUTHORING_POLICY_JSON',
     'STUDIO_AUTHORING_POLICY_SHA256',
+    // Já cadastradas no Railway: preservar valores e referências de armazenamento.
+    // A limpeza de configuração histórica é uma operação explícita, fora do deploy.
+    'STUDIO_GALLERY_STORAGE_BASE_URL',
+    'STUDIO_LESSON_MODEL_STORAGE_BASE_URL',
     'STUDIO_RUNTIME_HOSTS_JSON',
     'STUDIO_PYTHON_RUNTIME_URL',
     'STUDIO_PYTHON_RUNTIME_TOKEN',
