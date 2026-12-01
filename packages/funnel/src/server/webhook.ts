@@ -10,7 +10,10 @@ import {
 import type { FunnelRepo, Lead } from '../db/repo'
 import { json, jsonError } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'
-import type { AcceptedPaymentNotice } from './accepted-purchase-delivery'
+import type {
+  AcceptedPaymentNotice,
+  AcceptedPurchaseDeliveryAuthority,
+} from './accepted-purchase-delivery'
 import { FulfillmentRetryError } from './fulfillment'
 import { GrantRetryError } from './members-grant'
 import { paymentApprovedAt } from './payment-approved-at'
@@ -23,7 +26,10 @@ export interface WebhookDeps {
   internalToken: string
   /** Financial owner attested by the authenticated Gateway, not the Funnel edge consumer. */
   expectedConsumerId?: string
-  deliverAcceptedPurchase?: (notice: AcceptedPaymentNotice) => Promise<void>
+  deliverAcceptedPurchase?: (
+    notice: AcceptedPaymentNotice,
+    authority: AcceptedPurchaseDeliveryAuthority,
+  ) => Promise<void>
   /** Registra o comprador no IdP após confirmar o pagamento. */
   fulfill: (lead: Lead) => Promise<void>
   /** Registra o uso do cupom (best-effort) na confirmação. Opcional (no-op em testes). */
@@ -142,10 +148,13 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
           if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, recovered.paymentId)
           return json({ ok: true, accessReviewRequired: true })
         }
-        await deps.deliverAcceptedPurchase({
-          ...recovered,
-          ...(access?.kind === 'VERIFIED_PERIOD' ? { billingPeriod: access.period } : {}),
-        })
+        await deps.deliverAcceptedPurchase(
+          {
+            ...recovered,
+            ...(access?.kind === 'VERIFIED_PERIOD' ? { billingPeriod: access.period } : {}),
+          },
+          { expectedConsumerId: deps.expectedConsumerId },
+        )
         if (recovered.isInitialPayment && deps.redeemCoupon)
           await deps.redeemCoupon(
             await deps.repo.couponForPayment(recovered.paymentId),

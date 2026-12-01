@@ -21,6 +21,16 @@ O consumidor financeiro esperado vem do contexto atestado pelo Gateway, nunca de
 
 ## Orçamentos e implantação futura
 
+## Checkpoint em andamento do bloco 3
+
+O webhook do contrato aceito já consulta a fonte antes de Auth e outra vez depois, confere novamente o comprador/contrato e transporta o recibo comercial com a referência atual. O recibo de entrega tem limite de 72 KiB, sem observação de 2 MiB ou consumidor escolhido no corpo. A assinatura inclui o evento da fonte no delivery id. Revisão e testes em `MP-13-webhook-da-primeira-entrega.md`. Esse checkpoint não fecha o bloco 3.
+
+Antes de fechar: aplicar a mesma entrada às confirmações síncronas e ao polling, completar a atestação do consumidor no contexto de resposta do Gateway/Payments e conferir uma notificação de ciclo posterior chegando antes da captura inicial. Não promover o primeiro aviso a prova da captura inicial nem interpretar `lastChargeId`, ordem de array, contador ou parcela como esse papel sem contrato nativo qualificado. A borda é dependência necessária dos caminhos sem o header do webhook; não copiar `reference.consumerId` para inventar contexto.
+
+Na pesquisa de 01/12, a [documentação primária de assinatura da Efí](https://dev.efipay.com.br/docs/api-cobrancas/assinatura/) apresenta a cobrança na resposta de criação. O campo `parcel` é descrito como quantidade de parcelas, não sendo adotado aqui como ordinal de recorrência. A recuperação do papel inicial ainda precisa ser comprovada antes do aceite.
+
+## Orçamentos e implantação futura
+
 Transmitir somente referência pequena e oferta comercial limitada ao conceder; a observação de até 2 MiB continua no transporte privado já limitado. O teto da rota precisa comportar o recibo original válido inteiro, sem aceitar truncamento ou normalização parcial. O lease de cada observação cobre seus próprios locks/commit; uma leitura nova é um RPC novo, nunca a troca do relógio de uma prova antiga.
 
 Readers compatíveis, migrations privadas necessárias e produtores completos devem ser publicados em ordem. Não promover o lote parcial. Não pressupor que um teste de armazenamento da conta substitui Auth, nem que a matriz nativa até Members já exercitou o consumidor público.

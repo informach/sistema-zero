@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import type { FinancialPurchaseDelivery } from '@sistemazero/core/commerce'
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
 import {
   CODE_PLAN_ELIGIBILITY_TIMEOUT_MS,
@@ -7,6 +8,8 @@ import {
   PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS,
   PLAN_CHANGE_CANCEL_TIMEOUT_MS,
 } from '../../src/lib/gateway-client'
+import { createPurchasedOfferSnapshot } from '../../src/server/purchased-offer-snapshot'
+import { fakePurchaseFulfillment } from '../fakes/purchase-fulfillment'
 
 const SECRET = 'segredo-de-borda-do-funil'
 
@@ -277,6 +280,96 @@ describe('createGatewayClient (assinatura HMAC de borda)', () => {
         toleranceSeconds: 300,
       }).valid,
     ).toBe(true)
+  })
+
+  test('grant financeiro assina o recibo completo e deduplica por pagamento e evento real da fonte', async () => {
+    const requests: Request[] = [],
+      fulfillment = fakePurchaseFulfillment('financial-delivery'),
+      paymentId = crypto.randomUUID(),
+      accountId = crypto.randomUUID(),
+      firstEvent = crypto.randomUUID(),
+      nextEvent = crypto.randomUUID(),
+      commercial = createPurchasedOfferSnapshot(
+        {
+          purchaseFulfillment: fulfillment,
+          offerId: fulfillment.offerId,
+          offerSlug: fulfillment.offerSlug,
+          amountInCents: 9700,
+          listPriceCents: 9700,
+          discountCents: 0,
+          couponCode: null,
+          currency: 'BRL',
+          guaranteeDays: 7,
+          pricingMode: 'one_time',
+          billingIntervalMonths: null,
+          accessMode: 'fixed',
+          accessDurationValue: 6,
+          accessDurationUnit: 'months',
+        },
+        { termsVersion: 'original-financial-delivery' },
+      ),
+      financial: FinancialPurchaseDelivery = {
+        version: 1,
+        contractId: crypto.randomUUID(),
+        initialPaymentId: paymentId,
+        commercial,
+        reference: {
+          version: 1,
+          eventId: firstEvent,
+          source: { kind: 'payment', id: paymentId },
+          consumerId: 'actual-money-owner',
+          sourceVersion: 1,
+          snapshotHash: 'a'.repeat(64),
+        },
+      }
+    const fetchImpl: typeof fetch = Object.assign(
+      async (input: string | URL | Request, init?: RequestInit) => {
+        requests.push(new Request(input, init))
+        return Response.json({ ok: true })
+      },
+      { preconnect: () => {} },
+    )
+    const gw = createGatewayClient({
+      baseUrl: 'https://gateway.example',
+      consumerId: 'funnel',
+      hmacSecret: SECRET,
+      fetchImpl,
+    })
+    for (const eventId of [firstEvent, firstEvent, nextEvent])
+      await gw.grantMembersAccess({
+        userId: accountId,
+        paymentId,
+        offerRef: commercial.offerSlug,
+        financialPurchase: { ...financial, reference: { ...financial.reference, eventId } },
+      })
+    const ids = requests.map((request) => request.headers.get('x-delivery-id'))
+    expect(ids).toEqual([
+      `grant:${paymentId}:${firstEvent}`,
+      `grant:${paymentId}:${firstEvent}`,
+      `grant:${paymentId}:${nextEvent}`,
+    ])
+    for (const request of requests) {
+      const body = await request.text(),
+        deliveryId = request.headers.get('x-delivery-id')!
+      expect(JSON.parse(body).financialPurchase.commercial).toEqual(commercial)
+      expect(JSON.parse(body).financialPurchase.reference.consumerId).toBe('actual-money-owner')
+      expect(request.headers.get('x-consumer-id')).toBe('funnel')
+      const check = (id: string) =>
+        verifyHmacSignature({
+          secret: SECRET,
+          body: canonicalHmacMessage({
+            method: 'POST',
+            path: '/members/webhooks/grant',
+            deliveryId: id,
+            body,
+          }),
+          signatureHeader: request.headers.get('x-signature')!,
+          nowSeconds: Math.floor(Date.now() / 1000),
+          toleranceSeconds: 300,
+        }).valid
+      expect(check(deliveryId)).toBe(true)
+      expect(check(`grant:${paymentId}`)).toBe(false)
+    }
   })
 })
 

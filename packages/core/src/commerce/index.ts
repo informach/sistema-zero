@@ -2,6 +2,12 @@ import { z } from 'zod'
 import { MAX_EXTRA_PROFILES_PER_ACCOUNT } from '../family-plan'
 import { OFFER_MAX_EXTRA_PROFILES } from './limits'
 
+export type { FinancialPurchaseDelivery } from './financial-purchase-delivery'
+export {
+  FINANCIAL_PURCHASE_DELIVERY_MAX_BYTES,
+  FinancialPurchaseDeliverySchema,
+} from './financial-purchase-delivery'
+
 export type {
   FinancialSourceFacts,
   FinancialSourceLookupRequest,

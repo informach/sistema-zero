@@ -1,9 +1,16 @@
 import { randomBytes } from 'node:crypto'
-import { type BillingPeriod, readBillingPeriod } from '@sistemazero/core/billing'
+import type { BillingPeriod } from '@sistemazero/core/billing'
+import {
+  FinancialPurchaseDeliverySchema,
+  PurchasedFinancialCaptureConflictError,
+  verifyPurchasedFinancialCapture,
+} from '@sistemazero/core/commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import type { FunnelRepo, Lead } from '../db/repo'
 import type { GatewayClient, GrantMembersInput } from '../lib/gateway-client'
+import type { StoredAcceptedPurchase } from './accepted-purchase'
+import { AcceptedPurchaseConflictError } from './accepted-purchase'
 import { normalizePhone, splitName } from './fulfillment'
 import { PurchasePaymentRecoveryError } from './purchase-payment-recovery'
 
@@ -14,17 +21,66 @@ export interface AcceptedPaymentNotice {
   paidAt: string
   billingPeriod?: BillingPeriod
 }
+/** Owning financial principal attested by the authenticated Gateway, never a notice/body field. */
+export interface AcceptedPurchaseDeliveryAuthority {
+  expectedConsumerId?: string
+}
 const buyerResponse = z.object({ userId: IdentityUuidSchema, created: z.boolean() })
 
 /** This path has per-contract ownership and receipts; mutable lead pointers are only a UI mirror. */
 export function makeAcceptedPurchaseDelivery(deps: {
   repo: FunnelRepo
-  gateway: Pick<GatewayClient, 'ensureBuyer' | 'grantMembersAccess'>
+  gateway: Pick<GatewayClient, 'ensureBuyer' | 'grantMembersAccess' | 'readCurrentFinancialSource'>
+  clock?: () => Date
   afterGrant?: (lead: Lead) => Promise<void>
   sendWelcome?: (lead: Lead) => Promise<void>
   log?: (message: string, meta?: Record<string, unknown>) => void
 }) {
-  return async (notice: AcceptedPaymentNotice) => {
+  const clock = deps.clock ?? (() => new Date())
+  async function qualify(
+    stored: StoredAcceptedPurchase,
+    notice: AcceptedPaymentNotice,
+    expectedConsumerId: string,
+  ) {
+    const source =
+      stored.kind === 'subscription'
+        ? { kind: 'subscription' as const, id: stored.subscriptionId }
+        : { kind: 'payment' as const, id: stored.paymentId }
+    if (!source.id || !stored.paymentId) throw new PurchasePaymentRecoveryError(409)
+    try {
+      const response = await deps.gateway.readCurrentFinancialSource({
+        source: { kind: source.kind, id: source.id },
+      })
+      if (response.status !== 200) throw new PurchasePaymentRecoveryError(503)
+      const proof = await verifyPurchasedFinancialCapture(response.body, {
+        source: { kind: source.kind, id: source.id },
+        expectedConsumerId,
+        purchaseContractId: stored.id,
+        initialPaymentId: stored.paymentId,
+        paymentId: notice.paymentId,
+        commercial: stored.context.offerSnapshot,
+        clock,
+      })
+      if (proof.assessment.kind !== 'PAID') throw new PurchasePaymentRecoveryError(503)
+      return {
+        reference: proof.observation.reference,
+        paidAt: proof.assessment.paidAt,
+        period: proof.assessment.billingPeriod,
+      }
+    } catch (error) {
+      if (error instanceof PurchasePaymentRecoveryError) throw error
+      throw new PurchasePaymentRecoveryError(
+        error instanceof PurchasedFinancialCaptureConflictError ? 409 : 502,
+      )
+    }
+  }
+  return async (notice: AcceptedPaymentNotice, authority: AcceptedPurchaseDeliveryAuthority) => {
+    notice = {
+      ...notice,
+      billingPeriod: notice.billingPeriod ? { ...notice.billingPeriod } : undefined,
+    }
+    const expectedConsumerId = authority?.expectedConsumerId
+    if (!expectedConsumerId) throw new PurchasePaymentRecoveryError(503)
     let stored = await deps.repo.acceptedPurchase(notice.contractId)
     if (
       !stored?.paymentId ||
@@ -33,16 +89,9 @@ export function makeAcceptedPurchaseDelivery(deps: {
         : notice.subscriptionId !== null || stored.paymentId !== notice.paymentId)
     )
       throw new PurchasePaymentRecoveryError(409)
-    const snapshot = stored.context.offerSnapshot
-    // New subscription contracts only consume a period confirmed by Payments.
-    let period: BillingPeriod | null = null
-    if (notice.subscriptionId) {
-      try {
-        period = readBillingPeriod(notice.billingPeriod)
-      } catch {
-        throw new PurchasePaymentRecoveryError(502)
-      }
-    }
+    const snapshot = stored.context.offerSnapshot,
+      originalContextHash = stored.contextHash
+    await qualify(stored, notice, expectedConsumerId)
     if (!stored.buyer) {
       const email = stored.context.email
       if (!email) throw new PurchasePaymentRecoveryError(502)
@@ -58,18 +107,44 @@ export function makeAcceptedPurchaseDelivery(deps: {
       const buyer = buyerResponse.safeParse(response.body)
       if (![200, 201].includes(response.status) || !buyer.success)
         throw new PurchasePaymentRecoveryError(502)
-      stored = await deps.repo.bindAcceptedPurchaseBuyer({
-        id: stored.id,
-        accountId: buyer.data.userId,
-        created: buyer.data.created,
-      })
+      try {
+        stored = await deps.repo.bindAcceptedPurchaseBuyer({
+          id: stored.id,
+          accountId: buyer.data.userId,
+          created: buyer.data.created,
+        })
+      } catch (error) {
+        if (error instanceof AcceptedPurchaseConflictError)
+          throw new PurchasePaymentRecoveryError(409)
+        throw error
+      }
     }
     const buyer = stored.buyer
     if (!buyer) throw new PurchasePaymentRecoveryError(502)
+    // Auth and buyer binding have finished, outside SQL. Do not re-use the pre-Auth observation.
+    const current = await deps.repo.acceptedPurchase(stored.id)
+    if (
+      !current ||
+      current.contextHash !== originalContextHash ||
+      current.paymentId !== stored.paymentId ||
+      current.subscriptionId !== stored.subscriptionId ||
+      current.buyer?.accountId !== buyer.accountId
+    )
+      throw new PurchasePaymentRecoveryError(409)
+    stored = current
+    const proof = await qualify(stored, notice, expectedConsumerId),
+      period = proof.period
     const grant: GrantMembersInput = {
       userId: buyer.accountId,
       paymentId: notice.paymentId,
-      paidAt: notice.paidAt,
+      paidAt: proof.paidAt,
+      financialPurchase: FinancialPurchaseDeliverySchema.parse({
+        version: 1,
+        contractId: stored.id,
+        initialPaymentId: stored.paymentId,
+        reference: proof.reference,
+        commercial: snapshot,
+      }),
       offerRef: snapshot.offerSlug,
       purchaseFulfillment: snapshot.purchaseFulfillment,
       purchaseTermsVersion: snapshot.termsVersion,
@@ -105,7 +180,7 @@ export function makeAcceptedPurchaseDelivery(deps: {
       paymentId: notice.paymentId,
       subscriptionId: notice.subscriptionId,
       subscriptionIntervalMonths: snapshot.billingIntervalMonths,
-      paidAt: new Date(notice.paidAt),
+      paidAt: new Date(proof.paidAt),
       buyerUserId: buyer.accountId,
       buyerIsNew: buyer.created,
       buyerRegisteredAt: buyer.registeredAt,
@@ -128,7 +203,7 @@ export function makeAcceptedPurchaseDelivery(deps: {
         document: contextLead.document,
         offerRef: contextLead.offerRef,
       })
-      const newlyPaid = await deps.repo.markPaid(lead.id, new Date(notice.paidAt), notice.paymentId)
+      const newlyPaid = await deps.repo.markPaid(lead.id, new Date(proof.paidAt), notice.paymentId)
       if (newlyPaid) await deps.repo.insertEvent(lead.id, 'pagamento_confirmado', 'webhook')
       await deps.repo.setBuyerRegistration(
         lead.id,

@@ -162,6 +162,8 @@ export interface SendMessageInput {
 
 /** Corpo de `POST /members/webhooks/grant` (gateway → @sistemazero/members). */
 export interface GrantMembersInput {
+  /** Original commercial receipt and fresh current pointer; Members must recheck its authority. */
+  financialPurchase?: import('@sistemazero/core/commerce').FinancialPurchaseDelivery
   purchaseFulfillment?: import('@sistemazero/core/commerce').PurchaseFulfillmentSnapshot
   purchaseTermsVersion?: string
   userId: string
@@ -581,7 +583,9 @@ export function createGatewayClient(opts: GatewayClientOptions) {
     async grantMembersAccess(input: GrantMembersInput): Promise<GatewayResult> {
       const rawBody = JSON.stringify(input)
       const path = '/members/webhooks/grant'
-      const deliveryId = `grant:${input.paymentId}`
+      const deliveryId = input.financialPurchase
+        ? `grant:${input.paymentId}:${input.financialPurchase.reference.eventId}`
+        : `grant:${input.paymentId}`
       return requestJson(
         `${opts.baseUrl}${path}`,
         {

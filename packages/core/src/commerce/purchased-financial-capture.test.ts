@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { FinancialPurchaseDeliverySchema } from './financial-purchase-delivery'
 import {
   captureFinancialSourceSnapshot,
   type FinancialSourceFacts,
@@ -363,4 +364,38 @@ test('verified future access periods retain their exact bounds without moving th
     paidAt: '2026-11-30T12:00:00.000Z',
     billingPeriod: period,
   })
+})
+
+test('the delivery transports only the strict original receipt/reference, without caller-owned authority or observation bodies', async () => {
+  const f = await fixture(),
+    observation = await f.observe(),
+    value = {
+      version: 1 as const,
+      contractId: f.input.purchaseContractId,
+      initialPaymentId: f.paymentId,
+      reference: observation.reference,
+      commercial: f.commercial,
+    }
+  const parsed = FinancialPurchaseDeliverySchema.parse(value)
+  expect(parsed).toEqual(value)
+  parsed.commercial.purchaseFulfillment.items[0]!.name = 'Changed clone'
+  expect(f.commercial.purchaseFulfillment.items[0]!.name).toBe('Estúdio')
+  for (const invalid of [
+    { ...value, expectedConsumerId: 'untrusted' },
+    { ...value, accountId: crypto.randomUUID() },
+    { ...value, observation },
+    { ...value, version: 2 },
+    { ...value, initialPaymentId: crypto.randomUUID() },
+    { ...value, commercial: { ...value.commercial, version: 1 } },
+    { ...value, commercial: {} },
+    {
+      ...value,
+      reference: {
+        ...value.reference,
+        source: { ...value.reference.source, kind: 'subscription' },
+      },
+    },
+    { ...value, commercial: { ...value.commercial, couponCode: 'é'.repeat(40000) } },
+  ])
+    expect(FinancialPurchaseDeliverySchema.safeParse(invalid).success).toBe(false)
 })
