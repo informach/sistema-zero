@@ -1,0 +1,57 @@
+{
+  "name": "Quarto — regressão do avatar e assinatura",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/morada-shell-final-20261201"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "jobs": {
+    "test": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 12,
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "path": "operator",
+            "sparse-checkout": "ops/morada-cors"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "63db485727d292951e28558aabe705788960b3ce",
+            "path": "code"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/download-artifact@v4",
+          "with": {
+            "name": "qualified-cors-scenes-46761450174",
+            "path": "qualified",
+            "run-id": 46761450174,
+            "github-token": "${{ secrets.GITHUB_TOKEN }}"
+          }
+        },
+        {
+          "name": "Conferir a correção exata do endereço e o assinador real",
+          "run": "git apply ../qualified/qualified.patch\ngit apply ../operator/ops/morada-cors/last-shell.patch\nbun install --frozen-lockfile\nbun --no-env-file test --cwd packages/member-shell tests/cosmetics-skin.test.tsx tests/r2-presign.test.ts\nbun x --no-install biome ci packages/member-shell/tests/cosmetics-skin.test.tsx",
+          "working-directory": "code"
+        }
+      ]
+    }
+  }
+}
