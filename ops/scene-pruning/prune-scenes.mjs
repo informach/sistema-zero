@@ -7,7 +7,6 @@ import { join } from 'node:path'
 const root = process.cwd()
 const policy = JSON.parse(readFileSync(join(root, 'docs/qa/scene-cleanup-20261201/usage-policy.json')))
 const retired = new Set(policy.removedScenes)
-const kept = new Set([...policy.manifestScenes, ...policy.protectedIds ?? []])
 const quiz = new Set(policy.removedQuizScenes)
 const report = []
 const files = []
@@ -67,11 +66,11 @@ for (const path of files) {
   function visit(n) {
     if (ts.isCallExpression(n) && /(?:^|\.)test$|(?:^|\.)describe$/.test(text(n.expression)) && ts.isExpressionStatement(n.parent)) {
       const title = n.arguments[0]
-      const byTitle = ts.isStringLiteral(title) && [...retired].some(id => title.text.startsWith(id + ':'))
+      const byTitle = title && ts.isStringLiteral(title) && [...retired].some(id => title.text.startsWith(id + ':'))
       const subjects = new Set()
       function collect(c) {
         if (ts.isPropertyAssignment(c) && text(c.name) === 'scene' && ts.isStringLiteral(c.initializer)) subjects.add(c.initializer.text)
-        if (ts.isCallExpression(c) && /^(rodar|openScene|initialScene|sceneModel|sceneReadout|sceneSituation|sceneGoals|scenePrediction|sceneCheckpoint|playsOut|isSceneAction)$/.test(text(c.expression)) && ts.isStringLiteral(c.arguments[0])) subjects.add(c.arguments[0].text)
+        if (ts.isCallExpression(c) && /^(rodar|openScene|initialScene|sceneModel|sceneReadout|sceneSituation|sceneGoals|scenePrediction|sceneCheckpoint|playsOut|isSceneAction)$/.test(text(c.expression)) && c.arguments[0] && ts.isStringLiteral(c.arguments[0])) subjects.add(c.arguments[0].text)
         ts.forEachChild(c, collect)
       }
       for (const arg of n.arguments.slice(1)) collect(arg)
