@@ -3,6 +3,10 @@ import type { LearningStorageContext } from '@sistemazero/core/learning-identity
 import { and, eq, sql } from 'drizzle-orm'
 import { QuizBlockNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import {
+  type LearningLessonPublication,
+  LearningLessonPublicationSchema,
+} from '../../../domain/learning/lesson-publication'
 import type {
   LearningQuizAttemptReceipt,
   LearningQuizAttemptRepository,
@@ -10,7 +14,11 @@ import type {
 } from '../../../domain/ports/learning-quiz-attempt-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
 import type { Database } from './db'
-import { withLearningLessonRead, withLearningLessonWrite } from './learning-lesson-context'
+import {
+  assertLearningLessonPublication,
+  withLearningLessonRead,
+  withLearningLessonWrite,
+} from './learning-lesson-context'
 import { readQuizSummaries, saveQuizAttempt } from './quiz-attempt-store'
 import { lessonBlocks, lessonEvidence, quizAttempts } from './schema'
 
@@ -29,8 +37,10 @@ export class DrizzleLearningQuizAttemptRepository implements LearningQuizAttempt
   async save(
     context: LearningStorageContext,
     input: SaveLearningQuizAttempt,
+    publication: LearningLessonPublication,
   ): Promise<LearningQuizAttemptReceipt> {
-    const command = structuredClone(input)
+    const command = structuredClone(input),
+      expected = LearningLessonPublicationSchema.parse(publication)
     if (
       !Number.isInteger(command.score) ||
       command.score < 0 ||
@@ -45,6 +55,7 @@ export class DrizzleLearningQuizAttemptRepository implements LearningQuizAttempt
       command.lessonId,
       this.clock,
       async (tx, owner, at, course) => {
+        await assertLearningLessonPublication(tx, command.lessonId, course, expected)
         const [block] = await tx
           .select()
           .from(lessonBlocks)

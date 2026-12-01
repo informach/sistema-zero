@@ -1,5 +1,6 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { QuizAnswers, QuizAttemptSummary } from '../course/quiz'
+import type { LearningLessonPublication } from '../learning/lesson-publication'
 
 /** Grade and retry policy are computed by the application from the server lesson. */
 export interface SaveLearningQuizAttempt {
@@ -22,6 +23,7 @@ export interface LearningQuizAttemptRepository {
   save(
     context: LearningStorageContext,
     input: SaveLearningQuizAttempt,
+    publication: LearningLessonPublication,
   ): Promise<LearningQuizAttemptReceipt>
   summarize(
     context: LearningStorageContext,

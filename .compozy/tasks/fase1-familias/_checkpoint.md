@@ -3,6 +3,23 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa: coordenador nativo de quizzes preparado, sem DI.**
+LearnerQuizService usa contexto/aula/pedido capturados, corrige no servidor e
+passa publicação obrigatória ao writer. Recibo aceito é reconhecido antes do
+cooldown; novo pedido bloqueado não recebe gabarito. Critério formativo conserva
+repetição imediata. Observação de previsão compartilha helper extraído do legado
+e não grava tentativa/evidência/conclusão. SQL 95/462, regressão quiz 93/376;
+revisão independente limpa, sem rodada vazia. Sem DDL, recompensa fictícia ou
+nonce público novo. Fonte, testes e documentação compõem este delta; DI antiga,
+Gateway e preferências LOCAL continuam fora.021001/P1-02 permanecem abertos.
+eb638c844 publicado: SQL7 GitHub46589797689 aprovado; tipos Members, identidade
+e financeiro46589797605 aprovados, interfaces ainda ativas na última consulta.
+Global ainda pending, atrás da execução anterior. Auth verifiedActor READY ainda
+não confirmado; não ativar consumidor por checks complementares apenas.
+Próximo: concluir coordenação de aula/retomada, curso e entregas; depois efeitos
+derivados, ferramentas, recados/jobs, remoção V2 e UX. P1-01 única concluída.
+
+
 **P1-02 ativa: pipeline nativo de atividades preparado, sem DI.**
 LearnerActivityService coordena leitura/navegação/save/tentativa com guardas
 de seção/bloco e contexto Auth capturado. activity-preparation compartilha a

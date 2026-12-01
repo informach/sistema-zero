@@ -85,7 +85,28 @@ do curso durante conclusão automática ou conferência de perfil. A versão pú
 exata da extração passou com 120 testes e 645 asserções de HTTP/domínio, incluindo
 as reautorizações Python. Review 025: um achado resolvido, nenhum pendente.
 
-### Integração pendente
+### Coordenação de quizzes
+
+`LearnerQuizService` usa a aula do servidor, as guardas de seção/bloco e a
+publicação capturada. Calcula a nota e o intervalo de repetição no servidor;
+nenhuma nota ou aprovação vem do cliente. O repositório confere o recibo aceito
+antes do cooldown, permitindo repetir uma reprovação cuja resposta se perdeu
+sem consumir uma segunda tentativa. Um novo pedido durante o intervalo é
+recusado. Quizzes que são critérios de uma seção autoral mantêm a repetição
+imediata prevista no fluxo existente.
+
+A observação de uma questão de previsão compartilha a regra do serviço antigo:
+devolve a correção, com `passed=false`, sem criar tentativa, evidência ou
+conclusão. O fluxo completo grava antes de devolver o gabarito e revalida a
+publicação sob locks. Retirar o curso durante a espera recusa o efeito inteiro.
+A recompensa é um efeito separado ainda pendente de integração; este serviço
+interno não simula seu pagamento nem substitui a resposta pública atual.
+
+SQL 95 testes/462 asserções e regressão de quizzes 93/376 passaram. Revisão
+independente sem novo achado; nenhuma rodada vazia criada. O nonce ainda precisa
+chegar do cliente na composição final. Não há nova migration ou DI neste delta.
+
+### Corte de consumidores ainda pendente
 
 Este recorte não encerra o achado 021001 no consumidor: o corte real ainda
 precisa integrar todos os leitores e escritores da aula, retirar os caminhos

@@ -163,6 +163,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_quiz_application_coordinator_prepared",
+          "documentation": "docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md",
+          "sql": "95pass/0fail/462asserts",
+          "legacyQuizRegression": "93pass/0fail/376asserts",
+          "review": "Independent read-only review clean; no new empty round",
+          "scope": "Captured context/content/request; server grading; accepted nonce before cooldown; formative section criteria preserve immediate retry; prediction observation uses a shared pure helper without recording attempts/evidence/completion. Native quiz persistence now requires publication snapshot and revalidates under locks before writing or returning answer feedback. No DI, migration, reward delivery or public client nonce integration yet;021001 and overallP102 remain open.",
+          "ci": "eb638 SQL7 success46589797689 and Members/identity/finance types success46589797605; interfaces still active at observation. Global still pending behind the current run. New quiz SHA requires fresh CI."
+        },
+        {
           "kind": "native_activity_pipeline_and_publication_snapshot_prepared",
           "documentation": "docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md",
           "sql": "91pass/0fail/436asserts",

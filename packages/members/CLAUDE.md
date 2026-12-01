@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: coordenação nativa de quizzes (01/12/2026, sem DI)
+
+LearnerQuizService mantém contexto/aula/pedido capturados e corrige no servidor.
+LearningQuizAttemptRepository exige publicação obrigatória, conferida sob locks
+antes de gravar/devolver gabarito. Recibo aceito antes de cooldown preserva
+reenvio da reprovação; novo pedido pode ser bloqueado. Critério formativo é só
+seção autoral, como a regra anterior. gradeQuizPrediction compartilha observação
+sem tentativa/evidência/conclusão, sempre passed=false. SQL 95/462 e legado
+quiz 93/376; revisão independente limpa. Sem DDL/DI/nonce público/recompensa.
+Guia conferencia-de-atividades-por-sujeito.md. Não fechar021001 ouP1-02.
+
+
 ## P1-02: atividades e snapshot de publicação (01/12/2026, sem DI)
 
 LearnerActivityService mantém contexto Auth nas guardas/efeitos de leitura,
