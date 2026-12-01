@@ -14,8 +14,26 @@ import { z } from 'zod'
 import source from './family-pricing.source.json'
 
 const positive = z.number().int().min(1).max(2_147_483_647)
-// Somente estes campos entram nos rascunhos familiares. Custos e regras B2B do
-// documento exportado ficam fora do read-model comercial consumido pela aplicação.
+const nonNegative = z.number().int().min(0).max(2_147_483_647)
+// Faixa marginal da fonte: `to: null` é a faixa aberta final.
+const seatBlock = z.object({
+  from: positive,
+  to: positive.nullable(),
+  monthly_cents_per_seat: CentsSchema,
+})
+const profileBlock = z.object({
+  from: positive,
+  to: positive.nullable(),
+  monthly_cents: CentsSchema,
+})
+const unitTier = z.object({ min_units: positive, monthly_cents: CentsSchema })
+const workshopFormat = z.object({
+  max_participants: positive,
+  unit_tiers: z.array(unitTier).min(1),
+  additional_block_cents: CentsSchema,
+})
+// Tudo o que é preço ou regra comercial é validado; custos internos ficam fora do read-model.
+// Uma única configuração alimenta ofertas familiares (publicáveis) e tabelas preparadas (F2+).
 export const FamilyPricingSourceSchema = z.object({
   sourcePath: z.string().min(1),
   sourceSha256: Sha256Schema,
@@ -31,6 +49,29 @@ export const FamilyPricingSourceSchema = z.object({
       free_tools_included: z.literal(true),
       libraries_included: z.literal(false),
     }),
+    partner_family_tiers: z
+      .array(
+        z.object({
+          min_paid_families: positive,
+          max_paid_families: positive.nullable(),
+          monthly_cents: CentsSchema,
+          six_month_cents: CentsSchema,
+        }),
+      )
+      .min(1),
+    new_partner_program_policy: z.literal('first_band_without_fabricating_paid_families'),
+    educational_flex: z.object({
+      monthly_cents_per_seat: CentsSchema,
+      school_min_seats: positive,
+      partner_min_seats: positive,
+      notice_days: nonNegative,
+    }),
+    educational_reserved: z.object({
+      term_months: positive,
+      min_seats: positive,
+      calculation: z.literal('graduated'),
+      marginal_blocks: z.array(seatBlock).min(1),
+    }),
     extra_profile: z.object({
       monthly_cents: CentsSchema,
       six_month_cents: CentsSchema,
@@ -42,14 +83,71 @@ export const FamilyPricingSourceSchema = z.object({
       family_profiles: positive,
       price_per_library: z.literal(true),
       scope: z.literal('all_current_and_new_published_during_term'),
+      institution_blocks: z.array(profileBlock).min(1),
     }),
     free_tools: z.object({
       monthly_cents_per_profile: CentsSchema,
       annual_cents_per_profile: CentsSchema,
+      institution_blocks: z.array(profileBlock).min(1),
     }),
     arquipelago: z.object({
       monthly_cents_per_profile: CentsSchema,
       annual_cents_per_profile: CentsSchema,
+      sponsor_blocks: z.array(profileBlock).min(1),
+    }),
+    institution_addon_annual_rule: z.object({
+      term_months: z.literal(12),
+      monthly_total_multiplier: positive,
+      auto_renew: z.literal(false),
+    }),
+    institution_monthly_addon_cancellation: z.object({
+      effective: z.literal('end_of_paid_period'),
+      extra_notice_days: nonNegative,
+    }),
+    institution_billing: z.object({
+      ordinary_cutoff_day: positive,
+      statement_day: positive,
+      ordinary_due_day: positive,
+      initial_due_days: positive,
+      initial_period: z.string().min(1),
+      terminal_period: z.string().min(1),
+      expansion: z.string().min(1),
+      timezone: z.literal('America/Sao_Paulo'),
+    }),
+    institution_workshops: z.object({
+      calculation: z.literal('graduated'),
+      participant_content_license_required: z.boolean(),
+      onsite_unit_tiers: z.array(unitTier).min(1),
+      online_formats: z.object({ guided_group: workshopFormat, classroom: workshopFormat }),
+      school_default_online_format: z.enum(['guided_group', 'classroom']),
+      included_occurrences_per_month: positive,
+      max_minutes_per_occurrence: positive,
+      concurrent_rooms_per_unit: positive,
+      educators_per_unit: positive,
+      onsite_participants: positive,
+      additional_occurrences_block: positive,
+      onsite_additional_block_cents: CentsSchema,
+      recording_included_by_default: z.boolean(),
+    }),
+    official_workshops: z.object({
+      online_seat_cents: CentsSchema,
+      online_min_paid: positive,
+      online_capacity: positive,
+      online_private_group_cents: CentsSchema,
+      onsite_seat_reference_cents: CentsSchema,
+      onsite_min_paid_reference: positive,
+      onsite_capacity: positive,
+      formation_deadline_hours: positive,
+      onsite_reference_condition: z.string().min(1),
+      continuation_days: positive,
+      consult_export_days: positive,
+    }),
+    official_workshop_cancellation: z.object({
+      guarantee_days: nonNegative,
+      before_start: z.string().min(1),
+      started_or_no_show: z.string().min(1),
+      provider_failure: z.string().min(1),
+      processing_target_business_days: positive,
     }),
   }),
 })

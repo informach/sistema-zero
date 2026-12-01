@@ -8,10 +8,14 @@ export function familyPricingGatewayRoutes(transforms: Route['transforms']): Rou
   return [
     ...[
       ['source', 'GET', 'source', 60],
+      ['prepared', 'GET', 'prepared', 60],
+      ['state', 'GET', 'state', 60],
       ['prepare', 'POST', 'prepare', 6],
       ['revision-create', 'POST', 'revisions', 30],
       ['revision-publish', 'POST', 'revisions/:id/publish', 30],
       ['revision-withdraw', 'POST', 'revisions/:id/withdraw', 30],
+      ['approval-create', 'POST', 'approvals', 30],
+      ['approval-revoke', 'POST', 'approvals/:id/revoke', 30],
     ].map<Route>(([id, method, path, limit]) => ({
       id: `catalog-family-price-${id}`,
       methods: [method === 'GET' ? 'GET' : 'POST'],

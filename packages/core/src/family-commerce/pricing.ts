@@ -11,23 +11,27 @@ const bandSchema = z.strictObject({
   unitPriceCents: CentsSchema,
 })
 
+/** Unidade cobrada: o mesmo enum vale para tabela, cotação e consumidores. */
+export const PriceUnitSchema = z.enum([
+  'family_contract',
+  'additional_profile',
+  'educational_seat',
+  'operational_unit',
+  'workshop_participation',
+  'game_profile',
+  'library_family_license',
+  'library_profile',
+  'free_tool_profile',
+])
+export type PriceUnit = z.infer<typeof PriceUnitSchema>
+
 export const PriceScheduleSchema = z
   .strictObject({
     id: IdentityUuidSchema,
     version: VersionSchema,
     currency: z.literal('BRL'),
     buyer: z.enum(['family', 'institution']),
-    unit: z.enum([
-      'family_contract',
-      'additional_profile',
-      'educational_seat',
-      'operational_unit',
-      'workshop_participation',
-      'game_profile',
-      'library_family_license',
-      'library_profile',
-      'free_tool_profile',
-    ]),
+    unit: PriceUnitSchema,
     calculation: z.enum(['fixed', 'volume', 'graduated']),
     minimumQuantity: positiveQuantity,
     bands: z.array(bandSchema.readonly()).min(1).max(100).readonly(),

@@ -18,6 +18,34 @@ export function familyPricingRoutes(deps: {
     },
     { additionalProperties: false },
   )
+  const profiles = t.Integer({ minimum: 0, maximum: 100000 })
+  // Cobertura vigente informada pelo checkout interno; o domínio revalida com o schema do Core.
+  const coverage = t.Object(
+    {
+      asOf: t.String({ minLength: 20, maxLength: 40 }),
+      activeFamilyPlan: t.Union([
+        t.Object(
+          { includesGame: t.Boolean(), includesFreeTools: t.Boolean() },
+          { additionalProperties: false },
+        ),
+        t.Null(),
+      ]),
+      admittedProfiles: profiles,
+      gameCoveredProfiles: profiles,
+      freeToolsCoveredProfiles: profiles,
+      libraries: t.Array(
+        t.Object(
+          {
+            library: t.Union([t.Literal('school'), t.Literal('autonomy_coexistence')]),
+            coveredProfiles: profiles,
+          },
+          { additionalProperties: false },
+        ),
+        { maxItems: 2 },
+      ),
+    },
+    { additionalProperties: false },
+  )
   const internal = (headers: Record<string, string | undefined>) => {
     if (!deps.internalToken?.trim()) throw new UnauthorizedError('Origem interna não configurada.')
     assertInternalCaller(headers['x-internal-token'], deps.internalToken)
@@ -44,6 +72,16 @@ export function familyPricingRoutes(deps: {
       operator(headers)
       set.headers['cache-control'] = 'private, no-store'
       return deps.service.source()
+    })
+    .get('/catalog/admin/family-prices/state', ({ headers, set }) => {
+      operator(headers)
+      set.headers['cache-control'] = 'private, no-store'
+      return deps.service.state()
+    })
+    .get('/catalog/admin/family-prices/prepared', ({ headers, set }) => {
+      operator(headers)
+      set.headers['cache-control'] = 'private, no-store'
+      return deps.service.prepared()
     })
     .post(
       '/catalog/admin/family-prices/prepare',
@@ -77,6 +115,43 @@ export function familyPricingRoutes(deps: {
             terms,
             guaranteeDays: t.Integer({ minimum: 0, maximum: 365 }),
           },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .post(
+      '/catalog/admin/family-prices/approvals',
+      ({ body, headers, set }) => {
+        const actorUserId = operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.registerApproval({ ...body, actorUserId })
+      },
+      {
+        body: t.Object(
+          {
+            approvalId: id,
+            kind: t.Union([t.Literal('pricing'), t.Literal('delivery_qualification')]),
+            scope: t.Union([t.Literal('homologation'), t.Literal('sale')]),
+            sourceSha256: t.String({ pattern: '^[a-f0-9]{64}$' }),
+            offerIds: t.Array(id, { minItems: 1, maxItems: 100 }),
+            documentUrl: t.String({ pattern: '^https://', maxLength: 2000 }),
+            documentSha256: t.String({ pattern: '^[a-f0-9]{64}$' }),
+          },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .post(
+      '/catalog/admin/family-prices/approvals/:id/revoke',
+      ({ body, headers, params, set }) => {
+        const actorUserId = operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.revokeApproval({ ...body, approvalId: params.id, actorUserId })
+      },
+      {
+        params: t.Object({ id }),
+        body: t.Object(
+          { reason: t.String({ minLength: 1, maxLength: 500 }) },
           { additionalProperties: false },
         ),
       },
@@ -139,6 +214,7 @@ export function familyPricingRoutes(deps: {
               ),
               { minItems: 1, maxItems: 100 },
             ),
+            coverage,
           },
           { additionalProperties: false },
         ),

@@ -18,7 +18,7 @@ import { ResolveOfferEntitlementsService } from '../../src/application/resolve-o
 import { UpdateOfferService } from '../../src/application/update-offer/update-offer.service'
 import { familyCatalogSourceView } from '../../src/domain/pricing/family-catalog'
 import type { ClaimFamilyQuote } from '../../src/domain/pricing/family-price-revision'
-import { buildFamilyPriceDrafts } from '../../src/domain/pricing/pricing-table'
+import { buildFamilyPriceDrafts, familyPricingSource } from '../../src/domain/pricing/pricing-table'
 import { DrizzleCouponRepository } from '../../src/infrastructure/persistence/drizzle/coupon.repository'
 import {
   createDbConnection,
@@ -56,6 +56,15 @@ const terms = CommercialTermsSchema.parse({
   sha256: 'a'.repeat(64),
   documentUrl: 'https://terms.example.invalid/familias-v1',
 })
+// Família nova, sem plano nem perfis admitidos: nenhuma regra de recompra se aplica.
+const noCoverage = {
+  asOf: now.toISOString(),
+  activeFamilyPlan: null,
+  admittedProfiles: 0,
+  gameCoveredProfiles: 0,
+  freeToolsCoveredProfiles: 0,
+  libraries: [],
+}
 let connection: DbConnection | null = null
 let admin: ReturnType<typeof postgres> | null = null
 let created = false
@@ -118,7 +127,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   beforeEach(async () => {
     // Banco aleatório criado por este arquivo; nenhuma tabela compartilhada é alcançada.
     await current()
-      .sql`truncate catalog.family_catalog_preparations, catalog.products, catalog.offers, catalog.family_price_revisions, catalog.family_price_heads, catalog.family_price_publications, catalog.family_pricing_quotes cascade`
+      .sql`truncate catalog.family_catalog_preparations, catalog.products, catalog.offers, catalog.family_price_revisions, catalog.family_price_heads, catalog.family_price_publications, catalog.family_pricing_quotes, catalog.family_price_approvals cascade`
   })
 
   async function draftOffer(code = 'familia-completa-12-meses-v1') {
@@ -174,15 +183,46 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     const revision = await repository.createDraft(command, now)
     return { offerId, productId, revision, command }
   }
+  /** Aceites reais de preço e de entrega (escopo de homologação) para a oferta. */
+  async function approvals(
+    offerId: string,
+    overrides: Partial<{ sourceSha256: string; offerIds: string[] }> = {},
+  ) {
+    const register = (kind: 'pricing' | 'delivery_qualification') =>
+      repository.registerApproval(
+        {
+          approvalId: randomUUID(),
+          kind,
+          scope: 'homologation',
+          sourceSha256: familyPricingSource().sourceSha256,
+          offerIds: [offerId],
+          documentUrl: 'https://aceites.example.invalid/familias/homologacao',
+          documentSha256: 'e'.repeat(64),
+          actorUserId: randomUUID(),
+          ...overrides,
+        },
+        now,
+      )
+    const pricing = await register('pricing')
+    const delivery = await register('delivery_qualification')
+    return {
+      pricingApprovalRecordRef: pricing.id,
+      deliveryQualificationRecordRef: delivery.id,
+    }
+  }
   async function publish(revisionId: string, expectedHeadId: string | null = null) {
+    const [row] = await current()
+      .db.select({ offerId: familyPriceRevisions.offerId })
+      .from(familyPriceRevisions)
+      .where(eq(familyPriceRevisions.id, revisionId))
+    if (!row) throw new Error('Revisão de teste ausente.')
     return repository.publish(
       {
         operationId: randomUUID(),
         revisionId,
         expectedHeadId,
         actorUserId: randomUUID(),
-        pricingApprovalRecordRef: randomUUID(),
-        deliveryQualificationRecordRef: randomUUID(),
+        ...(await approvals(row.offerId)),
       },
       now,
     )
@@ -198,6 +238,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       quoteId: randomUUID(),
       checkoutContextId: randomUUID(),
       items: [{ offerId, quantity }],
+      coverage: noCoverage,
     }
   }
 
@@ -220,6 +261,101 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     ).toContain('outros parâmetros')
   })
 
+  test('publicação exige aceites reais de preço e entrega, ativos, da oferta e da mesma fonte', async () => {
+    const item = await draftOffer()
+    const other = await draftOffer('familia-completa-mensal-v1')
+    const valid = await approvals(item.offerId)
+    const attempt = (refs: Partial<typeof valid>) =>
+      failureMessage(() =>
+        repository.publish(
+          {
+            operationId: randomUUID(),
+            revisionId: item.revision.id,
+            expectedHeadId: null,
+            actorUserId: randomUUID(),
+            ...valid,
+            ...refs,
+          },
+          now,
+        ),
+      )
+    expect(await attempt({ pricingApprovalRecordRef: randomUUID() })).toContain(
+      'não foi registrado',
+    )
+    expect(
+      await attempt({ deliveryQualificationRecordRef: valid.pricingApprovalRecordRef }),
+    ).toContain('aceites distintos')
+    const swapped = {
+      pricingApprovalRecordRef: valid.deliveryQualificationRecordRef,
+      deliveryQualificationRecordRef: valid.pricingApprovalRecordRef,
+    }
+    expect(await attempt(swapped)).toContain('outro tipo')
+    expect(await attempt(await approvals(other.offerId))).toContain('não cobre esta oferta')
+    expect(
+      await attempt(await approvals(item.offerId, { sourceSha256: 'f'.repeat(64) })),
+    ).toContain('outra versão da fonte')
+    const revoked = await approvals(item.offerId)
+    const revocation = {
+      approvalId: revoked.pricingApprovalRecordRef,
+      actorUserId: randomUUID(),
+      reason: 'Preço reavaliado pelo financeiro.',
+    }
+    const first = await repository.revokeApproval(revocation, now)
+    expect(first).toMatchObject({ state: 'revoked', revokeReason: revocation.reason })
+    expect(await repository.revokeApproval(revocation, now)).toEqual(first)
+    expect(
+      await failureMessage(() =>
+        repository.revokeApproval({ ...revocation, reason: 'Outro motivo.' }, now),
+      ),
+    ).toContain('já revogado')
+    expect(await attempt(revoked)).toContain('revogado')
+    // Nada foi publicado pelas tentativas recusadas.
+    expect(
+      (await current().db.select().from(offers).where(eq(offers.id, item.offerId)))[0]?.priceCents,
+    ).toBe(1)
+    const published = await repository.publish(
+      {
+        operationId: randomUUID(),
+        revisionId: item.revision.id,
+        expectedHeadId: null,
+        actorUserId: randomUUID(),
+        ...valid,
+      },
+      now,
+    )
+    expect(published.id).toBe(item.revision.id)
+  })
+
+  test('aceite é idempotente, cobre só ofertas familiares e outra identidade com o mesmo id conflita', async () => {
+    const item = await draftOffer()
+    const command = {
+      approvalId: randomUUID(),
+      kind: 'pricing' as const,
+      scope: 'homologation' as const,
+      sourceSha256: familyPricingSource().sourceSha256,
+      offerIds: [item.offerId],
+      documentUrl: 'https://aceites.example.invalid/familias/v1',
+      documentSha256: 'e'.repeat(64),
+      actorUserId: randomUUID(),
+    }
+    const approval = await repository.registerApproval(command, now)
+    expect(approval).toMatchObject({ state: 'active', kind: 'pricing', offerIds: [item.offerId] })
+    expect(await repository.registerApproval(command, new Date(now.getTime() + 5_000))).toEqual(
+      approval,
+    )
+    expect(
+      await failureMessage(() => repository.registerApproval({ ...command, scope: 'sale' }, now)),
+    ).toContain('outro registro')
+    expect(
+      await failureMessage(() =>
+        repository.registerApproval(
+          { ...command, approvalId: randomUUID(), offerIds: [randomUUID()] },
+          now,
+        ),
+      ),
+    ).toContain('ofertas familiares')
+  })
+
   test('publicação e retry preservam a revisão, sem transformar o anual em assinatura', async () => {
     const item = await draftOffer()
     const command = {
@@ -227,8 +363,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       revisionId: item.revision.id,
       expectedHeadId: null,
       actorUserId: randomUUID(),
-      pricingApprovalRecordRef: randomUUID(),
-      deliveryQualificationRecordRef: randomUUID(),
+      ...(await approvals(item.offerId)),
     }
     expect(await repository.publish(command, now)).toEqual(item.revision)
     expect(await repository.publish(command, now)).toEqual(item.revision)
@@ -298,6 +433,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
         { offerId: extra.offerId, quantity: 2 },
         { offerId: library.offerId, quantity: 2 },
       ],
+      coverage: noCoverage,
     }
     const quote = await repository.quote(command, now)
     expect(quote.snapshot.saleTotalCents).toBe(9700 + 2 * 3990 + 2 * 19900)
@@ -408,6 +544,19 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       now,
     )
     await publish(next.id, oldRevision.priceRevisionId)
+    // Edição comum da oferta no editor antigo também não reescreve a cotação emitida.
+    const editor = new UpdateOfferService(
+      new DrizzleOfferRepository(current().db),
+      new DrizzleProductRepository(current().db),
+      new ResolveOfferEntitlementsService(new DrizzleProductRepository(current().db)),
+      createLogger({ level: 'error' }),
+    )
+    await editor.execute({ id: item.offerId, name: 'Nome editado depois da cotação' })
+    const [stored] = await current()
+      .db.select({ document: familyPricingQuotes.document })
+      .from(familyPricingQuotes)
+      .where(eq(familyPricingQuotes.id, original.snapshot.id))
+    expect(stored?.document).toEqual(original)
     const newQuote = await repository.quote(selection(item.offerId), now)
     expect(newQuote.components[0]?.terms.version).toBe('terms-test-v2')
     const claimed = await claimEnabled(
@@ -474,6 +623,118 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
           .where(eq(familyPriceRevisions.id, item.revision.id))
       )[0]?.document,
     ).toEqual(item.revision)
+  })
+
+  test('cenário 4: anual novo é compra única e assinatura anual antiga não é convertida', async () => {
+    const productId = randomUUID(),
+      legacyId = randomUUID()
+    await current()
+      .db.insert(products)
+      .values({
+        id: productId,
+        audience: 'kids',
+        sku: `legacy-${productId}`,
+        slug: `legacy-${productId}`,
+        name: 'Comunidade anual antiga',
+        kind: 'service',
+        status: 'active',
+        createdAt: now,
+        updatedAt: now,
+      })
+    await current()
+      .db.insert(offers)
+      .values({
+        id: legacyId,
+        productId,
+        code: 'comunidade-anual-antiga',
+        slug: `legacy-offer-${legacyId}`,
+        name: 'Comunidade anual (assinatura antiga)',
+        status: 'active',
+        priceCents: 97000,
+        pricingMode: 'subscription',
+        billingIntervalMonths: 12,
+        accessMode: 'billing_cycle',
+        createdAt: now,
+        updatedAt: now,
+      })
+    const editor = new UpdateOfferService(
+      new DrizzleOfferRepository(current().db),
+      new DrizzleProductRepository(current().db),
+      new ResolveOfferEntitlementsService(new DrizzleProductRepository(current().db)),
+      createLogger({ level: 'error' }),
+    )
+    expect(
+      await failureMessage(() =>
+        editor.execute({ id: legacyId, content: { commerceModel: 'family_v2' } }),
+      ),
+    ).toContain('oferta familiar separada')
+    expect(
+      await failureMessage(() =>
+        repository.createDraft(
+          {
+            revisionId: randomUUID(),
+            offerId: legacyId,
+            expectedPreviousRevision: 0,
+            sourceCode: 'familia-completa-12-meses-v1',
+            actorUserId: randomUUID(),
+            terms,
+            guaranteeDays: 7,
+          },
+          now,
+        ),
+      ),
+    ).toContain('oferta familiar própria')
+    const [legacy] = await current().db.select().from(offers).where(eq(offers.id, legacyId))
+    expect(legacy).toMatchObject({
+      pricingMode: 'subscription',
+      billingIntervalMonths: 12,
+      content: null,
+    })
+    const annual = await active('familia-completa-12-meses-v1')
+    const [component] = (await repository.quote(selection(annual.offerId), now)).components
+    expect(component).toMatchObject({
+      pricingMode: 'one_time',
+      billingIntervalMonths: null,
+      autoRenew: false,
+      renewal: { kind: 'none' },
+      paymentMethods: ['pix', 'card'],
+    })
+  })
+
+  test('cenário 3 no banco: plano direto vigente não recompra jogo nem criação livre', async () => {
+    const game = await active('arquipelago-mensal-v1')
+    const tools = await active('ferramentas-livres-12-meses-v1')
+    const withDirect = {
+      ...noCoverage,
+      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
+      admittedProfiles: 2,
+      gameCoveredProfiles: 2,
+      freeToolsCoveredProfiles: 2,
+    }
+    for (const offerId of [game.offerId, tools.offerId]) {
+      const command = { ...selection(offerId), coverage: withDirect }
+      expect(await failureMessage(() => repository.quote(command, now))).toContain('incluíd')
+      const [row] = await current()
+        .db.select({ id: familyPricingQuotes.id })
+        .from(familyPricingQuotes)
+        .where(eq(familyPricingQuotes.id, command.quoteId))
+      expect(row).toBeUndefined()
+    }
+    const base = await active('familia-completa-mensal-v1')
+    expect(
+      await failureMessage(() =>
+        repository.quote(
+          {
+            ...selection(base.offerId),
+            items: [
+              { offerId: base.offerId, quantity: 1 },
+              { offerId: game.offerId, quantity: 1 },
+            ],
+          },
+          now,
+        ),
+      ),
+    ).toContain('incluído no plano')
   })
 
   test('checkout e manifesto legados recusam o modelo novo, evitando entrega/cobrança errada', async () => {
@@ -658,6 +919,116 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(await response.json()).toMatchObject({ createdBy: operatorId, revision: 2 })
+  })
+
+  test('leitura administrativa mostra head, histórico, aceites e cotações sem dados de pedido', async () => {
+    const item = await active('familia-completa-mensal-v1')
+    await repository.quote(selection(item.offerId), now)
+    const claimed = selection(item.offerId)
+    await repository.quote(claimed, now)
+    await claimEnabled(
+      {
+        quoteId: claimed.quoteId,
+        checkoutContextId: claimed.checkoutContextId,
+        orderId: randomUUID(),
+      },
+      now,
+    )
+    const withdrawal = {
+      operationId: randomUUID(),
+      revisionId: item.revision.id,
+      actorUserId: randomUUID(),
+      reason: 'Revisão de termos.',
+    }
+    await repository.withdraw(withdrawal, now)
+    const state = await repository.state(new Date(now.getTime() + 60_000))
+    const offer = state.offers.find((entry) => entry.offerId === item.offerId)
+    expect(offer).toMatchObject({
+      code: 'familia-completa-mensal-v1',
+      offerStatus: 'active',
+      offerPriceCents: 9700,
+      latestRevision: 1,
+      head: { revisionId: item.revision.id, revision: 1, state: 'withdrawn' },
+    })
+    expect(offer?.revisions[0]).toMatchObject({ priceCents: 9700, termsVersion: terms.version })
+    expect(offer?.publications.map((entry) => entry.kind)).toEqual(['withdraw', 'publish'])
+    expect(offer?.publications[0]?.reason).toBe('Revisão de termos.')
+    expect(
+      state.approvals.filter((approval) => approval.offerIds.includes(item.offerId)),
+    ).toHaveLength(2)
+    expect(state.quotes).toEqual({ open: 1, claimed: 1, expired: 0 })
+    expect(JSON.stringify(state)).not.toContain(claimed.checkoutContextId)
+    const later = await repository.state(new Date(now.getTime() + 3_600_000))
+    expect(later.quotes).toEqual({ open: 0, claimed: 1, expired: 1 })
+  })
+
+  test('rotas novas de gestão exigem operador ativo; tabelas preparadas são só leitura', async () => {
+    const app = httpApp()
+    const operatorHeaders = {
+      'x-internal-token': 'family-prices-test-token',
+      'x-auth-user-id': randomUUID(),
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+    }
+    for (const route of ['state', 'prepared']) {
+      const denied = await app.handle(
+        new Request(`http://test/catalog/admin/family-prices/${route}`, {
+          headers: { 'x-internal-token': 'family-prices-test-token' },
+        }),
+      )
+      expect(denied.status).toBe(403)
+      const allowed = await app.handle(
+        new Request(`http://test/catalog/admin/family-prices/${route}`, {
+          headers: operatorHeaders,
+        }),
+      )
+      expect(allowed.status).toBe(200)
+      expect(allowed.headers.get('cache-control')).toBe('private, no-store')
+    }
+    const item = await draftOffer()
+    const body = {
+      approvalId: randomUUID(),
+      kind: 'pricing',
+      scope: 'homologation',
+      sourceSha256: familyPricingSource().sourceSha256,
+      offerIds: [item.offerId],
+      documentUrl: 'https://aceites.example.invalid/familias/http',
+      documentSha256: 'e'.repeat(64),
+    }
+    expect(
+      (
+        await app.handle(
+          request('/catalog/admin/family-prices/approvals', body, {
+            ...operatorHeaders,
+            'x-auth-impersonator-id': randomUUID(),
+          }),
+        )
+      ).status,
+    ).toBe(403)
+    // Autor declarado no corpo não substitui o ator autenticado da borda.
+    const injected = await app.handle(
+      request(
+        '/catalog/admin/family-prices/approvals',
+        { ...body, actorUserId: randomUUID() },
+        operatorHeaders,
+      ),
+    )
+    expect(injected.status).toBe(200)
+    expect(await injected.json()).toMatchObject({ createdBy: operatorHeaders['x-auth-user-id'] })
+    const accepted = await app.handle(
+      request('/catalog/admin/family-prices/approvals', body, operatorHeaders),
+    )
+    expect(accepted.status).toBe(200)
+    expect(await accepted.json()).toMatchObject({ createdBy: operatorHeaders['x-auth-user-id'] })
+    const revoked = await app.handle(
+      request(
+        `/catalog/admin/family-prices/approvals/${body.approvalId}/revoke`,
+        { reason: 'Documento substituído.' },
+        operatorHeaders,
+      ),
+    )
+    expect(revoked.status).toBe(200)
+    expect(await revoked.json()).toMatchObject({ state: 'revoked' })
   })
 
   test('API de cotação/claim exige chamada interna e conserva o snapshot do fluxo real', async () => {

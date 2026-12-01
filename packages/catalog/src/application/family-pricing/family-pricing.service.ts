@@ -1,63 +1,77 @@
 import { PrepareFamilyCatalogCommandSchema } from '@sistemazero/core/family-commerce'
-import type { z } from 'zod'
 import type { FamilyPricingRepository } from '../../domain/ports/family-pricing-repository.port'
 import { familyCatalogSourceView } from '../../domain/pricing/family-catalog'
 import {
-  ClaimFamilyQuoteSchema,
+  RegisterFamilyPriceApprovalSchema,
+  RevokeFamilyPriceApprovalSchema,
+} from '../../domain/pricing/family-price-approval'
+import {
   FamilyPriceDraftCommandSchema,
-  FamilyPricingError,
   PublishFamilyPriceSchema,
-  QuoteFamilyPricesSchema,
   WithdrawFamilyPriceSchema,
 } from '../../domain/pricing/family-price-revision'
-import { ValidationError } from '../../domain/shared/errors'
-
-function command<T>(schema: z.ZodType<T>, input: unknown): T {
-  const parsed = schema.safeParse(input)
-  if (!parsed.success)
-    throw new ValidationError('Seleção comercial inválida; confira os campos e as quantidades.')
-  return parsed.data
-}
+import { buildPreparedPricing } from '../../domain/pricing/prepared-schedules'
+import { familyPricingSource } from '../../domain/pricing/pricing-table'
+import { FamilyQuoteService } from '../quote/quote.service'
+import { parseCommand } from './command'
 
 export class FamilyPricingService {
+  private readonly quotes: FamilyQuoteService
   constructor(
     private readonly repository: FamilyPricingRepository,
     private readonly clock: () => Date,
-    private readonly salesEnabled: boolean,
-  ) {}
+    salesEnabled: boolean,
+  ) {
+    this.quotes = new FamilyQuoteService(repository, clock, salesEnabled)
+  }
   source() {
     return familyCatalogSourceView(() => crypto.randomUUID(), this.clock())
   }
+  /** Tabelas preparadas (parceria, instituições, oficinas): leitura, sem publicação na F1. */
+  prepared() {
+    return buildPreparedPricing(familyPricingSource(), {
+      scheduleIdForCode: () => crypto.randomUUID(),
+      version: 1,
+      validFrom: this.clock().toISOString(),
+    })
+  }
   prepareCatalog(input: unknown) {
     return this.repository.prepareCatalog(
-      command(PrepareFamilyCatalogCommandSchema, input),
+      parseCommand(PrepareFamilyCatalogCommandSchema, input),
       this.clock(),
     )
   }
   createDraft(input: unknown) {
-    return this.repository.createDraft(command(FamilyPriceDraftCommandSchema, input), this.clock())
+    return this.repository.createDraft(
+      parseCommand(FamilyPriceDraftCommandSchema, input),
+      this.clock(),
+    )
+  }
+  state() {
+    return this.repository.state(this.clock())
+  }
+  registerApproval(input: unknown) {
+    return this.repository.registerApproval(
+      parseCommand(RegisterFamilyPriceApprovalSchema, input),
+      this.clock(),
+    )
+  }
+  revokeApproval(input: unknown) {
+    return this.repository.revokeApproval(
+      parseCommand(RevokeFamilyPriceApprovalSchema, input),
+      this.clock(),
+    )
   }
   publish(input: unknown) {
-    return this.repository.publish(command(PublishFamilyPriceSchema, input), this.clock())
+    return this.repository.publish(parseCommand(PublishFamilyPriceSchema, input), this.clock())
   }
   withdraw(input: unknown) {
-    return this.repository.withdraw(command(WithdrawFamilyPriceSchema, input), this.clock())
+    return this.repository.withdraw(parseCommand(WithdrawFamilyPriceSchema, input), this.clock())
   }
   quote(input: unknown) {
-    const parsed = command(QuoteFamilyPricesSchema, input)
-    if (!this.salesEnabled)
-      throw new FamilyPricingError(
-        'FAMILY_COMMERCE_DISABLED',
-        'Novas contratações familiares ainda não foram liberadas.',
-      )
-    return this.repository.quote(parsed, this.clock())
+    return this.quotes.quote(input)
   }
   claim(input: unknown) {
-    // Desligar novas vendas preserva a retomada idempotente de pedido já reservado.
-    return this.repository.claim(
-      command(ClaimFamilyQuoteSchema, input),
-      this.clock,
-      this.salesEnabled,
-    )
+    return this.quotes.claim(input)
   }
 }

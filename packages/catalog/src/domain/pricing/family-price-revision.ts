@@ -3,11 +3,15 @@ import { DomainError } from '@sistemazero/core/errors'
 import {
   CommercialTermsSchema,
   calculateSchedulePrice,
+  FAMILY_PRICE_INCREASE_NOTICE_DAYS,
+  FAMILY_QUOTE_ELIGIBILITY_POLICY,
   type FamilyPricingQuote,
   FamilyPricingQuoteSchema,
+  FamilyQuoteCoverageSchema,
 } from '@sistemazero/core/family-commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
+import { familyQuoteIneligibility } from './family-quote-eligibility'
 import { FamilyDraftOfferSchema } from './pricing-table'
 
 export const FamilyPriceRevisionSchema = z
@@ -75,6 +79,7 @@ export const QuoteFamilyPricesSchema = z
       )
       .min(1)
       .max(100),
+    coverage: FamilyQuoteCoverageSchema,
   })
   .refine(
     (command) => new Set(command.items.map((item) => item.offerId)).size === command.items.length,
@@ -96,6 +101,8 @@ export class FamilyPricingError extends DomainError {
       | 'FAMILY_QUOTE_NOT_FOUND'
       | 'FAMILY_QUOTE_EXPIRED'
       | 'FAMILY_QUOTE_CLAIMED'
+      | 'FAMILY_QUOTE_NOT_ELIGIBLE'
+      | 'FAMILY_PRICE_APPROVAL_INVALID'
       | 'FAMILY_COMMERCE_DISABLED'
       | 'FAMILY_PRICING_NOT_CONFIGURED',
     message: string,
@@ -134,6 +141,24 @@ export function buildFamilyQuote(
       'FAMILY_PRICE_UNAVAILABLE',
       'Escolha um plano base para esta família.',
     )
+  for (const item of parsed.items) {
+    const revision = byOffer.get(item.offerId)
+    // Um plano base atende uma família. Licenças adicionais de biblioteca têm quantidade própria.
+    if (revision && revision.draft.benefits.familyProfileCapacity > 0 && item.quantity !== 1)
+      throw new FamilyPricingError(
+        'FAMILY_PRICE_UNAVAILABLE',
+        'Selecione um contrato ou uma licença por biblioteca.',
+      )
+  }
+  const ineligible = familyQuoteIneligibility(
+    parsed.items.flatMap((item) => {
+      const revision = byOffer.get(item.offerId)
+      return revision ? [{ draft: revision.draft, quantity: item.quantity }] : []
+    }),
+    parsed.coverage,
+    { now: options.now, maxCoverageAgeSeconds: options.ttlSeconds },
+  )
+  if (ineligible !== null) throw new FamilyPricingError('FAMILY_QUOTE_NOT_ELIGIBLE', ineligible)
   let expiresAt = options.now.getTime() + options.ttlSeconds * 1_000
   if (options.availabilityEndsAt !== null)
     expiresAt = Math.min(expiresAt, Date.parse(InstantSchema.parse(options.availabilityEndsAt)))
@@ -144,12 +169,8 @@ export function buildFamilyQuote(
     if (!revision)
       throw new FamilyPricingError('FAMILY_PRICE_UNAVAILABLE', 'Oferta sem revisão de preço.')
     const draft = revision.draft
-    // Um plano base atende uma família. Licenças adicionais de biblioteca têm quantidade própria.
-    if (draft.benefits.familyProfileCapacity > 0 && item.quantity !== 1)
-      throw new FamilyPricingError(
-        'FAMILY_PRICE_UNAVAILABLE',
-        'Selecione um contrato ou uma licença por biblioteca.',
-      )
+    if (draft.provenance.kind !== 'source')
+      throw new FamilyPricingError('FAMILY_PRICE_UNAVAILABLE', 'Simulação não é cotável.')
     const calculated = calculateSchedulePrice(draft.schedule, {
       qualifyingQuantity: item.quantity,
       billableQuantity: item.quantity,
@@ -166,13 +187,25 @@ export function buildFamilyQuote(
       productId: revision.productId,
       offerId: revision.offerId,
       offerRevision: revision.revision,
+      priceSourceSha256: draft.provenance.sourceSha256,
       description: revision.description,
+      unit: draft.schedule.unit,
       quantity: item.quantity,
       pricingMode: draft.pricingMode,
       billingIntervalMonths: draft.billingIntervalMonths,
       accessPolicy: draft.accessPolicy,
+      autoRenew: draft.pricingMode === 'subscription',
       benefits: draft.benefits,
       terms: revision.terms,
+      renewal:
+        draft.pricingMode === 'subscription'
+          ? {
+              kind: 'automatic_cycle',
+              intervalMonths: 1,
+              terms: revision.terms,
+              priceIncreaseNoticeDays: FAMILY_PRICE_INCREASE_NOTICE_DAYS,
+            }
+          : { kind: 'none' },
       guaranteeDays: revision.guaranteeDays,
       paymentMethods: draft.pricingMode === 'subscription' ? ['card'] : ['pix', 'card'],
       installmentsMax: 1,
@@ -197,6 +230,7 @@ export function buildFamilyQuote(
     throw new FamilyPricingError('FAMILY_PRICE_UNAVAILABLE', 'Cotação acima do limite monetário.')
   return FamilyPricingQuoteSchema.parse({
     checkoutContextId: parsed.checkoutContextId,
+    eligibility: { policyVersion: FAMILY_QUOTE_ELIGIBILITY_POLICY, coverage: parsed.coverage },
     snapshot: {
       id: parsed.quoteId,
       quotedAt,

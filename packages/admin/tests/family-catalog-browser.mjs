@@ -35,6 +35,62 @@ const source = JSON.parse(
     { cwd: root, encoding: 'utf8' },
   ),
 )
+// Estado comercial simulado: uma oferta sem revisão e outra com revisão em rascunho.
+const annual = source.offers.find((offer) => offer.code === 'familia-completa-12-meses-v1')
+const monthly = source.offers.find((offer) => offer.code === 'familia-completa-mensal-v1')
+const ids = { annual: randomUUID(), monthly: randomUUID(), monthlyProduct: randomUUID() }
+const draftRevisionId = randomUUID()
+const state = {
+  generatedAt: '2026-11-29T12:00:00.000Z',
+  sourceSha256: source.sourceSha256,
+  offers: [
+    {
+      offerId: ids.annual,
+      productId: ids.monthlyProduct,
+      code: annual.code,
+      name: annual.name,
+      offerStatus: 'draft',
+      productStatus: 'draft',
+      offerVersion: 1,
+      offerPriceCents: annual.priceCents,
+      latestRevision: 0,
+      head: null,
+      revisions: [],
+      publications: [],
+    },
+    {
+      offerId: ids.monthly,
+      productId: ids.monthlyProduct,
+      code: monthly.code,
+      name: monthly.name,
+      offerStatus: 'draft',
+      productStatus: 'draft',
+      offerVersion: 1,
+      offerPriceCents: monthly.priceCents,
+      latestRevision: 1,
+      head: null,
+      revisions: [
+        {
+          id: draftRevisionId,
+          revision: 1,
+          state: 'draft',
+          priceCents: monthly.priceCents,
+          sourceSha256: source.sourceSha256,
+          termsVersion: 'termos-v1',
+          termsUrl: 'https://termos.example.invalid/v1',
+          guaranteeDays: 7,
+          createdAt: '2026-11-29T12:00:00.000Z',
+          createdBy: randomUUID(),
+        },
+      ],
+      publications: [],
+    },
+  ],
+  approvals: [],
+  quotes: { open: 0, claimed: 0, expired: 0 },
+}
+const writes = []
+let loseApprovalReply = true
 const loadEvents = new EventEmitter()
 const requests = [],
   errors = [],
@@ -89,6 +145,35 @@ try {
           return
         }
         return send(source)
+      }
+      if (url.pathname.endsWith('/family-prices/state')) return send(state)
+      if (url.pathname.endsWith('/family-prices/revisions') && req.method === 'POST') {
+        writes.push({ kind: 'revision', body })
+        return send({ id: body.revisionId })
+      }
+      if (url.pathname.endsWith('/family-prices/approvals')) {
+        writes.push({ kind: 'approval', body })
+        // Resposta perdida na primeira gravação: a nova tentativa reaproveita os mesmos ids.
+        if (loseApprovalReply) {
+          loseApprovalReply = false
+          return send(
+            { error: { message: 'Resposta do aceite indisponível. Tente de novo.' } },
+            503,
+          )
+        }
+        return send({ id: body.approvalId })
+      }
+      if (url.pathname.endsWith('/publish') || url.pathname.endsWith('/withdraw')) {
+        writes.push({ kind: url.pathname.split('/').at(-1), path: url.pathname, body })
+        if (url.pathname.endsWith('/publish')) {
+          const offer = state.offers[1]
+          offer.head = { revisionId: draftRevisionId, revision: 1, state: 'published' }
+          offer.revisions[0].state = 'published'
+        } else {
+          state.offers[1].head.state = 'withdrawn'
+          state.offers[1].revisions[0].state = 'withdrawn'
+        }
+        return send({ ok: true })
       }
       if (url.pathname.endsWith('/prepare')) {
         assert.equal(body.expectedSourceSha256, source.sourceSha256)
@@ -160,7 +245,9 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}/admin/catalogo/familias`)
   await page.getByRole('button', { name: 'Tentar de novo', exact: true }).click()
   await page.getByRole('heading', { name: 'O que cada compra entrega', exact: true }).waitFor()
-  assert.equal(await page.locator('tbody tr').count(), 13)
+  const sourceTable = page.locator('table').filter({ hasText: 'Preço proposto' })
+  assert.equal(await sourceTable.locator('tbody tr').count(), 13)
+  await page.getByRole('heading', { name: 'Revisões de preço', exact: true }).waitFor()
   await page.getByText('Pagamento único · 12 meses', { exact: true }).first().waitFor()
   await page
     .getByText('Avatar e quarto fazem parte do perfil em todos os planos.', { exact: false })
@@ -171,7 +258,7 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       true,
     )
-    const mobileCoverage = page
+    const mobileCoverage = sourceTable
       .locator('tbody tr')
       .first()
       .locator('p')
@@ -179,6 +266,84 @@ try {
     assert.equal(await mobileCoverage.isVisible(), width < 768)
     await page.screenshot({ path: join(artifacts, `catalogo-${width}.png`), fullPage: true })
   }
+  // Revisões: criar a partir da fonte, publicar com aceites e retirar com motivo.
+  await page.setViewportSize({ width: 1024, height: 1000 })
+  await page.getByRole('button', { name: 'Nova revisão', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Versão dos termos').fill('termos-v2')
+  await dialog.getByLabel('Endereço dos termos (https)').fill('https://termos.example.invalid/v2')
+  await dialog.getByLabel('SHA-256 dos termos').fill('a'.repeat(64))
+  await dialog.getByRole('button', { name: 'Criar revisão', exact: true }).click()
+  await dialog.waitFor({ state: 'detached' })
+  const revisionWrite = writes.find((write) => write.kind === 'revision')
+  assert.deepEqual(
+    { ...revisionWrite.body, revisionId: undefined },
+    {
+      offerId: ids.annual,
+      expectedPreviousRevision: 0,
+      sourceCode: annual.code,
+      terms: {
+        version: 'termos-v2',
+        sha256: 'a'.repeat(64),
+        documentUrl: 'https://termos.example.invalid/v2',
+      },
+      guaranteeDays: 7,
+      revisionId: undefined,
+    },
+  )
+  await page.getByRole('button', { name: 'Publicar revisão 1', exact: true }).click()
+  await dialog
+    .getByLabel('Documento do aceite de preço (https)')
+    .fill('https://aceites.example.invalid/preco')
+  await dialog.getByLabel('SHA-256 do aceite de preço').fill('b'.repeat(64))
+  await dialog
+    .getByLabel('Documento da qualificação da entrega (https)')
+    .fill('https://aceites.example.invalid/entrega')
+  await dialog.getByLabel('SHA-256 da qualificação da entrega').fill('c'.repeat(64))
+  await page.screenshot({ path: join(artifacts, 'publicar-revisao.png'), fullPage: true })
+  await dialog.getByRole('button', { name: 'Registrar aceites e publicar', exact: true }).click()
+  await dialog.getByRole('alert').filter({ hasText: 'Resposta do aceite' }).waitFor()
+  await dialog.getByRole('button', { name: 'Registrar aceites e publicar', exact: true }).click()
+  await dialog.waitFor({ state: 'detached' })
+  const approvalWrites = writes.filter((write) => write.kind === 'approval')
+  assert.equal(approvalWrites.length, 3)
+  assert.equal(approvalWrites[0].body.approvalId, approvalWrites[1].body.approvalId)
+  assert.deepEqual(
+    approvalWrites.map((write) => [write.body.kind, write.body.scope]),
+    [
+      ['pricing', 'homologation'],
+      ['pricing', 'homologation'],
+      ['delivery_qualification', 'homologation'],
+    ],
+  )
+  const published = writes.find((write) => write.kind === 'publish')
+  assert.equal(published.path, `/api/catalog/family-prices/revisions/${draftRevisionId}/publish`)
+  assert.deepEqual(
+    [published.body.pricingApprovalRecordRef, published.body.deliveryQualificationRecordRef],
+    [approvalWrites[1].body.approvalId, approvalWrites[2].body.approvalId],
+  )
+  assert.equal(published.body.expectedHeadId, null)
+  await page.getByText('Revisão 1, publicada', { exact: false }).waitFor()
+  await page.getByRole('button', { name: 'Retirar', exact: true }).click()
+  await dialog.getByLabel('Motivo da retirada').fill('Termos em revisão.')
+  await dialog.getByRole('button', { name: 'Retirar revisão', exact: true }).click()
+  await dialog.waitFor({ state: 'detached' })
+  assert.equal(writes.find((write) => write.kind === 'withdraw').body.reason, 'Termos em revisão.')
+  await page.getByText('Revisão 1, retirada', { exact: false }).waitFor()
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 })
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    )
+    await page.screenshot({ path: join(artifacts, `revisoes-${width}.png`), fullPage: true })
+  }
+  assert.equal(
+    requests
+      .filter((request) => request.path.startsWith('/api/'))
+      .every((request) => request.audience === 'kids'),
+    true,
+  )
   await page.setViewportSize({ width: 1024, height: 1000 })
   await page.getByRole('button', { name: 'Preparar rascunhos', exact: true }).click()
   await page
@@ -237,7 +402,7 @@ try {
   await page.screenshot({ path: join(artifacts, 'catalogo-tema-console.png'), fullPage: true })
   assert.deepEqual(errors, [])
   console.log(
-    'OK: fonte real, 13 ofertas, erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
+    'OK: fonte real, 13 ofertas, revisões (criar, aceites com retomada, publicar, retirar), erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
   )
 } finally {
   await browser?.close()

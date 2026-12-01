@@ -1,11 +1,22 @@
 import {
+  type FamilyPriceApproval,
+  FamilyPriceApprovalSchema,
   FamilyPricingQuoteSchema,
+  type FamilyPricingStateView,
+  FamilyPricingStateViewSchema,
   FamilyQuoteClaimSchema,
   type PrepareFamilyCatalogCommand,
 } from '@sistemazero/core/family-commerce'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { FamilyPricingRepository } from '../../../domain/ports/family-pricing-repository.port'
+import {
+  approvalRefusal,
+  type RegisterFamilyPriceApproval,
+  RegisterFamilyPriceApprovalSchema,
+  type RevokeFamilyPriceApproval,
+  RevokeFamilyPriceApprovalSchema,
+} from '../../../domain/pricing/family-price-approval'
 import {
   buildFamilyQuote,
   type ClaimFamilyQuote,
@@ -22,10 +33,11 @@ import {
   type WithdrawFamilyPrice,
   WithdrawFamilyPriceSchema,
 } from '../../../domain/pricing/family-price-revision'
-import { buildFamilyPriceDrafts } from '../../../domain/pricing/pricing-table'
+import { buildFamilyPriceDrafts, familyPricingSource } from '../../../domain/pricing/pricing-table'
 import type { Database } from './db'
 import { prepareFamilyCatalog } from './family-catalog.repository'
 import {
+  familyPriceApprovals,
   familyPriceHeads,
   familyPricePublications,
   familyPriceRevisions,
@@ -41,8 +53,41 @@ async function lock(tx: Transaction, key: string) {
 function conflict(message: string): never {
   throw new FamilyPricingError('FAMILY_PRICE_CONFLICT', message)
 }
+function approvalInvalid(message: string): never {
+  throw new FamilyPricingError('FAMILY_PRICE_APPROVAL_INVALID', message)
+}
 function unavailable(message: string): never {
   throw new FamilyPricingError('FAMILY_PRICE_UNAVAILABLE', message)
+}
+/**
+ * Cotação gravada antes do contrato atual (sem cobertura/unidade/renovação) não é reaproveitada:
+ * toda cotação vale no máximo uma hora e nenhuma venda familiar foi ligada antes dessa mudança.
+ */
+function storedQuote(document: unknown) {
+  const parsed = FamilyPricingQuoteSchema.safeParse(document)
+  if (!parsed.success)
+    throw new FamilyPricingError(
+      'FAMILY_QUOTE_EXPIRED',
+      'Cotação de uma versão anterior; solicite uma nova seleção.',
+    )
+  return parsed.data
+}
+function approvalView(row: typeof familyPriceApprovals.$inferSelect): FamilyPriceApproval {
+  return FamilyPriceApprovalSchema.parse({
+    id: row.id,
+    kind: row.kind,
+    scope: row.scope,
+    sourceSha256: row.sourceSha256,
+    offerIds: row.offerIds,
+    documentUrl: row.documentUrl,
+    documentSha256: row.documentSha256,
+    createdBy: row.actorUserId,
+    createdAt: row.createdAt.toISOString(),
+    state: row.state,
+    revokedAt: row.revokedAt?.toISOString() ?? null,
+    revokedBy: row.revokedBy,
+    revokeReason: row.revokeReason,
+  })
 }
 function validClock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio comercial inválido.')
@@ -234,6 +279,37 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           conflict('Publicação não retrocede para revisão anterior.')
       }
       const document = FamilyPriceRevisionSchema.parse(row.document)
+      if (command.pricingApprovalRecordRef === command.deliveryQualificationRecordRef)
+        approvalInvalid('Preço e entrega exigem aceites distintos.')
+      // Trava os aceites: revogação concorrente espera esta publicação terminar.
+      const approvals = new Map(
+        (
+          await tx
+            .select()
+            .from(familyPriceApprovals)
+            .where(
+              inArray(familyPriceApprovals.id, [
+                command.pricingApprovalRecordRef,
+                command.deliveryQualificationRecordRef,
+              ]),
+            )
+            .orderBy(asc(familyPriceApprovals.id))
+            .for('update')
+        ).map((approval) => [approval.id, approvalView(approval)]),
+      )
+      const sourceSha256 =
+        document.draft.provenance.kind === 'source' ? document.draft.provenance.sourceSha256 : ''
+      for (const [ref, kind] of [
+        [command.pricingApprovalRecordRef, 'pricing'],
+        [command.deliveryQualificationRecordRef, 'delivery_qualification'],
+      ] as const) {
+        const refusal = approvalRefusal(approvals.get(ref), {
+          kind,
+          offerId: offer.id,
+          sourceSha256,
+        })
+        if (refusal) approvalInvalid(refusal)
+      }
       await tx
         .update(offers)
         .set({
@@ -268,6 +344,215 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
       })
       return document
     })
+  }
+
+  async registerApproval(input: RegisterFamilyPriceApproval, now: Date) {
+    const command = RegisterFamilyPriceApprovalSchema.parse(input)
+    validClock(now)
+    const requestHash = sha256Hex(JSON.stringify({ kind: 'approval', command }))
+    return this.db.transaction(async (tx) => {
+      await lock(tx, `family-price-approval:${command.approvalId}`)
+      const [previous] = await tx
+        .select()
+        .from(familyPriceApprovals)
+        .where(eq(familyPriceApprovals.id, command.approvalId))
+      if (previous) {
+        if (previous.requestHash !== requestHash)
+          conflict('Identidade de aceite já usada com outro registro.')
+        return approvalView(previous)
+      }
+      const covered = await tx
+        .select({ id: offers.id, status: offers.status, content: offers.content })
+        .from(offers)
+        .where(inArray(offers.id, command.offerIds))
+      if (
+        covered.length !== command.offerIds.length ||
+        covered.some(
+          (offer) => offer.content?.commerceModel !== 'family_v2' || offer.status === 'archived',
+        )
+      )
+        unavailable('O aceite só cobre ofertas familiares preparadas.')
+      const [row] = await tx
+        .insert(familyPriceApprovals)
+        .values({
+          id: command.approvalId,
+          kind: command.kind,
+          scope: command.scope,
+          sourceSha256: command.sourceSha256,
+          offerIds: [...command.offerIds],
+          documentUrl: command.documentUrl,
+          documentSha256: command.documentSha256,
+          actorUserId: command.actorUserId,
+          requestHash,
+          state: 'active',
+          createdAt: now,
+        })
+        .returning()
+      if (!row) throw new Error('Aceite não gravado.')
+      return approvalView(row)
+    })
+  }
+
+  async revokeApproval(input: RevokeFamilyPriceApproval, now: Date) {
+    const command = RevokeFamilyPriceApprovalSchema.parse(input)
+    validClock(now)
+    return this.db.transaction(async (tx) => {
+      await lock(tx, `family-price-approval:${command.approvalId}`)
+      const [row] = await tx
+        .select()
+        .from(familyPriceApprovals)
+        .where(eq(familyPriceApprovals.id, command.approvalId))
+        .for('update')
+      if (!row) unavailable('Aceite não encontrado.')
+      if (row.state === 'revoked') {
+        // Retry da mesma revogação devolve o registro; outra revogação conflita.
+        if (row.revokedBy === command.actorUserId && row.revokeReason === command.reason)
+          return approvalView(row)
+        conflict('Aceite já revogado.')
+      }
+      const [updated] = await tx
+        .update(familyPriceApprovals)
+        .set({
+          state: 'revoked',
+          revokedAt: now,
+          revokedBy: command.actorUserId,
+          revokeReason: command.reason,
+        })
+        .where(eq(familyPriceApprovals.id, row.id))
+        .returning()
+      if (!updated) throw new Error('Revogação não gravada.')
+      return approvalView(updated)
+    })
+  }
+
+  /** Leitura administrativa consistente (uma transação), sem dados de pedido ou comprador. */
+  async state(now: Date): Promise<FamilyPricingStateView> {
+    validClock(now)
+    // SQL cru com postgres.js: Date vira texto ISO na escrita (ver CLAUDE.md do hub).
+    const nowIso = now.toISOString()
+    return this.db.transaction(
+      async (tx) => {
+        const rows = await tx
+          .select({ offer: offers, product: products })
+          .from(offers)
+          .innerJoin(products, eq(products.id, offers.productId))
+          .where(sql`${offers.content}->>'commerceModel' = 'family_v2'`)
+          .orderBy(asc(offers.code))
+          .limit(100)
+        const offerIds = rows.map((row) => row.offer.id)
+        const revisions = offerIds.length
+          ? await tx
+              .select()
+              .from(familyPriceRevisions)
+              .where(inArray(familyPriceRevisions.offerId, offerIds))
+              .orderBy(desc(familyPriceRevisions.revision))
+          : []
+        const heads = offerIds.length
+          ? await tx
+              .select()
+              .from(familyPriceHeads)
+              .where(inArray(familyPriceHeads.offerId, offerIds))
+          : []
+        const publications = offerIds.length
+          ? await tx
+              .select({
+                publication: familyPricePublications,
+                offerId: familyPriceRevisions.offerId,
+              })
+              .from(familyPricePublications)
+              .innerJoin(
+                familyPriceRevisions,
+                eq(familyPriceRevisions.id, familyPricePublications.revisionId),
+              )
+              .where(inArray(familyPriceRevisions.offerId, offerIds))
+              // No mesmo instante, a retirada de uma revisão é posterior à sua publicação.
+              .orderBy(
+                desc(familyPricePublications.happenedAt),
+                desc(sql`${familyPricePublications.kind} = 'withdraw'`),
+              )
+          : []
+        const approvals = await tx
+          .select()
+          .from(familyPriceApprovals)
+          .orderBy(desc(familyPriceApprovals.createdAt))
+          .limit(100)
+        const [quotes] = await tx
+          .select({
+            open: sql<number>`count(*) filter (where ${familyPricingQuotes.claimedOrderId} is null and ${familyPricingQuotes.expiresAt} > ${nowIso})`.mapWith(
+              Number,
+            ),
+            claimed:
+              sql<number>`count(*) filter (where ${familyPricingQuotes.claimedOrderId} is not null)`.mapWith(
+                Number,
+              ),
+            expired:
+              sql<number>`count(*) filter (where ${familyPricingQuotes.claimedOrderId} is null and ${familyPricingQuotes.expiresAt} <= ${nowIso})`.mapWith(
+                Number,
+              ),
+          })
+          .from(familyPricingQuotes)
+        const headByOffer = new Map(heads.map((head) => [head.offerId, head.revisionId]))
+        return FamilyPricingStateViewSchema.parse({
+          generatedAt: now.toISOString(),
+          sourceSha256: familyPricingSource().sourceSha256,
+          offers: rows.map(({ offer, product }) => {
+            const own = revisions.filter((revision) => revision.offerId === offer.id)
+            const headId = headByOffer.get(offer.id) ?? null
+            const head = own.find((revision) => revision.id === headId)
+            return {
+              offerId: offer.id,
+              productId: product.id,
+              code: offer.code,
+              name: offer.name,
+              offerStatus: offer.status,
+              productStatus: product.status,
+              offerVersion: offer.version,
+              offerPriceCents: offer.priceCents,
+              latestRevision: own[0]?.revision ?? 0,
+              head: head
+                ? { revisionId: head.id, revision: head.revision, state: head.state }
+                : null,
+              revisions: own.slice(0, 20).map((row) => {
+                const document = FamilyPriceRevisionSchema.parse(row.document)
+                return {
+                  id: row.id,
+                  revision: row.revision,
+                  state: row.state,
+                  priceCents: document.draft.schedule.bands[0]?.unitPriceCents ?? 0,
+                  sourceSha256:
+                    document.draft.provenance.kind === 'source'
+                      ? document.draft.provenance.sourceSha256
+                      : document.draft.provenance.baseSourceSha256,
+                  termsVersion: document.terms.version,
+                  termsUrl: document.terms.documentUrl,
+                  guaranteeDays: document.guaranteeDays,
+                  createdAt: row.createdAt.toISOString(),
+                  createdBy: document.createdBy,
+                }
+              }),
+              publications: publications
+                .filter((item) => item.offerId === offer.id)
+                .slice(0, 20)
+                .map(({ publication }) => ({
+                  operationId: publication.operationId,
+                  revisionId: publication.revisionId,
+                  kind: publication.kind,
+                  actorUserId: publication.actorUserId,
+                  happenedAt: publication.happenedAt.toISOString(),
+                  reason:
+                    publication.kind === 'withdraw' &&
+                    typeof publication.details.reason === 'string'
+                      ? publication.details.reason
+                      : null,
+                })),
+            }
+          }),
+          approvals: approvals.map(approvalView),
+          quotes: quotes ?? { open: 0, claimed: 0, expired: 0 },
+        })
+      },
+      { accessMode: 'read only', isolationLevel: 'repeatable read' },
+    )
   }
 
   async withdraw(input: WithdrawFamilyPrice, now: Date) {
@@ -336,7 +621,7 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
             'FAMILY_QUOTE_EXPIRED',
             'Cotação expirada; solicite uma nova seleção.',
           )
-        return FamilyPricingQuoteSchema.parse(previous.document)
+        return storedQuote(previous.document)
       }
       const selected = await tx
         .select()
@@ -406,7 +691,7 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           'FAMILY_QUOTE_NOT_FOUND',
           'Cotação não encontrada neste contexto.',
         )
-      const quote = FamilyPricingQuoteSchema.parse(row.document)
+      const quote = storedQuote(row.document)
       const [claimedOrder] = await tx
         .select({ id: familyPricingQuotes.id })
         .from(familyPricingQuotes)

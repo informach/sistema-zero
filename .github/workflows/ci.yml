@@ -347,7 +347,7 @@ jobs:
 
       - name: Preços e cotações familiares Catalog (Postgres real)
         working-directory: packages/catalog
-        run: bun test tests/db/family-pricing.test.ts
+        run: bun test tests/db/family-pricing.test.ts tests/proposta/p1-04.test.ts
         env:
           FAMILY_PRICING_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
           FAMILY_PRICING_TEST_REQUIRED: '1'

@@ -40,6 +40,9 @@ function build(opts: { env?: typeof env; readinessOk?: boolean } = {}) {
   const familyPricing: FamilyPricingRepository = {
     prepareCatalog: sqlOnlyOperation,
     createDraft: sqlOnlyOperation,
+    state: sqlOnlyOperation,
+    registerApproval: sqlOnlyOperation,
+    revokeApproval: sqlOnlyOperation,
     publish: sqlOnlyOperation,
     withdraw: sqlOnlyOperation,
     quote: sqlOnlyOperation,

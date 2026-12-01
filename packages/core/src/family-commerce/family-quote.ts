@@ -1,8 +1,9 @@
 import { z } from 'zod'
+import { ACTIVITY_LIBRARY_KINDS, ActivityLibraryKindSchema } from '../activity-library/materials'
 import { InstantSchema, PolicyVersionSchema, Sha256Schema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
-import { FamilyOfferBenefitsSchema } from './benefits'
-import { PricingQuoteSnapshotSchema } from './pricing'
+import { type FamilyOfferBenefits, FamilyOfferBenefitsSchema } from './benefits'
+import { type PriceUnit, PriceUnitSchema, PricingQuoteSnapshotSchema } from './pricing'
 
 export const CommercialTermsSchema = z
   .strictObject({
@@ -14,11 +15,105 @@ export const CommercialTermsSchema = z
   })
   .readonly()
 
+/** Versão das regras de elegibilidade aplicadas pelo Catalog ao emitir a cotação. */
+export const FAMILY_QUOTE_ELIGIBILITY_POLICY = 'family-quote-eligibility-v1'
+/** Aumento de preço na renovação recorrente exige aviso e novo aceite (capítulo 09). */
+export const FAMILY_PRICE_INCREASE_NOTICE_DAYS = 30
+/** Tolerância de relógio entre o checkout que mede a cobertura e o Catalog que cota. */
+export const FAMILY_COVERAGE_CLOCK_SKEW_SECONDS = 30
+
+const profileCount = z.number().int().min(0).max(100_000)
+
+/**
+ * Cobertura vigente da família, informada pelo checkout interno a partir das fontes
+ * de direito (P1-03). O Catalog não consulta outro serviço: decide sobre esta prova e
+ * a congela na cotação. Nunca vem do navegador.
+ */
+export const FamilyQuoteCoverageSchema = z
+  .strictObject({
+    asOf: InstantSchema,
+    /** Plano familiar vigente (direto, parceria ou legado) e o que ele já inclui. */
+    activeFamilyPlan: z
+      .strictObject({ includesGame: z.boolean(), includesFreeTools: z.boolean() })
+      .readonly()
+      .nullable(),
+    admittedProfiles: profileCount,
+    gameCoveredProfiles: profileCount,
+    freeToolsCoveredProfiles: profileCount,
+    libraries: z
+      .array(
+        z
+          .strictObject({ library: ActivityLibraryKindSchema, coveredProfiles: profileCount })
+          .readonly(),
+      )
+      .max(ACTIVITY_LIBRARY_KINDS.length)
+      .readonly(),
+  })
+  .superRefine((coverage, ctx) => {
+    const covered = [
+      coverage.gameCoveredProfiles,
+      coverage.freeToolsCoveredProfiles,
+      ...coverage.libraries.map((library) => library.coveredProfiles),
+    ]
+    if (covered.some((count) => count > coverage.admittedProfiles))
+      ctx.addIssue({ code: 'custom', message: 'Cobertura acima dos perfis admitidos.' })
+    if (
+      new Set(coverage.libraries.map((library) => library.library)).size !==
+      coverage.libraries.length
+    )
+      ctx.addIssue({ code: 'custom', path: ['libraries'], message: 'Biblioteca repetida.' })
+  })
+  .readonly()
+export type FamilyQuoteCoverage = z.infer<typeof FamilyQuoteCoverageSchema>
+
+/** Renovação por componente: recorrente renova no mesmo termo; antecipado só por nova compra. */
+export const FamilyComponentRenewalSchema = z
+  .discriminatedUnion('kind', [
+    z.strictObject({
+      kind: z.literal('automatic_cycle'),
+      intervalMonths: z.literal(1),
+      terms: CommercialTermsSchema,
+      priceIncreaseNoticeDays: z.literal(FAMILY_PRICE_INCREASE_NOTICE_DAYS),
+    }),
+    z.strictObject({ kind: z.literal('none') }),
+  ])
+  .readonly()
+export type FamilyComponentRenewal = z.infer<typeof FamilyComponentRenewalSchema>
+
+/** A unidade cobrada precisa corresponder aos benefícios congelados da revisão. */
+export function unitMatchesBenefits(unit: PriceUnit, benefits: FamilyOfferBenefits): boolean {
+  const onlyAddon =
+    benefits.familyProfileCapacity === 0 &&
+    benefits.additionalProfileCapacity === 0 &&
+    benefits.library === null &&
+    !benefits.journey
+  switch (unit) {
+    case 'family_contract':
+      return benefits.familyProfileCapacity > 0
+    case 'additional_profile':
+      return benefits.additionalProfileCapacity > 0
+    case 'library_family_license':
+      return benefits.library !== null && benefits.libraryProfileCapacity > 0
+    case 'game_profile':
+      return onlyAddon && benefits.game && !benefits.freeTools
+    case 'free_tool_profile':
+      return onlyAddon && benefits.freeTools && !benefits.game
+    default:
+      return false
+  }
+}
+
 /** Catálogo congela as referências; o aceite do comprador é registrado pelo checkout. */
 export const FamilyPricingQuoteSchema = z
   .strictObject({
     checkoutContextId: IdentityUuidSchema,
     snapshot: PricingQuoteSnapshotSchema,
+    eligibility: z
+      .strictObject({
+        policyVersion: z.literal(FAMILY_QUOTE_ELIGIBILITY_POLICY),
+        coverage: FamilyQuoteCoverageSchema,
+      })
+      .readonly(),
     components: z
       .array(
         z
@@ -28,7 +123,9 @@ export const FamilyPricingQuoteSchema = z
             productId: IdentityUuidSchema,
             offerId: IdentityUuidSchema,
             offerRevision: VersionSchema,
+            priceSourceSha256: Sha256Schema,
             description: z.string().trim().min(1).max(500),
+            unit: PriceUnitSchema,
             benefits: FamilyOfferBenefitsSchema,
             quantity: z.number().int().min(1).max(100_000),
             pricingMode: z.enum(['one_time', 'subscription']),
@@ -42,7 +139,9 @@ export const FamilyPricingQuoteSchema = z
                 }),
               ])
               .readonly(),
+            autoRenew: z.boolean(),
             terms: CommercialTermsSchema,
+            renewal: FamilyComponentRenewalSchema,
             guaranteeDays: z.number().int().min(0).max(365),
             paymentMethods: z
               .array(z.enum(['pix', 'card']))
@@ -65,6 +164,15 @@ export const FamilyPricingQuoteSchema = z
         quote.components.length
     )
       ctx.addIssue({ code: 'custom', message: 'Componentes não correspondem às linhas cotadas.' })
+    if (
+      Date.parse(quote.eligibility.coverage.asOf) >
+      Date.parse(quote.snapshot.quotedAt) + FAMILY_COVERAGE_CLOCK_SKEW_SECONDS * 1_000
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['eligibility'],
+        message: 'Cobertura posterior à emissão da cotação.',
+      })
     for (const component of quote.components) {
       if (
         new Set(component.paymentMethods).size !== component.paymentMethods.length ||
@@ -85,6 +193,30 @@ export const FamilyPricingQuoteSchema = z
           (component.billingIntervalMonths !== null || component.accessPolicy.mode !== 'fixed'))
       )
         ctx.addIssue({ code: 'custom', message: 'Recorrência e vigência incompatíveis.' })
+      const recurring = component.pricingMode === 'subscription'
+      if (
+        component.autoRenew !== recurring ||
+        (component.renewal.kind === 'automatic_cycle') !== recurring
+      )
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Renovação automática só existe na assinatura recorrente.',
+        })
+      if (
+        component.renewal.kind === 'automatic_cycle' &&
+        (component.renewal.terms.version !== component.terms.version ||
+          component.renewal.terms.sha256 !== component.terms.sha256 ||
+          component.renewal.terms.documentUrl !== component.terms.documentUrl)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Renovação recorrente segue os termos aceitos na aquisição.',
+        })
+      if (!unitMatchesBenefits(component.unit, component.benefits))
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Unidade cobrada incompatível com os benefícios do componente.',
+        })
     }
   })
   .readonly()
