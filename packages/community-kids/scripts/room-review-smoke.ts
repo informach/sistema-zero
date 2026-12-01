@@ -15,6 +15,8 @@ declare global {
       project(point: MoradaVector): { x: number; y: number }
       zoom(): number
       enabled(): boolean
+      removePiece(): void
+      grabs(): number
     }
     __moradaQA?: { project(point: MoradaVector): { x: number; y: number } }
   }
@@ -89,15 +91,48 @@ try {
   const before = await page.evaluate(() => window.__moradaPointerQA?.zoom())
   await page.mouse.move(point.x, point.y)
   await page.mouse.wheel(0, -180)
+  let zoomError: string | undefined
   await page
     .waitForFunction((value) => window.__moradaPointerQA?.zoom() !== value, before, {
       timeout: 2000,
     })
-    .catch(() => {})
+    .catch((error: Error) => {
+      zoomError = error.message
+    })
   const after = await page.evaluate(() => window.__moradaPointerQA?.zoom())
   const enabled = await page.evaluate(() => window.__moradaPointerQA?.enabled())
-  check('two-finger-release', enabled === true, { before, after, enabled })
+  check(
+    'two-finger-release',
+    enabled === true &&
+      before !== undefined &&
+      after !== undefined &&
+      before !== after &&
+      zoomError === undefined,
+    { before, after, enabled, zoomError },
+  )
   await page.screenshot({ path: join(evidence, 'two-fingers.png') })
+
+  await page.goto(`${base}/?pointer=1&grab=1`)
+  await page.waitForFunction(() => window.__moradaPointerQA?.enabled())
+  await page.waitForLoadState('networkidle')
+  const heldPoint = await project(center)
+  await page.mouse.move(heldPoint.x, heldPoint.y)
+  await page.mouse.down()
+  await expect.poll(() => page.evaluate(() => window.__moradaPointerQA?.enabled())).toBe(false)
+  await page.evaluate(() => window.__moradaPointerQA?.removePiece())
+  await expect.poll(() => page.locator('#pointer-house').innerText()).toBe('[]')
+  await page.mouse.move(heldPoint.x + 60, heldPoint.y, { steps: 8 })
+  await page.mouse.up()
+  const removedGrab = await page.evaluate(() => ({
+    grabs: window.__moradaPointerQA?.grabs(),
+    enabled: window.__moradaPointerQA?.enabled(),
+  }))
+  check(
+    'unmount-during-press',
+    removedGrab.grabs === 0 && removedGrab.enabled === true,
+    removedGrab,
+  )
+  await page.screenshot({ path: join(evidence, 'unmounted-press.png') })
 
   const trophy = MORADA_CATALOG.pieces['trophy/trofeu-console']
   const shelf = MORADA_CATALOG.pieces[MORADA_TROPHY_SHELF]
