@@ -5,7 +5,10 @@ import {
 } from '@sistemazero/core/commerce'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { z } from 'zod'
+import { inspectFinancialCaptureSettlement } from './financial-capture-settlement'
 import { FinancialSourceConflictError } from './financial-source.errors'
+
+export { isProviderFinancialCoverageReview } from './financial-capture-settlement'
 
 const instant = z.iso
   .datetime({ offset: true })
@@ -45,20 +48,6 @@ export type FinancialCoverageReview =
   | { paymentId: string; reason: FinancialCaptureReviewReason }
   | { paymentId: null; reason: 'SOURCE_UNAVAILABLE'; unavailable: FinancialSourceUnavailableReason }
 
-const providerReviewReasons = {
-  MANUAL_SETTLEMENT: 'PROVIDER_MANUAL_SETTLEMENT',
-  CONTESTED: 'PROVIDER_CONTESTED',
-  REFUND_OBSERVED: 'PROVIDER_REFUND_OBSERVED',
-} as const
-
-/** Only an explicitly identified capture warning can coexist with other verified captures. */
-export function isProviderFinancialCoverageReview(reason: string): boolean {
-  return (
-    reason === 'PROVIDER_MANUAL_SETTLEMENT' ||
-    reason === 'PROVIDER_CONTESTED' ||
-    reason === 'PROVIDER_REFUND_OBSERVED'
-  )
-}
 export interface FinancialCoverage {
   source: { kind: 'purchase' | 'subscription'; id: string }
   sourceVersion: number
@@ -131,36 +120,9 @@ export function normalizeFinancialCaptures(
   for (const capture of facts.captures) {
     const review = (reason: FinancialCaptureReviewReason) =>
       result.review.push({ paymentId: capture.paymentId, reason })
-    if (!capture.ledgerConfirmed) {
-      review('LEDGER_UNCONFIRMED')
-      continue
-    }
-    if (capture.paidAt === null) {
-      review('PAYMENT_TIME_UNAVAILABLE')
-      continue
-    }
-    const paidAt = Date.parse(capture.paidAt)
-    if (
-      paidAt > capturedAt ||
-      (capture.refundedAt !== null &&
-        (Date.parse(capture.refundedAt) > capturedAt || Date.parse(capture.refundedAt) < paidAt))
-    ) {
-      review('CAPTURE_TIME_DIVERGENCE')
-      continue
-    }
-    if (capture.state === 'REFUNDED' && capture.refundedAt === null) {
-      review('REFUND_TIME_UNAVAILABLE')
-      continue
-    }
-    const providerReview = capture.providerReview
-    if (
-      providerReview?.occurrences.some(
-        (item) =>
-          Date.parse(item.observedAt) > capturedAt ||
-          (item.resolution !== null && Date.parse(item.resolution.observedAt) > capturedAt),
-      )
-    ) {
-      review('CAPTURE_TIME_DIVERGENCE')
+    const settlement = inspectFinancialCaptureSettlement(capture, capturedAt)
+    if (settlement.status === 'review') {
+      review(settlement.reason)
       continue
     }
     let startsAt: string, endsAt: string | null
@@ -196,9 +158,8 @@ export function normalizeFinancialCaptures(
         endsAt = end.toISOString()
       }
     }
-    const openReviews = providerReview?.occurrences.filter((item) => item.resolution === null) ?? []
-    if (openReviews.length) {
-      for (const item of openReviews) review(providerReviewReasons[item.reason])
+    if (settlement.openReviews.length) {
+      for (const reason of settlement.openReviews) review(reason)
       continue
     }
     // Stopping renewal never clips a confirmed period. A refund affects only its real capture.
@@ -208,7 +169,12 @@ export function normalizeFinancialCaptures(
     )
       endsAt = capture.refundedAt
     if (endsAt !== null && Date.parse(endsAt) <= Date.parse(startsAt)) continue
-    result.captures.push({ paymentId: capture.paymentId, paidAt: capture.paidAt, startsAt, endsAt })
+    result.captures.push({
+      paymentId: capture.paymentId,
+      paidAt: settlement.paidAt,
+      startsAt,
+      endsAt,
+    })
   }
   return result
 }
