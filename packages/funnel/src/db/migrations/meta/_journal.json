@@ -183,6 +183,13 @@
       "when": 1795943863537,
       "tag": "0025_plan_changes",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796154205324,
+      "tag": "0026_silky_doctor_strange",
+      "breakpoints": true
     }
   ]
 }

@@ -82,6 +82,16 @@ Mudanças compartilhadas, cada uma em commit pequeno e separado:
 - Observação: o CI de tipos de `e194579ad` falhou em `tests/guardian-coverage-deadline.test.ts` e
   `tests/db/access-rights-p103.test.ts:870` (revisão da P1-03 pela frente principal); esta
   frente não alterou esses arquivos.
+- **Atualização depois da direção vigente (01/12, tarde):** checkout avançado para `cc95be349`
+  sem conflito. Assumida a migration **Funnel `0026_silky_doctor_strange`** (6 tabelas novas do
+  pedido V2; nenhuma tabela existente muda), gerada pelo drizzle-kit com a `0025` como última.
+  Nenhuma outra migration além da Payments `0031` já publicada.
+- **Arquivos de teste compartilhados do Members (aditivo):** `tests/db/access-rights-database.ts`
+  passa a devolver também a `url` do banco novo (nenhum chamador existente muda) e o script novo
+  `tests/support/serve-members-for-p105.ts` sobe o Members completo para o probe da P1-05. Nada em
+  `composition-root.ts`, `server.ts`, `access-rights` ou Auth depois do merge `1828706d6`.
+- A P1-05 não fabrica D1–D4: família de quem compra, escolha de perfis e cobertura ficam em portas
+  que recusam com 503 e o nome da dependência até a P1-02 publicar o contrato.
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 
