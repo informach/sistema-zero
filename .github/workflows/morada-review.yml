@@ -34,7 +34,7 @@
         {
           "uses": "actions/checkout@v5",
           "with": {
-            "ref": "59ad1534c49189ab61be8058f7872bfbfd2946fe",
+            "ref": "50127df567ed39ec3e170134ab45410f30a29cfb",
             "path": "code"
           }
         },
@@ -62,12 +62,12 @@
         },
         {
           "name": "Formatar arquivos alterados e guardar delta",
-          "run": "bun x --no-install biome check --write 'packages/core/src/learning/scene/hidratacao.test.ts'\ngit diff --binary > ../formatting.patch",
+          "run": "bun x --no-install biome check --write scripts/ci/staging-deploy-workflow.test.ts\ngit diff --binary > ../formatting.patch",
           "working-directory": "code"
         },
         {
           "name": "Core, servidor e editores",
-          "run": "bun --no-env-file test packages/core/src/learning/scene/hidratacao.test.ts\nbun run --cwd packages/core typecheck",
+          "run": "bun --no-env-file test scripts/ci scripts/release",
           "working-directory": "code"
         },
         {

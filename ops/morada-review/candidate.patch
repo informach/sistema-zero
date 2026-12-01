@@ -1,22 +1,28 @@
-diff --git a/packages/core/src/learning/scene/hidratacao.test.ts b/packages/core/src/learning/scene/hidratacao.test.ts
-index 0072dac3c..94d672ff5 100644
---- a/packages/core/src/learning/scene/hidratacao.test.ts
-+++ b/packages/core/src/learning/scene/hidratacao.test.ts
-@@ -129,8 +129,7 @@ describe('M-1: o que o player grava hoje volta IDÊNTICO nas 45 cenas', () => {
- })
- 
- describe('M-1: retrato com campo faltando é RECUSADO, nos 36 grupos', () => {
--  test('⚠️⚠️ nas 45 cenas, qualquer campo derrubado dentro de um grupo invalida o retrato', () => {
--    for (const scene of SCENE_IDS) {
-+  test.each(SCENE_IDS)('%s: qualquer campo derrubado dentro de um grupo invalida o retrato', (scene) => {
-       const base = experimentacaoDoModelo(scene).state as unknown as Record<string, unknown>
-       for (const grupo of Object.keys(base)) {
-         const valor = base[grupo]
-@@ -144,7 +143,6 @@ describe('M-1: retrato com campo faltando é RECUSADO, nos 36 grupos', () => {
-           )
-         }
-       }
--    }
-   })
- 
-   test('⚠️ o GRUPO inteiro ausente continua abrindo com o padrão de fábrica', () => {
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 0b1617084..647abf7f9 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -784,7 +784,9 @@ jobs:
+   studio-e2e-chromium:
+     name: studio-e2e-chromium-${{ matrix.shard }}
+     runs-on: ubuntu-24.04
+-    timeout-minutes: 30
++    # 166 cases in shard 3 plus compiler/browser setup exceeded 30m on 01/12.
++    # Keep per-test deadlines and the full three-shard suite unchanged.
++    timeout-minutes: 40
+     strategy:
+       fail-fast: false
+       matrix:
+diff --git a/scripts/ci/staging-deploy-workflow.test.ts b/scripts/ci/staging-deploy-workflow.test.ts
+index 3477bcf99..f09a3ffa9 100644
+--- a/scripts/ci/staging-deploy-workflow.test.ts
++++ b/scripts/ci/staging-deploy-workflow.test.ts
+@@ -105,7 +105,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
+     'studio-storage-macos': 15,
+     'desktop-windows': 20,
+     'community-kids-e2e': 45,
+-    'studio-e2e-chromium': 30,
++    'studio-e2e-chromium': 40,
+     'studio-e2e-firefox': 20,
+     'studio-e2e-webkit': 20,
+     'members-image': 25,
