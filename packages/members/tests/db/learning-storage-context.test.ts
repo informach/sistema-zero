@@ -52,6 +52,7 @@ import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/
 import { DrizzleLearningActivityRepository } from '../../src/infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningCertificateRepository } from '../../src/infrastructure/persistence/drizzle/learning-certificate.repository'
+import { DrizzleLearningCourseProgressReader } from '../../src/infrastructure/persistence/drizzle/learning-course-progress.reader'
 import { DrizzleLearningGalleryCopyRepository } from '../../src/infrastructure/persistence/drizzle/learning-gallery-copy.repository'
 import { DrizzleLearningLessonDraftReader } from '../../src/infrastructure/persistence/drizzle/learning-lesson-draft.reader'
 import { DrizzleLearningLessonStateRepository } from '../../src/infrastructure/persistence/drizzle/learning-lesson-state.repository'
@@ -985,6 +986,231 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .from(learningLessonSubjects)
         .where(eq(learningLessonSubjects.lessonId, fixture.lessonId)),
     ).toHaveLength(0)
+  })
+
+  test('progresso nativo do curso usa catálogo publicado, origem estável e última atividade combinada sem criar estado em GET', async () => {
+    let time = base
+    const now = () => new Date(time)
+    const c = child(),
+      fixture = await activityFixture(),
+      reader = new DrizzleLearningCourseProgressReader(current().db, now)
+    const empty = await reader.read(c.scope, fixture.courseId.toUpperCase())
+    expect(empty.totalLessons).toBe(1)
+    expect(empty.completedLessons).toBe(0)
+    expect(empty.lastAccess).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+    await new DrizzleLearningLessonStateRepository(current().db, clock).complete(
+      c.scope,
+      fixture.lessonId,
+      fixture.publication,
+    )
+    time = base + 10
+    await new DrizzleLearningLessonStateRepository(current().db, now).savePosition(
+      c.scope,
+      fixture.lessonId,
+      72,
+      fixture.publication,
+    )
+    time = base + 20
+    await new DrizzleLearningActivityRepository(current().db, now).save(
+      c.scope,
+      {
+        lessonId: fixture.lessonId,
+        progress: { ...fixture.progress, updatedAt: now().toISOString() },
+      },
+      fixture.publication,
+    )
+    time = base + 30
+    await new DrizzleLearningActivityRepository(current().db, now).navigate(
+      c.scope,
+      fixture.lessonId,
+      fixture.sectionId,
+      false,
+      fixture.publication,
+    )
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    const state = await reader.read(withAnotherAuthorizer(c.scope), fixture.courseId)
+    expect(state.completedLessonIds).toEqual([fixture.lessonId])
+    expect(state.completedLessons).toBe(1)
+    expect(state.totalLessons).toBe(1)
+    expect(state.lastCompletedAt).toEqual(clock())
+    expect(state.lastAccess).toEqual({ lessonId: fixture.lessonId, at: now() })
+    await current()
+      .db.update(lessons)
+      .set({ isPublished: false })
+      .where(eq(lessons.id, fixture.lessonId))
+    const hidden = await reader.read(c.scope, fixture.courseId)
+    expect(hidden.totalLessons).toBe(0)
+    expect(hidden.completedLessons).toBe(0)
+    expect(hidden.lastCompletedAt).toBeNull()
+    expect(hidden.lastAccess).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(lessonCompletions)
+        .where(eq(lessonCompletions.lessonId, fixture.lessonId)),
+    ).toHaveLength(1)
+  })
+
+  test('mover aula concluída muda a composição atual dos cursos sem regravar o curso histórico da conclusão', async () => {
+    const c = child(),
+      first = await platformActionFixture(),
+      other = await platformActionFixture(),
+      reader = new DrizzleLearningCourseProgressReader(current().db, clock)
+    await new DrizzleLearningLessonStateRepository(current().db, clock).complete(
+      c.scope,
+      first.lessonId,
+      first.publication,
+    )
+    await current()
+      .db.update(lessons)
+      .set({ courseId: other.courseId, moduleId: other.lesson.moduleId, sortOrder: 1 })
+      .where(eq(lessons.id, first.lessonId))
+    const before = await reader.read(c.scope, first.courseId),
+      after = await reader.read(c.scope, other.courseId)
+    expect(before.totalLessons).toBe(0)
+    expect(before.completedLessons).toBe(0)
+    expect(after.totalLessons).toBe(2)
+    expect(after.completedLessonIds).toEqual([first.lessonId])
+    const [fact] = await current()
+      .db.select()
+      .from(lessonCompletions)
+      .where(eq(lessonCompletions.lessonId, first.lessonId))
+    expect(fact?.courseId).toBe(first.courseId)
+  })
+
+  test('curso nativo recusa histórico não classificado e não usa binding válido para corrigir origem divergente', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      reader = new DrizzleLearningCourseProgressReader(current().db, clock)
+    await current().db.insert(lessonNavigation).values({
+      userId: c.profileId,
+      accountId: c.creator,
+      lessonId: fixture.lessonId,
+      sectionId: fixture.sectionId,
+      updatedAt: clock(),
+    })
+    expect(await rejected(() => reader.read(c.scope, fixture.courseId))).toBeInstanceOf(
+      LearningSubjectClassificationRequiredError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+    await current().db.insert(learningLessonSubjects).values({
+      subjectId: c.profileId,
+      lessonId: fixture.lessonId,
+      subjectKind: 'learner_profile',
+      creatorAccountSnapshotId: c.creator,
+      createdAt: clock(),
+    })
+    await current()
+      .db.update(lessonNavigation)
+      .set({ accountId: c.scope.scope.actor.userId })
+      .where(eq(lessonNavigation.lessonId, fixture.lessonId))
+    expect(await rejected(() => reader.read(c.scope, fixture.courseId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+  })
+
+  test('qualificação nativa em lote recusa uma aula sem binding mesmo quando outra aula do curso já está classificada', async () => {
+    const c = child(),
+      known = await platformActionFixture(),
+      unknown = await sectionFixture(),
+      reader = new DrizzleLearningCourseProgressReader(current().db, clock)
+    await new DrizzleLearningLessonStateRepository(current().db, clock).complete(
+      c.scope,
+      known.lessonId,
+      known.publication,
+    )
+    await current()
+      .db.update(lessons)
+      .set({ courseId: known.courseId, moduleId: known.lesson.moduleId, sortOrder: 1 })
+      .where(eq(lessons.id, unknown.lessonId))
+    await current().db.insert(lessonNavigation).values({
+      userId: c.profileId,
+      accountId: c.creator,
+      lessonId: unknown.lessonId,
+      sectionId: unknown.sectionId,
+      updatedAt: clock(),
+    })
+    expect(await rejected(() => reader.read(c.scope, known.courseId))).toBeInstanceOf(
+      LearningSubjectClassificationRequiredError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(lessonNavigation)
+        .where(eq(lessonNavigation.lessonId, unknown.lessonId)),
+    ).toHaveLength(1)
+  })
+
+  test('progresso nativo separa UUID adulto infantil e não adota histórico por alterar público do curso', async () => {
+    const c = child(true),
+      kids = await sectionFixture(),
+      adult = await sectionFixture('adult'),
+      reader = new DrizzleLearningCourseProgressReader(current().db, clock),
+      states = new DrizzleLearningLessonStateRepository(current().db, clock),
+      account: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId }
+    await states.complete(c.scope, kids.lessonId, kids.publication)
+    await states.savePosition(account, adult.lessonId, 13, adult.publication)
+    expect((await reader.read(c.scope, kids.courseId)).completedLessons).toBe(1)
+    expect((await reader.read(account, adult.courseId)).completedLessons).toBe(0)
+    expect((await reader.read(account, adult.courseId)).lastAccess?.lessonId).toBe(adult.lessonId)
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult' })
+      .where(eq(courses.id, kids.courseId))
+    expect(await rejected(() => reader.read(account, kids.courseId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(await rejected(() => reader.read(c.scope, adult.courseId))).toBeInstanceOf(
+      ForbiddenError,
+    )
+  })
+
+  test('leitura nativa do curso não devolve progresso quando a prova vence durante SELECT bloqueado', async () => {
+    let time = base
+    const c = child(),
+      fixture = await sectionFixture(),
+      reader = new DrizzleLearningCourseProgressReader(current().db, () => new Date(time)),
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`lock table members.lesson_completions in access exclusive mode`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = reader.read(c.scope, fixture.courseId).then(
+      () => null,
+      (cause) => cause,
+    )
+    try {
+      await waitForDatabaseWait('relation')
+      time = base + 2001
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
   })
 
   test('conclusão e retomada preservam sujeito e origem entre guardiões sem depender do login do criador', async () => {

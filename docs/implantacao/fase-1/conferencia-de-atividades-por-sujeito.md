@@ -134,7 +134,29 @@ revisão independente sem novo achado. O novo coordenador é interno e ainda nã
 está na DI: agregados de curso, recompensas e resposta pública completa precisam
 ser integrados antes do corte, sem inventar efeitos ou permissões.
 
-### Integração pública pendente
+### Progresso do curso
+
+`LearningCourseProgressReader` reúne curso, grade publicada, conclusões e última
+atividade num único snapshot. Numerador, denominador e últimas atividades usam
+as mesmas aulas publicadas em módulos ativos. Posição de vídeo, progresso de
+bloco e navegação continuam fatos separados; a última atividade combina seus
+horários sem sobrescrever a posição.
+
+Mover uma aula altera a composição atual dos cursos. Sua conclusão continua
+pertencendo ao aprendiz e pode aparecer na nova grade, enquanto o `courseId`
+histórico do fato permanece intacto. Isso não transfere licença, autoria ou
+namespace. Retirar uma aula da publicação deixa seu histórico armazenado e a
+exclui dos totais atuais. Relatórios históricos de responsáveis ou equipe
+precisam de autoridade própria e não usam este leitor como atalho.
+
+A qualificação de aulas e de origem é feita em lote, compartilhada com os
+leitores/escritores individuais: onze fontes de fatos sem classificação e seis
+fontes com proveniência explícita. Um binding válido em uma aula não permite
+adotar o histórico desconhecido de outra. GET não cria perfil ou classificação.
+SQL 107 testes/516 asserções; revisão independente sem novo achado. Sem DI,
+DDL, migração operacional ou inferência de acesso pelo catálogo.
+
+### Corte público ainda pendente
 
 Este recorte não encerra o achado 021001 no consumidor: o corte real ainda
 precisa integrar todos os leitores e escritores da aula, retirar os caminhos

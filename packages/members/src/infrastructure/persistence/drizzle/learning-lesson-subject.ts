@@ -1,5 +1,6 @@
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, eq, sql } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type { Database } from './db'
@@ -23,42 +24,64 @@ import {
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
-async function readBinding(tx: Transaction, identity: LearningStorageIdentity, lessonId: string) {
+/** Batch qualification uses the same snapshot; it never infers ownership from the catalogue. */
+export async function readLearningLessonSubjects(
+  tx: Transaction,
+  identity: LearningStorageIdentity,
+  lessonInputs: readonly string[],
+) {
+  const lessonIds = [...new Set(lessonInputs.map((id) => IdentityUuidSchema.parse(id)))]
+  const bindings = new Map<string, typeof learningLessonSubjects.$inferSelect>()
+  if (!lessonIds.length) return bindings
   const owner = learningSubjectCoordinates(identity)
-  const [binding] = await tx
+  const rows = await tx
     .select()
     .from(learningLessonSubjects)
     .where(
       and(
         eq(learningLessonSubjects.subjectId, owner.userId),
-        eq(learningLessonSubjects.lessonId, lessonId),
+        inArray(learningLessonSubjects.lessonId, lessonIds),
       ),
     )
-    .limit(1)
-  if (binding) {
-    if (
-      binding.subjectKind !== identity.kind ||
-      binding.creatorAccountSnapshotId !== owner.accountId
-    )
+  for (const row of rows) {
+    if (row.subjectKind !== identity.kind || row.creatorAccountSnapshotId !== owner.accountId)
       throw new LearningConflictError()
-    return binding
+    bindings.set(row.lessonId, row)
   }
-  // Missing binding is not proof that old facts belong to this namespace, even with equal UUIDs.
-  const [facts] = await tx.execute<{ present: boolean }>(sql`select exists (
-    select 1 from ${lessonSectionProgress} where ${lessonSectionProgress.userId}=${owner.userId}::uuid and ${lessonSectionProgress.lessonId}=${lessonId}::uuid
-    union all select 1 from ${lessonEvidence} where ${lessonEvidence.userId}=${owner.userId}::uuid and ${lessonEvidence.lessonId}=${lessonId}::uuid
-    union all select 1 from ${lessonNavigation} where ${lessonNavigation.userId}=${owner.userId}::uuid and ${lessonNavigation.lessonId}=${lessonId}::uuid
-    union all select 1 from ${lessonBlockProgress} where ${lessonBlockProgress.userId}=${owner.userId}::uuid and ${lessonBlockProgress.lessonId}=${lessonId}::uuid
-    union all select 1 from ${learningAttempts} where ${learningAttempts.userId}=${owner.userId}::uuid and ${learningAttempts.lessonId}=${lessonId}::uuid
-    union all select 1 from ${lessonCompletions} where ${lessonCompletions.userId}=${owner.userId}::uuid and ${lessonCompletions.lessonId}=${lessonId}::uuid
-    union all select 1 from ${lessonProgress} where ${lessonProgress.userId}=${owner.userId}::uuid and ${lessonProgress.lessonId}=${lessonId}::uuid
-    union all select 1 from ${quizAttempts} where ${quizAttempts.userId}=${owner.userId}::uuid and ${quizAttempts.lessonId}=${lessonId}::uuid
-    union all select 1 from ${studioSubmissions} where ${studioSubmissions.userId}=${owner.userId}::uuid and ${studioSubmissions.lessonId}=${lessonId}::uuid
-    union all select 1 from ${galleryCopyAttempts} inner join ${lessonBlocks} on ${lessonBlocks.id}=${galleryCopyAttempts.blockId} where ${galleryCopyAttempts.userId}=${owner.userId}::uuid and ${lessonBlocks.lessonId}=${lessonId}::uuid
-    union all select 1 from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${studioLessonBindings.userId}=${owner.userId}::uuid and ${studioLessonBaselines.lessonId}=${lessonId}::uuid
-  ) as present`)
+  const missing = lessonIds.filter((id) => !bindings.has(id))
+  if (!missing.length) return bindings
+  // Missing binding is not proof that legacy facts belong to this namespace, even with equal UUIDs.
+  const direct = [
+    lessonSectionProgress,
+    lessonEvidence,
+    lessonNavigation,
+    lessonBlockProgress,
+    learningAttempts,
+    lessonCompletions,
+    lessonProgress,
+    quizAttempts,
+    studioSubmissions,
+  ] as const
+  const checks = direct.map(
+    (table) =>
+      sql`select 1 from ${table} where ${eq(table.userId, owner.userId)} and ${inArray(table.lessonId, missing)}`,
+  )
+  checks.push(
+    sql`select 1 from ${galleryCopyAttempts} inner join ${lessonBlocks} on ${lessonBlocks.id}=${galleryCopyAttempts.blockId} where ${eq(galleryCopyAttempts.userId, owner.userId)} and ${inArray(lessonBlocks.lessonId, missing)}`,
+  )
+  checks.push(
+    sql`select 1 from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${eq(studioLessonBindings.userId, owner.userId)} and ${inArray(studioLessonBaselines.lessonId, missing)}`,
+  )
+  const [facts] = await tx.execute<{ present: boolean }>(
+    sql`select exists (${sql.join(checks, sql` union all `)}) as present`,
+  )
   if (facts?.present) throw new LearningSubjectClassificationRequiredError()
-  return null
+  return bindings
+}
+
+async function readBinding(tx: Transaction, identity: LearningStorageIdentity, lessonId: string) {
+  const id = IdentityUuidSchema.parse(lessonId)
+  return (await readLearningLessonSubjects(tx, identity, [id])).get(id) ?? null
 }
 
 /** Read-only, under the caller's current subject snapshot. Never classifies on GET. */

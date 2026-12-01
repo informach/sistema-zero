@@ -163,6 +163,13 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_course_progress_reader_prepared",
+          "sql": "107pass/0fail/516asserts",
+          "review": "Independent read-only review clean; no new empty round",
+          "scope": "One read-only snapshot of course, published lessons in active modules, qualified completions and latest combined playback/block/navigation activity. Same visible lesson set for numerator/denominator/activity; historical courseId untouched on course moves. Shared batch qualification preserves11 unknown-fact sources and6 provenance checks; known binding in another lesson does not adopt unknown history. GET creates no profile/binding, actor/creator/payer remain separate, final Auth deadline enforced. No DI, DDL, license inference or parent/staff reporting.",
+          "ci": "723131055 SQL7 success46593490348; Members/identity/finance types success46593490359 with interfaces still active at observation. Global a07 source46592048788 still running tests/browser; no new Auth runtime producer qualification inferred."
+        },
+        {
           "kind": "native_lesson_completion_and_resume_coordinator_prepared",
           "sql": "101pass/0fail/485asserts",
           "legacyHttpRegression": "167pass/0fail/696asserts,10 focused integration files",

@@ -3,45 +3,20 @@ import type {
   LearningStorageContext,
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
-import { eq, sql } from 'drizzle-orm'
+import { eq } from 'drizzle-orm'
 import { isCourseAccessible } from '../../../domain/course/course'
 import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { LearningLessonPublication } from '../../../domain/learning/lesson-publication'
 import type { Database } from './db'
+import { assertLearningFactProvenance } from './learning-fact-provenance'
 import { bindLearningLessonSubject, readLearningLessonSubject } from './learning-lesson-subject'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import { lockLessonStructureForLearning, readLessonStructure } from './lesson-structure'
-import {
-  activeLessonBlocks,
-  courses,
-  learningAttempts,
-  lessonBlockProgress,
-  lessonEvidence,
-  lessonNavigation,
-  lessonSectionProgress,
-  lessons,
-  studioSubmissions,
-} from './schema'
+import { activeLessonBlocks, courses, lessons } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
-
-async function assertFactProvenance(
-  tx: Transaction,
-  owner: ReturnType<typeof learningSubjectCoordinates>,
-  lessonId: string,
-) {
-  const [row] = await tx.execute<{ invalid: boolean }>(sql`select exists (
-    select 1 from ${lessonSectionProgress} where ${lessonSectionProgress.userId}=${owner.userId}::uuid and ${lessonSectionProgress.lessonId}=${lessonId}::uuid and ${lessonSectionProgress.accountId} is distinct from ${owner.accountId}::uuid
-    union all select 1 from ${lessonEvidence} where ${lessonEvidence.userId}=${owner.userId}::uuid and ${lessonEvidence.lessonId}=${lessonId}::uuid and ${lessonEvidence.accountId} is distinct from ${owner.accountId}::uuid
-    union all select 1 from ${lessonNavigation} where ${lessonNavigation.userId}=${owner.userId}::uuid and ${lessonNavigation.lessonId}=${lessonId}::uuid and ${lessonNavigation.accountId} is distinct from ${owner.accountId}::uuid
-    union all select 1 from ${lessonBlockProgress} where ${lessonBlockProgress.userId}=${owner.userId}::uuid and ${lessonBlockProgress.lessonId}=${lessonId}::uuid and ${lessonBlockProgress.accountId} is distinct from ${owner.accountId}::uuid
-    union all select 1 from ${learningAttempts} where ${learningAttempts.userId}=${owner.userId}::uuid and ${learningAttempts.lessonId}=${lessonId}::uuid and ${learningAttempts.accountId} is distinct from ${owner.accountId}::uuid
-    union all select 1 from ${studioSubmissions} where ${studioSubmissions.userId}=${owner.userId}::uuid and ${studioSubmissions.lessonId}=${lessonId}::uuid and ${studioSubmissions.accountId} is distinct from ${owner.accountId}::uuid
-  ) as invalid`)
-  if (row?.invalid) throw new LearningConflictError()
-}
 
 /** Qualifies the physical lesson namespace, not a commercial permission to open that lesson. */
 async function readLessonCourse(tx: Transaction, lessonId: string) {
@@ -157,7 +132,7 @@ export async function withLearningLessonRead<T>(
     await readLearningLessonSubject(tx, identity, lessonId)
     const course = await readLessonCourse(tx, lessonId)
     assertLessonSubject(identity, course)
-    await assertFactProvenance(tx, learningSubjectCoordinates(identity), lessonId)
+    await assertLearningFactProvenance(tx, identity, [lessonId])
     return work(tx, learningSubjectCoordinates(identity), { identity, course })
   })
 }
@@ -178,7 +153,7 @@ export async function withLearningLessonWrite<T>(
     await readLearningLessonSubject(tx, identity, lessonId)
     const course = await lockLessonCourse(tx, lessonId)
     assertLessonSubject(identity, course)
-    await assertFactProvenance(tx, learningSubjectCoordinates(identity), lessonId)
+    await assertLearningFactProvenance(tx, identity, [lessonId])
     await bindLearningLessonSubject(tx, identity, lessonId, at)
     return work(tx, learningSubjectCoordinates(identity), at, course)
   })

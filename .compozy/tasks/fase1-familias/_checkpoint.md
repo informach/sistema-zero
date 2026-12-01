@@ -3,6 +3,26 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa: progresso de curso por sujeito preparado, sem DI.**
+LearningCourseProgressReader reúne curso/grade publicada/conclusões/última
+atividade em readonlysnapshot. Mesmo conjunto publicado em módulos ativos para
+numerador, denominador e atividade; mover aula não regrava courseId histórico.
+Binding/origem não são inferidos pelo catálogo e não concedem licença. Qualifica
+em lote11fontes sem classificação e6fontes de proveniência, compartilhadas com
+helper individual; evita consulta por cada aula. GET nunca materializa perfil ou
+binding. SQL107/516, review independente limpo. Inclui lote misto conhecido+
+desconhecido, combinação posição/bloco/navegação, namespacesUUIDiguais, troca de
+guardião/logincriador cercado, retirada/movimento de aula e prazo final apósSQL.
+723131055 publicado: SQL7 GitHub46593490348 aprovado; tipos Members/identidade/
+financeiro46593490359 aprovados, interfaces ainda ativas. Global a07
+46592048788 em testes/browser na última consulta, sem deploy Auth novo confirmado.
+Publicar este delta+doc/ADR, mantendo Gateway/preferências/provider LOCAL fora.
+Próximo: leitura da aula/entregas e composição nativa completa com autorização
+real por recurso. Depois efeitos/Jornada/ferramentas/threads/jobs, remoçãoV2 eUX.
+Produtor Auth verifiedActor READY continua obrigatório antes de DI.021001 aberto;
+P1-01 única concluída. Sem DDL/migração operacional ou avanço de outras etapas.
+
+
 **P1-02 ativa: conclusão e retomada nativas preparadas, sem DI.**
 LearnerLessonStateService compartilha requisitos/erros com MarkLessonComplete.
 Usa settleall, preserva primeiro instante, concorrência idempotente e aula já

@@ -121,3 +121,19 @@ porta preparada não é uma autorização de emissão pública. Os leitores púb
 preservam os certificados não classificados. Cutover e posterior NOTNULL exigem
 qualificar o histórico e retirar todos os escritores legados em cada ambiente.
 Nenhum apply de produção ou classificação operacional ocorreu neste recorte.
+
+## Visão atual do progresso de curso
+
+O leitor nativo de estudo usa as aulas publicadas em módulos ativos para o
+numerador, denominador e últimas atividades. Qualifica namespace/proveniência
+por bindings imutáveis em lote; não infere posse pelo catálogo nem cria bindings
+em GET. As onze fontes para detectar fatos não classificados e seis fontes de
+proveniência são compartilhadas com o caminho individual.
+
+Mover uma aula entre cursos altera a composição da visão atual, conservando a
+conclusão daquele aprendiz. O courseId histórico da conclusão não é atualizado.
+Uma mudança de público não permite ao adulto de mesmo UUID herdar o histórico
+infantil. Retirar conteúdo da grade não apaga seus fatos e os relatórios
+históricos continuam separados por finalidade. O leitor não fornece licença,
+não reatribui pagador e não paga recompensas. Preparado sem DI: SQL107/516 e
+review independente limpo; integração e021001 permanecem pendentes.

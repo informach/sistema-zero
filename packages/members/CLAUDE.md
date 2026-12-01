@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: progresso de curso por sujeito (01/12/2026, sem DI)
+
+LearningCourseProgressReader usa um snapshot de curso/grade publicada em módulos
+ativos/conclusões e última atividade combinada. Numerador/denominador/atividade
+usam os mesmos IDs; courseId histórico não muda ao mover aula. Não infere licença
+ou namespace pelo catálogo. readLearningLessonSubjects qualifica lote pelas11
+fontes, assertLearningFactProvenance compartilha6cercas com o helper individual.
+Um binding em outra aula não regulariza fato desconhecido. GET não cria estado.
+SQL107/516 e review independente limpo; sem DDL/DI/reporting parental ou equipe.
+Guia conferencia-de-atividades-por-sujeito e ADR007.021001 permanece pendente.
+
+
 ## P1-02: coordenação de conclusão e retomada (01/12/2026, sem DI)
 
 LearnerLessonStateService usa requisitos/erros compartilhados com o legado em
