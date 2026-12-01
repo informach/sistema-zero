@@ -1,0 +1,366 @@
+import { expect, test } from 'bun:test'
+import {
+  captureFinancialSourceSnapshot,
+  type FinancialSourceFacts,
+} from './financial-source-snapshot'
+import {
+  PurchasedFinancialCaptureConflictError,
+  verifyPurchasedFinancialCapture,
+} from './purchased-financial-capture'
+import {
+  type PurchasedOfferSnapshotV2,
+  purchasedOfferFingerprint,
+} from './purchased-offer-snapshot'
+
+async function fixture(recurring = false) {
+  const paymentId = crypto.randomUUID(),
+    contractId = crypto.randomUUID(),
+    source = {
+      kind: recurring ? ('subscription' as const) : ('payment' as const),
+      id: recurring ? crypto.randomUUID() : paymentId,
+    },
+    offerId = crypto.randomUUID(),
+    now = '2026-12-01T12:00:00.000Z',
+    commercial: PurchasedOfferSnapshotV2 = {
+      version: 2,
+      offerId,
+      offerSlug: 'original-commercial',
+      pricingMode: recurring ? 'subscription' : 'one_time',
+      billingIntervalMonths: recurring ? 1 : null,
+      accessMode: recurring ? 'billing_cycle' : 'fixed',
+      accessDurationValue: recurring ? null : 6,
+      accessDurationUnit: recurring ? null : 'months',
+      listPriceCents: 9700,
+      couponCode: null,
+      discountCents: 0,
+      chargedPriceCents: 9700,
+      currency: 'BRL',
+      guaranteeDays: 7,
+      termsVersion: 'original-terms',
+      purchaseFulfillment: {
+        version: 1,
+        offerId,
+        offerSlug: 'original-commercial',
+        advertisedAccessDays: null,
+        items: [
+          {
+            productId: crypto.randomUUID(),
+            sku: 'studio',
+            name: 'Estúdio',
+            kind: 'tool',
+            isPrimary: true,
+            fulfillment: {
+              accessType: 'course',
+              courseRef: 'studio',
+              studioHosting: { version: 1, singlePlayer: true, multiplayer: true },
+            },
+          },
+        ],
+      },
+    },
+    facts: FinancialSourceFacts = {
+      source,
+      consumerId: 'actual-money-owner',
+      status: recurring ? 'CANCELED' : 'PAID',
+      billingIntervalMonths: recurring ? 1 : null,
+      renewalStoppedAt: recurring ? now : null,
+      purchaseContract: {
+        version: 1,
+        id: contractId,
+        hash: await purchasedOfferFingerprint(commercial),
+      },
+      captures: [
+        {
+          paymentId,
+          providerPaymentId: '391',
+          state: 'PAID',
+          amountInCents: '9700',
+          currency: 'BRL',
+          paidAt: '2026-11-30T12:00:00.000Z',
+          refundedAt: null,
+          ledgerConfirmed: true,
+          billingPeriod: recurring
+            ? { startsAt: '2026-11-30T12:00:00.000Z', endsAt: '2026-12-30T12:00:00.000Z' }
+            : null,
+        },
+      ],
+    }
+  const input = {
+    source,
+    expectedConsumerId: facts.consumerId,
+    purchaseContractId: contractId,
+    initialPaymentId: paymentId,
+    paymentId,
+    commercial,
+    clock: () => new Date(now),
+  }
+  async function observe() {
+    const result = await captureFinancialSourceSnapshot(facts, {
+      sourceVersion: 1,
+      capturedAt: now,
+    })
+    return {
+      version: 1 as const,
+      reference: {
+        version: 1 as const,
+        eventId: crypto.randomUUID(),
+        source,
+        consumerId: facts.consumerId,
+        sourceVersion: 1,
+        snapshotHash: result.snapshotHash,
+      },
+      snapshot: result.snapshot,
+      observedAt: now,
+    }
+  }
+  return { facts, input, observe, paymentId, commercial, now }
+}
+
+test.each([
+  false,
+  true,
+])('actual owned cash is qualified under the frozen original contract; recurring: %s', async (recurring) => {
+  const f = await fixture(recurring),
+    result = await verifyPurchasedFinancialCapture(await f.observe(), f.input)
+  expect(result.assessment).toEqual({
+    kind: 'PAID',
+    paymentId: f.paymentId,
+    paidAt: f.facts.captures[0]!.paidAt!,
+    billingPeriod: f.facts.captures[0]!.billingPeriod,
+  })
+  expect(result.observation.snapshot.facts.status).toBe(recurring ? 'CANCELED' : 'PAID')
+})
+
+test.each([
+  'PROVIDER_REVIEW_HISTORY_LIMIT',
+  'CAPTURE_LIMIT',
+  'SOURCE_BYTES_LIMIT',
+] as const)('source unavailable %s is not authoritative zero or qualified cash', async (unavailable) => {
+  const f = await fixture()
+  f.facts.unavailable = unavailable
+  f.facts.captures = []
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'SOURCE_UNAVAILABLE',
+  })
+})
+
+test('pending and refunded sources do not qualify the old paid notice', async () => {
+  for (const status of ['PENDING', 'REFUNDED'] as const) {
+    const f = await fixture()
+    f.facts.status = status
+    if (status === 'PENDING') f.facts.captures = []
+    else {
+      f.facts.captures[0]!.state = 'REFUNDED'
+      f.facts.captures[0]!.refundedAt = f.now
+    }
+    expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment).toEqual({
+      kind: 'REVIEW',
+      reason: status === 'PENDING' ? 'CAPTURE_MISSING' : 'CAPTURE_NOT_PAID',
+    })
+  }
+})
+
+test('an old paid label without a native charge identity does not qualify a first delivery', async () => {
+  const f = await fixture()
+  f.facts.captures[0]!.providerPaymentId = null
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'CAPTURE_IDENTITY_UNAVAILABLE',
+  })
+})
+
+test.each([
+  'missing',
+  'amount',
+  'ledger',
+  'time',
+  'future',
+  'period',
+] as const)('unproven recurring capture %s remains review', async (kind) => {
+  const f = await fixture(true),
+    capture = f.facts.captures[0]!
+  const reason = {
+    missing: 'CAPTURE_MISSING',
+    amount: 'CAPTURE_AMOUNT_MISMATCH',
+    ledger: 'CAPTURE_UNCONFIRMED',
+    time: 'CAPTURE_TIME_UNAVAILABLE',
+    future: 'CAPTURE_TIME_UNAVAILABLE',
+    period: 'CAPTURE_PERIOD_UNAVAILABLE',
+  } as const
+  if (kind === 'missing') capture.paymentId = crypto.randomUUID()
+  if (kind === 'amount') capture.amountInCents = '9699'
+  if (kind === 'ledger') capture.ledgerConfirmed = false
+  if (kind === 'time') capture.paidAt = null
+  if (kind === 'future') capture.paidAt = '2026-12-02T12:00:00.000Z'
+  if (kind === 'period') capture.billingPeriod = null
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: reason[kind],
+  })
+})
+
+test('source, consumer, contract, commercial body and exact initial identity are bound before qualification', async () => {
+  const f = await fixture(),
+    observation = await f.observe()
+  for (const patch of [
+    { source: { kind: 'payment' as const, id: crypto.randomUUID() } },
+    { expectedConsumerId: 'another-owner' },
+    { purchaseContractId: crypto.randomUUID() },
+    { initialPaymentId: crypto.randomUUID() },
+    { commercial: { ...f.commercial, termsVersion: 'mutated-terms' } },
+    {
+      commercial: {
+        ...f.commercial,
+        purchaseFulfillment: { ...f.commercial.purchaseFulfillment, items: [] },
+      },
+    },
+  ])
+    await expect(
+      verifyPurchasedFinancialCapture(observation, { ...f.input, ...patch }),
+    ).rejects.toThrow()
+  const subscription = await fixture(true)
+  subscription.facts.billingIntervalMonths = 2
+  await expect(
+    verifyPurchasedFinancialCapture(await subscription.observe(), subscription.input),
+  ).rejects.toBeInstanceOf(PurchasedFinancialCaptureConflictError)
+})
+
+test('coupon is initial only and an unqualified credit does not become money', async () => {
+  const f = await fixture(true)
+  f.commercial.discountCents = 1000
+  f.commercial.couponCode = 'ORIGINAL'
+  f.commercial.chargedPriceCents = 8700
+  f.facts.purchaseContract!.hash = await purchasedOfferFingerprint(f.commercial)
+  f.facts.captures[0]!.amountInCents = '8700'
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment.kind).toBe(
+    'PAID',
+  )
+  const later = crypto.randomUUID()
+  f.facts.captures[0]!.paymentId = later
+  f.input.paymentId = later
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'CAPTURE_AMOUNT_MISMATCH',
+  })
+  f.facts.captures[0]!.amountInCents = '9700'
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment.kind).toBe(
+    'PAID',
+  )
+  f.input.paymentId = f.paymentId
+  f.facts.captures[0]!.paymentId = f.paymentId
+  f.commercial.discountCents = 0
+  f.commercial.couponCode = null
+  f.commercial.planChangeCreditCents = 1000
+  f.facts.captures[0]!.amountInCents = '8700'
+  f.facts.purchaseContract!.hash = await purchasedOfferFingerprint(f.commercial)
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'FINANCING_UNQUALIFIED',
+  })
+  f.input.paymentId = later
+  f.facts.captures[0]!.paymentId = later
+  f.facts.captures[0]!.amountInCents = '9700'
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment.kind).toBe(
+    'PAID',
+  )
+})
+
+test('the original observation lease cannot be extended by waiting or changing the proof body', async () => {
+  const f = await fixture(),
+    observation = await f.observe()
+  await expect(
+    verifyPurchasedFinancialCapture(observation, {
+      ...f.input,
+      clock: () => new Date(Date.parse(f.now) + 15000),
+    }),
+  ).rejects.toThrow('vencida')
+  await expect(
+    verifyPurchasedFinancialCapture(
+      {
+        ...observation,
+        snapshot: { ...observation.snapshot, capturedAt: '2026-11-30T12:00:00.000Z' },
+      },
+      f.input,
+    ),
+  ).rejects.toThrow()
+})
+
+test.each([
+  'open',
+  'closed',
+  'future',
+] as const)('owned provider review %s cannot qualify unknown or future money', async (mode) => {
+  const f = await fixture(),
+    capture = f.facts.captures[0]!
+  capture.providerReview = {
+    version: 1,
+    origin: 'AUTHENTICATED_PROVIDER_DETAIL',
+    paymentId: f.paymentId,
+    consumerId: f.facts.consumerId,
+    provider: 'EFI',
+    method: 'BOLETO',
+    providerPaymentId: '391',
+    txid: null,
+    amountInCents: '9700',
+    currency: 'BRL',
+    occurrences: [
+      {
+        id: crypto.randomUUID(),
+        reason: 'MANUAL_SETTLEMENT',
+        observedAt: '2026-12-01T11:59:59.000Z',
+        resolution:
+          mode === 'open'
+            ? null
+            : {
+                kind: 'ACTUAL_PAYMENT',
+                observedAt: mode === 'future' ? '2026-12-02T12:00:00.000Z' : f.now,
+                paidAt: capture.paidAt!,
+              },
+      },
+    ],
+  }
+  const result = await verifyPurchasedFinancialCapture(await f.observe(), f.input)
+  if (mode === 'closed') expect(result.assessment.kind).toBe('PAID')
+  else expect(result.assessment).toEqual({ kind: 'REVIEW', reason: 'CAPTURE_REVIEW' })
+})
+
+test('historically readable unsafe numeric amounts never round into proof of cash', async () => {
+  const f = await fixture(),
+    unsafe = Number.MAX_SAFE_INTEGER + 1
+  f.commercial.listPriceCents = unsafe
+  f.commercial.chargedPriceCents = unsafe
+  f.facts.captures[0]!.amountInCents = String(unsafe)
+  f.facts.purchaseContract!.hash = await purchasedOfferFingerprint(f.commercial)
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'COMMERCIAL_AMOUNT_UNSAFE',
+  })
+})
+
+test('caller mutation during hashing cannot replace authority, commercial terms or the observed proof', async () => {
+  const f = await fixture(),
+    observation = await f.observe(),
+    pending = verifyPurchasedFinancialCapture(observation, f.input)
+  f.input.source.id = crypto.randomUUID()
+  f.input.expectedConsumerId = 'foreign-owner'
+  f.input.paymentId = crypto.randomUUID()
+  f.commercial.termsVersion = 'mutated-after-call'
+  observation.snapshot.facts.captures[0]!.amountInCents = '1'
+  const checked = await pending
+  expect(checked.assessment.kind).toBe('PAID')
+  expect(checked.observation.snapshot.facts.captures[0]!.amountInCents).toBe('9700')
+  expect(checked.observation.reference.consumerId).toBe('actual-money-owner')
+})
+
+test('verified future access periods retain their exact bounds without moving them to payment time', async () => {
+  const f = await fixture(true),
+    period = { startsAt: '2027-01-01T12:00:00.000Z', endsAt: '2027-02-01T12:00:00.000Z' }
+  f.facts.captures[0]!.billingPeriod = period
+  const result = await verifyPurchasedFinancialCapture(await f.observe(), f.input)
+  expect(result.assessment).toMatchObject({
+    kind: 'PAID',
+    paidAt: '2026-11-30T12:00:00.000Z',
+    billingPeriod: period,
+  })
+})

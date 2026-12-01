@@ -48,6 +48,14 @@ export { PurchasedAccessPolicySchema } from './purchase-access-policy'
 export type { PurchaseContractReference } from './purchase-contract-reference'
 export { PurchaseContractReferenceSchema } from './purchase-contract-reference'
 export type {
+  PurchasedFinancialCaptureAssessment,
+  PurchasedFinancialReviewReason,
+} from './purchased-financial-capture'
+export {
+  PurchasedFinancialCaptureConflictError,
+  verifyPurchasedFinancialCapture,
+} from './purchased-financial-capture'
+export type {
   PurchasedOfferSnapshot,
   PurchasedOfferSnapshotV1,
   PurchasedOfferSnapshotV2,
