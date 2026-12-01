@@ -104,6 +104,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   OFFER_NOT_FOUND: 404,
   QUIZ_BLOCK_NOT_FOUND: 404,
   LEARNING_CONFLICT: 409,
+  SYSTEM_TEAM_BROADCAST_CONFLICT: 409,
   STUDIO_PROJECT_SYNCING: 409,
   // 424 e não 503: o defeito é do executor (dependência), não do members. Um 5xx aqui entraria
   // na conta do disjuntor do gateway e uma queda do executor fecharia TODAS as rotas do members.

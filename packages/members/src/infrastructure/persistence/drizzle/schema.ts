@@ -2167,6 +2167,7 @@ export const learningConversationMessages = members.table(
     request: jsonb('request').$type<
       | import('../../../domain/conversations/learning-conversation').LearningConversationPost
       | import('../../../domain/conversations/learning-conversation').StaffConversationReply
+      | import('../../../domain/conversations/system-team-broadcast').SystemTeamBroadcastMessageRequest
     >(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
@@ -2191,6 +2192,86 @@ export const learningConversationStaffReads = members.table(
     check('learning_conversation_staff_reads_sequence_check', sql`${t.readSequence}>=0`),
     primaryKey({ columns: [t.conversationId, t.staffUserId] }),
     index('learning_conversation_staff_reads_staff_idx').on(t.staffUserId, t.readAt),
+  ],
+)
+
+/** Explicit durable purpose. No FK to a creator login or canonical identity that erasure may remove. */
+export const systemTeamBroadcasts = members.table(
+  'system_team_broadcasts',
+  {
+    id: uuid('id').primaryKey(),
+    purpose: text('purpose').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    command: jsonb('command')
+      .$type<
+        import('../../../domain/conversations/system-team-broadcast').PrepareSystemTeamBroadcast
+      >()
+      .notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    state: text('state').$type<'draft' | 'confirmed' | 'cancelled'>().notNull(),
+    preparedAuthority: jsonb('prepared_authority')
+      .$type<import('@sistemazero/core/staff').ResolvedStaffConversationAuthorization>()
+      .notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    confirmedAuthority:
+      jsonb('confirmed_authority').$type<
+        import('@sistemazero/core/staff').ResolvedStaffConversationAuthorization
+      >(),
+    confirmation:
+      jsonb('confirmation').$type<
+        import('../../../domain/conversations/system-team-broadcast').ConfirmSystemTeamBroadcast
+      >(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+    cancelledAt: timestamp('cancelled_at', { withTimezone: true }),
+  },
+  (t) => [
+    check(
+      'system_team_broadcasts_state_check',
+      sql`${t.purpose}='system_team_broadcast_v1' and ${t.state} in ('draft','confirmed','cancelled') and (${t.state}<>'draft' or (${t.confirmedAt} is null and ${t.confirmedAuthority} is null and ${t.confirmation} is null)) and ((${t.confirmedAt} is null and ${t.confirmedAuthority} is null and ${t.confirmation} is null) or (${t.confirmedAt} is not null and ${t.confirmedAuthority} is not null and ${t.confirmation} is not null)) and (${t.state}<>'confirmed' or ${t.confirmedAt} is not null) and ((${t.state}='cancelled')=(${t.cancelledAt} is not null))`,
+    ),
+    check('system_team_broadcasts_hash_check', sql`${t.requestHash} ~ '^[a-f0-9]{64}$'`),
+    index('system_team_broadcasts_queue_idx').on(t.state, t.confirmedAt, t.id),
+  ],
+)
+
+export const systemTeamBroadcastRecipients = members.table(
+  'system_team_broadcast_recipients',
+  {
+    broadcastId: uuid('broadcast_id').notNull(),
+    profileId: uuid('profile_id').notNull(),
+    profileSnapshot: jsonb('profile_snapshot')
+      .$type<
+        import('../../../domain/conversations/system-team-broadcast').SystemTeamBroadcastProfile
+      >()
+      .notNull(),
+    displayName: text('display_name').notNull(),
+    conversationId: uuid('conversation_id').notNull(),
+    messageId: uuid('message_id').notNull(),
+    status: text('status').$type<'pending' | 'delivered' | 'cancelled'>().notNull(),
+    cancellationReason:
+      text('cancellation_reason').$type<
+        import('../../../domain/conversations/system-team-broadcast').SystemTeamBroadcastCancellation
+      >(),
+    deliveredAt: timestamp('delivered_at', { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.broadcastId, t.profileId] }),
+    foreignKey({
+      name: 'system_team_broadcast_recipients_broadcast_fk',
+      columns: [t.broadcastId],
+      foreignColumns: [systemTeamBroadcasts.id],
+    }).onDelete('cascade'),
+    unique('system_team_broadcast_recipients_conversation_uq').on(t.conversationId),
+    unique('system_team_broadcast_recipients_message_uq').on(t.messageId),
+    check(
+      'system_team_broadcast_recipients_state_check',
+      sql`${t.status} in ('pending','delivered','cancelled') and ((${t.status}='delivered')=(${t.deliveredAt} is not null)) and ((${t.status}='cancelled')=(${t.cancellationReason} is not null))`,
+    ),
+    check(
+      'system_team_broadcast_recipients_reason_check',
+      sql`${t.cancellationReason} is null or ${t.cancellationReason} in ('profile_missing','profile_archived','admission_pending','custody_changed','identity_changed','profile_erased','author_removed','cancelled_by_author')`,
+    ),
+    index('system_team_broadcast_recipients_pending_idx').on(t.broadcastId, t.status, t.profileId),
   ],
 )
 
@@ -4908,6 +4989,8 @@ export const schema = {
   conversationSourceControls,
   conversationHistoryBackups,
   conversationHistoryImports,
+  systemTeamBroadcasts,
+  systemTeamBroadcastRecipients,
   zappyConversations,
   zappyMessages,
   zappyKnowledgeSources,

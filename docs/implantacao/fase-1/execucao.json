@@ -165,20 +165,29 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "system_team_native_broadcast_ledger_worker_prepared",
+          "migration": "0197_cuddly_mysterio; official generator; exactly two new tables, no prior table/index changes",
+          "sql": "282pass/0fail/1247asserts in2files; new20/67, including55targets and real SQL receipt timeout rollback",
+          "unit": "26pass/0fail/104asserts in10files; new service6/23",
+          "review": "Independent initial and final delta clean; scoped Biome/diff and snapshot comparison",
+          "guide": "docs/implantacao/fase-1/envios-duraveis-equipe.md",
+          "scope": "Own current staff manage/read and real directory correlation; immutable full-command nonce, additive <=50 recipient selections without total audience cap, readonly SQL manifesto, 30min own confirmation CAS. Worker reads lifecycle facts before SQL, validates actual persisted accepted purpose and manifest under account/profile/quota/ledger locks, then atomically writes native learner_profile/kids/profile conversation+message+receipt. Technical failures stay pending; actual terminal/custody/origin changes cancel explicitly; no fake SID, creator fence adoption or resurrection after ACK. Sequence read counts require stable real message. No DI/routes/cron/public audience policy, real sends/backfill/V2/cutover; actual positive eligibility/routing and current Auth producer deployment remain prerequisites. P1-02/021001 and journal promotion gate remain open. New SHA remote qualification pending."
+        },
+        {
           "kind": "conversation_delivery_current_lifecycle_source_prepared",
           "authSql": "208pass/0fail/1009asserts; new6/36",
           "authHttp": "137pass/0fail/536asserts; includes server registration and purpose-specific503",
           "coreAndGateway": "34pass/0fail/168asserts in8files; new Core3/19 and gateway5/16",
-          "review": "Independent review clean; review031 prior fixture fixes confirmed in corrected learning/identity lanes46658085737, interfaces still running in query",
+          "review": "Independent review clean; review031 fixed; all four type lanes passed46658085737. Published lifecycle fae583341 types46660486913/SQL46660486287/interfaces46660486254/SSH46660486417 passed",
           "guide": "docs/implantacao/fase-1/ciclo-destinatarios-jobs.md",
           "scope": "Minimal actual current profile lifecycle facts for explicit conversation_delivery operation and ordered unique1..50 profile IDs, with absent/archived/pending states intact and exact SQL origin/custody/timestamps. No user/session/name or authorization booleans. Auth private token-required no-Bearer/no-xauth/no-store producer with real DI, RR readonly, at most2s lease/final guard, request+records digest and own503. Does not approve that a Members job exists: future worker must validate actual persisted accepted purpose/lease/nonce/namespace/lifecycle before effects. Pure custody projection shared without changing staff directory v1; exact prior SQL timeout code/cause classifier shared while preserving per-purpose errors. Members gateway/capture verifies operation/selection/hash/window and freezes facts, no consumer DI until actual producer deployment. No DDL/operational queue/messages/materialization/cutover; broadcasts/worker/effects/license/V2/UX and P1-02/021001 remain open. New commit remote qualification pending."
         },
         {
           "kind": "staff_directory_test_type_qualification_fix",
           "failedRun": 46652645544,
-          "findings": ".compozy/tasks/fase1-familias/reviews-031; 2 resolved; corrected learning/identity lanes passed46658085737; interfaces still running at query",
+          "findings": ".compozy/tasks/fase1-familias/reviews-031; 2 resolved; all four type lanes passed46658085737",
           "focused": "Auth SQL search1/7; directory gateway6/19 within11/35 with local worker source gateway",
-          "scope": "Explicitly validate expected cursor array element; fixture satisfies actual Core record contract instead of widening enum strings. No production behavior/contract relaxation or cast. SQL46652645819, interfaces46652645587 and SSH46652645470 passed for fbee; corrected type run pending. Worker lifecycle source WIP remains local, not part of isolated fix. P1-02/021001 open."
+          "scope": "Explicitly validate expected cursor array element; fixture satisfies actual Core record contract instead of widening enum strings. No production behavior/contract relaxation or cast. SQL46652645819, interfaces46652645587 and SSH46652645470 passed for fbee; corrected type run46658085737 passed all four lanes. Worker lifecycle source was separately published in fae583341 and qualified46660486913/46660486287. P1-02/021001 open."
         },
         {
           "kind": "current_staff_recipient_directory_source_prepared",

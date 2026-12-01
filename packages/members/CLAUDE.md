@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: ledger e worker de broadcasts nativos preparados (01/12/2026)
+
+SystemTeamBroadcastService/repositório obtêm autoridade própria/diretório e
+fatos lifecycle antes de SQL. Migration oficial0197_cuddly_mysterio cria só
+envio/destinatários, FK curto/índices próprios, sem alteração de tabela anterior.
+Comando imutável/nonce completo, append <=50 sem teto total, prévia RRreadonly
+com manifesto SQL, confirmação própria manage/CAS/30min. Worker confere propósito
+confirmado real/manifesto sob contas→perfis/quota→ledger; grava conversa nativa
+learner_profile/kids/profile +mensagem purpose própria+recibo atomicamente.
+Fonte indisponível mantém pendência; terminal/custódia/origem cancela, sem
+materialização. SID histórico não autoriza fonte atual; cercaA ou adultoUUIDigual
+nãoapagamcriança. Replay não adota PK nem recria destino apagado. Read exige
+mensagem estável e sequência infantil. SQL282/1247 (novos20/67), serviços/journal
+26/104 (novos6/23), revisão independente inicial/delta limpa. SEM DI/rotas/cron:
+política comercial de público, licença, roteamento, producersAuthimplantados,
+consumidores/V2/UX/corte ainda necessários; P102/021001 abertos. Guia
+`docs/implantacao/fase-1/envios-duraveis-equipe.md`. Promoção do journal Members
+continua bloqueada pelo runbook próprio. Tipos/globais deste SHA no GitHub.
+
+
 ## P1-02: fonte de ciclo dos destinatários para worker preparada (01/12/2026)
 
 ConversationDeliveryLifecycleSource/gateway/capture exige purpose/op/IDs atuais,

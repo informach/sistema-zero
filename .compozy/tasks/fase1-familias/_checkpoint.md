@@ -1,5 +1,23 @@
 # Checkpoint de execução — fase 1 inteira
 
+**P1-02 ativa: ledger e worker nativos de broadcasts preparados e revisados.**
+Duas tabelas novas pela migration oficial0197_cuddly_mysterio; nenhum objeto
+anterior alterado no snapshot. Rascunho com nonce completo, append aditivo de
+até50 por chamada sem teto total, prévia readonly/hash SQL e confirmação própria
+manage em30min. Worker consulta fatos antesSQL e valida propósito confirmado/
+manifesto, contas→perfis/quota→ledger; conversa/mensagem/recibo atômicos. Fatos
+indisponíveis mantêm pendência; terminal/custódia/origem cancelam com motivo.
+SemSID fictício, adoção de PK, dependência do loginA ou ressurreição emACK.
+SQL282/1247 em2 arquivos (novos20/67;55destinos e timeoutreal noUPDATErecibo),
+serviços/journal26/104 em10 arquivos (novos6/23); reviewindependente inicial/delta
+limpos. SemDI/rota/cron/envios reais; seleção comercial/licença/roteamento,
+consumidores/V2/UX/corte eP102/021001 abertos. WIP antigo/P104 preservados.
+fae583341 passou tipos46660486913/SQL46660486287/interfaces46660486254/SSH46660486417.
+CIglobald56046633020250 terminouSUCCESS inclusive deploy; Auth ainda d560SUCCESS
+97526526, semprodutoresnovos de diretório/lifecycle. NovoSHA aguardará checks.
+Guia: docs/implantacao/fase-1/envios-duraveis-equipe.md.
+
+
 ## Diretriz atual: etapas completas por frente
 
 **P1-02 ativa: fatos de ciclo dos destinatários para worker preparados.**
