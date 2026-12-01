@@ -1876,6 +1876,375 @@ index 8e95c7a00..071f2ec0b 100644
  })
  
  describe('as dicas de primeira vez', () => {
+diff --git a/packages/avatar-quarto/CLAUDE.md b/packages/avatar-quarto/CLAUDE.md
+index 0bfc64d81..d11cf2c5e 100644
+--- a/packages/avatar-quarto/CLAUDE.md
++++ b/packages/avatar-quarto/CLAUDE.md
+@@ -1,5 +1,28 @@
+ # CLAUDE.md — @sistemazero/avatar-quarto
+ 
++## Encaixe pela base, arrastar e pulinho (01/12/2026)
++
++Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu).
++- ⚠️ **O que vai em cima de um móvel fica na BASE do encaixe** (o `center` do catálogo e o nó
++  `slot_*` do GLB já são a base). Até 01/12/2026 `piece.tsx` descia metade da altura do encaixe e a
++  peça afundava no móvel (o abajur de 27 cm aparecia 5 cm acima da escrivaninha). O jogo tinha a
++  mesma conta em `moradaTransform` (consertado junto). Trava: `tests/morada-slot-base.test.ts`.
++- Vários por encaixe: `MoradaHouseView` agrupa os filhos por encaixe (um portal por encaixe, cada
++  peça com a chave dela; antes uma chave por `slot.id` repetiria).
++- Props opcionais novas (sem elas, nada muda): `onGrab(instance, ponteiro)` (apertar e arrastar
++  mais de `MORADA_GRAB_PX`, 6 px: a câmera fica parada desde o apertar, o consumidor assume o
++  arraste, e o clique que fecha o arraste não escolhe a peça), `bounce` na peça e
++  `bounce: {id, n}` na casa (pulinho de 150 ms; nada com `paused`). `onSelect` recebe também
++  `{clientX, clientY, pointerType}` (o "tocar perto" do quarto Kids).
++- **`morada/editor`** (entrada nova, só o editor do quarto Kids e, no lote E, o do jogo): peças de
++  cena sem regra própria (as regras são do core). `MoradaDropTargets` desenha, com uma peça na mão,
++  as placas invisíveis dos tampos (`moradaSurfaces`, só para peça que vai em cima e cabe), das faces
++  de dentro das paredes (só peça de parede) e um chão de 40×40; avisa `onTarget(alvo, ponteiro)` e
++  `onTap` num toque de menos de 6 px. `MoradaSelectionBox`/`moradaWorldBox` (contorno da escolhida,
++  também dentro de um encaixe), `MoradaSmallMarker` (anel de tamanho fixo com o nome, drei `Html`),
++  `MoradaHint` (a frase junto da peça na mão), `MoradaHeightGuide` (linha, sombra no chão, metros e
++  a alça `role="slider"` de arrastar em pé) e `moradaProjector` (ponto do cômodo → pixel).
++
+ ## Quarto, casa e pets Morada (14/11/2026)
+ 
+ - O desenho aprovado está em `docs/plans/2026-11-14-morada-design.md`.
+diff --git a/packages/avatar-quarto/package.json b/packages/avatar-quarto/package.json
+index ecba92106..5541bb1d2 100644
+--- a/packages/avatar-quarto/package.json
++++ b/packages/avatar-quarto/package.json
+@@ -15,6 +15,7 @@
+     "./quarto/pet-walk": "./src/quarto/pet-walk.ts",
+     "./use-reduced-motion": "./src/use-reduced-motion.ts",
+     "./morada/catalog": "./src/morada/catalog.ts",
++    "./morada/editor": "./src/morada/editor.tsx",
+     "./morada/house": "./src/morada/house.tsx",
+     "./morada/instance": "./src/morada/instance.ts",
+     "./morada/pet": "./src/morada/pet.tsx",
+diff --git a/packages/avatar-quarto/src/morada/house.tsx b/packages/avatar-quarto/src/morada/house.tsx
+index 2016e25c2..41294a1a0 100644
+--- a/packages/avatar-quarto/src/morada/house.tsx
++++ b/packages/avatar-quarto/src/morada/house.tsx
+@@ -6,9 +6,10 @@ import {
+   type MoradaInstance,
+   type MoradaVector,
+ } from '@sistemazero/core/morada'
++import type { ReactNode } from 'react'
+ import type { Object3D } from 'three'
+ import { MoradaRoomPet } from './pet-room'
+-import { MoradaPieceView } from './piece'
++import { MoradaPieceView, type MoradaPieceViewProps } from './piece'
+ 
+ /** Um documento, sem física: o consumidor do jogo cria colisores a partir do mesmo catálogo. */
+ export function MoradaHouseView({
+@@ -19,6 +20,8 @@ export function MoradaHouseView({
+   interactive = false,
+   onSelect,
+   onMove,
++  onGrab,
++  bounce,
+   onPieceLoad,
+   showPet = true,
+   petReducedMotion = false,
+@@ -28,8 +31,11 @@ export function MoradaHouseView({
+   roomId?: string
+   paused?: boolean
+   interactive?: boolean
+-  onSelect?: (instance: MoradaInstance) => void
++  onSelect?: MoradaPieceViewProps['onSelect']
+   onMove?: (instance: MoradaInstance, position: MoradaVector) => void
++  onGrab?: MoradaPieceViewProps['onGrab']
++  /** A peça que acabou de pousar e o contador do pouso (o pulinho; 01/12/2026). */
++  bounce?: { id: string; n: number } | null
+   onPieceLoad?: (instance: MoradaInstance, root: Object3D, activate: () => void) => void
+   showPet?: boolean
+   /** O passeio ocioso é decorativo: corpo e clipe param juntos. */
+@@ -38,6 +44,14 @@ export function MoradaHouseView({
+   const render = (instance: MoradaInstance, ancestors: ReadonlySet<string>) => {
+     if (ancestors.has(instance.id)) return null
+     const next = new Set([...ancestors, instance.id])
++    // Vários por encaixe (01/12/2026): um portal por encaixe, cada peça com a própria chave.
++    const bySlot = new Map<string, ReactNode[]>()
++    for (const child of house.instances) {
++      if (child.parentId !== instance.id || !child.slotId) continue
++      const list = bySlot.get(child.slotId) ?? []
++      list.push(render(child, next))
++      bySlot.set(child.slotId, list)
++    }
+     return (
+       <MoradaPieceView
+         key={instance.id}
+@@ -47,10 +61,10 @@ export function MoradaHouseView({
+         interactive={interactive}
+         onSelect={onSelect}
+         onMove={onMove}
++        onGrab={onGrab}
++        bounce={bounce?.id === instance.id ? bounce.n : undefined}
+         onLoad={onPieceLoad ? (root, activate) => onPieceLoad(instance, root, activate) : undefined}
+-        attachments={house.instances
+-          .filter((i) => i.parentId === instance.id && i.slotId)
+-          .map((child) => ({ slotId: child.slotId ?? '', children: render(child, next) }))}
++        attachments={[...bySlot].map(([slotId, children]) => ({ slotId, children }))}
+       />
+     )
+   }
+diff --git a/packages/avatar-quarto/src/morada/piece.tsx b/packages/avatar-quarto/src/morada/piece.tsx
+index a9e9259ae..1799dc15f 100644
+--- a/packages/avatar-quarto/src/morada/piece.tsx
++++ b/packages/avatar-quarto/src/morada/piece.tsx
+@@ -12,6 +12,7 @@ import {
+ import { Component, type ReactNode, Suspense, useEffect, useMemo, useRef } from 'react'
+ import {
+   AnimationMixer,
++  type Group,
+   LoopOnce,
+   LoopRepeat,
+   type Object3D,
+@@ -24,20 +25,40 @@ import {
+ } from 'three'
+ import { moradaMovingParts, prepareMoradaScene, stepMoradaAnimation } from './instance'
+ 
++/** De onde veio o toque (o "tocar perto" do quarto Kids escolhe a peça pequena mais próxima). */
++export interface MoradaPointerInfo {
++  clientX: number
++  clientY: number
++  pointerType: string
++}
++
+ export interface MoradaPieceViewProps {
+   instance: MoradaInstance
+   catalog?: MoradaCatalog
+   paused?: boolean
+   interactive?: boolean
+   animation?: string
+-  onSelect?: (instance: MoradaInstance) => void
++  onSelect?: (instance: MoradaInstance, pointer?: MoradaPointerInfo) => void
+   onMove?: (instance: MoradaInstance, position: MoradaVector) => void
++  /**
++   * Apertar na peça e arrastar mais de `MORADA_GRAB_PX` (01/12/2026): o consumidor assume o
++   * arraste (o quarto Kids e o jogo, pelo fantasma do core). A câmera fica parada desde o apertar
++   * e volta ao soltar; o clique que termina um arraste não escolhe a peça.
++   */
++  onGrab?: (instance: MoradaInstance, pointer: MoradaPointerInfo & { pointerId: number }) => void
++  /** Muda a cada pouso: um pulinho de 150 ms (nada com `paused`, que vale menos movimento). */
++  bounce?: number
+   onLoad?: (root: Object3D, activate: () => void) => void
+   onError?: (error: Error, instance: MoradaInstance) => void
+   children?: ReactNode
++  /** As peças em cima, por encaixe (vários por encaixe desde 01/12/2026). */
+   attachments?: { slotId: string; children: ReactNode }[]
+ }
+ 
++/** Quantos pixels o ponteiro anda apertado numa peça antes de virar arraste. */
++export const MORADA_GRAB_PX = 6
++const BOUNCE_MS = 150
++
+ /** Um recurso com erro é omitido e relatado. Nunca substitui a arte por primitivas antigas. */
+ class PieceBoundary extends Component<
+   { children: ReactNode; instance: MoradaInstance; onError?: MoradaPieceViewProps['onError'] },
+@@ -60,15 +81,54 @@ export function MoradaPieceView(props: MoradaPieceViewProps) {
+   if (!catalog.pieces[props.instance.pieceId]) return null
+   return (
+     <group position={props.instance.position} rotation={[0, props.instance.rotation, 0]}>
+-      <PieceBoundary key={props.instance.pieceId} instance={props.instance} onError={props.onError}>
+-        <Suspense fallback={null}>
+-          <LoadedPiece {...props} catalog={catalog} />
+-        </Suspense>
+-      </PieceBoundary>
++      <Bounce bounce={props.bounce} paused={props.paused}>
++        <PieceBoundary
++          key={props.instance.pieceId}
++          instance={props.instance}
++          onError={props.onError}
++        >
++          <Suspense fallback={null}>
++            <LoadedPiece {...props} catalog={catalog} />
++          </Suspense>
++        </PieceBoundary>
++      </Bounce>
+     </group>
+   )
+ }
+ 
++/** O pulinho do pouso: sobe 12% e volta, em `BOUNCE_MS`. */
++function Bounce({
++  bounce,
++  paused,
++  children,
++}: {
++  bounce?: number
++  paused?: boolean
++  children: ReactNode
++}) {
++  const group = useRef<Group>(null)
++  const started = useRef<number | null>(null)
++  const last = useRef(bounce)
++  useEffect(() => {
++    if (bounce === undefined || bounce === last.current) return
++    last.current = bounce
++    if (!paused) started.current = performance.now()
++  }, [bounce, paused])
++  useFrame(() => {
++    const node = group.current
++    if (!node || started.current === null) return
++    const t = (performance.now() - started.current) / BOUNCE_MS
++    if (t >= 1) {
++      started.current = null
++      node.scale.set(1, 1, 1)
++      return
++    }
++    const s = 1 + 0.12 * Math.sin(Math.PI * t)
++    node.scale.set(1, s, 1)
++  })
++  return <group ref={group}>{children}</group>
++}
++
+ function LoadedPiece({
+   instance,
+   catalog,
+@@ -78,6 +138,7 @@ function LoadedPiece({
+   onLoad,
+   onSelect,
+   onMove,
++  onGrab,
+   children,
+   attachments,
+ }: MoradaPieceViewProps & { catalog: MoradaCatalog }) {
+@@ -85,6 +146,17 @@ function LoadedPiece({
+   if (!piece) throw new Error(`Peça desconhecida: ${instance.pieceId}`)
+   const gltf = useGLTF(moradaFileUrl(piece.file), false, false)
+   const controls = useThree((state) => state.controls)
++  const canvas = useThree((state) => state.gl.domElement)
++  /** O apertar que pode virar arraste (`onGrab`): onde começou e se já virou. */
++  const press = useRef<{
++    pointerId: number
++    x: number
++    y: number
++    grabbed: boolean
++    orbitWasEnabled: unknown
++  } | null>(null)
++  /** O clique que fecha um arraste não escolhe a peça. */
++  const justGrabbed = useRef(false)
+   const drag = useRef<{
+     pointer: number
+     plane: Plane
+@@ -161,7 +233,15 @@ function LoadedPiece({
+   const select = (event: ThreeEvent<MouseEvent>) => {
+     if (!interactive && !onSelect) return
+     event.stopPropagation()
+-    onSelect?.(instance)
++    if (justGrabbed.current || (onGrab && event.delta > MORADA_GRAB_PX)) {
++      justGrabbed.current = false
++      return
++    }
++    onSelect?.(instance, {
++      clientX: event.nativeEvent.clientX,
++      clientY: event.nativeEvent.clientY,
++      pointerType: (event.nativeEvent as PointerEvent).pointerType ?? 'mouse',
++    })
+     if (interactive) {
+       let node: Object3D | null = event.object
+       while (node) {
+@@ -174,7 +254,57 @@ function LoadedPiece({
+       }
+     }
+   }
++  const restoreOrbit = (was: unknown) => {
++    if (controls && 'enabled' in controls) controls.enabled = was as boolean
++  }
++  const startGrab = (event: ThreeEvent<PointerEvent>) => {
++    if (!onGrab || event.button !== 0) return
++    event.stopPropagation()
++    const orbitWasEnabled = controls && 'enabled' in controls ? controls.enabled : undefined
++    if (controls && 'enabled' in controls) controls.enabled = false
++    justGrabbed.current = false
++    const pointerId = event.pointerId
++    press.current = {
++      pointerId,
++      x: event.nativeEvent.clientX,
++      y: event.nativeEvent.clientY,
++      grabbed: false,
++      orbitWasEnabled,
++    }
++    const move = (e: PointerEvent) => {
++      const p = press.current
++      if (!p || e.pointerId !== pointerId || p.grabbed) return
++      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) <= MORADA_GRAB_PX) return
++      p.grabbed = true
++      justGrabbed.current = true
++      onGrab(instance, {
++        pointerId,
++        clientX: e.clientX,
++        clientY: e.clientY,
++        pointerType: e.pointerType,
++      })
++    }
++    const end = (e: PointerEvent) => {
++      if (e.pointerId !== pointerId) return
++      const p = press.current
++      press.current = null
++      if (p) restoreOrbit(p.orbitWasEnabled)
++      window.removeEventListener('pointermove', move)
++      window.removeEventListener('pointerup', end)
++      window.removeEventListener('pointercancel', end)
++      // Sem arraste, o clique de sempre escolhe a peça; com arraste, o próximo clique é engolido.
++      if (!p?.grabbed) justGrabbed.current = false
++    }
++    window.addEventListener('pointermove', move)
++    window.addEventListener('pointerup', end)
++    window.addEventListener('pointercancel', end)
++    canvas.style.touchAction = 'none'
++  }
+   const startDrag = (event: ThreeEvent<PointerEvent>) => {
++    if (onGrab) {
++      startGrab(event)
++      return
++    }
+     if (!onMove || instance.parentId || event.button !== 0) return
+     const container = event.eventObject.parent
+     const parent = container?.parent
+@@ -227,8 +357,9 @@ function LoadedPiece({
+   }
+   useEffect(
+     () => () => {
+-      if (drag.current && controls && 'enabled' in controls)
+-        controls.enabled = drag.current.orbitWasEnabled
++      if (!controls || !('enabled' in controls)) return
++      if (drag.current) controls.enabled = drag.current.orbitWasEnabled
++      if (press.current) controls.enabled = press.current.orbitWasEnabled as boolean
+     },
+     [controls],
+   )
+@@ -247,25 +378,19 @@ function LoadedPiece({
+         const slot = piece.slots.find((s) => s.id === attachment.slotId)
+         if (!slot) return null
+         const target = prepared.scene.getObjectByName(slot.id)
++        // O nó do encaixe fica na BASE (01/12/2026): até então a peça descia metade da altura do
++        // encaixe e afundava no móvel (o abajur de 27 cm sumia 22,5 cm dentro da escrivaninha).
+         if (target)
+           return (
+             <group key={slot.id}>
+-              {createPortal(
+-                <group position={[0, -slot.size[1] / 2, 0]}>{attachment.children}</group>,
+-                target,
+-              )}
++              {createPortal(<group>{attachment.children}</group>, target)}
+             </group>
+           )
+         const parent = slot.part ? prepared.scene.getObjectByName(slot.part) : prepared.scene
+         if (!parent) return null
+         return (
+           <group key={slot.id}>
+-            {createPortal(
+-              <group position={[slot.center[0], slot.center[1] - slot.size[1] / 2, slot.center[2]]}>
+-                {attachment.children}
+-              </group>,
+-              parent,
+-            )}
++            {createPortal(<group position={slot.center}>{attachment.children}</group>, parent)}
+           </group>
+         )
+       })}
 diff --git a/packages/community-kids/scripts/room-edit-smoke.ts b/packages/community-kids/scripts/room-edit-smoke.ts
 new file mode 100644
 index 000000000..9c91d3ba5
@@ -3257,6 +3626,40 @@ index e759b2810..44a607fc6 100644
 +  }
 +  return problems
 +}
+diff --git a/packages/member-shell/qa/room-client.tsx b/packages/member-shell/qa/room-client.tsx
+index b9a94d8be..af2994810 100644
+--- a/packages/member-shell/qa/room-client.tsx
++++ b/packages/member-shell/qa/room-client.tsx
+@@ -6,6 +6,8 @@ import { KidsCosmetics } from '../../community-kids/src/components/kids/cosmetic
+ import { RoomBuilder } from '../src/components/cosmetics/room/room-builder'
+ 
+ const root = document.getElementById('root')
++// Os testes do navegador leem a câmera da cena (projetar pontos do quarto na tela).
++;(globalThis as { __moradaQAEnabled?: boolean }).__moradaQAEnabled = true
+ const comAvatar = new URLSearchParams(location.search).get('avatar') !== '0'
+ function PreviaDoQuarto() {
+   const [aberto, setAberto] = useState(true)
+diff --git a/packages/member-shell/qa/room-serve.ts b/packages/member-shell/qa/room-serve.ts
+index 52d69b1ef..40345a498 100644
+--- a/packages/member-shell/qa/room-serve.ts
++++ b/packages/member-shell/qa/room-serve.ts
+@@ -113,6 +113,16 @@ Bun.serve({
+       return (await f.exists()) ? new Response(f) : new Response('não baixado', { status: 404 })
+     }
+     if (p === '/api/members/house' && req.method === 'GET') return Response.json(state)
++    // Só a conferência local: troca a casa e a posse de uma vez (troféus conquistados, cenários).
++    if (p === '/__qa/state' && req.method === 'POST') {
++      const body = (await req.json()) as { house?: MoradaHouse; owned?: string[] }
++      state = {
++        house: body.house ?? state.house,
++        revision: state.revision + 1,
++        owned: body.owned ?? state.owned,
++      }
++      return Response.json(state)
++    }
+     if (p === '/api/members/house' && req.method === 'PUT') {
+       const body = (await req.json()) as { house: MoradaHouse; revision: number }
+       if (body.revision !== state.revision)
 diff --git a/packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts b/packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts
 index 951ad2cec..ad891f4c4 100644
 --- a/packages/member-shell/src/components/cosmetics/room/morada-editor-model.ts
@@ -4888,6 +5291,214 @@ index f301b1626..9f4c1d252 100644
 +  target?: [number, number, number]
 +  factor?: number
  }
+diff --git a/packages/member-shell/tests/morada-editor.test.ts b/packages/member-shell/tests/morada-editor.test.ts
+index 5b9f8f94f..aed2d7d09 100644
+--- a/packages/member-shell/tests/morada-editor.test.ts
++++ b/packages/member-shell/tests/morada-editor.test.ts
+@@ -2,14 +2,27 @@ import { expect, test } from 'bun:test'
+ import {
+   createMoradaHouse,
+   MORADA_CATALOG,
++  MORADA_TROPHY_SHELF,
++  type MoradaCatalog,
+   type MoradaInstance,
+   validateMoradaHouse,
+ } from '@sistemazero/core/morada'
+ import {
++  hiddenFromKidsShop,
++  matchesMoradaShopFilter,
++  moradaDropHint,
+   moradaFitsRoom,
++  moradaHeightAdjustable,
+   moradaSurfaceOptions,
++  nearestSmallMoradaPiece,
++  nextRoomGuideStep,
++  nextTrophyPlacement,
++  readRoomGuide,
+   removeMoradaInstance,
+   replaceMoradaRoom,
++  trophyTileState,
++  withMoradaHeight,
++  writeRoomGuide,
+ } from '../src/components/cosmetics/room/morada-editor-model'
+ 
+ test('reaplicar o quarto sobre a revisão atual preserva a construção fora dele', () => {
+@@ -108,3 +121,175 @@ test('oferece o encaixe que cabe na orientação escolhida, conservando a rotaç
+     moradaSurfaceOptions(house, { ...child, rotation: 0 }).some((o) => o.slot.id === placed.slotId),
+   ).toBe(false)
+ })
++
++const p = (id: string) => {
++  const piece = MORADA_CATALOG.pieces[id]
++  if (!piece) throw new Error(id)
++  return piece
++}
++
++test('"Em cima…" dá um botão por móvel, no primeiro lugar livre, e aceita vários por nicho', () => {
++  const house = createMoradaHouse()
++  house.instances.push({
++    id: 'estante',
++    roomId: house.roomId,
++    pieceId: 'moveis/estantes/estante_nichos_8_azul',
++    position: [-2, 0, -2.5],
++    rotation: 0,
++  })
++  const child: MoradaInstance = {
++    id: 'bola',
++    roomId: house.roomId,
++    pieceId: 'moveis/plantas/planta_mini_cacto_flor',
++    position: [0, 0, 0],
++    rotation: 0,
++  }
++  house.instances.push(child)
++  const options = moradaSurfaceOptions(house, child).filter((o) => o.parent.id === 'estante')
++  expect(options).toHaveLength(1)
++  const placed = options[0]!.placement
++  expect(placed.valid).toBe(true)
++  expect(placed.instance.position[1]).toBeCloseTo(-p(child.pieceId).min[1])
++})
++
++test('o troféu: um de cada na casa, e vai direto para a vitrine quando cabe', () => {
++  const house = createMoradaHouse()
++  const trophy = 'trophy/trofeu-console'
++  expect(trophyTileState(house, trophy, false)).toBe('locked')
++  expect(trophyTileState(house, trophy, true)).toBe('available')
++  expect(trophyTileState(house, 'moveis/camas/cama_solteiro_classica_azul', true)).toBeNull()
++  expect(nextTrophyPlacement(house, trophy).kind).toBe('no-shelf')
++  house.instances.push({
++    id: 'vitrine',
++    roomId: house.roomId,
++    pieceId: MORADA_TROPHY_SHELF,
++    position: [-2, 0, -2.6],
++    rotation: 0,
++  })
++  // Com o troféu na metade do tamanho (como a arte nova), ele vai para a prateleira de baixo.
++  const half = p(trophy)
++  const small: MoradaCatalog = {
++    ...MORADA_CATALOG,
++    pieces: {
++      ...MORADA_CATALOG.pieces,
++      [trophy]: {
++        ...half,
++        size: half.size.map((v) => v / 2) as [number, number, number],
++        min: half.min.map((v) => v / 2) as [number, number, number],
++        max: half.max.map((v) => v / 2) as [number, number, number],
++      },
++    },
++  }
++  const spot = nextTrophyPlacement(house, trophy, small)
++  expect(spot.kind).toBe('shelf')
++  if (spot.kind === 'shelf') expect(spot.placement.instance.slotId).toBe('slot_prateleira_1')
++  house.instances.push({
++    id: 't',
++    roomId: 'outro',
++    pieceId: trophy,
++    position: [0, 0, 0],
++    rotation: 0,
++  })
++  expect(trophyTileState(house, trophy, true)).toBe('otherRoom')
++})
++
++test('só parede e teto mudam de altura, em passos de 10 cm, entre o chão e o alto', () => {
++  const house = createMoradaHouse()
++  const picture = 'moveis/quadros/quadro_mar_ilha'
++  expect(moradaHeightAdjustable(p(picture))).toBe(true)
++  expect(moradaHeightAdjustable(p('moveis/camas/cama_solteiro_classica_azul'))).toBe(false)
++  const instance: MoradaInstance = {
++    id: 'q',
++    roomId: house.roomId,
++    pieceId: picture,
++    position: [0, 1, -2.9],
++    rotation: 0,
++  }
++  const middle = (p(picture).min[1] + p(picture).max[1]) / 2
++  const center = withMoradaHeight(house, instance, 1.234).position[1] + middle
++  expect(Math.round(center * 10) / 10).toBeCloseTo(center)
++  expect(withMoradaHeight(house, instance, -5).position[1]).toBeCloseTo(-p(picture).min[1])
++  expect(withMoradaHeight(house, instance, 99).position[1] + p(picture).max[1]).toBeLessThanOrEqual(
++    3.01,
++  )
++})
++
++test('loja: filtros que a criança entende e miudeza fora, menos a dela', () => {
++  const cactus = p('moveis/plantas/planta_mini_cacto_flor')
++  const picture = p('moveis/quadros/quadro_mar_ilha')
++  const bed = p('moveis/camas/cama_solteiro_classica_azul')
++  expect(matchesMoradaShopFilter(cactus, 'em-cima')).toBe(true)
++  expect(matchesMoradaShopFilter(picture, 'parede')).toBe(true)
++  expect(matchesMoradaShopFilter(bed, 'grandes')).toBe(true)
++  expect(matchesMoradaShopFilter(cactus, 'grandes')).toBe(false)
++  const tiny = Object.values(MORADA_CATALOG.pieces).find((x) => Math.max(...x.size) < 0.05)!
++  const house = createMoradaHouse()
++  expect(hiddenFromKidsShop(tiny, house, new Set())).toBe(true)
++  expect(hiddenFromKidsShop(tiny, house, new Set([tiny.id]))).toBe(false)
++  house.instances.push({
++    id: 'm',
++    roomId: house.roomId,
++    pieceId: tiny.id,
++    position: [0, 0, 0],
++    rotation: 0,
++  })
++  expect(hiddenFromKidsShop(tiny, house, new Set())).toBe(false)
++  expect(hiddenFromKidsShop(cactus, house, new Set())).toBe(false)
++})
++
++test('tocar perto escolhe a peça pequena mais próxima dentro do raio', () => {
++  const points = [
++    { id: 'a', x: 100, y: 100 },
++    { id: 'b', x: 110, y: 104 },
++  ]
++  expect(nearestSmallMoradaPiece(points, { x: 112, y: 103 }, 16)).toBe('b')
++  expect(nearestSmallMoradaPiece(points, { x: 160, y: 160 }, 16)).toBeNull()
++})
++
++test('o guia da primeira vez: três passos, lembrados no aparelho, sem armazenamento não quebra', () => {
++  const store = new Map<string, string>()
++  const storage = {
++    getItem: (k: string) => store.get(k) ?? null,
++    setItem: (k: string, v: string) => void store.set(k, v),
++  }
++  expect(nextRoomGuideStep(readRoomGuide(storage))).toBe(1)
++  writeRoomGuide(storage, [1, 2])
++  expect(nextRoomGuideStep(readRoomGuide(storage))).toBe(3)
++  writeRoomGuide(storage, [1, 2, 3])
++  expect(nextRoomGuideStep(readRoomGuide(storage))).toBeNull()
++  const broken = {
++    getItem: () => {
++      throw new Error('bloqueado')
++    },
++  }
++  expect(readRoomGuide(broken)).toEqual([])
++})
++
++test('a frase junto da peça: em cima do móvel, solte para pôr, ou o motivo', () => {
++  const house = createMoradaHouse()
++  house.instances.push({
++    id: 'mesa',
++    roomId: house.roomId,
++    pieceId: 'moveis/mesas/escrivaninha_gaveteiro_azul',
++    position: [-2, 0, -2],
++    rotation: 0,
++  })
++  const ok = { instance: house.instances[0]!, valid: true }
++  expect(
++    moradaDropHint(
++      ok,
++      { kind: 'surface', parentId: 'mesa', slotId: 'slot_tampo', point: [0, 0] },
++      true,
++      MORADA_CATALOG,
++      house,
++    )?.text,
++  ).toContain('Solte em cima de escrivaninha')
++  expect(moradaDropHint(ok, { kind: 'floor', point: [0, 0] }, true)?.text).toBe('Solte para pôr')
++  expect(
++    moradaDropHint(
++      { ...ok, valid: false, reason: 'Ocupa o lugar de cama.' },
++      { kind: 'floor', point: [0, 0] },
++      false,
++    ),
++  ).toEqual({ text: 'Ocupa o lugar de cama.', tone: 'erro' })
++})
 diff --git a/packages/members/src/application/room/morada-house.service.ts b/packages/members/src/application/room/morada-house.service.ts
 index 52edaa5ec..85dd40a22 100644
 --- a/packages/members/src/application/room/morada-house.service.ts
@@ -4913,10 +5524,10 @@ index 52edaa5ec..85dd40a22 100644
      // `owned` da leitura inclui as da casa: ninguém perde o que já pôs).
      const owned = new Set(current.owned)
 diff --git a/packages/members/tests/unit/morada-house.service.test.ts b/packages/members/tests/unit/morada-house.service.test.ts
-index abbbe0e90..16b002739 100644
+index abbbe0e90..5270e4106 100644
 --- a/packages/members/tests/unit/morada-house.service.test.ts
 +++ b/packages/members/tests/unit/morada-house.service.test.ts
-@@ -62,6 +62,47 @@ const setup = (inventory: string[] = []) => {
+@@ -62,6 +62,91 @@ const setup = (inventory: string[] = []) => {
  }
  
  describe('casa canônica Members', () => {
@@ -4924,46 +5535,171 @@ index abbbe0e90..16b002739 100644
 +    const { repo, service } = setup()
 +    const house = createMoradaHouse()
 +    house.instances.push(
-+      { id: 'trofeu-antigo-1', pieceId: 'trophy/trofeu-console', position: [0, 0, 1], rotation: 0, roomId: 'quarto' },
-+      { id: 'trofeu-antigo-2', pieceId: 'trophy/trofeu-console', position: [1, 0, 1], rotation: 0, roomId: 'quarto' },
++      {
++        id: 'trofeu-antigo-1',
++        pieceId: 'trophy/trofeu-console',
++        position: [0, 0, 1],
++        rotation: 0,
++        roomId: 'quarto',
++      },
++      {
++        id: 'trofeu-antigo-2',
++        pieceId: 'trophy/trofeu-console',
++        position: [1, 0, 1],
++        rotation: 0,
++        roomId: 'quarto',
++      },
 +    )
 +    repo.rows.set('pessoa:kids', { house, revision: 7 })
 +    const read = await service.read('pessoa', 'kids')
-+    expect(read.house.instances.filter((i) => i.pieceId === 'trophy/trofeu-console')).toHaveLength(2)
++    expect(read.house.instances.filter((i) => i.pieceId === 'trophy/trofeu-console')).toHaveLength(
++      2,
++    )
 +    const moved = read.house.instances.find((i) => i.id === 'trofeu-antigo-2')
 +    if (!moved) throw new Error('O troféu antigo precisa estar na casa lida.')
 +    moved.position = [-1, 0, 1]
 +    const saved = await service.save('pessoa', 'conta', 'kids', { ...read, scope: 'room' })
 +    expect(saved.revision).toBe(8)
 +    const reopened = await service.read('pessoa', 'kids')
-+    expect(reopened.house.instances.filter((i) => i.pieceId === 'trophy/trofeu-console')).toHaveLength(2)
++    expect(
++      reopened.house.instances.filter((i) => i.pieceId === 'trophy/trofeu-console'),
++    ).toHaveLength(2)
 +    expect(reopened.house.instances.find((i) => i.id === moved.id)?.position).toEqual([-1, 0, 1])
-+    await expect(service.save('pessoa', 'conta', 'kids', read)).rejects.toBeInstanceOf(MoradaConflictError)
++    await expect(service.save('pessoa', 'conta', 'kids', read)).rejects.toBeInstanceOf(
++      MoradaConflictError,
++    )
 +    reopened.house.instances = reopened.house.instances.filter((i) => i.id !== moved.id)
-+    expect((await service.save('pessoa', 'conta', 'kids', reopened)).house.instances.some((i) => i.id === moved.id)).toBe(false)
++    expect(
++      (await service.save('pessoa', 'conta', 'kids', reopened)).house.instances.some(
++        (i) => i.id === moved.id,
++      ),
++    ).toBe(false)
 +  })
 +  test('a API recusa nova cópia e troca de identidade sem apagar os troféus guardados', async () => {
 +    const { repo, service } = setup(['trofeu-console'])
 +    const house = createMoradaHouse()
 +    house.instances.push(
-+      { id: 'trofeu-1', pieceId: 'trophy/trofeu-console', position: [0, 0, 1], rotation: 0, roomId: 'quarto' },
-+      { id: 'trofeu-2', pieceId: 'trophy/trofeu-console', position: [1, 0, 1], rotation: 0, roomId: 'quarto' },
++      {
++        id: 'trofeu-1',
++        pieceId: 'trophy/trofeu-console',
++        position: [0, 0, 1],
++        rotation: 0,
++        roomId: 'quarto',
++      },
++      {
++        id: 'trofeu-2',
++        pieceId: 'trophy/trofeu-console',
++        position: [1, 0, 1],
++        rotation: 0,
++        roomId: 'quarto',
++      },
 +    )
 +    repo.rows.set('pessoa:kids', { house, revision: 3 })
 +    const read = await service.read('pessoa', 'kids')
 +    const added = structuredClone(read)
-+    added.house.instances.push({ id: 'trofeu-3', pieceId: 'trophy/trofeu-console', position: [-1, 0, 1], rotation: 0, roomId: 'quarto' })
-+    await expect(service.save('pessoa', 'conta', 'kids', added)).rejects.toThrow('Cada troféu entra uma vez')
++    added.house.instances.push({
++      id: 'trofeu-3',
++      pieceId: 'trophy/trofeu-console',
++      position: [-1, 0, 1],
++      rotation: 0,
++      roomId: 'quarto',
++    })
++    await expect(service.save('pessoa', 'conta', 'kids', added)).rejects.toThrow(
++      'Cada troféu entra uma vez',
++    )
 +    const replaced = structuredClone(read)
 +    const second = replaced.house.instances.find((i) => i.id === 'trofeu-2')
 +    if (!second) throw new Error('O troféu antigo precisa estar na casa lida.')
 +    second.id = 'trofeu-novo'
-+    await expect(service.save('pessoa', 'conta', 'kids', replaced)).rejects.toThrow('Cada troféu entra uma vez')
++    await expect(service.save('pessoa', 'conta', 'kids', replaced)).rejects.toThrow(
++      'Cada troféu entra uma vez',
++    )
 +    expect(repo.rows.get('pessoa:kids')).toEqual({ house, revision: 3 })
 +  })
    test('salvar em cliente sem marcador não apaga a importação idempotente do jogo', async () => {
      const { service } = setup()
      const initial = await service.read('pessoa', 'kids')
+@@ -152,6 +237,80 @@ describe('casa canônica Members', () => {
+       code: 'MORADA_CLIENT_OUTDATED',
+     })
+   })
++  test('vários objetos no mesmo tampo gravam, sem encostar (01/12/2026)', async () => {
++    const { service } = setup([
++      'moveis/mesas/escrivaninha_gaveteiro_azul',
++      'moveis/plantas/planta_mini_cacto_flor',
++    ])
++    const initial = await service.read('pessoa', 'kids')
++    const desk = {
++      id: 'mesa',
++      pieceId: 'moveis/mesas/escrivaninha_gaveteiro_azul',
++      roomId: 'quarto',
++      position: [-2, 0, -2] as [number, number, number],
++      rotation: 0,
++    }
++    const on = (id: string, x: number) => ({
++      id,
++      pieceId: 'moveis/plantas/planta_mini_cacto_flor',
++      roomId: 'quarto',
++      parentId: 'mesa',
++      slotId: 'slot_tampo',
++      position: [x, 0, 0] as [number, number, number],
++      rotation: 0,
++    })
++    initial.house.instances.push(desk, on('vaso-1', -0.3), on('vaso-2', 0.3))
++    const saved = await service.save('pessoa', 'conta', 'kids', initial)
++    expect(saved.house.instances.filter((i) => i.parentId === 'mesa')).toHaveLength(2)
++    saved.house.instances.push(on('vaso-3', 0.31))
++    await expect(service.save('pessoa', 'conta', 'kids', saved)).rejects.toThrow(/encosta/)
++  })
++  test('troféu entra uma vez na casa toda, também vindo de outro cômodo (01/12/2026)', async () => {
++    const { service } = setup(['trofeu-chama'])
++    const initial = await service.read('pessoa', 'kids')
++    // A casa nova já pode vir com o troféu conquistado: começa sem ele.
++    initial.house.instances = initial.house.instances.filter(
++      (i) => i.pieceId !== 'trophy/trofeu-chama',
++    )
++    initial.house.rooms.push({ id: 'sala', label: 'Sala', origin: [8, 0, 0], size: [4, 4] })
++    const trophy = (id: string, roomId: string, x: number) => ({
++      id,
++      pieceId: 'trophy/trofeu-chama',
++      roomId,
++      position: [x, 0, 1] as [number, number, number],
++      rotation: 0,
++    })
++    const twice = structuredClone(initial)
++    twice.house.instances.push(trophy('t-1', 'quarto', 1), trophy('t-2', 'quarto', 2))
++    await expect(service.save('pessoa', 'conta', 'kids', twice)).rejects.toThrow(/Cada troféu entra uma vez/)
++    initial.house.instances.push(trophy('t-sala', 'sala', 0))
++    const saved = await service.save('pessoa', 'conta', 'kids', { ...initial, scope: 'house' })
++    const edit = structuredClone(saved)
++    edit.house.instances.push(trophy('t-quarto', 'quarto', 1))
++    await expect(
++      service.save('pessoa', 'conta', 'kids', { ...edit, scope: 'room' }),
++    ).rejects.toThrow(/Cada troféu entra uma vez/)
++  })
++  test('a leitura mantém os troféus guardados sem mudar a revisão', async () => {
++    const { repo, service } = setup(['trofeu-chama'])
++    const house = createMoradaHouse()
++    for (const [id, x] of [
++      ['t-1', 1],
++      ['t-2', 2],
++    ] as const)
++      house.instances.push({
++        id,
++        pieceId: 'trophy/trofeu-chama',
++        roomId: 'quarto',
++        position: [x, 0, 1],
++        rotation: 0,
++      })
++    repo.rows.set('pessoa:kids', { house, revision: 7 })
++    const read = await service.read('pessoa', 'kids')
++    expect(read.revision).toBe(7)
++    expect(read.house.instances.filter((i) => i.pieceId === 'trophy/trofeu-chama')).toHaveLength(2)
++    expect(repo.rows.get('pessoa:kids')?.house.instances).toHaveLength(house.instances.length)
++  })
+   test('preserva oito conquistas e espécie, sem pássaro', () => {
+     for (const [legacy, species] of [
+       ['pet-gato', 'cat'],
 diff --git a/scripts/morada/README.md b/scripts/morada/README.md
 index cb716e259..929fc2226 100644
 --- a/scripts/morada/README.md
