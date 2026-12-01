@@ -30,8 +30,8 @@ for (const name of readdirSync(join(root, 'packages/member-shell/src/components'
   if (/^(scene-|experience-scene|exploration-stage|prediction-quiz|quiz-jardim)/.test(name) && /\.tsx?$/.test(name)) files.push('packages/member-shell/src/components/' + name)
 files.push('packages/core/src/learning/manifest-quiz.ts', 'packages/core/src/learning/index.ts', 'packages/admin/src/components/editor/scene-action-editor.tsx', 'packages/members/src/interfaces/http/learning.dtos.ts', 'packages/member-shell/src/components/use-scene-clock.ts')
 try {
-  const callers = execFileSync('rg', ['-l', 'estadoVistoDaCena', 'packages/member-shell/src', 'packages/member-shell/tests', '-g', '*.ts', '-g', '*.tsx'], { encoding: 'utf8' }).trim().split('\n')
-  for (const path of callers) if (path && !files.includes(path)) files.push(path)
+  const callers = execFileSync('git', ['grep', '-l', '-F', 'estadoVistoDaCena', '--', 'packages/member-shell/src', 'packages/member-shell/tests'], { encoding: 'utf8' }).trim().split('\n')
+  for (const path of callers) if (/\.tsx?$/.test(path) && !files.includes(path)) files.push(path)
 } catch (error) { if (error.status !== 1) throw error }
 
 for (const path of files) {
