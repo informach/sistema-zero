@@ -18,6 +18,17 @@ export const AssuranceAgeBandSchema = AgeAssuranceDecisionSchema.shape.ageBand.u
 export const ASSURANCE_METHODS = ['declared_age', 'manual_age_review'] as const
 export const AssuranceMethodKindSchema = z.enum(ASSURANCE_METHODS)
 export type AssuranceMethodKind = z.infer<typeof AssuranceMethodKindSchema>
+/** Responsibility and age are distinct declarations; this never asserts verified age. */
+export const InitialProfileAgeDeclarationSchema = z
+  .strictObject({
+    policyId: IdentityUuidSchema,
+    policyVersion: PolicyVersionSchema,
+    methodRef: IdentityUuidSchema,
+    reviewedBodySha256: Sha256Schema,
+    confirmation: z.literal('i_declare_birth_date_for_this_child'),
+  })
+  .readonly()
+export type InitialProfileAgeDeclaration = z.infer<typeof InitialProfileAgeDeclarationSchema>
 export const ASSURANCE_OUTCOMES = ['declared', 'verified', 'inconclusive'] as const
 export const AssuranceRulesSchema = z
   .strictObject({

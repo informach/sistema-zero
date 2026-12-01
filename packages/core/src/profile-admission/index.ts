@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { GrantSourceSchema } from '../access-rights'
+import { InitialProfileAgeDeclarationSchema } from '../assurance'
 import { VersionSchema } from '../contracts'
 import { LearnerIdentitySchema } from '../family-identity'
 import { GuardianCreationDeclarationCommandSchema } from '../guardianship'
@@ -56,6 +57,7 @@ export const PrepareFamilyProfileCommandSchema = z
       birthDate: z.iso.date(),
     }),
     declaration: GuardianCreationDeclarationCommandSchema,
+    ageDeclaration: InitialProfileAgeDeclarationSchema,
   })
   .readonly()
 export type PrepareFamilyProfileCommand = z.infer<typeof PrepareFamilyProfileCommandSchema>

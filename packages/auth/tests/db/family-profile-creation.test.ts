@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import type { AssurancePolicyDocument } from '@sistemazero/core/assurance'
 import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import type {
   CreateGuardianshipPolicyCommand,
@@ -15,6 +16,8 @@ import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
+import { DrizzleAssurancePolicyRepository } from '../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
 import {
   createDbConnection,
   type DbConnection,
@@ -25,6 +28,7 @@ import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/pe
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
 import { DrizzleProfileAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/profile-admission.repository'
 import {
+  assuranceEvidence,
   auditLogs,
   familyMembers,
   guardianAuthorities,
@@ -77,6 +81,7 @@ async function code(action: () => Promise<unknown>) {
 }
 
 describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL real', () => {
+  const agePolicies = new Map<string, AssurancePolicyDocument>()
   beforeAll(async () => {
     if (!configuredUrl) throw new Error('URL ausente.')
     const target = new URL(configuredUrl)
@@ -122,7 +127,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       })
     return id
   }
-  async function published(regularize = false, invite = false) {
+  async function published(regularize = false, invite = false, restrictedEducation = true) {
     const actor = await user('admin'),
       repository = new DrizzleGuardianshipPolicyRepository(db().db, () => now, randomUUID)
     const draft: CreateGuardianshipPolicyCommand = {
@@ -149,9 +154,34 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       expectedPublishedPolicyId: (await repository.current())?.id ?? null,
       confirmation: 'reviewed_guardianship_policy',
     })
+    const age = new DrizzleAssurancePolicyRepository(db().db, () => now, randomUUID)
+    const draftAge = await age.createDraft(actor, {
+      requestId: randomUUID(),
+      purpose: 'educational_access',
+      subjectKind: 'profile',
+      policyVersion: randomUUID(),
+      rules: {
+        methods: ['declared_age', 'manual_age_review'],
+        allowedAgeBands: ['under_13', '13_to_15', '16_to_17'],
+        maxValiditySeconds: 3600,
+        onInconclusive: restrictedEducation ? 'restricted_education' : 'deny',
+        rationale: 'Regra educacional sintética exclusiva deste banco descartável.',
+      },
+    })
+    await age.publish(actor, {
+      requestId: randomUUID(),
+      policyId: draftAge.id,
+      reviewedBodySha256: draftAge.bodySha256,
+      expectedPublishedPolicyId: (await age.review(actor, draftAge.id)).currentPolicyId,
+      confirmation: 'reviewed_policy_rules',
+    })
+    agePolicies.set(doc.id, (await age.review(actor, draftAge.id)).document)
     return { actor, repository, document: (await repository.review(actor, doc.id)).document }
   }
   async function home(document: GuardianshipPolicyDocument) {
+    const age = agePolicies.get(document.id),
+      method = age?.methods.find((method) => method.kind === 'declared_age')
+    if (!age || !method) throw new Error('Política etária não preparada.')
     const actorId = await user(),
       sessionId = randomUUID(),
       familyId = randomUUID()
@@ -196,6 +226,13 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         textVersion: document.textVersion,
         reviewedBodySha256: document.bodySha256,
         confirmation: 'i_accept_responsibility_for_this_child',
+      },
+      ageDeclaration: {
+        policyId: age.id,
+        policyVersion: age.policyVersion,
+        methodRef: method.id,
+        reviewedBodySha256: age.bodySha256,
+        confirmation: 'i_declare_birth_date_for_this_child',
       },
     }
     return {
@@ -279,6 +316,156 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     expect(
       await db().db.select().from(auditLogs).where(eq(auditLogs.requestId, h.command.requestId)),
     ).toHaveLength(1)
+  })
+
+  test('declaração etária real é inconclusiva e só admite estudo restrito por regra educacional explícita', async () => {
+    const p = await published(),
+      h = await home(p.document),
+      prepared = await h.repository.prepare(h.actor, h.command)
+    const rows = await db()
+      .db.select()
+      .from(assuranceEvidence)
+      .where(eq(assuranceEvidence.profileId, prepared.profileId))
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({
+      recordedBy: h.actor.actorId,
+      requestId: h.command.requestId,
+      profileAgeVersion: 1,
+      methodKind: 'declared_age',
+      outcome: 'declared',
+      ageBand: 'under_13',
+      policyId: h.command.ageDeclaration.policyId,
+    })
+    const reader = new DrizzleAgeAssessmentRepository(db().db, () => now, randomUUID)
+    expect(
+      await reader.qualify(
+        { kind: 'profile', profileId: prepared.profileId },
+        'educational_access',
+      ),
+    ).toMatchObject({
+      status: 'restricted_education',
+      assessment: {
+        state: 'inconclusive',
+        confidence: 'insufficient',
+        guardianAuthorityDecisionRef: null,
+      },
+    })
+    expect(
+      (
+        await reader.qualify(
+          { kind: 'profile', profileId: prepared.profileId },
+          'social_publication',
+        )
+      ).status,
+    ).not.toBe('confirmed')
+    await h.repository.prepare(h.actor, h.command)
+    expect(
+      await db()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, prepared.profileId)),
+    ).toHaveLength(1)
+  })
+
+  test('declaração não vira confirmação suficiente quando a política exige regularização', async () => {
+    const p = await published(false, false, false),
+      h = await home(p.document),
+      prepared = await h.repository.prepare(h.actor, h.command)
+    expect(
+      await new DrizzleAgeAssessmentRepository(db().db, () => now, randomUUID).qualify(
+        { kind: 'profile', profileId: prepared.profileId },
+        'educational_access',
+      ),
+    ).toEqual({ status: 'regularization_required', reason: 'inconclusive' })
+    expect(prepared.admission).toBe('pending')
+  })
+
+  test('método humano ou hash etário adulterado desfaz inclusive a guarda inicial e a custódia', async () => {
+    const p = await published(),
+      h = await home(p.document),
+      policy = agePolicies.get(p.document.id),
+      manual = policy?.methods.find((method) => method.kind === 'manual_age_review')
+    if (!manual) throw new Error('Método sintético ausente.')
+    for (const ageDeclaration of [
+      { ...h.command.ageDeclaration, methodRef: manual.id },
+      { ...h.command.ageDeclaration, reviewedBodySha256: 'f'.repeat(64) },
+    ])
+      expect(
+        await code(() => h.repository.prepare(h.actor, { ...h.command, ageDeclaration })),
+      ).toBe('AGE_ASSESSMENT_CONFLICT')
+    expect(
+      PrepareFamilyProfileCommandSchema.safeParse({
+        ...h.command,
+        ageDeclaration: { ...h.command.ageDeclaration, outcome: 'verified' },
+      }).success,
+    ).toBe(false)
+    expect(
+      await db().db.select().from(profiles).where(eq(profiles.familyId, h.command.familyId)),
+    ).toHaveLength(0)
+    expect(
+      await db()
+        .db.select()
+        .from(guardianCreationDeclarations)
+        .where(eq(guardianCreationDeclarations.familyId, h.command.familyId)),
+    ).toHaveLength(0)
+    expect(
+      await db()
+        .db.select()
+        .from(profileGuardians)
+        .where(eq(profileGuardians.userId, h.actor.actorId)),
+    ).toHaveLength(0)
+  })
+
+  test('retirada da política etária bloqueia nova criação e não apaga a declaração já aceita', async () => {
+    const p = await published(),
+      h = await home(p.document),
+      prepared = await h.repository.prepare(h.actor, h.command),
+      policy = agePolicies.get(p.document.id)
+    if (!policy) throw new Error('Política sintética ausente.')
+    await new DrizzleAssurancePolicyRepository(db().db, () => now, randomUUID).withdraw(p.actor, {
+      requestId: randomUUID(),
+      policyId: policy.id,
+      expectedBodySha256: policy.bodySha256,
+      reason: 'normative_review',
+    })
+    expect(
+      await code(() => h.repository.prepare(h.actor, { ...h.command, requestId: randomUUID() })),
+    ).toBe('AGE_ASSESSMENT_CONFLICT')
+    expect(await h.repository.prepare(h.actor, h.command)).toEqual(prepared)
+    expect(
+      await db().db.select().from(profiles).where(eq(profiles.familyId, h.command.familyId)),
+    ).toHaveLength(1)
+    expect(
+      await db()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, prepared.profileId)),
+    ).toHaveLength(1)
+  })
+
+  test('mudança posterior de nascimento invalida a declaração sem alterar a prova de responsabilidade', async () => {
+    const p = await published(),
+      h = await home(p.document),
+      prepared = await h.repository.prepare(h.actor, h.command)
+    await db()
+      .db.update(profiles)
+      .set({ birthDate: '2016-01-02', ageVersion: 2 })
+      .where(eq(profiles.id, prepared.profileId))
+    expect(
+      await new DrizzleAgeAssessmentRepository(db().db, () => now, randomUUID).qualify(
+        { kind: 'profile', profileId: prepared.profileId },
+        'educational_access',
+      ),
+    ).toEqual({ status: 'regularization_required', reason: 'subject_changed' })
+    expect(
+      await new DrizzleFamilyRepository(db().db, randomUUID).authorizeGuardian(
+        h.actor.actorId,
+        prepared.profileId,
+        'read_progress',
+        now,
+        false,
+      ),
+    ).not.toBeNull()
   })
 
   test('duas preparações concorrentes da mesma operação criam somente um perfil e uma reserva futura', async () => {
@@ -590,7 +777,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     const repository = new DrizzleFamilyProfileCreationRepository(
       db().db,
       () => now,
-      () => (++calls === 6 ? existingAudit.id : randomUUID()),
+      () => (++calls === 8 ? existingAudit.id : randomUUID()),
     )
     expect(await code(() => repository.prepare(h.actor, h.command))).toBe('23505')
     expect(
@@ -619,6 +806,12 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         .db.select()
         .from(profileGuardians)
         .where(eq(profileGuardians.userId, h.actor.actorId)),
+    ).toHaveLength(0)
+    expect(
+      await db()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.recordedBy, h.actor.actorId)),
     ).toHaveLength(0)
   })
 

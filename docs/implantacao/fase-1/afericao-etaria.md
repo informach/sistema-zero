@@ -190,7 +190,38 @@ aprendizagem e financeiro aprovados; interfaces ainda em execução na consulta.
 Tipos completos do produtorc67 passaram em46529077564 e da integraçãoed367238c
 em46530856423 (quatro grupos). Isso não é prova de rollout.
 
-Faltam o registro da declaração pelo responsável real na criação, o leitor atual
+## Declaração etária na preparação canônica
+
+O comando Core de preparação exige declaração separada de responsabilidade:
+política/versão/hash, método e confirmação do nascimento informado. Auth confere
+documento publicado educational_access/profile e método declared_age real sob a
+mesma trava da gestão da política. Método humano, hash divergente, política retirada
+ou outra finalidade não servem para registrar essa declaração.
+
+O escritor reutiliza buildAgeAssessment e as tabelas existentes, na mesma transação
+do perfil/custódia/guarda/intenção. Registra ator real, versão etária1 e nascimento
+como declared, com estado inconclusivo e confiança insuficiente. Não grava uma
+confirmação humana nem responsabilidade por inferência da idade. A nota privada
+explica a origem declaratória; não há documento bruto nem duplicação do nascimento
+no ledger. A faixa usa o mesmo cálculo de calendário do leitor/revisor existentes.
+
+Replay não duplica evidência. Falha da auditoria ou de qualquer política desfaz
+também a declaração e o perfil. Substituição/retirada da política etária exige
+requalificação nas leituras posteriores, preservando o fato histórico. Alterar
+nascimento invalida a versão anterior sem alterar a prova de responsabilidade.
+
+O leitor real só retorna restricted_education se a política educacional explicitamente
+permitir esse resultado; deny exige regularização. Declaração não libera social,
+voz, mídia ou outros produtos. Preparação continua pending e não concede licença.
+Não há nova migration, rota pública, DI do cadastro ou seed aprovado.
+
+SQL18/73 e regressãoSQL32/185+unit16/35 passaram (66/293). A prova mínima falhou
+sem o writer (RED0/1, ledger vazio) e passou com ele. Logs initial-age-declaration-
+red/green.log e initial-age-existing-assurance.log no diretório de evidências.
+Revisão independente somente leitura sem novos achados. Tipos/SQL remotos do
+delta ainda pendentes; não confundir com implantação.
+
+Faltam o formulário parental integrado, o leitor atual
 ligado aos consumidores, qualificação integrada das avaliações manuais, regularização
 familiar, integração de admissão e transferência manual com duas aprovações.
 O registro etário não substitui as provas próprias de guarda ou consentimento.

@@ -421,14 +421,16 @@
           "browserRun": 46539522881,
           "browserConclusion": "success",
           "visualInspection": "rascunho768 e revisão320 inspecionados; fontes e identidade Console preservadas; sem overflow horizontal",
-          "creationSqlPassed": 13,
-          "creationSqlAssertions": 53,
+          "creationSqlPassed": 18,
+          "creationSqlAssertions": 73,
+          "ageRegressionPassed": 48,
+          "ageRegressionAssertions": 220,
           "familyRegressionPassed": 185,
           "familyRegressionAssertions": 865,
           "legacyAdmissionPassed": 20,
           "legacyAdmissionAssertions": 86,
           "failed": 0,
-          "qualification": "Preparação local canônica testada: perfil pending, custódia, aceite literal, guarda limitada, intenção por fonte com IDs estáveis e job/auditoria atômicos. Worker legado cercado com RED/GREEN; convites derivados respeitam retirada. Revisão independente sem novos achados. Migration0043 gerada; tipos/SQL remotos desse novo bloco pendentes. Sem DI/rota pública da criação, política operacional aprovada, ledger etário na criação ou reserva/materialização por fonte. P1-02 permanece aberta."
+          "qualification": "Preparação local canônica testada: perfil pending, custódia, aceite literal, guarda limitada, intenção por fonte com IDs estáveis e job/auditoria atômicos. Declaração etária real no ledger existente, inconclusiva/insuficiente, com política própria. Worker legado cercado com RED/GREEN; convites derivados respeitam retirada. Revisão independente sem novos achados. Migration0043 publicada em62bb, SQL remoto46541296170 aprovado e tipos identidade/aprendizagem/financeiro aprovados; interfaces ainda em execução. Novo delta etário semDDL aguarda qualificação remota. Sem DI/rota pública da criação, política operacional aprovada ou reserva/materialização por fonte. P1-02 permanece aberta."
         },
         {
           "kind": "profile_source_reservation_transport_preparation",
@@ -443,7 +445,7 @@
       ],
       "limitations": [
         "APIs familiares/convites/cadastro parental ainda não registradas. Autoedição do aluno integrada no Kids e qualificada em navegador0228; ativação familiar continua pendente.",
-        "Área parental integrada, criação/admissão completa por fonte e exclusão adultaV2 continuam em construção. Políticas e avaliação etária administrativas têm DI/UI, mas faltam declaração etária da criação e consumidores. Backfill operacional não ativado.",
+        "Área parental integrada, criação/admissão completa por fonte e exclusão adultaV2 continuam em construção. Políticas e avaliação etária administrativas têm DI/UI; declaração etária integra a preparação local, mas cadastro/consumidores ainda não foram ativados. Backfill operacional não ativado.",
         "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente."
       ]
     },

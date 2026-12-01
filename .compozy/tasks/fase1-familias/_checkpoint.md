@@ -2,6 +2,21 @@
 
 ## Diretriz atual: execução sequencial
 
+**62bb1433b publicado; WIP seguinte integra declaração etária real.** Corecomando
+exige ageDeclaration separada. Helper initial-profile-age-declaration usa política
+educational_access/profile publicada/hash/métododeclared_age reais e lockcompartilhado;
+buildAgeAssessment+ledgerexistente naTX da criação. Estado inconclusivo/insuficiente,
+semguarda/consentimento/licença; restrictededucation só com regra explícita.
+profileAgeBandAt extraídoexatamentedorevisor para cálculoúnico. SQL18/73+regressão
+SQL32/185+unit16/35=66/293 passaram. RED0/1 semwriter→GREEN18/73; logs initial-age*.
+Revisãoindependente semachados; Biome7/diffcheckaprovados. Semmigrationnova;0043
+publicada62bb éIMUTÁVEL. Fecharchecagens/docs epublicar somenteesses paths, Gateway
+32linhas/testecontinuamFORA. 62bbSQL46541296170SUCCESS,tipos46541295999 identidade/
+aprendizagem/financeiroSUCCESS,interfacesrodando; 644tipos46539522931SUCCESS4grupos.
+CIglobaled367aindaemtypechecksemfalhanaultimaconsulta; Auth8ad23:55UTCúltimofato.
+P1-01únicafechada;P1-02ativa. Próximo workerfonte/cancelamento, DI/rotas/BFF/UX,
+arquivo/remoçãoadultaV2 e revisãointegrada. Não parar pelas fundações.
+
 **WIP preparação local canônica pronto para publicar após checagem final.** Corecomando/
 recibo, port e DrizzleFamilyProfileCreationRepository: TX SIDreal/recência/família,
 perfilpending/custódia, declaraçãoFKrecibo, autoridade própria, guarda limitada,

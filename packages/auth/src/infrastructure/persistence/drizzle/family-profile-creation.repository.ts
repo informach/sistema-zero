@@ -19,6 +19,7 @@ import {
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { readGuardianshipPolicyDocument } from './guardianship-policy.repository'
+import { recordInitialProfileAgeDeclaration } from './initial-profile-age-declaration'
 import { withCurrentParentCommand } from './parent-session-state'
 import {
   auditLogs,
@@ -215,6 +216,17 @@ export class DrizzleFamilyProfileCreationRepository implements FamilyProfileCrea
               acceptedAt: now,
               startsAt: now,
             })
+          const age = await recordInitialProfileAgeDeclaration(tx, {
+            declaration: command.ageDeclaration,
+            profileId: profile.id,
+            birthDate: profile.birthDate,
+            actorId: actor.actorId,
+            requestId: command.requestId,
+            creationRequestHash: requestHash,
+            now,
+            newId: this.newId,
+          })
+          limitUntil(new Date(age.expiresAt))
           await tx.insert(profileCreationIntents).values({
             profileId: profile.id,
             userId: actor.actorId,

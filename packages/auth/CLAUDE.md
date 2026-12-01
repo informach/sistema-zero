@@ -25,7 +25,11 @@ duas tabelas e referência nullable/expandeCHECKs; sem backfill/indexativo. Guar
 compartilhadas conferem a política original e sua retirada inclusive para convites;
 worker legado só trabalha custódiaNULL sem histórico. Novos13/53+família185/865+
 admissãolegada20/86+unit12/46 passaram, revisão independente sem novosachados.
-Aferição na criação, reserva/materialização/cancelamento e UX continuam abertos.
+Declaração etária separada já integrada na mesmaTX, com políticaeducational_access/
+profile e método declared_age reais; ledger existente, versão1, inconclusivo/
+insuficiente. profileAgeBandAt compartilha cálculo com leitores. SQL18/73 e
+regressão48/220 passaram, revisãoindependente limpa. SemDDLnovo após0043publicada.
+Reserva/materialização/cancelamento e UX continuam abertos; criação ainda semDI.
 
 Política de responsabilidade inicial separada em Core `/guardianship`, domínio
 family/guardianship-policy e repositório/serviço próprios. Nova0042 gerada cria

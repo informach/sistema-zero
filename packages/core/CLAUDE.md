@@ -14,6 +14,13 @@ embaixo do nome no PDF). O manifesto de aula confere as assinaturas do bloco de 
 
 ## Fundação da nova fase 1 familiar (29/11/2026)
 
+`/profile-admission` inclui comando estrito de preparação da criação, com fonte
+selecionada e declarações separadas de responsabilidade e idade. `/assurance`
+define InitialProfileAgeDeclarationSchema: referências/versões/hash e confirmação
+sem campo de resultado aprovado. Auth deriva ator/custódia e avalia as políticas
+reais; o DTO não concede guarda, idade suficiente, admissão ou produto. A nova base
+accepted_creation_declaration em `/family-identity` exige aceite real se ativa.
+
 - Contratos aditivos de runtime: `/contracts` (instantes UTC, versões, centavos, operação e erro), `/family-identity` (família, responsáveis, custódia, ator e aferição), `/access-rights` (recurso, concessão e decisão) e `/learning-context` (origem, execução da Jornada e contexto).
 - A identidade UUID vem de `/identity`; chaves editoriais de blocos continuam textuais. Não transformar `familyId` em `userId`, nem usar família de rotação de refresh como entidade familiar.
 - Família financeira e autoridade por perfil são permissões diferentes. Avatar/quarto são nativos; os schemas rejeitam concessão comercial desses recursos. Permissão por licença ou delegação exige fonte; indisponibilidade permanece distinta de recusa.

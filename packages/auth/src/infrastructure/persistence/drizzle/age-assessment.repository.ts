@@ -16,9 +16,7 @@ import {
   AgeAssuranceDecisionSchema,
 } from '@sistemazero/core/family-identity'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { ageOnDay } from '@sistemazero/core/institutions'
 import { sha256Hex } from '@sistemazero/core/security'
-import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { buildAgeAssessment } from '../../../domain/assurance/age-assessment'
 import {
@@ -27,6 +25,7 @@ import {
   AgeAssessmentUnavailableError,
 } from '../../../domain/assurance/age-assessment.errors'
 import { qualifyAge } from '../../../domain/assurance/age-qualification'
+import { profileAgeBandAt as currentBand } from '../../../domain/assurance/profile-age-band'
 import type { AgeAssessmentRepository } from '../../../domain/ports/age-assessment-repository.port'
 import { activeAccountPredicate } from './account-deletion-state'
 import { requireCurrentAdmin } from './administrative-authority-state'
@@ -108,18 +107,6 @@ async function assessmentById(db: ReadDb, id: string): Promise<AssessmentRow | n
     .where(eq(assuranceDecisions.id, id))
     .limit(1)
   return row ?? null
-}
-function currentBand(birthDate: string | null, at: Date): AgeAssuranceDecision['ageBand'] {
-  const age = birthDate ? ageOnDay(birthDate, saoPauloDayKey(at)) : null
-  return age === null
-    ? null
-    : age < 13
-      ? 'under_13'
-      : age < 16
-        ? '13_to_15'
-        : age < 18
-          ? '16_to_17'
-          : 'adult'
 }
 async function lockAccounts(tx: Transaction, ids: string[]) {
   const sorted = [...new Set(ids)].sort()

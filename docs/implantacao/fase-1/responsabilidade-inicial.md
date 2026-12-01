@@ -131,7 +131,12 @@ Provas incluem concorrência, rollback integral, sessão/recência atuais, polí
 substituída/retirada, convite real derivado e IDs estáveis. Revisão independente
 somente leitura sem achados novos. Tipos/SQL remotos desse bloco ainda pendentes.
 
-Ainda integrar o texto no cadastro, idade declarada separada e worker completo
+Idade declarada separada agora participa da mesma transação, com política/método
+reais e ledger existente; não confirma idade nem concede guarda. SQL18/73 e
+regressão etária48/220 passaram, revisão independente sem achados. Ver
+`afericao-etaria.md`. Sem nova migration nesse delta;0043 publicada é imutável.
+
+Ainda integrar o texto no cadastro e worker completo
 de reserva/materialização/cancelamento por fonte. Não há DI/rota pública desse
 escritor nem ativação do cadastro canônico. Aferição e consentimentos continuam
 decisões próprias; a preparação não concede produtos.
