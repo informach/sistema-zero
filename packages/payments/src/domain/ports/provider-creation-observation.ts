@@ -1,5 +1,6 @@
 import type { ProviderFinancialReviewReason } from '@sistemazero/core/commerce'
 import type { BoletoDetails, PixQrCode } from '../payment/payment.aggregate'
+import type { NativeFullRefundEvidence } from '../payment/provider-full-refund-evidence'
 
 export type { ProviderFinancialReviewReason } from '@sistemazero/core/commerce'
 
@@ -58,6 +59,8 @@ export interface CreatedChargeObservation {
   status: ProviderChargeStatus
   paidAt: Date | null
   reviewReason?: ProviderFinancialReviewReason
+  /** Independently qualified native cash. Absence never removes a qualified warning. */
+  fullRefundEvidence?: NativeFullRefundEvidence
   failureReason?: string
   pixQrCode?: PixQrCode
   boleto?: BoletoDetails

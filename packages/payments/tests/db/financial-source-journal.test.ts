@@ -395,6 +395,7 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
   })
   test.each([
     'none',
+    'none-without-review',
     'superseded',
     'matched',
   ] as const)('qualified full refund persists native cash, private provenance and its capture atomically, local operation: %s', async (localOperation) => {
@@ -413,26 +414,28 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     await repository.save(payment)
     let current = await repository.findById(payment.id)
     if (!current) throw new Error('Expected owned paid source')
-    if (localOperation !== 'none') {
+    if (localOperation !== 'none' && localOperation !== 'none-without-review') {
       current.requestRefund(new Date(paidAt.getTime() + 1000))
       await repository.save(current)
       current = await repository.findById(payment.id)
       if (!current) throw new Error('Expected original local operation')
     }
-    current.recordProviderFinancialReview({
-      observation: {
-        providerPaymentId: txid,
-        localReference: txid,
-        method: 'PIX',
-        currency: 'BRL',
-        amountInCents: 1000n,
-        status: 'PAID',
-        paidAt: null,
-        reviewReason: 'REFUND_OBSERVED',
-      },
-      observedAt: new Date(Date.now() - 1000),
-    })
-    await repository.save(current)
+    if (localOperation !== 'none-without-review') {
+      current.recordProviderFinancialReview({
+        observation: {
+          providerPaymentId: txid,
+          localReference: txid,
+          method: 'PIX',
+          currency: 'BRL',
+          amountInCents: 1000n,
+          status: 'PAID',
+          paidAt: null,
+          reviewReason: 'REFUND_OBSERVED',
+        },
+        observedAt: new Date(Date.now() - 1000),
+      })
+      await repository.save(current)
+    }
     current = await repository.findById(payment.id)
     if (!current) throw new Error('Expected persisted review')
     const version = current.version,
@@ -473,25 +476,86 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
       observedAt: new Date(),
       confirmedAt: new Date(),
     })
+    if (localOperation === 'none-without-review') {
+      const reference = (await journal.observe({ kind: 'payment', id: current.id }, 'funnel'))
+        .reference
+      expect(await rejection(repository.save(current))).not.toBeNull()
+      expect((await repository.findById(current.id))?.status).toBe('PAID')
+      expect(
+        (await journal.observe({ kind: 'payment', id: current.id }, 'funnel')).reference,
+      ).toEqual(reference)
+      expect(
+        await rejection(
+          conn.sql.begin(async (tx) => {
+            await tx`select set_config('payments.provider_settlement_read',${JSON.stringify({ paymentId: current.id, startedAt: readStartedAt.toISOString() })},true)`
+            await tx`update payments.payments set status='REFUNDED',version=version+1,metadata=${JSON.stringify(current.metadata)}::jsonb where id=${current.id}`
+          }),
+        ),
+      ).toMatchObject({ code: '23514', constraint_name: 'provider_review_head' })
+      const [owner] =
+        await conn.sql`select to_jsonb(p) row from payments.payments p where id=${current.id}`
+      const evidence = current.providerFullRefundEvidence
+      if (!owner || !evidence) throw new Error('Expected controlled provenance')
+      const row = {
+        ...owner.row,
+        status: 'REFUNDED',
+        version: version + 1,
+        metadata: current.metadata,
+      }
+      const valid = async (value: unknown) =>
+        (
+          await conn.sql`select payments.provider_full_refund_valid(${JSON.stringify(value)}::jsonb,${JSON.stringify(row)}::jsonb) valid`
+        )[0]?.valid
+      expect(await valid(evidence)).toBe(true)
+      const missingVersion = structuredClone(evidence) as Partial<typeof evidence>
+      delete missingVersion.paymentVersion
+      for (const invalid of [
+        null,
+        {},
+        missingVersion,
+        { ...evidence, paymentVersion: version + 1 },
+        { ...evidence, paymentId: crypto.randomUUID() },
+        { ...evidence, evidence: { ...evidence.evidence, amountInCents: '999' } },
+        { ...evidence, evidence: { ...evidence.evidence, providerPaymentId: null } },
+        {
+          ...evidence,
+          evidence: {
+            ...evidence.evidence,
+            receipts: [...evidence.evidence.receipts, ...evidence.evidence.receipts],
+          },
+        },
+        { ...evidence, evidence: { ...evidence.evidence, receipts: [] } },
+        { ...evidence, observedAt: new Date(readStartedAt.getTime() + 15_000).toISOString() },
+      ])
+        expect(await valid(invalid)).toBe(false)
+    }
     await repository.save(current, { providerReadStartedAt: readStartedAt })
     const stored = await repository.findById(current.id)
     expect(stored?.providerFullRefundEvidence?.paymentVersion).toBe(version)
     expect(stored?.metadata.refundedAt).toBe(refundedAt.toISOString())
     expect(stored?.refundOperation?.state ?? null).toBe(
-      localOperation === 'none' ? null : localOperation === 'matched' ? 'SUCCEEDED' : 'SUPERSEDED',
+      localOperation.startsWith('none')
+        ? null
+        : localOperation === 'matched'
+          ? 'SUCCEEDED'
+          : 'SUPERSEDED',
     )
     const source = await journal.observe({ kind: 'payment', id: current.id }, 'funnel')
     expect(source.snapshot.facts.captures[0]).toMatchObject({
       state: 'REFUNDED',
       refundedAt: refundedAt.toISOString(),
-      providerReview: {
-        occurrences: [
-          {
-            reason: 'REFUND_OBSERVED',
-            resolution: { kind: 'FULL_REFUND', refundedAt: refundedAt.toISOString() },
-          },
-        ],
-      },
+      ...(localOperation === 'none-without-review'
+        ? {}
+        : {
+            providerReview: {
+              occurrences: [
+                {
+                  reason: 'REFUND_OBSERVED',
+                  resolution: { kind: 'FULL_REFUND', refundedAt: refundedAt.toISOString() },
+                },
+              ],
+            },
+          }),
     })
     expect(
       (
@@ -503,6 +567,36 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
         await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
       )[0]?.n,
     ).toBe(1)
+    if (localOperation === 'none-without-review') {
+      const reference = source.reference
+      for (const fragment of [
+        "metadata=metadata-'providerFullRefundEvidence'",
+        "metadata=jsonb_set(metadata,'{providerFullRefundEvidence}','null'::jsonb)",
+        "metadata=jsonb_set(metadata,'{providerFullRefundEvidence,paymentVersion}','999'::jsonb)",
+        "metadata=jsonb_set(metadata,'{providerFullRefundEvidence,evidence,receipts,0,refunds,0,amountInCents}','\"999\"'::jsonb)",
+        "metadata=jsonb_set(metadata,'{refundedAt}','\"2026-11-29T00:00:00.000Z\"'::jsonb)",
+        "metadata=jsonb_set(metadata,'{providerRefundId}','\"foreign\"'::jsonb)",
+        "paid_at=paid_at-interval '1 second'",
+        "status='PAID'",
+      ])
+        expect(
+          await rejection(
+            conn.sql.unsafe(
+              `update payments.payments set version=version+1,${fragment} where id=$1`,
+              [current.id],
+            ),
+          ),
+        ).not.toBeNull()
+      expect(
+        await rejection(conn.sql`delete from payments.payments where id=${current.id}`),
+      ).not.toBeNull()
+      expect(
+        (await journal.observe({ kind: 'payment', id: current.id }, 'funnel')).reference,
+      ).toEqual(reference)
+      expect((await repository.findById(current.id))?.providerFullRefundEvidence).toEqual(
+        stored?.providerFullRefundEvidence,
+      )
+    }
   })
   test('owned reader persists manual review then settles the same pending source with the original lease', async () => {
     const payment = PaymentAggregate.create({

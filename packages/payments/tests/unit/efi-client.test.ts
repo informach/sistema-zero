@@ -195,6 +195,57 @@ test('native read transport preserves financial warnings without issuing settlem
   ).toEqual(['GET', 'GET', 'GET', 'GET'])
 })
 
+test('authenticated Pix detail qualifies real full cash independently from its negative warning', async () => {
+  const txid = '4edf0c0921fd4483868e4cb3a81db922'
+  let liquidacao: string | undefined = '2026-11-30T14:00:00.000Z'
+  const calls = installFetch(({ url }) => {
+    if (url.endsWith('/oauth/token')) return jsonResponse(200, { access_token: 'controlled-token' })
+    return jsonResponse(200, {
+      txid,
+      status: 'CONCLUIDA',
+      valor: { original: '27.00' },
+      pix: [
+        {
+          endToEndId: 'E12345678202009091221abcdef12345',
+          txid,
+          valor: '27.00',
+          horario: '2026-11-30T13:00:00.000Z',
+          devolucoes: [
+            {
+              id: 'externalRefund',
+              rtrId: 'D12345678202009091000abcde123456',
+              valor: '27.00',
+              status: 'DEVOLVIDO',
+              horario: { solicitacao: '2026-11-30T13:30:00.000Z', liquidacao },
+            },
+          ],
+        },
+      ],
+    })
+  })
+  const gateway = new EfiPaymentGateway(pixClient())
+  const complete = await gateway.observeCreatedCharge({ method: 'PIX', id: txid })
+  expect(complete.reviewReason).toBe('REFUND_OBSERVED')
+  expect(complete.fullRefundEvidence).toMatchObject({
+    providerPaymentId: txid,
+    amountInCents: '2700',
+    refundedAt: liquidacao,
+  })
+  expect(complete.paidAt).toBeNull()
+  liquidacao = undefined
+  const incomplete = await gateway.observeCreatedCharge({ method: 'PIX', id: txid })
+  expect(incomplete.reviewReason).toBe('REFUND_OBSERVED')
+  expect(incomplete.fullRefundEvidence).toBeUndefined()
+  expect(
+    calls
+      .filter((c) => !c.url.endsWith('/oauth/token'))
+      .map((c) => [c.method, c.url.endsWith(`/cob/${txid}`)]),
+  ).toEqual([
+    ['GET', true],
+    ['GET', true],
+  ])
+})
+
 function pixClient(overrides: Partial<ConstructorParameters<typeof EfiClient>[0]> = {}) {
   return new EfiClient({
     clientId: 'id',

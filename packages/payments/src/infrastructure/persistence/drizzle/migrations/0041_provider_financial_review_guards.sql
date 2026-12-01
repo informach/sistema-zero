@@ -198,7 +198,14 @@ BEGIN
         WHERE p.id::text=c->>'paymentId' AND p.status IN ('PAID','REFUNDED')
           AND ((kind='payment' AND p.id=check_provider_financial_review_head.source_id)
             OR (kind='subscription' AND p.subscription_id=check_provider_financial_review_head.source_id))
-          AND p.metadata->'providerFinancialReview'=c->'providerReview')) THEN
+          AND p.metadata->'providerFinancialReview'=c->'providerReview'))
+    OR EXISTS (SELECT 1 FROM payments.payments p
+      WHERE ((kind='payment' AND p.id=check_provider_financial_review_head.source_id)
+        OR (kind='subscription' AND p.subscription_id=check_provider_financial_review_head.source_id))
+        AND p.metadata ? 'providerFullRefundEvidence'
+        AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements(coalesce(current_body->'facts'->'captures','[]'::jsonb)) c
+          WHERE c->>'paymentId'=p.id::text AND c->>'state'='REFUNDED'
+            AND c->'refundedAt'=p.metadata->'providerFullRefundEvidence'->'evidence'->'refundedAt')) THEN
     RAISE EXCEPTION 'Current financial head must retain every recorded capture review' USING ERRCODE='23514',CONSTRAINT='provider_review_head';
   END IF;
 END $$;
@@ -208,7 +215,7 @@ LANGUAGE plpgsql AS $$
 DECLARE row_value jsonb := to_jsonb(NEW); kind text; source_id uuid;
 BEGIN
   IF TG_TABLE_NAME='payments' THEN
-    IF NOT (NEW.metadata ? 'providerFinancialReview') THEN RETURN NULL; END IF;
+    IF NOT (NEW.metadata ? 'providerFinancialReview' OR NEW.metadata ? 'providerFullRefundEvidence') THEN RETURN NULL; END IF;
     kind := CASE WHEN NEW.subscription_id IS NULL THEN 'payment' ELSE 'subscription' END;
     source_id := coalesce(NEW.subscription_id,NEW.id);
   ELSE
@@ -219,7 +226,7 @@ BEGIN
 END $$;
 --> statement-breakpoint
 CREATE CONSTRAINT TRIGGER provider_review_payment_head_guard AFTER INSERT OR UPDATE ON payments.payments
-DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN (NEW.metadata ? 'providerFinancialReview')
+DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN (NEW.metadata ? 'providerFinancialReview' OR NEW.metadata ? 'providerFullRefundEvidence')
 EXECUTE FUNCTION payments.require_provider_financial_review_head();
 --> statement-breakpoint
 CREATE CONSTRAINT TRIGGER provider_review_snapshot_head_guard AFTER INSERT ON payments.entitlement_source_snapshots
@@ -237,3 +244,175 @@ CREATE CONSTRAINT TRIGGER provider_settlement_read_guard AFTER INSERT OR UPDATE 
 DEFERRABLE INITIALLY DEFERRED FOR EACH ROW
 WHEN (nullif(current_setting('payments.provider_settlement_read',true),'') IS NOT NULL)
 EXECUTE FUNCTION payments.require_provider_settlement_read();
+--> statement-breakpoint
+-- Full monetary evidence is bounded, owned and immutable. Authentication remains the reader's duty.
+CREATE FUNCTION payments.provider_full_refund_valid(value jsonb, owner_row jsonb) RETURNS boolean
+LANGUAGE plpgsql IMMUTABLE AS $$
+DECLARE native jsonb; receipt jsonb; refund jsonb; receipt_sum numeric; received numeric := 0;
+  count integer := 0; seen_receipts text[] := ARRAY[]::text[]; seen_returns text[] := ARRAY[]::text[];
+  seen_ids text[]; last_at text := ''; last_id text := '';
+BEGIN
+  IF jsonb_typeof(value) IS DISTINCT FROM 'object'
+     OR value-ARRAY['paymentVersion','readStartedAt','observedAt','evidence'] IS DISTINCT FROM
+       jsonb_build_object('version',1,'paymentId',owner_row->>'id','consumerId',owner_row->>'consumer_id')
+     OR jsonb_typeof(value->'paymentVersion') IS DISTINCT FROM 'number'
+     OR value->>'paymentVersion' !~ '^(0|[1-9][0-9]{0,15})$'
+     OR (value->>'paymentVersion')::numeric > 9007199254740991
+     OR (value->>'paymentVersion')::numeric >= (owner_row->>'version')::numeric
+     OR NOT payments.provider_review_instant_valid(value->>'readStartedAt')
+     OR NOT payments.provider_review_instant_valid(value->>'observedAt')
+     OR value->>'observedAt' < value->>'readStartedAt'
+     OR (value->>'observedAt')::timestamptz-(value->>'readStartedAt')::timestamptz >= interval '15 seconds'
+     OR owner_row->>'status' IS DISTINCT FROM 'REFUNDED'
+     OR owner_row->>'provider' IS DISTINCT FROM 'EFI'
+     OR owner_row->>'method' IS DISTINCT FROM 'PIX'
+     OR owner_row->>'currency' IS DISTINCT FROM 'BRL'
+     OR owner_row->>'paid_at' IS NULL THEN RETURN false; END IF;
+  native := value->'evidence';
+  IF jsonb_typeof(native) IS DISTINCT FROM 'object'
+     OR native-ARRAY['providerRefundId','refundedAt','receipts'] IS DISTINCT FROM jsonb_build_object(
+       'version',1,'origin','AUTHENTICATED_PROVIDER_DETAIL','provider','EFI','method','PIX',
+       'providerPaymentId',owner_row->>'provider_payment_id','currency','BRL','amountInCents',owner_row->>'amount_in_cents')
+     OR owner_row->'txid' IS DISTINCT FROM native->'providerPaymentId'
+     OR jsonb_typeof(native->'providerPaymentId') IS DISTINCT FROM 'string'
+     OR native->>'providerPaymentId' !~ '^[a-zA-Z0-9]{26,35}$'
+     OR jsonb_typeof(native->'amountInCents') IS DISTINCT FROM 'string'
+     OR native->>'amountInCents' !~ '^[1-9][0-9]{0,11}$'
+     OR jsonb_typeof(native->'providerRefundId') IS DISTINCT FROM 'string'
+     OR native->>'providerRefundId' !~ '^[a-zA-Z0-9]{32}$'
+     OR NOT payments.provider_review_instant_valid(native->>'refundedAt')
+     OR native->>'refundedAt' > value->>'observedAt'
+     OR (owner_row->>'paid_at')::timestamptz > (native->>'refundedAt')::timestamptz
+     OR owner_row->'metadata'->'refundedAt' IS DISTINCT FROM native->'refundedAt'
+     OR owner_row->'metadata'->'providerRefundId' IS DISTINCT FROM native->'providerRefundId'
+     OR jsonb_typeof(native->'receipts') IS DISTINCT FROM 'array' THEN RETURN false; END IF;
+  IF jsonb_array_length(native->'receipts') NOT BETWEEN 1 AND 100 THEN RETURN false; END IF;
+  FOR receipt IN SELECT jsonb_array_elements(native->'receipts') LOOP
+    IF jsonb_typeof(receipt) IS DISTINCT FROM 'object'
+       OR receipt-ARRAY['endToEndId','amountInCents','paidAt','refunds'] <> '{}'::jsonb
+       OR jsonb_typeof(receipt->'endToEndId') IS DISTINCT FROM 'string'
+       OR receipt->>'endToEndId' !~ '^[a-zA-Z0-9]{32}$'
+       OR receipt->>'endToEndId'=ANY(seen_receipts)
+       OR jsonb_typeof(receipt->'amountInCents') IS DISTINCT FROM 'string'
+       OR receipt->>'amountInCents' !~ '^[1-9][0-9]{0,11}$'
+       OR NOT payments.provider_review_instant_valid(receipt->>'paidAt')
+       OR jsonb_typeof(receipt->'refunds') IS DISTINCT FROM 'array' THEN RETURN false; END IF;
+    IF jsonb_array_length(receipt->'refunds') NOT BETWEEN 1 AND 100 THEN RETURN false; END IF;
+    seen_receipts := array_append(seen_receipts,receipt->>'endToEndId');
+    seen_ids := ARRAY[]::text[]; receipt_sum := 0;
+    FOR refund IN SELECT jsonb_array_elements(receipt->'refunds') LOOP
+      count := count+1;
+      IF count > 100 OR jsonb_typeof(refund) IS DISTINCT FROM 'object'
+         OR refund-ARRAY['id','rtrId','amountInCents','settledAt'] <> '{}'::jsonb
+         OR jsonb_typeof(refund->'id') IS DISTINCT FROM 'string'
+         OR refund->>'id' !~ '^[a-zA-Z0-9]{1,35}$' OR refund->>'id'=ANY(seen_ids)
+         OR jsonb_typeof(refund->'rtrId') IS DISTINCT FROM 'string'
+         OR refund->>'rtrId' !~ '^[a-zA-Z0-9]{32}$' OR refund->>'rtrId'=ANY(seen_returns)
+         OR jsonb_typeof(refund->'amountInCents') IS DISTINCT FROM 'string'
+         OR refund->>'amountInCents' !~ '^[1-9][0-9]{0,11}$'
+         OR NOT payments.provider_review_instant_valid(refund->>'settledAt')
+         OR refund->>'settledAt' < receipt->>'paidAt' THEN RETURN false; END IF;
+      seen_ids := array_append(seen_ids,refund->>'id'); seen_returns := array_append(seen_returns,refund->>'rtrId');
+      receipt_sum := receipt_sum+(refund->>'amountInCents')::numeric;
+      IF refund->>'settledAt' > last_at OR (refund->>'settledAt'=last_at AND (refund->>'rtrId') COLLATE "C" > last_id COLLATE "C") THEN
+        last_at := refund->>'settledAt'; last_id := refund->>'rtrId';
+      END IF;
+    END LOOP;
+    IF receipt_sum <> (receipt->>'amountInCents')::numeric THEN RETURN false; END IF;
+    received := received+receipt_sum;
+  END LOOP;
+  RETURN received=(native->>'amountInCents')::numeric AND last_at=native->>'refundedAt' AND last_id=native->>'providerRefundId';
+EXCEPTION WHEN invalid_text_representation OR numeric_value_out_of_range OR invalid_datetime_format OR datetime_field_overflow THEN RETURN false;
+END $$;
+--> statement-breakpoint
+CREATE FUNCTION payments.guard_provider_full_refund() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE prior jsonb; current jsonb; prior_row jsonb; next_row jsonb; field text; context jsonb; item jsonb;
+  old_operation jsonb; operation jsonb; own_receipt boolean;
+BEGIN
+  IF TG_OP='DELETE' THEN
+    IF OLD.metadata ? 'providerFullRefundEvidence' THEN
+      RAISE EXCEPTION 'Full refund evidence cannot be erased' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_history';
+    END IF;
+    RETURN OLD;
+  END IF;
+  current := NEW.metadata->'providerFullRefundEvidence'; next_row := to_jsonb(NEW);
+  IF TG_OP='UPDATE' THEN prior := OLD.metadata->'providerFullRefundEvidence'; prior_row := to_jsonb(OLD); END IF;
+  IF prior IS NOT NULL AND current IS DISTINCT FROM prior THEN
+    RAISE EXCEPTION 'Full refund evidence is immutable' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_history';
+  END IF;
+  IF current IS NULL THEN
+    IF NEW.metadata->'refundOperation'->>'state'='SUPERSEDED' THEN
+      RAISE EXCEPTION 'Superseded operation requires owned full refund evidence' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_shape';
+    END IF;
+    IF EXISTS (SELECT 1 FROM jsonb_array_elements(coalesce(NEW.metadata->'providerFinancialReview'->'occurrences','[]'::jsonb)) c
+      WHERE c->'resolution'->>'kind'='FULL_REFUND'
+        AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements(coalesce(prior_row->'metadata'->'providerFinancialReview'->'occurrences','[]'::jsonb)) p
+          WHERE p=c)) THEN
+      RAISE EXCEPTION 'New full refund resolution requires native monetary evidence' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_resolution';
+    END IF;
+    RETURN NEW;
+  END IF;
+  IF TG_OP='INSERT' OR NOT payments.provider_full_refund_valid(current,next_row) THEN
+    RAISE EXCEPTION 'Full refund evidence must match an existing source' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_shape';
+  END IF;
+  FOREACH field IN ARRAY ARRAY['id','consumer_id','provider','method','provider_payment_id','txid','amount_in_cents','currency','subscription_id','paid_at'] LOOP
+    IF next_row->field IS DISTINCT FROM prior_row->field THEN
+      RAISE EXCEPTION 'Full refund source is immutable' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_identity';
+    END IF;
+  END LOOP;
+  IF prior IS NULL THEN
+    IF OLD.status <> 'PAID' OR NEW.version <> OLD.version+1 OR (current->>'paymentVersion')::numeric <> OLD.version THEN
+      RAISE EXCEPTION 'Full refund must use the original paid revision' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_revision';
+    END IF;
+    PERFORM payments.assert_provider_settlement_read_fresh(NEW.id);
+    context := current_setting('payments.provider_settlement_read')::jsonb;
+    IF context->>'startedAt' IS DISTINCT FROM current->>'readStartedAt'
+       OR (current->>'observedAt')::timestamptz > clock_timestamp() THEN
+      RAISE EXCEPTION 'Full refund must retain its actual read lease' USING ERRCODE='23514',CONSTRAINT='provider_settlement_read_lease';
+    END IF;
+    FOR item IN SELECT jsonb_array_elements(coalesce(OLD.metadata->'providerFinancialReview'->'occurrences','[]'::jsonb)) LOOP
+      IF item->'resolution'='null'::jsonb THEN
+        PERFORM payments.assert_provider_settlement_read_fresh(NEW.id,(item->>'observedAt')::timestamptz);
+      END IF;
+    END LOOP;
+    old_operation := OLD.metadata->'refundOperation'; operation := NEW.metadata->'refundOperation';
+    IF old_operation IS NULL THEN
+      IF operation IS NOT NULL OR NEW.metadata->'refundOperationHistory' IS DISTINCT FROM OLD.metadata->'refundOperationHistory' THEN
+        RAISE EXCEPTION 'External cash cannot fabricate a local refund operation' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_operation';
+      END IF;
+    ELSE
+      SELECT EXISTS(SELECT 1 FROM jsonb_array_elements(current->'evidence'->'receipts') r,
+        jsonb_array_elements(r->'refunds') f
+        WHERE f->>'id'=old_operation->>'providerRefundId'
+          AND f->'amountInCents'=old_operation->'amountInCents'
+          AND f->>'settledAt'>=old_operation->>'startedAt') INTO own_receipt;
+      IF operation-ARRAY['state','observedAt','completedAt','providerStatus'] IS DISTINCT FROM old_operation-ARRAY['state','observedAt','completedAt','providerStatus']
+         OR operation->>'state' IS DISTINCT FROM (CASE WHEN old_operation->>'state'<>'REJECTED' AND own_receipt THEN 'SUCCEEDED' ELSE 'SUPERSEDED' END)
+         OR operation->'observedAt' IS DISTINCT FROM current->'observedAt'
+         OR operation->>'providerStatus' IS DISTINCT FROM 'DEVOLVIDO'
+         OR NOT payments.provider_review_instant_valid(operation->>'completedAt')
+         OR operation->>'completedAt'<current->>'observedAt'
+         OR (operation->>'completedAt')::timestamptz>clock_timestamp()
+         OR NEW.metadata->'refundOperationHistory' IS DISTINCT FROM (CASE WHEN old_operation->>'state'='REJECTED'
+           THEN coalesce(OLD.metadata->'refundOperationHistory','[]'::jsonb)||jsonb_build_array(old_operation)
+           ELSE OLD.metadata->'refundOperationHistory' END) THEN
+        RAISE EXCEPTION 'Local refund completion must retain its actual execution evidence' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_operation';
+      END IF;
+    END IF;
+  ELSIF NEW.metadata->'refundOperation' IS DISTINCT FROM OLD.metadata->'refundOperation'
+      OR NEW.metadata->'refundOperationHistory' IS DISTINCT FROM OLD.metadata->'refundOperationHistory' THEN
+    RAISE EXCEPTION 'Completed refund operation is immutable' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_operation';
+  END IF;
+  FOR item IN SELECT jsonb_array_elements(coalesce(NEW.metadata->'providerFinancialReview'->'occurrences','[]'::jsonb)) LOOP
+    IF item->'resolution'='null'::jsonb OR (item->'resolution'->>'kind'='FULL_REFUND' AND
+       (item->'resolution'->'refundedAt' IS DISTINCT FROM current->'evidence'->'refundedAt'
+        OR item->'resolution'->'providerRefundId' IS DISTINCT FROM current->'evidence'->'providerRefundId')) THEN
+      RAISE EXCEPTION 'Full refund resolution must retain its native receipt' USING ERRCODE='23514',CONSTRAINT='provider_full_refund_resolution';
+    END IF;
+  END LOOP;
+  RETURN NEW;
+END $$;
+--> statement-breakpoint
+CREATE TRIGGER provider_full_refund_guard BEFORE INSERT OR UPDATE OR DELETE ON payments.payments
+FOR EACH ROW EXECUTE FUNCTION payments.guard_provider_full_refund();

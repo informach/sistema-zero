@@ -18,18 +18,18 @@ Continuação da entrega 4 de `2026-11-30-qualificacao-financeira-e-estornos-ext
 
 ## 2. Agregado, auditoria e operação local
 
-- [ ] Guardar prova saneada e vinculada ao Payment/consumidor como metadata reservada, sem campo público injetável ou autoridade manual fictícia. Reutilizar CAS, diário e outbox existentes.
-- [ ] Resolver as ocorrências pela prova integral efetiva, preservando o histórico, e usar a transição/evento canônicos de estorno. Exigir identidade, principal integral, instante real, revisão original e prazo de leitura. Uma captura ainda sem pagamento local qualificado permanece em conferência, sem fabricar PAID para chegar a REFUNDED.
-- [ ] Distinguir operação solicitada localmente do efeito externo observado. Só concluir a operação como executada quando o recibo corresponder à sua identidade. Definir e testar a supersessão auditada quando outra devolução integral resolve a situação financeira, sem alegar que a execução incerta foi recusada ou reenviar seu efeito.
+- [x] Guardar prova saneada e vinculada ao Payment/consumidor como metadata reservada, sem campo público injetável ou autoridade manual fictícia. Reutilizar CAS, diário e outbox existentes. Agregado/diário/Admin revisados em `de15b2f8b`.
+- [x] Resolver as ocorrências pela prova integral efetiva, preservando o histórico, e usar a transição/evento canônicos de estorno. Exigir identidade, principal integral, instante real, revisão original e prazo de leitura. Uma captura ainda sem pagamento local qualificado permanece em conferência, sem fabricar PAID para chegar a REFUNDED. Ligação no leitor canônico revista com falha na segunda consulta e concorrência.
+- [x] Distinguir operação solicitada localmente do efeito externo observado. Só concluir a operação como executada quando o recibo corresponder à sua identidade. Definir e testar a supersessão auditada quando outra devolução integral resolve a situação financeira, sem alegar que a execução incerta foi recusada ou reenviar seu efeito. SUPERSEDED exige prova vinculada, conserva execução e eventual recusa anterior.
 - [ ] Preservar verdade financeira mesmo quando existe crédito em uso. Não liberar artificialmente crédito aplicado. Conferir os leitores de crédito e os eventos relacionados; a restrição para solicitar um novo estorno não pode esconder uma devolução já ocorrida no provedor.
 - [ ] Atualizar pedido/conciliação locais para separar observação operacional e data efetiva. Prova insuficiente continua incerta e impede novo POST. Cartão não recebe confirmação integral baseada apenas no total original.
 - [ ] Rever tipos, DTOs administrativos, testes e SQL antes de seguir.
 
 ## 3. Consumidores e guard SQL
 
-- [ ] Conservar o sinal negativo antes de buscar/compor a prova integral. Uma prova adicional vencida ou inválida não deixa a autoridade anterior positiva. Leituras autenticadas fora dos locks; original de quinze segundos até o commit.
+- [x] Conservar o sinal negativo antes de buscar/compor a prova integral. Uma prova adicional vencida ou inválida não deixa a autoridade anterior positiva. Leituras autenticadas fora dos locks; original de quinze segundos até o commit. No máximo uma segunda consulta real após uma advertência nova; nenhuma reutilização do primeiro recibo na revisão seguinte.
 - [ ] Ligar o caminho qualificado aos consumidores canônicos e à conciliação existente, sem motor/tabela paralelos de pagamentos e sem fabricar pedido externo. Reembolso parcial isolado ou pendente conserva revisão; PAID antigo não desfaz REFUNDED.
-- [ ] Acrescentar proteção à migration customizada privada 0041 para metadata/prova/identidade/resolução coerentes, preservando snapshots e dinheiro anteriores. Não editar migrations publicadas nem apagar histórico desconhecido.
+- [x] Acrescentar proteção à migration customizada privada 0041 para metadata/prova/identidade/resolução coerentes, preservando snapshots e dinheiro anteriores. Não editar migrations publicadas nem apagar histórico desconhecido. Guarda saneamento/somas/limites, origem/revisão, lease original, operação correspondente e cabeça atual; somente bancos descartáveis receberam a migration privada.
 - [ ] Conferir duas conexões, queda/retomada, tentativa de writer anterior, falha de diário/outbox e rollback real.
 
 ## 4. Revisão integrada

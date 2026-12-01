@@ -49,6 +49,7 @@ import {
   parseCreatedSubscription,
 } from './efi-creation-observation'
 import { parseProviderNotification } from './efi-notification.mapper'
+import { assessPixFullRefund } from './pix-full-refund-evidence'
 import { readCardRefundObservation } from './refund-observation'
 
 /** Defaults aplicados às cobranças de boleto quando não vierem na requisição. */
@@ -109,10 +110,15 @@ export class EfiPaymentGateway implements PaymentGateway {
         !(input.method === 'PIX' ? /^[a-zA-Z0-9]{26,35}$/ : /^[1-9]\d{0,63}$/).test(input.id)
       )
         throw new ProviderCreationEvidenceError()
-      const observed =
-        input.method === 'PIX'
-          ? parseCreatedPix(await this.client.detailCharge(input.id), input.id)
-          : await this.observeInvoiceCharge(input.id)
+      let observed: CreatedChargeObservation
+      if (input.method === 'PIX') {
+        const raw = await this.client.detailCharge(input.id)
+        observed = parseCreatedPix(raw, input.id)
+        if (observed.reviewReason === 'REFUND_OBSERVED') {
+          const refund = assessPixFullRefund(raw, input.id, new Date())
+          if (refund.kind === 'CONFIRMED') observed.fullRefundEvidence = refund.evidence
+        }
+      } else observed = await this.observeInvoiceCharge(input.id)
       if (observed.method !== null && observed.method !== input.method)
         throw new ProviderCreationEvidenceError()
       return observed

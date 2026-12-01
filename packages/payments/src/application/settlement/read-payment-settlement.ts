@@ -16,6 +16,17 @@ export async function readPaymentSettlement(
   original: PaymentAggregate,
   options: { clock?: () => Date; expectedLocalReference?: string } = {},
 ) {
+  return readOwnedSettlement(payments, provider, original, options, 1)
+}
+
+/** At most one extra GET, after committing a newly observed negative. Never rebase its first proof. */
+async function readOwnedSettlement(
+  payments: Pick<PaymentRepository, 'findById' | 'save'>,
+  provider: ProviderCreationReader,
+  original: PaymentAggregate,
+  options: { clock?: () => Date; expectedLocalReference?: string },
+  remainingRefundRead: 0 | 1,
+): Promise<OwnedSettlement> {
   const clock = options.clock ?? (() => new Date(Date.now()))
   const initial = await payments.findById(original.id)
   if (!initial || !sameSource(initial, original) || initial.version !== original.version)
@@ -43,13 +54,39 @@ export async function readPaymentSettlement(
   if (current.status === 'REFUNDED') return { kind: 'REFUNDED' as const, payment: current }
   if (current.version !== initial.version) throw new ConcurrencyConflictError(original.id)
   if (frame.proof.reviewReason) {
+    const changed = current.recordProviderFinancialReview({
+      observation: frame.proof,
+      observedAt: frame.observedAt,
+    })
+    if (changed) await payments.save(current)
     if (
-      current.recordProviderFinancialReview({
-        observation: frame.proof,
-        observedAt: frame.observedAt,
-      })
-    )
-      await payments.save(current)
+      frame.proof.reviewReason === 'REFUND_OBSERVED' &&
+      frame.proof.fullRefundEvidence &&
+      current.status === 'PAID'
+    ) {
+      if (changed) {
+        if (remainingRefundRead) {
+          const next = await payments.findById(original.id)
+          if (!next || !sameSource(next, initial) || next.version !== initial.version + 1)
+            throw new ConcurrencyConflictError(original.id)
+          return readOwnedSettlement(payments, provider, next, options, 0)
+        }
+      } else {
+        frame.assertFresh()
+        current.confirmProviderFullRefund({
+          evidence: frame.proof.fullRefundEvidence,
+          expectedVersion: initial.version,
+          readStartedAt: new Date(frame.readStartedAt),
+          observedAt: frame.observedAt,
+          confirmedAt: clock(),
+        })
+        await payments.save(current, { providerReadStartedAt: new Date(frame.readStartedAt) })
+        const refunded = await payments.findById(original.id)
+        if (!refunded || !sameSource(refunded, initial) || refunded.status !== 'REFUNDED')
+          throw new ConcurrencyConflictError(original.id)
+        return { kind: 'REFUNDED', payment: refunded }
+      }
+    }
     throw new ProviderFinancialReviewRequiredError(frame.proof.reviewReason)
   }
   const charge = settlementChargeFromObservation(frame.proof)
@@ -100,6 +137,17 @@ export async function readPaymentSettlement(
     },
   }
 }
+
+type OwnedSettlement =
+  | { kind: 'REFUNDED'; payment: PaymentAggregate }
+  | {
+      kind: 'OBSERVED'
+      payment: PaymentAggregate
+      charge: ReturnType<typeof settlementChargeFromObservation>
+      assertFresh(): void
+      readStartedAt: number
+      save(): Promise<void>
+    }
 
 function sameSource(a: PaymentAggregate, b: PaymentAggregate): boolean {
   return (
