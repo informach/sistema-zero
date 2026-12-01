@@ -171,6 +171,7 @@ function LoadedPiece({
   } | null>(null)
   /** O clique que fecha um arraste não escolhe a peça. */
   const justGrabbed = useRef(false)
+  const grabCleanup = useRef<(() => void) | null>(null)
   const drag = useRef<{
     pointer: number
     plane: Plane
@@ -302,10 +303,10 @@ function LoadedPiece({
         pointerType: e.pointerType,
       })
     }
-    const end = (e: PointerEvent | Event) => {
-      if ('pointerId' in e && e.pointerId !== pointerId) return
+    const cleanup = () => {
+      if (grabCleanup.current !== cleanup) return
+      grabCleanup.current = null
       const p = press.current
-      if (p && p.pointerId !== pointerId) return
       press.current = null
       if (p) restoreOrbit(p.orbitWasEnabled)
       window.removeEventListener('pointermove', move)
@@ -315,6 +316,11 @@ function LoadedPiece({
       // Sem arraste, o clique de sempre escolhe a peça; com arraste, o próximo clique é engolido.
       if (!p?.grabbed) justGrabbed.current = false
     }
+    const end = (e: PointerEvent | Event) => {
+      if ('pointerId' in e && e.pointerId !== pointerId) return
+      cleanup()
+    }
+    grabCleanup.current = cleanup
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', end)
     window.addEventListener('pointercancel', end)
@@ -380,6 +386,7 @@ function LoadedPiece({
     restoreOrbit(drag.current.orbitWasEnabled)
     drag.current = null
   }
+  useEffect(() => () => grabCleanup.current?.(), [])
   useEffect(
     () => () => {
       if (!controls || !('enabled' in controls)) return

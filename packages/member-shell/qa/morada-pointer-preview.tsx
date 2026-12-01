@@ -3,7 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { moradaProjector } from '@sistemazero/avatar-quarto/morada/editor'
 import { MoradaHouseView } from '@sistemazero/avatar-quarto/morada/house'
 import { createMoradaHouse, type MoradaHouse, type MoradaVector } from '@sistemazero/core/morada'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { OrthographicCamera } from 'three'
 
 declare global {
@@ -12,11 +12,13 @@ declare global {
       project(point: MoradaVector): { x: number; y: number }
       zoom(): number
       enabled(): boolean
+      removePiece(): void
+      grabs(): number
     }
   }
 }
 
-function Projection() {
+function Projection({ removePiece, grabs }: { removePiece(): void; grabs(): number }) {
   const { camera, gl, size, controls } = useThree()
   useEffect(() => {
     if (!(camera instanceof OrthographicCamera))
@@ -28,18 +30,22 @@ function Projection() {
       },
       zoom: () => camera.zoom,
       enabled: () => Boolean(controls && 'enabled' in controls && controls.enabled === true),
+      removePiece,
+      grabs,
     }
     window.__moradaPointerQA = projection
     return () => {
       if (window.__moradaPointerQA === projection) delete window.__moradaPointerQA
     }
-  }, [camera, gl, size, controls])
+  }, [camera, gl, size, controls, removePiece, grabs])
   return null
 }
 
 /** Exercita as duas APIs públicas do renderizador sem o editor ou uma casa persistida. */
 export function MoradaPointerPreview() {
   const grabbing = new URLSearchParams(location.search).has('grab')
+  const grabCount = useRef(0)
+  const grabs = useCallback(() => grabCount.current, [])
   const [house, setHouse] = useState<MoradaHouse>(() => {
     const initial = createMoradaHouse()
     initial.instances = [
@@ -53,6 +59,7 @@ export function MoradaPointerPreview() {
     ]
     return initial
   })
+  const removePiece = useCallback(() => setHouse((current) => ({ ...current, instances: [] })), [])
   return (
     <>
       <h1>Conferência dos ponteiros da Morada</h1>
@@ -74,10 +81,16 @@ export function MoradaPointerPreview() {
                       ),
                     }))
             }
-            onGrab={grabbing ? () => {} : undefined}
+            onGrab={
+              grabbing
+                ? () => {
+                    grabCount.current++
+                  }
+                : undefined
+            }
           />
           <OrbitControls makeDefault enableDamping={false} minZoom={10} maxZoom={200} />
-          <Projection />
+          <Projection removePiece={removePiece} grabs={grabs} />
         </Canvas>
       </div>
     </>
