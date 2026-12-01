@@ -109,7 +109,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03: probe pelas rotas HTTP reais',
         return new Response(null, { status: 404 })
       },
     })
-    const logger = createLogger({ service: 'members-p103-probe', level: 'error' })
+    const logger = createLogger({ level: 'error' })
     const parentControls = new ParentControlsService(
       new DrizzleParentControlsRepository(db, clock),
       clock,

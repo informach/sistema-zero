@@ -14,7 +14,7 @@ export function familyAccessRoutes(deps: {
   internalToken: string | undefined
 }) {
   return new Elysia().get(
-    '/members/family-access',
+    '/members/parents/family-access',
     async ({ headers, query, set }) => {
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       if (

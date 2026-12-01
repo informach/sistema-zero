@@ -84,7 +84,7 @@ export class GuardianCoverageService {
     resource: GuardianCoverageRequest['resource'],
     action: GuardianCoverageRequest['action'],
   ): Promise<string[] | null> {
-    const ids = GuardianCoverageRequestSchema.shape.profileIds.parse(profileIds)
+    const ids = GuardianCoverageRequestSchema.unwrap().shape.profileIds.parse(profileIds)
     try {
       const covered: string[] = []
       for (const profileId of ids) {

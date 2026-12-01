@@ -44,7 +44,7 @@ async function failure(promise: Promise<unknown>) {
     (error: unknown) => (error instanceof Error ? error.message : String(error)),
   )
 }
-const logger = createLogger({ service: 'members-p103-sql', level: 'error' })
+const logger = createLogger({ level: 'error' })
 const game: ResourceRef = { kind: 'arquipelago', worldRef: 'vagalume' }
 const studio: ResourceRef = { kind: 'free_tool', tool: 'studio' }
 const T0 = new Date('2026-12-01T12:00:00.000Z')

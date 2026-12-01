@@ -15,7 +15,7 @@ import { classifyLegacyRight, legacyToolOf } from '../src/domain/access-rights/l
 import { shadowOutcome } from '../src/domain/access-rights/shadow'
 import { stableAccessId } from '../src/domain/access-rights/stable-id'
 
-const logger = createLogger({ service: 'members-test', level: 'error' })
+const logger = createLogger({ level: 'error' })
 const profileId = randomUUID()
 const accountId = randomUUID()
 const sessionId = randomUUID()
