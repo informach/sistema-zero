@@ -37,3 +37,18 @@ A staging continua sendo alterada pela outra frente (c7aa5a672 na última leitur
 A consulta readonly encontrou 10 casas/218 instâncias em produção e quatro tipos de troféu com cópias já guardadas. A regra recebida deduplicava ao ler; a candidata agora conserva as instâncias existentes e compara a escrita com as identidades da revisão persistida para recusar novas cópias. Testes de leitura/salvar/reabrir, retirada, rejeição de cópias novas e conflito de revisão estão sendo qualificados exclusivamente no GitHub, workflow46707976814. Nenhum deploy desta candidata foi iniciado.
 
 O primeiro envio46704473726 passou o catálogo, mas falhou no primeiro HEAD com credencial local antiga; nenhum catálogo foi antecipado. O envio concluído usou a configuração ativa do Admin, sem registrar seus valores, e os acessos temporários foram revogados.
+
+### Revisão da candidata de produção
+
+PR [310](https://github.com/informach/sistema-zero/pull/310), base de produção `d31741126`; PR [311](https://github.com/informach/sistema-zero/pull/311) concilia essa base e o quarto com a staging `70098ff7b`, preservando Famílias/Escolas e a linhagem de migrations. Nenhum deploy do quarto iniciado.
+
+Além da preservação dos troféus existentes, a revisão corrigiu: arraste no referencial da instância, liberação da câmera com dois toques, atributos atuais ao mover peças, cancelamento ao escolher outra peça/área, limite da parede real, altura de peças apoiadas, escolha de troféus antigos no quarto atual e colocação de vitrine com troféu em um único passo de desfazer. O troféu pendente pertence à sessão de colocação e é descartado ao trocar de peça.
+
+Provas remotas:
+
+- [46715566766](https://github.com/informach/sistema-zero/actions/runs/46715566766): testes novos reproduzem três regressões nas APIs anteriores; os 172 testes anteriores passam.
+- [46720707470](https://github.com/informach/sistema-zero/actions/runs/46720707470): quatro cenários falham na versão anterior e passam após as correções. Chromium real, 120 arquivos privados lidos e verificados, nenhuma falha de asset e nenhuma escrita no R2. Inclui desfazer vitrine+troféu e cancelar o troféu pendente.
+- [46720918526](https://github.com/informach/sistema-zero/actions/runs/46720918526): 178 testes dirigidos, tipos dos seis consumidores e build independente aprovados. O runner usa 8 GiB de heap, após esgotamento do limite padrão de 4 GiB na rodada anterior. Nenhum compilador local.
+- [46720696033](https://github.com/informach/sistema-zero/actions/runs/46720696033): tipos de Core/Members e 3.050 testes do Members passam; 1.225 casos de banco opt-in pulados não contam como prova SQL. Ajustes dos testes de autoria preservam os IDs antigos de Meu Jeito. Formatação corrigida e conferência final em andamento.
+
+As credenciais temporárias de QA foram revogadas após os testes de navegador. A publicação continua condicionada ao CI integral da candidata final, paridade de código na staging, controlador canônico e conferência das casas persistidas depois do Members, antes da liberação dos clientes.

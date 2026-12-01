@@ -424,6 +424,17 @@ describe('modo construção: a folga da borda é uma só', () => {
 })
 
 describe('quarto mais fácil: superfícies, altura e troféus (01/12/2026)', () => {
+  test('a peça de parede mais alta que a parede não recebe uma altura impossível', () => {
+    const house = createMoradaHouse()
+    for (const id of [
+      'moveis/escola/cortina_palco_fechada',
+      'moveis/escola/cortina_palco_aberta',
+    ]) {
+      const placement = moradaPlace(house, id, [0, -2.8], { height: 1.6 })
+      expect(placement.valid).toBe(false)
+      expect(placement.reason).toContain('mais alta')
+    }
+  })
   const DESK = 'moveis/mesas/escrivaninha_gaveteiro_azul'
   const CACTUS = 'moveis/plantas/planta_mini_cacto_flor'
   const FRAME = 'moveis/objetos/porta_retrato_rosa'

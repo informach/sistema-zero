@@ -1,19 +1,28 @@
 import { expect, test } from 'bun:test'
 import {
   createMoradaHouse,
+  emptyMoradaHistory,
   MORADA_CATALOG,
   MORADA_TROPHY_SHELF,
   type MoradaCatalog,
   type MoradaInstance,
+  moradaPlace,
+  pushMoradaHistory,
+  redoMoradaHistory,
+  undoMoradaHistory,
   validateMoradaHouse,
 } from '@sistemazero/core/morada'
 import {
+  completeMoradaPlacement,
+  currentMoradaPlacement,
   hiddenFromKidsShop,
+  type MoradaPlacementSession,
   matchesMoradaShopFilter,
   moradaDropHint,
   moradaFitsRoom,
   moradaHeightAdjustable,
   moradaSurfaceOptions,
+  moradaTrophyInstance,
   nearestSmallMoradaPiece,
   nextRoomGuideStep,
   nextTrophyPlacement,
@@ -212,6 +221,104 @@ test('só parede e teto mudam de altura, em passos de 10 cm, entre o chão e o a
   expect(withMoradaHeight(house, instance, 99).position[1] + p(picture).max[1]).toBeLessThanOrEqual(
     3.01,
   )
+})
+
+test('altura do cômodo não desloca uma peça que está num encaixe', () => {
+  const house = createMoradaHouse()
+  const instance: MoradaInstance = {
+    id: 'prateleira-apoiada',
+    pieceId: 'moveis/banheiro/prateleira_madeira_escura',
+    parentId: 'armario',
+    slotId: 'slot_prateleira_1',
+    roomId: house.roomId,
+    position: [0, 0, 0],
+    rotation: 0,
+  }
+  expect(withMoradaHeight(house, instance, 2)).toEqual(instance)
+})
+
+test('troféus antigos em dois cômodos priorizam a instância do quarto atual', () => {
+  const house = createMoradaHouse()
+  house.instances.push(
+    {
+      id: 'trofeu-da-sala',
+      pieceId: 'trophy/trofeu-console',
+      roomId: 'sala',
+      position: [0, 0, 0],
+      rotation: 0,
+    },
+    {
+      id: 'trofeu-do-quarto',
+      pieceId: 'trophy/trofeu-console',
+      roomId: house.roomId,
+      position: [1, 0, 0],
+      rotation: 0,
+    },
+  )
+  expect(trophyTileState(house, 'trophy/trofeu-console', true)).toBe('inRoom')
+  expect(moradaTrophyInstance(house, 'trophy/trofeu-console')?.id).toBe('trofeu-do-quarto')
+})
+
+test('vitrine e troféu formam uma única casa para desfazer e refazer', () => {
+  const before = createMoradaHouse()
+  const shelf = moradaPlace(before, MORADA_TROPHY_SHELF, [0, 1.5])
+  expect(shelf.valid).toBe(true)
+  const completed = completeMoradaPlacement(before, shelf, 'trophy/trofeu-console')
+  expect(completed.house.instances).toHaveLength(before.instances.length + 2)
+  expect(completed.selected.pieceId).toBe('trophy/trofeu-console')
+  expect(completed.selected.parentId).toBe(shelf.instance.id)
+  const history = pushMoradaHistory(emptyMoradaHistory(), before, null)
+  const undone = undoMoradaHistory(history, completed.house)
+  if (!undone) throw new Error('O gesto precisa poder ser desfeito.')
+  expect(undone.house).toEqual(before)
+  expect(undoMoradaHistory(undone.history, undone.house)).toBeNull()
+  expect(redoMoradaHistory(undone.history, undone.house)?.house).toEqual(completed.house)
+  const independent = completeMoradaPlacement(before, shelf)
+  expect(independent.house.instances).toHaveLength(before.instances.length + 1)
+})
+
+test('a peça na mão conserva as edições atuais e um giro explícito continua funcionando', () => {
+  const house = createMoradaHouse()
+  const piece = Object.values(MORADA_CATALOG.pieces).find(
+    (p) => p.mount === 'ceiling' && p.size.every((v) => v < 1),
+  )
+  if (!piece) throw new Error('A biblioteca precisa ter uma luminária de teto pequena.')
+  const original: MoradaInstance = {
+    id: 'luminaria',
+    pieceId: piece.id,
+    roomId: house.roomId,
+    position: [0, 1, 1],
+    rotation: 0,
+  }
+  const current: MoradaInstance = {
+    ...original,
+    position: [0, 2, 1],
+    rotation: Math.PI / 2,
+    colors: { metal: '#112233' },
+    materials: { metal: { color: '#445566' } },
+  }
+  house.instances.push(current)
+  const session: MoradaPlacementSession = {
+    pieceId: piece.id,
+    base: original,
+    moving: true,
+    rotation: 0,
+    session: 1,
+  }
+  const placement = currentMoradaPlacement(house, session, { kind: 'floor', point: [-1, 1] })
+  expect(placement?.valid).toBe(true)
+  expect(placement?.instance).toMatchObject({
+    colors: current.colors,
+    materials: current.materials,
+    rotation: current.rotation,
+  })
+  expect(placement?.instance.position[1]).toBe(2)
+  const rotated = currentMoradaPlacement(
+    house,
+    { ...session, rotation: Math.PI },
+    { kind: 'floor', point: [-1, 1] },
+  )
+  expect(rotated?.instance.rotation).toBe(Math.PI)
 })
 
 test('loja: filtros que a criança entende e miudeza fora, menos a dela', () => {

@@ -1,8 +1,8 @@
 import {
+  applyMoradaPlacement,
   isMoradaMiudeza,
   isMoradaTrophyTier,
   MORADA_CATALOG,
-  MORADA_HEIGHT_STEP,
   MORADA_TROPHY_SHELF,
   type MoradaCatalog,
   type MoradaHouse,
@@ -13,9 +13,37 @@ import {
   type MoradaTarget,
   moradaBoundaryMargin,
   moradaFreeSpot,
+  moradaMoveTarget,
+  moradaPlaceTarget,
+  moradaSetHeight,
   moradaSurfaces,
-  moradaWallTop,
 } from '@sistemazero/core/morada'
+
+export interface MoradaPlacementSession {
+  pieceId: string
+  rotation: number
+  base: MoradaInstance
+  moving: boolean
+  session: number
+  drag?: boolean
+  trophyAfterShelf?: string
+}
+
+/** A prévia e o pouso leem as edições atuais; só um giro explícito da peça na mão as substitui. */
+export function currentMoradaPlacement(
+  house: MoradaHouse,
+  session: MoradaPlacementSession,
+  target: MoradaTarget,
+): MoradaPlacement | null {
+  if (session.moving)
+    return moradaMoveTarget(house, session.base.id, target, {
+      ...(session.rotation !== session.base.rotation ? { rotation: session.rotation } : {}),
+    })
+  return moradaPlaceTarget(house, session.pieceId, target, {
+    base: session.base,
+    rotation: session.rotation,
+  })
+}
 
 /** Preserva tudo fora do quarto, inclusive quando o jogo gravou durante a edição. */
 export function replaceMoradaRoom(current: MoradaHouse, draft: MoradaHouse): MoradaHouse {
@@ -125,6 +153,16 @@ export function nearestSmallMoradaPiece(
 /** O ladrilho de troféu na loja (01/12/2026): um de cada na casa toda. */
 export type TrophyTileState = 'locked' | 'available' | 'inRoom' | 'otherRoom'
 
+export function moradaTrophyInstance(
+  house: MoradaHouse,
+  pieceId: string,
+): MoradaInstance | undefined {
+  return (
+    house.instances.find((i) => i.pieceId === pieceId && i.roomId === house.roomId) ??
+    house.instances.find((i) => i.pieceId === pieceId)
+  )
+}
+
 export function trophyTileState(
   house: MoradaHouse,
   pieceId: string,
@@ -132,7 +170,7 @@ export function trophyTileState(
   catalog: MoradaCatalog = MORADA_CATALOG,
 ): TrophyTileState | null {
   if (!isMoradaTrophyTier(pieceId, catalog)) return null
-  const placed = house.instances.find((i) => i.pieceId === pieceId)
+  const placed = moradaTrophyInstance(house, pieceId)
   if (placed) return placed.roomId === house.roomId ? 'inRoom' : 'otherRoom'
   return allowed ? 'available' : 'locked'
 }
@@ -157,8 +195,11 @@ export function nextTrophyPlacement(
 }
 
 /** Só peça de parede e de teto muda de altura à mão; móvel de chão fica no chão (01/12/2026). */
-export function moradaHeightAdjustable(piece: MoradaPiece | undefined): boolean {
-  return piece?.mount === 'wall' || piece?.mount === 'ceiling'
+export function moradaHeightAdjustable(
+  piece: MoradaPiece | undefined,
+  instance?: MoradaInstance,
+): boolean {
+  return !instance?.parentId && (piece?.mount === 'wall' || piece?.mount === 'ceiling')
 }
 
 /** A peça de parede ou de teto com a altura mudada (centro em passos de 10 cm), entre o chão e o alto. */
@@ -169,16 +210,29 @@ export function withMoradaHeight(
   catalog: MoradaCatalog = MORADA_CATALOG,
 ): MoradaInstance {
   const piece = catalog.pieces[instance.pieceId]
-  if (!piece) return instance
-  const top = moradaWallTop(house, catalog, instance.roomId ?? house.roomId)
+  if (!piece || instance.parentId) return instance
   // O passo de 10 cm é do CENTRO da peça (o mesmo da colocação pela parede, `height` do core).
   const middle = (piece.min[1] + piece.max[1]) / 2
-  const center = Math.round((y + middle) / MORADA_HEIGHT_STEP) * MORADA_HEIGHT_STEP
-  const next = Math.min(top - piece.max[1], Math.max(-piece.min[1], center - middle))
-  return {
-    ...instance,
-    position: [instance.position[0], next, instance.position[2]],
+  return moradaSetHeight(house, instance, y + middle, catalog)
+}
+
+/** A vitrine e o troféu que a pediu entram na mesma casa e no mesmo passo de desfazer. */
+export function completeMoradaPlacement(
+  house: MoradaHouse,
+  placement: MoradaPlacement,
+  trophyAfterShelf?: string,
+  catalog: MoradaCatalog = MORADA_CATALOG,
+): { house: MoradaHouse; selected: MoradaInstance } {
+  let next = applyMoradaPlacement(house, placement)
+  let selected = placement.instance
+  if (placement.instance.pieceId === MORADA_TROPHY_SHELF && trophyAfterShelf) {
+    const spot = nextTrophyPlacement(next, trophyAfterShelf, catalog)
+    if (spot.kind === 'shelf') {
+      next = applyMoradaPlacement(next, spot.placement)
+      selected = spot.placement.instance
+    }
   }
+  return { house: next, selected }
 }
 
 /** Os filtros da loja que a criança entende (01/12/2026). */

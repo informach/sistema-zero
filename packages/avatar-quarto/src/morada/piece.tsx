@@ -9,7 +9,15 @@ import {
   type MoradaVector,
   moradaFileUrl,
 } from '@sistemazero/core/morada'
-import { Component, type ReactNode, Suspense, useEffect, useMemo, useRef } from 'react'
+import {
+  Component,
+  type ReactNode,
+  type RefObject,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+} from 'react'
 import {
   AnimationMixer,
   type Group,
@@ -77,10 +85,15 @@ class PieceBoundary extends Component<
 }
 
 export function MoradaPieceView(props: MoradaPieceViewProps) {
+  const instanceGroup = useRef<Group>(null)
   const catalog = props.catalog ?? MORADA_CATALOG
   if (!catalog.pieces[props.instance.pieceId]) return null
   return (
-    <group position={props.instance.position} rotation={[0, props.instance.rotation, 0]}>
+    <group
+      ref={instanceGroup}
+      position={props.instance.position}
+      rotation={[0, props.instance.rotation, 0]}
+    >
       <Bounce bounce={props.bounce} paused={props.paused}>
         <PieceBoundary
           key={props.instance.pieceId}
@@ -88,7 +101,7 @@ export function MoradaPieceView(props: MoradaPieceViewProps) {
           onError={props.onError}
         >
           <Suspense fallback={null}>
-            <LoadedPiece {...props} catalog={catalog} />
+            <LoadedPiece {...props} catalog={catalog} instanceGroup={instanceGroup} />
           </Suspense>
         </PieceBoundary>
       </Bounce>
@@ -141,7 +154,8 @@ function LoadedPiece({
   onGrab,
   children,
   attachments,
-}: MoradaPieceViewProps & { catalog: MoradaCatalog }) {
+  instanceGroup,
+}: MoradaPieceViewProps & { catalog: MoradaCatalog; instanceGroup: RefObject<Group | null> }) {
   const piece = catalog.pieces[instance.pieceId]
   if (!piece) throw new Error(`Peça desconhecida: ${instance.pieceId}`)
   const gltf = useGLTF(moradaFileUrl(piece.file), false, false)
@@ -153,7 +167,7 @@ function LoadedPiece({
     x: number
     y: number
     grabbed: boolean
-    orbitWasEnabled: unknown
+    orbitWasEnabled: boolean | undefined
   } | null>(null)
   /** O clique que fecha um arraste não escolhe a peça. */
   const justGrabbed = useRef(false)
@@ -163,7 +177,7 @@ function LoadedPiece({
     start: Vector3
     origin: Vector3
     parent: Object3D
-    orbitWasEnabled: unknown
+    orbitWasEnabled: boolean | undefined
   } | null>(null)
   const files = useMemo(
     () => [
@@ -254,13 +268,17 @@ function LoadedPiece({
       }
     }
   }
-  const restoreOrbit = (was: unknown) => {
-    if (controls && 'enabled' in controls) controls.enabled = was as boolean
+  const restoreOrbit = (was: boolean | undefined) => {
+    if (typeof was === 'boolean' && controls && 'enabled' in controls) controls.enabled = was
   }
   const startGrab = (event: ThreeEvent<PointerEvent>) => {
-    if (!onGrab || event.button !== 0) return
+    if (!onGrab || event.button !== 0 || press.current || drag.current) return
+    if (controls && 'enabled' in controls && controls.enabled === false) return
     event.stopPropagation()
-    const orbitWasEnabled = controls && 'enabled' in controls ? controls.enabled : undefined
+    const orbitWasEnabled =
+      controls && 'enabled' in controls && typeof controls.enabled === 'boolean'
+        ? controls.enabled
+        : undefined
     if (controls && 'enabled' in controls) controls.enabled = false
     justGrabbed.current = false
     const pointerId = event.pointerId
@@ -284,20 +302,23 @@ function LoadedPiece({
         pointerType: e.pointerType,
       })
     }
-    const end = (e: PointerEvent) => {
-      if (e.pointerId !== pointerId) return
+    const end = (e: PointerEvent | Event) => {
+      if ('pointerId' in e && e.pointerId !== pointerId) return
       const p = press.current
+      if (p && p.pointerId !== pointerId) return
       press.current = null
       if (p) restoreOrbit(p.orbitWasEnabled)
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', end)
       window.removeEventListener('pointercancel', end)
+      window.removeEventListener('blur', end)
       // Sem arraste, o clique de sempre escolhe a peça; com arraste, o próximo clique é engolido.
       if (!p?.grabbed) justGrabbed.current = false
     }
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', end)
     window.addEventListener('pointercancel', end)
+    window.addEventListener('blur', end)
     canvas.style.touchAction = 'none'
   }
   const startDrag = (event: ThreeEvent<PointerEvent>) => {
@@ -305,8 +326,9 @@ function LoadedPiece({
       startGrab(event)
       return
     }
-    if (!onMove || instance.parentId || event.button !== 0) return
-    const container = event.eventObject.parent
+    if (!onMove || instance.parentId || event.button !== 0 || press.current || drag.current) return
+    if (controls && 'enabled' in controls && controls.enabled === false) return
+    const container = instanceGroup.current
     const parent = container?.parent
     if (!container || !parent) return
     const origin = container.getWorldPosition(new Vector3())
@@ -319,7 +341,10 @@ function LoadedPiece({
     if (!start) return
     event.stopPropagation()
     onSelect?.(instance)
-    const orbitWasEnabled = controls && 'enabled' in controls ? controls.enabled : undefined
+    const orbitWasEnabled =
+      controls && 'enabled' in controls && typeof controls.enabled === 'boolean'
+        ? controls.enabled
+        : undefined
     if (controls && 'enabled' in controls) controls.enabled = false
     drag.current = { pointer: event.pointerId, plane, start, origin, parent, orbitWasEnabled }
     if (
@@ -352,14 +377,16 @@ function LoadedPiece({
       typeof event.target.releasePointerCapture === 'function'
     )
       event.target.releasePointerCapture(event.pointerId)
-    if (controls && 'enabled' in controls) controls.enabled = drag.current.orbitWasEnabled
+    restoreOrbit(drag.current.orbitWasEnabled)
     drag.current = null
   }
   useEffect(
     () => () => {
       if (!controls || !('enabled' in controls)) return
-      if (drag.current) controls.enabled = drag.current.orbitWasEnabled
-      if (press.current) controls.enabled = press.current.orbitWasEnabled as boolean
+      if (drag.current && typeof drag.current.orbitWasEnabled === 'boolean')
+        controls.enabled = drag.current.orbitWasEnabled
+      if (press.current && typeof press.current.orbitWasEnabled === 'boolean')
+        controls.enabled = press.current.orbitWasEnabled
     },
     [controls],
   )
