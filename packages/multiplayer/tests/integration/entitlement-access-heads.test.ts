@@ -24,6 +24,10 @@ import { normalizeEntitlementLicensedCourseCoverage } from '../../../members/src
 import type { FinancialSourceScope } from '../../../members/src/domain/ports/financial-source-transaction.port'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
+import {
+  DrizzleEntitlementAccessReader,
+  ENTITLEMENT_ACCESS_READ_LIMIT,
+} from '../../../members/src/infrastructure/persistence/drizzle/entitlement-access.reader'
 import { DrizzleEntitlementAccessStore } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-access.store'
 import { DrizzleEntitlementAccessDefinitionStore } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-access-definition.store'
 import {
@@ -276,6 +280,163 @@ async function reconciliation(id: string) {
   })
 }
 
+test('the projection reader scopes the owner and follows durable current proofs without turning the hosting lease into a course deadline', async () => {
+  const f = await fixture(),
+    at = new Date(Date.now() + 1000).toISOString(),
+    [proof] = await rig.db
+      .sql`select * from members.inspect_entitlement_access_projection(${f.row.userId},${f.row.id},${at}::timestamptz)`
+  expect(proof).toEqual({
+    classification: 'financial',
+    licensed_hash: f.proposal.licensed.hash,
+    licensed_status: 'resolved',
+    licensed_current: true,
+    manual_hash: null,
+    manual_status: 'none',
+    manual_current: true,
+    reason: null,
+  })
+  const [laterProof] = await rig.db
+    .sql`select * from members.inspect_entitlement_access_projection(${f.row.userId},${f.row.id},${new Date(Date.now() + 86_400_000).toISOString()}::timestamptz)`
+  expect(laterProof).toEqual(proof)
+  for (const [owner, id] of [
+    [randomUUID(), f.row.id],
+    [f.row.userId, randomUUID()],
+  ]) {
+    const [missing] = await rig.db
+      .sql`select * from members.inspect_entitlement_access_projection(${owner!}::uuid,${id!}::uuid,${at}::timestamptz)`
+    expect(missing).toMatchObject({
+      classification: 'missing',
+      licensed_current: false,
+      manual_current: false,
+      licensed_hash: null,
+      manual_hash: null,
+    })
+  }
+  const before = new Date(
+      Date.parse((await reconciliation(f.row.id)).recordedAt) - 1,
+    ).toISOString(),
+    [futureObservation] = await rig.db
+      .sql`select * from members.inspect_entitlement_access_projection(${f.row.userId},${f.row.id},${before}::timestamptz)`,
+    [invalidClock] = await rig.db
+      .sql`select * from members.inspect_entitlement_access_projection(${f.row.userId},${f.row.id},'infinity'::timestamptz)`
+  expect(futureObservation).toMatchObject({
+    classification: 'financial',
+    licensed_current: false,
+    manual_current: false,
+    reason: 'access-observation-unavailable',
+  })
+  expect(invalidClock).toMatchObject({
+    classification: 'invalid',
+    licensed_current: false,
+    manual_current: false,
+    reason: 'invalid-access-clock',
+  })
+})
+
+test('the projection reader never falls back to a physically active receipt through unknown Admin or terminal account state', async () => {
+  const f = await fixture(),
+    review = reviewInput(f)
+  await f.write(members, review.proposal, [review.definition])
+  const [unknown] = await rig.db
+    .sql`select * from members.inspect_entitlement_access_projection(${f.row.userId},${f.row.id},${new Date(Date.now() + 1000).toISOString()}::timestamptz)`
+  expect(unknown).toMatchObject({
+    classification: 'financial',
+    licensed_current: false,
+    manual_current: false,
+    reason: 'administrative-proof-unavailable',
+  })
+  await f.write()
+  await rig.db
+    .sql`insert into members.account_deletion_fences(account_id,created_at) values(${f.row.userId},clock_timestamp())`
+  const [terminal] = await rig.db
+    .sql`select * from members.inspect_entitlement_access_projection(${f.row.userId},${f.row.id},${new Date().toISOString()}::timestamptz)`
+  expect(terminal).toMatchObject({
+    classification: 'terminal',
+    licensed_current: false,
+    manual_current: false,
+    reason: 'account-deleted',
+  })
+})
+
+test('bounded access metadata stays scoped, detached and immutable and cannot renew the financial observation', async () => {
+  const f = await fixture(),
+    foreign = await fixture(),
+    missing = randomUUID(),
+    reader = new DrizzleEntitlementAccessReader(members.db, f.row.userId.toUpperCase()),
+    [before] = await rig.db
+      .sql`select source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`,
+    ids = [f.row.id.toUpperCase(), foreign.row.id, missing],
+    at = new Date(Date.now() + 1000),
+    pending = reader.readMetadata(ids, at)
+  ids[0] = randomUUID()
+  at.setTime(0)
+  const result = await pending,
+    proof = result.get(f.row.id)
+  expect(result.size).toBe(3)
+  expect(proof).toMatchObject({
+    entitlement_id: f.row.id,
+    classification: 'financial',
+    licensed_current: true,
+    licensed_status: 'resolved',
+    manual_status: 'none',
+  })
+  expect(result.get(foreign.row.id)).toMatchObject({
+    classification: 'missing',
+    licensed_current: false,
+    manual_current: false,
+  })
+  expect(result.get(missing)).toMatchObject({
+    classification: 'missing',
+    licensed_current: false,
+    manual_current: false,
+  })
+  if (!proof) throw new Error('Actual owned metadata missing')
+  expect(Reflect.set(proof, 'licensed_current', false)).toBe(false)
+  const [after] = await rig.db
+    .sql`select source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
+  expect(after).toEqual(before)
+})
+
+test('access metadata preflight rejects an oversized set, aliases, invalid identity or clock before returning any proofs', async () => {
+  const f = await fixture(),
+    reader = new DrizzleEntitlementAccessReader(members.db, f.row.userId)
+  for (const [ids, at] of [
+    [Array.from({ length: ENTITLEMENT_ACCESS_READ_LIMIT + 1 }, () => randomUUID()), new Date()],
+    [[f.row.id, f.row.id.toUpperCase()], new Date()],
+    [['not-an-identity'], new Date()],
+    [[f.row.id], new Date(NaN)],
+    [[f.row.id], new Date(Date.UTC(10000, 0, 1))],
+  ] as const)
+    expect(await rejected(reader.readMetadata(ids, at))).toMatchObject({
+      code: 'ENTITLEMENT_ACCESS_UNAVAILABLE',
+    })
+  expect(() => new DrizzleEntitlementAccessReader(members.db, 'unknown')).toThrow()
+  expect((await reader.readMetadata([], new Date())).size).toBe(0)
+})
+
+test('the complete 4096-row metadata budget preserves known missing results and one owned proof without materializing financial snapshots', async () => {
+  const f = await fixture(),
+    ids = [
+      f.row.id,
+      ...Array.from({ length: ENTITLEMENT_ACCESS_READ_LIMIT - 1 }, () => randomUUID()),
+    ],
+    start = performance.now(),
+    result = await new DrizzleEntitlementAccessReader(members.db, f.row.userId).readMetadata(
+      ids,
+      new Date(Date.now() + 1000),
+    ),
+    elapsed = performance.now() - start
+  expect(result.size).toBe(ENTITLEMENT_ACCESS_READ_LIMIT)
+  expect(result.get(f.row.id)?.licensed_current).toBe(true)
+  expect([...result.values()].filter((p) => p.classification === 'missing')).toHaveLength(
+    ENTITLEMENT_ACCESS_READ_LIMIT - 1,
+  )
+  expect(elapsed).toBeLessThan(5000)
+  console.info(
+    `access-metadata: ${result.size} requested rows resolved in ${Math.round(elapsed)}ms`,
+  )
+})
+
 test('SQL physical receipts match the canonical domain codec and a clock-only replay preserves the original observation', async () => {
   const f = await fixture(),
     first = await reconciliation(f.row.id),
@@ -362,6 +523,14 @@ test('a proven natural expiration preserves the old receipt and a later unchange
     )
   if (!expired) throw new Error('Actual expired receipt missing')
   expect(await reconciliation(f.row.id)).toEqual(before)
+  const [projection] = await rig.db
+    .sql`select * from members.inspect_entitlement_access_projection(${f.row.userId},${f.row.id},${new Date().toISOString()}::timestamptz)`
+  expect(projection).toMatchObject({
+    classification: 'financial',
+    licensed_current: true,
+    licensed_status: 'resolved',
+    manual_current: true,
+  })
   expect(
     inspectEntitlementAccessReconciliation(
       before,

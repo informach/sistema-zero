@@ -36,6 +36,7 @@ import {
 import type { FinancialSourceUnitOfWork } from '../../src/domain/ports/financial-source-transaction.port'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleEntitlementAccessReader } from '../../src/infrastructure/persistence/drizzle/entitlement-access.reader'
 import { DrizzleEntitlementAdminUnitOfWork } from '../../src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
 import { DrizzleFinancialSourceUnitOfWork } from '../../src/infrastructure/persistence/drizzle/financial-source.transaction'
 import { DrizzleGrantEntitlementUnitOfWork } from '../../src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
@@ -779,6 +780,19 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       expect(reviewed.reason).toBe('visitor-capture-unresolved')
       expect(reviewed.periods).toEqual([])
       expect(reviewed.manual_periods).toEqual(manual)
+      const proof = (
+        await new DrizzleEntitlementAccessReader(members.db, f.grant.userId).readMetadata(
+          [visitor.id],
+          new Date(),
+        )
+      ).get(visitor.id)
+      expect(proof).toMatchObject({
+        classification: 'financial',
+        licensed_status: 'review',
+        licensed_current: true,
+        manual_status: 'resolved',
+        manual_current: true,
+      })
     })
 
     test('the real HMAC route commits financial access despite an old generic delivery marker', async () => {

@@ -1438,6 +1438,15 @@ test('a later fulfillment marker cannot bypass access completeness when the fina
       },
     }),
   )
+  const unregistered = await rig.db.sql`select p.* from members.entitlements e
+    cross join lateral members.inspect_entitlement_access_projection(e.user_id,e.id,${new Date().toISOString()}::timestamptz) p
+    where e.user_id=${f.accountId}`
+  expect(unregistered).toHaveLength(2)
+  expect(
+    unregistered.every(
+      (p) => p.classification === 'unregistered' && !p.licensed_current && !p.manual_current,
+    ),
+  ).toBe(true)
   await f.unit.run(f.input, async (scope) => {
     await scope.contracts.capture(f.contract.proposal)
   })
@@ -1445,6 +1454,19 @@ test('a later fulfillment marker cannot bypass access completeness when the fina
     await rig.db
       .sql`select 1 from members.financial_entitlement_source_heads where source_id=${f.source.id}`,
   ).toHaveLength(1)
+  const missingProjections = await rig.db.sql`select p.* from members.entitlements e
+    cross join lateral members.inspect_entitlement_access_projection(e.user_id,e.id,${new Date().toISOString()}::timestamptz) p
+    where e.user_id=${f.accountId}`
+  expect(missingProjections).toHaveLength(2)
+  expect(
+    missingProjections.every(
+      (p) =>
+        p.classification === 'financial' &&
+        !p.licensed_current &&
+        !p.manual_current &&
+        p.reason === 'access-projection-unavailable',
+    ),
+  ).toBe(true)
   expect(
     await rig.db.sql`select 1 from members.entitlements where user_id=${f.accountId}`,
   ).toHaveLength(2)
