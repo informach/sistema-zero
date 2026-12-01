@@ -225,7 +225,7 @@ describe('CreateSubscriptionService', () => {
     ).rejects.toBeInstanceOf(IdempotencyInFlightError)
   })
 
-  test('falha após plano externo deixa IN_FLIGHT; retry imediato não cria 2ª assinatura', async () => {
+  test('falha externa deixa execução incerta; nem TTL nem limpeza autorizam outra assinatura', async () => {
     const idempotency = new InMemoryIdempotencyStore()
     const service = buildService({ subscriptions, payments, planRegistry, gateway, idempotency })
 
@@ -240,9 +240,9 @@ describe('CreateSubscriptionService', () => {
     expect(gateway.subscriptionCreatedCount).toBe(0)
 
     idempotency.clockSkewMs = 121_000
-    const view = await service.execute(baseCommand)
-    expect(view.status).toBe('ACTIVE')
-    expect(gateway.subscriptionCreatedCount).toBe(1)
+    await idempotency.cleanupExpired()
+    await expect(service.execute(baseCommand)).rejects.toBeInstanceOf(IdempotencyInFlightError)
+    expect(gateway.subscriptionCreatedCount).toBe(0)
   })
 })
 

@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Execução financeira durável, revisão045/001 (01/12/2026)
+
+IdempotencyStore.claimExecution CAS por consumidor/chave/hash/dono/lease válida
+é obrigatório antes de processar Pay/Sub. execution_phase0032: nova reserva
+unstarted; claim started; NULL legado é desconhecido. Só unstartedIN_FLIGHT
+recicla/expira; COMPLETED e started duráveis. Release apenas nos ramos sem
+efeito comprovado. Histórico positivo sem recibo não autoriza nova criação nem
+inventar hash. Lookup histórico anterior ao claim evita marcar SELECT falho.
+App56/162 +regressão30/87; SQL9/38; review independente limpo. Guia
+cerca-execucao-financeira.md tem operação/corte obrigatório: não conviver com
+cleanup do binário antigo em produção. Sem cobrança/produção neste recorte;
+outras045 e reconciliação completa permanecem abertas.
+
 ## Crédito mínimo P1-05: emissão e saldo coerentes (01/12/2026)
 
 Emissão da mesma referência compara valor sob a trava da conta: valor diferente

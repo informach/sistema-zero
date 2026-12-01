@@ -1,0 +1,2 @@
+ALTER TABLE "payments"."idempotency_keys" ADD COLUMN "execution_phase" text;--> statement-breakpoint
+ALTER TABLE "payments"."idempotency_keys" ADD CONSTRAINT "idempotency_execution_phase_check" CHECK ("payments"."idempotency_keys"."execution_phase" is null or "payments"."idempotency_keys"."execution_phase" in ('unstarted', 'started'));

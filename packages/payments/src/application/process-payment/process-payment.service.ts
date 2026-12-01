@@ -79,10 +79,25 @@ export class ProcessPaymentService {
     }
 
     const { reservationId } = reservation
+    const historical = await this.payments.findByIdempotencyKey(
+      command.consumerId,
+      command.idempotencyKey,
+    )
+    if (
+      !(await this.idempotency.claimExecution({
+        consumerId: command.consumerId,
+        key: command.idempotencyKey,
+        requestHash: command.requestHash,
+        reservationId,
+      }))
+    )
+      throw new IdempotencyInFlightError()
+    // A historical aggregate without the original receipt is not permission to create again.
+    if (historical) throw new IdempotencyInFlightError()
     // Rastreia se já houve efeito colateral irreversível (cobrança no provedor ou
     // persistência do agregado). Em caso afirmativo, tentamos recuperar o objeto
     // gravado e concluir a idempotência; sem recuperação, mantemos a reserva
-    // IN_FLIGHT até o TTL para bloquear retries imediatos que poderiam cobrar de novo.
+    // IN_FLIGHT durável: TTL não autoriza cobrar de novo depois de execução incerta.
     const sideEffects = { committed: false }
     try {
       const view = await this.process(command, sideEffects)

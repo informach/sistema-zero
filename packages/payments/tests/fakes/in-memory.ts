@@ -228,7 +228,11 @@ export class InMemoryWebhookDeliveryRepository implements WebhookDeliveryReposit
 export class InMemoryIdempotencyStore implements IdempotencyStore {
   private readonly map = new Map<
     string,
-    IdempotencyRecord & { expiresAt: number; reservationId: string }
+    IdempotencyRecord & {
+      expiresAt: number
+      reservationId: string
+      executionPhase: 'unstarted' | 'started'
+    }
   >()
 
   /** Permite ao teste avançar o relógio lógico (ms) sem usar timers reais. */
@@ -242,6 +246,25 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
     return `${consumerId}\u0000${key}`
   }
 
+  async claimExecution(input: {
+    consumerId: string
+    key: string
+    requestHash: string
+    reservationId: string
+  }): Promise<boolean> {
+    const row = this.map.get(this.compositeKey(input.consumerId, input.key))
+    if (
+      row?.state !== 'IN_FLIGHT' ||
+      row.executionPhase !== 'unstarted' ||
+      row.expiresAt <= this.now() ||
+      row.reservationId !== input.reservationId ||
+      row.requestHash !== input.requestHash
+    )
+      return false
+    row.executionPhase = 'started'
+    return true
+  }
+
   async reserve(input: {
     consumerId: string
     key: string
@@ -252,10 +275,15 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
     const existing = this.map.get(ck)
 
     // Reserva presa e expirada → recicla (toma o lugar).
-    if (existing && existing.state === 'IN_FLIGHT' && existing.expiresAt <= this.now()) {
+    if (
+      existing &&
+      existing.state === 'IN_FLIGHT' &&
+      existing.executionPhase === 'unstarted' &&
+      existing.expiresAt <= this.now()
+    ) {
       this.map.delete(ck)
     } else if (existing) {
-      const { expiresAt: _e, reservationId: _r, ...record } = existing
+      const { expiresAt: _e, reservationId: _r, executionPhase: _p, ...record } = existing
       return { kind: 'existing', record: { ...record } }
     }
 
@@ -266,6 +294,7 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
       requestHash: input.requestHash,
       reservationId,
       state: 'IN_FLIGHT',
+      executionPhase: 'unstarted',
       responseStatus: null,
       responseBody: null,
       expiresAt: this.now() + input.inFlightTtlSeconds * 1000,
@@ -302,7 +331,12 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
 
   async cleanupExpired(): Promise<void> {
     for (const [ck, record] of this.map) {
-      if (record.expiresAt <= this.now()) this.map.delete(ck)
+      if (
+        record.state === 'IN_FLIGHT' &&
+        record.executionPhase === 'unstarted' &&
+        record.expiresAt <= this.now()
+      )
+        this.map.delete(ck)
     }
   }
 }
