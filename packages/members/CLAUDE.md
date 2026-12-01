@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: backup privado da migração preparado (01/12/2026, sem DI)
+
+0195_silky_toro oficial cria sóbackups+FKnova/índice próprio. Authsource real antes
+SQL, fatos/operador atuais e janela; nova cópia exige origem/data/intent infantis
+revisados, perfilcanônico ativoexistente, sem materializar. Adulto não depende
+da criançaUUIDigual. Contas/lifecycle antesglobalsharedFrozen/convid/item/head.
+INSERTSELECT copia JSONBintegral comµs/hash; DTOsempayload/SID. Replaycomandointeiro
+não renovaTTL1..30dias explícito; relógio apósSQL/locks calculaavailability.
+Retenção internaSKIPLOCKED1..200 apagasópayload expirado; replaynãoressuscita.
+ErasuretemopV2referência, métodoainda nãoexposto. Backupépara rollbackmigração,
+NÃOdesastreexterno. SQL207/983, foco12/45, serviço2/11/regressão12/43. Review028:
+3corrigidos (RED0/2+0/1→GREEN), deltaindependente confirmado; snapshot1tabelanova.
+SemDI/rota/cron/applyreal. Importador/V2/retençãooperacional/corte eP102abertos.
+Guiabackup-conversas.md. d560tipos46633020179/SQL46633020123 aprovados.
+
 ## P1-02: pausa/drenagem da fonte preparada (01/12/2026, sem DI)
 
 193_past_santa_claus oficial cria source_operations/controls;194_custom CLI

@@ -73,6 +73,10 @@ Freeze/drain e corte conjunto de consumidores continuam condições de ativaçã
 O bloqueio durável e a drenagem da fonte estão preparados sem DI/rota em
 `pausa-fonte-conversas.md`. Sua instalação mantém legacy; o importador deverá
 exigir pausa explícita e versão frozen antes de copiar qualquer item.
+O backup de migração está preparado em `backup-conversas.md`: cópia privada SQL
+com hash integral e retenção explícita, sem operação real. A importação deverá
+exigir backup verificado e ainda retido, além da cabeça atual da classificação;
+nem o backup substitui a revisão nem a classificação substitui a cópia da fonte.
 Não retornar ao writer antigo depois de novas mensagens canônicas sem uma
 migração reversa explícita. A reconciliação do journal produtivo Members permanece
 um gate separado da P1-20.

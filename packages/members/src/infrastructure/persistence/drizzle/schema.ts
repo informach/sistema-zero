@@ -2399,6 +2399,89 @@ export const conversationSourceControls = members.table(
   ],
 )
 
+/** Private migration copy, not a disaster backup. Retention erases payload and preserves its receipt. */
+export const conversationHistoryBackups = members.table(
+  'conversation_history_backups',
+  {
+    id: uuid('id').primaryKey(),
+    sourceVersion: text('source_version').notNull(),
+    planId: uuid('plan_id').notNull(),
+    conversationId: uuid('conversation_id').notNull(),
+    sourceUserId: uuid('source_user_id').notNull(),
+    classificationPlanId: uuid('classification_plan_id').notNull(),
+    classificationId: uuid('classification_id').notNull(),
+    freezeVersion: integer('freeze_version').notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    identityHash: varchar('identity_hash', { length: 64 }).notNull(),
+    identityRecords: jsonb('identity_records')
+      .$type<import('@sistemazero/core/learning-identity').HistoryIdentityInspection['records']>()
+      .notNull(),
+    command: jsonb('command')
+      .$type<
+        import('../../../domain/conversations/conversation-history-backup').BackupConversationHistory
+      >()
+      .notNull(),
+    payload: jsonb('payload').$type<unknown>(),
+    messageCount: integer('message_count').notNull(),
+    staffReadCount: integer('staff_read_count').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    actorRole: text('actor_role').notNull(),
+    authorityCheckedAt: timestamp('authority_checked_at', { withTimezone: true }).notNull(),
+    authorityValidUntil: timestamp('authority_valid_until', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    purgedAt: timestamp('purged_at', { withTimezone: true }),
+    purgeReason: text('purge_reason').$type<'retention' | 'erasure'>(),
+    purgeOperationId: uuid('purge_operation_id'),
+  },
+  (t) => [
+    foreignKey({
+      name: 'conversation_history_backups_item_fk',
+      columns: [t.planId, t.conversationId],
+      foreignColumns: [conversationHistoryItems.planId, conversationHistoryItems.conversationId],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'conversation_history_backups_classification_fk',
+      columns: [t.classificationPlanId, t.conversationId, t.classificationId],
+      foreignColumns: [
+        conversationHistoryClassifications.planId,
+        conversationHistoryClassifications.conversationId,
+        conversationHistoryClassifications.id,
+      ],
+    }).onDelete('restrict'),
+    index('conversation_history_backups_expiry_idx')
+      .on(t.expiresAt, t.id)
+      .where(sql`${t.payload} is not null`),
+    check(
+      'conversation_history_backups_state_check',
+      sql`${t.sourceVersion}='teacher-conversations-v1' and ${t.freezeVersion}>0 and ${t.messageCount}>=0 and ${t.staffReadCount}>=0 and ((${t.payload} is not null and ${t.purgedAt} is null and ${t.purgeReason} is null and ${t.purgeOperationId} is null) or (${t.payload} is null and ${t.purgedAt} is not null and ${t.purgeReason} is not null and ((${t.purgeReason}='retention' and ${t.purgeOperationId} is null and ${t.purgedAt}>=${t.expiresAt}) or (${t.purgeReason}='erasure' and ${t.purgeOperationId} is not null and ${t.purgedAt}>=${t.createdAt}))))`,
+    ),
+    check(
+      'conversation_history_backups_retention_check',
+      sql`${t.expiresAt}>=${t.createdAt}+interval '24 hours' and ${t.expiresAt}<=${t.createdAt}+interval '720 hours'`,
+    ),
+    check(
+      'conversation_history_backups_hash_check',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.identityHash} ~ '^[a-f0-9]{64}$' and (${t.payload} is null or encode(sha256(convert_to(${t.payload}::text,'UTF8')),'hex')=${t.sourceHash})`,
+    ),
+    check(
+      'conversation_history_backups_payload_check',
+      sql`${t.payload} is null or (coalesce(jsonb_typeof(${t.payload}),'')='object' and coalesce(jsonb_typeof(${t.payload}->'thread'),'')='object' and coalesce(${t.payload}->'thread'->>'id','')=${t.conversationId}::text and coalesce(${t.payload}->'thread'->>'user_id','')=${t.sourceUserId}::text and coalesce(jsonb_typeof(${t.payload}->'messages'),'')='array' and coalesce(jsonb_typeof(${t.payload}->'staffReads'),'')='array' and jsonb_array_length(${t.payload}->'messages')=${t.messageCount} and jsonb_array_length(${t.payload}->'staffReads')=${t.staffReadCount})`,
+    ),
+    check(
+      'conversation_history_backups_identity_check',
+      sql`jsonb_typeof(${t.identityRecords})='array' and jsonb_array_length(${t.identityRecords})=1`,
+    ),
+    check(
+      'conversation_history_backups_actor_check',
+      sql`${t.actorVersion}>=0 and ${t.actorRole} in ('admin','superadmin') and ${t.createdAt}>=${t.authorityCheckedAt} and ${t.createdAt}<${t.authorityValidUntil} and ${t.authorityValidUntil}<=${t.authorityCheckedAt}+interval '2 seconds'`,
+    ),
+  ],
+)
+
 // ── Zappy do Studio: histórico por PERFIL + projeto local ───────────────────
 // O snapshot do projeto NUNCA é persistido. Só pergunta, resposta validada e
 // metadados agregáveis; `expires_at` é renovado no uso (retenção deslizante 30d).
@@ -4738,6 +4821,7 @@ export const schema = {
   conversationHistoryClassificationHeads,
   conversationSourceOperations,
   conversationSourceControls,
+  conversationHistoryBackups,
   zappyConversations,
   zappyMessages,
   zappyKnowledgeSources,

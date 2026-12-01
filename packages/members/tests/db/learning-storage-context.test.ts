@@ -28,6 +28,10 @@ import { LearnerSectionProgressionService } from '../../src/application/learning
 import { LearnerStudioBindingService } from '../../src/application/learning/learner-studio-binding.service'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { generateSerial } from '../../src/domain/certificate/certificate'
+import {
+  type BackupConversationHistory,
+  ConversationHistoryBackupConflictError,
+} from '../../src/domain/conversations/conversation-history-backup'
 import type { ConversationHistoryCaseQuery } from '../../src/domain/conversations/conversation-history-case'
 import {
   type ClassifyConversationHistory,
@@ -77,6 +81,12 @@ import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
 import { DrizzleConversationHistoryReader } from '../../src/infrastructure/persistence/drizzle/conversation-history.reader'
+import { DrizzleConversationHistoryBackupRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-backup.repository'
+import {
+  assertConversationHistoryBackupRetained,
+  readConversationHistoryBackup,
+} from '../../src/infrastructure/persistence/drizzle/conversation-history-backup-record'
+import { DrizzleConversationHistoryBackupRetention } from '../../src/infrastructure/persistence/drizzle/conversation-history-backup-retention.repository'
 import { DrizzleConversationHistoryCaseReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-case.reader'
 import { DrizzleConversationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-classification.repository'
 import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
@@ -110,6 +120,7 @@ import {
   avatarConfigs,
   canonicalLearnerProfiles,
   certificatesIssued,
+  conversationHistoryBackups,
   conversationHistoryClassificationHeads,
   conversationHistoryClassifications,
   conversationHistoryItems,
@@ -311,6 +322,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         await current().db.delete(teacherBroadcasts).where(eq(teacherBroadcasts.id, id))
       ownedBroadcastIds.clear()
       // Only the fixed conversation owned by these disposable history fixtures.
+      await current()
+        .db.delete(conversationHistoryBackups)
+        .where(
+          eq(conversationHistoryBackups.conversationId, '00000000-0000-0000-0000-000000000001'),
+        )
       await current()
         .db.delete(conversationHistoryClassificationHeads)
         .where(
@@ -1025,6 +1041,480 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         reader: new DrizzleConversationHistoryCaseReader(current().db, clock),
       }
     }
+
+    async function historicalBackupFixture(
+      freeze = true,
+      subjectKind: 'adult_account' | 'learner_profile' = 'learner_profile',
+    ) {
+      const f = await historicalCaseFixture(),
+        classification: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          planId: f.query.planId,
+          expectedPlanHash: f.query.expectedPlanHash,
+          expectedSourceHash: f.query.expectedSourceHash,
+          decision: { state: 'classified', basis: 'reviewed_personal_history', subjectKind },
+        }
+      await f.classifier.classify(f.inspection, classification)
+      if (freeze)
+        await new DrizzleConversationSourceControlRepository(current().db, clock).freeze(f.proof, {
+          id: randomUUID(),
+          action: 'freeze',
+          expectedVersion: 0,
+          reason: 'Pausa para copiar a fonte revisada com retenção limitada.',
+        })
+      const backupCommand: BackupConversationHistory = {
+        id: randomUUID(),
+        planId: f.query.planId,
+        conversationId: f.id,
+        subjectId: f.userId,
+        classificationId: classification.id,
+        expectedPlanHash: f.query.expectedPlanHash,
+        expectedSourceHash: f.query.expectedSourceHash,
+        expectedFreezeVersion: 1,
+        retentionDays: 1,
+        reason: 'Cópia privada de migração com revisão explícita da fonte.',
+      }
+      return {
+        ...f,
+        backupCommand,
+        backup: new DrizzleConversationHistoryBackupRepository(current().db, clock),
+      }
+    }
+    function renewedHistoryInspection(inspection: HistoryIdentityInspection, time: number) {
+      const actor = { ...inspection.request.actor, sessionId: randomUUID() }
+      return {
+        ...inspection,
+        request: { actor, ids: inspection.request.ids },
+        operator: {
+          ...inspection.operator,
+          request: { actor, action: 'manage' as const },
+          checkedAt: new Date(time).toISOString(),
+          validUntil: new Date(time + 2000).toISOString(),
+        },
+      }
+    }
+
+    test('backup histórico copia fonte integral com hash SQL e microssegundos sem devolver conteúdo privado', async () => {
+      const f = await historicalBackupFixture(),
+        receipt = await f.backup.create(f.inspection, f.backupCommand)
+      expect(receipt).toMatchObject({
+        id: f.backupCommand.id,
+        availability: 'retained',
+        state: 'recorded',
+        sourceHash: f.query.expectedSourceHash,
+        messageCount: 2,
+        staffReadCount: 1,
+        createdAt: clock().toISOString(),
+        expiresAt: new Date(base + 86400000).toISOString(),
+        purgedAt: null,
+      })
+      const [stored] = await current().sql`select source_hash,
+        encode(sha256(convert_to(payload::text,'UTF8')),'hex') as hash,
+        payload->'thread'->'account_id' as original_account,
+        payload->'messages'->0->>'created_at' as first_time,
+        payload->'messages'->1->>'created_at' as second_time,
+        payload->'messages'->0->>'body' as first_body,
+        payload->'staffReads'->0->>'read_at' as staff_time
+        from members.conversation_history_backups where id=${f.backupCommand.id}`
+      expect(stored).toMatchObject({
+        source_hash: f.query.expectedSourceHash,
+        hash: f.query.expectedSourceHash,
+        original_account: null,
+        first_time: '2026-12-01T00:00:00.123456+00:00',
+        second_time: '2026-12-01T00:00:00.123457+00:00',
+        first_body: 'Pergunta privada',
+        staff_time: '2026-12-01T00:00:00.123456+00:00',
+      })
+      expect(JSON.stringify(receipt).includes('Pergunta privada')).toBe(false)
+      expect(JSON.stringify(receipt).includes(f.proof.request.actor.sessionId)).toBe(false)
+      expect(
+        await current()
+          .db.select({ id: teacherThreads.id })
+          .from(teacherThreads)
+          .where(eq(teacherThreads.id, f.id)),
+      ).toHaveLength(1)
+      expect((await f.reader.read(f.inspection, f.query)).state).toBe('current')
+    })
+
+    test('backup histórico exige pausa e versão correspondentes sem criar cópia com a fonte aberta', async () => {
+      const f = await historicalBackupFixture(false)
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        ConversationSourceConflictError,
+      )
+      await new DrizzleConversationSourceControlRepository(current().db, clock).freeze(f.proof, {
+        id: randomUUID(),
+        action: 'freeze',
+        expectedVersion: 0,
+        reason: 'Pausa revisada antes da cópia do histórico.',
+      })
+      expect(
+        await rejected(() =>
+          f.backup.create(f.inspection, { ...f.backupCommand, expectedFreezeVersion: 2 }),
+        ),
+      ).toBeInstanceOf(ConversationSourceConflictError)
+      expect(await current().db.select().from(conversationHistoryBackups)).toHaveLength(0)
+    })
+
+    test('backup histórico conserva nonce, retenção e recibo com nova sessão ou após sumir a identidade atual', async () => {
+      const f = await historicalBackupFixture(),
+        results = await Promise.all([
+          f.backup.create(f.inspection, f.backupCommand),
+          f.backup.create(f.inspection, f.backupCommand),
+        ])
+      expect(results.map((row) => row.state).sort()).toEqual(['recorded', 'replayed'])
+      const renewed = renewedHistoryInspection(f.inspection, base),
+        absent = rehashInspection({
+          ...renewed,
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        })
+      expect(await f.backup.create(absent, f.backupCommand)).toMatchObject({
+        state: 'replayed',
+        expiresAt: new Date(base + 86400000).toISOString(),
+      })
+      for (const changed of [
+        { ...f.backupCommand, retentionDays: 30 },
+        { ...f.backupCommand, reason: 'Uma razão diferente não pode renovar o mesmo backup.' },
+      ])
+        expect(await rejected(() => f.backup.create(renewed, changed))).toBeInstanceOf(
+          ConversationHistoryBackupConflictError,
+        )
+      const [stored] = await current()
+        .db.select({ sid: conversationHistoryBackups.actorSessionSnapshotId })
+        .from(conversationHistoryBackups)
+        .where(eq(conversationHistoryBackups.id, f.backupCommand.id))
+      expect(stored?.sid).toBe(f.proof.request.actor.sessionId)
+    })
+
+    test('backup histórico expira sem renovar ou recriar payload no replay e worker é idempotente', async () => {
+      const f = await historicalBackupFixture()
+      await f.backup.create(f.inspection, f.backupCommand)
+      expect(
+        await new DrizzleConversationHistoryBackupRetention(current().db, clock).expire(10),
+      ).toEqual({ purged: 0 })
+      const expiredAt = base + 86400000,
+        renewed = renewedHistoryInspection(f.inspection, expiredAt),
+        expired = new DrizzleConversationHistoryBackupRepository(
+          current().db,
+          () => new Date(expiredAt),
+        )
+      expect(await expired.create(renewed, f.backupCommand)).toMatchObject({
+        state: 'replayed',
+        availability: 'expired',
+        purgedAt: null,
+      })
+      const worker = new DrizzleConversationHistoryBackupRetention(
+          current().db,
+          () => new Date(expiredAt),
+        ),
+        results = await Promise.all([worker.expire(1), worker.expire(1)])
+      expect(results.reduce((sum, row) => sum + row.purged, 0)).toBe(1)
+      expect(await expired.create(renewed, f.backupCommand)).toMatchObject({
+        state: 'replayed',
+        availability: 'purged',
+        purgedAt: new Date(expiredAt).toISOString(),
+      })
+      expect(
+        await current()
+          .db.select({
+            payload: conversationHistoryBackups.payload,
+            reason: conversationHistoryBackups.purgeReason,
+          })
+          .from(conversationHistoryBackups)
+          .where(eq(conversationHistoryBackups.id, f.backupCommand.id)),
+      ).toEqual([{ payload: null, reason: 'retention' }])
+      expect(await worker.expire(200)).toEqual({ purged: 0 })
+    })
+
+    test('backup histórico não cria imagem com revisão substituída, origem divergente ou perfil terminal', async () => {
+      const f = await historicalBackupFixture(),
+        record = f.inspection.records[0]
+      if (!record?.profile) throw new Error('Perfil ausente.')
+      const divergent = rehashInspection({
+        ...f.inspection,
+        records: [
+          { ...record, profile: { ...record.profile, createdAt: '2026-11-28T00:00:00.000001Z' } },
+        ],
+      })
+      expect(await rejected(() => f.backup.create(divergent, f.backupCommand))).toBeInstanceOf(
+        ConversationHistoryBackupConflictError,
+      )
+      await current()
+        .db.update(canonicalLearnerProfiles)
+        .set({ deletedAt: clock() })
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        LearnerProfileConflictError,
+      )
+      await current()
+        .db.update(canonicalLearnerProfiles)
+        .set({ deletedAt: null })
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      const pending: ClassifyConversationHistory = {
+        ...f.classificationCommand,
+        id: randomUUID(),
+        planId: f.backupCommand.planId,
+        expectedPlanHash: f.backupCommand.expectedPlanHash,
+        expectedSourceHash: f.backupCommand.expectedSourceHash,
+        replaces: f.backupCommand.classificationId,
+        decision: { state: 'needs_review' },
+      }
+      await f.classifier.classify(f.inspection, pending)
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        ConversationHistoryBackupConflictError,
+      )
+      expect(await current().db.select().from(conversationHistoryBackups)).toHaveLength(0)
+    })
+
+    test('backup histórico aceita criança após cerca do criador, mas não ator cercado nem nova cópia após encerramento', async () => {
+      const f = await historicalBackupFixture()
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.creator, createdAt: clock() })
+      expect(await f.backup.create(f.inspection, f.backupCommand)).toMatchObject({
+        state: 'recorded',
+      })
+      await current()
+        .db.update(canonicalLearnerProfiles)
+        .set({ deletedAt: clock() })
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      expect(
+        await rejected(() =>
+          f.backup.create(f.inspection, { ...f.backupCommand, id: randomUUID() }),
+        ),
+      ).toBeInstanceOf(LearnerProfileConflictError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        ForbiddenError,
+      )
+      expect(
+        await current()
+          .db.select({ id: conversationHistoryBackups.id })
+          .from(conversationHistoryBackups),
+      ).toHaveLength(1)
+    })
+
+    test('backup histórico detecta payload ou comando divergentes sem reparar pela fonte', async () => {
+      const f = await historicalBackupFixture()
+      await f.backup.create(f.inspection, f.backupCommand)
+      expect(
+        sqlFailureMatches(
+          await rejected(
+            () =>
+              current()
+                .sql`update members.conversation_history_backups set payload=jsonb_set(payload,'{messages,0,body}','"Texto divergente"'::jsonb) where id=${f.backupCommand.id}`,
+          ),
+          ['23514'],
+        ),
+      ).toBe(true)
+      await current()
+        .db.update(conversationHistoryBackups)
+        .set({
+          command: {
+            ...f.backupCommand,
+            reason: 'Comando adulterado não é um recibo válido de backup.',
+          },
+        })
+        .where(eq(conversationHistoryBackups.id, f.backupCommand.id))
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        ConversationHistoryBackupConflictError,
+      )
+    })
+
+    test('backup histórico retido fica protegido por lock e vencido é recusado para importação', async () => {
+      const f = await historicalBackupFixture()
+      await f.backup.create(f.inspection, f.backupCommand)
+      const entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        expiry = base + 86400000,
+        holder = current().db.transaction(async (tx) => {
+          const row = await readConversationHistoryBackup(tx, f.backupCommand.id, clock)
+          assertConversationHistoryBackupRetained(row, clock())
+          entered.resolve()
+          await release.promise
+        })
+      await entered.promise
+      const worker = new DrizzleConversationHistoryBackupRetention(
+        current().db,
+        () => new Date(expiry),
+      )
+      try {
+        expect(await worker.expire(1)).toEqual({ purged: 0 })
+      } finally {
+        release.resolve()
+        await holder
+      }
+      expect(
+        await rejected(() =>
+          current().db.transaction(async (tx) => {
+            const row = await readConversationHistoryBackup(
+              tx,
+              f.backupCommand.id,
+              () => new Date(expiry),
+            )
+            assertConversationHistoryBackupRetained(row, new Date(expiry))
+          }),
+        ),
+      ).toMatchObject({ code: 'CONVERSATION_HISTORY_BACKUP_UNAVAILABLE' })
+      expect(await worker.expire(1)).toEqual({ purged: 1 })
+      expect(
+        await rejected(() =>
+          current().db.transaction(async (tx) => {
+            const row = await readConversationHistoryBackup(
+              tx,
+              f.backupCommand.id,
+              () => new Date(expiry),
+            )
+            assertConversationHistoryBackupRetained(row, new Date(expiry))
+          }),
+        ),
+      ).toMatchObject({ code: 'CONVERSATION_HISTORY_BACKUP_UNAVAILABLE' })
+    })
+
+    test('backup histórico desfaz payload e recibo se a prova vence durante a cópia', async () => {
+      const f = await historicalBackupFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      let time = base
+      const repo = new DrizzleConversationHistoryBackupRepository(
+        current().db,
+        () => new Date(time),
+      )
+      await current().db.execute(
+        sql`create function members.test_expire_history_backup() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:history-backup-expiry',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_expire_history_backup before insert on members.conversation_history_backups for each row execute function members.test_expire_history_backup()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:history-backup-expiry',0))`,
+        )
+        entered.resolve()
+        await release.promise
+      })
+      await entered.promise
+      const pending = rejectedOrNull(() => repo.create(f.inspection, f.backupCommand))
+      try {
+        await waitForDatabaseWait()
+        time = base + 2000
+        f.proof.validUntil = new Date(base + 4000).toISOString()
+        f.backupCommand.retentionDays = 30
+        release.resolve()
+        expect(await pending).toBeInstanceOf(HistoryIdentitySourceUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_expire_history_backup on members.conversation_history_backups`,
+        )
+        await current().db.execute(sql`drop function members.test_expire_history_backup()`)
+      }
+      expect(await current().db.select().from(conversationHistoryBackups)).toHaveLength(0)
+      expect(await current().db.select().from(conversationSourceControls)).toMatchObject([
+        { mode: 'frozen' },
+      ])
+    })
+
+    test('backup histórico exige nova revisão se a intenção de criação desaparece ou muda', async () => {
+      const f = await historicalBackupFixture(),
+        record = f.inspection.records[0]
+      if (!record?.creation) throw new Error('Intenção original ausente.')
+      for (const creation of [
+        null,
+        { ...record.creation, requestId: randomUUID() },
+        { ...record.creation, createdAt: '2026-11-28T00:00:00.000001Z' },
+      ]) {
+        const changed = rehashInspection({ ...f.inspection, records: [{ ...record, creation }] })
+        expect(
+          await rejectedOrNull(() => f.backup.create(changed, f.backupCommand)),
+        ).toBeInstanceOf(ConversationHistoryBackupConflictError)
+      }
+      expect(await current().db.select().from(conversationHistoryBackups)).toHaveLength(0)
+      const currentFacts = rehashInspection({
+          ...f.inspection,
+          records: [{ ...record, creation: null }],
+        }),
+        reviewed: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          id: randomUUID(),
+          planId: f.backupCommand.planId,
+          expectedPlanHash: f.backupCommand.expectedPlanHash,
+          expectedSourceHash: f.backupCommand.expectedSourceHash,
+          expectedIdentityHash: currentFacts.snapshotHash,
+          replaces: f.backupCommand.classificationId,
+        }
+      await f.classifier.classify(currentFacts, reviewed)
+      expect(
+        await f.backup.create(currentFacts, { ...f.backupCommand, classificationId: reviewed.id }),
+      ).toMatchObject({ state: 'recorded' })
+    })
+
+    test('backup histórico de adulto não depende da intenção ou do estado da criança com UUID igual', async () => {
+      const f = await historicalBackupFixture(true, 'adult_account'),
+        record = f.inspection.records[0]
+      if (!record?.profile) throw new Error('Perfil coexistente ausente.')
+      const changedChild = rehashInspection({
+        ...f.inspection,
+        records: [
+          { ...record, profile: { ...record.profile, status: 'archived' }, creation: null },
+        ],
+      })
+      expect(await f.backup.create(changedChild, f.backupCommand)).toMatchObject({
+        state: 'recorded',
+        availability: 'retained',
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+    })
+
+    test('backup histórico recalcula disponibilidade após aguardar lock e atravessar expiração', async () => {
+      const f = await historicalBackupFixture()
+      await f.backup.create(f.inspection, f.backupCommand)
+      const expiry = base + 86400000,
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      let time = expiry - 100
+      const proof = renewedHistoryInspection(f.inspection, time),
+        repo = new DrizzleConversationHistoryBackupRepository(current().db, () => new Date(time)),
+        holder = current().db.transaction(async (tx) => {
+          await tx
+            .select({ id: conversationHistoryBackups.id })
+            .from(conversationHistoryBackups)
+            .where(eq(conversationHistoryBackups.id, f.backupCommand.id))
+            .for('update')
+          entered.resolve()
+          await release.promise
+        })
+      await entered.promise
+      const pending = repo.create(proof, f.backupCommand),
+        observed = pending.then(
+          (value) => ({ value }),
+          (error: unknown) => ({ error }),
+        )
+      try {
+        await waitForDatabaseWait('transactionid')
+        time = expiry + 100
+        release.resolve()
+        expect(await observed).toMatchObject({
+          value: {
+            state: 'replayed',
+            availability: 'expired',
+            expiresAt: new Date(expiry).toISOString(),
+          },
+        })
+      } finally {
+        release.resolve()
+        await holder
+        await observed
+      }
+    })
 
     test('caso histórico apresenta conteúdo real paginado com microssegundos, sem prova de sessão ou efeitos de leitura', async () => {
       const f = await historicalCaseFixture(),
@@ -3413,7 +3903,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await repo.getPalette(c.scope)).toBe('green')
   })
 
-  async function waitForDatabaseWait(waitEvent: 'advisory' | 'relation' = 'advisory') {
+  async function waitForDatabaseWait(
+    waitEvent: 'advisory' | 'relation' | 'transactionid' = 'advisory',
+  ) {
     for (let i = 0; i < 200; i++) {
       const rows = await current().db.execute(
         sql`select 1 from pg_stat_activity where datname = current_database() and wait_event = ${waitEvent}`,

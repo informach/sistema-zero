@@ -36,7 +36,10 @@ type Decision = typeof decisions.$inferSelect
 function commandHash(actor: string, command: ClassifyConversationHistory) {
   return sha256Hex(stableJson({ purpose: 'classify_conversation_history_v1', actor, command }))
 }
-function selectIdentity(kind: 'adult_account' | 'learner_profile', record: HistoryIdentityRecord) {
+export function selectConversationHistoryIdentity(
+  kind: 'adult_account' | 'learner_profile',
+  record: HistoryIdentityRecord,
+) {
   if (kind === 'learner_profile') {
     if (
       record.profile?.status !== 'active' ||
@@ -73,7 +76,7 @@ export function conversationHistoryClassificationView(
   if (row.state === 'classified') {
     if (!row.subjectKind || row.scopeKey !== 'profile')
       throw new HistoryClassificationConflictError()
-    const selected = selectIdentity(row.subjectKind, record).identity,
+    const selected = selectConversationHistoryIdentity(row.subjectKind, record).identity,
       creator =
         selected.kind === 'learner_profile' ? selected.creatorAccountSnapshotId : selected.accountId
     if (row.creatorAccountSnapshotId !== creator) throw new HistoryClassificationConflictError()
@@ -167,7 +170,7 @@ export class DrizzleConversationHistoryClassificationRepository
           let identity: LearningStorageIdentity | null = null,
             sourceCreatedAt: string | null = null
           if (command.decision.state === 'classified') {
-            const selected = selectIdentity(command.decision.subjectKind, record)
+            const selected = selectConversationHistoryIdentity(command.decision.subjectKind, record)
             identity = selected.identity
             sourceCreatedAt = selected.createdAt
             if (

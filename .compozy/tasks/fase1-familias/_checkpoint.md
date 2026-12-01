@@ -2,6 +2,18 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: backup privado de migração preparado, sem DI.**
+0195_silky_toro oficial só1tabelanova/FK/índicepróprio. CopySQLJSONB íntegra/µs/hash
+sobFrozenversão/headclassified, operador/fatosAuth atuais, origemtipo canônico
+ativoexistente. Semmaterializar/guardião. TTLexplícito1..30dias; ACKnãorenova e
+calculaavailabilityapósSQL. RetençãoSKIPLOCKED sópayload expirado, V2erasureainda
+nãoexposta. SQL207/983/foco12/45, serviço2/11/regressão12/43. Review0283resolvidos
+RED0/2+0/1→GREEN e recheckindependente; snapshot194→195 só1tabela. SemDI/rota/
+cronreal/pausa/cópiaoperacional. Próximo: importador/reconciliação, depois demais
+consumidores/efeitos/licença/V2/UX/corte. P102/021001 abertos. d560tipos46633020179
+eSQL46633020123 aprovados, globalpendente. ProdutorhistóricoAuth nãoREADYconfirmado.
+BackupDB nãoédesastreexternoP120. WIPGateway/prefs/providerLOCAL preservado.
+
 **P1-02 ativa: pausa/drenagem da fonte preparada, sem DI.**
 193schema oficial só2tabelas;194CUSTOMCLI seedlegacy0+triggers3tabelas. Advisory
 shared atéfimTX/controleFORSHARE/funcVOLATILE impedeRRantigo; controleausente

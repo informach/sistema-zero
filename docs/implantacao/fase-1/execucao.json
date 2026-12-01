@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_history_private_backup_prepared",
+          "migration": "0195_silky_toro; official CLI; one new table/FKs and its own expiry index",
+          "sql": "207pass/0fail/983asserts; backup focus12/45",
+          "unit": "Backup service2/11; four services and journal12/43",
+          "review": ".compozy/tasks/fase1-familias/reviews-028; 3 findings resolved; RED0/2 and0/1, GREEN12/45; independent final confirmation",
+          "scope": "Private SQL migration backup under frozen version and current classified head, current Auth facts and real operator, exact payload/hash/counts and existing active canonical child. Explicit TTL1..30days, full-command nonce without renewal, fresh clock after locks, bounded internal retention clears payload and keeps receipt. No body/SID in DTO, namespace separation and no resurrection after terminal child. One new table only; no source/index changes, consumer DI/routes/cron, actual pause/copy or import. Erasure V2 and external disaster backup remain separate gates. Import/reconciliation/V2/UX/cutover mandatory; P1-02 and021001 open. New commit remote qualification pending."
+        },
+        {
           "kind": "conversation_source_freeze_drain_prepared",
           "migrations": [
             "0193_past_santa_claus; official generated schema",
