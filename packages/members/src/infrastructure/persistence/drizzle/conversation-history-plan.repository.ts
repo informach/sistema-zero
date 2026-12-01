@@ -29,7 +29,7 @@ function sourceHash(rows: ConversationHistoryCandidate[]) {
 }
 
 /** Reconstruct from captured rows, never from a mutable live source. Detect inconsistent ledger facts. */
-async function readPlan(
+export async function readConversationHistoryPlan(
   tx: ConversationHistoryTransaction,
   id: string,
 ): Promise<ConversationHistoryPlan> {
@@ -101,7 +101,10 @@ export class DrizzleConversationHistoryPlanRepository implements ConversationHis
         const [previous] = await tx.select().from(plans).where(eq(plans.id, command.id))
         if (previous) {
           if (previous.requestHash !== digest) throw new LearningConflictError()
-          return { plan: await readPlan(tx, command.id), state: 'replayed' as const }
+          return {
+            plan: await readConversationHistoryPlan(tx, command.id),
+            state: 'replayed' as const,
+          }
         }
         // One SQL statement freezes all hashes and references for this bounded cohort, including messages/watermarks.
         const candidates = await readConversationHistorySource(tx, {
@@ -136,7 +139,10 @@ export class DrizzleConversationHistoryPlanRepository implements ConversationHis
               staffReadCount: row.staffReadCount,
             })),
           )
-        return { plan: await readPlan(tx, command.id), state: 'recorded' as const }
+        return {
+          plan: await readConversationHistoryPlan(tx, command.id),
+          state: 'recorded' as const,
+        }
       },
     )
   }
@@ -144,7 +150,7 @@ export class DrizzleConversationHistoryPlanRepository implements ConversationHis
   read(input: ResolvedStaffConversationAuthorization, idInput: string) {
     const id = IdentityUuidSchema.parse(idInput)
     return withConversationHistoryAuthority(this.db, input, this.clock, false, (tx) =>
-      readPlan(tx, id),
+      readConversationHistoryPlan(tx, id),
     )
   }
 }

@@ -9,7 +9,13 @@ import {
   type LearningAttemptView,
   type LearningBlockProgress,
 } from '@sistemazero/core/learning'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import {
+  canonicalHistoryIdentityRecords,
+  type HistoryIdentityInspection,
+  type HistoryIdentityRecord,
+  type LearningStorageContext,
+} from '@sistemazero/core/learning-identity'
+import { sha256Hex } from '@sistemazero/core/security'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
 import { and, eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
@@ -22,6 +28,12 @@ import { LearnerSectionProgressionService } from '../../src/application/learning
 import { LearnerStudioBindingService } from '../../src/application/learning/learner-studio-binding.service'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { generateSerial } from '../../src/domain/certificate/certificate'
+import {
+  type ClassifyConversationHistory,
+  HistoryClassificationConflictError,
+  HistoryClassificationReviewRequiredError,
+} from '../../src/domain/conversations/conversation-history-classification'
+import { HistoryIdentitySourceUnavailableError } from '../../src/domain/conversations/history-identity-source'
 import type { LearningConversationPost } from '../../src/domain/conversations/learning-conversation'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
 import {
@@ -59,6 +71,7 @@ import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
 import { DrizzleConversationHistoryReader } from '../../src/infrastructure/persistence/drizzle/conversation-history.reader'
+import { DrizzleConversationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-classification.repository'
 import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
@@ -89,6 +102,8 @@ import {
   avatarConfigs,
   canonicalLearnerProfiles,
   certificatesIssued,
+  conversationHistoryClassificationHeads,
+  conversationHistoryClassifications,
   conversationHistoryItems,
   conversationHistoryPlans,
   courses,
@@ -271,6 +286,23 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
 
   describe('conferência histórica', () => {
     afterEach(async () => {
+      // Only the fixed conversation owned by these disposable history fixtures.
+      await current()
+        .db.delete(conversationHistoryClassificationHeads)
+        .where(
+          eq(
+            conversationHistoryClassificationHeads.conversationId,
+            '00000000-0000-0000-0000-000000000001',
+          ),
+        )
+      await current()
+        .db.delete(conversationHistoryClassifications)
+        .where(
+          eq(
+            conversationHistoryClassifications.conversationId,
+            '00000000-0000-0000-0000-000000000001',
+          ),
+        )
       await current().sql`delete from members.teacher_threads where id in (
         '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000002',
         '00000000-0000-0000-0000-000000000003', 'ffffffff-ffff-ffff-ffff-ffffffffffff')`
@@ -507,6 +539,608 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         repo = new DrizzleConversationHistoryPlanRepository(current().db, clock)
       return { id, userId, proof, command, repo }
     }
+
+    // Protocol fixture only: real Auth SQL producer is qualified in auth/tests/db.
+    async function historicalClassificationFixture() {
+      const captured = await historicalCaptureFixture(),
+        plan = (await captured.repo.capture(captured.proof, captured.command)).plan,
+        candidate = plan.candidates[0],
+        creator = randomUUID()
+      if (!candidate) throw new Error('Candidato ausente.')
+      const records: HistoryIdentityRecord[] = [
+        {
+          id: captured.userId,
+          account: {
+            id: captured.userId,
+            createdAt: '2026-11-29T00:00:00.000001Z',
+            status: 'active',
+            version: 0,
+            removalMarked: false,
+          },
+          profile: {
+            id: captured.userId,
+            recordCreatorAccountId: creator,
+            createdAt: '2026-11-29T00:00:00.000001Z',
+            status: 'active',
+            detailsVersion: 1,
+          },
+          creation: {
+            profileId: captured.userId,
+            creatorAccountId: creator,
+            requestId: randomUUID(),
+            createdAt: '2026-11-29T00:00:00.000001Z',
+          },
+        },
+      ]
+      const inspection: HistoryIdentityInspection = {
+        request: { actor: captured.proof.request.actor, ids: [captured.userId] },
+        operator: captured.proof,
+        records,
+        snapshotHash: sha256Hex(canonicalHistoryIdentityRecords(records)),
+      }
+      const command: ClassifyConversationHistory = {
+        id: randomUUID(),
+        planId: plan.id,
+        conversationId: captured.id,
+        subjectId: captured.userId,
+        expectedPlanHash: plan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        expectedIdentityHash: inspection.snapshotHash,
+        replaces: null,
+        reason: 'Histórico pessoal conferido com as fontes originais.',
+        decision: {
+          state: 'classified',
+          basis: 'reviewed_personal_history',
+          subjectKind: 'learner_profile',
+        },
+      }
+      return {
+        ...captured,
+        creator,
+        inspection,
+        classificationCommand: command,
+        classifier: new DrizzleConversationHistoryClassificationRepository(current().db, clock),
+      }
+    }
+    function rehashInspection(input: HistoryIdentityInspection): HistoryIdentityInspection {
+      return { ...input, snapshotHash: sha256Hex(canonicalHistoryIdentityRecords(input.records)) }
+    }
+
+    test('classificação histórica escolhe namespace explicitamente e mantém criador real sem importar ou conceder acesso', async () => {
+      const f = await historicalClassificationFixture()
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.creator, createdAt: clock() })
+      const result = await f.classifier.classify(f.inspection, f.classificationCommand)
+      expect(result.state).toBe('recorded')
+      expect(result.classification.decision).toEqual({
+        state: 'classified',
+        scopeKey: 'profile',
+        identity: {
+          kind: 'learner_profile',
+          profileId: f.userId,
+          creatorAccountSnapshotId: f.creator,
+        },
+      })
+      expect(result.classification.reviewedBy).toBe(f.proof.request.actor.userId)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toMatchObject([{ creatorAccountSnapshotId: f.creator, deletedAt: null }])
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(accessGrants)
+          .where(eq(accessGrants.beneficiaryId, f.userId)),
+      ).toHaveLength(0)
+      expect(JSON.stringify(result).includes('identityRecords')).toBe(false)
+      expect(JSON.stringify(result).includes(f.proof.request.actor.sessionId)).toBe(false)
+    })
+
+    test('classificação histórica mantém ausência em revisão sem materializar e permite escolha adulta explícita após CAS', async () => {
+      const f = await historicalClassificationFixture(),
+        absent = rehashInspection({
+          ...f.inspection,
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        }),
+        pendingCommand: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          expectedIdentityHash: absent.snapshotHash,
+          decision: { state: 'needs_review' },
+        },
+        pending = await f.classifier.classify(absent, pendingCommand)
+      expect(pending.classification.decision).toEqual({ state: 'needs_review' })
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      const adultCommand: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          id: randomUUID(),
+          replaces: pendingCommand.id,
+          decision: {
+            state: 'classified',
+            basis: 'reviewed_personal_history',
+            subjectKind: 'adult_account',
+          },
+        },
+        adult = await f.classifier.classify(f.inspection, adultCommand)
+      expect(adult.classification.decision).toEqual({
+        state: 'classified',
+        scopeKey: 'profile',
+        identity: { kind: 'adult_account', accountId: f.userId },
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect((await f.classifier.classify(absent, pendingCommand)).state).toBe('replayed')
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toMatchObject([{ classificationId: adultCommand.id }])
+    })
+
+    test('classificação histórica exige evidência consistente, identidade anterior e hashes exatos com rollback', async () => {
+      const f = await historicalClassificationFixture(),
+        record = f.inspection.records[0]
+      if (!record?.profile || !record.creation) throw new Error('Fonte infantil ausente.')
+      const invalid: HistoryIdentityInspection[] = [
+        { ...f.inspection, records: [{ ...record, profile: null, creation: null }] },
+        {
+          ...f.inspection,
+          records: [{ ...record, profile: { ...record.profile, status: 'archived' } }],
+        },
+        {
+          ...f.inspection,
+          records: [
+            { ...record, creation: { ...record.creation, creatorAccountId: randomUUID() } },
+          ],
+        },
+        {
+          ...f.inspection,
+          records: [
+            { ...record, profile: { ...record.profile, createdAt: '2026-12-01T00:00:00.000001Z' } },
+          ],
+        },
+      ]
+      for (const item of invalid) {
+        const proof = rehashInspection(item)
+        expect(
+          await rejected(() =>
+            f.classifier.classify(proof, {
+              ...f.classificationCommand,
+              expectedIdentityHash: proof.snapshotHash,
+            }),
+          ),
+        ).toBeInstanceOf(HistoryClassificationReviewRequiredError)
+      }
+      for (const key of ['expectedPlanHash', 'expectedSourceHash', 'expectedIdentityHash'] as const)
+        expect(
+          await rejected(() =>
+            f.classifier.classify(f.inspection, {
+              ...f.classificationCommand,
+              [key]: '0'.repeat(64),
+            }),
+          ),
+        ).toBeInstanceOf(HistoryClassificationConflictError)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.conversationId, f.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica serializa nonce e mantém recibo original com nova sessão e fatos alterados', async () => {
+      const f = await historicalClassificationFixture(),
+        results = await Promise.all([
+          f.classifier.classify(f.inspection, f.classificationCommand),
+          f.classifier.classify(f.inspection, f.classificationCommand),
+        ])
+      expect(results.map((row) => row.state).sort()).toEqual(['recorded', 'replayed'])
+      expect(results[0]?.classification).toEqual(results[1]?.classification)
+      const actor = { ...f.proof.request.actor, sessionId: randomUUID() },
+        renewed = rehashInspection({
+          ...f.inspection,
+          request: { actor, ids: [f.userId] },
+          operator: { ...f.proof, request: { actor, action: 'manage' }, userVersion: 3 },
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        })
+      await current()
+        .db.update(teacherThreads)
+        .set({ title: 'Fonte editada após decisão' })
+        .where(eq(teacherThreads.id, f.id))
+      expect(await f.classifier.classify(renewed, f.classificationCommand)).toEqual({
+        state: 'replayed',
+        classification: results[0]?.classification,
+      })
+      expect(
+        await rejected(() =>
+          f.classifier.classify(renewed, {
+            ...f.classificationCommand,
+            reason: 'Outro motivo exige nova operação de revisão.',
+          }),
+        ),
+      ).toBeInstanceOf(HistoryClassificationConflictError)
+      const other = staffProof('manage'),
+        otherSource = {
+          ...renewed,
+          request: { actor: other.request.actor, ids: [f.userId] },
+          operator: { ...other, role: 'admin' as const },
+        }
+      expect(
+        await rejected(() => f.classifier.classify(otherSource, f.classificationCommand)),
+      ).toBeInstanceOf(HistoryClassificationConflictError)
+    })
+
+    test('classificação histórica exige cabeça global entre coortes e replay não desfaz substituição', async () => {
+      const f = await historicalClassificationFixture(),
+        first = await f.classifier.classify(f.inspection, f.classificationCommand)
+      await current()
+        .db.update(teacherThreads)
+        .set({ title: 'Nova revisão do histórico' })
+        .where(eq(teacherThreads.id, f.id))
+      const newPlan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        candidate = newPlan.candidates[0]
+      if (!candidate) throw new Error('Nova fonte ausente.')
+      const next: ClassifyConversationHistory = {
+        ...f.classificationCommand,
+        id: randomUUID(),
+        planId: newPlan.id,
+        expectedPlanHash: newPlan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        decision: { state: 'needs_review' },
+      }
+      expect(await rejected(() => f.classifier.classify(f.inspection, next))).toBeInstanceOf(
+        HistoryClassificationConflictError,
+      )
+      const accepted = await f.classifier.classify(f.inspection, {
+        ...next,
+        replaces: first.classification.id,
+      })
+      expect((await f.classifier.classify(f.inspection, f.classificationCommand)).state).toBe(
+        'replayed',
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toMatchObject([{ planId: newPlan.id, classificationId: accepted.classification.id }])
+    })
+
+    test('classificação histórica respeita perfil terminal e cerca do operador, sem adotar origem de outra identidade', async () => {
+      const f = await historicalClassificationFixture()
+      await current().db.insert(canonicalLearnerProfiles).values({
+        profileId: f.userId,
+        creatorAccountSnapshotId: f.creator,
+        createdAt: clock(),
+        deletedAt: clock(),
+      })
+      expect(
+        await rejected(() => f.classifier.classify(f.inspection, f.classificationCommand)),
+      ).toBeInstanceOf(LearnerProfileConflictError)
+      await current()
+        .db.delete(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      await current()
+        .db.insert(canonicalLearnerProfiles)
+        .values({ profileId: f.userId, creatorAccountSnapshotId: randomUUID(), createdAt: clock() })
+      expect(
+        await rejected(() => f.classifier.classify(f.inspection, f.classificationCommand)),
+      ).toBeInstanceOf(LearnerProfileConflictError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+      expect(
+        await rejected(() => f.classifier.classify(f.inspection, f.classificationCommand)),
+      ).toBeInstanceOf(ForbiddenError)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.conversationId, f.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica recusa contexto vazio incompatível com o destino', async () => {
+      const f = await historicalClassificationFixture()
+      await current()
+        .db.update(teacherThreads)
+        .set({ contextType: 'pinta_recovery', contextRef: '' })
+        .where(eq(teacherThreads.id, f.id))
+      const plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        candidate = plan.candidates[0]
+      if (!candidate) throw new Error('Fonte ausente.')
+      const failure = await rejectedOrNull(() =>
+        f.classifier.classify(f.inspection, {
+          ...f.classificationCommand,
+          planId: plan.id,
+          expectedPlanHash: plan.sourceHash,
+          expectedSourceHash: candidate.sourceHash,
+        }),
+      )
+      expect(failure).toBeInstanceOf(HistoryClassificationReviewRequiredError)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica desfaz tudo quando a fonte muda durante INSERT', async () => {
+      const f = await historicalClassificationFixture(),
+        locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      await current().db.execute(
+        sql`create function members.test_block_history_decision() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:history-decision',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_block_history_decision before insert on members.conversation_history_classifications for each row execute function members.test_block_history_decision()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:history-decision',0))`,
+        )
+        locked.resolve()
+        await release.promise
+      })
+      await locked.promise
+      const pending = rejectedOrNull(() =>
+        f.classifier.classify(f.inspection, f.classificationCommand),
+      )
+      try {
+        await waitForDatabaseWait()
+        await current()
+          .db.update(teacherThreads)
+          .set({ title: 'Fonte alterada durante aprovação' })
+          .where(eq(teacherThreads.id, f.id))
+        release.resolve()
+        expect(await pending).toBeInstanceOf(HistoryClassificationConflictError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_block_history_decision on members.conversation_history_classifications`,
+        )
+        await current().db.execute(sql`drop function members.test_block_history_decision()`)
+      }
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.id, f.classificationCommand.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica conserva prazo e comando capturados durante espera SQL', async () => {
+      const f = await historicalClassificationFixture(),
+        locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      let time = base
+      const classifier = new DrizzleConversationHistoryClassificationRepository(
+        current().db,
+        () => new Date(time),
+      )
+      await current().db.execute(
+        sql`create function members.test_expire_history_decision() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:history-expiration',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_expire_history_decision before insert on members.conversation_history_classifications for each row execute function members.test_expire_history_decision()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:history-expiration',0))`,
+        )
+        locked.resolve()
+        await release.promise
+      })
+      await locked.promise
+      const pending = rejectedOrNull(() =>
+        classifier.classify(f.inspection, f.classificationCommand),
+      )
+      try {
+        await waitForDatabaseWait()
+        time = base + 2000
+        const mutable = f.inspection.operator as ResolvedStaffConversationAuthorization
+        mutable.validUntil = new Date(base + 4000).toISOString()
+        f.classificationCommand.reason = 'Motivo alterado durante a operação em andamento.'
+        release.resolve()
+        expect(await pending).toBeInstanceOf(HistoryIdentitySourceUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_expire_history_decision on members.conversation_history_classifications`,
+        )
+        await current().db.execute(sql`drop function members.test_expire_history_decision()`)
+      }
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.id, f.classificationCommand.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica não aprova conta adulta removida ou origem legada de outra conta', async () => {
+      const f = await historicalClassificationFixture(),
+        record = f.inspection.records[0],
+        command: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          decision: {
+            state: 'classified',
+            basis: 'reviewed_personal_history',
+            subjectKind: 'adult_account',
+          },
+        }
+      if (!record?.account) throw new Error('Fonte adulta ausente.')
+      const marked = rehashInspection({
+        ...f.inspection,
+        records: [{ ...record, account: { ...record.account, removalMarked: true } }],
+      })
+      expect(
+        await rejected(() =>
+          f.classifier.classify(marked, { ...command, expectedIdentityHash: marked.snapshotHash }),
+        ),
+      ).toBeInstanceOf(HistoryClassificationReviewRequiredError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.userId, createdAt: clock() })
+      expect(await rejected(() => f.classifier.classify(f.inspection, command))).toBeInstanceOf(
+        HistoryClassificationReviewRequiredError,
+      )
+      await current()
+        .db.delete(accountDeletionFences)
+        .where(eq(accountDeletionFences.accountId, f.userId))
+      await current()
+        .db.update(teacherThreads)
+        .set({ accountId: randomUUID() })
+        .where(eq(teacherThreads.id, f.id))
+      const plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        candidate = plan.candidates[0]
+      if (!candidate) throw new Error('Fonte ausente.')
+      expect(
+        await rejected(() =>
+          f.classifier.classify(f.inspection, {
+            ...command,
+            planId: plan.id,
+            expectedPlanHash: plan.sourceHash,
+            expectedSourceHash: candidate.sourceHash,
+          }),
+        ),
+      ).toBeInstanceOf(HistoryClassificationReviewRequiredError)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.conversationId, f.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica exige reconciliação quando o ID já existe no destino e FK não aceita outra conversa', async () => {
+      const f = await historicalClassificationFixture()
+      await current().db.insert(learningConversations).values({
+        id: f.id,
+        subjectKind: 'adult_account',
+        subjectId: f.userId,
+        creatorAccountSnapshotId: f.userId,
+        audience: 'kids',
+        scopeKey: 'profile',
+        contextType: 'general',
+        contextRef: null,
+        workflowStatus: 'resolved',
+        lastMessageSequence: 0,
+        studentReadSequence: 0,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      try {
+        expect(
+          await rejected(() => f.classifier.classify(f.inspection, f.classificationCommand)),
+        ).toBeInstanceOf(HistoryClassificationConflictError)
+        expect(
+          await current()
+            .db.select()
+            .from(canonicalLearnerProfiles)
+            .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+        ).toHaveLength(0)
+      } finally {
+        await current().db.delete(learningConversations).where(eq(learningConversations.id, f.id))
+      }
+      const receipt = await f.classifier.classify(f.inspection, f.classificationCommand)
+      const wrongHead = await rejectedOrNull(() =>
+        current().db.insert(conversationHistoryClassificationHeads).values({
+          conversationId: randomUUID(),
+          planId: f.classificationCommand.planId,
+          classificationId: receipt.classification.id,
+        }),
+      )
+      expect(wrongHead === null).toBe(false)
+    })
+
+    test('classificação histórica não admite namespace parcial no CHECK', async () => {
+      const { id, userId, proof, command, repo } = await historicalCaptureFixture()
+      await repo.capture(proof, command)
+      const failure = await rejectedOrNull(() =>
+        current()
+          .db.insert(conversationHistoryClassifications)
+          .values({
+            id: randomUUID(),
+            planId: command.id,
+            conversationId: id,
+            sourceUserId: userId,
+            requestHash: 'a'.repeat(64),
+            planHash: 'a'.repeat(64),
+            sourceHash: 'a'.repeat(64),
+            identityHash: 'a'.repeat(64),
+            identityRecords: [{ id: userId, account: null, profile: null, creation: null }],
+            state: 'classified',
+            subjectKind: null,
+            creatorAccountSnapshotId: userId,
+            audience: 'kids',
+            scopeKey: 'profile',
+            reason: 'Revisão explícita da integridade do namespace.',
+            replacesId: null,
+            actorId: proof.request.actor.userId,
+            actorSessionSnapshotId: proof.request.actor.sessionId,
+            actorVersion: 0,
+            actorRole: 'admin',
+            authorityCheckedAt: clock(),
+            authorityValidUntil: new Date(base + 2000),
+            createdAt: clock(),
+          }),
+      )
+      expect(failure === null).toBe(false)
+    })
 
     test('captura histórica guarda coorte e hashes imutáveis sem classificar, copiar mensagens ou renovar fonte', async () => {
       const { id, userId, proof, command, repo } = await historicalCaptureFixture(),

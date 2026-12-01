@@ -165,6 +165,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_history_classification_prepared",
+          "migration": "0192_cooing_master_chief; official CLI; only two new tables",
+          "sql": "181pass/0fail/860asserts; 12 new scenarios",
+          "focused": "12pass/0fail/49asserts; service, source gateway and journal",
+          "redGreen": "Nullable namespace CHECK accepted partial identity; schema fixed and unpublished migration regenerated officially. Empty legacy context reference accepted; SQL eligibility fixed. Both reproduced before correction.",
+          "independentReview": "Confirmed empty context finding and correction; no other proven findings",
+          "scope": "Explicit reviewed namespace and real origin, minimal Auth evidence, immutable decisions with global conversation CAS across cohorts. Whole-command nonce and historical replay, source hash checked inside INSERT and after wait, deadline and atomic rollback including profile. No DI/routes, real classification, import, license or backup. Snapshot191 to192 preserves existing tables and other structures. Review-case reader, importer/freeze/drain/jobs/V2/UX/full cutover mandatory; P1-02 and021001 open. New commit remote qualification pending."
+        },
+        {
           "kind": "history_identity_source_consumer_prepared",
           "focused": "6pass/0fail/32asserts",
           "gatewayRegression": "37pass/0fail/99asserts; 3 files",

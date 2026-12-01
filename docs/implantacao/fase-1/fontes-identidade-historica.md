@@ -1,7 +1,8 @@
 # Fontes de identidade para revisão do histórico
 
 P1-02 em implementação. O produtor Auth privado está registrado e o consumidor
-Members está preparado, sem DI. Classificação e importação continuam pendentes.
+Members está preparado, sem DI. O ledger de classificação também está preparado;
+sua integração operacional e a importação continuam pendentes.
 
 `POST /auth/internal/learning-history-identities` recebe a conta/SID próprios do
 operador e de 1 a 200 UUIDs únicos. Confere sessão regular, senha definida, papel
@@ -47,7 +48,8 @@ conta/perfil. Inconsistência de contrato/hash, relógio ou prazo retorna
 operacionais. Gateway novo6/32 e regressão de três gateways37/99 passaram;
 revisão independente sem novos achados. Sem DDL ou nova rota de consumidor.
 
-O ledger de classificação registrará evidência e decisão explícitas por item, conservando
+O ledger de classificação registra evidência e decisão explícitas por item, conservando
 conflitos e casos insuficientes em revisão. O snapshot atual não recria prova
 original que já tenha desaparecido. Sem classificação automática, aplicação
-real ou fechamento da P1-02/021001 por este componente.
+real ou fechamento da P1-02/021001 por este componente. Regras, provas e limites
+em [classificacao-conversas.md](classificacao-conversas.md).

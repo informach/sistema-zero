@@ -2,6 +2,20 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: ledger de classificação preparado, sem DI.**
+0192_cooing_master_chief oficial cria só decisões/cabeça global. Fonte Auth real
+antes do SQL, revisão explícita ou needs_review, origem real e datasµs, CAS entre
+coortes. Nonce completo preserva ACK histórico sem restaurar cabeça. Hash no
+INSERT e pósespera, janela até final, rollback inclui perfil. Sem licença/import.
+CHECK NULL e contexto vazio reproduzidos/corrigidos; SQL181/860 e foco12/49,
+review independente confirmou contexto e sem outro achado. Snapshot191→192:
+2tabelas novas, existentes intactas. Sem DI/rota/dado operacional. Próximo:
+leitura administrativa do caso e importador/backup/freeze/drain, depois demais
+consumidores/efeitos/licença/V2/UX/corte; P102/021001 abertos. Tipos/SQL/SSH240875
+aprovados46622793750/46622793751/46622793818; globalcancelado46622793740.
+Auth novo READY ainda não confirmado. P104 outra frente registrou conclusão
+ce281d376, incorporadaff; WIP Gateway/prefs/provider LOCAL preservado.
+
 **P1-04 concluída na frente própria (01/12).** Provas, revisões e limites em
 docs/implantacao/fase-1/catalogo-cotacoes.md e na entrada P1-04 do execucao.json. A P1-05 recebe:
 cotação com cobertura (vinda do AccessDecision da P1-03), claim com cobertura medida na hora,

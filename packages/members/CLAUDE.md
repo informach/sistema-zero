@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: classificação histórica preparada (01/12/2026, sem DI)
+
+0192_cooing_master_chief oficial cria só decisões/cabeça global por conversa.
+Serviço captura comando/ator antes da rede; Auth real fornece fatos/operador.
+Escolha explícita de namespace; needs_review sem identidade. Origem infantil
+real concorda com intenção quando presente, nunca guardião/pagador. CAS global
+entre coortes, nonce completo com replay histórico sem restaurar cabeça. INSERT
+SELECT confere fonte e outra instrução reconfere após espera; prazo/CAS/fonte
+desfazem decisão/cabeça/perfil. Sem licença/importação. CHECK nullable e contexto
+vazio corrigidos com RED/GREEN; SQL181/860, foco12/49, review independente sem
+outros achados. Snapshot191→192 só2tabelas novas. Sem DI/rota/apply real. Leitura
+do caso/importador/backup/jobs/V2/UX/cutover continuam obrigatórios; P102/021001
+abertos, journalprodgateP120 separado. Guia classificacao-conversas.md.
+
 ## P1-02: consumidor de fontes históricas preparado (01/12/2026, sem DI)
 
 HistoryIdentitySourceHttpGateway consulta Auth privado por operação e correlaciona

@@ -25,7 +25,7 @@ export type HistoryIdentityInspectionRequest = z.infer<
   typeof HistoryIdentityInspectionRequestSchema
 >
 
-const HistoryIdentityRecordSchema = z
+export const HistoryIdentityRecordSchema = z
   .strictObject({
     id: IdentityUuidSchema,
     account: z
@@ -63,7 +63,7 @@ const HistoryIdentityRecordSchema = z
     )
       ctx.addIssue({ code: 'custom', message: 'Fontes de outra identidade.' })
   })
-const RecordsSchema = z.array(HistoryIdentityRecordSchema).min(1).max(200)
+export const HistoryIdentityRecordsSchema = z.array(HistoryIdentityRecordSchema).min(1).max(200)
 export type HistoryIdentityRecord = z.infer<typeof HistoryIdentityRecordSchema>
 
 /** Facts for explicit historical review. Presence, absence and coexistence are not classification or authority. */
@@ -71,7 +71,7 @@ export const HistoryIdentityInspectionSchema = z
   .strictObject({
     request: HistoryIdentityInspectionRequestSchema,
     operator: ResolvedStaffConversationAuthorizationSchema.readonly(),
-    records: RecordsSchema,
+    records: HistoryIdentityRecordsSchema,
     snapshotHash: Sha256Schema,
   })
   .superRefine((value, ctx) => {
@@ -91,5 +91,5 @@ export type HistoryIdentityInspection = z.infer<typeof HistoryIdentityInspection
 
 /** Fixed schema/key order and exact SQL timestamp strings; no Date conversion or source resolution. */
 export function canonicalHistoryIdentityRecords(input: unknown): string {
-  return JSON.stringify(RecordsSchema.parse(input))
+  return JSON.stringify(HistoryIdentityRecordsSchema.parse(input))
 }

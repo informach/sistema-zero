@@ -1,5 +1,5 @@
 import { ForbiddenError } from '@sistemazero/core/http'
-import { TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
+import { IdentityUuidSchema, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
 import { eq, sql } from 'drizzle-orm'
 import {
@@ -23,6 +23,7 @@ export async function withConversationHistoryAuthority<T>(
     authority: Readonly<ResolvedStaffConversationAuthorization>,
     at: Date,
   ) => Promise<T>,
+  additionalAccountIds: readonly string[] = [],
 ): Promise<T> {
   const current = captureStaffConversationWindow(input, 'manage', clock),
     actor = current.authorization.request.actor.userId,
@@ -36,9 +37,15 @@ export async function withConversationHistoryAuthority<T>(
         await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true)`)
         await tx.execute(sql`set local time zone 'UTC'`)
         if (write)
-          await tx.execute(
-            sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${actor}`},0))`,
-          )
+          for (const id of [
+            ...new Set([
+              actor,
+              ...additionalAccountIds.map((value) => IdentityUuidSchema.parse(value)),
+            ]),
+          ].sort())
+            await tx.execute(
+              sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${id}`},0))`,
+            )
         const [fence] = await tx
           .select({ id: accountDeletionFences.accountId })
           .from(accountDeletionFences)
