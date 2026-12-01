@@ -25,8 +25,10 @@ import {
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { canonicalHistoryIdentityRecords } from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
+import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staff'
 import { and, eq, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -40,9 +42,11 @@ import { GuardianService } from '../../src/application/guardians/guardian.servic
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
+import { InspectHistoryIdentitiesService } from '../../src/application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
+import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
 import { LearnerProfileDetailsService } from '../../src/application/profiles/learner-profile-details.service'
 import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
@@ -70,6 +74,7 @@ import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/dr
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
+import { DrizzleHistoryIdentityInspectionRepository } from '../../src/infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
@@ -88,6 +93,7 @@ import {
   guardianAuthorities,
   guardianInvitations,
   profileConsentDecisions,
+  profileCreationIntents,
   profileDetailsOperations,
   profileGuardians,
   profiles,
@@ -101,6 +107,7 @@ import {
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffConversationAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation-authority.repository'
+import { DrizzleStaffRecipientDirectoryRepository } from '../../src/infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
@@ -110,11 +117,13 @@ import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
+import { historyIdentityInspectionRoutes } from '../../src/interfaces/http/routes/history-identity-inspection.routes'
 import { learnerProfileDetailsRoutes } from '../../src/interfaces/http/routes/learner-profile-details.routes'
 import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
 import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/parent-profile-details.routes'
 import { resolveParentGatewaySession } from '../../src/interfaces/http/routes/parent-session'
 import { staffConversationAuthorityRoutes } from '../../src/interfaces/http/routes/staff-conversation-authority.routes'
+import { staffRecipientDirectoryRoutes } from '../../src/interfaces/http/routes/staff-recipient-directory.routes'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -254,6 +263,578 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       })
     return { actor: { userId, sessionId }, action: 'read' as const }
   }
+
+  async function historicalIdentityInspector() {
+    const staff = await staffConversationFixture()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, staff.actor.userId))
+    return {
+      actor: staff.actor,
+      repo: new DrizzleHistoryIdentityInspectionRepository(current().db, () => now),
+    }
+  }
+
+  test('diretório atual da equipe conserva criança com criador bloqueado e guardião B, sem assumir origem ou mostrar nome privado', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      staff = await staffConversationFixture(),
+      repo = new DrizzleStaffRecipientDirectoryRepository(current().db, () => now)
+    await current()
+      .db.update(users)
+      .set({ status: 'blocked' })
+      .where(eq(users.id, home.principalId))
+    await current()
+      .db.update(profiles)
+      .set({ name: 'Nome privado que nunca vira apelido', publicNickname: null })
+      .where(eq(profiles.id, home.profileId))
+    const result = await repo.read({
+      actor: staff.actor,
+      query: { kind: 'select', profileIds: [home.profileId] },
+    })
+    expect(result).toMatchObject({
+      operator: { request: staff, role: 'staff' },
+      records: [
+        {
+          profileId: home.profileId,
+          profile: {
+            creatorAccountSnapshotId: home.principalId,
+            displayName: 'Criador(a)',
+            status: 'active',
+            admissionState: 'ready',
+            custody: { kind: 'family_account', familyId: home.family.id },
+            familyState: 'active',
+          },
+        },
+      ],
+      page: { total: 1, nextCursor: null },
+    })
+    expect(result.records[0]?.profile?.creatorAccountSnapshotId).not.toBe(guest.userId)
+    for (const secret of [
+      'Nome privado',
+      'birthDate',
+      'email',
+      'phone',
+      'principalUserId',
+      'guardians',
+    ])
+      expect(JSON.stringify(result.records).includes(secret)).toBe(false)
+    expect(result.snapshotHash).toBe(sha256Hex(canonicalStaffRecipientDirectorySnapshot(result)))
+  })
+
+  test('diretório atual da equipe preserva criador histórico ausente, perfil e conta UUIDigual, ordem e ausência explícita', async () => {
+    const staff = await staffConversationFixture(),
+      parent = await newUser(),
+      shared = await newUser(),
+      absentCreator = randomUUID(),
+      missing = randomUUID(),
+      repo = new DrizzleStaffRecipientDirectoryRepository(current().db, () => now)
+    await legacyProfile(absentCreator, shared)
+    const other = await legacyProfile(parent),
+      exact = '2026-11-29T12:00:00.123456Z'
+    await current()
+      .sql`update auth.profiles set created_at=${exact},public_nickname='Inventor(a)' where id=${shared}`
+    const result = await repo.read({
+      actor: staff.actor,
+      query: { kind: 'select', profileIds: [missing, shared, other] },
+    })
+    expect(result.records.map((row) => row.profileId)).toEqual([missing, shared, other])
+    expect(result.records[0]).toEqual({ profileId: missing, profile: null })
+    expect(result.records[1]?.profile).toMatchObject({
+      profileId: shared,
+      creatorAccountSnapshotId: absentCreator,
+      createdAt: exact,
+      displayName: 'Inventor(a)',
+      custody: null,
+      familyState: null,
+    })
+    expect(result.page).toEqual({ total: 2, nextCursor: null })
+    expect(JSON.stringify(result.records).includes('accountEmail')).toBe(false)
+  })
+
+  test('diretório atual da equipe busca literal por nome com cursorUUID e totais antes da página sem listar arquivados', async () => {
+    const staff = await staffConversationFixture(),
+      parent = await newUser(),
+      needle = `directory-${randomUUID()}`,
+      ids: string[] = [],
+      repo = new DrizzleStaffRecipientDirectoryRepository(current().db, () => now)
+    for (let i = 0; i < 4; i++) {
+      const id = await legacyProfile(parent)
+      ids.push(id)
+      await current()
+        .db.update(profiles)
+        .set({
+          name: i < 2 ? `${needle}%_ ${i}` : i === 2 ? `${needle}ab` : `${needle}%_ arquivado`,
+          status: i === 3 ? 'archived' : 'active',
+          admissionState: i === 1 ? 'pending' : 'ready',
+        })
+        .where(eq(profiles.id, id))
+    }
+    const first = await repo.read({
+        actor: staff.actor,
+        query: { kind: 'search', q: `${needle}%_`, after: null, limit: 1 },
+      }),
+      ordered = ids.slice(0, 2).sort()
+    expect(first.records.map((row) => row.profileId)).toEqual(ordered.slice(0, 1))
+    expect(first.page).toEqual({ total: 2, nextCursor: ordered[0] })
+    const second = await repo.read({
+      actor: staff.actor,
+      query: {
+        kind: 'search',
+        q: `${needle}%_`.toUpperCase(),
+        after: first.page.nextCursor,
+        limit: 1,
+      },
+    })
+    expect(second.records.map((row) => row.profileId)).toEqual(ordered.slice(1))
+    expect(second.page).toEqual({ total: 2, nextCursor: null })
+    const pending = await repo.read({
+      actor: staff.actor,
+      query: { kind: 'select', profileIds: ids },
+    })
+    expect(pending.records[1]?.profile?.admissionState).toBe('pending')
+    expect(pending.records[3]?.profile?.status).toBe('archived')
+    expect(pending.records.every((row) => row.profile?.displayName === 'Criador(a)')).toBe(true)
+  })
+
+  test('diretório atual da equipe conserva custódias explícitas e não regulariza cadastroNULL no GET', async () => {
+    const staff = await staffConversationFixture(),
+      parent = await newUser(),
+      legacy = await legacyProfile(parent),
+      provisional = await legacyProfile(parent),
+      recovery = await legacyProfile(parent),
+      institutionId = randomUUID(),
+      registrationId = randomUUID(),
+      caseId = randomUUID(),
+      repo = new DrizzleStaffRecipientDirectoryRepository(current().db, () => now)
+    await current()
+      .db.update(profiles)
+      .set({
+        custodyKind: 'institutional_provisional',
+        custodyInstitutionId: institutionId,
+        custodyRegistrationId: registrationId,
+      })
+      .where(eq(profiles.id, provisional))
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: 'recovery_pending', recoveryCaseId: caseId })
+      .where(eq(profiles.id, recovery))
+    const before = await current().db.select().from(profiles).where(eq(profiles.id, legacy)),
+      result = await repo.read({
+        actor: staff.actor,
+        query: { kind: 'select', profileIds: [legacy, provisional, recovery] },
+      })
+    expect(result.records[0]?.profile).toMatchObject({ custody: null, familyState: null })
+    expect(result.records[1]?.profile?.custody).toEqual({
+      kind: 'institutional_provisional',
+      institutionId,
+      registrationId,
+    })
+    expect(result.records[2]?.profile?.custody).toEqual({
+      kind: 'recovery_pending',
+      recoveryCaseId: caseId,
+    })
+    expect(await current().db.select().from(profiles).where(eq(profiles.id, legacy))).toEqual(
+      before,
+    )
+  })
+
+  test('diretório atual da equipe exige SID próprio regular, papel atual, conta ativa e ausência de remoção', async () => {
+    const staff = await staffConversationFixture(),
+      other = await staffConversationFixture(),
+      request = {
+        actor: staff.actor,
+        query: { kind: 'select' as const, profileIds: [randomUUID()] },
+      },
+      repo = new DrizzleStaffRecipientDirectoryRepository(current().db, () => now)
+    expect(
+      await rejectionOf(() =>
+        repo.read({ ...request, actor: { ...staff.actor, sessionId: other.actor.sessionId } }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    for (const change of [
+      { role: 'customer' },
+      { status: 'suspended' },
+      { passwordSetAt: null },
+    ] satisfies Array<Partial<typeof users.$inferInsert>>) {
+      await current()
+        .db.update(users)
+        .set({ role: 'staff', status: 'active', passwordSetAt: now, ...change })
+        .where(eq(users.id, staff.actor.userId))
+      expect(await rejectionOf(() => repo.read(request))).toBeInstanceOf(ForbiddenError)
+    }
+    await current()
+      .db.update(users)
+      .set({ role: 'staff', status: 'active', passwordSetAt: now, version: 7 })
+      .where(eq(users.id, staff.actor.userId))
+    expect((await repo.read(request)).operator.userVersion).toBe(7)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ impersonatorUserId: other.actor.userId })
+      .where(eq(refreshTokenFamilies.id, staff.actor.sessionId))
+    expect(await rejectionOf(() => repo.read(request))).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({
+        impersonatorUserId: null,
+        kidsContext: {
+          kind: 'parent',
+          sessionId: staff.actor.sessionId,
+          authenticatedAt: Math.floor(now.getTime() / 1000),
+        },
+      })
+      .where(eq(refreshTokenFamilies.id, staff.actor.sessionId))
+    expect(await rejectionOf(() => repo.read(request))).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ kidsContext: null })
+      .where(eq(refreshTokenFamilies.id, staff.actor.sessionId))
+    await current()
+      .db.insert(accountDeletionPreparations)
+      .values({ userId: staff.actor.userId, profileIds: [] })
+    expect(await rejectionOf(() => repo.read(request))).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('diretório atual da equipe mantém prazo até projeção e timeout reduzido ao vencimento real da sessão', async () => {
+    const staff = await staffConversationFixture(),
+      request = {
+        actor: staff.actor,
+        query: { kind: 'select' as const, profileIds: [randomUUID()] },
+      }
+    for (const end of [now.getTime() + 2000, now.getTime() - 1, Number.NaN]) {
+      let calls = 0
+      const repo = new DrizzleStaffRecipientDirectoryRepository(
+        current().db,
+        () => new Date(++calls < 4 ? now.getTime() : end),
+      )
+      expect(await rejectionOf(() => repo.read(request))).toMatchObject({
+        code: 'STAFF_AUTHORITY_UNAVAILABLE',
+      })
+    }
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: new Date(now.getTime() + 250) })
+      .where(eq(refreshTokenFamilies.id, staff.actor.sessionId))
+    const entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      holder = current().db.transaction(async (tx) => {
+        await tx.execute(sql`lock table auth.profiles in access exclusive mode`)
+        entered.resolve()
+        await release.promise
+      })
+    await entered.promise
+    try {
+      expect(
+        await rejectionOf(() =>
+          new DrizzleStaffRecipientDirectoryRepository(current().db, () => now).read(request),
+        ),
+      ).toMatchObject({ code: 'STAFF_AUTHORITY_UNAVAILABLE' })
+    } finally {
+      release.resolve()
+      await holder
+    }
+  })
+
+  test('diretório atual da equipe usa rota privada real, token obrigatório e nenhum Bearer ou header de usuário', async () => {
+    const staff = await staffConversationFixture(),
+      request = { actor: staff.actor, query: { kind: 'select', profileIds: [randomUUID()] } },
+      service = new ReadStaffRecipientDirectoryService(
+        new DrizzleStaffRecipientDirectoryRepository(current().db, () => now),
+      ),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          staffRecipientDirectoryRoutes({
+            service,
+            internalToken: 'recipient-directory-test-token',
+          }),
+        ),
+      url = 'http://localhost/auth/internal/staff-recipient-directory',
+      headers = {
+        'content-type': 'application/json',
+        'x-internal-token': 'recipient-directory-test-token',
+      }
+    for (const supplied of [
+      { 'content-type': 'application/json' },
+      { ...headers, authorization: 'Bearer browser' },
+      { ...headers, 'x-auth-user-id': staff.actor.userId },
+    ])
+      expect(
+        (
+          await app.handle(
+            new Request(url, { method: 'POST', headers: supplied, body: JSON.stringify(request) }),
+          )
+        ).status,
+      ).toBe(401)
+    const accepted = await app.handle(
+      new Request(url, { method: 'POST', headers, body: JSON.stringify(request) }),
+    )
+    expect(accepted.status).toBe(200)
+    expect(accepted.headers.get('cache-control')).toBe('private, no-store')
+    expect(await accepted.json()).toMatchObject({
+      records: [{ profileId: request.query.profileIds[0], profile: null }],
+      page: { total: 0, nextCursor: null },
+    })
+    expect(
+      (
+        await app.handle(
+          new Request(url, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ ...request, privileged: true }),
+          }),
+        )
+      ).status,
+    ).toBe(400)
+    const unconfigured = new Elysia()
+      .onError(({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+      .use(staffRecipientDirectoryRoutes({ service, internalToken: undefined }))
+    expect(
+      (
+        await unconfigured.handle(
+          new Request(url, { method: 'POST', headers, body: JSON.stringify(request) }),
+        )
+      ).status,
+    ).toBe(401)
+  })
+
+  test('fontes históricas conservam conta e perfil com UUID igual, origem A apesar do guardião B, ausência e microssegundos', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      shared = await newUser(),
+      missing = randomUUID(),
+      inspector = await historicalIdentityInspector()
+    await legacyProfile(home.principalId, shared)
+    await current()
+      .sql`update auth.profiles set created_at='2026-11-29T12:00:00.123456Z' where id=${shared}`
+    const request = { actor: inspector.actor, ids: [shared, home.profileId, missing] },
+      result = await inspector.repo.inspect(request),
+      [both, child, absent] = result.records
+    expect(result.request).toEqual(request)
+    expect(both).toMatchObject({
+      id: shared,
+      account: { id: shared },
+      profile: {
+        id: shared,
+        recordCreatorAccountId: home.principalId,
+        createdAt: '2026-11-29T12:00:00.123456Z',
+      },
+      creation: null,
+    })
+    expect(child).toMatchObject({
+      id: home.profileId,
+      account: null,
+      profile: { recordCreatorAccountId: home.principalId },
+    })
+    expect(absent).toEqual({ id: missing, account: null, profile: null, creation: null })
+    expect(result.snapshotHash).toBe(sha256Hex(canonicalHistoryIdentityRecords(result.records)))
+    expect(JSON.stringify(result.records)).not.toContain(guest.userId)
+    for (const privateField of ['email', 'birthDate', 'passwordHash', 'name', 'phone'])
+      expect(JSON.stringify(result)).not.toContain(`"${privateField}"`)
+    await current()
+      .sql`update auth.profiles set created_at='2026-11-29T12:00:00.123457Z' where id=${shared}`
+    expect((await inspector.repo.inspect(request)).snapshotHash).not.toBe(result.snapshotHash)
+  })
+
+  test('fontes históricas mostram pedido original e divergência do cadastro sem escolher criador ou guardião atual', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      inspector = await historicalIdentityInspector(),
+      [guardian] = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+    if (!guardian) throw new Error('Guarda histórica da fixture ausente.')
+    const requestId = randomUUID()
+    await current()
+      .db.insert(profileCreationIntents)
+      .values({
+        profileId: home.profileId,
+        userId: home.principalId,
+        requestId,
+        requestHash: 'a'.repeat(64),
+        familyId: home.family.id,
+        familyVersion: home.family.version,
+        authorityRef: guardian.authorityDecisionRef,
+        sourceKind: 'legacy',
+        sourceId: randomUUID(),
+        sourceVersion: 1,
+        allocationId: randomUUID(),
+        reservationOperationId: randomUUID(),
+        createdAt: now,
+      })
+    const request = { actor: inspector.actor, ids: [home.profileId] },
+      first = await inspector.repo.inspect(request)
+    expect(first.records[0]?.creation).toMatchObject({
+      profileId: home.profileId,
+      creatorAccountId: home.principalId,
+      requestId,
+    })
+    await current()
+      .db.update(profiles)
+      .set({ accountUserId: guest.userId })
+      .where(eq(profiles.id, home.profileId))
+    const changed = await inspector.repo.inspect(request)
+    expect(changed.records[0]).toMatchObject({
+      profile: { recordCreatorAccountId: guest.userId },
+      creation: { creatorAccountId: home.principalId },
+    })
+    expect(changed.snapshotHash).not.toBe(first.snapshotHash)
+    const [original] = await current()
+      .db.select()
+      .from(profileCreationIntents)
+      .where(eq(profileCreationIntents.profileId, home.profileId))
+    expect(original?.userId).toBe(home.principalId)
+  })
+
+  test('fontes históricas mostram marca de remoção no alvo e exigem sessão administrativa atual no operador', async () => {
+    const inspector = await historicalIdentityInspector(),
+      target = await newUser(),
+      request = { actor: inspector.actor, ids: [target] }
+    await current()
+      .db.insert(accountDeletionPreparations)
+      .values({ userId: target, profileIds: [] })
+    expect((await inspector.repo.inspect(request)).records[0]?.account?.removalMarked).toBe(true)
+    for (const role of ['staff', 'customer'] as const) {
+      await current().db.update(users).set({ role }).where(eq(users.id, inspector.actor.userId))
+      expect(await rejectionOf(() => inspector.repo.inspect(request))).toBeInstanceOf(
+        ForbiddenError,
+      )
+    }
+    await current()
+      .db.update(users)
+      .set({ role: 'superadmin' })
+      .where(eq(users.id, inspector.actor.userId))
+    expect((await inspector.repo.inspect(request)).operator.role).toBe('superadmin')
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
+    expect(await rejectionOf(() => inspector.repo.inspect(request))).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({
+        revokedAt: null,
+        kidsContext: {
+          kind: 'parent',
+          sessionId: inspector.actor.sessionId,
+          authenticatedAt: Math.floor(now.getTime() / 1000),
+        },
+      })
+      .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
+    expect(await rejectionOf(() => inspector.repo.inspect(request))).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ kidsContext: null, impersonatorUserId: target })
+      .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
+    expect(await rejectionOf(() => inspector.repo.inspect(request))).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('fontes históricas têm rota privada real, sem Bearer, headers de usuário ou dados privados', async () => {
+    const inspector = await historicalIdentityInspector(),
+      request = { actor: inspector.actor, ids: [randomUUID()] },
+      service = new InspectHistoryIdentitiesService(inspector.repo),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          historyIdentityInspectionRoutes({
+            service,
+            internalToken: 'history-inspection-test-token',
+          }),
+        ),
+      url = 'http://localhost/auth/internal/learning-history-identities',
+      headers = {
+        'content-type': 'application/json',
+        'x-internal-token': 'history-inspection-test-token',
+      }
+    for (const supplied of [
+      { 'content-type': 'application/json' },
+      { ...headers, authorization: 'Bearer browser' },
+      { ...headers, 'x-auth-user-id': inspector.actor.userId },
+    ])
+      expect(
+        (
+          await app.handle(
+            new Request(url, { method: 'POST', headers: supplied, body: JSON.stringify(request) }),
+          )
+        ).status,
+      ).toBe(401)
+    const accepted = await app.handle(
+      new Request(url, { method: 'POST', headers, body: JSON.stringify(request) }),
+    )
+    expect(accepted.status).toBe(200)
+    expect(accepted.headers.get('cache-control')).toBe('private, no-store')
+    expect(await accepted.json()).toMatchObject({
+      request,
+      records: [{ id: request.ids[0], account: null, profile: null, creation: null }],
+    })
+    const invalid = await app.handle(
+      new Request(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ ...request, privileged: true }),
+      }),
+    )
+    expect(invalid.status).toBe(400)
+  })
+
+  test('fontes históricas não devolvem consulta após prazo, relógio inválido ou espera SQL maior que a sessão real', async () => {
+    const inspector = await historicalIdentityInspector(),
+      request = { actor: inspector.actor, ids: [randomUUID()] }
+    for (const end of [now.getTime() + 2000, now.getTime() - 1, Number.NaN]) {
+      let calls = 0
+      const delayed = new DrizzleHistoryIdentityInspectionRepository(
+        current().db,
+        () => new Date(++calls < 5 ? now.getTime() : end),
+      )
+      expect(await rejectionOf(() => delayed.inspect(request))).toMatchObject({
+        code: 'STAFF_AUTHORITY_UNAVAILABLE',
+      })
+    }
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: new Date(now.getTime() + 250) })
+      .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
+    const locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      holder = current().sql.begin(async (tx) => {
+        await tx`lock table auth.profiles in access exclusive mode`
+        locked.resolve()
+        await release.promise
+      })
+    await locked.promise
+    const pending = rejectionOf(() => inspector.repo.inspect(request))
+    try {
+      expect(await pending).toMatchObject({ code: 'STAFF_AUTHORITY_UNAVAILABLE' })
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+  })
 
   test('autoridade de equipe lê papel e sessão atuais, sem promover cliente ou aceitar SID alheio', async () => {
     const request = await staffConversationFixture(),

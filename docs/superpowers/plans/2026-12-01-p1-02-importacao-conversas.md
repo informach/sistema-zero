@@ -56,20 +56,29 @@ persistente. Não usar essa prévia como coorte aprovada ou prova de classifica�
 
 Captura preparada:0191_clever_sentinels oficial, somente2tabelas+FKnova. Não
 classifica ou copia payloads. SQL169/807, foco9/54, journal3/3, review limpo.
-- [ ] Registrar evidência de cada decisão por conversa: sujeito real, origem,
+- [x] Registrar evidência de cada decisão por conversa: sujeito real, origem,
   escopo e referência/hash da prova, revisão e operador atual. Conferir perfil
   canônico existente para crianças, sem criar pelo GET ou preencher com guardião.
-- [ ] Casos de origem NULL ou UUID compartilhado exigem evidência explícita;
+- [x] Casos de origem NULL ou UUID compartilhado exigem evidência explícita;
   ausência/conflito mantém item pendente e bloqueia importação/reconciliação.
+
+Ledger preparado em50e7f3580, sem DI/aplicação real:0192 oficial, SQL181/860,
+review com contexto vazio corrigido. Leitura do caso preparada em unidade própria,
+SQL186/887 e serviço2/6, sem efeito de GET. A integração operacional da unidade2
+e toda a unidade3 permanecem abertas.
 
 ## 3. Importação e reconciliação
 
-- [ ] Sob freeze/drain e locks da fonte/destino, conferir hash antes de copiar.
+- [x] Sob freeze/drain e locks da fonte/destino, conferir hash antes de copiar.
   Preservar IDs e timestamps por INSERT SELECT SQL; seq por `(created_at,id)`.
-- [ ] Converter watermark temporal histórico pela semântica original, conservar
+- [x] Converter watermark temporal histórico pela semântica original, conservar
   fonte auditável e não inventar distinção que o modelo antigo não registrava.
-- [ ] Operação e checkpoint atômicos por item; reenvio só aceita mesmo resultado.
+- [x] Operação e checkpoint atômicos por item; reenvio só aceita mesmo resultado.
   Erro/fonte alterada/destino existente divergente não sobrescrevem nada.
+
+Preparação privada em196_wet_machine_man, SQL223/1060/foco16/77, review0291/1
+resolvido. Backup/freeze em unidades próprias; sem DI/aplicação operacional. A
+reconciliação e os ensaios integrados/remoção V2 abaixo continuam abertos.
 - [ ] Comparar contagens, conteúdo, órfãos e coorte inteira antes de reconciliar;
   novos writers só depois do corte conjunto e confirmação do produtor Auth.
 - [ ] Ensaiar interrupção/retomada, origem ausente, conflitos, microssegundos,

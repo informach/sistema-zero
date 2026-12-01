@@ -26,6 +26,7 @@ import {
   kidsJourneyRevisions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
+import { seedLegacyConversationControlFixture } from './conversation-control-fixture'
 import {
   kidsJourneyTestTarget,
   OwnedKidsJourneyTestWork,
@@ -129,6 +130,7 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
       { name: string }[]
     >`select format('%I.%I', schemaname, tablename) as name from pg_tables where schemaname = 'members'`
     await conn.sql.unsafe(`truncate table ${tables.map((table) => table.name).join(', ')} cascade`)
+    await seedLegacyConversationControlFixture(conn)
   }
 
   /** No relation-file recreation/fsync per case. Reset every reused singleton/cohort/catalog/award state. */

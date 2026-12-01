@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: diretório atual de destinatários (01/12/2026)
+
+Novo POST privado staff-recipient-directory, DIreal/tokenconfig obrigatório,
+semBearer/x-auth/no-store. Reusa sessão regular própriaTEAM_ROLE/read; snapshot
+RRreadonly e janela<=2s/reduzida àsessão/guardpósprojeção. Searchliteral1..100/
+cursorUUID/totaisantespágina, selectIDs únicos ordenados/ausência explícita.
+Fatosperfilsomente, semjoinusuáriocriador: origemcadastro preservada apósbloqueio/
+ausência, semassumirguardiãoB/principal. Display seguepublicNickname??Criador(a),
+nomeprivado sófiltro, sememail/DOB/telefone/financeiro. status/admission/custody
+NULLoureal/familyState eµsSQL sãofatos, nãoelegibilidade/licença/roteamento.
+Coredigestv1 records/page; consumidorMemberssemDI atéconfirmarprodutorimplantado.
+SQL202/973 foco7/45, HTTP136/530, Core/gateway26/133. Reviewindependente limpo;
+semDDL/migração/dadosreais. RemoçãoV2/fluxointeiroP102/021001 continuamabertos.
+Guia docs/implantacao/fase-1/destinatarios-atuais.md.
+
+## P1-02: inspeção mínima de identidade histórica (01/12/2026)
+
+Produtor privado learning-history-identities com DI real, token obrigatório,
+sem Bearer/x-auth/no-store. staff-session-state compartilha consulta real de
+SID/papel/status/pwd/remoção com staff-conversation-authority; novo leitor exige
+admin/superadmin. Sessão/fontes no mesmo readonlysnapshot, janela<=2s até depois
+da projeção; timeout da fonte reduzido à expiração real da sessão. Retorna porID
+account/profile/creation separados, ausências e criadores divergentes intactos;
+NÃO classifica namespace/posse/guarda. SQL UTC6µs e hash canônico dos fatos mínimos,
+sem nome/email/DOB/telefone/senha/financeiro. SQL195/928, foco10/63, HTTP135/524,
+Core18/45, review independente limpo. Sem DDL; consumidor/ledger/classificação
+pendentes. Guia fontes-identidade-historica.md; P102/021001 abertos.
+
 ## P1-02: sessão atual de equipe para recados (01/12/2026)
 
 Produtor privado staff-conversation-authority com DI real, token obrigatório,

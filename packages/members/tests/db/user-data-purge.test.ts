@@ -8,6 +8,7 @@ import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/
 import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzlePensaProjectRepository } from '../../src/infrastructure/persistence/drizzle/pensa-project.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
+import { seedLegacyConversationControlFixture } from './conversation-control-fixture'
 import {
   kidsJourneyTestTarget,
   OwnedKidsJourneyTestWork,
@@ -38,6 +39,7 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
         await conn.sql.unsafe(
           `truncate table ${tables.map((table) => table.name).join(', ')} cascade`,
         )
+        await seedLegacyConversationControlFixture(conn)
       }),
     60_000,
   )

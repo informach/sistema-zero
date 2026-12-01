@@ -9,7 +9,13 @@ import {
   type LearningAttemptView,
   type LearningBlockProgress,
 } from '@sistemazero/core/learning'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import {
+  canonicalHistoryIdentityRecords,
+  type HistoryIdentityInspection,
+  type HistoryIdentityRecord,
+  type LearningStorageContext,
+} from '@sistemazero/core/learning-identity'
+import { sha256Hex } from '@sistemazero/core/security'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
 import { and, eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
@@ -22,6 +28,26 @@ import { LearnerSectionProgressionService } from '../../src/application/learning
 import { LearnerStudioBindingService } from '../../src/application/learning/learner-studio-binding.service'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { generateSerial } from '../../src/domain/certificate/certificate'
+import {
+  type BackupConversationHistory,
+  ConversationHistoryBackupConflictError,
+} from '../../src/domain/conversations/conversation-history-backup'
+import type { ConversationHistoryCaseQuery } from '../../src/domain/conversations/conversation-history-case'
+import {
+  type ClassifyConversationHistory,
+  HistoryClassificationConflictError,
+  HistoryClassificationReviewRequiredError,
+} from '../../src/domain/conversations/conversation-history-classification'
+import {
+  ConversationHistoryImportConflictError,
+  type ImportConversationHistory,
+} from '../../src/domain/conversations/conversation-history-import'
+import {
+  ConversationSourceConflictError,
+  ConversationSourceUnavailableError,
+  type FreezeConversationSource,
+} from '../../src/domain/conversations/conversation-source-control'
+import { HistoryIdentitySourceUnavailableError } from '../../src/domain/conversations/history-identity-source'
 import type { LearningConversationPost } from '../../src/domain/conversations/learning-conversation'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
 import {
@@ -59,7 +85,20 @@ import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
 import { DrizzleConversationHistoryReader } from '../../src/infrastructure/persistence/drizzle/conversation-history.reader'
+import { DrizzleConversationHistoryBackupRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-backup.repository'
+import {
+  assertConversationHistoryBackupRetained,
+  readConversationHistoryBackup,
+} from '../../src/infrastructure/persistence/drizzle/conversation-history-backup-record'
+import { DrizzleConversationHistoryBackupRetention } from '../../src/infrastructure/persistence/drizzle/conversation-history-backup-retention.repository'
+import { DrizzleConversationHistoryCaseReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-case.reader'
+import { DrizzleConversationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-classification.repository'
+import { DrizzleConversationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-import.repository'
+import { conversationImportResultHash } from '../../src/infrastructure/persistence/drizzle/conversation-history-import-record'
 import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
+import { DrizzleConversationHistoryReconciliationReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-reconciliation.reader'
+import { readConversationHistoryTargetHash } from '../../src/infrastructure/persistence/drizzle/conversation-history-target'
+import { DrizzleConversationSourceControlRepository } from '../../src/infrastructure/persistence/drizzle/conversation-source-control.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
@@ -89,8 +128,14 @@ import {
   avatarConfigs,
   canonicalLearnerProfiles,
   certificatesIssued,
+  conversationHistoryBackups,
+  conversationHistoryClassificationHeads,
+  conversationHistoryClassifications,
+  conversationHistoryImports,
   conversationHistoryItems,
   conversationHistoryPlans,
+  conversationSourceControls,
+  conversationSourceOperations,
   courses,
   creations,
   galleryCopyAttempts,
@@ -116,11 +161,21 @@ import {
   studioLessonBaselines,
   studioLessonBindings,
   studioSubmissions,
+  teacherBroadcastRecipients,
+  teacherBroadcasts,
   teacherThreads,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffConversationRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation.repository'
+import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader'
+import { DrizzleSystemTeamConversationReadRepository } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-read.repository'
+import { DrizzleTeacherBroadcastRepository } from '../../src/infrastructure/persistence/drizzle/teacher-broadcast.repository'
+import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persistence/drizzle/teacher-thread.repository'
+import { sqlFailureMatches } from '../../src/infrastructure/persistence/drizzle/transient-sql-failure'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
-import { openKidsJourneyTestDatabase } from './kids-journey-database'
+import {
+  openKidsJourneyTestDatabase,
+  waitForKidsJourneyTestDatabaseDisconnect,
+} from './kids-journey-database'
 
 const target = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !target)
@@ -270,7 +325,46 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   }
 
   describe('conferência histórica', () => {
+    const ownedBroadcastIds = new Set<string>()
     afterEach(async () => {
+      // Explicit reset of the only source control in this owned disposable database.
+      await current()
+        .db.update(conversationSourceControls)
+        .set({ mode: 'legacy', version: 0, operationId: null })
+      await current().db.delete(conversationSourceOperations)
+      for (const id of ownedBroadcastIds)
+        await current().db.delete(teacherBroadcasts).where(eq(teacherBroadcasts.id, id))
+      ownedBroadcastIds.clear()
+      // Only the fixed conversation owned by these disposable history fixtures.
+      await current()
+        .db.delete(conversationHistoryImports)
+        .where(
+          eq(conversationHistoryImports.conversationId, '00000000-0000-0000-0000-000000000001'),
+        )
+      await current()
+        .db.delete(learningConversations)
+        .where(eq(learningConversations.id, '00000000-0000-0000-0000-000000000001'))
+      await current()
+        .db.delete(conversationHistoryBackups)
+        .where(
+          eq(conversationHistoryBackups.conversationId, '00000000-0000-0000-0000-000000000001'),
+        )
+      await current()
+        .db.delete(conversationHistoryClassificationHeads)
+        .where(
+          eq(
+            conversationHistoryClassificationHeads.conversationId,
+            '00000000-0000-0000-0000-000000000001',
+          ),
+        )
+      await current()
+        .db.delete(conversationHistoryClassifications)
+        .where(
+          eq(
+            conversationHistoryClassifications.conversationId,
+            '00000000-0000-0000-0000-000000000001',
+          ),
+        )
       await current().sql`delete from members.teacher_threads where id in (
         '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000002',
         '00000000-0000-0000-0000-000000000003', 'ffffffff-ffff-ffff-ffff-ffffffffffff')`
@@ -508,6 +602,2779 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       return { id, userId, proof, command, repo }
     }
 
+    // Protocol fixture only: real Auth SQL producer is qualified in auth/tests/db.
+    async function historicalClassificationFixture() {
+      const captured = await historicalCaptureFixture(),
+        plan = (await captured.repo.capture(captured.proof, captured.command)).plan,
+        candidate = plan.candidates[0],
+        creator = randomUUID()
+      if (!candidate) throw new Error('Candidato ausente.')
+      const records: HistoryIdentityRecord[] = [
+        {
+          id: captured.userId,
+          account: {
+            id: captured.userId,
+            createdAt: '2026-11-29T00:00:00.000001Z',
+            status: 'active',
+            version: 0,
+            removalMarked: false,
+          },
+          profile: {
+            id: captured.userId,
+            recordCreatorAccountId: creator,
+            createdAt: '2026-11-29T00:00:00.000001Z',
+            status: 'active',
+            detailsVersion: 1,
+          },
+          creation: {
+            profileId: captured.userId,
+            creatorAccountId: creator,
+            requestId: randomUUID(),
+            createdAt: '2026-11-29T00:00:00.000001Z',
+          },
+        },
+      ]
+      const inspection: HistoryIdentityInspection = {
+        request: { actor: captured.proof.request.actor, ids: [captured.userId] },
+        operator: captured.proof,
+        records,
+        snapshotHash: sha256Hex(canonicalHistoryIdentityRecords(records)),
+      }
+      const command: ClassifyConversationHistory = {
+        id: randomUUID(),
+        planId: plan.id,
+        conversationId: captured.id,
+        subjectId: captured.userId,
+        expectedPlanHash: plan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        expectedIdentityHash: inspection.snapshotHash,
+        replaces: null,
+        reason: 'Histórico pessoal conferido com as fontes originais.',
+        decision: {
+          state: 'classified',
+          basis: 'reviewed_personal_history',
+          subjectKind: 'learner_profile',
+        },
+      }
+      return {
+        ...captured,
+        creator,
+        inspection,
+        classificationCommand: command,
+        classifier: new DrizzleConversationHistoryClassificationRepository(current().db, clock),
+      }
+    }
+    function rehashInspection(input: HistoryIdentityInspection): HistoryIdentityInspection {
+      return { ...input, snapshotHash: sha256Hex(canonicalHistoryIdentityRecords(input.records)) }
+    }
+
+    async function sourceFreezeFixture() {
+      const f = await historicalCaptureFixture(),
+        freezeCommand: FreezeConversationSource = {
+          id: randomUUID(),
+          action: 'freeze',
+          expectedVersion: 0,
+          reason: 'Pausa revisada para preservar a fonte durante a importação.',
+        }
+      return {
+        ...f,
+        freezeCommand,
+        control: new DrizzleConversationSourceControlRepository(current().db, clock),
+        legacy: new DrizzleTeacherThreadRepository(current().db),
+      }
+    }
+
+    test('pausa da fonte preserva uso legacy inicial e bloqueia mensagens, workflow, leituras e SQL direto após freeze', async () => {
+      const f = await sourceFreezeFixture(),
+        staffId = randomUUID()
+      await f.legacy.appendMessage({
+        threadId: f.id,
+        authorRole: 'student',
+        authorId: f.userId,
+        authorName: 'Aluno',
+        body: 'Mensagem anterior à pausa',
+        now: clock(),
+      })
+      await f.legacy.markReadByTeacher(f.id, staffId)
+      expect(await f.legacy.findById(f.id)).toMatchObject({ workflowStatus: 'waiting_teacher' })
+      const receipt = await f.control.freeze(f.proof, f.freezeCommand)
+      expect(receipt).toMatchObject({
+        state: 'recorded',
+        source: { mode: 'frozen', version: 1, operationId: f.freezeCommand.id },
+      })
+      for (const action of [
+        () =>
+          f.legacy.appendMessage({
+            threadId: f.id,
+            authorRole: 'student',
+            authorId: f.userId,
+            authorName: 'Aluno',
+            body: 'Não deve ser gravada',
+            now: clock(),
+          }),
+        () =>
+          f.legacy.ensureThread({
+            userId: f.userId,
+            accountId: null,
+            audience: 'kids',
+            contextType: 'general',
+            contextRef: null,
+            now: clock(),
+          }),
+        () => f.legacy.setWorkflowStatus(f.id, 'resolved'),
+        () => f.legacy.markReadByStudent(f.id, f.userId, 'kids'),
+        () => f.legacy.markReadByTeacher(f.id, staffId),
+        () => f.legacy.markAllReadByTeacher(randomUUID(), { userIds: [f.userId] }),
+      ])
+        expect(await rejected(action)).toBeInstanceOf(ConversationSourceUnavailableError)
+      for (const action of [
+        () =>
+          current()
+            .sql`update members.teacher_threads set title='Alteração direta' where id=${f.id}`,
+        () => current().sql`delete from members.teacher_messages where thread_id=${f.id}`,
+        () => current().sql`truncate members.teacher_messages`,
+        () =>
+          current()
+            .sql`insert into members.teacher_thread_staff_reads(thread_id,staff_user_id,read_at) values(${f.id},${randomUUID()},${clock().toISOString()})`,
+      ])
+        expect(sqlFailureMatches(await rejected(action), ['PZ001'])).toBe(true)
+      expect((await f.legacy.listMessages(f.id)).messages).toHaveLength(1)
+      expect(await f.legacy.findById(f.id)).toMatchObject({
+        workflowStatus: 'waiting_teacher',
+        title: null,
+      })
+    })
+
+    test('pausa da fonte serializa nonce, conserva SID original e exige corpo, versão e operador corretos', async () => {
+      const f = await sourceFreezeFixture(),
+        results = await Promise.all([
+          f.control.freeze(f.proof, f.freezeCommand),
+          f.control.freeze(f.proof, f.freezeCommand),
+        ])
+      expect(results.map((row) => row.state).sort()).toEqual(['recorded', 'replayed'])
+      const renewed = {
+        ...f.proof,
+        request: {
+          ...f.proof.request,
+          actor: { ...f.proof.request.actor, sessionId: randomUUID() },
+        },
+      }
+      expect(await f.control.freeze(renewed, f.freezeCommand)).toMatchObject({
+        state: 'replayed',
+        source: { mode: 'frozen', version: 1 },
+      })
+      for (const command of [
+        { ...f.freezeCommand, reason: 'Outro motivo exige uma operação distinta e nova revisão.' },
+        { ...f.freezeCommand, expectedVersion: 1 },
+        { ...f.freezeCommand, id: randomUUID() },
+      ])
+        expect(await rejected(() => f.control.freeze(renewed, command))).toBeInstanceOf(
+          ConversationSourceConflictError,
+        )
+      expect(
+        await rejected(() =>
+          f.control.freeze({ ...staffProof('manage'), role: 'admin' }, f.freezeCommand),
+        ),
+      ).toBeInstanceOf(ConversationSourceConflictError)
+      expect(await current().db.select().from(conversationSourceOperations)).toMatchObject([
+        { actorSessionSnapshotId: f.proof.request.actor.sessionId },
+      ])
+    })
+
+    test('pausa da fonte espera escritor iniciado e recusa escritor que aguardou a transição', async () => {
+      const f = await sourceFreezeFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        messageId = randomUUID(),
+        holder = current().db.transaction(async (tx) => {
+          await tx.execute(
+            sql`insert into members.teacher_messages(id,thread_id,author_role,body,created_at) values(${messageId}::uuid,${f.id}::uuid,'student','Escritor já iniciado',${clock().toISOString()}::timestamptz)`,
+          )
+          entered.resolve()
+          await release.promise
+        })
+      await entered.promise
+      const freeze = f.control.freeze(f.proof, f.freezeCommand),
+        observed = freeze.then(
+          (value) => ({ value }),
+          (error: unknown) => ({ error }),
+        )
+      let waiter: Promise<unknown> | undefined
+      try {
+        await waitForDatabaseWait()
+        waiter = rejectedOrNull(() =>
+          f.legacy.appendMessage({
+            threadId: f.id,
+            authorRole: 'student',
+            authorId: f.userId,
+            authorName: null,
+            body: 'Escritor aguardando a pausa',
+            now: clock(),
+          }),
+        )
+        release.resolve()
+        expect(await observed).toMatchObject({ value: { source: { mode: 'frozen' } } })
+        expect(await waiter).toBeInstanceOf(ConversationSourceUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await observed
+        await waiter
+      }
+      expect((await f.legacy.listMessages(f.id)).messages.map((row) => row.id)).toEqual([messageId])
+    })
+
+    test('pausa da fonte não permite que REPEATABLE READ anterior ignore o controle atualizado', async () => {
+      const f = await sourceFreezeFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        stale = current().db.transaction(
+          async (tx) => {
+            await tx.select().from(conversationSourceControls)
+            entered.resolve()
+            await release.promise
+            await tx.execute(
+              sql`insert into members.teacher_messages(id,thread_id,author_role,body,created_at) values(${randomUUID()}::uuid,${f.id}::uuid,'student','Snapshot antigo não pode escrever',${clock().toISOString()}::timestamptz)`,
+            )
+          },
+          { isolationLevel: 'repeatable read' },
+        ),
+        failure = stale.then(
+          () => null,
+          (error: unknown) => error,
+        )
+      await entered.promise
+      try {
+        await f.control.freeze(f.proof, f.freezeCommand)
+        release.resolve()
+        expect(sqlFailureMatches(await failure, ['40001'])).toBe(true)
+      } finally {
+        release.resolve()
+        await failure
+      }
+      expect((await f.legacy.listMessages(f.id)).messages).toHaveLength(0)
+    })
+
+    test('pausa da fonte falha fechada se o controle obrigatório desaparece', async () => {
+      const f = await sourceFreezeFixture()
+      await current().db.delete(conversationSourceControls)
+      try {
+        expect(await rejected(() => f.legacy.setWorkflowStatus(f.id, 'resolved'))).toBeInstanceOf(
+          ConversationSourceUnavailableError,
+        )
+        expect(await rejected(() => f.control.freeze(f.proof, f.freezeCommand))).toBeInstanceOf(
+          ConversationSourceUnavailableError,
+        )
+        expect(await current().db.select().from(conversationSourceOperations)).toHaveLength(0)
+      } finally {
+        await current().db.insert(conversationSourceControls).values({
+          source: 'teacher-conversations-v1',
+          mode: 'legacy',
+          version: 0,
+          operationId: null,
+        })
+      }
+    })
+
+    test('pausa da fonte desfaz operação e estado se a autorização expira durante INSERT', async () => {
+      const f = await sourceFreezeFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      let time = base
+      const repo = new DrizzleConversationSourceControlRepository(
+        current().db,
+        () => new Date(time),
+      )
+      await current().db.execute(
+        sql`create function members.test_expire_source_freeze() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:source-freeze-expiry',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_expire_source_freeze before insert on members.conversation_source_operations for each row execute function members.test_expire_source_freeze()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:source-freeze-expiry',0))`,
+        )
+        entered.resolve()
+        await release.promise
+      })
+      await entered.promise
+      const pending = rejectedOrNull(() => repo.freeze(f.proof, f.freezeCommand))
+      try {
+        await waitForDatabaseWait()
+        time = base + 2000
+        f.proof.validUntil = new Date(base + 4000).toISOString()
+        f.freezeCommand.reason = 'Motivo alterado não amplia a autorização capturada.'
+        release.resolve()
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_expire_source_freeze on members.conversation_source_operations`,
+        )
+        await current().db.execute(sql`drop function members.test_expire_source_freeze()`)
+      }
+      expect(await current().db.select().from(conversationSourceOperations)).toHaveLength(0)
+      expect(await current().db.select().from(conversationSourceControls)).toMatchObject([
+        { mode: 'legacy', version: 0, operationId: null },
+      ])
+      await f.legacy.setWorkflowStatus(f.id, 'resolved')
+      expect(await f.legacy.findById(f.id)).toMatchObject({ workflowStatus: 'resolved' })
+    })
+
+    test('pausa da fonte mantém destinatário pending e faz rollback integral da purga antiga', async () => {
+      const f = await sourceFreezeFixture(),
+        broadcast = new DrizzleTeacherBroadcastRepository(current().db),
+        broadcastId = randomUUID(),
+        authorId = randomUUID()
+      ownedBroadcastIds.add(broadcastId)
+      await broadcast.create(
+        {
+          id: broadcastId,
+          authorId,
+          authorName: 'Equipe',
+          audience: { kind: 'student', profileId: f.userId },
+          title: 'Recado',
+          body: 'Envio aguardando',
+          createdAt: clock(),
+        },
+        [
+          {
+            profileId: f.userId,
+            accountId: f.userId,
+            name: 'Aluno',
+            accountName: 'Responsável',
+            accountEmail: 'fixture@example.test',
+          },
+        ],
+      )
+      expect(await broadcast.confirm(broadcastId, authorId, clock())).toBe(true)
+      await current()
+        .db.insert(profilePreferences)
+        .values({ userId: f.userId, accountId: f.userId, palette: 'orange', updatedAt: clock() })
+      await f.control.freeze(f.proof, f.freezeCommand)
+      expect(await rejected(() => broadcast.deliverBatch(clock(), 1))).toBeInstanceOf(
+        ConversationSourceUnavailableError,
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(teacherBroadcastRecipients)
+          .where(eq(teacherBroadcastRecipients.broadcastId, broadcastId)),
+      ).toMatchObject([{ status: 'pending', deliveredAt: null }])
+      expect(
+        await rejected(() =>
+          new DrizzleUserDataPurgeRepository(current().db).purgeForUser({
+            accountId: f.userId,
+            userIds: [f.userId],
+            cleanup: {
+              id: randomUUID(),
+              prefixes: ['fixture/'],
+              createdAt: clock(),
+              notBefore: clock(),
+            },
+          }),
+        ),
+      ).toBeInstanceOf(ConversationSourceUnavailableError)
+      expect(
+        await current()
+          .db.select()
+          .from(profilePreferences)
+          .where(eq(profilePreferences.userId, f.userId)),
+      ).toMatchObject([{ palette: 'orange' }])
+      expect(
+        await current()
+          .db.select()
+          .from(accountDeletionFences)
+          .where(eq(accountDeletionFences.accountId, f.userId)),
+      ).toHaveLength(0)
+      expect(await f.legacy.findById(f.id)).toMatchObject({ id: f.id })
+      expect(
+        await current()
+          .db.select()
+          .from(teacherBroadcastRecipients)
+          .where(eq(teacherBroadcastRecipients.broadcastId, broadcastId)),
+      ).toHaveLength(1)
+    })
+
+    test('pausa da fonte tem timeout real durante drenagem sem alterar o estado inicial', async () => {
+      const f = await sourceFreezeFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        holder = current().db.transaction(async (tx) => {
+          await tx.execute(
+            sql`update members.teacher_threads set title='Escritor lento' where id=${f.id}::uuid`,
+          )
+          entered.resolve()
+          await release.promise
+        })
+      await entered.promise
+      const pending = rejectedOrNull(() =>
+        f.control.freeze(
+          { ...f.proof, validUntil: new Date(base + 250).toISOString() },
+          f.freezeCommand,
+        ),
+      )
+      try {
+        await waitForDatabaseWait()
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+      }
+      expect(await current().db.select().from(conversationSourceOperations)).toHaveLength(0)
+      expect(await current().db.select().from(conversationSourceControls)).toMatchObject([
+        { mode: 'legacy', version: 0 },
+      ])
+    })
+
+    async function historicalCaseFixture() {
+      const f = await historicalClassificationFixture(),
+        firstId = randomUUID(),
+        secondId = randomUUID(),
+        staffId = randomUUID()
+      await current()
+        .sql`insert into members.teacher_messages(id,thread_id,author_role,author_id,author_name,body,spoken,created_at)
+        values(${firstId},${f.id},'student',${f.userId},'Aluno privado','Pergunta privada',true,'2026-12-01T00:00:00.123456Z'),
+              (${secondId},${f.id},'teacher',${staffId},'Equipe privada','Resposta privada',false,'2026-12-01T00:00:00.123457Z')`
+      await current()
+        .sql`insert into members.teacher_thread_staff_reads(thread_id,staff_user_id,read_at)
+        values(${f.id},${staffId},'2026-12-01T00:00:00.123456Z')`
+      const plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        candidate = plan.candidates[0]
+      if (!candidate) throw new Error('Caso ausente.')
+      const query: ConversationHistoryCaseQuery = {
+        planId: plan.id,
+        conversationId: f.id,
+        subjectId: f.userId,
+        expectedPlanHash: plan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        limit: 1,
+      }
+      return {
+        ...f,
+        firstId,
+        secondId,
+        staffId,
+        query,
+        reader: new DrizzleConversationHistoryCaseReader(current().db, clock),
+      }
+    }
+
+    async function historicalBackupFixture(
+      freeze = true,
+      subjectKind: 'adult_account' | 'learner_profile' = 'learner_profile',
+    ) {
+      const f = await historicalCaseFixture(),
+        classification: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          planId: f.query.planId,
+          expectedPlanHash: f.query.expectedPlanHash,
+          expectedSourceHash: f.query.expectedSourceHash,
+          decision: { state: 'classified', basis: 'reviewed_personal_history', subjectKind },
+        }
+      await f.classifier.classify(f.inspection, classification)
+      if (freeze)
+        await new DrizzleConversationSourceControlRepository(current().db, clock).freeze(f.proof, {
+          id: randomUUID(),
+          action: 'freeze',
+          expectedVersion: 0,
+          reason: 'Pausa para copiar a fonte revisada com retenção limitada.',
+        })
+      const backupCommand: BackupConversationHistory = {
+        id: randomUUID(),
+        planId: f.query.planId,
+        conversationId: f.id,
+        subjectId: f.userId,
+        classificationId: classification.id,
+        expectedPlanHash: f.query.expectedPlanHash,
+        expectedSourceHash: f.query.expectedSourceHash,
+        expectedFreezeVersion: 1,
+        retentionDays: 1,
+        reason: 'Cópia privada de migração com revisão explícita da fonte.',
+      }
+      return {
+        ...f,
+        backupCommand,
+        backup: new DrizzleConversationHistoryBackupRepository(current().db, clock),
+      }
+    }
+    function renewedHistoryInspection(inspection: HistoryIdentityInspection, time: number) {
+      const actor = { ...inspection.request.actor, sessionId: randomUUID() }
+      return {
+        ...inspection,
+        request: { actor, ids: inspection.request.ids },
+        operator: {
+          ...inspection.operator,
+          request: { actor, action: 'manage' as const },
+          checkedAt: new Date(time).toISOString(),
+          validUntil: new Date(time + 2000).toISOString(),
+        },
+      }
+    }
+
+    async function historicalImportFixture(
+      options: {
+        subjectKind?: 'adult_account' | 'learner_profile'
+        setup?: (fixture: Awaited<ReturnType<typeof historicalCaseFixture>>) => Promise<void>
+      } = {},
+    ) {
+      const f = await historicalCaseFixture()
+      await options.setup?.(f)
+      const plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        candidate = plan.candidates[0]
+      if (!candidate) throw new Error('Fonte de importação ausente.')
+      const classification: ClassifyConversationHistory = {
+        ...f.classificationCommand,
+        planId: plan.id,
+        expectedPlanHash: plan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        decision: {
+          state: 'classified',
+          basis: 'reviewed_personal_history',
+          subjectKind: options.subjectKind ?? 'learner_profile',
+        },
+      }
+      await f.classifier.classify(f.inspection, classification)
+      await new DrizzleConversationSourceControlRepository(current().db, clock).freeze(f.proof, {
+        id: randomUUID(),
+        action: 'freeze',
+        expectedVersion: 0,
+        reason: 'Pausa revisada antes do ensaio de importação transacional.',
+      })
+      const backupCommand: BackupConversationHistory = {
+        id: randomUUID(),
+        planId: plan.id,
+        conversationId: f.id,
+        subjectId: f.userId,
+        classificationId: classification.id,
+        expectedPlanHash: plan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        expectedFreezeVersion: 1,
+        retentionDays: 1,
+        reason: 'Backup privado anterior ao ensaio de importação da conversa.',
+      }
+      await new DrizzleConversationHistoryBackupRepository(current().db, clock).create(
+        f.inspection,
+        backupCommand,
+      )
+      const importCommand: ImportConversationHistory = {
+        id: randomUUID(),
+        planId: plan.id,
+        conversationId: f.id,
+        subjectId: f.userId,
+        classificationId: classification.id,
+        backupId: backupCommand.id,
+        expectedPlanHash: plan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        expectedFreezeVersion: 1,
+        reason: 'Importação transacional da conversa revisada e protegida.',
+      }
+      return {
+        ...f,
+        classification,
+        backupCommand,
+        importCommand,
+        importer: new DrizzleConversationHistoryImportRepository(current().db, clock),
+      }
+    }
+    function importedLearnerContext(f: {
+      userId: string
+      creator: string
+    }): LearningStorageContext {
+      const original = child().scope
+      return {
+        ...original,
+        scope: {
+          ...original.scope,
+          actor: { ...original.scope.actor, profileId: f.userId },
+          verifiedActor: { ...original.scope.verifiedActor, effectiveProfileId: f.userId },
+          identity: {
+            kind: 'learner_profile',
+            profileId: f.userId,
+            creatorAccountSnapshotId: f.creator,
+          },
+        },
+      }
+    }
+
+    function reconciliationFixture(f: Awaited<ReturnType<typeof historicalImportFixture>>) {
+      return {
+        reader: new DrizzleConversationHistoryReconciliationReader(current().db, clock),
+        proof: f.inspection.operator,
+        query: {
+          planId: f.importCommand.planId,
+          expectedPlanHash: f.importCommand.expectedPlanHash,
+          expectedFreezeVersion: 1,
+        },
+      }
+    }
+
+    test('reconciliação histórica compara transformação independente e retorna só diagnóstico sem conteúdo ou efeitos', async () => {
+      const f = await historicalImportFixture({
+        setup: async (seed) => {
+          await current()
+            .sql`update members.teacher_messages set created_at='2026-12-01T00:00:00.123456Z',author_id=NULL where thread_id=${seed.id}`
+          await current()
+            .sql`update members.teacher_threads set student_last_read_at='2026-12-01T00:00:00.123456Z',teacher_last_read_at='2026-12-01T00:00:00.999999Z' where id=${seed.id}`
+        },
+      })
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f),
+        before = await current()
+          .sql`select to_jsonb(c) as document from members.learning_conversations c where id=${f.id}`,
+        result = await g.reader.read(g.proof, g.query)
+      expect(result).toMatchObject({
+        cohortMatches: true,
+        wholeSourceMatches: true,
+        activationAllowed: false,
+        range: { after: null, through: f.id, uncapturedIds: [], hasMore: false },
+        items: [{ conversationId: f.id, issues: [], messageCount: 2, staffReadCount: 1 }],
+      })
+      expect(result.items[0]?.expectedTargetHash).toBe(result.items[0]?.recordedTargetHash)
+      expect(result.items[0]?.currentTargetHash).toBe(result.items[0]?.recordedTargetHash)
+      expect(
+        await current()
+          .sql`select to_jsonb(c) as document from members.learning_conversations c where id=${f.id}`,
+      ).toEqual(before)
+      for (const secret of [
+        'Texto privado',
+        'Nome privado',
+        f.proof.request.actor.sessionId,
+        'identityRecords',
+        'payload',
+      ])
+        expect(JSON.stringify(result).includes(secret)).toBe(false)
+    })
+
+    test('reconciliação histórica bloqueia item aprovado ainda não importado e captura incompleta não vira cobertura total', async () => {
+      const f = await historicalImportFixture(),
+        g = reconciliationFixture(f),
+        result = await g.reader.read(g.proof, g.query)
+      expect(result).toMatchObject({
+        cohortMatches: false,
+        wholeSourceMatches: false,
+        activationAllowed: false,
+        items: [{ issues: ['import_missing'] }],
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await rejected(() =>
+          g.reader.read(g.proof, { ...g.query, expectedPlanHash: '0'.repeat(64) }),
+        ),
+      ).toBeInstanceOf(HistoryClassificationConflictError)
+    })
+
+    test('reconciliação histórica detecta conteúdo e contagens alterados sem mudar o ACK da importação', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      await current()
+        .sql`update members.learning_conversation_messages set body='Alteração posterior' where id=${f.firstId}`
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toEqual([
+        'target_changed',
+        'transformation_mismatch',
+      ])
+      expect(await f.importer.import(f.inspection, f.importCommand)).toMatchObject({
+        state: 'replayed',
+      })
+      await current().sql`delete from members.learning_conversation_messages where id=${f.firstId}`
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toContain('counts_mismatch')
+    })
+
+    test('reconciliação histórica não confia só no baseline regravado de um destino incorreto', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      await current()
+        .sql`update members.learning_conversations set title='Título copiado incorretamente' where id=${f.id}`
+      await current().db.transaction(async (tx) => {
+        const hash = await readConversationHistoryTargetHash(tx, f.id)
+        if (!hash) throw new Error('Destino ausente.')
+        const [row] = await tx
+          .select()
+          .from(conversationHistoryImports)
+          .where(eq(conversationHistoryImports.id, f.importCommand.id))
+        if (!row) throw new Error('Recibo ausente.')
+        const changed = { ...row, targetHash: hash }
+        await tx
+          .update(conversationHistoryImports)
+          .set({ targetHash: hash, resultHash: conversationImportResultHash(changed) })
+          .where(eq(conversationHistoryImports.id, row.id))
+      })
+      const g = reconciliationFixture(f),
+        result = await g.reader.read(g.proof, g.query)
+      expect(result.cohortMatches).toBe(false)
+      expect(result.items[0]?.issues).toEqual(['transformation_mismatch'])
+    })
+
+    test('reconciliação histórica não ressuscita destino eliminado nem ignora perfil terminal ou versão incorreta', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      await current()
+        .db.update(canonicalLearnerProfiles)
+        .set({ deletedAt: clock() })
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      await current().db.delete(learningConversations).where(eq(learningConversations.id, f.id))
+      const result = await g.reader.read(g.proof, { ...g.query, expectedFreezeVersion: 2 })
+      expect(result.cohortMatches).toBe(false)
+      expect(result.items[0]?.issues).toEqual([
+        'freeze_version_changed',
+        'identity_unavailable',
+        'target_missing',
+        'transformation_mismatch',
+        'counts_mismatch',
+      ])
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+    })
+
+    test('reconciliação histórica exige backup retido antes do corte sem renovar TTL ou invalidar recibo antigo', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f),
+        time = base + 86_400_000,
+        proof = renewedHistoryInspection(f.inspection, time).operator,
+        reader = new DrizzleConversationHistoryReconciliationReader(
+          current().db,
+          () => new Date(time),
+        )
+      expect((await reader.read(proof, g.query)).items[0]?.issues).toEqual(['backup_unavailable'])
+      await new DrizzleConversationHistoryBackupRetention(
+        current().db,
+        () => new Date(time),
+      ).expire(10)
+      expect((await reader.read(proof, g.query)).items[0]?.issues).toEqual(['backup_unavailable'])
+      expect(
+        await new DrizzleConversationHistoryImportRepository(
+          current().db,
+          () => new Date(time),
+        ).import(renewedHistoryInspection(f.inspection, time), f.importCommand),
+      ).toMatchObject({ state: 'replayed' })
+    })
+
+    test('reconciliação histórica distingue revisão pendente, fonte alterada e fonte ausente sem criar identidade', async () => {
+      const f = await historicalCaseFixture(),
+        query = {
+          planId: f.query.planId,
+          expectedPlanHash: f.query.expectedPlanHash,
+          expectedFreezeVersion: 1,
+        },
+        reader = new DrizzleConversationHistoryReconciliationReader(current().db, clock)
+      expect((await reader.read(f.inspection.operator, query)).items[0]?.issues).toEqual([
+        'review_missing',
+        'import_missing',
+      ])
+      await f.classifier.classify(f.inspection, {
+        ...f.classificationCommand,
+        planId: query.planId,
+        expectedPlanHash: query.expectedPlanHash,
+        expectedSourceHash: f.query.expectedSourceHash,
+        decision: { state: 'needs_review' },
+      })
+      await current()
+        .sql`update members.teacher_messages set body='Fonte editada depois da captura' where id=${f.firstId}`
+      expect((await reader.read(f.inspection.operator, query)).items[0]?.issues).toEqual([
+        'source_changed',
+        'review_required',
+        'import_missing',
+      ])
+      await current().sql`delete from members.teacher_threads where id=${f.id}`
+      expect((await reader.read(f.inspection.operator, query)).items[0]?.issues).toEqual([
+        'source_missing',
+        'review_required',
+        'import_missing',
+      ])
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+    })
+
+    test('reconciliação histórica detecta fonte extra no intervalo e cauda fora dele', async () => {
+      const f = await historicalCaseFixture(),
+        extra = '00000000-0000-0000-0000-000000000002',
+        reader = new DrizzleConversationHistoryReconciliationReader(current().db, clock),
+        query = {
+          planId: f.query.planId,
+          expectedPlanHash: f.query.expectedPlanHash,
+          expectedFreezeVersion: 1,
+        }
+      await current()
+        .sql`insert into members.teacher_threads(id,user_id,audience,context_type,created_at,last_message_at) values(${extra},${f.userId},'kids','general',${clock().toISOString()},${clock().toISOString()})`
+      expect((await reader.read(f.inspection.operator, query)).range).toMatchObject({
+        uncapturedIds: [],
+        hasMore: true,
+      })
+      // Capture the two rows, then insert a third reference within the captured interval.
+      const plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID(), limit: 2 }))
+          .plan,
+        within = '00000000-0000-0000-0000-000000000000'
+      try {
+        await current()
+          .sql`insert into members.teacher_threads(id,user_id,audience,context_type,created_at,last_message_at) values(${within},${f.userId},'kids','general',${clock().toISOString()},${clock().toISOString()})`
+        expect(
+          (
+            await reader.read(f.inspection.operator, {
+              ...query,
+              planId: plan.id,
+              expectedPlanHash: plan.sourceHash,
+            })
+          ).range,
+        ).toMatchObject({ uncapturedIds: [within], hasMore: false })
+      } finally {
+        await current().sql`delete from members.teacher_threads where id=${within}`
+      }
+    })
+
+    test('reconciliação histórica de captura vazia verifica cauda e modo frozen sem ativar nada', async () => {
+      const f = await historicalCaseFixture(),
+        after = 'ffffffff-ffff-ffff-ffff-fffffffffffe',
+        plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID(), after })).plan,
+        query = { planId: plan.id, expectedPlanHash: plan.sourceHash, expectedFreezeVersion: 1 },
+        reader = new DrizzleConversationHistoryReconciliationReader(current().db, clock)
+      expect(await reader.read(f.inspection.operator, query)).toMatchObject({
+        cohortMatches: false,
+        wholeSourceMatches: false,
+        range: { through: null, hasMore: false },
+      })
+      await new DrizzleConversationSourceControlRepository(current().db, clock).freeze(f.proof, {
+        id: randomUUID(),
+        action: 'freeze',
+        expectedVersion: 0,
+        reason: 'Pausa antes da conferência da cauda vazia capturada.',
+      })
+      expect(await reader.read(f.inspection.operator, query)).toMatchObject({
+        cohortMatches: true,
+        wholeSourceMatches: false,
+        activationAllowed: false,
+      })
+    })
+
+    test('reconciliação histórica exige administração atual, finalidade e cerca do operador', async () => {
+      const f = await historicalImportFixture(),
+        g = reconciliationFixture(f)
+      expect(
+        await rejected(() => g.reader.read({ ...g.proof, role: 'staff' }, g.query)),
+      ).toBeInstanceOf(ForbiddenError)
+      expect(
+        await rejected(() =>
+          g.reader.read({ ...g.proof, request: { ...g.proof.request, action: 'read' } }, g.query),
+        ),
+      ).toBeInstanceOf(ForbiddenError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: g.proof.request.actor.userId, createdAt: clock() })
+      expect(await rejected(() => g.reader.read(g.proof, g.query))).toBeInstanceOf(ForbiddenError)
+    })
+
+    test('reconciliação histórica mantém timeout SQL e prazo da autoridade até terminar projeção', async () => {
+      const f = await historicalImportFixture(),
+        g = reconciliationFixture(f)
+      let calls = 0
+      const expired = new DrizzleConversationHistoryReconciliationReader(
+        current().db,
+        () => new Date(base + (++calls < 5 ? 0 : 2000)),
+      )
+      expect(await rejected(() => expired.read(g.proof, g.query))).toBeInstanceOf(
+        StaffConversationAuthorityUnavailableError,
+      )
+      const locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        holder = current().db.transaction(async (tx) => {
+          await tx.execute(sql`lock table members.teacher_messages in access exclusive mode`)
+          locked.resolve()
+          await release.promise
+        })
+      await locked.promise
+      try {
+        const error = await rejected(() =>
+          g.reader.read({ ...g.proof, validUntil: new Date(base + 250).toISOString() }, g.query),
+        )
+        expect(error).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+      }
+    })
+
+    test('reconciliação histórica recusa recibo adulterado sem recalcular o efeito para aceitar divergência', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      await current()
+        .db.update(conversationHistoryImports)
+        .set({ targetHash: '0'.repeat(64) })
+        .where(eq(conversationHistoryImports.id, f.importCommand.id))
+      expect(await rejected(() => g.reader.read(g.proof, g.query))).toBeInstanceOf(
+        ConversationHistoryImportConflictError,
+      )
+    })
+
+    test('reconciliação histórica separa conta adulta e criança UUIDigual sem usar cerca do criador para negar criança', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.creator, createdAt: clock() })
+      expect((await g.reader.read(g.proof, g.query)).cohortMatches).toBe(true)
+      // The child UUID also names an account; its account fence does not erase the child.
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.userId, createdAt: clock() })
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toEqual([])
+    })
+
+    test('reconciliação histórica de adulto verifica cerca adulta mesmo que o perfil infantil coexistente esteja ativo', async () => {
+      const f = await historicalImportFixture({ subjectKind: 'adult_account' })
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      expect((await g.reader.read(g.proof, g.query)).cohortMatches).toBe(true)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.userId, createdAt: clock() })
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toEqual([
+        'identity_unavailable',
+      ])
+    })
+
+    test('reconciliação histórica descreve um único snapshot mesmo com mudança concorrente do destino', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f),
+        db = current().db,
+        snapshotDb = new Proxy(db, {
+          get(target, property, receiver) {
+            if (property === 'transaction')
+              return (
+                work: Parameters<typeof db.transaction>[0],
+                options: Parameters<typeof db.transaction>[1],
+              ) =>
+                target.transaction(async (tx) => {
+                  await tx.execute(sql`select count(*) from members.learning_conversations`)
+                  await current()
+                    .sql`update members.learning_conversations set title='Mudança concorrente' where id=${f.id}`
+                  return work(tx)
+                }, options)
+            return Reflect.get(target, property, receiver)
+          },
+        }),
+        reader = new DrizzleConversationHistoryReconciliationReader(snapshotDb, clock)
+      expect((await reader.read(g.proof, g.query)).cohortMatches).toBe(true)
+      expect((await g.reader.read(g.proof, g.query)).items[0]?.issues).toEqual([
+        'target_changed',
+        'transformation_mismatch',
+      ])
+    })
+
+    test('reconciliação histórica conserva conversa vazia sem fabricar mensagens ou leitores', async () => {
+      const f = await historicalImportFixture({
+        setup: async (seed) => {
+          await current().sql`delete from members.teacher_messages where thread_id=${seed.id}`
+          await current()
+            .sql`delete from members.teacher_thread_staff_reads where thread_id=${seed.id}`
+          await current()
+            .sql`update members.teacher_threads set student_last_read_at=NULL,teacher_last_read_at=NULL where id=${seed.id}`
+        },
+      })
+      await f.importer.import(f.inspection, f.importCommand)
+      const g = reconciliationFixture(f)
+      expect(await g.reader.read(g.proof, g.query)).toMatchObject({
+        cohortMatches: true,
+        wholeSourceMatches: true,
+        items: [{ issues: [], messageCount: 0, staffReadCount: 0 }],
+      })
+    })
+
+    test('reconciliação histórica limita referências extras e sinaliza truncamento sem ocultar cobertura incompleta', async () => {
+      const f = await historicalCaseFixture(),
+        plan = (
+          await f.repo.capture(f.proof, {
+            ...f.command,
+            id: randomUUID(),
+            after: '00000000-0000-0000-0000-000000000003',
+          })
+        ).plan,
+        reader = new DrizzleConversationHistoryReconciliationReader(current().db, clock)
+      try {
+        await current()
+          .sql`insert into members.teacher_threads(id,user_id,audience,context_type,created_at,last_message_at)
+          select (lpad(to_hex(g),8,'0')||'-0000-4000-8000-000000000000')::uuid,${f.userId}::uuid,'kids','general',${clock().toISOString()}::timestamptz,${clock().toISOString()}::timestamptz from generate_series(1,210) g`
+        const result = await reader.read(f.inspection.operator, {
+          planId: plan.id,
+          expectedPlanHash: plan.sourceHash,
+          expectedFreezeVersion: 1,
+        })
+        expect(result.range.uncapturedIds).toHaveLength(201)
+        expect(result).toMatchObject({
+          cohortMatches: false,
+          wholeSourceMatches: false,
+          range: { hasMore: true, uncapturedTruncated: true },
+        })
+      } finally {
+        await current()
+          .sql`delete from members.teacher_threads where id in(select(lpad(to_hex(g),8,'0')||'-0000-4000-8000-000000000000')::uuid from generate_series(1,210) g)`
+      }
+    })
+
+    test('importação histórica preserva IDs, microssegundos, autoria NULL e cortes temporais de leitura', async () => {
+      const thirdId = randomUUID(),
+        secondStaff = randomUUID(),
+        exact = '2026-12-01T00:00:00.123456Z',
+        later = '2026-12-01T00:00:00.123457Z',
+        f = await historicalImportFixture({
+          setup: async (seed) => {
+            await current()
+              .sql`update members.teacher_messages set created_at=${exact} where thread_id=${seed.id}`
+            await current()
+              .sql`update members.teacher_threads set student_last_read_at=${exact},teacher_last_read_at='2026-12-01T00:00:00.999999Z',last_message_at=${later} where id=${seed.id}`
+            await current()
+              .sql`insert into members.teacher_messages(id,thread_id,author_role,author_id,author_name,body,spoken,created_at)
+            values(${thirdId},${seed.id},'teacher',NULL,NULL,'Resposta com autoria antiga ausente',false,${later})`
+            await current()
+              .sql`insert into members.teacher_thread_staff_reads(thread_id,staff_user_id,read_at) values(${seed.id},${secondStaff},'2026-12-01T00:00:00.123455Z')`
+          },
+        }),
+        receipt = await f.importer.import(f.inspection, f.importCommand)
+      expect(receipt).toMatchObject({
+        state: 'recorded',
+        conversationId: f.id,
+        identity: {
+          kind: 'learner_profile',
+          profileId: f.userId,
+          creatorAccountSnapshotId: f.creator,
+        },
+        messageCount: 3,
+        staffReadCount: 2,
+      })
+      expect(receipt.targetHash).toMatch(/^[a-f0-9]{64}$/)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toMatchObject([
+        { lastMessageSequence: 3, studentReadSequence: 2, creatorAccountSnapshotId: f.creator },
+      ])
+      const rows = await current()
+        .sql`select id,sequence,author_id,request,to_char(created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as exact from members.learning_conversation_messages where conversation_id=${f.id} order by sequence`
+      expect(rows.map((row) => row.id)).toEqual([...[f.firstId, f.secondId].sort(), thirdId])
+      expect(rows.map((row) => row.exact)).toEqual([exact, exact, later])
+      expect(rows.map((row) => row.request)).toEqual([null, null, null])
+      expect(rows[2]?.author_id).toBeNull()
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationStaffReads)
+          .where(eq(learningConversationStaffReads.conversationId, f.id)),
+      ).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ staffUserId: f.staffId, readSequence: 2 }),
+          expect.objectContaining({ staffUserId: secondStaff, readSequence: 0 }),
+        ]),
+      )
+      expect(
+        (await conversations().read(importedLearnerContext(f), conversationScope, f.id))
+          .conversation.unread,
+      ).toBe(true)
+      const staff = new DrizzleStaffConversationRepository(current().db, clock),
+        target = {
+          subject: { kind: 'learner_profile' as const, profileId: f.userId },
+          scope: conversationScope,
+        }
+      expect(
+        (
+          await staff.read(
+            staffProof('read', { userId: f.staffId, sessionId: randomUUID() }),
+            target,
+            f.id,
+          )
+        ).conversation.unread,
+      ).toBe(false)
+      expect(
+        (
+          await staff.read(
+            staffProof('read', { userId: secondStaff, sessionId: randomUUID() }),
+            target,
+            f.id,
+          )
+        ).conversation.unread,
+      ).toBe(true)
+      expect(JSON.stringify(receipt).includes('Resposta com autoria')).toBe(false)
+      expect(JSON.stringify(receipt).includes(f.proof.request.actor.sessionId)).toBe(false)
+      expect(
+        await current()
+          .db.select({ id: teacherThreads.id, accountId: teacherThreads.accountId })
+          .from(teacherThreads)
+          .where(eq(teacherThreads.id, f.id)),
+      ).toEqual([{ id: f.id, accountId: null }])
+    })
+
+    test('importação histórica mantém watermark NULL e não transforma mensagem importada em recibo de novo comando', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toMatchObject([{ studentLastReadAt: null, studentReadSequence: 0, lastMessageSequence: 2 }])
+      expect(
+        await rejected(() =>
+          conversations().post(
+            importedLearnerContext(f),
+            conversationScope,
+            {
+              id: f.firstId,
+              target: { kind: 'conversation', conversationId: f.id },
+              body: 'Pergunta privada',
+              spoken: true,
+              authorName: 'Aluno privado',
+              helpContext: null,
+            },
+            conversationMetadata,
+          ),
+        ),
+      ).toBeInstanceOf(LearningConflictError)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.conversationId, f.id)),
+      ).toHaveLength(2)
+    })
+
+    test('importação histórica detecta baseline de destino adulterado no recibo sem reparar ou reimportar', async () => {
+      const f = await historicalImportFixture()
+      await f.importer.import(f.inspection, f.importCommand)
+      await current()
+        .db.update(conversationHistoryImports)
+        .set({ targetHash: '0'.repeat(64) })
+        .where(eq(conversationHistoryImports.id, f.importCommand.id))
+      expect(
+        await rejectedOrNull(() => f.importer.import(f.inspection, f.importCommand)),
+      ).toBeInstanceOf(ConversationHistoryImportConflictError)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.conversationId, f.id)),
+      ).toHaveLength(2)
+      expect(
+        await current()
+          .db.select({ targetHash: conversationHistoryImports.targetHash })
+          .from(conversationHistoryImports)
+          .where(eq(conversationHistoryImports.id, f.importCommand.id)),
+      ).toEqual([{ targetHash: '0'.repeat(64) }])
+    })
+
+    test('importação histórica serializa nonce e recusa corpo ou operador divergentes sem duplicar o destino', async () => {
+      const f = await historicalImportFixture(),
+        results = await Promise.all([
+          f.importer.import(f.inspection, f.importCommand),
+          f.importer.import(f.inspection, f.importCommand),
+        ])
+      expect(results.map((row) => row.state).sort()).toEqual(['recorded', 'replayed'])
+      expect(results[0]?.resultHash).toBe(results[1]?.resultHash)
+      const renewed = renewedHistoryInspection(f.inspection, base)
+      expect(await f.importer.import(renewed, f.importCommand)).toMatchObject({
+        state: 'replayed',
+        resultHash: results[0]?.resultHash,
+      })
+      for (const changed of [
+        { ...f.importCommand, reason: 'Um motivo diferente não pode adotar o mesmo recibo.' },
+        { ...f.importCommand, expectedFreezeVersion: 2 },
+        { ...f.importCommand, id: randomUUID() },
+      ])
+        expect(await rejected(() => f.importer.import(renewed, changed))).toBeInstanceOf(
+          ConversationHistoryImportConflictError,
+        )
+      const other = { ...staffProof('manage'), role: 'admin' as const },
+        actor = other.request.actor,
+        otherSource = { ...f.inspection, request: { actor, ids: [f.userId] }, operator: other }
+      expect(await rejected(() => f.importer.import(otherSource, f.importCommand))).toBeInstanceOf(
+        ConversationHistoryImportConflictError,
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.conversationId, f.id)),
+      ).toHaveLength(2)
+      expect(
+        await current()
+          .db.select({ sid: conversationHistoryImports.actorSessionSnapshotId })
+          .from(conversationHistoryImports)
+          .where(eq(conversationHistoryImports.id, f.importCommand.id)),
+      ).toEqual([{ sid: f.proof.request.actor.sessionId }])
+    })
+
+    test('importação histórica repete recibo original depois de mensagem nova sem voltar ao snapshot antigo', async () => {
+      const f = await historicalImportFixture(),
+        first = await f.importer.import(f.inspection, f.importCommand),
+        reply = await conversations().post(
+          importedLearnerContext(f),
+          conversationScope,
+          {
+            ...conversationPost('Mensagem canônica posterior'),
+            target: { kind: 'conversation', conversationId: f.id },
+          },
+          conversationMetadata,
+        ),
+        renewed = renewedHistoryInspection(f.inspection, base),
+        absent = rehashInspection({
+          ...renewed,
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        })
+      expect(await f.importer.import(absent, f.importCommand)).toEqual({
+        ...first,
+        state: 'replayed',
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.conversationId, f.id)),
+      ).toHaveLength(3)
+      expect(
+        await current()
+          .db.select({ body: learningConversationMessages.body })
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.id, reply.messageId)),
+      ).toEqual([{ body: 'Mensagem canônica posterior' }])
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toMatchObject([{ lastMessageSequence: 3 }])
+    })
+
+    test('importação histórica não recria conversa removida ao repetir recibo após purgar o payload do backup', async () => {
+      const f = await historicalImportFixture(),
+        first = await f.importer.import(f.inspection, f.importCommand),
+        expiry = base + 86400000
+      await current().db.delete(learningConversations).where(eq(learningConversations.id, f.id))
+      await current()
+        .db.update(canonicalLearnerProfiles)
+        .set({ deletedAt: clock() })
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      await new DrizzleConversationHistoryBackupRetention(
+        current().db,
+        () => new Date(expiry),
+      ).expire(10)
+      const renewed = renewedHistoryInspection(f.inspection, expiry),
+        absent = rehashInspection({
+          ...renewed,
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        }),
+        repo = new DrizzleConversationHistoryImportRepository(current().db, () => new Date(expiry))
+      expect(await repo.import(absent, f.importCommand)).toEqual({ ...first, state: 'replayed' })
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.conversationId, f.id)),
+      ).toHaveLength(0)
+    })
+
+    test('importação histórica exige backup retido e não cria destino com cópia vencida', async () => {
+      const f = await historicalImportFixture(),
+        expiry = base + 86400000,
+        renewed = renewedHistoryInspection(f.inspection, expiry),
+        repo = new DrizzleConversationHistoryImportRepository(current().db, () => new Date(expiry))
+      expect(await rejected(() => repo.import(renewed, f.importCommand))).toMatchObject({
+        code: 'CONVERSATION_HISTORY_BACKUP_UNAVAILABLE',
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+      expect(await current().db.select().from(conversationHistoryImports)).toHaveLength(0)
+    })
+
+    test('importação histórica não adota destino prévio com o mesmo ID e outro namespace', async () => {
+      const f = await historicalImportFixture()
+      await current().db.insert(learningConversations).values({
+        id: f.id,
+        subjectKind: 'adult_account',
+        subjectId: f.userId,
+        creatorAccountSnapshotId: f.userId,
+        audience: 'kids',
+        scopeKey: 'profile',
+        contextType: 'general',
+        contextRef: null,
+        workflowStatus: 'resolved',
+        lastMessageSequence: 0,
+        studentReadSequence: 0,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      expect(await rejected(() => f.importer.import(f.inspection, f.importCommand))).toBeInstanceOf(
+        ConversationHistoryImportConflictError,
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toMatchObject([
+        { subjectKind: 'adult_account', subjectId: f.userId, lastMessageSequence: 0 },
+      ])
+      expect(await current().db.select().from(conversationHistoryImports)).toHaveLength(0)
+    })
+
+    test('importação histórica adulta ignora estado da criança coexistente e não abre seu namespace', async () => {
+      const f = await historicalImportFixture({ subjectKind: 'adult_account' }),
+        record = f.inspection.records[0]
+      if (!record?.profile) throw new Error('Perfil coexistente ausente.')
+      const currentAdult = rehashInspection({
+        ...f.inspection,
+        records: [
+          { ...record, profile: { ...record.profile, status: 'archived' }, creation: null },
+        ],
+      })
+      expect(await f.importer.import(currentAdult, f.importCommand)).toMatchObject({
+        identity: { kind: 'adult_account', accountId: f.userId },
+        state: 'recorded',
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        (
+          await conversations().read(
+            { kind: 'adult_account', accountId: f.userId },
+            conversationScope,
+            f.id,
+          )
+        ).messages,
+      ).toHaveLength(2)
+      expect(
+        await rejected(() =>
+          conversations().read(importedLearnerContext(f), conversationScope, f.id),
+        ),
+      ).toBeInstanceOf(ContentNotFoundError)
+    })
+
+    test('importação histórica vazia preserva conversa e leitores sem inventar mensagens', async () => {
+      const f = await historicalImportFixture({
+        setup: async (seed) => {
+          await current().sql`delete from members.teacher_messages where thread_id=${seed.id}`
+        },
+      })
+      expect(await f.importer.import(f.inspection, f.importCommand)).toMatchObject({
+        messageCount: 0,
+        staffReadCount: 1,
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toMatchObject([{ lastMessageSequence: 0, studentReadSequence: 0 }])
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.conversationId, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationStaffReads)
+          .where(eq(learningConversationStaffReads.conversationId, f.id)),
+      ).toMatchObject([{ staffUserId: f.staffId, readSequence: 0 }])
+    })
+
+    test('importação histórica não materializa criança que perdeu o registro canônico após a classificação', async () => {
+      const f = await historicalImportFixture()
+      await current()
+        .db.delete(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      expect(await rejected(() => f.importer.import(f.inspection, f.importCommand))).toBeInstanceOf(
+        LearnerProfileConflictError,
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+      expect(await current().db.select().from(conversationHistoryImports)).toHaveLength(0)
+    })
+
+    test('importação histórica não inventa leitura default para mensagem anterior ao epoch', async () => {
+      const f = await historicalImportFixture({
+        setup: async (seed) => {
+          await current()
+            .sql`update members.teacher_messages set created_at='1969-12-31T23:59:59.999999Z' where id=${seed.firstId}`
+        },
+      })
+      expect(await rejected(() => f.importer.import(f.inspection, f.importCommand))).toBeInstanceOf(
+        ConversationHistoryImportConflictError,
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+      expect(await current().db.select().from(conversationHistoryImports)).toHaveLength(0)
+    })
+
+    test('importação histórica recusa contexto canônico já ocupado por outro ID sem sobrescrever', async () => {
+      const f = await historicalImportFixture({
+          setup: async (seed) => {
+            await current()
+              .sql`update members.teacher_threads set context_type='pinta_recovery',context_ref='contexto-historico' where id=${seed.id}`
+          },
+        }),
+        otherId = randomUUID()
+      await current().db.insert(learningConversations).values({
+        id: otherId,
+        subjectKind: 'learner_profile',
+        subjectId: f.userId,
+        creatorAccountSnapshotId: f.creator,
+        audience: 'kids',
+        scopeKey: 'profile',
+        contextType: 'pinta_recovery',
+        contextRef: 'contexto-historico',
+        workflowStatus: 'resolved',
+        lastMessageSequence: 0,
+        studentReadSequence: 0,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      try {
+        expect(
+          await rejected(() => f.importer.import(f.inspection, f.importCommand)),
+        ).toBeInstanceOf(ConversationHistoryImportConflictError)
+        expect(
+          await current()
+            .db.select()
+            .from(learningConversations)
+            .where(eq(learningConversations.id, otherId)),
+        ).toMatchObject([{ workflowStatus: 'resolved', lastMessageSequence: 0 }])
+        expect(
+          await current()
+            .db.select()
+            .from(learningConversations)
+            .where(eq(learningConversations.id, f.id)),
+        ).toHaveLength(0)
+        expect(await current().db.select().from(conversationHistoryImports)).toHaveLength(0)
+      } finally {
+        await current()
+          .db.delete(learningConversations)
+          .where(eq(learningConversations.id, otherId))
+      }
+    })
+
+    test('importação histórica reverte thread criada quando um ID de mensagem pertence a outro destino', async () => {
+      const f = await historicalImportFixture(),
+        otherId = randomUUID(),
+        otherOwner = randomUUID()
+      await current().db.insert(learningConversations).values({
+        id: otherId,
+        subjectKind: 'adult_account',
+        subjectId: otherOwner,
+        creatorAccountSnapshotId: otherOwner,
+        audience: 'adult',
+        scopeKey: 'profile',
+        contextType: 'general',
+        contextRef: null,
+        workflowStatus: 'resolved',
+        lastMessageSequence: 1,
+        studentReadSequence: 0,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      await current().db.insert(learningConversationMessages).values({
+        id: f.firstId,
+        conversationId: otherId,
+        sequence: 1,
+        authorRole: 'teacher',
+        authorId: null,
+        authorName: null,
+        body: 'Mensagem de outro destino',
+        spoken: false,
+        helpContext: null,
+        request: null,
+        createdAt: clock(),
+      })
+      try {
+        expect(
+          await rejected(() => f.importer.import(f.inspection, f.importCommand)),
+        ).toBeInstanceOf(ConversationHistoryImportConflictError)
+        expect(
+          await current()
+            .db.select({
+              conversationId: learningConversationMessages.conversationId,
+              body: learningConversationMessages.body,
+            })
+            .from(learningConversationMessages)
+            .where(eq(learningConversationMessages.id, f.firstId)),
+        ).toEqual([{ conversationId: otherId, body: 'Mensagem de outro destino' }])
+        expect(
+          await current()
+            .db.select()
+            .from(learningConversations)
+            .where(eq(learningConversations.id, f.id)),
+        ).toHaveLength(0)
+        expect(await current().db.select().from(conversationHistoryImports)).toHaveLength(0)
+      } finally {
+        await current()
+          .db.delete(learningConversations)
+          .where(eq(learningConversations.id, otherId))
+      }
+    })
+
+    for (const scenario of [
+      {
+        label: 'autoridade durante mensagens',
+        table: 'members.learning_conversation_messages',
+        start: base,
+        end: base + 2000,
+        code: 'LEARNING_HISTORY_SOURCE_UNAVAILABLE',
+      },
+      {
+        label: 'backup durante recibo',
+        table: 'members.conversation_history_imports',
+        start: base + 86400000 - 100,
+        end: base + 86400000 + 100,
+        code: 'CONVERSATION_HISTORY_BACKUP_UNAVAILABLE',
+      },
+    ])
+      test(`importação histórica reverte todo o destino se expira ${scenario.label}`, async () => {
+        const f = await historicalImportFixture(),
+          entered = Promise.withResolvers<void>(),
+          release = Promise.withResolvers<void>()
+        let time = scenario.start
+        const proof = renewedHistoryInspection(f.inspection, time),
+          repo = new DrizzleConversationHistoryImportRepository(current().db, () => new Date(time))
+        await current().db.execute(
+          sql`create function members.test_expire_history_import() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:import-expiry',0)); return NEW; end $$`,
+        )
+        await current().db.execute(
+          sql`create trigger test_expire_history_import before insert on ${sql.raw(scenario.table)} for each row execute function members.test_expire_history_import()`,
+        )
+        const holder = current().db.transaction(async (tx) => {
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtextextended('storage-test:import-expiry',0))`,
+          )
+          entered.resolve()
+          await release.promise
+        })
+        await entered.promise
+        const pending = rejectedOrNull(() => repo.import(proof, f.importCommand))
+        try {
+          await waitForDatabaseWait()
+          time = scenario.end
+          const mutable = proof.operator as ResolvedStaffConversationAuthorization
+          mutable.validUntil = new Date(scenario.start + 4000).toISOString()
+          f.importCommand.reason = 'Mutação externa não altera o comando em andamento.'
+          release.resolve()
+          expect(await pending).toMatchObject({ code: scenario.code })
+        } finally {
+          release.resolve()
+          await holder
+          await pending
+          await current().db.execute(
+            sql`drop trigger test_expire_history_import on ${sql.raw(scenario.table)}`,
+          )
+          await current().db.execute(sql`drop function members.test_expire_history_import()`)
+        }
+        expect(
+          await current()
+            .db.select()
+            .from(learningConversations)
+            .where(eq(learningConversations.id, f.id)),
+        ).toHaveLength(0)
+        expect(
+          await current()
+            .db.select()
+            .from(learningConversationMessages)
+            .where(eq(learningConversationMessages.conversationId, f.id)),
+        ).toHaveLength(0)
+        expect(
+          await current()
+            .db.select()
+            .from(learningConversationStaffReads)
+            .where(eq(learningConversationStaffReads.conversationId, f.id)),
+        ).toHaveLength(0)
+        expect(await current().db.select().from(conversationHistoryImports)).toHaveLength(0)
+        expect(
+          await current()
+            .db.select({ id: conversationHistoryBackups.id })
+            .from(conversationHistoryBackups),
+        ).toHaveLength(1)
+      })
+
+    test('backup histórico copia fonte integral com hash SQL e microssegundos sem devolver conteúdo privado', async () => {
+      const f = await historicalBackupFixture(),
+        receipt = await f.backup.create(f.inspection, f.backupCommand)
+      expect(receipt).toMatchObject({
+        id: f.backupCommand.id,
+        availability: 'retained',
+        state: 'recorded',
+        sourceHash: f.query.expectedSourceHash,
+        messageCount: 2,
+        staffReadCount: 1,
+        createdAt: clock().toISOString(),
+        expiresAt: new Date(base + 86400000).toISOString(),
+        purgedAt: null,
+      })
+      const [stored] = await current().sql`select source_hash,
+        encode(sha256(convert_to(payload::text,'UTF8')),'hex') as hash,
+        payload->'thread'->'account_id' as original_account,
+        payload->'messages'->0->>'created_at' as first_time,
+        payload->'messages'->1->>'created_at' as second_time,
+        payload->'messages'->0->>'body' as first_body,
+        payload->'staffReads'->0->>'read_at' as staff_time
+        from members.conversation_history_backups where id=${f.backupCommand.id}`
+      expect(stored).toMatchObject({
+        source_hash: f.query.expectedSourceHash,
+        hash: f.query.expectedSourceHash,
+        original_account: null,
+        first_time: '2026-12-01T00:00:00.123456+00:00',
+        second_time: '2026-12-01T00:00:00.123457+00:00',
+        first_body: 'Pergunta privada',
+        staff_time: '2026-12-01T00:00:00.123456+00:00',
+      })
+      expect(JSON.stringify(receipt).includes('Pergunta privada')).toBe(false)
+      expect(JSON.stringify(receipt).includes(f.proof.request.actor.sessionId)).toBe(false)
+      expect(
+        await current()
+          .db.select({ id: teacherThreads.id })
+          .from(teacherThreads)
+          .where(eq(teacherThreads.id, f.id)),
+      ).toHaveLength(1)
+      expect((await f.reader.read(f.inspection, f.query)).state).toBe('current')
+    })
+
+    test('backup histórico exige pausa e versão correspondentes sem criar cópia com a fonte aberta', async () => {
+      const f = await historicalBackupFixture(false)
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        ConversationSourceConflictError,
+      )
+      await new DrizzleConversationSourceControlRepository(current().db, clock).freeze(f.proof, {
+        id: randomUUID(),
+        action: 'freeze',
+        expectedVersion: 0,
+        reason: 'Pausa revisada antes da cópia do histórico.',
+      })
+      expect(
+        await rejected(() =>
+          f.backup.create(f.inspection, { ...f.backupCommand, expectedFreezeVersion: 2 }),
+        ),
+      ).toBeInstanceOf(ConversationSourceConflictError)
+      expect(await current().db.select().from(conversationHistoryBackups)).toHaveLength(0)
+    })
+
+    test('backup histórico conserva nonce, retenção e recibo com nova sessão ou após sumir a identidade atual', async () => {
+      const f = await historicalBackupFixture(),
+        results = await Promise.all([
+          f.backup.create(f.inspection, f.backupCommand),
+          f.backup.create(f.inspection, f.backupCommand),
+        ])
+      expect(results.map((row) => row.state).sort()).toEqual(['recorded', 'replayed'])
+      const renewed = renewedHistoryInspection(f.inspection, base),
+        absent = rehashInspection({
+          ...renewed,
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        })
+      expect(await f.backup.create(absent, f.backupCommand)).toMatchObject({
+        state: 'replayed',
+        expiresAt: new Date(base + 86400000).toISOString(),
+      })
+      for (const changed of [
+        { ...f.backupCommand, retentionDays: 30 },
+        { ...f.backupCommand, reason: 'Uma razão diferente não pode renovar o mesmo backup.' },
+      ])
+        expect(await rejected(() => f.backup.create(renewed, changed))).toBeInstanceOf(
+          ConversationHistoryBackupConflictError,
+        )
+      const [stored] = await current()
+        .db.select({ sid: conversationHistoryBackups.actorSessionSnapshotId })
+        .from(conversationHistoryBackups)
+        .where(eq(conversationHistoryBackups.id, f.backupCommand.id))
+      expect(stored?.sid).toBe(f.proof.request.actor.sessionId)
+    })
+
+    test('backup histórico expira sem renovar ou recriar payload no replay e worker é idempotente', async () => {
+      const f = await historicalBackupFixture()
+      await f.backup.create(f.inspection, f.backupCommand)
+      expect(
+        await new DrizzleConversationHistoryBackupRetention(current().db, clock).expire(10),
+      ).toEqual({ purged: 0 })
+      const expiredAt = base + 86400000,
+        renewed = renewedHistoryInspection(f.inspection, expiredAt),
+        expired = new DrizzleConversationHistoryBackupRepository(
+          current().db,
+          () => new Date(expiredAt),
+        )
+      expect(await expired.create(renewed, f.backupCommand)).toMatchObject({
+        state: 'replayed',
+        availability: 'expired',
+        purgedAt: null,
+      })
+      const worker = new DrizzleConversationHistoryBackupRetention(
+          current().db,
+          () => new Date(expiredAt),
+        ),
+        results = await Promise.all([worker.expire(1), worker.expire(1)])
+      expect(results.reduce((sum, row) => sum + row.purged, 0)).toBe(1)
+      expect(await expired.create(renewed, f.backupCommand)).toMatchObject({
+        state: 'replayed',
+        availability: 'purged',
+        purgedAt: new Date(expiredAt).toISOString(),
+      })
+      expect(
+        await current()
+          .db.select({
+            payload: conversationHistoryBackups.payload,
+            reason: conversationHistoryBackups.purgeReason,
+          })
+          .from(conversationHistoryBackups)
+          .where(eq(conversationHistoryBackups.id, f.backupCommand.id)),
+      ).toEqual([{ payload: null, reason: 'retention' }])
+      expect(await worker.expire(200)).toEqual({ purged: 0 })
+    })
+
+    test('backup histórico não cria imagem com revisão substituída, origem divergente ou perfil terminal', async () => {
+      const f = await historicalBackupFixture(),
+        record = f.inspection.records[0]
+      if (!record?.profile) throw new Error('Perfil ausente.')
+      const divergent = rehashInspection({
+        ...f.inspection,
+        records: [
+          { ...record, profile: { ...record.profile, createdAt: '2026-11-28T00:00:00.000001Z' } },
+        ],
+      })
+      expect(await rejected(() => f.backup.create(divergent, f.backupCommand))).toBeInstanceOf(
+        ConversationHistoryBackupConflictError,
+      )
+      await current()
+        .db.update(canonicalLearnerProfiles)
+        .set({ deletedAt: clock() })
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        LearnerProfileConflictError,
+      )
+      await current()
+        .db.update(canonicalLearnerProfiles)
+        .set({ deletedAt: null })
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      const pending: ClassifyConversationHistory = {
+        ...f.classificationCommand,
+        id: randomUUID(),
+        planId: f.backupCommand.planId,
+        expectedPlanHash: f.backupCommand.expectedPlanHash,
+        expectedSourceHash: f.backupCommand.expectedSourceHash,
+        replaces: f.backupCommand.classificationId,
+        decision: { state: 'needs_review' },
+      }
+      await f.classifier.classify(f.inspection, pending)
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        ConversationHistoryBackupConflictError,
+      )
+      expect(await current().db.select().from(conversationHistoryBackups)).toHaveLength(0)
+    })
+
+    test('backup histórico aceita criança após cerca do criador, mas não ator cercado nem nova cópia após encerramento', async () => {
+      const f = await historicalBackupFixture()
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.creator, createdAt: clock() })
+      expect(await f.backup.create(f.inspection, f.backupCommand)).toMatchObject({
+        state: 'recorded',
+      })
+      await current()
+        .db.update(canonicalLearnerProfiles)
+        .set({ deletedAt: clock() })
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      expect(
+        await rejected(() =>
+          f.backup.create(f.inspection, { ...f.backupCommand, id: randomUUID() }),
+        ),
+      ).toBeInstanceOf(LearnerProfileConflictError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        ForbiddenError,
+      )
+      expect(
+        await current()
+          .db.select({ id: conversationHistoryBackups.id })
+          .from(conversationHistoryBackups),
+      ).toHaveLength(1)
+    })
+
+    test('backup histórico detecta payload ou comando divergentes sem reparar pela fonte', async () => {
+      const f = await historicalBackupFixture()
+      await f.backup.create(f.inspection, f.backupCommand)
+      expect(
+        sqlFailureMatches(
+          await rejected(
+            () =>
+              current()
+                .sql`update members.conversation_history_backups set payload=jsonb_set(payload,'{messages,0,body}','"Texto divergente"'::jsonb) where id=${f.backupCommand.id}`,
+          ),
+          ['23514'],
+        ),
+      ).toBe(true)
+      await current()
+        .db.update(conversationHistoryBackups)
+        .set({
+          command: {
+            ...f.backupCommand,
+            reason: 'Comando adulterado não é um recibo válido de backup.',
+          },
+        })
+        .where(eq(conversationHistoryBackups.id, f.backupCommand.id))
+      expect(await rejected(() => f.backup.create(f.inspection, f.backupCommand))).toBeInstanceOf(
+        ConversationHistoryBackupConflictError,
+      )
+    })
+
+    test('backup histórico retido fica protegido por lock e vencido é recusado para importação', async () => {
+      const f = await historicalBackupFixture()
+      await f.backup.create(f.inspection, f.backupCommand)
+      const entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        expiry = base + 86400000,
+        holder = current().db.transaction(async (tx) => {
+          const row = await readConversationHistoryBackup(tx, f.backupCommand.id, clock)
+          assertConversationHistoryBackupRetained(row, clock())
+          entered.resolve()
+          await release.promise
+        })
+      await entered.promise
+      const worker = new DrizzleConversationHistoryBackupRetention(
+        current().db,
+        () => new Date(expiry),
+      )
+      try {
+        expect(await worker.expire(1)).toEqual({ purged: 0 })
+      } finally {
+        release.resolve()
+        await holder
+      }
+      expect(
+        await rejected(() =>
+          current().db.transaction(async (tx) => {
+            const row = await readConversationHistoryBackup(
+              tx,
+              f.backupCommand.id,
+              () => new Date(expiry),
+            )
+            assertConversationHistoryBackupRetained(row, new Date(expiry))
+          }),
+        ),
+      ).toMatchObject({ code: 'CONVERSATION_HISTORY_BACKUP_UNAVAILABLE' })
+      expect(await worker.expire(1)).toEqual({ purged: 1 })
+      expect(
+        await rejected(() =>
+          current().db.transaction(async (tx) => {
+            const row = await readConversationHistoryBackup(
+              tx,
+              f.backupCommand.id,
+              () => new Date(expiry),
+            )
+            assertConversationHistoryBackupRetained(row, new Date(expiry))
+          }),
+        ),
+      ).toMatchObject({ code: 'CONVERSATION_HISTORY_BACKUP_UNAVAILABLE' })
+    })
+
+    test('backup histórico desfaz payload e recibo se a prova vence durante a cópia', async () => {
+      const f = await historicalBackupFixture(),
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      let time = base
+      const repo = new DrizzleConversationHistoryBackupRepository(
+        current().db,
+        () => new Date(time),
+      )
+      await current().db.execute(
+        sql`create function members.test_expire_history_backup() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:history-backup-expiry',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_expire_history_backup before insert on members.conversation_history_backups for each row execute function members.test_expire_history_backup()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:history-backup-expiry',0))`,
+        )
+        entered.resolve()
+        await release.promise
+      })
+      await entered.promise
+      const pending = rejectedOrNull(() => repo.create(f.inspection, f.backupCommand))
+      try {
+        await waitForDatabaseWait()
+        time = base + 2000
+        f.proof.validUntil = new Date(base + 4000).toISOString()
+        f.backupCommand.retentionDays = 30
+        release.resolve()
+        expect(await pending).toBeInstanceOf(HistoryIdentitySourceUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_expire_history_backup on members.conversation_history_backups`,
+        )
+        await current().db.execute(sql`drop function members.test_expire_history_backup()`)
+      }
+      expect(await current().db.select().from(conversationHistoryBackups)).toHaveLength(0)
+      expect(await current().db.select().from(conversationSourceControls)).toMatchObject([
+        { mode: 'frozen' },
+      ])
+    })
+
+    test('backup histórico exige nova revisão se a intenção de criação desaparece ou muda', async () => {
+      const f = await historicalBackupFixture(),
+        record = f.inspection.records[0]
+      if (!record?.creation) throw new Error('Intenção original ausente.')
+      for (const creation of [
+        null,
+        { ...record.creation, requestId: randomUUID() },
+        { ...record.creation, createdAt: '2026-11-28T00:00:00.000001Z' },
+      ]) {
+        const changed = rehashInspection({ ...f.inspection, records: [{ ...record, creation }] })
+        expect(
+          await rejectedOrNull(() => f.backup.create(changed, f.backupCommand)),
+        ).toBeInstanceOf(ConversationHistoryBackupConflictError)
+      }
+      expect(await current().db.select().from(conversationHistoryBackups)).toHaveLength(0)
+      const currentFacts = rehashInspection({
+          ...f.inspection,
+          records: [{ ...record, creation: null }],
+        }),
+        reviewed: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          id: randomUUID(),
+          planId: f.backupCommand.planId,
+          expectedPlanHash: f.backupCommand.expectedPlanHash,
+          expectedSourceHash: f.backupCommand.expectedSourceHash,
+          expectedIdentityHash: currentFacts.snapshotHash,
+          replaces: f.backupCommand.classificationId,
+        }
+      await f.classifier.classify(currentFacts, reviewed)
+      expect(
+        await f.backup.create(currentFacts, { ...f.backupCommand, classificationId: reviewed.id }),
+      ).toMatchObject({ state: 'recorded' })
+    })
+
+    test('backup histórico de adulto não depende da intenção ou do estado da criança com UUID igual', async () => {
+      const f = await historicalBackupFixture(true, 'adult_account'),
+        record = f.inspection.records[0]
+      if (!record?.profile) throw new Error('Perfil coexistente ausente.')
+      const changedChild = rehashInspection({
+        ...f.inspection,
+        records: [
+          { ...record, profile: { ...record.profile, status: 'archived' }, creation: null },
+        ],
+      })
+      expect(await f.backup.create(changedChild, f.backupCommand)).toMatchObject({
+        state: 'recorded',
+        availability: 'retained',
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+    })
+
+    test('backup histórico recalcula disponibilidade após aguardar lock e atravessar expiração', async () => {
+      const f = await historicalBackupFixture()
+      await f.backup.create(f.inspection, f.backupCommand)
+      const expiry = base + 86400000,
+        entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      let time = expiry - 100
+      const proof = renewedHistoryInspection(f.inspection, time),
+        repo = new DrizzleConversationHistoryBackupRepository(current().db, () => new Date(time)),
+        holder = current().db.transaction(async (tx) => {
+          await tx
+            .select({ id: conversationHistoryBackups.id })
+            .from(conversationHistoryBackups)
+            .where(eq(conversationHistoryBackups.id, f.backupCommand.id))
+            .for('update')
+          entered.resolve()
+          await release.promise
+        })
+      await entered.promise
+      const pending = repo.create(proof, f.backupCommand),
+        observed = pending.then(
+          (value) => ({ value }),
+          (error: unknown) => ({ error }),
+        )
+      try {
+        await waitForDatabaseWait('transactionid')
+        time = expiry + 100
+        release.resolve()
+        expect(await observed).toMatchObject({
+          value: {
+            state: 'replayed',
+            availability: 'expired',
+            expiresAt: new Date(expiry).toISOString(),
+          },
+        })
+      } finally {
+        release.resolve()
+        await holder
+        await observed
+      }
+    })
+
+    test('caso histórico apresenta conteúdo real paginado com microssegundos, sem prova de sessão ou efeitos de leitura', async () => {
+      const f = await historicalCaseFixture(),
+        first = await f.reader.read(f.inspection, f.query)
+      if (first.state !== 'current' || !first.after) throw new Error('Caso atual esperado.')
+      expect(first).toMatchObject({
+        messageCount: 2,
+        staffReadCount: 1,
+        done: false,
+        currentReview: null,
+        thread: { id: f.id, historicalAccountId: null },
+        identity: {
+          hash: f.inspection.snapshotHash,
+          record: { id: f.userId, profile: { recordCreatorAccountId: f.creator } },
+        },
+      })
+      expect(first.messages).toMatchObject([
+        {
+          id: f.firstId,
+          authorName: 'Aluno privado',
+          body: 'Pergunta privada',
+          spoken: true,
+          createdAt: '2026-12-01T00:00:00.123456Z',
+        },
+      ])
+      const second = await f.reader.read(f.inspection, { ...f.query, after: first.after })
+      if (second.state !== 'current' || !second.after) throw new Error('Segunda página ausente.')
+      expect(second.messages).toMatchObject([
+        {
+          id: f.secondId,
+          authorName: 'Equipe privada',
+          body: 'Resposta privada',
+          createdAt: '2026-12-01T00:00:00.123457Z',
+        },
+      ])
+      expect(second.done).toBe(true)
+      expect(await f.reader.read(f.inspection, { ...f.query, after: second.after })).toMatchObject({
+        state: 'current',
+        done: true,
+        messages: [],
+      })
+      expect(JSON.stringify(first).includes(f.proof.request.actor.sessionId)).toBe(false)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .sql`select to_char(read_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as value from members.teacher_thread_staff_reads where thread_id=${f.id} and staff_user_id=${f.staffId}`,
+      ).toMatchObject([{ value: '2026-12-01T00:00:00.123456Z' }])
+      expect((await f.repo.read(f.proof, f.query.planId)).candidates[0]?.sourceHash).toBe(
+        f.query.expectedSourceHash,
+      )
+    })
+
+    test('caso histórico recusa cursores alheios ou truncados e item/sujeito/hash divergentes', async () => {
+      const f = await historicalCaseFixture()
+      for (const after of [
+        { id: randomUUID(), createdAt: '2026-12-01T00:00:00.123456Z' },
+        { id: f.firstId, createdAt: '2026-12-01T00:00:00.123000Z' },
+      ])
+        expect(
+          await rejected(() => f.reader.read(f.inspection, { ...f.query, after })),
+        ).toBeInstanceOf(HistoryClassificationConflictError)
+      for (const change of [
+        { conversationId: randomUUID() },
+        { expectedPlanHash: '0'.repeat(64) },
+        { expectedSourceHash: '0'.repeat(64) },
+      ])
+        expect(
+          await rejected(() => f.reader.read(f.inspection, { ...f.query, ...change })),
+        ).toBeInstanceOf(HistoryClassificationConflictError)
+      expect(
+        await rejected(() => f.reader.read(f.inspection, { ...f.query, subjectId: randomUUID() })),
+      ).toBeInstanceOf(HistoryIdentitySourceUnavailableError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+      expect(await rejected(() => f.reader.read(f.inspection, f.query))).toBeInstanceOf(
+        ForbiddenError,
+      )
+    })
+
+    test('caso histórico sinaliza fonte alterada ou excluída sem devolver conteúdo ou identidade', async () => {
+      const f = await historicalCaseFixture()
+      await current()
+        .sql`update members.teacher_messages set body='Conteúdo novo não revisado' where id=${f.firstId}`
+      const changed = await f.reader.read(f.inspection, f.query)
+      expect(changed.state).toBe('changed')
+      expect('messages' in changed).toBe(false)
+      expect('identity' in changed).toBe(false)
+      expect(changed.currentSourceHash).not.toBe(f.query.expectedSourceHash)
+      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, f.id))
+      expect(await f.reader.read(f.inspection, f.query)).toEqual({
+        state: 'missing',
+        planId: f.query.planId,
+        conversationId: f.id,
+        capturedSourceHash: f.query.expectedSourceHash,
+        currentSourceHash: null,
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+    })
+
+    test('caso histórico lê a revisão global de outra coorte sem mudá-la ou exigir presença atual da identidade', async () => {
+      const f = await historicalCaseFixture(),
+        command: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          planId: f.query.planId,
+          expectedPlanHash: f.query.expectedPlanHash,
+          expectedSourceHash: f.query.expectedSourceHash,
+        },
+        decision = await f.classifier.classify(f.inspection, command),
+        nextPlan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        absent = rehashInspection({
+          ...f.inspection,
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        }),
+        currentCase = await f.reader.read(absent, {
+          ...f.query,
+          planId: nextPlan.id,
+          expectedPlanHash: nextPlan.sourceHash,
+        })
+      if (currentCase.state !== 'current') throw new Error('Fonte atual esperada.')
+      expect(currentCase.currentReview).toEqual({
+        classification: decision.classification,
+        reason: command.reason,
+      })
+      expect(currentCase.identity.record.profile).toBeNull()
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toMatchObject([{ planId: command.planId, classificationId: command.id }])
+    })
+
+    test('caso histórico respeita prazo final e timeout SQL real sem entregar mensagem privada', async () => {
+      const f = await historicalCaseFixture()
+      let calls = 0
+      const expired = new DrizzleConversationHistoryCaseReader(
+        current().db,
+        () => new Date(base + (++calls < 8 ? 0 : 2000)),
+      )
+      expect(await rejected(() => expired.read(f.inspection, f.query))).toBeInstanceOf(
+        HistoryIdentitySourceUnavailableError,
+      )
+      const locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        holder = current().db.transaction(async (tx) => {
+          await tx.execute(sql`lock table members.teacher_messages in access exclusive mode`)
+          locked.resolve()
+          await release.promise
+        })
+      await locked.promise
+      const short = {
+          ...f.inspection,
+          operator: { ...f.inspection.operator, validUntil: new Date(base + 250).toISOString() },
+        },
+        pending = rejectedOrNull(() => f.reader.read(short, f.query))
+      try {
+        await waitForDatabaseWait('relation')
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+      }
+    })
+
+    test('classificação histórica escolhe namespace explicitamente e mantém criador real sem importar ou conceder acesso', async () => {
+      const f = await historicalClassificationFixture()
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.creator, createdAt: clock() })
+      const result = await f.classifier.classify(f.inspection, f.classificationCommand)
+      expect(result.state).toBe('recorded')
+      expect(result.classification.decision).toEqual({
+        state: 'classified',
+        scopeKey: 'profile',
+        identity: {
+          kind: 'learner_profile',
+          profileId: f.userId,
+          creatorAccountSnapshotId: f.creator,
+        },
+      })
+      expect(result.classification.reviewedBy).toBe(f.proof.request.actor.userId)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toMatchObject([{ creatorAccountSnapshotId: f.creator, deletedAt: null }])
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(accessGrants)
+          .where(eq(accessGrants.beneficiaryId, f.userId)),
+      ).toHaveLength(0)
+      expect(JSON.stringify(result).includes('identityRecords')).toBe(false)
+      expect(JSON.stringify(result).includes(f.proof.request.actor.sessionId)).toBe(false)
+    })
+
+    test('classificação histórica mantém ausência em revisão sem materializar e permite escolha adulta explícita após CAS', async () => {
+      const f = await historicalClassificationFixture(),
+        absent = rehashInspection({
+          ...f.inspection,
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        }),
+        pendingCommand: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          expectedIdentityHash: absent.snapshotHash,
+          decision: { state: 'needs_review' },
+        },
+        pending = await f.classifier.classify(absent, pendingCommand)
+      expect(pending.classification.decision).toEqual({ state: 'needs_review' })
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      const adultCommand: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          id: randomUUID(),
+          replaces: pendingCommand.id,
+          decision: {
+            state: 'classified',
+            basis: 'reviewed_personal_history',
+            subjectKind: 'adult_account',
+          },
+        },
+        adult = await f.classifier.classify(f.inspection, adultCommand)
+      expect(adult.classification.decision).toEqual({
+        state: 'classified',
+        scopeKey: 'profile',
+        identity: { kind: 'adult_account', accountId: f.userId },
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect((await f.classifier.classify(absent, pendingCommand)).state).toBe('replayed')
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toMatchObject([{ classificationId: adultCommand.id }])
+    })
+
+    test('classificação histórica exige evidência consistente, identidade anterior e hashes exatos com rollback', async () => {
+      const f = await historicalClassificationFixture(),
+        record = f.inspection.records[0]
+      if (!record?.profile || !record.creation) throw new Error('Fonte infantil ausente.')
+      const invalid: HistoryIdentityInspection[] = [
+        { ...f.inspection, records: [{ ...record, profile: null, creation: null }] },
+        {
+          ...f.inspection,
+          records: [{ ...record, profile: { ...record.profile, status: 'archived' } }],
+        },
+        {
+          ...f.inspection,
+          records: [
+            { ...record, creation: { ...record.creation, creatorAccountId: randomUUID() } },
+          ],
+        },
+        {
+          ...f.inspection,
+          records: [
+            { ...record, profile: { ...record.profile, createdAt: '2026-12-01T00:00:00.000001Z' } },
+          ],
+        },
+      ]
+      for (const item of invalid) {
+        const proof = rehashInspection(item)
+        expect(
+          await rejected(() =>
+            f.classifier.classify(proof, {
+              ...f.classificationCommand,
+              expectedIdentityHash: proof.snapshotHash,
+            }),
+          ),
+        ).toBeInstanceOf(HistoryClassificationReviewRequiredError)
+      }
+      for (const key of ['expectedPlanHash', 'expectedSourceHash', 'expectedIdentityHash'] as const)
+        expect(
+          await rejected(() =>
+            f.classifier.classify(f.inspection, {
+              ...f.classificationCommand,
+              [key]: '0'.repeat(64),
+            }),
+          ),
+        ).toBeInstanceOf(HistoryClassificationConflictError)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.conversationId, f.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica serializa nonce e mantém recibo original com nova sessão e fatos alterados', async () => {
+      const f = await historicalClassificationFixture(),
+        results = await Promise.all([
+          f.classifier.classify(f.inspection, f.classificationCommand),
+          f.classifier.classify(f.inspection, f.classificationCommand),
+        ])
+      expect(results.map((row) => row.state).sort()).toEqual(['recorded', 'replayed'])
+      expect(results[0]?.classification).toEqual(results[1]?.classification)
+      const actor = { ...f.proof.request.actor, sessionId: randomUUID() },
+        renewed = rehashInspection({
+          ...f.inspection,
+          request: { actor, ids: [f.userId] },
+          operator: { ...f.proof, request: { actor, action: 'manage' }, userVersion: 3 },
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        })
+      await current()
+        .db.update(teacherThreads)
+        .set({ title: 'Fonte editada após decisão' })
+        .where(eq(teacherThreads.id, f.id))
+      expect(await f.classifier.classify(renewed, f.classificationCommand)).toEqual({
+        state: 'replayed',
+        classification: results[0]?.classification,
+      })
+      expect(
+        await rejected(() =>
+          f.classifier.classify(renewed, {
+            ...f.classificationCommand,
+            reason: 'Outro motivo exige nova operação de revisão.',
+          }),
+        ),
+      ).toBeInstanceOf(HistoryClassificationConflictError)
+      const other = staffProof('manage'),
+        otherSource = {
+          ...renewed,
+          request: { actor: other.request.actor, ids: [f.userId] },
+          operator: { ...other, role: 'admin' as const },
+        }
+      expect(
+        await rejected(() => f.classifier.classify(otherSource, f.classificationCommand)),
+      ).toBeInstanceOf(HistoryClassificationConflictError)
+    })
+
+    test('classificação histórica exige cabeça global entre coortes e replay não desfaz substituição', async () => {
+      const f = await historicalClassificationFixture(),
+        first = await f.classifier.classify(f.inspection, f.classificationCommand)
+      await current()
+        .db.update(teacherThreads)
+        .set({ title: 'Nova revisão do histórico' })
+        .where(eq(teacherThreads.id, f.id))
+      const newPlan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        candidate = newPlan.candidates[0]
+      if (!candidate) throw new Error('Nova fonte ausente.')
+      const next: ClassifyConversationHistory = {
+        ...f.classificationCommand,
+        id: randomUUID(),
+        planId: newPlan.id,
+        expectedPlanHash: newPlan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        decision: { state: 'needs_review' },
+      }
+      expect(await rejected(() => f.classifier.classify(f.inspection, next))).toBeInstanceOf(
+        HistoryClassificationConflictError,
+      )
+      const accepted = await f.classifier.classify(f.inspection, {
+        ...next,
+        replaces: first.classification.id,
+      })
+      expect((await f.classifier.classify(f.inspection, f.classificationCommand)).state).toBe(
+        'replayed',
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toMatchObject([{ planId: newPlan.id, classificationId: accepted.classification.id }])
+    })
+
+    test('classificação histórica respeita perfil terminal e cerca do operador, sem adotar origem de outra identidade', async () => {
+      const f = await historicalClassificationFixture()
+      await current().db.insert(canonicalLearnerProfiles).values({
+        profileId: f.userId,
+        creatorAccountSnapshotId: f.creator,
+        createdAt: clock(),
+        deletedAt: clock(),
+      })
+      expect(
+        await rejected(() => f.classifier.classify(f.inspection, f.classificationCommand)),
+      ).toBeInstanceOf(LearnerProfileConflictError)
+      await current()
+        .db.delete(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, f.userId))
+      await current()
+        .db.insert(canonicalLearnerProfiles)
+        .values({ profileId: f.userId, creatorAccountSnapshotId: randomUUID(), createdAt: clock() })
+      expect(
+        await rejected(() => f.classifier.classify(f.inspection, f.classificationCommand)),
+      ).toBeInstanceOf(LearnerProfileConflictError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+      expect(
+        await rejected(() => f.classifier.classify(f.inspection, f.classificationCommand)),
+      ).toBeInstanceOf(ForbiddenError)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.conversationId, f.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica recusa contexto vazio incompatível com o destino', async () => {
+      const f = await historicalClassificationFixture()
+      await current()
+        .db.update(teacherThreads)
+        .set({ contextType: 'pinta_recovery', contextRef: '' })
+        .where(eq(teacherThreads.id, f.id))
+      const plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        candidate = plan.candidates[0]
+      if (!candidate) throw new Error('Fonte ausente.')
+      const failure = await rejectedOrNull(() =>
+        f.classifier.classify(f.inspection, {
+          ...f.classificationCommand,
+          planId: plan.id,
+          expectedPlanHash: plan.sourceHash,
+          expectedSourceHash: candidate.sourceHash,
+        }),
+      )
+      expect(failure).toBeInstanceOf(HistoryClassificationReviewRequiredError)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica desfaz tudo quando a fonte muda durante INSERT', async () => {
+      const f = await historicalClassificationFixture(),
+        locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      await current().db.execute(
+        sql`create function members.test_block_history_decision() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:history-decision',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_block_history_decision before insert on members.conversation_history_classifications for each row execute function members.test_block_history_decision()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:history-decision',0))`,
+        )
+        locked.resolve()
+        await release.promise
+      })
+      await locked.promise
+      const pending = rejectedOrNull(() =>
+        f.classifier.classify(f.inspection, f.classificationCommand),
+      )
+      try {
+        await waitForDatabaseWait()
+        await current()
+          .db.update(teacherThreads)
+          .set({ title: 'Fonte alterada durante aprovação' })
+          .where(eq(teacherThreads.id, f.id))
+        release.resolve()
+        expect(await pending).toBeInstanceOf(HistoryClassificationConflictError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_block_history_decision on members.conversation_history_classifications`,
+        )
+        await current().db.execute(sql`drop function members.test_block_history_decision()`)
+      }
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.id, f.classificationCommand.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica conserva prazo e comando capturados durante espera SQL', async () => {
+      const f = await historicalClassificationFixture(),
+        locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      let time = base
+      const classifier = new DrizzleConversationHistoryClassificationRepository(
+        current().db,
+        () => new Date(time),
+      )
+      await current().db.execute(
+        sql`create function members.test_expire_history_decision() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:history-expiration',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_expire_history_decision before insert on members.conversation_history_classifications for each row execute function members.test_expire_history_decision()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:history-expiration',0))`,
+        )
+        locked.resolve()
+        await release.promise
+      })
+      await locked.promise
+      const pending = rejectedOrNull(() =>
+        classifier.classify(f.inspection, f.classificationCommand),
+      )
+      try {
+        await waitForDatabaseWait()
+        time = base + 2000
+        const mutable = f.inspection.operator as ResolvedStaffConversationAuthorization
+        mutable.validUntil = new Date(base + 4000).toISOString()
+        f.classificationCommand.reason = 'Motivo alterado durante a operação em andamento.'
+        release.resolve()
+        expect(await pending).toBeInstanceOf(HistoryIdentitySourceUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_expire_history_decision on members.conversation_history_classifications`,
+        )
+        await current().db.execute(sql`drop function members.test_expire_history_decision()`)
+      }
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.id, f.classificationCommand.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica não aprova conta adulta removida ou origem legada de outra conta', async () => {
+      const f = await historicalClassificationFixture(),
+        record = f.inspection.records[0],
+        command: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          decision: {
+            state: 'classified',
+            basis: 'reviewed_personal_history',
+            subjectKind: 'adult_account',
+          },
+        }
+      if (!record?.account) throw new Error('Fonte adulta ausente.')
+      const marked = rehashInspection({
+        ...f.inspection,
+        records: [{ ...record, account: { ...record.account, removalMarked: true } }],
+      })
+      expect(
+        await rejected(() =>
+          f.classifier.classify(marked, { ...command, expectedIdentityHash: marked.snapshotHash }),
+        ),
+      ).toBeInstanceOf(HistoryClassificationReviewRequiredError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.userId, createdAt: clock() })
+      expect(await rejected(() => f.classifier.classify(f.inspection, command))).toBeInstanceOf(
+        HistoryClassificationReviewRequiredError,
+      )
+      await current()
+        .db.delete(accountDeletionFences)
+        .where(eq(accountDeletionFences.accountId, f.userId))
+      await current()
+        .db.update(teacherThreads)
+        .set({ accountId: randomUUID() })
+        .where(eq(teacherThreads.id, f.id))
+      const plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        candidate = plan.candidates[0]
+      if (!candidate) throw new Error('Fonte ausente.')
+      expect(
+        await rejected(() =>
+          f.classifier.classify(f.inspection, {
+            ...command,
+            planId: plan.id,
+            expectedPlanHash: plan.sourceHash,
+            expectedSourceHash: candidate.sourceHash,
+          }),
+        ),
+      ).toBeInstanceOf(HistoryClassificationReviewRequiredError)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassifications)
+          .where(eq(conversationHistoryClassifications.conversationId, f.id)),
+      ).toHaveLength(0)
+    })
+
+    test('classificação histórica exige reconciliação quando o ID já existe no destino e FK não aceita outra conversa', async () => {
+      const f = await historicalClassificationFixture()
+      await current().db.insert(learningConversations).values({
+        id: f.id,
+        subjectKind: 'adult_account',
+        subjectId: f.userId,
+        creatorAccountSnapshotId: f.userId,
+        audience: 'kids',
+        scopeKey: 'profile',
+        contextType: 'general',
+        contextRef: null,
+        workflowStatus: 'resolved',
+        lastMessageSequence: 0,
+        studentReadSequence: 0,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      try {
+        expect(
+          await rejected(() => f.classifier.classify(f.inspection, f.classificationCommand)),
+        ).toBeInstanceOf(HistoryClassificationConflictError)
+        expect(
+          await current()
+            .db.select()
+            .from(canonicalLearnerProfiles)
+            .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+        ).toHaveLength(0)
+      } finally {
+        await current().db.delete(learningConversations).where(eq(learningConversations.id, f.id))
+      }
+      const receipt = await f.classifier.classify(f.inspection, f.classificationCommand)
+      const wrongHead = await rejectedOrNull(() =>
+        current().db.insert(conversationHistoryClassificationHeads).values({
+          conversationId: randomUUID(),
+          planId: f.classificationCommand.planId,
+          classificationId: receipt.classification.id,
+        }),
+      )
+      expect(wrongHead === null).toBe(false)
+    })
+
+    test('classificação histórica não admite namespace parcial no CHECK', async () => {
+      const { id, userId, proof, command, repo } = await historicalCaptureFixture()
+      await repo.capture(proof, command)
+      const failure = await rejectedOrNull(() =>
+        current()
+          .db.insert(conversationHistoryClassifications)
+          .values({
+            id: randomUUID(),
+            planId: command.id,
+            conversationId: id,
+            sourceUserId: userId,
+            requestHash: 'a'.repeat(64),
+            planHash: 'a'.repeat(64),
+            sourceHash: 'a'.repeat(64),
+            identityHash: 'a'.repeat(64),
+            identityRecords: [{ id: userId, account: null, profile: null, creation: null }],
+            state: 'classified',
+            subjectKind: null,
+            creatorAccountSnapshotId: userId,
+            audience: 'kids',
+            scopeKey: 'profile',
+            reason: 'Revisão explícita da integridade do namespace.',
+            replacesId: null,
+            actorId: proof.request.actor.userId,
+            actorSessionSnapshotId: proof.request.actor.sessionId,
+            actorVersion: 0,
+            actorRole: 'admin',
+            authorityCheckedAt: clock(),
+            authorityValidUntil: new Date(base + 2000),
+            createdAt: clock(),
+          }),
+      )
+      expect(failure === null).toBe(false)
+    })
+
     test('captura histórica guarda coorte e hashes imutáveis sem classificar, copiar mensagens ou renovar fonte', async () => {
       const { id, userId, proof, command, repo } = await historicalCaptureFixture(),
         first = await repo.capture(proof, command)
@@ -696,6 +3563,787 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           .where(eq(conversationHistoryItems.planId, command.id)),
       ).toHaveLength(0)
     })
+  })
+
+  async function teamInboxFixture() {
+    const c = child(),
+      learner = conversations(),
+      receipt = await learner.post(
+        c.scope,
+        conversationScope,
+        conversationPost('Texto da pergunta'),
+        conversationMetadata,
+      )
+    return {
+      c,
+      learner,
+      receipt,
+      target: staffTarget(c),
+      proof: staffProof(),
+      staff: new DrizzleStaffConversationRepository(current().db, clock),
+      inbox: new DrizzleSystemTeamConversationInboxReader(current().db, clock),
+      query: {
+        audience: 'kids' as const,
+        subject: { kind: 'learner_profile' as const, profileId: c.profileId },
+      },
+    }
+  }
+
+  test('caixa canônica da equipe preserva preview, filtros e contadores por staff sem marcar lido', async () => {
+    const f = await teamInboxFixture(),
+      first = await f.inbox.read(f.proof, f.query)
+    expect(first).toMatchObject({
+      total: 1,
+      unreadCount: 1,
+      nextCursor: null,
+      conversations: [
+        {
+          id: f.receipt.conversationId,
+          unread: true,
+          messageCount: 1,
+          lastMessagePreview: 'Texto da pergunta',
+          lastMessageRole: 'student',
+        },
+      ],
+    })
+    expect((await f.inbox.read(f.proof, { ...f.query, workflowStatus: 'resolved' })).total).toBe(0)
+    expect((await f.inbox.read(f.proof, { ...f.query, contextType: 'general' })).total).toBe(0)
+    expect((await f.inbox.read(f.proof, { ...f.query, courseId: randomUUID() })).total).toBe(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+    await f.staff.markRead(f.proof, f.target, f.receipt.conversationId)
+    expect(await f.inbox.read(f.proof, { ...f.query, unreadOnly: true })).toMatchObject({
+      total: 0,
+      unreadCount: 0,
+      conversations: [],
+    })
+    expect((await f.inbox.read(staffProof(), f.query)).unreadCount).toBe(1)
+  })
+
+  test('caixa canônica da equipe pagina com microssegundos e mantém totais além do cursor', async () => {
+    const f = await teamInboxFixture(),
+      second = await f.learner.post(
+        f.c.scope,
+        conversationScope,
+        {
+          ...conversationPost('x'.repeat(200)),
+          target: { kind: 'context', contextType: 'general', contextRef: null },
+        },
+        conversationMetadata,
+      )
+    await current()
+      .sql`update members.learning_conversations set last_message_at='2026-12-01T00:00:00.123456Z' where id=${f.receipt.conversationId}`
+    await current()
+      .sql`update members.learning_conversations set last_message_at='2026-12-01T00:00:00.123457Z' where id=${second.conversationId}`
+    const first = await f.inbox.read(f.proof, { ...f.query, limit: 1 })
+    expect(first).toMatchObject({
+      total: 2,
+      unreadCount: 2,
+      nextCursor: { lastMessageAt: '2026-12-01T00:00:00.123457Z', id: second.conversationId },
+      conversations: [
+        { id: second.conversationId, messageCount: 1, lastMessagePreview: 'x'.repeat(140) },
+      ],
+    })
+    if (!first.nextCursor) throw new Error('Cursor ausente.')
+    expect(
+      await f.inbox.read(f.proof, { ...f.query, limit: 1, before: first.nextCursor }),
+    ).toMatchObject({
+      total: 2,
+      unreadCount: 2,
+      nextCursor: null,
+      conversations: [
+        { id: f.receipt.conversationId, lastMessageAt: '2026-12-01T00:00:00.123456Z' },
+      ],
+    })
+  })
+
+  test('caixa canônica da equipe separa UUID adulto/criança, escopo e lifecycle sem cerca do criador', async () => {
+    const f = await teamInboxFixture(),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: f.c.profileId },
+      adultReceipt = await f.learner.post(
+        adult,
+        conversationScope,
+        conversationPost('Pergunta adulta'),
+        conversationMetadata,
+      )
+    await f.learner.post(
+      f.c.scope,
+      { ...conversationScope, scopeKey: 'workshop:outra' },
+      conversationPost('Outra oficina'),
+      conversationMetadata,
+    )
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.c.creator, createdAt: clock() })
+    expect((await f.inbox.read(f.proof, f.query)).conversations.map((row) => row.id)).toEqual([
+      f.receipt.conversationId,
+    ])
+    expect(
+      (
+        await f.inbox.read(f.proof, {
+          ...f.query,
+          subject: { kind: 'adult_account', accountId: f.c.profileId },
+        })
+      ).conversations.map((row) => row.id),
+    ).toEqual([adultReceipt.conversationId])
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.c.profileId, createdAt: clock() })
+    expect(
+      (
+        await f.inbox.read(f.proof, {
+          ...f.query,
+          subject: { kind: 'adult_account', accountId: f.c.profileId },
+        })
+      ).total,
+    ).toBe(0)
+    expect((await f.inbox.read(f.proof, f.query)).total).toBe(1)
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, f.c.profileId))
+    expect((await f.inbox.read(f.proof, f.query)).total).toBe(0)
+  })
+
+  test('caixa canônica da equipe omite broadcast sem resposta e conserva o filtro após resposta do aluno', async () => {
+    const f = await teamInboxFixture()
+    // Simulates the persisted shape of a delivered broadcast; no synthetic worker authority.
+    await current()
+      .sql`update members.learning_conversations set broadcast_id=${randomUUID()} where id=${f.receipt.conversationId}`
+    await current()
+      .sql`update members.learning_conversation_messages set author_role='teacher',author_id=${f.proof.request.actor.userId} where conversation_id=${f.receipt.conversationId}`
+    expect((await f.inbox.read(f.proof, f.query)).total).toBe(0)
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost('Respondendo ao recado'),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    expect(await f.inbox.read(f.proof, f.query)).toMatchObject({
+      total: 1,
+      unreadCount: 1,
+      conversations: [{ messageCount: 2, lastMessageRole: 'student' }],
+    })
+  })
+
+  test('caixa canônica da equipe bloqueia histórico pendente em vez de apresentar caixa parcial', async () => {
+    const f = await teamInboxFixture(),
+      id = randomUUID()
+    try {
+      await current().db.insert(teacherThreads).values({
+        id,
+        userId: randomUUID(),
+        audience: 'kids',
+        contextType: 'general',
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      expect(await rejected(() => f.inbox.read(f.proof, f.query))).toBeInstanceOf(
+        LearningSubjectClassificationRequiredError,
+      )
+    } finally {
+      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, id))
+    }
+  })
+
+  test('caixa canônica da equipe exige finalidade, prazo e operador ativo', async () => {
+    const f = await teamInboxFixture()
+    expect(await rejected(() => f.inbox.read(staffProof('reply'), f.query))).toBeInstanceOf(
+      ForbiddenError,
+    )
+    expect(
+      await rejected(() =>
+        f.inbox.read(
+          {
+            ...f.proof,
+            checkedAt: new Date(base - 1000).toISOString(),
+            validUntil: new Date(base).toISOString(),
+          },
+          f.query,
+        ),
+      ),
+    ).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+    expect(await rejected(() => f.inbox.read(f.proof, f.query))).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('workflow canônico da equipe compara estado observado sem alterar mensagens ou watermarks', async () => {
+    const f = await teamInboxFixture(),
+      command = {
+        conversationId: f.receipt.conversationId,
+        expected: { lastMessageSequence: 1, workflowStatus: 'waiting_teacher' as const },
+        workflowStatus: 'resolved' as const,
+      },
+      before = await current()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.id, f.receipt.conversationId)),
+      result = await f.staff.setWorkflow(
+        staffProof('manage', f.proof.request.actor),
+        f.target,
+        command,
+      )
+    expect(result).toMatchObject({ workflowStatus: 'resolved', unread: true })
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.id, f.receipt.conversationId)),
+    ).toEqual(before.map((row) => ({ ...row, workflowStatus: 'resolved' })))
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+    expect(
+      await rejected(() =>
+        f.staff.setWorkflow(staffProof('manage', f.proof.request.actor), f.target, command),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(await rejected(() => f.staff.setWorkflow(f.proof, f.target, command))).toBeInstanceOf(
+      ForbiddenError,
+    )
+  })
+
+  test('workflow canônico da equipe não resolve sobre nova mensagem e rejeita sujeito diferente', async () => {
+    const f = await teamInboxFixture(),
+      proof = staffProof('manage', f.proof.request.actor),
+      command = {
+        conversationId: f.receipt.conversationId,
+        expected: { lastMessageSequence: 1, workflowStatus: 'waiting_teacher' as const },
+        workflowStatus: 'resolved' as const,
+      }
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost('Pergunta nova'),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    expect(await rejected(() => f.staff.setWorkflow(proof, f.target, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    const other = child()
+    await f.learner.post(other.scope, conversationScope, conversationPost(), conversationMetadata)
+    expect(
+      await rejected(() =>
+        f.staff.setWorkflow(proof, staffTarget(other), {
+          ...command,
+          expected: { ...command.expected, lastMessageSequence: 2 },
+        }),
+      ),
+    ).toBeInstanceOf(ContentNotFoundError)
+    expect(
+      (await f.staff.read(f.proof, f.target, f.receipt.conversationId)).conversation.workflowStatus,
+    ).toBe('waiting_teacher')
+  })
+
+  test('caixa canônica da equipe mostra título atual sem reclassificar conversa quando curso muda ou é apagado', async () => {
+    const f = await teamInboxFixture(),
+      courseId = randomUUID()
+    await current()
+      .db.insert(courses)
+      .values({
+        id: courseId,
+        slug: `inbox-${courseId}`,
+        title: 'Curso original',
+        audience: 'kids',
+        status: 'published',
+        createdAt: clock(),
+        updatedAt: clock(),
+      })
+    await current()
+      .db.update(learningConversations)
+      .set({ courseId })
+      .where(eq(learningConversations.id, f.receipt.conversationId))
+    expect(
+      (await f.inbox.read(f.proof, { ...f.query, courseId })).conversations[0]?.courseTitle,
+    ).toBe('Curso original')
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult', title: 'Título atual' })
+      .where(eq(courses.id, courseId))
+    expect((await f.inbox.read(f.proof, f.query)).conversations[0]).toMatchObject({
+      courseTitle: 'Título atual',
+      subject: f.query.subject,
+      audience: 'kids',
+    })
+    await current().db.delete(courses).where(eq(courses.id, courseId))
+    expect((await f.inbox.read(f.proof, { ...f.query, courseId })).conversations[0]).toMatchObject({
+      courseTitle: null,
+      courseId,
+      subject: f.query.subject,
+    })
+  })
+
+  test('workflow canônico da equipe reverte UPDATE se autorização vence durante efeito SQL', async () => {
+    const f = await teamInboxFixture(),
+      command = {
+        conversationId: f.receipt.conversationId,
+        expected: { lastMessageSequence: 1, workflowStatus: 'waiting_teacher' as const },
+        workflowStatus: 'resolved' as const,
+      },
+      entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleStaffConversationRepository(current().db, () => new Date(time))
+    await current().db.execute(
+      sql`create function members.test_block_staff_workflow() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:staff-workflow',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_staff_workflow before update on members.learning_conversations for each row execute function members.test_block_staff_workflow()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended('storage-test:staff-workflow',0))`,
+      )
+      entered.resolve()
+      await release.promise
+    })
+    await entered.promise
+    const pending = rejectedOrNull(() =>
+      repo.setWorkflow(staffProof('manage', f.proof.request.actor), f.target, command),
+    )
+    try {
+      await waitForDatabaseWait()
+      time = base + 2000
+      command.workflowStatus = 'resolved'
+      release.resolve()
+      expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_staff_workflow on members.learning_conversations`,
+      )
+      await current().db.execute(sql`drop function members.test_block_staff_workflow()`)
+    }
+    expect(
+      (await f.staff.read(f.proof, f.target, f.receipt.conversationId)).conversation.workflowStatus,
+    ).toBe('waiting_teacher')
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+  })
+
+  function teamReadFixture(f: Awaited<ReturnType<typeof teamInboxFixture>>) {
+    return {
+      repo: new DrizzleSystemTeamConversationReadRepository(current().db, clock),
+      command: {
+        audience: 'kids' as const,
+        items: [
+          {
+            subject: f.query.subject,
+            conversationId: f.receipt.conversationId,
+            throughSequence: 1,
+          },
+        ],
+      },
+    }
+  }
+
+  test('leitura em lote da equipe marca só o corte observado e mantém mensagens novas não lidas', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f)
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost('Pergunta chegou depois de abrir a caixa'),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    expect(await g.repo.mark(f.proof, g.command)).toEqual({
+      conversations: [{ id: f.receipt.conversationId, readSequence: 1, changed: true }],
+    })
+    expect((await f.inbox.read(f.proof, f.query)).unreadCount).toBe(1)
+    expect(
+      await g.repo.mark(f.proof, {
+        ...g.command,
+        items: g.command.items.map((item) => ({ ...item, throughSequence: 2 })),
+      }),
+    ).toEqual({ conversations: [{ id: f.receipt.conversationId, readSequence: 2, changed: true }] })
+    expect((await f.inbox.read(f.proof, f.query)).unreadCount).toBe(0)
+    expect((await f.inbox.read(staffProof(), f.query)).unreadCount).toBe(1)
+    expect(
+      (await f.staff.read(f.proof, f.target, f.receipt.conversationId)).conversation.workflowStatus,
+    ).toBe('waiting_teacher')
+  })
+
+  test('leitura em lote da equipe não reduz watermark individual superior e repetir estado é idempotente', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f)
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost('Mais uma mensagem'),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    await f.staff.markRead(f.proof, f.target, f.receipt.conversationId)
+    const [before] = await current()
+      .db.select()
+      .from(learningConversations)
+      .where(eq(learningConversations.id, f.receipt.conversationId))
+    expect(await g.repo.mark(f.proof, g.command)).toEqual({
+      conversations: [{ id: f.receipt.conversationId, readSequence: 2, changed: false }],
+    })
+    expect(await g.repo.mark(f.proof, g.command)).toEqual({
+      conversations: [{ id: f.receipt.conversationId, readSequence: 2, changed: false }],
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.receipt.conversationId))
+      )[0],
+    ).toEqual(before)
+  })
+
+  test('leitura em lote da equipe preserva timestamp SQL com microssegundos sem tocar leitura infantil', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      exact = '2026-12-01T00:00:00.123456Z'
+    await current()
+      .sql`update members.learning_conversation_messages set created_at=${exact} where id=${f.receipt.messageId}`
+    await g.repo.mark(f.proof, g.command)
+    const [row] = await current()
+      .sql`select to_char(read_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as exact from members.learning_conversation_staff_reads where conversation_id=${f.receipt.conversationId} and staff_user_id=${f.proof.request.actor.userId}`
+    expect(row?.exact).toBe(exact)
+    const [conversation] = await current()
+      .db.select()
+      .from(learningConversations)
+      .where(eq(learningConversations.id, f.receipt.conversationId))
+    expect(conversation).toMatchObject({
+      studentReadSequence: 1,
+      lastMessageSequence: 1,
+      studentLastReadAt: clock(),
+      workflowStatus: 'waiting_teacher',
+    })
+  })
+
+  test('leitura em lote da equipe separa namespaces UUIDigual e ignora cerca do criador para criança', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: f.c.profileId },
+      adultReceipt = await f.learner.post(
+        adult,
+        conversationScope,
+        conversationPost('Adulto'),
+        conversationMetadata,
+      )
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.c.creator, createdAt: clock() })
+    const result = await g.repo.mark(f.proof, {
+      audience: 'kids',
+      items: [
+        ...g.command.items,
+        {
+          subject: { kind: 'adult_account', accountId: f.c.profileId },
+          conversationId: adultReceipt.conversationId,
+          throughSequence: 1,
+        },
+      ],
+    })
+    expect(result.conversations).toHaveLength(2)
+    expect(result.conversations.every((item) => item.readSequence === 1)).toBe(true)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.c.profileId, createdAt: clock() })
+    expect(await g.repo.mark(f.proof, g.command)).toMatchObject({
+      conversations: [{ changed: false }],
+    })
+    expect(
+      await rejected(() =>
+        g.repo.mark(f.proof, {
+          audience: 'kids',
+          items: [
+            {
+              subject: { kind: 'adult_account', accountId: f.c.profileId },
+              conversationId: adultReceipt.conversationId,
+              throughSequence: 1,
+            },
+          ],
+        }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('leitura em lote da equipe desfaz primeiro watermark quando outra sequência do lote é inválida', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      second = await f.learner.post(
+        f.c.scope,
+        conversationScope,
+        {
+          ...conversationPost(),
+          target: { kind: 'context', contextType: 'general', contextRef: null },
+        },
+        conversationMetadata,
+      ),
+      ordered = [f.receipt.conversationId, second.conversationId].sort(),
+      command = {
+        audience: 'kids' as const,
+        items: ordered.map((id, index) => ({
+          subject: f.query.subject,
+          conversationId: id,
+          throughSequence: index === 0 ? 1 : 2,
+        })),
+      }
+    expect(await rejected(() => g.repo.mark(f.proof, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(
+          sql`${learningConversationStaffReads.conversationId} in(${f.receipt.conversationId}::uuid,${second.conversationId}::uuid)`,
+        ),
+    ).toHaveLength(0)
+  })
+
+  test('leitura em lote da equipe recusa alvo de outro sujeito e perfil terminal sem materializar', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      other = child()
+    expect(
+      await rejected(() =>
+        g.repo.mark(f.proof, {
+          ...g.command,
+          items: g.command.items.map((item) => ({
+            ...item,
+            subject: { kind: 'learner_profile', profileId: other.profileId },
+          })),
+        }),
+      ),
+    ).toBeInstanceOf(ContentNotFoundError)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, other.profileId)),
+    ).toHaveLength(0)
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, f.c.profileId))
+    expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+  })
+
+  test('leitura em lote da equipe serializa concorrência inversa e preserva o maior corte', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      second = await f.learner.post(
+        f.c.scope,
+        conversationScope,
+        {
+          ...conversationPost(),
+          target: { kind: 'context', contextType: 'general', contextRef: null },
+        },
+        conversationMetadata,
+      )
+    await f.learner.post(
+      f.c.scope,
+      conversationScope,
+      {
+        ...conversationPost(),
+        target: { kind: 'conversation', conversationId: f.receipt.conversationId },
+      },
+      conversationMetadata,
+    )
+    const item = {
+        subject: f.query.subject,
+        conversationId: second.conversationId,
+        throughSequence: 1,
+      },
+      lower = { ...g.command, items: [...g.command.items, item] },
+      higher = {
+        ...g.command,
+        items: [item, ...g.command.items.map((row) => ({ ...row, throughSequence: 2 }))],
+      }
+    await Promise.all([g.repo.mark(f.proof, lower), g.repo.mark(f.proof, higher)])
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(learningConversationStaffReads)
+          .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId))
+      )[0]?.readSequence,
+    ).toBe(2)
+    expect((await f.inbox.read(f.proof, f.query)).unreadCount).toBe(0)
+  })
+
+  test('leitura em lote da equipe exige finalidade atual, ator sem cerca e nenhuma fonte pendente', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      id = randomUUID()
+    expect(await rejected(() => g.repo.mark(staffProof('reply'), g.command))).toBeInstanceOf(
+      ForbiddenError,
+    )
+    try {
+      await current().db.insert(teacherThreads).values({
+        id,
+        userId: randomUUID(),
+        audience: 'kids',
+        contextType: 'general',
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(
+        LearningSubjectClassificationRequiredError,
+      )
+    } finally {
+      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, id))
+    }
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+    expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(ForbiddenError)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
+  })
+
+  test('leitura em lote da equipe conserva conversa vazia sem inventar leitor de mensagens', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      id = randomUUID()
+    await current().db.insert(learningConversations).values({
+      id,
+      subjectKind: 'learner_profile',
+      subjectId: f.c.profileId,
+      creatorAccountSnapshotId: f.c.creator,
+      audience: 'kids',
+      scopeKey: 'profile',
+      contextType: 'general',
+      workflowStatus: 'waiting_teacher',
+      lastMessageSequence: 0,
+      studentReadSequence: 0,
+      lastMessageAt: clock(),
+      createdAt: clock(),
+    })
+    const command = {
+      ...g.command,
+      items: [{ subject: f.query.subject, conversationId: id, throughSequence: 0 }],
+    }
+    expect(await g.repo.mark(f.proof, command)).toEqual({
+      conversations: [{ id, readSequence: 0, changed: true }],
+    })
+    expect(await g.repo.mark(f.proof, command)).toEqual({
+      conversations: [{ id, readSequence: 0, changed: false }],
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.conversationId, id)),
+    ).toHaveLength(0)
+  })
+
+  test('leitura em lote da equipe aceita cinquenta cortes explícitos sem misturar outras conversas', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      items = [...g.command.items]
+    for (let i = 1; i < 50; i++) {
+      const receipt = await f.learner.post(
+        f.c.scope,
+        conversationScope,
+        {
+          ...conversationPost(`Recado ${i}`),
+          target: { kind: 'context', contextType: 'general', contextRef: null },
+        },
+        conversationMetadata,
+      )
+      items.push({
+        subject: f.query.subject,
+        conversationId: receipt.conversationId,
+        throughSequence: 1,
+      })
+    }
+    expect((await g.repo.mark(f.proof, { ...g.command, items })).conversations).toHaveLength(50)
+    expect((await f.inbox.read(f.proof, f.query)).unreadCount).toBe(0)
+  })
+
+  test('leitura em lote da equipe reverte lote inteiro quando prazo vence durante gravação e captura o corte original', async () => {
+    const f = await teamInboxFixture(),
+      g = teamReadFixture(f),
+      entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      proof = staffProof(),
+      command = structuredClone(g.command)
+    let time = base
+    const repo = new DrizzleSystemTeamConversationReadRepository(current().db, () => new Date(time))
+    await current().db.execute(
+      sql`create function members.test_block_team_bulk_read() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:team-bulk-read',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_team_bulk_read before insert on members.learning_conversation_staff_reads for each row execute function members.test_block_team_bulk_read()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended('storage-test:team-bulk-read',0))`,
+      )
+      entered.resolve()
+      await release.promise
+    })
+    await entered.promise
+    const pending = rejectedOrNull(() => repo.mark(proof, command))
+    try {
+      await waitForDatabaseWait()
+      time = base + 2000
+      proof.validUntil = new Date(base + 4000).toISOString()
+      const item = command.items[0]
+      if (item) item.throughSequence = 0
+      release.resolve()
+      expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_team_bulk_read on members.learning_conversation_staff_reads`,
+      )
+      await current().db.execute(sql`drop function members.test_block_team_bulk_read()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationStaffReads)
+        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
+    ).toHaveLength(0)
   })
 
   test('armazenamento staff lê e responde com autoria própria, sem sessão infantil ou watermark do aluno', async () => {
@@ -1652,6 +5300,140 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toHaveLength(0)
   })
 
+  test('reabertura do ensaio espera desconexão real e mantém recusa de outro cliente sem terminá-lo', async () => {
+    if (!target || !admin) throw new Error('Banco próprio ausente.')
+    const authority = admin,
+      url = new URL(target),
+      ownedName = `kids_journey_disconnect_${randomUUID().replaceAll('-', '')}`
+    if (!/^kids_journey_disconnect_[a-f0-9]{32}$/.test(ownedName))
+      throw new Error('Banco não próprio.')
+    url.pathname = `/${ownedName}`
+    await authority.unsafe(`create database "${ownedName}"`)
+    const held = postgres(url.toString(), { max: 1, onnotice: () => {} })
+    let pending: Promise<unknown> | undefined,
+      settled = false
+    try {
+      await held`select 1`
+      pending = waitForKidsJourneyTestDatabaseDisconnect(url.toString()).then(
+        () => {
+          settled = true
+          return null
+        },
+        (error: unknown) => {
+          settled = true
+          return error
+        },
+      )
+      let observed = false
+      for (let i = 0; i < 100; i++) {
+        const [row] =
+          await authority`select exists(select 1 from pg_stat_activity where application_name=${`kids-journey-disconnect:${ownedName.slice(-16)}`}) as present`
+        if (row?.present) {
+          observed = true
+          break
+        }
+        await new Promise((resolve) => setTimeout(resolve, 5))
+      }
+      expect(observed).toBe(true)
+      expect(settled).toBe(false)
+      expect(
+        String(await rejected(() => openKidsJourneyTestDatabase(url.toString(), 0))),
+      ).toContain('another database client is connected')
+      expect(await held`select 1 as alive`).toMatchObject([{ alive: 1 }])
+      await held.end({ timeout: 2 })
+      expect(await pending).toBeNull()
+      const [row] =
+        await authority`select count(*)::int as count from pg_stat_activity where datname=${ownedName}`
+      expect(row?.count).toBe(0)
+      const reopened = await openKidsJourneyTestDatabase(url.toString(), 0)
+      await reopened.close()
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
+    } finally {
+      await held.end({ timeout: 2 })
+      await pending
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
+      await authority.unsafe(`drop database "${ownedName}"`)
+    }
+  })
+
+  test('upgrade populado 192 para controle da fonte preserva histórico e inicia legacy com triggers reais', async () => {
+    if (!target || !admin) throw new Error('Banco isolado ausente.')
+    const authority = admin,
+      url = new URL(target),
+      upgradeName = `kids_journey_source_upgrade_${randomUUID().replaceAll('-', '')}`,
+      threadId = randomUUID(),
+      subjectId = randomUUID(),
+      messageId = randomUUID(),
+      staffId = randomUUID(),
+      exactTime = '2026-11-30T12:34:56.123456Z'
+    if (!/^kids_journey_source_upgrade_[0-9a-f]{32}$/.test(upgradeName))
+      throw new Error('Nome inválido.')
+    url.pathname = `/${upgradeName}`
+    let upgrade: DbConnection | null = null,
+      owned = false
+    const snapshot = async (client: DbConnection) => ({
+      threads:
+        await client.sql`select to_jsonb(t) as row from members.teacher_threads t order by id`,
+      messages:
+        await client.sql`select to_jsonb(m) as row from members.teacher_messages m order by id`,
+      reads:
+        await client.sql`select to_jsonb(r) as row from members.teacher_thread_staff_reads r order by thread_id,staff_user_id`,
+      indexes:
+        await client.sql`select tablename,indexname,indexdef from pg_indexes where schemaname='members' and tablename in ('teacher_threads','teacher_messages','teacher_thread_staff_reads') order by tablename,indexname`,
+    })
+    try {
+      await authority.unsafe(`create database "${upgradeName}"`)
+      owned = true
+      upgrade = await openKidsJourneyTestDatabase(url.toString(), 192)
+      await upgrade.sql`insert into members.teacher_threads(id,user_id,account_id,audience,context_type,context_ref,last_message_at,created_at)
+        values(${threadId},${subjectId},NULL,'kids','general',NULL,${exactTime},${exactTime})`
+      await upgrade.sql`insert into members.teacher_messages(id,thread_id,author_role,author_id,body,created_at)
+        values(${messageId},${threadId},'student',${subjectId},'Histórico anterior preservado',${exactTime})`
+      await upgrade.sql`insert into members.teacher_thread_staff_reads(thread_id,staff_user_id,read_at) values(${threadId},${staffId},${exactTime})`
+      const before = await snapshot(upgrade)
+      await upgrade.close()
+      upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
+      upgrade = await openKidsJourneyTestDatabase(url.toString(), 194)
+      expect(await snapshot(upgrade)).toEqual(before)
+      expect(await upgrade.db.select().from(conversationSourceControls)).toEqual([
+        { source: 'teacher-conversations-v1', mode: 'legacy', version: 0, operationId: null },
+      ])
+      expect(await upgrade.db.select().from(conversationSourceOperations)).toHaveLength(0)
+      expect(
+        await upgrade.sql`select tgname from pg_trigger where tgname in ('teacher_threads_source_guard','teacher_messages_source_guard','teacher_thread_staff_reads_source_guard') and not tgisinternal`,
+      ).toHaveLength(3)
+      expect(
+        await upgrade.sql`select provolatile from pg_proc where pronamespace='members'::regnamespace and proname='guard_legacy_conversation_source'`,
+      ).toMatchObject([{ provolatile: 'v' }])
+      await new DrizzleTeacherThreadRepository(upgrade.db).setWorkflowStatus(threadId, 'resolved')
+      expect(
+        await upgrade.sql`select workflow_status from members.teacher_threads where id=${threadId}`,
+      ).toMatchObject([{ workflow_status: 'resolved' }])
+      await new DrizzleConversationSourceControlRepository(upgrade.db, clock).freeze(
+        { ...staffProof('manage'), role: 'admin' },
+        {
+          id: randomUUID(),
+          action: 'freeze',
+          expectedVersion: 0,
+          reason: 'Pausa explícita no ensaio de atualização populada.',
+        },
+      )
+      const client = upgrade
+      expect(
+        await rejected(() =>
+          new DrizzleTeacherThreadRepository(client.db).setWorkflowStatus(
+            threadId,
+            'waiting_teacher',
+          ),
+        ),
+      ).toBeInstanceOf(ConversationSourceUnavailableError)
+    } finally {
+      await upgrade?.close()
+      if (owned) await authority.unsafe(`drop database "${upgradeName}"`)
+    }
+  }, 60_000)
+
   test('upgrade populado 189 para conversas canônicas preserva mensagens, origens ausentes, microssegundos e índices antigos', async () => {
     if (!target || !admin) throw new Error('Banco isolado ausente.')
     const authority = admin,
@@ -1695,6 +5477,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       ).toMatchObject([{ target: null }])
       await upgrade.close()
       upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
       upgrade = await openKidsJourneyTestDatabase(url.toString(), 190)
       expect(await snapshot(upgrade)).toEqual(before)
       const [row] =
@@ -2107,7 +5890,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await repo.getPalette(c.scope)).toBe('green')
   })
 
-  async function waitForDatabaseWait(waitEvent: 'advisory' | 'relation' = 'advisory') {
+  async function waitForDatabaseWait(
+    waitEvent: 'advisory' | 'relation' | 'transactionid' = 'advisory',
+  ) {
     for (let i = 0; i < 200; i++) {
       const rows = await current().db.execute(
         sql`select 1 from pg_stat_activity where datname = current_database() and wait_event = ${waitEvent}`,
@@ -5362,6 +9147,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         await upgrade.sql`select to_jsonb(c) as snapshot from members.certificates_issued c where id=${id}`
       await upgrade.close()
       upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
       upgrade = await openKidsJourneyTestDatabase(url.toString(), 189)
       const [after] =
         await upgrade.sql`select to_jsonb(c)-'subject_kind' as snapshot,subject_kind from members.certificates_issued c where id=${id}`

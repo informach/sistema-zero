@@ -1,5 +1,149 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: consumidor do diretório atual preparado (01/12/2026, sem DI)
+
+staff-recipient-directory gateway envia sórequest/tokenprivado, confereCoreSchema/
+ator/SID/consulta/operadorread/hash/prazo, deepfreeze/cópia antesretorno. Captura
+não renova janela por mutação e não aceita outra respostacoerente válida. Fonte
+Authreal compõeproducer; confirmá-loSUCCESS antesDI. Perfil não dependecreator
+loginativo, origemnãoéguardião/pagador; nomeprivado não éfallbackpúblico. Fatos
+status/admission/custodyNULL/familyState nãoelegibilidade/grant/ausênciadevínculo.
+Gateway6/19+Core4/23, regressãoCore/3gateways26/133; AuthSQL202/973 HTTP136/530,
+reviewindependente limpo. SemDDL/DI/rota/envio/materialização; broadcasts/jobs/
+efeitos/licença/V2/UX/corte eP102/021001 abertos. Guia destinatarios-atuais.md.
+
+## P1-02: leitura da equipe em lote preparada (01/12/2026, sem DI)
+
+MarkSystemTeamConversationsReadService usa Authread próprio/TEAM_ROLEglobal.
+Comando1..50 únicos porconversationId, subjectkind/UUID e throughSequence observado;
+profile/vitrine fixos, semcreator/prova nocorpo. TXúnica: contas sorted→perfis/
+quota sorted/deduporigemconsistente→conversas sorted, relêproveniência e lifecycle
+apóslocks, não materializa. Adulto cercado nega; cercaA/contaUUIDigual nãoexclui
+criança. Seq precisaexistir/ou0 e<=última; upsertGREATEST staffreal conservaµsSQL,
+mensagensnovas continuam não lidas. Nada altera aluno/workflow/mensagens/outros
+staff. Repetição éestado monotônico, não noncefalso; resultado id/seq/changed por
+UUID. Guardglobal extraído literalmente para conversation-history-import-fence,
+inboxusaigual. SQL262/1180 foco11/34, serviço2/11/regressão10arquivos23/90; review
+independente limpo. SemDDL/DI/rota/cutover. Broadcasts/jobs/efeitos/licença/V2/UX/
+corte eP102/021001 abertos. Guia leitura-equipe-em-lote.md.
+
+## P1-02: caixa global da equipe e workflow preparados (01/12/2026, sem DI)
+
+GetSystemTeamConversationInboxService consulta Authstaffread próprio/TEAM_ROLE
+global real; NÃO é grant institucional. ReaderRRreadonly escopofixo profile,
+kind/UUID explícitos, lifecycle pornamespace, semORcriador/pagador. Filtroscurso/
+contexto/workflow/unread; preview140/contagens e cursordataUTC6/UUID; totaisantes
+cursor, leituraindividual staff/seq. Broadcastsemresposta fora, cursovivo não
+reclassifica sujeito. Histórico semimportação bloqueiacaixa na preparação.
+setWorkflow usa manage/targetexistente/lock e CASseq+status observados, semtocar
+watermarks; timeoutpósUPDATE reverte. SQL251/1146, caixa10/34, serviço2/8 e unit
+9arquivos21/79. Reviewfuncional limpo;030corrige corrida doensaioclose/reopen:
+waitForKidsJourneyTestDatabaseDisconnect local/2s consulta pg_stat_activity até0,
+semkill/force/retryDDL; guardopen mantido, prova real comclienteexterno. Três
+upgrades usam barreira. Falhainicial249/1 preservada, final251/0. SemDDL/DI/rota/
+cutover. Marcaçãoemlote/broadcasts/jobs/efeitos/licença/V2/UX/corte aindaabertos.
+Guia caixa-equipe-conversas.md; P102/021001 continuamabertos.
+
+## P1-02: reconciliação atual das coortes preparada (01/12/2026, sem DI)
+
+ReconcileConversationHistoryService exige Authstaffmanage próprio/admin atual.
+Reader RRreadonly verifica captura/head/recibo/backup/identidade local/conteúdo;
+helpers backup/import aceitam access=snapshot semlocks, default locked mantido.
+EsperadoSQL recompõe transformação da fonte independentemente doINSERT/destino:
+campos/µs/NULL/seq/watermarks/leitores. Baseline regravado não esconde cópiaerrada.
+Intervalo(after,upperBound], extras<=201/truncamento/cauda; vazio verifica cauda.
+cohortMatches sófrozenversão/semextras/pendências; wholeSourceMatches ainda exige
+inícioNULL/semcauda. activationAllowed semprefalse: diagnóstico não é capacidade
+de corte. Semtexto/SID/GETefeitos/materialização/DDL. SQL240/1106, novos17/46,
+serviço2/9 e regressão7arquivos16/62; revisãoindependente semnovoachado. SemDI/
+rotas/aplicação real. Manifesto/corte, consumidores/jobs/efeitos/licença/V2/UX e
+P102/021001 continuam abertos. Guia reconciliacao-conversas.md.
+
+## P1-02: importador transacional preparado (01/12/2026, sem DI)
+
+0196_wet_machine_man oficial cria sóledger/FKs/uniqueconversa, semFKcanônica.
+Authsource atual antesSQL; coorte/headclassified/frozenversão/backupretido,
+identidade real revisada. Qualificador compartilhado combackup; lockExisting
+extraiestado comum a lockCanonical sem alterar materialização e recusa criar.
+INSERTSELECTpreserva IDs/µs/autoriaNULL/requestNULL. Sequencepor data/id;
+watermarkmaxseq<=timestamp (empatesincluídos), leitoresstaffindividuais; shared
+teacherdate sósnapshot. Vazio preservado, nãofinito/preepoch exige revisão.
+Destino/PK/contexto ocupado nãoadota. Rollbackincluileituras/recibo, guardBackup
+atédepoisINSERTrecibo. Targethashprojeçãov1 +resultHashcanonicalJson doefeito;
+ACKhistórico não lêdestino mutável, não reimporta apósappend/delete/purgeBackup.
+SQL223/1060 foco16/77 serviço2/10/regressão14/53. Review0291corrigidoRED0/1→GREEN,
+deltaindependente confirmado; snapshot1tabelanova. SemDI/rota/apply/XP/licença.
+Reconciliação/coorte/consumidores/V2/ativação eP102abertos. Guiaimportador-conversas.
+
+## P1-02: backup privado da migração preparado (01/12/2026, sem DI)
+
+0195_silky_toro oficial cria sóbackups+FKnova/índice próprio. Authsource real antes
+SQL, fatos/operador atuais e janela; nova cópia exige origem/data/intent infantis
+revisados, perfilcanônico ativoexistente, sem materializar. Adulto não depende
+da criançaUUIDigual. Contas/lifecycle antesglobalsharedFrozen/convid/item/head.
+INSERTSELECT copia JSONBintegral comµs/hash; DTOsempayload/SID. Replaycomandointeiro
+não renovaTTL1..30dias explícito; relógio apósSQL/locks calculaavailability.
+Retenção internaSKIPLOCKED1..200 apagasópayload expirado; replaynãoressuscita.
+ErasuretemopV2referência, métodoainda nãoexposto. Backupépara rollbackmigração,
+NÃOdesastreexterno. SQL207/983, foco12/45, serviço2/11/regressão12/43. Review028:
+3corrigidos (RED0/2+0/1→GREEN), deltaindependente confirmado; snapshot1tabelanova.
+SemDI/rota/cron/applyreal. Importador/V2/retençãooperacional/corte eP102abertos.
+Guiabackup-conversas.md. d560tipos46633020179/SQL46633020123 aprovados.
+
+## P1-02: pausa/drenagem da fonte preparada (01/12/2026, sem DI)
+
+193_past_santa_claus oficial cria source_operations/controls;194_custom CLI
+inicializa legacy0 e triggers BEFORESTATEMENT CRUD/TRUNCATE das3tabelas antigas.
+VOLATILE +advisoryshared atéfimTX +controleFORSHARE: RR antigo falha40001;
+controle ausente falhafechada. Freezeadmin atual/conta antesglobalexclusive,
+CAS/nonce/recibo e prazo atéfim; drena writers e bloqueia posteriores. Legacy
+wrappers sótraduzem PZ001/PZ002/40001; broadcast pausa antes failed, purge rollback
+inteiro. Nãoadquirir novascontas apósglobal. Semfreeze real/DI/rota/importação.
+SQL195/938, foco9/51, snapshotRR RED0/1 semFORSHARE→GREEN, unidade2/9, regressão
+10/32 e fixturespurga1/23+Jornada1/1.193só2tabelas;194custom estruturalmenteigual.
+Restauração docontrole apósTRUNCATE sófixture, nunca reparo runtime. Sem thaw/
+ativação canônica antes backup/importador/V2/reconciliação. P102aberta. Guia
+pausa-fonte-conversas.md. f056 tipos46630238455/SQL46630238499/SSH46630238775 verdes.
+
+## P1-02: leitura administrativa do caso preparada (01/12/2026, sem DI)
+
+GetConversationHistoryCaseService captura ator/consulta antes da rede Auth. Reader
+RRreadonly confere coorte/item/sujeito/hash antes do conteúdo. Missing/changed sem
+payload/fatosAuth; current pagina1..100 em ASC com cursorSQLUTC6dígitos existente
+na própria conversa. Metadados explícitos, mensagens originais, fatos mínimos e
+headglobal com recibo verificado/motivo; sem SID/prova/diretório. GET não marca
+lido/criaidentidade/decisão/licença. Prazo até projeção; timeoutSQL. SQL186/887,
+novo5/27 e unidade2/6; regressão serviços/gateway11/52. Review independente limpo.
+SemDDL/DI/rota. UI deve tratar body/contexto/links como evidência não confiável.
+Backup/importador/freeze/drain/consumidores/V2/cutover pendentes; P102aberta.
+Guia leitura-caso-historico.md. Authcf6 confirmadoSUCCESS1317f247 noRailway;
+contém contratoverifiedActor98, ainda não produtor histórico5b16.
+
+## P1-02: classificação histórica preparada (01/12/2026, sem DI)
+
+0192_cooing_master_chief oficial cria só decisões/cabeça global por conversa.
+Serviço captura comando/ator antes da rede; Auth real fornece fatos/operador.
+Escolha explícita de namespace; needs_review sem identidade. Origem infantil
+real concorda com intenção quando presente, nunca guardião/pagador. CAS global
+entre coortes, nonce completo com replay histórico sem restaurar cabeça. INSERT
+SELECT confere fonte e outra instrução reconfere após espera; prazo/CAS/fonte
+desfazem decisão/cabeça/perfil. Sem licença/importação. CHECK nullable e contexto
+vazio corrigidos com RED/GREEN; SQL181/860, foco12/49, review independente sem
+outros achados. Snapshot191→192 só2tabelas novas. Sem DI/rota/apply real. Leitura
+do caso/importador/backup/jobs/V2/UX/cutover continuam obrigatórios; P102/021001
+abertos, journalprodgateP120 separado. Guia classificacao-conversas.md.
+
+## P1-02: consumidor de fontes históricas preparado (01/12/2026, sem DI)
+
+HistoryIdentitySourceHttpGateway consulta Auth privado por operação e correlaciona
+ator/SID/seleção/operador/IDs, recalcula hash e confere janela. captureHistoryIdentitySource
+captura uma cópia e congela os fatos estritos; coexistência/divergência não
+viram classificação. Mutação externa não muda origem/prazo. Falha não simula
+ausência; guard usa LEARNING_HISTORY_SOURCE_UNAVAILABLE503 inclusive após captura.
+Gateway6/32, regressão três gateways37/99, review independente limpo. SemDDL/DI/
+rota/importação; confirmar Auth5b16 implantado antes de compor. Classificação,
+importador/V2/UX e P102/021001 seguem abertos. Guia fontes-identidade-historica.
+
 ## P1-02: coorte histórica durável preparada (01/12/2026, sem DI)
 
 0191_clever_sentinels oficial cria só conversation_history_plans/items e FKnova.

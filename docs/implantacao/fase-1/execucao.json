@@ -41,7 +41,7 @@
       "P1-20",
       "P1-21"
     ],
-    "partialWorkPreserved": ["P1-03", "P1-04", "P1-10"],
+    "partialWorkPreserved": ["P1-03", "P1-10"],
     "rule": "in_progress registra trabalho parcial existente; activeTask e parallelAuthorizedTasks podem receber desenvolvimento em checkouts separados. Dependência cruzada é coordenada entre as frentes, sem ampliar outras etapas. Nenhum aceite é presumido.",
     "checkpoint": "docs/implantacao/fase-1/frentes-preservadas.md"
   },
@@ -164,6 +164,100 @@
       "acceptance": ["T01", "T02", "T03", "T04", "T27", "T36"],
       "status": "in_progress",
       "evidence": [
+        {
+          "kind": "current_staff_recipient_directory_source_prepared",
+          "authSql": "202pass/0fail/973asserts; new7/45",
+          "authHttp": "136pass/0fail/530asserts; includes full-server private route registration",
+          "coreAndGateway": "26pass/0fail/133asserts in6files; new Core4/23 and gateway6/19",
+          "independentReview": "clean, including final integration/correlation/lease test delta; no new issue or empty review round",
+          "guide": "docs/implantacao/fase-1/destinatarios-atuais.md",
+          "scope": "Actual own regular global TEAM_ROLE session and current minimal profile facts in one Auth RR readonly snapshot with at most2s lease reduced to SID expiry and final guard. Literal bounded search/keyset UUID/total before page and ordered unique ID selection with explicit absence. No dependency on creator account existence/activity or substitution by guardian/payer; existing public display rule preserved, private name only search input, no extra PII. Explicit nullable custody/status/admission/family state and exact SQL microseconds are facts, never audience eligibility/grant/attendance. Core correlation and versioned facts/page digest; real private token-required no-Bearer/no-xauth/no-store route composed in Auth. Members gateway verifies full request/proof/hash/window and freezes captured facts; no consumer DI until actual producer SHA confirmed deployed. No DDL/source writes/messages/classification/materialization or real V2 removal claim. Broadcasts/effects/actual license/routing/V2/UX/joint cutover remain mandatory; P1-02/021001 open. New commit remote qualification pending."
+        },
+        {
+          "kind": "system_team_conversation_bulk_read_prepared",
+          "sql": "262pass/0fail/1180asserts; bulk11/34 including50targets, reverse concurrent ordering and expiry during INSERT",
+          "unit": "Bulk service2/11; conversation services, journal and disposable target23/90 in10files",
+          "independentReview": "clean; no new issue or empty review round",
+          "guide": "docs/implantacao/fase-1/leitura-equipe-em-lote.md",
+          "scope": "Current own global TEAM_ROLE Auth read purpose, strict unique1..50 explicit subject/UUID/conversation/observed sequence batch in fixed personal scope. One transaction sorts all accounts before deduplicated consistent profiles/quota and conversations; provenance/lifecycle rechecked after locks, existing child only. Adult fence isolated from child with same UUID; creator fence preserves independent child. SQL exact message timestamp and monotonic GREATEST update only real staff watermark through observed cut, preserving new unread messages/other staff/learner/workflow. Invalid item or expiry rolls back whole batch. Repetition is monotonic state, not a synthetic message nonce. Global historical import fence extracted literally and shared with inbox. No DDL/DI/routes/real operations or cutover; broadcasts/jobs/effects/license/V2/UX/full cutover and P1-02/021001 remain open. New commit remote qualification pending."
+        },
+        {
+          "kind": "system_team_conversation_inbox_workflow_prepared",
+          "sql": "251pass/0fail/1146asserts; inbox/workflow10/34; reconnect protocol1/6",
+          "unit": "Inbox service2/8; historical services, journal and disposable target21/79 in9files",
+          "review": "Functional review clean; reviews-030 reconnect race resolved, observed initial249pass/1fail, final251pass/0fail; independent delta confirmation",
+          "guide": "docs/implantacao/fase-1/caixa-equipe-conversas.md",
+          "scope": "Private own global TEAM_ROLE Auth read authority, RR readonly fixed personal inbox with exact subject namespace, local lifecycle, individual staff sequence unread, filters, preview140 and UTC6/UUID cursor; totals precede cursor. Broadcast without student reply excluded; live course title never reclassifies subject. Pending legacy import fails closed. Staff workflow manage CAS on observed last message/status under existing locks, no messages/watermarks, final authority guard rolls back expired SQL effect. Test-only measured backend disconnect barrier for three upgrade reopens preserves original client refusal and never kills backends/retries DDL. No DDL/DI/routes/actual cutover or institutional grant. Bulk reads, broadcasts/jobs/effects/license/V2/UX/full cutover mandatory; P1-02 and021001 open. New commit remote qualification pending."
+        },
+        {
+          "kind": "conversation_history_current_reconciliation_prepared",
+          "sql": "240pass/0fail/1106asserts; new17/46",
+          "unit": "Reconciliation service2/9; six services plus journal16/62 in7files",
+          "independentReview": "clean; no new finding or empty review round",
+          "guide": "docs/implantacao/fase-1/reconciliacao-conversas.md",
+          "scope": "Private bounded RR readonly snapshot under current actual administrative staff authority. Independent expected SQL source transformation compared with captured source, current head, verified receipt, backup, local identity, destination hashes and counts; altered baseline does not conceal wrong copy. Explicit interval extras<=201/truncation/tail and empty tail; partial cohort never implies whole-source coverage. Shared receipt readers use snapshot with existing locked default preserved for writers. activationAllowed literal false, no materialization/read watermark/DDL/DI/routes/real operations. Durable manifest and atomic cutover/current Auth/consumers/V2/UX mandatory; P1-02 and021001 remain open. New commit remote qualification pending."
+        },
+        {
+          "kind": "conversation_history_transactional_import_prepared",
+          "migration": "0196_wet_machine_man; official CLI; one new receipt table/FKs/unique source conversation, no canonical row FK",
+          "sql": "223pass/0fail/1060asserts; import focus16/77",
+          "unit": "Import service2/10; five services plus journal14/53",
+          "review": ".compozy/tasks/fase1-familias/reviews-029; 1 finding resolved, RED0/1; independent final confirmation",
+          "scope": "Current Auth identity/administrative proof, approved global head, frozen source version, retained verified backup and existing active canonical child. Shared pure qualifier and explicit existing-only lock; prior materialization unchanged. INSERT SELECT preserves IDs, microseconds, nullable authors and NULL message receipts; deterministic sequences and original individual temporal watermarks. Target projection hash plus canonical result digest protects immutable ACK without comparing mutable destination. No overwrite/adoption, resurrection, grants or XP; full rollback through backup expiry after receipt INSERT. One new table, existing schema unchanged. No DI/routes/real import or activation; current reconciliation/cohort/consumers/V2/UX/cutover mandatory. P1-02 and021001 open; new commit remote qualification pending."
+        },
+        {
+          "kind": "conversation_history_private_backup_prepared",
+          "migration": "0195_silky_toro; official CLI; one new table/FKs and its own expiry index",
+          "sql": "207pass/0fail/983asserts; backup focus12/45",
+          "unit": "Backup service2/11; four services and journal12/43",
+          "review": ".compozy/tasks/fase1-familias/reviews-028; 3 findings resolved; RED0/2 and0/1, GREEN12/45; independent final confirmation",
+          "scope": "Private SQL migration backup under frozen version and current classified head, current Auth facts and real operator, exact payload/hash/counts and existing active canonical child. Explicit TTL1..30days, full-command nonce without renewal, fresh clock after locks, bounded internal retention clears payload and keeps receipt. No body/SID in DTO, namespace separation and no resurrection after terminal child. One new table only; no source/index changes, consumer DI/routes/cron, actual pause/copy or import. Erasure V2 and external disaster backup remain separate gates. Import/reconciliation/V2/UX/cutover mandatory; P1-02 and021001 open. New commit remote qualification pending."
+        },
+        {
+          "kind": "conversation_source_freeze_drain_prepared",
+          "migrations": [
+            "0193_past_santa_claus; official generated schema",
+            "0194_conversation_source_drain; official custom scaffold filled with operational seed and source triggers"
+          ],
+          "sql": "195pass/0fail/938asserts; new9/51 including populated192 to194 upgrade",
+          "focused": "Service2/9, three services and journal10/32, fixture resets purge1/23 and journey1/1 in owned DBs",
+          "redGreen": "Removed FOR SHARE temporarily only from unpublished custom: stale RR test0pass/1fail. Restored in finally, final focus9pass/51asserts.",
+          "independentReview": "clean, including final populated upgrade and snapshot delta; no empty review round",
+          "scope": "Durable source mode initialized legacy; no actual pause. BEFORE STATEMENT triggers share lock through commit and lock seeded control row; administrative exclusive freeze drains writers with CAS/nonce/deadline. Direct writes/FK effects fenced, missing control fails closed, stale RR fails serialization. Real legacy adapters preserve pending broadcast and whole purge rollback. No source data/index changes, DI/public command route, backup/import or canonical activation. P1-02 and021001 open, production journal gate separate. New commit remote qualification pending."
+        },
+        {
+          "kind": "conversation_history_case_reader_prepared",
+          "sql": "186pass/0fail/887asserts; 5 new cases and27asserts",
+          "focused": "11pass/0fail/52asserts; case service2/6 plus classification service and source gateway",
+          "independentReview": "clean; no empty review round",
+          "previousCommitQualification": "50e7: SQL46628958637 success7, UI46628958438 and SSH46628958489 success; types46628958625 learning/identity/finance passed, interfaces pending. Auth staging cf6 SUCCESS1317f247 includes verifiedActor98, not yet historical inspection5b16.",
+          "scope": "Private administrative source review with exact correlated capture/hash, current Auth facts, bounded chronological pages and microsecond cursor, verified global review and reason. Changed/missing source returns no private content or identity facts. Readonly snapshot, no watermarks, materialization, decision, license, DDL, DI or public routes. Import/backup/freeze/drain/consumers/V2/UX/full cutover remain mandatory; P1-02 open. New commit remote qualification pending."
+        },
+        {
+          "kind": "conversation_history_classification_prepared",
+          "migration": "0192_cooing_master_chief; official CLI; only two new tables",
+          "sql": "181pass/0fail/860asserts; 12 new scenarios",
+          "focused": "12pass/0fail/49asserts; service, source gateway and journal",
+          "redGreen": "Nullable namespace CHECK accepted partial identity; schema fixed and unpublished migration regenerated officially. Empty legacy context reference accepted; SQL eligibility fixed. Both reproduced before correction.",
+          "independentReview": "Confirmed empty context finding and correction; no other proven findings",
+          "scope": "Explicit reviewed namespace and real origin, minimal Auth evidence, immutable decisions with global conversation CAS across cohorts. Whole-command nonce and historical replay, source hash checked inside INSERT and after wait, deadline and atomic rollback including profile. No DI/routes, real classification, import, license or backup. Snapshot191 to192 preserves existing tables and other structures. Review-case reader, importer/freeze/drain/jobs/V2/UX/full cutover mandatory; P1-02 and021001 open. New commit remote qualification pending."
+        },
+        {
+          "kind": "history_identity_source_consumer_prepared",
+          "focused": "6pass/0fail/32asserts",
+          "gatewayRegression": "37pass/0fail/99asserts; 3 files",
+          "independentReview": "clean; no empty review round",
+          "scope": "Private Auth source gateway correlates request/operator/selection/facts, verifies canonical hash and purpose window, captures deeply immutable facts and fails closed. No classification, import, DDL, consumer DI/routes or real operation. Actual producer rollout must be confirmed before composition. P1-02 and021001 open."
+        },
+        {
+          "kind": "history_identity_source_inspection_producer",
+          "sql": "195pass/0fail/928asserts",
+          "focusedSql": "10pass/0fail/63asserts; new source cases and existing staff authority",
+          "http": "135pass/0fail/524asserts",
+          "core": "18pass/0fail/45asserts; new contract3/16",
+          "independentReview": "clean; no empty review round",
+          "scope": "Private Auth producer with actual administrative session and readonly source snapshot, exact timestamps and minimal facts. Account/profile/creation coexistence, absence and conflicting creators remain separate. No classification, import, new migrations or public consumer. Confirm deployed producer before composition; P1-02 and021001 remain open."
+        },
         {
           "kind": "conversation_history_durable_capture_prepared",
           "migration": "0191_clever_sentinels; official CLI; two new tables and FK only",
@@ -866,7 +960,7 @@
       "dependencies": ["P1-01"],
       "requirements": ["R29", "R32", "R36", "R69", "R74", "R75", "R76", "R80", "R88", "R92"],
       "acceptance": ["T13", "T26", "T29", "T33", "T34"],
-      "status": "in_progress",
+      "status": "completed",
       "evidence": [
         {
           "kind": "focused_core_pricing_tests",
@@ -970,12 +1064,75 @@
           "browserSha": "8db63e62fe8401c9c456674464ced9103749344e",
           "viewports": [1440, 1024, 768, 390, 320],
           "visualInspection": "Capturas inspecionadas; cobertura adaptada para ficar junto ao preço em celular. Tema único do Console mantido. Homologação integrada e aceite humano pendentes."
+        },
+        {
+          "kind": "p104_closure_front",
+          "date": "2026-12-01",
+          "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
+          "commits": ["3c15ddc2d", "f0b43a29c", "474f9431f", "1006d3b9f"],
+          "migrations": ["0017_shocking_silvermane", "0018_worried_namora", "0019_demonic_bucky"],
+          "document": "docs/implantacao/fase-1/catalogo-cotacoes.md (Conclusão da P1-04)",
+          "scope": "Cotação completa (unidade, prazo, autoRenew, renovação, termos, garantia, origem), elegibilidade por cobertura com soma por recurso e reconferência na reserva, tabelas preparadas da mesma fonte (parceria, Flex/Reserva com piso, adicionais institucionais, oficinas), aceites amarrados à revisão, leitura administrativa e tela de revisões, seed plan/status só de inspeção."
+        },
+        {
+          "kind": "p104_probe_and_scenarios",
+          "probe": "packages/catalog/tests/proposta/p1-04.test.ts",
+          "probeResult": "{totalCents:97000, autoRenew:false, profileCapacity:2, gameIncluded:true}",
+          "scenarios": {
+            "catalogEditAfterQuote": "tests/db/family-pricing.test.ts: nova revisão e edição no editor antigo; cotação e reserva iguais",
+            "libraryDoesNotRaiseCapacity": "tests/family-pricing-eligibility.test.ts e SQL",
+            "directPlanNoRebuy": "tests/family-pricing-eligibility.test.ts e SQL cenário 3",
+            "newAnnualOneTimeOldNotConverted": "tests/db/family-pricing.test.ts cenário 4",
+            "parametersChangeTableAndQuote": "tests/family-pricing-schedules.test.ts: motor de cotação, delta 2900"
+          },
+          "localPostgres": "32pass/0fail (suíte SQL) + probe 1pass; seed SQL 1pass"
+        },
+        {
+          "kind": "p104_local_focused_tests",
+          "core": "29pass/0fail",
+          "catalog": "110pass/0fail",
+          "gateway": "40pass/0fail",
+          "exportCheck": "python packages/catalog/scripts/export-family-pricing.py check: ok",
+          "notRunLocally": "typecheck, suítes globais e navegador ficam no GitHub"
+        },
+        {
+          "kind": "p104_github",
+          "sqlRunId": 46612127706,
+          "sqlSha": "474f9431f",
+          "sqlResult": "success",
+          "uiRunId": 46621080553,
+          "uiSha": "1006d3b9f",
+          "uiResult": "success",
+          "uiScope": "tela de revisões: criar, aceites com retomada, publicar, retirar, revogar; cinco larguras",
+          "typesRunId": 46621080569,
+          "typesSha": "1006d3b9f",
+          "typesResult": "success",
+          "canonicalCi": "Execuções canceladas por pushes posteriores de outras frentes; o deploy de staging do Catalog e do Admin sai na próxima onda verde do CI."
+        },
+        {
+          "kind": "p104_reviews",
+          "codeReviewHigh": {
+            "findings": 10,
+            "corrected": 9,
+            "noChange": 1
+          },
+          "codeReviewNoChange": "Recibo de reserva antiga: nenhuma cotação familiar foi reservada (nenhum consumidor chama o claim).",
+          "independentReview": {
+            "findings": 11,
+            "corrected": 9,
+            "documentedLimitations": 2
+          },
+          "independentLimitations": [
+            "Compras de plano paralelas e ainda não pagas da mesma família: a cotação não tem chave de família; o pedido da P1-05 serializa por família.",
+            "Separação de funções no aceite (quem aceita e quem publica): decisão pendente da direção."
+          ]
         }
       ],
       "limitations": [
-        "Seed de preparação/inspeção, leitura administrativa, verificação efetiva de qualificação/beneficiário e integração do checkout/UI ainda pendentes.",
-        "Referências de aprovação são auditáveis, mas não substituem os aceites reais de preço, conteúdo e operação; preços permanecem hipóteses até esse aceite.",
-        "Nenhuma oferta nova ativada e nenhum pagamento criado. FAMILY_COMMERCE_ENABLED inicia false."
+        "Ativação e venda não fazem parte da P1-04: entrega V2 pela cotação na P1-05; aceite de venda (escopo sale) e publicação dos preços aprovados na P1-21. Na staging o fluxo vai até publicar a revisão; nenhuma oferta é ativada.",
+        "A cobertura usada na cotação e na reserva é informada pelo checkout interno; na P1-05 ela vem do AccessDecision (P1-03). Compras paralelas da mesma família ainda não pagas são serializadas pelo pedido da P1-05.",
+        "Preços continuam hipóteses até o aceite de produto e financeiro (gate G7). O aceite é registrado por qualquer administrador, com hash de documento declarado; separação de funções pendente de decisão da direção.",
+        "FAMILY_COMMERCE_ENABLED continua false; nenhuma variável do Railway foi alterada."
       ]
     },
     {

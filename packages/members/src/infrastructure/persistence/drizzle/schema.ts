@@ -2257,6 +2257,316 @@ export const conversationHistoryItems = members.table(
   ],
 )
 
+/** Immutable explicit review decisions. No message payload or automatic ownership inference. */
+export const conversationHistoryClassifications = members.table(
+  'conversation_history_classifications',
+  {
+    id: uuid('id').primaryKey(),
+    planId: uuid('plan_id').notNull(),
+    conversationId: uuid('conversation_id').notNull(),
+    sourceUserId: uuid('source_user_id').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    planHash: varchar('plan_hash', { length: 64 }).notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    identityHash: varchar('identity_hash', { length: 64 }).notNull(),
+    identityRecords: jsonb('identity_records')
+      .$type<import('@sistemazero/core/learning-identity').HistoryIdentityInspection['records']>()
+      .notNull(),
+    state: text('state').$type<'classified' | 'needs_review'>().notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    audience: courseAudienceEnum('audience').notNull(),
+    scopeKey: varchar('scope_key', { length: 200 }),
+    reason: varchar('reason', { length: 2000 }).notNull(),
+    replacesId: uuid('replaces_id'),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    actorRole: text('actor_role').notNull(),
+    authorityCheckedAt: timestamp('authority_checked_at', { withTimezone: true }).notNull(),
+    authorityValidUntil: timestamp('authority_valid_until', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'conversation_history_classifications_item_fk',
+      columns: [t.planId, t.conversationId],
+      foreignColumns: [conversationHistoryItems.planId, conversationHistoryItems.conversationId],
+    }).onDelete('restrict'),
+    unique('conversation_history_classifications_identity_uq').on(t.planId, t.conversationId, t.id),
+    index('conversation_history_classifications_subject_idx').on(t.subjectKind, t.sourceUserId),
+    check(
+      'conversation_history_classifications_state_check',
+      sql`(${t.state}='needs_review' and ${t.subjectKind} is null and ${t.creatorAccountSnapshotId} is null and ${t.scopeKey} is null) or (${t.state}='classified' and ${t.subjectKind} is not null and ${t.subjectKind} in ('adult_account','learner_profile') and ${t.creatorAccountSnapshotId} is not null and ${t.scopeKey} is not null and ${t.scopeKey}='profile' and (${t.subjectKind}<>'adult_account' or ${t.creatorAccountSnapshotId}=${t.sourceUserId}) and (${t.subjectKind}<>'learner_profile' or ${t.audience}='kids'))`,
+    ),
+    check(
+      'conversation_history_classifications_hash_check',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.planHash} ~ '^[a-f0-9]{64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.identityHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'conversation_history_classifications_evidence_check',
+      sql`jsonb_typeof(${t.identityRecords})='array' and jsonb_array_length(${t.identityRecords})=1`,
+    ),
+    check(
+      'conversation_history_classifications_actor_check',
+      sql`${t.actorVersion}>=0 and ${t.actorRole} in ('admin','superadmin') and ${t.createdAt}>=${t.authorityCheckedAt} and ${t.createdAt}<${t.authorityValidUntil} and ${t.authorityValidUntil}<=${t.authorityCheckedAt}+interval '2 seconds'`,
+    ),
+    check('conversation_history_classifications_reason_check', sql`char_length(${t.reason})>0`),
+  ],
+)
+
+/** One current decision per actual legacy conversation, across all captured cohorts. */
+export const conversationHistoryClassificationHeads = members.table(
+  'conversation_history_classification_heads',
+  {
+    conversationId: uuid('conversation_id').primaryKey(),
+    planId: uuid('plan_id').notNull(),
+    classificationId: uuid('classification_id').notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'conversation_history_classification_heads_decision_fk',
+      columns: [t.planId, t.conversationId, t.classificationId],
+      foreignColumns: [
+        conversationHistoryClassifications.planId,
+        conversationHistoryClassifications.conversationId,
+        conversationHistoryClassifications.id,
+      ],
+    }).onDelete('restrict'),
+  ],
+)
+
+/** Durable source transition evidence; does not classify or import any conversation. */
+export const conversationSourceOperations = members.table(
+  'conversation_source_operations',
+  {
+    id: uuid('id').primaryKey(),
+    source: text('source').notNull(),
+    expectedVersion: integer('expected_version').notNull(),
+    version: integer('version').notNull(),
+    mode: text('mode').$type<'legacy' | 'frozen' | 'canonical'>().notNull(),
+    command: jsonb('command')
+      .$type<
+        import('../../../domain/conversations/conversation-source-control').FreezeConversationSource
+      >()
+      .notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    actorRole: text('actor_role').notNull(),
+    authorityCheckedAt: timestamp('authority_checked_at', { withTimezone: true }).notNull(),
+    authorityValidUntil: timestamp('authority_valid_until', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('conversation_source_operations_version_uq').on(t.source, t.version, t.mode, t.id),
+    unique('conversation_source_operations_source_version_uq').on(t.source, t.version),
+    check(
+      'conversation_source_operations_state_check',
+      sql`${t.source}='teacher-conversations-v1' and ${t.mode} in ('legacy','frozen','canonical') and ${t.expectedVersion}>=0 and ${t.version}>0 and ${t.version}=${t.expectedVersion}+1`,
+    ),
+    check('conversation_source_operations_hash_check', sql`${t.requestHash} ~ '^[a-f0-9]{64}$'`),
+    check(
+      'conversation_source_operations_actor_check',
+      sql`${t.actorVersion}>=0 and ${t.actorRole} in ('admin','superadmin') and ${t.createdAt}>=${t.authorityCheckedAt} and ${t.createdAt}<${t.authorityValidUntil} and ${t.authorityValidUntil}<=${t.authorityCheckedAt}+interval '2 seconds'`,
+    ),
+  ],
+)
+export const conversationSourceControls = members.table(
+  'conversation_source_controls',
+  {
+    source: text('source').primaryKey(),
+    mode: text('mode').$type<'legacy' | 'frozen' | 'canonical'>().notNull(),
+    version: integer('version').notNull(),
+    operationId: uuid('operation_id'),
+  },
+  (t) => [
+    foreignKey({
+      name: 'conversation_source_controls_operation_fk',
+      columns: [t.source, t.version, t.mode, t.operationId],
+      foreignColumns: [
+        conversationSourceOperations.source,
+        conversationSourceOperations.version,
+        conversationSourceOperations.mode,
+        conversationSourceOperations.id,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'conversation_source_controls_state_check',
+      sql`${t.source}='teacher-conversations-v1' and ${t.mode} in ('legacy','frozen','canonical') and ((${t.version}=0 and ${t.mode}='legacy' and ${t.operationId} is null) or (${t.version}>0 and ${t.operationId} is not null))`,
+    ),
+  ],
+)
+
+/** Private migration copy, not a disaster backup. Retention erases payload and preserves its receipt. */
+export const conversationHistoryBackups = members.table(
+  'conversation_history_backups',
+  {
+    id: uuid('id').primaryKey(),
+    sourceVersion: text('source_version').notNull(),
+    planId: uuid('plan_id').notNull(),
+    conversationId: uuid('conversation_id').notNull(),
+    sourceUserId: uuid('source_user_id').notNull(),
+    classificationPlanId: uuid('classification_plan_id').notNull(),
+    classificationId: uuid('classification_id').notNull(),
+    freezeVersion: integer('freeze_version').notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    identityHash: varchar('identity_hash', { length: 64 }).notNull(),
+    identityRecords: jsonb('identity_records')
+      .$type<import('@sistemazero/core/learning-identity').HistoryIdentityInspection['records']>()
+      .notNull(),
+    command: jsonb('command')
+      .$type<
+        import('../../../domain/conversations/conversation-history-backup').BackupConversationHistory
+      >()
+      .notNull(),
+    payload: jsonb('payload').$type<unknown>(),
+    messageCount: integer('message_count').notNull(),
+    staffReadCount: integer('staff_read_count').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    actorRole: text('actor_role').notNull(),
+    authorityCheckedAt: timestamp('authority_checked_at', { withTimezone: true }).notNull(),
+    authorityValidUntil: timestamp('authority_valid_until', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    purgedAt: timestamp('purged_at', { withTimezone: true }),
+    purgeReason: text('purge_reason').$type<'retention' | 'erasure'>(),
+    purgeOperationId: uuid('purge_operation_id'),
+  },
+  (t) => [
+    foreignKey({
+      name: 'conversation_history_backups_item_fk',
+      columns: [t.planId, t.conversationId],
+      foreignColumns: [conversationHistoryItems.planId, conversationHistoryItems.conversationId],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'conversation_history_backups_classification_fk',
+      columns: [t.classificationPlanId, t.conversationId, t.classificationId],
+      foreignColumns: [
+        conversationHistoryClassifications.planId,
+        conversationHistoryClassifications.conversationId,
+        conversationHistoryClassifications.id,
+      ],
+    }).onDelete('restrict'),
+    index('conversation_history_backups_expiry_idx')
+      .on(t.expiresAt, t.id)
+      .where(sql`${t.payload} is not null`),
+    check(
+      'conversation_history_backups_state_check',
+      sql`${t.sourceVersion}='teacher-conversations-v1' and ${t.freezeVersion}>0 and ${t.messageCount}>=0 and ${t.staffReadCount}>=0 and ((${t.payload} is not null and ${t.purgedAt} is null and ${t.purgeReason} is null and ${t.purgeOperationId} is null) or (${t.payload} is null and ${t.purgedAt} is not null and ${t.purgeReason} is not null and ((${t.purgeReason}='retention' and ${t.purgeOperationId} is null and ${t.purgedAt}>=${t.expiresAt}) or (${t.purgeReason}='erasure' and ${t.purgeOperationId} is not null and ${t.purgedAt}>=${t.createdAt}))))`,
+    ),
+    check(
+      'conversation_history_backups_retention_check',
+      sql`${t.expiresAt}>=${t.createdAt}+interval '24 hours' and ${t.expiresAt}<=${t.createdAt}+interval '720 hours'`,
+    ),
+    check(
+      'conversation_history_backups_hash_check',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.identityHash} ~ '^[a-f0-9]{64}$' and (${t.payload} is null or encode(sha256(convert_to(${t.payload}::text,'UTF8')),'hex')=${t.sourceHash})`,
+    ),
+    check(
+      'conversation_history_backups_payload_check',
+      sql`${t.payload} is null or (coalesce(jsonb_typeof(${t.payload}),'')='object' and coalesce(jsonb_typeof(${t.payload}->'thread'),'')='object' and coalesce(${t.payload}->'thread'->>'id','')=${t.conversationId}::text and coalesce(${t.payload}->'thread'->>'user_id','')=${t.sourceUserId}::text and coalesce(jsonb_typeof(${t.payload}->'messages'),'')='array' and coalesce(jsonb_typeof(${t.payload}->'staffReads'),'')='array' and jsonb_array_length(${t.payload}->'messages')=${t.messageCount} and jsonb_array_length(${t.payload}->'staffReads')=${t.staffReadCount})`,
+    ),
+    check(
+      'conversation_history_backups_identity_check',
+      sql`jsonb_typeof(${t.identityRecords})='array' and jsonb_array_length(${t.identityRecords})=1`,
+    ),
+    check(
+      'conversation_history_backups_actor_check',
+      sql`${t.actorVersion}>=0 and ${t.actorRole} in ('admin','superadmin') and ${t.createdAt}>=${t.authorityCheckedAt} and ${t.createdAt}<${t.authorityValidUntil} and ${t.authorityValidUntil}<=${t.authorityCheckedAt}+interval '2 seconds'`,
+    ),
+  ],
+)
+
+/** Completed one-item import receipt. No FK to canonical rows that V2 may erase later. */
+export const conversationHistoryImports = members.table(
+  'conversation_history_imports',
+  {
+    id: uuid('id').primaryKey(),
+    sourceVersion: text('source_version').notNull(),
+    targetVersion: text('target_version').notNull(),
+    planId: uuid('plan_id').notNull(),
+    conversationId: uuid('conversation_id').notNull(),
+    sourceUserId: uuid('source_user_id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    audience: courseAudienceEnum('audience').notNull(),
+    scopeKey: text('scope_key').notNull(),
+    classificationPlanId: uuid('classification_plan_id').notNull(),
+    classificationId: uuid('classification_id').notNull(),
+    backupId: uuid('backup_id').notNull(),
+    freezeVersion: integer('freeze_version').notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    targetHash: varchar('target_hash', { length: 64 }).notNull(),
+    resultHash: varchar('result_hash', { length: 64 }).notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    identityHash: varchar('identity_hash', { length: 64 }).notNull(),
+    identityRecords: jsonb('identity_records')
+      .$type<import('@sistemazero/core/learning-identity').HistoryIdentityInspection['records']>()
+      .notNull(),
+    command: jsonb('command')
+      .$type<
+        import('../../../domain/conversations/conversation-history-import').ImportConversationHistory
+      >()
+      .notNull(),
+    messageCount: integer('message_count').notNull(),
+    staffReadCount: integer('staff_read_count').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    actorRole: text('actor_role').notNull(),
+    authorityCheckedAt: timestamp('authority_checked_at', { withTimezone: true }).notNull(),
+    authorityValidUntil: timestamp('authority_valid_until', { withTimezone: true }).notNull(),
+    importedAt: timestamp('imported_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('conversation_history_imports_conversation_uq').on(t.conversationId),
+    foreignKey({
+      name: 'conversation_history_imports_backup_fk',
+      columns: [t.backupId],
+      foreignColumns: [conversationHistoryBackups.id],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'conversation_history_imports_item_fk',
+      columns: [t.planId, t.conversationId],
+      foreignColumns: [conversationHistoryItems.planId, conversationHistoryItems.conversationId],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'conversation_history_imports_classification_fk',
+      columns: [t.classificationPlanId, t.conversationId, t.classificationId],
+      foreignColumns: [
+        conversationHistoryClassifications.planId,
+        conversationHistoryClassifications.conversationId,
+        conversationHistoryClassifications.id,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'conversation_history_imports_namespace_check',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and ${t.scopeKey}='profile' and (${t.subjectKind}<>'adult_account' or ${t.creatorAccountSnapshotId}=${t.sourceUserId}) and (${t.subjectKind}<>'learner_profile' or ${t.audience}='kids')`,
+    ),
+    check(
+      'conversation_history_imports_source_check',
+      sql`${t.sourceVersion}='teacher-conversations-v1' and ${t.targetVersion}='learning-conversations-v1' and ${t.freezeVersion}>0 and ${t.messageCount}>=0 and ${t.staffReadCount}>=0`,
+    ),
+    check(
+      'conversation_history_imports_hash_check',
+      sql`${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.targetHash} ~ '^[a-f0-9]{64}$' and ${t.resultHash} ~ '^[a-f0-9]{64}$' and ${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.identityHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'conversation_history_imports_identity_check',
+      sql`jsonb_typeof(${t.identityRecords})='array' and jsonb_array_length(${t.identityRecords})=1`,
+    ),
+    check(
+      'conversation_history_imports_actor_check',
+      sql`${t.actorVersion}>=0 and ${t.actorRole} in ('admin','superadmin') and ${t.importedAt}>=${t.authorityCheckedAt} and ${t.importedAt}<${t.authorityValidUntil} and ${t.authorityValidUntil}<=${t.authorityCheckedAt}+interval '2 seconds'`,
+    ),
+  ],
+)
+
 // ── Zappy do Studio: histórico por PERFIL + projeto local ───────────────────
 // O snapshot do projeto NUNCA é persistido. Só pergunta, resposta validada e
 // metadados agregáveis; `expires_at` é renovado no uso (retenção deslizante 30d).
@@ -4592,6 +4902,12 @@ export const schema = {
   learningConversationStaffReads,
   conversationHistoryPlans,
   conversationHistoryItems,
+  conversationHistoryClassifications,
+  conversationHistoryClassificationHeads,
+  conversationSourceOperations,
+  conversationSourceControls,
+  conversationHistoryBackups,
+  conversationHistoryImports,
   zappyConversations,
   zappyMessages,
   zappyKnowledgeSources,

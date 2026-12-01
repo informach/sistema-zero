@@ -1,8 +1,8 @@
 # Conferência e importação do histórico de conversas
 
-P1-02 em implementação. A conferência e a captura durável estão preparadas, sem
-DI, rota ou aplicação de dados reais. Classificação, importação e corte continuam
-obrigatórios.
+P1-02 em implementação. Conferência, captura durável, ledger de classificação e
+leitura administrativa do caso estão preparados, sem DI, rota ou aplicação de
+dados reais. Integração operacional, importação e corte continuam obrigatórios.
 
 `DrizzleConversationHistoryReader.preview` exige uma decisão atual do Auth para
 `manage`, com sessão própria e papel `admin` ou `superadmin`. Também recusa a
@@ -70,6 +70,23 @@ O plano detalhado está em
 deverá registrar coorte/provas/checkpoints, preservar os mesmos IDs e datas por
 SQL, recusar fonte alterada ou destino divergente e comparar o conjunto inteiro.
 Freeze/drain e corte conjunto de consumidores continuam condições de ativação.
+O bloqueio durável e a drenagem da fonte estão preparados sem DI/rota em
+`pausa-fonte-conversas.md`. Sua instalação mantém legacy; o importador deverá
+exigir pausa explícita e versão frozen antes de copiar qualquer item.
+O backup de migração está preparado em `backup-conversas.md`: cópia privada SQL
+com hash integral e retenção explícita, sem operação real. A importação deverá
+exigir backup verificado e ainda retido, além da cabeça atual da classificação;
+nem o backup substitui a revisão nem a classificação substitui a cópia da fonte.
+O importador transacional está preparado em `importador-conversas.md`, sem DI ou
+aplicação real: preserva IDs/datas, converte cortes temporais e registra recibo
+atômico verificável. A reconciliação atual por item/coorte, os consumidores e a
+ativação ainda não foram concluídos por essa preparação.
 Não retornar ao writer antigo depois de novas mensagens canônicas sem uma
 migração reversa explícita. A reconciliação do journal produtivo Members permanece
 um gate separado da P1-20.
+
+O ledger posterior está documentado em `classificacao-conversas.md`. A leitura
+administrativa paginada do conteúdo capturado, dos fatos Auth e da cabeça global
+está em `leitura-caso-historico.md`. Ela preserva watermarks, não materializa
+identidades e recusa fonte alterada antes de devolver conteúdo privado. Nenhum
+dos componentes isolados aprova importação, licença ou corte de consumidores.

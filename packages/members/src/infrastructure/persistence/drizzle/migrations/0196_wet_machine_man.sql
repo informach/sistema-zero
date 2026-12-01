@@ -1,0 +1,42 @@
+CREATE TABLE "members"."conversation_history_imports" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"source_version" text NOT NULL,
+	"target_version" text NOT NULL,
+	"plan_id" uuid NOT NULL,
+	"conversation_id" uuid NOT NULL,
+	"source_user_id" uuid NOT NULL,
+	"subject_kind" text NOT NULL,
+	"creator_account_snapshot_id" uuid NOT NULL,
+	"audience" "members"."course_audience" NOT NULL,
+	"scope_key" text NOT NULL,
+	"classification_plan_id" uuid NOT NULL,
+	"classification_id" uuid NOT NULL,
+	"backup_id" uuid NOT NULL,
+	"freeze_version" integer NOT NULL,
+	"source_hash" varchar(64) NOT NULL,
+	"target_hash" varchar(64) NOT NULL,
+	"result_hash" varchar(64) NOT NULL,
+	"request_hash" varchar(64) NOT NULL,
+	"identity_hash" varchar(64) NOT NULL,
+	"identity_records" jsonb NOT NULL,
+	"command" jsonb NOT NULL,
+	"message_count" integer NOT NULL,
+	"staff_read_count" integer NOT NULL,
+	"actor_id" uuid NOT NULL,
+	"actor_session_snapshot_id" uuid NOT NULL,
+	"actor_version" integer NOT NULL,
+	"actor_role" text NOT NULL,
+	"authority_checked_at" timestamp with time zone NOT NULL,
+	"authority_valid_until" timestamp with time zone NOT NULL,
+	"imported_at" timestamp with time zone NOT NULL,
+	CONSTRAINT "conversation_history_imports_conversation_uq" UNIQUE("conversation_id"),
+	CONSTRAINT "conversation_history_imports_namespace_check" CHECK ("members"."conversation_history_imports"."subject_kind" in ('adult_account','learner_profile') and "members"."conversation_history_imports"."scope_key"='profile' and ("members"."conversation_history_imports"."subject_kind"<>'adult_account' or "members"."conversation_history_imports"."creator_account_snapshot_id"="members"."conversation_history_imports"."source_user_id") and ("members"."conversation_history_imports"."subject_kind"<>'learner_profile' or "members"."conversation_history_imports"."audience"='kids')),
+	CONSTRAINT "conversation_history_imports_source_check" CHECK ("members"."conversation_history_imports"."source_version"='teacher-conversations-v1' and "members"."conversation_history_imports"."target_version"='learning-conversations-v1' and "members"."conversation_history_imports"."freeze_version">0 and "members"."conversation_history_imports"."message_count">=0 and "members"."conversation_history_imports"."staff_read_count">=0),
+	CONSTRAINT "conversation_history_imports_hash_check" CHECK ("members"."conversation_history_imports"."source_hash" ~ '^[a-f0-9]{64}$' and "members"."conversation_history_imports"."target_hash" ~ '^[a-f0-9]{64}$' and "members"."conversation_history_imports"."result_hash" ~ '^[a-f0-9]{64}$' and "members"."conversation_history_imports"."request_hash" ~ '^[a-f0-9]{64}$' and "members"."conversation_history_imports"."identity_hash" ~ '^[a-f0-9]{64}$'),
+	CONSTRAINT "conversation_history_imports_identity_check" CHECK (jsonb_typeof("members"."conversation_history_imports"."identity_records")='array' and jsonb_array_length("members"."conversation_history_imports"."identity_records")=1),
+	CONSTRAINT "conversation_history_imports_actor_check" CHECK ("members"."conversation_history_imports"."actor_version">=0 and "members"."conversation_history_imports"."actor_role" in ('admin','superadmin') and "members"."conversation_history_imports"."imported_at">="members"."conversation_history_imports"."authority_checked_at" and "members"."conversation_history_imports"."imported_at"<"members"."conversation_history_imports"."authority_valid_until" and "members"."conversation_history_imports"."authority_valid_until"<="members"."conversation_history_imports"."authority_checked_at"+interval '2 seconds')
+);
+--> statement-breakpoint
+ALTER TABLE "members"."conversation_history_imports" ADD CONSTRAINT "conversation_history_imports_backup_fk" FOREIGN KEY ("backup_id") REFERENCES "members"."conversation_history_backups"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "members"."conversation_history_imports" ADD CONSTRAINT "conversation_history_imports_item_fk" FOREIGN KEY ("plan_id","conversation_id") REFERENCES "members"."conversation_history_items"("plan_id","conversation_id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "members"."conversation_history_imports" ADD CONSTRAINT "conversation_history_imports_classification_fk" FOREIGN KEY ("classification_plan_id","conversation_id","classification_id") REFERENCES "members"."conversation_history_classifications"("plan_id","conversation_id","id") ON DELETE restrict ON UPDATE no action;

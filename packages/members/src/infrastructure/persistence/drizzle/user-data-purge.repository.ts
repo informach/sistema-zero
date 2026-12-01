@@ -2,6 +2,7 @@ import * as P from '@sistemazero/core/pensa'
 import { and, eq, inArray, or, sql } from 'drizzle-orm'
 import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
 import { assertLegacyPurgeHasNoCanonicalLearners } from './canonical-learner-profile'
+import { withLegacyConversationMutation } from './conversation-source-control'
 import type { Database } from './db'
 import { purgeLiveAccount } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
@@ -109,7 +110,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
   }): Promise<void> {
     userIds = [...userIds]
     if (userIds.length === 0) return
-    await this.db.transaction(async (tx) => {
+    await withLegacyConversationMutation(this.db, async (tx) => {
       const readScope = () =>
         tx
           .select({ id: pensaProjects.id })

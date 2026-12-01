@@ -2,6 +2,158 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: fonte atual de destinatários preparada.**
+Authstaff-recipient-directory tem DIreal/tokenconfig obrigatório, semBearer/
+x-auth/no-store; própria sessãoTEAM_ROLE/read atual, RRreadonly/janela2s até
+projeção. Busca literal/cursorUUID/100 e selectIDs únicos/ordem/ausência. Semjoin
+nocriador; perfilpersistido preservaorigem apósbloqueio/ausência deA, sempromoverB.
+Sódisplaypúblico, status/admission/custodyNULLoureal/familyState/µsSQL, semPIIextra;
+fatosnãoelegibilidade/licença/ausênciavínculo. CoreSchema/hashv1 records/page.
+GatewayMemberscaptura/validaator/consulta/proof/hash/prazo/deepfreeze SEMDI até
+confirmarAuthprodutorSUCCESS. SQL202/973 foco7/45, HTTP136/530 (registroDIrota
+provado), Core+3gateways26/133/novos10/42; reviewindependente limpo. SemDDL/envio/
+materialização/V2/cutover. Próximo broadcasts/efeitos/licença/consumidores/V2/UX/
+corte; P102/021001 abertos. WIPLOCAL preservado/P104nãoalterada. NovoSHAremoto
+pendente; produtoratualnovo ainda nãoimplantado porserpreparação destepush.
+
+**P1-02 ativa: leitura da equipe em lote preparada, sem DI.**
+Authread globalteam próprio atual; batch1..50 explícitos kind/UUID/vitrine/
+profile/seqobservada. Contas sorted→perfis/quota sorted/deduporigem→conversas
+sorted, rechecagem apóslocks, semmaterialização. TimestampSQLµs/GREATEST sóstaff
+real; mensagensnovas permanecem não lidas, nooprepetido, rollbackintegral por
+destino/seq/terminal/expiry. Guardglobal extraído literalmente da inbox. SQL
+262/1180 foco11/34 (incl50,concorrência inversa,vazio,expiryINSERT), serviço2/11/
+regressão10files23/90. Reviewindependente limpo; semDDL/DI/rota/applyreal/cutover.
+Próximo: broadcasts/jobs/efeitos e consumidores restantes/licença/V2/UX/corte;
+P102/021001 abertos. a8 SQL46647169759/SSH46647169812 verdes; tipos46647169773
+interfacespendentes, outros3aprovados.1bf tipos46644568222 aprovado. Globald560
+ativo/Authhistórico nãoREADYconfirmado. WIPLOCAL preservado/P104nãoalterada.
+
+**P1-02 ativa: caixa da equipe e workflow preparados, sem DI.**
+StaffAuthread real próprio/TEAM_ROLEglobal; readerRRreadonly profile, filtros,
+namespace explícito/lifecycle, unreadstaffseq, preview140 e cursorUTC6/UUID/totais
+antescursor. Broadcastsemresposta fora; cursovivo não reclassifica. Histórico
+pendente bloqueia caixa. Manageworkflow CASseq+status soblock/rollbackpósUPDATE,
+semwatermarks/mensagens. SQL251/1146 caixa10/34 e serviço2/8/regressão9files21/79.
+Reviewfuncional limpo;030corrida doensaioclose/reopen corrigida comobservação real
+pg_stat_activity até0/2s semkill/force/retryDDL e guardopen mantido, prova com
+clienteexterno. Trêsupgrades usam barreira; inicial249/1 preservado/final251/0.
+SemDDL/DI/rota/applyreal/cutover. Próximo: marcaçãoemlote e broadcasts/jobs/
+efeitos/licença/V2/UX/corte conjunto; P102/021001 abertos. cbb tipos46642417060,
+SQL46642417440/SSH46642417213 aprovados.1bf SQL46644568188/SSH46644568260 verdes;
+tipos46644568222 interfacespendentes. Globald560ativo; Authhistórico nãoREADY
+confirmado. WIPLOCAL preservado; P104outrafrente nãoalterada.
+
+**P1-02 ativa: reconciliação atual das coortes preparada, sem DI.**
+ServiçoAuthmanage/admin atual; readerRRreadonly verifica fonte/captura/head/
+recibo/backup/identidadelocal/destino. EsperadoSQL independente preservaµs/NULL/
+seq/watermarks, detecta cópiaerrada mesmo combaselineregravado. Helperssnapshot
+semlocks; escritoresdefaultlocked. Intervalo/extras<=201/truncamento/cauda e
+coortevazia; wholeSourceMatches exigeinícioNULL/semcauda. activationAllowed=false
+sempre; diagnóstico nãoautorizacorte. SQL240/1106 novos17/46, serviço2/9 e
+regressão7arquivos16/62, revisãoindependente limpa. SemDDL/DI/rota/applyreal.
+Próximo: manifesto/corte conjunto e consumidores/jobs/efeitos/licença/V2/UX/
+retiradalegado; P102/021001 abertos. Importadorcbb SQL46642417440 eSSH46642417213
+aprovados; tipos46642417060 interfacespendentes, demais3aprovados. Globald560
+46633020250 ativo; produtorhistóricoAuth nãoREADYconfirmado. WIPLOCAL preservado.
+
+**P1-02 ativa: importador transacional preparado, sem DI.**
+0196_wet_machine_man oficial sóledger/FKs/uniqueconv, semFKcanônica. SourceAuth,
+headaprovada/frozenversão/backupretido/lifecycleexistente; qualificador/locks
+compartilhados combackup semmaterializar. SQLpreservaIDs/µs/autoriaNULL/requestNULL,
+cortesporseq/tempo e staffindividual. Rollbacktotal atérecibo/expiryBackupfinal.
+Targethashv1/resultHashcanonical; ACK apósappend/delete/purge não restaura. SQL
+223/1060 foco16/77, serviço2/10/regressão14/53, review0291resolvidoRED0/1→GREEN
+e finalindependente. Snapshot195→196 só1tabela. SemDI/rota/applyreal/XP/licença.
+Próximo: reconciliação atualitem/coorte e gatecorte, depois consumidores/efeitos/
+licença/V2/UX/retiradalegado. P102/021001 abertos. 11e tipos46637154869,
+SQL46637154803/SSH46637154833 verdes. CIglobald56046633020250 ativo; produtor
+históricoAuth READYnão confirmado. WIPGateway/prefs/providerLOCAL preservado.
+
+**P1-02 ativa: backup privado de migração preparado, sem DI.**
+0195_silky_toro oficial só1tabelanova/FK/índicepróprio. CopySQLJSONB íntegra/µs/hash
+sobFrozenversão/headclassified, operador/fatosAuth atuais, origemtipo canônico
+ativoexistente. Semmaterializar/guardião. TTLexplícito1..30dias; ACKnãorenova e
+calculaavailabilityapósSQL. RetençãoSKIPLOCKED sópayload expirado, V2erasureainda
+nãoexposta. SQL207/983/foco12/45, serviço2/11/regressão12/43. Review0283resolvidos
+RED0/2+0/1→GREEN e recheckindependente; snapshot194→195 só1tabela. SemDI/rota/
+cronreal/pausa/cópiaoperacional. Próximo: importador/reconciliação, depois demais
+consumidores/efeitos/licença/V2/UX/corte. P102/021001 abertos. d560tipos46633020179
+eSQL46633020123 aprovados, globalpendente. ProdutorhistóricoAuth nãoREADYconfirmado.
+BackupDB nãoédesastreexternoP120. WIPGateway/prefs/providerLOCAL preservado.
+
+**P1-02 ativa: pausa/drenagem da fonte preparada, sem DI.**
+193schema oficial só2tabelas;194CUSTOMCLI seedlegacy0+triggers3tabelas. Advisory
+shared atéfimTX/controleFORSHARE/funcVOLATILE impedeRRantigo; controleausente
+falhafechada. Freezeadmin/exclusive drena writers, CAS/nonce/janela. Wrappers
+traduzemerro503; broadcastpending e purga rollbackintegral. Semfreeze real,
+DI/rota/importador. SQL195/938, foco9/51, controleRED0/1 semFORSHARE→GREEN;
+unidade2/9, regressão10/32, fixturespurga1/23+Jornada1/1. Snapshot193só2tabelas;
+194semalteraçãoestrutural. Reviewindependente limpo inclusiveupgrade. Próximo:
+backup/importador/reconciliação, consumidores/
+efeitos/licença/V2/UX/corte. P102/021001 abertos. f056tipos46630238455,
+SQL46630238499 eSSH46630238775 aprovados; globalpendente. Authhistórico5b
+implantação não confirmada. Fonte legacy continuaaberta na instalação.
+
+**P1-02 ativa: leitura do caso histórico preparada, sem DI.**
+Serviço Auth antesSQL, RRreadonly confere item/sujeito/captura/hash. Missing/
+changed sempayload/fatos; current com mensagens1..100/cursorSQLUTC6, fatos mínimos
+Auth e headglobal verificada/motivo. Sem provaSID/diretório/efeitoGET. Janela até
+resposta/timeout. SQL186/887 (novo5/27), serviço2/6 e regressão11/52; review limpo.
+SemDDL/DI/rota/dados reais. Próximo: backup/importador/freeze/drain e composição
+dos consumidores/efeitos/licença/V2/UX/corte. P102/021001 abertos. SQL50e7 remoto
+46628958637 aprovado7, tipos46628958625 aprendizagem/identidade/financeiro verdes,
+interfaces pendentes, UI46628958438/SSH46628958489 aprovados. Globalpendente.
+RailwayreadonlyAuth1317f247 SUCCESScf6 confirmado, ancestral98verifiedActor
+presente; histórico5b16 ainda NÃO implantado. WIP LOCAL preservado, P104ce281
+registrada pela outrafrente sem nova delegação de implementação.
+
+**P1-02 ativa: ledger de classificação preparado, sem DI.**
+0192_cooing_master_chief oficial cria só decisões/cabeça global. Fonte Auth real
+antes do SQL, revisão explícita ou needs_review, origem real e datasµs, CAS entre
+coortes. Nonce completo preserva ACK histórico sem restaurar cabeça. Hash no
+INSERT e pósespera, janela até final, rollback inclui perfil. Sem licença/import.
+CHECK NULL e contexto vazio reproduzidos/corrigidos; SQL181/860 e foco12/49,
+review independente confirmou contexto e sem outro achado. Snapshot191→192:
+2tabelas novas, existentes intactas. Sem DI/rota/dado operacional. Próximo:
+leitura administrativa do caso e importador/backup/freeze/drain, depois demais
+consumidores/efeitos/licença/V2/UX/corte; P102/021001 abertos. Tipos/SQL/SSH240875
+aprovados46622793750/46622793751/46622793818; globalcancelado46622793740.
+Auth novo READY ainda não confirmado. P104 outra frente registrou conclusão
+ce281d376, incorporadaff; WIP Gateway/prefs/provider LOCAL preservado.
+
+**P1-04 concluída na frente própria (01/12).** Provas, revisões e limites em
+docs/implantacao/fase-1/catalogo-cotacoes.md e na entrada P1-04 do execucao.json. A P1-05 recebe:
+cotação com cobertura (vinda do AccessDecision da P1-03), claim com cobertura medida na hora,
+serialização por família no pedido e entrega V2 pelos benefícios congelados.
+
+**P1-02 ativa: consumidor de fontes históricas preparado, sem DI.**
+Gateway privado correlaciona conta/SID/IDs/operador, recalcula hash e valida janela.
+Captura antes da rede e congela profundamente fatos sem escolher namespace/origem;
+mutação não amplia prazo. Erro/negação não simulam ausência; guard503 uniforme.
+Unit6/32, regressão3gateways37/99, review independente limpo. SemDDL/DI/rota ou
+classificação/importação real. Produtor5b16f4a6f já publicado após integrar9b837
+Morada sem conflito; SQL7GitHub46621714435, interfaces46621714639 eSSH46621714587
+aprovados, tipos46621714497 emandamento. Globaldc46619199976 ainda rodando. Não
+presumir Auth5b16 READY. Próximo: ledger de classificação por evidência com
+fontes reais, importador/jobs/consumidores/efeitos/licença/V2/UX/corte. P102/021001
+abertos; P104 outra sessão, WIPGateway/prefs/provider LOCAL preservado.
+
+**P1-02 ativa: produtor privado de fontes de identidade histórica registrado.**
+Auth learning-history-identities usa sessão própria admin atual e fontes no mesmo
+readonlysnapshot. staff-session-state extrai sem mudar predicados do produtor
+de equipe. Retorna account/profile/creation separados porID, inclusive coexistência/
+ausência/divergência; não escolhe namespace/criador ou usa guardião. DatasSQLUTC6µs,
+fatos mínimos/hash semPII, semDDL. Janela2s até projeção e timeout reduzido à sessão.
+SQL195/928, foco10/63, HTTP135/524, Core18/45 (novo3/16), review limpo. Guia/plano
+fontes-identidade-historica. Consumidor e classificação/importador ainda abertos.
+dc236 SQL7GitHub46619200022/SSH46619199797 e tipos aprendizagem/identidade/financeiro
+46619200016 aprovados; interfaces falhou sóAdminP104 view nullable, outra frente
+corrigiu1006d3b9f, integradoff sem conflito. CIglobaldc emandamento; Auth novo
+READY não presumido. Próximo: consumidor/fontes e ledger de classificação por
+evidência, importador/jobs/consumidores/efeitos/licença/V2/UX/corte. P102/021001
+abertos; P104 outra sessão, WIPGateway/prefs/provider LOCAL preservado.
+
 **P1-02 ativa: coorte histórica durável preparada, sem DI.**
 0191_clever_sentinels CLI oficial:2tabelas novas eFKnova, snapshot sem nenhuma
 alteração existente/outroDDL. Captura<=200 refs/hash numSELECT, plano/itens/hash

@@ -8,6 +8,8 @@ import {
   StaffConversationReplySchema,
   type StaffConversationTarget,
   StaffConversationTargetSchema,
+  type StaffConversationWorkflow,
+  StaffConversationWorkflowSchema,
 } from '../../../domain/conversations/learning-conversation'
 import { captureStaffConversationWindow } from '../../../domain/conversations/staff-conversation-authorization'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
@@ -53,6 +55,51 @@ export class DrizzleStaffConversationRepository implements StaffConversationRepo
     private readonly db: Database,
     private readonly clock: () => Date,
   ) {}
+
+  async setWorkflow(
+    input: ResolvedStaffConversationAuthorization,
+    targetInput: StaffConversationTarget,
+    commandInput: StaffConversationWorkflow,
+  ) {
+    const current = captureStaffConversationWindow(input, 'manage', this.clock),
+      target = StaffConversationTargetSchema.parse(targetInput),
+      command = StaffConversationWorkflowSchema.parse(commandInput),
+      staffId = current.authorization.request.actor.userId
+    return withStaffConversationContext(
+      this.db,
+      current.authorization,
+      target,
+      'manage',
+      this.clock,
+      true,
+      async (tx, identity) => {
+        await assertNoUnclassifiedConversationHistory(tx, identity)
+        const row = await findOwnedLearningConversation(
+          tx,
+          identity,
+          target.scope,
+          command.conversationId,
+          true,
+        )
+        if (
+          row.lastMessageSequence !== command.expected.lastMessageSequence ||
+          row.workflowStatus !== command.expected.workflowStatus
+        )
+          throw new LearningConflictError()
+        const [updated] = await tx
+          .update(conversations)
+          .set({ workflowStatus: command.workflowStatus })
+          .where(eq(conversations.id, row.id))
+          .returning()
+        if (!updated) throw new LearningConflictError()
+        const [unread] = await tx.execute<{ present: boolean }>(sql`select exists(
+          select 1 from ${messages} m where m.conversation_id=${row.id}::uuid and m.author_role='student' and m.sequence>
+            coalesce((select r.read_sequence from ${staffReads} r where r.conversation_id=${row.id}::uuid and r.staff_user_id=${staffId}::uuid),0)
+        ) as present`)
+        return toLearningConversationView(updated, unread?.present ?? false)
+      },
+    )
+  }
 
   async read(
     input: ResolvedStaffConversationAuthorization,

@@ -3,6 +3,8 @@ import { InstantSchema, VersionSchema } from '../contracts'
 import { LearnerProfileActorSchema, VerifiedActorSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
 
+export * from './history-inspection'
+
 /** Storage subject, independent of the current authorizer, payer and custody. */
 export const LearningSubjectSchema = z
   .discriminatedUnion('kind', [
