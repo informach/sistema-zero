@@ -1694,44 +1694,6 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /**
-   * Entrega do MODELO 3D do bloco de Molda (29/11/2026), espelho do `pintaSubmit`. Só a forma
-   * mínima aqui; quem lê o documento, a geração e o teto de triângulos é o members.
-   */
-  const moldaSubmit = {
-    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { lessonId, blockId } = await ctx.params
-      const raw = await req.json().catch(() => null)
-      const scene = (raw as { scene?: unknown } | null)?.scene
-      if (!scene || typeof scene !== 'object' || Array.isArray(scene)) return invalidInput()
-      const rawMessage = (raw as { message?: unknown })?.message
-      const message = typeof rawMessage === 'string' ? rawMessage.slice(0, 1000) : undefined
-      const { status, body } = await members.submitMoldaModel(
-        lessonId,
-        blockId,
-        scene,
-        message,
-        readFingerprint(raw),
-        readMessageSpoken(raw),
-      )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
-
-  /** GET do MESMO path: o modelo já enviado (retomar num navegador novo). */
-  const moldaSubmissionGet = {
-    GET: async (_req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const { lessonId, blockId } = await ctx.params
-      const { status, body } = await members.getOwnMoldaSubmission(lessonId, blockId)
-      return NextResponse.json(body ?? { scene: null }, {
-        status,
-        headers: { 'Cache-Control': 'private, no-store' },
-      })
-    },
-  }
-
   /** Os desenhos das vagas de arte do bloco de Estúdio (montados no projeto pelo bloco). */
   const artSlots = pintaReads.art
 

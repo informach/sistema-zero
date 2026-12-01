@@ -797,19 +797,6 @@ export interface OwnMoldaSubmissionView {
   scene: unknown | null
 }
 
-/** Entrega do bloco de MOLDA: a mesma forma do Estúdio e do Pinta, em campo próprio. */
-export type MoldaStateView = StudioStateView
-
-/** `POST /members/lessons/:lessonId/blocks/:blockId/molda-submission`. */
-export interface MoldaSubmissionResultView {
-  submittedAt: string
-}
-
-/** `GET` do mesmo path: o modelo (`sceneToJson`) que a criança já enviou. `null` = nunca enviou. */
-export interface OwnMoldaSubmissionView {
-  scene: unknown | null
-}
-
 /** Uma vaga que o bloco de Estúdio importa, com o desenho que a criança entregou para ela. */
 export interface ArtSlotView {
   /** Signed only after the containing lesson and source submission have been authorized. */
