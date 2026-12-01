@@ -1,5 +1,16 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Entrega do bloco de Molda (29/11/2026)
+
+`members-molda-submission` (POST, 30/min) e `members-molda-submission-get` (GET, 120/min) em
+`/members/lessons/:lessonId/blocks/:blockId/molda-submission`: espelho exato das rotas do Pinta (JWT
+de conta ativa, `membersInternalTransforms`). Teto de corpo PRÓPRIO nas duas entregas, a do Pinta
+e a do Molda: `LESSON_ART_SUBMISSION_BODY_BYTES` (2.032.768, abaixo dos 2 MiB do members; sem ele
+valia o global de 9 MB). `kidsMayAccess` não muda (o aluno
+alcança `/members/*`; o responsável, `/members/lessons/*` como no Pinta). Testes: `config.test.ts`
+e `kids-access-policy.test.ts`.
+
+
 ## Produto pelo SKU (25/11/2026)
 
 `catalog-product-by-sku` (`GET /catalog/products/by-sku/:sku`, pública, 600/min por IP): o funil

@@ -1,5 +1,7 @@
 import { isRecord, type SceneId } from './actions'
 import { CENARIO_DA_FIGURA, isSceneCenario, type SceneCenarioId } from './cenario'
+import { porCenaDoJeito } from './jeito'
+import { isJeitoSceneId } from './jeito/ids'
 
 /**
  * "1 cacto" e "3 cactos": o número e o nome concordando.
@@ -142,8 +144,33 @@ export const TIROS_E_PEDRAS_CAST: SceneCast = {
 export function sceneNativeCast(scene: SceneId, cast?: SceneCast): SceneCast | undefined {
   if (scene === 'fixed-vs-read') return { ...NAVE_E_TIRO_CAST, ...cast }
   if (scene === 'collision-pair') return { ...TIROS_E_PEDRAS_CAST, ...cast }
-  if (scene === 'invincibility')
+  if (
+    scene === 'invincibility' ||
+    scene === 'timed-shield' ||
+    scene === 'spread-shot' ||
+    scene === 'enemy-fire' ||
+    scene === 'weapon-swap' ||
+    // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): a nave e o asteroide.
+    isJeitoSceneId(scene)
+  )
     return { hero: TIROS_E_PEDRAS_CAST.hero, obstacle: TIROS_E_PEDRAS_CAST.obstacle, ...cast }
+  // O chefão com resistência (28/11/2026): o obstáculo é o CHEFÃO, desenhado como um asteroide
+  // gigante. Um nome que não diz figura ("chefão", "chefona") fica com o asteroide, e não com o
+  // cacto de fábrica do papel; o nome que diz figura, ou a figura declarada, continua valendo.
+  if (scene === 'boss-health') {
+    const chefao = cast?.obstacle
+    const semFigura =
+      chefao &&
+      !chefao.figure &&
+      !figureFromName(chefao.name) &&
+      !(chefao.plural && figureFromName(chefao.plural))
+    return {
+      hero: TIROS_E_PEDRAS_CAST.hero,
+      obstacle: TIROS_E_PEDRAS_CAST.obstacle,
+      ...cast,
+      ...(semFigura ? { obstacle: { ...chefao, figure: 'asteroide' as const } } : {}),
+    }
+  }
   if (scene === 'motion-amount')
     return { hero: { name: 'pedra', gender: 'f', figure: 'pedra' }, ...cast }
   if (scene === 'two-clocks')
@@ -383,6 +410,20 @@ export const SCENE_ROLES: Readonly<Record<SceneId, readonly SceneRole[]>> = {
   'fill-stroke': [],
   shading: [],
   'score-goal': [],
+  // O escudo temporário (28/11/2026): a nave e as pedras; o item e a bolha são enfeite do palco.
+  'timed-shield': ['hero', 'obstacle'],
+  // O tiro triplo (28/11/2026): a nave e as três pedras; os lasers são enfeite do palco.
+  'spread-shot': ['hero', 'obstacle'],
+  // O inimigo que atira (28/11/2026): a nave e as pedras que passam ao longe; a nave inimiga e os
+  // tiros dela são enfeite do palco (nenhuma figura nova).
+  'enemy-fire': ['hero', 'obstacle'],
+  // O chefão com resistência (28/11/2026): a nave e o chefão (o obstáculo, um asteroide gigante); a
+  // barra de vida e os lasers são enfeite do palco.
+  'boss-health': ['hero', 'obstacle'],
+  // A troca de arma (28/11/2026): a nave e a pedra do alto; o item e os tiros são enfeite do palco.
+  'weapon-swap': ['hero', 'obstacle'],
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): os papéis moram no arquivo da cena.
+  ...porCenaDoJeito((c) => c.papeis),
 }
 
 /** Cenas que representam um jogo específico, sem papéis intercambiáveis do elenco. */
@@ -399,6 +440,8 @@ export const SCENE_FIXED_CENARIOS: Readonly<Partial<Record<SceneId, SceneCenario
   'symbol-sequence': 'farol',
   // A meta do jogo (Nave, Dia 5): o placar e a placa do jogo da Nave.
   'score-goal': 'nave',
+  // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): as cenas `jeito-*` são o jogo da Nave do curso.
+  ...porCenaDoJeito((): SceneCenarioId => 'nave'),
 }
 
 /**

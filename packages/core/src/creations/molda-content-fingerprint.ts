@@ -1,0 +1,47 @@
+import { canonicalJson, sha256Hex } from './content-fingerprint'
+
+/** O transporte do modelo mantém estes campos fora da impressão do conteúdo. */
+const MOLDA_IDENTITY_FIELDS: readonly string[] = ['id', 'name', 'createdAt', 'updatedAt', 'thumb']
+
+const record = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
+/**
+ * Os pixels de cada camada são TEXTO (base64 do `sceneToJson`). O documento em memória traz
+ * `Uint8Array`, que o `canonicalJson` viraria um objeto de índices: impressão diferente da do
+ * mesmo modelo serializado. Quem passa o documento por engano recebe `null` (review de 29/11/2026).
+ */
+function pixelsAreText(images: unknown): boolean {
+  if (images === undefined) return true
+  if (!Array.isArray(images)) return false
+  return images.every(
+    (image) =>
+      record(image) &&
+      (image.layers === undefined ||
+        (Array.isArray(image.layers) &&
+          image.layers.every((layer) => record(layer) && typeof layer.pixels === 'string'))),
+  )
+}
+
+/**
+ * Impressão v1 do modelo 3D (sceneToJson, formato 2). Renomear, reabrir ou trocar a miniatura
+ * preserva a impressão; mudar peça, pintura ou movimento exige novo envio. `null` fora do formato
+ * 2 ou com pixels que não são texto (o documento em memória no lugar do `sceneToJson`).
+ * Módulo próprio: não acrescentar esta implementação ao barrel de criações consumido pelo Python.
+ */
+export async function moldaContentFingerprint(sceneJson: unknown): Promise<string | null> {
+  if (
+    !record(sceneJson) ||
+    sceneJson.formatVersion !== 2 ||
+    !pixelsAreText(sceneJson.images) ||
+    typeof crypto === 'undefined' ||
+    typeof crypto.subtle?.digest !== 'function' ||
+    typeof TextEncoder === 'undefined'
+  )
+    return null
+  const content: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(sceneJson)) {
+    if (!MOLDA_IDENTITY_FIELDS.includes(key)) content[key] = value
+  }
+  return `v1:${await sha256Hex(canonicalJson({ v: 1, molda: content }))}`
+}

@@ -5,7 +5,6 @@ import {
   PintaBlockNotFoundError,
   StudioBlockNotFoundError,
 } from '../../domain/course/course.errors'
-import type { SubmissionBlockKind } from '../../domain/course/lesson-block'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioLessonBindingRepository } from '../../domain/ports/studio-lesson-binding-repository.port'
@@ -52,7 +51,8 @@ export class GetStudioCarryoverService {
     blockId: string,
     privileged = false,
     accountId?: string,
-    kind: SubmissionBlockKind = 'studio',
+    /** Só Estúdio e Pinta têm cadeia (o bloco de Molda não continua projeto nesta versão). */
+    kind: 'studio' | 'pinta' = 'studio',
   ): Promise<StudioCarryoverView> {
     // Só usa os blocos (estúdio) — pula a query de anexos.
     const lesson = await this.courses.findLessonWithContent(lessonId, { includeAttachments: false })

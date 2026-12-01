@@ -1,5 +1,7 @@
 import { type CommerceBlock, CommerceBlockSchema } from '@sistemazero/core/commerce'
 import { isCertificateSignatureRole } from '@sistemazero/core/course/certificate'
+import { isMoldaLessonBlock } from '@sistemazero/core/learning'
+
 import type { Project } from '@sistemazero/studio'
 import type {
   AudioBlock,
@@ -12,6 +14,7 @@ import type {
   LessonBlockView,
   MaterialItem,
   MaterialsBlock,
+  MoldaBlock,
   PintaBlock,
   QuizBlock,
   RichTextBlock,
@@ -33,6 +36,7 @@ export type ParsedLessonBlock = {
     | MaterialsBlock
     | QuizBlock
     | PintaBlock
+    | MoldaBlock
     | RichTextBlock
     | StudioBlock
     | VideoBlock
@@ -282,6 +286,14 @@ function isPintaBlock(value: unknown): value is PintaBlock {
   return optionalStringArray(value, 'allowTools') && optionalString(value, 'chain')
 }
 
+/**
+ * O bloco de Molda pela régua do core (`moldaLessonBlockIssue`, a mesma do members e do Admin): o
+ * bloco não carrega documento, só como começa, então não há segunda régua para drifar.
+ */
+function isMoldaBlock(value: unknown): value is MoldaBlock {
+  return isMoldaLessonBlock(value)
+}
+
 function isComingSoonBlock(value: unknown): value is ComingSoonBlock {
   return isRecord(value) && value.kind === 'coming_soon' && optionalString(value, 'message')
 }
@@ -366,6 +378,8 @@ export function parseLessonBlock(block: LessonBlockView): ParsedLessonBlock | nu
       return isStudioBlock(value) ? { block, content: value } : null
     case 'pinta':
       return isPintaBlock(value) ? { block, content: value } : null
+    case 'molda':
+      return isMoldaBlock(value) ? { block, content: value } : null
     case 'coming_soon':
       return isComingSoonBlock(value) ? { block, content: value } : null
     case 'materials':

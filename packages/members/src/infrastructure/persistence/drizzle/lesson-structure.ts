@@ -28,7 +28,9 @@ export async function syncLessonStructure(tx: Transaction, lessonId: string, reo
     .where(eq(lessonStructures.lessonId, lessonId))
   const ids = new Set(blocks.map((b) => b.id))
   const workspaces = new Set(
-    blocks.filter((b) => b.kind === 'studio' || b.kind === 'pinta').map((b) => b.id),
+    blocks
+      .filter((b) => b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda')
+      .map((b) => b.id),
   )
   const sections = current?.sections.map((s) => ({
     ...s,

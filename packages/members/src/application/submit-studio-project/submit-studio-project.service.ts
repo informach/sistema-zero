@@ -17,15 +17,22 @@ import {
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import {
+  readSceneDocument,
+  sceneToJson,
+  sceneTriangleCount,
+} from '@sistemazero/molda/scene-document'
 import { pintaAssetFromWire, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import type { CourseAudience } from '../../domain/course/course'
 import {
   LessonNotFoundError,
+  MoldaBlockNotFoundError,
   PintaBlockNotFoundError,
   StudioBlockNotFoundError,
 } from '../../domain/course/course.errors'
 import {
   hasComingSoonBlock,
+  MAX_MOLDA_LESSON_CHARS,
   MAX_PINTA_ASSET_CHARS,
   MAX_STUDIO_PROJECT_CHARS,
   MAX_SUBMISSION_MESSAGE_CHARS,
@@ -103,10 +110,11 @@ const SUBMISSION_LIMITS: Record<SubmissionBlockKind, { maxChars: number; notFoun
   {
     studio: { maxChars: MAX_STUDIO_PROJECT_CHARS, notFound: () => new StudioBlockNotFoundError() },
     pinta: { maxChars: MAX_PINTA_ASSET_CHARS, notFound: () => new PintaBlockNotFoundError() },
+    molda: { maxChars: MAX_MOLDA_LESSON_CHARS, notFound: () => new MoldaBlockNotFoundError() },
   }
 
 /**
- * Recebe a ENTREGA do projeto do Estúdio (ou do desenho do Pinta). Upsert por aluno+bloco
+ * Recebe a ENTREGA do projeto do Estúdio (ou do desenho do Pinta, ou do modelo 3D do Molda). Upsert por aluno+bloco
  * (último vence). A entrega é só a entrega à equipe: os objetivos da parte são conferidos
  * pelo "Verificar esta parte" (`SectionProgressionService.checkProject`), nunca aqui. A
  * existência da entrega destrava a conclusão da aula (gate em mark-lesson-complete).
@@ -217,7 +225,8 @@ export class SubmitStudioProjectService {
     if (!privileged && hasComingSoonBlock(lesson.blocks)) throw limits.notFound()
 
     if (
-      Boolean(block.content.gallery) !== Boolean(gallery) ||
+      // O bloco de Molda não tem entrega pela galeria (nem o campo).
+      Boolean(block.content.kind !== 'molda' && block.content.gallery) !== Boolean(gallery) ||
       (isGallerySubmission(project) && !gallery) ||
       (isPintaLessonDelivery(project) && !documentSnapshot)
     )
@@ -238,6 +247,24 @@ export class SubmitStudioProjectService {
       // mesmo com o documento do Pinta aceitando ler mais.
       if (pintaLessonLimitIssue(submissionProject))
         throw new ValidationError('O desenho passou do tamanho que a aula aceita')
+    }
+
+    // O modelo 3D passa pelo leitor ESTRITO da geração 2 do Molda (o mesmo da oficina) e volta
+    // serializado no JSON canônico: uma entrega torta nunca conta como entrega para o gate.
+    if (kind === 'molda' && block.content.kind === 'molda') {
+      const read = readSceneDocument(project)
+      if (read.status !== 'valid')
+        throw new ValidationError(
+          read.status === 'unsupported'
+            ? 'Atualize a página e abra o modelo no Molda antes de enviar.'
+            : 'O modelo do Molda é inválido',
+        )
+      const max = block.content.maxTriangles
+      if (max !== undefined && sceneTriangleCount(read.document) > max)
+        throw new ValidationError(
+          `O modelo passou de ${max} triângulos, o limite desta aula. Tire algumas peças ou detalhes e envie de novo.`,
+        )
+      submissionProject = sceneToJson(read.document)
     }
 
     // Teto de tamanho do jsonb (anti-DoS), aplicado ao payload canônico persistido.

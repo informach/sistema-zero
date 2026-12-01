@@ -67,6 +67,24 @@ test('Pinta: ligar a vaga, escolher a imagem do jogo e o nome é sugerido', asyn
   await act(async () => root.unmount())
 })
 
+test('Pinta: avisa quando o jogo desta aula que importa a vaga já tem um material com o nome', async () => {
+  const render = (clash: 'image' | 'model3d' | null) =>
+    React.createElement(PintaArtSlotFields, {
+      name: 'meu-farol',
+      replaces: '',
+      gameImages: [],
+      clash,
+      onChange: () => {},
+    })
+  const { container, root } = await montar(render(null))
+  expect(container.textContent?.includes('Dê outro nome à vaga')).toBe(false)
+  await act(async () => root.render(render('model3d')))
+  expect(container.textContent).toContain('já tem um modelo 3D chamado "meu-farol"')
+  await act(async () => root.render(render('image')))
+  expect(container.textContent).toContain('já tem uma imagem chamada "meu-farol"')
+  await act(async () => root.unmount())
+})
+
 test('Pinta: o nome da vaga é normalizado ao sair do campo', async () => {
   let estado = { name: 'Minha Chave!', replaces: '' }
   const { container, root } = await montar(

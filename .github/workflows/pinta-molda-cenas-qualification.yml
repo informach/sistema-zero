@@ -1,0 +1,129 @@
+name: Pinta Molda cenas — qualificação dirigida
+on:
+  push:
+    branches: [release/pinta-molda-cenas-20261201]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pinta-molda-cenas-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  units:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.3.11 }
+      - run: bun install --frozen-lockfile
+      - name: Contratos, cenas, codec, vagas e entrega em dia
+        run: bun --no-env-file test ./packages/core/src/learning ./packages/core/src/creations
+      - name: Colisão do Pinta
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/pinta/src/export/spriteHitbox.test.ts
+      - name: Oficina e persistência do bloco Molda
+        if: success() || failure()
+        run: cd packages/molda && bun --no-env-file test ./src/lesson
+      - name: API de entrega e preservação dos fluxos existentes
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/members/tests/integration/molda.test.ts ./packages/members/tests/integration/art-slots-course.test.ts ./packages/members/tests/integration/art-slots-read.test.ts ./packages/members/tests/integration/lesson-drafts.test.ts ./packages/members/tests/integration/pinta-lesson-draft.test.ts ./packages/members/tests/integration/pinta-lesson-delivery.test.ts ./packages/members/tests/integration/pinta-lesson-continuity.test.ts
+      - name: BFF, nuvem, vagas e componentes compartilhados
+        if: success() || failure()
+        run: cd packages/member-shell && bun --no-env-file test tests
+      - name: Autoria e visor Admin
+        if: success() || failure()
+        run: cd packages/admin && bun --no-env-file test tests/molda-block-authoring.test.ts tests/molda-block-ui.test.tsx tests/art-slot-authoring.test.ts tests/art-slot-fields.test.tsx tests/studio-submission-viewer.test.tsx tests/certificate-block-form.test.ts
+      - name: Rotas e segurança do Gateway
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/api-gateway/tests/unit/config.test.ts ./packages/api-gateway/tests/unit/kids-access-policy.test.ts ./packages/api-gateway/tests/unit/hmac-consumer-routes.test.ts
+      - name: Produzir correções de formatação como artefato revisável
+        if: always()
+        run: |
+          mkdir -p .cache/pinta-molda-cenas
+          node -e 'const cp=require("node:child_process");const paths=cp.execFileSync("git",["diff","--name-only","--diff-filter=ACMR","origin/main...HEAD"],{encoding:"utf8"}).trim().split("\n").filter(p=>/\.(tsx?|json|css|ya?ml)$/.test(p)&&!p.includes("/migrations/")&&!p.includes(".generated.")&&!p.startsWith("docs/qa/"));const r=cp.spawnSync("bunx",["--no-install","biome","format","--write","--files-ignore-unknown=true","--no-errors-on-unmatched",...paths],{stdio:"inherit"});process.exit(r.status??1)'
+          git diff --binary > .cache/pinta-molda-cenas/formatting.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pinta-molda-cenas-formatting
+          path: .cache/pinta-molda-cenas/formatting.patch
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, molda, members, admin, member-shell, community-kids, community, api-gateway, studio]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.3.11 }
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd packages/${{ matrix.package }} typecheck
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.3.11 }
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: cd packages/community-kids && bunx playwright install --with-deps chromium
+      - name: Cenas reais e responsividade
+        run: cd packages/community-kids && bun run e2e:scenes
+      - name: Pinta e Molda para o Estúdio com executor real
+        if: success() || failure()
+        run: cd packages/community-kids && bun run e2e:art-slots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pinta-molda-cenas-browser
+          path: |
+            packages/community-kids/.cache/scene-results
+            packages/community-kids/.cache/art-slots-results
+            packages/community-kids/.cache/art-slots-*.png
+          if-no-files-found: warn
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: molda_release_test
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d molda_release_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.3.11 }
+      - run: bun install --frozen-lockfile
+      - name: Aplicar o histórico real com o incremento oficial
+        run: bun run --cwd packages/members db:migrate
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/molda_release_test
+      - name: Conferir reexecução idempotente das migrações
+        run: bun run --cwd packages/members db:migrate
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/molda_release_test
+      - name: Entregas, vagas, restauração, conclusão e uso no SQL real
+        run: cd packages/members && bun --no-env-file test tests/db/art-slots-sql.test.ts tests/db/block-update-preserves-submissions.test.ts tests/db/gating-block-sql.test.ts tests/db/studio-submission-restore.test.ts tests/db/tool-usage-sql.test.ts
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/molda_release_test

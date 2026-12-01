@@ -1,6 +1,6 @@
 /** The host and the editor share one material constructor and destination admission. */
 
-export type { LessonArtImage, LessonArtSlot } from '@sistemazero/studio/lesson-art'
+export type { LessonArtImage, LessonArtModel, LessonArtSlot } from '@sistemazero/studio/lesson-art'
 export {
   applyLessonArt,
   lessonArtImageTargetLimits,

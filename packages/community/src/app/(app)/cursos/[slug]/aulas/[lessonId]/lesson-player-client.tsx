@@ -99,6 +99,7 @@ function ResumedLessonPlayer({
   const blockedByLearning =
     missing('LEARNING_GATE_INCOMPLETE') || missing('SECTION_GATE_INCOMPLETE')
   const blockedByPinta = missing('PINTA_GATE_NOT_SUBMITTED')
+  const blockedByMolda = missing('MOLDA_GATE_NOT_SUBMITTED')
 
   const [celebration, setCelebration] = useState<{
     progress: CourseProgressView
@@ -235,13 +236,15 @@ function ResumedLessonPlayer({
       ? 'Termine as atividades desta aula para concluir'
       : blockedByPinta
         ? 'Envie seu desenho ao professor para concluir a aula'
-        : blockedByComingSoon
-          ? 'Esta aula ainda está sendo preparada'
-          : blockedByQuiz
-            ? 'Passe no quiz da aula para concluir'
-            : blockedByStudio
-              ? 'Envie seu projeto do Estúdio para concluir a aula'
-              : null
+        : blockedByMolda
+          ? 'Envie seu modelo 3D para concluir a aula'
+          : blockedByComingSoon
+            ? 'Esta aula ainda está sendo preparada'
+            : blockedByQuiz
+              ? 'Passe no quiz da aula para concluir'
+              : blockedByStudio
+                ? 'Envie seu projeto do Estúdio para concluir a aula'
+                : null
 
   return (
     <LessonPlayerProvider value={playerContext}>

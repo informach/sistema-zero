@@ -668,7 +668,11 @@ export function sectionCompletionIssues(
           !content.questions.length
         )
           add('O quiz precisa de perguntas e nota mínima maior que zero.')
-      } else if (content.kind === 'studio' || content.kind === 'pinta') {
+      } else if (
+        content.kind === 'studio' ||
+        content.kind === 'pinta' ||
+        content.kind === 'molda'
+      ) {
         if (content.purpose === 'experiment' || !['closing', 'delivery'].includes(s.intent))
           add(
             'A entrega obrigatória do projeto deve ficar em Entrega e compartilhamento ou no fechamento.',
@@ -744,12 +748,12 @@ export function sectionCompletionIssues(
       add('A verificação de projeto precisa de um Estúdio incorporado nesta parte.')
     if (c.submissionUpToDate && !submissionUpToDateWorkspace(sections, blocks, s.id))
       add(
-        'O envio em dia precisa de um Estúdio ou Pinta incorporado nesta parte, já entregue numa seção de entrega anterior.',
+        'O envio em dia precisa de um Estúdio, Pinta ou Molda incorporado nesta parte, já entregue numa seção de entrega anterior.',
       )
     for (const b of blocks) {
       if (!s.blockIds.includes(b.id) || !record(b.content)) continue
       if (
-        (b.content.kind === 'studio' || b.content.kind === 'pinta') &&
+        (b.content.kind === 'studio' || b.content.kind === 'pinta' || b.content.kind === 'molda') &&
         b.content.purpose !== 'experiment' &&
         !isFinalProjectSection(sections, s.id)
       )
@@ -762,7 +766,7 @@ export function sectionCompletionIssues(
 }
 
 /**
- * O espaço de trabalho que o "envio em dia" confere: um Estúdio ou Pinta incorporado (não a
+ * O espaço de trabalho que o "envio em dia" confere: um Estúdio, Pinta ou Molda incorporado (não a
  * galeria, que entrega trabalhos de fora da aula) cuja seção DONA é a de entrega do projeto e vem
  * antes desta (ou é esta). Sem isso não há envio a conferir, e a parte nunca fecharia.
  */
@@ -770,7 +774,7 @@ export function submissionUpToDateWorkspace(
   sections: readonly Pick<LessonSection, 'id' | 'intent' | 'blockIds' | 'workspaceBlockId'>[],
   blocks: readonly { id: string; content: unknown }[],
   sectionId: string,
-): { blockId: string; kind: 'studio' | 'pinta' } | null {
+): { blockId: string; kind: SubmissionWorkspaceKind } | null {
   const index = sections.findIndex((section) => section.id === sectionId)
   const blockId = sections[index]?.workspaceBlockId
   if (!blockId) return null
@@ -778,7 +782,9 @@ export function submissionUpToDateWorkspace(
   if (
     !block ||
     !record(block.content) ||
-    (block.content.kind !== 'studio' && block.content.kind !== 'pinta') ||
+    (block.content.kind !== 'studio' &&
+      block.content.kind !== 'pinta' &&
+      block.content.kind !== 'molda') ||
     block.content.gallery ||
     block.content.purpose === 'experiment'
   )
@@ -788,6 +794,9 @@ export function submissionUpToDateWorkspace(
     return null
   return { blockId, kind: block.content.kind }
 }
+
+/** Os blocos incorporados com entrega ao professor (o "envio em dia" e a trava da conclusão). */
+export type SubmissionWorkspaceKind = 'studio' | 'pinta' | 'molda'
 
 /** A comparação do "envio em dia", pura: o members só junta os dois lados e pergunta aqui. */
 export type SubmissionFreshness = 'missing' | 'outdated' | 'fresh'

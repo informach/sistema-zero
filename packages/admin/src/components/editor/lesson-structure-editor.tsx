@@ -24,6 +24,7 @@ import type { StudioAuthoringRuntimeScope } from '@/components/studio/use-studio
 import type { AttachmentView, BlockView, CourseAudience } from '@/lib/types'
 import { LessonRehearsal } from './lesson-rehearsal'
 import { LessonSectionAuthoring, type SectionAuthoringProps } from './lesson-section-authoring'
+import { MoldaActivityCard } from './molda-activity-card'
 
 function ToolPreview({
   block,
@@ -263,6 +264,8 @@ export function LessonStructureEditor(
             }
           />
         )
+      if (block.content.kind === 'molda')
+        return <MoldaActivityCard key={block.id} block={block.content} />
       if (block.content.kind === 'video' && !block.content.src)
         return (
           <p key={block.id} className="rounded-xl border border-dashed border-border p-5">

@@ -3,7 +3,14 @@ import {
   signatureCredentialLines,
   signatureCredentialsIssue,
 } from '@sistemazero/core/course/certificate'
-import type { InteractiveBlock } from '@sistemazero/core/learning'
+import {
+type InteractiveBlock,
+  MOLDA_LESSON_MAX_TRIANGLES,
+  type MoldaLessonTemplateId,
+  type MoldaLessonToolTier,
+  moldaLessonBlockIssue,
+} from '@sistemazero/core/learning'
+
 import {
   falasDoQuiz,
   reconciliarVozesDoZappy,
@@ -28,6 +35,7 @@ import {
   MATERIALS_MAX_ITEMS,
   type MaterialItem,
   type MaterialsBlock,
+  type MoldaBlock,
   type QuizQuestion,
 } from './types'
 
@@ -49,6 +57,30 @@ export const STUDIO_MODES: { value: IDEMode; label: string }[] = [
   { value: 'blocks', label: 'Blocos' },
   { value: 'bridge', label: 'Ponte' },
   { value: 'code', label: 'Código' },
+]
+
+/**
+ * Molda: como o modelo começa. `empty` = a cena vazia; os outros são os modelos prontos do Molda
+ * (`MOLDA_LESSON_TEMPLATE_IDS` do core, a mesma lista que o members aceita).
+ */
+export type MoldaStartChoice = 'empty' | MoldaLessonTemplateId
+
+export const MOLDA_START_OPTIONS: { value: MoldaStartChoice; label: string }[] = [
+  { value: 'empty', label: 'Vazio (a criança começa do zero)' },
+  { value: 'personagem', label: 'Modelo pronto: personagem' },
+  { value: 'carro', label: 'Modelo pronto: carro' },
+  { value: 'arvore', label: 'Modelo pronto: árvore' },
+  { value: 'casa', label: 'Modelo pronto: casa' },
+  { value: 'nave', label: 'Modelo pronto: nave' },
+  { value: 'cristal', label: 'Modelo pronto: cristal' },
+]
+
+/** As faixas são CUMULATIVAS (`intermediate` libera também as básicas). Vazio = sem curadoria. */
+export const MOLDA_TOOL_TIER_OPTIONS: { value: '' | MoldaLessonToolTier; label: string }[] = [
+  { value: '', label: 'As que a criança já tem na oficina' },
+  { value: 'basic', label: 'Só as básicas' },
+  { value: 'intermediate', label: 'Básicas e intermediárias' },
+  { value: 'professional', label: 'Todas, até as profissionais' },
 ]
 
 export interface BlockForm {
@@ -145,6 +177,16 @@ export interface BlockForm {
   pintaArtSlotName: string
   /** Pinta: a imagem do jogo que o desenho substitui (referência e modo "trocar"). */
   pintaArtSlotReplaces: string
+  /** Molda: como o modelo começa (vazio ou um modelo pronto). */
+  moldaStart: MoldaStartChoice
+  /** Molda: o nome do modelo (o mesmo que o Estúdio usa para achar o modelo nos materiais). */
+  moldaModelName: string
+  /** Molda: faixa de ferramentas. Vazio = a oficina que a criança já tem. */
+  moldaToolTier: '' | MoldaLessonToolTier
+  /** Molda: teto de triângulos, como digitado. Vazio = o teto do próprio Molda. */
+  moldaMaxTriangles: string
+  /** Molda: a vaga de arte que o modelo preenche (vazia = o modelo não entra em jogo). */
+  moldaArtSlotName: string
   /** Materiais complementares: o nome do bloco e a lista ordenada de itens. */
   materials: MaterialsValue
   /** Exibe o primeiro PDF em um leitor ao lado do vídeo quando couber. */
@@ -219,6 +261,11 @@ export const EMPTY_BLOCK: BlockForm = {
   pintaChain: '',
   pintaArtSlotName: '',
   pintaArtSlotReplaces: '',
+  moldaStart: 'empty',
+  moldaModelName: 'meu-modelo',
+  moldaToolTier: '',
+  moldaMaxTriangles: '',
+  moldaArtSlotName: '',
   materials: EMPTY_MATERIALS,
   materialsBookPreview: false,
 }
@@ -481,6 +528,8 @@ export function buildContent(
             }
           : {}),
       }
+    case 'molda':
+      return buildMoldaContent(f)
     default: {
       // O dicionário só guarda o que ainda casa com o texto (e a pronúncia) de AGORA: uma pergunta
       // reescrita não pode publicar o MP3 da versão anterior.
@@ -495,6 +544,52 @@ export function buildContent(
         ...(vozes ? { vozes } : {}),
       }
     }
+  }
+}
+
+type MoldaFormFields = Pick<
+  BlockForm,
+  | 'toolPurpose'
+  | 'moldaStart'
+  | 'moldaModelName'
+  | 'moldaToolTier'
+  | 'moldaMaxTriangles'
+  | 'moldaArtSlotName'
+>
+
+/**
+ * O bloco de Molda a partir do form. Sem documento: o modelo nasce no navegador da criança. Campo
+ * opcional vazio SAI do payload (o core recusa chave desconhecida, mas aceita a ausente).
+ */
+function buildMoldaContent(f: MoldaFormFields): MoldaBlock {
+  const maxTriangles = f.moldaMaxTriangles.trim() ? Number(f.moldaMaxTriangles.trim()) : undefined
+  return {
+    kind: 'molda',
+    start:
+      f.moldaStart === 'empty' ? { kind: 'empty' } : { kind: 'template', templateId: f.moldaStart },
+    modelName: f.moldaModelName.trim(),
+    purpose: f.toolPurpose,
+    ...(f.moldaToolTier ? { allowTools: f.moldaToolTier } : {}),
+    ...(maxTriangles !== undefined ? { maxTriangles } : {}),
+    // A vaga só vale no modelo que a criança ENVIA (o core recusa na exploração).
+    ...(f.toolPurpose !== 'experiment' && isArtSlotName(f.moldaArtSlotName)
+      ? { artSlot: { name: f.moldaArtSlotName } }
+      : {}),
+  }
+}
+
+/** O form do bloco de Molda a partir do conteúdo salvo (o inverso do `buildContent`). */
+export function moldaFormFromContent(c: MoldaBlock): MoldaFormFields {
+  const templateId = c.start.kind === 'template' ? c.start.templateId : null
+  return {
+    toolPurpose: c.purpose ?? 'submission',
+    moldaStart: MOLDA_START_OPTIONS.find((o) => o.value !== 'empty' && o.value === templateId)
+      ? (templateId as MoldaLessonTemplateId)
+      : 'empty',
+    moldaModelName: c.modelName,
+    moldaToolTier: c.allowTools ?? '',
+    moldaMaxTriangles: c.maxTriangles !== undefined ? String(c.maxTriangles) : '',
+    moldaArtSlotName: c.artSlot?.name ?? '',
   }
 }
 
@@ -546,6 +641,25 @@ export function validateBlock(f: LessonFormSnapshot<BlockForm>): string | null {
       if (f.pintaArtSlotReplaces && !isArtSlotName(f.pintaArtSlotReplaces))
         return 'A imagem do jogo que o desenho substitui precisa ser um nome de imagem do jogo.'
       return null
+    }
+    case 'molda': {
+      if (!f.moldaModelName.trim()) return 'Dê um nome ao modelo.'
+      if (!isArtSlotName(f.moldaModelName.trim()))
+        return 'O nome do modelo usa só letras minúsculas, números e hífen.'
+      const teto = f.moldaMaxTriangles.trim()
+      if (teto && !/^\d+$/.test(teto))
+        return 'O limite de triângulos precisa ser um número inteiro.'
+      if (teto && (Number(teto) < 1 || Number(teto) > MOLDA_LESSON_MAX_TRIANGLES))
+        return `O limite de triângulos vai de 1 a ${MOLDA_LESSON_MAX_TRIANGLES.toLocaleString('pt-BR')}.`
+      // Nome fora da régua não pode sumir calado do payload (o mesmo cuidado da vaga do Pinta).
+      if (
+        f.toolPurpose !== 'experiment' &&
+        f.moldaArtSlotName &&
+        !isArtSlotName(f.moldaArtSlotName)
+      )
+        return 'O nome da vaga do modelo usa só letras minúsculas, números e hífen.'
+      // A última rede: a mesma régua que o members aplica ao salvar.
+      return moldaLessonBlockIssue(buildMoldaContent(f))
     }
     case 'certificate': {
       // A mensagem abaixo do nome (frase e/ou parágrafo) é OBRIGATÓRIA — é o que descreve a

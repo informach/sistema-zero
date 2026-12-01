@@ -15,8 +15,11 @@ export interface LearnerToolUsageView {
   pinta: { drawings: number; deliveries: number; lastActivityAt: string | null }
   /** Jogos vivos na nuvem + entregas de bloco `studio`; lastActivity = max dos dois. */
   estudio: { creations: number; deliveries: number; lastActivityAt: string | null }
-  /** Criações VIVAS do Molda na nuvem (modelos, texturas e céus). Sem bloco de aula → sem entregas. */
-  molda: { creations: number; lastActivityAt: string | null }
+  /**
+   * Criações VIVAS do Molda na nuvem (modelos, texturas e céus) + entregas de bloco `molda` (desde
+   * 29/11/2026); lastActivity = max dos dois. Mesma forma do `estudio`.
+   */
+  molda: { creations: number; deliveries: number; lastActivityAt: string | null }
   /** Participação APROVADA no Clube. `null` = hub indisponível (não é "zero"). */
   clube: { posts: number; comments: number; lastActivityAt: string | null } | null
   /** Jogos publicados no Mural + jogadas. `null` = hub indisponível. */
@@ -28,7 +31,7 @@ export interface MemberToolUsageView {
 }
 
 /**
- * USO das ferramentas por aprendiz (ficha admin): Pensa/Pinta/Estúdio dos dados
+ * USO das ferramentas por aprendiz (ficha admin): Pensa/Pinta/Estúdio/Molda dos dados
  * locais (lote, sem N+1) + Clube/Mural via hub S2S **best-effort** (hub fora →
  * campos `null`, a rota NUNCA 500a). 1 chamada por FAMÍLIA: `userId` (conta) +
  * `profileIds` (perfis kids) viram a lista de aprendizes.
@@ -48,6 +51,7 @@ export class GetMemberToolUsageService {
       moldaCreations,
       pintaSubs,
       studioSubs,
+      moldaSubs,
       hubActivity,
     ] = await Promise.all([
       this.toolUsage.pensaUsageByUsers(learners),
@@ -56,6 +60,7 @@ export class GetMemberToolUsageService {
       this.toolUsage.creationsUsageByUsers(learners, 'molda'),
       this.toolUsage.submissionsUsageByUsers(learners, 'pinta'),
       this.toolUsage.submissionsUsageByUsers(learners, 'studio'),
+      this.toolUsage.submissionsUsageByUsers(learners, 'molda'),
       this.hub.listActivityByAuthors(learners),
     ])
     const hubBy = hubActivity ? new Map(hubActivity.map((a) => [a.authorId, a])) : null
@@ -65,7 +70,7 @@ export class GetMemberToolUsageService {
         const p = pensa.get(learnerId)
         const pinta = combineTool(pintaCreations.get(learnerId), pintaSubs.get(learnerId))
         const estudio = combineTool(studioCreations.get(learnerId), studioSubs.get(learnerId))
-        const molda = combineTool(moldaCreations.get(learnerId), undefined)
+        const molda = combineTool(moldaCreations.get(learnerId), moldaSubs.get(learnerId))
         const hub = hubBy?.get(learnerId) ?? null
         return {
           userId: learnerId,
@@ -80,7 +85,11 @@ export class GetMemberToolUsageService {
             deliveries: estudio.delivered,
             lastActivityAt: estudio.at,
           },
-          molda: { creations: molda.created, lastActivityAt: molda.at },
+          molda: {
+            creations: molda.created,
+            deliveries: molda.delivered,
+            lastActivityAt: molda.at,
+          },
           // hub best-effort: null quando a FONTE caiu (hubBy null) OU o autor não
           // veio na resposta (o hub devolve TODO id pedido — ausência = defensivo).
           clube:

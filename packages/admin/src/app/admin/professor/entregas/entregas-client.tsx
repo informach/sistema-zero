@@ -71,18 +71,19 @@ export function parseOpenSubmission(
 }
 
 const DESCRIPTION: Record<Platform, string> = {
-  kids: 'Os projetos do Estúdio e os desenhos do Pinta que as crianças enviaram. Os que esperam a equipe vêm primeiro.',
+  kids: 'Os projetos do Estúdio, os desenhos do Pinta e os modelos 3D do Molda que as crianças enviaram. Os que esperam a equipe vêm primeiro.',
   adult:
-    'Os projetos do Estúdio e os desenhos do Pinta que os alunos enviaram. Os que esperam a equipe vêm primeiro.',
+    'Os projetos do Estúdio, os desenhos do Pinta e os modelos 3D do Molda que os alunos enviaram. Os que esperam a equipe vêm primeiro.',
 }
 const DESCRIPTION_BOTH =
-  'Os projetos do Estúdio e os desenhos do Pinta das duas comunidades. Os que esperam a equipe vêm primeiro.'
+  'Os projetos do Estúdio, os desenhos do Pinta e os modelos 3D do Molda das duas comunidades. Os que esperam a equipe vêm primeiro.'
 
 /**
- * Projetos (Turma → Projetos): os projetos do Estúdio e os desenhos do Pinta de TODOS os cursos
- * da comunidade da lente numa lista só, os que esperam a equipe primeiro (sem resposta nem
- * visto depois do último envio; um reenvio volta a esperar). Abrir usa o mesmo viewer da aba de
- * projetos do curso (Estúdio embutido + recados com quem enviou). `?abrir=` abre um direto.
+ * Projetos (Turma → Projetos): os projetos do Estúdio, os desenhos do Pinta e os modelos 3D do
+ * Molda de TODOS os cursos da comunidade da lente numa lista só, os que esperam a equipe primeiro
+ * (sem resposta nem visto depois do último envio; um reenvio volta a esperar). Abrir usa o mesmo
+ * viewer da aba de projetos do curso (Estúdio embutido + recados com quem enviou). `?abrir=` abre
+ * um direto.
  */
 export function EntregasClient() {
   const searchParams = useSearchParams()
@@ -393,7 +394,7 @@ export function EntregasClient() {
             <EmptyState
               zappy="celebrating"
               title="Nenhum projeto esperando a equipe."
-              description="Quando alguém enviar um projeto ou um desenho, ele aparece aqui."
+              description="Quando alguém enviar um projeto, um desenho ou um modelo 3D, ele aparece aqui."
             />
           ) : filtered ? (
             <EmptyState
@@ -404,7 +405,7 @@ export function EntregasClient() {
             <EmptyState
               zappy="happy"
               title="Nenhum projeto enviado ainda."
-              description="Quando alguém enviar um projeto do Estúdio ou um desenho do Pinta, ele aparece aqui."
+              description="Quando alguém enviar um projeto do Estúdio, um desenho do Pinta ou um modelo 3D do Molda, ele aparece aqui."
             />
           )}
         </div>

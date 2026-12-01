@@ -1,7 +1,6 @@
 import {
   LessonNotFoundError,
-  PintaBlockNotFoundError,
-  StudioBlockNotFoundError,
+  submissionBlockNotFoundError,
 } from '../../domain/course/course.errors'
 import type { SubmissionBlockKind } from '../../domain/course/lesson-block'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -39,7 +38,7 @@ export class GetOwnStudioSubmissionService {
     blockId: string,
     privileged = false,
     accountId?: string,
-    /** Bloco a carregar. Default `studio` — o Pinta reusa este caminho (ver o submit). */
+    /** Bloco a carregar. Default `studio` — o Pinta e o Molda reusam este caminho (ver o submit). */
     kind: SubmissionBlockKind = 'studio',
   ): Promise<OwnStudioSubmissionView> {
     // Só usa os blocos (estúdio) — pula a query de anexos.
@@ -63,7 +62,7 @@ export class GetOwnStudioSubmissionService {
 
     const block = lesson.blocks.find((b) => b.id === blockId)
     if (block?.content.kind !== kind) {
-      throw kind === 'pinta' ? new PintaBlockNotFoundError() : new StudioBlockNotFoundError()
+      throw submissionBlockNotFoundError(kind)
     }
 
     // Última entrega do PRÓPRIO aluno/perfil neste bloco. Nunca enviou → null.

@@ -1,6 +1,6 @@
 'use client'
 
-import { validatePredictionQuiz } from '@sistemazero/core/learning'
+import { JEITO_PREDICTION_SCENES, validatePredictionQuiz } from '@sistemazero/core/learning'
 import {
   falaDaExplicacaoDoQuiz,
   falaDaPerguntaDoQuiz,
@@ -252,6 +252,38 @@ export function QuizBuilder({
                     <option value="simbolos-ordem">Símbolos: a estrela na vez dela</option>
                     <option value="simbolos-fora">Símbolos: a estrela fora da vez</option>
                     <option value="simbolos-recomeca">Símbolos: recomeçar na ilha</option>
+                    <option value="escudo-protege">Escudo: a pedra bate com o escudo ligado</option>
+                    <option value="escudo-acabou">Escudo: a pedra bate com o escudo em 0</option>
+                    <option value="escudo-renova">Escudo: pegar outro item</option>
+                    <option value="escudo-sem-guarda">Escudo: o relógio sem a guarda</option>
+                    <option value="triplo-juntos">Tiro triplo: três lasers com vx 0</option>
+                    <option value="triplo-leque">Tiro triplo: o leque com vx −2, 0 e 2</option>
+                    <option value="triplo-um">Tiro triplo: o Triplo em 0</option>
+                    <option value="triplo-grupos">
+                      Tiro triplo: as três cópias no grupo tiros
+                    </option>
+                    <option value="inimigo-meio">Inimigo que atira: o tiro no meio</option>
+                    <option value="inimigo-segue">Inimigo que atira: o tiro na inimiga</option>
+                    <option value="inimigo-acerta">Inimigo que atira: o tiro acerta a nave</option>
+                    <option value="inimigo-limpeza">
+                      Inimigo que atira: os tiros sem limpeza na patrulha
+                    </option>
+                    <option value="chefao-um-tiro">Chefão: um laser acerta o chefão</option>
+                    <option value="chefao-sem-retirada">
+                      Chefão: o laser continua no grupo tiros
+                    </option>
+                    <option value="chefao-sem-guarda">Chefão: o prêmio sem a guarda</option>
+                    <option value="chefao-guarda">Chefão: a guarda do prêmio na patrulha</option>
+                    <option value="arma-trancada">Troca de arma: o E sem o item</option>
+                    <option value="arma-plasma">Troca de arma: o Espaço com o plasma</option>
+                    <option value="arma-reinicio">Troca de arma: a partida nova</option>
+                    <option value="arma-placar">Troca de arma: o texto Arma na patrulha</option>
+                    {/* ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): o nome mora na lista do core. */}
+                    {Object.entries(JEITO_PREDICTION_SCENES).map(([id, nome]) => (
+                      <option key={id} value={id}>
+                        {nome}
+                      </option>
+                    ))}
                   </Select>
                 </Field>
                 <div className="flex items-start justify-between gap-2">

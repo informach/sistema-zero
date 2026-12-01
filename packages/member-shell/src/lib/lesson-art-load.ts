@@ -1,7 +1,9 @@
 import type { PintaImageTargetLimits } from '@sistemazero/core/studio/pinta-image'
 import type { FetchLike } from './creations-cloud'
-import type { LessonArtImage, LessonArtSlot } from './lesson-art-slots'
+import type { LessonArtImage, LessonArtModel, LessonArtSlot } from './lesson-art-slots'
 import { decodePintaLessonSeed, loadPintaLessonDelivery } from './pinta-lesson-document'
+import { moldaSceneWireToGlb } from './molda-lesson-glb'
+
 import type { ArtSlotsView } from './types'
 
 /**
@@ -10,10 +12,36 @@ import type { ArtSlotsView } from './types'
  * estruturada do documento e os limites do destino. Nada aqui derruba o bloco: leitura que falha
  * ou desenho que não converte deixam a vaga vazia e marcam `failed`, para o bloco dar um recado
  * curto e abrir o jogo com as imagens dele.
+ *
+ * Vaga preenchida por um bloco de Molda (`assetKind: 'model3d'`, 29/11/2026): a entrega é o
+ * documento do modelo e o GLB nasce aqui, no navegador, pelo caminho do "Trazer do Molda"
+ * (`moldaSceneWireToGlb`). `failedModel` liga o recado do modelo: `'temporary'` (a leitura ou o
+ * worker falhou: `copy.estudio.modeloNaoVeio`, abrir de novo resolve) ou `'permanent'` (o modelo
+ * enviado nunca vira GLB nos tetos: `copy.estudio.modeloNaoServe`, só um envio novo no Molda
+ * resolve).
  */
 export interface LessonArtLoad {
   slots: LessonArtSlot[]
   failed: boolean
+  /** Algum modelo 3D não chegou (o recado é outro: o jogo abriu sem ele). Definitivo vence. */
+  failedModel?: 'temporary' | 'permanent'
+}
+
+/**
+ * `'unusable'` = o modelo nunca vai virar GLB (documento que não abre, teto, codificador recusou);
+ * `null` ou exceção = falha passageira.
+ */
+
+export type LessonArtModelConvert = (
+  scene: unknown,
+  slotName: string,
+) => Promise<LessonArtModel | 'unusable' | null>
+
+/** A conversão de verdade (navegador): a entrega do Molda → GLB nos tetos do Estúdio e da aula. */
+export const convertMoldaScene: LessonArtModelConvert = async (scene, slotName) => {
+  const glb = await moldaSceneWireToGlb(scene)
+  if (!glb.ok) return 'unusable'
+  return { kind: 'model3d', dataUrl: glb.dataUrl, originalFileName: `${slotName}.glb` }
 }
 
 interface LessonArtConvertOptions {
@@ -33,6 +61,7 @@ export const convertPintaWire: LessonArtConvert = async (wire, options = {}) => 
   const { exportLessonDocumentForStudio } = await import('@sistemazero/pinta/studio-library')
   const result = await exportLessonDocumentForStudio(document.json, options)
   return result.ok ? result.asset : null
+
 }
 
 interface LessonArtLoadOptions extends LessonArtConvertOptions {
@@ -64,6 +93,8 @@ export async function loadLessonArt(
   read: () => Promise<ArtSlotsView>,
   convert: LessonArtConvert = convertPintaWire,
   options: LessonArtLoadOptions = {},
+  convertModel: LessonArtModelConvert = convertMoldaScene,
+
 ): Promise<LessonArtLoad> {
   let view: ArtSlotsView
   try {
@@ -76,12 +107,21 @@ export async function loadLessonArt(
   }
   if (!Array.isArray(view?.slots)) return { slots: [], failed: true }
   let failed = false
+  let failedModel: LessonArtLoad['failedModel']
   const slots: LessonArtSlot[] = []
   // One complete file at a time keeps the transient native decode/raster budget bounded.
   for (const slot of view.slots) {
     options.signal?.throwIfAborted()
     if (slot.asset == null) {
       slots.push({ ...base(slot), image: null })
+      continue
+    }
+    if (slot.assetKind === 'model3d') {
+      const model = await convertModel(slot.asset, slot.name).catch(() => null)
+      options.signal?.throwIfAborted()
+      if (model === 'unusable') failedModel = 'permanent'
+      else if (!model && failedModel !== 'permanent') failedModel = 'temporary'
+      slots.push({ ...base(slot), image: model === 'unusable' ? null : model })
       continue
     }
     const asset = slot.asset
@@ -91,6 +131,7 @@ export async function loadLessonArt(
       const conversion = {
         ...options,
         limits: options.imageLimits?.(base(slot), slots) ?? options.limits,
+
       }
       return native ? convertCompleteSlot(slot, conversion) : convert(asset, conversion)
     })().catch(() => {
@@ -101,7 +142,8 @@ export async function loadLessonArt(
     if (!image) failed = true
     slots.push({ ...base(slot), image })
   }
-  return { slots, failed }
+  return { slots, failed, ...(failedModel ? { failedModel } : {}) }
+
 }
 
 const base = (slot: ArtSlotsView['slots'][number]) => ({

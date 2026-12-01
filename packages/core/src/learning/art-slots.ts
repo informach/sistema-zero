@@ -17,6 +17,19 @@ export interface PintaArtSlot {
   replaces?: string
 }
 
+/**
+ * O bloco de Molda preenche uma vaga com um MODELO 3D (29/11/2026). Sem `replaces`: o modelo entra
+ * nos materiais do jogo com o nome da vaga (modo `add`), e trocar um modelo do jogo pelo da
+ * criança fica para uma versão futura.
+ */
+export interface MoldaArtSlot {
+  /** O nome da vaga, que também é o nome do modelo 3D nos materiais do jogo. */
+  name: string
+}
+
+/** O tipo do arquivo que preenche a vaga: imagem (Pinta) ou modelo 3D (Molda). */
+export type ArtSlotAssetKind = 'image' | 'model3d'
+
 /** Como o desenho entra no jogo do bloco de Estúdio. */
 export type ArtSlotImportMode = 'add' | 'replace'
 export const ART_SLOT_IMPORT_MODES: readonly ArtSlotImportMode[] = ['add', 'replace']
@@ -64,6 +77,16 @@ export function pintaArtSlotIssue(slot: unknown): string | null {
   return null
 }
 
+/** O que está errado na vaga de um bloco de Molda (frase para a autoria), ou `null`. */
+export function moldaArtSlotIssue(slot: unknown): string | null {
+  if (slot === undefined) return null
+  if (!record(slot) || Object.keys(slot).some((k) => k !== 'name'))
+    return 'A vaga de arte do modelo 3D está inválida.'
+  if (!isArtSlotName(slot.name))
+    return `O nome da vaga de arte precisa ter só letras minúsculas, números e hífen, com até ${ART_SLOT_NAME_MAX_CHARS} caracteres.`
+  return null
+}
+
 /** O que está errado nas vagas importadas por um bloco de Estúdio (frase para a autoria), ou `null`. */
 export function studioArtSlotsIssue(slots: unknown): string | null {
   if (slots === undefined) return null
@@ -86,9 +109,10 @@ export function studioArtSlotsIssue(slots: unknown): string | null {
 /**
  * Um bloco do curso que mexe com vagas, como a conferência do CURSO o enxerga (etapa 2). A
  * `order` é a posição no curso, comparada da esquerda para a direita: módulo, aula, parte e
- * bloco. `imageNames` são as imagens do jogo do Estúdio (`initialProject.assets` de tipo imagem).
- * `published` diz se a aula está publicada (ausente vale como publicada): a criança só recebe o
- * desenho de um bloco de Pinta em aula publicada.
+ * bloco. `imageNames` são as imagens do jogo do Estúdio (`initialProject.assets` de tipo imagem)
+ * e `modelNames` os modelos 3D dele (tipo `model3d`; ausente vale como nenhum). `published` diz se
+ * a aula está publicada (ausente vale como publicada): a criança só recebe o desenho de um bloco de
+ * Pinta (ou o modelo de um bloco de Molda) em aula publicada.
  */
 export type ArtSlotCourseBlock =
   | {
@@ -101,6 +125,15 @@ export type ArtSlotCourseBlock =
       slot: PintaArtSlot
     }
   | {
+      kind: 'molda'
+      blockId: string
+      lessonId: string
+      lessonTitle: string
+      order: readonly number[]
+      published?: boolean
+      slot: MoldaArtSlot
+    }
+  | {
       kind: 'studio'
       blockId: string
       lessonId: string
@@ -109,6 +142,8 @@ export type ArtSlotCourseBlock =
       published?: boolean
       slots: readonly StudioArtSlotImport[]
       imageNames: readonly string[]
+      /** Os modelos 3D do jogo: a vaga de um Molda em modo `add` não pode colidir com eles. */
+      modelNames?: readonly string[]
     }
 
 /**
@@ -129,7 +164,48 @@ export function compareArtSlotOrder(a: readonly number[], b: readonly number[]):
   return 0
 }
 
-type PintaCourseBlock = Extract<ArtSlotCourseBlock, { kind: 'pinta' }>
+type FillerCourseBlock = Extract<ArtSlotCourseBlock, { kind: 'pinta' | 'molda' }>
+
+/** O bloco PREENCHE uma vaga (Pinta com desenho ou Molda com modelo 3D). */
+export function isArtSlotFiller(block: ArtSlotCourseBlock): block is FillerCourseBlock {
+  return block.kind === 'pinta' || block.kind === 'molda'
+}
+
+/** O que a vaga recebe, na voz da autoria. */
+function fillerNoun(block: FillerCourseBlock): string {
+  return block.kind === 'molda' ? 'modelo 3D' : 'desenho'
+}
+
+/**
+ * A vaga em modo `add` colide com QUALQUER material do jogo de mesmo nome, seja qual for o tipo
+ * (review de 29/11/2026): o member-shell (`applyLessonArt`) procura o material pelo nome em todos
+ * os tipos e pula em silêncio quando o tipo não bate, então um modelo 3D com o nome de uma imagem
+ * do jogo (ou um desenho com o nome de um modelo) sumiria calado. A frase nomeia o tipo do material
+ * que já existe; a chave é a mesma para os dois.
+ */
+function addCollision(
+  block: Extract<ArtSlotCourseBlock, { kind: 'studio' }>,
+  name: string,
+  filler: FillerCourseBlock,
+): ArtSlotCourseIssue | null {
+  const key = `add-collision:${block.blockId}:${name}`
+  const game = `O jogo do Estúdio da aula "${block.lessonTitle}"`
+  if (block.imageNames.includes(name))
+    return {
+      key,
+      // Trocar a imagem só é saída para o desenho: o modelo 3D entra apenas nos materiais.
+      message:
+        filler.kind === 'pinta'
+          ? `${game} já tem uma imagem chamada "${name}". Dê outro nome à vaga, ou escolha trocar a imagem.`
+          : `${game} já tem uma imagem chamada "${name}". Dê outro nome à vaga.`,
+    }
+  if ((block.modelNames ?? []).includes(name))
+    return {
+      key,
+      message: `${game} já tem um modelo 3D chamado "${name}". Dê outro nome à vaga.`,
+    }
+  return null
+}
 
 /**
  * Os problemas das vagas de arte de um curso, na ordem em que os blocos aparecem.
@@ -140,12 +216,12 @@ type PintaCourseBlock = Extract<ArtSlotCourseBlock, { kind: 'pinta' }>
  */
 export function artSlotCourseIssues(blocks: readonly ArtSlotCourseBlock[]): ArtSlotCourseIssue[] {
   const ordered = [...blocks].sort((a, b) => compareArtSlotOrder(a.order, b.order))
-  const fillers = new Map<string, PintaCourseBlock>()
-  const repeated = new Map<string, PintaCourseBlock[]>()
+  const fillers = new Map<string, FillerCourseBlock>()
+  const repeated = new Map<string, FillerCourseBlock[]>()
   const published = new Set<string>()
   const issues: ArtSlotCourseIssue[] = []
   for (const block of ordered) {
-    if (block.kind !== 'pinta') continue
+    if (!isArtSlotFiller(block)) continue
     if (block.published !== false) published.add(block.slot.name)
     const all = repeated.get(block.slot.name) ?? []
     all.push(block)
@@ -157,14 +233,16 @@ export function artSlotCourseIssues(blocks: readonly ArtSlotCourseBlock[]): ArtS
   for (const [name, all] of repeated) {
     if (all.length < 2) continue
     for (const block of all) {
-      const other = all.find((candidate) => candidate !== block) as PintaCourseBlock
+      const other = all.find((candidate) => candidate !== block) as FillerCourseBlock
       const [first, second] =
         compareArtSlotOrder(block.order, other.order) <= 0 ? [block, other] : [other, block]
+      // A frase antiga (só desenhos) fica igual; com um modelo 3D no meio a vaga recebe "uma criação".
+      const what = first.kind === 'pinta' && second.kind === 'pinta' ? 'um desenho' : 'uma criação'
       issues.push({
         key: `duplicate:${name}:${block.blockId}`,
         message:
           `As aulas "${first.lessonTitle}" e "${second.lessonTitle}" preenchem a mesma vaga de arte ` +
-          `"${name}". Cada vaga recebe um desenho só no curso: dê outro nome a uma delas.`,
+          `"${name}". Cada vaga recebe ${what} só no curso: dê outro nome a uma delas.`,
       })
     }
   }
@@ -176,15 +254,16 @@ export function artSlotCourseIssues(blocks: readonly ArtSlotCourseBlock[]): ArtS
       if (!filler) {
         issues.push({
           key: `missing:${block.blockId}:${slot.name}`,
-          message: `${game} importa a vaga de arte "${slot.name}", mas nenhum desenho do curso preenche essa vaga.`,
+          message: `${game} importa a vaga de arte "${slot.name}", mas nenhum desenho ou modelo 3D do curso preenche essa vaga.`,
         })
         continue
       }
+      const noun = fillerNoun(filler)
       if (block.published !== false && !published.has(slot.name))
         issues.push({
           key: `unpublished:${block.blockId}:${slot.name}`,
           message:
-            `${game} importa a vaga de arte "${slot.name}", mas o desenho que a preenche está na ` +
+            `${game} importa a vaga de arte "${slot.name}", mas o ${noun} que a preenche está na ` +
             `aula "${filler.lessonTitle}", que não está publicada. Publique essa aula antes.`,
         })
       if (compareArtSlotOrder(filler.order, block.order) > 0)
@@ -192,16 +271,26 @@ export function artSlotCourseIssues(blocks: readonly ArtSlotCourseBlock[]): ArtS
           key: `order:${block.blockId}:${slot.name}`,
           message:
             `${game} importa a vaga de arte "${slot.name}", que só é preenchida depois, na aula ` +
-            `"${filler.lessonTitle}". O desenho precisa vir antes do jogo que o usa.`,
+            `"${filler.lessonTitle}". O ${noun} precisa vir antes do jogo que o usa.`,
         })
-      if (slot.mode === 'add') {
-        if (block.imageNames.includes(slot.name))
+      if (filler.kind === 'molda') {
+        // O modelo 3D entra nos MATERIAIS do jogo: não há imagem para trocar por ele.
+        if (slot.mode !== 'add')
           issues.push({
-            key: `add-collision:${block.blockId}:${slot.name}`,
+            key: `replace-model:${block.blockId}:${slot.name}`,
             message:
-              `O jogo do Estúdio da aula "${block.lessonTitle}" já tem uma imagem chamada ` +
-              `"${slot.name}". Dê outro nome à vaga, ou escolha trocar a imagem.`,
+              `${game} troca uma imagem pela vaga "${slot.name}", mas quem a preenche é o modelo 3D ` +
+              `da aula "${filler.lessonTitle}". Um modelo 3D entra nos materiais do jogo: escolha essa opção.`,
           })
+        else {
+          const collision = addCollision(block, slot.name, filler)
+          if (collision) issues.push(collision)
+        }
+        continue
+      }
+      if (slot.mode === 'add') {
+        const collision = addCollision(block, slot.name, filler)
+        if (collision) issues.push(collision)
         continue
       }
       const replaces = filler.slot.replaces

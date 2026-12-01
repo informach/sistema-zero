@@ -42,7 +42,11 @@ import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { evaluateStudioSectionObjectives } from '@sistemazero/studio/server-project-checks'
 import type { CourseAudience, LessonWithContent } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
-import { hasComingSoonBlock, MAX_STUDIO_PROJECT_CHARS } from '../../domain/course/lesson-block'
+import {
+  hasComingSoonBlock,
+  isSubmissionBlockKind,
+  MAX_STUDIO_PROJECT_CHARS,
+} from '../../domain/course/lesson-block'
 import type { CreationDraftState } from '../../domain/creations/creation'
 import {
   LearningConflictError,
@@ -347,16 +351,18 @@ export class SectionProgressionService {
   /** Impressão e hora do rascunho guardado de cada espaço de trabalho das partes marcadas. */
   private async draftStates(
     userId: string,
-    workspaces: ReadonlyArray<{ blockId: string; kind: 'studio' | 'pinta' }>,
+    workspaces: ReadonlyArray<{ blockId: string; kind: 'studio' | 'pinta' | 'molda' }>,
     audience: CourseAudience,
   ): Promise<Map<string, CreationDraftState>> {
     const states = new Map<string, CreationDraftState>()
     if (!this.drafts || workspaces.length === 0) return states
     const studio = workspaces.filter((w) => w.kind === 'studio').map((w) => w.blockId)
     const pinta = workspaces.filter((w) => w.kind === 'pinta').map((w) => w.blockId)
+    const molda = workspaces.filter((w) => w.kind === 'molda').map((w) => w.blockId)
     const found = await Promise.all([
       studio.length ? this.drafts.getDraftStates(userId, 'lesson-studio', studio, audience) : [],
       pinta.length ? this.drafts.getDraftStates(userId, 'lesson-pinta', pinta, audience) : [],
+      molda.length ? this.drafts.getDraftStates(userId, 'lesson-molda', molda, audience) : [],
     ])
     for (const state of found.flat()) states.set(state.itemId, state)
     return states
@@ -434,7 +440,7 @@ export class SectionProgressionService {
           ),
           this.submissions.summarizeByBlockIds(
             owner.userId,
-            lesson.blocks.filter((b) => b.kind === 'studio' || b.kind === 'pinta').map((b) => b.id),
+            lesson.blocks.filter((b) => isSubmissionBlockKind(b.kind)).map((b) => b.id),
           ),
           hasCertificateCriterion
             ? this.certificates.findByUserAndCourse(owner.userId, lesson.courseId)
@@ -509,6 +515,7 @@ export class SectionProgressionService {
           quizState: { passed: quizzes.get(b.id)?.everPassed ?? false },
           studioState: { submitted: submissions.has(b.id) },
           pintaState: { submitted: submissions.has(b.id) },
+          moldaState: { submitted: submissions.has(b.id) },
           certificateState: { issued: certificate !== null },
         }))
       const missing: SectionPendingItem[] = lessonCompletionRequirements({
@@ -574,13 +581,20 @@ export class SectionProgressionService {
             : null,
           draft: drafts.get(workspace.blockId) ?? null,
         })
-        const trabalho = workspace.kind === 'studio' ? 'projeto' : 'desenho'
+        const trabalho =
+          workspace.kind === 'studio'
+            ? 'projeto'
+            : workspace.kind === 'molda'
+              ? 'modelo 3D'
+              : 'desenho'
         if (freshness === 'missing')
           missing.push({
             kind:
               workspace.kind === 'studio'
                 ? 'STUDIO_GATE_NOT_SUBMITTED'
-                : 'PINTA_GATE_NOT_SUBMITTED',
+                : workspace.kind === 'molda'
+                  ? 'MOLDA_GATE_NOT_SUBMITTED'
+                  : 'PINTA_GATE_NOT_SUBMITTED',
             text: `Envie seu ${trabalho} para o professor`,
           })
         else if (freshness === 'outdated')

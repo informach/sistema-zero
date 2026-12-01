@@ -4,6 +4,7 @@ import {
   type SceneId,
   type SceneReading,
 } from '@sistemazero/core/learning/scene'
+import { AMOSTRAS_DO_JEITO } from './scene-jeito-amostras'
 
 /**
  * Exemplos de apresentação da faixa e da frase de cada experiência.
@@ -1431,6 +1432,73 @@ const DEFAULT_DISPLAY_SAMPLES: Record<
       'O placar está em 27 e a placa da meta diz 26. A vitória vem com o placar maior ou igual à meta. A partida acabou.',
     ],
   },
+  'timed-shield': {
+    readouts: [
+      { label: 'segundo', value: '14', tone: 'plain' },
+      { label: 'vidas', value: '3', tone: 'a' },
+      { label: 'escudo', value: '5', tone: 'b' },
+    ],
+    situations: [
+      'Segundo 0. A nave tem 3 vidas e o Escudo está em 0. As pedras batem nos segundos 2, 5, 8 e 11.',
+      'Segundo 11: a pedra bateu com o Escudo em 0. A nave perdeu uma vida e ficou com 1 vida.',
+      'Segundo 14. A nave tem 3 vidas e o Escudo está em 0. As pedras batem nos segundos 2, 5, 8 e 11. A partida acabou.',
+    ],
+  },
+  'spread-shot': {
+    readouts: [
+      { label: 'lasers no ar', value: '3', tone: 'a' },
+      { label: 'pedras acertadas', value: '3', tone: 'b' },
+      { label: 'desvio', value: '2', tone: 'plain' },
+    ],
+    situations: [
+      'O tiro triplo está desligado. Três pedras esperam no alto da tela.',
+      'A nave disparou o tiro triplo: três lasers saíram de uma vez. As três pedras voltaram ao lugar.',
+      'Os três lasers chegaram ao alto da tela sem acertar nenhuma pedra.',
+      'O tiro triplo está ligado, com desvio 2. No último disparo, nenhuma pedra foi acertada.',
+    ],
+  },
+  'enemy-fire': {
+    readouts: [
+      { label: 'tiros no ar', value: '2', tone: 'a' },
+      { label: 'vidas', value: '3', tone: 'b' },
+      { label: 'origem', value: 'na inimiga', tone: 'plain' },
+    ],
+    situations: [
+      'A inimiga está à esquerda, e a nave está no meio. A origem do tiro está no meio. Nenhum tiro está no ar, e a nave tem 3 vidas.',
+      'A inimiga está na ponta esquerda, e a nave está na ponta esquerda. A origem do tiro está na inimiga. 2 tiros estão no ar, e a nave tem 3 vidas. A partida acabou.',
+      'A inimiga estava na ponta direita e atirou. O tiro nasceu embaixo da inimiga.',
+      'Um tiro encostou na nave e saiu. A nave perdeu a última vida, e a partida acabou.',
+      'A partida recomeçou: os tiros no ar saíram, as vidas voltaram a 3 e a inimiga voltou ao começo.',
+    ],
+  },
+  'boss-health': {
+    readouts: [
+      { label: 'vida do chefão', value: '5', tone: 'a' },
+      { label: 'placar', value: '210', tone: 'b' },
+      { label: 'guarda do prêmio', value: 'Desligada', tone: 'plain' },
+    ],
+    situations: [
+      'O chefão está no alto da tela, com 5 de vida, e o placar está em 0. A Guarda do prêmio está desligada.',
+      'O laser acertou o chefão e a vida chegou a 0. O chefão caiu, e o placar ganhou 10.',
+      'A partida recomeçou: a vida do chefão voltou a 5, o chefão voltou ao lugar e o placar voltou a 0.',
+      'O chefão saiu da tela, e o placar está em 210. A Guarda do prêmio está desligada. A partida acabou.',
+    ],
+  },
+  'weapon-swap': {
+    readouts: [
+      { label: 'arma', value: 'plasma', tone: 'a' },
+      { label: 'plasma', value: 'liberado', tone: 'b' },
+      { label: 'quadros até a pedra', value: '10', tone: 'plain' },
+    ],
+    situations: [
+      'Arma: laser. O plasma está trancado. A pedra espera no alto da tela.',
+      'Arma: plasma. O plasma está liberado. O último tiro, de plasma, chegou à pedra em 10 quadros.',
+      'A nave disparou o plasma: um tiro grande, que chegou à pedra em 10 quadros.',
+      'Nova partida: a arma voltou para laser, e o plasma ficou trancado de novo.',
+    ],
+  },
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): os exemplos moram em `scene-jeito-amostras.ts`.
+  ...AMOSTRAS_DO_JEITO,
 }
 
 export function sceneDisplaySamples(scene: SceneId, cast?: SceneCast) {

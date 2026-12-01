@@ -23,8 +23,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.11
-      - name: Atualizar lockfile pelas dependências declaradas
-        run: bun install
+      - name: Conferir lockfile e instalar dependências declaradas
+        run: bun install --frozen-lockfile
       - name: Gerar somente o próximo incremento do schema Members
         run: bun run --cwd packages/members db:generate --name molda_lesson
       - name: Registrar delta produzido sem publicar aplicações

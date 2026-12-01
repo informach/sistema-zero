@@ -28,7 +28,7 @@ describe('admin tool-usage — uso por ferramenta na ficha', () => {
     expect(account.pensa).toEqual({ projects: 0, projectsCompleted: 0, lastActivityAt: null })
     expect(account.pinta).toEqual({ drawings: 0, deliveries: 0, lastActivityAt: null })
     expect(account.estudio).toEqual({ creations: 0, deliveries: 0, lastActivityAt: null })
-    expect(account.molda).toEqual({ creations: 0, lastActivityAt: null })
+    expect(account.molda).toEqual({ creations: 0, deliveries: 0, lastActivityAt: null })
     // Hub indisponível: null (≠ zero — o painel mostra "indisponível agora").
     expect(account.clube).toBeNull()
     expect(account.mural).toBeNull()
@@ -133,7 +133,60 @@ describe('admin tool-usage — uso por ferramenta na ficha', () => {
     expect(a.pinta.drawings).toBe(3)
     expect(a.pinta.lastActivityAt).toBe('2026-06-11T00:00:00.000Z')
     expect(a.estudio.creations).toBe(1)
-    expect(a.molda).toEqual({ creations: 1, lastActivityAt: '2026-06-12T00:00:00.000Z' })
+    expect(a.molda).toEqual({
+      creations: 1,
+      deliveries: 0,
+      lastActivityAt: '2026-06-12T00:00:00.000Z',
+    })
+  })
+
+  test('entregas de aula: o kind do BLOCO decide a ferramenta (Pinta, Estúdio e Molda)', async () => {
+    const { app, courses, studioSubmissions } = buildApp()
+    const bloco = (kind: 'pinta' | 'studio' | 'molda') => {
+      const id = crypto.randomUUID()
+      courses.blocks.push({
+        id,
+        lessonId: 'l1',
+        kind,
+        sortOrder: 0,
+        content: { kind } as never,
+      })
+      return id
+    }
+    const entrega = (blockId: string, at: string, userId = PROFILE_A) =>
+      studioSubmissions.submissions.push({
+        id: crypto.randomUUID(),
+        userId,
+        blockId,
+        lessonId: 'l1',
+        courseId: 'c1',
+        project: {},
+        submittedAt: new Date(at),
+      })
+    const molda = bloco('molda')
+    entrega(bloco('pinta'), '2026-06-01T10:00:00.000Z')
+    entrega(bloco('studio'), '2026-06-02T10:00:00.000Z')
+    entrega(molda, '2026-06-03T10:00:00.000Z')
+    entrega(bloco('molda'), '2026-06-04T10:00:00.000Z')
+    // A entrega do irmão não vaza, nem a de bloco que sumiu.
+    entrega(molda, '2026-06-09T10:00:00.000Z', PROFILE_B)
+    entrega(crypto.randomUUID(), '2026-06-10T10:00:00.000Z')
+
+    const body = await usageOf(app, [PROFILE_A, PROFILE_B])
+    const a = body.learners.find((l: { userId: string }) => l.userId === PROFILE_A)
+    expect(a.pinta).toEqual({
+      drawings: 0,
+      deliveries: 1,
+      lastActivityAt: '2026-06-01T10:00:00.000Z',
+    })
+    expect(a.estudio.deliveries).toBe(1)
+    expect(a.molda).toEqual({
+      creations: 0,
+      deliveries: 2,
+      lastActivityAt: '2026-06-04T10:00:00.000Z',
+    })
+    const b = body.learners.find((l: { userId: string }) => l.userId === PROFILE_B)
+    expect(b.molda.deliveries).toBe(1)
   })
 
   test('hub disponível: clube/mural preenchidos por autor; sem atividade = zeros', async () => {

@@ -65,9 +65,16 @@ export { canonicalJson, sha256Hex }
 
 /**
  * Espelho de `CREATION_TOOLS` do members (`molda` = a oficina 3D, 04/09/2026; `lesson-*` = o
- * rascunho do Estúdio/Pinta dentro da aula, um item por bloco, 10/10/2026).
+ * rascunho do Estúdio/Pinta dentro da aula, um item por bloco, 10/10/2026; `lesson-molda` = o do
+ * bloco de Molda, 29/11/2026).
  */
-export type CreationTool = 'studio' | 'pinta' | 'molda' | 'lesson-studio' | 'lesson-pinta'
+export type CreationTool =
+  | 'studio'
+  | 'pinta'
+  | 'molda'
+  | 'lesson-studio'
+  | 'lesson-pinta'
+  | 'lesson-molda'
 
 /** O `fetch` injetável (testes): só a assinatura de chamada, sem o `preconnect` do Bun. */
 export type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>

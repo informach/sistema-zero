@@ -22,6 +22,7 @@ import {
 
 /** A imagem pronta para o Estúdio (o payload do `exportLoadedAssetForStudio` do Pinta). */
 export interface LessonArtImage {
+  kind?: 'image'
   dataUrl: string
   width: number
   height: number
@@ -36,12 +37,19 @@ export interface LessonArtImage {
   maps?: readonly unknown[]
 }
 
+/** GLB produzido pelo exportador canônico do Molda para a vaga da aula. */
+export interface LessonArtModel {
+  kind: 'model3d'
+  dataUrl: string
+  originalFileName: string
+}
+
 export interface LessonArtSlot {
   name: string
   mode: ArtSlotImportMode
   replaces: string | null
   /** `null`: a vaga está vazia (sem entrega, ou o desenho não pôde ser convertido). */
-  image: LessonArtImage | null
+  image: LessonArtImage | LessonArtModel | null
 }
 
 type Asset = ProjectAsset
@@ -56,7 +64,20 @@ export const STUDIO_ASSETS_TOTAL_CHARS = MAX_ASSETS_TOTAL_CHARS
 /** O teto de quantidade de materiais (`MAX_ASSETS_COUNT` do Estúdio), pelo mesmo motivo. */
 export const STUDIO_ASSETS_MAX_COUNT = MAX_ASSETS_COUNT
 
-function drawing(base: Pick<Asset, 'id' | 'name' | 'proPath'>, image: LessonArtImage): Asset {
+function drawing(
+  base: Pick<Asset, 'id' | 'name' | 'proPath'>,
+  image: LessonArtImage | LessonArtModel,
+): Asset {
+  if (image.kind === 'model3d')
+    return {
+      id: base.id,
+      name: base.name,
+      kind: 'model3d',
+      dataUrl: image.dataUrl,
+      originalFileName: image.originalFileName,
+      source: 'lesson-art',
+      ...(base.proPath ? { proPath: base.proPath } : {}),
+    }
   if (image.maps?.length)
     throw Error('Os mapas vinculados precisam ser admitidos juntos antes de trocar o material.')
   const sprite = sanitizeSpriteMeta(image.sprite),
@@ -148,6 +169,7 @@ export function applyLessonArt<Project extends EditableStudioProject>(
     const index = targetIndex(assets, slot)
     const current = index === -1 ? undefined : assets[index]
     if (slot.mode === 'add' && current && current.source !== 'lesson-art') continue
+    if (current && current.kind !== (slot.image.kind ?? 'image')) continue
     const next = drawing(current ?? { id: `lesson-art-${slot.name}`, name: slot.name }, slot.image)
     if (current && same(current, next)) continue
     const grows = projectAssetBudgetChars(next) - (current ? projectAssetBudgetChars(current) : 0)

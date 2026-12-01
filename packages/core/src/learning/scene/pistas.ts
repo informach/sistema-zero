@@ -1,4 +1,5 @@
 import type { SceneId } from './actions'
+import { porCenaDoJeito } from './jeito'
 
 /**
  * A META a que cada degrau da escada de pistas do modelo SERVE.
@@ -155,6 +156,33 @@ export const PISTA_DA_META: Record<SceneId, readonly [PistaMeta, PistaMeta, Pist
     ['igual-conta', 'maior-pula', 'placa-fixa'],
     ['igual-conta', 'maior-pula', 'placa-fixa'],
   ],
+  'timed-shield': [
+    ['hit-costs', 'shield-protects'],
+    ['hit-costs', 'shield-protects', 'shield-ends'],
+    ['hit-costs', 'shield-protects', 'shield-ends', 'shield-renews'],
+  ],
+  'spread-shot': [
+    ['single-one', 'triple-stacked'],
+    ['triple-stacked', 'triple-spread', 'deviation-matters'],
+    ['single-one', 'triple-stacked', 'triple-spread', 'deviation-matters'],
+  ],
+  'enemy-fire': [
+    ['fixed-origin', 'enemy-origin'],
+    ['fixed-origin', 'enemy-origin', 'shot-hurts', 'restart-clears'],
+    ['fixed-origin', 'enemy-origin', 'shot-hurts', 'restart-clears'],
+  ],
+  'boss-health': [
+    ['one-not-enough', 'count-down'],
+    ['falls-at-zero', 'falls-once'],
+    ['one-not-enough', 'count-down', 'falls-at-zero', 'falls-once'],
+  ],
+  'weapon-swap': [
+    ['locked', 'unlocked-swap'],
+    ['unlocked-swap', 'shot-follows', 'new-match-laser'],
+    ['locked', 'unlocked-swap', 'shot-follows', 'new-match-laser'],
+  ],
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): as pistas moram no arquivo da cena.
+  ...porCenaDoJeito((c) => c.pistas),
 }
 
 /** As metas que um degrau cita, na ordem em que foram escritas. */

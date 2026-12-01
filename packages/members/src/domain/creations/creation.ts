@@ -25,9 +25,17 @@ import {
  * `lesson-studio`/`lesson-pinta` (10/10/2026) = o RASCUNHO do Estúdio e do Pinta DENTRO da fase,
  * um item por bloco (`itemId` = id do bloco). Ferramentas à parte, e não um "kind" das livres:
  * assim não entram em "Meus jogos", na galeria de entrega nem no portão de produto, e o acesso é
- * conferido pela FASE (ver `LessonDraftAccessService`).
+ * conferido pela FASE (ver `LessonDraftAccessService`). `lesson-molda` (29/11/2026) = o mesmo para
+ * o bloco de Molda (o documento é o `sceneToJson` do modelo 3D).
  */
-export const CREATION_TOOLS = ['studio', 'pinta', 'molda', 'lesson-studio', 'lesson-pinta'] as const
+export const CREATION_TOOLS = [
+  'studio',
+  'pinta',
+  'molda',
+  'lesson-studio',
+  'lesson-pinta',
+  'lesson-molda',
+] as const
 export type CreationTool = (typeof CREATION_TOOLS)[number]
 
 export function isCreationTool(value: unknown): value is CreationTool {
@@ -35,7 +43,7 @@ export function isCreationTool(value: unknown): value is CreationTool {
 }
 
 /** Os rascunhos da fase: acesso pela aula, não pela posse do produto. */
-export const LESSON_CREATION_TOOLS = ['lesson-studio', 'lesson-pinta'] as const
+export const LESSON_CREATION_TOOLS = ['lesson-studio', 'lesson-pinta', 'lesson-molda'] as const
 export type LessonCreationTool = (typeof LESSON_CREATION_TOOLS)[number]
 export type ProductCreationTool = Exclude<CreationTool, LessonCreationTool>
 
@@ -44,11 +52,13 @@ export function isLessonCreationTool(tool: CreationTool): tool is LessonCreation
 }
 
 /** O bloco de aula de cada rascunho (o `kind` do `lesson_blocks`). */
-export const LESSON_CREATION_BLOCK_KIND: Readonly<Record<LessonCreationTool, 'studio' | 'pinta'>> =
-  {
-    'lesson-studio': 'studio',
-    'lesson-pinta': 'pinta',
-  }
+export const LESSON_CREATION_BLOCK_KIND: Readonly<
+  Record<LessonCreationTool, 'studio' | 'pinta' | 'molda'>
+> = {
+  'lesson-studio': 'studio',
+  'lesson-pinta': 'pinta',
+  'lesson-molda': 'molda',
+}
 
 /**
  * O documento é um projeto do Estúdio (formato versionado, manifesto conferido no commit): vale

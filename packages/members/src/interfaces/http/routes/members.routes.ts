@@ -101,6 +101,7 @@ import {
   LessonIdParams,
   MaterialDownloadBody,
   MissionSlugParams,
+  MoldaSubmissionBody,
   ParentReportPrefsBody,
   PintaSubmissionBody,
   PublicProfileParams,
@@ -1251,6 +1252,44 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           // O campo se chama `asset` aqui: quem consome é o bloco de DESENHO, e chamar de
           // "project" obrigaria o front a traduzir o nome de ida e de volta.
           return { asset: project }
+        },
+        { params: StudioSubmissionParams },
+      )
+      // Entrega do MODELO 3D do Molda (29/11/2026). O mesmo service e a mesma tabela do Estúdio e
+      // do Pinta; o service passa o modelo pelo leitor estrito da geração 2 e guarda o JSON
+      // canônico (`sceneToJson`). Sem galeria e sem cadeia nesta versão.
+      .post(
+        '/lessons/:lessonId/blocks/:blockId/molda-submission',
+        async ({ headers, params, body, request }) => {
+          const userId = resolveUserId(headers)
+          return deps.submitStudio.execute(userId, params.lessonId, params.blockId, body.scene, {
+            message: body.message ?? null,
+            messageSpoken: body.messageSpoken,
+            privileged: isPrivilegedActor(headers),
+            accountId: resolveAccountId(headers),
+            authorName: resolveStudentName(headers) || null,
+            kind: 'molda',
+            fingerprint: body.fingerprint ?? null,
+            signal: request.signal,
+          })
+        },
+        { body: MoldaSubmissionBody, params: StudioSubmissionParams },
+      )
+      // GET do MESMO bloco: o modelo que a criança já enviou (retomar num navegador novo).
+      .get(
+        '/lessons/:lessonId/blocks/:blockId/molda-submission',
+        async ({ headers, params }) => {
+          const userId = resolveUserId(headers)
+          const { project } = await deps.getOwnStudioSubmission.execute(
+            userId,
+            params.lessonId,
+            params.blockId,
+            isPrivilegedActor(headers),
+            resolveAccountId(headers),
+            'molda',
+          )
+          // `scene`, como no corpo do POST: o front do bloco 3D não traduz nome de ida e volta.
+          return { scene: project }
         },
         { params: StudioSubmissionParams },
       )

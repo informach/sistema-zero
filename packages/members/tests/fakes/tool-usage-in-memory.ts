@@ -70,7 +70,7 @@ export class InMemoryToolUsageRepository implements ToolUsageRepository {
 
   async submissionsUsageByUsers(
     userIds: string[],
-    kind: 'studio' | 'pinta',
+    kind: 'studio' | 'pinta' | 'molda',
   ): Promise<Map<string, LearnerDeliveriesUsage>> {
     const set = new Set(userIds)
     const out = new Map<string, LearnerDeliveriesUsage>()

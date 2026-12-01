@@ -255,3 +255,14 @@ test('responsável só pode pedir a execução Python de um minijogo pelo caminh
   ])
     expect(kidsMayAccess(parent, altered, 'POST', 'conta')).toBe(false)
 })
+
+test('bloco de Molda da aula: a política trata a entrega do modelo como a do desenho do Pinta', () => {
+  const molda = '/members/lessons/lesson-1/blocks/block-1/molda-submission'
+  const pinta = '/members/lessons/lesson-1/blocks/block-1/pinta-submission'
+  for (const method of ['GET', 'POST']) {
+    expect(kidsMayAccess(student, molda, method, 'crianca')).toBe(true)
+    expect(kidsMayAccess(parent, molda, method, 'pai')).toBe(
+      kidsMayAccess(parent, pinta, method, 'pai'),
+    )
+  }
+})

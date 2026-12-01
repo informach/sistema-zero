@@ -25,7 +25,8 @@ type Document = LessonDraftDocument<LessonBlockContent>
 type Block = Document['blocks'][number]
 export type ProjectCopyMode = 'shared' | 'independent'
 export interface SectionStarterOptions {
-  tool: 'studio' | 'pinta'
+  /** Molda só começa um projeto NOVO: não tem galeria nem ferramenta completa fora da aula. */
+  tool: 'studio' | 'pinta' | 'molda'
   project: 'new' | 'existing' | 'external'
   workspaceBlockId: string
 }
@@ -55,6 +56,8 @@ export function lessonContentLabel(block: Block): string {
         : c.initialProject?.name || 'Projeto no Estúdio'
     case 'pinta':
       return isGalleryBlock(c) ? 'Desenho enviado pela galeria do Pinta' : 'Desenho no Pinta'
+    case 'molda':
+      return c.modelName ? `Modelo 3D no Molda (${c.modelName})` : 'Modelo 3D no Molda'
     case 'quiz':
       return `${c.questions.length} pergunta${c.questions.length === 1 ? '' : 's'}`
     case 'image':
@@ -87,6 +90,7 @@ export function completionBlockLabel(content: LessonBlockContent): string {
       return 'Baixar arquivos selecionados'
     case 'studio':
     case 'pinta':
+    case 'molda':
       return isGalleryBlock(content)
         ? 'Enviar a criação da galeria à equipe'
         : 'Enviar a criação à equipe'
@@ -149,6 +153,7 @@ export function sectionCompletionCandidates(document: Document, section: LessonS
         'quiz',
         'studio',
         'pinta',
+        'molda',
         'ebook',
         'video',
         'materials',
@@ -186,7 +191,10 @@ export function sectionCompletionCandidates(document: Document, section: LessonS
       ],
       document.blocks,
     ).find((i) => i.sectionId === section.id)?.message
-    const delivery = block.content.kind === 'studio' || block.content.kind === 'pinta'
+    const delivery =
+      block.content.kind === 'studio' ||
+      block.content.kind === 'pinta' ||
+      block.content.kind === 'molda'
     return [
       {
         id,
@@ -222,7 +230,11 @@ export function newAuthoringSection(id = crypto.randomUUID()): LessonSection {
   return { ...defaultLessonSection(id, 'Nova parte', []), completion: { version: 1, blockIds: [] } }
 }
 
-/** Only authoring identities are regenerated; media and project-internal connections survive. */
+/**
+ * Only authoring identities are regenerated; media and project-internal connections survive.
+ * The copy of a Pinta or Molda block leaves its art slot behind: a slot takes one creation per
+ * course, so keeping it would make the course check flag the copy as a repeated slot.
+ */
 export function copyLessonContent(
   content: LessonBlockContent,
   id = () => crypto.randomUUID(),
@@ -233,6 +245,9 @@ export function copyLessonContent(
     delete copy.chain
   } else if (copy.kind === 'pinta') {
     delete copy.chain
+    delete copy.artSlot
+  } else if (copy.kind === 'molda') {
+    delete copy.artSlot
   } else if (copy.kind === 'interactive' || copy.kind === 'quiz') {
     const ids = new Map<string, string>()
     const collect = (value: unknown) => {

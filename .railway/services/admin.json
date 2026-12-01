@@ -12,6 +12,7 @@
       "/packages/member-shell/**",
       "/packages/avatar-quarto/**",
       "/packages/helpdesk-contracts/**",
+      "/packages/molda/**",
       "/packages/pinta/**",
       "/packages/studio/**",
       "/packages/ui/**",

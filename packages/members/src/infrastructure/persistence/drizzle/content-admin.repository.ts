@@ -389,7 +389,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
           eq(lessons.courseId, courseId),
           eq(lessons.isPublished, true),
           isNull(lessonBlocks.archivedAt),
-          inArray(lessonBlocks.kind, ['studio', 'pinta']),
+          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
           lessonContentAvailable(lessons.id),
         ),
       )
@@ -1257,13 +1257,13 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     lessonId: string,
     opts: { excludeBlockId?: string } = {},
   ): Promise<boolean> {
-    // Espelha `isCompletionGatingBlock` (domain) em SQL: estúdio, Pinta e "em breve" SEMPRE
+    // Espelha `isCompletionGatingBlock` (domain) em SQL: estúdio, Pinta, Molda e "em breve" SEMPRE
     // travam; quiz só com `passingScore` (extração JSONB `->>` devolve NULL quando a
     // chave falta/é null). Mexeu num, mexa no outro — o fake in-memory usa a função do
     // domínio, então uma divergência aqui passaria batida nos testes.
     const gating = or(
       and(
-        inArray(lessonBlocks.kind, ['studio', 'pinta']),
+        inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
         sql`coalesce(${lessonBlocks.content}->>'purpose', 'submission') <> 'experiment'`,
       ),
       and(eq(lessonBlocks.kind, 'interactive'), sql`${lessonBlocks.content}->>'required' = 'true'`),

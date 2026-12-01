@@ -608,3 +608,46 @@ test('marca antiga sem impressão confirmada não oculta uma edição com o mesm
     await cloud.dispose()
   }
 })
+
+describe('o rascunho do bloco de Molda (lesson-molda, 29/11/2026)', () => {
+  const cena = (marca: string) => ({
+    formatVersion: 2,
+    id: 'aula-bloco',
+    name: 'minha-nave',
+    updatedAt: 2_000,
+    marca,
+  })
+
+  test('sobe pela tool lesson-molda com o formato 2 e a peek baixa o modelo da conta', async () => {
+    const s = servidor()
+    const nuvem = createLessonDraftCloud({
+      viewerId: VIEWER,
+      fetch: s.fetchImpl,
+      marks: { molda: createMemorySyncedMarks() },
+    })
+    const molda = nuvem.molda
+    if (!molda) throw new Error('a nuvem do Kids conhece a fila do Molda')
+    molda.enqueue(BLOCO, async () => ({
+      document: cena('a'),
+      name: 'minha-nave',
+      kind: 'model',
+      updatedAt: 2_000,
+      fingerprint: `v1:${'c'.repeat(64)}`,
+      formatVersion: 2,
+    }))
+    await nuvem.flushAll(5000)
+    expect(s.reservas).toHaveLength(1)
+    expect(s.reservas[0]?.url).toContain(`/api/creations/lesson-molda/${BLOCO}/upload`)
+    expect(s.reservas[0]?.body).toMatchObject({ baseRevision: 0, formatVersion: 2 })
+    expect(molda.mark(BLOCO)).toEqual({ revision: 1, updatedAt: 2_000 })
+
+    await s.outroAparelho('lesson-molda', cena('b'), `v1:${'d'.repeat(64)}`)
+    const remoto = await molda.peek(BLOCO)
+    expect(remoto?.revision).toBe(2)
+    expect(await remoto?.load()).toEqual(cena('b'))
+    // As filas são separadas: o Pinta do mesmo bloco não viu nada.
+    expect(s.itens.has(`lesson-pinta/${BLOCO}`)).toBe(false)
+    await nuvem.dispose()
+  })
+
+})

@@ -109,7 +109,7 @@ describe('Curso para pais — autoria', () => {
     const refused = await patch()
     expect(refused.status).toBe(400)
     const body = JSON.stringify(await readJson(refused))
-    expect(body).toContain('não usa Estúdio nem Pinta')
+    expect(body).toContain('não usa Estúdio, Pinta nem Molda')
     expect(body).toContain(lesson.title)
     // Sem a atividade da criança, a troca passa.
     env.courses.blocks = env.courses.blocks.filter((block) => block.kind !== 'studio')
@@ -298,13 +298,14 @@ describe('Curso para pais — regras de autoria', () => {
     expect(res.status).toBe(400)
   })
 
-  test('aula de curso para pais não publica Estúdio nem Pinta', () => {
+  test('aula de curso para pais não publica Estúdio, Pinta nem Molda', () => {
     const issues = parentsLessonIssues([
       { id: 'b1', content: { kind: 'video' } },
       { id: 'b2', content: { kind: 'studio' } },
       { id: 'b3', content: { kind: 'pinta' } },
+      { id: 'b4', content: { kind: 'molda' } },
     ])
-    expect(issues.map((issue) => issue.blockId)).toEqual(['b2', 'b3'])
+    expect(issues.map((issue) => issue.blockId)).toEqual(['b2', 'b3', 'b4'])
   })
 })
 

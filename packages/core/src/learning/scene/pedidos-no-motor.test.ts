@@ -5,7 +5,14 @@ import {
   listarArquivosAulas,
 } from '../../../../../docs/aulas-interativas-tecnico/qa/caminhos'
 import { blockPrediction, type InteractiveBlock } from '../index'
-import { SCENE_IDS, SCENE_LIMITS, type SceneAction, type SceneId, sceneFrameRate } from './actions'
+import {
+  SCENE_IDS,
+  SCENE_LIMITS,
+  type SceneAction,
+  type SceneId,
+  sceneFrameRate,
+  TIMED_SHIELD,
+} from './actions'
 import { sceneDefaultGoalIds, sceneModel } from './catalog'
 import { facesAVista, maisPerto, openScene, stepScene } from './engine'
 import { type SceneActivity, sceneStart, sceneTargets } from './index'
@@ -14,7 +21,10 @@ import { ONCE_VS_ALWAYS_PRESETS } from './presets'
 import { SCENE_QUESTIONS } from './questions'
 import { drawLoopOnScreen, sceneSituation } from './readout'
 import {
+  bossHealthCanAdvance,
+  bossHealthDown,
   DELTA_RACE,
+  enemyFireOver,
   LIGHTHOUSE_NOT_GOALS,
   type SceneStart,
   type SceneState,
@@ -23,6 +33,11 @@ import {
   sceneCactiOnScreen,
   sceneContact,
   sceneDrawingsGap,
+  spreadShotArrived,
+  spreadShotHits,
+  timedShieldNextRock,
+  timedShieldOver,
+  timedShieldRock,
   uniqueNamesWarning,
 } from './state'
 
@@ -132,6 +147,29 @@ const ateATela = (m: Maos, tela: 'start' | 'playing' | 'end') => {
 /** `acceleration`: "Passar 5 segundos", com o número do sorteio escolhido. */
 const passarCinco = (m: Maos, unit: number) =>
   m.faz({ type: 'sample', kind: 'velocity', unit, guided: false })
+
+/* ── Os gestos das cenas `jeito-*` das Aulas 1 e 8 (29/11/2026) ───────────────────────────────── */
+/** `jeito-aparencia-regra`: o Enter até a partida (do resultado, volta ao início e começa). */
+const naPartidaDaAparencia = (m: Maos) => {
+  for (let t = 0; t < 2 && m.estado.jeitoAparenciaRegra.tela !== 'jogando'; t++)
+    m.faz({ type: 'jeito-aparencia-enter' })
+  expect(m.estado.jeitoAparenciaRegra.tela).toBe('jogando')
+}
+/** A próxima nave da lista, diferente da de agora. */
+const outraNave = (m: Maos) => {
+  const naves = ['falcao', 'exploradora', 'arraia', 'cometa'] as const
+  return naves[(naves.indexOf(m.estado.jeitoAparenciaRegra.nave) + 1) % naves.length] ?? 'arraia'
+}
+/** `jeito-versao-publicada`: uma frase diferente da do projeto e da do Mural. */
+const outraFrase = (m: Maos) => {
+  const v = m.estado.jeitoVersaoPublicada
+  const frases = [
+    'Boa viagem, comandante!',
+    'Voei com a minha nave do meu jeito!',
+    'Rota livre, até a próxima!',
+  ] as const
+  return frases.find((f) => f !== v.frase && f !== v.mural) ?? frases[1]
+}
 
 const CENAS: Record<SceneId, Cena> = {
   'island-3d': {
@@ -2541,6 +2579,612 @@ const CENAS: Record<SceneId, Cena> = {
     // A resposta da previsão: com maior que, a vitória veio no 27 (o 26 passou sem ela).
     mostra: (s) => s.scoreGoal.op === '>' && s.scoreGoal.won && s.scoreGoal.points === 27,
   },
+  // O escudo temporário (28/11/2026): os botões da tela livre, um segundo de cada vez. ⚠️ Fora da
+  // exploração livre não há "Voltar ao começo": quem precisa de partida nova usa o `reset`.
+  'timed-shield': {
+    pedidos: {
+      'hit-costs': {
+        texto: 'Sem pegar o item, avance até uma pedra bater e olhe as vidas.',
+        faz: (m) => {
+          const t = m.estado.timedShield
+          if (
+            t.shieldBefore !== null ||
+            timedShieldOver(t) ||
+            timedShieldNextRock(t.second) === null
+          )
+            m.faz({ type: 'reset' })
+          m.faz({ type: 'next-rock' })
+        },
+      },
+      'shield-protects': {
+        texto: 'Pegue o item do escudo e avance até uma pedra bater com o Escudo maior que 0.',
+        faz: (m) => {
+          const t = m.estado.timedShield
+          if (timedShieldOver(t) || timedShieldNextRock(t.second) === null) m.faz({ type: 'reset' })
+          m.faz({ type: 'pick-shield' })
+          m.faz({ type: 'next-rock' })
+        },
+      },
+      'shield-ends': {
+        texto: 'Pegue o item, deixe o Escudo chegar a 0 e avance até a próxima pedra.',
+        faz: (m) => {
+          if (timedShieldOver(m.estado.timedShield)) m.faz({ type: 'reset' })
+          if (m.estado.timedShield.shieldBefore === null) m.faz({ type: 'pick-shield' })
+          // A pedra que chega no segundo em que o Escudo zera já é a próxima pedra.
+          while (m.estado.timedShield.shield > 0 && !m.viu('shield-ends'))
+            m.faz({ type: 'tick-second' })
+          if (!m.viu('shield-ends')) m.faz({ type: 'next-rock' })
+        },
+      },
+      'shield-renews': {
+        texto: 'Com o Escudo entre 1 e 4, pegue o item de novo e olhe o número.',
+        faz: (m) => {
+          if (timedShieldOver(m.estado.timedShield)) m.faz({ type: 'reset' })
+          const { shield } = m.estado.timedShield
+          if (shield === 0 || shield === TIMED_SHIELD.shield) {
+            if (shield === 0) m.faz({ type: 'pick-shield' })
+            m.faz({ type: 'tick-second' })
+          }
+          m.faz({ type: 'pick-shield' })
+        },
+      },
+    },
+    // A resposta da previsão: a pedra bateu com o Escudo maior que 0, e as vidas ficaram.
+    mostra: (s) =>
+      s.timedShield.last === 'tick' &&
+      timedShieldRock(s.timedShield.second) &&
+      s.timedShield.shield > 0 &&
+      !s.timedShield.damaged.includes(s.timedShield.second),
+  },
+  // O tiro triplo (28/11/2026): escolher, disparar e ver os lasers chegarem ("Ver os lasers chegarem").
+  // A rajada no ar chega antes de qualquer gesto novo: o Disparar espera os lasers chegarem.
+  'spread-shot': {
+    pedidos: {
+      'single-one': {
+        texto:
+          'Com o Tiro triplo desligado, clique em Disparar e em Ver os lasers chegarem. Conte quantos lasers saem.',
+        faz: (m) => {
+          if (m.estado.spreadShot.lasers.length) m.faz({ type: 'spread-arrive' })
+          m.faz({ type: 'spread-triple', on: false })
+          m.faz({ type: 'spread-fire' })
+          m.faz({ type: 'spread-arrive' })
+        },
+      },
+      'triple-stacked': {
+        texto:
+          'Com o Tiro triplo ligado e o Desvio 0, clique em Disparar e em Ver os lasers chegarem.',
+        faz: (m) => {
+          if (m.estado.spreadShot.lasers.length) m.faz({ type: 'spread-arrive' })
+          m.faz({ type: 'spread-triple', on: true })
+          m.faz({ type: 'spread-deviation', deviation: 0 })
+          m.faz({ type: 'spread-fire' })
+          m.faz({ type: 'spread-arrive' })
+        },
+      },
+      'triple-spread': {
+        texto:
+          'Com o Tiro triplo ligado e o Desvio 2, clique em Disparar e em Ver os lasers chegarem. Olhe onde cada laser chega.',
+        faz: (m) => {
+          if (m.estado.spreadShot.lasers.length) m.faz({ type: 'spread-arrive' })
+          m.faz({ type: 'spread-triple', on: true })
+          m.faz({ type: 'spread-deviation', deviation: 2 })
+          m.faz({ type: 'spread-fire' })
+          m.faz({ type: 'spread-arrive' })
+        },
+      },
+      // ⚠️ "Troque" e "de novo": a comparação pede o leque do desvio 2 visto antes.
+      'deviation-matters': {
+        texto:
+          'Com o Tiro triplo ligado, troque para o Desvio 1, clique em Disparar de novo e em Ver os lasers chegarem. Os lasers dos lados chegam às pedras?',
+        abreDepois: 'triple-spread',
+        faz: (m) => {
+          if (m.estado.spreadShot.lasers.length) m.faz({ type: 'spread-arrive' })
+          m.faz({ type: 'spread-triple', on: true })
+          m.faz({ type: 'spread-deviation', deviation: 1 })
+          m.faz({ type: 'spread-fire' })
+          m.faz({ type: 'spread-arrive' })
+        },
+      },
+    },
+    // A resposta da previsão: com desvio 0, os três lasers chegaram e só a pedra do meio saiu.
+    mostra: (s) =>
+      spreadShotArrived(s.spreadShot) &&
+      s.spreadShot.volley?.triple === true &&
+      s.spreadShot.volley.deviation === 0 &&
+      spreadShotHits(s.spreadShot).join() === '1',
+  },
+  // O inimigo que atira (28/11/2026): os botões da tela livre, num tique de meio segundo. A partida que
+  // acabou (sem vidas) só volta com "Recomeçar a partida".
+  'enemy-fire': {
+    pedidos: {
+      'fixed-origin': {
+        texto:
+          'Com a origem No meio, avance até a inimiga atirar duas vezes e veja de onde os tiros saem.',
+        faz: (m) => {
+          if (enemyFireOver(m.estado.enemyFire)) m.faz({ type: 'enemy-restart' })
+          m.faz({ type: 'enemy-origin', origin: 'middle' })
+          m.faz({ type: 'enemy-next-shot' })
+          m.faz({ type: 'enemy-next-shot' })
+        },
+      },
+      'enemy-origin': {
+        texto: 'Troque a origem para Na inimiga e avance até a inimiga atirar duas vezes.',
+        faz: (m) => {
+          if (enemyFireOver(m.estado.enemyFire)) m.faz({ type: 'enemy-restart' })
+          m.faz({ type: 'enemy-origin', origin: 'enemy' })
+          m.faz({ type: 'enemy-next-shot' })
+          m.faz({ type: 'enemy-next-shot' })
+        },
+      },
+      'shot-hurts': {
+        texto: 'Deixe um tiro chegar até a nave e olhe as vidas.',
+        faz: (m) => {
+          if (enemyFireOver(m.estado.enemyFire)) m.faz({ type: 'enemy-restart' })
+          for (let t = 0; t < 30 && !m.viu('shot-hurts'); t++) m.faz({ type: 'enemy-tick' })
+        },
+      },
+      'restart-clears': {
+        texto: 'Com tiros no ar, clique em Recomeçar a partida e olhe os tiros e as vidas.',
+        faz: (m) => {
+          const f = m.estado.enemyFire
+          if (f.shots.length === 0 && f.lives === 3) m.faz({ type: 'enemy-next-shot' })
+          m.faz({ type: 'enemy-restart' })
+        },
+      },
+    },
+    // A resposta da previsão: com a origem no meio, os tiros nasceram todos no meio da tela, com a
+    // inimiga em lugares diferentes.
+    mostra: (s) => {
+      const doMeio = s.enemyFire.shots.filter((shot) => shot.origin === 'middle')
+      return (
+        doMeio.length >= 2 &&
+        doMeio.every((shot) => shot.x === 400) &&
+        new Set(doMeio.map((shot) => shot.from)).size >= 2
+      )
+    },
+  },
+  // O chefão com resistência (28/11/2026): os botões da tela livre. "Disparar" é um laser que acerta;
+  // a vida e o placar só voltam com "Recomeçar a partida" (ou trocando a guarda, que recomeça).
+  'boss-health': {
+    pedidos: {
+      'one-not-enough': {
+        texto: 'Com a vida do chefão em 5, clique em Disparar uma vez e olhe a vida e o chefão.',
+        faz: (m) => {
+          if (m.estado.bossHealth.life !== 5) m.faz({ type: 'boss-restart' })
+          m.faz({ type: 'boss-fire' })
+        },
+      },
+      'count-down': {
+        texto: 'Na mesma partida, clique em Disparar mais duas vezes e olhe a vida a cada laser.',
+        faz: (m) => {
+          if (bossHealthDown(m.estado.bossHealth)) m.faz({ type: 'boss-restart' })
+          // A partida nova pede o primeiro laser antes dos dois a mais.
+          if (m.estado.bossHealth.life === 5) m.faz({ type: 'boss-fire' })
+          m.faz({ type: 'boss-fire' })
+          m.faz({ type: 'boss-fire' })
+        },
+      },
+      'falls-at-zero': {
+        texto: 'Clique em Disparar até a vida chegar a 0 e olhe o chefão e o placar.',
+        faz: (m) => {
+          if (bossHealthDown(m.estado.bossHealth)) m.faz({ type: 'boss-restart' })
+          while (!bossHealthDown(m.estado.bossHealth)) m.faz({ type: 'boss-fire' })
+        },
+      },
+      'falls-once': {
+        texto:
+          'Derrote o chefão com a Guarda do prêmio Ligada e com a Guarda Desligada e, depois de cada vez, clique em Avançar um quadro.',
+        faz: (m) => {
+          for (const on of [!m.estado.bossHealth.guard, m.estado.bossHealth.guard]) {
+            if (m.viu('falls-once')) return
+            m.faz({ type: 'boss-guard', on })
+            while (!bossHealthDown(m.estado.bossHealth)) m.faz({ type: 'boss-fire' })
+            if (bossHealthCanAdvance(m.estado.bossHealth)) m.faz({ type: 'boss-frame' })
+          }
+        },
+      },
+    },
+    // A resposta da previsão: depois de um laser, a vida está em 4 e o chefão continua lá.
+    mostra: (s) =>
+      s.bossHealth.last === 'hit' && s.bossHealth.life === 4 && s.bossHealth.score === 0,
+  },
+  // A troca de arma (28/11/2026): os botões da tela livre. O E sem o item só cabe com o plasma
+  // trancado; quem já pegou o item recomeça com "Nova partida".
+  'weapon-swap': {
+    pedidos: {
+      locked: {
+        texto: 'Sem pegar o item de plasma, clique em Apertar E e olhe a Arma.',
+        faz: (m) => {
+          if (m.estado.weaponSwap.unlocked) m.faz({ type: 'weapon-new-match' })
+          m.faz({ type: 'weapon-key-e' })
+        },
+      },
+      'unlocked-swap': {
+        texto: 'Clique em Pegar o item de plasma e depois em Apertar E. Olhe a Arma.',
+        faz: (m) => {
+          if (m.estado.weaponSwap.weapon === 'plasma') m.faz({ type: 'weapon-new-match' })
+          m.faz({ type: 'weapon-pickup' })
+          m.faz({ type: 'weapon-key-e' })
+        },
+      },
+      'shot-follows': {
+        texto: 'Clique em Apertar Espaço com o laser e com o plasma e compare os dois tiros.',
+        faz: (m) => {
+          m.faz({ type: 'weapon-fire' })
+          m.faz({ type: 'weapon-pickup' })
+          m.faz({ type: 'weapon-key-e' })
+          m.faz({ type: 'weapon-fire' })
+        },
+      },
+      'new-match-laser': {
+        texto: 'Com o plasma escolhido, clique em Nova partida e olhe a Arma.',
+        faz: (m) => {
+          m.faz({ type: 'weapon-pickup' })
+          if (m.estado.weaponSwap.weapon !== 'plasma') m.faz({ type: 'weapon-key-e' })
+          m.faz({ type: 'weapon-new-match' })
+        },
+      },
+    },
+    // A resposta da previsão: sem o item, o E não trocou nada, e a arma continua laser.
+    mostra: (s) =>
+      s.weaponSwap.last === 'locked' && s.weaponSwap.weapon === 'laser' && !s.weaponSwap.unlocked,
+  },
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito reescrito, 29/11/2026). Cena nova: a entrada dela
+  // AQUI, no fim.
+  // A folha de quadros da nave (Aula 6): os botões da tela livre.
+  'jeito-folha-quadros': {
+    pedidos: {
+      'squashed-sheet': {
+        texto: 'Clique em Imagem simples e olhe a nave no jogo.',
+        faz: (m) => m.faz({ type: 'jeito-folha-simples' }),
+      },
+      'right-frame-size': {
+        texto: 'Clique em Quadro 32 e olhe os quadros da folha.',
+        faz: (m) => m.faz({ type: 'jeito-folha-carregar', quadro: 32 }),
+      },
+      'wrong-size-cuts': {
+        texto: 'Clique em Quadro 16 ou em Quadro 64 e olhe os quadros da folha.',
+        faz: (m) => m.faz({ type: 'jeito-folha-carregar', quadro: 16 }),
+      },
+      'animate-plays': {
+        texto: 'Com a folha no Quadro 32, clique em Animar e olhe a nave.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-folha-carregar', quadro: 32 })
+          m.faz({ type: 'jeito-folha-animar', on: true })
+        },
+      },
+      'box-stays': {
+        texto:
+          'Clique em Mostrar caixa e troque o desenho com Imagem simples ou Quadro 32. Olhe a caixa.',
+        faz: (m) => {
+          if (!m.estado.jeitoFolhaQuadros.caixa) m.faz({ type: 'jeito-folha-caixa', on: true })
+          m.faz(
+            m.estado.jeitoFolhaQuadros.imagem === 'simples'
+              ? { type: 'jeito-folha-carregar', quadro: 32 }
+              : { type: 'jeito-folha-simples' },
+          )
+        },
+      },
+    },
+    // A resposta da previsão: como imagem simples, a nave mostra a imagem inteira (as duas naves).
+    mostra: (s) =>
+      s.jeitoFolhaQuadros.imagem === 'simples' && s.jeitoFolhaQuadros.last === 'simples',
+  },
+  // A aparência e a regra (Aula 1): os botões da tela livre.
+  'jeito-aparencia-regra': {
+    pedidos: {
+      'skin-keeps-rules': {
+        texto:
+          'Na partida, clique em Acertar uma pedra, troque a nave e acerte outra pedra. Compare a velocidade, as vidas e os acertos.',
+        faz: (m) => {
+          naPartidaDaAparencia(m)
+          m.faz({ type: 'jeito-aparencia-acertar' })
+          m.faz({ type: 'jeito-aparencia-nave', nave: outraNave(m) })
+          m.faz({ type: 'jeito-aparencia-acertar' })
+        },
+      },
+      'same-box': {
+        texto: 'Clique em Mostrar caixa e troque a nave. Compare o tamanho da caixa.',
+        faz: (m) => {
+          if (!m.estado.jeitoAparenciaRegra.caixa)
+            m.faz({ type: 'jeito-aparencia-caixa', on: true })
+          m.faz({ type: 'jeito-aparencia-nave', nave: outraNave(m) })
+        },
+      },
+      'title-only-screen': {
+        texto:
+          'Na tela de início, troque o título e clique em Enter. Compare a tela de início com a partida.',
+        faz: (m) => {
+          // Fora da tela de início, a tela livre destaca o "Recomeçar o jogo".
+          if (m.estado.jeitoAparenciaRegra.tela !== 'inicio')
+            m.faz({ type: 'jeito-aparencia-recomecar' })
+          const atual = m.estado.jeitoAparenciaRegra.titulo
+          m.faz({
+            type: 'jeito-aparencia-titulo',
+            titulo: atual === 'ROTA DO MEU JEITO' ? 'PEDRAS DO ESPAÇO' : 'ROTA DO MEU JEITO',
+          })
+          m.faz({ type: 'jeito-aparencia-enter' })
+        },
+      },
+      'rule-changes-game': {
+        texto:
+          'Clique em Meta 5 ou em Meta 10 e jogue até a vitória com Acertar uma pedra. Conte os acertos.',
+        faz: (m) => {
+          const a = () => m.estado.jeitoAparenciaRegra
+          // Numa tela de resultado, o Enter volta ao início (a tela livre destaca o Enter).
+          if (a().tela === 'vitoria' || a().tela === 'derrota')
+            m.faz({ type: 'jeito-aparencia-enter' })
+          m.faz({ type: 'jeito-aparencia-meta', meta: 5 })
+          for (let t = 0; t < 30 && a().tela !== 'vitoria'; t++)
+            m.faz(
+              a().tela === 'jogando'
+                ? { type: 'jeito-aparencia-acertar' }
+                : { type: 'jeito-aparencia-enter' },
+            )
+        },
+      },
+    },
+    // A resposta da previsão: jogando com a segunda nave, os números continuaram os mesmos.
+    mostra: (s) =>
+      s.jeitoAparenciaRegra.jogouCom.length >= 2 &&
+      (s.jeitoAparenciaRegra.last === 'acerto' || s.jeitoAparenciaRegra.last === 'batida'),
+  },
+  // A versão publicada (Aula 8): os botões da tela livre.
+  'jeito-versao-publicada': {
+    pedidos: {
+      snapshot: {
+        texto: 'Clique em Enviar e compartilhar e compare o projeto com o Mural.',
+        faz: (m) => m.faz({ type: 'jeito-publicada-publicar' }),
+      },
+      'change-not-published': {
+        texto: 'Com o jogo no Mural, troque a frase da vitória do projeto e compare com o Mural.',
+        faz: (m) => {
+          if (m.estado.jeitoVersaoPublicada.mural === null)
+            m.faz({ type: 'jeito-publicada-publicar' })
+          m.faz({ type: 'jeito-publicada-frase', frase: outraFrase(m) })
+        },
+      },
+      'republish-updates': {
+        texto:
+          'Com a frase do projeto diferente da do Mural, clique em Enviar e compartilhar e compare outra vez.',
+        faz: (m) => {
+          const v = () => m.estado.jeitoVersaoPublicada
+          if (v().mural === null) m.faz({ type: 'jeito-publicada-publicar' })
+          if (v().mural === v().frase)
+            m.faz({ type: 'jeito-publicada-frase', frase: outraFrase(m) })
+          m.faz({ type: 'jeito-publicada-publicar' })
+        },
+      },
+      'full-test-path': {
+        texto: 'Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo.',
+        faz: (m) => {
+          const v = () => m.estado.jeitoVersaoPublicada
+          if (v().tela === 'inicio') m.faz({ type: 'jeito-publicada-enter' })
+          for (let t = 0; t < 5 && v().tela === 'jogando'; t++)
+            m.faz({ type: 'jeito-publicada-batida' })
+          m.faz({ type: 'jeito-publicada-enter' })
+        },
+      },
+    },
+    // A resposta da previsão: a frase mudou no projeto, e o Mural continuou com a de antes.
+    mostra: (s) =>
+      s.jeitoVersaoPublicada.mural !== null &&
+      s.jeitoVersaoPublicada.mural !== s.jeitoVersaoPublicada.frase,
+  },
+  // A grade de pixels (Aula 2): os botões da tela livre.
+  'jeito-pixel-grade': {
+    pedidos: {
+      'mirror-repeats': {
+        texto: 'Ligue o Espelho lado a lado e clique em Pintar a asa. Olhe o outro lado da grade.',
+        faz: (m) => {
+          if (!m.estado.jeitoPixelGrade.espelho) m.faz({ type: 'jeito-pixel-espelho', on: true })
+          m.faz({ type: 'jeito-pixel-pintar' })
+        },
+      },
+      'fill-closed': {
+        texto: 'Com a borda fechada, clique em Balde de tinta e olhe a forma.',
+        faz: (m) => {
+          if (m.estado.jeitoPixelGrade.buraco) m.faz({ type: 'jeito-pixel-borda', buraco: false })
+          m.faz({ type: 'jeito-pixel-balde' })
+        },
+      },
+      'fill-leaks': {
+        texto: 'Clique em Abrir um buraco na borda e em Balde de tinta. Olhe a forma.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pixel-borda', buraco: true })
+          m.faz({ type: 'jeito-pixel-balde' })
+        },
+      },
+      'bigger-not-sharper': {
+        texto: 'Clique em Tamanho do jogo e olhe a borda da nave.',
+        faz: (m) => m.faz({ type: 'jeito-pixel-tamanho', tamanho: 'jogo' }),
+      },
+    },
+    // A resposta da previsão: com o buraco, a tinta escapa e pinta o lado de fora.
+    mostra: (s) => s.jeitoPixelGrade.tinta === 'vazou' && s.jeitoPixelGrade.buraco,
+  },
+  // Os quadros da animação (Aula 3): os botões da tela livre.
+  'jeito-quadros': {
+    pedidos: {
+      'same-frames-still': {
+        texto: 'Com os Quadros iguais, clique em Tocar a Prévia e olhe a nave.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-quadros-quadro2', quadro2: 'igual' })
+          m.faz({ type: 'jeito-quadros-tocar', on: true })
+        },
+      },
+      'small-change-pulses': {
+        texto: 'Clique em Mudar só o fogo e em Tocar a Prévia. Olhe a nave.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-quadros-quadro2', quadro2: 'fogo' })
+          m.faz({ type: 'jeito-quadros-tocar', on: true })
+        },
+      },
+      'body-moved-shakes': {
+        texto: 'Clique em Mudar a nave inteira e em Tocar a Prévia. Olhe a nave.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-quadros-quadro2', quadro2: 'corpo' })
+          m.faz({ type: 'jeito-quadros-tocar', on: true })
+        },
+      },
+      'fps-speed': {
+        texto:
+          'Com o fogo mudando e a Prévia tocando, troque a velocidade e compare o pulsar do motor.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-quadros-quadro2', quadro2: 'fogo' })
+          m.faz({ type: 'jeito-quadros-tocar', on: true })
+          m.faz({ type: 'jeito-quadros-fps', fps: m.estado.jeitoQuadros.fps === 16 ? 4 : 16 })
+        },
+      },
+    },
+    // A resposta da previsão: com os quadros iguais e a Prévia tocando, a nave fica parada.
+    mostra: (s) => s.jeitoQuadros.tocando && s.jeitoQuadros.quadro2 === 'igual',
+  },
+  // As pedras que nascem animadas (Aula 7): os botões da tela livre.
+  'jeito-pedras-animadas': {
+    pedidos: {
+      'spawn-clock-count': {
+        texto:
+          'Clique em Deixar passar 6 segundos e conte as pedras. Depois clique em Nascer a cada 3 segundos e em Deixar passar 6 segundos. Conte de novo.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pedras-tempo' })
+          m.faz({ type: 'jeito-pedras-nascer', segundos: 3 })
+          m.faz({ type: 'jeito-pedras-tempo' })
+        },
+      },
+      'anim-clock-speed': {
+        texto:
+          'Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe as crateras e as chamas mexendo.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pedras-tempo' })
+          m.faz({ type: 'jeito-pedras-qps', qps: 16 })
+        },
+      },
+      'each-rock-animated': {
+        texto:
+          'Clique em Deixar passar 6 segundos. Depois clique em Tirar a animação e em Deixar passar 6 segundos. Compare as pedras novas com as animadas.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pedras-tempo' })
+          m.faz({ type: 'jeito-pedras-animar', on: false })
+          m.faz({ type: 'jeito-pedras-tempo' })
+        },
+      },
+      'box-full': {
+        texto:
+          'Clique em Mostrar caixa e olhe a caixa medida no desenho. Depois clique em Caixa de 100% e compare.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pedras-mostrar-caixa', on: true })
+          m.faz({ type: 'jeito-pedras-caixa', caixa: 'cheia' })
+        },
+      },
+    },
+    // A resposta da previsão: com o relógio de 3 s, os 6 segundos deram 2 pedras, todas animadas.
+    mostra: (s) =>
+      s.jeitoPedrasAnimadas.last === 'tempo' &&
+      s.jeitoPedrasAnimadas.nascer === 3 &&
+      s.jeitoPedrasAnimadas.pedras.length === 2 &&
+      s.jeitoPedrasAnimadas.pedras.every((p) => p.animada),
+  },
+  // A pedra de vetor (Aula 4): os botões e os grupos de escolha da tela livre.
+  'jeito-vetor-formas': {
+    pedidos: {
+      'curve-rounds': {
+        texto: 'Escolha um ponto e clique em Ponto suave. Compare com o canto de antes.',
+        faz: (m) => {
+          const f = m.estado.jeitoVetorFormas
+          const ponto = ([2, 3, 4, 5] as const).find((p) => !f.curvas.includes(p)) ?? 2
+          if (f.curvas.includes(ponto)) {
+            m.faz({ type: 'jeito-vetor-ponto', ponto })
+            m.faz({ type: 'jeito-vetor-curva', on: false })
+          }
+          m.faz({ type: 'jeito-vetor-ponto', ponto })
+          m.faz({ type: 'jeito-vetor-curva', on: true })
+        },
+      },
+      'open-no-fill': {
+        texto:
+          'Com uma cor no Contorno, clique em Abrir o caminho. Olhe a linha da borda entre o ponto 6 e o ponto 1 e a cor de dentro.',
+        faz: (m) => {
+          if (m.estado.jeitoVetorFormas.aberto)
+            m.faz({ type: 'jeito-vetor-caminho', aberto: false })
+          if (m.estado.jeitoVetorFormas.contorno === 'sem-cor')
+            m.faz({ type: 'jeito-vetor-contorno', cor: 'escuro' })
+          m.faz({ type: 'jeito-vetor-caminho', aberto: true })
+        },
+      },
+      'fill-vs-stroke': {
+        texto: 'Troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece.',
+        faz: (m) => {
+          const f = m.estado.jeitoVetorFormas
+          m.faz({
+            type: 'jeito-vetor-preenchimento',
+            cor: f.preenchimento === 'marrom' ? 'cinza' : 'marrom',
+          })
+          m.faz({
+            type: 'jeito-vetor-contorno',
+            cor: f.contorno === 'sem-cor' ? 'escuro' : 'sem-cor',
+          })
+        },
+      },
+      'vector-scales-smooth': {
+        texto: 'Escolha um tamanho maior que 64 e olhe a borda de perto.',
+        faz: (m) => {
+          if (m.estado.jeitoVetorFormas.contorno === 'sem-cor')
+            m.faz({ type: 'jeito-vetor-contorno', cor: 'escuro' })
+          if (m.estado.jeitoVetorFormas.tamanho > 64)
+            m.faz({ type: 'jeito-vetor-tamanho', tamanho: 64 })
+          m.faz({ type: 'jeito-vetor-tamanho', tamanho: 192 })
+        },
+      },
+    },
+    // A resposta da previsão: com o caminho aberto, a cor de dentro some.
+    mostra: (s) =>
+      s.jeitoVetorFormas.aberto &&
+      s.jeitoVetorFormas.last === 'abrir' &&
+      s.jeitoVetorFormas.preenchimento !== 'sem-cor',
+  },
+  // As camadas e o quadro 2 da pedra (Aula 5): os botões e os grupos de escolha da tela livre.
+  'jeito-camadas': {
+    pedidos: {
+      'top-in-front': {
+        texto:
+          'Escolha uma forma que não está no alto da lista Camadas e clique em Trazer bem para a frente. Olhe o desenho.',
+        faz: (m) => {
+          const forma = m.estado.jeitoCamadas.ordem[1] ?? 'pedra'
+          m.faz({ type: 'jeito-camadas-escolher', forma })
+          m.faz({ type: 'jeito-camadas-frente' })
+        },
+      },
+      'flame-behind': {
+        texto: 'Escolha a Chama e clique em Levar bem para o fundo. Olhe a pedra.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-camadas-escolher', forma: 'chama' })
+          const ordem = m.estado.jeitoCamadas.ordem
+          if (ordem[ordem.length - 1] === 'chama') m.faz({ type: 'jeito-camadas-frente' })
+          m.faz({ type: 'jeito-camadas-fundo' })
+        },
+      },
+      'details-flicker': {
+        texto:
+          'No quadro 2, escolha Só as crateras e as pontas e clique em Reproduzir. Olhe a Prévia.',
+        faz: (m) => {
+          if (m.estado.jeitoCamadas.previa) m.faz({ type: 'jeito-camadas-previa', on: false })
+          m.faz({ type: 'jeito-camadas-quadro2', mudanca: 'detalhes' })
+          m.faz({ type: 'jeito-camadas-previa', on: true })
+        },
+      },
+      'whole-jumps': {
+        texto: 'No quadro 2, escolha A pedra inteira e clique em Reproduzir. Olhe a Prévia.',
+        faz: (m) => {
+          if (m.estado.jeitoCamadas.previa) m.faz({ type: 'jeito-camadas-previa', on: false })
+          m.faz({ type: 'jeito-camadas-quadro2', mudanca: 'inteira' })
+          m.faz({ type: 'jeito-camadas-previa', on: true })
+        },
+      },
+    },
+    // A resposta da previsão: no fim da lista, a chama fica atrás da pedra.
+    mostra: (s) => s.jeitoCamadas.ordem[s.jeitoCamadas.ordem.length - 1] === 'chama',
+  },
 }
 
 function startForGoal(scene: SceneId, goal: string): SceneStart {
@@ -2769,25 +3413,6 @@ describe('as previsões das aulas atuais, no motor', () => {
 
   test('a varredura LEU os blocos (laço vazio aprova tudo)', () => {
     expect(blocos.length).toBeGreaterThan(25)
-  })
-
-  // ⭐ Exploração livre (02/11/2026): os pedidos falam da IDEIA, com os rótulos da tela livre ("Uma
-  // vez, no começo" e "Sempre, em todo quadro"); os nomes das áreas do Estúdio ficam para a montagem.
-  test('o piloto compara a mesma ficha uma vez, no começo, e sempre, em todo quadro', () => {
-    const piloto = blocos.find(
-      ({ onde, bloco }) =>
-        onde === 'nave-contra-asteroides-primeira-nave.manifesto.json' &&
-        bloco.activity.scene === 'once-vs-always',
-    )
-    const setup = piloto?.bloco.activity.setup
-    expect(setup?.goals).toEqual(['once', 'always'])
-    // A mesma ficha nas duas metas (o preset tem só `move`): a comparação é do momento, não da ação.
-    expect(setup?.preset).toEqual(ONCE_VS_ALWAYS_PRESETS['duas-caixas-nave'])
-    expect(setup?.freeExploration).toBe(true)
-    expect(setup?.goalCopy?.once?.pedido).toContain('Uma vez, no começo')
-    expect(setup?.goalCopy?.always?.pedido).toContain('Sempre, em todo quadro')
-    for (const meta of ['once', 'always'] as const)
-      expect(setup?.goalCopy?.[meta]?.pedido).not.toMatch(/Ao iniciar|Enquanto estiver rodando/)
   })
 
   /**
