@@ -15,7 +15,6 @@ import {
   type MoradaVector,
   moradaFileUrl,
   moradaInstanceWorld,
-  moradaPlaceTarget,
   moradaRemove,
 } from '@sistemazero/avatar-quarto/morada/catalog'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -44,6 +43,7 @@ import {
   apoiarNoEncaixe,
   apoiosDaPeca,
   BANDEJA_POR_VEZ,
+  colocarPecaAtual,
   comAltura,
   descerParaOChao,
   entraNosMoveis,
@@ -218,11 +218,12 @@ export function CasaMorada() {
     const current = state.house
     const room = current?.rooms.find((r) => r.id === roomId)
     if (!current || !room || !pieceId) return null
-    const result = moradaPlaceTarget(current, pieceId, at, {
+    const result = colocarPecaAtual(current, pieceId, at, {
       rotation,
       roomId: room.id,
-      ...(moving ? { base: moving.base } : {}),
+      ...(moving ? { movingId: moving.base.id } : {}),
     })
+    if (!result) return null
     const world = result.instance.parentId
       ? moradaInstanceWorld(applyMoradaPlacement(current, result), result.instance.id)
       : null
@@ -289,6 +290,13 @@ export function CasaMorada() {
     setTarget(null)
     setPendingBehavior(undefined)
   }
+  function choosePiece(id: string, behavior?: string) {
+    dropHand()
+    setPieceId(id)
+    setPendingBehavior(behavior)
+    setSelection(null)
+    setNotice('')
+  }
   dropHandRef.current = () => {
     if (!pieceId && !moving) return false
     dropHand()
@@ -312,8 +320,13 @@ export function CasaMorada() {
       pendingBehavior && !moving
         ? { ...result.instance, behavior: pendingBehavior }
         : result.instance
+    const currentInstance = moving
+      ? house.instances.find((i) => i.id === moving.base.id)
+      : undefined
     const same =
-      moving && JSON.stringify(moving.base) === JSON.stringify(instance) && !result.replace
+      currentInstance &&
+      JSON.stringify(currentInstance) === JSON.stringify(instance) &&
+      !result.replace
     if (same || store.getState().edit(applyMoradaPlacement(house, { ...result, instance }))) {
       setNotice('')
       setSelection(instance.id)
@@ -606,8 +619,8 @@ export function CasaMorada() {
                       onChange={(e) => {
                         setRoomId(e.target.value)
                         setHeight(0)
-                        setMoving(null)
-                        setTarget(null)
+                        if (moving) dropHand()
+                        else setTarget(null)
                       }}
                     >
                       <option value="">Quintal</option>
@@ -648,9 +661,7 @@ export function CasaMorada() {
                       className="arq-botao"
                       key={id}
                       onClick={() => {
-                        setPieceId(piece)
-                        setPendingBehavior(`objeto:${id}`)
-                        setSelection(null)
+                        choosePiece(piece, `objeto:${id}`)
                       }}
                     >
                       {CATALOGO_DE_OBJETOS[id as ObjetoDaCasa].molde.nome}
@@ -683,17 +694,13 @@ export function CasaMorada() {
                     aria-label={piece.label}
                     title={piece.label}
                     onClick={() => {
-                      setPieceId(piece.id)
-                      setMoving(null)
-                      setTarget(null)
-                      setNotice('')
                       // A peça de um projeto conquistado já entra com a função (a geladeira).
-                      setPendingBehavior(
+                      choosePiece(
+                        piece.id,
                         tool === 'objeto'
                           ? funcaoDaPeca(piece.id, MORADA_FUNCTION, projects, house)
                           : undefined,
                       )
-                      setSelection(null)
                     }}
                   >
                     <img src={moradaFileUrl(piece.thumb)} alt="" loading="lazy" />
@@ -714,7 +721,13 @@ export function CasaMorada() {
                 <button
                   type="button"
                   className="arq-botao"
-                  onClick={() => setRotation((v) => (v + Math.PI / 2) % (Math.PI * 2))}
+                  onClick={() => {
+                    if (moving && selected?.id === moving.base.id)
+                      updateSelected({
+                        rotation: (selected.rotation + Math.PI / 2) % (Math.PI * 2),
+                      })
+                    else setRotation((v) => (v + Math.PI / 2) % (Math.PI * 2))
+                  }}
                 >
                   Girar próxima peça
                 </button>

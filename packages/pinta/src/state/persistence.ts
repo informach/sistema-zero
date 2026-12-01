@@ -18,6 +18,7 @@ import {
 } from '@sistemazero/core/creations'
 import type { PintaCausalIntent, PintaCausalResult } from '@sistemazero/core/creations/pinta-causal'
 import { createStore, getMany, keys } from 'idb-keyval'
+import { readPintaLessonDocument } from '../assets/lesson'
 import { pintaValuesEqual } from '../core/assetEquality'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
 import {
@@ -45,12 +46,14 @@ import {
 import { sceneMapClosure } from '../core/sceneMapClosure'
 import { assetFromJson, assetToJson } from '../export/assetJson'
 import { GalleryBackupSizeCache, MAX_BACKUP_FILE_BYTES } from '../export/projectJson'
+import { pintaWorkshopAssetToJson } from '../export/workshopDocument'
 import {
   type AssetRecordSelection,
   withAssetTransaction,
   withPhysicalAssetUpdate,
 } from './assetAuthorityDb'
 import type { PintaEditorWriteContext } from './editorStore'
+import { createPintaLessonLocalPort, type PintaLessonLocalPort } from './lessonDocumentPersistence'
 import {
   applyAssetTransitions,
   checkLocalBudget,
@@ -431,6 +434,8 @@ export function runSerializedWrite<Result>(
  * do disco mudou (a galeria relê, coalescido).
  */
 export interface PintaPersistence<Asset extends PintaWorkshopAsset = PintaAsset> {
+  /** Explicit root and complete capture for a block's isolated storage authority. */
+  readonly lessonDocument?: PintaLessonLocalPort<Asset>
   readonly workshopReader?: true
   /** Native authoring ceiling of this authority; reading may admit newer documents. */
   readonly nativeWriterVersion?: number
@@ -643,9 +648,11 @@ const legacyPersistenceFormat: LocalPersistenceFormat<PintaAsset> = {
 }
 
 export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
-  options: { namespace?: string; guardCausalWrites?: boolean },
+  options: { namespace?: string; guardCausalWrites?: boolean; lessonDocument?: true },
   format: LocalPersistenceFormat<Asset>,
 ): PintaPersistence<Asset> & { causal: PintaCausalLocalPort<Asset> } {
+  if (options.lessonDocument && !options.namespace)
+    throw new PintaLocalStorageError('O desenho da aula precisa de um armazenamento próprio.')
   const {
     resolveLocalRecords,
     selectLocalAssetRecords,
@@ -1122,7 +1129,10 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
     )
     if (snapshot.forks.size) throw new PintaLocalConflictError(snapshot.forks)
   }
-  const persistAssetsForStore = async (assets: readonly Asset[]): Promise<void> => {
+  const persistAssetsForStore = async (
+    assets: readonly Asset[],
+    context?: PintaEditorWriteContext,
+  ): Promise<void> => {
     if (assets.length === 0) return
     // O carimbo `schema` é recalculado a cada gravação. O editor muda o mapa em memória sem
     // mexer nele, e é o carimbo NO DISCO que faz outra aba com código mais antigo recusar o
@@ -1138,6 +1148,7 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
     // sprite-only path is retained only in galleries without protected documents.
     if (
       !legacyChanged ||
+      context?.resources.length ||
       changed.some(
         (a) =>
           a.kind === 'tilemap' ||
@@ -1152,7 +1163,14 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
       await runSerializedWrite(storeHandle, async () => {
         const snapshot = await transaction((records) => {
           checkUnowned(records, changedIds)
-          return writeLocalRecords(records, changed, observed, dbName, retainedCausalBytes(records))
+          return writeLocalRecords(
+            records,
+            changed,
+            observed,
+            dbName,
+            retainedCausalBytes(records),
+            context?.resources,
+          )
         }, withCausalState())
         finishProtectedWrite(snapshot, assets, changed)
       })
@@ -1207,7 +1225,14 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
               checkUnowned(records, changedIds)
               const usage = retainedCausalBytes(records)
               if (needsAuthority)
-                return writeLocalRecords(records, changed, observed, dbName, usage)
+                return writeLocalRecords(
+                  records,
+                  changed,
+                  observed,
+                  dbName,
+                  usage,
+                  context?.resources,
+                )
               const combined = projectedBytes + (usage?.after ?? 0)
               if (
                 combined > MAX_BACKUP_FILE_BYTES &&
@@ -1252,9 +1277,55 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
   }
   // Liga o canal entre abas deste banco (recebe os ids que outra aba gravou/apagou).
   crossTabChannelFor(storeHandle, dbName)
+  const lessonDocument = options.lessonDocument
+    ? createPintaLessonLocalPort<Asset>({
+        async decodeDocument(json) {
+          const parsed = await readPintaLessonDocument(json)
+          if (!parsed.ok)
+            throw new PintaLocalStorageError(
+              'O documento da aula é incompatível ou está incompleto.',
+            )
+          const assets: Asset[] = []
+          for (const asset of parsed.assets) {
+            const encoded = pintaWorkshopAssetToJson(asset)
+            const admitted = encoded ? format.decodeCandidate(encoded) : null
+            if (!admitted || !pintaValuesEqual(admitted, asset))
+              throw new PintaLocalStorageError(
+                'Atualize a página para abrir o documento inteiro desta aula.',
+              )
+            assets.push(admitted)
+          }
+          return { rootId: parsed.root.id, assets }
+        },
+        transact: (plan) =>
+          runSerializedWrite(storeHandle, async () => {
+            const result = await transaction((records) => {
+              if (readLocalCausalState(records).protocolKnown)
+                throw new PintaLocalStorageError(
+                  'Não consegui separar o desenho desta aula. Seus dados foram mantidos.',
+                )
+              return plan(records, resolveLocalRecords(records))
+            })
+            accept(result.snapshot, result.changedIds.length ? result.changedIds : undefined)
+            const changed = [
+              ...new Set([
+                ...result.changedIds,
+                ...result.snapshot.recovered.map((asset) => asset.id),
+              ]),
+            ]
+            if (changed.length) {
+              if (backupSizeCache.seeded) backupSizeCache.invalidate(changed)
+              notifyOtherTabs(storeHandle, dbName, changed)
+            }
+            return result.value
+          }),
+        apply: (records, transitions) => applyAssetTransitions(records, transitions, true),
+      })
+    : undefined
   return {
     causal,
-    persistAsset: (asset) => persistAssetsForStore([asset]),
+    ...(lessonDocument ? { lessonDocument } : {}),
+    persistAsset: (asset, context) => persistAssetsForStore([asset], context),
     persistAssets: persistAssetsForStore,
     deleteAsset: (id, base) =>
       runSerializedWrite(storeHandle, async () => {

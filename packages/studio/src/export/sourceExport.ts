@@ -84,7 +84,7 @@ export async function buildSourceFiles(
     const captured = copyStudioProjectJson(project)
     const runtimeCatalog = captureSourceExportCatalog(options.runtimeCatalog)
     const { buildPythonSourceFiles } = await import('./pythonSource')
-    return buildPythonSourceFiles(captured, runtimeCatalog)
+    return buildPythonSourceFiles(captured, runtimeCatalog, { signal: options.signal })
   }
   const isPro = project.kind === 'pro' && !!project.tree
   const warnings: string[] = []

@@ -3,6 +3,11 @@ import {
   isContentFingerprint,
   PINTA_INVENTORY_READER_VERSION,
 } from '@sistemazero/core/creations'
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
+import {
+  PINTA_LESSON_STORAGE_PROTOCOL,
+  pintaLessonDraftSealedKey,
+} from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   type PintaPaletteBase,
   type PintaPaletteCommitProof,
@@ -86,6 +91,7 @@ export type CreationPartTicket = CreationPartRef & { storageKey: string }
 
 /** O que o `reserve` devolve ao BFF: a revisão, a chave que ele vai assinar e as partes FALTANTES. */
 export interface CreationUploadTicket {
+  pintaLessonStorage?: typeof PINTA_LESSON_STORAGE_PROTOCOL
   revision: number
   /** Native format validated and reserved, independent of the upload revision. */
   formatVersion: number
@@ -116,6 +122,7 @@ export interface CreationCommitOutcome {
 }
 
 export interface CreationDownloadTicket {
+  pintaLessonStorage?: typeof PINTA_LESSON_STORAGE_PROTOCOL
   storageKey: string
   revision: number
   bytes: number
@@ -315,16 +322,24 @@ export class ReserveCreationUploadService {
     const reader = input.maxReadFormatVersion
     if (
       reader !== undefined &&
-      (input.tool !== 'pinta' ||
+      ((input.tool !== 'pinta' && input.tool !== 'lesson-pinta') ||
         !Number.isInteger(reader) ||
         reader < 1 ||
-        reader > PINTA_INVENTORY_READER_VERSION ||
+        reader > (input.tool === 'lesson-pinta' ? 8 : PINTA_INVENTORY_READER_VERSION) ||
         reader < formatVersion)
     ) {
       throw new ValidationError(
         'A capacidade de leitura declarada não é compatível com este formato',
       )
     }
+    if (
+      input.tool === 'lesson-pinta' &&
+      formatVersion >= 8 &&
+      (formatVersion !== 8 || reader !== 8 || !input.fingerprint || (input.parts?.length ?? 0) > 0)
+    )
+      throw new ValidationError(
+        'O desenho completo precisa de impressão, leitor compatível e arquivo único.',
+      )
     if (isStudioFormatTool(input.tool) && formatVersion < STUDIO_PROJECT_FORMAT_VERSION)
       throw new CreationClientOutdatedError(STUDIO_PROJECT_FORMAT_VERSION)
     if (isStudioFormatTool(input.tool) && formatVersion > STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION)
@@ -441,6 +456,9 @@ export class ReserveCreationUploadService {
         ? {}
         : { inventoryFloor: reservation.inventoryFloor }),
       formatVersion,
+      ...(input.tool === 'lesson-pinta' && formatVersion === 8
+        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
+        : {}),
       ...(reader === undefined ? {} : { maxReadFormatVersion: reader }),
       storageKey: studioTicket
         ? studioSealedBlobKey(studioTicket.scope, studioTicket.nonce, 'upload')
@@ -498,6 +516,7 @@ export class CommitCreationUploadService {
     verifiedFormatVersion?: number
     paletteProof?: PintaPaletteCommitProof & { accountId: string }
     studioProof?: StudioSealedCommitProof
+    pintaLessonProof?: PintaLessonDraftSealProof
   }): Promise<CreationCommitOutcome> {
     if (!Number.isInteger(input.revision) || input.revision <= 0) {
       throw new ValidationError('Revisão inválida')
@@ -529,13 +548,20 @@ export class CommitCreationUploadService {
       tool: input.tool,
       itemId: input.itemId,
       revision: input.revision,
-      storageRef: creationStorageKey(
-        input.userId,
-        input.tool,
-        input.itemId,
-        input.revision,
-        this.creations.audience ?? 'kids',
-      ),
+      storageRef: input.pintaLessonProof
+        ? pintaLessonDraftSealedKey(
+            input.userId,
+            input.itemId,
+            input.revision,
+            this.creations.audience ?? 'kids',
+          )
+        : creationStorageKey(
+            input.userId,
+            input.tool,
+            input.itemId,
+            input.revision,
+            this.creations.audience ?? 'kids',
+          ),
       ...(uploadedParts.length > 0 ? { uploadedParts } : {}),
       ...(input.verifiedPartHashes ? { verifiedPartHashes: input.verifiedPartHashes } : {}),
       ...(input.verifiedFormatVersion !== undefined
@@ -543,6 +569,7 @@ export class CommitCreationUploadService {
         : {}),
       ...(input.paletteProof ? { paletteProof: input.paletteProof } : {}),
       ...(input.studioProof ? { studioProof: input.studioProof } : {}),
+      ...(input.pintaLessonProof ? { pintaLessonProof: input.pintaLessonProof } : {}),
       now: this.clock(),
       limits: {
         maxItemBytes: CREATION_LIMITS.maxItemBytes,
@@ -551,6 +578,8 @@ export class CommitCreationUploadService {
       },
     })
     if (!result.ok) {
+      if (result.reason === 'account-deleting')
+        throw new AccessDeniedError('A conta está em exclusão.')
       if (result.reason === 'client-outdated') {
         throw new CreationClientOutdatedError(result.requiredVersion)
       }
@@ -620,6 +649,18 @@ export class GetCreationDownloadService {
       }
     }
     return {
+      ...(tool === 'lesson-pinta' &&
+      record.formatVersion === 8 &&
+      record.parts.length === 0 &&
+      record.storageRef ===
+        pintaLessonDraftSealedKey(
+          userId,
+          itemId,
+          record.revision,
+          this.creations.audience ?? 'kids',
+        )
+        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
+        : {}),
       storageKey: record.storageRef,
       revision: record.revision,
       bytes: record.bytes,

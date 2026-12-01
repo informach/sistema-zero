@@ -25,7 +25,10 @@ import {
   type LearningManifest,
   manifestoParaDestino,
 } from '@sistemazero/core/learning'
+import { z } from 'zod'
+import { importedLearningId } from '../../src/domain/learning/learning-import'
 import { changeDraft, publishDraft, readDraft } from '../draft-authoring-helpers'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
 import { buildApp, seedSampleCourse } from '../helpers'
 
 const aulaSlug = (n: number) => `aula-${String(n).padStart(2, '0')}`
@@ -112,7 +115,8 @@ function legado(n: number, novo: LearningManifest): unknown {
 for (const audience of ['kids', 'adult'] as const)
   describe(`O Jogo do Meu Jeito ${audience}: as oito aulas pela importação`, () => {
     test('importa, publica em ordem (a 6 antes da 3 é recusada), reimporta e retira o antigo', async () => {
-      const env = buildApp({ requireAdmin: true })
+      const models = createPintaModelAuthoringFixture()
+      const env = buildApp({ requireAdmin: true, pintaLessonModelSource: models.source })
       const slug = `o-jogo-do-meu-jeito${audience === 'adult' ? '-adulto' : ''}`
       const course = seedSampleCourse(env.courses, slug, 'published', audience)
       // O seed reserva duas aulas; as outras seis são criadas no mesmo módulo, como no Admin.
@@ -151,6 +155,42 @@ for (const audience of ['kids', 'adult'] as const)
           }),
         )
       async function importar(n: number, document: unknown) {
+        if (isLearningManifest(document)) {
+          const targetResponse = await request(n, 'import-preview', { document, mode: 'preserve' })
+          expect(targetResponse.status).toBe(200)
+          const targets = z
+            .object({
+              sections: z.array(
+                z.object({
+                  id: z.string(),
+                  workspaceBlockId: z.string().nullable(),
+                }),
+              ),
+            })
+            .parse(await targetResponse.json())
+          for (const block of document.blocks) {
+            if (!('content' in block) || block.content.kind !== 'pinta' || block.content.gallery)
+              continue
+            const workspace = document.sections.find(
+              (section) => section.workspaceKey === block.key,
+            )
+            const sectionId = workspace
+              ? importedLearningId(lessonOf(n), 'section', workspace.key)
+              : null
+            const blockId = targets.sections.find(
+              (section) => section.id === sectionId,
+            )?.workspaceBlockId
+            if (!blockId) throw new Error('A prévia precisa informar o ID preservado da oficina.')
+            const attached = await models.publish(
+              env.app,
+              lessonOf(n),
+              { content: block.content, draftOnly: true },
+              {},
+              blockId,
+            )
+            expect(attached.status, await attached.clone().text()).toBe(200)
+          }
+        }
         const preview = await request(n, 'import-preview', { document, mode: 'preserve' })
         const proposal = (await preview.json()) as { fingerprint: string }
         expect(preview.status, `${aulaSlug(n)}: ${JSON.stringify(proposal)}`).toBe(200)

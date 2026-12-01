@@ -1,4 +1,4 @@
-import { isGallerySubmission } from '@sistemazero/core/learning'
+import { isLessonCopySnapshot, isPintaLessonDelivery } from '@sistemazero/core/learning'
 import { and, eq, gt, inArray, isNull, sql } from 'drizzle-orm'
 import { gallerySubmissionReceipt } from '../../../domain/learning/gallery-receipt'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
@@ -57,10 +57,12 @@ export async function writeStudioSubmission(
     )
     .limit(1)
 
+  if (isPintaLessonDelivery(rows[0]?.project) && !isPintaLessonDelivery(submission.project))
+    throw new LearningConflictError()
   if (options?.galleryRequestId) {
     const latest = rows[0],
       current = latest?.project
-    if (latest && isGallerySubmission(current) && current.requestId === options.galleryRequestId)
+    if (latest && isLessonCopySnapshot(current) && current.requestId === options.galleryRequestId)
       return { duplicateGallery: true as const, receipt: gallerySubmissionReceipt(latest) }
     const [alreadySubmitted] = await tx
       .select({ id: lessonEvidence.id })
@@ -77,7 +79,7 @@ export async function writeStudioSubmission(
   }
   // The same owner lock fences cleanup. Retain the exact registered generation
   // in this transaction, so an uncertain response cannot lose its accepted files.
-  if (isGallerySubmission(submission.project) && submission.project.copyGeneration) {
+  if (isLessonCopySnapshot(submission.project) && submission.project.copyGeneration) {
     const now = clock()
     const retained = await tx
       .update(galleryCopyAttempts)

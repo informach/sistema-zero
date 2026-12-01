@@ -1,0 +1,148 @@
+{
+  "at": "2026-11-30T21:23:00.664Z",
+  "state": "CODE_PRODUCTION_COMPLETE",
+  "source": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+  "kids": {
+    "at": "2026-11-30T21:20:49.653Z",
+    "origin": "https://kids.sistemazero.com.br",
+    "results": [
+      {
+        "key": "invalidModel",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "newCertificateFields": false,
+        "cacheControl": "private, no-store",
+        "contentType": "application/json"
+      },
+      {
+        "key": "missingModel",
+        "status": 404,
+        "errorCode": "LESSON_NOT_FOUND",
+        "newCertificateFields": false,
+        "cacheControl": "private, no-store",
+        "contentType": "application/json"
+      },
+      {
+        "key": "invalidCertificate",
+        "status": 200,
+        "valid": false,
+        "newCertificateFields": true,
+        "workloadHours": null,
+        "instructor": null,
+        "cacheControl": null,
+        "contentType": "application/json"
+      },
+      {
+        "key": "missingCertificate",
+        "status": 200,
+        "valid": false,
+        "newCertificateFields": true,
+        "workloadHours": null,
+        "instructor": null,
+        "cacheControl": null,
+        "contentType": "application/json"
+      }
+    ],
+    "heads": [
+      {
+        "path": "jogo-e/df3a787f52860819effaa88ae8ee7998d4142a88c0cdbe4884981ded3a323af6.json",
+        "status": 404
+      },
+      {
+        "path": "mundo-2km/61718a3ffdfbf35cf508cf1521e849b1abbbb618f743a964b982a901108edc9c.json",
+        "status": 404
+      },
+      {
+        "path": "medida-mundos/fe7d6802324ebf0ce6e929951434d0df1664f8d9cc924e1cb2cc4b18bb409a88.json",
+        "status": 404
+      }
+    ],
+    "gamification": {
+      "status": 200,
+      "level": {
+        "slug": "coder",
+        "next": "hacker",
+        "remaining": {
+          "any": 4,
+          "primeiros-passos-2d": 0,
+          "iniciante-2d": 0,
+          "iniciante-3d": 0,
+          "intermediario-2d": 0,
+          "intermediario-3d": 0,
+          "avancado-2d": 0,
+          "avancado-3d": 0
+        }
+      }
+    },
+    "mutations": false,
+    "bodiesOfExamplesDownloaded": false
+  },
+  "community": {
+    "at": "2026-11-30T21:21:20.902Z",
+    "origin": "https://comunidade.sistemazero.com.br",
+    "results": [
+      {
+        "key": "invalidModel",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "newCertificateFields": false,
+        "cacheControl": "private, no-store",
+        "contentType": "application/json"
+      },
+      {
+        "key": "missingModel",
+        "status": 404,
+        "errorCode": "LESSON_NOT_FOUND",
+        "newCertificateFields": false,
+        "cacheControl": "private, no-store",
+        "contentType": "application/json"
+      },
+      {
+        "key": "invalidCertificate",
+        "status": 200,
+        "valid": false,
+        "newCertificateFields": true,
+        "workloadHours": null,
+        "instructor": null,
+        "cacheControl": null,
+        "contentType": "application/json"
+      },
+      {
+        "key": "missingCertificate",
+        "status": 200,
+        "valid": false,
+        "newCertificateFields": true,
+        "workloadHours": null,
+        "instructor": null,
+        "cacheControl": null,
+        "contentType": "application/json"
+      }
+    ],
+    "heads": [
+      {
+        "path": "jogo-e/df3a787f52860819effaa88ae8ee7998d4142a88c0cdbe4884981ded3a323af6.json",
+        "status": 200
+      },
+      {
+        "path": "mundo-2km/61718a3ffdfbf35cf508cf1521e849b1abbbb618f743a964b982a901108edc9c.json",
+        "status": 200
+      },
+      {
+        "path": "medida-mundos/fe7d6802324ebf0ce6e929951434d0df1664f8d9cc924e1cb2cc4b18bb409a88.json",
+        "status": 200
+      }
+    ],
+    "mutations": false,
+    "bodiesOfExamplesDownloaded": false
+  },
+  "ordinaryProfileEvidence": {
+    "gamification200": true,
+    "level": "coder",
+    "teamLabelVisible": false,
+    "staffPreviewProperty": "Not part of gamification DTO; no false API claim.",
+    "restrictedExamplesDenied": true
+  },
+  "mode": "Read-only light checks; heavy tests and PDF rendering on GitHub; no example bodies, real lesson creation or progress changes.",
+  "adminRun": 46515498240,
+  "allSixNewDeploymentsHealthyAndPredecessorsRemoved": true
+}

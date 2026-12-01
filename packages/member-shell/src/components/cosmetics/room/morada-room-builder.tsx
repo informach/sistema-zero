@@ -73,15 +73,19 @@ import { SONS, sonsLigados } from '../../../lib/scene-sons'
 import { KidsMascot } from '../presentation'
 import { adultPrice, adultUnlock } from '../skin'
 import {
+  completeMoradaPlacement,
+  currentMoradaPlacement,
   hiddenFromKidsShop,
   isSmallMoradaPiece,
   MORADA_SHOP_FILTERS,
+  type MoradaPlacementSession,
   type MoradaShopFilter,
   matchesMoradaShopFilter,
   moradaDropHint,
   moradaFitsRoom,
   moradaHeightAdjustable,
   moradaSurfaceOptions,
+  moradaTrophyInstance,
   nextRoomGuideStep,
   nextTrophyPlacement,
   ROOM_GUIDE_TEXT,
@@ -144,23 +148,12 @@ export function MoradaRoomBuilder({
    * ponteiro como fantasma e só entra na casa com o clique num lugar que serve; o desfazer guarda
    * a casa antes de cada gesto.
    */
-  const [placing, setPlacing] = useState<{
-    pieceId: string
-    rotation: number
-    base: MoradaInstance
-    moving: boolean
-    /** Cada peça em andamento é uma sessão: só o primeiro clique que serve dela vale. */
-    session: number
-    /** Veio de apertar e arrastar a peça (01/12/2026): soltar põe ou desiste. */
-    drag?: boolean
-  } | null>(null)
+  const [placing, setPlacing] = useState<MoradaPlacementSession | null>(null)
   const sessions = useRef(0)
   /** Onde o ponteiro está: o chão, a superfície de um móvel ou a face de uma parede. */
   const [target, setTarget] = useState<MoradaTarget | null>(null)
   /** O pulinho da peça que acabou de pousar. */
   const [bounce, setBounce] = useState<{ id: string; n: number } | null>(null)
-  /** O troféu que espera a vitrine (sem vitrine no quarto, ela vem primeiro). */
-  const [pendingTrophy, setPendingTrophy] = useState<string | null>(null)
   /** O motivo de um arraste que não deu, perto do ponteiro. */
   const [dropNotice, setDropNotice] = useState<{ text: string; x: number; y: number } | null>(null)
   const [shopFilter, setShopFilter] = useState<MoradaShopFilter>('todos')
@@ -269,7 +262,13 @@ export function MoradaRoomBuilder({
       }
     return { kind: 'floor', point: [x, z] }
   }
-  const startPlacing = (pieceId: string, base?: MoradaInstance, moving = false, drag = false) => {
+  const startPlacing = (
+    pieceId: string,
+    base?: MoradaInstance,
+    moving = false,
+    drag = false,
+    trophyAfterShelf?: string,
+  ) => {
     if (!draft || locked) return
     const instance: MoradaInstance = base ?? {
       id: crypto.randomUUID(),
@@ -286,6 +285,7 @@ export function MoradaRoomBuilder({
       moving,
       session: sessions.current,
       drag,
+      trophyAfterShelf,
     })
     setTarget(base ? targetOf(draft, base) : null)
     setStackPicker(false)
@@ -293,13 +293,7 @@ export function MoradaRoomBuilder({
     if (!adult) markGuide(1)
   }
   const placement = useMemo(
-    () =>
-      placing && draft && target
-        ? moradaPlaceTarget(draft, placing.pieceId, target, {
-            rotation: placing.rotation,
-            base: placing.base,
-          })
-        : null,
+    () => (placing && draft && target ? currentMoradaPlacement(draft, placing, target) : null),
     [placing, draft, target],
   )
   /**
@@ -329,23 +323,19 @@ export function MoradaRoomBuilder({
   }
   const confirmPlacement = (at?: MoradaTarget) => {
     if (!placing || !draft || usedSession.current === placing.session) return
-    const result = at
-      ? moradaPlaceTarget(draft, placing.pieceId, at, {
-          rotation: placing.rotation,
-          base: placing.base,
-        })
-      : placement
+    const result = at ? currentMoradaPlacement(draft, placing, at) : placement
     if (!result) return
     if (!result.valid) {
       editor.setMessage(result.reason ?? 'Aqui não dá.')
       return
     }
     usedSession.current = placing.session
-    const next = applyMoradaPlacement(draft, result)
+    const completed = completeMoradaPlacement(draft, result, placing.trophyAfterShelf)
+    const next = completed.house
     commit(() => next)
-    setSelectedId(result.instance.id)
+    setSelectedId(completed.selected.id)
     const piece = MORADA_CATALOG.pieces[placing.pieceId]
-    landed(result.instance, next, placing.drag)
+    landed(completed.selected, next, placing.drag)
     // Parede, janela e piso continuam na mão (como no The Sims); móvel e peça movida soltam.
     if (piece?.kind === 'construction' && !placing.moving) {
       sessions.current += 1
@@ -355,18 +345,6 @@ export function MoradaRoomBuilder({
         session: sessions.current,
       })
     } else setPlacing(null)
-    // A vitrine que veio primeiro: o troféu que esperava vai direto para ela.
-    if (placing.pieceId === MORADA_TROPHY_SHELF && pendingTrophy) {
-      const trophy = pendingTrophy
-      setPendingTrophy(null)
-      const spot = nextTrophyPlacement(next, trophy)
-      if (spot.kind === 'shelf') {
-        const withTrophy = applyMoradaPlacement(next, spot.placement)
-        commit(() => withTrophy)
-        setSelectedId(spot.placement.instance.id)
-        landed(spot.placement.instance, withTrophy)
-      }
-    }
   }
   /**
    * O arraste (01/12/2026): apertar numa peça e passar de 6 px abre a mesma sessão do "Mover";
@@ -460,8 +438,7 @@ export function MoradaRoomBuilder({
       owned.has(MORADA_TROPHY_SHELF) &&
       !draft.instances.some((i) => i.pieceId === MORADA_TROPHY_SHELF)
     ) {
-      setPendingTrophy(piece.id)
-      startPlacing(MORADA_TROPHY_SHELF)
+      startPlacing(MORADA_TROPHY_SHELF, undefined, false, false, piece.id)
       editor.setMessage('Primeiro, a vitrine. Depois o troféu vai direto para ela.')
       return
     }
@@ -548,7 +525,7 @@ export function MoradaRoomBuilder({
   /** A altura da peça de parede ou de teto, em passos de 10 cm (01/12/2026). */
   const changeHeight = (delta: number) => {
     if (!selected || !draft || locked) return
-    if (!moradaHeightAdjustable(MORADA_CATALOG.pieces[selected.pieceId])) return
+    if (!moradaHeightAdjustable(MORADA_CATALOG.pieces[selected.pieceId], selected)) return
     const next = withMoradaHeight(draft, selected, selected.position[1] + delta)
     if (next.position[1] === selected.position[1]) return
     commit(
@@ -634,7 +611,6 @@ export function MoradaRoomBuilder({
         R: rotate,
         Escape: () => {
           setPlacing(null)
-          setPendingTrophy(null)
         },
         Enter: () => confirmPlacement(),
       }
@@ -776,7 +752,7 @@ export function MoradaRoomBuilder({
         className="flex min-w-0 flex-col items-center gap-1 rounded-2xl border-2 border-border p-2 text-xs transition-colors hover:border-primary disabled:opacity-60"
         onClick={() => {
           if (inRoom) {
-            const placed = draft?.instances.find((i) => i.pieceId === piece.id)
+            const placed = draft ? moradaTrophyInstance(draft, piece.id) : undefined
             if (placed) select(placed)
             return
           }
@@ -1075,7 +1051,7 @@ export function MoradaRoomBuilder({
       </button>
       {adult ? null : (
         <>
-          {moradaHeightAdjustable(selectedPiece) ? (
+          {moradaHeightAdjustable(selectedPiece, selected) ? (
             <>
               <button
                 type="button"

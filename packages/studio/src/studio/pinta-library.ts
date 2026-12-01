@@ -37,6 +37,8 @@ export interface StudioPintaDrawingSummary {
   projectName?: string
   /** PNG ou SVG dataUrl pequeno; null → a UI mostra o emoji do tipo. */
   thumbDataUrl: string | null
+  /** Native world requires the complete-scene importer, not a flat image selection. */
+  regionalWorld?: true
   /** Optional, explicitly requested facts for selecting a portable Python image. */
   imageSelection?: PintaImageSelectionSummary
 }
@@ -84,6 +86,7 @@ export type StudioPintaImportResult =
 
 /** Um desenho copiado de fora (um jogo de exemplo) para a galeria do Pinta da criança. */
 export interface StudioPintaImportedDrawing {
+  regionalWorld?: true
   /** O id do documento no `.pinta.json` de origem. */
   sourceId: string
   /** O id do desenho na galeria do Pinta (vira o `libId personal:<id>`). */

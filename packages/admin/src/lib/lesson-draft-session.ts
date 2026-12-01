@@ -456,7 +456,9 @@ export class LessonDraftSession<T extends { kind: string }> {
         !last.expectedRevision &&
         last.change.type === captured.type &&
         (captured.type !== 'block' ||
-          (last.change.type === 'block' && last.change.block.id === captured.block.id)))
+          (last.change.type === 'block' && last.change.block.id === captured.block.id)) &&
+        (captured.type !== 'pinta-model' ||
+          (last.change.type === 'pinta-model' && last.change.blockId === captured.blockId)))
     if (same && last)
       this.pending[this.pending.length - 1] = {
         operationId: crypto.randomUUID(),

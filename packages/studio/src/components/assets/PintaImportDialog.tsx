@@ -6,7 +6,10 @@ import { Button, Modal } from '#ui'
 import { personalIdOf } from '../../asset-library/personalSync'
 import { isPythonProject } from '../../core/editableProject'
 import { normalizeSearchText } from '../../core/searchText'
-import { pintaImageRuntimeCompatible } from '../../runtime/pintaImageCompatibility'
+import {
+  pintaImageRuntimeCompatible,
+  pintaRegionalRuntimeCompatible,
+} from '../../runtime/pintaImageCompatibility'
 import { readLocalRevision } from '../../state/projectStorageRevision'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
@@ -195,8 +198,21 @@ export function PintaImportDialog({
     )
       return
     const recipe = requestedRecipe ? structuredClone(requestedRecipe) : undefined
-    if (isPythonProject(initial.project) !== !!recipe || (recipe && !adapter.previewImage)) {
+    const pythonProject = isPythonProject(initial.project)
+    const completeScene = pythonProject && drawing.regionalWorld === true && !recipe
+    if (pythonProject !== (!!recipe || completeScene) || (recipe && !adapter.previewImage)) {
       setError(t('pintaImport.image.unavailable'))
+      return
+    }
+    if (
+      completeScene &&
+      !pintaRegionalRuntimeCompatible(
+        initial.project.runtime,
+        initial.project.installedExtensions,
+        environment?.catalog,
+      )
+    ) {
+      setError(t('pintaImport.image.sceneRuntimeUnavailable'))
       return
     }
     const expectedTarget = recipe
@@ -221,7 +237,7 @@ export function PintaImportDialog({
       // A first save stamps an unstamped document in place; the subscription covers replacements.
       (lineage === undefined || documentLineage(storeApi.getState().project) === lineage) &&
       !!storeApi.getState().project &&
-      isPythonProject(storeApi.getState().project!) === !!recipe &&
+      isPythonProject(storeApi.getState().project!) === pythonProject &&
       storeApi.getState().editingAccess === 'author'
     const aborted = () => {
       if (owner.pending !== controller) return
@@ -258,6 +274,10 @@ export function PintaImportDialog({
         return
       }
       const state = storeApi.getState()
+      if (completeScene && !result.asset.regional) {
+        setError(t('pintaImport.image.selectionChanged'))
+        return
+      }
       if (recipe && imageModel) {
         if (!result.asset.pintaImage) {
           setError(t('pintaImport.image.selectionChanged'))
@@ -363,7 +383,10 @@ export function PintaImportDialog({
             {error}
           </p>
         ) : null}
-        {python && !adapter?.previewImage ? (
+        {python &&
+        !adapter?.previewImage &&
+        load.phase === 'ready' &&
+        load.drawings.some((drawing) => !drawing.regionalWorld) ? (
           <p role="alert" className="text-sm text-sz-fg-soft">
             {t('pintaImport.image.unavailable')}
           </p>
@@ -464,7 +487,7 @@ export function PintaImportDialog({
                   <div className="flex min-h-8 items-center justify-end gap-2">
                     {/* An existing drawing is never added twice. Regional maps can
                         explicitly refresh their captured PNG, including on a new device. */}
-                    {python ? (
+                    {python && !drawing.regionalWorld ? (
                       <Button
                         variant="primary"
                         size="sm"

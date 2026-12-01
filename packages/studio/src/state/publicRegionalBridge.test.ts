@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'bun:test'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import {
@@ -19,10 +19,16 @@ import { prepareEditableStudioProject } from './editableProjectValidation'
 import { setProjectStorageNamespace } from './projectStorageRuntime'
 import { createProjectStore } from './projectStore'
 
+let restoreNativeBitmap = () => {}
 beforeEach(() => {
+  restoreNativeBitmap = installPngImageBitmap()
   Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
   Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
   setProjectStorageNamespace(crypto.randomUUID())
+})
+afterEach(() => {
+  restoreNativeBitmap()
+  setProjectStorageNamespace('')
 })
 test('a ponte pública guarda a revisão verificada, importa sem mudar programa e reabre os mesmos bytes', async () => {
   const material = await regionalSceneMaterial(),
@@ -129,7 +135,7 @@ test('uma aula legada recusa o regional antes de alterar o desenho, o código ou
     await store
       .getState()
       .importRegionalPintaMaterial({ ...material, id: material.regional.sourceId }),
-  ).toContain('Estúdio livre')
+  ).toContain('armazenamento da aula')
   expect(store.getState().project).toBe(project)
   expect(store.getState().isDirty).toBe(false)
 })

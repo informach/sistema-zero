@@ -11,11 +11,12 @@
  * Quantas falas cabem em UM pedido, e o teto é de TEMPO, não de bom senso.
  *
  * O admin fica atrás do Cloudflare, que corta a requisição em ~100 s com um 524 (foi assim que o
- * livro 3D caiu em 07/09/2026). Com 8 frases em paralelo a ~3 s cada, 24 frases novas levam ~9 s.
+ * livro 3D caiu em 07/09/2026). Com quatro sínteses em paralelo e prazo individual de 20 s, 12 falas cabem
+ * em três ondas (até 60 s de síntese), deixando margem para cache e upload antes do limite.
  * O botão lotea sozinho, então este número não limita o tamanho da aula: limita o tempo de UMA
  * resposta.
  */
-export const MAX_TEXTOS_POR_PEDIDO = 24
+export const MAX_TEXTOS_POR_PEDIDO = 12
 
 /**
  * Uma fala enviada pelo painel para a geração. A tela continua sendo a fonte editorial;

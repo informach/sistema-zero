@@ -1,4 +1,5 @@
 import { isInteractiveBlock, publicInteractiveBlock } from '@sistemazero/core/learning'
+import { SCENE_IDS, sceneDefaultGoalIds, sceneModel } from '@sistemazero/core/learning/scene'
 import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSectionProvider } from '@sistemazero/member-shell/components/lesson-section-context'
@@ -78,10 +79,37 @@ const blocks: BlocoDoManifesto[] =
         : curso === 'ilha'
           ? ([...ilha1.blocks, ...ilha2.blocks, ...ilha3.blocks] as BlocoDoManifesto[])
           : (PODERES[curso] ?? ([...naveLegado.blocks, ...naveDia5.blocks] as BlocoDoManifesto[]))
-const source = blocks.find(
-  (block) =>
-    block.key === (params.get('block') ?? (PODERES[curso] ? 'experiencia' : 'experiencia-areas')),
-)
+// Prova do código selecionado para promoção, sem importar ou publicar sua autoria de curso.
+const requestedScene = params.get('scene')
+const selectedScene = SCENE_IDS.find((id) => id === requestedScene)
+if (requestedScene && !selectedScene) throw new Error('Cena de teste desconhecida')
+const source = selectedScene
+  ? {
+      key: selectedScene,
+      content: {
+        kind: 'interactive',
+        required: true,
+        semPerguntaFinal: true,
+        title: sceneModel(selectedScene).title,
+        instructions: sceneModel(selectedScene).instruction,
+        hints: [],
+        activity: {
+          type: 'experimentation',
+          scene: selectedScene,
+          cast: {
+            hero: { name: 'nave', gender: 'f' },
+            obstacle: { name: 'asteroide', gender: 'm' },
+          },
+          cenario: 'nave',
+          setup: { freeExploration: true, goals: sceneDefaultGoalIds(selectedScene) },
+        },
+      },
+    }
+  : blocks.find(
+      (block) =>
+        block.key ===
+        (params.get('block') ?? (PODERES[curso] ? 'experiencia' : 'experiencia-areas')),
+    )
 if (!source || !isInteractiveBlock(source.content)) throw new Error('Experiência não encontrada')
 /**
  * Os testes de layout do palpite precisam de uma cena com palpite. Os cursos deixaram de usá-lo

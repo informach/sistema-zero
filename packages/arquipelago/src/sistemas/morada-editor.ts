@@ -6,19 +6,21 @@
  */
 import {
   MORADA_CATALOG,
-  MORADA_HEIGHT_STEP,
   type MoradaCatalog,
   type MoradaHouse,
   type MoradaInstance,
   type MoradaPiece,
   type MoradaPlacement,
+  type MoradaTarget,
   type MoradaTrayTab,
   moradaFloorSpotNear,
   moradaFreeSpot,
   moradaInstanceWorld,
+  moradaMoveTarget,
+  moradaPlaceTarget,
+  moradaSetHeight,
   moradaSurfaces,
   moradaTrayTab,
-  moradaWallTop,
 } from '@sistemazero/avatar-quarto/morada/catalog'
 
 /** Quantas peças a bandeja mostra de cada vez ("Mostrar mais" traz as seguintes). */
@@ -133,12 +135,26 @@ export function comAltura(
 ): MoradaInstance {
   const piece = catalog.pieces[instance.pieceId]
   if (!piece || !alturaAjustavel(piece) || instance.parentId) return instance
-  const top = moradaWallTop(house, catalog, instance.roomId ?? house.roomId)
   const middle = (piece.min[1] + piece.max[1]) / 2
-  const center =
-    Math.round((instance.position[1] + middle + delta) / MORADA_HEIGHT_STEP) * MORADA_HEIGHT_STEP
-  const next = Math.min(top - piece.max[1], Math.max(-piece.min[1], center - middle))
-  return { ...instance, position: [instance.position[0], next, instance.position[2]] }
+  return moradaSetHeight(house, instance, instance.position[1] + middle + delta, catalog)
+}
+
+/** Mover usa a peça da casa atual, incluindo edições feitas enquanto ela estava na mão. */
+export function colocarPecaAtual(
+  house: MoradaHouse,
+  pieceId: string,
+  target: MoradaTarget,
+  options: { roomId: string; rotation: number; movingId?: string },
+): MoradaPlacement | null {
+  const base = options.movingId
+    ? house.instances.find((i) => i.id === options.movingId && i.pieceId === pieceId)
+    : undefined
+  if (options.movingId && !base) return null
+  if (base) return moradaMoveTarget(house, base.id, target, { roomId: options.roomId })
+  return moradaPlaceTarget(house, pieceId, target, {
+    roomId: options.roomId,
+    rotation: options.rotation,
+  })
 }
 
 /** A altura do centro da peça, em metros, para mostrar ("1,60 m"). */

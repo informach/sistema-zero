@@ -6,7 +6,7 @@
  * campo `pintaState` da projeção. Um bloco que aceitasse entrega pelo caminho do Estúdio (ou
  * vice-versa) passaria batido em toda a suíte existente.
  */
-import { describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   createAsset,
@@ -14,8 +14,10 @@ import {
   pintaAssetFromWire,
   pintaAssetToWire,
 } from '@sistemazero/pinta/assets'
+import { canonicalizeBlockContent } from '../../src/application/content-admin/content-admin.service'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 const USER = '33333333-3333-3333-3333-333333333333'
@@ -391,6 +393,14 @@ describe('bloco Pinta — cadeia entre aulas (carryover)', () => {
 })
 
 describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
+  let models: ReturnType<typeof createPintaModelAuthoringFixture>
+  beforeAll(() => {
+    models = createPintaModelAuthoringFixture()
+  })
+  afterAll(() => {
+    models.close()
+  })
+  const authoringApp = () => buildApp({ pintaLessonModelSource: models.source })
   const enviarAdmin = (app: App, path: string, method: string, body: unknown) =>
     app.handle(
       new Request(`http://localhost${path}`, {
@@ -434,12 +444,12 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   }
 
   const blocoPinta = (app: App, lessonId: string, content: Record<string, unknown>) =>
-    publishBlock(app, lessonId, {
+    models.publish(app, lessonId, {
       content: { kind: 'pinta', initialAsset: INITIAL_ASSET, ...content },
     })
 
   test('autoria recusa snapshot com kind conhecido mas estrutura incompleta', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
     const res = await blocoPinta(app, aulas[0].id, {
       initialAsset: { id: 'x', name: 'y', kind: 'pixel-sprite' },
@@ -448,9 +458,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
     expect(res.status).toBe(400)
   })
 
-  test('autoria aplica os mesmos limites de peças da entrega do aluno', async () => {
-    const { app } = buildApp()
-    const { aulas } = await arvore(app)
+  test('leitura histórica conserva os limites de peças do formato legado', () => {
     const base = createAsset({ kind: 'tileset', name: 'pecas', tileSize: 16 })
     if (base.kind !== 'tileset' || !base.tiles[0]) throw new Error('fixture sem peça')
     const tile = base.tiles[0]
@@ -460,17 +468,15 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
         tiles: Array.from({ length: count }, () => ({ ...tile, data: tile.data.slice() })),
         solid: Array.from({ length: count }, () => false),
       })
-    expect((await blocoPinta(app, aulas[0].id, { initialAsset: initialAsset(64) })).status).toBe(
-      200,
-    )
-    const rejected = await blocoPinta(app, aulas[1].id, { initialAsset: initialAsset(65) })
-    expect(rejected.status).toBe(400)
-    expect((await readJson(rejected)).error.message).toContain('limites')
+    expect(() =>
+      canonicalizeBlockContent({ kind: 'pinta', initialAsset: initialAsset(64) }),
+    ).not.toThrow()
+    expect(() =>
+      canonicalizeBlockContent({ kind: 'pinta', initialAsset: initialAsset(65) }),
+    ).toThrow('limites')
   })
 
-  test('autoria recusa mapas acima dos limites de colunas, linhas e camadas da aula', async () => {
-    const { app } = buildApp()
-    const { aulas } = await arvore(app)
+  test('leitura histórica conserva os limites de colunas, linhas e camadas do formato legado', () => {
     const base = createAsset({
       kind: 'tilemap',
       name: 'mapa',
@@ -492,9 +498,9 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
         rows: rows!,
         layers: [{ ...tileLayer, cells: new Int16Array(cols! * rows!).fill(-1) }],
       }
-      expect(
-        (await blocoPinta(app, aulas[0].id, { initialAsset: pintaAssetToWire(map) })).status,
-      ).toBe(200)
+      expect(() =>
+        canonicalizeBlockContent({ kind: 'pinta', initialAsset: pintaAssetToWire(map) }),
+      ).not.toThrow()
     }
     const invalid = [
       {
@@ -515,14 +521,14 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
       },
     ]
     for (const map of invalid) {
-      const response = await blocoPinta(app, aulas[1].id, { initialAsset: pintaAssetToWire(map) })
-      expect(response.status).toBe(400)
-      expect((await readJson(response)).error.message).toContain('limites')
+      expect(() =>
+        canonicalizeBlockContent({ kind: 'pinta', initialAsset: pintaAssetToWire(map) }),
+      ).toThrow('limites')
     }
   })
 
   test('🚨 dois tipos diferentes na MESMA cadeia → 409 nomeando a aula que já a usa', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     expect((await blocoPinta(app, aulas[0].id, { chain: 'heroi' })).status).toBe(200)
@@ -540,7 +546,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('mesmo tipo na cadeia passa; cadeia com nome diferente também', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     await blocoPinta(app, aulas[0].id, { chain: 'heroi' })
@@ -556,7 +562,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('vaga de arte: a autoria guarda o nome e a imagem que o desenho substitui', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     const res = await blocoPinta(app, aulas[0].id, {
@@ -572,7 +578,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('vaga de arte: nome fora da régua de imagem do Estúdio → 400', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     for (const artSlot of [{ name: 'Minha Chave' }, { name: 'minha-chave', replaces: 'Chave' }]) {
@@ -582,7 +588,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('vaga de arte: precisa do desenho enviado no bloco (sem galeria e sem exploração)', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     const experimento = await blocoPinta(app, aulas[0].id, {
@@ -594,7 +600,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('canonicaliza o nome da cadeia antes de validar e persistir', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     const res = await blocoPinta(app, aulas[0].id, { chain: '\t heroi\u00a0' })
@@ -607,11 +613,11 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   test('reeditar o PRÓPRIO bloco não conflita consigo mesmo', async () => {
     // Sem a exclusão do próprio id, trocar o tipo de um bloco que já está na cadeia (sozinho)
     // seria impossível — ele brigaria com a versão anterior de si.
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
     const bloco = await readJson(await blocoPinta(app, aulas[0].id, { chain: 'heroi' }))
 
-    const res = await publishBlock(
+    const res = await models.publish(
       app,
       aulas[0].id,
       {
@@ -628,7 +634,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('bloco de Estúdio com o mesmo nome de cadeia não conflita', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
     await publishBlock(app, aulas[0].id, {
       content: {

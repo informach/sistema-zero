@@ -8,6 +8,7 @@ import {
   PYTHON_PINTA_SCENE_MODULE_MAX_BYTES,
 } from '@sistemazero/core/studio/python-runtime-features'
 import {
+  pintaBrowser2dAdversarialInput,
   pintaBrowser2dProject,
   pintaSceneAssetPath,
 } from '../../../../../experiments/studio-python-runtime/pintaBrowser2dFixtures'
@@ -15,7 +16,7 @@ import { pythonRequiredInCi, warnSkippedInCi } from '../../../../pinta/src/testi
 import { buildPythonSourceFiles } from '../../export/pythonSource'
 import { pythonOfficialModules } from '../../python/officialModules'
 import { pythonEnvironmentFixture } from '../../state/fixtures/pythonEnvironment'
-import { refinePythonProjectDocument } from '../../state/pythonProjectValidation'
+import { preparePythonProjectMaterials } from '../../state/pythonProjectValidation'
 import { PGZERO_EXTENSION } from './pgzero/contract'
 import { PYGAME_EXTENSION } from './pygame/contract'
 import { PYGAME_DESKTOP_SOURCES } from './pygame/desktopSources.generated'
@@ -43,7 +44,7 @@ const pygame = pythonRequiredInCi(
     : undefined,
 )
 
-/** `recusa` is where the Studio panel put the broken world for this extension. */
+/** The admitted file is corrupted by the test program before the compositor reads it. */
 const shared = (recusa: string) => `from pathlib import Path
 import pinta
 assert Path(pinta.__file__).resolve() == Path('pinta.py').resolve()
@@ -157,7 +158,11 @@ finally:
     ray.close_window()
 `
 
-async function projectFor(extension: { id: string; version: string }, body: string) {
+async function projectFor(
+  extension: { id: string; version: string },
+  body: string,
+  corruptAtRuntime = false,
+) {
   const project = await pintaBrowser2dProject('pinta-regional-pgzero-fornecido')
   const { project: approved, environment } = await pythonEnvironmentFixture('pro', features)
   project.runtime = approved.runtime
@@ -168,10 +173,17 @@ async function projectFor(extension: { id: string; version: string }, body: stri
       throw new Error('Material da fixture sem nome')
     return { ...asset, proPath: pintaSceneAssetPath(extension.id, asset.name) }
   })
-  project.tree = { 'main.py': { kind: 'file', content: body } }
-  const validated = await refinePythonProjectDocument(project)
+  const source = (corruptAtRuntime ? await pintaBrowser2dAdversarialInput(extension.id) : '') + body
+  project.tree = { 'main.py': { kind: 'file', content: source } }
+  const { project: regional } = await preparePythonProjectMaterials(project)
+  // The 3D module-selection probe has no 2D material; exporting that regional
+  // variant must be refused separately, rather than advertising a 2D module.
+  const validated =
+    extension.id === RAYLIB_3D_EXTENSION.id
+      ? (await preparePythonProjectMaterials({ ...project, assets: [] })).project
+      : regional
   if (validated.kind !== 'pro') throw new Error('Projeto profissional esperado')
-  return { project: validated, catalog: environment.catalog }
+  return { project: validated, catalog: environment.catalog, source, regional }
 }
 
 test('the desktop module is selected only by the pinned release and exact active 2D extension', async () => {
@@ -181,8 +193,12 @@ test('the desktop module is selected only by the pinned release and exact active
     RAYLIB_2D_EXTENSION,
     RAYLIB_3D_EXTENSION,
   ]) {
-    const { project, catalog } = await projectFor(extension, 'import pinta\n')
+    const { project, catalog, regional } = await projectFor(extension, 'import pinta\n')
     const known = await buildPythonSourceFiles(project, catalog)
+    if (extension.id === RAYLIB_3D_EXTENSION.id)
+      await expect(buildPythonSourceFiles(regional, catalog)).rejects.toThrow(
+        'não declara o leitor dos cenários regionais',
+      )
     const unsupported = await buildPythonSourceFiles(project)
     expect(known.files['main.py']).toBe('import pinta\n')
     expect(unsupported.files['pinta.py']).toBe(
@@ -227,9 +243,9 @@ for (const { extension, body, python } of [
   test.skipIf(!python)(
     `${extension.id} runs the supplied desktop module against real Vila and Cabana PNGs`,
     async () => {
-      const { project, catalog } = await projectFor(extension, body)
+      const { project, catalog, source } = await projectFor(extension, body, true)
       const { files } = await buildPythonSourceFiles(project, catalog)
-      expect(files['main.py']).toBe(body)
+      expect(files['main.py']).toBe(source)
       // The PNGs go where the panel puts them: `assets/` in Pygame-ce, `images/` in the others.
       const pngs = ['mundo', 'recusa'].map((name) => pintaSceneAssetPath(extension.id, name))
       const root = mkdtempSync(join(tmpdir(), 'pinta-module-'))

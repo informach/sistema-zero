@@ -1,3 +1,4 @@
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import type {
   PintaPaletteBase,
   PintaPaletteCommitProof,
@@ -107,6 +108,7 @@ export interface CreationListPage {
 
 /** O que o commit devolve. */
 export type CreationCommitResult =
+  | { ok: false; reason: 'account-deleting' }
   | { ok: false; reason: 'client-outdated'; requiredVersion: number }
   /**
    * Promoveu a revisão reservada. `previousStorageRef` = blob principal que ela substituiu;
@@ -161,6 +163,7 @@ export interface StudioSealedCommitResult {
 
 export interface CreationsRepository {
   readonly audience?: CourseAudience
+  isAccountDeleting(accountId: string): Promise<boolean>
 
   /** Índice do perfil numa ferramenta — só itens VIVOS e já confirmados, mais novos primeiro. */
   list(userId: string, tool: CreationTool): Promise<CreationSummary[]>
@@ -217,6 +220,7 @@ export interface CreationsRepository {
     verifiedFormatVersion?: number
     paletteProof?: PintaPaletteCommitProof & { accountId: string }
     studioProof?: StudioSealedCommitProof
+    pintaLessonProof?: PintaLessonDraftSealProof
     now: Date
     /** Revalidados no commit, depois do PUT, sob lock por perfil. */
     limits: CreationUploadInput['limits']

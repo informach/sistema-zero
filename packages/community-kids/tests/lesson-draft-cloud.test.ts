@@ -22,9 +22,15 @@ function servidor() {
   const blobs = new Map<string, Uint8Array>()
   const itens = new Map<
     string,
-    { revision: number; fingerprint: string | null; syncedAt: string; pending: number | null }
+    {
+      revision: number
+      fingerprint: string | null
+      syncedAt: string
+      pending: number | null
+      formatVersion?: number
+    }
   >()
-  let pendente: { fingerprint: string | null } | null = null
+  let pendente: { fingerprint: string | null; formatVersion?: number } | null = null
   const fetchImpl: FetchLike = async (input, init) => {
     const url = String(input)
     const method = init?.method ?? 'GET'
@@ -44,7 +50,10 @@ function servidor() {
             details: { currentRevision: corrente },
           })
         const revision = corrente + 1
-        pendente = { fingerprint: (body.fingerprint as string | undefined) ?? null }
+        pendente = {
+          fingerprint: (body.fingerprint as string | undefined) ?? null,
+          formatVersion: Number(body.formatVersion ?? 1),
+        }
         itens.set(chave, {
           revision: corrente,
           fingerprint: atual?.fingerprint ?? null,
@@ -65,6 +74,7 @@ function servidor() {
         itens.set(chave, {
           revision: body.revision as number,
           fingerprint: pendente?.fingerprint ?? null,
+          formatVersion: pendente?.formatVersion ?? 1,
           syncedAt: new Date(1_000 * (body.revision as number)).toISOString(),
           pending: null,
         })
@@ -86,6 +96,7 @@ function servidor() {
             thumb: null,
             syncedAt: atual.syncedAt,
             contentFingerprint: atual.fingerprint,
+            formatVersion: atual.formatVersion ?? 1,
           },
           parts: [],
           serverNow: new Date(5_000).toISOString(),

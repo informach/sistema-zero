@@ -176,6 +176,7 @@ function BlockRenderer({
           <BlockChip icon={Palette} label="Desenhe" themeClass="kids-unit-verde" />
           <PintaBlockView
             blockId={block.id}
+            blockRevision={block.blockRevision}
             content={content}
             pintaState={block.pintaState ?? null}
           />

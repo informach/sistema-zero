@@ -1,0 +1,141 @@
+{
+  "at": "2026-11-30T23:18:11.371Z",
+  "state": "PRODUCTION_OFFICIAL_VISUAL_CORRECTION_PUBLISHED_AND_VERIFIED",
+  "environment": "production",
+  "codeSource": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+  "courseId": "3edc936c-5b72-4dd9-9c33-0b66e44d5a8b",
+  "slug": "transformando-o-vilao-em-aliado",
+  "lessonId": "0947bc6e-ec79-4a8b-a390-e58764ab4cf6",
+  "blockId": "5281d22e-75e1-590c-a29d-6e11f9eddd34",
+  "workloadHours": 2,
+  "courseVersionBefore": 4,
+  "courseVersionAfter": 5,
+  "courseCasStatus": 200,
+  "allOtherCourseFieldsAndModulesPreserved": true,
+  "changeOperationId": "eabf79cc-26a6-4eb6-9c79-78f2c6cbde9c",
+  "draftChangeStatus": 200,
+  "validation": {
+    "status": 200,
+    "issues": [],
+    "operationId": "9f39b208-3407-4710-b53d-d0966c5188ca"
+  },
+  "publishOperationId": "a9a48b85-650a-4d7c-a7f9-320fba6b1870",
+  "publicationAckStatus": 202,
+  "publicationAckMeaning": "Committed isPublishedtrue;202onlybackground Zappy knowledge synchronization",
+  "publishedRevision": "f4fda0138b5f67785c8445b75fe5d638bb37890100007b341e5a56900f03fd4e",
+  "lastLiveRead": "2026-11-30T23:10:45.878Z",
+  "onlyCertificateBlockChanged": true,
+  "allOtherPublishedFieldsPreserved": true,
+  "videosGiftSectionsAndCompletionPreserved": true,
+  "configuration": {
+    "kind": "certificate",
+    "title": "Certificado de conclusão",
+    "bodyText": "Conheceu como usar a tela para criar e treinar habilidades cognitivas para a vida, com a participação da família.",
+    "introLine": "Certificamos que",
+    "signatures": [
+      {
+        "name": "Júlio Felipe",
+        "role": "company",
+        "imageUrl": "https://cdn.sistemazero.com.br/admin/course-publication/cf91909b6c7f1a2ab83755db62c66b8ff27367e229d03036947861ee37e5a695/file.webp"
+      },
+      {
+        "name": "Helena Oliveira",
+        "role": "instructor",
+        "imageUrl": "https://cdn.sistemazero.com.br/admin/course-publication/13db18d1b9dee4439582e89c91eef47bf9c6d40804f67ab4ab038158bc7d7335/file.webp",
+        "credentials": "Engenheira de software"
+      }
+    ],
+    "accentColor": "#38204e",
+    "baseImageUrl": "https://cdn.sistemazero.com.br/admin/blocks/adacc917-97ca-488b-9798-52ffc538dd3f.webp",
+    "coursePhrase": "concluiu o curso Transformando o vilão em aliado"
+  },
+  "remotePdf": {
+    "run": 46533824241,
+    "source": "7fcf1dcb8801a30cf70650d6a882fb9961e74978",
+    "conclusion": "success",
+    "productRendererIdenticalToProduction": true,
+    "realCdnAssets": true,
+    "networkMock": false,
+    "configurationExactlyMatchesPublished": true,
+    "workloadExactlyMatchesPublished": true,
+    "visualInspection": "PASS: reference-based official Helena/Dede likeness, Studio/Farol screen reference, signature captions clear,2horas and both signers preserved",
+    "assets": [
+      {
+        "url": "https://cdn.sistemazero.com.br/admin/blocks/adacc917-97ca-488b-9798-52ffc538dd3f.webp",
+        "bytes": 52076,
+        "sha256": "813eb49707cd70d01f0e9f22f7474e9302c9c9d5c5fa5265aa7edaf116ee2c51"
+      },
+      {
+        "url": "https://cdn.sistemazero.com.br/admin/course-publication/cf91909b6c7f1a2ab83755db62c66b8ff27367e229d03036947861ee37e5a695/file.webp",
+        "bytes": 86292,
+        "sha256": "be0df79f3c6c1ac6e8a6f0d00b13156a1327906a22a7c5e0f3f38ab35e6502b6"
+      },
+      {
+        "url": "https://cdn.sistemazero.com.br/admin/course-publication/13db18d1b9dee4439582e89c91eef47bf9c6d40804f67ab4ab038158bc7d7335/file.webp",
+        "bytes": 57090,
+        "sha256": "03e20c41c4d6d54cf2e5f843fe6b11896d12cee43319fa9fcbbc8a4b4ce21c35"
+      }
+    ],
+    "syntheticLearner": true,
+    "noIssuance": true,
+    "path": "output/pdf/certificado-vilao-preview/certificado-vilao-previa.pdf"
+  },
+  "canonicalBackground": "docs/aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/certificado.png",
+  "canonicalBackgroundSha256": "09c50823fa6e810ad5e4e2f253e99892e27b5076d970d7659316af5dccf52dbf",
+  "oneActivePublishedConfiguration": true,
+  "noCourseCreation": true,
+  "noCertificateIssuedOrRevoked": true,
+  "noEntitlementOrProgressMutation": true,
+  "noProductCodeOrDeployNeeded": true,
+  "staging": {
+    "state": "WAITING_COMPATIBLE_CODE_FROM_OTHER_ACTIVE_SESSION",
+    "userConfirmedOtherSessionStillCompleting": true,
+    "courseId": "780b2167-c74a-4f87-8dc7-305455b0230c",
+    "lessonId": "15b1dd95-c98c-40ab-b9ad-d078888af6a2",
+    "lastReadStatus": 200,
+    "workloadFieldNotYetAvailable": true,
+    "noMutations": true
+  },
+  "previousPublication": {
+    "publishedRevision": "0b8c4e73bd4ed59a4312406a592f481cce32638af536ddd484634e31e9f39529",
+    "changeOperationId": "920632d0-71c0-44a7-bb25-0ed8d3a7febc",
+    "publishOperationId": "7513f397-cda0-4231-908a-6e890c6231e7",
+    "pdfRun": 46522553108,
+    "visualStatus": "Layout checked; user subsequently rejected generic character identities and fictional interface; superseded"
+  },
+  "onlyBaseImageUrlChangedInLatestCorrection": true,
+  "courseUnchangedInLatestCorrection": true,
+  "visualCorrection": {
+    "request": "Official Helena and Dede identity, platform image based on real Studio capture",
+    "references": [
+      {
+        "path": "packages/funnel/public/img/desafio-primeiro-jogo/hero.webp",
+        "sha256": "1090251bcacd0556ac3506c6e1f91926bd7627ecd49271f2662fffe71f644acd"
+      },
+      {
+        "path": "packages/funnel/public/img/desafio-primeiro-jogo/dede-fala.webp",
+        "sha256": "fa70d2632cca4dbaeaf8fff293937749b22ba705cc628397db37d0b14897b456"
+      },
+      {
+        "path": "packages/funnel/public/img/desafio-primeiro-jogo/farol-estudio-real.webp",
+        "sha256": "968e90a5e8d482a731ff411c29fb6a51e358b87f14e289f8b52be1563b3aaa48"
+      }
+    ],
+    "tool": "image_gen built-in",
+    "identity": "Official hero/dede-fala models used as identity-preservation references; dark curls/glasses and navy outfits retained",
+    "platformImage": "Monitor adapted from actual farol-estudio-real.webp reference; generated composition, not an untouched screenshot",
+    "oneCurrentBackground": true
+  },
+  "issuedCertificateWorkloadCorrection": {
+    "state": "CORRECTED_AND_PUBLICLY_VERIFIED",
+    "certificateId": "8f8c9bbf-dd9a-4264-8dcf-d6077d111089",
+    "serial": "SZ-2026-45XYSCZ6MYM30JY2",
+    "beforeHours": 1,
+    "afterHours": 2,
+    "onlyWorkloadFieldChanged": true,
+    "issuedAtAndAllOtherFieldsPreserved": true,
+    "noNewIssuanceOrRevocation": true,
+    "receipt": "vilao-carga-corrigida.json",
+    "publicVerificationAt": "2026-11-30T23:17:29.133Z"
+  }
+}

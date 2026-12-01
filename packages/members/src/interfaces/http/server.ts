@@ -66,6 +66,7 @@ import { masteryRoutes } from './routes/mastery.routes'
 import { type MembersRoutesDeps, membersRoutes } from './routes/members.routes'
 import { type PensaRoutesDeps, pensaRoutes } from './routes/pensa.routes'
 import { pintaCausalRoutes } from './routes/pinta-causal.routes'
+import { pintaLessonDraftRoutes } from './routes/pinta-lesson-draft.routes'
 import { pintaPaletteWriteRoutes } from './routes/pinta-palette-writes.routes'
 import {
   type PintaRecoveryHelpRoutesDeps,
@@ -330,6 +331,8 @@ export function createServer(deps: HttpDeps) {
   // entre controladores: essa expansão esgotava o heap de 8 GiB no typecheck.
   if (deps.coursePromotion) app.use(coursePromotionPeerRoutes(deps.coursePromotion))
   if (deps.coursePromotionSource) app.use(coursePromotionSourceRoutes(deps.coursePromotionSource))
+  // Registra a mesma instância e ordem sem acumular o tipo Eden de todos os controladores.
+  // Cada factory continua validando integralmente seus próprios handlers e contratos.
   app.use(healthRoutes(deps.readiness))
   app.use(membersRoutes(deps.members))
   app.use(
@@ -371,6 +374,7 @@ export function createServer(deps: HttpDeps) {
     }),
   )
   app.use(creationsRoutes(deps.creations))
+  app.use(pintaLessonDraftRoutes(deps.creations))
   app.use(pintaCausalRoutes(deps.creations))
   app.use(pintaPaletteWriteRoutes(deps.creations))
   app.use(studioSealedWriteRoutes(deps.creations))

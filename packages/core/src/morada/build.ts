@@ -643,7 +643,9 @@ function placeInRoom(
     const [ox, oz] = local(pieceCenter(piece)[0], piece.min[2], facing)
     const middle = (piece.min[1] + piece.max[1]) / 2
     // O alto da parede: a peça inteira fica entre o chão e ele.
-    const top = Math.max(piece.max[1], wall.piece.size[1])
+    const top = wall.piece.size[1]
+    if (piece.max[1] - piece.min[1] > top + 0.001)
+      return { instance: base, valid: false, reason: 'Esta peça é mais alta que a parede.' }
     const y =
       opts.height !== undefined
         ? clamp(snap(opts.height, MORADA_HEIGHT_STEP) - middle, -piece.min[1], top - piece.max[1])
@@ -986,6 +988,23 @@ export function moradaPlaceTarget(
   })
 }
 
+/** Move uma instância que ainda existe, usando os atributos da casa atual. */
+export function moradaMoveTarget(
+  house: MoradaHouse,
+  instanceId: string,
+  target: MoradaTarget,
+  opts: MoradaPlaceOptions = {},
+): MoradaPlacement | null {
+  const base = house.instances.find((instance) => instance.id === instanceId)
+  if (!base) return null
+  return moradaPlaceTarget(house, base.pieceId, target, {
+    ...opts,
+    base,
+    rotation: opts.rotation ?? base.rotation,
+    roomId: opts.roomId ?? base.roomId ?? house.roomId,
+  })
+}
+
 /**
  * A peça vai em cima de móveis quando a criança a solta sobre um (01/12/2026): as de apoio (vaso,
  * livro, brinquedo, troféu). Móvel de chão e peça de parede ficam no chão e na parede.
@@ -1002,6 +1021,45 @@ export function moradaWallTop(
 ): number {
   const walls = moradaWalls(house, catalog, roomId)
   return walls.length ? Math.max(...walls.map((w) => w.piece.size[1])) : 3
+}
+
+/** Muda apenas a altura; peças apoiadas conservam a posição relativa ao seu encaixe. */
+export function moradaSetHeight(
+  house: MoradaHouse,
+  instance: MoradaInstance,
+  center: number,
+  catalog: MoradaCatalog = MORADA_CATALOG,
+): MoradaInstance {
+  const piece = catalog.pieces[instance.pieceId]
+  if (!piece || instance.parentId || (piece.mount !== 'wall' && piece.mount !== 'ceiling'))
+    return instance
+  if (piece.mount === 'wall') {
+    const placement = moradaPlaceTarget(
+      house,
+      instance.pieceId,
+      {
+        kind: 'wall',
+        point: moradaInstanceCenter(instance, piece),
+        height: center,
+      },
+      {
+        base: instance,
+        roomId: instance.roomId ?? house.roomId,
+        rotation: instance.rotation,
+        catalog,
+      },
+    )
+    if (!placement.valid) return instance
+    return {
+      ...instance,
+      position: [instance.position[0], placement.instance.position[1], instance.position[2]],
+    }
+  }
+  const top = moradaWallTop(house, catalog, instance.roomId ?? house.roomId)
+  if (piece.max[1] - piece.min[1] > top + 0.001) return instance
+  const middle = (piece.min[1] + piece.max[1]) / 2
+  const y = clamp(snap(center, MORADA_HEIGHT_STEP) - middle, -piece.min[1], top - piece.max[1])
+  return { ...instance, position: [instance.position[0], y, instance.position[2]] }
 }
 
 /** O tamanho de uma peça para a loja (01/12/2026): P até 30 cm, M até 1 m, G acima. */
