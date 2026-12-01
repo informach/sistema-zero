@@ -40,6 +40,22 @@ preservar ambas as mudanças e não editar worktree/índice/HEAD de outra frente
 Migrations publicadas atéAuth0047/Members0200/Payments0031 são imutáveis; consultar
 o remoto vigente antes do próximo número. A coordenadora revisa P1-05 incorporada.
 
+### Ajustes assumidos pela coordenação — P1-05, 01/12
+
+Publicados em df536fbd5/3606c44ef: vigência/calendário comercial e tipos de
+integração. A coordenadora assume agora `application/commerce`,
+`commerce.composition.ts`, nova porta/repositório de fulfillment e os testes
+SQL do comércio. Não altera os consumidores de aprendizagem assumidos na P1-02.
+
+Para corrigir recibos/replay e lote atômico, assume somente a coluna JSON de
+resultado em `access_rights_operations` e o avanço oficial Members **0201**
+(próximo livre na staging3606c44ef). P1-02 mantém Auth0048+/Hub e os demais
+campos Members; deve incorporar este avanço antes de gerar sua próxima
+migration Members0202+. Nenhuma migration publicada será editada. Antes de
+gerar/publicar, conferir novamente staging e preservar avanços concorrentes;
+colisão ainda não publicada será resolvida pela coordenadora pelo gerador.
+Não é aceite da P1-05 nem liberação de D1–D4/financiamento.
+
 As seções abaixo registram o histórico e não substituem esta direção vigente.
 
 ## Histórico da primeira indicação: P1-03
