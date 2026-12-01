@@ -10,6 +10,12 @@ export async function lockLessonStructure(tx: Transaction, lessonId: string) {
     sql`select pg_advisory_xact_lock(hashtextextended(${`lesson-block-order:${lessonId}`}, 0))`,
   )
 }
+/** Learners read the same structure concurrently; catalogue writers keep the exclusive lock above. */
+export async function lockLessonStructureForLearning(tx: Transaction, lessonId: string) {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock_shared(hashtextextended(${`lesson-block-order:${lessonId}`}, 0))`,
+  )
+}
 /** Runs in the block mutation transaction, under the lesson lock. Keeps every block reachable. */
 export async function syncLessonStructure(tx: Transaction, lessonId: string, reorder = false) {
   const [lesson] = await tx

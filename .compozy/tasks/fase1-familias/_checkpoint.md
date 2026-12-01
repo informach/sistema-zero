@@ -2,7 +2,24 @@
 
 ## Diretriz atual: execução sequencial
 
-**WIP atual: persistência de progresso por sujeito, aditiva SEM DI.**
+**WIP atual: atividades/navegação/tentativas/evidências por sujeito, SEM DI.**
+LearningActivityRepository + DrizzleLearningActivityRepository exigem contexto e
+aula em cada método. learning-activity-store/evidence-store extraem SQL legado;
+LearningRepository delega sem mudar API. Novo findAttempt exige lessonId e replay
+comum também confere aula; evidências filtram proveniência e visão omite IDs de
+owner. learning-lesson-context unifica binding/lifecycle/público/prazo e cinco
+checagens de proveniência com SectionProgress. Ordem curso SHARE→advisory
+COMPARTILHADO→aula SHARE; editor conserva exclusivo, não serializar alunos.
+RED dois alunos0/1(503timeout)→GREEN2/6(com editor). Não é prova40alunos.
+SQL28/111 passou; extração8/47, paginação1/5, HTTPlocal28/167. HTTP inclui
+cutoverlocalpreferências, NÃO valida implantação. Biome9 passou; revisão
+independente limpa, sem reviews022 vazio. Nenhuma migration nova.
+Fechar docs/checks e publicar SÓ esse delta preparado (excluir consumidor local
+e Gateway). Depois concluir001 e integração real de todos os writers/readers,
+classificação de legados, Jornada/coorte/jobs/mensagens/Hub/remoçãoV2/UX. Não
+publicar corte de preferências pela metade. P1-02 ativa, P1-01 única fechada.
+
+**a75227070 publicado: persistência de seções e binding histórico, SEM DI.**
 0188_dry_solo CLI cria learning_lesson_subjects, PKphysical(subjectId,lessonId),
 kind/proveniência. SEMFKlesson para preservar classificação de histórico semFK.
 Rascunho188fair_thor retirado viaCLI antes de qualqueraplicação;188final inédita,
@@ -17,8 +34,8 @@ Jornada/purgalegadas49/256 passaram. Review021:3achados,002namespace/003deadlock
 001 ABERTO no cutoverLOCAL. REDcatálogo0/1, REDlock0/1→GREEN1/3;
 REDpósSQL0/1→GREEN1/4(antesassertbinding). Drizzlecheck/guard188/Biome12passaram.
 Preflight03:00Zreadonly Membersstaging8ad/prodd726,186/187/188ausentes. Gateprod
-journalMembersmantido. Fechar docs/checks e publicar SÓ persistência preparada,
-reviews e SQLtestes; EXCLUIR consumidorlocal/Gateway. Depoisconcluir001 e todo
+journalMembersmantido. Tipos14 GitHub46566274621 eSQL7 46566274558 SUCCESS.
+Novodelta precisa seus próprios checks. Depoisconcluir001 e todo
 pipeline LearningOwner/readers/writers, com classificaçãoqualificadadoslegados,
 Jornada/coorte/jobs/mensagens/Hub/remoçãoV2/UX. P1-02ativa, P1-01únicafechada.
 

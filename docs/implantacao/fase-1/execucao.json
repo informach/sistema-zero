@@ -163,6 +163,16 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "learning_activity_subject_persistence_prepared",
+          "sql": "28pass/0fail/111asserts",
+          "legacySqlExtraction": "8pass/0fail/47asserts",
+          "sqlEvidenceHistory": "1pass/0fail/5asserts",
+          "localHttpRegression": "28pass/0fail/167asserts; includes unpublished preferences DI, not cutover approval",
+          "concurrencyProof": "RED0/1 with exclusive learner lock; GREEN2/6 with shared learner advisory and exclusive catalogue writer; two pupils only, not forty-seat acceptance",
+          "review": "Independent read-only review found no new issue; no empty round022. No migration or public DI. Existing001 remains open.",
+          "scope": "Explicit context and lesson for navigation, block progress, downloads, attempts and evidence; immutable namespace, lifecycle/final deadline, five provenance checks, cross-lesson receipt rejection and domain evidence view. Prepared persistence only; consumer and legacy classification gates still open."
+        },
+        {
           "kind": "learning_section_progress_subject_binding_prepared",
           "migration": "0188_dry_solo",
           "sql": "22pass/0fail/83asserts",

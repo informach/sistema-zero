@@ -108,3 +108,42 @@ promoção produtiva. Recursos ativos e histórico dos clientes devem ser mantid
 Auth produtor realmente implantado, integração do consumidor, demais recursos,
 coorte/jobs/Hub, remoçãoV2 e UX dos responsáveis continuam na P1-02. Este bloco
 de persistência não conclui a etapa nem libera a oferta familiar.
+
+## Atividades, navegação e evidências preparadas
+
+LearningActivityRepository estende o mesmo protocolo às respostas, navegação,
+materiais, tentativas e evidências. Cada método exige contexto e aula explícitos;
+o autorizador/pagador não é um parâmetro de armazenamento. Leitura e escrita
+usam learning-lesson-context: binding histórico, namespace do conteúdo, lifecycle,
+proveniência dos cinco conjuntos de fatos com accountId e prazo até o fim da
+transação. O comando é capturado antes das esperas. Os novos repositórios
+permanecem SEM DI ou consumidor público neste bloco.
+
+Os alunos usam advisory COMPARTILHADO da estrutura, no mesmo hash reservado pelo
+editor com lock exclusivo. A ordem continua curso → advisory → aula. Assim a
+edição permanece protegida e dois alunos não precisam serializar gravações de
+dados individuais. O lock do sujeito ainda serializa as próprias mudanças, com
+CAS da cena, merge de vídeo e idempotência do recibo. Não se introduziu bypass
+para o editor, timeout ampliado ou transação sem conferência final.
+
+As primitivas de learning-activity-store e learning-evidence-store são
+compartilhadas com LearningRepository legado. A nova busca de tentativa exige
+lessonId; um ID repetido em outra aula não é um recibo válido. A gravação comum
+também confere a aula no replay. Evidências filtram proveniência e retornam a
+visão de domínio sem userId/accountId; paginação preserva os microssegundos do
+PostgreSQL e os empates por ID. A busca legada de tentativa ainda existe somente
+para seus consumidores antigos; não deve ser usada pela nova execução.
+
+SQL28/111 passou, incluindo os22 casos anteriores, dados B/C com login A cercado,
+dois namespaces de UUID igual, navegação, vídeo concorrente, materiais, retry de
+tentativa, recibo de outra aula, CAS e visão de evidência. O teste de dois alunos
+reproduziu a serialização indevida (RED0/1); advisory compartilhado com proteção
+do editor passouGREEN2/6. Isso comprova independência de duas gravações, não
+homologação de turma de40, que permanece nos aceites de oficina/capacidade.
+
+A regressão SQL da extração passou8/47; histórico paginado passou1/5; HTTP focado
+de seções, evidência e ações passou28/167. O teste HTTP inclui a DI de preferências
+LOCAL ainda não publicada e não aprova o cutover pendente. Revisão independente
+somente leitura sem novo achado; nenhum review022 vazio criado. Não há nova
+migration:0188 publicada em a75227070 permanece imutável. Tipos14 e SQL7 desse
+commit passaram no GitHub; o novo delta ainda precisa de seus próprios checks.

@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: atividades por sujeito (01/12/2026, preparadas)
+
+LearningActivityRepository exige contexto+aula para navegação, respostas,
+materiais, tentativas e evidências. SEM DI. learning-lesson-context compartilha
+binding/lifecycle/namespace/proveniência/prazo com SectionProgress. Locks na ordem
+curso SHARE→advisory COMPARTILHADO→aula SHARE; editor mantém exclusivo no mesmo
+hash. Escritas individuais de alunos não serializam a turma, sujeito mantém CAS.
+Primitivas learning-activity/evidence-store compartilhadas com legado, sem
+fallback de contexto. Busca/replay novos correlacionam tentativa com aula;
+evidência filtra origem e omite userId/accountId na visão. Emptysection save não
+classifica. SQL28/111; extração8/47; histórico1/5; HTTPlocal28/167. REDconcorrência
+0/1→GREEN2/6(alunos/editor), não é homologação40. Revisão independente limpa.
+0188 publicada imutável; nenhuma DDL nova. Guia progresso-por-sujeito.md. Antes
+da ativação, converter consumidores e qualificar fatos antigos sem binding.
+CutoverLOCALpreferências/001 e restanteP1-02 continuam abertos.
+
 ## P1-02: progresso por sujeito e binding histórico (01/12/2026, preparado)
 
 DrizzleLearningSectionProgressRepository exige contexto em toda read/save, sem

@@ -1,10 +1,17 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
-import { defaultLessonSection } from '@sistemazero/core/learning'
+import {
+  defaultLessonSection,
+  evaluateLearning,
+  type InteractiveBlock,
+  type LearningAttemptView,
+  type LearningBlockProgress,
+} from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
+import { LessonNotFoundError } from '../../src/domain/course/course.errors'
 import {
   CanonicalAccountRemovalRequiredError,
   LearnerProfileConflictError,
@@ -15,6 +22,7 @@ import { LearningSubjectClassificationRequiredError } from '../../src/domain/lea
 import type { SaveLearningSectionProgress } from '../../src/domain/ports/learning-section-progress-repository.port'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
+import { DrizzleLearningActivityRepository } from '../../src/infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructure/persistence/drizzle/learning-section-progress.repository'
 import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
@@ -23,10 +31,14 @@ import {
   accountDeletionFences,
   canonicalLearnerProfiles,
   courses,
+  learningAttempts,
   learningLessonSubjects,
   learningPreferences,
+  lessonBlockProgress,
+  lessonBlocks,
   lessonCompletions,
   lessonEvidence,
+  lessonNavigation,
   lessonProgress,
   lessonSectionProgress,
   lessonStructures,
@@ -64,6 +76,14 @@ async function rejected(action: () => Promise<unknown>) {
     return e
   }
   throw new Error('Deveria recusar.')
+}
+async function rejectedOrNull(action: () => Promise<unknown>) {
+  try {
+    await action()
+    return null
+  } catch (cause) {
+    return cause
+  }
 }
 function child(shared = false) {
   const creator = randomUUID(),
@@ -395,6 +415,303 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     }
     return { courseId, lessonId, sectionId, input }
   }
+
+  async function activityFixture(audience: 'kids' | 'adult' = 'kids') {
+    const fixture = await sectionFixture(audience),
+      videoId = randomUUID(),
+      materialId = randomUUID(),
+      activityId = randomUUID()
+    const activity: InteractiveBlock = {
+      kind: 'interactive',
+      title: 'Escolha',
+      instructions: 'Escolha uma opção.',
+      hints: [],
+      required: true,
+      activity: { type: 'html', html: '<p>Escolha</p>' },
+      checkpoint: {
+        prompt: 'Qual?',
+        choices: [
+          { id: 'yes', label: 'Sim' },
+          { id: 'no', label: 'Não' },
+        ],
+        correctChoiceId: 'yes',
+        explanation: 'Sim.',
+      },
+    }
+    await current()
+      .db.insert(lessonBlocks)
+      .values([
+        {
+          id: videoId,
+          lessonId: fixture.lessonId,
+          sortOrder: 0,
+          kind: 'video',
+          content: { kind: 'video', provider: 'file', src: '/synthetic.mp4' },
+          contentRevision: 'a'.repeat(32),
+        },
+        {
+          id: materialId,
+          lessonId: fixture.lessonId,
+          sortOrder: 1,
+          kind: 'materials',
+          content: { kind: 'materials', items: [] },
+          contentRevision: 'b'.repeat(32),
+        },
+        {
+          id: activityId,
+          lessonId: fixture.lessonId,
+          sortOrder: 2,
+          kind: 'interactive',
+          content: activity,
+          contentRevision: 'c'.repeat(32),
+        },
+      ])
+    const progress: LearningBlockProgress = {
+      blockId: videoId,
+      revision: 'a'.repeat(32),
+      answers: { videoDuration: 100, videoRanges: ['0:45'] },
+      positionSeconds: 45,
+      hintsUsed: 0,
+      attemptsCount: 0,
+      result: null,
+      updatedAt: clock().toISOString(),
+    }
+    const answers = { participated: true, checkpoint: 'yes' }
+    const attempt: LearningAttemptView = {
+      id: randomUUID(),
+      blockId: activityId,
+      revision: 'c'.repeat(32),
+      answers,
+      hintsUsed: 0,
+      result: evaluateLearning(activity, answers),
+      createdAt: clock().toISOString(),
+    }
+    return { ...fixture, videoId, materialId, activityId, progress, attempt }
+  }
+
+  test('navegação, vídeo, materiais e tentativas mantêm origem A com autores B/C e login A cercado', async () => {
+    const c = child(),
+      fixture = await activityFixture(),
+      repo = new DrizzleLearningActivityRepository(current().db, clock)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    await repo.navigate(c.scope, fixture.lessonId, fixture.sectionId, false)
+    const next = {
+      ...c.scope,
+      scope: {
+        ...c.scope.scope,
+        actor: { ...c.scope.scope.actor, userId: randomUUID(), sessionId: randomUUID() },
+      },
+    }
+    await Promise.all([
+      repo.save(c.scope, { lessonId: fixture.lessonId, progress: fixture.progress }),
+      repo.save(next, {
+        lessonId: fixture.lessonId,
+        progress: { ...fixture.progress, answers: { videoDuration: 100, videoRanges: ['45:90'] } },
+      }),
+    ])
+    await Promise.all(
+      ['one', 'two'].map((itemId) =>
+        repo.download(next, {
+          lessonId: fixture.lessonId,
+          blockId: fixture.materialId,
+          revision: 'b'.repeat(32),
+          itemId,
+          at: clock(),
+        }),
+      ),
+    )
+    await Promise.all([
+      repo.attempt(c.scope, fixture.lessonId, fixture.attempt),
+      repo.attempt(next, fixture.lessonId, fixture.attempt),
+    ])
+    const result = await repo.read(next, fixture.lessonId)
+    expect(result.sectionId).toBe(fixture.sectionId)
+    expect(
+      result.blocks.find((block) => block.blockId === fixture.videoId)?.answers.videoRanges,
+    ).toEqual(['0:90'])
+    const downloaded = result.blocks.find((block) => block.blockId === fixture.materialId)?.answers
+      .downloadedMaterialItemIds
+    expect(Array.isArray(downloaded) ? [...downloaded].sort() : downloaded).toEqual(['one', 'two'])
+    expect(result.blocks.find((block) => block.blockId === fixture.activityId)).toMatchObject({
+      attemptsCount: 1,
+      result: { passed: true },
+    })
+    expect(await repo.attempts(next, fixture.lessonId)).toHaveLength(1)
+    expect(await repo.findAttempt(next, fixture.lessonId, fixture.attempt.id)).toMatchObject({
+      id: fixture.attempt.id,
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(lessonNavigation)
+          .where(eq(lessonNavigation.lessonId, fixture.lessonId))
+      )[0]?.accountId,
+    ).toBe(c.creator)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(learningAttempts)
+          .where(eq(learningAttempts.lessonId, fixture.lessonId))
+      )[0]?.accountId,
+    ).toBe(c.creator)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(lessonBlockProgress)
+          .where(eq(lessonBlockProgress.lessonId, fixture.lessonId))
+      ).every((row) => row.accountId === c.creator),
+    ).toBe(true)
+  })
+
+  test('atividade adulta e infantil com UUID igual permanecem separadas e não adotam aula reclassificada', async () => {
+    const c = child(true),
+      kids = await activityFixture(),
+      adult = await activityFixture('adult'),
+      repo = new DrizzleLearningActivityRepository(current().db, clock),
+      account = { kind: 'adult_account' as const, accountId: c.creator }
+    await repo.save(c.scope, { lessonId: kids.lessonId, progress: kids.progress })
+    await repo.save(account, {
+      lessonId: adult.lessonId,
+      progress: { ...adult.progress, positionSeconds: 12 },
+    })
+    expect((await repo.read(c.scope, kids.lessonId)).blocks[0]?.positionSeconds).toBe(45)
+    expect((await repo.read(account, adult.lessonId)).blocks[0]?.positionSeconds).toBe(12)
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult' })
+      .where(eq(courses.id, kids.courseId))
+    expect(await rejected(() => repo.read(account, kids.lessonId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(
+      await rejected(() =>
+        repo.save(account, { lessonId: kids.lessonId, progress: kids.progress }),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+  })
+
+  test('tentativa de outra aula não é encontrada nem reutilizada como recibo de nova tentativa', async () => {
+    const c = child(),
+      first = await activityFixture(),
+      second = await activityFixture(),
+      repo = new DrizzleLearningActivityRepository(current().db, clock)
+    await repo.attempt(c.scope, first.lessonId, first.attempt)
+    expect(await repo.findAttempt(c.scope, second.lessonId, first.attempt.id)).toBeNull()
+    expect(
+      await rejected(() =>
+        repo.attempt(c.scope, second.lessonId, { ...second.attempt, id: first.attempt.id }),
+      ),
+    ).toBeInstanceOf(LessonNotFoundError)
+    expect(await repo.attempts(c.scope, second.lessonId)).toEqual([])
+    expect((await repo.read(c.scope, second.lessonId)).blocks).toEqual([])
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.lessonId, second.lessonId)),
+    ).toHaveLength(0)
+  })
+
+  test('evidência usa o namespace e não devolve IDs de proveniência na visão da aplicação', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      sections = new DrizzleLearningSectionProgressRepository(current().db, clock),
+      repo = new DrizzleLearningActivityRepository(current().db, clock)
+    await sections.save(c.scope, fixture.input)
+    const evidenceId = fixture.input.evidence?.id
+    if (!evidenceId) throw new Error('Fixture sem evidência.')
+    expect(await repo.evidence(c.scope, fixture.lessonId)).toHaveLength(1)
+    const item = await repo.findEvidence(c.scope, fixture.lessonId, evidenceId)
+    expect(item).toMatchObject({ id: evidenceId, kind: 'platform_action' })
+    expect(item).not.toHaveProperty('accountId')
+    expect(item).not.toHaveProperty('userId')
+  })
+
+  test('CAS da cena e revisão atual continuam obrigatórios na persistência por sujeito', async () => {
+    const c = child(),
+      fixture = await activityFixture(),
+      repo = new DrizzleLearningActivityRepository(current().db, clock)
+    const progress = { ...fixture.progress, answers: { sceneSequence: 1 } }
+    await repo.save(c.scope, {
+      lessonId: fixture.lessonId,
+      progress,
+      expectedExperienceSequence: null,
+    })
+    expect(
+      await rejected(() =>
+        repo.save(c.scope, {
+          lessonId: fixture.lessonId,
+          progress: { ...progress, answers: { sceneSequence: 2 } },
+          expectedExperienceSequence: 0,
+        }),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      await rejected(() =>
+        repo.save(c.scope, {
+          lessonId: fixture.lessonId,
+          progress: { ...progress, revision: 'stale' },
+        }),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+    expect((await repo.read(c.scope, fixture.lessonId)).blocks[0]?.answers.sceneSequence).toBe(1)
+  })
+
+  test('dois alunos na mesma aula não aguardam a escrita individual um do outro', async () => {
+    const first = child(),
+      second = child(),
+      fixture = await activityFixture(),
+      repo = new DrizzleLearningActivityRepository(current().db, clock),
+      lock = 'storage-test:first-learner-block'
+    await current().db.execute(
+      sql`create function members.test_block_first_learner() returns trigger language plpgsql as $$ begin if NEW.user_id::text=TG_ARGV[0] then perform pg_advisory_xact_lock(hashtextextended('storage-test:first-learner-block',0)); end if; return NEW; end $$`,
+    )
+    // The only literal is a UUID generated by this owned disposable fixture.
+    await current().db.execute(
+      sql`create trigger test_block_first_learner before insert on members.lesson_block_progress for each row execute function members.test_block_first_learner(${sql.raw(`'${first.profileId}'`)})`,
+    )
+    const locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${lock},0))`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = repo
+      .save(first.scope, { lessonId: fixture.lessonId, progress: fixture.progress })
+      .then(
+        () => null,
+        (e) => e,
+      )
+    const secondScope = {
+      ...second.scope,
+      scope: { ...second.scope.scope, validUntil: new Date(base + 800).toISOString() },
+    }
+    try {
+      await waitForWrite()
+      expect(
+        await rejectedOrNull(() =>
+          repo.save(secondScope, { lessonId: fixture.lessonId, progress: fixture.progress }),
+        ),
+      ).toBeNull()
+      expect((await repo.read(secondScope, fixture.lessonId)).blocks).toHaveLength(1)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_first_learner on members.lesson_block_progress`,
+      )
+      await current().db.execute(sql`drop function members.test_block_first_learner()`)
+    }
+    expect(await pending).toBeNull()
+  })
 
   test('progresso e evidência usam a origem A, preservam a criança após cerca A e isolam adulto com UUID igual', async () => {
     const c = child(true),
