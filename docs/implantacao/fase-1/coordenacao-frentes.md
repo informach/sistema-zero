@@ -2,17 +2,30 @@
 
 ## Direção vigente — implementação transferida, coordenação central
 
+**Alvo de aceite:** as propostas indicadas pela direção em
+output/proposta-familias-escolas-2026-11-29 e
+output/proposta-tecnica-familias-escolas-2026-11-29, principalmente a comercial,
+recortadas pela fase. Ler [critérios de revisão](criterios-revisao-propostas.md)
+e o manifesto de fontes. Plano/código não substituem a promessa de produto.
+
 Em01/12 a direção pediu integrar o estado atual na staging e passar a
 implementação da P1-02 à sessão Claude Code que estava na P1-10. Esta sessão
 fica na coordenação, revisão, validações, correções e integração. As duas sessões
 externas são Claude Code e não estão acessíveis pelos canais Codex desta sessão.
 A direção encaminha mensagens; decisões e bloqueios ficam neste documento.
 
+**Esclarecimento posterior da direção:** todos os ajustes pertencem à sessão
+coordenadora. As sessões Claude Code fazem a implementação geral e seguem para
+a próxima tarefa do plano; não recebem de volta a fila de correções. A coordenação
+revisa, corrige e ajusta diretamente, inclusive divergências com a oferta comercial.
+Entrega inicial pode avançar de fila sem ser marcada completed: aceite técnico/
+comercial e ativação continuam condicionados às provas e dependências reais.
+
 | Frente | Responsabilidade atual | Limite |
 |---|---|---|
-| Claude Code anteriormente P1-10 | Concluir P1-02 como prioridade, conforme repasse | Preservar P1-10, sem avançar duas etapas em paralelo ou declarar aceite antecipado |
+| Claude Code anteriormente P1-10 | Implementação geral P1-02 como prioridade; depois próxima tarefa do plano | Preservar P1-10 e entregar SHA/escopo/evidências; não declarar aceite da coordenação |
 | Claude Code P1-05, checkout D:/sz-p104-20261201 | Checkout/compra/entrega comercial | Não fabricar D1–D4 nem fechar dependências da P1-02/P1-03 |
-| Esta sessão Codex | Revisão de código e integração, testes, correções e aderência ao plano | Não abrir outra linha de implementação; aceitar etapas só após provas reais |
+| Esta sessão Codex | Todas as correções e ajustes, revisão, integração, testes e aderência comercial | Não devolver ajustes às implementadoras; aceitar etapas só após provas reais |
 
 **[Repasse completo e mensagem para a P1-02](repasse-implementacao-p1-02.md).**
 WIP integrado em40d90efad; merge1828706d6 preserva P1-05 atéfff917c90. Conflito

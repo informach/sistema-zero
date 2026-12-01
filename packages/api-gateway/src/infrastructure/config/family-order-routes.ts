@@ -8,12 +8,12 @@ type Route = NonNullable<GatewayConfigInput['routes']>[number]
  * próprio consumidor). Nada disso é exposto ao navegador.
  */
 export function familyOrderGatewayRoutes(membersTransforms: Route['transforms']): Route[] {
-  const funnelOnly = {
+  const funnelOnly: Route['auth'] = {
     required: true,
     mode: 'any',
     strategies: ['hmac'],
     allowedConsumers: ['funnel'],
-  } as const
+  }
   return [
     ...(['fulfillments', 'profile-selections'] as const).map<Route>((path) => ({
       id: `members-commerce-${path}`,

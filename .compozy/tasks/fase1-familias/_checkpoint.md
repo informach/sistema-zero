@@ -1,5 +1,28 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — todos os ajustes são da coordenadora; primeiros ajustes P105.**
+Direção esclareceu: Claude Code faz implementação geral e segue a próxima;
+coordenadora revisa/corrige/integra diretamente, sem devolver fila de ajustes.
+Registros de coordenação/repasse/controle atualizados. Fontes comerciaisv7 e
+técnicasv1.5 indicadas pela direção lidas, hashes registrados, oferta comercial
+é critério principal no recorte da fase. Preços continuam hipóteses não ativadas.
+Review041320..fff:6achados,2corrigidosCore(identidade/vigência+calendárioSP),
+4Memberspendentes(noncecompleto,loteatômico,recibocomercial,renovaçãoantecipada).
+CoreRED6/5→GREEN39/173;SQLcomércio6/27 prova recusa semfonte/grant eanualválido.
+ResidualzeromesesDSTRED0/1corrigido, revisão independente limpa no delta final.
+Não é fechamentoP105. CandidatoscréditoPayments semreproduçãoadversarial ainda.
+Plano2026-12-01-p1-05-ajustes-conformidade-comercial.md orienta correçõesRoot.
+
+**01/12 — fonte de aceite reafirmada pela direção.** Proposta comercialv7 em
+output/proposta-familias-escolas-2026-11-29 é o alvo, apoiada pela técnicav1.5 em
+output/proposta-tecnica-familias-escolas-2026-11-29, sempre no recorte da fase.
+Artefatos originais lidos sem alteração; hashes em fontes-propostas-aceite.json,
+política em criterios-revisao-propostas.md. Achados/aceites devem relacionar
+promessa→etapa→fluxoreal→evidência. Preçoshipóteses não ativados; exemplos não
+equivalemacervopublicado. Repasse e coordenação receberamessa precedência.
+320Authprodutor+cc95WIPhandoff publicados; CI/deploy ainda pendentes. A coordenação
+iniciou revisão das publicações P105, sem presumir sua conclusão.
+
 **01/12 — TROCA DE RESPONSABILIDADES, WIP integrado a pedido da direção.**
 Esta sessão passa a coordenar/revisar/validar/corrigir/integrar; não abre outra
 implementação. Duas sessões Claude Code: P105 continua comércio; a que estava na

@@ -11,7 +11,7 @@ import { createLearningStorageRequest } from '../learning-storage-request'
 export function learningPreferencesRoutes(deps: {
   preferences: LearningPreferencesService
   learner: Pick<ResolveLearnerExecutionService, 'resolve'>
-  internalToken: string | undefined
+  internalToken?: string
   clock?: () => Date
 }) {
   return new Elysia({ name: 'learning-preferences' })

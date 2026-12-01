@@ -140,6 +140,34 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ).toBe('Esta operação já foi usada com outro comando.')
     }, 30_000)
 
+    test('vigência anual divergente é recusada antes de criar fonte ou grant', async () => {
+      const item = component({
+          duration: { kind: 'calendar_months', months: 12 },
+          billingAgreementRef: null,
+          autoRenew: false,
+        }),
+        first = command(item, {
+          period: { startsAt: fundedAt, endsAt: '2027-12-01T12:05:00.000Z' },
+        })
+      for (const endsAt of [null, '2027-01-01T12:05:00.000Z']) {
+        expect(
+          await failure(service.fulfill({ ...first, period: { startsAt: fundedAt, endsAt } })),
+        ).toContain('Vigência divergente')
+        expect(await grantsOf(first.orderId, item.id)).toHaveLength(0)
+        expect(
+          await new DrizzlePurchaseSourceReader(database.connection.db).current(
+            purchaseSourceId(first.orderId, item.id),
+          ),
+        ).toBeNull()
+      }
+      expect((await service.fulfill(first)).status).toBe('completed')
+      expect(
+        (await grantsOf(first.orderId, item.id)).every(
+          (grant) => grant.endsAt?.toISOString() === first.period.endsAt,
+        ),
+      ).toBe(true)
+    }, 30_000)
+
     test('renovação verificada é a geração seguinte; fora de ordem conflita e é retomada', async () => {
       const plan = component({})
       const first = command(plan)

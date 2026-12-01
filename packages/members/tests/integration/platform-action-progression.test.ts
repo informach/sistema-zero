@@ -47,7 +47,7 @@ function setup(action: PlatformAction) {
   const owner = { userId: randomUUID(), accountId: randomUUID() },
     sibling = randomUUID()
   const sessionId = randomUUID()
-  let authorizer = owner.accountId
+  let authorizer: string = owner.accountId
   const lessonId = course.lessonIds[0],
     sectionId = randomUUID(),
     nextId = randomUUID(),

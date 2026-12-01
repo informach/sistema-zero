@@ -153,6 +153,76 @@ describe('P1-05: pedido com componentes independentes', () => {
     expect(addCalendarMonths('2027-12-31T10:00:00.000Z', 2)).toBe('2028-02-29T10:00:00.000Z')
   })
 
+  test('meses adquiridos preservam o calendário de São Paulo na virada UTC e no ano bissexto', () => {
+    expect(addCalendarMonths('2027-03-01T01:00:00.123Z', 12)).toBe('2028-02-29T01:00:00.123Z')
+    expect(addCalendarMonths('2028-03-01T01:00:00.123Z', 12)).toBe('2029-03-01T01:00:00.123Z')
+  })
+
+  function annualCommand() {
+    return {
+      operationId: randomUUID(),
+      orderId: randomUUID(),
+      componentId: annualLibrary.id,
+      generation: 1,
+      snapshotSha256: 'a'.repeat(64),
+      component: annualLibrary,
+      parentComponent: null,
+      beneficiary: { kind: 'family', familyId: randomUUID() },
+      fundedAt,
+      period: { startsAt: fundedAt, endsAt: '2027-12-01T12:05:00.000Z' },
+    }
+  }
+
+  test('componente da compra não pode gerar uma fonte identificada por outro componente', () => {
+    const command = annualCommand()
+    expect(ComponentFulfillmentCommandSchema.safeParse(command).success).toBe(true)
+    expect(
+      ComponentFulfillmentCommandSchema.safeParse({ ...command, componentId: randomUUID() })
+        .success,
+    ).toBe(false)
+  })
+
+  test('biblioteca anual recusa vigência ilimitada, mensal ou início diferente do adquirido', () => {
+    const command = annualCommand()
+    for (const period of [
+      { startsAt: fundedAt, endsAt: null },
+      { startsAt: fundedAt, endsAt: '2027-01-01T12:05:00.000Z' },
+      { startsAt: '2026-12-02T12:05:00.000Z', endsAt: command.period.endsAt },
+    ])
+      expect(ComponentFulfillmentCommandSchema.safeParse({ ...command, period }).success).toBe(
+        false,
+      )
+  })
+
+  test('ciclo recorrente não pode ser uma licença sem término', () => {
+    const command = {
+      ...annualCommand(),
+      component: monthlyPlan,
+      componentId: monthlyPlan.id,
+      period: { startsAt: fundedAt, endsAt: null },
+    }
+    expect(ComponentFulfillmentCommandSchema.safeParse(command).success).toBe(false)
+  })
+
+  test('período agendado fica vinculado à aquisição congelada', () => {
+    const startsAt = '2027-02-01T12:05:00.000Z',
+      endsAt = '2028-02-01T12:05:00.000Z',
+      component = PurchasedOfferComponentSchema.parse(
+        base({ acquisition: { kind: 'scheduled_license', startsAt, endsAt } }),
+      ),
+      command = {
+        ...annualCommand(),
+        component,
+        componentId: component.id,
+        period: { startsAt, endsAt },
+      }
+    expect(ComponentFulfillmentCommandSchema.safeParse(command).success).toBe(true)
+    expect(
+      ComponentFulfillmentCommandSchema.safeParse({ ...command, period: annualCommand().period })
+        .success,
+    ).toBe(false)
+  })
+
   test('recorrência agrupa só o mesmo acordo e frequência; anual e oficina ficam avulsos', () => {
     const groups = fundingGroups([monthlyPlan, annualLibrary, workshop])
     expect(groups.recurring).toEqual([
