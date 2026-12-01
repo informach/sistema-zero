@@ -163,6 +163,13 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "request_scoped_learning_storage_and_preferences_boundary_prepared",
+          "focusedUnitHttpAndTransport": "56pass/0fail/109asserts",
+          "requestUnitHttp": "31pass/0fail/74asserts",
+          "review": "Independent read-only review found no new issue; no empty round.",
+          "scope": "Headers captured, no global cache, expired proof refreshed outside locks with fixed actor/provenance; terminal failures; strict preference body and no-store. No DI/public registration. Cutover must replace old handlers and PlatformActionService reader together after confirming deployed Auth producer. P1-02 remains open."
+        },
+        {
           "kind": "learning_storage_context_and_namespaced_preferences_prepared",
           "migration": "0187_perpetual_energizer",
           "newSql": "12pass/0fail/40asserts",

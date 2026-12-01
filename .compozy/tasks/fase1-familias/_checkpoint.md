@@ -2,27 +2,26 @@
 
 ## Diretriz atual: execução sequencial
 
-**WIP atual: unidade de trabalho por sujeito + preferências com namespace.**
-0187_perpetual_energizer geradaCLI, inédita: somente learning_preferences com PK
-kind/id. Nenhum backfill/cópia/índice ativo; tabela antiga preservada para runtime
-atual e só pode sair após writers de TODOS ambientes retirados (não DROP na
-cadeia pré-deploy antiga). Produção tinha0 preferências01:36Z; reconferir antes
-cutover, não presumir vazio nem apagar eventual dado real. Novo repo SEMDI/rota.
-withLearningStorageRead/Write: contexto capturado, identidade imutável, lifecycle
-por namespace, timeout restante e conferência pósSQL, semHTTPsoblocks. Criança
-registra classificação com proveniência Auth real, não usa fence do login como
-fence infantil. UUID compartilhado tem2settings. Renamehelperpara
-lockCanonicalLearnerProfile; erros saíram de kids-journey para domain/learning,
-semshim. LegacyPurge só apaga novosadult_kind exatos depois de recusar canônico.
-TransienteSQL extraído decapacity semalterar regra. SQLnovo12/40; conjunto68/286;
-legacy49/256; pós-move26/100; Core7/10. REDpósINSERT0/1→GREEN1/3; teste muta
-contexto duranteespera e nãoaltera origem/prazo capturados. Biome14+drizzlecheck+
-guard187 passaram. Revisão independente semachado. Preflightreadonly02:05Z,
-nome187ausenteambos, Membersstaging8ad/prodd726, canonical186aindaausente.
-Fechar docs/checks epublicar delta187 EXCLUINDOGateway32linhas;186 eAuth0044
-publicadasimutáveis. Depois resolver contexto porrequisição e integrar Writer
-preferências quandoAuthprodutor implantado; demaiswriters/readers/coorte/jobs/
-conversas/Hub/remoçãoV2 eUX continuamP1-02. GateprodjournalMembers continua.
+**WIP atual: resolvedor por requisição + borda de preferências preparada.**
+createLearningStorageRequest captura headers/token; student não depende de UUIDs
+distintos. Deduplica consulta em andamento, sem cache global; renova prova vencida
+fora de locks, ator/proveniência fixos, falha terminal na requisição. Recusa clock
+inválido/recuado e prova futura/vencida ao retorno. Preferência do responsável é
+própria, sem convertê-lo em aluno. LearningPreferencesService/routes preparados
+SEM DI/registro. Corpo estrito e no-store; conjunto foco56/109 (request31/74,
+adapter25/35). Revisão independente limpa. Fechar checks/docs e publicar somente
+esse delta; EXCLUIR Gateway32linhas/teste. Integração futura retira GET/PUT antigos
+e troca também PlatformActionService no mesmo corte, após confirmar produtor Auth
+implantado e preflight de dados produtivos. Não duplicar handlers nem ler tabela
+velha depois de mudar escritor. Demaiswriters/readers/coorte/jobs/conversas/Hub,
+remoçãoV2 e UX continuamP1-02. P1-01 única fechada.
+
+669967f4b publicou namespace e0187 (agora imutável), sem DI/rota. SQLnovo12/40,
+conjunto68/286, legado49/256, Core7/10; RED/GREEN pósSQL. Último preflight02:05Z:
+Membersstaging8ad/prodd726,186/187 ausentes. GateprodjournalMembers continua.
+Checks GitHub669: tipos46559709655 SUCCESS14, SQL46559709458 SUCCESS7,
+interfaces46559709299 eSSH46559709347 SUCCESS. Global46559709402 in_progress;
+897 globalcanceladoautoGitHub, não cancelamos ativos. Não presumir rollout.
 
 897ba07a1 publicou adapterMembers preparado25/35, semDI. Tipos14 GitHub46556970266
 eSQL7 46556970032 SUCCESS; SSH46556970029 SUCCESS. c55 produtorAuthbackend3grupos

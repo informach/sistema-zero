@@ -63,10 +63,40 @@ independente sem achado material; nenhum review vazio criado.
 Preflight de02:05UTC em01/12/2026 foi somente leitura: tabela nova ausente nos
 dois ambientes, Members staging8ad/prodd726, classificação canônica186 ainda
 ausente em ambos. Nenhuma escrita remota, backfill ou mudança de chave ativa.
-Migrações publicadas até186 permanecem imutáveis. Gate de reconciliação do journal
+Migrações publicadas até187 permanecem imutáveis. Gate de reconciliação do journal
 Members em produção permanece obrigatório antes de promover a fase.
 
-O novo repositório ainda NÃO está na DI ou nas rotas públicas. Próximo: resolvedor
-por requisição e integração de preferências após confirmar o produtor Auth
-implantado; converter os demais writers/readers, Jornada/coorte/jobs/conversas,
-ferramentas e Hub e concluir remoçãoV2/UX. P1-02 permanece aberta.
+## Resolução por requisição e corte das preferências
+
+createLearningStorageRequest captura os headers autenticados e exige a credencial
+interna configurada inclusive em desenvolvimento. O contexto student determina o
+namespace infantil antes de comparar UUIDs. Perfil, autorizador atual e SID são
+conferidos pelo produtor Auth; a preferência própria do responsável pertence ao
+namespace adulto, sem torná-lo um aluno adulto. Contextos de suporte ainda não
+qualificados são recusados, sem atribuir uma ação à criança.
+
+Chamadas concorrentes na mesma requisição compartilham a consulta em andamento.
+Não há cache global entre requisições. Uma operação longa renova a conferência
+vencida antes da próxima persistência, sempre fora dos locks SQL. Ator e origem
+histórica permanecem fixos; mudança de proveniência, revogação, erro ou relógio
+inconsistente encerram aquela requisição. A janela é conferida também depois da
+resposta, impedindo que fila/latência transformem uma prova vencida em contexto
+válido. A persistência continua responsável pelo prazo até o efeito SQL final.
+
+LearningPreferencesService e learningPreferencesRoutes estão preparados, SEM DI
+ou registro na aplicação pública. GET/PUT conservam a URL e o corpo `{ palette }`,
+rejeitam campos extras e usam `private, no-store`. O teste HTTP demonstra a
+separação adulto/criança com UUID igual; ele usa stub de contrato para o Auth e
+repositório em memória, não substitui a prova SQL nem comprova integração remota.
+Unidade/HTTP do resolvedor31/74 e transporte25/35 passaram (conjunto56/109).
+Revisão independente somente leitura sem novo achado; nenhum round vazio criado.
+
+No corte de integração, retirar os dois handlers antigos de learning.routes.ts
+e converter no mesmo corte o leitor da escolha de cor de PlatformActionService,
+que hoje ainda consulta ProfilePreferencesRepository. Não registrar factories em
+duplicidade nem trocar somente o escritor. Confirmar antes o produtor Auth
+realmente implantado e repetir o preflight de preferências produtivas. Os checks
+complementares de669967f4b (tipos14, SQL7, interfaces e SSH) passaram no GitHub;
+a validação global ainda estava em execução na última consulta. Isso não é prova
+de rollout. Converter os demais writers/readers, Jornada/coorte/jobs/conversas,
+ferramentas e Hub e concluir remoçãoV2/UX continuam na P1-02, ainda aberta.

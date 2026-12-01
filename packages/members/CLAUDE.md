@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: contexto por requisição (01/12/2026, preparado)
+
+createLearningStorageRequest captura os headers confiáveis e exige token interno
+configurado inclusive em dev. Student é classificado antes de comparar UUIDs;
+autor atual, SID e perfil são conferidos pelo Auth. Preferência própria de
+responsável usa namespace adulto, sem convertê-lo em aluno. Não há cache global:
+prova vencida é renovada fora dos locks, com ator e proveniência fixos; falha é
+terminal na requisição. Relógio inválido/recuado e resposta vencida/futura falham.
+LearningPreferencesService e learningPreferencesRoutes estão preparados SEM DI
+ou registro. Ao integrar, retirar GET/PUT antigos e trocar também o leitor de cor
+do PlatformActionService no mesmo corte. Não montar rotas duplicadas nem ativar
+consumidor antes de confirmar o produtor Auth implantado. Foco unidade/HTTP e
+transporte56/109, revisão independente sem achado. Guia persistencia-sujeito.md.
+
 ## P1-02: persistência por sujeito (01/12/2026, preparada)
 
 Core LearningStorageContext distingue adulto de perfil com scope Auth resolvido.
