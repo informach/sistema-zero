@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: consumidor de fontes históricas preparado (01/12/2026, sem DI)
+
+HistoryIdentitySourceHttpGateway consulta Auth privado por operação e correlaciona
+ator/SID/seleção/operador/IDs, recalcula hash e confere janela. captureHistoryIdentitySource
+captura uma cópia e congela os fatos estritos; coexistência/divergência não
+viram classificação. Mutação externa não muda origem/prazo. Falha não simula
+ausência; guard usa LEARNING_HISTORY_SOURCE_UNAVAILABLE503 inclusive após captura.
+Gateway6/32, regressão três gateways37/99, review independente limpo. SemDDL/DI/
+rota/importação; confirmar Auth5b16 implantado antes de compor. Classificação,
+importador/V2/UX e P102/021001 seguem abertos. Guia fontes-identidade-historica.
+
 ## P1-02: coorte histórica durável preparada (01/12/2026, sem DI)
 
 0191_clever_sentinels oficial cria só conversation_history_plans/items e FKnova.

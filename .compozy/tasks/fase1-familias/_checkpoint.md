@@ -2,6 +2,18 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: consumidor de fontes históricas preparado, sem DI.**
+Gateway privado correlaciona conta/SID/IDs/operador, recalcula hash e valida janela.
+Captura antes da rede e congela profundamente fatos sem escolher namespace/origem;
+mutação não amplia prazo. Erro/negação não simulam ausência; guard503 uniforme.
+Unit6/32, regressão3gateways37/99, review independente limpo. SemDDL/DI/rota ou
+classificação/importação real. Produtor5b16f4a6f já publicado após integrar9b837
+Morada sem conflito; SQL7GitHub46621714435, interfaces46621714639 eSSH46621714587
+aprovados, tipos46621714497 emandamento. Globaldc46619199976 ainda rodando. Não
+presumir Auth5b16 READY. Próximo: ledger de classificação por evidência com
+fontes reais, importador/jobs/consumidores/efeitos/licença/V2/UX/corte. P102/021001
+abertos; P104 outra sessão, WIPGateway/prefs/provider LOCAL preservado.
+
 **P1-02 ativa: produtor privado de fontes de identidade histórica registrado.**
 Auth learning-history-identities usa sessão própria admin atual e fontes no mesmo
 readonlysnapshot. staff-session-state extrai sem mudar predicados do produtor

@@ -50,9 +50,11 @@ guarda, licença ou permissão de atendimento.
   recusa de cliente/staff/Kids/suporte/revogação e falha de origem interna.
 - [x] Rodar regressão Auth/Core apropriada, revisar, corrigir e registrar evidências:
   SQL195/928, foco10/63, HTTP135/524, Core18/45, revisão independente limpa.
-- [ ] Consumidor privado Members valida correlação, hash e janela; nenhuma DI
-  antes de confirmar produtor implantado. Classificação usa evidência explícita
-  e mantém casos insuficientes em revisão, sem alterar dados automaticamente.
+- [x] Consumidor privado Members valida correlação, hash e janela e congela fatos:
+  testes6/32 e regressão37/99, revisão independente limpa; sem DI.
+- [ ] Compor somente depois de confirmar produtor implantado. Classificação usa
+  evidência explícita e mantém casos insuficientes em revisão, sem alterar dados
+  automaticamente.
 
 Esta inspeção não congela o histórico do Auth nem substitui prova original que
 não exista mais. O ledger de classificação deve registrar os fatos/hashes usados

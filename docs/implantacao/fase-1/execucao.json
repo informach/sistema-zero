@@ -165,6 +165,13 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "history_identity_source_consumer_prepared",
+          "focused": "6pass/0fail/32asserts",
+          "gatewayRegression": "37pass/0fail/99asserts; 3 files",
+          "independentReview": "clean; no empty review round",
+          "scope": "Private Auth source gateway correlates request/operator/selection/facts, verifies canonical hash and purpose window, captures deeply immutable facts and fails closed. No classification, import, DDL, consumer DI/routes or real operation. Actual producer rollout must be confirmed before composition. P1-02 and021001 open."
+        },
+        {
           "kind": "history_identity_source_inspection_producer",
           "sql": "195pass/0fail/928asserts",
           "focusedSql": "10pass/0fail/63asserts; new source cases and existing staff authority",
