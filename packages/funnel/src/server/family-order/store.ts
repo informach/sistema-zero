@@ -61,7 +61,13 @@ export type NewFamilyOrder = Readonly<{
   acceptances: readonly (typeof componentAcceptances.$inferInsert)[]
   charges: readonly Omit<
     ChargeRow,
-    'paymentId' | 'subscriptionId' | 'state' | 'attemptedAt' | 'createdAt' | 'updatedAt'
+    | 'paymentId'
+    | 'subscriptionId'
+    | 'state'
+    | 'attemptedAt'
+    | 'initialOutcome'
+    | 'createdAt'
+    | 'updatedAt'
   >[]
   fundings: readonly Omit<
     FundingRow,
@@ -148,7 +154,12 @@ export function createFamilyOrderStore(db: Database) {
     let reviewReason = order.reviewReason
     const read = readOrderSnapshot(order)
     if (!read.ok) {
-      if (components.some((item) => item.fundingState === 'funded')) reviewReason ??= read.reason
+      reviewReason ??= read.reason
+      if (!order.snapshotInvalidAt)
+        await tx
+          .update(familyOrders)
+          .set({ snapshotInvalidAt: now })
+          .where(eq(familyOrders.id, orderId))
     } else if (!reviewReason) {
       const plan = planOperations({
         snapshot: read.snapshot,
@@ -406,13 +417,30 @@ export function createFamilyOrderStore(db: Database) {
      */
     async beginDispatch(charge: Pick<ChargeRow, 'id' | 'orderId'>, now: Date): Promise<boolean> {
       return change(charge.orderId, now, async (tx) => {
+        const [order] = await tx
+          .select()
+          .from(familyOrders)
+          .where(eq(familyOrders.id, charge.orderId))
+        if (
+          !order ||
+          order.state !== 'awaiting_payment' ||
+          order.snapshotInvalidAt ||
+          !readOrderSnapshot(order).ok
+        )
+          return false
         const rows = await tx
           .update(orderCharges)
           .set({
             attemptedAt: sql`coalesce(${orderCharges.attemptedAt}, ${now.toISOString()}::timestamptz)`,
             updatedAt: now,
           })
-          .where(and(eq(orderCharges.id, charge.id), eq(orderCharges.state, 'pending')))
+          .where(
+            and(
+              eq(orderCharges.id, charge.id),
+              eq(orderCharges.orderId, charge.orderId),
+              eq(orderCharges.state, 'pending'),
+            ),
+          )
           .returning({ id: orderCharges.id })
         return rows.length > 0
       })
@@ -420,7 +448,11 @@ export function createFamilyOrderStore(db: Database) {
 
     async recordDispatch(
       charge: Pick<ChargeRow, 'id' | 'orderId'>,
-      result: Readonly<{ paymentId: string | null; subscriptionId: string | null }>,
+      result: Readonly<{
+        paymentId: string | null
+        subscriptionId: string | null
+        initialOutcome: ChargeRow['initialOutcome']
+      }>,
       now: Date,
     ) {
       await change(charge.orderId, now, async (tx) => {
@@ -430,9 +462,16 @@ export function createFamilyOrderStore(db: Database) {
             state: 'dispatched',
             paymentId: result.paymentId,
             subscriptionId: result.subscriptionId,
+            initialOutcome: result.initialOutcome,
             updatedAt: now,
           })
-          .where(and(eq(orderCharges.id, charge.id), eq(orderCharges.state, 'pending')))
+          .where(
+            and(
+              eq(orderCharges.id, charge.id),
+              eq(orderCharges.orderId, charge.orderId),
+              eq(orderCharges.state, 'pending'),
+            ),
+          )
       })
     },
 
@@ -680,6 +719,7 @@ export function createFamilyOrderStore(db: Database) {
         .where(
           and(
             lt(familyOrders.updatedAt, cutoff),
+            isNull(familyOrders.snapshotInvalidAt),
             or(
               eq(familyOrders.creditState, 'pending'),
               and(

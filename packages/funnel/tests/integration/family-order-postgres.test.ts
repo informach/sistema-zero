@@ -460,6 +460,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const { paymentId, subscriptionId } = ctx.payments.subscription()
       expect(await ctx.webhook(paymentEvents.failed(paymentId, subscriptionId))).toBe(200)
       expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
+      await ctx.service.create(input)
+      expect(ctx.payments.calls.map((call) => call.kind)).toEqual(['subscription'])
       expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
       const recovered = await ctx.status(order.orderId)
       expect(recovered.components[0]?.deliveryState).toBe('completed')
@@ -745,6 +747,30 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   })
 
   describe('integridade da entrega', () => {
+    test('snapshot adulterado antes do dispatch não reserva mais crédito nem cria cobrança', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10_000)
+      const input = ctx.input({ creditCents: 5_000 })
+      ctx.credits.fail({ call: 'reserve', mode: 'down' })
+      expect(await failure(ctx.service.create(input))).not.toBeNull()
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (!order) throw new Error('Fixture sem pedido.')
+      await db
+        .update(familyOrders)
+        .set({
+          snapshot: {
+            ...order.snapshot,
+            components: order.snapshot.components.map((item, index) =>
+              index === 0 ? { ...item, description: 'Descrição alterada no banco.' } : item,
+            ),
+          },
+        })
+        .where(eq(familyOrders.id, order.id))
+      ctx.credits.fail(null)
+      const resumed = await ctx.service.create(input)
+      expect(resumed.state).toBe('needs_review')
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect(ctx.credits.states()).toHaveLength(0)
+    }, 60_000)
     test('mesma chave repete o pedido e recusa outro conteúdo', async () => {
       const ctx = setup([ANNUAL_LIBRARY])
       const input = ctx.input()

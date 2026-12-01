@@ -8,8 +8,8 @@ created_at: 2026-12-01T20:44:53Z
 ## Summary
 
 - Total: 5
-- Resolved: 2
-- Unresolved: 3
+- Resolved: 4
+- Unresolved: 1
 
 Quatro altos e um médio na entrega20e404b01. Revisão independente somente
 leitura confirmou código e não executou testes. Provas adversariais e todos os
@@ -25,4 +25,8 @@ As quatro restantes continuam pendentes; planos/aceites não são encerrados.
 
 Issue002 também corrigida: UNKNOWN não expira nem libera crédito/família;
 intenção nunca tentada pode expirar. SQL33/226 e revisão independente limpa.
-003–005 continuam pendentes; não é aceite da P1-05.
+003/005 corrigidas pela root: resultado inicial persistido bloqueia avulsos
+no retry até recuperação paga; snapshot inválido impede reserva/despacho e
+fica fora da fila financeira. SQL34/231, com RED dos dois sintomas, e revisão
+independente final limpa. Migration Funnel0028 oficial. Somente004, período
+financeiro inicial canônico, permanece pendente. Não é aceite da P1-05.

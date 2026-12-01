@@ -479,6 +479,7 @@ export const familyOrders = funil.table(
     state: text('state').$type<FamilyOrderState>().notNull(),
     snapshot: jsonb('snapshot').$type<PurchasedOfferSnapshotV2>().notNull(),
     snapshotSha256: text('snapshot_sha256').notNull(),
+    snapshotInvalidAt: timestamp('snapshot_invalid_at', { withTimezone: true }),
     quoteId: uuid('quote_id').notNull(),
     saleTotalCents: integer('sale_total_cents').notNull(),
     appliedCreditCents: integer('applied_credit_cents').notNull(),
@@ -580,6 +581,7 @@ export const orderCharges = funil.table(
     state: text('state').$type<'pending' | 'dispatched' | 'paid' | 'failed'>().notNull(),
     /** Primeira chamada ao Payments. `pending` com valor = resposta perdida, nunca "não cobrada". */
     attemptedAt: timestamp('attempted_at', { withTimezone: true }),
+    initialOutcome: text('initial_outcome').$type<'open' | 'refused' | 'closed'>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
@@ -589,6 +591,10 @@ export const orderCharges = funil.table(
     index('order_charges_subscription_idx').on(t.subscriptionId),
     index('order_charges_order_idx').on(t.orderId),
     check('order_charges_kind_check', sql`${t.kind} in ('subscription', 'one_time')`),
+    check(
+      'order_charges_initial_outcome_check',
+      sql`${t.initialOutcome} is null or ${t.initialOutcome} in ('open', 'refused', 'closed')`,
+    ),
     check(
       'order_charges_state_check',
       sql`${t.state} in ('pending', 'dispatched', 'paid', 'failed')`,

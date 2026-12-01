@@ -1,5 +1,16 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Recusa e integridade antes do efeito financeiro (01/12/2026)
+
+Funnel0028 persiste initial_outcome; assinatura dispatched recusada ou de
+resultado legado desconhecido impede avulsos no retry até pagamento canônico.
+Não cancelar a assinatura recuperável. Snapshot inválido sempre vira revisão,
+inclusive antes de financiar: snapshot_invalid_at conserva a interrupção e
+retira o pedido da fila de crédito. settleCredit valida antes dos efeitos e
+beginDispatch reconfere sob o lock do pedido (sem HTTP). SQL34/231, RED dos dois
+sintomas e review independente limpo. Reviews045003/005 resolvidas;004 ainda
+aberta. A unidade não fecha o aceite comercial nem ativa ofertas.
+
 ## P1-05: tentativa incerta não expira (01/12/2026)
 
 pending+attemptedAt pode ter criado cobrança mesmo sem recordDispatch. Tanto

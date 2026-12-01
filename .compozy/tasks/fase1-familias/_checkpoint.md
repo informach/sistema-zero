@@ -1,5 +1,15 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — recusa inicial e snapshot antes da cobrança, reviews045/003 e005.**
+Funnel0028 oficial adiciona initial_outcome e snapshot_invalid_at, com campos
+nullable sem inventar legado. Retry da assinatura recusada não cobra os avulsos;
+pagamento recuperado permite avançar. Snapshot inválido bloqueia antes de
+reserva/despacho, vira revisão e sai da fila de crédito. SQL34/231, RED dos
+sintomas e revisão independente final limpa. 045004 continua aberta, assim
+como UI044001–004 e os aceites P1-02/P1-03/P1-05. Auth0048/worker adulto chegou
+ao remoto: integração ainda condicionada à revisão dos peers e finalização.
+Nenhuma cobrança, purga ou produção executada.
+
 **01/12 — pedido financeiro incerto não expira, reviews045/002 corrigida.**
 staleOrders/closeUncharged protegem pending+attemptedAt e conservam família e
 crédito; usam a mesma cerca do dispatch. Compõe045001 durável, sem timeout

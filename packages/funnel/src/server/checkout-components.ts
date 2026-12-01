@@ -322,6 +322,10 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
    */
   async function settleCredit(orderId: string) {
     let detail = await detailOrThrow(orderId)
+    if (detail.order.snapshotInvalidAt || !readOrderSnapshot(detail.order).ok) {
+      await deps.store.settle(orderId, deps.clock())
+      return
+    }
     if (detail.order.creditState === 'pending') {
       let reserved: Awaited<ReturnType<CreditsPort['reserve']>>
       try {
@@ -379,6 +383,12 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       (a, b) => Number(a.kind === 'one_time') - Number(b.kind === 'one_time'),
     )
     for (const charge of charges) {
+      if (
+        charge.kind === 'subscription' &&
+        charge.state === 'dispatched' &&
+        charge.initialOutcome !== 'open'
+      )
+        return
       if (charge.state !== 'pending') continue
       const { payer, recurringCard, oneTimeMethod } = input
       if (!payer) return
@@ -422,7 +432,11 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       }
       await deps.store.recordDispatch(
         charge,
-        { paymentId: result.paymentId, subscriptionId: result.subscriptionId },
+        {
+          paymentId: result.paymentId,
+          subscriptionId: result.subscriptionId,
+          initialOutcome: result.outcome,
+        },
         deps.clock(),
       )
       if (result.outcome === 'closed') await deps.store.closeCharge(charge, deps.clock())
