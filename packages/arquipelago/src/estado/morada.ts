@@ -43,6 +43,11 @@ export interface MoradaState {
   owned: string[]
   status: 'idle' | 'loading' | 'ready' | 'saving' | 'error' | 'conflict'
   error: string | null
+  /**
+   * O motivo do último gesto recusado (01/12/2026): a tela mostra na linha da dica, como o quarto da
+   * plataforma, em vez da faixa de erro com "Tentar novamente" (que recarregaria a casa).
+   */
+  refusal: string | null
   dirty: boolean
   recovery: MoradaHouse | null
   resting: MoradaRest | null
@@ -113,7 +118,16 @@ const sameHouse = (left: MoradaHouse, right: MoradaHouse) =>
 
 type DocumentState = Pick<
   MoradaState,
-  'house' | 'revision' | 'owned' | 'status' | 'error' | 'dirty' | 'recovery' | 'before' | 'after'
+  | 'house'
+  | 'revision'
+  | 'owned'
+  | 'status'
+  | 'error'
+  | 'refusal'
+  | 'dirty'
+  | 'recovery'
+  | 'before'
+  | 'after'
 >
 const emptyDocument = (): DocumentState => ({
   house: null,
@@ -121,6 +135,7 @@ const emptyDocument = (): DocumentState => ({
   owned: [],
   status: 'idle',
   error: null,
+  refusal: null,
   dirty: false,
   recovery: null,
   before: [],
@@ -133,6 +148,7 @@ function documentOf(state: MoradaState): DocumentState {
     owned: state.owned,
     status: state.status,
     error: state.error,
+    refusal: state.refusal,
     dirty: state.dirty,
     recovery: state.recovery,
     before: state.before,
@@ -378,7 +394,7 @@ export function createCasaMoradaStore(
       const semPosse = semPosseNaCasa(house, posseDaCasa(get().owned, current))
       if (semPosse) errors.push(recadoDaPosse(semPosse))
       if (errors.length) {
-        set({ error: errors[0] })
+        set({ refusal: errors[0] ?? null })
         return false
       }
       try {
@@ -396,6 +412,7 @@ export function createCasaMoradaStore(
         before: [...get().before.slice(-59), current],
         after: [],
         error: null,
+        refusal: null,
       })
       reflect(house)
       return true

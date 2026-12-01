@@ -3,6 +3,7 @@ import {
   applyMoradaPlacement,
   createMoradaHouse,
   emptyMoradaHistory,
+  isMoradaMiudeza,
   MORADA_BUILD_TYPES,
   MORADA_CATALOG,
   MORADA_HISTORY_LIMIT,
@@ -10,15 +11,26 @@ import {
   type MoradaHouse,
   moradaBoundaryMargin,
   moradaBuildType,
+  moradaFloorSpotNear,
+  moradaFreeSpot,
+  moradaGoesOnTop,
   moradaInsideRoom,
   moradaInstanceCenter,
+  moradaInstanceWorld,
   moradaOpeningWallsFor,
+  moradaOverlap,
   moradaPlace,
+  moradaPlaceOnSurface,
+  moradaPlaceTarget,
   moradaRemove,
   moradaRemoveProblem,
   moradaRotateAroundCenter,
+  moradaSize,
+  moradaSurfaces,
+  moradaTrayTab,
   moradaWallOpenings,
   moradaWalls,
+  moradaWallTop,
   pushMoradaHistory,
   redoMoradaHistory,
   undoMoradaHistory,
@@ -408,5 +420,186 @@ describe('modo construção: a folga da borda é uma só', () => {
     const next = applyMoradaPlacement(house, p)
     expect(moradaInsideRoom(next, p.instance)).toBe(true)
     expect(validateMoradaHouse(next)).toEqual([])
+  })
+})
+
+describe('quarto mais fácil: superfícies, altura e troféus (01/12/2026)', () => {
+  test('a peça de parede mais alta que a parede não recebe uma altura impossível', () => {
+    const house = createMoradaHouse()
+    for (const id of [
+      'moveis/escola/cortina_palco_fechada',
+      'moveis/escola/cortina_palco_aberta',
+    ]) {
+      const placement = moradaPlace(house, id, [0, -2.8], { height: 1.6 })
+      expect(placement.valid).toBe(false)
+      expect(placement.reason).toContain('mais alta')
+    }
+  })
+  const DESK = 'moveis/mesas/escrivaninha_gaveteiro_azul'
+  const CACTUS = 'moveis/plantas/planta_mini_cacto_flor'
+  const FRAME = 'moveis/objetos/porta_retrato_rosa'
+  const PICTURE = 'moveis/quadros/quadro_mar_ilha'
+  const SHOWCASE = 'moveis/escola/vitrine_trofeus'
+  const withDesk = (rotation = 0) => {
+    const house = createMoradaHouse()
+    house.instances.push({
+      id: 'mesa',
+      pieceId: DESK,
+      roomId: house.roomId,
+      position: [-2, 0, -2],
+      rotation,
+    })
+    return house
+  }
+  const top = (house: MoradaHouse) => {
+    const s = moradaSurfaces(house).find((x) => x.parentId === 'mesa' && x.slotId === 'slot_tampo')
+    if (!s) throw new Error('tampo')
+    return s
+  }
+
+  test('as superfícies são os encaixes à vista, na base, girados com o móvel', () => {
+    const house = withDesk(Math.PI / 2)
+    const surfaces = moradaSurfaces(house).filter((s) => s.parentId === 'mesa')
+    // As gavetas (`part`) ficam de fora.
+    expect(surfaces.map((s) => s.slotId)).toEqual(['slot_tampo'])
+    expect(top(house).center[1]).toBeCloseTo(0.75)
+    expect(
+      moradaSurfaces(house, undefined, undefined, 'mesa').some((s) => s.parentId === 'mesa'),
+    ).toBe(false)
+  })
+
+  test('pôr em cima: passos de 5 cm, em pé na base, vários por tampo sem encostar', () => {
+    let house = withDesk()
+    const s = top(house)
+    const a = moradaPlaceOnSurface(house, CACTUS, s, [s.center[0] - 0.31, s.center[2] + 0.02])
+    expect(a.valid).toBe(true)
+    expect(a.instance.parentId).toBe('mesa')
+    expect(a.instance.position[1]).toBeCloseTo(-piece(CACTUS).min[1])
+    const cx = a.instance.position[0] + (piece(CACTUS).min[0] + piece(CACTUS).max[0]) / 2
+    expect(Math.round(cx / 0.05) * 0.05).toBeCloseTo(cx)
+    house = applyMoradaPlacement(house, a)
+    const same = moradaPlaceOnSurface(house, FRAME, s, [s.center[0] - 0.31, s.center[2]])
+    expect(same.valid).toBe(false)
+    expect(same.reason).toContain('Encosta')
+    const b = moradaPlaceOnSurface(house, FRAME, s, [s.center[0] + 0.3, s.center[2]])
+    expect(b.valid).toBe(true)
+    house = applyMoradaPlacement(house, b)
+    expect(validateMoradaHouse(house)).toEqual([])
+    // Onde a peça fica no cômodo: em cima do tampo.
+    const world = moradaInstanceWorld(house, a.instance.id)
+    expect(world?.position[1]).toBeCloseTo(0.75 - piece(CACTUS).min[1])
+  })
+
+  test('não põe em cima de si mesma nem do que está em cima dela', () => {
+    const house = withDesk()
+    const desk = house.instances.find((i) => i.id === 'mesa')!
+    const s = top(house)
+    expect(
+      moradaPlaceOnSurface(house, DESK, s, [s.center[0], s.center[2]], { base: desk }).valid,
+    ).toBe(false)
+  })
+
+  test('o primeiro lugar livre vai de baixo para cima e da esquerda para a direita', () => {
+    let house = createMoradaHouse()
+    house.instances.push({
+      id: 'vitrine',
+      pieceId: SHOWCASE,
+      roomId: house.roomId,
+      position: [-2, 0, -2.6],
+      rotation: 0,
+    })
+    const surfaces = () => moradaSurfaces(house).filter((s) => s.parentId === 'vitrine')
+    const first = moradaFreeSpot(house, CACTUS, surfaces())
+    expect(first?.instance.slotId).toBe('slot_prateleira_1')
+    house = applyMoradaPlacement(house, first!)
+    const second = moradaFreeSpot(house, FRAME, surfaces())
+    expect(second?.instance.slotId).toBe('slot_prateleira_1')
+    expect(second!.instance.position[0]).toBeGreaterThan(first!.instance.position[0])
+  })
+
+  test('descer de um móvel cai no chão perto dele', () => {
+    const house = withDesk()
+    const p = moradaFloorSpotNear(house, CACTUS, [-2, -2])
+    expect(p?.valid).toBe(true)
+    expect(p?.instance.parentId).toBeUndefined()
+    expect(Math.hypot(p!.instance.position[0] + 2, p!.instance.position[2] + 2)).toBeLessThan(1.6)
+  })
+
+  test('móvel de chão volta ao chão; a peça de parede segue a altura do ponteiro em 10 cm', () => {
+    const house = createMoradaHouse()
+    const bed = house.instances.find((i) => i.id === 'cama-inicial')!
+    const raised = {
+      ...bed,
+      position: [bed.position[0], 0.5, bed.position[2]] as [number, number, number],
+    }
+    const moved = moradaPlace(house, bed.pieceId, [2.5, 0], { base: raised })
+    expect(moved.instance.position[1]).toBeCloseTo(-piece(bed.pieceId).min[1])
+    const p = moradaPlace(house, PICTURE, [0, -2.8], { height: 1.83 })
+    expect(p.valid).toBe(true)
+    const middle = (piece(PICTURE).min[1] + piece(PICTURE).max[1]) / 2
+    expect(p.instance.position[1] + middle).toBeCloseTo(1.8)
+    const high = moradaPlace(house, PICTURE, [0, -2.8], { height: 9 })
+    expect(high.instance.position[1] + piece(PICTURE).max[1]).toBeLessThanOrEqual(3.01)
+  })
+
+  test('troféu entra uma vez na casa; mover o mesmo continua valendo', () => {
+    let house = createMoradaHouse()
+    const trophy = 'trophy/trofeu-console'
+    const p = moradaPlace(house, trophy, [1, 1])
+    expect(p.valid).toBe(true)
+    house = applyMoradaPlacement(house, p)
+    const again = moradaPlace(house, trophy, [-1, 1])
+    expect(again.valid).toBe(false)
+    expect(again.reason).toContain('já está na sua casa')
+    expect(moradaPlace(house, trophy, [-1, 1], { base: p.instance }).valid).toBe(true)
+  })
+
+  test('peça de apoio solta no chão não atravessa a cama; a altura conta na colisão', () => {
+    const house = createMoradaHouse()
+    const bed = house.instances.find((i) => i.id === 'cama-inicial')!
+    const [x, z] = moradaInstanceCenter(bed, piece(bed.pieceId))
+    expect(moradaPlace(house, CACTUS, [x, z]).valid).toBe(false)
+    const lamp = {
+      id: 'alto',
+      pieceId: BED,
+      roomId: house.roomId,
+      position: [bed.position[0], 3, bed.position[2]] as [number, number, number],
+      rotation: bed.rotation,
+    }
+    expect(moradaOverlap(house, lamp, undefined, undefined)).toBeNull()
+  })
+
+  test('o alvo do ponteiro decide: chão, superfície ou parede', () => {
+    const house = withDesk()
+    const s = top(house)
+    const floor = moradaPlaceTarget(house, CACTUS, { kind: 'floor', point: [1, 1] })
+    expect(floor.instance.parentId).toBeUndefined()
+    const onTop = moradaPlaceTarget(house, CACTUS, {
+      kind: 'surface',
+      parentId: 'mesa',
+      slotId: 'slot_tampo',
+      point: [s.center[0], s.center[2]],
+    })
+    expect(onTop.valid).toBe(true)
+    expect(onTop.instance.parentId).toBe('mesa')
+    const wall = moradaPlaceTarget(house, PICTURE, { kind: 'wall', point: [0, -2.8], height: 2 })
+    const middle = (piece(PICTURE).min[1] + piece(PICTURE).max[1]) / 2
+    expect(wall.instance.position[1] + middle).toBeCloseTo(2)
+    expect(moradaGoesOnTop(piece(CACTUS))).toBe(true)
+    expect(moradaGoesOnTop(piece(BED))).toBe(false)
+    expect(moradaWallTop(house)).toBeGreaterThanOrEqual(2.5)
+  })
+
+  test('tamanho, miudeza e a aba da loja', () => {
+    expect(moradaSize(piece(CACTUS))).toEqual({ classe: 'P', cm: 17 })
+    expect(moradaSize(piece(BED)).classe).toBe('G')
+    expect(isMoradaMiudeza(piece('moveis/brinquedos/arvore_madeira_redonda'))).toBe(false)
+    const tiny = Object.values(MORADA_CATALOG.pieces).find((p) => Math.max(...p.size) < 0.05)
+    expect(tiny && isMoradaMiudeza(tiny)).toBe(true)
+    expect(moradaTrayTab(piece(CACTUS))).toBe('plantas')
+    expect(moradaTrayTab(piece('trophy/trofeu-console'))).toBe('trofeus')
+    expect(moradaTrayTab(piece(SHOWCASE))).toBe('trofeus')
+    expect(moradaTrayTab(piece(PICTURE))).toBe('enfeites')
+    expect(moradaTrayTab(piece(BED))).toBe('moveis')
   })
 })

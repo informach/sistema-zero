@@ -307,7 +307,7 @@ test('peça paga ou bichinho que não são dela não entram; o que já está na 
   })
   await store.getState().enter(true)
   expect(store.getState().edit({ ...store.getState().house!, pet })).toBe(false)
-  expect(store.getState().error).toMatch(/Meu quarto/)
+  expect(store.getState().refusal).toMatch(/Meu quarto/)
   // A casa guardada já tinha a peça paga e o bichinho: continuam valendo para editar.
   const outro = setup()
   outro.envelope.house = { ...comPaga(outro.envelope.house), pet }

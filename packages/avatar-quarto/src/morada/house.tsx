@@ -6,9 +6,10 @@ import {
   type MoradaInstance,
   type MoradaVector,
 } from '@sistemazero/core/morada'
+import type { ReactNode } from 'react'
 import type { Object3D } from 'three'
 import { MoradaRoomPet } from './pet-room'
-import { MoradaPieceView } from './piece'
+import { MoradaPieceView, type MoradaPieceViewProps } from './piece'
 
 /** Um documento, sem física: o consumidor do jogo cria colisores a partir do mesmo catálogo. */
 export function MoradaHouseView({
@@ -19,6 +20,8 @@ export function MoradaHouseView({
   interactive = false,
   onSelect,
   onMove,
+  onGrab,
+  bounce,
   onPieceLoad,
   showPet = true,
   petReducedMotion = false,
@@ -28,8 +31,11 @@ export function MoradaHouseView({
   roomId?: string
   paused?: boolean
   interactive?: boolean
-  onSelect?: (instance: MoradaInstance) => void
+  onSelect?: MoradaPieceViewProps['onSelect']
   onMove?: (instance: MoradaInstance, position: MoradaVector) => void
+  onGrab?: MoradaPieceViewProps['onGrab']
+  /** A peça que acabou de pousar e o contador do pouso (o pulinho; 01/12/2026). */
+  bounce?: { id: string; n: number } | null
   onPieceLoad?: (instance: MoradaInstance, root: Object3D, activate: () => void) => void
   showPet?: boolean
   /** O passeio ocioso é decorativo: corpo e clipe param juntos. */
@@ -38,6 +44,14 @@ export function MoradaHouseView({
   const render = (instance: MoradaInstance, ancestors: ReadonlySet<string>) => {
     if (ancestors.has(instance.id)) return null
     const next = new Set([...ancestors, instance.id])
+    // Vários por encaixe (01/12/2026): um portal por encaixe, cada peça com a própria chave.
+    const bySlot = new Map<string, ReactNode[]>()
+    for (const child of house.instances) {
+      if (child.parentId !== instance.id || !child.slotId) continue
+      const list = bySlot.get(child.slotId) ?? []
+      list.push(render(child, next))
+      bySlot.set(child.slotId, list)
+    }
     return (
       <MoradaPieceView
         key={instance.id}
@@ -47,10 +61,10 @@ export function MoradaHouseView({
         interactive={interactive}
         onSelect={onSelect}
         onMove={onMove}
+        onGrab={onGrab}
+        bounce={bounce?.id === instance.id ? bounce.n : undefined}
         onLoad={onPieceLoad ? (root, activate) => onPieceLoad(instance, root, activate) : undefined}
-        attachments={house.instances
-          .filter((i) => i.parentId === instance.id && i.slotId)
-          .map((child) => ({ slotId: child.slotId ?? '', children: render(child, next) }))}
+        attachments={[...bySlot].map(([slotId, children]) => ({ slotId, children }))}
       />
     )
   }

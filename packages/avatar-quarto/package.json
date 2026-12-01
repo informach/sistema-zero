@@ -15,6 +15,7 @@
     "./quarto/pet-walk": "./src/quarto/pet-walk.ts",
     "./use-reduced-motion": "./src/use-reduced-motion.ts",
     "./morada/catalog": "./src/morada/catalog.ts",
+    "./morada/editor": "./src/morada/editor.tsx",
     "./morada/house": "./src/morada/house.tsx",
     "./morada/instance": "./src/morada/instance.ts",
     "./morada/pet": "./src/morada/pet.tsx",

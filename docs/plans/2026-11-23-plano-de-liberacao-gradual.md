@@ -420,3 +420,17 @@ Fase operacional restrita: o plano46603066023 mostrou apenas dois acréscimos de
 Candidata final b046991a2, PR309. A qualificação dirigida46606368564 aprovou12/12grupos:9pacotes em tipos,6.582casos funcionais,38SQL, schema completo migrado, contraprova de precisão do Pinta,28ensaios de cenas e3percursos Pinta/Molda→Estúdio com executor real. O modelo criado no Molda chegou ao jogo, cumpriu objetivos e foi entregue com os mesmos bytes. A única mudança posterior foi formatação/documentação; os gates da árvore final são46607422689 (dirigido),46607430736 (CI),46607430312 (plano) e46607430323 (equivalência).
 
 Ainda sem merge/deploy de aplicação. A configuração está conciliada (plano anterior com delta zero). A referência para preservação dos cursos é a leitura SQL readonly completa de297ids únicos, fonte d726d4cd, migration0177. A paginação anterior do Admin tinha uma linha duplicada; os296registros únicos dela coincidem com a referência completa. Nenhum curso será publicado por esta entrega. Detalhes no [plano de execução](2026-12-01-pinta-molda-cenas-promocao.md).
+
+<!-- morada-release-checkpoint -->
+
+### Quarto, troféus e cenas — 01/12/2026
+
+R2 concluído nos dois buckets:6.693 arquivos por bucket, dez novos enviados, catálogo idêntico e hashes verificados. Arte integrada à main de artes-3d; secrets temporários removidos.
+
+Paridade de código concluída pelo PR311, merge30e620cb44a0235244012026ef2c50c57d13033f, preservando a frente concorrente. A candidata de produção edb66a8c8 é ancestral da staging. O checkout integrado é sistema-zero-staging-parity; o checkout principal e seus54 commits locais permanecem preservados.
+
+Quarto: PR310 integrado à main63db485727 e publicado pelas ondas46753133796 e46755049086 nos seis serviços, com saúde e retirada dos predecessores. Jornada4 e10 casas/218 instâncias preservadas;18 mapas de materiais vazios são a normalização já existente. Construir da Comunidade abriu a vitrine nova sem erro. O aceite Kids identificou reaproveitamento de cache CORS da Comunidade; a correção assina URLs por origem e revisa os endereços para descartar302antigos. Prova inicial R2 real46760035873 aprovada para os dois domínios; correção completa em qualificação. Não considerar o aceite Kids concluído apenas pelo deploy saudável.
+
+Limpeza:84 manifestos analisados;29 cenas,3 quizzes,50 comandos e6 conexões exclusivas retirados na candidata, preservando8 cenas/24 previsões Meu Jeito e2 cenas com uso histórico real. Produção conserva63manifestos e atualiza só9referências;21novos ficam na staging. Quatro tipos e10.120 testes da retirada isolada aprovados; candidata conjunta com CORS também passou nos quatro tipos. Uma expectativa antiga da miniatura foi corrigida e repetida com19testes aprovados. Navegador/R2 real e CI integral finais ainda pendentes; nenhum deploy desta limpeza e nenhum curso publicado. Leituras readonly:297/304cursos, zero referências aos32IDs, metadados preservados, nenhuma escrita/truncagem. [Plano, provas e operações restantes](2026-12-01-quarto-cenas-staging.md).
+
+<!-- /morada-release-checkpoint -->
