@@ -2,6 +2,10 @@ import type { LearningStorageContext } from '@sistemazero/core/learning-identity
 import { eq } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import {
+  type LearningLessonPublication,
+  LearningLessonPublicationSchema,
+} from '../../../domain/learning/lesson-publication'
+import {
   PlatformActionEvidenceSchema,
   PlatformActionOutcomeSchema,
   PlatformActionRequestSchema,
@@ -14,7 +18,11 @@ import type {
   SaveLearningPlatformAction,
 } from '../../../domain/ports/learning-platform-action-repository.port'
 import type { Database } from './db'
-import { withLearningLessonRead, withLearningLessonWrite } from './learning-lesson-context'
+import {
+  assertLearningLessonPublication,
+  withLearningLessonRead,
+  withLearningLessonWrite,
+} from './learning-lesson-context'
 import type { learningSubjectCoordinates } from './learning-subject-coordinates'
 import { readLessonStructure } from './lesson-structure'
 import { lessonEvidence } from './schema'
@@ -65,6 +73,7 @@ export class DrizzleLearningPlatformActionRepository implements LearningPlatform
   async save(
     context: LearningStorageContext,
     input: SaveLearningPlatformAction,
+    publication: LearningLessonPublication,
   ): Promise<LearningPlatformActionReceipt> {
     const command = structuredClone(input),
       request = PlatformActionRequestSchema.parse({
@@ -73,16 +82,18 @@ export class DrizzleLearningPlatformActionRepository implements LearningPlatform
         sectionId: command.sectionId,
         structureRevision: command.structureRevision,
       }),
-      result = PlatformActionOutcomeSchema.parse(command.result)
+      result = PlatformActionOutcomeSchema.parse(command.result),
+      expected = LearningLessonPublicationSchema.parse(publication)
     try {
       return await withLearningLessonWrite(
         this.db,
         context,
         request.lessonId,
         this.clock,
-        async (tx, owner, at) => {
+        async (tx, owner, at, course) => {
           const replay = await readReceipt(tx, owner, request)
           if (replay) return replay
+          await assertLearningLessonPublication(tx, request.lessonId, course, expected)
           const structure = await readLessonStructure(tx, request.lessonId),
             section = structure?.sections.find((item) => item.id === request.sectionId)
           if (

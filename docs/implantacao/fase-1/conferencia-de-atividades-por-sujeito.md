@@ -55,6 +55,38 @@ externos da execução.
 
 ## Condições para ativação
 
+### Salvamentos e tentativas de atividades
+
+`LearnerActivityService` coordena leitura, navegação, salvamento e tentativas de
+atividades com o contexto capturado. Usa as guardas de seção e bloco no mesmo
+snapshot dos fatos; não há bypass de equipe neste fluxo de estudo. A validação
+de respostas, cobertura de vídeo, material, pistas e cenas foi extraída para
+`activity-preparation.ts`, compartilhada com o serviço anterior. Cenas continuam
+com CAS, reenvio por segmento e correção das respostas pelo servidor; a tentativa
+usa o estado da cena persistido e conserva as respostas às perguntas anexas.
+
+As escritas nativas de atividades, navegação, materiais, seções e ações exigem
+também um snapshot de publicação obrigatório: curso, modalidade e revisão bruta
+da estrutura (nullable quando ainda não há estrutura armazenada). Sob os locks
+existentes, conferem novamente esses dados, o status acessível do curso e a
+publicação da aula. Um curso `archived` mantém a semântica existente de acesso
+legítimo. Não usa o snapshot de publicação como licença ou autoria histórica.
+
+Isso impede que uma conferência feita na publicação anterior grave depois de
+mover a aula, alterar sua modalidade ou estrutura, retirar a aula ou devolver o
+curso a rascunho. Os quatro primeiros casos reproduziram aceitação indevida no
+fluxo em construção; o quinto foi encontrado no review 025 e reproduzido em
+RED, 0/1, antes da correção. A aplicação não refaz a decisão silenciosamente
+sobre o novo conteúdo: responde conflito ou conteúdo indisponível.
+
+A regressão SQL passou com 91 testes e 436 asserções, incluindo expiração
+durante INSERT de salvamento/tentativa, mutação do objeto do chamador e retirada
+do curso durante conclusão automática ou conferência de perfil. A versão pública
+exata da extração passou com 120 testes e 645 asserções de HTTP/domínio, incluindo
+as reautorizações Python. Review 025: um achado resolvido, nenhum pendente.
+
+### Integração pendente
+
 Este recorte não encerra o achado 021001 no consumidor: o corte real ainda
 precisa integrar todos os leitores e escritores da aula, retirar os caminhos
 antigos e confirmar o produtor Auth com o contrato `verifiedActor` implantado.

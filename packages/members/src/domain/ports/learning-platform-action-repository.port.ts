@@ -1,5 +1,6 @@
 import type { PlatformActionResult } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { LearningLessonPublication } from '../learning/lesson-publication'
 
 export interface LearningPlatformActionRequest {
   id: string
@@ -28,5 +29,6 @@ export interface LearningPlatformActionRepository {
   save(
     context: LearningStorageContext,
     command: SaveLearningPlatformAction,
+    publication: LearningLessonPublication,
   ): Promise<LearningPlatformActionReceipt>
 }

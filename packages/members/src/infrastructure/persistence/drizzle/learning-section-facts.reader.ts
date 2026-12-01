@@ -1,8 +1,8 @@
 import { playbackLessonStructure } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
-import type { LessonWithContent } from '../../../domain/course/course'
-import { LessonNotFoundError } from '../../../domain/course/course.errors'
+import { isCourseAccessible, type LessonWithContent } from '../../../domain/course/course'
+import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
 import type { CreationDraftState } from '../../../domain/creations/creation'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import {
@@ -38,6 +38,7 @@ export class DrizzleLearningSectionFactsReader implements LearningSectionFactsRe
       lesson.id,
       this.clock,
       async (tx, owner, metadata) => {
+        if (!isCourseAccessible(metadata.course.status)) throw new CourseNotFoundError()
         const [current] = await tx
           .select({ published: lessons.isPublished, archived: lessons.archivedAt })
           .from(lessons)
@@ -66,7 +67,8 @@ export class DrizzleLearningSectionFactsReader implements LearningSectionFactsRe
           })
         )
           throw new LearningConflictError()
-        const structure = playbackLessonStructure(lesson, await readLessonStructure(tx, lesson.id))
+        const storedStructure = await readLessonStructure(tx, lesson.id)
+        const structure = playbackLessonStructure(lesson, storedStructure)
         const [completedAt, records, learning, quizzes, submissions] = await Promise.all([
           readLessonCompletion(tx, owner.userId, lesson.id),
           readSectionProgress(tx, owner, lesson.id),
@@ -107,6 +109,11 @@ export class DrizzleLearningSectionFactsReader implements LearningSectionFactsRe
           }
         }
         return {
+          publication: {
+            courseId: metadata.course.id,
+            modality: metadata.course.modality,
+            structureRevision: storedStructure?.revision ?? null,
+          },
           structure,
           lessonCompleted: completedAt !== null,
           records,

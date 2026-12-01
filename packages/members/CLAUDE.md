@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: atividades e snapshot de publicação (01/12/2026, sem DI)
+
+LearnerActivityService mantém contexto Auth nas guardas/efeitos de leitura,
+navegação, save e tentativa. activity-preparation compartilha validação e cenas
+com o legado. Não duplicar CAS/replay/correção da pergunta anexa. Snapshot de
+publicação é OBRIGATÓRIO nas escritas nativas de atividades/seções/ações: curso,
+modalidade, revisão bruta da estrutura, curso acessível e aula publicada
+revalidados sob locks; não confundir com licença ou autoria. FactsReader também
+recusa curso draft. Archived preserva semântica existente. Shared gates usam o
+mesmo snapshot. SQL 91/436, HTTP público exato 120/645; review025 resolvido com
+RED/GREEN e confirmação. Sem DDL/DI. Não ativar antes de conversão completa,
+produtor Auth READY e autorização de recurso até o efeito. Guia
+docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md.021001 aberto.
+
+
 ## P1-02: coordenação nativa de seções (01/12/2026, sem DI)
 
 LearnerSectionProgressionService captura contexto e conteúdo antes de awaits;

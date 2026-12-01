@@ -12,17 +12,25 @@ import {
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { and, eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
+import { LearnerActivityService } from '../../src/application/learning/learner-activity.service'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { generateSerial } from '../../src/domain/certificate/certificate'
-import { LessonNotFoundError, QuizBlockNotFoundError } from '../../src/domain/course/course.errors'
+import {
+  CourseNotFoundError,
+  LessonNotFoundError,
+  QuizBlockNotFoundError,
+} from '../../src/domain/course/course.errors'
 import type { LessonBlockContent, SubmissionBlockKind } from '../../src/domain/course/lesson-block'
 import { gradeQuizAttempt, QUIZ_RETRY_COOLDOWN_MS } from '../../src/domain/course/quiz'
 import {
   CanonicalAccountRemovalRequiredError,
   LearnerProfileConflictError,
 } from '../../src/domain/learning/learner-profile.errors'
-import { LearningConflictError } from '../../src/domain/learning/learning.errors'
+import {
+  LearningConflictError,
+  SectionLockedError,
+} from '../../src/domain/learning/learning.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import type { IssueLearningCertificate } from '../../src/domain/ports/learning-certificate-repository.port'
@@ -470,7 +478,13 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         payload: { action: 'change-theme', passed: true, palette: 'green' },
       },
     }
-    return { courseId, lessonId, sectionId, input }
+    return {
+      courseId,
+      lessonId,
+      sectionId,
+      input,
+      publication: { courseId, modality: 'recorded' as const, structureRevision: revision },
+    }
   }
 
   function nativeSections(now: () => Date = clock) {
@@ -2412,8 +2426,378 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       result: evaluateLearning(activity, answers),
       createdAt: clock().toISOString(),
     }
-    return { ...fixture, videoId, materialId, activityId, progress, attempt }
+    return {
+      ...fixture,
+      videoId,
+      materialId,
+      activityId,
+      progress,
+      attempt,
+      publication: {
+        courseId: fixture.courseId,
+        modality: 'recorded' as const,
+        structureRevision: fixture.input.structureRevision,
+      },
+    }
   }
+
+  async function nativeActivityFixture(now: () => Date = clock) {
+    const fixture = await activityFixture(),
+      activitySectionId = randomUUID()
+    await current()
+      .db.update(lessonStructures)
+      .set({
+        sections: [
+          {
+            ...defaultLessonSection(fixture.sectionId, 'Cor', []),
+            completion: { version: 1, blockIds: [], platformAction: 'change-theme' },
+          },
+          {
+            ...defaultLessonSection(activitySectionId, 'Atividade', [
+              fixture.videoId,
+              fixture.materialId,
+              fixture.activityId,
+            ]),
+            completion: { version: 1, blockIds: [fixture.activityId] },
+          },
+        ],
+      })
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    const lesson = await new DrizzleCourseRepository(current().db).findLessonWithContent(
+      fixture.lessonId,
+    )
+    if (!lesson) throw new Error('Aula sintética ausente.')
+    const service = new LearnerActivityService({
+      activities: new DrizzleLearningActivityRepository(current().db, now),
+      sections: nativeSections(now),
+      clock: now,
+    })
+    return { ...fixture, activitySectionId, lesson, service }
+  }
+
+  test('pipeline nativo bloqueia atividade futura, corrige resposta no servidor e mantém progresso entre autorizadores', async () => {
+    const c = child(),
+      fixture = await nativeActivityFixture()
+    const command = {
+      revision: fixture.attempt.revision,
+      answers: fixture.attempt.answers,
+      hintsUsed: 0,
+      positionSeconds: null,
+    }
+    expect(
+      await rejected(() =>
+        fixture.service.save(c.scope, fixture.lesson, fixture.activityId, command),
+      ),
+    ).toBeInstanceOf(SectionLockedError)
+    await preferences().setPalette(c.scope, 'green')
+    await nativeSections().checkAction(c.scope, fixture.lesson, {
+      id: randomUUID(),
+      sectionId: fixture.sectionId,
+      revision: fixture.input.structureRevision,
+    })
+    await fixture.service.navigate(c.scope, fixture.lesson, fixture.activitySectionId.toUpperCase())
+    const saved = await fixture.service.save(
+      c.scope,
+      fixture.lesson,
+      fixture.activityId.toUpperCase(),
+      command,
+    )
+    expect(saved.result).toBeNull()
+    const attemptCommand = { ...command, id: randomUUID() }
+    const accepted = await fixture.service.attempt(
+      c.scope,
+      fixture.lesson,
+      fixture.activityId,
+      attemptCommand,
+    )
+    expect(accepted.attempt.result.passed).toBe(true)
+    expect(
+      accepted.sectionProgress?.sections.find((section) => section.id === fixture.activitySectionId)
+        ?.status,
+    ).toBe('completed')
+    const replay = await fixture.service.attempt(
+      withAnotherAuthorizer(c.scope),
+      fixture.lesson,
+      fixture.activityId,
+      attemptCommand,
+    )
+    expect(replay.attempt).toEqual(accepted.attempt)
+    const state = await fixture.service.read(withAnotherAuthorizer(c.scope), fixture.lesson)
+    expect(state.progress.sectionId).toBe(fixture.activitySectionId)
+    expect(
+      state.progress.blocks.find((block) => block.blockId === fixture.activityId)?.result?.passed,
+    ).toBe(true)
+    expect(
+      await current()
+        .db.select()
+        .from(learningAttempts)
+        .where(eq(learningAttempts.lessonId, fixture.lessonId)),
+    ).toHaveLength(1)
+    const [row] = await current()
+      .db.select()
+      .from(lessonBlockProgress)
+      .where(eq(lessonBlockProgress.blockId, fixture.activityId))
+    expect(row?.accountId).toBe(c.creator)
+  })
+
+  test.each([
+    'modality',
+    'structure',
+    'unpublished',
+    'moved',
+    'course-draft',
+  ] as const)('pipeline nativo recusa publicação alterada em %s entre a guarda e a escrita', async (change) => {
+    const c = child(),
+      fixture = await nativeActivityFixture(),
+      other = await sectionFixture()
+    await current()
+      .db.update(courses)
+      .set({ modality: 'live' })
+      .where(eq(courses.id, fixture.courseId))
+    const locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${c.profileId}`},0))`,
+      )
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = fixture.service
+      .save(c.scope, fixture.lesson, fixture.activityId, {
+        revision: fixture.attempt.revision,
+        answers: fixture.attempt.answers,
+        hintsUsed: 0,
+        positionSeconds: null,
+      })
+      .then(
+        () => null,
+        (cause) => cause,
+      )
+    try {
+      await waitForDatabaseWait()
+      if (change === 'modality')
+        await current()
+          .db.update(courses)
+          .set({ modality: 'recorded' })
+          .where(eq(courses.id, fixture.courseId))
+      if (change === 'course-draft')
+        await current()
+          .db.update(courses)
+          .set({ status: 'draft' })
+          .where(eq(courses.id, fixture.courseId))
+      if (change === 'structure')
+        await current()
+          .db.update(lessonStructures)
+          .set({ revision: randomUUID() })
+          .where(eq(lessonStructures.lessonId, fixture.lessonId))
+      if (change === 'unpublished')
+        await current()
+          .db.update(lessons)
+          .set({ isPublished: false })
+          .where(eq(lessons.id, fixture.lessonId))
+      if (change === 'moved')
+        await current()
+          .db.update(lessons)
+          .set({ courseId: other.courseId })
+          .where(eq(lessons.id, fixture.lessonId))
+      release.resolve()
+      expect(await pending).toBeInstanceOf(
+        change === 'unpublished'
+          ? LessonNotFoundError
+          : change === 'course-draft'
+            ? CourseNotFoundError
+            : LearningConflictError,
+      )
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(lessonBlockProgress)
+        .where(eq(lessonBlockProgress.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+  })
+
+  test.each([
+    'save',
+    'attempt',
+  ] as const)('pipeline nativo %s desfaz efeito ao vencer a janela durante INSERT sem aceitar mutação do pedido', async (method) => {
+    let time = base
+    const c = child(),
+      fixture = await nativeActivityFixture(() => new Date(time)),
+      lock = 'storage-test:native-activity-expiry'
+    const context = {
+      ...c.scope,
+      scope: { ...c.scope.scope, validUntil: new Date(base + 1000).toISOString() },
+    }
+    await current()
+      .db.update(courses)
+      .set({ modality: 'live' })
+      .where(eq(courses.id, fixture.courseId))
+    const command = {
+      id: randomUUID(),
+      revision: fixture.attempt.revision,
+      answers: { ...fixture.attempt.answers },
+      hintsUsed: 0,
+      positionSeconds: null,
+    }
+    await current().db.execute(
+      sql`create function members.test_block_native_activity() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:native-activity-expiry',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_native_activity before insert on members.lesson_block_progress for each row execute function members.test_block_native_activity()`,
+    )
+    const locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${lock},0))`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = fixture.service[method](
+      context,
+      fixture.lesson,
+      fixture.activityId,
+      command,
+    ).then(
+      () => null,
+      (cause) => cause,
+    )
+    try {
+      await waitForDatabaseWait()
+      time = base + 1001
+      context.scope.validUntil = new Date(base + 2000).toISOString()
+      command.answers.checkpoint = 'no'
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_native_activity on members.lesson_block_progress`,
+      )
+      await current().db.execute(sql`drop function members.test_block_native_activity()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(lessonBlockProgress)
+        .where(eq(lessonBlockProgress.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningAttempts)
+        .where(eq(learningAttempts.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test.each([
+    'action',
+    'settle',
+  ] as const)('pipeline nativo %s revalida curso publicado antes de gravar a conclusão da seção', async (method) => {
+    const c = child(),
+      fixture = await nativeActivityFixture()
+    if (method === 'action') await preferences().setPalette(c.scope, 'green')
+    else {
+      await current()
+        .db.update(lessonStructures)
+        .set({
+          sections: [
+            {
+              ...defaultLessonSection(fixture.sectionId, 'Vídeo', [fixture.videoId]),
+              completion: { version: 1, blockIds: [fixture.videoId] },
+            },
+          ],
+        })
+        .where(eq(lessonStructures.lessonId, fixture.lessonId))
+      await new DrizzleLearningActivityRepository(current().db, clock).save(
+        c.scope,
+        {
+          lessonId: fixture.lessonId,
+          progress: {
+            ...fixture.progress,
+            answers: { videoDuration: 100, videoRanges: ['0:100'] },
+            positionSeconds: 100,
+          },
+        },
+        fixture.publication,
+      )
+    }
+    const locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${c.profileId}`},0))`,
+      )
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const service = nativeSections()
+    const pending = (
+      method === 'action'
+        ? service.checkAction(c.scope, fixture.lesson, {
+            id: randomUUID(),
+            sectionId: fixture.sectionId,
+            revision: fixture.input.structureRevision,
+          })
+        : service.read(c.scope, fixture.lesson)
+    ).then(
+      () => null,
+      (cause) => cause,
+    )
+    try {
+      await waitForDatabaseWait()
+      await current()
+        .db.update(courses)
+        .set({ status: 'draft' })
+        .where(eq(courses.id, fixture.courseId))
+      release.resolve()
+      expect(await pending).toBeInstanceOf(CourseNotFoundError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(lessonSectionProgress)
+        .where(eq(lessonSectionProgress.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(lessonEvidence)
+        .where(eq(lessonEvidence.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+  })
 
   test('navegação, vídeo, materiais e tentativas mantêm origem A com autores B/C e login A cercado', async () => {
     const c = child(),
@@ -2422,29 +2806,44 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     await current()
       .db.insert(accountDeletionFences)
       .values({ accountId: c.creator, createdAt: clock() })
-    await repo.navigate(c.scope, fixture.lessonId, fixture.sectionId, false)
+    await repo.navigate(c.scope, fixture.lessonId, fixture.sectionId, false, fixture.publication)
     const next = withAnotherAuthorizer(c.scope)
     await Promise.all([
-      repo.save(c.scope, { lessonId: fixture.lessonId, progress: fixture.progress }),
-      repo.save(next, {
-        lessonId: fixture.lessonId,
-        progress: { ...fixture.progress, answers: { videoDuration: 100, videoRanges: ['45:90'] } },
-      }),
+      repo.save(
+        c.scope,
+        { lessonId: fixture.lessonId, progress: fixture.progress },
+        fixture.publication,
+      ),
+      repo.save(
+        next,
+        {
+          lessonId: fixture.lessonId,
+          progress: {
+            ...fixture.progress,
+            answers: { videoDuration: 100, videoRanges: ['45:90'] },
+          },
+        },
+        fixture.publication,
+      ),
     ])
     await Promise.all(
       ['one', 'two'].map((itemId) =>
-        repo.download(next, {
-          lessonId: fixture.lessonId,
-          blockId: fixture.materialId,
-          revision: 'b'.repeat(32),
-          itemId,
-          at: clock(),
-        }),
+        repo.download(
+          next,
+          {
+            lessonId: fixture.lessonId,
+            blockId: fixture.materialId,
+            revision: 'b'.repeat(32),
+            itemId,
+            at: clock(),
+          },
+          fixture.publication,
+        ),
       ),
     )
     await Promise.all([
-      repo.attempt(c.scope, fixture.lessonId, fixture.attempt),
-      repo.attempt(next, fixture.lessonId, fixture.attempt),
+      repo.attempt(c.scope, fixture.lessonId, fixture.attempt, fixture.publication),
+      repo.attempt(next, fixture.lessonId, fixture.attempt, fixture.publication),
     ])
     const result = await repo.read(next, fixture.lessonId)
     expect(result.sectionId).toBe(fixture.sectionId)
@@ -2494,11 +2893,15 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       adult = await activityFixture('adult'),
       repo = new DrizzleLearningActivityRepository(current().db, clock),
       account = { kind: 'adult_account' as const, accountId: c.creator }
-    await repo.save(c.scope, { lessonId: kids.lessonId, progress: kids.progress })
-    await repo.save(account, {
-      lessonId: adult.lessonId,
-      progress: { ...adult.progress, positionSeconds: 12 },
-    })
+    await repo.save(c.scope, { lessonId: kids.lessonId, progress: kids.progress }, kids.publication)
+    await repo.save(
+      account,
+      {
+        lessonId: adult.lessonId,
+        progress: { ...adult.progress, positionSeconds: 12 },
+      },
+      adult.publication,
+    )
     expect((await repo.read(c.scope, kids.lessonId)).blocks[0]?.positionSeconds).toBe(45)
     expect((await repo.read(account, adult.lessonId)).blocks[0]?.positionSeconds).toBe(12)
     await current()
@@ -2510,7 +2913,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     )
     expect(
       await rejected(() =>
-        repo.save(account, { lessonId: kids.lessonId, progress: kids.progress }),
+        repo.save(account, { lessonId: kids.lessonId, progress: kids.progress }, kids.publication),
       ),
     ).toBeInstanceOf(LearningConflictError)
   })
@@ -2520,11 +2923,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       first = await activityFixture(),
       second = await activityFixture(),
       repo = new DrizzleLearningActivityRepository(current().db, clock)
-    await repo.attempt(c.scope, first.lessonId, first.attempt)
+    await repo.attempt(c.scope, first.lessonId, first.attempt, first.publication)
     expect(await repo.findAttempt(c.scope, second.lessonId, first.attempt.id)).toBeNull()
     expect(
       await rejected(() =>
-        repo.attempt(c.scope, second.lessonId, { ...second.attempt, id: first.attempt.id }),
+        repo.attempt(
+          c.scope,
+          second.lessonId,
+          { ...second.attempt, id: first.attempt.id },
+          second.publication,
+        ),
       ),
     ).toBeInstanceOf(LessonNotFoundError)
     expect(await repo.attempts(c.scope, second.lessonId)).toEqual([])
@@ -2542,7 +2950,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       fixture = await sectionFixture(),
       sections = new DrizzleLearningSectionProgressRepository(current().db, clock),
       repo = new DrizzleLearningActivityRepository(current().db, clock)
-    await sections.save(c.scope, fixture.input)
+    await sections.save(c.scope, fixture.input, fixture.publication)
     const evidenceId = fixture.input.evidence?.id
     if (!evidenceId) throw new Error('Fixture sem evidência.')
     expect(await repo.evidence(c.scope, fixture.lessonId)).toHaveLength(1)
@@ -2557,26 +2965,38 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       fixture = await activityFixture(),
       repo = new DrizzleLearningActivityRepository(current().db, clock)
     const progress = { ...fixture.progress, answers: { sceneSequence: 1 } }
-    await repo.save(c.scope, {
-      lessonId: fixture.lessonId,
-      progress,
-      expectedExperienceSequence: null,
-    })
+    await repo.save(
+      c.scope,
+      {
+        lessonId: fixture.lessonId,
+        progress,
+        expectedExperienceSequence: null,
+      },
+      fixture.publication,
+    )
     expect(
       await rejected(() =>
-        repo.save(c.scope, {
-          lessonId: fixture.lessonId,
-          progress: { ...progress, answers: { sceneSequence: 2 } },
-          expectedExperienceSequence: 0,
-        }),
+        repo.save(
+          c.scope,
+          {
+            lessonId: fixture.lessonId,
+            progress: { ...progress, answers: { sceneSequence: 2 } },
+            expectedExperienceSequence: 0,
+          },
+          fixture.publication,
+        ),
       ),
     ).toBeInstanceOf(LearningConflictError)
     expect(
       await rejected(() =>
-        repo.save(c.scope, {
-          lessonId: fixture.lessonId,
-          progress: { ...progress, revision: 'stale' },
-        }),
+        repo.save(
+          c.scope,
+          {
+            lessonId: fixture.lessonId,
+            progress: { ...progress, revision: 'stale' },
+          },
+          fixture.publication,
+        ),
       ),
     ).toBeInstanceOf(LearningConflictError)
     expect((await repo.read(c.scope, fixture.lessonId)).blocks[0]?.answers.sceneSequence).toBe(1)
@@ -2604,7 +3024,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     })
     await locked.promise
     const pending = repo
-      .save(first.scope, { lessonId: fixture.lessonId, progress: fixture.progress })
+      .save(
+        first.scope,
+        { lessonId: fixture.lessonId, progress: fixture.progress },
+        fixture.publication,
+      )
       .then(
         () => null,
         (e) => e,
@@ -2617,7 +3041,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       await waitForDatabaseWait()
       expect(
         await rejectedOrNull(() =>
-          repo.save(secondScope, { lessonId: fixture.lessonId, progress: fixture.progress }),
+          repo.save(
+            secondScope,
+            { lessonId: fixture.lessonId, progress: fixture.progress },
+            fixture.publication,
+          ),
         ),
       ).toBeNull()
       expect((await repo.read(secondScope, fixture.lessonId)).blocks).toHaveLength(1)
@@ -2638,14 +3066,14 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       kids = await sectionFixture(),
       adult = await sectionFixture('adult'),
       repo = new DrizzleLearningSectionProgressRepository(current().db, clock)
-    await repo.save({ kind: 'adult_account', accountId: c.creator }, adult.input)
+    await repo.save({ kind: 'adult_account', accountId: c.creator }, adult.input, adult.publication)
     expect(
       await repo.read({ kind: 'adult_account', accountId: c.creator }, adult.lessonId),
     ).toHaveLength(1)
     await current()
       .db.insert(accountDeletionFences)
       .values({ accountId: c.creator, createdAt: clock() })
-    await repo.save(c.scope, kids.input)
+    await repo.save(c.scope, kids.input, kids.publication)
     const nextScope = withAnotherAuthorizer(c.scope)
     expect(await repo.read(nextScope, kids.lessonId)).toHaveLength(1)
     expect(
@@ -2657,13 +3085,15 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       )[0]?.accountId,
     ).toBe(c.creator)
     expect(
-      await rejected(() => repo.save({ kind: 'adult_account', accountId: c.creator }, adult.input)),
+      await rejected(() =>
+        repo.save({ kind: 'adult_account', accountId: c.creator }, adult.input, adult.publication),
+      ),
     ).toBeInstanceOf(ForbiddenError)
     await current()
       .db.update(canonicalLearnerProfiles)
       .set({ deletedAt: clock() })
       .where(eq(canonicalLearnerProfiles.profileId, c.profileId))
-    expect(await rejected(() => repo.save(nextScope, kids.input))).toBeInstanceOf(
+    expect(await rejected(() => repo.save(nextScope, kids.input, kids.publication))).toBeInstanceOf(
       LearnerProfileConflictError,
     )
     expect(
@@ -2680,16 +3110,22 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       adult = await sectionFixture('adult'),
       parents = await sectionFixture('kids', 'parents'),
       repo = new DrizzleLearningSectionProgressRepository(current().db, clock)
-    expect(await rejected(() => repo.save(c.scope, adult.input))).toBeInstanceOf(ForbiddenError)
+    expect(await rejected(() => repo.save(c.scope, adult.input, adult.publication))).toBeInstanceOf(
+      ForbiddenError,
+    )
     expect(await rejected(() => repo.read(c.scope, parents.lessonId))).toBeInstanceOf(
       ForbiddenError,
     )
     expect(
       await rejected(() =>
-        repo.save({ kind: 'adult_account', accountId: c.profileId }, kids.input),
+        repo.save({ kind: 'adult_account', accountId: c.profileId }, kids.input, kids.publication),
       ),
     ).toBeInstanceOf(ForbiddenError)
-    await repo.save({ kind: 'adult_account', accountId: c.creator }, parents.input)
+    await repo.save(
+      { kind: 'adult_account', accountId: c.creator },
+      parents.input,
+      parents.publication,
+    )
     expect(
       await repo.read({ kind: 'adult_account', accountId: c.creator }, parents.lessonId),
     ).toHaveLength(1)
@@ -2707,7 +3143,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await rejected(() => repo.read(c.scope, kids.lessonId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
-    expect(await rejected(() => repo.save(c.scope, kids.input))).toBeInstanceOf(
+    expect(await rejected(() => repo.save(c.scope, kids.input, kids.publication))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
     expect(
@@ -2722,7 +3158,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(true),
       fixture = await sectionFixture(),
       repo = new DrizzleLearningSectionProgressRepository(current().db, clock)
-    await repo.save(c.scope, fixture.input)
+    await repo.save(c.scope, fixture.input, fixture.publication)
     await current()
       .db.update(courses)
       .set({ audience: 'adult' })
@@ -2769,9 +3205,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await rejected(() => repo.read(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
-    expect(await rejected(() => repo.save(c.scope, fixture.input))).toBeInstanceOf(
-      LearningSubjectClassificationRequiredError,
-    )
+    expect(
+      await rejected(() => repo.save(c.scope, fixture.input, fixture.publication)),
+    ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
     expect(
       await current()
         .db.select()
@@ -2790,7 +3226,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(),
       fixture = await sectionFixture(),
       repo = new DrizzleLearningSectionProgressRepository(current().db, clock)
-    await repo.save(c.scope, fixture.input)
+    await repo.save(c.scope, fixture.input, fixture.publication)
     await current().db.delete(lessons).where(eq(lessons.id, fixture.lessonId))
     expect(
       await current()
@@ -2816,7 +3252,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(),
       fixture = await sectionFixture(),
       repo = new DrizzleLearningSectionProgressRepository(current().db, clock)
-    await repo.save(c.scope, fixture.input)
+    await repo.save(c.scope, fixture.input, fixture.publication)
     await current()
       .db.update(lessonSectionProgress)
       .set({ accountId: randomUUID() })
@@ -2824,9 +3260,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await rejected(() => repo.read(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearningConflictError,
     )
-    expect(await rejected(() => repo.save(c.scope, fixture.input))).toBeInstanceOf(
-      LearningConflictError,
-    )
+    expect(
+      await rejected(() => repo.save(c.scope, fixture.input, fixture.publication)),
+    ).toBeInstanceOf(LearningConflictError)
     expect(
       await current()
         .db.select()
@@ -2857,7 +3293,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         (e) => e,
       )
     await locked.promise
-    const pending = repo.save(c.scope, fixture.input).then(
+    const pending = repo.save(c.scope, fixture.input, fixture.publication).then(
       () => null,
       (e) => e,
     )
@@ -2894,7 +3330,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       await release.promise
     })
     await locked.promise
-    const pending = repo.save(c.scope, fixture.input).then(
+    const pending = repo.save(c.scope, fixture.input, fixture.publication).then(
       () => null,
       (e) => e,
     )

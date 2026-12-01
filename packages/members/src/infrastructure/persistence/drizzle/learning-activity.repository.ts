@@ -1,5 +1,9 @@
 import type { LearningAttemptView } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import {
+  type LearningLessonPublication,
+  LearningLessonPublicationSchema,
+} from '../../../domain/learning/lesson-publication'
 import type {
   LearningActivityRepository,
   RecordLearningMaterialDownload,
@@ -16,7 +20,11 @@ import {
   writeLearningProgress,
 } from './learning-activity-store'
 import { readLearningEvidence, readLearningEvidenceItem } from './learning-evidence-store'
-import { withLearningLessonRead, withLearningLessonWrite } from './learning-lesson-context'
+import {
+  assertLearningLessonPublication,
+  withLearningLessonRead,
+  withLearningLessonWrite,
+} from './learning-lesson-context'
 
 /** Prepared replacement for native activity persistence; never resolves by current payer/guardian. */
 export class DrizzleLearningActivityRepository implements LearningActivityRepository {
@@ -34,21 +42,54 @@ export class DrizzleLearningActivityRepository implements LearningActivityReposi
     lessonId: string,
     sectionId: string,
     opening: boolean,
+    publication: LearningLessonPublication,
   ) {
-    return withLearningLessonWrite(this.db, context, lessonId, this.clock, (tx, owner, at) =>
-      writeLearningNavigation(tx, owner, lessonId, sectionId, opening, at),
+    const expected = LearningLessonPublicationSchema.parse(publication)
+    return withLearningLessonWrite(
+      this.db,
+      context,
+      lessonId,
+      this.clock,
+      async (tx, owner, at, course) => {
+        await assertLearningLessonPublication(tx, lessonId, course, expected)
+        return writeLearningNavigation(tx, owner, lessonId, sectionId, opening, at)
+      },
     )
   }
-  async save(context: LearningStorageContext, input: SaveLearningActivityProgress) {
-    const command = structuredClone(input)
-    return withLearningLessonWrite(this.db, context, command.lessonId, this.clock, (tx, owner) =>
-      writeLearningProgress(tx, owner, command),
+  async save(
+    context: LearningStorageContext,
+    input: SaveLearningActivityProgress,
+    publication: LearningLessonPublication,
+  ) {
+    const command = structuredClone(input),
+      expected = LearningLessonPublicationSchema.parse(publication)
+    return withLearningLessonWrite(
+      this.db,
+      context,
+      command.lessonId,
+      this.clock,
+      async (tx, owner, _at, course) => {
+        await assertLearningLessonPublication(tx, command.lessonId, course, expected)
+        return writeLearningProgress(tx, owner, command)
+      },
     )
   }
-  async download(context: LearningStorageContext, input: RecordLearningMaterialDownload) {
-    const command = structuredClone(input)
-    return withLearningLessonWrite(this.db, context, command.lessonId, this.clock, (tx, owner) =>
-      writeLearningMaterialDownload(tx, owner, command),
+  async download(
+    context: LearningStorageContext,
+    input: RecordLearningMaterialDownload,
+    publication: LearningLessonPublication,
+  ) {
+    const command = structuredClone(input),
+      expected = LearningLessonPublicationSchema.parse(publication)
+    return withLearningLessonWrite(
+      this.db,
+      context,
+      command.lessonId,
+      this.clock,
+      async (tx, owner, _at, course) => {
+        await assertLearningLessonPublication(tx, command.lessonId, course, expected)
+        return writeLearningMaterialDownload(tx, owner, command)
+      },
     )
   }
   async findAttempt(context: LearningStorageContext, lessonId: string, id: string) {
@@ -56,10 +97,23 @@ export class DrizzleLearningActivityRepository implements LearningActivityReposi
       readLearningAttempt(tx, owner, lessonId, id),
     )
   }
-  async attempt(context: LearningStorageContext, lessonId: string, attempt: LearningAttemptView) {
-    const command = structuredClone(attempt)
-    return withLearningLessonWrite(this.db, context, lessonId, this.clock, (tx, owner) =>
-      writeLearningAttempt(tx, owner, lessonId, command),
+  async attempt(
+    context: LearningStorageContext,
+    lessonId: string,
+    attempt: LearningAttemptView,
+    publication: LearningLessonPublication,
+  ) {
+    const command = structuredClone(attempt),
+      expected = LearningLessonPublicationSchema.parse(publication)
+    return withLearningLessonWrite(
+      this.db,
+      context,
+      lessonId,
+      this.clock,
+      async (tx, owner, _at, course) => {
+        await assertLearningLessonPublication(tx, lessonId, course, expected)
+        return writeLearningAttempt(tx, owner, lessonId, command)
+      },
     )
   }
   async attempts(context: LearningStorageContext, lessonId: string) {

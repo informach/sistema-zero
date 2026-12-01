@@ -163,6 +163,16 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_activity_pipeline_and_publication_snapshot_prepared",
+          "documentation": "docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md",
+          "sql": "91pass/0fail/436asserts",
+          "publicHttpRegression": "120pass/0fail/645asserts, exact public extraction/gates with current original DI",
+          "review": "reviews-025:1 resolved,0 pending; course draft race RED0/1 to GREEN1/3; independent confirmation",
+          "publicationRace": "Four initial real catalogue races RED1pass/4fail, corrected GREEN5/21; snapshot required for every native activity, section and platform-action write. Course id/modality/raw structure revision, course accessible status and published lesson checked under locks.",
+          "scope": "Native learner activity coordinator, shared pure preparation/scene CAS, shared section gates. Same captured Auth context through effects; expiry during progress INSERT rolls back attempts/profile/binding/progress. No new DDL, DI, public routes or data classification. Current content/license/parent or staff authority still required at integration.",
+          "ci": "8ea4253f4 restores stableJson import missing in4da Python reauthorization. Members types group success46588993864; other groups still tracked separately.4da SQL7 success46587360924. No global completion or new runtime producer qualification inferred."
+        },
+        {
           "kind": "native_section_facts_and_platform_action_coordinator_prepared",
           "documentation": "docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md",
           "sql": "81pass/0fail/396asserts",

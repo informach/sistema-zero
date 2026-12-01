@@ -36,6 +36,19 @@ import { stableJson } from '../shared/stable-json'
 export type SectionSettle = 'all' | { before: string }
 export type SectionProgressStructure = ReturnType<typeof playbackLessonStructure>
 
+export function accessibleSectionBlockIds(
+  structure: SectionProgressStructure,
+  state: SectionProgressView,
+) {
+  const ids = new Set<string>()
+  for (const section of structure.sections) {
+    if (!state.sections.some((item) => item.id === section.id && item.status !== 'locked')) continue
+    for (const id of section.blockIds) ids.add(id)
+    if (section.workspaceBlockId) ids.add(section.workspaceBlockId)
+  }
+  return ids
+}
+
 export function sectionNeedsCertificate(
   structure: SectionProgressStructure,
   lesson: LessonWithContent,

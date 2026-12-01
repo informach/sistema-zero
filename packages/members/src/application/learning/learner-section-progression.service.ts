@@ -1,7 +1,9 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   hasSectionProgression,
+  isFinalProjectSection,
   type PlatformAction,
   sectionCompletionIssues,
 } from '@sistemazero/core/learning'
@@ -20,6 +22,7 @@ import {
 } from '../../domain/learning/platform-action-checks'
 import { PlatformActionRequestSchema } from '../../domain/learning/platform-action-evidence'
 import {
+  accessibleSectionBlockIds,
   calculateSectionProgress,
   type SectionSettle,
   sectionProgressRevision,
@@ -78,12 +81,16 @@ export class LearnerSectionProgressionService {
     })
     options.signal?.throwIfAborted()
     if (!facts.structure.legacyLayout && newlyComplete.length)
-      await this.deps.sections.save(context, {
-        lessonId: lesson.id,
-        structureRevision: facts.structure.revision,
-        records: newlyComplete,
-        blockRevisions: this.revisions(lesson),
-      })
+      await this.deps.sections.save(
+        context,
+        {
+          lessonId: lesson.id,
+          structureRevision: facts.structure.revision,
+          records: newlyComplete,
+          blockRevisions: this.revisions(lesson),
+        },
+        facts.publication,
+      )
     return view
   }
 
@@ -92,9 +99,78 @@ export class LearnerSectionProgressionService {
     lesson: LessonWithContent,
     options: ReadOptions,
   ) {
+    return (await this.inspectCaptured(context, lesson, options)).sectionProgress
+  }
+
+  private async inspectCaptured(
+    context: LearningStorageContext,
+    lesson: LessonWithContent,
+    options: ReadOptions,
+  ) {
     const operation = () => this.deps.facts.read(context, lesson)
     const facts = await (options.signal ? awaitWithSignal(operation, options.signal) : operation())
-    return this.settle(context, lesson, facts, options)
+    return { facts, sectionProgress: await this.settle(context, lesson, facts, options) }
+  }
+
+  /** Internal facts for the authorized learner pipeline; not an HTTP response or reporting authority. */
+  async inspect(
+    input: LearningStorageContext,
+    lessonInput: LessonWithContent,
+    options: ReadOptions = {},
+  ) {
+    return this.inspectCaptured(
+      LearningStorageContextSchema.parse(input),
+      structuredClone(lessonInput),
+      options,
+    )
+  }
+
+  async assertSection(
+    input: LearningStorageContext,
+    lessonInput: LessonWithContent,
+    sectionInput: string,
+    options: ReadOptions = {},
+  ) {
+    const context = LearningStorageContextSchema.parse(input),
+      lesson = structuredClone(lessonInput),
+      sectionId = IdentityUuidSchema.parse(sectionInput)
+    const inspection = await this.inspectCaptured(context, lesson, options)
+    if (!inspection.facts.structure.sections.some((section) => section.id === sectionId))
+      throw new LessonNotFoundError('Seção não encontrada')
+    if (
+      inspection.sectionProgress?.sections.find((section) => section.id === sectionId)?.status ===
+      'locked'
+    )
+      throw new SectionLockedError()
+    return inspection
+  }
+
+  async assertBlock(
+    input: LearningStorageContext,
+    lessonInput: LessonWithContent,
+    blockInput: string,
+    submission = false,
+    options: ReadOptions = {},
+  ) {
+    const context = LearningStorageContextSchema.parse(input),
+      lesson = structuredClone(lessonInput),
+      blockId = IdentityUuidSchema.parse(blockInput)
+    if (!lesson.blocks.some((block) => block.id === blockId)) throw new LessonNotFoundError()
+    const inspection = await this.inspectCaptured(context, lesson, options)
+    const { structure } = inspection.facts,
+      state = inspection.sectionProgress
+    if (!state) return inspection
+    if (submission) {
+      const section = structure.sections.find((item) => item.blockIds.includes(blockId))
+      if (
+        !section ||
+        !isFinalProjectSection(structure.sections, section.id) ||
+        state.sections.find((item) => item.id === section.id)?.status === 'locked'
+      )
+        throw new SectionLockedError()
+    } else if (!accessibleSectionBlockIds(structure, state).has(blockId))
+      throw new SectionLockedError()
+    return inspection
   }
 
   async read(
@@ -155,12 +231,16 @@ export class LearnerSectionProgressionService {
     if (current.status === 'locked') throw new SectionLockedError()
     const result = await this.verify(context, action)
     options.signal?.throwIfAborted()
-    const receipt = await this.deps.actions.save(context, {
-      ...request,
-      sectionRevision: sectionProgressRevision(section, lesson),
-      blockRevisions: this.revisions(lesson),
-      result,
-    })
+    const receipt = await this.deps.actions.save(
+      context,
+      {
+        ...request,
+        sectionRevision: sectionProgressRevision(section, lesson),
+        blockRevisions: this.revisions(lesson),
+        result,
+      },
+      facts.publication,
+    )
     return { ...receipt.result, sectionProgress: await this.readCaptured(context, lesson, options) }
   }
 }

@@ -1,10 +1,18 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import {
+  type LearningLessonPublication,
+  LearningLessonPublicationSchema,
+} from '../../../domain/learning/lesson-publication'
 import type {
   LearningSectionProgressRepository,
   SaveLearningSectionProgress,
 } from '../../../domain/ports/learning-section-progress-repository.port'
 import type { Database } from './db'
-import { withLearningLessonRead, withLearningLessonWrite } from './learning-lesson-context'
+import {
+  assertLearningLessonPublication,
+  withLearningLessonRead,
+  withLearningLessonWrite,
+} from './learning-lesson-context'
 import { readSectionProgress, writeSectionProgress } from './section-progress-store'
 
 /** Subject, catalogue, provenance and effect window are qualified in one transaction. */
@@ -24,15 +32,22 @@ export class DrizzleLearningSectionProgressRepository implements LearningSection
       },
     )
   }
-  async save(context: LearningStorageContext, input: SaveLearningSectionProgress) {
-    const command = structuredClone(input)
+  async save(
+    context: LearningStorageContext,
+    input: SaveLearningSectionProgress,
+    publication: LearningLessonPublication,
+  ) {
+    const command = structuredClone(input),
+      expected = LearningLessonPublicationSchema.parse(publication)
     if (!command.records.length) {
       await withLearningLessonRead(
         this.db,
         context,
         command.lessonId,
         this.clock,
-        async () => undefined,
+        async (tx, _coordinates, metadata) => {
+          await assertLearningLessonPublication(tx, command.lessonId, metadata.course, expected)
+        },
       )
       return
     }
@@ -41,7 +56,8 @@ export class DrizzleLearningSectionProgressRepository implements LearningSection
       context,
       command.lessonId,
       this.clock,
-      async (tx, coordinates) => {
+      async (tx, coordinates, _at, course) => {
+        await assertLearningLessonPublication(tx, command.lessonId, course, expected)
         await writeSectionProgress(tx, coordinates, command)
       },
     )

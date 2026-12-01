@@ -2,6 +2,30 @@
 
 ## Diretriz atual: execução sequencial
 
+
+**P1-02 ativa: pipeline nativo de atividades preparado, sem DI.**
+LearnerActivityService coordena leitura/navegação/save/tentativa com guardas
+de seção/bloco e contexto Auth capturado. activity-preparation compartilha a
+validação de respostas/vídeo/material/cenas com o legado; CAS, segmento idempotente
+e perguntas anexas preservados. Publicação obrigatória em TODA escrita nativa
+de atividades, seções e ações: courseId/modalidade/revisão bruta da estrutura,
+curso acessível e aula publicada reconferidos sob locks. Não é licença nem
+proveniência. Sem DDL ou classificação real. SQL 91/436 e HTTP público exato
+120/645 passaram. Review025: curso voltando a draft reproduziu RED0/1, corrigido
+GREEN1/3 e confirmado; um resolvido, nenhum pendente. Corridas de estrutura,
+modalidade, retirada de aula e mudança de curso também reproduzidas/corrigidas.
+Expiry durante INSERT de save/attempt desfaz tentativas, perfil, binding e
+progresso; mutação do pedido não amplia janela. Action e settle também recusam
+curso retirado enquanto esperam quota. Publicar este bloco sem provider/DI
+antigos do WIP.021001 continua aberto até corte real de TODOS consumidores.
+8ea4253f4 publicado; tipos Members do GitHub46588993864 já SUCCESS (import
+stableJson restaurado). Interfaces ainda ativas na última consulta; SQL8ea em
+andamento.4da SQL7 aprovado46587360924. Não confundir com global/runtime novo.
+Próximo: quiz, entregas, conclusão e curso na coordenação nativa; trabalhos
+derivados/Jornada/ferramentas/threads/jobs, V2 e UX continuam obrigatórios.
+Produtor Auth verifiedActor precisa estar READY antes de DI; licença/consentimento
+devem permanecer separados e acompanhar os efeitos. P1-01 única fechada.
+
 **Correção do typecheck de 4da475806.** SQL GitHub 46587360924 aprovou os
 7 serviços. Tipos Members 46587361170 apontou `stableJson` sem import na
 reautorização Python, após a extração anterior. Import restaurado sem alterar a

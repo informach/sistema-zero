@@ -5,6 +5,7 @@ import type {
   LessonLearningProgress,
 } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { LearningLessonPublication } from '../learning/lesson-publication'
 
 export interface SaveLearningActivityProgress {
   lessonId: string
@@ -27,14 +28,17 @@ export interface LearningActivityRepository {
     lessonId: string,
     sectionId: string,
     opening: boolean,
+    publication: LearningLessonPublication,
   ): Promise<void>
   save(
     context: LearningStorageContext,
     input: SaveLearningActivityProgress,
+    publication: LearningLessonPublication,
   ): Promise<LearningBlockProgress>
   download(
     context: LearningStorageContext,
     input: RecordLearningMaterialDownload,
+    publication: LearningLessonPublication,
   ): Promise<LearningBlockProgress>
   findAttempt(
     context: LearningStorageContext,
@@ -45,6 +49,7 @@ export interface LearningActivityRepository {
     context: LearningStorageContext,
     lessonId: string,
     attempt: LearningAttemptView,
+    publication: LearningLessonPublication,
   ): Promise<LearningBlockProgress>
   attempts(context: LearningStorageContext, lessonId: string): Promise<LearningAttemptView[]>
   evidence(

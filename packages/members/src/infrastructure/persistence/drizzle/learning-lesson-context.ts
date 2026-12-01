@@ -4,13 +4,15 @@ import type {
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
 import { eq, sql } from 'drizzle-orm'
-import { LessonNotFoundError } from '../../../domain/course/course.errors'
+import { isCourseAccessible } from '../../../domain/course/course'
+import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import type { LearningLessonPublication } from '../../../domain/learning/lesson-publication'
 import type { Database } from './db'
 import { bindLearningLessonSubject, readLearningLessonSubject } from './learning-lesson-subject'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
-import { lockLessonStructureForLearning } from './lesson-structure'
+import { lockLessonStructureForLearning, readLessonStructure } from './lesson-structure'
 import {
   courses,
   learningAttempts,
@@ -48,6 +50,7 @@ async function readLessonCourse(tx: Transaction, lessonId: string) {
       audience: courses.audience,
       learner: courses.learner,
       modality: courses.modality,
+      status: courses.status,
     })
     .from(lessons)
     .innerJoin(courses, eq(courses.id, lessons.courseId))
@@ -65,6 +68,7 @@ async function lockLessonCourse(tx: Transaction, lessonId: string) {
       audience: courses.audience,
       learner: courses.learner,
       modality: courses.modality,
+      status: courses.status,
     })
     .from(courses)
     .where(eq(courses.id, reference.id))
@@ -89,6 +93,26 @@ function assertLessonSubject(
   const childLesson = course.audience === 'kids' && course.learner === 'child'
   if ((identity.kind === 'learner_profile') !== childLesson)
     throw new ForbiddenError('Esta aula não pertence a este espaço de aprendizagem.')
+}
+
+/** Caller already holds course, structure and lesson locks in publication order. */
+export async function assertLearningLessonPublication(
+  tx: Transaction,
+  lessonId: string,
+  course: Awaited<ReturnType<typeof readLessonCourse>>,
+  expected: LearningLessonPublication,
+) {
+  if (!isCourseAccessible(course.status)) throw new CourseNotFoundError()
+  if (course.id !== expected.courseId || course.modality !== expected.modality)
+    throw new LearningConflictError()
+  const [lesson] = await tx
+    .select({ published: lessons.isPublished, archivedAt: lessons.archivedAt })
+    .from(lessons)
+    .where(eq(lessons.id, lessonId))
+  if (!lesson?.published || lesson.archivedAt) throw new LessonNotFoundError()
+  const structure = await readLessonStructure(tx, lessonId)
+  if ((structure?.revision ?? null) !== expected.structureRevision)
+    throw new LearningConflictError()
 }
 
 export async function withLearningLessonRead<T>(
