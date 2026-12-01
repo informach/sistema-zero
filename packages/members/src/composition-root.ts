@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
 import { CheckAccessService } from './application/access/check-access.service'
 import { AccessCheckService } from './application/access-check/access-check.service'
+import { AdultRemovalPeerService } from './application/account-removal/adult-removal-peer.service'
 import { CreationCleanupService } from './application/admin/creation-cleanup/creation-cleanup.service'
 import { PurgeUserDataService } from './application/admin/purge-user-data/purge-user-data.service'
 import { AdultJourneyService } from './application/adult-journey/adult-journey.service'
@@ -176,6 +177,7 @@ import {
   createCoursePromotionPeerClient,
   createCoursePromotionSourceClient,
 } from './infrastructure/course-publication/promotion-peer.client'
+import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { createAuthHttpGateway } from './infrastructure/gateways/auth-http.gateway'
 import { createCatalogHttpGateway } from './infrastructure/gateways/catalog-http.gateway'
 import { createFamilyAuthorityHttpGateway } from './infrastructure/gateways/family-authority-http.gateway'
@@ -194,6 +196,7 @@ import { OwnRecordingProvider } from './infrastructure/live/own-recording.provid
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAdultJourneyRepository } from './infrastructure/persistence/drizzle/adult-journey.repository'
 import { DrizzleAdultProfileRepository } from './infrastructure/persistence/drizzle/adult-profile.repository'
+import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import { DrizzleAiUsageRepository } from './infrastructure/persistence/drizzle/ai-usage.repository'
 import { DrizzleAnalyticsRepository } from './infrastructure/persistence/drizzle/analytics.repository'
 import { ArquipelagoAvatarRepository } from './infrastructure/persistence/drizzle/arquipelago-avatar.repository'
@@ -1422,8 +1425,24 @@ export async function createApplication(env: Env): Promise<Application> {
     new DrizzleFamilyProfileSourcesReader(db),
     clock,
   )
+  // P1-02/A6: par Members da remoção adulta V2. Sem Auth configurado a rota não existe.
+  const adultRemovalPeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new AdultRemovalPeerService(
+          createAdultRemovalPurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+            clock,
+          }),
+          new DrizzleAdultRemovalPeerRepository(db, clock),
+          clock,
+        )
+      : undefined
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
+    ...(adultRemovalPeer
+      ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
+      : {}),
     familyProfileSources: { service: familyProfileSources, internalToken: env.INTERNAL_API_TOKEN },
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
     coursePromotion:

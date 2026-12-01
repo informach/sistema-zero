@@ -3226,6 +3226,22 @@ export const accountDeletionFences = members.table('account_deletion_fences', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
 })
 
+/**
+ * Recibo da remoção adulta V2 neste serviço (P1-02). Uma linha por operação confirmada no Auth;
+ * gravada na MESMA transação que apaga o namespace adulto. Replay devolve o recibo original.
+ */
+export const adultRemovalPeerReceipts = members.table('adult_removal_peer_receipts', {
+  operationId: uuid('operation_id').primaryKey(),
+  targetAccountId: uuid('target_account_id').notNull(),
+  purposeHash: text('purpose_hash').notNull(),
+  requestHash: text('request_hash').notNull(),
+  record: jsonb('record')
+    .$type<import('@sistemazero/core/account-removal/peer').AdultRemovalPeerRecord>()
+    .notNull(),
+  receiptHash: text('receipt_hash').notNull(),
+  completedAt: timestamp('completed_at', { withTimezone: true, precision: 6 }).notNull(),
+})
+
 /** Limpeza final pós-TTL dos objetos R2, com lease distribuído e retry durável. */
 export const galleryCopyAttempts = members.table(
   'gallery_copy_attempts',

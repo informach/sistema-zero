@@ -32,6 +32,7 @@ import { accessRightsInternalRoutes } from './routes/access-rights-internal.rout
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adultJourneyRoutes } from './routes/adult-journey.routes'
 import { adultProfileRoutes } from './routes/adult-profile.routes'
+import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { arquipelagoCoinsRoutes } from './routes/arquipelago-coins.routes'
 import { arquipelagoInternalRoutes } from './routes/arquipelago-internal.routes'
 import { type CenariosRoutesDeps, cenariosRoutes } from './routes/cenarios.routes'
@@ -88,6 +89,7 @@ export interface HttpDeps {
   familyAccess?: Parameters<typeof familyAccessRoutes>[0]
   /** P1-02: fontes da família para a criação de perfil (D2 atestado pelo Auth). */
   familyProfileSources?: Parameters<typeof familyProfileSourcesRoutes>[0]
+  adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
   /** P1-05: entrega de componentes comprados (só o funil, pelo Gateway). */
   commerceFulfillment?: Parameters<typeof commerceFulfillmentRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
@@ -429,6 +431,7 @@ export function createServer(deps: HttpDeps) {
   app.use(
     deps.commerceFulfillment ? commerceFulfillmentRoutes(deps.commerceFulfillment) : new Elysia(),
   )
+  app.use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())

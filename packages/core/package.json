@@ -14,6 +14,7 @@
     "./account-removal/confirmation": "./src/account-removal/confirmation.ts",
     "./account-removal/purpose": "./src/account-removal/purpose.ts",
     "./account-removal/auth-detachment": "./src/account-removal/auth-detachment.ts",
+    "./account-removal/peer": "./src/account-removal/peer.ts",
     "./family-identity": "./src/family-identity/index.ts",
     "./family-identity/guardian-management": "./src/family-identity/guardian-management.ts",
     "./learning-identity": "./src/learning-identity/index.ts",

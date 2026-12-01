@@ -1415,6 +1415,13 @@
       "when": 1796155906519,
       "tag": "0201_watery_raider",
       "breakpoints": true
+    },
+    {
+      "idx": 202,
+      "version": "7",
+      "when": 1796158057964,
+      "tag": "0202_talented_loners",
+      "breakpoints": true
     }
   ]
 }

@@ -26,6 +26,7 @@ import { CreateImpersonationTokenService } from '../../src/application/impersona
 import { ExchangeImpersonationTokenService } from '../../src/application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { AdultRemovalCaseService } from '../../src/application/internal/adult-removal-case.service'
+import { AdultRemovalOperationService } from '../../src/application/internal/adult-removal-operation.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
 import { ReadAdultRemovalPurposeService } from '../../src/application/internal/read-adult-removal-purpose.service'
@@ -101,6 +102,7 @@ function buildApp(
     adultRemovalPreflight?: ReadAdultRemovalPreflightService
     adultRemovalPurpose?: ReadAdultRemovalPurposeService
     adultRemovalCases?: AdultRemovalCaseService
+    adultRemovalOperations?: AdultRemovalOperationService
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -294,6 +296,7 @@ function buildApp(
     adultRemovalPreflight: opts.adultRemovalPreflight,
     adultRemovalPurpose: opts.adultRemovalPurpose,
     adultRemovalCases: opts.adultRemovalCases,
+    adultRemovalOperations: opts.adultRemovalOperations,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
       publish: unexpectedAssuranceCall,
@@ -4059,6 +4062,60 @@ test('casos da remoção adulta estão registrados no servidor com token/schema 
     expect(result.headers.get('cache-control')).toBe('private, no-store')
   }
   expect(calls).toBe(3)
+})
+
+test('confirmação da remoção adulta V2 é privada, estrita e não aceita aprovação do navegador', async () => {
+  let calls = 0
+  const unavailable = async () => {
+      calls++
+      throw new AdultRemovalCaseUnavailableError()
+    },
+    service = new AdultRemovalOperationService({ confirm: unavailable, read: unavailable }),
+    { app } = buildApp({ adultRemovalOperations: service }),
+    actor = { userId: randomUUID(), sessionId: randomUUID() },
+    confirm = {
+      actor,
+      command: {
+        operationId: randomUUID(),
+        caseId: randomUUID(),
+        target: { kind: 'adult_account', accountId: randomUUID() },
+        expectedCaptureHash: 'a'.repeat(64),
+        expectedScopeHash: 'b'.repeat(64),
+        reason: 'Pedido de remoção conferido pela equipe com a família.',
+      },
+    },
+    read = { actor, operationId: confirm.command.operationId },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  for (const [action, body] of [
+    ['confirm', confirm],
+    ['read', read],
+  ] as const) {
+    const path = `/auth/internal/adult-removal-operations/${action}`
+    expect((await app.handle(post(path, body))).status).toBe(401)
+    expect(
+      (await app.handle(post(path, body, { ...headers, authorization: 'Bearer x' }))).status,
+    ).toBe(401)
+    expect(
+      (await app.handle(post(path, body, { ...headers, 'x-auth-user-id': actor.userId }))).status,
+    ).toBe(401)
+    expect((await app.handle(post(path, { ...body, approved: true }, headers))).status).toBe(400)
+    const result = await app.handle(post(path, body, headers))
+    expect(result.status).toBe(503)
+    expect(result.headers.get('cache-control')).toBe('private, no-store')
+  }
+  // Motivo curto não chega ao repositório.
+  expect(
+    (
+      await app.handle(
+        post(
+          '/auth/internal/adult-removal-operations/confirm',
+          { actor, command: { ...confirm.command, reason: 'curto' } },
+          headers,
+        ),
+      )
+    ).status,
+  ).toBe(400)
+  expect(calls).toBe(2)
 })
 
 test('fonte de propósito adulto está registrada e não aceita aprovação/identidade do navegador', async () => {
