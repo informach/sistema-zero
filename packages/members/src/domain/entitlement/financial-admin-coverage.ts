@@ -1,5 +1,9 @@
 import { EntitlementAdminActionScopeSchema } from './entitlement-admin-action'
-import { normalizeEntitlementAdminTimeline } from './entitlement-admin-timeline'
+import {
+  type AdminAuthorityWindow,
+  type EntitlementAdminTimeline,
+  normalizeEntitlementAdminTimeline,
+} from './entitlement-admin-timeline'
 import {
   type FinancialCaptureCoverage,
   type FinancialCoverage,
@@ -30,6 +34,27 @@ export type EntitlementFinancialCoverage =
     }
 
 type Era = { startsAt: number; endsAt: number }
+type ScopedCoverageInput = { scope: unknown; actions: readonly unknown[]; asOf: string }
+type CoverageInput = ScopedCoverageInput & { snapshot: unknown; terms: unknown }
+
+export type EntitlementAdministrativeCoverage =
+  | { status: 'none' }
+  | {
+      status: 'review'
+      reason: 'scope-invalid' | 'source-binding-conflict' | 'administrative-history-unresolved'
+    }
+  | {
+      status: 'resolved'
+      revision: number
+      windows: readonly AdminAuthorityWindow<string>[]
+      actions: readonly { id: string; payloadHash: string }[]
+    }
+
+export interface EntitlementAccessCoverage {
+  /** Monetary review does not invalidate a separately proven manual extension. */
+  financial: EntitlementFinancialCoverage
+  administrative: EntitlementAdministrativeCoverage
+}
 
 /**
  * Applies a complete, private Admin history to ONE actual entitlement before financial union.
@@ -37,32 +62,72 @@ type Era = { startsAt: number; endsAt: number }
  * contract/benefits, Auth buyer and fresh Payments head under the real transaction's locks.
  * Neither this scope nor audit hashes authenticate data supplied by a browser.
  */
-export function normalizeEntitlementFinancialCoverage(input: {
-  snapshot: unknown
-  terms: unknown
-  scope: unknown
-  actions: readonly unknown[]
-  asOf: string
-}): EntitlementFinancialCoverage {
+export function normalizeEntitlementFinancialCoverage(
+  input: CoverageInput,
+): EntitlementFinancialCoverage {
   return scopeFinancialCaptures(normalizeFinancialCaptures(input.snapshot, input.terms), input)
+}
+
+/** Course/tool coverage does not require or manufacture a hosting benefit. */
+export function normalizeEntitlementAccessCoverage(
+  input: CoverageInput,
+): EntitlementAccessCoverage {
+  return scopeEntitlementAccessCaptures(
+    normalizeFinancialCaptures(input.snapshot, input.terms),
+    input,
+  )
+}
+
+/** Parse the private audit history once for both independent authorities and all their gaps. */
+export function scopeEntitlementAccessCaptures(
+  financial: FinancialCaptureCoverage,
+  input: ScopedCoverageInput,
+): EntitlementAccessCoverage {
+  const context = readCoverageContext(financial, input)
+  if (context.status === 'review') return { financial: context, administrative: context }
+  const timeline = context.timeline
+  return {
+    financial: applyFinancialTimeline(financial, timeline),
+    administrative:
+      timeline.status === 'none'
+        ? { status: 'none' }
+        : {
+            status: 'resolved',
+            revision: timeline.revision,
+            windows: timeline.extensions,
+            actions: timeline.actions.map(({ id, payloadHash }) => ({ id, payloadHash })),
+          },
+  }
 }
 
 /** Reuses one parsed source/anchor across frozen products; accepts internal normalized facts only. */
 export function scopeFinancialCaptures(
   financial: FinancialCaptureCoverage,
-  input: { scope: unknown; actions: readonly unknown[]; asOf: string },
+  input: ScopedCoverageInput,
 ): EntitlementFinancialCoverage {
+  const context = readCoverageContext(financial, input)
+  return context.status === 'review' ? context : applyFinancialTimeline(financial, context.timeline)
+}
+
+function readCoverageContext(financial: FinancialCaptureCoverage, input: ScopedCoverageInput) {
   const parsedScope = EntitlementAdminActionScopeSchema.safeParse(input.scope)
-  if (!parsedScope.success) return { status: 'review', reason: 'scope-invalid' }
+  if (!parsedScope.success) return { status: 'review', reason: 'scope-invalid' } as const
   const scope = parsedScope.data
   if (
     scope.sourceId !== financial.source.id ||
     scope.sourceKind !== (financial.source.kind === 'purchase' ? 'payment' : 'subscription')
   )
-    return { status: 'review', reason: 'source-binding-conflict' }
+    return { status: 'review', reason: 'source-binding-conflict' } as const
   const timeline = normalizeEntitlementAdminTimeline(input.actions, scope, input.asOf)
   if (timeline.status === 'unresolved')
-    return { status: 'review', reason: 'administrative-history-unresolved' }
+    return { status: 'review', reason: 'administrative-history-unresolved' } as const
+  return { status: 'resolved' as const, timeline }
+}
+
+function applyFinancialTimeline(
+  financial: FinancialCaptureCoverage,
+  timeline: Exclude<EntitlementAdminTimeline, { status: 'unresolved' }>,
+): EntitlementFinancialCoverage {
   if (
     financial.review.length &&
     (financial.captures.length === 0 ||
