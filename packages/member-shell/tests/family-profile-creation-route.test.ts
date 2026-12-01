@@ -44,7 +44,7 @@ function request(method = 'GET', body?: unknown, headers: Record<string, string>
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   })
 }
-const context = (id = familyId) => ({ params: Promise.resolve({ id }) })
+const context = (id: string = familyId) => ({ params: Promise.resolve({ id }) })
 const source = { kind: 'purchase', id: randomUUID(), version: 1 }
 const command = {
   requestId: randomUUID(),
