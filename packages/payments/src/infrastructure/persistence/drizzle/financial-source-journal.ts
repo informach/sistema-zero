@@ -3,12 +3,14 @@ import {
   captureFinancialSourceSnapshot,
   FINANCIAL_SOURCE_CAPTURE_LIMIT,
   FINANCIAL_SOURCE_CHANGED_EVENT,
+  FINANCIAL_SOURCE_UNAVAILABLE_REASONS,
   type FinancialSourceFacts,
   FinancialSourceObservationSchema,
   type FinancialSourceReference,
   FinancialSourceReferenceSchema,
   type FinancialSourceSnapshot,
   FinancialSourceSnapshotSchema,
+  type FinancialSourceUnavailableReason,
 } from '@sistemazero/core/commerce'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
@@ -34,6 +36,26 @@ import {
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Source = FinancialSourceReference['source']
 type PaymentRow = typeof payments.$inferSelect
+// Never materialize customer/contact/card/provider-response bodies for a financial projection.
+const financialPaymentSelection = {
+  id: payments.id,
+  version: payments.version,
+  consumerId: payments.consumerId,
+  subscriptionId: payments.subscriptionId,
+  status: payments.status,
+  provider: payments.provider,
+  method: payments.method,
+  providerPaymentId: payments.providerPaymentId,
+  txid: payments.txid,
+  amountInCents: payments.amountInCents,
+  currency: payments.currency,
+  paidAt: payments.paidAt,
+  cycleAccess: payments.cycleAccess,
+  metadata: sql<
+    Record<string, unknown>
+  >`payments.financial_projection_metadata(${payments.metadata})`,
+}
+type FinancialPaymentRow = Pick<PaymentRow, keyof typeof financialPaymentSelection>
 
 /** Financial evidence only. This journal never resolves accounts or grants access. */
 export class DrizzleFinancialSourceJournal implements FinancialSourceReader {
@@ -278,44 +300,90 @@ async function collectFacts(
   consumerId: string,
 ): Promise<FinancialSourceFacts> {
   if (source.kind === 'payment') {
-    const [payment] = await tx
-      .select()
+    const [header] = await tx
+      .select({
+        id: payments.id,
+        status: payments.status,
+        subscriptionId: payments.subscriptionId,
+        metadata: sql<
+          Record<string, unknown>
+        >`payments.financial_contract_metadata(${payments.metadata})`,
+      })
       .from(payments)
       .where(and(eq(payments.id, source.id), eq(payments.consumerId, consumerId)))
-    if (!payment || payment.subscriptionId) throw new FinancialSourceNotFoundError()
+    if (!header || header.subscriptionId) throw new FinancialSourceNotFoundError()
+    const contract = readPurchaseContractReference(header.metadata) ?? null
+    const unavailable = await sourceCapacity(tx, source)
+    const [payment] = unavailable
+      ? []
+      : await tx
+          .select(financialPaymentSelection)
+          .from(payments)
+          .where(and(eq(payments.id, source.id), eq(payments.consumerId, consumerId)))
+    if (!unavailable && !payment) throw new FinancialSourceNotFoundError()
     return {
       source,
       consumerId,
-      status: financialPaymentStatus(payment.status),
+      status: financialPaymentStatus(header.status),
       billingIntervalMonths: null,
       renewalStoppedAt: null,
-      purchaseContract: readPurchaseContractReference(payment.metadata) ?? null,
+      purchaseContract: contract,
+      ...(unavailable ? { unavailable } : {}),
       captures:
-        payment.status === 'PAID' || payment.status === 'REFUNDED'
+        payment && (payment.status === 'PAID' || payment.status === 'REFUNDED')
           ? [captureOf(payment, true, false)]
           : [],
     }
   }
   const [parent] = await tx
-    .select()
+    .select({
+      id: subscriptions.id,
+      status: subscriptions.status,
+      provider: subscriptions.provider,
+      currency: subscriptions.currency,
+      intervalMonths: subscriptions.intervalMonths,
+      canceledAt: subscriptions.canceledAt,
+      cancellationRecord: subscriptions.cancellationRecord,
+      metadata: sql<
+        Record<string, unknown>
+      >`payments.financial_contract_metadata(${subscriptions.metadata})`,
+    })
     .from(subscriptions)
     .where(and(eq(subscriptions.id, source.id), eq(subscriptions.consumerId, consumerId)))
   if (!parent) throw new FinancialSourceNotFoundError()
-  const children = await tx
-    .select({ payment: payments, ledgerId: subscriptionPaidCycles.providerPaymentId })
-    .from(payments)
-    .leftJoin(
-      subscriptionPaidCycles,
-      and(
-        eq(subscriptionPaidCycles.subscriptionId, parent.id),
-        eq(subscriptionPaidCycles.providerPaymentId, payments.providerPaymentId),
-      ),
-    )
-    .where(
-      and(eq(payments.subscriptionId, parent.id), inArray(payments.status, ['PAID', 'REFUNDED'])),
-    )
-    .orderBy(asc(payments.id))
-    .limit(FINANCIAL_SOURCE_CAPTURE_LIMIT + 1)
+  // Ownership/contract corruption is an error even when the set exceeds its budget.
+  const [foreign] = await tx.execute<{ invalid: boolean }>(sql`
+    select exists(select 1 from payments.payments p where p.subscription_id=${parent.id}::uuid
+      and p.status in ('PAID','REFUNDED') and
+      (p.consumer_id is distinct from ${consumerId} or p.provider is distinct from ${parent.provider}
+       or p.currency is distinct from ${parent.currency}
+       or (p.metadata->'purchaseContractId') is distinct from (select metadata->'purchaseContractId' from payments.subscriptions where id=${parent.id}::uuid)
+       or (p.metadata->'purchaseContractHash') is distinct from (select metadata->'purchaseContractHash' from payments.subscriptions where id=${parent.id}::uuid))) as invalid`)
+  if (foreign?.invalid) throw new ValidationError('Captura não corresponde à fonte financeira')
+  const unavailable = await sourceCapacity(tx, source)
+  const children = unavailable
+    ? []
+    : await tx
+        .select({
+          payment: financialPaymentSelection,
+          ledgerId: subscriptionPaidCycles.providerPaymentId,
+        })
+        .from(payments)
+        .leftJoin(
+          subscriptionPaidCycles,
+          and(
+            eq(subscriptionPaidCycles.subscriptionId, parent.id),
+            eq(subscriptionPaidCycles.providerPaymentId, payments.providerPaymentId),
+          ),
+        )
+        .where(
+          and(
+            eq(payments.subscriptionId, parent.id),
+            inArray(payments.status, ['PAID', 'REFUNDED']),
+          ),
+        )
+        .orderBy(asc(payments.id))
+        .limit(FINANCIAL_SOURCE_CAPTURE_LIMIT + 1)
   if (children.length > FINANCIAL_SOURCE_CAPTURE_LIMIT)
     throw new ValidationError('Fonte financeira excede o limite de capturas')
   const contract = readPurchaseContractReference(parent.metadata) ?? null
@@ -328,6 +396,7 @@ async function collectFacts(
     renewalStoppedAt:
       cancellation?.confirmedAt?.toISOString() ?? parent.canceledAt?.toISOString() ?? null,
     purchaseContract: contract,
+    ...(unavailable ? { unavailable } : {}),
     captures: children.map(({ payment, ledgerId }) => {
       const childContract = readPurchaseContractReference(payment.metadata) ?? null
       if (
@@ -342,13 +411,30 @@ async function collectFacts(
   }
 }
 
+async function sourceCapacity(
+  tx: Transaction,
+  source: Source,
+): Promise<FinancialSourceUnavailableReason | null> {
+  const [budget] = await tx.execute<{ reason: string | null }>(sql`
+    select payments.financial_source_capacity(${source.kind},${source.id}::uuid) as reason`)
+  if (
+    !budget ||
+    (budget.reason !== null &&
+      !FINANCIAL_SOURCE_UNAVAILABLE_REASONS.includes(
+        budget.reason as FinancialSourceUnavailableReason,
+      ))
+  )
+    throw new ValidationError('Diagnóstico de capacidade financeira inválido')
+  return budget.reason as FinancialSourceUnavailableReason | null
+}
+
 function financialPaymentStatus(status: PaymentRow['status']) {
   if (status === 'AUTHORIZED') throw new ValidationError('Situação financeira legada não suportada')
   return status
 }
 
 function captureOf(
-  payment: PaymentRow,
+  payment: FinancialPaymentRow,
   ledgerConfirmed: boolean,
   recurring: boolean,
 ): FinancialSourceFacts['captures'][number] {

@@ -130,14 +130,14 @@ BEGIN
     RAISE EXCEPTION 'Financial review transition must advance its payment revision' USING ERRCODE='23514',CONSTRAINT='provider_review_revision';
   END IF;
   IF NEW.metadata->'refundOperation'->>'state'='EXECUTING'
-     AND EXISTS (SELECT 1 FROM jsonb_array_elements(current->'occurrences') c WHERE c->'resolution'='null'::jsonb)
+     AND (NEW.metadata ? 'providerFinancialReviewLimit' OR EXISTS (SELECT 1 FROM jsonb_array_elements(current->'occurrences') c WHERE c->'resolution'='null'::jsonb))
      AND (OLD.metadata->'refundOperation'->>'state' IS DISTINCT FROM 'EXECUTING'
        OR NEW.metadata->'refundOperation'->'id' IS DISTINCT FROM OLD.metadata->'refundOperation'->'id'
        OR NEW.metadata->'refundOperation'->'executionId' IS DISTINCT FROM OLD.metadata->'refundOperation'->'executionId') THEN
     RAISE EXCEPTION 'Source under review cannot authorize another refund effect' USING ERRCODE='23514',CONSTRAINT='provider_review_new_refund';
   END IF;
   IF NEW.metadata->'planChangeCredit'->>'state' IN ('RESERVED','EXECUTING')
-     AND EXISTS (SELECT 1 FROM jsonb_array_elements(current->'occurrences') c WHERE c->'resolution'='null'::jsonb)
+     AND (NEW.metadata ? 'providerFinancialReviewLimit' OR EXISTS (SELECT 1 FROM jsonb_array_elements(current->'occurrences') c WHERE c->'resolution'='null'::jsonb))
      AND (NEW.metadata->'planChangeCredit'->'state' IS DISTINCT FROM OLD.metadata->'planChangeCredit'->'state'
        OR NEW.metadata->'planChangeCredit'->'changeId' IS DISTINCT FROM OLD.metadata->'planChangeCredit'->'changeId'
        OR NEW.metadata->'planChangeCredit'->'executionId' IS DISTINCT FROM OLD.metadata->'planChangeCredit'->'executionId') THEN
@@ -196,11 +196,24 @@ FOR EACH ROW EXECUTE FUNCTION payments.guard_provider_financial_review();
 --> statement-breakpoint
 CREATE FUNCTION payments.check_provider_financial_review_head(kind text, source_id uuid) RETURNS void
 LANGUAGE plpgsql AS $$
-DECLARE current_body jsonb;
+DECLARE current_body jsonb; capacity text; actual_status text;
 BEGIN
   SELECT s.body INTO current_body FROM payments.entitlement_source_heads h
     JOIN payments.entitlement_source_snapshots s ON s.source_kind=h.source_kind AND s.source_id=h.source_id AND s.source_version=h.source_version
     WHERE h.source_kind=kind AND h.source_id=check_provider_financial_review_head.source_id;
+  capacity := payments.financial_source_capacity(kind,source_id);
+  IF capacity IS NOT NULL THEN
+    IF kind='payment' THEN SELECT status::text INTO actual_status FROM payments.payments WHERE id=source_id;
+    ELSE SELECT status::text INTO actual_status FROM payments.subscriptions WHERE id=source_id; END IF;
+    IF current_body->'facts'->>'unavailable' IS DISTINCT FROM capacity
+       OR current_body->'facts'->'captures' IS DISTINCT FROM '[]'::jsonb
+       OR current_body->'facts'->>'status' IS DISTINCT FROM actual_status THEN
+      RAISE EXCEPTION 'Current financial head must retain explicit source unavailability' USING ERRCODE='23514',CONSTRAINT='provider_capacity_head';
+    END IF;
+    RETURN;
+  ELSIF current_body->'facts' ? 'unavailable' THEN
+    RAISE EXCEPTION 'Financial head cannot invent source unavailability' USING ERRCODE='23514',CONSTRAINT='provider_capacity_head';
+  END IF;
   IF EXISTS (SELECT 1 FROM payments.payments p
     WHERE ((kind='payment' AND p.id=check_provider_financial_review_head.source_id)
         OR (kind='subscription' AND p.subscription_id=check_provider_financial_review_head.source_id))
@@ -226,16 +239,22 @@ END $$;
 --> statement-breakpoint
 CREATE FUNCTION payments.require_provider_financial_review_head() RETURNS trigger
 LANGUAGE plpgsql AS $$
-DECLARE row_value jsonb := to_jsonb(NEW); kind text; source_id uuid;
+DECLARE row_value jsonb := to_jsonb(NEW); kind text; checked_source_id uuid;
 BEGIN
   IF TG_TABLE_NAME='payments' THEN
     IF NOT (NEW.metadata ? 'providerFinancialReview' OR NEW.metadata ? 'providerFullRefundEvidence') THEN RETURN NULL; END IF;
     kind := CASE WHEN NEW.subscription_id IS NULL THEN 'payment' ELSE 'subscription' END;
-    source_id := coalesce(NEW.subscription_id,NEW.id);
+    checked_source_id := coalesce(NEW.subscription_id,NEW.id);
+    -- A head inserted/advanced by this transaction necessarily has its own deferred
+    -- snapshot check. Let that check inspect the final set once, rather than once
+    -- for every child changed in the same bulk commit. An old head never qualifies.
+    IF EXISTS (SELECT 1 FROM payments.entitlement_source_heads h
+      WHERE h.source_kind=kind AND h.source_id=checked_source_id
+        AND h.xmin::text=pg_current_xact_id()::text) THEN RETURN NULL; END IF;
   ELSE
-    kind := row_value->>'source_kind'; source_id := (row_value->>'source_id')::uuid;
+    kind := row_value->>'source_kind'; checked_source_id := (row_value->>'source_id')::uuid;
   END IF;
-  PERFORM payments.check_provider_financial_review_head(kind,source_id);
+  PERFORM payments.check_provider_financial_review_head(kind,checked_source_id);
   RETURN NULL;
 END $$;
 --> statement-breakpoint
@@ -517,3 +536,107 @@ END $$;
 --> statement-breakpoint
 CREATE TRIGGER credit_reversal_read_guard BEFORE INSERT OR UPDATE ON payments.payments
 FOR EACH ROW EXECUTE FUNCTION payments.guard_credit_reversal_read();
+--> statement-breakpoint
+-- Only these persisted finance fields are needed. Explicit JSON nulls remain invalid, not absent.
+CREATE FUNCTION payments.financial_projection_metadata(value jsonb) RETURNS jsonb
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT coalesce(jsonb_object_agg(key,item),'{}'::jsonb) FROM jsonb_each(value) AS fields(key,item)
+  WHERE key IN ('purchaseContractId','purchaseContractHash','providerFinancialReview',
+    'providerFinancialReviewLimit','providerFullRefundEvidence','refundOperation','refundedAt','providerRefundId')
+$$;
+--> statement-breakpoint
+CREATE FUNCTION payments.financial_contract_metadata(value jsonb) RETURNS jsonb
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT coalesce(jsonb_object_agg(key,item),'{}'::jsonb) FROM jsonb_each(value) AS fields(key,item)
+  WHERE key IN ('purchaseContractId','purchaseContractHash')
+$$;
+--> statement-breakpoint
+CREATE FUNCTION payments.provider_financial_review_limit_valid(value jsonb, owner_row jsonb) RETURNS boolean
+LANGUAGE plpgsql IMMUTABLE AS $$
+DECLARE history jsonb := owner_row->'metadata'->'providerFinancialReview'; item jsonb;
+BEGIN
+  IF jsonb_typeof(value) IS DISTINCT FROM 'object'
+     OR value-ARRAY['id','paymentVersion','reason','observedAt'] IS DISTINCT FROM jsonb_build_object(
+       'version',1,'origin','AUTHENTICATED_PROVIDER_DETAIL','paymentId',owner_row->>'id',
+       'consumerId',owner_row->>'consumer_id','provider','EFI','method',owner_row->>'method',
+       'providerPaymentId',owner_row->>'provider_payment_id','txid',owner_row->'txid',
+       'amountInCents',owner_row->>'amount_in_cents','currency','BRL','occurrenceLimit',64)
+     OR jsonb_typeof(value->'id') IS DISTINCT FROM 'string'
+     OR value->>'id' !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+     OR jsonb_typeof(value->'paymentVersion') IS DISTINCT FROM 'number'
+     OR value->>'paymentVersion' !~ '^(0|[1-9][0-9]{0,15})$'
+     OR (value->>'paymentVersion')::numeric > 9007199254740991
+     OR (value->>'paymentVersion')::numeric > (owner_row->>'version')::numeric
+     OR jsonb_typeof(value->'reason') IS DISTINCT FROM 'string'
+     OR value->>'reason' NOT IN ('MANUAL_SETTLEMENT','CONTESTED','REFUND_OBSERVED')
+     OR jsonb_typeof(value->'observedAt') IS DISTINCT FROM 'string'
+     OR NOT payments.provider_review_instant_valid(value->>'observedAt')
+     OR NOT payments.provider_financial_review_valid(history,owner_row) THEN RETURN false; END IF;
+  IF jsonb_array_length(history->'occurrences') <> 64 THEN RETURN false; END IF;
+  FOR item IN SELECT jsonb_array_elements(history->'occurrences') LOOP
+    IF item->>'id'=value->>'id' OR item->>'observedAt'>value->>'observedAt' THEN RETURN false; END IF;
+  END LOOP;
+  RETURN true;
+END $$;
+--> statement-breakpoint
+-- Preflight stays in SQL: no allocation/transport of all financial bodies when over budget.
+-- The byte budget includes the input needed to validate provenance, not just the outgoing captures.
+CREATE FUNCTION payments.financial_source_capacity(kind text, source_id uuid) RETURNS text
+LANGUAGE plpgsql STABLE AS $$
+DECLARE capture_count bigint; input_bytes numeric; limited boolean;
+BEGIN
+  IF kind NOT IN ('payment','subscription') OR kind IS NULL THEN
+    RAISE EXCEPTION 'Invalid financial source kind' USING ERRCODE='23514';
+  END IF;
+  IF EXISTS (SELECT 1 FROM payments.payments p
+    WHERE ((kind='payment' AND p.id=source_id) OR (kind='subscription' AND p.subscription_id=source_id))
+      AND p.metadata ? 'providerFinancialReviewLimit'
+      AND NOT payments.provider_financial_review_limit_valid(p.metadata->'providerFinancialReviewLimit',to_jsonb(p))) THEN
+    RAISE EXCEPTION 'Invalid owned financial capacity marker' USING ERRCODE='23514',CONSTRAINT='provider_capacity_shape';
+  END IF;
+  SELECT EXISTS(SELECT 1 FROM payments.payments p
+    WHERE ((kind='payment' AND p.id=source_id) OR (kind='subscription' AND p.subscription_id=source_id))
+      AND p.metadata ? 'providerFinancialReviewLimit') INTO limited;
+  IF limited THEN RETURN 'PROVIDER_REVIEW_HISTORY_LIMIT'; END IF;
+  SELECT count(*) INTO capture_count FROM (SELECT 1 FROM payments.payments p
+    WHERE ((kind='payment' AND p.id=source_id) OR (kind='subscription' AND p.subscription_id=source_id))
+      AND p.status IN ('PAID','REFUNDED') LIMIT 4097) bounded;
+  IF capture_count>4096 THEN RETURN 'CAPTURE_LIMIT'; END IF;
+  SELECT coalesce(sum(octet_length(jsonb_build_object(
+      'paymentId',p.id::text,'providerPaymentId',p.provider_payment_id,'state',p.status::text,
+      'amountInCents',p.amount_in_cents::text,'currency',p.currency,
+      'paidAt',p.paid_at::text,'refundedAt',null,'billingPeriod',p.cycle_access,'ledgerConfirmed',false,
+      'metadata',payments.financial_projection_metadata(p.metadata))::text))
+      ,0) INTO input_bytes FROM payments.payments p
+    WHERE ((kind='payment' AND p.id=source_id) OR (kind='subscription' AND p.subscription_id=source_id))
+      AND p.status IN ('PAID','REFUNDED');
+  -- Reserve bounded source/snapshot headers in the existing 2 MiB budget.
+  IF input_bytes+8192>2097152 THEN RETURN 'SOURCE_BYTES_LIMIT'; END IF;
+  RETURN NULL;
+END $$;
+--> statement-breakpoint
+CREATE FUNCTION payments.guard_provider_financial_review_limit() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE current jsonb := NEW.metadata->'providerFinancialReviewLimit'; prior jsonb;
+BEGIN
+  IF TG_OP='UPDATE' THEN prior := OLD.metadata->'providerFinancialReviewLimit'; END IF;
+  IF prior IS NOT NULL AND current IS DISTINCT FROM prior THEN
+    RAISE EXCEPTION 'Financial capacity evidence cannot change or disappear' USING ERRCODE='23514',CONSTRAINT='provider_capacity_history';
+  END IF;
+  IF current IS NULL THEN RETURN NEW; END IF;
+  IF TG_OP='INSERT' OR NOT payments.provider_financial_review_limit_valid(current,to_jsonb(NEW)) THEN
+    RAISE EXCEPTION 'Financial capacity evidence requires an owned existing source' USING ERRCODE='23514',CONSTRAINT='provider_capacity_shape';
+  END IF;
+  IF prior IS NULL AND (NEW.version<>OLD.version+1
+      OR current->>'paymentVersion' IS DISTINCT FROM OLD.version::text
+      OR NEW.metadata->'providerFinancialReview' IS DISTINCT FROM OLD.metadata->'providerFinancialReview') THEN
+    RAISE EXCEPTION 'Financial capacity evidence requires its original revision and retained history' USING ERRCODE='23514',CONSTRAINT='provider_capacity_revision';
+  END IF;
+  IF NEW.metadata ? 'providerFullRefundEvidence' AND NOT (OLD.metadata ? 'providerFullRefundEvidence') THEN
+    PERFORM payments.assert_provider_settlement_read_fresh(NEW.id,(current->>'observedAt')::timestamptz);
+  END IF;
+  RETURN NEW;
+END $$;
+--> statement-breakpoint
+CREATE TRIGGER provider_financial_review_limit_guard BEFORE INSERT OR UPDATE ON payments.payments
+FOR EACH ROW EXECUTE FUNCTION payments.guard_provider_financial_review_limit();

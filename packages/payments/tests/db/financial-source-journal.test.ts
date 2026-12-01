@@ -1,8 +1,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import path from 'node:path'
-import { captureFinancialSourceSnapshot } from '@sistemazero/core/commerce'
-import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
-import { eq } from 'drizzle-orm'
+import {
+  captureFinancialSourceSnapshot,
+  type FinancialSourceFacts,
+} from '@sistemazero/core/commerce'
+import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
+import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { registerPaymentEventHandlers } from '../../src/application/event-handlers/payment-event-handlers'
@@ -12,6 +15,7 @@ import { readPaymentSettlement } from '../../src/application/settlement/read-pay
 import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
 import { readPaymentProviderFinancialReview } from '../../src/domain/payment/provider-financial-review'
+import { readPaymentProviderFinancialReviewLimit } from '../../src/domain/payment/provider-financial-review-limit'
 import type { CreatedChargeObservation } from '../../src/domain/ports/provider-creation-observation'
 import { ValidationError } from '../../src/domain/shared/errors'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
@@ -29,7 +33,13 @@ import { DrizzleFinancialSourceJournal } from '../../src/infrastructure/persiste
 import { DrizzleOutboxRepository } from '../../src/infrastructure/persistence/drizzle/outbox.repository'
 import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
 import { DrizzleProviderNotificationQueue } from '../../src/infrastructure/persistence/drizzle/provider-notification-queue.repository'
-import { payments, subscriptions } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  entitlementSourceHeads,
+  entitlementSourceSnapshots,
+  outbox,
+  payments,
+  subscriptions,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleWebhookDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/webhook-delivery.repository'
 import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
@@ -137,6 +147,276 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
       source: { kind: 'payment' as const, id: payment.id },
     }
   }
+  async function addControlledCycles(
+    tx: Parameters<Parameters<DrizzleFinancialSourceJournal['transact']>[2]>[0],
+    f: Awaited<ReturnType<typeof recurring>>,
+    total: number,
+    reviewed = false,
+  ) {
+    await tx.execute(sql`insert into payments.payments
+      (id,version,consumer_id,status,method,amount_in_cents,currency,provider,provider_payment_id,
+       idempotency_key,metadata,cycle_access,subscription_id,created_at,updated_at,paid_at)
+      select gen_random_uuid(),0,consumer_id,status,method,amount_in_cents,currency,provider,
+        'capacity-' || id::text || '-' || n, gen_random_uuid()::text,metadata,cycle_access,
+        subscription_id,created_at,updated_at,paid_at
+      from payments.payments cross join generate_series(2,${total}::integer) n where id=${f.child.id}`)
+    if (reviewed) {
+      // Each native ID remains numeric and globally unique. One open warning per real child.
+      await tx.execute(sql`update payments.payments set provider_payment_id=(1000000+row_number)::text
+        from (select id as child_id,row_number() over(order by id) from payments.payments where subscription_id=${f.parent.id}) ids
+        where id=ids.child_id`)
+      await tx.execute(sql`update payments.payments set version=version+1, metadata=metadata || jsonb_build_object(
+        'providerFinancialReview',jsonb_build_object('version',1,'origin','AUTHENTICATED_PROVIDER_DETAIL',
+        'paymentId',id::text,'consumerId',consumer_id,'provider','EFI','method',method::text,
+        'providerPaymentId',provider_payment_id,'txid',null,'amountInCents',amount_in_cents::text,
+        'currency','BRL','occurrences',jsonb_build_array(jsonb_build_object('id',gen_random_uuid()::text,
+        'reason','CONTESTED','observedAt','2026-12-01T10:00:00.000Z','resolution',null))))
+        where subscription_id=${f.parent.id}`)
+    }
+  }
+  test('capture count overflow commits the complete money set with an explicitly unavailable head', async () => {
+    const f = await recurring(),
+      before = await journal.observe(f.source, 'funnel')
+    // Bulk local fixture, with the same source lock and commit protocol as the writer.
+    const result = await journal.transact(f.source, 'funnel', async (tx) =>
+      addControlledCycles(tx, f, 4097),
+    )
+    expect(result.snapshot.facts).toMatchObject({
+      status: 'ACTIVE',
+      unavailable: 'CAPTURE_LIMIT',
+      captures: [],
+    })
+    expect(result.reference.sourceVersion).toBe(before.reference.sourceVersion + 1)
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.payments where subscription_id=${f.parent.id}`
+      )[0]?.n,
+    ).toBe(4097)
+  })
+  test('source bytes overflow keeps owned capture warnings and publishes an unavailable set', async () => {
+    const f = await recurring()
+    const result = await journal.transact(f.source, 'funnel', async (tx) =>
+      addControlledCycles(tx, f, 3200, true),
+    )
+    expect(result.snapshot.facts).toMatchObject({
+      status: 'ACTIVE',
+      unavailable: 'SOURCE_BYTES_LIMIT',
+      captures: [],
+    })
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.payments where subscription_id=${f.parent.id} and metadata ? 'providerFinancialReview'`
+      )[0]?.n,
+    ).toBe(3200)
+  })
+  test('all 4096 bounded captures remain available and unrelated large metadata is never projected', async () => {
+    const f = await recurring()
+    const result = await journal.transact(f.source, 'funnel', async (tx) => {
+      await addControlledCycles(tx, f, 4096)
+      // A bounded set without verified billing periods fits the independent byte budget.
+      await tx.execute(
+        sql`update payments.payments set cycle_access=null where subscription_id=${f.parent.id}::uuid`,
+      )
+      await tx.execute(sql`update payments.payments set customer='{"email":"private@example.invalid"}'::jsonb,
+        metadata=metadata || jsonb_build_object('privateContact',repeat('x',2097153)) where id=${f.child.id}::uuid`)
+    })
+    expect(result.snapshot.facts).not.toHaveProperty('unavailable')
+    expect(result.snapshot.facts.captures).toHaveLength(4096)
+    expect(new Set(result.snapshot.facts.captures.map((c) => c.paymentId)).size).toBe(4096)
+    expect(JSON.stringify(result.snapshot)).not.toContain('privateContact')
+    expect(JSON.stringify(result.snapshot)).not.toContain('private@example.invalid')
+  })
+  async function publishControlledHead(
+    current: Awaited<ReturnType<DrizzleFinancialSourceJournal['observe']>>,
+    facts: FinancialSourceFacts,
+  ) {
+    const capturedAt = new Date(),
+      sourceVersion = current.reference.sourceVersion + 1,
+      eventId = crypto.randomUUID(),
+      body = { version: 1 as const, sourceVersion, capturedAt: capturedAt.toISOString(), facts },
+      contentHash = await sha256Hex(canonicalJson(facts)),
+      snapshotHash = await sha256Hex(canonicalJson(body)),
+      reference = { ...current.reference, eventId, sourceVersion, snapshotHash },
+      common = {
+        sourceKind: facts.source.kind,
+        sourceId: facts.source.id,
+        sourceVersion,
+        consumerId: facts.consumerId,
+        contentHash,
+        snapshotHash,
+      }
+    return conn.db.transaction(async (tx) => {
+      await tx.insert(entitlementSourceSnapshots).values({ ...common, eventId, body, capturedAt })
+      await tx
+        .update(entitlementSourceHeads)
+        .set({ ...common, updatedAt: capturedAt })
+        .where(eq(entitlementSourceHeads.sourceId, facts.source.id))
+      await tx.insert(outbox).values({
+        id: eventId,
+        aggregateId: facts.source.id,
+        eventName: 'entitlement_source.changed',
+        payload: reference,
+      })
+    })
+  }
+  test('SQL rejects an old positive writer, invented reason and partial set after a count overflow', async () => {
+    const f = await recurring(),
+      before = await journal.observe(f.source, 'funnel')
+    const limited = await journal.transact(f.source, 'funnel', (tx) =>
+      addControlledCycles(tx, f, 4097),
+    )
+    for (const facts of [
+      before.snapshot.facts,
+      { ...limited.snapshot.facts, unavailable: 'SOURCE_BYTES_LIMIT' as const },
+      { ...limited.snapshot.facts, captures: before.snapshot.facts.captures },
+      { ...limited.snapshot.facts, status: 'FAILED' as const },
+    ]) {
+      expect(
+        postgresFailure(await rejection(publishControlledHead(limited, facts))).constraint,
+      ).toBe('provider_capacity_head')
+      expect((await journal.observe(f.source, 'funnel')).reference).toEqual(limited.reference)
+    }
+  })
+  test('outbox failure rolls back an overflow bulk commit and retry publishes its single unavailable pointer', async () => {
+    const f = await recurring(),
+      before = await journal.observe(f.source, 'funnel')
+    await conn.sql`create function payments.reject_capacity_pointer() returns trigger language plpgsql as $$
+      begin if new.event_name='entitlement_source.changed' then raise exception 'controlled capacity pointer failure'; end if; return new; end $$`
+    await conn.sql`create trigger reject_capacity_pointer before insert on payments.outbox for each row execute function payments.reject_capacity_pointer()`
+    try {
+      expect(
+        await rejection(
+          journal.transact(f.source, 'funnel', (tx) => addControlledCycles(tx, f, 4097)),
+        ),
+      ).not.toBeNull()
+      expect(
+        (
+          await conn.sql`select count(*)::int n from payments.payments where subscription_id=${f.parent.id}`
+        )[0]?.n,
+      ).toBe(1)
+      expect((await journal.observe(f.source, 'funnel')).reference).toEqual(before.reference)
+    } finally {
+      await conn.sql`drop trigger reject_capacity_pointer on payments.outbox`
+      await conn.sql`drop function payments.reject_capacity_pointer()`
+    }
+    const result = await journal.transact(f.source, 'funnel', (tx) =>
+      addControlledCycles(tx, f, 4097),
+    )
+    expect(result.snapshot.facts.unavailable).toBe('CAPTURE_LIMIT')
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='entitlement_source.changed' and aggregate_id=${f.parent.id}`
+      )[0]?.n,
+    ).toBe(result.reference.sourceVersion)
+  })
+  test('the 65th warning commits a retained marker and unavailable head; SQL refuses erasure and stale positive heads', async () => {
+    const f = await reviewableOneTime()
+    for (let index = 0; index < 64; index++) {
+      let payment = await f.repository.findById(f.payment.id)
+      if (!payment?.paidAt) throw new Error('Expected historical paid source')
+      const observation = {
+        ...f.observation,
+        status: 'PAID' as const,
+        reviewReason: 'MANUAL_SETTLEMENT' as const,
+      }
+      payment.recordProviderFinancialReview({ observation, observedAt: new Date() })
+      await f.repository.save(payment)
+      payment = await f.repository.findById(payment.id)
+      if (!payment?.paidAt) throw new Error('Expected persisted warning')
+      const readStartedAt = new Date()
+      payment.resolveManualProviderFinancialReview({
+        observation: { ...observation, reviewReason: undefined, paidAt: payment.paidAt },
+        expectedVersion: payment.version,
+        readStartedAt,
+        observedAt: new Date(),
+      })
+      await f.repository.save(payment, { providerReadStartedAt: readStartedAt })
+    }
+    const before = await journal.observe(f.source, 'funnel'),
+      payment = await f.repository.findById(f.payment.id)
+    if (!payment) throw new Error('Expected historical source')
+    payment.recordProviderFinancialReview({ observation: f.observation, observedAt: new Date() })
+    await f.repository.save(payment)
+    const current = await f.repository.findById(payment.id),
+      limited = await journal.observe(f.source, 'funnel')
+    if (!current?.providerFinancialReviewLimit) throw new Error('Expected owned marker')
+    const marker = current.providerFinancialReviewLimit
+    expect(current?.providerFinancialReview?.occurrences).toHaveLength(64)
+    expect(current?.providerFinancialReviewPending).toBe(true)
+    expect(current?.status).toBe('PAID')
+    expect(limited.snapshot.facts).toMatchObject({
+      status: 'PAID',
+      unavailable: 'PROVIDER_REVIEW_HISTORY_LIMIT',
+      captures: [],
+    })
+    expect(limited.reference.sourceVersion).toBe(before.reference.sourceVersion + 1)
+    expect(
+      postgresFailure(await rejection(publishControlledHead(limited, before.snapshot.facts)))
+        .constraint,
+    ).toBe('provider_capacity_head')
+    for (const fragment of [
+      "metadata=metadata-'providerFinancialReviewLimit'",
+      "metadata=jsonb_set(metadata,'{providerFinancialReviewLimit}','null'::jsonb)",
+      "metadata=jsonb_set(metadata,'{providerFinancialReviewLimit,reason}','\"MANUAL_SETTLEMENT\"'::jsonb)",
+      "metadata=jsonb_set(metadata,'{providerFinancialReviewLimit,paymentId}',to_jsonb(gen_random_uuid()::text))",
+    ])
+      expect(
+        await rejection(
+          conn.sql.unsafe(
+            `update payments.payments set version=version+1,${fragment} where id=$1`,
+            [payment.id],
+          ),
+        ),
+      ).not.toBeNull()
+    expect((await journal.observe(f.source, 'funnel')).reference).toEqual(limited.reference)
+    for (const candidate of [
+      marker,
+      null,
+      {},
+      { ...marker, id: null },
+      { ...marker, id: current.providerFinancialReview?.occurrences[0]?.id },
+      { ...marker, consumerId: 'another-owner' },
+      { ...marker, paymentVersion: current.version + 1 },
+      { ...marker, paymentVersion: '128' },
+      { ...marker, reason: null },
+      { ...marker, observedAt: null },
+      { ...marker, observedAt: '2026-02-31T10:00:00.000Z' },
+      { ...marker, observedAt: '2026-11-01T10:00:00.000Z' },
+      { ...marker, occurrenceLimit: 65 },
+      { ...marker, txid: 'wrong' },
+      { ...marker, actorId: crypto.randomUUID() },
+    ]) {
+      let expected = false
+      try {
+        expected = readPaymentProviderFinancialReviewLimit(candidate, current.toSnapshot()) !== null
+      } catch (error) {
+        if (!(error instanceof ValidationError)) throw error
+      }
+      const [row] =
+        await conn.sql`select payments.provider_financial_review_limit_valid(${JSON.stringify(candidate)}::jsonb,to_jsonb(p)) as valid
+        from payments.payments p where id=${payment.id}`
+      expect(row?.valid).toBe(expected)
+    }
+  }, 60000)
+  test('an ownership error beyond the capture limit remains an error and rolls all local money back', async () => {
+    const f = await recurring(),
+      before = await journal.observe(f.source, 'funnel')
+    const failure = await rejection(
+      journal.transact(f.source, 'funnel', async (tx) => {
+        await addControlledCycles(tx, f, 4097)
+        await tx.execute(
+          sql`update payments.payments set consumer_id='foreign' where id=${f.child.id}::uuid`,
+        )
+      }),
+    )
+    expect(failure).toMatchObject({ code: 'VALIDATION_ERROR' })
+    expect((await journal.observe(f.source, 'funnel')).reference).toEqual(before.reference)
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.payments where subscription_id=${f.parent.id}`
+      )[0]?.n,
+    ).toBe(1)
+  })
   test('provider warning advances the same head and pointer without rewriting the paid snapshot', async () => {
     const f = await reviewableOneTime()
     const before = await journal.observe(f.source, 'funnel')

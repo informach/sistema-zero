@@ -5,7 +5,7 @@ Subetapa do bloco 4 de `2026-12-01-prova-de-estorno-integral.md`, dentro de MP-1
 ## Reprodução
 
 - [x] Com 63 ocorrências manuais encerradas, um novo REFUND_OBSERVED é conservado. Com 64, o agregado lança validação antes do save e a fonte permanece com `providerFinancialReviewPending=false`. O caso vermelho está em `provider-review-capacity.test.ts`, recibo `.cache/mp13-provider-review-capacity-red.log`. Não é constatação em produção.
-- [ ] Exercitar também quantidade e bytes no produtor SQL. Uma projeção que excede o orçamento não pode desfazer a gravação negativa nem permitir renovar a cabeça positiva anterior.
+- [x] Quantidade e bytes reproduzidos no produtor SQL: 4.097 capturas e 3.200 capturas com advertência excediam o contrato e revertiam a transação. Correção e revisão no bloco C; recibo `MP-13-projecao-financeira-limitada.md`.
 
 ## Desenho
 
@@ -22,7 +22,7 @@ Dinheiro e capacidade de representar sua fonte são fatos distintos. O orçament
 
 - [x] Marcador reservado e imutável nos produtores do domínio: entradas/DTOs, cópias defensivas, leitor canônico e limites 63/64, repetição e PAID posterior. Revisado com sete testes direcionados; Payments completo 754 passaram, zero falhas executadas; tipos passaram. O guard SQL e a projeção indisponível continuam nos blocos seguintes. Não publicar esse checkpoint sozinho.
 - [x] Contrato opcional de indisponibilidade, compatibilidade de hashes, rejeição de representação parcial e resultado explícito de revisão na cobertura. Revisado: 55 testes direcionados, 7.614 testes Core/Members completos e tipos completos passaram. O ponto público de exportação do Core também foi corrigido na revisão. Ligação com produtor SQL e normalizador V3/leitor de execução permanece nos blocos seguintes. Recibo `MP-13-contrato-de-fonte-indisponivel.md`.
-- [ ] Projeção SQL limitada, preflight de quantidade/bytes, salvamento do alerta/dinheiro com cabeça/outbox indisponíveis e guards de writer anterior. SQL descartável, concorrência e rollback. Revisar.
+- [x] Projeção SQL limitada, preflight de quantidade/bytes, salvamento do alerta/dinheiro com cabeça/outbox indisponíveis e guards de writer anterior. Revisado: SQL completo 320 passaram/cinco pulados/zero falhas; Payments 754 passaram/369 pulados/zero falhas; tipos completos e formatação passaram. Guard compartilhado continua sob as provas existentes de duas conexões; orçamento, 65º alerta, writer anterior, compatibilidade de validação e rollback exercitados em SQL real. Normalizador/política continuam pendentes no bloco seguinte.
 - [ ] Normalizador V3/política V7, recusa de produtor anterior, fonte independente preservada e invalidação de época/outbox. Conferir com SQL/Redis e tipos dos pacotes afetados. Revisar.
 - [ ] Matriz de limites, testes completos apropriados, recibo e atualização dos planos. Só então concluir o bloco 4 e retornar à entrega 5/primeira concessão. A revisão completa das 64 tarefas continua obrigatória.
 
