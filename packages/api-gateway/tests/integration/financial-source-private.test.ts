@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { PAYMENTS_SOURCE_CONSUMER_HEADER } from '@sistemazero/core/commerce'
 import { canonicalHmacMessage, signHmac, verifyHmacSignature } from '@sistemazero/core/security'
 import config from '../../gateway.config'
 import { createApplication } from '../../src/composition-root'
@@ -50,6 +51,7 @@ test.each([
         const body = await new Response(upstream.body).text()
         expect(upstream.headers.get('x-consumer-id')).toBe(owner)
         expect(upstream.headers.get('x-internal-token')).toBe(token)
+        expect(upstream.headers.get(PAYMENTS_SOURCE_CONSUMER_HEADER)).toBeNull()
         expect(
           verifyHmacSignature({
             secret: upstreamSecret,
@@ -59,7 +61,10 @@ test.each([
             toleranceSeconds: 300,
           }).valid,
         ).toBe(true)
-        return Response.json({ forwarded: true })
+        return Response.json(
+          { forwarded: true, consumerId: 'forged-body-owner' },
+          { headers: { [PAYMENTS_SOURCE_CONSUMER_HEADER]: owner } },
+        )
       }),
     },
   )
@@ -73,6 +78,7 @@ test.each([
           'content-type': 'application/json',
           'x-forwarded-for': '203.0.113.40',
           'x-internal-token': 'forged-token',
+          [PAYMENTS_SOURCE_CONSUMER_HEADER]: 'forged-request-owner',
           ...(consumerId
             ? {
                 'x-consumer-id': consumerId,
@@ -116,7 +122,9 @@ test.each([
     expect(canceled).toBe(true)
     expect(pulls).toBeLessThanOrEqual(4)
     expect(forwards).toBe(0)
-    expect((await call('funnel')).status).toBe(200)
+    const response = await call('funnel')
+    expect(response.status).toBe(200)
+    expect(response.headers.get(PAYMENTS_SOURCE_CONSUMER_HEADER)).toBe(owner)
     expect(forwards).toBe(1)
     expect((await call('funnel', path, JSON.stringify({ text: 'Ação 🧡' }))).status).toBe(200)
     expect((await call('funnel', path, 'x'.repeat(4096))).status).toBe(200)

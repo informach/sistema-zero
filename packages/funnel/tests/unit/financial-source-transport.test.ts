@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   FINANCIAL_SOURCE_MAX_BYTES,
   type FinancialSourceReference,
+  PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
 import { InvalidAuthorityResponseError, readBoundedJsonResponse } from '@sistemazero/core/http'
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
@@ -39,6 +40,45 @@ async function rejection(run: () => Promise<unknown>) {
 }
 
 describe('financial authority HTTP transport', () => {
+  test('current lookup keeps its authenticated response peer separate from body-selected identity', async () => {
+    const gateway = client(() =>
+      Response.json(
+        { consumerId: 'forged-body-owner' },
+        { headers: { [PAYMENTS_SOURCE_CONSUMER_HEADER]: 'actual-payments-peer' } },
+      ),
+    )
+    const result = await gateway.readCurrentFinancialSource({ source: reference.source })
+    expect(result.status).toBe(200)
+    expect(result.financialConsumerId).toBe('actual-payments-peer')
+    expect(result.body).toEqual({ consumerId: 'forged-body-owner' })
+    const missing = await client(() =>
+      Response.json({ consumerId: 'forged-body-owner' }),
+    ).readCurrentFinancialSource({ source: reference.source })
+    expect(missing).not.toHaveProperty('financialConsumerId')
+    const ordinary = await gateway.getPayment(reference.source.id)
+    expect(ordinary).not.toHaveProperty('financialConsumerId')
+  })
+  test('invalid response peer context cancels its body without waiting for a cooperative cancellation', async () => {
+    for (const peer of ['', 'a'.repeat(1025)]) {
+      let canceled = false
+      const result = await client(
+        () =>
+          new Response(
+            new ReadableStream<Uint8Array>({
+              cancel() {
+                canceled = true
+                return new Promise<void>(() => {})
+              },
+            }),
+            { headers: { [PAYMENTS_SOURCE_CONSUMER_HEADER]: peer } },
+          ),
+        50,
+      ).readCurrentFinancialSource({ source: reference.source })
+      expect(result.status).toBe(502)
+      expect(result).not.toHaveProperty('financialConsumerId')
+      expect(canceled).toBe(true)
+    }
+  })
   test('current lookup signs only the actual source with its own edge identity and rejects body-selected owners', async () => {
     let captured: Request | undefined
     let calls = 0

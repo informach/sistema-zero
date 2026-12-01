@@ -2,6 +2,7 @@ import {
   FinancialSourceLookupRequestSchema,
   FinancialSourceObservationSchema,
   FinancialSourceReferenceSchema,
+  PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
 import { Elysia, t } from 'elysia'
 import type { FinancialSourceReader } from '../../../domain/ports/financial-source-reader.port'
@@ -43,10 +44,12 @@ export function financialSourcesRoutes(deps: {
             message: 'Conferência financeira indisponível.',
           }
         }
-        return FinancialSourceObservationSchema.parse({
+        const observation = FinancialSourceObservationSchema.parse({
           version: 1,
           ...(await deps.reader.observe(parsed.data.source, consumer.id)),
         })
+        set.headers[PAYMENTS_SOURCE_CONSUMER_HEADER] = consumer.id
+        return observation
       },
       { body: t.Unknown() },
     )
@@ -63,7 +66,9 @@ export function financialSourcesRoutes(deps: {
             message: 'Conferência financeira indisponível.',
           }
         }
-        return deps.reader.resolveCurrent(parsed.data, consumer.id)
+        const observation = await deps.reader.resolveCurrent(parsed.data, consumer.id)
+        set.headers[PAYMENTS_SOURCE_CONSUMER_HEADER] = consumer.id
+        return observation
       },
       { body: t.Unknown() },
     )

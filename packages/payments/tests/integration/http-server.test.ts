@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import { captureFinancialSourceSnapshot } from '@sistemazero/core/commerce'
+import {
+  captureFinancialSourceSnapshot,
+  PAYMENTS_SOURCE_CONSUMER_HEADER,
+} from '@sistemazero/core/commerce'
 import { CancelSubscriptionService } from '../../src/application/cancel-subscription/cancel-subscription.service'
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
 import { GetAdminPaymentService } from '../../src/application/get-admin-payment/get-admin-payment.service'
@@ -912,8 +915,11 @@ test('current financial lookup uses the actual owner and requires no invented hi
       .status,
   ).toBe(400)
   expect(calls).toHaveLength(0)
-  const response = await app.handle(request({ token }))
+  const spoofed = request({ token })
+  spoofed.headers.set(PAYMENTS_SOURCE_CONSUMER_HEADER, 'forged-request-owner')
+  const response = await app.handle(spoofed)
   expect(response.status).toBe(200)
+  expect(response.headers.get(PAYMENTS_SOURCE_CONSUMER_HEADER)).toBe('sys-a')
   expect(response.headers.get('cache-control')).toBe('no-store')
   expect(await response.json()).toEqual({ version: 1, ...observed })
   expect(calls).toEqual([{ source: observed.reference.source, consumerId: 'sys-a' }])
@@ -1037,6 +1043,7 @@ test('financial authority requires internal token plus owner HMAC and has no unc
   expect((await missingReader.handle(request({ token }))).status).toBe(503)
   const success = await app.handle(request({ token }))
   expect(success.status).toBe(200)
+  expect(success.headers.get(PAYMENTS_SOURCE_CONSUMER_HEADER)).toBe('sys-a')
   expect(success.headers.get('cache-control')).toBe('no-store')
   expect(await success.json()).toEqual(observed)
   expect(calls).toEqual([{ consumerId: 'sys-a', reference }])

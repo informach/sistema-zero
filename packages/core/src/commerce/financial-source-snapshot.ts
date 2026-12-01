@@ -15,7 +15,7 @@ export const FINANCIAL_SOURCE_UNAVAILABLE_REASONS = [
   'SOURCE_BYTES_LIMIT',
 ] as const
 export type FinancialSourceUnavailableReason = (typeof FINANCIAL_SOURCE_UNAVAILABLE_REASONS)[number]
-/** Injected only by the verified payments-webhook boundary; never an input identity. */
+/** Attested only by the verified Payments/Gateway boundary; never a caller-selected identity. */
 export const PAYMENTS_SOURCE_CONSUMER_HEADER = 'x-payments-source-consumer-id'
 const version = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
 const instant = z.iso

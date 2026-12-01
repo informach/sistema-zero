@@ -5,6 +5,7 @@ import {
   FinancialSourceLookupRequestSchema,
   type FinancialSourceReference,
   FinancialSourceReferenceSchema,
+  PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
 import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
 import {
@@ -70,6 +71,8 @@ export const CODE_PLAN_ELIGIBILITY_TIMEOUT_MS = 5_000
 export interface GatewayResult<T = unknown> {
   status: number
   body: T
+  /** Peer context from an authenticated private financial HTTP response, never its JSON body. */
+  financialConsumerId?: string
 }
 
 /** Corpo de `POST /auth/internal/ensure-buyer` (gateway → @sistemazero/auth). */
@@ -268,8 +271,20 @@ export function createGatewayClient(opts: GatewayClientOptions) {
           : await awaitWithSignal(operation, signal, (lateResponse) => {
               void lateResponse.body?.cancel().catch(() => {})
             })
+      const financialConsumerId =
+        maxResponseBytes !== undefined && res.status === 200
+          ? res.headers.get(PAYMENTS_SOURCE_CONSUMER_HEADER)
+          : null
+      if (
+        financialConsumerId !== null &&
+        (financialConsumerId.length === 0 || financialConsumerId.length > 1024)
+      ) {
+        void res.body?.cancel().catch(() => {})
+        throw new InvalidAuthorityResponseError()
+      }
       return {
         status: res.status,
+        ...(financialConsumerId !== null ? { financialConsumerId } : {}),
         body:
           maxResponseBytes === undefined
             ? await readBody(res)

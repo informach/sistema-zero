@@ -19,13 +19,13 @@ O consumidor financeiro esperado vem do contexto atestado pelo Gateway, nunca de
 7. [ ] Conferir financiamento de troca com crédito na primeira concessão/renormalização: reserva original e origem ainda vinculadas ao destino, revisões atuais e pagamento tardio após liberação, conservando o dinheiro sem conceder por crédito reutilizado. RPCs fora de SQL, dependências/fences no commit. Revisar.
 8. [ ] Matriz completa HTTP entre serviços, worker, Auth, Gateway, Funil, Payments e Members, com duas conexões/executores, queda/reentrega, replay pago após estorno, conta excluída e falhas de outbox. Testes/tipos completos apropriados, recibo e atualização dos planos. Só então habilitar o consumidor e encerrar os aceites correspondentes de MP-13. Qualificações externas pendentes continuam explícitas, sem dados ou horários fabricados.
 
-## Orçamentos e implantação futura
-
 ## Checkpoint em andamento do bloco 3
 
 O webhook do contrato aceito já consulta a fonte antes de Auth e outra vez depois, confere novamente o comprador/contrato e transporta o recibo comercial com a referência atual. O recibo de entrega tem limite de 72 KiB, sem observação de 2 MiB ou consumidor escolhido no corpo. A assinatura inclui o evento da fonte no delivery id. Revisão e testes em `MP-13-webhook-da-primeira-entrega.md`. Esse checkpoint não fecha o bloco 3.
 
 Antes de fechar: aplicar a mesma entrada às confirmações síncronas e ao polling, completar a atestação do consumidor no contexto de resposta do Gateway/Payments e conferir uma notificação de ciclo posterior chegando antes da captura inicial. Não promover o primeiro aviso a prova da captura inicial nem interpretar `lastChargeId`, ordem de array, contador ou parcela como esse papel sem contrato nativo qualificado. A borda é dependência necessária dos caminhos sem o header do webhook; não copiar `reference.consumerId` para inventar contexto.
+
+Atestação de resposta implementada e revisada nas duas consultas privadas: Payments deriva o header do consumidor autenticado; Gateway remove entrada forjada e preserva a resposta; Funil mantém o contexto separado do corpo. Regressão de 2.153 testes e tipos Payments/Gateway/Astro passaram. Recibo `MP-13-contexto-da-resposta-financeira.md`. A ligação ao polling e sua exigência explícita ainda estão pendentes, portanto o bloco continua aberto.
 
 Na pesquisa de 01/12, a [documentação primária de assinatura da Efí](https://dev.efipay.com.br/docs/api-cobrancas/assinatura/) apresenta a cobrança na resposta de criação. O campo `parcel` é descrito como quantidade de parcelas, não sendo adotado aqui como ordinal de recorrência. A recuperação do papel inicial ainda precisa ser comprovada antes do aceite.
 
