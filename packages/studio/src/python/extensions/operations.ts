@@ -1,4 +1,4 @@
-import { inspectExtensionRoles } from '@sistemazero/core/multiplayer'
+import { inspectExtensionRoles, MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
 import { resolveStudioProjectCapabilities } from '@sistemazero/core/studio/project-capabilities'
 import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import type { PythonProjectDocument } from '../../core/editableProject'
@@ -37,6 +37,21 @@ export function pythonRaylibSwapRival(
  * the code still imports it, or swapping Raylib 3D for Raylib 2D while the code calls a 3D
  * function (it would fail with Raylib 2D). The panel prepares the analysis from this answer.
  */
+/**
+ * O complemento Multiplayer não fica no catálogo da loja (`PYTHON_EXTENSIONS`): ele só entra
+ * junto de um motor (composição da MP-02) e quando a release o declara (capacidades abaixo).
+ */
+export const PYTHON_MULTIPLAYER_EXTENSION = Object.freeze({
+  id: 'multiplayer',
+  version: MULTIPLAYER_AUTHORING_VERSION,
+})
+function isPythonMultiplayer(extension: { id: string; version: string }) {
+  return (
+    extension.id === PYTHON_MULTIPLAYER_EXTENSION.id &&
+    extension.version === PYTHON_MULTIPLAYER_EXTENSION.version
+  )
+}
+
 export function pythonExtensionCodeCheck(
   installed: readonly { id: string }[],
   extension: { id: string },
@@ -90,7 +105,8 @@ export function pythonExtensionInstallIssue(
   if (
     !PYTHON_EXTENSIONS.some(
       (item) => item.id === extension.id && item.version === extension.version,
-    )
+    ) &&
+    !isPythonMultiplayer(extension)
   )
     return 'Esta extensão Python ainda não está disponível.'
   const swapped = pythonRaylibSwapRival(project.installedExtensions, extension)
@@ -149,6 +165,7 @@ export function pythonExtensionInstallIssue(
 }
 
 function extensionName(id: string) {
+  if (id === PYTHON_MULTIPLAYER_EXTENSION.id) return 'Multiplayer'
   return PYTHON_EXTENSIONS.find((item) => item.id === id)?.name ?? id
 }
 
@@ -260,7 +277,7 @@ export async function changePythonExtension(options: {
       const label = extensionName(check === 'pinta-removal' ? RAYLIB_2D_EXTENSION.id : extension.id)
       const modules =
         check === 'multiplayer'
-          ? ['sistema_zero', 'sistema_zero.multiplayer']
+          ? ['sistema_zero', 'sistema_zero.multiplayer', 'sz']
           : check === 'turtle'
             ? ['turtle', 'formas_do_pinta']
             : check === 'pgzero'
@@ -276,24 +293,35 @@ export async function changePythonExtension(options: {
       let references: Awaited<ReturnType<typeof inspectPythonReferences>>
       try {
         const implicit =
-          check === 'pgzero'
-            ? await import('./pgzero/catalog').then(({ PGZERO_BUILTINS }) => ({
+          check === 'multiplayer'
+            ? {
+                // `sz` é fornecido pelo complemento sem import e reservado em todo arquivo
+                // que o compilador lê: qualquer uso impede a remoção.
                 provided: {
-                  provider: 'pgzero',
-                  names: [...PGZERO_BUILTINS.keys()],
-                  handlers: [
-                    'draw',
-                    'update',
-                    'on_key_down',
-                    'on_key_up',
-                    'on_mouse_down',
-                    'on_mouse_up',
-                    'on_mouse_move',
-                    'on_music_end',
-                  ],
+                  provider: 'multiplayer',
+                  names: ['sz'],
+                  handlers: [],
+                  everywhere: true as const,
                 },
-              }))
-            : {}
+              }
+            : check === 'pgzero'
+              ? await import('./pgzero/catalog').then(({ PGZERO_BUILTINS }) => ({
+                  provided: {
+                    provider: 'pgzero',
+                    names: [...PGZERO_BUILTINS.keys()],
+                    handlers: [
+                      'draw',
+                      'update',
+                      'on_key_down',
+                      'on_key_up',
+                      'on_mouse_down',
+                      'on_mouse_up',
+                      'on_mouse_move',
+                      'on_music_end',
+                    ],
+                  },
+                }))
+              : {}
         current()
         references = await inspectPythonReferences(expected, options.analysis, current, {
           modules,

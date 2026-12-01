@@ -67,7 +67,8 @@ export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
       .filter((item) => !PYTHON_EXTENSIONS.some((known) => known.id === item.id))
       .map((item) => ({
         ...item,
-        name: item.id,
+        // O complemento Multiplayer não é oferecido na loja; aparece só quando o projeto o tem.
+        name: item.id === 'multiplayer' ? 'Multiplayer' : item.id,
         description: 'Extensão salva neste projeto.',
         help: '',
       })),
