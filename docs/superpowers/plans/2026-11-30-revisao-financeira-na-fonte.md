@@ -1,0 +1,49 @@
+# Revisão financeira por captura: plano de implementação
+
+**Objetivo:** fazer uma advertência autenticada da operadora retirar a autoridade indevida da captura correspondente, no mesmo diário/CAS/outbox financeiro, preservando capturas verificadas e concessões independentes.
+
+**Arquitetura:** metadata reservada do Payment existente, schema estrito compartilhado no Core, campo opcional sem default em cada captura do snapshot financeiro e normalização por captura. A fila TOKEN/PIX já concluída continua apenas operacional. Nenhuma cobrança, pedido de estorno ou autoridade manual é fabricada.
+
+**Base:** entrega 3 de `2026-11-30-qualificacao-financeira-e-estornos-externos.md` e MP-13 do plano completo. Execução sequencial com revisão própria, já autorizada; sem delegação ou pausas de aprovação.
+
+## 1. Contrato preservando snapshots históricos
+
+Arquivos: `packages/core/src/commerce/provider-financial-review.ts`, `financial-source-snapshot.ts`, exports e testes.
+
+- [ ] Criar registro estrito com versão, origem `AUTHENTICATED_PROVIDER_DETAIL`, identidade local/nativa, consumidor, método, moeda e principal; até 64 ocorrências com ID local de auditoria, motivo finito e instante de observação explícito.
+- [ ] Ocorrência conserva observação original. Resolução, quando disponível, é terminal e identificada; hora da observação nunca é hora monetária. Resposta PAID comum não resolve contestação/devolução. Marcação manual só pode ser resolvida por leitura efetivamente paga nova, iniciada a partir da versão atual, sem rebasing sobre advertência concorrente.
+- [ ] Acrescentar `providerReview?` por captura, sem null/default para históricos. Conferir vínculo exato da revisão com captura/consumidor/principal. Malformado não vira ausência.
+- [ ] Provar regressão vermelha/verde, hash/JSON canônicos anteriores idênticos, limites e vínculos. Revisar antes da integração.
+
+## 2. Agregado e diário existentes
+
+Arquivos: `packages/payments/src/domain/payment/provider-financial-review.ts`, `payment.aggregate.ts`, `refund-operation.ts` (guard de metadata reservada), `application/mappers/payment-view.ts`, `infrastructure/persistence/drizzle/financial-source-journal.ts` e testes.
+
+- [ ] Reservar `providerFinancialReview` em entradas públicas de pagamento e assinatura; restaurar/validar esse campo com identidade completa e cópias defensivas. Não publicar o JSON em self-service.
+- [ ] Registrar/mesclar advertências somente por leitura autenticada com principal/identidade/método/moeda e prazo originais. Repetição da mesma ocorrência aberta não muda fatos; nova ocorrência após resolução é outro registro de auditoria.
+- [ ] `markPaid` idempotente não limpa revisão. Retomar dinheiro exige prova positiva específica atual. REFUNDED não regride. Persistência e captura do diário pertencem ao save/CAS existente.
+- [ ] Incluir registro opcional na captura atual. Não atualizar snapshots históricos. Provar head e outbox no mesmo commit, inclusive falhas e duas conexões.
+
+## 3. Handlers e proteção de writers anteriores
+
+Arquivos: leitores estritos e handlers Pix/Cobranças/assinatura/reconciliação; migrations customizadas geradas oficialmente.
+
+- [ ] Separar observação de identidade e aplicação financeira. Obter o dado na borda confiável, reler a fonte, persistir o sinal negativo antes do resultado REVIEW da fila. Não construir prova com dados do callback ou com a mensagem de uma exceção.
+- [ ] Uma leitura positiva iniciada antes de uma revisão concorrente não a resolve. Se a versão mudar durante a rede, repetir GET pelo retry existente; nunca reaproveitar a resposta como se fosse nova.
+- [ ] Gerar migration customizada com guard de metadata reservada e check diferido: a cabeça atual deve refletir as revisões persistidas de suas capturas. Impedir remoção/substituição de ocorrência e omissão no snapshot por writer anterior. Histórico anterior permanece intocado.
+- [ ] Provar old-writer que preserva metadata mas publica captura sem advertência, tentativa de limpar JSON, rollback fonte/head/outbox e sinais fora de ordem. Documentar ordem de rollout.
+
+## 4. Normalização e autoridade
+
+Arquivos: `packages/members/src/domain/entitlement/financial-coverage.ts`, `financial-admin-coverage.ts`, `infrastructure/persistence/drizzle/financial-hosting-normalizer.ts`, testes unitários e SQL de normalização real.
+
+- [ ] Captura em revisão não cria janela positiva nem cauda por data monetária inventada. Capturas verificadas de outra origem/ciclo conservam sua própria autoridade. Fontes manuais/licenças não são alteradas.
+- [ ] A combinação atual falha para a fonte inteira quando há qualquer revisão. Diferenciar a captura explicitamente isolada em revisão de uma fonte estruturalmente desconhecida. Sem captura verificada independente, manter source review; com outras capturas verificadas, projetar somente suas janelas e conservar a advertência na cobertura/proveniência.
+- [ ] Não relaxar revisões de ledger, período, vínculo, auditoria ou benefício. Nova dependência do normalizador deve invalidar resultado antigo. Não alterar semântica de cancelamento e período já pago.
+- [ ] Provar avulso, múltiplos ciclos, revisão de um ciclo, restauração administrativa, concessão independente, execução atual, hash anterior e fonte sem janelas.
+
+## 5. Revisão integrada da entrega
+
+- [ ] Matriz HTTP → fila → GET autenticado → Payment → diário/head/outbox → Members → execução. Provar concorrência, perda de resposta/ACK, nova ocorrência, PAID antigo, zero intervalos e rollback real.
+- [ ] Tipos/testes dos pacotes atingidos, SQL real descartável, formatação e migração sem drift. Atualizar QA e checklists; commit somente depois da revisão.
+- [ ] Seguir para prova externa de reembolso integral, primeira concessão/consumidor e demais etapas do plano. Esta entrega não encerra MP-13, a homologação externa do boleto ou o Multiplayer completo.
