@@ -29,6 +29,7 @@ import { readCurrentProfileEducationQualification } from './age-assessment.repos
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
+import { assertProfileRequestOpen } from './profile-request-fence'
 import {
   auditLogs,
   familyAccounts,
@@ -562,6 +563,10 @@ export class DrizzleFamilyAdmissionRepository implements FamilyAdmissionReposito
             profile.familyId !== intent.familyId
           )
             throw new ProfileCreationConflictError()
+          await assertProfileRequestOpen(tx, actor.actorId, {
+            kind: 'change',
+            requestId: command.requestId,
+          })
           await tx.execute(
             sql`select pg_advisory_xact_lock(hashtextextended(${`family-admission-change:${actor.actorId}:${command.requestId}`}, 0))`,
           )

@@ -168,6 +168,17 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_profile_request_recovery_and_family_directory",
+          "guide": "docs/implantacao/fase-1/recuperacao-pedidos-perfis.md",
+          "reviewPath": ".compozy/tasks/fase1-familias/reviews-044",
+          "migration": "0049_cold_forgotten_one",
+          "sql": { "passed": 62, "failed": 0, "assertions": 298 },
+          "helpers": { "passed": 11, "failed": 0, "assertions": 39 },
+          "transport": { "passed": 13, "failed": 0, "assertions": 196 },
+          "independentReview": "Backend/directory clean. Four UI residuals corrected by coordinator and delta rereviewed clean.",
+          "scope": "Own recoverable receipts, fenced negative close, explicit ACK; immutable in-memory body, per-nonce opaque journal, cross-tab Web Locks, server-only lost ACK recovery, cancelled acknowledgement. Dedicated manageable directory paginated before limit, explicit multi-family choice, source version revalidation. Browser expanded but pending GitHub; types d63 still fail Admin OOM, other lanes green. Instrumented remote diagnosis preserves heap/checks. No production/offer/worker activation; P1-02 remains open."
+        },
+        {
           "kind": "coordinator_c16_source_selection_fixes",
           "sourceCommit": "c16aa05ef",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-043",

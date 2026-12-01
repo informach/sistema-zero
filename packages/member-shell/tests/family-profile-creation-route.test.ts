@@ -215,3 +215,133 @@ test('erros do Auth viram recados conhecidos sem vazar detalhes', async () => {
   const down = fixture(parent, {}, 500)
   expect((await down.routes.terms.GET(request())).status).toBe(503)
 })
+
+test('recuperação, fechamento e ACK correlacionam tipo/nonce e mantêm resposta privada', async () => {
+  const ref = { kind: 'create', requestId: command.requestId },
+    ctx = { params: Promise.resolve(ref) },
+    closed = { ...ref, state: 'closed_without_effect', closedAt: '2026-12-01T12:00:00.000Z' }
+  for (const result of [
+    { ...ref, state: 'not_observed' },
+    closed,
+    { ...ref, state: 'recorded_unavailable' },
+  ]) {
+    const f = fixture(parent, result),
+      response = await f.routes.profileRequest.GET(request(), ctx)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(f.calls[0]?.path).toBe(`/auth/parents/profile-requests/create/${ref.requestId}`)
+  }
+  const close = fixture(parent, closed)
+  expect((await close.routes.closeProfileRequest.POST(request('POST', {}), ctx)).status).toBe(200)
+  expect(close.calls[0]?.options.body).toEqual({})
+  expect(close.calls[0]?.path).toEndWith('/close-if-uncommitted')
+  const acknowledgement = {
+      ...ref,
+      state: 'acknowledged',
+      acknowledgedAt: '2026-12-01T12:00:00.000Z',
+    },
+    ack = fixture(parent, acknowledgement)
+  expect((await ack.routes.acknowledgeProfileRequest.POST(request('POST', {}), ctx)).status).toBe(
+    200,
+  )
+  expect(ack.calls[0]?.path).toEndWith('/acknowledgement')
+  for (const wrong of [
+    { ...closed, kind: 'change' },
+    { ...closed, requestId: randomUUID() },
+  ]) {
+    const f = fixture(parent, wrong)
+    expect((await f.routes.closeProfileRequest.POST(request('POST', {}), ctx)).status).toBe(503)
+  }
+})
+
+test('recuperação exige sessão do documento, CSRF e corpo vazio; 404 não prova ausência', async () => {
+  const ref = { kind: 'change', requestId: randomUUID() },
+    ctx = { params: Promise.resolve(ref) }
+  for (const headers of [{ origin: 'https://outro.test' }, { 'x-sz-session': randomUUID() }]) {
+    const f = fixture()
+    expect(
+      (await f.routes.closeProfileRequest.POST(request('POST', {}, headers), ctx)).status,
+    ).toBeGreaterThanOrEqual(400)
+    expect(f.calls).toHaveLength(0)
+  }
+  const invalid = fixture()
+  expect(
+    (await invalid.routes.closeProfileRequest.POST(request('POST', { userId }), ctx)).status,
+  ).toBe(400)
+  expect(
+    (await invalid.routes.acknowledgeProfileRequest.POST(request('POST', { profileId }), ctx))
+      .status,
+  ).toBe(400)
+  expect(invalid.calls).toHaveLength(0)
+  const noSession = fixture(null)
+  expect((await noSession.routes.profileRequest.GET(request(), ctx)).status).toBe(401)
+  const absentRoute = fixture(parent, { error: { code: 'NOT_FOUND' } }, 404)
+  expect((await absentRoute.routes.profileRequest.GET(request(), ctx)).status).toBe(503)
+})
+
+test('lista de pedidos encaminha paginação, recusa cursor divergente e não mistura tipos', async () => {
+  const id = command.requestId,
+    query = new Request(`https://kids.test/api/parents/profile-requests?kind=create&limit=1`, {
+      headers: request().headers,
+    }),
+    view = {
+      kind: 'create',
+      requests: [{ kind: 'create', requestId: id, state: 'recorded_unavailable' }],
+      page: { limit: 1, nextCursor: id },
+    },
+    f = fixture(parent, view)
+  expect((await f.routes.requests.GET(query)).status).toBe(200)
+  expect(f.calls[0]?.options.query).toEqual({ kind: 'create', limit: 1 })
+  for (const wrong of [
+    { ...view, kind: 'change' },
+    { ...view, page: { ...view.page, nextCursor: randomUUID() } },
+    { ...view, requests: [{ ...view.requests[0], state: 'not_observed' }] },
+  ]) {
+    const target = fixture(parent, wrong)
+    expect((await target.routes.requests.GET(query)).status).toBe(503)
+  }
+  const invalid = fixture()
+  expect(
+    (
+      await invalid.routes.requests.GET(
+        new Request(`${query.url}&userId=${userId}`, { headers: request().headers }),
+      )
+    ).status,
+  ).toBe(400)
+  expect(invalid.calls).toHaveLength(0)
+})
+
+test('famílias para criação usam diretório próprio paginado e não o inventário financeiro', async () => {
+  const cursor = '00000000-0000-0000-0000-000000000000',
+    query = new Request(`https://kids.test/api/parents/familias/criacao?limit=1&cursor=${cursor}`, {
+      headers: request().headers,
+    }),
+    family = {
+      familyId,
+      version: 1,
+      label: 'Família de Ana Teste',
+      createdAt: '2026-12-01T12:00:00.000Z',
+    },
+    view = { families: [family], page: { limit: 1, nextCursor: familyId } },
+    f = fixture(parent, view)
+  expect((await f.routes.creationFamilies.GET(query)).status).toBe(200)
+  expect(f.calls[0]?.path).toBe('/auth/parents/profile-creation-families')
+  expect(f.calls[0]?.options.query).toEqual({ limit: 1, cursor })
+  for (const wrong of [
+    { ...view, page: { limit: 1, nextCursor: randomUUID() } },
+    { ...view, families: [{ ...family, familyId: cursor }], page: { limit: 1, nextCursor: null } },
+    { families: [family, family], page: { limit: 2, nextCursor: null } },
+  ]) {
+    const bad = fixture(parent, wrong)
+    expect((await bad.routes.creationFamilies.GET(query)).status).toBe(503)
+  }
+  const invalid = fixture()
+  expect(
+    (
+      await invalid.routes.creationFamilies.GET(
+        new Request(`${query.url}&userId=${userId}`, { headers: request().headers }),
+      )
+    ).status,
+  ).toBe(400)
+  expect(invalid.calls).toHaveLength(0)
+})

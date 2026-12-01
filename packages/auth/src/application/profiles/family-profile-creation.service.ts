@@ -6,8 +6,10 @@ import type {
   FamilyProfilePreparation,
   PrepareFamilyProfileCommand,
 } from '@sistemazero/core/profile-admission'
+import { FamilyProfileCreationDirectoryQuerySchema } from '@sistemazero/core/profile-admission/families'
 import type { FamilyAdmissionRepository } from '../../domain/ports/family-admission-repository.port'
 import type { FamilyProfileCreationRepository } from '../../domain/ports/family-profile-creation-repository.port'
+import type { FamilyProfileDirectory } from '../../domain/ports/family-profile-directory.port'
 import type { FamilyAdmissionService } from './family-admission.service'
 
 const KICK_LEASE_MS = 30_000
@@ -23,8 +25,13 @@ export class FamilyProfileCreationService {
     private readonly admissions: Pick<FamilyAdmissionRepository, 'change' | 'view'>,
     private readonly clock: () => Date,
     private readonly logger: Logger,
+    private readonly directory: FamilyProfileDirectory,
     private readonly worker?: Pick<FamilyAdmissionService, 'processNext'>,
   ) {}
+
+  families(actor: VerifiedActor, query: unknown) {
+    return this.directory.list(actor, FamilyProfileCreationDirectoryQuerySchema.parse(query))
+  }
 
   async prepare(
     actor: VerifiedActor,

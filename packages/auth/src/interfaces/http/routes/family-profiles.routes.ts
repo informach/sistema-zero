@@ -4,10 +4,13 @@ import {
   PrepareFamilyProfileCommandSchema,
   type ProfileCreationTerms,
 } from '@sistemazero/core/profile-admission'
+import { FamilyProfileCreationDirectoryQuerySchema } from '@sistemazero/core/profile-admission/families'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { GuardianService } from '../../../application/guardians/guardian.service'
 import type { FamilyProfileCreationService } from '../../../application/profiles/family-profile-creation.service'
+import type { FamilyProfileRequestService } from '../../../application/profiles/family-profile-request.service'
+import { familyProfileRequestRoutes } from './family-profile-request.routes'
 import { resolveParentGatewaySession } from './parent-session'
 
 /**
@@ -18,6 +21,7 @@ import { resolveParentGatewaySession } from './parent-session'
 export function familyProfilesRoutes(deps: {
   guardians: GuardianService
   creation: FamilyProfileCreationService
+  requests?: FamilyProfileRequestService
   terms: { current(): Promise<ProfileCreationTerms> }
   internalToken: string | undefined
 }) {
@@ -29,6 +33,16 @@ export function familyProfilesRoutes(deps: {
   const familyParams = z.strictObject({ familyId: IdentityUuidSchema })
   const profileParams = z.strictObject({ profileId: IdentityUuidSchema })
   return new Elysia()
+    .use(familyProfileRequestRoutes(deps))
+    .get(
+      '/auth/parents/profile-creation-families',
+      async ({ headers, query, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        const { actor } = await parentSession(headers)
+        return deps.creation.families(actor, query)
+      },
+      { query: FamilyProfileCreationDirectoryQuerySchema.unwrap() },
+    )
     .get('/auth/parents/profile-creation-terms', async ({ headers, set }) => {
       set.headers['cache-control'] = 'private, no-store'
       await parentSession(headers)

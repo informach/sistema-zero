@@ -64,6 +64,7 @@ import { CreateProfileService } from './application/profiles/create-profile.serv
 import { ExitProfileSessionService } from './application/profiles/exit-profile-session.service'
 import { FamilyAdmissionService } from './application/profiles/family-admission.service'
 import { FamilyProfileCreationService } from './application/profiles/family-profile-creation.service'
+import { FamilyProfileRequestService } from './application/profiles/family-profile-request.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
 import { LearnerProfileDetailsService } from './application/profiles/learner-profile-details.service'
 import { ListProfilesService } from './application/profiles/list-profiles.service'
@@ -109,6 +110,8 @@ import { DrizzleFamilyAdmissionRepository } from './infrastructure/persistence/d
 import { DrizzleFamilyAuthorityRepository } from './infrastructure/persistence/drizzle/family-authority.repository'
 import { DrizzleFamilyCommerceAuthorityRepository } from './infrastructure/persistence/drizzle/family-commerce-authority.repository'
 import { DrizzleFamilyProfileCreationRepository } from './infrastructure/persistence/drizzle/family-profile-creation.repository'
+import { DrizzleFamilyProfileDirectory } from './infrastructure/persistence/drizzle/family-profile-directory.repository'
+import { DrizzleFamilyProfileRequestRepository } from './infrastructure/persistence/drizzle/family-profile-request.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from './infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistence/drizzle/guardianship-policy.repository'
@@ -437,6 +440,7 @@ export async function createApplication(env: Env): Promise<Application> {
     familyAdmissionRepository,
     () => new Date(),
     logger,
+    new DrizzleFamilyProfileDirectory(db, () => new Date()),
     familyAdmission,
   )
   // Perfis (estilo Netflix) gerenciados pelo responsável.
@@ -538,6 +542,9 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     familyProfiles: {
       creation: familyProfileCreation,
+      requests: new FamilyProfileRequestService(
+        new DrizzleFamilyProfileRequestRepository(db, () => new Date(), randomUUID),
+      ),
       terms: new DrizzleProfileCreationTermsRepository(db),
     },
     guardianshipPolicies: new GuardianshipPolicyService(

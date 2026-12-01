@@ -21,6 +21,7 @@ import { readGuardianAuthority } from './family.repository'
 import { readGuardianshipPolicyDocument } from './guardianship-policy.repository'
 import { recordInitialProfileAgeDeclaration } from './initial-profile-age-declaration'
 import { withCurrentParentCommand } from './parent-session-state'
+import { assertProfileRequestOpen } from './profile-request-fence'
 import {
   auditLogs,
   familyAccounts,
@@ -62,6 +63,10 @@ export class DrizzleFamilyProfileCreationRepository implements FamilyProfileCrea
         this.clock,
         true,
         async ({ now, limitUntil }) => {
+          await assertProfileRequestOpen(tx, actor.actorId, {
+            kind: 'create',
+            requestId: command.requestId,
+          })
           await tx.execute(
             sql`select pg_advisory_xact_lock(hashtextextended(${`family:${command.familyId}`}, 0))`,
           )

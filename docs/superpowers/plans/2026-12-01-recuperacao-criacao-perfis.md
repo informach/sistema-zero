@@ -14,8 +14,9 @@ identidades visuais existentes permanecem critérios de aceite.
   inexistência. Nunca confiar em família/perfil enviados pelo browser.
 - Criação recuperada pode fornecer FamilyProfilePreparation somente com
   custódia/responsabilidade/gestão atuais; troca identifica tentativa registrada
-  e exige consultar a admissão atual antes de novo comando. Sem nomes/DOB/
-  formulário/hash do comando original na resposta de recuperação.
+  e exige consultar a admissão atual antes de novo comando. Rótulo corrente da
+  criança e família somente sob autorização atual; sem DOB, formulário ou hash
+  do comando original. Rótulo nunca é persistido no navegador.
 - ACK explícito/idempotente com acknowledgedAt nullable nas duas tabelas.
   GET não reconhece nada. Lista própria de não reconhecidos, paginada por tipo,
   recupera resultados entre sessões. ACK não apaga recibo nem libera nonce.
@@ -49,6 +50,14 @@ identidades visuais existentes permanecem critérios de aceite.
 - Guardar apenas referências opacas, versionadas e vinculadas à conta atual;
   não guardar nome/nascimento/declarações/token. Não limpar a referência
   automaticamente antes de resolver ou fechar sob a cerca do servidor.
+- Uma chave de armazenamento por nonce, com Web Locks no check+registro antes
+  do envio, impede que duas abas com o formulário aberto criem dois comandos.
+  Sem coordenação disponível o envio fica bloqueado com orientação. Resultados
+  encontrados só no servidor também são lembrados antes de ACK; resposta perdida
+  do próprio reconhecimento não libera formulário novo. Sem TTL de incerteza.
+- Resultado cancelled tem reconhecimento explícito e retorno à Família, sem
+  criar outro perfil automaticamente. Atualização de fontes limpa a seleção;
+  envio exige versão presente no inventário atual e capacidade disponível.
 - Na recarga, recuperar antes do formulário novo. Resultado encontrado retoma
   perfil existente; comando perdido sem resultado permite nova consulta ou
   fechamento cercado explícito. Só closed_without_effect abre novo formulário.

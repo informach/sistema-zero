@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { getSession } from '@/server/session'
-import { FamilyProfileCreationClient } from './family-profile-creation-client'
+import { FamilyProfileCreationClient } from './family-profile-recovery-client'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,5 +12,5 @@ export default async function NewFamilyChildPage() {
   const session = await getSession()
   if (session?.kids?.kind !== 'parent' || session.act || session.activeProfile)
     redirect('/login/responsavel')
-  return <FamilyProfileCreationClient parentName={session.firstName} />
+  return <FamilyProfileCreationClient parentId={session.id} parentName={session.firstName} />
 }

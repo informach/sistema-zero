@@ -1,5 +1,20 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — recuperação de pedidos e diretório administrável integrados em código.**
+044001/003 continuam pending até browser/tipos/deploy. Auth0049 oficial adiciona
+ACK e fechamento negativo sob mesma cerca dos comandos; GET/list não acionam
+worker. Rótulos mínimos somente após autorização atual. Cliente congela corpo,
+guarda só refs opacas por nonce/conta, coordena abas por Web Locks e recupera
+antes de novo formulário. ACK perdido server-only e cancelled têm saída
+explícita. Diretório próprio pagina gestão antes do limite; múltiplas famílias
+exigem escolha. Fontes atualizadas invalidam seleção antiga. AuthSQL62/298,
+helpers11/39, BFF/Gateway13/196, Biome dirigido; backend/diretório e delta UI
+revistos independentemente, quatro resíduos corrigidos pela coordenação.
+Browser ampliado foi encaminhado ao GitHub; não foi executado localmente.
+Tipos d63 falharam novamente por OOM Admin; outros três grupos passaram.
+Diagnóstico remoto instrumentado mantém heap/checks, sem dispensa do aceite.
+Nada habilitado em produção; P1-02/P1-03/P1-05 abertas.
+
 **01/12 — painel informa pausa operacional e confere os recibos.**
 047002 corrigida: Auth projeta estado do worker composto sem alterar o snapshot
 de preflight; UI explica bloqueio imediato e execução pausada/habilitada/não

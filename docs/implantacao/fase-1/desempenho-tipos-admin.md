@@ -17,3 +17,9 @@ incluindo pausa, correlação, UUID canônico e recibo. Ordenação/aleatoriedad
 calendário não mudam. Nenhuma versão de contrato/DDL/autoridade/efeito muda.
 Compilação pesada permanece somente no GitHub. Resultado de desempenho ainda
 pendente: não declarar OOM resolvido sem ver o novo processo terminar.
+
+Resultado medido: run46760528012/SHAd63cd8661 falhou novamente no Admin
+(~310s, GC8157MB vivos, SIGABRT). Outros três grupos passaram. A anotação
+isolada não resolveu o esgotamento; não serve como evidência de melhoria.
+Próxima investigação deve localizar a expansão de tipos do consumidor Admin
+com evidência do compilador. Não aumentar heap nem transformar falha em skip.

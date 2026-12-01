@@ -344,6 +344,13 @@
       "when": 1796159286748,
       "tag": "0048_magenta_jane_foster",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796163061781,
+      "tag": "0049_cold_forgotten_one",
+      "breakpoints": true
     }
   ]
 }

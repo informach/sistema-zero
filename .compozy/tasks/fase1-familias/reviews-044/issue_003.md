@@ -12,3 +12,9 @@ UI escolhe primeira família ativa, mas listForUser inclui associação só fina
 
 Revisão independente somente leitura; root executa todos os ajustes. P1-02 aberta.
 
+Diretório canônico próprio filtra manage_family/vigência/família ativa antes
+do limite; BFF/Gateway preservam cursor/contrato privado. UI percorre todas
+as páginas e exige escolha entre múltiplas famílias, sem fallback financeiro
+ou promoção de permissões. AuthSQL62/298 e BFF/Gateway13/196 passaram; revisão
+backend limpa. Browser ampliado ainda pendente; não marcar aceite por código.
+

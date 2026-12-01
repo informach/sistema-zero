@@ -53,6 +53,26 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
     ),
     // P1-02: criação por fonte e acompanhamento da admissão (Auth decide guarda/gestão).
     route('auth-profile-creation-terms', 'GET', '/auth/parents/profile-creation-terms', 60),
+    route('auth-profile-creation-families', 'GET', '/auth/parents/profile-creation-families', 60),
+    route('auth-profile-request-list', 'GET', '/auth/parents/profile-requests', 60),
+    route(
+      'auth-profile-request-read',
+      'GET',
+      '/auth/parents/profile-requests/:kind/:requestId',
+      120,
+    ),
+    route(
+      'auth-profile-request-close',
+      'POST',
+      '/auth/parents/profile-requests/:kind/:requestId/close-if-uncommitted',
+      20,
+    ),
+    route(
+      'auth-profile-request-acknowledge',
+      'POST',
+      '/auth/parents/profile-requests/:kind/:requestId/acknowledgement',
+      60,
+    ),
     route('auth-family-profile-create', 'POST', '/auth/families/:familyId/profiles', 10),
     route('auth-profile-admission-read', 'GET', '/auth/profiles/:profileId/admission', 120),
     route(

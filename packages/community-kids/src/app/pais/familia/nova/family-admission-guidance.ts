@@ -5,7 +5,7 @@ export function familyAdmissionGuidance(failureCode: string | null) {
       return {
         canChooseSource: true,
         message:
-          'A fonte escolhida está sem vaga. Atualize os acessos: se uma vaga foi liberada, você pode tentar a mesma fonte novamente ou escolher outra.',
+          'Na tentativa anterior, não havia vaga na fonte escolhida. Confira os acessos atualizados para tentar novamente com ela ou escolher outra.',
       }
     case 'PROFILE_SOURCE_UNAVAILABLE':
     case 'PROFILE_RESERVATION_CONFLICT':

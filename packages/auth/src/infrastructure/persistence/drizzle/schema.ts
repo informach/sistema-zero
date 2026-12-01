@@ -1888,9 +1888,13 @@ export const profileCreationIntents = auth.table(
     allocationId: uuid('allocation_id').notNull(),
     reservationOperationId: uuid('reservation_operation_id').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    acknowledgedAt: timestamp('acknowledged_at', { withTimezone: true }),
   },
   (t): PgTableExtraConfigValue[] => [
     unique('profile_creation_intents_request_uq').on(t.userId, t.requestId),
+    index('profile_creation_intents_unacknowledged_idx')
+      .on(t.userId, t.requestId)
+      .where(sql`${t.acknowledgedAt} is null`),
     unique('profile_creation_intents_allocation_uq').on(t.allocationId),
     unique('profile_creation_intents_reservation_uq').on(t.reservationOperationId),
     foreignKey({
@@ -2002,9 +2006,13 @@ export const profileAdmissionChanges = auth.table(
     profileId: uuid('profile_id').notNull(),
     attemptId: uuid('attempt_id').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    acknowledgedAt: timestamp('acknowledged_at', { withTimezone: true }),
   },
   (t): PgTableExtraConfigValue[] => [
     unique('profile_admission_changes_request_uq').on(t.userId, t.requestId),
+    index('profile_admission_changes_unacknowledged_idx')
+      .on(t.userId, t.requestId)
+      .where(sql`${t.acknowledgedAt} is null`),
     foreignKey({
       name: 'profile_admission_changes_attempt_fk',
       columns: [t.attemptId, t.profileId],
@@ -2014,7 +2022,23 @@ export const profileAdmissionChanges = auth.table(
   ],
 )
 
+/** Negative ACK only: no fabricated profile/attempt, no TTL that reopens old commands. */
+export const closedProfileRequests = auth.table(
+  'closed_profile_requests',
+  {
+    userId: uuid('user_id').notNull(),
+    kind: text('kind').$type<'create' | 'change'>().notNull(),
+    requestId: uuid('request_id').notNull(),
+    closedAt: timestamp('closed_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.kind, t.requestId] }),
+    check('closed_profile_requests_kind_ck', sql`${t.kind} in ('create','change')`),
+  ],
+)
+
 export const schema = {
+  closedProfileRequests,
   profileAdmissionAttempts,
   profileAdmissionChanges,
   guardianCreationDeclarations,

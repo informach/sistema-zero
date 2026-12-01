@@ -36,6 +36,8 @@ export function guardianErrorMessage(code: string) {
     INVITATION_STORAGE_CLEAR:
       'Não conseguimos limpar o convite desta aba. Feche a aba ao terminar.',
     TOO_MANY_REQUESTS: 'Aguarde um pouco antes de tentar novamente.',
+    PROFILE_REQUEST_COORDINATION_UNAVAILABLE:
+      'Este navegador não oferece a proteção necessária para enviar o cadastro em várias abas. Use um navegador atualizado ou peça ajuda à equipe.',
   }
   return (
     messages[code] ??

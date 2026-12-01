@@ -14,6 +14,18 @@ import {
   PrepareFamilyProfileCommandSchema,
   ProfileCreationTermsSchema,
 } from '@sistemazero/core/profile-admission'
+import {
+  FamilyProfileCreationDirectoryQuerySchema,
+  FamilyProfileCreationDirectorySchema,
+} from '@sistemazero/core/profile-admission/families'
+import {
+  FamilyProfileRequestAcknowledgementSchema,
+  FamilyProfileRequestListQuerySchema,
+  FamilyProfileRequestPageSchema,
+  type FamilyProfileRequestReference,
+  FamilyProfileRequestReferenceSchema,
+  FamilyProfileRequestResolutionSchema,
+} from '@sistemazero/core/profile-admission/requests'
 import { z } from 'zod'
 import { isSameOriginRequest } from '../lib/csrf'
 import type { CallOpts, GatewayResponse } from '../server/gateway'
@@ -25,6 +37,7 @@ import {
 } from './parent-document-session'
 
 type Context = { params: Promise<{ id: string }> }
+type RequestContext = { params: Promise<{ kind: string; requestId: string }> }
 type Gateway = (path: string, options: CallOpts) => Promise<GatewayResponse>
 const FamilyPage = z.strictObject({
   families: z
@@ -137,7 +150,110 @@ export function createFamilyProfileCreationRoutes(deps: {
   }
   const body = (request: Request) => readJsonBodyWithLimit(request, 8192, request.signal)
   const idOf = async (context: Context) => IdentityUuidSchema.safeParse((await context.params).id)
+  const refOf = async (context: RequestContext) =>
+    FamilyProfileRequestReferenceSchema.safeParse(await context.params)
+  function requestWrite<T extends FamilyProfileRequestReference>(
+    request: Request,
+    context: RequestContext,
+    action: 'close-if-uncommitted' | 'acknowledgement',
+    schema: z.ZodType<T>,
+  ) {
+    return run(request, async () => {
+      const ref = await refOf(context)
+      if (!ref.success || !z.strictObject({}).safeParse(await body(request)).success)
+        return invalid()
+      return checked(
+        request,
+        `/auth/parents/profile-requests/${ref.data.kind}/${ref.data.requestId}/${action}`,
+        { method: 'POST', body: {} },
+        schema.refine(
+          (result) => result.kind === ref.data.kind && result.requestId === ref.data.requestId,
+        ),
+      )
+    })
+  }
   return {
+    creationFamilies: {
+      GET: (request: Request) =>
+        run(request, async () => {
+          const query = FamilyProfileCreationDirectoryQuerySchema.safeParse(
+            Object.fromEntries(new URL(request.url).searchParams),
+          )
+          if (!query.success) return invalid()
+          const { cursor, limit } = query.data
+          return checked(
+            request,
+            '/auth/parents/profile-creation-families',
+            { method: 'GET', query: { limit, ...(cursor ? { cursor } : {}) } },
+            FamilyProfileCreationDirectorySchema.refine(
+              (result) =>
+                result.page.limit === limit &&
+                (!cursor || result.families.every((item) => item.familyId > cursor)),
+            ),
+          )
+        }),
+    },
+    requests: {
+      GET: (request: Request) =>
+        run(request, async () => {
+          const query = FamilyProfileRequestListQuerySchema.safeParse(
+            Object.fromEntries(new URL(request.url).searchParams),
+          )
+          if (!query.success) return invalid()
+          const { kind, cursor, limit } = query.data
+          return checked(
+            request,
+            '/auth/parents/profile-requests',
+            {
+              method: 'GET',
+              query: {
+                kind,
+                limit,
+                ...(cursor ? { cursor } : {}),
+              },
+            },
+            FamilyProfileRequestPageSchema.refine(
+              (result) =>
+                result.kind === kind &&
+                result.page.limit === limit &&
+                (!cursor || result.requests.every((item) => item.requestId > cursor)),
+            ),
+          )
+        }),
+    },
+    profileRequest: {
+      GET: (request: Request, context: RequestContext) =>
+        run(request, async () => {
+          const ref = await refOf(context)
+          if (!ref.success) return invalid()
+          return checked(
+            request,
+            `/auth/parents/profile-requests/${ref.data.kind}/${ref.data.requestId}`,
+            { method: 'GET' },
+            FamilyProfileRequestResolutionSchema.refine(
+              (result) => result.kind === ref.data.kind && result.requestId === ref.data.requestId,
+            ),
+          )
+        }),
+    },
+    closeProfileRequest: {
+      POST: (request: Request, context: RequestContext) =>
+        requestWrite(
+          request,
+          context,
+          'close-if-uncommitted',
+          FamilyProfileRequestResolutionSchema,
+        ),
+    },
+    acknowledgeProfileRequest: {
+      POST: (request: Request, context: RequestContext) =>
+        requestWrite(
+          request,
+          context,
+          'acknowledgement',
+          FamilyProfileRequestAcknowledgementSchema,
+        ),
+    },
     families: {
       GET: (request: Request) =>
         run(request, () =>

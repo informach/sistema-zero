@@ -12,3 +12,11 @@ A tela troca o nonce ao editar ou repetir a troca de fonte e perde a operação 
 
 Revisão independente somente leitura; root executa todos os ajustes. P1-02 aberta.
 
+Implementação pela root: recibos próprios paginados/recuperáveis e Auth0049
+oficial (ACK+encerramento negativo cercado). Corpo imutável em memória; refs
+opacas por conta/nonce, Web Locks no check+registro, retomada server-only antes
+de ACK. Cancelled reconhecido explicitamente. AuthSQL62/298, helpers11/39,
+BFF/Gateway13/196. Quatro resíduos UI corrigidos e novo delta revisto limpo.
+Pendente prova browser ampliada e tipos/deploy do novo SHA. Ver runbook
+docs/implantacao/fase-1/recuperacao-pedidos-perfis.md.
+

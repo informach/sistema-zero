@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import type { AssurancePolicyDocument } from '@sistemazero/core/assurance'
-import type { VerifiedActor } from '@sistemazero/core/family-identity'
+import type { FamilyMemberPermission, VerifiedActor } from '@sistemazero/core/family-identity'
 import type {
   CreateGuardianshipPolicyCommand,
   GuardianshipPolicyDocument,
@@ -14,6 +14,8 @@ import {
   type PrepareFamilyProfileCommand,
   PrepareFamilyProfileCommandSchema,
 } from '@sistemazero/core/profile-admission'
+import { FamilyProfileCreationDirectorySchema } from '@sistemazero/core/profile-admission/families'
+import { FamilyProfileRequestResolutionSchema } from '@sistemazero/core/profile-admission/requests'
 import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
 import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -24,6 +26,7 @@ import { GuardianInvitationService } from '../../src/application/guardians/guard
 import { ReadLearnerStorageService } from '../../src/application/internal/read-learner-storage.service'
 import { FamilyAdmissionService } from '../../src/application/profiles/family-admission.service'
 import { FamilyProfileCreationService } from '../../src/application/profiles/family-profile-creation.service'
+import { FamilyProfileRequestService } from '../../src/application/profiles/family-profile-request.service'
 import type { LearnerMaterializationGateway } from '../../src/domain/ports/learner-materialization-gateway.port'
 import type { ProfileCapacityGateway } from '../../src/domain/ports/profile-capacity-gateway.port'
 import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
@@ -37,6 +40,8 @@ import { DrizzleFamilyAdmissionRepository } from '../../src/infrastructure/persi
 import { DrizzleFamilyAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/family-authority.repository'
 import { DrizzleFamilyCommerceAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/family-commerce-authority.repository'
 import { DrizzleFamilyProfileCreationRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
+import { DrizzleFamilyProfileDirectory } from '../../src/infrastructure/persistence/drizzle/family-profile-directory.repository'
+import { DrizzleFamilyProfileRequestRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-request.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
@@ -46,6 +51,7 @@ import { DrizzleProfileCreationTermsRepository } from '../../src/infrastructure/
 import {
   assuranceEvidence,
   auditLogs,
+  closedProfileRequests,
   familyAccounts,
   familyMembers,
   guardianAuthorities,
@@ -395,6 +401,387 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       next: () => service.processNext(clock(), new Date(time + 30_000), prepared.profileId),
     }
   }
+
+  test('recuperação própria conserva perfil entre sessões e ACK não apaga o recibo nem altera seu replay', async () => {
+    const h = await admission(),
+      requests = new DrizzleFamilyProfileRequestRepository(db().db, h.clock, randomUUID),
+      ref = { kind: 'create' as const, requestId: h.command.requestId },
+      result = await requests.read(h.actor, ref),
+      sessionId = randomUUID()
+    expect(result).toEqual({
+      ...ref,
+      state: 'recorded',
+      profileLabel: h.command.child.publicNickname,
+      preparation: h.prepared,
+    })
+    expect(JSON.stringify(result)).not.toContain(h.command.child.name)
+    expect(JSON.stringify(result)).not.toContain(h.command.child.birthDate)
+    await db()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: sessionId,
+        userId: h.actor.actorId,
+        kidsContext: {
+          kind: 'parent',
+          sessionId,
+          authenticatedAt: Math.floor(now.getTime() / 1000),
+        },
+        expiresAt: new Date(now.getTime() + 3600_000),
+        createdAt: now,
+        updatedAt: now,
+      })
+    const reentered = { ...h.actor, sessionId }
+    expect(await requests.read(reentered, ref)).toEqual(result)
+    expect(
+      (await requests.list(reentered, { kind: 'create', cursor: null, limit: 1 })).requests,
+    ).toEqual([result])
+    const acknowledged = await requests.acknowledge(reentered, ref)
+    h.advance(1)
+    expect(await requests.acknowledge(reentered, ref)).toEqual(acknowledged)
+    expect(
+      (await requests.list(reentered, { kind: 'create', cursor: null, limit: 1 })).requests,
+    ).toHaveLength(0)
+    expect(await requests.read(reentered, ref)).toEqual(result)
+    const preparation = new DrizzleFamilyProfileCreationRepository(db().db, h.clock, randomUUID)
+    expect(await preparation.prepare(reentered, h.command)).toEqual(h.prepared)
+    expect((await intent(h.prepared.profileId))?.acknowledgedAt?.toISOString()).toBe(
+      acknowledged.acknowledgedAt,
+    )
+  })
+
+  test('recuperação não confunde perda de responsabilidade com ausência e isola nonces entre pessoas', async () => {
+    const h = await admission(),
+      other = await home(h.policy.document),
+      requests = new DrizzleFamilyProfileRequestRepository(db().db, h.clock, randomUUID),
+      ref = { kind: 'create' as const, requestId: h.command.requestId }
+    expect(await requests.read(other.actor, ref)).toEqual({ ...ref, state: 'not_observed' })
+    expect(await code(() => requests.acknowledge(other.actor, ref))).toBe('PROFILE_NOT_FOUND')
+    expect((await requests.closeIfUncommitted(other.actor, ref)).state).toBe(
+      'closed_without_effect',
+    )
+    expect((await requests.read(h.actor, ref)).state).toBe('recorded')
+    await db()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(eq(profileGuardians.profileId, h.prepared.profileId))
+    expect(await requests.read(h.actor, ref)).toEqual({ ...ref, state: 'recorded_unavailable' })
+    expect(
+      (await requests.list(h.actor, { kind: 'create', cursor: null, limit: 20 })).requests,
+    ).toEqual([{ ...ref, state: 'recorded_unavailable' }])
+  })
+
+  test('encerramento negativo cerca o POST tardio sem criar criança; repetição conserva o recibo', async () => {
+    const p = await published(),
+      h = await home(p.document),
+      requests = new DrizzleFamilyProfileRequestRepository(db().db, () => now, randomUUID),
+      ref = { kind: 'create' as const, requestId: h.command.requestId }
+    expect(await requests.read(h.actor, ref)).toEqual({ ...ref, state: 'not_observed' })
+    const closed = await requests.closeIfUncommitted(h.actor, ref)
+    expect(closed.state).toBe('closed_without_effect')
+    expect(await requests.closeIfUncommitted(h.actor, ref)).toEqual(closed)
+    expect(await code(() => h.repository.prepare(h.actor, h.command))).toBe(
+      'PROFILE_CREATION_CONFLICT',
+    )
+    expect(
+      await db().db.select().from(profiles).where(eq(profiles.accountUserId, h.actor.actorId)),
+    ).toHaveLength(0)
+    expect(
+      await db()
+        .db.select()
+        .from(closedProfileRequests)
+        .where(eq(closedProfileRequests.userId, h.actor.actorId)),
+    ).toHaveLength(1)
+  })
+
+  test('fechamento depois do commit recupera criação e nunca cancela perfil existente', async () => {
+    const h = await admission(),
+      requests = new DrizzleFamilyProfileRequestRepository(db().db, h.clock, randomUUID),
+      ref = { kind: 'create' as const, requestId: h.command.requestId }
+    expect(await requests.closeIfUncommitted(h.actor, ref)).toEqual({
+      ...ref,
+      state: 'recorded',
+      profileLabel: h.command.child.publicNickname,
+      preparation: h.prepared,
+    })
+    expect(
+      await db()
+        .db.select()
+        .from(closedProfileRequests)
+        .where(eq(closedProfileRequests.userId, h.actor.actorId)),
+    ).toHaveLength(0)
+    expect((await h.currentAttempt()).state).toBe('pending')
+  })
+
+  test('janela vencida ou relógio recuado desfazem tombstone, ACK e auditoria', async () => {
+    for (const offset of [2000, -1]) {
+      const p = await published(),
+        h = await home(p.document),
+        ref = { kind: 'create' as const, requestId: h.command.requestId }
+      let calls = 0
+      const failing = new DrizzleFamilyProfileRequestRepository(
+        db().db,
+        () => new Date(now.getTime() + (calls++ === 0 ? 0 : offset)),
+        randomUUID,
+      )
+      expect(await code(() => failing.closeIfUncommitted(h.actor, ref))).toBe(
+        'FAMILY_AUTHORITY_UNAVAILABLE',
+      )
+      expect(
+        await db()
+          .db.select()
+          .from(closedProfileRequests)
+          .where(eq(closedProfileRequests.userId, h.actor.actorId)),
+      ).toHaveLength(0)
+      expect(
+        await db().db.select().from(auditLogs).where(eq(auditLogs.requestId, ref.requestId)),
+      ).toHaveLength(0)
+      const prepared = await h.repository.prepare(h.actor, h.command)
+      const beforeAudit = await db()
+        .db.select()
+        .from(auditLogs)
+        .where(eq(auditLogs.requestId, ref.requestId))
+      calls = 0
+      expect(await code(() => failing.acknowledge(h.actor, ref))).toBe(
+        'FAMILY_AUTHORITY_UNAVAILABLE',
+      )
+      expect((await intent(prepared.profileId))?.acknowledgedAt).toBeNull()
+      expect(
+        await db().db.select().from(auditLogs).where(eq(auditLogs.requestId, ref.requestId)),
+      ).toHaveLength(beforeAudit.length)
+    }
+  })
+
+  test('recuperação da troca separa tentativa registrada da atual; fechamento por tipo cerca só o comando certo', async () => {
+    const h = await admission(),
+      current = await h.currentAttempt(),
+      requests = new DrizzleFamilyProfileRequestRepository(db().db, h.clock, randomUUID),
+      closedRef = { kind: 'change' as const, requestId: h.command.requestId },
+      command = {
+        requestId: closedRef.requestId,
+        profileId: h.prepared.profileId,
+        expectedAttemptId: current.id,
+        expectedVersion: current.version,
+        action: 'replace_source' as const,
+        source: { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+      }
+    expect((await requests.closeIfUncommitted(h.actor, closedRef)).state).toBe(
+      'closed_without_effect',
+    )
+    expect(await code(() => h.repository.change(h.actor, command))).toBe(
+      'PROFILE_CREATION_CONFLICT',
+    )
+    expect(
+      (await requests.read(h.actor, { kind: 'create', requestId: h.command.requestId })).state,
+    ).toBe('recorded')
+    const changedCommand = { ...command, requestId: randomUUID() },
+      changed = await h.repository.change(h.actor, changedCommand),
+      ref = { kind: 'change' as const, requestId: changedCommand.requestId },
+      recovered = await requests.read(h.actor, ref),
+      live = await h.repository.view(h.actor, h.prepared.profileId)
+    expect(recovered).toEqual({
+      ...ref,
+      state: 'recorded',
+      profileId: h.prepared.profileId,
+      recordedAttemptId: changed.attemptId,
+      familyId: h.prepared.familyId,
+      profileLabel: h.command.child.publicNickname,
+    })
+    expect(live.attemptId).not.toBe(changed.attemptId)
+    expect(live.state).toBe('cancelling')
+    expect(await requests.closeIfUncommitted(h.actor, ref)).toEqual(recovered)
+    expect(
+      (await requests.list(h.actor, { kind: 'change', cursor: null, limit: 1 })).requests,
+    ).toEqual([recovered])
+    await requests.acknowledge(h.actor, ref)
+    expect(
+      (await requests.list(h.actor, { kind: 'change', cursor: null, limit: 1 })).requests,
+    ).toHaveLength(0)
+    expect(await requests.read(h.actor, ref)).toEqual(recovered)
+  })
+
+  test('lista de recuperação usa cursor estável sem reconhecer registros durante a leitura', async () => {
+    const h = await admission(),
+      requests = new DrizzleFamilyProfileRequestRepository(db().db, h.clock, randomUUID),
+      creation = new DrizzleFamilyProfileCreationRepository(db().db, h.clock, randomUUID),
+      nextId = randomUUID()
+    await creation.prepare(h.actor, {
+      ...h.command,
+      requestId: nextId,
+      child: { ...h.command.child, name: 'Outra criança' },
+    })
+    const first = await requests.list(h.actor, { kind: 'create', cursor: null, limit: 1 })
+    expect(first.requests).toHaveLength(1)
+    expect(first.page.nextCursor).toBe(first.requests[0]?.requestId)
+    const second = await requests.list(h.actor, {
+      kind: 'create',
+      cursor: first.page.nextCursor,
+      limit: 1,
+    })
+    expect(second.requests).toHaveLength(1)
+    expect(second.page.nextCursor).toBeNull()
+    expect([...first.requests, ...second.requests].map((item) => item.requestId)).toEqual(
+      [h.command.requestId, nextId].sort(),
+    )
+    expect(
+      (await requests.list(h.actor, { kind: 'create', cursor: null, limit: 20 })).requests,
+    ).toHaveLength(2)
+    expect((await intent(h.prepared.profileId))?.acknowledgedAt).toBeNull()
+  })
+
+  test('fechamento e criação concorrentes respeitam a ordem real da cerca do ator', async () => {
+    for (const first of ['close', 'prepare'] as const) {
+      const p = await published(),
+        h = await home(p.document),
+        requests = new DrizzleFamilyProfileRequestRepository(db().db, () => now, randomUUID),
+        ref = { kind: 'create' as const, requestId: h.command.requestId },
+        key = `profile:${h.actor.actorId}`,
+        ready = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        holder = db().sql.begin(async (tx) => {
+          await tx`select pg_advisory_xact_lock(hashtextextended(${key},0))`
+          ready.resolve()
+          await release.promise
+        }),
+        start = (kind: 'close' | 'prepare') =>
+          kind === 'close'
+            ? requests.closeIfUncommitted(h.actor, ref)
+            : h.repository.prepare(h.actor, h.command),
+        settle = (promise: Promise<unknown>) =>
+          promise.then(
+            (value) => ({ status: 'fulfilled' as const, value }),
+            (reason: unknown) => ({ status: 'rejected' as const, reason }),
+          ),
+        waitFor = async (count: number) => {
+          const deadline = performance.now() + 1000
+          while (performance.now() < deadline) {
+            const [row] = await db().sql<{ n: number }[]>`select count(*)::int as n from pg_locks
+              where locktype='advisory' and not granted
+              and database=(select oid from pg_database where datname=current_database())
+              and classid::bigint=((hashtextextended(${key},0)>>32)&4294967295)
+              and objid::bigint=(hashtextextended(${key},0)&4294967295)`
+            if ((row?.n ?? 0) >= count) return
+            await new Promise((resolve) => setTimeout(resolve, 5))
+          }
+          throw new Error(`A cerca não mostrou ${count} pedidos esperando.`)
+        }
+      await ready.promise
+      const firstPending = settle(start(first))
+      let secondPending: ReturnType<typeof settle> | undefined
+      try {
+        await waitFor(1)
+        secondPending = settle(start(first === 'close' ? 'prepare' : 'close'))
+        await waitFor(2)
+      } finally {
+        release.resolve()
+        await holder
+        await firstPending
+        await secondPending
+      }
+      const outcomes = await Promise.all([firstPending, secondPending])
+      if (first === 'close') {
+        const closed = outcomes[0]
+        if (closed?.status !== 'fulfilled') throw new Error('Fechamento deveria ganhar a cerca.')
+        expect(FamilyProfileRequestResolutionSchema.parse(closed.value).state).toBe(
+          'closed_without_effect',
+        )
+        expect(outcomes[1]?.status).toBe('rejected')
+        expect(
+          await db().db.select().from(profiles).where(eq(profiles.accountUserId, h.actor.actorId)),
+        ).toHaveLength(0)
+      } else {
+        expect(outcomes.map((item) => item?.status)).toEqual(['fulfilled', 'fulfilled'])
+        expect(
+          await db().db.select().from(profiles).where(eq(profiles.accountUserId, h.actor.actorId)),
+        ).toHaveLength(1)
+        expect(
+          await db()
+            .db.select()
+            .from(closedProfileRequests)
+            .where(eq(closedProfileRequests.userId, h.actor.actorId)),
+        ).toHaveLength(0)
+      }
+    }
+  })
+
+  test('diretório de criação filtra gestão atual antes do limite sem promover vínculo só financeiro', async () => {
+    const p = await published(),
+      h = await home(p.document),
+      manageable = ['ffffffff-ffff-4fff-8fff-fffffffffff0', 'ffffffff-ffff-4fff-8fff-fffffffffff1'],
+      directory = new DrizzleFamilyProfileDirectory(db().db, () => now)
+    await db()
+      .db.update(familyMembers)
+      .set({ endsAt: now })
+      .where(eq(familyMembers.userId, h.actor.actorId))
+    const billing: FamilyMemberPermission[] = ['manage_billing'],
+      management: FamilyMemberPermission[] = ['manage_family']
+    const entries = [
+      ...[
+        '00000000-0000-4000-8000-000000000001',
+        '00000000-0000-4000-8000-000000000002',
+        '00000000-0000-4000-8000-000000000003',
+      ].map((id) => ({
+        id,
+        permissions: billing,
+        startsAt: now,
+        endsAt: null,
+      })),
+      {
+        id: '00000000-0000-4000-8000-000000000004',
+        permissions: management,
+        startsAt: now,
+        endsAt: now,
+      },
+      {
+        id: '00000000-0000-4000-8000-000000000005',
+        permissions: management,
+        startsAt: new Date(now.getTime() + 1000),
+        endsAt: null,
+      },
+      ...manageable.map((id) => ({
+        id,
+        permissions: management,
+        startsAt: now,
+        endsAt: new Date(now.getTime() + 1000),
+      })),
+    ]
+    for (const [index, entry] of entries.entries()) {
+      const ownerId = await user()
+      await db()
+        .db.update(users)
+        .set({ firstName: `Gestor ${index}` })
+        .where(eq(users.id, ownerId))
+      await db().db.insert(familyAccounts).values({
+        id: entry.id,
+        principalUserId: ownerId,
+        state: 'active',
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db().db.insert(familyMembers).values({
+        familyId: entry.id,
+        userId: h.actor.actorId,
+        permissions: entry.permissions,
+        startsAt: entry.startsAt,
+        endsAt: entry.endsAt,
+      })
+    }
+    const first = await directory.list(h.actor, { cursor: null, limit: 1 })
+    expect(first.families.map((item) => item.familyId)).toEqual([manageable[0]])
+    expect(first.page.nextCursor).toBe(manageable[0])
+    expect(first.families[0]?.label).toBe('Família de Gestor 5 Sintética')
+    expect(JSON.stringify(first)).not.toContain('@example.test')
+    const next = await directory.list(h.actor, { cursor: first.page.nextCursor, limit: 1 })
+    expect(next.families.map((item) => item.familyId)).toEqual([manageable[1]])
+    expect(next.page.nextCursor).toBeNull()
+    let ticks = 0
+    const expires = new DrizzleFamilyProfileDirectory(
+      db().db,
+      () => new Date(now.getTime() + (ticks++ === 0 ? 0 : 1000)),
+    )
+    expect(await code(() => expires.list(h.actor, { cursor: null, limit: 1 }))).toBe(
+      'FAMILY_AUTHORITY_UNAVAILABLE',
+    )
+  })
 
   test('tentativa inicial usa o mesmo job e fonte imutável; worker conclui só após reconferir reserva', async () => {
     const h = await admission(),
@@ -1633,9 +2020,13 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
               admissions,
               clock,
               silent,
+              new DrizzleFamilyProfileDirectory(db().db, clock),
               worker,
             ),
             terms: new DrizzleProfileCreationTermsRepository(db().db),
+            requests: new FamilyProfileRequestService(
+              new DrizzleFamilyProfileRequestRepository(db().db, clock, randomUUID),
+            ),
             internalToken,
           }),
         )
@@ -1655,6 +2046,86 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       )
       return { status: response.status, body: (await response.json()) as Record<string, unknown> }
     }
+
+    test('rotas de recuperação usam sessão própria, não cacheiam e nunca acionam admissão', async () => {
+      const h = await admission(),
+        base = '/auth/parents/profile-requests',
+        ref = { kind: 'create' as const, requestId: h.command.requestId }
+      let nudges = 0
+      const target = app(h.repository, {
+          processNext: async () => {
+            nudges++
+            return false
+          },
+        }),
+        request = (
+          method: string,
+          path: string,
+          body?: unknown,
+          extra: Record<string, string> = {},
+        ) =>
+          target.handle(
+            new Request(`http://auth.test${base}${path}`, {
+              method,
+              headers: headers(h.actor, extra),
+              ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+            }),
+          )
+      const read = await request('GET', `/create/${ref.requestId}`)
+      expect(read.status).toBe(200)
+      expect(read.headers.get('cache-control')).toBe('private, no-store')
+      expect(FamilyProfileRequestResolutionSchema.parse(await read.json())).toMatchObject({
+        ...ref,
+        state: 'recorded',
+        preparation: h.prepared,
+      })
+      const page = await request('GET', '?kind=create&limit=1')
+      expect(page.status).toBe(200)
+      expect((await page.json()).requests).toHaveLength(1)
+      const closeRecorded = await request(
+        'POST',
+        `/create/${ref.requestId}/close-if-uncommitted`,
+        {},
+      )
+      expect(FamilyProfileRequestResolutionSchema.parse(await closeRecorded.json()).state).toBe(
+        'recorded',
+      )
+      const acknowledge = await request('POST', `/create/${ref.requestId}/acknowledgement`, {})
+      expect(acknowledge.status).toBe(200)
+      const empty = await request('GET', '?kind=create')
+      expect((await empty.json()).requests).toHaveLength(0)
+      const closedId = randomUUID(),
+        closed = await request('POST', `/create/${closedId}/close-if-uncommitted`, {})
+      expect(FamilyProfileRequestResolutionSchema.parse(await closed.json())).toMatchObject({
+        kind: 'create',
+        requestId: closedId,
+        state: 'closed_without_effect',
+      })
+      const forbiddenBody = await request('POST', `/create/${randomUUID()}/close-if-uncommitted`, {
+        userId: h.actor.actorId,
+      })
+      expect(forbiddenBody.status).toBe(400)
+      expect((await request('GET', '?kind=create&limit=51')).status).toBe(400)
+      const missing = await request('GET', `/create/${ref.requestId}`, undefined, {
+        [KIDS_IDENTITY_HEADERS.sessionId]: randomUUID(),
+      })
+      expect(missing.status).toBe(401)
+      expect(missing.headers.get('cache-control')).toBe('private, no-store')
+      expect(nudges).toBe(0)
+      const families = await call(
+        target,
+        'GET',
+        '/auth/parents/profile-creation-families?limit=1',
+        { headers: headers(h.actor) },
+      )
+      expect(families.status).toBe(200)
+      expect(
+        FamilyProfileCreationDirectorySchema.parse(families.body).families.map(
+          (item) => item.familyId,
+        ),
+      ).toEqual([h.command.familyId])
+      expect(nudges).toBe(0)
+    })
 
     test('responsável lê os termos publicados, prepara pela rota e o worker admite a criança', async () => {
       const p = await published(),

@@ -109,6 +109,7 @@ export interface HttpDeps {
   /** Criação por fonte + admissão canônica (P1-02); exige também `familyManagement`. */
   familyProfiles?: {
     creation: FamilyProfileCreationService
+    requests?: Parameters<typeof familyProfilesRoutes>[0]['requests']
     terms: { current(): Promise<ProfileCreationTerms> }
   }
   learnerStorage?: ReadLearnerStorageService

@@ -1,16 +1,21 @@
 'use client'
 
 import type { GrantSource } from '@sistemazero/core/access-rights'
-import type {
-  FamilyAdmissionView,
-  FamilyProfilePreparation,
-  FamilyProfileSources,
-  ProfileCreationTerms,
+import {
+  type FamilyAdmissionChangeCommand,
+  FamilyAdmissionChangeCommandSchema,
+  type FamilyAdmissionView,
+  type FamilyProfileSources,
+  type PrepareFamilyProfileCommand,
+  PrepareFamilyProfileCommandSchema,
+  type ProfileCreationTerms,
+  ProfileCreationTermsSchema,
 } from '@sistemazero/core/profile-admission'
+import type { FamilyProfileCreationFamily } from '@sistemazero/core/profile-admission/families'
 import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { apiGet, apiSend } from '@/lib/api'
+import { apiGet } from '@/lib/api'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-actions'
 import { ParentShell } from '../../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../../_components/parent-ui'
@@ -18,9 +23,12 @@ import { childHref, PARENT_SUPPORT_HREF } from '../../parent-routes'
 import { GuardianFeedback, guardianErrorCode } from '../../responsaveis/guardian-ui'
 import { familyAdmissionGuidance } from './family-admission-guidance'
 import { admissionNeedsFollowUp, pollFamilyAdmission } from './family-admission-poll'
+import { collectCreationFamilies, type RecoveredProfile } from './family-profile-recovery'
 import { collectFamilyProfileSources } from './family-profile-sources'
 
-type Family = { id: string; version: number; state: string; principalUserId: string | null }
+export type ProfileCommand =
+  | { kind: 'create'; command: PrepareFamilyProfileCommand }
+  | { kind: 'change'; command: FamilyAdmissionChangeCommand }
 type Source = FamilyProfileSources['sources'][number]
 
 const SOURCE_LABELS: Record<GrantSource['kind'], string> = {
@@ -65,8 +73,21 @@ function sourceSummary(item: Source) {
   return `${free} de ${item.profileCapacity} vagas livres${ends}`
 }
 
-export function FamilyProfileCreationClient({ parentName }: { parentName?: string }) {
-  const [family, setFamily] = useState<Family | null>(null),
+export function FamilyProfileWorkspace({
+  parentName,
+  recovered,
+  onCommand,
+  onOpen,
+  onFinish,
+}: {
+  parentName?: string
+  recovered: RecoveredProfile | null
+  onCommand: (command: ProfileCommand) => void
+  onOpen: (profile: RecoveredProfile) => void
+  onFinish: (profile: RecoveredProfile) => void
+}) {
+  const [families, setFamilies] = useState<FamilyProfileCreationFamily[]>([]),
+    [family, setFamily] = useState<FamilyProfileCreationFamily | null>(null),
     [terms, setTerms] = useState<ProfileCreationTerms | null>(null),
     [sources, setSources] = useState<Source[]>([]),
     [loading, setLoading] = useState(true),
@@ -77,33 +98,36 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
     [source, setSource] = useState<string>(''),
     [acceptResponsibility, setAcceptResponsibility] = useState(false),
     [declareAge, setDeclareAge] = useState(false),
-    [sending, setSending] = useState(false),
-    [prepared, setPrepared] = useState<FamilyProfilePreparation | null>(null),
     [admission, setAdmission] = useState<FamilyAdmissionView | null>(null),
     [pollRetry, setPollRetry] = useState(0),
     [sourcesLoading, setSourcesLoading] = useState(false),
     [sourcesError, setSourcesError] = useState<string | null>(null),
     sourceRequest = useRef<AbortController | null>(null),
-    requestId = useRef(newId()),
     ids = { name: useId(), nickname: useId(), birth: useId(), text: useId() },
     loginHref = `/login/responsavel?next=${encodeURIComponent('/pais/familia/nova')}`
 
+  const prepared = recovered
   const load = useCallback(async (signal: AbortSignal) => {
     setLoading(true)
     setError(null)
     setSources([])
     try {
-      const [page, current] = await Promise.all([
-        apiGet<{ families: Family[] }>('/api/parents/familias', undefined, { signal }),
-        apiGet<ProfileCreationTerms>('/api/parents/familias/termos', undefined, { signal }),
+      const [available, rawTerms] = await Promise.all([
+        collectCreationFamilies(
+          (cursor) =>
+            apiGet<unknown>(
+              `/api/parents/familias/criacao${cursor ? `?cursor=${cursor}` : ''}`,
+              undefined,
+              { signal },
+            ),
+          signal,
+        ),
+        apiGet<unknown>('/api/parents/familias/termos', undefined, { signal }),
       ])
-      const active = page.families.find((item) => item.state === 'active') ?? null
-      setFamily(active)
-      setTerms(current)
-      if (active) {
-        const available = await readAvailableSources(active.id, signal)
-        setSources(available)
-      }
+      if (signal.aborted) return
+      setFamilies(available)
+      setFamily(available.length === 1 ? (available[0] ?? null) : null)
+      setTerms(ProfileCreationTermsSchema.parse(rawTerms))
     } catch (cause) {
       if (!signal.aborted) setError(guardianErrorCode(cause))
     } finally {
@@ -111,10 +135,14 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
     }
   }, [])
   useEffect(() => {
+    if (prepared) {
+      setLoading(false)
+      return
+    }
     const controller = new AbortController()
     void load(controller.signal)
     return () => controller.abort()
-  }, [load])
+  }, [load, prepared])
 
   // Acompanha a admissão até um estado em que a família decide ou já pode entrar.
   useEffect(() => {
@@ -144,6 +172,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
     setSourcesLoading(true)
     setSourcesError(null)
     setSources([])
+    setSource('')
     try {
       const available = await readAvailableSources(familyId, controller.signal)
       if (!controller.signal.aborted) setSources(available)
@@ -155,31 +184,28 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
   }, [])
   const guidance = familyAdmissionGuidance(admission?.failureCode ?? null)
   useEffect(() => {
+    setSource('')
+    if (!family || prepared) return
+    void refreshSources(family.familyId)
+    return () => sourceRequest.current?.abort()
+  }, [family, prepared, refreshSources])
+  useEffect(() => {
     if (!prepared || admission?.state !== 'needs_action' || !guidance.canChooseSource) return
     void refreshSources(prepared.familyId)
     return () => sourceRequest.current?.abort()
   }, [prepared, admission?.state, guidance.canChooseSource, refreshSources])
 
-  // Um pedido novo só quando o conteúdo muda: repetir após uma resposta perdida usa a mesma chave.
-  const touch =
-    <T,>(setter: (value: T) => void) =>
-    (value: T) => {
-      requestId.current = newId()
-      setter(value)
-    }
-
   async function submit() {
     if (!family || !terms?.guardianship || !terms.ageDeclaration) return
     const chosen = sources.find((item) => sourceKey(item.source) === source)
     if (!chosen) return
-    setSending(true)
     setError(null)
     try {
-      const result = await apiSend<FamilyProfilePreparation>(
-        `/api/parents/familias/${family.id}/criancas`,
-        'POST',
-        {
-          requestId: requestId.current,
+      onCommand({
+        kind: 'create',
+        command: PrepareFamilyProfileCommandSchema.parse({
+          requestId: newId(),
+          familyId: family.familyId,
           expectedFamilyVersion: family.version,
           source: chosen.source,
           child: { name: name.trim(), publicNickname: nickname.trim(), birthDate },
@@ -197,39 +223,30 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
             reviewedBodySha256: terms.ageDeclaration.bodySha256,
             confirmation: 'i_declare_birth_date_for_this_child',
           },
-        },
-      )
-      setPrepared(result)
-      setAdmission(null)
+        }),
+      })
     } catch (cause) {
       setError(guardianErrorCode(cause))
-    } finally {
-      setSending(false)
     }
   }
 
   async function replaceSource(next: Source) {
     if (!prepared || !admission) return
-    setSending(true)
     setError(null)
     try {
-      setAdmission(
-        await apiSend<FamilyAdmissionView>(
-          `/api/parents/children/${prepared.profileId}/admissao/trocas`,
-          'POST',
-          {
-            requestId: newId(),
-            expectedAttemptId: admission.attemptId,
-            expectedVersion: admission.version,
-            action: 'replace_source',
-            source: next.source,
-          },
-        ),
-      )
+      onCommand({
+        kind: 'change',
+        command: FamilyAdmissionChangeCommandSchema.parse({
+          requestId: newId(),
+          profileId: prepared.profileId,
+          expectedAttemptId: admission.attemptId,
+          expectedVersion: admission.version,
+          action: 'replace_source',
+          source: next.source,
+        }),
+      })
     } catch (cause) {
       setError(guardianErrorCode(cause))
-    } finally {
-      setSending(false)
     }
   }
 
@@ -238,7 +255,11 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
     name.trim().length >= 3 &&
     nickname.trim().length >= 2 &&
     Boolean(birthDate) &&
-    Boolean(source) &&
+    sources.some(
+      (item) => sourceKey(item.source) === source && item.allocated < item.profileCapacity,
+    ) &&
+    !sourcesLoading &&
+    !sourcesError &&
     acceptResponsibility &&
     declareAge
 
@@ -259,7 +280,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
           <Loader2 className="size-4 animate-spin" aria-hidden /> Abrindo…
         </p>
       ) : prepared ? (
-        <ParentSection title={`Perfil de ${name.trim() || 'sua criança'}`}>
+        <ParentSection title={`Perfil de ${prepared.label}`}>
           <p role="status" aria-live="polite" className="text-[1.0625rem]">
             {admission?.state === 'needs_action'
               ? guidance.message
@@ -281,7 +302,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
               <button
                 type="button"
                 className={SECONDARY_ACTION}
-                disabled={sending || sourcesLoading}
+                disabled={sourcesLoading}
                 onClick={() => void refreshSources(prepared.familyId)}
               >
                 {sourcesLoading ? 'Atualizando os acessos…' : 'Atualizar acessos disponíveis'}
@@ -293,7 +314,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
                     <button
                       type="button"
                       className={SECONDARY_ACTION}
-                      disabled={sending || sourcesLoading}
+                      disabled={sourcesLoading}
                       onClick={() => void replaceSource(item)}
                     >
                       {item.source.kind === admission.source.kind &&
@@ -319,19 +340,51 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
             </Link>
           ) : null}
           {admission?.state === 'admitted' ? (
-            <Link href={childHref(prepared.profileId)} className={PRIMARY_ACTION}>
+            <Link
+              href={childHref(prepared.profileId)}
+              className={`${PRIMARY_ACTION} self-start`}
+              onClick={(event) => {
+                event.preventDefault()
+                onOpen(prepared)
+              }}
+            >
               Abrir a página da criança
             </Link>
           ) : null}
+          {admission?.state === 'cancelled' ? (
+            <>
+              <p>
+                O perfil já foi registrado. Confira a Família antes de decidir como regularizar seu
+                acesso; não é necessário cadastrar a mesma criança novamente.
+              </p>
+              <button
+                type="button"
+                className={`${SECONDARY_ACTION} self-start`}
+                onClick={() => onFinish(prepared)}
+              >
+                Conferi o cancelamento; voltar para a Família
+              </button>
+            </>
+          ) : null}
         </ParentSection>
-      ) : !family ? (
-        <ParentSection title="Sua conta ainda não tem uma família">
+      ) : error && !terms ? (
+        <ParentSection title="Não foi possível consultar as famílias">
+          <button
+            type="button"
+            className={`${SECONDARY_ACTION} self-start`}
+            onClick={() => window.location.reload()}
+          >
+            Consultar novamente
+          </button>
+        </ParentSection>
+      ) : families.length === 0 ? (
+        <ParentSection title="Nenhuma família disponível para este cadastro">
           <p className="text-muted-foreground">
-            A criação por fonte usa a família da sua conta. Enquanto ela não existir, adicione a
-            criança pelo caminho de sempre.
+            Sua conta precisa ter permissão de administrar a família. Um vínculo apenas financeiro
+            não permite criar perfis. Peça ajuda para conferir seus vínculos.
           </p>
-          <Link href="/pais/nova-crianca" className={SECONDARY_ACTION}>
-            Adicionar pelo caminho de sempre
+          <Link href={PARENT_SUPPORT_HREF} className={SECONDARY_ACTION}>
+            Pedir ajuda à equipe
           </Link>
         </ParentSection>
       ) : !terms?.guardianship || !terms.ageDeclaration ? (
@@ -348,6 +401,36 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
             void submit()
           }}
         >
+          {families.length > 1 ? (
+            <ParentSection title="Qual família vai administrar o perfil?">
+              <fieldset className="flex flex-col gap-3">
+                <legend className="sr-only">Família responsável pelo novo perfil</legend>
+                {families.map((item) => (
+                  <label
+                    key={item.familyId}
+                    className="flex items-start gap-3 rounded-2xl border bg-card p-4 text-sm"
+                  >
+                    <input
+                      type="radio"
+                      name="familia"
+                      className="mt-1 size-4"
+                      checked={family?.familyId === item.familyId}
+                      onChange={() => setFamily(item)}
+                    />
+                    <span>
+                      <span className="block font-semibold">{item.label}</span>
+                      <span className="text-muted-foreground">
+                        Criada em{' '}
+                        {new Date(item.createdAt).toLocaleString('pt-BR', {
+                          timeZone: 'America/Sao_Paulo',
+                        })}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+            </ParentSection>
+          ) : null}
           <ParentSection title="A criança">
             <label htmlFor={ids.name} className="flex flex-col gap-1 text-sm font-semibold">
               Nome completo (só a família e o certificado veem)
@@ -356,7 +439,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
                 className="h-11 rounded-xl border bg-background px-3 text-base font-normal"
                 value={name}
                 maxLength={60}
-                onChange={(event) => touch(setName)(event.target.value)}
+                onChange={(event) => setName(event.target.value)}
                 required
               />
             </label>
@@ -367,7 +450,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
                 className="h-11 rounded-xl border bg-background px-3 text-base font-normal"
                 value={nickname}
                 maxLength={40}
-                onChange={(event) => touch(setNickname)(event.target.value)}
+                onChange={(event) => setNickname(event.target.value)}
                 required
               />
             </label>
@@ -378,12 +461,25 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
                 type="date"
                 className="h-11 rounded-xl border bg-background px-3 text-base font-normal"
                 value={birthDate}
-                onChange={(event) => touch(setBirthDate)(event.target.value)}
+                onChange={(event) => setBirthDate(event.target.value)}
                 required
               />
             </label>
           </ParentSection>
           <ParentSection title="De onde vem o acesso">
+            <GuardianFeedback code={sourcesError} loginHref={loginHref} />
+            {family ? (
+              <button
+                type="button"
+                className={SECONDARY_ACTION}
+                disabled={sourcesLoading}
+                onClick={() => void refreshSources(family.familyId)}
+              >
+                {sourcesLoading ? 'Atualizando os acessos…' : 'Atualizar acessos disponíveis'}
+              </button>
+            ) : (
+              <p>Escolha a família acima para consultar seus acessos.</p>
+            )}
             {sources.length ? (
               <fieldset className="flex flex-col gap-2">
                 <legend className="sr-only">Fonte de acesso</legend>
@@ -401,7 +497,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
                         value={key}
                         checked={source === key}
                         disabled={full}
-                        onChange={() => touch(setSource)(key)}
+                        onChange={() => setSource(key)}
                         className="mt-1 size-4"
                       />
                       <span>
@@ -436,7 +532,7 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
                 className="mt-1 size-4"
                 checked={acceptResponsibility}
                 aria-describedby={ids.text}
-                onChange={(event) => touch(setAcceptResponsibility)(event.target.checked)}
+                onChange={(event) => setAcceptResponsibility(event.target.checked)}
               />
               Li o texto acima e assumo a responsabilidade por esta criança na plataforma.
             </label>
@@ -445,14 +541,13 @@ export function FamilyProfileCreationClient({ parentName }: { parentName?: strin
                 type="checkbox"
                 className="mt-1 size-4"
                 checked={declareAge}
-                onChange={(event) => touch(setDeclareAge)(event.target.checked)}
+                onChange={(event) => setDeclareAge(event.target.checked)}
               />
               Declaro que a data de nascimento informada é a desta criança.
             </label>
           </ParentSection>
           <div>
-            <button type="submit" className={PRIMARY_ACTION} disabled={!ready || sending}>
-              {sending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+            <button type="submit" className={PRIMARY_ACTION} disabled={!ready}>
               Criar o perfil
             </button>
           </div>
