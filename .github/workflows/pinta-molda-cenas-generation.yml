@@ -1,0 +1,45 @@
+name: Pinta Molda cenas — geração oficial
+on:
+  push:
+    branches:
+      - release/pinta-molda-cenas-20261201
+    paths:
+      - packages/members/src/infrastructure/persistence/drizzle/schema.ts
+      - packages/members/package.json
+      - packages/admin/package.json
+      - bun.lock
+      - .github/workflows/pinta-molda-cenas-generation.yml
+permissions:
+  contents: read
+concurrency:
+  group: pinta-molda-cenas-generation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - name: Atualizar lockfile pelas dependências declaradas
+        run: bun install
+      - name: Gerar somente o próximo incremento do schema Members
+        run: bun run --cwd packages/members db:generate --name molda_lesson
+      - name: Registrar delta produzido sem publicar aplicações
+        run: |
+          mkdir -p .cache/pinta-molda-cenas
+          git diff --stat > .cache/pinta-molda-cenas/generation-diff.txt
+          git status --short >> .cache/pinta-molda-cenas/generation-diff.txt
+          cat .cache/pinta-molda-cenas/generation-diff.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinta-molda-cenas-generated
+          path: |
+            bun.lock
+            packages/members/src/infrastructure/persistence/drizzle/migrations/0178*
+            packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0178*
+            packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json
+            .cache/pinta-molda-cenas/generation-diff.txt
+          if-no-files-found: error

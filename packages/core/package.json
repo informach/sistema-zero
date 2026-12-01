@@ -20,6 +20,7 @@
     "./course/modality": "./src/course/modality.ts",
     "./course/module-animation": "./src/course/module-animation.ts",
     "./creations": "./src/creations/index.ts",
+    "./creations/molda-content-fingerprint": "./src/creations/molda-content-fingerprint.ts",
     "./creations/pinta-causal": "./src/creations/pinta-causal.ts",
     "./creations/pinta-lesson-storage": "./src/creations/pinta-lesson-storage.ts",
     "./creations/pinta-map-projection": "./src/creations/pinta-map-projection.ts",
