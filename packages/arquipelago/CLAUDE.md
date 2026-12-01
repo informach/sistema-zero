@@ -1,5 +1,39 @@
 # CLAUDE.md — @sistemazero/arquipelago
 
+## Construir com as peças do Meu quarto (01/12/2026)
+
+Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu). Dentro da
+barra `arq-obra` de sempre (ferramentas, bandeja, Viver/Construir, Pronto), num cômodo escolhido:
+- **Arrastar** (`onGrab` da peça compartilhada): apertar numa peça do cômodo e passar de 6 px leva a
+  peça junto até soltar; a câmera fica parada; soltar onde não cabe devolve a peça com o motivo. É
+  um passo do desfazer. "Mover" (em "Ajustar uma peça") faz o mesmo por toque. Peça do quintal (sem
+  `roomId`) segue com os campos X/Altura/Z de antes.
+- **Placas** (`MoradaDropTargets` de `avatar-quarto/morada/editor`, na origem do cômodo, também no
+  andar de cima): tampos dos móveis para enfeite, faces das paredes para quadro (altura do ponteiro,
+  10 cm) e o chão do cômodo; o fantasma usa `moradaPlaceTarget` e, em cima de um móvel, a posição de
+  `moradaInstanceWorld`. Com uma peça na mão, tocar num móvel é pôr em cima dele (não larga mais a
+  peça). Esc larga a peça. `PlacementPlane` fica na altura do cômodo (`room.origin[1]`) no quintal.
+- **Câmera**: vai até o cômodo escolhido e até a peça escolhida (`EditorCamera focus`, alvo e câmera
+  juntos; de uma vez com menos movimento). Contorno da escolhida (`MoradaSelectionBox`).
+- **Altura**: "⬆ Mais alto"/"⬇ Mais baixo" de 10 cm só para peça de parede e de teto (`comAltura`, o
+  centro arredondado, preso ao alto da parede). "Altura em metros" ficou só no quintal.
+- **Apoiar em cima de**: o nome do móvel (e do encaixe, quando ele tem vários), nunca `slot_…`;
+  escolher põe no primeiro lugar livre (`moradaFreeSpot`) e "No chão" procura chão em volta
+  (`moradaFloorSpotNear`).
+- **Bandeja**: sem o corte de 100 ("Mostrar mais", 60 por vez); a ferramenta Móveis tem as abas do
+  core (`moradaTrayTab`: Móveis, Enfeites, Plantas, Luzes, Troféus) e não mostra parede, piso nem
+  bichinho. A geladeira pela ferramenta Objetos já entra com a função (`funcaoDaPeca`).
+- **Recusa**: `edit()` recusado grava `refusal` (dica na linha de recado), não mais `error` (a faixa
+  com "Tentar novamente" ficou para leitura e gravação).
+- **Tutorial, capítulo 6**: lê a casa Morada (`casa-morada` em edição conta como Construir; a
+  geladeira posta é a peça com `objeto:geladeira`) e o cartão aparece sobre o painel da casa. Os
+  passos "Fechar um cômodo" (`parede`) e "Pôr uma porta" (`porta-do-comodo`) saíram; quem parou neles
+  segue em `objetos` (`lerMarca`). `INICIO_DA_OBRA` é `objetos`.
+- Lógica pura em `sistemas/morada-editor.ts`; testes em `tests/morada-editor.test.ts` e nos dos
+  primeiros passos. Conferido no playground (Chromium, 1400×1500, `?novo=1&persistir=0&obra=exemplo`
+  com `MORADA_QA_DIR`): arrastar a cadeira, Desfazer, "Mover", fantasma e peça posta no chão. ⚠️ Em
+  1280×800 o painel do Construir cobre o meio do quarto (desenho de antes, não mudou aqui).
+
 ## Encaixe pela base (01/12/2026)
 
 `moradaTransform` (`sistemas/morada.ts`) não desconta mais metade da altura do encaixe: o
