@@ -95,6 +95,14 @@ export interface PythonResolverOptions {
 }
 export interface PythonBindingResolver {
   (value: PythonNode, binding: PythonBlockBinding | undefined): boolean
+  /** Lexical declaration only, even when dynamic calls disable visual codecs. Never runtime
+   * authority: used to diagnose reserved imports without confusing a child's own method. */
+  declaredReference(
+    nameNode: PythonNode,
+  ):
+    | Readonly<{ kind: 'unbound' | 'local' }>
+    | Readonly<{ kind: 'import'; module: string; member?: string }>
+    | null
   /** True when this Name refers to the given imported module at its position. */
   isModule(nameNode: PythonNode, module: string): boolean
   /** Built-in collection kind proven for this Name (assigned only from that kind of value). */
@@ -1398,6 +1406,26 @@ export function pythonBindingResolver(
     if (binding.builtin) return officialModules.has(binding.builtin) && builtins.has(binding.root)
     return !binding.module
   }) as PythonBindingResolver
+  resolver.declaredReference = (nameNode) => {
+    if (nameNode.kind !== 'Name' || typeof nameNode.fields.id !== 'string') return null
+    const key = nameNode.fields.id
+    let scope = scopes.get(nameNode)
+    if (!scope) return null
+    while (scope) {
+      if (scope.globals?.has(key)) scope = moduleScope(scope)
+      const found = scope.bindings.get(key)
+      if (found)
+        return found.kind === 'module'
+          ? {
+              kind: 'import',
+              module: found.module,
+              ...(found.member ? { member: found.member } : {}),
+            }
+          : { kind: 'local' }
+      scope = scope.parent
+    }
+    return { kind: 'unbound' }
+  }
   resolver.isModule = (nameNode, module) => {
     const found = bindingAt(nameNode)
     return found?.kind === 'module' && !found.member && found.module === module

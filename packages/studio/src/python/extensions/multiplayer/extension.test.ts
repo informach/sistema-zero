@@ -45,7 +45,7 @@ const importingNamespace = moduleNode([
 
 describe('Multiplayer em projetos Python', () => {
   test('não é oferecido na loja de extensões Python', () => {
-    expect(PYTHON_EXTENSIONS.some((item) => item.id === 'multiplayer')).toBe(false)
+    expect(PYTHON_EXTENSIONS.map((item) => item.id)).not.toContain('multiplayer')
   })
 
   test('instalar exige um motor, a versão exata e a liberação da release (MP-22)', async () => {
