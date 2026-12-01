@@ -11,6 +11,7 @@ import {
   MoradaHouseSchema,
   moradaInstanceAllowed,
   moradaPieceAllowed,
+  moradaTrophyChangeProblems,
   reconcileMoradaHouse,
   validateMoradaHouse,
 } from '@sistemazero/core/morada'
@@ -110,7 +111,10 @@ export class MoradaHouseService {
     }
     const migrations = new Set([...(current.house.migrations ?? []), ...(house.migrations ?? [])])
     if (migrations.size) house.migrations = [...migrations]
-    const errors = validateMoradaHouse(house)
+    const errors = [
+      ...validateMoradaHouse(house),
+      ...moradaTrophyChangeProblems(current.house, house),
+    ]
     // A posse: troféu conquistado, peça comprada, ou peça que já estava na casa guardada (o
     // `owned` da leitura inclui as da casa: ninguém perde o que já pôs).
     const owned = new Set(current.owned)

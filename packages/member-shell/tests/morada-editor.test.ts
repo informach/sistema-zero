@@ -2,14 +2,27 @@ import { expect, test } from 'bun:test'
 import {
   createMoradaHouse,
   MORADA_CATALOG,
+  MORADA_TROPHY_SHELF,
+  type MoradaCatalog,
   type MoradaInstance,
   validateMoradaHouse,
 } from '@sistemazero/core/morada'
 import {
+  hiddenFromKidsShop,
+  matchesMoradaShopFilter,
+  moradaDropHint,
   moradaFitsRoom,
+  moradaHeightAdjustable,
   moradaSurfaceOptions,
+  nearestSmallMoradaPiece,
+  nextRoomGuideStep,
+  nextTrophyPlacement,
+  readRoomGuide,
   removeMoradaInstance,
   replaceMoradaRoom,
+  trophyTileState,
+  withMoradaHeight,
+  writeRoomGuide,
 } from '../src/components/cosmetics/room/morada-editor-model'
 
 test('reaplicar o quarto sobre a revisão atual preserva a construção fora dele', () => {
@@ -107,4 +120,176 @@ test('oferece o encaixe que cabe na orientação escolhida, conservando a rotaç
   expect(
     moradaSurfaceOptions(house, { ...child, rotation: 0 }).some((o) => o.slot.id === placed.slotId),
   ).toBe(false)
+})
+
+const p = (id: string) => {
+  const piece = MORADA_CATALOG.pieces[id]
+  if (!piece) throw new Error(id)
+  return piece
+}
+
+test('"Em cima…" dá um botão por móvel, no primeiro lugar livre, e aceita vários por nicho', () => {
+  const house = createMoradaHouse()
+  house.instances.push({
+    id: 'estante',
+    roomId: house.roomId,
+    pieceId: 'moveis/estantes/estante_nichos_8_azul',
+    position: [-2, 0, -2.5],
+    rotation: 0,
+  })
+  const child: MoradaInstance = {
+    id: 'bola',
+    roomId: house.roomId,
+    pieceId: 'moveis/plantas/planta_mini_cacto_flor',
+    position: [0, 0, 0],
+    rotation: 0,
+  }
+  house.instances.push(child)
+  const options = moradaSurfaceOptions(house, child).filter((o) => o.parent.id === 'estante')
+  expect(options).toHaveLength(1)
+  const placed = options[0]!.placement
+  expect(placed.valid).toBe(true)
+  expect(placed.instance.position[1]).toBeCloseTo(-p(child.pieceId).min[1])
+})
+
+test('o troféu: um de cada na casa, e vai direto para a vitrine quando cabe', () => {
+  const house = createMoradaHouse()
+  const trophy = 'trophy/trofeu-console'
+  expect(trophyTileState(house, trophy, false)).toBe('locked')
+  expect(trophyTileState(house, trophy, true)).toBe('available')
+  expect(trophyTileState(house, 'moveis/camas/cama_solteiro_classica_azul', true)).toBeNull()
+  expect(nextTrophyPlacement(house, trophy).kind).toBe('no-shelf')
+  house.instances.push({
+    id: 'vitrine',
+    roomId: house.roomId,
+    pieceId: MORADA_TROPHY_SHELF,
+    position: [-2, 0, -2.6],
+    rotation: 0,
+  })
+  // Com o troféu na metade do tamanho (como a arte nova), ele vai para a prateleira de baixo.
+  const half = p(trophy)
+  const small: MoradaCatalog = {
+    ...MORADA_CATALOG,
+    pieces: {
+      ...MORADA_CATALOG.pieces,
+      [trophy]: {
+        ...half,
+        size: half.size.map((v) => v / 2) as [number, number, number],
+        min: half.min.map((v) => v / 2) as [number, number, number],
+        max: half.max.map((v) => v / 2) as [number, number, number],
+      },
+    },
+  }
+  const spot = nextTrophyPlacement(house, trophy, small)
+  expect(spot.kind).toBe('shelf')
+  if (spot.kind === 'shelf') expect(spot.placement.instance.slotId).toBe('slot_prateleira_1')
+  house.instances.push({
+    id: 't',
+    roomId: 'outro',
+    pieceId: trophy,
+    position: [0, 0, 0],
+    rotation: 0,
+  })
+  expect(trophyTileState(house, trophy, true)).toBe('otherRoom')
+})
+
+test('só parede e teto mudam de altura, em passos de 10 cm, entre o chão e o alto', () => {
+  const house = createMoradaHouse()
+  const picture = 'moveis/quadros/quadro_mar_ilha'
+  expect(moradaHeightAdjustable(p(picture))).toBe(true)
+  expect(moradaHeightAdjustable(p('moveis/camas/cama_solteiro_classica_azul'))).toBe(false)
+  const instance: MoradaInstance = {
+    id: 'q',
+    roomId: house.roomId,
+    pieceId: picture,
+    position: [0, 1, -2.9],
+    rotation: 0,
+  }
+  const middle = (p(picture).min[1] + p(picture).max[1]) / 2
+  const center = withMoradaHeight(house, instance, 1.234).position[1] + middle
+  expect(Math.round(center * 10) / 10).toBeCloseTo(center)
+  expect(withMoradaHeight(house, instance, -5).position[1]).toBeCloseTo(-p(picture).min[1])
+  expect(withMoradaHeight(house, instance, 99).position[1] + p(picture).max[1]).toBeLessThanOrEqual(
+    3.01,
+  )
+})
+
+test('loja: filtros que a criança entende e miudeza fora, menos a dela', () => {
+  const cactus = p('moveis/plantas/planta_mini_cacto_flor')
+  const picture = p('moveis/quadros/quadro_mar_ilha')
+  const bed = p('moveis/camas/cama_solteiro_classica_azul')
+  expect(matchesMoradaShopFilter(cactus, 'em-cima')).toBe(true)
+  expect(matchesMoradaShopFilter(picture, 'parede')).toBe(true)
+  expect(matchesMoradaShopFilter(bed, 'grandes')).toBe(true)
+  expect(matchesMoradaShopFilter(cactus, 'grandes')).toBe(false)
+  const tiny = Object.values(MORADA_CATALOG.pieces).find((x) => Math.max(...x.size) < 0.05)!
+  const house = createMoradaHouse()
+  expect(hiddenFromKidsShop(tiny, house, new Set())).toBe(true)
+  expect(hiddenFromKidsShop(tiny, house, new Set([tiny.id]))).toBe(false)
+  house.instances.push({
+    id: 'm',
+    roomId: house.roomId,
+    pieceId: tiny.id,
+    position: [0, 0, 0],
+    rotation: 0,
+  })
+  expect(hiddenFromKidsShop(tiny, house, new Set())).toBe(false)
+  expect(hiddenFromKidsShop(cactus, house, new Set())).toBe(false)
+})
+
+test('tocar perto escolhe a peça pequena mais próxima dentro do raio', () => {
+  const points = [
+    { id: 'a', x: 100, y: 100 },
+    { id: 'b', x: 110, y: 104 },
+  ]
+  expect(nearestSmallMoradaPiece(points, { x: 112, y: 103 }, 16)).toBe('b')
+  expect(nearestSmallMoradaPiece(points, { x: 160, y: 160 }, 16)).toBeNull()
+})
+
+test('o guia da primeira vez: três passos, lembrados no aparelho, sem armazenamento não quebra', () => {
+  const store = new Map<string, string>()
+  const storage = {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+  }
+  expect(nextRoomGuideStep(readRoomGuide(storage))).toBe(1)
+  writeRoomGuide(storage, [1, 2])
+  expect(nextRoomGuideStep(readRoomGuide(storage))).toBe(3)
+  writeRoomGuide(storage, [1, 2, 3])
+  expect(nextRoomGuideStep(readRoomGuide(storage))).toBeNull()
+  const broken = {
+    getItem: () => {
+      throw new Error('bloqueado')
+    },
+  }
+  expect(readRoomGuide(broken)).toEqual([])
+})
+
+test('a frase junto da peça: em cima do móvel, solte para pôr, ou o motivo', () => {
+  const house = createMoradaHouse()
+  house.instances.push({
+    id: 'mesa',
+    roomId: house.roomId,
+    pieceId: 'moveis/mesas/escrivaninha_gaveteiro_azul',
+    position: [-2, 0, -2],
+    rotation: 0,
+  })
+  const ok = { instance: house.instances[0]!, valid: true }
+  expect(
+    moradaDropHint(
+      ok,
+      { kind: 'surface', parentId: 'mesa', slotId: 'slot_tampo', point: [0, 0] },
+      true,
+      MORADA_CATALOG,
+      house,
+    )?.text,
+  ).toContain('Solte em cima de escrivaninha')
+  expect(moradaDropHint(ok, { kind: 'floor', point: [0, 0] }, true)?.text).toBe('Solte para pôr')
+  expect(
+    moradaDropHint(
+      { ...ok, valid: false, reason: 'Ocupa o lugar de cama.' },
+      { kind: 'floor', point: [0, 0] },
+      false,
+    ),
+  ).toEqual({ text: 'Ocupa o lugar de cama.', tone: 'erro' })
 })

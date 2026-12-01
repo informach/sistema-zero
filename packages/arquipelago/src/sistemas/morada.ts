@@ -115,7 +115,10 @@ const add = (a: MoradaVector, b: MoradaVector): MoradaVector => [
   a[2] + b[2],
 ]
 
-/** A mesma origem do renderer: fundo do slot, depois a transformação do pai. */
+/**
+ * A mesma origem do renderer: a base do slot (o `center` do catálogo JÁ é a base; até 01/12/2026
+ * descontava-se metade da altura e a peça afundava no móvel), depois a transformação do pai.
+ */
 export function moradaTransform(
   house: MoradaHouse,
   instance: MoradaInstance,
@@ -127,7 +130,7 @@ export function moradaTransform(
       parent && catalog.pieces[parent.pieceId]?.slots.find((s) => s.id === instance.slotId)
     if (!parent || !slot) throw new Error(`Encaixe inválido: ${instance.id}`)
     const transform = moradaTransform(house, parent, catalog)
-    const center: MoradaVector = [slot.center[0], slot.center[1] - slot.size[1] / 2, slot.center[2]]
+    const center: MoradaVector = slot.center
     return {
       position: add(
         transform.position,

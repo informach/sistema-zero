@@ -44,12 +44,9 @@ export interface Leitura {
   /** A etapa do primeiro pedido (`null`: a geladeira já foi ganha). */
   pedido: PrimeiroPedido['etapa'] | null
   temGeladeira: boolean
+  /** A geladeira está na casa (a obra antiga ou a casa Morada, pela função `objeto:geladeira`). */
   geladeiraPosta: boolean
-  /** A obra da casa tem um cômodo além do quarto. */
-  comodoNovo: boolean
-  /** A obra da casa tem uma porta além da porta nova (para entrar no cômodo novo). */
-  portaNoComodo: boolean
-  /** O Construir está aberto na casa. */
+  /** O Construir está aberto na casa (o antigo ou o da casa Morada). */
   construindo: boolean
   menuAberto: boolean
   /** O interativo ao alcance (`alvo.id` da loja). */
@@ -98,8 +95,6 @@ export const IDS_DOS_PASSOS = [
   'colher',
   'escolha',
   'construir',
-  'parede',
-  'porta-do-comodo',
   'objetos',
   'pronto',
   'geladeira',
@@ -351,8 +346,7 @@ export const PASSOS: readonly Passo[] = [
   {
     id: 'escolha',
     capitulo: 6,
-    fala: () =>
-      'Chegou o projeto azul da geladeira. Ela precisa de um cômodo novo, fora do quarto.',
+    fala: () => 'Chegou o projeto azul da geladeira. Vamos pôr ela na sua casa?',
     feito: (l) => l.obra !== null,
     pular: (l) => l.geladeiraPosta,
     escolha: true,
@@ -368,36 +362,10 @@ export const PASSOS: readonly Passo[] = [
     anel: 'construir',
   },
   {
-    id: 'parede',
-    capitulo: 6,
-    // Na frente da porta nova fica a varanda (ocupada no lote): o cômodo vai encostado na casa.
-    fala: () => 'Escolha Parede e arraste no chão, encostado na casa, até fechar um cômodo.',
-    tarefa: {
-      rotulo: 'Fechar um cômodo',
-      teclas: { teclado: ['Parede'], toque: ['Parede'], controle: ['Parede'] },
-    },
-    feito: (l) => l.comodoNovo,
-    jaFeito: (l) => l.comodoNovo,
-    pular: semObraAgora,
-    anel: 'parede',
-  },
-  {
-    id: 'porta-do-comodo',
-    capitulo: 6,
-    fala: () => 'Agora escolha Porta e toque numa parede do cômodo, para dar para entrar.',
-    tarefa: {
-      rotulo: 'Pôr uma porta',
-      teclas: { teclado: ['Porta'], toque: ['Porta'], controle: ['Porta'] },
-    },
-    feito: (l) => l.portaNoComodo,
-    jaFeito: (l) => l.portaNoComodo,
-    pular: semObraAgora,
-    anel: 'porta',
-  },
-  {
     id: 'objetos',
     capitulo: 6,
-    fala: () => 'Agora escolha Objetos e toque dentro do cômodo para pôr a geladeira.',
+    // A casa Morada (01/12/2026): a geladeira entra em qualquer cômodo, sem fechar um cômodo novo.
+    fala: () => 'Agora escolha Objetos, escolha a geladeira e toque no chão da casa para pôr.',
     tarefa: {
       rotulo: 'Pôr a geladeira',
       teclas: { teclado: ['Objetos'], toque: ['Objetos'], controle: ['Objetos'] },
@@ -436,7 +404,7 @@ export const PASSOS: readonly Passo[] = [
 
 export const PASSO_FINAL = PASSOS.length - 1
 /** Onde a obra continua quando a criança escolheu "Depois" e abre o Construir mais tarde. */
-export const INICIO_DA_OBRA = PASSOS.findIndex((p) => p.id === 'parede')
+export const INICIO_DA_OBRA = PASSOS.findIndex((p) => p.id === 'objetos')
 export const PASSO_DA_GELADEIRA = PASSOS.findIndex((p) => p.id === 'geladeira')
 
 export function indiceDoPasso(id: IdDoPasso): number {
@@ -456,17 +424,12 @@ export function comoComeca(indice: number, l: Leitura): 'fala' | 'lembrete' {
 }
 
 /**
- * No meio da obra (Parede, Objetos) a criança fechou o Construir: o passo volta para "Escolha
+ * No meio da obra (Objetos) a criança fechou o Construir: o passo volta para "Escolha
  * Construir", para a fala nunca pedir uma ferramenta que não está na tela.
  */
 export function voltarAoConstruir(indice: number, l: Leitura): number {
   const id = PASSOS[indice]?.id
-  if (
-    (id === 'parede' || id === 'porta-do-comodo' || id === 'objetos') &&
-    !l.construindo &&
-    !l.geladeiraPosta
-  )
-    return indiceDoPasso('construir')
+  if (id === 'objetos' && !l.construindo && !l.geladeiraPosta) return indiceDoPasso('construir')
   return indice
 }
 
@@ -493,6 +456,8 @@ export function chaveDosPassos(publico: string, perfil: string): string {
   return `arquipelago:passos:${publico}:${perfil}`
 }
 
+const PASSOS_QUE_SAIRAM: readonly string[] = ['parede', 'porta-do-comodo']
+
 /** Lê a marca; o que estiver estranho conta como ausente. */
 export function lerMarca(texto: string | null): MarcaDosPassos | undefined {
   if (!texto) return undefined
@@ -501,10 +466,12 @@ export function lerMarca(texto: string | null): MarcaDosPassos | undefined {
     const situacoes: readonly string[] = ['andando', 'pulado', 'feito']
     const ids: readonly string[] = IDS_DOS_PASSOS
     if (typeof d.situacao !== 'string' || !situacoes.includes(d.situacao)) return undefined
-    if (typeof d.passo !== 'string' || !ids.includes(d.passo)) return undefined
+    // Os passos de fechar um cômodo e pôr a porta saíram (01/12/2026): quem parou neles segue na geladeira.
+    const passo = PASSOS_QUE_SAIRAM.includes(d.passo as string) ? 'objetos' : d.passo
+    if (typeof passo !== 'string' || !ids.includes(passo)) return undefined
     return {
       situacao: d.situacao as MarcaDosPassos['situacao'],
-      passo: d.passo as IdDoPasso,
+      passo: passo as IdDoPasso,
       ...(d.obraPendente ? { obraPendente: true } : {}),
     }
   } catch {
