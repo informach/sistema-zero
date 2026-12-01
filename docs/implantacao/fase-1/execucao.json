@@ -165,6 +165,13 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "staff_directory_test_type_qualification_fix",
+          "failedRun": 46652645544,
+          "findings": ".compozy/tasks/fase1-familias/reviews-031; 2 pending remote type confirmation",
+          "focused": "Auth SQL search1/7; directory gateway6/19 within11/35 with local worker source gateway",
+          "scope": "Explicitly validate expected cursor array element; fixture satisfies actual Core record contract instead of widening enum strings. No production behavior/contract relaxation or cast. SQL46652645819, interfaces46652645587 and SSH46652645470 passed for fbee; corrected type run pending. Worker lifecycle source WIP remains local, not part of isolated fix. P1-02/021001 open."
+        },
+        {
           "kind": "current_staff_recipient_directory_source_prepared",
           "authSql": "202pass/0fail/973asserts; new7/45",
           "authHttp": "136pass/0fail/530asserts; includes full-server private route registration",

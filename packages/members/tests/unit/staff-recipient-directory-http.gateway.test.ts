@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { sha256Hex } from '@sistemazero/core/security'
 import {
   canonicalStaffRecipientDirectorySnapshot,
+  type StaffRecipientDirectoryRecord,
   StaffRecipientDirectoryRequestSchema,
 } from '@sistemazero/core/staff'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
@@ -32,7 +33,7 @@ function fixture() {
           familyState: null,
         },
       },
-    ],
+    ] satisfies StaffRecipientDirectoryRecord[],
     page = { total: 1, nextCursor: null },
     value = {
       source: 'staff-recipient-directory-v1',

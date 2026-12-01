@@ -2,6 +2,18 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: correção da qualificação de tipos do diretório.**
+fbeeSQL46652645819/interfaces46652645587/SSH46652645470 aprovados; tipos
+46652645544 reprovam sófixtures: cursorarraypodeundefined noAuth(142660634844) e
+status/admissioninferidosstring noMembers(142660634944). Guard explícito+fixture
+satisfiescontratoreal, semcast/relaxarprodução. SQLfoco1/7 e gateways11/35 verdes;
+review0312pendentes atéGHTypesconfirmar. Publicarcorreçãoisolada semsrcWorkerWIP.
+WorkerSourceLifecycle está preparado LOCAL (Auth208/1009, HTTP137/536, Core/
+4gateways34/168), sempublicar/DI consumidor; seguir apósqualificação dofix.
+Authstagingd560 confirmadoSUCCESS97526526 em12:56UTC; ancestralidade7acstaff e
+5b16history verificada. Novodiretóriofbee ainda não está nesseSHAimplantado.
+P102/021001 abertos, WIPantigo preservado/P104nãoalterada.
+
 **P1-02 ativa: fonte atual de destinatários preparada.**
 Authstaff-recipient-directory tem DIreal/tokenconfig obrigatório, semBearer/
 x-auth/no-store; própria sessãoTEAM_ROLE/read atual, RRreadonly/janela2s até

@@ -373,8 +373,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         query: { kind: 'search', q: `${needle}%_`, after: null, limit: 1 },
       }),
       ordered = ids.slice(0, 2).sort()
+    const expectedCursor = ordered[0]
+    if (!expectedCursor) throw new Error('Primeiro perfil da fixture ausente.')
     expect(first.records.map((row) => row.profileId)).toEqual(ordered.slice(0, 1))
-    expect(first.page).toEqual({ total: 2, nextCursor: ordered[0] })
+    expect(first.page).toEqual({ total: 2, nextCursor: expectedCursor })
     const second = await repo.read({
       actor: staff.actor,
       query: {

@@ -71,3 +71,9 @@ Sem DDL ou alterações nas migrations Auth0044/Members0196. Antes de compor o
 consumidor, confirmar no Railway o SHA com este produtor em SUCCESS. Broadcasts,
 efeitos duráveis, licença/roteamento reais, remoção V2, UX e corte conjunto
 continuam necessários para encerrar a P1-02 e o achado021001.
+
+A checagem remota46652645544 de fbee44ca4 encontrou dois erros nas fixtures:
+cursor esperado potencialmente undefined no Auth e enums ampliadas para string
+no gateway Members. Review031 registra o guard explícito e satisfies com o
+contrato real. SQLfocado1/7 e gateway6/19 seguem aprovados; a correção de tipos
+será confirmada pelo próximo run do GitHub, sem presumir aprovação estática.
