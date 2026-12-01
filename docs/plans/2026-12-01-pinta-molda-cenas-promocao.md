@@ -1,0 +1,57 @@
+# Promoção de Pinta, bloco Molda e código das cenas
+
+Pedido autorizado em 01/12/2026: concluir e promover os itens 3, 4 e 15 do resumo do levantamento, correspondentes a SP05, SP06 e SP28. Executar nesta sessão, com acompanhamento no plano canônico. Cursos e conteúdo não serão importados, editados ou publicados por esta entrega.
+
+**Objetivo:** disponibilizar a colisão correta do Pinta, o percurso completo do bloco de aula Molda e os componentes de cenas/quizzes dos cursos, preservando integralmente a produção atual.
+
+**Arquitetura aprovada pelo pedido:** integrar somente os deltas funcionais selecionados sobre main `d726d4cd`. Core contém contratos/regras puros; Molda fornece documento e oficina isolada; Members valida/persiste rascunhos e entregas; Gateway conserva autorização; member-shell fornece BFF e player compartilhados; Admin autoriza e revisa o bloco. Cenas usam o motor e os componentes atuais. Nenhum caminho alternativo de salvamento será criado.
+
+**Tecnologias:** Bun 1.3.11, TypeScript, React, Next.js, Elysia, PostgreSQL/Drizzle, GitHub Actions e controlador canônico de produção Railway.
+
+**Fontes:** [levantamento](../qa/2026-11-30-staging-versus-producao.md), implementação selecionada da staging `644806e7f`, produção `d726d4cd`, contratos e instruções dos pacotes. Checkout isolado: `C:/Users/tocha/projects/sistema-zero-ct03`; branch `release/pinta-molda-cenas-20261201`.
+
+## Restrições
+
+- Toda instalação, geração Drizzle, build, typecheck, suíte e navegador pesado roda no GitHub; localmente somente Git, leitura, edição e consultas leves.
+- Não substituir a staging de Famílias e Escolas, nem promover sua oferta ou seus gates nesta candidata.
+- Preservar CT03, certificados, distribuição Python única, campanhas, dados/progresso e configuração existente.
+- Não tocar a aba original do Pinta com trabalho aberto.
+- Não editar migrations/snapshots/journals gerados manualmente. Gerar o próximo incremento sobre o histórico de main; não copiar a migration0179 da outra linha.
+- Nenhuma importação/publicação de curso, seed editorial ou alteração da Jornada nesta entrega. Os modelos referenciados pelo código podem acompanhar o bundle; cadastro e publicação ficam para outra tarefa.
+
+## Tarefa 1 — Pinta e integração do bloco Molda
+
+Arquivos: `packages/pinta/src/export/spriteHitbox{,.test}.ts`; `packages/molda/src/lesson/*`; `packages/core/src/{learning,creations}`; serviços/DTOs/repos/schema/testes de Members; configuração/testes do Gateway; componentes/lib/rotas de member-shell; editor/visor/tipos/testes do Admin; shims e mensagens de Kids/Comunidade; dependências e Dockerfiles necessários.
+
+- [ ] Aplicar o commit `3df2cb90b` e sua regressão do arredondamento sobre o Pinta atual.
+- [ ] Integrar os patches Molda `76f6c87ce`, `71542e817`, `1336eadb2`, `a3fc0c6b2`, `52d101474`, `423fc35eb`, `93c389220` e a correção de texto `39f60636f`, resolvendo conflitos com CT03 por semântica.
+- [ ] Conservar leitura/rascunho/entrega Pinta integrais; adicionar `lesson-molda`, impressão digital própria, isolamento perfil/bloco, confirmação do salvamento, conflito, recusa de versão/tetos e revisão somente leitura.
+- [ ] Gerar migration oficial no runner a partir do schema integrado; revisar que altera apenas os enums de bloco/criação exigidos pelo Molda.
+- [ ] Conferir dependências, lockfile, cópia do pacote puro no Dockerfile e gatilhos de imagem sem incluir Famílias.
+
+Provas remotas: `spriteHitbox.test.ts`; arquivos `molda-block`, `molda-lesson`, `molda-submission-routes`, `art-slots`, `submission-up-to-date`; testes de oficina/armazenamento Molda; HTTP/SQL Members completos e regressões CT03; tipos dos produtores/consumidores.
+
+## Tarefa 2 — Motor, cenas, quizzes e assets de código
+
+Arquivos: `packages/core/src/learning/scene/**`; componentes `scene-*`, `scene-livre/*`, `quiz-*-scene`, `prediction-quiz` e controller no member-shell; enum/contrato de quiz e formulário Admin; testes de cenas; registro/modelos derivados de Studio somente quando realmente referenciados por esse código.
+
+- [ ] Integrar as cenas de Meu Jeito e Poderes do Construtor na última revisão selecionada, preservando cenas/tipos existentes.
+- [ ] Conferir conexões do catálogo → schema → seleção de componente → controles/objetivos → avaliação/retomada.
+- [ ] Trazer somente assets/gerados de execução necessários, sem documentos de curso/manifests/editorial de autoria nem importadores/seed.
+- [ ] Corrigir lacunas concretas identificadas na revisão e reproduzi-las nos testes remotos pertinentes.
+
+Provas remotas: suíte Core de cenas/guias/perguntas; testes de renderização e controle do shell; validação de esquemas Admin/Members; navegador das novas cenas e regressões dos percursos Pinta/Molda → Estúdio. Inspecionar capturas produzidas no GitHub e preservar tema/responsividade da plataforma.
+
+## Tarefa 3 — Qualificação e promoção
+
+- [ ] Acrescentar workflow focado para esta branch, incluindo geração oficial de artefatos, testes direcionados, bancos descartáveis e capturas; nenhum comando de deploy no workflow de geração.
+- [ ] Obter provas focadas na fonte exata e corrigir falhas reais. Não enfraquecer testes, contratos, prazos ou guardas.
+- [ ] Conferir o delta contra main: somente as funcionalidades selecionadas e documentação; campanhas/CT03/certificados/configuração preservados e nenhuma escrita de curso.
+- [ ] Abrir PR para main e obter todos os grupos oficiais, plano de configuração e equivalência necessários ao controlador.
+- [ ] Integrar por merge commit; executar ondas canônicas de Gateway, Members/Auth e apps compatíveis, mantendo Admin depois do produtor.
+- [ ] Conferir fonte, SUCCESS/ready, retirada dos anteriores e aceite técnico publicado; testar com dados próprios isolados, preservar cursos e remover apenas artefatos próprios criados para QA após backup quando houver.
+- [ ] Atualizar este plano, inventário e recibo com SHAs, workflows, deployments, provas/limites e situação final; sincronizar a documentação no workspace compartilhado.
+
+## Critério de encerramento
+
+A criança consegue criar/editar um modelo do bloco, guardar, reabrir e enviar o mesmo conteúdo; o modelo entra no destino 3D admitido e a entrega permanece íntegra. O Pinta não exporta hitbox fora do quadro por arredondamento. O código novo das cenas/quizzes está disponível e qualificado, conservando os cursos publicados e sem liberar automaticamente conteúdo novo. Uma implantação saudável isoladamente não substitui esses aceites.
