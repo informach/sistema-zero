@@ -7,6 +7,7 @@ import { join } from 'node:path'
 const root = process.cwd()
 const policy = JSON.parse(readFileSync(join(root, 'docs/qa/scene-cleanup-20261201/usage-policy.json')))
 const retired = new Set(policy.removedScenes)
+const kept = new Set([...policy.manifestScenes, ...policy.protectedIds ?? []])
 const quiz = new Set(policy.removedQuizScenes)
 const report = []
 const files = []
@@ -14,10 +15,11 @@ function scan(dir) {
   for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
     const path = dir + '/' + entry.name
     if (entry.isDirectory()) scan(path)
-    else if (/\.tsx?$/.test(path) && !path.endsWith('.test.ts')) files.push(path)
+    else if (/\.tsx?$/.test(path)) files.push(path)
   }
 }
 scan('packages/core/src/learning/scene')
+scan('packages/core/tests/fixtures')
 scan('packages/member-shell/src/components/scene-livre')
 for (const name of readdirSync(join(root, 'packages/member-shell/src/components')))
   if (/^(scene-|experience-scene|exploration-stage|prediction-quiz|quiz-jardim)/.test(name) && /\.tsx?$/.test(name)) files.push('packages/member-shell/src/components/' + name)
@@ -63,6 +65,21 @@ for (const path of files) {
     return { code: text(n) }
   }
   function visit(n) {
+    if (ts.isCallExpression(n) && /(?:^|\.)test$|(?:^|\.)describe$/.test(text(n.expression)) && ts.isExpressionStatement(n.parent)) {
+      const title = n.arguments[0]
+      const byTitle = ts.isStringLiteral(title) && [...retired].some(id => title.text.startsWith(id + ':'))
+      const subjects = new Set()
+      function collect(c) {
+        if (ts.isPropertyAssignment(c) && text(c.name) === 'scene' && ts.isStringLiteral(c.initializer)) subjects.add(c.initializer.text)
+        if (ts.isCallExpression(c) && /^(rodar|openScene|initialScene|sceneModel|sceneReadout|sceneSituation|sceneGoals|scenePrediction|sceneCheckpoint|playsOut|isSceneAction)$/.test(text(c.expression)) && ts.isStringLiteral(c.arguments[0])) subjects.add(c.arguments[0].text)
+        ts.forEachChild(c, collect)
+      }
+      for (const arg of n.arguments.slice(1)) collect(arg)
+      if (byTitle || subjects.size > 0 && [...subjects].every(id => retired.has(id))) {
+        edit(n.parent, '', 'retired-scene-test')
+        return
+      }
+    }
     if (ts.isIfStatement(n)) {
       const result = expr(n.expression)
       if (result.value !== undefined) {
@@ -85,8 +102,12 @@ for (const path of files) {
     }
     if (ts.isObjectLiteralExpression(n)) {
       let parent = n.parent
-      while (ts.isParenthesizedExpression(parent) || ts.isAsExpression(parent) || ts.isSatisfiesExpression(parent)) parent = parent.parent
-      const typedSceneMap = ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
+      let typedSceneMap = false
+      while (ts.isParenthesizedExpression(parent) || ts.isAsExpression(parent) || ts.isSatisfiesExpression(parent)) {
+        if (parent.type && /\bSceneId\b/.test(text(parent.type))) typedSceneMap = true
+        parent = parent.parent
+      }
+      typedSceneMap ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
       if (typedSceneMap) {
         for (const prop of n.properties) {
           const id = prop.name && (ts.isStringLiteral(prop.name) || ts.isIdentifier(prop.name)) ? prop.name.text : undefined
@@ -97,6 +118,20 @@ for (const path of files) {
             edits.push({ start: prop.getStart(tree), end, replacement: '', kind: 'scene-map-entry' })
           }
         }
+      }
+    }
+    if (ts.isArrayLiteralExpression(n)) {
+      let parent = n.parent, typedScenes = false
+      while (ts.isParenthesizedExpression(parent) || ts.isAsExpression(parent) || ts.isSatisfiesExpression(parent)) {
+        if (parent.type && /\bSceneId\b/.test(text(parent.type))) typedScenes = true
+        parent = parent.parent
+      }
+      typedScenes ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
+      if (typedScenes) for (const element of n.elements) if (retired.has(string(element))) {
+        let end = element.end
+        while (/\s/.test(source[end] ?? '')) end++
+        if (source[end] === ',') end++
+        edits.push({ start: element.getStart(tree), end, replacement: '', kind: 'scene-array-entry' })
       }
     }
     if (ts.isLiteralTypeNode(n) && quiz.has(string(n.literal))) {
