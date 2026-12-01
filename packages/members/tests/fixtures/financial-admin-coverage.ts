@@ -1,5 +1,6 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import type { FinancialSourceSnapshot } from '@sistemazero/core/commerce'
+import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import {
   type EntitlementAdminActionRecord,
@@ -47,6 +48,7 @@ function fixture() {
       resolvedAt: day(1),
     },
   })
+  scope.snapshotHash = createHash('sha256').update(canonicalJson(item.snapshot)).digest('hex')
   const snapshot: FinancialSourceSnapshot = {
     version: 1,
     sourceVersion: 7,
@@ -112,6 +114,7 @@ function fixture() {
     scope,
     snapshot,
     actions,
+    row: () => ({ ...item.toSnapshot(), version }),
     act,
     capture,
     input: () => ({ snapshot, terms, scope, actions, asOf: day(30) }),

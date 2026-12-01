@@ -1,4 +1,5 @@
 import { EntitlementAdminActionScopeSchema } from './entitlement-admin-action'
+import { prepareEntitlementAdminContext } from './entitlement-admin-context'
 import {
   type AdminAuthorityWindow,
   type EntitlementAdminTimeline,
@@ -96,35 +97,61 @@ export function scopeLicensedCourseCaptures(
   const context = readCoverageContext(course, input)
   if (context.status === 'review') return { licensed: context, administrative: context }
   const administrative = administrativeCoverage(context.timeline)
+  return { licensed: applyLicensedCourseTimeline(course, context.timeline), administrative }
+}
+
+function applyLicensedCourseTimeline(
+  course: LicensedCourseCaptureCoverage,
+  timeline: Exclude<EntitlementAdminTimeline, { status: 'unresolved' }>,
+): EntitlementLicensedCourseAccessCoverage['licensed'] {
   if (
     course.review.length &&
     (course.periods.length === 0 ||
       course.review.some(({ reason }) => !isProviderFinancialCoverageReview(reason)))
   )
     return {
-      licensed: {
-        status: 'review',
-        reason: course.review.some(({ reason }) => reason === 'COURSE_POLICY_UNAVAILABLE')
-          ? 'course-access-policy-unavailable'
-          : 'course-captures-unresolved',
-      },
-      administrative,
+      status: 'review',
+      reason: course.review.some(({ reason }) => reason === 'COURSE_POLICY_UNAVAILABLE')
+        ? 'course-access-policy-unavailable'
+        : 'course-captures-unresolved',
     }
-  const periods = scopeOwnedCapturePeriods(course.periods, context.timeline)
+  const periods = scopeOwnedCapturePeriods(course.periods, timeline)
+  return periods.status === 'review'
+    ? periods
+    : {
+        status: 'resolved',
+        coverage: {
+          source: course.source,
+          sourceVersion: course.sourceVersion,
+          windows: periods.windows,
+          review: course.review,
+        },
+      }
+}
+
+/** One private audit interpretation for money, licensed course time and independent manual time. */
+export function scopePurchasedEntitlementCaptures(
+  financial: FinancialCaptureCoverage,
+  course: LicensedCourseCaptureCoverage,
+  input: { entitlement: unknown; actions: readonly unknown[]; asOf: string },
+) {
+  const context = prepareEntitlementAdminContext(input.entitlement, input.actions, input.asOf)
+  if (context.status !== 'resolved') return { status: 'review' as const, reason: context.reason }
+  if (
+    context.scope.sourceId !== financial.source.id ||
+    context.scope.sourceKind !==
+      (financial.source.kind === 'purchase' ? 'payment' : 'subscription') ||
+    course.source.kind !== financial.source.kind ||
+    course.source.id !== financial.source.id ||
+    course.sourceVersion !== financial.sourceVersion
+  )
+    return { status: 'review' as const, reason: 'source-binding-conflict' as const }
   return {
-    licensed:
-      periods.status === 'review'
-        ? periods
-        : {
-            status: 'resolved',
-            coverage: {
-              source: course.source,
-              sourceVersion: course.sourceVersion,
-              windows: periods.windows,
-              review: course.review,
-            },
-          },
-    administrative,
+    status: 'resolved' as const,
+    context,
+    financial: applyFinancialTimeline(financial, context.timeline),
+    licensed: applyLicensedCourseTimeline(course, context.timeline),
+    administrative: administrativeCoverage(context.timeline),
   }
 }
 

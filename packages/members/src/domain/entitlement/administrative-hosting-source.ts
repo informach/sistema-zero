@@ -1,35 +1,14 @@
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
-import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   type HostingBenefitsResolution,
   type HostingSource,
   LegacyHostingBenefitsMapSchema,
 } from '@sistemazero/core/multiplayer'
-import { z } from 'zod'
-import { ENTITLEMENT_SOURCE_KINDS, ENTITLEMENT_STATUSES } from './entitlement.status'
-import {
-  type EntitlementAdminTimeline,
-  normalizeEntitlementAdminTimeline,
-} from './entitlement-admin-timeline'
+import { prepareEntitlementAdminContext } from './entitlement-admin-context'
+import type { EntitlementAdminTimeline } from './entitlement-admin-timeline'
 import { readPurchasedHostingBenefits } from './hosting-snapshot-benefits'
 
-const storedDate = z
-  .date()
-  .refine((date) => date.getUTCFullYear() >= 100 && date.getUTCFullYear() <= 9999)
-  .transform((date) => date.toISOString())
-const contextSchema = z.object({
-  id: IdentityUuidSchema,
-  userId: IdentityUuidSchema,
-  productId: IdentityUuidSchema,
-  version: z.number().int().min(0).max(2147483647),
-  sourceKind: z.enum(ENTITLEMENT_SOURCE_KINDS),
-  sourceId: z.string().min(1).max(4096),
-  snapshot: z.record(z.string(), z.json()),
-  status: z.enum(ENTITLEMENT_STATUSES),
-  expiresAt: storedDate.nullable(),
-  revokedAt: storedDate.nullable(),
-})
 export type AdministrativeHostingSource =
   | { status: 'none' }
   | {
@@ -69,42 +48,14 @@ export async function normalizeAdministrativeHostingSource(
   asOf: string,
   approvedLegacyMap?: unknown,
 ): Promise<AdministrativeHostingSource> {
-  const context = contextSchema.safeParse(rawEntitlement)
-  if (!context.success) return { status: 'unresolved', reason: 'invalid-entitlement' }
-  const row = context.data,
-    snapshot = row.snapshot,
-    snapshotProduct = IdentityUuidSchema.safeParse(snapshot.productId)
-  if (!snapshotProduct.success || snapshotProduct.data !== row.productId)
-    return { status: 'unresolved', reason: 'snapshot-binding-conflict' }
-  const canonicalSnapshot = canonicalJson(snapshot)
-  if (new TextEncoder().encode(canonicalSnapshot).byteLength > 128 * 1024)
-    return { status: 'unresolved', reason: 'invalid-entitlement' }
-  const snapshotHash = hash(canonicalSnapshot)
-  const timeline = normalizeEntitlementAdminTimeline(
-    rawActions,
-    {
-      entitlementId: row.id,
-      ownerId: row.userId,
-      productId: row.productId,
-      sourceKind: row.sourceKind,
-      sourceId: row.sourceId,
-      snapshotHash,
-    },
-    asOf,
-  )
+  const prepared = prepareEntitlementAdminContext(rawEntitlement, rawActions, asOf)
+  if (prepared.status !== 'resolved') return prepared
+  const { row, scope, timeline } = prepared
   if (timeline.status === 'none') return timeline
-  if (timeline.status !== 'resolved')
-    return { status: 'unresolved', reason: 'authority-unresolved' }
+  const snapshot = row.snapshot,
+    snapshotHash = scope.snapshotHash
   const latest = timeline.actions.at(-1)
-  if (
-    !latest ||
-    latest.resultingVersion > row.version ||
-    (latest.resultingVersion === row.version &&
-      (latest.resultingStatus !== row.status ||
-        latest.resultingExpiresAt !== row.expiresAt ||
-        latest.resultingRevokedAt !== row.revokedAt))
-  )
-    return { status: 'unresolved', reason: 'current-state-conflict' }
+  if (!latest) return { status: 'unresolved', reason: 'authority-unresolved' }
   // Clone every input used after the first await, including an approved legacy decision.
   // Invalid maps remain invalid; explicit snapshot benefits still take precedence over them.
   const parsedMap = LegacyHostingBenefitsMapSchema.safeParse(approvedLegacyMap)
@@ -147,6 +98,7 @@ export async function normalizeAdministrativeHostingSource(
     timeline,
   }
 }
+
 function hash(canonical: string) {
   return createHash('sha256').update(canonical).digest('hex')
 }

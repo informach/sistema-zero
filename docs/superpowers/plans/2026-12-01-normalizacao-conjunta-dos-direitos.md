@@ -1,0 +1,13 @@
+# Normalização conjunta dos direitos financeiros
+
+Continuação dos itens 3/4 da cobertura, depois do armazenamento revisado. Concluir a composição e sua revisão antes dos leitores. Não publicar nem abrir o evento público.
+
+1. [x] Compartilhar a preparação do contexto administrativo: linha real, snapshot original, escopo, histórico completo e coerência da última ação com o estado persistido. Manter o comportamento do normalizador administrativo independente. Compor dinheiro estrito, licença com carência e extensão manual com uma interpretação da auditoria por matrícula, usando capturas da fonte já normalizadas e limitadas.
+2. [ ] Renomear a operação interna para descrever cursos e hospedagem. Reutilizar a leitura atual do contrato, das linhas e da auditoria. Preparar o conjunto de definições/propostas, conservar a incerteza negativa inexplicada e gravar todas as cabeças locais no mesmo commit. As definições licenciada e manual não dependem da existência de benefício de hospedagem.
+3. [ ] Alterar os dois chamadores produtivos e o contrato privado da unidade financeira para expor o efeito conjunto, sem manter um alias que esconda a escrita de cursos. Conservar a verificação final do lease monetário e o relógio original da fonte. A ação administrativa não renova evidência monetária.
+4. [ ] Ensaiar a composição em compras fixas e assinaturas com política original, carência ausente, lacunas, futuro, estorno, suspensão/restauração, extensão manual independente, versões concorrentes e exclusão. Conferir a atualização financeira com a nova projeção no mesmo commit e o rollback quando faltar qualquer parte. Medir limites da fonte inteira, não apenas de uma definição.
+5. [ ] Rever os casos derivados do Mural e os escritores que ainda conseguem inserir uma matrícula sem cabeça. A guard que exige projeção completa só será ativada quando todos os tipos reais estiverem contemplados. Conferir tipos, testes SQL/HTTP e atualizar os recibos e o plano principal.
+
+Regras de preservação: nunca usar o prazo final da linha como autorização manual; não reviver dinheiro anterior a uma suspensão; uma incerteza administrativa anterior não desaparece por troca isolada de status; dinheiro ou política em revisão não apagam uma extensão manual realmente auditada. A política de curso é a original do recibo. Os períodos de hospedagem continuam sem a carência comercial.
+
+Revisão do item 1: 161 testes de domínio, 90 SQL e 3.000 testes completos de Members passaram. Tipos completos de Members e dos testes de Multiplayer passaram. O contexto ficou em módulo neutro, sem carregar a resolução de benefícios de hospedagem nos cálculos de cursos. O normalizador produtivo ainda não usa a nova composição; essa ligação permanece no item 2.
