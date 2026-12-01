@@ -17,6 +17,8 @@ export interface ChallengeLifecycleCandidate {
   entitlementId: string
   accountId: string
   grantedAt: Date
+  /** Início comprovado do período atual; não substitui a data original da compra. */
+  accessStartedAt: Date
   expiresAt: Date
   courseRef: string
   /** O público do curso: escolhe os templates (`-adult`) e os links. */

@@ -1,5 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
-import { and, asc, eq, gt, inArray, isNull, sql } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm'
 import {
   CHALLENGE_COURSE_REFS,
   type ChallengeAudience,
@@ -13,6 +13,7 @@ import {
 } from '../../../domain/ports/challenge-lifecycle-repository.port'
 import { CHALLENGE_MASTER_KEY_FOR_ROW } from './challenge-master-key'
 import type { Database } from './db'
+import { entitlementAccessWindowAt } from './entitlement-access.predicate'
 import {
   courses,
   entitlementLifecycleMessagesSent,
@@ -42,18 +43,40 @@ export class DrizzleChallengeLifecycleRepository implements ChallengeLifecycleRe
   ) {}
 
   async listCandidates(now: Date, limit: number): Promise<ChallengeLifecycleCandidate[]> {
+    const access = this.db
+      .select({
+        startsAt: sql<Date>`access_window.starts_at`
+          .mapWith(entitlements.grantedAt)
+          .as('access_started_at'),
+        endsAt: sql<Date>`access_window.ends_at`
+          .mapWith(entitlements.expiresAt)
+          .as('access_ends_at'),
+      })
+      .from(sql`${entitlementAccessWindowAt(entitlements, now)} as access_window`)
+      .where(sql`access_window.status = 'active' and access_window.ends_at is not null`)
+      .as('current_challenge_access')
+    const accessEnds = sql`"current_challenge_access"."access_ends_at"`
+    // Onboarding compares access available now. A reserved future purchase must
+    // not suppress the current enrollment; renewal notices use resource continuity.
+    const strongerAccess = entitlementAccessWindowAt(
+      { id: sql`stronger.id`, userId: sql`stronger.user_id` },
+      now,
+    )
     const rows = await this.db
       .select({
         entitlementId: entitlements.id,
         accountId: entitlements.userId,
         grantedAt: entitlements.grantedAt,
+        accessStartedAt: sql<Date>`"current_challenge_access"."access_started_at"`.mapWith(
+          entitlements.grantedAt,
+        ),
         expiresAt: entitlements.expiresAt,
         courseRef: entitlements.courseRef,
       })
       .from(entitlements)
+      .innerJoinLateral(access, sql`true`)
       .where(
         and(
-          eq(entitlements.status, 'active'),
           eq(entitlements.sourceKind, 'payment'),
           isNull(entitlements.subscriptionId),
           eq(entitlements.accessType, 'course'),
@@ -62,32 +85,33 @@ export class DrizzleChallengeLifecycleRepository implements ChallengeLifecycleRe
           // Dias (os 30 dias de antes) ou meses (6 meses desde 27/11/2026): a cadência do Desafio
           // vale para qualquer prazo fixo.
           sql`${entitlements.snapshot} -> 'accessPolicy' ->> 'durationUnit' in ('days', 'months')`,
-          gt(entitlements.expiresAt, now),
+          // The receipt deadline is only the stable message/dedupe identity.
+          // Current activity and comparison with another grant come from proved windows.
+          isNotNull(entitlements.expiresAt),
           // A conclusão é o último aviso: quem já o recebeu não ocupa vaga do lote, senão as compras
           // novas (as dos avisos de 24h e 48h) ficam atrás das antigas quando o lote enche.
           sql`not exists (
             select 1
               from members.entitlement_lifecycle_messages_sent sent
              where sent.entitlement_id = ${entitlements.id}
-               and sent.expires_on = (${entitlements.expiresAt} at time zone 'UTC')::date
                and sent.message_kind = 'completed'
           )`,
           sql`not exists (
             select 1
               from members.entitlements stronger
+              cross join lateral ${strongerAccess} stronger_window
              where stronger.id <> ${entitlements.id}
                and stronger.user_id = ${entitlements.userId}
-               and stronger.status = 'active'
-               and (stronger.expires_at is null or stronger.expires_at > ${now.toISOString()}::timestamptz)
+               and stronger_window.status = 'active'
                and (
                  (stronger.access_type = 'course' and stronger.course_ref = ${entitlements.courseRef})
                  or stronger.access_type::text = ${CHALLENGE_MASTER_KEY_FOR_ROW}
                )
                and (
-                 stronger.expires_at is null
-                 or stronger.expires_at > ${entitlements.expiresAt}
+                 stronger_window.ends_at is null
+                 or stronger_window.ends_at > ${accessEnds}
                  or (
-                   stronger.expires_at = ${entitlements.expiresAt}
+                   stronger_window.ends_at = ${accessEnds}
                    and (
                      stronger.source_kind = 'subscription'
                      or stronger.access_type::text = ${CHALLENGE_MASTER_KEY_FOR_ROW}
@@ -98,7 +122,7 @@ export class DrizzleChallengeLifecycleRepository implements ChallengeLifecycleRe
           )`,
         ),
       )
-      .orderBy(asc(entitlements.expiresAt), asc(entitlements.id))
+      .orderBy(asc(accessEnds), asc(entitlements.id))
       .limit(limit)
 
     const candidates = rows.filter(
@@ -123,6 +147,7 @@ export class DrizzleChallengeLifecycleRepository implements ChallengeLifecycleRe
       entitlementId: string
       accountId: string
       grantedAt: Date
+      accessStartedAt: Date
       expiresAt: Date
       courseRef: string
     }>,
@@ -149,7 +174,14 @@ export class DrizzleChallengeLifecycleRepository implements ChallengeLifecycleRe
       .select({ id: lessons.id })
       .from(lessons)
       .innerJoin(modules, eq(modules.id, lessons.moduleId))
-      .where(and(eq(lessons.courseId, course.id), eq(lessons.isPublished, true)))
+      .where(
+        and(
+          eq(lessons.courseId, course.id),
+          eq(lessons.isPublished, true),
+          isNull(lessons.archivedAt),
+          isNull(modules.archivedAt),
+        ),
+      )
       .orderBy(asc(modules.sortOrder), asc(lessons.sortOrder), asc(lessons.id))
     const lessonIds = lessonRows.map((lesson) => lesson.id)
     if (lessonIds.length === 0) return []
@@ -304,7 +336,12 @@ export class DrizzleChallengeLifecycleRepository implements ChallengeLifecycleRe
     for (const row of sentRows) {
       if (!isBehaviorKind(row.messageKind)) continue
       const candidate = candidateById.get(row.entitlementId)
-      if (!candidate || row.expiresOn !== candidate.expiresAt.toISOString().slice(0, 10)) continue
+      if (!candidate) continue
+      if (
+        row.messageKind !== 'completed' &&
+        row.expiresOn !== candidate.expiresAt.toISOString().slice(0, 10)
+      )
+        continue
       const kinds = sentByEntitlement.get(row.entitlementId) ?? []
       kinds.push(row.messageKind)
       sentByEntitlement.set(row.entitlementId, kinds)

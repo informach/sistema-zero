@@ -158,12 +158,13 @@ export function desiredKind(
   activated: boolean | null,
   now: Date,
 ): ChallengeBehaviorMessageKind | null {
+  if (candidate.sentKinds.includes('completed')) return null
   if (candidate.completed) return 'completed'
   if (candidate.dayOneComplete) return 'day_one_complete'
   if (candidate.started) return null
   if (activated == null) return null
 
-  const ageMs = now.getTime() - candidate.grantedAt.getTime()
+  const ageMs = now.getTime() - candidate.accessStartedAt.getTime()
   if (activated && ageMs >= 2 * DAY_MS) return 'not_started'
   if (!activated && ageMs >= DAY_MS) return 'not_activated'
   return null

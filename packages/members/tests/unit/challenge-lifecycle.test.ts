@@ -24,6 +24,7 @@ function candidate(over: Partial<ChallengeLifecycleCandidate> = {}): ChallengeLi
     entitlementId: 'ent-1',
     accountId: 'account-1',
     grantedAt: new Date('2026-09-16T12:00:00Z'),
+    accessStartedAt: over.grantedAt ?? new Date('2026-09-16T12:00:00Z'),
     expiresAt: EXPIRES,
     courseRef: 'desafio-primeiro-jogo',
     audience: 'kids',
@@ -306,6 +307,23 @@ describe('SendChallengeLifecycleService no Desafio adulto', () => {
 })
 
 describe('desiredKind', () => {
+  test('o histórico de conclusão é terminal mesmo se o currículo ou o prazo mudar', () => {
+    expect(
+      desiredKind(
+        candidate({ completed: false, started: false, sentKinds: ['completed'] }),
+        true,
+        NOW,
+      ),
+    ).toBeNull()
+  })
+  test('uma compra antiga não antecipa os avisos de um período que acabou de começar', () => {
+    const item = candidate({
+      grantedAt: new Date(NOW.getTime() - 200 * 86_400_000),
+      accessStartedAt: new Date(NOW.getTime() - 12 * 3_600_000),
+    })
+    expect(desiredKind(item, false, NOW)).toBeNull()
+    expect(desiredKind(item, true, NOW)).toBeNull()
+  })
   test('não envia cobrança de começo depois que existe atividade', () => {
     expect(desiredKind(candidate({ started: true }), true, NOW)).toBeNull()
   })

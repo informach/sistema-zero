@@ -184,3 +184,20 @@ Verificação final deste trecho:
 - Tipos completos de Members e do grafo de testes Multiplayer: sem erros (`.cache/mp13-course-reminder-members-types.log`, `.cache/mp13-course-reminder-test-types.log`). Biome e diff sem erros nos sete arquivos TypeScript alterados.
 
 Este código usa a migration 0211 já revisada. Não há nova migration nem variável. O restante dos leitores de ciclo/renovação/fim, o acervo histórico e a capacidade continuam pendentes; o consumidor financeiro público continua fechado. Não houve push ou deploy.
+
+## Ciclo comportamental do Desafio com prova corrente (01/12/2026)
+
+O candidato e cada alias de acesso mais forte usam janelas comprovadas no mesmo instante. Compra futura não substitui o onboarding atual, e metadados ativos de curso ou chave-mestra sem autoridade não escondem uma compra válida. O recibo conserva sua data e seu vencimento para histórico/deduplicação; `accessStartedAt` rege a cadência do período iniciado.
+
+A revisão reproduziu e corrigiu quatro defeitos: alias desconhecido ocultando compra válida, compra antecipada acionando lembrete de 24 horas cedo, currículo arquivado impedindo conclusão e extensão administrativa reabrindo o ciclo de uma matrícula já concluída. Conclusão enviada é terminal tanto na consulta quanto na regra de envio. Aulas e módulos arquivados não entram no progresso obrigatório. A posse perfil/conta e a chave de audiência continuam verificadas.
+
+A fixture do Desafio agora usa o schema canônico completo, compras originais e a normalização real. Não houve relaxamento de constraints para acomodar os testes antigos; timestamps e IDs obrigatórios ausentes foram corrigidos na fixture. O banco próprio está ligado ao passo DB do CI por `CHALLENGE_LIFECYCLE_TEST_DATABASE_URL`. A purga dos originais passa pelo serviço real.
+
+Evidência local:
+
+- 14 testes unitários passam, 28 asserções, após negativas reproduzidas nos logs `.cache/mp13-challenge-*-red.log`.
+- 7 cenários SQL passam, 25 asserções; rodada final conjunta com lembretes de curso: **11 passam, zero falhas, 55 asserções** (`.cache/mp13-behavior-readers-final-sql.log`).
+- Members completo: **3.068 passam, 866 pulados, zero falhas, 27.352 asserções**, 450 arquivos (`.cache/mp13-challenge-full-members.log`). A execução geral não qualifica os outros cenários de banco pulados.
+- Tipos completos de Members e dos testes Multiplayer passaram; Biome e diff sem erros nos arquivos alterados.
+
+Só o subitem comportamental do Desafio está concluído. Renovação, fim de acesso, dias extras, histórico e capacidade continuam pendentes. Não houve push, deploy ou uso de bancos de staging/produção. O consumidor financeiro público permanece fechado.
