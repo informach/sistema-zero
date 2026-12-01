@@ -104,7 +104,7 @@ async function seed() {
   for (const [lesson, course] of [
     [kidsLesson, kidsCourse],
     [adultLesson, adultCourse],
-  ]) {
+  ] as const) {
     const moduleId = randomUUID()
     await db()
       .insert(modules)

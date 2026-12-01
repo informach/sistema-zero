@@ -1243,6 +1243,75 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     )
   })
 
+  test('finalização V2 espera a conta antes da operação e concorre com replay da desvinculação', async () => {
+    const home = await household(),
+      f = await confirmedDetachment(home.principalId),
+      detached = await f.detachment.detach(f.command),
+      finalization = new DrizzleAdultRemovalFinalizationRepository(current().db, () => now),
+      command = {
+        purpose: 'adult_removal_finalize_v2' as const,
+        operationId: f.command.operationId,
+        target: f.command.target,
+        expectedPurposeHash: f.command.expectedPurposeHash,
+        peers: (['members', 'hub'] as const).map((namespace) =>
+          peerReceipt(
+            namespace,
+            f.command.operationId,
+            home.principalId,
+            f.command.expectedPurposeHash,
+          ),
+        ),
+      },
+      ready = Promise.withResolvers<number>(),
+      inspect = Promise.withResolvers<void>(),
+      observed = Promise.withResolvers<boolean>(),
+      release = Promise.withResolvers<void>(),
+      holder = current().sql.begin(async (tx) => {
+        // Mesma ordem real de withAdultAuthDetachmentTransaction.
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`profile:${home.principalId}`},0))`
+        await tx`select id from auth.users where id=${home.principalId}::uuid for update`
+        const [row] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+        if (!row) throw new Error('PID do bloqueio ausente.')
+        ready.resolve(row.pid)
+        await inspect.promise
+        const [lock] = await tx<
+          { available: boolean }[]
+        >`select pg_try_advisory_xact_lock(hashtextextended(${`adult-removal-operation:${f.command.operationId}`},0)) as available`
+        observed.resolve(lock?.available === true)
+        await release.promise
+      }),
+      holderPid = await ready.promise,
+      pending = finalization.finalize(command)
+    try {
+      let waiting = false
+      const deadline = performance.now() + 1000
+      while (!waiting && performance.now() < deadline) {
+        const [row] = await current().sql<{ waiting: boolean }[]>`select exists(
+          select 1 from pg_stat_activity where datname=current_database()
+          and ${holderPid}::int=any(pg_blocking_pids(pid))) as waiting`
+        waiting = row?.waiting === true
+        if (!waiting) await new Promise((resolve) => setTimeout(resolve, 5))
+      }
+      expect(waiting).toBe(true)
+      inspect.resolve()
+      expect(await observed.promise).toBe(true)
+    } finally {
+      inspect.resolve()
+      release.resolve()
+      await holder
+      await pending
+    }
+    const [detachmentReplay, finalizationReplay] = await Promise.all([
+      f.detachment.detach(f.command),
+      finalization.finalize(command),
+    ])
+    expect(detachmentReplay).toEqual(detached)
+    expect(finalizationReplay.state).toBe('finalized')
+    expect(
+      await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
+    ).toHaveLength(1)
+  })
+
   test('orquestrador da remoção V2 não finaliza com um par fora do ar e completa quando ele volta', async () => {
     const home = await household(),
       f = await confirmedDetachment(home.principalId),

@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Remoção adulta V2: corte operacional e ordem de locks
+
+ADULT_REMOVAL_V2_ENABLED é false por padrão; tokens/URLs não são autorização
+de ativação. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
+Não habilitar nem executar purga enquanto esses critérios estiverem abertos.
+Mitigação não é aceite. Finalizer usa profile:A→users FOR UPDATE→op, igual ao
+detachment; ACK anterior continua válido após login ausente. RED SQL de lock
+e GREEN3/21, review independente limpo; issue046004 resolvida somente.
+
 ## Sessão regular e finalidade de direitos
 
 JWT regular emitido com refresh leva `sid` igual ao ID real da família; rotação

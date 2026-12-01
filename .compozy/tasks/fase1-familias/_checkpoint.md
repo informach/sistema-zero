@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — integração adulta V2 revisada, execução não qualificada.**
+d76ecc37a publica a recuperação financeira c94a557fd e integra1f8a58afb/
+63663f979 com gate explícito default-off: credenciais não ativam remoção.
+Env15/27, RED do default anterior, sem produção/purga. Reviews046 tem cinco
+achados novos;004 agora corrigida (profile→users→op), RED de bloqueio real e
+GREEN3/21 com replays e perfil preservado, review independente limpo.
+001namespace,002escritores,003destinação e005fila continuam abertas.
+Corrigida também a fixture Members acusada no CIe194: par lesson/course
+agora é tupla imutável e não índices possivelmente undefined; tipos remotos
+ainda precisam confirmar o novo SHA. UI adulta recém-chegada exige review.
+
 **01/12 — recusa inicial e snapshot antes da cobrança, reviews045/003 e005.**
 Funnel0028 oficial adiciona initial_outcome e snapshot_invalid_at, com campos
 nullable sem inventar legado. Retry da assinatura recusada não cobra os avulsos;

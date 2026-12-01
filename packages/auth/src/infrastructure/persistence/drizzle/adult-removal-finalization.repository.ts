@@ -92,6 +92,16 @@ export class DrizzleAdultRemovalFinalizationRepository {
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`select set_config('lock_timeout','5000ms',true)`)
       await tx.execute(sql`select set_config('statement_timeout','30000ms',true)`)
+      // Mesma ordem do detachment e dos demais escritores da conta. O login
+      // pode já ter sumido no replay; a cerca advisory continua existindo.
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${accountId}`},0))`,
+      )
+      const [target] = await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.id, accountId))
+        .for('update')
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`adult-removal-operation:${command.operationId}`},0))`,
       )
@@ -125,11 +135,6 @@ export class DrizzleAdultRemovalFinalizationRepository {
           adultRemovalPeerReceiptHash(peer) !== peer.receiptHash
         )
           throw new AdultRemovalCaseConflictError()
-      const [target] = await tx
-        .select({ id: users.id })
-        .from(users)
-        .where(eq(users.id, accountId))
-        .for('update')
       if (!target) throw new AdultAuthDetachmentReviewRequiredError()
       // O encerramento precisa continuar valendo: nada de principal ou guarda reaberta.
       const [reopened] = await tx.execute<{ present: boolean }>(sql`select exists(
