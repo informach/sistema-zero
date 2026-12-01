@@ -46,6 +46,11 @@
           }
         },
         {
+          "name": "Aplicar correções qualificadas da conciliação",
+          "run": "git apply ../operator/ops/parity-qualification/postmerge.patch\ngit add -A",
+          "working-directory": "code"
+        },
+        {
           "run": "bun install --frozen-lockfile",
           "working-directory": "code"
         },
@@ -85,6 +90,11 @@
           "with": {
             "node-version": "24"
           }
+        },
+        {
+          "name": "Aplicar correções qualificadas da conciliação",
+          "run": "git apply ../operator/ops/parity-qualification/postmerge.patch\ngit add -A",
+          "working-directory": "code"
         },
         {
           "run": "bun install --frozen-lockfile",
