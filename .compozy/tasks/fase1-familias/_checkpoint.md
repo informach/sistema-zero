@@ -2,6 +2,13 @@
 
 ## Diretriz atual: execução sequencial
 
+**4ea7d21a3 corrige a preservação; plano real readonly confirmou0alterações.**
+CLI5.62.1+SDKinstaladopelolockfile.railway comoGitHub, wrappercanônico planstaging,
+árvorecf3a9d7ebb19dceaa49a043bf4b61da0a92e6be5, destructivefalse. Nenhumapply/
+patch/deploymanual/envwrite. RegistrarresumoJSON+docs epublicarfixisolado+evidência
+mantendoGatewayWIPfora. CIglobal continuaobrigatório; nãoequivale arollout.
+O erro inicialSDKausente foi resolvido com npmci--prefix.railway (semalterarlock).
+
 **7459f850f publicado; CIglobaled367 bloqueado no deploy por drift de configuração.**
 46530856511 concluiu código semfalhas e falhou antesapply/deploy: plano propôs
 variable.delete Members.STUDIO_GALLERY_STORAGE_BASE_URL/STUDIO_LESSON_MODEL_STORAGE_BASE_URL.

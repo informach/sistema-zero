@@ -17,6 +17,11 @@ sem definir valor, referência ou nova regra do aplicativo. A remoção eventual
 configuração histórica exige procedimento próprio. A proteção contra planos
 destrutivos permanece intacta. Seus10testes focados/57asserções e Biome passaram.
 
-O próximo passo é conferir o plano real readonly com CLI5.62.1 e árvore commitada,
-sem apply, configpatch, redeploy manual ou alteração de variáveis. O novo CI global
-continua obrigatório antes de qualquer alegação de implantação.
+O plano real readonly com CLI5.62.1 e árvore commitada
+cf3a9d7ebb19dceaa49a043bf4b61da0a92e6be5 confirmou **zero alterações**, sem
+destrutividade. Executado pelo wrapper canônico em4ea7d21a3 após instalar somente
+o SDK pelo lockfile existente em.railway, como faz a ação do GitHub. Nenhum
+typecheck/build local, apply, configpatch, redeploy manual ou alteração de variáveis.
+Resumo sem valores em evidencias/p1-02/railway-storage-preservation-plan.json;
+plano bruto somente no diretório externo de evidências. O novo CI global continua
+obrigatório antes de qualquer alegação de implantação.
