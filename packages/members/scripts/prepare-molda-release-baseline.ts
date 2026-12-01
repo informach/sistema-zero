@@ -16,7 +16,10 @@ const url = process.env.DATABASE_URL
 if (!url || process.env.GITHUB_ACTIONS !== 'true')
   throw Error('A preparação exige GitHub Actions e banco descartável explícito.')
 const parsed = new URL(url)
-if (!['localhost', '127.0.0.1'].includes(parsed.hostname) || parsed.pathname !== '/molda_release_test')
+if (
+  !['localhost', '127.0.0.1'].includes(parsed.hostname) ||
+  parsed.pathname !== '/molda_release_test'
+)
   throw Error('Banco fora do escopo descartável molda_release_test.')
 const source = resolve(import.meta.dir, '../src/infrastructure/persistence/drizzle/migrations')
 const journal = JSON.parse(readFileSync(resolve(source, 'meta/_journal.json'), 'utf8')) as {
@@ -38,9 +41,12 @@ try {
     )
     await migrate(drizzle(sql), { migrationsFolder: folder, migrationsTable: 'members_migrations' })
   }
-  const [last] = await sql`select hash, created_at from drizzle.members_migrations order by created_at desc limit 1`
+  const [last] =
+    await sql`select hash, created_at from drizzle.members_migrations order by created_at desc limit 1`
   if (Number(last?.created_at) !== baseline.at(-1)?.when) throw Error('Baseline incompleta.')
-  console.log(JSON.stringify({ baseline: baseline.at(-1)?.tag, migrationsApplied: baseline.length }))
+  console.log(
+    JSON.stringify({ baseline: baseline.at(-1)?.tag, migrationsApplied: baseline.length }),
+  )
 } finally {
   await sql.end({ timeout: 3 })
 }

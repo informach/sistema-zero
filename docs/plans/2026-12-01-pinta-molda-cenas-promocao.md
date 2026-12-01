@@ -72,3 +72,14 @@ Colisão do Pinta e oficina Molda aprovadas; Core3120/3121, integração Members
 A amostra de quatro bytes do teste de transporte não era um GLB2 e foi substituída por um contêiner GLB2 estrutural. O carregamento real continua na prova de navegador. O teste SQL expôs o agrupamento indevido de toda a história numa transação: a baseline descartável passa a ser preparada pelo migrador oficial uma release por vez, sem alterar qualquer migration/journal canônico ou gravar recibos fictícios. O incremento0178 usa o db:migrate normal.
 
 Members esgotou6GiB na composição acumulada Elysia. Adaptei somente a correção de composição já diagnosticada na staging:a3105d428, preservando40chamadas, mesma instância, ordem e argumentos. Sem casts, any, supressão ou aumento do heap. A nova prova compara o registro real de rotas/hooks antes/depois e mantém os testes HTTP. A repetição remota ainda é necessária; não há declaração de aprovação final.
+
+
+### Segunda rodada dirigida 7fb0556
+
+Os nove pacotes passaram em tipos (Core, Molda, Members, Admin, shell, Kids, Comunidade, Gateway e Studio). Os testes Core, Pinta, Molda, Members HTTP, shell, Admin e Gateway passaram; a prova de registro HTTP confirmou as mesmas rotas/hooks após a mudança de composição. A migração oficial0178 e sua reexecução idempotente passaram no banco completo descartável.
+
+Duas expectativas de caminho Python usavam sublinhado, mas o destino Raylib canônico conserva hífen; foram corrigidas para o caminho exato models/minha-peca.glb. As fixtures SQL antigas criam tabelas esparsas, portanto agora usam outro banco descartável; a verificação adicional do schema completo mantém FKs/índices reais, valida bloco/rascunho Molda e conserva a coluna do certificado. Nenhuma restrição de produção foi removida.
+
+O PR #309 está aberto como rascunho. O primeiro CI oficial apontou organização de imports/formatação; a correção foi produzida no GitHub e aplicada somente aos arquivos próprios. A qualificação de navegador permanece pendente.
+
+A fase operacional de configuração aplicou somente watchPatterns de Admin/Members, acrescentando /packages/molda/** conforme o plano46603066023. O API de configuração não inicia deploy para esse campo; a leitura posterior confirmou os mesmos deployments SUCCESS e nenhuma outra mudança de configuração/patch. O próximo plano do PR deve comprovar delta zero antes da promoção; os guards permanecem íntegros.

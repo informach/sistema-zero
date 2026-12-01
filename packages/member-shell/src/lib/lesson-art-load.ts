@@ -1,8 +1,8 @@
 import type { PintaImageTargetLimits } from '@sistemazero/core/studio/pinta-image'
 import type { FetchLike } from './creations-cloud'
 import type { LessonArtImage, LessonArtModel, LessonArtSlot } from './lesson-art-slots'
-import { decodePintaLessonSeed, loadPintaLessonDelivery } from './pinta-lesson-document'
 import { moldaSceneWireToGlb } from './molda-lesson-glb'
+import { decodePintaLessonSeed, loadPintaLessonDelivery } from './pinta-lesson-document'
 
 import type { ArtSlotsView } from './types'
 

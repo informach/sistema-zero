@@ -398,3 +398,12 @@ A candidata CT01/CT02 89dc7eeae passou na qualificação 46340081045, com 160 ca
 Na CT03, a fonte 772d3432b tem serviço, bordas Members/BFF, rotas dos dois apps e gateway. Na rodada 46340549852 passaram oito casos de envio nativo, dez de regressão da galeria, 72 de BFF/configuração/HMAC e os 11 SQL. O formato do runner foi aplicado; a etapa de tipos Members falhou e seu diagnóstico precisa ser lido antes de qualificar a nova fonte. O produtor de rascunho completo está em implementação, ainda sem uso na interface. Autoria, recuperação completa, consumidores e retomada permanecem pendentes.
 
 Consulta de produção em 02:33 UTC: staged=null, deployments de Community/Kids, Members/Auth/Admin e campanhas inalterados; main permanece f45209fca. Não iniciar a origem CT04 antes de concluir a primeira onda. A sessão Kids ainda pede login; a aba original do Pinta continua preservada.
+
+
+### Promoção autorizada dos itens 3, 4 e 15 — 01/12/2026
+
+Escopo ativo: SP05 (hitbox Pinta), SP06 (bloco de aula Molda) e SP28 (motor/cenas/quizzes e modelos de execução), somente código. Plano de execução: [Pinta, Molda e cenas](2026-12-01-pinta-molda-cenas-promocao.md); PR [309](https://github.com/informach/sistema-zero/pull/309), sobre main d726d4cd, sem a frente concorrente de Famílias/Escolas. Nenhum curso ou conteúdo será importado, editado ou publicado; LG03/LG10 continuam ao final.
+
+A rodada dirigida7fb0556 aprovou os nove pacotes em tipos e os contratos HTTP/Core/shell/Admin/Pinta/Molda. Migração0178 e reexecução idempotente passaram no Postgres completo descartável. Ajustes em expectativas Python e separação das fixtures SQL seguem para repetição remota. Acrescentada prova de navegador das 13 cenas novas em390/1280px e interação completa da grade/troca de arma. CI integral e aceite de navegador ainda pendentes; nenhum deploy de aplicação iniciado.
+
+Fase operacional restrita: o plano46603066023 mostrou apenas dois acréscimos de watchPatterns; foram aplicados via configuração sem redeploy e verificados (Members7bfe4e1f, Admin524bd295, ambos SUCCESS, nenhuma outra configuração alterada). A próxima geração de plano deve comprovar delta zero. O guard canônico não foi alterado. Todos os processos pesados continuam exclusivamente no GitHub.

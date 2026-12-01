@@ -67,7 +67,7 @@ test.each([
   const asset = out.project.assets?.find((item) => item.id === 'lesson-art-minha-peca')
   expect(asset).toMatchObject({ kind: 'model3d', dataUrl: MODEL, source: 'lesson-art' })
   if (isPythonProject(out.project)) {
-    expect(asset?.proPath?.endsWith('models/minha_peca.glb')).toBe(true)
+    expect(asset?.proPath).toBe('models/minha-peca.glb')
     const snapshot = await preparePythonExecutionSnapshot(out.project)
     expect(snapshot.files.find((file) => file.path === asset?.proPath)?.bytes).toEqual(
       Uint8Array.from(Buffer.from(MODEL.split(',')[1]!, 'base64')),
