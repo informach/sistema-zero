@@ -1,0 +1,583 @@
+'use client'
+
+import type {
+  GuardedProfileSummary,
+  ProfileGuardianPermission,
+} from '@sistemazero/core/family-identity'
+import {
+  GuardianInvitationIssuedSchema,
+  type GuardianManagementView,
+  GuardianManagementViewSchema,
+  IssueGuardianInvitationSchema,
+} from '@sistemazero/core/family-identity/guardian-management'
+import { Button } from '@sistemazero/ui/button'
+import { ConfirmDialog } from '@sistemazero/ui/confirm-dialog'
+import { Input } from '@sistemazero/ui/input'
+import { Check, Clock, Copy, Link2, RefreshCw, ShieldCheck, UserRoundMinus } from 'lucide-react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { apiGet, apiSend } from '@/lib/api'
+import { guardianInvitationLink } from '@/lib/guardian-invitation-link'
+import {
+  ParentSection,
+  PRIMARY_ACTION,
+  SECONDARY_ACTION,
+  StatusChip,
+} from '../_components/parent-ui'
+import {
+  GuardianFeedback,
+  guardianErrorCode,
+  PERMISSION_LABELS,
+  PermissionList,
+} from './guardian-ui'
+
+type Invitation = GuardianManagementView['invitations'][number]
+type Guardian = GuardianManagementView['guardians'][number]
+type Confirmation =
+  | { kind: 'guardian'; row: Guardian; requestId: string }
+  | { kind: 'invitation'; row: Invitation; requestId: string }
+type Issue = ReturnType<typeof IssueGuardianInvitationSchema.parse>
+function defaultPermissions(profile: GuardedProfileSummary): ProfileGuardianPermission[] {
+  return profile.guardian.permissions.includes('read_progress') ? ['read_progress'] : []
+}
+const date = (value: string) =>
+  new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(
+    new Date(value),
+  )
+
+/** The principal manages this child only. A companion's permissions do not imply billing powers. */
+export function GuardianManagementPanel({
+  profile,
+  userId,
+}: {
+  profile: GuardedProfileSummary
+  userId: string
+}) {
+  const [directory, setDirectory] = useState<GuardianManagementView | null>(null),
+    [loading, setLoading] = useState(true),
+    [error, setError] = useState<string | null>(null),
+    [working, setWorking] = useState(false),
+    [notice, setNotice] = useState<string | null>(null),
+    [email, setEmail] = useState(''),
+    [permissions, setPermissions] = useState<ProfileGuardianPermission[]>(() =>
+      defaultPermissions(profile),
+    ),
+    [replacement, setReplacement] = useState<Invitation | null>(null),
+    [pending, setPending] = useState<Issue | null>(null),
+    [delivery, setDelivery] = useState<string | null>(null),
+    [copied, setCopied] = useState(false),
+    [confirmation, setConfirmation] = useState<Confirmation | null>(null),
+    mounted = useRef(true),
+    formId = useId(),
+    canManage =
+      profile.guardian.role === 'principal' &&
+      profile.guardian.permissions.includes('manage_consents'),
+    loginHref = `/login/responsavel?next=${encodeURIComponent(`/pais/responsaveis?perfil=${profile.profileId}`)}`
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
+  const read = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true)
+      setError(null)
+      setDirectory(null)
+      try {
+        const value = GuardianManagementViewSchema.parse(
+          await apiGet<unknown>(`/api/parents/children/${profile.profileId}/guardians`, undefined, {
+            signal,
+          }),
+        )
+        if (value.profileId !== profile.profileId) throw new Error('Unexpected profile')
+        if (mounted.current && !signal?.aborted) setDirectory(value)
+      } catch (cause) {
+        if (mounted.current && !signal?.aborted) setError(guardianErrorCode(cause))
+      } finally {
+        if (mounted.current && !signal?.aborted) setLoading(false)
+      }
+    },
+    [profile.profileId],
+  )
+  useEffect(() => {
+    if (!canManage) {
+      setLoading(false)
+      return
+    }
+    const controller = new AbortController()
+    void read(controller.signal)
+    return () => controller.abort()
+  }, [canManage, read])
+
+  async function loadMore(kind: 'guardians' | 'invitations') {
+    if (!directory || working) return
+    const cursor =
+      kind === 'guardians' ? directory.guardiansNextCursor : directory.invitationsNextCursor
+    if (!cursor) return
+    setWorking(true)
+    setError(null)
+    try {
+      const query = new URLSearchParams({
+          [kind === 'guardians' ? 'guardiansAfter' : 'invitationsAfter']: cursor,
+        }),
+        next = GuardianManagementViewSchema.parse(
+          await apiGet<unknown>(`/api/parents/children/${profile.profileId}/guardians?${query}`),
+        )
+      if (next.profileId !== profile.profileId) throw new Error('Unexpected profile')
+      if (mounted.current)
+        setDirectory((previous) =>
+          previous
+            ? {
+                ...previous,
+                ...(kind === 'guardians'
+                  ? {
+                      guardians: [...previous.guardians, ...next.guardians],
+                      guardiansNextCursor: next.guardiansNextCursor,
+                    }
+                  : {
+                      invitations: [...previous.invitations, ...next.invitations],
+                      invitationsNextCursor: next.invitationsNextCursor,
+                    }),
+              }
+            : null,
+        )
+    } catch (cause) {
+      if (mounted.current) {
+        setDirectory(null)
+        setError(guardianErrorCode(cause))
+      }
+    } finally {
+      if (mounted.current) setWorking(false)
+    }
+  }
+  function updateEmail(value: string) {
+    setEmail(value)
+    setPending(null)
+  }
+  function togglePermission(permission: ProfileGuardianPermission, checked: boolean) {
+    setPermissions((previous) =>
+      checked ? [...previous, permission] : previous.filter((value) => value !== permission),
+    )
+    setPending(null)
+  }
+  async function issue(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (working || !directory) return
+    const parsed = IssueGuardianInvitationSchema.safeParse(
+      pending ?? {
+        profileId: profile.profileId,
+        recipientEmail: email,
+        permissions,
+        requestId: crypto.randomUUID(),
+        replaces: replacement
+          ? { invitationId: replacement.id, expectedVersion: replacement.version }
+          : null,
+      },
+    )
+    if (!parsed.success) {
+      setError('VALIDATION_ERROR')
+      return
+    }
+    const command = parsed.data
+    setPending(command)
+    setWorking(true)
+    setError(null)
+    setNotice(null)
+    setDelivery(null)
+    try {
+      const result = GuardianInvitationIssuedSchema.parse(
+        await apiSend<unknown>('/api/parents/guardian-invitations', 'POST', command),
+      )
+      if (!mounted.current) return
+      if (result.delivery) {
+        setDelivery(guardianInvitationLink(window.location.origin, result.delivery.token))
+        setCopied(false)
+      } else
+        setNotice(
+          'O convite já foi criado. O link só aparece na primeira entrega. Se não o copiou, gere um novo link na lista de convites.',
+        )
+      setPending(null)
+      setReplacement(null)
+      setEmail('')
+      setPermissions(defaultPermissions(profile))
+      await read()
+    } catch (cause) {
+      if (mounted.current) setError(guardianErrorCode(cause))
+    } finally {
+      if (mounted.current) setWorking(false)
+    }
+  }
+  async function confirm() {
+    if (!confirmation || working) return
+    const command = confirmation
+    setWorking(true)
+    setError(null)
+    try {
+      if (command.kind === 'guardian')
+        await apiSend(
+          `/api/parents/children/${profile.profileId}/guardians/${command.row.userId}`,
+          'DELETE',
+          { expectedVersion: command.row.authorizationVersion, requestId: command.requestId },
+        )
+      else
+        await apiSend(`/api/parents/guardian-invitations/${command.row.id}/withdraw`, 'POST', {
+          expectedVersion: command.row.version,
+          requestId: command.requestId,
+        })
+      if (!mounted.current) return
+      setConfirmation(null)
+      setDelivery(null)
+      setNotice(
+        command.kind === 'guardian'
+          ? 'O vínculo deste responsável foi encerrado. O perfil e o histórico da criança continuam preservados.'
+          : 'O convite foi retirado. O link anterior não permite aceitar o acesso.',
+      )
+      await read()
+    } catch (cause) {
+      if (!mounted.current) return
+      const code = guardianErrorCode(cause)
+      if (code === 'GUARDIAN_VERSION_CONFLICT') {
+        setConfirmation(null)
+        await read()
+      }
+      setError(code)
+    } finally {
+      if (mounted.current) setWorking(false)
+    }
+  }
+  async function copy() {
+    if (!delivery) return
+    try {
+      await navigator.clipboard.writeText(delivery)
+      setCopied(true)
+    } catch {
+      setNotice('Selecione o link abaixo e use a opção Copiar do seu aparelho.')
+    }
+  }
+  if (!canManage)
+    return (
+      <div className="kids-carta space-y-4 p-5 sm:p-6">
+        <div className="flex items-center gap-3">
+          <ShieldCheck className="size-6 text-primary" aria-hidden="true" />
+          <h2 className="sz-display text-xl">Seu acesso a {profile.label}</h2>
+        </div>
+        <p className="text-sm text-muted-foreground">
+          Estas são as permissões que você recebeu para acompanhar esta criança.
+        </p>
+        <PermissionList permissions={profile.guardian.permissions} />
+        <p className="text-sm text-muted-foreground">
+          Convidar ou retirar outros responsáveis é uma ação do responsável principal. Este vínculo
+          não transfere a administração financeira da família.
+        </p>
+      </div>
+    )
+  return (
+    <div className="space-y-7" aria-busy={working || loading}>
+      <GuardianFeedback code={error} loginHref={loginHref} />
+      {notice ? (
+        <p role="status" className="rounded-2xl bg-(--band-amarelo) p-4 text-sm">
+          {notice}
+        </p>
+      ) : null}
+      {delivery ? (
+        <div className="kids-carta space-y-3 border-primary/30 p-5 sm:p-6">
+          <div className="flex items-center gap-2">
+            <Link2 className="size-5 text-primary" aria-hidden="true" />
+            <h2 className="sz-display text-xl">Seu convite está pronto</h2>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Copie e envie para a pessoa convidada. Ela precisa entrar ou criar a conta com o email
+            indicado. Este link só é exibido nesta entrega.
+          </p>
+          <label className="block text-sm font-semibold" htmlFor={`${formId}-link`}>
+            Link privado do convite
+          </label>
+          <div className="flex flex-wrap gap-3">
+            <Input
+              id={`${formId}-link`}
+              value={delivery}
+              readOnly
+              onFocus={(event) => event.currentTarget.select()}
+              className="min-w-0 flex-1"
+              data-sentry-mask
+            />
+            <Button type="button" className={SECONDARY_ACTION} onClick={() => void copy()}>
+              <Copy className="size-4" aria-hidden="true" />
+              {copied ? 'Copiado' : 'Copiar link'}
+            </Button>
+          </div>
+        </div>
+      ) : null}
+      <ParentSection
+        title={`Quem acompanha ${profile.label}`}
+        action={
+          <Button
+            type="button"
+            className={SECONDARY_ACTION}
+            disabled={working || loading}
+            onClick={() => void read()}
+          >
+            <RefreshCw className="size-4" aria-hidden="true" />
+            Atualizar
+          </Button>
+        }
+      >
+        {loading ? (
+          <p role="status" className="kids-carta p-6 text-muted-foreground">
+            Conferindo os responsáveis…
+          </p>
+        ) : !directory ? (
+          <div className="kids-carta space-y-3 p-6">
+            <p>Não foi possível conferir os vínculos atuais.</p>
+            <Button type="button" className={SECONDARY_ACTION} onClick={() => void read()}>
+              Tentar novamente
+            </Button>
+          </div>
+        ) : (
+          <>
+            <ul className="space-y-3">
+              {directory.guardians.map((guardian) => (
+                <li
+                  key={guardian.userId}
+                  className="kids-carta flex flex-wrap items-start justify-between gap-4 p-5"
+                >
+                  <div className="min-w-0 flex-1 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-bold">
+                        {guardian.label}
+                        {guardian.userId === userId ? ' (você)' : ''}
+                      </h3>
+                      <StatusChip
+                        tone={guardian.current ? 'ok' : 'neutral'}
+                        icon={guardian.current ? Check : Clock}
+                      >
+                        {guardian.current
+                          ? 'Acesso atual'
+                          : guardian.state === 'revoked'
+                            ? 'Vínculo encerrado'
+                            : 'Sem acesso atual'}
+                      </StatusChip>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      {guardian.role === 'principal'
+                        ? 'Responsável principal'
+                        : 'Responsável convidado'}
+                    </p>
+                    <PermissionList permissions={guardian.permissions} />
+                  </div>
+                  {guardian.role === 'companion' && guardian.state !== 'revoked' ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={working}
+                      onClick={() =>
+                        setConfirmation({
+                          kind: 'guardian',
+                          row: guardian,
+                          requestId: crypto.randomUUID(),
+                        })
+                      }
+                    >
+                      <UserRoundMinus className="mr-2 size-4" aria-hidden="true" />
+                      Encerrar vínculo
+                    </Button>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+            {directory.guardiansNextCursor ? (
+              <Button
+                type="button"
+                className={SECONDARY_ACTION}
+                disabled={working}
+                onClick={() => void loadMore('guardians')}
+              >
+                Ver mais responsáveis
+              </Button>
+            ) : null}
+          </>
+        )}
+      </ParentSection>
+      <ParentSection title={replacement ? 'Gerar um novo link' : 'Convidar um responsável'}>
+        <form className="kids-carta space-y-5 p-5 sm:p-6" onSubmit={(event) => void issue(event)}>
+          <fieldset disabled={working || !directory} className="space-y-5">
+            {replacement ? (
+              <p className="rounded-xl bg-(--band-amarelo) p-3 text-sm">
+                O novo convite substitui o link anterior de {replacement.recipientEmail}. As
+                permissões serão as selecionadas abaixo.
+              </p>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Escolha quem pode acompanhar esta criança e o que essa pessoa poderá fazer.
+              </p>
+            )}
+            <div className="space-y-2">
+              <label className="text-sm font-semibold" htmlFor={`${formId}-email`}>
+                Email da pessoa convidada
+              </label>
+              <Input
+                id={`${formId}-email`}
+                type="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+                value={email}
+                onChange={(event) => updateEmail(event.target.value)}
+              />
+            </div>
+            <fieldset className="space-y-3">
+              <legend className="mb-3 text-sm font-semibold">Permissões para esta criança</legend>
+              {profile.guardian.permissions.map((permission) => (
+                <label
+                  key={permission}
+                  className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-border p-3 text-sm"
+                >
+                  <input
+                    type="checkbox"
+                    className="size-4 shrink-0 accent-primary"
+                    checked={permissions.includes(permission)}
+                    onChange={(event) => togglePermission(permission, event.target.checked)}
+                  />
+                  {PERMISSION_LABELS[permission]}
+                </label>
+              ))}
+            </fieldset>
+            <p className="text-sm text-muted-foreground">
+              O convite não transfere a gestão financeira, não compra um plano e não cria outro
+              perfil para a criança.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button type="submit" className={PRIMARY_ACTION} disabled={permissions.length === 0}>
+                {working
+                  ? 'Preparando…'
+                  : replacement
+                    ? 'Gerar novo link'
+                    : pending
+                      ? 'Tentar a mesma solicitação'
+                      : 'Criar convite'}
+              </Button>
+              {replacement ? (
+                <Button
+                  type="button"
+                  className={SECONDARY_ACTION}
+                  onClick={() => {
+                    setReplacement(null)
+                    setPending(null)
+                    setEmail('')
+                    setPermissions(defaultPermissions(profile))
+                  }}
+                >
+                  Cancelar substituição
+                </Button>
+              ) : null}
+            </div>
+          </fieldset>
+        </form>
+      </ParentSection>
+      {directory ? (
+        <ParentSection title="Convites desta criança">
+          <ul className="space-y-3">
+            {directory.invitations.length === 0 ? (
+              <li className="kids-carta p-5 text-sm text-muted-foreground">
+                Nenhum convite criado para esta criança.
+              </li>
+            ) : (
+              directory.invitations.map((invitation) => (
+                <li key={invitation.id} className="kids-carta space-y-3 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="min-w-0 break-all font-semibold">{invitation.recipientEmail}</p>
+                    <StatusChip
+                      tone={invitation.state === 'pending' ? 'attention' : 'neutral'}
+                      icon={invitation.state === 'accepted' ? Check : Clock}
+                    >
+                      {
+                        {
+                          pending: 'Aguardando aceite',
+                          accepted: 'Aceito',
+                          withdrawn: 'Retirado',
+                          expired: 'Expirado',
+                        }[invitation.state]
+                      }
+                    </StatusChip>
+                  </div>
+                  <PermissionList permissions={invitation.permissions} />
+                  <p className="text-xs text-muted-foreground">
+                    Validade do convite: {date(invitation.expiresAt)}
+                  </p>
+                  {invitation.state === 'pending' || invitation.state === 'expired' ? (
+                    <div className="flex flex-wrap gap-3">
+                      <Button
+                        type="button"
+                        className={SECONDARY_ACTION}
+                        disabled={working}
+                        onClick={() => {
+                          setReplacement(invitation)
+                          setEmail(invitation.recipientEmail)
+                          setPermissions(
+                            invitation.permissions.filter((permission) =>
+                              profile.guardian.permissions.includes(permission),
+                            ),
+                          )
+                          setPending(null)
+                          setDelivery(null)
+                          document.getElementById(`${formId}-email`)?.focus()
+                        }}
+                      >
+                        Gerar novo link
+                      </Button>
+                      {invitation.state === 'pending' ? (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={working}
+                          onClick={() =>
+                            setConfirmation({
+                              kind: 'invitation',
+                              row: invitation,
+                              requestId: crypto.randomUUID(),
+                            })
+                          }
+                        >
+                          Retirar convite
+                        </Button>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </li>
+              ))
+            )}
+          </ul>
+          {directory.invitationsNextCursor ? (
+            <Button
+              type="button"
+              className={SECONDARY_ACTION}
+              disabled={working}
+              onClick={() => void loadMore('invitations')}
+            >
+              Ver mais convites
+            </Button>
+          ) : null}
+        </ParentSection>
+      ) : null}
+      <ConfirmDialog
+        open={confirmation !== null}
+        onClose={() => {
+          if (!working) setConfirmation(null)
+        }}
+        title={
+          confirmation?.kind === 'guardian' ? 'Encerrar este vínculo?' : 'Retirar este convite?'
+        }
+        message={
+          confirmation?.kind === 'guardian'
+            ? `O acesso de ${confirmation.row.label} a ${profile.label} será encerrado. O perfil, os trabalhos e o histórico da criança continuam preservados.`
+            : 'Este link deixará de permitir o aceite. Os responsáveis já ativos não serão alterados.'
+        }
+        confirmText={confirmation?.kind === 'guardian' ? 'Encerrar vínculo' : 'Retirar convite'}
+        confirmVariant="destructive"
+        onConfirm={confirm}
+      >
+        <GuardianFeedback code={error} loginHref={loginHref} />
+      </ConfirmDialog>
+    </div>
+  )
+}

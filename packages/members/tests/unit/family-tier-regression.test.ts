@@ -21,9 +21,9 @@ import {
 /**
  * Prova de não regressão do lote 12 (Famílias e Escolas, "degrau da família e travas"): cada
  * tipo de matrícula que existe hoje, gravado pelo caminho de produção, continua com o
- * Arquipélago (`/members/internal/arquipelago/degrau`), o Mural dos Criadores (o `fullPlan` do
+ * Mural dos Criadores (o `fullPlan` do
  * access-check que o hub lê) e o ranking/liga gerais (a coorte) exatamente como antes. Só a conta
- * com APENAS matrículas da instituição e/ou do plano pelo código fecha as três coisas. A coorte
+ * com APENAS matrículas da instituição e/ou do plano pelo código fecha essas superfícies. A coorte
  * aqui é a do repositório em memória (espelho); o SQL real está em `tests/db/ranking-sql.test.ts`.
  */
 const cases = await buildFamilyTierCases()
@@ -49,7 +49,6 @@ function mount(c: FamilyTierCase) {
       adultJourney: {} as never,
       leituras: {} as never,
       objetivos: {} as never,
-      degrau: accessCheck,
       token,
     }),
   )
@@ -63,11 +62,9 @@ async function observe(c: FamilyTierCase) {
       headers: { 'x-arquipelago-token': token },
     }),
   )
-  const arquipelago = (await res.json()) as { degrau: string; planoCompleto: boolean }
   const hub = await accessCheck.execute(c.accountId, [])
   return {
-    status: res.status,
-    arquipelago,
+    legacyGameEndpointStatus: res.status,
     hub: { familyTier: hub.familyTier, fullPlan: hub.fullPlan },
     ranking: {
       kids: await gamification.hasActiveAudienceAccess(c.accountId, 'kids', FAMILY_TIER_NOW),
@@ -76,7 +73,7 @@ async function observe(c: FamilyTierCase) {
   }
 }
 
-describe('lote 12: nenhum tipo de matrícula de hoje perde Arquipélago, ranking ou Mural', () => {
+describe('lote 12: ranking e Mural preservados; jogo separado por direito positivo na P1-03', () => {
   const existing = cases.filter((c) => c.kind === 'existing')
 
   test('o levantamento cobre os tipos de hoje (compra, assinatura, equipe, presente, legado)', () => {
@@ -86,11 +83,9 @@ describe('lote 12: nenhum tipo de matrícula de hoje perde Arquipélago, ranking
   for (const c of existing) {
     test(c.name, async () => {
       const seen = await observe(c)
-      expect(seen.status).toBe(200)
-      // Arquipélago e Mural: nada fecha para quem existe hoje.
-      expect(seen.arquipelago.planoCompleto).toBe(true)
+      // O endpoint antigo não pode fornecer um desvio da decisão positiva do jogo.
+      expect(seen.legacyGameEndpointStatus).toBe(404)
       expect(seen.hub.fullPlan).toBe(true)
-      expect(seen.arquipelago.degrau).toBe(c.tier)
       expect(seen.hub.familyTier).toBe(c.tier)
       // Ranking e liga gerais: exatamente a coorte de antes do lote.
       expect(seen.ranking).toEqual(c.today)
@@ -98,12 +93,12 @@ describe('lote 12: nenhum tipo de matrícula de hoje perde Arquipélago, ranking
   }
 })
 
-describe('lote 12: só instituição e só plano pelo código fecham as três coisas', () => {
+describe('lote 12: instituição e plano pelo código mantêm a regra antiga de ranking e Mural', () => {
   for (const c of cases.filter((x) => x.kind === 'new')) {
     test(c.name, async () => {
       const seen = await observe(c)
       const full = isFullPlanTier(c.tier)
-      expect(seen.arquipelago).toEqual({ degrau: c.tier, planoCompleto: full })
+      expect(seen.legacyGameEndpointStatus).toBe(404)
       expect(seen.hub).toEqual({ familyTier: c.tier, fullPlan: full })
       expect(seen.ranking).toEqual({ kids: c.today.kids && full, adult: c.today.adult && full })
     })

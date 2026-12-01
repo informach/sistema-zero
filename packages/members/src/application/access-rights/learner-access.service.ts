@@ -53,34 +53,49 @@ export class LearnerAccessService {
             reason: 'identity_unavailable',
             retryAfterSeconds: 2,
           }
-      try {
-        await this.deps.rights.recordDecision({
-          id: this.deps.id(),
-          actorUserId: request.actor.userId,
-          selection,
-          decision,
-          at: this.deps.clock(),
-        })
-      } catch {
-        return {
-          status: 'temporarily_unavailable',
-          reason: 'runtime_unavailable',
-          retryAfterSeconds: 2,
-        }
-      }
-      return decision
+      return this.recorded(request.actor.userId, selection, decision)
     }
     if (
       scope.verifiedActor.kind !== 'learner' ||
       scope.verifiedActor.effectiveProfileId !== request.actor.profileId ||
       scope.verifiedActor.actorId !== request.actor.userId ||
       scope.verifiedActor.sessionId !== request.actor.sessionId
-    )
-      return {
+    ) {
+      this.deps.logger.error('access.learner_identity.mismatch', {})
+      return this.recorded(request.actor.userId, selection, {
         status: 'temporarily_unavailable',
         reason: 'identity_unavailable',
         retryAfterSeconds: 2,
-      }
+      })
+    }
     return this.deps.decisions.decide(scope.verifiedActor, selection)
+  }
+
+  /** Decisão tomada sem chegar ao serviço de decisão: também é auditada (sem auditoria, indisponível). */
+  private async recorded(
+    actorUserId: string,
+    selection: {
+      profileId: string
+      resource: LearnerAccessDecisionRequest['resource']
+      action: LearnerAccessDecisionRequest['action']
+    },
+    decision: AccessDecision,
+  ): Promise<AccessDecision> {
+    try {
+      await this.deps.rights.recordDecision({
+        id: this.deps.id(),
+        actorUserId,
+        selection,
+        decision,
+        at: this.deps.clock(),
+      })
+    } catch {
+      return {
+        status: 'temporarily_unavailable',
+        reason: 'runtime_unavailable',
+        retryAfterSeconds: 2,
+      }
+    }
+    return decision
   }
 }

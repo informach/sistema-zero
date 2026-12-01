@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/members/src/infrastructure/persistence/drizzle/schema.ts
 line: 4990
 severity: medium
@@ -8,6 +8,10 @@ provider_ref: a964ba5c7
 ---
 
 # Issue002: CHECK de revogação aceita motivo NULL
+
+Resolvido pela0200 oficial gerada por db:generate, sem alterar0198/0199.
+Motivo IS NOT NULL e condição IS TRUE. SQLreal RED0/2→GREEN20/93 inclui motivo
+SQLNULL. Revisão independente confirmou somente dois CHECKs, snapshot e journal.
 
 ## Review Comment
 

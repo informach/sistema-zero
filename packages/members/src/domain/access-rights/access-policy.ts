@@ -17,8 +17,12 @@ const TIME_LIMITED_ACTIONS: readonly AccessAction[] = [
   'publish',
 ]
 
-/** Encontros ao vivo comprados têm horário próprio: o limite diário não fecha a sala. */
-const SCHEDULED_RESOURCES: readonly ResourceRef['kind'][] = [
+/**
+ * Fora do limite diário da área da criança: encontros ao vivo comprados têm horário próprio e o
+ * Arquipélago tem o limite de tempo livre que a família define no próprio jogo.
+ */
+const OWN_TIME_RULES: readonly ResourceRef['kind'][] = [
+  'arquipelago',
   'workshop_package',
   'workshop_occurrence',
   'official_workshop_participation',
@@ -53,7 +57,7 @@ export function accessPolicyFacts(input: AccessPolicyInput): AccessPolicyFacts |
   if (input.actorKind === 'learner') {
     drop(['manage', 'mediate'])
     if (input.resource.kind === 'community' && !input.controls.clube) drop(ACCESS_ACTIONS)
-    if (input.dailyLimitReached && !SCHEDULED_RESOURCES.includes(input.resource.kind))
+    if (input.dailyLimitReached && !OWN_TIME_RULES.includes(input.resource.kind))
       drop(TIME_LIMITED_ACTIONS)
   }
   if (input.resource.kind === 'created_work' && !input.workOwnedByProfile) drop(ACCESS_ACTIONS)

@@ -20,6 +20,8 @@ import type { DesktopSessionService } from '../../application/desktop/desktop-se
 import type { EnsureBuyerService } from '../../application/ensure-buyer/ensure-buyer.service'
 import type { GetMeService } from '../../application/get-me/get-me.service'
 import type { GetOwnProfileService } from '../../application/get-me/get-own-profile.service'
+import type { GuardianService } from '../../application/guardians/guardian.service'
+import type { GuardianInvitationService } from '../../application/guardians/guardian-invitation.service'
 import type { GuardianshipPolicyService } from '../../application/guardians/guardianship-policy.service'
 import type { ChangeImpersonationModeService } from '../../application/impersonation/change-impersonation-mode.service'
 import type { CreateImpersonationTokenService } from '../../application/impersonation/create-impersonation-token.service'
@@ -72,6 +74,8 @@ import { consentStateRoutes } from './routes/consent-state.routes'
 import { conversationDeliveryLifecycleRoutes } from './routes/conversation-delivery-lifecycle.routes'
 import { desktopRoutes } from './routes/desktop.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
+import { guardianManagementRoutes } from './routes/guardian-management.routes'
+import { guardiansRoutes } from './routes/guardians.routes'
 import { guardianshipPolicyRoutes } from './routes/guardianship-policy.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { historyIdentityInspectionRoutes } from './routes/history-identity-inspection.routes'
@@ -88,6 +92,7 @@ import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-director
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
+  familyManagement?: { guardians: GuardianService; invitations: GuardianInvitationService }
   learnerStorage?: ReadLearnerStorageService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
@@ -211,6 +216,20 @@ export function createServer(deps: HttpDeps) {
   if (deps.desktopSessions)
     app.use(desktopRoutes({ service: deps.desktopSessions, tokenIssuer: deps.tokenIssuer }))
   if (deps.browserSessions) app.use(browserRoutes(deps.browserSessions))
+  if (deps.familyManagement) {
+    app.use(
+      guardiansRoutes({
+        service: deps.familyManagement.guardians,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+    app.use(
+      guardianManagementRoutes({
+        ...deps.familyManagement,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  }
   if (deps.guardianshipPolicies)
     app.use(
       guardianshipPolicyRoutes({

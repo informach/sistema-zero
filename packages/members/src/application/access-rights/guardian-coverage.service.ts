@@ -32,9 +32,19 @@ export class GuardianCoverageService {
 
   async coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> {
     const request = GuardianCoverageRequestSchema.parse(input)
-    const profiles: ProfileCoverage[] = []
-    for (const profileId of request.profileIds) profiles.push(await this.one(request, profileId))
-    return { profiles }
+    const profiles: ProfileCoverage[] = [],
+      deadlines = new Map<string, number>()
+    for (const profileId of request.profileIds)
+      profiles.push(await this.one(request, profileId, deadlines))
+    const now = this.deps.clock().getTime()
+    return {
+      profiles: profiles.map((profile) => {
+        const until = deadlines.get(profile.profileId)
+        return until !== undefined && (!Number.isFinite(now) || now >= until)
+          ? { state: 'unavailable' as const, profileId: profile.profileId }
+          : profile
+      }),
+    }
   }
 
   /**
@@ -105,13 +115,18 @@ export class GuardianCoverageService {
     }
   }
 
-  private async one(request: GuardianCoverageRequest, profileId: string): Promise<ProfileCoverage> {
+  private async one(
+    request: GuardianCoverageRequest,
+    profileId: string,
+    deadlines: Map<string, number>,
+  ): Promise<ProfileCoverage> {
     try {
-      await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
+      const authorized = await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
         actor: request.actor,
         profileId,
         permission: 'read_progress',
       })
+      deadlines.set(profileId, Date.parse(authorized.validUntil))
     } catch (error) {
       if (error instanceof ContentNotFoundError) return { state: 'not_authorized', profileId }
       return { state: 'unavailable', profileId }
@@ -123,14 +138,20 @@ export class GuardianCoverageService {
         await this.deps.rights.evidence(selection),
         this.deps.clock(),
       )
-      if (coverage.state === 'covered')
+      const now = this.deps.clock().getTime(),
+        until = deadlines.get(profileId)
+      if (until === undefined || !Number.isFinite(now) || now >= until)
+        return { state: 'unavailable', profileId }
+      if (coverage.state === 'covered') {
+        const validUntil = Math.min(until, coverage.validUntil ?? until)
+        deadlines.set(profileId, validUntil)
         return {
           state: 'covered',
           profileId,
           sourceGrantIds: coverage.sourceGrantIds,
-          validUntil:
-            coverage.validUntil === null ? null : new Date(coverage.validUntil).toISOString(),
+          validUntil: new Date(validUntil).toISOString(),
         }
+      }
       return coverage.state === 'unavailable'
         ? { state: 'unavailable', profileId }
         : { state: 'not_covered', profileId }

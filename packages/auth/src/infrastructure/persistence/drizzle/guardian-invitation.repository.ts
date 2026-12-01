@@ -1,3 +1,4 @@
+import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import type {
   GuardianInvitationAcceptResult,
@@ -9,6 +10,7 @@ import type {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
+import { readGuardianInvitationPreview } from './guardian-invitation-preview'
 import { withCurrentParentCommand } from './parent-session-state'
 import {
   auditLogs,
@@ -26,6 +28,10 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
     private readonly newId: () => string,
     private readonly clock: () => Date = () => new Date(),
   ) {}
+
+  preview(actor: VerifiedActor, tokenHash: string) {
+    return readGuardianInvitationPreview(this.db, this.clock, actor, tokenHash)
+  }
 
   async issue(input: GuardianInvitationIssue): Promise<GuardianInvitationIssueResult> {
     return this.db.transaction(async (tx) => {
@@ -119,7 +125,7 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
             if (
               !previous ||
               previous.version !== input.replaces.expectedVersion ||
-              previous.state !== 'pending'
+              (previous.state !== 'pending' && previous.state !== 'expired')
             )
               return { outcome: 'conflict' }
             generation = previous.generation + 1

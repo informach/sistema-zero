@@ -5,7 +5,6 @@ import {
   ResourceRefSchema,
 } from '@sistemazero/core/access-rights'
 import { InstantSchema } from '@sistemazero/core/contracts'
-import { ValidationError } from '@sistemazero/core/errors'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { z } from 'zod'
@@ -19,8 +18,7 @@ import type { AccessRightsOperations } from '../../domain/ports/access-rights-op
 import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
 
 const DAY = 86_400_000
-/** Concessão manual é de homologação ou suporte: sempre com prazo, no máximo um ano. */
-export const MANUAL_GRANT_MAX_DAYS = 366
+/** Concessão manual é de homologação ou suporte: sempre com prazo, até o mesmo dia do ano seguinte. */
 
 const Reason = z.string().trim().min(3).max(500)
 const ManualResource = ResourceRefSchema.refine(
@@ -73,11 +71,6 @@ export class AccessOperationsService {
     const command = ManualGrantInputSchema.parse(input)
     const now = this.deps.clock()
     const endsAt = new Date(command.endsAt)
-    if (
-      endsAt.getTime() <= now.getTime() ||
-      endsAt.getTime() > now.getTime() + MANUAL_GRANT_MAX_DAYS * DAY
-    )
-      throw new ValidationError('O prazo da concessão manual deve terminar em até um ano.')
     return this.deps.operations.grantManual(
       {
         operationId: command.operationId,

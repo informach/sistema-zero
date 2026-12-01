@@ -456,8 +456,13 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             audience === 'kids' &&
             headers['x-auth-kids-context'] === 'student' &&
             headers['x-auth-impersonator-id'] === undefined
-          )
-            deps.accessShadow?.observeTools(resolveUserId(headers), access)
+          ) {
+            try {
+              deps.accessShadow?.observeTools(resolveUserId(headers), access)
+            } catch {
+              // A sombra nunca muda a resposta antiga (identidade incompleta só não é observada).
+            }
+          }
           return { access }
         },
         { query: AccessQuery },

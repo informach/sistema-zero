@@ -168,6 +168,16 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "guardian_management_full_flow_prepared",
+          "path": "docs/superpowers/plans/2026-12-01-p1-02-gestao-responsaveis.md",
+          "sql": { "passed": 276, "failed": 0, "assertions": 1451 },
+          "http": { "passed": 141, "failed": 0, "assertions": 570 },
+          "focusedBffGatewayLink": { "files": 5, "passed": 32, "failed": 0, "assertions": 225 },
+          "independentReview": ".compozy/tasks/fase1-familias/reviews-038/issue_001.md",
+          "qualification": "02a99dffb interfaces46719336418 and SQL46719336275 passed; actual browser five widths and full component interactions; screenshots tablet/mobile/accepted inspected. Identity/finance types passed. Learning failed on previous P1-03 legacy fixture; interface types failed on two new test fixtures mode=writable instead of write. Both corrected, focused16/83; new GitHub types required. No deployment claim.",
+          "scope": "Actual own parent-session management/preview APIs and DI, principal-only invitation/revocation, paginated guarded profiles independent of payer, public ordinary registration with direct Kids parent session, safe BFF compensation, fragment-only invitation link, themed Kids screens. No financial promotion, automatic email, DDL or real-account operation. P1-02 remains open for actual consumers, admission, distributed removal, 021001 and cutover. External P1-03 bb2 integrated but not accepted; additional independent findings require root fixes."
+        },
+        {
           "kind": "adult_auth_detachment_prepared",
           "path": "docs/implantacao/fase-1/desvinculacao-auth-remocao-adulta.md",
           "sql": {

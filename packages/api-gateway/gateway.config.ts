@@ -10,6 +10,7 @@ import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-rout
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
+import { familyIdentityGatewayRoutes } from './src/infrastructure/config/family-identity-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
@@ -1466,6 +1467,7 @@ const config: GatewayConfigInput = {
     // `x-internal-token` (`authInternalTransforms`); o auth lê o `accountUserId` daí
     // e aplica o ownership. Path literal `/auth/profiles` (2 segmentos) não colide
     // com `/auth/admin/*`. PR2 fará o auth recusar a gestão em sessão DE PERFIL.
+    ...familyIdentityGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',
       methods: ['GET'],

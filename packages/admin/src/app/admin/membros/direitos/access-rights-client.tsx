@@ -183,17 +183,23 @@ export function AccessRightsClient({ canWrite }: { canWrite: boolean }) {
     { kind: 'grant' } | { kind: 'revoke'; sourceId: string } | null
   >(null)
 
+  // Só a resposta do último pedido entra na tela (troca de perfil durante a leitura).
+  const latest = useRef(0)
+  // As operações sobrevivem ao fechar o diálogo: reabrir e repetir não cria segunda concessão.
+  const operations = useRef(new Map<string, string>())
   const load = useCallback(
     async (id: string) => {
+      const request = ++latest.current
       setLoading(true)
       setFailed(null)
       try {
-        setState(await get<ProfileState>(`/api/access-rights/profiles/${id}`))
+        const next = await get<ProfileState>(`/api/access-rights/profiles/${id}`)
+        if (request === latest.current) setState(next)
       } catch (error) {
-        if (!isCanceledCommunityRequest(error))
+        if (request === latest.current && !isCanceledCommunityRequest(error))
           setFailed(message(error, 'Não foi possível ler os direitos deste perfil.'))
       } finally {
-        setLoading(false)
+        if (request === latest.current) setLoading(false)
       }
     },
     [get],
@@ -249,7 +255,9 @@ export function AccessRightsClient({ canWrite }: { canWrite: boolean }) {
         ) : null}
         {state ? (
           <ProfileView
+            key={state.profileId}
             state={state}
+            loading={loading}
             canWrite={canWrite}
             onGrant={() => setDialog({ kind: 'grant' })}
             onRevoke={(sourceId) => setDialog({ kind: 'revoke', sourceId })}
@@ -264,6 +272,7 @@ export function AccessRightsClient({ canWrite }: { canWrite: boolean }) {
         <ManualDialog
           dialog={dialog}
           profileId={state.profileId}
+          operations={operations.current}
           send={send}
           onClose={() => setDialog(null)}
           onDone={() => {
@@ -280,6 +289,7 @@ type Send = ReturnType<typeof useCommunityRequests>['send']
 
 function ProfileView({
   state,
+  loading,
   canWrite,
   onGrant,
   onRevoke,
@@ -287,6 +297,7 @@ function ProfileView({
   send,
 }: {
   state: ProfileState
+  loading: boolean
   canWrite: boolean
   onGrant: () => void
   onRevoke: (sourceId: string) => void
@@ -299,7 +310,7 @@ function ProfileView({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-lg font-bold">Fontes e concessões</h2>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={onReload}>
+          <Button variant="outline" onClick={onReload} disabled={loading}>
             Atualizar
           </Button>
           {canWrite ? <Button onClick={onGrant}>Conceder acesso manual</Button> : null}
@@ -475,18 +486,19 @@ function CoverageCheck({ profileId, send }: { profileId: string; send: Send }) {
 function ManualDialog({
   dialog,
   profileId,
+  operations,
   send,
   onClose,
   onDone,
 }: {
   dialog: { kind: 'grant' } | { kind: 'revoke'; sourceId: string }
   profileId: string
+  operations: Map<string, string>
   send: Send
   onClose: () => void
   onDone: () => void
 }) {
   const id = useId()
-  const operation = useRef(new Map<string, string>())
   const [index, setIndex] = useState(0)
   const [ends, setEnds] = useState(() =>
     new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10),
@@ -497,10 +509,10 @@ function ManualDialog({
   const [error, setError] = useState<string | null>(null)
   // A mesma operação no retry (resposta perdida não cria segunda concessão).
   const operationFor = (fingerprint: string) => {
-    const known = operation.current.get(fingerprint)
+    const known = operations.get(fingerprint)
     if (known) return known
     const fresh = crypto.randomUUID()
-    operation.current.set(fingerprint, fresh)
+    operations.set(fingerprint, fresh)
     return fresh
   }
   const submit = async (event: FormEvent) => {

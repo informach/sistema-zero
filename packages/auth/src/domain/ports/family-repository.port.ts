@@ -8,6 +8,10 @@ import type {
   ProfileGuardianPermission,
   VerifiedActor,
 } from '@sistemazero/core/family-identity'
+import type {
+  GuardianManagementRequest,
+  GuardianManagementView,
+} from '@sistemazero/core/family-identity/guardian-management'
 
 export type GuardianRevocationCommand = Readonly<{
   actorUserId: string
@@ -29,6 +33,11 @@ export type GuardianRevocationResult =
   | Readonly<{ outcome: 'not_found' | 'version_conflict' | 'principal_requires_transfer' }>
 
 export interface FamilyRepository {
+  readManagement(
+    actor: VerifiedActor,
+    request: GuardianManagementRequest,
+    now: Date,
+  ): Promise<GuardianManagementView>
   resolveParentSessionActor(
     userId: string,
     sessionId: string,

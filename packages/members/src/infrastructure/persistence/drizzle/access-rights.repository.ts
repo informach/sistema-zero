@@ -17,6 +17,7 @@ import {
 } from '../../../domain/access-rights/source-command'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import type { AccessRightsRepository } from '../../../domain/ports/access-rights-repository.port'
+import { revokeDerivedContinuity } from './access-continuity-security'
 import {
   type AccessSourceTransaction,
   finish,
@@ -256,7 +257,7 @@ export async function applyAccessSourceInTransaction(
     })
   await tx
     .update(accessGrants)
-    .set({ status: 'revoked' })
+    .set({ status: 'revoked', revokedAt: now })
     .where(
       and(
         eq(accessGrants.sourceKind, command.source.kind),
@@ -306,6 +307,19 @@ export async function applyAccessSourceInTransaction(
         cause: command.endCause ?? 'commercial_end',
         endedAt: now,
       })
-      .onConflictDoNothing()
+      .onConflictDoUpdate({
+        target: [accessSourceEndings.sourceKind, accessSourceEndings.sourceId],
+        set: {
+          cause: command.endCause ?? 'commercial_end',
+          sourceVersion: command.source.version,
+          endedAt: now,
+        },
+        setWhere: and(
+          eq(accessSourceEndings.cause, 'commercial_end'),
+          sql`${command.endCause === 'security_revoked'}`,
+        ),
+      })
+  if (command.state === 'revoked' && command.endCause === 'security_revoked')
+    await revokeDerivedContinuity(tx, command.source, now)
   return finish(tx, command.operationId, hash, command.source.version, now)
 }
