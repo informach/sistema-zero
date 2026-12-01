@@ -2,6 +2,19 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: publicação/prazo da reserva de cópia preparados.**
+Reserve/assertActive exigem publicação completa, sob locks/readonlysnapshot.
+Geração existente usa clock após espera, não started. Quatro corridas de catálogo
+e geração expirada com Auth ainda válido RED0/5→SQL135/631. Review independente
+limpo. Sem DDL/DI/rotas; fonte/chaves/cópiasR2/jobs ainda abertos.
+da6fa tipos46600667351 eSQL746600667504 aprovados. Global a07 CI46592048788:
+TODOS testes/SQL/tipos/E2E/imagem passaram; deploy-staging falhou07:56UTC ANTES de
+Railway por instalador npm daCLI5.62.1, GitHubasset618jwt:expired. Log externo
+a07-deploy-staging-failed.log. Não presumir Auth READY nem reexecutar cegamente;
+investigar instalação oficial verificada sem alterar versão ou bypassar checks.
+Próximo: corrigir dependência de implantação e seguir integração nativa de
+documentos/galeria/efeitos, licença real/V2/UX.021001/P102 abertos; P104outrasessão.
+
 **P1-02 ativa: validação de documentos compartilhada com o caminho público.**
 submission-document extrai recado/canonicalizaçãoPinta/Molda/formatoEstúdioV3 do
 SubmitStudioProject, já usado pelo legado. Formato2 preservado. maxTriangles pode

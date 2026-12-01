@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: publicação e prazo da cópia de galeria (01/12/2026, sem DI)
+
+LearningGalleryCopyRepository reserve/assertActive exigem publicação completa.
+Reserve confere sob locks; assertActive usa readonlysnapshot. Não basta revisão
+do bloco isolado. Geração existente compara expiresAt com clock depois da espera,
+não com o início da operação; sessão Auth válida não reabre geração expirada.
+RED0/5 real→SQL135/631; review independente limpo. Sem DDL/DI/rotas. Ownership
+de fonte/chavesR2/cópias/jobs ainda requerem composição nativa.021001/P102 abertos.
+
 ## P1-02: documento da entrega compartilhado (01/12/2026)
 
 submission-document extrai validação/canonicalização/recado do SubmitStudioProject

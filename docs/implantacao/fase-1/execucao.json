@@ -165,6 +165,13 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_gallery_copy_publication_and_generation_window",
+          "sql": "135pass/0fail/631asserts",
+          "raceRed": "0pass/5fail; four catalogue races and generation expiry during actual quota wait",
+          "independentReview": "clean; no empty reviews-027",
+          "scope": "Publicação obrigatória reserve/assertActive e prazo próprio pós-espera. Sem DDL/DI/rotas; ownership de fonte, chaves/R2/jobs e021001 continuam pendentes. Não conclui P1-02."
+        },
+        {
           "kind": "shared_submission_document_validation",
           "unit": "5pass/0fail/18asserts",
           "exactPublicHttpRegression": "110pass/0fail/442asserts; seven files",

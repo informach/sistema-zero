@@ -253,6 +253,26 @@ Cinco testes diretos/18 asserções e a regressão pública exata de sete arquiv
 galeria. Revisão independente sem novo achado. Sem DDL ou DI nova; o protocolo
 completo de identidade, licença, recados e recompensas continua pendente.
 
+### Publicação na reserva da cópia de galeria
+
+Reservar uma geração e conferir se ela ainda está ativa agora exigem a publicação
+completa. Uma alteração no curso, na aula ou na estrutura não pode liberar a cópia
+com base apenas na revisão do bloco da galeria. A escrita confere o catálogo sob
+as travas compartilhadas de publicação; a leitura usa o mesmo snapshot.
+
+A validade da geração é comparada ao relógio após a espera pelas travas. Uma
+janela Auth ainda válida não reabre uma geração cujo próprio prazo já terminou.
+Gerações retidas continuam sem permissão de novas cópias pelo `assertActive`.
+Isso não substitui a consulta do recibo aceito antes de tentar novo envio.
+
+Cinco cenários reproduziram a falha no componente preparado, 0/5 antes da
+correção: curso/aula/estrutura/modalidade alterados durante a espera e geração
+que expira nessa espera. A regressão SQL passou em 135 testes/631 asserções,
+incluindo revalidação readonly após alterar a estrutura e retirar o curso.
+Revisão independente sem novo achado. Sem DDL ou DI; construção das chaves,
+posse do projeto fonte, operações R2 e cleanup por finalidade continuam na
+integração pendente.
+
 ### Composição pública ainda pendente
 
 Este recorte não encerra o achado 021001 no consumidor: o corte real ainda

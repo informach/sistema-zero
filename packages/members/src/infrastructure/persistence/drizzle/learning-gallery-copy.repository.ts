@@ -7,6 +7,10 @@ import {
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import {
+  type LearningLessonPublication,
+  LearningLessonPublicationSchema,
+} from '../../../domain/learning/lesson-publication'
 import type {
   LearningGalleryCopyRepository,
   ReserveLearningGalleryCopy,
@@ -14,7 +18,11 @@ import type {
 import { stableJson } from '../../../domain/shared/stable-json'
 import type { Database } from './db'
 import { reserveGalleryCopy } from './gallery-copy-store'
-import { withLearningLessonRead, withLearningLessonWrite } from './learning-lesson-context'
+import {
+  assertLearningLessonPublication,
+  withLearningLessonRead,
+  withLearningLessonWrite,
+} from './learning-lesson-context'
 import { galleryCopyAttempts, lessonBlocks } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -58,15 +66,21 @@ export class DrizzleLearningGalleryCopyRepository implements LearningGalleryCopy
     private readonly clock: () => Date,
   ) {}
 
-  async reserve(context: LearningStorageContext, input: ReserveLearningGalleryCopy) {
+  async reserve(
+    context: LearningStorageContext,
+    input: ReserveLearningGalleryCopy,
+    publication: LearningLessonPublication,
+  ) {
     const command = structuredClone(input),
-      subjectKind = context.kind
+      subjectKind = context.kind,
+      expected = LearningLessonPublicationSchema.parse(publication)
     return withLearningLessonWrite(
       this.db,
       context,
       command.lessonId,
       this.clock,
-      async (tx, owner, at) => {
+      async (tx, owner, at, course) => {
+        await assertLearningLessonPublication(tx, command.lessonId, course, expected)
         await assertBlock(tx, command)
         const [existing] = await tx
           .select()
@@ -76,7 +90,8 @@ export class DrizzleLearningGalleryCopyRepository implements LearningGalleryCopy
           if (!sameCopy(existing, command, owner) || existing.retiredAt || existing.completedAt)
             throw new LearningConflictError()
           if (existing.retainedAt) return 'retained' as const
-          if (existing.expiresAt.getTime() <= at.getTime()) throw new LearningConflictError()
+          if (existing.expiresAt.getTime() <= this.clock().getTime())
+            throw new LearningConflictError()
           return 'existing' as const
         }
         await reserveGalleryCopy(
@@ -95,14 +110,20 @@ export class DrizzleLearningGalleryCopyRepository implements LearningGalleryCopy
     )
   }
 
-  async assertActive(context: LearningStorageContext, input: ReserveLearningGalleryCopy) {
-    const command = structuredClone(input)
+  async assertActive(
+    context: LearningStorageContext,
+    input: ReserveLearningGalleryCopy,
+    publication: LearningLessonPublication,
+  ) {
+    const command = structuredClone(input),
+      expected = LearningLessonPublicationSchema.parse(publication)
     return withLearningLessonRead(
       this.db,
       context,
       command.lessonId,
       this.clock,
-      async (tx, owner) => {
+      async (tx, owner, { course }) => {
+        await assertLearningLessonPublication(tx, command.lessonId, course, expected)
         await assertBlock(tx, command)
         const [row] = await tx
           .select()

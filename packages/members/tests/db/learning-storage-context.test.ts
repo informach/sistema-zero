@@ -2652,11 +2652,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toHaveLength(0)
   })
 
-  async function galleryFixture(
+  function galleryCommand(
     c: ReturnType<typeof child>,
     fixture: Awaited<ReturnType<typeof submissionFixture>>,
-    origin = c.creator,
-    context: LearningStorageContext = c.scope,
   ) {
     const id = randomUUID(),
       generation = randomUUID()
@@ -2677,20 +2675,194 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         },
       ],
     }
-    await new DrizzleLearningGalleryCopyRepository(current().db, clock).reserve(context, {
-      lessonId: fixture.lessonId,
-      blockId: fixture.blockId,
-      revision: fixture.revision,
-      generation,
-      snapshot: project,
-    })
+    return { ...fixture.command(), id, project: { ...project, copyGeneration: generation } }
+  }
+
+  async function galleryFixture(
+    c: ReturnType<typeof child>,
+    fixture: Awaited<ReturnType<typeof submissionFixture>>,
+    origin = c.creator,
+    context: LearningStorageContext = c.scope,
+  ) {
+    const command = galleryCommand(c, fixture)
+    await new DrizzleLearningGalleryCopyRepository(current().db, clock).reserve(
+      context,
+      {
+        lessonId: fixture.lessonId,
+        blockId: fixture.blockId,
+        revision: fixture.revision,
+        generation: command.project.copyGeneration,
+        snapshot: command.project,
+      },
+      fixture.publication,
+    )
     if (origin !== c.creator)
       await current()
         .db.update(galleryCopyAttempts)
         .set({ accountId: origin })
-        .where(eq(galleryCopyAttempts.generation, generation))
-    return { ...fixture.command(), id, project: { ...project, copyGeneration: generation } }
+        .where(eq(galleryCopyAttempts.generation, command.project.copyGeneration))
+    return command
   }
+
+  async function failureWhileQuotaHeld(
+    profileId: string,
+    operation: () => Promise<unknown>,
+    whileBlocked: () => Promise<void>,
+  ) {
+    const locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${profileId}`},0))`,
+      )
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(operation)
+    try {
+      await waitForDatabaseWait()
+      await whileBlocked()
+      release.resolve()
+      return await pending
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+  }
+
+  test.each([
+    'course',
+    'lesson',
+    'structure',
+    'modality',
+  ] as const)('reserva nativa da galeria recusa publicação alterada em %s enquanto aguarda a quota', async (change) => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = galleryCommand(c, fixture),
+      repo = new DrizzleLearningGalleryCopyRepository(current().db, clock),
+      reservation = {
+        lessonId: fixture.lessonId,
+        blockId: fixture.blockId,
+        revision: fixture.revision,
+        generation: command.project.copyGeneration,
+        snapshot: command.project,
+      }
+    const failure = await failureWhileQuotaHeld(
+      c.profileId,
+      () => repo.reserve(c.scope, reservation, fixture.publication),
+      async () => {
+        if (change === 'course')
+          await current()
+            .db.update(courses)
+            .set({ status: 'draft' })
+            .where(eq(courses.id, fixture.courseId))
+        if (change === 'lesson')
+          await current()
+            .db.update(lessons)
+            .set({ isPublished: false })
+            .where(eq(lessons.id, fixture.lessonId))
+        if (change === 'structure')
+          await current()
+            .db.update(lessonStructures)
+            .set({ revision: randomUUID() })
+            .where(eq(lessonStructures.lessonId, fixture.lessonId))
+        if (change === 'modality')
+          await current()
+            .db.update(courses)
+            .set({ modality: 'live' })
+            .where(eq(courses.id, fixture.courseId))
+      },
+    )
+    expect(failure).toBeInstanceOf(
+      change === 'course'
+        ? CourseNotFoundError
+        : change === 'lesson'
+          ? LessonNotFoundError
+          : LearningConflictError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.userId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('reserva nativa não reabre geração que expirou durante espera sem vencer a sessão Auth', async () => {
+    let time = base
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = await galleryFixture(c, fixture),
+      repo = new DrizzleLearningGalleryCopyRepository(current().db, () => new Date(time)),
+      reservation = {
+        lessonId: fixture.lessonId,
+        blockId: fixture.blockId,
+        revision: fixture.revision,
+        generation: command.project.copyGeneration,
+        snapshot: command.project,
+      }
+    await current()
+      .db.update(galleryCopyAttempts)
+      .set({ expiresAt: new Date(base + 25) })
+      .where(eq(galleryCopyAttempts.generation, command.project.copyGeneration))
+    const failure = await failureWhileQuotaHeld(
+      c.profileId,
+      () => repo.reserve(c.scope, reservation, fixture.publication),
+      async () => {
+        time = base + 50
+      },
+    )
+    expect(failure).toBeInstanceOf(LearningConflictError)
+  })
+
+  test('revalidação nativa da cópia exige publicação atual mesmo sem mudar a revisão do bloco da galeria', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = await galleryFixture(c, fixture),
+      repo = new DrizzleLearningGalleryCopyRepository(current().db, clock),
+      reservation = {
+        lessonId: fixture.lessonId,
+        blockId: fixture.blockId,
+        revision: fixture.revision,
+        generation: command.project.copyGeneration,
+        snapshot: command.project,
+      }
+    await current()
+      .db.update(lessonStructures)
+      .set({ revision: randomUUID() })
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    expect(
+      await rejected(() => repo.assertActive(c.scope, reservation, fixture.publication)),
+    ).toBeInstanceOf(LearningConflictError)
+    const publication = (
+      await new DrizzleLearningSectionFactsReader(current().db, clock).read(
+        c.scope,
+        await serverLesson(fixture.lessonId),
+      )
+    ).publication
+    await repo.assertActive(c.scope, reservation, publication)
+    await current()
+      .db.update(courses)
+      .set({ status: 'draft' })
+      .where(eq(courses.id, fixture.courseId))
+    expect(
+      await rejected(() => repo.assertActive(c.scope, reservation, publication)),
+    ).toBeInstanceOf(CourseNotFoundError)
+    expect(
+      await current()
+        .db.select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.generation, command.project.copyGeneration)),
+    ).toMatchObject([{ retainedAt: null, retiredAt: null }])
+  })
 
   test('sondagem de recibo desconhecido é readonly e não classifica perfil ou namespace', async () => {
     const c = child(),
@@ -3083,17 +3255,23 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         generation: command.project.copyGeneration,
         snapshot: command.project,
       }
-    expect(await repo.reserve(withAnotherAuthorizer(c.scope), reservation)).toBe('existing')
-    await repo.assertActive(c.scope, reservation)
-    expect(await rejected(() => repo.reserve(child().scope, reservation))).toBeInstanceOf(
-      LearningConflictError,
-    )
+    expect(
+      await repo.reserve(withAnotherAuthorizer(c.scope), reservation, fixture.publication),
+    ).toBe('existing')
+    await repo.assertActive(c.scope, reservation, fixture.publication)
+    expect(
+      await rejected(() => repo.reserve(child().scope, reservation, fixture.publication)),
+    ).toBeInstanceOf(LearningConflictError)
     expect(
       await rejected(() =>
-        repo.reserve(c.scope, {
-          ...reservation,
-          snapshot: { ...command.project, requestId: randomUUID() },
-        }),
+        repo.reserve(
+          c.scope,
+          {
+            ...reservation,
+            snapshot: { ...command.project, requestId: randomUUID() },
+          },
+          fixture.publication,
+        ),
       ),
     ).toBeInstanceOf(LearningConflictError)
     await new DrizzleLearningSubmissionRepository(current().db, clock).save(
@@ -3101,10 +3279,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       command,
       fixture.publication,
     )
-    expect(await repo.reserve(c.scope, reservation)).toBe('retained')
-    expect(await rejected(() => repo.assertActive(c.scope, reservation))).toBeInstanceOf(
-      LearningConflictError,
-    )
+    expect(await repo.reserve(c.scope, reservation, fixture.publication)).toBe('retained')
+    expect(
+      await rejected(() => repo.assertActive(c.scope, reservation, fixture.publication)),
+    ).toBeInstanceOf(LearningConflictError)
     expect(
       await current()
         .db.select()
@@ -3153,13 +3331,17 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const generation = randomUUID(),
       repo = new DrizzleLearningGalleryCopyRepository(current().db, clock)
     const failure = await rejected(() =>
-      repo.reserve(c.scope, {
-        lessonId: fixture.lessonId,
-        blockId: fixture.blockId,
-        revision: fixture.revision,
-        generation,
-        snapshot: { ...childCopy.project, requestId: randomUUID(), copyGeneration: generation },
-      }),
+      repo.reserve(
+        c.scope,
+        {
+          lessonId: fixture.lessonId,
+          blockId: fixture.blockId,
+          revision: fixture.revision,
+          generation,
+          snapshot: { ...childCopy.project, requestId: randomUUID(), copyGeneration: generation },
+        },
+        fixture.publication,
+      ),
     )
     expect(failure).toHaveProperty('code', 'VALIDATION_ERROR')
     expect(
@@ -3191,13 +3373,17 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const repo = new DrizzleLearningGalleryCopyRepository(current().db, clock)
     expect(
       await rejected(() =>
-        repo.reserve(c.scope, {
-          lessonId: fixture.lessonId,
-          blockId: fixture.blockId,
-          revision: fixture.revision,
-          generation,
-          snapshot: { ...command.project, requestId: randomUUID(), copyGeneration: generation },
-        }),
+        repo.reserve(
+          c.scope,
+          {
+            lessonId: fixture.lessonId,
+            blockId: fixture.blockId,
+            revision: fixture.revision,
+            generation,
+            snapshot: { ...command.project, requestId: randomUUID(), copyGeneration: generation },
+          },
+          fixture.publication,
+        ),
       ),
     ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
     expect(
