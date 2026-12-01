@@ -80,10 +80,24 @@ export class CreateSubscriptionService {
     }
 
     const { reservationId } = reservation
+    const historical = await this.subscriptions.findByIdempotencyKey(
+      command.consumerId,
+      command.idempotencyKey,
+    )
+    if (
+      !(await this.idempotency.claimExecution({
+        consumerId: command.consumerId,
+        key: command.idempotencyKey,
+        requestHash: command.requestHash,
+        reservationId,
+      }))
+    )
+      throw new IdempotencyInFlightError()
+    if (historical) throw new IdempotencyInFlightError()
     // Efeito colateral irreversível: criar plano/assinatura na Efí é NÃO idempotente.
     // Em falha após o efeito, tentamos recuperar o objeto gravado e concluir a
-    // idempotência; sem recuperação, mantemos a reserva IN_FLIGHT até o TTL para
-    // bloquear retries imediatos que poderiam criar uma segunda assinatura.
+    // idempotência; sem recuperação, a execução iniciada fica cercada mesmo após
+    // TTL. Outra criação exige reconciliação, não o tempo decorrido.
     const sideEffects: CreationEffects = { committed: false, moneyStarted: false, credit: null }
     try {
       const view = await this.process(command, sideEffects)

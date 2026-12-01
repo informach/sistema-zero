@@ -8,8 +8,8 @@ created_at: 2026-12-01T20:44:53Z
 ## Summary
 
 - Total: 5
-- Resolved: 0
-- Unresolved: 5
+- Resolved: 1
+- Unresolved: 4
 
 Quatro altos e um médio na entrega20e404b01. Revisão independente somente
 leitura confirmou código e não executou testes. Provas adversariais e todos os
@@ -18,3 +18,7 @@ aceita e oferta comercial continua desativada. Revisões041/042 não se repetem.
 
 Fonte externa conferida pela root: documentação oficial Efí, assinatura,
 https://dev.efipay.com.br/docs/api-cobrancas/assinatura/, regras da recorrência.
+
+Issue001 corrigida: aplicação56/162 +regressão30/87, SQL9/38, revisão final
+independente limpa. Migration0032 oficial, somente execution_phase/CHECK.
+As quatro restantes continuam pendentes; planos/aceites não são encerrados.

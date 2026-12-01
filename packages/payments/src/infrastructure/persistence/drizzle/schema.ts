@@ -354,6 +354,8 @@ export const idempotencyKeys = paymentsSchema.table(
     // por outra) não sobrescreve/apaga a reserva viva do novo dono. Nulo apenas em
     // linhas anteriores à migração que adicionou a coluna.
     reservationId: text('reservation_id'),
+    /** NULL is legacy/unclassified, never evidence that execution did not start. */
+    executionPhase: text('execution_phase').$type<'unstarted' | 'started'>(),
     state: idempotencyStateEnum('state').notNull(),
     responseStatus: integer('response_status'),
     responseBody: jsonb('response_body'),
@@ -363,6 +365,10 @@ export const idempotencyKeys = paymentsSchema.table(
   (t) => [
     primaryKey({ columns: [t.consumerId, t.key] }),
     index('idempotency_expires_idx').on(t.expiresAt),
+    check(
+      'idempotency_execution_phase_check',
+      sql`${t.executionPhase} is null or ${t.executionPhase} in ('unstarted', 'started')`,
+    ),
   ],
 )
 

@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — execução financeira durável, reviews045/001 corrigida.**
+Ledger Payments ganha fase explícita unstarted/started; NULL legado permanece
+desconhecido. Claim CAS antes de processar Pay/Sub; TTL/cleanup não reciclam
+execução iniciada ou recibo COMPLETED. Histórico positivo sem recibo bloqueia
+recriação. RED6/2→GREEN56/162; regressão30/87; SQL9/38 real com serviços e
+provedor de teste que cria/perdeACK, incluindo assinatura. Revisão independente
+limpa. Migration oficial0032_wild_vulcan somente coluna/CHECK, sem backfill
+fabricado. Guia cerca-execucao-financeira.md traz limites e corte obrigatório
+sem workers antigos limpando o ledger. Nenhuma produção/cobrança real.
+045002–005 e044001–004 continuam abertas. P1-02/P1-03/P1-05 não concluídas.
+
 **01/12 — ponte de paginação da tela incorporada; review da UI aberto.**
 Merge3b3ed5618 integra0b69c2687(criaçãoKids/BFF) e20e404b01(correçõesFunnel0027).
 BFF encaminha query de fontes; Kids percorre páginas com família/cursor/abort
