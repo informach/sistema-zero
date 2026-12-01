@@ -121,6 +121,24 @@ Mudanças compartilhadas, cada uma em commit pequeno e separado:
   `composition-root.ts`, `server.ts`, `access-rights` ou Auth depois do merge `1828706d6`.
 - A P1-05 não fabrica D1–D4: família de quem compra, escolha de perfis e cobertura ficam em portas
   que recusam com 503 e o nome da dependência até a P1-02 publicar o contrato.
+- **Revisão independente da entrega inicial (01/12, até `3e4aac46b`): 13 achados, 3 altos.** A entrega
+  da P1-05 ainda **não** foi passada para conferência. Divisão para não haver edição concorrente:
+  - **Funnel, com esta frente** (parte da implementação, fora do recorte da reviews-041): o
+    primeiro `payment.paid` da assinatura não traz `cycleAccess` no Payments real, então o plano
+    mensal pago ia para `needs_review` sem entrega (o teste mandava um período que o Payments não
+    envia); geração consumida sem chegar ao Members; retomada do pedido após falha parcial;
+    financiamento e operação em passos separados; recusa/expiração sem encerrar o pedido nem liberar
+    o crédito; renovação pendente invisível; trava da família contornada por pagamento parcial;
+    lease sem cerca. Arquivos: `packages/funnel/**` da P1-05. Migration assumida: **Funnel `0027`**
+    (só o pedido V2; a `0026` publicada não muda).
+  - **Com a coordenação** (áreas que ela assumiu; esta frente não altera `application/commerce`,
+    `commerce.composition.ts`, testes SQL do comércio, Members `0201` nem o crédito do Payments):
+    (a) a rota interna de entrega aceita o `INTERNAL_API_TOKEN` geral, que Auth e Hub também têm, e
+    o `x-consumer-id` é só um cabeçalho: avaliar token próprio, como o da P1-03 (exige variável nova
+    no Railway, portanto decisão da direção); (b) `allocationId` fixo por fonte e perfil: depois de
+    um `release`, o mesmo perfil não volta para aquela compra, e reenviar a lista com um perfil já
+    alocado falha no meio (soma-se às issues 004 e 005); (c) nada confere se os perfis escolhidos
+    são da família; a porta do Funnel passa a receber a lista para a P1-02 validar.
 
 ### Registro da frente P1-02 (sessão Claude Code ex-P1-10, 01/12/2026)
 
