@@ -10,7 +10,7 @@ const start = Date.parse('2026-12-01T12:00:00.000Z')
 function setup(delays: number[], ends: (number | null)[] = []) {
   let now = start
   const actor = { userId: randomUUID(), sessionId: randomUUID() },
-    ids = delays.map(() => randomUUID()),
+    ids: string[] = delays.map(() => randomUUID()),
     source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
     grant = (profileId: string): AccessGrant => ({
       id: randomUUID(),
@@ -50,14 +50,19 @@ function setup(delays: number[], ends: (number | null)[] = []) {
       clock: () => new Date(now),
       logger: createLogger({ level: 'error' }),
     })
-  return { actor, ids, service }
+  const profileIdAt = (index: number) => {
+    const id = ids[index]
+    if (!id) throw new Error(`Perfil de teste ausente no índice ${index}`)
+    return id
+  }
+  return { actor, ids, service, profileIdAt }
 }
 
 test('cobertura não revela concessões depois de vencer o prazo parental durante a leitura', async () => {
   const f = setup([2000])
   expect(
     await f.service.coverage({ actor: f.actor, profileIds: f.ids, resource, action: 'read' }),
-  ).toEqual({ profiles: [{ profileId: f.ids[0], state: 'unavailable' }] })
+  ).toEqual({ profiles: [{ profileId: f.profileIdAt(0), state: 'unavailable' }] })
 })
 
 test('fim do lote revalida os prazos dos perfis anteriores sem apagar a resposta atual válida', async () => {
@@ -68,9 +73,9 @@ test('fim do lote revalida os prazos dos perfis anteriores sem apagar a resposta
     resource,
     action: 'read',
   })
-  expect(result.profiles[0]).toEqual({ profileId: f.ids[0], state: 'unavailable' })
+  expect(result.profiles[0]).toEqual({ profileId: f.profileIdAt(0), state: 'unavailable' })
   expect(result.profiles[1]).toMatchObject({
-    profileId: f.ids[1],
+    profileId: f.profileIdAt(1),
     state: 'covered',
     validUntil: new Date(start + 3500).toISOString(),
   })
@@ -98,6 +103,6 @@ test('fim do lote também recusa a licença que venceu antes da autorização pa
     resource,
     action: 'read',
   })
-  expect(result.profiles[0]).toEqual({ profileId: f.ids[0], state: 'unavailable' })
-  expect(result.profiles[1]).toMatchObject({ profileId: f.ids[1], state: 'covered' })
+  expect(result.profiles[0]).toEqual({ profileId: f.profileIdAt(0), state: 'unavailable' })
+  expect(result.profiles[1]).toMatchObject({ profileId: f.profileIdAt(1), state: 'covered' })
 })
