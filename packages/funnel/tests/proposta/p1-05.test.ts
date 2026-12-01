@@ -287,7 +287,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       '2026-12-01T12:05:00.000Z',
     )
     for (let delivery = 0; delivery < 2; delivery++) await webhook(first)
-    expect(await sourcesOf(stages.familyId)).toEqual([])
+    expect(await sourcesOf(stages.familyId)).toHaveLength(0)
     // A confirmação financeira é explícita; o Funnel não estima a vigência.
     const confirmed = paymentEvents.periodConfirmed(
       paymentId,

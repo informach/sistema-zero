@@ -1,5 +1,23 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — painel informa pausa operacional e confere os recibos.**
+047002 corrigida: Auth projeta estado do worker composto sem alterar o snapshot
+de preflight; UI explica bloqueio imediato e execução pausada/habilitada/não
+conferida. BFF valida conta/caso/operação, normaliza UUIDs Core e não cacheia.
+REDs de ausência do estado e uppercase; GREEN AuthSQL4/30, HTTP143/592 e
+BFF5/31; review final independente limpo. 047001durabilidade e046 seguem
+abertos; não houve operação real. Tipos/deploy precisam comprovar novo SHA.
+
+**01/12 — falhas CI5290/53aa tratadas sem ampliar a frente CT.**
+Financeiro: factory de período retorna variante VERIFIED_PERIOD precisa;
+asserção de vazio usa comprimento, não compara metadados RowList com array.
+Browser: seletor exato distingue data do checkbox de declaração. SQLMembers:
+histórico agora projeta só referência Pinta válida, confere owner/bloco e
+preserva snapshot após SET NULL; não seleciona payload inteiro nem expõe
+avaliação privada/inline. RED local confirmou falha do CI; arquivo SQL6/33
+passou com negativos de outro owner/bloco/versão/extra/inline, review limpo.
+Aceite da UI044004 e novo CI ainda pendentes, sem browser/build local.
+
 **01/12 — retomada pela causa ajustada; browser encaminhado ao GitHub.**
 044004 ainda pending até prova da integração. UI atualiza fontes completas,
 inclui a atual com versão nova, diferencia falta de vaga de responsabilidade/

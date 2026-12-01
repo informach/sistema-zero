@@ -132,7 +132,7 @@ await runKidsComponentBrowser(
     await page.goto(`${origin}/pais/familia/nova`)
     await page.getByLabel('Nome completo (só a família e o certificado veem)').fill('Criança Teste')
     await page.getByLabel('Apelido (o que aparece para os colegas)').fill('Lia')
-    await page.getByLabel('Data de nascimento').fill('2017-01-02')
+    await page.getByLabel('Data de nascimento', { exact: true }).fill('2017-01-02')
     await page.getByRole('radio').check()
     await page.getByRole('checkbox', { name: /Li o texto acima/ }).check()
     await page.getByRole('checkbox', { name: /Declaro que a data/ }).check()

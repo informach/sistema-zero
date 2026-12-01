@@ -119,7 +119,10 @@ export const paymentEvents = {
     data: { subscriptionId, consumerId: 'funnel' },
   }),
 }
-export const verifiedPeriod = (startsAt: string, endsAt: string): SubscriptionCycleAccess => ({
+export const verifiedPeriod = (
+  startsAt: string,
+  endsAt: string,
+): Extract<SubscriptionCycleAccess, { kind: 'VERIFIED_PERIOD' }> => ({
   version: 1,
   kind: 'VERIFIED_PERIOD',
   period: { startsAt, endsAt },
