@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { AccessDecision } from '@sistemazero/core/access-rights'
 import { createLogger } from '@sistemazero/core/logging'
+import { REGULAR_SESSION_HEADER } from '@sistemazero/core/security'
 import { type AnyElysia, Elysia } from 'elysia'
 import type { AccessOperationsService } from '../src/application/access-rights/access-operations.service'
 import { buildErrorResponse } from '../src/interfaces/http/error-handler'
@@ -191,12 +192,12 @@ describe('P1-03: direito ao jogo pelo Members', () => {
 describe('P1-03: operação da equipe e leitura do responsável', () => {
   const writes: string[] = []
   const service = {
-    profileState: async (profileId: string) => ({ profileId }),
+    profileState: async (_actor: unknown, profileId: string) => ({ profileId }),
     coverage: async () => ({ state: 'not_covered' }),
     shadowSummary: async () => ({ counts: [] }),
     legacyInventory: async () => ({ totals: {} }),
-    grantManual: async (actorUserId: string) => {
-      writes.push(actorUserId)
+    grantManual: async (actor: { userId: string }) => {
+      writes.push(actor.userId)
       return { operationId: randomUUID(), version: 1 }
     },
     revokeManual: async () => ({ operationId: randomUUID(), version: 2 }),
@@ -209,6 +210,7 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
     'x-auth-user-id': randomUUID(),
     'x-auth-user-role': role,
     'x-auth-user-status': 'active',
+    [REGULAR_SESSION_HEADER]: randomUUID(),
     ...extra,
   })
   const grant = {
@@ -225,6 +227,7 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
       headers: team('staff'),
     })
     expect(read.status).toBe(200)
+    expect(await read.json()).toEqual({ profileId: grant.profileId })
     expect(read.headers.get('cache-control')).toBe('private, no-store')
     expect(
       (await call(admin, '/members/admin/access-rights/manual-grants', json(grant, team('staff'))))
