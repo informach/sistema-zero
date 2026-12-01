@@ -47,7 +47,7 @@
         {
           "uses": "actions/checkout@v5",
           "with": {
-            "ref": "04817f100ea84e2bc83f644a2bb1e7df3f653cda",
+            "ref": "0d36b71608981c2700c30043f8e6837388513cdd",
             "path": "code"
           }
         },
@@ -89,7 +89,7 @@
           "env": {
             "MORADA_QA_R2_AUTH": "${{ secrets.MORADA_QA_R2_AUTH_20261201 }}",
             "ROOM_QA_SCRIPT": "packages/community-kids/scripts/room-review-smoke.ts",
-            "ROOM_REVIEW_EXPECTED_FAILURES": "${{ matrix.phase == 'before' && 'legacy-drag-frame,two-finger-release,abandoned-trophy-session,one-undo-for-shelf-and-trophy' || '' }}"
+            "ROOM_REVIEW_EXPECTED_FAILURES": "${{ matrix.phase == 'before' && 'unmount-during-press' || '' }}"
           }
         },
         {
