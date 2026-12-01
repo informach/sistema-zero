@@ -30,3 +30,24 @@ describe('entitlementBadge', () => {
     expect(entitlementBadge({ status: 'pending', activeNow: false })).toBe('pending')
   })
 })
+
+test('current proof in review never appears as active or as a known expiration', () => {
+  expect(entitlementBadge({ status: 'active', activeNow: true, accessStatus: 'review' })).toBe(
+    'access-review',
+  )
+  expect(entitlementBadge({ status: 'expired', activeNow: false, accessStatus: 'review' })).toBe(
+    'access-review',
+  )
+})
+
+test('an explicit effective window and a known current gap remain distinct from original receipt status', () => {
+  expect(entitlementBadge({ status: 'revoked', activeNow: true, accessStatus: 'active' })).toBe(
+    'active',
+  )
+  expect(entitlementBadge({ status: 'active', activeNow: false, accessStatus: 'inactive' })).toBe(
+    'access-inactive',
+  )
+  expect(entitlementBadge({ status: 'revoked', activeNow: false, accessStatus: 'inactive' })).toBe(
+    'revoked',
+  )
+})

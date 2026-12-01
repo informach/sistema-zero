@@ -257,6 +257,10 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     return rows.map((row) => row.userId)
   }
 
+  async readAccessByIds(userId: string, ids: readonly string[], now: Date) {
+    return new DrizzleEntitlementAccessReader(this.db, userId).readMany(ids, now)
+  }
+
   async listByUserId(userId: string): Promise<EntitlementAggregate[]> {
     const rows = await this.db
       .select()

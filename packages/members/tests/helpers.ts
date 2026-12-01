@@ -179,6 +179,7 @@ export function buildApp(
   opts: {
     grant?: GrantEntitlementService
     webhookProcessed?: import('../src/domain/ports/processed-webhook-repository.port').ProcessedWebhookRepository
+    memberDetailEntitlements?: import('../src/domain/ports/entitlement-repository.port').EntitlementRepository
     courseAccessEntitlements?: Pick<
       import('../src/domain/ports/entitlement-repository.port').EntitlementRepository,
       'resolveCourseAccess' | 'listActiveByUser'
@@ -948,7 +949,13 @@ export function buildApp(
       requireAdminEnabled: opts.requireAdmin ?? false,
       internalToken: opts.internalToken,
       listMembers: new ListMembersService(entitlements, clock),
-      getMemberDetail: new GetMemberDetailService(entitlements, courses, progress, positions),
+      getMemberDetail: new GetMemberDetailService(
+        opts.memberDetailEntitlements ?? entitlements,
+        courses,
+        progress,
+        positions,
+        clock,
+      ),
       getMemberToolUsage: new GetMemberToolUsageService(
         new InMemoryToolUsageRepository(pensa, creations, studioSubmissions, courses),
         hub,

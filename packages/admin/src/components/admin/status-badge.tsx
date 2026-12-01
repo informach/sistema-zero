@@ -44,6 +44,8 @@ const GENERIC: Record<string, string> = {
   // Derivado, NÃO é status do banco: `active` com a validade já passada. Ver
   // `lib/entitlement-status.ts` (a coluna diz 'active' para sempre nesse caso).
   lapsed: 'Venceu',
+  'access-review': 'Verificar acesso',
+  'access-inactive': 'Sem acesso agora',
   // Pagamento (@sistemazero/payments, em maiúsculas).
   PENDING: 'Aguardando',
   AUTHORIZED: 'Autorizado',
@@ -79,6 +81,8 @@ const VARIANT: Record<
   expired: 'muted',
   // Vencida NÃO é neutra: é acesso cortado que o operador precisa notar.
   lapsed: 'destructive',
+  'access-review': 'warning',
+  'access-inactive': 'muted',
   // Pagamentos / assinaturas.
   PENDING: 'warning',
   AUTHORIZED: 'default',

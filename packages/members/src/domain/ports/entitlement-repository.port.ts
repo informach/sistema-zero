@@ -90,6 +90,13 @@ export interface EntitlementRepository {
    * `isPaidCodePlanEntitlement` do core: mudou lá, mude aqui (e no falso em memória).
    */
   listCodePlanPayerAccounts(accountIds: readonly string[], now: Date): Promise<string[]>
+  /** Original receipts and effective access, scoped to the account. Null means absent/foreign;
+   * an owned historical receipt without qualified authority remains an explicit review model. */
+  readAccessByIds(
+    userId: string,
+    ids: readonly string[],
+    now: Date,
+  ): Promise<ReadonlyMap<string, EntitlementReadModel | null>>
   /** TODAS as matrículas do aluno (qualquer status), mais recentes primeiro (admin). */
   listByUserId(userId: string): Promise<EntitlementAggregate[]>
   /**
