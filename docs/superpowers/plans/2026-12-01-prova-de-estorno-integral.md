@@ -30,7 +30,7 @@ Continuação da entrega 4 de `2026-11-30-qualificacao-financeira-e-estornos-ext
 - [x] Conservar o sinal negativo antes de buscar/compor a prova integral. Uma prova adicional vencida ou inválida não deixa a autoridade anterior positiva. Leituras autenticadas fora dos locks; original de quinze segundos até o commit. No máximo uma segunda consulta real após uma advertência nova; nenhuma reutilização do primeiro recibo na revisão seguinte.
 - [x] Ligar o caminho qualificado aos consumidores canônicos e à conciliação existente, sem motor/tabela paralelos de pagamentos e sem fabricar pedido externo. Reembolso parcial isolado ou pendente conserva revisão; PAID antigo não desfaz REFUNDED. Conciliação SQL confirma a operação correspondente ou sua supersessão sem enviar outro efeito. A matriz HTTP/worker completa continua pendente.
 - [x] Acrescentar proteção à migration customizada privada 0041 para metadata/prova/identidade/resolução coerentes, preservando snapshots e dinheiro anteriores. Não editar migrations publicadas nem apagar histórico desconhecido. Guarda saneamento/somas/limites, origem/revisão, lease original, operação correspondente e cabeça atual; somente bancos descartáveis receberam a migration privada.
-- [ ] Conferir duas conexões, queda/retomada, tentativa de writer anterior, falha de diário/outbox e rollback real.
+- [x] Conferir duas conexões, queda/retomada, tentativa de writer anterior, falha de diário/outbox e rollback real. Matriz com Request HTTP do Elysia, fila, worker, cliente/parser Pix reais e banco descartável; quinze casos direcionados e 313 SQL completos passaram. Recibo `MP-13-pipeline-nativo-do-estorno.md`. Não habilita o consumidor de Members nem equivale a homologação bancária.
 
 ## 4. Revisão integrada
 
