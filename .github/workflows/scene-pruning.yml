@@ -1,0 +1,77 @@
+{
+  "name": "Cenas — diagnóstico da retirada sem uso",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/scene-pruning-20261201"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "prune": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 25,
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "path": "operator",
+            "sparse-checkout": "ops/scene-pruning"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "d31741126bfcfd437e6cc1ff1d283fbc4658eb12",
+            "path": "code"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Preparar inventário aprovado e fonte isolada",
+          "run": "git apply ../operator/ops/scene-pruning/source.patch\nmkdir -p docs/qa/scene-cleanup-20261201\ncp ../operator/ops/scene-pruning/usage-policy.json docs/qa/scene-cleanup-20261201/usage-policy.json\ngit add -A\ncp ../operator/ops/scene-pruning/prune-scenes.mjs ../prune-scenes.mjs",
+          "working-directory": "code"
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile",
+          "working-directory": "code"
+        },
+        {
+          "name": "Retirar somente ramos e mapas das cenas sem uso",
+          "run": "node ../prune-scenes.mjs\ngit diff --binary > ../scene-pruning.patch",
+          "working-directory": "code"
+        },
+        {
+          "name": "Diagnosticar consumidores sem alterar critérios de aceite",
+          "run": "set +e\nbun run --cwd packages/core typecheck > ../core-types.log 2>&1\nstatus=$?\nprintf \"core_types_exit=%s\\n\" \"$status\"\ntail -n 30 ../core-types.log\nexit \"$status\"",
+          "working-directory": "code"
+        },
+        {
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "scene-pruning-${{ github.run_id }}",
+            "path": "scene-pruning.patch\nscene-pruning-report.json\ncore-types.log",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}

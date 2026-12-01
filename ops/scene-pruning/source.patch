@@ -1,0 +1,58 @@
+diff --git a/packages/core/src/learning/scene/actions.ts b/packages/core/src/learning/scene/actions.ts
+index 17d89ce67..bde214f0d 100644
+--- a/packages/core/src/learning/scene/actions.ts
++++ b/packages/core/src/learning/scene/actions.ts
+@@ -30,11 +30,6 @@ export const SCENE_IDS = [
+   'screen-reader',
+   'stage-size',
+   'draw-loop',
+-  'frames',
+-  'onion-skin',
+-  'symmetry',
+-  'pixel-vector',
+-  'sheet-vs-sprite',
+   'world',
+   'layers',
+   'gravity',
+@@ -45,12 +40,7 @@ export const SCENE_IDS = [
+   'collision-pair',
+   'invincibility',
+   'number-line',
+-  'unique-names',
+-  'motion-amount',
+-  'two-clocks',
+   'copy-vs-original',
+-  'published-copy',
+-  'same-rules-new-skin',
+   'spawn',
+   'cleanup',
+   'game-state',
+@@ -83,28 +73,9 @@ export const SCENE_IDS = [
+   // Elas nasceram para o Corre Dino, que é o curso 1; estas servem os oito cursos do nível e
+   // voltam nos níveis 2 e 3, vestidas com outro elenco.
+   'velocity',
+-  'hold-vs-press',
+   'variable',
+-  'group-loop',
+-  'enemy-type',
+-  'camera',
+-  'contact',
+-  'cooldown',
+-  'aim',
+-  'diagonal',
+-  'tilemap',
+   // O MOTOR (níveis 2 e 3): o que aparece quando o jogo deixa de ser uma tela só de blocos.
+-  'pool',
+-  'entity-state',
+-  'delta-time',
+-  'circle-collision',
+   // A porta do 3D (níveis 4 a 6) e as duas do ateliê.
+-  'axis-z',
+-  'camera-3d',
+-  'mesh',
+-  'pick-ray',
+-  'fill-stroke',
+-  'shading',
+   // Nave contra Asteroides, Dia 5 (02/11/2026): a placa da meta (uma constante) e o sinal > ou ≥.
+   'score-goal',
+   // Poder "Escudo temporário" (Construtor, Nave contra Asteroides, 28/11/2026): o escudo que conta

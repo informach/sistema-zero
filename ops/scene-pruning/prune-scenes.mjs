@@ -1,0 +1,137 @@
+import ts from './code/node_modules/typescript/lib/typescript.js'
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+
+// One-shot source edit in GitHub. No runtime alias, fallback, flags or data writes.
+const root = process.cwd()
+const policy = JSON.parse(readFileSync(join(root, 'docs/qa/scene-cleanup-20261201/usage-policy.json')))
+const retired = new Set(policy.removedScenes)
+const quiz = new Set(policy.removedQuizScenes)
+const report = []
+const files = []
+function scan(dir) {
+  for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+    const path = dir + '/' + entry.name
+    if (entry.isDirectory()) scan(path)
+    else if (/\.tsx?$/.test(path) && !path.endsWith('.test.ts')) files.push(path)
+  }
+}
+scan('packages/core/src/learning/scene')
+scan('packages/member-shell/src/components/scene-livre')
+for (const name of readdirSync(join(root, 'packages/member-shell/src/components')))
+  if (/^(scene-|experience-scene|exploration-stage|prediction-quiz|quiz-jardim)/.test(name) && /\.tsx?$/.test(name)) files.push('packages/member-shell/src/components/' + name)
+files.push('packages/core/src/learning/manifest-quiz.ts', 'packages/core/src/learning/index.ts', 'packages/admin/src/components/editor/scene-action-editor.tsx', 'packages/members/src/interfaces/http/learning.dtos.ts')
+
+for (const path of files) {
+  const source = readFileSync(join(root, path), 'utf8')
+  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+  const edits = []
+  const sceneName = n => ts.isIdentifier(n) && n.text === 'scene' || ts.isPropertyAccessExpression(n) && n.name.text === 'scene'
+  const string = n => ts.isStringLiteral(n) ? n.text : undefined
+  const text = n => n.getText(tree)
+  const edit = (n, replacement, kind) => edits.push({ start: n.getStart(tree), end: n.end, replacement, kind })
+  function expr(n) {
+    if (ts.isParenthesizedExpression(n)) {
+      const r = expr(n.expression)
+      return r.changed ? { ...r, code: '(' + r.code + ')' } : { code: text(n) }
+    }
+    if (ts.isBinaryExpression(n)) {
+      const op = n.operatorToken.kind
+      if ([ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken].includes(op)) {
+        const id = sceneName(n.left) ? string(n.right) : sceneName(n.right) ? string(n.left) : undefined
+        if (retired.has(id)) {
+          const value = op === ts.SyntaxKind.ExclamationEqualsEqualsToken || op === ts.SyntaxKind.ExclamationEqualsToken
+          return { code: String(value), value, changed: true }
+        }
+      }
+      if ([ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken].includes(op)) {
+        const a = expr(n.left), b = expr(n.right), and = op === ts.SyntaxKind.AmpersandAmpersandToken
+        if (a.value !== undefined) {
+          if (and && !a.value || !and && a.value) return { code: String(a.value), value: a.value, changed: true }
+          return { ...b, changed: true }
+        }
+        if (b.value !== undefined) {
+          // Conditions in these source locations are pure queries; keep evaluating a when
+          // the right side alone cannot determine the value.
+          if (and && b.value || !and && !b.value) return { ...a, changed: true }
+          return { code: String(b.value), value: b.value, changed: true }
+        }
+        if (a.changed || b.changed) return { code: '(' + a.code + (and ? ' && ' : ' || ') + b.code + ')', changed: true }
+      }
+    }
+    return { code: text(n) }
+  }
+  function visit(n) {
+    if (ts.isIfStatement(n)) {
+      const result = expr(n.expression)
+      if (result.value !== undefined) {
+        edit(n, result.value ? text(n.thenStatement) : n.elseStatement ? text(n.elseStatement) : '', 'retired-scene-branch')
+        return
+      }
+      if (result.changed) edit(n.expression, result.code, 'condition')
+    }
+    if (ts.isConditionalExpression(n)) {
+      const result = expr(n.condition)
+      if (result.value !== undefined) {
+        edit(n, text(result.value ? n.whenTrue : n.whenFalse), 'conditional')
+        return
+      }
+      if (result.changed) edit(n.condition, result.code, 'condition')
+    }
+    if (ts.isSwitchStatement(n) && sceneName(n.expression)) {
+      for (const clause of n.caseBlock.clauses)
+        if (ts.isCaseClause(clause) && retired.has(string(clause.expression))) edit(clause, '', 'scene-switch-case')
+    }
+    if (ts.isObjectLiteralExpression(n)) {
+      let parent = n.parent
+      while (ts.isParenthesizedExpression(parent) || ts.isAsExpression(parent) || ts.isSatisfiesExpression(parent)) parent = parent.parent
+      const typedSceneMap = ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
+      if (typedSceneMap) {
+        for (const prop of n.properties) {
+          const id = prop.name && (ts.isStringLiteral(prop.name) || ts.isIdentifier(prop.name)) ? prop.name.text : undefined
+          if (retired.has(id)) {
+            let end = prop.end
+            while (source[end] === ' ' || source[end] === '\r' || source[end] === '\n') end++
+            if (source[end] === ',') end++
+            edits.push({ start: prop.getStart(tree), end, replacement: '', kind: 'scene-map-entry' })
+          }
+        }
+      }
+    }
+    if (ts.isLiteralTypeNode(n) && quiz.has(string(n.literal))) {
+      let start = n.getStart(tree), end = n.end
+      if (ts.isUnionTypeNode(n.parent)) {
+        let i = start - 1
+        while (/\s/.test(source[i] ?? '')) i--
+        if (source[i] === '|') start = i
+        else { let j = end; while (/\s/.test(source[j] ?? '')) j++; if (source[j] === '|') end = j + 1 }
+        edits.push({ start, end, replacement: '', kind: 'retired-quiz-union' })
+      }
+    }
+    if (ts.isReturnStatement(n) && n.expression) {
+      const result = expr(n.expression)
+      if (result.changed) { edit(n.expression, result.code, 'action-condition'); return }
+    }
+    ts.forEachChild(n, visit)
+  }
+  visit(tree)
+  // The outermost edit owns its children. No partial overlapping edits are accepted.
+  edits.sort((a, b) => a.start - b.start || b.end - a.end)
+  const selected = []
+  for (const e of edits) {
+    const previous = selected.at(-1)
+    if (previous && e.start >= previous.start && e.end <= previous.end) continue
+    if (previous && e.start < previous.end) throw Error('Overlapping edits in ' + path)
+    selected.push(e)
+  }
+  let result = source
+  for (const e of selected.toReversed()) result = result.slice(0, e.start) + e.replacement + result.slice(e.end)
+  if (result !== source) {
+    const parsed = ts.createSourceFile(path, result, ts.ScriptTarget.Latest, true, path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+    if (parsed.parseDiagnostics.length) throw Error('Invalid syntax after edits: ' + path)
+    writeFileSync(join(root, path), result)
+    report.push({ path, edits: selected.length, removedBytes: source.length - result.length })
+  }
+}
+writeFileSync('../scene-pruning-report.json', JSON.stringify(report, null, 2))
+console.log(JSON.stringify({ files: report.length, edits: report.reduce((n, f) => n + f.edits, 0), removedBytes: report.reduce((n, f) => n + f.removedBytes, 0) }))
