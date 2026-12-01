@@ -1,0 +1,65 @@
+{
+  "at": "2026-11-30T21:47:17.715Z",
+  "state": "PUBLISHED_CONTENT_AND_REMOTE_PDF_VERIFIED",
+  "environment": "production",
+  "codeSource": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+  "courseId": "a7a54037-60a3-5f81-aea4-d1ed6c95856b",
+  "slug": "como-ajudar-seu-filho-autista-nas-frustracoes",
+  "lessonId": "7c644260-9b91-5284-a463-1409203c3fb1",
+  "blockId": "b3607aaa-2e50-527e-acfa-b7233a38e4c3",
+  "workloadHours": 1,
+  "workloadPatched": false,
+  "onlyCertificateChanged": true,
+  "otherBlocksAndVideosSectionsMetadataPreserved": true,
+  "publishedRevision": "1560f0f00559fcf991c9e4b23c12fec6a87ddf683d030e9ca694bdce1747d2a6",
+  "changeOperationId": "66adec61-f448-4f23-aaf9-ac421fcb146a",
+  "publishOperationId": "6b55e4cc-65f8-4541-ac0a-b065ffc1a64b",
+  "publicationAckStatus": 202,
+  "publicationAckMeaning": "Committed isPublishedtrue;202onlybackground Zappyknowledge synchronization.",
+  "configuration": {
+    "kind": "certificate",
+    "title": "Certificado de conclusão",
+    "bodyText": "Conheceu como entender a crise como comunicação e o que fazer antes, durante e depois dela.",
+    "introLine": "Certificamos que",
+    "signatures": [
+      {
+        "name": "Helena Oliveira",
+        "imageUrl": "https://cdn.sistemazero.com.br/admin/course-publication/13db18d1b9dee4439582e89c91eef47bf9c6d40804f67ab4ab038158bc7d7335/file.webp",
+        "role": "company"
+      },
+      {
+        "name": "Vivianne Lima C. Moura",
+        "imageUrl": "https://cdn.sistemazero.com.br/admin/blocks/51f7519d-4f89-43d9-9f87-217441d495da.webp",
+        "role": "instructor",
+        "credentials": "Psicóloga Infantil / Neuropsicóloga\nCRP-04/19096"
+      }
+    ],
+    "accentColor": "#38204e",
+    "baseImageUrl": "https://cdn.sistemazero.com.br/admin/blocks/53e067be-0c3d-427c-b4cf-27e93122a313.webp",
+    "coursePhrase": "concluiu o curso Como ajudar seu filho autista a lidar com frustrações e evitar crises"
+  },
+  "noCourseCreation": true,
+  "noCertificateIssuedOrRevoked": true,
+  "noUserProgressOrEntitlementMutation": true,
+  "remotePdfRecheck": {
+    "run": 46519935012,
+    "source": "0a3c20de83e906740a3a38e7fad5a2e682916487",
+    "conclusion": "success",
+    "publishedRevision": "1560f0f00559fcf991c9e4b23c12fec6a87ddf683d030e9ca694bdce1747d2a6",
+    "actualPublishedCdnAssets": true,
+    "networkMock": false,
+    "visualInspection": "PASS: original supplied composition,1hora, Helena company and Vivianne instructor/signature/credentials, readable layout without overlaps",
+    "syntheticLearner": true,
+    "noIssuance": true,
+    "artifact": "output/pdf/certificado-frustracoes-preview/certificado-frustracoes-previa.pdf"
+  },
+  "lastLiveRead": {
+    "at": "2026-11-30T21:48:53.852Z",
+    "origin": "https://admin.sistemazero.com.br",
+    "publishedStatus": 200,
+    "courseStatus": 200,
+    "workloadHours": 1,
+    "publishedRevision": "1560f0f00559fcf991c9e4b23c12fec6a87ddf683d030e9ca694bdce1747d2a6",
+    "configurationUnchanged": true
+  }
+}

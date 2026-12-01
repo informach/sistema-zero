@@ -196,7 +196,7 @@ describe('documento da casa Morada', () => {
     const withOff: MoradaCatalog = { ...catalog, pieces: { ...catalog.pieces, torto: offCenter } }
     expect(validateMoradaHouse(house, withOff)).toEqual([])
   })
-  test('troféu e vitrine valem uma vez na casa; a leitura deixa um só, de preferência o do quarto', () => {
+  test('leitura conserva os troféus já guardados em todos os cômodos', () => {
     const trophy = 'trophy/trofeu-console'
     const house: MoradaHouse = {
       ...createMoradaHouse(),
@@ -211,11 +211,11 @@ describe('documento da casa Morada', () => {
       { id: 't-quarto', pieceId: trophy, position: [1, 0, 1], rotation: 0, roomId: 'quarto' },
       { id: 't-quarto-2', pieceId: trophy, position: [2, 0, 1], rotation: 0, roomId: 'quarto' },
     ]
-    expect(validateMoradaHouse(house).filter((error) => error.includes('repetido'))).toHaveLength(2)
+    expect(validateMoradaHouse(house)).toEqual([])
     const before = JSON.stringify(house)
     const read = reconcileMoradaHouse(house)
     expect(JSON.stringify(house)).toBe(before)
-    expect(read.instances.map((i) => i.id)).toEqual(['t-quarto'])
+    expect(read.instances.map((i) => i.id)).toEqual(['t-sala', 't-quarto', 't-quarto-2'])
     expect(validateMoradaHouse(read)).toEqual([])
   })
   test('recusa ciclos, referências inexistentes, peça fora do lote e formato futuro', () => {

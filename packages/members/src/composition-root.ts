@@ -49,6 +49,7 @@ import {
   ReserveCreationUploadService,
 } from './application/creations/creations.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
+import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
 import { ChallengeAdminService } from './application/gamification/challenge-admin.service'
 import { ClaimMissionService } from './application/gamification/claim-mission.service'
@@ -88,6 +89,11 @@ import { KidsProfileAdmissionService } from './application/kids-journey/kids-pro
 import { ProfileCapacityService } from './application/kids-journey/profile-capacity.service'
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
+import { PintaLessonDeliveryService } from './application/learning/pinta-lesson-delivery.service'
+import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
+import { PintaLessonModelReadService } from './application/learning/pinta-lesson-model-read.service'
+import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
+import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
 import { JourneyLevelsService } from './application/lesson-sets/journey-levels.service'
 import { LessonEvidenceService } from './application/lesson-sets/lesson-evidence.service'
@@ -1203,6 +1209,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     sectionProgression,
     studioBindings,
+    creationsRepo,
   )
   const getStudioCarryover = new GetStudioCarryoverService(
     checkAccess,
@@ -1485,6 +1492,20 @@ export async function createApplication(env: Env): Promise<Application> {
     liveMedia,
     liveRecording,
     learning: {
+      pintaDelivery: new PintaLessonDeliveryService(
+        courses,
+        checkAccess,
+        progress,
+        sectionProgression,
+        creationsRepo,
+        studioSubmissions,
+        submitStudio,
+        new DrizzleGalleryCopyRepository(db),
+        new PintaLessonSourceService({
+          storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
+          allowLoopbackHttp: env.NODE_ENV !== 'production',
+        }),
+      ),
       gallery: new GalleryDeliveryService(
         courses,
         checkAccess,
@@ -1506,6 +1527,17 @@ export async function createApplication(env: Env): Promise<Application> {
       learning,
       imports: new LearningImportService(studioDrafts, courses),
       drafts: studioDrafts,
+      pintaModelReader: new PintaLessonModelReadService(
+        courses,
+        new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+      ),
+      pintaModels: new PintaLessonModelAuthoringService(
+        studioDrafts,
+        new PintaLessonModelSourceService({
+          storageBaseURL: env.STUDIO_LESSON_MODEL_STORAGE_BASE_URL,
+          allowLoopbackHttp: env.NODE_ENV !== 'production',
+        }),
+      ),
       authorizeStudioRuntime: authorizeAuthoringRuntime,
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
@@ -1641,6 +1673,18 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     creations: {
+      pintaLessonSeal: {
+        kids: new PintaLessonDraftService(
+          creationsRepo,
+          new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+          new CommitCreationUploadService(creationsRepo, clock),
+        ),
+        adult: new PintaLessonDraftService(
+          adultCreationsRepo,
+          new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+          new CommitCreationUploadService(adultCreationsRepo, clock),
+        ),
+      },
       studioSeal: {
         repository: { kids: creationsRepo, adult: adultCreationsRepo },
         clock,

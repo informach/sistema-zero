@@ -10,7 +10,9 @@ import { MoldaBlockView } from '@sistemazero/member-shell/components/molda/molda
 import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
+import { lessonDraftCloudFor } from '@sistemazero/member-shell/lib/lesson-draft-transport'
 import { lessonStudioProjectId } from '@sistemazero/member-shell/lib/studio-project-id'
+
 import type {
   DialogueBlock,
   LessonBlockView,
@@ -54,6 +56,7 @@ function Blocks({ blocks }: { blocks: LessonBlockView[] }) {
         <PintaBlockView
           key={block.id}
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as PintaBlock}
           pintaState={block.pintaState ?? null}
         />
@@ -101,6 +104,7 @@ function Aula({ fixture }: { fixture: Fixture }) {
       lessonId: fixture.lessonId,
       courseSlug: fixture.slug,
       viewerId: fixture.viewerId,
+      lessonDrafts: lessonDraftCloudFor(fixture.viewerId, 'adult'),
       viewerWatermark: null,
       initialPositionSeconds: null,
       refreshAfterLearning: () => void carregar(),
@@ -123,6 +127,15 @@ function Aula({ fixture }: { fixture: Fixture }) {
   )
 }
 
+// Only the fixture's signed object origin is redirected; production HTTPS/key admission remains.
+const fetchObject = globalThis.fetch.bind(globalThis)
+globalThis.fetch = Object.assign(
+  (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    const url = new URL(input instanceof Request ? input.url : String(input), location.href)
+    return fetchObject(url.origin === 'https://art-slots-storage.test' ? url.pathname : input, init)
+  },
+  globalThis.fetch,
+)
 /** O GLB de um `data:` em base64: o tamanho e os 4 bytes mágicos (`glTF`). */
 function glbDe(dataUrl: string | undefined) {
   const base64 = dataUrl?.split(',')[1] ?? ''
@@ -182,10 +195,16 @@ function atalhosDoEnsaio(fixture: Fixture) {
     if (!block) throw new Error(`A ${aula} não tem bloco de Estúdio`)
     const projectId = lessonStudioProjectId(block.id, fixture.viewerId)
     const studio = await import('@sistemazero/studio')
+    const { prepareLessonStudioStorage } = await import('@sistemazero/studio/lesson-storage')
+    const storage = await prepareLessonStudioStorage({
+      ownerId: fixture.viewerId,
+      blockId: block.id,
+    })
     return {
       studio,
       projectId,
-      atual: await studio.loadProjectSnapshotForCloud(projectId, AULA).catch(() => null),
+      storage,
+      atual: await studio.loadProjectSnapshotForCloud(projectId, storage).catch(() => null),
     }
   }
   return {
@@ -243,16 +262,17 @@ function atalhosDoEnsaio(fixture: Fixture) {
       }))
     },
     async blocosDoGabarito(aula: string) {
-      const { studio, projectId, atual } = await projetoDaAula(aula)
+      const { studio, projectId, storage, atual } = await projetoDaAula(aula)
       if (!atual) throw new Error('O Estúdio da aula ainda não guardou o projeto neste navegador')
-      const gabarito = (await (
-        await fetch(fixture.gabarito ?? '/gabarito-peca.json')
-      ).json()) as Record<string, unknown>
+      const gabarito = (await (await fetch('/gabarito-peca.json')).json()) as Record<
+        string,
+        unknown
+      >
       const conferido = await studio.validateCloudProjectSnapshot(
         { ...gabarito, id: projectId, name: atual.name, assets: atual.assets },
         { expectedId: projectId },
       )
-      await studio.replaceLocalProject(conferido.project, AULA)
+      await studio.replaceLocalProject(conferido.project, storage)
     },
   }
 }

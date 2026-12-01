@@ -1,3 +1,5 @@
+import { type CensoDeTexturas, contarTexturas } from './texturas'
+
 /**
  * A medida de um mundo grande numa placa de vídeo de verdade (plano "Mundos de 2 km", lote 0,
  * 23/11/2026). O herói percorre uma rota pelo mundo, sem parar, e cada quadro registra o tempo, os
@@ -57,8 +59,9 @@ export interface MedidaDoMundo {
     geometrias: number | null
     texturas: number | null
     programas: number | null
-    /** Largura × altura × 4 de cada textura viva na cena (× 4/3 com mipmaps). */
+    /** Limite lógico ao final; só comparável ao orçamento com cobertura completa. */
     bytesDeTexturas: number
+    coberturaDeTexturas: CensoDeTexturas['cobertura']
   }
   rota: { pontos: number; metros: number; voltas: number }
 }
@@ -170,6 +173,7 @@ export function gpuEmulada(renderizador: string): boolean {
 }
 
 interface Ajudantes {
+  contarTexturas: typeof contarTexturas
   rotaPelasRegioes: typeof rotaPelasRegioes
   rotaPeloTerreno: typeof rotaPeloTerreno
   pontoNaRota: typeof pontoNaRota
@@ -283,27 +287,7 @@ export async function medirNoNavegador(
     requestAnimationFrame(passo)
   })
 
-  // As texturas vivas na cena do jogo, cada uma uma vez.
-  const texturas = new Set<{
-    image?: { width?: number; height?: number } | null
-    mipmaps?: unknown[]
-    generateMipmaps?: boolean
-  }>()
-  cena.scene?.traverse((o) => {
-    const material = (o as { material?: unknown }).material
-    for (const m of Array.isArray(material) ? material : material ? [material] : [])
-      for (const valor of Object.values(m as Record<string, unknown>))
-        if (valor && typeof valor === 'object' && (valor as { isTexture?: boolean }).isTexture)
-          texturas.add(valor as never)
-  })
-  let bytesDeTexturas = 0
-  for (const t of texturas) {
-    const largura = Number(t.image?.width ?? 0),
-      altura = Number(t.image?.height ?? 0)
-    if (!(largura > 0 && altura > 0)) continue
-    const comMip = t.generateMipmaps || (t.mipmaps?.length ?? 0) > 1
-    bytesDeTexturas += largura * altura * 4 * (comMip ? 4 / 3 : 1)
-  }
+  const censo = ajudantes.contarTexturas(cena.scene, renderer)
 
   const resumo = (valores: number[]) =>
     valores.length
@@ -343,7 +327,8 @@ export async function medirNoNavegador(
       geometrias: info?.memory.geometries ?? null,
       texturas: info?.memory.textures ?? null,
       programas: info?.programs?.length ?? null,
-      bytesDeTexturas: Math.round(bytesDeTexturas),
+      bytesDeTexturas: censo.bytes,
+      coberturaDeTexturas: censo.cobertura,
     },
     rota: {
       pontos: rota.length,
@@ -358,8 +343,15 @@ export async function medirNoNavegador(
 
 /** A expressão que roda `medirNoNavegador` na página, com as ajudantes por texto. */
 export function codigoDaMedida(opcoes: OpcoesDaMedida): string {
-  const ajudantes = [rotaPelasRegioes, rotaPeloTerreno, pontoNaRota, metrosDaRota, quantil]
-    .map((f) => `${f.name}: ${f.toString()}`)
+  const ajudantes = Object.entries({
+    rotaPelasRegioes,
+    rotaPeloTerreno,
+    pontoNaRota,
+    metrosDaRota,
+    quantil,
+    contarTexturas,
+  })
+    .map(([nome, f]) => `${nome}: ${f.toString()}`)
     .join(',\n')
   return `(${medirNoNavegador.toString()})(${JSON.stringify(opcoes)}, {\n${ajudantes}\n})`
 }

@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-30T14:47:46.895Z",
+  "environment": {
+    "id": "19c212a5-85c0-493c-9630-a7a0569e8412",
+    "name": "production"
+  },
+  "service": {
+    "id": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+    "name": "members",
+    "state": "live"
+  },
+  "variableNames": ["STUDIO_GALLERY_STORAGE_BASE_URL", "STUDIO_LESSON_MODEL_STORAGE_BASE_URL"],
+  "latestDeployment": {
+    "createdAt": "2026-11-30T03:56:01.696Z",
+    "id": "746e0a20-e092-4ccd-83a1-61c8ccd4a437",
+    "status": "SUCCESS",
+    "url": null
+  },
+  "skippedDeploys": true,
+  "deploymentUnchanged": true,
+  "staged": null
+}

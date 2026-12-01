@@ -316,7 +316,7 @@ export function buildContent(
   f: BlockForm,
   studioProject?: EditableStudioProject,
   previousContent?: LessonBlockContent,
-  pintaAsset?: unknown,
+  pintaAsset: unknown = null,
 ): LessonBlockContent {
   if (previousContent && Object.hasOwn(previousContent, 'solutionProject'))
     throw new Error(
@@ -506,7 +506,7 @@ export function buildContent(
       return {
         kind: 'pinta',
         purpose: f.toolPurpose,
-        // O desenho vem do editor embutido (o `saveBlock` já barrou o caso sem handle).
+        // The drawing reference is prepared by the whole-document writer; null remains an incomplete draft.
         initialAsset: pintaAsset,
         // "tudo" = SEM curadoria; o campo some do payload em vez de virar lista vazia (o
         // members trata ausente e vazia igual, mas gravar `[]` sugeriria uma escolha que

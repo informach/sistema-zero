@@ -280,6 +280,7 @@ export async function rebindCopiedAutomapBook(
   book: AutomapBook,
   before: readonly PintaWorkshopAsset[],
   assets: readonly PintaWorkshopAsset[],
+  options: { reusedSheets?: ReadonlySet<string> } = {},
 ): Promise<AutomapBook | null> {
   if (map.layers.length !== copy.layers.length || checkAutomapLayers(map, book)) return null
   const original = await automapSheetIndex(map, before)
@@ -300,7 +301,7 @@ export async function rebindCopiedAutomapBook(
         const current = original.get(plane.sheet)?.sha256 === plane.sha256
         plane.layer = layer.id
         plane.sheet = sheet
-        if (current) plane.sha256 = identity.sha256
+        if (current && !options.reusedSheets?.has(sheet)) plane.sha256 = identity.sha256
       }
   return checkAutomapLayers(copy, next) ? null : next
 }

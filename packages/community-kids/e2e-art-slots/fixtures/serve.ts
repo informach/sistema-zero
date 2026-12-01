@@ -12,7 +12,8 @@
  *   `StudioBlockView`), falando com `/api/members/*` como o BFF repassa ao gateway.
  *
  * Os vídeos ainda são `plannedVideo`: saem do manifesto antes de importar (a publicação pede a
- * mídia pronta). O resto da aula é o do manifesto, byte a byte.
+ * mídia pronta). O conteúdo da aula é o do manifesto; a semente histórica é admitida como
+ * documento integral pela mesma API nova de autoria antes da publicação.
  *
  * O segundo curso é o extra do Construtor "Minha primeira peça" (29/11/2026): a Aula 1 tem o bloco
  * de MOLDA (a oficina 3D de verdade, `MoldaBlockView`) que preenche a vaga `minha-peca`, e a Aula 2
@@ -30,6 +31,7 @@ import {
   judgeExecutionObservation,
   type SectionExecutionRule,
 } from '../../../core/src/learning/project-execution'
+import { createArtSlotsStorage } from './storage'
 
 const app = resolve(import.meta.dir, '../..')
 const root = resolve(app, '../..')
@@ -42,7 +44,7 @@ type MembersEnv = {
   app: MembersApp
   courses: {
     lessons: { id: string; slug: string; sortOrder: number }[]
-    blocks: { lessonId: string }[]
+    blocks: { id: string; lessonId: string; content: { kind: string; [key: string]: unknown } }[]
   }
   entitlements: unknown
 }
@@ -71,7 +73,12 @@ const { draftRequest } = (await import(
 const { buildApp, grantLifetime, seedSampleCourse } = (await import(
   resolve(membersDir, 'tests/helpers.ts')
 )) as {
-  buildApp(options: { projectExecutor: unknown }): MembersEnv
+  buildApp(options: {
+    projectExecutor: unknown
+    internalToken: string
+    pintaLessonSource: unknown
+    pintaLessonModelSource: unknown
+  }): MembersEnv
   grantLifetime(entitlements: unknown, options: { userId: string; courseRef: string }): unknown
   seedSampleCourse(
     courses: MembersEnv['courses'],
@@ -80,9 +87,28 @@ const { buildApp, grantLifetime, seedSampleCourse } = (await import(
     audience: 'adult',
   ): { lessonIds: string[] }
 }
-export const CRIANCA = '33333333-3333-3333-3333-333333333333'
+const { createPintaModelAuthoringFixture } = (await import(
+  resolve(membersDir, 'tests/fixtures/pinta-model-authoring.ts')
+)) as {
+  createPintaModelAuthoringFixture(): {
+    source: unknown
+    bytes(key: string): Uint8Array | undefined
+    publish(
+      app: MembersApp,
+      lessonId: string,
+      body: { content: { kind: string; [key: string]: unknown }; draftOnly: true },
+      headers: Record<string, string>,
+      blockId: string,
+    ): Promise<Response>
+  }
+}
+export const CRIANCA = '33333333-3333-4333-8333-333333333333'
+const models = createPintaModelAuthoringFixture()
+const token = 'ct03-art-slots-fixture-only'
+const storage = createArtSlotsStorage(CRIANCA, token, models.bytes)
 const ADMIN = {
   'content-type': 'application/json',
+  'x-internal-token': token,
   'x-auth-user-id': '11111111-1111-1111-1111-111111111111',
   'x-auth-user-role': 'admin',
   'x-auth-user-status': 'active',
@@ -93,10 +119,8 @@ const runtime = resolve(root, 'packages/studio-runtime/runtime')
 const checks = resolve(app, '.cache/art-slots-checks')
 mkdirSync(checks, { recursive: true })
 const studio = resolve(root, 'packages/studio')
-const driver = Bun.resolveSync(
-  'playwright-core',
-  dirname(Bun.resolveSync('@playwright/test', studio)),
-)
+// Page and runtime driver use the Chromium installed for this owning application.
+const driver = Bun.resolveSync('playwright-core', dirname(Bun.resolveSync('@playwright/test', app)))
 // O jogo 3D importa o three.js do esm.sh, e o executor responde com o three PINADO da imagem
 // (`runtime/node_modules/three`). Sem o node_modules do runtime instalado, o do Estúdio (a mesma
 // versão; o executor confere), como em `docs/aulas-interativas-tecnico/qa/minha-peca-browser.ts`.
@@ -126,10 +150,12 @@ for (const f of readdirSync(runtime))
 const chromium =
   process.env.SZ_CHECK_CHROMIUM ??
   (
-    createRequire(resolve(studio, 'package.json'))('@playwright/test') as {
+    createRequire(resolve(app, 'package.json'))('@playwright/test') as {
       chromium: { executablePath(): string }
     }
   ).chromium.executablePath()
+if (!existsSync(chromium))
+  throw new Error('Instale o Chromium do Community Kids antes deste ensaio.')
 let run = 0
 async function localCheck(_url: string | URL, init?: RequestInit): Promise<Response> {
   const body = JSON.parse(String(init?.body)) as {
@@ -184,6 +210,9 @@ async function localCheck(_url: string | URL, init?: RequestInit): Promise<Respo
 
 // ── O members, com os extras importados e publicados ───────────────────────────────────────────
 const env = buildApp({
+  internalToken: token,
+  pintaLessonSource: storage.source,
+  pintaLessonModelSource: models.source,
   projectExecutor: createStudioRuntimeChecker({
     runtimeUrl: 'http://executor.local',
     runtimeToken: 'ensaio',
@@ -191,6 +220,15 @@ const env = buildApp({
     timeoutMs: 150_000,
   }),
 })
+const storageRoute = storage.connect(env.app)
+// The test teacher is an authenticated internal caller too; keep the real token guard enabled.
+const authoringApp: MembersApp = {
+  handle(request) {
+    const headers = new Headers(request.headers)
+    headers.set('x-internal-token', token)
+    return env.app.handle(new Request(request, { headers }))
+  },
+}
 
 /**
  * Prepara o curso de exemplo do helper com as aulas do extra (só os slugs e os blocos dele). O
@@ -302,6 +340,20 @@ async function importarEPublicar(options: {
     courseSlug: options.slug,
     lessonSlug: options.lessonSlug,
   })
+  const { importedLearningId } = await import(
+    resolve(membersDir, 'src/domain/learning/learning-import.ts')
+  )
+  for (const block of document.blocks) {
+    if (!('content' in block) || block.content.kind !== 'pinta') continue
+    const attached = await models.publish(
+      authoringApp,
+      options.lessonId,
+      { content: block.content, draftOnly: true },
+      {},
+      importedLearningId(options.lessonId, 'block', block.key),
+    )
+    if (attached.status !== 200) throw new Error(`Modelo completo: ${await attached.text()}`)
+  }
   const admin = (action: string, body: unknown) =>
     env.app.handle(
       new Request(`http://localhost/members/admin/lessons/${options.lessonId}/${action}`, {
@@ -320,10 +372,10 @@ async function importarEPublicar(options: {
     operationId: crypto.randomUUID(),
   })
   if (applied.status !== 200) throw new Error(`Importação: ${await applied.text()}`)
-  const draft = (await (await draftRequest(env.app, options.lessonId, '')).json()) as {
+  const draft = (await (await draftRequest(authoringApp, options.lessonId, '')).json()) as {
     revision: number
   }
-  const published = await draftRequest(env.app, options.lessonId, '/publish', 'POST', {
+  const published = await draftRequest(authoringApp, options.lessonId, '/publish', 'POST', {
     expectedRevision: draft.revision,
     operationId: crypto.randomUUID(),
     readyVideoIds: [],
@@ -355,7 +407,7 @@ for (const lessonSlug of ['aula-1', 'aula-2'])
     slug: pecaSlug,
     lessonSlug,
     lessonId: peca[lessonSlug] as string,
-    manifesto: `docs/aulas-interativas/construtor/minha-primeira-peca/minha-peca-${lessonSlug}.manifesto.json`,
+    manifesto: `packages/community-kids/e2e-art-slots/fixtures/molda-course/minha-peca-${lessonSlug}.manifesto.json`,
   })
 
 // O extra do Construtor "O Jogo do Meu Jeito" (reescrito em 29/11/2026): as Aulas 2 e 3 desenham a
@@ -448,7 +500,7 @@ function workerBundle(name: string): Promise<string | null> {
 /** O gabarito da Aula 2 (o projeto do Admin, com o foguete de exemplo nos materiais). */
 const gabaritoPeca = resolve(
   root,
-  'docs/aulas-interativas/construtor/minha-primeira-peca/minha-peca-aula-2.szproject.json',
+  'packages/community-kids/e2e-art-slots/fixtures/molda-course/minha-peca-aula-2.szproject.json',
 )
 
 // ── A página: CSS do app, o bundle do player e o repasse das rotas do BFF ──────────────────────
@@ -480,7 +532,11 @@ async function repassar(request: Request, path: string): Promise<Response> {
   const response = await env.app.handle(
     new Request(`http://localhost${upstream}`, {
       method,
-      headers: { 'content-type': 'application/json', 'x-auth-user-id': CRIANCA },
+      headers: {
+        'content-type': 'application/json',
+        'x-auth-user-id': CRIANCA,
+        'x-internal-token': token,
+      },
       ...(method === 'GET' || method === 'HEAD' ? {} : { body: await request.text() }),
     }),
   )
@@ -498,6 +554,8 @@ Bun.serve({
   idleTimeout: 180,
   async fetch(request) {
     const path = new URL(request.url).pathname
+    const stored = await storageRoute(request)
+    if (stored) return stored
     if (path === '/client.js') return new Response(js)
     if (path === '/app.css')
       return new Response(styles.css, { headers: { 'Content-Type': 'text/css' } })

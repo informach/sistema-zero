@@ -1,5 +1,6 @@
 import { ValidationError } from '@sistemazero/core/errors'
-import type { LessonDraftCommand } from '@sistemazero/core/learning'
+import { isGalleryDeliveryConfig, type LessonDraftCommand } from '@sistemazero/core/learning'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { getSchemaValidator, type TSchema, t } from 'elysia'
 import type { LessonBlockContent } from '../../domain/course/lesson-block'
 import { LESSON_BLOCK_KINDS } from '../../domain/course/lesson-block'
@@ -56,7 +57,9 @@ const Video = t.Object({
 export const DraftCommandSchema = t.Object({
   expectedRevision: Id,
   operationId: Id,
+  modelSourceURL: t.Optional(t.String({ maxLength: 8192 })),
   change: t.Union([
+    t.Object({ type: t.Literal('pinta-model'), blockId: Id, model: t.Unknown() }),
     t.Object({
       type: t.Literal('studio-example'),
       blockId: Id,
@@ -128,10 +131,48 @@ export function parsePublishedLessonBlock(value: unknown): LessonBlockContent {
       Object.entries(value).filter(([key]) => !['embedType', 'src', 'height'].includes(key)),
     )
   }
-  const result = publishedBlockValidator.safeParse(value)
+  const model = nativePintaModel(value)
+  const result = publishedBlockValidator.safeParse(
+    model ? pintaValidationShape(value, model) : value,
+  )
   if (!result.success)
     throw new ValidationError('Preencha os campos obrigatórios deste bloco antes de publicar.')
-  return result.data
+  return model ? ({ ...result.data, initialAsset: model } as LessonBlockContent) : result.data
+}
+
+function nativePintaModel(value: unknown) {
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    !('kind' in value) ||
+    value.kind !== 'pinta' ||
+    !('initialAsset' in value)
+  )
+    return null
+  const asset = value.initialAsset
+  if (
+    !asset ||
+    typeof asset !== 'object' ||
+    !('kind' in asset) ||
+    asset.kind !== 'pinta-lesson-model'
+  )
+    return null
+  if ('gallery' in value && isGalleryDeliveryConfig(value.gallery, 'pinta'))
+    throw new ValidationError('A galeria não recebe um modelo inicial.')
+  const parsed = PintaLessonModelSchema.safeParse(asset)
+  if (!parsed.success)
+    throw new ValidationError('O modelo completo precisa manter sua referência original.')
+  return parsed.data
+}
+/** Validate legacy block controls without duplicating the native model schema; the original reference is returned unchanged. */
+function pintaValidationShape(
+  value: unknown,
+  model: NonNullable<ReturnType<typeof nativePintaModel>>,
+) {
+  return {
+    ...(value as Record<string, unknown>),
+    initialAsset: { id: model.root.id, name: model.root.name.slice(0, 100), kind: model.root.kind },
+  }
 }
 /**
  * Diz QUAL bloco e QUAL campo reprovaram.
@@ -167,9 +208,23 @@ function blockRejection(content: { kind: string }): string {
 export function draftCommand(value: typeof DraftCommandSchema.static): LessonDraftCommand {
   if (value.change.type === 'block') {
     const { content } = value.change.block
-    if (!draftBlockValidator.Check(content)) {
+    const model = nativePintaModel(content)
+    if (!draftBlockValidator.Check(model ? pintaValidationShape(content, model) : content)) {
       throw new ValidationError(blockRejection(content))
     }
   }
-  return value
+  if (value.change.type === 'pinta-model') {
+    const parsed = PintaLessonModelSchema.safeParse(value.change.model)
+    if (!parsed.success) throw new ValidationError('A referência do modelo didático não confere.')
+    return {
+      expectedRevision: value.expectedRevision,
+      operationId: value.operationId,
+      change: { ...value.change, model: parsed.data },
+    }
+  }
+  return {
+    expectedRevision: value.expectedRevision,
+    operationId: value.operationId,
+    change: value.change,
+  }
 }

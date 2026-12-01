@@ -10,7 +10,11 @@ import { supportsPythonPintaScenes } from '../runtime/python/pintaScenesContract
 import { hasPygameExtension } from '../runtime/python/pygame/contract'
 import { hasTurtleExtension } from '../runtime/python/turtle/contract'
 import { TURTLE_PINTA_SHAPES_SOURCES } from '../runtime/python/turtle/formasDoPinta.generated'
-import { pythonFilesToTree, refinePythonProjectDocument } from '../state/pythonProjectValidation'
+import {
+  type PythonProjectDocument,
+  preparePythonProjectMaterials,
+  pythonFilesToTree,
+} from '../state/pythonProjectValidation'
 import type { ExportFileMap } from './fileMap'
 import { browserSvgRasterizer, hasPgzeroExtension, type SvgRasterizer } from './pgzeroDesktop'
 import { buildPythonSourceMetadata } from './pythonSourceMetadata'
@@ -22,15 +26,21 @@ import { captureSourceExportCatalog } from './sourceRuntimeCatalog'
 export async function buildPythonSourceFiles(
   raw: unknown,
   catalog?: StudioRuntimeCatalog | null,
-  options: { rasterizeSvg?: SvgRasterizer } = {},
+  options: { rasterizeSvg?: SvgRasterizer; signal?: AbortSignal } = {},
 ): Promise<SourceFilesResult> {
   const runtimeCatalog = captureSourceExportCatalog(catalog)
-  const project = await refinePythonProjectDocument(raw)
+  const { project, regionalMaterials } = await preparePythonProjectMaterials(raw, {
+    signal: options.signal,
+  })
   const release = await resolveSourceRelease(project, runtimeCatalog)
   const canvas = supportsPythonPintaScenes(
     project.installedExtensions,
     release?.manifest.python?.features,
   )
+  if (regionalMaterials && release && !canvas)
+    throw new Error(
+      'A release deste projeto não declara o leitor dos cenários regionais. O PNG e o programa foram preservados.',
+    )
   assertPythonVisualDraftSettled(project)
   const tree = project.kind === 'pro' ? project.tree : pythonFilesToTree(project.files)
   const sourceFiles: Record<string, string> = Object.fromEntries(
@@ -42,10 +52,14 @@ export async function buildPythonSourceFiles(
     node.kind === 'dir' ? [path] : [],
   )
   const files: ExportFileMap = { ...sourceFiles }
-  const bundle = await buildPythonAssetBundle(project.assets, {
-    files: Object.keys(files),
-    directories,
-  })
+  const bundle = await buildPythonAssetBundle(
+    project.assets,
+    {
+      files: Object.keys(files),
+      directories,
+    },
+    regionalMaterials,
+  )
   for (const [path, bytes] of bundle.files) files[path] = bytes
   let pgzero = null
   if (hasPgzeroExtension(project)) {
@@ -129,7 +143,7 @@ export async function buildPythonSourceFiles(
 }
 
 async function resolveSourceRelease(
-  project: Awaited<ReturnType<typeof refinePythonProjectDocument>>,
+  project: PythonProjectDocument,
   catalog: StudioRuntimeCatalog | null,
 ) {
   if (catalog) {

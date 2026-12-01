@@ -123,9 +123,8 @@ async function sintetizar(
       method: 'POST',
       headers: { 'xi-api-key': cfg.apiKey, 'content-type': 'application/json' },
       body: JSON.stringify(payloadDaSinteseDoZappy(roteiro, MODELO)),
-      // ⚠⚠ O teto por frase entra na CONTA da rota inteira: 24 falas em ondas de 8 são 3 ondas, e a
-      // 20 s cada o pior caso fica em ~60 s — abaixo do corte de ~100 s do Cloudflare, que devolveria
-      // um 524 sem mensagem. Uma frase de verdade leva ~3 s.
+      // Limite individual da síntese. O lote usa quatro chamadas simultâneas;
+      // esse prazo não representa um orçamento global para todas as falas.
       signal: AbortSignal.timeout(20_000),
     },
   )

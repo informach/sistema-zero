@@ -12,6 +12,8 @@ import {
 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { deleteObjectPrefixes } from '@sistemazero/core/creations'
+import type { VerifiedGzipBlob } from '@sistemazero/core/http/gzip-file'
+import { pintaLessonModelUploadKey } from '@sistemazero/core/learning/pinta-lesson-model'
 import { getEnv } from '@/lib/env'
 import { createCourseObjectCopier } from './course-object-copy'
 
@@ -514,4 +516,96 @@ export async function r2ObjectExists(key: string): Promise<boolean> {
 
 export function r2PublicUrl(key: string): string {
   return `${requireR2Config().publicBaseUrl}/${normalizeKey(key)}`
+}
+
+function isTeachingModelKey(key: string, finalOnly = false): boolean {
+  if (/^admin\/pinta-lesson-models\/[a-f0-9]{64}\.pinta-lesson\.gz$/.test(key)) return true
+  if (finalOnly) return false
+  const parts = key.split('/')
+  if (
+    parts.length !== 6 ||
+    parts[0] !== 'admin' ||
+    parts[1] !== 'pinta-lesson-model-uploads' ||
+    parts[5] !== 'document.gz'
+  )
+    return false
+  const [, , userId, lessonId, requestId] = parts
+  if (!userId || !lessonId || !requestId) return false
+  try {
+    return pintaLessonModelUploadKey(userId, lessonId, requestId) === key
+  } catch {
+    return false
+  }
+}
+
+/** Didactic model files share one private-bucket adapter, separate from account creations. */
+export const r2TeachingModelStorage = {
+  async open(key: string, signal?: AbortSignal): Promise<VerifiedGzipBlob | null> {
+    if (!isTeachingModelKey(key)) throw Error('Chave do modelo didático inválida.')
+    const cfg = requirePrivateR2Config()
+    try {
+      const object = await getClient(cfg).send(
+        new GetObjectCommand({ Bucket: cfg.bucket, Key: key }),
+        { abortSignal: signal },
+      )
+      if (!object.Body) throw Error('Modelo sem conteúdo.')
+      return {
+        body: object.Body.transformToWebStream(),
+        contentLength: object.ContentLength ?? null,
+        contentType: object.ContentType ?? null,
+      }
+    } catch (error) {
+      const name = error && typeof error === 'object' && 'name' in error ? error.name : null
+      if (name === 'NoSuchKey' || name === 'NotFound' || name === '404') return null
+      throw error
+    }
+  },
+  async create(
+    input: { key: string; body: Uint8Array; contentType: string },
+    signal?: AbortSignal,
+  ): Promise<boolean> {
+    if (
+      !isTeachingModelKey(input.key, true) ||
+      input.contentType !== 'application/gzip' ||
+      input.body.byteLength < 1 ||
+      input.body.byteLength > 40 * 1024 * 1024
+    )
+      throw Error('Arquivo do modelo didático inválido.')
+    const cfg = requirePrivateR2Config()
+    try {
+      await getClient(cfg).send(
+        new PutObjectCommand({
+          Bucket: cfg.bucket,
+          Key: input.key,
+          Body: input.body,
+          ContentType: input.contentType,
+          CacheControl: 'private, max-age=31536000, immutable',
+          IfNoneMatch: '*',
+        }),
+        { abortSignal: signal },
+      )
+      return true
+    } catch (error) {
+      const name = error && typeof error === 'object' && 'name' in error ? error.name : null
+      if (name === 'PreconditionFailed') return false
+      throw error
+    }
+  },
+}
+export async function r2PresignTeachingModelGet(key: string): Promise<string> {
+  if (!isTeachingModelKey(key, true)) throw Error('Chave do modelo didático inválida.')
+  return r2PresignGetIn(requirePrivateR2Config().bucket, key, 300)
+}
+
+/** Production course transfers can create only a canonical didactic model in the configured private target. */
+export async function r2CreateCoursePintaModel(
+  input: { bucket: string; key: string; body: Uint8Array; contentType: string },
+  signal: AbortSignal,
+) {
+  if (input.bucket !== requirePrivateR2Config().bucket)
+    throw Error('Bucket de destino do modelo inválido.')
+  return r2TeachingModelStorage.create(
+    { key: input.key, body: input.body, contentType: input.contentType },
+    signal,
+  )
 }

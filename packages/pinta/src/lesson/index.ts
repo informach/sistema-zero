@@ -21,5 +21,11 @@ export * from '../assets'
  * perfil), isolado da galeria pessoal da criança.
  */
 export { createPintaPersistence, type PintaPersistence } from '../state/persistence'
-export type { PintaHandle, PintaLessonFeatures, PintaLessonProps } from './PintaLesson'
+export { createWorkshopPintaPersistence } from '../state/workshopPersistence'
+export type {
+  PintaHandle,
+  PintaLessonDocumentSnapshot,
+  PintaLessonFeatures,
+  PintaLessonProps,
+} from './PintaLesson'
 export { PintaLesson } from './PintaLesson'

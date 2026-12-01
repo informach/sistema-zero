@@ -104,3 +104,25 @@ describe('resolvePintaSeed', () => {
     expect(carryover).not.toHaveBeenCalled()
   })
 })
+
+test('modelo completo é lazy: entrega e cadeia já guardadas vencem sem baixar o modelo', async () => {
+  const base = {
+    initialAsset: { kind: 'pinta-lesson-model' },
+    chain: 'continua',
+    loadSubmission: async () => MINHA,
+    loadCarryover: async () => ANTERIOR,
+    loadInitial: nunca,
+  }
+  expect(await resolvePintaSeed({ ...base, submitted: true })).toBe(MINHA)
+  expect(await resolvePintaSeed({ ...base, submitted: false })).toBe(ANTERIOR)
+  const loadInitial = mock(async () => 'documento-completo')
+  expect(
+    await resolvePintaSeed({
+      ...base,
+      submitted: false,
+      loadCarryover: async () => null,
+      loadInitial,
+    }),
+  ).toBe('documento-completo')
+  expect(loadInitial).toHaveBeenCalledTimes(1)
+})

@@ -74,12 +74,13 @@ function fracao(caixa: Caixa, largura: number, altura: number): PintaSpriteHitbo
   // O arredondamento não pode empurrar a caixa para fora do quadro (y .0625 + h .9375 viraria
   // .063 + .938 = 1,001): o Estúdio e o jogo recusam `x + w > 1` e a caixa sumiria calada.
   const dentro = (inicio: number, tamanho: number) => {
-    let t = casas(tamanho)
+    // Uma forma vetorial menor que a precisão continua positiva, inclusive na borda.
+    let t = Math.max(0.001, casas(tamanho))
     while (t > 0.001 && inicio + t > 1) t = casas(t - 0.001)
     return t
   }
-  const rx = casas(x)
-  const ry = casas(y)
+  const rx = Math.min(0.999, casas(x))
+  const ry = Math.min(0.999, casas(y))
   return { x: rx, y: ry, w: dentro(rx, w), h: dentro(ry, h) }
 }
 

@@ -364,6 +364,10 @@ export function applyCreditToQuote(
 
 const LEARNING_ACTIONS = ['start', 'continue', 'edit', 'execute', 'read', 'export'] as const
 const FREE_TOOLS = ['studio', 'pinta', 'molda', 'pensa'] as const
+type ResourceAccessDelivery = Extract<
+  PurchasedOfferComponent['delivery'],
+  { kind: 'resource_access' }
+>
 
 export class BenefitDeliveryError extends Error {
   readonly code = 'BENEFIT_NOT_DELIVERABLE'
@@ -405,10 +409,7 @@ export function benefitDelivery(
       profileCapacity: benefits.libraryProfileCapacity * quantity,
     }
   }
-  const resources: Extract<
-    PurchasedOfferComponent['delivery'],
-    { kind: 'resource_access' }
-  >['resources'][number][] = []
+  const resources: ResourceAccessDelivery['resources'][number][] = []
   if (benefits.journey) resources.push({ kind: 'journey', audience: 'kids' })
   if (benefits.freeTools) for (const tool of FREE_TOOLS) resources.push({ kind: 'free_tool', tool })
   if (benefits.game) resources.push({ kind: 'arquipelago', worldRef: 'vagalume' })

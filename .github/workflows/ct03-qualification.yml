@@ -1,0 +1,549 @@
+name: CT03 documento regional das aulas
+on:
+  push:
+    branches:
+      - feature/ct03-pinta-aulas-20261129
+concurrency:
+  group: ct03-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: mkdir -p .cache/ct03
+      - name: Referência imutável pequena e vínculo exato da cópia
+        run: bun --no-env-file test ./packages/core/src/learning/pinta-lesson-delivery.test.ts ./packages/core/src/learning/pinta-lesson-model.test.ts ./packages/core/src/learning/pinta-lesson-model-change.test.ts 2>&1 | tee .cache/ct03/reference.log
+      - name: Selagem integral com a escrita condicional existente e regressão do gzip canônico
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/core/src/creations/pinta-lesson-storage.test.ts ./packages/member-shell/tests/pinta-lesson-seal.test.ts ./packages/member-shell/tests/pinta-causal-content.test.ts 2>&1 | tee .cache/ct03/seal.log
+      - name: API real de gravação selada e BFF com gzip inteiro
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/members/tests/integration/pinta-lesson-draft.test.ts ./packages/members/tests/integration/pinta-lesson-model-authoring.test.ts ./packages/member-shell/tests/pinta-lesson-draft.test.ts 2>&1 | tee .cache/ct03/draft-seal-api.log
+      - name: Upload privado do modelo, sessão da equipe e conferência real dos bytes pelo Members
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/member-shell/tests/pinta-lesson-model-upload.test.ts 2>&1 | tee .cache/ct03/model-upload.log
+      - name: Captura por abertura com fila real, upload privado e vínculo autorizado
+        if: success() || failure()
+        run: bun --no-env-file test ./scripts/qa/ct03-model-capture.integration.ts 2>&1 | tee .cache/ct03/model-capture.log
+      - name: Nuvem completa por HTTP e reabertura sem cópia local
+        if: success() || failure()
+        run: bun --no-env-file test ./scripts/qa/ct03-native-cloud.integration.ts 2>&1 | tee .cache/ct03/native-cloud-http.log
+      - name: Bloco real da aula com nuvem, entrega imutável e contexto local vazio
+        if: success() || failure()
+        run: bun --no-env-file test --preload ./packages/pinta/scripts/ct03-ui-setup.ts ./packages/pinta/scripts/ct03-lesson-ui.integration.tsx 2>&1 | tee .cache/ct03/host-ui.log
+      - name: Leitura privada real do Pinta e regressão das cópias Python
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/members/tests/unit/pinta-lesson-source.test.ts ./packages/members/tests/unit/pinta-lesson-model-admission.test.ts ./packages/members/tests/unit/studio-gallery-source.test.ts ./packages/member-shell/tests/pinta-lesson-document.test.ts 2>&1 | tee .cache/ct03/server-source.log
+      - name: Entrega nativa completa, identidade, concorrência e recado no serviço real
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/members/tests/integration/pinta-lesson-delivery.test.ts ./packages/members/tests/integration/gallery-delivery.test.ts 2>&1 | tee .cache/ct03/delivery.log
+      - name: BFF privado, cancelamento e segurança do gateway
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/member-shell/tests/pinta-lesson-delivery.test.ts ./packages/member-shell/tests/pinta-lesson-read.test.ts ./packages/member-shell/tests/pinta-lesson-review-read.test.ts ./packages/api-gateway/tests/unit/config.test.ts ./packages/api-gateway/tests/unit/hmac-consumer-routes.test.ts 2>&1 | tee .cache/ct03/delivery-routes.log
+      - name: Raiz, fechamento, transação, preservação e entrada pura de servidor
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/pinta/src/assets/lessonFingerprint.test.ts ./packages/pinta/src/assets/lesson.test.ts ./packages/pinta/src/assets/purity.test.ts ./packages/pinta/src/state/lessonDocumentPersistence.test.ts ./packages/pinta/src/state/lessonDocumentRecovery.test.ts ./packages/pinta/src/state/workshopPersistence.test.ts 2>&1 | tee .cache/ct03/tests.log
+      - name: Editor público da aula e captura completa
+        if: success() || failure()
+        run: cd packages/pinta && bun --no-env-file test ./src/lesson/pintaLessonUi.test.tsx ./src/lesson/pintaLessonHostChrome.test.tsx ./src/lesson/pintaLessonDocumentUi.test.tsx 2>&1 | tee ../../.cache/ct03/editor.log
+      - name: Contraprova do produtor anterior com peça alterada e raiz igual
+        if: success() || failure()
+        run: |
+          source=packages/member-shell/src/components/pinta/lesson-pinta-draft.ts
+          cp "$source" .cache/ct03/producer-approved-source.txt
+          trap 'cp .cache/ct03/producer-approved-source.txt "$source"' EXIT
+          git show 62a2ba253ac7a73b05132f5085e9eb6bf67e8634:"$source" > "$source"
+          set +e
+          bun --no-env-file test ./packages/member-shell/tests/fixtures/pinta-lesson-draft-document.fixture.ts --test-name-pattern 'peça alterada durante a captura' > .cache/ct03/producer-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/producer-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/producer-red.log","utf8"); if(!s.includes("Expected promise that rejects") || !s.includes("1 fail")) process.exit(1)'
+      - name: Produtor completo e compatibilidade dos rascunhos existentes
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/member-shell/tests/pinta-lesson-draft-document.test.ts ./packages/member-shell/tests/pinta-lesson-document-draft.test.ts ./packages/member-shell/tests/lesson-draft-persistence.test.ts 2>&1 | tee .cache/ct03/producer.log
+      - name: Compatibilidade da semeadura e confirmação de envio
+        if: success() || failure()
+        run: cd packages/member-shell && bun --no-env-file test ./tests/pinta-seed.test.ts ./tests/pinta-loader.test.ts ./tests/pinta-submission.test.ts 2>&1 | tee ../../.cache/ct03/legacy-host.log
+      - name: Transporte real de reserva, PUT, commit e conflito
+        if: success() || failure()
+        run: cd packages/community-kids && bun --no-env-file test ./tests/lesson-draft-cloud.test.ts 2>&1 | tee ../../.cache/ct03/transport.log
+      - name: Contraprova da origem opaca anterior nos consumidores de continuidade
+        if: success() || failure()
+        run: |
+          chain=packages/members/src/application/get-studio-carryover/get-studio-carryover.service.ts
+          art=packages/members/src/application/get-art-slots/get-art-slots.service.ts
+          cp "$chain" .cache/ct03/chain-source.txt
+          cp "$art" .cache/ct03/art-source.txt
+          trap 'cp .cache/ct03/chain-source.txt "$chain"; cp .cache/ct03/art-source.txt "$art"' EXIT
+          git show e0442392ea5a40b71a2f777d5072d437f2d07cf2:"$chain" > "$chain"
+          git show e0442392ea5a40b71a2f777d5072d437f2d07cf2:"$art" > "$art"
+          set +e
+          bun --no-env-file test ./packages/members/tests/integration/pinta-lesson-continuity.test.ts > .cache/ct03/continuity-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/continuity-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/continuity-red.log","utf8"); if(!s.includes("2 fail") || !s.includes("2 pass") || !s.includes("Received: 200")) process.exit(1)'
+      - name: Contraprova da recusa antiga do mapa completo na vaga da aula
+        if: success() || failure()
+        run: |
+          source=packages/members/src/application/content-admin/content-admin.service.ts
+          cp "$source" .cache/ct03/map-slot-source.txt
+          trap 'cp .cache/ct03/map-slot-source.txt "$source"' EXIT
+          git show 3d5345297bf68dc85cf95f42d003a7baaa7351a3:"$source" > "$source"
+          set +e
+          bun --no-env-file test ./packages/members/tests/integration/art-slots-course.test.ts --test-name-pattern 'modelo integral leva as peças' > .cache/ct03/map-slot-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/map-slot-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/map-slot-red.log","utf8"); if(!s.includes("1 fail") || !s.includes("Received: 400")) process.exit(1)'
+      - name: Continuidade nativa com origem autorizada e regressão das aulas existentes
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/members/tests/integration/pinta-lesson-continuity.test.ts ./packages/members/tests/integration/pinta.test.ts ./packages/members/tests/integration/art-slots-read.test.ts ./packages/members/tests/integration/art-slots-course.test.ts 2>&1 | tee .cache/ct03/continuity.log
+      - name: Contraprova da fila anterior com modelos de blocos diferentes
+        if: success() || failure()
+        run: |
+          source=packages/admin/src/lib/lesson-draft-session.ts
+          cp "$source" .cache/ct03/draft-session-source.txt
+          trap 'cp .cache/ct03/draft-session-source.txt "$source"' EXIT
+          git show c8b5a862534a16bf2ab602babe2c7b8aea0fb592:"$source" > "$source"
+          set +e
+          bun --no-env-file test ./packages/admin/tests/lesson-draft-session.test.ts --test-name-pattern 'modelos de dois blocos' > .cache/ct03/model-queue-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/model-queue-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/model-queue-red.log","utf8"); if(!s.includes("1 fail") || !s.includes("Expected: 2") || !s.includes("Received: 1")) process.exit(1)'
+      - name: Fila real do rascunho com modelos e regressão da autoria existente
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/admin/tests/lesson-draft-session.test.ts ./packages/admin/tests/lesson-form-content.test.ts 2>&1 | tee .cache/ct03/model-queue.log
+      - name: Identidade da criança e revisão no componente real de maestria
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/admin/tests/fixtures/mastery-evidence.fixture.tsx 2>&1 | tee .cache/ct03/mastery-ui.log
+      - name: Embed real do Admin abre modelo integral e recusa arquivo ausente sem desenho vazio
+        if: success() || failure()
+        run: bun --no-env-file test --preload ./packages/pinta/scripts/ct03-ui-setup.ts ./packages/pinta/scripts/ct03-admin-model-ui.integration.tsx 2>&1 | tee .cache/ct03/model-preview.log
+      - name: Documento local do professor, recuperação integral e conflito entre abas
+        if: success() || failure()
+        run: bun --no-env-file test --preload ./packages/pinta/scripts/ct03-ui-setup.ts ./packages/pinta/scripts/ct03-teacher-model-local.integration.ts 2>&1 | tee .cache/ct03/teacher-local.log
+      - name: Formulário real do professor, StrictMode e saída com upload pendente
+        if: success() || failure()
+        run: bun --no-env-file test --preload ./packages/pinta/scripts/ct03-ui-setup.ts ./packages/pinta/scripts/ct03-teacher-model-ui.integration.tsx 2>&1 | tee .cache/ct03/teacher-ui.log
+      - name: Modelo privado na promoção e regressão das mídias de curso
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/admin/tests/course-object-copy.test.ts ./packages/admin/tests/course-transfer.test.ts ./packages/admin/tests/course-pinta-model-copy.test.ts ./packages/core/src/course/publication-media.test.ts ./packages/core/src/course/publication.test.ts ./packages/members/tests/unit/course-audience-sync.test.ts 2>&1 | tee .cache/ct03/model-transfer.log
+      - name: Exportação do envelope completo sem leitura da galeria pessoal
+        if: success() || failure()
+        run: cd packages/pinta && bun --no-env-file test ./src/export/studioLibrary.test.ts 2>&1 | tee ../../.cache/ct03/art-export.log
+      - name: Contraprova dos conjuntos e mundos completos na exportação anterior
+        if: success() || failure()
+        run: |
+          library=packages/pinta/src/export/studioLibrary.ts
+          bundle=packages/pinta/src/export/studioMapBundle.ts
+          cp "$library" .cache/ct03/complete-world-library.txt
+          cp "$bundle" .cache/ct03/complete-world-bundle.txt
+          trap 'cp .cache/ct03/complete-world-library.txt "$library"; cp .cache/ct03/complete-world-bundle.txt "$bundle"' EXIT
+          git show d394fac55d7b53c686e71cbb44b0f7470a1430c8:"$library" > "$library"
+          git show d394fac55d7b53c686e71cbb44b0f7470a1430c8:"$bundle" > "$bundle"
+          set +e
+          (cd packages/pinta && bun --no-env-file test ./src/export/studioPortableImage.test.ts --test-name-pattern 'mundo completo da aula:') > .cache/ct03/complete-world-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/complete-world-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/complete-world-red.log","utf8"); if(!s.includes("5 fail")) process.exit(1)'
+      - name: Contraprova do leitor antigo para cópias editáveis nativas
+        if: success() || failure()
+        run: |
+          source=packages/pinta/src/export/studioLibrary.ts
+          cp "$source" .cache/ct03/native-library-source.txt
+          trap 'cp .cache/ct03/native-library-source.txt "$source"' EXIT
+          git show 0af401abb7aaa617230e457a5215fffcce06242d:"$source" > "$source"
+          set +e
+          bun --no-env-file test ./packages/member-shell/tests/ct03-studio-native-import.integration.ts --test-name-pattern 'cópia editável nativa:' > .cache/ct03/native-import-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/native-import-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/native-import-red.log","utf8"); if(!s.includes("4 fail")) process.exit(1)'
+      - name: Contraprova do reaproveitamento sem identidade dos objetos de chegada
+        if: success() || failure()
+        run: |
+          source=packages/pinta/src/export/studioLibrary.ts
+          cp "$source" .cache/ct03/reused-portal-library.txt
+          trap 'cp .cache/ct03/reused-portal-library.txt "$source"' EXIT
+          git show bf1cc19231a4c104de6ffaed21e33496e7fd7dd8:"$source" > "$source"
+          set +e
+          bun --no-env-file test ./packages/member-shell/tests/ct03-studio-native-import.integration.ts --test-name-pattern 'portas copiadas conservam' > .cache/ct03/reused-portal-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/reused-portal-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/reused-portal-red.log","utf8"); if(!s.includes("2 fail") || !s.includes("Uma chegada")) process.exit(1)'
+      - name: Contraprova da gravação sem observar a dependência reaproveitada
+        if: success() || failure()
+        run: |
+          source=packages/pinta/src/state/persistence.ts
+          cp "$source" .cache/ct03/native-dependency-writer.txt
+          trap 'cp .cache/ct03/native-dependency-writer.txt "$source"' EXIT
+          git show bf1cc19231a4c104de6ffaed21e33496e7fd7dd8:"$source" > "$source"
+          set +e
+          bun --no-env-file test ./packages/member-shell/tests/ct03-studio-native-import.integration.ts --test-name-pattern 'cópia nativa recusa alteração' > .cache/ct03/native-dependency-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/native-dependency-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/native-dependency-red.log","utf8"); if(!s.includes("1 fail") || !s.includes("toMatchObject")) process.exit(1)'
+      - name: Cópia editável nativa em IndexedDB real emulado com regras e portas
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/member-shell/tests/ct03-studio-native-import.integration.ts 2>&1 | tee .cache/ct03/native-editable-import.log
+      - name: Regressão de importação e restauro de galeria e versões de recursos
+        if: success() || failure()
+        run: cd packages/pinta && bun --no-env-file test ./src/export/studioImportDrawings.test.ts ./src/state/resourceImport.test.ts ./src/core/assetDependencies.test.ts ./src/core/sceneDocument.test.ts ./src/core/sourceRef.test.ts ./src/core/sceneMapClosure.test.ts ./src/tiles/resourceVersions.test.ts ./src/state/galleryStore.test.ts ./src/state/workshopGallery.test.ts ./src/state/workshopProjectedGallery.test.ts ./src/state/workshopRegionsBackup.test.ts ./src/state/localAuthority.test.ts ./src/state/localRegionAuthority.test.ts 2>&1 | tee ../../.cache/ct03/native-import-regressions.log
+      - name: PNG portátil da aula com pixels e metadados reais de animações e portas
+        if: success() || failure()
+        run: cd packages/pinta && bun --no-env-file test ./src/export/studioPortableImage.test.ts 2>&1 | tee ../../.cache/ct03/art-portable.log
+      - name: Vagas de arte com entrega completa e perfil conferido
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/member-shell/tests/lesson-art.test.ts 2>&1 | tee .cache/ct03/art-load.log
+      - name: Persistência real da aula em bancos de perfis distintos e regressão de conflitos
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/member-shell/tests/lesson-studio-scoped-storage.test.ts ./packages/member-shell/tests/lesson-draft-persistence.test.ts ./packages/member-shell/tests/lesson-draft-outdated.test.ts 2>&1 | tee .cache/ct03/lesson-storage-scoped.log
+      - name: Migração entre bancos com recuperação integral e concorrência
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/studio/src/project-migrations/lessonScopedStorage.test.ts 2>&1 | tee .cache/ct03/lesson-storage-migration.log
+      - name: Regressão da recuperação de saída, arquivos preservados e histórico do Pro
+        if: success() || failure()
+        run: bun --no-env-file test --preload ./packages/pinta/test-setup.ts ./packages/studio/src/state/projectSynchronousRecovery.test.ts ./packages/studio/src/project-migrations/localBackups.test.ts ./packages/studio/src/state/proProjectHistory.test.ts 2>&1 | tee .cache/ct03/lesson-storage-regressions.log
+      - name: Autoridade nativa de persistência, CAS, histórico e falhas de transação
+        if: success() || failure()
+        run: cd packages/studio && bun --no-env-file test ./src/state/persistence.test.ts ./src/state/projectStorageCoordinator.test.ts ./src/state/projectRecoverySources.test.ts ./src/state/projectRecoveryGuards.test.ts ./src/state/gameStorage.test.ts ./src/state/retainedProjectStore.test.ts 2>&1 | tee ../../.cache/ct03/native-persistence.log
+      - name: Contraprova da arte regional das aulas antes da admissão e do vínculo ao executor
+        if: success() || failure()
+        run: |
+          art=packages/studio/src/core/lessonArt.ts
+          admission=packages/studio/src/core/pintaRegionalProjectAdmission.ts
+          cp "$art" .cache/ct03/lesson-art-regional-source.txt
+          cp "$admission" .cache/ct03/lesson-art-regional-admission.txt
+          trap 'cp .cache/ct03/lesson-art-regional-source.txt "$art"; cp .cache/ct03/lesson-art-regional-admission.txt "$admission"' EXIT
+          git show 5e700f41adc40f36aa3ad6bfac657c62a2ee6e12:"$art" > "$art"
+          git show 5e700f41adc40f36aa3ad6bfac657c62a2ee6e12:"$admission" > "$admission"
+          set +e
+          (cd packages/studio && bun --no-env-file test ./src/core/lessonArtRegional.test.ts --test-name-pattern 'arte regional da aula:') > .cache/ct03/lesson-art-regional-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/lesson-art-regional-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/lesson-art-regional-red.log","utf8"); if(!s.includes("8 fail") || !s.includes("Expected: false") || !s.includes("Received: true")) process.exit(1)'
+      - name: Arte regional de aula em JavaScript e Python, Classic e Pro, com PNG e reabertura reais
+        if: success() || failure()
+        run: cd packages/studio && bun --no-env-file test ./src/core/lessonArtRegional.test.ts ./src/state/pintaRegionalProjectRefresh.test.ts 2>&1 | tee ../../.cache/ct03/lesson-art-regional.log
+      - name: Contraprova das recusas antigas do importador e do banco global
+        if: success() || failure()
+        run: |
+          importer=packages/studio/src/state/pintaRegionalImport.ts
+          store=packages/studio/src/state/projectStore.ts
+          cp "$importer" .cache/ct03/personal-regional-importer.txt
+          cp "$store" .cache/ct03/personal-regional-store.txt
+          trap 'cp .cache/ct03/personal-regional-importer.txt "$importer"; cp .cache/ct03/personal-regional-store.txt "$store"' EXIT
+          git show 850063fc28a90cf79ef7e63f86e061811cdaaf45:"$importer" > "$importer"
+          git show 850063fc28a90cf79ef7e63f86e061811cdaaf45:"$store" > "$store"
+          set +e
+          (cd packages/studio && bun --no-env-file test ./src/state/pintaRegionalImport.test.ts --test-name-pattern 'importação regional pessoal:') > .cache/ct03/personal-regional-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/personal-regional-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/personal-regional-red.log","utf8"); if(!s.includes("5 fail") || !s.includes("toBeNull")) process.exit(1)'
+      - name: Importador pessoal em aulas e Python com banco por instância e regressões públicas
+        if: success() || failure()
+        run: cd packages/studio && bun --no-env-file test ./src/state/pintaRegionalImport.test.ts ./src/state/publicRegionalBridge.test.ts ./src/state/publicRegionalApplications.test.ts 2>&1 | tee ../../.cache/ct03/personal-regional.log
+      - name: Interface Python real com catálogo, importação e reabertura nativa
+        if: success() || failure()
+        run: cd packages/studio && bun --no-env-file test ./src/components/assets/PintaRegionalImport.test.tsx ./src/components/assets/PintaImportDialog.test.tsx 2>&1 | tee ../../.cache/ct03/personal-regional-ui.log
+      - name: Troca atômica com PNG regional real, quota e ledger compartilhado
+        if: success() || failure()
+        run: cd packages/studio && bun --no-env-file test ./src/persistence/localReplacement.test.ts 2>&1 | tee ../../.cache/ct03/regional-replacement.log
+      - name: Contrato público da migração e arquivos de recuperação sem misturar perfis
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/studio/src/persistence/lessonStorage.test.ts 2>&1 | tee .cache/ct03/lesson-storage-public.log
+      - name: Botão real de recuperação, StrictMode e cancelamento ao trocar de perfil
+        if: success() || failure()
+        run: bun --no-env-file test --preload ./packages/member-shell/qa/ct03-lesson-recovery-setup.ts ./packages/studio/src/persistence/lessonStorageRecovery.test.tsx 2>&1 | tee .cache/ct03/lesson-storage-ui.log
+      - name: Admissão da arte no JavaScript e arquivos reais do snapshot Python
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/studio/src/core/lessonArt.test.ts 2>&1 | tee .cache/ct03/art-target.log
+      - name: Contraprova do snapshot Python regional dependente do banco local
+        if: success() || failure()
+        run: |
+          source=packages/studio/src/runtime/python/snapshot.ts
+          cp "$source" .cache/ct03/python-portable-snapshot.txt
+          trap 'cp .cache/ct03/python-portable-snapshot.txt "$source"' EXIT
+          git show c1ab5bf85f4558b86361d775c5b32feb88bab3df:"$source" > "$source"
+          set +e
+          bun --no-env-file test ./packages/studio/src/runtime/python/regionalSnapshot.test.ts --test-name-pattern 'snapshot regional portátil:' > .cache/ct03/python-portable-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/python-portable-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/python-portable-red.log","utf8"); if(!s.includes("2 fail") || !s.includes("O original foi preservado")) process.exit(1)'
+      - name: Snapshot portátil, conta vazia e contextos públicos de execução e revisão
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/studio/src/runtime/python/regionalSnapshot.test.ts ./packages/studio/src/projects/regionalPythonCloud.test.ts ./packages/studio/src/projects/studioCloudConcurrentRestore.test.ts ./packages/studio/src/runtime/python/snapshot.test.ts ./packages/studio/src/runtime/publicEnvironment.test.ts ./packages/studio/src/runtime/masteryReviewEnvironment.test.ts ./packages/studio/src/runtime/publicEnvironment.architecture.test.ts ./packages/studio/src/runtime/capture.test.ts 2>&1 | tee .cache/ct03/python-portable.log
+      - name: Publicação Python regional imutável, catálogo exato e regressões dos destinos públicos
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/member-shell/tests/studio-regional-python-publication.test.ts ./packages/member-shell/tests/studio-regional-publication.test.ts ./packages/member-shell/tests/studio-public-pinta.test.ts ./packages/member-shell/tests/studio-public-python.test.ts ./packages/member-shell/tests/studio-python-remix.test.ts ./packages/member-shell/tests/studio-regional-cloud.test.ts ./packages/member-shell/tests/studio-sealed-cloud.test.ts 2>&1 | tee .cache/ct03/python-regional-publication.log
+      - name: Exportação Python regional com PNG inteiro, fonte portátil e distribuição web exata
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/studio/src/export/__tests__/pythonRegionalSource.test.ts ./packages/studio/src/export/__tests__/pythonSource.test.ts ./packages/studio/src/export/__tests__/pythonWeb.test.ts ./packages/studio/src/export/__tests__/pythonWebServer.test.ts ./packages/studio/src/export/__tests__/pythonTurtleShapes.test.ts 2>&1 | tee .cache/ct03/python-regional-export.log
+      - name: Contraprova do escritor parcial legado ainda aceito no rascunho
+        if: success() || failure()
+        run: |
+          source=packages/members/src/domain/learning/pinta-lesson-model.ts
+          cp "$source" .cache/ct03/partial-writer-guard.txt
+          trap 'cp .cache/ct03/partial-writer-guard.txt "$source"' EXIT
+          git show 119997cbe97e21a04f35d201c93901f7c3223497:"$source" > "$source"
+          set +e
+          bun --no-env-file test ./packages/members/tests/unit/pinta-lesson-model-admission.test.ts --test-name-pattern 'escritor legado' > .cache/ct03/partial-writer-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/partial-writer-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/partial-writer-red.log","utf8"); if(!s.includes("1 fail") || !s.includes("guardar o desenho completo")) process.exit(1)'
+      - name: Escritor parcial encerrado e modelo completo aceito pelo serviço transacional
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/members/tests/unit/pinta-lesson-model-admission.test.ts ./packages/members/tests/integration/pinta-lesson-model-authoring.test.ts 2>&1 | tee .cache/ct03/partial-writer.log
+      - name: Contraprova da restrição Python ao perfil privado de teste
+        if: success() || failure()
+        run: |
+          source=packages/studio/src/state/pintaRegionalProjectRefresh.ts
+          cp "$source" .cache/ct03/python-refresh-source.txt
+          trap 'cp .cache/ct03/python-refresh-source.txt "$source"' EXIT
+          git show 3d5345297bf68dc85cf95f42d003a7baaa7351a3:"$source" > "$source"
+          set +e
+          bun --no-env-file test ./packages/studio/src/state/pintaRegionalPythonRefresh.test.ts --test-name-pattern 'atualização regional no perfil comum:' > .cache/ct03/python-refresh-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03/python-refresh-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03/python-refresh-red.log","utf8"); if(!s.includes("12 fail") || !s.includes("kept")) process.exit(1)'
+      - name: Atualização regional Python no perfil comum e varredura pública
+        if: success() || failure()
+        run: cd packages/studio && bun --no-env-file test ./src/state/pintaRegionalPythonRefresh.test.ts ./src/state/pintaRegionalProjectRefresh.test.ts 2>&1 | tee ../../.cache/ct03/python-refresh.log
+      - name: Formatação e análise das fontes alteradas
+        if: success() || failure()
+        run: |
+          status=0
+          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json packages/studio/src/runtime/python/pintaScenesModule.test.ts .railway/variables.ts packages/pinta/src/state/localAssetAuthority.ts packages/pinta/src/core/mapClone.ts packages/community-kids/e2e-ct03-host/serve.ts packages/community-kids/e2e-ct03-host/client.tsx packages/community-kids/e2e-ct03-host/host.spec.ts packages/community-kids/e2e-ct03-host/playwright.config.ts packages/member-shell/tests/ct03-studio-native-import.integration.ts packages/pinta/src/core/sceneMapClosure.ts packages/pinta/src/state/importPlan.ts packages/pinta/src/state/galleryStore.ts packages/pinta/src/tiles/automapping/native.ts experiments/studio-python-runtime/pintaRegionalFixtureAssets.ts experiments/studio-python-runtime/pintaRegionalFixtures.ts experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/state/pintaRegionalProjectRefresh.ts packages/studio/src/state/pintaRegionalPythonRefresh.test.ts packages/members/tests/fixtures/pinta-model-authoring.ts packages/members/tests/integration/art-slots-course.test.ts packages/members/tests/integration/pinta.test.ts packages/members/src/application/content-admin/content-admin.service.ts packages/members/src/domain/learning/pinta-lesson-model.ts packages/members/tests/unit/pinta-lesson-model-admission.test.ts packages/members/tests/integration/pinta-lesson-model-authoring.test.ts packages/studio/playwright.ct03.config.ts scripts/qa/ct03-runtime-prepare.ts packages/studio/src/state/pythonProjectValidation.ts packages/studio/src/export/pythonSource.ts packages/studio/src/export/pythonWeb.ts packages/studio/src/export/sourceExport.ts packages/studio/src/export/__tests__/pythonRegionalSource.test.ts packages/studio/src/export/__tests__/pythonWeb.test.ts packages/studio/src/runtime/python/snapshot.ts packages/studio/src/runtime/python/regionalSnapshot.test.ts packages/studio/src/runtime/publicEnvironment.test.ts packages/studio/src/runtime/masteryReviewEnvironment.test.ts packages/studio/src/projects/regionalPythonCloud.test.ts packages/studio/src/state/pintaRegionalProjectRefresh.test.ts packages/member-shell/src/server/studio-publication.ts packages/member-shell/tests/studio-regional-python-publication.test.ts packages/studio/src/state/publicRegionalApplications.test.ts packages/studio/src/core/pintaMaterialTarget.ts packages/studio/src/state/pintaRegionalImport.ts packages/studio/src/state/pintaRegionalImport.test.ts packages/studio/src/state/projectStore.ts packages/studio/src/state/publicRegionalBridge.test.ts packages/studio/src/testing/regionalImportFixture.ts packages/studio/src/components/assets/PintaImportDialog.tsx packages/studio/src/components/assets/PintaRegionalImport.test.tsx packages/studio/src/runtime/pintaImageCompatibility.ts packages/studio/src/studio/pinta-library.ts packages/member-shell/src/components/creator/use-studio-creation-libraries.ts packages/pinta/src/export/studioMapBundle.ts packages/studio/src/core/lessonArtRegional.test.ts packages/studio/src/core/pintaRegionalProjectAdmission.ts packages/studio/src/state/retainedProjectStore.test.ts packages/studio/src/persistence/regionalLocalReplacement.ts packages/studio/src/persistence/localReplacement.test.ts packages/studio/src/state/retainedProjectStore.ts packages/studio/src/state/retainedProjectApplications.ts packages/studio/src/persistence/local.ts packages/studio/src/persistence/localReplacement.ts packages/studio/src/state/idbTransaction.ts packages/studio/src/state/projectStorageCoordinator.ts packages/studio/src/index.ts packages/member-shell/tests/fixtures/studio-replacement-port.ts packages/member-shell/tests/lesson-draft-persistence.test.ts packages/member-shell/tests/lesson-draft-outdated.test.ts packages/pinta/src/assets/lesson.ts packages/pinta/src/export/studioLibrary.ts packages/pinta/src/export/studioLibrary.test.ts packages/pinta/src/export/studioPortableImage.test.ts packages/member-shell/src/lib/lesson-art-load.ts packages/member-shell/src/lib/lesson-art-slots.ts packages/studio/src/core/lessonArt.ts packages/studio/src/core/lessonArt.test.ts packages/studio/src/persistence/lessonStorage.ts packages/studio/src/persistence/lessonStorage.test.ts packages/member-shell/src/components/studio/lesson-storage-recovery.tsx packages/studio/src/persistence/lessonStorageRecovery.test.tsx packages/member-shell/qa/ct03-lesson-recovery-setup.ts packages/studio/src/project-migrations/localRegionalAuthority.ts packages/studio/src/project-migrations/localBackups.ts packages/studio/src/state/synchronousExitJournalRead.ts packages/studio/src/project-migrations/lessonScopedStorage.ts packages/studio/src/project-migrations/lessonScopedStorage.test.ts packages/member-shell/src/components/studio/lesson-studio-draft.ts packages/member-shell/tests/lesson-studio-scoped-storage.test.ts packages/studio/package.json packages/member-shell/src/components/studio/studio-block.tsx packages/member-shell/tests/lesson-art.test.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/lessonFingerprint.ts packages/pinta/src/assets/lessonFingerprint.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/lesson/pintaLessonDocumentUi.test.tsx packages/pinta/src/lesson/PintaLesson.tsx packages/pinta/src/lesson/index.ts packages/pinta/src/components/appContext.tsx packages/pinta/src/components/editor/EditorScreen.tsx packages/pinta/src/state/memoryPersistence.ts packages/community-kids/tests/lesson-draft-cloud.test.ts packages/member-shell/src/lib/lesson-draft-cloud.ts packages/member-shell/src/lib/lesson-draft-transport.ts packages/member-shell/src/components/pinta/pinta-block.tsx packages/core/src/learning/pinta-lesson-delivery.ts packages/core/src/learning/pinta-lesson-delivery.test.ts packages/core/src/learning/index.ts packages/members/src/application/learning/private-snapshot-reader.ts packages/members/src/application/learning/pinta-lesson-source.service.ts packages/members/src/application/learning/studio-gallery-source.service.ts packages/members/tests/unit/pinta-lesson-source.test.ts packages/members/tests/db/gallery-copy.repository.test.ts packages/members/src/domain/ports/gallery-copy-repository.port.ts packages/members/src/infrastructure/persistence/drizzle/schema.ts packages/members/src/infrastructure/persistence/drizzle/studio-submission.repository.ts packages/members/tests/fakes/in-memory.ts packages/members/src/application/learning/pinta-lesson-delivery.service.ts packages/members/src/application/submit-studio-project/submit-studio-project.service.ts packages/members/tests/integration/pinta-lesson-delivery.test.ts packages/members/tests/helpers.ts packages/members/src/composition-root.ts packages/member-shell/src/routes/index.ts packages/member-shell/src/routes/pinta-lesson-delivery.ts packages/member-shell/tests/pinta-lesson-delivery.test.ts packages/members/src/interfaces/http/routes/pinta-lesson-delivery.routes.ts packages/members/src/interfaces/http/routes/learning.routes.ts packages/api-gateway/gateway.config.ts packages/api-gateway/tests/unit/config.test.ts packages/member-shell/src/components/pinta/lesson-pinta-draft.ts packages/member-shell/tests/pinta-lesson-draft-document.test.ts packages/member-shell/src/routes/pinta-lesson-read.ts packages/member-shell/tests/pinta-lesson-read.test.ts packages/member-shell/src/lib/types.ts packages/pinta/src/state/lessonDocumentRecovery.test.ts packages/member-shell/src/lib/pinta-lesson-document.ts packages/member-shell/tests/pinta-lesson-document.test.ts packages/core/package.json packages/core/src/creations/pinta-lesson-storage.ts packages/core/src/creations/pinta-lesson-storage.test.ts packages/core/src/learning/pinta-lesson-model.ts packages/core/src/learning/pinta-lesson-model.test.ts packages/admin/src/components/pinta/pinta-embed.tsx packages/admin/src/components/editor/lesson-structure-editor.tsx packages/admin/src/app/admin/professor/ao-vivo/[id]/teacher-live-room.tsx packages/pinta/scripts/ct03-admin-model-ui.integration.tsx packages/admin/src/app/admin/membros/cursos/[courseId]/aulas/[lessonId]/lesson-editor-client.tsx packages/admin/src/components/pinta/pinta-lesson-authoring.tsx packages/admin/src/lib/pinta-lesson-model-local.ts packages/admin/src/lib/lesson-block-form.ts packages/admin/src/lib/lesson-form-content.ts packages/admin/tests/lesson-form-content.test.ts packages/pinta/scripts/ct03-teacher-model-local.integration.ts packages/pinta/scripts/ct03-teacher-model-ui.integration.tsx scripts/qa/ct03-model-capture-fixture.ts packages/admin/src/lib/pinta-lesson-model-capture.ts packages/member-shell/tests/fixtures/pinta-lesson-model.ts scripts/qa/ct03-model-capture.integration.ts packages/admin/src/lib/pinta-lesson-model-upload.ts packages/members/src/application/learning/pinta-lesson-model-read.service.ts packages/member-shell/src/server/clients.ts packages/member-shell/src/lib/pinta-seed.ts packages/member-shell/tests/pinta-seed.test.ts packages/community-kids/src/app/api/members/lessons/[lessonId]/blocks/[blockId]/pinta-model/route.ts packages/community/src/app/api/members/lessons/[lessonId]/blocks/[blockId]/pinta-model/route.ts packages/members/src/application/learning/pinta-lesson-model-authoring.service.ts packages/members/tests/integration/pinta-lesson-model-authoring.test.ts packages/members/src/interfaces/http/lesson-draft.dtos.ts packages/members/src/infrastructure/config/env.ts packages/admin/src/app/api/members/lessons/[id]/draft/route.ts packages/members/src/domain/learning/pinta-lesson-model.ts packages/members/src/application/content-admin/content-admin.service.ts packages/members/tests/unit/pinta-lesson-model-admission.test.ts packages/members/src/domain/ports/lesson-draft-repository.port.ts packages/members/src/infrastructure/persistence/drizzle/lesson-draft.repository.ts packages/members/tests/fakes/lesson-draft-in-memory.ts packages/members/src/domain/course/lesson-block.ts packages/core/src/learning/authoring.ts packages/core/src/learning/pinta-lesson-model-change.ts packages/core/src/learning/pinta-lesson-model-change.test.ts packages/admin/src/lib/lesson-draft-session.ts packages/admin/tests/lesson-draft-session.test.ts packages/member-shell/package.json packages/member-shell/src/routes/pinta-lesson-model-upload.ts packages/member-shell/tests/pinta-lesson-model-upload.test.ts packages/admin/src/server/r2.ts packages/core/src/course/publication-transfer.ts packages/members/src/domain/course-publication/transfer.ts packages/admin/src/server/course-pinta-model-copy.ts packages/admin/src/server/course-transfer.ts packages/admin/src/server/course-transfer-endpoint.ts packages/admin/src/app/api/internal/course-publication/transfer/route.ts packages/admin/tests/course-pinta-model-copy.test.ts packages/members/tests/unit/course-audience-sync.test.ts packages/admin/src/app/api/members/lessons/[id]/draft/pinta-model/route.ts packages/core/src/http/gzip-file.ts packages/member-shell/src/server/pinta-causal-content.ts packages/members/src/application/learning/pinta-lesson-model-source.service.ts packages/member-shell/src/server/pinta-lesson-file.ts packages/member-shell/src/server/pinta-lesson-model-seal.ts packages/member-shell/src/server/pinta-lesson-seal.ts packages/member-shell/tests/pinta-lesson-seal.test.ts packages/members/src/domain/creations/pinta-lesson-seal.ts packages/members/src/domain/ports/creations-repository.port.ts packages/members/src/infrastructure/persistence/drizzle/creations.repository.ts packages/members/tests/fakes/creations-in-memory.ts packages/members/src/application/creations/creations.service.ts packages/members/src/application/creations/pinta-lesson-draft.service.ts packages/members/src/interfaces/http/routes/pinta-lesson-draft.routes.ts packages/members/src/interfaces/http/routes/creations.routes.ts packages/members/src/interfaces/http/server.ts packages/member-shell/src/routes/pinta-lesson-draft.ts packages/member-shell/src/routes/creations.ts packages/member-shell/src/index.ts packages/members/tests/integration/pinta-lesson-draft.test.ts packages/member-shell/tests/pinta-lesson-draft.test.ts packages/member-shell/src/lib/pinta-lesson-document.ts packages/member-shell/tests/pinta-lesson-document.test.ts packages/member-shell/src/lib/creations-cloud.ts packages/member-shell/src/lib/lesson-draft-transport.ts packages/member-shell/src/lib/lesson-draft-cloud.ts packages/member-shell/src/server/creation-download.ts scripts/qa/ct03-native-cloud.integration.ts packages/member-shell/src/components/pinta/lesson-pinta-document.ts packages/member-shell/tests/pinta-lesson-document-draft.test.ts packages/pinta/src/state/lessonEditorPersistence.ts packages/member-shell/src/components/lesson-blocks.tsx packages/member-shell/src/components/lesson-ui/blocks.tsx scripts/qa/ct03-cloud-fixture.ts packages/pinta/scripts/ct03-ui-setup.ts packages/pinta/scripts/ct03-lesson-ui.integration.tsx packages/admin/src/app/admin/membros/cursos/[courseId]/studio-submission-viewer.tsx packages/admin/src/app/admin/professor/maestrias/project-evidence.tsx packages/admin/src/app/admin/professor/maestrias/review-queue.tsx packages/admin/src/components/pinta/pinta-embed.tsx packages/admin/src/components/professor/lesson-evidence-history.tsx packages/admin/src/lib/types.ts packages/core/src/learning/pinta-lesson-delivery.ts packages/member-shell/src/routes/pinta-lesson-read.ts packages/members/src/infrastructure/persistence/drizzle/learning.repository.ts packages/members/tests/db/learning-evidence-purge.test.ts packages/admin/src/app/api/members/blocks/[id]/studio-submissions/[userId]/pinta-document/route.ts packages/admin/src/app/api/members/journey/masteries/submissions/[id]/pinta-document/route.ts packages/admin/src/app/api/members/lessons/[id]/learning-evidence/[evidenceId]/pinta-document/route.ts packages/members/src/application/get-studio-carryover/get-studio-carryover.service.ts packages/members/src/application/get-art-slots/get-art-slots.service.ts packages/members/tests/integration/pinta-lesson-continuity.test.ts packages/admin/tests/fixtures/mastery-evidence.fixture.tsx packages/admin/src/components/pinta/pinta-submission-document.tsx packages/admin/src/lib/pinta-lesson-review.ts packages/member-shell/src/server/pinta-lesson-read-view.ts packages/member-shell/tests/pinta-lesson-review-read.test.ts || status=$?
+          git diff --binary > .cache/ct03/formatter.patch
+          test "$status" = 0
+          test ! -s .cache/ct03/formatter.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-qualification-${{ github.run_id }}
+          path: .cache/ct03
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  host-browser:
+    needs: [qualify, types, storage, evidence-storage]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: cd packages/community-kids && bunx playwright install --with-deps chromium
+      - name: Contraprova do host sem a partição da arte na primeira abertura
+        run: |
+          mkdir -p .cache/ct03-host
+          source=packages/member-shell/src/components/studio/studio-block.tsx
+          cp "$source" .cache/ct03-host/approved-host.txt
+          trap 'cp .cache/ct03-host/approved-host.txt "$source"' EXIT
+          git show 88a838b83b59de951ec06047da1f6839f66e738a:"$source" > "$source"
+          set +e
+          (cd packages/community-kids && bunx playwright test --config e2e-ct03-host/playwright.config.ts --project chromium --grep 'primeira abertura') > .cache/ct03-host/host-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03-host/host-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03-host/host-red.log","utf8"); if(!s.includes("1 failed") || !s.includes("lesson-art")) process.exit(1)'
+      - name: Bloco real com migração, partição por aluno, cenário integral e reabertura offline
+        if: success() || failure()
+        working-directory: packages/community-kids
+        run: bunx playwright test --config e2e-ct03-host/playwright.config.ts --project chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-host-browser-${{ github.run_id }}
+          path: .cache/ct03-host
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+  runtime-browser:
+    needs: [qualify, types, storage, evidence-storage]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+      PYTHON_PROBE_OUTPUT_DIR: ../../.cache/ct03-browser
+      PYTHON_PROBE_PINTA_SCENES: '1'
+      PYTHON_PROBE_PINTA_MATERIALS: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - name: Instalar Chromium remoto e compilador confiável
+        run: |
+          (cd packages/studio && bunx playwright install --with-deps chromium)
+          npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Preparar distribuição hermética pelas opções canônicas
+        run: bun --no-env-file scripts/qa/ct03-runtime-prepare.ts
+      - name: Executar mundos regionais nos motores JavaScript e Wasm Python reais
+        working-directory: packages/studio
+        run: bunx playwright test --config playwright.ct03.config.ts --project chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-runtime-browser-${{ github.run_id }}
+          path: .cache/ct03-browser
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+  storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GALLERY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:5432/sz_gallery_qa_ct03
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sz_gallery_qa_ct03
+        ports:
+          - 5432:5432
+        options: --tmpfs /var/lib/postgresql/data:rw --health-cmd "pg_isready -U postgres -d sz_gallery_qa_ct03" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: mkdir -p .cache/ct03-sql
+      - name: Retenção, idempotência, revisão e limpeza em Postgres descartável
+        run: |
+          test -n "$GALLERY_QA_DATABASE_URL"
+          bun --no-env-file test ./packages/members/tests/db/gallery-copy.repository.test.ts 2>&1 | tee .cache/ct03-sql/tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-storage-${{ github.run_id }}
+          path: .cache/ct03-sql
+          include-hidden-files: true
+          if-no-files-found: error
+  types:
+    name: types-${{ matrix.package }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - pinta
+          - studio
+          - members
+          - member-shell
+          - community-kids
+          - admin
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: mkdir -p .cache/ct03-types
+      - name: Tipos do pacote
+        run: bun run --cwd packages/${{ matrix.package }} typecheck 2>&1 | tee .cache/ct03-types/types.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-types-${{ github.run_id }}-${{ matrix.package }}
+          path: .cache/ct03-types
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  evidence-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:5432/sz_aulas_qa_ct03_evidence
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sz_aulas_qa_ct03_evidence
+        ports:
+          - 5432:5432
+        options: --tmpfs /var/lib/postgresql/data:rw --health-cmd "pg_isready -U postgres -d sz_aulas_qa_ct03_evidence" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: mkdir -p .cache/ct03-evidence
+      - name: Histórico real, referência pequena e evidência isolada
+        run: |
+          test -n "$LEARNING_QA_DATABASE_URL"
+          bun --no-env-file test ./packages/members/tests/db/learning-evidence-purge.test.ts 2>&1 | tee .cache/ct03-evidence/tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-evidence-${{ github.run_id }}
+          path: .cache/ct03-evidence
+          include-hidden-files: true
+          if-no-files-found: error
