@@ -124,7 +124,7 @@ import { WalkNaBeirada } from './scene-walk-beirada'
 import { WalkEmCameraLenta } from './scene-walk-camera-lenta'
 import { WalkComPassinho } from './scene-walk-passinho'
 import { SceneWorkspace } from './scene-workspace'
-import { estadoVistoDaCena, relogioDaCena, tempoDeLeitura, useSceneClock } from './use-scene-clock'
+import { limiarDoRelogio, tempoDeLeitura, useSceneClock } from './use-scene-clock'
 
 /**
  * O player das experimentações da aula.
@@ -336,7 +336,7 @@ export function SceneActivityView({
   const state = session.state
   const m = activity.scene
   /** O que a criança VÊ (`estadoVistoDaCena`): a prévia da `frames` parada com o relógio parado. */
-  const visto = estadoVistoDaCena(m, state, running && ready && !conflict)
+  const visto = state
   // ⚠️⚠️ A lista ÚNICA do core (`SCENE_COMPARISONS`), a mesma que o admin lê para oferecer "Comparação"
   // (full review de 16/09/2026): duas cópias já tinham divergido DUAS vezes. Hoje só a `hitbox`: a
   // `impulse` guarda as duas marcas no próprio palco, e na `gravity` a comparação é o pulo pontilhado.
@@ -1042,10 +1042,8 @@ export function SceneActivityView({
    * ⚠️⚠️ Com MENOS MOVIMENTO, o relógio anda em passos de 0,2 s: a cena continua acontecendo, aos
    * saltos visíveis. ⚠️ Não é mais por cena (lote 4 do Raio-X): o `draw-loop` tinha uma ponte de
    * 0,25 s aqui, e hoje o motor conta os quadros no ritmo da cena qualquer que seja a fatia.
-   * ⚠️ A exceção é a prévia da `frames` com menos movimento (`relogioDaCena`, consertos do review da
-   * onda B do lote 5): uma fatia do tamanho de UM quadro da animação.
    */
-  const relogio = relogioDaCena(m, state, reduced)
+  const limiar = limiarDoRelogio(reduced)
   /**
    * O relógio da ARTE: quanto a cena já andou, em milissegundos.
    *
@@ -1059,8 +1057,7 @@ export function SceneActivityView({
   const [tempoDaArte, setTempoDaArte] = useState(0)
   useSceneClock({
     ativo: running && ready && !conflict,
-    limiar: relogio.limiar,
-    exato: relogio.exato,
+    limiar,
     lento: slow,
     onTick: (elapsed) => {
       setTempoDaArte((v) => v + elapsed * 1000)

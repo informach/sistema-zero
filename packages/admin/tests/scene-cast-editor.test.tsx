@@ -168,7 +168,7 @@ test('um espaço só no começo não cria o papel', async () => {
 test('⚠️⚠️ a prévia só fala dos papéis que a cena DESENHA, e cena abstrata diz isso', async () => {
   const abstrata = await montar({
     type: 'experimentation',
-    scene: 'symmetry',
+    scene: 'number-line',
     cast: { hero: { name: 'nave', gender: 'f' } },
   })
   try {

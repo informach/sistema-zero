@@ -17,13 +17,13 @@ import {
 } from '@sistemazero/core/learning/scene'
 import { Ear } from 'lucide-react'
 import { SceneButton } from './exploration-stage'
-import { AtelieSceneControls } from './scene-atelie-controls'
+
 import { Escolha, Medida } from './scene-bench'
 import { BossHealthControls } from './scene-boss-health'
 import { CoinCounterControls } from './scene-coin-counter'
 import { CollectionMemoryControls } from './scene-collect-and-remember'
 import { CollisionPairControls } from './scene-collision-pair'
-import { CopyVsOriginalControls, PublishedCopyControls } from './scene-copies'
+import { CopyVsOriginalControls } from './scene-copies'
 import { CoreSceneControls } from './scene-core-controls'
 import { DinoNumbersControls } from './scene-dino-numbers-controls'
 import { EnemyFireControls } from './scene-enemy-fire'
@@ -34,20 +34,18 @@ import { TELAS_DO_JEITO } from './scene-jeito'
 import { LighthouseKeyControls } from './scene-lighthouse-key'
 import { LighthousePositionControls } from './scene-lighthouse-position'
 import { LighthouseWalkControls } from './scene-lighthouse-walk'
-import { MotionAmountControls } from './scene-motion-amount'
-import { MotorSceneControls } from './scene-motor-controls'
-import { NucleoSceneControls } from './scene-nucleo-controls'
+
 import { NumberLineControls } from './scene-number-line'
 import { OnceVsAlwaysControls } from './scene-once-vs-always'
-import { SameRulesControls } from './scene-same-rules'
+
 import { ScoreGoalControls } from './scene-score-goal'
 import { SpreadShotControls } from './scene-spread-shot'
 import { SymbolSequenceControls } from './scene-symbol-sequence'
 import { TimedBridgeControls } from './scene-timed-bridge'
 import { TimedShieldControls } from './scene-timed-shield'
-import { TwoClocksControls } from './scene-two-clocks'
+
 import { TwoPiecesControls } from './scene-two-pieces'
-import { UniqueNamesControls } from './scene-unique-names'
+
 import { WeaponSwapControls } from './scene-weapon-swap'
 
 /**
@@ -146,13 +144,11 @@ export function LessonSceneControls({
       {m === 'collision-pair' && <CollisionPairControls state={state} dispatch={dispatch} />}
       {m === 'invincibility' && <InvincibilityControls state={state} dispatch={dispatch} />}
       {m === 'number-line' && <NumberLineControls state={state} dispatch={dispatch} />}
-      {m === 'unique-names' && <UniqueNamesControls state={state} dispatch={dispatch} />}
-      {m === 'motion-amount' && (
-        <MotionAmountControls state={state} dispatch={dispatch} onRunning={onRunning} />
-      )}
-      {m === 'two-clocks' && <TwoClocksControls state={state} dispatch={dispatch} />}
+      {false}
+      {false}
+      {false}
       {m === 'copy-vs-original' && <CopyVsOriginalControls state={state} dispatch={dispatch} />}
-      {m === 'published-copy' && <PublishedCopyControls state={state} dispatch={dispatch} />}
+      {false}
       {m === 'score-goal' && <ScoreGoalControls state={state} dispatch={dispatch} />}
       {m === 'timed-shield' && <TimedShieldControls state={state} dispatch={dispatch} />}
       {m === 'spread-shot' && <SpreadShotControls state={state} dispatch={dispatch} />}
@@ -161,25 +157,16 @@ export function LessonSceneControls({
       {m === 'weapon-swap' && <WeaponSwapControls state={state} dispatch={dispatch} />}
       {/* ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): a bancada vem do registro. */}
       {isJeitoSceneId(m) && <BancadaDoJeito scene={m} state={state} dispatch={dispatch} />}
-      {m === 'same-rules-new-skin' && (
-        <SameRulesControls state={state} dispatch={dispatch} onRunning={onRunning} />
-      )}
+      {false}
       {/* ⚠️ O deslizante do impulso SAIU daqui (lote 5 do Raio-X): mora na bancada do Corre Dino
           (`scene-dino-controls`), com as marcas, e a `gravity` deixou de mostrá-lo travado. */}
       {/* A `velocity` e a `variable`, que ficaram no arquivo do núcleo. */}
       <CoreSceneControls scene={m} state={state} dispatch={dispatch} cast={cast} goals={goals} />
       {/* ⭐⭐ O núcleo do Iniciante 2D (lote 5 do Raio-X, G5): a tecla, o laço, a ficha, a câmera, o
           encosto, a recarga, a mira e a diagonal, com o gesto que solta o tempo. */}
-      <NucleoSceneControls
-        scene={m}
-        state={state}
-        dispatch={dispatch}
-        cast={cast}
-        goals={goals}
-        onRunning={onRunning}
-      />
+
       {/* Lote 5 do Raio-X: a bancada do motor e do 3D, em arquivo próprio. */}
-      <MotorSceneControls scene={m} state={state} dispatch={dispatch} cast={cast} goals={goals} />
+
       {m === 'coordinates' && (
         /* ⭐ Os dois controles que a Aula 1 pedia e que o vídeo não dava. Cada eixo
          tem deslizante, botões de passo e o valor à vista — os três levam ao MESMO
@@ -335,15 +322,7 @@ export function LessonSceneControls({
       {/* ⭐⭐ O ateliê de O Jogo do Meu Jeito (lote 5 do Raio-X, G4): `frames`, `onion-skin`,
           `symmetry`, `pixel-vector`, `sheet-vs-sprite`, `fill-stroke` e `shading`, com os nomes do
           Pinta, em arquivo próprio. */}
-      <AtelieSceneControls
-        scene={m}
-        state={state}
-        dispatch={dispatch}
-        cast={cast}
-        goals={goals}
-        tocando={tocando}
-        onRunning={onRunning}
-      />
+
       {/* ⭐ A segunda metade do Corre Dino e os números (lote 5 do Raio-X): `restart`, `score`,
           `random`, `acceleration`, `hitbox` e `lives` têm bancada própria. */}
       <DinoNumbersControls

@@ -20,20 +20,7 @@ export const scenePaths: Record<SceneId, SceneAction[]> = {
     { type: 'import-file' },
     { type: 'recolor', side: 'studio', color: 'rosa' },
   ],
-  'published-copy': [
-    { type: 'publish' },
-    { type: 'open-mural' },
-    { type: 'recolor', side: 'project', color: 'rosa' },
-    { type: 'publish' },
-  ],
-  'same-rules-new-skin': [
-    { type: 'skin', theme: 'road' },
-    { type: 'skin', theme: 'sea' },
-    { type: 'rule-toggle', enabled: false },
-    { type: 'play-move', direction: 1 },
-    { type: 'play-shoot' },
-    { type: 'advance', seconds: 1 },
-  ],
+
   'fixed-vs-read': [
     { type: 'shoot' },
     { type: 'place', x: 640, y: 0 },
@@ -73,30 +60,7 @@ export const scenePaths: Record<SceneId, SceneAction[]> = {
     { type: 'sum-minus-one' },
     { type: 'sum-minus-one' },
   ],
-  'unique-names': [
-    { type: 'toggle-block', present: false },
-    { type: 'toggle-block', present: true },
-    { type: 'name-field', name: 'nave' },
-    { type: 'name-field', name: 'folha-nave' },
-  ],
-  'motion-amount': [
-    { type: 'advance', seconds: 0.25 },
-    { type: 'nudge', piece: 'crater', amount: 4 },
-    { type: 'advance', seconds: 0.25 },
-    { type: 'nudge', piece: 'body', amount: 10 },
-    { type: 'advance', seconds: 0.25 },
-  ],
-  'two-clocks': [
-    { type: 'birth-every', frames: 20 },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'birth-every', frames: 40 },
-    { type: 'rate', perSecond: 16 },
-    { type: 'reset' },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-  ],
+
   'once-vs-always': [
     { type: 'place-in-area', card: 'paint', area: 'start' },
     { type: 'place-in-area', card: 'create', area: 'start' },
@@ -134,48 +98,11 @@ export const scenePaths: Record<SceneId, SceneAction[]> = {
   ],
   // Primeiro os dois quadros na mao (com a troca parada), depois devagar e depois rapido:
   // as duas ultimas descobertas sao a MESMA montagem em velocidades diferentes.
-  frames: [
-    { type: 'frame', index: 2 },
-    { type: 'rate', perSecond: 1 },
-    { type: 'play', on: true },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'rate', perSecond: 8 },
-    { type: 'advance', seconds: 1 },
-    // Lote 5 (G4): a prévia rápida PARA, e fica um quadro só na tela.
-    { type: 'play', on: false },
-    { type: 'same-frames', on: true },
-    { type: 'play', on: true },
-    { type: 'advance', seconds: 1 },
-  ],
-  'onion-skin': [
-    { type: 'frame', index: 2 },
-    { type: 'shift', offset: 52 },
-    { type: 'onion', on: true },
-    { type: 'shift', offset: 20 },
-  ],
+
   // Lote 5 (G4): os dois espelhos do Pinta, no meio da grade, e o de cima e de baixo por último.
-  symmetry: [
-    { type: 'trace', piece: 'asa' },
-    { type: 'mirror-mode', mode: 'x' },
-    { type: 'trace', piece: 'asa' },
-    { type: 'mirror-mode', mode: 'y' },
-    { type: 'trace', piece: 'ponta' },
-    { type: 'mirror-mode', mode: 'x' },
-    { type: 'fill' },
-  ],
-  'pixel-vector': [
-    { type: 'inspect', kind: 'pixel', zoom: 6 },
-    { type: 'inspect', kind: 'vector', zoom: 6 },
-    { type: 'inspect', kind: 'vector', zoom: 1 },
-  ],
+
   // Lote 5 (G4): a largura do recorte na folha da nave, e o tamanho no jogo depois do 32.
-  'sheet-vs-sprite': [
-    { type: 'crop', width: 64 },
-    { type: 'crop', width: 16 },
-    { type: 'crop', width: 32 },
-    { type: 'sprite', size: 80 },
-  ],
+
   // O placar SOBE antes da primeira batida: sem ponto nenhum, "os pontos ficaram" nao teria
   // como ser visto.
   lives: [
@@ -425,167 +352,44 @@ export const scenePaths: Record<SceneId, SceneAction[]> = {
   ],
   // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): UMA tecla. O toque rápido, e depois uma segurada de
   // 2 s que solta (a de cima com um passo só, a de baixo andando em cada quadro).
-  'hold-vs-press': [
-    { type: 'hold', on: true },
-    { type: 'hold', on: false },
-    { type: 'hold', on: true },
-    ...tempo(2),
-    { type: 'hold', on: false },
-  ],
+
   variable: [
     { type: 'store', value: 10 },
     { type: 'change', by: 5 },
     { type: 'show', on: true },
   ],
   // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): o laço só vale quando TROCA a escolha com o tempo.
-  'group-loop': [
-    { type: 'look', id: 1 },
-    { type: 'look', id: 2 },
-    { type: 'look', id: 3 },
-    { type: 'choose', id: 2 },
-    { type: 'connect', port: 'loop', enabled: true },
-    ...tempo(3),
-  ],
+
   // ⚠️ Mudou de propósito (lote 5, G5): a mudança da ficha é vista no quadro seguinte, e a cópia ao nascer
   // só muda os novos.
-  'enemy-type': [
-    { type: 'spawnOne' },
-    { type: 'spawnOne' },
-    { type: 'spawnOne' },
-    { type: 'define', field: 'speed', value: 7 },
-    ...tempo(1),
-    { type: 'connect', port: 'copy', enabled: true },
-    { type: 'define', field: 'speed', value: 3 },
-    { type: 'spawnOne' },
-    ...tempo(1),
-  ],
-  camera: [
-    { type: 'walk', x: 700 },
-    { type: 'connect', port: 'camera', enabled: true },
-    { type: 'walk', x: 900 },
-  ],
+
   // ⚠️ Mudou de propósito (lote 5, G5): as duas pistas ao mesmo tempo, com o encosto em 0.
-  contact: [
-    { type: 'approach', distance: 0 },
-    ...tempo(1),
-    // Afastar é metade do gesto: a descoberta é o coração cair DE NOVO quando ele volta.
-    { type: 'approach', distance: 150 },
-    ...tempo(1),
-    { type: 'approach', distance: 0 },
-    ...tempo(1),
-  ],
-  cooldown: [
-    { type: 'shoot' },
-    { type: 'shoot' },
-    { type: 'shoot' },
-    { type: 'advance', seconds: 0.5 },
-    { type: 'recharge', seconds: 1 },
-    { type: 'shoot' },
-    { type: 'shoot' },
-    { type: 'advance', seconds: 1 },
-    { type: 'shoot' },
-  ],
+
   // ⚠️ Mudou de propósito (lote 5, G5): o tiro sai com "Atirar" e voa, reto e depois pela seta.
-  aim: [
-    { type: 'target', x: 120, y: 220 },
-    { type: 'shoot' },
-    ...tempo(1),
-    { type: 'connect', port: 'aim', enabled: true },
-    { type: 'shoot' },
-    ...tempo(1),
-  ],
+
   // ⚠️ Mudou de propósito (lote 5, G5): "Andar 1 segundo" no lugar do relógio, reto antes da diagonal.
-  diagonal: [
-    { type: 'direction', x: 1, y: 0 },
-    { type: 'stride' },
-    { type: 'direction', x: 1, y: 1 },
-    { type: 'stride' },
-    { type: 'connect', port: 'even', enabled: true },
-    { type: 'stride' },
-  ],
+
   // ⚠️ Mudou de propósito (lote 5, G5): as moedas no ar e a mesma peça em outra linha.
-  tilemap: [
-    { type: 'paint-tile', row: 3, col: 4, tile: '#' },
-    { type: 'paint-tile', row: 2, col: 3, tile: 'o' },
-    { type: 'paint-tile', row: 2, col: 4, tile: 'o' },
-    { type: 'paint-tile', row: 2, col: 5, tile: 'o' },
-    { type: 'paint-tile', row: 1, col: 7, tile: '#' },
-  ],
+
   // O contador de criados sobe três vezes; só então a reciclagem entra e o relógio prova que ele
   // parou. Ligar o fio primeiro esconderia o vazamento que a cena existe para mostrar.
-  pool: [
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'connect', port: 'recycle', enabled: true },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-  ],
+
   // ⚠️ Os TRÊS em estados diferentes: "cada um no seu" é o que a meta diz, e a independência
   // só se prova mudando um quando já havia diversidade para ficar parada.
-  'entity-state': [
-    { type: 'brain', id: 1, state: 'mirar' },
-    { type: 'brain', id: 2, state: 'atirar' },
-    { type: 'brain', id: 3, state: 'recarregar' },
-    { type: 'advance', seconds: 1 },
-    // Lote 5 (G6): mudar uma só depois do relógio, e o estado no jogo mudando as três.
-    { type: 'brain', id: 3, state: 'parado' },
-    { type: 'brain-scope', shared: true },
-    { type: 'brain', id: 2, state: 'atirar' },
-  ],
+
   // Lote 5 (G6): "chegaram juntos" é na CHEGADA, três segundos andando a cada segundo.
-  'delta-time': [
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'count', kind: 'seconds' },
-    ...tempo(3),
-  ],
+
   // Encosta com o relógio e, com a distância PARADA, encolhe um raio: o mesmo lugar deixa de ser
   // uma batida, e é essa troca que prova que quem decide é a conta.
-  'circle-collision': [
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'advance', seconds: 1 },
-    { type: 'radius', which: 'a', value: 10 },
-  ],
+
   // Lote 5 (G6): z negativo é o fundo, e a sombra ANDA no chão com o cubo no ar.
-  'axis-z': [
-    { type: 'place3d', x: 0, y: 0, z: -80 },
-    { type: 'place3d', x: 0, y: 70, z: -80 },
-    { type: 'place3d', x: 60, y: 70, z: -80 },
-  ],
+
   // ⚠️ Sai da vista de sempre ANTES de voltar: as três metas são sobre GIRAR.
-  'camera-3d': [
-    { type: 'orbit', yaw: 0, pitch: 1 },
-    { type: 'orbit', yaw: 1, pitch: 1 },
-    { type: 'orbit', yaw: 3, pitch: 2 },
-    { type: 'recenter' },
-  ],
+
   // Lote 5 (G6): os pontos pela pele transparente, e a pele voltando por cima deles.
-  mesh: [
-    { type: 'see-points', level: 'metade' },
-    { type: 'see-points', level: 'nada' },
-  ],
+
   // A segunda mira é a que ensina: ali há duas caixas alinhadas, e a reta para na da frente.
-  'pick-ray': [
-    { type: 'point', x: 100, y: 125 },
-    { type: 'point', x: 330, y: 155 },
-  ],
-  'fill-stroke': [
-    { type: 'ink', part: 'stroke', on: false },
-    { type: 'ink', part: 'fill', on: false },
-    { type: 'ink', part: 'stroke', on: true },
-    { type: 'ink', part: 'fill', on: true },
-  ],
-  shading: [
-    { type: 'shade', on: true },
-    { type: 'shade', on: false },
-    { type: 'shade', on: true },
-    { type: 'light', side: 'right' },
-  ],
+
   // A meta do jogo (Nave, Dia 5, 02/11/2026): os dois sinais até a vitória e a placa no meio.
   'score-goal': [
     { type: 'goal-op', op: '>=' },

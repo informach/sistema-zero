@@ -239,22 +239,7 @@ describe('a figura do elenco: o desenho segue o nome', () => {
     const soDino: SceneCast = { hero: { name: 'Dino', gender: 'm' } }
     expect(sceneCenario(soDino, 'lives')).toBe('corre-dino')
     expect(sceneCenario(soDino, 'lives', 'gorilas')).toBe('gorilas')
-    expect(sceneCenario(undefined, 'symmetry', 'nave')).toBe('nave')
-  })
-
-  test('⚠️⚠️ só contam os papéis que o palco da cena DESENHA (review do lote 3)', () => {
-    // Uma chama de cenário numa cena que não desenha cenário levava o Dino e os cactos ao espaço.
-    const soChama: SceneCast = { scenery: { name: 'chama', gender: 'f' } }
-    expect(sceneCenario(soChama, 'spawn')).toBe('corre-dino')
-    expect(sceneCenario(soChama, 'layers')).toBe('meu-jeito')
-    // A nave de herói não muda o mundo de uma cena que só desenha o obstáculo.
-    const soNave: SceneCast = { hero: { name: 'nave', gender: 'f' } }
-    expect(sceneCenario(soNave, 'group-loop')).toBe('corre-dino')
-    expect(sceneCenario(soNave, 'lives')).toBe('nave')
-    // Cena abstrata não desenha ninguém: fica na terra com qualquer elenco.
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): a `tilemap` ganhou o personagem que cai até o chão.
-    for (const scene of ['symmetry', 'axis-z', 'shading'] as const)
-      expect({ scene, mundo: sceneCenario(NAVE, scene) }).toEqual({ scene, mundo: 'corre-dino' })
+    expect(sceneCenario(undefined, 'layers', 'nave')).toBe('nave')
   })
 
   test('⚠️ pedra e chama seguem o que o professor DECLAROU do Corre Dino', () => {
@@ -301,7 +286,7 @@ describe('a figura do elenco: o desenho segue o nome', () => {
     // (28/11/2026), a nave e o chefão ou a pedra. A folha de quadros do Meu Jeito (29/11/2026)
     // desenha a nave de antes (o herói); a nave nova é o desenho da criança.
     // A aparência e a regra (Aula 1) e a versão publicada (Aula 8) desenham a nave e a pedra.
-    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(47)
+    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(33)
   })
 
   test('um espaço no fim do nome não entra na frase', () => {

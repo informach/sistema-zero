@@ -67,12 +67,7 @@ test('o editor oferece os gestos novos para preparar cada cena', () => {
     'collision-pair': ['command-target'],
     invincibility: ['shield', 'advance-to'],
     'number-line': ['step-value', 'sum-minus-one', 'compare-op'],
-    'unique-names': ['toggle-block', 'name-field'],
-    'motion-amount': ['nudge'],
-    'two-clocks': ['birth-every', 'rate'],
     'copy-vs-original': ['export-file', 'import-file', 'recolor'],
-    'published-copy': ['publish', 'open-mural', 'recolor'],
-    'same-rules-new-skin': ['skin', 'rule-toggle', 'play-move', 'play-shoot'],
   }
   for (const [scene, types] of Object.entries(required) as [SceneId, SceneAction['type'][]][]) {
     const offered = sceneActionChoices(scene).map((choice) => choice.value.type)
@@ -80,13 +75,12 @@ test('o editor oferece os gestos novos para preparar cada cena', () => {
   }
   const html = renderToStaticMarkup(
     <SceneActionEditor
-      scene="two-clocks"
-      value={[{ type: 'rate', perSecond: 16 }]}
+      scene="invincibility"
+      value={[{ type: 'shield', frames: 45 }]}
       onChange={() => {}}
     />,
   )
-  expect(html).toContain('value="16"')
-  expect(html).toContain('Desenhos por segundo')
+  expect(html).toContain('<option value="shield:45" selected="">Proteção por 45 quadros</option>')
 })
 
 test('o professor escolhe os casos de sorteio e nascimento do Desafio', async () => {

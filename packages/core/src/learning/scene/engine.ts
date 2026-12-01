@@ -5,7 +5,6 @@ import {
   isSceneAction,
   isSceneSetupAction,
   LIGHTHOUSE_POSITION,
-  type MeshLevel,
   SCENE_LIMITS,
   type SceneAction,
   type SceneId,
@@ -18,51 +17,12 @@ import {
   TIMED_BRIDGE,
   TIMED_SHIELD,
 } from './actions'
-import {
-  FOLHA_DA_NAVE,
-  GESTOS_NO_PAPEL,
-  LUPA,
-  MARCAS_NO_PAPEL,
-  mirrorCopyAxes,
-  NOME_DO_TRACO,
-  onionFireZone,
-  sheetCropCell,
-  sheetCropCount,
-  symmetryCopySeparated,
-  TAMANHO_PARECIDO,
-} from './atelie'
+
 import { decimal, numero, quantos } from './cast'
 import { type IslandAction, stepIsland } from './island-3d'
 import { isJeitoActionType, type JeitoSceneAction, stepJeito } from './jeito'
 import { isJeitoSceneId } from './jeito/ids'
-import {
-  AIM_ORIGIN,
-  AIM_SHOT,
-  aimDistanceToPath,
-  CAMERA_WORLD,
-  CONTACT_HEARTS,
-  CONTACT_SEEN_FRAMES,
-  COOLDOWN_SHOT,
-  cameraWindow,
-  contactTouching,
-  diagonalStride,
-  ENEMY_LANE,
-  ENEMY_MAX_CACTI,
-  enemyOnScreen,
-  enemyStep,
-  HOLD_LANE,
-  HOLD_LONG_STEPS,
-  HOLD_RUNNING_STEPS,
-  HOLD_TAP_STEPS,
-  HUNT_LOOP_SEEN_TICKS,
-  holdLaneNext,
-  holdLaneSnap,
-  huntDistances,
-  isTilemapCoinRow,
-  TILEMAP_MARKS_MAX,
-  tilemapMark,
-  tilemapMarkedRows,
-} from './nucleo'
+import { CONTACT_HEARTS, COOLDOWN_SHOT, holdLaneSnap } from './nucleo'
 import {
   advanceOnce,
   onceDiscoveries,
@@ -90,7 +50,6 @@ import {
   bossHealthScore,
   bossHealthStart,
   cloneScene,
-  DELTA_RACE,
   DRAW_LOOP_LANE,
   enemyFireFires,
   enemyFireOver,
@@ -112,7 +71,6 @@ import {
   newSequenceMatch,
   observe,
   PLACAR_NAO_VISTO,
-  POOL_CROSSING,
   RANDOM_SPOTS,
   SCORE_GOAL,
   SCREEN_READER_EMPTY,
@@ -133,7 +91,6 @@ import {
   timedShieldNextRock,
   timedShieldOver,
   timedShieldRock,
-  uniqueNamesWarning,
   VELOCITY_TRAIL_MAX,
   weaponSwapFrames,
   weaponSwapFresh,
@@ -175,8 +132,7 @@ export function openScene(start: SceneStart): SceneState {
   // ⚠️ Exploração livre (02/11/2026): a Prévia da `motion-amount` abre PARADA. Tocando de fábrica, o
   // relógio do player fechava `no-change` 0,25 s depois de abrir, sem gesto nenhum da criança; aqui
   // é o "Tocar a Prévia" dela que testa os dois desenhos iguais.
-  if (start.setup?.freeExploration && start.scene === 'motion-amount')
-    base.motionAmount.playing = false
+
   const acoes = start.setup?.actions
   if (!acoes?.length) return base
   // A mesma régua do Admin protege também chamadas diretas com uma configuração inválida.
@@ -1616,35 +1572,7 @@ export function stepScene(
       s.numberLine.operator = action.operator
       observarMetasNumberLine(s)
       break
-    case 'toggle-block':
-      s.uniqueNames.topPresent = action.present
-      if (!action.present)
-        observe(
-          s,
-          'missing',
-          'Sem o bloco que cria o nome, os outros acendem o aviso e a tela para de mudar',
-        )
-      break
-    case 'name-field':
-      s.uniqueNames.bottomName = action.name
-      if (uniqueNamesWarning(s.uniqueNames) === 'clash')
-        observe(s, 'clash', 'Dois blocos criando o mesmo nome: o Estúdio pede um nome diferente')
-      if (
-        action.name === 'folha-nave' &&
-        s.evidence.discoveries.includes('clash') &&
-        s.uniqueNames.topPresent
-      )
-        observe(s, 'own-name', 'Com um nome só dela, a folha fica junto da nave sem briga')
-      break
-    case 'nudge':
-      if (action.piece === 'crater') s.motionAmount.crater = action.amount
-      else s.motionAmount.body = action.amount
-      s.motionAmount.viewedFrames = 0
-      break
-    case 'birth-every':
-      s.twoClocks.birthEvery = action.frames
-      if (s.twoClocks.frames === 0) s.twoClocks.birthAtStart = action.frames
-      break
+
     // "Voltar ao começo" no meio dos controles da tela livre (02/11/2026): o mesmo recomeço do `reset`
     // do motor, que guarda as descobertas e as escolhas (os relógios passam a valer DESDE o começo).
     // Só na exploração livre: na bancada guiada o próprio `reset` já faz isso.
@@ -1682,71 +1610,10 @@ export function stepScene(
         copies.lessonColor !== copies.studioColor
       )
         observe(s, 'independent', 'Mudou a cor de um lado, e o outro ficou como estava')
-      if (
-        scene === 'published-copy' &&
-        copies.posts.length > 0 &&
-        copies.posts.at(-1)?.color !== copies.projectColor
-      )
-        observe(s, 'only-project', 'Mudando a cor no projeto, só a tela da esquerda mudou')
+
       break
     }
-    case 'publish': {
-      const copies = s.copies
-      if (copies.posts.length >= 12) return previous
-      const last = copies.posts.at(-1)
-      const post = { id: copies.posts.length + 1, color: copies.projectColor }
-      copies.posts.push(post)
-      if (!last)
-        observe(s, 'first-publish', 'Depois de publicar, as duas telas mostram a mesma nave')
-      else if (last.color !== post.color && s.evidence.discoveries.includes('only-project'))
-        observe(s, 'republish', 'O Mural ganhou uma publicação nova com a cor nova')
-      s.caption = last
-        ? `A publicação ${post.id} entrou no Mural. A anterior continua lá.`
-        : 'A primeira cópia entrou no Mural.'
-      break
-    }
-    case 'open-mural': {
-      const latest = s.copies.posts.at(-1)
-      if (!latest) return previous
-      s.copies.muralOpenedId = latest.id
-      break
-    }
-    case 'skin': {
-      const game = s.skinGame
-      game.theme = action.theme
-      if (!game.visited.includes(action.theme)) game.visited.push(action.theme)
-      if (action.theme === 'road' && game.shootEnabled)
-        observe(s, 'skin-only', 'Trocou o tema e as quatro regras continuaram acesas')
-      if (game.visited.length === 3 && game.shootEnabled)
-        observe(s, 'three-skins', 'Três histórias diferentes, o mesmo jogo')
-      s.caption = 'Os desenhos mudaram. As quatro regras do jogo continuam acesas.'
-      break
-    }
-    case 'rule-toggle':
-      s.skinGame.shootEnabled = action.enabled
-      if (action.enabled) {
-        s.skinGame.disabledTried = false
-        s.skinGame.disabledFrames = 0
-      }
-      s.caption = action.enabled
-        ? 'A tecla de tiro voltou a funcionar.'
-        : 'A regra de atirar apagou. Experimente jogar.'
-      break
-    case 'play-move':
-      s.skinGame.x = Math.max(40, Math.min(520, s.skinGame.x + 24 * action.direction))
-      break
-    case 'play-shoot':
-      if (s.skinGame.shootEnabled) {
-        if (s.skinGame.shots.length < 8)
-          s.skinGame.shots.push({ id: s.skinGame.nextShotId++, x: s.skinGame.x, y: 240 })
-        s.caption = 'A regra está ligada: saiu um tiro.'
-      } else {
-        s.skinGame.disabledTried = true
-        s.caption = 'A tecla foi apertada, mas a regra está desligada: não saiu tiro.'
-        if (s.skinGame.disabledFrames >= 10)
-          observe(s, 'rule-off', 'Desligando a regra de atirar, a lista mudou e o jogo mudou junto')
-      }
-      break
+
     case 'place-in-area': {
       const preset = oncePreset(start.setup?.preset)
       // ⭐ Exploração livre (02/11/2026): escolher de novo o MESMO jeito é o "Jogar de novo" da tela
@@ -1899,39 +1766,6 @@ export function stepScene(
         // seta aponta", "a diagonal passa a andar o mesmo que o reto", "o nascedouro passa a
         // reaproveitar o corpo": cada uma era a resposta da cena escrita ANTES do passo do relógio
         // que a mostra. O estado do fio a situação já diz; o resultado fica para quando acontece.
-        case 'loop':
-          s.hunt.auto = action.enabled
-          // ⚠️ O tempo de laço ligado recomeça a cada liga e desliga (consertos do review da onda B).
-          s.hunt.loopTicks = 0
-          if (s.hunt.auto) {
-            s.hunt.chosen = maisPerto(s.hunt.distances)
-            s.hunt.looked = s.hunt.distances.map((_, i) => i + 1)
-            s.hunt.measured = [...s.hunt.distances]
-            s.hunt.blind = false
-            // ⚠️⚠️ SEM a meta `auto` aqui (lote 5 do Raio-X): "a escolha acompanha" caía no ato de
-            // ligar, com tudo parado. Ela cai no quadro em que o laço TROCA a escolha sozinho.
-          }
-          break
-        case 'camera':
-          ligarACamera(s, action.enabled)
-          break
-        case 'copy':
-          ligarACopia(s, action.enabled)
-          break
-        case 'aim':
-          s.sight.chasing = action.enabled
-          break
-        case 'even':
-          s.walkPad.even = action.enabled
-          s.walkPad.best = 0
-          break
-        case 'recycle':
-          s.nursery.recycling = action.enabled
-          // ⚠️ O relógio do nascedouro recomeça ao mexer no fio: "o contador PAROU de crescer" só
-          // é uma descoberta depois de alguns passos COM a reciclagem ligada. Sem zerar aqui, os
-          // passos de antes contariam e a criança ganharia a meta no primeiro toque.
-          s.nursery.ticks = 0
-          break
       }
       break
 
@@ -2020,8 +1854,7 @@ export function stepScene(
         !(SALTOS.includes(scene) && s.flight.time === null) &&
         !(scene === 'restart' && s.match.screen !== 'playing') &&
         scene !== 'collision-pair' &&
-        scene !== 'invincibility' &&
-        scene !== 'two-clocks'
+        scene !== 'invincibility'
       )
         s.caption = ''
       for (let q = 0; q < quadros; q++) umQuadro(s, start, fps)
@@ -2364,34 +2197,6 @@ export function stepScene(
      * a criança precisa ver os dois parados antes de a prévia juntá-los. Por isso a meta só conta
      * com a prévia parada: com ela tocando, quem trocou foi o relógio.
      */
-    case 'frame': {
-      const antes = s.animation.frame
-      /**
-       * ⚠️⚠️ Escolher um quadro com a prévia TOCANDO no motor PARA a prévia, como o clique numa miniatura
-       * do Pinta (consertos do review da onda B do lote 5, MÉDIO-4). A bancada fecha a escolha enquanto
-       * a prévia toca de verdade; o motor só chega aqui tocando quando o relógio do player parou POR
-       * FORA (a aba escondida, um F5, o vídeo da aula). A tela mostrava a prévia parada, e o pedido de
-       * `two-drawings` ("com a prévia parada, passe do quadro 1 para o quadro 2") seguido ao pé da
-       * letra não derrubava a meta. ⚠️ ESTE toque não conta nenhuma meta (o quadro de antes veio do
-       * relógio, e parar não é `paused-one`); o seguinte, com a prévia já parada, conta.
-       */
-      const tocava = s.animation.playing
-      s.animation.playing = false
-      s.animation.elapsed = 0
-      s.animation.frame = action.index
-      if (!tocava && action.index !== antes)
-        observe(s, 'two-drawings', 'Com a prévia parada, olhou o quadro 1 e o quadro 2', true)
-      if (tocava) s.caption = `A prévia parou. Na tela está o quadro ${action.index}.`
-      // ⚠️⚠️ Chegar ao quadro 2 com o fantasma JÁ ligado também mostra o quadro 1 (review do lote 2).
-      // Só o toque no fantasma contava, e quem ligou o fantasma no quadro 1 e depois foi para o 2 via
-      // o fantasma e ouvia do "Conferir" que ainda faltava ligá-lo.
-      if (scene === 'onion-skin' && action.index === 2 && s.animation.onion)
-        observe(s, 'ghost-on', 'Viu o fogo 1 tracejado no quadro 2', true)
-      // ⚠️ Sem legenda no quadro 1 com o fantasma (consertos do review da onda B do lote 5, B3): a parte
-      // 4 da demonstração e a frase embaixo do palco diziam a MESMA frase, uma em cima da outra. Quem diz
-      // que o quadro 1 não tem anterior é a situação, e o `onion` ao ligar.
-      break
-    }
 
     /**
      * A PRÉVIA do Pinta, que troca os dois quadros sozinha (lote 5 do Raio-X: era "a troca").
@@ -2401,48 +2206,6 @@ export function stepScene(
      * ver o fogo pulsar NAQUELA velocidade (as mesmas quatro trocas de `movement`): parar no instante
      * em que ligou não mostrou pulsação nenhuma.
      */
-    case 'play': {
-      if (scene === 'motion-amount') {
-        s.motionAmount.playing = action.on
-        s.motionAmount.viewedFrames = 0
-        break
-      }
-      const a = s.animation
-      if (!action.on && a.playing && !a.sameFrames && a.rate >= 6 && a.swaps >= 4)
-        observe(s, 'paused-one', 'Parou a prévia rápida e viu um quadro só', true)
-      if (action.on !== a.playing)
-        s.caption = action.on
-          ? 'A prévia começou.'
-          : `A prévia parou. Na tela ficou o quadro ${a.frame}.`
-      a.playing = action.on
-      a.elapsed = 0
-      break
-    }
-
-    case 'same-frames':
-      s.animation.sameFrames = action.on
-      s.animation.swaps = 0
-      s.animation.elapsed = 0
-      s.caption = action.on
-        ? 'O quadro 2 ficou igual ao 1. A prévia pode trocar, mas o fogo não pulsa.'
-        : 'O quadro 2 voltou a ter o fogo maior.'
-      break
-
-    case 'rate':
-      if (scene === 'two-clocks') {
-        s.twoClocks.animationRate = action.perSecond as 2 | 8 | 16
-        if (s.twoClocks.frames === 0) s.twoClocks.rateAtStart = s.twoClocks.animationRate
-        break
-      }
-      s.animation.rate = action.perSecond
-      s.animation.elapsed = 0
-      // ⚠️ As trocas contam a partir da velocidade ESCOLHIDA: as duas descobertas são "devagar dá
-      // para ver os dois" e "rápido vira movimento", e sem zerar aqui a segunda vinha de graça
-      // (bastava ter rodado rápido antes e baixar a velocidade para a primeira fechar na hora).
-      s.animation.swaps = 0
-      // ⚠️ "quadros por segundo", o nome da Velocidade no Pinta (lote 5): era "trocas por segundo".
-      s.caption = `Velocidade: ${quantos(action.perSecond, 'quadro', 'quadros')} por segundo.`
-      break
 
     /**
      * O fantasma do quadro anterior.
@@ -2450,20 +2213,6 @@ export function stepScene(
      * ⚠️ Ele é GUIA, não desenho: não entra na animação, e no quadro 1 não existe. As duas
      * frases vêm do roteiro da aula, e são o conceito inteiro desta cena.
      */
-    case 'onion':
-      s.animation.onion = action.on
-      if (action.on && s.animation.frame === 2)
-        observe(s, 'ghost-on', 'Viu o fogo 1 tracejado no quadro 2', true)
-      // ⚠️ Sem "Ele é guia, não entra na animação" (review do lote 2): é a resposta do "Agora
-      // explique" ("para que serve o fantasma?"), e a demonstração da Aula 3 a mostrava.
-      // ⚠️⚠️ "Tracejado", e não "clarinho por baixo" (consertos do review da onda B do lote 5, A2): o
-      // fantasma é só o CONTORNO tracejado do fogo 1, desenhado por cima do fogo 2 inteiro.
-      if (action.on)
-        s.caption =
-          s.animation.frame === 2
-            ? 'O fogo tracejado é o do quadro 1.'
-            : 'No quadro 1 não há quadro anterior para mostrar.'
-      break
 
     /**
      * O tamanho do fogo 2 (lote 5 do Raio-X). ⚠️⚠️ Era o "passo" de um Dino que ANDAVA entre os
@@ -2474,31 +2223,8 @@ export function stepScene(
      * ⚠️ O deslizante da bancada manda o valor só ao SOLTAR (`Medida soltar`): arrastar de 40 até 0
      * passava por 28..12 e fechava `even-step` por acidente.
      */
-    case 'shift': {
-      s.animation.shift = action.offset
-      const noDois = s.animation.frame === 2
-      const zona = onionFireZone(action.offset)
-      if (noDois && !s.animation.onion)
-        observe(s, 'blind-move', 'Mudou o fogo 2 sem ver o fogo 1', true)
-      else if (noDois && zona === 'pouco')
-        observe(s, 'even-step', 'Com o fantasma, deixou o fogo 2 maior e dentro do quadro', true)
-      // ⚠️ Sem "mudou de tamanho" (full review de experiência, M7): sem o fantasma a criança vê UM fogo,
-      // e é justamente essa a descoberta da parte 1 ("não dá para saber"). A frase não afirma mudança.
-      s.caption = !s.animation.onion
-        ? 'Sem o fantasma, só o fogo 2 está na tela.'
-        : zona === 'quase'
-          ? 'Com o fantasma: o fogo 2 está quase igual ao fogo 1.'
-          : zona === 'pouco'
-            ? 'Com o fantasma: o fogo 2 cresceu um pouco e cabe no quadro.'
-            : 'Com o fantasma: o fogo 2 passou da borda do quadro.'
-      break
-    }
 
     /** Os dois espelhos do Pinta, sempre no meio (lote 5 do Raio-X). Sem legenda: a faixa diz qual. */
-    case 'mirror-mode':
-      s.mirror.on = action.mode !== 'off'
-      if (action.mode !== 'off') s.mirror.axis = action.mode
-      break
 
     /**
      * O traço e a cópia do espelho, na grade 16 × 16 da nave (lote 5 do Raio-X).
@@ -2507,57 +2233,6 @@ export function stepScene(
      * cima e de baixo, os dois espelhos do Pinta. O terceiro só conta DEPOIS do lado a lado (a bancada
      * o deixa fechado com o motivo até lá): é o caso novo, que a criança prevê com o que já viu.
      */
-    case 'trace':
-    case 'dot': {
-      const base = action.type === 'trace' ? action.piece : `p:${action.x},${action.y}`
-      const nome = action.type === 'trace' ? NOME_DO_TRACO[action.piece] : 'um quadradinho'
-      pintarMarca(s, base)
-      // ⚠️ Os GESTOS contam, e não as marcas (consertos do review da onda B do lote 5, B4): pintar a asa
-      // de novo não é marca nova, e a faixa ficava parada no quarto toque.
-      const copias = mirrorCopyAxes(s.mirror.on, s.mirror.axis)
-      s.mirror.strokes = Math.min(GESTOS_NO_PAPEL, s.mirror.strokes + 1)
-      s.mirror.copies = Math.min(GESTOS_NO_PAPEL, s.mirror.copies + copias.length)
-      if (copias.length === 0) {
-        observe(s, 'one-side', 'Pintou com o espelho desligado', true)
-        s.caption = `Você pintou ${nome}.`
-        break
-      }
-      for (const eixo of copias) pintarMarca(s, `${base}|${eixo}`)
-      // ⚠️ Com os DOIS espelhos (duas chaves, como no Pinta) nenhuma meta cai: é o "E se os dois
-      // espelhos estivessem ligados?" do fim da cena, que a criança agora pode tentar.
-      if (s.mirror.axis === 'xy') {
-        s.caption = `Você pintou ${nome}. Os dois espelhos pintaram três cópias.`
-        break
-      }
-      // ⚠️⚠️ A cópia COLADA no traço não conta (consertos do review da onda B do lote 5, A3): a cabine e a
-      // ponta moram no meio, e a cópia encostada é o desenho da resposta errada da previsão.
-      if (!symmetryCopySeparated(base, s.mirror.axis)) {
-        s.caption = `Você pintou ${nome} bem no meio. A cópia encostou no traço.`
-        break
-      }
-      if (s.mirror.axis === 'x') observe(s, 'two-sides', 'Pintou com o Espelho lado a lado', true)
-      else if (s.evidence.discoveries.includes('two-sides'))
-        observe(s, 'axis-decides', 'Pintou com o espelho de cima e de baixo', true)
-      // ⚠️ Sem "do outro lado do meio" (a resposta da previsão) e sem "virada": o desenho mostra onde.
-      s.caption = `Você pintou ${nome}. O espelho pintou uma cópia.`
-      break
-    }
-
-    case 'fill':
-      s.mirror.filled = true
-      if (s.mirror.on && s.mirror.axis === 'x')
-        observe(s, 'fill-ignores-mirror', 'Com o espelho ligado, o Balde encheu um lado só', true)
-      s.caption =
-        'O Balde encheu só a asa esquerda. O espelho continua ligado, mas não copiou a tinta.'
-      break
-
-    case 'clear-paper':
-      s.mirror.marks = []
-      s.mirror.filled = false
-      s.mirror.strokes = 0
-      s.mirror.copies = 0
-      s.caption = 'O papel ficou em branco.'
-      break
 
     /**
      * A lupa sobre as duas pedras (lote 5 do Raio-X: UMA lupa para as duas).
@@ -2567,39 +2242,12 @@ export function stepScene(
      * degrau (`LUPA`, a mesma régua da faixa e da frase): em 4 as bordas ficam diferentes, em 6
      * aparecem os pontos da Caneta, e voltar para longe só conta DEPOIS de ter visto de perto.
      */
-    case 'inspect': {
-      s.pixels.kind = action.kind
-      s.pixels.zoom = action.zoom
-      if (action.zoom >= LUPA.perto)
-        observe(s, 'stairs', 'Aproximou até as bordas ficarem diferentes', true)
-      if (action.zoom >= LUPA.pontos)
-        observe(s, 'smooth', 'Aproximou até ver os pontos do vetor', true)
-      if (action.zoom <= LUPA.longe && s.evidence.discoveries.includes('stairs'))
-        observe(s, 'alike', 'Voltou para longe e comparou de novo', true)
-      // Sem legenda: a situação diz onde a lupa está, e a borda está no desenho.
-      break
-    }
 
     /**
      * O quadro da folha que o recorte pega (lote 5 do Raio-X). ⚠️ Preso ao que cabe na LARGURA de
      * agora (`sheetCropCell`): com 32 são dois quadros, com 16 são quatro lugares. As metas `cut` e
      * `two-cells` saíram: trocar de quadro é o fogo pulsando na demonstração, e não uma descoberta.
      */
-    case 'cut': {
-      const cell = sheetCropCell(action.cell, s.sheet.width)
-      if (!s.sheet.cuts.includes(cell)) s.sheet.cuts.push(cell)
-      s.sheet.cell = cell
-      s.sheet.loaded = true
-      // ⚠️ Com 32, a frase diz o que o JOGO mostra (consertos do review da onda B do lote 5, B9): "o
-      // recorte está no quadro 2 de 2" repetia a faixa e não dizia que o fogo mudou.
-      s.caption =
-        s.sheet.width === FOLHA_DA_NAVE.quadro
-          ? `Recorte no quadro ${cell}: no jogo, a nave com o fogo ${cell === 2 ? 'grande' : 'pequeno'}.`
-          : s.sheet.width < FOLHA_DA_NAVE.quadro
-            ? `O recorte está no lugar ${cell} de ${sheetCropCount(s.sheet.width)}.`
-            : 'O recorte já pega a folha inteira.'
-      break
-    }
 
     /**
      * A LARGURA do recorte (lote 5 do Raio-X), o que a seção da Aula 6 promete: "comparar largura
@@ -2607,41 +2255,12 @@ export function stepScene(
      * recorte ESTICADO no quadrado do sprite, como o Estúdio: 16 é meia nave, 32 uma nave, 64 as duas.
      * ⚠️ A escolha dispara também na largura já marcada: olhar de novo é ver o que está na tela.
      */
-    case 'crop': {
-      s.sheet.width = action.width
-      s.sheet.cell = sheetCropCell(s.sheet.cell, action.width)
-      // O jogo, que abre vazio, passa a mostrar o recorte (consertos do review da onda B do lote 5, A4).
-      s.sheet.loaded = true
-      if (action.width === FOLHA_DA_NAVE.largura) {
-        observe(s, 'squeezed', 'Viu o jogo mostrar a folha inteira', true)
-        s.caption = 'No jogo: a folha inteira, com as duas naves espremidas.'
-      } else if (action.width === FOLHA_DA_NAVE.quadro) {
-        observe(s, 'crop-whole', 'Achou o recorte que mostra uma nave inteira', true)
-        s.caption = 'Recorte de 32: no jogo aparece uma nave inteira.'
-      } else {
-        observe(s, 'crop-half', 'Recortou 16 e olhou o jogo', true)
-        s.caption = 'Recorte de 16: no jogo aparece metade da nave.'
-      }
-      break
-    }
 
     /**
      * O tamanho no jogo. ⚠️⚠️ Só conta DEPOIS de achar o recorte de uma nave inteira (lote 5 do
      * Raio-X): a bancada o deixa fechado com o motivo até lá. Antes era a ÚNICA meta da Aula 6, e
      * um toque no + a fechava sem a criança ter olhado a folha nem o recorte.
      */
-    case 'sprite': {
-      const antes = s.sheet.size
-      s.sheet.size = action.size
-      // ⚠️⚠️ A nave do jogo precisa ficar VISIVELMENTE maior ou menor (consertos do review da onda B do
-      // lote 5, B8): um toque no + (54 para 62) fechava a meta com a nave quase igual, 11 ms depois.
-      const diferente = action.size < TAMANHO_PARECIDO.min || action.size > TAMANHO_PARECIDO.max
-      if (action.size !== antes && diferente && s.evidence.discoveries.includes('crop-whole'))
-        observe(s, 'size-apart', 'Mudou o tamanho no jogo e conferiu a folha', true)
-      // ⚠️ Sem "Na folha, nada mudou": é o que a criança confere olhando a folha.
-      s.caption = `No jogo, a nave tem ${action.size} por ${action.size}.`
-      break
-    }
 
     /* ── O núcleo do Iniciante 2D ───────────────────────────────────────────────────────── */
     case 'velocity': {
@@ -2662,23 +2281,7 @@ export function stepScene(
       // Sem legenda: a situação diz a velocidade e onde o Dino está, com o sinal de menos certo.
       break
     }
-    case 'press': {
-      // ⚠️⚠️ Lote 5 do Raio-X: o `press` é um TOQUE rápido na mesma tecla (afunda e solta no mesmo
-      // instante). Ele continua legal para os roteiros e as sessões de antes; a bancada só tem a tecla.
-      if (s.input.holding) break
-      afundarATecla(s)
-      soltarATecla(s)
-      break
-    }
-    case 'hold': {
-      // ⚠️ Sem legenda (review do lote 2): "veja a de baixo andar enquanto durar" era a opção certa
-      // da previsão, no toque em Segurar, antes do relógio que a mostra.
-      // ⚠️⚠️ Lote 5 do Raio-X: afundar a tecla é também o "quando apertar" (a de cima dá um passo), e
-      // afundar de novo o que já está afundado (a repetição do teclado) não é outro aperto.
-      if (action.on && !s.input.holding) afundarATecla(s)
-      else if (!action.on && s.input.holding) soltarATecla(s)
-      break
-    }
+
     case 'store': {
       guardarNaCaixa(s, action.value)
       break
@@ -2717,38 +2320,7 @@ export function stepScene(
       // ⚠️ Sem "O valor guardado continua o mesmo" (review do lote 2): era a meta `shown`.
       break
     }
-    case 'look': {
-      if (!s.hunt.looked.includes(action.id)) s.hunt.looked.push(action.id)
-      // ⚠️ A FOTO do número (consertos do review da onda B do lote 5): sem o laço, a régua fica com ele.
-      s.hunt.measured[action.id - 1] = s.hunt.distances[action.id - 1] ?? 0
-      if (s.hunt.looked.length === s.hunt.distances.length)
-        observe(s, 'looked-all', 'Mediu os três antes de escolher', true)
-      // ⚠️ "Medir" (lote 5 do Raio-X): o botão traça uma régua da torre até AQUELE cacto.
-      s.caption = `O ${action.id}º está a ${s.hunt.distances[action.id - 1]}.`
-      break
-    }
-    case 'choose':
-      escolherOCacto(s, action.id)
-      break
-    case 'define':
-      mudarAFicha(s, action.field, action.value)
-      break
-    case 'spawnOne':
-      nascerDaFicha(s)
-      break
-    case 'walk':
-      andarNoMundo(s, action.x)
-      break
-    case 'approach': {
-      if (scene === 'circle-collision') {
-        s.circles.distance = Math.min(action.distance, SCENE_LIMITS.centers.max)
-        conferirCirculos(s)
-        break
-      }
-      s.hit.distance = action.distance
-      // Sem legenda: a distância e a vida perdida a situação já diz.
-      break
-    }
+
     case 'shoot': {
       if (scene === 'fixed-vs-read') {
         const { heroX, source, boxMarks } = s.fixedRead
@@ -2791,253 +2363,12 @@ export function stepScene(
         acertarComOTiro(s)
         break
       }
-      if (scene === 'aim') {
-        atirarNoAlvo(s)
-        break
-      }
+
       atirarComRecarga(s)
       break
     }
-    case 'recharge': {
-      s.weapon.seconds = action.seconds
-      s.weapon.ready = 0
-      s.weapon.shots = 0
-      s.weapon.refused = 0
-      s.weapon.shotTimes = []
-      s.weapon.refusedAt = -1
-      // ⚠️ Lote 5 do Raio-X: mexer na recarga NÃO apaga os tiros que estão voando.
-      // Sem legenda: "o tiro sai sempre que for pedido" era a regra; a recarga, a situação diz.
-      break
-    }
-    case 'target': {
-      // ⚠️ Arrastar o alvo para onde ele já estava não vira a seta — e é o que o deslizante
-      // manda quando a criança bate no batente da faixa.
-      const moveu = s.sight.targetX !== action.x || s.sight.targetY !== action.y
-      s.sight.targetX = action.x
-      s.sight.targetY = action.y
-      if (!moveu) {
-        s.caption = `O alvo já estava em x ${action.x}, y ${action.y}.`
-        break
-      }
-      observe(s, 'arrow', 'A seta virou quando o alvo mudou de lugar', true)
-      // ⚠️ "x" e "y" escritos (lote 5): "alvo 360, 80" não dizia qual número era qual.
-      s.caption = `O alvo foi para x ${action.x}, y ${action.y}.`
-      break
-    }
-    case 'direction': {
-      // ⚠️ Sem legenda: com as duas setas soltas ela dizia "Numa seta só: é reto". As setas
-      // apertadas, a situação diz.
-      s.walkPad.dx = action.x
-      s.walkPad.dy = action.y
-      break
-    }
-    case 'stride':
-      andarUmSegundo(s)
-      break
-    case 'paint-tile':
-      escreverNoMapa(s, action.row, action.col, action.tile)
-      break
 
     /* ── O motor, o 3D e o ateliê ────────────────────────────────────────────────────────── */
-    case 'brain': {
-      const antes = s.brains.states[action.id - 1]
-      // ⭐⭐ O estado MORA NO JOGO (lote 5 do Raio-X, `brain-scope`): uma escolha só, e as três torres
-      // mudam juntas. É a crença errada que a cena deixa a criança testar ("o estado é do jogo"), e
-      // por isso nenhuma das metas de "cada uma" cai por aqui.
-      if (s.brains.shared) {
-        const mudou = s.brains.states.some((e) => e !== action.state)
-        s.brains.states = s.brains.states.map(() => action.state)
-        if (mudou) observe(s, 'shared', 'Com o estado no jogo, as três mudaram juntas', true)
-        s.caption = `As três torres agora estão ${estadoNoPlural(action.state)}.`
-        break
-      }
-      // ⚠️⚠️ A diversidade é medida ANTES da mudança. Contando DEPOIS, a própria mudança
-      // satisfazia o guard: um único toque a partir dos três parados fechava as duas metas de
-      // uma vez, e "cada um ficou no seu próprio estado" caía com dois dos três ainda iguais.
-      const distintosAntes = new Set(s.brains.states).size
-      s.brains.states[action.id - 1] = action.state
-      // A meta diz "cada uma no SEU estado", então ela pede as três diferentes — nem duas.
-      if (new Set(s.brains.states).size === 3)
-        observe(s, 'own', 'As três ficaram em estados diferentes', true)
-      // ⚠️ "Mudar uma não mexe nas outras" só conta quando havia outra para mexer: com as três
-      // iguais, a independência não teria sido mostrada.
-      // ⚠️⚠️ E só depois de o relógio ter andado (review do lote 2): antes dele ninguém FEZ nada, e
-      // a meta caía no meio da montagem pedida pela primeira (o 2º toque fechava `own` e
-      // `independent` juntos), deixando a parte 2 do roteiro sem o que mostrar.
-      if (antes !== action.state && distintosAntes > 1 && s.brains.ticks > 0)
-        observe(s, 'independent', 'Mudou uma torre e as outras não mudaram', true)
-      // ⚠️ Só a torre que mudou (lote 5): "As outras continuam como estavam" era a resposta da
-      // previsão ("o que as outras duas fazem?"), escrita no primeiro gesto.
-      s.caption = `A ${action.id}ª torre agora está ${estadoLido(action.state)}.`
-      break
-    }
-    case 'brain-scope': {
-      if (s.brains.shared === action.shared) break
-      s.brains.shared = action.shared
-      // ⚠️ No jogo há UM estado: as três passam a seguir o da 1ª, e a tela mostra isso na hora. Voltar
-      // para "em cada uma" não mexe em nada: cada torre fica com o estado que tinha.
-      if (action.shared) {
-        const doJogo = s.brains.states[0] ?? 'parado'
-        s.brains.states = s.brains.states.map(() => doJogo)
-        // ⚠️ A troca DITA (consertos do review da onda B do lote 5): com a 2ª atirando, a frase só dizia
-        // "a 2ª parada", e a criança não sabia por que ela tinha parado.
-        s.caption = 'Agora o estado mora no jogo: as três seguem a 1ª.'
-      }
-      break
-    }
-    case 'count': {
-      // ⚠️⚠️ Trocar como o Dino anda RECOMEÇA a corrida (lote 5 do Raio-X): as pegadas e a chegada são
-      // de uma corrida só, e continuar do meio misturaria passos das duas regras na mesma pista.
-      s.machines = { ...s.machines, mode: action.kind, ...CORRIDA_NA_LARGADA }
-      s.caption =
-        action.kind === 'frames'
-          ? 'Agora o Dino anda a cada quadro. A corrida recomeçou na largada.'
-          : 'Agora o Dino anda a cada segundo. A corrida recomeçou na largada.'
-      break
-    }
-    case 'radius': {
-      // ⚠️ A descoberta desta cena é a CONTA, e a prova dela é o mesmo lugar deixar de ser (ou
-      // passar a ser) uma batida só porque o raio mudou. Por isso a comparação é aqui, com a
-      // distância PARADA: dentro do `conferirCirculos` (que também roda no relógio) ela não teria
-      // como separar o que mudou o resultado.
-      const antes = encostam(s)
-      if (action.which === 'a') s.circles.a = action.value
-      else s.circles.b = action.value
-      if (antes !== encostam(s))
-        observe(s, 'formula', 'Com os círculos parados, mudar um raio trocou o resultado', true)
-      conferirCirculos(s)
-      break
-    }
-    case 'place3d': {
-      const antes = { ...s.space }
-      s.space.x = action.x
-      s.space.y = action.y
-      s.space.z = action.z
-      const mexeu = (['x', 'y', 'z'] as const).filter((eixo) => antes[eixo] !== action[eixo])
-      // ⚠️ Um eixo por vez, como em `coordinates`: mexer nos três ao mesmo tempo não diz qual
-      // fez o quê, e é exatamente a confusão que a porta do 3D existe para desfazer.
-      if (mexeu.length === 1) {
-        const eixo = mexeu[0] as string
-        if (!s.space.moved.includes(eixo)) s.space.moved.push(eixo)
-        if (eixo === 'z') observe(s, 'depth', 'O z leva para a frente e para o fundo', true)
-        if (eixo === 'y' && action.y > antes.y)
-          observe(s, 'up', 'No 3D, o y maior é mais ALTO', true)
-        // ⚠️⚠️ A sombra diz onde o cubo está quando ela ANDA pelo chão com ele no ar (lote 5 do
-        // Raio-X): mexer só no x ou no z, já no ar. Antes a meta caía no mesmo toque do y que fecha
-        // `up`, com a sombra parada. ⚠️ E continua pedindo ter mexido na ALTURA: um caso que abre no
-        // ar não entrega a sombra a quem só mexeu no x.
-        if ((eixo === 'x' || eixo === 'z') && antes.y > 0 && s.space.moved.includes('y'))
-          observe(s, 'shadow', 'No ar, a sombra andou pelo chão junto com o cubo', true)
-      }
-      // Sem legenda: os três números e se o cubo está no ar, a situação já diz.
-      break
-    }
-    case 'orbit': {
-      if (start.scene === 'mesh') {
-        // ⚠️ Sem "Olhe as faces por outro lado" (review do lote 2): "faces" confundia com o rosto
-        // desenhado. ⚠️ Com os pontos à vista (lote 5), a frase diz o que se vê girar; só com a pele,
-        // ela diria que há pontos embaixo, que é a resposta da previsão.
-        const girou = s.model.yaw !== action.yaw
-        s.model.yaw = action.yaw
-        if (girou && s.model.see !== 'nada')
-          s.caption = 'O modelo girou, e os pontos giraram junto.'
-        break
-      }
-      const girou = s.orbit.yaw !== action.yaw || s.orbit.pitch !== action.pitch
-      s.orbit.yaw = action.yaw
-      s.orbit.pitch = action.pitch
-      const faces = facesAVista(action.yaw, action.pitch)
-      s.orbit.fewest = Math.min(s.orbit.fewest, faces)
-      // ⚠️⚠️ As metas dizem "GIROU até ver", e a cena ABRE mostrando duas cores — sem o `girou` a
-      // de duas caía sozinha, inclusive num `orbit` que não mexia em nada.
-      if (girou && faces === 1) observe(s, 'one-face', 'Girou até ver uma cor só', true)
-      if (girou && faces === 2) observe(s, 'two-faces', 'Girou até ver exatamente duas cores', true)
-      // ⚠️ Lote 5 do Raio-X: a terceira meta é achar TRÊS cores (no canto, por cima ou por baixo).
-      if (girou && faces === 3) observe(s, 'three-faces', 'Achou um lugar com três cores', true)
-      if (girou && (action.yaw !== 1 || action.pitch !== 1)) s.orbit.returned = false
-      // ⚠️⚠️ SEM a conta das cores (lote 2 do Raio-X): "Daqui dá para ver N cor(es) do cubo" saía
-      // embaixo do palco a cada giro, e contar as cores é a TAREFA da cena. Sem acontecimento, a
-      // frase cai na situação (`readout.ts`), que diz onde a câmera está.
-      break
-    }
-    case 'recenter': {
-      // ⚠️ "Voltou à vista de sempre" pede ter SAÍDO dela: apertado como primeiro gesto, o botão
-      // fechava a meta sem a câmera ter andado. O `orbit.returned` existe para isso e era campo
-      // morto — só escrito, nunca lido. ⚠️ Desde o lote 5 a meta vale só num caso (`soNoCaso`): o
-      // botão é atalho, e apertar um atalho não é descoberta.
-      const saiu = s.orbit.yaw !== 1 || s.orbit.pitch !== 1
-      s.orbit.yaw = 1
-      s.orbit.pitch = 1
-      s.orbit.returned = saiu || s.orbit.returned
-      if (saiu) observe(s, 'back', 'Voltou para onde a câmera começou com um toque', true)
-      // ⚠️ "onde começou", e não "a vista de sempre" (consertos do review da onda B do lote 5): a
-      // criança não conhece o canto do começo como "de sempre".
-      s.caption = saiu ? 'A câmera voltou para onde começou.' : 'A câmera já estava onde começou.'
-      break
-    }
-    case 'see-points':
-      verOsPontos(s, action.level)
-      break
-    case 'point': {
-      s.ray.x = action.x
-      s.ray.y = action.y
-      const caminho = scenePickPath(action.x, action.y)
-      const caixa = caminho[0] ?? 0
-      s.ray.hit = caixa
-      if (caixa) {
-        if (!s.ray.hits.includes(caixa)) s.ray.hits.push(caixa)
-        // ⚠️⚠️ As duas metas são de lugares DIFERENTES (lote 5 do Raio-X). "A caixa mirada acendeu"
-        // caía também onde uma cobre a outra, e mirar direto no pedaço comum fechava as duas no mesmo
-        // gesto: o palpite ("qual acende?") só voltava junto com a conclusão.
-        if (caminho.length === 1) observe(s, 'face', 'A caixa mirada acendeu', true)
-        // ⚠️ A meta é a OCLUSÃO, e ela só existe onde há DUAS caixas no caminho.
-        else observe(s, 'first', 'Com duas no caminho, acendeu a mais perto', true)
-      }
-      // Sem legenda (lote 5): onde a reta bateu e quem ficou atrás, a situação diz.
-      break
-    }
-    case 'ink': {
-      if (action.part === 'fill') s.ink.fill = action.on
-      else s.ink.stroke = action.on
-      const arranjo =
-        s.ink.fill && s.ink.stroke ? 'both' : s.ink.fill ? 'fill' : s.ink.stroke ? 'stroke' : 'none'
-      if (!s.ink.seen.includes(arranjo)) s.ink.seen.push(arranjo)
-      // ⚠️ Os rótulos com as palavras do Pinta (lote 5 do Raio-X): Preenchimento, Contorno e Sem cor.
-      if (arranjo === 'fill') observe(s, 'only-fill', 'Deixou o contorno em Sem cor', true)
-      if (arranjo === 'stroke') observe(s, 'only-stroke', 'Deixou o preenchimento em Sem cor', true)
-      if (arranjo === 'both' && s.ink.seen.length > 1)
-        observe(s, 'both', 'Voltou as duas partes com cor', true)
-      // Sem legenda: era a situação repetida com uma vírgula a mais.
-      break
-    }
-    case 'light': {
-      s.light.side = action.side
-      if (s.light.shade && !s.light.sides.includes(action.side)) s.light.sides.push(action.side)
-      if (s.light.sides.length > 1)
-        observe(s, 'side', 'Mudou o sol de lado e viu a sombra trocar de lado', true)
-      break
-    }
-    case 'shade': {
-      const antes = s.light.shade
-      s.light.shade = action.on
-      if (action.on) {
-        if (!s.light.sides.includes(s.light.side)) s.light.sides.push(s.light.side)
-        observe(s, 'volume', 'Ligou os tons e viu a bola redonda', true)
-        // ⚠️ Lote 5 do Raio-X: o roteiro muda o SOL primeiro e liga os tons depois (na ordem de antes
-        // a sombra aparecia do lado errado por um instante). Ligar os tons com o sol do outro lado
-        // de onde a sombra já foi vista também é ver a sombra trocar de lado.
-        if (s.light.sides.length > 1)
-          observe(s, 'side', 'Mudou o sol de lado e viu a sombra trocar de lado', true)
-      }
-      // ⚠️ A forma NASCE chapada, então desligar a sombra sem nunca tê-la ligado não muda um
-      // pixel — e a meta caía nesse nada. "Parece um adesivo" é uma COMPARAÇÃO: só vale depois
-      // de a criança ter visto o volume e tirado ele.
-      else if (antes) observe(s, 'flat', 'Tirou os tons e viu a bola chapada de novo', true)
-      // ⚠️ Sem legenda (review do lote 2): "a segunda cor mais escura deixa de parecer chapada" era a
-      // certa da previsão, com um "ela" sem antecedente, e dizia a mesma coisa que a legenda da
-      // demonstração logo acima do palco.
-      break
-    }
 
     case 'reset': // Recomeçar o mundo NUNCA apaga o que a criança já descobriu. E recomeça no CASO desta
       // atividade, não no mundo de fábrica: quem abriu numa tela de 480 por 270 volta para ela.
@@ -3063,12 +2394,7 @@ export function stepScene(
         // pergunta como a criança deixou. A bancada antiga segue religando a condição de fábrica.
         if (scene === 'acceleration' && start.setup?.freeExploration)
           restarted.speed.limited = s.speed.limited
-        if (scene === 'two-clocks') {
-          restarted.twoClocks.birthEvery = s.twoClocks.birthEvery
-          restarted.twoClocks.animationRate = s.twoClocks.animationRate
-          restarted.twoClocks.birthAtStart = s.twoClocks.birthEvery
-          restarted.twoClocks.rateAtStart = s.twoClocks.animationRate
-        }
+
         return restarted
       }
   }
@@ -3330,103 +2656,7 @@ function umQuadro(s: SceneState, start: SceneStart, fps: number): void {
     }
     return
   }
-  if (scene === 'unique-names') {
-    s.uniqueNames.frames++
-    if (!uniqueNamesWarning(s.uniqueNames))
-      s.uniqueNames.previewX = s.uniqueNames.previewX >= 320 ? 120 : s.uniqueNames.previewX + 8
-    return
-  }
-  if (scene === 'motion-amount') {
-    const motion = s.motionAmount
-    motion.frames++
-    if (motion.playing) {
-      motion.previewFrame = motion.previewFrame === 0 ? 1 : 0
-      motion.viewedFrames++
-      if (motion.viewedFrames >= 2) {
-        if (motion.crater === 0 && motion.body === 0)
-          observe(s, 'no-change', 'Os dois quadros iguais deixam a Prévia parada')
-        if (motion.crater >= 3 && motion.crater <= 6 && motion.body === 0)
-          observe(s, 'local-move', 'A cratera andando um pouco já faz a pedra parecer que rola')
-        if (motion.body >= 10)
-          observe(
-            s,
-            'too-much',
-            'Com a pedra inteira andando muito, o desenho pula em vez de rolar',
-          )
-      }
-    }
-    return
-  }
-  if (scene === 'two-clocks') {
-    const clocks = s.twoClocks
-    clocks.frames++
-    clocks.rocks = clocks.rocks.filter((rock) => clocks.frames - rock.bornAt <= 90)
-    if (clocks.frames % clocks.birthEvery === 0) {
-      clocks.born++
-      clocks.lastBornAt = clocks.frames
-      clocks.rocks.push({ id: clocks.born, bornAt: clocks.frames })
-      // ⚠️ Na exploração livre, "quadro" é só o do jogo: o desenho da animação é "desenho 1" (02/11/2026).
-      s.caption = start.setup?.freeExploration
-        ? `Pedra ${clocks.born} nasceu no desenho 1 do próprio giro.`
-        : `Pedra ${clocks.born} nasceu no quadro 0 do próprio giro.`
-      if (clocks.born >= 3)
-        observe(s, 'each-one', 'Cada pedra começou no quadro 0, na hora em que ela nasceu')
-    }
-    if (
-      clocks.birthEvery === 20 &&
-      clocks.animationRate === 8 &&
-      clocks.birthAtStart === 20 &&
-      clocks.rateAtStart === 8 &&
-      clocks.frames >= 60 &&
-      clocks.born > Math.floor(clocks.frames / 40)
-    )
-      observe(
-        s,
-        'more-rocks',
-        'Mudando só o relógio de nascer, veio mais pedra, e cada uma continuou girando no mesmo ritmo',
-      )
-    if (
-      clocks.birthEvery === 40 &&
-      clocks.animationRate === 16 &&
-      clocks.birthAtStart === 40 &&
-      clocks.rateAtStart === 16 &&
-      clocks.frames >= 80 &&
-      clocks.born === Math.floor(clocks.frames / 40)
-    )
-      observe(
-        s,
-        'faster-spin',
-        'Mudando só a animação, as pedras giraram mais rápido, e continuou nascendo na mesma hora',
-      )
-    return
-  }
-  if (scene === 'same-rules-new-skin') {
-    const game = s.skinGame
-    game.frames++
-    game.obstacleY += 3
-    game.shots = game.shots
-      .map((shot) => ({ ...shot, y: shot.y - 10 }))
-      .filter((shot) => shot.y >= 0)
-    const hit = game.shots.findIndex(
-      (shot) => Math.abs(shot.x - game.obstacleX) <= 28 && Math.abs(shot.y - game.obstacleY) <= 20,
-    )
-    if (hit >= 0) {
-      game.shots.splice(hit, 1)
-      game.points++
-      game.obstacleY = 0
-      game.obstacleX = 80 + ((game.frames * 47) % 400)
-    } else if (game.obstacleY >= 260) {
-      if (Math.abs(game.x - game.obstacleX) <= 38) game.lives = Math.max(0, game.lives - 1)
-      game.obstacleY = 0
-      game.obstacleX = 80 + ((game.frames * 47) % 400)
-    }
-    if (!game.shootEnabled) {
-      game.disabledFrames++
-      if (game.disabledFrames >= 10 && game.disabledTried)
-        observe(s, 'rule-off', 'Desligando a regra de atirar, a lista mudou e o jogo mudou junto')
-    }
-    return
-  }
+
   if (scene === 'random') {
     s.crowd.elapsed += 1 / fps
     if (s.speed.fallingY !== undefined && s.speed.fallingY < 300) {
@@ -3446,11 +2676,8 @@ function umQuadro(s: SceneState, start: SceneStart, fps: number): void {
     return
   }
   // O núcleo do Iniciante 2D: cada uma dessas cenas mostra o que o TEMPO faz com o estado.
-  if (avancarNucleo(s, scene, fps, start.setup?.freeExploration === true)) return
-  if (scene === 'frames') {
-    advanceFrames(s, 1 / fps)
-    return
-  }
+  if (avancarNucleo(s, scene, start.setup?.freeExploration === true)) return
+
   if (scene === 'lives') {
     advanceLives(s, 1 / fps)
     return
@@ -3559,7 +2786,7 @@ export function maisPerto(distancias: readonly number[]): number {
  * exatamente como estava. Cada uma aqui ensina uma coisa diferente sobre o tempo: a posição que
  * anda sozinha, a tecla que vale enquanto durar, a recarga que espera.
  */
-function avancarNucleo(s: SceneState, scene: SceneId, fps: number, livre = false): boolean {
+function avancarNucleo(s: SceneState, scene: SceneId, livre = false): boolean {
   switch (scene) {
     case 'velocity': {
       s.drive.fromX = s.drive.x
@@ -3641,119 +2868,7 @@ function avancarNucleo(s: SceneState, scene: SceneId, fps: number, livre = false
     }
     // ⭐⭐ O núcleo do Iniciante 2D redesenhado no lote 5 do Raio-X (G5): as regras moram no fim deste
     // arquivo, uma função por cena, e aqui fica só o despacho do quadro.
-    case 'hold-vs-press':
-      quadroDaTecla(s)
-      return true
-    case 'group-loop':
-      quadroDoLaco(s, fps)
-      return true
-    case 'enemy-type':
-      quadroDaFicha(s, fps)
-      return true
-    case 'contact':
-      quadroDoEncosto(s)
-      return true
-    case 'cooldown':
-      quadroDaRecarga(s, fps)
-      return true
-    case 'aim':
-      quadroDaMira(s, fps)
-      return true
-    case 'pool': {
-      const n = s.nursery
-      n.ticks += 1
-      // ⭐⭐ O cacto ATRAVESSA a tela (lote 5 do Raio-X): entra pela direita, anda `POOL_CROSSING`
-      // quadros e sai pela esquerda. Sem reciclagem ele vai para a pilha dos que saíram e entra OUTRO,
-      // com o número seguinte; reciclando, o MESMO número entra de novo. Antes era um corpo por
-      // chamada, sem ninguém andar, e o vazamento só existia na frase.
-      if (n.onScreen === 0) {
-        n.created += 1
-        n.onScreen = n.created
-        n.alive = 1
-        n.progress = 0
-      } else if (n.progress + 1 < POOL_CROSSING) {
-        n.progress += 1
-      } else {
-        n.progress = 0
-        if (n.recycling) {
-          n.last = 'voltou'
-          // ⚠️⚠️ Só um cacto que JÁ ESTAVA na tela volta (review do lote 2): ligar a reciclagem de
-          // saída e esperar o primeiro entrar não é reaproveitar nada.
-          observe(s, 'recycled', 'O mesmo cacto saiu e entrou de novo', true)
-        } else {
-          n.created += 1
-          n.onScreen = n.created
-          n.last = 'novo'
-          if (n.created >= 3)
-            observe(s, 'grows', 'A cada vez, um cacto novo: o número só subiu', true)
-        }
-      }
-      // ⚠️ "PAROU" pede ter visto crescer, e 4 s inteiros com a reciclagem ligada (o fio zera o
-      // `ticks`). Ligando a reciclagem de saída, a meta caía sobre um número que nunca tinha subido.
-      if (n.recycling && n.ticks >= 4 * fps && s.evidence.discoveries.includes('grows'))
-        observe(s, 'steady', 'O número de fabricados parou', true)
-      // Sem legenda: o número pintado e a pilha, a situação e o palco dizem.
-      return true
-    }
-    case 'entity-state': {
-      s.brains.ticks += 1
-      if (new Set(s.brains.states).size > 1)
-        observe(s, 'acts', 'Com o relógio andando, cada torre fez o que o seu estado manda', true)
-      // ⚠️ Uma frase por torre (lote 5 do Raio-X), cada uma com ponto: ela é o primeiro degrau da
-      // pista, e "1º está virando para o alvo; 2º soltou um tiro" misturava três sujeitos numa frase.
-      s.caption = s.brains.states
-        .map((estado, i) => `A ${i + 1}ª ${acaoDoEstado(estado)}.`)
-        .join(' ')
-      return true
-    }
-    case 'delta-time': {
-      const m = s.machines
-      const { chegada, passo } = DELTA_RACE
-      // ⚠️⚠️ A corrida ACABA na chegada (lote 5 do Raio-X): o desenho tinha teto e o número não, e com
-      // o ▶ ligado os dois grudavam na borda enquanto a faixa dizia 1040 contra 540. Chegou, o relógio
-      // não mexe em mais nada (o rápido chega primeiro ou junto, nunca depois).
-      if (m.fastX >= chegada) return true
-      m.elapsed += 1 / fps
-      // ⚠️ A 10 quadros por segundo da cena: o rápido DESENHA um quadro a cada quadro da cena, o
-      // devagar a cada dois. Cada quadro desenhado é um passo do Dino (uma pegada). Mudou o ritmo da
-      // cena na tabela, mude aqui: a corrida é contada em quadros desenhados, não em segundos.
-      m.fastFrames += 1
-      m.fastX = Math.min(chegada, m.fastX + passo)
-      if (m.fastFrames % 2 === 0) {
-        m.slowFrames += 1
-        // "A cada segundo" o devagar dá o DOBRO do passo: a mesma distância no mesmo tempo, com a
-        // velocidade do rápido (ninguém parece mais lento do que era).
-        m.slowX = Math.min(chegada, m.slowX + (m.mode === 'seconds' ? passo * 2 : passo))
-      }
-      if (m.mode === 'frames' && m.fastX - m.slowX > 30)
-        observe(s, 'apart', 'A cada quadro, os dois computadores se separaram', true)
-      // ⚠️ O contraste é a lição inteira: "chegaram juntos" só significa alguma coisa para quem viu
-      // os dois se afastarem antes. E é na CHEGADA, que é o que a meta diz.
-      if (
-        m.mode === 'seconds' &&
-        m.fastX >= chegada &&
-        m.slowX >= chegada &&
-        s.evidence.discoveries.includes('apart')
-      )
-        observe(s, 'together', 'A cada segundo, os dois chegaram juntos', true)
-      // Sem legenda: onde cada um está e quem chegou, a situação diz.
-      return true
-    }
-    case 'circle-collision': {
-      // ⚠️⚠️ 20 por segundo em quadros de 10: a distância anda 2 INTEIROS por quadro (lote 4 do
-      // Raio-X). Enquanto ela andava `20 × segundos` por fatia, a soma de 80 fatias de 60 Hz com
-      // tremida parava em 60,0000001 contra 60 de soma dos raios, e a batida do roteiro sumia em ~9 de
-      // cada 10 vezes; a ponte do lote 1 arredondava a comparação no milionésimo. Com a distância
-      // inteira (os raios e o `approach` também são), a conta bate exata e a ponte saiu.
-      // ⚠️⚠️ O relógio só aproxima ATÉ a batida (consertos do review da onda B do lote 5). Seguindo em
-      // frente, quem demorava a pausar via a distância chegar a 0 e os dois fundidos num disco só, e o
-      // pedido seguinte ("com os dois só encostando, diminua um raio") ficava impossível sem achar a
-      // medida da distância. Com um raio menor os dois se separam, e o ▶ volta a aproximar até a nova
-      // batida. O player para o ▶ aí (`sceneClockReachedStop`).
-      if (!encostam(s)) s.circles.distance = Math.max(0, s.circles.distance - 20 / fps)
-      conferirCirculos(s)
-      return true
-    }
+
     default:
       return false
   }
@@ -3778,40 +2893,6 @@ const BRAIN_LABEL: Record<string, string> = {
   mirar: 'mirando',
   atirar: 'atirando',
   recarregar: 'recarregando',
-}
-const estadoLido = sceneBrainLabel
-/** "As três estão paradas": só o particípio flexiona, o gerúndio não. */
-const estadoNoPlural = (estado: string) => (estado === 'parado' ? 'paradas' : estadoLido(estado))
-
-/** O que uma torre FAZ no estado em que está, em um quadro. É o que a cena `entity-state` mostra. */
-function acaoDoEstado(estado: string): string {
-  if (estado === 'mirar') return 'virou para o alvo'
-  if (estado === 'atirar') return 'soltou um tiro'
-  if (estado === 'recarregar') return 'encheu um pouco a recarga'
-  return 'não fez nada'
-}
-
-/** A corrida da `delta-time` na largada: trocar como o Dino anda recomeça daqui. */
-const CORRIDA_NA_LARGADA = { fastX: 0, slowX: 0, elapsed: 0, fastFrames: 0, slowFrames: 0 } as const
-
-/**
- * "Ver os pontos" do modelo, num degrau (lote 5 do Raio-X). A mesma porta para o gesto novo e para o
- * raio-X de antes.
- *
- * ⚠️⚠️ A pele POR CIMA dos pontos é uma comparação, e pede dois gestos: ver os pontos (metade ou tudo)
- * e DEPOIS a pele voltando sobre eles (a metade vindo de quem já viu os pontos, ou o nada vindo de
- * quem passou pela metade). Com um gesto só, "metade" fechava as duas metas juntas, e o palpite da
- * previsão voltava junto com a conclusão.
- */
-function verOsPontos(s: SceneState, nivel: MeshLevel): void {
-  if (s.model.see === nivel) return
-  const jaViuOsPontos = s.evidence.discoveries.includes('points')
-  s.model.see = nivel
-  if (nivel !== 'nada') observe(s, 'points', 'Viu os pontos e as linhas que formam o modelo', true)
-  if ((nivel === 'metade' && jaViuOsPontos) || (nivel === 'nada' && s.model.sawHalf))
-    observe(s, 'skin', 'Viu a pele por cima dos mesmos pontos', true)
-  if (nivel === 'metade') s.model.sawHalf = true
-  // Sem legenda: "os pontos e as linhas que formam o modelo" era a certa da previsão.
 }
 
 /**
@@ -3860,30 +2941,6 @@ export function scenePickPath(x: number, y: number): number[] {
 /** A letra de uma caixa da `pick-ray` ("A", "B", "C"), pelo id que o estado guarda. */
 export function scenePickLetter(id: number): string {
   return Object.values(PICK_BOXES).find((c) => c.id === id)?.letra ?? ''
-}
-
-/**
- * A distância encosta na soma dos raios? É a ÚNICA régua do motor, e a mesma conta do palco e da
- * faixa (`distance <= a + b`).
- *
- * ⚠️ Sem arredondar desde o lote 4: a ponte do lote 1 comparava no milionésimo porque a soma
- * binária das fatias deixava a distância em 60,0000001. Com o quadro fixo ela anda 2 inteiros por
- * quadro, e o motor, o palco e a faixa voltaram a fazer a MESMA conta (a faixa nunca arredondou, e
- * dizia "ainda não" no instante em que o motor dava a batida).
- */
-const encostam = (s: SceneState) => s.circles.distance <= s.circles.a + s.circles.b
-
-/**
- * A conta da colisão na mão: a distância entre os centros contra a soma dos raios.
- *
- * ⚠️ Sem legenda (review do lote 2): ela repetia a faixa com o veredito ("encostaram") que a
- * situação tinha deixado de dizer. Os números, a situação diz; o "bateu", o palco e a faixa.
- */
-function conferirCirculos(s: SceneState): void {
-  if (encostam(s)) {
-    s.circles.touched = true
-    observe(s, 'touch', 'A distância chegou na soma dos raios', true)
-  }
 }
 
 /**
@@ -4065,7 +3122,7 @@ export function sceneJumpLeftView(scene: SceneId, before: SceneState, after: Sce
  */
 export function sceneClockReachedStop(scene: SceneId, after: SceneState): boolean {
   if (scene === 'lighthouse-walk') return lighthouseWalkOut(after)
-  return scene === 'circle-collision' && encostam(after)
+  return false
 }
 
 /**
@@ -4788,51 +3845,6 @@ function fraseDoCaminho(
 }
 
 /**
- * Põe uma marca no papel do espelho (lote 5 do Raio-X). ⚠️ A marca repetida vai para o FIM, e não é
- * duplicada: pintar a asa de novo não é outro traço no papel, e a cópia do último traço (a que o
- * palco destaca) é sempre a última da lista. O corte é no motor, com o mesmo teto do validador.
- */
-function pintarMarca(s: SceneState, marca: string): void {
-  s.mirror.marks = [...s.mirror.marks.filter((m) => m !== marca), marca].slice(-MARCAS_NO_PAPEL)
-}
-
-/**
- * A troca automática dos dois quadros.
- *
- * ⚠️ As duas descobertas são a MESMA montagem em velocidades diferentes, e cada uma precisa do
- * relógio andando: é o tempo passando que mostra "são dois desenhos" e "isso virou movimento".
- * Ligar a troca sem avançar não descobre nada, e é isso que faz a criança mexer na velocidade.
- */
-function advanceFrames(s: SceneState, seconds: number): void {
-  const a = s.animation
-  // Parada, a situação já diz que o quadro está parado na tela.
-  if (!a.playing) return
-  a.elapsed += seconds
-  // ⚠️ Com a folga do binário (lote 4): três quadros de 1/24 s somam 0,12499999999999999, e a oito
-  // trocas por segundo a troca do terceiro quadro escorregaria para o quarto.
-  const trocas = Math.floor(a.elapsed * a.rate + 1e-6)
-  if (trocas > 0) {
-    a.elapsed = Math.max(0, a.elapsed - trocas / a.rate)
-    a.swaps += trocas
-    a.frame = ((a.frame - 1 + trocas) % 2) + 1
-  }
-  if (a.rate <= 2 && a.swaps >= 2 && !a.sameFrames)
-    observe(s, 'slow-shows-two', 'Devagar, viu um quadro e depois o outro', true)
-  if (a.rate >= 6 && a.swaps >= 4) {
-    if (a.sameFrames)
-      observe(s, 'same-frames', 'Com os dois quadros iguais, o fogo parou de pulsar', true)
-    else observe(s, 'movement', 'Rápido, viu o fogo pulsar', true)
-  }
-  // ⚠️⚠️ O que ESTÁ na tela, em qualquer velocidade (review do lote 2). A frase dizia "o olho junta
-  // os dois e vira movimento" com 4 trocas por segundo, onde a meta nem cai, e "dá para ver um
-  // desenho, depois o outro" no primeiro passo, antes da segunda troca: a regra antes de ver.
-  // ⚠️ "quadros por segundo" e "prévia", as palavras do Pinta (lote 5 do Raio-X).
-  s.caption = a.sameFrames
-    ? `A prévia troca ${quantos(a.rate, 'quadro', 'quadros')} por segundo, mas os dois quadros são iguais.`
-    : `A prévia troca ${quantos(a.rate, 'quadro', 'quadros')} por segundo: quadro ${a.frame} na tela.`
-}
-
-/**
  * O placar sobe sozinho enquanto houver vida: um ponto por segundo, e o quadro desta cena É o
  * segundo (`SCENE_FRAME_RATE`). ⚠️ O resto continua guardado, com a folga do binário, para um
  * retrato de antes do lote 4 (quando o resto vinha de fatias de 0,05 s) terminar o segundo dele: o
@@ -4882,322 +3894,6 @@ function collideLives(s: SceneState): void {
     s.caption = `Uma vida saiu. ${l.lives === 1 ? 'Resta 1' : `Restam ${l.lives}`}, e o placar continua em ${l.points}.`
 }
 
-/* ── O núcleo do Iniciante 2D, redesenhado no lote 5 do Raio-X (16/09/2026, G5) ────────────────── */
-/*
- * Uma função por gesto e uma por quadro, para as nove cenas. As réguas (a pista das raquetes, o vaivém
- * dos cactos, os corações, a velocidade do tiro) moram no `nucleo.ts`, que o palco e a faixa também
- * leem. Proposta de cada cena: `community-kids/tmp/storyboard/analise/g5-nucleo-2d.md`.
- */
-
-/**
- * `hold-vs-press`: a tecla AFUNDA. É o "Quando apertar a tecla" (a raquete de cima dá UM passo) e o
- * começo do "a tecla está apertada?" (a de baixo passa a andar em cada quadro).
- *
- * ⚠️⚠️ Uma tecla só, ligada às duas raquetes (lote 5 do Raio-X). Com dois botões, segurar por 3 s não
- * mexia a de cima nem uma vez, e a criança saía achando que "apertar" e "segurar" eram teclas
- * diferentes, e não dois jeitos de ESCUTAR a mesma tecla. Os fantasmas marcam onde cada uma estava.
- *
- * ⚠️⚠️ As DUAS voltam ao começo da pista quando a tecla afunda (consertos do review da onda B do lote
- * 5). Andando de onde estavam, a de baixo dava a volta na pista em meio segundo na segunda segurada e
- * terminava ATRÁS da de cima: o desenho dizia "a de baixo andou menos" na hora da pergunta "por que
- * pararam em lugares diferentes?". Do começo, toda comparação sai lado a lado e 13 passos cabem antes
- * de qualquer volta (o palco escreve a volta quando ela acontece).
- */
-function afundarATecla(s: SceneState): void {
-  const i = s.input
-  i.holding = true
-  i.pressFrom = holdLaneSnap(i.pressX)
-  i.holdFrom = holdLaneSnap(i.holdX)
-  i.holdX = HOLD_LANE.start
-  i.pressX = holdLaneNext(HOLD_LANE.start)
-  i.presses += 1
-  i.pressSteps = 1
-  i.holdSteps = 0
-}
-
-/**
- * A tecla sobe. ⚠️ As duas metas de SOLTAR pedem o gesto inteiro: um toque rápido (a de baixo não
- * chegou a andar mais que um passo) ou uma segurada de pelo menos 1 s com a de cima parada no primeiro
- * passo. Antes "as duas em lugares diferentes" pedia a de baixo passar a de cima, e não caía com o
- * rótulo verdadeiro na tela (240 × 120).
- */
-function soltarATecla(s: SceneState): void {
-  const i = s.input
-  i.holding = false
-  if (i.holdSteps <= HOLD_TAP_STEPS)
-    observe(s, 'one-step', 'Toque rápido: a de cima deu um passo', true)
-  if (i.holdSteps >= HOLD_LONG_STEPS && i.pressSteps === 1)
-    observe(s, 'apart', 'Segurando, a de cima deu um passo só', true)
-}
-
-/** Um quadro da `hold-vs-press`: a pergunta "a tecla está apertada?" é feita de novo. */
-function quadroDaTecla(s: SceneState): void {
-  const i = s.input
-  i.ticks += 1
-  if (!i.holding) return
-  i.holdX = holdLaneNext(i.holdX)
-  i.holdSteps += 1
-  // ⚠️ Três quadros (0,75 s): num quadro só as duas raquetes estão no MESMO passo, e a resposta da
-  // previsão ("a de cima dá um passo só") ainda não está à vista.
-  if (i.holdSteps >= HOLD_RUNNING_STEPS)
-    observe(s, 'while-held', 'Segurando, a de baixo não parou de andar', true)
-}
-
-/**
- * `group-loop`: escolher um cacto. ⚠️ Escolher sem medir os três é ACEITO, e a frase diz quem ficou sem
- * medir (antes ela elogiava o atalho: "Escolheu o 2º, que é o mais perto agora").
- */
-function escolherOCacto(s: SceneState, id: number): void {
-  const h = s.hunt
-  // ⚠️⚠️ Com o laço ligado, quem escolhe é o laço (consertos do review da onda B do lote 5). A escolha à
-  // mão durava um quadro, e antes derrubava `auto` sem ninguém chegar mais perto. A bancada fecha o
-  // botão com a mesma frase; o motor recusa para a sessão antiga e para o roteiro.
-  if (h.auto) {
-    s.caption = 'O laço está escolhendo sozinho.'
-    return
-  }
-  h.chosen = id
-  const semMedir = [1, 2, 3].filter((n) => !h.looked.includes(n))
-  h.blind = semMedir.length > 0
-  // ⚠️⚠️ O mais perto é o dos números que a criança MEDIU (a foto de cada régua): é a comparação que ela
-  // fez. Com o relógio parado são os de agora; com o tempo passando sem o laço, a frase diz "quando
-  // você mediu" em vez de afirmar o mais perto de um instante que ela não viu.
-  const perto = maisPerto(h.measured)
-  const velhas = h.measured.some((d, i) => d !== h.distances[i])
-  if (!h.blind && id === perto) observe(s, 'nearest', 'Escolheu o mais perto depois de medir', true)
-  const lista = semMedir.map((n) => `o ${n}º`)
-  const quem =
-    lista.length > 1 ? `${lista.slice(0, -1).join(', ')} e ${lista.at(-1)}` : (lista[0] ?? '')
-  // ⚠️ "Você escolheu o 2º sem medir o 2º e o 3º" lia como erro de digitação: quando o escolhido é um
-  // dos que faltam, a frase separa as duas coisas.
-  s.caption = h.blind
-    ? semMedir.includes(id)
-      ? `Você escolheu o ${id}º sem medir. Ainda falta medir ${quem}.`
-      : `Você escolheu o ${id}º sem medir ${quem}.`
-    : id === perto
-      ? velhas
-        ? `O ${id}º tinha o menor número quando você mediu.`
-        : `O ${id}º é o mais perto dos três.`
-      : `Você escolheu o ${id}º. Compare os três números de novo.`
-}
-
-/**
- * Um quadro da `group-loop`: os cactos vão e voltam, e o laço mede os três de novo.
- *
- * ⚠️⚠️ A meta `auto` cai quando o laço TROCA a escolha sozinho (lote 5 do Raio-X). Caía no ato de
- * ligar, com tudo parado: "a escolha acompanha quem está mais perto" era afirmada sobre um movimento
- * que não existia (a cena nem tinha relógio).
- */
-function quadroDoLaco(s: SceneState, fps: number): void {
-  const h = s.hunt
-  const antes = maisPerto(h.distances)
-  h.ticks += 1
-  h.distances = huntDistances(h.ticks, fps)
-  if (!h.auto) return
-  // O laço mede os três de novo: as réguas mostram o número de AGORA.
-  h.measured = [...h.distances]
-  h.loopTicks = Math.min(HUNT_LOOP_SEEN_TICKS, h.loopTicks + 1)
-  h.chosen = maisPerto(h.distances)
-  // ⚠️⚠️ Consertos do review da onda B do lote 5: a troca é a do MAIS PERTO (e não a da escolha, que um
-  // "Escolher" à mão mudava), e só depois de 1 s de laço ligado. Logo depois de ligar, a troca lia como
-  // o laço desfazendo a escolha certa da criança, e a cena concluía antes de ela ver o laço seguir.
-  if (h.chosen !== antes && h.loopTicks >= HUNT_LOOP_SEEN_TICKS)
-    observe(s, 'auto', 'Com o laço, a escolha mudou sozinha quando outro chegou mais perto', true)
-}
-
-/** `enemy-type`: nasce um cacto da ficha, com uma CÓPIA dos números dela (que só vale no modo cópia). */
-function nascerDaFicha(s: SceneState): void {
-  const b = s.blueprint
-  // ⚠️⚠️ A pista cheia não RECUSA mais: sai o cacto mais antigo para o novo nascer (consertos do review
-  // da onda B do lote 5). "Fazer nascer mais um" é o gesto em destaque, a criança chega a 8 sem
-  // esforço, e a chave da cópia só abre depois: com a recusa, `copied` (que pede um cacto nascido DEPOIS
-  // da mudança) ficava impossível sem Recomeçar, e nada na tela dizia isso.
-  const cheia = b.cacti.length >= ENEMY_MAX_CACTI
-  if (cheia) {
-    const maisAntigo = Math.min(...b.cacti.map((c) => c.seq))
-    b.cacti = b.cacti.filter((c) => c.seq !== maisAntigo)
-  }
-  // ⚠️ Um ao lado do outro, e não empilhados: com o relógio parado três nascimentos caíam no mesmo x.
-  let x: number = ENEMY_LANE.spawnX
-  while (x > ENEMY_LANE.min && b.cacti.some((c) => Math.abs(c.x - x) < ENEMY_LANE.gap - 10))
-    x -= ENEMY_LANE.gap
-  b.seq += 1
-  b.born += 1
-  const id = b.cacti.reduce((maior, c) => Math.max(maior, c.id), 0) + 1
-  b.cacti.push({ id, x: Math.max(ENEMY_LANE.min, x), speed: b.speed, life: b.life, seq: b.seq })
-  if (b.born >= 3) observe(s, 'many', 'Nasceram três cactos da mesma ficha', true)
-  // ⚠️ Sem "todos lendo a mesma ficha" (review do lote 2): a resposta da explicação. "um cacto"
-  // concorda com o elenco ("uma pedra").
-  // ⚠️ Sem "outro" nem "antigo" soltos: longe do nome, o elenco não os flexiona ("uma pedra… outro").
-  s.caption = cheia
-    ? 'A pista estava cheia. Saiu o cacto que nasceu primeiro, e nasceu mais um cacto.'
-    : b.cacti.length === 1
-      ? 'Nasceu um cacto.'
-      : `Nasceu mais um cacto. Agora são ${b.cacti.length}.`
-}
-
-/**
- * `enemy-type`: um número da ficha muda. ⚠️ Escrever o valor que já estava não é mudar (o deslizante
- * no batente reenvia o mesmo número). ⚠️⚠️ A meta não cai AQUI (lote 5 do Raio-X): ela espera o
- * quadro seguinte, em que os cactos que já andavam andam com o número novo e a criança vê a mudança.
- * Mudar a VIDA passou a valer de novo: os corações estão em cima de cada cacto.
- */
-function mudarAFicha(s: SceneState, campo: 'speed' | 'life', valor: number): void {
-  const b = s.blueprint
-  const nome = campo === 'speed' ? 'velocidade' : 'vida'
-  if ((campo === 'speed' ? b.speed : b.life) === valor) {
-    s.caption = `A ficha já estava com ${nome} ${valor}.`
-    return
-  }
-  if (campo === 'speed') b.speed = valor
-  else b.life = valor
-  b.edits += 1
-  b.seq += 1
-  b.editSeq = b.seq
-  b.pending = true
-  // ⚠️ Sem "Os 3 que nasceram leem esta ficha": era a resposta do "Agora explique".
-  s.caption = `A ficha agora diz ${nome} ${valor}.`
-}
-
-/**
- * `enemy-type`: a chave "Copiar a ficha ao nascer". ⚠️ Ao ligar, cada cacto que já anda guarda a ficha
- * de AGORA (como se tivesse acabado de nascer): senão um número mudado antes, lido pela ficha, faria
- * os antigos pularem para um valor velho no instante da troca.
- */
-function ligarACopia(s: SceneState, ligada: boolean): void {
-  const b = s.blueprint
-  if (b.copy === ligada) return
-  b.copy = ligada
-  if (ligada)
-    for (const c of b.cacti) {
-      c.speed = b.speed
-      c.life = b.life
-    }
-  b.editSeq = b.seq
-  b.pending = false
-}
-
-/**
- * Um quadro da `enemy-type`: os cactos andam para a esquerda e reaparecem à direita.
- *
- * ⚠️⚠️ As duas regras, cada uma com a sua meta, e as duas só depois de um quadro (a criança vê o
- * efeito): lendo a ficha, os cactos que JÁ andavam mudaram juntos (pelo menos dois na tela); copiando
- * ao nascer, um antigo continua com o número de antes e um novo, nascido depois da mudança, já nasce
- * com o número novo. É a regra do cacto da `acceleration`, que o Corre Dino ensina: "o antigo conserva
- * a velocidade que recebeu".
- */
-function quadroDaFicha(s: SceneState, fps: number): void {
-  const b = s.blueprint
-  b.ticks += 1
-  for (const c of b.cacti) {
-    c.x -= enemyStep(b.copy ? c.speed : b.speed, fps)
-    if (c.x < ENEMY_LANE.exitX) c.x += ENEMY_LANE.returnX - ENEMY_LANE.exitX
-    c.x = Number(c.x.toFixed(3))
-  }
-  const naTela = b.cacti.filter((c) => enemyOnScreen(c.x))
-  const antigos = naTela.filter((c) => c.seq < b.editSeq)
-  if (b.pending && !b.copy && antigos.length >= 2)
-    observe(s, 'all-change', 'Mudou a ficha e os cactos que já andavam mudaram juntos', true)
-  b.pending = false
-  if (!b.copy) return
-  const igualAFicha = (c: { speed: number; life: number }) =>
-    c.speed === b.speed && c.life === b.life
-  const velho = antigos.some((c) => !igualAFicha(c))
-  const novo = naTela.some((c) => c.seq > b.editSeq && igualAFicha(c))
-  if (velho && novo) observe(s, 'copied', 'Copiando ao nascer, só os novos mudaram', true)
-}
-
-/**
- * `camera`: o Dino anda no mundo.
- *
- * ⚠️⚠️ `window` cai quando a JANELA muda de lugar com a câmera seguindo, depois de o Dino ter sumido
- * sem ela (lote 5 do Raio-X). Caía só por andar além de 480 com a câmera ligada, e afirmava "o mundo
- * continua maior que a tela" sem nada ter passado pela tela.
- */
-function andarNoMundo(s: SceneState, x: number): void {
-  const v = s.view
-  const antes = cameraWindow(v.heroX, v.follow)
-  v.heroX = x
-  if (!v.follow && x > CAMERA_WORLD.screen) {
-    v.wasLost = true
-    observe(s, 'lost', 'Sem a câmera, o Dino saiu da tela', true)
-  }
-  if (v.follow && v.wasLost && cameraWindow(v.heroX, v.follow) !== antes)
-    observe(s, 'window', 'Com a câmera seguindo, o cenário passou e o Dino ficou na tela', true)
-  // Sem legenda: onde o Dino está e o pedaço que a tela mostra, a faixa e a situação dizem.
-}
-
-/**
- * `camera`: a chave "A câmera segue o Dino". ⚠️ "Voltou para a tela" pede o Dino FORA da tela parada no
- * instante de ligar: um Dino que já tinha voltado andando não voltou por causa da câmera.
- */
-function ligarACamera(s: SceneState, ligada: boolean): void {
-  const v = s.view
-  const fora = !v.follow && v.heroX > CAMERA_WORLD.screen
-  v.follow = ligada
-  if (ligada && fora && v.wasLost)
-    observe(s, 'follows', 'Com a câmera seguindo, o Dino voltou para a tela', true)
-}
-
-/**
- * Um quadro da `contact`: as DUAS regras ao mesmo tempo, uma pista cada.
- *
- * ⚠️⚠️ Em cima, "o Dino está encostando?" é perguntado em todo quadro e tira um coração em cada um; em
- * baixo, "Quando o Dino começar a encostar" só acontece no quadro em que longe vira perto. `drain` e
- * `once` caem no MESMO terceiro quadro de uma encostada: é a comparação lado a lado. Uma pista sem
- * coração ("fim de jogo") recomeça cheia quando o cacto se afasta, senão três encostadas curtas
- * deixariam "em todo quadro" impossível.
- */
-function quadroDoEncosto(s: SceneState): void {
-  const h = s.hit
-  const encostando = contactTouching(h.distance)
-  if (encostando) {
-    if (!h.touching) {
-      h.touches += 1
-      h.frames = 0
-      h.topTouch = 0
-      h.bottomTouch = 0
-      if (h.bottom > 0) {
-        h.bottom -= 1
-        h.bottomTouch += 1
-      }
-    }
-    h.frames += 1
-    if (h.top > 0) {
-      h.top -= 1
-      h.topTouch += 1
-      h.damage += 1
-    }
-    if (h.topTouch >= CONTACT_SEEN_FRAMES)
-      observe(s, 'drain', '"Está encostando?" tirou um coração em todo quadro', true)
-    // ⚠️⚠️ "Afastou e voltou" pede as DUAS metades: a primeira batida vista (`once`, numa encostada
-    // ANTERIOR) e um quadro com os dois genuinamente LONGE (`away`). E cai no MESMO terceiro quadro da
-    // encostada nova que `drain` e `once` (consertos do review da onda B do lote 5): no primeiro quadro a
-    // cena concluía com "em cima 1 a menos, embaixo 2", o contrário da regra, na hora da pergunta.
-    if (
-      h.frames >= CONTACT_SEEN_FRAMES &&
-      h.bottomTouch === 1 &&
-      h.away &&
-      s.evidence.discoveries.includes('once')
-    )
-      observe(s, 'apart', 'Afastou, encostou de novo e perdeu mais um coração', true)
-    if (h.frames >= CONTACT_SEEN_FRAMES && h.bottomTouch === 1)
-      observe(s, 'once', '"Começar a encostar" tirou um coração só', true)
-  } else {
-    h.frames = 0
-    if (s.evidence.discoveries.includes('once')) h.away = true
-    // ⚠️⚠️ Um "fim de jogo" recomeça as DUAS pistas juntas (consertos do review da onda B do lote 5): um
-    // jogo novo para as duas regras. Enchendo só a pista zerada, a de cima voltava a 10 com a de baixo
-    // em 8, e a encostada seguinte mostrava a de baixo perdendo MAIS.
-    if (h.top === 0 || h.bottom === 0) {
-      h.top = CONTACT_HEARTS
-      h.bottom = CONTACT_HEARTS
-    }
-  }
-  h.touching = encostando
-  // Sem legenda: há quantos quadros estão encostados e os corações de cada pista, a situação e a faixa dizem.
-}
-
 /**
  * `cooldown`: o aperto em "Atirar".
  *
@@ -5232,168 +3928,4 @@ function atirarComRecarga(s: SceneState): void {
   if (w.seconds > 0 && w.shots >= 2 && anterior !== null && anterior >= COOLDOWN_SHOT.glued * 2)
     observe(s, 'spaced', 'Com recarga, apareceu um vão entre os tiros', true)
   s.caption = w.seconds > 0 ? `Tiro ${w.shots}. A arma está recarregando.` : `Tiro ${w.shots}.`
-}
-
-/**
- * Um quadro da `cooldown`: a recarga desce, os tiros andam. ⚠️⚠️ Abaixo de um milésimo a recarga
- * ACABOU (review do lote 2): somas binárias deixam um resto de 1e−16, e o tiro de quem esperou a barra
- * inteira era recusado. ⚠️ Sem legenda (lote 5): a situação diz "Pronto para atirar" ou quanto falta, e
- * uma legenda por quadro apagava a frase do tiro 0,1 s depois de ela aparecer.
- */
-function quadroDaRecarga(s: SceneState, fps: number): void {
-  const w = s.weapon
-  w.time = Number((w.time + 1 / fps).toFixed(6))
-  if (w.ready > 0) w.ready = Math.max(0, w.ready - 1 / fps)
-  if (w.ready < 0.001) w.ready = 0
-  w.bullets = w.bullets
-    .map((x) => Number((x + COOLDOWN_SHOT.speed / fps).toFixed(3)))
-    .filter((x) => x <= COOLDOWN_SHOT.end)
-}
-
-/**
- * `aim`: o aperto em "Atirar". ⚠️⚠️ O tiro sai do Dino e VOA (lote 5 do Raio-X): pela seta até o alvo
- * com a mira ligada, reto para a direita sem ela. A direção é a do instante do disparo; mudar a chave ou
- * o alvo com o tiro no ar não o desvia.
- */
-function atirarNoAlvo(s: SceneState): void {
-  const m = s.sight
-  const dx = m.targetX - AIM_ORIGIN.x
-  const dy = m.targetY - AIM_ORIGIN.y
-  const distancia = Math.hypot(dx, dy)
-  m.flying = true
-  m.aimed = m.chasing
-  m.result = 'nada'
-  m.bulletX = AIM_ORIGIN.x
-  m.bulletY = AIM_ORIGIN.y
-  const pelaSeta = m.chasing && distancia > 0
-  m.bulletVX = pelaSeta ? (dx / distancia) * AIM_SHOT.speed : AIM_SHOT.speed
-  m.bulletVY = pelaSeta ? (dy / distancia) * AIM_SHOT.speed : 0
-  // Com o alvo em cima do Dino, o tiro acerta no disparo.
-  if (distancia <= AIM_SHOT.hit) acertarOAlvo(s, false)
-}
-
-/**
- * ⚠️ `voou`: o tiro andou até o alvo. Com o alvo em cima do Dino ele acerta no disparo, sem seta nem voo,
- * e "o tiro foi pela seta" não pode cair ali (consertos do review da onda B do lote 5).
- */
-function acertarOAlvo(s: SceneState, voou = true): void {
-  const m = s.sight
-  m.flying = false
-  m.result = 'acertou'
-  m.bulletX = m.targetX
-  m.bulletY = m.targetY
-  m.shotX = m.targetX
-  m.shotY = m.targetY
-  if (m.aimed && voou) observe(s, 'follows', 'Com a mira, o tiro foi pela seta e acertou', true)
-  // ⚠️ Sem legenda: o acerto acontece no meio do relógio, e uma frase escrita num quadro dependeria de
-  // quantas fatias o ▶ mandou depois dele. "O tiro acertou o alvo." é a SITUAÇÃO que diz.
-}
-
-/**
- * Um quadro da `aim`: o tiro anda um trecho. ⚠️ O acerto é conferido no TRECHO inteiro, e não no ponto
- * de chegada: a 30 por quadro o tiro pularia por cima de um alvo de raio 18.
- */
-function quadroDaMira(s: SceneState, fps: number): void {
-  const m = s.sight
-  if (!m.flying) return
-  const ax = m.bulletX
-  const ay = m.bulletY
-  const bx = ax + m.bulletVX / fps
-  const by = ay + m.bulletVY / fps
-  m.bulletX = Number(bx.toFixed(3))
-  m.bulletY = Number(by.toFixed(3))
-  if (aimDistanceToPath(ax, ay, bx, by, m.targetX, m.targetY) <= AIM_SHOT.hit) {
-    acertarOAlvo(s)
-    return
-  }
-  const { aimX, aimY } = SCENE_LIMITS
-  if (bx >= aimX.min && bx <= aimX.max && by >= aimY.min && by <= aimY.max) return
-  m.flying = false
-  m.result = 'errou'
-  m.shotX = Math.max(aimX.min, Math.min(aimX.max, m.bulletX))
-  m.shotY = Math.max(aimY.min, Math.min(aimY.max, m.bulletY))
-  // ⚠️ `straight-miss` é a meta que responde a previsão ("para onde vai o tiro com a mira desligada?").
-  if (!m.aimed) observe(s, 'straight-miss', 'Sem a mira, o tiro foi reto e errou', true)
-}
-
-/**
- * `diagonal`: "Andar 1 segundo" com as setas apertadas, sempre a partir do começo.
- *
- * ⚠️⚠️ As metas são COMPARAÇÕES com o que está no palco (lote 5 do Raio-X): `faster` pede um fantasma
- * de andada RETA (antes caía no primeiro passo diagonal, sem nada com que comparar, e com o ▶ marcando
- * 3,39, MENOS que os 12 do reto no "Um passo"); `same` pede o fantasma da diagonal SEM correção.
- */
-function andarUmSegundo(s: SceneState): void {
-  const p = s.walkPad
-  const andada = diagonalStride(p.dx, p.dy, p.even)
-  if (!andada) {
-    s.caption = 'Nenhuma seta apertada: o Dino não saiu do lugar.'
-    return
-  }
-  const viu = (tipo: string) => p.ghosts.some((g) => g.kind === tipo)
-  const retoAntes = viu('reto')
-  const diagonalAntes = viu('diagonal')
-  p.x = andada.x
-  p.y = andada.y
-  p.distance = andada.distance
-  p.best = Math.max(p.best, andada.distance)
-  p.last = andada.kind
-  p.strides += 1
-  p.ghosts = [
-    ...p.ghosts.filter((g) => g.kind !== andada.kind),
-    { kind: andada.kind, x: andada.x, y: andada.y },
-  ]
-  if (andada.kind === 'reto') observe(s, 'straight', 'Andando reto, o Dino parou no círculo', true)
-  if (andada.kind === 'diagonal' && retoAntes)
-    observe(s, 'faster', 'Na diagonal, o Dino passou do círculo', true)
-  if (andada.kind === 'corrigida' && diagonalAntes)
-    observe(s, 'same', 'Com a correção, a diagonal parou no círculo', true)
-  // Sem legenda: quanto o Dino andou e onde parou, a situação diz; o círculo e o fantasma mostram.
-}
-
-/** O nome de cada letra do mapa, como a legenda do palco. */
-const PECA_DO_MAPA: Record<string, string> = { '.': 'vazio', '#': 'bloco', o: 'moeda' }
-
-/**
- * `tilemap`: escrever uma letra numa casa do texto.
- *
- * ⚠️⚠️ Lote 5 do Raio-X: `same-letter` pede a mesma PEÇA (`#` ou `o`) em duas LINHAS (caía apagando
- * duas casas com "."), e `coin-row` é a meta nova do "...ooo...." da previsão: três moedas seguidas numa
- * linha do meio. ⚠️ Linhas diferentes, e não casas: escrever "ooo" numa linha só não fecha as duas
- * metas no mesmo toque.
- */
-function escreverNoMapa(s: SceneState, row: number, col: number, tile: string): void {
-  const g = s.grid
-  const linha = g.rows[row]
-  if (!linha) return
-  g.lastRow = row
-  g.lastCol = col
-  const nome = PECA_DO_MAPA[tile] ?? tile
-  // ⚠️ "A casa 4,5" se lia como número decimal (review do lote 2).
-  if (linha[col] === tile) {
-    s.caption = `Linha ${row + 1}, casa ${col + 1}: já era ${nome}.`
-    return
-  }
-  g.rows[row] = linha.slice(0, col) + tile + linha.slice(col + 1)
-  g.edits += 1
-  observe(s, 'text-is-map', 'Trocou uma letra e o desenho mudou', true)
-  // ⚠️⚠️ A marca é da CASA e sai quando a casa recebe outra letra (consertos do review da onda B do lote
-  // 5): marcada só pela linha, um `#` apagado continuava contando para "a mesma peça em duas linhas".
-  const casa = `${row}:${col}`
-  g.marks = g.marks.filter((m) => m.slice(1) !== casa)
-  if (tile === '#' || tile === 'o') {
-    g.marks = [...g.marks, tilemapMark(tile, row, col)].slice(-TILEMAP_MARKS_MAX)
-    if (tilemapMarkedRows(g.rows, g.marks, tile).length >= 2)
-      observe(
-        s,
-        'same-letter',
-        'Escreveu a mesma peça em duas linhas, e as duas ficaram iguais',
-        true,
-      )
-  }
-  // ⚠️ Só a LINHA ESCRITA (consertos do review da onda B do lote 5): olhando o mapa inteiro, um caso com
-  // "ooo" numa linha fechava a meta no primeiro `o` que a criança escrevia em qualquer outra.
-  if (tile === 'o' && isTilemapCoinRow(g.rows, row))
-    observe(s, 'coin-row', 'Três o seguidos numa linha do meio viraram três moedas no ar', true)
-  s.caption = `Linha ${row + 1}, casa ${col + 1}: agora é ${nome}.`
 }

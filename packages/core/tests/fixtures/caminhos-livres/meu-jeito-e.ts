@@ -18,38 +18,4 @@ export const CAMINHOS_LIVRES_MEU_JEITO_E: Partial<Record<SceneId, SceneAction[]>
     { type: 'import-file' },
     { type: 'recolor', side: 'studio', color: 'rosa' },
   ],
-  'published-copy': [
-    { type: 'publish' },
-    { type: 'recolor', side: 'project', color: 'rosa' },
-    { type: 'publish' },
-  ],
-  'same-rules-new-skin': [
-    { type: 'skin', theme: 'road' },
-    { type: 'skin', theme: 'sea' },
-    { type: 'rule-toggle', enabled: false },
-    { type: 'play-shoot' },
-    ...tempo(1.2),
-  ],
-  'sheet-vs-sprite': [
-    { type: 'crop', width: 64 },
-    { type: 'crop', width: 16 },
-    { type: 'crop', width: 32 },
-    { type: 'sprite', size: 88 },
-  ],
-  'two-clocks': [
-    ...tempo(4.2),
-    { type: 'birth-every', frames: 20 },
-    { type: 'restart-case' },
-    ...tempo(2.2),
-    { type: 'birth-every', frames: 40 },
-    { type: 'rate', perSecond: 16 },
-    { type: 'restart-case' },
-    ...tempo(3),
-  ],
-  'unique-names': [
-    { type: 'toggle-block', present: false },
-    { type: 'toggle-block', present: true },
-    { type: 'name-field', name: 'nave' },
-    { type: 'name-field', name: 'folha-nave' },
-  ],
 }

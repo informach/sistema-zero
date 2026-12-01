@@ -45,9 +45,9 @@ function aceitaOutroValor(a: SceneAction, campo: string, scene: SceneId): boolea
 }
 
 /** Os campos que o EDITOR desenha para esta ação. */
-function camposDoEditor(a: SceneAction, scene: SceneId): Set<string> {
+function camposDoEditor(a: SceneAction): Set<string> {
   const um = campoNumerico(a)
-  const grupo = camposDoEndereco(a, scene)
+  const grupo = camposDoEndereco(a)
   return new Set([...(um ? [um.field as string] : []), ...(grupo ?? []).map((c) => c.field)])
 }
 
@@ -91,7 +91,7 @@ describe('⚠️ o editor de ações do admin deixa mexer em todo número', () =
       for (const variantes of porTipo.values()) {
         const acao = variantes[0]
         if (!acao) continue
-        const campos = camposDoEditor(acao, scene)
+        const campos = camposDoEditor(acao)
         for (const campo of numeros(acao)) {
           const porOpcao =
             new Set(variantes.map((v) => (v as Record<string, unknown>)[campo])).size > 1
@@ -106,13 +106,12 @@ describe('⚠️ o editor de ações do admin deixa mexer em todo número', () =
 })
 
 describe('⚠️ o editor avisa o tempo que não cai em quadro inteiro (review do lote 4)', () => {
-  // ⚠️ Mudou de propósito (lote 5 do Raio-X, G6): era a `pool`, que passou a 10 quadros por segundo.
-  // A `entity-state` segue com o quadro de 1 s.
+  // O placar usa quadros de um segundo.
   test('menos de um quadro: no roteiro não mostra nada, no caso não muda nada', () => {
-    expect(avisoDoTempo('entity-state', 0.5, false)).toBe(
+    expect(avisoDoTempo('score', 0.5, false)).toBe(
       'Nesta cena um quadro dura 1 s: 0,5 s não mostra nada nesta etapa. Use pelo menos 1 s.',
     )
-    expect(avisoDoTempo('entity-state', 0.5, true)).toBe(
+    expect(avisoDoTempo('score', 0.5, true)).toBe(
       'Nesta cena um quadro dura 1 s: 0,5 s não muda nada no caso. Use pelo menos 1 s.',
     )
   })
@@ -127,11 +126,10 @@ describe('⚠️ o editor avisa o tempo que não cai em quadro inteiro (review d
   })
 
   test('quadro inteiro, e cena sem relógio: sem aviso', () => {
-    // Três casas no aviso do professor: numa cena de 8 quadros por segundo o quadro dura 0,125 s,
-    // e com duas casas o aviso recomendava o próprio valor que o disparava (revisão de 06/10/2026).
-    expect(avisoDoTempo('motion-amount', 0.13, false)).toContain('um quadro dura 0,125 s')
+    // Três casas no aviso para a fração de um quadro da gravidade (30 por segundo).
+    expect(avisoDoTempo('gravity', 0.04, false)).toContain('um quadro dura 0,033 s')
     expect(avisoDoTempo('draw-loop', 0.5, false)).toBeNull()
-    expect(avisoDoTempo('entity-state', 3, true)).toBeNull()
+    expect(avisoDoTempo('score', 3, true)).toBeNull()
     // A soma binária de 1/30 não pode virar aviso falso.
     expect(avisoDoTempo('gravity', 0.1, false)).toBeNull()
     expect(avisoDoTempo('world', 0.5, false)).toBeNull()

@@ -11,23 +11,15 @@ import { Button } from '@sistemazero/ui/button'
 import type { ComponentProps } from 'react'
 import { cn } from '../lib/cn'
 import { ExperienceScene } from './experience-scene'
-import { AxisZStage, Camera3dStage, MeshStage, PickRayStage } from './scene-3d-stages'
+
 import { LivesStage } from './scene-art-stages'
-import {
-  FillStrokeStage,
-  FramesStage,
-  OnionSkinStage,
-  PixelVectorStage,
-  ShadingStage,
-  SheetStage,
-  SymmetryStage,
-} from './scene-atelie-stages'
+
 import { BossHealthStage } from './scene-boss-health'
 import { SceneCenarioProvider } from './scene-cenario-context'
 import { CoinCounterStage } from './scene-coin-counter'
 import { CollectionMemoryStage } from './scene-collect-and-remember'
 import { CollisionPairStage } from './scene-collision-pair'
-import { CopyVsOriginalStage, PublishedCopyStage } from './scene-copies'
+import { CopyVsOriginalStage } from './scene-copies'
 import { VariableStage, VelocityStage } from './scene-core-stages'
 import {
   AccelerationStage,
@@ -52,27 +44,10 @@ import { TELAS_DO_JEITO } from './scene-jeito'
 import { LighthouseKeyStage } from './scene-lighthouse-key'
 import { LighthousePositionStage } from './scene-lighthouse-position'
 import { LighthouseWalkStage } from './scene-lighthouse-walk'
-import { MotionAmountStage } from './scene-motion-amount'
-import {
-  CircleCollisionStage,
-  DeltaTimeStage,
-  EntityStateStage,
-  PoolStage,
-} from './scene-motor-stages'
-import {
-  AimStage,
-  CameraStage,
-  ContactStage,
-  CooldownStage,
-  DiagonalStage,
-  EnemyTypeStage,
-  GroupLoopStage,
-  HoldVsPressStage,
-  TilemapStage,
-} from './scene-nucleo-stages'
+
 import { NumberLineStage } from './scene-number-line'
 import { OnceVsAlwaysStage } from './scene-once-vs-always'
-import { SameRulesStage } from './scene-same-rules'
+
 import { ScoreGoalStage } from './scene-score-goal'
 import { SpreadShotStage } from './scene-spread-shot'
 import { CoordinatesStage, DrawLoopStage, ScreenReaderStage, StageSizeStage } from './scene-stages'
@@ -80,9 +55,9 @@ import { SymbolSequenceStage } from './scene-symbol-sequence'
 import { TimedBridgeStage } from './scene-timed-bridge'
 import { TimedShieldStage } from './scene-timed-shield'
 import { TouchResponseStage } from './scene-touch-response'
-import { TwoClocksStage } from './scene-two-clocks'
+
 import { TwoPiecesStage } from './scene-two-pieces'
-import { UniqueNamesStage } from './scene-unique-names'
+
 import { WeaponSwapStage } from './scene-weapon-swap'
 import { WorldStage } from './scene-world-stage'
 
@@ -220,7 +195,6 @@ function ExplorationStageContent({ activity, state, dispatch, preview }: Explora
   const cast = activity.cast
   const podeInteragir = activity.type === 'experimentation' && !preview ? dispatch : undefined
   const ocultarOrdemDasCamadas = preview?.conceal.includes('layers-order') === true
-  const ocultarCoresDaCamera = preview?.conceal.includes('camera-colors') === true
   // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): o palco vem do registro (`scene-jeito.tsx`).
   if (isJeitoSceneId(m)) {
     const { Palco } = TELAS_DO_JEITO[m]
@@ -234,13 +208,9 @@ function ExplorationStageContent({ activity, state, dispatch, preview }: Explora
   if (m === 'collision-pair') return <CollisionPairStage state={state} cast={cast} />
   if (m === 'invincibility') return <InvincibilityStage state={state} cast={cast} />
   if (m === 'number-line') return <NumberLineStage state={state} />
-  if (m === 'unique-names') return <UniqueNamesStage state={state} />
-  if (m === 'motion-amount') return <MotionAmountStage state={state} cast={cast} />
-  if (m === 'two-clocks') return <TwoClocksStage state={state} cast={cast} />
+
   if (m === 'copy-vs-original') return <CopyVsOriginalStage state={state} cast={cast} />
-  if (m === 'published-copy') return <PublishedCopyStage state={state} cast={cast} />
-  if (m === 'same-rules-new-skin')
-    return <SameRulesStage state={state} cast={cast} dispatch={podeInteragir} />
+
   // ⚠️ As duas cenas de 14/09/2026 têm palco PRÓPRIO: uma é sobre o sistema de coordenadas da
   // tela e a outra sobre o que uma pessoa que não vê a tela recebe. Nenhuma das duas cabe no
   // palco compartilhado (chão, árvores, pista), que é sobre o mundo do jogo.
@@ -339,52 +309,13 @@ function ExplorationStageContent({ activity, state, dispatch, preview }: Explora
   if (m === 'lighthouse-walk') return <LighthouseWalkStage state={state} />
   if (m === 'draw-loop') return <DrawLoopStage state={state} cast={cast} />
   // ⭐⭐ O ateliê de O Jogo do Meu Jeito (lote 5 do Raio-X, G4): as sete cenas em
-  // `scene-atelie-stages`, com a nave 32 × 32, a grade do espelho, as duas pedras e a folha da aula.
+  // `scene-folha-da-nave`, com a nave 32 × 32, a grade do espelho, as duas pedras e a folha da aula.
   // A das vidas segue no `scene-art-stages`.
-  if (m === 'frames') return <FramesStage state={state} cast={cast} />
-  if (m === 'onion-skin') return <OnionSkinStage state={state} cast={cast} />
-  if (m === 'symmetry')
-    return (
-      <SymmetryStage
-        state={state}
-        cast={cast}
-        // ⚠ Na demonstração a criança ASSISTE: sem o toque direto na grade.
-        dispatch={podeInteragir}
-      />
-    )
-  if (m === 'pixel-vector') return <PixelVectorStage state={state} cast={cast} />
-  if (m === 'sheet-vs-sprite') return <SheetStage state={state} cast={cast} />
+
   if (m === 'lives') return <LivesStage state={state} cast={cast} />
-  // As onze do núcleo do Iniciante 2D: mesma razão, palco próprio. Nenhuma delas cabe na pista
-  // do Corre Dino — são a régua do passo, duas raquetes, uma caixa com um número, o mundo
-  // maior que a tela, o mapa escrito com letras.
+  // Movimento por quadro e o valor guardado têm palcos próprios.
   if (m === 'velocity') return <VelocityStage state={state} cast={cast} />
   if (m === 'variable') return <VariableStage state={state} cast={cast} />
-  // ⭐⭐ O núcleo do Iniciante 2D (lote 5 do Raio-X, G5): palcos em `scene-nucleo-stages`. A mira e o
-  // mapa recebem toque DIRETO (o alvo que se arrasta, as letras do texto), só na experimentação.
-  if (m === 'hold-vs-press') return <HoldVsPressStage state={state} cast={cast} />
-  if (m === 'group-loop') return <GroupLoopStage state={state} cast={cast} />
-  if (m === 'enemy-type') return <EnemyTypeStage state={state} cast={cast} />
-  if (m === 'camera') return <CameraStage state={state} cast={cast} />
-  if (m === 'contact') return <ContactStage state={state} cast={cast} />
-  if (m === 'cooldown') return <CooldownStage state={state} cast={cast} />
-  if (m === 'aim') return <AimStage state={state} cast={cast} dispatch={podeInteragir} />
-  if (m === 'diagonal') return <DiagonalStage state={state} cast={cast} />
-  if (m === 'tilemap') return <TilemapStage state={state} cast={cast} dispatch={podeInteragir} />
-  // As oito do motor e do 3D (lote 5 do Raio-X): `scene-motor-stages` e `scene-3d-stages`, este pela
-  // régua do 3D (`scene-3d.tsx`). As duas do ateliê (`fill-stroke`, `shading`) estão no
-  // `scene-atelie-stages` desde o lote 5 (G4).
-  if (m === 'pool') return <PoolStage state={state} cast={cast} />
-  if (m === 'entity-state') return <EntityStateStage state={state} cast={cast} />
-  if (m === 'delta-time') return <DeltaTimeStage state={state} cast={cast} />
-  if (m === 'circle-collision') return <CircleCollisionStage state={state} cast={cast} />
-  if (m === 'axis-z') return <AxisZStage state={state} cast={cast} />
-  if (m === 'camera-3d')
-    return <Camera3dStage state={state} cast={cast} ocultarContagem={ocultarCoresDaCamera} />
-  if (m === 'mesh') return <MeshStage state={state} cast={cast} />
-  if (m === 'pick-ray') return <PickRayStage state={state} cast={cast} />
-  if (m === 'fill-stroke') return <FillStrokeStage state={state} cast={cast} />
-  if (m === 'shading') return <ShadingStage state={state} cast={cast} />
   // ⭐⭐ O Corre Dino, segunda metade (lote 5 do Raio-X): palcos próprios em
   // `scene-dino-numbers-stages`. O palco COMPARTILHADO que sobrava aqui era só destas quatro (caixas
   // de área, alça ↔, "Perto/No meio/Longe", setas soltas no céu), e foi embora junto com elas.

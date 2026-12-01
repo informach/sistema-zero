@@ -429,22 +429,50 @@ export async function r2PresignGetPrivate(
      * e o cache do navegador, que é pelo endereço, reaproveita o arquivo.
      */
     signingDate?: Date
+    /** Separa o cache CORS de apps com origens diferentes, mantendo o link estável dentro do app. */
+    browserOrigin?: string
   } = {},
 ): Promise<string> {
   const cfg = requirePrivateR2Config()
   return getSignedUrl(
     getClient(cfg),
-    new GetObjectCommand({
-      Bucket: cfg.bucket,
-      Key: normalizeKey(key),
-      ResponseContentDisposition: opts.responseContentDisposition,
-      ResponseCacheControl: opts.responseCacheControl,
-    }),
+    browserOriginGetCommand(
+      new GetObjectCommand({
+        Bucket: cfg.bucket,
+        Key: normalizeKey(key),
+        ResponseContentDisposition: opts.responseContentDisposition,
+        ResponseCacheControl: opts.responseCacheControl,
+      }),
+      opts.browserOrigin,
+    ),
     {
       expiresIn: opts.expiresInSeconds ?? 300,
       ...(opts.signingDate ? { signingDate: opts.signingDate } : {}),
     },
   )
+}
+
+/** A origem integra a URL ANTES da assinatura; o navegador não reutiliza o CORS de outro app. */
+function browserOriginGetCommand(command: GetObjectCommand, origin: string | undefined) {
+  if (!origin) return command
+  const browserOrigin = new URL(origin).origin
+  command.middlewareStack.add(
+    (next) => async (args) => {
+      const request = args.request
+      if (
+        !request ||
+        typeof request !== 'object' ||
+        !('query' in request) ||
+        !request.query ||
+        typeof request.query !== 'object'
+      )
+        throw new Error('Requisição de armazenamento sem consulta serializada.')
+      request.query = { ...request.query, 'x-sz-origin': browserOrigin }
+      return next(args)
+    },
+    { name: 'browserOriginCacheKey', step: 'build' },
+  )
+  return command
 }
 
 // ── UGC (anexos da comunidade/fórum) ─────────────────────────────────────────

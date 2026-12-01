@@ -13,7 +13,7 @@ import { PlacarDoJogo, VidaDoJogo } from './scene-hud'
  *
  * ⚠️⚠️ As cinco cenas de desenho que moravam aqui (`frames`, `onion-skin`, `symmetry`,
  * `pixel-vector`, `sheet-vs-sprite`) SAÍRAM no lote 5 do Raio-X (16/09/2026, G4), junto com o
- * redesenho: estão no `scene-atelie-stages.tsx`, com `fill-stroke` e `shading`. O nome do arquivo
+ * redesenho: estão no `scene-folha-da-nave.tsx`, com `fill-stroke` e `shading`. O nome do arquivo
  * ficou, e ele guarda só a `lives`.
  */
 
