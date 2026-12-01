@@ -9,6 +9,7 @@ import {
   primaryKey,
   text,
   timestamp,
+  unique,
   uuid,
 } from 'drizzle-orm/pg-core'
 import { hostingInbox } from './hosting-schema'
@@ -37,6 +38,12 @@ export const financialEntitlementSourceHeads = members.table(
   },
   (t) => [
     primaryKey({ columns: [t.sourceKind, t.sourceId] }),
+    unique('financial_entitlement_source_current_proof_uq').on(
+      t.sourceKind,
+      t.sourceId,
+      t.sourceVersion,
+      t.inputHash,
+    ),
     index('financial_entitlement_source_account_idx').on(t.accountId),
     check(
       'financial_entitlement_source_identity',

@@ -1,0 +1,1 @@
+ALTER TABLE "members"."financial_entitlement_source_heads" ADD CONSTRAINT "financial_entitlement_source_current_proof_uq" UNIQUE("source_kind","source_id","source_version","input_hash");
