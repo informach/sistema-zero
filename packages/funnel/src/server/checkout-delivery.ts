@@ -29,6 +29,7 @@ export function makeCheckoutDelivery(
       log,
     })
   return {
+    readCurrentFinancialSource: gateway.readCurrentFinancialSource,
     deliverAcceptedPurchase: makeAcceptedPurchaseDelivery({
       repo,
       gateway,

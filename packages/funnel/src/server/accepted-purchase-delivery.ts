@@ -224,11 +224,13 @@ export function makeAcceptedPurchaseDelivery(deps: {
       )
       await deps.repo.recordCommunitySubscription(lead.id, buyer.accountId)
       await deps.repo.setMembersGranted(lead.id, new Date())
-      try {
-        await deps.sendWelcome?.(contextLead)
-      } catch {
-        deps.log?.('accepted-purchase.welcome_failed', { contractId: stored.id })
-      }
+    }
+    // A qualified later cycle can deliver the first access too. Notification uses the frozen
+    // buyer/contact and its existing one-shot receipt, independently of the mutable lead mirror.
+    try {
+      await deps.sendWelcome?.(contextLead)
+    } catch {
+      deps.log?.('accepted-purchase.welcome_failed', { contractId: stored.id })
     }
   }
 }

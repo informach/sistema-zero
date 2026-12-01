@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import {
   captureFinancialSourceSnapshot,
   type FinancialSourceFacts,
+  PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
 import { makeAcceptedPurchaseDelivery } from '../../src/server/accepted-purchase-delivery'
 import { pixStatus } from '../../src/server/checkout'
@@ -14,7 +15,7 @@ import {
   createPurchasedOfferSnapshot,
   purchasedOfferFingerprint,
 } from '../../src/server/purchased-offer-snapshot'
-import { handlePaymentWebhook } from '../../src/server/webhook'
+import { handleGatewayPaymentWebhook, handlePaymentWebhook } from '../../src/server/webhook'
 import { createFakeRepo } from '../fakes/fake-db'
 import { createFakeGateway } from '../fakes/fake-gateway'
 import { createFakeMemberCommerceStore } from '../fakes/fake-member-commerce-store'
@@ -46,7 +47,13 @@ test('versão financeira nova não é confirmada antes da conexão da inbox tran
   await fake.repo.markWebhookProcessed(deliveryId, null)
   expect((await handlePaymentWebhook(request(), deps)).status).toBe(503)
 })
-async function fixture(kind: 'card' | 'subscription' = 'card') {
+async function fixture(
+  kind: 'card' | 'subscription' = 'card',
+  pricing: { discountCents: number; couponCode: string | null } = {
+    discountCents: 0,
+    couponCode: null,
+  },
+) {
   const fake = createFakeRepo(),
     gw = createFakeGateway(),
     fulfillment = fakePurchaseFulfillment('original-studio')
@@ -57,10 +64,10 @@ async function fixture(kind: 'card' | 'subscription' = 'card') {
       purchaseFulfillment: fulfillment,
       offerId: fulfillment.offerId,
       offerSlug: fulfillment.offerSlug,
-      amountInCents: 9700,
+      amountInCents: 9700 - pricing.discountCents,
       listPriceCents: 9700,
-      discountCents: 0,
-      couponCode: null,
+      discountCents: pricing.discountCents,
+      couponCode: pricing.couponCode,
       currency: 'BRL',
       guaranteeDays: 7,
       ...(kind === 'subscription'
@@ -126,6 +133,7 @@ async function fixture(kind: 'card' | 'subscription' = 'card') {
     subscriptionId: string | null = null,
     paidAt = '2026-11-30T10:00:00.000Z',
     period: { startsAt: string; endsAt: string } | null = null,
+    amountInCents = 9700,
   ) {
     const source = subscriptionId
       ? { kind: 'subscription' as const, id: subscriptionId }
@@ -148,7 +156,7 @@ async function fixture(kind: 'card' | 'subscription' = 'card') {
       paymentId: id,
       providerPaymentId: String(391 + finance.facts.captures.length),
       state: 'PAID',
-      amountInCents: '9700',
+      amountInCents: String(amountInCents),
       currency: 'BRL',
       paidAt,
       refundedAt: null,
@@ -230,6 +238,8 @@ async function fixture(kind: 'card' | 'subscription' = 'card') {
     repo: fake.repo,
     internalToken: token,
     expectedConsumerId: 'funnel',
+    readCurrentFinancialSource: gw.gateway.readCurrentFinancialSource,
+    clock: () => controlledNow,
     deliverAcceptedPurchase: makeAcceptedPurchaseDelivery({
       repo: fake.repo,
       gateway: gw.gateway,
@@ -381,7 +391,7 @@ test.each([
   expect(f.gw.calls.ensureBuyer).toHaveLength(0)
   expect(f.gw.calls.grant).toHaveLength(0)
   expect(f.hooks).toEqual([])
-  expect(f.finance.reads).toBe(1)
+  expect(f.finance.reads).toBe(kind === 'contract' || kind === 'owner' ? 1 : 2)
   expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).toBeNull()
   expect((await f.repo.acceptedPurchase(f.accepted.id))?.membersGrantedAt).toBeNull()
   expect(await f.repo.isWebhookProcessed(deliveryId)).toBe(false)
@@ -400,7 +410,7 @@ test('estorno durante Auth exige uma segunda consulta real e impede a concessão
     return response
   }
   expect((await handlePaymentWebhook(f.request({}, deliveryId), f.deps)).status).toBe(503)
-  expect(f.finance.reads).toBe(2)
+  expect(f.finance.reads).toBe(3)
   expect(f.gw.calls.ensureBuyer).toHaveLength(1)
   expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).not.toBeNull()
   expect(f.gw.calls.grant).toHaveLength(0)
@@ -409,6 +419,25 @@ test('estorno durante Auth exige uma segunda consulta real e impede a concessão
   expect((await handlePaymentWebhook(f.request({}, deliveryId), f.deps)).status).toBe(503)
   expect(f.gw.calls.ensureBuyer).toHaveLength(1)
   expect(f.gw.calls.grant).toHaveLength(0)
+})
+
+test('consulta de correlação não substitui a conferência atual antes de Auth', async () => {
+  const f = await fixture(),
+    deliveryId = randomUUID()
+  f.finance.beforeRead = (read) => {
+    if (read !== 2) return
+    f.finance.facts!.status = 'REFUNDED'
+    f.finance.facts!.captures[0]!.state = 'REFUNDED'
+    f.finance.facts!.captures[0]!.refundedAt = f.clock().toISOString()
+  }
+  expect((await handlePaymentWebhook(f.request({}, deliveryId), f.deps)).status).toBe(503)
+  expect(f.finance.reads).toBe(2)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.paymentId).toBe(f.paymentId)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).toBeNull()
+  expect(f.gw.calls.ensureBuyer).toHaveLength(0)
+  expect(f.gw.calls.grant).toHaveLength(0)
+  expect(f.hooks).toEqual([])
+  expect(await f.repo.isWebhookProcessed(deliveryId)).toBe(false)
 })
 
 test('resposta financeira anterior não recebe prazo novo depois de uma espera no Auth', async () => {
@@ -429,7 +458,7 @@ test('resposta financeira anterior não recebe prazo novo depois de uma espera n
   }
   const deliveryId = randomUUID()
   expect((await handlePaymentWebhook(f.request({}, deliveryId), f.deps)).status).toBe(502)
-  expect(f.finance.reads).toBe(2)
+  expect(f.finance.reads).toBe(3)
   expect(f.gw.calls.grant).toHaveLength(0)
   expect(f.hooks).toEqual([])
   expect(await f.repo.isWebhookProcessed(deliveryId)).toBe(false)
@@ -440,7 +469,7 @@ test('grant leva oferta, referência e instante efetivos; o aviso não redefine 
   expect(
     (await handlePaymentWebhook(f.request({ paidAt: '2027-02-01T12:00:00.000Z' }), f.deps)).status,
   ).toBe(200)
-  expect(f.finance.reads).toBe(2)
+  expect(f.finance.reads).toBe(3)
   expect(f.gw.calls.grant[0]?.input).toMatchObject({
     paidAt: '2026-11-30T10:00:00.000Z',
     financialPurchase: {
@@ -576,6 +605,230 @@ test('assinatura nova não inventa período; falha de concessão conserva compra
   expect((await handlePaymentWebhook(f.request(evidence, deliveryId), f.deps)).status).toBe(200)
   expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).toEqual(buyer)
   expect(f.gw.calls.ensureBuyer).toHaveLength(1)
+})
+
+test('ciclo posterior chegando primeiro não se torna a captura inicial da assinatura', async () => {
+  const f = await fixture('subscription'),
+    subscriptionId = randomUUID(),
+    laterPaymentId = randomUUID(),
+    period = { startsAt: '2027-01-30T10:00:00.000Z', endsAt: '2027-02-28T10:00:00.000Z' }
+  await f.repo.recordAcceptedPurchaseSource({
+    id: f.accepted.id,
+    leadId: f.lead.id,
+    subscriptionId,
+  })
+  f.finance.initialRoleKnown = false
+  f.proveCapture(laterPaymentId, subscriptionId, period.startsAt, period)
+  const deliveryId = randomUUID()
+  const response = await handlePaymentWebhook(
+    f.request({ paymentId: laterPaymentId, subscriptionId, paidAt: period.startsAt }, deliveryId),
+    f.deps,
+  )
+  expect(response.status).toBe(503)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.paymentId).toBeNull()
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).toBeNull()
+  expect(f.gw.calls.ensureBuyer).toHaveLength(0)
+  expect(f.gw.calls.grant).toHaveLength(0)
+  expect(await f.repo.isWebhookProcessed(deliveryId)).toBe(false)
+})
+
+test('avulsa de outro contrato não ocupa a fonte imutável só por causa do aviso', async () => {
+  const f = await fixture(),
+    deliveryId = randomUUID()
+  f.finance.facts!.purchaseContract!.id = randomUUID()
+  expect((await handlePaymentWebhook(f.request({}, deliveryId), f.deps)).status).toBe(409)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.paymentId).toBeNull()
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).toBeNull()
+  expect(f.gw.calls.ensureBuyer).toHaveLength(0)
+  expect(f.gw.calls.grant).toHaveLength(0)
+  expect(await f.repo.isWebhookProcessed(deliveryId)).toBe(false)
+})
+
+test('composição real do webhook recupera a fonte pelo peer atestado sem depender do lead editado', async () => {
+  const f = await fixture(),
+    { store } = createFakeMemberCommerceStore(f)
+  f.setClock(new Date())
+  const request = f.request()
+  request.headers.set(PAYMENTS_SOURCE_CONSUMER_HEADER, 'funnel')
+  const response = await handleGatewayPaymentWebhook(request, {
+    repo: f.repo,
+    internalToken: token,
+    ...makeCheckoutDelivery(
+      {
+        repo: f.repo,
+        gateway: f.gw.gateway,
+        env: {
+          COMMUNITY_URL: 'https://adult.example.invalid',
+          KIDS_COMMUNITY_URL: 'https://kids.example.invalid',
+        },
+        log: () => {},
+        alert: () => {},
+      },
+      store,
+    ),
+  })
+  expect(response.status).toBe(200)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.paymentId).toBe(f.paymentId)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.membersGrantedAt).not.toBeNull()
+  expect(f.gw.calls.ensureBuyer[0]?.input.email).toBe('original@example.invalid')
+  expect(
+    f.gw.calls.messages.map((message) => message.input.recipient.email).filter(Boolean),
+  ).toEqual(['original@example.invalid'])
+  expect(f.gw.calls.grant).toHaveLength(1)
+})
+
+test.each([
+  'unavailable',
+  'missing-peer',
+  'wrong-peer',
+  'contract',
+  'unknown-role',
+  'expired',
+] as const)('recuperação não grava a inicial sem contexto e papel atuais: %s', async (failure) => {
+  const f = await fixture('subscription'),
+    subscriptionId = randomUUID(),
+    laterPaymentId = randomUUID(),
+    period = { startsAt: '2027-01-30T10:00:00.000Z', endsAt: '2027-02-28T10:00:00.000Z' },
+    deliveryId = randomUUID(),
+    coupons: string[] = []
+  f.proveCapture(laterPaymentId, subscriptionId, period.startsAt, period)
+  if (failure === 'unavailable') f.finance.status = 503
+  if (failure === 'missing-peer') f.finance.peer = null
+  if (failure === 'wrong-peer') f.finance.peer = 'other-peer'
+  if (failure === 'contract') f.finance.facts!.purchaseContract!.hash = 'f'.repeat(64)
+  if (failure === 'unknown-role') delete f.finance.facts!.initialPaymentId
+  if (failure === 'expired') {
+    f.finance.observation = (
+      await f.gw.gateway.readCurrentFinancialSource({ source: f.finance.facts!.source })
+    ).body
+    f.setClock(new Date(f.clock().getTime() + 15000))
+  }
+  const response = await handlePaymentWebhook(
+    f.request({ subscriptionId, paymentId: laterPaymentId, paidAt: period.startsAt }, deliveryId),
+    {
+      ...f.deps,
+      redeemCoupon: async (_code, id) => {
+        coupons.push(id)
+      },
+    },
+  )
+  expect(response.status).toBe(
+    failure === 'contract'
+      ? 409
+      : failure === 'wrong-peer'
+        ? 403
+        : failure === 'expired'
+          ? 502
+          : 503,
+  )
+  const stored = (await f.repo.acceptedPurchase(f.accepted.id))!
+  expect(stored.paymentId).toBeNull()
+  expect(stored.subscriptionId).toBeNull()
+  expect(stored.buyer).toBeNull()
+  expect(stored.membersGrantedAt).toBeNull()
+  expect(f.gw.calls.ensureBuyer).toHaveLength(0)
+  expect(f.gw.calls.grant).toHaveLength(0)
+  expect(f.hooks).toEqual([])
+  expect(coupons).toEqual([])
+  expect(await f.repo.isWebhookProcessed(deliveryId)).toBe(false)
+})
+
+test('falha ao registrar ciclo depois da inicial comprovada retoma sem promover o aviso', async () => {
+  const f = await fixture('subscription'),
+    subscriptionId = randomUUID(),
+    laterPaymentId = randomUUID(),
+    period = { startsAt: '2027-01-30T10:00:00.000Z', endsAt: '2027-02-28T10:00:00.000Z' },
+    deliveryId = randomUUID(),
+    original = f.repo.recordAcceptedCyclePayment
+  f.proveCapture(laterPaymentId, subscriptionId, period.startsAt, period)
+  f.repo.recordAcceptedCyclePayment = async () => {
+    throw new Error('Controlled invoice failure')
+  }
+  let failure: unknown
+  try {
+    await handlePaymentWebhook(
+      f.request({ subscriptionId, paymentId: laterPaymentId, paidAt: period.startsAt }, deliveryId),
+      f.deps,
+    )
+  } catch (error) {
+    failure = error
+  }
+  expect(failure).toBeInstanceOf(Error)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.paymentId).toBe(f.paymentId)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).toBeNull()
+  expect(await f.repo.isWebhookProcessed(deliveryId)).toBe(false)
+  expect(f.gw.calls.ensureBuyer).toHaveLength(0)
+  expect(f.gw.calls.grant).toHaveLength(0)
+  f.repo.recordAcceptedCyclePayment = original
+  expect(
+    (
+      await handlePaymentWebhook(
+        f.request(
+          { subscriptionId, paymentId: laterPaymentId, paidAt: period.startsAt },
+          deliveryId,
+        ),
+        f.deps,
+      )
+    ).status,
+  ).toBe(200)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.paymentId).toBe(f.paymentId)
+  expect((await f.repo.paymentContext(laterPaymentId))?.couponCode).toBeNull()
+  expect(f.gw.calls.ensureBuyer).toHaveLength(1)
+})
+
+test.each([
+  0, 1000,
+])('ciclo posterior primeiro usa a inicial comprovada, preço cheio e boas-vindas; desconto: %s', async (discountCents) => {
+  const f = await fixture('subscription', {
+      discountCents,
+      couponCode: discountCents ? 'FIRST' : null,
+    }),
+    subscriptionId = randomUUID(),
+    laterPaymentId = randomUUID(),
+    period = { startsAt: '2027-01-30T10:00:00.000Z', endsAt: '2027-02-28T10:00:00.000Z' },
+    coupons: string[] = []
+  f.proveCapture(laterPaymentId, subscriptionId, period.startsAt, period)
+  const deps = {
+    ...f.deps,
+    redeemCoupon: async (_code: string | null, paymentId: string) => {
+      coupons.push(paymentId)
+    },
+  }
+  expect(
+    (
+      await handlePaymentWebhook(
+        f.request({ paymentId: laterPaymentId, subscriptionId, paidAt: period.startsAt }),
+        deps,
+      )
+    ).status,
+  ).toBe(200)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.paymentId).toBe(f.paymentId)
+  expect((await f.repo.paymentContext(laterPaymentId))?.couponCode).toBeNull()
+  expect(f.gw.calls.grant[0]?.input).toMatchObject({
+    paymentId: laterPaymentId,
+    financialPurchase: { initialPaymentId: f.paymentId },
+    subscription: { subscriptionId, intervalMonths: 1, billingPeriod: period },
+  })
+  expect(coupons).toEqual([])
+  expect(f.hooks).toEqual(['afterGrant', 'welcome'])
+  const initialPeriod = { startsAt: '2026-11-30T10:00:00.000Z', endsAt: '2026-12-30T10:00:00.000Z' }
+  f.proveCapture(
+    f.paymentId,
+    subscriptionId,
+    initialPeriod.startsAt,
+    initialPeriod,
+    9700 - discountCents,
+  )
+  const deliveryId = randomUUID(),
+    notice = { subscriptionId, paidAt: initialPeriod.startsAt }
+  expect((await handlePaymentWebhook(f.request(notice, deliveryId), deps)).status).toBe(200)
+  expect((await handlePaymentWebhook(f.request(notice, deliveryId), deps)).status).toBe(200)
+  expect(coupons).toEqual([f.paymentId])
+  expect((await f.repo.paymentContext(f.paymentId))?.couponCode).toBe(
+    discountCents ? 'FIRST' : null,
+  )
+  expect(f.gw.calls.ensureBuyer).toHaveLength(1)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.paymentId).toBe(f.paymentId)
 })
 
 test('polling não cria comprador nem concede V2 sem autoridade financeira atual', async () => {

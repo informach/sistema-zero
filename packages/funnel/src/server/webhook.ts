@@ -8,6 +8,7 @@ import {
   PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
 import type { FunnelRepo, Lead } from '../db/repo'
+import type { GatewayClient } from '../lib/gateway-client'
 import { json, jsonError } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'
 import type {
@@ -26,6 +27,8 @@ export interface WebhookDeps {
   internalToken: string
   /** Financial owner attested by the authenticated Gateway, not the Funnel edge consumer. */
   expectedConsumerId?: string
+  readCurrentFinancialSource?: GatewayClient['readCurrentFinancialSource']
+  clock?: () => Date
   deliverAcceptedPurchase?: (
     notice: AcceptedPaymentNotice,
     authority: AcceptedPurchaseDeliveryAuthority,
@@ -136,6 +139,8 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
       const recovered = await recoverAcceptedPayment({
         repo: deps.repo,
         expectedConsumerId: deps.expectedConsumerId,
+        readCurrentFinancialSource: deps.readCurrentFinancialSource,
+        clock: deps.clock,
         consumerId: payload.data?.consumerId,
         reference: payload.data?.purchaseContract,
         paymentId,
