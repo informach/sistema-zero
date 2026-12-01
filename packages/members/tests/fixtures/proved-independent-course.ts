@@ -1,14 +1,16 @@
 import { randomUUID } from 'node:crypto'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
+import type { AccessType } from '../../src/domain/entitlement/fulfillment'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleIndependentEntitlementGrantWriter } from '../../src/infrastructure/persistence/drizzle/independent-entitlement-grant.transaction'
 
 /** Create an original test grant through the real private writer. Never qualify a legacy row. */
-export async function grantProvedIndependentCourse(
+export async function grantProvedIndependentResource(
   db: Database,
   input: {
     userId: string
-    accessType?: 'course' | 'all_courses' | 'all_kids_courses'
+    accessType?: AccessType
+    productId?: string
     courseRef: string | null
     grantedAt: Date
     asOf: Date
@@ -16,13 +18,15 @@ export async function grantProvedIndependentCourse(
     expiresAt?: Date | null
   },
 ) {
-  const productId = randomUUID(),
+  const productId = input.productId ?? randomUUID(),
     accessType = input.accessType ?? 'course'
+  const productKind =
+    accessType === 'community' ? 'community' : accessType === 'download' ? 'download' : 'course'
   const item = EntitlementAggregate.grant({
     id: randomUUID(),
     userId: input.userId,
     productId,
-    productKind: 'course',
+    productKind,
     accessType,
     courseRef: input.courseRef,
     offerId: null,
@@ -37,7 +41,7 @@ export async function grantProvedIndependentCourse(
       offerSlug: '',
       sku: 'independent-course-fixture',
       name: 'Curso de teste local',
-      kind: 'course',
+      kind: productKind,
       accessType,
       courseRef: input.courseRef,
       fulfillment: { accessType, ...(input.courseRef ? { courseRef: input.courseRef } : {}) },
@@ -54,4 +58,14 @@ export async function grantProvedIndependentCourse(
   })
   if (result !== 'committed') throw new Error('The original independent fixture did not commit')
   return item
+}
+
+/** Course-facing fixture keeps its narrower input while sharing the original writer. */
+export function grantProvedIndependentCourse(
+  db: Database,
+  input: Omit<Parameters<typeof grantProvedIndependentResource>[1], 'accessType' | 'productId'> & {
+    accessType?: 'course' | 'all_courses' | 'all_kids_courses'
+  },
+) {
+  return grantProvedIndependentResource(db, input)
 }

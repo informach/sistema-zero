@@ -146,3 +146,23 @@ Verificação deste checkpoint:
 Um matcher assíncrono do Bun 1.3.11 pendurava a rejeição com I/O real; a mesma operação aguardada diretamente retornou em menos de um segundo. As negativas agora aguardam a operação e conferem o código de domínio recebido. Não foi ampliado o timeout nem mudado o código produtivo para acomodar o runner. A primeira leitura do relógio SQL também revelou que o driver devolve texto; a fixture foi corrigida para converter o valor real, sem declarar um `Date` inexistente.
 
 Não houve nova migration, push, merge em staging, deploy ou uso de bancos de staging/produção. O consumidor financeiro público continua fechado até concluir os leitores restantes e a recuperação/qualificação histórica. Esse checkpoint não certifica a carga global do ranking nem milhares de fontes financeiras positivas.
+
+
+## Base temporal e continuidade dos recursos para lembretes (01/12/2026)
+
+A migration customizada `0211_entitlement_access_point`, criada por `bun --no-env-file run db:generate -- --custom --name entitlement_access_point`, acrescenta as duas consultas internas com relógios separados. A autoridade é conferida em `asOf`; o ponto examinado pode estar em um período já encerrado. Uma prova gravada agora não é tratada como se já existisse na época daquele período: conferir a própria cabeça com o relógio histórico continua retornando revisão. A API atual usa `asOf = point` e delega ao mesmo algoritmo, sem mudar sua assinatura nem os códigos de motivo.
+
+A união por recurso tem escopo explícito: curso com sua chave de audiência opcional, comunidade por ref exata, download por produto e chave-mestra por tipo exato. A visita permanente ao Mural, o curso de outra ref e a chave adulta não prolongam um curso Kids. A reserva futura que toca a janela prolonga seu fim; uma lacuna continua sendo uma lacuna. O fim de um produto de download não toma o prazo de outro produto que também tem ref nula.
+
+`complete_proof` distingue uma janela válida conhecida do conhecimento completo das matrículas relevantes. Uma concessão independente comprovada continua utilizável quando outra matrícula precisa de recuperação; um lembrete não deve anunciar o fim global sem o conhecimento completo. Escopo misto/inválido, relógios não finitos, ponto nulo e datas fora do protocolo não produzem janela nem resultado parcial. Conta alheia e exclusão não obtêm permissão histórica.
+
+Verificação:
+
+- Antes da implementação, a prova falhou em SQL com `42883` (função inexistente), como esperado. As concessões já eram reais; nenhuma função permissiva foi criada como fixture.
+- **128 passam, zero falhas, 1.075 asserções**, em cinco arquivos: pontos, cabeças, matemática das janelas, concessões independentes e inbox financeira (`.cache/mp13-window-points-reviewed-sql.log`). São incluídos o Admin real, HMAC/HTTP real, estorno, expiração natural, manutenção dos recibos originais e as três compras financeiras empilhadas.
+- **12 passam, zero falhas, 272 asserções**, no caminho de bancos próprios do CI (`.cache/mp13-window-points-ci-databases.log`).
+- Tipos completos de Members e dos testes Multiplayer: sem erros. A revisão do teste tornou explícito que a API atual precisa devolver uma decisão, sem asserção de não nulo para esconder ausência.
+- Lote de 128 cursos nativos: **117 ms** na rodada, com isolamento entre contas. Isso não substitui a medição do ranking global nem de milhares de fontes positivas.
+- O snapshot `0211_snapshot.json` conserva o corpo ORM de `0210_snapshot.json` e aponta para o predecessor correto; o journal tem 212 entradas. São funções de leitura, sem backfill, alteração de tabelas, remoção de originais ou mudança nos normalizadores selados. Os arquivos gerados de metadata ficam fora do Biome pela configuração existente.
+
+Aplicação: publicar a migration antes dos consumidores que chamarem as novas funções. As APIs atuais de matrícula/curso permanecem compatíveis com o código anterior. Reverter a aplicação não exige desfazer dados; não remover as funções auxiliares enquanto as APIs atuais delegarem a elas. Não há nova variável de ambiente. A compatibilidade com o acervo histórico real, a recuperação, os leitores de mensagens e a qualificação de capacidade continuam no roteiro antes de qualquer ativação pública. Nenhum deploy ou acesso a banco de staging/produção foi feito.
