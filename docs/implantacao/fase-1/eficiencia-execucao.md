@@ -48,6 +48,23 @@ precisam ser medidos na execução GitHub. Os outros testes continuam custando t
 
 ## Protocolo de execução a partir de agora
 
+### Falha transitória de leitura do GitHub
+
+O deploy do run46700393677 falhou em01/12 às18:31UTC, antes de acessar os
+provedores: HTTP502 ao ler jobs da tentativa2 do run42395459881, requisição51.
+O job ci havia passado; não foi um cancelamento por mudança de HEAD.
+O adapter agora repete apenas GETs500/502/503/504, mesma URL, no máximo três
+tentativas e pausas250/1000ms. HTTP permanente, limite de uso, rede, JSON e
+paginação inválidos continuam recusados. Não troca baseline, não reduz histórico,
+não repete mutações nem muda gates. Diagnóstico conserva só campos permitidos.
+Prova dirigida RED0/1→GREEN99/0/242; revisão independente limpa. Evidências em
+processo-ci-baseline-502-{red,green}.log. Publicação não comprova novo deploy.
+
+No run46711273374, os quatro jobs de tipos levaram7min02s,9min00s,10min21s e
+8min52s incluindo preparação, contra24min43s da execução serial medida antes.
+Um grupo falhou no teste legado da P1-03 que ainda fornecia degrau ao jogo;
+o check ci recusou corretamente a implantação. Não é aceite de tipos desse SHA.
+
 - Concluir blocos funcionais ligados aos aceites da P1-02. Criar auxiliares somente quando necessários ao fluxo; não abrir novas frentes de recursos.
 - Enquanto CI ou review de um bloco roda, construir o próximo bloco independente, com contratos estáveis. Falha que invalide esses contratos tem prioridade sobre trabalho dependente.
 - Manter no máximo dois blocos funcionais em construção ou revisão. A fila de CI global do mesmo conjunto não é autorização para acumular implementação sem revisão.
