@@ -9,9 +9,18 @@ import {
   type MoradaVector,
   moradaFileUrl,
 } from '@sistemazero/core/morada'
-import { Component, type ReactNode, Suspense, useEffect, useMemo, useRef } from 'react'
+import {
+  Component,
+  type ReactNode,
+  type RefObject,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+} from 'react'
 import {
   AnimationMixer,
+  type Group,
   LoopOnce,
   LoopRepeat,
   type Object3D,
@@ -24,19 +33,39 @@ import {
 } from 'three'
 import { moradaMovingParts, prepareMoradaScene, stepMoradaAnimation } from './instance'
 
+/** De onde veio o toque (o "tocar perto" do quarto Kids escolhe a peça pequena mais próxima). */
+export interface MoradaPointerInfo {
+  clientX: number
+  clientY: number
+  pointerType: string
+}
+
 export interface MoradaPieceViewProps {
   instance: MoradaInstance
   catalog?: MoradaCatalog
   paused?: boolean
   interactive?: boolean
   animation?: string
-  onSelect?: (instance: MoradaInstance) => void
+  onSelect?: (instance: MoradaInstance, pointer?: MoradaPointerInfo) => void
   onMove?: (instance: MoradaInstance, position: MoradaVector) => void
+  /**
+   * Apertar na peça e arrastar mais de `MORADA_GRAB_PX` (01/12/2026): o consumidor assume o
+   * arraste (o quarto Kids e o jogo, pelo fantasma do core). A câmera fica parada desde o apertar
+   * e volta ao soltar; o clique que termina um arraste não escolhe a peça.
+   */
+  onGrab?: (instance: MoradaInstance, pointer: MoradaPointerInfo & { pointerId: number }) => void
+  /** Muda a cada pouso: um pulinho de 150 ms (nada com `paused`, que vale menos movimento). */
+  bounce?: number
   onLoad?: (root: Object3D, activate: () => void) => void
   onError?: (error: Error, instance: MoradaInstance) => void
   children?: ReactNode
+  /** As peças em cima, por encaixe (vários por encaixe desde 01/12/2026). */
   attachments?: { slotId: string; children: ReactNode }[]
 }
+
+/** Quantos pixels o ponteiro anda apertado numa peça antes de virar arraste. */
+export const MORADA_GRAB_PX = 6
+const BOUNCE_MS = 150
 
 /** Um recurso com erro é omitido e relatado. Nunca substitui a arte por primitivas antigas. */
 class PieceBoundary extends Component<
@@ -56,17 +85,61 @@ class PieceBoundary extends Component<
 }
 
 export function MoradaPieceView(props: MoradaPieceViewProps) {
+  const instanceGroup = useRef<Group>(null)
   const catalog = props.catalog ?? MORADA_CATALOG
   if (!catalog.pieces[props.instance.pieceId]) return null
   return (
-    <group position={props.instance.position} rotation={[0, props.instance.rotation, 0]}>
-      <PieceBoundary key={props.instance.pieceId} instance={props.instance} onError={props.onError}>
-        <Suspense fallback={null}>
-          <LoadedPiece {...props} catalog={catalog} />
-        </Suspense>
-      </PieceBoundary>
+    <group
+      ref={instanceGroup}
+      position={props.instance.position}
+      rotation={[0, props.instance.rotation, 0]}
+    >
+      <Bounce bounce={props.bounce} paused={props.paused}>
+        <PieceBoundary
+          key={props.instance.pieceId}
+          instance={props.instance}
+          onError={props.onError}
+        >
+          <Suspense fallback={null}>
+            <LoadedPiece {...props} catalog={catalog} instanceGroup={instanceGroup} />
+          </Suspense>
+        </PieceBoundary>
+      </Bounce>
     </group>
   )
+}
+
+/** O pulinho do pouso: sobe 12% e volta, em `BOUNCE_MS`. */
+function Bounce({
+  bounce,
+  paused,
+  children,
+}: {
+  bounce?: number
+  paused?: boolean
+  children: ReactNode
+}) {
+  const group = useRef<Group>(null)
+  const started = useRef<number | null>(null)
+  const last = useRef(bounce)
+  useEffect(() => {
+    if (bounce === undefined || bounce === last.current) return
+    last.current = bounce
+    if (!paused) started.current = performance.now()
+  }, [bounce, paused])
+  useFrame(() => {
+    const node = group.current
+    if (!node || started.current === null) return
+    const t = (performance.now() - started.current) / BOUNCE_MS
+    if (t >= 1) {
+      started.current = null
+      node.scale.set(1, 1, 1)
+      return
+    }
+    const s = 1 + 0.12 * Math.sin(Math.PI * t)
+    node.scale.set(1, s, 1)
+  })
+  return <group ref={group}>{children}</group>
 }
 
 function LoadedPiece({
@@ -78,20 +151,34 @@ function LoadedPiece({
   onLoad,
   onSelect,
   onMove,
+  onGrab,
   children,
   attachments,
-}: MoradaPieceViewProps & { catalog: MoradaCatalog }) {
+  instanceGroup,
+}: MoradaPieceViewProps & { catalog: MoradaCatalog; instanceGroup: RefObject<Group | null> }) {
   const piece = catalog.pieces[instance.pieceId]
   if (!piece) throw new Error(`Peça desconhecida: ${instance.pieceId}`)
   const gltf = useGLTF(moradaFileUrl(piece.file), false, false)
   const controls = useThree((state) => state.controls)
+  const canvas = useThree((state) => state.gl.domElement)
+  /** O apertar que pode virar arraste (`onGrab`): onde começou e se já virou. */
+  const press = useRef<{
+    pointerId: number
+    x: number
+    y: number
+    grabbed: boolean
+    orbitWasEnabled: boolean | undefined
+  } | null>(null)
+  /** O clique que fecha um arraste não escolhe a peça. */
+  const justGrabbed = useRef(false)
+  const grabCleanup = useRef<(() => void) | null>(null)
   const drag = useRef<{
     pointer: number
     plane: Plane
     start: Vector3
     origin: Vector3
     parent: Object3D
-    orbitWasEnabled: unknown
+    orbitWasEnabled: boolean | undefined
   } | null>(null)
   const files = useMemo(
     () => [
@@ -161,7 +248,15 @@ function LoadedPiece({
   const select = (event: ThreeEvent<MouseEvent>) => {
     if (!interactive && !onSelect) return
     event.stopPropagation()
-    onSelect?.(instance)
+    if (justGrabbed.current || (onGrab && event.delta > MORADA_GRAB_PX)) {
+      justGrabbed.current = false
+      return
+    }
+    onSelect?.(instance, {
+      clientX: event.nativeEvent.clientX,
+      clientY: event.nativeEvent.clientY,
+      pointerType: (event.nativeEvent as PointerEvent).pointerType ?? 'mouse',
+    })
     if (interactive) {
       let node: Object3D | null = event.object
       while (node) {
@@ -174,9 +269,72 @@ function LoadedPiece({
       }
     }
   }
+  const restoreOrbit = (was: boolean | undefined) => {
+    if (typeof was === 'boolean' && controls && 'enabled' in controls) controls.enabled = was
+  }
+  const startGrab = (event: ThreeEvent<PointerEvent>) => {
+    if (!onGrab || event.button !== 0 || press.current || drag.current) return
+    if (controls && 'enabled' in controls && controls.enabled === false) return
+    event.stopPropagation()
+    const orbitWasEnabled =
+      controls && 'enabled' in controls && typeof controls.enabled === 'boolean'
+        ? controls.enabled
+        : undefined
+    if (controls && 'enabled' in controls) controls.enabled = false
+    justGrabbed.current = false
+    const pointerId = event.pointerId
+    press.current = {
+      pointerId,
+      x: event.nativeEvent.clientX,
+      y: event.nativeEvent.clientY,
+      grabbed: false,
+      orbitWasEnabled,
+    }
+    const move = (e: PointerEvent) => {
+      const p = press.current
+      if (!p || e.pointerId !== pointerId || p.grabbed) return
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) <= MORADA_GRAB_PX) return
+      p.grabbed = true
+      justGrabbed.current = true
+      onGrab(instance, {
+        pointerId,
+        clientX: e.clientX,
+        clientY: e.clientY,
+        pointerType: e.pointerType,
+      })
+    }
+    const cleanup = () => {
+      if (grabCleanup.current !== cleanup) return
+      grabCleanup.current = null
+      const p = press.current
+      press.current = null
+      if (p) restoreOrbit(p.orbitWasEnabled)
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', end)
+      window.removeEventListener('pointercancel', end)
+      window.removeEventListener('blur', end)
+      // Sem arraste, o clique de sempre escolhe a peça; com arraste, o próximo clique é engolido.
+      if (!p?.grabbed) justGrabbed.current = false
+    }
+    const end = (e: PointerEvent | Event) => {
+      if ('pointerId' in e && e.pointerId !== pointerId) return
+      cleanup()
+    }
+    grabCleanup.current = cleanup
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', end)
+    window.addEventListener('pointercancel', end)
+    window.addEventListener('blur', end)
+    canvas.style.touchAction = 'none'
+  }
   const startDrag = (event: ThreeEvent<PointerEvent>) => {
-    if (!onMove || instance.parentId || event.button !== 0) return
-    const container = event.eventObject.parent
+    if (onGrab) {
+      startGrab(event)
+      return
+    }
+    if (!onMove || instance.parentId || event.button !== 0 || press.current || drag.current) return
+    if (controls && 'enabled' in controls && controls.enabled === false) return
+    const container = instanceGroup.current
     const parent = container?.parent
     if (!container || !parent) return
     const origin = container.getWorldPosition(new Vector3())
@@ -189,7 +347,10 @@ function LoadedPiece({
     if (!start) return
     event.stopPropagation()
     onSelect?.(instance)
-    const orbitWasEnabled = controls && 'enabled' in controls ? controls.enabled : undefined
+    const orbitWasEnabled =
+      controls && 'enabled' in controls && typeof controls.enabled === 'boolean'
+        ? controls.enabled
+        : undefined
     if (controls && 'enabled' in controls) controls.enabled = false
     drag.current = { pointer: event.pointerId, plane, start, origin, parent, orbitWasEnabled }
     if (
@@ -222,13 +383,17 @@ function LoadedPiece({
       typeof event.target.releasePointerCapture === 'function'
     )
       event.target.releasePointerCapture(event.pointerId)
-    if (controls && 'enabled' in controls) controls.enabled = drag.current.orbitWasEnabled
+    restoreOrbit(drag.current.orbitWasEnabled)
     drag.current = null
   }
+  useEffect(() => () => grabCleanup.current?.(), [])
   useEffect(
     () => () => {
-      if (drag.current && controls && 'enabled' in controls)
+      if (!controls || !('enabled' in controls)) return
+      if (drag.current && typeof drag.current.orbitWasEnabled === 'boolean')
         controls.enabled = drag.current.orbitWasEnabled
+      if (press.current && typeof press.current.orbitWasEnabled === 'boolean')
+        controls.enabled = press.current.orbitWasEnabled
     },
     [controls],
   )
@@ -247,25 +412,19 @@ function LoadedPiece({
         const slot = piece.slots.find((s) => s.id === attachment.slotId)
         if (!slot) return null
         const target = prepared.scene.getObjectByName(slot.id)
+        // O nó do encaixe fica na BASE (01/12/2026): até então a peça descia metade da altura do
+        // encaixe e afundava no móvel (o abajur de 27 cm sumia 22,5 cm dentro da escrivaninha).
         if (target)
           return (
             <group key={slot.id}>
-              {createPortal(
-                <group position={[0, -slot.size[1] / 2, 0]}>{attachment.children}</group>,
-                target,
-              )}
+              {createPortal(<group>{attachment.children}</group>, target)}
             </group>
           )
         const parent = slot.part ? prepared.scene.getObjectByName(slot.part) : prepared.scene
         if (!parent) return null
         return (
           <group key={slot.id}>
-            {createPortal(
-              <group position={[slot.center[0], slot.center[1] - slot.size[1] / 2, slot.center[2]]}>
-                {attachment.children}
-              </group>,
-              parent,
-            )}
+            {createPortal(<group position={slot.center}>{attachment.children}</group>, parent)}
           </group>
         )
       })}

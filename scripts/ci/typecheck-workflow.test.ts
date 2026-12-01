@@ -1,13 +1,35 @@
 import { expect, test } from 'bun:test'
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
+import { discoverTypecheckPackages, planTypecheckShards } from './typecheck-workspaces.mjs'
 
 const workflow = Bun.YAML.parse(readFileSync('.github/workflows/ci.yml', 'utf8')) as {
-  jobs: { ci: { steps: { name: string; run?: string; env?: Record<string, string> }[] } }
+  jobs: {
+    ci: {
+      needs: string[]
+      if: string
+      steps: { name: string; run?: string; env?: Record<string, string> }[]
+    }
+    typecheck: {
+      env: Record<string, string>
+      strategy: { 'fail-fast': boolean; 'max-parallel': number; matrix: { shard: number[] } }
+      steps: { name: string; run?: string }[]
+    }
+  }
 }
-const etapa = workflow.jobs.ci.steps.find((s) => s.name === 'Typecheck (todos os pacotes)')!
+const etapa = workflow.jobs.typecheck.steps.find(
+  (s) => s.name === 'Typecheck (todos os pacotes, um grupo por runner)',
+)!
 
 function executar(falhar: boolean) {
   const pasta = mkdtempSync(join(tmpdir(), 'sz-ci-typecheck-'))
@@ -23,9 +45,12 @@ function executar(falhar: boolean) {
       JSON.stringify({
         name: 'qa-typecheck',
         private: true,
-        workspaces: ['packages/a', 'packages/b'],
+        workspaces: ['packages/*'],
       }),
     )
+    mkdirSync(join(pasta, 'scripts', 'ci'), { recursive: true })
+    for (const file of ['typecheck-workspaces.mjs', 'typecheck-durations.json'])
+      writeFileSync(join(pasta, 'scripts', 'ci', file), readFileSync(join('scripts', 'ci', file)))
     for (const nome of ['a', 'b']) {
       mkdirSync(join(pasta, 'packages', nome), { recursive: true })
       writeFileSync(
@@ -53,7 +78,13 @@ if(process.env.QA_TYPECHECK_FALHAR==='1') process.exitCode=23;
     const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
     const resultado = spawnSync(shell, ['--noprofile', '--norc', '-c', etapa.run!], {
       cwd: pasta,
-      env: { ...process.env, ...etapa.env, QA_TYPECHECK_FALHAR: falhar ? '1' : '0' },
+      env: {
+        ...process.env,
+        ...workflow.jobs.typecheck.env,
+        TYPECHECK_SHARD: '0',
+        TYPECHECK_SHARDS: '1',
+        QA_TYPECHECK_FALHAR: falhar ? '1' : '0',
+      },
       encoding: 'utf8',
       timeout: 15_000,
     })
@@ -76,6 +107,61 @@ test('a etapa real verifica todos os pacotes sem sobrepor compiladores', () => {
   expect(trace[2]?.nome).toBe(trace[3]?.nome)
   expect(new Set(trace.map((r) => r.nome))).toEqual(new Set(['a', 'b']))
 }, 20_000)
+
+test('grupos preservam todos os scripts de todos os workspaces exatamente uma vez', () => {
+  const manifests = discoverTypecheckPackages(process.cwd()),
+    hints = JSON.parse(readFileSync('scripts/ci/typecheck-durations.json', 'utf8')),
+    groups = planTypecheckShards(manifests, hints.packages, 4),
+    all = groups.flatMap((group) => group.packages.map((pkg) => pkg.name))
+  expect([...all].sort()).toEqual(manifests.map((pkg) => pkg.name).sort())
+  expect(new Set(all).size).toBe(all.length)
+  const direct = readdirSync('packages', { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .flatMap((entry) => {
+      const path = join('packages', entry.name, 'package.json')
+      if (!existsSync(path)) return []
+      const manifest = JSON.parse(readFileSync(path, 'utf8'))
+      return typeof manifest.scripts?.typecheck === 'string' ? [manifest.name] : []
+    })
+  expect([...all].sort()).toEqual(direct.sort())
+  expect(groups.every((group) => group.packages.length > 0)).toBe(true)
+  expect(workflow.jobs.typecheck.strategy.matrix.shard).toEqual([0, 1, 2, 3])
+  expect(workflow.jobs.typecheck.strategy['max-parallel']).toBe(4)
+  expect(workflow.jobs.typecheck.strategy['fail-fast']).toBe(false)
+  expect(workflow.jobs.typecheck.env.NODE_OPTIONS).toBe('--max-old-space-size=8192')
+})
+
+test('pacote novo não desaparece por não possuir duração medida', () => {
+  const packages = [
+      { name: '@qa/new', directory: 'new' },
+      { name: '@qa/old', directory: 'old' },
+    ],
+    groups = planTypecheckShards(packages, { '@qa/old': 10 }, 4)
+  expect(groups.flatMap((group) => group.packages.map((pkg) => pkg.name)).sort()).toEqual([
+    '@qa/new',
+    '@qa/old',
+  ])
+  expect(() => planTypecheckShards(packages, {}, 0)).toThrow()
+  expect(() => planTypecheckShards([packages[0], packages[0]], {}, 4)).toThrow()
+})
+
+test('ci obrigatório falha quando qualquer grupo falha, cancela ou pula, antes dos testes caros', () => {
+  expect(workflow.jobs.ci.needs).toContain('typecheck')
+  expect(workflow.jobs.ci.if).toBe(`\${{ always() }}`)
+  const gate = workflow.jobs.ci.steps[0]
+  expect(gate?.name).toBe('Exigir sucesso de todos os grupos de tipos')
+  if (!gate?.run) throw new Error('Barreira de tipos ausente.')
+  const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
+  for (const result of ['success', 'failure', 'cancelled', 'skipped', '']) {
+    const child = spawnSync(shell, ['--noprofile', '--norc', '-c', gate.run], {
+      env: { ...process.env, TYPECHECK_RESULT: result },
+      encoding: 'utf8',
+      timeout: 5000,
+    })
+    expect(child.error).toBeUndefined()
+    expect(child.status === 0).toBe(result === 'success')
+  }
+})
 
 test('erros não viram sucesso e o pacote seguinte também é verificado', () => {
   const { resultado, trace } = executar(true)

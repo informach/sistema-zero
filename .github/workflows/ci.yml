@@ -36,8 +36,37 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/staging' }}
 
 jobs:
+  typecheck:
+    name: typecheck-${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      # One compiler per independent 16GB runner; no competing heaps on the same host.
+      NODE_OPTIONS: --max-old-space-size=8192
+      TYPECHECK_SHARD: ${{ matrix.shard }}
+      TYPECHECK_SHARDS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - name: Typecheck (todos os pacotes, um grupo por runner)
+        run: bun scripts/ci/typecheck-workspaces.mjs "$TYPECHECK_SHARD" "$TYPECHECK_SHARDS"
+
   ci:
     name: ci
+    needs: [typecheck]
+    if: ${{ always() }}
     # CI 41497950279 atingiu 60 min no typecheck global, após as provas passarem.
     # Dê margem ao monorepo sem ampliar os deadlines individuais ou do produto.
     runs-on: ubuntu-24.04
@@ -80,6 +109,11 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
+      - name: Exigir sucesso de todos os grupos de tipos
+        env:
+          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
+        run: test "$TYPECHECK_RESULT" = success
+
       - uses: actions/checkout@v5
 
       - uses: oven-sh/setup-bun@v2
@@ -482,16 +516,6 @@ jobs:
           # Fresh database is created by the guarded harness to exercise pre-existing profiles before 0023.
           PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
 
-      - name: Typecheck (todos os pacotes)
-        # Cada frontend também analisa centenas de milhares de linhas dos workspaces.
-        # Uma checagem por vez evita a disputa de memória entre compiladores; uma falha
-        # continua falhando o job, mas não impede a conferência dos outros pacotes.
-        run: bun run --sequential --no-exit-on-error --filter '*' typecheck
-        env:
-          # Admin sem cache: ~5 GiB medidos; 4 GiB abortava. Um compilador por vez
-          # deixa margem para o sistema no runner público de 16 GB.
-          NODE_OPTIONS: --max-old-space-size=6144
-
       - name: Evidências do Pensa integrado
         if: failure()
         uses: actions/upload-artifact@v4
@@ -760,7 +784,9 @@ jobs:
   studio-e2e-chromium:
     name: studio-e2e-chromium-${{ matrix.shard }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 166 cases in shard 3 plus compiler/browser setup exceeded 30m on 01/12.
+    # Keep per-test deadlines and the full three-shard suite unchanged.
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:

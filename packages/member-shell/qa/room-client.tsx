@@ -4,11 +4,15 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { KidsCosmetics } from '../../community-kids/src/components/kids/cosmetics-presentation'
 import { RoomBuilder } from '../src/components/cosmetics/room/room-builder'
+import { MoradaPointerPreview } from './morada-pointer-preview'
 
 const root = document.getElementById('root')
+// Os testes do navegador leem a câmera da cena (projetar pontos do quarto na tela).
+;(globalThis as { __moradaQAEnabled?: boolean }).__moradaQAEnabled = true
 const comAvatar = new URLSearchParams(location.search).get('avatar') !== '0'
 function PreviaDoQuarto() {
   const [aberto, setAberto] = useState(true)
+  if (new URLSearchParams(location.search).has('pointer')) return <MoradaPointerPreview />
   return (
     <>
       <nav aria-label="Navegação da prévia" className="px-4 py-2">

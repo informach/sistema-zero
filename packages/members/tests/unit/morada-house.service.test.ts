@@ -62,6 +62,91 @@ const setup = (inventory: string[] = []) => {
 }
 
 describe('casa canônica Members', () => {
+  test('troféus antigos continuam na leitura, na escrita e no próximo acesso', async () => {
+    const { repo, service } = setup()
+    const house = createMoradaHouse()
+    house.instances.push(
+      {
+        id: 'trofeu-antigo-1',
+        pieceId: 'trophy/trofeu-console',
+        position: [0, 0, 1],
+        rotation: 0,
+        roomId: 'quarto',
+      },
+      {
+        id: 'trofeu-antigo-2',
+        pieceId: 'trophy/trofeu-console',
+        position: [1, 0, 1],
+        rotation: 0,
+        roomId: 'quarto',
+      },
+    )
+    repo.rows.set('pessoa:kids', { house, revision: 7 })
+    const read = await service.read('pessoa', 'kids')
+    expect(read.house.instances.filter((i) => i.pieceId === 'trophy/trofeu-console')).toHaveLength(
+      2,
+    )
+    const moved = read.house.instances.find((i) => i.id === 'trofeu-antigo-2')
+    if (!moved) throw new Error('O troféu antigo precisa estar na casa lida.')
+    moved.position = [-1, 0, 1]
+    const saved = await service.save('pessoa', 'conta', 'kids', { ...read, scope: 'room' })
+    expect(saved.revision).toBe(8)
+    const reopened = await service.read('pessoa', 'kids')
+    expect(
+      reopened.house.instances.filter((i) => i.pieceId === 'trophy/trofeu-console'),
+    ).toHaveLength(2)
+    expect(reopened.house.instances.find((i) => i.id === moved.id)?.position).toEqual([-1, 0, 1])
+    await expect(service.save('pessoa', 'conta', 'kids', read)).rejects.toBeInstanceOf(
+      MoradaConflictError,
+    )
+    reopened.house.instances = reopened.house.instances.filter((i) => i.id !== moved.id)
+    expect(
+      (await service.save('pessoa', 'conta', 'kids', reopened)).house.instances.some(
+        (i) => i.id === moved.id,
+      ),
+    ).toBe(false)
+  })
+  test('a API recusa nova cópia e troca de identidade sem apagar os troféus guardados', async () => {
+    const { repo, service } = setup(['trofeu-console'])
+    const house = createMoradaHouse()
+    house.instances.push(
+      {
+        id: 'trofeu-1',
+        pieceId: 'trophy/trofeu-console',
+        position: [0, 0, 1],
+        rotation: 0,
+        roomId: 'quarto',
+      },
+      {
+        id: 'trofeu-2',
+        pieceId: 'trophy/trofeu-console',
+        position: [1, 0, 1],
+        rotation: 0,
+        roomId: 'quarto',
+      },
+    )
+    repo.rows.set('pessoa:kids', { house, revision: 3 })
+    const read = await service.read('pessoa', 'kids')
+    const added = structuredClone(read)
+    added.house.instances.push({
+      id: 'trofeu-3',
+      pieceId: 'trophy/trofeu-console',
+      position: [-1, 0, 1],
+      rotation: 0,
+      roomId: 'quarto',
+    })
+    await expect(service.save('pessoa', 'conta', 'kids', added)).rejects.toThrow(
+      'Cada troféu entra uma vez',
+    )
+    const replaced = structuredClone(read)
+    const second = replaced.house.instances.find((i) => i.id === 'trofeu-2')
+    if (!second) throw new Error('O troféu antigo precisa estar na casa lida.')
+    second.id = 'trofeu-novo'
+    await expect(service.save('pessoa', 'conta', 'kids', replaced)).rejects.toThrow(
+      'Cada troféu entra uma vez',
+    )
+    expect(repo.rows.get('pessoa:kids')).toEqual({ house, revision: 3 })
+  })
   test('salvar em cliente sem marcador não apaga a importação idempotente do jogo', async () => {
     const { service } = setup()
     const initial = await service.read('pessoa', 'kids')
@@ -151,6 +236,82 @@ describe('casa canônica Members', () => {
     await expect(service.assertLegacyWritable('pessoa', 'kids')).rejects.toMatchObject({
       code: 'MORADA_CLIENT_OUTDATED',
     })
+  })
+  test('vários objetos no mesmo tampo gravam, sem encostar (01/12/2026)', async () => {
+    const { service } = setup([
+      'moveis/mesas/escrivaninha_gaveteiro_azul',
+      'moveis/plantas/planta_mini_cacto_flor',
+    ])
+    const initial = await service.read('pessoa', 'kids')
+    const desk = {
+      id: 'mesa',
+      pieceId: 'moveis/mesas/escrivaninha_gaveteiro_azul',
+      roomId: 'quarto',
+      position: [-2, 0, -2] as [number, number, number],
+      rotation: 0,
+    }
+    const on = (id: string, x: number) => ({
+      id,
+      pieceId: 'moveis/plantas/planta_mini_cacto_flor',
+      roomId: 'quarto',
+      parentId: 'mesa',
+      slotId: 'slot_tampo',
+      position: [x, 0, 0] as [number, number, number],
+      rotation: 0,
+    })
+    initial.house.instances.push(desk, on('vaso-1', -0.3), on('vaso-2', 0.3))
+    const saved = await service.save('pessoa', 'conta', 'kids', initial)
+    expect(saved.house.instances.filter((i) => i.parentId === 'mesa')).toHaveLength(2)
+    saved.house.instances.push(on('vaso-3', 0.31))
+    await expect(service.save('pessoa', 'conta', 'kids', saved)).rejects.toThrow(/encosta/)
+  })
+  test('troféu entra uma vez na casa toda, também vindo de outro cômodo (01/12/2026)', async () => {
+    const { service } = setup(['trofeu-chama'])
+    const initial = await service.read('pessoa', 'kids')
+    // A casa nova já pode vir com o troféu conquistado: começa sem ele.
+    initial.house.instances = initial.house.instances.filter(
+      (i) => i.pieceId !== 'trophy/trofeu-chama',
+    )
+    initial.house.rooms.push({ id: 'sala', label: 'Sala', origin: [8, 0, 0], size: [4, 4] })
+    const trophy = (id: string, roomId: string, x: number) => ({
+      id,
+      pieceId: 'trophy/trofeu-chama',
+      roomId,
+      position: [x, 0, 1] as [number, number, number],
+      rotation: 0,
+    })
+    const twice = structuredClone(initial)
+    twice.house.instances.push(trophy('t-1', 'quarto', 1), trophy('t-2', 'quarto', 2))
+    await expect(service.save('pessoa', 'conta', 'kids', twice)).rejects.toThrow(
+      /Cada troféu entra uma vez/,
+    )
+    initial.house.instances.push(trophy('t-sala', 'sala', 0))
+    const saved = await service.save('pessoa', 'conta', 'kids', { ...initial, scope: 'house' })
+    const edit = structuredClone(saved)
+    edit.house.instances.push(trophy('t-quarto', 'quarto', 1))
+    await expect(
+      service.save('pessoa', 'conta', 'kids', { ...edit, scope: 'room' }),
+    ).rejects.toThrow(/Cada troféu entra uma vez/)
+  })
+  test('a leitura mantém os troféus guardados sem mudar a revisão', async () => {
+    const { repo, service } = setup(['trofeu-chama'])
+    const house = createMoradaHouse()
+    for (const [id, x] of [
+      ['t-1', 1],
+      ['t-2', 2],
+    ] as const)
+      house.instances.push({
+        id,
+        pieceId: 'trophy/trofeu-chama',
+        roomId: 'quarto',
+        position: [x, 0, 1],
+        rotation: 0,
+      })
+    repo.rows.set('pessoa:kids', { house, revision: 7 })
+    const read = await service.read('pessoa', 'kids')
+    expect(read.revision).toBe(7)
+    expect(read.house.instances.filter((i) => i.pieceId === 'trophy/trofeu-chama')).toHaveLength(2)
+    expect(repo.rows.get('pessoa:kids')?.house.instances).toHaveLength(house.instances.length)
   })
   test('preserva oito conquistas e espécie, sem pássaro', () => {
     for (const [legacy, species] of [
