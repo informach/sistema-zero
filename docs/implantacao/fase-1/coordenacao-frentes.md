@@ -162,6 +162,22 @@ Mudanças compartilhadas, cada uma em commit pequeno e separado:
     confirmado. Conferir com a regra de não estimar ciclo em `ajustes-entrega-comercial.md`.
   - Nenhuma alteração em Auth, Members (código), Gateway, Core ou Payments nesta correção. Esta
     frente aguarda a conferência e não assume outra etapa.
+- **Segunda revisão da P1-05 (01/12, sobre `20e404b01`): a entrega volta para correção e ainda não
+  está pronta para conferência.** Oito dos onze achados do Funnel estão resolvidos. Há 11 novos, 4
+  altos: repetir a chave cobra o avulso com o plano recusado; a primeira cobrança recusada prende a
+  família; pedido misto nunca vence; e cobrança registrada depende de um único aviso. Esta frente
+  assume, só para isso:
+  - **Funnel `0028`** (colunas e restrições das tabelas do pedido V2) e os arquivos `family-order/**`,
+    `checkout-components.ts`, `webhook.ts`, `gateway-client.ts` e os testes do pedido.
+  - **Gateway:** uma rota em `family-order-routes.ts` (arquivo da P1-05), `DELETE /subscriptions/:id`,
+    HMAC só do consumer `funnel`, re-assinada para o cancelamento que o Payments já oferece ao
+    consumidor (origem `CONSUMER`). O Funnel só a usa na assinatura **nunca paga** cuja primeira
+    cobrança foi recusada, e só encerra o pedido depois que o Payments confirma. A troca de plano
+    continua com a rota e a origem próprias. O cancelamento de assinatura paga é da P1-06.
+  - **Adaptador do Funnel para `/auth/internal/family-commerce-authority`** (`fd66e2900`, entregue
+    sem essa ligação): `buyer_family`, `select_profiles` e `admitted_profiles`. A escolha confere
+    cada perfil contra a lista de admitidos. A `coverage` continua fechada: faltam o plano legado
+    (P1-03/D3) e a relação entre biblioteca e id publicado (P1-10). Sem ela, `create` segue com 503.
 
 ### Registro da frente P1-02 (sessão Claude Code ex-P1-10, 01/12/2026)
 
