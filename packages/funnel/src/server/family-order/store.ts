@@ -1,26 +1,46 @@
+import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import type {
   ComponentFulfillmentReceipt,
-  FamilyOrderState,
   FulfillmentOperationState,
 } from '@sistemazero/core/commerce/family-order'
 import type { PurchasedOfferSnapshotV2 } from '@sistemazero/core/family-commerce'
-import { and, asc, eq, inArray, isNull, lt, or, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  eq,
+  gt,
+  inArray,
+  isNotNull,
+  isNull,
+  lt,
+  ne,
+  notExists,
+  or,
+  type SQL,
+  sql,
+} from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import type { Database } from '../../db/client'
 import {
   componentAcceptances,
   familyOrders,
   fulfillmentOperations,
   orderCharges,
+  orderCycles,
   orderFundings,
   purchasedComponents,
 } from '../../db/schema'
+import { stableUuid } from './build-order'
+import { deriveDelivery, deriveOrderState, initialCyclePeriod, planOperations } from './plan'
 import { FamilyOrderConflictError } from './ports'
+import { readOrderSnapshot } from './snapshot'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 export type OrderRow = typeof familyOrders.$inferSelect
 export type ComponentRow = typeof purchasedComponents.$inferSelect
 export type ChargeRow = typeof orderCharges.$inferSelect
 export type FundingRow = typeof orderFundings.$inferSelect
+export type CycleRow = typeof orderCycles.$inferSelect
 export type OperationRow = typeof fulfillmentOperations.$inferSelect
 
 export type NewFamilyOrder = Readonly<{
@@ -33,15 +53,20 @@ export type NewFamilyOrder = Readonly<{
     snapshot: PurchasedOfferSnapshotV2
     snapshotSha256: string
     quoteId: string
-    creditApplicationId: string | null
   }>
-  components: readonly Omit<ComponentRow, 'fundingState' | 'fundedAt' | 'deliveryState'>[]
-  acceptances: readonly Omit<typeof componentAcceptances.$inferInsert, never>[]
+  components: readonly Omit<
+    ComponentRow,
+    'fundingState' | 'fundedAt' | 'deliveryState' | 'reviewReason'
+  >[]
+  acceptances: readonly (typeof componentAcceptances.$inferInsert)[]
   charges: readonly Omit<
     ChargeRow,
-    'paymentId' | 'subscriptionId' | 'state' | 'createdAt' | 'updatedAt'
+    'paymentId' | 'subscriptionId' | 'state' | 'attemptedAt' | 'createdAt' | 'updatedAt'
   >[]
-  fundings: readonly Omit<FundingRow, 'state' | 'confirmedAt' | 'paymentId'>[]
+  fundings: readonly Omit<
+    FundingRow,
+    'state' | 'confirmedAt' | 'paymentId' | 'creditApplicationId'
+  >[]
 }>
 
 export type OrderDetail = Readonly<{
@@ -49,36 +74,167 @@ export type OrderDetail = Readonly<{
   components: ComponentRow[]
   charges: ChargeRow[]
   fundings: FundingRow[]
+  cycles: CycleRow[]
   operations: OperationRow[]
 }>
+
+export const LATE_PAYMENT_REASON =
+  'Pagamento confirmado depois que o pedido foi encerrado; conferir antes de entregar ou devolver.'
 
 async function lockKey(tx: Tx, key: string) {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key}, 0))`)
 }
 
-/** Persistência do pedido familiar (P1-05). O snapshot é gravado uma vez; nada o atualiza. */
+async function load(
+  reader: Pick<Database, 'select'>,
+  orderId: string,
+): Promise<OrderDetail | null> {
+  const [order] = await reader.select().from(familyOrders).where(eq(familyOrders.id, orderId))
+  if (!order) return null
+  const components = await reader
+    .select()
+    .from(purchasedComponents)
+    .where(eq(purchasedComponents.orderId, orderId))
+    .orderBy(asc(purchasedComponents.position))
+  const charges = await reader
+    .select()
+    .from(orderCharges)
+    .where(eq(orderCharges.orderId, orderId))
+    .orderBy(asc(orderCharges.id))
+  const fundings = await reader
+    .select()
+    .from(orderFundings)
+    .where(eq(orderFundings.orderId, orderId))
+  const cycles = await reader
+    .select()
+    .from(orderCycles)
+    .where(eq(orderCycles.orderId, orderId))
+    .orderBy(asc(orderCycles.paidAt))
+  const operations = await reader
+    .select()
+    .from(fulfillmentOperations)
+    .where(eq(fulfillmentOperations.orderId, orderId))
+    .orderBy(asc(fulfillmentOperations.generation), asc(fulfillmentOperations.componentId))
+  return { order, components, charges, fundings, cycles, operations }
+}
+
+/**
+ * Persistência do pedido familiar (P1-05). O snapshot é gravado uma vez e nada o atualiza. Toda
+ * mudança passa por `change`: trava do pedido, efeito e `settle` na mesma transação.
+ */
 export function createFamilyOrderStore(db: Database) {
-  async function recompute(tx: Tx, orderId: string, now: Date) {
-    const components = await tx
-      .select()
-      .from(purchasedComponents)
-      .where(eq(purchasedComponents.orderId, orderId))
-    const [order] = await tx.select().from(familyOrders).where(eq(familyOrders.id, orderId))
-    if (!order || order.state === 'canceled' || order.state === 'expired') return
-    let state: FamilyOrderState
-    if (components.some((item) => item.deliveryState === 'needs_review')) state = 'needs_review'
-    else if (components.every((item) => item.fundingState === 'funded'))
-      state = components.every((item) => item.deliveryState === 'completed')
-        ? 'fulfilled'
-        : 'paid_pending_fulfillment'
-    else if (components.some((item) => item.fundingState === 'funded'))
-      state = 'paid_pending_fulfillment'
-    else state = 'awaiting_payment'
-    if (state !== order.state)
+  /** Deriva do que está gravado: componentes pagos, operações que faltam e estados. */
+  async function settle(tx: Tx, orderId: string, now: Date) {
+    const detail = await load(tx, orderId)
+    if (!detail) return
+    const { order, fundings, charges, cycles } = detail
+    const components = detail.components.map((item) => ({ ...item }))
+    const operations = [...detail.operations]
+    for (const component of components) {
+      if (component.fundingState === 'funded') continue
+      const own = fundings.filter((item) => item.componentId === component.componentId)
+      const total = own.reduce((sum, item) => sum + item.amountCents, 0)
+      if (
+        !own.length ||
+        own.some((item) => item.state !== 'confirmed') ||
+        total !== component.netCents
+      )
+        continue
+      component.fundingState = 'funded'
+      component.fundedAt = new Date(
+        Math.max(...own.map((item) => item.confirmedAt?.getTime() ?? now.getTime())),
+      )
+    }
+    let reviewReason = order.reviewReason
+    const read = readOrderSnapshot(order)
+    if (!read.ok) {
+      if (components.some((item) => item.fundingState === 'funded')) reviewReason ??= read.reason
+    } else if (!reviewReason) {
+      const plan = planOperations({
+        snapshot: read.snapshot,
+        components,
+        fundings,
+        charges,
+        cycles,
+        operations,
+      })
+      for (const review of plan.reviews) {
+        const component = components.find((item) => item.componentId === review.componentId)
+        if (component) component.reviewReason ??= review.reason
+      }
+      if (plan.operations.length)
+        operations.push(
+          ...(await tx
+            .insert(fulfillmentOperations)
+            .values(
+              plan.operations.map((item) => ({
+                ...item,
+                id: stableUuid(orderId, 'fulfillment', item.componentId, String(item.generation)),
+                orderId,
+                state: 'pending' as const,
+                createdAt: now,
+                updatedAt: now,
+              })),
+            )
+            .returning()),
+        )
+    }
+    for (const component of components) {
+      const before = detail.components.find((item) => item.componentId === component.componentId)
+      component.deliveryState = deriveDelivery(
+        component.reviewReason,
+        operations.filter((item) => item.componentId === component.componentId),
+      )
+      if (
+        before?.fundingState === component.fundingState &&
+        before.deliveryState === component.deliveryState &&
+        before.reviewReason === component.reviewReason
+      )
+        continue
+      await tx
+        .update(purchasedComponents)
+        .set({
+          fundingState: component.fundingState,
+          fundedAt: component.fundedAt,
+          deliveryState: component.deliveryState,
+          reviewReason: component.reviewReason,
+        })
+        .where(
+          and(
+            eq(purchasedComponents.orderId, orderId),
+            eq(purchasedComponents.componentId, component.componentId),
+          ),
+        )
+    }
+    const state = deriveOrderState({
+      current: order.state,
+      reviewReason,
+      components,
+      fundings,
+      cycles,
+    })
+    if (state !== order.state || reviewReason !== order.reviewReason)
       await tx
         .update(familyOrders)
-        .set({ state, updatedAt: now })
+        .set({ state, reviewReason, updatedAt: now })
         .where(eq(familyOrders.id, orderId))
+  }
+
+  /** Única porta de escrita depois da criação: trava o pedido, aplica o efeito e deriva o resto. */
+  async function change<T>(orderId: string, now: Date, effect: (tx: Tx) => Promise<T>): Promise<T> {
+    return db.transaction(async (tx) => {
+      await lockKey(tx, `family-order-state:${orderId}`)
+      const result = await effect(tx)
+      await settle(tx, orderId, now)
+      return result
+    })
+  }
+
+  async function failFundings(tx: Tx, orderId: string, where?: SQL) {
+    await tx
+      .update(orderFundings)
+      .set({ state: 'failed' })
+      .where(and(eq(orderFundings.orderId, orderId), eq(orderFundings.state, 'pending'), where))
   }
 
   return {
@@ -96,8 +252,9 @@ export function createFamilyOrderStore(db: Database) {
     },
 
     /**
-     * Cria o pedido sob a trava da família: uma família não tem dois pedidos aguardando pagamento
-     * ao mesmo tempo (compras paralelas incompatíveis serializadas antes de cobrar).
+     * Cria o pedido sob a trava da família. Enquanto houver financiamento em aberto (inclusive num
+     * pedido já pago em parte), a família não abre outro: compras paralelas são serializadas antes
+     * de reservar crédito ou cobrar.
      */
     async create(input: NewFamilyOrder, now: Date): Promise<OrderRow> {
       return db.transaction(async (tx) => {
@@ -122,7 +279,13 @@ export function createFamilyOrderStore(db: Database) {
           .where(
             and(
               eq(familyOrders.familyId, input.order.familyId),
-              eq(familyOrders.state, 'awaiting_payment'),
+              or(
+                eq(familyOrders.state, 'awaiting_payment'),
+                and(
+                  eq(familyOrders.state, 'needs_review'),
+                  sql`exists (select 1 from ${orderFundings} where ${orderFundings.orderId} = ${familyOrders.id} and ${orderFundings.state} = 'pending')`,
+                ),
+              ),
             ),
           )
           .limit(1)
@@ -139,7 +302,7 @@ export function createFamilyOrderStore(db: Database) {
             saleTotalCents: snapshot.saleTotalCents,
             appliedCreditCents: snapshot.appliedCreditCents,
             newMoneyCents: snapshot.newMoneyChargedCents,
-            creditState: snapshot.appliedCreditCents > 0 ? 'reserved' : 'none',
+            creditState: snapshot.appliedCreditCents > 0 ? 'pending' : 'none',
             createdAt: now,
             updatedAt: now,
           })
@@ -149,7 +312,6 @@ export function createFamilyOrderStore(db: Database) {
           input.components.map((item) => ({
             ...item,
             fundingState: 'pending' as const,
-            fundedAt: null,
             deliveryState: 'pending' as const,
           })),
         )
@@ -158,71 +320,130 @@ export function createFamilyOrderStore(db: Database) {
           await tx.insert(orderCharges).values(
             input.charges.map((charge) => ({
               ...charge,
-              paymentId: null,
-              subscriptionId: null,
               state: 'pending' as const,
               createdAt: now,
               updatedAt: now,
             })),
           )
-        await tx.insert(orderFundings).values(
-          input.fundings.map((funding) => ({
-            ...funding,
-            paymentId: null,
-            state: 'pending' as const,
-            confirmedAt: null,
-          })),
-        )
+        await tx
+          .insert(orderFundings)
+          .values(input.fundings.map((funding) => ({ ...funding, state: 'pending' as const })))
         return row
       })
     },
 
-    async detail(orderId: string): Promise<OrderDetail | null> {
-      const [order] = await db.select().from(familyOrders).where(eq(familyOrders.id, orderId))
-      if (!order) return null
-      const [components, charges, fundings, operations] = await Promise.all([
-        db
-          .select()
-          .from(purchasedComponents)
-          .where(eq(purchasedComponents.orderId, orderId))
-          .orderBy(asc(purchasedComponents.position)),
-        db.select().from(orderCharges).where(eq(orderCharges.orderId, orderId)),
-        db.select().from(orderFundings).where(eq(orderFundings.orderId, orderId)),
-        db
-          .select()
-          .from(fulfillmentOperations)
-          .where(eq(fulfillmentOperations.orderId, orderId))
-          .orderBy(asc(fulfillmentOperations.createdAt)),
-      ])
-      return { order, components, charges, fundings, operations }
+    detail: (orderId: string): Promise<OrderDetail | null> => load(db, orderId),
+
+    /** Reserva feita no Payments: o pedido e os financiamentos passam a apontar para ela. */
+    async attachCredit(orderId: string, creditApplicationId: string, now: Date) {
+      await change(orderId, now, async (tx) => {
+        const updated = await tx
+          .update(familyOrders)
+          .set({ creditApplicationId, creditState: 'reserved', updatedAt: now })
+          .where(and(eq(familyOrders.id, orderId), eq(familyOrders.creditState, 'pending')))
+          .returning({ id: familyOrders.id })
+        if (updated.length)
+          await tx
+            .update(orderFundings)
+            .set({ creditApplicationId })
+            .where(and(eq(orderFundings.orderId, orderId), eq(orderFundings.sourceKind, 'credit')))
+      })
     },
 
-    async recordCharge(
-      chargeId: string,
-      result: Readonly<{ paymentId: string; subscriptionId: string | null }> | 'failed',
+    async creditApplied(orderId: string, confirmedAt: Date, now: Date) {
+      await change(orderId, now, async (tx) => {
+        await tx
+          .update(familyOrders)
+          .set({ creditState: 'applied', updatedAt: now })
+          .where(and(eq(familyOrders.id, orderId), eq(familyOrders.creditState, 'reserved')))
+        await tx
+          .update(orderFundings)
+          .set({ state: 'confirmed', confirmedAt })
+          .where(
+            and(
+              eq(orderFundings.orderId, orderId),
+              eq(orderFundings.sourceKind, 'credit'),
+              eq(orderFundings.state, 'pending'),
+            ),
+          )
+      })
+    },
+
+    async creditReleased(orderId: string, now: Date) {
+      await change(orderId, now, async (tx) => {
+        await tx
+          .update(familyOrders)
+          .set({ creditState: 'released', updatedAt: now })
+          .where(
+            and(
+              eq(familyOrders.id, orderId),
+              inArray(familyOrders.creditState, ['pending', 'reserved']),
+            ),
+          )
+        await failFundings(tx, orderId, eq(orderFundings.sourceKind, 'credit'))
+      })
+    },
+
+    /** O Payments recusou de vez o crédito: os componentes que dependem dele vão para revisão. */
+    async holdCredit(orderId: string, reason: string, now: Date) {
+      await change(orderId, now, async (tx) => {
+        await tx
+          .update(purchasedComponents)
+          .set({
+            reviewReason: sql`coalesce(${purchasedComponents.reviewReason}, ${reason.slice(0, 500)})`,
+          })
+          .where(
+            and(eq(purchasedComponents.orderId, orderId), gt(purchasedComponents.creditCents, 0)),
+          )
+        await tx.update(familyOrders).set({ updatedAt: now }).where(eq(familyOrders.id, orderId))
+      })
+    },
+
+    /**
+     * Abre a tentativa sob a trava do pedido, antes de chamar o Payments. `false` = a cobrança foi
+     * encerrada nesse meio-tempo e não pode mais ser feita. Resposta perdida deixa `attemptedAt`
+     * marcado: aquela cobrança nunca é tratada como "não feita".
+     */
+    async beginDispatch(charge: Pick<ChargeRow, 'id' | 'orderId'>, now: Date): Promise<boolean> {
+      return change(charge.orderId, now, async (tx) => {
+        const rows = await tx
+          .update(orderCharges)
+          .set({
+            attemptedAt: sql`coalesce(${orderCharges.attemptedAt}, ${now.toISOString()}::timestamptz)`,
+            updatedAt: now,
+          })
+          .where(and(eq(orderCharges.id, charge.id), eq(orderCharges.state, 'pending')))
+          .returning({ id: orderCharges.id })
+        return rows.length > 0
+      })
+    },
+
+    async recordDispatch(
+      charge: Pick<ChargeRow, 'id' | 'orderId'>,
+      result: Readonly<{ paymentId: string | null; subscriptionId: string | null }>,
       now: Date,
     ) {
-      await db
-        .update(orderCharges)
-        .set(
-          result === 'failed'
-            ? { state: 'failed', updatedAt: now }
-            : {
-                state: 'dispatched',
-                paymentId: result.paymentId,
-                subscriptionId: result.subscriptionId,
-                updatedAt: now,
-              },
-        )
-        .where(and(eq(orderCharges.id, chargeId), eq(orderCharges.state, 'pending')))
+      await change(charge.orderId, now, async (tx) => {
+        await tx
+          .update(orderCharges)
+          .set({
+            state: 'dispatched',
+            paymentId: result.paymentId,
+            subscriptionId: result.subscriptionId,
+            updatedAt: now,
+          })
+          .where(and(eq(orderCharges.id, charge.id), eq(orderCharges.state, 'pending')))
+      })
     },
 
-    async chargeForPayment(paymentId: string, subscriptionId: string | null) {
-      const [byPayment] = await db
-        .select()
-        .from(orderCharges)
-        .where(eq(orderCharges.paymentId, paymentId))
-      if (byPayment) return byPayment
+    async chargeForPayment(paymentId: string | null, subscriptionId: string | null) {
+      if (paymentId) {
+        const [byPayment] = await db
+          .select()
+          .from(orderCharges)
+          .where(eq(orderCharges.paymentId, paymentId))
+        if (byPayment) return byPayment
+      }
       if (!subscriptionId) return null
       const [bySubscription] = await db
         .select()
@@ -231,164 +452,294 @@ export function createFamilyOrderStore(db: Database) {
       return bySubscription ?? null
     },
 
-    /** Confirma o financiamento por pagamento; idempotente (webhook repetido ou fora de ordem). */
-    async confirmCharge(chargeId: string, paymentId: string, paidAt: Date, now: Date) {
-      return db.transaction(async (tx) => {
-        const [charge] = await tx
-          .select()
-          .from(orderCharges)
-          .where(eq(orderCharges.id, chargeId))
-          .for('update')
-        if (!charge) return null
-        await lockKey(tx, `family-order-state:${charge.orderId}`)
-        if (charge.state !== 'paid')
-          await tx
-            .update(orderCharges)
-            .set({ state: 'paid', paymentId: charge.paymentId ?? paymentId, updatedAt: now })
-            .where(eq(orderCharges.id, chargeId))
-        await tx
-          .update(orderFundings)
+    /**
+     * Cobrança cuja resposta se perdeu: o pagamento existe no Payments com o id da cobrança na
+     * `metadata`. Só adota se ela é deste pedido, foi mesmo tentada, nunca foi ligada a outro
+     * pagamento e tem o mesmo valor.
+     */
+    async adoptPayment(
+      input: Readonly<{
+        orderId: string
+        chargeId: string
+        amountCents: number
+        paymentId: string
+        subscriptionId: string | null
+      }>,
+      now: Date,
+    ): Promise<ChargeRow | null> {
+      return change(input.orderId, now, async (tx) => {
+        const [adopted] = await tx
+          .update(orderCharges)
           .set({
-            state: 'confirmed',
-            confirmedAt: paidAt,
-            paymentId: charge.paymentId ?? paymentId,
+            paymentId: input.paymentId,
+            subscriptionId: input.subscriptionId,
+            state: sql`case when ${orderCharges.state} = 'pending' then 'dispatched' else ${orderCharges.state} end`,
+            updatedAt: now,
           })
-          .where(and(eq(orderFundings.chargeId, chargeId), eq(orderFundings.state, 'pending')))
-        return charge.orderId
-      })
-    },
-
-    async setCredit(orderId: string, state: 'applied' | 'released', confirmedAt: Date, now: Date) {
-      await db.transaction(async (tx) => {
-        await lockKey(tx, `family-order-state:${orderId}`)
-        await tx
-          .update(familyOrders)
-          .set({ creditState: state, updatedAt: now })
-          .where(eq(familyOrders.id, orderId))
-        if (state === 'applied')
-          await tx
-            .update(orderFundings)
-            .set({ state: 'confirmed', confirmedAt })
-            .where(
-              and(
-                eq(orderFundings.orderId, orderId),
-                eq(orderFundings.sourceKind, 'credit'),
-                eq(orderFundings.state, 'pending'),
-              ),
-            )
-      })
-    },
-
-    /** Componentes com todo o financiamento confirmado passam a financiados (uma vez). */
-    async fundComplete(orderId: string, now: Date) {
-      return db.transaction(async (tx) => {
-        await lockKey(tx, `family-order-state:${orderId}`)
-        const fundings = await tx
-          .select()
-          .from(orderFundings)
-          .where(eq(orderFundings.orderId, orderId))
-        const components = await tx
-          .select()
-          .from(purchasedComponents)
           .where(
             and(
-              eq(purchasedComponents.orderId, orderId),
-              eq(purchasedComponents.fundingState, 'pending'),
+              eq(orderCharges.id, input.chargeId),
+              eq(orderCharges.orderId, input.orderId),
+              eq(orderCharges.amountCents, input.amountCents),
+              eq(orderCharges.kind, input.subscriptionId ? 'subscription' : 'one_time'),
+              inArray(orderCharges.state, ['pending', 'failed']),
+              isNotNull(orderCharges.attemptedAt),
+              isNull(orderCharges.paymentId),
+              isNull(orderCharges.subscriptionId),
             ),
           )
-        const funded: { componentId: string; fundedAt: Date }[] = []
-        for (const component of components) {
-          const own = fundings.filter((item) => item.componentId === component.componentId)
-          const confirmed = own.filter((item) => item.state === 'confirmed')
-          const total = confirmed.reduce((sum, item) => sum + item.amountCents, 0)
-          if (own.length === 0 || confirmed.length !== own.length || total !== component.netCents)
-            continue
-          const fundedAt = new Date(
-            Math.max(...confirmed.map((item) => item.confirmedAt?.getTime() ?? now.getTime())),
-          )
-          await tx
-            .update(purchasedComponents)
-            .set({ fundingState: 'funded', fundedAt })
-            .where(
-              and(
-                eq(purchasedComponents.orderId, orderId),
-                eq(purchasedComponents.componentId, component.componentId),
-              ),
-            )
-          funded.push({ componentId: component.componentId, fundedAt })
-        }
-        await recompute(tx, orderId, now)
-        return funded
+          .returning()
+        return adopted ?? null
       })
     },
 
-    async ensureOperation(
+    /**
+     * Dinheiro confirmado. Financiamento, ciclo, operação de entrega e estado mudam na mesma
+     * transação; repetir o mesmo pagamento não muda nada. Se a cobrança já tinha sido encerrada,
+     * os componentes dela param em revisão: o valor entrou, mas o pedido não vale mais sozinho.
+     */
+    async recordPayment(
       input: Readonly<{
-        id: string
         orderId: string
-        componentId: string
-        generation: number
-        fundedAt: Date
-        period: { startsAt: string; endsAt: string | null } | null
+        chargeId: string
+        paymentId: string
+        paidAt: Date
+        access: SubscriptionCycleAccess | null
       }>,
       now: Date,
     ) {
-      await db
-        .insert(fulfillmentOperations)
-        .values({ ...input, state: 'pending', createdAt: now, updatedAt: now })
-        .onConflictDoNothing()
-      const [row] = await db
-        .select()
-        .from(fulfillmentOperations)
-        .where(
-          and(
-            eq(fulfillmentOperations.orderId, input.orderId),
-            eq(fulfillmentOperations.componentId, input.componentId),
-            eq(fulfillmentOperations.generation, input.generation),
-          ),
-        )
-      return row ?? null
+      await change(input.orderId, now, async (tx) => {
+        const [charge] = await tx
+          .select()
+          .from(orderCharges)
+          .where(and(eq(orderCharges.id, input.chargeId), eq(orderCharges.orderId, input.orderId)))
+        if (!charge) throw new FamilyOrderConflictError('Cobrança fora do pedido.')
+        if (charge.kind === 'subscription') {
+          const cycles = await tx
+            .select()
+            .from(orderCycles)
+            .where(eq(orderCycles.chargeId, charge.id))
+          const known = cycles.find((item) => item.paymentId === input.paymentId)
+          const verified = input.access?.kind === 'VERIFIED_PERIOD' ? input.access.period : null
+          if (!known) {
+            let period = verified
+            // Captura inicial: só o primeiro pagamento da assinatura chega sem conferência.
+            if (!period && input.access === null && cycles.length === 0) {
+              const [order] = await tx
+                .select()
+                .from(familyOrders)
+                .where(eq(familyOrders.id, input.orderId))
+              const read = order ? readOrderSnapshot(order) : null
+              const duration = read?.ok
+                ? read.snapshot.components.find((item) => charge.componentIds.includes(item.id))
+                    ?.duration
+                : null
+              if (duration?.kind === 'billing_cycle')
+                period = initialCyclePeriod(input.paidAt, duration.intervalMonths)
+            }
+            await tx.insert(orderCycles).values({
+              paymentId: input.paymentId,
+              orderId: input.orderId,
+              chargeId: charge.id,
+              paidAt: input.paidAt,
+              state: period ? 'verified' : 'awaiting_period',
+              period,
+              createdAt: now,
+              updatedAt: now,
+            })
+          } else if (known.state === 'awaiting_period' && verified)
+            await tx
+              .update(orderCycles)
+              .set({ state: 'verified', period: verified, updatedAt: now })
+              .where(eq(orderCycles.paymentId, known.paymentId))
+        }
+        if (charge.state === 'paid') return
+        const paymentId = charge.paymentId ?? input.paymentId
+        await tx
+          .update(orderCharges)
+          .set({ state: 'paid', paymentId, updatedAt: now })
+          .where(eq(orderCharges.id, charge.id))
+        await tx
+          .update(orderFundings)
+          .set({ state: 'confirmed', confirmedAt: input.paidAt, paymentId })
+          .where(and(eq(orderFundings.chargeId, charge.id), ne(orderFundings.state, 'confirmed')))
+        if (charge.state === 'failed')
+          await tx
+            .update(purchasedComponents)
+            .set({ reviewReason: LATE_PAYMENT_REASON })
+            .where(
+              and(
+                eq(purchasedComponents.orderId, input.orderId),
+                inArray(purchasedComponents.componentId, charge.componentIds),
+              ),
+            )
+      })
     },
 
-    async operationsOf(orderId: string, componentId: string) {
-      return db
-        .select()
-        .from(fulfillmentOperations)
-        .where(
-          and(
-            eq(fulfillmentOperations.orderId, orderId),
-            eq(fulfillmentOperations.componentId, componentId),
-          ),
+    /**
+     * Cobrança recusada ou vencida. Se nada mais foi cobrado nem tentado, o pedido inteiro é
+     * encerrado e a família pode comprar de novo. Cobrança paga nunca é encerrada aqui.
+     */
+    async closeCharge(charge: Pick<ChargeRow, 'id' | 'orderId'>, now: Date) {
+      await change(charge.orderId, now, async (tx) => {
+        const [closed] = await tx
+          .update(orderCharges)
+          .set({ state: 'failed', updatedAt: now })
+          .where(
+            and(
+              eq(orderCharges.id, charge.id),
+              inArray(orderCharges.state, ['pending', 'dispatched']),
+            ),
+          )
+          .returning()
+        if (!closed) return
+        await failFundings(tx, charge.orderId, eq(orderFundings.chargeId, charge.id))
+        if (closed.kind === 'one_time')
+          await failFundings(tx, charge.orderId, eq(orderFundings.sourceKind, 'credit'))
+        const charges = await tx
+          .select()
+          .from(orderCharges)
+          .where(eq(orderCharges.orderId, charge.orderId))
+        const untouched = charges.every(
+          (item) => item.state === 'failed' || (item.state === 'pending' && !item.attemptedAt),
         )
-        .orderBy(asc(fulfillmentOperations.generation))
+        if (!untouched) return
+        await tx
+          .update(orderCharges)
+          .set({ state: 'failed', updatedAt: now })
+          .where(and(eq(orderCharges.orderId, charge.orderId), eq(orderCharges.state, 'pending')))
+        await failFundings(tx, charge.orderId)
+      })
     },
 
-    /** Reivindica operações pendentes (várias réplicas: `SKIP LOCKED` + lease). */
-    async claimOperations(now: Date, limit: number, leaseMs: number): Promise<OperationRow[]> {
+    /** Encerra um pedido sem nenhuma cobrança registrada ou paga (crédito recusado ou prazo). */
+    async closeUncharged(orderId: string, state: 'canceled' | 'expired', now: Date) {
+      return change(orderId, now, async (tx) => {
+        const [live] = await tx
+          .select({ id: orderCharges.id })
+          .from(orderCharges)
+          .where(
+            and(
+              eq(orderCharges.orderId, orderId),
+              inArray(orderCharges.state, ['dispatched', 'paid']),
+            ),
+          )
+          .limit(1)
+        if (live) return false
+        const [order] = await tx
+          .update(familyOrders)
+          .set({ state, updatedAt: now })
+          .where(and(eq(familyOrders.id, orderId), eq(familyOrders.state, 'awaiting_payment')))
+          .returning({ id: familyOrders.id })
+        if (!order) return false
+        await tx
+          .update(orderCharges)
+          .set({ state: 'failed', updatedAt: now })
+          .where(and(eq(orderCharges.orderId, orderId), eq(orderCharges.state, 'pending')))
+        await failFundings(tx, orderId)
+        return true
+      })
+    },
+
+    /** Refaz a derivação (retomada da compra): completa o que um processo interrompido deixou. */
+    settle: (orderId: string, now: Date) => change(orderId, now, async () => undefined),
+
+    /** Pedidos sem cobrança registrada depois do prazo: compra abandonada ou chamada perdida. */
+    async staleOrders(cutoff: Date, limit = 50) {
+      const rows = await db
+        .select({ id: familyOrders.id })
+        .from(familyOrders)
+        .where(
+          and(
+            eq(familyOrders.state, 'awaiting_payment'),
+            lt(familyOrders.createdAt, cutoff),
+            sql`exists (select 1 from ${orderCharges} where ${orderCharges.orderId} = ${familyOrders.id} and ${orderCharges.state} = 'pending')`,
+            sql`not exists (select 1 from ${orderCharges} where ${orderCharges.orderId} = ${familyOrders.id} and ${orderCharges.state} in ('dispatched', 'paid'))`,
+          ),
+        )
+        .orderBy(asc(familyOrders.createdAt))
+        .limit(limit)
+      return rows.map((row) => row.id)
+    },
+
+    /** Pedidos com crédito por reservar, aplicar ou devolver (chamada ao Payments interrompida). */
+    async creditDue(cutoff: Date, limit = 50) {
+      const charge = (condition: SQL) =>
+        sql`exists (select 1 from ${orderCharges} where ${orderCharges.orderId} = ${familyOrders.id} and ${condition})`
+      const open = (kind: 'one_time' | 'subscription') =>
+        charge(
+          sql`${orderCharges.kind} = ${kind} and ${orderCharges.state} in ('pending', 'dispatched')`,
+        )
+      const rows = await db
+        .select({ id: familyOrders.id })
+        .from(familyOrders)
+        .where(
+          and(
+            lt(familyOrders.updatedAt, cutoff),
+            or(
+              eq(familyOrders.creditState, 'pending'),
+              and(
+                eq(familyOrders.creditState, 'reserved'),
+                or(
+                  sql`exists (select 1 from ${orderFundings} where ${orderFundings.orderId} = ${familyOrders.id} and ${orderFundings.sourceKind} = 'credit' and ${orderFundings.state} = 'failed')`,
+                  sql`case when ${charge(sql`${orderCharges.kind} = 'one_time'`)} then not ${open('one_time')} else not ${open('subscription')} end`,
+                ),
+              ),
+            ),
+          ),
+        )
+        .orderBy(asc(familyOrders.updatedAt))
+        .limit(limit)
+      return rows.map((row) => row.id)
+    },
+
+    /**
+     * Reivindica operações de entrega (várias réplicas: `SKIP LOCKED` + lease). Uma geração só sai
+     * depois que todas as anteriores do componente foram concluídas: a versão da fonte no Members
+     * acompanha a geração. O `attempts` devolvido é a cerca de quem reivindicou.
+     */
+    async claimOperations(
+      input: Readonly<{ now: Date; limit: number; leaseMs: number; orderId?: string }>,
+    ): Promise<OperationRow[]> {
+      const earlier = alias(fulfillmentOperations, 'earlier')
       return db.transaction(async (tx) => {
         const rows = await tx
-          .select()
+          .select({ id: fulfillmentOperations.id })
           .from(fulfillmentOperations)
           .where(
             and(
+              input.orderId ? eq(fulfillmentOperations.orderId, input.orderId) : undefined,
               inArray(fulfillmentOperations.state, ['pending', 'running']),
               or(
                 isNull(fulfillmentOperations.leaseUntil),
-                lt(fulfillmentOperations.leaseUntil, now),
+                lt(fulfillmentOperations.leaseUntil, input.now),
+              ),
+              notExists(
+                tx
+                  .select({ one: sql`1` })
+                  .from(earlier)
+                  .where(
+                    and(
+                      eq(earlier.orderId, fulfillmentOperations.orderId),
+                      eq(earlier.componentId, fulfillmentOperations.componentId),
+                      lt(earlier.generation, fulfillmentOperations.generation),
+                      ne(earlier.state, 'completed'),
+                    ),
+                  ),
               ),
             ),
           )
-          .orderBy(asc(fulfillmentOperations.createdAt))
-          .limit(limit)
+          .orderBy(asc(fulfillmentOperations.createdAt), asc(fulfillmentOperations.id))
+          .limit(input.limit)
           .for('update', { skipLocked: true })
         if (!rows.length) return []
-        await tx
+        return tx
           .update(fulfillmentOperations)
           .set({
             state: 'running',
-            leaseUntil: new Date(now.getTime() + leaseMs),
+            leaseUntil: new Date(input.now.getTime() + input.leaseMs),
             attempts: sql`${fulfillmentOperations.attempts} + 1`,
-            updatedAt: now,
+            updatedAt: input.now,
           })
           .where(
             inArray(
@@ -396,74 +747,79 @@ export function createFamilyOrderStore(db: Database) {
               rows.map((row) => row.id),
             ),
           )
-        return rows
+          .returning()
       })
     },
 
+    /**
+     * Grava o desfecho da entrega. Só quem ainda tem a reivindicação escreve; a exceção é o recibo
+     * `completed`, que é verdade no Members seja qual for a tentativa que o trouxe.
+     */
     async finishOperation(
-      operation: OperationRow,
+      operation: Pick<OperationRow, 'id' | 'orderId' | 'attempts'>,
       outcome:
         | Readonly<{ receipt: ComponentFulfillmentReceipt }>
         | Readonly<{ retryAt: Date; error: string }>,
       now: Date,
-    ) {
-      await db.transaction(async (tx) => {
-        await lockKey(tx, `family-order-state:${operation.orderId}`)
-        if ('receipt' in outcome) {
-          const state: FulfillmentOperationState = outcome.receipt.status
-          await tx
-            .update(fulfillmentOperations)
-            .set({
-              state,
-              receipt: outcome.receipt,
-              leaseUntil: null,
-              lastError: null,
-              updatedAt: now,
-            })
-            .where(eq(fulfillmentOperations.id, operation.id))
-          await tx
-            .update(purchasedComponents)
-            .set({ deliveryState: state })
-            .where(
-              and(
-                eq(purchasedComponents.orderId, operation.orderId),
-                eq(purchasedComponents.componentId, operation.componentId),
-              ),
-            )
-        } else
-          await tx
-            .update(fulfillmentOperations)
-            .set({
-              state: 'pending',
-              leaseUntil: outcome.retryAt,
-              lastError: outcome.error.slice(0, 500),
-              updatedAt: now,
-            })
-            .where(eq(fulfillmentOperations.id, operation.id))
-        await recompute(tx, operation.orderId, now)
+    ): Promise<boolean> {
+      return change(operation.orderId, now, async (tx) => {
+        const state: FulfillmentOperationState =
+          'receipt' in outcome ? outcome.receipt.status : 'pending'
+        const rows = await tx
+          .update(fulfillmentOperations)
+          .set(
+            'receipt' in outcome
+              ? {
+                  state,
+                  receipt: outcome.receipt,
+                  leaseUntil: null,
+                  lastError: null,
+                  updatedAt: now,
+                }
+              : {
+                  state,
+                  leaseUntil: outcome.retryAt,
+                  lastError: outcome.error.slice(0, 500),
+                  updatedAt: now,
+                },
+          )
+          .where(
+            state === 'completed'
+              ? and(
+                  eq(fulfillmentOperations.id, operation.id),
+                  ne(fulfillmentOperations.state, 'completed'),
+                )
+              : and(
+                  eq(fulfillmentOperations.id, operation.id),
+                  eq(fulfillmentOperations.state, 'running'),
+                  eq(fulfillmentOperations.attempts, operation.attempts),
+                ),
+          )
+          .returning({ id: fulfillmentOperations.id })
+        return rows.length > 0
       })
     },
 
-    async markReview(orderId: string, reason: string, now: Date) {
-      await db
-        .update(familyOrders)
-        .set({ state: 'needs_review', reviewReason: reason.slice(0, 500), updatedAt: now })
-        .where(eq(familyOrders.id, orderId))
-    },
-
-    /** Pagos sem entrega concluída há mais tempo que o limite (visível para a operação). */
+    /**
+     * Dinheiro confirmado há mais que o limite sem a entrega correspondente (renovação inclusive)
+     * e tudo que está em revisão. Pedido que só espera pagamento não entra.
+     */
     async attention(cutoff: Date, limit = 100) {
-      return db
-        .select()
+      const before = sql`${cutoff.toISOString()}::timestamptz`
+      const rows = await db
+        .select({ id: familyOrders.id })
         .from(familyOrders)
         .where(
-          and(
-            inArray(familyOrders.state, ['paid_pending_fulfillment', 'needs_review']),
-            lt(familyOrders.updatedAt, cutoff),
+          or(
+            eq(familyOrders.state, 'needs_review'),
+            sql`exists (select 1 from ${fulfillmentOperations} where ${fulfillmentOperations.orderId} = ${familyOrders.id} and ${fulfillmentOperations.state} <> 'completed' and ${fulfillmentOperations.createdAt} < ${before})`,
+            sql`exists (select 1 from ${orderCycles} where ${orderCycles.orderId} = ${familyOrders.id} and ${orderCycles.state} = 'awaiting_period' and ${orderCycles.createdAt} < ${before})`,
+            sql`exists (select 1 from ${purchasedComponents} where ${purchasedComponents.orderId} = ${familyOrders.id} and ${purchasedComponents.fundingState} = 'funded' and ${purchasedComponents.fundedAt} < ${before} and not exists (select 1 from ${fulfillmentOperations} where ${fulfillmentOperations.orderId} = ${purchasedComponents.orderId} and ${fulfillmentOperations.componentId} = ${purchasedComponents.componentId}))`,
           ),
         )
-        .orderBy(asc(familyOrders.updatedAt))
+        .orderBy(asc(familyOrders.createdAt))
         .limit(limit)
+      return rows.map((row) => row.id)
     },
   }
 }

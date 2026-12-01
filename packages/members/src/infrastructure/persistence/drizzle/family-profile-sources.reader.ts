@@ -1,20 +1,29 @@
 import { type ResourceRef, ResourceRefSchema } from '@sistemazero/core/access-rights'
 import {
-  type FamilyProfileSourceView,
+  type FamilyProfileSourcesPage,
+  type FamilyProfileSourcesQuery,
   FamilyProfileSourceViewSchema,
+  familyProfileSourcesPosition,
 } from '@sistemazero/core/profile-admission'
-import { and, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm'
 import type { Database } from './db'
 import { accessGrantSources, accessGrants, profileAllocations } from './schema'
 
 /**
  * Snapshot read-only das fontes confirmadas da família com capacidade de perfis: vagas ativas e
- * concessões vigentes agora. Retrato informativo; a reserva reconfere sob as próprias travas.
+ * concessões presentes ou futuras ainda não vencidas. Retrato informativo, paginado depois da
+ * elegibilidade; a reserva reconfere sob as próprias travas e não antecipa a vigência de uso.
  */
 export class DrizzleFamilyProfileSourcesReader {
   constructor(private readonly db: Database) {}
 
-  list(familyId: string, now: Date, deadline: () => void): Promise<FamilyProfileSourceView[]> {
+  list(
+    familyId: string,
+    now: Date,
+    deadline: () => void,
+    query: FamilyProfileSourcesQuery,
+  ): Promise<FamilyProfileSourcesPage> {
+    const after = query.cursor === null ? null : familyProfileSourcesPosition(query.cursor)
     return this.db.transaction(
       async (tx) => {
         const sources = await tx
@@ -25,15 +34,40 @@ export class DrizzleFamilyProfileSourcesReader {
               eq(accessGrantSources.beneficiaryKind, 'family'),
               eq(accessGrantSources.beneficiaryId, familyId),
               eq(accessGrantSources.state, 'confirmed'),
+              isNotNull(accessGrantSources.profileCapacity),
+              sql`exists (select 1 from ${accessGrants}
+                where ${accessGrants.sourceKind} = ${accessGrantSources.kind}
+                  and ${accessGrants.sourceId} = ${accessGrantSources.id}
+                  and ${accessGrants.sourceVersion} = ${accessGrantSources.version}
+                  and ${accessGrants.beneficiaryKind} = 'family'
+                  and ${accessGrants.beneficiaryId} = ${familyId}::uuid
+                  and ${accessGrants.status} = 'active'
+                  and (${accessGrants.endsAt} is null or ${accessGrants.endsAt} > ${now.toISOString()}::timestamptz))`,
+              after
+                ? or(
+                    gt(accessGrantSources.kind, after.kind),
+                    and(
+                      eq(accessGrantSources.kind, after.kind),
+                      gt(accessGrantSources.id, after.id),
+                    ),
+                  )
+                : undefined,
             ),
           )
           .orderBy(accessGrantSources.kind, accessGrantSources.id)
-          .limit(100)
+          .limit(query.limit + 1)
+        const hasMore = sources.length > query.limit
+        const pageSources = sources.slice(0, query.limit)
+        const last = pageSources.at(-1)
+        const page = {
+          limit: query.limit,
+          nextCursor: hasMore && last ? `${last.kind}:${last.id}` : null,
+        }
         if (!sources.length) {
           deadline()
-          return []
+          return { sources: [], page }
         }
-        const ids = sources.map((source) => source.id)
+        const ids = pageSources.map((source) => source.id)
         const allocations = await tx
           .select({
             kind: profileAllocations.sourceKind,
@@ -65,11 +99,10 @@ export class DrizzleFamilyProfileSourcesReader {
               eq(accessGrants.beneficiaryKind, 'family'),
               eq(accessGrants.beneficiaryId, familyId),
               eq(accessGrants.status, 'active'),
-              lte(accessGrants.startsAt, now),
               or(isNull(accessGrants.endsAt), gt(accessGrants.endsAt, now)),
             ),
           )
-        const views = sources.flatMap((source) => {
+        const views = pageSources.flatMap((source) => {
           if (source.profileCapacity === null) return []
           const own = grants.filter(
             (grant) =>
@@ -100,7 +133,7 @@ export class DrizzleFamilyProfileSourcesReader {
           ]
         })
         deadline()
-        return views
+        return { sources: views, page }
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )

@@ -6,6 +6,7 @@ import type { CheckoutDeps } from './checkout'
 import { runPostPayment } from './checkout-fulfillment'
 import type { CheckoutPlan } from './checkout-plan'
 import { paymentApprovedAt } from './payment-approved-at'
+import { readPaymentError } from './payment-creation'
 
 const paymentReceipt = z.object({
   id: z.string().min(1),
@@ -36,21 +37,6 @@ const subscriptionReceipt = z.object({
     .nullable()
     .optional(),
 })
-const errorEnvelope = z.object({
-  error: z.object({ code: z.string(), message: z.string().optional() }),
-  paymentCreation: z.literal('not_started').optional(),
-})
-/** Somente falhas em que Payments comprova ausência de criação financeira.
- * Recusa do banco com paymentId é um recibo; timeout/PROVIDER_ERROR e 409 incerto nunca liberam a intenção.
- */
-const PRE_CREATION_REJECTIONS = new Set([
-  'VALIDATION_ERROR',
-  'PARSE_ERROR',
-  'CARD_DATA_INCOMPLETE',
-  'SUBSCRIPTION_DATA_INCOMPLETE',
-  'BOLETO_DATA_INCOMPLETE',
-  'UNSUPPORTED_PAYMENT_METHOD',
-])
 export interface CheckoutExecution {
   outcome: 'recorded' | 'rejected' | 'unknown'
   response: Response
@@ -85,21 +71,17 @@ export async function executeCheckoutPlan(
   }
   const accepted = result.status === 201 || (plan.kind !== 'subscription' && result.status === 202)
   if (!accepted) {
-    const parsed = errorEnvelope.safeParse(result.body)
-    const code = parsed.success ? parsed.data.error.code : ''
+    const failure = readPaymentError(result.status, result.body)
+    const code = failure.code
     deps.log?.(`checkout.${plan.kind}.gateway_error`, {
       leadId: plan.leadId,
       status: result.status,
       code,
-      ...(parsed.success && !['VALIDATION_ERROR', 'PARSE_ERROR'].includes(code)
-        ? { message: parsed.data.error.message }
+      ...(failure.parsed && !['VALIDATION_ERROR', 'PARSE_ERROR'].includes(code)
+        ? { message: failure.message }
         : {}),
     })
-    const rejected =
-      parsed.success &&
-      parsed.data.paymentCreation === 'not_started' &&
-      (([400, 422].includes(result.status) && PRE_CREATION_REJECTIONS.has(code)) ||
-        (result.status === 409 && code === 'CREDIT_SOURCE_BUSY'))
+    const rejected = failure.notCreated
     return {
       outcome: rejected ? 'rejected' : 'unknown',
       ...(rejected ? { rejectionCode: code } : {}),

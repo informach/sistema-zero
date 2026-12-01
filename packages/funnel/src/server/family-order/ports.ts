@@ -32,6 +32,10 @@ export class FamilyOrderValidationError extends Error {
 export class FamilyOrderNotFoundError extends Error {
   readonly code = 'FAMILY_ORDER_NOT_FOUND'
 }
+/** O Members recusou a entrega de forma definitiva (409/422): repetir não muda o resultado. */
+export class DeliveryRefusedError extends Error {
+  readonly code = 'DELIVERY_REFUSED'
+}
 
 /**
  * P1-02 (D5/D2/D3): família durável de quem compra com `manage_billing`, autoridade
@@ -39,7 +43,12 @@ export class FamilyOrderNotFoundError extends Error {
  */
 export interface FamilyAuthority {
   buyerFamily(accountId: string): Promise<{ familyId: string }>
-  canSelectProfiles(accountId: string, familyId: string): Promise<boolean>
+  /** Precisa conferir a autoridade **e** que todos os perfis escolhidos são desta família. */
+  canSelectProfiles(
+    accountId: string,
+    familyId: string,
+    profileIds: readonly string[],
+  ): Promise<boolean>
   coverage(familyId: string): Promise<FamilyQuoteCoverage>
 }
 /** P1-10 (L1): id publicado de cada biblioteca; nunca inventado pelo checkout. */
@@ -60,18 +69,47 @@ export interface CatalogQuotes {
     input: Readonly<{ checkoutContextId: string; orderId: string; coverage: FamilyQuoteCoverage }>,
   ): Promise<FamilyPricingQuote>
 }
+/** Pagador como o Payments exige (endereço completo: é obrigatório na assinatura de cartão). */
 export type PayerData = Readonly<{
   name: string
   email: string
   document: string
   phone: string
   birth: string
-  address: Readonly<Record<string, string>>
+  address: Readonly<{
+    street: string
+    number: string
+    neighborhood: string
+    zipcode: string
+    city: string
+    state: string
+    complement?: string
+  }>
 }>
+/**
+ * Resposta da criação de uma cobrança.
+ * - `recorded`: existe no Payments. `open` = em andamento ou paga (o webhook confirma);
+ *   `refused` = 1ª cobrança da assinatura recusada, que a operadora ainda pode recuperar;
+ *   `closed` = encerrada de vez. A assinatura pode vir sem o pagamento do 1º ciclo.
+ * - `rejected`: o Payments prova que nada foi criado.
+ * - `unknown`: resposta perdida ou incerta. Nunca é tratada como "não cobrada".
+ */
 export type ChargeResult =
-  | Readonly<{ state: 'recorded'; paymentId: string; subscriptionId: string | null; paid: boolean }>
+  | Readonly<{
+      state: 'recorded'
+      paymentId: string | null
+      subscriptionId: string | null
+      outcome: 'open' | 'refused' | 'closed'
+    }>
   | Readonly<{ state: 'rejected'; reason: string }>
   | Readonly<{ state: 'unknown' }>
+/** A cobrança do pedido a que um pagamento pertence, pela `metadata` gravada no Payments. */
+export type PaymentOrigin = Readonly<{
+  orderId: string
+  chargeId: string
+  amountCents: number
+  subscriptionId: string | null
+}>
 export interface PaymentsPort {
   createOneTime(
     input: Readonly<{
@@ -96,6 +134,8 @@ export interface PaymentsPort {
       metadata: Readonly<Record<string, string>>
     }>,
   ): Promise<ChargeResult>
+  /** Pagamento que o pedido não conhece: `null` = não é de um pedido familiar. */
+  origin(paymentId: string): Promise<PaymentOrigin | null>
 }
 export interface CreditsPort {
   reserve(command: ReserveCreditCommand): Promise<CreditApplicationReceipt>

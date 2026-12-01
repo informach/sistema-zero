@@ -1,9 +1,13 @@
 # P1-02 — admissão por fonte e capacidade
 
-Estado de01/12: produtor canônico e tentativas/ramo do worker preparados.
-Detalhes/provas/limites em [materialização](materializacao-infantil.md) e
-[tentativas](tentativas-admissao.md). A DI consumidora e as rotas públicas seguem
-sem ativação até confirmar o produtor implantado e integrar os demais fluxos.
+Estado do código em01/12: c16aa05ef compõe criação por fonte e admissão no
+worker. A coordenação corrigiu a consulta de fontes e a janela D2 em
+[ajustes de fontes](ajustes-fontes-perfis.md). O aceite continua aberto.
+Auth/Members efetivamente implantados ainda eram d560c24ac na conferência de
+01/12; composição publicada não comprova ativação operacional nem autoriza
+dispensar a qualificação dos produtores. As seções abaixo preservam o histórico
+das unidades preparadas. Detalhes em [materialização](materializacao-infantil.md)
+e [tentativas](tentativas-admissao.md).
 
 ## Cancelamento terminal no produtor Members
 

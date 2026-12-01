@@ -13,6 +13,7 @@ import {
   PurchasedOfferSnapshotV2Schema,
 } from '@sistemazero/core/family-commerce'
 import { FamilyOrderValidationError } from './ports'
+import { snapshotSha256 } from './snapshot'
 
 export const FAMILY_REFUND_POLICY = 'family-refund-v1'
 export const FAMILY_ALLOCATION_POLICY = 'family-profile-allocation-v1'
@@ -25,10 +26,6 @@ export function stableUuid(...parts: readonly string[]): string {
     .digest('hex')
   const variant = ((Number.parseInt(hex[16] ?? '0', 16) & 0x3) | 0x8).toString(16)
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20, 32)}`
-}
-
-export function snapshotSha256(snapshot: PurchasedOfferSnapshotV2): string {
-  return createHash('sha256').update(JSON.stringify(snapshot)).digest('hex')
 }
 
 export type ComponentAcceptance = Readonly<{
@@ -128,6 +125,9 @@ export function buildFamilyOrder(
     }
   })
   for (const workshop of input.workshops) components.push(workshop.component)
+  // Sem valor não há financiamento a confirmar: o componente ficaria aberto para sempre.
+  if (components.some((item) => item.netCents === 0))
+    throw new FamilyOrderValidationError('Componente sem valor a financiar não entra no pedido.')
   const groups = fundingGroups(components)
   const oneTime = new Set(groups.oneTime.map((item) => item.componentId))
   const allLines = [...quote.snapshot.lines, ...input.workshops.map((item) => item.line)]
