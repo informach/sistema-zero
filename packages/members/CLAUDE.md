@@ -4870,3 +4870,22 @@ NOS DOIS destinos, adotar, conferir e só depois reabrir. Testes de banco em
 `parent_controls` pertence ao perfil, sem proprietário financeiro. A migration183 apenas torna a coluna histórica account_id opcional durante a transição; novas gravações não a preenchem nem a mudam. A purga não seleciona controles por esse campo. updated_by identifica o autor de cada alteração. As chaves são preferências operacionais, **não são aceite nem revogação de consentimento**: profile_consent_decisions no Auth continua a fonte canônica, com negativas vigentes e retirada pelo próprio autor. Uma chave ligada não pode substituir a consulta da finalidade na política de execução P1-03, ainda em construção. Não liberar convites/novas ofertas antes dessa integração.
 
 Qualificação local do recorte: unidade7/23, transporte4/13, HTTP12/40, uso8/29, migraçãoSQL4/10, regressão de concessões com migração18312/47 e access-check13/36+5/8. Tipos globais/build/E2E continuam no GitHub. Publicar o consumidor apenas depois de comprovar a API Auth aditiva implantada; o rollout coordenado existente inicia Members antes de Auth. Não altera essa ordem nem equivale a concluir P1-02/03/18.
+
+## Entrega de componentes comprados (P1-05, 01/12/2026)
+
+Guia: `docs/implantacao/fase-1/checkout-entrega.md`. DI em `src/commerce.composition.ts`; serviço
+`src/application/commerce/fulfill-purchased-components.service.ts`; leitura
+`purchase-source.reader.ts`; rotas `POST /members/internal/commerce/{fulfillments,profile-selections}`
+só com token interno e `x-consumer-id: funnel`, recusando `x-auth-*`.
+
+- Usa os direitos da P1-03 só por chamada em processo (`applySource`/`allocate`); o módulo
+  `access-rights` não muda.
+- Uma fonte `purchase` estável por (pedido, componente), com versão = geração. Renovação fora de
+  ordem conflita e o Funnel tenta de novo, sem pular geração.
+- Perfil extra vira fonte própria, com os recursos do plano principal e capacidade
+  `additionalProfiles`. Perfil extra sobre licença já existente responde `needs_review` (P1-06).
+- Oficina responde `awaiting_dependency` (P1-16) sem gravar nada.
+- Escolha tardia de perfis aloca na versão atual da fonte, até a capacidade, sem cobrança. A
+  autoridade do responsável (`manage_family`) é da P1-02 e fica na porta do Funnel.
+- Provas: `tests/db/commerce-fulfillment.test.ts` e `tests/commerce-fulfillment-routes.test.ts`. O
+  script `tests/support/serve-members-for-p105.ts` sobe o Members completo para o probe do Funnel.

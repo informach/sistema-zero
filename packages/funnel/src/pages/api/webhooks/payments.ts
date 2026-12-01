@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro'
 import { getDb } from '../../../db/client'
 import { redeemCouponBestEffort } from '../../../server/catalog'
 import { getDeps } from '../../../server/deps'
+import { familyOrderService } from '../../../server/family-order/wiring'
 import { makeCompletePlanChanges } from '../../../server/family-plan'
 import { makeFulfill } from '../../../server/fulfillment'
 import { makeConfirmInstitutionEnrollments } from '../../../server/institution-enrollment'
@@ -31,6 +32,7 @@ export const POST: APIRoute = ({ request }) => {
   )
   return handlePaymentWebhook(request, {
     repo,
+    familyOrders: familyOrderService(getDb(), gateway, log),
     internalToken: env.FUNNEL_INTERNAL_TOKEN,
     fulfill: makeFulfill({ repo, gateway, log }),
     redeemCoupon: (code, paymentId) => redeemCouponBestEffort(gateway, code, paymentId, log),

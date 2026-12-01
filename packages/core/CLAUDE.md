@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/core
 
+## Vigência comercial por componente
+
+`commerce/family-order` correlaciona componentId e aquisição/período congelados;
+ciclo recorrente exige fim. Meses contratuais usam America/Sao_Paulo preservando
+hora/milissegundos, via addSaoPauloCalendarMonths. O helper UTC legado mantém
+sua semântica. Zero meses devolve cópia do instante, inclusive na hora repetida;
+horário local inexistente é recusado, não transformado em licença ilimitada.
+
 ## P1-02: fonte de propósito adulto v2 (01/12/2026)
 
 account-removal/purpose: requeststrictpurpose/op/targetadult, semator/SID/proof/

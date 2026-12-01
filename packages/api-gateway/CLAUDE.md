@@ -1,5 +1,13 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Identidade da sessão regular de equipe
+
+`x-auth-regular-session-id` só vem do sid assinado de contexto regular sem
+Kids/desktop/act/pfl, inclusive quando uma claim não regular estiver malformada.
+Entra em IDENTITY_HEADERS: strip de entrada e redação de diagnóstico automáticos.
+Ausência nunca deriva ID pelo usuário. Upstream confere sessão/papel atuais no
+Auth por finalidade; sid não é permissão nem substitui a sessão Kids.
+
 ## Aferição etária — P1-02 (30/11/2026)
 
 `assurance-routes.ts` expõe sete rotas administrativas exatas de políticas e

@@ -1,0 +1,183 @@
+import { createHash } from 'node:crypto'
+import {
+  applyCreditToQuote,
+  benefitDelivery,
+  fundingGroups,
+} from '@sistemazero/core/commerce/family-order'
+import {
+  type FamilyPricingQuote,
+  type PricingQuoteSnapshot,
+  PricingQuoteSnapshotSchema,
+  type PurchasedOfferComponent,
+  type PurchasedOfferSnapshotV2,
+  PurchasedOfferSnapshotV2Schema,
+} from '@sistemazero/core/family-commerce'
+import { FamilyOrderValidationError } from './ports'
+
+export const FAMILY_REFUND_POLICY = 'family-refund-v1'
+export const FAMILY_ALLOCATION_POLICY = 'family-profile-allocation-v1'
+export const FAMILY_FULFILLMENT_POLICY = 'family-purchase-fulfillment-v1'
+
+/** UUID (formato v4) estável das partes: o retry encontra os mesmos ids. */
+export function stableUuid(...parts: readonly string[]): string {
+  const hex = createHash('sha256')
+    .update(JSON.stringify(['funnel-order', ...parts]))
+    .digest('hex')
+  const variant = ((Number.parseInt(hex[16] ?? '0', 16) & 0x3) | 0x8).toString(16)
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20, 32)}`
+}
+
+export function snapshotSha256(snapshot: PurchasedOfferSnapshotV2): string {
+  return createHash('sha256').update(JSON.stringify(snapshot)).digest('hex')
+}
+
+export type ComponentAcceptance = Readonly<{
+  componentId: string
+  termsVersion: string
+  termsSha256: string
+  acceptedAt: string
+}>
+
+export type BuiltOrder = Readonly<{
+  snapshot: PurchasedOfferSnapshotV2
+  sha256: string
+  /** Componentes financiados por cobrança única (avulsos), onde o crédito pode entrar. */
+  oneTimeComponentIds: readonly string[]
+}>
+
+/**
+ * Snapshot V2 do pedido a partir da cotação reservada no Catalog (preço, termos, benefícios) e do
+ * aceite de cada componente. Ingresso de oficina (P1-16) entra com a própria linha. O crédito é
+ * financiamento: não muda o preço cotado.
+ */
+export function buildFamilyOrder(
+  input: Readonly<{
+    orderId: string
+    accountId: string
+    quote: FamilyPricingQuote
+    acceptances: readonly ComponentAcceptance[]
+    libraryIds: Readonly<Record<string, string | null>>
+    workshops: readonly Readonly<{
+      component: PurchasedOfferComponent
+      line: PricingQuoteSnapshot['lines'][number]
+    }>[]
+    creditCents: number
+    acceptedAt: string
+  }>,
+): BuiltOrder {
+  const quote = input.quote
+  const acceptances = new Map(input.acceptances.map((item) => [item.componentId, item]))
+  const plan = quote.components.find((component) => component.benefits.familyProfileCapacity > 0)
+  const lines = new Map(quote.snapshot.lines.map((line) => [line.componentId, line]))
+  const agreementRef = stableUuid(input.orderId, 'billing-agreement')
+  const components: PurchasedOfferComponent[] = quote.components.map((item) => {
+    const line = lines.get(item.componentId)
+    const accepted = acceptances.get(item.componentId)
+    if (!line) throw new FamilyOrderValidationError('Componente sem linha cotada.')
+    if (
+      !accepted ||
+      accepted.termsVersion !== item.terms.version ||
+      accepted.termsSha256 !== item.terms.sha256
+    )
+      throw new FamilyOrderValidationError(
+        `Aceite dos termos ausente ou diferente para "${item.description}".`,
+      )
+    const recurring = item.pricingMode === 'subscription'
+    let delivery: PurchasedOfferComponent['delivery']
+    try {
+      delivery = benefitDelivery({
+        benefits: item.benefits,
+        quantity: item.quantity,
+        libraryId: item.benefits.library ? (input.libraryIds[item.benefits.library] ?? null) : null,
+        parentComponentId:
+          item.benefits.additionalProfileCapacity > 0 ? (plan?.componentId ?? null) : null,
+      })
+    } catch (error) {
+      throw new FamilyOrderValidationError(
+        error instanceof Error ? error.message : 'Componente sem entrega.',
+      )
+    }
+    return {
+      id: item.componentId,
+      description: item.description,
+      grossCents: line.grossCents,
+      discountCents: line.discountCents,
+      netCents: line.netCents,
+      sourceOffer: {
+        productId: item.productId,
+        offerId: item.offerId,
+        offerRevision: item.offerRevision,
+        termsVersion: item.terms.version,
+        termsSha256: item.terms.sha256,
+        acceptanceRecordRef: stableUuid(input.orderId, 'acceptance', item.componentId),
+        acceptedAt: accepted.acceptedAt,
+      },
+      delivery,
+      acquisition: { kind: 'new_license', startsOn: 'financing_confirmed' },
+      duration:
+        item.accessPolicy.mode === 'billing_cycle'
+          ? { kind: 'billing_cycle', intervalMonths: item.billingIntervalMonths ?? 1 }
+          : { kind: 'calendar_months', months: item.accessPolicy.months },
+      occurrencePriceAllocations: [],
+      billingAgreementRef: recurring ? agreementRef : null,
+      autoRenew: item.autoRenew,
+      guaranteeDays: item.guaranteeDays,
+      refundPolicyVersion: FAMILY_REFUND_POLICY,
+      profileAllocationPolicyVersion: FAMILY_ALLOCATION_POLICY,
+      fulfillmentPolicyVersion: FAMILY_FULFILLMENT_POLICY,
+    }
+  })
+  for (const workshop of input.workshops) components.push(workshop.component)
+  const groups = fundingGroups(components)
+  const oneTime = new Set(groups.oneTime.map((item) => item.componentId))
+  const allLines = [...quote.snapshot.lines, ...input.workshops.map((item) => item.line)]
+  const total = allLines.reduce((sum, line) => sum + line.netCents, 0)
+  const priced = PricingQuoteSnapshotSchema.parse({
+    ...quote.snapshot,
+    lines: allLines,
+    saleTotalCents: total,
+    appliedCreditCents: 0,
+    newMoneyChargedCents: total,
+  })
+  let funded: PricingQuoteSnapshot
+  try {
+    funded = applyCreditToQuote(priced, oneTime, input.creditCents)
+  } catch (error) {
+    throw new FamilyOrderValidationError(
+      error instanceof Error ? error.message : 'Crédito não aplicável.',
+    )
+  }
+  const recurringCount = components.filter((item) => item.duration.kind === 'billing_cycle').length
+  const parsed = PurchasedOfferSnapshotV2Schema.safeParse({
+    version: 2,
+    pricingQuoteSnapshot: funded,
+    orderId: input.orderId,
+    checkoutOfferRef: null,
+    pricingMode:
+      recurringCount === 0
+        ? 'one_time'
+        : recurringCount === components.length
+          ? 'subscription'
+          : 'mixed',
+    currency: 'BRL',
+    listPriceCents: components.reduce((sum, item) => sum + item.grossCents, 0),
+    discountCents: components.reduce((sum, item) => sum + item.discountCents, 0),
+    saleTotalCents: funded.saleTotalCents,
+    appliedCreditCents: funded.appliedCreditCents,
+    newMoneyChargedCents: funded.newMoneyChargedCents,
+    components,
+    termsVersion: funded.acceptedTermsVersion,
+    acceptedAt: input.acceptedAt,
+    buyerRecordRef: input.accountId,
+    fiscalRecipientRecordRef: input.accountId,
+  })
+  if (!parsed.success)
+    throw new FamilyOrderValidationError(
+      parsed.error.issues[0]?.message ?? 'Pedido inconsistente com a cotação.',
+    )
+  return {
+    snapshot: parsed.data,
+    sha256: snapshotSha256(parsed.data),
+    oneTimeComponentIds: [...oneTime],
+  }
+}

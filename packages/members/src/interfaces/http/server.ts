@@ -36,6 +36,7 @@ import { arquipelagoCoinsRoutes } from './routes/arquipelago-coins.routes'
 import { arquipelagoInternalRoutes } from './routes/arquipelago-internal.routes'
 import { type CenariosRoutesDeps, cenariosRoutes } from './routes/cenarios.routes'
 import { cenariosPublicacoesRoutes } from './routes/cenarios-publicacoes.routes'
+import { commerceFulfillmentRoutes } from './routes/commerce-fulfillment.routes'
 import { type ContentRoutesDeps, contentRoutes } from './routes/content.routes'
 import {
   coursePromotionPeerRoutes,
@@ -84,6 +85,8 @@ export interface HttpDeps {
   accessRightsInternal?: Parameters<typeof accessRightsInternalRoutes>[0]
   accessRightsAdmin?: Parameters<typeof accessRightsAdminRoutes>[0]
   familyAccess?: Parameters<typeof familyAccessRoutes>[0]
+  /** P1-05: entrega de componentes comprados (só o funil, pelo Gateway). */
+  commerceFulfillment?: Parameters<typeof commerceFulfillmentRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
@@ -415,6 +418,9 @@ export function createServer(deps: HttpDeps) {
   )
   app.use(deps.accessRightsAdmin ? accessRightsAdminRoutes(deps.accessRightsAdmin) : new Elysia())
   app.use(deps.familyAccess ? familyAccessRoutes(deps.familyAccess) : new Elysia())
+  app.use(
+    deps.commerceFulfillment ? commerceFulfillmentRoutes(deps.commerceFulfillment) : new Elysia(),
+  )
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())

@@ -27,6 +27,8 @@ if (accessRightsDatabaseUrl) {
 
 export async function openAccessRightsDatabase(): Promise<{
   connection: DbConnection
+  /** URL do banco novo (o probe da P1-05 sobe o Members completo apontando para ele). */
+  url: string
   close(): Promise<void>
 }> {
   if (!accessRightsDatabaseUrl) throw new Error('URL ausente.')
@@ -74,5 +76,5 @@ export async function openAccessRightsDatabase(): Promise<{
     await close()
     throw error
   }
-  return { connection, close }
+  return { connection, url: url.toString(), close }
 }

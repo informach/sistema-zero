@@ -3,7 +3,6 @@ import {
   isSectionCompletion,
   SectionPythonProjectTestRequestSchema,
 } from '@sistemazero/core/learning'
-import { PALETTES, readPalette } from '@sistemazero/core/palette'
 import { StudioAuthoringRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { Elysia, t } from 'elysia'
 import type { GalleryDeliveryService } from '../../../application/learning/gallery-delivery.service'
@@ -12,7 +11,8 @@ import type { LearningImportService } from '../../../application/learning/learni
 import type { PintaLessonDeliveryService } from '../../../application/learning/pinta-lesson-delivery.service'
 import type { PintaLessonModelAuthoringService } from '../../../application/learning/pinta-lesson-model-authoring.service'
 import type { PintaLessonModelReadService } from '../../../application/learning/pinta-lesson-model-read.service'
-import type { ProfilePreferencesService } from '../../../application/profile-preferences/profile-preferences.service'
+import type { ResolveLearnerExecutionService } from '../../../application/learning/resolve-learner-execution.service'
+import type { LearningPreferencesService } from '../../../application/profile-preferences/learning-preferences.service'
 import type { AuthorizeAuthoringRuntimeService } from '../../../application/studio/authorize-authoring-runtime.service'
 import type { LessonDraftRepository } from '../../../domain/ports/lesson-draft-repository.port'
 import {
@@ -44,14 +44,18 @@ import {
   DraftUndoRestoreSchema,
   draftCommand,
 } from '../lesson-draft.dtos'
+import { createLearningStorageRequest } from '../learning-storage-request'
 import { galleryDeliveryRoutes } from './gallery-delivery.routes'
+import { learningPreferencesRoutes } from './learning-preferences.routes'
 import { pintaLessonDeliveryRoutes } from './pinta-lesson-delivery.routes'
 
 export interface LearningRoutesDeps {
   learning: LearningService
   gallery: GalleryDeliveryService
   pintaDelivery: PintaLessonDeliveryService
-  preferences: ProfilePreferencesService
+  preferences: LearningPreferencesService
+  learner: Pick<ResolveLearnerExecutionService, 'resolve'>
+  clock: () => Date
   imports: LearningImportService
   drafts: LessonDraftRepository
   pintaModels: PintaLessonModelAuthoringService
@@ -71,20 +75,9 @@ export function learningRoutes(deps: LearningRoutesDeps) {
     new Elysia({ name: 'learning', prefix: '/members' })
       .use(galleryDeliveryRoutes(deps))
       .use(pintaLessonDeliveryRoutes(deps))
+      .use(learningPreferencesRoutes(deps))
       .onTransform(({ headers }) =>
         assertInternalCaller(headers['x-internal-token'], deps.internalToken),
-      )
-      // A rota VIVA. O vocabulário é derivado de `PALETTES`, nunca reescrito aqui: cor nova entra
-      // no core e esta borda a aceita sozinha. `null` = voltar para "nunca escolhi".
-      .get('/preferences', ({ headers }) => deps.preferences.read(resolveUserId(headers)))
-      .put(
-        '/preferences',
-        ({ headers, body }) => deps.preferences.save(actor(headers), readPalette(body.palette)),
-        {
-          body: t.Object({
-            palette: t.Union([...PALETTES.map((id) => t.Literal(id)), t.Null()]),
-          }),
-        },
       )
       .post(
         '/lessons/:lessonId/sections/:sectionId/action-check',
@@ -94,6 +87,7 @@ export function learningRoutes(deps: LearningRoutesDeps) {
             params.lessonId,
             params.sectionId,
             body.revision,
+            createLearningStorageRequest({ headers, internalToken: deps.internalToken, learner: deps.learner, clock: deps.clock }),
           ),
         {
           params: SectionProjectParams,

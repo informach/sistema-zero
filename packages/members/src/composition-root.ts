@@ -955,8 +955,15 @@ export async function createApplication(env: Env): Promise<Application> {
   )
   const avatarRepo = new DrizzleAvatarRepository(db)
   const roomRepo = new DrizzleRoomRepository(db)
-  const preferencesRepository = new DrizzleProfilePreferencesRepository(db)
-  const preferences = new ProfilePreferencesService(preferencesRepository, clock)
+  const preferencesRepository = new DrizzleLearningPreferencesRepository(db, clock)
+  const preferences = new LearningPreferencesService(preferencesRepository)
+  const learner = new ResolveLearnerExecutionService(
+    createLearnerStorageHttpGateway({
+      baseUrl: env.AUTH_BASE_URL ?? 'http://localhost:3002',
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+  )
   // Chaves dos pais por criança (frente Famílias e Escolas, lote 2).
   const parentControls = new ParentControlsService(
     new DrizzleParentControlsRepository(db, clock),
@@ -1402,6 +1409,7 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
+    ...commerceFulfillmentHttpDeps({ db, clock, env }),
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN
         ? {
@@ -1498,6 +1506,8 @@ export async function createApplication(env: Env): Promise<Application> {
         { heads: pintaCausal },
       ),
       preferences,
+      learner,
+      clock,
       learning,
       imports: new LearningImportService(studioDrafts, courses),
       drafts: studioDrafts,
@@ -1995,8 +2005,11 @@ export async function createApplication(env: Env): Promise<Application> {
 import { accessRightsHttpDeps, createAccessRights } from './access-rights.composition'
 import { GalleryDeliveryService } from './application/learning/gallery-delivery.service'
 import { PlatformActionService } from './application/learning/platform-action.service'
+import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
-import { ProfilePreferencesService } from './application/profile-preferences/profile-preferences.service'
+import { LearningPreferencesService } from './application/profile-preferences/learning-preferences.service'
+import { commerceFulfillmentHttpDeps } from './commerce.composition'
+import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
+import { DrizzleLearningPreferencesRepository } from './infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
-import { DrizzleProfilePreferencesRepository } from './infrastructure/persistence/drizzle/profile-preferences.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'

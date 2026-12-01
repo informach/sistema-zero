@@ -30,7 +30,7 @@ import {
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
-import { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'
+import { InMemoryLearningPreferencesRepository } from '../fakes/learning-preferences-in-memory'
 
 /**
  * Os objetivos dos desafios do Arquipélago passam pelo MESMO verificador das aulas
@@ -127,7 +127,7 @@ function criar(executor?: ProjectExecutionChecker) {
     new PlatformActionService(
       new InMemoryAvatarRepository(),
       new InMemoryRoomRepository(),
-      new InMemoryProfilePreferencesRepository(),
+      new InMemoryLearningPreferencesRepository(),
     ),
     new InMemoryCertificateRepository(),
     undefined,

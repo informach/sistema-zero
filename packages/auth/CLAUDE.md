@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Sessão regular e finalidade de direitos
+
+JWT regular emitido com refresh leva `sid` igual ao ID real da família; rotação
+preserva esse ID. Emissão avulsa/perfil/Kids/desktop/suporte não recebe sid regular.
+O identificador sozinho não autoriza: a fonte privada `staff-access-rights-authority`
+usa finalidade `access_rights_admin`, papel e sessão atuais, cerca e janela original
+de até2s. Helper de equipe exige refresh regular atual positivo e exclui perfil
+atual; ausência momentânea durante rotação não prova contexto regular. Sem DDL.
+Plano: `docs/superpowers/plans/2026-12-01-p1-02-sessao-equipe-direitos.md`.
+
 ## Cerca para emissão e encerramento adulto
 
 OTP/reset/handoff devem travar as contas antes dos desafios e conferir o estado

@@ -5,6 +5,7 @@ import { type Env, getEnv } from '../lib/env'
 import { createGatewayClient, type GatewayClient } from '../lib/gateway-client'
 import { initSentry, mirrorErrorEvent } from '../lib/sentry'
 import { type CampaignRedirects, createCampaignRedirects } from './campaign-redirect'
+import { startFamilyOrderCycle } from './family-order/wiring'
 import { startPlanChangeCycle } from './plan-change-cycle'
 
 export interface Deps {
@@ -66,6 +67,8 @@ export function getDeps(): Deps {
     // Lote 15: o ciclo da troca de plano (e-mail da troca pronta, cancelamento que falhou, compra
     // parada, pedido vencido). Uma vez por processo; seguro com várias réplicas (SKIP LOCKED).
     startPlanChangeCycle(getDb(), { gateway, kidsCommunityUrl: env.KIDS_COMMUNITY_URL, alert }, log)
+    // P1-05: retomada das entregas do pedido familiar (pago sem entrega volta sozinho).
+    startFamilyOrderCycle(getDb(), gateway, log)
   }
   return cached
 }

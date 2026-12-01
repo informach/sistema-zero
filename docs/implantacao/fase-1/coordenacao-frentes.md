@@ -1,6 +1,64 @@
 # Coordenação das frentes — fase 1
 
-## Próxima frente indicada: P1-03
+## Direção vigente — implementação transferida, coordenação central
+
+**Alvo de aceite:** as propostas indicadas pela direção em
+output/proposta-familias-escolas-2026-11-29 e
+output/proposta-tecnica-familias-escolas-2026-11-29, principalmente a comercial,
+recortadas pela fase. Ler [critérios de revisão](criterios-revisao-propostas.md)
+e o manifesto de fontes. Plano/código não substituem a promessa de produto.
+
+Em01/12 a direção pediu integrar o estado atual na staging e passar a
+implementação da P1-02 à sessão Claude Code que estava na P1-10. Esta sessão
+fica na coordenação, revisão, validações, correções e integração. As duas sessões
+externas são Claude Code e não estão acessíveis pelos canais Codex desta sessão.
+A direção encaminha mensagens; decisões e bloqueios ficam neste documento.
+
+**Esclarecimento posterior da direção:** todos os ajustes pertencem à sessão
+coordenadora. As sessões Claude Code fazem a implementação geral e seguem para
+a próxima tarefa do plano; não recebem de volta a fila de correções. A coordenação
+revisa, corrige e ajusta diretamente, inclusive divergências com a oferta comercial.
+Entrega inicial pode avançar de fila sem ser marcada completed: aceite técnico/
+comercial e ativação continuam condicionados às provas e dependências reais.
+
+| Frente | Responsabilidade atual | Limite |
+|---|---|---|
+| Claude Code anteriormente P1-10 | Implementação geral P1-02 como prioridade; depois próxima tarefa do plano | Preservar P1-10 e entregar SHA/escopo/evidências; não declarar aceite da coordenação |
+| Claude Code P1-05, checkout D:/sz-p104-20261201 | Checkout/compra/entrega comercial | Não fabricar D1–D4 nem fechar dependências da P1-02/P1-03 |
+| Esta sessão Codex | Todas as correções e ajustes, revisão, integração, testes e aderência comercial | Não devolver ajustes às implementadoras; aceitar etapas só após provas reais |
+
+**[Repasse completo e mensagem para a P1-02](repasse-implementacao-p1-02.md).**
+WIP integrado em40d90efad; merge1828706d6 preserva P1-05 atéfff917c90. Conflito
+de imports Members resolvido mantendo módulos nativo e comercial. Nenhum aceite
+ou deploy é presumido. P1-02/P1-03 continuam abertas; P1-01/P1-04 concluídas.
+
+P1-02 cuida de Auth/identidade/consumidores nativos; P1-05 cuida de comércio.
+Core compartilhado, Gateway, Members/schema/composition-root/server e journals
+exigem coordenação antes de alterações concorrentes. Cada frente registra o
+arquivo/número de migration que assume. Atualizar staging antes de publicar,
+preservar ambas as mudanças e não editar worktree/índice/HEAD de outra frente.
+Migrations publicadas atéAuth0047/Members0200/Payments0031 são imutáveis; consultar
+o remoto vigente antes do próximo número. A coordenadora revisa P1-05 incorporada.
+
+### Ajustes assumidos pela coordenação — P1-05, 01/12
+
+Publicados em df536fbd5/3606c44ef: vigência/calendário comercial e tipos de
+integração. A coordenadora assume agora `application/commerce`,
+`commerce.composition.ts`, nova porta/repositório de fulfillment e os testes
+SQL do comércio. Não altera os consumidores de aprendizagem assumidos na P1-02.
+
+Para corrigir recibos/replay e lote atômico, assume somente a coluna JSON de
+resultado em `access_rights_operations` e o avanço oficial Members **0201**
+(próximo livre na staging3606c44ef). P1-02 mantém Auth0048+/Hub e os demais
+campos Members; deve incorporar este avanço antes de gerar sua próxima
+migration Members0202+. Nenhuma migration publicada será editada. Antes de
+gerar/publicar, conferir novamente staging e preservar avanços concorrentes;
+colisão ainda não publicada será resolvida pela coordenadora pelo gerador.
+Não é aceite da P1-05 nem liberação de D1–D4/financiamento.
+
+As seções abaixo registram o histórico e não substituem esta direção vigente.
+
+## Histórico da primeira indicação: P1-03
 
 Confirmação da direção: a outra frente executa somente a P1-03 descrita na
 mensagem de encaminhamento. Ao terminar, aguarda definição do próximo escopo;
@@ -31,6 +89,55 @@ P1-03 é dona das regras de licença/fonte/beneficiário/recurso/ação/vigênci
 continuidade30/90dias, não da identidade, origem histórica ou autorização atual
 do responsável. Avatar/quarto permanecem nativos. O gate de reconciliação do
 journal Members e a qualificação conjunta não são dispensados pelo paralelismo.
+
+### Registro da frente P1-05 (sessão da P1-04/P1-03, 01/12/2026)
+
+Pedido da direção: P1-05 completa em checkout próprio, concentrada em Funnel, Payments,
+contratos comerciais e no módulo de entrega do Members; coordenar antes o que for compartilhado.
+Mudanças compartilhadas, cada uma em commit pequeno e separado:
+
+- **Gateway:** arquivo próprio `family-order-routes.ts` e uma linha no `gateway.config.ts`;
+  rotas HMAC só do consumer `funnel` para `/members/internal/commerce/*` e
+  `/payments/credit-applications*`, com os transforms de token interno existentes.
+- **Composição do Members:** módulo `commerce.composition.ts` e uma ou duas linhas no
+  `composition-root.ts`/`server.ts`. Direitos da P1-03 só por chamada em processo, sem alterar
+  o módulo `access-rights` (em revisão pela frente principal).
+- **Migrations:** Payments `0031` (crédito: `credit_ledger_entries`, `credit_applications`) e
+  Funnel `0026` (pedido V2). Nenhuma migration do Members e nada no Auth.
+- **Dependências registradas, sem simulação:** família de quem compra com `manage_billing` e
+  `manage_family` para escolher perfis (P1-02), perfis admitidos (P1-02), id publicado de cada
+  biblioteca (P1-10), ocorrência/participação da oficina (P1-16), emissão de crédito
+  (P1-06/P1-07) e venda ativada (P1-21).
+- Observação: o CI de tipos de `e194579ad` falhou em `tests/guardian-coverage-deadline.test.ts` e
+  `tests/db/access-rights-p103.test.ts:870` (revisão da P1-03 pela frente principal); esta
+  frente não alterou esses arquivos.
+- **Atualização depois da direção vigente (01/12, tarde):** checkout avançado para `cc95be349`
+  sem conflito. Assumida a migration **Funnel `0026_silky_doctor_strange`** (6 tabelas novas do
+  pedido V2; nenhuma tabela existente muda), gerada pelo drizzle-kit com a `0025` como última.
+  Nenhuma outra migration além da Payments `0031` já publicada.
+- **Arquivos de teste compartilhados do Members (aditivo):** `tests/db/access-rights-database.ts`
+  passa a devolver também a `url` do banco novo (nenhum chamador existente muda) e o script novo
+  `tests/support/serve-members-for-p105.ts` sobe o Members completo para o probe da P1-05. Nada em
+  `composition-root.ts`, `server.ts`, `access-rights` ou Auth depois do merge `1828706d6`.
+- A P1-05 não fabrica D1–D4: família de quem compra, escolha de perfis e cobertura ficam em portas
+  que recusam com 503 e o nome da dependência até a P1-02 publicar o contrato.
+
+### Registro da frente P1-02 (sessão Claude Code ex-P1-10, 01/12/2026)
+
+Base `3e4aac46` (fast-forward, sem mudanças locais). Ordem do repasse: reviews021/001 e
+consumidores nativos → admissão/D4 → D1–D3 → autoridade administrativa (reviews039/002) →
+remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvolvimento paralelo.
+
+- **Áreas compartilhadas assumidas, em commits pequenos por bloco:** Members
+  `composition-root.ts`/`server.ts` (consumidores de aprendizagem, sem tocar `commerce.composition.ts`),
+  `learning.routes.ts`/`members.routes.ts` e BFF `member-shell`; Auth `composition-root.ts`/`server.ts`;
+  Gateway `family-identity-routes.ts` (factory própria da identidade familiar).
+- **Contrato com a P1-05:** D1/D2/D4 entram como produtores Auth + portas Members reais; a troca das
+  portas 503 da P1-05 pelos produtores será um commit pequeno e separado, sem alterar o fluxo comercial.
+- **Migrations:** próximas Auth `0048+`, Members `0201+` e Hub (próxima livre) são desta frente
+  enquanto nenhum outro registro aparecer aqui. Sempre `db:generate` sobre a staging atual; cada número
+  efetivamente gerado será anotado nesta seção antes do push.
+- Passos no staging real (SHA implantado, backfill, sessão real) vão em roteiro para a coordenação.
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

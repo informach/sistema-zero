@@ -1,0 +1,89 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { handleFamilyOrderAction } from '../../src/server/family-order/http'
+import {
+  FamilyOrderConflictError,
+  OrderDependencyUnavailableError,
+  pendingFamilyAuthority,
+} from '../../src/server/family-order/ports'
+
+const TOKEN = 'funnel-internal-token-p105-http'
+type Orders = Parameters<typeof handleFamilyOrderAction>[2]['orders']
+
+function call(
+  action: string,
+  body: unknown,
+  orders: Partial<Orders>,
+  token: string | null = TOKEN,
+) {
+  const headers: Record<string, string> = { 'content-type': 'application/json' }
+  if (token) headers['x-internal-token'] = token
+  return handleFamilyOrderAction(
+    new Request(`http://funnel.test/api/internal/family-orders/${action}`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+    }),
+    action,
+    { internalToken: TOKEN, orders: orders as Orders },
+  )
+}
+
+describe('P1-05: rota interna do pedido familiar', () => {
+  test('sem o token interno do funil não chega ao serviço', async () => {
+    let reached = false
+    const orders = {
+      attention: async () => {
+        reached = true
+        return []
+      },
+    }
+    expect((await call('attention', {}, orders, null)).status).toBe(401)
+    expect((await call('attention', {}, orders, 'outro-token')).status).toBe(401)
+    expect(reached).toBe(false)
+  })
+
+  test('dependência aberta responde 503 com o nome da etapa, sem simular a família', async () => {
+    const orders = {
+      create: async () => {
+        await pendingFamilyAuthority.buyerFamily(randomUUID())
+        throw new Error('inalcançável')
+      },
+    }
+    const response = await call('create', {}, orders)
+    expect(response.status).toBe(503)
+    expect(response.headers.get('retry-after')).toBe('30')
+    const body = (await response.json()) as { error: { code: string; dependency: string } }
+    expect(body.error).toMatchObject({ code: 'FAMILY_ORDER_DEPENDENCY', dependency: 'P1-02' })
+  })
+
+  test('ação desconhecida, corpo inválido, conflito e consulta sem cache', async () => {
+    expect((await call('pagar', {}, {})).status).toBe(404)
+    expect((await call('status', { accountId: 'x' }, {})).status).toBe(422)
+    const conflict = {
+      create: async () => {
+        throw new FamilyOrderConflictError('Já existe um pedido aguardando pagamento.')
+      },
+    }
+    expect((await call('create', {}, conflict)).status).toBe(409)
+    const dependency = {
+      selectProfiles: async () => {
+        throw new OrderDependencyUnavailableError('P1-02', 'Escolha de perfis depende da P1-02.')
+      },
+    }
+    expect((await call('select-profiles', {}, dependency)).status).toBe(503)
+    const accountId = randomUUID()
+    const orderId = randomUUID()
+    const seen: string[] = []
+    const status = {
+      status: async (account: string, order: string) => {
+        seen.push(account, order)
+        return { orderId: order } as Awaited<ReturnType<Orders['status']>>
+      },
+    }
+    const response = await call('status', { accountId, orderId }, status)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(seen).toEqual([accountId, orderId])
+  })
+})

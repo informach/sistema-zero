@@ -1,5 +1,64 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — todos os ajustes são da coordenadora; primeiros ajustes P105.**
+Direção esclareceu: Claude Code faz implementação geral e segue a próxima;
+coordenadora revisa/corrige/integra diretamente, sem devolver fila de ajustes.
+Registros de coordenação/repasse/controle atualizados. Fontes comerciaisv7 e
+técnicasv1.5 indicadas pela direção lidas, hashes registrados, oferta comercial
+é critério principal no recorte da fase. Preços continuam hipóteses não ativadas.
+Review041320..fff:6achados,2corrigidosCore(identidade/vigência+calendárioSP),
+4Memberspendentes(noncecompleto,loteatômico,recibocomercial,renovaçãoantecipada).
+CoreRED6/5→GREEN39/173;SQLcomércio6/27 prova recusa semfonte/grant eanualválido.
+ResidualzeromesesDSTRED0/1corrigido, revisão independente limpa no delta final.
+Não é fechamentoP105. CandidatoscréditoPayments semreproduçãoadversarial ainda.
+Plano2026-12-01-p1-05-ajustes-conformidade-comercial.md orienta correçõesRoot.
+
+**01/12 — fonte de aceite reafirmada pela direção.** Proposta comercialv7 em
+output/proposta-familias-escolas-2026-11-29 é o alvo, apoiada pela técnicav1.5 em
+output/proposta-tecnica-familias-escolas-2026-11-29, sempre no recorte da fase.
+Artefatos originais lidos sem alteração; hashes em fontes-propostas-aceite.json,
+política em criterios-revisao-propostas.md. Achados/aceites devem relacionar
+promessa→etapa→fluxoreal→evidência. Preçoshipóteses não ativados; exemplos não
+equivalemacervopublicado. Repasse e coordenação receberamessa precedência.
+320Authprodutor+cc95WIPhandoff publicados; CI/deploy ainda pendentes. A coordenação
+iniciou revisão das publicações P105, sem presumir sua conclusão.
+
+**01/12 — TROCA DE RESPONSABILIDADES, WIP integrado a pedido da direção.**
+Esta sessão passa a coordenar/revisar/validar/corrigir/integrar; não abre outra
+implementação. Duas sessões Claude Code: P105 continua comércio; a que estava na
+P110 assume fechar P102 como prioridade e preserva P110. Sem acesso direto a
+ClaudeCode; comunicação pela direção e coordenacao-frentes.md. Repasse completo
+e mensagem: docs/implantacao/fase-1/repasse-implementacao-p1-02.md.
+40d90efad inclui TODO WIP Members antes preservado (preferências nativas e
+consumidor administrativo com janela);1828706d6 integra P105 atéfff917c90,
+conflito de imports resolvido preservando ambos. Working tree ficou limpo após
+merge. Testesdirigidos52/327,Biome22 eSQL20/93, semaceiteglobal. Não reaplicarpatch.
+P102 permaneceOPEN: reviews021/001 prazo da evidência, outrosconsumidores,
+admissãoD1–D4, peers/finalizaçãoremoção, UX/migração/corte. AdminDI semadmin ainda
+nega503; confirmarAuthrealantesdecompor, reviews039/002aberta. Authstagingreal
+97526526SUCCESS/d560c24ac (01/12,12:56UTC);320não presumidoimplantado.
+AuthSQL282/1489eHTTP/token/borda190/742 anteriores;review040resolvida.
+P105incorporada não significaP105revisada/aceita: revisão integralpela coordenação
+é a próxima conferência. P110parcial preservada; semnovaetapaatribuída.
+
+**01/12 — P1-02: produtor de sessão regular e autoridade de direitos preparado.**
+Plano2026-12-01-p1-02-sessao-equipe-direitos.md. Auth emite sid=RFfamily real no
+JWT regular, preserva na rotação; semSID avulso/perfil/Kids/desktop/suporte. Gateway
+injeta x-auth-regular-session-id só de contexto regular, strip/redact automáticos.
+Nova finalidade privateaccess_rights_admin lê próprioSID/papel atuais e cerca,
+readTEAM/writeADMIN, RR/2s/timeout/guarda final; DI real Auth, semDDL. Review040
+fechou perfil legado e intervalo de rotação: exige refresh regular atual positivo,
+não só ausência de perfil. JWT/refresh reais SQL; fixtures de novas sessões agora
+persistem também refresh vigente, sem alterar política. SQL282/1489, HTTP/token/
+borda190/742, revisão delta limpa. Consumidor Members NÃO ativado; depende de
+AuthSHA implantado e janela até commit. Reviews039/002/P102/P103 ainda abertas.
+Tipos e implantação deste produtor pendentes. e194 SQL/interfaces passaram;
+aprendizagem falhou em2fixtures agora corrigidas (IDsstring/índiceobrigatório),
+interfaces tipos passaram. Morada7ab6 integrado sem conflitos. WIPlearning intacto.
+Direção perguntou por paralelo: P105 recomendada com escopo comercial/contratos
+reais e coordenação de Members/Auth/Gateway; não atribuída automaticamente nem
+aceita antecipadamente. Foco principal continua fechar P102, revisar/integrarP103.
+
 **01/12 — Gestão de responsáveis: navegador remoto aprovado; revisão P1-03 avançou.**
 02a interfaces46719336418/SQL46719336275 success: componentes reais em5larguras, criação/entrega
 perdida/reemissão, segredo no fragmento, prévia/aceite/retirada repetíveis, cadastro

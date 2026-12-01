@@ -15,7 +15,7 @@ import {
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
-import { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'
+import { InMemoryLearningPreferencesRepository } from '../fakes/learning-preferences-in-memory'
 
 const pro = (files: Record<string, string>) => ({
   kind: 'pro',
@@ -82,7 +82,7 @@ test.each([
     new PlatformActionService(
       new InMemoryAvatarRepository(),
       new InMemoryRoomRepository(),
-      new InMemoryProfilePreferencesRepository(),
+      new InMemoryLearningPreferencesRepository(),
     ),
     new InMemoryCertificateRepository(),
     undefined,

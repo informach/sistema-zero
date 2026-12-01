@@ -11,6 +11,7 @@ import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-ro
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { familyIdentityGatewayRoutes } from './src/infrastructure/config/family-identity-routes'
+import { familyOrderGatewayRoutes } from './src/infrastructure/config/family-order-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
@@ -1676,6 +1677,7 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
     ...familyPricingGatewayRoutes(catalogInternalTransforms),
+    ...familyOrderGatewayRoutes(membersInternalTransforms),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),

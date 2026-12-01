@@ -36,6 +36,7 @@ import type { ReadConversationDeliveryLifecycleService } from '../../application
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
+import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { ReadStaffRecipientDirectoryService } from '../../application/internal/read-staff-recipient-directory.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
@@ -87,6 +88,7 @@ import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { staffRoutes } from './routes/staff.routes'
+import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from './routes/staff-conversation-authority.routes'
 import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-directory.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
@@ -95,6 +97,7 @@ export interface HttpDeps {
   familyManagement?: { guardians: GuardianService; invitations: GuardianInvitationService }
   learnerStorage?: ReadLearnerStorageService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
+  staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
@@ -364,6 +367,14 @@ export function createServer(deps: HttpDeps) {
       deps.historyIdentityInspection
         ? historyIdentityInspectionRoutes({
             service: deps.historyIdentityInspection,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.staffAccessRightsAuthority
+        ? staffAccessRightsAuthorityRoutes({
+            service: deps.staffAccessRightsAuthority,
             internalToken: deps.env.AUTH_INTERNAL_TOKEN,
           })
         : new Elysia(),

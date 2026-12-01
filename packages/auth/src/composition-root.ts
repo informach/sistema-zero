@@ -36,6 +36,7 @@ import { ReadConversationDeliveryLifecycleService } from './application/internal
 import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
+import { ReadStaffAccessRightsAuthorityService } from './application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
 import { ReadStaffRecipientDirectoryService } from './application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
@@ -109,6 +110,7 @@ import { DrizzleProfileAdultNoticeRepository } from './infrastructure/persistenc
 import { DrizzleProfileCohortRepository } from './infrastructure/persistence/drizzle/profile-cohort.repository'
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
+import { DrizzleStaffAccessRightsAuthorityRepository } from './infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/persistence/drizzle/staff-conversation-authority.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from './infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
@@ -516,6 +518,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     learnerStorage: new ReadLearnerStorageService(
       new DrizzleLearnerStorageRepository(db, () => new Date()),
+    ),
+    staffAccessRightsAuthority: new ReadStaffAccessRightsAuthorityService(
+      new DrizzleStaffAccessRightsAuthorityRepository(db, () => new Date()),
     ),
     staffConversationAuthority: new ReadStaffConversationAuthorityService(
       new DrizzleStaffConversationAuthorityRepository(db, () => new Date()),

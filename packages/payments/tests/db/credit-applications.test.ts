@@ -1,0 +1,128 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import path from 'node:path'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { DrizzleCreditApplicationRepository } from '../../src/infrastructure/persistence/drizzle/credit-application.repository'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
+import { prepareTestDatabase } from './test-database'
+
+const databaseUrl = await prepareTestDatabase('sistemazero_credit_applications_test')
+const now = new Date('2026-12-01T12:00:00.000Z')
+
+/**
+ * Recusa de uma promessa do banco. No Bun 1.3.11, `expect(promessa).rejects` sobre uma
+ * transação do Drizzle/postgres-js deixa a transação parada depois do BEGIN.
+ */
+async function failure(promise: Promise<unknown>) {
+  return promise.then(
+    () => null,
+    (error: unknown) => (error instanceof Error ? error.message : String(error)),
+  )
+}
+
+describe.skipIf(!databaseUrl)('P1-05: aplicação de crédito no PostgreSQL real', () => {
+  let connection: DbConnection
+  let credits: DrizzleCreditApplicationRepository
+  const consumer = 'funnel-p105'
+
+  beforeAll(async () => {
+    connection = createDbConnection(databaseUrl as string, { max: 6 })
+    await migrate(connection.db, {
+      migrationsFolder: path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations',
+      ),
+      migrationsTable: 'payments_migrations',
+      migrationsSchema: 'drizzle',
+    })
+    credits = new DrizzleCreditApplicationRepository(connection.db)
+  }, 60_000)
+
+  afterAll(async () => {
+    await connection?.close()
+  }, 30_000)
+
+  test('reserva idempotente, aplicação grava o razão e o saldo cai uma vez', async () => {
+    const accountId = randomUUID()
+    await credits.issue(
+      { consumerId: consumer, accountId, amountCents: 30000, reference: 'p1-07:origem-1' },
+      now,
+    )
+    // Emissão repetida com a mesma referência não duplica saldo.
+    await credits.issue(
+      { consumerId: consumer, accountId, amountCents: 30000, reference: 'p1-07:origem-1' },
+      now,
+    )
+    expect(await credits.balance(consumer, accountId)).toBe(30000)
+    const command = {
+      operationId: randomUUID(),
+      accountId,
+      orderId: randomUUID(),
+      amountCents: 19900,
+    }
+    const first = await credits.reserve(consumer, command, now)
+    expect(first.availableCents).toBe(10100)
+    expect(await credits.reserve(consumer, command, now)).toEqual(first)
+    expect(await failure(credits.reserve(consumer, { ...command, amountCents: 100 }, now))).toBe(
+      'Esta operação já foi usada com outro pedido.',
+    )
+    const applied = await credits.transition(consumer, first.application.id, 'applied', now)
+    expect(applied.application.state).toBe('applied')
+    expect(applied.availableCents).toBe(10100)
+    expect(
+      (await credits.transition(consumer, first.application.id, 'applied', now)).application.state,
+    ).toBe('applied')
+    expect(await failure(credits.transition(consumer, first.application.id, 'released', now))).toBe(
+      'Crédito já aplicado não volta por liberação; o estorno é da P1-07.',
+    )
+    expect(await credits.balance(consumer, accountId)).toBe(10100)
+  }, 30_000)
+
+  test('corrida pela última unidade de saldo: só uma reserva passa', async () => {
+    const accountId = randomUUID()
+    await credits.issue(
+      { consumerId: consumer, accountId, amountCents: 19900, reference: 'p1-07:origem-2' },
+      now,
+    )
+    const attempts = await Promise.all(
+      [0, 1, 2].map(() =>
+        failure(
+          credits.reserve(
+            consumer,
+            { operationId: randomUUID(), accountId, orderId: randomUUID(), amountCents: 19900 },
+            now,
+          ),
+        ),
+      ),
+    )
+    expect(attempts.filter((result) => result === null)).toHaveLength(1)
+    expect(
+      attempts.filter((result) => result === 'Crédito insuficiente para este pedido.'),
+    ).toHaveLength(2)
+  }, 30_000)
+
+  test('liberar devolve o saldo; outro consumidor não enxerga a conta', async () => {
+    const accountId = randomUUID()
+    await credits.issue(
+      { consumerId: consumer, accountId, amountCents: 5000, reference: 'p1-07:origem-3' },
+      now,
+    )
+    const reserved = await credits.reserve(
+      consumer,
+      { operationId: randomUUID(), accountId, orderId: randomUUID(), amountCents: 5000 },
+      now,
+    )
+    expect(await credits.balance(consumer, accountId)).toBe(0)
+    await credits.transition(consumer, reserved.application.id, 'released', now)
+    expect(await credits.balance(consumer, accountId)).toBe(5000)
+    expect(await credits.balance('outro-consumidor', accountId)).toBe(0)
+    expect(
+      await failure(
+        credits.transition('outro-consumidor', reserved.application.id, 'applied', now),
+      ),
+    ).toBe('Aplicação de crédito não encontrada.')
+  }, 30_000)
+})

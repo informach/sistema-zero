@@ -18,6 +18,7 @@ import type {
   WorkStartRow,
 } from '../../../domain/ports/access-rights-operations.port'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
+import { withAccessRightsAdminContext } from './access-rights-admin-context'
 import { finish, lockAccessOperations, lockSource, replay } from './access-source-ledger'
 import type { Database } from './db'
 import {
@@ -40,93 +41,103 @@ const iso = (value: Date | null | undefined) => value?.toISOString() ?? null
 
 /** Operação da equipe, continuidade, sombra e inventário. Sem leitura de outro schema. */
 export class DrizzleAccessRightsOperationsRepository implements AccessRightsOperations {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
 
   async grantManual(command: ManualGrantCommand, now: Date) {
     const sourceId = stableAccessId('manual-source', command.operationId)
     const grantId = stableAccessId('manual-grant', command.operationId)
     const conflict = () =>
       new EntitlementConflictError('Esta operação já foi usada com outro comando.')
-    return this.db.transaction(async (tx) => {
-      await lockAccessOperations(tx, [command.operationId])
-      await lockSource(tx, { kind: 'manual', id: sourceId })
-      // Retry da mesma operação (resposta perdida): o início gravado vale, não o relógio de agora.
-      const [existing] = await tx
-        .select()
-        .from(accessManualSources)
-        .where(eq(accessManualSources.sourceId, sourceId))
-      if (existing) {
-        const [stored] = await tx.select().from(accessGrants).where(eq(accessGrants.id, grantId))
+    return withAccessRightsAdminContext(
+      this.db,
+      command.authorization,
+      command.actorUserId,
+      'grant_manual',
+      this.clock,
+      async (tx) => {
+        await lockAccessOperations(tx, [command.operationId])
+        await lockSource(tx, { kind: 'manual', id: sourceId })
+        // Retry da mesma operação (resposta perdida): o início gravado vale, não o relógio de agora.
+        const [existing] = await tx
+          .select()
+          .from(accessManualSources)
+          .where(eq(accessManualSources.sourceId, sourceId))
+        if (existing) {
+          const [stored] = await tx.select().from(accessGrants).where(eq(accessGrants.id, grantId))
+          if (
+            !stored ||
+            existing.profileId !== command.profileId ||
+            existing.createdBy !== command.actorUserId ||
+            existing.reason !== command.reason ||
+            JSON.stringify(stored.resource) !== JSON.stringify(command.resource) ||
+            JSON.stringify(stored.actions) !== JSON.stringify(command.actions) ||
+            (stored.endsAt?.getTime() ?? null) !== (command.endsAt?.getTime() ?? null)
+          )
+            throw conflict()
+          return { operationId: command.operationId, version: 1, sourceId, grantId }
+        }
+        // Historical ACK is independent of the current clock. A new command still
+        // requires a future, bounded period, under the same source lock as INSERT.
+        const oneYear = new Date(now)
+        oneYear.setUTCFullYear(oneYear.getUTCFullYear() + 1)
         if (
-          !stored ||
-          existing.profileId !== command.profileId ||
-          existing.createdBy !== command.actorUserId ||
-          existing.reason !== command.reason ||
-          JSON.stringify(stored.resource) !== JSON.stringify(command.resource) ||
-          JSON.stringify(stored.actions) !== JSON.stringify(command.actions) ||
-          (stored.endsAt?.getTime() ?? null) !== (command.endsAt?.getTime() ?? null)
+          !command.endsAt ||
+          command.endsAt.getTime() <= now.getTime() ||
+          command.endsAt.getTime() > oneYear.getTime()
+        )
+          throw new ValidationError('O prazo da concessão manual deve terminar em até um ano.')
+        const receipt = await applyAccessSourceInTransaction(
+          tx,
+          {
+            operationId: command.operationId,
+            expectedVersion: 0,
+            source: { kind: 'manual', id: sourceId, version: 1 },
+            beneficiary: { kind: 'profile', profileId: command.profileId },
+            profileCapacity: null,
+            state: 'confirmed',
+            grants: [
+              AccessGrantSchema.parse({
+                id: grantId,
+                beneficiary: { kind: 'profile', profileId: command.profileId },
+                source: { kind: 'manual', id: sourceId, version: 1 },
+                resource: command.resource,
+                actions: [...command.actions],
+                startsAt: command.startsAt.toISOString(),
+                endsAt: iso(command.endsAt),
+                policyVersion: MANUAL_ACCESS_POLICY,
+                status: 'active',
+              }),
+            ],
+          },
+          now,
+        )
+        await tx
+          .insert(accessManualSources)
+          .values({
+            sourceId,
+            profileId: command.profileId,
+            reason: command.reason,
+            createdBy: command.actorUserId,
+            createdAt: now,
+          })
+          .onConflictDoNothing()
+        const [row] = await tx
+          .select()
+          .from(accessManualSources)
+          .where(eq(accessManualSources.sourceId, sourceId))
+        if (
+          !row ||
+          row.profileId !== command.profileId ||
+          row.createdBy !== command.actorUserId ||
+          row.reason !== command.reason
         )
           throw conflict()
-        return { operationId: command.operationId, version: 1, sourceId, grantId }
-      }
-      // Historical ACK is independent of the current clock. A new command still
-      // requires a future, bounded period, under the same source lock as INSERT.
-      const oneYear = new Date(now)
-      oneYear.setUTCFullYear(oneYear.getUTCFullYear() + 1)
-      if (
-        !command.endsAt ||
-        command.endsAt.getTime() <= now.getTime() ||
-        command.endsAt.getTime() > oneYear.getTime()
-      )
-        throw new ValidationError('O prazo da concessão manual deve terminar em até um ano.')
-      const receipt = await applyAccessSourceInTransaction(
-        tx,
-        {
-          operationId: command.operationId,
-          expectedVersion: 0,
-          source: { kind: 'manual', id: sourceId, version: 1 },
-          beneficiary: { kind: 'profile', profileId: command.profileId },
-          profileCapacity: null,
-          state: 'confirmed',
-          grants: [
-            AccessGrantSchema.parse({
-              id: grantId,
-              beneficiary: { kind: 'profile', profileId: command.profileId },
-              source: { kind: 'manual', id: sourceId, version: 1 },
-              resource: command.resource,
-              actions: [...command.actions],
-              startsAt: command.startsAt.toISOString(),
-              endsAt: iso(command.endsAt),
-              policyVersion: MANUAL_ACCESS_POLICY,
-              status: 'active',
-            }),
-          ],
-        },
-        now,
-      )
-      await tx
-        .insert(accessManualSources)
-        .values({
-          sourceId,
-          profileId: command.profileId,
-          reason: command.reason,
-          createdBy: command.actorUserId,
-          createdAt: now,
-        })
-        .onConflictDoNothing()
-      const [row] = await tx
-        .select()
-        .from(accessManualSources)
-        .where(eq(accessManualSources.sourceId, sourceId))
-      if (
-        !row ||
-        row.profileId !== command.profileId ||
-        row.createdBy !== command.actorUserId ||
-        row.reason !== command.reason
-      )
-        throw conflict()
-      return { ...receipt, sourceId, grantId }
-    })
+        return { ...receipt, sourceId, grantId }
+      },
+    )
   }
 
   async revokeManual(command: ManualRevokeCommand, now: Date) {
@@ -141,63 +152,70 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           cause: command.cause,
         }),
       )
-    return this.db.transaction(async (tx) => {
-      await lockAccessOperations(tx, [command.operationId, sourceOperationId])
-      const prior = await replay(tx, command.operationId, hash)
-      if (prior) return prior
-      await lockSource(tx, { kind: 'manual', id: command.sourceId })
-      const [manual] = await tx
-        .select()
-        .from(accessManualSources)
-        .where(eq(accessManualSources.sourceId, command.sourceId))
-        .for('update')
-      if (!manual) throw new ContentNotFoundError('Concessão manual não encontrada.')
-      const [source] = await tx
-        .select()
-        .from(accessGrantSources)
-        .where(
-          and(eq(accessGrantSources.kind, 'manual'), eq(accessGrantSources.id, command.sourceId)),
-        )
-      if (!source) throw new ContentNotFoundError('Concessão manual não encontrada.')
-      if (manual.revokedAt) {
-        const [ending] = await tx
-          .select({ cause: accessSourceEndings.cause })
-          .from(accessSourceEndings)
+    return withAccessRightsAdminContext(
+      this.db,
+      command.authorization,
+      command.actorUserId,
+      'revoke_manual',
+      this.clock,
+      async (tx) => {
+        await lockAccessOperations(tx, [command.operationId, sourceOperationId])
+        const prior = await replay(tx, command.operationId, hash)
+        if (prior) return prior
+        await lockSource(tx, { kind: 'manual', id: command.sourceId })
+        const [manual] = await tx
+          .select()
+          .from(accessManualSources)
+          .where(eq(accessManualSources.sourceId, command.sourceId))
+          .for('update')
+        if (!manual) throw new ContentNotFoundError('Concessão manual não encontrada.')
+        const [source] = await tx
+          .select()
+          .from(accessGrantSources)
           .where(
-            and(
-              eq(accessSourceEndings.sourceKind, 'manual'),
-              eq(accessSourceEndings.sourceId, command.sourceId),
-            ),
+            and(eq(accessGrantSources.kind, 'manual'), eq(accessGrantSources.id, command.sourceId)),
           )
-        if (
-          manual.revokedBy === command.actorUserId &&
-          manual.revokeReason === command.reason &&
-          ending?.cause === command.cause
+        if (!source) throw new ContentNotFoundError('Concessão manual não encontrada.')
+        if (manual.revokedAt) {
+          const [ending] = await tx
+            .select({ cause: accessSourceEndings.cause })
+            .from(accessSourceEndings)
+            .where(
+              and(
+                eq(accessSourceEndings.sourceKind, 'manual'),
+                eq(accessSourceEndings.sourceId, command.sourceId),
+              ),
+            )
+          if (
+            manual.revokedBy === command.actorUserId &&
+            manual.revokeReason === command.reason &&
+            ending?.cause === command.cause
+          )
+            return finish(tx, command.operationId, hash, source.version, now)
+          if (!(ending?.cause === 'commercial_end' && command.cause === 'security_revoked'))
+            throw new EntitlementConflictError('Esta concessão já foi revogada.')
+        }
+        const receipt = await applyAccessSourceInTransaction(
+          tx,
+          {
+            operationId: sourceOperationId,
+            expectedVersion: source.version,
+            source: { kind: 'manual', id: command.sourceId, version: source.version + 1 },
+            beneficiary: { kind: 'profile', profileId: manual.profileId },
+            profileCapacity: null,
+            state: 'revoked',
+            endCause: command.cause,
+            grants: [],
+          },
+          now,
         )
-          return finish(tx, command.operationId, hash, source.version, now)
-        if (!(ending?.cause === 'commercial_end' && command.cause === 'security_revoked'))
-          throw new EntitlementConflictError('Esta concessão já foi revogada.')
-      }
-      const receipt = await applyAccessSourceInTransaction(
-        tx,
-        {
-          operationId: sourceOperationId,
-          expectedVersion: source.version,
-          source: { kind: 'manual', id: command.sourceId, version: source.version + 1 },
-          beneficiary: { kind: 'profile', profileId: manual.profileId },
-          profileCapacity: null,
-          state: 'revoked',
-          endCause: command.cause,
-          grants: [],
-        },
-        now,
-      )
-      await tx
-        .update(accessManualSources)
-        .set({ revokedAt: now, revokedBy: command.actorUserId, revokeReason: command.reason })
-        .where(eq(accessManualSources.sourceId, command.sourceId))
-      return finish(tx, command.operationId, hash, receipt.version, now)
-    })
+        await tx
+          .update(accessManualSources)
+          .set({ revokedAt: now, revokedBy: command.actorUserId, revokeReason: command.reason })
+          .where(eq(accessManualSources.sourceId, command.sourceId))
+        return finish(tx, command.operationId, hash, receipt.version, now)
+      },
+    )
   }
 
   /** Estado do perfil para a equipe: fontes, concessões, alocações, continuidade e decisões. */

@@ -43,6 +43,8 @@ export interface AuthTokens {
 }
 
 export interface IssueContext {
+  /** Only when reissuing an access token for an already identified regular refresh family. */
+  regularSessionId?: string
   kids?: KidsSessionClaim
   /** Deadline absoluto das sessões Kids; renovar o refresh não renova a autorização. */
   familyExpiresAt?: Date
@@ -123,6 +125,7 @@ export class AuthTokenService {
           profile ? { id: profile.profileId, kind: 'profile' } : { id: user.id, kind: 'account' },
         )
     const issued = await this.tokenIssuer.issueAccessToken(user, {
+      regularSessionId: ctx.regularSessionId,
       kids: ctx.kids,
       act,
       institutions,
@@ -172,7 +175,10 @@ export class AuthTokenService {
     familyId: string,
     ctx: IssueContext,
   ): Promise<AuthTokens> {
-    const access = await this.issueAccessForUser(user, ctx)
+    const access = await this.issueAccessForUser(user, {
+      ...ctx,
+      regularSessionId: !ctx.kids && !ctx.impersonation && !ctx.profile ? familyId : undefined,
+    })
     const now = Date.now()
     const absoluteDeadline = ctx.familyExpiresAt ?? ctx.impersonation?.familyExpiresAt
     const familyExpiresAt = absoluteDeadline

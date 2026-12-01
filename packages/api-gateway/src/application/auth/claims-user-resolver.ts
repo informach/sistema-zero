@@ -1,5 +1,9 @@
 import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
-import { parseDesktopSessionClaim, parseKidsSessionClaim } from '@sistemazero/core/security'
+import {
+  parseDesktopSessionClaim,
+  parseKidsSessionClaim,
+  parseRegularSessionId,
+} from '@sistemazero/core/security'
 import type { AuthenticatedUser, UserResolver } from './authenticated-user'
 
 function str(value: unknown): string | undefined {
@@ -30,6 +34,13 @@ export function createClaimsUserResolver(): UserResolver {
       // aluno, faltar qualquer campo continua não resolvendo o usuário.
       const kids = parseKidsSessionClaim(claims.kids)
       const desktop = parseDesktopSessionClaim(claims.desktop)
+      const regularSessionId =
+        claims.kids === undefined &&
+        claims.desktop === undefined &&
+        claims.act === undefined &&
+        claims.pfl === undefined
+          ? parseRegularSessionId(claims.sid)
+          : null
       const student = kids?.kind === 'student'
       if (!id || !role || !status) return null
       if (!student && (!email || !firstName || !lastName)) return null
@@ -58,6 +69,7 @@ export function createClaimsUserResolver(): UserResolver {
       const institutions = parseInstitutionLinkClaims(claims.inst)
 
       const user: AuthenticatedUser = {
+        ...(regularSessionId ? { regularSessionId } : {}),
         ...(desktop ? { desktopDeviceId: desktop.deviceId } : {}),
         id,
         email: email ?? '',

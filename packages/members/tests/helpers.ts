@@ -182,6 +182,7 @@ export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 
 export function buildApp(
   opts: {
+    learnerStorageAuthority?: import('../src/domain/ports/learner-storage-authority.port').LearnerStorageAuthority
     guardianAuthority?: import('../src/domain/ports/guardian-authorization.port').GuardianAuthorizationAuthority
     authGateway?: import('../src/domain/ports/auth-gateway.port').AuthGateway
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
@@ -460,7 +461,14 @@ export function buildApp(
 
   const learningRepository = new InMemoryLearningRepository()
   const studioBindings = new InMemoryStudioLessonBindingRepository()
-  const preferencesRepository = new InMemoryProfilePreferencesRepository()
+  const preferencesRepository = new InMemoryLearningPreferencesRepository()
+  const learner = new ResolveLearnerExecutionService(
+    opts.learnerStorageAuthority ?? {
+      async read(actor) {
+        return { state: 'denied', actor }
+      },
+    },
+  )
   const sectionProgression = new SectionProgressionService(
     learningRepository,
     progress,
@@ -590,7 +598,10 @@ export function buildApp(
         galleryCopies,
         opts.pintaLessonSource ?? new PintaLessonSourceService(),
       ),
-      preferences: new ProfilePreferencesService(preferencesRepository, clock),
+      preferences: new LearningPreferencesService(preferencesRepository),
+      learner,
+      clock,
+
       learning,
       imports: new LearningImportService(drafts, courses),
       drafts,
@@ -1545,6 +1556,7 @@ export function signedWebhookHeaders(
 
 import { GalleryDeliveryService } from '../src/application/learning/gallery-delivery.service'
 import { PlatformActionService } from '../src/application/learning/platform-action.service'
-import { ProfilePreferencesService } from '../src/application/profile-preferences/profile-preferences.service'
+import { ResolveLearnerExecutionService } from '../src/application/learning/resolve-learner-execution.service'
+import { LearningPreferencesService } from '../src/application/profile-preferences/learning-preferences.service'
 import { InMemoryGalleryCopyRepository } from './fakes/gallery-copy'
-import { InMemoryProfilePreferencesRepository } from './fakes/profile-preferences-in-memory'
+import { InMemoryLearningPreferencesRepository } from './fakes/learning-preferences-in-memory'

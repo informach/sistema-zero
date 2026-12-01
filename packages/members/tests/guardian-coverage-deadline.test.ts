@@ -50,19 +50,19 @@ function setup(delays: number[], ends: (number | null)[] = []) {
       clock: () => new Date(now),
       logger: createLogger({ level: 'error' }),
     })
-  const profileIdAt = (index: number) => {
-    const id = ids[index]
-    if (!id) throw new Error(`Perfil de teste ausente no índice ${index}`)
-    return id
+  const id = (index: number) => {
+    const value = ids[index]
+    if (!value) throw new Error('Perfil de teste ausente')
+    return value
   }
-  return { actor, ids, service, profileIdAt }
+  return { actor, ids, id, service }
 }
 
 test('cobertura não revela concessões depois de vencer o prazo parental durante a leitura', async () => {
   const f = setup([2000])
   expect(
     await f.service.coverage({ actor: f.actor, profileIds: f.ids, resource, action: 'read' }),
-  ).toEqual({ profiles: [{ profileId: f.profileIdAt(0), state: 'unavailable' }] })
+  ).toEqual({ profiles: [{ profileId: f.id(0), state: 'unavailable' }] })
 })
 
 test('fim do lote revalida os prazos dos perfis anteriores sem apagar a resposta atual válida', async () => {
@@ -73,9 +73,9 @@ test('fim do lote revalida os prazos dos perfis anteriores sem apagar a resposta
     resource,
     action: 'read',
   })
-  expect(result.profiles[0]).toEqual({ profileId: f.profileIdAt(0), state: 'unavailable' })
+  expect(result.profiles[0]).toEqual({ profileId: f.id(0), state: 'unavailable' })
   expect(result.profiles[1]).toMatchObject({
-    profileId: f.profileIdAt(1),
+    profileId: f.id(1),
     state: 'covered',
     validUntil: new Date(start + 3500).toISOString(),
   })
@@ -103,6 +103,6 @@ test('fim do lote também recusa a licença que venceu antes da autorização pa
     resource,
     action: 'read',
   })
-  expect(result.profiles[0]).toEqual({ profileId: f.profileIdAt(0), state: 'unavailable' })
-  expect(result.profiles[1]).toMatchObject({ profileId: f.profileIdAt(1), state: 'covered' })
+  expect(result.profiles[0]).toEqual({ profileId: f.id(0), state: 'unavailable' })
+  expect(result.profiles[1]).toMatchObject({ profileId: f.id(1), state: 'covered' })
 })

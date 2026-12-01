@@ -84,6 +84,9 @@ function learner(profileId: string): VerifiedActor {
   }
 }
 
+/** Auth contract double for Members SQL only; real own-session proofs live in Auth SQL. */
+const teamActor = (userId: string) => ({ userId, sessionId: randomUUID() })
+
 function grant(
   source: AccessSourceCommand['source'],
   beneficiary: AccessSourceCommand['beneficiary'],
@@ -141,7 +144,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     database = await openAccessRightsDatabase()
     const db = database.connection.db
     rights = new DrizzleAccessRightsRepository(db)
-    operations = new DrizzleAccessRightsOperationsRepository(db)
+    operations = new DrizzleAccessRightsOperationsRepository(db, clock)
     ownership = new DrizzleWorkOwnership(db)
     decisions = new AccessDecisionService({
       identity: identityDouble(),
@@ -159,7 +162,22 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     })
     continuity = new WorkContinuityService({ rights, operations, ownership, clock, logger })
     works = new WorkAccessResolver({ decisions, ownership })
-    ops = new AccessOperationsService({ operations, rights, clock, logger })
+    ops = new AccessOperationsService({
+      operations,
+      rights,
+      clock,
+      logger,
+      admin: {
+        read: async (request) => ({
+          state: 'resolved',
+          request,
+          role: 'admin',
+          userVersion: 1,
+          checkedAt: clock().toISOString(),
+          validUntil: new Date(clockNow.getTime() + 2000).toISOString(),
+        }),
+      },
+    })
   }, 120_000)
 
   afterAll(async () => {
@@ -364,7 +382,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     )
     at(new Date(R.getTime() + 60_000))
     expect(await continuity.runCycle()).toBe(1)
-    const state = await ops.profileState(profileId)
+    const state = await operations.profileState(profileId)
     expect(state.works[0]?.continuity[0]).toMatchObject({ cause: 'commercial_end' })
     expect(state.works[0]?.continuity[0]?.coveredUntil).toBe(R.toISOString())
     at(new Date(R.getTime() + 30 * DAY - 1))
@@ -404,7 +422,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     )
     at(new Date(late.getTime() + 60_000))
     expect(await continuity.runCycle()).toBe(1)
-    const state = await ops.profileState(profileId)
+    const state = await operations.profileState(profileId)
     expect(state.works[0]?.continuity[0]).toMatchObject({ cause: 'period_ended' })
     expect(state.works[0]?.continuity[0]?.coveredUntil).toBe(T1.toISOString())
   }, 30_000)
@@ -422,17 +440,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
       endsAt: T1.toISOString(),
       reason: 'Homologação do Estúdio livre',
     }
-    const granted = await ops.grantManual(actorUserId, input)
+    const granted = await ops.grantManual(teamActor(actorUserId), input)
     // Retry depois de resposta perdida, com o relógio já adiante: o mesmo recibo, sem conflito.
     at(new Date(T0.getTime() + 5_000))
-    expect(await ops.grantManual(actorUserId, input)).toEqual(granted)
+    expect(await ops.grantManual(teamActor(actorUserId), input)).toEqual(granted)
     at(T0)
-    expect(await failure(ops.grantManual(actorUserId, { ...input, reason: 'Outro motivo' }))).toBe(
-      'Esta operação já foi usada com outro comando.',
-    )
+    expect(
+      await failure(ops.grantManual(teamActor(actorUserId), { ...input, reason: 'Outro motivo' })),
+    ).toBe('Esta operação já foi usada com outro comando.')
     expect(
       await failure(
-        ops.grantManual(actorUserId, {
+        ops.grantManual(teamActor(actorUserId), {
           ...input,
           operationId: randomUUID(),
           endsAt: new Date(T0.getTime() + 400 * DAY).toISOString(),
@@ -447,19 +465,19 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
       reason: 'Fim da homologação',
       cause: 'commercial_end' as const,
     }
-    await ops.revokeManual(actorUserId, granted.sourceId, revoke)
-    expect(await ops.revokeManual(actorUserId, granted.sourceId, revoke)).toMatchObject({
+    await ops.revokeManual(teamActor(actorUserId), granted.sourceId, revoke)
+    expect(await ops.revokeManual(teamActor(actorUserId), granted.sourceId, revoke)).toMatchObject({
       operationId: revoke.operationId,
     })
     expect(
       await failure(
-        ops.revokeManual(actorUserId, granted.sourceId, { ...revoke, reason: 'Outro' }),
+        ops.revokeManual(teamActor(actorUserId), granted.sourceId, { ...revoke, reason: 'Outro' }),
       ),
     ).toBe('Esta operação já foi usada com outro comando.')
     // Mudar a causa exige uma nova operação, nunca reutilizar a anterior.
     expect(
       await failure(
-        ops.revokeManual(actorUserId, granted.sourceId, {
+        ops.revokeManual(teamActor(actorUserId), granted.sourceId, {
           ...revoke,
           cause: 'security_revoked',
         }),
@@ -481,7 +499,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     // Segurança: revogar não abre 30/90 automaticamente.
     at(T0)
     const other = randomUUID()
-    const secure = await ops.grantManual(actorUserId, {
+    const secure = await ops.grantManual(teamActor(actorUserId), {
       ...input,
       operationId: randomUUID(),
       profileId: other,
@@ -489,7 +507,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     const otherWork = await creation(other)
     await continuity.recordStart({ profileId: other, work: otherWork, licensedResource: studio })
     at(new Date(T0.getTime() + DAY))
-    await ops.revokeManual(actorUserId, secure.sourceId, {
+    await ops.revokeManual(teamActor(actorUserId), secure.sourceId, {
       operationId: randomUUID(),
       reason: 'Conta comprometida',
       cause: 'security_revoked',
@@ -497,7 +515,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     at(new Date(clockNow.getTime() + 60_000))
     expect(await continuity.runCycle()).toBe(1)
     expect((await works.decide(learner(other), other, otherWork, 'read')).status).toBe('denied')
-    const state = await ops.profileState(other)
+    const state = await operations.profileState(other)
     expect(state.works[0]?.continuity[0]).toMatchObject({
       cause: 'security_revoked',
       issuedGrantIds: [],
@@ -533,7 +551,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     await rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, released)
     at(new Date(released.getTime() + DAY))
     expect(await continuity.runCycle()).toBe(1)
-    const state = await ops.profileState(profileId)
+    const state = await operations.profileState(profileId)
     expect(state.works[0]?.continuity[0]?.coveredUntil).toBe(released.toISOString())
     at(new Date(released.getTime() + 30 * DAY - 1))
     expect((await works.decide(learner(profileId), profileId, work, 'edit')).status).toBe('allowed')
@@ -551,7 +569,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     )
     at(new Date(releasedAgain.getTime() + DAY))
     expect(await continuity.runCycle()).toBe(1)
-    const after = await ops.profileState(profileId)
+    const after = await operations.profileState(profileId)
     expect(after.works[0]?.continuity.map((item) => item.coveredUntil).sort()).toEqual(
       [released.toISOString(), releasedAgain.toISOString()].sort(),
     )
@@ -594,13 +612,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     })
     shadow.observeTools(profileId, { 'estudio-completo': true, pinta: false, curso: true })
     for (let attempt = 0; attempt < 50; attempt += 1) {
-      const summary = (await ops.shadowSummary(7)) as {
+      const summary = (await ops.shadowSummary(teamActor(randomUUID()), 7)) as {
         counts: { outcome: string; total: number }[]
       }
       if (summary.counts.reduce((sum, row) => sum + row.total, 0) >= 2) break
       await Bun.sleep(20)
     }
-    const summary = (await ops.shadowSummary(7)) as { counts: { outcome: string; total: number }[] }
+    const summary = (await ops.shadowSummary(teamActor(randomUUID()), 7)) as {
+      counts: { outcome: string; total: number }[]
+    }
     expect(Object.fromEntries(summary.counts.map((row) => [row.outcome, row.total]))).toEqual({
       legacy_only: 1,
       agree_denied: 1,
@@ -637,7 +657,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
         idempotencyKey: randomUUID(),
       },
     ] as never)
-    const inventory = await ops.legacyInventory()
+    const inventory = await ops.legacyInventory(teamActor(randomUUID()))
     expect(inventory.totals.kids_journey.rights).toBeGreaterThanOrEqual(1)
     expect(inventory.totals.institution_origin.rights).toBeGreaterThanOrEqual(1)
   }, 30_000)
@@ -772,7 +792,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     const profileId = randomUUID(),
       actor = randomUUID(),
       work = await creation(profileId),
-      granted = await ops.grantManual(actor, {
+      granted = await ops.grantManual(teamActor(actor), {
         operationId: randomUUID(),
         profileId,
         resource: studio,
@@ -792,18 +812,21 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
       }
     await continuity.recordStart({ profileId, work, licensedResource: studio })
     at(new Date(T0.getTime() + DAY))
-    const first = await ops.revokeManual(actor, granted.sourceId, commercial)
+    const first = await ops.revokeManual(teamActor(actor), granted.sourceId, commercial)
     await continuity.runCycle()
     expect(await decide(profileId, work, 'edit')).toMatchObject({ status: 'allowed' })
     at(new Date(T0.getTime() + 2 * DAY))
-    const second = await ops.revokeManual(actor, granted.sourceId, security)
+    const second = await ops.revokeManual(teamActor(actor), granted.sourceId, security)
     expect(second.version).toBe(first.version + 1)
     expect(await decide(profileId, work, 'edit')).toMatchObject({ status: 'denied' })
-    expect(await ops.revokeManual(actor, granted.sourceId, commercial)).toEqual(first)
-    expect(await ops.revokeManual(actor, granted.sourceId, security)).toEqual(second)
+    expect(await ops.revokeManual(teamActor(actor), granted.sourceId, commercial)).toEqual(first)
+    expect(await ops.revokeManual(teamActor(actor), granted.sourceId, security)).toEqual(second)
     expect(
       await failure(
-        ops.revokeManual(actor, granted.sourceId, { ...security, reason: 'Outro comando' }),
+        ops.revokeManual(teamActor(actor), granted.sourceId, {
+          ...security,
+          reason: 'Outro comando',
+        }),
       ),
     ).toContain('outro comando')
     expect(
@@ -823,14 +846,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
         endsAt: T1.toISOString(),
         reason: 'Concessão de teste',
       }
-    const first = await ops.grantManual(actor, input)
+    const first = await ops.grantManual(teamActor(actor), input)
     at(new Date(T1.getTime() + DAY))
-    expect(await ops.grantManual(actor, input)).toEqual(first)
+    expect(await ops.grantManual(teamActor(actor), input)).toEqual(first)
     expect(
-      await failure(ops.grantManual(actor, { ...input, reason: 'Comando diferente' })),
+      await failure(ops.grantManual(teamActor(actor), { ...input, reason: 'Comando diferente' })),
     ).toContain('outro comando')
     expect(
-      await failure(ops.grantManual(actor, { ...input, operationId: randomUUID() })),
+      await failure(ops.grantManual(teamActor(actor), { ...input, operationId: randomUUID() })),
     ).toContain('até um ano')
   }, 30_000)
 
@@ -858,7 +881,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
       action: 'execute',
     })
     expect(decision).toEqual({ status: 'denied', reason: 'admission_pending' })
-    const state = await ops.profileState(profileId)
+    const state = await operations.profileState(profileId)
     expect(state.decisions[0]?.decision).toEqual(decision)
   }, 30_000)
 
@@ -866,14 +889,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     const profileId = randomUUID(),
       source = profileSource(profileId, 'purchase', [studio], T1)
     await rights.applySource(source, T0)
-    const grant = source.grants[0]
-    if (!grant) throw new Error('Concessão obrigatória para a prova do CHECK de trabalho')
+    const firstGrant = source.grants[0]
+    if (!firstGrant) throw new Error('Concessão de teste ausente')
     for (const work of [{}, null, { kind: 'unknown' }]) {
       const denied = await failure(database.connection.sql`
         insert into members.access_work_starts
           (id,profile_id,work,licensed_resource,source_kind,source_id,first_grant_id,started_at,allowed_actions,created_at)
         values (${randomUUID()},${profileId},${JSON.stringify(work)}::jsonb,${JSON.stringify(studio)}::jsonb,
-          ${source.source.kind},${source.source.id},${grant.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
+          ${source.source.kind},${source.source.id},${firstGrant.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
       `)
       expect(denied).toContain('access_work_starts_work_check')
     }
@@ -882,7 +905,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
   test('CHECK de revogação manual recusa motivo SQL NULL', async () => {
     at(T0)
     const actor = randomUUID(),
-      granted = await ops.grantManual(actor, {
+      granted = await ops.grantManual(teamActor(actor), {
         operationId: randomUUID(),
         profileId: randomUUID(),
         resource: game,

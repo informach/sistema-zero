@@ -6,6 +6,7 @@ import {
 import type { FunnelRepo, Lead } from '../db/repo'
 import { json, jsonError } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'
+import type { FamilyOrderService } from './checkout-components'
 import { FulfillmentRetryError } from './fulfillment'
 import { GrantRetryError } from './members-grant'
 import { paymentApprovedAt } from './payment-approved-at'
@@ -34,6 +35,11 @@ export interface WebhookDeps {
     billingPeriod?: BillingPeriod,
   ) => Promise<void>
   log?: (msg: string, meta?: Record<string, unknown>) => void
+  /**
+   * P1-05: pedido familiar V2. Pagamento de um pedido confirma o financiamento dos componentes e
+   * abre a entrega; `not_order` segue o fluxo antigo de lead. Falha → 502 (o gateway reentrega).
+   */
+  familyOrders?: Pick<FamilyOrderService, 'handlePayment'>
 }
 
 /**
@@ -95,6 +101,28 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
       return jsonError('Conferência da renovação ausente.', 400, 'INVALID_CYCLE_PERIOD')
     if (typeof paymentId !== 'string' || !paymentId) {
       return jsonError('paymentId ausente.', 400, 'BAD_REQUEST')
+    }
+    if (deps.familyOrders) {
+      let handled: 'handled' | 'not_order'
+      try {
+        const paidAt = payload.data?.paidAt ? new Date(payload.data.paidAt) : new Date()
+        handled = await deps.familyOrders.handlePayment({
+          paymentId,
+          subscriptionId,
+          paidAt: Number.isFinite(paidAt.getTime()) ? paidAt : new Date(),
+          access,
+        })
+      } catch (error) {
+        deps.log?.('family_order.webhook_failed', {
+          paymentId,
+          message: error instanceof Error ? error.message : String(error),
+        })
+        return jsonError('Pedido familiar indisponível; reentregar.', 502, 'FAMILY_ORDER_RETRY')
+      }
+      if (handled === 'handled') {
+        if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, paymentId)
+        return json({ ok: true })
+      }
     }
     let lead = await deps.repo.findLeadByPayment(paymentId)
 
