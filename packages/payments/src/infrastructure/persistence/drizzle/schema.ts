@@ -868,7 +868,67 @@ export const subscriptionRecoveryAdmissions = paymentsSchema.table(
   ],
 )
 
+/**
+ * P1-05: aplicação mínima de crédito. O razão é append-only por conta do pagador; o saldo
+ * disponível = emitido − aplicado − reservado. Emitir crédito (troca de plano, estorno em
+ * crédito) é da P1-06/P1-07; aqui só reservar, aplicar e liberar, sem cobrança externa.
+ */
+export const creditLedgerEntries = paymentsSchema.table(
+  'credit_ledger_entries',
+  {
+    id: uuid('id').primaryKey(),
+    consumerId: text('consumer_id').notNull(),
+    accountId: uuid('account_id').notNull(),
+    kind: text('kind').$type<'issued' | 'applied' | 'reversed'>().notNull(),
+    amountCents: integer('amount_cents').notNull(),
+    applicationId: uuid('application_id'),
+    reference: text('reference').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('credit_ledger_kind_check', sql`${t.kind} in ('issued', 'applied', 'reversed')`),
+    check('credit_ledger_amount_check', sql`${t.amountCents} > 0`),
+    check(
+      'credit_ledger_application_check',
+      sql`(${t.kind} = 'issued') = (${t.applicationId} is null)`,
+    ),
+    uniqueIndex('credit_ledger_issue_reference_uq')
+      .on(t.consumerId, t.accountId, t.reference)
+      .where(sql`${t.kind} = 'issued'`),
+    uniqueIndex('credit_ledger_application_kind_uq')
+      .on(t.applicationId, t.kind)
+      .where(sql`${t.applicationId} is not null`),
+    index('credit_ledger_account_idx').on(t.consumerId, t.accountId),
+  ],
+)
+
+export const creditApplications = paymentsSchema.table(
+  'credit_applications',
+  {
+    id: uuid('id').primaryKey(),
+    consumerId: text('consumer_id').notNull(),
+    accountId: uuid('account_id').notNull(),
+    orderId: uuid('order_id').notNull(),
+    amountCents: integer('amount_cents').notNull(),
+    state: text('state').$type<'reserved' | 'applied' | 'released' | 'reversed'>().notNull(),
+    operationId: uuid('operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'credit_applications_state_check',
+      sql`${t.state} in ('reserved', 'applied', 'released', 'reversed')`,
+    ),
+    check('credit_applications_amount_check', sql`${t.amountCents} > 0`),
+    uniqueIndex('credit_applications_operation_uq').on(t.consumerId, t.operationId),
+    index('credit_applications_account_idx').on(t.consumerId, t.accountId, t.state),
+  ],
+)
+
 export const schema = {
+  creditLedgerEntries,
+  creditApplications,
   consumers,
   payments,
   subscriptions,
