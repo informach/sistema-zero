@@ -9,9 +9,14 @@ import {
   type FinancialCoverage,
   type FinancialCoverageWindow,
   isProviderFinancialCoverageReview,
-  mergeFinancialCoverageWindows,
   normalizeFinancialCaptures,
 } from './financial-coverage'
+import {
+  type LicensedCourseCaptureCoverage,
+  type LicensedCourseCoverageReview,
+  normalizeLicensedCourseCaptures,
+} from './licensed-course-coverage'
+import { scopeOwnedCapturePeriods } from './owned-capture-admin-periods'
 
 export type EntitlementFinancialCoverage =
   | {
@@ -33,7 +38,6 @@ export type EntitlementFinancialCoverage =
         | { kind: 'audit'; revision: number; actions: { id: string; payloadHash: string }[] }
     }
 
-type Era = { startsAt: number; endsAt: number }
 type ScopedCoverageInput = { scope: unknown; actions: readonly unknown[]; asOf: string }
 type CoverageInput = ScopedCoverageInput & { snapshot: unknown; terms: unknown }
 
@@ -54,6 +58,74 @@ export interface EntitlementAccessCoverage {
   /** Monetary review does not invalidate a separately proven manual extension. */
   financial: EntitlementFinancialCoverage
   administrative: EntitlementAdministrativeCoverage
+}
+
+export interface EntitlementLicensedCourseAccessCoverage {
+  licensed:
+    | Extract<EntitlementFinancialCoverage, { status: 'review' }>
+    | {
+        status: 'review'
+        reason: 'course-captures-unresolved' | 'course-access-policy-unavailable'
+      }
+    | {
+        status: 'resolved'
+        coverage: {
+          source: Readonly<FinancialCaptureCoverage['source']>
+          sourceVersion: number
+          windows: FinancialCoverageWindow[]
+          review: readonly Readonly<LicensedCourseCoverageReview>[]
+        }
+      }
+  administrative: EntitlementAdministrativeCoverage
+}
+
+/** Licensed course time and manual authority are independent from the raw cash used by hosting. */
+export function normalizeEntitlementLicensedCourseCoverage(
+  input: CoverageInput & { originalPolicy: unknown },
+): EntitlementLicensedCourseAccessCoverage {
+  return scopeLicensedCourseCaptures(
+    normalizeLicensedCourseCaptures(input.snapshot, input.terms, input.originalPolicy),
+    input,
+  )
+}
+
+export function scopeLicensedCourseCaptures(
+  course: LicensedCourseCaptureCoverage,
+  input: ScopedCoverageInput,
+): EntitlementLicensedCourseAccessCoverage {
+  const context = readCoverageContext(course, input)
+  if (context.status === 'review') return { licensed: context, administrative: context }
+  const administrative = administrativeCoverage(context.timeline)
+  if (
+    course.review.length &&
+    (course.periods.length === 0 ||
+      course.review.some(({ reason }) => !isProviderFinancialCoverageReview(reason)))
+  )
+    return {
+      licensed: {
+        status: 'review',
+        reason: course.review.some(({ reason }) => reason === 'COURSE_POLICY_UNAVAILABLE')
+          ? 'course-access-policy-unavailable'
+          : 'course-captures-unresolved',
+      },
+      administrative,
+    }
+  const periods = scopeOwnedCapturePeriods(course.periods, context.timeline)
+  return {
+    licensed:
+      periods.status === 'review'
+        ? periods
+        : {
+            status: 'resolved',
+            coverage: {
+              source: course.source,
+              sourceVersion: course.sourceVersion,
+              windows: periods.windows,
+              review: course.review,
+            },
+          },
+    administrative,
+  }
 }
 
 /**
@@ -88,15 +160,7 @@ export function scopeEntitlementAccessCaptures(
   const timeline = context.timeline
   return {
     financial: applyFinancialTimeline(financial, timeline),
-    administrative:
-      timeline.status === 'none'
-        ? { status: 'none' }
-        : {
-            status: 'resolved',
-            revision: timeline.revision,
-            windows: timeline.extensions,
-            actions: timeline.actions.map(({ id, payloadHash }) => ({ id, payloadHash })),
-          },
+    administrative: administrativeCoverage(timeline),
   }
 }
 
@@ -109,7 +173,23 @@ export function scopeFinancialCaptures(
   return context.status === 'review' ? context : applyFinancialTimeline(financial, context.timeline)
 }
 
-function readCoverageContext(financial: FinancialCaptureCoverage, input: ScopedCoverageInput) {
+function administrativeCoverage(
+  timeline: Exclude<EntitlementAdminTimeline, { status: 'unresolved' }>,
+): Exclude<EntitlementAdministrativeCoverage, { status: 'review' }> {
+  return timeline.status === 'none'
+    ? { status: 'none' }
+    : {
+        status: 'resolved',
+        revision: timeline.revision,
+        windows: timeline.extensions,
+        actions: timeline.actions.map(({ id, payloadHash }) => ({ id, payloadHash })),
+      }
+}
+
+function readCoverageContext(
+  financial: Pick<FinancialCaptureCoverage, 'source'>,
+  input: ScopedCoverageInput,
+) {
   const parsedScope = EntitlementAdminActionScopeSchema.safeParse(input.scope)
   if (!parsedScope.success) return { status: 'review', reason: 'scope-invalid' } as const
   const scope = parsedScope.data
@@ -135,53 +215,15 @@ function applyFinancialTimeline(
   )
     return { status: 'review', reason: 'financial-captures-unresolved' }
 
-  // Preserve every stop, including a revoke followed by a release in the same millisecond.
-  // The positive manual timeline can omit that empty gap; money from before it must stay cut.
-  const eras: Era[] = [{ startsAt: -Infinity, endsAt: Infinity }],
-    releases = new Set<number>()
-  let open: Era | null = eras[0] ?? null
-  if (timeline.status === 'resolved') {
-    if (timeline.actions[0]?.previousStatus === 'revoked')
-      return { status: 'review', reason: 'prior-revocation-unavailable' }
-    for (const action of timeline.actions) {
-      const at = Date.parse(action.effectiveAt)
-      // CAS gaps may contain financial writes. They cannot prove a missing revoke's instant.
-      if (open && action.previousStatus === 'revoked')
-        return { status: 'review', reason: 'prior-revocation-unavailable' }
-      if (action.action === 'extend') {
-        if (!open) {
-          open = { startsAt: at, endsAt: Infinity }
-          eras.push(open)
-          releases.add(at)
-        }
-      } else {
-        if (open) open.endsAt = at
-        open = null
-      }
-    }
-  }
-  const windows: FinancialCoverageWindow[] = []
-  for (const capture of financial.captures) {
-    const paidAt = Date.parse(capture.paidAt)
-    // Payments and Admin have no common sequence at this boundary. Never invent their order.
-    if (releases.has(paidAt)) return { status: 'review', reason: 'capture-admin-order-unavailable' }
-    const era = eraAt(eras, paidAt)
-    if (!era) continue
-    const startsAt = Math.max(Date.parse(capture.startsAt), era.startsAt),
-      endsAt = Math.min(capture.endsAt === null ? Infinity : Date.parse(capture.endsAt), era.endsAt)
-    if (endsAt <= startsAt) continue
-    windows.push({
-      startsAt: new Date(startsAt).toISOString(),
-      endsAt: Number.isFinite(endsAt) ? new Date(endsAt).toISOString() : null,
-      paymentIds: [capture.paymentId],
-    })
-  }
+  const periods = scopeOwnedCapturePeriods(financial.captures, timeline)
+  if (periods.status === 'review') return periods
+
   return {
     status: 'resolved',
     coverage: {
       source: financial.source,
       sourceVersion: financial.sourceVersion,
-      windows: mergeFinancialCoverageWindows(windows),
+      windows: periods.windows,
       review: financial.review.map((item) => ({ ...item })),
     },
     administrativeAuthority:
@@ -193,19 +235,4 @@ function applyFinancialTimeline(
             actions: timeline.actions.map(({ id, payloadHash }) => ({ id, payloadHash })),
           },
   }
-}
-
-/** Latest era start not later than paidAt; a blocked gap belongs to no era. */
-function eraAt(eras: readonly Era[], paidAt: number): Era | null {
-  let low = 0,
-    high = eras.length
-  while (low < high) {
-    const middle = Math.floor((low + high) / 2),
-      candidate = eras[middle]
-    if (!candidate) return null
-    if (candidate.startsAt <= paidAt) low = middle + 1
-    else high = middle
-  }
-  const era = eras[low - 1]
-  return era && paidAt < era.endsAt ? era : null
 }

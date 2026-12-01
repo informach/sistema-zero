@@ -52,7 +52,7 @@ const providerReviewReasons = {
 } as const
 
 /** Only an explicitly identified capture warning can coexist with other verified captures. */
-export function isProviderFinancialCoverageReview(reason: FinancialCoverageReviewReason): boolean {
+export function isProviderFinancialCoverageReview(reason: string): boolean {
   return (
     reason === 'PROVIDER_MANUAL_SETTLEMENT' ||
     reason === 'PROVIDER_CONTESTED' ||
