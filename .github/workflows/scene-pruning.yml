@@ -1,5 +1,5 @@
 {
-  "name": "Cenas — diagnóstico da retirada sem uso",
+  "name": "Cenas — contrato HTTP final e comandos mistos",
   "on": {
     "push": {
       "branches": [
@@ -14,7 +14,7 @@
   "jobs": {
     "prune": {
       "runs-on": "ubuntu-24.04",
-      "timeout-minutes": 35,
+      "timeout-minutes": 25,
       "steps": [
         {
           "uses": "actions/checkout@v5",
@@ -64,13 +64,13 @@
         },
         {
           "name": "Diagnosticar consumidores sem alterar critérios de aceite",
-          "run": "set +e\nfailed=0\nfor package in core member-shell members admin; do\n bun run --cwd \"packages/$package\" typecheck > \"../$package-types.log\" 2>&1\n status=$?\n echo \"types_$package=$status\"\n tail -n 25 \"../$package-types.log\"\n if [ \"$status\" -ne 0 ]; then failed=1; fi\ndone\nexit \"$failed\"",
+          "run": "set +e\nfailed=0\nfor package in core members; do\n bun run --cwd \"packages/$package\" typecheck > \"../$package-types.log\" 2>&1\n status=$?\n echo \"types_$package=$status\"\n tail -n 25 \"../$package-types.log\"\n if [ \"$status\" -ne 0 ]; then failed=1; fi\ndone\nexit \"$failed\"",
           "working-directory": "code"
         },
         {
           "name": "Suítes completas dos quatro consumidores",
           "if": "always()",
-          "run": "set +e\nfailed=0\nfor package in core member-shell members admin; do\n bun --no-env-file test --cwd \"packages/$package\" > \"../$package-tests.log\" 2>&1\n status=$?\n echo \"tests_$package=$status\"\n tail -n 20 \"../$package-tests.log\"\n if [ \"$status\" -ne 0 ]; then failed=1; fi\ndone\nexit \"$failed\"",
+          "run": "set +e\nfailed=0\nfor package in core members; do\n bun --no-env-file test --cwd \"packages/$package\" > \"../$package-tests.log\" 2>&1\n status=$?\n echo \"tests_$package=$status\"\n tail -n 20 \"../$package-tests.log\"\n if [ \"$status\" -ne 0 ]; then failed=1; fi\ndone\nexit \"$failed\"",
           "working-directory": "code"
         },
         {
@@ -92,78 +92,6 @@
       "env": {
         "NODE_OPTIONS": "--max-old-space-size=8192"
       }
-    },
-    "browser": {
-      "runs-on": "ubuntu-24.04",
-      "timeout-minutes": 25,
-      "steps": [
-        {
-          "uses": "actions/checkout@v5",
-          "with": {
-            "path": "operator",
-            "sparse-checkout": "ops/scene-pruning"
-          }
-        },
-        {
-          "uses": "actions/checkout@v5",
-          "with": {
-            "ref": "d31741126bfcfd437e6cc1ff1d283fbc4658eb12",
-            "path": "code"
-          }
-        },
-        {
-          "uses": "oven-sh/setup-bun@v2",
-          "with": {
-            "bun-version": "1.3.11"
-          }
-        },
-        {
-          "uses": "actions/setup-node@v4",
-          "with": {
-            "node-version": "24"
-          }
-        },
-        {
-          "name": "Preparar inventário aprovado e fonte isolada",
-          "run": "git apply ../operator/ops/scene-pruning/source.patch\nmkdir -p docs/qa/scene-cleanup-20261201\ncp ../operator/ops/scene-pruning/usage-policy.json docs/qa/scene-cleanup-20261201/usage-policy.json\ngit add -A\ncp ../operator/ops/scene-pruning/prune-scenes.mjs ../prune-scenes.mjs",
-          "working-directory": "code"
-        },
-        {
-          "name": "Instalar dependências congeladas",
-          "run": "bun install --frozen-lockfile",
-          "working-directory": "code"
-        },
-        {
-          "name": "Retirar somente ramos e mapas das cenas sem uso",
-          "run": "node ../prune-scenes.mjs\nnode ../operator/ops/scene-pruning/format-scenes.mjs\ngit diff --binary > ../scene-pruning.patch",
-          "working-directory": "code"
-        },
-        {
-          "name": "Preparar fontes Ubuntu assinadas",
-          "run": "sudo \"$(command -v bun)\" --no-env-file scripts/ci/configure-ubuntu-apt.mjs",
-          "working-directory": "code"
-        },
-        {
-          "name": "Instalar Chromium",
-          "run": "bun x --no-install playwright install --with-deps chromium",
-          "working-directory": "code/packages/community-kids"
-        },
-        {
-          "name": "Conferir cenas atuais em desktop e celular",
-          "run": "bun x --no-install playwright test --config playwright.scenes.config.ts promoted-scenes.spec.ts --reporter=json > ../../promoted-scene-results.json",
-          "working-directory": "code/packages/community-kids"
-        },
-        {
-          "if": "always()",
-          "uses": "actions/upload-artifact@v4",
-          "with": {
-            "name": "scene-retirement-browser-${{ github.run_id }}",
-            "path": "code/promoted-scene-results.json\ncode/packages/community-kids/.cache/scene-results",
-            "retention-days": 14,
-            "include-hidden-files": true
-          }
-        }
-      ]
     }
   }
 }

@@ -235,6 +235,15 @@ for (const path of files) {
       edit(n, '', 'retired-control-family'); return
     }
     if (ts.isArrayLiteralExpression(n)) {
+      if (path.endsWith('/learning.dtos.ts') && ts.isCallExpression(n.parent) && text(n.parent.expression) === 't.Union' && ts.isPropertyAssignment(n.parent.parent) && text(n.parent.parent.name) === 'type') {
+        for (const element of n.elements) {
+          if (!ts.isCallExpression(element) || text(element.expression) !== 't.Literal' || !retiredActionTypes.has(string(element.arguments[0]))) continue
+          let end = element.end
+          while (/\s/.test(source[end] ?? '')) end++
+          if (source[end] === ',') end++
+          edits.push({ start: element.getFullStart(), end, replacement: '', kind: 'retired-http-action-in-mixed-discriminant' })
+        }
+      }
       if (path.endsWith('/learning.dtos.ts') && ts.isCallExpression(n.parent) && text(n.parent.expression) === 't.Union' && ts.isVariableDeclaration(n.parent.parent) && n.parent.parent.name.getText(tree) === 'SceneActionSchema') {
         for (const element of n.elements) {
           if (!ts.isCallExpression(element) || text(element.expression) !== 't.Object' || !ts.isObjectLiteralExpression(element.arguments[0])) continue

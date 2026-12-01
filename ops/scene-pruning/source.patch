@@ -87885,7 +87885,7 @@ index 1dad4aaf3..c2f0b2095 100644
            'moedas-igual',
            'moedas-volta',
 diff --git a/packages/core/src/learning/scene/actions.ts b/packages/core/src/learning/scene/actions.ts
-index 17d89ce67..ea7ca1b9e 100644
+index 17d89ce67..f771e7519 100644
 --- a/packages/core/src/learning/scene/actions.ts
 +++ b/packages/core/src/learning/scene/actions.ts
 @@ -19,22 +19,13 @@ import type { SceneCopyColor } from './state'
@@ -87989,9 +87989,12 @@ index 17d89ce67..ea7ca1b9e 100644
    /**
     * "Voltar ao começo" no MEIO dos controles da exploração livre (02/11/2026): recomeça o caso como o
     * `reset` do motor (o mundo volta, as escolhas que o motor guarda ficam: os dois relógios, os alvos
-@@ -262,10 +208,6 @@ export type SceneAction =
+@@ -260,12 +206,8 @@ export type SceneAction =
+    * Só nas cenas que têm o botão (`RESTART_CASE_SCENES`).
+    */
    | { type: 'restart-case' }
-   | { type: 'export-file' | 'import-file' | 'publish' | 'open-mural' }
+-  | { type: 'export-file' | 'import-file' | 'publish' | 'open-mural' }
++  | { type: 'export-file' | 'import-file' }
    | { type: 'recolor'; side: 'lesson' | 'studio' | 'project'; color: SceneCopyColor }
 -  | { type: 'skin'; theme: 'space' | 'road' | 'sea' }
 -  | { type: 'rule-toggle'; enabled: boolean }
@@ -94052,7 +94055,7 @@ index a41843364..163bd42c6 100644
     * ⭐⭐ A escada PULA o degrau cuja meta já caiu (full review de experiência, M1). O nível N é o degrau N
     * quando ele ainda serve; cumprido, o PRÓXIMO que serve (e, sem nenhum depois, o último que serve antes).
 diff --git a/packages/core/src/learning/scene/experiencia-conjunto.test.ts b/packages/core/src/learning/scene/experiencia-conjunto.test.ts
-index 105f0e3a7..c4f05cfc7 100644
+index 105f0e3a7..8a71823f2 100644
 --- a/packages/core/src/learning/scene/experiencia-conjunto.test.ts
 +++ b/packages/core/src/learning/scene/experiencia-conjunto.test.ts
 @@ -261,7 +261,7 @@ describe('M5 · a previsão que afirma um estado que a tela ainda não mostra co
@@ -94064,7 +94067,7 @@ index 105f0e3a7..c4f05cfc7 100644
        expect(SCENE_QUESTIONS[scene].prediction.prompt, scene).toMatch(/^Imagine\b/)
      // O elenco veste a da `world`.
      const nave = { hero: { name: 'nave', gender: 'f' as const } }
-@@ -306,28 +306,9 @@ describe('M5 · a previsão que afirma um estado que a tela ainda não mostra co
+@@ -306,28 +306,7 @@ describe('M5 · a previsão que afirma um estado que a tela ainda não mostra co
    })
  })
  
@@ -94079,8 +94082,7 @@ index 105f0e3a7..c4f05cfc7 100644
 -    expect(sceneReadout('circle-collision', tocou).map((r) => r.label)).toContain('a conta diz')
 -  })
 -})
-+describe('M6 · a faixa não entrega o veredito da conta antes da primeira meta', () => {})
- 
+-
  describe('M7 e textos · o que a tela diz', () => {
 -  test('⚠️ onion-skin: sem o fantasma, a legenda não afirma que o fogo mudou de tamanho', () => {
 -    const start = { scene: 'onion-skin' as const }
@@ -94094,7 +94096,7 @@ index 105f0e3a7..c4f05cfc7 100644
    test('B9 · cleanup: "remover quem sai: desligado", a palavra da chave', () => {
      const s = openScene({ scene: 'cleanup' })
      expect(sceneReadout('cleanup', s).find((r) => r.label === 'remover quem sai')?.value).toBe(
-@@ -336,10 +317,6 @@ describe('M7 e textos · o que a tela diz', () => {
+@@ -336,10 +315,6 @@ describe('M7 e textos · o que a tela diz', () => {
    })
  
    test('B8 e B11 · as opções e as frases do review', () => {
@@ -114364,14 +114366,16 @@ index e4cbd01c8..45c4a71ba 100644
 -})
 +  })
 diff --git a/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts b/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts
-index d1eb09c70..039277592 100644
+index d1eb09c70..eb177d21f 100644
 --- a/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts
 +++ b/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts
-@@ -33,6 +33,27 @@ const app = new Elysia().post('/', ({ body }) => body, {
+@@ -33,6 +33,29 @@ const app = new Elysia().post('/', ({ body }) => body, {
    body: t.Object({ content: InteractiveBlockSchema }),
  })
  
 +test.each([
++  { type: 'publish' },
++  { type: 'open-mural' },
 +  { type: 'frame', index: 1 },
 +  { type: 'rate', perSecond: 2 },
 +  { type: 'mirror-mode', mode: 'x' },
@@ -114395,7 +114399,7 @@ index d1eb09c70..039277592 100644
  /** Um bloco de experimentação que carrega as ações na configuração inicial da cena. */
  function blocoCom(scene: SceneId, actions: SceneAction[]): InteractiveBlock {
    return {
-@@ -69,12 +90,7 @@ function acoesConhecidas(): Map<SceneId, SceneAction[]> {
+@@ -69,12 +92,7 @@ function acoesConhecidas(): Map<SceneId, SceneAction[]> {
      { type: 'command-target', subject: 'shot', target: 'group' },
      { type: 'shield', frames: 15 },
      { type: 'step-value', value: -5 },
