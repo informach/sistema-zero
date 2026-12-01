@@ -1,3 +1,7 @@
+import {
+  ProviderNotificationRecheckSchema,
+  ProviderOperationsQuerySchema,
+} from '@sistemazero/core/billing'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
@@ -10,6 +14,7 @@ import type { GetPaymentsOpsService } from '../../../application/payments-ops/ge
 import type { GetDailyPaymentsStatsService } from '../../../application/payments-stats/get-daily-payments-stats.service'
 import type { GetPaymentsStatsService } from '../../../application/payments-stats/get-payments-stats.service'
 import type { GetSubscriptionStatsService } from '../../../application/payments-stats/get-subscription-stats.service'
+import type { ProviderOperationsService } from '../../../application/provider-operations/provider-operations.service'
 import type { RefundPaymentService } from '../../../application/refund-payment/refund-payment.service'
 import type { ConfirmSubscriptionPeriodService } from '../../../application/subscription-recovery/confirm-subscription-period.service'
 import type { ConfirmSubscriptionRetryService } from '../../../application/subscription-recovery/confirm-subscription-retry.service'
@@ -30,6 +35,7 @@ const DEFAULT_LIMIT = 20
 const MAX_LIMIT = 100
 
 export interface AdminRoutesDeps {
+  providerOperations: ProviderOperationsService
   /** Liga a checagem de role (`X-Auth-User-*`). Desligável em dev fora do gateway. */
   requireAdminEnabled: boolean
   /**
@@ -66,6 +72,40 @@ export interface AdminRoutesDeps {
 export function adminRoutes(deps: AdminRoutesDeps) {
   return (
     new Elysia({ prefix: '/payments/admin' })
+      .onRequest(({ set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+      })
+      .get(
+        '/creation-review',
+        ({ headers, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          requireAdmin(headers, deps.requireAdminEnabled, deps.internalToken)
+          return deps.providerOperations.list(query)
+        },
+        { query: ProviderOperationsQuerySchema },
+      )
+      .post(
+        '/creation-review/notifications/:id/recheck',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          requireAdminWrite(headers, deps.requireAdminEnabled, deps.internalToken)
+          if (
+            headers['x-auth-impersonator-id'] ||
+            headers['x-auth-account-id'] ||
+            headers['x-auth-profile-id']
+          ) {
+            throw new ForbiddenError('Use a própria conta administrativa para pedir a conferência.')
+          }
+          const actorId = headers['x-auth-user-id']?.trim()
+          if (!actorId) throw new UnauthorizedError('Autenticação necessária')
+          return deps.providerOperations.requestNotificationRecheck({
+            ...body,
+            receiptId: params.id,
+            actorId,
+          })
+        },
+        { params: AdminIdParam, body: ProviderNotificationRecheckSchema },
+      )
       .post(
         '/subscription-recovery/cases/:id/resolve-subsequent-payment',
         ({ headers, params, body }) => {

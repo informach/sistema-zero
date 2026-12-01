@@ -217,6 +217,9 @@ export const payments = paymentsSchema.table(
     index('payments_reconcile_idx')
       .on(t.updatedAt)
       .where(sql`status = 'PENDING' AND provider_payment_id IS NOT NULL`),
+    index('payments_creation_review_idx')
+      .on(t.createdAt, t.id)
+      .where(sql`${t.providerCreation}->>'state' in ('EXECUTING','UNKNOWN')`),
     index('payments_reconciliation_due_idx')
       .on(
         sql`greatest(${t.updatedAt}, coalesce(${t.reconciliationAttemptedAt}, ${t.updatedAt}))`,
@@ -394,6 +397,9 @@ export const subscriptions = paymentsSchema.table(
       .on(t.provider, t.providerSubscriptionId)
       .where(sql`${t.providerSubscriptionId} is not null`),
     index('subscriptions_status_idx').on(t.status),
+    index('subscriptions_creation_review_idx')
+      .on(t.createdAt, t.id)
+      .where(sql`${t.providerCreation}->>'state' in ('EXECUTING','UNKNOWN')`),
     index('subscriptions_first_charge_setup_idx')
       .on(t.firstChargeNextAttemptAt, t.createdAt)
       .where(
@@ -1037,7 +1043,35 @@ export const providerNotificationRequests = paymentsSchema.table(
   ],
 )
 
+/** Permanent audit of read requests. No FK: completed operational receipts have their own retention. */
+export const providerNotificationRecheckAudit = paymentsSchema.table(
+  'provider_notification_recheck_audit',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    actorId: text('actor_id').notNull(),
+    requestId: uuid('request_id').notNull(),
+    receiptId: uuid('receipt_id').notNull(),
+    expectedVersion: bigint('expected_version', { mode: 'bigint' }).notNull(),
+    requestedVersion: bigint('requested_version', { mode: 'bigint' }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('provider_notification_recheck_request_uq').on(t.actorId, t.requestId),
+    index('provider_notification_recheck_receipt_idx').on(t.receiptId, t.createdAt),
+    check(
+      'provider_notification_recheck_actor_check',
+      sql`length(${t.actorId}) between 1 and 128 and ${t.actorId} !~ '[^!-~]'`,
+    ),
+    check(
+      'provider_notification_recheck_versions_check',
+      sql`${t.expectedVersion}>0 and ${t.requestedVersion}=${t.expectedVersion}+1`,
+    ),
+    check('provider_notification_recheck_date_check', sql`isfinite(${t.createdAt})`),
+  ],
+)
+
 export const schema = {
+  providerNotificationRecheckAudit,
   providerNotificationRequests,
   consumers,
   payments,

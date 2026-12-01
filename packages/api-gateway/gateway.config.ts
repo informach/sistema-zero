@@ -685,6 +685,28 @@ const config: GatewayConfigInput = {
       transforms: paymentsInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    {
+      id: 'payments-admin-creation-review',
+      methods: ['GET'],
+      pathPattern: '/payments/admin/creation-review',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'payments-admin-creation-recheck',
+      methods: ['POST'],
+      pathPattern: '/payments/admin/creation-review/notifications/:id/recheck',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+      audit: {},
+    },
     // Ações (escrita): estorno e cancelamento. Admin+; staff acompanha, mas não
     // executa mutações financeiras. Rate limit mais baixo.
     {

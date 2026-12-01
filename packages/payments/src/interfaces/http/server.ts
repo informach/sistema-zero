@@ -17,6 +17,7 @@ import type { GetDailyPaymentsStatsService } from '../../application/payments-st
 import type { GetPaymentsStatsService } from '../../application/payments-stats/get-payments-stats.service'
 import type { GetSubscriptionStatsService } from '../../application/payments-stats/get-subscription-stats.service'
 import type { ProcessPaymentService } from '../../application/process-payment/process-payment.service'
+import type { ProviderOperationsService } from '../../application/provider-operations/provider-operations.service'
 import type { ReceiveProviderNotificationService } from '../../application/receive-provider-notification/receive-provider-notification.service'
 import type { RefundPaymentService } from '../../application/refund-payment/refund-payment.service'
 import type { RetrySubscriptionChargeService } from '../../application/subscription-card/retry-subscription-charge.service'
@@ -47,6 +48,7 @@ import { subscriptionsRoutes } from './routes/subscriptions.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  providerOperations: ProviderOperationsService
   env: Env
   logger: Logger
   consumers: ConsumerRepository
@@ -276,6 +278,7 @@ export function createServer(deps: HttpDeps) {
     )
     .use(
       adminRoutes({
+        providerOperations: deps.providerOperations,
         recoveryPolicy: deps.recoveryPolicy,
         recoveryReview: deps.recoveryReview,
         confirmSubscriptionPeriod: deps.confirmSubscriptionPeriod,

@@ -1,5 +1,9 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Operações: confirmações do banco (30/11/2026, MP-13 privado)
+
+Vendas > Operações acrescenta `ProviderOperationsReview`: criações EXECUTING/UNKNOWN e avisos recebidos ainda não concluídos, com paginação independente, erros distintos de vazio e linhas empilhadas no celular. Reutiliza UI/tokens/fontes reais do Admin. Equipe lê; só admin/superadmin pede releitura. BFF `api/payments/creation-review` e `.../notifications/[id]/recheck` passa sempre pelo Gateway, revalida sessão/CSRF, limita corpo a 1 KiB e confere os contratos estritos do Core antes de devolver sucesso. Nunca expor token/contato/hash nem repetir POST automaticamente após timeout. Geração é bigint decimal em string; autor vem da sessão, não do corpo. Auditoria/concorrência são de Payments (migration 0039). Sem deploy isolado; MP-13 continua aberto. Recibo: `docs/qa/multiplayer/MP-13-diagnostico-da-criacao-financeira.md`.
+
 ## Instituições: a entrada da equipe abre o espaço (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 11, 12.4 e 15.8; regra

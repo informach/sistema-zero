@@ -10,6 +10,7 @@ import { OverviewCard } from '@/components/admin/overview-card'
 import { PaymentsTabs } from '@/components/admin/payments-tabs'
 import { type ApiError, apiGet } from '@/lib/api'
 import type { PaymentOps } from '@/lib/types'
+import { ProviderOperationsReview } from './provider-operations-review'
 
 /**
  * Saúde dos pagamentos: as filas do serviço de pagamentos em palavras simples. Os nomes
@@ -20,7 +21,7 @@ import type { PaymentOps } from '@/lib/types'
  *   na fila / que esgotaram as tentativas (não são avisos que chegam do banco);
  * reconcilePending = PENDING com cobrança aguardando a confirmação do provedor.
  */
-export function OpsClient() {
+export function OpsClient({ currentRole }: { currentRole: string }) {
   const [ops, setOps] = useState<PaymentOps | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -99,6 +100,9 @@ export function OpsClient() {
           description="Cobranças criadas esperando o banco confirmar se foram pagas."
         />
       </div>
+      <ProviderOperationsReview
+        canWrite={currentRole === 'admin' || currentRole === 'superadmin'}
+      />
     </div>
   )
 }

@@ -19,6 +19,7 @@ import { GetDailyPaymentsStatsService } from '../../src/application/payments-sta
 import { GetPaymentsStatsService } from '../../src/application/payments-stats/get-payments-stats.service'
 import { GetSubscriptionStatsService } from '../../src/application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
+import { ProviderOperationsService } from '../../src/application/provider-operations/provider-operations.service'
 import { ReceiveProviderNotificationService } from '../../src/application/receive-provider-notification/receive-provider-notification.service'
 import { RecoverProviderCreationService } from '../../src/application/recover-provider-creation/recover-provider-creation.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
@@ -40,6 +41,7 @@ import type {
 import type { PaymentAdminReadRepository } from '../../src/domain/ports/payment-admin-read.port'
 import type { PaymentMyReadRepository } from '../../src/domain/ports/payment-my-read.port'
 import type { ProviderNotificationQueue } from '../../src/domain/ports/provider-notification-queue.port'
+import type { ProviderOperationsRepository } from '../../src/domain/ports/provider-operations.port'
 import type { SubscriptionAdminReadRepository } from '../../src/domain/ports/subscription-admin-read.port'
 import type { SubscriptionMyReadRepository } from '../../src/domain/ports/subscription-my-read.port'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
@@ -96,6 +98,10 @@ function buildApp(opts: BuildOpts = {}) {
   const subscriptionBilling = new InMemorySubscriptionBillingRepository()
   const recoveryPolicies = new InMemoryRecoveryPolicyRepository()
   const planRegistry = new InMemorySubscriptionPlanRegistry()
+  const providerRechecks: Parameters<
+    ProviderOperationsRepository['requestNotificationRecheck']
+  >[0][] = []
+  const providerReviewQueries: Parameters<ProviderOperationsRepository['list']>[0][] = []
   const gateway = new FakePixGateway()
   const inbox = new InMemoryWebhookInbox()
   const recovery = new RecoverProviderCreationService(repo, subscriptionRepo, gateway)
@@ -258,6 +264,19 @@ function buildApp(opts: BuildOpts = {}) {
   }
 
   const app = createServer({
+    providerOperations: new ProviderOperationsService({
+      async list(query) {
+        providerReviewQueries.push(query)
+        return { items: [], total: 0, limit: query.limit, offset: query.offset }
+      },
+      async requestNotificationRecheck(input) {
+        providerRechecks.push(input)
+        return {
+          receiptId: input.receiptId,
+          requestedVersion: (BigInt(input.expectedVersion) + 1n).toString(),
+        }
+      },
+    }),
     financialSourceReader: opts.financialSourceReader,
     resolveSupersededRecovery: new ResolveSupersededRecoveryService(
       { findById: async () => null },
@@ -407,6 +426,8 @@ function buildApp(opts: BuildOpts = {}) {
   })
 
   return {
+    providerRechecks,
+    providerReviewQueries,
     notificationWorker,
     receipts,
     app,
@@ -440,6 +461,92 @@ test.each([
   expect(providerReads).toBe(0)
   expect(receipts).toEqual([])
   expect(await response.text()).not.toContain('sensitive parameters')
+})
+
+describe('Admin: creation diagnostics and read requests', () => {
+  const receiptId = '550e8400-e29b-41d4-a716-446655440000'
+  const body = {
+    expectedVersion: '9007199254740993',
+    requestId: '550e8400-e29b-41d4-a716-446655440001',
+  }
+  const path = `http://localhost/payments/admin/creation-review/notifications/${receiptId}/recheck`
+  test('team reads bounded diagnostics; untrusted headers and input do not bypass the boundary', async () => {
+    const { app, providerReviewQueries } = buildApp({
+      requireAdmin: true,
+      internalToken: 'qa-internal',
+    })
+    expect(
+      (
+        await app.handle(
+          new Request('http://localhost/payments/admin/creation-review?kind=NOTIFICATION'),
+        )
+      ).status,
+    ).toBe(401)
+    const headers = { ...adminHeaders('staff'), 'x-internal-token': 'qa-internal' }
+    const response = await app.handle(
+      new Request(
+        'http://localhost/payments/admin/creation-review?kind=CREATION&limit=10&offset=20',
+        { headers },
+      ),
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(providerReviewQueries).toEqual([{ kind: 'CREATION', limit: 10, offset: 20 }])
+    for (const query of [
+      'kind=NOTIFICATION&limit=101',
+      'kind=INVALID',
+      'kind=CREATION&token=private',
+    ]) {
+      const invalid = await app.handle(
+        new Request(`http://localhost/payments/admin/creation-review?${query}`, { headers }),
+      )
+      expect(invalid.status).toBe(400)
+      expect(invalid.headers.get('cache-control')).toBe('private, no-store')
+    }
+    expect(providerReviewQueries).toHaveLength(1)
+  })
+  test('only own active admin can enqueue, with exact bigint generation and server actor', async () => {
+    const { app, providerRechecks } = buildApp({ requireAdmin: true, internalToken: 'qa-internal' })
+    const headers = {
+      ...adminHeaders(),
+      'x-internal-token': 'qa-internal',
+      'content-type': 'application/json',
+    }
+    const response = await app.handle(
+      new Request(path, { method: 'POST', headers, body: JSON.stringify(body) }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ receiptId, requestedVersion: '9007199254740994' })
+    expect(providerRechecks).toEqual([{ ...body, receiptId, actorId: 'qa-admin' }])
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const cases: [Record<string, string>, unknown, number][] = [
+      [{ ...headers, 'x-auth-user-role': 'staff' }, body, 403],
+      [{ ...headers, 'x-auth-user-status': 'inactive' }, body, 403],
+      [{ ...headers, 'x-internal-token': 'forged' }, body, 401],
+      [{ ...headers, 'x-auth-user-id': '' }, body, 401],
+      [{ ...headers, 'x-auth-impersonator-id': 'support' }, body, 403],
+      [{ ...headers, 'x-auth-account-id': 'other' }, body, 403],
+      [{ ...headers, 'x-auth-profile-id': 'child' }, body, 403],
+      [headers, { ...body, actorId: 'forged' }, 400],
+      [headers, { ...body, token: 'private' }, 400],
+      [headers, { ...body, expectedVersion: 'not-a-number' }, 400],
+      [headers, { ...body, expectedVersion: '9223372036854775807' }, 400],
+    ]
+    for (const [attemptHeaders, payload, status] of cases) {
+      expect(
+        (
+          await app.handle(
+            new Request(path, {
+              method: 'POST',
+              headers: attemptHeaders,
+              body: JSON.stringify(payload),
+            }),
+          )
+        ).status,
+      ).toBe(status)
+    }
+    expect(providerRechecks).toHaveLength(1)
+  })
 })
 
 describe('Admin: política de regularização autenticada e auditada', () => {

@@ -20,6 +20,7 @@ import { GetDailyPaymentsStatsService } from './application/payments-stats/get-d
 import { GetPaymentsStatsService } from './application/payments-stats/get-payments-stats.service'
 import { GetSubscriptionStatsService } from './application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from './application/process-payment/process-payment.service'
+import { ProviderOperationsService } from './application/provider-operations/provider-operations.service'
 import { ReceiveProviderNotificationService } from './application/receive-provider-notification/receive-provider-notification.service'
 import { RecoverProviderCreationService } from './application/recover-provider-creation/recover-provider-creation.service'
 import { RefundPaymentService } from './application/refund-payment/refund-payment.service'
@@ -59,6 +60,7 @@ import { DrizzlePaymentAdminReadRepository } from './infrastructure/persistence/
 import { DrizzlePaymentMyReadRepository } from './infrastructure/persistence/drizzle/payment-my-read.repository'
 import { PgNotificationListener } from './infrastructure/persistence/drizzle/pg-notification-listener'
 import { DrizzleProviderNotificationQueue } from './infrastructure/persistence/drizzle/provider-notification-queue.repository'
+import { DrizzleProviderOperationsRepository } from './infrastructure/persistence/drizzle/provider-operations.repository'
 import { DrizzleRecoveryAdmissionRepository } from './infrastructure/persistence/drizzle/recovery-admission.repository'
 import { DrizzleRecoveryNoticeRepository } from './infrastructure/persistence/drizzle/recovery-notice.repository'
 import { DrizzleRecoveryPolicyRepository } from './infrastructure/persistence/drizzle/recovery-policy.repository'
@@ -522,6 +524,7 @@ export function createApplication(env: Env): Application {
 
   // Borda HTTP
   const server = createServer({
+    providerOperations: new ProviderOperationsService(new DrizzleProviderOperationsRepository(db)),
     financialSourceReader: new DrizzleFinancialSourceJournal(db),
     recoveryPolicy,
     env,

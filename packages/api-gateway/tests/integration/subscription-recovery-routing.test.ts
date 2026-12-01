@@ -8,7 +8,9 @@ import { fakeForwarder } from '../helpers'
 const secret = 'qa-financial-route-jwt-secret-longer-than-32-characters'
 const routes = config.routes.filter(
   (route) =>
-    route.id.startsWith('payments-admin-recovery-') || route.id.startsWith('payments-my-retry-'),
+    route.id.startsWith('payments-admin-recovery-') ||
+    route.id.startsWith('payments-my-retry-') ||
+    route.id.startsWith('payments-admin-creation-'),
 )
 test('actual financial routes enforce JWT, role, active status and bounded writes before the service', async () => {
   const seen: { path: string; actor: string | null; role: string | null }[] = []
@@ -49,7 +51,7 @@ test('actual financial routes enforce JWT, role, active status and bounded write
       .setExpirationTime('5m')
       .sign(new TextEncoder().encode(secret))
   try {
-    expect(routes.length).toBe(11) // policy read/write plus nine previously missing endpoints
+    expect(routes.length).toBe(13) // recovery, self-service retry, creation diagnostics and audited read requests
     for (const route of routes) {
       const method = route.methods[0]
       if (!method) throw Error('Missing method')

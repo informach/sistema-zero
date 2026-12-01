@@ -133,7 +133,7 @@ expect(await queue.claim(1,60000)).toHaveLength(1)
 
 **Arquivos:** ports/repositório de leitura administrativa de Payments, DTOs do Core se usados, componentes existentes da aba Operações do Admin e seus testes; documentação e recibo do MP-13.
 
-- [ ] Mostrar fonte EXECUTING/UNKNOWN, execução e última conferência, sem token de cartão/contato. Mostrar notificações em conferência e pendentes. Não anunciar cancelamento concluído sem confirmação do provedor; o serviço atual já mantém pedido pendente quando falta ID externo.
-- [ ] Ação administrativa de conferir novamente apenas enfileira leitura do mesmo token/ID, com autenticação, auditoria e proteção CSRF já usadas pelo painel. Não oferece recriar cobrança incerta.
+- [x] Mostrar fonte EXECUTING/UNKNOWN, execução e última tentativa real de leitura, sem token de cartão/contato. Mostrar notificações em conferência e pendentes. Diagnóstico ligado e revisado em `MP-13-diagnostico-da-criacao-financeira.md`. Cancelamento continua pelo protocolo próprio, sem anunciar conclusão presumida.
+- [x] Ação administrativa de conferir novamente apenas enfileira leitura do mesmo token por seu UUID interno, com autenticação, auditoria permanente e proteção CSRF do painel. Replay/geração concorrente têm prova SQL real. Não oferece recriar cobrança incerta.
 - [ ] Conferir os caminhos reais no banco descartável: perda de criação, recebimento durável, associação, liquidação, diário e outbox; callbacks repetidos/fora de ordem; data ausente; reembolso e resposta paga antiga. Rodar suítes completas dos consumidores e tipos dos pacotes tocados.
 - [ ] Atualizar recibos, checklist e riscos de rollout, revisar o lote inteiro e comitar. Marcar etapa 5/6 da durabilidade somente quando associação, retomada e diagnóstico estiverem efetivamente ligados. Continuar o restante do MP-13 e a implementação completa do Multiplayer.

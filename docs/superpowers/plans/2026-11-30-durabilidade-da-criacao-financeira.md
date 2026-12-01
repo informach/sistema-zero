@@ -115,7 +115,7 @@ expect((await repo.findById(id))?.providerCreation?.state).toBe('UNKNOWN')
 - [x] Testar resposta perdida na assinatura, expiração, conflito de hash, preservação dos fluxos promocional/crédito e child/ledger original.
 - [x] Aplicar preparação/CAS/UNKNOWN no caminho normal e retomar somente PREPARED do mesmo pedido. Recusar recriação de assinatura incerta.
 - [ ] Estender parser de detalhes/notificação somente com campos documentados. Testar ID local diferente, valor diferente, metadados ausentes, detalhes indisponíveis e evento repetido. Sem associação inequívoca, manter conferência e retry de leitura, nunca novo POST.
-- [ ] Expor estado de criação no diagnóstico administrativo existente, sem contato/token e sem botão de repetir cobrança incerta. Revisar, testar e comitar.
+- [x] Expor estado de criação no diagnóstico administrativo existente, sem contato/token e sem botão de repetir cobrança incerta. Diagnóstico/releitura auditada revisados com SQL, HTTP/Gateway, BFF, Chromium, tipos e build local; recibo `MP-13-diagnostico-da-criacao-financeira.md`. Revisão financeira integrada permanece pendente.
 
 ## Etapa 6: revisão integrada e retorno ao MP-13
 
@@ -123,5 +123,5 @@ expect((await repo.findById(id))?.providerCreation?.state).toBe('UNKNOWN')
 
 - [ ] Rodar `bun --no-env-file test packages/payments` e `node packages/payments/node_modules/typescript/bin/tsc --noEmit -p packages/payments/tsconfig.json`; SQL real com `bun --no-env-file scripts/multiplayer/test-database.ts -- bun test packages/payments/tests/db/provider-creation.test.ts packages/payments/tests/db/financial-source-journal.test.ts`.
 - [ ] Conferir transporte e consumidores afetados com `bun --no-env-file test packages/core packages/members packages/api-gateway packages/funnel packages/payments`, Biome nos arquivos tocados e tipos dos consumidores alterados.
-- [ ] Auditar commits e matriz: nenhum prazo HTTP libera segundo efeito, nenhuma política usa criação como liquidação, token não foi persistido, histórico mantém lacunas conhecidas e rollback é real.
+- [ ] Auditar commits e matriz: nenhum prazo HTTP libera segundo efeito, nenhuma política usa criação como liquidação, token de cartão não foi persistido, histórico mantém lacunas conhecidas e rollback é real. O token de notificação é guardado intencionalmente antes do GET/ACK, sem aparecer no Admin/logs.
 - [ ] Registrar evidência e limites, revisar a etapa inteira e comitar. Continuar a primeira concessão/consumidor financeiro do MP-13; manter a contagem global em 9/64 até o aceite integral da etapa.

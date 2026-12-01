@@ -1,21 +1,6 @@
-export const NOTIFICATION_REASONS = [
-  'SOURCE_MISSING',
-  'CREATION_NOT_STARTED',
-  'SOURCE_CHANGED',
-  'PROVIDER_MISMATCH',
-  'SOURCE_READ_EXPIRED',
-  'PROVIDER_EVIDENCE_INVALID',
-  'REFERENCE_CONFLICT',
-  'SOURCE_NOT_READY',
-  'EVENT_BUSY',
-  'LOCAL_FAILURE',
-  'PROVIDER_UNAVAILABLE',
-  'SUBSCRIPTION_HANDLER_UNAVAILABLE',
-  'AMOUNT_MISMATCH',
-  'REFUND_REQUIRES_REVIEW',
-  'TOO_MANY_ENTRIES',
-] as const
-export type NotificationReason = (typeof NOTIFICATION_REASONS)[number]
+import type { NotificationReason } from '@sistemazero/core/billing'
+
+export { NOTIFICATION_REASONS, type NotificationReason } from '@sistemazero/core/billing'
 export type NotificationResult =
   | { kind: 'COMPLETE' }
   | { kind: 'RETRY' | 'REVIEW'; reason: NotificationReason }
