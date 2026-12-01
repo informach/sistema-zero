@@ -9,6 +9,7 @@ import { makeGrantMembers } from '../../src/server/members-grant'
 import type { PurchasedOfferSnapshotV2 } from '../../src/server/purchased-offer-snapshot'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import { makeSendWelcome } from '../../src/server/welcome-email'
+import { fakeAcceptedDeliveryPort } from '../fakes/accepted-delivery-port'
 import { createFakeRepo } from '../fakes/fake-db'
 import { createFakeGateway } from '../fakes/fake-gateway'
 import { fakeCatalogId } from '../fakes/purchase-fulfillment'
@@ -39,7 +40,7 @@ function deps(
   gw: ReturnType<typeof createFakeGateway>,
   log?: (msg: string, meta?: Record<string, unknown>) => void,
 ) {
-  return {
+  const checkout = {
     repo,
     gateway: gw.gateway,
     resolveOffer: () => ({
@@ -54,6 +55,10 @@ function deps(
       repo,
     }),
     log,
+  }
+  return {
+    ...checkout,
+    deliverAcceptedPurchase: fakeAcceptedDeliveryPort(() => checkout),
   }
 }
 
@@ -761,6 +766,15 @@ describe('welcome no caminho síncrono (simetria com o webhook)', () => {
     const { repo, id } = await paidLead()
     const gw = createFakeGateway()
     gw.setStatus('PAID')
+    const checkout = {
+      ...deps(repo, gw),
+      sendWelcome: makeSendWelcome({
+        gateway: gw.gateway,
+        communityUrl: 'http://localhost:3007',
+        repo,
+      }),
+    }
+    checkout.deliverAcceptedPurchase = fakeAcceptedDeliveryPort(() => checkout)
     const res = await startCard(
       req('POST', cookieFor(id), {
         token: 'card-token-xyz',
@@ -771,14 +785,7 @@ describe('welcome no caminho síncrono (simetria com o webhook)', () => {
         contact: CONTACT,
         address: ADDRESS,
       }),
-      {
-        ...deps(repo, gw),
-        sendWelcome: makeSendWelcome({
-          gateway: gw.gateway,
-          communityUrl: 'http://localhost:3007',
-          repo,
-        }),
-      },
+      checkout,
     )
     expect(res.status).toBe(200)
     expect(gw.calls.grant).toHaveLength(1)

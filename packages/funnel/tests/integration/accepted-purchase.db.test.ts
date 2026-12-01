@@ -266,6 +266,19 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         }),
       ).toEqual(bound)
       expect(await repository.acceptedPurchaseForSubscription(subscriptionId)).toEqual(bound)
+      expect(await repository.acceptedPurchaseForPayment(paymentId)).toEqual(bound)
+      expect(await repository.acceptedPurchaseForPayment(randomUUID())).toBeNull()
+      expect(await repository.acceptedPurchaseForPayment('not-a-payment')).toBeNull()
+      const cyclePaymentId = randomUUID()
+      await repository.recordAcceptedCyclePayment({
+        id: first.id,
+        leadId: first.leadId,
+        paymentId: cyclePaymentId,
+        subscriptionId,
+      })
+      await createFunnelRepo(db).setPayment(first.leadId, randomUUID())
+      expect(await repository.acceptedPurchaseForPayment(cyclePaymentId)).toEqual(bound)
+      expect(await repository.acceptedPurchaseForPayment(paymentId)).toEqual(bound)
       expect(
         await rejected(
           repository.recordAcceptedPurchaseSource({

@@ -7,6 +7,10 @@ import {
   sanitizeOriginSource,
 } from '@sistemazero/core/referrals'
 import { AcceptedPurchaseConflictError, acceptedPurchaseId } from './accepted-purchase'
+import type {
+  AcceptedPaymentNotice,
+  AcceptedPurchaseDeliveryAuthority,
+} from './accepted-purchase-delivery'
 import { executeCheckoutPlan } from './checkout-dispatch'
 import { runPostPayment } from './checkout-fulfillment'
 import type { CheckoutPlan } from './checkout-plan'
@@ -81,6 +85,11 @@ export interface CheckoutDeps {
   stackOnActiveSameOffer?: boolean
   repo: FunnelRepo
   gateway: GatewayClient
+  /** Complete financially verified delivery for accepted contracts; no legacy fallback. */
+  deliverAcceptedPurchase?: (
+    notice: AcceptedPaymentNotice,
+    authority: AcceptedPurchaseDeliveryAuthority,
+  ) => Promise<void>
   /**
    * Resolve a oferta a cobrar a partir do funil do lead (`leads.funnel`). `null`
    * (lead legado/sem funil) cai no funil default/env. Permite vender mais de um

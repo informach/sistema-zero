@@ -80,6 +80,7 @@ export function createFakeRepo(): FakeRepoState {
   >()
   const quizVersions = new Map<string, string>()
   const acceptedPurchases = new Map<string, StoredAcceptedPurchase>()
+  const acceptedInvoiceContracts = new Map<string, string>()
   let seq = 0
   const inScope = (l: Lead | undefined, scope?: QuizScope) => {
     if (!l) return false
@@ -141,6 +142,10 @@ export function createFakeRepo(): FakeRepoState {
       const row = acceptedPurchases.get(id)
       return row ? structuredClone(row) : null
     },
+    async acceptedPurchaseForPayment(id) {
+      const contractId = acceptedInvoiceContracts.get(id)
+      return contractId ? repo.acceptedPurchase(contractId) : null
+    },
     async acceptedPurchaseForSubscription(id) {
       const row = [...acceptedPurchases.values()].find((row) => row.subscriptionId === id)
       return row ? structuredClone(row) : null
@@ -199,6 +204,7 @@ export function createFakeRepo(): FakeRepoState {
       }
       row.paymentId = checked.paymentId ?? row.paymentId
       row.subscriptionId = checked.subscriptionId ?? row.subscriptionId
+      if (checked.paymentId) acceptedInvoiceContracts.set(checked.paymentId, row.id)
       return structuredClone(row)
     },
     async recordAcceptedCyclePayment(input) {
@@ -233,6 +239,7 @@ export function createFakeRepo(): FakeRepoState {
           accessPeriodMonths: context.accessPeriodMonths ?? null,
           offerSnapshot: structuredClone(context.offerSnapshot),
         })
+      acceptedInvoiceContracts.set(input.paymentId, stored.id)
     },
     async createLead(funnel = null, attribution = null, quizDefinitionId = null) {
       const id = `00000000-0000-4000-8000-${String(++seq).padStart(12, '0')}`

@@ -11,6 +11,7 @@ import { composeAfterGrant, makeGrantMembers } from '../../src/server/members-gr
 import { clearPrimaryOfferCache } from '../../src/server/page-offer'
 import { runPlanChangeCycle } from '../../src/server/plan-change-cycle'
 import { handlePaymentWebhook } from '../../src/server/webhook'
+import { fakeAcceptedDeliveryPort } from '../fakes/accepted-delivery-port'
 import { createFakeRepo } from '../fakes/fake-db'
 import { createFakeGateway } from '../fakes/fake-gateway'
 import { createFakeMemberCommerceStore } from '../fakes/fake-member-commerce-store'
@@ -287,6 +288,10 @@ function setup(nowIso: string) {
     alert,
     now: clock,
   }
+  deps.checkout.deliverAcceptedPurchase = fakeAcceptedDeliveryPort(() => ({
+    repo: state.repo,
+    ...deps.checkout,
+  }))
   const call = (action: string, body: Record<string, unknown>) =>
     handleMemberCommerce(request({ account, ...body }), action, deps)
   const cycle = (at: string) =>

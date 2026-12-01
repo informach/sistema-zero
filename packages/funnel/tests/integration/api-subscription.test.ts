@@ -8,6 +8,7 @@ import { makeResolveOffer } from '../../src/server/offer'
 import { clearPrimaryOfferCache } from '../../src/server/page-offer'
 import type { PurchasedOfferSnapshotV2 } from '../../src/server/purchased-offer-snapshot'
 import { handlePaymentWebhook } from '../../src/server/webhook'
+import { fakeAcceptedDeliveryPort } from '../fakes/accepted-delivery-port'
 import { createFakeRepo } from '../fakes/fake-db'
 import { createFakeGateway } from '../fakes/fake-gateway'
 
@@ -45,7 +46,7 @@ function deps(
   gw: ReturnType<typeof createFakeGateway>,
   offerSlug = MONTHLY,
 ) {
-  return {
+  const checkout = {
     repo,
     gateway: gw.gateway,
     resolveOffer: () => ({
@@ -59,6 +60,10 @@ function deps(
       resolveOffer: () => ({ offerSlug }),
       repo,
     }),
+  }
+  return {
+    ...checkout,
+    deliverAcceptedPurchase: fakeAcceptedDeliveryPort(() => checkout),
   }
 }
 

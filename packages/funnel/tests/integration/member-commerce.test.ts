@@ -3,6 +3,7 @@ import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import { clearOfferCache } from '../../src/server/catalog'
 import { handleMemberCommerce, type MemberCommerceDeps } from '../../src/server/member-commerce'
 import { makeGrantMembers } from '../../src/server/members-grant'
+import { fakeAcceptedDeliveryPort } from '../fakes/accepted-delivery-port'
 import { createFakeRepo } from '../fakes/fake-db'
 import { createFakeGateway } from '../fakes/fake-gateway'
 import { createFakeMemberCommerceStore } from '../fakes/fake-member-commerce-store'
@@ -58,6 +59,10 @@ function setup() {
     funnelUrl: 'https://funnel.example.com',
     termsForOffer: () => ({ url: 'https://funnel.example.com/termos', version: 'qa' }),
   }
+  deps.checkout.deliverAcceptedPurchase = fakeAcceptedDeliveryPort(() => ({
+    repo: state.repo,
+    ...deps.checkout,
+  }))
   return { deps, gw, state }
 }
 describe('checkout da conta autenticada', () => {

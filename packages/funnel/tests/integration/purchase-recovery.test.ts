@@ -5,6 +5,8 @@ import {
   type FinancialSourceFacts,
 } from '@sistemazero/core/commerce'
 import { makeAcceptedPurchaseDelivery } from '../../src/server/accepted-purchase-delivery'
+import { pixStatus } from '../../src/server/checkout'
+import { makeCheckoutDelivery } from '../../src/server/checkout-delivery'
 import { runPostPayment } from '../../src/server/checkout-fulfillment'
 import { makeFulfill } from '../../src/server/fulfillment'
 import { makeGrantMembers } from '../../src/server/members-grant'
@@ -15,6 +17,7 @@ import {
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import { createFakeRepo } from '../fakes/fake-db'
 import { createFakeGateway } from '../fakes/fake-gateway'
+import { createFakeMemberCommerceStore } from '../fakes/fake-member-commerce-store'
 import { fakePurchaseFulfillment } from '../fakes/purchase-fulfillment'
 
 const token = 'local-purchase-recovery-token'
@@ -113,9 +116,10 @@ async function fixture(kind: 'card' | 'subscription' = 'card') {
     facts: FinancialSourceFacts | null
     status: number
     reads: number
+    peer: string | null
     beforeRead?: (read: number) => void | Promise<void>
     observation?: unknown
-  } = { facts: null, status: 200, reads: 0 }
+  } = { facts: null, status: 200, reads: 0, peer: 'funnel' }
   function proveCapture(
     id: string,
     subscriptionId: string | null = null,
@@ -155,7 +159,12 @@ async function fixture(kind: 'card' | 'subscription' = 'card') {
     await finance.beforeRead?.(finance.reads)
     if (finance.status !== 200)
       return { status: finance.status, body: { code: 'CONTROLLED_UNAVAILABLE' } }
-    if (finance.observation !== undefined) return { status: 200, body: finance.observation }
+    if (finance.observation !== undefined)
+      return {
+        status: 200,
+        body: finance.observation,
+        ...(finance.peer === null ? {} : { financialConsumerId: finance.peer }),
+      }
     const facts = finance.facts
     if (!facts || facts.source.kind !== source.kind || facts.source.id !== source.id)
       return { status: 503, body: { code: 'CONTROLLED_SOURCE_NOT_READY' } }
@@ -177,6 +186,7 @@ async function fixture(kind: 'card' | 'subscription' = 'card') {
     captured = lastCaptured
     return {
       status: 200,
+      ...(finance.peer === null ? {} : { financialConsumerId: finance.peer }),
       body: {
         version: 1,
         reference: {
@@ -565,7 +575,172 @@ test('assinatura nova não inventa período; falha de concessão conserva compra
   expect(f.gw.calls.ensureBuyer).toHaveLength(1)
 })
 
-test('confirmação síncrona registra o contato congelado, mesmo se o lead mudou durante a cobrança', async () => {
+test('polling não cria comprador nem concede V2 sem autoridade financeira atual', async () => {
+  const f = await fixture()
+  await f.repo.recordAcceptedPurchaseSource({
+    id: f.accepted.id,
+    leadId: f.lead.id,
+    paymentId: f.paymentId,
+  })
+  await f.repo.markPaid(f.lead.id, f.clock(), f.paymentId)
+  f.finance.status = 503
+  await runPostPayment(f.lead.id, {
+    ...f.deps,
+    gateway: f.gw.gateway,
+    resolveOffer: () => null,
+  })
+  expect(f.gw.calls.ensureBuyer).toHaveLength(0)
+  expect(f.gw.calls.grant).toHaveLength(0)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).toBeNull()
+  expect(f.hooks).toEqual([])
+})
+
+test.each([
+  'missing-peer',
+  'wrong-peer',
+  'pending',
+  'refunded',
+  'unavailable',
+  'missing-port',
+  'missing-invoice',
+])('polling mantém entrega pendente com %s sem cair nos hooks legados', async (failure) => {
+  const f = await fixture()
+  await f.repo.recordAcceptedPurchaseSource({
+    id: f.accepted.id,
+    leadId: f.lead.id,
+    paymentId: f.paymentId,
+  })
+  await f.repo.markPaid(f.lead.id, f.clock(), f.paymentId)
+  if (failure === 'missing-peer') f.finance.peer = null
+  if (failure === 'wrong-peer') f.finance.peer = 'another-owner'
+  if (failure === 'pending') {
+    f.finance.facts!.status = 'PENDING'
+    f.finance.facts!.captures = []
+  }
+  if (failure === 'refunded') {
+    f.finance.facts!.captures[0]!.state = 'REFUNDED'
+    f.finance.facts!.captures[0]!.refundedAt = f.clock().toISOString()
+  }
+  if (failure === 'unavailable') {
+    f.finance.facts!.unavailable = 'CAPTURE_LIMIT'
+    f.finance.facts!.captures = []
+  }
+  if (failure === 'missing-invoice') f.repo.acceptedPurchaseForPayment = async () => null
+  const deps = {
+    ...f.deps,
+    gateway: f.gw.gateway,
+    resolveOffer: () => null,
+    ...(failure === 'missing-port' ? { deliverAcceptedPurchase: undefined } : {}),
+  }
+  await runPostPayment(f.lead.id, deps)
+  expect(f.gw.calls.ensureBuyer).toHaveLength(0)
+  expect(f.gw.calls.grant).toHaveLength(0)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).toBeNull()
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.membersGrantedAt).toBeNull()
+  expect(f.hooks).toEqual([])
+})
+
+test('polling fixa o peer da primeira consulta e recusa troca dele durante Auth', async () => {
+  const f = await fixture()
+  await f.repo.recordAcceptedPurchaseSource({
+    id: f.accepted.id,
+    leadId: f.lead.id,
+    paymentId: f.paymentId,
+  })
+  await f.repo.markPaid(f.lead.id, f.clock(), f.paymentId)
+  f.finance.beforeRead = (read) => {
+    if (read === 2) {
+      f.finance.peer = 'another-owner'
+      f.finance.facts!.consumerId = 'another-owner'
+    }
+  }
+  await runPostPayment(f.lead.id, {
+    ...f.deps,
+    gateway: f.gw.gateway,
+    resolveOffer: () => null,
+  })
+  expect(f.finance.reads).toBe(2)
+  expect(f.gw.calls.ensureBuyer).toHaveLength(1)
+  expect(f.gw.calls.grant).toHaveLength(0)
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.buyer).not.toBeNull()
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.membersGrantedAt).toBeNull()
+  expect(f.hooks).toEqual([])
+})
+
+test.each([
+  false,
+  true,
+])('composição real do checkout preserva passos e retry após concessão, falha no passo: %s', async (failFirstHook) => {
+  const f = await fixture(),
+    { store } = createFakeMemberCommerceStore(f),
+    order: string[] = []
+  f.setClock(new Date())
+  await f.repo.recordAcceptedPurchaseSource({
+    id: f.accepted.id,
+    leadId: f.lead.id,
+    paymentId: f.paymentId,
+  })
+  await f.repo.markPaid(f.lead.id, f.clock(), f.paymentId)
+  const grant = f.gw.gateway.grantMembersAccess,
+    markGranted = f.repo.markAcceptedPurchaseGranted
+  f.gw.gateway.grantMembersAccess = async (input) => {
+    order.push('grant')
+    return grant(input)
+  }
+  let fail = failFirstHook
+  store.institutionEnrollmentsForLead = async () => {
+    order.push('institution')
+    if (fail) throw new Error('Controlled downstream hook failure')
+    return { enrollmentIds: [], productSku: null }
+  }
+  store.planChanges.completeForLead = async () => {
+    order.push('plan')
+    return null
+  }
+  f.repo.markAcceptedPurchaseGranted = async (input) => {
+    order.push('receipt')
+    return markGranted(input)
+  }
+  const deps = {
+    repo: f.repo,
+    gateway: f.gw.gateway,
+    resolveOffer: () => null,
+    ...makeCheckoutDelivery(
+      {
+        repo: f.repo,
+        gateway: f.gw.gateway,
+        env: {
+          COMMUNITY_URL: 'https://adult.example.invalid',
+          KIDS_COMMUNITY_URL: 'https://kids.example.invalid',
+        },
+        log: () => {},
+        alert: () => {},
+      },
+      store,
+    ),
+  }
+  await runPostPayment(f.lead.id, deps)
+  if (failFirstHook) {
+    expect(order).toEqual(['grant', 'institution', 'plan'])
+    expect((await f.repo.acceptedPurchase(f.accepted.id))?.membersGrantedAt).toBeNull()
+    expect(f.gw.calls.messages).toHaveLength(0)
+    fail = false
+    order.length = 0
+    await runPostPayment(f.lead.id, deps)
+  }
+  expect(order).toEqual(['grant', 'institution', 'plan', 'receipt'])
+  expect((await f.repo.acceptedPurchase(f.accepted.id))?.membersGrantedAt).not.toBeNull()
+  expect(f.gw.calls.messages.map((message) => message.input.channel)).toEqual(['email', 'whatsapp'])
+  expect(f.gw.calls.ensureBuyer).toHaveLength(1)
+  expect(f.finance.reads).toBe(failFirstHook ? 4 : 2)
+  order.length = 0
+  await runPostPayment(f.lead.id, deps)
+  expect(order).toEqual([])
+  expect(f.gw.calls.messages).toHaveLength(2)
+  expect(f.gw.calls.ensureBuyer).toHaveLength(1)
+})
+
+test('confirmação síncrona usa entrega financeira e contato congelado mesmo com lead alterado', async () => {
   const f = await fixture()
   await f.repo.recordAcceptedPurchaseSource({
     id: f.accepted.id,
@@ -573,9 +748,68 @@ test('confirmação síncrona registra o contato congelado, mesmo se o lead mudo
     paymentId: f.paymentId,
   })
   await f.repo.markPaid(f.lead.id, new Date(), f.paymentId)
-  const lead = (await f.repo.getLead(f.lead.id))!
-  await f.deps.fulfill(lead)
+  await runPostPayment(f.lead.id, {
+    ...f.deps,
+    gateway: f.gw.gateway,
+    resolveOffer: () => null,
+  })
   expect(f.gw.calls.ensureBuyer[0]?.input.email).toBe('original@example.invalid')
+  expect(f.finance.reads).toBe(2)
+  expect(f.hooks).toEqual(['afterGrant', 'welcome'])
+  expect(f.gw.calls.grant[0]?.input).toMatchObject({
+    financialPurchase: { contractId: f.accepted.id },
+  })
+})
+
+test.each([
+  false,
+  true,
+])('handler de polling exige autoridade além do status PAID, peer disponível: %s', async (hasPeer) => {
+  const f = await fixture()
+  await f.repo.recordAcceptedPurchaseSource({
+    id: f.accepted.id,
+    leadId: f.lead.id,
+    paymentId: f.paymentId,
+  })
+  f.gw.setStatus('PAID')
+  f.finance.peer = hasPeer ? 'funnel' : null
+  const deps = {
+    ...f.deps,
+    leadId: f.lead.id,
+    gateway: f.gw.gateway,
+    resolveOffer: () => null,
+  }
+  const response = await pixStatus(
+    new Request(`http://funnel.example.invalid/api/checkout/${f.paymentId}`),
+    f.paymentId,
+    deps,
+  )
+  expect(response.status).toBe(200)
+  expect(await response.json()).toMatchObject({ status: 'PAID' })
+  expect(f.gw.calls.ensureBuyer).toHaveLength(hasPeer ? 1 : 0)
+  expect(f.gw.calls.grant).toHaveLength(hasPeer ? 1 : 0)
+  expect(f.hooks).toEqual(hasPeer ? ['afterGrant', 'welcome'] : [])
+})
+
+test('fatura com contrato continua no caminho financeiro mesmo sem o espelho comercial legado', async () => {
+  const f = await fixture()
+  await f.repo.recordAcceptedPurchaseSource({
+    id: f.accepted.id,
+    leadId: f.lead.id,
+    paymentId: f.paymentId,
+  })
+  await f.repo.markPaid(f.lead.id, f.clock(), f.paymentId)
+  f.finance.status = 503
+  f.repo.paymentContext = async () => null
+  await runPostPayment(f.lead.id, {
+    ...f.deps,
+    gateway: f.gw.gateway,
+    resolveOffer: () => null,
+  })
+  expect(f.finance.reads).toBe(1)
+  expect(f.gw.calls.ensureBuyer).toHaveLength(0)
+  expect(f.gw.calls.grant).toHaveLength(0)
+  expect(f.hooks).toEqual([])
 })
 
 test('pós-pagamento usa a cobrança paga mesmo quando o ponteiro atual mudou para outra pendente', async () => {

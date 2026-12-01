@@ -256,6 +256,7 @@ export function createFunnelRepo(db: FunnelDatabase): FunnelRepo {
     markAcceptedPurchaseGranted: (input) => accepted.markAcceptedPurchaseGranted(input),
     recordAcceptedCyclePayment: (input) => accepted.recordAcceptedCyclePayment(input),
     acceptedPurchase: (id) => accepted.acceptedPurchase(id),
+    acceptedPurchaseForPayment: (id) => accepted.acceptedPurchaseForPayment(id),
     acceptedPurchaseForSubscription: (id) => accepted.acceptedPurchaseForSubscription(id),
     recordAcceptedPurchaseSource: (input) => accepted.recordAcceptedPurchaseSource(input),
     async createLead(funnel = null, attribution = null, quizDefinitionId = null) {

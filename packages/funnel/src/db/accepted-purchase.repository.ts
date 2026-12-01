@@ -149,6 +149,27 @@ export class DrizzleAcceptedPurchaseRepository implements AcceptedPurchasesPort 
       .limit(1)
     return row ? fromRow(row) : null
   }
+  async acceptedPurchaseForPayment(paymentId: string) {
+    const checked = IdentityUuidSchema.safeParse(paymentId)
+    if (!checked.success) return null
+    const [row] = await this.db
+      .select({ purchase: acceptedPurchaseContracts, leadId: leadPayments.leadId })
+      .from(leadPayments)
+      .innerJoin(
+        acceptedPurchaseContracts,
+        eq(acceptedPurchaseContracts.id, leadPayments.purchaseContractId),
+      )
+      .where(eq(leadPayments.paymentId, checked.data))
+      .limit(1)
+    if (!row) return null
+    if (
+      row.leadId !== row.purchase.leadId ||
+      !row.purchase.paymentId ||
+      (row.purchase.kind !== 'subscription' && row.purchase.paymentId !== checked.data)
+    )
+      throw new AcceptedPurchaseConflictError()
+    return fromRow(row.purchase)
+  }
   async recordAcceptedPurchaseSource(input: {
     id: string
     leadId: string

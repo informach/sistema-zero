@@ -82,6 +82,8 @@ export interface AcceptedPurchasesPort {
   markAcceptedPurchaseGranted(input: { id: string; accountId: string }): Promise<void>
   reserveAcceptedPurchase(input: AcceptedPurchaseReservation): Promise<StoredAcceptedPurchase>
   acceptedPurchase(id: string): Promise<StoredAcceptedPurchase | null>
+  /** Exact durable invoice ownership; never inferred from a lead's current checkout pointer. */
+  acceptedPurchaseForPayment(paymentId: string): Promise<StoredAcceptedPurchase | null>
   acceptedPurchaseForSubscription(subscriptionId: string): Promise<StoredAcceptedPurchase | null>
   recordAcceptedPurchaseSource(input: {
     id: string

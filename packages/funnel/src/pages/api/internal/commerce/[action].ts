@@ -1,23 +1,18 @@
 import type { APIRoute } from 'astro'
 import { getDb } from '../../../../db/client'
 import { FUNNEL_KEYS, getFunnelByKey } from '../../../../funnels/registry'
+import { makeCheckoutDelivery } from '../../../../server/checkout-delivery'
 import { getDeps } from '../../../../server/deps'
-import { extraProfileTermsFor, makeCompletePlanChanges } from '../../../../server/family-plan'
-import { makeFulfill } from '../../../../server/fulfillment'
-import {
-  codePlanTermsFor,
-  makeConfirmInstitutionEnrollments,
-} from '../../../../server/institution-enrollment'
+import { extraProfileTermsFor } from '../../../../server/family-plan'
+import { codePlanTermsFor } from '../../../../server/institution-enrollment'
 import { handleMemberCommerce } from '../../../../server/member-commerce'
 import { createMemberCommerceStore } from '../../../../server/member-commerce-store'
-import { composeAfterGrant, makeGrantMembers } from '../../../../server/members-grant'
-import { makeResolveOffer } from '../../../../server/offer'
 import { primaryOfferSlug } from '../../../../server/page-offer'
-import { makeSendWelcome } from '../../../../server/welcome-email'
 
 export const prerender = false
 export const POST: APIRoute = ({ request, params }) => {
-  const { repo, gateway, env, log, alert } = getDeps()
+  const deps = getDeps(),
+    { repo, gateway, env, log, alert } = deps
   const store = createMemberCommerceStore(getDb())
   const publicUrl = process.env.FUNNEL_PUBLIC_URL ?? request.url
   return handleMemberCommerce(request, params.action ?? '', {
@@ -50,26 +45,7 @@ export const POST: APIRoute = ({ request, params }) => {
     },
     checkout: {
       log,
-      fulfill: makeFulfill({ repo, gateway, log }),
-      grantMembers: makeGrantMembers({
-        gateway,
-        resolveOffer: makeResolveOffer(gateway, log),
-        repo,
-        log,
-        // Lote 14: confirma as inscrições pelo código ANTES de marcar `membersGrantedAt`. Lote 15:
-        // depois, conclui a troca de plano desta compra (cancela a assinatura antiga).
-        afterGrant: composeAfterGrant(
-          makeConfirmInstitutionEnrollments({ gateway, store, repo, log }),
-          makeCompletePlanChanges({ gateway, store, log, alert }),
-        ),
-      }),
-      sendWelcome: makeSendWelcome({
-        gateway,
-        communityUrl: env.COMMUNITY_URL,
-        kidsCommunityUrl: env.KIDS_COMMUNITY_URL,
-        repo,
-        log,
-      }),
+      ...makeCheckoutDelivery(deps, store),
     },
   })
 }

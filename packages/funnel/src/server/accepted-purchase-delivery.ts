@@ -24,6 +24,8 @@ export interface AcceptedPaymentNotice {
 /** Owning financial principal attested by the authenticated Gateway, never a notice/body field. */
 export interface AcceptedPurchaseDeliveryAuthority {
   expectedConsumerId?: string
+  /** Internal synchronous/polling composition; requires authenticated peer context on both RPCs. */
+  mode?: 'authenticated-response'
 }
 const buyerResponse = z.object({ userId: IdentityUuidSchema, created: z.boolean() })
 
@@ -40,7 +42,8 @@ export function makeAcceptedPurchaseDelivery(deps: {
   async function qualify(
     stored: StoredAcceptedPurchase,
     notice: AcceptedPaymentNotice,
-    expectedConsumerId: string,
+    expectedConsumerId: string | undefined,
+    requireResponsePeer: boolean,
   ) {
     const source =
       stored.kind === 'subscription'
@@ -52,9 +55,15 @@ export function makeAcceptedPurchaseDelivery(deps: {
         source: { kind: source.kind, id: source.id },
       })
       if (response.status !== 200) throw new PurchasePaymentRecoveryError(503)
+      if (requireResponsePeer && !response.financialConsumerId)
+        throw new PurchasePaymentRecoveryError(503)
+      const consumerId = expectedConsumerId ?? response.financialConsumerId
+      if (!consumerId) throw new PurchasePaymentRecoveryError(503)
+      if (response.financialConsumerId && response.financialConsumerId !== consumerId)
+        throw new PurchasePaymentRecoveryError(403)
       const proof = await verifyPurchasedFinancialCapture(response.body, {
         source: { kind: source.kind, id: source.id },
-        expectedConsumerId,
+        expectedConsumerId: consumerId,
         purchaseContractId: stored.id,
         initialPaymentId: stored.paymentId,
         paymentId: notice.paymentId,
@@ -63,6 +72,7 @@ export function makeAcceptedPurchaseDelivery(deps: {
       })
       if (proof.assessment.kind !== 'PAID') throw new PurchasePaymentRecoveryError(503)
       return {
+        consumerId,
         reference: proof.observation.reference,
         paidAt: proof.assessment.paidAt,
         period: proof.assessment.billingPeriod,
@@ -79,8 +89,9 @@ export function makeAcceptedPurchaseDelivery(deps: {
       ...notice,
       billingPeriod: notice.billingPeriod ? { ...notice.billingPeriod } : undefined,
     }
-    const expectedConsumerId = authority?.expectedConsumerId
-    if (!expectedConsumerId) throw new PurchasePaymentRecoveryError(503)
+    const requireResponsePeer = authority?.mode === 'authenticated-response',
+      expectedConsumerId = authority?.expectedConsumerId
+    if (!requireResponsePeer && !expectedConsumerId) throw new PurchasePaymentRecoveryError(503)
     let stored = await deps.repo.acceptedPurchase(notice.contractId)
     if (
       !stored?.paymentId ||
@@ -91,7 +102,7 @@ export function makeAcceptedPurchaseDelivery(deps: {
       throw new PurchasePaymentRecoveryError(409)
     const snapshot = stored.context.offerSnapshot,
       originalContextHash = stored.contextHash
-    await qualify(stored, notice, expectedConsumerId)
+    const firstProof = await qualify(stored, notice, expectedConsumerId, requireResponsePeer)
     if (!stored.buyer) {
       const email = stored.context.email
       if (!email) throw new PurchasePaymentRecoveryError(502)
@@ -132,7 +143,7 @@ export function makeAcceptedPurchaseDelivery(deps: {
     )
       throw new PurchasePaymentRecoveryError(409)
     stored = current
-    const proof = await qualify(stored, notice, expectedConsumerId),
+    const proof = await qualify(stored, notice, firstProof.consumerId, requireResponsePeer),
       period = proof.period
     const grant: GrantMembersInput = {
       userId: buyer.accountId,
