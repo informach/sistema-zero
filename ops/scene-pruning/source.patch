@@ -99586,16 +99586,16 @@ index 39119628f..c26a78944 100644
  describe('o gesto solta ou para o ▶ (`sceneGestureRunsClock`)', () => {
 diff --git a/packages/core/src/learning/scene/scene-retirement.test.ts b/packages/core/src/learning/scene/scene-retirement.test.ts
 new file mode 100644
-index 000000000..29e4fbee5
+index 000000000..3bb189056
 --- /dev/null
 +++ b/packages/core/src/learning/scene/scene-retirement.test.ts
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,67 @@
 +import { expect, test } from 'bun:test'
 +import { readFileSync } from 'node:fs'
 +import { resolve } from 'node:path'
 +import { z } from 'zod'
 +import { isManifestQuiz } from '../manifest-quiz'
-+import { SCENE_IDS } from './actions'
++import { SCENE_IDS, SCENE_PORTS, scenePorts } from './actions'
 +import { sceneModel } from './catalog'
 +import { isExperimentationActivity } from './index'
 +
@@ -99620,6 +99620,7 @@ index 000000000..29e4fbee5
 +    new Set([...policy.manifestScenes, 'copy-vs-original', 'lives']),
 +  )
 +  expect(SCENE_IDS).toHaveLength(52)
++  expect(new Set<string>(SCENE_PORTS)).toEqual(new Set(SCENE_IDS.flatMap(scenePorts)))
 +  for (const scene of SCENE_IDS) {
 +    expect(isExperimentationActivity({ type: 'experimentation', scene })).toBe(true)
 +    expect(sceneModel(scene).id).toBe(scene)

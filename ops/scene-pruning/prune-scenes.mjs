@@ -10,6 +10,7 @@ const policy = JSON.parse(readFileSync(join(root, 'docs/qa/scene-cleanup-2026120
 const retired = new Set(policy.removedScenes)
 const kept = new Set([...policy.manifestScenes, 'copy-vs-original', 'lives'])
 const quiz = new Set(policy.removedQuizScenes)
+const retiredPorts = new Set(['loop', 'camera', 'aim', 'even', 'recycle', 'copy'])
 const report = []
 const files = []
 // Derive action retirement from the canonical validator after scene branches were removed.
@@ -189,6 +190,10 @@ for (const path of files) {
     if (ts.isSwitchStatement(n) && actionType(n.expression)) {
       for (const clause of n.caseBlock.clauses)
         if (ts.isCaseClause(clause) && retiredActionTypes.has(string(clause.expression))) edit(clause, '', 'retired-action-handler')
+    }
+    if (ts.isSwitchStatement(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'port' && ts.isIdentifier(n.expression.expression) && ['action', 'value', 'acao'].includes(n.expression.expression.text)) {
+      for (const clause of n.caseBlock.clauses)
+        if (ts.isCaseClause(clause) && retiredPorts.has(string(clause.expression))) edit(clause, '', 'retired-port-handler')
     }
     if (ts.isTypeAliasDeclaration(n) && n.name.text === 'SceneAction' && ts.isUnionTypeNode(n.type)) {
       for (const member of n.type.types) {
