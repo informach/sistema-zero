@@ -10,6 +10,8 @@ Detalhamento do bloco 4 de `2026-12-01-primeira-entrega-financeira.md`. Executar
 
 ## Transporte
 
+Avanço do item 4: `MP-13-conta-ativa-da-compra.md` registra o status explícito na consulta interna existente de Auth e o adaptador estrito de Members. A composição com a conferência financeira e a derivação do contrato ainda está pendente; o item permanece aberto.
+
 O recibo financeiro já tem teto de 72 KiB; o corpo existente também repete fulfillment e termos para compatibilidade. O teto do corpo completo deve comportar essa duplicação e campos pequenos, com teste de UTF-8 perto do limite. A observação financeira de até 2 MiB permanece exclusivamente nas consultas privadas. A validação de Members usa o JSON bruto assinado para não aceitar campos removidos pela normalização do framework.
 
 ## Referência consultada

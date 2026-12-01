@@ -1327,6 +1327,30 @@ describe('Auth OTP (login passwordless + recuperação por código)', () => {
 describe('Auth admin routes (/auth/admin/users)', () => {
   const now = new Date()
 
+  test('existing internal account lookup explicitly reports current status without cache or secrets', async () => {
+    const { app, users } = buildApp(),
+      statuses = ['active', 'pending', 'suspended', 'blocked'] as const,
+      ids = statuses.map((status) => seedUser(users, { status }))
+    const path = '/auth/internal/users/emails',
+      requestBody = { ids: [...ids, crypto.randomUUID()] }
+    expect((await app.handle(post(path, requestBody))).status).toBe(401)
+    const response = await app.handle(
+      post(path, requestBody, { 'x-internal-token': INTERNAL_TOKEN }),
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const body = (await response.json()) as {
+      users: { id: string; status: string; email: string; activated: boolean }[]
+    }
+    expect(body.users).toHaveLength(4)
+    for (const [index, id] of ids.entries()) {
+      const account = body.users.find((user) => user.id === id)
+      expect(account?.status).toBe(statuses[index]!)
+      expect(account?.email).toBe(`u-${id}@example.com`)
+      expect(account).not.toHaveProperty('passwordHash')
+    }
+  })
+
   function seedUser(
     users: InMemoryUserRepository,
     over: Partial<{

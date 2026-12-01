@@ -253,14 +253,17 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       // nome, NADA além (sem hash/role/telefone). Ids ausentes são omitidos.
       .post(
         '/users/emails',
-        async ({ body, headers }) => {
+        async ({ body, headers, set }) => {
           requireInternalToken(headers, deps.internalToken)
+          set.headers['cache-control'] = 'private, no-store'
           const found = await deps.users.listByIds([...new Set(body.ids)])
           return {
             users: found.map((u) => ({
               id: u.id,
               email: u.email,
               firstName: u.firstName,
+              // Explicit current state, also consumed by financial grants. Existence is not activity.
+              status: u.status,
               // Criou senha OU já entrou (a senha é opcional desde 15/11/2026).
               activated: u.isActivated(),
             })),
