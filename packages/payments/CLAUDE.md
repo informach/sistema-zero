@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Crédito mínimo P1-05: emissão e saldo coerentes (01/12/2026)
+
+Emissão da mesma referência compara valor sob a trava da conta: valor diferente
+conflita; repetição legítima conserva o lançamento. `available` usa um único
+SELECT para razão/reservas no mesmo snapshot, inclusive na leitura pública do
+saldo, e valida centavos seguros. Dois SELECTs em READ COMMITTED misturavam o
+razão anterior com reservas posteriores à aplicação, exibindo saldo inexistente.
+SQL real RED3/2→GREEN5/19, com bloqueio de tabela/pg_blocking_pids e aplicação
+atômica concorrente. Revisão independente limpa; reviews042. Sem DDL, emissão
+por rota ou integração Efí. Razão completo/reembolsos futuros não estão aceitos.
+
 ## Estorno integral durável (revisão 001, 29/11/2026)
 
 - A correção é de um risco herdado: o antigo bump de versão não reservava o pagamento durante o

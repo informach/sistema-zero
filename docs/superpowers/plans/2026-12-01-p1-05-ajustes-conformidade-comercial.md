@@ -66,6 +66,11 @@ comum, podendo misturar snapshots de apply/reserve. Confirmar em PostgreSQL real
 antes de fixar triagem/gravidade; corrigir aqui se válidos, sem devolver à outra
 sessão. Consultar instruções/docs atuais do pacote Payments antes de alterá-lo.
 
+**Verificado e corrigido em01/12:** ambos reproduzidos no Postgres próprio
+(RED3/2), corrigidos com comparação de emissão sob trava e único SELECT para
+o saldo (GREEN5/19). Revisão independente final limpa; reviews042 detalha
+evidência. Sem DDL/integração Efí/cobrança real. Tipos do novo delta no GitHub.
+
 ## Entrega da revisão
 
 Relacionar cada correção à promessa comercial e à evidência RED/GREEN. Registrar

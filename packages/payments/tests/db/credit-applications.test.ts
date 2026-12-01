@@ -29,7 +29,8 @@ describe.skipIf(!databaseUrl)('P1-05: aplicação de crédito no PostgreSQL real
   const consumer = 'funnel-p105'
 
   beforeAll(async () => {
-    connection = createDbConnection(databaseUrl as string, { max: 6 })
+    if (!databaseUrl) throw new Error('Banco de crédito não configurado.')
+    connection = createDbConnection(databaseUrl, { max: 6 })
     await migrate(connection.db, {
       migrationsFolder: path.join(
         import.meta.dir,
@@ -79,6 +80,75 @@ describe.skipIf(!databaseUrl)('P1-05: aplicação de crédito no PostgreSQL real
       'Crédito já aplicado não volta por liberação; o estorno é da P1-07.',
     )
     expect(await credits.balance(consumer, accountId)).toBe(10100)
+  }, 30_000)
+
+  test('mesma referência de emissão com outro valor conflita sem mudar o saldo', async () => {
+    const input = {
+      consumerId: consumer,
+      accountId: randomUUID(),
+      amountCents: 5000,
+      reference: 'credito-idempotente',
+    }
+    await credits.issue(input, now)
+    expect(await failure(credits.issue({ ...input, amountCents: 6000 }, now))).toBe(
+      'Esta referência de crédito já foi usada com outro valor.',
+    )
+    await credits.issue(input, new Date(now.getTime() + 1000))
+    expect(await credits.balance(consumer, input.accountId)).toBe(5000)
+  }, 30_000)
+
+  test('saldo não mistura o razão anterior com reservas posteriores a uma aplicação concorrente', async () => {
+    const accountId = randomUUID()
+    await credits.issue(
+      { consumerId: consumer, accountId, amountCents: 5000, reference: 'saldo-coerente' },
+      now,
+    )
+    const reserved = await credits.reserve(
+      consumer,
+      {
+        operationId: randomUUID(),
+        accountId,
+        orderId: randomUUID(),
+        amountCents: 5000,
+      },
+      now,
+    )
+    let reading: Promise<number> | undefined
+    try {
+      await connection.sql.begin(async (blocker) => {
+        await blocker`lock table payments.credit_applications in access exclusive mode`
+        const [owner] = await blocker`select pg_backend_pid() as pid`
+        if (!owner) throw new Error('Conexão bloqueadora não identificada.')
+        reading = credits.balance(consumer, accountId)
+        const deadline = Date.now() + 3000
+        let blocked = false
+        while (Date.now() < deadline) {
+          const [state] = await connection.sql`select exists (
+            select 1 from pg_stat_activity where datname = current_database()
+            and ${owner.pid}::int = any(pg_blocking_pids(pid))
+            and query like '%credit_applications%'
+          ) as blocked`
+          if (state?.blocked === true) {
+            blocked = true
+            break
+          }
+          await Bun.sleep(10)
+        }
+        if (!blocked) throw new Error('A consulta não chegou à trava real do PostgreSQL.')
+        // A mesma transação financeira troca reserva por débito. Saldo antes e depois = zero.
+        await blocker`insert into payments.credit_ledger_entries
+          (id, consumer_id, account_id, kind, amount_cents, application_id, reference, created_at)
+          values (${randomUUID()}, ${consumer}, ${accountId}, 'applied', 5000,
+            ${reserved.application.id}, ${`order:${reserved.application.orderId}`}, ${now.toISOString()})`
+        await blocker`update payments.credit_applications set state = 'applied', updated_at = ${now.toISOString()}
+          where id = ${reserved.application.id}`
+      })
+      if (!reading) throw new Error('Leitura concorrente não iniciada.')
+      expect(await reading).toBe(0)
+      expect(await credits.balance(consumer, accountId)).toBe(0)
+    } finally {
+      if (reading) await reading.catch(() => undefined)
+    }
   }, 30_000)
 
   test('corrida pela última unidade de saldo: só uma reserva passa', async () => {
