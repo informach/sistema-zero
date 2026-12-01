@@ -87,10 +87,17 @@ index d54470253..ca2383536 100644
 -  })
 -})
 diff --git a/packages/members/tests/integration/meu-jeito-import.test.ts b/packages/members/tests/integration/meu-jeito-import.test.ts
-index cf48bec94..31dec8394 100644
+index cf48bec94..034f7b456 100644
 --- a/packages/members/tests/integration/meu-jeito-import.test.ts
 +++ b/packages/members/tests/integration/meu-jeito-import.test.ts
-@@ -26,7 +26,9 @@ import {
+@@ -20,13 +20,16 @@
+ import { describe, expect, test } from 'bun:test'
+ import { randomUUID } from 'node:crypto'
+ import { resolve } from 'node:path'
++import { z } from 'zod'
+ import {
+   isLearningManifest,
+   type LearningManifest,
    manifestoParaDestino,
  } from '@sistemazero/core/learning'
  import { changeDraft, publishDraft, readDraft } from '../draft-authoring-helpers'
@@ -100,7 +107,7 @@ index cf48bec94..31dec8394 100644
  
  const aulaSlug = (n: number) => `aula-${String(n).padStart(2, '0')}`
  const ehPinta = (n: number) => n >= 2 && n <= 5
-@@ -112,7 +114,8 @@ function legado(n: number, novo: LearningManifest): unknown {
+@@ -112,7 +115,8 @@ function legado(n: number, novo: LearningManifest): unknown {
  for (const audience of ['kids', 'adult'] as const)
    describe(`O Jogo do Meu Jeito ${audience}: as oito aulas pela importação`, () => {
      test('importa, publica em ordem (a 6 antes da 3 é recusada), reimporta e retira o antigo', async () => {
@@ -110,20 +117,29 @@ index cf48bec94..31dec8394 100644
        const slug = `o-jogo-do-meu-jeito${audience === 'adult' ? '-adulto' : ''}`
        const course = seedSampleCourse(env.courses, slug, 'published', audience)
        // O seed reserva duas aulas; as outras seis são criadas no mesmo módulo, como no Admin.
-@@ -151,6 +154,20 @@ for (const audience of ['kids', 'adult'] as const)
+@@ -151,6 +155,29 @@ for (const audience of ['kids', 'adult'] as const)
            }),
          )
        async function importar(n: number, document: unknown) {
 +        if (isLearningManifest(document)) {
++          const targetResponse = await request(n, 'import-preview', { document, mode: 'preserve' })
++          expect(targetResponse.status).toBe(200)
++          const targets = z.object({ sections: z.array(z.object({
++            id: z.string(), workspaceBlockId: z.string().nullable(),
++          })) }).parse(await targetResponse.json())
 +          for (const block of document.blocks) {
 +            if (!('content' in block) || block.content.kind !== 'pinta' || block.content.gallery)
 +              continue
++            const workspace = document.sections.find(section => section.workspaceKey === block.key)
++            const sectionId = workspace ? importedLearningId(lessonOf(n), 'section', workspace.key) : null
++            const blockId = targets.sections.find(section => section.id === sectionId)?.workspaceBlockId
++            if (!blockId) throw new Error('A prévia precisa informar o ID preservado da oficina.')
 +            const attached = await models.publish(
 +              env.app,
 +              lessonOf(n),
 +              { content: block.content, draftOnly: true },
 +              {},
-+              importedLearningId(lessonOf(n), 'block', block.key),
++              blockId,
 +            )
 +            expect(attached.status, await attached.clone().text()).toBe(200)
 +          }
