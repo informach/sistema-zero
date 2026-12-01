@@ -1306,6 +1306,15 @@
           "coreRegression": { "files": 4, "passed": 39, "failed": 0, "assertions": 173 },
           "membersSql": { "passed": 6, "failed": 0, "assertions": 27 },
           "scope": "Root owns all adjustments. Correlated component ID, deterministic acquired period and Sao Paulo calendar corrected; genuine SQL proves invalid annual periods create no source/grant. Full-command receipt, atomic profile selection and preservation of prepaid current coverage remain pending. Not final review, deployment or P1-05 acceptance."
+        },
+        {
+          "kind": "coordinator_members_commercial_fixes",
+          "guide": "docs/implantacao/fase-1/ajustes-entrega-comercial.md",
+          "reviewPath": ".compozy/tasks/fase1-familias/reviews-041",
+          "initialFindingsResolved": 6,
+          "sqlRegression": { "files": 3, "passed": 78, "failed": 0, "assertions": 351 },
+          "migration": "0201_watery_raider",
+          "scope": "Complete commercial command and durable receipt in existing ledger; atomic delivery/profile batch; prepaid current coverage and unpaid gaps preserved; reentry after release uses new historical allocation; existing active profiles do not consume capacity twice. Independent final delta review clean. Global types/CI and deployment of new delta pending; identity, financing, checkout and full P1-05 acceptance remain open."
         }
       ],
       "limitations": [

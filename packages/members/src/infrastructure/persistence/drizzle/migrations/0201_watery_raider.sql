@@ -1,0 +1,1 @@
+ALTER TABLE "members"."access_rights_operations" ADD COLUMN "result" jsonb;

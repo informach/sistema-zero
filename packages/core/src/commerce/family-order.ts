@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import type { ResourceRef } from '../access-rights'
 import { CentsSchema, InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
 import {
   type FamilyOfferBenefits,
@@ -406,7 +405,10 @@ export function benefitDelivery(
       profileCapacity: benefits.libraryProfileCapacity * quantity,
     }
   }
-  const resources: ResourceRef[] = []
+  const resources: Extract<
+    PurchasedOfferComponent['delivery'],
+    { kind: 'resource_access' }
+  >['resources'][number][] = []
   if (benefits.journey) resources.push({ kind: 'journey', audience: 'kids' })
   if (benefits.freeTools) for (const tool of FREE_TOOLS) resources.push({ kind: 'free_tool', tool })
   if (benefits.game) resources.push({ kind: 'arquipelago', worldRef: 'vagalume' })
