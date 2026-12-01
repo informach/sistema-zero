@@ -16,6 +16,7 @@ import type { LearnerStorageAuthority } from './domain/ports/learner-storage-aut
 import { createAccessIdentityHttpGateway } from './infrastructure/gateways/access-identity-http.gateway'
 import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
+import { createStaffAccessRightsAuthorityHttpGateway } from './infrastructure/gateways/staff-access-rights-authority-http.gateway'
 import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from './infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from './infrastructure/persistence/drizzle/access-work-ownership.repository'
@@ -108,7 +109,22 @@ export function createAccessRights(input: {
     logger,
   })
   const continuity = new WorkContinuityService({ rights, operations, ownership, clock, logger })
-  const operationsService = new AccessOperationsService({ operations, rights, clock, logger })
+  // reviews-039/002: a equipe só opera direitos com a sessão regular própria atestada pelo Auth
+  // (finalidade access_rights_admin). Sem o produtor implantado, o gateway falha fechado (503).
+  const admin = auth
+    ? createStaffAccessRightsAuthorityHttpGateway({
+        baseUrl: auth.baseUrl,
+        internalToken: auth.internalToken,
+        clock,
+      })
+    : undefined
+  const operationsService = new AccessOperationsService({
+    operations,
+    rights,
+    clock,
+    logger,
+    admin,
+  })
   const shadow = new AccessShadowService({
     rights,
     operations,
