@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — retorno do primeiro CI da recuperação.**
+Browser37d chegou à retomada após perda de ACK, mas falhou ao reconhecer:
+journal recebia recibo estrutural completo e parser estrito de referência o
+recusava. Corrigida projeção kind+nonce antes de lembrar/retirar, sem guardar
+dados infantis; regressão específica adicionada. Tipos corrigem fixtures com
+tupla explícita, guarda de elemento e parsing de JSON desconhecido. Integração
+das cenas externas revelou três testes de previsão ainda aceitando cenas
+retiradas: RED69/3→GREEN72/0 com negativos explícitos; catálogo/política
+mantidos. Core+retirement+helpers82/463 e AuthSQLdirigido3/31 passaram.
+Nova qualificação browser/tipos ainda necessária. Nada concluído por esse CI.
+
 **01/12 — recuperação de pedidos e diretório administrável integrados em código.**
 044001/003 continuam pending até browser/tipos/deploy. Auth0049 oficial adiciona
 ACK e fechamento negativo sob mesma cerca dos comandos; GET/list não acionam

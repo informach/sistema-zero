@@ -87,6 +87,26 @@ test('journal separa contas e pedidos de abas distintas sem guardar dados da cri
   expect(storage.length).toBe(1)
 })
 
+test('referência de recibo é projetada antes de lembrar e retirar; resultado e dados infantis nunca são guardados', () => {
+  const storage = memoryStorage(),
+    journal = profileRequestJournal(storage, randomUUID()),
+    receipt = {
+      kind: 'create' as const,
+      requestId: randomUUID(),
+      state: 'recorded',
+      profileLabel: 'Criança',
+    }
+  journal.remember(receipt)
+  expect(journal.read()).toEqual([{ kind: receipt.kind, requestId: receipt.requestId }])
+  expect(
+    [...storage.data.values()].some(
+      (value) => value.includes('Criança') || value.includes('state'),
+    ),
+  ).toBe(false)
+  journal.forget({ ...receipt, state: 'closed_without_effect' })
+  expect(journal.read()).toEqual([])
+})
+
 test('journal recusa armazenamento sem confirmação e corrupção não vira pedido ausente', () => {
   const storage = memoryStorage(),
     owner = randomUUID(),

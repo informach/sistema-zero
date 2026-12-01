@@ -19,6 +19,8 @@ const JournalEntry = z.strictObject({
 })
 export const requestKey = (ref: FamilyProfileRequestReference) => `${ref.kind}:${ref.requestId}`
 const prefix = (parentId: string) => `sz:profile-requests:v1:${IdentityUuidSchema.parse(parentId)}:`
+const referenceOnly = (input: FamilyProfileRequestReference) =>
+  FamilyProfileRequestReferenceSchema.parse({ kind: input.kind, requestId: input.requestId })
 
 /** One key per command: another tab cannot overwrite an unresolved request. No child data. */
 export function profileRequestJournal(storage: JournalStorage, parentId: string) {
@@ -42,14 +44,14 @@ export function profileRequestJournal(storage: JournalStorage, parentId: string)
       })
     },
     remember(input: FamilyProfileRequestReference) {
-      const ref = FamilyProfileRequestReferenceSchema.parse(input)
+      const ref = referenceOnly(input)
       const value = JSON.stringify({ version: 1, ...ref })
       storage.setItem(namespace + requestKey(ref), value)
       if (storage.getItem(namespace + requestKey(ref)) !== value)
         throw new Error('Não foi possível guardar a referência do pedido.')
     },
     forget(input: FamilyProfileRequestReference) {
-      const ref = FamilyProfileRequestReferenceSchema.parse(input)
+      const ref = referenceOnly(input)
       storage.removeItem(namespace + requestKey(ref))
       if (storage.getItem(namespace + requestKey(ref)) !== null)
         throw new Error('Não foi possível retirar a referência resolvida.')

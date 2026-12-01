@@ -15,7 +15,10 @@ import {
   PrepareFamilyProfileCommandSchema,
 } from '@sistemazero/core/profile-admission'
 import { FamilyProfileCreationDirectorySchema } from '@sistemazero/core/profile-admission/families'
-import { FamilyProfileRequestResolutionSchema } from '@sistemazero/core/profile-admission/requests'
+import {
+  FamilyProfileRequestPageSchema,
+  FamilyProfileRequestResolutionSchema,
+} from '@sistemazero/core/profile-admission/requests'
 import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
 import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -611,7 +614,9 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     })
     const first = await requests.list(h.actor, { kind: 'create', cursor: null, limit: 1 })
     expect(first.requests).toHaveLength(1)
-    expect(first.page.nextCursor).toBe(first.requests[0]?.requestId)
+    const firstRequest = first.requests[0]
+    if (!firstRequest) throw new Error('Página esperada sem pedido.')
+    expect(first.page.nextCursor).toBe(firstRequest.requestId)
     const second = await requests.list(h.actor, {
       kind: 'create',
       cursor: first.page.nextCursor,
@@ -706,7 +711,10 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
   test('diretório de criação filtra gestão atual antes do limite sem promover vínculo só financeiro', async () => {
     const p = await published(),
       h = await home(p.document),
-      manageable = ['ffffffff-ffff-4fff-8fff-fffffffffff0', 'ffffffff-ffff-4fff-8fff-fffffffffff1'],
+      manageable: [string, string] = [
+        'ffffffff-ffff-4fff-8fff-fffffffffff0',
+        'ffffffff-ffff-4fff-8fff-fffffffffff1',
+      ],
       directory = new DrizzleFamilyProfileDirectory(db().db, () => now)
     await db()
       .db.update(familyMembers)
@@ -2081,7 +2089,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       })
       const page = await request('GET', '?kind=create&limit=1')
       expect(page.status).toBe(200)
-      expect((await page.json()).requests).toHaveLength(1)
+      expect(FamilyProfileRequestPageSchema.parse(await page.json()).requests).toHaveLength(1)
       const closeRecorded = await request(
         'POST',
         `/create/${ref.requestId}/close-if-uncommitted`,
@@ -2093,7 +2101,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       const acknowledge = await request('POST', `/create/${ref.requestId}/acknowledgement`, {})
       expect(acknowledge.status).toBe(200)
       const empty = await request('GET', '?kind=create')
-      expect((await empty.json()).requests).toHaveLength(0)
+      expect(FamilyProfileRequestPageSchema.parse(await empty.json()).requests).toHaveLength(0)
       const closedId = randomUUID(),
         closed = await request('POST', `/create/${closedId}/close-if-uncommitted`, {})
       expect(FamilyProfileRequestResolutionSchema.parse(await closed.json())).toMatchObject({
