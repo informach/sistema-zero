@@ -18,6 +18,25 @@ export const ConversationHistoryQuerySchema = z.discriminatedUnion('kind', [
 ])
 export type ConversationHistoryQuery = z.infer<typeof ConversationHistoryQuerySchema>
 
+export const CaptureConversationHistorySchema = z.strictObject({
+  id: IdentityUuidSchema,
+  after: IdentityUuidSchema.nullable(),
+  limit,
+  reason: z.string().trim().min(5).max(1000),
+})
+export type CaptureConversationHistory = z.infer<typeof CaptureConversationHistorySchema>
+
+export interface ConversationHistoryPlan {
+  id: string
+  sourceVersion: 'teacher-conversations-v1'
+  after: string | null
+  upperBound: string | null
+  sourceHash: string
+  capturedBy: string
+  createdAt: string
+  candidates: ConversationHistoryCandidate[]
+}
+
 /** Read-only source reference, never a learner classification, attendance grant or frozen cohort. */
 export interface ConversationHistoryCandidate {
   id: string

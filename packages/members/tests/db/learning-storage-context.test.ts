@@ -59,6 +59,7 @@ import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
 import { DrizzleConversationHistoryReader } from '../../src/infrastructure/persistence/drizzle/conversation-history.reader'
+import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
@@ -88,6 +89,8 @@ import {
   avatarConfigs,
   canonicalLearnerProfiles,
   certificatesIssued,
+  conversationHistoryItems,
+  conversationHistoryPlans,
   courses,
   creations,
   galleryCopyAttempts,
@@ -450,7 +453,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       const proof = { ...staffProof('manage'), role: 'admin' as const },
         expired = new DrizzleConversationHistoryReader(
           current().db,
-          () => new Date(base + (++calls < 3 ? 0 : 2000)),
+          () => new Date(base + (++calls < 5 ? 0 : 2000)),
         )
       expect(
         await rejected(() => expired.preview(proof, { kind: 'start', limit: 1 })),
@@ -479,6 +482,219 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         await pending
       }
       expect(await current().db.select().from(learningConversations)).toHaveLength(0)
+    })
+
+    async function historicalCaptureFixture() {
+      const id = '00000000-0000-0000-0000-000000000001',
+        userId = randomUUID()
+      await current().db.insert(teacherThreads).values({
+        id,
+        userId,
+        accountId: null,
+        audience: 'kids',
+        contextType: 'general',
+        contextRef: null,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      const proof = { ...staffProof('manage'), role: 'admin' as const },
+        command = {
+          id: randomUUID(),
+          after: null,
+          limit: 2,
+          reason: 'Conferir histórico com origem ausente.',
+        },
+        repo = new DrizzleConversationHistoryPlanRepository(current().db, clock)
+      return { id, userId, proof, command, repo }
+    }
+
+    test('captura histórica guarda coorte e hashes imutáveis sem classificar, copiar mensagens ou renovar fonte', async () => {
+      const { id, userId, proof, command, repo } = await historicalCaptureFixture(),
+        first = await repo.capture(proof, command)
+      expect(first.state).toBe('recorded')
+      expect(first.plan.candidates).toHaveLength(1)
+      expect(first.plan.candidates[0]).toMatchObject({
+        id,
+        subjectId: userId,
+        historicalAccountId: null,
+      })
+      expect(first.plan.sourceHash).toMatch(/^[a-f0-9]{64}$/)
+      expect(await repo.read(proof, command.id)).toEqual(first.plan)
+      await current()
+        .db.update(teacherThreads)
+        .set({ title: 'Fonte mudou após captura' })
+        .where(eq(teacherThreads.id, id))
+      const latest = await new DrizzleConversationHistoryReader(current().db, clock).preview(
+        proof,
+        { kind: 'start', limit: 2 },
+      )
+      expect(latest.candidates[0]?.sourceHash).not.toBe(first.plan.candidates[0]?.sourceHash)
+      const renewed = {
+        ...proof,
+        request: { ...proof.request, actor: { ...proof.request.actor, sessionId: randomUUID() } },
+        userVersion: 9,
+      }
+      expect(
+        await new DrizzleConversationHistoryPlanRepository(current().db, clock).capture(
+          renewed,
+          command,
+        ),
+      ).toEqual({ plan: first.plan, state: 'replayed' })
+      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, id))
+      expect(await repo.read(renewed, command.id)).toEqual(first.plan)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, id)),
+      ).toHaveLength(0)
+      const [stored] = await current()
+        .db.select()
+        .from(conversationHistoryPlans)
+        .where(eq(conversationHistoryPlans.id, command.id))
+      expect(stored).toMatchObject({
+        actorId: proof.request.actor.userId,
+        actorSessionSnapshotId: proof.request.actor.sessionId,
+        actorVersion: 0,
+        itemCount: 1,
+      })
+    })
+
+    test('captura histórica correlaciona nonce, pedido e operador e serializa repetição concorrente', async () => {
+      const { proof, command, repo } = await historicalCaptureFixture(),
+        outcomes = await Promise.all([repo.capture(proof, command), repo.capture(proof, command)])
+      expect(outcomes.map((r) => r.state).sort()).toEqual(['recorded', 'replayed'])
+      expect(outcomes[0]?.plan).toEqual(outcomes[1]?.plan)
+      for (const changed of [
+        { ...command, limit: 1 },
+        { ...command, reason: 'Outro motivo de captura.' },
+        { ...command, after: randomUUID() },
+      ])
+        expect(await rejected(() => repo.capture(proof, changed))).toBeInstanceOf(
+          LearningConflictError,
+        )
+      expect(
+        await rejected(() => repo.capture({ ...staffProof('manage'), role: 'admin' }, command)),
+      ).toBeInstanceOf(LearningConflictError)
+      expect((await repo.capture(proof, { ...command, id: command.id.toUpperCase() })).state).toBe(
+        'replayed',
+      )
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryItems)
+          .where(eq(conversationHistoryItems.planId, command.id)),
+      ).toHaveLength(1)
+    })
+
+    test('captura histórica vazia mantém resultado aceito mesmo com nova fonte posterior', async () => {
+      const proof = { ...staffProof('manage'), role: 'admin' as const },
+        command = {
+          id: randomUUID(),
+          after: 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee',
+          limit: 2,
+          reason: 'Conferir faixa sem histórico.',
+        },
+        repo = new DrizzleConversationHistoryPlanRepository(current().db, clock),
+        empty = await repo.capture(proof, command)
+      expect(empty.plan).toMatchObject({ after: command.after, upperBound: null, candidates: [] })
+      await current().db.insert(teacherThreads).values({
+        id: 'ffffffff-ffff-ffff-ffff-ffffffffffff',
+        userId: randomUUID(),
+        accountId: null,
+        audience: 'kids',
+        contextType: 'general',
+        contextRef: null,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+      expect(await repo.capture(proof, command)).toEqual({ plan: empty.plan, state: 'replayed' })
+      expect(
+        (await repo.capture(proof, { ...command, id: randomUUID() })).plan.candidates,
+      ).toHaveLength(1)
+    })
+
+    test('captura histórica detecta ledger divergente sem reconstruir ou reparar pela fonte atual', async () => {
+      const { proof, command, repo } = await historicalCaptureFixture()
+      await repo.capture(proof, command)
+      await current()
+        .db.update(conversationHistoryItems)
+        .set({ messageCount: 1 })
+        .where(eq(conversationHistoryItems.planId, command.id))
+      expect(await rejected(() => repo.read(proof, command.id))).toBeInstanceOf(
+        LearningConflictError,
+      )
+      expect(await rejected(() => repo.capture(proof, command))).toBeInstanceOf(
+        LearningConflictError,
+      )
+      await current()
+        .db.update(conversationHistoryItems)
+        .set({ messageCount: 0 })
+        .where(eq(conversationHistoryItems.planId, command.id))
+      await current()
+        .db.update(conversationHistoryPlans)
+        .set({ command: { ...command, reason: 'Motivo adulterado após captura.' } })
+        .where(eq(conversationHistoryPlans.id, command.id))
+      expect(await rejected(() => repo.read(proof, command.id))).toBeInstanceOf(
+        LearningConflictError,
+      )
+    })
+
+    test('captura histórica desfaz plano e itens se o prazo vence durante INSERT, apesar de mutação externa', async () => {
+      const { proof, command } = await historicalCaptureFixture()
+      let time = base
+      const repo = new DrizzleConversationHistoryPlanRepository(current().db, () => new Date(time)),
+        locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      await current().db.execute(
+        sql`create function members.test_block_history_capture() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:history-capture',0)); return NEW; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_block_history_capture before insert on members.conversation_history_items for each row execute function members.test_block_history_capture()`,
+      )
+      const holder = current().db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended('storage-test:history-capture',0))`,
+        )
+        locked.resolve()
+        await release.promise
+      })
+      await locked.promise
+      const pending = rejectedOrNull(() => repo.capture(proof, command))
+      try {
+        await waitForDatabaseWait()
+        time = base + 2000
+        proof.validUntil = new Date(base + 4000).toISOString()
+        command.reason = 'Motivo alterado durante espera.'
+        release.resolve()
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+        await current().db.execute(
+          sql`drop trigger test_block_history_capture on members.conversation_history_items`,
+        )
+        await current().db.execute(sql`drop function members.test_block_history_capture()`)
+      }
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryPlans)
+          .where(eq(conversationHistoryPlans.id, command.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryItems)
+          .where(eq(conversationHistoryItems.planId, command.id)),
+      ).toHaveLength(0)
     })
   })
 

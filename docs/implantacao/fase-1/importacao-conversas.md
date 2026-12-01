@@ -1,7 +1,8 @@
 # Conferência e importação do histórico de conversas
 
-P1-02 em implementação. A conferência está preparada, sem DI, rota ou aplicação
-de dados. Coorte durável, classificação, importação e corte ainda são obrigatórios.
+P1-02 em implementação. A conferência e a captura durável estão preparadas, sem
+DI, rota ou aplicação de dados reais. Classificação, importação e corte continuam
+obrigatórios.
 
 `DrizzleConversationHistoryReader.preview` exige uma decisão atual do Auth para
 `manage`, com sessão própria e papel `admin` ou `superadmin`. Também recusa a
@@ -32,6 +33,37 @@ edições e microssegundos, ausência de conteúdo privado, papel/finalidade, ce
 do operador, expiração e timeout real. Suíte consolidada:164 testes/779 asserções;
 foco de histórico/equipe após ajustes de tipos:12/67. Revisão independente limpa.
 Sem DDL, novas tabelas, DI ou rotas.
+
+## Captura durável preparada
+
+`DrizzleConversationHistoryPlanRepository.capture` registra até200 referências
+por comando, com limite inferior explícito e limite superior derivado dos IDs
+realmente capturados. Um único SELECT/snapshot calcula os hashes completos da
+fonte. Plano, itens, hash agregado e proveniência do operador são gravados na
+mesma transação. O ledger conserva a conta, SID e versão reais da aprovação de
+captura. Não inclui o texto das mensagens e não substitui seu backup.
+
+O UUID de operação correlaciona o comando inteiro e o operador. Concorrência
+ou repetição após nova sessão do mesmo operador devolvem o retrato original,
+inclusive vazio, mantendo o SID original da captura. Não atualiza o plano pela
+fonte atual. Outra pessoa ou um comando diferente não podem adotar o nonce.
+A leitura reconfere hashes, contagens, limites e comando; divergência recusa
+sem reconstruir o ledger. A origem ausente permanece ausente.
+
+`0191_clever_sentinels` foi gerada pelo CLI oficial: cria somente
+`conversation_history_plans`, `conversation_history_items` e sua FK. IDs da fonte
+e snapshots do operador não têm FK para registros que possam ser removidos;
+isso conserva a referência auditável após uma remoção, sem dar permissão de uso.
+A comparação dos snapshots190/191 confirmou duas tabelas adicionadas, nenhuma
+tabela existente alterada e nenhuma outra mudança estrutural. Não houve DML na
+migration nem alteração do histórico publicado.
+
+Cinco casos novos verificam captura atômica, nonce concorrente, sessão renovada,
+fonte editada/excluída, vazio persistido, integridade e rollback durante INSERT
+com prova/pedido alterados pelo chamador. SQL consolidado169/807, foco histórico
+9/54, journal3/3; revisão independente limpa. Não houve captura operacional real,
+classificação ou importação. Coortes com origem ausente continuam pendentes de
+evidência. Capturar referências não aprova o corte nem garante backup do conteúdo.
 
 O plano detalhado está em
 `docs/superpowers/plans/2026-12-01-p1-02-importacao-conversas.md`. A importação

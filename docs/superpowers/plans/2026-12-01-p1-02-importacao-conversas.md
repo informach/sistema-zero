@@ -51,8 +51,11 @@ persistente. Não usar essa prévia como coorte aprovada ou prova de classifica�
 
 ## 2. Coorte e classificação duráveis
 
-- [ ] Capturar no ledger as referências/hashes no mesmo snapshot, com autor e
+- [x] Capturar no ledger as referências/hashes no mesmo snapshot, com autor e
   versão reais; coorte e revisão não são editadas silenciosamente.
+
+Captura preparada:0191_clever_sentinels oficial, somente2tabelas+FKnova. Não
+classifica ou copia payloads. SQL169/807, foco9/54, journal3/3, review limpo.
 - [ ] Registrar evidência de cada decisão por conversa: sujeito real, origem,
   escopo e referência/hash da prova, revisão e operador atual. Conferir perfil
   canônico existente para crianças, sem criar pelo GET ou preencher com guardião.

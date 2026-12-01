@@ -2,6 +2,21 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: coorte histórica durável preparada, sem DI.**
+0191_clever_sentinels CLI oficial:2tabelas novas eFKnova, snapshot sem nenhuma
+alteração existente/outroDDL. Captura<=200 refs/hash numSELECT, plano/itens/hash
+agregado e conta/SID/version reais atômicos. Nonce por comando/operador, replay
+conserva captura original/vazia após nova sessão e fonte editada/excluída; read
+confere integridade sem reparar. Não classifica/copiapayload/fazbackup. Helpers
+de fonte/contexto compartilhados com preview. SQL169/807, foco9/54, journal3/3,
+review independente limpo. Sem DML/DI/rotas/apply real. Após publicação191 fica
+imutável; produção journalgateP120 continua separado. c8ddSQL7GitHub46617487924,
+SSH46617488235 e tipos aprendizagem/identidade/financeiro46617487980 aprovados;
+interfaces ainda ativas. Globalcf6 todoschecks de código passou, deployativo;
+Railwayreadonly mostra buildscf6 emandamento, não é Auth7ac READY confirmado.
+Próximo: classificação por evidência/importador, jobs/consumidores/efeitos,
+licença/V2/UX/corte. P102/021001 abertos, P104 outra sessão. Preservar WIP LOCAL.
+
 **P1-02 ativa: conferência histórica readonly preparada, sem DI.**
 Preview por prova própria manage/admin atual, cerca do operador e janela SQL.
 Hash integral PostgreSQL JSONB/UTC cobre thread/mensagens/staffReads com µs;

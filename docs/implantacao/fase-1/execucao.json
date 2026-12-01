@@ -165,6 +165,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_history_durable_capture_prepared",
+          "migration": "0191_clever_sentinels; official CLI; two new tables and FK only",
+          "sql": "169pass/0fail/807asserts",
+          "historyFocused": "9pass/0fail/54asserts",
+          "journal": "3pass/0fail/3asserts",
+          "independentReview": "clean; no empty review round",
+          "scope": "Atomic bounded capture of source references/hash and actual administrative actor/session/version. Immutable replay even after source changes or empty capture; ledger integrity checked. No payload backup, identity classification, import, DI/routes or operational apply. Existing tables unchanged in snapshot comparison. Does not close P1-02 or021001; production journal reconciliation remains separate."
+        },
+        {
           "kind": "conversation_history_preview_prepared",
           "sql": "164pass/0fail/779asserts",
           "historyAndStaffFocused": "12pass/0fail/67asserts",

@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: coorte histórica durável preparada (01/12/2026, sem DI)
+
+0191_clever_sentinels oficial cria só conversation_history_plans/items e FKnova.
+Captura<=200 referências/hashes em um SELECT, plano/itens/prova do operador
+atômicos. Guarda conta/SID/users.version reais, origemNULL intacta. Nonce exige
+mesmo comando/operador; nova sessão repete captura original, inclusive vazia,
+sem atualizar pela fonte. Read reconfere integridade/limites/contagens. Fonte/
+contexto administrativo compartilhados com preview; readonly RR, escrita com
+cerca de conta e prazo até final. Não é classificação, cópia ou backup de payload.
+SQL169/807, foco9/54, journal3/3 e review independente limpo. Snapshot190→191:
+2tabelas novas, existentes intactas. Sem DI/rotas/apply real; classificação/
+importador/corte e P102/021001 abertos. Journalprod continua gateP120 separado.
+
 ## P1-02: conferência histórica de conversas preparada (01/12/2026, sem DI)
 
 ConversationHistoryReader.preview exige prova staff manage atual e admin/superadmin,

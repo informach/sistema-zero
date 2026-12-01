@@ -2194,6 +2194,69 @@ export const learningConversationStaffReads = members.table(
   ],
 )
 
+/** Immutable administrative source captures. No learner classification is implied by these rows. */
+export const conversationHistoryPlans = members.table(
+  'conversation_history_plans',
+  {
+    id: uuid('id').primaryKey(),
+    sourceVersion: varchar('source_version', { length: 40 }).notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    command: jsonb('command')
+      .$type<
+        import('../../../domain/conversations/conversation-history').CaptureConversationHistory
+      >()
+      .notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    afterId: uuid('after_id'),
+    upperBound: uuid('upper_bound'),
+    itemCount: integer('item_count').notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'conversation_history_plans_source_check',
+      sql`${t.sourceVersion}='teacher-conversations-v1'`,
+    ),
+    check('conversation_history_plans_actor_version_check', sql`${t.actorVersion}>=0`),
+    check('conversation_history_plans_count_check', sql`${t.itemCount} between 0 and 200`),
+    check(
+      'conversation_history_plans_bounds_check',
+      sql`(${t.itemCount}=0 and ${t.upperBound} is null) or (${t.itemCount}>0 and ${t.upperBound} is not null and (${t.afterId} is null or ${t.upperBound}>${t.afterId}))`,
+    ),
+    check(
+      'conversation_history_plans_hash_check',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+  ],
+)
+
+export const conversationHistoryItems = members.table(
+  'conversation_history_items',
+  {
+    planId: uuid('plan_id')
+      .notNull()
+      .references(() => conversationHistoryPlans.id, { onDelete: 'cascade' }),
+    conversationId: uuid('conversation_id').notNull(),
+    sourceUserId: uuid('source_user_id').notNull(),
+    historicalAccountId: uuid('historical_account_id'),
+    audience: courseAudienceEnum('audience').notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    messageCount: integer('message_count').notNull(),
+    staffReadCount: integer('staff_read_count').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.planId, t.conversationId] }),
+    check('conversation_history_items_hash_check', sql`${t.sourceHash} ~ '^[a-f0-9]{64}$'`),
+    check(
+      'conversation_history_items_counts_check',
+      sql`${t.messageCount}>=0 and ${t.staffReadCount}>=0`,
+    ),
+  ],
+)
+
 // ── Zappy do Studio: histórico por PERFIL + projeto local ───────────────────
 // O snapshot do projeto NUNCA é persistido. Só pergunta, resposta validada e
 // metadados agregáveis; `expires_at` é renovado no uso (retenção deslizante 30d).
@@ -4527,6 +4590,8 @@ export const schema = {
   learningConversations,
   learningConversationMessages,
   learningConversationStaffReads,
+  conversationHistoryPlans,
+  conversationHistoryItems,
   zappyConversations,
   zappyMessages,
   zappyKnowledgeSources,
