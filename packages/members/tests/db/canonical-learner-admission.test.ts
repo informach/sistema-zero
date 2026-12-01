@@ -10,7 +10,7 @@ import { KidsProfileAdmissionService } from '../../src/application/kids-journey/
 import {
   CanonicalAccountRemovalRequiredError,
   LearnerProfileConflictError,
-} from '../../src/domain/kids-journey/learner-profile.errors'
+} from '../../src/domain/learning/learner-profile.errors'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import type { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import {

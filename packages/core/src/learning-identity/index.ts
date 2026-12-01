@@ -34,28 +34,37 @@ export const LearnerStorageScopeRequestSchema = LearnerProfileActorSchema
 export type LearnerStorageScopeRequest = z.infer<typeof LearnerStorageScopeRequestSchema>
 
 /** A current study identity is not a lesson license, payment proof or parental permission. */
+export const ResolvedLearnerStorageScopeSchema = z
+  .strictObject({
+    state: z.literal('resolved'),
+    actor: LearnerProfileActorSchema,
+    identity: LearnerStorageIdentitySchema,
+    authorizationVersion: VersionSchema,
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+  })
+  .superRefine((scope, ctx) => {
+    const start = Date.parse(scope.checkedAt),
+      end = Date.parse(scope.validUntil)
+    if (scope.identity.profileId !== scope.actor.profileId || end <= start || end > start + 2000)
+      ctx.addIssue({ code: 'custom', message: 'Identidade de estudo ou janela inconsistente.' })
+  })
 export const LearnerStorageScopeSchema = z
   .discriminatedUnion('state', [
     z.strictObject({ state: z.literal('denied'), actor: LearnerProfileActorSchema }),
-    z
-      .strictObject({
-        state: z.literal('resolved'),
-        actor: LearnerProfileActorSchema,
-        identity: LearnerStorageIdentitySchema,
-        authorizationVersion: VersionSchema,
-        checkedAt: InstantSchema,
-        validUntil: InstantSchema,
-      })
-      .superRefine((scope, ctx) => {
-        const start = Date.parse(scope.checkedAt),
-          end = Date.parse(scope.validUntil)
-        if (
-          scope.identity.profileId !== scope.actor.profileId ||
-          end <= start ||
-          end > start + 2000
-        )
-          ctx.addIssue({ code: 'custom', message: 'Identidade de estudo ou janela inconsistente.' })
-      }),
+    ResolvedLearnerStorageScopeSchema,
   ])
   .readonly()
 export type LearnerStorageScope = z.infer<typeof LearnerStorageScopeSchema>
+
+/** Trusted storage context from the authenticated boundary; never accepted as browser authority. */
+export const LearningStorageContextSchema = z
+  .discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('adult_account'), accountId: IdentityUuidSchema }),
+    z.strictObject({
+      kind: z.literal('learner_profile'),
+      scope: ResolvedLearnerStorageScopeSchema.readonly(),
+    }),
+  ])
+  .readonly()
+export type LearningStorageContext = z.infer<typeof LearningStorageContextSchema>

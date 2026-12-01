@@ -31,6 +31,7 @@ import {
   kidsJourneyPreparationOwners,
   leagueMembership,
   learningAttempts,
+  learningPreferences,
   lessonBlockProgress,
   lessonCompletions,
   lessonEvidence,
@@ -403,6 +404,16 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           or(
             inArray(profilePreferences.userId, userIds),
             eq(profilePreferences.accountId, accountId),
+          ),
+        )
+      // This legacy path has already refused every canonical child. Never infer child settings
+      // from the historical creator account; only the explicit adult namespace belongs here.
+      await tx
+        .delete(learningPreferences)
+        .where(
+          and(
+            eq(learningPreferences.subjectKind, 'adult_account'),
+            eq(learningPreferences.subjectId, accountId),
           ),
         )
       const pensaStore = new DrizzlePensaProjectRepository(this.db, () => cleanup.createdAt)

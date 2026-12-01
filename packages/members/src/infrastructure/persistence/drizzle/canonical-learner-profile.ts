@@ -2,14 +2,14 @@ import { eq, inArray, or, sql } from 'drizzle-orm'
 import {
   CanonicalAccountRemovalRequiredError,
   LearnerProfileConflictError,
-} from '../../../domain/kids-journey/learner-profile.errors'
+} from '../../../domain/learning/learner-profile.errors'
 import type { Database } from './db'
 import { canonicalLearnerProfiles, kidsJourneyEarned } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /** Auth has attested a real child. A creator's login fence cannot delete that child's identity. */
-export async function lockCanonicalLearnerForMaterialization(
+export async function lockCanonicalLearnerProfile(
   tx: Transaction,
   input: { profileId: string; creatorAccountSnapshotId: string },
   now: Date,

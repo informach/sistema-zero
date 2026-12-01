@@ -27,6 +27,7 @@ import {
   lockProfileAllocation,
 } from './profile-allocation-state'
 import { profileAllocations, profileReservationCancellations } from './schema'
+import { transientSqlFailure } from './transient-sql-failure'
 
 function reservationHash(command: FamilyProfileReservationCommand) {
   return sha256Hex(JSON.stringify({ kind: 'profile_admission_reservation', command }))
@@ -48,16 +49,6 @@ function currentWindow(start: Date, end: Date, validUntil: Date | null = null) {
   )
     throw new ProfileCapacityUnavailableError()
 }
-function transientSqlFailure(cause: unknown): boolean {
-  const seen = new Set<unknown>()
-  while (cause && typeof cause === 'object' && !seen.has(cause)) {
-    seen.add(cause)
-    if ('code' in cause && (cause.code === '55P03' || cause.code === '57014')) return true
-    cause = 'cause' in cause ? cause.cause : null
-  }
-  return false
-}
-
 /** Private provisioning boundary; Auth must supply current custody from its durable admission. */
 export class DrizzleProfileCapacityRepository implements ProfileCapacityRepository {
   constructor(

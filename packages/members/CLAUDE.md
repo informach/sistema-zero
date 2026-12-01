@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: persistência por sujeito (01/12/2026, preparada)
+
+Core LearningStorageContext distingue adulto de perfil com scope Auth resolvido.
+withLearningStorageRead/Write conferem lifecycle e prazo até pósSQL, sem HTTP sob
+locks. LockCanonicalLearnerProfile compartilhado com materialização preserva
+origem histórica; não confundir cerca do login com encerramento infantil. Erros
+de lifecycle ficam em domain/learning, sem reexport antigo.0187_perpetual_energizer
+CLI cria apenas learning_preferences, PK(kind,id), sem copiar tabela antiga ou
+ativar caller. UUID igual entre adulto/criança fica separado. Purga legada só
+remove novas preferências adultas exatas, após recusar escopo canônico. SQLnovo
+12/40, foco68/286, legado49/256, Core7/10 e revisão limpa. Sem DI/rotas novas.
+Guia docs/implantacao/fase-1/persistencia-sujeito.md; tabela antiga só se retira
+após writers saírem em TODOS ambientes, com preflight de dados no cutover.
+
 ## P1-02: materialização canônica infantil (01/12/2026, produtor preparado)
 
 RPC privado `/members/internal/kids-journey/materializations`, mesma credencial

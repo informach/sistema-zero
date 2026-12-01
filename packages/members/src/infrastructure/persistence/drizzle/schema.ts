@@ -49,6 +49,7 @@ import type {
   LessonSection,
   ProjectObjectiveResult,
 } from '@sistemazero/core/learning'
+import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import {
   LESSON_SET_MAX_LESSONS,
   LESSON_SET_MEETINGS_MAX,
@@ -131,6 +132,29 @@ import type { RoomState } from '../../../domain/room/room-catalog'
 // snapshots de outros serviços (auth/catalog/payments).
 export const members = pgSchema('members')
 
+/** Profile and adult account IDs may coincide; their settings must remain independent. */
+export const learningPreferences = members.table(
+  'learning_preferences',
+  {
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    palette: varchar('palette', { length: 32 }).$type<Palette>(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectKind, t.subjectId] }),
+    check(
+      'learning_preferences_subject_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile')`,
+    ),
+    check(
+      'learning_preferences_palette_ck',
+      sql`${t.palette} is null or ${t.palette} ~ '^[a-z0-9-]{1,32}$'`,
+    ),
+  ],
+)
+
+/** Old runtime table. No copying adapter: retire only after old writers leave every environment. */
 export const profilePreferences = members.table(
   'profile_preferences',
   {
@@ -4257,6 +4281,7 @@ export const accessDecisionAudit = members.table(
 )
 
 export const schema = {
+  learningPreferences,
   learnerMaterializationOperations,
   canonicalLearnerProfiles,
   profileReservationCancellations,

@@ -1310,6 +1310,13 @@
       "when": 1796086980001,
       "tag": "0186_third_fabian_cortez",
       "breakpoints": true
+    },
+    {
+      "idx": 187,
+      "version": "7",
+      "when": 1796090304062,
+      "tag": "0187_perpetual_energizer",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { LearnerStorageScopeSchema, LearningSubjectSchema } from '.'
+import { LearnerStorageScopeSchema, LearningStorageContextSchema, LearningSubjectSchema } from '.'
 
 const profileId = randomUUID(),
   creator = randomUUID(),
@@ -27,6 +27,22 @@ test('scope preserves creator provenance separately from the current session aut
     identity: { creatorAccountSnapshotId: creator },
   })
 })
+test('storage context requires a resolved child scope and keeps account namespace closed', () => {
+  expect(LearningStorageContextSchema.safeParse({ kind: 'learner_profile', scope }).success).toBe(
+    true,
+  )
+  expect(
+    LearningStorageContextSchema.safeParse({
+      kind: 'learner_profile',
+      scope: { state: 'denied', actor: scope.actor },
+    }).success,
+  ).toBe(false)
+  expect(
+    LearningStorageContextSchema.safeParse({ kind: 'adult_account', accountId: profileId, scope })
+      .success,
+  ).toBe(false)
+})
+
 test.each([
   { ...scope, identity: { ...scope.identity, profileId: randomUUID() } },
   { ...scope, validUntil: '2026-12-01T00:00:02.001Z' },

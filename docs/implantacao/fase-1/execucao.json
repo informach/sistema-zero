@@ -163,6 +163,16 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "learning_storage_context_and_namespaced_preferences_prepared",
+          "migration": "0187_perpetual_energizer",
+          "newSql": "12pass/0fail/40asserts",
+          "focusedSqlWithMaterializationAndCapacity": "68pass/0fail/286asserts",
+          "legacyJourneyAndPurge": "49pass/0fail/256asserts",
+          "core": "7pass/0fail/10asserts",
+          "preflight": "docs/implantacao/fase-1/evidencias/p1-02/learning-preferences-migration-preflight.json",
+          "scope": "Unidade de trabalho com namespace, cerca própria e prazo até pósSQL; novo repo sem DI/rota. Tabela antiga retida até retirar writers em todos os ambientes, sem copiar dados de teste ou presumir produção vazia no cutover. Não conclui P1-02."
+        },
+        {
           "kind": "learner_storage_identity_auth_producer",
           "membersPreparedTransport": "25pass/0fail/35asserts; independent review clean; no DI or productive route change",
           "sql": "46pass/0fail/171asserts",

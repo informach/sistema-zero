@@ -1,5 +1,7 @@
 import { DomainError } from '@sistemazero/core/errors'
 
+/** Identity lifecycle shared by learning, native resources and removal. */
+
 export class LearnerProfileConflictError extends DomainError {
   readonly code = 'LEARNER_PROFILE_CONFLICT'
   constructor() {

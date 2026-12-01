@@ -27,7 +27,7 @@ import {
   KidsJourneyInitializingError,
   KidsJourneyUnavailableError,
 } from '../../../domain/kids-journey/kids-journey.errors'
-import { LearnerProfileConflictError } from '../../../domain/kids-journey/learner-profile.errors'
+import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import {
   KIDS_JOURNEY_PREPARATION_STATUSES,
   type KidsJourneyCatalogCourse,
@@ -38,7 +38,7 @@ import {
   type KidsJourneyRepository,
   type KidsJourneySnapshot,
 } from '../../../domain/ports/kids-journey-repository.port'
-import { lockCanonicalLearnerForMaterialization } from './canonical-learner-profile'
+import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
 import type { Database } from './db'
 import { withKidsJourneyCatalogPublicationFence } from './kids-journey-catalog-fence'
@@ -846,7 +846,7 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
             (previous.requestHash !== requestHash || previous.profileId !== owner.userId)
           )
             throw new LearnerProfileConflictError()
-          await lockCanonicalLearnerForMaterialization(
+          await lockCanonicalLearnerProfile(
             tx,
             { profileId: owner.userId, creatorAccountSnapshotId: owner.accountId },
             new Date(),
