@@ -64,13 +64,16 @@ export function assertProviderReviewObservation(
 }
 
 /** Preserve reserved nested state across all public reads, snapshots and restore callers. */
-export function copyProviderFinancialReviewMetadata(
+export function copyProviderFinancialMetadata(
   metadata: Record<string, unknown>,
 ): Record<string, unknown> {
   return {
     ...metadata,
     ...(Object.hasOwn(metadata, 'providerFinancialReview')
       ? { providerFinancialReview: structuredClone(metadata.providerFinancialReview) }
+      : {}),
+    ...(Object.hasOwn(metadata, 'providerFullRefundEvidence')
+      ? { providerFullRefundEvidence: structuredClone(metadata.providerFullRefundEvidence) }
       : {}),
   }
 }

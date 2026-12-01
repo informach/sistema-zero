@@ -54,11 +54,16 @@ import {
 } from './plan-change-credit'
 import {
   assertProviderReviewObservation,
-  copyProviderFinancialReviewMetadata,
+  copyProviderFinancialMetadata,
   type ProviderFinancialReviewOwner,
   providerReviewInstant,
   readPaymentProviderFinancialReview,
 } from './provider-financial-review'
+import {
+  type NativeFullRefundEvidence,
+  type PaymentFullRefundEvidence,
+  readPaymentFullRefundEvidence,
+} from './provider-full-refund-evidence'
 import { readPurchaseContractReference } from './purchase-contract-reference'
 import {
   assertRefundMetadataNotSupplied,
@@ -266,6 +271,10 @@ export class PaymentAggregate extends AggregateRoot<string> {
    */
   static restore(snapshot: PaymentSnapshot): PaymentAggregate {
     readPaymentProviderFinancialReview(snapshot.metadata.providerFinancialReview, snapshot)
+    const fullRefund = readPaymentFullRefundEvidence(
+      snapshot.metadata.providerFullRefundEvidence,
+      snapshot,
+    )
     const credit = readPlanChangeCredit(snapshot.metadata.planChangeCredit)
     for (const claim of [
       ...readPlanChangeCreditHistory(snapshot.metadata.planChangeCreditHistory),
@@ -281,7 +290,13 @@ export class PaymentAggregate extends AggregateRoot<string> {
       )
         throw new ValidationError('Fonte financeira da reserva de crédito foi alterada')
     const refund = readRefundOperation(snapshot.metadata.refundOperation)
-    if (refund && (refund.state === 'SUCCEEDED') !== (snapshot.status === 'REFUNDED'))
+    if (refund?.state === 'SUPERSEDED' && !fullRefund)
+      throw new ValidationError('Operação encerrada sem a prova integral correspondente')
+    if (
+      refund &&
+      (refund.state === 'SUCCEEDED' || refund.state === 'SUPERSEDED') !==
+        (snapshot.status === 'REFUNDED')
+    )
       throw new ValidationError('Liquidação e estado da operação de estorno são incoerentes')
     for (const operation of [
       ...readRefundHistory(snapshot.metadata.refundOperationHistory),
@@ -341,7 +356,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
         boletoRequest: snapshot.boletoRequest,
         customer,
         description: snapshot.description,
-        metadata: copyProviderFinancialReviewMetadata(snapshot.metadata),
+        metadata: copyProviderFinancialMetadata(snapshot.metadata),
         failureReason: snapshot.failureReason,
         subscriptionId: snapshot.subscriptionId,
         createdAt: snapshot.createdAt,
@@ -534,6 +549,11 @@ export class PaymentAggregate extends AggregateRoot<string> {
       this.state.metadata.providerFinancialReview,
       this.providerFinancialReviewOwner(),
     )
+  }
+
+  get providerFullRefundEvidence(): PaymentFullRefundEvidence | null {
+    const source = this.toSnapshot()
+    return readPaymentFullRefundEvidence(source.metadata.providerFullRefundEvidence, source)
   }
 
   recordProviderFinancialReview(input: {
@@ -766,6 +786,11 @@ export class PaymentAggregate extends AggregateRoot<string> {
   refund(info?: { providerRefundId?: string; refundedAt?: Date }): void {
     if (this.refundOperation && this.refundOperation.state !== 'SUCCEEDED')
       throw new ValidationError('O provedor ainda não confirmou o estorno')
+    this.recordRefund(info)
+  }
+
+  /** One canonical transition/event, shared with independently qualified external money. */
+  private recordRefund(info?: { providerRefundId?: string; refundedAt?: Date }): void {
     this.transitionTo(PaymentStatus.REFUNDED)
     if (info?.providerRefundId || info?.refundedAt) {
       this.state.metadata = {
@@ -775,6 +800,119 @@ export class PaymentAggregate extends AggregateRoot<string> {
       }
     }
     this.addEvent(new PaymentRefundedEvent(this.id, { consumerId: this.state.consumerId }))
+  }
+
+  /** Trusted caller owes an authenticated read outside locks and its original CAS/commit lease. */
+  confirmProviderFullRefund(input: {
+    evidence: NativeFullRefundEvidence
+    expectedVersion: number
+    readStartedAt: Date
+    observedAt: Date
+    confirmedAt: Date
+  }): boolean {
+    if (this.status === 'REFUNDED') return false
+    if (this.isNew || this.status !== 'PAID' || input.expectedVersion !== this.version)
+      throw new ValidationError('A revisão da captura mudou antes da confirmação integral')
+    const readStartedAt = providerReviewInstant(input.readStartedAt),
+      observedAt = providerReviewInstant(input.observedAt),
+      confirmedAt = providerReviewInstant(input.confirmedAt)
+    const elapsed = Date.parse(confirmedAt) - Date.parse(readStartedAt)
+    if (elapsed < 0 || elapsed >= 15_000 || confirmedAt < observedAt)
+      throw new ValidationError('A leitura da devolução integral venceu')
+    const source = this.toSnapshot()
+    const record = readPaymentFullRefundEvidence(
+      {
+        version: 1,
+        paymentId: this.id,
+        consumerId: this.consumerId,
+        paymentVersion: this.version,
+        readStartedAt,
+        observedAt,
+        evidence: input.evidence,
+      },
+      {
+        ...source,
+        status: PaymentStatus.REFUNDED,
+        metadata: {
+          ...source.metadata,
+          refundedAt: input.evidence.refundedAt,
+          providerRefundId: input.evidence.providerRefundId,
+        },
+      },
+    )
+    if (!record) throw new ValidationError('A prova integral está ausente')
+    const current = this.providerFinancialReview
+    if (
+      current?.occurrences.some(
+        (item) => item.resolution === null && item.observedAt > readStartedAt,
+      )
+    )
+      throw new ValidationError('A confirmação começou antes da advertência financeira atual')
+    const resolved = current
+      ? ProviderFinancialReviewSchema.safeParse({
+          ...current,
+          occurrences: current.occurrences.map((item) =>
+            item.resolution !== null
+              ? item
+              : {
+                  ...item,
+                  resolution: {
+                    kind: 'FULL_REFUND',
+                    observedAt,
+                    refundedAt: record.evidence.refundedAt,
+                    providerRefundId: record.evidence.providerRefundId,
+                  },
+                },
+          ),
+        })
+      : null
+    if (resolved && !resolved.success)
+      throw new ValidationError('Resolução integral da revisão incoerente')
+    const operation = this.refundOperation
+    let completedOperation: RefundOperation | null = null
+    let history: RefundOperation[] | null = null
+    if (operation && ['EXECUTING', 'UNKNOWN', 'PENDING'].includes(operation.state)) {
+      const ownReceipt = record.evidence.receipts
+        .flatMap((receipt) => receipt.refunds)
+        .find(
+          (item) =>
+            item.id === operation.providerRefundId &&
+            item.amountInCents === operation.amountInCents &&
+            item.settledAt >= operation.startedAt,
+        )
+      // SUPERSEDED resolves the monetary situation, without claiming the uncertain execution failed.
+      completedOperation = {
+        ...operation,
+        state: ownReceipt ? 'SUCCEEDED' : 'SUPERSEDED',
+        observedAt,
+        completedAt: confirmedAt,
+        providerStatus: 'DEVOLVIDO',
+      }
+    } else if (operation?.state === 'REJECTED') {
+      // Preserve the actual failed attempt before recording that the money was returned independently.
+      history = [...readRefundHistory(this.state.metadata.refundOperationHistory), operation]
+      completedOperation = {
+        ...operation,
+        state: 'SUPERSEDED',
+        observedAt,
+        completedAt: confirmedAt,
+        providerStatus: 'DEVOLVIDO',
+      }
+    }
+    // All validation precedes mutation. No local refund operation or administrative actor is fabricated.
+    this.state.metadata = {
+      ...this.state.metadata,
+      providerFullRefundEvidence: record,
+      ...(resolved?.success ? { providerFinancialReview: resolved.data } : {}),
+      ...(completedOperation ? { refundOperation: completedOperation } : {}),
+      ...(history ? { refundOperationHistory: history } : {}),
+    }
+    this.recordRefund({
+      providerRefundId: record.evidence.providerRefundId,
+      refundedAt: new Date(record.evidence.refundedAt),
+    })
+    this.state.updatedAt = new Date(confirmedAt)
+    return true
   }
 
   get refundOperation(): RefundOperation | null {
@@ -843,6 +981,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
       !operation ||
       operation.executionId !== executionId ||
       operation.state === 'SUCCEEDED' ||
+      operation.state === 'SUPERSEDED' ||
       operation.state === 'REJECTED'
     )
       return false
@@ -1172,7 +1311,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
 
   /** Cópia rasa — mutar o retorno não altera o estado interno do agregado. */
   get metadata(): Record<string, unknown> {
-    return copyProviderFinancialReviewMetadata(this.state.metadata)
+    return copyProviderFinancialMetadata(this.state.metadata)
   }
 
   /** Id da assinatura-pai quando este pagamento é um ciclo recorrente (senão null). */
@@ -1232,7 +1371,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
       boletoRequest: this.state.boletoRequest,
       customer,
       description: this.state.description,
-      metadata: copyProviderFinancialReviewMetadata(this.state.metadata),
+      metadata: copyProviderFinancialMetadata(this.state.metadata),
       failureReason: this.state.failureReason,
       subscriptionId: this.state.subscriptionId,
       createdAt: this.state.createdAt,

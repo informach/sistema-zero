@@ -19,6 +19,7 @@ import { Money } from '../../src/domain/value-objects/money'
 import { PaymentMethod } from '../../src/domain/value-objects/payment-method'
 import { InProcessEventPublisher } from '../../src/infrastructure/events/in-process-event-publisher'
 import { parseCreatedCharge } from '../../src/infrastructure/gateways/efi/efi-creation-observation'
+import { assessPixFullRefund } from '../../src/infrastructure/gateways/efi/pix-full-refund-evidence'
 import {
   createDbConnection,
   type DbConnection,
@@ -391,6 +392,117 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
       )[0]?.n,
     ).toBe(1)
     expect(gateway.createdCount + gateway.cardCreatedCount + gateway.boletoCreatedCount).toBe(0)
+  })
+  test.each([
+    'none',
+    'superseded',
+    'matched',
+  ] as const)('qualified full refund persists native cash, private provenance and its capture atomically, local operation: %s', async (localOperation) => {
+    const paidAt = new Date(Date.now() - 10_000),
+      refundedAt = new Date(Date.now() - 500)
+    const payment = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(1000),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    const txid = payment.id.replaceAll('-', '')
+    payment.registerProviderCharge({ providerPaymentId: txid, txid })
+    payment.markPaid(paidAt)
+    const repository = new DrizzlePaymentRepository(conn.db)
+    await repository.save(payment)
+    let current = await repository.findById(payment.id)
+    if (!current) throw new Error('Expected owned paid source')
+    if (localOperation !== 'none') {
+      current.requestRefund(new Date(paidAt.getTime() + 1000))
+      await repository.save(current)
+      current = await repository.findById(payment.id)
+      if (!current) throw new Error('Expected original local operation')
+    }
+    current.recordProviderFinancialReview({
+      observation: {
+        providerPaymentId: txid,
+        localReference: txid,
+        method: 'PIX',
+        currency: 'BRL',
+        amountInCents: 1000n,
+        status: 'PAID',
+        paidAt: null,
+        reviewReason: 'REFUND_OBSERVED',
+      },
+      observedAt: new Date(Date.now() - 1000),
+    })
+    await repository.save(current)
+    current = await repository.findById(payment.id)
+    if (!current) throw new Error('Expected persisted review')
+    const version = current.version,
+      readStartedAt = new Date()
+    const native = assessPixFullRefund(
+      {
+        txid,
+        status: 'CONCLUIDA',
+        valor: { original: '10.00' },
+        pix: [
+          {
+            endToEndId: 'E12345678202009091221abcdef12345',
+            valor: '10.00',
+            horario: paidAt.toISOString(),
+            devolucoes: [
+              {
+                id:
+                  localOperation === 'matched'
+                    ? current.refundOperation?.providerRefundId
+                    : 'externalRefund',
+                rtrId: 'D12345678202009091000abcde123456',
+                valor: '10.00',
+                status: 'DEVOLVIDO',
+                horario: { liquidacao: refundedAt.toISOString() },
+              },
+            ],
+          },
+        ],
+      },
+      txid,
+      new Date(),
+    )
+    if (native.kind !== 'CONFIRMED') throw new Error('Expected controlled native evidence')
+    current.confirmProviderFullRefund({
+      evidence: native.evidence,
+      expectedVersion: version,
+      readStartedAt,
+      observedAt: new Date(),
+      confirmedAt: new Date(),
+    })
+    await repository.save(current, { providerReadStartedAt: readStartedAt })
+    const stored = await repository.findById(current.id)
+    expect(stored?.providerFullRefundEvidence?.paymentVersion).toBe(version)
+    expect(stored?.metadata.refundedAt).toBe(refundedAt.toISOString())
+    expect(stored?.refundOperation?.state ?? null).toBe(
+      localOperation === 'none' ? null : localOperation === 'matched' ? 'SUCCEEDED' : 'SUPERSEDED',
+    )
+    const source = await journal.observe({ kind: 'payment', id: current.id }, 'funnel')
+    expect(source.snapshot.facts.captures[0]).toMatchObject({
+      state: 'REFUNDED',
+      refundedAt: refundedAt.toISOString(),
+      providerReview: {
+        occurrences: [
+          {
+            reason: 'REFUND_OBSERVED',
+            resolution: { kind: 'FULL_REFUND', refundedAt: refundedAt.toISOString() },
+          },
+        ],
+      },
+    })
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.refunded'`
+      )[0]?.n,
+    ).toBe(1)
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+      )[0]?.n,
+    ).toBe(1)
   })
   test('owned reader persists manual review then settles the same pending source with the original lease', async () => {
     const payment = PaymentAggregate.create({

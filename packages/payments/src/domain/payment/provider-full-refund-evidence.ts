@@ -1,4 +1,7 @@
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
+import { ValidationError } from '../shared/errors'
+import type { PaymentSnapshot } from './payment.aggregate'
 
 export const PROVIDER_REFUND_EVIDENCE_LIMIT = 100
 // Pix API: up to ten decimal digits in reais plus exactly two cents.
@@ -113,3 +116,73 @@ export type FullRefundAssessment =
         | 'TIME_UNAVAILABLE'
         | 'CAPACITY_EXCEEDED'
     }
+
+/** Private, owned provenance. It cannot be provided by a checkout or notification payload. */
+export const PaymentFullRefundEvidenceSchema = z
+  .strictObject({
+    version: z.literal(1),
+    paymentId: IdentityUuidSchema,
+    consumerId: z.string().min(1).max(1024),
+    /** Original Payment CAS revision, not the financial journal's sourceVersion. */
+    paymentVersion: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+    readStartedAt: instant,
+    observedAt: instant,
+    evidence: NativeFullRefundEvidenceSchema,
+  })
+  .superRefine((value, ctx) => {
+    const elapsed = Date.parse(value.observedAt) - Date.parse(value.readStartedAt)
+    if (
+      !Number.isFinite(elapsed) ||
+      elapsed < 0 ||
+      elapsed >= 15_000 ||
+      value.evidence.refundedAt > value.observedAt
+    )
+      ctx.addIssue({ code: 'custom', message: 'A prova integral não conserva seu prazo original.' })
+  })
+export type PaymentFullRefundEvidence = z.infer<typeof PaymentFullRefundEvidenceSchema>
+type Owner = Pick<
+  PaymentSnapshot,
+  | 'id'
+  | 'version'
+  | 'consumerId'
+  | 'provider'
+  | 'methodType'
+  | 'providerPaymentId'
+  | 'txid'
+  | 'amountInCents'
+  | 'currency'
+  | 'status'
+  | 'paidAt'
+  | 'metadata'
+>
+
+/** An invalid or foreign persisted record is never legacy absence or permission. */
+export function readPaymentFullRefundEvidence(
+  value: unknown,
+  source: Owner,
+): PaymentFullRefundEvidence | null {
+  if (value === undefined) return null
+  const parsed = PaymentFullRefundEvidenceSchema.safeParse(value)
+  if (!parsed.success) throw new ValidationError('Prova integral de estorno persistida inválida')
+  const record = parsed.data,
+    native = record.evidence
+  if (
+    record.paymentId !== source.id ||
+    record.consumerId !== source.consumerId ||
+    record.paymentVersion > source.version ||
+    native.provider !== source.provider ||
+    native.method !== source.methodType ||
+    native.providerPaymentId !== source.providerPaymentId ||
+    source.txid !== native.providerPaymentId ||
+    native.amountInCents !== source.amountInCents.toString() ||
+    native.currency !== source.currency ||
+    source.status !== 'REFUNDED' ||
+    !source.paidAt ||
+    !Number.isFinite(source.paidAt.getTime()) ||
+    source.paidAt.getTime() > Date.parse(native.refundedAt) ||
+    source.metadata.refundedAt !== native.refundedAt ||
+    source.metadata.providerRefundId !== native.providerRefundId
+  )
+    throw new ValidationError('Prova integral de estorno não corresponde à fonte original')
+  return record
+}

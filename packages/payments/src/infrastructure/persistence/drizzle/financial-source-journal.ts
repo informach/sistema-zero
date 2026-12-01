@@ -14,6 +14,7 @@ import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fi
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import { FinancialSourceNotFoundError } from '../../../domain/payment/financial-source.errors'
 import { readPaymentProviderFinancialReview } from '../../../domain/payment/provider-financial-review'
+import { readPaymentFullRefundEvidence } from '../../../domain/payment/provider-full-refund-evidence'
 import { readPurchaseContractReference } from '../../../domain/payment/purchase-contract-reference'
 import { readRefundOperation } from '../../../domain/payment/refund-operation'
 import type { FinancialSourceReader } from '../../../domain/ports/financial-source-reader.port'
@@ -344,6 +345,20 @@ function captureOf(
     },
   )
   const operation = readRefundOperation(payment.metadata.refundOperation)
+  const fullRefund = readPaymentFullRefundEvidence(payment.metadata.providerFullRefundEvidence, {
+    id: payment.id,
+    version: payment.version,
+    consumerId: payment.consumerId,
+    provider: payment.provider,
+    methodType: payment.method,
+    providerPaymentId: payment.providerPaymentId,
+    txid: payment.txid,
+    amountInCents: payment.amountInCents,
+    currency: payment.currency,
+    status: payment.status,
+    paidAt: payment.paidAt,
+    metadata: payment.metadata,
+  })
   const recordedRefund = payment.metadata.refundedAt
   if (
     recordedRefund !== undefined &&
@@ -361,8 +376,11 @@ function captureOf(
       operation.currency !== payment.currency ||
       operation.providerPaymentId !== payment.providerPaymentId ||
       operation.txid !== payment.txid ||
-      (operation.state === 'SUCCEEDED') !== (payment.status === 'REFUNDED') ||
+      (operation.state === 'SUCCEEDED' || operation.state === 'SUPERSEDED') !==
+        (payment.status === 'REFUNDED') ||
+      (operation.state === 'SUPERSEDED' && !fullRefund) ||
       (operation.state === 'SUCCEEDED' &&
+        !fullRefund &&
         recordedRefund !== undefined &&
         recordedRefund !== operation.completedAt))
   )
@@ -376,11 +394,13 @@ function captureOf(
     paidAt: payment.paidAt?.toISOString() ?? null,
     refundedAt:
       payment.status === 'REFUNDED'
-        ? typeof recordedRefund === 'string'
-          ? new Date(recordedRefund).toISOString()
-          : operation?.state === 'SUCCEEDED'
-            ? operation.completedAt
-            : null
+        ? fullRefund
+          ? fullRefund.evidence.refundedAt
+          : typeof recordedRefund === 'string'
+            ? new Date(recordedRefund).toISOString()
+            : operation?.state === 'SUCCEEDED'
+              ? operation.completedAt
+              : null
         : null,
     billingPeriod: recurring && cycle?.kind === 'VERIFIED_PERIOD' ? cycle.period : null,
     ledgerConfirmed,

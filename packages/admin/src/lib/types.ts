@@ -1266,7 +1266,7 @@ export interface PaymentView {
   } | null
   refundOperation?: {
     id: string
-    state: 'EXECUTING' | 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED'
+    state: 'EXECUTING' | 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED' | 'SUPERSEDED'
     requestedAt: string
     observedAt: string | null
     completedAt: string | null

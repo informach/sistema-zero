@@ -16,7 +16,10 @@ const { TransactionsClient } = await import(
 const { PlatformProvider } = await import('../src/components/admin/platform-provider')
 const { setPlatform } = await import('../src/components/admin/platform-store')
 
-test('review009: timeout busca estado seguro e painel acompanha confirmação posterior sem outro POST', async () => {
+test.each([
+  'SUCCEEDED',
+  'SUPERSEDED',
+] as const)('timeout busca estado seguro e painel acompanha confirmação posterior sem outro POST: %s', async (terminalState) => {
   const originalFetch = globalThis.fetch
   let phase: 'none' | 'unknown' | 'refunded' = 'none'
   let posts = 0
@@ -26,14 +29,14 @@ test('review009: timeout busca estado seguro e painel acompanha confirmação po
     consumerId: 'funnel',
     version: 1,
     status: 'PAID',
-    method: 'CREDIT_CARD',
+    method: terminalState === 'SUPERSEDED' ? 'PIX' : 'CREDIT_CARD',
     amountInCents: '1000',
     currency: 'BRL',
     description: 'Compra',
     metadata: {},
     provider: 'EFI',
-    providerPaymentId: '123',
-    txid: null,
+    providerPaymentId: terminalState === 'SUPERSEDED' ? '4edf0c0921fd4483868e4cb3a81db922' : '123',
+    txid: terminalState === 'SUPERSEDED' ? '4edf0c0921fd4483868e4cb3a81db922' : null,
     failureReason: null,
     subscriptionId: null,
     expiresAt: null,
@@ -54,7 +57,7 @@ test('review009: timeout busca estado seguro e painel acompanha confirmação po
         ? null
         : {
             id: '20000000-0000-4000-8000-000000000002',
-            state: phase === 'unknown' ? 'UNKNOWN' : 'SUCCEEDED',
+            state: phase === 'unknown' ? 'UNKNOWN' : terminalState,
             requestedAt: base.createdAt,
             observedAt: base.createdAt,
             completedAt: phase === 'refunded' ? base.createdAt : null,
@@ -128,7 +131,11 @@ test('review009: timeout busca estado seguro e painel acompanha confirmação po
     await act(async () => {
       await Bun.sleep(5200)
     })
-    expect(document.body.textContent).toContain('Devolução confirmada')
+    expect(document.body.textContent).toContain(
+      terminalState === 'SUPERSEDED'
+        ? 'Devolução integral confirmada na operadora. O pedido anterior foi encerrado sem novo envio.'
+        : 'Devolução confirmada',
+    )
     expect(posts).toBe(1)
   } finally {
     await act(async () => root.unmount())

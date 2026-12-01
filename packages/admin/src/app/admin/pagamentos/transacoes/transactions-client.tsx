@@ -513,7 +513,7 @@ function TransactionsContent({
                     <span className="inline-flex items-center gap-1.5">
                       <StatusBadge status={p.status} />
                       {p.refundOperation &&
-                      !['SUCCEEDED', 'REJECTED'].includes(p.refundOperation.state) ? (
+                      !['SUCCEEDED', 'REJECTED', 'SUPERSEDED'].includes(p.refundOperation.state) ? (
                         <Badge variant="muted">Estorno em acompanhamento</Badge>
                       ) : null}
                       {p.guarantee && !p.guarantee.expired ? (
@@ -710,11 +710,13 @@ function PaymentDetail({ payment: p, invoice }: { payment: PaymentRow; invoice: 
             value={
               p.refundOperation.state === 'SUCCEEDED'
                 ? 'Devolução confirmada'
-                : p.refundOperation.state === 'REJECTED'
-                  ? 'Devolução não realizada; pode solicitar novamente'
-                  : p.refundOperation.state === 'UNKNOWN'
-                    ? 'Resultado não confirmado; aguardando conciliação. Não solicite novamente.'
-                    : 'Aguardando confirmação da devolução'
+                : p.refundOperation.state === 'SUPERSEDED'
+                  ? 'Devolução integral confirmada na operadora. O pedido anterior foi encerrado sem novo envio.'
+                  : p.refundOperation.state === 'REJECTED'
+                    ? 'Devolução não realizada; pode solicitar novamente'
+                    : p.refundOperation.state === 'UNKNOWN'
+                      ? 'Resultado não confirmado; aguardando conciliação. Não solicite novamente.'
+                      : 'Aguardando confirmação da devolução'
             }
           />
         ) : null}

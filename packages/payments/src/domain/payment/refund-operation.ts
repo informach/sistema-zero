@@ -1,6 +1,12 @@
 import { ValidationError } from '../shared/errors'
 
-export type RefundOperationState = 'EXECUTING' | 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED'
+export type RefundOperationState =
+  | 'EXECUTING'
+  | 'UNKNOWN'
+  | 'PENDING'
+  | 'SUCCEEDED'
+  | 'REJECTED'
+  | 'SUPERSEDED'
 
 /** Parte do agregado Payment: a versão/CAS e o outbox são os mesmos do pagamento. */
 export interface RefundOperation {
@@ -32,6 +38,7 @@ function state(value: unknown): value is RefundOperationState {
     value === 'UNKNOWN' ||
     value === 'PENDING' ||
     value === 'SUCCEEDED' ||
+    value === 'SUPERSEDED' ||
     value === 'REJECTED'
   )
 }
@@ -81,11 +88,12 @@ export function readRefundOperation(value: unknown): RefundOperation | null {
   if (
     (value.method === 'PIX' && value.txid === null) ||
     (value.method === 'CREDIT_CARD' && value.providerPaymentId === null) ||
-    (value.state === 'SUCCEEDED' || value.state === 'REJECTED') !== (value.completedAt !== null)
+    (value.state === 'SUCCEEDED' || value.state === 'REJECTED' || value.state === 'SUPERSEDED') !==
+      (value.completedAt !== null)
   )
     throw new ValidationError('Estado da operação de estorno é incoerente')
   if (
-    (value.state === 'SUCCEEDED' || value.state === 'REJECTED') &&
+    (value.state === 'SUCCEEDED' || value.state === 'REJECTED' || value.state === 'SUPERSEDED') &&
     (value.observedAt === null || value.providerStatus === null)
   )
     throw new ValidationError('Estorno terminal sem observação do provedor')
@@ -116,6 +124,7 @@ export function assertRefundMetadataNotSupplied(
   if (
     metadata &&
     (Object.hasOwn(metadata, 'providerFinancialReview') ||
+      Object.hasOwn(metadata, 'providerFullRefundEvidence') ||
       Object.hasOwn(metadata, 'refundOperation') ||
       Object.hasOwn(metadata, 'refundOperationHistory') ||
       Object.hasOwn(metadata, 'planChangeCredit') ||
