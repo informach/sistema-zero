@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Montar o quarto: o ensaio no navegador (01/12/2026)
+
+As telas e as regras moram no member-shell (seção "Quarto: montar o quarto"). Aqui fica
+`scripts/room-edit-smoke.ts`, contra a prévia local (`MORADA_QA_DIR=<peças> bun
+packages/member-shell/qa/room-serve.ts`, porta 5284): guia, arrastar a cadeira com a câmera parada,
+soltar na cama (volta com o motivo), dois vasinhos no tampo da mesa (em pé na base), lupa 4x, quadro
+na parede pela altura do ponteiro, PageUp e "Mais alto" de 10 cm, troféu único sem Duplicar e o guia
+lembrado depois de recarregar. Rode com `ROOM_QA_CHROMIUM=<chrome>` (o Playwright da versão errada
+não acha o navegador) e `ROOM_QA_SHOTS=<pasta>` para as fotos. Não roda no CI (as peças da Morada
+não estão no git).
+
 ## P1-02 — Meu perfil usa autoedição de estudo (30/11/2026)
 
 ProfileClient monta LearnerProfileForm e remove o formulário que escrevia pelo

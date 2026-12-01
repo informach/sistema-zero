@@ -14,6 +14,14 @@ Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVc
   arraste, e o clique que fecha o arraste não escolhe a peça), `bounce` na peça e
   `bounce: {id, n}` na casa (pulinho de 150 ms; nada com `paused`). `onSelect` recebe também
   `{clientX, clientY, pointerType}` (o "tocar perto" do quarto Kids).
+- **`morada/editor`** (entrada nova, só o editor do quarto Kids e, no lote E, o do jogo): peças de
+  cena sem regra própria (as regras são do core). `MoradaDropTargets` desenha, com uma peça na mão,
+  as placas invisíveis dos tampos (`moradaSurfaces`, só para peça que vai em cima e cabe), das faces
+  de dentro das paredes (só peça de parede) e um chão de 40×40; avisa `onTarget(alvo, ponteiro)` e
+  `onTap` num toque de menos de 6 px. `MoradaSelectionBox`/`moradaWorldBox` (contorno da escolhida,
+  também dentro de um encaixe), `MoradaSmallMarker` (anel de tamanho fixo com o nome, drei `Html`),
+  `MoradaHint` (a frase junto da peça na mão), `MoradaHeightGuide` (linha, sombra no chão, metros e
+  a alça `role="slider"` de arrastar em pé) e `moradaProjector` (ponto do cômodo → pixel).
 
 ## Quarto, casa e pets Morada (14/11/2026)
 

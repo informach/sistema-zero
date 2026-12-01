@@ -113,6 +113,16 @@ Bun.serve({
       return (await f.exists()) ? new Response(f) : new Response('não baixado', { status: 404 })
     }
     if (p === '/api/members/house' && req.method === 'GET') return Response.json(state)
+    // Só a conferência local: troca a casa e a posse de uma vez (troféus conquistados, cenários).
+    if (p === '/__qa/state' && req.method === 'POST') {
+      const body = (await req.json()) as { house?: MoradaHouse; owned?: string[] }
+      state = {
+        house: body.house ?? state.house,
+        revision: state.revision + 1,
+        owned: body.owned ?? state.owned,
+      }
+      return Response.json(state)
+    }
     if (p === '/api/members/house' && req.method === 'PUT') {
       const body = (await req.json()) as { house: MoradaHouse; revision: number }
       if (body.revision !== state.revision)

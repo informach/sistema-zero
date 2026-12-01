@@ -1,5 +1,37 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Quarto: montar o quarto (01/12/2026)
+
+Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu), depois do
+teste de uma criança (mover ruim, altura sem jeito, enfeites pequenos demais, troféu fora da vitrine
+e repetido). Só a pele Kids ganhou os gestos; a adulta segue com o dela e recebe só o que é do core
+(encaixe pela base, vários por tampo, troféu único). Regras de onde a peça cai: CLAUDE.md do core.
+- **Arrastar** (`grab`, pelo `onGrab` da peça compartilhada): apertar numa peça e passar de 6 px
+  abre a sessão `placing` com `moving` e `drag`; a câmera fica parada, o fantasma segue o alvo
+  (`moradaPlaceTarget`: chão, tampo ou parede) e soltar confirma no lugar válido ou desiste com o
+  motivo perto do ponteiro (`dropNotice`). O arraste inteiro é UM passo do desfazer. Toque simples
+  continua escolhendo; arrastar o vazio continua girando a vista.
+- **Em cima**: com peça na mão, as placas dos tampos (`MoradaDropTargets` de `avatar-quarto/morada/
+  editor`) acendem; "Em cima…" tem miniaturas e põe no primeiro lugar livre (`moradaFreeSpot`);
+  "Descer" procura chão em anéis de 0,5 m (`moradaFloorSpotNear`). Filho de tampo anda de 5 cm.
+- **Altura** (só parede e teto, `moradaHeightAdjustable`): "Mais alto"/"Mais baixo" na barra da
+  peça, PageUp/PageDown, a alça e a linha com a sombra. `withMoradaHeight` arredonda o CENTRO a
+  10 cm (sem `toFixed`: arredondar a posição tirava 0,2 mm do passo). Peça de chão não tem altura.
+- **Pequeno**: `ROOM_ZOOM_MAX` 8, lupa (`ROOM_FOCUS_ZOOM` 4, pedido `focus` com `target`) na peça
+  pequena (< 30 cm) escolhida ou posta, o zoom dos botões mira a escolhida, anel com o nome e o
+  toque perto (`nearestSmallMoradaPiece`, até 16 px) no `onPointerMissed`.
+- **Loja**: selo P/M/G com cm (`moradaSize`), miniatura em escala por classe sobre a linha de base,
+  filtros (`MORADA_SHOP_FILTERS`), miudezas fora (`hiddenFromKidsShop`, menos as que já são dela),
+  abas pelo `moradaTrayTab` do core.
+- **Troféus** (`trophyTileState`): "No quarto ✓" escolhe e foca; "Está em outro cômodo" desligado;
+  sem Duplicar; tocar põe na próxima vaga da vitrine (`nextTrophyPlacement`), e sem vitrine ela vem
+  primeiro (`pendingTrophy`, com recado).
+- **Guia**: três cartões do Zappy (`ROOM_GUIDE_TEXT`), cada um sai com o gesto, "Pular", lembrado
+  em `sz:quarto:guia` (try/catch). `SONS.encaixe` ao pousar (respeita o som) e o pulinho (`bounce`).
+- QA: `qa/room-client.tsx` liga `__moradaQAEnabled` (a cena expõe `__moradaQA = {project, zoom}`) e
+  `qa/room-serve.ts` ganhou `POST /__qa/state {house?, owned?}`. Teste no navegador:
+  `community-kids/scripts/room-edit-smoke.ts`. Lógica pura: `tests/morada-editor.test.ts`.
+
 ## P1-02 — consumidor de autoedição integrado (30/11/2026)
 
 `routes/learner-profile.ts` prepara o BFF próprio do aluno com docsession, origem,

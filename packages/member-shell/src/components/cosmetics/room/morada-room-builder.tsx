@@ -12,21 +12,29 @@ import {
   type MoradaInstance,
   type MoradaPiece,
   type MoradaRoom,
+  type MoradaTarget,
   moradaBuildType,
   moradaFileUrl,
+  moradaFloorSpotNear,
   moradaInstanceCenter,
+  moradaInstanceWorld,
   moradaPieceAllowed,
-  moradaPlace,
+  moradaPlaceTarget,
   moradaPrice,
   moradaRemove,
   moradaRemoveProblem,
   moradaRotateAroundCenter,
+  moradaSize,
+  moradaTrayTab,
+  moradaUniqueProblem,
   pushMoradaHistory,
   redoMoradaHistory,
   undoMoradaHistory,
 } from '@sistemazero/core/morada'
 import {
+  ArrowDown,
   ArrowDownToLine,
+  ArrowUp,
   ArrowUpToLine,
   BrickWall,
   Copy,
@@ -61,15 +69,34 @@ import {
   ROOM_WALL_PALETTE,
   THEME_PRESETS,
 } from '../../../lib/room-catalog'
+import { SONS, sonsLigados } from '../../../lib/scene-sons'
 import { KidsMascot } from '../presentation'
 import { adultPrice, adultUnlock } from '../skin'
-import { moradaFitsRoom, moradaSurfaceOptions } from './morada-editor-model'
+import {
+  hiddenFromKidsShop,
+  isSmallMoradaPiece,
+  MORADA_SHOP_FILTERS,
+  type MoradaShopFilter,
+  matchesMoradaShopFilter,
+  moradaDropHint,
+  moradaFitsRoom,
+  moradaHeightAdjustable,
+  moradaSurfaceOptions,
+  nextRoomGuideStep,
+  nextTrophyPlacement,
+  ROOM_GUIDE_TEXT,
+  type RoomGuideStep,
+  readRoomGuide,
+  trophyTileState,
+  withMoradaHeight,
+  writeRoomGuide,
+} from './morada-editor-model'
 import type { RoomWallsMode } from './morada-room-scene'
 import type { MoradaRoomViewProps, RoomPanel } from './morada-room-view'
 import { moradaTrophyHint } from './morada-trophy-hint'
 import type { RoomBuilderTab } from './room-builder-model'
 import { RoomBuilderView } from './room-builder-view'
-import { ROOM_ZOOM_MAX, type RoomZoomRequest } from './room-zoom'
+import { ROOM_FOCUS_ZOOM, ROOM_ZOOM_MAX, type RoomZoomRequest } from './room-zoom'
 import { useMoradaEditor } from './use-morada-editor'
 
 const Scene = dynamic(
@@ -77,17 +104,6 @@ const Scene = dynamic(
   { ssr: false },
 )
 const PAGE_SIZE = 48
-const DECOR = new Set([
-  'quadros',
-  'tapetes',
-  'livros',
-  'objetos',
-  'jogos',
-  'brinquedos',
-  'natal',
-  'halloween',
-  'comida',
-])
 const MATERIAL_LABELS: Record<string, string> = {
   face_a: 'Parede por dentro',
   face_b: 'Parede por fora',
@@ -98,22 +114,14 @@ const MATERIAL_LABELS: Record<string, string> = {
   metal: 'Metal',
   telha: 'Telhado',
 }
+/** As abas das peças moram no core desde 01/12/2026 (o jogo usa a mesma régua). */
 function matchesTab(piece: MoradaPiece, tab: RoomBuilderTab): boolean {
-  if (tab === 'bichinho') return piece.kind === 'pet'
-  // Os troféus e a estante de troféus (como no quarto antigo, a estante vem com o 1º troféu).
-  if (tab === 'trofeus') return isMoradaTrophyTier(piece.id)
-  if (tab === 'piso') return piece.category === 'chaos'
-  if (tab === 'parede') return piece.kind === 'construction' && piece.category !== 'chaos'
-  if (piece.kind !== 'furniture' || isMoradaTrophyTier(piece.id)) return false
-  if (tab === 'plantas') return piece.category === 'plantas' || piece.category === 'fazenda'
-  if (tab === 'luzes') return piece.category === 'luminarias'
-  if (tab === 'enfeites') return DECOR.has(piece.category)
-  return (
-    tab === 'moveis' &&
-    !DECOR.has(piece.category) &&
-    !['plantas', 'luminarias', 'fazenda'].includes(piece.category)
-  )
+  return moradaTrayTab(piece) === tab
 }
+/** As abas com os filtros da loja ("Para pôr em cima", "Para a parede", "Grandes"). */
+const FILTER_TABS = new Set<RoomBuilderTab>(['moveis', 'enfeites', 'plantas', 'luzes'])
+/** O tamanho da miniatura pela classe da peça (a mesma régua para todas: a loja mostra o tamanho). */
+const THUMB_BY_SIZE = { P: 'size-8', M: 'size-11', G: 'size-14' } as const
 
 /** A casa e a persistência são novas; as duas superfícies visuais continuam as aprovadas. */
 export function MoradaRoomBuilder({
@@ -143,9 +151,22 @@ export function MoradaRoomBuilder({
     moving: boolean
     /** Cada peça em andamento é uma sessão: só o primeiro clique que serve dela vale. */
     session: number
+    /** Veio de apertar e arrastar a peça (01/12/2026): soltar põe ou desiste. */
+    drag?: boolean
   } | null>(null)
   const sessions = useRef(0)
-  const [hover, setHover] = useState<[number, number] | null>(null)
+  /** Onde o ponteiro está: o chão, a superfície de um móvel ou a face de uma parede. */
+  const [target, setTarget] = useState<MoradaTarget | null>(null)
+  /** O pulinho da peça que acabou de pousar. */
+  const [bounce, setBounce] = useState<{ id: string; n: number } | null>(null)
+  /** O troféu que espera a vitrine (sem vitrine no quarto, ela vem primeiro). */
+  const [pendingTrophy, setPendingTrophy] = useState<string | null>(null)
+  /** O motivo de um arraste que não deu, perto do ponteiro. */
+  const [dropNotice, setDropNotice] = useState<{ text: string; x: number; y: number } | null>(null)
+  const [shopFilter, setShopFilter] = useState<MoradaShopFilter>('todos')
+  /** O guia da primeira vez (Kids): os cartões já feitos, lembrados no aparelho. */
+  const [guideDone, setGuideDone] = useState<RoomGuideStep[] | null>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   const [history, setHistory] = useState(emptyMoradaHistory)
   const [wallsMode, setWallsMode] = useState<RoomWallsMode>('cut')
   const [showGrid, setShowGrid] = useState(true)
@@ -163,8 +184,10 @@ export function MoradaRoomBuilder({
   const [panel, setPanel] = useState<RoomPanel>('decorar')
   const [zoomRequest, setZoomRequest] = useState<RoomZoomRequest | null>(null)
   const [zoomFactor, setZoomFactor] = useState(1)
-  const askZoom = (kind: RoomZoomRequest['kind']) =>
-    setZoomRequest((last) => ({ id: (last?.id ?? 0) + 1, kind }))
+  const askZoom = (
+    kind: RoomZoomRequest['kind'],
+    extra: Pick<RoomZoomRequest, 'target' | 'factor'> = {},
+  ) => setZoomRequest((last) => ({ id: (last?.id ?? 0) + 1, kind, ...extra }))
   const pieces = useMemo(() => Object.values(MORADA_CATALOG.pieces), [])
   // A posse do servidor (troféus, estante, compradas e o que já está na casa); as grátis entram
   // pela régua do core (`moradaPieceAllowed`).
@@ -177,7 +200,11 @@ export function MoradaRoomBuilder({
   const [toBuy, setToBuy] = useState<MoradaPiece | null>(null)
   /** `comprada`: acabou de comprar (o `owned` ainda não renderizou de novo). */
   const place = (piece: MoradaPiece, comprada = false) =>
-    piece.kind === 'pet' ? commit((h) => ({ ...h, pet: piece.id })) : add(piece.id, comprada)
+    piece.kind === 'pet'
+      ? commit((h) => ({ ...h, pet: piece.id }))
+      : !adult && piece.tags.includes('trophy') && piece.mount !== 'wall'
+        ? placeTrophy(piece)
+        : add(piece.id, comprada)
   const confirmBuy = async () => {
     const piece = toBuy
     if (!piece) return
@@ -220,7 +247,29 @@ export function MoradaRoomBuilder({
     setPlacing(null)
     editor.update(() => step.house)
   }
-  const startPlacing = (pieceId: string, base?: MoradaInstance, moving = false) => {
+  /** O alvo de onde a peça já está (o fantasma começa no lugar dela ao mover). */
+  const targetOf = (house: MoradaHouse, instance: MoradaInstance): MoradaTarget | null => {
+    const piece = MORADA_CATALOG.pieces[instance.pieceId]
+    if (!piece || !house.instances.some((i) => i.id === instance.id)) return null
+    const world = moradaInstanceWorld(house, instance.id)
+    if (!world) return null
+    const [x, z] = moradaInstanceCenter({ ...instance, ...world, parentId: undefined }, piece)
+    if (instance.parentId && instance.slotId)
+      return {
+        kind: 'surface',
+        parentId: instance.parentId,
+        slotId: instance.slotId,
+        point: [x, z],
+      }
+    if (piece.mount === 'wall')
+      return {
+        kind: 'wall',
+        point: [x, z],
+        height: world.position[1] + (piece.min[1] + piece.max[1]) / 2,
+      }
+    return { kind: 'floor', point: [x, z] }
+  }
+  const startPlacing = (pieceId: string, base?: MoradaInstance, moving = false, drag = false) => {
     if (!draft || locked) return
     const instance: MoradaInstance = base ?? {
       id: crypto.randomUUID(),
@@ -236,20 +285,22 @@ export function MoradaRoomBuilder({
       base: instance,
       moving,
       session: sessions.current,
+      drag,
     })
-    const piece = MORADA_CATALOG.pieces[pieceId]
-    setHover(base && piece ? moradaInstanceCenter(base, piece) : null)
+    setTarget(base ? targetOf(draft, base) : null)
     setStackPicker(false)
+    setDropNotice(null)
+    if (!adult) markGuide(1)
   }
   const placement = useMemo(
     () =>
-      placing && draft && hover
-        ? moradaPlace(draft, placing.pieceId, hover, {
+      placing && draft && target
+        ? moradaPlaceTarget(draft, placing.pieceId, target, {
             rotation: placing.rotation,
             base: placing.base,
           })
         : null,
-    [placing, draft, hover],
+    [placing, draft, target],
   )
   /**
    * Cada peça em andamento entra na casa UMA vez: a SESSÃO dela é gasta no primeiro clique que
@@ -259,10 +310,27 @@ export function MoradaRoomBuilder({
    * gasto para sempre, o segundo Mover não fazia nada; revisão de 26/11/2026).
    */
   const usedSession = useRef(0)
-  const confirmPlacement = (point?: [number, number]) => {
+  /** O pouso (01/12/2026): som curto, pulinho, a lupa na peça pequena e o guia da primeira vez. */
+  const landed = (instance: MoradaInstance, house: MoradaHouse, dragged = false) => {
+    if (adult) return
+    if (sonsLigados()) SONS.encaixe()
+    setBounce((last) => ({ id: instance.id, n: (last?.n ?? 0) + 1 }))
+    focusOn(instance.id, house)
+    markGuide(2)
+    if (dragged) markGuide(3)
+  }
+  /** A lupa: a câmera vai até a peça pequena (só aproxima, nunca afasta). */
+  const focusOn = (id: string, house: MoradaHouse | null | undefined = draft) => {
+    const instance = house?.instances.find((i) => i.id === id)
+    const piece = instance ? MORADA_CATALOG.pieces[instance.pieceId] : undefined
+    if (adult || !house || !instance || !isSmallMoradaPiece(piece)) return
+    const world = moradaInstanceWorld(house, id)
+    if (world) askZoom('focus', { target: world.position, factor: ROOM_FOCUS_ZOOM })
+  }
+  const confirmPlacement = (at?: MoradaTarget) => {
     if (!placing || !draft || usedSession.current === placing.session) return
-    const result = point
-      ? moradaPlace(draft, placing.pieceId, point, {
+    const result = at
+      ? moradaPlaceTarget(draft, placing.pieceId, at, {
           rotation: placing.rotation,
           base: placing.base,
         })
@@ -273,9 +341,11 @@ export function MoradaRoomBuilder({
       return
     }
     usedSession.current = placing.session
-    commit((house) => applyMoradaPlacement(house, result))
+    const next = applyMoradaPlacement(draft, result)
+    commit(() => next)
     setSelectedId(result.instance.id)
     const piece = MORADA_CATALOG.pieces[placing.pieceId]
+    landed(result.instance, next, placing.drag)
     // Parede, janela e piso continuam na mão (como no The Sims); móvel e peça movida soltam.
     if (piece?.kind === 'construction' && !placing.moving) {
       sessions.current += 1
@@ -285,6 +355,71 @@ export function MoradaRoomBuilder({
         session: sessions.current,
       })
     } else setPlacing(null)
+    // A vitrine que veio primeiro: o troféu que esperava vai direto para ela.
+    if (placing.pieceId === MORADA_TROPHY_SHELF && pendingTrophy) {
+      const trophy = pendingTrophy
+      setPendingTrophy(null)
+      const spot = nextTrophyPlacement(next, trophy)
+      if (spot.kind === 'shelf') {
+        const withTrophy = applyMoradaPlacement(next, spot.placement)
+        commit(() => withTrophy)
+        setSelectedId(spot.placement.instance.id)
+        landed(spot.placement.instance, withTrophy)
+      }
+    }
+  }
+  /**
+   * O arraste (01/12/2026): apertar numa peça e passar de 6 px abre a mesma sessão do "Mover";
+   * soltar põe no último lugar que serve ou desiste (a peça fica onde estava) com o motivo perto
+   * do ponteiro. As funções da janela leem as refs: o arraste dura vários renders.
+   */
+  const placementRef = useRef(placement)
+  placementRef.current = placement
+  const confirmRef = useRef(confirmPlacement)
+  confirmRef.current = confirmPlacement
+  const grab = (instance: MoradaInstance, pointer: { pointerId: number }) => {
+    if (adult || locked || placing) return
+    startPlacing(instance.pieceId, instance, true, true)
+    const end = (event: PointerEvent) => {
+      if (event.pointerId !== pointer.pointerId) return
+      window.removeEventListener('pointerup', end)
+      window.removeEventListener('pointercancel', end)
+      const result = placementRef.current
+      if (event.type === 'pointerup' && result?.valid) {
+        confirmRef.current()
+        return
+      }
+      setPlacing(null)
+      setTarget(null)
+      if (event.type === 'pointerup' && result && !result.valid) {
+        const rect = stageRef.current?.getBoundingClientRect()
+        setDropNotice({
+          text: result.reason ?? 'Aqui não dá.',
+          x: event.clientX - (rect?.left ?? 0),
+          y: event.clientY - (rect?.top ?? 0),
+        })
+      }
+    }
+    window.addEventListener('pointerup', end)
+    window.addEventListener('pointercancel', end)
+  }
+  useEffect(() => {
+    if (!dropNotice) return
+    const timer = setTimeout(() => setDropNotice(null), 2500)
+    return () => clearTimeout(timer)
+  }, [dropNotice])
+  // O guia da primeira vez: lido no aparelho depois de montar (nada no servidor).
+  useEffect(() => {
+    if (adult) return
+    setGuideDone(readRoomGuide(typeof localStorage === 'undefined' ? undefined : localStorage))
+  }, [adult])
+  const markGuide = (...steps: RoomGuideStep[]) => {
+    setGuideDone((done) => {
+      if (!done || steps.every((step) => done.includes(step))) return done
+      const next = [...new Set([...done, ...steps])]
+      writeRoomGuide(typeof localStorage === 'undefined' ? undefined : localStorage, next)
+      return next
+    })
   }
   const chip = adult
     ? 'sz-cos-chip'
@@ -298,6 +433,44 @@ export function MoradaRoomBuilder({
     // Tocar numa peça do quarto (ou na lista dela) abre o ajuste dela no painel. Pôr uma peça
     // nova pela loja NÃO passa por aqui: a criança continua na loja.
     setPanel('quarto')
+    focusOn(instance.id)
+  }
+  /**
+   * O troféu tocado na loja (Kids, 01/12/2026) vai direto para a próxima vaga livre da vitrine do
+   * quarto; sem vitrine, ela vem primeiro; vitrine cheia (ou troféu que não cabe nela), na mão.
+   */
+  const placeTrophy = (piece: MoradaPiece) => {
+    if (!draft || locked) return
+    const unique = moradaUniqueProblem(draft, piece.id)
+    if (unique) {
+      editor.setMessage(unique)
+      return
+    }
+    const spot = nextTrophyPlacement(draft, piece.id)
+    if (spot.kind === 'shelf') {
+      const next = applyMoradaPlacement(draft, spot.placement)
+      commit(() => next)
+      setSelectedId(spot.placement.instance.id)
+      landed(spot.placement.instance, next)
+      markGuide(1)
+      return
+    }
+    if (
+      spot.kind === 'no-shelf' &&
+      owned.has(MORADA_TROPHY_SHELF) &&
+      !draft.instances.some((i) => i.pieceId === MORADA_TROPHY_SHELF)
+    ) {
+      setPendingTrophy(piece.id)
+      startPlacing(MORADA_TROPHY_SHELF)
+      editor.setMessage('Primeiro, a vitrine. Depois o troféu vai direto para ela.')
+      return
+    }
+    editor.setMessage(
+      spot.kind === 'full'
+        ? 'Este troféu não cabe na vitrine agora. Escolha outro lugar.'
+        : 'Escolha onde pôr o troféu.',
+    )
+    startPlacing(piece.id)
   }
   const updateSelected = (change: Partial<MoradaInstance>) => {
     if (!selected || !draft || locked) return
@@ -317,6 +490,11 @@ export function MoradaRoomBuilder({
   const add = (pieceId: string, comprada = false) => {
     const piece = MORADA_CATALOG.pieces[pieceId]
     if (!draft || !piece || locked || !(comprada || owned.has(pieceId))) return
+    const unique = moradaUniqueProblem(draft, pieceId)
+    if (unique) {
+      editor.setMessage(unique)
+      return
+    }
     if (adult) {
       const instance: MoradaInstance = {
         id: crypto.randomUUID(),
@@ -339,10 +517,71 @@ export function MoradaRoomBuilder({
     startPlacing(pieceId)
   }
   const move = (axis: number, delta: number) => {
-    if (!selected || selected.parentId) return
+    if (!selected || !draft) return
+    if (selected.parentId) {
+      // Em cima de um móvel (Kids): anda 5 cm no cômodo e continua no móvel.
+      if (adult) return
+      const at = targetOf(draft, selected)
+      if (at?.kind !== 'surface') return
+      const step = Math.sign(delta) * 0.05
+      const point: [number, number] = [
+        at.point[0] + (axis === 0 ? step : 0),
+        at.point[1] + (axis === 2 ? step : 0),
+      ]
+      const result = moradaPlaceTarget(
+        draft,
+        selected.pieceId,
+        { ...at, point },
+        { base: selected },
+      )
+      if (!result.valid) {
+        editor.setMessage(result.reason ?? 'Aqui não dá.')
+        return
+      }
+      commit((house) => applyMoradaPlacement(house, result), `mover:${selected.id}`)
+      return
+    }
     const position: [number, number, number] = [...selected.position]
     position[axis] = Math.round(((position[axis] ?? 0) + delta) * 2) / 2
     updateSelected({ position })
+  }
+  /** A altura da peça de parede ou de teto, em passos de 10 cm (01/12/2026). */
+  const changeHeight = (delta: number) => {
+    if (!selected || !draft || locked) return
+    if (!moradaHeightAdjustable(MORADA_CATALOG.pieces[selected.pieceId])) return
+    const next = withMoradaHeight(draft, selected, selected.position[1] + delta)
+    if (next.position[1] === selected.position[1]) return
+    commit(
+      (house) => ({
+        ...house,
+        instances: house.instances.map((i) => (i.id === selected.id ? next : i)),
+      }),
+      `altura:${selected.id}`,
+    )
+  }
+  /** A alça de altura arrastada na cena: metros desde o apertar, a partir da altura de então. */
+  const heightStart = useRef<number | null>(null)
+  const dragHeight = (delta: number, done: boolean) => {
+    if (!selected) return
+    if (heightStart.current === null) heightStart.current = selected.position[1]
+    changeHeight(heightStart.current + delta - selected.position[1])
+    if (done) heightStart.current = null
+  }
+  /** "Descer" (Kids): a peça sai de cima do móvel e cai no chão ao lado dele, não no meio. */
+  const dropToFloor = () => {
+    if (!selected?.parentId || !draft) return
+    const parent = moradaInstanceWorld(draft, selected.parentId)
+    const result = parent
+      ? moradaFloorSpotNear(draft, selected.pieceId, [parent.position[0], parent.position[2]], {
+          base: selected,
+        })
+      : null
+    if (!result) {
+      editor.setMessage('Não achei lugar no chão perto. Use Mover.')
+      return
+    }
+    commit((house) => applyMoradaPlacement(house, result))
+    landed(result.instance, applyMoradaPlacement(draft, result))
   }
   const rotate = () => {
     if (placing) {
@@ -367,7 +606,9 @@ export function MoradaRoomBuilder({
     setSelectedId(null)
   }
   const duplicate = () => {
-    if (!selected || !selectedPiece || selected.parentId) return
+    // Troféu vale uma vez na casa (01/12/2026); em cima de um móvel, a cópia vem na mão também.
+    if (!selected || !selectedPiece || isMoradaTrophyTier(selected.pieceId)) return
+    if (selected.parentId && adult) return
     // A cópia é só a peça: a função do jogo (`behavior`, a geladeira que o jogo deu) não se copia.
     // Copiada, ela virava peça paga de graça e travava a edição da casa no Arquipélago.
     const { behavior: _function, ...look } = selected
@@ -391,7 +632,10 @@ export function MoradaRoomBuilder({
       const placingActions: Record<string, () => void> = {
         r: rotate,
         R: rotate,
-        Escape: () => setPlacing(null),
+        Escape: () => {
+          setPlacing(null)
+          setPendingTrophy(null)
+        },
         Enter: () => confirmPlacement(),
       }
       const action = placingActions[event.key]
@@ -409,6 +653,8 @@ export function MoradaRoomBuilder({
       ArrowDown: () => move(2, 0.5),
       r: rotate,
       R: rotate,
+      PageUp: () => changeHeight(0.1),
+      PageDown: () => changeHeight(-0.1),
       // Apagar só com o foco no construtor: com o foco solto na página, um Backspace perdido
       // tirava a peça escolhida (e o salvar sozinho gravava em 1 s).
       ...(fromPage ? {} : { Delete: remove, Backspace: remove }),
@@ -507,9 +753,73 @@ export function MoradaRoomBuilder({
       matchesTab(p, tab) &&
       // Peça só do adulto (as de cassino) não aparece no Kids, a não ser que já seja dela.
       (adult || !isMoradaAdultOnly(p.id) || ownedFromServer.has(p.id)) &&
+      // Kids (01/12/2026): miudezas (< 5 cm) fora, menos as dela; os filtros da loja.
+      (adult || !hiddenFromKidsShop(p, draft ?? undefined, ownedFromServer)) &&
+      (adult || !FILTER_TABS.has(tab) || matchesMoradaShopFilter(p, shopFilter)) &&
       p.label.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')),
   )
+  /** O ladrilho Kids (01/12/2026): o tamanho da peça e, no troféu, se já está no quarto. */
+  const kidsTile = (piece: MoradaPiece) => {
+    const price = moradaPrice(piece.id)
+    const mine = owned.has(piece.id)
+    const forSale = !mine && price.tier === 'coins'
+    const size = moradaSize(piece)
+    const trophy = draft ? trophyTileState(draft, piece.id, mine) : null
+    const inRoom = trophy === 'inRoom'
+    const elsewhere = trophy === 'otherRoom'
+    return (
+      <button
+        key={piece.id}
+        type="button"
+        disabled={locked || elsewhere || (!mine && !forSale) || Boolean(editor.buying)}
+        aria-pressed={piece.kind === 'pet' ? draft?.pet === piece.id : undefined}
+        className="flex min-w-0 flex-col items-center gap-1 rounded-2xl border-2 border-border p-2 text-xs transition-colors hover:border-primary disabled:opacity-60"
+        onClick={() => {
+          if (inRoom) {
+            const placed = draft?.instances.find((i) => i.pieceId === piece.id)
+            if (placed) select(placed)
+            return
+          }
+          if (forSale) setToBuy(piece)
+          else place(piece)
+        }}
+      >
+        <span className="relative grid size-14 place-items-end justify-items-center">
+          <img
+            src={moradaFileUrl(piece.thumb)}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className={`${THUMB_BY_SIZE[size.classe]} object-contain`}
+          />
+          <span aria-hidden="true" className="h-0.5 w-12 rounded-full bg-border" />
+        </span>
+        <span className="max-w-full truncate font-semibold" title={piece.label}>
+          {piece.label}
+        </span>
+        {inRoom ? (
+          <span className="rounded-full bg-(--kids-lime-tint) px-2 font-bold">No quarto ✓</span>
+        ) : elsewhere ? (
+          <span className="text-muted-foreground">Está em outro cômodo</span>
+        ) : forSale ? (
+          <span className="font-bold text-(--sz-hot)">
+            <Lock className="inline size-3" aria-hidden="true" /> 🪙 {price.price}
+            <span className="sr-only"> moedas</span>
+          </span>
+        ) : !mine ? (
+          <span className="text-muted-foreground">
+            <Lock className="inline size-3" /> {moradaTrophyHint(piece.id, adult, trophyHints)}
+          </span>
+        ) : piece.kind !== 'pet' ? (
+          <span className="rounded-full bg-primary/10 px-2 font-bold text-primary">
+            {size.classe} · {size.cm} cm
+          </span>
+        ) : null}
+      </button>
+    )
+  }
   const tile = (piece: MoradaPiece) => {
+    if (!adult) return kidsTile(piece)
     const price = moradaPrice(piece.id)
     const mine = owned.has(piece.id)
     const forSale = !mine && price.tier === 'coins'
@@ -645,6 +955,7 @@ export function MoradaRoomBuilder({
             ? 'relative aspect-[3/2] w-full overflow-hidden rounded-2xl border-2 border-border bg-muted sz-cos-room-canvas'
             : 'relative aspect-[3/2] w-full overflow-hidden rounded-2xl border-2 border-border bg-muted @min-[45rem]/quarto:aspect-auto @min-[45rem]/quarto:h-full'
         }
+        ref={stageRef}
       >
         <Scene
           house={draft}
@@ -666,9 +977,21 @@ export function MoradaRoomBuilder({
                     )
                 }
           }
+          onGrab={adult || placing ? undefined : grab}
           placement={placement}
-          onFloorHover={placing ? setHover : undefined}
-          onFloorClick={placing ? (point) => confirmPlacement(point) : undefined}
+          placingPieceId={placing?.pieceId}
+          placingExclude={placing?.moving ? placing.base.id : undefined}
+          target={target}
+          onTarget={placing ? setTarget : undefined}
+          // O toque de pôr; no arraste quem põe é o soltar (a janela escuta).
+          onTap={placing && !placing.drag ? (at) => confirmPlacement(at) : undefined}
+          hint={
+            adult || !placing
+              ? null
+              : moradaDropHint(placement, target, Boolean(placing.drag), MORADA_CATALOG, draft)
+          }
+          bounce={bounce}
+          onHeightDrag={adult ? undefined : dragHeight}
           wallsMode={adult ? undefined : wallsMode}
           showGrid={adult ? true : showGrid}
           cutaway={cutaway}
@@ -722,7 +1045,9 @@ export function MoradaRoomBuilder({
         }
         onClick={() =>
           selected.parentId
-            ? updateSelected({ parentId: undefined, slotId: undefined, position: [0, 0, 0] })
+            ? adult
+              ? updateSelected({ parentId: undefined, slotId: undefined, position: [0, 0, 0] })
+              : dropToFloor()
             : setStackPicker(!stackPicker)
         }
       >
@@ -750,22 +1075,48 @@ export function MoradaRoomBuilder({
       </button>
       {adult ? null : (
         <>
+          {moradaHeightAdjustable(selectedPiece) ? (
+            <>
+              <button
+                type="button"
+                disabled={locked}
+                aria-label="Mais alto"
+                title="Mais alto (PageUp)"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full bg-primary px-3 py-2.5 font-bold text-primary-foreground text-xs shadow"
+                onClick={() => changeHeight(0.1)}
+              >
+                <ArrowUp className="size-3.5" /> Mais alto
+              </button>
+              <button
+                type="button"
+                disabled={locked}
+                aria-label="Mais baixo"
+                title="Mais baixo (PageDown)"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full bg-primary px-3 py-2.5 font-bold text-primary-foreground text-xs shadow"
+                onClick={() => changeHeight(-0.1)}
+              >
+                <ArrowDown className="size-3.5" /> Mais baixo
+              </button>
+            </>
+          ) : null}
           <button
             type="button"
-            disabled={locked || Boolean(selected.parentId)}
+            disabled={locked}
             className="inline-flex min-h-11 items-center gap-1 rounded-full bg-primary px-3 py-2.5 font-bold text-primary-foreground text-xs shadow"
             onClick={() => startPlacing(selected.pieceId, selected, true)}
           >
             <Move className="size-3.5" /> Mover
           </button>
-          <button
-            type="button"
-            disabled={locked || Boolean(selected.parentId)}
-            className="inline-flex min-h-11 items-center gap-1 rounded-full bg-primary px-3 py-2.5 font-bold text-primary-foreground text-xs shadow"
-            onClick={duplicate}
-          >
-            <Copy className="size-3.5" /> Duplicar
-          </button>
+          {isMoradaTrophyTier(selected.pieceId) ? null : (
+            <button
+              type="button"
+              disabled={locked}
+              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-primary px-3 py-2.5 font-bold text-primary-foreground text-xs shadow"
+              onClick={duplicate}
+            >
+              <Copy className="size-3.5" /> Duplicar
+            </button>
+          )}
           <button
             type="button"
             disabled={locked}
@@ -806,7 +1157,7 @@ export function MoradaRoomBuilder({
         }
       >
         <span className="text-sm">Colocar em cima de:</span>
-        {surfaces.map(({ parent, slot }) => (
+        {surfaces.map(({ parent, slot, placement: spot }) => (
           <button
             type="button"
             key={`${parent.id}:${slot.id}`}
@@ -816,14 +1167,22 @@ export function MoradaRoomBuilder({
                 : chip
             }
             onClick={() => {
-              updateSelected({
-                parentId: parent.id,
-                slotId: slot.id,
-                position: [0, 0, 0],
-              })
+              // O primeiro lugar livre (vários por encaixe desde 01/12/2026), não o centro.
+              const next = draft ? applyMoradaPlacement(draft, spot) : null
+              if (next) {
+                commit(() => next)
+                landed(spot.instance, next)
+              }
               setStackPicker(false)
             }}
           >
+            {adult ? null : (
+              <img
+                src={moradaFileUrl(MORADA_CATALOG.pieces[parent.pieceId]?.thumb ?? '')}
+                alt=""
+                className="size-6 object-contain"
+              />
+            )}
             {parent.pieceId === MORADA_TROPHY_SHELF ? '🏆 ' : ''}
             {MORADA_CATALOG.pieces[parent.pieceId]?.label}
           </button>
@@ -838,19 +1197,26 @@ export function MoradaRoomBuilder({
     selected && selectedPiece ? (
       <fieldset disabled={locked} className={adult ? 'mt-3 space-y-3' : 'space-y-3'}>
         <div className="flex flex-wrap gap-2">
+          {/* Kids (01/12/2026): a altura saiu daqui (móvel de chão fica no chão; parede e teto
+              têm "Mais alto" e "Mais baixo" junto da peça), e a peça em cima de um móvel anda
+              5 cm nele. */}
           {[
             ['Esquerda', 0, -0.5],
             ['Direita', 0, 0.5],
             ['Fundo', 2, -0.5],
             ['Frente', 2, 0.5],
-            ['Subir', 1, 0.5],
-            ['Descer', 1, -0.5],
+            ...(adult
+              ? [
+                  ['Subir', 1, 0.5],
+                  ['Descer', 1, -0.5],
+                ]
+              : []),
           ].map(([label, axis, delta]) => (
             <button
               type="button"
               key={label}
               className={chip}
-              disabled={Boolean(selected.parentId)}
+              disabled={adult && Boolean(selected.parentId)}
               onClick={() => move(Number(axis), Number(delta))}
             >
               {label}
@@ -949,8 +1315,43 @@ export function MoradaRoomBuilder({
     { id: 'down', label: 'Paredes baixas', icon: ArrowDownToLine },
   ]
   const placingPiece = placing ? MORADA_CATALOG.pieces[placing.pieceId] : undefined
+  /** O zoom dos botões mira a peça escolhida (01/12/2026). */
+  const selectedWorld =
+    !adult && selected && draft ? moradaInstanceWorld(draft, selected.id)?.position : undefined
+  const guideStep = !adult && guideDone ? nextRoomGuideStep(guideDone) : null
   const stageTools = adult ? null : (
     <>
+      {guideStep ? (
+        <div
+          role="status"
+          className="absolute bottom-16 left-1/2 flex w-[min(24rem,calc(100%-1rem))] -translate-x-1/2 items-center gap-3 rounded-2xl border-2 border-border bg-card px-3 py-2 shadow-lg"
+        >
+          <KidsMascot className="size-12 shrink-0" />
+          <p className="min-w-0 flex-1 font-semibold text-sm">
+            {ROOM_GUIDE_TEXT[guideStep].text}
+            <span className="block font-normal text-muted-foreground text-xs">
+              {ROOM_GUIDE_TEXT[guideStep].detail}
+            </span>
+          </p>
+          <button
+            type="button"
+            onMouseDown={keepFocus}
+            onClick={() => markGuide(1, 2, 3)}
+            className="min-h-11 shrink-0 rounded-full px-3 font-bold text-muted-foreground text-xs hover:text-foreground"
+          >
+            Pular
+          </button>
+        </div>
+      ) : null}
+      {dropNotice ? (
+        <div
+          role="status"
+          className="pointer-events-none absolute z-10 max-w-60 -translate-x-1/2 -translate-y-full rounded-full bg-(--sz-hot) px-3 py-1.5 text-center font-bold text-(--sz-hot-fg) text-xs shadow-md"
+          style={{ left: dropNotice.x, top: dropNotice.y - 12 }}
+        >
+          {dropNotice.text}
+        </div>
+      ) : null}
       <div
         role="group"
         aria-label="Desfazer e refazer"
@@ -1038,7 +1439,7 @@ export function MoradaRoomBuilder({
           title="Aproximar"
           disabled={zoomFactor >= ROOM_ZOOM_MAX - 0.01}
           onMouseDown={keepFocus}
-          onClick={() => askZoom('in')}
+          onClick={() => askZoom('in', { target: selectedWorld })}
           className={toolButton}
         >
           <ZoomIn className="size-5" aria-hidden="true" />
@@ -1049,7 +1450,7 @@ export function MoradaRoomBuilder({
           title="Afastar"
           disabled={zoomFactor <= 1.01}
           onMouseDown={keepFocus}
-          onClick={() => askZoom('out')}
+          onClick={() => askZoom('out', { target: selectedWorld })}
           className={toolButton}
         >
           <ZoomOut className="size-5" aria-hidden="true" />
@@ -1093,6 +1494,14 @@ export function MoradaRoomBuilder({
       }
       onClick={() => select(instance)}
     >
+      {adult ? null : (
+        <img
+          src={moradaFileUrl(MORADA_CATALOG.pieces[instance.pieceId]?.thumb ?? '')}
+          alt=""
+          loading="lazy"
+          className="size-6 object-contain"
+        />
+      )}
       {MORADA_CATALOG.pieces[instance.pieceId]?.label ?? 'Peça'}
     </button>
   ))
@@ -1254,6 +1663,24 @@ export function MoradaRoomBuilder({
               setPage(0)
             }}
           />
+          {!adult && FILTER_TABS.has(tab) ? (
+            <div role="group" aria-label="Filtros da loja" className="flex flex-wrap gap-1.5">
+              {MORADA_SHOP_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={shopFilter === f.id}
+                  className={`min-h-9 rounded-full border-2 px-3 font-semibold text-xs ${shopFilter === f.id ? 'border-primary bg-primary/10' : 'border-border'}`}
+                  onClick={() => {
+                    setShopFilter(f.id)
+                    setPage(0)
+                  }}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
           {tab === 'bichinho' ? (
             <button
               type="button"
