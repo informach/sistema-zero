@@ -1,5 +1,8 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
-import { FamilyProfileReservationCommandSchema } from '@sistemazero/core/profile-admission'
+import {
+  CancelFamilyProfileReservationCommandSchema,
+  FamilyProfileReservationCommandSchema,
+} from '@sistemazero/core/profile-admission'
 import { Elysia } from 'elysia'
 import type { ProfileCapacityService } from '../../../application/kids-journey/profile-capacity.service'
 import { assertInternalCaller } from '../auth'
@@ -23,5 +26,13 @@ export function profileCapacityRoutes(deps: {
         return deps.service.reserve(body)
       },
       { body: FamilyProfileReservationCommandSchema.unwrap() },
+    )
+    .post(
+      '/members/internal/profile-admission/reservations/cancel',
+      async ({ body, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.cancel(body)
+      },
+      { body: CancelFamilyProfileReservationCommandSchema.unwrap() },
     )
 }

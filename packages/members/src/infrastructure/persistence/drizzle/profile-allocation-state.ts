@@ -1,4 +1,4 @@
-import { and, eq, gt, isNull, or, sql } from 'drizzle-orm'
+import { and, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
 import {
   type ProfileCapacityConflictCode,
   ProfileCapacityConflictError,
@@ -6,7 +6,44 @@ import {
 import type { AllocateAccessProfile } from '../../../domain/access-rights/source-command'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import { type AccessSourceTransaction, sourceKey } from './access-source-ledger'
-import { accessGrantSources, accessGrants, profileAllocations } from './schema'
+import {
+  accessGrantSources,
+  accessGrants,
+  profileAllocations,
+  profileReservationCancellations,
+} from './schema'
+
+/** Source then allocation: IDs remain global across different sources. */
+export async function lockProfileAllocation(tx: AccessSourceTransaction, allocationId: string) {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`profile-allocation:${allocationId}`}, 0))`,
+  )
+}
+
+/** Caller owns its operation fence; the CAS preserves terminal allocation history. */
+export async function endProfileAllocation(
+  tx: AccessSourceTransaction,
+  allocationId: string,
+  expectedVersion: number,
+  now: Date,
+) {
+  await lockProfileAllocation(tx, allocationId)
+  if (!Number.isInteger(expectedVersion) || expectedVersion < 1 || expectedVersion >= 2_147_483_647)
+    return false
+  const changed = await tx
+    .update(profileAllocations)
+    .set({ state: 'ended', endsAt: now, version: expectedVersion + 1 })
+    .where(
+      and(
+        eq(profileAllocations.id, allocationId),
+        eq(profileAllocations.version, expectedVersion),
+        eq(profileAllocations.state, 'active'),
+        lte(profileAllocations.startsAt, now),
+      ),
+    )
+    .returning({ id: profileAllocations.id })
+  return changed.length === 1
+}
 
 /** Caller holds operation then source locks. A reservation uses this same capacity counter. */
 export async function allocateProfileInSource(
@@ -20,6 +57,16 @@ export async function allocateProfileInSource(
       ? new ProfileCapacityConflictError(code, message)
       : new EntitlementConflictError(message)
   }
+  await lockProfileAllocation(tx, command.allocationId)
+  const [terminal] = await tx
+    .select({ id: profileReservationCancellations.allocationId })
+    .from(profileReservationCancellations)
+    .where(eq(profileReservationCancellations.allocationId, command.allocationId))
+  if (terminal)
+    conflict(
+      'PROFILE_RESERVATION_CONFLICT',
+      'Identidade de alocação cancelada; use outra operação de criação.',
+    )
   const [source] = await tx.select().from(accessGrantSources).where(sourceKey(command.source))
   if (
     source?.state !== 'confirmed' ||

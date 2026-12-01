@@ -1,5 +1,30 @@
 # P1-02 — admissão por fonte e capacidade
 
+## Cancelamento terminal no produtor Members
+
+Contrato Core próprio recebe operação de cancelamento e comando original de
+reserva. POST privado `/members/internal/profile-admission/reservations/cancel`
+usa o mesmo token/guarda e DI reais, sem Gateway. Corpo estrito, recibo privado
+correlacionado e distinção409/503 permanecem iguais ao protocolo de reserva.
+
+O produtor cancela antes/depois da reserva, usando o ledger e o contador existentes.
+A nova tabela profile_reservation_cancellations prende IDs e hash originais ao
+recibo de cancelamento, sem documento pessoal nem alocação fictícia. Reserve,
+applySource e alocação comum respeitam a terminalidade; locks de alocação globais
+cobrem fontes diferentes. Cancelar a criação pendente libera apenas sua reserva,
+mesmo se a fonte expirou/revogou; não revoga grants ou outras vagas. ADR005 detalha.
+
+SQL40/178 passaram na rodada final, incluindo disputa real entre fontes; revisão independente
+P2namespace corrigida com RED0/2→GREEN e confirmada (reviews-017). A tabela0185_heavy_prima
+foi gerada pelo CLI, sem alterações/índices em tabelas ativas ou backfill. Preflight
+readonly00:19UTC confirmou o nome livre nos dois ambientes e dependências presentes
+no staging. Há divergência do watermark de produção documentada em
+`reconciliacao-journal-members.md`; a promoção permanece fechada até o ensaio e
+reconciliação completos. Sem DDL remoto manual neste bloco.
+
+Consumidor de cancelamento, intenção de compensação Auth, worker e UX continuam
+abertos. O RPC não foi ligado a um cancelamento público ou a perfil pronto.
+
 ## Estado atual da preparação Auth
 
 O escritor local canônico já conserva perfil pending, custódia, aceite/autoridade

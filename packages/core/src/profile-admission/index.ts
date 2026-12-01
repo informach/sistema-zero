@@ -44,6 +44,36 @@ export const ProfileCapacityReservationSchema = z
   .readonly()
 export type ProfileCapacityReservation = z.infer<typeof ProfileCapacityReservationSchema>
 
+/** Cancels only a pending creation's exact reservation, including before a delayed RPC arrives. */
+export const CancelFamilyProfileReservationCommandSchema = z
+  .strictObject({
+    operationId: IdentityUuidSchema,
+    reservation: FamilyProfileReservationCommandSchema,
+  })
+  .superRefine((command, context) => {
+    if (command.operationId === command.reservation.operationId)
+      context.addIssue({
+        code: 'custom',
+        path: ['operationId'],
+        message: 'Cancelamento exige operação própria.',
+      })
+  })
+  .readonly()
+export type CancelFamilyProfileReservationCommand = z.infer<
+  typeof CancelFamilyProfileReservationCommandSchema
+>
+export const ProfileCapacityCancellationSchema = z
+  .strictObject({
+    operationId: IdentityUuidSchema,
+    reservationOperationId: IdentityUuidSchema,
+    allocationId: IdentityUuidSchema,
+    profileId: IdentityUuidSchema,
+    source: GrantSourceSchema,
+    status: z.literal('cancelled'),
+  })
+  .readonly()
+export type ProfileCapacityCancellation = z.infer<typeof ProfileCapacityCancellationSchema>
+
 /** The caller selects a source; Auth resolves custody, session and responsibility itself. */
 export const PrepareFamilyProfileCommandSchema = z
   .strictObject({

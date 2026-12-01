@@ -2,6 +2,26 @@
 
 ## Diretriz atual: execução sequencial
 
+**WIP Memberscancelamento P1-02 pronto para fechar verificações/publicar.** Core
+cancelcommand/receipt +routeprivada /reservations/cancel mesmaguarda/DI, semGateway.
+Ledgerexistente+cercaterminal nova0185_heavy_prima geradaCLI (INÉDITA),1tabelaFK,
+sembackfill/indexativo. Operaçõesordenadas→fonte→alocaçãoglobal. Helperscompartilhados
+replay/allocate impedemreusoIDs cancelados; readAccessOperation somentehistórico.
+CASendProfileAllocation extraídodecommonrelease; sem contadorparalelo/recibofalso
+de reserva. Fonteexpirada/revogada podecleanup, outrasvagas/grantsintactos.
+RevisãoP2namespace RED0/2→GREEN39/175+concorrênciafontes1/3, confirmadoindependente.
+reviews017+ADR005. Rodadafinal40/178SUCCESS, logsource-cancellation-final.log.
+Biome10+drizzlecheck+guard0185semindexativo passaram.
+Preflightreadonly00:19UTC nomeausenteambos; depsstagingpresentes/prodausentes.
+**Gateprod:** main177_certificate_workloadwatermark1796067137600 supera staging178–184;
+nãoimplantar185emprod semreconciliar/ensaiar cadeia+certificado. Runbookreconciliacao-journal-members.md.
+Nenhumjournal/migrationpublicadofoieditado. Auth8ad/Members8adstagingúltimofato,
+prodd726. 7459tipos46542157985/SQL46542157810/UI46542157869SUCCESS. 62bbtipos
+46541295999SUCCESS; CIglobal0eaf46542696276pendingúltimaconsulta apósfixstorage
+4ea/0eaf (planoREALzeroalterações). NãoháconsumerAuthcancel/workerfonteintegrado.
+P1-01únicafechada/P1-02ativa, Gateway32linhas/testeantigofora. PróximoAuthworker+
+compensaçãodurável, DI/BFF/UX e restantefamilia/V2; nãopararapósprodutorisolado.
+
 **4ea7d21a3 corrige a preservação; plano real readonly confirmou0alterações.**
 CLI5.62.1+SDKinstaladopelolockfile.railway comoGitHub, wrappercanônico planstaging,
 árvorecf3a9d7ebb19dceaa49a043bf4b61da0a92e6be5, destructivefalse. Nenhumapply/

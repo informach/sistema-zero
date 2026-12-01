@@ -4176,6 +4176,32 @@ export const accessRightsOperations = members.table('access_rights_operations', 
   createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
 })
 
+/** Terminal cancellation fences a late reservation RPC; it never adds a capacity counter. */
+export const profileReservationCancellations = members.table(
+  'profile_reservation_cancellations',
+  {
+    reservationOperationId: uuid('reservation_operation_id').primaryKey(),
+    allocationId: uuid('allocation_id').notNull(),
+    reservationHash: varchar('reservation_hash', { length: 64 }).notNull(),
+    cancellationOperationId: uuid('cancellation_operation_id')
+      .notNull()
+      .references(() => accessRightsOperations.id, { onDelete: 'restrict' }),
+    cancelledAt: timestamp('cancelled_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('profile_reservation_cancellations_allocation_uq').on(t.allocationId),
+    unique('profile_reservation_cancellations_operation_uq').on(t.cancellationOperationId),
+    check(
+      'profile_reservation_cancellations_hash_ck',
+      sql`${t.reservationHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'profile_reservation_cancellations_distinct_ck',
+      sql`${t.reservationOperationId} <> ${t.cancellationOperationId}`,
+    ),
+  ],
+)
+
 export const accessDecisionAudit = members.table(
   'access_decision_audit',
   {
@@ -4191,6 +4217,7 @@ export const accessDecisionAudit = members.table(
 )
 
 export const schema = {
+  profileReservationCancellations,
   accessGrantSources,
   accessGrants,
   profileAllocations,

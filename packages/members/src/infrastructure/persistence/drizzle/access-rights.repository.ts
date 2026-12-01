@@ -1,7 +1,7 @@
 import { AccessDecisionSchema, AccessGrantSchema } from '@sistemazero/core/access-rights'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, inArray, isNotNull, lte, or, sql } from 'drizzle-orm'
+import { and, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
 import {
   type AccessSelection,
   AccessSelectionSchema,
@@ -19,7 +19,7 @@ import { EntitlementConflictError } from '../../../domain/entitlement/entitlemen
 import type { AccessRightsRepository } from '../../../domain/ports/access-rights-repository.port'
 import { finish, lockSource, replay, sourceKey } from './access-source-ledger'
 import type { Database } from './db'
-import { allocateProfileInSource } from './profile-allocation-state'
+import { allocateProfileInSource, endProfileAllocation } from './profile-allocation-state'
 import { accessDecisionAudit, accessGrantSources, accessGrants, profileAllocations } from './schema'
 
 function clock(now: Date) {
@@ -179,19 +179,8 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
         .where(eq(profileAllocations.id, command.allocationId))
       if (!allocation) throw new EntitlementConflictError('Alocação não encontrada.')
       await lockSource(tx, { kind: allocation.sourceKind, id: allocation.sourceId })
-      const changed = await tx
-        .update(profileAllocations)
-        .set({ state: 'ended', endsAt: now, version: command.expectedVersion + 1 })
-        .where(
-          and(
-            eq(profileAllocations.id, command.allocationId),
-            eq(profileAllocations.version, command.expectedVersion),
-            eq(profileAllocations.state, 'active'),
-            lte(profileAllocations.startsAt, now),
-          ),
-        )
-        .returning({ id: profileAllocations.id })
-      if (!changed.length) throw new EntitlementConflictError('Alocação alterada ou já encerrada.')
+      if (!(await endProfileAllocation(tx, command.allocationId, command.expectedVersion, now)))
+        throw new EntitlementConflictError('Alocação alterada ou já encerrada.')
       return finish(tx, command.operationId, hash, command.expectedVersion + 1, now)
     })
   }

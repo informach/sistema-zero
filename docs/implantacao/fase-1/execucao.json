@@ -415,6 +415,16 @@
           "qualification": "Produtor Members registrado com DI real e token de admissão já existente, corpo Core estrito, sem rota Gateway. Mesma trava/contador da alocação; source/family/version/grant atuais, replay sem ressurreição, janela/timeout e rollback integral. Nenhuma migração nova. Reserva de fontes avulsas não concede Jornada. Tipos/SQL remotos do novo SHA e rollout pendentes; consumidor Auth, criação canônica, worker e UX ainda não integrados. Dependência de alocação estritamente necessária à P1-02; P1-03 preservada."
         },
         {
+          "kind": "source_reservation_cancellation_producer",
+          "runbook": "docs/implantacao/fase-1/admissao-por-fonte.md",
+          "migration": "0185_heavy_prima",
+          "sqlPassed": 40,
+          "sqlAssertions": 178,
+          "failed": 0,
+          "review": "reviews-017; P2namespace corrigido com RED0/2 e confirmado em revisão independente; disputa SQL real entre fontes",
+          "qualification": "Cancelamento privado com DI/guarda reais. Ledger e contador existentes; cerca terminal nova bloqueia RPC tardio e reuso IDs por todos os escritores. Limpa apenas a reserva da criação, sem afetar grants/outras vagas. Sem DDL remoto. Consumidor/worker Auth e UX ainda pendentes. Qualificação remota desse delta e reconciliação do journal antes de produção permanecem abertas."
+        },
+        {
           "kind": "guardianship_policy_admin_and_local_creation",
           "runbook": "docs/implantacao/fase-1/responsabilidade-inicial.md",
           "adminCommit": "644806e7fee58b3480059df5ad1f41c31b5f819f",
@@ -934,7 +944,9 @@
       ],
       "status": "pending",
       "evidence": [],
-      "limitations": []
+      "limitations": [
+        "Gate de produção: reconciliar journal Members com177_certificate_workload da main, cuja marca supera178–184 da staging. Dependências de185 ausentes em produção no preflight readonly. Não editar migrations/carimbos publicados; ensaiar a cadeia completa antes da promoção. Ver docs/implantacao/fase-1/reconciliacao-journal-members.md."
+      ]
     },
     {
       "id": "P1-21",

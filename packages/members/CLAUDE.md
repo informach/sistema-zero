@@ -2,6 +2,16 @@
 
 ## P1-02: reserva familiar por fonte (30/11/2026, em integração)
 
+Cancelamento privado `/members/internal/profile-admission/reservations/cancel`
+integrado à mesma DI/guarda. Operação própria+reserva original; ledger existente e
+cerca terminal nova0185_heavy_prima gerada, semcontadorparalelo. Helperscompartilhados
+impedem reusar operationId/allocationId inclusiveentre fontes; ordem opsordenadas→
+fonte→alocaçãoglobal. CASencerramento compartilhado comreleasecomum. Nãofabricarrecibo
+de reserva; limpezafunciona comfonteexpirada/revogada, semmexer noutrasvagas/grants.
+SQLfinal40/178, revisãoP2corrigidaRED0/2 (reviews-017) confirmada.
+Authconsumidor/worker/UX não ligados. Gateprodução porwatermarkdivergente:
+docs/implantacao/fase-1/reconciliacao-journal-members.md. Nãoalterarmigrationspublicadas.
+
 `ProfileCapacityService`/`DrizzleProfileCapacityRepository` têm DI real em produção.
 POST exato privado `/members/internal/profile-admission/reservations` exige
 MEMBERS_PROFILE_ADMISSION_TOKEN configurado e recusa Bearer/x-auth-*; sem Gateway.

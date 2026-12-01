@@ -4,7 +4,10 @@ import path from 'node:path'
 import { ACCESS_ACTIONS, type AccessGrant, type ResourceRef } from '@sistemazero/core/access-rights'
 import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import { createLogger } from '@sistemazero/core/logging'
-import type { FamilyProfileReservationCommand } from '@sistemazero/core/profile-admission'
+import {
+  type FamilyProfileReservationCommand,
+  ProfileCapacityCancellationSchema,
+} from '@sistemazero/core/profile-admission'
 import { eq, sql } from 'drizzle-orm'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { drizzle } from 'drizzle-orm/postgres-js'
@@ -25,6 +28,7 @@ import {
   accessGrants,
   accessRightsOperations,
   profileAllocations,
+  profileReservationCancellations,
   schema,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 
@@ -69,6 +73,16 @@ async function failureMessage(action: () => Promise<unknown>) {
   } catch (error) {
     if (!(error instanceof Error)) throw error
     return error.message
+  }
+  throw new Error('A operação deveria ter sido recusada.')
+}
+async function failureCode(action: () => Promise<unknown>) {
+  try {
+    await action()
+  } catch (cause) {
+    if (cause && typeof cause === 'object' && 'code' in cause && typeof cause.code === 'string')
+      return cause.code
+    throw cause
   }
   throw new Error('A operação deveria ter sido recusada.')
 }
@@ -892,6 +906,407 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
         .from(profileAllocations)
         .where(eq(profileAllocations.sourceId, expired.source.id)),
     ).toHaveLength(0)
+  })
+
+  test('cancelamento antes da reserva impede RPC atrasado sem fabricar recibo de reserva', async () => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source),
+      cancel = { operationId: randomUUID(), reservation: cmd }
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      first = await sut.cancel(cancel)
+    expect(ProfileCapacityCancellationSchema.parse(first)).toEqual({
+      operationId: cancel.operationId,
+      reservationOperationId: cmd.operationId,
+      allocationId: cmd.allocationId,
+      profileId: cmd.learner.profileId,
+      source: cmd.source,
+      status: 'cancelled',
+    })
+    expect(await sut.cancel(cancel)).toEqual(first)
+    expect(
+      await current()
+        .db.select()
+        .from(accessRightsOperations)
+        .where(eq(accessRightsOperations.id, cmd.operationId)),
+    ).toHaveLength(0)
+    expect(await failureCode(() => sut.reserve(cmd))).toBe('PROFILE_RESERVATION_CONFLICT')
+    expect(await failureCode(() => sut.reserve({ ...cmd, operationId: randomUUID() }))).toBe(
+      'PROFILE_RESERVATION_CONFLICT',
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, input.source.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(profileReservationCancellations)
+        .where(eq(profileReservationCancellations.allocationId, cmd.allocationId)),
+    ).toHaveLength(1)
+    // The same source's actual capacity remains available to another legitimate creation.
+    expect((await sut.reserve(reservation(input.source))).status).toBe('reserved')
+  })
+
+  test.each([
+    'allocation',
+    'operation',
+  ] as const)('IDs terminais da reserva não podem ser reutilizados por escritores comuns em outra fonte (%s)', async (kind) => {
+    const input = command({ kind: 'family', familyId }),
+      other = command({ kind: 'family', familyId })
+    await repository.applySource(input, now)
+    await repository.applySource(other, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      cmd = reservation(input.source),
+      cancel = { operationId: randomUUID(), reservation: cmd }
+    const first = await sut.cancel(cancel)
+    const attempt = command({ kind: 'family', familyId })
+    attempt.operationId = cmd.operationId
+    expect(
+      await failureMessage(() =>
+        kind === 'allocation'
+          ? repository.allocate(
+              {
+                operationId: randomUUID(),
+                allocationId: cmd.allocationId,
+                source: other.source,
+                profileId: randomUUID(),
+              },
+              now,
+            )
+          : repository.applySource(attempt, now),
+      ),
+    ).toContain('cancelad')
+    expect(await sut.cancel(cancel)).toEqual(first)
+    expect(
+      await current()
+        .db.select()
+        .from(accessRightsOperations)
+        .where(eq(accessRightsOperations.id, cmd.operationId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.id, cmd.allocationId)),
+    ).toHaveLength(0)
+  })
+
+  test('fontes diferentes serializam a disputa pelo mesmo ID de alocação terminal', async () => {
+    const input = command({ kind: 'family', familyId }),
+      other = command({ kind: 'family', familyId })
+    await repository.applySource(input, now)
+    await repository.applySource(other, now)
+    const cmd = reservation(input.source),
+      ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile-allocation:${cmd.allocationId}`},0))`,
+      )
+      ready.resolve()
+      await release.promise
+    })
+    await ready.promise
+    const outcomes = Promise.allSettled([
+      new DrizzleProfileCapacityRepository(current().db, () => now).cancel({
+        operationId: randomUUID(),
+        reservation: cmd,
+      }),
+      repository.allocate(
+        {
+          operationId: randomUUID(),
+          allocationId: cmd.allocationId,
+          source: other.source,
+          profileId: randomUUID(),
+        },
+        now,
+      ),
+    ])
+    try {
+      let waiting = 0
+      const until = Date.now() + 1000
+      do {
+        const [row] = await current()
+          .sql`select count(*)::int as waiting from pg_stat_activity where datname=current_database() and pid <> pg_backend_pid() and wait_event='advisory'`
+        waiting = Number(row?.waiting ?? 0)
+        if (waiting >= 2) break
+        await Bun.sleep(5)
+      } while (Date.now() < until)
+      expect(waiting).toBe(2)
+    } finally {
+      release.resolve()
+      await holder
+      await outcomes
+    }
+    const results = await outcomes
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const cancelled = await current()
+      .db.select()
+      .from(profileReservationCancellations)
+      .where(eq(profileReservationCancellations.allocationId, cmd.allocationId))
+    const allocations = await current()
+      .db.select()
+      .from(profileAllocations)
+      .where(eq(profileAllocations.id, cmd.allocationId))
+    if (cancelled.length) expect(allocations).toHaveLength(0)
+    else expect(allocations[0]).toMatchObject({ sourceId: other.source.id, state: 'active' })
+  })
+
+  test('cancelamento libera só sua alocação e mantém concessões e outro perfil da mesma fonte', async () => {
+    const input = command({ kind: 'family', familyId })
+    input.profileCapacity = 2
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      a = reservation(input.source),
+      b = reservation(input.source)
+    await sut.reserve(a)
+    await sut.reserve(b)
+    const cancel = { operationId: randomUUID(), reservation: a },
+      first = await sut.cancel(cancel)
+    expect(await sut.cancel(cancel)).toEqual(first)
+    const rows = await current()
+      .db.select()
+      .from(profileAllocations)
+      .where(eq(profileAllocations.sourceId, input.source.id))
+    expect(rows.find((row) => row.id === a.allocationId)).toMatchObject({
+      state: 'ended',
+      version: 2,
+      endsAt: now,
+    })
+    expect(rows.find((row) => row.id === b.allocationId)).toMatchObject({
+      state: 'active',
+      version: 1,
+      endsAt: null,
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(accessGrants)
+          .where(eq(accessGrants.sourceId, input.source.id))
+      )[0]?.status,
+    ).toBe('active')
+    expect((await sut.reserve(reservation(input.source))).status).toBe('reserved')
+    expect(await failureCode(() => sut.reserve(a))).toBe('PROFILE_RESERVATION_CONFLICT')
+  })
+
+  test('reserva e cancelamento concorrentes terminam sem vaga ativa nem ressurreição', async () => {
+    const input = command({ kind: 'family', familyId })
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      cmd = reservation(input.source),
+      cancel = { operationId: randomUUID(), reservation: cmd }
+    const results = await Promise.allSettled([sut.reserve(cmd), sut.cancel(cancel)])
+    expect(results[1]?.status).toBe('fulfilled')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileAllocations)
+          .where(eq(profileAllocations.id, cmd.allocationId))
+      ).every((row) => row.state === 'ended'),
+    ).toBe(true)
+    expect(await failureCode(() => sut.reserve(cmd))).toBe('PROFILE_RESERVATION_CONFLICT')
+    expect(await sut.cancel(cancel)).toMatchObject({ status: 'cancelled' })
+    expect((await sut.reserve(reservation(input.source))).status).toBe('reserved')
+  })
+
+  test('fonte revogada ou concessão vencida não impede limpar a reserva antiga', async () => {
+    const input = command({ kind: 'family', familyId })
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      cmd = reservation(input.source)
+    await sut.reserve(cmd)
+    await repository.applySource(
+      {
+        ...input,
+        operationId: randomUUID(),
+        expectedVersion: 1,
+        source: { ...input.source, version: 2 },
+        state: 'revoked',
+        grants: [],
+      },
+      now,
+    )
+    expect((await sut.cancel({ operationId: randomUUID(), reservation: cmd })).status).toBe(
+      'cancelled',
+    )
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileAllocations)
+          .where(eq(profileAllocations.id, cmd.allocationId))
+      )[0]?.version,
+    ).toBe(2)
+    const second = command({ kind: 'family', familyId })
+    await repository.applySource(second, now)
+    const secondReservation = reservation(second.source)
+    await sut.reserve(secondReservation)
+    expect(
+      (
+        await new DrizzleProfileCapacityRepository(
+          current().db,
+          () => new Date('2027-01-01T12:00:00Z'),
+        ).cancel({ operationId: randomUUID(), reservation: secondReservation })
+      ).status,
+    ).toBe('cancelled')
+  })
+
+  test('colisão de nonce ou tentativa de cancelar outra família não encerra a alocação', async () => {
+    const input = command({ kind: 'family', familyId })
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      cmd = reservation(input.source)
+    await sut.reserve(cmd)
+    expect(
+      await failureMessage(() => sut.cancel({ operationId: input.operationId, reservation: cmd })),
+    ).toContain('não corresponde')
+    expect(
+      await failureMessage(() =>
+        sut.cancel({
+          operationId: randomUUID(),
+          reservation: {
+            ...cmd,
+            learner: {
+              ...cmd.learner,
+              custody: { kind: 'family_account', familyId: randomUUID() },
+            },
+          },
+        }),
+      ),
+    ).toContain('não corresponde')
+    const cancel = { operationId: randomUUID(), reservation: cmd }
+    await sut.cancel(cancel)
+    expect(
+      await failureMessage(() => sut.cancel({ ...cancel, operationId: randomUUID() })),
+    ).toContain('não corresponde')
+    expect(
+      await failureMessage(() =>
+        sut.cancel({ ...cancel, reservation: { ...cmd, allocationId: randomUUID() } }),
+      ),
+    ).toContain('não corresponde')
+    expect(
+      await current()
+        .db.select()
+        .from(profileReservationCancellations)
+        .where(eq(profileReservationCancellations.allocationId, cmd.allocationId)),
+    ).toHaveLength(1)
+  })
+
+  test('cancelamento de admissão não pode encerrar uma alocação comum por adivinhar seu ID', async () => {
+    const input = command({ kind: 'family', familyId })
+    await repository.applySource(input, now)
+    const cmd = reservation(input.source)
+    await repository.allocate(
+      {
+        operationId: randomUUID(),
+        allocationId: cmd.allocationId,
+        source: cmd.source,
+        profileId: cmd.learner.profileId,
+      },
+      now,
+    )
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now)
+    expect(
+      await failureMessage(() => sut.cancel({ operationId: randomUUID(), reservation: cmd })),
+    ).toContain('não corresponde')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileAllocations)
+          .where(eq(profileAllocations.id, cmd.allocationId))
+      )[0]?.state,
+    ).toBe('active')
+    expect(
+      await current()
+        .db.select()
+        .from(profileReservationCancellations)
+        .where(eq(profileReservationCancellations.allocationId, cmd.allocationId)),
+    ).toHaveLength(0)
+  })
+
+  test('cancelamento faz rollback da liberação, recibo e cerca terminal se a janela vence', async () => {
+    const input = command({ kind: 'family', familyId })
+    await repository.applySource(input, now)
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => now),
+      cmd = reservation(input.source)
+    await sut.reserve(cmd)
+    let finished = false
+    const observed = drizzle(current().sql, {
+      schema,
+      logger: {
+        logQuery(query) {
+          if (query.startsWith('insert into "members"."profile_reservation_cancellations"'))
+            finished = true
+        },
+      },
+    })
+    const late = new DrizzleProfileCapacityRepository(observed, () =>
+        finished ? new Date(now.getTime() + 2000) : now,
+      ),
+      cancel = { operationId: randomUUID(), reservation: cmd }
+    expect(await failureMessage(() => late.cancel(cancel))).toContain('Não foi possível confirmar')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileAllocations)
+          .where(eq(profileAllocations.id, cmd.allocationId))
+      )[0],
+    ).toMatchObject({ state: 'active', version: 1, endsAt: null })
+    expect(
+      await current()
+        .db.select()
+        .from(profileReservationCancellations)
+        .where(eq(profileReservationCancellations.allocationId, cmd.allocationId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(accessRightsOperations)
+        .where(eq(accessRightsOperations.id, cancel.operationId)),
+    ).toHaveLength(0)
+    expect((await sut.cancel(cancel)).status).toBe('cancelled')
+  })
+
+  test('HTTP real de cancelamento conserva autenticação interna, contrato estrito e recibo privado', async () => {
+    const input = command({ kind: 'family', familyId }),
+      cmd = reservation(input.source),
+      cancel = { operationId: randomUUID(), reservation: cmd }
+    await repository.applySource(input, now)
+    const app = await reservationHttp(new DrizzleProfileCapacityRepository(current().db, () => now))
+    const request = (body: unknown, headers: Record<string, string> = {}) =>
+      new Request('http://members.test/members/internal/profile-admission/reservations/cancel', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-internal-token': 'admission-synthetic-token',
+          ...headers,
+        },
+        body: JSON.stringify(body),
+      })
+    const deniedHeaders: Record<string, string>[] = [
+      { 'x-internal-token': 'wrong' },
+      { authorization: 'Bearer rejected' },
+      { 'x-auth-user-id': randomUUID() },
+    ]
+    for (const headers of deniedHeaders)
+      expect((await app.handle(request(cancel, headers))).status).toBe(401)
+    expect((await app.handle(request({ ...cancel, approved: true }))).status).toBe(400)
+    expect((await app.handle(request({ ...cancel, operationId: cmd.operationId }))).status).toBe(
+      400,
+    )
+    const first = await app.handle(request(cancel)),
+      second = await app.handle(request(cancel))
+    expect(first.status).toBe(200)
+    expect(first.headers.get('cache-control')).toBe('private, no-store')
+    expect(ProfileCapacityCancellationSchema.parse(await first.json())).toEqual(await second.json())
+    expect((await app.handle(reservationRequest(cmd))).status).toBe(409)
   })
 
   async function reservationHttp(
