@@ -1,10 +1,10 @@
 diff --git a/packages/community-kids/scripts/room-review-smoke.ts b/packages/community-kids/scripts/room-review-smoke.ts
 new file mode 100644
-index 000000000..854cf3d4f
+index 000000000..908562350
 --- /dev/null
 +++ b/packages/community-kids/scripts/room-review-smoke.ts
-@@ -0,0 +1,140 @@
-+import { chromium } from '@playwright/test'
+@@ -0,0 +1,134 @@
++import { chromium, expect } from '@playwright/test'
 +import { mkdir, writeFile } from 'node:fs/promises'
 +import { join } from 'node:path'
 +import { createMoradaHouse, MORADA_CATALOG, MORADA_TROPHY_SHELF, MoradaHouseSchema, type MoradaVector } from '@sistemazero/core/morada'
@@ -104,10 +104,7 @@ index 000000000..854cf3d4f
 +    await page.mouse.move(at.x - 20, at.y - 20)
 +    await page.mouse.move(at.x, at.y, { steps: 4 })
 +    await page.mouse.click(at.x, at.y)
-+    await page.waitForFunction(async id => {
-+      const state = await (await fetch('/api/members/house')).json()
-+      return state.house.instances.some((instance: { pieceId: string }) => instance.pieceId === id)
-+    }, shelf.id)
++    await expect.poll(async () => (await roomHouse()).instances.some(i => i.pieceId === shelf.id)).toBe(true)
 +  }
 +  await openRoom()
 +  await selectTrophy()
@@ -128,10 +125,7 @@ index 000000000..854cf3d4f
 +  const hasBoth = combined.instances.some(i => i.pieceId === shelf.id) && combined.instances.some(i => i.pieceId === trophy.id)
 +  const undo = page.getByRole('button', { name: 'Desfazer', exact: true })
 +  await undo.click()
-+  await page.waitForFunction(async id => {
-+    const state = await (await fetch('/api/members/house')).json()
-+    return !state.house.instances.some((instance: { pieceId: string }) => instance.pieceId === id)
-+  }, shelf.id)
++  await expect.poll(async () => (await roomHouse()).instances.some(i => i.pieceId === shelf.id)).toBe(false)
 +  const restored = await roomHouse()
 +  check('one-undo-for-shelf-and-trophy', hasBoth && await undo.isDisabled() && !restored.instances.some(i => i.pieceId === trophy.id),
 +    { hasBoth, undoDisabled: await undo.isDisabled(), placed: combined.instances.map(i => ({ id: i.id, pieceId: i.pieceId, parentId: i.parentId })) })

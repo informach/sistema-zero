@@ -248,7 +248,7 @@ index 73adc68a6..ebb5ca990 100644
  
  /** A altura do centro da peça, em metros, para mostrar ("1,60 m"). */
 diff --git a/packages/arquipelago/tests/morada-editor.test.ts b/packages/arquipelago/tests/morada-editor.test.ts
-index 98f08a2e4..713538858 100644
+index 98f08a2e4..835ca4fb4 100644
 --- a/packages/arquipelago/tests/morada-editor.test.ts
 +++ b/packages/arquipelago/tests/morada-editor.test.ts
 @@ -16,6 +16,7 @@ import {
@@ -270,7 +270,7 @@ index 98f08a2e4..713538858 100644
 +      position: [0, 2, 1], rotation: Math.PI / 2,
 +      colors: { metal: '#112233' }, materials: { metal: { color: '#445566' } },
 +    }
-+    const ceiling = Object.values(MORADA_CATALOG.pieces).find(p => p.mount === 'ceiling' && p.size[0] < 1 && p.size[2] < 1)
++    const ceiling = Object.values(MORADA_CATALOG.pieces).find(p => p.mount === 'ceiling' && p.size.every(v => v < 1))
 +    if (!ceiling) throw new Error('A biblioteca precisa ter uma luminária de teto.')
 +    lamp.pieceId = ceiling.id
 +    house.instances.push(lamp)
@@ -818,10 +818,10 @@ index 3d5b85e38..a15d9c6b8 100644
                <button
                  type="button"
 diff --git a/packages/member-shell/tests/morada-editor.test.ts b/packages/member-shell/tests/morada-editor.test.ts
-index aed2d7d09..322f48198 100644
+index aed2d7d09..4ded10b00 100644
 --- a/packages/member-shell/tests/morada-editor.test.ts
 +++ b/packages/member-shell/tests/morada-editor.test.ts
-@@ -1,18 +1,25 @@
+@@ -1,18 +1,27 @@
  import { expect, test } from 'bun:test'
  import {
    createMoradaHouse,
@@ -838,6 +838,8 @@ index aed2d7d09..322f48198 100644
  } from '@sistemazero/core/morada'
  import {
 +  completeMoradaPlacement,
++  currentMoradaPlacement,
++  type MoradaPlacementSession,
    hiddenFromKidsShop,
    matchesMoradaShopFilter,
    moradaDropHint,
@@ -847,7 +849,7 @@ index aed2d7d09..322f48198 100644
    moradaSurfaceOptions,
    nearestSmallMoradaPiece,
    nextRoomGuideStep,
-@@ -214,6 +221,48 @@ test('só parede e teto mudam de altura, em passos de 10 cm, entre o chão e o a
+@@ -214,6 +223,69 @@ test('só parede e teto mudam de altura, em passos de 10 cm, entre o chão e o a
    )
  })
  
@@ -891,6 +893,27 @@ index aed2d7d09..322f48198 100644
 +  expect(redoMoradaHistory(undone.history, undone.house)?.house).toEqual(completed.house)
 +  const independent = completeMoradaPlacement(before, shelf)
 +  expect(independent.house.instances).toHaveLength(before.instances.length + 1)
++})
++
++test('a peça na mão conserva as edições atuais e um giro explícito continua funcionando', () => {
++  const house = createMoradaHouse()
++  const piece = Object.values(MORADA_CATALOG.pieces).find(p => p.mount === 'ceiling' && p.size.every(v => v < 1))
++  if (!piece) throw new Error('A biblioteca precisa ter uma luminária de teto pequena.')
++  const original: MoradaInstance = {
++    id: 'luminaria', pieceId: piece.id, roomId: house.roomId, position: [0, 1, 1], rotation: 0,
++  }
++  const current: MoradaInstance = {
++    ...original, position: [0, 2, 1], rotation: Math.PI / 2,
++    colors: { metal: '#112233' }, materials: { metal: { color: '#445566' } },
++  }
++  house.instances.push(current)
++  const session: MoradaPlacementSession = { pieceId: piece.id, base: original, moving: true, rotation: 0, session: 1 }
++  const placement = currentMoradaPlacement(house, session, { kind: 'floor', point: [-1, 1] })
++  expect(placement?.valid).toBe(true)
++  expect(placement?.instance).toMatchObject({ colors: current.colors, materials: current.materials, rotation: current.rotation })
++  expect(placement?.instance.position[1]).toBe(2)
++  const rotated = currentMoradaPlacement(house, { ...session, rotation: Math.PI }, { kind: 'floor', point: [-1, 1] })
++  expect(rotated?.instance.rotation).toBe(Math.PI)
 +})
 +
  test('loja: filtros que a criança entende e miudeza fora, menos a dela', () => {
