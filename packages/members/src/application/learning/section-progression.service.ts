@@ -62,6 +62,7 @@ import type {
 import type { QuizAttemptRepository } from '../../domain/ports/quiz-attempt-repository.port'
 import type { StudioLessonBindingRepository } from '../../domain/ports/studio-lesson-binding-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
+import { stableJson } from '../../domain/shared/stable-json'
 import { StudioPythonProjectCheckUnavailableError } from '../../domain/studio/python-project-check.errors'
 import type { AwardGamificationService } from '../gamification/award-gamification.service'
 import type { LiveWorkspaceService } from '../live/live-workspace.service'

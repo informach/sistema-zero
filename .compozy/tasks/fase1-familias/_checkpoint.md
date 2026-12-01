@@ -2,6 +2,16 @@
 
 ## Diretriz atual: execução sequencial
 
+**Correção do typecheck de 4da475806.** SQL GitHub 46587360924 aprovou os
+7 serviços. Tipos Members 46587361170 apontou `stableJson` sem import na
+reautorização Python, após a extração anterior. Import restaurado sem alterar a
+regra; regressão Python 21 testes/132 asserções passou. Publicar este delta
+mínimo, sem o WIP de atividades/Gateway/preferências, e aguardar novos tipos.
+P1-02 permanece ativa. O novo pipeline local de atividades já passou 88/427 no
+SQL, com guardas de publicação e expiração; revisão identificou também retirada
+do curso, reproduzida e corrigida. Qualificação final e publicação desse WIP
+ainda pendentes. Nenhum cutover foi ativado ou etapa adicional concluída.
+
 
 **P1-02 ativa: coordenador nativo de seções preparado, sem DI.**
 LearningSectionFactsReader lê fatos consistentes e qualifica aula/blocos/origem;
