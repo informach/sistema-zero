@@ -81,6 +81,18 @@ nenhuma fila de ajustes é devolvida à implementadora. P1-05 permanece aberta.
 
 As seções abaixo registram o histórico e não substituem esta direção vigente.
 
+### Recuperação durável da criação — coordenação, reviews044001
+
+Root assume Core/profile-admission, Auth preparação/troca e recuperação de
+intenção própria, BFF/Gateway e tela Kids de criação para fechar044001/003.
+Reserva Auth **0049** (próxima após0048 da staging1fcc90f29), exclusivamente
+via gerador oficial: reconhecimento nullable nos recibos existentes e tabela
+pequena de nonces encerrados sem efeito. Não gerar journal Auth concorrente.
+Os recibos continuam canônicos; nenhum formulário/PII será guardado no browser.
+Leitura/lista/ACK não acionam worker; encerramento negativo usa a mesma cerca
+de ator dos comandos e jamais cancela perfil/troca já gravados. Escopo detalhado
+no plano2026-12-01-recuperacao-criacao-perfis.md. Não é aceite da P1-02.
+
 ### Revisão adulta V2 — ajustes assumidos pela coordenação
 
 Entregas8e07b9730/298bb73dd/1f8a58afb integradas para ajuste, sem aceite.
