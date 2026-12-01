@@ -15,7 +15,7 @@ export const FIXED_ACCESS_LIFECYCLE_KINDS = ['expiry_7d', 'expiry_3d', 'expired'
 export type FixedAccessLifecycleKind = (typeof FIXED_ACCESS_LIFECYCLE_KINDS)[number]
 
 /**
- * Compra única do Desafio com prazo em DIAS. O `messageKind` já vem resolvido
+ * Compra única do Desafio com prazo fixo em dias ou meses. O `messageKind` já vem resolvido
  * pelo repositório para a faixa vigente e ainda não enviada.
  */
 export interface FixedAccessLifecycleEntitlement extends ExpiringTermEntitlement {
@@ -29,23 +29,27 @@ export interface FixedAccessLifecycleEntitlement extends ExpiringTermEntitlement
  */
 export interface RenewalReminderRepository {
   /**
-   * Matrículas ATIVAS de compra por período (payment + expiresAt, sem
-   * subscriptionId) vencendo em `[from, to]`, sem lembrete registrado p/ a
+   * Compra por período (payment, sem subscriptionId) cujo fim comprovado do
+   * recurso está em `[from, to]`, sem lembrete registrado p/ a
    * data de vencimento corrente. `limit` conta grupos de compra
    * (usuário+oferta+data), portanto nunca divide as matrículas de uma compra
-   * entre ciclos. Ordenadas pelo vencimento.
+   * entre ciclos. Ordenadas pelo vencimento. `asOf` é o relógio da prova,
+   * independente dos limites da janela de seleção. A continuação futura
+   * encadeada é considerada; metadados desconhecidos não comprovam um fim.
    */
   listExpiringTermEntitlements(
     from: Date,
     to: Date,
     limit: number,
+    asOf: Date,
   ): Promise<ExpiringTermEntitlement[]>
   /** Marca o lembrete enviado (dedupe por matrícula + data de vencimento). */
   markReminded(entitlementId: string, expiresOn: string, now: Date): Promise<void>
 
   /**
-   * Acessos `fixed/days` do Desafio que entraram na faixa de 7 dias, 3 dias ou
-   * expiração. Exclui quem possui outra matrícula mais forte para o curso.
+   * Acessos fixos do Desafio que entraram na faixa de 7 dias, 3 dias ou
+   * expiração natural. Exige o fim comprovado do recurso, sem continuação
+   * já comprada ou outro acesso atual. Cortes antecipados não são expiração.
    */
   listFixedAccessLifecycleEntitlements(
     now: Date,

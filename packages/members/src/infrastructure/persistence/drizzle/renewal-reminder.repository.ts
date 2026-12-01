@@ -23,6 +23,8 @@ import {
 } from '../../../domain/ports/renewal-reminder-repository.port'
 import { CHALLENGE_MASTER_KEY_FOR_ROW } from './challenge-master-key'
 import type { Database } from './db'
+import { entitlementAccessWindowAt } from './entitlement-access.predicate'
+import { provedResourceDeadline } from './entitlement-lifecycle.predicate'
 import { entitlementLifecycleMessagesSent, entitlements, renewalRemindersSent } from './schema'
 
 /**
@@ -40,6 +42,7 @@ export class DrizzleRenewalReminderRepository
     from: Date,
     to: Date,
     limit: number,
+    asOf: Date,
   ): Promise<ExpiringTermEntitlement[]> {
     const expiresOnExpression = sql<string>`(${entitlements.expiresAt} at time zone 'UTC')::date`
     const expiresOn = expiresOnExpression.as('expires_on')
@@ -69,7 +72,7 @@ export class DrizzleRenewalReminderRepository
         )
         .where(
           and(
-            eq(entitlements.status, 'active'),
+            provedResourceDeadline(entitlements, asOf, 'upcoming'),
             eq(entitlements.sourceKind, 'payment'),
             isNull(entitlements.subscriptionId),
             // Somente o Desafio de prazo fixo (dias ou, desde 27/11/2026, meses) possui a cadência
@@ -82,19 +85,6 @@ export class DrizzleRenewalReminderRepository
             gte(entitlements.expiresAt, from),
             lte(entitlements.expiresAt, to),
             isNull(renewalRemindersSent.entitlementId),
-            // Lote 15 (regra adotada 41): quem JÁ renovou a mesma oferta (outra matrícula ativa,
-            // da mesma conta, que vai mais longe) não recebe o lembrete do período antigo. Vale
-            // para todo prazo fixo: os 6 meses renovados antes (o período novo começa no fim do
-            // atual) e a Comunidade anual no Pix comprada de novo. As matrículas irmãs da mesma
-            // compra têm o MESMO fim e não se cortam (`>` estrito).
-            sql`not exists (
-              select 1 from members.entitlements renewed
-               where renewed.user_id = ${entitlements.userId}
-                 and renewed.id <> ${entitlements.id}
-                 and renewed.status = 'active'
-                 and renewed.snapshot ->> 'offerSlug' = ${entitlements.snapshot} ->> 'offerSlug'
-                 and (renewed.expires_at is null or renewed.expires_at > ${entitlements.expiresAt})
-            )`,
           ),
         ),
     )
@@ -172,6 +162,12 @@ export class DrizzleRenewalReminderRepository
     const offerSlug = sql<string | null>`${entitlements.snapshot} ->> 'offerSlug'`.as('offer_slug')
     const productName = sql<string | null>`${entitlements.snapshot} ->> 'name'`.as('product_name')
 
+    const strongerAccess = entitlementAccessWindowAt(
+      { id: sql`stronger.id`, userId: sql`stronger.user_id` },
+      now,
+      sql`${entitlements.expiresAt} - interval '1 microsecond'`,
+    )
+
     const rows = await this.db
       .select({
         id: entitlements.id,
@@ -185,7 +181,9 @@ export class DrizzleRenewalReminderRepository
       .from(entitlements)
       .where(
         and(
-          sql`${entitlements.status}::text in ('active', 'expired')`,
+          sql`case when ${entitlements.expiresAt} <= ${now.toISOString()}::timestamptz
+            then ${provedResourceDeadline(entitlements, now, 'ended')}
+            else ${provedResourceDeadline(entitlements, now, 'upcoming')} end`,
           eq(entitlements.sourceKind, 'payment'),
           isNull(entitlements.subscriptionId),
           eq(entitlements.accessType, 'course'),
@@ -207,19 +205,19 @@ export class DrizzleRenewalReminderRepository
           sql`not exists (
             select 1
               from members.entitlements stronger
+              cross join lateral ${strongerAccess} stronger_window
              where stronger.id <> ${entitlements.id}
                and stronger.user_id = ${entitlements.userId}
-               and stronger.status = 'active'
-               and (stronger.expires_at is null or stronger.expires_at > ${now.toISOString()}::timestamptz)
+               and stronger_window.status = 'active'
                and (
                  (stronger.access_type = 'course' and stronger.course_ref = ${entitlements.courseRef})
                  or stronger.access_type::text = ${CHALLENGE_MASTER_KEY_FOR_ROW}
                )
                and (
-                 stronger.expires_at is null
-                 or stronger.expires_at > ${entitlements.expiresAt}
+                 stronger_window.ends_at is null
+                 or stronger_window.ends_at > ${entitlements.expiresAt}
                  or (
-                   stronger.expires_at = ${entitlements.expiresAt}
+                   stronger_window.ends_at = ${entitlements.expiresAt}
                    and (
                      stronger.source_kind = 'subscription'
                      or stronger.access_type::text = ${CHALLENGE_MASTER_KEY_FOR_ROW}

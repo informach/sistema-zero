@@ -201,3 +201,21 @@ Evidência local:
 - Tipos completos de Members e dos testes Multiplayer passaram; Biome e diff sem erros nos arquivos alterados.
 
 Só o subitem comportamental do Desafio está concluído. Renovação, fim de acesso, dias extras, histórico e capacidade continuam pendentes. Não houve push, deploy ou uso de bancos de staging/produção. O consumidor financeiro público permanece fechado.
+
+## Renovação avulsa e fim natural do Desafio (01/12/2026)
+
+`provedResourceDeadline` separa a promessa do recibo da janela efetiva do recurso. A prova corrente precisa mostrar que a matrícula cobria o último microssegundo incluído e terminava na data prometida. Para aviso futuro, a união contínua ativa agora precisa terminar nessa mesma data. Para aviso de fim, a união no período encerrado também deve terminar ali e o recurso deve estar comprovadamente inativo agora. Nos dois casos, `complete_proof` é obrigatória: uma matrícula relevante ainda em recuperação impede afirmar o fim global.
+
+A consulta compartilhada usa curso/ref e sua chave-mestra pelo público, comunidade/ref exata, download/produto e tipo exato de chave. Mural visitante, outro curso e download de outro produto não prolongam um curso. Três compras encadeadas deixam apenas o vencimento final elegível; esse recibo pode estar reservado para o futuro, desde que faça parte da continuidade ativa. Um corte no período intermediário reabre a lacuna: o terceiro período continua reservado e não oculta o vencimento atual. Um acesso posterior separado, mas já ativo, impede enviar uma mensagem antiga de falta de acesso.
+
+O relógio da prova é parâmetro explícito, separado da janela comercial `[from,to]`; o serviço passa seu horário capturado. Curso avulso em dias continua na régua genérica. Só o Desafio usa 7 dias/3 dias/expirado, nos dois públicos, em dias ou meses. Dedupe por faixa e vencimento, representante em empate e agrupamento sem dividir combos foram preservados. Cortes antecipados não viram expiração natural. A data do recibo não foi reescrita.
+
+A fixture antiga com tabelas incompletas foi substituída pelo histórico de migrations e originais reais, em banco próprio do CI (`RENEWAL_REMINDERS_TEST_DATABASE_URL`). O ensaio inicial reproduziu o legado desconhecido ocupando o lote. As falhas iniciais de fixture por `stackOnActiveSameOffer: false` (o contrato aceita somente `true` explícito) e concessão original futura indevida foram corrigidas na entrada do teste, sem afrouxar os contratos. O encadeamento e a lacuna agora são produzidos por compras e ação administrativa reais. A aritmética SQL do ponto foi parentizada antes do cast, mantendo a precisão de microssegundos.
+
+Verificação deste checkpoint:
+
+- SQL real: **10 passam, zero falhas, 26 asserções** (`.cache/mp13-renewal-reviewed-sql.log`).
+- Members completo: **3.068 passam, 868 pulados, zero falhas, 27.352 asserções**, 450 arquivos (`.cache/mp13-renewal-full-members.log`). Os casos SQL foram qualificados no ensaio específico, não inferidos dos pulados.
+- Biome dos seis arquivos TypeScript e parse do YAML do CI: sem erros. Tipos completos de Members e dos testes Multiplayer: sem erros (`.cache/mp13-renewal-members-types.log` e `.cache/mp13-renewal-test-types.log`).
+
+Os avisos de presentes, assinatura e dias extras continuam pendentes. A migration 0211 é pré-requisito já registrado; não houve nova migration, variável produtiva, push ou deploy. O consumidor financeiro público permanece fechado.

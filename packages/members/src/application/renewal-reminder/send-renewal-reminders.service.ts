@@ -106,6 +106,7 @@ export class SendRenewalRemindersService {
       now,
       to,
       this.opts.batchLimit ?? DEFAULT_BATCH_LIMIT,
+      now,
     )
 
     // Agrupa por (usuário, oferta, vencimento): 1 e-mail por COMPRA, não por item.

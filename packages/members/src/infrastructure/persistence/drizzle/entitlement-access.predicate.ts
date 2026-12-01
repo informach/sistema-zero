@@ -21,7 +21,33 @@ export function entitlementAccessWindowAt(
 ): SQL {
   const proofAt = accessInstant(asOf),
     pointAt = point instanceof Date ? accessInstant(point) : point
-  return sql`members.projected_entitlement_access_at(${row.userId},${row.id},${proofAt}::timestamptz,${pointAt}::timestamptz)`
+  return sql`members.projected_entitlement_access_at(${row.userId},${row.id},${proofAt}::timestamptz,(${pointAt})::timestamptz)`
+}
+
+/** Exact resource scope, matching the course/master and community authorization contracts.
+ * A master covers only courses of its audience; it does not grant a community or download. */
+export function entitlementResourceWindowAt(
+  row: Readonly<{
+    userId: SQLWrapper
+    accessType: SQLWrapper
+    courseRef: SQLWrapper
+    productId: SQLWrapper
+  }>,
+  asOf: Date,
+  point: Date | SQLWrapper = asOf,
+): SQL {
+  const proofAt = accessInstant(asOf),
+    pointAt = point instanceof Date ? accessInstant(point) : point
+  const master = sql`case when ${row.accessType}::text = 'course' then (
+    select case c.audience::text when 'kids' then 'all_kids_courses'
+      when 'adult' then 'all_courses' end
+    from members.courses c where c.slug = ${row.courseRef}
+  ) end`
+  return sql`members.resolve_projected_resource_access_at(
+    ${row.userId},${row.accessType}::text,
+    case when ${row.accessType}::text in ('course','community') then ${row.courseRef} end,
+    case when ${row.accessType}::text = 'download' then ${row.productId} end,
+    ${master},${proofAt}::timestamptz,(${pointAt})::timestamptz)`
 }
 
 /** A paying account requires money-backed access, independently of an Admin restoration. */

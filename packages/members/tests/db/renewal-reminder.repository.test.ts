@@ -1,393 +1,311 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import {
-  createDbConnection,
-  type DbConnection,
-} from '../../src/infrastructure/persistence/drizzle/db'
+import { PurgeUserDataService } from '../../src/application/admin/purge-user-data/purge-user-data.service'
+import { ManageEntitlementService } from '../../src/application/manage-entitlement/manage-entitlement.service'
+import type { AccessType } from '../../src/domain/entitlement/fulfillment'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleEntitlementAdminUnitOfWork } from '../../src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
 import { DrizzleRenewalReminderRepository } from '../../src/infrastructure/persistence/drizzle/renewal-reminder.repository'
-import { prepareTestDatabase } from './test-database'
+import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
+import { FakeCatalogGateway } from '../fakes/in-memory'
+import { grantProvedFinancialFixture } from '../fixtures/proved-financial-purchase'
+import { grantProvedIndependentResource } from '../fixtures/proved-independent-course'
+import { openKidsJourneyTestDatabase, optInKidsJourneyDatabase } from './kids-journey-database'
 
-const testDatabaseUrl = await prepareTestDatabase()
-if (!testDatabaseUrl) {
-  console.warn('[tests/db] Postgres indisponível (porta 5433?) — teste de lembrete PULADO.')
-}
+const url = optInKidsJourneyDatabase('RENEWAL_REMINDERS_TEST_DATABASE_URL')
+const DAY = 86_400_000
+const NOW = new Date()
+const at = (days: number) => new Date(NOW.getTime() + days * DAY)
 
-describe.skipIf(!testDatabaseUrl)('DrizzleRenewalReminderRepository no Postgres real', () => {
+describe.skipIf(!url)('renovação: originais e continuidade no Postgres real', () => {
   let conn: DbConnection
-
+  let repo: DrizzleRenewalReminderRepository
+  const accounts = new Set<string>()
+  const courseIds = new Set<string>()
   beforeAll(async () => {
-    conn = createDbConnection(testDatabaseUrl as string)
-    await conn.sql`create schema if not exists members`
-    await conn.sql.unsafe(`
-      create table if not exists members.entitlements (
-        id uuid primary key,
-        user_id uuid not null
-      )
-    `)
-    await conn.sql.unsafe(`
-      alter table members.entitlements
-        add column if not exists product_id uuid not null default gen_random_uuid(),
-        add column if not exists snapshot jsonb not null default '{}'::jsonb,
-        add column if not exists status text not null default 'active',
-        add column if not exists source_kind text not null default 'payment',
-        add column if not exists subscription_id text,
-        add column if not exists expires_at timestamp with time zone,
-        add column if not exists access_type text not null default 'course',
-        add column if not exists course_ref text,
-        add column if not exists granted_at timestamp with time zone not null default now()
-    `)
-    await conn.sql.unsafe(`
-      create table if not exists members.renewal_reminders_sent (
-        entitlement_id uuid not null,
-        expires_on date not null,
-        primary key (entitlement_id, expires_on)
-      )
-    `)
-    await conn.sql.unsafe(`
-      create table if not exists members.entitlement_lifecycle_messages_sent (
-        entitlement_id uuid not null,
-        expires_on date not null,
-        message_kind text not null,
-        sent_at timestamp with time zone not null default now(),
-        primary key (entitlement_id, expires_on, message_kind)
-      )
-    `)
-  })
-
-  afterAll(async () => {
-    await conn?.close()
-  })
-
-  beforeEach(async () => {
-    // Janela exclusiva deste fixture; evita que uma execução anterior do teste
-    // influencie qual grupo o LIMIT escolhe no banco persistente de testes.
-    await conn.sql`
-      delete from members.entitlement_lifecycle_messages_sent
-      where entitlement_id in (
-        select id from members.entitlements
-        where expires_at >= '2027-05-20T00:00:00Z'
-          and expires_at <= '2027-05-31T00:00:00Z'
-      )
-    `
-    await conn.sql`
-      delete from members.renewal_reminders_sent
-      where entitlement_id in (
-        select id from members.entitlements
-        where expires_at >= '2027-05-25T00:00:00Z'
-          and expires_at <= '2027-05-31T00:00:00Z'
-      )
-    `
-    await conn.sql`
-      delete from members.entitlements
-      where expires_at >= '2027-05-20T00:00:00Z'
-        and expires_at <= '2027-05-31T00:00:00Z'
-    `
-  })
-
-  test('limita grupos sem separar as matrículas de uma compra', async () => {
-    const samePurchaseUserId = randomUUID()
-    const nextPurchaseUserId = randomUUID()
-    const samePurchaseIds = [randomUUID(), randomUUID(), randomUUID()]
-    const nextPurchaseId = randomUUID()
-    const expiresAt = '2027-05-30T00:00:00Z'
-    const nextExpiresAt = '2027-05-31T00:00:00Z'
-    const snapshot = JSON.stringify({ offerSlug: 'clube-anual', name: 'Clube dos Criadores' })
-
-    for (const id of samePurchaseIds) {
-      await conn.sql`
-        insert into members.entitlements
-          (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at)
-        values (${id}, ${samePurchaseUserId}, ${randomUUID()}, ${snapshot}::jsonb, 'active', 'payment', null, ${expiresAt})
-      `
+    if (!url) throw new Error('Banco descartável não configurado')
+    conn = await openKidsJourneyTestDatabase(url)
+    repo = new DrizzleRenewalReminderRepository(conn.db)
+    for (const [slug, audience] of [
+      ['desafio-primeiro-jogo', 'kids'],
+      ['desafio-primeiro-jogo-adulto', 'adult'],
+    ] as const) {
+      const id = randomUUID()
+      await conn.sql`insert into members.courses (id,slug,title,status,audience,created_at,updated_at)
+        values (${id},${slug},'Desafio','published',${audience},now(),now())`
+      courseIds.add(id)
     }
-    await conn.sql`
-      insert into members.entitlements
-        (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at)
-      values (${nextPurchaseId}, ${nextPurchaseUserId}, ${randomUUID()}, ${snapshot}::jsonb, 'active', 'payment', null, ${nextExpiresAt})
-    `
-
-    const rows = await new DrizzleRenewalReminderRepository(conn.db).listExpiringTermEntitlements(
-      new Date('2027-05-25T00:00:00Z'),
-      new Date('2027-05-31T00:00:00Z'),
-      1,
+  }, 60_000)
+  afterEach(async () => {
+    const purge = new PurgeUserDataService(new DrizzleUserDataPurgeRepository(conn.db))
+    for (const userId of accounts) await purge.execute({ userId, profileIds: [] })
+    accounts.clear()
+  })
+  afterAll(async () => {
+    if (!conn) return
+    for (const id of courseIds) await conn.sql`delete from members.courses where id = ${id}`
+    await conn.close()
+  })
+  async function clock() {
+    const [row] = await conn.sql<{ at: string }[]>`select clock_timestamp() as at`
+    if (!row) throw new Error('Relógio SQL indisponível')
+    return new Date(Math.max(Date.now(), new Date(row.at).getTime()))
+  }
+  async function purchase(
+    input: {
+      userId?: string
+      courseRef?: string
+      accessType?: AccessType
+      offerSlug?: string
+      paidAt?: Date
+      days?: number
+      months?: number
+      items?: number
+      stack?: boolean
+    } = {},
+  ) {
+    const userId = input.userId ?? randomUUID()
+    accounts.add(userId)
+    const offerSlug = input.offerSlug ?? `oficina-${randomUUID()}`
+    const paymentId = randomUUID(),
+      catalog = new FakeCatalogGateway()
+    catalog.set(offerSlug, {
+      offerId: randomUUID(),
+      offerSlug,
+      items: Array.from({ length: input.items ?? 1 }, (_, index) => ({
+        productId: randomUUID(),
+        sku: `curso-${index}`,
+        name: 'Oficina',
+        kind: 'course' as const,
+        isPrimary: index === 0,
+        fulfillment: {
+          accessType: input.accessType ?? 'course',
+          ...((input.accessType ?? 'course') === 'course'
+            ? { courseRef: input.courseRef ?? `oficina-${index}` }
+            : {}),
+        },
+      })),
+    })
+    await grantProvedFinancialFixture(
+      conn.db,
+      {
+        userId,
+        paymentId,
+        offerRef: offerSlug,
+        grantedAt: input.paidAt ?? at(-25),
+        accessPolicy: input.months
+          ? { mode: 'fixed', durationValue: input.months, durationUnit: 'months' }
+          : { mode: 'fixed', durationValue: input.days ?? 30, durationUnit: 'days' },
+        ...(input.stack ? { stackOnActiveSameOffer: true } : {}),
+      },
+      catalog,
     )
+    const rows = await conn.sql<{ id: string; expires_at: string }[]>`
+      select id::text as id, expires_at from members.entitlements
+      where user_id = ${userId} and source_id = ${paymentId} order by id`
+    const first = rows[0]
+    if (!first) throw new Error('Compra original sem matrícula')
+    return {
+      userId,
+      offerSlug,
+      ids: rows.map((row) => row.id),
+      id: first.id,
+      end: new Date(first.expires_at),
+    }
+  }
+  async function independent(
+    userId: string,
+    accessType: AccessType,
+    courseRef: string | null,
+    startsAt = at(-1),
+    endsAt: Date | null = null,
+  ) {
+    accounts.add(userId)
+    return grantProvedIndependentResource(conn.db, {
+      userId,
+      accessType,
+      courseRef,
+      grantedAt: startsAt,
+      expiresAt: endsAt,
+      asOf: await clock(),
+    })
+  }
+  const challenge = (adult = false) => ({
+    courseRef: adult ? 'desafio-primeiro-jogo-adulto' : 'desafio-primeiro-jogo',
+    offerSlug: adult ? 'desafio-primeiro-jogo-adulto-30-dias' : 'desafio-primeiro-jogo-30-dias',
+  })
 
-    expect(rows).toHaveLength(3)
-    expect(new Set(rows.map((row) => row.id))).toEqual(new Set(samePurchaseIds))
+  test('lote conta compras sem separar combo; dedupe só do vencimento enviado', async () => {
+    const first = await purchase({ items: 3 })
+    await purchase({ paidAt: at(-24) })
+    const rows = await repo.listExpiringTermEntitlements(await clock(), at(7), 1, await clock())
+    expect(new Set(rows.map((row) => row.id))).toEqual(new Set(first.ids))
+    for (const row of rows)
+      await repo.markReminded(row.id, row.expiresAt.toISOString().slice(0, 10), await clock())
+    const remaining = await repo.listExpiringTermEntitlements(
+      await clock(),
+      at(7),
+      1,
+      await clock(),
+    )
+    expect(remaining).toHaveLength(1)
+    expect(remaining[0]?.userId).not.toBe(first.userId)
+  })
+
+  test('recibo legado não ocupa lote; incerteza no mesmo recurso impede afirmar seu fim', async () => {
+    const valid = await purchase(),
+      unknownAccount = randomUUID()
+    accounts.add(unknownAccount)
+    const insert = (userId: string, courseRef: string) => conn.sql`insert into members.entitlements
+      (id,user_id,product_id,product_kind,access_type,course_ref,snapshot,status,source_kind,source_id,
+        granted_at,expires_at,idempotency_key,created_at,updated_at)
+      values (${randomUUID()},${userId},${randomUUID()},'course','course',${courseRef},
+        '{"offerSlug":"legado"}'::jsonb,'active','payment',${randomUUID()},${at(-25).toISOString()},
+        ${at(4).toISOString()},${randomUUID()},now(),now())`
+    await insert(unknownAccount, 'curso-legado')
+    expect(
+      (await repo.listExpiringTermEntitlements(await clock(), at(7), 1, await clock())).map(
+        (row) => row.id,
+      ),
+    ).toEqual(valid.ids)
+    await insert(valid.userId, 'oficina-0')
+    expect(
+      await repo.listExpiringTermEntitlements(await clock(), at(7), 10, await clock()),
+    ).toEqual([])
+  })
+
+  test('três períodos pagos: só o fim final é renovável, com relógio de prova explícito', async () => {
+    const first = await purchase({ months: 6, paidAt: at(-1), offerSlug: 'renovacao-encadeada' })
+    await purchase({
+      userId: first.userId,
+      months: 6,
+      paidAt: at(-1),
+      offerSlug: first.offerSlug,
+      stack: true,
+    })
+    const last = await purchase({
+      userId: first.userId,
+      months: 6,
+      paidAt: at(-1),
+      offerSlug: first.offerSlug,
+      stack: true,
+    })
+    const proofAt = await clock()
+    expect(
+      await repo.listExpiringTermEntitlements(
+        new Date(first.end.getTime() - DAY),
+        first.end,
+        10,
+        proofAt,
+      ),
+    ).toEqual([])
+    expect(
+      (
+        await repo.listExpiringTermEntitlements(
+          new Date(last.end.getTime() - DAY),
+          last.end,
+          10,
+          proofAt,
+        )
+      ).map((row) => row.id),
+    ).toEqual(last.ids)
+  })
+
+  test('visitante permanente do Mural e outro curso não prolongam o curso que vence', async () => {
+    const item = await purchase()
+    await independent(item.userId, 'community', 'mural-visitante')
+    await independent(item.userId, 'course', 'outro-curso')
+    expect(
+      (await repo.listExpiringTermEntitlements(await clock(), at(7), 10, await clock())).map(
+        (row) => row.id,
+      ),
+    ).toEqual(item.ids)
+    await independent(item.userId, 'course', 'oficina-0', at(-1), at(60))
+    expect(
+      await repo.listExpiringTermEntitlements(await clock(), at(7), 10, await clock()),
+    ).toEqual([])
+  })
+
+  test('reserva futura separada por corte não atravessa a lacuna nem oculta o fim atual', async () => {
+    const first = await purchase({ offerSlug: 'renovacao-com-lacuna' })
+    const middle = await purchase({ userId: first.userId, offerSlug: first.offerSlug, stack: true })
+    const last = await purchase({ userId: first.userId, offerSlug: first.offerSlug, stack: true })
+    await new ManageEntitlementService(
+      new DrizzleEntitlementAdminUnitOfWork(conn.db),
+      new DrizzleEntitlementRepository(conn.db),
+    ).execute({ id: middle.id, action: 'revoke', actorId: randomUUID() })
+    expect(last.end.getTime()).toBeGreaterThan(first.end.getTime())
+    expect(
+      (await repo.listExpiringTermEntitlements(await clock(), at(7), 10, await clock())).map(
+        (row) => row.id,
+      ),
+    ).toEqual(first.ids)
   })
 
   test.each([
-    { durationValue: 30, durationUnit: 'days', grantedAt: '2027-04-30T00:00:00Z' },
-    { durationValue: 6, durationUnit: 'months', grantedAt: '2026-11-30T00:00:00Z' },
-  ] as const)('Desafio de prazo fixo %p usa cadência própria sem lembrete genérico duplicado', async (policy) => {
-    const accountId = randomUUID()
-    const entitlementId = randomUUID()
-    const snapshot = JSON.stringify({
-      offerSlug: 'desafio-primeiro-jogo-30-dias',
-      name: 'Desafio do Primeiro Jogo',
-      accessPolicy: {
-        mode: 'fixed',
-        durationValue: policy.durationValue,
-        durationUnit: policy.durationUnit,
-      },
-    })
-    await conn.sql`
-      insert into members.entitlements
-        (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at,
-         access_type, course_ref, granted_at)
-      values (${entitlementId}, ${accountId}, ${randomUUID()}, ${snapshot}::jsonb, 'active', 'payment', null,
-        '2027-05-30T00:00:00Z', 'course', 'desafio-primeiro-jogo', ${policy.grantedAt})
-    `
-
-    const repo = new DrizzleRenewalReminderRepository(conn.db)
-    const rows = await repo.listFixedAccessLifecycleEntitlements(
-      new Date('2027-05-25T12:00:00Z'),
-      10,
-    )
-    expect(rows).toHaveLength(1)
-    expect(rows[0]?.messageKind).toBe('expiry_7d')
-
-    await repo.markLifecycleMessageSent(entitlementId, '2027-05-30', 'expiry_7d', new Date())
+    'days',
+    'months',
+  ] as const)('Desafio %s tem faixas próprias e dedupe por faixa', async (unit) => {
+    const item = await purchase({ ...challenge(), ...(unit === 'months' ? { months: 1 } : {}) })
+    const initial = await clock()
+    expect(await repo.listExpiringTermEntitlements(initial, at(7), 10, initial)).toEqual([])
     expect(
-      await repo.listFixedAccessLifecycleEntitlements(new Date('2027-05-25T12:00:00Z'), 10),
-    ).toHaveLength(0)
-
-    // Ao entrar na faixa seguinte, a chave muda e o aviso de 3 dias fica elegível.
-    const threeDays = await repo.listFixedAccessLifecycleEntitlements(
-      new Date('2027-05-28T00:00:00Z'),
-      10,
+      (await repo.listFixedAccessLifecycleEntitlements(initial, 10)).map((row) => [
+        row.id,
+        row.messageKind,
+      ]),
+    ).toEqual([[item.id, 'expiry_7d']])
+    await repo.markLifecycleMessageSent(
+      item.id,
+      item.end.toISOString().slice(0, 10),
+      'expiry_7d',
+      initial,
     )
-    expect(threeDays[0]?.messageKind).toBe('expiry_3d')
-
-    // O lembrete anual genérico nunca captura um contrato fixed/days.
+    expect(await repo.listFixedAccessLifecycleEntitlements(initial, 10)).toEqual([])
     expect(
-      await repo.listExpiringTermEntitlements(
-        new Date('2027-05-25T00:00:00Z'),
-        new Date('2027-05-31T00:00:00Z'),
-        10,
-      ),
-    ).toHaveLength(0)
+      (
+        await repo.listFixedAccessLifecycleEntitlements(new Date(item.end.getTime() - 2 * DAY), 10)
+      ).map((row) => row.messageKind),
+    ).toEqual(['expiry_3d'])
   })
 
-  test('produto fixed/days que não é o Desafio continua no lembrete genérico', async () => {
-    const entitlementId = randomUUID()
-    const accountId = randomUUID()
-    const snapshot = JSON.stringify({
-      offerSlug: 'oficina-criativa-15-dias',
-      name: 'Oficina Criativa',
-      accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
-    })
-    await conn.sql`
-      insert into members.entitlements
-        (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at,
-         access_type, course_ref, granted_at)
-      values (${entitlementId}, ${accountId}, ${randomUUID()}, ${snapshot}::jsonb, 'active', 'payment', null,
-        '2027-05-30T00:00:00Z', 'course', 'oficina-criativa', '2027-05-15T00:00:00Z')
-    `
-
-    const rows = await new DrizzleRenewalReminderRepository(conn.db).listExpiringTermEntitlements(
-      new Date('2027-05-25T00:00:00Z'),
-      new Date('2027-05-31T00:00:00Z'),
-      10,
-    )
-
-    expect(rows.map((row) => row.id)).toEqual([entitlementId])
+  test('Desafio adulto: chave da audiência; vitalício não recebe cadência', async () => {
+    const item = await purchase({ ...challenge(true) })
+    await independent(item.userId, 'all_kids_courses', null)
+    expect(
+      (await repo.listFixedAccessLifecycleEntitlements(await clock(), 10)).map((row) => row.id),
+    ).toEqual(item.ids)
+    await independent(item.userId, 'all_courses', null)
+    expect(await repo.listFixedAccessLifecycleEntitlements(await clock(), 10)).toEqual([])
+    await independent(randomUUID(), 'course', challenge().courseRef)
+    expect(await repo.listFixedAccessLifecycleEntitlements(await clock(), 10)).toEqual([])
   })
 
-  test('vitalício é ignorado e assinatura ou chave-mestra mais forte bloqueiam aviso', async () => {
-    const accountId = randomUUID()
-    const fixedId = randomUUID()
-    const lifetimeId = randomUUID()
-    const subscriptionId = randomUUID()
-    const masterId = randomUUID()
-    const fixedSnapshot = JSON.stringify({
-      offerSlug: 'desafio-primeiro-jogo-30-dias',
-      name: 'Desafio do Primeiro Jogo',
-      accessPolicy: { mode: 'fixed', durationValue: 30, durationUnit: 'days' },
-    })
-
-    await conn.sql`
-      insert into members.entitlements
-        (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at,
-         access_type, course_ref, granted_at)
-      values
-        (${fixedId}, ${accountId}, ${randomUUID()}, ${fixedSnapshot}::jsonb, 'active', 'payment', null,
-          '2027-05-30T00:00:00Z', 'course', 'desafio-primeiro-jogo', '2027-04-30T00:00:00Z'),
-        (${lifetimeId}, ${randomUUID()}, ${randomUUID()}, ${JSON.stringify({ accessPolicy: { mode: 'lifetime' } })}::jsonb,
-          'active', 'payment', null, null, 'course', 'desafio-primeiro-jogo', now()),
-        (${subscriptionId}, ${accountId}, ${randomUUID()}, '{}'::jsonb, 'active', 'subscription', 'sub-1',
-          '2027-06-30T00:00:00Z', 'course', 'desafio-primeiro-jogo', now()),
-        (${masterId}, ${accountId}, ${randomUUID()}, '{}'::jsonb, 'active', 'manual', null, null,
-          'all_kids_courses', null, now())
-    `
-
-    const rows = await new DrizzleRenewalReminderRepository(
-      conn.db,
-    ).listFixedAccessLifecycleEntitlements(new Date('2027-05-25T00:00:00Z'), 10)
-    expect(rows).toHaveLength(0)
+  test('fim natural é elegível; corte antecipado não vira vencimento; novo acesso atual suprime fim antigo', async () => {
+    const expired = await purchase({ ...challenge(), paidAt: at(-31) })
+    const cut = await purchase({ ...challenge() })
+    await new ManageEntitlementService(
+      new DrizzleEntitlementAdminUnitOfWork(conn.db),
+      new DrizzleEntitlementRepository(conn.db),
+    ).execute({ id: cut.id, action: 'revoke', actorId: randomUUID() })
+    expect(
+      (await repo.listFixedAccessLifecycleEntitlements(await clock(), 10)).map((row) => [
+        row.id,
+        row.messageKind,
+      ]),
+    ).toEqual([[expired.id, 'expired']])
+    await independent(expired.userId, 'course', challenge().courseRef, at(-0.5), at(10))
+    expect(await repo.listFixedAccessLifecycleEntitlements(await clock(), 10)).toEqual([])
   })
 
-  test('Desafio adulto entra nos avisos fixos; só a chave-mestra adulta o encobre', async () => {
-    const accountId = randomUUID()
-    const fixedId = randomUUID()
-    const snapshot = JSON.stringify({
-      offerSlug: 'desafio-primeiro-jogo-adulto-30-dias',
-      name: 'Desafio do Primeiro Jogo (adultos)',
-      accessPolicy: { mode: 'fixed', durationValue: 30, durationUnit: 'days' },
-    })
-    const master = async (accessType: string) => {
-      await conn.sql`
-        insert into members.entitlements
-          (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at,
-           access_type, course_ref, granted_at)
-        values (${randomUUID()}, ${accountId}, ${randomUUID()}, '{}'::jsonb, 'active', 'manual', null,
-          '2027-05-30T00:00:00Z', ${accessType}, null, now())
-      `
-    }
-    await conn.sql`
-      insert into members.entitlements
-        (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at,
-         access_type, course_ref, granted_at)
-      values (${fixedId}, ${accountId}, ${randomUUID()}, ${snapshot}::jsonb, 'active', 'payment', null,
-        '2027-05-30T00:00:00Z', 'course', 'desafio-primeiro-jogo-adulto', '2027-04-30T00:00:00Z')
-    `
-    const repo = new DrizzleRenewalReminderRepository(conn.db)
-    const list = () =>
-      repo.listFixedAccessLifecycleEntitlements(new Date('2027-05-25T00:00:00Z'), 10)
-
-    expect(await list()).toEqual([
-      expect.objectContaining({ id: fixedId, courseRef: 'desafio-primeiro-jogo-adulto' }),
-    ])
-    await master('all_kids_courses')
-    expect((await list()).map((row) => row.id)).toEqual([fixedId])
-    await master('all_courses')
-    expect(await list()).toHaveLength(0)
-  })
-
-  test('lote 15: quem já renovou a mesma oferta não recebe o lembrete do período antigo', async () => {
-    const insert = (row: {
-      id: string
-      userId: string
-      offerSlug: string
-      expiresAt: string
-      status?: string
-      sourceKind?: string
-      subscriptionId?: string | null
-    }) => conn.sql`
-      insert into members.entitlements
-        (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at)
-      values (${row.id}, ${row.userId}, ${randomUUID()},
-        ${JSON.stringify({ offerSlug: row.offerSlug, name: 'Plano', accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' } })}::jsonb,
-        ${row.status ?? 'active'}, ${row.sourceKind ?? 'payment'}, ${row.subscriptionId ?? null}, ${row.expiresAt})
-    `
-    const c6 = 'plano-familia-codigo-6-meses'
-    const annual = 'comunidade-dos-criadores-anual'
-    const old = '2027-05-30T00:00:00Z'
-    const later = '2027-11-30T00:00:00Z'
-    const users = {
-      renewed: randomUUID(),
-      revokedRenewal: randomUUID(),
-      otherOffer: randomUUID(),
-      annualOnCard: randomUUID(),
-      bonus: randomUUID(),
-    }
-    const ids = {
-      renewedOld: randomUUID(),
-      renewedNew: randomUUID(),
-      revokedOld: randomUUID(),
-      revokedNew: randomUUID(),
-      otherOld: randomUUID(),
-      otherNew: randomUUID(),
-      annualPix: randomUUID(),
-      annualCard: randomUUID(),
-      bonusA: randomUUID(),
-      bonusB: randomUUID(),
-    }
-    // Fora da janela de limpeza do `beforeEach`: estas saem no fim do teste.
-    const outside = [ids.renewedNew, ids.revokedNew, ids.otherNew, ids.annualCard]
-    try {
-      // Renovou os 6 meses antes de vencer: o período novo vai mais longe → sem lembrete.
-      await insert({ id: ids.renewedOld, userId: users.renewed, offerSlug: c6, expiresAt: old })
-      await insert({ id: ids.renewedNew, userId: users.renewed, offerSlug: c6, expiresAt: later })
-      // A renovação estornada (revogada) não conta: o lembrete sai.
-      await insert({
-        id: ids.revokedOld,
-        userId: users.revokedRenewal,
-        offerSlug: c6,
-        expiresAt: old,
-      })
-      await insert({
-        id: ids.revokedNew,
-        userId: users.revokedRenewal,
-        offerSlug: c6,
-        expiresAt: later,
-        status: 'revoked',
-      })
-      // Outra oferta mais longa não é renovação desta.
-      await insert({ id: ids.otherOld, userId: users.otherOffer, offerSlug: c6, expiresAt: old })
-      await insert({
-        id: ids.otherNew,
-        userId: users.otherOffer,
-        offerSlug: annual,
-        expiresAt: later,
-      })
-      // A Comunidade anual no Pix com a anual no cartão já ativa (mesma oferta) → sem lembrete.
-      await insert({
-        id: ids.annualPix,
-        userId: users.annualOnCard,
-        offerSlug: annual,
-        expiresAt: old,
-      })
-      await insert({
-        id: ids.annualCard,
-        userId: users.annualOnCard,
-        offerSlug: annual,
-        expiresAt: later,
-        sourceKind: 'subscription',
-        subscriptionId: 'sub-anual',
-      })
-      // As matrículas irmãs da MESMA compra (mesmo fim) não se cortam.
-      await insert({ id: ids.bonusA, userId: users.bonus, offerSlug: c6, expiresAt: old })
-      await insert({ id: ids.bonusB, userId: users.bonus, offerSlug: c6, expiresAt: old })
-
-      const rows = await new DrizzleRenewalReminderRepository(conn.db).listExpiringTermEntitlements(
-        new Date('2027-05-25T00:00:00Z'),
-        new Date('2027-05-31T00:00:00Z'),
-        200,
-      )
-      const listed = new Set(rows.map((row) => row.id))
-      expect(listed.has(ids.renewedOld)).toBe(false)
-      expect(listed.has(ids.annualPix)).toBe(false)
-      expect(listed.has(ids.revokedOld)).toBe(true)
-      expect(listed.has(ids.otherOld)).toBe(true)
-      expect(listed.has(ids.bonusA) && listed.has(ids.bonusB)).toBe(true)
-    } finally {
-      await conn.sql`delete from members.entitlements where id in ${conn.sql(outside)}`
-    }
-  })
-
-  test('duas compras com o mesmo vencimento elegem uma representante em vez de se anularem', async () => {
-    const accountId = randomUUID()
-    const ids = [randomUUID(), randomUUID()]
-    const snapshot = JSON.stringify({
-      offerSlug: 'desafio-primeiro-jogo-30-dias',
-      name: 'Desafio do Primeiro Jogo',
-      accessPolicy: { mode: 'fixed', durationValue: 30, durationUnit: 'days' },
-    })
-    for (const id of ids) {
-      await conn.sql`
-        insert into members.entitlements
-          (id, user_id, product_id, snapshot, status, source_kind, subscription_id, expires_at,
-           access_type, course_ref, granted_at)
-        values (${id}, ${accountId}, ${randomUUID()}, ${snapshot}::jsonb, 'active', 'payment', null,
-          '2027-05-30T00:00:00Z', 'course', 'desafio-primeiro-jogo', '2027-04-30T00:00:00Z')
-      `
-    }
-
-    const rows = await new DrizzleRenewalReminderRepository(
-      conn.db,
-    ).listFixedAccessLifecycleEntitlements(new Date('2027-05-25T00:00:00Z'), 10)
+  test('dois recibos com o mesmo fim elegem um representante sem se anularem', async () => {
+    const first = await purchase({ ...challenge(), stack: false })
+    const second = await purchase({ ...challenge(), userId: first.userId, stack: false })
+    const rows = await repo.listFixedAccessLifecycleEntitlements(await clock(), 10)
     expect(rows).toHaveLength(1)
-    expect(ids.some((id) => id === rows[0]!.id)).toBe(true)
+    const representative = rows[0]
+    if (!representative) throw new Error('Faltou o representante do vencimento')
+    expect([first.id, second.id]).toContain(representative.id)
   })
 })
