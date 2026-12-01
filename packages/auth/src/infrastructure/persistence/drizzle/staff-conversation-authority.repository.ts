@@ -1,16 +1,14 @@
-import { TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   type StaffConversationAuthorization,
   StaffConversationAuthorizationSchema,
   type StaffConversationRequest,
   StaffConversationRequestSchema,
 } from '@sistemazero/core/staff'
-import { and, eq, gt, inArray, isNotNull, isNull, notExists, sql } from 'drizzle-orm'
+import { sql } from 'drizzle-orm'
 import type { StaffConversationAuthorityRepository } from '../../../domain/ports/staff-conversation-authority.port'
 import { StaffAuthorityUnavailableError } from '../../../domain/staff/staff-authority.errors'
-import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { refreshTokenFamilies, userDeletionReceipts, users } from './schema'
+import { readCurrentStaffSession, throwStaffAuthoritySqlError } from './staff-session-state'
 
 /** Reads actual global role and own regular browser session, never a learner or delegated staff claim. */
 export class DrizzleStaffConversationAuthorityRepository
@@ -37,35 +35,7 @@ export class DrizzleStaffConversationAuthorityRepository
         async (tx) => {
           const remaining = deadline - assertCurrent()
           await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true)`)
-          const [row] = await tx
-            .select({
-              role: users.role,
-              version: users.version,
-              expiresAt: refreshTokenFamilies.expiresAt,
-            })
-            .from(refreshTokenFamilies)
-            .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
-            .where(
-              and(
-                eq(refreshTokenFamilies.id, request.actor.sessionId),
-                eq(refreshTokenFamilies.userId, request.actor.userId),
-                activeAccountPredicate(),
-                notExists(
-                  tx
-                    .select({ id: userDeletionReceipts.userId })
-                    .from(userDeletionReceipts)
-                    .where(eq(userDeletionReceipts.userId, users.id)),
-                ),
-                inArray(users.role, [...TEAM_ROLES]),
-                isNotNull(users.passwordSetAt),
-                isNull(refreshTokenFamilies.revokedAt),
-                isNull(refreshTokenFamilies.kidsContext),
-                isNull(refreshTokenFamilies.desktopContext),
-                isNull(refreshTokenFamilies.impersonatorUserId),
-                gt(refreshTokenFamilies.expiresAt, new Date(started)),
-              ),
-            )
-            .limit(1)
+          const row = await readCurrentStaffSession(tx, request, new Date(started))
           let result: StaffConversationAuthorization
           if (row) {
             deadline = Math.min(deadline, row.expiresAt.getTime())
@@ -84,15 +54,7 @@ export class DrizzleStaffConversationAuthorityRepository
         { isolationLevel: 'repeatable read', accessMode: 'read only' },
       )
     } catch (cause) {
-      const seen = new Set<unknown>()
-      let current: unknown = cause
-      while (current && typeof current === 'object' && !seen.has(current)) {
-        seen.add(current)
-        if ('code' in current && ['55P03', '57014'].includes(String(current.code)))
-          throw new StaffAuthorityUnavailableError()
-        current = 'cause' in current ? current.cause : null
-      }
-      throw cause
+      throwStaffAuthoritySqlError(cause)
     }
   }
 }

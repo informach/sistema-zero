@@ -2,6 +2,21 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: produtor privado de fontes de identidade histórica registrado.**
+Auth learning-history-identities usa sessão própria admin atual e fontes no mesmo
+readonlysnapshot. staff-session-state extrai sem mudar predicados do produtor
+de equipe. Retorna account/profile/creation separados porID, inclusive coexistência/
+ausência/divergência; não escolhe namespace/criador ou usa guardião. DatasSQLUTC6µs,
+fatos mínimos/hash semPII, semDDL. Janela2s até projeção e timeout reduzido à sessão.
+SQL195/928, foco10/63, HTTP135/524, Core18/45 (novo3/16), review limpo. Guia/plano
+fontes-identidade-historica. Consumidor e classificação/importador ainda abertos.
+dc236 SQL7GitHub46619200022/SSH46619199797 e tipos aprendizagem/identidade/financeiro
+46619200016 aprovados; interfaces falhou sóAdminP104 view nullable, outra frente
+corrigiu1006d3b9f, integradoff sem conflito. CIglobaldc emandamento; Auth novo
+READY não presumido. Próximo: consumidor/fontes e ledger de classificação por
+evidência, importador/jobs/consumidores/efeitos/licença/V2/UX/corte. P102/021001
+abertos; P104 outra sessão, WIPGateway/prefs/provider LOCAL preservado.
+
 **P1-02 ativa: coorte histórica durável preparada, sem DI.**
 0191_clever_sentinels CLI oficial:2tabelas novas eFKnova, snapshot sem nenhuma
 alteração existente/outroDDL. Captura<=200 refs/hash numSELECT, plano/itens/hash

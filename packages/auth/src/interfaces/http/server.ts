@@ -25,6 +25,7 @@ import type { ChangeImpersonationModeService } from '../../application/impersona
 import type { CreateImpersonationTokenService } from '../../application/impersonation/create-impersonation-token.service'
 import type { ExchangeImpersonationTokenService } from '../../application/impersonation/exchange-impersonation-token.service'
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
+import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
@@ -64,6 +65,7 @@ import { desktopRoutes } from './routes/desktop.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianshipPolicyRoutes } from './routes/guardianship-policy.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
+import { historyIdentityInspectionRoutes } from './routes/history-identity-inspection.routes'
 import { impersonationRoutes } from './routes/impersonation.routes'
 import { institutionLinksRoutes } from './routes/institution-links.routes'
 import { internalRoutes } from './routes/internal.routes'
@@ -78,6 +80,7 @@ import { studyAccessRoutes } from './routes/study-access.routes'
 export interface HttpDeps {
   learnerStorage?: ReadLearnerStorageService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
+  historyIdentityInspection?: InspectHistoryIdentitiesService
   guardianshipPolicies?: GuardianshipPolicyService
   assurance?: AssuranceService
   consentPolicies?: ConsentPolicyService
@@ -283,6 +286,14 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.historyIdentityInspection
+        ? historyIdentityInspectionRoutes({
+            service: deps.historyIdentityInspection,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
     .use(
       deps.staffConversationAuthority
         ? staffConversationAuthorityRoutes({

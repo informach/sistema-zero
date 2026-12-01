@@ -25,6 +25,7 @@ import { CreateImpersonationTokenService } from './application/impersonation/cre
 import { ExchangeImpersonationTokenService } from './application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from './application/impersonation/impersonation-session-validator'
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
+import { InspectHistoryIdentitiesService } from './application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
 import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
@@ -82,6 +83,7 @@ import { createDbConnection, type DbConnection } from './infrastructure/persiste
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistence/drizzle/guardianship-policy.repository'
+import { DrizzleHistoryIdentityInspectionRepository } from './infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
@@ -492,6 +494,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     staffConversationAuthority: new ReadStaffConversationAuthorityService(
       new DrizzleStaffConversationAuthorityRepository(db, () => new Date()),
+    ),
+    historyIdentityInspection: new InspectHistoryIdentitiesService(
+      new DrizzleHistoryIdentityInspectionRepository(db, () => new Date()),
     ),
     // Vínculos com instituições (S2S; o serviço `institutions` passa a chamar no lote 11).
     institutionLinks: new InstitutionLinksService(

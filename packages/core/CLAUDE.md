@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/core
 
+## P1-02: fontes de identidade histórica (01/12/2026)
+
+Core/learning-identity exporta HistoryIdentityInspectionRequest/Inspection e
+canonicalHistoryIdentityRecords: ator próprio/1..200IDs únicos, operador manage
+admin atual, respostas na mesma ordem porID, account/profile/creation separados.
+Preserva ambos namespaces/ausências/divergências sem classificar. Campos mínimos,
+strictprivacy, datasSQL UTC6dígitos e serialização de chaves fixas; hash só dos
+fatos, não token/permissão. Contrato3/16, regressão18/45 com aprendizagem/staff;
+AuthSQL195/928 eHTTP135/524, review limpo. Consumidor não composto.
+
 ## P1-02: contrato de autoridade da equipe para conversas (01/12/2026)
 
 Core/staff exporta conversation-authority: pedido estrito com conta/SID reais e

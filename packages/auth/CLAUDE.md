@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: inspeção mínima de identidade histórica (01/12/2026)
+
+Produtor privado learning-history-identities com DI real, token obrigatório,
+sem Bearer/x-auth/no-store. staff-session-state compartilha consulta real de
+SID/papel/status/pwd/remoção com staff-conversation-authority; novo leitor exige
+admin/superadmin. Sessão/fontes no mesmo readonlysnapshot, janela<=2s até depois
+da projeção; timeout da fonte reduzido à expiração real da sessão. Retorna porID
+account/profile/creation separados, ausências e criadores divergentes intactos;
+NÃO classifica namespace/posse/guarda. SQL UTC6µs e hash canônico dos fatos mínimos,
+sem nome/email/DOB/telefone/senha/financeiro. SQL195/928, foco10/63, HTTP135/524,
+Core18/45, review independente limpo. Sem DDL; consumidor/ledger/classificação
+pendentes. Guia fontes-identidade-historica.md; P102/021001 abertos.
+
 ## P1-02: sessão atual de equipe para recados (01/12/2026)
 
 Produtor privado staff-conversation-authority com DI real, token obrigatório,

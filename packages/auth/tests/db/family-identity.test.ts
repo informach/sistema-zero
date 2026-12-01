@@ -25,6 +25,7 @@ import {
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { canonicalHistoryIdentityRecords } from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
 import { and, eq, sql } from 'drizzle-orm'
@@ -40,6 +41,7 @@ import { GuardianService } from '../../src/application/guardians/guardian.servic
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
+import { InspectHistoryIdentitiesService } from '../../src/application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
@@ -70,6 +72,7 @@ import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/dr
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
+import { DrizzleHistoryIdentityInspectionRepository } from '../../src/infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
@@ -88,6 +91,7 @@ import {
   guardianAuthorities,
   guardianInvitations,
   profileConsentDecisions,
+  profileCreationIntents,
   profileDetailsOperations,
   profileGuardians,
   profiles,
@@ -110,6 +114,7 @@ import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
+import { historyIdentityInspectionRoutes } from '../../src/interfaces/http/routes/history-identity-inspection.routes'
 import { learnerProfileDetailsRoutes } from '../../src/interfaces/http/routes/learner-profile-details.routes'
 import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
 import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/parent-profile-details.routes'
@@ -254,6 +259,243 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       })
     return { actor: { userId, sessionId }, action: 'read' as const }
   }
+
+  async function historicalIdentityInspector() {
+    const staff = await staffConversationFixture()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, staff.actor.userId))
+    return {
+      actor: staff.actor,
+      repo: new DrizzleHistoryIdentityInspectionRepository(current().db, () => now),
+    }
+  }
+
+  test('fontes históricas conservam conta e perfil com UUID igual, origem A apesar do guardião B, ausência e microssegundos', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      shared = await newUser(),
+      missing = randomUUID(),
+      inspector = await historicalIdentityInspector()
+    await legacyProfile(home.principalId, shared)
+    await current()
+      .sql`update auth.profiles set created_at='2026-11-29T12:00:00.123456Z' where id=${shared}`
+    const request = { actor: inspector.actor, ids: [shared, home.profileId, missing] },
+      result = await inspector.repo.inspect(request),
+      [both, child, absent] = result.records
+    expect(result.request).toEqual(request)
+    expect(both).toMatchObject({
+      id: shared,
+      account: { id: shared },
+      profile: {
+        id: shared,
+        recordCreatorAccountId: home.principalId,
+        createdAt: '2026-11-29T12:00:00.123456Z',
+      },
+      creation: null,
+    })
+    expect(child).toMatchObject({
+      id: home.profileId,
+      account: null,
+      profile: { recordCreatorAccountId: home.principalId },
+    })
+    expect(absent).toEqual({ id: missing, account: null, profile: null, creation: null })
+    expect(result.snapshotHash).toBe(sha256Hex(canonicalHistoryIdentityRecords(result.records)))
+    expect(JSON.stringify(result.records)).not.toContain(guest.userId)
+    for (const privateField of ['email', 'birthDate', 'passwordHash', 'name', 'phone'])
+      expect(JSON.stringify(result)).not.toContain(`"${privateField}"`)
+    await current()
+      .sql`update auth.profiles set created_at='2026-11-29T12:00:00.123457Z' where id=${shared}`
+    expect((await inspector.repo.inspect(request)).snapshotHash).not.toBe(result.snapshotHash)
+  })
+
+  test('fontes históricas mostram pedido original e divergência do cadastro sem escolher criador ou guardião atual', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      inspector = await historicalIdentityInspector(),
+      [guardian] = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+    if (!guardian) throw new Error('Guarda histórica da fixture ausente.')
+    const requestId = randomUUID()
+    await current()
+      .db.insert(profileCreationIntents)
+      .values({
+        profileId: home.profileId,
+        userId: home.principalId,
+        requestId,
+        requestHash: 'a'.repeat(64),
+        familyId: home.family.id,
+        familyVersion: home.family.version,
+        authorityRef: guardian.authorityDecisionRef,
+        sourceKind: 'legacy',
+        sourceId: randomUUID(),
+        sourceVersion: 1,
+        allocationId: randomUUID(),
+        reservationOperationId: randomUUID(),
+        createdAt: now,
+      })
+    const request = { actor: inspector.actor, ids: [home.profileId] },
+      first = await inspector.repo.inspect(request)
+    expect(first.records[0]?.creation).toMatchObject({
+      profileId: home.profileId,
+      creatorAccountId: home.principalId,
+      requestId,
+    })
+    await current()
+      .db.update(profiles)
+      .set({ accountUserId: guest.userId })
+      .where(eq(profiles.id, home.profileId))
+    const changed = await inspector.repo.inspect(request)
+    expect(changed.records[0]).toMatchObject({
+      profile: { recordCreatorAccountId: guest.userId },
+      creation: { creatorAccountId: home.principalId },
+    })
+    expect(changed.snapshotHash).not.toBe(first.snapshotHash)
+    const [original] = await current()
+      .db.select()
+      .from(profileCreationIntents)
+      .where(eq(profileCreationIntents.profileId, home.profileId))
+    expect(original?.userId).toBe(home.principalId)
+  })
+
+  test('fontes históricas mostram marca de remoção no alvo e exigem sessão administrativa atual no operador', async () => {
+    const inspector = await historicalIdentityInspector(),
+      target = await newUser(),
+      request = { actor: inspector.actor, ids: [target] }
+    await current()
+      .db.insert(accountDeletionPreparations)
+      .values({ userId: target, profileIds: [] })
+    expect((await inspector.repo.inspect(request)).records[0]?.account?.removalMarked).toBe(true)
+    for (const role of ['staff', 'customer'] as const) {
+      await current().db.update(users).set({ role }).where(eq(users.id, inspector.actor.userId))
+      expect(await rejectionOf(() => inspector.repo.inspect(request))).toBeInstanceOf(
+        ForbiddenError,
+      )
+    }
+    await current()
+      .db.update(users)
+      .set({ role: 'superadmin' })
+      .where(eq(users.id, inspector.actor.userId))
+    expect((await inspector.repo.inspect(request)).operator.role).toBe('superadmin')
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
+    expect(await rejectionOf(() => inspector.repo.inspect(request))).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({
+        revokedAt: null,
+        kidsContext: {
+          kind: 'parent',
+          sessionId: inspector.actor.sessionId,
+          authenticatedAt: Math.floor(now.getTime() / 1000),
+        },
+      })
+      .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
+    expect(await rejectionOf(() => inspector.repo.inspect(request))).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ kidsContext: null, impersonatorUserId: target })
+      .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
+    expect(await rejectionOf(() => inspector.repo.inspect(request))).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('fontes históricas têm rota privada real, sem Bearer, headers de usuário ou dados privados', async () => {
+    const inspector = await historicalIdentityInspector(),
+      request = { actor: inspector.actor, ids: [randomUUID()] },
+      service = new InspectHistoryIdentitiesService(inspector.repo),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          historyIdentityInspectionRoutes({
+            service,
+            internalToken: 'history-inspection-test-token',
+          }),
+        ),
+      url = 'http://localhost/auth/internal/learning-history-identities',
+      headers = {
+        'content-type': 'application/json',
+        'x-internal-token': 'history-inspection-test-token',
+      }
+    for (const supplied of [
+      { 'content-type': 'application/json' },
+      { ...headers, authorization: 'Bearer browser' },
+      { ...headers, 'x-auth-user-id': inspector.actor.userId },
+    ])
+      expect(
+        (
+          await app.handle(
+            new Request(url, { method: 'POST', headers: supplied, body: JSON.stringify(request) }),
+          )
+        ).status,
+      ).toBe(401)
+    const accepted = await app.handle(
+      new Request(url, { method: 'POST', headers, body: JSON.stringify(request) }),
+    )
+    expect(accepted.status).toBe(200)
+    expect(accepted.headers.get('cache-control')).toBe('private, no-store')
+    expect(await accepted.json()).toMatchObject({
+      request,
+      records: [{ id: request.ids[0], account: null, profile: null, creation: null }],
+    })
+    const invalid = await app.handle(
+      new Request(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ ...request, privileged: true }),
+      }),
+    )
+    expect(invalid.status).toBe(400)
+  })
+
+  test('fontes históricas não devolvem consulta após prazo, relógio inválido ou espera SQL maior que a sessão real', async () => {
+    const inspector = await historicalIdentityInspector(),
+      request = { actor: inspector.actor, ids: [randomUUID()] }
+    for (const end of [now.getTime() + 2000, now.getTime() - 1, Number.NaN]) {
+      let calls = 0
+      const delayed = new DrizzleHistoryIdentityInspectionRepository(
+        current().db,
+        () => new Date(++calls < 5 ? now.getTime() : end),
+      )
+      expect(await rejectionOf(() => delayed.inspect(request))).toMatchObject({
+        code: 'STAFF_AUTHORITY_UNAVAILABLE',
+      })
+    }
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: new Date(now.getTime() + 250) })
+      .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
+    const locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      holder = current().sql.begin(async (tx) => {
+        await tx`lock table auth.profiles in access exclusive mode`
+        locked.resolve()
+        await release.promise
+      })
+    await locked.promise
+    const pending = rejectionOf(() => inspector.repo.inspect(request))
+    try {
+      expect(await pending).toMatchObject({ code: 'STAFF_AUTHORITY_UNAVAILABLE' })
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+  })
 
   test('autoridade de equipe lê papel e sessão atuais, sem promover cliente ou aceitar SID alheio', async () => {
     const request = await staffConversationFixture(),

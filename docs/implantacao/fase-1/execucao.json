@@ -165,6 +165,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "history_identity_source_inspection_producer",
+          "sql": "195pass/0fail/928asserts",
+          "focusedSql": "10pass/0fail/63asserts; new source cases and existing staff authority",
+          "http": "135pass/0fail/524asserts",
+          "core": "18pass/0fail/45asserts; new contract3/16",
+          "independentReview": "clean; no empty review round",
+          "scope": "Private Auth producer with actual administrative session and readonly source snapshot, exact timestamps and minimal facts. Account/profile/creation coexistence, absence and conflicting creators remain separate. No classification, import, new migrations or public consumer. Confirm deployed producer before composition; P1-02 and021001 remain open."
+        },
+        {
           "kind": "conversation_history_durable_capture_prepared",
           "migration": "0191_clever_sentinels; official CLI; two new tables and FK only",
           "sql": "169pass/0fail/807asserts",
