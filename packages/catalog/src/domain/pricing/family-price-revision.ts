@@ -86,10 +86,12 @@ export const QuoteFamilyPricesSchema = z
     'Uma oferta deve aparecer uma vez, com sua quantidade total.',
   )
 export type QuoteFamilyPrices = z.infer<typeof QuoteFamilyPricesSchema>
+/** A reserva reconfere a elegibilidade com a cobertura medida agora pelo checkout. */
 export const ClaimFamilyQuoteSchema = z.strictObject({
   quoteId: IdentityUuidSchema,
   checkoutContextId: IdentityUuidSchema,
   orderId: IdentityUuidSchema,
+  coverage: FamilyQuoteCoverageSchema,
 })
 export type ClaimFamilyQuote = z.infer<typeof ClaimFamilyQuoteSchema>
 

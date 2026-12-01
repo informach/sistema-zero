@@ -84,8 +84,16 @@ async function failureMessage(action: () => Promise<unknown>) {
 
 describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL real', () => {
   let repository: DrizzleFamilyPricingRepository
-  function claimEnabled(command: ClaimFamilyQuote, at: Date) {
-    return repository.claim(command, () => at, true)
+  /** Reserva com cobertura medida no próprio instante da reserva (família nova, sem plano). */
+  function claimEnabled(
+    command: Omit<ClaimFamilyQuote, 'coverage'> & Partial<Pick<ClaimFamilyQuote, 'coverage'>>,
+    at: Date,
+  ) {
+    return repository.claim(
+      { coverage: { ...noCoverage, asOf: at.toISOString() }, ...command },
+      () => at,
+      true,
+    )
   }
   beforeAll(async () => {
     if (!configuredUrl) throw new Error('URL ausente.')
@@ -701,12 +709,81 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     })
   })
 
+  test('reserva reconfere a cobertura: segunda compra aberta não vira segundo plano', async () => {
+    const monthly = await active('familia-completa-mensal-v1')
+    const annual = await active('familia-completa-12-meses-v1')
+    const first = selection(monthly.offerId)
+    const second = selection(annual.offerId)
+    await repository.quote(first, now)
+    await repository.quote(second, now)
+    const paidPlan = {
+      ...noCoverage,
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        term: { mode: 'billing_cycle' as const },
+      },
+      admittedProfiles: 2,
+      gameCoveredProfiles: 2,
+      freeToolsCoveredProfiles: 2,
+    }
+    await claimEnabled(
+      { quoteId: first.quoteId, checkoutContextId: first.checkoutContextId, orderId: randomUUID() },
+      now,
+    )
+    // O checkout mede de novo: a família já tem plano por causa da primeira compra.
+    const refused = await failureMessage(() =>
+      claimEnabled(
+        {
+          quoteId: second.quoteId,
+          checkoutContextId: second.checkoutContextId,
+          orderId: randomUUID(),
+          coverage: paidPlan,
+        },
+        now,
+      ),
+    )
+    expect(refused).toContain('troca de plano')
+    const [row] = await current()
+      .db.select({ claimed: familyPricingQuotes.claimedOrderId })
+      .from(familyPricingQuotes)
+      .where(eq(familyPricingQuotes.id, second.quoteId))
+    expect(row?.claimed).toBeNull()
+    const [firstRow] = await current()
+      .db.select({ coverage: familyPricingQuotes.claimCoverage })
+      .from(familyPricingQuotes)
+      .where(eq(familyPricingQuotes.id, first.quoteId))
+    expect(firstRow?.coverage).toMatchObject({ activeFamilyPlan: null })
+  })
+
+  test('repetir a cotação com cobertura medida de novo devolve a original', async () => {
+    const item = await active('familia-completa-mensal-v1')
+    const command = selection(item.offerId)
+    const original = await repository.quote(command, now)
+    const later = new Date(now.getTime() + 5_000)
+    expect(
+      await repository.quote(
+        { ...command, coverage: { ...noCoverage, asOf: later.toISOString() } },
+        later,
+      ),
+    ).toEqual(original)
+    expect(
+      await failureMessage(() =>
+        repository.quote({ ...command, items: [{ offerId: item.offerId, quantity: 2 }] }, later),
+      ),
+    ).toContain('outra seleção')
+  })
+
   test('cenário 3 no banco: plano direto vigente não recompra jogo nem criação livre', async () => {
     const game = await active('arquipelago-mensal-v1')
     const tools = await active('ferramentas-livres-12-meses-v1')
     const withDirect = {
       ...noCoverage,
-      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        term: { mode: 'billing_cycle' as const },
+      },
       admittedProfiles: 2,
       gameCoveredProfiles: 2,
       freeToolsCoveredProfiles: 2,
@@ -798,6 +875,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       quoteId: first.quoteId,
       checkoutContextId: first.checkoutContextId,
       orderId: randomUUID(),
+      coverage: noCoverage,
     }
     const accepted = await claimEnabled(claim, now)
     const disabled = new FamilyPricingService(
@@ -813,6 +891,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
           quoteId: second.quoteId,
           checkoutContextId: second.checkoutContextId,
           orderId: randomUUID(),
+          coverage: noCoverage,
         }),
       ),
     ).toContain('não foram liberadas')
@@ -1048,7 +1127,11 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     const accepted = await app.handle(
       request(
         `${path}/${command.quoteId}/claim`,
-        { checkoutContextId: command.checkoutContextId, orderId: randomUUID() },
+        {
+          checkoutContextId: command.checkoutContextId,
+          orderId: randomUUID(),
+          coverage: noCoverage,
+        },
         headers,
       ),
     )
@@ -1121,6 +1204,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
           quoteId: selected.quoteId,
           checkoutContextId: selected.checkoutContextId,
           orderId: randomUUID(),
+          coverage: noCoverage,
         },
         () => {
           reads++

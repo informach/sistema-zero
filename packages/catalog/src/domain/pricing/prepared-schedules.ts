@@ -148,7 +148,7 @@ export function buildPreparedPricing(
     code: 'reserva-anual-vaga',
     title: 'Reserva anual — vagas em blocos progressivos',
     releasedBy: 'P2-05',
-    termMonths: 12,
+    termMonths: prices.educational_reserved.term_months,
     autoRenew: false,
     schedule: {
       buyer: 'institution',

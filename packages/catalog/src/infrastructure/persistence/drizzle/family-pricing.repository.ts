@@ -33,6 +33,7 @@ import {
   type WithdrawFamilyPrice,
   WithdrawFamilyPriceSchema,
 } from '../../../domain/pricing/family-price-revision'
+import { familyQuoteIneligibility } from '../../../domain/pricing/family-quote-eligibility'
 import { buildFamilyPriceDrafts, familyPricingSource } from '../../../domain/pricing/pricing-table'
 import type { Database } from './db'
 import { prepareFamilyCatalog } from './family-catalog.repository'
@@ -88,6 +89,17 @@ function approvalView(row: typeof familyPriceApprovals.$inferSelect): FamilyPric
     revokedBy: row.revokedBy,
     revokeReason: row.revokeReason,
   })
+}
+/** Head com preço e termos próprios: aparece mesmo fora das revisões listadas. */
+function headView(row: typeof familyPriceRevisions.$inferSelect) {
+  const document = FamilyPriceRevisionSchema.parse(row.document)
+  return {
+    revisionId: row.id,
+    revision: row.revision,
+    state: row.state,
+    priceCents: document.draft.schedule.bands[0]?.unitPriceCents ?? 0,
+    termsVersion: document.terms.version,
+  }
 }
 function validClock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio comercial inválido.')
@@ -509,9 +521,7 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
               offerVersion: offer.version,
               offerPriceCents: offer.priceCents,
               latestRevision: own[0]?.revision ?? 0,
-              head: head
-                ? { revisionId: head.id, revision: head.revision, state: head.state }
-                : null,
+              head: head ? headView(head) : null,
               revisions: own.slice(0, 20).map((row) => {
                 const document = FamilyPriceRevisionSchema.parse(row.document)
                 return {
@@ -606,7 +616,15 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
         'FAMILY_PRICING_NOT_CONFIGURED',
         'Termos do checkout familiar ainda não configurados.',
       )
-    const requestHash = sha256Hex(JSON.stringify(command))
+    // Identidade da cotação: seleção e contexto. A cobertura é prova medida a cada tentativa;
+    // repetir com cobertura medida de novo devolve a cotação original (a reserva reconfere).
+    const requestHash = sha256Hex(
+      JSON.stringify({
+        quoteId: command.quoteId,
+        checkoutContextId: command.checkoutContextId,
+        items: command.items,
+      }),
+    )
     return this.db.transaction(async (tx) => {
       await lock(tx, `family-price-quote:${command.quoteId}`)
       const [previous] = await tx
@@ -708,7 +726,9 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
         return {
           quote,
           claim: FamilyQuoteClaimSchema.parse({
-            ...command,
+            quoteId: command.quoteId,
+            checkoutContextId: command.checkoutContextId,
+            orderId: command.orderId,
             claimedAt: row.claimedAt.toISOString(),
           }),
         }
@@ -771,10 +791,33 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
         if (!product) unavailable('Produto indisponível.')
         assertSellable(offer, product, now)
       }
-      const claim = FamilyQuoteClaimSchema.parse({ ...command, claimedAt: now.toISOString() })
+      // Outra compra pode ter mudado a cobertura desde a cotação (ex.: dois checkouts abertos).
+      const drafts = new Map(
+        revisions.map((revision) => {
+          const document = FamilyPriceRevisionSchema.parse(revision.document)
+          return [document.id, document.draft] as const
+        }),
+      )
+      const items = quote.components.flatMap((component) => {
+        const draft = drafts.get(component.priceRevisionId)
+        return draft ? [{ draft, quantity: component.quantity }] : []
+      })
+      if (items.length !== quote.components.length)
+        unavailable('Revisão comercial retirada; solicite nova cotação.')
+      const ineligible = familyQuoteIneligibility(items, command.coverage, {
+        now,
+        maxCoverageAgeSeconds: this.options.quoteTtlSeconds,
+      })
+      if (ineligible !== null) throw new FamilyPricingError('FAMILY_QUOTE_NOT_ELIGIBLE', ineligible)
+      const claim = FamilyQuoteClaimSchema.parse({
+        quoteId: command.quoteId,
+        checkoutContextId: command.checkoutContextId,
+        orderId: command.orderId,
+        claimedAt: now.toISOString(),
+      })
       await tx
         .update(familyPricingQuotes)
-        .set({ claimedOrderId: command.orderId, claimedAt: now })
+        .set({ claimedOrderId: command.orderId, claimedAt: now, claimCoverage: command.coverage })
         .where(eq(familyPricingQuotes.id, row.id))
       return { quote, claim }
     })

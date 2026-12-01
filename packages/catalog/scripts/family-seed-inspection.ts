@@ -46,7 +46,11 @@ export async function inspectFamilyCatalog(ports: FamilySeedPorts) {
       (productSnapshot.metadata?.commerceModel !== 'family_v2' ||
         productSnapshot.metadata?.familyCatalogKey !== offer.productKey)
     const foreignOffer =
-      offerSnapshot !== null && offerSnapshot.content?.commerceModel !== 'family_v2'
+      offerSnapshot !== null &&
+      (offerSnapshot.content?.commerceModel !== 'family_v2' ||
+        offerSnapshot.metadata?.familyCatalogKey !== offer.productKey ||
+        productSnapshot === null ||
+        offerSnapshot.productId !== productSnapshot.id)
     const base = {
       code: offer.code,
       productSku,

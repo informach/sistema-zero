@@ -34,6 +34,22 @@ export function registerFamilyPriceApproval(
   return gatewayFetch('/catalog/admin/family-prices/approvals', { method: 'POST', body })
 }
 
+/** Revoga um aceite; o id só vai na URL do gateway depois de validado. */
+export function revokeFamilyPriceApproval(
+  id: string,
+  body: unknown,
+): Promise<GatewayResponse<unknown>> {
+  if (!UUID.test(id))
+    return Promise.resolve({
+      status: 404,
+      body: { error: { code: 'FAMILY_PRICE_UNAVAILABLE', message: 'Aceite não encontrado.' } },
+    })
+  return gatewayFetch(`/catalog/admin/family-prices/approvals/${id}/revoke`, {
+    method: 'POST',
+    body,
+  })
+}
+
 const NOT_FOUND = {
   status: 404,
   body: { error: { code: 'FAMILY_PRICE_UNAVAILABLE', message: 'Revisão não encontrada.' } },

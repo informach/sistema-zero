@@ -1,6 +1,7 @@
 import type {
   FamilyCatalogPreparation,
   FamilyPricingQuote,
+  FamilyQuoteCoverage,
 } from '@sistemazero/core/family-commerce'
 import { sql } from 'drizzle-orm'
 import {
@@ -325,6 +326,8 @@ export const familyPricingQuotes = catalog.table(
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     claimedOrderId: uuid('claimed_order_id'),
     claimedAt: timestamp('claimed_at', { withTimezone: true }),
+    /** Cobertura medida pelo checkout no momento da reserva (prova da reconferência). */
+    claimCoverage: jsonb('claim_coverage').$type<FamilyQuoteCoverage>(),
   },
   (t) => [
     check(

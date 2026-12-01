@@ -61,6 +61,8 @@ export const FamilyPricingStateViewSchema = z
                 revisionId: IdentityUuidSchema,
                 revision: VersionSchema,
                 state: revisionState,
+                priceCents: CentsSchema,
+                termsVersion: z.string().min(1).max(120),
               })
               .readonly()
               .nullable(),

@@ -236,7 +236,7 @@ function FamilyCatalog({ audience }: { audience: Platform }) {
               </Table>
             </div>
           </Card>
-          <FamilyPriceRevisions audience="kids" />
+          <FamilyPriceRevisions audience="kids" refreshKey={receipt?.operationId ?? null} />
           <details className="rounded-xl border border-border px-5 py-4 text-sm">
             <summary className="cursor-pointer font-bold">Origem e versão da tabela</summary>
             <dl className="mt-4 grid gap-2 text-muted-foreground">

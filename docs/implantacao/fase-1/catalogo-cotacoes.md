@@ -54,3 +54,58 @@ O navegador é verificado somente no GitHub, com o componente e CSS reais, fonte
 
 
 O ensaio de navegador em `8db63e62f` passou no GitHub (run `46354417603`) com cinco larguras. As capturas foram inspecionadas: no celular, a cobertura fica abaixo do nome da compra, sem coluna essencial escondida. O Console possui tema único desde setembro de 2026; a qualificação respeita esse contrato, sem apresentar um modo escuro inexistente. Este é um ensaio de componente com CSS real e transporte controlado, e não aceite visual humano ou prova de implantação integral da fase.
+
+
+## Conclusão da P1-04 (frente própria, 01/12/2026)
+
+A direção autorizou uma frente separada para concluir a P1-04 (ver `coordenacao-frentes.md`). O que esta etapa acrescentou sobre o trabalho parcial acima:
+
+**Cotação completa.** Cada componente da `FamilyPricingQuote` congela unidade, quantidade, prazo, `autoRenew`, renovação, termos, garantia, meios de pagamento, benefícios e o hash da fonte de preços. A renovação é `automatic_cycle` só na assinatura mensal, com os mesmos termos aceitos e aviso de 30 dias para aumento. A compra antecipada usa `none` e só se renova por nova compra. O `PricingQuoteSnapshot` do contrato não mudou. Documento gravado com o contrato anterior responde como cotação expirada. Toda cotação vale no máximo uma hora, e nenhuma venda familiar foi ligada antes da mudança.
+
+**Elegibilidade (`family-quote-eligibility-v1`).** O checkout interno informa a cobertura vigente da família:
+- o plano vigente e o que ele inclui;
+- os perfis admitidos;
+- os perfis já cobertos por jogo, criação livre e cada biblioteca;
+- o instante da leitura (`asOf`), que não pode ser mais velho que a validade da cotação.
+
+O Catalog decide com essa cobertura e a grava na cotação. Os casos recusados são:
+- Arquipélago ou criação livre avulsos quando o plano, na mesma cotação ou vigente, já os inclui (cenário 3);
+- um segundo plano base, porque troca de plano é da P1-06;
+- perfil extra sem plano, ou com prazo diferente do plano da mesma cotação;
+- recurso que já cobre todos os perfis admitidos.
+
+Na P1-05 a cobertura passa a vir do `AccessDecision` da P1-03, nunca do navegador. A continuidade explícita (R34) e a escolha tardia dos perfis também ficam com a P1-05.
+
+**Uma configuração só.** A fonte empacotada é validada por inteiro. Parceria por faixa de famílias pagantes, Flex, Reserva, adicionais institucionais (mensal e 12 meses, com o anual igual a dez mensalidades), pacotes de oficinas e ingressos oficiais viram **tabelas preparadas**. São só leitura (`GET /catalog/admin/family-prices/prepared`): sem oferta, sem revisão e sem cotação. Cada tabela indica a etapa que pode publicá-la (P1-16, P2-04, P2-05 ou P2-12). A F1 não publica B2B.
+
+As provas cobrem:
+- as faixas do T26 (1/9/10/29/30/99/100 famílias, Flex com mínimo de 10, Reserva com 50/51/100/101/250);
+- o total progressivo que nunca decresce;
+- a mudança de parâmetro em memória, que altera tabela e cotação pelo mesmo valor (cenário 5 e T34).
+
+**Aceites verificáveis.** A tabela `family_price_approvals` (migration gerada `0017`) registra o aceite de preço e a qualificação da entrega, com documento, hash, escopo (`homologation` ou `sale`), ofertas cobertas, autor e revogação. Publicar uma revisão exige os dois aceites, ativos, distintos, cobrindo a oferta e com o mesmo hash de fonte da revisão. Revogar não despublica; para parar a cotação, retira-se a revisão. O escopo `sale` fica para a ativação final da P1-21, que esta etapa não implementa.
+
+**Leitura e operação.** `GET /catalog/admin/family-prices/state` mostra, por oferta, a revisão vigente, o histórico, as publicações e retiradas, os aceites e a contagem de cotações, sem dados de pedido. O Admin ganhou a seção "Revisões de preço" em `Catálogo → Famílias`, onde se pode:
+- criar uma revisão a partir da fonte;
+- registrar os aceites de homologação e publicar;
+- retirar com motivo.
+
+Cada ação guarda o mesmo identificador para retomar depois de resposta perdida. O seed (`db:seed plan|status|apply`) inspeciona as 13 ofertas familiares contra a fonte, com o head de cada uma. O `apply` nunca cria nem altera esses cadastros.
+
+**Cenários obrigatórios do plano.**
+
+| Cenário | Prova |
+|---|---|
+| 1. Edição depois da cotação não altera o aceite | SQL: nova revisão publicada e edição da oferta no editor antigo; a cotação gravada e a reserva continuam iguais |
+| 2. Biblioteca extra não aumenta perfis do plano | Unidade + SQL: duas licenças mantêm a capacidade do plano em 2 |
+| 3. Plano direto não recompra jogo ou ferramentas | Unidade + SQL: recusa na mesma cotação e com plano vigente; nenhuma cotação gravada |
+| 4. Anual novo é compra única; assinatura anual antiga não é convertida | SQL: o editor e a revisão recusam converter a oferta antiga; o anual novo sai `one_time`, sem renovação |
+| 5. Parâmetros mudam tabela e cotação pelo mesmo valor | Unidade: simulação, tabela da fonte e cotação; tabelas preparadas |
+| Probe `quoteDirectAnnual` | `tests/proposta/p1-04.test.ts`, pelas rotas reais (preparar, revisar, aceitar, publicar, cotar) e lendo a cotação persistida: `{97000, autoRenew:false, 2 perfis, jogo incluído}` |
+
+**Limites que não são da P1-04.**
+- **Ativação e venda:** ficam com a P1-05 (entrega V2 pela cotação) e a P1-21 (aceite `sale`, publicação dos preços aprovados).
+- **Cobertura no checkout:** a vinda do `AccessDecision` é da P1-03/P1-05.
+- **Preços:** continuam hipóteses até o aceite de produto e financeiro (G7).
+- **Fulfillment:** o `fulfillment.ts` não ganhou `accessType` novo. Ofertas `family_v2` não usam o manifesto antigo, e a entrega vem dos benefícios congelados.
+- **Gateway:** as rotas novas estão só em `family-pricing-routes.ts`; o `gateway.config.ts` não foi tocado.

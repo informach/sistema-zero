@@ -151,6 +151,17 @@ try {
         writes.push({ kind: 'revision', body })
         return send({ id: body.revisionId })
       }
+      if (url.pathname.endsWith('/revoke')) {
+        writes.push({ kind: 'revoke', path: url.pathname, body })
+        const approval = state.approvals.find((item) => url.pathname.includes(item.id))
+        Object.assign(approval, {
+          state: 'revoked',
+          revokedAt: '2026-11-29T12:05:00.000Z',
+          revokedBy: approval.createdBy,
+          revokeReason: body.reason,
+        })
+        return send(approval)
+      }
       if (url.pathname.endsWith('/family-prices/approvals')) {
         writes.push({ kind: 'approval', body })
         // Resposta perdida na primeira gravação: a nova tentativa reaproveita os mesmos ids.
@@ -161,13 +172,35 @@ try {
             503,
           )
         }
+        if (!state.approvals.some((item) => item.id === body.approvalId))
+          state.approvals.push({
+            id: body.approvalId,
+            kind: body.kind,
+            scope: body.scope,
+            sourceSha256: body.sourceSha256,
+            offerIds: body.offerIds,
+            documentUrl: body.documentUrl,
+            documentSha256: body.documentSha256,
+            createdBy: randomUUID(),
+            createdAt: '2026-11-29T12:00:00.000Z',
+            state: 'active',
+            revokedAt: null,
+            revokedBy: null,
+            revokeReason: null,
+          })
         return send({ id: body.approvalId })
       }
       if (url.pathname.endsWith('/publish') || url.pathname.endsWith('/withdraw')) {
         writes.push({ kind: url.pathname.split('/').at(-1), path: url.pathname, body })
         if (url.pathname.endsWith('/publish')) {
           const offer = state.offers[1]
-          offer.head = { revisionId: draftRevisionId, revision: 1, state: 'published' }
+          offer.head = {
+            revisionId: draftRevisionId,
+            revision: 1,
+            state: 'published',
+            priceCents: monthly.priceCents,
+            termsVersion: 'termos-v1',
+          }
           offer.revisions[0].state = 'published'
         } else {
           state.offers[1].head.state = 'withdrawn'
@@ -330,6 +363,19 @@ try {
   await dialog.waitFor({ state: 'detached' })
   assert.equal(writes.find((write) => write.kind === 'withdraw').body.reason, 'Termos em revisão.')
   await page.getByText('Revisão 1, retirada', { exact: false }).waitFor()
+  // Aceite registrado por engano: revogar pelo Admin, com motivo.
+  await page.getByText('Aceites registrados (2)', { exact: true }).click()
+  await page.getByRole('button', { name: 'Revogar', exact: true }).first().click()
+  await dialog.getByLabel('Motivo da revogação').fill('Documento substituído.')
+  await dialog.getByRole('button', { name: 'Revogar aceite', exact: true }).click()
+  await dialog.waitFor({ state: 'detached' })
+  const revoke = writes.find((write) => write.kind === 'revoke')
+  assert.equal(
+    revoke.path,
+    `/api/catalog/family-prices/approvals/${approvalWrites[1].body.approvalId}/revoke`,
+  )
+  assert.deepEqual(revoke.body, { reason: 'Documento substituído.' })
+  await page.getByText('Revogado: Documento substituído.', { exact: true }).waitFor()
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 })
     assert.equal(

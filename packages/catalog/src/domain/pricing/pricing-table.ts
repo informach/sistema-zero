@@ -67,7 +67,7 @@ export const FamilyPricingSourceSchema = z.object({
       notice_days: nonNegative,
     }),
     educational_reserved: z.object({
-      term_months: positive,
+      term_months: z.literal(12),
       min_seats: positive,
       calculation: z.literal('graduated'),
       marginal_blocks: z.array(seatBlock).min(1),

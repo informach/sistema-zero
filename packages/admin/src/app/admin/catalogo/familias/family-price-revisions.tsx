@@ -26,7 +26,9 @@ import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { formatCents } from '@/lib/format'
 
 type OfferState = FamilyPricingStateView['offers'][number]
-type Action = { kind: 'draft' | 'publish' | 'withdraw'; offer: OfferState }
+type Action =
+  | { kind: 'draft' | 'publish' | 'withdraw'; offer: OfferState }
+  | { kind: 'revoke'; approval: FamilyPricingStateView['approvals'][number] }
 
 const OFFER_STATUS: Record<OfferState['offerStatus'], string> = {
   draft: 'Rascunho',
@@ -51,7 +53,14 @@ function message(error: unknown, fallback: string) {
  * Revisões de preço das ofertas familiares: criar a partir da fonte, publicar com aceites
  * registrados e retirar. Publicar não coloca a oferta à venda; a ativação é outra etapa.
  */
-export function FamilyPriceRevisions({ audience }: { audience: 'kids' }) {
+export function FamilyPriceRevisions({
+  audience,
+  refreshKey,
+}: {
+  audience: 'kids'
+  /** Muda quando a página prepara o catálogo: a lista é relida. */
+  refreshKey: string | null
+}) {
   const { get, send } = useCommunityRequests(audience)
   const [view, setView] = useState<FamilyPricingStateView | null>(null)
   const [loading, setLoading] = useState(true)
@@ -70,9 +79,10 @@ export function FamilyPriceRevisions({ audience }: { audience: 'kids' }) {
       setLoading(false)
     }
   }, [get])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refreshKey só sinaliza releitura.
   useEffect(() => {
     void load()
-  }, [load])
+  }, [load, refreshKey])
 
   return (
     <Card className="space-y-4 p-5 md:p-6">
@@ -115,9 +125,7 @@ export function FamilyPriceRevisions({ audience }: { audience: 'kids' }) {
               <TableBody>
                 {view.offers.map((offer) => {
                   const latest = offer.revisions[0]
-                  const head = offer.revisions.find(
-                    (revision) => revision.id === offer.head?.revisionId,
-                  )
+                  const head = offer.head
                   return (
                     <TableRow key={offer.offerId} data-offer={offer.code}>
                       <TableCell className="whitespace-normal align-top">
@@ -130,11 +138,11 @@ export function FamilyPriceRevisions({ audience }: { audience: 'kids' }) {
                         </Badge>
                       </TableCell>
                       <TableCell className="whitespace-normal align-top text-sm">
-                        {head && offer.head ? (
+                        {head ? (
                           <>
                             <p className="font-bold tabular-nums">{formatCents(head.priceCents)}</p>
                             <p className="mt-1 text-muted-foreground">
-                              Revisão {head.revision}, {REVISION_STATE[offer.head.state]} · termos{' '}
+                              Revisão {head.revision}, {REVISION_STATE[head.state]} · termos{' '}
                               {head.termsVersion}
                             </p>
                           </>
@@ -179,6 +187,57 @@ export function FamilyPriceRevisions({ audience }: { audience: 'kids' }) {
               </TableBody>
             </Table>
           </div>
+          <details className="rounded-lg border border-border px-4 py-3 text-sm">
+            <summary className="cursor-pointer font-bold">
+              Aceites registrados ({view.approvals.length})
+            </summary>
+            {view.approvals.length === 0 ? (
+              <p className="mt-3 text-muted-foreground">Nenhum aceite registrado ainda.</p>
+            ) : (
+              <ul className="mt-3 space-y-3">
+                {view.approvals.map((approval) => (
+                  <li
+                    key={approval.id}
+                    className="flex flex-wrap items-start justify-between gap-3 border-t border-border pt-3 first:border-t-0 first:pt-0"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <p className="font-medium">
+                        {approval.kind === 'pricing'
+                          ? 'Aceite de preço'
+                          : 'Qualificação da entrega'}{' '}
+                        · {approval.scope === 'homologation' ? 'homologação' : 'venda'} ·{' '}
+                        {approval.offerIds.length === 1
+                          ? '1 oferta'
+                          : `${approval.offerIds.length} ofertas`}
+                      </p>
+                      <a
+                        href={approval.documentUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block break-all text-muted-foreground underline underline-offset-4"
+                      >
+                        {approval.documentUrl}
+                      </a>
+                      {approval.state === 'revoked' ? (
+                        <p className="text-muted-foreground">Revogado: {approval.revokeReason}</p>
+                      ) : null}
+                    </div>
+                    {approval.state === 'active' ? (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setAction({ kind: 'revoke', approval })}
+                      >
+                        Revogar
+                      </Button>
+                    ) : (
+                      <Badge variant="muted">Revogado</Badge>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
           <p className="text-sm text-muted-foreground">
             Cotações: {view.quotes.open} vigentes, {view.quotes.claimed} reservadas por pedido e{' '}
             {view.quotes.expired} expiradas.
@@ -229,14 +288,16 @@ function RevisionDialog({
   const [fields, setFields] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const actionKey = action ? `${action.kind}:${action.offer.offerId}` : null
+  const actionKey = action
+    ? `${action.kind}:${action.kind === 'revoke' ? action.approval.id : action.offer.offerId}`
+    : null
   useEffect(() => {
     setFields(actionKey?.startsWith('draft:') ? { guaranteeDays: '7' } : {})
     setError(null)
   }, [actionKey])
   if (!action) return null
-  const { offer } = action
-  const latest = offer.revisions[0]
+  const offer = action.kind === 'revoke' ? null : action.offer
+  const latest = offer?.revisions[0]
   const value = (name: string) => fields[name] ?? ''
   const field = (name: string, label: string, props: Record<string, unknown> = {}) => (
     <label htmlFor={`${id}-${name}`} className="block space-y-2 text-sm font-medium">
@@ -260,7 +321,12 @@ function RevisionDialog({
     )
     try {
       setSaving(true)
-      if (action.kind === 'draft') {
+      if (action.kind === 'revoke') {
+        if (!trimmed.reason) throw new Error('Explique por que o aceite será revogado.')
+        await send(`/api/catalog/family-prices/approvals/${action.approval.id}/revoke`, 'POST', {
+          reason: trimmed.reason,
+        })
+      } else if (action.kind === 'draft') {
         const guaranteeDays = Number(trimmed.guaranteeDays)
         if (
           !trimmed.termsVersion ||
@@ -274,9 +340,9 @@ function RevisionDialog({
             'Informe a versão, o endereço https e o SHA-256 (64 caracteres) dos termos, e a garantia em dias.',
           )
         const body = {
-          offerId: offer.offerId,
-          expectedPreviousRevision: offer.latestRevision,
-          sourceCode: offer.code,
+          offerId: action.offer.offerId,
+          expectedPreviousRevision: action.offer.latestRevision,
+          sourceCode: action.offer.code,
           terms: {
             version: trimmed.termsVersion,
             sha256: trimmed.termsSha256,
@@ -310,18 +376,18 @@ function RevisionDialog({
             kind,
             scope: 'homologation',
             sourceSha256: latest.sourceSha256,
-            offerIds: [offer.offerId],
+            offerIds: [action.offer.offerId],
             documentUrl: trimmed[`${prefix}Url`],
             documentSha256: trimmed[`${prefix}Sha256`],
           })
         await send(`/api/catalog/family-prices/revisions/${latest.id}/publish`, 'POST', {
           operationId: ids.publish,
-          expectedHeadId: offer.head?.revisionId ?? null,
+          expectedHeadId: action.offer.head?.revisionId ?? null,
           pricingApprovalRecordRef: ids.pricing,
           deliveryQualificationRecordRef: ids.delivery,
         })
       } else {
-        const headId = offer.head?.revisionId
+        const headId = action.offer.head?.revisionId
         if (!headId) throw new Error('Não há revisão publicada para retirar.')
         if (!trimmed.reason) throw new Error('Explique por que a revisão será retirada.')
         const ids = operation(JSON.stringify({ headId, reason: trimmed.reason }), ['operation'])
@@ -345,17 +411,22 @@ function RevisionDialog({
   }
 
   const title =
-    action.kind === 'draft'
-      ? 'Nova revisão de preço'
-      : action.kind === 'publish'
-        ? `Publicar revisão ${latest?.revision ?? ''}`
-        : 'Retirar a revisão publicada'
+    action.kind === 'revoke'
+      ? 'Revogar o aceite'
+      : action.kind === 'draft'
+        ? 'Nova revisão de preço'
+        : action.kind === 'publish'
+          ? `Publicar revisão ${latest?.revision ?? ''}`
+          : 'Retirar a revisão publicada'
   return (
     <Dialog
       open
       onClose={onClose}
       title={title}
-      description={offer.name}
+      description={
+        offer?.name ??
+        'Revogar não despublica revisões já publicadas. Para parar a cotação, retire a revisão.'
+      }
       className="max-w-2xl"
       footer={
         <div className="flex w-full flex-wrap justify-end gap-2">
@@ -364,11 +435,13 @@ function RevisionDialog({
           </Button>
           <Button type="submit" form={`${id}-form`} disabled={saving}>
             {saving ? <Spinner /> : null}
-            {action.kind === 'draft'
-              ? 'Criar revisão'
-              : action.kind === 'publish'
-                ? 'Registrar aceites e publicar'
-                : 'Retirar revisão'}
+            {action.kind === 'revoke'
+              ? 'Revogar aceite'
+              : action.kind === 'draft'
+                ? 'Criar revisão'
+                : action.kind === 'publish'
+                  ? 'Registrar aceites e publicar'
+                  : 'Retirar revisão'}
           </Button>
         </div>
       }
@@ -421,7 +494,7 @@ function RevisionDialog({
           </>
         ) : (
           <label htmlFor={`${id}-reason`} className="block space-y-2 text-sm font-medium">
-            Motivo da retirada
+            {action.kind === 'revoke' ? 'Motivo da revogação' : 'Motivo da retirada'}
             <Textarea
               id={`${id}-reason`}
               required

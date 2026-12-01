@@ -25,7 +25,17 @@ export function familyPricingRoutes(deps: {
       asOf: t.String({ minLength: 20, maxLength: 40 }),
       activeFamilyPlan: t.Union([
         t.Object(
-          { includesGame: t.Boolean(), includesFreeTools: t.Boolean() },
+          {
+            includesGame: t.Boolean(),
+            includesFreeTools: t.Boolean(),
+            term: t.Union([
+              t.Object({ mode: t.Literal('billing_cycle') }, { additionalProperties: false }),
+              t.Object(
+                { mode: t.Literal('fixed'), months: t.Union([t.Literal(6), t.Literal(12)]) },
+                { additionalProperties: false },
+              ),
+            ]),
+          },
           { additionalProperties: false },
         ),
         t.Null(),
@@ -229,7 +239,10 @@ export function familyPricingRoutes(deps: {
       },
       {
         params: t.Object({ id }),
-        body: t.Object({ checkoutContextId: id, orderId: id }, { additionalProperties: false }),
+        body: t.Object(
+          { checkoutContextId: id, orderId: id, coverage },
+          { additionalProperties: false },
+        ),
       },
     )
 }
