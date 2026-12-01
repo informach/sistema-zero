@@ -3,6 +3,28 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa: conclusão e retomada nativas preparadas, sem DI.**
+LearnerLessonStateService compartilha requisitos/erros com MarkLessonComplete.
+Usa settleall, preserva primeiro instante, concorrência idempotente e aula já
+concluída após edição. FactsReader reúne completedAt/positionSeconds e lê
+certificado também no layout antigo sem critério autoral. Resume não conclui
+partes e devolve instante real do SQL. Writes exigem snapshot completo e mesma
+janela; expiryINSERT desfaz efeitos/binding. SQL101/485 eHTTP167/696 em10arquivos
+passaram; review independente limpo. Não simula agregados de curso ou prêmios.
+CIa07 SQL46592048944:6serviços passaram, Institutions falhou antes dos testes no
+setup de migração com hook default5s. Só esse beforeAll ganhou orçamento30s,
+conforme Bun docs consultadas viaContext7; teste/prazo produto inalterados.
+Banco NOVO owned institutions_p102_ci_setup_20261201_v1 passou49/454; review limpo.
+Não é desenvolvimento funcional de fase2. Publicar estes deltas qualificados
+sem Gateway/preferências/provider LOCAL. Sem DDL, dados reais ou DI novos.
+Globala0 terminoufailure somente pelo erro antigo de fixture TS2769 já corrigido
+em4da e tipos Members aprovados depois. Novo globala07 em fila/retomada; confirmar
+status fresco. Auth verifiedActor READY ainda não confirmado para consumidor.
+Próximo: agregados/progresso de curso, leitura da aula e entregas na coordenação
+nativa; depois efeitos derivados/ferramentas/recados/jobs, V2 e UX.021001 aberto.
+P1-01 única etapa concluída. Não ampliar P1-03/04/10 além da dependência estrita.
+
+
 **P1-02 ativa: snapshot completo e prova SQL estabilizada.**
 Publicação agora exige também todos os blocos ativos (ID/revisão/tipo/ordem),
 sem duplicatas; leitor confere a ordem da aula do servidor. Corrida de outro

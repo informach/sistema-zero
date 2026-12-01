@@ -163,6 +163,20 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_lesson_completion_and_resume_coordinator_prepared",
+          "sql": "101pass/0fail/485asserts",
+          "legacyHttpRegression": "167pass/0fail/696asserts,10 focused integration files",
+          "review": "Independent read-only review clean; no new empty round",
+          "scope": "Shared completion requirements/error mapping with legacy MarkLessonCompleteService. Native coordinator uses settle all, preserves first completion across concurrent requests and future edits, qualifies legacy-layout certificates, reads completion/resume in one facts snapshot, and saves rewindable position with the SQL write timestamp. Completion and resume require complete publication snapshot. Expiry during INSERT rolls back effects/binding; no DI, aggregate course response or reward delivery yet."
+        },
+        {
+          "kind": "institutions_cold_database_test_setup_budget",
+          "ciFailure": "a07 SQL46592048944 Institutions hook timed out at5000.95ms during fresh official migrations,0 tests executed; other6 services passed",
+          "sql": "49pass/0fail/454asserts, fresh owned institutions_p102_ci_setup_20261201_v1",
+          "review": "Independent read-only review clean; Bun lifecycle documentation consulted through Context7",
+          "scope": "Only the migration beforeAll has an explicit30000ms budget; test case and production deadlines unchanged. No institution functionality or next-phase work implemented."
+        },
+        {
           "kind": "complete_lesson_publication_snapshot_prepared",
           "sql": "96pass/0fail/465asserts",
           "review": "reviews-026:1 resolved,0 pending; another block changed without structure revision RED0/1 to GREEN1/3; independent confirmation",

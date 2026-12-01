@@ -114,7 +114,27 @@ SQL 95 testes/462 asserções e regressão de quizzes 93/376 passaram. Revisão
 independente sem novo achado; nenhuma rodada vazia criada. O nonce ainda precisa
 chegar do cliente na composição final. Não há nova migration ou DI neste delta.
 
-### Corte de consumidores ainda pendente
+### Conclusão e retomada da aula
+
+`LearnerLessonStateService` verifica os mesmos requisitos usados pelo serviço
+existente, compartilhados em `lesson-completion.ts`. A conclusão usa o modo
+`settle=all` para os critérios de envio em dia. Uma aula já concluída conserva
+seu primeiro instante e não volta a ficar pendente após editar o conteúdo;
+pedidos concorrentes registram somente uma primeira conclusão.
+
+O leitor de fatos retorna conclusão e posição de vídeo no mesmo snapshot.
+Consulta também certificados do layout antigo, mesmo sem critério autoral de
+seção. A retomada usa esse leitor sem concluir partes e aceita voltar a uma
+posição anterior. O horário devolvido é o efetivamente usado na escrita SQL.
+Conclusão e posição exigem o snapshot completo da publicação, com a mesma
+janela Auth até o pós-SQL. A expiração durante INSERT desfaz o efeito.
+
+SQL 101 testes/485 asserções e regressão dos fluxos existentes 167/696 passaram;
+revisão independente sem novo achado. O novo coordenador é interno e ainda não
+está na DI: agregados de curso, recompensas e resposta pública completa precisam
+ser integrados antes do corte, sem inventar efeitos ou permissões.
+
+### Integração pública pendente
 
 Este recorte não encerra o achado 021001 no consumidor: o corte real ainda
 precisa integrar todos os leitores e escritores da aula, retirar os caminhos

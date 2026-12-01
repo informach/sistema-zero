@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: coordenação de conclusão e retomada (01/12/2026, sem DI)
+
+LearnerLessonStateService usa requisitos/erros compartilhados com o legado em
+lesson-completion.ts. Conclusão settleall, primeiro instante preservado, inclusive
+concorrência/edição posterior. FactsReader devolve lessonState no snapshot e lê
+certificado também em layout antigo; não limitar a critério de seção. Resume
+não conclui partes; savePosition devolve o clock real da escrita. Portas exigem
+publicação completa. SQL101/485, HTTP167/696; revisão independente limpa. Sem
+DDL/DI/agregados/recompensas fictícios. Guia conferencia-de-atividades-por-sujeito.
+021001 e consumidores/curso/entregas/efeitos/V2/UX continuam abertos.
+
+
 ## P1-02: publicação inclui todos os blocos (01/12/2026)
 
 LearningLessonPublication exige conjunto completo de blocos ativos: ID, revisão,

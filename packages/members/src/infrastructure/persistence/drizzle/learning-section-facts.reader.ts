@@ -5,10 +5,7 @@ import { isCourseAccessible, type LessonWithContent } from '../../../domain/cour
 import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
 import type { CreationDraftState } from '../../../domain/creations/creation'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
-import {
-  sectionDraftWorkspaces,
-  sectionNeedsCertificate,
-} from '../../../domain/learning/section-progress-calculation'
+import { sectionDraftWorkspaces } from '../../../domain/learning/section-progress-calculation'
 import type { LearningSectionFactsReader } from '../../../domain/ports/learning-section-facts-reader.port'
 import { learningCertificateRecord, readCertificateFact } from './certificate-store'
 import { readCreationDraftStateRows } from './creation-draft-state-store'
@@ -16,7 +13,7 @@ import type { Database } from './db'
 import { readLearningProgress } from './learning-activity-store'
 import { withLearningLessonRead } from './learning-lesson-context'
 import { learningAudience } from './learning-subject-coordinates'
-import { readLessonCompletion } from './lesson-state-store'
+import { readLessonCompletion, readLessonVideoPosition } from './lesson-state-store'
 import { readLessonStructure } from './lesson-structure'
 import { readQuizSummaries } from './quiz-attempt-store'
 import { activeLessonBlocks as lessonBlocks, lessons } from './schema'
@@ -71,14 +68,16 @@ export class DrizzleLearningSectionFactsReader implements LearningSectionFactsRe
           throw new LearningConflictError()
         const storedStructure = await readLessonStructure(tx, lesson.id)
         const structure = playbackLessonStructure(lesson, storedStructure)
-        const [completedAt, records, learning, quizzes, submissions] = await Promise.all([
-          readLessonCompletion(tx, owner.userId, lesson.id),
-          readSectionProgress(tx, owner, lesson.id),
-          readLearningProgress(tx, owner, lesson.id),
-          readQuizSummaries(tx, owner.userId, { kind: 'lesson', lessonId: lesson.id }),
-          readSubmissionStates(tx, owner.userId, { kind: 'lesson', lessonId: lesson.id }),
-        ])
-        const certificate = sectionNeedsCertificate(structure, lesson)
+        const [completedAt, records, learning, quizzes, submissions, positionSeconds] =
+          await Promise.all([
+            readLessonCompletion(tx, owner.userId, lesson.id),
+            readSectionProgress(tx, owner, lesson.id),
+            readLearningProgress(tx, owner, lesson.id),
+            readQuizSummaries(tx, owner.userId, { kind: 'lesson', lessonId: lesson.id }),
+            readSubmissionStates(tx, owner.userId, { kind: 'lesson', lessonId: lesson.id }),
+            readLessonVideoPosition(tx, owner.userId, lesson.id),
+          ])
+        const certificate = lesson.blocks.some((block) => block.kind === 'certificate')
           ? await readCertificateFact(tx, owner.userId, metadata.course.id)
           : null
         if (certificate) learningCertificateRecord(certificate, metadata.identity)
@@ -119,6 +118,7 @@ export class DrizzleLearningSectionFactsReader implements LearningSectionFactsRe
           },
           structure,
           lessonCompleted: completedAt !== null,
+          lessonState: { completedAt, positionSeconds },
           records,
           learning,
           quizzes,

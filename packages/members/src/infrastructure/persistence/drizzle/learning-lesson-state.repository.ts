@@ -1,11 +1,19 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import {
+  type LearningLessonPublication,
+  LearningLessonPublicationSchema,
+} from '../../../domain/learning/lesson-publication'
 import type {
   LearningLessonState,
   LearningLessonStateRepository,
 } from '../../../domain/ports/learning-lesson-state-repository.port'
 import type { Database } from './db'
-import { withLearningLessonRead, withLearningLessonWrite } from './learning-lesson-context'
+import {
+  assertLearningLessonPublication,
+  withLearningLessonRead,
+  withLearningLessonWrite,
+} from './learning-lesson-context'
 import {
   readLessonCompletion,
   readLessonVideoPosition,
@@ -26,13 +34,21 @@ export class DrizzleLearningLessonStateRepository implements LearningLessonState
     }))
   }
 
-  async complete(context: LearningStorageContext, lessonId: string): Promise<boolean> {
+  async complete(
+    context: LearningStorageContext,
+    lessonId: string,
+    publication: LearningLessonPublication,
+  ): Promise<boolean> {
+    const expected = LearningLessonPublicationSchema.parse(publication)
     return withLearningLessonWrite(
       this.db,
       context,
       lessonId,
       this.clock,
-      (tx, owner, at, course) => recordLessonCompletion(tx, owner.userId, lessonId, course.id, at),
+      async (tx, owner, at, course) => {
+        await assertLearningLessonPublication(tx, lessonId, course, expected)
+        return recordLessonCompletion(tx, owner.userId, lessonId, course.id, at)
+      },
     )
   }
 
@@ -40,7 +56,9 @@ export class DrizzleLearningLessonStateRepository implements LearningLessonState
     context: LearningStorageContext,
     lessonId: string,
     positionSeconds: number,
-  ): Promise<void> {
+    publication: LearningLessonPublication,
+  ): Promise<Date> {
+    const expected = LearningLessonPublicationSchema.parse(publication)
     if (
       !Number.isInteger(positionSeconds) ||
       positionSeconds < 0 ||
@@ -52,8 +70,11 @@ export class DrizzleLearningLessonStateRepository implements LearningLessonState
       context,
       lessonId,
       this.clock,
-      (tx, owner, at, course) =>
-        saveLessonVideoPosition(tx, owner.userId, lessonId, course.id, positionSeconds, at),
+      async (tx, owner, at, course) => {
+        await assertLearningLessonPublication(tx, lessonId, course, expected)
+        await saveLessonVideoPosition(tx, owner.userId, lessonId, course.id, positionSeconds, at)
+        return at
+      },
     )
   }
 }

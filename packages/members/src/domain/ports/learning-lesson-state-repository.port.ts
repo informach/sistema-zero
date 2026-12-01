@@ -1,4 +1,5 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { LearningLessonPublication } from '../learning/lesson-publication'
 
 export interface LearningLessonState {
   completedAt: Date | null
@@ -9,10 +10,15 @@ export interface LearningLessonState {
 export interface LearningLessonStateRepository {
   read(context: LearningStorageContext, lessonId: string): Promise<LearningLessonState>
   /** Returns true only for the first completion; retries preserve its timestamp. */
-  complete(context: LearningStorageContext, lessonId: string): Promise<boolean>
+  complete(
+    context: LearningStorageContext,
+    lessonId: string,
+    publication: LearningLessonPublication,
+  ): Promise<boolean>
   savePosition(
     context: LearningStorageContext,
     lessonId: string,
     positionSeconds: number,
-  ): Promise<void>
+    publication: LearningLessonPublication,
+  ): Promise<Date>
 }

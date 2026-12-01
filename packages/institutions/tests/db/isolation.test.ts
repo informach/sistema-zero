@@ -173,7 +173,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       migrationsTable: 'institutions_migrations',
     })
     staff = new DrizzleStaffInstitutionRepository(connection.db)
-  })
+  }, 30_000) // Fresh official migrations need their own setup budget, separate from test cases.
 
   afterAll(async () => {
     await connection?.close()
