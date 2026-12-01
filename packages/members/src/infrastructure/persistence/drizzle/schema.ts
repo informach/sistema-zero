@@ -2163,11 +2163,11 @@ export const learningConversationMessages = members.table(
       jsonb('help_context').$type<
         import('../../../domain/ports/teacher-thread-repository.port').TeacherHelpContext
       >(),
-    /** No learner-command receipt for imported/staff events; never adopted by the learner writer. */
-    request:
-      jsonb('request').$type<
-        import('../../../domain/conversations/learning-conversation').LearningConversationPost
-      >(),
+    /** Purpose-specific receipt; imports have NULL. Each writer checks role and the full command. */
+    request: jsonb('request').$type<
+      | import('../../../domain/conversations/learning-conversation').LearningConversationPost
+      | import('../../../domain/conversations/learning-conversation').StaffConversationReply
+    >(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [

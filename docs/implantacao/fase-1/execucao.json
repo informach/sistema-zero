@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "staff_learning_conversation_storage_prepared",
+          "sql": "160pass/0fail/753asserts; 8 new scenarios",
+          "gatewayAndLegacyHttp": "29pass/0fail/118asserts",
+          "authFixtureRegression": "5pass/0fail/29asserts; logger level fixed after CI46613978026",
+          "independentReview": "clean; no empty review round",
+          "scope": "Own current staff purpose, explicit storage subject/scope, real authorship and individual staff watermark, atomic nonce/sequence, terminality and bounded SQL. Shared pure message pagination. No DDL/consumer DI/routes; attendance/resource authorization, importer and full cutover remain mandatory. Does not close P1-02 or021001."
+        },
+        {
           "kind": "current_staff_conversation_authority_producer",
           "core": "2pass/0fail/12asserts",
           "sql": "190pass/0fail/894asserts",

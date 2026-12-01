@@ -2,6 +2,21 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: consumidor/armazenamento de equipe preparado, sem DI.**
+Gateway correlaciona conta/SID/finalidade e prazo do produtor7ac. Staff read/
+reply/markRead usa sessão própria e sujeito/vitrine/escopo explícitos, não Study.
+Target é seletor, não grant de atendimento. Canonical existente fornece origem;
+escrita trava contas ordenadas/perfil/quota/conversa e reconfere terminalidade.
+Autoria staff real, nonce/seq/workflow/watermark próprio atômicos; replay não lê
+novo recado, leitura infantil separada. Paginação pura compartilhada; requestJSON
+union TS semDDL. SQL160/753 (8novos), gateway/HTTP29/118, review independente limpo.
+7acSQL7GitHub46613977406 e interfaces46613977421 aprovados; tipos-identidade
+46613978026 falhou só fixture Auth level silent inválido, corrigidoerror; foco
+Auth5/29 passou. Tipos demais aguardam status final. Globalcf6: todos13checks
+de código aprovados, deploy-staging rodando; usa instalador anterior ao3c, não
+presumir rollout/READY. Próximo: importador/jobs, consumidores/efeitos, licença,
+V2/UX/corte. SemDI/rota pública ou fechamentoP102/021001. Preservar WIP local.
+
 **P1-02 ativa: produtor de autorização atual da equipe registrado.**
 Auth privado staff-conversation-authority tem DI/token obrigatório/no-store,
 recusa Bearer/x-auth-*. Consulta SID regular próprio e papel/version reais com

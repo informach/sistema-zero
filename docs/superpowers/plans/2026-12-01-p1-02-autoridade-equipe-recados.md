@@ -55,18 +55,21 @@ Registrar no servidor e composition-root; acrescentar o código de erro 503.
 - [x] Provar endpoint privado com o repositório real; sem token/Bearer/x-auth-*
   recusados antes de usar a identidade do corpo. Conferir SQL e HTTP existentes.
 - [x] Fazer revisão independente, corrigir achados e registrar evidências.
-- [ ] Publicar somente o delta revisado sobre a staging atualizada.
+- [x] Publicar somente o delta revisado sobre a staging atualizada:7ac2fe3ec.
 
 ## 2. Consumidor e operação de conversa no Members
 
-- [ ] Gateway privado correlaciona exatamente pedido/decisão; falha, resposta
+- [x] Gateway privado correlaciona exatamente pedido/decisão; falha, resposta
   trocada ou prazo vencido recusam. Sem autorização em cache ou renovação durante SQL.
-- [ ] Porta própria de equipe recebe a prova e o destino de atendimento validado
-  pelo servidor; não aceita contexto de estudo como autorização da equipe.
-- [ ] Ler/responder/marcar leitura com autoria real, sequência/nonce e watermark
+- [x] Porta de armazenamento própria recebe a prova e um seletor explícito de
+  sujeito/vitrine/escopo; não aceita contexto de estudo como autorização da equipe.
+- [ ] Compor com autorização real do destino de atendimento no servidor antes
+  da DI/rota pública. O seletor de armazenamento não fornece essa permissão.
+- [x] Ler/responder/marcar leitura com autoria real, sequência/nonce e watermark
   da equipe separados do aluno; perfil terminal e migração incompleta recusam.
-- [ ] Testar trocas de sujeito/vitrine/escopo, equipe revogada, concorrência e
-  expiração com rollback. Revisar antes de integrar os demais consumidores.
+- [x] Testar trocas de sujeito/vitrine/escopo, ator cercado, concorrência e
+  expiração com rollback; gateway recusa respostas inválidas. Review limpo,
+  SQL160/753, gateway/HTTP29/118. Revogação real comprovada no produtor Auth.
 
 ## 3. Corte completo
 

@@ -119,6 +119,52 @@ async function findOwned(
   return row
 }
 
+/** Caller has already qualified the conversation, lifecycle and current purpose. */
+export async function readLearningConversationMessagePage(
+  tx: Transaction,
+  id: string,
+  before?: LearningConversationCursor,
+) {
+  const rows = await tx
+    .select({
+      id: messages.id,
+      conversationId: messages.conversationId,
+      sequence: messages.sequence,
+      authorRole: messages.authorRole,
+      authorId: messages.authorId,
+      authorName: messages.authorName,
+      body: messages.body,
+      spoken: messages.spoken,
+      helpContext: messages.helpContext,
+      createdAt: messages.createdAt,
+    })
+    .from(messages)
+    .where(
+      and(
+        eq(messages.conversationId, id),
+        before ? lt(messages.sequence, before.sequence) : undefined,
+      ),
+    )
+    .orderBy(desc(messages.sequence))
+    .limit(51)
+  const page = rows.slice(0, 50),
+    oldest = page[page.length - 1]
+  return {
+    messages: page.reverse().map((message) => ({
+      id: message.id,
+      threadId: message.conversationId,
+      authorRole: message.authorRole,
+      authorId: message.authorId,
+      authorName: message.authorName,
+      body: message.body,
+      spoken: message.spoken,
+      helpContext: message.helpContext,
+      createdAt: message.createdAt,
+    })),
+    nextCursor: rows.length > 50 && oldest ? { sequence: oldest.sequence } : null,
+  }
+}
+
 /** Canonical learner storage only. Access/routing decisions and staff/job purposes are separate. */
 export class DrizzleLearningConversationRepository implements LearningConversationRepository {
   constructor(
@@ -346,44 +392,9 @@ export class DrizzleLearningConversationRepository implements LearningConversati
           ),
         )
         .limit(1)
-      const rows = await tx
-        .select({
-          id: messages.id,
-          conversationId: messages.conversationId,
-          sequence: messages.sequence,
-          authorRole: messages.authorRole,
-          authorId: messages.authorId,
-          authorName: messages.authorName,
-          body: messages.body,
-          spoken: messages.spoken,
-          helpContext: messages.helpContext,
-          createdAt: messages.createdAt,
-        })
-        .from(messages)
-        .where(
-          and(
-            eq(messages.conversationId, id),
-            before ? lt(messages.sequence, before.sequence) : undefined,
-          ),
-        )
-        .orderBy(desc(messages.sequence))
-        .limit(51)
-      const page = rows.slice(0, 50),
-        oldest = page[page.length - 1]
       return {
         conversation: toView(row, Boolean(unread)),
-        messages: page.reverse().map((message) => ({
-          id: message.id,
-          threadId: message.conversationId,
-          authorRole: message.authorRole,
-          authorId: message.authorId,
-          authorName: message.authorName,
-          body: message.body,
-          spoken: message.spoken,
-          helpContext: message.helpContext,
-          createdAt: message.createdAt,
-        })),
-        nextCursor: rows.length > 50 && oldest ? { sequence: oldest.sequence } : null,
+        ...(await readLearningConversationMessagePage(tx, id, before)),
       }
     })
   }
@@ -413,4 +424,10 @@ export class DrizzleLearningConversationRepository implements LearningConversati
         .where(eq(conversations.id, id))
     })
   }
+}
+
+export {
+  assertNoUnclassifiedHistory as assertNoUnclassifiedConversationHistory,
+  findOwned as findOwnedLearningConversation,
+  toView as toLearningConversationView,
 }

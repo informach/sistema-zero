@@ -1,4 +1,5 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { LearningSubjectSchema } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 
 /** Presentation/operational scope, never an authorization or a substitute subject ID. */
@@ -11,6 +12,21 @@ export const LearningConversationScopeSchema = z.strictObject({
     .regex(/^[a-z0-9][a-z0-9:._/-]*$/),
 })
 export type LearningConversationScope = z.infer<typeof LearningConversationScopeSchema>
+
+/** Server-selected storage target, not an attendance/access decision. */
+export const StaffConversationTargetSchema = z.strictObject({
+  subject: LearningSubjectSchema,
+  scope: LearningConversationScopeSchema,
+})
+export type StaffConversationTarget = z.infer<typeof StaffConversationTargetSchema>
+
+export const StaffConversationReplySchema = z.strictObject({
+  id: IdentityUuidSchema,
+  conversationId: IdentityUuidSchema,
+  body: z.string().trim().min(1).max(8000),
+  authorName: z.string().max(200).nullable(),
+})
+export type StaffConversationReply = z.infer<typeof StaffConversationReplySchema>
 
 const contextTarget = z
   .strictObject({

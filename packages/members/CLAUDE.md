@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: armazenamento de conversas da equipe preparado (01/12/2026, sem DI)
+
+StaffConversationRepository tem read/reply/markRead por prova atual Auth própria,
+sem StudySID. Target seleciona sujeito/vitrine/escopo; NÃO é grant de atendimento.
+Identidade infantil vem de canonicalLearnerProfiles, sem materialização; escrita
+trava contas ordenadas/perfil/quota/conversa e reconfere terminalidade/origem.
+Autor teacher é conta staff real, não criança/guardião. Mensagem/seq/workflow/
+watermark staff atômicos, nonce integral; replay não lê mensagem nova do aluno.
+Watermark infantil não muda com leitura/resposta staff. Helper puro de paginação
+compartilhado com learner; JSON request tem union TS de comandos, sem DDL.
+Gateway privado correlaciona SID/conta/finalidade/prazo; SQL160/753, gateway/HTTP
+29/118, review independente limpo. Sem DI/rotas; roteamento real/importador/jobs/
+V2/UX/cutover continuam pendentes. P102/021001 abertos.
+
 ## P1-02: progresso do responsável preparado (01/12/2026, sem DI)
 
 GetGuardianCourseProgressService usa autorização Auth read_progress real existente
