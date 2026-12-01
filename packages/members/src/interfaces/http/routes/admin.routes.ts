@@ -522,7 +522,10 @@ export function adminRoutes(deps: AdminRoutesDeps) {
                 : body.mode === 'all_kids_courses'
                   ? { mode: 'all_kids_courses', userId: body.userId, expiresAt }
                   : { mode: 'all_courses', userId: body.userId, expiresAt }
-          const result = await deps.grantManual.execute(cmd)
+          const result = await deps.grantManual.execute(cmd, {
+            kind: 'admin',
+            actorId: resolveUserId(headers),
+          })
           // Comunidade: avisa o hub p/ liberar espaços gated na hora (best-effort).
           await deps.hub.notifyAccessChanged(body.userId, 'grant')
           set.status = 201

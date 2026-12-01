@@ -11,7 +11,11 @@ const C = '33333333-3333-3333-3333-333333333333'
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
-const adminHeaders = { 'x-auth-user-role': 'admin', 'x-auth-user-status': 'active' }
+const adminHeaders = {
+  'x-auth-user-role': 'admin',
+  'x-auth-user-status': 'active',
+  'x-auth-user-id': C,
+}
 
 const get = (app: App, path: string, headers: Record<string, string> = {}) =>
   app.handle(new Request(`http://localhost${path}`, { headers }))
@@ -25,7 +29,7 @@ const send = (
   app.handle(
     new Request(`http://localhost${path}`, {
       method,
-      headers: { 'content-type': 'application/json', ...headers },
+      headers: { 'content-type': 'application/json', 'x-auth-user-id': C, ...headers },
       body: JSON.stringify(body),
     }),
   )

@@ -1,4 +1,4 @@
-import { eq, inArray, lt } from 'drizzle-orm'
+import { and, eq, inArray, lt, ne } from 'drizzle-orm'
 import type { ProcessedWebhookRepository } from '../../../domain/ports/processed-webhook-repository.port'
 import type { Database } from './db'
 import { processedWebhooks } from './schema'
@@ -26,7 +26,10 @@ export class DrizzleProcessedWebhookRepository implements ProcessedWebhookReposi
    * Retenção: apaga registros de dedupe anteriores a `before` (chamado pelo ciclo
    * de retenção — NÃO no caminho quente). Seguro: a janela de tolerância do HMAC
    * é de minutos; reprocessar uma entrega muito antiga seria idempotente de
-   * qualquer forma (chave da matrícula). Apaga em LOTES (subquery com LIMIT sobre
+   * qualquer forma (chave da matrícula). As entregas nativas de grant-manual permanecem:
+   * sua composição foi aceita uma vez e um replay não pode consultar outro catálogo e
+   * acrescentar itens. O marcador faz parte do mesmo commit dos recibos originais.
+   * Apaga em LOTES (subquery com LIMIT sobre
    * o índice de `processed_at`) — um DELETE único da tabela inteira estouraria o
    * `statement_timeout` de 30s no primeiro ciclo grande e seguraria locks no
    * banco COMPARTILHADO do monorepo. Conta via `count` do driver (sem RETURNING
@@ -38,7 +41,12 @@ export class DrizzleProcessedWebhookRepository implements ProcessedWebhookReposi
       const batch = this.db
         .select({ id: processedWebhooks.deliveryId })
         .from(processedWebhooks)
-        .where(lt(processedWebhooks.processedAt, before))
+        .where(
+          and(
+            lt(processedWebhooks.processedAt, before),
+            ne(processedWebhooks.eventName, 'grant-manual.independent'),
+          ),
+        )
         .limit(batchSize)
       const result = await this.db
         .delete(processedWebhooks)

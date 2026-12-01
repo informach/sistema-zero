@@ -23,7 +23,7 @@ const send = (app: App, path: string, method: string, body: unknown) =>
   app.handle(
     new Request(`http://localhost${path}`, {
       method,
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', ...authHeaders() },
       body: JSON.stringify(body),
     }),
   )

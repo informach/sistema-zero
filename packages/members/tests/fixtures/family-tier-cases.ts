@@ -184,7 +184,11 @@ type Step = (ctx: {
     offerRef: string,
     how?: { subscription?: { intervalMonths: number }; accessPolicy?: PurchasedAccessPolicy },
   ) => Promise<void>
-  manual: GrantManualEntitlementService
+  manual: {
+    execute(
+      cmd: Parameters<GrantManualEntitlementService['execute']>[0],
+    ): ReturnType<GrantManualEntitlementService['execute']>
+  }
   entitlements: InMemoryEntitlementRepository
 }) => Promise<unknown>
 
@@ -688,14 +692,23 @@ export async function buildFamilyTierCases(): Promise<FamilyTierCase[]> {
       newId: () => randomUUID(),
       logger: silentLogger,
     })
-    const manual = new GrantManualEntitlementService({
+    const manualService = new GrantManualEntitlementService({
       catalog,
       courses,
       entitlements,
+      grantWriter: {
+        commit: async ({ items }) =>
+          (await entitlements.saveMany([...items])) ? 'committed' : 'conflict',
+      },
       newId: () => randomUUID(),
       clock: () => GRANTED_AT,
       logger: silentLogger,
     })
+    const adminActorId = randomUUID(),
+      manual = {
+        execute: (cmd: Parameters<GrantManualEntitlementService['execute']>[0]) =>
+          manualService.execute(cmd, { kind: 'admin', actorId: adminActorId }),
+      }
     const accountId = randomUUID()
     const buy: Parameters<Step>[0]['buy'] = async (offerRef, how = {}) => {
       const result = await grant.execute({

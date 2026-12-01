@@ -21,7 +21,11 @@ beforeAll(async () => {
   const [prefix] = await rig.db.sql`select count(*)::int as count from drizzle.members_migrations`
   // Other files may have applied the complete shared history first. Both starting states are valid.
   expect([181, REVIEWED_MEMBERS_MIGRATION_COUNT]).toContain(prefix!.count)
-  await Promise.all([applyMembersHistory(rig.db.sql), applyMembersHistory(observed)])
+  const replays = await Promise.allSettled([
+    applyMembersHistory(rig.db.sql),
+    applyMembersHistory(observed),
+  ])
+  for (const replay of replays) if (replay.status === 'rejected') throw replay.reason
 }, 60_000)
 
 afterAll(async () => {

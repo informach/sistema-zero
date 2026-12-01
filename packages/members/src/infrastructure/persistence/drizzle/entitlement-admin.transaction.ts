@@ -19,6 +19,8 @@ import { DrizzleEntitlementRepository } from './entitlement.repository'
 import { entitlementAdminActions } from './entitlement-admin-schema'
 import { reactToFinancialEntitlementAdmin } from './financial-entitlement-admin-reaction'
 import { invalidateHostingPoliciesAfterAdmin } from './hosting-policy-invalidation'
+import { DrizzleIndependentEntitlementAccessStore } from './independent-entitlement-access.store'
+import { independentEntitlementGrants } from './independent-entitlement-schema'
 import { entitlements } from './schema'
 
 /** Explicit admin intent and its exact local mutation. No network or fabricated financial source. */
@@ -132,6 +134,18 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
       }
       const payloadHash = hashEntitlementAdminAction(record)
       await tx.insert(entitlementAdminActions).values({ ...record, payloadHash })
+      if (after.sourceKind === 'manual') {
+        const [original] = await tx
+          .select({ id: independentEntitlementGrants.entitlementId })
+          .from(independentEntitlementGrants)
+          .where(eq(independentEntitlementGrants.entitlementId, after.id))
+          .limit(1)
+        if (original)
+          await new DrizzleIndependentEntitlementAccessStore(tx, after.userId).reconcile(
+            [after.id],
+            now,
+          )
+      }
       const hostingAccountId = await reactToFinancialEntitlementAdmin(
         tx,
         after,

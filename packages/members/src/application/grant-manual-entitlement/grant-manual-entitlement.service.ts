@@ -16,6 +16,10 @@ import {
 } from '../../domain/entitlement/entitlement-snapshot'
 import type { AccessType } from '../../domain/entitlement/fulfillment'
 import {
+  captureIndependentEntitlementGrantOrigin,
+  type IndependentEntitlementGrantOrigin,
+} from '../../domain/entitlement/independent-entitlement-grant'
+import {
   createMuralVisitorSnapshot,
   MURAL_GIFT_ACCESS,
   MURAL_VISITOR_PRODUCT_ID,
@@ -25,6 +29,7 @@ import {
 import type { CatalogGateway } from '../../domain/ports/catalog-gateway.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
+import type { IndependentEntitlementGrantWriter } from '../../domain/ports/independent-entitlement-grant.port'
 import {
   computeFixedExpiry,
   fixedTermMuralVisitorAudience,
@@ -107,12 +112,14 @@ const MURAL_TRIAL_MAX_MS = 7 * 86_400_000
 
 export interface GrantManualResult {
   granted: AdminEntitlementView[]
+  deduped?: true
 }
 
 export interface GrantManualDeps {
   catalog: CatalogGateway
   courses: CourseRepository
   entitlements: EntitlementRepository
+  grantWriter: IndependentEntitlementGrantWriter
   newId: () => string
   clock: () => Date
   logger?: Logger
@@ -167,9 +174,29 @@ export class GrantManualEntitlementService {
       : { available: false, title: null, learner: null }
   }
 
-  async execute(cmd: GrantManualCommand): Promise<GrantManualResult> {
+  async execute(
+    cmd: GrantManualCommand,
+    origin: IndependentEntitlementGrantOrigin,
+  ): Promise<GrantManualResult> {
+    cmd = structuredClone(cmd)
+    origin = captureIndependentEntitlementGrantOrigin(origin)
     const now = this.deps.clock()
     const expiresAt = cmd.mode === 'mural_visitor' ? null : (cmd.expiresAt ?? null)
+    const grants = await this.prepare(cmd, now, expiresAt)
+    const result = await this.grantMany(cmd.userId, grants, origin)
+    this.deps.logger?.info(`grant.manual.${cmd.mode}`, {
+      userId: cmd.userId,
+      granted: result.granted.length,
+      deduped: result.deduped ?? false,
+    })
+    return result
+  }
+
+  private async prepare(
+    cmd: GrantManualCommand,
+    now: Date,
+    expiresAt: Date | null,
+  ): Promise<GrantOneInput[]> {
     switch (cmd.mode) {
       case 'offer':
         return this.grantByOffer(cmd.userId, cmd.offerRef, expiresAt, now, cmd.sourceId, cmd)
@@ -203,7 +230,7 @@ export class GrantManualEntitlementService {
       Extract<GrantManualCommand, { mode: 'offer' }>,
       'useOfferAccessPolicy' | 'anchorAt' | 'audience' | 'accessPolicy'
     >,
-  ): Promise<GrantManualResult> {
+  ): Promise<GrantOneInput[]> {
     const offer = await this.deps.catalog.resolveOfferEntitlements(offerRef)
     if (!offer) throw new OfferNotFoundError()
     // Oferta sem nenhum item resolvível (drift de contrato no catálogo) — o admin
@@ -243,7 +270,6 @@ export class GrantManualEntitlementService {
       visitorAudience = fixedTermMuralVisitorAudience(offer, accessPolicy)
     }
 
-    const granted: AdminEntitlementView[] = []
     const grants: GrantOneInput[] = []
     for (const item of offer.items) {
       const snapshot: EntitlementSnapshot = {
@@ -290,9 +316,7 @@ export class GrantManualEntitlementService {
         sourceId,
       })
     }
-    granted.push(...(await this.grantMany(grants)))
-    this.deps.logger?.info('grant.manual.offer', { userId, offerRef, granted: granted.length })
-    return { granted }
+    return grants
   }
 
   private async grantByCourse(
@@ -302,7 +326,7 @@ export class GrantManualEntitlementService {
     now: Date,
     sourceId?: string,
     requirePublishedAudience?: MuralAudience,
-  ): Promise<GrantManualResult> {
+  ): Promise<GrantOneInput[]> {
     const course = await this.deps.courses.findCourseBySlug(courseRef)
     if (
       !course ||
@@ -333,20 +357,20 @@ export class GrantManualEntitlementService {
       // Só o presente S2S grava o público: o snapshot é imutável e sobrevive a mudanças no curso.
       ...(requirePublishedAudience ? { giftAudience: requirePublishedAudience } : {}),
     }
-    const view = await this.grantOne({
-      userId,
-      productId: course.id,
-      productKind: 'course',
-      accessType: 'course',
-      courseRef: course.slug,
-      offerId: null,
-      snapshot,
-      expiresAt,
-      now,
-      sourceId,
-    })
-    this.deps.logger?.info('grant.manual.course', { userId, courseRef })
-    return { granted: [view] }
+    return [
+      {
+        userId,
+        productId: course.id,
+        productKind: 'course',
+        accessType: 'course',
+        courseRef: course.slug,
+        offerId: null,
+        snapshot,
+        expiresAt,
+        now,
+        sourceId,
+      },
+    ]
   }
 
   private async grantAllCourses(
@@ -354,7 +378,7 @@ export class GrantManualEntitlementService {
     expiresAt: Date | null,
     now: Date,
     sourceId?: string,
-  ): Promise<GrantManualResult> {
+  ): Promise<GrantOneInput[]> {
     // Chave-mestra de cortesia: snapshot sintético, sem oferta nem curso específico.
     const snapshot: EntitlementSnapshot = {
       offerId: '',
@@ -368,20 +392,20 @@ export class GrantManualEntitlementService {
       fulfillment: { accessType: 'all_courses' },
       resolvedAt: now.toISOString(),
     }
-    const view = await this.grantOne({
-      userId,
-      productId: MANUAL_ALL_COURSES_PRODUCT_ID,
-      productKind: 'course',
-      accessType: 'all_courses',
-      courseRef: null,
-      offerId: null,
-      snapshot,
-      expiresAt,
-      now,
-      sourceId,
-    })
-    this.deps.logger?.info('grant.manual.all_courses', { userId })
-    return { granted: [view] }
+    return [
+      {
+        userId,
+        productId: MANUAL_ALL_COURSES_PRODUCT_ID,
+        productKind: 'course',
+        accessType: 'all_courses',
+        courseRef: null,
+        offerId: null,
+        snapshot,
+        expiresAt,
+        now,
+        sourceId,
+      },
+    ]
   }
 
   private async grantAllKidsCourses(
@@ -389,7 +413,7 @@ export class GrantManualEntitlementService {
     expiresAt: Date | null,
     now: Date,
     sourceId?: string,
-  ): Promise<GrantManualResult> {
+  ): Promise<GrantOneInput[]> {
     // Chave-mestra KIDS de cortesia: cobre todos os cursos kids (atuais e futuros).
     const snapshot: EntitlementSnapshot = {
       offerId: '',
@@ -403,48 +427,48 @@ export class GrantManualEntitlementService {
       fulfillment: { accessType: 'all_kids_courses' },
       resolvedAt: now.toISOString(),
     }
-    const view = await this.grantOne({
-      userId,
-      productId: MANUAL_ALL_KIDS_COURSES_PRODUCT_ID,
-      productKind: 'course',
-      accessType: 'all_kids_courses',
-      courseRef: null,
-      offerId: null,
-      snapshot,
-      expiresAt,
-      now,
-      sourceId,
-    })
-    this.deps.logger?.info('grant.manual.all_kids_courses', { userId })
-    return { granted: [view] }
+    return [
+      {
+        userId,
+        productId: MANUAL_ALL_KIDS_COURSES_PRODUCT_ID,
+        productKind: 'course',
+        accessType: 'all_kids_courses',
+        courseRef: null,
+        offerId: null,
+        snapshot,
+        expiresAt,
+        now,
+        sourceId,
+      },
+    ]
   }
 
   private async grantMuralVisitor(
     userId: string,
     now: Date,
     sourceId: string,
-  ): Promise<GrantManualResult> {
+  ): Promise<GrantOneInput[]> {
     const snapshot = createMuralVisitorSnapshot('', '', now)
-    const view = await this.grantOne({
-      userId,
-      productId: MURAL_VISITOR_PRODUCT_ID,
-      productKind: 'community',
-      accessType: 'community',
-      courseRef: MURAL_VISITOR_REF,
-      offerId: null,
-      snapshot,
-      expiresAt: null,
-      now,
-      sourceId,
-    })
-    this.deps.logger?.info('grant.manual.mural_visitor', { userId })
-    return { granted: [view] }
+    return [
+      {
+        userId,
+        productId: MURAL_VISITOR_PRODUCT_ID,
+        productKind: 'community',
+        accessType: 'community',
+        courseRef: MURAL_VISITOR_REF,
+        offerId: null,
+        snapshot,
+        expiresAt: null,
+        now,
+        sourceId,
+      },
+    ]
   }
 
   private async grantMuralTrial(
     cmd: Extract<GrantManualCommand, { mode: 'mural_trial' }>,
     now: Date,
-  ): Promise<GrantManualResult> {
+  ): Promise<GrantOneInput[]> {
     // O prazo é o do curso já concedido por ESTE resgate, nunca sete dias a partir do retry.
     // Adulto e Kids têm as MESMAS guardas; muda só o público exigido do curso e as chaves do Mural.
     const audience = cmd.audience ?? 'kids'
@@ -493,7 +517,7 @@ export class GrantManualEntitlementService {
       now,
       sourceId: cmd.sourceId,
     }
-    const granted = await this.grantMany([
+    return [
       {
         ...common,
         productId: mural.trialProductId,
@@ -508,24 +532,13 @@ export class GrantManualEntitlementService {
         snapshot: visitorSnapshot,
         expiresAt: null,
       },
-    ])
-    this.deps.logger?.info('grant.manual.mural_trial', {
-      userId: cmd.userId,
-      courseRef: cmd.courseRef,
-      audience,
-    })
-    return { granted }
+    ]
   }
-
-  private async grantOne(p: GrantOneInput): Promise<AdminEntitlementView> {
-    const [view] = await this.grantMany([p])
-    if (!view) {
-      throw new EntitlementConflictError('Não foi possível conceder a matrícula manual')
-    }
-    return view
-  }
-
-  private async grantMany(grants: GrantOneInput[]): Promise<AdminEntitlementView[]> {
+  private async grantMany(
+    accountId: string,
+    grants: GrantOneInput[],
+    origin: IndependentEntitlementGrantOrigin,
+  ): Promise<GrantManualResult> {
     for (let attempt = 0; attempt < MANUAL_SAVE_MAX_ATTEMPTS; attempt++) {
       const views: AdminEntitlementView[] = []
       const pending: EntitlementAggregate[] = []
@@ -546,11 +559,12 @@ export class GrantManualEntitlementService {
         views.push(toAdminEntitlementView(entitlement))
       }
 
-      if (pending.length === 0) return views
-      if (await this.deps.entitlements.saveMany(pending)) return views
+      const outcome = await this.deps.grantWriter.commit({ accountId, items: pending, origin })
+      if (outcome === 'duplicate-delivery') return { granted: [], deduped: true }
+      if (outcome === 'committed') return { granted: views }
 
       // Corrida com outro grant manual: nenhum item do lote ficou persistido
-      // (`saveMany` é transacional), então recarrega e tenta classificar de novo
+      // (`commit` é transacional), então recarrega e tenta classificar de novo
       // como idempotente ativo ou conflito real.
       this.deps.logger?.warn('grant.manual.save_conflict', {
         attempt,

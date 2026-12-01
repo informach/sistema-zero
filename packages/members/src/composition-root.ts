@@ -217,6 +217,7 @@ import {
   DrizzleHelpCollectionRepository,
   DrizzleHelpTutorialRepository,
 } from './infrastructure/persistence/drizzle/help.repository'
+import { DrizzleIndependentEntitlementGrantWriter } from './infrastructure/persistence/drizzle/independent-entitlement-grant.transaction'
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
@@ -1331,6 +1332,7 @@ export async function createApplication(env: Env): Promise<Application> {
     catalog,
     courses,
     entitlements,
+    grantWriter: new DrizzleIndependentEntitlementGrantWriter(db, clock),
     newId: () => randomUUID(),
     clock,
     logger,

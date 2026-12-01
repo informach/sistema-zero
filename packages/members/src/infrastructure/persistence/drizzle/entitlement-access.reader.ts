@@ -24,7 +24,14 @@ const METADATA_BYTES = 4 * 1024 * 1024,
 const rowSchema = z
   .strictObject({
     entitlement_id: IdentityUuidSchema,
-    classification: z.enum(['missing', 'invalid', 'terminal', 'unregistered', 'financial']),
+    classification: z.enum([
+      'missing',
+      'invalid',
+      'terminal',
+      'unregistered',
+      'financial',
+      'independent',
+    ]),
     licensed_hash: hash,
     licensed_status: status,
     licensed_current: z.boolean(),
@@ -45,13 +52,23 @@ const rowSchema = z
           (row.manual_status === 'resolved' && row.manual_hash === null) ||
           (row.manual_status === 'none' && row.manual_hash !== null) ||
           (row.manual_current && row.manual_status !== 'none' && row.manual_hash === null)
-        : row.licensed_current ||
-          row.manual_current ||
-          row.licensed_hash !== null ||
-          row.manual_hash !== null ||
-          row.licensed_status !== 'none' ||
-          row.manual_status !== 'none' ||
-          row.reason === null
+        : row.classification === 'independent'
+          ? row.licensed_status !== 'none' ||
+            row.licensed_hash !== null ||
+            !row.licensed_current ||
+            row.manual_status === 'none' ||
+            (row.manual_current && row.manual_hash === null) ||
+            (!row.manual_current && row.manual_hash !== null) ||
+            (row.manual_status === 'resolved' &&
+              (!row.manual_current || row.manual_hash === null)) ||
+            (row.manual_status === 'review' && row.reason === null)
+          : row.licensed_current ||
+            row.manual_current ||
+            row.licensed_hash !== null ||
+            row.manual_hash !== null ||
+            row.licensed_status !== 'none' ||
+            row.manual_status !== 'none' ||
+            row.reason === null
     if (invalid) ctx.addIssue({ code: 'custom', message: 'Prova de acesso inconsistente.' })
   })
 
@@ -59,9 +76,16 @@ export type StoredEntitlementAccessProof = Readonly<z.infer<typeof rowSchema>>
 
 const windowSchema = z
   .strictObject({
-    classification: z.enum(['missing', 'invalid', 'terminal', 'unregistered', 'financial']),
+    classification: z.enum([
+      'missing',
+      'invalid',
+      'terminal',
+      'unregistered',
+      'financial',
+      'independent',
+    ]),
     status: z.enum(['active', 'inactive', 'review']),
-    authority: z.enum(['licensed', 'manual', 'licensed-and-manual']).nullable(),
+    authority: z.enum(['licensed', 'manual', 'licensed-and-manual', 'independent']).nullable(),
     starts_at: z.iso.datetime({ offset: true }).max(40).nullable(),
     ends_at: z.iso.datetime({ offset: true }).max(40).nullable(),
     reason: z
@@ -73,7 +97,8 @@ const windowSchema = z
     const active = value.status === 'active'
     if (
       active
-        ? value.classification !== 'financial' ||
+        ? !['financial', 'independent'].includes(value.classification) ||
+          (value.classification === 'independent') !== (value.authority === 'independent') ||
           value.authority === null ||
           value.starts_at === null ||
           value.reason !== null
@@ -83,7 +108,8 @@ const windowSchema = z
           value.reason === null ||
           (['missing', 'terminal'].includes(value.classification)
             ? value.status !== 'inactive'
-            : value.classification !== 'financial' && value.status !== 'review')
+            : !['financial', 'independent'].includes(value.classification) &&
+              value.status !== 'review')
     )
       ctx.addIssue({ code: 'custom', message: 'Janela de acesso inconsistente.' })
   })
@@ -171,7 +197,7 @@ export class DrizzleEntitlementAccessReader implements EntitlementAccessReadPort
     const values = ids.map((id) => sql`(${id}::uuid)`),
       rows = await this.db.execute(sql`with requested(id) as (values ${sql.join(values, sql`,`)})
         select requested.id::text as entitlement_id, p.* from requested
-        cross join lateral members.inspect_entitlement_access_projection(${this.accountId}::uuid,requested.id,${at.toISOString()}::timestamptz) p`),
+        cross join lateral members.inspect_entitlement_access_authority(${this.accountId}::uuid,requested.id,${at.toISOString()}::timestamptz) p`),
       result = new Map<string, StoredEntitlementAccessProof>()
     let bytes = 0
     if (rows.length !== ids.length) throw new EntitlementAccessUnavailableError()

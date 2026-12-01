@@ -178,6 +178,8 @@ export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 export function buildApp(
   opts: {
     grant?: GrantEntitlementService
+    webhookProcessed?: import('../src/domain/ports/processed-webhook-repository.port').ProcessedWebhookRepository
+    grantManual?: GrantManualEntitlementService
     financialGrant?: Pick<
       import('../src/application/grant-entitlement/receive-financial-purchase.service').ReceiveFinancialPurchaseService,
       'execute'
@@ -914,16 +916,22 @@ export function buildApp(
       grant,
       internalToken: opts.internalToken,
       financialGrant: opts.financialGrant,
-      grantManual: new GrantManualEntitlementService({
-        catalog,
-        courses,
-        entitlements,
-        newId: () => randomUUID(),
-        clock,
-        logger: silentLogger,
-      }),
+      grantManual:
+        opts.grantManual ??
+        new GrantManualEntitlementService({
+          catalog,
+          courses,
+          entitlements,
+          grantWriter: {
+            commit: async ({ items }) =>
+              (await entitlements.saveMany([...items])) ? 'committed' : 'conflict',
+          },
+          newId: () => randomUUID(),
+          clock,
+          logger: silentLogger,
+        }),
       revoke,
-      processed,
+      processed: opts.webhookProcessed ?? processed,
       hub,
       award: awardGamification,
       teacherThreads,
@@ -967,14 +975,20 @@ export function buildApp(
       ranking,
       analytics: new GetCourseAnalyticsService(new InMemoryAnalyticsRepository(courses, progress)),
       aiUsageStats: new GetAiUsageStatsService(aiUsage, clock),
-      grantManual: new GrantManualEntitlementService({
-        catalog,
-        courses,
-        entitlements,
-        newId: () => randomUUID(),
-        clock,
-        logger: silentLogger,
-      }),
+      grantManual:
+        opts.grantManual ??
+        new GrantManualEntitlementService({
+          catalog,
+          courses,
+          entitlements,
+          grantWriter: {
+            commit: async ({ items }) =>
+              (await entitlements.saveMany([...items])) ? 'committed' : 'conflict',
+          },
+          newId: () => randomUUID(),
+          clock,
+          logger: silentLogger,
+        }),
       manageEntitlement:
         opts.manageEntitlement ??
         new ManageEntitlementService(new FakeEntitlementAdminUnitOfWork(entitlements, clock)),

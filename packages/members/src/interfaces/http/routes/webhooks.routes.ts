@@ -245,7 +245,9 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
                       userId: body.userId,
                       sourceId: body.sourceId,
                     },
+            { kind: 'internal-command', deliveryId },
           )
+          if (result.deduped) return { ok: true, deduped: true }
           if (deliveryId) await deps.processed.markProcessed(deliveryId, 'grant-manual')
           await deps.hub.notifyAccessChanged(body.userId, 'grant')
           return { ok: true, granted: result.granted.length }

@@ -12,6 +12,10 @@ import { entitlementAdminActions } from './entitlement-admin-schema'
 import { financialSourceRefreshClaims } from './financial-refresh-schema'
 import { financialEntitlementSourceHeads } from './financial-source-schema'
 import { studioHostingSourceHeads, studioHostingSourceSnapshots } from './hosting-source-schema'
+import {
+  independentEntitlementAccessHeads,
+  independentEntitlementGrants,
+} from './independent-entitlement-schema'
 import { purchaseFulfillmentContracts } from './purchase-contract-schema'
 
 export {
@@ -27,6 +31,10 @@ export { entitlementAdminActions } from './entitlement-admin-schema'
 export { financialSourceRefreshClaims } from './financial-refresh-schema'
 export { financialEntitlementSourceHeads } from './financial-source-schema'
 export { studioHostingSourceHeads, studioHostingSourceSnapshots } from './hosting-source-schema'
+export {
+  independentEntitlementAccessHeads,
+  independentEntitlementGrants,
+} from './independent-entitlement-schema'
 export { purchaseFulfillmentContracts } from './purchase-contract-schema'
 
 import type { CourseLearner } from '@sistemazero/core/course/learner'
@@ -4084,6 +4092,8 @@ export const cenarioPerfisPublicados = members.table(
 )
 
 export const schema = {
+  independentEntitlementGrants,
+  independentEntitlementAccessHeads,
   entitlementAccessReconciliations,
   entitlementAccessHeads,
   entitlementAccessSnapshots,
