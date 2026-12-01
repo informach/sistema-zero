@@ -282,7 +282,9 @@ describe('casa canônica Members', () => {
     })
     const twice = structuredClone(initial)
     twice.house.instances.push(trophy('t-1', 'quarto', 1), trophy('t-2', 'quarto', 2))
-    await expect(service.save('pessoa', 'conta', 'kids', twice)).rejects.toThrow(/Cada troféu entra uma vez/)
+    await expect(service.save('pessoa', 'conta', 'kids', twice)).rejects.toThrow(
+      /Cada troféu entra uma vez/,
+    )
     initial.house.instances.push(trophy('t-sala', 'sala', 0))
     const saved = await service.save('pessoa', 'conta', 'kids', { ...initial, scope: 'house' })
     const edit = structuredClone(saved)
