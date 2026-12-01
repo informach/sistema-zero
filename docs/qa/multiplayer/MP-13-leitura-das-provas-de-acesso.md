@@ -237,3 +237,25 @@ Verificação integrada dos leitores: **33 testes SQL passam, zero falhas, 114 a
 A inspeção dos SQL diretos distinguiu os leitores de permissão de status de jobs, schema/CAS, estatísticas físicas não ativas e vagas ao vivo. O sweep natural conserva seus critérios de escrita e o guard que não altera definição/prazo, exige o vencimento no relógio SQL e incrementa a versão. `molda-rollout-candidates` continua sendo inventário operacional físico, como previsto no modelo de projeção; não é prova original nem liberação de execução, e não deve ser usado para qualificar o legado. A recuperação histórica e os produtores operacionais ficam sob os gates próprios antes da ativação financeira pública.
 
 Não houve nova migration, alteração de normalizador, variável produtiva, push ou deploy. A consulta de mensagens mantém o pré-requisito da migration 0211 e usa PostgreSQL 16. O consumidor financeiro público permanece fechado. O item 6, a qualificação histórica, capacidade e o aceite integrado continuam abertos.
+
+## Qualificação integrada e capacidade positiva (01/12/2026)
+
+O item 5 dos leitores SQL diretos foi revisado e concluído. A qualificação do item 6 continua em andamento; não fecha a MP-13 nem abre o consumidor financeiro.
+
+A migration 0211 foi ensaiada sobre 211 migrations reais e dados já preenchidos: uma compra original, um presente original e uma matrícula histórica desconhecida. O teste conserva as linhas completas de recibos, cabeças, snapshots, definições e intervalos antes/depois. As APIs anteriores mantêm permissão e janela; a matrícula desconhecida permanece em revisão; a nova consulta temporal funciona. Repetir o histórico conferido não altera os dados. Passaram 17 asserções no ensaio específico.
+
+A primeira rodada conjunta revelou interferência da fixture: o banco compartilhado já estava em 212, tornando inválida a condição inicial. A correção foi dar ao ensaio de atualização um banco exclusivo no servidor local descartável previamente validado. O rig cria um nome aleatório validado, só remove um banco que criou com sucesso, fecha seus clientes antes da remoção e faz dispose idempotente. Não houve downgrade nem remoção de migrations para satisfazer a asserção. A rodada conjunta posterior passou com o estado inicial ainda exigido. O helper de histórico aceita o marco explícito anterior à consulta temporal, preservando a conferência de todo o journal/hashes.
+
+Capacidade: **4.096 cursos financeiros positivos**, de 32 compras originais de 128 itens para a mesma conta. Cada compra atravessa o UoW real e a normalização, com fronteira monetária de fixture declarada. Não são milhares de IDs ausentes ao lado de uma prova. Todas as janelas, datas originais, modelos de leitura e negativas de outra conta foram conferidos. O ensaio tem teto explícito de 240 segundos para esse volume de preparação; a execução final levou cerca de 153 segundos dentro do teste, 157 com o histórico/runner. A maior parte desse tempo prepara as compras, não espera CI.
+
+Na rodada final:
+
+- Leitura por recurso no máximo de 4.096 cursos: **10.486 ms**. A rodada anterior mediu 8.270 ms. Há variação local; esses resultados não são uma garantia de p95/throughput em produção.
+- Leitura dos 4.096 recibos positivos: **2.249 ms**.
+- Agregação/filtro do Admin: **1.192 ms**, total e ativos iguais a 4.096, sem substituir o total físico.
+- As compras de 128 itens levaram em geral cerca de quatro segundos cada. A leitura máxima usa o limite de statement de 30 segundos já existente em Members. Não foi elevado timeout produtivo nem reduzida a verificação de autoridade. Ainda falta qualificar ranking global com muitas contas; o ensaio é de uma conta com muitos cursos.
+- **1 teste passa, 27.146 asserções**, zero falhas (`.cache/mp13-positive-financial-capacity-reviewed.log`). A primeira tentativa de 512 corrigiu uma expectativa errada da fixture: ausência conhecida é `inactive`, não um status `absent` inexistente. O código produtivo não mudou por isso.
+- Rodada integrada: **126 passam, zero falhas, 805 asserções**, seis arquivos, incluindo inbox financeira real, Admin/HTTP/HMAC nativos, cabeças, consumidores, pontos e atualização populada (`.cache/mp13-access-readers-integrated-reviewed.log`). A atualização já pertence a esse conjunto; não somar novamente seu ensaio específico.
+- Tipos completos do grafo de testes Multiplayer e Biome dos quatro arquivos: sem erros. Não foi repetida a regressão geral de Members porque este trecho só muda fixtures/testes e documentação; o último código produtivo já passou nos 3.068 testes registrados acima.
+
+Essas provas não qualificam uma fonte histórica sem original. A compatibilidade com as autoridades antigas, licenças e a recuperação permanece explícita antes de qualquer abertura. Nenhum banco de staging/produção foi lido ou alterado. Nenhuma migration nova, push ou deploy.

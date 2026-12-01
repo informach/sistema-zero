@@ -6,9 +6,25 @@ import { migrateMultiplayer } from '../../src/infrastructure/persistence/drizzle
 import { rooms } from '../../src/infrastructure/persistence/drizzle/schema'
 
 /** SQL capability of the integrated rig. HTTP/rights capabilities are added with their real services. */
-export async function createMultiplayerRig() {
+export async function createMultiplayerRig(options: { isolatedDatabase?: boolean } = {}) {
   const environment = assertDisposableEnvironment(process.env)
-  const client = postgres(environment.databaseUrl, {
+  const target = new URL(environment.databaseUrl)
+  let owned: { admin: ReturnType<typeof postgres>; name: string } | undefined
+  if (options.isolatedDatabase) {
+    // Only the verified disposable local server; never reuse/drop a pre-existing database.
+    const name = `mp_isolated_${randomUUID().replaceAll('-', '')}`
+    if (!/^mp_isolated_[a-f0-9]{32}$/.test(name)) throw new Error('Invalid owned database name')
+    const admin = postgres(environment.databaseUrl, { max: 1, onnotice() {} })
+    try {
+      await admin.unsafe(`create database "${name}"`)
+    } catch (error) {
+      await admin.end({ timeout: 5 })
+      throw error
+    }
+    owned = { admin, name }
+    target.pathname = `/${name}`
+  }
+  const client = postgres(target.toString(), {
     max: 4,
     onnotice() {},
     connection: {
@@ -18,15 +34,25 @@ export async function createMultiplayerRig() {
       idle_in_transaction_session_timeout: 10_000,
     },
   })
+  async function releaseOwnedDatabase() {
+    if (!owned) return
+    try {
+      await owned.admin.unsafe(`drop database "${owned.name}"`)
+    } finally {
+      await owned.admin.end({ timeout: 5 })
+    }
+  }
   try {
     await migrateMultiplayer(client)
   } catch (error) {
     await client.end({ timeout: 5 })
+    await releaseOwnedDatabase()
     throw error
   }
   const authorProfileId = randomUUID()
   const orm = drizzle(client)
   let clockValue = Date.now()
+  let disposed = false
   return {
     authorProfileId,
     clock: {
@@ -38,6 +64,7 @@ export async function createMultiplayerRig() {
       },
     },
     db: {
+      databaseUrl: target.toString(),
       sql: client,
       orm,
       async insertRoom(value: typeof rooms.$inferInsert) {
@@ -56,7 +83,13 @@ export async function createMultiplayerRig() {
       migrate: () => migrateMultiplayer(client),
     },
     async dispose() {
-      await client.end({ timeout: 5 })
+      if (disposed) return
+      disposed = true
+      try {
+        await client.end({ timeout: 5 })
+      } finally {
+        await releaseOwnedDatabase()
+      }
     },
   }
 }

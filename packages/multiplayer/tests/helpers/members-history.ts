@@ -7,7 +7,10 @@ import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/tes
 export const REVIEWED_MEMBERS_MIGRATION_COUNT = 212
 
 /** Replays the real owner history in disposable SQL. Historical enum additions need commits. */
-export async function applyMembersHistory(client: Sql, beforeHosting = false) {
+export async function applyMembersHistory(
+  client: Sql,
+  beforeHosting: boolean | 'before-access-point' = false,
+) {
   assertDisposableEnvironment(process.env)
   const files = readMigrationFiles({
     migrationsFolder: resolve(
@@ -40,7 +43,8 @@ export async function applyMembersHistory(client: Sql, beforeHosting = false) {
       >`select hash,created_at from drizzle.members_migrations order by id limit ${files.length + 1}`,
     )
   })
-  const targetCount = beforeHosting ? 181 : files.length
+  const targetCount =
+    beforeHosting === 'before-access-point' ? 211 : beforeHosting ? 181 : files.length
   for (let position = appliedCount; position < targetCount; position++) {
     const file = files[position]!
     await client.begin(async (tx) => {

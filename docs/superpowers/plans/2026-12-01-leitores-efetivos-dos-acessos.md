@@ -6,7 +6,7 @@ Continuação do item 5 da cobertura e do item 6 do recibo de reconciliação. A
 2. [x] Implementar a leitura SQL compartilhada das provas correntes: matrícula, cabeça, recibo físico, definição selada, fonte/contrato, versão do normalizador e auditoria própria. Fonte registrada sem projeção/recibo é revisão, nunca fallback positivo. O visitante recorrente consulta o pai original. Usar metadados limitados e períodos indexados; não carregar JSON de capturas nem revalidar corpos de definições em cada leitura.
 3. [x] Implementar predicado de atividade e consulta da união contínua que contém o instante. Dinheiro e manual conservam provas independentes. O predicado booleano pode consultar os dois períodos atuais; o prazo da janela precisa seguir também encadeamentos que se tocam/sobrepõem entre definições, sem atravessar lacunas. Conferir duas definições disjuntas com até 4.096 períodos cada, orçamento global e índices.
 4. [x] Alterar os retornos de leitura da porta e dos repositórios, mappers e consumidores. Manter `findById`, `findByIdempotencyKey`, gravação e CAS como operações de agregados persistidos. A decisão por curso precisa distinguir falta de matrícula de prova indisponível; uma liberação independente válida permanece utilizável. Conservar a origem/prazo comprado nas telas administrativas e expor o estado efetivo separadamente.
-5. [ ] Aplicar os predicados compartilhados ao SQL direto: gamificação e aliases do plano, lembretes, ciclo do Desafio, renovação, contagens/filtros do Admin, compra empilhada e pagantes pelo código. Rever cada alias e os critérios de seleção, sem usar status físico como atalho. Vagas ao vivo permanecem com sua própria autoridade.
+5. [x] Aplicar os predicados compartilhados ao SQL direto: gamificação e aliases do plano, lembretes, ciclo do Desafio, renovação, contagens/filtros do Admin, compra empilhada e pagantes pelo código. Rever cada alias e os critérios de seleção, sem usar status físico como atalho. Vagas ao vivo permanecem com sua própria autoridade.
 6. [ ] Qualificar com SQL real, tipos e fluxos HTTP: lacunas/futuro, carência original, estorno, manual independente, visita, recibo/cabeça ausentes, natural expiry, versões concorrentes, fonte em revisão e exclusão. Medir leitura isolada e agregações. Rever a compatibilidade com presentes/manuais/licenças e fontes históricas antes da ativação pública, conforme o bloco 7 da cobertura.
 
 ## Andamento do item 5
@@ -19,7 +19,7 @@ Continuação do item 5 da cobertura e do item 6 do recibo de reconciliação. A
 - [x] Ciclo comportamental do Desafio e seus aliases.
 - [x] Renovação avulsa e expiração do Desafio pela continuidade efetiva do recurso.
 - [x] Fim de assinatura/presente e dias extras.
-- [ ] Revisão conjunta dos SQL diretos antes de concluir o item 5.
+- [x] Revisão conjunta dos SQL diretos antes de concluir o item 5.
 
 ## Decisões de leitura
 
