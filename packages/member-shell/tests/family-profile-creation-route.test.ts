@@ -141,6 +141,68 @@ test('consulta e troca da admissão usam o perfil do caminho e validam a respost
   expect((await torn.routes.admission.GET(request(), context(profileId))).status).toBe(503)
 })
 
+test('fontes preservam cursor/limite até o Gateway e recusam query fora do contrato', async () => {
+  const cursor = `purchase:${randomUUID()}`
+  const f = fixture(parent, { familyId, sources: [], page: { limit: 1, nextCursor: cursor } })
+  const query = new Request(
+    `https://kids.test/api/parents/familias/${familyId}/fontes?limit=1&cursor=${encodeURIComponent(cursor)}`,
+    { headers: request().headers },
+  )
+  const response = await f.routes.sources.GET(query, context())
+  expect(response.status).toBe(200)
+  expect(f.calls[0]?.options.query).toEqual({ limit: 1, cursor })
+  expect(await response.json()).toMatchObject({ page: { nextCursor: cursor } })
+  const invalid = fixture()
+  expect(
+    (
+      await invalid.routes.sources.GET(
+        new Request(`${query.url}&extra=1`, { headers: request().headers }),
+        context(),
+      )
+    ).status,
+  ).toBe(400)
+  expect(invalid.calls).toHaveLength(0)
+})
+
+test('resposta válida de outra operação, família ou perfil não é repassada', async () => {
+  const preparation = {
+    requestId: command.requestId,
+    familyId,
+    profileId,
+    admission: 'pending',
+    responsibility: 'confirmed',
+  }
+  for (const wrong of [
+    { ...preparation, familyId: randomUUID() },
+    { ...preparation, requestId: randomUUID() },
+  ]) {
+    const target = fixture(parent, wrong, 202)
+    expect((await target.routes.create.POST(request('POST', command), context())).status).toBe(503)
+  }
+  const view = fixture(parent, { ...admission, profileId: randomUUID() })
+  expect((await view.routes.admission.GET(request(), context(profileId))).status).toBe(503)
+  const change = fixture(parent, { ...admission, profileId: randomUUID() }, 202)
+  expect(
+    (
+      await change.routes.change.POST(
+        request('POST', {
+          requestId: randomUUID(),
+          expectedAttemptId: attemptId,
+          expectedVersion: 1,
+          action: 'cancel',
+        }),
+        context(profileId),
+      )
+    ).status,
+  ).toBe(503)
+  const sources = fixture(parent, {
+    familyId: randomUUID(),
+    sources: [],
+    page: { limit: 50, nextCursor: null },
+  })
+  expect((await sources.routes.sources.GET(request(), context())).status).toBe(503)
+})
+
 test('erros do Auth viram recados conhecidos sem vazar detalhes', async () => {
   const conflict = fixture(parent, { error: { code: 'FAMILY_STATE_CONFLICT', message: 'x' } }, 409)
   const response = await conflict.routes.create.POST(request('POST', command), context())

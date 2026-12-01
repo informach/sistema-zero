@@ -56,3 +56,10 @@ GitHub; não são presumidos pelos testes dirigidos. Sem DDL neste bloco.
 A P1-02 permanece aberta para os demais consumidores, dependências comerciais,
 remoção distribuída, UX e provas integradas do plano. Esta revisão não presume
 o SHA efetivamente implantado do produtor Auth nem encerra a admissão inteira.
+
+Após a entrega da tela0b69c2687, a coordenação ligou a query do BFF à paginação
+e o cliente percorre todas as páginas, recusando família divergente, cursor sem
+avanço e cancelamento. BFF correlaciona família/nonce/perfil nas respostas de
+criação e acompanhamento. Provas BFF/helper:8 testes /37 asserções. A revisão
+completa da tela encontrou outros problemas de retomada/polling/família,
+registrados em reviews044 e ainda pendentes. Esta ponte não fecha esses achados.

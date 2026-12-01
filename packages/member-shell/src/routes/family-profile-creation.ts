@@ -9,6 +9,7 @@ import {
   FamilyAdmissionChangeCommandSchema,
   FamilyAdmissionViewSchema,
   FamilyProfilePreparationSchema,
+  FamilyProfileSourcesQuerySchema,
   FamilyProfileSourcesSchema,
   PrepareFamilyProfileCommandSchema,
   ProfileCreationTermsSchema,
@@ -159,11 +160,21 @@ export function createFamilyProfileCreationRoutes(deps: {
         run(request, async () => {
           const id = await idOf(context)
           if (!id.success) return invalid()
+          const query = FamilyProfileSourcesQuerySchema.safeParse(
+            Object.fromEntries(new URL(request.url).searchParams),
+          )
+          if (!query.success) return invalid()
           return checked(
             request,
             `/members/parents/families/${id.data}/profile-sources`,
-            { method: 'GET' },
-            FamilyProfileSourcesSchema,
+            {
+              method: 'GET',
+              query: {
+                limit: query.data.limit,
+                ...(query.data.cursor ? { cursor: query.data.cursor } : {}),
+              },
+            },
+            FamilyProfileSourcesSchema.refine((result) => result.familyId === id.data),
           )
         }),
     },
@@ -180,7 +191,9 @@ export function createFamilyProfileCreationRoutes(deps: {
             request,
             `/auth/families/${id.data}/profiles`,
             { method: 'POST', body: parsed.data },
-            FamilyProfilePreparationSchema,
+            FamilyProfilePreparationSchema.refine(
+              (result) => result.familyId === id.data && result.requestId === parsed.data.requestId,
+            ),
             [202],
           )
         }),
@@ -194,7 +207,7 @@ export function createFamilyProfileCreationRoutes(deps: {
             request,
             `/auth/profiles/${id.data}/admission`,
             { method: 'GET' },
-            FamilyAdmissionViewSchema,
+            FamilyAdmissionViewSchema.refine((result) => result.profileId === id.data),
           )
         }),
     },
@@ -213,7 +226,7 @@ export function createFamilyProfileCreationRoutes(deps: {
             request,
             `/auth/profiles/${id.data}/admission/changes`,
             { method: 'POST', body: command },
-            FamilyAdmissionViewSchema,
+            FamilyAdmissionViewSchema.refine((result) => result.profileId === id.data),
             [202],
           )
         }),
