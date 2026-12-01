@@ -251,7 +251,7 @@ for (const path of files) {
         if (source[end] === ',') end++
         edits.push({ start: element.getStart(tree), end, replacement: '', kind: 'retired-editor-action' })
       }
-      for (const element of n.elements) if ((typedScenes && retired.has(string(element))) || ts.isArrayLiteralExpression(element) && (retired.has(string(element.elements[0])) || /\.test\.tsx?$/.test(path) && [...retired].some(id => string(element.elements[0])?.startsWith(id + '-')))) {
+      for (const element of n.elements) if ((typedScenes && retired.has(string(element))) || /\.test\.tsx?$/.test(path) && ts.isArrayLiteralExpression(element) && element.elements.length >= 2 && (retired.has(string(element.elements[0])) || [...retired].some(id => string(element.elements[0])?.startsWith(id + '-')))) {
         let end = element.end
         while (/\s/.test(source[end] ?? '')) end++
         if (source[end] === ',') end++
