@@ -1,6 +1,8 @@
 import { z } from 'zod'
+import type { ResourceRef } from '../access-rights'
 import { CentsSchema, InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
 import {
+  type FamilyOfferBenefits,
   type PricingQuoteSnapshot,
   PricingQuoteSnapshotSchema,
   type PurchasedOfferComponent,
@@ -331,4 +333,62 @@ export function applyCreditToQuote(
     appliedCreditCents: creditCents,
     newMoneyChargedCents: quote.saleTotalCents - creditCents,
   })
+}
+
+const LEARNING_ACTIONS = ['start', 'continue', 'edit', 'execute', 'read', 'export'] as const
+const FREE_TOOLS = ['studio', 'pinta', 'molda', 'pensa'] as const
+
+export class BenefitDeliveryError extends Error {
+  readonly code = 'BENEFIT_NOT_DELIVERABLE'
+}
+
+/**
+ * Entrega congelada de um componente cotado, a partir dos benefícios da oferta (nunca do catálogo
+ * atual): plano familiar = Jornada + ferramentas livres (+ jogo no direto) para N perfis;
+ * biblioteca = só a biblioteca publicada (id da P1-10); jogo ou ferramentas avulsos = só eles por
+ * perfil. Perfil extra amplia o plano principal (`family_profile_extension`).
+ */
+export function benefitDelivery(
+  input: Readonly<{
+    benefits: FamilyOfferBenefits
+    quantity: number
+    libraryId: string | null
+    parentComponentId: string | null
+  }>,
+): PurchasedOfferComponent['delivery'] {
+  const { benefits, quantity } = input
+  if (benefits.additionalProfileCapacity > 0) {
+    if (!input.parentComponentId)
+      throw new BenefitDeliveryError('Perfil extra sem plano principal no mesmo pedido (P1-06).')
+    return {
+      kind: 'family_profile_extension',
+      parent: { kind: 'purchase_component', componentId: input.parentComponentId },
+      additionalProfiles: benefits.additionalProfileCapacity * quantity,
+      allocation: { kind: 'pending_selection' },
+    }
+  }
+  if (benefits.library !== null) {
+    if (!input.libraryId) throw new BenefitDeliveryError('Biblioteca ainda não publicada (P1-10).')
+    return {
+      kind: 'resource_access',
+      resources: [
+        { kind: 'activity_library', libraryId: input.libraryId, catalogAudience: 'family' },
+      ],
+      actions: [...LEARNING_ACTIONS],
+      profileCapacity: benefits.libraryProfileCapacity * quantity,
+    }
+  }
+  const resources: ResourceRef[] = []
+  if (benefits.journey) resources.push({ kind: 'journey', audience: 'kids' })
+  if (benefits.freeTools) for (const tool of FREE_TOOLS) resources.push({ kind: 'free_tool', tool })
+  if (benefits.game) resources.push({ kind: 'arquipelago', worldRef: 'vagalume' })
+  if (resources.length === 0)
+    throw new BenefitDeliveryError('Componente sem recurso de acesso para entregar.')
+  return {
+    kind: 'resource_access',
+    resources,
+    actions: [...LEARNING_ACTIONS],
+    profileCapacity:
+      benefits.familyProfileCapacity > 0 ? benefits.familyProfileCapacity * quantity : quantity,
+  }
 }
