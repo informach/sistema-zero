@@ -173,7 +173,7 @@ for (const path of files) {
       const result = expr(n.expression)
       if (result.changed && result.value === false) { edit(n, '', 'retired-scene-jsx'); return }
     }
-    if (ts.isJsxSelfClosingElement(n) && ['NucleoSceneControls', 'MotorSceneControls', 'AtelieSceneControls'].includes(text(n.tagName))) {
+    if (path.endsWith('/scene-lesson-controls.tsx') && ts.isJsxSelfClosingElement(n) && ['NucleoSceneControls', 'MotorSceneControls', 'AtelieSceneControls'].includes(text(n.tagName))) {
       edit(n, '', 'retired-control-family'); return
     }
     if (ts.isArrayLiteralExpression(n)) {
@@ -225,7 +225,11 @@ for (const path of files) {
   for (const e of selected.toReversed()) result = result.slice(0, e.start) + e.replacement + result.slice(e.end)
   if (result !== source) {
     const parsed = ts.createSourceFile(path, result, ts.ScriptTarget.Latest, true, path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
-    if (parsed.parseDiagnostics.length) throw Error('Invalid syntax after edits: ' + path)
+    if (parsed.parseDiagnostics.length) {
+      writeFileSync('../prune-invalid-source.tsx', result)
+      writeFileSync('../prune-syntax-errors.json', JSON.stringify({ path, diagnostics: parsed.parseDiagnostics.map(d => ({ start: d.start, message: ts.flattenDiagnosticMessageText(d.messageText, '\n') })) }, null, 2))
+      throw Error('Invalid syntax after edits: ' + path)
+    }
     writeFileSync(join(root, path), result)
     report.push({ path, edits: selected.length, removedBytes: source.length - result.length })
   }

@@ -67,7 +67,7 @@
           "uses": "actions/upload-artifact@v4",
           "with": {
             "name": "scene-pruning-${{ github.run_id }}",
-            "path": "scene-pruning.patch\nscene-pruning-report.json\ncore-types.log\nmember-shell-types.log\nscene-tests.log",
+            "path": "scene-pruning.patch\nscene-pruning-report.json\ncore-types.log\nmember-shell-types.log\nscene-tests.log\nprune-invalid-source.tsx\nprune-syntax-errors.json",
             "retention-days": 14
           }
         }
