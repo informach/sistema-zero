@@ -80,3 +80,21 @@ continua; namespaces com UUID igual separados; remoção adulta preserva fatos e
 objetos infantis; encerramento infantil impede recriação; jobs/conversas mantêm
 sujeito após troca. Login A bloqueado já foi provado no produtor; remoção física,
 writers, readers, transporte/consumidor e UX ainda não estão qualificados.
+
+## Ator atual atestado pelo Auth
+
+O protocolo privado ainda sem consumidor composto foi completado com
+verifiedActor obrigatório e readonly. O produtor atual reusa SID/delegação para
+derivar actorId, sessionId, kind learner, effectiveProfileId, familyId da custódia
+e authorizationVersion real. Não usa a família financeira do autorizador, nem o
+criador, para preencher o ator. Core correlaciona IDs/tipo/versões; negativa não
+expõe o ator. A sessão exclui impersonação e desktop, fundamentando caso de
+suporte null. Não criar VerifiedActor no consumidor nem um payload alternativo
+para a versão antiga deste protocolo ainda em implementação.
+
+O ator só acompanha a janela da leitura, sem substituir decisões de guarda,
+consentimento e licença. Fonte comercial, pagador e proveniência continuam
+separados. Renovação na mesma requisição não pode mudar a custódia silenciosamente.
+FamíliaSQL46/173 confirma B com outra família financeira; Core13/17,
+transporte/requisição58/112 e SQL nativo28/111 passaram. Consumidor só depois de
+confirmar o produtor com esse contrato efetivamente implantado.

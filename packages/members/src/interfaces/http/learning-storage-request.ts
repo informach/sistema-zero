@@ -5,14 +5,10 @@ import {
   type LearningStorageContext,
   LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
+import type { LearningStorageProvider } from '../../application/learning/learning-storage-provider'
 import type { ResolveLearnerExecutionService } from '../../application/learning/resolve-learner-execution.service'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { assertInternalCaller, resolveAccountId, resolveUserId } from './auth'
-
-export interface LearningStorageRequest {
-  /** Call outside SQL locks, immediately before passing a concrete context to persistence. */
-  resolve(): Promise<LearningStorageContext>
-}
 
 /** Per-request memoization of fresh proof, with fixed actor and storage provenance. No global cache. */
 export function createLearningStorageRequest(options: {
@@ -20,7 +16,7 @@ export function createLearningStorageRequest(options: {
   internalToken: string | undefined
   learner: Pick<ResolveLearnerExecutionService, 'resolve'>
   clock?: () => Date
-}): LearningStorageRequest {
+}): LearningStorageProvider {
   const headers = { ...options.headers },
     token = options.internalToken,
     learner = options.learner,
@@ -97,7 +93,7 @@ export function createLearningStorageRequest(options: {
     const nextKey = JSON.stringify(
       result.kind === 'adult_account'
         ? { kind: result.kind, accountId: result.accountId }
-        : result.scope.identity,
+        : { identity: result.scope.identity, custodyFamilyId: result.scope.verifiedActor.familyId },
     )
     if (identityKey !== null && nextKey !== identityKey)
       throw new LearningIdentityUnavailableError()

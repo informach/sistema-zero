@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/core
 
+## P1-02: ator real no contexto de aprendizagem (01/12/2026)
+
+ResolvedLearnerStorageScopeSchema exige verifiedActor readonly, produzido pelo
+Auth. kind=learner, actorId/SID/perfil efetivo e authorizationVersion devem casar
+com o pedido e a versão do scope. Não construir VerifiedActor nos consumidores a
+partir de três UUIDs ou preencher uma família financeira como custódia. FamilyId
+vem do perfil atual (legado pode ser null); supportCaseId=null é sustentado pela
+recusa de impersonação/desktop no leitor de sessão. Ator acompanha a janela
+checkedAt/validUntil; não é autorização reutilizável de guarda, consentimento ou
+licença. Negativa não contém ator verificado nem proveniência. Core13/17 passou.
+Contrato privado ainda sem consumidor composto atualizado dentro da P1-02,
+sem adaptador de resposta antiga ou novo endpoint de compatibilidade.
+
 
 ## Certificado: carga horária, emissor e papéis das assinaturas (30/11/2026)
 

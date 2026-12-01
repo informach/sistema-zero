@@ -87,12 +87,23 @@ async function rejectedOrNull(action: () => Promise<unknown>) {
 }
 function child(shared = false) {
   const creator = randomUUID(),
-    profileId = shared ? creator : randomUUID()
+    profileId = shared ? creator : randomUUID(),
+    userId = randomUUID(),
+    sessionId = randomUUID()
   const scope: Extract<LearningStorageContext, { kind: 'learner_profile' }> = {
     kind: 'learner_profile',
     scope: {
       state: 'resolved',
-      actor: { userId: randomUUID(), profileId, sessionId: randomUUID() },
+      actor: { userId, profileId, sessionId },
+      verifiedActor: {
+        kind: 'learner',
+        actorId: userId,
+        sessionId,
+        effectiveProfileId: profileId,
+        familyId: randomUUID(),
+        supportCaseId: null,
+        authorizationVersion: 1,
+      },
       identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: creator },
       authorizationVersion: 1,
       checkedAt: new Date(base).toISOString(),
@@ -100,6 +111,27 @@ function child(shared = false) {
     },
   }
   return { creator, profileId, scope }
+}
+function withAnotherAuthorizer(
+  context: Extract<LearningStorageContext, { kind: 'learner_profile' }>,
+  authorizationVersion = context.scope.authorizationVersion,
+) {
+  const userId = randomUUID(),
+    sessionId = randomUUID()
+  return {
+    ...context,
+    scope: {
+      ...context.scope,
+      authorizationVersion,
+      actor: { ...context.scope.actor, userId, sessionId },
+      verifiedActor: {
+        ...context.scope.verifiedActor,
+        actorId: userId,
+        sessionId,
+        authorizationVersion,
+      },
+    },
+  }
 }
 const clock = () => new Date(base)
 const preferences = () => new DrizzleLearningPreferencesRepository(current().db, clock)
@@ -202,14 +234,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(),
       repo = preferences()
     await repo.setPalette(c.scope, 'green')
-    const next = {
-      ...c.scope,
-      scope: {
-        ...c.scope.scope,
-        actor: { ...c.scope.scope.actor, userId: randomUUID(), sessionId: randomUUID() },
-        authorizationVersion: 2,
-      },
-    }
+    const next = withAnotherAuthorizer(c.scope, 2)
     await repo.setPalette(next, 'orange')
     expect(await repo.getPalette(c.scope)).toBe('orange')
     expect(
@@ -497,13 +522,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .db.insert(accountDeletionFences)
       .values({ accountId: c.creator, createdAt: clock() })
     await repo.navigate(c.scope, fixture.lessonId, fixture.sectionId, false)
-    const next = {
-      ...c.scope,
-      scope: {
-        ...c.scope.scope,
-        actor: { ...c.scope.scope.actor, userId: randomUUID(), sessionId: randomUUID() },
-      },
-    }
+    const next = withAnotherAuthorizer(c.scope)
     await Promise.all([
       repo.save(c.scope, { lessonId: fixture.lessonId, progress: fixture.progress }),
       repo.save(next, {
@@ -726,13 +745,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .db.insert(accountDeletionFences)
       .values({ accountId: c.creator, createdAt: clock() })
     await repo.save(c.scope, kids.input)
-    const nextScope = {
-      ...c.scope,
-      scope: {
-        ...c.scope.scope,
-        actor: { ...c.scope.scope.actor, userId: randomUUID(), sessionId: randomUUID() },
-      },
-    }
+    const nextScope = withAnotherAuthorizer(c.scope)
     expect(await repo.read(nextScope, kids.lessonId)).toHaveLength(1)
     expect(
       (

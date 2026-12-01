@@ -2,7 +2,32 @@
 
 ## Diretriz atual: execução sequencial
 
-**WIP atual: atividades/navegação/tentativas/evidências por sujeito, SEM DI.**
+**WIP atual: verifiedActor real junto ao scope Auth, sem consumidor composto.**
+Core exige ator readonly kindlearner/IDs/perfil/versãocorrelacionados. Auth produz
+de readCurrentStudentSession/StudyAuthorization existentes: ator/SID atuais,
+profile.familyId atual (não família financeiraB), versão delegação, supportnull
+pela recusa de impersonação/desktop. Core13/17; AuthfamíliaSQL46/173 (8focados13);
+Membersrequest/transporte58/112; nativeSQL28/111. Revisãoindependente limpa.
+Perrequestfixedkey acrescenta custodyFamilyId; troca na renovaçãoabortarequest.
+LearningStorageProvider movido de HTTP para application (arquivo novo deveentrar
+no commit junto ao loader). SemDDL/novofallback/versionendpoint. Fechardocs/checks
+e publicar sóCore/Auth/loaderpreparado/fixtures; EXCLUIRcutoverlocal/Gateway.
+Fixtureplatform-action-progression local foi atualizado comverifiedActor mas
+NÃO publicar essefile ouhelpers/DIparciais. Próximo: integrar pipelinelearning
+comactor real e portasnativas, conservar janela doresultado atépersistência001,
+licença/pagador separados. SemfakeVerifiedActorouSIDdejob. DemaisP1-02abertos.
+
+605cc0296 publicado: atividades/navegação/tentativas/evidências por sujeito.
+Tipos14 GitHub46568479782, SQL7 46568479717 eSSH46568479704 SUCCESS. Global605
+46568479691pending atrása75246566274583ativo. Global66946559709402 terminou:
+TODOSchecksdecódigoSUCCESS, deploy falhouANTESprovedores na etapa baseline,
+github-unavailable endpointrepository/requestCount1 (log669-rollout-baseline-
+failure.log). Nenhumdeploy/migrationnovo ocorreu nessaonda. ConsultaAPIrepo
+local03:32 retornou200; não prova recuperação no runner. Não enfraquecer gate,
+rerodar/cancelar onda antiga enquantoa752ativa; acompanhar próximo gate real.
+Último runtimeMembers03:00Z8ad/prodd726; Authúltimofato8ad. Não presumir rollout.
+
+**605 publicado: atividades/navegação/tentativas/evidências por sujeito, SEM DI.**
 LearningActivityRepository + DrizzleLearningActivityRepository exigem contexto e
 aula em cada método. learning-activity-store/evidence-store extraem SQL legado;
 LearningRepository delega sem mudar API. Novo findAttempt exige lessonId e replay
@@ -14,8 +39,7 @@ RED dois alunos0/1(503timeout)→GREEN2/6(com editor). Não é prova40alunos.
 SQL28/111 passou; extração8/47, paginação1/5, HTTPlocal28/167. HTTP inclui
 cutoverlocalpreferências, NÃO valida implantação. Biome9 passou; revisão
 independente limpa, sem reviews022 vazio. Nenhuma migration nova.
-Fechar docs/checks e publicar SÓ esse delta preparado (excluir consumidor local
-e Gateway). Depois concluir001 e integração real de todos os writers/readers,
+Publicado sem consumidor local ou Gateway. Depois concluir001 e integração real de todos os writers/readers,
 classificação de legados, Jornada/coorte/jobs/mensagens/Hub/remoçãoV2/UX. Não
 publicar corte de preferências pela metade. P1-02 ativa, P1-01 única fechada.
 

@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: verifiedActor de estudo (01/12/2026)
+
+O produtor learner-storage agora emite verifiedActor obrigatório junto ao scope,
+na mesma janela/consulta readonly. Deriva conta/SID dos predicados Study atuais,
+perfil/familyId da custódia real e authorizationVersion da delegação real.
+supportCaseId=null porque a sessão já exclui impersonação/desktop. Não usa a
+família financeira própria do guardião B como contexto da criança de A e não
+promove B a gestor financeiro. Core correlaciona campos e congela o ator. Somente
+a identidade atual é atestada: outras ações revalidam suas próprias permissões.
+SQL família46/173 e Core13/17 passaram; revisão independente limpa. Sem migration
+ou consumidor Members composto; API privada em implementação, sem protocolo
+de fallback. Consumidor só após confirmar SHA com esse contrato implantado.
+
 ## P1-02: identidade de armazenamento infantil (produtor, 01/12/2026)
 
 POST privado `/auth/internal/learner-storage` tem DI real e exige token interno

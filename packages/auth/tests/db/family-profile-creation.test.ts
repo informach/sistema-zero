@@ -813,7 +813,8 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
 
   test('identidade de armazenamento conserva criador A enquanto guardião B autoriza o estudo', async () => {
     const h = await storageStudent()
-    expect(await h.storageRepository.read(h.storageActor)).toMatchObject({
+    const result = await h.storageRepository.read(h.storageActor)
+    expect(result).toMatchObject({
       state: 'resolved',
       actor: h.storageActor,
       identity: {
@@ -822,6 +823,18 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         creatorAccountSnapshotId: h.actor.actorId,
       },
     })
+    if (result.state !== 'resolved') throw new Error('Scope real não resolvido.')
+    expect(result.verifiedActor).toEqual({
+      kind: 'learner',
+      actorId: h.storageActor.userId,
+      sessionId: h.storageActor.sessionId,
+      effectiveProfileId: h.prepared.profileId,
+      familyId: h.command.familyId,
+      authorizationVersion: result.authorizationVersion,
+      supportCaseId: null,
+    })
+    // B owns another financial family; the study context is the child's current custody.
+    expect(h.recipient.actor.familyId).not.toBe(h.command.familyId)
     expect(h.storageActor.userId).not.toBe(h.actor.actorId)
     // Unusable creator login proves this reader's independence; physical removal V2 is separate.
     await db().db.update(users).set({ status: 'blocked' }).where(eq(users.id, h.actor.actorId))

@@ -163,6 +163,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "current_verified_study_actor_from_auth_prepared",
+          "core": "13pass/0fail/17asserts",
+          "authFamilySql": "46pass/0fail/173asserts",
+          "membersRequestAndTransport": "58pass/0fail/112asserts",
+          "membersNativeSqlRegression": "28pass/0fail/111asserts",
+          "review": "Independent read-only review clean; no empty round.",
+          "scope": "Auth attests readonly current learner actor, real custody family and delegation version; Core correlates type/IDs/versions. B's own financial family remains distinct. Request renewal cannot change custody family. Same private unpublished-to-consumers protocol, no fallback or migration. Producer with this contract must be deployed before consumer DI. Existing001 and P1-02 remain open."
+        },
+        {
           "kind": "learning_activity_subject_persistence_prepared",
           "sql": "28pass/0fail/111asserts",
           "legacySqlExtraction": "8pass/0fail/47asserts",

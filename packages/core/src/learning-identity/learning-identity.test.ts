@@ -5,9 +5,19 @@ import { LearnerStorageScopeSchema, LearningStorageContextSchema, LearningSubjec
 const profileId = randomUUID(),
   creator = randomUUID(),
   currentGuardian = randomUUID()
+const actor = { userId: currentGuardian, profileId, sessionId: randomUUID() }
 const scope = {
   state: 'resolved',
-  actor: { userId: currentGuardian, profileId, sessionId: randomUUID() },
+  actor,
+  verifiedActor: {
+    kind: 'learner',
+    actorId: actor.userId,
+    sessionId: actor.sessionId,
+    effectiveProfileId: actor.profileId,
+    familyId: randomUUID(),
+    supportCaseId: null,
+    authorizationVersion: 3,
+  },
   identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: creator },
   authorizationVersion: 3,
   checkedAt: '2026-12-01T00:00:00.000Z',
@@ -26,6 +36,9 @@ test('scope preserves creator provenance separately from the current session aut
     actor: { userId: currentGuardian },
     identity: { creatorAccountSnapshotId: creator },
   })
+  const parsed = LearnerStorageScopeSchema.parse(scope)
+  if (parsed.state !== 'resolved') throw new Error('Fixture sem scope.')
+  expect(Object.isFrozen(parsed.verifiedActor)).toBe(true)
 })
 test('storage context requires a resolved child scope and keeps account namespace closed', () => {
   expect(LearningStorageContextSchema.safeParse({ kind: 'learner_profile', scope }).success).toBe(
@@ -48,6 +61,12 @@ test.each([
   { ...scope, validUntil: '2026-12-01T00:00:02.001Z' },
   { ...scope, validUntil: scope.checkedAt },
   { state: 'denied', actor: scope.actor, identity: scope.identity },
+  { ...scope, verifiedActor: { ...scope.verifiedActor, actorId: randomUUID() } },
+  { ...scope, verifiedActor: { ...scope.verifiedActor, sessionId: randomUUID() } },
+  { ...scope, verifiedActor: { ...scope.verifiedActor, effectiveProfileId: randomUUID() } },
+  { ...scope, verifiedActor: { ...scope.verifiedActor, kind: 'adult' } },
+  { ...scope, verifiedActor: { ...scope.verifiedActor, authorizationVersion: 4 } },
+  { state: 'denied', actor: scope.actor, verifiedActor: scope.verifiedActor },
 ])('scope refuses foreign identity, invalid deadline or provenance on denial', (input) => {
   expect(LearnerStorageScopeSchema.safeParse(input).success).toBe(false)
 })

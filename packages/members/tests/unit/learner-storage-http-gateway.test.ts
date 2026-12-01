@@ -19,6 +19,15 @@ const actor: LearnerStorageScopeRequest = {
 const scope: Extract<LearnerStorageScope, { state: 'resolved' }> = {
   state: 'resolved',
   actor,
+  verifiedActor: {
+    kind: 'learner',
+    actorId: actor.userId,
+    sessionId: actor.sessionId,
+    effectiveProfileId: actor.profileId,
+    familyId: randomUUID(),
+    supportCaseId: null,
+    authorizationVersion: 2,
+  },
   identity: {
     kind: 'learner_profile',
     profileId: actor.profileId,
@@ -54,6 +63,11 @@ function harness(
   })
   return { authority, requests, resolver: new ResolveLearnerExecutionService(authority) }
 }
+
+test('a foreign verified actor is unavailable even when the storage profile and request triple match', async () => {
+  const h = harness({ ...scope, verifiedActor: { ...scope.verifiedActor, actorId: randomUUID() } })
+  await expect(h.authority.read(actor)).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+})
 test('storage consumer sends only current student IDs and retains distinct creator provenance', async () => {
   const h = harness()
   expect(await h.resolver.resolve(actor)).toEqual(scope)

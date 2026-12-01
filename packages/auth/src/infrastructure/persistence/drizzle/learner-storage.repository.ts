@@ -42,6 +42,17 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
           result = LearnerStorageScopeSchema.parse({
             state: 'resolved',
             actor,
+            verifiedActor: {
+              kind: 'learner',
+              actorId: actor.userId,
+              sessionId: actor.sessionId,
+              effectiveProfileId: scope.profile.id,
+              // Current learner custody, not the authorizer's financial membership.
+              familyId: scope.profile.familyId,
+              // The current session reader excludes impersonation and desktop sessions.
+              supportCaseId: null,
+              authorizationVersion: scope.authorizationVersion,
+            },
             identity: {
               kind: 'learner_profile',
               profileId: scope.profile.id,

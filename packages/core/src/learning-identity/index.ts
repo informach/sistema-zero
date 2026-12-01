@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
-import { LearnerProfileActorSchema } from '../family-identity'
+import { LearnerProfileActorSchema, VerifiedActorSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
 
 /** Storage subject, independent of the current authorizer, payer and custody. */
@@ -38,6 +38,8 @@ export const ResolvedLearnerStorageScopeSchema = z
   .strictObject({
     state: z.literal('resolved'),
     actor: LearnerProfileActorSchema,
+    /** Auth attests the current study actor; meaningful only within this scope's window. */
+    verifiedActor: VerifiedActorSchema.readonly(),
     identity: LearnerStorageIdentitySchema,
     authorizationVersion: VersionSchema,
     checkedAt: InstantSchema,
@@ -46,7 +48,16 @@ export const ResolvedLearnerStorageScopeSchema = z
   .superRefine((scope, ctx) => {
     const start = Date.parse(scope.checkedAt),
       end = Date.parse(scope.validUntil)
-    if (scope.identity.profileId !== scope.actor.profileId || end <= start || end > start + 2000)
+    if (
+      scope.identity.profileId !== scope.actor.profileId ||
+      scope.verifiedActor.kind !== 'learner' ||
+      scope.verifiedActor.actorId !== scope.actor.userId ||
+      scope.verifiedActor.sessionId !== scope.actor.sessionId ||
+      scope.verifiedActor.effectiveProfileId !== scope.actor.profileId ||
+      scope.verifiedActor.authorizationVersion !== scope.authorizationVersion ||
+      end <= start ||
+      end > start + 2000
+    )
       ctx.addIssue({ code: 'custom', message: 'Identidade de estudo ou janela inconsistente.' })
   })
 export const LearnerStorageScopeSchema = z

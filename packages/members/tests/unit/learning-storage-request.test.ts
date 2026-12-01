@@ -15,7 +15,8 @@ import { createLearningStorageRequest } from '../../src/interfaces/http/learning
 import { learningPreferencesRoutes } from '../../src/interfaces/http/routes/learning-preferences.routes'
 
 const base = Date.parse('2026-12-01T00:00:00Z'),
-  creator = randomUUID()
+  creator = randomUUID(),
+  familyId = randomUUID()
 const actor: LearnerStorageScopeRequest = {
   userId: randomUUID(),
   profileId: randomUUID(),
@@ -25,6 +26,15 @@ function resolved(input: LearnerStorageScopeRequest, time: number, origin = crea
   return ResolvedLearnerStorageScopeSchema.parse({
     state: 'resolved',
     actor: input,
+    verifiedActor: {
+      kind: 'learner',
+      actorId: input.userId,
+      sessionId: input.sessionId,
+      effectiveProfileId: input.profileId,
+      familyId,
+      supportCaseId: null,
+      authorizationVersion: 1,
+    },
     identity: {
       kind: 'learner_profile',
       profileId: input.profileId,
@@ -164,6 +174,22 @@ test('refresh cannot replace creator provenance or silently change namespace', a
   h.setTime(base + 2100)
   h.setImplementation(async (input) => resolved(input, base + 2100, randomUUID()))
   await expect(request.resolve()).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+  await expect(request.resolve()).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+  expect(h.calls).toHaveLength(2)
+})
+
+test('refresh cannot silently transfer the request into another custody family', async () => {
+  const h = harness(),
+    request = h.request()
+  await request.resolve()
+  h.setTime(base + 2100)
+  h.setImplementation(async (input) => {
+    const current = resolved(input, base + 2100)
+    return ResolvedLearnerStorageScopeSchema.parse({
+      ...current,
+      verifiedActor: { ...current.verifiedActor, familyId: randomUUID() },
+    })
+  })
   await expect(request.resolve()).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
   expect(h.calls).toHaveLength(2)
 })

@@ -60,3 +60,35 @@ efeito. Não transforma origem em pagador nem inventa VerifiedActor.
 independente sem achado. Sem DI, mudança de rota produtiva ou montagem do
 resolvedor por requisição: confirmar o produtor Auth implantado antes dessa
 integração. Não representar esse adapter isolado como conversão dos writers.
+
+## Ator verificado pelo produtor
+
+O scope resolvido passa a incluir verifiedActor obrigatório e readonly. O Auth
+o produz usando a mesma sessão/delegação de estudo que fundamenta a identidade:
+conta autorizadora atual, SID, tipo learner, perfil efetivo, familyId real do
+perfil e versão de autorização da delegação. A sessão já exclui suporte por
+impersonação e desktop, sustentando supportCaseId=null. Não há ator verificado
+na resposta negativa.
+
+O Core exige correlação dos três IDs, do tipo e de ambas as versões. Members
+não inventa VerifiedActor a partir de headers ou usa o criador para preencher o
+autorizador. FamilyId expressa a custódia atual da criança, podendo ser null no
+legado; não comprova participação financeira de B naquela família. O teste SQL
+real cria B com outra família financeira e confirma o contexto da criança de A.
+
+VerifiedActor acompanha o prazo do scope, sem conceder autorização permanente.
+Guarda, consentimento e acesso ao recurso continuam exigindo suas próprias
+decisões atuais. Uma requisição longa conserva sujeito, proveniência e família
+de custódia; renovação que muda a família é recusada e exige nova requisição.
+Nenhuma dessas relações passa a integrar a chave permanente do conteúdo.
+
+A atualização é do protocolo privado ainda não ativado nos consumidores. Não
+há fallback de payload antigo nem endpoint paralelo. Confirmar que o SHA
+realmente implantado contém verifiedActor antes da composição do consumidor;
+somente existir a versão anterior do endpoint não basta.
+
+Provas: Core13/17, Auth família46/173, Members transporte/requisição58/112 e
+regressão SQL de namespace/atividades28/111 passaram. Revisão independente
+somente leitura sem achado. Sem nova migration, escrita remota ou aprovação de
+política operacional. Cutover de preferências/aulas, demais consumidores e
+remoçãoV2 permanecem abertos na P1-02.

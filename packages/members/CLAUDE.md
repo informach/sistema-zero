@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: ator atestado no scope de estudo (01/12/2026)
+
+Core exige verifiedActor readonly e correlacionado no scope Auth. O consumidor
+nunca o fabrica de headers ou troca a custódia pela família financeira. O
+resolvedor por requisição conserva também custodyFamilyId ao renovar a prova;
+mudança encerra a requisição. LearningStorageProvider é contrato de application,
+implementado pela borda HTTP, sem depender de DTO HTTP nas aplicações. Ator só
+acompanha a janela e não concede licença/guarda/consentimento reutilizáveis.
+Core13/17, AuthSQL46/173, Membersrequest/transporte58/112 e SQL28/111 passaram;
+revisão independente limpa. Mesmo endpoint privado ainda sem consumidor composto,
+sem resposta antiga como fallback. Confirmar SHA produtor com verifiedActor
+implantado antes da DI; existir o contrato anterior não basta. CutoverLOCAL/001
+e restanteP1-02 permanecem abertos.
+
 ## P1-02: atividades por sujeito (01/12/2026, preparadas)
 
 LearningActivityRepository exige contexto+aula para navegação, respostas,
