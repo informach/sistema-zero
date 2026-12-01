@@ -777,6 +777,24 @@ export interface PintaSubmissionResultView {
 /** `GET` do mesmo path: o desenho que a criança já enviou. `null` = nunca enviou. */
 export interface OwnPintaSubmissionView {
   asset: unknown | null
+  /** Signed only after the containing submission/chain has been authorized. */
+  document?: {
+    snapshot: import('@sistemazero/core/learning').PintaLessonDelivery
+    downloadUrl: string
+  }
+}
+
+/** Entrega do bloco de MOLDA: a mesma forma do Estúdio e do Pinta, em campo próprio. */
+export type MoldaStateView = StudioStateView
+
+/** `POST /members/lessons/:lessonId/blocks/:blockId/molda-submission`. */
+export interface MoldaSubmissionResultView {
+  submittedAt: string
+}
+
+/** `GET` do mesmo path: o modelo (`sceneToJson`) que a criança já enviou. `null` = nunca enviou. */
+export interface OwnMoldaSubmissionView {
+  scene: unknown | null
 }
 
 /** Entrega do bloco de MOLDA: a mesma forma do Estúdio e do Pinta, em campo próprio. */
@@ -794,6 +812,8 @@ export interface OwnMoldaSubmissionView {
 
 /** Uma vaga que o bloco de Estúdio importa, com o desenho que a criança entregou para ela. */
 export interface ArtSlotView {
+  /** Signed only after the containing lesson and source submission have been authorized. */
+  document?: import('@sistemazero/core/learning').PintaLessonDeliveryReadView['document']
   name: string
   mode: import('@sistemazero/core/learning').ArtSlotImportMode
   /** A imagem do jogo que o desenho substitui (o `replaces` da vaga no bloco de Pinta). */
@@ -858,6 +878,7 @@ export interface CreationPartTicketView {
 
 /** `POST /members/creations/:tool/:itemId/upload` — a reserva que o BFF assina (+ as partes FALTANTES). */
 export interface CreationUploadTicketView {
+  pintaLessonStorage?: 'pinta-lesson-sealed-v1'
   inventoryFloor?: number
   maxReadFormatVersion?: number
   revision: number
@@ -891,6 +912,7 @@ export interface CreationDeleteResultView {
 
 /** `GET /members/creations/:tool/:itemId/download` — onde está o blob corrente (+ partes). */
 export interface CreationDownloadTicketView {
+  pintaLessonStorage?: unknown
   storageKey: string
   revision: number
   bytes: number
@@ -2109,6 +2131,7 @@ export interface PensaTeamCapabilitiesView {
 }
 
 export interface CreationDownloadUrlView {
+  pintaLessonStorage?: unknown
   downloadUrl: string
   revision: number
   bytes: number

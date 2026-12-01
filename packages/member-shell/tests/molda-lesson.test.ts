@@ -393,6 +393,7 @@ describe('o modelo 3D da vaga entra no jogo', () => {
         ],
       }),
       convertImage,
+      {},
       convertModel,
     )
     expect(convertImage).toHaveBeenCalledTimes(1)
@@ -411,6 +412,7 @@ describe('o modelo 3D da vaga entra no jogo', () => {
     const art = await loadLessonArt(
       async () => ({ slots: [{ ...vaga, assetKind: 'model3d' }] }),
       async () => null,
+      {},
       async () => null,
     )
     expect(art.slots[0]?.image).toBe(null)
@@ -420,6 +422,7 @@ describe('o modelo 3D da vaga entra no jogo', () => {
     const lancou = await loadLessonArt(
       async () => ({ slots: [{ ...vaga, assetKind: 'model3d' }] }),
       async () => null,
+      {},
       async () => {
         throw new Error('rede')
       },
@@ -438,6 +441,7 @@ describe('o modelo 3D da vaga entra no jogo', () => {
     const art = await loadLessonArt(
       async () => ({ slots: [vaga('passageira'), vaga('grande')] }),
       async () => null,
+      {},
       async (scene) => ((scene as { name: string }).name === 'grande' ? 'unusable' : null),
     )
     expect(art.slots.map((slot) => slot.image)).toEqual([null, null])

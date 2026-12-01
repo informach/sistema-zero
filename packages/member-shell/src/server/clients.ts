@@ -1581,6 +1581,17 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       )
     },
 
+    getPintaModel(
+      lessonId: string,
+      blockId: string,
+      signal?: AbortSignal,
+    ): Promise<GatewayResponse<{ model: unknown }>> {
+      return gw.gatewayFetch(
+        '/members/lessons/' + enc(lessonId) + '/blocks/' + enc(blockId) + '/pinta-model',
+        { method: 'GET', signal },
+      )
+    },
+
     /** Entrega o MODELO 3D do bloco de Molda (`sceneToJson`, com recado opcional). */
     submitMoldaModel(
       lessonId: string,

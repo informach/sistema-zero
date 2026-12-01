@@ -586,7 +586,10 @@ jobs:
           POSTGRES_DB: arquipelago_test
         ports:
           - 55432:5432
+        # Banco descartável: fsync em disco do runner variou além do hook de 5 s.
+        # tmpfs mantém Postgres/migrations/transações e o timeout original; não é produção.
         options: >-
+          --tmpfs /var/lib/postgresql/data:rw
           --health-cmd "pg_isready -U postgres -d arquipelago_test"
           --health-interval 5s
           --health-timeout 5s

@@ -86,6 +86,8 @@ export function moradaUniqueProblem(
   catalog: MoradaCatalog = MORADA_CATALOG,
 ): string | null {
   if (!isMoradaTrophyTier(pieceId, catalog)) return null
+  if (ignoreId && house.instances.some((i) => i.id === ignoreId && i.pieceId === pieceId))
+    return null
   if (!house.instances.some((i) => i.pieceId === pieceId && i.id !== ignoreId)) return null
   return catalog.pieces[pieceId]?.tags.includes('trophy')
     ? 'Este troféu já está na sua casa. Cada troféu entra uma vez.'
@@ -192,25 +194,11 @@ export function reconcileMoradaHouse(
   catalog: MoradaCatalog = MORADA_CATALOG,
 ): MoradaHouse {
   const normalized: MoradaHouse = MoradaHouseSchema.parse(house)
-  // Troféu e vitrine repetidos (antes de 01/12/2026 dava para pôr o mesmo várias vezes): fica um,
-  // de preferência o do quarto (a página Meu quarto não "perde" o troféu) e, entre iguais, o que
-  // tem mais peças em cima, depois a ordem do documento. Os dependentes dos que saem saem no laço
-  // de baixo.
-  const children = new Map<string, number>()
-  for (const i of normalized.instances)
-    if (i.parentId) children.set(i.parentId, (children.get(i.parentId) ?? 0) + 1)
-  const keep = new Map<string, MoradaInstance>()
-  for (const instance of normalized.instances) {
-    if (!isMoradaTrophyTier(instance.pieceId, catalog)) continue
-    const chosen = keep.get(instance.pieceId)
-    const score = (i: MoradaInstance) =>
-      (i.roomId === normalized.roomId ? 1000 : 0) + (children.get(i.id) ?? 0)
-    if (!chosen || score(instance) > score(chosen)) keep.set(instance.pieceId, instance)
-  }
+  // A leitura conserva posicionamentos anteriores, inclusive cópias legítimas antigas.
+  // A criação de novas duplicatas é recusada no salvamento contra a revisão atual.
   normalized.instances = normalized.instances.filter((instance) => {
     const piece = catalog.pieces[instance.pieceId]
-    if (!piece || piece.kind === 'pet') return false
-    return !keep.has(instance.pieceId) || keep.get(instance.pieceId) === instance
+    return piece && piece.kind !== 'pet'
   })
   let removed: boolean
   do {
@@ -262,12 +250,7 @@ export function validateMoradaHouse(
   if (instances.size !== house.instances.length) errors.push('Instâncias com id repetido.')
   // Vários objetos por encaixe (01/12/2026): sem encostar um no outro.
   const bySlot = new Map<string, MoradaInstance[]>()
-  const unique = new Set<string>()
   for (const instance of house.instances) {
-    if (isMoradaTrophyTier(instance.pieceId, catalog)) {
-      if (unique.has(instance.pieceId)) errors.push(`${instance.id}: troféu repetido na casa.`)
-      unique.add(instance.pieceId)
-    }
     const piece = catalog.pieces[instance.pieceId]
     if (!piece) errors.push(`${instance.id}: peça desconhecida.`)
     if (piece?.kind === 'pet') errors.push(`${instance.id}: pet não é uma peça posicionada.`)
@@ -335,4 +318,31 @@ export function validateMoradaHouse(
   }
   if (house.pet && catalog.pieces[house.pet]?.kind !== 'pet') errors.push('Pet desconhecido.')
   return errors
+}
+
+/** Novas cópias são recusadas; instâncias já guardadas podem ser movidas ou retiradas. */
+export function moradaTrophyChangeProblems(
+  before: MoradaHouse,
+  next: MoradaHouse,
+  catalog: MoradaCatalog = MORADA_CATALOG,
+): string[] {
+  const existing = new Map(before.instances.map((instance) => [instance.id, instance.pieceId]))
+  const byPiece = new Map<string, MoradaInstance[]>()
+  for (const instance of next.instances) {
+    if (!isMoradaTrophyTier(instance.pieceId, catalog)) continue
+    const group = byPiece.get(instance.pieceId) ?? []
+    group.push(instance)
+    byPiece.set(instance.pieceId, group)
+  }
+  const problems: string[] = []
+  for (const [pieceId, instances] of byPiece) {
+    if (instances.length <= 1) continue
+    if (instances.every((instance) => existing.get(instance.id) === pieceId)) continue
+    problems.push(
+      catalog.pieces[pieceId]?.tags.includes('trophy')
+        ? 'Este troféu já está na sua casa. Cada troféu entra uma vez.'
+        : 'A vitrine de troféus já está na sua casa.',
+    )
+  }
+  return problems
 }

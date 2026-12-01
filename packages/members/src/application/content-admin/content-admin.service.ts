@@ -18,6 +18,7 @@ import {
   studioArtSlotsIssue,
   studioProjectExampleEnvironmentIssues,
 } from '@sistemazero/core/learning'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import {
   isQuizQuestionSpeech,
   isQuizVozes,
@@ -758,9 +759,12 @@ export function assertBlockCoherent(
       throw new InvalidContentCommandError(
         'A vaga de arte precisa do desenho feito e enviado neste bloco: sem entrega pela galeria e sem modo de exploração.',
       )
-    // O mapa aponta para peças de outro desenho e não vira uma imagem do Estúdio sozinho: a
-    // conversão da aula recusaria sempre, e a criança leria "o desenho não veio" para sempre.
-    if (pintaAssetKindOf(content) === 'tilemap')
+    // A legacy seed cannot carry its other drawings. A verified complete model carries
+    // the entire dependency closure and uses the same regional target admission as the player.
+    if (
+      pintaAssetKindOf(content) === 'tilemap' &&
+      !PintaLessonModelSchema.safeParse(content.initialAsset).success
+    )
       throw new InvalidContentCommandError(
         'Um mapa não vira imagem do jogo sozinho. Use a vaga de arte num personagem, num cenário ou em peças.',
       )
@@ -911,6 +915,28 @@ export function canonicalizeBlockContent(
     return content
   }
   if (content.kind !== 'pinta') return content
+  const candidate = content.initialAsset
+  if (
+    candidate &&
+    typeof candidate === 'object' &&
+    'kind' in candidate &&
+    candidate.kind === 'pinta-lesson-model'
+  ) {
+    const model = PintaLessonModelSchema.safeParse(candidate)
+    if (!model.success)
+      throw new InvalidContentCommandError(
+        'O modelo completo precisa manter sua referência original.',
+      )
+    const canonical = { ...content, initialAsset: model.data },
+      chain = content.chain?.trim()
+    if (chain) canonical.chain = chain
+    else delete canonical.chain
+    return canonical
+  }
+  if (candidate == null)
+    throw new InvalidContentCommandError(
+      'Abra o Pinta e guarde o desenho completo antes de publicar a aula.',
+    )
   const asset = pintaAssetFromWire(content.initialAsset)
   if (!asset) throw new InvalidContentCommandError('O desenho inicial do Pinta é inválido')
   if (pintaLessonLimitIssue(asset)) {

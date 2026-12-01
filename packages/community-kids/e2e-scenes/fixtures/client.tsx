@@ -1,4 +1,5 @@
 import { isInteractiveBlock, publicInteractiveBlock } from '@sistemazero/core/learning'
+import { SCENE_IDS, sceneDefaultGoalIds, sceneModel } from '@sistemazero/core/learning/scene'
 import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSectionProvider } from '@sistemazero/member-shell/components/lesson-section-context'

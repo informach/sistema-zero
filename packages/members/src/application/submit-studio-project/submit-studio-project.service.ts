@@ -2,7 +2,13 @@ import { createHash } from 'node:crypto'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
-import { type GallerySubmission, isGallerySubmission } from '@sistemazero/core/learning'
+import {
+  type GallerySubmission,
+  isGallerySubmission,
+  isPintaLessonDelivery,
+  type PintaLessonDelivery,
+  pintaLessonDeliveryForOwner,
+} from '@sistemazero/core/learning'
 import type { Logger } from '@sistemazero/core/logging'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
@@ -23,6 +29,7 @@ import {
   submissionNote,
 } from '../../domain/learning/submission-document'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
+import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioLessonBindingRepository } from '../../domain/ports/studio-lesson-binding-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
@@ -67,6 +74,12 @@ export interface SubmitStudioProjectOptions {
     /** Server-only fresh ownership/revision check on the selected immutable work. */
     authorize?(signal: AbortSignal): Promise<void>
   }
+  /** Server-only: verified complete bytes and fresh lesson/source authorization. */
+  pintaDocument?: {
+    snapshot: PintaLessonDelivery
+    fingerprint: string
+    authorize(signal: AbortSignal): Promise<void>
+  }
   signal?: AbortSignal
   /** Impressão digital do conteúdo enviado ("envio em dia"); a galeria não tem. */
   fingerprint?: string | null
@@ -104,6 +117,7 @@ export class SubmitStudioProjectService {
     private readonly clock: () => Date,
     private readonly sections: SectionProgressionService,
     private readonly bindings?: StudioLessonBindingRepository,
+    private readonly creations?: CreationsRepository,
   ) {}
 
   async execute(
@@ -130,10 +144,25 @@ export class SubmitStudioProjectService {
       authorName = null,
       kind = 'studio',
       gallery,
+      pintaDocument,
       fingerprint = null,
     } = options
+    const documentSnapshot =
+      pintaDocument && pintaLessonDeliveryForOwner(pintaDocument.snapshot, { userId, blockId })
+    if (
+      pintaDocument &&
+      (!documentSnapshot ||
+        kind !== 'pinta' ||
+        gallery ||
+        !/^v[12]:[a-f0-9]{64}$/.test(pintaDocument.fingerprint))
+    )
+      throw new ValidationError('A cópia do desenho desta aula é inválida.')
     const project = kind === 'studio' ? copyStudioProjectJson(rawProject) : rawProject
-    const contentFingerprint = gallery ? null : fingerprint
+    const contentFingerprint = documentSnapshot
+      ? pintaDocument!.fingerprint
+      : gallery
+        ? null
+        : fingerprint
     const limits = SUBMISSION_LIMITS[kind]
     const { note, noteSpoken } = submissionNote(message, messageSpoken)
     const lesson = await owned(() => this.courses.findLessonWithContent(lessonId))
@@ -171,19 +200,23 @@ export class SubmitStudioProjectService {
     if (
       // O bloco de Molda não tem entrega pela galeria (nem o campo).
       Boolean(block.content.kind !== 'molda' && block.content.gallery) !== Boolean(gallery) ||
-      (isGallerySubmission(project) && !gallery)
+      (isGallerySubmission(project) && !gallery) ||
+      (isPintaLessonDelivery(project) && !documentSnapshot)
     )
       throw new ValidationError('Use a seleção da galeria para enviar esta atividade.')
     if (gallery && gallery.revision !== block.contentRevision) throw new LearningConflictError()
+    if (documentSnapshot && documentSnapshot.blockRevision !== block.contentRevision)
+      throw new LearningConflictError()
 
     const submissionProject =
+      documentSnapshot ??
       gallery?.snapshot ??
       prepareInlineSubmissionDocument(
         kind,
         project,
         block.content.kind === 'molda' ? block.content.maxTriangles : undefined,
       ).project
-    if (gallery) assertSubmissionDocumentSize(kind, submissionProject)
+    if (gallery || documentSnapshot) assertSubmissionDocumentSize(kind, submissionProject)
 
     if (kind === 'studio' && !gallery && project && typeof project === 'object') {
       if (this.bindings && block.content.kind === 'studio') {
@@ -215,7 +248,23 @@ export class SubmitStudioProjectService {
     let baselineId: string | undefined
     const reauthorizeSubmission = async (signal: AbortSignal) => {
       signal.throwIfAborted()
+      if (kind === 'pinta' && !gallery && !documentSnapshot) {
+        const [saved, draft] = await owned(
+          () =>
+            Promise.all([
+              this.submissions.getOne(userId, blockId),
+              this.creations?.get(userId, 'lesson-pinta', blockId, course.audience) ??
+                Promise.resolve(null),
+            ]),
+          signal,
+        )
+        if (isPintaLessonDelivery(saved?.project) || (draft && draft.formatVersion >= 8))
+          throw new ValidationError(
+            'Atualize a página para enviar o desenho completo. Seu trabalho foi preservado.',
+          )
+      }
       if (!isPythonSubmission) {
+        if (pintaDocument) await owned(() => pintaDocument.authorize(signal), signal)
         if (gallery?.authorize) await owned(() => gallery.authorize!(signal), signal)
         return
       }
@@ -308,7 +357,7 @@ export class SubmitStudioProjectService {
         title: lesson.title,
         authorName,
         project: submissionProject,
-        galleryRequestId: gallery?.snapshot.requestId,
+        galleryRequestId: documentSnapshot?.requestId ?? gallery?.snapshot.requestId,
       }),
     )
     await reauthorizeSubmission(signal)
@@ -327,7 +376,10 @@ export class SubmitStudioProjectService {
           messageSpoken: noteSpoken,
           contentFingerprint,
         },
-        { revision: authoredRevision, galleryRequestId: gallery?.snapshot.requestId },
+        {
+          revision: authoredRevision,
+          galleryRequestId: documentSnapshot?.requestId ?? gallery?.snapshot.requestId,
+        },
       ),
     )
     if (write?.duplicateGallery) return write.receipt

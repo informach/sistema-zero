@@ -10,6 +10,8 @@ Na raiz: `bun run morada:migrar`, depois `bun --no-env-file scripts/morada/encai
 
 O catálogo gerado tem arquivos por hash; extrai texturas compartilhadas para carregar sem imagens embutidas/blob no Kids. Mantém as origens e converte `dims` para XYZ. Paredes antigas recebem caixas calculadas pelos vãos autorais; batentes mantêm vãos livres; folhas sem dobradiça recebem pivô de abertura na cópia importada. Partes móveis usam colisões em coordenadas da peça em repouso, com `part` identificando o nó que as carrega.
 
+**Troféus e vitrine (01/12/2026, proposta "Montar o quarto").** Os oito troféus entram com `TROFEU_ESCALA = 0.5 / 1.85` (a conversão do herói antigo e metade do tamanho: cabem nas prateleiras da vitrine) e com os nomes que a criança lê (`trophies` no `migrar.ts`, os mesmos do quarto antigo: "Troféu do 1º Jogo", "Console de Criador"…). A vitrine (`moveis/escola/vitrine_trofeus`) vem do artes-3d sem os troféus decorativos, branch `claude/vitrine-trofeus-vazia` (`codigo/arte/escola_lote2_corredor.py`). Arquivo novo de GLB tem hash novo: o envio ao R2 vem antes do deploy do cliente.
+
 ## Conferência no navegador
 
 `bun scripts/morada/qa.ts` abre o editor real em `http://127.0.0.1:5284`; `?adulto=1` escolhe a pele adulta. Recursos privados locais, casa e revisão em memória, sem sessão/banco de produção. O playground do jogo também aceita `MORADA_QA_DIR=<pasta dos recursos>`. O servidor fica ligado apenas em 127.0.0.1.

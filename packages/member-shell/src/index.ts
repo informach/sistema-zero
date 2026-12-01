@@ -1,5 +1,6 @@
 import { createAdultProfileRoutes } from './routes/adult-profile'
 import { createCommerceRoutes } from './routes/commerce'
+import { createPintaLessonDraftCommit } from './routes/pinta-lesson-draft'
 import 'server-only'
 import { sessionCookieNames } from './lib/cookies'
 import { paletteCookieName } from './lib/palette-cookie'
@@ -143,6 +144,7 @@ export function createShell(cfg: ShellConfig) {
       members,
       session,
       palette: createPintaPaletteWrites({ gateway, session }),
+      pintaLessonDraftCommit: createPintaLessonDraftCommit({ gateway, session }),
     }),
     ...createPintaCausalRoutes({ gateway, session }),
     ...createStudioSealedWrites({ gateway, session }),

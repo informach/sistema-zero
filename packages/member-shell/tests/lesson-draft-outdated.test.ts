@@ -6,18 +6,19 @@ import {
   type StudioDraftDeps,
 } from '../src/components/studio/lesson-studio-draft'
 import { LESSON_DRAFT_OUTDATED, type LessonDraftRemote } from '../src/lib/lesson-draft-cloud'
+import { studioReplacementPort } from './fixtures/studio-replacement-port'
 
 /** Um Estúdio de mentira cuja conferência da versão da conta recusa com o erro dado. */
 function deps(recusa: unknown): StudioDraftDeps {
   return {
-    studio: {
+    studio: studioReplacementPort({
       loadProjectSnapshotForCloud: async () => null,
       validateCloudProjectSnapshot: async () => {
         throw recusa
       },
       replaceLocalProject: async () => {},
       loadProjectSummaryForCloud: async () => null,
-    } as unknown as StudioDraftDeps['studio'],
+    }),
     channel: {} as StudioDraftDeps['channel'],
     blockId: 'bloco',
     projectId: 'projeto',

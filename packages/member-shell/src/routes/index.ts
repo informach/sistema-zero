@@ -10,6 +10,8 @@ import { createLearningRoutes } from './learning'
 import { createMasteryRoutes } from './masteries'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
+import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
+import { createPintaLessonModelReadRoute, createPintaLessonReadRoutes } from './pinta-lesson-read'
 import { createProfilePreferencesRoutes } from './profile-preferences'
 import { replaceSessionLogin } from './session-login'
 import { createStudioFreeRuntimeRoutes } from './studio-free-runtime'
@@ -1650,21 +1652,45 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** GET do MESMO path: o desenho já enviado (retomar num navegador novo). */
-  const pintaSubmissionGet = {
-    GET: async (_req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
+  const pintaReads = createPintaLessonReadRoutes(session, members)
+  const pintaSubmissionGet = pintaReads.own
+  const pintaCarryover = pintaReads.chain
+
+  /**
+   * Entrega do MODELO 3D do bloco de Molda (29/11/2026), espelho do `pintaSubmit`. Só a forma
+   * mínima aqui; quem lê o documento, a geração e o teto de triângulos é o members.
+   */
+  const moldaSubmit = {
+    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
       const { lessonId, blockId } = await ctx.params
-      const { status, body } = await members.getOwnPintaSubmission(lessonId, blockId)
-      return NextResponse.json(body ?? { asset: null }, { status })
+      const raw = await req.json().catch(() => null)
+      const scene = (raw as { scene?: unknown } | null)?.scene
+      if (!scene || typeof scene !== 'object' || Array.isArray(scene)) return invalidInput()
+      const rawMessage = (raw as { message?: unknown })?.message
+      const message = typeof rawMessage === 'string' ? rawMessage.slice(0, 1000) : undefined
+      const { status, body } = await members.submitMoldaModel(
+        lessonId,
+        blockId,
+        scene,
+        message,
+        readFingerprint(raw),
+        readMessageSpoken(raw),
+      )
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
 
-  /** Desenho da aula contínua anterior (cadeia do Pinta) — 3ª prioridade de seed. */
-  const pintaCarryover = {
+  /** GET do MESMO path: o modelo já enviado (retomar num navegador novo). */
+  const moldaSubmissionGet = {
     GET: async (_req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
       const { lessonId, blockId } = await ctx.params
-      const { status, body } = await members.getPintaCarryover(lessonId, blockId)
-      return NextResponse.json(body ?? { asset: null }, { status })
+      const { status, body } = await members.getOwnMoldaSubmission(lessonId, blockId)
+      return NextResponse.json(body ?? { scene: null }, {
+        status,
+        headers: { 'Cache-Control': 'private, no-store' },
+      })
     },
   }
 
@@ -1707,13 +1733,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   }
 
   /** Os desenhos das vagas de arte do bloco de Estúdio (montados no projeto pelo bloco). */
-  const artSlots = {
-    GET: async (_req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const { lessonId, blockId } = await ctx.params
-      const { status, body } = await members.getArtSlots(lessonId, blockId)
-      return NextResponse.json(body ?? { slots: [] }, { status })
-    },
-  }
+  const artSlots = pintaReads.art
 
   // ── Recados (conversas com o professor — canal de retorno) ────────────────
   /** Caixa de entrada do aluno (suas conversas com o professor). */
@@ -2143,6 +2163,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningProgress,
     profilePreferences: createProfilePreferencesRoutes(session, gateway, paletteCookie),
     galleryDelivery: createGalleryDeliveryRoutes(session, gateway),
+    pintaLessonDelivery: createPintaLessonDeliveryRoutes(session, gateway),
     learningAttempt,
     learningHelp,
     studioSubmit,
@@ -2154,8 +2175,10 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     pintaSubmit,
     pintaSubmissionGet,
     pintaCarryover,
+    pintaModel: createPintaLessonModelReadRoute(session, members),
     moldaSubmit,
     moldaSubmissionGet,
+
     artSlots,
     teacherThreadsList,
     teacherThreadsUnread,

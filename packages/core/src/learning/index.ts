@@ -40,6 +40,7 @@ import { StudioPythonLearningLevelSchema } from '../studio/python-learning'
 import type { PintaArtSlot, StudioArtSlotImport } from './art-slots'
 import { type GalleryDeliveryConfig, isGalleryDeliveryConfig } from './gallery-delivery'
 import { type MoldaLessonBlock, moldaLessonBlockIssue } from './molda-block'
+import { PintaLessonModelSchema } from './pinta-lesson-model'
 import { isLearningPredictionContext, type LearningPredictionContext } from './prediction-context'
 import {
   castText,
@@ -1080,6 +1081,8 @@ function isManifestContent(content: unknown): boolean {
   }
   if (content.kind === 'pinta')
     return (
+      (PintaLessonModelSchema.safeParse(content.initialAsset).success &&
+        content.gallery === undefined) ||
       (content.initialAsset === null && isGalleryDeliveryConfig(content.gallery, 'pinta')) ||
       (record(content.initialAsset) &&
         text(content.initialAsset.id, 100) &&
@@ -1245,3 +1248,5 @@ export * from './manifest-destination'
 export * from './platform-action'
 
 import { isManifestQuiz, type ManifestQuiz } from './manifest-quiz'
+
+export * from './pinta-lesson-delivery'

@@ -1913,11 +1913,13 @@ export class InMemoryStudioSubmissionRepository implements StudioSubmissionRepos
         options.revision
     )
       throw new LearningConflictError()
+    if (isPintaLessonDelivery(existing?.project) && !isPintaLessonDelivery(submission.project))
+      throw new LearningConflictError()
     if (options?.galleryRequestId) {
       const key = `${submission.userId}:${submission.blockId}:${options.galleryRequestId}`
       if (this.galleryRequests.has(key)) {
         if (
-          isGallerySubmission(existing?.project) &&
+          isLessonCopySnapshot(existing?.project) &&
           existing.project.requestId === options.galleryRequestId
         )
           return { duplicateGallery: true, receipt: gallerySubmissionReceipt(existing) }
@@ -3990,6 +3992,6 @@ export class FakeCatalogGateway implements CatalogGateway {
   }
 }
 
-import { isGallerySubmission } from '@sistemazero/core/learning'
+import { isLessonCopySnapshot, isPintaLessonDelivery } from '@sistemazero/core/learning'
 import { gallerySubmissionReceipt } from '../../src/domain/learning/gallery-receipt'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'

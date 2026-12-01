@@ -3,7 +3,10 @@ import { studioProDigest } from '@sistemazero/core/studio'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { createBlankProjectSnapshot } from '../core/blankProject'
 import { gameTwoDManifest } from '../official-extensions/game-2d/manifest'
-import { regionalSceneMaterial } from '../testing/pintaRegionalMaterialFixture'
+import {
+  installPngImageBitmap,
+  regionalSceneMaterial,
+} from '../testing/pintaRegionalMaterialFixture'
 import { convertClassicToProTree } from './convertToPro'
 import { prepareEditableStudioProject } from './editableProjectValidation'
 import { readValues, writeInOneTransaction } from './idbTransaction'
@@ -22,12 +25,17 @@ import {
 } from './proRevision'
 import { retainedApplicationBudgetId } from './retainedProjectApplications'
 
+let restoreNativeBitmap = () => {}
 beforeEach(() => {
+  restoreNativeBitmap = installPngImageBitmap()
   Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
   Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
   setProjectStorageNamespace(crypto.randomUUID())
 })
-afterEach(() => setProjectStorageNamespace(''))
+afterEach(() => {
+  restoreNativeBitmap()
+  setProjectStorageNamespace('')
+})
 async function fixture() {
   const scope = captureProjectStorageScope(),
     store = createProjectStore(),

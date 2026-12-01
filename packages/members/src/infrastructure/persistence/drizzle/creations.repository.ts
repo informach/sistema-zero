@@ -5,6 +5,7 @@ import {
   pintaInventoryFloor,
 } from '@sistemazero/core/creations'
 import type { PintaCausalViewer } from '@sistemazero/core/creations/pinta-causal'
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   type PintaPaletteBase,
   type PintaPaletteCommitProof,
@@ -45,6 +46,7 @@ import {
   PALETTE_LIBRARY_TOOL,
 } from '../../../domain/creations/palette-library'
 import { PintaCausalError } from '../../../domain/creations/pinta-causal-graph'
+import { authorizePintaLessonSeal } from '../../../domain/creations/pinta-lesson-seal'
 import { PintaPaletteWriteError } from '../../../domain/creations/pinta-palette-write'
 import { StudioSealedWriteError } from '../../../domain/creations/studio-sealed-write'
 import type {
@@ -313,6 +315,15 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     private readonly db: Database,
     readonly audience: CourseAudience = 'kids',
   ) {}
+
+  async isAccountDeleting(accountId: string): Promise<boolean> {
+    const [fence] = await this.db
+      .select({ accountId: accountDeletionFences.accountId })
+      .from(accountDeletionFences)
+      .where(eq(accountDeletionFences.accountId, accountId))
+      .limit(1)
+    return Boolean(fence)
+  }
 
   async list(userId: string, tool: CreationTool): Promise<CreationSummary[]> {
     // Só as colunas do resumo público: nada de `pending_*`/`storage_ref`/ids internos — e o
@@ -896,6 +907,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     verifiedFormatVersion?: number
     paletteProof?: PintaPaletteCommitProof & { accountId: string }
     studioProof?: StudioSealedCommitProof
+    pintaLessonProof?: PintaLessonDraftSealProof
     now: Date
     limits: CreationUploadInput['limits']
   }): Promise<CreationCommitResult> {
@@ -1022,6 +1034,20 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       }
       if (row?.pendingUnit) throw new PintaCausalError('operation-conflict', input.itemId)
       if (!row) return { ok: false }
+      if (input.pintaLessonProof) {
+        const [fence] = await tx
+          .select({ accountId: accountDeletionFences.accountId })
+          .from(accountDeletionFences)
+          .where(eq(accountDeletionFences.accountId, row.accountId))
+          .limit(1)
+        if (fence) return { ok: false, reason: 'account-deleting' as const }
+      }
+      const lessonSeal = authorizePintaLessonSeal(toRecord(row), {
+        ...input,
+        audience: this.audience,
+        otherProof: Boolean(input.studioProof || input.paletteProof),
+      })
+      if (!lessonSeal.ok) return lessonSeal
       if (!studioProof && hasStudioSealedStorage(row)) throw new StudioStorageProtocolError()
       // Retry de um 200 perdido: a revisão pedida JÁ é a corrente. Idempotente — MESMO com
       // outra reserva em voo (`pending_revision` de outra aba): dizer 409 aqui faria o BFF
@@ -1131,7 +1157,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
           ? studioSealedBlobKey(studioOwner, studioProof.ticket.nonce, 'sealed')
           : proof && actor
             ? pintaPaletteBlobKey(actor, proof.ticket, 'sealed')
-            : input.storageRef
+            : lessonSeal.storageRef
       const publish = tx
         .update(creations)
         .set({

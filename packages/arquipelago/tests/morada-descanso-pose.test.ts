@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { AVATAR_CATALOG } from '@sistemazero/avatar-quarto/avatar/pack-catalog'
-import { createMoradaHouse } from '@sistemazero/avatar-quarto/morada/catalog'
+import { createMoradaHouse, MORADA_CATALOG } from '@sistemazero/avatar-quarto/morada/catalog'
 import { moradaRestPose } from '../src/sistemas/morada-descanso'
 
 test('a cadeira inicial tem assento nativo, separado da cápsula que fica ao lado', () => {
@@ -29,7 +29,11 @@ test('cama deitar usa a superfície do colisor e acompanha cômodo elevado', () 
     bed = house.instances.find((i) => i.id === 'cama-inicial')!
   house.rooms[0]!.origin = [4, 3.2, 2]
   const pose = moradaRestPose(house, bed, 'deitar')!
-  expect(pose.visual[1]).toBeCloseTo(3.2 + 0.53)
+  // O ponto de deitar desenhado pela arte (desde 01/12/2026, `deitar_0`) vence a superfície do
+  // colisor (0,53 m), que fica de reserva para cama sem ponto.
+  const piece = MORADA_CATALOG.pieces[bed.pieceId]!
+  const lying = Object.entries(piece.points).find(([n]) => /deitar|cama/.test(n))?.[1]
+  expect(pose.visual[1]).toBeCloseTo(3.2 + (lying?.position[1] ?? 0.53))
   expect(pose.visual[0]).toBeCloseTo(4 + bed.position[0])
   expect(moradaRestPose(house, bed, 'sentar')).toBeNull()
 })

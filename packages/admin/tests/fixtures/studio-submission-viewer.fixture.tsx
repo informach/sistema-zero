@@ -64,7 +64,8 @@ async function waitForElement<T>(find: () => T | null): Promise<T> {
     const found = find()
     if (found) return found
     await act(async () => {
-      await Promise.resolve()
+      // Native project admission can finish on the event loop, beyond the microtask queue.
+      await new Promise((resolve) => setTimeout(resolve, 0))
     })
   }
   throw new Error('Elemento esperado não apareceu depois de esvaziar a fila de updates.')

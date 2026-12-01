@@ -235,7 +235,7 @@ export async function restoreLocalProjectBackup(
   return { id: project.id, name: project.name, warnings }
 }
 
-function recordBelongsTo(id: string, key: string) {
+export function preservedProjectRecordBelongsTo(id: string, key: string) {
   const parts =
     /^sz:(?:v[0-9]+:)?(project(?:-[a-z-]+)?|game-storage|builder-deletion|history-index|history-file):(.+)$/.exec(
       key,
@@ -285,7 +285,8 @@ export async function exportPreservedProjectRecords(
   onPartial?: () => void,
 ): Promise<string> {
   const keys = (await readAllKeys(scope.store)).filter(
-    (key): key is string => typeof key === 'string' && recordBelongsTo(projectId, key),
+    (key): key is string =>
+      typeof key === 'string' && preservedProjectRecordBelongsTo(projectId, key),
   )
   const values = await readPhysicalProjectRecords(scope.store, keys)
   const indexed = keys.map((key, index) => [key, values[index]] as const)

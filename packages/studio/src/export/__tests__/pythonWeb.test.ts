@@ -7,6 +7,8 @@ import {
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
   PYTHON_MOLDA_SCENE_FEATURE,
+  PYTHON_PINTA_REGIONS_FEATURE,
+  PYTHON_PINTA_SCENE_MODULE_PATHS,
   PYTHON_PINTA_WORLD_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
 import {
@@ -18,8 +20,11 @@ import {
   MIME_DA_CENA_PARA_STUDIO,
 } from '@sistemazero/molda-cenarios-core/studio'
 import { unzipSync } from 'fflate'
+import { decodeProjectAsset } from '../../core/assetBinary'
+import { PGZERO_EXTENSION } from '../../runtime/python/pgzero/contract'
 import { pythonWebBytesSha256 } from '../../runtime/python/webFiles'
 import { pythonEnvironmentFixture } from '../../state/fixtures/pythonEnvironment'
+import { regionalSceneMaterial } from '../../testing/pintaRegionalMaterialFixture'
 import { exportProject } from '../exportProject'
 import { buildPythonSourceFiles } from '../pythonSource'
 import { buildPythonWebFiles } from '../pythonWeb'
@@ -36,6 +41,7 @@ async function fixture(
   launcher = true,
   completeReader = false,
   sceneReader = false,
+  regionalReader = false,
 ) {
   const { project, environment } = await pythonEnvironmentFixture(kind)
   const contents = new Map<string, Uint8Array<ArrayBuffer>>()
@@ -54,6 +60,18 @@ async function fixture(
     ...(launcher ? ['standalone.mjs'] : []),
   ])
     contents.set(path, new TextEncoder().encode(`inert:${path}`))
+  if (regionalReader) {
+    const { buildPythonPintaScenesModule } = await import('../../runtime/python/pintaScenesModule')
+    const legacySource = await Bun.file(
+      new URL('../../runtime/python/pygame/py/pinta.py', import.meta.url),
+    ).text()
+    for (const canvas of ['python-pygame', 'python-pgzero', 'python-raylib-2d'] as const) {
+      const source = buildPythonPintaScenesModule(
+        canvas === 'python-pygame' ? { canvas, legacySource } : { canvas, environment: 'browser' },
+      )
+      contents.set(PYTHON_PINTA_SCENE_MODULE_PATHS[canvas], new TextEncoder().encode(source))
+    }
+  }
   const distribution = StudioPythonDistributionSchema.parse({
     version: 1,
     pyodideVersion: '314.0.7',
@@ -61,6 +79,7 @@ async function fixture(
     features: [
       ...(completeReader ? [PYTHON_PINTA_WORLD_FEATURE] : []),
       ...(sceneReader ? [PYTHON_MOLDA_SCENE_FEATURE] : []),
+      ...(regionalReader ? [PYTHON_PINTA_REGIONS_FEATURE] : []),
     ],
     providedModules: [],
     previewHostAudioVersion: 1,
@@ -365,3 +384,46 @@ test('context cancellation during distribution fetch prevents any further file c
   )
   expect(f.seen).toEqual([f.host.metadataURL])
 })
+
+for (const kind of ['classic', 'pro'] as const)
+  for (const supported of [false, true]) {
+    test(
+      'pacote web regional Python ' + kind + ': distribuição regional ' + supported,
+      async () => {
+        const f = await fixture(kind, true, false, false, supported)
+        const material = { ...(await regionalSceneMaterial()), proPath: 'images/vila.png' }
+        f.project.installedExtensions = [{ ...PGZERO_EXTENSION, installedAt: 1 }]
+        f.project.assets = [material]
+        const before = JSON.stringify(f.project)
+        if (!supported) {
+          await expect(
+            buildPythonWebFiles(f.project, f.environment, new AbortController().signal),
+          ).rejects.toThrow('ambiente')
+          expect(f.seen).toEqual([f.host.metadataURL])
+        } else {
+          const result = await buildPythonWebFiles(
+            f.project,
+            f.environment,
+            new AbortController().signal,
+          )
+          const payload = await verifyStudioPythonWebPayload(
+            JSON.parse(result.files['payload.json'] as string),
+          )
+          expect(result.files['project/images/vila.png']).toEqual(
+            decodeProjectAsset(material.dataUrl).bytes,
+          )
+          expect(payload.snapshot.configuration.runtime).toEqual(f.project.runtime)
+          expect(f.revisions).toEqual([payload.snapshot.revision])
+          await result.revalidate()
+          expect(f.revisions).toEqual([payload.snapshot.revision, payload.snapshot.revision])
+          for (const [path, bytes] of f.contents)
+            expect(result.files['runtime/' + f.release.manifestSha256 + '/' + path]).toEqual(bytes)
+          const attributions = JSON.parse(result.files['asset-attributions.json'] as string)
+          expect(
+            attributions.assets.some((asset: { path: string }) => asset.path === material.proPath),
+          ).toBe(true)
+        }
+        expect(JSON.stringify(f.project)).toBe(before)
+      },
+    )
+  }

@@ -138,6 +138,7 @@ function BlockRenderer({
       return (
         <PintaBlockView
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as unknown as PintaBlock}
           pintaState={(block.pintaState as PintaStateView | null | undefined) ?? null}
         />

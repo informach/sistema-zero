@@ -32,7 +32,11 @@ import {
 } from '../../src/domain/course/course.errors'
 import { quizGateFingerprint } from '../../src/domain/course/quiz'
 import { LessonDraftConflictError } from '../../src/domain/learning/lesson-draft.errors'
-import type { LessonDraftRepository } from '../../src/domain/ports/lesson-draft-repository.port'
+import { assertPintaModelReferences } from '../../src/domain/learning/pinta-lesson-model'
+import type {
+  LessonDraftModelAdmission,
+  LessonDraftRepository,
+} from '../../src/domain/ports/lesson-draft-repository.port'
 import type { StudioAuthoringPolicy } from '../../src/domain/studio/authoring-policy'
 import { studioChainCandidate } from '../../src/domain/studio/chain-environment'
 import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
@@ -123,9 +127,11 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
     expectedRevision: string,
     _operationId: string,
     document: LessonDraftDocument,
+    admission?: LessonDraftModelAdmission,
   ) {
     const draft = await this.read(lessonId)
     if (draft.revision !== expectedRevision) throw new LessonDraftConflictError()
+    assertPintaModelReferences(draft.document, document, admission?.verifiedPintaModels)
     const [exampleIssue] = lessonStudioProjectExampleIssues(document.sections, document.blocks)
     if (exampleIssue) throw new ValidationError(exampleIssue.message)
     const lesson = await this.courses.findLesson(lessonId)
@@ -210,7 +216,12 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
     if (!anterior) throw new ContentNotFoundError('Não há restauração para desfazer.')
     return this.replace(lessonId, authorId, expectedRevision, operationId, anterior)
   }
-  async change(lessonId: string, authorId: string, command: LessonDraftCommand) {
+  async change(
+    lessonId: string,
+    authorId: string,
+    command: LessonDraftCommand,
+    admission?: LessonDraftModelAdmission,
+  ) {
     const draft = await this.read(lessonId)
     if (draft.revision !== command.expectedRevision) throw new LessonDraftConflictError()
     return this.replace(
@@ -219,6 +230,7 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
       command.expectedRevision,
       command.operationId,
       applyLessonDraftChange(draft.document, command.change),
+      admission,
     )
   }
   async validate(lessonId: string, expectedRevision: string, readyVideoIds: string[]) {

@@ -20,6 +20,7 @@ const { persistAsset, persistAssets, setPintaStorageNamespace } = await import(
 const {
   exportAssetForStudio,
   exportLoadedAssetForStudio,
+  exportLessonDocumentForStudio,
   listGalleryForStudio,
   NEEDS_TILESET_MESSAGE,
 } = await import('./studioLibrary')
@@ -436,5 +437,55 @@ describe('validateStudioPayloadSize', () => {
         tilemapFront: { ...tilemapMeta, tileset: bigSheet },
       }),
     ).toBe('sheet-too-big')
+  })
+})
+
+describe('exportLessonDocumentForStudio', () => {
+  it('admite o envelope completo e exporta o vetor sem ler a galeria de outro perfil', async () => {
+    const { writePintaLessonDocument } = await import('../assets/lesson')
+    const vector = createVectorBackgroundAsset({ name: 'modelo-da-aula', width: 20, height: 10 })
+    vector.shapes.push(redRect())
+    const file = await writePintaLessonDocument(vector, [vector])
+    if (!file.ok) throw Error(file.reason)
+    const original = await exportLoadedAssetForStudio(vector)
+    resetIdbMockStats()
+    expect(await exportLessonDocumentForStudio(file.json)).toEqual(original)
+    expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
+  })
+  it('recusa documento futuro ou cortado antes de tentar um export parcial', async () => {
+    const { writePintaLessonDocument } = await import('../assets/lesson')
+    const vector = createVectorBackgroundAsset({ name: 'modelo', width: 20, height: 10 })
+    const file = await writePintaLessonDocument(vector, [vector])
+    if (!file.ok) throw Error(file.reason)
+    resetIdbMockStats()
+    await expect(
+      exportLessonDocumentForStudio(JSON.stringify({ ...JSON.parse(file.json), version: 2 })),
+    ).rejects.toThrow('peças precisam estar completos')
+    await expect(exportLessonDocumentForStudio(file.json.slice(0, -5))).rejects.toThrow(
+      'peças precisam estar completos',
+    )
+    expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
+  })
+})
+
+it('destino PNG sem rasterização disponível recusa a imagem em vez de devolver SVG', async () => {
+  const { writePintaLessonDocument } = await import('../assets/lesson')
+  const vector = createVectorBackgroundAsset({ name: 'imagem-portatil', width: 20, height: 10 })
+  const file = await writePintaLessonDocument(vector, [vector])
+  if (!file.ok) throw Error(file.reason)
+  expect(
+    await exportLessonDocumentForStudio(file.json, {
+      raster: 'png',
+      limits: {
+        dimension: 32,
+        imagePixels: 1024,
+        totalImagePixels: 1024,
+        imageBytes: 65_536,
+        dataUrlChars: 100_000,
+      },
+    }),
+  ).toEqual({
+    ok: false,
+    reason: 'raster-failed',
   })
 })
