@@ -14,6 +14,7 @@ import { and, eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
 import { LearnerActivityService } from '../../src/application/learning/learner-activity.service'
 import { LearnerLessonStateService } from '../../src/application/learning/learner-lesson-state.service'
+import { LearnerLessonViewService } from '../../src/application/learning/learner-lesson-view.service'
 import { LearnerQuizService } from '../../src/application/learning/learner-quiz.service'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
@@ -21,6 +22,7 @@ import { generateSerial } from '../../src/domain/certificate/certificate'
 import {
   CertificateGateNotIssuedError,
   CourseNotFoundError,
+  LessonLockedError,
   LessonNotFoundError,
   QuizBlockNotFoundError,
   QuizCooldownError,
@@ -1211,6 +1213,108 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       await holder
       await pending
     }
+  })
+
+  function nativeLessonView(now: () => Date = clock) {
+    return new LearnerLessonViewService({
+      courses: new DrizzleLearningCourseProgressReader(current().db, now),
+      sections: nativeSections(now),
+      clock: now,
+    })
+  }
+
+  test('vista nativa oculta blocos futuros e critérios privados e mantém a retomada com outro autorizador', async () => {
+    const c = child(),
+      fixture = await nativeActivityFixture(),
+      viewService = nativeLessonView()
+    const locked = await viewService.read(c.scope, fixture.lesson)
+    expect(locked.blocks).toEqual([])
+    expect(
+      locked.sections?.find((section) => section.id === fixture.activitySectionId)?.blockIds,
+    ).toEqual([])
+    expect(
+      locked.sections?.find((section) => section.id === fixture.activitySectionId)?.completion,
+    ).toBeUndefined()
+    expect(Object.hasOwn(locked, 'commerceAccessSource')).toBe(false)
+    await preferences().setPalette(c.scope, 'green')
+    await nativeSections().checkAction(c.scope, fixture.lesson, {
+      id: randomUUID(),
+      sectionId: fixture.sectionId,
+      revision: fixture.input.structureRevision,
+    })
+    await fixture.service.navigate(c.scope, fixture.lesson, fixture.activitySectionId)
+    const unlocked = await viewService.read(withAnotherAuthorizer(c.scope), fixture.lesson)
+    expect(unlocked.blocks.map((block) => block.id)).toEqual([
+      fixture.videoId,
+      fixture.materialId,
+      fixture.activityId,
+    ])
+    expect(unlocked.learningProgress?.sectionId).toBe(fixture.activitySectionId)
+    expect(JSON.stringify(unlocked).includes('correctChoiceId')).toBe(false)
+    expect(JSON.stringify(unlocked).includes(c.creator)).toBe(false)
+  })
+
+  test('vista nativa do quiz projeta aprovação e repetições sem entregar gabarito no GET', async () => {
+    const c = child(),
+      fixture = await nativeQuizFixture(true),
+      viewService = nativeLessonView()
+    const before = await viewService.read(c.scope, fixture.lesson)
+    expect(before.blocks[0]?.quizState?.passed).toBe(false)
+    expect(JSON.stringify(before).includes('correctChoiceIds')).toBe(false)
+    expect(JSON.stringify(before).includes('explanation')).toBe(false)
+    await fixture.service.check(c.scope, fixture.lesson, fixture.blockId, fixture.command(true))
+    const after = await viewService.read(withAnotherAuthorizer(c.scope), fixture.lesson)
+    expect(after.blocks[0]?.quizState?.passed).toBe(true)
+    expect(after.blocks[0]?.quizState?.retryAvailableAt).toBeNull()
+    expect(after.sectionProgress?.sections[0]?.status).toBe('completed')
+  })
+
+  test('vista nativa respeita sequência do curso e só abre aula seguinte após conclusão real da anterior', async () => {
+    const c = child(),
+      first = await platformActionFixture(),
+      next = await platformActionFixture(),
+      viewService = nativeLessonView()
+    await current()
+      .db.update(lessons)
+      .set({ courseId: first.courseId, moduleId: first.lesson.moduleId, sortOrder: 1 })
+      .where(eq(lessons.id, next.lessonId))
+    await current()
+      .db.update(courses)
+      .set({ sequentialLock: true })
+      .where(eq(courses.id, first.courseId))
+    const nextLesson = await serverLesson(next.lessonId)
+    expect(await rejected(() => viewService.read(c.scope, nextLesson))).toBeInstanceOf(
+      LessonLockedError,
+    )
+    await preferences().setPalette(c.scope, 'green')
+    await nativeSections().checkAction(c.scope, first.lesson, {
+      id: randomUUID(),
+      sectionId: first.sectionId,
+      revision: first.input.structureRevision,
+    })
+    await nativeLessonState().complete(c.scope, first.lesson)
+    expect((await viewService.read(withAnotherAuthorizer(c.scope), nextLesson)).id).toBe(
+      next.lessonId,
+    )
+  })
+
+  test('vista nativa recusa prova que vence na projeção depois das leituras SQL', async () => {
+    const c = child(),
+      fixture = await nativeQuizFixture(true)
+    let time = base,
+      projectionCalls = 0
+    const now = () => new Date(time)
+    const viewService = new LearnerLessonViewService({
+      courses: new DrizzleLearningCourseProgressReader(current().db, now),
+      sections: nativeSections(now),
+      clock: () => {
+        if (++projectionCalls === 2) time = base + 2001
+        return now()
+      },
+    })
+    expect(await rejected(() => viewService.read(c.scope, fixture.lesson))).toBeInstanceOf(
+      LearningIdentityUnavailableError,
+    )
   })
 
   test('conclusão e retomada preservam sujeito e origem entre guardiões sem depender do login do criador', async () => {

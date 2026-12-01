@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: projeção nativa da aula (01/12/2026, sem DI)
+
+LearnerLessonViewService usa curso/sequência/fatos qualificados e projeção
+compartilhada com GetLessonService em lesson-detail-projection. Não fabrica fonte
+comercial nem aceita privileged; o legado preserva sua fonte real. Regras e
+gabaritos continuam privados, blocos futuros ocultos, retomada preservada.
+learning-storage-window extrai capture do SQL sem alterar prazos e permite
+conferência final após projetar a resposta. Controle RED0/1 ao remover esse guard;
+restaurado SQL111/533, HTTP público exato123/589; review independente limpo.
+Sem DDL/DI/UI nova. Composição com licença real, entregas/objetivos e demais
+consumidores continuam pendentes; não encerrar021001 ouP102 por este recorte.
+
+
 ## P1-02: progresso de curso por sujeito (01/12/2026, sem DI)
 
 LearningCourseProgressReader usa um snapshot de curso/grade publicada em módulos

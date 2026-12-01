@@ -1,46 +1,18 @@
 import { ForbiddenError } from '@sistemazero/core/http'
-import {
-  type LearningStorageContext,
-  LearningStorageContextSchema,
-  type LearningStorageIdentity,
-  LearningStorageIdentitySchema,
+import type {
+  LearningStorageContext,
+  LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
 import { eq, sql } from 'drizzle-orm'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
+import { captureLearningStorageWindow } from '../../../domain/learning/learning-storage-window'
 import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import type { Database } from './db'
 import { accountDeletionFences, canonicalLearnerProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
-
-function capture(contextInput: LearningStorageContext, clock: () => Date) {
-  const context = LearningStorageContextSchema.parse(contextInput),
-    started = clock().getTime()
-  const identity = LearningStorageIdentitySchema.parse(
-    context.kind === 'adult_account'
-      ? { kind: 'adult_account', accountId: context.accountId }
-      : context.scope.identity,
-  )
-  const deadline = Math.min(
-    started + 2000,
-    context.kind === 'learner_profile' ? Date.parse(context.scope.validUntil) : Infinity,
-  )
-  if (
-    !Number.isFinite(started) ||
-    (context.kind === 'learner_profile' && Date.parse(context.scope.checkedAt) > started) ||
-    deadline <= started
-  )
-    throw new LearningIdentityUnavailableError()
-  const assertCurrent = () => {
-    const end = clock().getTime()
-    if (!Number.isFinite(end) || end < started || end >= deadline)
-      throw new LearningIdentityUnavailableError()
-    return end
-  }
-  return { identity, started: new Date(started), deadline, assertCurrent }
-}
 
 async function assertLifecycle(tx: Transaction, identity: LearningStorageIdentity) {
   if (identity.kind === 'adult_account') {
@@ -71,7 +43,7 @@ export async function withLearningStorageRead<T>(
   clock: () => Date,
   work: (tx: Transaction, identity: LearningStorageIdentity) => Promise<T>,
 ): Promise<T> {
-  const current = capture(input, clock)
+  const current = captureLearningStorageWindow(input, clock)
   return db.transaction(
     async (tx) => {
       current.assertCurrent()
@@ -91,7 +63,7 @@ export async function withLearningStorageWrite<T>(
   clock: () => Date,
   work: (tx: Transaction, identity: LearningStorageIdentity, at: Date) => Promise<T>,
 ): Promise<T> {
-  const current = capture(input, clock),
+  const current = captureLearningStorageWindow(input, clock),
     identity = current.identity
   try {
     return await db.transaction(async (tx) => {

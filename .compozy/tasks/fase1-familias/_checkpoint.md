@@ -3,6 +3,25 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa: projeção nativa da aula preparada, sem DI.**
+LearnerLessonViewService usa curso/sequência/fatos qualificados e a mesma
+apresentação pública extraída de GetLessonService. Gabaritos, regras e blocos
+futuros ocultos; retomada e estado de quiz preservados ao trocar autorizador.
+Wrapper legado mantém fonte comercial REAL; nativeview não fabrica matrícula/
+commerceSource nem aceita privileged. Saída interna ainda exige contrato de
+licença real na composição pública. Capture de contexto/janela extraído do
+SQL para learning-storage-window sem mudar regra; projeção reconfere prazo
+depois do últimoSQL. Controle sem conferência final RED0/1; restaurado SQL111/533.
+HTTP público EXATO123/589 em10arquivos e revisão independente limpa. SemDDL/UI
+nova/DI. Preferências/Gateway/provider LOCAL continuam fora desta publicação.
+dab4c7eea publicado: SQL7 GitHub46595155482 aprovado; tipos46595155504 em
+andamento na última consulta. Global a07 ainda em E2E/testes, sem novo produtor
+Auth READY confirmado. Não ligar consumidor antes de comprovar verifiedActor.
+Próximo: entregas/objetivos e composição de autorização+pipeline; depois efeitos
+derivados/Jornada/ferramentas/threads/jobs, remoçãoV2 eUX.021001 continua aberto.
+P1-01 única etapa concluída, restanteP102 obrigatório; nenhum release comercial.
+
+
 **P1-02 ativa: progresso de curso por sujeito preparado, sem DI.**
 LearningCourseProgressReader reúne curso/grade publicada/conclusões/última
 atividade em readonlysnapshot. Mesmo conjunto publicado em módulos ativos para

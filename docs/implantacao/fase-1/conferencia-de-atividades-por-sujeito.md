@@ -156,7 +156,29 @@ adotar o histórico desconhecido de outra. GET não cria perfil ou classificaç�
 SQL 107 testes/516 asserções; revisão independente sem novo achado. Sem DI,
 DDL, migração operacional ou inferência de acesso pelo catálogo.
 
-### Corte público ainda pendente
+### Projeção da aula para o aprendiz
+
+`LearnerLessonViewService` usa o progresso de curso qualificado, a sequência das
+aulas e os fatos das seções. Compartilha os mesmos mapeadores, proteção de
+gabaritos, critérios públicos e escolha do ponto de retomada do serviço atual.
+Partes bloqueadas não devolvem seus blocos ou regras privadas. O fluxo nativo
+não recebe um parâmetro de privilégio para simular um aprendiz da equipe.
+
+A projeção foi extraída para `lesson-detail-projection.ts`. O serviço antigo
+continua anexando sua fonte comercial real; o novo leitor não inventa uma
+matrícula ou fonte para preencher esse campo. Sua saída é uma projeção interna,
+cujo contrato comercial precisa ser composto com a decisão real de acesso antes
+da publicação da API.
+
+O capturador de identidade e prazo foi extraído do helper SQL para
+`learning-storage-window.ts`, mantendo suas regras. O leitor confere novamente
+essa janela após projetar a resposta: se vencer depois do último SELECT, o
+conteúdo não é entregue. O controle sem essa última conferência reproduziu
+RED 0/1; com a conferência restaurada, a regressão SQL passou em 111 testes e
+533 asserções. A versão pública exata da extração passou em 123 testes e 589
+asserções. Revisão independente sem novo achado; sem DI, DDL ou tela nova.
+
+### Composição pública ainda pendente
 
 Este recorte não encerra o achado 021001 no consumidor: o corte real ainda
 precisa integrar todos os leitores e escritores da aula, retirar os caminhos

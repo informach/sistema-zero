@@ -163,6 +163,13 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_learner_lesson_view_prepared",
+          "sql": "111pass/0fail/533asserts",
+          "publicHttpRegression": "123pass/0fail/589asserts, exact public source and original DI; private provider cutover excluded",
+          "review": "Independent read-only review clean; no new empty round",
+          "scope": "Native learner view uses qualified course sequence and section facts, shared public mappers/feedback/resume projection, no privileged bypass or manufactured commerce source. Pure context/window capture extracted unchanged from SQL helper; final projection window guard proved by controlled removal RED0/1 and restored full SQL GREEN. Hidden blocks/private rules/quiz answers remain hidden. No DI, DDL, public license composition or UI change."
+        },
+        {
           "kind": "native_course_progress_reader_prepared",
           "sql": "107pass/0fail/516asserts",
           "review": "Independent read-only review clean; no new empty round",
