@@ -99,6 +99,7 @@ export const entitlementAccessHeads = members.table(
   },
   (t) => [
     primaryKey({ columns: [t.entitlementId] }),
+    unique('entitlement_access_head_proof_uq').on(t.entitlementId, t.revision, t.snapshotHash),
     foreignKey({
       name: 'entitlement_access_head_entitlement_fk',
       columns: [t.entitlementId],

@@ -223,6 +223,20 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       grant.paidAt = paidAt.toISOString()
       const state = { now: Date.parse(observation.observedAt) + 1, rpcCalls: 0 },
         clock = () => new Date(Math.max(state.now, Date.now()))
+      function grantService(connection: typeof members, graceDays = 0) {
+        return new GrantEntitlementService({
+          catalog: {
+            async resolveOfferEntitlements() {
+              throw new Error('Financial purchases must not use the mutable catalog')
+            },
+          },
+          entitlements: new DrizzleEntitlementRepository(connection.db),
+          purchaseContracts: new DrizzlePurchaseContractRepository(connection.db),
+          unitOfWork: new DrizzleGrantEntitlementUnitOfWork(connection.db),
+          newId: () => crypto.randomUUID(),
+          graceDays,
+        })
+      }
       function receiver(
         connection: typeof members,
         override?: FinancialSourceUnitOfWork,
@@ -252,18 +266,7 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
               },
             },
           }),
-          grants: new GrantEntitlementService({
-            catalog: {
-              async resolveOfferEntitlements() {
-                throw new Error('Financial purchases must not use the mutable catalog')
-              },
-            },
-            entitlements: new DrizzleEntitlementRepository(connection.db),
-            purchaseContracts: new DrizzlePurchaseContractRepository(connection.db),
-            unitOfWork: new DrizzleGrantEntitlementUnitOfWork(connection.db),
-            newId: () => crypto.randomUUID(),
-            graceDays,
-          }),
+          grants: grantService(connection, graceDays),
           financial: override ?? new DrizzleFinancialSourceUnitOfWork(connection.db, clock),
         })
       }
@@ -296,7 +299,34 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
           (scope) => scope.normalizeRights(),
         )
       }
-      return { grant, receiver, counts, context, state, clock, source, cash, paidAt, normalize }
+      return {
+        grant,
+        receiver,
+        counts,
+        context,
+        state,
+        clock,
+        source,
+        cash,
+        paidAt,
+        normalize,
+        grantLegacy: () =>
+          grantService(members).execute({
+            ...grant,
+            grantedAt: new Date(grant.paidAt),
+            ...(grant.subscription
+              ? {
+                  subscription: {
+                    ...grant.subscription,
+                    billingPeriod: {
+                      startsAt: paidAt.toISOString(),
+                      endsAt: addUtcCalendarMonths(paidAt, 1).toISOString(),
+                    },
+                  },
+                }
+              : {}),
+          }),
+      }
     }
 
     async function projectedVisitor(f: Awaited<ReturnType<typeof fixture>>) {
@@ -314,6 +344,54 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       if (rows.length !== 1) throw new Error('Expected the single actual derived visitor')
       return rows[0]!
     }
+
+    test.each([
+      false,
+      true,
+    ])('a former first-grant writer cannot commit a fulfilled source without access reconciliation, historical receipts: %s', async (historical) => {
+      const f = await fixture(false, 'kids'),
+        real = new DrizzleFinancialSourceUnitOfWork(members.db, f.clock),
+        incomplete: FinancialSourceUnitOfWork = {
+          run(input, work) {
+            return real.run(input, (scope) =>
+              work({
+                ...scope,
+                async normalizeRights() {
+                  return { access: [], hosting: [] }
+                },
+              }),
+            )
+          },
+        }
+      if (historical) {
+        expect((await f.grantLegacy()).granted).toBe(2)
+        const before = await f.counts()
+        expect(before).toMatchObject({ entitlements: 2, contracts: 1, heads: 0 })
+      }
+      expect(
+        await sqlRejection(f.receiver(members, incomplete).execute(f.grant, f.context)),
+      ).toMatchObject({ code: '23514', constraint: 'entitlement_access_reconciliation_required' })
+      expect(await f.counts()).toEqual({
+        entitlements: historical ? 2 : 0,
+        contracts: historical ? 1 : 0,
+        inbox: 0,
+        heads: 0,
+        sources: 0,
+        outbox: 0,
+      })
+      expect(
+        await rig.db
+          .sql`select 1 from members.entitlement_access_heads where account_id=${f.grant.userId}`,
+      ).toHaveLength(0)
+      expect((await f.receiver(members).execute(f.grant, f.context)).value?.granted).toBe(
+        historical ? 0 : 2,
+      )
+      expect((await projectedVisitor(f)).revision).toBe(1)
+      expect(
+        await rig.db
+          .sql`select 1 from members.entitlement_access_reconciliations where account_id=${f.grant.userId}`,
+      ).toHaveLength(2)
+    })
 
     test.each([
       'kids',
@@ -345,6 +423,40 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       expect(counts).toEqual({ money: 1, contracts: 1, hosting: 1, access: 2 })
       await f.normalize()
       expect((await projectedVisitor(f)).revision).toBe(1)
+    })
+
+    test('a real legacy subscription visitor is reconciled at registration and its physical child cannot escape the parent writer fence', async () => {
+      const f = await fixture(true, 'kids')
+      expect((await f.grantLegacy()).granted).toBe(2)
+      expect((await f.receiver(members).execute(f.grant, f.context)).value?.granted).toBe(0)
+      const visitor = await projectedVisitor(f)
+      expect(visitor.source_id).toBe(f.grant.paymentId)
+      expect(visitor.parent_id).toBe(f.source.id)
+      expect(
+        await sqlRejection(rig.db.sql`delete from members.entitlements where id=${visitor.id}`),
+      ).toMatchObject({ code: '23514', constraint: 'financial_entitlement_delete_fenced' })
+      expect(
+        await sqlRejection(
+          rig.db
+            .sql`update members.entitlements set source_id=${crypto.randomUUID()},version=version+1 where id=${visitor.id}`,
+        ),
+      ).toMatchObject({ code: '23514', constraint: 'financial_entitlement_identity' })
+      expect(
+        await sqlRejection(
+          rig.db
+            .sql`update members.entitlements set expires_at=${new Date(Date.now() + 86_400_000).toISOString()},version=version+1 where id=${visitor.id}`,
+        ),
+      ).toMatchObject({ code: '23514', constraint: 'financial_writer_required' })
+      const after = await projectedVisitor(f)
+      expect(after.snapshot).toEqual(visitor.snapshot)
+      const [observed] = await rig.db
+        .sql`select entitlement_version,source_kind,source_id from members.entitlement_access_reconciliations where entitlement_id=${visitor.id}`
+      expect(observed?.source_kind).toBe('payment')
+      expect(observed?.source_id).toBe(f.grant.paymentId)
+      expect(
+        await rig.db
+          .sql`select 1 from members.entitlement_access_heads where account_id=${f.grant.userId}`,
+      ).toHaveLength(2)
     })
 
     test('Kids recurring visitor keeps its physical origin and parent financial head after cancellation', async () => {

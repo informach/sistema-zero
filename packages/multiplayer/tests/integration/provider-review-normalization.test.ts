@@ -735,13 +735,21 @@ test.each([
   [false, 2],
   [true, 3],
   [false, 3],
-] as const)('a valid old normalizer cannot authorize a reviewed source and cannot overwrite its replacement, positive: %s, version: %s', async (hosting, oldVersion) => {
+] as const)('an old partial writer cannot commit a reviewed source or replace its current normalization, positive: %s, version: %s', async (hosting, oldVersion) => {
   const f = await fixture(false, hosting)
   await f.warn()
   const input = await f.observe()
-  await f.unit.run(input, async (scope) => {
-    await f.prepared.apply(scope)
-  })
+  expect(
+    await sqlRejection(
+      f.unit.run(input, async (scope) => {
+        await f.prepared.apply(scope)
+      }),
+    ),
+  ).toMatchObject({ code: '23514', constraint: 'entitlement_access_reconciliation_required' })
+  expect(
+    await rig.db.sql`select 1 from members.entitlements where user_id=${f.accountId}`,
+  ).toHaveLength(0)
+  const replacement = await f.apply(true)
   const row = await new DrizzleEntitlementRepository(members.db).findByIdempotencyKey(
     `payment:${f.source.id}:${f.fulfillment.items[0]?.productId}`,
   )
@@ -802,14 +810,10 @@ test.each([
         : [],
     },
   }
-  await members.db.transaction((tx) =>
-    new DrizzleHostingSourceStore(tx, { accountId: f.accountId, source }, f.clock).write(proposal),
-  )
   const policies = new DrizzleStudioHostingPolicyRepository(members.db)
   const original = await policies.resolve(f.binding, f.clock)
   expect(original.multiplayer.allowed).toBe(false)
   expect(original.multiplayer.reason).toBe(hosting ? 'SERVICE_UNAVAILABLE' : 'HOSTING_UNAVAILABLE')
-  const replacement = await f.apply()
   expect(replacement.value?.policy.multiplayer.reason).toBe(
     hosting ? 'SERVICE_UNAVAILABLE' : 'HOSTING_UNAVAILABLE',
   )

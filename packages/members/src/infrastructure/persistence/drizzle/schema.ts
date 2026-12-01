@@ -3,6 +3,7 @@ import {
   entitlementAccessHeads,
   entitlementAccessSnapshots,
 } from './entitlement-access-head-schema'
+import { entitlementAccessReconciliations } from './entitlement-access-reconciliation-schema'
 import {
   entitlementAccessDefinitions,
   entitlementAccessIntervals,
@@ -17,6 +18,7 @@ export {
   entitlementAccessHeads,
   entitlementAccessSnapshots,
 } from './entitlement-access-head-schema'
+export { entitlementAccessReconciliations } from './entitlement-access-reconciliation-schema'
 export {
   entitlementAccessDefinitions,
   entitlementAccessIntervals,
@@ -4082,6 +4084,7 @@ export const cenarioPerfisPublicados = members.table(
 )
 
 export const schema = {
+  entitlementAccessReconciliations,
   entitlementAccessHeads,
   entitlementAccessSnapshots,
   entitlementAccessDefinitions,

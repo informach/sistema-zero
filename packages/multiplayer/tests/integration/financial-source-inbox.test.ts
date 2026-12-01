@@ -21,6 +21,7 @@ import {
 } from '../../../members/src/domain/entitlement/financial-coverage'
 import { MURAL_GIFT_ACCESS } from '../../../members/src/domain/entitlement/mural-visitor'
 import { capturePurchaseContract } from '../../../members/src/domain/entitlement/purchase-contract'
+import type { FinancialSourceScope } from '../../../members/src/domain/ports/financial-source-transaction.port'
 import { lockBillingAccount } from '../../../members/src/infrastructure/persistence/drizzle/billing-owner-lock'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
@@ -207,6 +208,11 @@ async function fixture(
     contractHash: contract.contractHash,
   }
   const unit = new DrizzleFinancialSourceUnitOfWork(connection.db, () => new Date(now))
+  async function apply(scope: FinancialSourceScope) {
+    const result = await prepared.apply(scope)
+    await scope.normalizeRights()
+    return result
+  }
   return {
     accountId,
     source,
@@ -219,6 +225,7 @@ async function fixture(
     contract,
     grant,
     unit,
+    apply,
     setClock: (value: number) => {
       now = value
     },
@@ -1174,7 +1181,7 @@ test('an old audited writer cannot commit without reconciliation; the current Ad
     )
     if (!row) throw new Error('Missing controlled entitlement')
     expect(await sqlRejection(legacyAuditedRevoke(f, row.id))).toMatchObject({
-      constraint: 'entitlement_access_admin_reconciled',
+      constraint: 'entitlement_access_reconciliation_current',
     })
   }
   const decisions = await policies.resolve(binding, f.clock)
@@ -1226,7 +1233,7 @@ test('an old audited writer cannot silently replace a manual restoration; the cu
   expect((await policies.resolve(binding, f.clock)).multiplayer.allowed).toBe(true)
   f.setClock(f.clock().getTime() + 1)
   expect(await sqlRejection(legacyAuditedRevoke(f, ids[0]!))).toMatchObject({
-    constraint: 'entitlement_access_admin_reconciled',
+    constraint: 'entitlement_access_reconciliation_current',
   })
   expect((await policies.resolve(binding, f.clock)).multiplayer.allowed).toBe(true)
   await admin.execute({ id: ids[0]!, actorId: randomUUID(), action: 'revoke' })
@@ -1251,7 +1258,7 @@ test('an outdated Admin dependency cannot create hosting uncertainty when origin
     )
     if (!row) throw new Error('Missing controlled entitlement')
     expect(await sqlRejection(legacyAuditedRevoke(f, row.id))).toMatchObject({
-      constraint: 'entitlement_access_admin_reconciled',
+      constraint: 'entitlement_access_reconciliation_current',
     })
     await admin.execute({ id: row.id, actorId: randomUUID(), action: 'revoke' })
   }
@@ -1372,10 +1379,10 @@ test('Admin hosting reaction rolls back entitlement, audit, source heads and epo
 
 test('actual financial snapshot, head, receipt and prepared grant commit together; fresh replay keeps the version', async () => {
   const f = await fixture()
-  const first = await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  const first = await f.unit.run(f.input, (scope) => f.apply(scope))
   expect(first.outcome).toBe('applied')
   expect(first.value?.granted).toBe(2)
-  const replay = await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  const replay = await f.unit.run(f.input, (scope) => f.apply(scope))
   expect(replay.outcome).toBe('refreshed')
   expect(replay.value?.granted).toBe(0)
   const [head] = await rig.db
@@ -1390,8 +1397,7 @@ test('actual financial snapshot, head, receipt and prepared grant commit togethe
   const fresh = await f.journal.resolveCurrent(f.input.requested, f.input.expectedConsumerId)
   f.setClock(Date.parse(fresh.observedAt) + 100)
   expect(
-    (await f.unit.run({ ...f.input, observation: fresh }, (scope) => f.prepared.apply(scope)))
-      .outcome,
+    (await f.unit.run({ ...f.input, observation: fresh }, (scope) => f.apply(scope))).outcome,
   ).toBe('refreshed')
   const [refreshed] = await rig.db
     .sql`select source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
@@ -1415,18 +1421,64 @@ test('an empty accepted source retains its version before the actual paid grant 
     .sql`select source_version,snapshot from members.financial_entitlement_source_heads where source_id=${f.source.id}`
   expect(Number(head?.source_version)).toBe(f.pending.reference.sourceVersion)
   expect(head?.snapshot.facts.captures).toHaveLength(0)
-  expect((await f.unit.run(f.input, (scope) => f.prepared.apply(scope))).value?.granted).toBe(2)
+  expect((await f.unit.run(f.input, (scope) => f.apply(scope))).value?.granted).toBe(2)
+})
+
+test('a later fulfillment marker cannot bypass access completeness when the financial head was already registered', async () => {
+  const f = await fixture()
+  // Historical partial writer: real original SQL receipts, but its completion marker was omitted.
+  // Financial evidence is still supplied by the actual Payments journal, never by this fixture.
+  await new DrizzleGrantEntitlementUnitOfWork(connection.db).run(f.accountId, (scope) =>
+    f.prepared.apply({
+      ...scope,
+      contracts: {
+        find: scope.contracts.find.bind(scope.contracts),
+        capture: scope.contracts.capture.bind(scope.contracts),
+        async markFulfilled() {},
+      },
+    }),
+  )
+  await f.unit.run(f.input, async (scope) => {
+    await scope.contracts.capture(f.contract.proposal)
+  })
+  expect(
+    await rig.db
+      .sql`select 1 from members.financial_entitlement_source_heads where source_id=${f.source.id}`,
+  ).toHaveLength(1)
+  expect(
+    await rig.db.sql`select 1 from members.entitlements where user_id=${f.accountId}`,
+  ).toHaveLength(2)
+  expect(
+    await sqlRejection(
+      new DrizzlePurchaseContractRepository(connection.db).markFulfilled(
+        f.accountId,
+        f.source,
+        f.contract.contractHash,
+      ),
+    ),
+  ).toMatchObject({ code: '23514', constraint: 'entitlement_access_reconciliation_required' })
+  const contract = await new DrizzlePurchaseContractRepository(connection.db).find(
+    f.accountId,
+    f.source,
+  )
+  expect(contract?.fulfilledAt).toBeNull()
+  expect((await f.unit.run(f.input, (scope) => f.apply(scope))).value?.granted).toBe(0)
+  expect(
+    await rig.db
+      .sql`select 1 from members.entitlement_access_reconciliations where account_id=${f.accountId}`,
+  ).toHaveLength(2)
 })
 
 test('real Payments evidence and a stored stacked purchase anchor produce the original six-month window', async () => {
   const first = await fixture()
-  await first.unit.run(first.input, (scope) => first.prepared.apply(scope))
+  await first.unit.run(first.input, (scope) => first.apply(scope))
   const second = await fixture({
     accountId: first.accountId,
     fulfillment: { ...first.fulfillment, stackOnActiveSameOffer: true },
   })
   const result = await second.unit.run(second.input, async (scope) => {
     await second.prepared.apply(scope)
+    await scope.normalizeRights()
     const item = await scope.entitlements.findByIdempotencyKey(
       `payment:${second.source.id}:${second.fulfillment.items[0]!.productId}`,
     )
@@ -1861,7 +1913,7 @@ test('a financial transaction cannot project another account using its acquired 
 
 test('a prepared grant for a different payment cannot use an accepted source transaction', async () => {
   const f = await fixture()
-  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  await f.unit.run(f.input, (scope) => f.apply(scope))
   const otherPaymentId = randomUUID()
   const wrong = await f.grant.prepare({
     userId: f.accountId,
@@ -1905,12 +1957,12 @@ test('failure after grant rolls back the complete Members transaction without ch
       .sql`select source_id from members.purchase_fulfillment_contracts where account_id=${f.accountId}`,
   ).toHaveLength(0)
   expect((await f.payments.findById(f.source.id))?.status).toBe('PAID')
-  expect((await f.unit.run(f.input, (scope) => f.prepared.apply(scope))).value?.granted).toBe(2)
+  expect((await f.unit.run(f.input, (scope) => f.apply(scope))).value?.granted).toBe(2)
 })
 
 test('newer refunded source prevents an old paid callback; an unseen pending version is recorded obsolete', async () => {
   const f = await fixture()
-  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  await f.unit.run(f.input, (scope) => f.apply(scope))
   const payment = await f.payments.findById(f.source.id)
   if (!payment) throw new Error('Controlled payment missing')
   payment.refund({ refundedAt: await financialInstant(f) })
@@ -1919,7 +1971,7 @@ test('newer refunded source prevents an old paid callback; an unseen pending ver
   const observation = await f.journal.resolveCurrent(current.reference, f.input.expectedConsumerId)
   f.setClock(Date.parse(observation.observedAt) + 100)
   await f.unit.run({ ...f.input, requested: current.reference, observation }, async (scope) => {
-    // Controlled financial application for the storage test, not the final normalizer.
+    // Apply the actual original refund and normalize both rights in this same commit.
     for (const item of f.fulfillment.items) {
       const row = await scope.entitlements.findByIdempotencyKey(
         `payment:${f.source.id}:${item.productId}`,
@@ -1928,6 +1980,7 @@ test('newer refunded source prevents an old paid callback; an unseen pending ver
       row.revoke(new Date(observation.snapshot.facts.captures[0]!.refundedAt!))
       expect(await scope.entitlements.update(row)).toBe(true)
     }
+    await scope.normalizeRights()
   })
   let called = false
   const stale = await f.unit.run(f.input, async () => {
@@ -1955,10 +2008,8 @@ test('newer refunded source prevents an old paid callback; an unseen pending ver
 test('two SQL connections serialize the same source and never duplicate grants or receipts', async () => {
   const f = await fixture()
   const results = await Promise.all([
-    f.unit.run(f.input, (scope) => f.prepared.apply(scope)),
-    new DrizzleFinancialSourceUnitOfWork(other.db, f.clock).run(f.input, (scope) =>
-      f.prepared.apply(scope),
-    ),
+    f.unit.run(f.input, (scope) => f.apply(scope)),
+    new DrizzleFinancialSourceUnitOfWork(other.db, f.clock).run(f.input, (scope) => f.apply(scope)),
   ])
   expect(results.map((result) => result.outcome).sort()).toEqual(['applied', 'refreshed'])
   expect(results.map((result) => result.value?.granted).sort()).toEqual([0, 2])
@@ -1970,7 +2021,7 @@ test('two SQL connections serialize the same source and never duplicate grants o
 
 test('ownership, definition, evidence hashes and stale proof cannot change an accepted head', async () => {
   const f = await fixture()
-  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  await f.unit.run(f.input, (scope) => f.apply(scope))
   let called = false
   for (const input of [
     { ...f.input, accountId: randomUUID() },
@@ -2077,7 +2128,7 @@ test('caller mutations after the first await cannot replace ownership, contract 
       oneTimeStartsAt: f.contract.proposal.purchasedAt.toISOString(),
     })
     expect(coverage.windows).toHaveLength(1)
-    return f.prepared.apply(scope)
+    return f.apply(scope)
   })
   f.input.accountId = randomUUID()
   f.input.expectedConsumerId = 'changed-owner'
@@ -2149,7 +2200,7 @@ test('a deleted account cannot claim a financial source whose purchase contract 
 
 test('SQL guards preserve ownership, the current head and immutable financial receipts', async () => {
   const f = await fixture()
-  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  await f.unit.run(f.input, (scope) => f.apply(scope))
   expect(
     await sqlRejection(
       rig.db
@@ -2216,7 +2267,10 @@ test('SQL guards preserve ownership, the current head and immutable financial re
 
 test('the database refuses to commit a financial head with a pending or mismatched receipt', async () => {
   const f = await fixture()
-  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  // Isolate the financial inbox guard before fulfillment creates dependent access-head FKs.
+  await f.unit.run(f.input, async (scope) => {
+    await scope.contracts.capture(f.contract.proposal)
+  })
   for (const outcome of [null, 'applied'] as const) {
     const eventId = randomUUID(),
       sourceVersion = f.input.observation.reference.sourceVersion + 1
@@ -2241,7 +2295,7 @@ test('the database refuses to commit a financial head with a pending or mismatch
 
 test('an unverified legacy writer cannot extend or reassign an entitlement after its source is fenced', async () => {
   const f = await fixture()
-  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  await f.unit.run(f.input, (scope) => f.apply(scope))
   const repo = new DrizzleEntitlementRepository(connection.db)
   const item = await repo.findByIdempotencyKey(
     `payment:${f.source.id}:${f.fulfillment.items[0]!.productId}`,
@@ -2266,7 +2320,7 @@ test('an unverified legacy writer cannot extend or reassign an entitlement after
 
 test('actual admin authority can update a fenced source, but an unsigned marker without its receipt cannot commit', async () => {
   const f = await fixture()
-  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  await f.unit.run(f.input, (scope) => f.apply(scope))
   const repo = new DrizzleEntitlementRepository(connection.db)
   const item = await repo.findByIdempotencyKey(
     `payment:${f.source.id}:${f.fulfillment.items[0]!.productId}`,
@@ -2298,14 +2352,14 @@ test('actual admin authority can update a fenced source, but an unsigned marker 
         await scoped.update(row)
       }),
     )
-    expect(rejected.constraint).toBe('financial_admin_receipt_missing')
+    expect(rejected.constraint).toBe('entitlement_access_reconciliation_current')
   }
   expect((await repo.findById(item.id))?.expiresAt?.toISOString()).toBe('2028-01-01T00:00:00.000Z')
 })
 
 test('natural expiry needs no fake admin action and fenced deletion retains the financial head', async () => {
   const f = await fixture({ paidAt: new Date(Date.now() - 2 * 366 * 86_400_000) })
-  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  await f.unit.run(f.input, (scope) => f.apply(scope))
   const repo = new DrizzleEntitlementRepository(connection.db)
   await repo.expireLapsed(new Date(), 100)
   const rows = await repo.listByUserId(f.accountId)

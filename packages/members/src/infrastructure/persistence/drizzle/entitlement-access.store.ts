@@ -3,6 +3,7 @@ import { FinancialSourceReferenceSchema } from '@sistemazero/core/commerce'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
+import { captureEntitlementAccessReconciliation } from '../../../domain/entitlement/entitlement-access-reconciliation'
 import {
   assertEntitlementAccessSnapshot,
   EntitlementAccessConflictError,
@@ -17,6 +18,7 @@ import {
   entitlementAccessHeads as heads,
   entitlementAccessSnapshots as snapshots,
 } from './entitlement-access-head-schema'
+import { entitlementAccessReconciliations as reconciliations } from './entitlement-access-reconciliation-schema'
 import { entitlements } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -89,7 +91,7 @@ export class DrizzleEntitlementAccessStore {
       })
       .sort((a, b) => a.binding.entitlementId.localeCompare(b.binding.entitlementId))
     const ids = this.ids(proposals.map((entry) => entry.binding.entitlementId))
-    await this.lock(ids)
+    const rows = await this.lock(ids)
     const now = new Date(this.clock().getTime())
     if (
       !Number.isFinite(now.getTime()) ||
@@ -106,6 +108,14 @@ export class DrizzleEntitlementAccessStore {
         now.toISOString(),
       ),
     )
+    const actual = new Map(rows.map((row) => [row.id, row])),
+      receipts = prepared.map(({ snapshot }) =>
+        captureEntitlementAccessReconciliation(
+          actual.get(snapshot.proposal.binding.entitlementId),
+          snapshot,
+          now.toISOString(),
+        ),
+      )
     const sealed = await new DrizzleEntitlementAccessDefinitionStore(this.tx).sealAll(
       definitions,
       now,
@@ -139,6 +149,34 @@ export class DrizzleEntitlementAccessStore {
         await this.tx.insert(heads).values({ ...columns, createdAt: now, updatedAt: now })
       }
     }
+    for (const receipt of receipts) {
+      const { state } = receipt,
+        columns = {
+          entitlementId: state.entitlementId,
+          recordVersion: state.version,
+          accountId: state.accountId,
+          productId: state.productId,
+          sourceKind: state.source.kind,
+          sourceId: state.source.id,
+          entitlementVersion: state.entitlementVersion,
+          status: state.status,
+          expiresAt: state.expiresAt === null ? null : new Date(state.expiresAt),
+          revokedAt: state.revokedAt === null ? null : new Date(state.revokedAt),
+          originalSnapshotHash: state.originalSnapshotHash,
+          accessRevision: state.access.revision,
+          accessSnapshotHash: state.access.snapshotHash,
+          stateHash: receipt.stateHash,
+          recordedAt: new Date(receipt.recordedAt),
+        }
+      await this.tx
+        .insert(reconciliations)
+        .values(columns)
+        .onConflictDoUpdate({
+          target: reconciliations.entitlementId,
+          set: columns,
+          setWhere: sql`${reconciliations.stateHash}<>${columns.stateHash}`,
+        })
+    }
     return prepared
   }
 
@@ -157,14 +195,26 @@ export class DrizzleEntitlementAccessStore {
     await this.tx.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${`members-purchase-contract:${this.source.kind}:${this.source.id}`},0))`,
     )
-    if (!ids.length) return
+    if (!ids.length) return []
     const rows = await this.tx
-      .select({ id: entitlements.id })
+      .select({
+        id: entitlements.id,
+        userId: entitlements.userId,
+        productId: entitlements.productId,
+        sourceKind: entitlements.sourceKind,
+        sourceId: entitlements.sourceId,
+        version: entitlements.version,
+        status: entitlements.status,
+        expiresAt: entitlements.expiresAt,
+        revokedAt: entitlements.revokedAt,
+        originalSnapshotHash: sql<string>`members.entitlement_access_digest(${entitlements.snapshot})`,
+      })
       .from(entitlements)
       .where(and(eq(entitlements.userId, this.accountId), inArray(entitlements.id, [...ids])))
       .orderBy(asc(entitlements.id))
       .for('update')
     if (rows.length !== ids.length) throw new EntitlementAccessConflictError()
+    return rows
   }
 
   private async current(ids: readonly string[]) {

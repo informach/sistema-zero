@@ -10,16 +10,26 @@ import { ReceiveFinancialPurchaseService } from '../../../members/src/applicatio
 import { captureEntitlementCoursePolicyDependency } from '../../../members/src/domain/entitlement/course-access-policy'
 import { captureEntitlementAccessDefinition } from '../../../members/src/domain/entitlement/entitlement-access-definition'
 import {
+  assertEntitlementAccessReconciliation,
+  captureEntitlementAccessReconciliation,
+  inspectEntitlementAccessReconciliation,
+} from '../../../members/src/domain/entitlement/entitlement-access-reconciliation'
+import {
   EMPTY_ENTITLEMENT_ACCESS_AUDIT_HASH,
   ENTITLEMENT_ACCESS_NORMALIZER,
   EntitlementAccessConflictError,
   type EntitlementAccessProposal,
 } from '../../../members/src/domain/entitlement/entitlement-access-state'
 import { normalizeEntitlementLicensedCourseCoverage } from '../../../members/src/domain/entitlement/financial-admin-coverage'
+import type { FinancialSourceScope } from '../../../members/src/domain/ports/financial-source-transaction.port'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleEntitlementAccessStore } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-access.store'
 import { DrizzleEntitlementAccessDefinitionStore } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-access-definition.store'
+import {
+  entitlementAccessHeads,
+  entitlementAccessSnapshots,
+} from '../../../members/src/infrastructure/persistence/drizzle/entitlement-access-head-schema'
 import { DrizzleFinancialSourceUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/financial-source.transaction'
 import { financialEntitlementSourceHeads } from '../../../members/src/infrastructure/persistence/drizzle/financial-source-schema'
 import { DrizzleGrantEntitlementUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
@@ -82,7 +92,7 @@ async function rejected(operation: Promise<unknown>) {
   }
   throw new Error('Expected rejection')
 }
-async function fixture() {
+async function fixture(paidAt = new Date(Date.now() - 100)) {
   const grant = financialPurchaseGrantFixture(),
     consumerId = 'actual-money-owner'
   const payments = new DrizzlePaymentRepository(money.db),
@@ -101,7 +111,6 @@ async function fixture() {
   await payments.save(payment)
   const cash = await payments.findById(payment.id)
   if (!cash) throw new Error('Stored payment missing')
-  const paidAt = new Date(Date.now() - 100)
   cash.markPaid(paidAt)
   await payments.save(cash)
   const source = { kind: 'payment' as const, id: cash.id },
@@ -225,6 +234,20 @@ async function fixture() {
     connection.db.transaction((tx) =>
       new DrizzleEntitlementAccessStore(tx, context, clock).writeAll([next], defs),
     )
+  async function transact<T>(work: (scope: FinancialSourceScope) => Promise<T>) {
+    const observed = await journal.observe(source, consumerId),
+      observation = await journal.resolveCurrent(observed.reference, consumerId)
+    return new DrizzleFinancialSourceUnitOfWork(members.db, clock).run(
+      {
+        accountId: context.accountId,
+        expectedConsumerId: consumerId,
+        requested: observation.reference,
+        observation,
+        contractHash: proposal.binding.contractHash,
+      },
+      work,
+    )
+  }
   return {
     grant,
     row,
@@ -238,8 +261,205 @@ async function fixture() {
     context,
     clock,
     write,
+    transact,
   }
 }
+
+async function reconciliation(id: string) {
+  const [row] = await rig.db.sql`select members.entitlement_access_reconciliation_state(r) as state,
+    state_hash,recorded_at from members.entitlement_access_reconciliations r where entitlement_id=${id}`
+  if (!row) throw new Error('Actual physical reconciliation is missing')
+  return assertEntitlementAccessReconciliation({
+    state: row.state,
+    stateHash: row.state_hash,
+    recordedAt: new Date(String(row.recorded_at)).toISOString(),
+  })
+}
+
+test('SQL physical receipts match the canonical domain codec and a clock-only replay preserves the original observation', async () => {
+  const f = await fixture(),
+    first = await reconciliation(f.row.id),
+    stored = await members.db.transaction((tx) =>
+      new DrizzleEntitlementAccessStore(tx, f.context, f.clock).readMany([f.row.id]),
+    ),
+    head = stored.get(f.row.id)
+  expect(first).toEqual(
+    captureEntitlementAccessReconciliation(
+      { ...f.row, originalSnapshotHash: digest(f.row.snapshot) },
+      head,
+      first.recordedAt,
+    ),
+  )
+  expect(first.state.access.revision).toBe(1)
+  await f.write()
+  expect(await reconciliation(f.row.id)).toEqual(first)
+  const [constraint] = await rig.db
+    .sql`select condeferrable,condeferred from pg_constraint where conname='entitlement_access_reconciliation_head_fk'`
+  expect(constraint).toEqual({ condeferrable: true, condeferred: true })
+})
+
+test('a former writer cannot change the physical CAS at the same financial version and omit access reconciliation', async () => {
+  const f = await fixture(),
+    receipt = await reconciliation(f.row.id)
+  const failure = await sqlRejection(
+    f.transact(async (scope) => {
+      const item = (await scope.entitlements.findById(f.row.id))!
+      item.extendTo(new Date(f.row.expiresAt!.getTime() + 1000), f.clock())
+      expect(await scope.entitlements.update(item)).toBe(true)
+    }),
+  )
+  expect(failure).toMatchObject({
+    code: '23514',
+    constraint: 'entitlement_access_reconciliation_current',
+  })
+  const [current] = await members.db
+    .select()
+    .from(entitlements)
+    .where(eq(entitlements.id, f.row.id))
+  expect(current?.version).toBe(f.row.version)
+  expect(current?.expiresAt).toEqual(f.row.expiresAt)
+  expect(await reconciliation(f.row.id)).toEqual(receipt)
+})
+
+test('one actual normalization observes the final CAS of multiple writes without adding a business permission revision', async () => {
+  const f = await fixture(),
+    before = await reconciliation(f.row.id)
+  const result = await f.transact(async (scope) => {
+    for (const offset of [1000, 2000]) {
+      const item = (await scope.entitlements.findById(f.row.id))!
+      item.extendTo(new Date(f.row.expiresAt!.getTime() + offset), f.clock())
+      expect(await scope.entitlements.update(item)).toBe(true)
+    }
+    return scope.normalizeRights()
+  })
+  expect(result.value?.access).toEqual([
+    { entitlementId: f.row.id, revision: 1, licensed: 'resolved', manual: 'none' },
+  ])
+  const after = await reconciliation(f.row.id)
+  expect(after.state.entitlementVersion).toBe(before.state.entitlementVersion + 2)
+  expect(after.stateHash).not.toBe(before.stateHash)
+  expect(after.state.access).toEqual(before.state.access)
+  expect(after.state.expiresAt).toBe(new Date(f.row.expiresAt!.getTime() + 2000).toISOString())
+  const [history] = await rig.db
+    .sql`select count(*)::int as n from members.entitlement_access_snapshots where entitlement_id=${f.row.id}`
+  expect(history?.n).toBe(1)
+})
+
+test('a proven natural expiration preserves the old receipt and a later unchanged normalization may observe its new physical CAS', async () => {
+  const f = await fixture(new Date(Date.now() - 240 * 86_400_000)),
+    before = await reconciliation(f.row.id),
+    repository = new DrizzleEntitlementRepository(members.db),
+    item = (await repository.findById(f.row.id))!
+  expect(item.expiresAt!.getTime()).toBeLessThan(Date.now())
+  item.expire(f.clock())
+  expect(await repository.update(item)).toBe(true)
+  const [expired] = await members.db
+      .select()
+      .from(entitlements)
+      .where(eq(entitlements.id, f.row.id)),
+    heads = await members.db.transaction((tx) =>
+      new DrizzleEntitlementAccessStore(tx, f.context, f.clock).readMany([f.row.id]),
+    )
+  if (!expired) throw new Error('Actual expired receipt missing')
+  expect(await reconciliation(f.row.id)).toEqual(before)
+  expect(
+    inspectEntitlementAccessReconciliation(
+      before,
+      { ...expired, originalSnapshotHash: digest(expired.snapshot) },
+      heads.get(f.row.id),
+      f.clock().toISOString(),
+    ),
+  ).toMatchObject({ status: 'matched', via: 'natural-expiration' })
+  expect((await f.write())[0]?.outcome).toBe('unchanged')
+  const after = await reconciliation(f.row.id)
+  expect(after.state.status).toBe('expired')
+  expect(after.state.entitlementVersion).toBe(expired.version)
+  expect(after.state.access).toEqual(before.state.access)
+  expect(after.stateHash).not.toBe(before.stateHash)
+})
+
+test('reconciliation cannot be deleted, fabricated, rebound or pointed at an old or missing head', async () => {
+  const f = await fixture(),
+    before = await reconciliation(f.row.id)
+  for (const [field, value, constraint] of [
+    ['state_hash', '0'.repeat(64), 'entitlement_access_reconciliation_hash'],
+    ['entitlement_version', 1, 'entitlement_access_reconciliation_actual'],
+    ['account_id', randomUUID(), 'entitlement_access_reconciliation_actual'],
+    ['product_id', randomUUID(), 'entitlement_access_reconciliation_actual'],
+    ['source_id', randomUUID(), 'entitlement_access_reconciliation_actual'],
+    ['access_revision', 2, 'entitlement_access_reconciliation_actual'],
+    ['access_snapshot_hash', '0'.repeat(64), 'entitlement_access_reconciliation_actual'],
+  ] as const) {
+    expect(
+      await sqlRejection(
+        rig.db.sql.unsafe(
+          `update members.entitlement_access_reconciliations set ${field}=$1 where entitlement_id=$2`,
+          [value, f.row.id],
+        ),
+      ),
+    ).toMatchObject({ code: '23514', constraint })
+  }
+  expect(
+    await sqlRejection(
+      rig.db
+        .sql`delete from members.entitlement_access_reconciliations where entitlement_id=${f.row.id}`,
+    ),
+  ).toMatchObject({ code: '23514', constraint: 'entitlement_access_reconciliation_retained' })
+  expect(await reconciliation(f.row.id)).toEqual(before)
+})
+
+test('the deferred current-head reference refuses a valid new business head when its physical receipt is omitted', async () => {
+  const f = await fixture(),
+    next = reviewInput(f),
+    before = await reconciliation(f.row.id)
+  let captured:
+    | {
+        head: typeof entitlementAccessHeads.$inferSelect
+        history: typeof entitlementAccessSnapshots.$inferSelect
+      }
+    | undefined
+  await rejected(
+    members.db.transaction(async (tx) => {
+      await new DrizzleEntitlementAccessStore(tx, f.context, f.clock).writeAll(
+        [next.proposal],
+        [next.definition],
+      )
+      const [head] = await tx
+          .select()
+          .from(entitlementAccessHeads)
+          .where(eq(entitlementAccessHeads.entitlementId, f.row.id)),
+        [history] = await tx
+          .select()
+          .from(entitlementAccessSnapshots)
+          .where(eq(entitlementAccessSnapshots.eventId, head!.eventId))
+      if (!head || !history) throw new Error('Uncommitted actual proof missing')
+      captured = { head, history }
+      throw new Error('Capture actual next proof and roll it back')
+    }),
+  )
+  if (!captured) throw new Error('Actual proof was not captured')
+  const proof = captured,
+    failure = await sqlRejection(
+      members.db.transaction(async (tx) => {
+        await new DrizzleEntitlementAccessDefinitionStore(tx).sealAll([next.definition], f.clock())
+        await tx.insert(entitlementAccessSnapshots).values(proof.history)
+        await tx
+          .update(entitlementAccessHeads)
+          .set(proof.head)
+          .where(eq(entitlementAccessHeads.entitlementId, f.row.id))
+      }),
+    )
+  expect([
+    'entitlement_access_reconciliation_head_fk',
+    'entitlement_access_reconciliation_required',
+  ]).toContain(failure.constraint ?? '')
+  expect(await reconciliation(f.row.id)).toEqual(before)
+  const [current] = await members.db
+    .select()
+    .from(entitlementAccessHeads)
+    .where(eq(entitlementAccessHeads.entitlementId, f.row.id))
+  expect(current?.revision).toBe(1)
+})
 
 function reviewInput(f: { proposal: EntitlementAccessProposal }) {
   const definition = {
