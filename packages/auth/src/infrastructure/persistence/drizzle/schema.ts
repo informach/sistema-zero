@@ -356,12 +356,18 @@ export const profileAdmissions = auth.table(
     nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
     leaseId: uuid('lease_id'),
     leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    currentAttemptId: uuid('current_attempt_id'),
     lastErrorCode: text('last_error_code'),
     completedAt: timestamp('completed_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
+    foreignKey({
+      name: 'profile_admissions_current_attempt_fk',
+      columns: [t.currentAttemptId, t.profileId],
+      foreignColumns: [profileAdmissionAttempts.id, profileAdmissionAttempts.profileId],
+    }).onDelete('restrict'),
     uniqueIndex('profile_admissions_account_request_uq').on(t.accountUserId, t.requestId),
     index('profile_admissions_pending_idx')
       .on(t.nextAttemptAt, t.profileId)
@@ -1751,7 +1757,109 @@ export const profileCreationIntents = auth.table(
   ],
 )
 
+/** Attempts append new identities; source/operation snapshots never change during their lifecycle. */
+export const profileAdmissionAttempts = auth.table(
+  'profile_admission_attempts',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profileCreationIntents.profileId, { onDelete: 'restrict' }),
+    userId: uuid('user_id').notNull(),
+    authorityRef: uuid('authority_ref').notNull(),
+    sourceKind: text('source_kind').$type<GrantSource['kind']>().notNull(),
+    sourceId: uuid('source_id').notNull(),
+    sourceVersion: integer('source_version').notNull(),
+    allocationId: uuid('allocation_id').notNull(),
+    reservationOperationId: uuid('reservation_operation_id').notNull(),
+    cancellationOperationId: uuid('cancellation_operation_id').notNull(),
+    materializationOperationId: uuid('materialization_operation_id').notNull(),
+    predecessorId: uuid('predecessor_id'),
+    state: text('state')
+      .$type<
+        'pending' | 'waiting_predecessor' | 'cancelling' | 'needs_action' | 'cancelled' | 'admitted'
+      >()
+      .notNull(),
+    cancelAction: text('cancel_action').$type<'cancel' | 'replace' | 'regularize'>(),
+    failureCode: text('failure_code'),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    unique('profile_admission_attempts_identity_uq').on(t.id, t.profileId),
+    unique('profile_admission_attempts_allocation_uq').on(t.allocationId),
+    unique('profile_admission_attempts_reservation_uq').on(t.reservationOperationId),
+    unique('profile_admission_attempts_cancellation_uq').on(t.cancellationOperationId),
+    unique('profile_admission_attempts_materialization_uq').on(t.materializationOperationId),
+    unique('profile_admission_attempts_successor_uq').on(t.predecessorId),
+    foreignKey({
+      name: 'profile_admission_attempts_predecessor_fk',
+      columns: [t.predecessorId, t.profileId],
+      foreignColumns: [t.id, t.profileId],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'profile_admission_attempts_authority_fk',
+      columns: [t.authorityRef, t.profileId, t.userId],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'profile_admission_attempts_state_ck',
+      sql`${t.state} in ('pending','waiting_predecessor','cancelling','needs_action','cancelled','admitted')`,
+    ),
+    check(
+      'profile_admission_attempts_versions_ck',
+      sql`${t.version} > 0 and ${t.sourceVersion} > 0`,
+    ),
+    check(
+      'profile_admission_attempts_kind_ck',
+      sql`${t.sourceKind} in ('purchase','institution_contract','institution_link','scholarship','manual','legacy','work_continuity')`,
+    ),
+    check(
+      'profile_admission_attempts_cancel_ck',
+      sql`(${t.state} = 'cancelling' and ${t.cancelAction} is not null and ${t.cancelAction} in ('cancel','replace','regularize')) or (${t.state} <> 'cancelling' and ${t.cancelAction} is null)`,
+    ),
+    check(
+      'profile_admission_attempts_operations_ck',
+      sql`${t.reservationOperationId} <> ${t.cancellationOperationId} and ${t.reservationOperationId} <> ${t.materializationOperationId} and ${t.cancellationOperationId} <> ${t.materializationOperationId}`,
+    ),
+    check(
+      'profile_admission_attempts_predecessor_ck',
+      sql`${t.predecessorId} is null or ${t.predecessorId} <> ${t.id}`,
+    ),
+  ],
+)
+
+/** Durable idempotency of parent changes, separate from the original creation acceptance. */
+export const profileAdmissionChanges = auth.table(
+  'profile_admission_changes',
+  {
+    id: uuid('id').primaryKey(),
+    userId: uuid('user_id').notNull(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    profileId: uuid('profile_id').notNull(),
+    attemptId: uuid('attempt_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    unique('profile_admission_changes_request_uq').on(t.userId, t.requestId),
+    foreignKey({
+      name: 'profile_admission_changes_attempt_fk',
+      columns: [t.attemptId, t.profileId],
+      foreignColumns: [profileAdmissionAttempts.id, profileAdmissionAttempts.profileId],
+    }).onDelete('restrict'),
+    check('profile_admission_changes_hash_ck', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+  ],
+)
+
 export const schema = {
+  profileAdmissionAttempts,
+  profileAdmissionChanges,
   guardianCreationDeclarations,
   profileCreationIntents,
   guardianshipPolicies,

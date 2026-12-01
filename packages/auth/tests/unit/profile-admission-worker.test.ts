@@ -127,6 +127,33 @@ test('one cycle has a bounded count and never preclaims leases behind a slow rem
   expect(limits).toEqual(Array(20).fill(1))
 })
 
+test('one existing worker alternates canonical and legacy work within its bounded cycle', async () => {
+  const { port } = repository(),
+    order: string[] = []
+  port.claimPending = async () => {
+    order.push('legacy')
+    return [{ ...job }]
+  }
+  const admission = new ProfileAdmissionService(
+    port,
+    {
+      async initialize() {
+        return 'admitted'
+      },
+    },
+    () => now,
+    logger,
+    {
+      async processNext() {
+        order.push('family')
+        return true
+      },
+    },
+  )
+  expect(await admission.runCycle()).toBe(20)
+  expect(order).toEqual(Array.from({ length: 20 }, (_, i) => (i % 2 === 0 ? 'family' : 'legacy')))
+})
+
 test('worker starts at boot, schedules another cycle and drains its active cycle at stop', async () => {
   let release!: () => void
   const gate = new Promise<void>((resolve) => {

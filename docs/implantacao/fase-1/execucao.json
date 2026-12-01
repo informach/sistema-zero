@@ -163,6 +163,16 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "family_admission_attempts_and_existing_worker_prepared",
+          "migration": "0044_chubby_tusk",
+          "sql": "35pass/0fail/151asserts",
+          "legacySql": "20pass/0fail/86asserts",
+          "unitTransportAndMigration": "26pass/0fail/50asserts",
+          "review": ".compozy/tasks/fase1-familias/reviews-020",
+          "preflight": "docs/implantacao/fase-1/evidencias/p1-02/family-admission-attempts-migration-preflight.json",
+          "scope": "Tentativas e mudanças duráveis sobre mesmo perfil/job; compensação precede sucessora, qualificação atual e prazo final atômicos. Ramo preparado sem DI/rotas públicas até confirmar produtor Members. Não conclui P1-02."
+        },
+        {
           "kind": "canonical_learner_materialization_producer",
           "migration": "0186_third_fabian_cortez",
           "sql": "14pass/0fail/60asserts",

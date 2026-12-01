@@ -9,13 +9,18 @@ import type {
 } from '@sistemazero/core/guardianship'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import {
+  type CancelFamilyProfileReservationCommand,
+  type FamilyProfileReservationCommand,
   type PrepareFamilyProfileCommand,
   PrepareFamilyProfileCommandSchema,
 } from '@sistemazero/core/profile-admission'
-import { eq } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { FamilyAdmissionService } from '../../src/application/profiles/family-admission.service'
+import type { LearnerMaterializationGateway } from '../../src/domain/ports/learner-materialization-gateway.port'
+import type { ProfileCapacityGateway } from '../../src/domain/ports/profile-capacity-gateway.port'
 import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from '../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
 import {
@@ -23,6 +28,7 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/drizzle/family.repository'
+import { DrizzleFamilyAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/family-admission.repository'
 import { DrizzleFamilyProfileCreationRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
@@ -33,6 +39,7 @@ import {
   familyMembers,
   guardianAuthorities,
   guardianCreationDeclarations,
+  profileAdmissionAttempts,
   profileAdmissions,
   profileCreationIntents,
   profileGuardians,
@@ -248,6 +255,513 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         .from(profileCreationIntents)
         .where(eq(profileCreationIntents.profileId, profileId))
     )[0]
+
+  async function admission(regularize = false) {
+    const p = await published(regularize),
+      h = await home(p.document),
+      prepared = await h.repository.prepare(h.actor, h.command)
+    let time = now.getTime(),
+      reserveFailure = false,
+      materializeFailure = false,
+      cancelFailure = false
+    let afterMaterialize: (() => Promise<void>) | null = null
+    const clock = () => new Date(time),
+      repository = new DrizzleFamilyAdmissionRepository(db().db, clock, randomUUID)
+    const reservations: FamilyProfileReservationCommand[] = [],
+      cancellations: CancelFamilyProfileReservationCommand[] = []
+    const capacity: ProfileCapacityGateway = {
+      async reserve(command) {
+        reservations.push(command)
+        if (reserveFailure) return { state: 'conflict', code: 'PROFILE_CAPACITY_FULL' }
+        return {
+          state: 'reserved',
+          receipt: {
+            operationId: command.operationId,
+            allocationId: command.allocationId,
+            profileId: command.learner.profileId,
+            source: command.source,
+            allocationVersion: 1,
+            status: 'reserved',
+            checkedAt: clock().toISOString(),
+            validUntil: new Date(time + 2000).toISOString(),
+          },
+        }
+      },
+      async cancel(command) {
+        cancellations.push(command)
+        if (cancelFailure) {
+          cancelFailure = false
+          return { state: 'unavailable' }
+        }
+        return {
+          state: 'cancelled',
+          receipt: {
+            operationId: command.operationId,
+            reservationOperationId: command.reservation.operationId,
+            allocationId: command.reservation.allocationId,
+            profileId: command.reservation.learner.profileId,
+            source: command.reservation.source,
+            status: 'cancelled',
+          },
+        }
+      },
+    }
+    let materializations = 0
+    const learner: LearnerMaterializationGateway = {
+      async materialize(command) {
+        materializations++
+        if (materializeFailure) {
+          materializeFailure = false
+          return { state: 'unavailable' }
+        }
+        await afterMaterialize?.()
+        afterMaterialize = null
+        if (command.learner.custody.kind !== 'family_account') throw new Error('Fixture inválida.')
+        return {
+          state: 'materialized',
+          receipt: {
+            operationId: command.operationId,
+            profileId: command.learner.profileId,
+            familyId: command.learner.custody.familyId,
+            creatorAccountSnapshotId: command.creatorAccountSnapshotId,
+            policyVersion: 1,
+            status: 'materialized',
+          },
+        }
+      },
+    }
+    const service = new FamilyAdmissionService(repository, capacity, learner, clock, {
+      debug() {},
+      info() {},
+      warn() {},
+      error() {},
+    })
+    const currentAttempt = async () => {
+      const [row] = await db()
+        .db.select({ attempt: profileAdmissionAttempts })
+        .from(profileAdmissions)
+        .innerJoin(
+          profileAdmissionAttempts,
+          eq(profileAdmissionAttempts.id, profileAdmissions.currentAttemptId),
+        )
+        .where(eq(profileAdmissions.profileId, prepared.profileId))
+      if (!row) throw new Error('Tentativa ausente.')
+      return row.attempt
+    }
+    return {
+      ...h,
+      prepared,
+      clock,
+      repository,
+      service,
+      reservations,
+      cancellations,
+      currentAttempt,
+      capacity,
+      learner,
+      materializations: () => materializations,
+      advance: (ms: number) => {
+        time += ms
+      },
+      failMaterializationOnce: () => {
+        materializeFailure = true
+      },
+      failCancellationOnce: () => {
+        cancelFailure = true
+      },
+      setSourceFull: (value: boolean) => {
+        reserveFailure = value
+      },
+      afterMaterialize: (action: () => Promise<void>) => {
+        afterMaterialize = action
+      },
+      next: () => service.processNext(clock(), new Date(time + 30_000), prepared.profileId),
+    }
+  }
+
+  test('tentativa inicial usa o mesmo job e fonte imutável; worker conclui só após reconferir reserva', async () => {
+    const h = await admission(),
+      original = await intent(h.prepared.profileId),
+      attempt = await h.currentAttempt()
+    expect(attempt).toMatchObject({
+      sourceId: original?.sourceId,
+      sourceVersion: original?.sourceVersion,
+      allocationId: original?.allocationId,
+      reservationOperationId: original?.reservationOperationId,
+      authorityRef: original?.authorityRef,
+      state: 'pending',
+    })
+    expect(await h.next()).toBe(true)
+    expect(h.reservations).toHaveLength(2)
+    expect(h.reservations[0]).toEqual(h.reservations[1])
+    expect((await h.currentAttempt()).state).toBe('admitted')
+    expect(
+      (await db().db.select().from(profiles).where(eq(profiles.id, h.prepared.profileId)))[0]
+        ?.admissionState,
+    ).toBe('ready')
+    expect(await intent(h.prepared.profileId)).toEqual(original)
+    expect(await h.next()).toBe(false)
+  })
+
+  test('perda de resposta depois de reservar retenta o mesmo perfil, fonte e operações', async () => {
+    const h = await admission(),
+      original = await intent(h.prepared.profileId)
+    h.failMaterializationOnce()
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('pending')
+    expect(await h.next()).toBe(false)
+    h.advance(1001)
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('admitted')
+    expect(h.reservations).toHaveLength(3)
+    expect(new Set(h.reservations.map((r) => r.operationId)).size).toBe(1)
+    expect(await intent(h.prepared.profileId)).toEqual(original)
+    expect(
+      await db().db.select().from(profiles).where(eq(profiles.familyId, h.command.familyId)),
+    ).toHaveLength(1)
+  })
+
+  test('fonte cheia compensa antes de pedir ação e nova fonte conserva a criança', async () => {
+    const h = await admission(),
+      original = await intent(h.prepared.profileId)
+    h.setSourceFull(true)
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('cancelling')
+    await h.next()
+    const previous = await h.currentAttempt()
+    expect(previous.state).toBe('needs_action')
+    expect(previous.failureCode).toBe('PROFILE_CAPACITY_FULL')
+    expect(await h.next()).toBe(false)
+    const command = {
+      requestId: randomUUID(),
+      profileId: h.prepared.profileId,
+      expectedAttemptId: previous.id,
+      expectedVersion: previous.version,
+      action: 'replace_source' as const,
+      source: { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+    }
+    const successor = await h.repository.change(h.actor, command)
+    expect(successor.state).toBe('pending')
+    expect(successor.attemptId).not.toBe(previous.id)
+    expect(await h.repository.change(h.actor, command)).toEqual(successor)
+    expect(
+      await failure(() =>
+        h.repository.change(h.actor, {
+          ...command,
+          source: { ...command.source, id: randomUUID() },
+        }),
+      ),
+    ).toBeDefined()
+    h.setSourceFull(false)
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('admitted')
+    expect(h.cancellations[0]?.reservation.operationId).toBe(previous.reservationOperationId)
+    expect(await intent(h.prepared.profileId)).toEqual(original)
+  })
+
+  test('replay da troca conserva resultado depois de worker admitir a sucessora', async () => {
+    const h = await admission(),
+      before = await h.currentAttempt()
+    h.setSourceFull(true)
+    await h.next()
+    await h.next()
+    const current = await h.currentAttempt()
+    const command = {
+      requestId: randomUUID(),
+      profileId: h.prepared.profileId,
+      expectedAttemptId: current.id,
+      expectedVersion: current.version,
+      action: 'replace_source' as const,
+      source: { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+    }
+    const changed = await h.repository.change(h.actor, command)
+    h.setSourceFull(false)
+    await h.next()
+    expect(await h.repository.change(h.actor, command)).toMatchObject({
+      attemptId: changed.attemptId,
+      state: 'admitted',
+    })
+    expect((await h.currentAttempt()).id).not.toBe(before.id)
+  })
+
+  test('cancelamento de needs_action encerra job e tentativa sem apagar criança', async () => {
+    const h = await admission()
+    h.setSourceFull(true)
+    await h.next()
+    await h.next()
+    const current = await h.currentAttempt()
+    const command = {
+      requestId: randomUUID(),
+      profileId: h.prepared.profileId,
+      expectedAttemptId: current.id,
+      expectedVersion: current.version,
+      action: 'cancel' as const,
+    }
+    expect(await h.repository.change(h.actor, command)).toMatchObject({ state: 'cancelled' })
+    expect(await h.repository.change(h.actor, command)).toMatchObject({ state: 'cancelled' })
+    expect(
+      (
+        await db()
+          .db.select()
+          .from(profileAdmissions)
+          .where(eq(profileAdmissions.profileId, h.prepared.profileId))
+      )[0]?.status,
+    ).toBe('cancelled')
+    expect(
+      await db().db.select().from(profiles).where(eq(profiles.id, h.prepared.profileId)),
+    ).toHaveLength(1)
+    expect(h.cancellations).toHaveLength(1)
+    expect(await h.next()).toBe(false)
+  })
+
+  test('troca durante RPC invalida ACK antigo e sucessora espera cancelamento confirmado', async () => {
+    const h = await admission(),
+      original = await intent(h.prepared.profileId),
+      before = await h.currentAttempt(),
+      newSource = randomUUID()
+    h.afterMaterialize(async () => {
+      await h.repository.change(h.actor, {
+        requestId: randomUUID(),
+        profileId: h.prepared.profileId,
+        expectedAttemptId: before.id,
+        expectedVersion: before.version,
+        action: 'replace_source',
+        source: { kind: 'purchase', id: newSource, version: 1 },
+      })
+    })
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('cancelling')
+    expect(
+      (await db().db.select().from(profiles).where(eq(profiles.id, h.prepared.profileId)))[0]
+        ?.admissionState,
+    ).toBe('pending')
+    expect(
+      await failure(() =>
+        h.repository.change(h.actor, {
+          requestId: randomUUID(),
+          profileId: h.prepared.profileId,
+          expectedAttemptId: before.id,
+          expectedVersion: before.version + 1,
+          action: 'replace_source',
+          source: { kind: 'purchase', id: randomUUID(), version: 1 },
+        }),
+      ),
+    ).toBeDefined()
+    h.failCancellationOnce()
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('cancelling')
+    expect(h.reservations.some((r) => r.source.id === newSource)).toBe(false)
+    h.advance(4001)
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('pending')
+    expect(h.cancellations).toHaveLength(2)
+    expect(h.cancellations[0]).toEqual(h.cancellations[1])
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('admitted')
+    expect(h.reservations.at(-1)?.source.id).toBe(newSource)
+    expect(await intent(h.prepared.profileId)).toEqual(original)
+  })
+
+  test.each([
+    'guardian',
+    'age',
+    'custody',
+  ] as const)('mudança atual de %s durante RPC impede ready e exige compensação', async (kind) => {
+    const h = await admission()
+    h.afterMaterialize(async () => {
+      if (kind === 'guardian')
+        await db()
+          .db.update(profileGuardians)
+          .set({ state: 'revoked', endsAt: now })
+          .where(eq(profileGuardians.profileId, h.prepared.profileId))
+      else if (kind === 'age')
+        await db()
+          .db.update(profiles)
+          .set({ ageVersion: sql`${profiles.ageVersion} + 1` })
+          .where(eq(profiles.id, h.prepared.profileId))
+      else
+        await db()
+          .db.update(profiles)
+          .set({ status: 'archived' })
+          .where(eq(profiles.id, h.prepared.profileId))
+    })
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('cancelling')
+    expect(
+      (await db().db.select().from(profiles).where(eq(profiles.id, h.prepared.profileId)))[0]
+        ?.admissionState,
+    ).toBe('pending')
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('needs_action')
+    expect(h.cancellations).toHaveLength(1)
+  })
+
+  test('duas reivindicações concorrentes entregam uma só lease para a mesma tentativa', async () => {
+    const h = await admission()
+    const jobs = await Promise.all([
+      h.repository.claim(h.clock(), new Date(h.clock().getTime() + 30_000), h.prepared.profileId),
+      h.repository.claim(h.clock(), new Date(h.clock().getTime() + 30_000), h.prepared.profileId),
+    ])
+    expect(jobs.filter(Boolean)).toHaveLength(1)
+  })
+
+  test('lease expirada e ACK antigo não concluem tentativa reivindicada novamente', async () => {
+    const h = await admission()
+    const old = await h.repository.claim(
+      h.clock(),
+      new Date(h.clock().getTime() + 30_000),
+      h.prepared.profileId,
+    )
+    if (!old) throw new Error('Lease ausente.')
+    h.advance(30_001)
+    const current = await h.repository.claim(
+      h.clock(),
+      new Date(h.clock().getTime() + 30_000),
+      h.prepared.profileId,
+    )
+    if (!current) throw new Error('Lease nova ausente.')
+    const reserved = await h.capacity.reserve(current.reservation),
+      materialized = await h.learner.materialize(current.materialization)
+    if (reserved.state !== 'reserved' || materialized.state !== 'materialized')
+      throw new Error('ACK ausente.')
+    expect(await h.repository.complete(old, reserved.receipt, materialized.receipt)).toBe('lost')
+    expect(await h.repository.complete(current, reserved.receipt, materialized.receipt)).toBe(
+      'ready',
+    )
+  })
+
+  test('FK impede job de apontar tentativa pertencente a outra criança', async () => {
+    const a = await admission(),
+      b = await admission(),
+      other = await b.currentAttempt()
+    expect(
+      await code(() =>
+        db()
+          .db.update(profileAdmissions)
+          .set({ currentAttemptId: other.id })
+          .where(eq(profileAdmissions.profileId, a.prepared.profileId)),
+      ),
+    ).toBe('23503')
+  })
+
+  test.each([
+    'session',
+    'guardian',
+    'membership',
+  ] as const)('troca exige %s atual inclusive no reenvio', async (kind) => {
+    const h = await admission(),
+      current = await h.currentAttempt()
+    const command = {
+      requestId: randomUUID(),
+      profileId: h.prepared.profileId,
+      expectedAttemptId: current.id,
+      expectedVersion: current.version,
+      action: 'cancel' as const,
+    }
+    await h.repository.change(h.actor, command)
+    if (kind === 'session')
+      await db()
+        .db.update(refreshTokenFamilies)
+        .set({ revokedAt: now })
+        .where(eq(refreshTokenFamilies.id, h.actor.sessionId))
+    else if (kind === 'guardian')
+      await db()
+        .db.update(profileGuardians)
+        .set({ state: 'revoked', endsAt: now })
+        .where(eq(profileGuardians.profileId, h.prepared.profileId))
+    else
+      await db()
+        .db.update(familyMembers)
+        .set({ endsAt: now })
+        .where(eq(familyMembers.familyId, h.command.familyId))
+    expect(await failure(() => h.repository.change(h.actor, command))).toBeDefined()
+    expect((await h.currentAttempt()).state).toBe('cancelling')
+  })
+
+  test('prazo da reserva que vence durante UPDATE final desfaz ready, tentativa e job', async () => {
+    const h = await admission(),
+      job = await h.repository.claim(
+        h.clock(),
+        new Date(h.clock().getTime() + 30_000),
+        h.prepared.profileId,
+      )
+    if (!job) throw new Error('Lease ausente.')
+    const reserved = await h.capacity.reserve(job.reservation),
+      materialized = await h.learner.materialize(job.materialization)
+    if (reserved.state !== 'reserved' || materialized.state !== 'materialized')
+      throw new Error('ACK ausente.')
+    await db().db.execute(
+      sql`create function auth.test_block_admission_ready() returns trigger language plpgsql as $$ begin if NEW.admission_state = 'ready' and OLD.admission_state = 'pending' then perform pg_advisory_xact_lock(hashtextextended('family-admission-test:ready-write',0)); end if; return NEW; end $$`,
+    )
+    await db().db.execute(
+      sql`create trigger test_block_admission_ready before update on auth.profiles for each row execute function auth.test_block_admission_ready()`,
+    )
+    const locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = db().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended('family-admission-test:ready-write',0))`,
+      )
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const completion = h.repository
+      .complete(
+        job,
+        { ...reserved.receipt, validUntil: new Date(h.clock().getTime() + 1000).toISOString() },
+        materialized.receipt,
+      )
+      .then(
+        (value) => ({ value }),
+        (error) => ({ error }),
+      )
+    try {
+      let waiting = false
+      for (let i = 0; i < 200 && !waiting; i++) {
+        const rows = await db().db.execute(
+          sql`select 1 from pg_stat_activity where datname = current_database() and wait_event = 'advisory' and query like ${'update "auth"."profiles"%'}`,
+        )
+        waiting = rows.length > 0
+        if (!waiting) await new Promise((resolve) => setTimeout(resolve, 5))
+      }
+      expect(waiting).toBe(true)
+      h.advance(1001)
+      release.resolve()
+      const result = await completion
+      expect('error' in result).toBe(true)
+    } finally {
+      release.resolve()
+      await holder
+      await completion
+      await db().db.execute(sql`drop trigger test_block_admission_ready on auth.profiles`)
+      await db().db.execute(sql`drop function auth.test_block_admission_ready()`)
+    }
+    expect(
+      (await db().db.select().from(profiles).where(eq(profiles.id, h.prepared.profileId)))[0]
+        ?.admissionState,
+    ).toBe('pending')
+    expect((await h.currentAttempt()).state).toBe('pending')
+    expect(
+      (
+        await db()
+          .db.select()
+          .from(profileAdmissions)
+          .where(eq(profileAdmissions.profileId, h.prepared.profileId))
+      )[0]?.status,
+    ).toBe('pending')
+  })
+
+  test('declaração de responsabilidade inconclusiva não inicia reserva ou materialização', async () => {
+    const h = await admission(true)
+    await h.next()
+    expect((await h.currentAttempt()).failureCode).toBe('RESPONSIBILITY_REQUIRED')
+    expect(h.reservations).toHaveLength(0)
+    expect(h.materializations()).toBe(0)
+    await h.next()
+    expect((await h.currentAttempt()).state).toBe('needs_action')
+    expect(h.cancellations).toHaveLength(1)
+  })
 
   test('cria custódia, aceite real, guarda limitada e intenção estável sem assinatura ou falso legado', async () => {
     const policy = await published(),
@@ -771,15 +1285,24 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
   test('falha real na auditoria desfaz perfil, aceite, guarda, intenção e job juntos', async () => {
     const p = await published(),
       h = await home(p.document)
-    const [existingAudit] = await db().db.select().from(auditLogs).limit(1)
-    if (!existingAudit) throw new Error('Auditoria não preparada.')
-    let calls = 0
-    const repository = new DrizzleFamilyProfileCreationRepository(
-      db().db,
-      () => now,
-      () => (++calls === 8 ? existingAudit.id : randomUUID()),
+    await db().db.execute(
+      sql`create function auth.test_reject_preparation_audit() returns trigger language plpgsql as $$ begin if NEW.action = 'auth.family_profile.prepared' then raise exception 'synthetic audit failure' using errcode = '23514'; end if; return NEW; end $$`,
     )
-    expect(await code(() => repository.prepare(h.actor, h.command))).toBe('23505')
+    await db().db.execute(
+      sql`create trigger test_reject_preparation_audit before insert on auth.audit_logs for each row execute function auth.test_reject_preparation_audit()`,
+    )
+    try {
+      expect(await code(() => h.repository.prepare(h.actor, h.command))).toBe('23514')
+    } finally {
+      await db().db.execute(sql`drop trigger test_reject_preparation_audit on auth.audit_logs`)
+      await db().db.execute(sql`drop function auth.test_reject_preparation_audit()`)
+    }
+    expect(
+      await db()
+        .db.select()
+        .from(profileAdmissionAttempts)
+        .where(eq(profileAdmissionAttempts.userId, h.actor.actorId)),
+    ).toHaveLength(0)
     expect(
       await db().db.select().from(profiles).where(eq(profiles.familyId, h.command.familyId)),
     ).toHaveLength(0)

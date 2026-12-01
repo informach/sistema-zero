@@ -5,6 +5,7 @@ import type {
   ProfileAdmissionRepository,
 } from '../../domain/ports/profile-admission-repository.port'
 import type { ProfileJourneyGateway } from '../../domain/ports/profile-journey-gateway.port'
+import type { FamilyAdmissionService } from './family-admission.service'
 
 const LEASE_MS = 30_000
 const MAX_JOBS_PER_CYCLE = 20
@@ -16,6 +17,7 @@ export class ProfileAdmissionService {
     private readonly journey: ProfileJourneyGateway,
     private readonly clock: () => Date,
     private readonly logger: Logger,
+    private readonly family?: Pick<FamilyAdmissionService, 'processNext'>,
   ) {}
 
   async tryProfile(profileId: string, accountUserId: string): Promise<void> {
@@ -39,9 +41,26 @@ export class ProfileAdmissionService {
     let processed = 0
     while (processed < MAX_JOBS_PER_CYCLE && shouldContinue()) {
       const now = this.clock()
+      if (
+        processed % 2 === 0 &&
+        this.family &&
+        (await this.family.processNext(now, new Date(now.getTime() + LEASE_MS)))
+      ) {
+        processed++
+        continue
+      }
       // Claim one at a time: a slow remote call cannot let a backlog of owned leases expire.
       const [job] = await this.admissions.claimPending(now, new Date(now.getTime() + LEASE_MS), 1)
-      if (!job) break
+      if (!job) {
+        if (
+          this.family &&
+          (await this.family.processNext(now, new Date(now.getTime() + LEASE_MS)))
+        ) {
+          processed++
+          continue
+        }
+        break
+      }
       await this.process(job)
       processed++
     }

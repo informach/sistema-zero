@@ -244,6 +244,22 @@ function qualificationFromFacts(
   return result
 }
 
+/** Shared current qualification, also usable inside another Auth-owned transaction. */
+export async function readCurrentProfileEducationQualification(
+  db: ReadDb,
+  profileId: string,
+  clock: () => Date,
+) {
+  const subject = { kind: 'profile' as const, profileId },
+    purpose = 'educational_access' as const
+  return qualificationFromFacts(
+    await readCurrentAgeFacts(db, subject, purpose, clock),
+    subject,
+    purpose,
+    clock,
+  )
+}
+
 export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
   constructor(
     private readonly db: Database,

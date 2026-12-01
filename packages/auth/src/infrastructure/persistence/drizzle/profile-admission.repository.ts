@@ -79,6 +79,7 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
             eq(profiles.status, 'active'),
             eq(profiles.admissionState, 'pending'),
             isNull(profiles.custodyKind),
+            isNull(claimAdmissions.currentAttemptId),
             sql`not ${profileHasGuardianHistory()}`,
             activeAccountPredicate(),
             eq(claimAdmissions.accountUserId, profiles.accountUserId),
@@ -144,6 +145,7 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
         profile.profile.custodyKind !== null ||
         profile.hasGuardianHistory ||
         current.accountUserId !== job.accountUserId ||
+        current.currentAttemptId !== null ||
         current.status !== 'pending' ||
         current.leaseId !== job.leaseId
       )

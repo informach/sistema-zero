@@ -27,6 +27,7 @@ import {
   familyMembers,
   guardianAuthorities,
   guardianCreationDeclarations,
+  profileAdmissionAttempts,
   profileAdmissions,
   profileCreationIntents,
   profileGuardians,
@@ -227,6 +228,9 @@ export class DrizzleFamilyProfileCreationRepository implements FamilyProfileCrea
             newId: this.newId,
           })
           limitUntil(new Date(age.expiresAt))
+          const allocationId = this.newId(),
+            reservationOperationId = this.newId(),
+            attemptId = this.newId()
           await tx.insert(profileCreationIntents).values({
             profileId: profile.id,
             userId: actor.actorId,
@@ -238,15 +242,32 @@ export class DrizzleFamilyProfileCreationRepository implements FamilyProfileCrea
             sourceKind: command.source.kind,
             sourceId: command.source.id,
             sourceVersion: command.source.version,
-            allocationId: this.newId(),
-            reservationOperationId: this.newId(),
+            allocationId,
+            reservationOperationId,
             createdAt: now,
+          })
+          await tx.insert(profileAdmissionAttempts).values({
+            id: attemptId,
+            profileId: profile.id,
+            userId: actor.actorId,
+            authorityRef: authorityId,
+            sourceKind: command.source.kind,
+            sourceId: command.source.id,
+            sourceVersion: command.source.version,
+            allocationId,
+            reservationOperationId,
+            cancellationOperationId: this.newId(),
+            materializationOperationId: this.newId(),
+            state: 'pending',
+            createdAt: now,
+            updatedAt: now,
           })
           await tx.insert(profileAdmissions).values({
             profileId: profile.id,
             accountUserId: actor.actorId,
             requestId: command.requestId,
             requestHash,
+            currentAttemptId: attemptId,
             nextAttemptAt: now,
             createdAt: now,
             updatedAt: now,

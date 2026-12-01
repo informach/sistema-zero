@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: tentativas de admissão por fonte (01/12/2026, preparado)
+
+0044_chubby_tusk CLI acrescenta tentativas/mudanças e FK composta nullable do
+job existente. Criação insere primeira tentativa sem reescrever intenção;
+FamilyAdmissionService processa pelo worker existente, sem outra fila/timer.
+Troca exige sessão/recência/gestão familiar e guarda atuais; sucessora aguarda
+cancelamento terminal. Reserva→materialização canônica→reconferência→ready,
+revalidando lease/tentativa/guarda/custódia/idade e prazo até depois do SQL.
+Snapshots do criador não autorizam; não trocar accountUserId por familyId.
+SQL35/151+legado20/86, unidade/transporte/migration26/50, reviews020 com2P2
+corrigidos. Preparado SEM DI/rotas públicas enquanto Members8ad: não chamar
+isso ativação. Runbook docs/implantacao/fase-1/tentativas-admissao.md.
+
 ## Fase 1: identidade atual por ação (30/11/2026, em integração)
 
 `ReadAccessIdentityService` e `DrizzleAccessIdentityRepository` revalidam conta emissora,

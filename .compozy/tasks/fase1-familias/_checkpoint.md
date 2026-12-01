@@ -2,6 +2,30 @@
 
 ## Diretriz atual: execução sequencial
 
+**WIP Auth tentativas/worker pronto para publicação aditiva após checks locais.**
+0044_chubby_tusk CLI: duas tabelas novas e currentAttemptId nullable com FK
+composta no job existente; zero backfill/novo índice ativo/fila/contador. Criação
+insere primeira tentativa com mesmosIDs da intenção original, que não muda.
+FamilyAdmissionService é um ramo do worker existente, alternado com legado;
+reserva→materializa→reconfere mesmareserva→ready atômico com guarda/custódia/idade
+atuais e prazo real até depois dos UPDATEs. Troca cancela anterior antes de
+ativar sucessora; perda de ACK conserva IDs. Needs_action é observável após
+compensação, novo responsável/fonte usa outra tentativa, mesmo perfil. Mudanças
+exigem SID/recência/gestão familiar/guarda atuais inclusive replay. Cancelamento
+preserva criança e aceita needs_action; replay apósready retorna tentativaatual.
+Reviews020:2P2 RED0/2 corrigidos, confirmado independente. SQL35/151, legado20/86,
+unit/adapter/migration26/50 passaram; janela menor que2s duranteUPDATE
+RED0/1→GREEN1/5. Biome16+drizzlecheck+check:migrations passaram.
+PreflightAuth01:23UTC readonly, nomes novos ausentes staging/prod, runtime8ad/d726.
+**SemDI/rotaspúblicas:** Membersprodutor ainda8ad. Publicar preparação, acompanhar
+CI e confirmar produtorimplantado antes de compor consumidor. Integração
+LearningOwner/arquivo infantil/remoçãoV2/área dos responsáveis aindaP1-02 abertas.
+0c1 producerSQL/UIpassaram, tipos falhou apenas3assertions possíveisundefined;
+851faae78 corrigiu comguardas reais (SQL14/60), aprendizagem/identidade/financeiro
+GitHub46552594150SUCCESS, interfacesrodando. Global62bb falhou no driftstorage
+jácorrigido em4ea/0eaf; global0c1 rodando, 851pending, 1f01canceladoautoGitHub.
+Nenhumdeploy manual/cancelamentoativo/prodwrite; Gateway32linhas/teste fora.
+
 **Produtor canônico Members qualificado localmente, ainda sem consumidor Auth.**
 0186_third_fabian_cortez gerada oficialmente: classificação infantil e vínculo
 imutável operationId/profile/hash; snapshot do criador não é guarda/licença.

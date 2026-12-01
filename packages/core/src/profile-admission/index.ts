@@ -140,3 +140,41 @@ export const FamilyProfilePreparationSchema = z
   })
   .readonly()
 export type FamilyProfilePreparation = z.infer<typeof FamilyProfilePreparationSchema>
+
+const AdmissionChangeFields = {
+  requestId: IdentityUuidSchema,
+  profileId: IdentityUuidSchema,
+  expectedAttemptId: IdentityUuidSchema,
+  expectedVersion: VersionSchema,
+}
+export const FamilyAdmissionChangeCommandSchema = z
+  .discriminatedUnion('action', [
+    z.strictObject({
+      ...AdmissionChangeFields,
+      action: z.literal('replace_source'),
+      source: GrantSourceSchema,
+    }),
+    z.strictObject({ ...AdmissionChangeFields, action: z.literal('cancel') }),
+  ])
+  .readonly()
+export type FamilyAdmissionChangeCommand = z.infer<typeof FamilyAdmissionChangeCommandSchema>
+
+export const FamilyAdmissionStateSchema = z.enum([
+  'pending',
+  'waiting_predecessor',
+  'cancelling',
+  'needs_action',
+  'cancelled',
+  'admitted',
+])
+export const FamilyAdmissionViewSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    attemptId: IdentityUuidSchema,
+    version: VersionSchema,
+    state: FamilyAdmissionStateSchema,
+    source: GrantSourceSchema,
+    failureCode: z.string().nullable(),
+  })
+  .readonly()
+export type FamilyAdmissionView = z.infer<typeof FamilyAdmissionViewSchema>

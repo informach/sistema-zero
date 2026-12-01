@@ -1,5 +1,10 @@
 # P1-02 — admissão por fonte e capacidade
 
+Estado de01/12: produtor canônico e tentativas/ramo do worker preparados.
+Detalhes/provas/limites em [materialização](materializacao-infantil.md) e
+[tentativas](tentativas-admissao.md). A DI consumidora e as rotas públicas seguem
+sem ativação até confirmar o produtor implantado e integrar os demais fluxos.
+
 ## Cancelamento terminal no produtor Members
 
 Contrato Core próprio recebe operação de cancelamento e comando original de
