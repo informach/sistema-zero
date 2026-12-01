@@ -418,11 +418,13 @@
           "kind": "source_reservation_cancellation_producer",
           "runbook": "docs/implantacao/fase-1/admissao-por-fonte.md",
           "migration": "0185_heavy_prima",
-          "sqlPassed": 40,
-          "sqlAssertions": 178,
+          "sqlPassed": 42,
+          "sqlAssertions": 186,
+          "authTransportPassed": 44,
+          "authTransportAssertions": 87,
           "failed": 0,
           "review": "reviews-017; P2namespace corrigido com RED0/2 e confirmado em revisão independente; disputa SQL real entre fontes",
-          "qualification": "Cancelamento privado com DI/guarda reais. Ledger e contador existentes; cerca terminal nova bloqueia RPC tardio e reuso IDs por todos os escritores. Limpa apenas a reserva da criação, sem afetar grants/outras vagas. Sem DDL remoto. Consumidor/worker Auth e UX ainda pendentes. Qualificação remota desse delta e reconciliação do journal antes de produção permanecem abertas."
+          "qualification": "Cancelamento privado com DI/guarda reais. Ledger e contador existentes; cerca terminal bloqueia RPC tardio e reuso IDs por todos os escritores. Reserva tem conferência atual até2s, sem liberar alocação por tempo. Transporte Auth de reserva/cancelamento correlacionado e preparado semDI/worker. F7cdSQL remoto46544827441 aprovado; tipos interfaces ainda em execução. Novo delta de transporte/janela e reconciliação do journal antes de produção permanecem abertos. Sem DDL remoto. UX e admissão completa não concluídas."
         },
         {
           "kind": "guardianship_policy_admin_and_local_creation",

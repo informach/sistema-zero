@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { GrantSourceSchema } from '../access-rights'
 import { InitialProfileAgeDeclarationSchema } from '../assurance'
-import { VersionSchema } from '../contracts'
+import { InstantSchema, VersionSchema } from '../contracts'
 import { LearnerIdentitySchema } from '../family-identity'
 import { GuardianCreationDeclarationCommandSchema } from '../guardianship'
 import { IdentityUuidSchema } from '../identity'
@@ -40,6 +40,18 @@ export const ProfileCapacityReservationSchema = z
     source: GrantSourceSchema,
     allocationVersion: VersionSchema,
     status: z.literal('reserved'),
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+  })
+  .superRefine((receipt, context) => {
+    const start = Date.parse(receipt.checkedAt),
+      end = Date.parse(receipt.validUntil)
+    if (end <= start || end > start + 2000)
+      context.addIssue({
+        code: 'custom',
+        path: ['validUntil'],
+        message: 'Janela de conferência inválida.',
+      })
   })
   .readonly()
 export type ProfileCapacityReservation = z.infer<typeof ProfileCapacityReservationSchema>

@@ -109,6 +109,10 @@ export class DrizzleProfileCapacityRepository implements ProfileCapacityReposito
           source: command.source,
           allocationVersion: prior?.version ?? 1,
           status: 'reserved',
+          checkedAt: startedAt.toISOString(),
+          validUntil: new Date(
+            Math.min(startedAt.getTime() + 2000, allocation.validUntil?.getTime() ?? Infinity),
+          ).toISOString(),
         })
       })
     } catch (cause) {

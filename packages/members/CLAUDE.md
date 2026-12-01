@@ -11,6 +11,10 @@ de reserva; limpezafunciona comfonteexpirada/revogada, semmexer noutrasvagas/gra
 SQLfinal40/178, revisãoP2corrigidaRED0/2 (reviews-017) confirmada.
 Authconsumidor/worker/UX não ligados. Gateprodução porwatermarkdivergente:
 docs/implantacao/fase-1/reconciliacao-journal-members.md. Nãoalterarmigrationspublicadas.
+Reserva retorna conferência checkedAt/validUntil até2s e limitada ao fimdagrant;
+não solta vaga com o prazo. Replay revalida e renova só a conferência mantendo IDs
+e ledger; cancelamento terminal não temTTL. SQL42/186 passou apósessecontrato,
+semnovaDDL;185publicadaéimutável. ConsumerAuthaindasemDI/worker.
 
 `ProfileCapacityService`/`DrizzleProfileCapacityRepository` têm DI real em produção.
 POST exato privado `/members/internal/profile-admission/reservations` exige

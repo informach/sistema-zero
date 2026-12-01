@@ -2,6 +2,24 @@
 
 ## Diretriz atual: execução sequencial
 
+**f7cd3f172 publicado; WIP Authtransporte cancel + janelaatualdeconferência.**
+ProfileCapacityGateway.cancel e adaptercompartilhado send/conflict, reciboexato
+nonce/resOp/allocation/profile/sourceversion. Só409RESERVATION_CONFLICT reconhecido
+emcancel; demaisfalhasunavailable. Semtoken=norede; ACKperdido mantémcomando.
+ReservaCore/produceragora checkedAt/validUntil ≤2s/grantfim; Authrecusa futuro/
+expirado, clockinjetável. **Não éTTLdavaga**, alocaçãodurável mantémcontador;
+retryrenovaconferência semnovoID/ledger. Cancel éterminalsemTTL. SemDDLnovo,
+0185publicadaimutável. SQL42/186+Auth/Journey44/87 passaram, expiredACKRED0/1→
+GREEN1/2. Biome6passou. RevisãoP2relógio rollback/invalidclock corrigida:
+RED0/2→GREEN44/87, reviews018, confirmaçãoindependente semnovosachados.
+Fechardocs/checks epublicar essedelta SEMDI/workerantesdaconfirmaçãoprodutor.
+F7cdSQL46544827441SUCCESS,tipos46544827445 trêsgruposSUCCESS/interfacesrodando.
+CI0eaf46542696276 CANCELADOautomaticamentepela concorrênciapendenteGitHub após
+f7push; nãocancelamosativos. F7global46544827603pendingúltimaconsulta. Gateprod
+journalMemberscontinuaaberto. P1-02ativa/P1-01únicafechada; GatewayWIP32linhasfora.
+Próximoworker: revalidar fonte/guarda/custódia/idade atuais antesready, compensação
+durável, depois DI/BFF/UX e restantefamília/V2. Não darfinaldeconclusãoporfundação.
+
 **WIP Memberscancelamento P1-02 pronto para fechar verificações/publicar.** Core
 cancelcommand/receipt +routeprivada /reservations/cancel mesmaguarda/DI, semGateway.
 Ledgerexistente+cercaterminal nova0185_heavy_prima geradaCLI (INÉDITA),1tabelaFK,

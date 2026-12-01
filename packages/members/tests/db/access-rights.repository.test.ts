@@ -664,6 +664,8 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
       source: cmd.source,
       allocationVersion: 1,
       status: 'reserved',
+      checkedAt: now.toISOString(),
+      validUntil: new Date(now.getTime() + 2000).toISOString(),
     })
     expect(await sut.reserve(cmd)).toEqual(first)
     const evidence = await repository.evidence({
@@ -906,6 +908,48 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
         .from(profileAllocations)
         .where(eq(profileAllocations.sourceId, expired.source.id)),
     ).toHaveLength(0)
+  })
+
+  test('janela da conferência pode ser renovada sem soltar a vaga nem criar outra alocação', async () => {
+    const input = command({ kind: 'family', familyId })
+    await repository.applySource(input, now)
+    let at = now
+    const sut = new DrizzleProfileCapacityRepository(current().db, () => at),
+      cmd = reservation(input.source),
+      first = await sut.reserve(cmd)
+    at = new Date(now.getTime() + 3000)
+    const renewed = await sut.reserve(cmd)
+    expect(renewed).toMatchObject({
+      operationId: first.operationId,
+      allocationId: first.allocationId,
+      allocationVersion: 1,
+      checkedAt: at.toISOString(),
+    })
+    expect(Date.parse(first.validUntil)).toBeLessThan(at.getTime())
+    expect(Date.parse(renewed.validUntil)).toBeGreaterThan(at.getTime())
+    expect(await failureCode(() => sut.reserve(reservation(input.source)))).toBe(
+      'PROFILE_CAPACITY_FULL',
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, input.source.id)),
+    ).toHaveLength(1)
+    await sut.cancel({ operationId: randomUUID(), reservation: cmd })
+    expect((await sut.reserve(reservation(input.source))).status).toBe('reserved')
+  })
+
+  test('conferência da fonte não ultrapassa o fim da última concessão disponível', async () => {
+    const input = command({ kind: 'family', familyId })
+    const deadline = new Date(now.getTime() + 1000).toISOString()
+    input.grants = input.grants.map((grant) => ({ ...grant, endsAt: deadline }))
+    await repository.applySource(input, now)
+    const receipt = await new DrizzleProfileCapacityRepository(current().db, () => now).reserve(
+      reservation(input.source),
+    )
+    expect(receipt.validUntil).toBe(deadline)
+    expect(Date.parse(receipt.validUntil) - Date.parse(receipt.checkedAt)).toBe(1000)
   })
 
   test('cancelamento antes da reserva impede RPC atrasado sem fabricar recibo de reserva', async () => {

@@ -79,6 +79,34 @@ Esses testes qualificam a reserva a partir de fontes já confirmadas. Não quali
 
 ## Transporte Auth preparado e motivos de conflito
 
+O transporte também implementa cancelamento com recibo exatamente correlacionado
+à operação própria e à reserva original (perfil/alocação/fonte/revisão). Só409
+PROFILE_RESERVATION_CONFLICT é conflito conhecido desse comando; falta de vaga,
+fonte indisponível ou código estranho não concluem compensação. Sem token não há
+rede; erro de transporte/JSON/status/correlação conserva indisponibilidade e IDs.
+Resposta perdida pode ser conferida repetindo o comando original. Não há DI/worker
+ligado a esse cliente ainda; aguardar o produtor implantado.
+
+Recibos de reserva agora incluem checkedAt/validUntil de uma conferência de até
+dois segundos, limitada ao fim da última concessão disponível. Auth rejeita ACK
+futuro ou vencido e o worker deverá conservar esse prazo até o commit de ready,
+além de revalidar guarda/custódia/idade atuais. **A janela não é duração da vaga:**
+a alocação permanece durável, ocupa capacidade e só é encerrada por ação própria.
+Repetir a reserva renova a conferência com a mesma operação/alocação/versão, sem
+reescrever o recibo histórico no ledger. Cancelamento terminal não tem esse TTL.
+
+SQL42/186 e transporte Auth+Jornada44/87 passaram. Novos casos provam ACK vencido,
+limite de prazo, revalidação sem liberar vaga e cancelamento histórico após o TTL.
+RED0/1 reproduziu aceitação indevida do ACK expirado; GREEN1/2 com guarda temporal.
+Revisão independente encontrou recuo/invalidade do relógio no adapter: início
+finito antes da rede e retorno monotônico agora são exigidos, preservando a janela
+do produtor. RED0/2→GREEN44/87 (reviews-018), correção confirmada em nova leitura.
+Não limitar toda chamada a2s.
+Logs source-reservation-freshness*, source-cancellation-auth-transport.log.
+Sem nova migration;185 publicada permanece imutável. F7cdSQL remoto46544827441
+passou; tipos identidade/aprendizagem/financeiro aprovados, interfaces em execução
+na última consulta. O delta de transporte/janela ainda aguarda qualificação remota.
+
 A reserva agora distingue `PROFILE_CAPACITY_FULL`, `PROFILE_SOURCE_UNAVAILABLE` e `PROFILE_RESERVATION_CONFLICT` (409), além da indisponibilidade transitória (503). Alocação comum conserva seu `ENTITLEMENT_CONFLICT`. Isso permite orientar retomada sem classificar falha de rede como falta de vaga ou de assinatura. Os códigos pertencem ao contrato Core; não são inferidos pela frase da mensagem.
 
 `createMembersProfileCapacityGateway` no Auth exige credencial dedicada e mantém IDs/comando ao repetir. Confere recibo estrito, perfil, operação, alocação, fonte/revisão e versão da alocação. Não aceita recibo de outra criança nem usa headers financeiros como substituto da custódia. Falha de transporte, contrato inválido,401/403/404 ou409 desconhecido retornam indisponibilidade, preservando a intenção para recuperação; não encerram a compra por inferência.

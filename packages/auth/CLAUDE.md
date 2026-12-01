@@ -74,6 +74,12 @@ SEM DI/worker: credencial dedicada de admissão, corpo durável e recibo correla
 por operação/alocação/perfil/fonte/versões. Motivos409 tipados ficam distintos de
 indisponibilidade de transporte/contrato. Não ligar antes do produtor Members implantado
 e da intenção de criação por fonte integrada. Ver runbook admissao-por-fonte.md.
+O mesmo cliente prepara cancelamento com operação própria/reserva original e
+correlação exata, semDI/worker. Só409PROFILE_RESERVATION_CONFLICT é conhecido para
+cancelar; outras falhas preservam pendência. Reserva exige checkedAt/validUntil
+atuais (até2s); não é TTL da alocação durável. Cancelamento é fato terminal semTTL.
+Transporte44/87 passou, ACKexpiradoRED0/1→GREEN1/2. Relógiofinitoantesrede e
+retornomonotônico: review018RED0/2→GREEN44/87, correção confirmada. SemDDLnovo.
 
 Autoedição do aluno registrada em GET/PATCH `/auth/kids/profile/details`, com DI real,
 Bearer verificado e origem interna obrigatória. Campo permitido: apelido/telefone;

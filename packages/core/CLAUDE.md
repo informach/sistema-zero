@@ -20,6 +20,9 @@ define InitialProfileAgeDeclarationSchema: referências/versões/hash e confirma
 sem campo de resultado aprovado. Auth deriva ator/custódia e avalia as políticas
 reais; o DTO não concede guarda, idade suficiente, admissão ou produto. A nova base
 accepted_creation_declaration em `/family-identity` exige aceite real se ativa.
+O recibo de reserva em `/profile-admission` tem conferência checkedAt/validUntil
+de até2s; alocação continua durável. Cancelamento usa operação própria e referência
+original exatas, com recibo terminal próprio, sem TTL autorizador.
 
 - Contratos aditivos de runtime: `/contracts` (instantes UTC, versões, centavos, operação e erro), `/family-identity` (família, responsáveis, custódia, ator e aferição), `/access-rights` (recurso, concessão e decisão) e `/learning-context` (origem, execução da Jornada e contexto).
 - A identidade UUID vem de `/identity`; chaves editoriais de blocos continuam textuais. Não transformar `familyId` em `userId`, nem usar família de rotação de refresh como entidade familiar.
