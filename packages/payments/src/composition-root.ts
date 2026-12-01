@@ -466,6 +466,7 @@ export function createApplication(env: Env): Application {
 
   // Borda HTTP
   const server = createServer({
+    credits: new DrizzleCreditApplicationRepository(db),
     recoveryPolicy,
     env,
     logger,
@@ -658,3 +659,5 @@ export function createApplication(env: Env): Application {
     },
   }
 }
+
+import { DrizzleCreditApplicationRepository } from './infrastructure/persistence/drizzle/credit-application.repository'

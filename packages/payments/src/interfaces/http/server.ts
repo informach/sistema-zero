@@ -30,12 +30,14 @@ import type { ConsumerRepository } from '../../domain/ports/consumer-repository.
 import type { PaidOffersReader } from '../../domain/ports/paid-offers-read.port'
 import type { Env } from '../../infrastructure/config/env'
 import type { Logger } from '../../infrastructure/logging/logger'
+import type { DrizzleCreditApplicationRepository } from '../../infrastructure/persistence/drizzle/credit-application.repository'
 import type { MetricsSnapshot } from '../../infrastructure/persistence/drizzle/metrics.repository'
 import type { RateLimiter } from '../../infrastructure/security/rate-limiter'
 import { buildErrorResponse } from './error-handler'
 import { TooManyRequestsError } from './errors'
 import { markOversizeBody, storeRawBody } from './raw-body'
 import { adminRoutes } from './routes/admin.routes'
+import { creditApplicationsRoutes } from './routes/credit-applications.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { metricsRoutes } from './routes/metrics.routes'
@@ -45,6 +47,8 @@ import { subscriptionsRoutes } from './routes/subscriptions.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  /** P1-05: aplicação mínima de crédito (reservar, aplicar, liberar). */
+  credits?: DrizzleCreditApplicationRepository
   env: Env
   logger: Logger
   consumers: ConsumerRepository
@@ -215,6 +219,22 @@ export function createServer(deps: HttpDeps) {
         processPayment: deps.processPayment,
         getPayment: deps.getPayment,
       }),
+    )
+    .use(
+      deps.credits
+        ? creditApplicationsRoutes({
+            auth: {
+              consumers: deps.consumers,
+              logger: deps.logger,
+              trustProxy: deps.env.TRUST_PROXY,
+              trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+              hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+            },
+            rateLimiter: deps.rateLimiter,
+            credits: deps.credits,
+            clock: () => new Date(),
+          })
+        : new Elysia(),
     )
     .use(
       subscriptionsRoutes({

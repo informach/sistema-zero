@@ -32,6 +32,28 @@ continuidade30/90dias, não da identidade, origem histórica ou autorização at
 do responsável. Avatar/quarto permanecem nativos. O gate de reconciliação do
 journal Members e a qualificação conjunta não são dispensados pelo paralelismo.
 
+### Registro da frente P1-05 (sessão da P1-04/P1-03, 01/12/2026)
+
+Pedido da direção: P1-05 completa em checkout próprio, concentrada em Funnel, Payments,
+contratos comerciais e no módulo de entrega do Members; coordenar antes o que for compartilhado.
+Mudanças compartilhadas, cada uma em commit pequeno e separado:
+
+- **Gateway:** arquivo próprio `family-order-routes.ts` e uma linha no `gateway.config.ts`;
+  rotas HMAC só do consumer `funnel` para `/members/internal/commerce/*` e
+  `/payments/credit-applications*`, com os transforms de token interno existentes.
+- **Composição do Members:** módulo `commerce.composition.ts` e uma ou duas linhas no
+  `composition-root.ts`/`server.ts`. Direitos da P1-03 só por chamada em processo, sem alterar
+  o módulo `access-rights` (em revisão pela frente principal).
+- **Migrations:** Payments `0031` (crédito: `credit_ledger_entries`, `credit_applications`) e
+  Funnel `0026` (pedido V2). Nenhuma migration do Members e nada no Auth.
+- **Dependências registradas, sem simulação:** família de quem compra com `manage_billing` e
+  `manage_family` para escolher perfis (P1-02), perfis admitidos (P1-02), id publicado de cada
+  biblioteca (P1-10), ocorrência/participação da oficina (P1-16), emissão de crédito
+  (P1-06/P1-07) e venda ativada (P1-21).
+- Observação: o CI de tipos de `e194579ad` falhou em `tests/guardian-coverage-deadline.test.ts` e
+  `tests/db/access-rights-p103.test.ts:870` (revisão da P1-03 pela frente principal); esta
+  frente não alterou esses arquivos.
+
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 
 Assumida pela sessão que concluiu a P1-04, no checkout `D:/sz-p104-20261201`. A
