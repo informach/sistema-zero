@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — fontes de criação e D2 da entrega c16 corrigidas.** Reviews043:
+fonte futura elegível, SQL filtra antes do limite com paginação kind:UUID,
+janela D2 monotônica/eco/prazo e guard após reader+DTO. Token obrigatório na
+rota mesmo em dev e no-store inclusive nas recusas. RED SQL2/3→GREEN6/24;
+HTTP/gateway4/37. Prova de licença futura não libera uso agora; cem vencidas
+não escondem compra; paginação preserva mesmoUUID em origens diferentes.
+Revisão independente final limpa. Fixture D2 corrigida para contrato Core,
+sem tipos estreitos de randomUUID, conforme falha remota095. Sem DDL.
+Guia ajustes-fontes-perfis.md; tipos/deploy deste delta ainda pendentes.
+P1-02 continua aberta para restante da implementação e aceite integrado.
+
 **01/12 — crédito P1-05 revisado e corrigido.** Reviews042 com dois achados
 confirmados em Postgres: emissão divergente ignorada e saldo incoerente durante
 aplicação concorrente. RED3/2→GREEN5/19. Emissão compara valor sob trava;

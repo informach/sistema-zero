@@ -1416,6 +1416,7 @@ export async function createApplication(env: Env): Promise<Application> {
       ? createFamilyAuthorityHttpGateway({
           baseUrl: env.AUTH_BASE_URL,
           internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
         })
       : undefined,
     new DrizzleFamilyProfileSourcesReader(db),

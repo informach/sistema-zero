@@ -6,7 +6,12 @@ import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import { createFunnelRepo } from '../../src/db/repo'
-import { fulfillmentOperations, schema } from '../../src/db/schema'
+import {
+  componentAcceptances,
+  familyOrders,
+  fulfillmentOperations,
+  schema,
+} from '../../src/db/schema'
 import { createGatewayClient } from '../../src/lib/gateway-client'
 import { createFamilyOrderService } from '../../src/server/checkout-components'
 import { gatewayMembersDelivery } from '../../src/server/family-order/gateway-adapters'
@@ -15,10 +20,15 @@ import { handlePaymentWebhook } from '../../src/server/webhook'
 import {
   ANNUAL_LIBRARY,
   acceptancesFor,
+  CARD,
   familyQuote,
   inMemoryCredits,
+  MONTHLY_PLAN,
+  PAYER,
+  paymentEvents,
   pendingStageDoubles,
   recordingPayments,
+  verifiedPeriod,
 } from '../fixtures/family-order'
 
 /** Contrato de aceite da P1-05 (plano da fase 1, §P1-05). */
@@ -147,58 +157,53 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     }
   }, 60_000)
 
-  const sut: ProbeP105 = {
-    async deliverPaidOrderTwice() {
-      const stages = pendingStageDoubles()
-      const payments = recordingPayments()
-      const quote = familyQuote([ANNUAL_LIBRARY])
-      const service = createFamilyOrderService({
-        store: createFamilyOrderStore(db),
-        catalog: { claim: async () => quote },
-        family: stages.family,
-        libraries: stages.libraries,
-        workshops: stages.workshops,
-        payments: payments.port,
-        credits: inMemoryCredits(0).port,
-        members: gatewayMembersDelivery(
-          createGatewayClient({
-            baseUrl: `http://127.0.0.1:${gatewayProxy.port}`,
-            consumerId: 'funnel',
-            hmacSecret: 'p105-probe',
-          }),
-        ),
-        clock: () => new Date('2026-12-01T12:03:00.000Z'),
-        log: () => {},
-      })
-      const accountId = randomUUID()
-      const order = await service.create({
-        accountId,
-        idempotencyKey: randomUUID(),
-        quoteId: quote.snapshot.id,
-        checkoutContextId: quote.checkoutContextId,
-        acceptances: acceptancesFor(quote),
-        payer: {
-          name: 'Responsável Teste',
-          email: 'responsavel@example.invalid',
-          document: '00000000000',
-          phone: '11999999999',
-          birth: '1990-01-01',
-          address: { zipcode: '01000000' },
-        },
-        oneTimeMethod: { kind: 'pix' },
-      })
-      const [charge] = [...payments.ids.values()]
-      const body = JSON.stringify({
-        event: 'payment.paid',
-        data: { paymentId: charge?.paymentId, paidAt: '2026-12-01T12:05:00.000Z' },
-      })
-      // O mesmo pagamento entregue duas vezes, com ids de entrega diferentes (reentrega real).
-      for (const deliveryId of ['probe-1', 'probe-2']) {
+  function purchase(items: Parameters<typeof familyQuote>[0]) {
+    const stages = pendingStageDoubles()
+    const payments = recordingPayments()
+    const quote = familyQuote(items)
+    const service = createFamilyOrderService({
+      store: createFamilyOrderStore(db),
+      catalog: { claim: async () => quote },
+      family: stages.family,
+      libraries: stages.libraries,
+      workshops: stages.workshops,
+      payments: payments.port,
+      credits: inMemoryCredits(0).port,
+      members: gatewayMembersDelivery(
+        createGatewayClient({
+          baseUrl: `http://127.0.0.1:${gatewayProxy.port}`,
+          consumerId: 'funnel',
+          hmacSecret: 'p105-probe',
+        }),
+      ),
+      clock: () => new Date('2026-12-01T12:03:00.000Z'),
+      log: () => {},
+    })
+    const accountId = randomUUID()
+    return {
+      stages,
+      payments,
+      quote,
+      accountId,
+      service,
+      create: () =>
+        service.create({
+          accountId,
+          idempotencyKey: randomUUID(),
+          quoteId: quote.snapshot.id,
+          checkoutContextId: quote.checkoutContextId,
+          acceptances: acceptancesFor(quote),
+          payer: PAYER,
+          oneTimeMethod: { kind: 'pix' },
+          recurringCard: CARD,
+        }),
+      /** Webhook real do funil; cada chamada é uma entrega diferente (reentrega de verdade). */
+      async webhook(body: unknown) {
         const response = await handlePaymentWebhook(
           new Request('http://funnel.test/api/webhooks/payments', {
             method: 'POST',
-            headers: { 'x-internal-token': FUNNEL_TOKEN, 'x-delivery-id': deliveryId },
-            body,
+            headers: { 'x-internal-token': FUNNEL_TOKEN, 'x-delivery-id': randomUUID() },
+            body: JSON.stringify(body),
           }),
           {
             repo: createFunnelRepo(db),
@@ -208,39 +213,110 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
           },
         )
         expect(response.status).toBe(200)
-      }
-      const component = (await service.status(accountId, order.orderId)).components[0]
-      const [operation] = await db
+      },
+    }
+  }
+  /** Fontes de compra da família, lidas no banco do Members (não no recibo do funil). */
+  const sourcesOf = (familyId: string) =>
+    membersSql<{ id: string; version: number; state: string }[]>`
+      select id, version, state from members.access_grant_sources
+      where kind = 'purchase' and beneficiary_kind = 'family' and beneficiary_id = ${familyId}::uuid`
+  const activeGrants = (sourceId: string) =>
+    membersSql<{ starts_at: Date; ends_at: Date | null; resource: { kind: string } }[]>`
+      select starts_at, ends_at, resource from members.access_grants
+      where source_kind = 'purchase' and source_id = ${sourceId}::uuid and status = 'active'`
+
+  const sut: ProbeP105 = {
+    async deliverPaidOrderTwice() {
+      const { stages, payments, quote, service, create, webhook } = purchase([ANNUAL_LIBRARY])
+      const order = await create()
+      const paidAt = '2026-12-01T12:05:00.000Z'
+      for (let delivery = 0; delivery < 2; delivery++)
+        await webhook(paymentEvents.oneTimePaid(payments.oneTime(), paidAt))
+      const operations = await db
         .select()
         .from(fulfillmentOperations)
         .where(eq(fulfillmentOperations.orderId, order.orderId))
-      const sources = await membersSql<{ id: string; version: number }[]>`
-        select id, version from members.access_grant_sources where kind = 'purchase'
-          and id = ${(operation?.receipt as { source?: { id?: string } } | null)?.source?.id ?? ''}::uuid`
-      const grants = await membersSql<{ ends_at: Date; status: string; resource: unknown }[]>`
-        select ends_at, status, resource from members.access_grants
-        where source_kind = 'purchase' and source_id = ${sources[0]?.id ?? randomUUID()}::uuid`
-      const accepted = quote.components[0]?.terms
-      const snapshotTerms = order.components[0]
+      const sources = await sourcesOf(stages.familyId)
+      const grants = sources[0] ? await activeGrants(sources[0].id) : []
+      const [accepted] = await db
+        .select()
+        .from(componentAcceptances)
+        .where(eq(componentAcceptances.orderId, order.orderId))
+      const [stored] = await db
+        .select()
+        .from(familyOrders)
+        .where(eq(familyOrders.id, order.orderId))
+      const terms = quote.components[0]?.terms
+      const sourceOffer = stored?.snapshot.components[0]?.sourceOffer
+      expect(await service.runCycle()).toBe(0)
       return {
-        grantCount: sources.length * grants.filter((grant) => grant.status === 'active').length,
+        grantCount: sources.length === 1 ? grants.length : -sources.length,
         sourceTermsPreserved:
-          Boolean(accepted) &&
-          snapshotTerms?.componentId === quote.components[0]?.componentId &&
-          grants[0]?.ends_at.toISOString() === '2027-12-01T12:05:00.000Z' &&
-          JSON.stringify(grants[0]?.resource) ===
-            JSON.stringify({
-              kind: 'activity_library',
-              libraryId: stages.libraryId,
-              catalogAudience: 'family',
-            }) &&
-          component?.period?.endsAt === '2027-12-01T12:05:00.000Z',
-        operationStatus: operation?.state ?? 'missing',
+          terms !== undefined &&
+          accepted?.termsVersion === terms.version &&
+          accepted.termsSha256 === terms.sha256 &&
+          sourceOffer?.termsVersion === terms.version &&
+          sourceOffer.termsSha256 === terms.sha256 &&
+          grants[0]?.starts_at.toISOString() === paidAt &&
+          grants[0].ends_at?.toISOString() === '2027-12-01T12:05:00.000Z' &&
+          JSON.stringify(Object.entries(grants[0].resource).sort()) ===
+            JSON.stringify(
+              Object.entries({
+                kind: 'activity_library',
+                libraryId: stages.libraryId,
+                catalogAudience: 'family',
+              }).sort(),
+            ),
+        operationStatus: operations.length === 1 ? (operations[0]?.state ?? '') : 'duplicada',
       }
     },
   }
 
   test('pagamento entregue duas vezes: uma licença, termos e vigência do snapshot, operação concluída', async () => {
     await assertP105(sut)
+  }, 120_000)
+
+  test('plano mensal com o aviso real do primeiro ciclo é entregue, e a renovação vira a versão seguinte', async () => {
+    const { stages, payments, accountId, service, create, webhook } = purchase([MONTHLY_PLAN])
+    const order = await create()
+    const { paymentId, subscriptionId } = payments.subscription()
+    const first = paymentEvents.firstCyclePaid(
+      paymentId,
+      subscriptionId,
+      '2026-12-01T12:05:00.000Z',
+    )
+    for (let delivery = 0; delivery < 2; delivery++) await webhook(first)
+    const [source] = await sourcesOf(stages.familyId)
+    if (!source) throw new Error('O Members não recebeu a fonte da compra.')
+    expect(source).toMatchObject({ version: 1, state: 'confirmed' })
+    const initial = await activeGrants(source.id)
+    expect(initial.map((grant) => grant.resource.kind).sort()).toEqual([
+      'arquipelago',
+      'free_tool',
+      'free_tool',
+      'free_tool',
+      'free_tool',
+      'journey',
+    ])
+    for (const grant of initial) {
+      expect(grant.starts_at.toISOString()).toBe('2026-12-01T12:05:00.000Z')
+      expect(grant.ends_at?.toISOString()).toBe('2027-01-01T12:05:00.000Z')
+    }
+    const renewal = paymentEvents.renewalPaid(
+      randomUUID(),
+      subscriptionId,
+      '2027-01-01T12:05:00.000Z',
+      verifiedPeriod('2027-01-01T12:00:00.000Z', '2027-02-01T12:00:00.000Z'),
+    )
+    for (let delivery = 0; delivery < 2; delivery++) await webhook(renewal)
+    expect(await sourcesOf(stages.familyId)).toMatchObject([
+      { id: source.id, version: 2, state: 'confirmed' },
+    ])
+    const renewed = (await activeGrants(source.id)).filter(
+      (grant) => grant.ends_at?.toISOString() === '2027-02-01T12:00:00.000Z',
+    )
+    expect(renewed).toHaveLength(initial.length)
+    expect((await service.status(accountId, order.orderId)).state).toBe('fulfilled')
   }, 120_000)
 })

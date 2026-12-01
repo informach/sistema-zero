@@ -168,6 +168,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_c16_source_selection_fixes",
+          "sourceCommit": "c16aa05ef",
+          "reviewPath": ".compozy/tasks/fase1-familias/reviews-043",
+          "guide": "docs/implantacao/fase-1/ajustes-fontes-perfis.md",
+          "sqlRegression": { "passed": 6, "failed": 0, "assertions": 24 },
+          "transportRegression": { "passed": 4, "failed": 0, "assertions": 37 },
+          "scope": "Future-source preparation, eligibility before limit, compound-cursor pagination and D2 time window after RPC/SQL/final projection corrected. Independent final delta review clean. No DDL. Global types/deployment and complete P1-02 acceptance remain open."
+        },
+        {
           "kind": "implementation_handoff_snapshot",
           "path": "docs/implantacao/fase-1/repasse-implementacao-p1-02.md",
           "codeCommit": "40d90efad",

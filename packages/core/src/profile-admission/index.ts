@@ -218,10 +218,53 @@ export const FamilyProfileSourceViewSchema = z
   })
   .readonly()
 export type FamilyProfileSourceView = z.infer<typeof FamilyProfileSourceViewSchema>
+const FamilySourcePositionSchema = GrantSourceSchema.omit({ version: true })
+/** Compound cursor preserves the source namespace even when UUIDs coincide. */
+export const FamilyProfileSourcesCursorSchema = z
+  .string()
+  .max(120)
+  .superRefine((value, ctx) => {
+    const separator = value.indexOf(':')
+    if (
+      !FamilySourcePositionSchema.safeParse({
+        kind: value.slice(0, separator),
+        id: value.slice(separator + 1),
+      }).success
+    )
+      ctx.addIssue({ code: 'custom', message: 'Cursor de fontes inválido.' })
+  })
+export function familyProfileSourcesPosition(cursor: string) {
+  const value = FamilyProfileSourcesCursorSchema.parse(cursor),
+    separator = value.indexOf(':')
+  return FamilySourcePositionSchema.parse({
+    kind: value.slice(0, separator),
+    id: value.slice(separator + 1),
+  })
+}
+export const FamilyProfileSourcesQuerySchema = z
+  .strictObject({
+    cursor: FamilyProfileSourcesCursorSchema.nullable().default(null),
+    limit: z.coerce.number().int().min(1).max(100).default(50),
+  })
+  .readonly()
+export type FamilyProfileSourcesQuery = z.infer<typeof FamilyProfileSourcesQuerySchema>
+const FamilyProfileSourcesPageFields = {
+  sources: z.array(FamilyProfileSourceViewSchema).max(100).readonly(),
+  page: z
+    .strictObject({
+      limit: z.number().int().min(1).max(100),
+      nextCursor: FamilyProfileSourcesCursorSchema.nullable(),
+    })
+    .readonly(),
+}
+export const FamilyProfileSourcesPageSchema = z
+  .strictObject(FamilyProfileSourcesPageFields)
+  .readonly()
+export type FamilyProfileSourcesPage = z.infer<typeof FamilyProfileSourcesPageSchema>
 export const FamilyProfileSourcesSchema = z
   .strictObject({
     familyId: IdentityUuidSchema,
-    sources: z.array(FamilyProfileSourceViewSchema).max(100).readonly(),
+    ...FamilyProfileSourcesPageFields,
   })
   .readonly()
 export type FamilyProfileSources = z.infer<typeof FamilyProfileSourcesSchema>

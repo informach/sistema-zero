@@ -6,14 +6,17 @@ import {
 import { FamilyPricingQuoteSchema } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 import type { GatewayClient, GatewayResult } from '../../lib/gateway-client'
+import { readPaymentError } from '../payment-creation'
 import {
   type CatalogQuotes,
   type ChargeResult,
   type CreditsPort,
+  DeliveryRefusedError,
   FamilyOrderConflictError,
   FamilyOrderValidationError,
   type MembersDelivery,
   OrderDependencyUnavailableError,
+  type PayerData,
   type PaymentsPort,
 } from './ports'
 
@@ -31,7 +34,10 @@ function message(body: unknown, fallback: string) {
   return fallback
 }
 
-/** 2xx validado pelo contrato; 409 conflito; outros 4xx inválido; 5xx/rede indisponível. */
+/** Credencial, rota ou limite: problema entre serviços, não do pedido. Tenta de novo. */
+const BETWEEN_SERVICES = new Set([401, 403, 408, 425, 429])
+
+/** 2xx validado pelo contrato; 409 conflito; outros 4xx inválido; entre serviços/5xx/rede: indisponível. */
 function read<T>(dependency: Dependency, result: GatewayResult, schema: z.ZodType<T>): T {
   if (result.status >= 200 && result.status < 300) {
     const parsed = schema.safeParse(result.body)
@@ -40,7 +46,7 @@ function read<T>(dependency: Dependency, result: GatewayResult, schema: z.ZodTyp
   }
   if (result.status === 409)
     throw new FamilyOrderConflictError(message(result.body, 'Conflito na operação.'))
-  if (result.status >= 400 && result.status < 500 && result.status !== 429)
+  if (result.status >= 400 && result.status < 500 && !BETWEEN_SERVICES.has(result.status))
     throw new FamilyOrderValidationError(message(result.body, 'Pedido recusado.'))
   throw new OrderDependencyUnavailableError(
     dependency,
@@ -64,11 +70,17 @@ export function gatewayCatalogQuotes(gateway: GatewayClient): CatalogQuotes {
 export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery {
   return {
     async fulfill(command) {
-      return read(
-        'members',
-        await gateway.postSigned('/members/internal/commerce/fulfillments', command),
-        ComponentFulfillmentReceiptSchema,
-      )
+      const result = await gateway.postSigned('/members/internal/commerce/fulfillments', command)
+      // Só 409 e 422 são recusa do comando. Um 400/404 aparece quando as versões dos serviços
+      // divergem durante um deploy: continua pendente, visível, e se resolve sozinho.
+      if (result.status === 409 || result.status === 422)
+        throw new DeliveryRefusedError(message(result.body, 'Entrega recusada pelo Members.'))
+      if (result.status >= 400 && result.status < 500)
+        throw new OrderDependencyUnavailableError(
+          'members',
+          message(result.body, `Entrega não aceita pelo Members (${result.status}).`),
+        )
+      return read('members', result, ComponentFulfillmentReceiptSchema)
     },
     async selectProfiles(command) {
       return read(
@@ -112,38 +124,74 @@ export function gatewayCredits(gateway: GatewayClient): CreditsPort {
   }
 }
 
-function charge(result: GatewayResult, subscription: boolean): ChargeResult {
-  const body = (result.body ?? {}) as {
-    id?: unknown
-    status?: unknown
-    firstPayment?: { id?: unknown; status?: unknown }
-    paymentCreation?: unknown
+const PaymentReceipt = z.object({ id: z.uuid(), status: z.string() })
+const SubscriptionReceipt = z.object({
+  id: z.uuid(),
+  status: z.string(),
+  // O Payments só traz o 1º ciclo quando a operadora o expõe na criação.
+  firstPayment: PaymentReceipt.nullish(),
+})
+const CLOSED_PAYMENT = new Set(['FAILED', 'EXPIRED', 'CANCELED', 'REFUNDED'])
+const CLOSED_SUBSCRIPTION = new Set(['CANCELED', 'EXPIRED'])
+
+function refused(result: GatewayResult): ChargeResult {
+  const failure = readPaymentError(result.status, result.body)
+  return failure.notCreated
+    ? { state: 'rejected', reason: failure.message ?? 'Pagamento recusado.' }
+    : { state: 'unknown' }
+}
+
+function oneTimeResult(result: GatewayResult): ChargeResult {
+  if (![200, 201, 202].includes(result.status)) return refused(result)
+  const receipt = PaymentReceipt.safeParse(result.body)
+  if (!receipt.success) return { state: 'unknown' }
+  return {
+    state: 'recorded',
+    paymentId: receipt.data.id,
+    subscriptionId: null,
+    outcome: CLOSED_PAYMENT.has(receipt.data.status) ? 'closed' : 'open',
   }
-  if (result.status === 201 || result.status === 202 || result.status === 200) {
-    const paymentId = subscription ? body.firstPayment?.id : body.id
-    if (typeof paymentId !== 'string') return { state: 'unknown' }
-    return {
-      state: 'recorded',
-      paymentId,
-      subscriptionId: subscription && typeof body.id === 'string' ? body.id : null,
-      paid: (subscription ? body.firstPayment?.status : body.status) === 'PAID',
-    }
+}
+
+function subscriptionResult(result: GatewayResult): ChargeResult {
+  if (![200, 201].includes(result.status)) return refused(result)
+  const receipt = SubscriptionReceipt.safeParse(result.body)
+  if (!receipt.success) return { state: 'unknown' }
+  const first = receipt.data.firstPayment
+  return {
+    state: 'recorded',
+    paymentId: first?.id ?? null,
+    subscriptionId: receipt.data.id,
+    outcome: CLOSED_SUBSCRIPTION.has(receipt.data.status)
+      ? 'closed'
+      : first && CLOSED_PAYMENT.has(first.status)
+        ? 'refused'
+        : 'open',
   }
-  if (result.status >= 400 && result.status < 500 && body.paymentCreation === 'not_started')
-    return { state: 'rejected', reason: message(result.body, 'Pagamento recusado.') }
-  return { state: 'unknown' }
+}
+
+const PaymentWithOrigin = z.object({
+  id: z.uuid(),
+  amountInCents: z.string().regex(/^\d{1,12}$/),
+  subscriptionId: z.uuid().nullish(),
+  metadata: z.object({ familyOrderId: z.uuid(), chargeId: z.uuid() }),
+})
+
+function customer({ address, ...payer }: PayerData) {
+  const { complement, ...required } = address
+  return { ...payer, address: complement ? { ...required, complement } : required }
 }
 
 export function gatewayPayments(gateway: GatewayClient): PaymentsPort {
   return {
     async createOneTime(input) {
-      return charge(
+      return oneTimeResult(
         await gateway.createPayment(
           {
             amountInCents: input.amountCents,
             method: input.method.kind === 'pix' ? 'PIX' : 'CREDIT_CARD',
             description: input.description,
-            customer: { ...input.payer },
+            customer: customer(input.payer),
             ...(input.method.kind === 'card'
               ? {
                   card: {
@@ -158,24 +206,36 @@ export function gatewayPayments(gateway: GatewayClient): PaymentsPort {
           },
           input.idempotencyKey,
         ),
-        false,
       )
     },
     async createSubscription(input) {
-      return charge(
+      return subscriptionResult(
         await gateway.createSubscription(
           {
             amountInCents: input.amountCents,
             intervalMonths: input.intervalMonths,
             description: input.description,
-            customer: { ...input.payer, address: { ...input.payer.address } },
+            customer: customer(input.payer),
             card: input.card,
             metadata: input.metadata,
           },
           input.idempotencyKey,
         ),
-        true,
       )
+    },
+    async origin(paymentId) {
+      const result = await gateway.getPayment(paymentId)
+      if (result.status === 404) return null
+      if (result.status !== 200)
+        throw new OrderDependencyUnavailableError('payments', 'Pagamento não pôde ser conferido.')
+      const payment = PaymentWithOrigin.safeParse(result.body)
+      if (!payment.success || payment.data.id !== paymentId) return null
+      return {
+        orderId: payment.data.metadata.familyOrderId,
+        chargeId: payment.data.metadata.chargeId,
+        amountCents: Number(payment.data.amountInCents),
+        subscriptionId: payment.data.subscriptionId ?? null,
+      }
     },
   }
 }

@@ -150,6 +150,18 @@ Mudanças compartilhadas, cada uma em commit pequeno e separado:
     um `release`, o mesmo perfil não volta para aquela compra, e reenviar a lista com um perfil já
     alocado falha no meio (soma-se às issues 004 e 005); (c) nada confere se os perfis escolhidos
     são da família; a porta do Funnel passa a receber a lista para a P1-02 validar.
+- **Entrega inicial da P1-05 para conferência (01/12):** os achados do Funnel foram corrigidos sobre
+  `1ba76dcc7`, com a migration Funnel `0027_foamy_shen`. Guia:
+  [checkout-entrega.md](checkout-entrega.md). Situação dos itens da coordenação:
+  - (b) resolvido em `912e680e0`;
+  - (c) `FamilyAuthority.canSelectProfiles(accountId, familyId, profileIds)` já recebe a lista. A
+    P1-02 precisa conferir a autoridade **e** que todos os perfis são da família ao ligar a porta;
+  - (a) continua em aberto: token próprio da rota de entrega, que exige variável nova no Railway;
+  - **decisão pedida:** vigência do primeiro ciclo da assinatura. O Payments não envia período na
+    captura inicial. O Funnel usa a regra aceita na compra: um intervalo a partir do financiamento
+    confirmado. Conferir com a regra de não estimar ciclo em `ajustes-entrega-comercial.md`.
+  - Nenhuma alteração em Auth, Members (código), Gateway, Core ou Payments nesta correção. Esta
+    frente aguarda a conferência e não assume outra etapa.
 
 ### Registro da frente P1-02 (sessão Claude Code ex-P1-10, 01/12/2026)
 
