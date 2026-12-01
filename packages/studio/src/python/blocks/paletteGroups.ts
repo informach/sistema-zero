@@ -13,6 +13,20 @@ interface PaletteGroup {
 
 /** Framework-free palette layout shared by the toolbox, Blockly colours and search. */
 export const PYTHON_PALETTE_GROUPS: Readonly<Record<PythonBlockOwner, PaletteGroup>> = {
+  // The Multiplayer companion: the same five subcategories (and colour) as the JavaScript one,
+  // plus the rule values. It only appears in a project that has it with an engine.
+  multiplayer: {
+    label: '👥 Multiplayer',
+    colour: '#4d7c0f',
+    categories: [
+      ['Sala e jogadores', '👥'],
+      ['Mundo compartilhado', '🌐'],
+      ['Cooperação', '🤝'],
+      ['Turnos', '🔄'],
+      ['Ação e competição', '⚡'],
+      ['Valores da regra', '🧮'],
+    ],
+  },
   // Extensions come first: in a Turtle, Pygame Zero, Pygame-ce or Raylib project they lead.
   'python-raylib-2d': {
     label: '🟦 Raylib 2D',
@@ -132,6 +146,7 @@ export const PYTHON_PALETTE_GROUPS: Readonly<Record<PythonBlockOwner, PaletteGro
   },
 }
 export const PYTHON_PALETTE_GROUP_ORDER: readonly PythonBlockOwner[] = [
+  'multiplayer',
   'python-raylib-2d',
   'python-raylib-3d',
   'python-pygame',

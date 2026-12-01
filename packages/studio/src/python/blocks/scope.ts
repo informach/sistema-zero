@@ -86,6 +86,12 @@ export interface PythonResolverOptions {
   providerMethods?: ReadonlyMap<string, ReadonlySet<string>>
   /** The supplied Pinta scene API can return another scene through a door. */
   pintaDoorResults?: true
+  /**
+   * Provided namespaces that only their owner's codecs may read (the Multiplayer `sz`): a call
+   * or attribute rooted at one never becomes a generic call block. Without a block of that
+   * owner that fits, it stays as preserved source.
+   */
+  reservedNamespaces?: ReadonlyMap<string, string>
 }
 export interface PythonBindingResolver {
   (value: PythonNode, binding: PythonBlockBinding | undefined): boolean

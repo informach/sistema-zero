@@ -23,6 +23,8 @@ const modules = [
   'raylib',
   'cenario',
   'sz_audio',
+  // Provider of the Multiplayer `sz` namespace (never an importable module of the child).
+  'multiplayer',
 ] as const
 const shadowableModules = [
   'random',
@@ -111,7 +113,8 @@ export function pythonOfficialModulesFor(context: PythonModuleContext) {
           installed(PYGAME_EXTENSION.id) ||
           (context.pintaScenesCanvas !== undefined && installed(context.pintaScenesCanvas))) &&
         ((module !== 'pyray' && module !== 'raylib' && module !== 'cenario') ||
-          RAYLIB_EXTENSION_IDS.some((id) => installed(id))),
+          RAYLIB_EXTENSION_IDS.some((id) => installed(id))) &&
+        (module !== 'multiplayer' || installed('multiplayer')),
     ),
   )
 }

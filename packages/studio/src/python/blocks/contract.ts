@@ -25,6 +25,8 @@ export type PythonBlockOwner =
   | 'python-pygame'
   | 'python-raylib-2d'
   | 'python-raylib-3d'
+  /** The Multiplayer companion: only together with one of the five engines above. */
+  | 'multiplayer'
 /**
  * Socket kinds: each one is a Blockly connection check, so a piece only plugs where Python
  * accepts that syntax (a `case` only inside `match`, a pattern only after `case`, a
