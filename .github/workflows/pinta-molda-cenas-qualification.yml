@@ -48,6 +48,9 @@ jobs:
       - name: Autoria e visor Admin
         if: success() || failure()
         run: cd packages/admin && bun --no-env-file test tests/molda-block-authoring.test.ts tests/molda-block-ui.test.tsx tests/art-slot-authoring.test.ts tests/art-slot-fields.test.tsx tests/studio-submission-viewer.test.tsx tests/certificate-block-form.test.ts
+      - name: Conformância e continuidade do Kids
+        if: success() || failure()
+        run: cd packages/community-kids && bun --no-env-file test tests/molda-conformance.test.ts tests/lesson-draft-cloud.test.ts tests/lesson-completion-message.test.ts
       - name: Rotas e segurança do Gateway
         if: success() || failure()
         run: bun --no-env-file test ./packages/api-gateway/tests/unit/config.test.ts ./packages/api-gateway/tests/unit/kids-access-policy.test.ts ./packages/api-gateway/tests/unit/hmac-consumer-routes.test.ts

@@ -113,3 +113,13 @@ O runner produziu somente uma mudança de quebra de linha no script de contrapro
 A rodada46608593026 identificou somente formatação em vilao-carga-corrigida.json, ct03-progresso.json e fechamento-codigo-producao.json. O operador46609197186 produziu o patch no GitHub, comprovou igualdade dos três objetos JSON antes/depois e repetiu o lint em18.676arquivos: zero erros. As alterações de formato foram aplicadas aos recibos próprios. O workflow dirigido passa a incluir os JSON de QA modificados e a reprovar quando seu patch de formato não é vazio, para detectar essa diferença antes do CI integral. Sem redução de regras, exclusões novas ou alteração de dados.
 
 A árvore b046991a2 aprovou novamente12/12grupos dirigidos, plano vazio e equivalência. Os grupos oficiais Windows/macOS/Firefox/WebKit/Python/imagem passaram; os demais ensaios ainda são acompanhados. A próxima candidata conserva o mesmo código funcional e acrescenta somente o formato dos recibos, documentação e melhoria de diagnóstico; CI integral da nova árvore continua obrigatório. Nenhum deploy iniciado.
+
+
+### Fonte final568428847 — 01/12, 08:51 UTC
+
+Qualificação dirigida46609675921 aprovada em12/12grupos; plano46609686207 vazio e equivalência46609686050 aprovados. O CI oficial46609685846 ultrapassou o lint integral e iniciou os testes globais. A melhoria do gate dirigido inclui os recibos JSON e exige patch vazio. Nenhuma mudança funcional após2a45db10e. Sem merge/deploy até o CI integral terminar.
+
+
+### Conformância do Kids com o histórico de produção
+
+CI46609685846: lint, sandbox Python/3D, suíte global Molda, Admin e Core aprovados; o passo de pacotes parou em um único teste do Kids, que procurava0179_molda_block.sql da staging. A candidata usa0178_molda_lesson.sql, gerada oficialmente sobre main e já aprovada no Postgres completo. O teste agora lê o arquivo real, confere ambos os ADD VALUE e a entrada178 com timestamp superior à177. As verificações históricas0072/0100 permanecem. A qualificação dirigida passa a incluir também os três arquivos de teste Kids modificados. Não houve alteração de migration nem de código funcional por esse ajuste. Sem merge/deploy.
