@@ -1,6 +1,9 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { FamilyLearnerMaterializationCommand } from '@sistemazero/core/profile-admission'
+import type {
+  FamilyLearnerMaterializationCommand,
+  FamilyLearnerMaterializationReceipt,
+} from '@sistemazero/core/profile-admission'
 import { createMembersLearnerMaterializationGateway } from '../../src/infrastructure/gateways/members-learner-materialization.gateway'
 
 const command: FamilyLearnerMaterializationCommand = {
@@ -12,7 +15,7 @@ const command: FamilyLearnerMaterializationCommand = {
     custody: { kind: 'family_account', familyId: randomUUID() },
   },
 }
-const receipt = {
+const receipt: FamilyLearnerMaterializationReceipt = {
   operationId: command.operationId,
   creatorAccountSnapshotId: command.creatorAccountSnapshotId,
   profileId: command.learner.profileId,
