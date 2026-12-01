@@ -30,7 +30,7 @@
           "uses": "actions/checkout@v5",
           "with": {
             "path": "code",
-            "ref": "98dc74b8c9075619bc818e67323d85047b5520c6"
+            "ref": "c2ec9e1032feae51cbcdd0722f364c094701dde7"
           }
         },
         {
@@ -71,7 +71,7 @@
           "uses": "actions/checkout@v5",
           "with": {
             "path": "code",
-            "ref": "98dc74b8c9075619bc818e67323d85047b5520c6"
+            "ref": "c2ec9e1032feae51cbcdd0722f364c094701dde7"
           }
         },
         {
