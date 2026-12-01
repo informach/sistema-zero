@@ -179,6 +179,10 @@ export function buildApp(
   opts: {
     grant?: GrantEntitlementService
     webhookProcessed?: import('../src/domain/ports/processed-webhook-repository.port').ProcessedWebhookRepository
+    courseAccessEntitlements?: Pick<
+      import('../src/domain/ports/entitlement-repository.port').EntitlementRepository,
+      'resolveCourseAccess' | 'listActiveByUser'
+    >
     grantManual?: GrantManualEntitlementService
     financialGrant?: Pick<
       import('../src/application/grant-entitlement/receive-financial-purchase.service').ReceiveFinancialPurchaseService,
@@ -324,7 +328,7 @@ export function buildApp(
   const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneySnapshots, kidsJourneyQuery)
   const checkAccess = new CheckAccessService(
     courses,
-    entitlements,
+    opts.courseAccessEntitlements ?? entitlements,
     kidsJourneyQuery,
     clock,
     liveLessonAccess,
@@ -1246,18 +1250,20 @@ export function grantLifetime(
 ): EntitlementAggregate {
   const now = opts.now ?? new Date('2026-06-01T00:00:00.000Z')
   const subscriptionId = opts.subscriptionId ?? null
+  const productId = randomUUID(),
+    offerId = randomUUID()
   const e = EntitlementAggregate.grant({
     id: randomUUID(),
     userId: opts.userId,
-    productId: randomUUID(),
+    productId,
     productKind: 'course',
     accessType: 'course',
     courseRef: opts.courseRef,
-    offerId: randomUUID(),
+    offerId,
     snapshot: {
-      offerId: 'o',
+      offerId,
       offerSlug: 'o',
-      productId: 'p',
+      productId,
       sku: 's',
       name: 'Curso Demo',
       kind: 'course',
@@ -1295,18 +1301,20 @@ export function grantCommunityProduct(
   const now = opts.now ?? new Date('2026-06-01T00:00:00.000Z')
   const kind = opts.productKind ?? 'tool'
   const name = opts.name ?? opts.sku
+  const productId = randomUUID(),
+    offerId = randomUUID()
   const e = EntitlementAggregate.grant({
     id: randomUUID(),
     userId: opts.userId,
-    productId: randomUUID(),
+    productId,
     productKind: kind,
     accessType: 'community',
     courseRef: opts.sku,
-    offerId: randomUUID(),
+    offerId,
     snapshot: {
-      offerId: 'o',
+      offerId,
       offerSlug: 'o',
-      productId: 'p',
+      productId,
       sku: opts.sku,
       name,
       kind,
@@ -1336,18 +1344,20 @@ export function grantAllCourses(
 ): EntitlementAggregate {
   const now = opts.now ?? new Date('2026-06-01T00:00:00.000Z')
   const subscriptionId = opts.subscriptionId ?? null
+  const productId = randomUUID(),
+    offerId = randomUUID()
   const e = EntitlementAggregate.grant({
     id: randomUUID(),
     userId: opts.userId,
-    productId: randomUUID(),
+    productId,
     productKind: 'course',
     accessType: 'all_courses',
     courseRef: null,
-    offerId: randomUUID(),
+    offerId,
     snapshot: {
-      offerId: 'o',
+      offerId,
       offerSlug: 'o',
-      productId: 'p',
+      productId,
       sku: 's',
       name: 'Acesso Total',
       kind: 'course',
@@ -1377,18 +1387,20 @@ export function grantAllKidsCourses(
 ): EntitlementAggregate {
   const now = opts.now ?? new Date('2026-06-01T00:00:00.000Z')
   const subscriptionId = opts.subscriptionId ?? null
+  const productId = randomUUID(),
+    offerId = randomUUID()
   const e = EntitlementAggregate.grant({
     id: randomUUID(),
     userId: opts.userId,
-    productId: randomUUID(),
+    productId,
     productKind: 'course',
     accessType: 'all_kids_courses',
     courseRef: null,
-    offerId: randomUUID(),
+    offerId,
     snapshot: {
-      offerId: 'o',
+      offerId,
       offerSlug: 'o',
-      productId: 'p',
+      productId,
       sku: 's',
       name: 'Todos os cursos kids',
       kind: 'course',
@@ -1417,18 +1429,20 @@ export function grantCommunity(
   opts: { userId: string; communityKey: string; now?: Date; expiresAt?: Date | null },
 ): EntitlementAggregate {
   const now = opts.now ?? new Date('2026-06-01T00:00:00.000Z')
+  const productId = randomUUID(),
+    offerId = randomUUID()
   const e = EntitlementAggregate.grant({
     id: randomUUID(),
     userId: opts.userId,
-    productId: randomUUID(),
+    productId,
     productKind: 'community',
     accessType: 'community',
     courseRef: opts.communityKey,
-    offerId: randomUUID(),
+    offerId,
     snapshot: {
-      offerId: 'o',
+      offerId,
       offerSlug: 'o',
-      productId: 'p',
+      productId,
       sku: 's',
       name: 'Comunidade',
       kind: 'community',

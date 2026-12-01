@@ -42,6 +42,7 @@ import { buildErrorResponse } from '../../../members/src/interfaces/http/error-h
 import { createStudioHostingPolicy } from '../../../members/src/studio-hosting-composition'
 import { eq, sql } from '../../../members/tests/drizzle-operators'
 import { silentLogger } from '../../../members/tests/fakes/in-memory'
+import { buildApp, seedSampleCourse } from '../../../members/tests/helpers'
 import { PaymentAggregate } from '../../../payments/src/domain/payment/payment.aggregate'
 import { IdempotencyKey } from '../../../payments/src/domain/value-objects/idempotency-key'
 import { Money } from '../../../payments/src/domain/value-objects/money'
@@ -1563,6 +1564,26 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
     status: 'active',
     window: { endsAt: '2027-05-29T10:00:00.000Z' },
   })
+  const courseHttp = buildApp({
+    now: new Date(),
+    courseAccessEntitlements: new DrizzleEntitlementRepository(connection.db),
+  })
+  seedSampleCourse(courseHttp.courses, 'studio-0', 'published', 'kids')
+  const parentCourse = courseHttp.courses.courses.find((item) => item.slug === 'studio-0')
+  if (!parentCourse) throw new Error('Expected the recorded course fixture')
+  parentCourse.learner = 'parents'
+  const courseResponse = await courseHttp.app.handle(
+    new Request('http://local/members/courses/studio-0?audience=kids', {
+      headers: { 'x-auth-user-id': first.accountId },
+    }),
+  )
+  expect(courseResponse.status).toBe(200)
+  expect((await courseResponse.json()).access.expiresAt).toBe('2028-05-29T10:00:00.000Z')
+  expect(
+    (
+      await new DrizzleEntitlementRepository(connection.db).findById(course.entitlement.id)
+    )?.expiresAt?.toISOString(),
+  ).toBe('2027-05-29T10:00:00.000Z')
   const continuation = await reader.resolveCourse('studio-0', new Date('2027-11-29T10:00:00.000Z'))
   expect(continuation.status).toBe('active')
   if (continuation.status !== 'active')

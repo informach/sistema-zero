@@ -677,3 +677,95 @@ test('concurrent signed delivery commits for only one owner and rolls back the c
     await rig.db.sql`select 1 from members.processed_webhooks where delivery_id=${deliveryId}`,
   ).toHaveLength(1)
 })
+
+function courseReadHttp(ownerId: string, at: string) {
+  const repository = new DrizzleEntitlementRepository(members.db),
+    built = buildApp({ now: new Date(at), courseAccessEntitlements: repository })
+  seedSampleCourse(built.courses, 'native-course', 'published', 'kids')
+  const course = built.courses.courses.find((item) => item.slug === 'native-course')
+  if (!course) throw new Error('Expected the recorded parent course fixture')
+  course.learner = 'parents'
+  const get = () =>
+    built.app.handle(
+      new Request('http://local/members/courses/native-course?audience=kids', {
+        headers: { 'x-auth-user-id': ownerId },
+      }),
+    )
+  return { ...built, repository, get }
+}
+
+test('real course HTTP consumes native read proofs, keeps writer aggregates separate and reflects revoke and finite restoration', async () => {
+  const f = fixture(),
+    ownerId = f.item.userId
+  await f.writer.saveMany([f.item], f.origin)
+  const http = courseReadHttp(ownerId, '2026-11-03T12:00:00.000Z'),
+    response = await http.get()
+  expect(response.status).toBe(200)
+  expect((await response.json()).access).toEqual({
+    accessType: 'course',
+    expiresAt: '2027-05-01T12:00:00.000Z',
+  })
+  const active = await http.repository.listActiveByUser(
+    ownerId,
+    new Date('2026-11-03T12:00:00.000Z'),
+  )
+  expect(active).toHaveLength(1)
+  expect('revoke' in active[0]!).toBe(false)
+  expect('revoke' in (await http.repository.findById(f.item.id))!).toBe(true)
+  let at = new Date('2026-11-05T12:00:00.000Z')
+  const admin = new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(members.db, () => at),
+  )
+  await admin.execute({ id: f.item.id, actorId: f.origin.actorId, action: 'revoke' })
+  http.clockRef.now = new Date('2026-11-07T12:00:00.000Z')
+  expect((await http.get()).status).toBe(403)
+  at = new Date('2026-11-10T12:00:00.000Z')
+  await admin.execute({
+    id: f.item.id,
+    actorId: f.origin.actorId,
+    action: 'extend',
+    expiresAt: new Date('2026-11-15T12:00:00.000Z'),
+  })
+  http.clockRef.now = new Date('2026-11-11T12:00:00.000Z')
+  const restored = await http.get()
+  expect(restored.status).toBe(200)
+  expect((await restored.json()).access.expiresAt).toBe('2026-11-15T12:00:00.000Z')
+  http.clockRef.now = new Date('2026-11-16T12:00:00.000Z')
+  expect((await http.get()).status).toBe(403)
+  expect((await http.repository.findById(f.item.id))?.status).toBe('active')
+  const [original] = await rig.db
+    .sql`select record from members.independent_entitlement_grants where entitlement_id=${f.item.id}`
+  expect(original!.record.original.expiresAt).toBe('2027-05-01T12:00:00.000Z')
+})
+
+test('real course HTTP distinguishes unqualified legacy authority from known absence without allowing an active physical row', async () => {
+  const f = fixture(),
+    http = courseReadHttp(f.item.userId, '2026-11-03T12:00:00.000Z')
+  expect((await http.get()).status).toBe(403)
+  await http.repository.save(f.item)
+  const unavailable = await http.get()
+  expect(unavailable.status).toBe(503)
+  expect((await unavailable.json()).error.code).toBe('ENTITLEMENT_ACCESS_UNAVAILABLE')
+  expect(
+    await http.repository.listActiveByUser(f.item.userId, new Date('2026-11-03T12:00:00.000Z')),
+  ).toHaveLength(0)
+  expect((await http.repository.findById(f.item.id))?.status).toBe('active')
+  const original = f.item.toSnapshot(),
+    productId = randomUUID(),
+    independent = EntitlementAggregate.restore({
+      ...original,
+      id: randomUUID(),
+      productId,
+      snapshot: { ...original.snapshot, productId },
+      idempotencyKey: `manual:${original.userId}:${productId}`,
+    })
+  expect(
+    await new DrizzleIndependentEntitlementGrantWriter(
+      members.db,
+      () => new Date('2026-11-01T12:00:00.000Z'),
+    ).commit({ accountId: original.userId, items: [independent], origin: f.origin }),
+  ).toBe('committed')
+  const separatelyProved = await http.get()
+  expect(separatelyProved.status).toBe(200)
+  expect((await separatelyProved.json()).access.expiresAt).toBe('2027-05-01T12:00:00.000Z')
+})

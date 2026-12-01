@@ -5,8 +5,9 @@ import {
   CourseNotFoundError,
   LiveLessonClosedError,
 } from '../../domain/course/course.errors'
-import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import { EntitlementAccessUnavailableError } from '../../domain/entitlement/entitlement-access-definition'
+import { EntitlementReadModel } from '../../domain/entitlement/entitlement-read-model'
 import {
   independentCourseAccessReason,
   parentsCourseAccessReason,
@@ -23,7 +24,8 @@ export interface CourseAccess {
   curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
   course: Course
-  entitlement: EntitlementAggregate
+  entitlement: EntitlementReadModel
+  accessWindow: Readonly<{ startsAt: string; endsAt: string | null }>
   /**
    * Curso AO VIVO visto por quem NÃO é equipe: as aulas que a vaga abre agora. Ausente = sem
    * restrição por aula (curso gravado, ou a equipe num curso ao vivo).
@@ -42,7 +44,7 @@ export type AccessScope = { lessonId: string } | 'course'
 /**
  * Centraliza a trinca repetida nos endpoints de conteúdo: resolve o curso →
  * exige publicado (senão 404) → exige matrícula ATIVA do aluno (senão 403).
- * A checagem de acesso é leitura LOCAL (status + validade), sem chamar ninguém.
+ * A checagem de acesso usa provas LOCAIS, sem chamar o provedor financeiro.
  * Acesso = matrícula específica (`entitlement.courseRef === course.slug`) OU a
  * chave-mestra da AUDIÊNCIA do curso (`all_courses` p/ adult, `all_kids_courses`
  * p/ kids — cada uma cobre só a sua vitrine, via `masterType`).
@@ -60,7 +62,10 @@ export type AccessScope = { lessonId: string } | 'course'
 export class CheckAccessService {
   constructor(
     private readonly courses: CourseRepository,
-    private readonly entitlements: EntitlementRepository,
+    private readonly entitlements: Pick<
+      EntitlementRepository,
+      'resolveCourseAccess' | 'listActiveByUser'
+    >,
     private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseState'>,
     private readonly clock: () => Date,
     private readonly live: LiveLessonAccessPort,
@@ -96,6 +101,7 @@ export class CheckAccessService {
     learnerId: string | undefined,
     scope: AccessScope,
   ): Promise<CourseAccess> {
+    const now = new Date(this.clock().getTime())
     // Adult courses belong to the account itself, including live courses and staff previews.
     // A Kids profile must never inherit its parent's adult enrollment as a learner.
     if (course?.audience === 'adult' && learnerId !== undefined && learnerId !== userId)
@@ -109,7 +115,8 @@ export class CheckAccessService {
     if (privileged) {
       return {
         course,
-        entitlement: EntitlementAggregate.virtualAllCourses(userId, this.clock()),
+        entitlement: EntitlementReadModel.staff(userId, now),
+        accessWindow: { startsAt: now.toISOString(), endsAt: null },
         accessReason: 'staff',
       }
     }
@@ -121,22 +128,22 @@ export class CheckAccessService {
       throw new AccessDeniedError()
     // Chave-mestra da AUDIÊNCIA do curso: `all_courses` cobre só `adult`,
     // `all_kids_courses` só `kids`. A do outro tipo não entra no OR.
-    const entitlement = await this.entitlements.findActiveForCourse(
-      userId,
-      course.slug,
-      this.clock(),
-      { masterType: course.audience === 'adult' ? 'all_courses' : 'all_kids_courses' },
-    )
-    if (!entitlement) throw new AccessDeniedError()
-    const active = await this.entitlements.listActiveByUser(userId, this.clock())
+    const decision = await this.entitlements.resolveCourseAccess(userId, course.slug, now, {
+      masterType: course.audience === 'adult' ? 'all_courses' : 'all_kids_courses',
+    })
+    if (decision.status === 'review') throw new EntitlementAccessUnavailableError()
+    if (decision.status !== 'active') throw new AccessDeniedError()
+    const { entitlement, window: accessWindow } = decision
+    const active = await this.entitlements.listActiveByUser(userId, now)
     // Curso para pais fica fora da Jornada: sem trava de posto, sem currículo.
     if (parentsCourse)
       return {
         course,
         entitlement,
-        accessReason: parentsCourseAccessReason(course.slug, active, this.clock()),
+        accessWindow,
+        accessReason: parentsCourseAccessReason(course.slug, active, now),
       }
-    const directAccess = independentCourseAccessReason(course.slug, active, this.clock())
+    const directAccess = independentCourseAccessReason(course.slug, active, now)
     const state =
       course.audience === 'kids'
         ? await this.kidsJourney
@@ -162,6 +169,7 @@ export class CheckAccessService {
     return {
       course,
       entitlement,
+      accessWindow,
       curriculum: state?.courseContexts.get(course.id),
       accessReason: directAccess ?? 'journey',
     }
@@ -181,7 +189,11 @@ export class CheckAccessService {
   ): Promise<CourseAccess> {
     const now = this.clock()
     if (privileged) {
-      return { course, entitlement: EntitlementAggregate.virtualAllCourses(accountId, now) }
+      return {
+        course,
+        entitlement: EntitlementReadModel.staff(accountId, now),
+        accessWindow: { startsAt: now.toISOString(), endsAt: null },
+      }
     }
     if (!isCourseAccessible(course.status)) throw new CourseNotFoundError()
     const open = await this.live.openLessons({
@@ -200,7 +212,8 @@ export class CheckAccessService {
       open.reduce((latest, lesson) => (lesson.endsAt > latest ? lesson.endsAt : latest), now)
     return {
       course,
-      entitlement: EntitlementAggregate.virtualLiveSeat(accountId, course.slug, now, endsAt),
+      entitlement: EntitlementReadModel.liveSeat(accountId, course.slug, now, endsAt),
+      accessWindow: { startsAt: now.toISOString(), endsAt: endsAt.toISOString() },
       liveLessonIds: new Set(open.map((lesson) => lesson.lessonId)),
     }
   }

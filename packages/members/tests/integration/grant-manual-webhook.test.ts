@@ -565,8 +565,11 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
     const raw = JSON.stringify({ userId: USER, mode: 'offer', offerRef: 'oferta-c' })
 
     expect((await post(app, raw, 'gm-5')).status).toBe(200)
-    const [granted] = await entitlements.listActiveByUser(USER, new Date())
-    granted!.revoke(new Date())
+    const [readGrant] = await entitlements.listActiveByUser(USER, new Date())
+    if (!readGrant) throw new Error('Expected the granted access')
+    const granted = await entitlements.findById(readGrant.id)
+    if (!granted) throw new Error('Expected the persisted writer aggregate')
+    granted.revoke(new Date())
     expect(await entitlements.update(granted!)).toBe(true) // persiste a revogação
 
     const conflict = await post(app, raw, 'gm-6')
@@ -599,8 +602,11 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
     // Cortesia admin (sem sourceId) já existe e foi REVOGADA…
     const cortesia = JSON.stringify({ userId: USER, mode: 'offer', offerRef: 'oferta-e' })
     expect((await post(app, cortesia, 'gm-9')).status).toBe(200)
-    const [existing] = await entitlements.listActiveByUser(USER, new Date())
-    existing!.revoke(new Date())
+    const [readExisting] = await entitlements.listActiveByUser(USER, new Date())
+    if (!readExisting) throw new Error('Expected the existing access')
+    const existing = await entitlements.findById(readExisting.id)
+    if (!existing) throw new Error('Expected the persisted writer aggregate')
+    existing.revoke(new Date())
     expect(await entitlements.update(existing!)).toBe(true)
 
     // …e a BOLSA do mesmo produto ainda concede (chave própria por sourceId).

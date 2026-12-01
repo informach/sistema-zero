@@ -12,6 +12,7 @@ import {
 } from '../../../core/tests/fixtures/creator-curriculum'
 import { MasteryService } from '../../src/application/mastery/mastery.service'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
+import { EntitlementReadModel } from '../../src/domain/entitlement/entitlement-read-model'
 import type {
   MasteryAwardRecord,
   MasteryContext,
@@ -183,7 +184,19 @@ function setup() {
   const service = new MasteryService(
     repository,
     context,
-    { listActiveByUser: async () => (subscribed ? [entitlement] : []) },
+    {
+      listActiveByUser: async () =>
+        subscribed
+          ? [
+              EntitlementReadModel.capture(entitlement.toSnapshot(), {
+                status: 'active',
+                authority: 'licensed',
+                evaluatedAt: now.toISOString(),
+                window: { startsAt: now.toISOString(), endsAt: null },
+              }),
+            ]
+          : [],
+    },
     () => new Date(now.getTime() + count++),
     () => `20000000-0000-4000-8000-${String(count++).padStart(12, '0')}`,
   )

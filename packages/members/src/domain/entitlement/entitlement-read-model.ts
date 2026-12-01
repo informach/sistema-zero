@@ -1,6 +1,6 @@
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { z } from 'zod'
-import type { EntitlementState } from './entitlement.aggregate'
+import { EntitlementAggregate, type EntitlementState } from './entitlement.aggregate'
 import { ENTITLEMENT_SOURCE_KINDS, ENTITLEMENT_STATUSES } from './entitlement.status'
 import { EntitlementAccessUnavailableError } from './entitlement-access-definition'
 import type { EntitlementSnapshot } from './entitlement-snapshot'
@@ -77,6 +77,36 @@ export class EntitlementReadModel {
     this.#original = structuredClone(original)
     this.resolution = resolution
     Object.freeze(this)
+  }
+
+  /** Call only after the existing application has proved staff role or an actual live seat.
+   * These factories do not authenticate a role, ownership or enrollment. */
+  static staff(userId: string, now: Date) {
+    const original = EntitlementAggregate.virtualAllCourses(
+      userId,
+      new Date(now.getTime()),
+    ).toSnapshot()
+    return EntitlementReadModel.capture(original, {
+      status: 'active',
+      authority: 'staff',
+      evaluatedAt: now.toISOString(),
+      window: { startsAt: original.grantedAt.toISOString(), endsAt: null },
+    })
+  }
+
+  static liveSeat(userId: string, courseRef: string, now: Date, endsAt: Date) {
+    const original = EntitlementAggregate.virtualLiveSeat(
+      userId,
+      courseRef,
+      new Date(now.getTime()),
+      new Date(endsAt.getTime()),
+    ).toSnapshot()
+    return EntitlementReadModel.capture(original, {
+      status: 'active',
+      authority: 'live',
+      evaluatedAt: now.toISOString(),
+      window: { startsAt: original.grantedAt.toISOString(), endsAt: endsAt.toISOString() },
+    })
   }
 
   /** Parsing this DTO never authenticates a request, payment, manual grant, staff role or live seat. */

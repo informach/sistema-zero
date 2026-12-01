@@ -1,6 +1,7 @@
 import type { EntitlementAggregate } from '../entitlement/entitlement.aggregate'
 import type { EntitlementStatus } from '../entitlement/entitlement.status'
-import type { AccessType } from '../entitlement/fulfillment'
+import type { EntitlementReadModel } from '../entitlement/entitlement-read-model'
+import type { CourseEntitlementReadDecision } from './entitlement-access-read.port'
 
 /** Sumário de um membro (1 linha = 1 usuário com ≥1 matrícula) para a listagem admin. */
 export interface MemberSummary {
@@ -57,21 +58,16 @@ export interface EntitlementRepository {
   saveMany(entitlements: EntitlementAggregate[]): Promise<boolean>
   /** `UPDATE ... WHERE id = ? AND version = ?` → `false` se houve conflito de versão. */
   update(entitlement: EntitlementAggregate): Promise<boolean>
-  /**
-   * Matrícula ATIVA (status + validade) que dá acesso ao curso: específica
-   * (`courseRef`) OU a chave-mestra da AUDIÊNCIA do curso (`masterType` =
-   * `all_courses` p/ adult, `all_kids_courses` p/ kids). Havendo mais de uma,
-   * devolve a "mais forte" (vitalícia > validade mais distante). `masterType`
-   * ausente/`null` tira a chave-mestra do OR (resta só a matrícula específica).
-   */
-  findActiveForCourse(
+  /** Proved course decision, with an unchanged primary receipt and separate resource union.
+   * Unknown authority is review, distinct from known absence/inactivity. */
+  resolveCourseAccess(
     userId: string,
     courseRef: string,
     now: Date,
-    opts?: { masterType?: AccessType | null },
-  ): Promise<EntitlementAggregate | null>
-  /** Todas as matrículas ATIVAS do aluno (qualquer tipo). */
-  listActiveByUser(userId: string, now: Date): Promise<EntitlementAggregate[]>
+    opts?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
+  ): Promise<CourseEntitlementReadDecision>
+  /** Only currently proved grants. Returned models cannot be passed to a writer. */
+  listActiveByUser(userId: string, now: Date): Promise<EntitlementReadModel[]>
   /**
    * A âncora da renovação antecipada (lote 15, `stackOnActiveSameOffer`): o MAIOR `expiresAt` das
    * matrículas ATIVAS (status e validade em `now`) da conta, de COMPRA (`sourceKind: 'payment'`,

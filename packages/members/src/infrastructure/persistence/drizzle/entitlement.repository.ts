@@ -20,13 +20,19 @@ import {
   sql,
 } from 'drizzle-orm'
 import { EntitlementAggregate } from '../../../domain/entitlement/entitlement.aggregate'
-import type { AccessType } from '../../../domain/entitlement/fulfillment'
+import { EntitlementAccessUnavailableError } from '../../../domain/entitlement/entitlement-access-definition'
+import type { EntitlementReadModel } from '../../../domain/entitlement/entitlement-read-model'
+import type { CourseEntitlementReadDecision } from '../../../domain/ports/entitlement-access-read.port'
 import type {
   EntitlementRepository,
   ListMembersFilter,
   ListMembersResult,
 } from '../../../domain/ports/entitlement-repository.port'
 import type { MembersDatabaseExecutor } from './db'
+import {
+  DrizzleEntitlementAccessReader,
+  ENTITLEMENT_ACCESS_READ_LIMIT,
+} from './entitlement-access.reader'
 import { rethrowFinancialWriterError } from './financial-writer-error'
 import { courses, entitlements } from './schema'
 
@@ -61,15 +67,6 @@ function fromRow(row: Row): EntitlementAggregate {
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   })
-}
-
-/** Matrícula ativa = `status='active'` E (vitalícia OU dentro da validade). */
-function activePredicate(userId: string, now: Date) {
-  return and(
-    eq(entitlements.userId, userId),
-    eq(entitlements.status, 'active'),
-    or(isNull(entitlements.expiresAt), gt(entitlements.expiresAt, now)),
-  )
 }
 
 function toInsertRow(entitlement: EntitlementAggregate): InsertRow {
@@ -166,38 +163,42 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     return updated.length > 0
   }
 
-  async findActiveForCourse(
+  async resolveCourseAccess(
     userId: string,
     courseRef: string,
     now: Date,
-    opts?: { masterType?: AccessType | null },
-  ): Promise<EntitlementAggregate | null> {
-    // Acesso ao curso = matrícula específica (courseRef) OU a chave-mestra da
-    // AUDIÊNCIA do curso (`all_courses` p/ adult, `all_kids_courses` p/ kids).
-    // Pode haver mais de uma ativa (ex.: vitalícia + assinatura + chave-mestra);
-    // escolhe a "mais forte": vitalícia (expiresAt nulo) primeiro, senão a de
-    // validade mais distante. `masterType` ausente/null → só a matrícula específica.
-    // Acesso por matrícula ESPECÍFICA é só de entitlement `course` (o `courseRef`
-    // de um `community` é a chave da comunidade — não casa curso). + master da audiência.
-    const ownCourse = and(
-      eq(entitlements.accessType, 'course'),
-      eq(entitlements.courseRef, courseRef),
-    )
-    const coverage = opts?.masterType
-      ? or(ownCourse, eq(entitlements.accessType, opts.masterType))
-      : ownCourse
-    const [row] = await this.db
-      .select()
-      .from(entitlements)
-      .where(and(activePredicate(userId, now), coverage))
-      .orderBy(sql`${entitlements.expiresAt} is null desc`, desc(entitlements.expiresAt))
-      .limit(1)
-    return row ? fromRow(row) : null
+    opts?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
+  ): Promise<CourseEntitlementReadDecision> {
+    return new DrizzleEntitlementAccessReader(this.db, userId).resolveCourse(courseRef, now, opts)
   }
 
-  async listActiveByUser(userId: string, now: Date): Promise<EntitlementAggregate[]> {
-    const rows = await this.db.select().from(entitlements).where(activePredicate(userId, now))
-    return rows.map(fromRow)
+  async listActiveByUser(userId: string, now: Date): Promise<EntitlementReadModel[]> {
+    const at = new Date(now.getTime()),
+      reader = new DrizzleEntitlementAccessReader(this.db, userId)
+    if (!Number.isFinite(at.getTime()) || at.getUTCFullYear() < 100 || at.getUTCFullYear() > 9999)
+      throw new EntitlementAccessUnavailableError()
+    const candidates = await this.db
+      .select({ id: entitlements.id })
+      .from(entitlements)
+      .where(
+        and(
+          eq(entitlements.userId, userId),
+          sql`members.projected_entitlement_access_active(${userId}::uuid,${entitlements.id},${at.toISOString()}::timestamptz)`,
+        ),
+      )
+      .orderBy(asc(entitlements.id))
+      .limit(ENTITLEMENT_ACCESS_READ_LIMIT + 1)
+    if (candidates.length > ENTITLEMENT_ACCESS_READ_LIMIT)
+      throw new EntitlementAccessUnavailableError()
+    // Membership may change before this second statement. Every returned original and its
+    // decision still share the reader's MVCC snapshot; deleted/inactive rows never grant access.
+    const models = await reader.readMany(
+      candidates.map((row) => row.id),
+      at,
+    )
+    return [...models.values()].filter(
+      (model): model is EntitlementReadModel => model?.isActiveAt(at) === true,
+    )
   }
 
   async latestActiveFixedExpiry(

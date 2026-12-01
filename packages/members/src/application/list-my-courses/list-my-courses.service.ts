@@ -1,6 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseAudience, ModuleWithLessons } from '../../domain/course/course'
-import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
+import { EntitlementReadModel } from '../../domain/entitlement/entitlement-read-model'
 import {
   independentCourseAccessReason,
   parentsCourseAccessReason,
@@ -60,9 +60,9 @@ export class ListMyCoursesService {
     // (`all_courses` na adulta, `all_kids_courses` na kids) — a do outro tipo é
     // ignorada nesta vitrine; a VIRTUAL (equipe) vale sempre.
     const masterType = audience === 'adult' ? 'all_courses' : 'all_kids_courses'
-    const byCourseRef = new Map<string, EntitlementAggregate>()
-    let master: EntitlementAggregate | null = privileged
-      ? EntitlementAggregate.virtualAllCourses(userId, this.clock())
+    const byCourseRef = new Map<string, EntitlementReadModel>()
+    let master: EntitlementReadModel | null = privileged
+      ? EntitlementReadModel.staff(userId, this.clock())
       : null
     for (const e of active) {
       if (e.accessType === masterType) {
@@ -196,16 +196,19 @@ export class ListMyCoursesService {
 }
 
 function pickStronger(
-  a: EntitlementAggregate | null,
-  b: EntitlementAggregate | null,
-): EntitlementAggregate | null {
+  a: EntitlementReadModel | null,
+  b: EntitlementReadModel | null,
+): EntitlementReadModel | null {
   if (!a) return b
   if (!b) return a
   return isStronger(a, b) ? a : b
 }
 
-function isStronger(a: EntitlementAggregate, b: EntitlementAggregate): boolean {
-  if (a.expiresAt === null) return true
-  if (b.expiresAt === null) return false
-  return a.expiresAt.getTime() > b.expiresAt.getTime()
+function isStronger(a: EntitlementReadModel, b: EntitlementReadModel): boolean {
+  if (a.resolution.status !== 'active' || b.resolution.status !== 'active') return false
+  const aEnd = a.resolution.window.endsAt,
+    bEnd = b.resolution.window.endsAt
+  if (aEnd === null) return true
+  if (bEnd === null) return false
+  return Date.parse(aEnd) > Date.parse(bEnd)
 }

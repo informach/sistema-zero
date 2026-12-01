@@ -17,7 +17,8 @@ import {
   toMemberFacingStudioContent,
 } from '../../domain/course/lesson-block'
 import { toMemberFacingQuizContent } from '../../domain/course/quiz'
-import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
+import { EntitlementAccessUnavailableError } from '../../domain/entitlement/entitlement-access-definition'
+import type { EntitlementReadModel } from '../../domain/entitlement/entitlement-read-model'
 import { COIN_VALUES } from '../../domain/gamification/coins'
 import { XP_VALUES } from '../../domain/gamification/gamification'
 import type { StudentLevel, StudentLevelSlug } from '../../domain/gamification/levels'
@@ -33,8 +34,12 @@ export interface AccessView {
   expiresAt: string | null
 }
 
-export function toAccessView(e: EntitlementAggregate): AccessView {
-  return { accessType: e.accessType, expiresAt: e.expiresAt ? e.expiresAt.toISOString() : null }
+export function toAccessView(
+  e: EntitlementReadModel,
+  window?: Readonly<{ startsAt: string; endsAt: string | null }>,
+): AccessView {
+  if (e.resolution.status !== 'active') throw new EntitlementAccessUnavailableError()
+  return { accessType: e.accessType, expiresAt: (window ?? e.resolution.window).endsAt }
 }
 
 export interface CourseProgressView extends CourseProgress {
@@ -494,7 +499,7 @@ export interface MyCourseView {
 
 export function toMyCourseView(
   course: Course,
-  entitlement: EntitlementAggregate,
+  entitlement: EntitlementReadModel,
   progress: CourseProgress,
   continueLessonId: string | null,
   careerLock: JourneyCourseLockView = { locked: false },
@@ -755,7 +760,7 @@ export function toCourseDetailView(
   course: Course,
   modules: ModuleWithLessons[],
   completedLessonIds: Set<string>,
-  entitlement: EntitlementAggregate,
+  entitlement: EntitlementReadModel,
   progress: CourseProgressView,
   continueLessonId: string | null,
   myRating: CourseRating | null,
@@ -764,6 +769,7 @@ export function toCourseDetailView(
   lockedLessonIds: Set<string> = new Set(),
   /** Unidades cujo baú já foi aberto. `null` = curso sem trilha (adulto). */
   claimedUnitIds: Set<string> | null = null,
+  accessWindow?: Readonly<{ startsAt: string; endsAt: string | null }>,
 ): CourseDetailView {
   return {
     id: course.id,
@@ -776,7 +782,7 @@ export function toCourseDetailView(
     level: course.level,
     track: course.track,
     careerSlot: course.careerSlot,
-    access: toAccessView(entitlement),
+    access: toAccessView(entitlement, accessWindow),
     progress,
     continueLessonId,
     myRating: myRating ? toCourseRatingView(myRating) : null,

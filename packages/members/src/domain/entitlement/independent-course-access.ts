@@ -1,4 +1,9 @@
-import type { EntitlementAggregate } from './entitlement.aggregate'
+import type { EntitlementReadModel } from './entitlement-read-model'
+
+type AccessReceipt = Pick<
+  EntitlementReadModel,
+  'accessType' | 'courseRef' | 'isActiveAt' | 'toSnapshot'
+>
 
 /** These products promise access to the purchased course independently of the curriculum. */
 export const INDEPENDENT_JOURNEY_COURSES = new Set([
@@ -19,7 +24,7 @@ export type IndependentCourseAccessReason = 'direct-purchase' | 'gift' | 'manual
  */
 export function independentCourseAccessReason(
   courseSlug: string,
-  entitlements: readonly EntitlementAggregate[],
+  entitlements: readonly AccessReceipt[],
   now: Date,
 ): IndependentCourseAccessReason | undefined {
   if (!INDEPENDENT_JOURNEY_COURSES.has(courseSlug)) return undefined
@@ -33,7 +38,7 @@ export function independentCourseAccessReason(
  */
 export function parentsCourseAccessReason(
   courseSlug: string,
-  entitlements: readonly EntitlementAggregate[],
+  entitlements: readonly AccessReceipt[],
   now: Date,
 ): IndependentCourseAccessReason | 'parents' {
   return specificCourseAccessReason(courseSlug, entitlements, now) ?? 'parents'
@@ -41,7 +46,7 @@ export function parentsCourseAccessReason(
 
 function specificCourseAccessReason(
   courseSlug: string,
-  entitlements: readonly EntitlementAggregate[],
+  entitlements: readonly AccessReceipt[],
   now: Date,
 ): IndependentCourseAccessReason | undefined {
   for (const entitlement of entitlements) {

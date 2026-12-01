@@ -457,11 +457,12 @@ const SPECS: CaseSpec[] = [
     kind: 'existing',
     steps: [
       async ({ accountId, entitlements }) => {
+        const productId = randomUUID()
         entitlements.seed(
           EntitlementAggregate.grant({
             id: randomUUID(),
             userId: accountId,
-            productId: randomUUID(),
+            productId,
             productKind: 'ebook',
             accessType: 'download',
             courseRef: null,
@@ -469,7 +470,7 @@ const SPECS: CaseSpec[] = [
             snapshot: {
               offerId: 'legado',
               offerSlug: 'no-comando-da-ia',
-              productId: 'legado',
+              productId,
               sku: 'no-comando-da-ia',
               name: 'No Comando da IA',
               kind: 'ebook',

@@ -45,8 +45,8 @@ import {
   EntitlementAggregate,
   type EntitlementState,
 } from '../../src/domain/entitlement/entitlement.aggregate'
+import { EntitlementReadModel } from '../../src/domain/entitlement/entitlement-read-model'
 import { familyTierOfEntitlements } from '../../src/domain/entitlement/family-tier'
-import type { AccessType } from '../../src/domain/entitlement/fulfillment'
 import type { BadgeSlug } from '../../src/domain/gamification/badges'
 import {
   applyDailyCap,
@@ -104,6 +104,7 @@ import type {
   MemberCourseRating,
 } from '../../src/domain/ports/course-rating-repository.port'
 import type { CourseRepository } from '../../src/domain/ports/course-repository.port'
+import type { CourseEntitlementReadDecision } from '../../src/domain/ports/entitlement-access-read.port'
 import type {
   EntitlementRepository,
   ListMembersFilter,
@@ -211,6 +212,20 @@ function hasEntitlementUniqueConflict(a: EntitlementState, b: EntitlementState):
   )
 }
 
+/** In-memory test seeds explicitly supply fixture authority; this is never a historical SQL
+ * qualification path. Actual provenance, gaps and refunds are exercised through real SQL tests. */
+function fixtureAccessModel(state: EntitlementState, now: Date) {
+  return EntitlementReadModel.capture(structuredClone(state), {
+    status: 'active',
+    authority: state.sourceKind === 'manual' ? 'independent' : 'licensed',
+    evaluatedAt: now.toISOString(),
+    window: {
+      startsAt: state.grantedAt.toISOString(),
+      endsAt: state.expiresAt?.toISOString() ?? null,
+    },
+  })
+}
+
 /** Vitalícia (expiresAt nulo) > validade mais distante. Espelha a ordenação do SQL. */
 function isStrongerState(a: EntitlementState, b: EntitlementState): boolean {
   if (a.expiresAt === null) return true
@@ -269,30 +284,32 @@ export class InMemoryEntitlementRepository implements EntitlementRepository {
     return true
   }
 
-  async findActiveForCourse(
+  async resolveCourseAccess(
     userId: string,
     courseRef: string,
     now: Date,
-    opts?: { masterType?: AccessType | null },
-  ): Promise<EntitlementAggregate | null> {
-    // Mirror do SQL: matrícula específica OU a chave-mestra da AUDIÊNCIA do curso
-    // (`masterType` = all_courses p/ adult, all_kids_courses p/ kids); a mais forte.
+    opts?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
+  ): Promise<CourseEntitlementReadDecision> {
     let strongest: EntitlementState | null = null
-    for (const s of this.byId.values()) {
+    for (const state of this.byId.values()) {
       const covers =
-        (s.accessType === 'course' && s.courseRef === courseRef) ||
-        (opts?.masterType != null && s.accessType === opts.masterType)
-      if (s.userId === userId && covers && isActive(s, now)) {
-        if (!strongest || isStrongerState(s, strongest)) strongest = s
+        (state.accessType === 'course' && state.courseRef === courseRef) ||
+        (opts?.masterType != null && state.accessType === opts.masterType)
+      if (state.userId === userId && covers && isActive(state, now) && state.grantedAt <= now) {
+        if (!strongest || isStrongerState(state, strongest)) strongest = state
       }
     }
-    return strongest ? EntitlementAggregate.restore(cloneState(strongest)) : null
+    if (!strongest) return { status: 'inactive', reason: 'no-current-course-access' }
+    const entitlement = fixtureAccessModel(strongest, now)
+    if (entitlement.resolution.status !== 'active')
+      throw new Error('The explicit fixture must be active')
+    return { status: 'active', entitlement, window: entitlement.resolution.window }
   }
 
-  async listActiveByUser(userId: string, now: Date): Promise<EntitlementAggregate[]> {
+  async listActiveByUser(userId: string, now: Date): Promise<EntitlementReadModel[]> {
     return [...this.byId.values()]
-      .filter((s) => s.userId === userId && isActive(s, now))
-      .map((s) => EntitlementAggregate.restore(cloneState(s)))
+      .filter((state) => state.userId === userId && isActive(state, now) && state.grantedAt <= now)
+      .map((state) => fixtureAccessModel(state, now))
   }
 
   async listByUserId(userId: string): Promise<EntitlementAggregate[]> {
