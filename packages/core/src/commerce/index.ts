@@ -47,6 +47,16 @@ export type { PurchasedAccessPolicy } from './purchase-access-policy'
 export { PurchasedAccessPolicySchema } from './purchase-access-policy'
 export type { PurchaseContractReference } from './purchase-contract-reference'
 export { PurchaseContractReferenceSchema } from './purchase-contract-reference'
+export type {
+  PurchasedOfferSnapshot,
+  PurchasedOfferSnapshotV1,
+  PurchasedOfferSnapshotV2,
+} from './purchased-offer-snapshot'
+export {
+  InvalidPurchasedOfferSnapshotError,
+  parsePurchasedOfferSnapshot,
+  purchasedOfferFingerprint,
+} from './purchased-offer-snapshot'
 
 /**
  * Perfis extras por conta pela tela Planos (lote 15, regra adotada 32), o teto da vaga da origem
