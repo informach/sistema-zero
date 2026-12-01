@@ -866,12 +866,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     const profileId = randomUUID(),
       source = profileSource(profileId, 'purchase', [studio], T1)
     await rights.applySource(source, T0)
+    const firstGrant = source.grants[0]
+    if (!firstGrant) throw new Error('Concessão de teste ausente')
     for (const work of [{}, null, { kind: 'unknown' }]) {
       const denied = await failure(database.connection.sql`
         insert into members.access_work_starts
           (id,profile_id,work,licensed_resource,source_kind,source_id,first_grant_id,started_at,allowed_actions,created_at)
         values (${randomUUID()},${profileId},${JSON.stringify(work)}::jsonb,${JSON.stringify(studio)}::jsonb,
-          ${source.source.kind},${source.source.id},${source.grants[0]?.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
+          ${source.source.kind},${source.source.id},${firstGrant.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
       `)
       expect(denied).toContain('access_work_starts_work_check')
     }
