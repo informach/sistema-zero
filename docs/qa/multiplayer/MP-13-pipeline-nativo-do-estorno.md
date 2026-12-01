@@ -1,5 +1,7 @@
 # MP-13: pipeline nativo do estorno
 
+Continuação de 01/12/2026: a factory nativa controlada foi movida para `payments/tests/helpers/native-refund-pipeline.ts`, para permitir conferir a mesma origem até Members. Não muda código produtivo. Mantém Request HTTP, worker, parser/cliente reais e transporte que recusa comandos inesperados; exige o ambiente descartável. Pode receber o pagamento Pix de R$ 10 já criado pela fixture de integração. Quem a usa deve restaurar `globalThis.fetch` em finally/afterEach. Os quinze casos originais passaram, zero falhas, 204 asserções; tipos completos de Payments e Biome passaram. Recibos `.cache/mp13-native-refund-shared-fixture-{sql,types}.log`. O fluxo completo até Members continua pendente.
+
 01/12/2026. Bloco 3 de `2026-12-01-prova-de-estorno-integral.md` concluído e revisado. O bloco 4, a integração completa em Members e MP-13 permanecem abertos.
 
 Os testes passam Request/Response pela rota HTTP real do Elysia, serviço de recebimento, fila SQL, worker, handler Pix, cliente/parser Efí, agregado, diário, cabeça e outbox. `Elysia.handle` processa a requisição conforme a [documentação oficial](https://github.com/elysiajs/documentation/blob/main/docs/essential/route.md); não foi aberto um socket público. O transporte bancário é controlado: só admite OAuth com credencial fictícia e GET do detalhe exato. Qualquer origem ou comando inesperado falha. Não houve consulta bancária real, mTLS real, dinheiro, cliente ou deploy.
