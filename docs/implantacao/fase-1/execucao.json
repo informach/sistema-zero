@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_history_transactional_import_prepared",
+          "migration": "0196_wet_machine_man; official CLI; one new receipt table/FKs/unique source conversation, no canonical row FK",
+          "sql": "223pass/0fail/1060asserts; import focus16/77",
+          "unit": "Import service2/10; five services plus journal14/53",
+          "review": ".compozy/tasks/fase1-familias/reviews-029; 1 finding resolved, RED0/1; independent final confirmation",
+          "scope": "Current Auth identity/administrative proof, approved global head, frozen source version, retained verified backup and existing active canonical child. Shared pure qualifier and explicit existing-only lock; prior materialization unchanged. INSERT SELECT preserves IDs, microseconds, nullable authors and NULL message receipts; deterministic sequences and original individual temporal watermarks. Target projection hash plus canonical result digest protects immutable ACK without comparing mutable destination. No overwrite/adoption, resurrection, grants or XP; full rollback through backup expiry after receipt INSERT. One new table, existing schema unchanged. No DI/routes/real import or activation; current reconciliation/cohort/consumers/V2/UX/cutover mandatory. P1-02 and021001 open; new commit remote qualification pending."
+        },
+        {
           "kind": "conversation_history_private_backup_prepared",
           "migration": "0195_silky_toro; official CLI; one new table/FKs and its own expiry index",
           "sql": "207pass/0fail/983asserts; backup focus12/45",

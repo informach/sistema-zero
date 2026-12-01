@@ -77,6 +77,10 @@ O backup de migração está preparado em `backup-conversas.md`: cópia privada 
 com hash integral e retenção explícita, sem operação real. A importação deverá
 exigir backup verificado e ainda retido, além da cabeça atual da classificação;
 nem o backup substitui a revisão nem a classificação substitui a cópia da fonte.
+O importador transacional está preparado em `importador-conversas.md`, sem DI ou
+aplicação real: preserva IDs/datas, converte cortes temporais e registra recibo
+atômico verificável. A reconciliação atual por item/coorte, os consumidores e a
+ativação ainda não foram concluídos por essa preparação.
 Não retornar ao writer antigo depois de novas mensagens canônicas sem uma
 migração reversa explícita. A reconciliação do journal produtivo Members permanece
 um gate separado da P1-20.

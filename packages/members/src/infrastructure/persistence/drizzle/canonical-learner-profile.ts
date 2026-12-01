@@ -8,11 +8,9 @@ import { canonicalLearnerProfiles, kidsJourneyEarned } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
-/** Auth has attested a real child. A creator's login fence cannot delete that child's identity. */
-export async function lockCanonicalLearnerProfile(
+async function lockCanonicalLearnerState(
   tx: Transaction,
   input: { profileId: string; creatorAccountSnapshotId: string },
-  now: Date,
 ) {
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${input.creatorAccountSnapshotId}`},0))`,
@@ -38,7 +36,27 @@ export async function lockCanonicalLearnerProfile(
     (earned && earned.accountId !== input.creatorAccountSnapshotId)
   )
     throw new LearnerProfileConflictError()
+  return existing
+}
+
+/** Auth has attested a real child. A creator's login fence cannot delete that child's identity. */
+export async function lockCanonicalLearnerProfile(
+  tx: Transaction,
+  input: { profileId: string; creatorAccountSnapshotId: string },
+  now: Date,
+) {
+  const existing = await lockCanonicalLearnerState(tx, input)
   if (!existing) await tx.insert(canonicalLearnerProfiles).values({ ...input, createdAt: now })
+}
+
+/** Historical copy cannot create or resurrect a child; current Auth facts are still required. */
+export async function lockExistingCanonicalLearnerProfile(
+  tx: Transaction,
+  input: { profileId: string; creatorAccountSnapshotId: string },
+) {
+  const existing = await lockCanonicalLearnerState(tx, input)
+  if (!existing) throw new LearnerProfileConflictError()
+  return existing
 }
 
 /** Legacy deletion cannot interpret historical creator/account IDs as current child ownership. */

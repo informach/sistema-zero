@@ -69,12 +69,16 @@ e toda a unidade3 permanecem abertas.
 
 ## 3. Importação e reconciliação
 
-- [ ] Sob freeze/drain e locks da fonte/destino, conferir hash antes de copiar.
+- [x] Sob freeze/drain e locks da fonte/destino, conferir hash antes de copiar.
   Preservar IDs e timestamps por INSERT SELECT SQL; seq por `(created_at,id)`.
-- [ ] Converter watermark temporal histórico pela semântica original, conservar
+- [x] Converter watermark temporal histórico pela semântica original, conservar
   fonte auditável e não inventar distinção que o modelo antigo não registrava.
-- [ ] Operação e checkpoint atômicos por item; reenvio só aceita mesmo resultado.
+- [x] Operação e checkpoint atômicos por item; reenvio só aceita mesmo resultado.
   Erro/fonte alterada/destino existente divergente não sobrescrevem nada.
+
+Preparação privada em196_wet_machine_man, SQL223/1060/foco16/77, review0291/1
+resolvido. Backup/freeze em unidades próprias; sem DI/aplicação operacional. A
+reconciliação e os ensaios integrados/remoção V2 abaixo continuam abertos.
 - [ ] Comparar contagens, conteúdo, órfãos e coorte inteira antes de reconciliar;
   novos writers só depois do corte conjunto e confirmação do produtor Auth.
 - [ ] Ensaiar interrupção/retomada, origem ausente, conflitos, microssegundos,

@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: importador transacional preparado (01/12/2026, sem DI)
+
+0196_wet_machine_man oficial cria sóledger/FKs/uniqueconversa, semFKcanônica.
+Authsource atual antesSQL; coorte/headclassified/frozenversão/backupretido,
+identidade real revisada. Qualificador compartilhado combackup; lockExisting
+extraiestado comum a lockCanonical sem alterar materialização e recusa criar.
+INSERTSELECTpreserva IDs/µs/autoriaNULL/requestNULL. Sequencepor data/id;
+watermarkmaxseq<=timestamp (empatesincluídos), leitoresstaffindividuais; shared
+teacherdate sósnapshot. Vazio preservado, nãofinito/preepoch exige revisão.
+Destino/PK/contexto ocupado nãoadota. Rollbackincluileituras/recibo, guardBackup
+atédepoisINSERTrecibo. Targethashprojeçãov1 +resultHashcanonicalJson doefeito;
+ACKhistórico não lêdestino mutável, não reimporta apósappend/delete/purgeBackup.
+SQL223/1060 foco16/77 serviço2/10/regressão14/53. Review0291corrigidoRED0/1→GREEN,
+deltaindependente confirmado; snapshot1tabelanova. SemDI/rota/apply/XP/licença.
+Reconciliação/coorte/consumidores/V2/ativação eP102abertos. Guiaimportador-conversas.
+
 ## P1-02: backup privado da migração preparado (01/12/2026, sem DI)
 
 0195_silky_toro oficial cria sóbackups+FKnova/índice próprio. Authsource real antes

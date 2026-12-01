@@ -1,7 +1,6 @@
 import {
   canonicalHistoryIdentityRecords,
   type HistoryIdentityInspection,
-  HistoryIdentityRecordsSchema,
 } from '@sistemazero/core/learning-identity'
 import { and, eq, sql } from 'drizzle-orm'
 import {
@@ -10,22 +9,19 @@ import {
   ConversationHistoryBackupConflictError,
 } from '../../../domain/conversations/conversation-history-backup'
 import { captureHistoryIdentitySource } from '../../../domain/conversations/history-identity-source'
-import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { ConversationHistoryBackupRepository } from '../../../domain/ports/conversation-history-backup-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
+import { lockExistingCanonicalLearnerProfile } from './canonical-learner-profile'
 import {
   BACKUP_DAY_MS,
   conversationBackupCommandHash,
   conversationHistoryBackupReceipt,
   readConversationHistoryBackup,
 } from './conversation-history-backup-record'
-import {
-  conversationHistoryClassificationView,
-  selectConversationHistoryIdentity,
-} from './conversation-history-classification.repository'
 import { withConversationHistoryAuthority } from './conversation-history-context'
 import { readConversationHistoryPlan } from './conversation-history-plan.repository'
+import { resolveReviewedConversationIdentity } from './conversation-history-reviewed-identity'
 import {
   legacyConversationDocumentSql,
   legacyConversationHashSql,
@@ -35,7 +31,6 @@ import type { Database } from './db'
 import {
   accountDeletionFences,
   conversationHistoryBackups as backups,
-  canonicalLearnerProfiles,
   conversationHistoryClassifications as decisions,
   conversationHistoryClassificationHeads as heads,
   conversationHistoryItems as items,
@@ -108,33 +103,14 @@ export class DrizzleConversationHistoryBackupRepository
             reviewed.sourceHash !== command.expectedSourceHash
           )
             throw new ConversationHistoryBackupConflictError()
-          const view = conversationHistoryClassificationView(reviewed)
-          if (view.decision.state !== 'classified')
-            throw new ConversationHistoryBackupConflictError()
-          const original = HistoryIdentityRecordsSchema.parse(reviewed.identityRecords)[0],
-            currentIdentity = selectConversationHistoryIdentity(view.decision.identity.kind, record)
-          if (
-            !original ||
-            currentIdentity.createdAt !==
-              selectConversationHistoryIdentity(view.decision.identity.kind, original).createdAt ||
-            stableJson(currentIdentity.identity) !== stableJson(view.decision.identity) ||
-            (view.decision.identity.kind === 'learner_profile' &&
-              stableJson(original.creation) !== stableJson(record.creation))
-          )
-            throw new ConversationHistoryBackupConflictError()
+          const currentIdentity = resolveReviewedConversationIdentity(reviewed, record)
+          if (!currentIdentity) throw new ConversationHistoryBackupConflictError()
           if (currentIdentity.identity.kind === 'learner_profile') {
-            const identity = currentIdentity.identity,
-              [canonical] = await tx
-                .select()
-                .from(canonicalLearnerProfiles)
-                .where(eq(canonicalLearnerProfiles.profileId, identity.profileId))
-                .for('share')
-            if (
-              !canonical ||
-              canonical.deletedAt ||
-              canonical.creatorAccountSnapshotId !== identity.creatorAccountSnapshotId
-            )
-              throw new LearnerProfileConflictError()
+            const identity = currentIdentity.identity
+            await lockExistingCanonicalLearnerProfile(tx, {
+              profileId: identity.profileId,
+              creatorAccountSnapshotId: identity.creatorAccountSnapshotId,
+            })
           } else {
             const [fence] = await tx
               .select()

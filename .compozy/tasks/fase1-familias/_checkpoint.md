@@ -2,6 +2,19 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: importador transacional preparado, sem DI.**
+0196_wet_machine_man oficial sóledger/FKs/uniqueconv, semFKcanônica. SourceAuth,
+headaprovada/frozenversão/backupretido/lifecycleexistente; qualificador/locks
+compartilhados combackup semmaterializar. SQLpreservaIDs/µs/autoriaNULL/requestNULL,
+cortesporseq/tempo e staffindividual. Rollbacktotal atérecibo/expiryBackupfinal.
+Targethashv1/resultHashcanonical; ACK apósappend/delete/purge não restaura. SQL
+223/1060 foco16/77, serviço2/10/regressão14/53, review0291resolvidoRED0/1→GREEN
+e finalindependente. Snapshot195→196 só1tabela. SemDI/rota/applyreal/XP/licença.
+Próximo: reconciliação atualitem/coorte e gatecorte, depois consumidores/efeitos/
+licença/V2/UX/retiradalegado. P102/021001 abertos. 11e tipos46637154869,
+SQL46637154803/SSH46637154833 verdes. CIglobald56046633020250 ativo; produtor
+históricoAuth READYnão confirmado. WIPGateway/prefs/providerLOCAL preservado.
+
 **P1-02 ativa: backup privado de migração preparado, sem DI.**
 0195_silky_toro oficial só1tabelanova/FK/índicepróprio. CopySQLJSONB íntegra/µs/hash
 sobFrozenversão/headclassified, operador/fatosAuth atuais, origemtipo canônico
