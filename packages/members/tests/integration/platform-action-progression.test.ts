@@ -1,16 +1,53 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { defaultLessonSection, type PlatformAction } from '@sistemazero/core/learning'
+import { ResolvedLearnerStorageScopeSchema } from '@sistemazero/core/learning-identity'
 import { PALETTES } from '@sistemazero/core/palette'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
+import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { DEFAULT_ROOM_WALL_COLORS, defaultRoomState } from '../../src/domain/room/room-catalog'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 function setup(action: PlatformAction) {
-  const env = buildApp(),
+  let identityState: 'resolved' | 'denied' | 'unavailable' = 'resolved'
+  const now = new Date(),
+    creator = randomUUID(),
+    env = buildApp({
+      now,
+      internalToken: 'members-private',
+      learnerStorageAuthority: {
+        async read(actor) {
+          if (identityState === 'denied') return { state: 'denied', actor }
+          if (identityState === 'unavailable') throw new LearningIdentityUnavailableError()
+          return ResolvedLearnerStorageScopeSchema.parse({
+            state: 'resolved',
+            actor,
+            verifiedActor: {
+              kind: 'learner',
+              actorId: actor.userId,
+              sessionId: actor.sessionId,
+              effectiveProfileId: actor.profileId,
+              familyId: null,
+              supportCaseId: null,
+              authorizationVersion: 1,
+            },
+            identity: {
+              kind: 'learner_profile',
+              profileId: actor.profileId,
+              creatorAccountSnapshotId: creator,
+            },
+            authorizationVersion: 1,
+            checkedAt: now.toISOString(),
+            validUntil: new Date(now.getTime() + 2000).toISOString(),
+          })
+        },
+      },
+    }),
     course = seedSampleCourse(env.courses, 'tour', 'published', 'kids')
   const owner = { userId: randomUUID(), accountId: randomUUID() },
     sibling = randomUUID()
+  const sessionId = randomUUID()
+  let authorizer = owner.accountId
   const lessonId = course.lessonIds[0],
     sectionId = randomUUID(),
     nextId = randomUUID(),
@@ -44,8 +81,12 @@ function setup(action: PlatformAction) {
       new Request(`http://localhost/members${path}`, {
         method,
         headers: {
+          'x-internal-token': 'members-private',
+          'x-auth-user-status': 'active',
+          'x-auth-kids-context': 'student',
+          'x-auth-kids-session-id': sessionId,
           'x-auth-user-id': userId,
-          'x-auth-account-id': owner.accountId,
+          'x-auth-account-id': authorizer,
           'content-type': 'application/json',
         },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -58,10 +99,75 @@ function setup(action: PlatformAction) {
       { revision: rev },
       userId,
     )
-  return { ...env, course, owner, sibling, lessonId, sectionId, nextId, revision, request, verify }
+  const ownAccountRequest = (method = 'GET', body?: unknown) =>
+    env.app.handle(
+      new Request('http://localhost/members/preferences', {
+        method,
+        headers: {
+          'x-internal-token': 'members-private',
+          'x-auth-user-status': 'active',
+          'x-auth-user-id': owner.userId,
+          'content-type': 'application/json',
+        },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      }),
+    )
+  return {
+    ...env,
+    course,
+    owner,
+    sibling,
+    lessonId,
+    sectionId,
+    nextId,
+    revision,
+    request,
+    verify,
+    ownAccountRequest,
+    setAuthorizer(value: string) {
+      authorizer = value
+    },
+    setIdentityState(value: typeof identityState) {
+      identityState = value
+    },
+  }
 }
 
 describe('platform actions as section criteria', () => {
+  test('the composed color writer and lesson reader distinguish adult and child with the same UUID', async () => {
+    const ctx = setup('change-theme')
+    expect((await ctx.ownAccountRequest('PUT', { palette: 'pink' })).status).toBe(200)
+    expect(await (await ctx.verify()).json()).toMatchObject({ passed: false })
+    expect((await ctx.request('/preferences', 'PUT', { palette: 'green' })).status).toBe(200)
+    expect(await (await ctx.verify()).json()).toMatchObject({ passed: true, palette: 'green' })
+    expect(await (await ctx.ownAccountRequest()).json()).toEqual({ palette: 'pink' })
+    expect((await ctx.request('/preferences', 'PUT', { palette: null })).status).toBe(200)
+    expect(await (await ctx.verify()).json()).toMatchObject({ passed: false })
+    expect(await (await ctx.ownAccountRequest()).json()).toEqual({ palette: 'pink' })
+  })
+  test('a different current authorizer does not move the child preference or reset the lesson criterion', async () => {
+    const ctx = setup('change-theme'),
+      nextAuthorizer = randomUUID()
+    expect((await ctx.request('/preferences', 'PUT', { palette: 'teal' })).status).toBe(200)
+    grantLifetime(ctx.entitlements, { userId: nextAuthorizer, courseRef: ctx.course.slug })
+    ctx.setAuthorizer(nextAuthorizer)
+    expect(await (await ctx.request('/preferences')).json()).toEqual({ palette: 'teal' })
+    expect(await (await ctx.verify()).json()).toMatchObject({ passed: true, palette: 'teal' })
+  })
+  test.each([
+    ['denied', 403],
+    ['unavailable', 503],
+  ] as const)('an identity %s prevents palette writes and completion evidence', async (state, status) => {
+    const ctx = setup('change-theme')
+    expect((await ctx.request('/preferences', 'PUT', { palette: 'green' })).status).toBe(200)
+    ctx.setIdentityState(state)
+    expect((await ctx.request('/preferences')).status).toBe(status)
+    expect((await ctx.request('/preferences', 'PUT', { palette: 'pink' })).status).toBe(status)
+    expect((await ctx.verify()).status).toBe(status)
+    expect(await ctx.learningRepository.listEvidence(ctx.owner, ctx.lessonId)).toEqual([])
+    ctx.setIdentityState('resolved')
+    expect(await (await ctx.request('/preferences')).json()).toEqual({ palette: 'green' })
+  })
   test('the drawn avatar does not pass, even saved by the swap; a choice the child saved passes', async () => {
     const ctx = setup('customize-avatar')
     expect(await (await ctx.verify()).json()).toMatchObject({

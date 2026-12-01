@@ -1,5 +1,6 @@
-import { ForbiddenError } from '@sistemazero/core/http'
-import { TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
+import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { IdentityUuidSchema, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
+import { REGULAR_SESSION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import {
   type AccessOperationsService,
@@ -7,9 +8,28 @@ import {
   ManualGrantInputSchema,
   ManualRevokeInputSchema,
 } from '../../../application/access-rights/access-operations.service'
-import { assertInternalCaller, requireAdmin, resolveUserId } from '../auth'
+import { StaffAccessRightsUnavailableError } from '../../../domain/access-rights/admin-authorization'
+import { assertInternalCaller, requireAdmin } from '../auth'
 
 type Headers = Record<string, string | undefined>
+
+function ownRegularActor(headers: Headers) {
+  if (
+    [
+      'x-auth-impersonator-id',
+      'x-auth-kids-context',
+      'x-auth-kids-session-id',
+      'x-auth-desktop-device-id',
+      'x-auth-account-id',
+    ].some((key) => headers[key] !== undefined)
+  )
+    throw new ForbiddenError('Use uma sessão própria regular da equipe.')
+  const user = IdentityUuidSchema.safeParse(headers['x-auth-user-id']),
+    sid = IdentityUuidSchema.safeParse(headers[REGULAR_SESSION_HEADER])
+  if (!user.success || !sid.success)
+    throw new UnauthorizedError('Entre novamente com a sua conta da equipe.')
+  return { userId: user.data, sessionId: sid.data }
+}
 
 /** Conceder ou revogar direito é da administração, fora de sessão de suporte. */
 function requireRightsWriter(headers: Headers) {
@@ -30,26 +50,42 @@ export function accessRightsAdminRoutes(deps: {
   requireAdminEnabled: boolean
 }) {
   return new Elysia({ prefix: '/members/admin/access-rights' })
+    .onRequest(({ set }) => {
+      set.headers['cache-control'] = 'private, no-store'
+    })
     .onBeforeHandle(({ headers }) => {
+      if (!deps.internalToken?.trim()) throw new StaffAccessRightsUnavailableError()
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       requireAdmin(headers, deps.requireAdminEnabled)
     })
-    .onAfterHandle(({ set }) => {
-      set.headers['cache-control'] = 'private, no-store'
-    })
-    .get('/profiles/:profileId', ({ params }) => deps.service.profileState(params.profileId), {
-      params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
-    })
-    .post('/coverage', ({ body }) => deps.service.coverage(body), { body: CoverageQuerySchema })
-    .get('/shadow', ({ query }) => deps.service.shadowSummary(query.days ?? 7), {
-      query: t.Object({ days: t.Optional(t.Numeric({ minimum: 1, maximum: 30 })) }),
-    })
-    .get('/legacy-inventory', () => deps.service.legacyInventory())
+    .get(
+      '/profiles/:profileId',
+      ({ params, headers }) =>
+        deps.service.profileState(ownRegularActor(headers), params.profileId),
+      {
+        params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+      },
+    )
+    .post(
+      '/coverage',
+      ({ body, headers }) => deps.service.coverage(ownRegularActor(headers), body),
+      { body: CoverageQuerySchema },
+    )
+    .get(
+      '/shadow',
+      ({ query, headers }) => deps.service.shadowSummary(ownRegularActor(headers), query.days ?? 7),
+      {
+        query: t.Object({ days: t.Optional(t.Numeric({ minimum: 1, maximum: 30 })) }),
+      },
+    )
+    .get('/legacy-inventory', ({ headers }) =>
+      deps.service.legacyInventory(ownRegularActor(headers)),
+    )
     .post(
       '/manual-grants',
       ({ body, headers }) => {
         requireRightsWriter(headers)
-        return deps.service.grantManual(resolveUserId(headers), body)
+        return deps.service.grantManual(ownRegularActor(headers), body)
       },
       { body: ManualGrantInputSchema },
     )
@@ -57,7 +93,7 @@ export function accessRightsAdminRoutes(deps: {
       '/manual-grants/:sourceId/revoke',
       ({ body, headers, params }) => {
         requireRightsWriter(headers)
-        return deps.service.revokeManual(resolveUserId(headers), params.sourceId, body)
+        return deps.service.revokeManual(ownRegularActor(headers), params.sourceId, body)
       },
       {
         params: t.Object({ sourceId: t.String({ format: 'uuid' }) }),

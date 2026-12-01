@@ -1,7 +1,9 @@
 import type { AccessAction, AccessGrant, ResourceRef } from '@sistemazero/core/access-rights'
+import type { ResolvedStaffAccessRightsAuthorization } from '@sistemazero/core/staff'
 import type { AccessWriteReceipt } from './access-rights-repository.port'
 
 export type ManualGrantCommand = Readonly<{
+  authorization: ResolvedStaffAccessRightsAuthorization
   operationId: string
   profileId: string
   resource: ResourceRef
@@ -13,6 +15,7 @@ export type ManualGrantCommand = Readonly<{
 }>
 
 export type ManualRevokeCommand = Readonly<{
+  authorization: ResolvedStaffAccessRightsAuthorization
   operationId: string
   sourceId: string
   reason: string

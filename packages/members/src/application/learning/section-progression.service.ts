@@ -69,6 +69,7 @@ import type { AwardGamificationService } from '../gamification/award-gamificatio
 import type { LiveWorkspaceService } from '../live/live-workspace.service'
 import type { GamificationDeltaView } from '../mappers/views'
 import type { PythonProjectCheckerService } from '../studio/python-project-checker.service'
+import type { LearningStorageProvider } from './learning-storage-provider'
 import type { PlatformActionService } from './platform-action.service'
 
 export class SectionProgressionService {
@@ -520,6 +521,7 @@ export class SectionProgressionService {
     sectionId: string,
     revision: string,
     audience: import('../../domain/course/course').CourseAudience,
+    storage: LearningStorageProvider,
   ) {
     await this.assertSection(owner, lesson, sectionId)
     const structure = await this.repository.getStructure(lesson.id)
@@ -530,7 +532,7 @@ export class SectionProgressionService {
       throw new ValidationError('Esta seção não possui uma ação da plataforma.')
     if (sectionCompletionIssues([section], lesson.blocks).length)
       throw new ValidationError('Os critérios desta seção precisam ser ajustados pelo professor.')
-    const result = await this.actions.check(owner.userId, audience, action)
+    const result = await this.actions.check(owner.userId, audience, action, storage)
     await this.repository.saveSectionProgress(
       owner,
       lesson.id,

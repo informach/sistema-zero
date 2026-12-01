@@ -32,7 +32,7 @@ import {
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
-import { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'
+import { InMemoryLearningPreferencesRepository } from '../fakes/learning-preferences-in-memory'
 
 /**
  * C02 (30/10/2026): os desafios do jogo aceitam Python clássico (o `PythonProjectCheckerService`
@@ -178,7 +178,7 @@ function criar(
     new PlatformActionService(
       new InMemoryAvatarRepository(),
       new InMemoryRoomRepository(),
-      new InMemoryProfilePreferencesRepository(),
+      new InMemoryLearningPreferencesRepository(),
     ),
     new InMemoryCertificateRepository(),
     undefined,

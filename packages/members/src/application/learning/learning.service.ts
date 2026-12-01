@@ -32,6 +32,7 @@ import type { ProgressRepository } from '../../domain/ports/progress-repository.
 import type { CheckAccessService } from '../access/check-access.service'
 import { assertLessonUnlockedFromState } from '../lesson-locking/lesson-locking'
 import type { TeacherThreadsService } from '../teacher-threads/teacher-threads.service'
+import type { LearningStorageProvider } from './learning-storage-provider'
 import type { SectionProgressionService } from './section-progression.service'
 
 export interface LearningActor extends LearningOwner {
@@ -224,11 +225,17 @@ export class LearningService {
     if (!recorded) throw new LearningConflictError()
     return { attempt: recorded, progress, sectionProgress: await this.sections.read(actor, lesson) }
   }
-  async checkAction(actor: LearningActor, lessonId: string, sectionId: string, revision: string) {
+  async checkAction(
+    actor: LearningActor,
+    lessonId: string,
+    sectionId: string,
+    revision: string,
+    storage: LearningStorageProvider,
+  ) {
     const lesson = await this.requireLesson(actor, lessonId)
     const course = await this.courses.findCourseById(lesson.courseId)
     if (!course) throw new LessonNotFoundError()
-    return this.sections.checkAction(actor, lesson, sectionId, revision, course.audience)
+    return this.sections.checkAction(actor, lesson, sectionId, revision, course.audience, storage)
   }
   /** O executor liga o contêiner da criança quando ela abre a parte (23/11/2026). */
   async warmProjectCheck(
