@@ -59,7 +59,7 @@
         },
         {
           "name": "Diagnosticar consumidores sem alterar critérios de aceite",
-          "run": "set +e\nbun run --cwd packages/core typecheck > ../core-types.log 2>&1\nstatus=$?\nprintf \"core_types_exit=%s\\n\" \"$status\"\ntail -n 30 ../core-types.log\nexit \"$status\"",
+          "run": "set +e\nfailed=0\nfor package in core member-shell; do\n bun run --cwd \"packages/$package\" typecheck > \"../$package-types.log\" 2>&1\n status=$?\n echo \"types_$package=$status\"\n tail -n 20 \"../$package-types.log\"\n if [ \"$status\" -ne 0 ]; then failed=1; fi\ndone\nbun --no-env-file test packages/core/src/learning/scene > ../scene-tests.log 2>&1\nstatus=$?\necho \"scene_tests=$status\"\ntail -n 30 ../scene-tests.log\nif [ \"$status\" -ne 0 ]; then failed=1; fi\nexit \"$failed\"",
           "working-directory": "code"
         },
         {
@@ -67,7 +67,7 @@
           "uses": "actions/upload-artifact@v4",
           "with": {
             "name": "scene-pruning-${{ github.run_id }}",
-            "path": "scene-pruning.patch\nscene-pruning-report.json\ncore-types.log",
+            "path": "scene-pruning.patch\nscene-pruning-report.json\ncore-types.log\nmember-shell-types.log\nscene-tests.log",
             "retention-days": 14
           }
         }

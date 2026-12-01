@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module'
 const ts = createRequire(new URL('./code/packages/core/package.json', import.meta.url))('typescript')
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 // One-shot source edit in GitHub. No runtime alias, fallback, flags or data writes.
@@ -21,6 +21,10 @@ function scan(dir) {
 scan('packages/core/src/learning/scene')
 scan('packages/core/tests/fixtures')
 scan('packages/member-shell/src/components/scene-livre')
+for (const name of ['consertos-onda-b-nucleo.test.tsx', 'scene-atelie.test.tsx', 'scene-camera-3d.test.tsx', 'scene-copies-skins.test.tsx', 'scene-motor-3d-consertos-5b.test.tsx', 'scene-motor-3d.test.tsx', 'scene-nucleo.test.tsx']) {
+  const path = 'packages/member-shell/tests/' + name
+  if (existsSync(join(root, path))) files.push(path)
+}
 for (const name of readdirSync(join(root, 'packages/member-shell/src/components')))
   if (/^(scene-|experience-scene|exploration-stage|prediction-quiz|quiz-jardim)/.test(name) && /\.tsx?$/.test(name)) files.push('packages/member-shell/src/components/' + name)
 files.push('packages/core/src/learning/manifest-quiz.ts', 'packages/core/src/learning/index.ts', 'packages/admin/src/components/editor/scene-action-editor.tsx', 'packages/members/src/interfaces/http/learning.dtos.ts')
@@ -169,6 +173,9 @@ for (const path of files) {
       const result = expr(n.expression)
       if (result.changed && result.value === false) { edit(n, '', 'retired-scene-jsx'); return }
     }
+    if (ts.isJsxSelfClosingElement(n) && ['NucleoSceneControls', 'MotorSceneControls', 'AtelieSceneControls'].includes(text(n.tagName))) {
+      edit(n, '', 'retired-control-family'); return
+    }
     if (ts.isArrayLiteralExpression(n)) {
       let parent = n.parent, typedScenes = false
       while (ts.isParenthesizedExpression(parent) || ts.isAsExpression(parent) || ts.isSatisfiesExpression(parent)) {
@@ -223,5 +230,93 @@ for (const path of files) {
     report.push({ path, edits: selected.length, removedBytes: source.length - result.length })
   }
 }
+
+// Explicit module boundaries: these exports only serve the retired scenes. The paper
+// component used by the three current Jeito scenes, and the persisted copy scene, survive.
+for (const [path, entries] of [
+  ['packages/member-shell/src/components/scene-atelie-stages.tsx', ['FolhaDaNave']],
+  ['packages/member-shell/src/components/scene-copies.tsx', ['CopyVsOriginalStage', 'CopyVsOriginalControls']],
+]) {
+  const source = readFileSync(join(root, path), 'utf8')
+  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const declarations = new Map()
+  function nameOf(statement) {
+    if (statement.name && ts.isIdentifier(statement.name)) return [statement.name.text]
+    if (ts.isVariableStatement(statement)) return statement.declarationList.declarations.flatMap(d => ts.isIdentifier(d.name) ? [d.name.text] : [])
+    return []
+  }
+  for (const statement of tree.statements) for (const name of nameOf(statement)) declarations.set(name, statement)
+  const live = new Set(), queue = entries.map(name => {
+    const statement = declarations.get(name)
+    if (!statement) throw Error('Missing retained export: ' + name)
+    return statement
+  })
+  while (queue.length) {
+    const statement = queue.pop()
+    if (live.has(statement)) continue
+    live.add(statement)
+    function references(node) {
+      if (ts.isIdentifier(node) && declarations.has(node.text)) queue.push(declarations.get(node.text))
+      ts.forEachChild(node, references)
+    }
+    references(statement)
+  }
+  let result = source
+  const dead = tree.statements.filter(statement => nameOf(statement).length && !live.has(statement))
+  for (const statement of dead.toReversed()) result = result.slice(0, statement.getFullStart()) + result.slice(statement.end)
+  writeFileSync(join(root, path), result)
+  report.push({ path, removedDeclarations: dead.flatMap(nameOf), retainedExports: entries })
+}
+
+const removedModules = [
+  'scene-3d-stages.tsx', 'scene-motor-stages.tsx', 'scene-nucleo-stages.tsx',
+  'scene-motion-amount.tsx', 'scene-same-rules.tsx', 'scene-two-clocks.tsx',
+  'scene-unique-names.tsx', 'scene-nucleo-controls.tsx', 'scene-motor-controls.tsx',
+  'scene-atelie-controls.tsx',
+]
+for (const name of removedModules) {
+  const path = 'packages/member-shell/src/components/' + name
+  if (existsSync(join(root, path))) unlinkSync(join(root, path))
+  report.push({ path, removedModule: true })
+}
+
+// Remove imports of the retired renderers, and unused imports left by removed test cases.
+// Imported side effects are preserved; only unused bindings from these closed source files go.
+for (const path of files.filter(p => !removedModules.some(name => p.endsWith('/' + name)))) {
+  if (path.endsWith('quiz-jardim-scene.tsx')) continue
+  const source = readFileSync(join(root, path), 'utf8')
+  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+  let testCalls = 0
+  const used = new Set()
+  function references(node) {
+    if (ts.isImportDeclaration(node)) return
+    if (ts.isIdentifier(node)) used.add(node.text)
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && ['test', 'it'].includes(node.expression.text)) testCalls++
+    ts.forEachChild(node, references)
+  }
+  references(tree)
+  if (/\.test\.tsx?$/.test(path) && testCalls === 0 && !source.includes('test.each(') && !source.includes('it.each(')) {
+    unlinkSync(join(root, path)); report.push({ path, removedEmptyRetiredTest: true }); continue
+  }
+  const edits = []
+  for (const statement of tree.statements) {
+    if (!ts.isImportDeclaration(statement) || !statement.importClause || statement.attributes) continue
+    const clause = statement.importClause
+    const main = clause.name && used.has(clause.name.text) ? clause.name.text : ''
+    let bindings = ''
+    if (clause.namedBindings && ts.isNamespaceImport(clause.namedBindings)) {
+      if (used.has(clause.namedBindings.name.text)) bindings = clause.namedBindings.getText(tree)
+    } else if (clause.namedBindings) {
+      const kept = clause.namedBindings.elements.filter(element => used.has(element.name.text))
+      if (kept.length) bindings = '{ ' + kept.map(element => element.getText(tree)).join(', ') + ' }'
+    }
+    const combined = [main, bindings].filter(Boolean).join(', ')
+    const replacement = combined ? 'import ' + (clause.isTypeOnly ? 'type ' : '') + combined + ' from ' + statement.moduleSpecifier.getText(tree) : ''
+    if (replacement !== statement.getText(tree)) edits.push({ start: statement.getStart(tree), end: statement.end, replacement })
+  }
+  let result = source
+  for (const edit of edits.toReversed()) result = result.slice(0, edit.start) + edit.replacement + result.slice(edit.end)
+  if (result !== source) writeFileSync(join(root, path), result)
+}
 writeFileSync('../scene-pruning-report.json', JSON.stringify(report, null, 2))
-console.log(JSON.stringify({ files: report.length, edits: report.reduce((n, f) => n + f.edits, 0), removedBytes: report.reduce((n, f) => n + f.removedBytes, 0) }))
+console.log(JSON.stringify({ files: report.length, edits: report.reduce((n, f) => n + (f.edits ?? 0), 0), removedBytes: report.reduce((n, f) => n + (f.removedBytes ?? 0), 0) }))
