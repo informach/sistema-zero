@@ -123,3 +123,10 @@ Qualificação dirigida46609675921 aprovada em12/12grupos; plano46609686207 vazi
 ### Conformância do Kids com o histórico de produção
 
 CI46609685846: lint, sandbox Python/3D, suíte global Molda, Admin e Core aprovados; o passo de pacotes parou em um único teste do Kids, que procurava0179_molda_block.sql da staging. A candidata usa0178_molda_lesson.sql, gerada oficialmente sobre main e já aprovada no Postgres completo. O teste agora lê o arquivo real, confere ambos os ADD VALUE e a entrada178 com timestamp superior à177. As verificações históricas0072/0100 permanecem. A qualificação dirigida passa a incluir também os três arquivos de teste Kids modificados. Não houve alteração de migration nem de código funcional por esse ajuste. Sem merge/deploy.
+
+
+### Lacuna de entrada HTTP encontrada pela suíte completa do produtor
+
+O operador46613699006 antecipou13falhas reais no teste de ida/volta das ações: as cenas novas existiam no motor/UI, mas faltavam suas ações no TypeBox de learning.dtos.ts. Integrados somente os imports e a união de ações correspondentes da fonte selecionada; os campos de habilidades/Famílias foram excluídos. Mantida a validação por constantes/limites do Core e a normalização da borda.
+
+O teste existente já reproduziu a falha vermelha nas13cenas. Acrescentadas seis recusas HTTP422 de valores inválidos e incluídos os dois arquivos de conformância HTTP na qualificação dirigida. A correção será repetida na suíte completa Members e nos gates oficiais. Não chamar o fluxo de autoria das cenas de concluído antes desses novos resultados. Sem migração adicional ou edição/publicação de curso.

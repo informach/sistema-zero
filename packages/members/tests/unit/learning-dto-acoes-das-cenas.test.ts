@@ -150,6 +150,26 @@ describe('toda ação de cena conhecida atravessa a borda do members', () => {
     expect(response.status).toBe(422)
   })
 
+  test.each<{ scene: SceneId; action: unknown }>([
+    { scene: 'spread-shot', action: { type: 'spread-deviation', deviation: 999 } },
+    { scene: 'enemy-fire', action: { type: 'enemy-origin', origin: 'inventado' } },
+    { scene: 'boss-health', action: { type: 'boss-guard', on: 'sim' } },
+    { scene: 'jeito-folha-quadros', action: { type: 'jeito-folha-carregar', quadro: 999 } },
+    { scene: 'jeito-pixel-grade', action: { type: 'jeito-pixel-tamanho', tamanho: 'gigante' } },
+    { scene: 'jeito-vetor-formas', action: { type: 'jeito-vetor-ponto', ponto: 999 } },
+  ])('recusa valores fora do contrato das novas cenas: %j', async ({ scene, action }) => {
+    const block = blocoCom(scene, [action as SceneAction])
+    expect(validador.Check(block)).toBe(false)
+    const response = await app.handle(
+      new Request('http://members.test/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ content: block }),
+      }),
+    )
+    expect(response.status).toBe(422)
+  })
+
   test('⚠️ a varredura não passa vazia: todas as cenas e dezenas de tipos de ação', () => {
     const tipos = new Set([...porCena.values()].flat().map((a) => a.type))
     for (const scene of SCENE_IDS) expect(porCena.get(scene)?.length, scene).toBeGreaterThan(0)

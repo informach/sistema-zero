@@ -42,6 +42,9 @@ jobs:
       - name: Mesmas rotas e hooks após reduzir expansão da tipagem
         if: success() || failure()
         run: bun --no-env-file scripts/qa/members-molda-route-equivalence.mjs
+      - name: Contratos HTTP de todas as cenas, ações e recusas
+        if: success() || failure()
+        run: cd packages/members && bun --no-env-file test tests/unit/learning-dto-acoes-das-cenas.test.ts tests/unit/learning-dto-conformance.test.ts
       - name: BFF, nuvem, vagas e componentes compartilhados
         if: success() || failure()
         run: cd packages/member-shell && bun --no-env-file test tests
