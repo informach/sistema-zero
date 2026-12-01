@@ -188,6 +188,16 @@ export function lowerPython(tree: PythonNode, path: string, sourceLength: number
     )
       fail(n, 'O nome sz é reservado ao Multiplayer. Renomeie a variável sem apagar seu código.')
     if (n.kind === 'arg' && n.fields.arg === 'sz') fail(n)
+    // `sz` é fornecido pelo complemento, nunca importado: `import sz as x`, `import sz.rules`
+    // e `from sz import rules` criariam um apelido, e as regras escritas por ele sumiriam.
+    const imported =
+      n.kind === 'ImportFrom'
+        ? n.fields.module
+        : n.kind === 'alias' && parent?.kind === 'Import'
+          ? n.fields.name
+          : undefined
+    if (typeof imported === 'string' && (imported === 'sz' || imported.startsWith('sz.')))
+      fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
     if (
       (['FunctionDef', 'AsyncFunctionDef', 'ClassDef'].includes(n.kind) &&
         n.fields.name === 'sz') ||
