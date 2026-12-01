@@ -81,6 +81,21 @@ nenhuma fila de ajustes é devolvida à implementadora. P1-05 permanece aberta.
 
 As seções abaixo registram o histórico e não substituem esta direção vigente.
 
+### Revisão adulta V2 — ajustes assumidos pela coordenação
+
+Entregas8e07b9730/298bb73dd/1f8a58afb integradas para ajuste, sem aceite.
+Reviews046 registra três achados altos e dois médios: classificação por catálogo mutável,
+ausência de cerca compartilhada com escritores, finalização sem destinação
+qualificada do que fica, inversão de locks e starvation da fila no Auth. A coordenação assume os
+peers, seus testes, finalização e orquestração até publicar as correções.
+Não executar purgas. ADULT_REMOVAL_V2_ENABLED permanece false por padrão:
+credenciais dos pares não autorizam ativar um protocolo ainda não qualificado.
+Esse corte é mitigação operacional;046 continua aberta. Não trocar preservação
+Kids por bloqueio indiscriminado de retained. Auth0048 e Members0202/Hub0030
+já publicados são imutáveis; avanços novos exigem reserva do próximo número.
+Funnel0028 da coordenação foi gerada e commitada emc94a557fd; não integrar o
+commit local6bfa7a7f4 citado pela outra frente, pois contraria decisões vigentes.
+
 ## Histórico da primeira indicação: P1-03
 
 Confirmação da direção: a outra frente executa somente a P1-03 descrita na

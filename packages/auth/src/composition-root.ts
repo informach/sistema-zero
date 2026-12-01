@@ -452,10 +452,15 @@ export async function createApplication(env: Env): Promise<Application> {
     familyAdmission,
   )
   const profileAdmissionWorker = new ProfileAdmissionWorker(profileAdmission, logger)
-  // P1-02/A6: worker da remoção adulta V2. Só sobe com os DOIS pares configurados; sem eles uma
-  // operação confirmada fica pendente (nunca finaliza sem o recibo de cada par).
+  // Credenciais não são aceite de implantação. O corte V2 fica desabilitado
+  // até qualificação explícita; as pendências continuam no ledger durável.
+  const {
+    HUB_BASE_URL: hubBaseUrl,
+    HUB_INTERNAL_TOKEN: hubToken,
+    MEMBERS_INTERNAL_TOKEN: membersToken,
+  } = env
   const adultRemovalWorker =
-    env.HUB_BASE_URL && env.HUB_INTERNAL_TOKEN && env.MEMBERS_INTERNAL_TOKEN
+    env.ADULT_REMOVAL_V2_ENABLED && hubBaseUrl && hubToken && membersToken
       ? (() => {
           const finalization = new DrizzleAdultRemovalFinalizationRepository(db, () => new Date())
           return new AdultRemovalWorker(
@@ -466,12 +471,12 @@ export async function createApplication(env: Env): Promise<Application> {
                 createAdultRemovalPeerHttpGateway({
                   namespace: 'members',
                   baseUrl: env.MEMBERS_BASE_URL,
-                  internalToken: env.MEMBERS_INTERNAL_TOKEN as string,
+                  internalToken: membersToken,
                 }),
                 createAdultRemovalPeerHttpGateway({
                   namespace: 'hub',
-                  baseUrl: env.HUB_BASE_URL as string,
-                  internalToken: env.HUB_INTERNAL_TOKEN as string,
+                  baseUrl: hubBaseUrl,
+                  internalToken: hubToken,
                 }),
               ],
               finalization,

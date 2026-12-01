@@ -118,6 +118,9 @@ const EnvSchema = z
 
     // P1-02/A6: par Hub da remoção adulta V2 (S2S direto, = INTERNAL_API_TOKEN do hub). Opcionais:
     // sem as duas o worker da remoção V2 não sobe. Criar no painel antes do .railway/variables.ts.
+    // Corte operacional separado de credenciais reutilizadas. Manter false até
+    // qualificar os namespaces, cercas de escrita e política de retenção V2.
+    ADULT_REMOVAL_V2_ENABLED: optionalBool(false),
     HUB_BASE_URL: z.string().url().optional(),
     HUB_INTERNAL_TOKEN: z
       .string()
@@ -204,6 +207,15 @@ const EnvSchema = z
   )
   // Produção exige o token interno do members: sem ele a rota S2S de allowance
   // responde 401 e NENHUM perfil pode ser criado (o create falha fechado).
+  .refine(
+    (e) =>
+      !e.ADULT_REMOVAL_V2_ENABLED ||
+      Boolean(e.HUB_BASE_URL && e.HUB_INTERNAL_TOKEN && e.MEMBERS_INTERNAL_TOKEN),
+    {
+      message: 'ADULT_REMOVAL_V2_ENABLED exige os dois pares configurados',
+      path: ['ADULT_REMOVAL_V2_ENABLED'],
+    },
+  )
   .refine((e) => e.NODE_ENV !== 'production' || (e.MEMBERS_INTERNAL_TOKEN?.length ?? 0) >= 16, {
     message:
       'MEMBERS_INTERNAL_TOKEN é obrigatório em produção (o members exige x-internal-token na rota S2S de profile-allowance)',

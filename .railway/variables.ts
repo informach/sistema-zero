@@ -186,6 +186,9 @@ const common: Record<string, string[]> = {
     'R2_SECRET_ACCESS_KEY',
   ],
   auth: [
+    'ADULT_REMOVAL_V2_ENABLED',
+    'HUB_BASE_URL',
+    'HUB_INTERNAL_TOKEN',
     'STUDIO_PRO_RUNTIME_TOKEN',
     'STUDIO_PRO_RUNTIME_URL',
     'AUTH_HMAC_SECRET',

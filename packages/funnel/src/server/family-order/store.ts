@@ -422,8 +422,7 @@ export function createFamilyOrderStore(db: Database) {
           .from(familyOrders)
           .where(eq(familyOrders.id, charge.orderId))
         if (
-          !order ||
-          order.state !== 'awaiting_payment' ||
+          order?.state !== 'awaiting_payment' ||
           order.snapshotInvalidAt ||
           !readOrderSnapshot(order).ok
         )
