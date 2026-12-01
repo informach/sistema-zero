@@ -11,10 +11,10 @@ Continuação da entrega 4 de `2026-11-30-qualificacao-financeira-e-estornos-ext
 
 ## 1. Qualificação nativa, sem efeitos
 
-- [ ] Definir evidência estrita e limitada de liquidação integral Pix: txid, principal/moeda, recebimentos e devoluções liquidadas, IDs nativos, valores e instantes reais. Vincular cada devolução ao recebimento correto; aceitar o conjunto de parciais somente quando sua soma confirmada for integral. Usar o último instante efetivo, sem construir um ID sintético para o conjunto.
-- [ ] Distinguir ausência de prova, parcial, processamento, recusa, identidade divergente, duplicata, cronologia inválida e limite excedido. Dados insuficientes para o estorno integral não apagam uma advertência já qualificada para a fonte.
-- [ ] Conferir schemas, valores decimais exatos, datas com fuso, somas por recebimento e globais, no máximo cem recebimentos e cem devoluções no total. Fonte incompleta não vira dinheiro; dado de contato/motivo livre não entra na evidência.
-- [ ] Testar qualificação e revisão deste checkpoint antes de ligar efeitos canônicos.
+- [x] Definir evidência nativa estrita e limitada, com soma integral por recebimento e total, IDs/valores/instantes reais. Referência final é um rtrId efetivo, sem ID sintético. Propriedade local/autenticação ainda pertencem à ligação seguinte.
+- [x] Distinguir ausência de prova, parcial, processamento/recusa, fonte divergente, duplicação, cronologia e orçamento excedido. O assessor devolve resultado finito; não produz efeitos nem apaga advertência.
+- [x] Conferir decimais exatos, instantes atuais com fuso, canonização independente da ordem, ausência de contato e cem recebimentos/devoluções totais. Schema persistível também recusa dinheiro malformado sem exceção de BigInt.
+- [x] Dezenove casos passaram; Payments completo: 713 passaram/332 pulados/zero falhas; tipos passaram. Recibo em `docs/qa/multiplayer/MP-13-qualificacao-do-estorno-pix.md`. SQL/consumidores não são qualificados por este módulo puro.
 
 ## 2. Agregado, auditoria e operação local
 
