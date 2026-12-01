@@ -28,6 +28,7 @@ import { ExchangeImpersonationTokenService } from './application/impersonation/e
 import { ImpersonationSessionValidator } from './application/impersonation/impersonation-session-validator'
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
 import { AdultRemovalCaseService } from './application/internal/adult-removal-case.service'
+import { AdultRemovalOperationService } from './application/internal/adult-removal-operation.service'
 import { InspectHistoryIdentitiesService } from './application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from './application/internal/read-adult-removal-preflight.service'
@@ -86,6 +87,7 @@ import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
 import { DrizzleAdultRemovalCaseRepository } from './infrastructure/persistence/drizzle/adult-removal-case.repository'
+import { DrizzleAdultRemovalOperationRepository } from './infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from './infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAdultRemovalPurposeRepository } from './infrastructure/persistence/drizzle/adult-removal-purpose.repository'
 import { DrizzleAgeAssessmentRepository } from './infrastructure/persistence/drizzle/age-assessment.repository'
@@ -583,6 +585,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     adultRemovalCases: new AdultRemovalCaseService(
       new DrizzleAdultRemovalCaseRepository(db, () => new Date()),
+    ),
+    adultRemovalOperations: new AdultRemovalOperationService(
+      new DrizzleAdultRemovalOperationRepository(db, () => new Date()),
     ),
     adultRemovalPurpose: new ReadAdultRemovalPurposeService(
       new DrizzleAdultRemovalPurposeRepository(db, () => new Date()),

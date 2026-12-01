@@ -29,6 +29,7 @@ import type { CreateImpersonationTokenService } from '../../application/imperson
 import type { ExchangeImpersonationTokenService } from '../../application/impersonation/exchange-impersonation-token.service'
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
 import type { AdultRemovalCaseService } from '../../application/internal/adult-removal-case.service'
+import type { AdultRemovalOperationService } from '../../application/internal/adult-removal-operation.service'
 import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
 import type { ReadAdultRemovalPreflightService } from '../../application/internal/read-adult-removal-preflight.service'
@@ -67,6 +68,7 @@ import { isOversizeBody, markOversizeBody } from './raw-body'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
 import { adultRemovalCaseRoutes } from './routes/adult-removal-case.routes'
+import { adultRemovalOperationRoutes } from './routes/adult-removal-operation.routes'
 import { adultRemovalPreflightRoutes } from './routes/adult-removal-preflight.routes'
 import { adultRemovalPurposeRoutes } from './routes/adult-removal-purpose.routes'
 import { ageQualificationRoutes, assuranceAdminRoutes } from './routes/assurance.routes'
@@ -115,6 +117,7 @@ export interface HttpDeps {
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalCases?: AdultRemovalCaseService
+  adultRemovalOperations?: AdultRemovalOperationService
   adultRemovalPurpose?: ReadAdultRemovalPurposeService
   historyIdentityInspection?: InspectHistoryIdentitiesService
   guardianshipPolicies?: GuardianshipPolicyService
@@ -302,6 +305,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       legacyFamilyBridgeRoutes({
         bridge: deps.legacyFamilyBridge,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.adultRemovalOperations)
+    app.use(
+      adultRemovalOperationRoutes({
+        service: deps.adultRemovalOperations,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

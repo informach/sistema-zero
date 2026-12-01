@@ -194,6 +194,18 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
     família, principal, dono histórico e último backfill por perfil, na ordem pedida.
   - D1: sem produtor novo. O ator adulto já é atestado por `guardian-authorization` (ação sobre
     um perfil) e `family-authority` (ação sobre a família); consumidores devem usar um dos dois.
+  - `211eecc5` (A5): autoridade da equipe composta nos direitos de acesso do Members.
+  - A6, primeiro trecho (remoção adulta V2): rotas internas Auth
+    `/auth/internal/adult-removal-operations/{confirm,read}` sobre o repositório já preparado
+    (fora do Gateway; só a cerca da conta como efeito). Serviço de encerramento dos vínculos Auth
+    sem rota HTTP (só o worker do Auth chama). Contrato Core `account-removal/peer`. Par Members
+    `/members/internal/adult-removal/peer` (token `INTERNAL_API_TOKEN`, sem variável nova) com a
+    regra `members-adult-namespace-v1`: apaga só tabelas exclusivas de adulto, linhas
+    `audience='adult'` da conta, fatos de aulas de cursos adultos e sujeitos `adult_account`;
+    CONTA (não apaga) criações, Pensa, conversas e o que tem arquivo no armazenamento.
+    **Migration Members `0202_talented_loners` (só a tabela de recibos) assumida por esta frente.**
+    O par lê o propósito no Auth antes da transação; enquanto o produtor do propósito não estiver
+    implantado, a rota responde 503 (falha fechada).
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 
