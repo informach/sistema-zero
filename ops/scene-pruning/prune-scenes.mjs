@@ -31,8 +31,36 @@ for (const path of files) {
   const edits = []
   const sceneVariables = new Set(['scene'])
   const sceneName = n => ts.isIdentifier(n) && sceneVariables.has(n.text) || ts.isPropertyAccessExpression(n) && n.name.text === 'scene'
-  const string = n => ts.isStringLiteral(n) ? n.text : undefined
+  const string = n => n && (ts.isAsExpression(n) || ts.isParenthesizedExpression(n)) ? string(n.expression) : n && ts.isStringLiteral(n) ? n.text : undefined
   const text = n => n.getText(tree)
+  const sceneTypeNames = new Set(['SceneId', 'SCENE_FRAME_RATE'])
+  function sceneType(type) { return type && [...sceneTypeNames].some(name => new RegExp('\\b' + name + '\\b').test(text(type))) }
+  function findSceneTypes(n) {
+    if (ts.isTypeAliasDeclaration(n) && sceneType(n.type)) sceneTypeNames.add(n.name.text)
+    ts.forEachChild(n, findSceneTypes)
+  }
+  findSceneTypes(tree)
+  function bindingScene(identifier) {
+    if (!ts.isIdentifier(identifier)) return undefined
+    for (let scope = identifier.parent; scope; scope = scope.parent) {
+      if (ts.isFunctionLike(scope) && scope.parameters.some(p => ts.isIdentifier(p.name) && p.name.text === identifier.text)) return undefined
+      if (!ts.isBlock(scope) && !ts.isSourceFile(scope)) continue
+      for (const statement of scope.statements) {
+        if (!ts.isVariableStatement(statement)) continue
+        for (const declaration of statement.declarationList.declarations) {
+          if (!ts.isIdentifier(declaration.name) || declaration.name.text !== identifier.text) continue
+          let value = declaration.initializer
+          while (value && (ts.isAsExpression(value) || ts.isParenthesizedExpression(value))) value = value.expression
+          if (!value) return undefined
+          if (ts.isObjectLiteralExpression(value)) {
+            const property = value.properties.find(p => ts.isPropertyAssignment(p) && text(p.name) === 'scene')
+            return property ? string(property.initializer) : undefined
+          }
+          return string(value)
+        }
+      }
+    }
+  }
   function aliases(n) {
     if ((ts.isVariableDeclaration(n) || ts.isParameter(n)) && ts.isIdentifier(n.name) && (n.type && /\bSceneId\b/.test(text(n.type)) || n.initializer && sceneName(n.initializer))) sceneVariables.add(n.name.text)
     ts.forEachChild(n, aliases)
@@ -77,7 +105,15 @@ for (const path of files) {
       const subjects = new Set()
       function collect(c) {
         if (ts.isIdentifier(c) && c.text === 'SCENE_IDS') subjects.add('__current_catalog__')
-        if (ts.isPropertyAssignment(c) && text(c.name) === 'scene' && ts.isStringLiteral(c.initializer)) subjects.add(c.initializer.text)
+        if (ts.isPropertyAssignment(c) && text(c.name) === 'scene' && string(c.initializer)) subjects.add(string(c.initializer))
+        if (ts.isShorthandPropertyAssignment(c) && c.name.text === 'scene' && bindingScene(c.name)) subjects.add(bindingScene(c.name))
+        if (ts.isCallExpression(c) && ts.isIdentifier(c.expression)) {
+          for (const arg of c.arguments) {
+            const id = bindingScene(arg)
+            if (retired.has(id) || kept.has(id)) subjects.add(id)
+          }
+          if (c.expression.text === 'isSceneAction' && c.arguments[1] && string(c.arguments[1])) subjects.add(string(c.arguments[1]))
+        }
         if (ts.isCallExpression(c) && ts.isIdentifier(c.expression) && c.arguments[0] && ts.isStringLiteral(c.arguments[0]) && (retired.has(c.arguments[0].text) || kept.has(c.arguments[0].text))) subjects.add(c.arguments[0].text)
         if (ts.isArrayLiteralExpression(c) && c.elements.length && c.elements.every(e => ts.isStringLiteral(e) && (retired.has(e.text) || kept.has(e.text)))) for (const element of c.elements) subjects.add(element.text)
         ts.forEachChild(c, collect)
@@ -113,10 +149,10 @@ for (const path of files) {
       let parent = n.parent
       let typedSceneMap = false
       while (ts.isParenthesizedExpression(parent) || ts.isAsExpression(parent) || ts.isSatisfiesExpression(parent)) {
-        if (parent.type && /\bSceneId\b|\bSCENE_FRAME_RATE\b/.test(text(parent.type))) typedSceneMap = true
+        if (sceneType(parent.type)) typedSceneMap = true
         parent = parent.parent
       }
-      typedSceneMap ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b|\bSCENE_FRAME_RATE\b/.test(text(parent.type))
+      typedSceneMap ||= ts.isVariableDeclaration(parent) && sceneType(parent.type)
       if (typedSceneMap) {
         for (const prop of n.properties) {
           const id = prop.name && (ts.isStringLiteral(prop.name) || ts.isIdentifier(prop.name)) ? prop.name.text : undefined
@@ -128,6 +164,10 @@ for (const path of files) {
           }
         }
       }
+    }
+    if (ts.isJsxExpression(n) && n.expression) {
+      const result = expr(n.expression)
+      if (result.changed && result.value === false) { edit(n, '', 'retired-scene-jsx'); return }
     }
     if (ts.isArrayLiteralExpression(n)) {
       let parent = n.parent, typedScenes = false
