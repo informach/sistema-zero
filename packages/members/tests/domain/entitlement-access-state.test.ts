@@ -37,7 +37,7 @@ function proposal(): EntitlementAccessProposal {
       },
       inputHash: 'd'.repeat(64),
     },
-    licensed: { hash: 'e'.repeat(64), status: 'resolved' },
+    licensed: { hash: 'e'.repeat(64), status: 'resolved', intervalCount: 1 },
     manual: null,
     dependencies: [
       { kind: 'payments', id: `${source.kind}:${source.id}`, version: 1, hash: 'd'.repeat(64) },
@@ -94,22 +94,45 @@ test('a real new source version advances normalization independently of the sour
 test('missing course policy closes licensed periods without erasing an independently audited manual extension', () => {
   const input = proposal()
   input.licensed.status = 'review'
-  input.manual = { hash: '1'.repeat(64), status: 'resolved' }
+  input.licensed.intervalCount = 0
+  input.manual = { hash: '1'.repeat(64), status: 'resolved', intervalCount: 1 }
   update(input, 'admin', 2, '2'.repeat(64))
   update(input, 'course-policy', null, '3'.repeat(64))
   expect(first(input).proposal.manual?.status).toBe('resolved')
   input.licensed.status = 'resolved'
+  input.licensed.intervalCount = 1
+  expect(() => first(input)).toThrow(EntitlementAccessConflictError)
+})
+
+test('proven zero stays distinct from uncertainty when an original grace policy is missing', () => {
+  const input = proposal()
+  input.licensed.intervalCount = 0
+  update(input, 'course-policy', null, '1'.repeat(64))
+  expect(first(input).proposal.licensed).toMatchObject({ status: 'resolved', intervalCount: 0 })
+  input.licensed.intervalCount = 1
+  expect(() => first(input)).toThrow(EntitlementAccessConflictError)
+})
+
+test('review pointers cannot claim positive intervals and pointer capacity is bounded', () => {
+  for (const intervalCount of [-1, 1.5, 4097]) {
+    const input = proposal()
+    input.licensed.intervalCount = intervalCount
+    expect(() => first(input)).toThrow(EntitlementAccessConflictError)
+  }
+  const input = proposal()
+  input.licensed.status = 'review'
   expect(() => first(input)).toThrow(EntitlementAccessConflictError)
 })
 
 test('unknown dependencies retain the previous watermark and cannot restore an older or changed authority', () => {
   const input = proposal()
-  input.manual = { hash: '1'.repeat(64), status: 'resolved' }
+  input.manual = { hash: '1'.repeat(64), status: 'resolved', intervalCount: 1 }
   update(input, 'admin', 4, '2'.repeat(64))
   const saved = first(input),
     unknown = structuredClone(input)
   unknown.licensed.status = 'review'
-  unknown.manual = { hash: '3'.repeat(64), status: 'review' }
+  unknown.licensed.intervalCount = 0
+  unknown.manual = { hash: '3'.repeat(64), status: 'review', intervalCount: 0 }
   update(unknown, 'admin', null, '4'.repeat(64))
   const uncertain = prepareEntitlementAccessSnapshot(unknown, saved, randomUUID(), later).snapshot
   expect(uncertain.watermarks.find((item) => item.kind === 'admin')).toMatchObject({
@@ -140,14 +163,15 @@ test('unknown or empty Admin authority cannot manufacture either positive branch
     const input = proposal()
     if (mode === 'missing-admin') update(input, 'admin', null, '1'.repeat(64))
     if (mode === 'manual-with-empty-admin')
-      input.manual = { hash: '1'.repeat(64), status: 'resolved' }
+      input.manual = { hash: '1'.repeat(64), status: 'resolved', intervalCount: 1 }
     if (mode === 'empty-admin-wrong-hash') update(input, 'admin', 0, '1'.repeat(64))
     expect(() => first(input)).toThrow(EntitlementAccessConflictError)
   }
   const review = proposal()
   update(review, 'admin', null, '1'.repeat(64))
   review.licensed.status = 'review'
-  review.manual = { hash: '2'.repeat(64), status: 'review' }
+  review.licensed.intervalCount = 0
+  review.manual = { hash: '2'.repeat(64), status: 'review', intervalCount: 0 }
   expect(first(review).proposal.licensed.status).toBe('review')
 })
 
@@ -237,8 +261,8 @@ test('all saved metadata, proof hashes, dependency order and watermarks are inte
     ...malformed,
     proposal: {
       ...malformed.proposal,
-      licensed: { ...malformed.proposal.licensed, status: 'review' },
-      manual: { hash: '1'.repeat(64), status: 'review' },
+      licensed: { ...malformed.proposal.licensed, status: 'review', intervalCount: 0 },
+      manual: { hash: '1'.repeat(64), status: 'review', intervalCount: 0 },
       dependencies: malformed.proposal.dependencies.map((v) =>
         v.kind === 'admin' ? { ...v, version: null } : v,
       ),

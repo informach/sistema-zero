@@ -4,6 +4,7 @@ import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import { DomainError } from '../shared/errors'
+import { ENTITLEMENT_ACCESS_INTERVAL_LIMIT } from './entitlement-access-definition'
 
 const digest = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
@@ -28,6 +29,7 @@ export const ENTITLEMENT_ACCESS_NORMALIZER = Object.freeze({
     'original-grace-before-cuts',
     'disjoint-indexed-periods',
     'current-financial-and-admin-heads',
+    'known-zero-without-course-policy',
   ]),
 })
 export const EMPTY_ENTITLEMENT_ACCESS_AUDIT_HASH = digest([])
@@ -40,7 +42,13 @@ const dependency = z.strictObject({
   hash,
 })
 const watermark = dependency.extend({ hash: hash.nullable() })
-const definition = z.strictObject({ hash, status: z.enum(['resolved', 'review']) })
+const definition = z
+  .strictObject({
+    hash,
+    status: z.enum(['resolved', 'review']),
+    intervalCount: z.number().int().min(0).max(ENTITLEMENT_ACCESS_INTERVAL_LIMIT),
+  })
+  .refine((value) => value.status !== 'review' || value.intervalCount === 0)
 
 export const EntitlementAccessProposalSchema = z
   .strictObject({
@@ -98,7 +106,8 @@ export const EntitlementAccessProposalSchema = z
       if (
         item.kind === 'course-policy' &&
         item.version === null &&
-        proposal.licensed.status !== 'review'
+        proposal.licensed.status !== 'review' &&
+        proposal.licensed.intervalCount > 0
       )
         invalid = true
     }
