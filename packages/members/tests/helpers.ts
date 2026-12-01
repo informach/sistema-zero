@@ -1091,6 +1091,8 @@ export function buildApp(
   return {
     parentControlsRepo,
     usageTimeRepo,
+    checkAccess,
+    sectionProgression,
     cenariosRepo,
     kidsJourneySnapshots,
     kidsJourneyProfiles,
