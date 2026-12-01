@@ -277,7 +277,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     await assertP105(sut)
   }, 120_000)
 
-  test('plano mensal com o aviso real do primeiro ciclo é entregue, e a renovação vira a versão seguinte', async () => {
+  test('captura inicial sem período espera; confirmação canônica entrega e a renovação avança', async () => {
     const { stages, payments, accountId, service, create, webhook } = purchase([MONTHLY_PLAN])
     const order = await create()
     const { paymentId, subscriptionId } = payments.subscription()
@@ -287,6 +287,15 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       '2026-12-01T12:05:00.000Z',
     )
     for (let delivery = 0; delivery < 2; delivery++) await webhook(first)
+    expect(await sourcesOf(stages.familyId)).toEqual([])
+    // A confirmação financeira é explícita; o Funnel não estima a vigência.
+    const confirmed = paymentEvents.periodConfirmed(
+      paymentId,
+      subscriptionId,
+      '2026-12-01T12:05:00.000Z',
+      verifiedPeriod('2026-12-01T12:05:00.000Z', '2027-01-01T12:05:00.000Z'),
+    )
+    for (let delivery = 0; delivery < 2; delivery++) await webhook(confirmed)
     const [source] = await sourcesOf(stages.familyId)
     if (!source) throw new Error('O Members não recebeu a fonte da compra.')
     expect(source).toMatchObject({ version: 1, state: 'confirmed' })

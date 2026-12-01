@@ -17,7 +17,7 @@ function canonical(value: unknown): unknown {
   return value
 }
 
-export function snapshotSha256(snapshot: PurchasedOfferSnapshotV2): string {
+export function snapshotSha256(snapshot: unknown): string {
   return createHash('sha256')
     .update(JSON.stringify(canonical(snapshot)))
     .digest('hex')
@@ -34,7 +34,9 @@ export function readOrderSnapshot(
   const parsed = PurchasedOfferSnapshotV2Schema.safeParse(order.snapshot)
   if (!parsed.success || parsed.data.orderId !== order.id)
     return { ok: false, reason: 'Snapshot V2 inválido; entrega parada sem reler o catálogo.' }
-  if (snapshotSha256(parsed.data) !== order.snapshotSha256)
+  // O contrato pode normalizar texto; essa projeção não é o JSON aceito e
+  // congelado. Conferir o valor persistido, preservando só a ordem canônica.
+  if (snapshotSha256(order.snapshot) !== order.snapshotSha256)
     return { ok: false, reason: 'Snapshot V2 diferente do aceito na compra; entrega parada.' }
   return { ok: true, snapshot: parsed.data }
 }

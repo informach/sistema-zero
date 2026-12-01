@@ -19,3 +19,9 @@ snapshot alterado antes do primeiro despacho; GREEN SQL34/231 prova ausência
 de chamadas financeiras e de aplicação de crédito. Revisão independente final
 somente leitura não encontrou novo bloqueio. Não é aceite da P1-05.
 
+Fortalecido o hash: conferir JSON persistido, não a projeção após trim do
+schema. RED aceitou texto adulterado por whitespace; GREEN14/75 de regras/
+contrato e SQL34/240 incluem essa alteração. Ordem de chaves JSONB continua
+canônica; arrays/textos não são normalizados antes da comparação. Review
+independente final limpo também deste delta.
+

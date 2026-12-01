@@ -16,28 +16,28 @@ reciclados ou apagados por TTL. TTL só permite recuperar reserva explicitamente
 não iniciada. Release continua cercado e só é chamado quando o caso de uso
 comprova que não houve efeito. Falha antes da reivindicação não chama provedor.
 
-- [ ] Registrar avanço Payments0032 via gerador oficial; somente coluna/check
+- [x] Registrar avanço Payments0032 via gerador oficial; somente coluna/check
   próprios, sem alterar migrations publicadas. Conferir remoto antes de gerar.
-- [ ] SQL RED: reserva iniciada com ACK perdido permanece após TTL/cleanup;
+- [x] SQL RED: reserva iniciada com ACK perdido permanece após TTL/cleanup;
   outra request não inicia segunda execução. Reserva não iniciada expirada pode
   ser retomada; dono antigo não reivindica/conclui/libera a nova.
-- [ ] Os serviços de pagamento e assinatura reivindicam antes do processamento,
+- [x] Os serviços de pagamento e assinatura reivindicam antes do processamento,
   preservando hash e resultado exatos no recibo. Caso histórico com agregado já
   existente e sem recibo não permite chamar o provedor novamente: exige leitura
   canônica/reconciliação, sem inventar o requestHash original.
-- [ ] Provar com serviço real e ledger SQL: provedor chamado uma vez depois de
+- [x] Provar com serviço real e ledger SQL: provedor chamado uma vez depois de
   resposta perdida; conclusão não duplica após limpeza/expiração; comando
   divergente conflita; falha comprovadamente anterior ao efeito pode repetir.
-- [ ] Resultado desconhecido permanece observável para reconciliação. Não
+- [x] Resultado desconhecido permanece observável para reconciliação. Não
   afirmar inexistência pelo tempo decorrido. Documentar resolução por fato
   canônico; nunca liberar chave para tentar novamente sem essa prova.
 
 ## 2. Pedido incerto e recusa inicial recuperável
 
-- [ ] Provar RED da expiração atual após tentativa desconhecida. staleOrders e
+- [x] Provar RED da expiração atual após tentativa desconhecida. staleOrders e
   closeUncharged só encerram intenção nunca executada ou definitivamente
   encerrada na fonte; manter trava familiar e crédito em UNKNOWN.
-- [ ] Persistir o impedimento da recusa inicial junto do despacho. Retomada não
+- [x] Persistir o impedimento da recusa inicial junto do despacho. Retomada não
   avança aos avulsos até pagamento/recuperação canônicos; não cancelar uma
   assinatura recuperável para forçar outra compra. Avanço Funnel0028 coordenado
   separadamente, gerado sobre0027 atual.
@@ -46,10 +46,10 @@ comprova que não houve efeito. Falha antes da reivindicação não chama proved
 
 ## 3. Integridade antes de reservar ou cobrar
 
-- [ ] Snapshot inválido sempre põe pedido em revisão, mesmo não financiado.
-- [ ] Retomada reconfere estado/snapshot antes de reservar crédito ou despachar;
+- [x] Snapshot inválido sempre põe pedido em revisão, mesmo não financiado.
+- [x] Retomada reconfere estado/snapshot antes de reservar crédito ou despachar;
   claim do despacho não aprova um pedido inválido/encerrado. Sem HTTP sob lock.
-- [ ] RED com pedido interrompido antes da cobrança e snapshot adulterado:
+- [x] RED com pedido interrompido antes da cobrança e snapshot adulterado:
   nenhuma chamada financeira é feita e nenhum crédito é aplicado.
 
 ## 4. Período inicial canônico
@@ -58,13 +58,30 @@ A documentação oficial Efí ancora a recorrência na criação da primeira
 cobrança, incluindo regra própria de último dia; captura tardia não demonstra
 nova âncora. Fonte: https://dev.efipay.com.br/docs/api-cobrancas/assinatura/.
 
-- [ ] Remover cálculo `paidAt + interval` do Funnel como prova financeira.
+- [x] Remover cálculo `paidAt + interval` do Funnel como prova financeira.
   Pagamento sem período fica `awaiting_period`, sem licença recorrente falsa.
 - [ ] Inspecionar o produtor Payments existente e registrar primeiro período
   com identidade da captura e origem da âncora/regra. Preferir o mecanismo
   canônico de ciclos já existente. Nenhuma API financeira real nos testes.
 - [ ] Provar captura atrasada, último dia, fevereiro bissexto, limite exato e
   passagem à renovação seguinte. Não fechar a issue004 sem fonte real.
+
+**Avanço confirmado:**0032/0028 oficiais; execução financeira56/162,
+regressão30/87 e SQL9/38; pedido SQL34/240; consumidor/contrato14/75; probe
+Funnel+Members2/30 com ausência de período seguida de confirmação explícita.
+Reviews independentes limpas dos deltas. Hash confere JSON persistido, antes
+de normalização trim; RED reproduziu adulteração que antes passava. Não é
+prova do provedor financeiro real nem aceite de oferta.
+
+**Próximo ajuste da004, ainda não implementado:** persistir no Payments a
+identidade da primeira cobrança e âncora factual vinculada à assinatura,
+intervalo observado e versão de calendário. GET Efí fornece history.created_at;
+paidAt/createdAt do agregado/contador local não provam essa âncora. Resolver
+todos os ciclos desde a âncora original (inclusive último dia e fevereiro),
+sem somar iterativamente a partir do ciclo anterior. Informação divergente ou
+ausente deve conservar dinheiro PAID e período REVIEW_REQUIRED. Atualizar
+criação/notificação/retry/recovery/confirmação sem novo débito. Migrar somente
+por avanço oficial reservado e provas adversariais; nenhum backfill estimado.
 
 ## Verificação e implantação
 

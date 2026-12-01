@@ -31,7 +31,7 @@ import {
   purchasedComponents,
 } from '../../db/schema'
 import { stableUuid } from './build-order'
-import { deriveDelivery, deriveOrderState, initialCyclePeriod, planOperations } from './plan'
+import { deriveDelivery, deriveOrderState, planOperations } from './plan'
 import { FamilyOrderConflictError } from './ports'
 import { readOrderSnapshot } from './snapshot'
 
@@ -560,28 +560,15 @@ export function createFamilyOrderStore(db: Database) {
           const known = cycles.find((item) => item.paymentId === input.paymentId)
           const verified = input.access?.kind === 'VERIFIED_PERIOD' ? input.access.period : null
           if (!known) {
-            let period = verified
-            // Captura inicial: só o primeiro pagamento da assinatura chega sem conferência.
-            if (!period && input.access === null && cycles.length === 0) {
-              const [order] = await tx
-                .select()
-                .from(familyOrders)
-                .where(eq(familyOrders.id, input.orderId))
-              const read = order ? readOrderSnapshot(order) : null
-              const duration = read?.ok
-                ? read.snapshot.components.find((item) => charge.componentIds.includes(item.id))
-                    ?.duration
-                : null
-              if (duration?.kind === 'billing_cycle')
-                period = initialCyclePeriod(input.paidAt, duration.intervalMonths)
-            }
+            // Dinheiro pago não demonstra a âncora da recorrência, inclusive
+            // na primeira captura ou com notificações fora de ordem.
             await tx.insert(orderCycles).values({
               paymentId: input.paymentId,
               orderId: input.orderId,
               chargeId: charge.id,
               paidAt: input.paidAt,
-              state: period ? 'verified' : 'awaiting_period',
-              period,
+              state: verified ? 'verified' : 'awaiting_period',
+              period: verified,
               createdAt: now,
               updatedAt: now,
             })

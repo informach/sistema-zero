@@ -42,7 +42,7 @@ if (process.env.FAMILY_ORDERS_TEST_REQUIRED === '1' && !url)
   throw new Error('FAMILY_ORDERS_TEST_DATABASE_URL obrigatória nesta bateria.')
 const TOKEN = 'funnel-internal-token-p105'
 const PAID_AT = '2026-12-01T12:05:00.000Z'
-/** Vigência do primeiro ciclo: um mês a partir do financiamento confirmado. */
+/** Período explicitamente conferido pelo produtor de teste; o consumidor não o calcula. */
 const FIRST_PERIOD = { startsAt: PAID_AT, endsAt: '2027-01-01T12:05:00.000Z' }
 const JANUARY = verifiedPeriod('2027-01-01T12:00:00.000Z', '2027-02-01T12:00:00.000Z')
 const FEBRUARY = verifiedPeriod('2027-02-01T12:00:00.000Z', '2027-03-01T12:00:00.000Z')
@@ -156,10 +156,17 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         )
         return response.status
       },
-      /** `payment.paid` da 1ª cobrança da assinatura, como o Payments manda. */
+      /** Cenário com período explicitamente conferido; ausência é provada separadamente. */
       firstCycle: (paidAt = PAID_AT) => {
         const { paymentId, subscriptionId } = payments.subscription()
-        return paymentEvents.firstCyclePaid(paymentId, subscriptionId, paidAt)
+        const event = paymentEvents.firstCyclePaid(paymentId, subscriptionId, paidAt)
+        return {
+          ...event,
+          data: {
+            ...event.data,
+            cycleAccess: verifiedPeriod(FIRST_PERIOD.startsAt, FIRST_PERIOD.endsAt),
+          },
+        }
       },
     }
   }
@@ -301,16 +308,27 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   })
 
   describe('assinatura', () => {
-    test('primeiro ciclo sem período do Payments é entregue por um intervalo contratado', async () => {
+    test('primeiro ciclo sem período aguarda confirmação sem inventar vigência a partir da captura', async () => {
       const ctx = setup([MONTHLY_PLAN, MONTHLY_EXTRA])
       const order = await ctx.create()
       expect(ctx.payments.calls).toHaveLength(1)
-      const event = ctx.firstCycle()
+      const { paymentId, subscriptionId } = ctx.payments.subscription()
+      const event = paymentEvents.firstCyclePaid(paymentId, subscriptionId, PAID_AT)
       expect('cycleAccess' in event.data).toBe(false)
       expect(await ctx.webhook(event)).toBe(200)
       const view = await ctx.status(order.orderId)
-      expect(view.state).toBe('fulfilled')
-      expect(view.components.map((item) => item.period)).toEqual([FIRST_PERIOD, FIRST_PERIOD])
+      expect(view.state).toBe('paid_pending_fulfillment')
+      expect(view.components.map((item) => item.period)).toEqual([null, null])
+      expect(view.components.every((item) => item.dependency === 'payments_period')).toBe(true)
+      expect(ctx.members.commands).toHaveLength(0)
+      const original = verifiedPeriod('2026-12-01T12:00:00.000Z', '2027-01-01T12:00:00.000Z')
+      await ctx.webhook(paymentEvents.periodConfirmed(paymentId, subscriptionId, PAID_AT, original))
+      const confirmed = await ctx.status(order.orderId)
+      expect(confirmed.state).toBe('fulfilled')
+      expect(confirmed.components.map((item) => item.period)).toEqual([
+        original.period,
+        original.period,
+      ])
     }, 60_000)
 
     test('renovação verificada cria a geração seguinte; reentregas do mesmo ciclo não duplicam', async () => {
@@ -788,6 +806,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       for (const change of [
         sql`jsonb_set(${familyOrders.snapshot}, '{saleTotalCents}', '1')`,
         sql`jsonb_set(${familyOrders.snapshot}, '{components,0,description}', '"Outra compra"')`,
+        sql`jsonb_set(${familyOrders.snapshot}, '{components,0,description}', to_jsonb(' ' || (${familyOrders.snapshot} #>> '{components,0,description}') || ' '))`,
       ]) {
         const ctx = setup([ANNUAL_LIBRARY])
         const order = await ctx.create()

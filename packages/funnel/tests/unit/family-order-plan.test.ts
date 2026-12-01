@@ -9,7 +9,6 @@ import {
   creditDecision,
   deriveDelivery,
   deriveOrderState,
-  initialCyclePeriod,
   planOperations,
 } from '../../src/server/family-order/plan'
 import { FamilyOrderValidationError } from '../../src/server/family-order/ports'
@@ -52,18 +51,6 @@ function edited(
 const empty = { fundings: [], charges: [], cycles: [], operations: [] }
 
 describe('P1-05: regras do pedido familiar', () => {
-  test('primeiro ciclo dura um intervalo no calendário de São Paulo; data inválida espera conferência', () => {
-    expect(initialCyclePeriod(new Date('2027-01-31T15:00:00.000Z'), 1)).toEqual({
-      startsAt: '2027-01-31T15:00:00.000Z',
-      endsAt: '2027-02-28T15:00:00.000Z',
-    })
-    // 01/03 às 01:00 UTC ainda é 28/02 em São Paulo.
-    expect(initialCyclePeriod(new Date('2027-03-01T01:00:00.000Z'), 1)?.endsAt).toBe(
-      '2027-03-29T01:00:00.000Z',
-    )
-    expect(initialCyclePeriod(new Date(Number.NaN), 1)).toBeNull()
-  })
-
   test('componente avulso pago ganha uma operação; vigência vencida vai para revisão, nunca sem fim', () => {
     const { snapshot } = build([ANNUAL_LIBRARY])
     const id = snapshot.components[0]?.id as string
@@ -227,10 +214,15 @@ describe('P1-05: regras do pedido familiar', () => {
     const { snapshot, sha256 } = build([MONTHLY_PLAN, ANNUAL_LIBRARY])
     const reversed = Object.fromEntries(Object.entries(snapshot).reverse())
     const order = { id: snapshot.orderId, snapshotSha256: sha256 }
-    expect(snapshotSha256(reversed as PurchasedOfferSnapshotV2)).toBe(sha256)
+    expect(snapshotSha256(reversed)).toBe(sha256)
     expect(readOrderSnapshot({ ...order, snapshot: reversed }).ok).toBe(true)
     const changed = edited(snapshot, (component) => ({ ...component, description: 'Outra' }))
     expect(readOrderSnapshot({ ...order, snapshot: changed }).ok).toBe(false)
+    const normalizedAway = edited(snapshot, (component) => ({
+      ...component,
+      description: ` ${component.description} `,
+    }))
+    expect(readOrderSnapshot({ ...order, snapshot: normalizedAway }).ok).toBe(false)
     expect(readOrderSnapshot({ ...order, id: randomUUID(), snapshot }).ok).toBe(false)
   })
 

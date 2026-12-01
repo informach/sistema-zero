@@ -1,5 +1,15 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Período recorrente exige prova explícita, inclusive no primeiro ciclo
+
+Não existe initialCyclePeriod/paidAt+interval no consumidor. Ciclo sem
+VERIFIED_PERIOD fica awaiting_period, dinheiro confirmado preservado e sem
+licença. period_confirmed atualiza o mesmo paymentId e planeja sem débito novo.
+Hash do snapshot compara JSON bruto persistido; não usar parsed.data após
+trim. SQL34/240, regras/contrato14/75 e probe2/30; review independente limpo.
+045004 permanece aberta no produtor Payments e na qualificação dos períodos
+anteriores. Não ativar oferta por esse avanço isolado.
+
 ## Recusa e integridade antes do efeito financeiro (01/12/2026)
 
 Funnel0028 persiste initial_outcome; assinatura dispatched recusada ou de

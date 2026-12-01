@@ -1,5 +1,15 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — pedido não estima o primeiro período; hash antes de normalizar.**
+Retirado o fallback paidAt+interval: primeira captura sem VERIFIED_PERIOD
+continua paga/awaiting_period e não entrega licença. Confirmação posterior
+atualiza o mesmo ciclo sem débito novo. RED reproduziu entrega falsa;
+GREEN SQL34/240, regras/contrato14/75 e probeFunnel+Members2/30. Hash confere
+JSON bruto; RED de whitespace que trim ocultava e GREEN correspondente.
+Reviews independentes limpas dos consumidores. 045004 permanece aberta no
+Payments: âncora factual, calendário, criação/recovery e provas; períodos
+antigos estimados não são requalificados por este delta. Sem oferta ativada.
+
 **01/12 — acompanhamento da admissão recupera consultas indisponíveis.**
 044002 corrigida com loop serial cancelável, backoff2–30s, validação do
 perfil, descarte tardio e retry manual; estados de ação/sucesso encerram.

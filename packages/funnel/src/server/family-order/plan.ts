@@ -1,5 +1,4 @@
 import {
-  addCalendarMonths,
   componentPeriod,
   type FamilyOrderState,
   type FulfillmentOperationState,
@@ -54,21 +53,6 @@ export type OperationPlan = Readonly<{
   operations: readonly PlannedOperation[]
   reviews: readonly Readonly<{ componentId: string; reason: string }>[]
 }>
-
-/**
- * Período do primeiro ciclo. O Payments não manda `cycleAccess` na captura inicial da assinatura
- * (só nas renovações): a licença nova começa no financiamento confirmado
- * (`new_license.startsOn = financing_confirmed`) e dura um intervalo contratado.
- */
-export function initialCyclePeriod(paidAt: Date, intervalMonths: number): Period | null {
-  try {
-    const startsAt = paidAt.toISOString()
-    return { startsAt, endsAt: addCalendarMonths(startsAt, intervalMonths) }
-  } catch {
-    // Calendário inválido não derruba o registro do dinheiro: o ciclo espera conferência.
-    return null
-  }
-}
 
 function periodOf(
   component: PurchasedOfferComponent,
