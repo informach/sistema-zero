@@ -1,8 +1,8 @@
 # Conferência e importação do histórico de conversas
 
-P1-02 em implementação. A conferência e a captura durável estão preparadas, sem
-DI, rota ou aplicação de dados reais. Classificação, importação e corte continuam
-obrigatórios.
+P1-02 em implementação. Conferência, captura durável, ledger de classificação e
+leitura administrativa do caso estão preparados, sem DI, rota ou aplicação de
+dados reais. Integração operacional, importação e corte continuam obrigatórios.
 
 `DrizzleConversationHistoryReader.preview` exige uma decisão atual do Auth para
 `manage`, com sessão própria e papel `admin` ou `superadmin`. Também recusa a
@@ -73,3 +73,9 @@ Freeze/drain e corte conjunto de consumidores continuam condições de ativaçã
 Não retornar ao writer antigo depois de novas mensagens canônicas sem uma
 migração reversa explícita. A reconciliação do journal produtivo Members permanece
 um gate separado da P1-20.
+
+O ledger posterior está documentado em `classificacao-conversas.md`. A leitura
+administrativa paginada do conteúdo capturado, dos fatos Auth e da cabeça global
+está em `leitura-caso-historico.md`. Ela preserva watermarks, não materializa
+identidades e recusa fonte alterada antes de devolver conteúdo privado. Nenhum
+dos componentes isolados aprova importação, licença ou corte de consumidores.

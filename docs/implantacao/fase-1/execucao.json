@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "conversation_history_case_reader_prepared",
+          "sql": "186pass/0fail/887asserts; 5 new cases and27asserts",
+          "focused": "11pass/0fail/52asserts; case service2/6 plus classification service and source gateway",
+          "independentReview": "clean; no empty review round",
+          "previousCommitQualification": "50e7: SQL46628958637 success7, UI46628958438 and SSH46628958489 success; types46628958625 learning/identity/finance passed, interfaces pending. Auth staging cf6 SUCCESS1317f247 includes verifiedActor98, not yet historical inspection5b16.",
+          "scope": "Private administrative source review with exact correlated capture/hash, current Auth facts, bounded chronological pages and microsecond cursor, verified global review and reason. Changed/missing source returns no private content or identity facts. Readonly snapshot, no watermarks, materialization, decision, license, DDL, DI or public routes. Import/backup/freeze/drain/consumers/V2/UX/full cutover remain mandatory; P1-02 open. New commit remote qualification pending."
+        },
+        {
           "kind": "conversation_history_classification_prepared",
           "migration": "0192_cooing_master_chief; official CLI; only two new tables",
           "sql": "181pass/0fail/860asserts; 12 new scenarios",

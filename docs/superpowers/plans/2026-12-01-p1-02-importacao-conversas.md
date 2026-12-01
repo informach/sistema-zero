@@ -56,11 +56,16 @@ persistente. Não usar essa prévia como coorte aprovada ou prova de classifica�
 
 Captura preparada:0191_clever_sentinels oficial, somente2tabelas+FKnova. Não
 classifica ou copia payloads. SQL169/807, foco9/54, journal3/3, review limpo.
-- [ ] Registrar evidência de cada decisão por conversa: sujeito real, origem,
+- [x] Registrar evidência de cada decisão por conversa: sujeito real, origem,
   escopo e referência/hash da prova, revisão e operador atual. Conferir perfil
   canônico existente para crianças, sem criar pelo GET ou preencher com guardião.
-- [ ] Casos de origem NULL ou UUID compartilhado exigem evidência explícita;
+- [x] Casos de origem NULL ou UUID compartilhado exigem evidência explícita;
   ausência/conflito mantém item pendente e bloqueia importação/reconciliação.
+
+Ledger preparado em50e7f3580, sem DI/aplicação real:0192 oficial, SQL181/860,
+review com contexto vazio corrigido. Leitura do caso preparada em unidade própria,
+SQL186/887 e serviço2/6, sem efeito de GET. A integração operacional da unidade2
+e toda a unidade3 permanecem abertas.
 
 ## 3. Importação e reconciliação
 

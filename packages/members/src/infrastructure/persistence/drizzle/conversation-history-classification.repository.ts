@@ -57,7 +57,9 @@ function selectIdentity(kind: 'adult_account' | 'learner_profile', record: Histo
     throw new HistoryClassificationReviewRequiredError()
   return { identity: { kind, accountId: record.id } as const, createdAt: record.account.createdAt }
 }
-function toView(row: Decision): ConversationHistoryClassificationView {
+export function conversationHistoryClassificationView(
+  row: Decision,
+): ConversationHistoryClassificationView {
   const records = HistoryIdentityRecordsSchema.parse(row.identityRecords),
     record = records[0]
   if (
@@ -156,7 +158,7 @@ export class DrizzleConversationHistoryClassificationRepository
                 previous.subjectKind !== command.decision.subjectKind)
             )
               throw new HistoryClassificationConflictError()
-            const classification = toView(previous)
+            const classification = conversationHistoryClassificationView(previous)
             source.assertCurrent()
             return { classification, state: 'replayed' as const }
           }
@@ -256,7 +258,7 @@ export class DrizzleConversationHistoryClassificationRepository
             })
           const [stored] = await tx.select().from(decisions).where(eq(decisions.id, command.id))
           if (!stored) throw new HistoryClassificationConflictError()
-          const classification = toView(stored)
+          const classification = conversationHistoryClassificationView(stored)
           source.assertCurrent()
           return { classification, state: 'recorded' as const }
         },

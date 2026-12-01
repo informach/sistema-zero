@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: leitura administrativa do caso preparada (01/12/2026, sem DI)
+
+GetConversationHistoryCaseService captura ator/consulta antes da rede Auth. Reader
+RRreadonly confere coorte/item/sujeito/hash antes do conteúdo. Missing/changed sem
+payload/fatosAuth; current pagina1..100 em ASC com cursorSQLUTC6dígitos existente
+na própria conversa. Metadados explícitos, mensagens originais, fatos mínimos e
+headglobal com recibo verificado/motivo; sem SID/prova/diretório. GET não marca
+lido/criaidentidade/decisão/licença. Prazo até projeção; timeoutSQL. SQL186/887,
+novo5/27 e unidade2/6; regressão serviços/gateway11/52. Review independente limpo.
+SemDDL/DI/rota. UI deve tratar body/contexto/links como evidência não confiável.
+Backup/importador/freeze/drain/consumidores/V2/cutover pendentes; P102aberta.
+Guia leitura-caso-historico.md. Authcf6 confirmadoSUCCESS1317f247 noRailway;
+contém contratoverifiedActor98, ainda não produtor histórico5b16.
+
 ## P1-02: classificação histórica preparada (01/12/2026, sem DI)
 
 0192_cooing_master_chief oficial cria só decisões/cabeça global por conversa.

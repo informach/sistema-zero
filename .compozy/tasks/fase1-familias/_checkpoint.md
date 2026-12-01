@@ -2,6 +2,19 @@
 
 ## Diretriz atual: etapas completas por frente
 
+**P1-02 ativa: leitura do caso histórico preparada, sem DI.**
+Serviço Auth antesSQL, RRreadonly confere item/sujeito/captura/hash. Missing/
+changed sempayload/fatos; current com mensagens1..100/cursorSQLUTC6, fatos mínimos
+Auth e headglobal verificada/motivo. Sem provaSID/diretório/efeitoGET. Janela até
+resposta/timeout. SQL186/887 (novo5/27), serviço2/6 e regressão11/52; review limpo.
+SemDDL/DI/rota/dados reais. Próximo: backup/importador/freeze/drain e composição
+dos consumidores/efeitos/licença/V2/UX/corte. P102/021001 abertos. SQL50e7 remoto
+46628958637 aprovado7, tipos46628958625 aprendizagem/identidade/financeiro verdes,
+interfaces pendentes, UI46628958438/SSH46628958489 aprovados. Globalpendente.
+RailwayreadonlyAuth1317f247 SUCCESScf6 confirmado, ancestral98verifiedActor
+presente; histórico5b16 ainda NÃO implantado. WIP LOCAL preservado, P104ce281
+registrada pela outrafrente sem nova delegação de implementação.
+
 **P1-02 ativa: ledger de classificação preparado, sem DI.**
 0192_cooing_master_chief oficial cria só decisões/cabeça global. Fonte Auth real
 antes do SQL, revisão explícita ou needs_review, origem real e datasµs, CAS entre

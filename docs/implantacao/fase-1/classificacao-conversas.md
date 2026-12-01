@@ -15,8 +15,9 @@ criador ou escopo e sem criar identidade canônica. `classified` exige a escolha
 expressa de conta adulta ou perfil infantil e a confirmação de histórico pessoal
 revisado. UUID compartilhado, vitrine Kids ou existência de perfil não escolhem
 o namespace. Contexto institucional ou de oficina sem comprovação permanece em
-revisão. Antes de expor a mutação, a leitura administrativa do caso deverá mostrar
-o conteúdo real e as fontes necessárias para essa decisão.
+revisão. A leitura administrativa preparada do caso mostra o conteúdo real e as
+fontes necessárias para essa decisão; integração e UI precedem a exposição da
+mutação. Detalhes em [leitura-caso-historico.md](leitura-caso-historico.md).
 
 A origem infantil vem do perfil Auth e deve concordar com o pedido original,
 quando presente. Não vem do guardião atual ou do pagador. O perfil precisa estar
@@ -57,6 +58,6 @@ nenhuma alteração nas existentes ou nas outras estruturas.
 Tipos, SQL e CI do novo commit ficam sujeitos ao GitHub. O consumidor anterior
 240875b2b teve tipos46622793750, SQL46622793751 e diagnóstico SSH46622793818
 aprovados; seu CI global46622793740 foi cancelado por publicação posterior.
-Isso não confirma o contrato implantado do Auth. Leitura do caso, UI, backup,
+Isso não confirma o contrato implantado do Auth. Integração da leitura, UI, backup,
 importação, freeze/drain, jobs, remoção V2 e corte completo continuam obrigatórios.
 O gate de reconciliação do journal de produção permanece separado em P1-20.

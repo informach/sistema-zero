@@ -28,6 +28,7 @@ import { LearnerSectionProgressionService } from '../../src/application/learning
 import { LearnerStudioBindingService } from '../../src/application/learning/learner-studio-binding.service'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { generateSerial } from '../../src/domain/certificate/certificate'
+import type { ConversationHistoryCaseQuery } from '../../src/domain/conversations/conversation-history-case'
 import {
   type ClassifyConversationHistory,
   HistoryClassificationConflictError,
@@ -71,6 +72,7 @@ import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
 import { DrizzleConversationHistoryReader } from '../../src/infrastructure/persistence/drizzle/conversation-history.reader'
+import { DrizzleConversationHistoryCaseReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-case.reader'
 import { DrizzleConversationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-classification.repository'
 import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
@@ -605,6 +607,214 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     function rehashInspection(input: HistoryIdentityInspection): HistoryIdentityInspection {
       return { ...input, snapshotHash: sha256Hex(canonicalHistoryIdentityRecords(input.records)) }
     }
+
+    async function historicalCaseFixture() {
+      const f = await historicalClassificationFixture(),
+        firstId = randomUUID(),
+        secondId = randomUUID(),
+        staffId = randomUUID()
+      await current()
+        .sql`insert into members.teacher_messages(id,thread_id,author_role,author_id,author_name,body,spoken,created_at)
+        values(${firstId},${f.id},'student',${f.userId},'Aluno privado','Pergunta privada',true,'2026-12-01T00:00:00.123456Z'),
+              (${secondId},${f.id},'teacher',${staffId},'Equipe privada','Resposta privada',false,'2026-12-01T00:00:00.123457Z')`
+      await current()
+        .sql`insert into members.teacher_thread_staff_reads(thread_id,staff_user_id,read_at)
+        values(${f.id},${staffId},'2026-12-01T00:00:00.123456Z')`
+      const plan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        candidate = plan.candidates[0]
+      if (!candidate) throw new Error('Caso ausente.')
+      const query: ConversationHistoryCaseQuery = {
+        planId: plan.id,
+        conversationId: f.id,
+        subjectId: f.userId,
+        expectedPlanHash: plan.sourceHash,
+        expectedSourceHash: candidate.sourceHash,
+        limit: 1,
+      }
+      return {
+        ...f,
+        firstId,
+        secondId,
+        staffId,
+        query,
+        reader: new DrizzleConversationHistoryCaseReader(current().db, clock),
+      }
+    }
+
+    test('caso histórico apresenta conteúdo real paginado com microssegundos, sem prova de sessão ou efeitos de leitura', async () => {
+      const f = await historicalCaseFixture(),
+        first = await f.reader.read(f.inspection, f.query)
+      if (first.state !== 'current' || !first.after) throw new Error('Caso atual esperado.')
+      expect(first).toMatchObject({
+        messageCount: 2,
+        staffReadCount: 1,
+        done: false,
+        currentReview: null,
+        thread: { id: f.id, historicalAccountId: null },
+        identity: {
+          hash: f.inspection.snapshotHash,
+          record: { id: f.userId, profile: { recordCreatorAccountId: f.creator } },
+        },
+      })
+      expect(first.messages).toMatchObject([
+        {
+          id: f.firstId,
+          authorName: 'Aluno privado',
+          body: 'Pergunta privada',
+          spoken: true,
+          createdAt: '2026-12-01T00:00:00.123456Z',
+        },
+      ])
+      const second = await f.reader.read(f.inspection, { ...f.query, after: first.after })
+      if (second.state !== 'current' || !second.after) throw new Error('Segunda página ausente.')
+      expect(second.messages).toMatchObject([
+        {
+          id: f.secondId,
+          authorName: 'Equipe privada',
+          body: 'Resposta privada',
+          createdAt: '2026-12-01T00:00:00.123457Z',
+        },
+      ])
+      expect(second.done).toBe(true)
+      expect(await f.reader.read(f.inspection, { ...f.query, after: second.after })).toMatchObject({
+        state: 'current',
+        done: true,
+        messages: [],
+      })
+      expect(JSON.stringify(first).includes(f.proof.request.actor.sessionId)).toBe(false)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .sql`select to_char(read_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as value from members.teacher_thread_staff_reads where thread_id=${f.id} and staff_user_id=${f.staffId}`,
+      ).toMatchObject([{ value: '2026-12-01T00:00:00.123456Z' }])
+      expect((await f.repo.read(f.proof, f.query.planId)).candidates[0]?.sourceHash).toBe(
+        f.query.expectedSourceHash,
+      )
+    })
+
+    test('caso histórico recusa cursores alheios ou truncados e item/sujeito/hash divergentes', async () => {
+      const f = await historicalCaseFixture()
+      for (const after of [
+        { id: randomUUID(), createdAt: '2026-12-01T00:00:00.123456Z' },
+        { id: f.firstId, createdAt: '2026-12-01T00:00:00.123000Z' },
+      ])
+        expect(
+          await rejected(() => f.reader.read(f.inspection, { ...f.query, after })),
+        ).toBeInstanceOf(HistoryClassificationConflictError)
+      for (const change of [
+        { conversationId: randomUUID() },
+        { expectedPlanHash: '0'.repeat(64) },
+        { expectedSourceHash: '0'.repeat(64) },
+      ])
+        expect(
+          await rejected(() => f.reader.read(f.inspection, { ...f.query, ...change })),
+        ).toBeInstanceOf(HistoryClassificationConflictError)
+      expect(
+        await rejected(() => f.reader.read(f.inspection, { ...f.query, subjectId: randomUUID() })),
+      ).toBeInstanceOf(HistoryIdentitySourceUnavailableError)
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+      expect(await rejected(() => f.reader.read(f.inspection, f.query))).toBeInstanceOf(
+        ForbiddenError,
+      )
+    })
+
+    test('caso histórico sinaliza fonte alterada ou excluída sem devolver conteúdo ou identidade', async () => {
+      const f = await historicalCaseFixture()
+      await current()
+        .sql`update members.teacher_messages set body='Conteúdo novo não revisado' where id=${f.firstId}`
+      const changed = await f.reader.read(f.inspection, f.query)
+      expect(changed.state).toBe('changed')
+      expect('messages' in changed).toBe(false)
+      expect('identity' in changed).toBe(false)
+      expect(changed.currentSourceHash).not.toBe(f.query.expectedSourceHash)
+      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, f.id))
+      expect(await f.reader.read(f.inspection, f.query)).toEqual({
+        state: 'missing',
+        planId: f.query.planId,
+        conversationId: f.id,
+        capturedSourceHash: f.query.expectedSourceHash,
+        currentSourceHash: null,
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, f.userId)),
+      ).toHaveLength(0)
+    })
+
+    test('caso histórico lê a revisão global de outra coorte sem mudá-la ou exigir presença atual da identidade', async () => {
+      const f = await historicalCaseFixture(),
+        command: ClassifyConversationHistory = {
+          ...f.classificationCommand,
+          planId: f.query.planId,
+          expectedPlanHash: f.query.expectedPlanHash,
+          expectedSourceHash: f.query.expectedSourceHash,
+        },
+        decision = await f.classifier.classify(f.inspection, command),
+        nextPlan = (await f.repo.capture(f.proof, { ...f.command, id: randomUUID() })).plan,
+        absent = rehashInspection({
+          ...f.inspection,
+          records: [{ id: f.userId, account: null, profile: null, creation: null }],
+        }),
+        currentCase = await f.reader.read(absent, {
+          ...f.query,
+          planId: nextPlan.id,
+          expectedPlanHash: nextPlan.sourceHash,
+        })
+      if (currentCase.state !== 'current') throw new Error('Fonte atual esperada.')
+      expect(currentCase.currentReview).toEqual({
+        classification: decision.classification,
+        reason: command.reason,
+      })
+      expect(currentCase.identity.record.profile).toBeNull()
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryClassificationHeads)
+          .where(eq(conversationHistoryClassificationHeads.conversationId, f.id)),
+      ).toMatchObject([{ planId: command.planId, classificationId: command.id }])
+    })
+
+    test('caso histórico respeita prazo final e timeout SQL real sem entregar mensagem privada', async () => {
+      const f = await historicalCaseFixture()
+      let calls = 0
+      const expired = new DrizzleConversationHistoryCaseReader(
+        current().db,
+        () => new Date(base + (++calls < 8 ? 0 : 2000)),
+      )
+      expect(await rejected(() => expired.read(f.inspection, f.query))).toBeInstanceOf(
+        HistoryIdentitySourceUnavailableError,
+      )
+      const locked = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        holder = current().db.transaction(async (tx) => {
+          await tx.execute(sql`lock table members.teacher_messages in access exclusive mode`)
+          locked.resolve()
+          await release.promise
+        })
+      await locked.promise
+      const short = {
+          ...f.inspection,
+          operator: { ...f.inspection.operator, validUntil: new Date(base + 250).toISOString() },
+        },
+        pending = rejectedOrNull(() => f.reader.read(short, f.query))
+      try {
+        await waitForDatabaseWait('relation')
+        expect(await pending).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
+      } finally {
+        release.resolve()
+        await holder
+        await pending
+      }
+    })
 
     test('classificação histórica escolhe namespace explicitamente e mantém criador real sem importar ou conceder acesso', async () => {
       const f = await historicalClassificationFixture()
