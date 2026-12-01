@@ -163,6 +163,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_recorded_studio_binding_prepared",
+          "sql": "119pass/0fail/564asserts",
+          "newFocusedSql": "8pass/0fail/31asserts",
+          "localBaselineRuntimeRegression": "8pass/0fail/105asserts",
+          "independentReview": "clean; no empty reviews-027",
+          "scope": "Prepare readonly e confirmação com hash/ambiente/publicação, baseline imutável e origem histórica; 7a proveniência compartilhada. Sem DDL/DI/rotas; integração completa, efeitos e021001 ainda pendentes. Não conclui P1-02."
+        },
+        {
           "kind": "native_learner_lesson_view_prepared",
           "sql": "111pass/0fail/533asserts",
           "publicHttpRegression": "123pass/0fail/589asserts, exact public source and original DI; private provider cutover excluded",

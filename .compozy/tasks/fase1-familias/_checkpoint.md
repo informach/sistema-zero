@@ -2,6 +2,21 @@
 
 ## Diretriz atual: execução sequencial
 
+**P1-02 ativa: vínculo nativo do Estúdio preparado, sem DI.**
+Prepare readonly sem perfil/namespace/baseline; confirmação exige hash e ambiente
+compatível com publicação do servidor. Vínculo imutável após republicação, origem
+preservada na troca de autorizador, sem cerca de login sobre criança. Verifica
+hash/coordenadas e recusa live/curso movido; sétima proveniência protege aula/curso.
+Expiração duranteINSERT desfaz baseline/vínculo/materialização apesar de mutação
+externa da janela. SQL119/564 (8novos), baseline/runtime local8/105; review
+independente limpo, sem reviews-027 vazio. Sem DDL/DI/dados reais.
+222fe4e21: SQL7 GitHub46596811507 e tipos14pacotes46596811354 aprovados. Global
+a07 ainda no typecheck depois de testes/SQL aprovados na última consulta; não
+presumir deploy Auth READY. Gateway/preferências/provider LOCAL fora do commit.
+Próximo: protocolo de recibo/publicação de entregas, validação de projetos,
+composição de licença real e demais consumidores/efeitos, V2 eUX.021001 aberto.
+P1-01 única etapa concluída; não avançar outras frentes nem liberar comercial.
+
 
 **P1-02 ativa: projeção nativa da aula preparada, sem DI.**
 LearnerLessonViewService usa curso/sequência/fatos qualificados e a mesma

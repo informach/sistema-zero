@@ -17,6 +17,7 @@ import { LearnerLessonStateService } from '../../src/application/learning/learne
 import { LearnerLessonViewService } from '../../src/application/learning/learner-lesson-view.service'
 import { LearnerQuizService } from '../../src/application/learning/learner-quiz.service'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
+import { LearnerStudioBindingService } from '../../src/application/learning/learner-studio-binding.service'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { generateSerial } from '../../src/domain/certificate/certificate'
 import {
@@ -40,11 +41,13 @@ import {
 } from '../../src/domain/learning/learning.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
+import { LiveConflictError } from '../../src/domain/live/live.errors'
 import type { IssueLearningCertificate } from '../../src/domain/ports/learning-certificate-repository.port'
 import type { SaveLearningQuizAttempt } from '../../src/domain/ports/learning-quiz-attempt-repository.port'
 import type { SaveLearningSectionProgress } from '../../src/domain/ports/learning-section-progress-repository.port'
 import type { SaveLearningSubmission } from '../../src/domain/ports/learning-submission-repository.port'
 import { defaultRoomState } from '../../src/domain/room/room-catalog'
+import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
@@ -63,6 +66,7 @@ import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/p
 import { DrizzleLearningQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/learning-quiz-attempt.repository'
 import { DrizzleLearningSectionFactsReader } from '../../src/infrastructure/persistence/drizzle/learning-section-facts.reader'
 import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructure/persistence/drizzle/learning-section-progress.repository'
+import { DrizzleLearningStudioBindingRepository } from '../../src/infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission.repository'
 import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
 import { DrizzleQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/quiz-attempt.repository'
@@ -92,6 +96,8 @@ import {
   profilePreferences,
   quizAttempts,
   roomState,
+  studioLessonBaselines,
+  studioLessonBindings,
   studioSubmissions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
@@ -2129,6 +2135,353 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toHaveLength(0)
     expect(
       await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  async function studioBindingFixture(now: () => Date = clock) {
+    const fixture = await sectionFixture(),
+      blockId = randomUUID(),
+      revision = '7'.repeat(32),
+      configuration = { kind: 'studio' as const, initialProject: null }
+    await current().db.insert(lessonBlocks).values({
+      id: blockId,
+      lessonId: fixture.lessonId,
+      kind: 'studio',
+      content: configuration,
+      contentRevision: revision,
+      sortOrder: 0,
+    })
+    await current()
+      .db.update(lessonStructures)
+      .set({
+        sections: [defaultLessonSection(fixture.sectionId, 'Projeto', [blockId])],
+      })
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    const repo = new DrizzleLearningStudioBindingRepository(current().db, now),
+      service = new LearnerStudioBindingService(repo, nativeSections(now)),
+      publication = {
+        ...fixture.publication,
+        blocks: [{ id: blockId, revision, kind: 'studio', sortOrder: 0 }],
+      },
+      block = { lessonId: fixture.lessonId, blockId },
+      baseline = studioLessonBaseline({ ...block, courseId: fixture.courseId, configuration })
+    return {
+      ...fixture,
+      blockId,
+      revision,
+      publication,
+      block,
+      baseline,
+      repo,
+      service,
+      lesson: await serverLesson(fixture.lessonId),
+      confirmation: { baselineId: baseline.id, environment: baseline.configuration.initialProject },
+    }
+  }
+
+  test('preparação nativa do Estúdio não vincula projeto nem materializa identidade no GET', async () => {
+    const c = child(),
+      fixture = await studioBindingFixture()
+    expect(await fixture.service.open(c.scope, fixture.lesson, fixture.blockId)).toEqual({
+      ...fixture.baseline,
+      bound: false,
+      readOnly: false,
+    })
+    for (const table of [studioLessonBaselines, studioLessonBindings])
+      expect(await current().db.select().from(table)).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('Estúdio nativo recusa ambiente incompatível e confirma uma só vez com origem histórica após troca de autorizador', async () => {
+    const c = child(),
+      fixture = await studioBindingFixture()
+    expect(
+      await rejected(() =>
+        fixture.service.open(c.scope, fixture.lesson, fixture.blockId, {
+          ...fixture.confirmation,
+          environment: { formatVersion: 3, programmingLanguage: 'python' },
+        }),
+      ),
+    ).toBeInstanceOf(LiveConflictError)
+    expect(
+      await current()
+        .db.select()
+        .from(studioLessonBindings)
+        .where(eq(studioLessonBindings.userId, c.profileId)),
+    ).toHaveLength(0)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    const results = await Promise.all([
+      fixture.service.open(c.scope, fixture.lesson, fixture.blockId, fixture.confirmation),
+      fixture.service.open(
+        withAnotherAuthorizer(c.scope, 2),
+        fixture.lesson,
+        fixture.blockId,
+        fixture.confirmation,
+      ),
+    ])
+    expect(results[0]).toEqual({ ...fixture.baseline, bound: true, readOnly: false })
+    expect(results[1]).toEqual(results[0])
+    const bindings = await current()
+      .db.select()
+      .from(studioLessonBindings)
+      .where(eq(studioLessonBindings.userId, c.profileId))
+    expect(bindings).toHaveLength(1)
+    expect(bindings[0]?.accountId).toBe(c.creator)
+    expect(
+      await fixture.repo.prepare(
+        withAnotherAuthorizer(c.scope),
+        fixture.block,
+        fixture.publication,
+      ),
+    ).toEqual({ ...fixture.baseline, bound: true })
+  })
+
+  test('configuração nativa já vinculada permanece imutável após republicação da aula', async () => {
+    const c = child(),
+      fixture = await studioBindingFixture()
+    await fixture.repo.confirm(c.scope, fixture.block, fixture.confirmation, fixture.publication)
+    await current()
+      .db.update(lessonBlocks)
+      .set({
+        content: { kind: 'studio', initialProject: null, pythonLevel: 2 },
+        contentRevision: '8'.repeat(32),
+      })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    expect(
+      await fixture.service.open(
+        withAnotherAuthorizer(c.scope),
+        await serverLesson(fixture.lessonId),
+        fixture.blockId,
+        fixture.confirmation,
+      ),
+    ).toEqual({ ...fixture.baseline, bound: true, readOnly: false })
+    expect(
+      await current()
+        .db.select()
+        .from(studioLessonBaselines)
+        .where(eq(studioLessonBaselines.blockId, fixture.blockId)),
+    ).toHaveLength(1)
+  })
+
+  test('Estúdio nativo não confirma uma configuração preparada antes da republicação', async () => {
+    const c = child(),
+      fixture = await studioBindingFixture()
+    await fixture.repo.prepare(c.scope, fixture.block, fixture.publication)
+    await current()
+      .db.update(lessonBlocks)
+      .set({
+        content: { kind: 'studio', initialProject: null, pythonLevel: 2 },
+        contentRevision: '8'.repeat(32),
+      })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    expect(
+      await rejected(() =>
+        fixture.repo.confirm(c.scope, fixture.block, fixture.confirmation, fixture.publication),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      await rejected(async () =>
+        fixture.service.open(
+          c.scope,
+          await serverLesson(fixture.lessonId),
+          fixture.blockId,
+          fixture.confirmation,
+        ),
+      ),
+    ).toBeInstanceOf(LiveConflictError)
+    expect(
+      await current()
+        .db.select()
+        .from(studioLessonBindings)
+        .where(eq(studioLessonBindings.userId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('vínculo nativo não adota configuração histórica não classificada nem oculta origem divergente', async () => {
+    const c = child(),
+      fixture = await studioBindingFixture()
+    await current().db.insert(studioLessonBaselines).values(fixture.baseline)
+    await current().db.insert(studioLessonBindings).values({
+      userId: c.profileId,
+      accountId: c.creator,
+      blockId: fixture.blockId,
+      baselineId: fixture.baseline.id,
+    })
+    expect(
+      await rejected(() => fixture.repo.prepare(c.scope, fixture.block, fixture.publication)),
+    ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
+    await current().db.insert(learningLessonSubjects).values({
+      subjectId: c.profileId,
+      lessonId: fixture.lessonId,
+      subjectKind: 'learner_profile',
+      creatorAccountSnapshotId: c.creator,
+      createdAt: clock(),
+    })
+    await current()
+      .db.update(studioLessonBindings)
+      .set({ accountId: randomUUID() })
+      .where(eq(studioLessonBindings.userId, c.profileId))
+    expect(
+      await rejected(() => fixture.repo.prepare(c.scope, fixture.block, fixture.publication)),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      await rejected(() =>
+        new DrizzleLearningCourseProgressReader(current().db, clock).read(
+          c.scope,
+          fixture.courseId,
+        ),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+  })
+
+  test('Estúdio nativo detecta configuração preservada adulterada e curso movido sem recriar vínculo', async () => {
+    const c = child(),
+      fixture = await studioBindingFixture(),
+      another = await sectionFixture()
+    await fixture.repo.confirm(c.scope, fixture.block, fixture.confirmation, fixture.publication)
+    await current()
+      .db.update(studioLessonBaselines)
+      .set({
+        configuration: { ...fixture.baseline.configuration, pythonLevel: 2 },
+      })
+      .where(eq(studioLessonBaselines.id, fixture.baseline.id))
+    expect(
+      await rejected(() => fixture.repo.prepare(c.scope, fixture.block, fixture.publication)),
+    ).toBeInstanceOf(LiveConflictError)
+    await current()
+      .db.update(studioLessonBaselines)
+      .set({ configuration: fixture.baseline.configuration })
+      .where(eq(studioLessonBaselines.id, fixture.baseline.id))
+    const [module] = await current()
+      .db.select()
+      .from(modules)
+      .where(eq(modules.courseId, another.courseId))
+    if (!module) throw new Error('Módulo sintético ausente.')
+    await current()
+      .db.update(lessons)
+      .set({ courseId: another.courseId, moduleId: module.id, sortOrder: 1 })
+      .where(eq(lessons.id, fixture.lessonId))
+    expect(
+      await rejected(async () =>
+        fixture.service.open(c.scope, await serverLesson(fixture.lessonId), fixture.blockId),
+      ),
+    ).toBeInstanceOf(LiveConflictError)
+    expect(
+      await current()
+        .db.select()
+        .from(studioLessonBindings)
+        .where(eq(studioLessonBindings.userId, c.profileId)),
+    ).toHaveLength(1)
+  })
+
+  test('Estúdio nativo recusa modalidade ao vivo sem criar identidade ou vínculo', async () => {
+    const c = child(),
+      fixture = await studioBindingFixture()
+    await current()
+      .db.update(courses)
+      .set({ modality: 'live' })
+      .where(eq(courses.id, fixture.courseId))
+    expect(
+      await rejected(async () =>
+        fixture.service.open(
+          c.scope,
+          await serverLesson(fixture.lessonId),
+          fixture.blockId,
+          fixture.confirmation,
+        ),
+      ),
+    ).toBeInstanceOf(LiveConflictError)
+    expect(
+      await current()
+        .db.select()
+        .from(studioLessonBindings)
+        .where(eq(studioLessonBindings.userId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('vínculo nativo do Estúdio desfaz baseline e identidade se a janela vence durante o INSERT', async () => {
+    let time = base
+    const c = child(),
+      fixture = await studioBindingFixture(() => new Date(time)),
+      lock = 'storage-test:studio-binding-expiry',
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      context = {
+        ...c.scope,
+        scope: { ...c.scope.scope, validUntil: new Date(base + 1000).toISOString() },
+      }
+    await current().db.execute(
+      sql`create function members.test_block_studio_binding() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:studio-binding-expiry',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_studio_binding before insert on members.studio_lesson_bindings for each row execute function members.test_block_studio_binding()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${lock},0))`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() =>
+      fixture.service.open(context, fixture.lesson, fixture.blockId, fixture.confirmation),
+    )
+    try {
+      await waitForDatabaseWait()
+      time = base + 1001
+      context.scope.validUntil = new Date(base + 2000).toISOString()
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_studio_binding on members.studio_lesson_bindings`,
+      )
+      await current().db.execute(sql`drop function members.test_block_studio_binding()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(studioLessonBaselines)
+        .where(eq(studioLessonBaselines.id, fixture.baseline.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(studioLessonBindings)
+        .where(eq(studioLessonBindings.userId, c.profileId)),
     ).toHaveLength(0)
     expect(
       await current()

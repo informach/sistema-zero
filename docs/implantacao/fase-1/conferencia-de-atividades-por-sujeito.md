@@ -178,6 +178,33 @@ RED 0/1; com a conferência restaurada, a regressão SQL passou em 111 testes e
 533 asserções. A versão pública exata da extração passou em 123 testes e 589
 asserções. Revisão independente sem novo achado; sem DI, DDL ou tela nova.
 
+### Vínculo do projeto do Estúdio
+
+`LearnerStudioBindingService` aplica a guarda do bloco e entrega a publicação
+capturada ao novo repositório. Preparar o projeto é uma leitura: não materializa
+perfil, namespace ou baseline. Confirmar exige o identificador exato da
+configuração preparada e um ambiente compatível com o projeto preservado no
+aparelho. O conteúdo inicial vem da publicação lida no servidor, nunca do pedido
+do navegador. O identificador da configuração é um hash, não uma licença.
+
+A confirmação e a classificação do sujeito ocorrem na mesma transação. Duas
+confirmações concorrentes conservam um único vínculo. Republicar a aula preserva
+a configuração já vinculada; uma preparação ainda não confirmada precisa ser
+refeita se a publicação mudar. Alterar responsável não regrava a origem histórica
+do projeto. A cerca de login do criador não encerra o perfil infantil.
+
+O repositório confere origem, hash e coordenadas da configuração armazenada;
+recusa vínculos de oficina ou curso/aula divergentes. A sétima fonte de
+proveniência também protege os outros leitores de aula/curso contra um vínculo
+cuja origem diverge. Fatos históricos sem classificação não são adotados no GET.
+Se o prazo vencer durante o INSERT, baseline, vínculo e materialização são
+desfeitos, mesmo que o chamador tente ampliar o objeto da janela em andamento.
+
+SQL 119 testes/564 asserções, incluindo oito novos testes do vínculo. Regressão
+local de baseline/runtime: 8 testes/105 asserções. Revisão independente sem novo
+achado. Sem migration, rota ou DI nova. Autorizações de execução, entregas,
+criações e efeitos derivados ainda precisam da integração completa.
+
 ### Composição pública ainda pendente
 
 Este recorte não encerra o achado 021001 no consumidor: o corte real ainda

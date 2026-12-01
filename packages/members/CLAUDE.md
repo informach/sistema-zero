@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: vínculo nativo do Estúdio (01/12/2026, sem DI)
+
+LearnerStudioBindingService prepara/confirmar via LearningStudioBindingRepository.
+Prepare é readonly: não cria perfil/namespace/baseline. Confirm exige hash e
+ambiente compatível, lê seed do servidor sob publicação, classifica/insere junto.
+Baseline vinculado é imutável após republicação; origem não muda com guardião.
+Não chamar lockStudioAccount no fluxo nativo: cerca de login não apaga criança.
+Confere hash/coordenadas/origem, recusa liveworkspace e curso/aula divergentes.
+Proveniência compartilhada agora inclui a sétima fonte, studioLessonBindings.
+SQL119/564, baseline/runtime local8/105; review independente limpo. Sem DDL/DI.
+Integração de runtime/entregas/efeitos e021001/P102 seguem pendentes. Guia
+conferencia-de-atividades-por-sujeito.md.
+
 ## P1-02: projeção nativa da aula (01/12/2026, sem DI)
 
 LearnerLessonViewService usa curso/sequência/fatos qualificados e projeção

@@ -9,12 +9,14 @@ import {
   lessonEvidence,
   lessonNavigation,
   lessonSectionProgress,
+  studioLessonBaselines,
+  studioLessonBindings,
   studioSubmissions,
 } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
-/** These six legacy fact stores carry provenance. A valid binding cannot repair a divergent row. */
+/** Legacy facts carry provenance. A valid subject binding cannot repair a divergent row. */
 export async function assertLearningFactProvenance(
   tx: Transaction,
   identity: LearningStorageIdentity,
@@ -33,6 +35,9 @@ export async function assertLearningFactProvenance(
   const checks = candidates.map(
     (table) =>
       sql`select 1 from ${table} where ${eq(table.userId, owner.userId)} and ${inArray(table.lessonId, [...lessonIds])} and ${table.accountId} is distinct from ${owner.accountId}::uuid`,
+  )
+  checks.push(
+    sql`select 1 from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${eq(studioLessonBindings.userId, owner.userId)} and ${inArray(studioLessonBaselines.lessonId, [...lessonIds])} and ${studioLessonBindings.accountId} is distinct from ${owner.accountId}::uuid`,
   )
   const [row] = await tx.execute<{ invalid: boolean }>(
     sql`select exists (${sql.join(checks, sql` union all `)}) as invalid`,
