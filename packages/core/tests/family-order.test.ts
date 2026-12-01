@@ -4,6 +4,8 @@ import type { z } from 'zod'
 import {
   addCalendarMonths,
   applyCreditToQuote,
+  BenefitDeliveryError,
+  benefitDelivery,
   ComponentFulfillmentCommandSchema,
   componentPeriod,
   FundingAllocationSchema,
@@ -320,5 +322,71 @@ describe('P1-05: pedido com componentes independentes', () => {
       ComponentFulfillmentCommandSchema.safeParse({ ...command, parentComponent: monthlyPlan })
         .success,
     ).toBe(true)
+  })
+
+  test('entrega congelada vem dos benefícios cotados; o que depende de outra etapa é recusado', () => {
+    const none = {
+      familyProfileCapacity: 0,
+      libraryProfileCapacity: 0,
+      additionalProfileCapacity: 0,
+      journey: false,
+      globalCommunity: false,
+      freeTools: false,
+      game: false,
+      library: null,
+      includesNewLibraryPublications: false,
+    } as const
+    const plan = { ...none, familyProfileCapacity: 2, journey: true, freeTools: true, game: true }
+    expect(
+      benefitDelivery({ benefits: plan, quantity: 1, libraryId: null, parentComponentId: null }),
+    ).toEqual({
+      kind: 'resource_access',
+      resources: [
+        { kind: 'journey', audience: 'kids' },
+        { kind: 'free_tool', tool: 'studio' },
+        { kind: 'free_tool', tool: 'pinta' },
+        { kind: 'free_tool', tool: 'molda' },
+        { kind: 'free_tool', tool: 'pensa' },
+        { kind: 'arquipelago', worldRef: 'vagalume' },
+      ],
+      actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
+      profileCapacity: 2,
+    })
+    const library = {
+      ...none,
+      libraryProfileCapacity: 2,
+      library: 'school',
+      includesNewLibraryPublications: true,
+    } as const
+    const libraryId = randomUUID()
+    expect(
+      benefitDelivery({ benefits: library, quantity: 2, libraryId, parentComponentId: null }),
+    ).toMatchObject({
+      resources: [{ kind: 'activity_library', libraryId, catalogAudience: 'family' }],
+      profileCapacity: 4,
+    })
+    expect(() =>
+      benefitDelivery({ benefits: library, quantity: 1, libraryId: null, parentComponentId: null }),
+    ).toThrow(BenefitDeliveryError)
+    const extra = { ...none, additionalProfileCapacity: 1 }
+    expect(() =>
+      benefitDelivery({ benefits: extra, quantity: 1, libraryId: null, parentComponentId: null }),
+    ).toThrow(BenefitDeliveryError)
+    expect(
+      benefitDelivery({
+        benefits: extra,
+        quantity: 2,
+        libraryId: null,
+        parentComponentId: monthlyPlan.id,
+      }),
+    ).toEqual({
+      kind: 'family_profile_extension',
+      parent: { kind: 'purchase_component', componentId: monthlyPlan.id },
+      additionalProfiles: 2,
+      allocation: { kind: 'pending_selection' },
+    })
+    expect(() =>
+      benefitDelivery({ benefits: none, quantity: 1, libraryId: null, parentComponentId: null }),
+    ).toThrow(BenefitDeliveryError)
   })
 })

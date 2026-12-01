@@ -684,3 +684,21 @@ RELEASED/BEFORE_TARGET_EXECUTION da sua geração. O worker existente seleciona 
 específico, inclusive prova histórica, e o helper revalida antes do CAS. Não selecionar
 rascunhos RESERVED/EXECUTING/UNKNOWN só porque providerId é null. O registro de encerramento
 é CONSUMER/system:plan-change-not-created, nunca observação EXTERNAL fictícia.
+
+## Aplicação mínima de crédito (P1-05, 01/12/2026)
+
+Guia: `docs/implantacao/fase-1/checkout-entrega.md`. Migration 0031: `credit_ledger_entries`
+(razão só de acréscimo: `issued`, `applied`, `reversed`) e `credit_applications` (única por
+consumer e `operationId`).
+
+- `DrizzleCreditApplicationRepository`: reservar com trava advisory por conta (saldo = emitido −
+  aplicado − reservado), aplicar e liberar, tudo idempotente por `operationId`.
+- `issue()` não tem rota: é a porta que a P1-06/P1-07 vão usar para emitir crédito. Hoje ninguém
+  tem crédito na staging.
+- Liberar uma aplicação já aplicada é recusado (o estorno em crédito é da P1-06/P1-07).
+- Rotas `GET /payments/credit-applications/balance`, `POST /payments/credit-applications`,
+  `POST .../:id/apply`, `POST .../:id/release`, só pelo Gateway para o consumer `funnel`. Erros:
+  saldo insuficiente 422, outro comando com a mesma operação 409, aplicação inexistente 404.
+- Nada aqui cria `payment.paid` nem cobrança de valor zero.
+- Prova: `tests/db/credit-applications.test.ts` (corrida pelo último saldo, retry, liberar depois de
+  aplicar).

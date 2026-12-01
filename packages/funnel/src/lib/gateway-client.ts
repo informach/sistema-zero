@@ -462,6 +462,35 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       )
     },
 
+    /** P1-05: POST genérico assinado (HMAC do consumer `funnel`) para as rotas do pedido V2. */
+    async postSigned(
+      path: string,
+      input: unknown,
+      idempotencyKey?: string,
+    ): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        {
+          method: 'POST',
+          headers: buildHeaders('POST', path, rawBody, idempotencyKey),
+          body: rawBody,
+        },
+        timeoutMs,
+      )
+    },
+
+    /** P1-05: reserva da cotação familiar no Catalog (HMAC do funil). */
+    async claimFamilyQuote(quoteId: string, input: unknown): Promise<GatewayResult> {
+      const path = `/catalog/internal/family-prices/quotes/${encodeURIComponent(quoteId)}/claim`
+      const rawBody = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        timeoutMs,
+      )
+    },
+
     /**
      * POST /members/webhooks/grant (gateway → @sistemazero/members). Concede o
      * acesso (matrícula) ao comprador. Assina HMAC de borda (consumer `funnel`); o

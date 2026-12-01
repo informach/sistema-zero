@@ -95,6 +95,33 @@ Mudanças compartilhadas, cada uma em commit pequeno e separado:
 - Observação: o CI de tipos de `e194579ad` falhou em `tests/guardian-coverage-deadline.test.ts` e
   `tests/db/access-rights-p103.test.ts:870` (revisão da P1-03 pela frente principal); esta
   frente não alterou esses arquivos.
+- **Atualização depois da direção vigente (01/12, tarde):** checkout avançado para `cc95be349`
+  sem conflito. Assumida a migration **Funnel `0026_silky_doctor_strange`** (6 tabelas novas do
+  pedido V2; nenhuma tabela existente muda), gerada pelo drizzle-kit com a `0025` como última.
+  Nenhuma outra migration além da Payments `0031` já publicada.
+- **Arquivos de teste compartilhados do Members (aditivo):** `tests/db/access-rights-database.ts`
+  passa a devolver também a `url` do banco novo (nenhum chamador existente muda) e o script novo
+  `tests/support/serve-members-for-p105.ts` sobe o Members completo para o probe da P1-05. Nada em
+  `composition-root.ts`, `server.ts`, `access-rights` ou Auth depois do merge `1828706d6`.
+- A P1-05 não fabrica D1–D4: família de quem compra, escolha de perfis e cobertura ficam em portas
+  que recusam com 503 e o nome da dependência até a P1-02 publicar o contrato.
+
+### Registro da frente P1-02 (sessão Claude Code ex-P1-10, 01/12/2026)
+
+Base `3e4aac46` (fast-forward, sem mudanças locais). Ordem do repasse: reviews021/001 e
+consumidores nativos → admissão/D4 → D1–D3 → autoridade administrativa (reviews039/002) →
+remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvolvimento paralelo.
+
+- **Áreas compartilhadas assumidas, em commits pequenos por bloco:** Members
+  `composition-root.ts`/`server.ts` (consumidores de aprendizagem, sem tocar `commerce.composition.ts`),
+  `learning.routes.ts`/`members.routes.ts` e BFF `member-shell`; Auth `composition-root.ts`/`server.ts`;
+  Gateway `family-identity-routes.ts` (factory própria da identidade familiar).
+- **Contrato com a P1-05:** D1/D2/D4 entram como produtores Auth + portas Members reais; a troca das
+  portas 503 da P1-05 pelos produtores será um commit pequeno e separado, sem alterar o fluxo comercial.
+- **Migrations:** próximas Auth `0048+`, Members `0201+` e Hub (próxima livre) são desta frente
+  enquanto nenhum outro registro aparecer aqui. Sempre `db:generate` sobre a staging atual; cada número
+  efetivamente gerado será anotado nesta seção antes do push.
+- Passos no staging real (SHA implantado, backfill, sessão real) vão em roteiro para a coordenação.
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 
