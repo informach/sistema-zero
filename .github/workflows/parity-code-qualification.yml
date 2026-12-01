@@ -12,7 +12,7 @@
     "contents": "read"
   },
   "jobs": {
-    "contracts": {
+    "types": {
       "runs-on": "ubuntu-24.04",
       "timeout-minutes": 30,
       "steps": [
@@ -43,35 +43,23 @@
           }
         },
         {
+          "name": "Aplicar tipo amplo do fixture que testa UUID inválido",
+          "run": "git apply ../operator/ops/parity-qualification/invalid-family.patch",
+          "working-directory": "code"
+        },
+        {
           "run": "bun install --frozen-lockfile",
           "working-directory": "code"
         },
         {
-          "name": "Diagnóstico de estilo e delta seguro",
-          "run": "git add -A\nnode ../operator/ops/parity-qualification/format-parity.mjs",
+          "name": "Tipos e recusa do identificador inválido na interface",
+          "run": "bun run --cwd packages/member-shell typecheck\nbun --no-env-file test packages/member-shell/tests/family-profile-creation-route.test.ts",
           "working-directory": "code"
-        },
-        {
-          "name": "Contratos Core e controladores",
-          "run": "bun --no-env-file test packages/core/src/learning packages/core/src/creations packages/core/src/morada scripts/ci scripts/release",
-          "working-directory": "code"
-        },
-        {
-          "name": "Estilo completo",
-          "if": "always()",
-          "run": "bun x --no-install biome ci . --diagnostic-level=error --max-diagnostics=100",
-          "working-directory": "code"
-        },
-        {
-          "if": "always()",
-          "uses": "actions/upload-artifact@v4",
-          "with": {
-            "name": "staging-postmerge-${{ github.run_id }}",
-            "path": "members-postmerge.log\nshell-postmerge.log\nparity-formatting.patch\nparity-style-initial.json",
-            "retention-days": 14
-          }
         }
-      ]
+      ],
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=8192"
+      }
     }
   }
 }
