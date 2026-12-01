@@ -26,7 +26,7 @@
         {
           "uses": "actions/checkout@v5",
           "with": {
-            "ref": "73dc022a4e9e226ecc2d7cf411a4aa42aeafdc30",
+            "ref": "f2639feb672f463da84c50b157d1b93fb64d50e1",
             "path": "code"
           }
         },
@@ -78,7 +78,7 @@
         {
           "uses": "actions/checkout@v5",
           "with": {
-            "ref": "73dc022a4e9e226ecc2d7cf411a4aa42aeafdc30",
+            "ref": "f2639feb672f463da84c50b157d1b93fb64d50e1",
             "path": "code"
           }
         },
@@ -118,6 +118,12 @@
           "name": "Members completo com os serviços reais e fakes sem env",
           "if": "always()",
           "run": "set +e\nbun --no-env-file test --cwd packages/members > members-tests.log 2>&1\nstatus=$?\ntail -n 65 members-tests.log\nexit \"$status\"",
+          "working-directory": "code"
+        },
+        {
+          "name": "Member-shell completo: contratos parentais e aula nativa",
+          "if": "always()",
+          "run": "set +e\nbun --no-env-file test --cwd packages/member-shell > ../shell-tests.log 2>&1\nstatus=$?\ntail -n 50 ../shell-tests.log\nexit \"$status\"",
           "working-directory": "code"
         },
         {

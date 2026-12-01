@@ -1,223 +1,76 @@
-diff --git a/packages/community-kids/e2e-art-slots/fixtures/serve.ts b/packages/community-kids/e2e-art-slots/fixtures/serve.ts
-index 0214a4d00..9d1fc780d 100644
---- a/packages/community-kids/e2e-art-slots/fixtures/serve.ts
-+++ b/packages/community-kids/e2e-art-slots/fixtures/serve.ts
-@@ -230,7 +230,6 @@ const authoringApp: MembersApp = {
-   },
+diff --git a/packages/members/tests/db/access-rights-p103.test.ts b/packages/members/tests/db/access-rights-p103.test.ts
+index 202e80b69..29b8f7cb0 100644
+--- a/packages/members/tests/db/access-rights-p103.test.ts
++++ b/packages/members/tests/db/access-rights-p103.test.ts
+@@ -866,12 +866,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
+     const profileId = randomUUID(),
+       source = profileSource(profileId, 'purchase', [studio], T1)
+     await rights.applySource(source, T0)
++    const grant = source.grants[0]
++    if (!grant) throw new Error('Concessão obrigatória para a prova do CHECK de trabalho')
+     for (const work of [{}, null, { kind: 'unknown' }]) {
+       const denied = await failure(database.connection.sql`
+         insert into members.access_work_starts
+           (id,profile_id,work,licensed_resource,source_kind,source_id,first_grant_id,started_at,allowed_actions,created_at)
+         values (${randomUUID()},${profileId},${JSON.stringify(work)}::jsonb,${JSON.stringify(studio)}::jsonb,
+-          ${source.source.kind},${source.source.id},${source.grants[0]?.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
++          ${source.source.kind},${source.source.id},${grant.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
+       `)
+       expect(denied).toContain('access_work_starts_work_check')
+     }
+diff --git a/packages/members/tests/guardian-coverage-deadline.test.ts b/packages/members/tests/guardian-coverage-deadline.test.ts
+index f6b47a2c9..12ff6c750 100644
+--- a/packages/members/tests/guardian-coverage-deadline.test.ts
++++ b/packages/members/tests/guardian-coverage-deadline.test.ts
+@@ -10,7 +10,7 @@ const start = Date.parse('2026-12-01T12:00:00.000Z')
+ function setup(delays: number[], ends: (number | null)[] = []) {
+   let now = start
+   const actor = { userId: randomUUID(), sessionId: randomUUID() },
+-    ids = delays.map(() => randomUUID()),
++    ids: string[] = delays.map(() => randomUUID()),
+     source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+     grant = (profileId: string): AccessGrant => ({
+       id: randomUUID(),
+@@ -50,14 +50,19 @@ function setup(delays: number[], ends: (number | null)[] = []) {
+       clock: () => new Date(now),
+       logger: createLogger({ level: 'error' }),
+     })
+-  return { actor, ids, service }
++  const profileIdAt = (index: number) => {
++    const id = ids[index]
++    if (!id) throw new Error(`Perfil de teste ausente no índice ${index}`)
++    return id
++  }
++  return { actor, ids, service, profileIdAt }
  }
  
--
- /**
-  * Prepara o curso de exemplo do helper com as aulas do extra (só os slugs e os blocos dele). O
-  * helper traz duas aulas; as que passam disso são cópias da última, nas posições seguintes.
-diff --git a/packages/community-kids/tests/molda-conformance.test.ts b/packages/community-kids/tests/molda-conformance.test.ts
-index 92ecc973c..a28433314 100644
---- a/packages/community-kids/tests/molda-conformance.test.ts
-+++ b/packages/community-kids/tests/molda-conformance.test.ts
-@@ -70,8 +70,12 @@ describe('a tool `molda` no members (fonte)', () => {
-       `ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-pinta';`,
-     )
-     const doMolda = read(`${MIGRATIONS}/0179_molda_block.sql`)
--    expect(doMolda).toContain(`ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-molda';`)
--    expect(doMolda).toContain(`ALTER TYPE "members"."lesson_block_kind" ADD VALUE IF NOT EXISTS 'molda';`)
-+    expect(doMolda).toContain(
-+      `ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-molda';`,
-+    )
-+    expect(doMolda).toContain(
-+      `ALTER TYPE "members"."lesson_block_kind" ADD VALUE IF NOT EXISTS 'molda';`,
-+    )
-     const files = readdirSync(join(ROOT, MIGRATIONS)).filter((f) => f.endsWith('.sql'))
-     const withMolda = files.filter((f) =>
-       read(`${MIGRATIONS}/${f}`).includes(
-diff --git a/packages/members/tests/access-rights-routes.test.ts b/packages/members/tests/access-rights-routes.test.ts
-index 4a763698f..57543171e 100644
---- a/packages/members/tests/access-rights-routes.test.ts
-+++ b/packages/members/tests/access-rights-routes.test.ts
-@@ -1,6 +1,6 @@
- import { describe, expect, test } from 'bun:test'
--import type { AccessDecision } from '@sistemazero/core/access-rights'
- import { randomUUID } from 'node:crypto'
-+import type { AccessDecision } from '@sistemazero/core/access-rights'
- import { createLogger } from '@sistemazero/core/logging'
- import { type AnyElysia, Elysia } from 'elysia'
- import type { AccessOperationsService } from '../src/application/access-rights/access-operations.service'
-@@ -275,8 +275,11 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
-       'x-auth-kids-session-id': randomUUID(),
-     }
-     expect(
--      (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers: parent }))
--        .status,
-+      (
-+        await call(app, `/members/parents/family-access?profileId=${profileId}`, {
-+          headers: parent,
-+        })
-+      ).status,
-     ).toBe(200)
-     for (const headers of [
-       { ...parent, 'x-auth-account-id': randomUUID() },
-@@ -285,7 +288,8 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
-       { ...parent, 'x-auth-kids-session-id': 'sem-sessao' },
-     ])
-       expect(
--        (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers })).status,
-+        (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers }))
-+          .status,
-       ).not.toBe(200)
-     expect(reads).toHaveLength(1)
-   })
-diff --git a/packages/members/tests/integration/art-slots-course.test.ts b/packages/members/tests/integration/art-slots-course.test.ts
-index d54470253..ca2383536 100644
---- a/packages/members/tests/integration/art-slots-course.test.ts
-+++ b/packages/members/tests/integration/art-slots-course.test.ts
-@@ -443,83 +443,3 @@ describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () =>
-     )
-   })
+ test('cobertura não revela concessões depois de vencer o prazo parental durante a leitura', async () => {
+   const f = setup([2000])
+   expect(
+     await f.service.coverage({ actor: f.actor, profileIds: f.ids, resource, action: 'read' }),
+-  ).toEqual({ profiles: [{ profileId: f.ids[0], state: 'unavailable' }] })
++  ).toEqual({ profiles: [{ profileId: f.profileIdAt(0), state: 'unavailable' }] })
  })
--
--describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () => {
--  const molda = (name: string) => ({
--    kind: 'molda',
--    start: { kind: 'empty' },
--    modelName: name,
--    artSlot: { name },
--  })
--  const modelo3d = (name: string) => ({
--    id: name,
--    name,
--    kind: 'model3d',
--    source: 'upload',
--    dataUrl: 'data:model/gltf-binary;base64,Z2xURg==',
--  })
--  const jogo3d = (artSlots: { name: string; mode: 'add' | 'replace' }[]) => ({
--    ...estudio(artSlots),
--    initialProject: {
--      ...estudio(artSlots).initialProject,
--      assets: [imagem('farol'), modelo3d('nave')],
--    },
--  })
--
--  test('o modelo numa aula e o jogo que o importa nos materiais na seguinte passam', async () => {
--    const { app } = buildApp()
--    const { aulas } = await curso(app)
--    expect((await publicar(app, aulas[0].id, molda('minha-nave'))).status).toBe(200)
--    expect(
--      (await publicar(app, aulas[1].id, jogo3d([{ name: 'minha-nave', mode: 'add' }]))).status,
--    ).toBe(200)
--  })
--
--  test('trocar uma imagem pelo modelo, colidir com um modelo do jogo ou vir depois → 409', async () => {
--    const { app } = buildApp()
--    const { aulas } = await curso(app)
--    await publicar(app, aulas[0].id, molda('minha-nave'))
--    expect(
--      await conflito(
--        await publicar(app, aulas[1].id, jogo3d([{ name: 'minha-nave', mode: 'replace' }])),
--      ),
--    ).toContain('Um modelo 3D entra nos materiais do jogo')
--
--    await publicar(app, aulas[0].id, molda('nave'))
--    expect(
--      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'nave', mode: 'add' }]))),
--    ).toContain('já tem um modelo 3D chamado "nave"')
--
--    await publicar(app, aulas[2].id, molda('foguete'))
--    expect(
--      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'foguete', mode: 'add' }]))),
--    ).toContain('O modelo 3D precisa vir antes do jogo')
--  })
--
--  test('em modo materiais a vaga colide com o material de qualquer tipo → 409', async () => {
--    // O member-shell procura o material pelo nome em todos os tipos e pula o tipo diferente:
--    // o modelo com o nome de uma imagem (ou o desenho com o de um modelo) sumiria calado.
--    const { app } = buildApp()
--    const { aulas } = await curso(app)
--    await publicar(app, aulas[0].id, molda('farol'))
--    const modeloContraImagem = await conflito(
--      await publicar(app, aulas[1].id, jogo3d([{ name: 'farol', mode: 'add' }])),
--    )
--    expect(modeloContraImagem).toContain('já tem uma imagem chamada "farol"')
--    expect(modeloContraImagem).not.toContain('trocar a imagem')
--
--    await publicar(app, aulas[0].id, pinta({ name: 'nave' }))
--    expect(
--      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'nave', mode: 'add' }]))),
--    ).toContain('já tem um modelo 3D chamado "nave"')
--  })
--
--  test('um desenho e um modelo não preenchem a mesma vaga', async () => {
--    const { app } = buildApp()
--    const { aulas } = await curso(app)
--    await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))
--    expect(await conflito(await publicar(app, aulas[1].id, molda('minha-chave')))).toContain(
--      '"Aula 1" e "Aula 2"',
--    )
--  })
--})
-diff --git a/packages/members/tests/integration/meu-jeito-import.test.ts b/packages/members/tests/integration/meu-jeito-import.test.ts
-index cf48bec94..45c4a71ba 100644
---- a/packages/members/tests/integration/meu-jeito-import.test.ts
-+++ b/packages/members/tests/integration/meu-jeito-import.test.ts
-@@ -25,7 +25,10 @@ import {
-   type LearningManifest,
-   manifestoParaDestino,
- } from '@sistemazero/core/learning'
-+import { z } from 'zod'
-+import { importedLearningId } from '../../src/domain/learning/learning-import'
- import { changeDraft, publishDraft, readDraft } from '../draft-authoring-helpers'
-+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
- import { buildApp, seedSampleCourse } from '../helpers'
  
- const aulaSlug = (n: number) => `aula-${String(n).padStart(2, '0')}`
-@@ -112,7 +115,8 @@ function legado(n: number, novo: LearningManifest): unknown {
- for (const audience of ['kids', 'adult'] as const)
-   describe(`O Jogo do Meu Jeito ${audience}: as oito aulas pela importação`, () => {
-     test('importa, publica em ordem (a 6 antes da 3 é recusada), reimporta e retira o antigo', async () => {
--      const env = buildApp({ requireAdmin: true })
-+      const models = createPintaModelAuthoringFixture()
-+      const env = buildApp({ requireAdmin: true, pintaLessonModelSource: models.source })
-       const slug = `o-jogo-do-meu-jeito${audience === 'adult' ? '-adulto' : ''}`
-       const course = seedSampleCourse(env.courses, slug, 'published', audience)
-       // O seed reserva duas aulas; as outras seis são criadas no mesmo módulo, como no Admin.
-@@ -151,6 +155,42 @@ for (const audience of ['kids', 'adult'] as const)
-           }),
-         )
-       async function importar(n: number, document: unknown) {
-+        if (isLearningManifest(document)) {
-+          const targetResponse = await request(n, 'import-preview', { document, mode: 'preserve' })
-+          expect(targetResponse.status).toBe(200)
-+          const targets = z
-+            .object({
-+              sections: z.array(
-+                z.object({
-+                  id: z.string(),
-+                  workspaceBlockId: z.string().nullable(),
-+                }),
-+              ),
-+            })
-+            .parse(await targetResponse.json())
-+          for (const block of document.blocks) {
-+            if (!('content' in block) || block.content.kind !== 'pinta' || block.content.gallery)
-+              continue
-+            const workspace = document.sections.find(
-+              (section) => section.workspaceKey === block.key,
-+            )
-+            const sectionId = workspace
-+              ? importedLearningId(lessonOf(n), 'section', workspace.key)
-+              : null
-+            const blockId = targets.sections.find(
-+              (section) => section.id === sectionId,
-+            )?.workspaceBlockId
-+            if (!blockId) throw new Error('A prévia precisa informar o ID preservado da oficina.')
-+            const attached = await models.publish(
-+              env.app,
-+              lessonOf(n),
-+              { content: block.content, draftOnly: true },
-+              {},
-+              blockId,
-+            )
-+            expect(attached.status, await attached.clone().text()).toBe(200)
-+          }
-+        }
-         const preview = await request(n, 'import-preview', { document, mode: 'preserve' })
-         const proposal = (await preview.json()) as { fingerprint: string }
-         expect(preview.status, `${aulaSlug(n)}: ${JSON.stringify(proposal)}`).toBe(200)
+ test('fim do lote revalida os prazos dos perfis anteriores sem apagar a resposta atual válida', async () => {
+@@ -68,9 +73,9 @@ test('fim do lote revalida os prazos dos perfis anteriores sem apagar a resposta
+     resource,
+     action: 'read',
+   })
+-  expect(result.profiles[0]).toEqual({ profileId: f.ids[0], state: 'unavailable' })
++  expect(result.profiles[0]).toEqual({ profileId: f.profileIdAt(0), state: 'unavailable' })
+   expect(result.profiles[1]).toMatchObject({
+-    profileId: f.ids[1],
++    profileId: f.profileIdAt(1),
+     state: 'covered',
+     validUntil: new Date(start + 3500).toISOString(),
+   })
+@@ -98,6 +103,6 @@ test('fim do lote também recusa a licença que venceu antes da autorização pa
+     resource,
+     action: 'read',
+   })
+-  expect(result.profiles[0]).toEqual({ profileId: f.ids[0], state: 'unavailable' })
+-  expect(result.profiles[1]).toMatchObject({ profileId: f.ids[1], state: 'covered' })
++  expect(result.profiles[0]).toEqual({ profileId: f.profileIdAt(0), state: 'unavailable' })
++  expect(result.profiles[1]).toMatchObject({ profileId: f.profileIdAt(1), state: 'covered' })
+ })
