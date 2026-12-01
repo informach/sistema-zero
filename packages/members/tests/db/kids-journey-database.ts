@@ -57,8 +57,17 @@ export function optInKidsJourneyDatabase(variable: string): string | undefined {
 }
 
 /** Additive real migration history, one transaction per historical enum boundary. No reset/drop. */
-export async function openKidsJourneyTestDatabase(raw: string) {
+export async function openKidsJourneyTestDatabase(raw: string, throughMigrationIndex?: number) {
   const target = kidsJourneyTestTarget(raw)
+  const migrations = readMigrationFiles({
+    migrationsFolder: fileURLToPath(
+      new URL('../../src/infrastructure/persistence/drizzle/migrations', import.meta.url),
+    ),
+  })
+  const boundary = throughMigrationIndex ?? migrations.length - 1
+  if (!Number.isInteger(boundary) || boundary < 0 || boundary >= migrations.length)
+    throw new Error('Invalid test migration boundary')
+  const requested = migrations.slice(0, boundary + 1)
   const name = target.pathname.slice(1)
   const adminTarget = new URL(target)
   adminTarget.pathname = '/postgres'
@@ -83,11 +92,12 @@ export async function openKidsJourneyTestDatabase(raw: string) {
       { hash: string; created_at: string }[]
     >`select hash, created_at from drizzle.members_migrations`
     const byTime = new Map(applied.map((row) => [Number(row.created_at), row.hash]))
-    for (const migration of readMigrationFiles({
-      migrationsFolder: fileURLToPath(
-        new URL('../../src/infrastructure/persistence/drizzle/migrations', import.meta.url),
-      ),
-    })) {
+    if (throughMigrationIndex !== undefined) {
+      const requestedTimes = new Set(requested.map((migration) => migration.folderMillis))
+      if (applied.some((row) => !requestedTimes.has(Number(row.created_at))))
+        throw new Error('Test database already exceeds the requested migration boundary')
+    }
+    for (const migration of requested) {
       if (byTime.has(migration.folderMillis)) {
         if (byTime.get(migration.folderMillis) !== migration.hash)
           throw new Error('Kids journey test migration history diverged')

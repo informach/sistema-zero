@@ -1511,6 +1511,8 @@ export const certificatesIssued = members.table(
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
+    // Null is unclassified historical issuance, never an inferred adult/child namespace.
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
     courseId: uuid('course_id').notNull(),
     courseRef: text('course_ref').notNull(),
     serial: text('serial').notNull(),
@@ -1527,6 +1529,10 @@ export const certificatesIssued = members.table(
   (t) => [
     uniqueIndex('certificates_issued_user_course_uq').on(t.userId, t.courseId),
     uniqueIndex('certificates_issued_serial_uq').on(t.serial),
+    check(
+      'certificates_issued_subject_kind_check',
+      sql`${t.subjectKind} is null or ${t.subjectKind} in ('adult_account','learner_profile')`,
+    ),
     check(
       'certificates_issued_workload_hours_check',
       sql`${t.workloadHours} is null or ${t.workloadHours} between 1 and 200`,

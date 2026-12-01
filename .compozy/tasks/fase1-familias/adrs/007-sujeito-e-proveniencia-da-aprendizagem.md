@@ -98,3 +98,26 @@ separados. Renovação na mesma requisição não pode mudar a custódia silenci
 FamíliaSQL46/173 confirma B com outra família financeira; Core13/17,
 transporte/requisição58/112 e SQL nativo28/111 passaram. Consumidor só depois de
 confirmar o produtor com esse contrato efetivamente implantado.
+
+
+## Certificados existentes e tipo do sujeito
+
+Certificados já emitidos possuem UUID público, serial e snapshots próprios. O
+preflight somente leitura de01/12/2026 encontrou18 em produção e15 em staging.
+Não serão substituídos nem classificados por igualdade de IDs ou catálogo atual.
+0189 adiciona subject_kind nullable com CHECK; não altera índices, conteúdo dos
+certificados, validação pública ou identidade dos seus emissores. NULL registra
+classificação histórica pendente. Não há backfill implícito em GET ou INSERT.
+
+Emissão nativa grava tipo e proveniência Auth na mesma transação do certificado,
+com lifecycle e prazo até o fim. Consulta própria valida o tipo gravado, sem
+reinterpretar o certificado depois de alterar/excluir o curso. O índice físico
+(userId,courseId) existente permanece: se o slot pertence a outro namespace, a
+operação é recusada e não transfere o certificado. Cursos distintos conservam
+certificados independentes mesmo quando adulto/criança compartilham UUID.
+
+A aplicação continua responsável por identidade confirmada e elegibilidade; a
+porta preparada não é uma autorização de emissão pública. Os leitores públicos
+preservam os certificados não classificados. Cutover e posterior NOTNULL exigem
+qualificar o histórico e retirar todos os escritores legados em cada ambiente.
+Nenhum apply de produção ou classificação operacional ocorreu neste recorte.

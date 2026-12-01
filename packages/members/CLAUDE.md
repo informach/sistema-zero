@@ -1,6 +1,26 @@
 # CLAUDE.md — @sistemazero/members
 
 
+## P1-02: certificados por sujeito (01/12/2026, preparados)
+
+LearningCertificateRepository exige contexto Auth; DTO sem userId/accountId.
+0189_harsh_peter_quill CLI adiciona subject_kind nullable+CHECK, sem índices ou
+backfill. NULL é histórico não classificado; não inferir por UUID/catálogo. Nova
+emissão grava kind/origem e snapshots do curso travado, prazo até pósSQL. Mantém
+único físico(user,course): slot de outro namespace é recusado, nunca adotado.
+Consulta de certificado próprio é histórica e conserva snapshot após alterar ou
+excluir curso; não autoriza executar conteúdo. certificate-store compartilha
+leitura/escrita com legado; QR/serial/carga e23505 de serial preservados. Sem DI.
+SQL66/313, upgrade188→189 populado1/6, legado3/12, unit/HTTP44/176; duas revisões
+independentes limpas. Preflight04:34Z produção18/staging15; campo ausente, índices
+originais. Não classificar registros reais automaticamente. Retirar todos writers
+antigos e qualificar histórico antes de NOTNULL/cutover. Após ativação, não voltar
+a emissor que grava proveniência pelo autorizador. Journal produção ainda exige
+reconciliação P1-20; não confundir prova de DDL com ensaio dessa reconciliação.
+Guia certificados-por-sujeito.md. Elegibilidade/nome confirmado/licença,021001 e
+restanteP102 continuam abertos.
+
+
 ## P1-02: entregas e cópias de galeria por sujeito (01/12/2026, preparadas)
 
 LearningSubmissionRepository exige contexto+aula/bloco/revisão/nonce, sem DI.

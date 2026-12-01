@@ -3,6 +3,36 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa. Certificados por sujeito qualificados, ainda sem DI.**
+LearningCertificateRepository exige contexto Auth; nova emissão grava kind e
+proveniência, snapshots de curso sob lock e clock do wrapper. DTO nativo não
+expõe userId/accountId. Próprio certificado histórico permanece após mudar ou
+excluir curso; QR/serial público e fallback de carga de legado preservados.
+0189_harsh_peter_quill gerada por bun run db:generate: só subject_kind nullable
++CHECK, sem índice/backfill. NULL significa classificação pendente, nunca inferir
+pelo catálogo ou igualdade de UUID. Slot físico user/course não é reatribuído a
+outro namespace. Serial23505 propagado; elegibilidade/nome confirmado/licença são
+da application, ainda não convertida. Writer antigo a retirar antes de NOTNULL.
+SQL66/313, upgrade188→189 com certificado prévio1/6, carga antiga3/12,
+unit/HTTP44/176. Duas revisões independentes limpas; sem023. Harness de teste
+agora permite boundary opcional validada e rejeita DB adiantado; padrão completo
+preservado. Sem mudanças manuais em SQL/snapshot/journal gerados.
+Preflight READONLY04:34UTC: produção18/staging15, subject_kind ausente, índices
+originais; artifact certificate-subject-migration-preflight.json. Não é remoção
+adulta nem migração operacional dos18. Gate de journal produção P1-20 permanece.
+Próximo: publicar só este delta de certificado+189/testes/docs; preferências e
+Gateway LOCAL ficam fora. Depois continuar pipeline, rascunhos/appearance,
+reporting/threads/cohort/jobs/Hub, V2 e UX.021001 ainda aberto;01 única fechada.
+
+773176f41 publicado: tipos14 GitHub46575558534 eSQL7 46575558517 SUCCESS.
+SSH46575558395 primeiro falhou baixando CLI oficial (618 jwt:expired), antes de
+conectar; rerun apenas desse diagnóstico readonly concluiu SUCCESS(attempt2).
+Nenhuma mudança de credencial/configuração ou cancelamento/deploy paralelo.
+Globala75246566274583 segue em typecheck todos pacotes desde04:16:32Z;
+773global46575558393pending. Staging real ainda8ad, produção d726; novo produtor
+Auth com verifiedActor não confirmado em runtime. Nenhum novo cutover liberado.
+
+
 **P1-02 ativa. Recorte qualificado: entregas e intenções de galeria por sujeito,
 SEM DI.** Novas LearningSubmissionRepository/Drizzle e LearningGalleryCopyRepository/
 Drizzle. Evidência usa nonce+metadados; replay conserva projeto atual e backup,

@@ -163,6 +163,17 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "learning_certificate_subject_persistence_prepared",
+          "sql": "66pass/0fail/313asserts",
+          "populatedUpgrade": "1pass/0fail/6asserts, official188 to189; original snapshot and serial unchanged; null namespace and CHECK23514 verified",
+          "legacyWorkloadSql": "3pass/0fail/12asserts",
+          "domainAndHttp": "44pass/0fail/176asserts",
+          "migration": "0189_harsh_peter_quill, official CLI; nullable subject_kind plus CHECK only, no index change, no backfill",
+          "readonlyPreflight": "docs/implantacao/fase-1/evidencias/p1-02/certificate-subject-migration-preflight.json; production18 and staging15, no subject_kind; UUID equality not classification",
+          "review": "Two independent read-only reviews clean; no empty023. Scope/eligibility/name confirmation/DI and legacy classification remain open.",
+          "scope": "Native certificate storage requires Auth context and immutable namespace/provenance. New issuance derives course snapshots and clock; no new payer IDs. Historical own certificate remains readable after catalogue changes/deletion; public QR/serial readers preserved. Old NULL facts require qualified classification without implicit adoption. Existing physical user/course uniqueness remains; incompatible namespace slot is refused. Serial23505 preserved for issuer retry. No production mutation or native DI. Production journal reconciliation gate remains mandatory."
+        },
+        {
           "kind": "learning_submission_and_gallery_intent_by_subject_prepared",
           "sql": "58pass/0fail/269asserts",
           "legacyGallerySql": "8pass/0fail/41asserts",

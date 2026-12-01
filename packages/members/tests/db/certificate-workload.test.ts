@@ -30,6 +30,7 @@ describe.skipIf(!url)('carga horária do certificado (Postgres)', () => {
     await addColumnsWithDefaults(conn, 'certificates_issued', [
       'user_id uuid',
       'account_id uuid',
+      'subject_kind text',
       'course_id uuid',
       'course_ref text',
       'serial text',

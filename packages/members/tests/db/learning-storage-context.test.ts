@@ -12,6 +12,7 @@ import {
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
+import { generateSerial } from '../../src/domain/certificate/certificate'
 import { LessonNotFoundError, QuizBlockNotFoundError } from '../../src/domain/course/course.errors'
 import type { LessonBlockContent, SubmissionBlockKind } from '../../src/domain/course/lesson-block'
 import { gradeQuizAttempt, QUIZ_RETRY_COOLDOWN_MS } from '../../src/domain/course/quiz'
@@ -22,12 +23,15 @@ import {
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
+import type { IssueLearningCertificate } from '../../src/domain/ports/learning-certificate-repository.port'
 import type { SaveLearningQuizAttempt } from '../../src/domain/ports/learning-quiz-attempt-repository.port'
 import type { SaveLearningSectionProgress } from '../../src/domain/ports/learning-section-progress-repository.port'
 import type { SaveLearningSubmission } from '../../src/domain/ports/learning-submission-repository.port'
+import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLearningActivityRepository } from '../../src/infrastructure/persistence/drizzle/learning-activity.repository'
+import { DrizzleLearningCertificateRepository } from '../../src/infrastructure/persistence/drizzle/learning-certificate.repository'
 import { DrizzleLearningGalleryCopyRepository } from '../../src/infrastructure/persistence/drizzle/learning-gallery-copy.repository'
 import { DrizzleLearningLessonStateRepository } from '../../src/infrastructure/persistence/drizzle/learning-lesson-state.repository'
 import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
@@ -40,6 +44,7 @@ import {
   accessGrants,
   accountDeletionFences,
   canonicalLearnerProfiles,
+  certificatesIssued,
   courses,
   galleryCopyAttempts,
   learningAttempts,
@@ -1515,6 +1520,301 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .where(eq(galleryCopyAttempts.generation, generation)),
     ).toHaveLength(0)
   })
+
+  async function certificateFixture(audience: 'kids' | 'adult' = 'kids') {
+    const fixture = await sectionFixture(audience)
+    await current()
+      .db.update(courses)
+      .set({ workloadHours: 12 })
+      .where(eq(courses.id, fixture.courseId))
+    function command(): IssueLearningCertificate {
+      return {
+        id: randomUUID(),
+        serial: generateSerial(clock()),
+        courseId: fixture.courseId,
+        studentName: 'Pessoa de teste',
+        completedAt: clock(),
+      }
+    }
+    return { ...fixture, command }
+  }
+
+  test('certificado usa origem Auth, preserva validação pública e snapshots depois de mudar catálogo ou guardião', async () => {
+    const c = child(),
+      fixture = await certificateFixture(),
+      repo = new DrizzleLearningCertificateRepository(current().db, clock),
+      publicCertificates = new DrizzleCertificateRepository(current().db),
+      command = fixture.command()
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    const receipts = await Promise.all([
+      repo.issue(c.scope, command),
+      repo.issue(withAnotherAuthorizer(c.scope), fixture.command()),
+    ])
+    expect(receipts[0]).toEqual(receipts[1])
+    const record = receipts[0]
+    if (!record) throw new Error('Certificado ausente.')
+    expect(record).toMatchObject({ workloadHours: 12, studentName: 'Pessoa de teste' })
+    expect(record).not.toHaveProperty('userId')
+    expect(record).not.toHaveProperty('accountId')
+    expect(await publicCertificates.findById(record.id)).toMatchObject({
+      id: record.id,
+      accountId: c.creator,
+      userId: c.profileId,
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(certificatesIssued)
+        .where(eq(certificatesIssued.userId, c.profileId)),
+    ).toHaveLength(1)
+    await current()
+      .db.update(courses)
+      .set({ title: 'Outro título', workloadHours: 24 })
+      .where(eq(courses.id, fixture.courseId))
+    expect(await repo.find(withAnotherAuthorizer(c.scope), fixture.courseId)).toEqual(record)
+    await current().db.delete(courses).where(eq(courses.id, fixture.courseId))
+    expect(await repo.find(c.scope, fixture.courseId)).toEqual(record)
+    expect(await repo.issue(c.scope, { ...fixture.command(), studentName: '' })).toEqual(record)
+    await publicCertificates.revoke(record.id, clock())
+    expect(await repo.find(c.scope, fixture.courseId)).toMatchObject({ revokedAt: clock() })
+  })
+
+  test.each([
+    false,
+    true,
+  ])('certificado antigo sem tipo não é classificado pela igualdade de UUIDs, mesmaID=%s', async (shared) => {
+    const c = child(shared),
+      fixture = await certificateFixture(),
+      repo = new DrizzleLearningCertificateRepository(current().db, clock),
+      legacy = new DrizzleCertificateRepository(current().db),
+      command = fixture.command()
+    const old = await legacy.insertIfAbsent({
+      ...command,
+      userId: c.profileId,
+      accountId: c.creator,
+      courseRef: 'snapshot',
+      courseTitle: 'Certificado anterior',
+      issuedAt: clock(),
+      revokedAt: null,
+      workloadHours: null,
+    })
+    expect(await rejected(() => repo.find(c.scope, fixture.courseId))).toBeInstanceOf(
+      LearningSubjectClassificationRequiredError,
+    )
+    expect(await rejected(() => repo.issue(c.scope, command))).toBeInstanceOf(
+      LearningSubjectClassificationRequiredError,
+    )
+    expect(await legacy.findById(old.id)).toMatchObject({
+      id: old.id,
+      serial: old.serial,
+      courseTitle: 'Certificado anterior',
+      workloadHours: 12,
+    })
+    expect(
+      await current()
+        .db.select({ kind: certificatesIssued.subjectKind })
+        .from(certificatesIssued)
+        .where(eq(certificatesIssued.id, old.id)),
+    ).toEqual([{ kind: null }])
+  })
+
+  test('certificados adulto e infantil de UUID igual são independentes e o catálogo não transfere o certificado anterior', async () => {
+    const c = child(true),
+      childCourse = await certificateFixture(),
+      adultCourse = await certificateFixture('adult'),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      repo = new DrizzleLearningCertificateRepository(current().db, clock)
+    const childCertificate = await repo.issue(c.scope, childCourse.command()),
+      adultCertificate = await repo.issue(adult, adultCourse.command())
+    expect(childCertificate.id).not.toBe(adultCertificate.id)
+    expect(await repo.find(c.scope, childCourse.courseId)).toEqual(childCertificate)
+    expect(await repo.find(adult, adultCourse.courseId)).toEqual(adultCertificate)
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult' })
+      .where(eq(courses.id, childCourse.courseId))
+    expect(await repo.find(c.scope, childCourse.courseId)).toEqual(childCertificate)
+    expect(await rejected(() => repo.find(adult, childCourse.courseId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(await rejected(() => repo.issue(adult, childCourse.command()))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, c.profileId))
+    expect(await rejected(() => repo.find(c.scope, childCourse.courseId))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+    expect(await rejected(() => repo.issue(c.scope, childCourse.command()))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+    expect(await repo.find(adult, adultCourse.courseId)).toEqual(adultCertificate)
+  })
+
+  test('certificado recusa origem divergente, emissão em outro namespace e datas inválidas', async () => {
+    const c = child(),
+      fixture = await certificateFixture(),
+      other = await certificateFixture('adult'),
+      repo = new DrizzleLearningCertificateRepository(current().db, clock)
+    expect(await rejected(() => repo.issue(c.scope, other.command()))).toBeInstanceOf(
+      ForbiddenError,
+    )
+    expect(
+      await rejected(() =>
+        repo.issue(c.scope, { ...fixture.command(), completedAt: new Date(base + 1) }),
+      ),
+    ).toHaveProperty('code', 'VALIDATION_ERROR')
+    expect(
+      await rejected(() => repo.issue(c.scope, { ...fixture.command(), studentName: '' })),
+    ).toHaveProperty('code', 'VALIDATION_ERROR')
+    const issued = await repo.issue(c.scope, fixture.command())
+    await current()
+      .db.update(certificatesIssued)
+      .set({ accountId: randomUUID() })
+      .where(eq(certificatesIssued.id, issued.id))
+    expect(await rejected(() => repo.find(c.scope, fixture.courseId))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(await rejected(() => repo.issue(c.scope, fixture.command()))).toBeInstanceOf(
+      LearningConflictError,
+    )
+  })
+
+  test('colisão do serial continua propagando23505 para a política de repetição do emissor', async () => {
+    const fixture = await certificateFixture(),
+      first = child(),
+      second = child(),
+      repo = new DrizzleLearningCertificateRepository(current().db, clock),
+      command = fixture.command()
+    await repo.issue(first.scope, command)
+    const error = await rejected(() =>
+      repo.issue(second.scope, { ...fixture.command(), serial: command.serial }),
+    )
+    expect(error).toHaveProperty('cause.code', '23505')
+    expect(
+      await current()
+        .db.select()
+        .from(certificatesIssued)
+        .where(eq(certificatesIssued.userId, second.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, second.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('prazo vencido durante emissão desfaz certificado tipado e materialização', async () => {
+    const c = child(),
+      fixture = await certificateFixture(),
+      command = fixture.command(),
+      lock = 'storage-test:certificate-insert',
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleLearningCertificateRepository(current().db, () => new Date(time))
+    await current().db.execute(
+      sql`create function members.test_block_certificate() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:certificate-insert',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_certificate before insert on members.certificates_issued for each row execute function members.test_block_certificate()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${lock},0))`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => repo.issue(c.scope, command))
+    try {
+      await waitForWrite()
+      time = base + 2001
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_certificate on members.certificates_issued`,
+      )
+      await current().db.execute(sql`drop function members.test_block_certificate()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(certificatesIssued)
+        .where(eq(certificatesIssued.id, command.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('migração189 preserva certificado anterior e deixa classificação pendente sem mudar snapshot ou serial', async () => {
+    const authority = admin
+    if (!authority || !target) throw new Error('Banco local ausente.')
+    const migrationName = `kids_journey_cert_migration_${randomUUID().replaceAll('-', '')}`,
+      url = new URL(target),
+      c = child(),
+      id = randomUUID(),
+      courseId = randomUUID(),
+      serial = generateSerial(clock())
+    if (!/^kids_journey_cert_migration_[0-9a-f]{32}$/.test(migrationName))
+      throw new Error('Nome inválido.')
+    url.pathname = `/${migrationName}`
+    let upgrade: DbConnection | null = null,
+      owned = false
+    try {
+      await authority.unsafe(`create database "${migrationName}"`)
+      owned = true
+      upgrade = await openKidsJourneyTestDatabase(url.toString(), 188)
+      expect(
+        await upgrade.sql`select column_name from information_schema.columns where table_schema='members' and table_name='certificates_issued' and column_name='subject_kind'`,
+      ).toHaveLength(0)
+      await upgrade.sql`insert into members.certificates_issued
+        (id,user_id,account_id,course_id,course_ref,serial,student_name,course_title,completed_at,issued_at,workload_hours)
+        values (${id},${c.profileId},${c.creator},${courseId},'curso-anterior',${serial},'Pessoa de teste','Título anterior',${clock().toISOString()},${clock().toISOString()},12)`
+      const [before] =
+        await upgrade.sql`select to_jsonb(c) as snapshot from members.certificates_issued c where id=${id}`
+      await upgrade.close()
+      upgrade = null
+      upgrade = await openKidsJourneyTestDatabase(url.toString(), 189)
+      const [after] =
+        await upgrade.sql`select to_jsonb(c)-'subject_kind' as snapshot,subject_kind from members.certificates_issued c where id=${id}`
+      expect(after?.snapshot).toEqual(before?.snapshot)
+      expect(after?.subject_kind).toBeNull()
+      const client = upgrade
+      expect(
+        await rejected(
+          () =>
+            client.sql`update members.certificates_issued set subject_kind='payer' where id=${id}`,
+        ),
+      ).toHaveProperty('code', '23514')
+      expect(await new DrizzleCertificateRepository(upgrade.db).findById(id)).toMatchObject({
+        id,
+        serial,
+        courseTitle: 'Título anterior',
+        workloadHours: 12,
+      })
+      expect(
+        await rejected(() =>
+          new DrizzleLearningCertificateRepository(client.db, clock).find(c.scope, courseId),
+        ),
+      ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
+    } finally {
+      await upgrade?.close()
+      if (owned) await authority.unsafe(`drop database "${migrationName}"`)
+    }
+  }, 30_000)
 
   async function activityFixture(audience: 'kids' | 'adult' = 'kids') {
     const fixture = await sectionFixture(audience),
