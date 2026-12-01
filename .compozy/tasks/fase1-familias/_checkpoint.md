@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — pedido financeiro incerto não expira, reviews045/002 corrigida.**
+staleOrders/closeUncharged protegem pending+attemptedAt e conservam família e
+crédito; usam a mesma cerca do dispatch. Compõe045001 durável, sem timeout
+como prova de ausência. RED reproduziu expiração indevida; SQL33/226 passou,
+incluindo pagamento tardio conciliado uma vez e intenção não tentada expirada
+com devolução idempotente do crédito. Revisão independente final limpa.
+Issue003recusa,004período e005hash seguem abertas; UI044001–004também.
+Merge f440c7fa3 preservou a integração main/staging PR311/CT sem alterar
+Payments/Funnel; não representa review das frentes CT. 8e07b9730(adultoV2)
+chegou ao remoto, ainda pendente de integração/revisão. Nada em produção.
+
 **01/12 — execução financeira durável, reviews045/001 corrigida.**
 Ledger Payments ganha fase explícita unstarted/started; NULL legado permanece
 desconhecido. Claim CAS antes de processar Pay/Sub; TTL/cleanup não reciclam

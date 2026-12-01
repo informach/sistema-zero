@@ -8,8 +8,8 @@ created_at: 2026-12-01T20:44:53Z
 ## Summary
 
 - Total: 5
-- Resolved: 1
-- Unresolved: 4
+- Resolved: 2
+- Unresolved: 3
 
 Quatro altos e um médio na entrega20e404b01. Revisão independente somente
 leitura confirmou código e não executou testes. Provas adversariais e todos os
@@ -22,3 +22,7 @@ https://dev.efipay.com.br/docs/api-cobrancas/assinatura/, regras da recorrência
 Issue001 corrigida: aplicação56/162 +regressão30/87, SQL9/38, revisão final
 independente limpa. Migration0032 oficial, somente execution_phase/CHECK.
 As quatro restantes continuam pendentes; planos/aceites não são encerrados.
+
+Issue002 também corrigida: UNKNOWN não expira nem libera crédito/família;
+intenção nunca tentada pode expirar. SQL33/226 e revisão independente limpa.
+003–005 continuam pendentes; não é aceite da P1-05.

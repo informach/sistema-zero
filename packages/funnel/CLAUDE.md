@@ -1,5 +1,15 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## P1-05: tentativa incerta não expira (01/12/2026)
+
+pending+attemptedAt pode ter criado cobrança mesmo sem recordDispatch. Tanto
+staleOrders quanto closeUncharged preservam essa intenção, crédito e bloqueio
+familiar. Só nunca tentada ou definitivamente encerrada pode fechar; não
+tratar24h como ausência de efeito. Compõe Payments0032: execução financeira
+iniciada/recibo não reciclam por TTL. SQL33/226 inclui pagamento tardio e
+expiração sem tentativa; review independente limpo. Reviews045002 resolvida;
+recusa retomada/período/hash e aceite P1-05 continuam pendentes.
+
 ## Correções financeiras da revisão 001 (29/11/2026)
 
 - Troca guardada com `oldCancel: failed` não é autorização de nova recorrência. A guarda consulta

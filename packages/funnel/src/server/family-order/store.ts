@@ -612,7 +612,7 @@ export function createFamilyOrderStore(db: Database) {
       })
     },
 
-    /** Encerra um pedido sem nenhuma cobrança registrada ou paga (crédito recusado ou prazo). */
+    /** A missing dispatch receipt does not prove that an attempted charge was never created. */
     async closeUncharged(orderId: string, state: 'canceled' | 'expired', now: Date) {
       return change(orderId, now, async (tx) => {
         const [live] = await tx
@@ -621,7 +621,10 @@ export function createFamilyOrderStore(db: Database) {
           .where(
             and(
               eq(orderCharges.orderId, orderId),
-              inArray(orderCharges.state, ['dispatched', 'paid']),
+              or(
+                inArray(orderCharges.state, ['dispatched', 'paid']),
+                and(eq(orderCharges.state, 'pending'), isNotNull(orderCharges.attemptedAt)),
+              ),
             ),
           )
           .limit(1)
@@ -644,7 +647,7 @@ export function createFamilyOrderStore(db: Database) {
     /** Refaz a derivação (retomada da compra): completa o que um processo interrompido deixou. */
     settle: (orderId: string, now: Date) => change(orderId, now, async () => undefined),
 
-    /** Pedidos sem cobrança registrada depois do prazo: compra abandonada ou chamada perdida. */
+    /** Only never-attempted intentions expire; uncertain execution retains the family lock. */
     async staleOrders(cutoff: Date, limit = 50) {
       const rows = await db
         .select({ id: familyOrders.id })
@@ -654,7 +657,8 @@ export function createFamilyOrderStore(db: Database) {
             eq(familyOrders.state, 'awaiting_payment'),
             lt(familyOrders.createdAt, cutoff),
             sql`exists (select 1 from ${orderCharges} where ${orderCharges.orderId} = ${familyOrders.id} and ${orderCharges.state} = 'pending')`,
-            sql`not exists (select 1 from ${orderCharges} where ${orderCharges.orderId} = ${familyOrders.id} and ${orderCharges.state} in ('dispatched', 'paid'))`,
+            sql`not exists (select 1 from ${orderCharges} where ${orderCharges.orderId} = ${familyOrders.id}
+              and (${orderCharges.state} in ('dispatched', 'paid') or (${orderCharges.state} = 'pending' and ${orderCharges.attemptedAt} is not null)))`,
           ),
         )
         .orderBy(asc(familyOrders.createdAt))
