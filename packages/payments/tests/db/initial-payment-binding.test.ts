@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { sqlRejection } from '../../../multiplayer/tests/helpers/sql-error'
+import { ensureInitialPayment } from '../../src/application/create-subscription/ensure-initial-payment'
 import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
@@ -37,7 +38,7 @@ describe.skipIf(!enabled)('initial payment role: owned PostgreSQL source', () =>
     await connection.sql`truncate payments.subscriptions,payments.payments,payments.outbox,
       payments.entitlement_source_heads,payments.entitlement_source_snapshots cascade`
   })
-  async function fixture(knownInitial = true, promotional = false) {
+  async function fixture(knownInitial = true, promotional = false, materializeChild = true) {
     const repo = new DrizzleSubscriptionRepository(connection.db)
     let parent = SubscriptionAggregate.create({
       consumerId: 'funnel',
@@ -70,7 +71,7 @@ describe.skipIf(!enabled)('initial payment role: owned PostgreSQL source', () =>
       chargeId: nativePayment,
       status: 'PENDING',
     })
-    await new DrizzlePaymentRepository(connection.db).save(child)
+    if (materializeChild) await new DrizzlePaymentRepository(connection.db).save(child)
     return {
       repo,
       parent,
@@ -99,6 +100,33 @@ describe.skipIf(!enabled)('initial payment role: owned PostgreSQL source', () =>
     expect(await connection.sql`select * from payments.subscription_paid_cycles`).toHaveLength(0)
     await f.repo.bindInitialPayment(f.input)
     expect((await f.repo.findById(f.parent.id))?.version).toBe(stored.version)
+  })
+  test('two recoverers materialize the same proven child without duplicate events or cash', async () => {
+    const f = await fixture(true, false, false),
+      [first, replay] = await Promise.all([
+        ensureInitialPayment({
+          subscription: f.parent,
+          payments: new DrizzlePaymentRepository(connection.db),
+          subscriptions: f.repo,
+        }),
+        ensureInitialPayment({
+          subscription: f.parent,
+          payments: new DrizzlePaymentRepository(other.db),
+          subscriptions: new DrizzleSubscriptionRepository(other.db),
+        }),
+      ])
+    expect(first?.id).toBe(replay?.id)
+    expect(first?.providerPaymentId).toBe(f.input.providerPaymentId)
+    expect(first?.status).toBe('PENDING')
+    expect((await f.repo.findById(f.parent.id))?.initialPaymentId).toBe(first?.id)
+    expect(await connection.sql`select id from payments.payments`).toHaveLength(1)
+    expect(
+      await connection.sql`select id from payments.outbox where event_name='payment.created'`,
+    ).toHaveLength(1)
+    expect(
+      await connection.sql`select id from payments.outbox where event_name='payment.paid'`,
+    ).toHaveLength(0)
+    expect(await connection.sql`select * from payments.subscription_paid_cycles`).toHaveLength(0)
   })
   test('SQL cannot bind another source, erase a role or move a bound native child', async () => {
     const f = await fixture(),

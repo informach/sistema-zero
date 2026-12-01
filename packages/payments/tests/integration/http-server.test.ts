@@ -99,7 +99,7 @@ interface BuildOpts {
 
 function buildApp(opts: BuildOpts = {}) {
   const repo = new InMemoryPaymentRepository()
-  const subscriptionRepo = new InMemorySubscriptionRepository()
+  const subscriptionRepo = new InMemorySubscriptionRepository(repo)
   const subscriptionOperations = new InMemorySubscriptionOperationRepository()
   const subscriptionBilling = new InMemorySubscriptionBillingRepository()
   const recoveryPolicies = new InMemoryRecoveryPolicyRepository()

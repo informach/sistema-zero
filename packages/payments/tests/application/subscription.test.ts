@@ -76,8 +76,8 @@ describe('CreateSubscriptionService', () => {
   let gateway: FakePixGateway
 
   beforeEach(() => {
-    subscriptions = new InMemorySubscriptionRepository()
     payments = new InMemoryPaymentRepository()
+    subscriptions = new InMemorySubscriptionRepository(payments)
     planRegistry = new InMemorySubscriptionPlanRegistry()
     gateway = new FakePixGateway()
   })
@@ -90,8 +90,16 @@ describe('CreateSubscriptionService', () => {
       observations.push({ status: stored?.status, creation: stored?.providerCreation?.state })
       return create(input)
     }
-    await buildService({ subscriptions, payments, planRegistry, gateway }).execute(baseCommand)
+    const view = await buildService({ subscriptions, payments, planRegistry, gateway }).execute(
+      baseCommand,
+    )
     expect(observations).toEqual([{ status: 'PENDING', creation: 'EXECUTING' }])
+    const stored = (await subscriptions.findById(view.id))!,
+      first = view.firstPayment ? await payments.findById(view.firstPayment.id) : null
+    expect(first).not.toBeNull()
+    if (!first) throw new Error('Expected the owned initial payment')
+    expect(stored.initialProviderPaymentId).toBe(first?.providerPaymentId)
+    expect(stored.initialPaymentId).toBe(first?.id)
   })
 
   test('normal creation cannot count a paid first cycle when the provider reports another amount', async () => {
@@ -116,6 +124,96 @@ describe('CreateSubscriptionService', () => {
     expect(view.cyclesCompleted).toBe(0)
     expect([...payments.byId.values()].some((payment) => payment.status === 'PAID')).toBe(false)
     expect(payments.outbox.some((event) => event.eventName === 'payment.paid')).toBe(false)
+  })
+
+  test('failure after native parent commit resumes the exact initial child without another POST', async () => {
+    const save = payments.save.bind(payments),
+      create = gateway.createCardSubscription.bind(gateway)
+    let posts = 0,
+      fail = true
+    gateway.createCardSubscription = async (input) => {
+      posts++
+      return create(input)
+    }
+    payments.save = async (payment) => {
+      if (fail && payment.isNew && payment.subscriptionId) {
+        fail = false
+        const parent = await subscriptions.findById(payment.subscriptionId)
+        expect(parent?.initialProviderPaymentId).toBe(payment.providerPaymentId)
+        expect(parent?.initialPaymentId).toBeNull()
+        throw new Error('Controlled child persistence failure')
+      }
+      return save(payment)
+    }
+    const service = buildService({ subscriptions, payments, planRegistry, gateway }),
+      view = await service.execute(baseCommand),
+      parent = (await subscriptions.findById(view.id))!
+    expect(posts).toBe(1)
+    expect(parent.initialPaymentId).toBe(view.firstPayment?.id ?? 'missing-initial-capture')
+    expect(payments.byId.size).toBe(1)
+    // A durable parent also survives expiration of the generic HTTP receipt cache.
+    const replay = await buildService({ subscriptions, payments, planRegistry, gateway }).execute(
+      baseCommand,
+    )
+    expect(replay.firstPayment?.id).toBe(view.firstPayment?.id)
+    expect(posts).toBe(1)
+    expect(payments.byId.size).toBe(1)
+  })
+
+  test('a later notification recovers the known initial child without promoting the later capture', async () => {
+    const save = payments.save.bind(payments),
+      create = gateway.createCardSubscription.bind(gateway)
+    let posts = 0
+    gateway.createCardSubscription = async (input) => {
+      posts++
+      return create(input)
+    }
+    payments.save = async (payment) => {
+      if (payment.isNew && payment.subscriptionId) throw new Error('Controlled persistence outage')
+      return save(payment)
+    }
+    let failure: unknown
+    try {
+      await buildService({ subscriptions, payments, planRegistry, gateway }).execute(baseCommand)
+    } catch (error) {
+      failure = error
+    }
+    expect(failure).toBeInstanceOf(Error)
+    const parent = (await subscriptions.findByIdempotencyKey(
+      baseCommand.consumerId,
+      baseCommand.idempotencyKey,
+    ))!
+    expect(parent.initialProviderPaymentId).not.toBeNull()
+    expect(parent.initialPaymentId).toBeNull()
+    payments.save = save
+    const laterId = `later-${crypto.randomUUID()}`,
+      paidAt = new Date()
+    gateway.creationChargeObservations.set(laterId, {
+      providerPaymentId: laterId,
+      localReference: parent.id,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: 1000n,
+      status: 'PAID',
+      paidAt,
+    })
+    gateway.setCycleChargeAmount(laterId, 1000n)
+    await new HandleSubscriptionNotificationService(
+      subscriptions,
+      payments,
+      gateway,
+      new InMemoryWebhookInbox(),
+      silentLogger,
+    ).handleCycle({ subscriptionId: parent.providerSubscriptionId!, chargeId: laterId })
+    const stored = (await subscriptions.findById(parent.id))!,
+      initial = stored.initialPaymentId ? await payments.findById(stored.initialPaymentId) : null,
+      later = await payments.findByProviderPaymentId(gateway.provider, laterId)
+    expect(initial?.providerPaymentId).toBe(parent.initialProviderPaymentId)
+    expect(initial?.status).toBe('PENDING')
+    expect(later?.status).toBe('PAID')
+    expect(stored.initialPaymentId).not.toBe(later?.id)
+    expect(stored.cyclesCompleted).toBe(1)
+    expect(posts).toBe(1)
   })
 
   test('a manually marked first subscription charge retains review without confirming a paid cycle', async () => {
@@ -499,8 +597,8 @@ describe('CancelSubscriptionService', () => {
   let providerSubId: string
 
   beforeEach(async () => {
-    subscriptions = new InMemorySubscriptionRepository()
     payments = new InMemoryPaymentRepository()
+    subscriptions = new InMemorySubscriptionRepository(payments)
     planRegistry = new InMemorySubscriptionPlanRegistry()
     gateway = new FakePixGateway()
     const view = await buildService({ subscriptions, payments, planRegistry, gateway }).execute(
@@ -604,8 +702,8 @@ describe('HandleSubscriptionNotificationService (ciclos)', () => {
   let subId: string
 
   beforeEach(async () => {
-    subscriptions = new InMemorySubscriptionRepository()
     payments = new InMemoryPaymentRepository()
+    subscriptions = new InMemorySubscriptionRepository(payments)
     gateway = new FakePixGateway()
     // Assinatura criada SEM 1ª cobrança na resposta → o handler cria os ciclos.
     gateway.firstChargeStatus = undefined

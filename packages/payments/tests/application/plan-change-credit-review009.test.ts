@@ -36,7 +36,7 @@ function gate() {
 
 async function fixture() {
   const payments = new InMemoryPaymentRepository()
-  const subscriptions = new InMemorySubscriptionRepository()
+  const subscriptions = new InMemorySubscriptionRepository(payments)
   const gateway = new FakePixGateway()
   const cycles = new HandleSubscriptionNotificationService(
     subscriptions,

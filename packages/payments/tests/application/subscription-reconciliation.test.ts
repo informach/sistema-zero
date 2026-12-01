@@ -67,8 +67,8 @@ describe('SubscriptionReconciliationWorker', () => {
   let providerSubscriptionId: string
 
   beforeEach(async () => {
-    subscriptions = new InMemorySubscriptionRepository()
     payments = new InMemoryPaymentRepository()
+    subscriptions = new InMemorySubscriptionRepository(payments)
     gateway = new FakePixGateway()
     inbox = new InMemoryWebhookInbox()
     // A assinatura nasce ACTIVE com a 1ª cobrança paga (é o que o one-step faz).

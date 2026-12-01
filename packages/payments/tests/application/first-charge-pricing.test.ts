@@ -16,8 +16,8 @@ import {
 } from '../fakes/in-memory'
 
 function fixture(intervalMonths = 1) {
-  const subscriptions = new InMemorySubscriptionRepository(),
-    payments = new InMemoryPaymentRepository(),
+  const payments = new InMemoryPaymentRepository(),
+    subscriptions = new InMemorySubscriptionRepository(payments),
     gateway = new FakePixGateway()
   const cycles = new HandleSubscriptionNotificationService(
     subscriptions,
@@ -83,6 +83,33 @@ function fixture(intervalMonths = 1) {
     },
   }
 }
+
+test('persiste a identidade inicial nativa antes do filho local e da ativação promocional', async () => {
+  const f = fixture(),
+    save = f.payments.save.bind(f.payments),
+    observed: unknown[] = []
+  f.payments.save = async (payment) => {
+    if (payment.isNew && payment.subscriptionId) {
+      const parent = await f.subscriptions.findById(payment.subscriptionId)
+      observed.push({
+        native: parent?.initialProviderPaymentId,
+        childNative: payment.providerPaymentId,
+      })
+    }
+    return save(payment)
+  }
+  const view = await f.service.execute(f.command),
+    parent = (await f.subscriptions.findById(view.id))!,
+    first = view.firstPayment ? await f.payments.findById(view.firstPayment.id) : null
+  expect(first).not.toBeNull()
+  if (!first) throw new Error('Expected the owned initial payment')
+  expect(observed).toEqual([
+    { native: first?.providerPaymentId, childNative: first?.providerPaymentId },
+  ])
+  expect(parent.initialProviderPaymentId).toBe(first?.providerPaymentId)
+  expect(parent.initialPaymentId).toBe(first?.id)
+  expect(f.gateway.preparationCount).toBe(1)
+})
 
 test('recusa definitiva da ativação cancela a assinatura preparada sem aguardar 24 horas', async () => {
   const f = fixture()

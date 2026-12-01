@@ -7,7 +7,7 @@ import { ValidationError } from '../../domain/shared/errors'
 import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { readPaymentSettlement } from '../settlement/read-payment-settlement'
-import { buildCyclePayment } from '../subscription/cycle-payment'
+import { ensureInitialPayment } from './ensure-initial-payment'
 
 /** The ID is supplied by this creation response, never selected from a later history/counter. */
 export async function confirmInitialCharge(input: {
@@ -20,7 +20,11 @@ export async function confirmInitialCharge(input: {
 }) {
   const { subscription, chargeId, payments, subscriptions, provider, logger } = input
   const providerSubscriptionId = subscription.providerSubscriptionId
-  if (!providerSubscriptionId || subscription.provider !== provider.provider)
+  if (
+    !providerSubscriptionId ||
+    subscription.provider !== provider.provider ||
+    subscription.initialProviderPaymentId !== chargeId
+  )
     throw new ValidationError('A assinatura ainda não tem identidade confirmada no provedor')
   function assertOwned(payment: PaymentAggregate): void {
     if (
@@ -40,12 +44,7 @@ export async function confirmInitialCharge(input: {
     assertOwned(current)
     return current
   }
-  let payment = await payments.findByProviderPaymentId(subscription.provider, chargeId)
-  if (!payment) {
-    const draft = buildCyclePayment({ subscription, chargeId, status: 'PENDING' })
-    await payments.save(draft)
-    payment = await payments.findById(draft.id)
-  }
+  let payment = await ensureInitialPayment({ subscription, payments, subscriptions })
   if (!payment) throw new ValidationError('A primeira cobrança não está disponível')
   assertOwned(payment)
   if (payment.status === 'REFUNDED') return payment

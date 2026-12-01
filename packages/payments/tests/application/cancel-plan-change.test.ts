@@ -77,12 +77,13 @@ describe('cancelar pela troca de plano (PLAN_CHANGE)', () => {
   let providerSubId: string
 
   beforeEach(async () => {
-    subscriptions = new InMemorySubscriptionRepository()
+    const initialPayments = new InMemoryPaymentRepository()
+    subscriptions = new InMemorySubscriptionRepository(initialPayments)
     gateway = new FakePixGateway()
     operations = new InMemorySubscriptionOperationRepository()
     const view = await new CreateSubscriptionService(
       subscriptions,
-      new InMemoryPaymentRepository(),
+      initialPayments,
       new InMemorySubscriptionPlanRegistry(),
       gateway,
       new InMemoryIdempotencyStore(),
@@ -186,14 +187,15 @@ describe('cancelar pela troca de plano (PLAN_CHANGE)', () => {
 
 describe('a leitura da assinatura para o funil (billing e pendingOperation)', () => {
   test('anexa o período pago, a cobrança do ciclo e a operação em andamento; escopada', async () => {
-    const subscriptions = new InMemorySubscriptionRepository()
+    const initialPayments = new InMemoryPaymentRepository()
+    const subscriptions = new InMemorySubscriptionRepository(initialPayments)
     const gateway = new FakePixGateway()
     const operations = new InMemorySubscriptionOperationRepository()
     const billing = new InMemorySubscriptionBillingRepository()
     const now = new Date('2026-09-03T15:00:00.000Z')
     const created = await new CreateSubscriptionService(
       subscriptions,
-      new InMemoryPaymentRepository(),
+      initialPayments,
       new InMemorySubscriptionPlanRegistry(),
       gateway,
       new InMemoryIdempotencyStore(),

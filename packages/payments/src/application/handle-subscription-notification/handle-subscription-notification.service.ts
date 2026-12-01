@@ -14,6 +14,7 @@ import type { WebhookInbox } from '../../domain/ports/webhook-inbox.port'
 import { ValidationError } from '../../domain/shared/errors'
 import { Money } from '../../domain/value-objects/money'
 import type { Logger } from '../../infrastructure/logging/logger'
+import { ensureInitialPayment } from '../create-subscription/ensure-initial-payment'
 import { creationNotificationOutcome } from '../provider-notification-outcome'
 import type { RecoverProviderCreationService } from '../recover-provider-creation/recover-provider-creation.service'
 import { readPaymentSettlement } from '../settlement/read-payment-settlement'
@@ -183,6 +184,11 @@ export class HandleSubscriptionNotificationService {
     )
       throw new ValidationError('A conferência pertence a outra assinatura')
 
+    await ensureInitialPayment({
+      subscription,
+      payments: this.payments,
+      subscriptions: this.subscriptions,
+    })
     const observedAt = new Date(this.clock())
     const chargeAmount = subscription.chargeAmount(chargeId)
     const purchaseReference = readPurchaseContractReference(subscription.metadata)

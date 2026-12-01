@@ -143,7 +143,7 @@ export class CreateSubscriptionService {
           const view =
             recovered.firstChargePricing && this.firstChargeSetup
               ? await this.firstChargeSetup.view(recovered)
-              : toSubscriptionView(recovered)
+              : await this.currentCreationView(recovered)
           await this.idempotency.complete({
             consumerId: command.consumerId,
             key: command.idempotencyKey,
@@ -193,7 +193,7 @@ export class CreateSubscriptionService {
       if (!creation || creation.requestHash !== command.requestHash)
         throw new IdempotencyConflictError()
       if (creation.state !== 'PREPARED' || previous.status !== 'PENDING')
-        return toSubscriptionView(previous)
+        return this.currentCreationView(previous)
     }
     const amount = Money.fromCents(command.amountInCents)
     if (command.firstChargeAmountInCents !== undefined) {
@@ -365,9 +365,15 @@ export class CreateSubscriptionService {
         })
         throw new ValidationError('Resposta tardia diverge da assinatura atual')
       }
-      return toSubscriptionView(subscription)
+      if (created.firstChargeId) {
+        subscription.registerInitialProviderPayment(created.firstChargeId)
+        await this.subscriptions.save(subscription)
+        subscription = await this.requiredSubscription(subscription.id)
+      }
+      return this.currentCreationView(subscription)
     }
     subscription.registerProviderSubscription(created.providerSubscriptionId)
+    if (created.firstChargeId) subscription.registerInitialProviderPayment(created.firstChargeId)
     if (created.status === 'ACTIVE') subscription.activate()
 
     // Retain the parent and first charge identity before consulting the actual settlement.
@@ -403,6 +409,26 @@ export class CreateSubscriptionService {
           }
         : null,
     )
+  }
+
+  private async currentCreationView(
+    subscription: SubscriptionAggregate,
+  ): Promise<SubscriptionView> {
+    const chargeId = subscription.initialProviderPaymentId
+    if (!chargeId) return toSubscriptionView(subscription)
+    const payment = await confirmInitialCharge({
+      subscription,
+      chargeId,
+      payments: this.payments,
+      subscriptions: this.subscriptions,
+      provider: this.gateway,
+      logger: this.logger,
+    })
+    return toSubscriptionView(await this.requiredSubscription(subscription.id), {
+      id: payment.id,
+      status: payment.status,
+      paidAt: payment.paidAt?.toISOString() ?? null,
+    })
   }
 
   private async requiredSubscription(id: string): Promise<SubscriptionAggregate> {

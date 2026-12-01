@@ -11,7 +11,7 @@ import type { SubscriptionAggregate } from '../../domain/subscription/subscripti
 import type { Logger } from '../../infrastructure/logging/logger'
 import type { HandleSubscriptionNotificationService } from '../handle-subscription-notification/handle-subscription-notification.service'
 import { toSubscriptionView } from '../mappers/subscription-view'
-import { buildCyclePayment } from '../subscription/cycle-payment'
+import { ensureInitialPayment } from './ensure-initial-payment'
 import { PlanChangeCreditService } from './plan-change-credit.service'
 
 /** Two-step provider creation persists both identities BEFORE the non-repeatable activation. */
@@ -37,14 +37,14 @@ export class FirstChargeSetupService {
     let stored = await this.required(subscription.id)
     stored.registerProviderSubscription(prepared.providerSubscriptionId)
     stored.registerFirstCharge(prepared.firstChargeId)
+    stored.registerInitialProviderPayment(prepared.firstChargeId)
     await this.subscriptions.save(stored)
     stored = await this.required(subscription.id)
-    const payment = buildCyclePayment({
+    await ensureInitialPayment({
       subscription: stored,
-      chargeId: prepared.firstChargeId,
-      status: 'PENDING',
+      payments: this.payments,
+      subscriptions: this.subscriptions,
     })
-    await this.payments.save(payment)
     // POST is never retried. An ambiguous answer is recovered by GET and the worker.
     try {
       await assertAuthority?.()
@@ -87,7 +87,13 @@ export class FirstChargeSetupService {
       throw new ValidationError(
         'Não foi possível preparar a assinatura. Nenhuma cobrança foi iniciada.',
       )
-    const payment = await this.payments.findByProviderPaymentId(this.gateway.provider, id)
+    const payment = subscription.initialProviderPaymentId
+      ? await ensureInitialPayment({
+          subscription,
+          payments: this.payments,
+          subscriptions: this.subscriptions,
+        })
+      : await this.payments.findByProviderPaymentId(this.gateway.provider, id)
     return toSubscriptionView(
       subscription,
       payment
@@ -116,6 +122,12 @@ export class FirstChargeSetupService {
     const providerId = subscription.providerSubscriptionId
     if (!pricing || pricing.renewalPriceConfirmed || !providerId || !pricing.providerChargeId)
       return
+    if (subscription.initialProviderPaymentId)
+      await ensureInitialPayment({
+        subscription,
+        payments: this.payments,
+        subscriptions: this.subscriptions,
+      })
     if (subscription.status === 'CANCELED' || subscription.status === 'EXPIRED') return
     await this.assertCreditBound(subscription)
     const source = await this.gateway.getSubscription(providerId)

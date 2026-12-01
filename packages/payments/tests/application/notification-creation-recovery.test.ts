@@ -16,7 +16,7 @@ import {
 
 function fixture() {
   const payments = new InMemoryPaymentRepository(),
-    subscriptions = new InMemorySubscriptionRepository(),
+    subscriptions = new InMemorySubscriptionRepository(payments),
     gateway = new FakePixGateway(),
     inbox = new InMemoryWebhookInbox()
   const recovery = new RecoverProviderCreationService(payments, subscriptions, gateway)
