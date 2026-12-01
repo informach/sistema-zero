@@ -1458,6 +1458,16 @@ test('a later fulfillment marker cannot bypass access completeness when the fina
     cross join lateral members.inspect_entitlement_access_projection(e.user_id,e.id,${new Date().toISOString()}::timestamptz) p
     where e.user_id=${f.accountId}`
   expect(missingProjections).toHaveLength(2)
+  const unavailable = await rig.db.sql`select w.*,
+    members.projected_entitlement_access_active(e.user_id,e.id,${new Date().toISOString()}::timestamptz) as active
+    from members.entitlements e cross join lateral members.projected_entitlement_access_window(
+      e.user_id,e.id,${new Date().toISOString()}::timestamptz) w where e.user_id=${f.accountId}`
+  expect(unavailable).toHaveLength(2)
+  expect(
+    unavailable.every(
+      (w) => w.status === 'review' && !w.active && w.starts_at === null && w.ends_at === null,
+    ),
+  ).toBe(true)
   expect(
     missingProjections.every(
       (p) =>
@@ -1517,6 +1527,27 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
   expect(financialCoverageAt(result.value, '2027-05-29T10:00:00.000Z').current?.endsAt).toBe(
     '2027-11-29T10:00:00.000Z',
   )
+  const third = await fixture({
+    accountId: first.accountId,
+    fulfillment: { ...first.fulfillment, stackOnActiveSameOffer: true },
+  })
+  await third.unit.run(third.input, (scope) => third.apply(scope))
+  const future = await rig.db.sql`select e.snapshot,w.*,
+    members.projected_entitlement_access_active(e.user_id,e.id,${new Date().toISOString()}::timestamptz) as active
+    from members.entitlements e cross join lateral members.projected_entitlement_access_window(
+      e.user_id,e.id,${new Date().toISOString()}::timestamptz) w
+    where e.user_id=${first.accountId} and e.source_id in (${second.source.id},${third.source.id})
+    and e.product_id=${first.fulfillment.items[0]!.productId} order by e.snapshot->>'accessStartsAt'`
+  expect(future).toHaveLength(2)
+  expect(future.map((w) => w.snapshot.accessStartsAt)).toEqual([
+    '2027-05-29T10:00:00.000Z',
+    '2027-11-29T10:00:00.000Z',
+  ])
+  expect(
+    future.every(
+      (w) => w.status === 'inactive' && !w.active && w.starts_at === null && w.ends_at === null,
+    ),
+  ).toBe(true)
 })
 
 test('grant, financial inbox and hosting projection share one transaction with rollback of the rights epoch and outbox', async () => {

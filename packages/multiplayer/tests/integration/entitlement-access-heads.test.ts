@@ -280,6 +280,18 @@ async function reconciliation(id: string) {
   })
 }
 
+async function accessAt(owner: string, id: string, at: string) {
+  const [result] = await rig.db.sql`select w.*,
+    members.projected_entitlement_access_active(${owner}::uuid,${id}::uuid,${at}::timestamptz) as active
+    from members.projected_entitlement_access_window(${owner}::uuid,${id}::uuid,${at}::timestamptz) w`
+  if (!result) throw new Error('Access window protocol returned no decision')
+  return {
+    ...result,
+    starts_at: result.starts_at == null ? null : new Date(String(result.starts_at)).toISOString(),
+    ends_at: result.ends_at == null ? null : new Date(String(result.ends_at)).toISOString(),
+  }
+}
+
 test('the projection reader scopes the owner and follows durable current proofs without turning the hosting lease into a course deadline', async () => {
   const f = await fixture(),
     at = new Date(Date.now() + 1000).toISOString(),
@@ -298,6 +310,17 @@ test('the projection reader scopes the owner and follows durable current proofs 
   const [laterProof] = await rig.db
     .sql`select * from members.inspect_entitlement_access_projection(${f.row.userId},${f.row.id},${new Date(Date.now() + 86_400_000).toISOString()}::timestamptz)`
   expect(laterProof).toEqual(proof)
+  expect(await accessAt(f.row.userId, f.row.id, at)).toMatchObject({
+    status: 'active',
+    authority: 'licensed',
+    active: true,
+    starts_at: f.captured.definition.intervals[0]!.startsAt,
+    ends_at: f.captured.definition.intervals[0]!.endsAt,
+    reason: null,
+  })
+  expect(
+    await accessAt(f.row.userId, f.row.id, f.captured.definition.intervals[0]!.endsAt!),
+  ).toMatchObject({ status: 'inactive', active: false, starts_at: null, ends_at: null })
   for (const [owner, id] of [
     [randomUUID(), f.row.id],
     [f.row.userId, randomUUID()],
@@ -310,6 +333,13 @@ test('the projection reader scopes the owner and follows durable current proofs 
       manual_current: false,
       licensed_hash: null,
       manual_hash: null,
+    })
+    expect(await accessAt(owner!, id!, at)).toMatchObject({
+      classification: 'missing',
+      status: 'inactive',
+      active: false,
+      starts_at: null,
+      ends_at: null,
     })
   }
   const before = new Date(
@@ -345,6 +375,14 @@ test('the projection reader never falls back to a physically active receipt thro
     manual_current: false,
     reason: 'administrative-proof-unavailable',
   })
+  expect(
+    await accessAt(f.row.userId, f.row.id, new Date(Date.now() + 1000).toISOString()),
+  ).toMatchObject({
+    status: 'review',
+    active: false,
+    starts_at: null,
+    ends_at: null,
+  })
   await f.write()
   await rig.db
     .sql`insert into members.account_deletion_fences(account_id,created_at) values(${f.row.userId},clock_timestamp())`
@@ -355,6 +393,13 @@ test('the projection reader never falls back to a physically active receipt thro
     licensed_current: false,
     manual_current: false,
     reason: 'account-deleted',
+  })
+  expect(await accessAt(f.row.userId, f.row.id, new Date().toISOString())).toMatchObject({
+    classification: 'terminal',
+    status: 'inactive',
+    active: false,
+    starts_at: null,
+    ends_at: null,
   })
 })
 
@@ -530,6 +575,12 @@ test('a proven natural expiration preserves the old receipt and a later unchange
     licensed_current: true,
     licensed_status: 'resolved',
     manual_current: true,
+  })
+  expect(await accessAt(f.row.userId, f.row.id, new Date().toISOString())).toMatchObject({
+    status: 'inactive',
+    active: false,
+    starts_at: null,
+    ends_at: null,
   })
   expect(
     inspectEntitlementAccessReconciliation(

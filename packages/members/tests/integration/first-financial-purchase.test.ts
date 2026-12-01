@@ -793,6 +793,22 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         manual_status: 'resolved',
         manual_current: true,
       })
+      const at = new Date().toISOString(),
+        [window] = await members.sql`select w.*,
+          members.projected_entitlement_access_active(${f.grant.userId}::uuid,${visitor.id}::uuid,${at}::timestamptz) as active
+          from members.projected_entitlement_access_window(${f.grant.userId}::uuid,${visitor.id}::uuid,${at}::timestamptz) w`
+      expect(window).toMatchObject({
+        status: 'active',
+        authority: 'manual',
+        active: true,
+        reason: null,
+      })
+      expect(new Date(String(window!.starts_at)).toISOString()).toBe(
+        new Date(manual[0]!.startsAt).toISOString(),
+      )
+      expect(new Date(String(window!.ends_at)).toISOString()).toBe(
+        new Date(manual[0]!.endsAt).toISOString(),
+      )
     })
 
     test('the real HMAC route commits financial access despite an old generic delivery marker', async () => {
