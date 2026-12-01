@@ -49,6 +49,8 @@ export const FinancialSourceFactsSchema = z
     billingIntervalMonths: z.number().int().positive().max(2147483647).nullable(),
     renewalStoppedAt: instant.nullable(),
     purchaseContract: PurchaseContractReferenceSchema.nullable(),
+    /** Exact owned initial local child from native creation. Absence preserves historical hashes. */
+    initialPaymentId: IdentityUuidSchema.optional(),
     /** An unavailable set is not an authoritative empty set. No default preserves historical hashes. */
     unavailable: z.enum(FINANCIAL_SOURCE_UNAVAILABLE_REASONS).optional(),
     captures: z
@@ -136,6 +138,7 @@ export const FinancialSourceFactsSchema = z
     }
     if (facts.source.kind === 'payment') {
       if (
+        facts.initialPaymentId !== undefined ||
         facts.status === 'ACTIVE' ||
         facts.billingIntervalMonths !== null ||
         facts.renewalStoppedAt !== null ||

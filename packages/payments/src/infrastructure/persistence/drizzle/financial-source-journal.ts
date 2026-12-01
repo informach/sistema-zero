@@ -344,6 +344,7 @@ async function collectFacts(
       intervalMonths: subscriptions.intervalMonths,
       canceledAt: subscriptions.canceledAt,
       cancellationRecord: subscriptions.cancellationRecord,
+      initialPaymentId: subscriptions.initialPaymentId,
       metadata: sql<
         Record<string, unknown>
       >`payments.financial_contract_metadata(${subscriptions.metadata})`,
@@ -351,6 +352,16 @@ async function collectFacts(
     .from(subscriptions)
     .where(and(eq(subscriptions.id, source.id), eq(subscriptions.consumerId, consumerId)))
   if (!parent) throw new FinancialSourceNotFoundError()
+  if (parent.initialPaymentId !== null) {
+    // Validate the bounded role before capacity handling, including an initial child still PENDING.
+    // Composite records stay inside PostgreSQL; only the validity bit crosses this boundary.
+    const [initial] = await tx.execute<{ valid: boolean }>(sql`
+      select payments.initial_payment_owned(s,p) as valid
+      from payments.subscriptions s join payments.payments p on p.id=s.initial_payment_id
+      where s.id=${parent.id}::uuid`)
+    if (initial?.valid !== true)
+      throw new ValidationError('A cobrança inicial não corresponde à fonte financeira')
+  }
   // Ownership/contract corruption is an error even when the set exceeds its budget.
   const [foreign] = await tx.execute<{ invalid: boolean }>(sql`
     select exists(select 1 from payments.payments p where p.subscription_id=${parent.id}::uuid
@@ -396,6 +407,7 @@ async function collectFacts(
     renewalStoppedAt:
       cancellation?.confirmedAt?.toISOString() ?? parent.canceledAt?.toISOString() ?? null,
     purchaseContract: contract,
+    ...(parent.initialPaymentId !== null ? { initialPaymentId: parent.initialPaymentId } : {}),
     ...(unavailable ? { unavailable } : {}),
     captures: children.map(({ payment, ledgerId }) => {
       const childContract = readPurchaseContractReference(payment.metadata) ?? null

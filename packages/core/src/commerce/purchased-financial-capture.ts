@@ -15,6 +15,7 @@ import {
 
 export type PurchasedFinancialReviewReason =
   | 'SOURCE_UNAVAILABLE'
+  | 'INITIAL_CAPTURE_UNAVAILABLE'
   | 'CAPTURE_MISSING'
   | 'CAPTURE_IDENTITY_UNAVAILABLE'
   | 'CAPTURE_NOT_PAID'
@@ -79,7 +80,8 @@ export async function verifyPurchasedFinancialCapture(
   if (
     facts.purchaseContract?.id !== purchaseContractId ||
     facts.purchaseContract.hash !== hash ||
-    facts.billingIntervalMonths !== commercial.billingIntervalMonths
+    facts.billingIntervalMonths !== commercial.billingIntervalMonths ||
+    (facts.initialPaymentId !== undefined && facts.initialPaymentId !== initialPaymentId)
   )
     throw new PurchasedFinancialCaptureConflictError()
   const assessment = assessCapture(
@@ -104,6 +106,8 @@ function assessCapture(
     reason,
   })
   if (facts.unavailable) return review('SOURCE_UNAVAILABLE')
+  if (facts.source.kind === 'subscription' && facts.initialPaymentId === undefined)
+    return review('INITIAL_CAPTURE_UNAVAILABLE')
   if (
     ![
       commercial.listPriceCents,

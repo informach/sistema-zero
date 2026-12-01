@@ -54,6 +54,38 @@ test('fatos financeiros são completos e separados da conta ainda não resolvida
   )
 })
 
+test('initial identity is optional for old hashes, exact and restricted to recurring sources', async () => {
+  const original = facts(),
+    historical = await captureFinancialSourceSnapshot(original, {
+      sourceVersion: 1,
+      capturedAt: '2026-11-30T12:00:00.000Z',
+    })
+  expect(historical.snapshot.facts).not.toHaveProperty('initialPaymentId')
+  expect(historical.contentHash).toBe(await sha256Hex(canonicalJson(original)))
+  expect(
+    FinancialSourceFactsSchema.parse({ ...original, initialPaymentId: paymentId }).initialPaymentId,
+  ).toBe(paymentId)
+  expect(
+    FinancialSourceFactsSchema.safeParse({ ...original, captures: [], initialPaymentId: paymentId })
+      .success,
+  ).toBe(true)
+  for (const initialPaymentId of [null, '', 'not-an-id'])
+    expect(FinancialSourceFactsSchema.safeParse({ ...original, initialPaymentId }).success).toBe(
+      false,
+    )
+  expect(
+    FinancialSourceFactsSchema.safeParse({
+      ...original,
+      source: { kind: 'payment', id: paymentId },
+      status: 'PAID',
+      billingIntervalMonths: null,
+      renewalStoppedAt: null,
+      captures: [{ ...original.captures[0], billingPeriod: null }],
+      initialPaymentId: paymentId,
+    }).success,
+  ).toBe(false)
+})
+
 test.each([
   'PROVIDER_REVIEW_HISTORY_LIMIT',
   'CAPTURE_LIMIT',

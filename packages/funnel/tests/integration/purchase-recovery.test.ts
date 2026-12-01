@@ -117,9 +117,10 @@ async function fixture(kind: 'card' | 'subscription' = 'card') {
     status: number
     reads: number
     peer: string | null
+    initialRoleKnown: boolean
     beforeRead?: (read: number) => void | Promise<void>
     observation?: unknown
-  } = { facts: null, status: 200, reads: 0, peer: 'funnel' }
+  } = { facts: null, status: 200, reads: 0, peer: 'funnel', initialRoleKnown: true }
   function proveCapture(
     id: string,
     subscriptionId: string | null = null,
@@ -137,6 +138,8 @@ async function fixture(kind: 'card' | 'subscription' = 'card') {
         billingIntervalMonths: subscriptionId ? 1 : null,
         renewalStoppedAt: null,
         purchaseContract: { ...reference },
+        // The fixture's original creation identity, independent of the noticed/captured cycle id.
+        ...(subscriptionId && finance.initialRoleKnown ? { initialPaymentId: paymentId } : {}),
         captures: [],
       }
     if (finance.facts.source.id !== source.id)

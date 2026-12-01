@@ -70,6 +70,7 @@ async function fixture(recurring = false) {
         id: contractId,
         hash: await purchasedOfferFingerprint(commercial),
       },
+      ...(recurring ? { initialPaymentId: paymentId } : {}),
       captures: [
         {
           paymentId,
@@ -116,6 +117,31 @@ async function fixture(recurring = false) {
   }
   return { facts, input, observe, paymentId, commercial, now }
 }
+
+test('initial role unknown cannot use the first paid item or caller-selected id as proof', async () => {
+  const f = await fixture(true)
+  delete f.facts.initialPaymentId
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'INITIAL_CAPTURE_UNAVAILABLE',
+  })
+})
+
+test('the proved initial role can be pending while a later full-price cycle qualifies on its own', async () => {
+  const f = await fixture(true),
+    laterId = crypto.randomUUID()
+  f.facts.captures[0]!.paymentId = laterId
+  f.input.paymentId = laterId
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment.kind).toBe(
+    'PAID',
+  )
+  await expect(
+    verifyPurchasedFinancialCapture(await f.observe(), {
+      ...f.input,
+      initialPaymentId: laterId,
+    }),
+  ).rejects.toBeInstanceOf(PurchasedFinancialCaptureConflictError)
+})
 
 test.each([
   false,
