@@ -1,0 +1,92 @@
+{
+  "name": "Morada — navegador com modelos privados",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/morada-trofeus-assets-20261201"
+      ],
+      "paths": [
+        "ops/morada-browser/**",
+        ".github/workflows/morada-browser.yml"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "morada-browser-20261201",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "browser": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "env": {
+        "CODE_DIR": "${{ github.workspace }}/code",
+        "EVIDENCE_DIR": "${{ github.workspace }}/browser-evidence"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "path": "operator",
+            "sparse-checkout": "ops/morada-review\nops/morada-browser"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "d31741126bfcfd437e6cc1ff1d283fbc4658eb12",
+            "path": "code"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Aplicar candidata completa",
+          "run": "git apply ../operator/ops/morada-review/candidate.patch",
+          "working-directory": "code"
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile",
+          "working-directory": "code"
+        },
+        {
+          "name": "Instalar Chromium do aplicativo",
+          "run": "bun x --no-install playwright install --with-deps chromium",
+          "working-directory": "code/packages/community-kids"
+        },
+        {
+          "name": "Conferir gestos, encaixes e troféu com a arte privada real",
+          "run": "node operator/ops/morada-browser/browser-runner.mjs",
+          "env": {
+            "MORADA_QA_R2_AUTH": "${{ secrets.MORADA_QA_R2_AUTH_20261201 }}"
+          }
+        },
+        {
+          "name": "Guardar somente fotos e recibo",
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "morada-browser-${{ github.run_id }}",
+            "path": "browser-evidence",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
