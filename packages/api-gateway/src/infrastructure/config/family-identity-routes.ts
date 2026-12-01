@@ -1,3 +1,4 @@
+import { SUPERADMIN_ONLY } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = GatewayConfigInput['routes'][number]
@@ -59,6 +60,42 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
       'POST',
       '/auth/profiles/:profileId/admission/changes',
       20,
+    ),
+  ]
+}
+
+/**
+ * P1-02/A6: remoção adulta V2 no painel. Só superadmin com sessão regular (o Gateway injeta o
+ * `sid`); o Auth repete papel, sessão e janela. Escritas são auditadas.
+ */
+export function adultRemovalAdminGatewayRoutes(transforms: Route['transforms']): Route[] {
+  const route = (id: string, method: 'GET' | 'POST', pathPattern: string, max: number): Route => ({
+    id,
+    methods: [method],
+    pathPattern,
+    service: 'auth',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+    transforms,
+    rateLimit: { max, windowMs: 60000, by: 'principal' },
+    ...(method === 'GET' ? {} : { maxBodyBytes: 8192, audit: {} }),
+  })
+  return [
+    route('auth-admin-adult-removal-preflight', 'POST', '/auth/admin/adult-removal/preflight', 30),
+    route('auth-admin-adult-removal-case-capture', 'POST', '/auth/admin/adult-removal/cases', 10),
+    route('auth-admin-adult-removal-case-read', 'GET', '/auth/admin/adult-removal/cases/:id', 60),
+    route(
+      'auth-admin-adult-removal-case-cancel',
+      'POST',
+      '/auth/admin/adult-removal/cases/:id/cancel',
+      10,
+    ),
+    route('auth-admin-adult-removal-confirm', 'POST', '/auth/admin/adult-removal/operations', 10),
+    route(
+      'auth-admin-adult-removal-operation-read',
+      'GET',
+      '/auth/admin/adult-removal/operations/:id',
+      60,
     ),
   ]
 }

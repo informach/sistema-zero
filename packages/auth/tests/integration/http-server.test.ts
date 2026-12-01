@@ -103,6 +103,7 @@ function buildApp(
     adultRemovalPurpose?: ReadAdultRemovalPurposeService
     adultRemovalCases?: AdultRemovalCaseService
     adultRemovalOperations?: AdultRemovalOperationService
+    adultRemovalFinalizations?: { read(id: string): Promise<null> }
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -297,6 +298,7 @@ function buildApp(
     adultRemovalPurpose: opts.adultRemovalPurpose,
     adultRemovalCases: opts.adultRemovalCases,
     adultRemovalOperations: opts.adultRemovalOperations,
+    adultRemovalFinalizations: opts.adultRemovalFinalizations as never,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
       publish: unexpectedAssuranceCall,
@@ -4116,6 +4118,71 @@ test('confirmação da remoção adulta V2 é privada, estrita e não aceita apr
     ).status,
   ).toBe(400)
   expect(calls).toBe(2)
+})
+
+test('painel da remoção V2 usa só a sessão regular própria da equipe e repassa o ator do Gateway', async () => {
+  const seen: { userId: string; sessionId: string }[] = [],
+    record = async (request: { actor: { userId: string; sessionId: string } }) => {
+      seen.push(request.actor)
+      throw new AdultRemovalCaseUnavailableError()
+    },
+    { app } = buildApp({
+      adultRemovalPreflight: new ReadAdultRemovalPreflightService({ read: record as never }),
+      adultRemovalCases: new AdultRemovalCaseService({
+        capture: record as never,
+        cancel: record as never,
+        read: record as never,
+      }),
+      adultRemovalOperations: new AdultRemovalOperationService({
+        confirm: record as never,
+        read: record as never,
+      }),
+      adultRemovalFinalizations: { read: async () => null },
+    }),
+    userId = randomUUID(),
+    sessionId = randomUUID(),
+    headers = {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-id': userId,
+      'x-auth-regular-session-id': sessionId,
+    },
+    path = '/auth/admin/adult-removal/preflight',
+    body = { accountId: randomUUID() }
+  expect((await app.handle(post(path, body, { 'x-auth-user-id': userId }))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, 'x-auth-impersonator-id': randomUUID() })))
+      .status,
+  ).toBe(403)
+  expect(
+    (
+      await app.handle(
+        post(path, body, { 'x-internal-token': INTERNAL_TOKEN, 'x-auth-user-id': userId }),
+      )
+    ).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, approved: true }, headers))).status).toBe(400)
+  const response = await app.handle(post(path, body, headers))
+  expect(response.status).toBe(503)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  const confirm = await app.handle(
+    post(
+      '/auth/admin/adult-removal/operations',
+      {
+        operationId: randomUUID(),
+        caseId: randomUUID(),
+        accountId: randomUUID(),
+        expectedCaptureHash: 'a'.repeat(64),
+        expectedScopeHash: 'b'.repeat(64),
+        reason: 'Pedido de remoção conferido pela equipe com a família.',
+      },
+      headers,
+    ),
+  )
+  expect(confirm.status).toBe(503)
+  expect(seen).toEqual([
+    { userId, sessionId },
+    { userId, sessionId },
+  ])
 })
 
 test('fonte de propósito adulto está registrada e não aceita aprovação/identidade do navegador', async () => {
