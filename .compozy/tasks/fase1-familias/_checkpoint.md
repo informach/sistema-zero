@@ -3,6 +3,28 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa: coordenador nativo de seções preparado, sem DI.**
+LearningSectionFactsReader lê fatos consistentes e qualifica aula/blocos/origem;
+LearnerSectionProgressionService captura contexto antes de awaits e usa a mesma
+janela até conferência, evidência/progresso e reidratação. Recibos por nonce
+preservam resultado aceito sem duplicar efeito, inclusive após republicação.
+Cálculo e checks puros compartilhados com legado, sem mudar sua DI publicada.
+SQL 81/396; regressão pública exata 61/307; WIP local 65/330. Review024: UUIDs
+normalizados em schema comum, RED 0/1 → GREEN 1/5; confirmação independente,
+1 resolvido e 0 pendentes. Sem DDL nova ou classificação de dado real.
+021001 reproduzido no caminho local antigo REAL (aceitou efeito vencido);
+coordenador nativo recusa com rollback, mas achado continua aberto até integrar
+TODOS os consumidores. Guia conferencia-de-atividades-por-sujeito.md.
+Typecheck GitHub a0cb033 encontrou tool widened em seed de teste: retorno agora
+tipado typeof creations.$inferInsert, sem cast. SQL Catalog falhou antes de
+executar código por porta55432 ocupada no runner. Não afirmar esses checks
+aprovados; aguardar novos checks do próximo SHA. Global a0 ainda em andamento.
+Próximo: integrar pipeline nativo e suas decisões de acesso por finalidade;
+retirar writers legados, confirmar produtor Auth READY com verifiedActor antes
+da DI, depois demais consumidores, jobs, remoção V2 e UX. P1-01 única fechada.
+Preferências/Gateway LOCAL continuam fora desta publicação.
+
+
 **P1-02 ativa. Leitores de aparência e rascunhos preparados, sem DI.**
 LearningAppearanceReader deriva espaço pelo kind Auth, valida origem e lê quarto
 +inventário no mesmo snapshot. LearningLessonDraftReader exige aula/blocos ativos

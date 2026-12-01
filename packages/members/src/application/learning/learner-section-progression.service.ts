@@ -1,0 +1,166 @@
+import { ValidationError } from '@sistemazero/core/errors'
+import { awaitWithSignal } from '@sistemazero/core/http'
+import {
+  hasSectionProgression,
+  type PlatformAction,
+  sectionCompletionIssues,
+} from '@sistemazero/core/learning'
+import {
+  type LearningStorageContext,
+  LearningStorageContextSchema,
+} from '@sistemazero/core/learning-identity'
+import type { LessonWithContent } from '../../domain/course/course'
+import { LessonNotFoundError } from '../../domain/course/course.errors'
+import { hasComingSoonBlock } from '../../domain/course/lesson-block'
+import { LearningConflictError, SectionLockedError } from '../../domain/learning/learning.errors'
+import {
+  checkAvatarCustomization,
+  checkPaletteCustomization,
+  checkRoomCustomization,
+} from '../../domain/learning/platform-action-checks'
+import { PlatformActionRequestSchema } from '../../domain/learning/platform-action-evidence'
+import {
+  calculateSectionProgress,
+  type SectionSettle,
+  sectionProgressRevision,
+} from '../../domain/learning/section-progress-calculation'
+import type { LearningAppearanceReader } from '../../domain/ports/learning-appearance-reader.port'
+import type { LearningPlatformActionRepository } from '../../domain/ports/learning-platform-action-repository.port'
+import type { LearningPreferencesRepository } from '../../domain/ports/learning-preferences-repository.port'
+import type {
+  LearningSectionFacts,
+  LearningSectionFactsReader,
+} from '../../domain/ports/learning-section-facts-reader.port'
+import type { LearningSectionProgressRepository } from '../../domain/ports/learning-section-progress-repository.port'
+
+interface Dependencies {
+  facts: LearningSectionFactsReader
+  sections: LearningSectionProgressRepository
+  actions: LearningPlatformActionRepository
+  appearance: LearningAppearanceReader
+  preferences: LearningPreferencesRepository
+  clock: () => Date
+}
+interface ReadOptions {
+  settle?: SectionSettle
+  signal?: AbortSignal
+}
+export interface CheckLearnerPlatformAction {
+  id: string
+  sectionId: string
+  revision: string
+}
+
+/** Native learner orchestration. Caller supplies server-authorized content and one concrete Auth window. */
+export class LearnerSectionProgressionService {
+  constructor(private readonly deps: Dependencies) {}
+
+  private revisions(lesson: LessonWithContent) {
+    return lesson.blocks.map((block) => {
+      if (!block.contentRevision) throw new LearningConflictError()
+      return { id: block.id, revision: block.contentRevision }
+    })
+  }
+
+  private async settle(
+    context: LearningStorageContext,
+    lesson: LessonWithContent,
+    facts: LearningSectionFacts,
+    options: ReadOptions,
+  ) {
+    if (hasComingSoonBlock(lesson.blocks) || !hasSectionProgression(facts.structure.sections))
+      return undefined
+    const { view, newlyComplete } = calculateSectionProgress({
+      ...facts,
+      lesson,
+      settle: options.settle,
+      now: this.deps.clock(),
+    })
+    options.signal?.throwIfAborted()
+    if (!facts.structure.legacyLayout && newlyComplete.length)
+      await this.deps.sections.save(context, {
+        lessonId: lesson.id,
+        structureRevision: facts.structure.revision,
+        records: newlyComplete,
+        blockRevisions: this.revisions(lesson),
+      })
+    return view
+  }
+
+  private async readCaptured(
+    context: LearningStorageContext,
+    lesson: LessonWithContent,
+    options: ReadOptions,
+  ) {
+    const operation = () => this.deps.facts.read(context, lesson)
+    const facts = await (options.signal ? awaitWithSignal(operation, options.signal) : operation())
+    return this.settle(context, lesson, facts, options)
+  }
+
+  async read(
+    input: LearningStorageContext,
+    lessonInput: LessonWithContent,
+    options: ReadOptions = {},
+  ) {
+    const context = LearningStorageContextSchema.parse(input),
+      lesson = structuredClone(lessonInput)
+    return this.readCaptured(context, lesson, options)
+  }
+
+  private async verify(context: LearningStorageContext, action: PlatformAction) {
+    if (action === 'customize-avatar') {
+      const userId =
+        context.kind === 'adult_account' ? context.accountId : context.scope.identity.profileId
+      return checkAvatarCustomization(await this.deps.appearance.avatar(context), userId)
+    }
+    if (action === 'customize-room') {
+      const { state, inventory } = await this.deps.appearance.room(context)
+      return checkRoomCustomization(state, inventory)
+    }
+    return checkPaletteCustomization(await this.deps.preferences.getPalette(context))
+  }
+
+  async checkAction(
+    input: LearningStorageContext,
+    lessonInput: LessonWithContent,
+    commandInput: CheckLearnerPlatformAction,
+    options: ReadOptions = {},
+  ) {
+    const context = LearningStorageContextSchema.parse(input),
+      lesson = structuredClone(lessonInput)
+    options.signal?.throwIfAborted()
+    const request = PlatformActionRequestSchema.parse({
+      id: commandInput.id,
+      lessonId: lesson.id,
+      sectionId: commandInput.sectionId,
+      structureRevision: commandInput.revision,
+    })
+    const replay = await this.deps.actions.find(context, request)
+    if (replay)
+      return {
+        ...replay.result,
+        sectionProgress: await this.readCaptured(context, lesson, options),
+      }
+    const facts = await this.deps.facts.read(context, lesson)
+    if (facts.structure.revision !== request.structureRevision) throw new LearningConflictError()
+    const section = facts.structure.sections.find((item) => item.id === request.sectionId),
+      action = section?.completion?.platformAction
+    if (!section || !action)
+      throw new ValidationError('Esta seção não possui uma ação da plataforma.')
+    if (sectionCompletionIssues([section], lesson.blocks).length)
+      throw new ValidationError('Os critérios desta seção precisam ser ajustados pelo professor.')
+    const view = await this.settle(context, lesson, facts, options)
+    const current = view?.sections.find((item) => item.id === request.sectionId)
+    if (!current) throw new LessonNotFoundError('Seção não encontrada')
+    if (current.status === 'locked') throw new SectionLockedError()
+    const result = await this.verify(context, action)
+    options.signal?.throwIfAborted()
+    const receipt = await this.deps.actions.save(context, {
+      ...request,
+      sectionRevision: sectionProgressRevision(section, lesson),
+      blockRevisions: this.revisions(lesson),
+      result,
+    })
+    return { ...receipt.result, sectionProgress: await this.readCaptured(context, lesson, options) }
+  }
+}

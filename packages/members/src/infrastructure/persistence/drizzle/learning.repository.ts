@@ -33,7 +33,7 @@ import {
 } from './learning-activity-store'
 import { readLearningEvidence, readLearningEvidenceItem } from './learning-evidence-store'
 import { lockLearningOwner } from './learning-owner-lock'
-import { lockLessonStructure } from './lesson-structure'
+import { lockLessonStructure, readLessonStructure } from './lesson-structure'
 import {
   courses,
   learningAttempts,
@@ -99,11 +99,7 @@ export class DrizzleLearningRepository implements LearningRepository {
     })
   }
   async getStructure(lessonId: string) {
-    const [row] = await this.db
-      .select()
-      .from(lessonStructures)
-      .where(eq(lessonStructures.lessonId, lessonId))
-    return row ? { revision: row.revision, sections: row.sections } : null
+    return readLessonStructure(this.db, lessonId)
   }
   async saveStructure(
     lessonId: string,

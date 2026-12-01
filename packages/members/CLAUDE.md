@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: coordenação nativa de seções (01/12/2026, sem DI)
+
+LearnerSectionProgressionService captura contexto e conteúdo antes de awaits;
+facts, aparência/cor, evidência/progresso e reidratação usam a mesma janela.
+LearningSectionFactsReader usa snapshot único e confere aula/blocos/origem.
+LearningPlatformActionRepository grava nonce, evidência e progresso juntos;
+replay devolve resultado original após republicação, nova tentativa exige revisão
+atual. Schema comum normaliza UUIDs de pedido, nunca fingerprints opacos.
+Cálculo de seções e checks puros compartilhados com legado, sem nova DI pública.
+SQL 81/396; regressão pública exata 61/307; WIP local 65/330. Review024 resolvido
+com RED/GREEN e confirmação independente. Sem DDL.021001 reproduzido no legado
+local real; permanece pendente até corte completo dos consumidores. Não ativar
+sem produtor Auth READY com verifiedActor e decisão de licença até o efeito.
+Guia docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md.
+
+
 
 ## P1-02: aparência e rascunhos por sujeito (01/12/2026, leitores preparados)
 

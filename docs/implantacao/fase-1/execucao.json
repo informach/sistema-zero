@@ -163,6 +163,17 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_section_facts_and_platform_action_coordinator_prepared",
+          "documentation": "docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md",
+          "sql": "81pass/0fail/396asserts",
+          "publicHttpRegression": "61pass/0fail/307asserts, exact public pure extraction; unpublished provider cutover excluded",
+          "localCutoverRegression": "65pass/0fail/330asserts",
+          "review": "reviews-024: 1 resolved, 0 pending; UUID case RED0/1 to GREEN1/5, independently confirmed",
+          "legacyExpiryReproduction": "Actual local SectionProgressionService.checkAction + Drizzle, expired during evidence INSERT returned success, RED0/1; native coordinator rolls back with the original captured scope.021001 remains pending until full pipeline cutover.",
+          "scope": "Prepared native facts snapshot, concrete-context action checking, atomic evidence/progress and stable operation receipts. Shared pure section calculation and appearance checks preserve existing public contracts. No DI, routes, new DDL, operational classification or commercial release.",
+          "ciCorrection": "a0cb033 types run46581188796 identified widened tool in a draft fixture; corrected with explicit typeof creations.$inferInsert return. SQL run46581188781 Catalog failed before test code on occupied host port55432; no product workaround or runner reconfiguration. New GitHub checks required."
+        },
+        {
           "kind": "learning_appearance_and_lesson_draft_readers_prepared",
           "sql": "73pass/0fail/355asserts",
           "legacyCreationSql": "1pass/0fail/39asserts",

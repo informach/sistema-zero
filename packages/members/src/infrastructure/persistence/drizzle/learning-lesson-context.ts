@@ -43,7 +43,12 @@ async function assertFactProvenance(
 /** Qualifies the physical lesson namespace, not a commercial permission to open that lesson. */
 async function readLessonCourse(tx: Transaction, lessonId: string) {
   const [course] = await tx
-    .select({ id: courses.id, audience: courses.audience, learner: courses.learner })
+    .select({
+      id: courses.id,
+      audience: courses.audience,
+      learner: courses.learner,
+      modality: courses.modality,
+    })
     .from(lessons)
     .innerJoin(courses, eq(courses.id, lessons.courseId))
     .where(eq(lessons.id, lessonId))
@@ -55,7 +60,12 @@ async function readLessonCourse(tx: Transaction, lessonId: string) {
 async function lockLessonCourse(tx: Transaction, lessonId: string) {
   const reference = await readLessonCourse(tx, lessonId)
   const [course] = await tx
-    .select({ id: courses.id, audience: courses.audience, learner: courses.learner })
+    .select({
+      id: courses.id,
+      audience: courses.audience,
+      learner: courses.learner,
+      modality: courses.modality,
+    })
     .from(courses)
     .where(eq(courses.id, reference.id))
     .for('share')
@@ -86,13 +96,21 @@ export async function withLearningLessonRead<T>(
   context: LearningStorageContext,
   lessonId: string,
   clock: () => Date,
-  work: (tx: Transaction, coordinates: ReturnType<typeof learningSubjectCoordinates>) => Promise<T>,
+  work: (
+    tx: Transaction,
+    coordinates: ReturnType<typeof learningSubjectCoordinates>,
+    metadata: {
+      identity: LearningStorageIdentity
+      course: Awaited<ReturnType<typeof readLessonCourse>>
+    },
+  ) => Promise<T>,
 ): Promise<T> {
   return withLearningStorageRead(db, context, clock, async (tx, identity) => {
     await readLearningLessonSubject(tx, identity, lessonId)
-    assertLessonSubject(identity, await readLessonCourse(tx, lessonId))
+    const course = await readLessonCourse(tx, lessonId)
+    assertLessonSubject(identity, course)
     await assertFactProvenance(tx, learningSubjectCoordinates(identity), lessonId)
-    return work(tx, learningSubjectCoordinates(identity))
+    return work(tx, learningSubjectCoordinates(identity), { identity, course })
   })
 }
 

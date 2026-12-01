@@ -4,45 +4,19 @@ import type { LearningStorageContext } from '@sistemazero/core/learning-identity
 import { eq } from 'drizzle-orm'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
-import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type {
   IssueLearningCertificate,
-  LearningCertificate,
   LearningCertificateRepository,
 } from '../../../domain/ports/learning-certificate-repository.port'
 import {
-  type CertificateStorageRow,
-  certificateRecord,
   insertCertificateFact,
+  learningCertificateRecord,
   readCertificateFact,
 } from './certificate-store'
 import type { Database } from './db'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import { courses } from './schema'
-
-function projectCertificate(
-  row: CertificateStorageRow,
-  kind: LearningStorageContext['kind'],
-  owner: ReturnType<typeof learningSubjectCoordinates>,
-): LearningCertificate {
-  if (row.subjectKind === null) throw new LearningSubjectClassificationRequiredError()
-  if (row.subjectKind !== kind || row.userId !== owner.userId || row.accountId !== owner.accountId)
-    throw new LearningConflictError()
-  const record = certificateRecord(row)
-  return {
-    id: record.id,
-    courseId: record.courseId,
-    courseRef: record.courseRef,
-    serial: record.serial,
-    studentName: record.studentName,
-    courseTitle: record.courseTitle,
-    completedAt: record.completedAt,
-    issuedAt: record.issuedAt,
-    revokedAt: record.revokedAt,
-    workloadHours: record.workloadHours,
-  }
-}
 
 /** Prepared ownership persistence; issuance eligibility and identity confirmation remain in application. */
 export class DrizzleLearningCertificateRepository implements LearningCertificateRepository {
@@ -55,7 +29,7 @@ export class DrizzleLearningCertificateRepository implements LearningCertificate
     return withLearningStorageRead(this.db, context, this.clock, async (tx, identity) => {
       const owner = learningSubjectCoordinates(identity),
         row = await readCertificateFact(tx, owner.userId, courseId)
-      return row ? projectCertificate(row, identity.kind, owner) : null
+      return row ? learningCertificateRecord(row, identity) : null
     })
   }
 
@@ -64,7 +38,7 @@ export class DrizzleLearningCertificateRepository implements LearningCertificate
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity, at) => {
       const owner = learningSubjectCoordinates(identity),
         existing = await readCertificateFact(tx, owner.userId, command.courseId)
-      if (existing) return projectCertificate(existing, identity.kind, owner)
+      if (existing) return learningCertificateRecord(existing, identity)
       if (!command.studentName.trim() || !Number.isFinite(command.completedAt.getTime()))
         throw new ValidationError('Nome ou data de conclusão inválidos para o certificado.')
       const [course] = await tx
@@ -96,7 +70,7 @@ export class DrizzleLearningCertificateRepository implements LearningCertificate
       })
       const row = await readCertificateFact(tx, owner.userId, command.courseId)
       if (!row) throw new LearningConflictError()
-      return projectCertificate(row, identity.kind, owner)
+      return learningCertificateRecord(row, identity)
     })
   }
 }

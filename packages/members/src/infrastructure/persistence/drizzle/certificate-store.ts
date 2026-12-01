@@ -1,6 +1,9 @@
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import { and, eq, getTableColumns } from 'drizzle-orm'
 import type { CertificateRecord } from '../../../domain/certificate/certificate'
+import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
+import type { LearningCertificate } from '../../../domain/ports/learning-certificate-repository.port'
 import type { Database } from './db'
 import { certificatesIssued, courses } from './schema'
 
@@ -31,6 +34,31 @@ export function certificateRecord(row: CertificateStorageRow): CertificateRecord
     issuedAt: row.issuedAt,
     revokedAt: row.revokedAt ?? null,
     workloadHours: row.workloadHours ?? row.courseWorkloadHours ?? null,
+  }
+}
+
+export function learningCertificateRecord(
+  row: CertificateStorageRow,
+  identity: LearningStorageIdentity,
+): LearningCertificate {
+  if (row.subjectKind === null) throw new LearningSubjectClassificationRequiredError()
+  const subjectId = identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
+    creator =
+      identity.kind === 'adult_account' ? identity.accountId : identity.creatorAccountSnapshotId
+  if (row.subjectKind !== identity.kind || row.userId !== subjectId || row.accountId !== creator)
+    throw new LearningConflictError()
+  const record = certificateRecord(row)
+  return {
+    id: record.id,
+    courseId: record.courseId,
+    courseRef: record.courseRef,
+    serial: record.serial,
+    studentName: record.studentName,
+    courseTitle: record.courseTitle,
+    completedAt: record.completedAt,
+    issuedAt: record.issuedAt,
+    revokedAt: record.revokedAt,
+    workloadHours: record.workloadHours,
   }
 }
 

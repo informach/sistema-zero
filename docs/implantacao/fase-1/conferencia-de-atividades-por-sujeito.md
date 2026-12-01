@@ -1,0 +1,68 @@
+# Conferência de atividades por sujeito
+
+P1-02 em implementação. Os componentes descritos aqui estão preparados, sem
+registro nas rotas públicas ou na composição da aplicação.
+
+## Fluxo preparado
+
+`LearnerSectionProgressionService` recebe a aula carregada e autorizada pelo
+servidor e um contexto concreto emitido pelo Auth. Captura ambos antes de
+qualquer espera. Leitura dos fatos, conferência de aparência ou cor, gravação
+da evidência e leitura do progresso usam esse mesmo contexto. Não consulta o
+Auth com transações abertas e não renova a autorização para salvar um resultado
+obtido numa janela anterior.
+
+`DrizzleLearningSectionFactsReader` lê os fatos num único snapshot: conclusão,
+seções, atividades, quizzes, entregas, rascunhos e certificado quando necessário.
+Confere curso, publicação, blocos ativos e suas revisões contra a aula recebida.
+Recusa origem divergente ou histórico sem classificação. Não materializa dados
+em GET. A modalidade do curso define a ordem livre das oficinas existentes.
+
+O cálculo de seções foi extraído para `section-progress-calculation.ts`, usado
+tanto pelo fluxo antigo quanto pelo novo. Permanecem os critérios de bloqueio,
+envio em dia, objetivos e congelamento de partes concluídas. Uma execução do
+cálculo usa um único horário capturado. As regras de aparência e cor também são
+compartilhadas, sem duplicar a sua definição pedagógica.
+
+## Evidência e repetição
+
+Cada conferência recebe um UUID de operação estável, que será produzido pelo
+cliente na integração. O repositório correlaciona esse UUID ao sujeito, origem,
+aula, seção e revisão da estrutura. A primeira execução grava evidência,
+progresso e classificação numa mesma transação; deriva título, origem e horário
+no servidor. A expiração ao final do SQL causa rollback.
+
+Uma operação aceita devolve seu resultado original ao ser repetida, inclusive
+após republicação da estrutura. Não repete a evidência. Uma operação nova exige
+a revisão atual e pode conferir um estado diferente; isso não desfaz uma parte
+que já foi concluída. Reutilizar o UUID para outra finalidade produz conflito.
+Os UUIDs da requisição são normalizados por um schema comum; fingerprints de
+seção e bloco continuam tokens opacos e não são convertidos.
+
+## Evidência de verificação
+
+O teste de expiração foi primeiro executado com o caminho local antigo real,
+`SectionProgressionService.checkAction`, usando os repositórios Drizzle. Após
+ler a cor, um trigger de teste bloqueou o INSERT da evidência. Avançar o relógio
+além de `validUntil` e liberar a trava ainda retornou sucesso: RED, 0/1. O novo
+coordenador recusou a mesma situação e preservou apenas os dados anteriores à
+operação. Alterar o objeto do chamador durante a espera não amplia sua janela.
+
+A revisão também reproduziu um conflito indevido com UUIDs em maiúsculas:
+RED, 0/1; após normalização, GREEN, 1 teste e 5 asserções. A regressão SQL completa
+e a regressão de objetivos/HTTP estão registradas em `execucao.json` e nos logs
+externos da execução.
+
+## Condições para ativação
+
+Este recorte não encerra o achado 021001 no consumidor: o corte real ainda
+precisa integrar todos os leitores e escritores da aula, retirar os caminhos
+antigos e confirmar o produtor Auth com o contrato `verifiedActor` implantado.
+O contexto de identidade não é licença comercial. A decisão de acesso e seus
+prazos também precisam acompanhar o efeito autorizado na integração.
+
+Relatórios de responsáveis, prévias da equipe e jobs exigem autoridades próprias
+por finalidade. Não podem fabricar sessões de estudo para usar estes métodos.
+Criações, ferramentas, recompensas, recados, remoção de conta e a experiência dos
+responsáveis continuam no escopo pendente da P1-02. Não há nova migration,
+classificação de dados reais ou liberação comercial neste recorte.
