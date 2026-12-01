@@ -2171,3 +2171,31 @@ editável do pagador não prova titularidade da captura. Payments arbitra estorn
 crédito no CAS da origem; `billing.fundingBusy` suspende novas cotações sem apagar prazo/
 recibo histórico. Somente `409 CREDIT_SOURCE_BUSY` com `paymentCreation=not_started`
 libera a intenção como rejeição comprovada; 409 incerto/timeout conserva o despacho.
+
+## Pedido familiar V2 com vários componentes (P1-05, 01/12/2026)
+
+Guia: `docs/implantacao/fase-1/checkout-entrega.md`. Nada disso libera venda: as portas da família
+(P1-02), da biblioteca publicada (P1-10) e do ingresso (P1-16) recusam com 503 e o nome da
+dependência, e o Catalog não cota com `FAMILY_COMMERCE_ENABLED=false`.
+
+- **Código:** serviço em `src/server/checkout-components.ts`; montagem do snapshot V2, store, portas,
+  adaptadores do Gateway, DI e rota em `src/server/family-order/`. Rota interna
+  `POST /api/internal/family-orders/{create,status,select-profiles,attention}` com
+  `FUNNEL_INTERNAL_TOKEN` (a tela é da P1-18).
+- **Migration 0026:** `family_orders` (snapshot gravado uma vez, com sha), `purchased_components`,
+  `component_acceptances` (aceite por componente), `order_charges`, `order_fundings` e
+  `fulfillment_operations` (única por pedido, componente e geração; lease e recibo).
+- **Webhook:** `handlePaymentWebhook` pergunta primeiro ao `familyOrders.handlePayment`. `handled`
+  marca o evento como processado; erro devolve 502 `FAMILY_ORDER_RETRY` para o Payments reentregar.
+  Pagamento que não é de pedido segue o fluxo V1 de lead sem mudança.
+- **Armadilhas:**
+  - nunca regravar o snapshot: V2 inválido ou adulterado vai para `needs_review`, sem reler o
+    catálogo;
+  - o `orderId` sai da chave de idempotência e o `operationId` da operação é estável; repetir
+    webhook, ciclo ou chamada cai na mesma entrega;
+  - uma família só tem um pedido `awaiting_payment` por vez (trava advisory por família);
+  - o ciclo de retomada (30 s, `SKIP LOCKED`) sobe em `server/deps.ts`.
+- **Testes com banco:** `FAMILY_ORDERS_TEST_DATABASE_URL` (cria um banco novo por bateria) e, no
+  probe `tests/proposta/p1-05.test.ts`, também `ACCESS_RIGHTS_TEST_DATABASE_URL` (o probe sobe o
+  Members completo em outro processo). `FAMILY_ORDERS_TEST_REQUIRED=1` faz faltar a variável
+  reprovar em vez de pular.
