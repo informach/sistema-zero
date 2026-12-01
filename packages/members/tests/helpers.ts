@@ -908,6 +908,7 @@ export function buildApp(
     },
     webhooks: {
       grant,
+      internalToken: opts.internalToken,
       grantManual: new GrantManualEntitlementService({
         catalog,
         courses,

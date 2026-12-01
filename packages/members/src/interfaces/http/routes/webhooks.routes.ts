@@ -13,6 +13,7 @@ import {
   InvalidEntitlementCommandError,
   OfferNotFoundError,
 } from '../../../domain/entitlement/entitlement.errors'
+import { FinancialSourceUnavailableError } from '../../../domain/entitlement/financial-source.errors'
 import { currentChallengeKey } from '../../../domain/gamification/challenges'
 import { deterministicSourceId } from '../../../domain/gamification/source-id'
 import type { HubGateway } from '../../../domain/ports/hub-gateway.port'
@@ -31,6 +32,7 @@ import {
   StandaloneShowcaseWebhookBody,
   SubscriptionWebhookBody,
 } from '../dtos'
+import { readFinancialGrantInput } from '../financial-grant-input'
 import { getRawBody, isOversizeBody } from '../raw-body'
 import { assertWebhookSignature } from '../webhook-auth'
 
@@ -74,6 +76,8 @@ export interface WebhooksRoutesDeps {
   /** Canal de retorno: o hub manda o motivo da moderação do Mural → mensagem ao aluno. */
   teacherThreads: TeacherThreadsService
   webhookSecret: string
+  /** Existing Gateway → Members credential; required for the new financial protocol. */
+  internalToken?: string
   toleranceSeconds: number
   now: () => Date
   logger: Logger
@@ -111,8 +115,15 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
     .onTransform(verify)
     .post(
       '/grant',
-      async ({ headers, body, set }) => {
+      async ({ request, headers, body, set }) => {
         const deliveryId = resolveDeliveryId(headers)
+        const financial = readFinancialGrantInput({
+          request,
+          deliveryId,
+          internalToken: deps.internalToken,
+        })
+        // The atomic receiver is connected only after its transaction and review are complete.
+        if (financial) throw new FinancialSourceUnavailableError()
         if (deliveryId && (await deps.processed.isProcessed(deliveryId))) {
           return { ok: true, deduped: true }
         }

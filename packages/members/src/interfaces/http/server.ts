@@ -1,4 +1,5 @@
 import { swagger } from '@elysiajs/swagger'
+import { FINANCIAL_PURCHASE_GRANT_MAX_BYTES } from '@sistemazero/core/commerce'
 import {
   type AccountDeletionFence,
   assertAccountMutationAllowed,
@@ -162,6 +163,7 @@ const STUDIO_SEALED_PROOF_PATH =
   /^\/members\/internal\/creations\/studio\/seal\/(?:reserve|commit)$/
 
 function bodyLimitForPath(pathname: string, env: Env): number {
+  if (pathname === '/members/webhooks/grant') return FINANCIAL_PURCHASE_GRANT_MAX_BYTES
   if (PINTA_CAUSAL_PROOF_PATH.test(pathname) || STUDIO_SEALED_PROOF_PATH.test(pathname))
     return CREATION_PROOF_BODY_BYTES
   // O resumo do pacote (inventário + procedência); o manifesto em si nunca vem no corpo.

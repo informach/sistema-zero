@@ -1630,6 +1630,7 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     webhooks: {
       grant,
+      internalToken: env.INTERNAL_API_TOKEN,
       grantManual,
       revoke,
       processed,

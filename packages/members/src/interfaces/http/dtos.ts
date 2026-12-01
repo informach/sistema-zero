@@ -377,6 +377,8 @@ const PurchasedAccessPolicyBody = t.Union([
 ])
 
 export const GrantWebhookBody = t.Object({
+  // Preserved by Elysia; the signed JSON is strictly checked before legacy dedupe.
+  financialPurchase: t.Optional(t.Unknown()),
   // Validated by the shared strict contract before catalog access or any write.
   purchaseFulfillment: t.Optional(t.Unknown()),
   purchaseTermsVersion: t.Optional(t.String({ minLength: 1, maxLength: 200 })),
