@@ -166,6 +166,7 @@ const CATEGORY_ICONS: Readonly<Record<string, string>> = Object.freeze({
   'Jogo 3D': 'cube',
   'Jogo 3D Avançado': 'cube',
   'Mundo 3D': 'world',
+  Multiplayer: 'players',
   HTML: 'page',
   CSS: 'style',
   SVG: 'shapes',

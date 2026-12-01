@@ -3,6 +3,7 @@ import { gameKitPromptSummary } from './game-2d-advanced/aiSummary'
 import { gameThreeDPromptSummary } from './game-3d/aiSummary'
 import { gameKit3DPromptContext } from './game-3d-advanced/ai'
 import { GAME_EXTENSION_VISUAL_GUIDANCE } from './gameVisualPolicy'
+import { multiplayerPromptContext } from './multiplayer/ai'
 import { world3DPromptContext } from './world-3d/ai'
 
 export interface ServerMechanicDocument {
@@ -29,6 +30,11 @@ const documents: readonly ServerMechanicDocument[] = [
     content: gameKit3DPromptContext,
   },
   { extension: 'world-3d', title: 'Manual oficial — Mundo 3D', content: world3DPromptContext },
+  {
+    extension: 'multiplayer',
+    title: 'Manual oficial — Multiplayer (complemento)',
+    content: multiplayerPromptContext,
+  },
 ]
 
 export const SERVER_MECHANIC_DOCUMENTS: readonly ServerMechanicDocument[] = documents.map(

@@ -476,6 +476,11 @@ function placementFits(destinationOwner: Blockly.Block, movedRoot: Blockly.Block
 
     const contexts = nestedStatementContexts(containers)
     if (placement.forbiddenNested?.some((context) => contexts.has(context))) return false
+    // Dentro de uma regra do Multiplayer só entram efeitos de regra: nenhum comando local
+    // vira regra do servidor, nem escondido num "Para cada jogador" da regra.
+    if (contexts.has('multiplayer-rule') && !placement.nested.includes('multiplayer-rule')) {
+      return false
+    }
     const directContexts = nestedStatementContexts(containers.slice(0, 1))
     if (placement.forbiddenDirectNested?.some((context) => directContexts.has(context))) {
       return false

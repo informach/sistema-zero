@@ -5,6 +5,7 @@ import {
   gameKit3DModelItemName,
 } from '../official-extensions/game-3d-advanced/modelIR'
 import { GAME_RULES_DEFERRED_TYPES, gameRulesItemName } from '../official-extensions/game3dRules/ir'
+import { multiplayerLocalVariables } from '../official-extensions/multiplayer/classicIR'
 import type { JSStatement } from './schema'
 
 export type ProgrammingBodyTiming = 'immediate' | 'deferred' | 'invocable'
@@ -193,8 +194,10 @@ const CALLBACK_BODY_EXECUTION: ReadonlyMap<string, CallbackBodyExecution> = new 
     'w3d:onExplosion',
     'w3d:onDayNight',
     'w3d:onUpdate',
+    'mp:on',
   ]),
   ...callbackEntries('sync-callback', [
+    'mp:call',
     'g2d:withCooldown',
     'forEach',
     'traverseEach',
@@ -288,6 +291,8 @@ function localVariablesForChild(
   if (ruleItem) return first === 'body' ? [ruleItem] : []
   const animItem = gameKit3DModelItemName(statement)
   if (animItem) return first === 'body' ? [animItem] : []
+  const multiplayerItem = multiplayerLocalVariables(statement, first)
+  if (multiplayerItem) return multiplayerItem
   switch (statement.type) {
     case 'g2d:sceneEvent':
     case 'gk:sceneEvent':

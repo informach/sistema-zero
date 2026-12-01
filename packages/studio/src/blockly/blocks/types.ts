@@ -40,6 +40,12 @@ export type StatementContext =
    * IR é o `eventBody` de `ir/lifecycle.ts`, que sempre tratou esses corpos como evento.
    */
   | 'game-event-body'
+  /**
+   * Corpo de "Regra da ação" do Multiplayer: só efeitos de regra do servidor cabem aqui, e o
+   * conteúdo não vira código local (vai para `mp.rules.action`). Não entra nos contextos
+   * comuns de corpo, para nenhum comando local encaixar numa regra.
+   */
+  | 'multiplayer-rule'
 
 export interface BlockPlacement {
   root: readonly BehaviorArea[]

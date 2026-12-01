@@ -179,6 +179,27 @@ test('código arbitrário e namespace substituído não se tornam autoridade', a
     (await compile('python', `rules = sz.rules\n${source('python')}\nrules.action({})`)).ok,
   ).toBe(false)
 })
+test('Python recusa importar ou dar apelido ao namespace, em vez de esquecer as regras', async () => {
+  // Antes, `import sz as x` passava: `x.rules.action(...)` era tratado como código local e a
+  // regra sumia do artefato em silêncio.
+  for (const header of [
+    'import sz as x',
+    'import sz.rules',
+    'import sz.rules as regras',
+    'from sz import rules',
+    'from sz import rules as regras',
+    'from sz.rules import action',
+  ]) {
+    const result = await compile('python', `${header}\n${source('python')}`)
+    expect(result.ok, header).toBe(false)
+    if (!result.ok)
+      expect(JSON.stringify(result.diagnostics), header).toContain(
+        'sem importar nem dar outro nome',
+      )
+  }
+  // Um módulo de outro nome que só começa com "sz" continua livre.
+  expect((await compile('python', `import szinho\n${source('python')}`)).ok).toBe(true)
+})
 test('alteração de apresentação invalida o recibo, preservando o hash das regras', async () => {
   const original = project('javascript', source('javascript'))
   const a = await compile('javascript')

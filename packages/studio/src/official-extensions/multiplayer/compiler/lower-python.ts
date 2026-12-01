@@ -3,6 +3,7 @@ import {
   MULTIPLAYER_OPERATIONS,
 } from '@sistemazero/core/multiplayer'
 import { pythonFloatFromHex } from '../../../python/blocks/float'
+import { pythonBindingResolver } from '../../../python/blocks/scope'
 import type { PythonNode, PythonValue } from '../../../python/language/types'
 import { lowerBuilder, operationName } from './lower-ir'
 import {
@@ -147,6 +148,42 @@ export function lowerPython(tree: PythonNode, path: string, sourceLength: number
     }
     return fail(n)
   }
+  // Resolve imported identities in their lexical scope. A method of the child's object
+  // called import_module is not importlib; an imported function can have another local name.
+  let bindings: ReturnType<typeof pythonBindingResolver> | undefined
+  const resolver = () =>
+    (bindings ??= pythonBindingResolver(tree, new Set(['builtins', 'importlib'])))
+  const isModule = (value: PythonValue | undefined, module: string): boolean => {
+    const receiver = node(value)
+    if (receiver?.kind !== 'Name' || typeof receiver.fields.id !== 'string') return false
+    const reference = resolver().declaredReference(receiver)
+    return (
+      (reference?.kind === 'import' && reference.module === module && !reference.member) ||
+      (reference?.kind === 'unbound' &&
+        (receiver.fields.id === module ||
+          (module === 'builtins' && receiver.fields.id === '__builtins__')))
+    )
+  }
+  const isLibraryFunction = (
+    value: PythonValue | undefined,
+    module: string,
+    exported: string,
+    builtin = false,
+  ): boolean => {
+    const callee = node(value),
+      chain = member(value)
+    if (!callee || !chain) return false
+    if (chain.length === 1) {
+      const reference = resolver().declaredReference(callee)
+      return (
+        (builtin && chain[0] === exported && reference?.kind === 'unbound') ||
+        (reference?.kind === 'import' &&
+          reference.module === module &&
+          reference.member === exported)
+      )
+    }
+    return chain.length === 2 && chain[1] === exported && isModule(callee.fields.value, module)
+  }
   let count = 0
   const stack: { n: PythonNode; parent: PythonNode | null; depth: number; rules: boolean }[] = [
     { n: tree, parent: null, depth: 0, rules: false },
@@ -188,6 +225,49 @@ export function lowerPython(tree: PythonNode, path: string, sourceLength: number
     )
       fail(n, 'O nome sz é reservado ao Multiplayer. Renomeie a variável sem apagar seu código.')
     if (n.kind === 'arg' && n.fields.arg === 'sz') fail(n)
+    // `sz` é fornecido pelo complemento, nunca importado: `import sz as x`, `import sz.rules`
+    // e `from sz import rules` criariam um apelido, e as regras escritas por ele sumiriam.
+    // `from .sz import x` é um módulo do próprio aluno, não o namespace.
+    const level = n.fields.level as { literal?: string; value?: string } | null | undefined
+    const absolute = !level || (level.literal === 'int' && level.value === '0')
+    const imported =
+      n.kind === 'ImportFrom' && absolute
+        ? n.fields.module
+        : n.kind === 'alias' && parent?.kind === 'Import'
+          ? n.fields.name
+          : undefined
+    const namespaceName = (value: unknown) =>
+      typeof value === 'string' && (value === 'sz' || value.startsWith('sz.'))
+    if (namespaceName(imported))
+      fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
+    // `from builtins import sz as r` é o mesmo apelido por outro caminho.
+    if (
+      n.kind === 'ImportFrom' &&
+      absolute &&
+      n.fields.module === 'builtins' &&
+      Array.isArray(n.fields.names) &&
+      n.fields.names.some((item) => namespaceName(node(item)?.fields.name))
+    )
+      fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
+    // Os mesmos apelidos por caminhos dinâmicos: `__import__('sz')`, `importlib.import_module`,
+    // `getattr(builtins, 'sz')` e `builtins.sz` (inclusive com `builtins` apelidado) também
+    // esconderiam as regras.
+    if (n.kind === 'Call') {
+      const args = Array.isArray(n.fields.args) ? n.fields.args.map(node) : []
+      const literalAt = (index: number) =>
+        args[index]?.kind === 'Constant' ? args[index]?.fields.value : undefined
+      if (
+        (namespaceName(literalAt(0)) &&
+          (isLibraryFunction(n.fields.func, 'builtins', '__import__', true) ||
+            isLibraryFunction(n.fields.func, 'importlib', 'import_module'))) ||
+        (literalAt(1) === 'sz' &&
+          isLibraryFunction(n.fields.func, 'builtins', 'getattr', true) &&
+          isModule(args[0] ?? undefined, 'builtins'))
+      )
+        fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
+    }
+    if (n.kind === 'Attribute' && n.fields.attr === 'sz' && isModule(n.fields.value, 'builtins'))
+      fail(n, 'Use o namespace sz diretamente, sem importar nem dar outro nome a ele.')
     if (
       (['FunctionDef', 'AsyncFunctionDef', 'ClassDef'].includes(n.kind) &&
         n.fields.name === 'sz') ||

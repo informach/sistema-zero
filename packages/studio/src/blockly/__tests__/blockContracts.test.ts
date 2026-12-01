@@ -164,6 +164,10 @@ describe('contrato central de posicionamento', () => {
       'sz_js_try_catch',
       'sz_js_class',
     ])
+    // Corpo DECLARATIVO: os efeitos de "Regra da ação" (Multiplayer) não executam no navegador.
+    // Viram dados da regra (`mp.rules.action`) que o servidor confere; não há callback local
+    // para cronometrar, e a IR não guarda esse corpo como statements.
+    const declarativeContainers = new Set(['multiplayer_define_action_rule'])
     const all = [
       ...CORE_BLOCKS,
       ...OFFICIAL_CATALOG.flatMap((extension) => extension.blockly.blocks),
@@ -187,7 +191,8 @@ describe('contrato central de posicionamento', () => {
           contract.placement?.role !== 'event' &&
           contract.placement?.role !== 'loop' &&
           contract.bodyExecution === 'structural' &&
-          !syntacticContainers.has(block.type)
+          !syntacticContainers.has(block.type) &&
+          !declarativeContainers.has(block.type)
         )
       })
       .map((block) => block.type)

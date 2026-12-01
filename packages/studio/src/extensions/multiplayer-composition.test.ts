@@ -27,13 +27,22 @@ test('extensão indisponível não desaparece para fazer o arquivo abrir', () =>
   expect(source).toHaveLength(1)
 })
 
-test('Multiplayer ainda indisponível gera diagnóstico sem remover seu registro', () => {
+test('importação preserva a declaração do Multiplayer sem conceder rede ao projeto', () => {
+  // MP-29: o complemento existe no catálogo (oculto na loja). Abrir o arquivo guarda a
+  // declaração como veio; a execução online continua dependendo de autorização (MP-26).
   const source = [
     { id: 'game-2d', version: '2.1.0', installedAt: 1 },
     { id: 'multiplayer', version: '0.1.0', installedAt: 2 },
   ]
-  expect(() => sanitizeImportedExtensions(source)).toThrow('preservado')
-  expect(source.map((entry) => entry.id)).toEqual(['game-2d', 'multiplayer'])
+  const before = structuredClone(source)
+  const imported = sanitizeImportedExtensions(source)
+  expect(imported).toEqual(source)
+  expect(source).toEqual(before)
+  expect(findExtension('multiplayer')?.manifest.permissions).not.toContain('network')
+  // Sem motor, a composição continua recusada e o arquivo, preservado.
+  expect(() =>
+    sanitizeImportedExtensions([{ id: 'multiplayer', version: '1.0.0', installedAt: 1 }]),
+  ).toThrow('preservado')
 })
 
 test('lifecycle complementar não disputa o palco nem se apresenta como core', () => {
@@ -209,7 +218,10 @@ test('remoção Python não deixa complemento órfão nem muda a fonte', async (
 test('player e exportação recusam catálogo inválido em vez de executar uma parte', () => {
   expect(() => resolveJavaScriptClassicExtensions(['game-2d', 'game-3d'])).toThrow('principal')
   expect(() => resolveJavaScriptClassicExtensions(['game-2d', 'desconhecida'])).toThrow()
-  expect(() => resolveJavaScriptClassicExtensions(['game-2d', 'multiplayer'])).toThrow('preservado')
+  expect(() => resolveJavaScriptClassicExtensions(['multiplayer'])).toThrow()
+  const companion = resolveJavaScriptClassicExtensions(['game-2d', 'multiplayer'])
+  expect(companion.extensions.map((ext) => ext.manifest.id)).toEqual(['game-2d', 'multiplayer'])
+  expect(companion.installedPermissions).not.toContain('network')
   const individual = resolveJavaScriptClassicExtensions(['game-2d'])
   expect(individual.extensions.map((ext) => ext.manifest.id)).toEqual(['game-2d'])
   expect(individual.installedPermissions).not.toContain('network')
