@@ -1,3 +1,4 @@
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { AggregateRoot } from '../shared/aggregate-root'
 import { InvalidStateTransitionError, ValidationError } from '../shared/errors'
 import {
@@ -45,6 +46,10 @@ interface CustomerSnapshot {
 
 /** Representação serializável do agregado, usada pela camada de persistência. */
 export interface SubscriptionSnapshot {
+  /** Exact local child proven by the native creation response, independent of settlement. */
+  initialPaymentId?: string | null
+  /** Persisted with the native parent response, before the child may be materialized. */
+  initialProviderPaymentId?: string | null
   providerCreation?: ProviderCreation | null
   firstChargePricing?: FirstChargePricing | null
   id: string
@@ -76,6 +81,8 @@ export interface SubscriptionSnapshot {
 }
 
 interface SubscriptionState {
+  initialPaymentId: string | null
+  initialProviderPaymentId: string | null
   providerCreation: ProviderCreation | null
   firstChargePricing: FirstChargePricing | null
   version: number
@@ -164,6 +171,8 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       id,
       {
         version: 0,
+        initialPaymentId: null,
+        initialProviderPaymentId: null,
         providerCreation: null,
         firstChargePricing:
           input.firstChargeAmountInCents === undefined
@@ -228,6 +237,11 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       snapshot.id,
       {
         version: snapshot.version,
+        initialPaymentId:
+          snapshot.initialPaymentId == null
+            ? null
+            : IdentityUuidSchema.parse(snapshot.initialPaymentId),
+        initialProviderPaymentId: snapshot.initialProviderPaymentId ?? null,
         providerCreation: readProviderCreation(snapshot.providerCreation),
         firstChargePricing: snapshot.firstChargePricing ? { ...snapshot.firstChargePricing } : null,
         consumerId: snapshot.consumerId,
@@ -301,11 +315,59 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     return this.state.firstChargePricing ? { ...this.state.firstChargePricing } : null
   }
 
+  get initialPaymentId(): string | null {
+    return this.state.initialPaymentId
+  }
+
+  get initialProviderPaymentId(): string | null {
+    return this.state.initialProviderPaymentId
+  }
+
+  /** From the native creation response only; never from a notification, counter or later history. */
+  registerInitialProviderPayment(providerPaymentId: string): boolean {
+    if (
+      typeof providerPaymentId !== 'string' ||
+      providerPaymentId.length === 0 ||
+      providerPaymentId.length > 200 ||
+      !this.providerSubscriptionId ||
+      (this.state.providerCreation?.state !== 'CONFIRMED' &&
+        this.state.firstChargePricing?.providerChargeId !== providerPaymentId) ||
+      (this.state.firstChargePricing?.providerChargeId != null &&
+        this.state.firstChargePricing.providerChargeId !== providerPaymentId) ||
+      (this.state.initialProviderPaymentId !== null &&
+        this.state.initialProviderPaymentId !== providerPaymentId)
+    )
+      throw new ValidationError('Identidade nativa da cobrança inicial inválida')
+    if (this.state.initialProviderPaymentId === providerPaymentId) return false
+    this.state.initialProviderPaymentId = providerPaymentId
+    this.touch()
+    return true
+  }
+
+  /** The repository additionally checks this child's immutable owner/native identity under the source fence. */
+  bindInitialPayment(paymentId: string): boolean {
+    const identity = IdentityUuidSchema.safeParse(paymentId)
+    if (
+      !identity.success ||
+      !this.providerSubscriptionId ||
+      !this.initialProviderPaymentId ||
+      (this.state.providerCreation?.state !== 'CONFIRMED' &&
+        this.state.firstChargePricing?.providerChargeId !== this.initialProviderPaymentId) ||
+      (this.state.initialPaymentId !== null && this.state.initialPaymentId !== identity.data)
+    )
+      throw new ValidationError('A cobrança inicial não corresponde à criação confirmada')
+    if (this.state.initialPaymentId === identity.data) return false
+    this.state.initialPaymentId = identity.data
+    this.touch()
+    return true
+  }
+
   registerFirstCharge(chargeId: string): void {
     const pricing = this.state.firstChargePricing
     if (
       !pricing ||
       !chargeId ||
+      (this.initialProviderPaymentId !== null && this.initialProviderPaymentId !== chargeId) ||
       (pricing.providerChargeId && pricing.providerChargeId !== chargeId)
     )
       throw new ValidationError('Identidade da primeira cobrança inválida')
@@ -616,6 +678,8 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
 
     return {
       providerCreation: this.providerCreation,
+      initialPaymentId: this.initialPaymentId,
+      initialProviderPaymentId: this.initialProviderPaymentId,
       id: this.id,
       firstChargePricing: this.firstChargePricing,
       version: this.state.version,

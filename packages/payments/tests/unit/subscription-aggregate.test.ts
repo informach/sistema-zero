@@ -17,6 +17,51 @@ function build(overrides?: Partial<Parameters<typeof SubscriptionAggregate.creat
 }
 
 describe('SubscriptionAggregate', () => {
+  test('preço inicial especial conserva sua identidade nativa antes da liquidação', () => {
+    const subscription = build({ firstChargeAmountInCents: 300 }),
+      paymentId = crypto.randomUUID()
+    subscription.registerProviderSubscription('special-parent')
+    expect(() => subscription.registerInitialProviderPayment('not-yet-confirmed')).toThrow(
+      ValidationError,
+    )
+    subscription.registerFirstCharge('special-initial')
+    expect(subscription.registerInitialProviderPayment('special-initial')).toBe(true)
+    expect(subscription.bindInitialPayment(paymentId)).toBe(true)
+    expect(() => subscription.registerFirstCharge('different-native')).toThrow(ValidationError)
+    expect(subscription.initialPaymentId).toBe(paymentId)
+    expect(subscription.cyclesCompleted).toBe(0)
+    expect(subscription.chargeAmount('special-initial').amountInCents).toBe(300n)
+    expect(subscription.chargeAmount('later-cycle').amountInCents).toBe(1000n)
+  })
+  test('papel inicial exige criação confirmada, permanece imutável e não representa dinheiro', () => {
+    const subscription = build(),
+      paymentId = crypto.randomUUID()
+    expect(subscription.initialPaymentId).toBeNull()
+    expect(() => subscription.bindInitialPayment(paymentId)).toThrow(ValidationError)
+    subscription.prepareProviderCreation('SYNC', 'owned-initial-creation')
+    subscription.startProviderCreation(crypto.randomUUID(), new Date())
+    subscription.registerProviderSubscription('provider-initial')
+    expect(() => subscription.bindInitialPayment(paymentId)).toThrow(ValidationError)
+    expect(subscription.registerInitialProviderPayment('native-initial')).toBe(true)
+    expect(subscription.registerInitialProviderPayment('native-initial')).toBe(false)
+    expect(() => subscription.registerInitialProviderPayment('different-initial')).toThrow(
+      ValidationError,
+    )
+    expect(() => subscription.bindInitialPayment('not-a-payment')).toThrow(ValidationError)
+    expect(subscription.bindInitialPayment(paymentId)).toBe(true)
+    expect(subscription.bindInitialPayment(paymentId)).toBe(false)
+    expect(() => subscription.bindInitialPayment(crypto.randomUUID())).toThrow(ValidationError)
+    expect(subscription.initialPaymentId).toBe(paymentId)
+    expect(subscription.cyclesCompleted).toBe(0)
+    expect(subscription.toSnapshot().lastChargeId).toBeNull()
+    const restored = SubscriptionAggregate.restore(subscription.toSnapshot())
+    expect(restored.initialPaymentId).toBe(paymentId)
+    expect(restored.initialProviderPaymentId).toBe('native-initial')
+    restored.recordCharge('later-charge', new Date())
+    expect(restored.initialPaymentId).toBe(paymentId)
+    expect(subscription.toSnapshot().initialPaymentId).toBe(paymentId)
+  })
+
   test('atualizar cartão confirmado preserva plano, preço, ciclo e histórico', () => {
     const subscription = build()
     subscription.registerProviderSubscription('provider-qa')

@@ -346,6 +346,8 @@ export const subscriptions = paymentsSchema.table(
   {
     id: uuid('id').primaryKey(),
     firstChargePricing: jsonb('first_charge_pricing').$type<FirstChargePricing>(),
+    initialPaymentId: uuid('initial_payment_id').references(() => payments.id),
+    initialProviderPaymentId: text('initial_provider_payment_id'),
     firstChargeNextAttemptAt: timestamp('first_charge_next_attempt_at', { withTimezone: true }),
     version: integer('version').notNull().default(0),
     providerCreation: jsonb('provider_creation').$type<ProviderCreation>(),
@@ -393,6 +395,12 @@ export const subscriptions = paymentsSchema.table(
       sql`${t.reportingAudience} in ('kids', 'adult')`,
     ),
     uniqueIndex('subscriptions_consumer_idem_uq').on(t.consumerId, t.idempotencyKey),
+    uniqueIndex('subscriptions_initial_payment_uq')
+      .on(t.initialPaymentId)
+      .where(sql`${t.initialPaymentId} is not null`),
+    uniqueIndex('subscriptions_initial_provider_payment_uq')
+      .on(t.provider, t.initialProviderPaymentId)
+      .where(sql`${t.initialProviderPaymentId} is not null`),
     uniqueIndex('subscriptions_provider_sub_uq')
       .on(t.provider, t.providerSubscriptionId)
       .where(sql`${t.providerSubscriptionId} is not null`),

@@ -1,3 +1,4 @@
+import type { InitialPaymentBinding } from '../subscription/initial-payment-binding'
 import type { SubscriptionAggregate } from '../subscription/subscription.aggregate'
 
 /**
@@ -7,6 +8,8 @@ import type { SubscriptionAggregate } from '../subscription/subscription.aggrega
  */
 export interface SubscriptionRepository {
   save(subscription: SubscriptionAggregate): Promise<void>
+  /** Only a native creation response may supply this role. Does not prove money or a paid cycle. */
+  bindInitialPayment(input: InitialPaymentBinding): Promise<void>
   /** Permanent charge identity, parent update and outbox commit atomically; inbox retention cannot recount a cycle. */
   recordPaidCycle(input: {
     subscriptionId: string

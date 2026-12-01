@@ -295,6 +295,20 @@
       "when": 1796093689819,
       "tag": "0041_provider_financial_review_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796115795825,
+      "tag": "0042_initial_subscription_payment",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796115797656,
+      "tag": "0043_initial_subscription_payment_guards",
+      "breakpoints": true
     }
   ]
 }

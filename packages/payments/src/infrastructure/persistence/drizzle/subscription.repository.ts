@@ -1,6 +1,8 @@
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { and, eq, inArray, isNotNull, isNull, lte, or, sql } from 'drizzle-orm'
 import type { SubscriptionRepository } from '../../../domain/ports/subscription-repository.port'
 import { ValidationError } from '../../../domain/shared/errors'
+import { assertInitialPaymentBinding } from '../../../domain/subscription/initial-payment-binding'
 import {
   SubscriptionAggregate,
   type SubscriptionSnapshot,
@@ -40,6 +42,52 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
       (tx) => this.write(tx, subscription),
     )
     subscription.pullEvents()
+  }
+
+  async bindInitialPayment(input: Parameters<SubscriptionRepository['bindInitialPayment']>[0]) {
+    const subscriptionId = IdentityUuidSchema.parse(input.subscriptionId),
+      paymentId = IdentityUuidSchema.parse(input.paymentId)
+    if (!input.providerPaymentId || input.providerPaymentId.length > 200)
+      throw new ValidationError('Identidade da cobrança inicial inválida')
+    await this.financialSources.transact(
+      { kind: 'subscription', id: subscriptionId },
+      input.consumerId,
+      async (tx) => {
+        const [row] = await tx
+          .select()
+          .from(subscriptions)
+          .where(
+            and(
+              eq(subscriptions.id, subscriptionId),
+              eq(subscriptions.consumerId, input.consumerId),
+              eq(subscriptions.provider, input.provider),
+              eq(subscriptions.providerSubscriptionId, input.providerSubscriptionId),
+            ),
+          )
+          .for('update')
+        const [child] = await tx
+          .select({
+            id: payments.id,
+            subscriptionId: payments.subscriptionId,
+            consumerId: payments.consumerId,
+            provider: payments.provider,
+            providerPaymentId: payments.providerPaymentId,
+            method: payments.method,
+            amountInCents: payments.amountInCents,
+            currency: payments.currency,
+            metadata: sql<
+              Record<string, unknown>
+            >`payments.financial_contract_metadata(${payments.metadata})`,
+          })
+          .from(payments)
+          .where(eq(payments.id, paymentId))
+          .for('key share')
+        if (!row || !child) throw new ValidationError('Cobrança inicial não encontrada')
+        const subscription = SubscriptionAggregate.restore(rowToSnapshot(row))
+        assertInitialPaymentBinding(subscription, child, input)
+        if (subscription.bindInitialPayment(child.id)) await this.write(tx, subscription)
+      },
+    )
   }
 
   async recordPaidCycle(
@@ -127,6 +175,8 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
           lastChargeAt: values.lastChargeAt,
           metadata: values.metadata,
           firstChargePricing: values.firstChargePricing,
+          initialPaymentId: values.initialPaymentId,
+          initialProviderPaymentId: values.initialProviderPaymentId,
           canceledAt: values.canceledAt,
           cancelRequestedAt: values.cancelRequestedAt,
           cancellationRecord: values.cancellationRecord,
@@ -351,6 +401,8 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
 function snapshotToRow(snap: SubscriptionSnapshot): typeof subscriptions.$inferInsert {
   return {
     firstChargePricing: snap.firstChargePricing ?? null,
+    initialPaymentId: snap.initialPaymentId ?? null,
+    initialProviderPaymentId: snap.initialProviderPaymentId ?? null,
     id: snap.id,
     version: snap.version,
     consumerId: snap.consumerId,
@@ -383,6 +435,8 @@ function snapshotToRow(snap: SubscriptionSnapshot): typeof subscriptions.$inferI
 export function rowToSnapshot(row: SubscriptionRow): SubscriptionSnapshot {
   return {
     firstChargePricing: row.firstChargePricing,
+    initialPaymentId: row.initialPaymentId,
+    initialProviderPaymentId: row.initialProviderPaymentId,
     id: row.id,
     version: row.version,
     consumerId: row.consumerId,

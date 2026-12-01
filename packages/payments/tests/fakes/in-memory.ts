@@ -44,6 +44,8 @@ import type {
   WebhookDeliveryRepository,
 } from '../../src/domain/ports/webhook-delivery.port'
 import type { WebhookInbox } from '../../src/domain/ports/webhook-inbox.port'
+import { ValidationError } from '../../src/domain/shared/errors'
+import { assertInitialPaymentBinding } from '../../src/domain/subscription/initial-payment-binding'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import type { Money } from '../../src/domain/value-objects/money'
 import type { Logger } from '../../src/infrastructure/logging/logger'
@@ -839,6 +841,7 @@ export class InMemoryWebhookInbox implements WebhookInbox {
 
 /** Repositório de assinaturas em memória (espelha o de pagamento). */
 export class InMemorySubscriptionRepository implements SubscriptionRepository {
+  constructor(private readonly initialPayments?: Pick<PaymentRepository, 'findById'>) {}
   readonly byId = new Map<string, SubscriptionAggregate>()
   readonly outbox: OutboxMessage[] = []
   private readonly paidCycleIds = new Set<string>()
@@ -886,6 +889,15 @@ export class InMemorySubscriptionRepository implements SubscriptionRepository {
     const snap = subscription.toSnapshot()
     if (existing) snap.version = subscription.version + 1
     this.byId.set(subscription.id, SubscriptionAggregate.restore(snap))
+  }
+
+  async bindInitialPayment(input: Parameters<SubscriptionRepository['bindInitialPayment']>[0]) {
+    const subscription = await this.findById(input.subscriptionId),
+      payment = await this.initialPayments?.findById(input.paymentId)
+    if (!subscription || !payment) throw new ValidationError('Cobrança inicial não encontrada')
+    const child = payment.toSnapshot()
+    assertInitialPaymentBinding(subscription, { ...child, method: child.methodType }, input)
+    if (subscription.bindInitialPayment(child.id)) await this.save(subscription)
   }
 
   async recordPaidCycle(
