@@ -118,6 +118,13 @@ export function buildWorkContinuity(input: WorkContinuityCommand, at: Date) {
     (receipt.resource.kind !== 'created_work' || receipt.resource.tool !== grant.resource.tool)
   )
     fail()
+  // A criação livre só tem continuidade pela ferramenta livre (ou pela própria obra).
+  if (
+    receipt.resource.kind === 'created_work' &&
+    grant.resource.kind !== 'free_tool' &&
+    grant.resource.kind !== 'created_work'
+  )
+    fail()
   if (
     [
       'created_work',

@@ -63,6 +63,13 @@ export class SalvamentoIlegivelError extends Error {
 }
 
 /** O Members não está configurado ou não respondeu: desafios e cartões ficam fora por agora. */
+/** P1-03: o direito ao jogo não pôde ser conferido agora (Members ou Auth fora). Nunca libera. */
+export class DireitoIndisponivelError extends Error {
+  constructor(readonly causa?: unknown) {
+    super('Não foi possível conferir o acesso ao jogo agora')
+  }
+}
+
 export class PlataformaIndisponivelError extends Error {
   constructor(readonly causa?: unknown) {
     super('Os desafios e os cartões não estão disponíveis agora')

@@ -72,7 +72,7 @@ jobs:
           package: packages/members
           port: '55432'
           databases: sz_aulas_qa_ci studio_pro_review studio_test_zappy_135
-          command: bun test tests/db
+          command: bun test tests/db tests/proposta/p1-03.test.ts
           database_env:
             ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
             ACCESS_RIGHTS_TEST_REQUIRED: '1'

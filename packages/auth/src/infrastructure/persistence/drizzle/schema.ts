@@ -120,6 +120,137 @@ export const userDeletionReceipts = auth.table('user_deletion_receipts', {
   completedAt: timestamp('completed_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+/** Diagnostic cases only. No FK to identities that a separately confirmed V2 operation may remove. */
+export const adultRemovalCases = auth.table(
+  'adult_removal_cases',
+  {
+    id: uuid('id').primaryKey(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    state: text('state').$type<'draft' | 'cancelled' | 'confirmed'>().notNull(),
+    requestHash: text('request_hash').notNull(),
+    scopeHash: text('scope_hash').notNull(),
+    captureHash: text('capture_hash').notNull(),
+    captureRecord: jsonb('capture_record')
+      .$type<import('@sistemazero/core/account-removal/case').AdultRemovalCaseCaptureRecord>()
+      .notNull(),
+    scopeSnapshot:
+      jsonb('scope_snapshot').$type<
+        import('@sistemazero/core/account-removal/case').AdultRemovalScope
+      >(),
+    capturedAt: timestamp('captured_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    cancellationRecord:
+      jsonb('cancellation_record').$type<
+        import('@sistemazero/core/account-removal/case').AdultRemovalCaseCancellationRecord
+      >(),
+    cancellationHash: text('cancellation_hash'),
+    cancelledAt: timestamp('cancelled_at', { withTimezone: true }),
+    payloadPurgedAt: timestamp('payload_purged_at', { withTimezone: true }),
+    payloadPurgeOperationId: uuid('payload_purge_operation_id'),
+    payloadPurgeReason: text('payload_purge_reason').$type<'retention'>(),
+  },
+  (t) => [
+    index('adult_removal_cases_target_state_idx').on(t.targetAccountId, t.state),
+    index('adult_removal_cases_actor_capture_idx').on(t.actorId, t.capturedAt, t.id),
+    index('adult_removal_cases_retention_idx')
+      .on(t.expiresAt, t.id)
+      .where(sql`${t.scopeSnapshot} is not null`),
+    check(
+      'adult_removal_cases_state_ck',
+      sql`(${t.state} in ('draft','confirmed') and ${t.cancellationRecord} is null and ${t.cancellationHash} is null and ${t.cancelledAt} is null) or (${t.state}='cancelled' and ${t.cancellationRecord} is not null and ${t.cancellationHash} is not null and ${t.cancelledAt} is not null)`,
+    ),
+    check(
+      'adult_removal_cases_hash_ck',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.scopeHash} ~ '^[a-f0-9]{64}$' and ${t.captureHash} ~ '^[a-f0-9]{64}$' and (${t.cancellationHash} is null or ${t.cancellationHash} ~ '^[a-f0-9]{64}$')`,
+    ),
+    check(
+      'adult_removal_cases_dates_ck',
+      sql`isfinite(${t.capturedAt}) and isfinite(${t.expiresAt}) and ${t.expiresAt}=${t.capturedAt}+interval '720 hours' and (${t.cancelledAt} is null or (isfinite(${t.cancelledAt}) and ${t.cancelledAt}>=${t.capturedAt}))`,
+    ),
+    check(
+      'adult_removal_cases_json_ck',
+      sql`jsonb_typeof(${t.captureRecord})='object' and (${t.scopeSnapshot} is null or jsonb_typeof(${t.scopeSnapshot})='object') and (${t.cancellationRecord} is null or jsonb_typeof(${t.cancellationRecord})='object')`,
+    ),
+    check(
+      'adult_removal_cases_payload_ck',
+      sql`(${t.scopeSnapshot} is not null and ${t.payloadPurgedAt} is null and ${t.payloadPurgeOperationId} is null and ${t.payloadPurgeReason} is null) or (${t.scopeSnapshot} is null and ${t.payloadPurgedAt} is not null and isfinite(${t.payloadPurgedAt}) and ${t.payloadPurgedAt}>=${t.expiresAt} and ${t.payloadPurgeOperationId} is not null and ${t.payloadPurgeReason} is not null and ${t.payloadPurgeReason}='retention')`,
+    ),
+  ],
+)
+
+/** Immutable adult-only purpose/fence. No user FK; survives physical identity removal. */
+export const adultRemovalOperations = auth.table(
+  'adult_removal_operations',
+  {
+    id: uuid('id').primaryKey(),
+    caseId: uuid('case_id').notNull(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    captureHash: text('capture_hash').notNull(),
+    scopeHash: text('scope_hash').notNull(),
+    requestHash: text('request_hash').notNull(),
+    purposeHash: text('purpose_hash').notNull(),
+    confirmationRecord: jsonb('confirmation_record')
+      .$type<
+        import('@sistemazero/core/account-removal/confirmation').AdultRemovalConfirmationRecord
+      >()
+      .notNull(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'adult_removal_operations_case_fk',
+      columns: [t.caseId],
+      foreignColumns: [adultRemovalCases.id],
+    }).onDelete('restrict'),
+    uniqueIndex('adult_removal_operations_case_uq').on(t.caseId),
+    uniqueIndex('adult_removal_operations_target_uq').on(t.targetAccountId),
+    check('adult_removal_operations_target_ck', sql`${t.targetAccountId} <> ${t.actorId}`),
+    check(
+      'adult_removal_operations_hash_ck',
+      sql`${t.captureHash} ~ '^[a-f0-9]{64}$' and ${t.scopeHash} ~ '^[a-f0-9]{64}$' and ${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.purposeHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'adult_removal_operations_record_ck',
+      sql`jsonb_typeof(${t.confirmationRecord})='object' and isfinite(${t.confirmedAt})`,
+    ),
+  ],
+)
+
+/** Auth-only detachment receipt, retained independently of adult identity or child custody. */
+export const adultAuthDetachments = auth.table(
+  'adult_auth_detachments',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    purposeHash: text('purpose_hash').notNull(),
+    requestHash: text('request_hash').notNull(),
+    receiptHash: text('receipt_hash').notNull(),
+    record: jsonb('record')
+      .$type<
+        import('@sistemazero/core/account-removal/auth-detachment').AdultAuthDetachmentRecord
+      >()
+      .notNull(),
+    detachedAt: timestamp('detached_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'adult_auth_detachments_operation_fk',
+      columns: [t.operationId],
+      foreignColumns: [adultRemovalOperations.id],
+    }).onDelete('restrict'),
+    check(
+      'adult_auth_detachments_hash_ck',
+      sql`${t.purposeHash} ~ '^[a-f0-9]{64}$' and ${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.receiptHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'adult_auth_detachments_record_ck',
+      sql`jsonb_typeof(${t.record})='object' and isfinite(${t.detachedAt})`,
+    ),
+  ],
+)
+
 /**
  * Estado CANÔNICO da família de refresh. As linhas de `refresh_tokens` são
  * consumíveis/rotativas; revogação e modo de suporte precisam sobreviver à
@@ -1895,6 +2026,9 @@ export const schema = {
   users,
   accountDeletionPreparations,
   userDeletionReceipts,
+  adultRemovalCases,
+  adultRemovalOperations,
+  adultAuthDetachments,
   refreshTokenFamilies,
   refreshTokens,
   passwordResetTokens,

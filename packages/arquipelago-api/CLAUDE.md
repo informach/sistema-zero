@@ -1,32 +1,30 @@
 # CLAUDE.md — @sistemazero/arquipelago-api
 
-## O degrau da família (29/11/2026, Famílias e Escolas, lote 12)
+## Direito positivo ao jogo (P1-03, 01/12/2026; substitui o degrau da família do lote 12)
 
-O jogo fecha para a CONTA com APENAS matrículas da instituição e/ou do plano pelo código
-(`planoCompleto: false` de `GET /members/internal/arquipelago/degrau`, régua do
-`@sistemazero/core/family-tier`). A criança herda a conta (`contaId`); no adulto, a conta é a pessoa.
-- `Jogador.planoCompleto?` e `decidirAcesso`: `false` bloqueia com `MOTIVO_DO_DEGRAU`
-  (`publico-desligado`, depois de desligado, equipe e público; antes da lista). ⚠️ Motivo novo é
-  contrato do jogo compilado (ver o CLAUDE.md do contrato): por isso o reaproveitado.
-- `DegrauDaFamilia` (`application/degrau-da-familia.ts`, leitura `MembrosHttp.lerDegrau`, prazo
-  2 s): cache de 60 s por conta; ⚠️ falha ABERTA (Members desligado, fora, sem a rota ou com formato
-  estranho = abre, com `arquipelago.degrau.indisponivel` no log, e só tenta de novo 15 s depois).
-  A equipe nunca é consultada.
-- Onde vale: `ServicoDoJogo.acesso` (`/acesso` responde o motivo) e `lerLimiteDaFamilia` (o cartão
-  dos pais some), e a porta `exigirDegrau` (`interfaces/http/degrau.ts`, um `onBeforeHandle` no
-  servidor) antes de TODA outra rota de quem joga: 403 `ACESSO_BLOQUEADO` com o motivo. Fora da
-  porta: `/acesso`, `/cliente/*`, `/admin/*`, o responsável e a equipe; com o jogo já bloqueado pela
-  política, nada é lido no Members. Sem Members configurado, a porta não existe. O caminho é
-  comparado SEM a barra do fim (o Elysia casa `/acesso/` com `/acesso`).
-- Também na semana da família (`ServicoDaFamilia.semana`, dep `degrau.daConta`: a conta sem o
-  degrau completo não tem criança que "vê o jogo") e nas visitas de amigos
-  (`ServicoDasVisitasDeAmigos`, dep `degrau.planoCompleto`: a criança da conta anfitriã sem o degrau
-  não recebe convite nem tem a casa visitável; `veOJogo` virou assíncrono).
-- O formato da resposta (`DegrauDosMembrosSchema`) não é estrito: campo a mais não vira falha (que
-  abriria o jogo).
-- Testes: `tests/unit/acesso.test.ts` (bloco do degrau), `tests/unit/degrau-da-familia.test.ts`
-  (inclui o campo a mais), `tests/unit/degrau-familia-amigos.test.ts` (barra do fim, semana,
-  visitas) e `tests/integration/degrau.test.ts`.
+A criança do Kids só joga com uma FONTE atual (plano direto, jogo avulso, bolsa ou concessão manual
+da equipe) decidida pelo Members para a SESSÃO dela: `POST /members/internal/arquipelago/direito`
+(`{actor: {userId: conta, profileId: perfil, sessionId}, action}` → `AccessDecision` do Core; o
+Members prova a sessão de novo no Auth). Nunca por ausência de classificação nem pela conta.
+- `DireitoAoJogo` (`application/direito-ao-jogo.ts`, leitor `MembrosHttp`, prazo 3 s): cache por
+  perfil e sessão só dentro da janela da decisão (no máximo 2 s). ⚠️ Fecha na falha: Members fora,
+  sem configuração, sem resposta ou formato estranho = `indisponivel` (nunca libera). A equipe e o
+  público ADULTO não são consultados (o adulto não tem fonte positiva na F1 e segue só pela política).
+- `Jogador.sessaoId` vem de `x-auth-kids-session-id`; `Jogador.direito` (`liberado|negado|indisponivel`)
+  e `decidirAcesso`: qualquer valor diferente de `liberado` bloqueia com `MOTIVO_SEM_DIREITO`
+  (`publico-desligado`, reaproveitado: motivo novo é contrato do jogo compilado).
+- A porta `exigirDireito` (`interfaces/http/direito.ts`, `onBeforeHandle` no servidor) antes de toda
+  rota de quem joga: 403 `ACESSO_BLOQUEADO` sem fonte; 424 `DIREITO_INDISPONIVEL` com Members/Auth
+  fora (424, não 5xx, pelo disjuntor do gateway). `/acesso` (no `ServicoDoJogo`) responde o motivo e
+  também 424 na indisponibilidade. Fora da porta: `/acesso`, `/cliente/*`, `/admin/*`, o responsável,
+  a equipe e o adulto. A composição SEMPRE liga a porta: sem `MEMBERS_URL`/token, a criança não joga.
+- Cartão do tempo livre e semana da família: `POST /members/internal/arquipelago/cobertura`
+  (responsável na própria sessão, `read_progress` atual por perfil no Auth). Visitas de amigos:
+  `POST /members/internal/arquipelago/cobertura-das-casas` (só o fato de licença do anfitrião).
+  Cobertura indisponível = nenhuma criança vê / nenhuma casa aparece.
+- Testadores do jogo na staging recebem a fonte pela concessão manual do Admin (Direitos de acesso).
+- Testes: `tests/unit/acesso.test.ts`, `tests/unit/direito-ao-jogo.test.ts`,
+  `tests/unit/direito-familia-amigos.test.ts` e `tests/integration/direito.test.ts`.
 
 ## Planejamento editorial antes dos cursos, 02/11/2026
 

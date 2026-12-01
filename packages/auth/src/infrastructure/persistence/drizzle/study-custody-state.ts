@@ -45,24 +45,32 @@ export async function profileDelegationScope(
     : null
 }
 
-export function deviceCustodyActivePredicate() {
+/** Losing the financial principal does not revoke a different guardian's current study delegation. */
+export function familyStudyStatePredicate() {
+  return or(
+    eq(familyAccounts.state, 'active'),
+    and(eq(familyAccounts.state, 'recovery_pending'), isNull(familyAccounts.principalUserId)),
+  )
+}
+
+export function deviceStudyCustodyPredicate() {
   return or(
     isNull(studyDevices.familyId),
     sql`exists (
     select 1 from ${familyAccounts} where ${familyAccounts.id} = ${studyDevices.familyId}
-      and ${familyAccounts.state} = 'active'
+      and (${familyStudyStatePredicate()})
   )`,
   )
 }
 
-export function profileCustodyActivePredicate() {
+export function profileStudyCustodyPredicate() {
   return or(
     isNull(profiles.custodyKind),
     and(
       eq(profiles.custodyKind, 'family_account'),
       sql`exists (
       select 1 from ${familyAccounts} where ${familyAccounts.id} = ${profiles.familyId}
-        and ${familyAccounts.state} = 'active'
+        and (${familyStudyStatePredicate()})
     )`,
     ),
   )

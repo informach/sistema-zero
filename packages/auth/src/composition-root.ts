@@ -19,14 +19,20 @@ import { DesktopSessionService } from './application/desktop/desktop-session.ser
 import { EnsureBuyerService } from './application/ensure-buyer/ensure-buyer.service'
 import { GetMeService } from './application/get-me/get-me.service'
 import { GetOwnProfileService } from './application/get-me/get-own-profile.service'
+import { GuardianService } from './application/guardians/guardian.service'
+import { GuardianInvitationService } from './application/guardians/guardian-invitation.service'
 import { GuardianshipPolicyService } from './application/guardians/guardianship-policy.service'
 import { ChangeImpersonationModeService } from './application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from './application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from './application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from './application/impersonation/impersonation-session-validator'
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
+import { AdultRemovalCaseService } from './application/internal/adult-removal-case.service'
 import { InspectHistoryIdentitiesService } from './application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
+import { ReadAdultRemovalPreflightService } from './application/internal/read-adult-removal-preflight.service'
+import { ReadAdultRemovalPurposeService } from './application/internal/read-adult-removal-purpose.service'
+import { ReadConversationDeliveryLifecycleService } from './application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
@@ -74,15 +80,21 @@ import {
 import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleAdultRemovalCaseRepository } from './infrastructure/persistence/drizzle/adult-removal-case.repository'
+import { DrizzleAdultRemovalPreflightRepository } from './infrastructure/persistence/drizzle/adult-removal-preflight.repository'
+import { DrizzleAdultRemovalPurposeRepository } from './infrastructure/persistence/drizzle/adult-removal-purpose.repository'
 import { DrizzleAgeAssessmentRepository } from './infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from './infrastructure/persistence/drizzle/assurance-policy.repository'
 import { DrizzleAuditLogRepository } from './infrastructure/persistence/drizzle/audit-log.repository'
 import { DrizzleBrowserSessionRepository } from './infrastructure/persistence/drizzle/browser-session.repository'
 import { DrizzleConsentRepository } from './infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from './infrastructure/persistence/drizzle/consent-policy.repository'
+import { DrizzleConversationDeliveryLifecycleRepository } from './infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
+import { DrizzleFamilyRepository } from './infrastructure/persistence/drizzle/family.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleGuardianInvitationRepository } from './infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistence/drizzle/guardianship-policy.repository'
 import { DrizzleHistoryIdentityInspectionRepository } from './infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
@@ -430,6 +442,17 @@ export async function createApplication(env: Env): Promise<Application> {
   }
 
   const server = createServer({
+    familyManagement: {
+      guardians: new GuardianService(
+        new DrizzleFamilyRepository(db, () => crypto.randomUUID()),
+        () => new Date(),
+      ),
+      invitations: new GuardianInvitationService(
+        new DrizzleGuardianInvitationRepository(db, () => crypto.randomUUID()),
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    },
     guardianshipPolicies: new GuardianshipPolicyService(
       new DrizzleGuardianshipPolicyRepository(
         db,
@@ -499,6 +522,18 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     staffRecipientDirectory: new ReadStaffRecipientDirectoryService(
       new DrizzleStaffRecipientDirectoryRepository(db, () => new Date()),
+    ),
+    conversationDeliveryLifecycle: new ReadConversationDeliveryLifecycleService(
+      new DrizzleConversationDeliveryLifecycleRepository(db, () => new Date()),
+    ),
+    adultRemovalPreflight: new ReadAdultRemovalPreflightService(
+      new DrizzleAdultRemovalPreflightRepository(db, () => new Date()),
+    ),
+    adultRemovalCases: new AdultRemovalCaseService(
+      new DrizzleAdultRemovalCaseRepository(db, () => new Date()),
+    ),
+    adultRemovalPurpose: new ReadAdultRemovalPurposeService(
+      new DrizzleAdultRemovalPurposeRepository(db, () => new Date()),
     ),
     historyIdentityInspection: new InspectHistoryIdentitiesService(
       new DrizzleHistoryIdentityInspectionRepository(db, () => new Date()),

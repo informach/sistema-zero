@@ -5,10 +5,12 @@ import {
   ZAPPY_KNOWLEDGE_BACKFILL_RATE_LIMIT_PER_MINUTE,
   ZAPPY_SOURCE_REQUEST_MAX_BYTES,
 } from '@sistemazero/core/zappy'
+import { accessRightsGatewayRoutes } from './src/infrastructure/config/access-rights-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
+import { familyIdentityGatewayRoutes } from './src/infrastructure/config/family-identity-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
@@ -1465,6 +1467,7 @@ const config: GatewayConfigInput = {
     // `x-internal-token` (`authInternalTransforms`); o auth lê o `accountUserId` daí
     // e aplica o ownership. Path literal `/auth/profiles` (2 segmentos) não colide
     // com `/auth/admin/*`. PR2 fará o auth recusar a gestão em sessão DE PERFIL.
+    ...familyIdentityGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',
       methods: ['GET'],
@@ -1673,6 +1676,7 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
     ...familyPricingGatewayRoutes(catalogInternalTransforms),
+    ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),
     ...guardianshipPolicyGatewayRoutes(authInternalTransforms),

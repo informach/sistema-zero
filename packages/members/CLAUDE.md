@@ -1,5 +1,68 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: fonte do propósito adulto preparada (01/12/2026)
+
+AdultRemovalPurposeSource/domain/account-removal/purpose-source/gateway HTTP
+preparadosSEM DI. SóAuthactualconfirmedledger+targetadult viaS2S: sourceframe
+minimal/noSID-reason-childlist/correlation/hash/window<=2s/finalclock/frozenfacts.
+HTTP/network/JSON/hash/future-expired-backwardclock falham503, nuncaabsenceougrant.
+Confirmationnulléfactualausência, nãopermissão. Consumerfuturoexigeownjobdurável
+operationId+purposeHash/políticaadultnamespace; nuncaORaccountcreator paraapagar
+criança/UUIDigual. Sócomporapósconfirmarprodutorimplantado; Railwayaindad560,
+semesteendpoint. Core+gateway20/104, AuthSQL252/1306/HTTP140/563/reviewlimpo;
+semDDL/migration/MembersDI/worker/purga. HeldP102WIP/Gatewayintactos, P103outrafrente.
+Guiafonte-proposito-remocao-adulta.md; P102/021001/consumidores/corteabertos.
+
+
+## P1-02: consultas nativas dos broadcasts preparadas (01/12/2026)
+
+SystemTeamBroadcastService/Repository list/detail usam ownstaffread Auth atual e
+withSystemTeamConversationRead: RRreadonly/fence/timeout/prazo final. Confirmados
+globais; drafts/cancelados sem confirmação só autor. Manage continua independente
+porautor; isAuthor é fatoUI. Cursor SQLUTC6/UUID desc, destinatáriosUUID/status/
+1..100, resumo e matchingRecipients antescursor/filtro. Count emlote semN+1,
+regra compartilhada prévia/list/detail exige mensagem estável real/namespace/seq.
+DTO sem prova/SID/custódia/origem/pagador. validateBroadcastRecord puro extraído
+sem mudar worker. SQL288/1286 em2 arquivos (envios26/106; novos6/39), unit28/119
+em10 arquivos (envios8/38; novos2/15), reviewindependente limpo. SemDDL/DI/rotas/
+cron/cutover; P102/021001/journalgate e licença/roteamento/consumidores/V2/UX ainda
+abertos. Guia `docs/implantacao/fase-1/consultas-envios-equipe.md`. Novos checks
+remotos não são presumidos.
+
+
+## P1-02: ledger e worker de broadcasts nativos preparados (01/12/2026)
+
+SystemTeamBroadcastService/repositório obtêm autoridade própria/diretório e
+fatos lifecycle antes de SQL. Migration oficial0197_cuddly_mysterio cria só
+envio/destinatários, FK curto/índices próprios, sem alteração de tabela anterior.
+Comando imutável/nonce completo, append <=50 sem teto total, prévia RRreadonly
+com manifesto SQL, confirmação própria manage/CAS/30min. Worker confere propósito
+confirmado real/manifesto sob contas→perfis/quota→ledger; grava conversa nativa
+learner_profile/kids/profile +mensagem purpose própria+recibo atomicamente.
+Fonte indisponível mantém pendência; terminal/custódia/origem cancela, sem
+materialização. SID histórico não autoriza fonte atual; cercaA ou adultoUUIDigual
+nãoapagamcriança. Replay não adota PK nem recria destino apagado. Read exige
+mensagem estável e sequência infantil. SQL282/1247 (novos20/67), serviços/journal
+26/104 (novos6/23), revisão independente inicial/delta limpa. SEM DI/rotas/cron:
+política comercial de público, licença, roteamento, producersAuthimplantados,
+consumidores/V2/UX/corte ainda necessários; P102/021001 abertos. Guia
+`docs/implantacao/fase-1/envios-duraveis-equipe.md`. Promoção do journal Members
+continua bloqueada pelo runbook próprio. Tipos/globais deste SHA no GitHub.
+
+
+## P1-02: fonte de ciclo dos destinatários para worker preparada (01/12/2026)
+
+ConversationDeliveryLifecycleSource/gateway/capture exige purpose/op/IDs atuais,
+confereCore/eco/hashrequest+records/clock/lease/deepfreeze e503próprio, semfallback.
+SemSID/pessoa/role/nome nosfatos; nãoéaprovação dejob ougrant. Futuro worker deve
+validarpropósito confirmado real/lease/nonce/namespace/lifecycle soblocks antes
+efeito; só lêAuthantesTX. GatewaySEM DI atéproducerAuthconfirmadoimplantado.
+Core3/19/gateway5/16, regressão8files34/168, AuthSQL208/1009 HTTP137/536, review
+independente limpo; semDDL/job/envio/materialização/cutover. Review031fixtures
+dircorrigido:75e045 lanesGHTypesaprendizagem/identidade verdes46658085737,
+interfacespendentes. P102/021001/broadcasts/V2/UX/corteabertos. Guia
+ciclo-destinatarios-jobs.md.
+
 ## P1-02: consumidor do diretório atual preparado (01/12/2026, sem DI)
 
 staff-recipient-directory gateway envia sórequest/tokenprivado, confereCoreSchema/
@@ -601,6 +664,35 @@ e uso revalidam o prazo antes de devolver dados. O erro de domínio fica em
 O corte depende da implantação prévia de `/auth/internal/guardian-authorization` na staging.
 Não publicar o consumidor antes dessa prova. Migração183 e os arquivos desse corte ainda estão
 em integração no checkout de fase1; a presença deste texto não declara rollout concluído.
+
+## P1-03: decisão de acesso ligada, continuidade 30/90 e sombra (01/12/2026)
+
+Guia: `docs/implantacao/fase-1/direitos-acesso.md`. DI própria em `src/access-rights.composition.ts`
+(o `composition-root` só chama `createAccessRights`, espalha `accessRightsHttpDeps` no
+`createServer`, passa `direito` ao jogo e a sombra às rotas de membros, e liga `start/stop`).
+- Camadas: identidade atual do Auth (`access-identity`; ator da criança pelo `learner-storage` com
+  `verifiedActor`), política (`MembersAccessPolicyAuthority`: chaves dos pais, limite diário, posse
+  do trabalho; só retira ações), licença (`licenseCoverage`, união positiva) e auditoria. Sem Auth
+  configurado a identidade responde `null` (indisponível), nunca liberado.
+- `licenseCoverage` é só a camada de licença: serve à decisão, ao responsável, ao Admin e à sombra.
+  Não use para autorizar uso.
+- Migration 0198: `access_source_endings` (primeiro encerramento, gravado na mesma transação da
+  revogação; `endCause` do comando, padrão `commercial_end`), `access_work_starts`,
+  `access_work_continuity`, `access_manual_sources`, `access_shadow_observations` e índice de
+  retenção da auditoria. `applyAccessSourceInTransaction` aplica a fonte dentro da transação do
+  chamador (concessão manual e continuidade).
+- Worker (60 s, no `start`, sob `withSessionAdvisoryLock` com a chave
+  `ACCESS_RIGHTS_ADVISORY_LOCK_KEY`): `WorkContinuityService.runCycle` repete lotes cheios e emite
+  `work_continuity` por TRECHO (concessão × alocação, recibo único por início+concessão+alocação),
+  com o fim real = menor entre fim da concessão, `access_grants.revoked_at` (migration 0199, gravado
+  em toda revisão/revogação) e fim da alocação; trecho com sucessor contínuo da mesma fonte não gera.
+  Retenção (30 dias da sombra, 180 da auditoria) drena em lotes até esvaziar, com teto por ciclo.
+- Rotas: privadas `/members/internal/access/*` (token `MEMBERS_ACCESS_RIGHTS_TOKEN`, ausente =
+  401); jogo `/members/internal/arquipelago/{direito,cobertura,cobertura-das-casas}` (a `/degrau`
+  saiu); equipe `/members/admin/access-rights/*` (escrita só `superadmin|admin`, sem suporte);
+  responsável `/members/parents/family-access`.
+- ⚠️ Testes de banco: no Bun 1.3.11, `expect(promessa).rejects` sobre transação Drizzle/postgres-js
+  deixa a transação parada depois do BEGIN. Use `promessa.then(() => null, (e) => e.message)`.
 
 ## Fase 1: concessões positivas em sombra (30/11/2026, em integração)
 

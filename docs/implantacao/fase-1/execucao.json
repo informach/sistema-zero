@@ -13,11 +13,14 @@
   "proposalContractsSha256": "ea39e5fa309746aed052dd3717426328886a35493d6a235f385e498ac732f831",
   "releaseState": "not_released",
   "executionProtocol": {
-    "changedOn": "2026-11-30",
-    "direction": "Cada frente conclui uma etapa, revisa e corrige seus achados antes da próxima; P1-02 e P1-04 podem avançar em sessões separadas conforme autorização de 01/12/2026. Full review integrado ao final.",
+    "changedOn": "2026-12-01",
+    "direction": "Cada frente conclui uma etapa, revisa e corrige seus achados antes da próxima. P1-04 concluída; próxima frente indicada/aceita P1-03 em coordenação com P1-02. Aceite integrado da P1-03 depende da P1-02. Full review integrado ao final.",
     "activeTask": "P1-02",
-    "parallelAuthorizedTasks": ["P1-04"],
+    "parallelAuthorizedTasks": ["P1-03"],
+    "externalFrontHandoff": "Outra frente somente P1-03 conforme mensagem encaminhada; ao terminar aguarda novo escopo. Esta frente revisa integralmente, confere testes, corrige e integra a entrega antes de decidir com a direção a próxima atribuição.",
     "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
+    "efficiencyDocument": "docs/implantacao/fase-1/eficiencia-execucao.md",
+    "efficiencyPolicy": "Manter a organização atual até fechar P1-02. Blocos funcionais completos, no máximo dois em construção/revisão; avançar trabalho independente enquanto CI/review roda. Testes dirigidos durante construção, regressão no fechamento ou após nova mudança funcional. Registrar uma vez por bloco; não repetir documentos/revisões integrais por microajuste. Nenhum aceite, teste ou gate de implantação dispensado.",
     "order": [
       "P1-01",
       "P1-02",
@@ -164,6 +167,132 @@
       "acceptance": ["T01", "T02", "T03", "T04", "T27", "T36"],
       "status": "in_progress",
       "evidence": [
+        {
+          "kind": "guardian_management_full_flow_prepared",
+          "path": "docs/superpowers/plans/2026-12-01-p1-02-gestao-responsaveis.md",
+          "sql": { "passed": 276, "failed": 0, "assertions": 1451 },
+          "http": { "passed": 141, "failed": 0, "assertions": 570 },
+          "focusedBffGatewayLink": { "files": 5, "passed": 32, "failed": 0, "assertions": 225 },
+          "independentReview": ".compozy/tasks/fase1-familias/reviews-038/issue_001.md",
+          "qualification": "02a99dffb interfaces46719336418 and SQL46719336275 passed; actual browser five widths and full component interactions; screenshots tablet/mobile/accepted inspected. Identity/finance types passed. Learning failed on previous P1-03 legacy fixture; interface types failed on two new test fixtures mode=writable instead of write. Both corrected, focused16/83; new GitHub types required. No deployment claim.",
+          "scope": "Actual own parent-session management/preview APIs and DI, principal-only invitation/revocation, paginated guarded profiles independent of payer, public ordinary registration with direct Kids parent session, safe BFF compensation, fragment-only invitation link, themed Kids screens. No financial promotion, automatic email, DDL or real-account operation. P1-02 remains open for actual consumers, admission, distributed removal, 021001 and cutover. External P1-03 bb2 integrated but not accepted; additional independent findings require root fixes."
+        },
+        {
+          "kind": "adult_auth_detachment_prepared",
+          "path": "docs/implantacao/fase-1/desvinculacao-auth-remocao-adulta.md",
+          "sql": {
+            "passed": 265,
+            "failed": 0,
+            "assertions": 1388
+          },
+          "focusedRegression": {
+            "files": 8,
+            "passed": 41,
+            "failed": 0,
+            "assertions": 159
+          },
+          "migration": {
+            "tag": "0047_damp_wild_pack",
+            "newTables": 1,
+            "existingTablesChanged": 0,
+            "priorJournalEntriesUnchanged": 47
+          },
+          "independentReview": {
+            "findings": 1,
+            "corrected": 1,
+            "record": ".compozy/tasks/fase1-familias/reviews-037/issue_001.md",
+            "red": "0pass/1fail",
+            "green": "1pass/10asserts",
+            "sqlConcurrency": "1pass/6asserts"
+          },
+          "scope": "Prepared Auth detachment validates persisted confirmation and actual blocked target/version; ends adult-only relationships/credentials atomically with immutable receipt and 2s final guard. Preserves invitation-chain B, real JWT/refresh/tablet registered by A, child UUID equal adult, custody/evidence and financial separation. Current credential/challenge writers honor account fence; profile institution sources independent of historical creator. No mutating DI/routes/worker or physical finalization; peers/consumers/UX/cutover/P1-02/021001 remain open. Remote qualification pending."
+        },
+        {
+          "kind": "actual_auth_confirmed_adult_removal_purpose_source_prepared",
+          "sql": "252pass/0fail/1306asserts; new6/39; actualconfirmedledger/privateHTTP/absenttuple/corruption/expiry/realSQLtimeout/deletedactor+target/payloadpurge",
+          "http": "140pass/0fail/563asserts including server registration; positive endpoint uses actualSQL",
+          "coreGateway": "20pass/0fail/104asserts in5files; new8/42; typefixSQL1/13",
+          "review": "Independent read-only source/gateway/nullguard delta clean; scopedBiome18files/diff",
+          "guide": "docs/implantacao/fase-1/fonte-proposito-remocao-adulta.md",
+          "scope": "Core adult-removal/purpose explicitop/targetadult/purpose noactor-SID-proof-profileIDs. Authactualledgerop/target RRreadonly<=2s beforeTX/checkedAtatprojection/originaldeadline/finalguard/timeoutown503; validates actualimmutableconfirmedrecord/capture/request/purposehashes/correlations beforeminimalreceipt+scope/capturehash/fencedversion. Missingtuple/outrotargetnull, corrupt/errornevermissing. Historicalacceptance survivesabsentactor/target/payloadpurge withoutborrowedSID or renewal. Privateconfiguredtoken/nobearer-noxauth/no-store andrealDI. Memberscapture/gateway/error503 preparedNODI withrequest/hash/window/clock/frozenfacts/failclosed; consumerneeds ownjob+adultnamespace, nochildpurge/commercegrant. NoDDL/migrations/MembersDI/worker/purge/execution/production. Cac575502SQL46689346978/interfaces46689346959/learning+finance typespassed, identity46689347432failedonlytestnullableaccountspread; explicitbefore/afternonnullguard appliedwithoutcast, review035awaitsnewstaticCI. ActualRailwayAuthstilld560SUCCESS97526526, notnewproducer; donotcomposeconsumerbeforedeployment. P102/021001/V2operational/peers/finalization/consumers/UX/cutover/journalgate open; heldMembers/GatewayWIP preserved, P103nextotherfront."
+        },
+        {
+          "kind": "auth_adult_removal_confirmation_fence_prepared_no_runtime_composition",
+          "sql": "246pass/0fail/1267asserts; new14/79; TTL RED0/1→GREEN1/4 and staleaggregate refresh RED0/1→GREEN1/4",
+          "http": "139pass/0fail/556asserts; no confirmation route added",
+          "core": "12pass/0fail/62asserts; new4/18",
+          "review": "Independent review foundTTL corrected; TTL/securitytoken deltas clean; official0046snapshot1newtable+onlycaseStateConstraint/lineageverified",
+          "guide": "docs/implantacao/fase-1/confirmacao-remocao-adulta.md",
+          "scope": "Prepared confirm/read operation repository and immutable unique operation/case/adulttarget purpose, noUserFK. Own current regular superadmin+captureauthor, RCsortedaccounts/users→ownSID→nonce→case; same fullscopeSQLhash and retainedunexpiredcapture; wholeeffectwindow min2s/SID/caseTTL withtimeout/finalguard. Atomic operation+caseconfirmed+adultblocked/version++, nochild/guardian/custody/finance/license/device mutation. HistoricalACK beforetarget/TTL checks survivesabsenttarget/newownSID/payloadpurge, no renewal/reopen/recreate. Sharedactiveaccount/assertnotDeleting/legacycascade fence terminal ledger; refreshcreate accountadvisory→usersSHARE→actualcurrentstate/fences/receipt beforeanyINSERT preventsstaleaggregate credentials. Does not qualify allaccess-only emitters. RealJWT A denied afterstatusreset and B publicStudy continues samecreatorA/tabletA, includingequaladult/profileUUID. Auth0046official adds onlyoperations+caseStateCheck. NoDI/routes/Gateway/worker/peerpurge/finalphysicalremoval/production. Prioracc4 all4types46684401683/SQL46684401044/interfaces46684400778/SSH46684400838passed, review033resolved; newSHAneedsqualification. Directionaccepted nextparallelP103, integrationdependsP102. P102/021001/V2operational/peers/consumers/UX/cutover/journalgate remainopen; heldMembers/GatewayWIPunchanged."
+        },
+        {
+          "kind": "auth_adult_removal_draft_cases_prepared",
+          "sql": "232pass/0fail/1188asserts; new14/89; concurrency RED23505→GREEN1/3",
+          "http": "139pass/0fail/556asserts including registration of all3private routes; positive actualSQL",
+          "core": "8pass/0fail/44asserts; new4/22",
+          "review": "Independent read-only initial and delta clean; official0045snapshot exactly1newtable/0existingchanged/lineageverified",
+          "guide": "docs/implantacao/fase-1/casos-remocao-adulta.md",
+          "scope": "Capture/read/cancel diagnostic drafts only. Actual current own regular superadmin <=2s/session expiry/finalguard with private mandatory token noBearer/noXauth/noStore and realDI. WritesRC sorted account/user locks then ownSID and nonce/case; complete scope oneSQL snapshot >200 without page concatenation; readsRRreadonly. FullactorUID+command nonce and historicalACK after absenttarget/cancel/TTL/newownSID, no renew/reopen/recreation. Payload720hours separatemetadata, internalboundedSKIPLOCKED retention noHTTP/cron; corruption503 and JSONnull/SQLnullpurge reason constraints. Migration0045official newtableonly. No user/profile/guardian/family/session/license mutation or operational removal. Prior fde59f23types46673751480 identity failed on2HTTPtest typing errors now fixed by Coreparse and explicitheaders, no casts; priorSQL46673751442/interfaces46673751268passed. GlobalCIe33446669436899failed4browserinstall jobs apt/network, no deploy/bypass. NewSHAneedsremotequalification. P102/021001/confirmation+executionV2/consumers/UX/cutover/journalgate remainopen; heldWIP/P104untouched."
+        },
+        {
+          "kind": "auth_adult_removal_current_preflight_prepared",
+          "sql": "218pass/0fail/1099asserts; new6/53 including201profiles→200+1 and real SQL timeout",
+          "http": "138pass/0fail/543asserts including server registration; positive private endpoint uses actual SQL separately",
+          "core": "16pass/0fail/92asserts in5files; new4/22",
+          "review": "Independent read-only review clean; scoped Biome20files/diff",
+          "guide": "docs/implantacao/fase-1/preflight-remocao-adulta.md",
+          "scope": "Real own regular current superadmin SQL source with RR readonly <=2s/session expiry/final projection guard and own503. Private mandatory-config token no-Bearer/no-xauth/no-store route with real Auth DI. Explicit adult target account/legacy facts and five independent UUID pages<=200/totals before cursors: profiles to preserve by origin or guardian history, target guardianships, financial principal families including closed, memberships, and institution links explicitly account not equal-UUID profile. Absent creator does not erase profile facts; minimal references/versions/states/permissions/SQL microseconds, no names/email/DOB/consent bodies/deletion approval. Hash request+facts and full first-page/cursor validation, never a durable manifest/capability. Shared literal private-source guard preserves four earlier endpoints; staff session helper type actor-only, same SQL. No DDL/suspension/purge/deletion ledger/Gateway/consumer/production. Prior e334 all types46669436952/SQL46669436817 passed. New SHA needs own remote qualification; P1-02/021001/V2/consumers/UX/joint cutover and journal gate remain open."
+        },
+        {
+          "kind": "study_continuity_during_financial_principal_recovery",
+          "red": "0pass/1fail business failure: real B study recognition empty after explicit financial loss and physical A DELETE in owned local DB",
+          "sql": "212pass/0fail/1046asserts; new4/37; final code fixture narrowing focused1/2",
+          "unit": "study/guardianship policies10pass/0fail/44asserts",
+          "review": "Independent initial and equal-UUID/creator-device delta clean; scoped Biome/diff",
+          "guide": "docs/implantacao/fase-1/continuidade-recuperacao-financeira.md",
+          "scope": "Existing losePrincipal model distinguishes family financial recovery (recovery_pending/principalNULL) from profile custody recovery. Shared study predicate used by device/profile checks and readDeviceScope; preserves real own guardian/session/device/grant, active-ready family-custody profile and explicit organize_activities. No finance authority change, guardian promotion, custody/origin replacement, license or allowDeleted. Real Auth JWT/refresh/profile/private storage recognizes B after local physical A deletion, including child UUID equal A and device historically registered by A. Existing study management/new device/code work; closed/nonfinancial recovery/revocation/archive/profile custody pending remain denied. Fixture-only financial setup/DELETE is NOT operational V2 or external purge qualification. No DDL/newDI/routes. Members fix f3b758e98 learning/identity/finance types46668177516 and SQL46668177226 passed; interfaces still running. Review032 two resolved on failed lane confirmation. This Auth commit needs own remote checks/deployment; P1-02/021001/consumers/V2/UX/joint cutover and journal gate remain open."
+        },
+        {
+          "kind": "native_broadcast_query_type_fix_qualified",
+          "failedRun": 46666186985,
+          "failedJob": 142708647788,
+          "review": ".compozy/tasks/fase1-familias/reviews-032; two resolved; failed learning lane passed46668177516, identity/finance passed; interfaces still running",
+          "focused": "SQL26pass/0fail/106asserts",
+          "scope": "Closed object type preserves all five numeric count fields and satisfies SQL Record mapping without casts or generic index. Preview uses the shared recipients count once, removing duplicate overwrite. Prior b5 SQL46666187912 passed. Auth financial continuity is separate WIP: RED0/1 business failure, GREEN3/33, full211/1042 and unit10/44; no V2 remote claim. Publish type fix separately before Auth work; P1-02/021001 remain open."
+        },
+        {
+          "kind": "native_system_team_broadcast_queries_prepared",
+          "sql": "288pass/0fail/1286asserts in2files; broadcast26/106; new query6/39 including real RR concurrency with table lock",
+          "unit": "28pass/0fail/119asserts in10files; broadcast service8/38; query new2/15",
+          "review": "Independent read-only review clean; scoped Biome/diff",
+          "guide": "docs/implantacao/fase-1/consultas-envios-equipe.md",
+          "scope": "Own current staff read with RR readonly/fence/timeout/final window; global confirmed sends and author-only unconfirmed drafts. SQL UTC6/UUID list keyset, bounded UUID recipient/status page, counts before cursor/filter and batched aggregation without N+1. Shared stable real message/namespace/sequence read rule with preview. Public DTO omits staff proof/SID and child custody/origin/payer. Pure extracted ledger validator preserves worker behavior. Read never grants manage of another author or materializes identity. No DDL/DI/routes/cron/public cutover. Prior92ba14b2c SQL46664209869 and learning/identity/finance types46664209018 passed; interfaces still running in last query. New SHA needs own remote qualification. Audience/license/routing, remaining consumers/V2/UX/joint cutover and P1-02/021001/journal promotion gate remain open."
+        },
+        {
+          "kind": "system_team_native_broadcast_ledger_worker_prepared",
+          "migration": "0197_cuddly_mysterio; official generator; exactly two new tables, no prior table/index changes",
+          "sql": "282pass/0fail/1247asserts in2files; new20/67, including55targets and real SQL receipt timeout rollback",
+          "unit": "26pass/0fail/104asserts in10files; new service6/23",
+          "review": "Independent initial and final delta clean; scoped Biome/diff and snapshot comparison",
+          "guide": "docs/implantacao/fase-1/envios-duraveis-equipe.md",
+          "scope": "Own current staff manage/read and real directory correlation; immutable full-command nonce, additive <=50 recipient selections without total audience cap, readonly SQL manifesto, 30min own confirmation CAS. Worker reads lifecycle facts before SQL, validates actual persisted accepted purpose and manifest under account/profile/quota/ledger locks, then atomically writes native learner_profile/kids/profile conversation+message+receipt. Technical failures stay pending; actual terminal/custody/origin changes cancel explicitly; no fake SID, creator fence adoption or resurrection after ACK. Sequence read counts require stable real message. No DI/routes/cron/public audience policy, real sends/backfill/V2/cutover; actual positive eligibility/routing and current Auth producer deployment remain prerequisites. P1-02/021001 and journal promotion gate remain open. New SHA remote qualification pending."
+        },
+        {
+          "kind": "conversation_delivery_current_lifecycle_source_prepared",
+          "authSql": "208pass/0fail/1009asserts; new6/36",
+          "authHttp": "137pass/0fail/536asserts; includes server registration and purpose-specific503",
+          "coreAndGateway": "34pass/0fail/168asserts in8files; new Core3/19 and gateway5/16",
+          "review": "Independent review clean; review031 fixed; all four type lanes passed46658085737. Published lifecycle fae583341 types46660486913/SQL46660486287/interfaces46660486254/SSH46660486417 passed",
+          "guide": "docs/implantacao/fase-1/ciclo-destinatarios-jobs.md",
+          "scope": "Minimal actual current profile lifecycle facts for explicit conversation_delivery operation and ordered unique1..50 profile IDs, with absent/archived/pending states intact and exact SQL origin/custody/timestamps. No user/session/name or authorization booleans. Auth private token-required no-Bearer/no-xauth/no-store producer with real DI, RR readonly, at most2s lease/final guard, request+records digest and own503. Does not approve that a Members job exists: future worker must validate actual persisted accepted purpose/lease/nonce/namespace/lifecycle before effects. Pure custody projection shared without changing staff directory v1; exact prior SQL timeout code/cause classifier shared while preserving per-purpose errors. Members gateway/capture verifies operation/selection/hash/window and freezes facts, no consumer DI until actual producer deployment. No DDL/operational queue/messages/materialization/cutover; broadcasts/worker/effects/license/V2/UX and P1-02/021001 remain open. New commit remote qualification pending."
+        },
+        {
+          "kind": "staff_directory_test_type_qualification_fix",
+          "failedRun": 46652645544,
+          "findings": ".compozy/tasks/fase1-familias/reviews-031; 2 resolved; all four type lanes passed46658085737",
+          "focused": "Auth SQL search1/7; directory gateway6/19 within11/35 with local worker source gateway",
+          "scope": "Explicitly validate expected cursor array element; fixture satisfies actual Core record contract instead of widening enum strings. No production behavior/contract relaxation or cast. SQL46652645819, interfaces46652645587 and SSH46652645470 passed for fbee; corrected type run46658085737 passed all four lanes. Worker lifecycle source was separately published in fae583341 and qualified46660486913/46660486287. P1-02/021001 open."
+        },
         {
           "kind": "current_staff_recipient_directory_source_prepared",
           "authSql": "202pass/0fail/973asserts; new7/45",

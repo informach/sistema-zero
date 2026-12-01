@@ -5,11 +5,12 @@ import { StaffAuthorityUnavailableError } from '../../../domain/staff/staff-auth
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { refreshTokenFamilies, userDeletionReceipts, users } from './schema'
+import { isSqlWindowFailure } from './sql-window-failure'
 
 /** Shared actual own regular staff-session predicates. Caller owns transaction/window and resource purpose. */
 export async function readCurrentStaffSession(
   db: Pick<Database, 'select'>,
-  request: StaffConversationRequest,
+  request: Pick<StaffConversationRequest, 'actor'>,
   at: Date,
 ) {
   const [row] = await db
@@ -45,13 +46,6 @@ export async function readCurrentStaffSession(
 }
 
 export function throwStaffAuthoritySqlError(cause: unknown): never {
-  const seen = new Set<unknown>()
-  let current: unknown = cause
-  while (current && typeof current === 'object' && !seen.has(current)) {
-    seen.add(current)
-    if ('code' in current && ['55P03', '57014'].includes(String(current.code)))
-      throw new StaffAuthorityUnavailableError()
-    current = 'cause' in current ? current.cause : null
-  }
+  if (isSqlWindowFailure(cause)) throw new StaffAuthorityUnavailableError()
   throw cause
 }

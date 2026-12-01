@@ -1,6 +1,247 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — Gestão de responsáveis: navegador remoto aprovado; revisão P1-03 avançou.**
+02a interfaces46719336418/SQL46719336275 success: componentes reais em5larguras, criação/entrega
+perdida/reemissão, segredo no fragmento, prévia/aceite/retirada repetíveis, cadastro
+com senha configurada. Capturas1024/320/aceite inspecionadas: identidade parental
+preservada, sem overflow. Artefatos guardian-browser-02a em evidências. Tipos Auth/
+financeiro passaram; aprendizagem falhou por fixture legada degrau da P103, agora
+ajustada para exigir404 da rota removida e preservarMural/ranking. Tipos interfaces
+falharam em2fixtures com mode=writable; corrigido para write, testes16/83. Exige
+novo CI de tipos; publicação não é deploy.
+Review039:4achados +2residuais corrigidos/revistos, SQL20/93, unitários74/246.
+Nova0200 oficial só2CHECKs,0198/0199intactas; reviews036resolvidas. P103continua
+semaceite: adminSIDatual/propósito próprio eD1–D4 pendentes. Outrafrente semnovaetapa.
+Próximobloco fecha fluxo de sessão regular própria/Auth/borda/commit para direitos,
+sem emprestarSID nem autoridade de conversa. P102/021001/corte continuamabertos.
+
+**01/12 — P1-02: fluxo completo de gestão de responsáveis preparado para CI.**
+Core/Auth/Gateway/BFF/Kids: lista própria de crianças sob guarda, diretório por
+criança com autoridade atual e paginação, emissão/retirada/prévia/aceite de convite,
+revogação versionada e cadastro comum com sessão parental Kids. Principal com
+manage_consents administra; acompanhante não ganha poderes financeiros. Segredo
+no fragmento/POST, removido do endereço e guardado na aba por no máximo1h; nenhum
+email automático prometido. Reemissão explícita para entrega perdida/expirada.
+UI mantém ParentShell/tokens/Baloo e confirma ações sensíveis. Review038 corrigiu
+compensação da sessão emitida quando pedido/cookies falham; delta independente
+limpo. SQL276/1451; HTTP141/570; BFF/Gateway/link32/225; Biome52 limpo. Nenhuma DDL.
+Navegador real e tipos deste bloco ainda pendentes no GitHub; fixtures controladas
+não qualificam autoridade. Sem ações em contas reais. Plano de gestão detalha o
+escopo. P1-02 segue aberta: consumidores/admissão/corte/remoção distribuída/021001.
+Entrega externa bb2 integrada preservando WIP Members; P1-03 não aceita, achados
+de continuidade/namespace/prazos/admin/retry/CHECKs ainda exigem correção. Outra
+frente termina tipos/registro somente. CI502 real tratado com retry limitado de
+GET, testes99/242 e revisão limpa; sem bypass nem implantação manual.
+
+**01/12 — P1-02 ativa; encerramento dos vínculos Auth preparado e revisado.**
+Nova Auth0047 oficial acrescenta somente adult_auth_detachments; snapshot e
+journal anteriores intactos. Propósito confirmado real, alvo bloqueado/versionado,
+janela própria de 2s até após INSERT, recibo atômico e replay histórico. Libera
+principal (active→recovery/closed permanece closed), encerra só vínculos e
+credenciais adultos. B mantém guarda por convite, JWT/refresh e tablet cadastrado
+por A; UUID igual adulto/perfil continua separado. Fontes institucionais do perfil
+independem do criador, conta cercada não reativa. Desktop respeita ordem da conta.
+Review037: recriação tardia de OTP/reset/handoff corrigida nos writers com trava
+e estado atuais; RED0/1→GREEN1/10, concorrência real1/6, delta independente limpo.
+SQL265/1388; regressão unitária41/159. Sem DI/rota mutadora/worker/DELETE operacional.
+Guia desvinculacao-auth-remocao-adulta.md. Qualificação remota deste delta pendente.
+Continuam abertos peers Members/Hub, finalização, consumidores, UX, corte e021001.
+Outra frente891cba198 integrada sem perder WIP local de composição (patch de
+preservação em evidências). P103 NÃO aceita: revisão independente encontrou
+revogação de continuidade, namespace de fontes, retry manual, prazo parental e
+autoridade administrativa; dois CHECKs reviews036 ainda sem correção forward.
+Root fará ajustes/revisão e integração. Types891 falhou; SQL/interfaces passaram.
+Não atribuir nova etapa à outra frente. WIP anterior Members/Gateway preservado.
+
+
+**Direção 01/12: otimizar processo, manter organização até fechar P1-02.**
+Não trocar agora para implementador de todasetapas/coordenador separado. Seguir
+eficiencia-execucao.md: blocosfuncionais completos/max2emconstrução-review,
+avançarindependente enquantoCI/reviewroda, casosdirigidos e regressãonofechamento,
+documentar1vezporbloco/CLAUDEsóinvariantesnovas. P103outrafrenteconformeautorizado.
+CItypes52pacotesseq1483.44s medidos→4runners/1compiladorcada8GiB, estima370–371s
+porgrupo; novotemporealaindapendente. ci requiredsemprefalhasequalquergrupofalha/
+skip/cancel. 64outrossteps/11outrosjobs/concurrency/deployidênticos; testes27/176,
+reviewlimpo. Semvalidacaopesadalocal/bypass/cancelmanual. PublicarsóCI/processo,
+semAuth0047WIP. H984types46692266042success; review035podeserresolvida.
+AuthdesvinculaçãoEMCONSTRUÇÃO/NÃOTESTADA: nova0047oficialdraft/unpublished,
+Coreauth-detachment/domainFamily/helperOpProjection/context/record/mutations/
+repository. SemDI/rotas/worker/produção. PrecisaSQLsmoke+Breal/review efixordem
+desktopconsume/revoke antesdetocarpairings/desktopcredenciais (ordematualinversa).
+Plano2026-12-01-p1-02-desvinculacao-auth-remocao-adulta.md. Members/GatewayWIP
+preservado. RetomarimediatamentefluxoAuth, semnovoscomponentesauxiliaresdesnecessários.
+
+
+**P1-02 ativa: fonte real do propósito adulto preparada/revisada.**
+Coreaccount-removal/purpose +AuthDI/POSTprivateactualledgerreadonlyRR/<=2s
+desdeantesTX/projeção/finalguard/timeout503. Requestpurpose/op/targetadultsem
+actor/SID/proof/profileIDs; verificaOpRecordactualhashes/correlações antes
+DTOminimo purposehash/capturehash/scopehash/fencedversion/counts. Tuplemissing
+ououtrotargetnull; corrupção503nãomissing. SemSID/reason/guardas/fullsnapshot.
+HistóricoactualnãoemprestaSID: actor/targetpodemausentar/payloadexpurgar,
+hashes/datasnão renovam. Membersport/capture/gateway/503 preparados SEMDI,
+request/hash/window/clock/factsfrozen/failclosed. Consumoexigeownjob/namespace
+adulto; fonte não autoriza exclusão infantil/UUIDigual. SQL252/1306(novos6/39),
+HTTP140/563, Core+gateway8/42/regressão20/104/focoTypefix1/13; reviewlimpo;
+Biome18/diff. SemDDL/alterarschema/migration/worker/purga/execução/produção.
+Cac575502types46689347432falhouidentitysóTS2769testbefore.accountnullable;
+guardbefore/afternonnullsemcastaplicado, review035pendentequalificaçãonova.
+CacSQL46689346978/interfaces46689346959/aprendizagem+financeiroverdes;
+tiposinterfacesaindaandando. RailwayAuthconfirmadoainda d560SUCCESS97526526,
+semnovoprodutor; NÃOcomporconsumidorantesdeploy. Guiafonte-proposito-remocao-adulta.md.
+P102/021001/peers/finalização/consumidores/UX/corte/journalgateabertos. P103
+outrafrenteindicada, Members/GatewayWIPpreservado. Próximoprotocolopeeradultonly.
+
+
+**P1-02 ativa: confirmação/cerca adulta preparada, sem DI/rotas/worker.**
+Coreconfirmation +Authopledger imutável/uniqueop-case-target/semUserFK;
+ownregularSupadmin atual+autor/RCsortedaccounts-users→SID→nonce→case/
+scopeinteg1SQLigual/guard2s+SID+TTL atéfim. Atomicop+caseconfirmed+blockadult/
+version++; nãotoca perfis/guarda/família/custódia/licença/aparelho. ACKhistórico
+antesalvo/TTL/novaSID/ausência; não renova/reabre/restaura; cancel/newcapturerecusados.
+Auth0046oficial1newtable+somentecheckstatecase/snaplineage0outrosDDL.
+Activeaccount/assertnotDeleting/legacyguard reconhecemV2terminal; refreshemission
+agoraaccountadvisory→usersSHARE→fatosatuais antesqualquerINSERT, nostaleaggregate.
+Review034TTL RED0/1→GREEN1/4; securitytoken RED0/1→GREEN1/4; deltasindependentes
+confirmadoslimpos. SQL246/1267(novos14/79), HTTP139/556, Core12/62(novos4/18).
+JWT Anegado apósfence/statusreset, Bcontinuaestudopúblico/JWTreal noaparelhoA/
+origemA, inclusiveadultUUID=profile. SetupSQL30s sómigrations, produto2s mantido.
+acc4passoutodos4tipos46684401683/SQL46684401044/interfaces46684400778/SSH46684400838,
+review033resolvida; novoSHAprecisa checks. Guia confirmacao-remocao-adulta.md.
+DireçãoaceitoupróximafrenteP103, coordatualizada; P104concluída. P102/021001/
+finalizaçãofísica/peers/consumidores/UX/corte/journalgateabertos. WIPMembers/Gateway
+intacto. ContinuarprotocoloV2compeersreais/consumidores, semcascataantiga/fakeprova.
+
+
+**P1-02 ativa: caso adulto draft/cancel/read/retenção implementado e revisado.**
+Core/account-removal/case +AuthDI/3rotas privadas/tokenconfig/noBearer/xauth,
+ownregularSupadmin real/lease<=2s. WritesRC+locks ordenados+scope1SQL; readsRR.
+REDconcorrência23505→GREEN1/3; captura integral201perfils/µs semteto200 nem
+páginasconcatenadas. NoncecompletoUID+comando/ACKapósalvoausente/TTL/cancel sem
+renovar/recriar; novaSIDprópria permitida. Sóautor cancela comscopehash/reason.
+PayloadTTL720h separado dos metadados; retentioninterna boundedSKIPLOCKED,
+semrota/cron; JSONnull/motivoSQLnullrejeitados. Auth0045geradaoficialmente,
+somente1tabelanova/0alterações antigas/lineageverificado. Nãooperauser/perfil/
+guarda/família/licença/sessão/purgaexterna/removalV2. ScopeORsópreservação.
+SQL232/1188(novos14/89), HTTP139/556, Core8/44; reviewindependente/delta limpos.
+Guia casos-remocao-adulta.md. CorrigidostiposdotesteHTTPpreflightfde59f23:
+JSONunknown→Coreparse/headersRecord, semcasts; run46673751480falhouidentidade,
+SQL46673751442/Interfaces46673751268verdes. NovoSHAprecisa CI próprio.
+Globale33446669436899falhou4jobs eminstallbrowser/apt/rede, semdeploy;
+nãobypass. P102/021001/consumidores/UX/confirmar+executarV2/corte/gatejournal
+abertos; WIPantigo/P104intactos. Seguir propósito confirmado V2 e consumidores.
+
+
+**P1-02 ativa: inventário Auth da remoção adulta preparado/revisado.**
+Core/account-removal e produtor Auth com DI real/token configurado obrigatório,
+noBearer/xAuth/noStore; próprio superadmin regular atual, RRreadonly/lease<=2s/
+fim da projeção/timeout/503. Conta/reciboslegados e5coleçõesUUID independentes
+<=200/totalantescursor: perfisPRESERVAR origem ouguardaA, guardasA, família
+principalA(inclclosed), membershipsA e linksaccountA(excluiperfilUUIDigual).
+Hashrequest+facts/µs/NULL/ausência, semnomes/email/DOB/corpos/aprovação deapagar;
+páginas não viram manifesto/capability. Guard privado literal4sources compartilha;
+helperstaff sódeclara actor, SQL/projeções/hashv1 mantidos. SQL218/1099(novos6/53;
+201→200+1 e timeoutreal), HTTP138/543, Core16/92(novos4/22), reviewindependente
+limpo; semDDL/Gateway/consumer/efeito/ledger/suspensão/purgaV2. P102/021001,
+V2operacional/consumidores/UX/corte/gatejournal abertos, WIP antigo/P104 intactos.
+e33414ddd passou quatro lanes tipos46669436952 eSQL46669436817; novoSHAprecisará
+checks próprios. Guia preflight-remocao-adulta.md. Próximo propósito durável
+V2/consumidores, respeitando namespace/preservação e sem cascata antiga.
+
+
+**P1-02 ativa: continuidade financeira do estudo corrigida e revisada.**
+Perda explícita do principal pelo agregado significa família recovery_pending/
+principalNULL, não custódia pendente do perfil. Predicado compartilhado Study/
+DeviceScope conserva guarda/SID/grant/aparelho reais/perfilactive-ready. Nenhum
+financeiro, consentimento, custódia ou licença alterado; B nãoépromovido.
+RED0/1 real seguidoGREEN4/37 e fullAuth212/1046, políticas10/44/fococódigo1/2;
+reviewindependente inicial/delta limpos. ProvaAuth após DELETE físico A somente
+emfixture, inclusive perfilUUIDigualA e aparelho cadastradoA/autorizadoB; JWT/
+refresh/storage origens preservadas, list/rename/renew/novoaparelho/códigoB;
+closed/recuperação nãofinanceira/revogação/arquivo/custódia pendente negados.
+SemDDL/DI/rota/flag; V2operacional/purgas externas/consumidores/UX/corte eP102/
+021001/gatejournal abertos. WIP antigo/P104 intactos. Review0322resolvidos: fix
+f3b758e98 passou aprendizagem/identidade/financeiro46668177516 eSQL46668177226,
+interfaces ainda emexecução. NovoAuth teráchecks próprios. Authdeployconsultado
+ainda d560SUCCESS97526526, semfontesnovasDirectory/Lifecycle ouestecódigo.
+Guia continuidade-recuperacao-financeira.md. Próximo consumidores/removalV2.
+
+
+**P1-02 ativa: corrigir qualificação estática das consultas antes de publicar Auth.**
+Run46666186985/b5f37137f falhou só aprendizagem/job142708647788: TS2344 no row SQL
+usando interface aberta e TS2783 no recipients duplicado da prévia. DTO agora é
+type de objeto com os mesmos cinco campos; contagem vem uma vez da agregação.
+Sem cast/índice genérico ou mudança de regra. SQLfoco26/106 verde; review032 dois
+pendentes até qualificação corrigida no GitHub. Publicar somente esse fix isolado.
+Continuidade financeira Auth está LOCAL, não nesta correção: RED0/1 comprovou
+após DELETE físico A emfixture; GREEN3/33 e full211/1042, unit10/44, reviewlimpo.
+Não é V2 remota. Retomar publicação Auth após qualificação do fix. P102/021001,
+consumidores/V2/UX/corte e gatejournal continuam abertos; WIP antigo/P104 intactos.
+
+
+**P1-02 ativa: consultas nativas dos envios preparadas e revisadas.**
+List/detail com própria autoridade staffread atual, RRreadonly/cerca/timeout/
+prazo final; confirmado global e draft/cancelado semconfirmação só autor. Cursor
+UTC6/UUID desc, destinatáriosUUID asc/status/1..100, resumo/total antescursor e
+agregação emlote semN+1. DTOsemprova/SID/custódia/origem/pagador; read por mensagem
+estável real/namespace/seq compartilhado comprévia. Validator puro extraído sem
+mudarworker; leitura não concede manage ou materializa. SQL288/1286 em2 arquivos
+(envios26/106; novos6/39, snapshotRR real comtablelock), serviços/journal28/119 em
+10arquivos (envios8/38; novos2/15). Reviewindependente limpo, semDDL/DI/rotas/cron.
+92ba14b2c passouSQL46664209869 e tiposaprendizagem/identidade/financeiro46664209018;
+interfaces ainda emexecução. NovoSHA teráchecks próprios. Authprodutoresnovos,
+licença/roteamento/consumidores/V2/UX/corte continuamabertos, assimcomoP102/021001
+e gatejournal; WIP antigo/P104 preservados. Guia consultas-envios-equipe.md.
+
+
+**P1-02 ativa: ledger e worker nativos de broadcasts preparados e revisados.**
+Duas tabelas novas pela migration oficial0197_cuddly_mysterio; nenhum objeto
+anterior alterado no snapshot. Rascunho com nonce completo, append aditivo de
+até50 por chamada sem teto total, prévia readonly/hash SQL e confirmação própria
+manage em30min. Worker consulta fatos antesSQL e valida propósito confirmado/
+manifesto, contas→perfis/quota→ledger; conversa/mensagem/recibo atômicos. Fatos
+indisponíveis mantêm pendência; terminal/custódia/origem cancelam com motivo.
+SemSID fictício, adoção de PK, dependência do loginA ou ressurreição emACK.
+SQL282/1247 em2 arquivos (novos20/67;55destinos e timeoutreal noUPDATErecibo),
+serviços/journal26/104 em10 arquivos (novos6/23); reviewindependente inicial/delta
+limpos. SemDI/rota/cron/envios reais; seleção comercial/licença/roteamento,
+consumidores/V2/UX/corte eP102/021001 abertos. WIP antigo/P104 preservados.
+fae583341 passou tipos46660486913/SQL46660486287/interfaces46660486254/SSH46660486417.
+CIglobald56046633020250 terminouSUCCESS inclusive deploy; Auth ainda d560SUCCESS
+97526526, semprodutoresnovos de diretório/lifecycle. NovoSHA aguardará checks.
+Guia: docs/implantacao/fase-1/envios-duraveis-equipe.md.
+
+
 ## Diretriz atual: etapas completas por frente
+
+**P1-02 ativa: fatos de ciclo dos destinatários para worker preparados.**
+AuthSourceprivadopurposeconversation_delivery/op/IDs1..50, DIreal/tokenmandatory,
+semBearer/x-auth/noStore; semPessoa/SID/nome/boolGrant. Fatosperfilorigem/status/
+admission/UTC6/custodyNULL/ausência ordenados, lease2s/digestrequest+records.
+AuthnãoaprovaledgerMember: workerfuturovalidará propósito confirmado real/lease/
+nonce/namespace/lifecycle soblocks antesefeito. GatewayMembersSEM DI, captura/
+confereop/seleção/hash/prazo/deepfreeze/fail503. CustodySQL compartilhado preserva
+StaffDirv1; SQLfailurepredicate mantémcodes/causewalk. SQL208/1009 foco6/36,
+HTTP137/536, Core/4gateways34/168, reviewindependente limpo; semDDL/envio/job/
+V2/cutover. Review0312resolvidos porGHTypes46658085737 aprendizagem+identidade
+verdes; financeiro e interfaces também aprovados: quatro lanes concluídas. Fixisoladob8a617 integrado com
+Morada1bf25a/24d5 semconflito, publicado75e0452e3 (SQL46658085745/SSH46658085995
+verdes). Authd560SUCCESS97526526 contémstaff7ac/history5b16 (ancestralidade
+verificada); NÃO contémnovosDirectory/Lifecycle. Próximo ledger/worker de
+broadcasts, efeitos/licença/V2/UX/corte; P102/021001 abertos. WIPantigo/P104
+preservados; novoSHAremoto aguardaráchecks.
+
+**P1-02 ativa: correção da qualificação de tipos do diretório.**
+fbeeSQL46652645819/interfaces46652645587/SSH46652645470 aprovados; tipos
+46652645544 reprovam sófixtures: cursorarraypodeundefined noAuth(142660634844) e
+status/admissioninferidosstring noMembers(142660634944). Guard explícito+fixture
+satisfiescontratoreal, semcast/relaxarprodução. SQLfoco1/7 e gateways11/35 verdes;
+review0312pendentes atéGHTypesconfirmar. Publicarcorreçãoisolada semsrcWorkerWIP.
+WorkerSourceLifecycle está preparado LOCAL (Auth208/1009, HTTP137/536, Core/
+4gateways34/168), sempublicar/DI consumidor; seguir apósqualificação dofix.
+Authstagingd560 confirmadoSUCCESS97526526 em12:56UTC; ancestralidade7acstaff e
+5b16history verificada. Novodiretóriofbee ainda não está nesseSHAimplantado.
+P102/021001 abertos, WIPantigo preservado/P104nãoalterada.
 
 **P1-02 ativa: fonte atual de destinatários preparada.**
 Authstaff-recipient-directory tem DIreal/tokenconfig obrigatório, semBearer/

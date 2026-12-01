@@ -1,0 +1,145 @@
+import type { AccessDecision, GuardianCoverageResponse } from '@sistemazero/core/access-rights'
+import type { Logger } from '@sistemazero/core/logging'
+import type { DireitoNoJogo, Jogador, Responsavel } from '../domain/jogador'
+
+/** Quem pergunta ao Members (P1-03): direito da sessão, cobertura do responsável e das casas. */
+export interface LeitorDoDireito {
+  lerDireito(ator: {
+    userId: string
+    profileId: string
+    sessionId: string
+  }): Promise<AccessDecision>
+  lerCobertura(
+    responsavel: { userId: string; sessionId: string },
+    perfis: readonly string[],
+  ): Promise<GuardianCoverageResponse>
+  lerCasasCobertas(perfis: readonly string[]): Promise<readonly string[]>
+}
+
+/** A decisão vale pouco (o Members limita a 2 s): reaproveitar só dentro dela. */
+const TETO_DO_CACHE_MS = 2_000
+const MAXIMO_DE_SESSOES = 5_000
+const TETO_DE_PERFIS = 20
+
+interface Guardado {
+  direito: DireitoNoJogo
+  ate: number
+}
+
+/**
+ * Direito positivo ao Arquipélago (P1-03, 01/12/2026), no lugar do degrau negativo da família.
+ * A criança do Kids só joga com uma fonte atual (plano direto, jogo avulso, bolsa ou concessão
+ * manual) decidida pelo Members para a SESSÃO dela; nunca por ausência de classificação. Members
+ * fora, sem configuração ou sem resposta = indisponível (o jogo fecha). A equipe não é consultada.
+ * O público adulto continua só pela política do jogo: não há fonte positiva para adultos na F1.
+ */
+export class DireitoAoJogo {
+  private readonly sessoes = new Map<string, Guardado>()
+
+  constructor(
+    private readonly deps: {
+      leitor: LeitorDoDireito | null
+      logger?: Logger
+      agora?: () => number
+    },
+  ) {}
+
+  private agora() {
+    return (this.deps.agora ?? Date.now)()
+  }
+
+  /** O jogador com o direito lido (equipe e adulto seguem sem o campo). */
+  async comDireito(jogador: Jogador): Promise<Jogador> {
+    if (jogador.equipe || jogador.publico !== 'kids') return jogador
+    return { ...jogador, direito: await this.daSessao(jogador) }
+  }
+
+  private async daSessao(jogador: Jogador): Promise<DireitoNoJogo> {
+    const leitor = this.deps.leitor
+    if (!leitor) return 'indisponivel'
+    // Sem a sessão do Kids a prova não pode ser refeita: indisponível (entrar de novo), não "sem direito".
+    if (!jogador.contaId || !jogador.sessaoId) return 'indisponivel'
+    const chave = `${jogador.id}:${jogador.sessaoId}`.toLowerCase()
+    const agora = this.agora()
+    const guardado = this.sessoes.get(chave)
+    if (guardado && guardado.ate > agora) return guardado.direito
+    let decisao: AccessDecision
+    try {
+      decisao = await leitor.lerDireito({
+        userId: jogador.contaId,
+        profileId: jogador.id,
+        sessionId: jogador.sessaoId,
+      })
+    } catch (erro) {
+      this.deps.logger?.warn('arquipelago.direito.indisponivel', {
+        erro: erro instanceof Error ? erro.name : 'desconhecido',
+      })
+      return 'indisponivel'
+    }
+    if (decisao.status === 'temporarily_unavailable') return 'indisponivel'
+    const direito: DireitoNoJogo = decisao.status === 'allowed' ? 'liberado' : 'negado'
+    const ate =
+      decisao.status === 'allowed'
+        ? Math.min(Date.parse(decisao.validUntil), agora + TETO_DO_CACHE_MS)
+        : agora + TETO_DO_CACHE_MS
+    if (!this.sessoes.has(chave) && this.sessoes.size >= MAXIMO_DE_SESSOES) {
+      const maisAntiga = this.sessoes.keys().next().value
+      if (maisAntiga !== undefined) this.sessoes.delete(maisAntiga)
+    }
+    this.sessoes.delete(chave)
+    this.sessoes.set(chave, { direito, ate })
+    return direito
+  }
+
+  /**
+   * Os perfis da conta com o jogo coberto, para o responsável (cartão do tempo livre e semana):
+   * cada perfil exige o `read_progress` atual dele no Auth. `null` = indisponível (nada aparece).
+   */
+  async daFamilia(
+    responsavel: Responsavel,
+    perfis: readonly string[],
+  ): Promise<ReadonlySet<string> | null> {
+    if (responsavel.equipe) return new Set(perfis)
+    const leitor = this.deps.leitor
+    if (!leitor) return null
+    if (!responsavel.sessaoId || perfis.length === 0) return new Set()
+    try {
+      const cobertos = new Set<string>()
+      for (let inicio = 0; inicio < perfis.length; inicio += TETO_DE_PERFIS) {
+        const resposta = await leitor.lerCobertura(
+          { userId: responsavel.contaId, sessionId: responsavel.sessaoId },
+          perfis.slice(inicio, inicio + TETO_DE_PERFIS),
+        )
+        for (const perfil of resposta.profiles)
+          if (perfil.state === 'covered') cobertos.add(perfil.profileId)
+      }
+      return cobertos
+    } catch (erro) {
+      this.deps.logger?.warn('arquipelago.direito.cobertura_indisponivel', {
+        erro: erro instanceof Error ? erro.name : 'desconhecido',
+      })
+      return null
+    }
+  }
+
+  /** A casa de um amigo só aparece se quem mora nela tem o jogo coberto agora (só licença). */
+  async casasCobertas(perfis: readonly string[]): Promise<ReadonlySet<string> | null> {
+    const leitor = this.deps.leitor
+    if (!leitor) return null
+    if (perfis.length === 0) return new Set()
+    try {
+      const cobertos = new Set<string>()
+      for (let inicio = 0; inicio < perfis.length; inicio += TETO_DE_PERFIS)
+        for (const perfil of await leitor.lerCasasCobertas(
+          perfis.slice(inicio, inicio + TETO_DE_PERFIS),
+        ))
+          cobertos.add(perfil)
+      return cobertos
+    } catch (erro) {
+      this.deps.logger?.warn('arquipelago.direito.casas_indisponiveis', {
+        erro: erro instanceof Error ? erro.name : 'desconhecido',
+      })
+      return null
+    }
+  }
+}

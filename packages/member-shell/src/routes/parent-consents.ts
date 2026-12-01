@@ -11,6 +11,7 @@ import { NextResponse } from 'next/server'
 import { isSameOriginRequest } from '../lib/csrf'
 import type { GatewayResponse } from '../server/gateway'
 import type { SessionModule } from '../server/session'
+import { readParentDocumentSession } from './parent-document-session'
 
 type ConsentGateway = (
   path: string,
@@ -78,20 +79,7 @@ export function createParentConsentRoutes(
   session: Pick<SessionModule, 'getSession'>,
   gateway: ConsentGateway,
 ) {
-  async function actor(request: Request) {
-    const user = await session.getSession()
-    if (!user) return error('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
-    if (user.status !== 'active' || user.kids?.kind !== 'parent' || user.act || user.activeProfile)
-      return error('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
-    const userId = IdentityUuidSchema.safeParse(user.id),
-      sessionId = IdentityUuidSchema.safeParse(user.kids.sessionId),
-      documentSession = IdentityUuidSchema.safeParse(request.headers.get('x-sz-session'))
-    if (!userId.success || !sessionId.success)
-      return error('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
-    if (!documentSession.success || documentSession.data !== sessionId.data)
-      return error('SESSION_CHANGED', 'A sessão mudou. Abra esta página novamente.', 409)
-    return { userId: userId.data }
-  }
+  const actor = (request: Request) => readParentDocumentSession(session, request)
   return {
     GET: async (request: Request, context: RouteContext) => {
       const parent = await actor(request)

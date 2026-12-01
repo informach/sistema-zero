@@ -16,6 +16,8 @@ export const AccessSourceCommandSchema = z
     beneficiary: GrantBeneficiarySchema,
     profileCapacity: z.number().int().min(1).max(100_000).nullable(),
     state: z.enum(['confirmed', 'revoked']),
+    /** Só na revogação: encerramento comercial gera continuidade 30/90; segurança não gera. */
+    endCause: z.enum(['commercial_end', 'security_revoked']).optional(),
     grants: z.array(AccessGrantSchema).max(1_000),
   })
   .superRefine((command, ctx) => {
@@ -26,6 +28,8 @@ export const AccessSourceCommandSchema = z
         code: 'custom',
         message: 'Capacidade pertence à licença familiar/institucional.',
       })
+    if (command.state !== 'revoked' && command.endCause !== undefined)
+      ctx.addIssue({ code: 'custom', message: 'Causa de encerramento só existe na revogação.' })
     if (command.state === 'revoked' && command.grants.length !== 0)
       ctx.addIssue({ code: 'custom', message: 'Fonte revogada não emite concessões.' })
     if (command.state === 'confirmed' && command.grants.length === 0)

@@ -1,5 +1,66 @@
 # CLAUDE.md — @sistemazero/core
 
+## P1-02: fonte de propósito adulto v2 (01/12/2026)
+
+account-removal/purpose: requeststrictpurpose/op/targetadult, semator/SID/proof/
+profileIDs; respostaAuthminimalconfirmationouabsence/lease<=2s/hashrequest+facts.
+Confirmação devecorresponderop/target/temporeal, semcopiaraceitação/SID/reason/
+payload. Propósitoatestadohistoricamenteverificávelnãoégrantcomercial nem
+autorizaçãoinfantil. Missingfactual≠dependência/corrupção. AuthDIreal/Members
+gatewaypreparedSEM DIatédeploy. SQL252/1306/HTTP140/563/Core+gateway20/104,
+reviewlimpo; semDDL/execução/purga. Guiafonte-proposito-remocao-adulta.md.
+P102/021001/V2operacional/corteabertos.
+
+
+## P1-02: confirmação adulta v2 preparada (01/12/2026)
+
+account-removal/confirmation comcommandoperation/case/targetadult/hashes/reason,
+actualownSupadminconfirmacceptance<=2s+TTL/autor/versãocercada/capturemetadata
+correlacionados; nonceUID+comandocompleto e propósito hashversionado. Case ganha
+confirmed/aceitaçãoadult_removal_confirm_v2; payloadcapture/cancelmantêmrefines.
+ReceiptmínimonãoexpõeSID/prova/snapshot/reason. NãoaceitaallowDeleted/nativeReady.
+Core12/62(new4/18), Auth246/1267/HTTP139/556, reviewTTLcorrigido e deltafactory
+credenciaisemSQLreal. OpconfirmAuthSEM DI/rotas/worker/finalizaçãofísica.
+Guia confirmacao-remocao-adulta.md. P102/021001/V2operacional/corteabertos.
+
+
+## P1-02: caso adulto durável (01/12/2026)
+
+account-removal/case usa projeções factuais existentes em arrays integrais,
+sem operador/paginação/cap200; valida origem/targetadult/ordemUUID/duplicatas.
+Comandos capture/cancel/read estritos; nonceUID+comando, receipt mínimo e
+recordaceitação própria superadmin atual/purposecapturaoucancel<=2s.
+Scopehash/capturehash/cancelhash versionados; TTL720h e contagens persistidas
+separadas do payload. Draft/cancelled nunca autorizam execução/purgaV2.
+Core4/22(novo)/regressão8/44; Auth232/1188/HTTP139/556/reviewindependentelimpo.
+Guia casos-remocao-adulta.md; P102/021001/V2operacional/corte abertos.
+
+
+## P1-02: inventário de remoção adulta (01/12/2026)
+
+Novo subpath account-removal: pedido estrito purpose/actor/targetadult, cinco
+cursores independentes e limite1..200. Fatos privados de conta e relações,
+origem/custódia/µs/estado/versão mínimos, ausência explícita e páginas com total
+antescursor/ordem/nextCursor. Operador real superadmin próprio, correlação de
+sujeitos e janela<=2s; hash versionado request+facts. Não é aprovação de remover,
+classificação de histórico, capacidade de execução ou licença. Perfis a preservar
+não dependem da presença do criador; linksaccount excluemprofileUUIDigual.
+Core4/22/regressão5files16/92; AuthSQL218/1099 HTTP138/543, revisão independente
+limpa. SemDDL/execuçãoV2; guia `preflight-remocao-adulta.md` em docs/implantacao/
+fase-1. P102/021001/consumidores/corte permanecem abertos.
+
+
+## P1-02: fatos de ciclo dos destinatários para jobs (01/12/2026)
+
+Core/learning-identity exporta conversation-delivery-lifecycle: purpose literal,
+operationId/1..50IDs únicos, ordem/ausência e origem/status/admission/versão/UTC6/
+custodyNULL mínimos, sem pessoa/SID/nome ouboolautorização. Framelease<=2s e
+documento canônico request+records; fatos NÃO aprovamjob/existêncialedger/licença.
+WorkerMembers deverá validar propósito confirmado real antesefeito. Contrato3/19
+gateway5/16, regressãoCore/4gateways34/168; AuthSQL208/1009 eHTTP137/536, review
+independente limpo. SemDDL/DI operacional doconsumidor; produtor temDI noAuth.
+Guia ciclo-destinatarios-jobs.md, P102/021001 abertos.
+
 ## P1-02: fonte atual de destinatários (01/12/2026)
 
 Core/staff exporta recipient-directory: search literal/cursorUUID/limit1..100 e

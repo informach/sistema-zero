@@ -1,5 +1,122 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Cerca para emissão e encerramento adulto
+
+OTP/reset/handoff devem travar as contas antes dos desafios e conferir o estado
+atual com `lockActiveAccounts`. A ordem das contas é determinística; agregado
+lido anteriormente não autoriza emissão depois da cerca. Desktop segue conta
+antes de pareamento/dispositivo. Revogação continua permitida com conta cercada.
+O encerramento Auth preserva perfis/evidências e não equivale à finalização
+física entre serviços. Guia: `docs/implantacao/fase-1/desvinculacao-auth-remocao-adulta.md`.
+
+## P1-02: fonte real do propósito adulto (01/12/2026)
+
+POSTprivateadult-removal-purpose temDIreal/tokenconfig/nobearer-xauth/no-store;
+não confirma/executa. Ledgeractualop+target/RRreadonly/2sdesdeantesTX/guardfim/
+timeout503; checkedAtapósprojeção, validUntiloriginalnão renovado. Validaoprecord
+hashes/aceitaçãohistórica/correlações e projetaDTOmínimo semSID/reason/childIDs/
+guardas/fullsnapshot. Tuplemissing/outrotargetnull; corrupçãonãoviramissing.
+Actor/targetpodemsumir e payloadcasoexpurgar: propósitoimóvelmantido, sememprestar
+SID antiga ouexigirnovoSupadminparaworker. MembersgatewaySEM DIatéprodutordeploy.
+SQL252/1306(novos6/39), HTTP140/563, Core/gateway20/104, reviewlimpo/Biome18.
+SemDDL/migration. Typefixguardnullabletestconfirmação semcast/focoSQL1/13,
+review035esperaCI; CacSQL46689346978/interfaces46689346959verdes. AuthRailway
+continua d560SUCCESS97526526, semnovasfontes. Guiapontefonte-proposito-remocao-adulta.md.
+P102/021001/peers/finalização/consumidores/UX/corte/journalgateabertos; nãoprodução.
+
+
+## P1-02: confirmação/cerca adulta preparada (01/12/2026)
+
+adult-removal-operation.repository não temDI/rotas/worker atécorteconsumidores.
+Actualownregularsupadmin+autor/RCcontas-users→SID→opnonce→case; draftpayload
+vigente/scopeinteg1SQLhashigual/self-adminprotegidos/MAXversionnegado. TXatomic
+opimmutable+caseconfirmed+usersblocked/version++. NovaAuth0046geradaoficialmente:
+1tabelanova/uniqueop-case-target/noUserFK/FKcasecurta +somentecheckstatecase.
+ACKantesalvo/TTL/apósnovaSIDoualvoausente, não reabre/renova/restaura. Caso
+confirmed não cancela; readcasematchingopqueryseparadaevitaoutercolumnstripping
+doDrizzle emSQLexpressionselected; snapshotRRourowlockmantémconsistência.
+Context.restrictUntil reduzmesmodeadline/timeout/finalguard aoTTL: RED0/1→GREEN1/4.
+Fencesactiveaccount/assertnotDeleting/legacyguard consultamopledgerterminal.
+Refresh.create agoraaccountadvisory→usersSHARE→currentactive/fences/receipt antes
+INSERT: staleaggregate nãoemitefamilies/tokens RED0/1→GREEN1/4; SQLerrorspropagam.
+Não é prova de todoaccess-only. SQL246/1267/HTTP139/556/Core12/62/review034dois
+corrigidos+deltaslimpos. JWT Anegado/BcontinuaemtabletA comUUIDadult=profile,
+semalterarorigem/guardas/família/licença. Guia confirmacao-remocao-adulta.md.
+acc4todos4types46684401683/SQL46684401044/interfaces46684400778/SSH46684400838verdes;
+novocódigoexigepróprioschecks. P102/021001/peers/finalização/consumidores/UX/
+corte/journalgateabertos; semconfirmaçãoreal/purga/produção.
+
+
+## P1-02: casos de remoção adulta preparados (01/12/2026)
+
+adult-removal-case captura/cancela/lê drafts, não confirma/executa remoçãoV2.
+DI real/3rotas privadas/tokenconfig obrigatório/noBearer/xauth/no-store.
+Sessão própria regular superadmin atual/<=2s/finalguard. WritesRC com contas/
+usuários ordenados→SID→nonce/case; scope1SQLsnapshotintegral, readsRRreadonly.
+Não usar RRwrite: snapshot anterior à espera duplica INSERT em replayconcorrente
+(RED23505→GREEN1/3). Nonce autorUID+comando completo/ACKhistórico apósTTL,
+cancel/alvoausente/novaSIDprópria; sóautor cancela/hash/reason, não reabre.
+Payload720h separado metadados, maintenanceboundedSKIPLOCKED semrota/cron.
+Auth0045 somente tabela nova; JSONnull/motivoSQLnull rejeitados. Projeções
+compartilhadas preservam preflightv1. SQL232/1188(novos14/89), HTTP139/556,
+Core8/44/reviewindependente+deltalimpos. Guia casos-remocao-adulta.md.
+Corrigidos doisTSdo testeHTTPpreflight (JSONCoreparse/headersRecord); nova
+qualificação remota necessária. P102/021001/consumidores/UX/V2operacional/
+corte/gatejournal abertos; nenhuma mutação fora do ledger nemprodução.
+
+
+## P1-02: inventário Auth da remoção adulta preparado (01/12/2026)
+
+adult-removal-preflight é fonte privada com DI real, token configurado obrigatório,
+sem Bearer/x-auth/no-store. Próprio superadmin regular atual, RRreadonly/janela
+<=2s/finalguard/timeout/erro503. Conta e recibos legados + cinco páginas UUID
+independentes <=200/totalantescursor: perfis a PRESERVAR por origem ou histórico
+de guardaA, guardasA, famíliasprincipalA inclusiveclosed, membershipsA e links
+explicitamenteaccountA. PerfilUUIDigualA não vira adulto; conta ausente não
+elimina perfis/origens. Sem nomes/email/DOB/corpos de consentimento ou qualquer
+aprovação de apagar. Hash request+facts; cursor parcial não é inventário completo.
+Guard privado literal dos4sources anteriores compartilhado; helperstaff declara
+sóactor pois SQL não usa finalidade. Nenhum SQL/projeção/hash anterior alterado.
+SQL218/1099(novos6/53), HTTP138/543, Core16/92(novos4/22), reviewindependente limpo,
+semDDL/mutação/Gateway/consumer/purga/remoçãoV2. Guia
+`docs/implantacao/fase-1/preflight-remocao-adulta.md`. P102/021001/V2/UX/corte abertos;
+novoSHA precisa checks/deploy próprios. e334tipos46669436952/SQL46669436817 verdes.
+
+
+## P1-02: estudo durante recuperação financeira (01/12/2026)
+
+FamilyAccountAggregate.losePrincipal produz recovery_pending comprincipalNULL.
+familyStudyStatePredicate aceita active ou esseestadofinanceiro, sem alterar
+qualquer guarda/custódia/licença. deviceStudyCustodyPredicate e
+profileStudyCustodyPredicate substituem nomes antigos nos dois consumidores de
+Study; readDeviceScope usa mesma regra. Persistemperfilactive/ready, custódia
+family_account, aparelho/grant/SID reais e guarda atual organize_activities.
+Closed, recovery comprincipalnonnull, custódiapendente, arquivo e revogação
+continuamnegados. authorizeMember financeiro não muda; B não recebe autoridade financeira.
+RED0/1 após DELETE físico A emfixture; GREEN4/37, fullAuth212/1046, políticas10/44.
+IncluiperfilUUIDigualA e aparelho criadoA/autorizadoB, refresh/storage/proveniência,
+list/rename/renew/novoaparelho/código semfinanceiro. Reviewindependente inicial/
+delta limpos. SemDDL/rotas/DI/flags. DELETE/regularização apenasnobancodescartável:
+V2operacional/purgas/UX/corte e P102/021001 permanecemabertos. Guia
+`docs/implantacao/fase-1/continuidade-recuperacao-financeira.md`. Novocheckremoto
+nãoépresumido. FixMembers032 confirmado nalaneaprendizagem46668177516/SQL46668177226;
+interfacespendentesnaúltimaconsulta.
+
+
+## P1-02: ciclo atual dos destinatários para jobs (01/12/2026)
+
+POST interno conversation-delivery-lifecycle temDIreal/tokenconfig obrigatório,
+semBearer/x-auth/no-store. Requestpurposeconversation_delivery/opUUID/1..50IDs,
+semator/SID/flags. Fontefactualmínima parajob, NÃO aprovaoperaçãoMember nematendimento.
+RRreadonly/janela<=2s/finalguard; erropróprio503. Perfis conservamorigem/status/
+admission/UTC6/custodyNULL, ordem/ausência, semnomes/DOB/telefone/email/financeiro.
+Worker deveconferir ledgerconfirmado real antesefeito. CustodySQLpuroextraído
+compartilhaStaffDirectoryv1semalterarhash/projeção. sql-window-failure mantém
+55P03/57014/causewalk, cadafonteerropróprio. SQL208/1009 foco6/36, HTTP137/536,
+Core/gateways34/168; reviewindependente limpo. SemDDL, consumidorMemberssemDI.
+Authstagingd560SUCCESS97526526 confirmado, sóprodutoresanteriores; novoSource
+necessitaconfirmação deploy. P102/021001 abertos; guia ciclo-destinatarios-jobs.md.
+
 ## P1-02: diretório atual de destinatários (01/12/2026)
 
 Novo POST privado staff-recipient-directory, DIreal/tokenconfig obrigatório,

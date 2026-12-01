@@ -1,5 +1,64 @@
 # Coordenação das frentes — fase 1
 
+## Próxima frente indicada: P1-03
+
+Confirmação da direção: a outra frente executa somente a P1-03 descrita na
+mensagem de encaminhamento. Ao terminar, aguarda definição do próximo escopo;
+não assume automaticamente P1-05 ou outras etapas. A frente atual deve revisar
+a entrega inteira, conferir evidências e testes, corrigir os achados e integrar
+sem perder o trabalho preservado. Depois desse fechamento a direção decide o
+que mais encaminhar.
+
+Após o registro de conclusão da P1-04, a direção pediu a próxima etapa para a
+outra sessão e aceitou seguir. A indicação é P1-03 inteira: direitos positivos,
+contexto e recursos nativos. A frente atual continua P1-02; concluir e revisar
+a própria etapa antes de assumir outra continua sendo a regra.
+
+A implementação da P1-03 pode avançar sobre os contratos reais já publicados,
+mas o aceite integrado aguarda a P1-02. Não substituir a dependência por fake de
+identidade, permissão ampla, pagamento simulado ou flags de aprovação. P1-05
+depende de P1-03/P1-04 e fica para depois. Não declarar a P1-03 concluída apenas
+pelos componentes isolados.
+
+Usar outro checkout; coordenar Core/identidade, Members/schema/composition-root,
+Gateway e migrations antes de alterar contratos compartilhados. Há trabalho
+local preservado da frente P1-02 nesses arquivos: não substituir seus bytes,
+índice ou HEAD. Cada frente publica apenas seu delta revisado. Members<=0197 e
+Auth<=0045 publicados são imutáveis nesta fotografia; números seguintes exigem
+consultar a staging atual e o dono do schema. Não gerar dois journals divergentes.
+
+P1-03 é dona das regras de licença/fonte/beneficiário/recurso/ação/vigência e
+continuidade30/90dias, não da identidade, origem histórica ou autorização atual
+do responsável. Avatar/quarto permanecem nativos. O gate de reconciliação do
+journal Members e a qualificação conjunta não são dispensados pelo paralelismo.
+
+### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
+
+Assumida pela sessão que concluiu a P1-04, no checkout `D:/sz-p104-20261201`. A
+sessão da P1-02 não é alcançável por mensagem; a coordenação é feita aqui.
+
+- Migration Members `0198_orange_joshua_kane` (commit `a964ba5c7`), gerada pelo
+  drizzle-kit sobre a staging com 0197 como última. Só tabelas novas
+  (`access_source_endings`, `access_work_starts`, `access_work_continuity`,
+  `access_manual_sources`, `access_shadow_observations`) e um índice em
+  `access_decision_audit`. Nenhuma tabela existente muda; o gate de reconciliação
+  do journal continua valendo. Migration local inédita da P1-02 deve ser gerada
+  de novo sobre a staging (drop oficial e `db:generate`).
+- Sem mudança no Auth nem migration do Auth. Identidade só pelas portas já
+  publicadas (`access-identity`, `learner-storage` com `verifiedActor`,
+  `guardian-authorization`), conferidas como implantadas na staging.
+- Members: DI em módulo próprio (`access-rights.composition.ts`) e poucas linhas no
+  `composition-root.ts` (antes do `createServer`, no `start/stop` e na dep do jogo),
+  longe das regiões da P1-02. `learning.routes.ts`, `platform-action.service.ts`,
+  avatar/quarto e o bloco de rotas familiares do `gateway.config.ts` não são tocados.
+- `access_grant_sources`/`profile_allocations` continuam compartilhadas com a
+  reserva de capacidade: a P1-03 não muda suas colunas; a revogação passa a gravar
+  o primeiro encerramento (`access_source_endings`) na mesma transação.
+- Contratos da P1-02 de que o aceite integrado depende: D1 ator adulto atestado
+  pelo Auth; D2 autoridade familiar (`manage_family`) para escolher perfis cobertos;
+  D3 leitura perfil → família durável → conta dona antiga para migrar direitos
+  antigos; D4 admissão `ready` dos perfis novos. Detalhe em `direitos-acesso.md`.
+
 Decisão da direção em 01/12/2026: outra sessão pode executar a P1-04 enquanto a
 sessão atual continua a P1-02. Cada frente conclui a própria etapa, revisa e
 corrige os achados antes de assumir outra. Continua obrigatório o full review
@@ -28,8 +87,19 @@ esta frente não alterou sua implementação.
 |---|---|---|
 | Sessão atual | P1-02: família durável, responsáveis, admissão e separação entre aprendiz, origem e autorizador | Integração completa dos consumidores e remoção preservando o perfil; P1-02 permanece aberta. |
 | Outra sessão | P1-04: preço versionado, catálogo e cotações | Aproveitar código parcial; concluir o contrato Catalog/Core, persistência, APIs, provas e review previstos no plano. Sem iniciar checkout ou cobrança. |
+| Próxima etapa da outra sessão | P1-03: direitos positivos, contexto e recursos nativos | Implementação/review completos; integração e aceite dependem da P1-02. Coordenar contratos e arquivos compartilhados; sem permissões ou fontes fictícias. |
 
 ## Trabalho separado e integração
+
+Entrega aditiva inicial P1-03 a964ba5c7 foi revisada independentemente: cinco
+tabelas novas, índice de access_decision_audit, journal0198 bem encadeado e sem
+serviço novo ativado. Dois CHECKs têm escape SQL NULL (work sem kind e revogação
+sem motivo), registrados em reviews-036 e pendentes de correção por avanço e
+prova SQL. A tabela de auditoria vem da0181 e não está em origin/main; não houve
+evidência para classificar o índice como intervenção em tabela produtiva ativa.
+Verificar condição operacional da staging antes da aplicação. Integração aditiva
+não fecha P1-03. Não editar0198 publicada nem gerar journal concorrente enquanto
+a frente proprietária continua; a revisão final cobrará as correções.
 
 - Usar um checkout/worktree próprio. A sessão P1-02 trabalha em
   `C:/Users/tocha/projects/sistema-zero-fase1-20261129`; não alterar seus arquivos,

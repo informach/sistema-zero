@@ -17,10 +17,23 @@ import {
 } from '../../../domain/access-rights/source-command'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import type { AccessRightsRepository } from '../../../domain/ports/access-rights-repository.port'
-import { finish, lockSource, replay, sourceKey } from './access-source-ledger'
+import { revokeDerivedContinuity } from './access-continuity-security'
+import {
+  type AccessSourceTransaction,
+  finish,
+  lockSource,
+  replay,
+  sourceKey,
+} from './access-source-ledger'
 import type { Database } from './db'
 import { allocateProfileInSource, endProfileAllocation } from './profile-allocation-state'
-import { accessDecisionAudit, accessGrantSources, accessGrants, profileAllocations } from './schema'
+import {
+  accessDecisionAudit,
+  accessGrantSources,
+  accessGrants,
+  accessSourceEndings,
+  profileAllocations,
+} from './schema'
 
 function clock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio de concessão inválido.')
@@ -30,127 +43,7 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
   constructor(private readonly db: Database) {}
 
   async applySource(input: AccessSourceCommand, now: Date) {
-    const command = AccessSourceCommandSchema.parse(input)
-    clock(now)
-    const hash = sha256Hex(JSON.stringify({ kind: 'source', command }))
-    return this.db.transaction(async (tx) => {
-      const prior = await replay(tx, command.operationId, hash)
-      if (prior) return prior
-      await lockSource(tx, command.source)
-      const [current] = await tx.select().from(accessGrantSources).where(sourceKey(command.source))
-      if ((current?.version ?? 0) !== command.expectedVersion)
-        throw new EntitlementConflictError(
-          'A fonte foi alterada; atualize a revisão antes de tentar novamente.',
-        )
-      const owner = command.beneficiary
-      const ownerId =
-        owner.kind === 'profile'
-          ? owner.profileId
-          : owner.kind === 'family'
-            ? owner.familyId
-            : owner.institutionId
-      if (
-        current &&
-        (current.beneficiaryKind !== owner.kind ||
-          current.beneficiaryId !== ownerId ||
-          (current.state === 'revoked' && command.state !== 'revoked'))
-      )
-        throw new EntitlementConflictError(
-          'A revisão não pode transferir a fonte ou reabrir uma fonte revogada.',
-        )
-      if (command.grants.length) {
-        const used = await tx
-          .select({ id: accessGrants.id })
-          .from(accessGrants)
-          .where(
-            inArray(
-              accessGrants.id,
-              command.grants.map((grant) => grant.id),
-            ),
-          )
-          .limit(1)
-        if (used.length)
-          throw new EntitlementConflictError(
-            'Identidade de concessão já utilizada; concessões anteriores são terminais.',
-          )
-      }
-      const active = await tx
-        .select({ id: profileAllocations.id })
-        .from(profileAllocations)
-        .where(
-          and(
-            eq(profileAllocations.sourceKind, command.source.kind),
-            eq(profileAllocations.sourceId, command.source.id),
-            eq(profileAllocations.state, 'active'),
-          ),
-        )
-      if (
-        command.state === 'confirmed' &&
-        command.profileCapacity !== null &&
-        active.length > command.profileCapacity
-      )
-        throw new EntitlementConflictError('A nova capacidade não comporta as alocações ativas.')
-      const value = {
-        kind: command.source.kind,
-        id: command.source.id,
-        version: command.source.version,
-        state: command.state,
-        beneficiaryKind: owner.kind,
-        beneficiaryId: ownerId,
-        profileCapacity: command.profileCapacity,
-        updatedAt: now,
-      }
-      await tx
-        .insert(accessGrantSources)
-        .values(value)
-        .onConflictDoUpdate({
-          target: [accessGrantSources.kind, accessGrantSources.id],
-          set: value,
-        })
-      await tx
-        .update(accessGrants)
-        .set({ status: 'revoked' })
-        .where(
-          and(
-            eq(accessGrants.sourceKind, command.source.kind),
-            eq(accessGrants.sourceId, command.source.id),
-            eq(accessGrants.status, 'active'),
-          ),
-        )
-      if (command.state === 'revoked')
-        await tx
-          .update(profileAllocations)
-          .set({
-            state: 'ended',
-            endsAt: sql`greatest(${profileAllocations.startsAt}, ${now.toISOString()}::timestamptz)`,
-            version: sql`${profileAllocations.version} + 1`,
-          })
-          .where(
-            and(
-              eq(profileAllocations.sourceKind, command.source.kind),
-              eq(profileAllocations.sourceId, command.source.id),
-              eq(profileAllocations.state, 'active'),
-            ),
-          )
-      if (command.grants.length)
-        await tx.insert(accessGrants).values(
-          command.grants.map((grant) => ({
-            id: grant.id,
-            sourceKind: grant.source.kind,
-            sourceId: grant.source.id,
-            sourceVersion: grant.source.version,
-            beneficiaryKind: owner.kind,
-            beneficiaryId: ownerId,
-            resource: grant.resource,
-            actions: grant.actions,
-            startsAt: new Date(grant.startsAt),
-            endsAt: grant.endsAt === null ? null : new Date(grant.endsAt),
-            policyVersion: grant.policyVersion,
-            status: grant.status,
-          })),
-        )
-      return finish(tx, command.operationId, hash, command.source.version, now)
-    })
+    return this.db.transaction((tx) => applyAccessSourceInTransaction(tx, input, now))
   }
 
   async allocate(input: AllocateAccessProfile, now: Date) {
@@ -275,4 +168,158 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
       decidedAt: input.at,
     })
   }
+}
+
+/**
+ * Aplica a revisão da fonte dentro da transação do chamador (concessão manual, continuidade):
+ * mesma ordem de travas e o mesmo ledger. O primeiro encerramento fica gravado com a revogação.
+ */
+export async function applyAccessSourceInTransaction(
+  tx: AccessSourceTransaction,
+  input: AccessSourceCommand,
+  now: Date,
+) {
+  const command = AccessSourceCommandSchema.parse(input)
+  clock(now)
+  const hash = sha256Hex(JSON.stringify({ kind: 'source', command }))
+  const prior = await replay(tx, command.operationId, hash)
+  if (prior) return prior
+  await lockSource(tx, command.source)
+  const [current] = await tx.select().from(accessGrantSources).where(sourceKey(command.source))
+  if ((current?.version ?? 0) !== command.expectedVersion)
+    throw new EntitlementConflictError(
+      'A fonte foi alterada; atualize a revisão antes de tentar novamente.',
+    )
+  const owner = command.beneficiary
+  const ownerId =
+    owner.kind === 'profile'
+      ? owner.profileId
+      : owner.kind === 'family'
+        ? owner.familyId
+        : owner.institutionId
+  if (
+    current &&
+    (current.beneficiaryKind !== owner.kind ||
+      current.beneficiaryId !== ownerId ||
+      (current.state === 'revoked' && command.state !== 'revoked'))
+  )
+    throw new EntitlementConflictError(
+      'A revisão não pode transferir a fonte ou reabrir uma fonte revogada.',
+    )
+  if (command.grants.length) {
+    const used = await tx
+      .select({ id: accessGrants.id })
+      .from(accessGrants)
+      .where(
+        inArray(
+          accessGrants.id,
+          command.grants.map((grant) => grant.id),
+        ),
+      )
+      .limit(1)
+    if (used.length)
+      throw new EntitlementConflictError(
+        'Identidade de concessão já utilizada; concessões anteriores são terminais.',
+      )
+  }
+  const active = await tx
+    .select({ id: profileAllocations.id })
+    .from(profileAllocations)
+    .where(
+      and(
+        eq(profileAllocations.sourceKind, command.source.kind),
+        eq(profileAllocations.sourceId, command.source.id),
+        eq(profileAllocations.state, 'active'),
+      ),
+    )
+  if (
+    command.state === 'confirmed' &&
+    command.profileCapacity !== null &&
+    active.length > command.profileCapacity
+  )
+    throw new EntitlementConflictError('A nova capacidade não comporta as alocações ativas.')
+  const value = {
+    kind: command.source.kind,
+    id: command.source.id,
+    version: command.source.version,
+    state: command.state,
+    beneficiaryKind: owner.kind,
+    beneficiaryId: ownerId,
+    profileCapacity: command.profileCapacity,
+    updatedAt: now,
+  }
+  await tx
+    .insert(accessGrantSources)
+    .values(value)
+    .onConflictDoUpdate({
+      target: [accessGrantSources.kind, accessGrantSources.id],
+      set: value,
+    })
+  await tx
+    .update(accessGrants)
+    .set({ status: 'revoked', revokedAt: now })
+    .where(
+      and(
+        eq(accessGrants.sourceKind, command.source.kind),
+        eq(accessGrants.sourceId, command.source.id),
+        eq(accessGrants.status, 'active'),
+      ),
+    )
+  if (command.state === 'revoked')
+    await tx
+      .update(profileAllocations)
+      .set({
+        state: 'ended',
+        endsAt: sql`greatest(${profileAllocations.startsAt}, ${now.toISOString()}::timestamptz)`,
+        version: sql`${profileAllocations.version} + 1`,
+      })
+      .where(
+        and(
+          eq(profileAllocations.sourceKind, command.source.kind),
+          eq(profileAllocations.sourceId, command.source.id),
+          eq(profileAllocations.state, 'active'),
+        ),
+      )
+  if (command.grants.length)
+    await tx.insert(accessGrants).values(
+      command.grants.map((grant) => ({
+        id: grant.id,
+        sourceKind: grant.source.kind,
+        sourceId: grant.source.id,
+        sourceVersion: grant.source.version,
+        beneficiaryKind: owner.kind,
+        beneficiaryId: ownerId,
+        resource: grant.resource,
+        actions: grant.actions,
+        startsAt: new Date(grant.startsAt),
+        endsAt: grant.endsAt === null ? null : new Date(grant.endsAt),
+        policyVersion: grant.policyVersion,
+        status: grant.status,
+      })),
+    )
+  if (command.state === 'revoked')
+    await tx
+      .insert(accessSourceEndings)
+      .values({
+        sourceKind: command.source.kind,
+        sourceId: command.source.id,
+        sourceVersion: command.source.version,
+        cause: command.endCause ?? 'commercial_end',
+        endedAt: now,
+      })
+      .onConflictDoUpdate({
+        target: [accessSourceEndings.sourceKind, accessSourceEndings.sourceId],
+        set: {
+          cause: command.endCause ?? 'commercial_end',
+          sourceVersion: command.source.version,
+          endedAt: now,
+        },
+        setWhere: and(
+          eq(accessSourceEndings.cause, 'commercial_end'),
+          sql`${command.endCause === 'security_revoked'}`,
+        ),
+      })
+  if (command.state === 'revoked' && command.endCause === 'security_revoked')
+    await revokeDerivedContinuity(tx, command.source, now)
+  return finish(tx, command.operationId, hash, command.source.version, now)
 }

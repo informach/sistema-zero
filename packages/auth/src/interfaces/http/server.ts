@@ -20,13 +20,19 @@ import type { DesktopSessionService } from '../../application/desktop/desktop-se
 import type { EnsureBuyerService } from '../../application/ensure-buyer/ensure-buyer.service'
 import type { GetMeService } from '../../application/get-me/get-me.service'
 import type { GetOwnProfileService } from '../../application/get-me/get-own-profile.service'
+import type { GuardianService } from '../../application/guardians/guardian.service'
+import type { GuardianInvitationService } from '../../application/guardians/guardian-invitation.service'
 import type { GuardianshipPolicyService } from '../../application/guardians/guardianship-policy.service'
 import type { ChangeImpersonationModeService } from '../../application/impersonation/change-impersonation-mode.service'
 import type { CreateImpersonationTokenService } from '../../application/impersonation/create-impersonation-token.service'
 import type { ExchangeImpersonationTokenService } from '../../application/impersonation/exchange-impersonation-token.service'
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
+import type { AdultRemovalCaseService } from '../../application/internal/adult-removal-case.service'
 import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
+import type { ReadAdultRemovalPreflightService } from '../../application/internal/read-adult-removal-preflight.service'
+import type { ReadAdultRemovalPurposeService } from '../../application/internal/read-adult-removal-purpose.service'
+import type { ReadConversationDeliveryLifecycleService } from '../../application/internal/read-conversation-delivery-lifecycle.service'
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
@@ -57,13 +63,19 @@ import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
+import { adultRemovalCaseRoutes } from './routes/adult-removal-case.routes'
+import { adultRemovalPreflightRoutes } from './routes/adult-removal-preflight.routes'
+import { adultRemovalPurposeRoutes } from './routes/adult-removal-purpose.routes'
 import { ageQualificationRoutes, assuranceAdminRoutes } from './routes/assurance.routes'
 import { authRoutes } from './routes/auth.routes'
 import { browserRoutes } from './routes/browser.routes'
 import { consentPoliciesRoutes } from './routes/consent-policies.routes'
 import { consentStateRoutes } from './routes/consent-state.routes'
+import { conversationDeliveryLifecycleRoutes } from './routes/conversation-delivery-lifecycle.routes'
 import { desktopRoutes } from './routes/desktop.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
+import { guardianManagementRoutes } from './routes/guardian-management.routes'
+import { guardiansRoutes } from './routes/guardians.routes'
 import { guardianshipPolicyRoutes } from './routes/guardianship-policy.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { historyIdentityInspectionRoutes } from './routes/history-identity-inspection.routes'
@@ -80,9 +92,14 @@ import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-director
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
+  familyManagement?: { guardians: GuardianService; invitations: GuardianInvitationService }
   learnerStorage?: ReadLearnerStorageService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
+  conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
+  adultRemovalPreflight?: ReadAdultRemovalPreflightService
+  adultRemovalCases?: AdultRemovalCaseService
+  adultRemovalPurpose?: ReadAdultRemovalPurposeService
   historyIdentityInspection?: InspectHistoryIdentitiesService
   guardianshipPolicies?: GuardianshipPolicyService
   assurance?: AssuranceService
@@ -199,6 +216,20 @@ export function createServer(deps: HttpDeps) {
   if (deps.desktopSessions)
     app.use(desktopRoutes({ service: deps.desktopSessions, tokenIssuer: deps.tokenIssuer }))
   if (deps.browserSessions) app.use(browserRoutes(deps.browserSessions))
+  if (deps.familyManagement) {
+    app.use(
+      guardiansRoutes({
+        service: deps.familyManagement.guardians,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+    app.use(
+      guardianManagementRoutes({
+        ...deps.familyManagement,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  }
   if (deps.guardianshipPolicies)
     app.use(
       guardianshipPolicyRoutes({
@@ -289,6 +320,38 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.adultRemovalPurpose
+        ? adultRemovalPurposeRoutes({
+            service: deps.adultRemovalPurpose,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.adultRemovalCases
+        ? adultRemovalCaseRoutes({
+            service: deps.adultRemovalCases,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.adultRemovalPreflight
+        ? adultRemovalPreflightRoutes({
+            service: deps.adultRemovalPreflight,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.conversationDeliveryLifecycle
+        ? conversationDeliveryLifecycleRoutes({
+            service: deps.conversationDeliveryLifecycle,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
     .use(
       deps.staffRecipientDirectory
         ? staffRecipientDirectoryRoutes({

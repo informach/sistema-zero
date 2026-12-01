@@ -29,6 +29,7 @@ export type GuardianInvitationWithdrawalResult =
   | Readonly<{ outcome: 'conflict' }>
 
 export interface GuardianInvitationRepository {
+  preview(actor: VerifiedActor, tokenHash: string): Promise<GuardianInvitationPreview | null>
   issue(command: GuardianInvitationIssue): Promise<GuardianInvitationIssueResult>
   withdraw(
     command: Readonly<{
@@ -48,3 +49,6 @@ export interface GuardianInvitationRepository {
     }>,
   ): Promise<GuardianInvitationAcceptResult>
 }
+
+import type { VerifiedActor } from '@sistemazero/core/family-identity'
+import type { GuardianInvitationPreview } from '@sistemazero/core/family-identity/guardian-management'

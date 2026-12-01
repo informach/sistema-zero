@@ -30,6 +30,13 @@ bun run --filter @sistemazero/<servico> db:generate | db:migrate         # Drizz
 
 ## CI (`.github/workflows/ci.yml`)
 
+Tipos globais são divididos em quatro runners independentes pelo
+`scripts/ci/typecheck-workspaces.mjs`, com um compilador por runner e heap8GB.
+A descoberta inclui todo workspace com script typecheck, mesmo sem duração
+medida. Os custos só balanceiam. O check obrigatório `ci` espera todos os grupos
+e falha explicitamente se algum falhar/cancelar/pular; não transformar isso em
+skip bem-sucedido. Demais suítes/deploy/concurrency permanecem obrigatórios.
+
 Roda em push na `staging` e em PR para a `main`: `biome ci`, `bun test` e `typecheck` de todos os
 pacotes, mais e2e Playwright (Kids, Estúdio em Chromium/Firefox/WebKit, Molda Cenários e outros).
 `scripts/ci/test-service-packages.mjs` roda as suítes de dois em dois pacotes; Estúdio, Molda,

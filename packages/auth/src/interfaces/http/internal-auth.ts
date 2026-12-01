@@ -22,3 +22,14 @@ export function requireInternalToken(headers: Headers, expected: string | undefi
     throw new UnauthorizedError('Token interno inválido')
   }
 }
+
+/** Private factual sources never inherit the generic development bypass or a browser identity. */
+export function requireInternalFactSource(headers: Headers, expected: string | undefined): void {
+  if (
+    !expected ||
+    headers.authorization ||
+    Object.keys(headers).some((name) => name.startsWith('x-auth-'))
+  )
+    throw new UnauthorizedError('Origem interna inválida.')
+  requireInternalToken(headers, expected)
+}

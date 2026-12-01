@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
-import { sha256Hex } from '@sistemazero/core/security'
+import { parseKidsSessionClaim, sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { decodeJwt } from 'jose'
+import { z } from 'zod'
 import { BatchGetProfilesService } from '../../src/application/admin/batch-get-profiles/batch-get-profiles.service'
 import { BatchGetUsersService } from '../../src/application/admin/batch-get-users/batch-get-users.service'
 import { CreateUserService } from '../../src/application/admin/create-user/create-user.service'
@@ -24,7 +25,11 @@ import { ChangeImpersonationModeService } from '../../src/application/impersonat
 import { CreateImpersonationTokenService } from '../../src/application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from '../../src/application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
+import { AdultRemovalCaseService } from '../../src/application/internal/adult-removal-case.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
+import { ReadAdultRemovalPurposeService } from '../../src/application/internal/read-adult-removal-purpose.service'
+import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
@@ -52,8 +57,12 @@ import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { RegisterService } from '../../src/application/register/register.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import type { AccessIdentityRepository } from '../../src/domain/ports/access-identity-repository.port'
+import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/profile/conversation-delivery-lifecycle.errors'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
+import { AdultRemovalCaseUnavailableError } from '../../src/domain/user/adult-removal-case.errors'
+import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adult-removal-preflight.errors'
+import { AdultRemovalPurposeUnavailableError } from '../../src/domain/user/adult-removal-purpose.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import type { UserRole } from '../../src/domain/user/user.role'
 import type { UserStatus } from '../../src/domain/user/user.status'
@@ -88,6 +97,10 @@ function buildApp(
     ready?: boolean
     journeyReady?: boolean
     staffRecipientDirectory?: ReadStaffRecipientDirectoryService
+    conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
+    adultRemovalPreflight?: ReadAdultRemovalPreflightService
+    adultRemovalPurpose?: ReadAdultRemovalPurposeService
+    adultRemovalCases?: AdultRemovalCaseService
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -277,6 +290,10 @@ function buildApp(
   }
   const app = createServer({
     staffRecipientDirectory: opts.staffRecipientDirectory,
+    conversationDeliveryLifecycle: opts.conversationDeliveryLifecycle,
+    adultRemovalPreflight: opts.adultRemovalPreflight,
+    adultRemovalPurpose: opts.adultRemovalPurpose,
+    adultRemovalCases: opts.adultRemovalCases,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
       publish: unexpectedAssuranceCall,
@@ -494,6 +511,27 @@ describe('Auth HTTP server', () => {
     expect(json.tokens.accessToken).toBeTruthy()
     expect(json.tokens.refreshToken).toBeTruthy()
     expect(json.tokens.tokenType).toBe('Bearer')
+  })
+
+  test('POST /auth/register Kids abre uma única sessão parental sem criar perfil ou direito comercial', async () => {
+    const { app, refreshTokens, profilesRepo } = buildApp(),
+      response = await app.handle(post('/auth/register', { ...REGISTER_BODY, platform: 'kids' }))
+    expect(response.status).toBe(201)
+    const data = z
+        .object({
+          user: z.object({ id: z.string() }),
+          tokens: z.object({ accessToken: z.string(), refreshToken: z.string() }),
+        })
+        .parse(await response.json()),
+      claims = decodeJwt(data.tokens.accessToken),
+      kids = parseKidsSessionClaim(claims.kids),
+      refresh = await refreshTokens.findByHash(sha256Hex(data.tokens.refreshToken))
+    expect(kids?.kind).toBe('parent')
+    expect(claims?.pfl).toBeUndefined()
+    expect(claims?.act).toBeUndefined()
+    expect(refresh?.kidsContext).toMatchObject({ kind: 'parent', sessionId: kids?.sessionId })
+    expect(refresh?.activeProfileId).toBeNull()
+    expect(await profilesRepo.listLegacyForSession(data.user.id, true)).toEqual([])
   })
 
   test('POST /auth/register com senha curta → 400', async () => {
@@ -3944,6 +3982,138 @@ test('diretório atual da equipe está registrado no servidor com origem privada
   expect((await app.handle(post(path, { ...body, privileged: true }, headers))).status).toBe(400)
   expect(calls).toBe(0)
   expect((await app.handle(post(path, body, headers))).status).toBe(403)
+  expect(calls).toBe(1)
+})
+
+test('estado de destinatários para entregas está registrado no servidor e traduz falha sem conferir aprovação de job', async () => {
+  let calls = 0
+  const service = new ReadConversationDeliveryLifecycleService({
+      read: async () => {
+        calls++
+        throw new ConversationDeliveryLifecycleUnavailableError()
+      },
+    }),
+    { app } = buildApp({ conversationDeliveryLifecycle: service }),
+    path = '/auth/internal/conversation-delivery-lifecycle',
+    body = {
+      purpose: 'conversation_delivery',
+      operationId: randomUUID(),
+      profileIds: [randomUUID()],
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, authorization: 'Bearer browser' }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, allowDeleted: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  expect((await app.handle(post(path, body, headers))).status).toBe(503)
+  expect(calls).toBe(1)
+})
+
+test('casos da remoção adulta estão registrados no servidor com token/schema antes da aplicação', async () => {
+  let calls = 0
+  const unavailable = async () => {
+      calls++
+      throw new AdultRemovalCaseUnavailableError()
+    },
+    service = new AdultRemovalCaseService({
+      capture: unavailable,
+      cancel: unavailable,
+      read: unavailable,
+    }),
+    { app } = buildApp({ adultRemovalCases: service }),
+    actor = { userId: randomUUID(), sessionId: randomUUID() },
+    capture = {
+      actor,
+      command: {
+        id: randomUUID(),
+        target: { kind: 'adult_account', accountId: randomUUID() },
+        expectedAccountVersion: 0,
+        expectedAccountCreatedAt: '2026-11-29T12:00:00.000000Z',
+        reason: 'Análise administrativa sem executar a remoção.',
+      },
+    },
+    cancel = {
+      actor,
+      command: {
+        caseId: capture.command.id,
+        expectedScopeHash: '0'.repeat(64),
+        reason: 'Cancelamento administrativo sem remover identidades.',
+      },
+    },
+    read = { actor, caseId: capture.command.id },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  for (const [action, body] of [
+    ['capture', capture],
+    ['cancel', cancel],
+    ['read', read],
+  ] as const) {
+    const path = `/auth/internal/adult-removal-cases/${action}`
+    expect((await app.handle(post(path, body))).status).toBe(401)
+    expect((await app.handle(post(path, { ...body, approvedPurpose: true }, headers))).status).toBe(
+      400,
+    )
+    const result = await app.handle(post(path, body, headers))
+    expect(result.status).toBe(503)
+    expect(result.headers.get('cache-control')).toBe('private, no-store')
+  }
+  expect(calls).toBe(3)
+})
+
+test('fonte de propósito adulto está registrada e não aceita aprovação/identidade do navegador', async () => {
+  let calls = 0
+  const service = new ReadAdultRemovalPurposeService({
+      read: async () => {
+        calls++
+        throw new AdultRemovalPurposeUnavailableError()
+      },
+    }),
+    { app } = buildApp({ adultRemovalPurpose: service }),
+    path = '/auth/internal/adult-removal-purpose',
+    body = {
+      purpose: 'adult_removal_purpose_v2',
+      operationId: randomUUID(),
+      target: { kind: 'adult_account', accountId: randomUUID() },
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, 'x-auth-user-id': randomUUID() }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, accepted: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  const response = await app.handle(post(path, body, headers))
+  expect(response.status).toBe(503)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(calls).toBe(1)
+})
+
+test('inventário da remoção adulta está registrado no servidor, privado e sem autorização de apagar', async () => {
+  let calls = 0
+  const service = new ReadAdultRemovalPreflightService({
+      read: async () => {
+        calls++
+        throw new AdultRemovalPreflightUnavailableError()
+      },
+    }),
+    { app } = buildApp({ adultRemovalPreflight: service }),
+    path = '/auth/internal/adult-removal-preflight',
+    body = {
+      purpose: 'adult_removal_preflight',
+      actor: { userId: randomUUID(), sessionId: randomUUID() },
+      target: { kind: 'adult_account', accountId: randomUUID() },
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, 'x-auth-user-role': 'superadmin' }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, canDelete: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  const unavailable = await app.handle(post(path, body, headers))
+  expect(unavailable.status).toBe(503)
+  expect(unavailable.headers.get('cache-control')).toBe('private, no-store')
   expect(calls).toBe(1)
 })
 

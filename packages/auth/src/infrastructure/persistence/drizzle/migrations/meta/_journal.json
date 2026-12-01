@@ -316,6 +316,27 @@
       "when": 1796087390649,
       "tag": "0044_chubby_tusk",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796138755386,
+      "tag": "0045_flashy_fabian_cortez",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796140651121,
+      "tag": "0046_nappy_blue_blade",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796143790255,
+      "tag": "0047_damp_wild_pack",
+      "breakpoints": true
     }
   ]
 }

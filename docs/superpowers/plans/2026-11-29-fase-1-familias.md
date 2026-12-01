@@ -166,6 +166,33 @@ export async function assertP101(sut: ProbeP101) {
 
 ### P1-02 · Família durável, responsáveis e admissão por fonte
 
+**Execução fonte S2S 01/12/2026:** propósito adulto confirmado do ledger Auth,
+readonlyRR/lease2s/hash/tupleop-target/minimal/noSID-reason-childlist,
+DIprivadareal/tokenconfig. MembersgatewaypreparedSEM DIatéprodutorimplantado;
+semDDL/worker/purga/execução. SQL252/1306/HTTP140/563/Core+gateway20/104/reviewlimpo.
+Guia [fonte-proposito-remocao-adulta.md](../../implantacao/fase-1/fonte-proposito-remocao-adulta.md).
+Guard nullabletestconfirmação corrigido semcast, review035esperaCI. Authstaging
+actualaindad560, não presumirprodutoresnovos. P102/021001/peers/finalização/
+consumidores/UX/corte/journalgateabertos.
+
+**Execução seguinte 01/12/2026:** confirmação/cerca Auth preparada semDI/rotas/worker:
+operação imutável porcaso/alvo/noncecompleto, caseconfirmed+blockadult/version++
+atômicos, snapshotintegigual/ownSupadmin atual/guardatéfimmin2s-SID-TTL.
+Review034TTL e emissão refresh comstaleaggregate comprovadosRED/GREEN e corrigidos;
+SQL246/1267/HTTP139/556/Core12/62/deltasindependenteslimpos. Auth0046newtable+
+somentecheckstatecase. Guia [confirmacao-remocao-adulta.md](../../implantacao/fase-1/confirmacao-remocao-adulta.md).
+Não finaliza/apaga fisicamente; P102/021001/peers/consumidores/UX/corte/gatejournal
+abertos. acc4qualificado4tipos46684401683/SQL46684401044/interfaces46684400778;
+novoSHAexigechecks próprios. P103indicadaàoutrafrente, semanteciparaceiteintegrado.
+
+**Execução 01/12/2026:** caso durável adulto draft/cancel/read/retenção implementado
+e revisado: Auth0045 somente tabela nova, scope integral1SQL/writesRC+locks,
+readsRR/ownsuperadmin<=2s, noncecompleto/ACKsemrenovação/TTL720h/SKIPLOCKED.
+SQL232/1188(novos14/89), HTTP139/556, Core8/44; reviewindependente+deltalimpos.
+Guia [casos-remocao-adulta.md](../../implantacao/fase-1/casos-remocao-adulta.md).
+Não confirma nem executa remoção; P1-02 e021001 permanecem abertos. Qualificação
+remota nova obrigatória, inclusive correção dos doisTSdo testeHTTPpreflight.
+
 **Responsável:** Auth + Members + experiência de responsáveis. **Depende de:** `P1-01`
 
 **Cobertura:** R19 · R20 · R23 · R28 · R31 · R55 · R59 · R77 · R80 · R95; E01/E02; T01/T02/T03/T04/T27/T36.

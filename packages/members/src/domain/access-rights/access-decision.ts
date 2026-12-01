@@ -99,31 +99,61 @@ export function decideCurrentAccess(
       authorizationVersion: scope.authorizationVersion,
     }
   }
-  if (facts.grants === null)
+  const coverage = licenseCoverage(selection, facts.grants, at)
+  if (coverage.state === 'unavailable')
     return {
       status: 'temporarily_unavailable',
       reason: 'license_unavailable',
       retryAfterSeconds: 2,
     }
-  const parsedGrants = z.array(GrantEvidenceSchema).max(1_000).safeParse(facts.grants)
-  if (!parsedGrants.success)
-    return {
-      status: 'temporarily_unavailable',
-      reason: 'license_unavailable',
-      retryAfterSeconds: 2,
-    }
+  if (coverage.state !== 'covered') return { status: 'denied', reason: coverage.state }
+  return {
+    status: 'allowed',
+    authority: coverage.authority,
+    sourceGrantIds: coverage.sourceGrantIds,
+    actions: [selection.action],
+    validUntil: new Date(
+      coverage.validUntil === null ? validity : Math.min(validity, coverage.validUntil),
+    ).toISOString(),
+    authorizationVersion: scope.authorizationVersion,
+  }
+}
+
+export type LicenseCoverage =
+  | Readonly<{
+      state: 'covered'
+      authority: 'license' | 'institutional_delegation'
+      sourceGrantIds: string[]
+      grants: readonly GrantEvidence[]
+      /** Menor fim entre concessões e alocações usadas; `null` = sem fim declarado. */
+      validUntil: number | null
+    }>
+  | Readonly<{ state: 'unavailable' | 'revoked' | 'expired' | 'not_covered' }>
+
+/**
+ * Só a camada de licença: união positiva das fontes atuais para o recurso e a ação. Não é decisão
+ * de uso (identidade, admissão e controles ficam de fora); serve à decisão, à leitura do
+ * responsável, à explicação do Admin e à comparação em sombra.
+ */
+export function licenseCoverage(
+  input: AccessSelection,
+  grants: readonly GrantEvidence[] | null,
+  at: Date,
+): LicenseCoverage {
+  const selection = AccessSelectionSchema.parse(input)
+  const now = at.getTime()
+  if (!Number.isFinite(now)) throw new Error('Relógio de autorização inválido.')
+  if (grants === null) return { state: 'unavailable' }
+  const parsedGrants = z.array(GrantEvidenceSchema).max(1_000).safeParse(grants)
+  if (!parsedGrants.success) return { state: 'unavailable' }
+  const resource = selection.resource
   const matching: GrantEvidence[] = []
   const ids = new Set<string>()
   let unavailable = false,
     expired = false,
     revoked = false
   for (const evidence of parsedGrants.data) {
-    if (ids.has(evidence.grant.id))
-      return {
-        status: 'temporarily_unavailable',
-        reason: 'license_unavailable',
-        retryAfterSeconds: 2,
-      }
+    if (ids.has(evidence.grant.id)) return { state: 'unavailable' }
     const grant = evidence.grant
     ids.add(grant.id)
     if (
@@ -159,29 +189,26 @@ export function decideCurrentAccess(
     matching.push({ ...evidence, grant })
   }
   if (matching.length > 0) {
-    let validUntil = validity
+    let validUntil: number | null = null
+    const earlier = (value: string | null | undefined) => {
+      if (value === null || value === undefined) return
+      const time = Date.parse(value)
+      validUntil = validUntil === null ? time : Math.min(validUntil, time)
+    }
     for (const evidence of matching) {
-      if (evidence.grant.endsAt !== null)
-        validUntil = Math.min(validUntil, Date.parse(evidence.grant.endsAt))
-      if (evidence.allocation?.endsAt)
-        validUntil = Math.min(validUntil, Date.parse(evidence.allocation.endsAt))
+      earlier(evidence.grant.endsAt)
+      earlier(evidence.allocation?.endsAt)
     }
     return {
-      status: 'allowed',
+      state: 'covered',
       authority: matching.every((evidence) => evidence.grant.source.kind === 'institution_link')
         ? 'institutional_delegation'
         : 'license',
       sourceGrantIds: matching.map((evidence) => evidence.grant.id).sort(),
-      actions: [selection.action],
-      validUntil: new Date(validUntil).toISOString(),
-      authorizationVersion: scope.authorizationVersion,
+      grants: matching,
+      validUntil,
     }
   }
-  if (unavailable)
-    return {
-      status: 'temporarily_unavailable',
-      reason: 'license_unavailable',
-      retryAfterSeconds: 2,
-    }
-  return { status: 'denied', reason: revoked ? 'revoked' : expired ? 'expired' : 'not_covered' }
+  if (unavailable) return { state: 'unavailable' }
+  return { state: revoked ? 'revoked' : expired ? 'expired' : 'not_covered' }
 }

@@ -2167,6 +2167,7 @@ export const learningConversationMessages = members.table(
     request: jsonb('request').$type<
       | import('../../../domain/conversations/learning-conversation').LearningConversationPost
       | import('../../../domain/conversations/learning-conversation').StaffConversationReply
+      | import('../../../domain/conversations/system-team-broadcast').SystemTeamBroadcastMessageRequest
     >(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
@@ -2191,6 +2192,86 @@ export const learningConversationStaffReads = members.table(
     check('learning_conversation_staff_reads_sequence_check', sql`${t.readSequence}>=0`),
     primaryKey({ columns: [t.conversationId, t.staffUserId] }),
     index('learning_conversation_staff_reads_staff_idx').on(t.staffUserId, t.readAt),
+  ],
+)
+
+/** Explicit durable purpose. No FK to a creator login or canonical identity that erasure may remove. */
+export const systemTeamBroadcasts = members.table(
+  'system_team_broadcasts',
+  {
+    id: uuid('id').primaryKey(),
+    purpose: text('purpose').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    command: jsonb('command')
+      .$type<
+        import('../../../domain/conversations/system-team-broadcast').PrepareSystemTeamBroadcast
+      >()
+      .notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    state: text('state').$type<'draft' | 'confirmed' | 'cancelled'>().notNull(),
+    preparedAuthority: jsonb('prepared_authority')
+      .$type<import('@sistemazero/core/staff').ResolvedStaffConversationAuthorization>()
+      .notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    confirmedAuthority:
+      jsonb('confirmed_authority').$type<
+        import('@sistemazero/core/staff').ResolvedStaffConversationAuthorization
+      >(),
+    confirmation:
+      jsonb('confirmation').$type<
+        import('../../../domain/conversations/system-team-broadcast').ConfirmSystemTeamBroadcast
+      >(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+    cancelledAt: timestamp('cancelled_at', { withTimezone: true }),
+  },
+  (t) => [
+    check(
+      'system_team_broadcasts_state_check',
+      sql`${t.purpose}='system_team_broadcast_v1' and ${t.state} in ('draft','confirmed','cancelled') and (${t.state}<>'draft' or (${t.confirmedAt} is null and ${t.confirmedAuthority} is null and ${t.confirmation} is null)) and ((${t.confirmedAt} is null and ${t.confirmedAuthority} is null and ${t.confirmation} is null) or (${t.confirmedAt} is not null and ${t.confirmedAuthority} is not null and ${t.confirmation} is not null)) and (${t.state}<>'confirmed' or ${t.confirmedAt} is not null) and ((${t.state}='cancelled')=(${t.cancelledAt} is not null))`,
+    ),
+    check('system_team_broadcasts_hash_check', sql`${t.requestHash} ~ '^[a-f0-9]{64}$'`),
+    index('system_team_broadcasts_queue_idx').on(t.state, t.confirmedAt, t.id),
+  ],
+)
+
+export const systemTeamBroadcastRecipients = members.table(
+  'system_team_broadcast_recipients',
+  {
+    broadcastId: uuid('broadcast_id').notNull(),
+    profileId: uuid('profile_id').notNull(),
+    profileSnapshot: jsonb('profile_snapshot')
+      .$type<
+        import('../../../domain/conversations/system-team-broadcast').SystemTeamBroadcastProfile
+      >()
+      .notNull(),
+    displayName: text('display_name').notNull(),
+    conversationId: uuid('conversation_id').notNull(),
+    messageId: uuid('message_id').notNull(),
+    status: text('status').$type<'pending' | 'delivered' | 'cancelled'>().notNull(),
+    cancellationReason:
+      text('cancellation_reason').$type<
+        import('../../../domain/conversations/system-team-broadcast').SystemTeamBroadcastCancellation
+      >(),
+    deliveredAt: timestamp('delivered_at', { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.broadcastId, t.profileId] }),
+    foreignKey({
+      name: 'system_team_broadcast_recipients_broadcast_fk',
+      columns: [t.broadcastId],
+      foreignColumns: [systemTeamBroadcasts.id],
+    }).onDelete('cascade'),
+    unique('system_team_broadcast_recipients_conversation_uq').on(t.conversationId),
+    unique('system_team_broadcast_recipients_message_uq').on(t.messageId),
+    check(
+      'system_team_broadcast_recipients_state_check',
+      sql`${t.status} in ('pending','delivered','cancelled') and ((${t.status}='delivered')=(${t.deliveredAt} is not null)) and ((${t.status}='cancelled')=(${t.cancellationReason} is not null))`,
+    ),
+    check(
+      'system_team_broadcast_recipients_reason_check',
+      sql`${t.cancellationReason} is null or ${t.cancellationReason} in ('profile_missing','profile_archived','admission_pending','custody_changed','identity_changed','profile_erased','author_removed','cancelled_by_author')`,
+    ),
+    index('system_team_broadcast_recipients_pending_idx').on(t.broadcastId, t.status, t.profileId),
   ],
 )
 
@@ -4628,6 +4709,8 @@ export const accessGrants = members.table(
     endsAt: timestamp('ends_at', { withTimezone: true }),
     policyVersion: text('policy_version').notNull(),
     status: text('status').notNull(),
+    /** P1-03: quando a concessão deixou de valer (revisão ou revogação da fonte). */
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
   },
   (t) => [
     foreignKey({
@@ -4785,7 +4868,160 @@ export const accessDecisionAudit = members.table(
     decision: jsonb('decision').$type<AccessDecision>().notNull(),
     decidedAt: timestamp('decided_at', { withTimezone: true }).notNull(),
   },
-  (t) => [index('access_decision_audit_profile_idx').on(t.profileId, t.decidedAt)],
+  (t) => [
+    index('access_decision_audit_profile_idx').on(t.profileId, t.decidedAt),
+    index('access_decision_audit_decided_idx').on(t.decidedAt),
+  ],
+)
+
+/**
+ * P1-03: o primeiro encerramento comercial ou de segurança de cada fonte, gravado na mesma
+ * transação da revogação. A causa decide a continuidade (segurança não gera 30/90).
+ */
+export const accessSourceEndings = members.table(
+  'access_source_endings',
+  {
+    sourceKind: text('source_kind').notNull(),
+    sourceId: uuid('source_id').notNull(),
+    sourceVersion: integer('source_version').notNull(),
+    cause: text('cause').notNull(),
+    endedAt: timestamp('ended_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.sourceKind, t.sourceId], name: 'access_source_endings_pk' }),
+    foreignKey({
+      columns: [t.sourceKind, t.sourceId],
+      foreignColumns: [accessGrantSources.kind, accessGrantSources.id],
+      name: 'access_source_endings_source_fk',
+    }),
+    check(
+      'access_source_endings_cause_check',
+      sql`${t.cause} in ('commercial_end', 'security_revoked')`,
+    ),
+    check('access_source_endings_version_check', sql`${t.sourceVersion} > 0`),
+  ],
+)
+
+/**
+ * P1-03: início de um trabalho próprio coberto por uma fonte, conferido no servidor contra as
+ * concessões atuais. É a prova de cobertura que a continuidade 30/90 usa depois do fim.
+ */
+export const accessWorkStarts = members.table(
+  'access_work_starts',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    work: jsonb('work').$type<ResourceRef>().notNull(),
+    licensedResource: jsonb('licensed_resource').$type<ResourceRef>().notNull(),
+    sourceKind: text('source_kind').notNull(),
+    sourceId: uuid('source_id').notNull(),
+    firstGrantId: uuid('first_grant_id').notNull(),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    allowedActions: jsonb('allowed_actions').$type<AccessAction[]>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.sourceKind, t.sourceId],
+      foreignColumns: [accessGrantSources.kind, accessGrantSources.id],
+      name: 'access_work_starts_source_fk',
+    }),
+    check(
+      'access_work_starts_work_check',
+      sql`(jsonb_typeof(${t.work}) = 'object' and ${t.work}->>'kind' in ('created_work', 'activity_attempt', 'journey_execution', 'assignment_variation_response')) is true`,
+    ),
+    check('access_work_starts_source_check', sql`${t.sourceKind} <> 'work_continuity'`),
+    check(
+      'access_work_starts_actions_check',
+      sql`jsonb_typeof(${t.allowedActions}) = 'array' and jsonb_array_length(${t.allowedActions}) between 1 and 5`,
+    ),
+    uniqueIndex('access_work_starts_uq').on(t.profileId, t.work, t.sourceKind, t.sourceId),
+    index('access_work_starts_source_idx').on(t.sourceKind, t.sourceId),
+  ],
+)
+
+/**
+ * P1-03: um recibo de continuidade por início e trecho de cobertura encerrado (concessão e, na
+ * licença familiar, a alocação do perfil); ids estáveis no retry.
+ */
+export const accessWorkContinuity = members.table(
+  'access_work_continuity',
+  {
+    receiptId: uuid('receipt_id').primaryKey(),
+    workStartId: uuid('work_start_id')
+      .notNull()
+      .references(() => accessWorkStarts.id, { onDelete: 'restrict' }),
+    grantId: uuid('grant_id').notNull(),
+    /** Alocação do trecho (licença familiar/institucional); `null` na fonte do próprio perfil. */
+    allocationId: uuid('allocation_id'),
+    cause: text('cause').notNull(),
+    coveredFrom: timestamp('covered_from', { withTimezone: true }).notNull(),
+    coveredUntil: timestamp('covered_until', { withTimezone: true }).notNull(),
+    issuedGrantIds: jsonb('issued_grant_ids').$type<string[]>().notNull(),
+    issuedAt: timestamp('issued_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'access_work_continuity_cause_check',
+      sql`${t.cause} in ('period_ended', 'commercial_end', 'security_revoked')`,
+    ),
+    check('access_work_continuity_interval_check', sql`${t.coveredUntil} >= ${t.coveredFrom}`),
+    index('access_work_continuity_work_idx').on(t.workStartId, t.grantId),
+  ],
+)
+
+/** P1-03: concessão manual da equipe (homologação e suporte), com motivo e autoria. */
+export const accessManualSources = members.table(
+  'access_manual_sources',
+  {
+    sourceKind: text('source_kind').notNull().default('manual'),
+    sourceId: uuid('source_id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    reason: text('reason').notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    revokedBy: uuid('revoked_by'),
+    revokeReason: text('revoke_reason'),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.sourceKind, t.sourceId],
+      foreignColumns: [accessGrantSources.kind, accessGrantSources.id],
+      name: 'access_manual_sources_source_fk',
+    }),
+    check('access_manual_sources_kind_check', sql`${t.sourceKind} = 'manual'`),
+    check('access_manual_sources_reason_check', sql`char_length(${t.reason}) between 3 and 500`),
+    check(
+      'access_manual_sources_revocation_check',
+      sql`((${t.revokedAt} is null and ${t.revokedBy} is null and ${t.revokeReason} is null) or (${t.revokedAt} is not null and ${t.revokedBy} is not null and ${t.revokeReason} is not null and char_length(${t.revokeReason}) between 3 and 500)) is true`,
+    ),
+    index('access_manual_sources_profile_idx').on(t.profileId, t.createdAt),
+  ],
+)
+
+/** P1-03: comparação em sombra (amostrada e com retenção curta) entre o guard antigo e a licença. */
+export const accessShadowObservations = members.table(
+  'access_shadow_observations',
+  {
+    id: uuid('id').primaryKey(),
+    surface: text('surface').notNull(),
+    profileId: uuid('profile_id').notNull(),
+    resource: jsonb('resource').$type<ResourceRef>().notNull(),
+    action: text('action').notNull(),
+    legacyAllowed: boolean('legacy_allowed').notNull(),
+    licenseState: text('license_state').notNull(),
+    outcome: text('outcome').notNull(),
+    observedAt: timestamp('observed_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'access_shadow_outcome_check',
+      sql`${t.outcome} in ('agree_allowed', 'agree_denied', 'legacy_only', 'license_only', 'license_unavailable')`,
+    ),
+    index('access_shadow_observed_idx').on(t.observedAt),
+    index('access_shadow_outcome_idx').on(t.outcome, t.observedAt),
+  ],
 )
 
 export const schema = {
@@ -4799,6 +5035,11 @@ export const schema = {
   profileAllocations,
   accessRightsOperations,
   accessDecisionAudit,
+  accessSourceEndings,
+  accessWorkStarts,
+  accessWorkContinuity,
+  accessManualSources,
+  accessShadowObservations,
   cenarioPublicacoes,
   cenarioPublicacaoArquivos,
   cenarioPerfisPublicados,
@@ -4908,6 +5149,8 @@ export const schema = {
   conversationSourceControls,
   conversationHistoryBackups,
   conversationHistoryImports,
+  systemTeamBroadcasts,
+  systemTeamBroadcastRecipients,
   zappyConversations,
   zappyMessages,
   zappyKnowledgeSources,

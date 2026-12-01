@@ -1,27 +1,19 @@
 import { randomBytes } from 'node:crypto'
 import { VersionSchema } from '@sistemazero/core/contracts'
-import { PROFILE_GUARDIAN_PERMISSIONS, type VerifiedActor } from '@sistemazero/core/family-identity'
+import type { VerifiedActor } from '@sistemazero/core/family-identity'
+import {
+  GuardianInvitationTokenSchema,
+  IssueGuardianInvitationSchema,
+} from '@sistemazero/core/family-identity/guardian-management'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { z } from 'zod'
+import type { z } from 'zod'
 import { GuardianVersionConflictError } from '../../domain/family/family.errors'
 import type { GuardianInvitationRepository } from '../../domain/ports/guardian-invitation-repository.port'
 import { ParentReauthenticationRequiredError } from '../../domain/study-access/errors'
 
-const issueSchema = z.strictObject({
-  profileId: IdentityUuidSchema,
-  recipientEmail: z.string().trim().toLowerCase().pipe(z.email().max(254)),
-  permissions: z
-    .array(z.enum(PROFILE_GUARDIAN_PERMISSIONS))
-    .min(1)
-    .max(4)
-    .refine((permissions) => new Set(permissions).size === permissions.length),
-  requestId: IdentityUuidSchema,
-  replaces: z
-    .strictObject({ invitationId: IdentityUuidSchema, expectedVersion: VersionSchema })
-    .nullable(),
-})
+const issueSchema = IssueGuardianInvitationSchema
 type IssueCommand = z.input<typeof issueSchema>
 
 /** A sessão e a autenticação recente são resolvidas na mesma borda dos outros comandos parentais. */
@@ -31,6 +23,14 @@ export class GuardianInvitationService {
     private readonly clock: () => Date,
     private readonly newId: () => string,
   ) {}
+
+  async preview(actor: VerifiedActor, token: string) {
+    this.assertParent(actor)
+    const secret = GuardianInvitationTokenSchema.parse(token),
+      preview = await this.repository.preview(actor, sha256Hex(secret))
+    if (!preview) throw new ForbiddenError('Convite indisponível para esta conta.')
+    return preview
+  }
 
   async issue(actor: VerifiedActor, command: IssueCommand, recentAuthentication: boolean) {
     this.requireParent(actor, recentAuthentication)
@@ -86,10 +86,7 @@ export class GuardianInvitationService {
     recentAuthentication: boolean,
   ) {
     this.requireParent(actor, recentAuthentication)
-    const secret = z
-      .string()
-      .regex(/^[A-Za-z0-9_-]{43}$/)
-      .parse(token)
+    const secret = GuardianInvitationTokenSchema.parse(token)
     const result = await this.repository.accept({
       actorUserId: actor.actorId,
       actorSessionId: actor.sessionId,
@@ -102,8 +99,12 @@ export class GuardianInvitationService {
   }
 
   private requireParent(actor: VerifiedActor, recentAuthentication: boolean) {
+    this.assertParent(actor)
+    if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
+  }
+
+  private assertParent(actor: VerifiedActor) {
     if (actor.kind !== 'adult' || actor.effectiveProfileId !== null || actor.supportCaseId !== null)
       throw new ForbiddenError('Use a sessão do responsável.')
-    if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
   }
 }

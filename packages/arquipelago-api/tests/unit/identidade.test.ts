@@ -6,16 +6,27 @@ const PERFIL = '11111111-1111-4111-8111-111111111111'
 const CONTA = '22222222-2222-4222-8222-222222222222'
 const ativo = { 'x-auth-user-role': 'member', 'x-auth-user-status': 'active' }
 
+const SESSAO = '99999999-9999-4999-8999-999999999999'
+
 describe('quem está chamando', () => {
-  test('perfil do Kids joga no perfil, com a conta da família', () => {
-    expect(
-      lerJogador({
-        ...ativo,
-        'x-auth-user-id': PERFIL,
-        'x-auth-account-id': CONTA,
-        'x-auth-kids-context': 'student',
-      }),
-    ).toEqual({ id: PERFIL, publico: 'kids', contaId: CONTA, equipe: false, somenteLeitura: false })
+  test('perfil do Kids joga no perfil, com a conta da família e a sessão do Kids', () => {
+    const crianca = {
+      ...ativo,
+      'x-auth-user-id': PERFIL,
+      'x-auth-account-id': CONTA,
+      'x-auth-kids-context': 'student',
+    }
+    expect(lerJogador(crianca)).toEqual({
+      id: PERFIL,
+      publico: 'kids',
+      contaId: CONTA,
+      equipe: false,
+      somenteLeitura: false,
+      sessaoId: null,
+    })
+    // P1-03: a sessão vai ao Members, que a prova de novo no Auth; formato inválido não vale.
+    expect(lerJogador({ ...crianca, 'x-auth-kids-session-id': SESSAO }).sessaoId).toBe(SESSAO)
+    expect(lerJogador({ ...crianca, 'x-auth-kids-session-id': 'nada' }).sessaoId).toBeNull()
   })
 
   test('sem perfil e sem contexto do Kids é adulto; equipe é reconhecida', () => {
@@ -31,7 +42,13 @@ describe('quem está chamando', () => {
   test('responsável não joga; só ele mexe no limite', () => {
     const pai = { ...ativo, 'x-auth-user-id': CONTA, 'x-auth-kids-context': 'parent' }
     expect(() => lerJogador(pai)).toThrow(ForbiddenError)
-    expect(lerResponsavel(pai)).toEqual({ contaId: CONTA, equipe: false, somenteLeitura: false })
+    expect(lerResponsavel(pai)).toEqual({
+      contaId: CONTA,
+      equipe: false,
+      somenteLeitura: false,
+      sessaoId: null,
+    })
+    expect(lerResponsavel({ ...pai, 'x-auth-kids-session-id': SESSAO }).sessaoId).toBe(SESSAO)
     expect(lerResponsavel({ ...pai, 'x-auth-user-role': 'staff' }).equipe).toBe(true)
     expect(() =>
       lerResponsavel({ ...ativo, 'x-auth-user-id': PERFIL, 'x-auth-account-id': CONTA }),

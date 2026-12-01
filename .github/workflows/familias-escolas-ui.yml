@@ -33,6 +33,8 @@ jobs:
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Catálogo familiar responsivo e retomada de preparação
         run: node packages/admin/tests/family-catalog-browser.mjs
+      - name: Direitos de acesso, concessão manual e retomada da operação
+        run: node packages/admin/tests/access-rights-browser.mjs
       - name: Autorizações, revisão e retomada das operações
         run: node packages/admin/tests/consent-policies-browser.mjs
       - name: Verificação de idade, revisão das regras e retomada das operações
@@ -41,6 +43,8 @@ jobs:
         run: node packages/admin/tests/guardianship-policies-browser.mjs
       - name: Autorizações na identidade visual dos responsáveis
         run: node packages/community-kids/tests/parent-consent-browser.mjs
+      - name: Convites e gestão de responsáveis na identidade visual Kids
+        run: node packages/community-kids/tests/guardian-management-browser.mjs
       - name: Autoedição na identidade visual Kids e retomada de conflitos
         run: node packages/community-kids/tests/learner-profile-browser.mjs
       - uses: actions/upload-artifact@v4

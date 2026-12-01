@@ -11,7 +11,11 @@ import {
   ProfileGuardianSchema,
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
-import { UnauthorizedError } from '@sistemazero/core/http'
+import {
+  type GuardianManagementRequest,
+  GuardianManagementViewSchema,
+} from '@sistemazero/core/family-identity/guardian-management'
+import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { and, asc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import { FamilyAccountAggregate } from '../../../domain/family/family-account'
 import type {
@@ -35,6 +39,7 @@ import {
   familyAccounts,
   familyMembers,
   guardianAuthorities,
+  guardianInvitations,
   profileGuardians,
   profiles,
   users,
@@ -131,6 +136,132 @@ export class DrizzleFamilyRepository implements FamilyRepository {
     private readonly newId: () => string,
     private readonly clock: () => Date = () => new Date(),
   ) {}
+
+  async readManagement(actor: VerifiedActor, request: GuardianManagementRequest, now: Date) {
+    return readForCurrentParent(this.db, this.clock, actor, now, async (tx, userId) => {
+      const authority = await readGuardianAuthority(
+        tx,
+        userId,
+        request.profileId,
+        'manage_consents',
+        now,
+        false,
+      )
+      if (authority?.guardian.role !== 'principal')
+        throw new ForbiddenError('A gestão dos responsáveis não está disponível para esta conta.')
+      const guardians = await tx
+        .select({
+          userId: profileGuardians.userId,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          role: profileGuardians.role,
+          state: profileGuardians.state,
+          permissions: profileGuardians.permissions,
+          authorizationVersion: profileGuardians.authorizationVersion,
+        })
+        .from(profileGuardians)
+        .leftJoin(users, eq(users.id, profileGuardians.userId))
+        .where(
+          and(
+            eq(profileGuardians.profileId, request.profileId),
+            request.guardiansAfter
+              ? gt(profileGuardians.userId, request.guardiansAfter)
+              : undefined,
+          ),
+        )
+        .orderBy(asc(profileGuardians.userId))
+        .limit(request.limit + 1)
+      const invitations = await tx
+        .select({
+          id: guardianInvitations.id,
+          recipientEmail: guardianInvitations.recipientEmail,
+          permissions: guardianInvitations.permissions,
+          state: guardianInvitations.state,
+          expiresAt: guardianInvitations.expiresAt,
+          version: guardianInvitations.version,
+        })
+        .from(guardianInvitations)
+        .where(
+          and(
+            eq(guardianInvitations.profileId, request.profileId),
+            request.invitationsAfter
+              ? gt(guardianInvitations.id, request.invitationsAfter)
+              : undefined,
+          ),
+        )
+        .orderBy(asc(guardianInvitations.id))
+        .limit(request.limit + 1)
+      // Stored state alone does not establish current access: the evidence, dates
+      // and adult fence are checked for all displayed guardians in one query.
+      const displayed = guardians.slice(0, request.limit),
+        currentGuardians = displayed.length
+          ? await tx
+              .select({
+                userId: profileGuardians.userId,
+                endsAt: profileGuardians.endsAt,
+                expiresAt: guardianAuthorities.expiresAt,
+              })
+              .from(profileGuardians)
+              .innerJoin(users, eq(users.id, profileGuardians.userId))
+              .innerJoin(
+                guardianAuthorities,
+                eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
+              )
+              .where(
+                and(
+                  eq(profileGuardians.profileId, request.profileId),
+                  inArray(
+                    profileGuardians.userId,
+                    displayed.map((guardian) => guardian.userId),
+                  ),
+                  eq(profileGuardians.state, 'active'),
+                  activeAccountPredicate(),
+                  lte(profileGuardians.startsAt, now),
+                  or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
+                  guardianAuthorityMatchesActivation(),
+                  eq(guardianAuthorities.state, 'confirmed'),
+                  lte(guardianAuthorities.assessedAt, now),
+                  or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
+                ),
+              )
+          : [],
+        currentIds = new Set(currentGuardians.map((guardian) => guardian.userId))
+      const selectedGuardians = guardians
+          .slice(0, request.limit)
+          .map(({ firstName, lastName, ...guardian }) => ({
+            ...guardian,
+            current: currentIds.has(guardian.userId),
+            label: [firstName, lastName].filter(Boolean).join(' ').trim() || 'Responsável removido',
+          })),
+        selectedInvitations = invitations.slice(0, request.limit).map((invitation) => ({
+          ...invitation,
+          state:
+            invitation.state === 'pending' && invitation.expiresAt <= now
+              ? 'expired'
+              : invitation.state,
+          expiresAt: invitation.expiresAt.toISOString(),
+        }))
+      return {
+        value: GuardianManagementViewSchema.parse({
+          profileId: request.profileId,
+          authorizationVersion: authority.guardian.authorizationVersion,
+          guardians: selectedGuardians,
+          guardiansNextCursor:
+            guardians.length > request.limit ? selectedGuardians.at(-1)?.userId : null,
+          invitations: selectedInvitations,
+          invitationsNextCursor:
+            invitations.length > request.limit ? selectedInvitations.at(-1)?.id : null,
+        }),
+        validUntil: Math.min(
+          authority.validUntil?.getTime() ?? Infinity,
+          ...currentGuardians.flatMap((guardian) => [
+            guardian.endsAt?.getTime() ?? Infinity,
+            guardian.expiresAt?.getTime() ?? Infinity,
+          ]),
+        ),
+      }
+    })
+  }
 
   async resolveParentSessionActor(
     userId: string,

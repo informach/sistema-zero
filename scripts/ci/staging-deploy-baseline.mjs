@@ -378,7 +378,12 @@ export async function resolveBefore(context, deps) {
   return best
 }
 
-export function createGitHubApi(repository, token, fetchImpl = fetch) {
+export function createGitHubApi(
+  repository,
+  token,
+  fetchImpl = fetch,
+  { sleep = (ms) => new Promise((done) => setTimeout(done, ms)) } = {},
+) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository) || typeof token !== 'string' || !token)
     fail('GitHub repository/read credential required')
   const repositoryUrl = `https://api.github.com/repos/${repository}`
@@ -402,30 +407,49 @@ export function createGitHubApi(repository, token, fetchImpl = fetch) {
     }
   }
   async function requestJson(url, context) {
-    requestCount++
-    let response
-    try {
-      response = await fetchImpl(url, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
-          'X-GitHub-Api-Version': '2022-11-28',
-        },
-        redirect: 'error',
-        signal: AbortSignal.timeout(15_000),
-      })
-    } catch {
-      fail('GitHub request unavailable', 'github-unavailable', { ...context, requestCount })
+    // These requests only read immutable run/attempt metadata. Retry the same
+    // URL on transient provider errors; evidence, pagination and auth still fail closed.
+    const delays = [250, 1000]
+    for (let attempt = 0; attempt < 3; attempt++) {
+      requestCount++
+      let response
+      try {
+        response = await fetchImpl(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+          },
+          redirect: 'error',
+          signal: AbortSignal.timeout(15_000),
+        })
+      } catch {
+        fail('GitHub request unavailable', 'github-unavailable', { ...context, requestCount })
+      }
+      if ([500, 502, 503, 504].includes(response.status) && attempt < 2) {
+        try {
+          await response.body?.cancel()
+        } catch {
+          fail(
+            'GitHub retry response unavailable',
+            'github-unavailable',
+            diagnostic(response, context),
+          )
+        }
+        await sleep(delays[attempt])
+        continue
+      }
+      if (!response.ok)
+        fail(`GitHub request HTTP ${response.status}`, 'github-http', diagnostic(response, context))
+      let data
+      try {
+        data = await response.json()
+      } catch {
+        fail('GitHub response is not JSON', 'github-json', diagnostic(response, context))
+      }
+      return { data, response }
     }
-    if (!response.ok)
-      fail(`GitHub request HTTP ${response.status}`, 'github-http', diagnostic(response, context))
-    let data
-    try {
-      data = await response.json()
-    } catch {
-      fail('GitHub response is not JSON', 'github-json', diagnostic(response, context))
-    }
-    return { data, response }
+    fail('GitHub read retry bound exhausted', 'github-unavailable', { ...context, requestCount })
   }
   // GitHub's Link header canonicalizes /repos/owner/name to /repositories/id.
   // Bind that ID to authenticated metadata for this exact repository once.

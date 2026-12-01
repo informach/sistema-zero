@@ -6,8 +6,6 @@ import {
   ComprasDosMembrosSchema,
   type CurriculoDeBlocos,
   CurriculoDeBlocosSchema,
-  type DegrauDosMembros,
-  DegrauDosMembrosSchema,
   type JogadorDosMembros,
   JogadorDosMembrosSchema,
   type JornadaDosMembros,
@@ -19,7 +17,15 @@ import {
   type VerificacaoDosMembros,
   VerificacaoDosMembrosSchema,
 } from '@sistemazero/arquipelago-contracts'
+import {
+  type AccessDecision,
+  AccessDecisionSchema,
+  type GuardianCoverageResponse,
+  GuardianCoverageResponseSchema,
+} from '@sistemazero/core/access-rights'
 import { StudioArquipelagoRuntimeDecisionSchema } from '@sistemazero/core/studio/runtime-authorization'
+import { z } from 'zod'
+import type { LeitorDoDireito } from '../../application/direito-ao-jogo'
 import {
   AmbienteRecusadoError,
   ConferenciaIndisponivelError,
@@ -33,11 +39,12 @@ import {
 export const TEMPO_DA_LEITURA_MS = 5_000
 /** Conferir roda o jogo no executor (o mesmo prazo das aulas, com folga). */
 export const TEMPO_DA_CONFERENCIA_MS = 160_000
-/** O degrau vale para todo pedido do jogo: prazo curto, e a falha não fecha nada (lote 12). */
-export const TEMPO_DO_DEGRAU_MS = 2_000
+/** O direito vale para todo pedido do jogo: prazo curto, e a falha nunca libera (P1-03). */
+export const TEMPO_DO_DIREITO_MS = 3_000
+const CasasCobertasSchema = z.strictObject({ cobertos: z.array(z.uuid()).max(20) })
 
 /** Adaptador HTTP das rotas internas `/members/internal/arquipelago/*` (nunca pelo gateway). */
-export class MembrosHttp implements PortaDosMembros {
+export class MembrosHttp implements PortaDosMembros, LeitorDoDireito {
   constructor(private readonly config: { url: string; token: string; fetch?: typeof fetch }) {}
 
   async lerJornada(signal?: AbortSignal): Promise<JornadaDosMembros> {
@@ -59,15 +66,44 @@ export class MembrosHttp implements PortaDosMembros {
     )
   }
 
-  /** O degrau da família da CONTA (lote 12): fora da `PortaDosMembros`, lido pelo `DegrauDaFamilia`. */
-  async lerDegrau(contaId: string): Promise<DegrauDosMembros> {
-    const q = new URLSearchParams({ accountId: contaId })
+  /** P1-03: o direito ao jogo da sessão de estudo (o Members prova a sessão no Auth). */
+  async lerDireito(ator: {
+    userId: string
+    profileId: string
+    sessionId: string
+  }): Promise<AccessDecision> {
     return validar(
-      DegrauDosMembrosSchema,
-      await this.ler(`/members/internal/arquipelago/degrau?${q}`, undefined, {
-        tempo: TEMPO_DO_DEGRAU_MS,
+      AccessDecisionSchema,
+      await this.ler('/members/internal/arquipelago/direito', undefined, {
+        corpo: { actor: ator, action: 'execute' },
+        tempo: TEMPO_DO_DIREITO_MS,
       }),
     )
+  }
+
+  /** P1-03: a cobertura de jogo de cada perfil para o responsável (`read_progress` atual). */
+  async lerCobertura(
+    responsavel: { userId: string; sessionId: string },
+    perfis: readonly string[],
+  ): Promise<GuardianCoverageResponse> {
+    return validar(
+      GuardianCoverageResponseSchema,
+      await this.ler('/members/internal/arquipelago/cobertura', undefined, {
+        corpo: { actor: responsavel, perfis },
+        tempo: TEMPO_DO_DIREITO_MS,
+      }),
+    )
+  }
+
+  /** P1-03: os anfitriões com o jogo coberto agora (só o fato de licença). */
+  async lerCasasCobertas(perfis: readonly string[]): Promise<readonly string[]> {
+    return validar(
+      CasasCobertasSchema,
+      await this.ler('/members/internal/arquipelago/cobertura-das-casas', undefined, {
+        corpo: { perfis },
+        tempo: TEMPO_DO_DIREITO_MS,
+      }),
+    ).cobertos
   }
 
   async lerCurriculo(

@@ -1,6 +1,11 @@
 import { z } from 'zod'
 import { InstantSchema, PolicyVersionSchema, VersionSchema } from '../contracts'
-import { VerifiedActorSchema } from '../family-identity'
+import {
+  LearnerProfileActorSchema,
+  ParentProfileActorSchema,
+  type VerifiedActor,
+  VerifiedActorSchema,
+} from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
 
 export const ACCESS_ACTIONS = [
@@ -189,3 +194,75 @@ export const AccessDecisionSchema = z.discriminatedUnion('status', [
   }),
 ])
 export type AccessDecision = Readonly<z.infer<typeof AccessDecisionSchema>>
+
+/**
+ * Porta única de decisão (proposta técnica, contratos.ts). Cada operação pergunta de novo: a
+ * resposta não é token reutilizável e o navegador nunca fornece a prova autorizadora.
+ */
+export interface AccessDecisionPort {
+  decide(
+    actor: VerifiedActor,
+    profileId: string,
+    resource: ResourceRef,
+    action: AccessAction,
+  ): Promise<AccessDecision>
+}
+
+/**
+ * Pergunta S2S de um serviço dono de recurso (ex.: o jogo) pela sessão de estudo que recebeu da
+ * borda. O Members refaz a prova da sessão no Auth; estes IDs não são autoridade por si.
+ */
+export const LearnerAccessDecisionRequestSchema = z
+  .strictObject({
+    actor: LearnerProfileActorSchema,
+    resource: ResourceRefSchema,
+    action: AccessActionSchema,
+  })
+  .superRefine((request, ctx) => {
+    if (
+      request.resource.kind === 'profile_native' &&
+      request.resource.profileId !== request.actor.profileId
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['resource'],
+        message: 'Recurso nativo de outro perfil.',
+      })
+  })
+  .readonly()
+export type LearnerAccessDecisionRequest = z.infer<typeof LearnerAccessDecisionRequestSchema>
+
+/**
+ * Cobertura de licença por perfil para a área do responsável. Não é decisão de uso: identidade,
+ * admissão e controles continuam na decisão de cada operação da criança.
+ */
+export const GuardianCoverageRequestSchema = z
+  .strictObject({
+    actor: ParentProfileActorSchema,
+    profileIds: z
+      .array(IdentityUuidSchema)
+      .min(1)
+      .max(20)
+      .refine((ids) => new Set(ids).size === ids.length, 'Perfil repetido.'),
+    resource: ResourceRefSchema,
+    action: AccessActionSchema,
+  })
+  .readonly()
+export type GuardianCoverageRequest = z.infer<typeof GuardianCoverageRequestSchema>
+
+export const ProfileCoverageSchema = z.discriminatedUnion('state', [
+  z.strictObject({
+    state: z.literal('covered'),
+    profileId: IdentityUuidSchema,
+    sourceGrantIds: z.array(IdentityUuidSchema).min(1).max(1_000),
+    validUntil: InstantSchema.nullable(),
+  }),
+  z.strictObject({ state: z.literal('not_covered'), profileId: IdentityUuidSchema }),
+  z.strictObject({ state: z.literal('not_authorized'), profileId: IdentityUuidSchema }),
+  z.strictObject({ state: z.literal('unavailable'), profileId: IdentityUuidSchema }),
+])
+export type ProfileCoverage = z.infer<typeof ProfileCoverageSchema>
+export const GuardianCoverageResponseSchema = z.strictObject({
+  profiles: z.array(ProfileCoverageSchema).max(20),
+})
+export type GuardianCoverageResponse = z.infer<typeof GuardianCoverageResponseSchema>
