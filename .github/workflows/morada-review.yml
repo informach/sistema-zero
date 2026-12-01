@@ -1,7 +1,16 @@
 {
   "name": "Morada — revisão da candidata",
   "on": {
-    "workflow_dispatch": {}
+    "workflow_dispatch": {},
+    "push": {
+      "branches": [
+        "ops/morada-trofeus-assets-20261201"
+      ],
+      "paths": [
+        "ops/morada-review/**",
+        ".github/workflows/morada-review.yml"
+      ]
+    }
   },
   "permissions": {
     "contents": "read"
