@@ -39,13 +39,23 @@ Lote privado em andamento, sem deploy ou habilitação. Não promover isoladamen
   metadata. `refundOperationHistory` conserva tentativas recusadas de forma comprovada.
 - Os dois campos são reservados: entradas de pagamento/assinatura e o agregado recusam injeção;
   dado persistido malformado ou com fonte/valor alterado falha fechado, nunca vira ausência.
-  `UNKNOWN` e `PENDING` conservam reserva. Só `NAO_REALIZADO` confirmado admite novo pedido
-  explícito de Pix. Cartão incerto nunca tem POST reenviado automaticamente.
-- Resposta de solicitação em processamento não é liquidação. Pix consulta a devolução de ID
-  exato, com valor exato e `DEVOLVIDO`; cartão usa `getCardRefund` com parser estrito próprio:
-  `charge_id` explícito, total inteiro, mesmo ID/valor e `REFUNDED`. O parser legado de cartão
-  continua nas leituras normais, nunca serve como prova de estorno. Fonte confirmada atualiza
-  operação + pagamento + `payment.refunded` no mesmo save/outbox.
+  `UNKNOWN` e `PENDING` conservam reserva. `NAO_REALIZADO` confirmado só admite novo pedido
+  explícito sem advertência financeira aberta. O agregado, a releitura anterior ao envio e a
+  migration privada 0041 impedem novo efeito com fonte em conferência. Cartão incerto não reenvia POST.
+- Resposta de solicitação em processamento não é liquidação. `observeRefund` registra somente
+  estados operacionais UNKNOWN/PENDING/REJECTED; nunca usa a consulta como data monetária.
+  O leitor canônico qualifica Pix integral com IDs, valor e liquidação efetiva, após conservar a
+  advertência e exigir outra consulta real quando ela é nova. Metadata reservada
+  `providerFullRefundEvidence` vincula recibos ao Payment/consumidor/CAS e lease original até o commit.
+  Cartão: `getCardRefund.total` é o valor original; mesmo com REFUNDED não prova a soma/data devolvidas.
+  Sem contrato adicional qualificado, conserva conferência e operação incerta, sem refund sintético.
+  A solicitação integral Pix só usa um recebimento completo e próprio; nunca escolhe pix[0] de vários.
+  A observação externa admite soma exata de múltiplos recebimentos/devoluções efetivamente liquidados.
+- Prova integral usa a transição/evento canônicos e fecha as ocorrências sem apagar histórico.
+  Operação correspondente fica SUCCEEDED; outro recibo integral a encerra como SUPERSEDED, sem
+  alegar execução ou recusa. Conclusão operacional é separada da liquidação. O Admin recebe o
+  diagnóstico finito `financialReviewPending`, sem os recibos privados, e bloqueia novo pedido.
+  Plano e limites: `docs/superpowers/plans/2026-12-01-prova-de-estorno-integral.md`.
 - `RefundReconciliationWorker` só consulta. Usa IDs paginados por cursor estável: uma linha
   corrompida não bloqueia as seguintes, mesmo com batch 1. Reinício repete leituras, não efeitos.
   Reutiliza `RECONCILE_INTERVAL_MS/BATCH_SIZE`. Migration `0030_bright_gideon` adiciona somente

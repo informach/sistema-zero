@@ -17,7 +17,7 @@ const cardObservation = z.object({
   }),
 })
 
-/** A confirmação monetária não usa IDs presumidos nem arredonda resposta fracionária. */
+/** Operational status only. total is the original charge, never proof of cash returned. */
 export function readCardRefundObservation(value: unknown): RefundObservation {
   const parsed = cardObservation.parse(value).data
   return {

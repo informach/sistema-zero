@@ -202,7 +202,7 @@ describe('review009-credit: a captura não financia estorno e troca simultaneame
 })
 
 describe('review011: conservação e recuperação da captura de origem', () => {
-  test('reserva sem efeito é preemptível; executor antigo não prepara nem ativa após refund', async () => {
+  test('reserva sem efeito é preemptível; executor antigo não prepara nem ativa após pedido de refund', async () => {
     const f = await fixture()
     const entered = gate(),
       finish = gate()
@@ -216,7 +216,8 @@ describe('review011: conservação e recuperação da captura de origem', () => 
     await entered.reached
     try {
       await f.refund.execute(f.source.id)
-      expect((await f.payments.findById(f.source.id))?.status).toBe('REFUNDED')
+      expect((await f.payments.findById(f.source.id))?.status).toBe('PAID')
+      expect((await f.payments.findById(f.source.id))?.refundOperation?.state).toBe('UNKNOWN')
     } finally {
       finish.release()
       await target
@@ -313,7 +314,7 @@ describe('review011: conservação e recuperação da captura de origem', () => 
     })
   }
 
-  test('refund do destino não libera origem enquanto a assinatura puder renovar; encerra destino e só então devolve origem', async () => {
+  test('pedido de refund sem prova integral do destino não libera crédito da origem, mesmo após cancelamento', async () => {
     const f = await fixture()
     const view = await f.service.execute(f.command)
     if (!view.firstPayment) throw new Error('Expected cash capture')
@@ -325,10 +326,10 @@ describe('review011: conservação e recuperação da captura de origem', () => 
     await f.gateway.cancelSubscription(target.providerSubscriptionId)
     target.cancel()
     await f.subscriptions.save(target)
-    await f.refund.execute(f.source.id)
-    expect(f.gateway.refundedCard).toHaveLength(2)
-    expect((await f.payments.findById(f.source.id))?.planChangeCredit?.state).toBe('RELEASED')
-    expect((await f.payments.findById(f.source.id))?.status).toBe('REFUNDED')
+    await expect(f.refund.execute(f.source.id)).rejects.toMatchObject({ code: 'CREDIT_IN_USE' })
+    expect(f.gateway.refundedCard).toHaveLength(1)
+    expect((await f.payments.findById(f.source.id))?.planChangeCredit?.state).toBe('APPLIED')
+    expect((await f.payments.findById(f.source.id))?.status).toBe('PAID')
   })
 
   test('metadata reservada não pode ser injetada pelo consumidor e não vaza na view pública', async () => {

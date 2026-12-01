@@ -1257,6 +1257,8 @@ export interface PaymentView {
   customer: { name: string; email: string; document: string; phone: string | null } | null
   refundedAt: string | null
   providerRefundId: string | null
+  /** Derived by Payments; absent on older deployed readers. */
+  financialReviewPending?: boolean
   /** Ausente no serviço anterior. O pagamento só vira REFUNDED após confirmação financeira. */
   planChangeCredit?: {
     changeId: string

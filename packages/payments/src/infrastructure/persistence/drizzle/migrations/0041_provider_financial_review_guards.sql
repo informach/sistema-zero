@@ -129,6 +129,13 @@ BEGIN
   IF current IS DISTINCT FROM prior AND NEW.version <> OLD.version+1 THEN
     RAISE EXCEPTION 'Financial review transition must advance its payment revision' USING ERRCODE='23514',CONSTRAINT='provider_review_revision';
   END IF;
+  IF NEW.metadata->'refundOperation'->>'state'='EXECUTING'
+     AND EXISTS (SELECT 1 FROM jsonb_array_elements(current->'occurrences') c WHERE c->'resolution'='null'::jsonb)
+     AND (OLD.metadata->'refundOperation'->>'state' IS DISTINCT FROM 'EXECUTING'
+       OR NEW.metadata->'refundOperation'->'id' IS DISTINCT FROM OLD.metadata->'refundOperation'->'id'
+       OR NEW.metadata->'refundOperation'->'executionId' IS DISTINCT FROM OLD.metadata->'refundOperation'->'executionId') THEN
+    RAISE EXCEPTION 'Source under review cannot authorize another refund effect' USING ERRCODE='23514',CONSTRAINT='provider_review_new_refund';
+  END IF;
   FOREACH field IN ARRAY ARRAY['id','consumer_id','provider','method','provider_payment_id','txid','amount_in_cents','currency','subscription_id'] LOOP
     IF new_row->field IS DISTINCT FROM old_row->field THEN
       RAISE EXCEPTION 'Financial review source cannot change' USING ERRCODE='23514',CONSTRAINT='provider_review_identity';

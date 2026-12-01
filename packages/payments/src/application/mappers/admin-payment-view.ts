@@ -27,6 +27,8 @@ export interface AdminPaymentView extends PaymentView {
   refundedAt: string | null
   providerRefundId: string | null
   refundOperation: RefundOperation | null
+  /** Finite diagnostic only; reserved native evidence and review identities remain private. */
+  financialReviewPending: boolean
   planChangeCredit: {
     changeId: string
     targetSubscriptionId: string
@@ -62,6 +64,9 @@ export function toAdminPaymentView(payment: PaymentAggregate): AdminPaymentView 
     refundedAt: typeof meta.refundedAt === 'string' ? meta.refundedAt : null,
     providerRefundId: typeof meta.providerRefundId === 'string' ? meta.providerRefundId : null,
     refundOperation: payment.refundOperation,
+    financialReviewPending:
+      payment.providerFinancialReview?.occurrences.some((item) => item.resolution === null) ??
+      false,
     planChangeCredit: payment.planChangeCredit
       ? {
           changeId: payment.planChangeCredit.changeId,

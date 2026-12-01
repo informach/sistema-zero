@@ -47,7 +47,7 @@ async function seed(repo: InMemoryPaymentRepository, over: Partial<PaymentSnapsh
 }
 
 describe('RefundPaymentService', () => {
-  test('estorna um Pix PAID → REFUNDED + devolução no provedor', async () => {
+  test('solicita um Pix uma vez e aguarda prova monetária independente', async () => {
     const repo = new InMemoryPaymentRepository()
     const gateway = new FakePixGateway()
     const service = new RefundPaymentService(repo, gateway, silentLogger)
@@ -55,18 +55,18 @@ describe('RefundPaymentService', () => {
 
     const view = await service.execute(id)
 
-    expect(view.status).toBe('REFUNDED')
-    expect(view.refundedAt).not.toBeNull()
+    expect(view.status).toBe('PAID')
+    expect(view.refundedAt).toBeNull()
     const operation = view.refundOperation
     if (!operation) throw new Error('O estorno confirmado exige uma operação financeira')
-    expect(view.providerRefundId).toBe(operation.providerRefundId)
-    expect(operation.state).toBe('SUCCEEDED')
+    expect(view.providerRefundId).toBeNull()
+    expect(operation.state).toBe('UNKNOWN')
     expect(gateway.refundedPix).toHaveLength(1)
     expect(gateway.refundedPix[0]).toMatchObject({ txid: 'txidpix01', amountInCents: 1000n })
-    expect((await repo.findById(id))?.status).toBe('REFUNDED')
+    expect((await repo.findById(id))?.status).toBe('PAID')
   })
 
-  test('estorna um cartão PAID → refund da cobrança', async () => {
+  test('solicita o cartão sem transformar o total original em estorno confirmado', async () => {
     const repo = new InMemoryPaymentRepository()
     const gateway = new FakePixGateway()
     const service = new RefundPaymentService(repo, gateway, silentLogger)
@@ -80,7 +80,8 @@ describe('RefundPaymentService', () => {
 
     const view = await service.execute(id)
 
-    expect(view.status).toBe('REFUNDED')
+    expect(view.status).toBe('PAID')
+    expect(view.refundOperation?.state).toBe('UNKNOWN')
     expect(gateway.refundedCard).toHaveLength(1)
     expect(gateway.refundedCard[0]).toMatchObject({
       providerPaymentId: 'charge-99',
@@ -97,7 +98,8 @@ describe('RefundPaymentService', () => {
     await service.execute(id)
     const again = await service.execute(id)
 
-    expect(again.status).toBe('REFUNDED')
+    expect(again.status).toBe('PAID')
+    expect(again.refundOperation?.state).toBe('UNKNOWN')
     expect(gateway.refundedPix).toHaveLength(1)
   })
 
@@ -159,7 +161,7 @@ describe('RefundPaymentService', () => {
     const results = await Promise.allSettled([service.execute(id), service.execute(id)])
 
     expect(gateway.refundedPix).toHaveLength(1) // nunca estorna em dobro no provedor
-    expect((await repo.findById(id))?.status).toBe('REFUNDED')
+    expect((await repo.findById(id))?.status).toBe('PAID')
     const ok = results.filter((r) => r.status === 'fulfilled')
     expect(ok.length).toBeGreaterThanOrEqual(1)
     // O perdedor (se não viu o REFUNDED ainda) falha com 409, nunca com estorno duplo.

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { ProviderCreationEvidenceError } from '../../src/domain/ports/provider-creation-observation'
+import { Money } from '../../src/domain/value-objects/money'
 import { EfiClient } from '../../src/infrastructure/gateways/efi/efi.client'
 import { EfiGatewayError } from '../../src/infrastructure/gateways/efi/efi.errors'
 import { EfiPaymentGateway } from '../../src/infrastructure/gateways/efi/efi.gateway'
@@ -244,6 +245,50 @@ test('authenticated Pix detail qualifies real full cash independently from its n
     ['GET', true],
     ['GET', true],
   ])
+})
+
+test('Pix refund never selects the first receipt from multiple or foreign native receipts', async () => {
+  const txid = '4edf0c0921fd4483868e4cb3a81db922'
+  const receipt = {
+    endToEndId: 'E12345678202009091221abcdef12345',
+    txid,
+    valor: '10.00',
+    horario: '2026-11-30T13:00:00.000Z',
+  }
+  let pix: unknown[] = [
+    { ...receipt, valor: '5.00' },
+    { ...receipt, valor: '5.00', endToEndId: 'E12345678202009091221abcdef12346' },
+  ]
+  const calls = installFetch(({ url }) => {
+    if (url.endsWith('/oauth/token')) return jsonResponse(200, { access_token: 'controlled-token' })
+    if (url.endsWith(`/cob/${txid}`))
+      return jsonResponse(200, { txid, status: 'CONCLUIDA', valor: { original: '10.00' }, pix })
+    return jsonResponse(200, { id: 'refund1', status: 'NAO_REALIZADO', valor: '10.00' })
+  })
+  const gateway = new EfiPaymentGateway(pixClient())
+  for (const invalid of [
+    pix,
+    [{ ...receipt, txid: 'foreign' }],
+    [{ ...receipt, valor: '9.00' }],
+    [{ ...receipt, endToEndId: '../foreign' }],
+  ]) {
+    pix = invalid
+    await expect(gateway.getPixRefund(txid, 'refund1')).rejects.toThrow()
+    await expect(
+      gateway.refundPixCharge({ txid, amount: Money.fromCents(1000), refundId: 'refund1' }),
+    ).rejects.toThrow()
+  }
+  expect(
+    calls
+      .filter((c) => !c.url.endsWith('/oauth/token'))
+      .every((c) => c.method === 'GET' && c.url.endsWith(`/cob/${txid}`)),
+  ).toBe(true)
+  pix = [receipt]
+  expect(await gateway.getPixRefund(txid, 'refund1')).toMatchObject({
+    status: 'NAO_REALIZADO',
+    amountInCents: 1000n,
+  })
+  expect(calls.at(-1)?.url.endsWith(`/pix/${receipt.endToEndId}/devolucao/refund1`)).toBe(true)
 })
 
 function pixClient(overrides: Partial<ConstructorParameters<typeof EfiClient>[0]> = {}) {

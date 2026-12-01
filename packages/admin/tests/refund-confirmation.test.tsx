@@ -144,7 +144,10 @@ test.each([
   }
 }, 15000)
 
-test('review011: crédito em uso é recusa comprovada, mostra destino e não mantém falso refund pendente', async () => {
+test.each([
+  false,
+  true,
+])('conferência financeira ou crédito em uso bloqueiam outro pedido sem simular registro: %s', async (reviewed) => {
   const originalFetch = globalThis.fetch
   let posts = 0,
     details = 0
@@ -171,13 +174,24 @@ test('review011: crédito em uso é recusa comprovada, mostra destino e não man
     refundedAt: null,
     providerRefundId: null,
     guarantee: null,
-    refundOperation: null,
-    planChangeCredit: {
-      changeId: crypto.randomUUID(),
-      targetSubscriptionId: crypto.randomUUID(),
-      amountInCents: '6990',
-      state: 'APPLIED',
-    },
+    financialReviewPending: reviewed,
+    refundOperation: reviewed
+      ? {
+          id: crypto.randomUUID(),
+          state: 'REJECTED',
+          requestedAt: '2026-11-29T12:00:00.000Z',
+          observedAt: '2026-11-29T12:01:00.000Z',
+          completedAt: '2026-11-29T12:01:00.000Z',
+        }
+      : null,
+    planChangeCredit: reviewed
+      ? null
+      : {
+          changeId: crypto.randomUUID(),
+          targetSubscriptionId: crypto.randomUUID(),
+          amountInCents: '6990',
+          state: 'APPLIED',
+        },
   }
   globalThis.fetch = Object.assign(
     async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
@@ -232,6 +246,17 @@ test('review011: crédito em uso é recusa comprovada, mostra destino e não man
     await act(async () => {
       selected.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     })
+    if (reviewed) {
+      expect(document.body.textContent).toContain('Conferência financeira')
+      expect(document.body.textContent).toContain('Novos pedidos de estorno estão bloqueados.')
+      expect(
+        [...document.querySelectorAll('button')].some(
+          (item) => item.textContent?.trim() === 'Estornar',
+        ),
+      ).toBe(false)
+      expect(posts).toBe(0)
+      return
+    }
     await click('Estornar')
     await click('Sim, estornar')
     expect(posts).toBe(1)

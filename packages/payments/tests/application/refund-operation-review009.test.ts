@@ -108,7 +108,7 @@ describe('review009: exclusividade e confirmação do estorno integral', () => {
     expect(gateway.refundedCard).toHaveLength(0)
   })
 
-  test('review009: worker confirma timeout pela fonte sem reenviar e DTO público omite JSON reservado', async () => {
+  test('review009: worker conserva timeout sem prova integral e DTO público omite JSON reservado', async () => {
     class AcceptedLostResponseGateway extends FakePixGateway {
       override async refundCardCharge(id: string, amount: Money): Promise<RefundResult> {
         await super.refundCardCharge(id, amount)
@@ -129,11 +129,11 @@ describe('review009: exclusividade e confirmação do estorno integral', () => {
     await worker.tick()
     const payment = await repo.findById(id)
     if (!payment) throw new Error('Pagamento da reprodução deve existir.')
-    expect(toAdminPaymentView(payment).refundOperation?.state).toBe('SUCCEEDED')
+    expect(toAdminPaymentView(payment).refundOperation?.state).toBe('UNKNOWN')
     expect(toPaymentView(payment).metadata).not.toHaveProperty('refundOperation')
     expect(toPaymentView(payment).metadata).not.toHaveProperty('refundOperationHistory')
     expect(gateway.refundedCard).toHaveLength(1)
-    expect(repo.outbox.filter((event) => event.eventName === 'payment.refunded')).toHaveLength(1)
+    expect(repo.outbox.filter((event) => event.eventName === 'payment.refunded')).toHaveLength(0)
   })
   test('review009: entrada de metadata não pode fornecer operação ou histórico reservados', () => {
     for (const metadata of [{ refundOperation: null }, { refundOperationHistory: [] }]) {
@@ -189,10 +189,11 @@ describe('review009: exclusividade e confirmação do estorno integral', () => {
     await expect(service.execute(id)).rejects.toThrow('Crash')
     expect((await repo.findById(id))?.refundOperation?.state).toBe('EXECUTING')
     now = new Date('2026-11-29T15:05:00.000Z')
-    expect((await service.reconcile(id)).status).toBe('REFUNDED')
+    expect((await service.reconcile(id)).status).toBe('PAID')
+    expect((await repo.findById(id))?.refundOperation?.state).toBe('UNKNOWN')
     await service.reconcile(id)
     expect(gateway.refundedCard).toHaveLength(1)
-    expect(repo.outbox.filter((event) => event.eventName === 'payment.refunded')).toHaveLength(1)
+    expect(repo.outbox.filter((event) => event.eventName === 'payment.refunded')).toHaveLength(0)
   })
   test('review009: segundo pedido depois do claim e durante o efeito não envia outro estorno', async () => {
     const entered = gate()

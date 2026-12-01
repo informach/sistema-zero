@@ -81,6 +81,7 @@ function canRefund(p: PaymentRow): boolean {
   const operation = p.refundOperation
   return (
     p.status === 'PAID' &&
+    !p.financialReviewPending &&
     (p.method === 'PIX' || p.method === 'CREDIT_CARD') &&
     (!operation || operation.state === 'REJECTED')
   )
@@ -704,6 +705,12 @@ function PaymentDetail({ payment: p, invoice }: { payment: PaymentRow; invoice: 
       <div className="rounded-lg border border-border p-3">
         <Row label="Valor" value={formatCentsStr(p.amountInCents, p.currency)} />
         <Row label="Situação" value={<StatusBadge status={p.status} />} />
+        {p.financialReviewPending ? (
+          <Row
+            label="Conferência financeira"
+            value="Há uma observação da operadora pendente de conferência. Novos pedidos de estorno estão bloqueados."
+          />
+        ) : null}
         {p.refundOperation ? (
           <Row
             label="Pedido de estorno"
@@ -713,7 +720,9 @@ function PaymentDetail({ payment: p, invoice }: { payment: PaymentRow; invoice: 
                 : p.refundOperation.state === 'SUPERSEDED'
                   ? 'Devolução integral confirmada na operadora. O pedido anterior foi encerrado sem novo envio.'
                   : p.refundOperation.state === 'REJECTED'
-                    ? 'Devolução não realizada; pode solicitar novamente'
+                    ? p.financialReviewPending
+                      ? 'Devolução não realizada. A cobrança precisa de conferência antes de outro pedido.'
+                      : 'Devolução não realizada; pode solicitar novamente'
                     : p.refundOperation.state === 'UNKNOWN'
                       ? 'Resultado não confirmado; aguardando conciliação. Não solicite novamente.'
                       : 'Aguardando confirmação da devolução'

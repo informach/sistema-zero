@@ -7,6 +7,7 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { registerPaymentEventHandlers } from '../../src/application/event-handlers/payment-event-handlers'
 import { HandleBoletoNotificationService } from '../../src/application/handle-boleto-notification/handle-boleto-notification.service'
+import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
 import { readPaymentSettlement } from '../../src/application/settlement/read-payment-settlement'
 import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
@@ -398,6 +399,8 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     'none-without-review',
     'superseded',
     'matched',
+    'matched-via-service',
+    'superseded-via-service',
   ] as const)('qualified full refund persists native cash, private provenance and its capture atomically, local operation: %s', async (localOperation) => {
     const paidAt = new Date(Date.now() - 10_000),
       refundedAt = new Date(Date.now() - 500)
@@ -416,6 +419,14 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     if (!current) throw new Error('Expected owned paid source')
     if (localOperation !== 'none' && localOperation !== 'none-without-review') {
       current.requestRefund(new Date(paidAt.getTime() + 1000))
+      const operation = current.refundOperation
+      if (localOperation.endsWith('via-service') && operation)
+        current.observeRefund(
+          operation.executionId,
+          'UNKNOWN',
+          'PROVIDER_UNKNOWN',
+          new Date(paidAt.getTime() + 2000),
+        )
       await repository.save(current)
       current = await repository.findById(payment.id)
       if (!current) throw new Error('Expected original local operation')
@@ -440,6 +451,18 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     if (!current) throw new Error('Expected persisted review')
     const version = current.version,
       readStartedAt = new Date()
+    if (localOperation === 'none') {
+      const operation = {
+        id: crypto.randomUUID(),
+        executionId: crypto.randomUUID(),
+        state: 'EXECUTING',
+      }
+      expect(
+        await rejection(
+          conn.sql`update payments.payments set metadata=jsonb_set(metadata,'{refundOperation}',${JSON.stringify(operation)}::jsonb),version=version+1 where id=${current.id}`,
+        ),
+      ).toMatchObject({ code: '23514', constraint_name: 'provider_review_new_refund' })
+    }
     const native = assessPixFullRefund(
       {
         txid,
@@ -452,10 +475,9 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
             horario: paidAt.toISOString(),
             devolucoes: [
               {
-                id:
-                  localOperation === 'matched'
-                    ? current.refundOperation?.providerRefundId
-                    : 'externalRefund',
+                id: localOperation.startsWith('matched')
+                  ? current.refundOperation?.providerRefundId
+                  : 'externalRefund',
                 rtrId: 'D12345678202009091000abcde123456',
                 valor: '10.00',
                 status: 'DEVOLVIDO',
@@ -469,13 +491,14 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
       new Date(),
     )
     if (native.kind !== 'CONFIRMED') throw new Error('Expected controlled native evidence')
-    current.confirmProviderFullRefund({
-      evidence: native.evidence,
-      expectedVersion: version,
-      readStartedAt,
-      observedAt: new Date(),
-      confirmedAt: new Date(),
-    })
+    if (!localOperation.endsWith('via-service'))
+      current.confirmProviderFullRefund({
+        evidence: native.evidence,
+        expectedVersion: version,
+        readStartedAt,
+        observedAt: new Date(),
+        confirmedAt: new Date(),
+      })
     if (localOperation === 'none-without-review') {
       const reference = (await journal.observe({ kind: 'payment', id: current.id }, 'funnel'))
         .reference
@@ -529,14 +552,30 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
       ])
         expect(await valid(invalid)).toBe(false)
     }
-    await repository.save(current, { providerReadStartedAt: readStartedAt })
+    if (localOperation.endsWith('via-service')) {
+      const gateway = new FakePixGateway()
+      gateway.observeCreatedCharge = async () => ({
+        providerPaymentId: txid,
+        localReference: txid,
+        method: 'PIX',
+        currency: 'BRL',
+        amountInCents: 1000n,
+        status: 'PAID',
+        paidAt: null,
+        reviewReason: 'REFUND_OBSERVED',
+        fullRefundEvidence: native.evidence,
+      })
+      const service = new RefundPaymentService(repository, gateway, silentLogger)
+      expect((await service.reconcile(current.id)).status).toBe('REFUNDED')
+      expect(gateway.refundedPix).toHaveLength(0)
+    } else await repository.save(current, { providerReadStartedAt: readStartedAt })
     const stored = await repository.findById(current.id)
     expect(stored?.providerFullRefundEvidence?.paymentVersion).toBe(version)
     expect(stored?.metadata.refundedAt).toBe(refundedAt.toISOString())
     expect(stored?.refundOperation?.state ?? null).toBe(
       localOperation.startsWith('none')
         ? null
-        : localOperation === 'matched'
+        : localOperation.startsWith('matched')
           ? 'SUCCEEDED'
           : 'SUPERSEDED',
     )

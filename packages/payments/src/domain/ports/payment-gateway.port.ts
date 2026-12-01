@@ -76,6 +76,7 @@ export interface RefundResult {
 }
 
 export interface RefundObservation extends RefundResult {
+  /** Pix: amount of that refund request. Card: original charge total, not refunded money. */
   amountInCents: bigint
 }
 

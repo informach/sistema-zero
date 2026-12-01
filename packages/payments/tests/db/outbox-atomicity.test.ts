@@ -540,12 +540,12 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
     await first
     expect(gateway.effects).toBe(1)
     const stored = await repo.findById(payment.id)
-    expect(stored?.status).toBe('REFUNDED')
-    expect(stored?.refundOperation?.state).toBe('SUCCEEDED')
+    expect(stored?.status).toBe('PAID')
+    expect(stored?.refundOperation?.state).toBe('UNKNOWN')
     expect(stored?.metadata.purchasedOffer).toEqual({ price: 1000, version: 1 })
     const [events] =
       await conn.sql`select count(*)::int as count from payments.outbox where aggregate_id = ${payment.id} and event_name = 'payment.refunded'`
-    expect(events?.count).toBe(1)
+    expect(events?.count).toBe(0)
   })
 
   test('review009 SQL: operação JSONB malformada não vira ausência e não dispara efeito', async () => {
@@ -595,6 +595,7 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
     const service = new RefundPaymentService(repo, gateway, silentLogger)
     expect((await service.execute(valid.id)).status).toBe('PAID')
     gateway.cardStatus = 'REFUNDED'
+    const version = (await repo.findById(valid.id))?.version
     await conn.sql`update payments.payments set updated_at = now() - interval '10 minutes' where id = ${valid.id}`
     const worker = new RefundReconciliationWorker(repo, service, silentLogger, {
       intervalMs: 1000,
@@ -603,8 +604,11 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
     })
     await worker.tick()
     expect((await repo.findById(valid.id))?.status).toBe('PAID')
+    expect((await repo.findById(valid.id))?.version).toBe(version)
     await worker.tick()
-    expect((await repo.findById(valid.id))?.status).toBe('REFUNDED')
+    expect((await repo.findById(valid.id))?.status).toBe('PAID')
+    expect((await repo.findById(valid.id))?.version).toBe((version ?? 0) + 1)
+    expect((await repo.findById(valid.id))?.refundOperation?.state).toBe('UNKNOWN')
     const [untouched] =
       await conn.sql`select status from payments.payments where id = ${invalid.id}`
     expect(untouched?.status).toBe('PAID')

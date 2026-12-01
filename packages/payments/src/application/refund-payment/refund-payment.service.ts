@@ -8,10 +8,15 @@ import {
 import type { RefundOperation } from '../../domain/payment/refund-operation'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
+import {
+  ProviderFinancialReviewRequiredError,
+  ProviderObservationExpiredError,
+} from '../../domain/ports/provider-creation-observation'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
 import type { PlanChangeCreditService } from '../create-subscription/plan-change-credit.service'
 import { type AdminPaymentView, toAdminPaymentView } from '../mappers/admin-payment-view'
+import { readPaymentSettlement } from '../settlement/read-payment-settlement'
 
 /** Operação integral no agregado Payment; CAS e outbox compartilham a mesma transação. */
 export class RefundPaymentService {
@@ -54,13 +59,17 @@ export class RefundPaymentService {
       throw error
     }
     if (!operation.executionId) throw new RefundInProgressError()
-    const authority = (await this.load(id)).refundOperation
+    const executionSource = await this.load(id)
+    const authority = executionSource.refundOperation
     if (
       !authority ||
       authority.id !== operation.id ||
       authority.executionId !== operation.executionId ||
       authority.state !== 'EXECUTING' ||
       !authority.startedAt ||
+      executionSource.providerFinancialReview?.occurrences.some(
+        (item) => item.resolution === null,
+      ) ||
       this.clock().getTime() - Date.parse(authority.startedAt) >= 120_000 ||
       this.clock().getTime() < Date.parse(authority.startedAt)
     )
@@ -89,7 +98,7 @@ export class RefundPaymentService {
 
   /** Recuperação SOMENTE LEITURA no provedor; não reenvia POST/PUT, nem libera UNKNOWN. */
   async reconcile(id: string): Promise<AdminPaymentView> {
-    const payment = await this.load(id)
+    let payment = await this.load(id)
     if (payment.status === 'REFUNDED') return toAdminPaymentView(payment)
     const operation = payment.refundOperation
     if (!operation || operation.state === 'SUCCEEDED' || operation.state === 'REJECTED')
@@ -102,8 +111,40 @@ export class RefundPaymentService {
     )
       return toAdminPaymentView(payment)
     try {
-      const observation = await this.consult(operation)
-      await this.observe(id, operation.executionId, observation.state, observation.providerStatus)
+      // Native money uses the canonical owned reader, independent from the requested operation.
+      // A newly persisted warning requires another actual GET before any full cash confirmation.
+      try {
+        const settlement = await readPaymentSettlement(this.payments, this.gateway, payment)
+        if (settlement.kind === 'REFUNDED') return toAdminPaymentView(settlement.payment)
+        payment = settlement.payment
+      } catch (error) {
+        if (!(error instanceof ProviderFinancialReviewRequiredError)) throw error
+        // No proof from the failed read is reused. Any following operational GET starts here.
+        payment = await this.load(id)
+      }
+      if (payment.status === 'REFUNDED') return toAdminPaymentView(payment)
+      const currentOperation = payment.refundOperation
+      if (
+        !currentOperation ||
+        currentOperation.id !== operation.id ||
+        currentOperation.executionId !== operation.executionId
+      )
+        return toAdminPaymentView(payment)
+      const readStartedAt = new Date(Date.now())
+      const observation = await this.consult(currentOperation)
+      const elapsed = Date.now() - readStartedAt.getTime()
+      if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= 15_000)
+        throw new ProviderObservationExpiredError()
+      // CAS on the exact source loaded before GET. Never load again to apply a stale rejection.
+      if (
+        payment.observeRefund(
+          currentOperation.executionId,
+          observation.state,
+          observation.providerStatus,
+          this.clock(),
+        )
+      )
+        await this.payments.save(payment, { providerReadStartedAt: readStartedAt })
       if (observation.state === 'UNKNOWN' && operation.state !== 'UNKNOWN')
         this.logger.error('payment.refund.unconfirmed', {
           paymentId: id,
@@ -111,7 +152,14 @@ export class RefundPaymentService {
         })
     } catch (error) {
       if (error instanceof ConcurrencyConflictError) return toAdminPaymentView(await this.load(id))
-      await this.observe(id, operation.executionId, 'UNKNOWN', 'PROVIDER_UNKNOWN')
+      try {
+        if (
+          payment.observeRefund(operation.executionId, 'UNKNOWN', 'PROVIDER_UNKNOWN', this.clock())
+        )
+          await this.payments.save(payment)
+      } catch (failure) {
+        if (!(failure instanceof ConcurrencyConflictError)) throw failure
+      }
       this.logger.error('payment.refund.reconciliation_pending', {
         paymentId: id,
         operationId: operation.id,
@@ -122,7 +170,7 @@ export class RefundPaymentService {
 
   private async consult(
     operation: RefundOperation,
-  ): Promise<{ state: 'SUCCEEDED' | 'REJECTED' | 'PENDING' | 'UNKNOWN'; providerStatus: string }> {
+  ): Promise<{ state: 'REJECTED' | 'PENDING' | 'UNKNOWN'; providerStatus: string }> {
     if (operation.method === 'PIX' && operation.txid) {
       const result = await this.gateway.getPixRefund(operation.txid, operation.providerRefundId)
       if (
@@ -136,7 +184,7 @@ export class RefundPaymentService {
         return { state: 'UNKNOWN', providerStatus: 'SOURCE_MISMATCH' }
       }
       if (result.status === 'DEVOLVIDO')
-        return { state: 'SUCCEEDED', providerStatus: result.status }
+        return { state: 'UNKNOWN', providerStatus: 'MONETARY_EVIDENCE_UNAVAILABLE' }
       if (result.status === 'NAO_REALIZADO')
         return { state: 'REJECTED', providerStatus: result.status }
       return result.status === 'EM_PROCESSAMENTO'
@@ -159,7 +207,7 @@ export class RefundPaymentService {
       return {
         state:
           result.status === 'REFUNDED'
-            ? 'SUCCEEDED'
+            ? 'UNKNOWN'
             : operation.state === 'PENDING'
               ? 'PENDING'
               : 'UNKNOWN',
@@ -172,7 +220,7 @@ export class RefundPaymentService {
   private async observe(
     id: string,
     executionId: string,
-    state: 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED',
+    state: 'UNKNOWN' | 'PENDING' | 'REJECTED',
     sourceStatus: string,
   ): Promise<void> {
     const payment = await this.load(id)

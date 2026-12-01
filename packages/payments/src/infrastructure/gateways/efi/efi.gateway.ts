@@ -78,6 +78,34 @@ function toEfiTxid(paymentId: string): string {
   return txid
 }
 
+/** A local integral operation owns one complete receipt. Multiple receipts need separate planning. */
+function ownedPixRefundReceipt(raw: unknown, txid: string) {
+  const source = parseCreatedPix(raw, txid)
+  if (source.status !== 'PAID')
+    throw new EfiGatewayError('Cobrança Pix sem recebimento verificável')
+  const parsed = z
+    .object({
+      pix: z
+        .array(
+          z.object({
+            endToEndId: z.string().regex(/^[a-zA-Z0-9]{32}$/),
+            txid: z.string().optional(),
+            devolucoes: z
+              .array(
+                z.object({ status: z.enum(['DEVOLVIDO', 'EM_PROCESSAMENTO', 'NAO_REALIZADO']) }),
+              )
+              .optional(),
+          }),
+        )
+        .length(1),
+    })
+    .parse(raw)
+  const receipt = parsed.pix[0]
+  if (!receipt || (receipt.txid !== undefined && receipt.txid !== txid))
+    throw new EfiGatewayError('Recebimento Pix não corresponde à cobrança')
+  return { ...receipt, amountInCents: source.amountInCents }
+}
+
 /**
  * Adapter da Efí Pay para o port `PaymentGateway`. Traduz o nosso vocabulário
  * para a API Pix da Efí (cobrança imediata `PUT /v2/cob/{txid}` + QR Code) e
@@ -322,20 +350,21 @@ export class EfiPaymentGateway implements PaymentGateway {
 
   async refundPixCharge(input: RefundPixInput): Promise<RefundResult> {
     try {
-      // O `e2eId` (id do Pix recebido) não é persistido — buscamos no detalhe da
-      // cobrança (`cob.pix[].endToEndId`). Sem Pix recebido → não há o que devolver.
-      const cob = await this.client.detailCharge(input.txid)
-      const firstPix = Array.isArray(cob?.pix) ? cob.pix[0] : undefined
-      const e2eId = firstPix?.endToEndId ? String(firstPix.endToEndId) : undefined
-      if (!e2eId) {
-        throw new EfiGatewayError(
-          `Pix ${input.txid} sem endToEndId (nenhum Pix recebido) — nada a devolver`,
-        )
-      }
+      if (
+        !/^[a-zA-Z0-9]{26,35}$/.test(input.txid) ||
+        (input.refundId !== undefined && !/^[a-zA-Z0-9]{1,35}$/.test(input.refundId))
+      )
+        throw new EfiGatewayError('Identidade da devolução Pix inválida')
+      const receipt = ownedPixRefundReceipt(await this.client.detailCharge(input.txid), input.txid)
+      if (
+        receipt.amountInCents !== input.amount.amountInCents ||
+        receipt.devolucoes?.some((item) => item.status !== 'NAO_REALIZADO')
+      )
+        throw new EfiGatewayError('A devolução integral Pix exige conferência dos recebimentos')
       // Id de devolução determinístico (= txid) → PUT idempotente: reprocessar o
       // mesmo estorno não cria uma 2ª devolução.
-      const resp = await this.client.refundPix(e2eId, input.refundId ?? input.txid, {
-        valor: input.amount.toReais().toFixed(2),
+      const resp = await this.client.refundPix(receipt.endToEndId, input.refundId ?? input.txid, {
+        valor: `${input.amount.amountInCents / 100n}.${(input.amount.amountInCents % 100n).toString().padStart(2, '0')}`,
       })
       return {
         providerRefundId: String(resp?.id ?? resp?.rtrId ?? input.txid),
@@ -348,25 +377,26 @@ export class EfiPaymentGateway implements PaymentGateway {
 
   async getPixRefund(txid: string, refundId: string): Promise<RefundObservation> {
     try {
-      const charge = z
-        .object({ pix: z.array(z.object({ endToEndId: z.string().min(1) })).min(1) })
-        .parse(await this.client.detailCharge(txid))
-      const pix = charge.pix[0]
-      if (!pix) throw new EfiGatewayError('Cobrança Pix sem recebimento verificável')
+      if (!/^[a-zA-Z0-9]{26,35}$/.test(txid) || !/^[a-zA-Z0-9]{1,35}$/.test(refundId))
+        throw new EfiGatewayError('Identidade da devolução Pix inválida')
+      const pix = ownedPixRefundReceipt(await this.client.detailCharge(txid), txid)
       const observation = z
         .object({
-          id: z.string().min(1),
-          status: z.string().min(1),
-          valor: z.string().regex(/^\d+\.\d{2}$/),
+          id: z.string().regex(/^[a-zA-Z0-9]{1,35}$/),
+          status: z.enum(['DEVOLVIDO', 'EM_PROCESSAMENTO', 'NAO_REALIZADO']),
+          valor: z.string().regex(/^[0-9]{1,10}\.[0-9]{2}$/),
         })
         .parse(await this.client.getPixRefund(pix.endToEndId, refundId))
       if (observation.id !== refundId)
         throw new EfiGatewayError('Identidade da devolução Pix não confere')
       const [whole = '0', cents = '0'] = observation.valor.split('.')
+      const amountInCents = BigInt(whole) * 100n + BigInt(cents)
+      if (amountInCents <= 0n || amountInCents > pix.amountInCents)
+        throw new EfiGatewayError('Valor da devolução Pix não corresponde ao recebimento')
       return {
         providerRefundId: observation.id,
         status: observation.status,
-        amountInCents: BigInt(whole) * 100n + BigInt(cents),
+        amountInCents,
       }
     } catch (error) {
       throw toEfiGatewayError(error)

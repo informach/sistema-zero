@@ -923,6 +923,8 @@ export class PaymentAggregate extends AggregateRoot<string> {
   requestRefund(now: Date): RefundOperation | null {
     const prior = this.refundOperation
     if (prior && prior.state !== 'REJECTED') return null
+    if (this.providerFinancialReview?.occurrences.some((item) => item.resolution === null))
+      throw new ValidationError('A situação financeira exige conferência antes de um novo estorno')
     const credit = this.planChangeCredit
     if (credit && credit.state !== 'RELEASED') {
       if (credit.state !== 'RESERVED') throw new CreditInUseError()
@@ -972,7 +974,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
 
   observeRefund(
     executionId: string,
-    state: 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED',
+    state: 'UNKNOWN' | 'PENDING' | 'REJECTED',
     providerStatus: string,
     now: Date,
   ): boolean {
@@ -992,12 +994,10 @@ export class PaymentAggregate extends AggregateRoot<string> {
         state,
         observedAt: now.toISOString(),
         providerStatus,
-        completedAt: state === 'SUCCEEDED' || state === 'REJECTED' ? now.toISOString() : null,
+        completedAt: state === 'REJECTED' ? now.toISOString() : null,
       },
     }
     this.state.updatedAt = new Date(now)
-    if (state === 'SUCCEEDED')
-      this.refund({ providerRefundId: operation.providerRefundId, refundedAt: now })
     return true
   }
 
