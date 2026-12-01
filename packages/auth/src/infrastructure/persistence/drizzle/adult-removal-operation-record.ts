@@ -8,6 +8,7 @@ import {
   canonicalAdultRemovalConfirmation,
   canonicalConfirmAdultRemoval,
 } from '@sistemazero/core/account-removal/confirmation'
+import { AdultRemovalConfirmedPurposeSchema } from '@sistemazero/core/account-removal/purpose'
 import { sha256Hex } from '@sistemazero/core/security'
 import { eq, sql } from 'drizzle-orm'
 import { AdultRemovalCaseUnavailableError } from '../../../domain/user/adult-removal-case.errors'
@@ -68,5 +69,16 @@ export function adultRemovalOperationReceipt(
     purposeHash: row.purposeHash,
     confirmedAt,
     counts: record.capture.record.counts,
+  })
+}
+
+export function adultRemovalConfirmedPurpose(
+  result: NonNullable<Awaited<ReturnType<typeof readAdultRemovalOperation>>>,
+) {
+  return AdultRemovalConfirmedPurposeSchema.parse({
+    ...adultRemovalOperationReceipt(result),
+    captureHash: result.stored.row.captureHash,
+    scopeHash: result.stored.row.scopeHash,
+    fencedAccountVersion: result.record.fencedAccountVersion,
   })
 }

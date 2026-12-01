@@ -168,6 +168,36 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "adult_auth_detachment_prepared",
+          "path": "docs/implantacao/fase-1/desvinculacao-auth-remocao-adulta.md",
+          "sql": {
+            "passed": 265,
+            "failed": 0,
+            "assertions": 1388
+          },
+          "focusedRegression": {
+            "files": 8,
+            "passed": 41,
+            "failed": 0,
+            "assertions": 159
+          },
+          "migration": {
+            "tag": "0047_damp_wild_pack",
+            "newTables": 1,
+            "existingTablesChanged": 0,
+            "priorJournalEntriesUnchanged": 47
+          },
+          "independentReview": {
+            "findings": 1,
+            "corrected": 1,
+            "record": ".compozy/tasks/fase1-familias/reviews-037/issue_001.md",
+            "red": "0pass/1fail",
+            "green": "1pass/10asserts",
+            "sqlConcurrency": "1pass/6asserts"
+          },
+          "scope": "Prepared Auth detachment validates persisted confirmation and actual blocked target/version; ends adult-only relationships/credentials atomically with immutable receipt and 2s final guard. Preserves invitation-chain B, real JWT/refresh/tablet registered by A, child UUID equal adult, custody/evidence and financial separation. Current credential/challenge writers honor account fence; profile institution sources independent of historical creator. No mutating DI/routes/worker or physical finalization; peers/consumers/UX/cutover/P1-02/021001 remain open. Remote qualification pending."
+        },
+        {
           "kind": "actual_auth_confirmed_adult_removal_purpose_source_prepared",
           "sql": "252pass/0fail/1306asserts; new6/39; actualconfirmedledger/privateHTTP/absenttuple/corruption/expiry/realSQLtimeout/deletedactor+target/payloadpurge",
           "http": "140pass/0fail/563asserts including server registration; positive endpoint uses actualSQL",

@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Cerca para emissão e encerramento adulto
+
+OTP/reset/handoff devem travar as contas antes dos desafios e conferir o estado
+atual com `lockActiveAccounts`. A ordem das contas é determinística; agregado
+lido anteriormente não autoriza emissão depois da cerca. Desktop segue conta
+antes de pareamento/dispositivo. Revogação continua permitida com conta cercada.
+O encerramento Auth preserva perfis/evidências e não equivale à finalização
+física entre serviços. Guia: `docs/implantacao/fase-1/desvinculacao-auth-remocao-adulta.md`.
+
 ## P1-02: fonte real do propósito adulto (01/12/2026)
 
 POSTprivateadult-removal-purpose temDIreal/tokenconfig/nobearer-xauth/no-store;

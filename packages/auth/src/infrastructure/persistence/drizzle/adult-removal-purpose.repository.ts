@@ -11,7 +11,7 @@ import type { AdultRemovalPurposeRepository } from '../../../domain/ports/adult-
 import { AdultRemovalCaseUnavailableError } from '../../../domain/user/adult-removal-case.errors'
 import { AdultRemovalPurposeUnavailableError } from '../../../domain/user/adult-removal-purpose.errors'
 import {
-  adultRemovalOperationReceipt,
+  adultRemovalConfirmedPurpose,
   readAdultRemovalOperation,
 } from './adult-removal-operation-record'
 import type { Database } from './db'
@@ -52,14 +52,7 @@ export class DrizzleAdultRemovalPurposeRepository implements AdultRemovalPurpose
               ),
             stored = selected ? await readAdultRemovalOperation(tx, selected.id, false) : null
           if (selected && !stored) throw new AdultRemovalPurposeUnavailableError()
-          const confirmation = stored
-              ? {
-                  ...adultRemovalOperationReceipt(stored),
-                  captureHash: stored.stored.row.captureHash,
-                  scopeHash: stored.stored.row.scopeHash,
-                  fencedAccountVersion: stored.record.fencedAccountVersion,
-                }
-              : null,
+          const confirmation = stored ? adultRemovalConfirmedPurpose(stored) : null,
             checkedAt = assertCurrent(),
             result = AdultRemovalPurposeSchema.safeParse({
               source: 'auth-adult-removal-purpose-v2',

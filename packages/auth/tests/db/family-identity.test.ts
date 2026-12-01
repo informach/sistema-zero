@@ -6,6 +6,7 @@ import {
   AdultRemovalPreflightSchema,
   canonicalAdultRemovalPreflight,
 } from '@sistemazero/core/account-removal'
+import { DetachAdultAuthRequestSchema } from '@sistemazero/core/account-removal/auth-detachment'
 import {
   ADULT_REMOVAL_DRAFT_RETENTION_MS,
   AdultRemovalCaseReceiptSchema,
@@ -41,7 +42,10 @@ import {
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
-import { INSTITUTION_STAFF_ROLES } from '@sistemazero/core/institutions'
+import {
+  INSTITUTION_STAFF_ROLES,
+  InstitutionIdentityCommandSchema,
+} from '@sistemazero/core/institutions'
 import {
   canonicalConversationDeliveryLifecycle,
   canonicalHistoryIdentityRecords,
@@ -86,6 +90,7 @@ import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/fami
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
 import { newParentKidsSession } from '../../src/domain/study-access/policy'
+import { AdultAuthDetachmentUnavailableError } from '../../src/domain/user/adult-auth-detachment.errors'
 import {
   AdultRemovalCaseConflictError,
   AdultRemovalCaseReviewRequiredError,
@@ -97,6 +102,7 @@ import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import { assertAccountNotDeleting } from '../../src/infrastructure/persistence/drizzle/account-deletion-state'
+import { DrizzleAdultAuthDetachmentRepository } from '../../src/infrastructure/persistence/drizzle/adult-auth-detachment.repository'
 import { DrizzleAdultRemovalCaseRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
 import { DrizzleAdultRemovalOperationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
@@ -108,18 +114,24 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleDesktopSessionRepository } from '../../src/infrastructure/persistence/drizzle/desktop-session.repository'
 import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleHistoryIdentityInspectionRepository } from '../../src/infrastructure/persistence/drizzle/history-identity-inspection.repository'
+import { DrizzleImpersonationTokenRepository } from '../../src/infrastructure/persistence/drizzle/impersonation-token.repository'
+import { DrizzleInstitutionLinkRepository } from '../../src/infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
+import { DrizzleOtpCodeRepository } from '../../src/infrastructure/persistence/drizzle/otp-code.repository'
+import { DrizzlePasswordResetTokenRepository } from '../../src/infrastructure/persistence/drizzle/password-reset-token.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
 import {
   accountDeletionPreparations,
+  adultAuthDetachments,
   adultRemovalCases,
   adultRemovalOperations,
   auditLogs,
@@ -127,13 +139,19 @@ import {
   consentPolicies,
   consentPolicyReviews,
   consentPolicyWithdrawals,
+  desktopDevices,
+  desktopPairings,
   familyAccounts,
   familyIdentityBackfillItems,
   familyIdentityBackfillRuns,
   familyMembers,
   guardianAuthorities,
   guardianInvitations,
+  impersonationTokens,
+  institutionLinkSources,
   institutionLinks,
+  otpCodes,
+  passwordResetTokens,
   profileConsentDecisions,
   profileCreationIntents,
   profileDetailsOperations,
@@ -945,6 +963,768 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       operations: new DrizzleAdultRemovalOperationRepository(current().db, () => now),
     }
   }
+
+  async function confirmedDetachment(accountId?: string) {
+    const f = await removalConfirmationFixture(accountId),
+      confirmed = await f.operations.confirm(f.confirmation)
+    return {
+      ...f,
+      command: DetachAdultAuthRequestSchema.parse({
+        purpose: 'adult_removal_auth_detachment_v2',
+        operationId: confirmed.operationId,
+        target: confirmed.target,
+        expectedPurposeHash: confirmed.purposeHash,
+      }),
+      detachment: new DrizzleAdultAuthDetachmentRepository(current().db, () => now),
+    }
+  }
+
+  test('desvinculação adulta preserva guarda por convite e estudo real de B no aparelho registrado por A', async () => {
+    const home = await household(),
+      recipientId = await newUser(),
+      [recipient] = await current().db.select().from(users).where(eq(users.id, recipientId)),
+      invitations = invitationService()
+    if (!recipient) throw new Error('Destinatário real ausente.')
+    const issued = await invitations.issue(
+      actor(home.principalId),
+      {
+        profileId: home.profileId,
+        recipientEmail: recipient.email,
+        permissions: ['read_progress', 'organize_activities'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!issued.delivery) throw new Error('Entrega de convite real ausente.')
+    await invitations.accept(actor(recipientId), issued.delivery.token, randomUUID(), true)
+    const a = await publicStudyServices(home.principalId),
+      b = await publicStudyServices(recipientId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await a.service.create(a.claims, {
+      profileId: home.profileId,
+      label: 'Tablet original A',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    await b.service.create(b.claims, {
+      profileId: home.profileId,
+      label: 'Tablet reautorizado B',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    const entered = await b.service.enter({ deviceToken, profileId: home.profileId }),
+      [profileBefore] = await current()
+        .db.select()
+        .from(profiles)
+        .where(eq(profiles.id, home.profileId)),
+      authorities = await current()
+        .db.select()
+        .from(guardianAuthorities)
+        .where(eq(guardianAuthorities.profileId, home.profileId)),
+      [guardB] = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, recipientId),
+          ),
+        ),
+      [accepted] = await current()
+        .db.select()
+        .from(guardianInvitations)
+        .where(eq(guardianInvitations.profileId, home.profileId)),
+      f = await confirmedDetachment(home.principalId),
+      receipt = await f.detachment.detach(f.command)
+    expect(receipt).toMatchObject({
+      state: 'auth_detached',
+      counts: { financialFamiliesReleased: 1, membershipsEnded: 1, guardianshipsEnded: 1 },
+    })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0],
+    ).toEqual(profileBefore)
+    expect(
+      await current()
+        .db.select()
+        .from(guardianAuthorities)
+        .where(eq(guardianAuthorities.profileId, home.profileId)),
+    ).toEqual(authorities)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, recipientId),
+            ),
+          )
+      )[0],
+    ).toEqual(guardB)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianInvitations)
+          .where(eq(guardianInvitations.profileId, home.profileId))
+      )[0],
+    ).toEqual(accepted)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyAccounts)
+          .where(eq(familyAccounts.id, home.family.id))
+      )[0],
+    ).toMatchObject({ state: 'recovery_pending', principalUserId: null })
+    expect(
+      await repository.authorizeMember(home.family.id, recipientId, 'manage_billing', new Date()),
+    ).toBeNull()
+    expect(
+      await current().db.select().from(familyMembers).where(eq(familyMembers.userId, recipientId)),
+    ).toEqual([])
+    // Owned SQL fixture only: prove the child does not depend on the historical adult row.
+    // Operational physical finalization still requires the actual peer protocol.
+    await current().db.delete(users).where(eq(users.id, home.principalId))
+    const claims = await b.issuer.verifyAccessToken(entered.tokens.accessToken)
+    if (claims?.kids?.kind !== 'student') throw new Error('Sessão real de B não preservada.')
+    expect(await b.ownProfile.execute(claims)).toMatchObject({ id: home.profileId })
+    expect(
+      await b.issuer.verifyAccessToken(
+        (await b.refresh.execute({ refreshToken: entered.tokens.refreshToken })).accessToken,
+      ),
+    ).toMatchObject({ sub: home.profileId, pfl: { accountId: recipientId } })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(studyDevices)
+          .where(eq(studyDevices.id, claims.kids.deviceId))
+      )[0]?.accountUserId,
+    ).toBe(home.principalId)
+    expect(await f.detachment.detach(f.command)).toEqual(receipt)
+    expect(await current().db.select().from(users).where(eq(users.id, home.principalId))).toEqual(
+      [],
+    )
+  })
+
+  test('desvinculação adulta conserva família fechada e esvazia membership futura sem promover outro adulto', async () => {
+    const home = await household(),
+      future = new Date(now.getTime() + 86400000)
+    await current()
+      .db.update(familyAccounts)
+      .set({ state: 'closed' })
+      .where(eq(familyAccounts.id, home.family.id))
+    await current()
+      .db.update(familyMembers)
+      .set({ startsAt: future })
+      .where(eq(familyMembers.userId, home.principalId))
+    const f = await confirmedDetachment(home.principalId),
+      receipt = await f.detachment.detach(f.command)
+    expect(receipt.counts).toMatchObject({ financialFamiliesReleased: 1, membershipsEnded: 1 })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyAccounts)
+          .where(eq(familyAccounts.id, home.family.id))
+      )[0],
+    ).toMatchObject({ principalUserId: null, state: 'closed', version: home.family.version + 1 })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyMembers)
+          .where(eq(familyMembers.userId, home.principalId))
+      )[0],
+    ).toMatchObject({ startsAt: future, endsAt: future })
+  })
+
+  test('desvinculação adulta pede revisão para família ambígua ou overflow e não deixa efeitos parciais', async () => {
+    for (const change of [{ state: 'recovery_pending' as const }, { version: 2147483647 }]) {
+      const home = await household()
+      await current()
+        .db.update(familyAccounts)
+        .set(change)
+        .where(eq(familyAccounts.id, home.family.id))
+      const f = await confirmedDetachment(home.principalId)
+      expect(await rejectionOf(() => f.detachment.detach(f.command))).toHaveProperty(
+        'code',
+        'ADULT_AUTH_DETACHMENT_REVIEW_REQUIRED',
+      )
+      expect(
+        (
+          await current()
+            .db.select()
+            .from(profileGuardians)
+            .where(eq(profileGuardians.userId, home.principalId))
+        )[0]?.state,
+      ).toBe('active')
+      expect(
+        await current()
+          .db.select()
+          .from(adultAuthDetachments)
+          .where(eq(adultAuthDetachments.operationId, f.command.operationId)),
+      ).toEqual([])
+    }
+  })
+
+  test('desvinculação adulta usa ledger real e verifica alvo, hash e primeira execução sem inferir ausência', async () => {
+    const home = await household(),
+      draft = await removalConfirmationFixture(home.principalId),
+      detach = new DrizzleAdultAuthDetachmentRepository(current().db, () => now),
+      command = DetachAdultAuthRequestSchema.parse({
+        purpose: 'adult_removal_auth_detachment_v2',
+        operationId: draft.confirmation.command.operationId,
+        target: draft.draft.target,
+        expectedPurposeHash: '1'.repeat(64),
+      })
+    expect(await rejectionOf(() => detach.detach(command))).toHaveProperty(
+      'code',
+      'ADULT_REMOVAL_CASE_NOT_FOUND',
+    )
+    const receipt = await draft.operations.confirm(draft.confirmation),
+      valid = { ...command, expectedPurposeHash: receipt.purposeHash }
+    for (const bad of [
+      { ...valid, target: { kind: 'adult_account' as const, accountId: randomUUID() } },
+      command,
+    ])
+      expect(await rejectionOf(() => detach.detach(bad))).toHaveProperty(
+        'code',
+        'ADULT_REMOVAL_CASE_CONFLICT',
+      )
+    await current().db.update(users).set({ status: 'active' }).where(eq(users.id, home.principalId))
+    expect(await rejectionOf(() => detach.detach(valid))).toHaveProperty(
+      'code',
+      'ADULT_AUTH_DETACHMENT_REVIEW_REQUIRED',
+    )
+    const absent = await confirmedDetachment(await newUser())
+    await current().db.delete(users).where(eq(users.id, absent.command.target.accountId))
+    expect(await rejectionOf(() => absent.detachment.detach(absent.command))).toHaveProperty(
+      'code',
+      'ADULT_AUTH_DETACHMENT_REVIEW_REQUIRED',
+    )
+  })
+
+  test('desvinculação adulta concorrente é idempotente e ACK não renova depois do TTL nem empresta SID', async () => {
+    const f = await confirmedDetachment(),
+      receipts = await Promise.all([f.detachment.detach(f.command), f.detachment.detach(f.command)])
+    expect(receipts[1]).toEqual(receipts[0])
+    await current()
+      .db.delete(users)
+      .where(inArray(users.id, [f.command.target.accountId, f.request.actor.userId]))
+    const later = new DrizzleAdultAuthDetachmentRepository(
+      current().db,
+      () => new Date(now.getTime() + ADULT_REMOVAL_DRAFT_RETENTION_MS + 1),
+    )
+    expect(await later.detach(f.command)).toEqual(receipts[0])
+    expect(
+      await rejectionOf(() => later.detach({ ...f.command, expectedPurposeHash: '0'.repeat(64) })),
+    ).toHaveProperty('code', 'ADULT_REMOVAL_CASE_CONFLICT')
+    await current()
+      .db.update(adultAuthDetachments)
+      .set({ receiptHash: '0'.repeat(64) })
+      .where(eq(adultAuthDetachments.operationId, f.command.operationId))
+    expect(await rejectionOf(() => later.detach(f.command))).toBeInstanceOf(
+      AdultAuthDetachmentUnavailableError,
+    )
+  })
+
+  test('desvinculação adulta pode começar após TTL e saída do operador porque a aprovação é durável', async () => {
+    const f = await confirmedDetachment()
+    await current().db.delete(users).where(eq(users.id, f.request.actor.userId))
+    const later = new DrizzleAdultAuthDetachmentRepository(
+      current().db,
+      () => new Date(now.getTime() + ADULT_REMOVAL_DRAFT_RETENTION_MS + 1),
+    )
+    expect((await later.detach(f.command)).state).toBe('auth_detached')
+  })
+
+  test('desvinculação adulta retira somente desafios e credenciais do alvo e preserva o outro adulto', async () => {
+    const home = await household(),
+      other = await household(),
+      expiresAt = new Date(now.getTime() + 86400000),
+      studyA = await publicStudyServices(home.principalId)
+    await studyA.service.create(studyA.claims, {
+      profileId: home.profileId,
+      label: 'Tablet A',
+      durationDays: 7,
+      deviceToken: randomBytes(32).toString('base64url'),
+      mode: 'current',
+    })
+    for (const person of [home, other]) {
+      const userId = person.principalId
+      await current()
+        .db.insert(passwordResetTokens)
+        .values({ id: randomUUID(), userId, tokenHash: sha256Hex(randomUUID()), expiresAt })
+      await current()
+        .db.insert(otpCodes)
+        .values({
+          id: randomUUID(),
+          userId,
+          purpose: 'sign_in',
+          codeHash: sha256Hex(randomUUID()),
+          expiresAt,
+        })
+      await current()
+        .db.insert(studyCodes)
+        .values({
+          id: randomUUID(),
+          accountUserId: userId,
+          profileId: person.profileId,
+          label: 'Código de estudo',
+          durationDays: 7,
+          codeHash: sha256Hex(randomUUID()),
+          expiresAt,
+        })
+      await current()
+        .db.insert(impersonationTokens)
+        .values({
+          id: randomUUID(),
+          actorId: userId,
+          targetUserId: userId,
+          tokenHash: sha256Hex(randomUUID()),
+          expiresAt,
+        })
+    }
+    await current()
+      .db.insert(impersonationTokens)
+      .values([
+        {
+          id: randomUUID(),
+          actorId: home.principalId,
+          targetUserId: other.principalId,
+          tokenHash: sha256Hex(randomUUID()),
+          expiresAt,
+        },
+        {
+          id: randomUUID(),
+          actorId: other.principalId,
+          targetUserId: home.principalId,
+          tokenHash: sha256Hex(randomUUID()),
+          expiresAt,
+        },
+      ])
+    const pending = await invitationsForRemoval(home, other),
+      f = await confirmedDetachment(home.principalId),
+      receipt = await f.detachment.detach(f.command)
+    expect(receipt.counts).toMatchObject({
+      studyGrantsRevoked: 1,
+      studyCodesRevoked: 1,
+      passwordResetTokensDeleted: 1,
+      otpCodesDeleted: 1,
+      impersonationTokensDeleted: 3,
+      pendingInvitationsWithdrawn: 3,
+    })
+    for (const table of [passwordResetTokens, otpCodes]) {
+      expect(
+        await current().db.select().from(table).where(eq(table.userId, home.principalId)),
+      ).toEqual([])
+      expect(
+        await current().db.select().from(table).where(eq(table.userId, other.principalId)),
+      ).toHaveLength(1)
+    }
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(studyCodes)
+          .where(eq(studyCodes.accountUserId, other.principalId))
+      )[0]?.revokedAt,
+    ).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(impersonationTokens)
+        .where(eq(impersonationTokens.actorId, other.principalId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(guardianInvitations)
+        .where(inArray(guardianInvitations.id, pending)),
+    ).toHaveLength(3)
+    expect(
+      await current()
+        .db.select()
+        .from(guardianInvitations)
+        .where(inArray(guardianInvitations.id, pending)),
+    ).toMatchObject([{ state: 'withdrawn' }, { state: 'withdrawn' }, { state: 'withdrawn' }])
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(refreshTokenFamilies)
+          .where(eq(refreshTokenFamilies.userId, other.principalId))
+      )[0]?.revokedAt,
+    ).toBeNull()
+  })
+
+  async function invitationsForRemoval(
+    home: Awaited<ReturnType<typeof household>>,
+    other: Awaited<ReturnType<typeof household>>,
+  ) {
+    const userId = home.principalId,
+      profileId = home.profileId
+    const [user] = await current().db.select().from(users).where(eq(users.id, userId))
+    if (!user) throw new Error('Conta alvo ausente.')
+    const issued = await invitationService().issue(
+      actor(userId),
+      {
+        profileId,
+        recipientEmail: `${randomUUID()}@example.test`,
+        permissions: ['read_progress'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    const direct = await invitationService().issue(
+      actor(other.principalId),
+      {
+        profileId: other.profileId,
+        recipientEmail: user.email,
+        permissions: ['read_progress'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    const [template] = await current()
+      .db.select()
+      .from(guardianInvitations)
+      .where(eq(guardianInvitations.id, direct.invitationId))
+    if (!template) throw new Error('Convite real ausente.')
+    const email = randomUUID()
+    await current()
+      .db.insert(guardianInvitations)
+      .values({
+        ...template,
+        id: email,
+        recipientUserId: null,
+        recipientGuardianVersion: 0,
+        requestId: randomUUID(),
+        tokenHash: sha256Hex(randomUUID()),
+      })
+    return [issued.invitationId, direct.invitationId, email]
+  }
+
+  test('desvinculação adulta cerca emissão desktop e serializa revogação sem apagar credencial de outro staff', async () => {
+    const staff = await staffConversationFixture(),
+      other = await staffConversationFixture(),
+      repo = new DrizzleDesktopSessionRepository(current().db),
+      expiresAt = new Date(now.getTime() + 86400000)
+    const createPair = async () => {
+      const pairing = {
+        id: randomUUID(),
+        deviceCodeHash: sha256Hex(randomUUID()),
+        userCodeHash: sha256Hex(randomUUID()),
+        challenge: sha256Hex(randomUUID()),
+        label: 'Desktop de revisão',
+        expiresAt,
+        approvedBy: null,
+        consumedAt: null,
+      }
+      await repo.createPairing(pairing)
+      return pairing
+    }
+    const pairA = await createPair(),
+      pairB = await createPair(),
+      late = await createPair(),
+      pending = await createPair()
+    expect(await repo.approve(pairA.userCodeHash, staff.actor.userId, now)).toBe(true)
+    expect(await repo.approve(pairB.userCodeHash, other.actor.userId, now)).toBe(true)
+    const a = await repo.consume(
+        pairA.deviceCodeHash,
+        pairA.challenge,
+        sha256Hex(randomUUID()),
+        now,
+      ),
+      b = await repo.consume(pairB.deviceCodeHash, pairB.challenge, sha256Hex(randomUUID()), now)
+    if (a?.status !== 'approved' || b?.status !== 'approved')
+      throw new Error('Credenciais desktop reais ausentes.')
+    expect(await repo.approve(late.userCodeHash, staff.actor.userId, now)).toBe(true)
+    const f = await confirmedDetachment(staff.actor.userId)
+    await current()
+      .db.update(users)
+      .set({ status: 'active' })
+      .where(eq(users.id, staff.actor.userId))
+    expect(await repo.approve(pending.userCodeHash, staff.actor.userId, now)).toBe(false)
+    expect(
+      await repo.consume(late.deviceCodeHash, late.challenge, sha256Hex(randomUUID()), now),
+    ).toBeNull()
+    await current()
+      .db.update(users)
+      .set({ status: 'blocked' })
+      .where(eq(users.id, staff.actor.userId))
+    const [receipt] = await Promise.all([
+      f.detachment.detach(f.command),
+      repo.revoke(staff.actor.userId, a.device.id, now),
+    ])
+    expect(receipt.counts.desktopPairingsDeleted).toBe(2)
+    expect(
+      (
+        await current().db.select().from(desktopDevices).where(eq(desktopDevices.id, a.device.id))
+      )[0]?.revokedAt,
+    ).toEqual(now)
+    expect(
+      await repo.findByCredential(
+        (
+          await current().db.select().from(desktopDevices).where(eq(desktopDevices.id, b.device.id))
+        )[0]?.credentialHash ?? '',
+        now,
+      ),
+    ).toMatchObject({ id: b.device.id })
+    expect(
+      await current().db.select().from(desktopPairings).where(eq(desktopPairings.id, pending.id)),
+    ).toHaveLength(1)
+  })
+
+  test('desvinculação adulta impede recriar OTP reset e handoff após recibo mesmo com agregado antigo e status restaurado', async () => {
+    const target = await newUser(),
+      other = await newUser(),
+      f = await confirmedDetachment(target),
+      otp = new DrizzleOtpCodeRepository(current().db),
+      reset = new DrizzlePasswordResetTokenRepository(current().db),
+      handoff = new DrizzleImpersonationTokenRepository(current().db),
+      expiresAt = new Date(now.getTime() + 86400000),
+      code = {
+        id: randomUUID(),
+        userId: target,
+        purpose: 'sign_in' as const,
+        codeHash: sha256Hex(randomUUID()),
+        expiresAt,
+      },
+      token = { id: randomUUID(), userId: target, tokenHash: sha256Hex(randomUUID()), expiresAt }
+    await f.detachment.detach(f.command)
+    await current().db.update(users).set({ status: 'active' }).where(eq(users.id, target))
+    expect(await otp.createReplacingActive(code, now)).toBe(false)
+    expect(await reset.createReplacingActive(token, now)).toBe(false)
+    expect(await rejectionOf(() => otp.create(code))).toHaveProperty('code', 'USER_NOT_ACTIVE')
+    expect(await rejectionOf(() => reset.create(token))).toHaveProperty('code', 'USER_NOT_ACTIVE')
+    for (const pair of [
+      { actorId: target, targetUserId: other },
+      { actorId: other, targetUserId: target },
+    ])
+      expect(
+        await rejectionOf(() =>
+          handoff.create({
+            id: randomUUID(),
+            tokenHash: sha256Hex(randomUUID()),
+            expiresAt,
+            ...pair,
+          }),
+        ),
+      ).toHaveProperty('code', 'USER_NOT_ACTIVE')
+    expect(await current().db.select().from(otpCodes).where(eq(otpCodes.userId, target))).toEqual(
+      [],
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(passwordResetTokens)
+        .where(eq(passwordResetTokens.userId, target)),
+    ).toEqual([])
+    expect(await otp.createReplacingActive({ ...code, userId: other }, now)).toBe(true)
+    expect(await reset.createReplacingActive({ ...token, userId: other }, now)).toBe(true)
+  })
+
+  test('desvinculação adulta drena desafios anteriores e nega emissores pendentes sob a mesma trava real', async () => {
+    const target = await newUser(),
+      otp = new DrizzleOtpCodeRepository(current().db),
+      reset = new DrizzlePasswordResetTokenRepository(current().db),
+      expiresAt = new Date(now.getTime() + 86400000),
+      code = {
+        id: randomUUID(),
+        userId: target,
+        purpose: 'sign_in' as const,
+        codeHash: sha256Hex(randomUUID()),
+        expiresAt,
+      },
+      token = { id: randomUUID(), userId: target, tokenHash: sha256Hex(randomUUID()), expiresAt }
+    expect(await otp.createReplacingActive(code, now)).toBe(true)
+    expect(await reset.createReplacingActive(token, now)).toBe(true)
+    const f = await confirmedDetachment(target),
+      key = `profile:${target}`,
+      ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      holder = current().sql.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${key},0))`
+        ready.resolve()
+        await release.promise
+      })
+    await ready.promise
+    const pending = f.detachment.detach(f.command)
+    let emissions: Promise<boolean[]> | undefined
+    try {
+      let witnessed = false
+      const deadline = performance.now() + 1000
+      while (!witnessed && performance.now() < deadline) {
+        const [row] = await current().sql<{ waiting: boolean }[]>`select exists(
+          select 1 from pg_locks where locktype='advisory' and not granted
+          and database=(select oid from pg_database where datname=current_database())
+          and classid::bigint=((hashtextextended(${key},0)>>32)&4294967295)
+          and objid::bigint=(hashtextextended(${key},0)&4294967295)) as waiting`
+        witnessed = row?.waiting === true
+        if (!witnessed) await new Promise((resolve) => setTimeout(resolve, 5))
+      }
+      expect(witnessed).toBe(true)
+      emissions = Promise.all([
+        otp.createReplacingActive({ ...code, id: randomUUID() }, now),
+        reset.createReplacingActive({ ...token, id: randomUUID() }, now),
+      ])
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+    expect(await emissions).toEqual([false, false])
+    expect(await current().db.select().from(otpCodes).where(eq(otpCodes.userId, target))).toEqual(
+      [],
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(passwordResetTokens)
+        .where(eq(passwordResetTokens.userId, target)),
+    ).toEqual([])
+  })
+
+  test('desvinculação adulta reverte relacionamentos e recibo se a janela vence após INSERT final', async () => {
+    const home = await household(),
+      f = await confirmedDetachment(home.principalId)
+    let time = now.getTime()
+    const db = observedDatabase((query) => {
+        if (query.startsWith('insert into "auth"."adult_auth_detachments"')) time += 2000
+      }),
+      detachment = new DrizzleAdultAuthDetachmentRepository(db, () => new Date(time))
+    expect(await rejectionOf(() => detachment.detach(f.command))).toBeInstanceOf(
+      AdultAuthDetachmentUnavailableError,
+    )
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyAccounts)
+          .where(eq(familyAccounts.id, home.family.id))
+      )[0]?.principalUserId,
+    ).toBe(home.principalId)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(eq(profileGuardians.userId, home.principalId))
+      )[0]?.state,
+    ).toBe('active')
+    expect(
+      await current()
+        .db.select()
+        .from(adultAuthDetachments)
+        .where(eq(adultAuthDetachments.operationId, f.command.operationId)),
+    ).toEqual([])
+    expect((await f.detachment.detach(f.command)).state).toBe('auth_detached')
+  })
+
+  test('desvinculação adulta trata timeout real de trava e permite retomada atômica', async () => {
+    const home = await household(),
+      f = await confirmedDetachment(home.principalId),
+      entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      blocker = current().sql.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`adult-removal-operation:${f.command.operationId}`},0))`
+        entered.resolve()
+        await release.promise
+      })
+    await entered.promise
+    let error: unknown
+    try {
+      error = await rejectionOf(() => f.detachment.detach(f.command))
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    expect(error).toBeInstanceOf(AdultAuthDetachmentUnavailableError)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyAccounts)
+          .where(eq(familyAccounts.id, home.family.id))
+      )[0]?.principalUserId,
+    ).toBe(home.principalId)
+    expect((await f.detachment.detach(f.command)).state).toBe('auth_detached')
+  })
+
+  test('desvinculação adulta separa namespace institucional mesmo quando perfil e adulto têm o mesmo UUID', async () => {
+    const home = await household(),
+      profileId = await legacyProfile(home.principalId, home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, profileId, now)
+    const links = new DrizzleInstitutionLinkRepository(current().db),
+      institutionId = randomUUID(),
+      adult = InstitutionIdentityCommandSchema.parse({
+        sourceRef: `invitation:${randomUUID()}:${home.principalId}`,
+        version: 1,
+        state: 'active',
+        scope: {
+          subjectKind: 'account',
+          subjectId: home.principalId,
+          institutionId,
+          institutionKind: 'escola',
+          role: 'professor',
+          grade: null,
+        },
+      }),
+      learner = InstitutionIdentityCommandSchema.parse({
+        sourceRef: `enrollment:${randomUUID()}:${profileId}`,
+        version: 1,
+        state: 'active',
+        scope: {
+          subjectKind: 'profile',
+          subjectId: profileId,
+          institutionId,
+          institutionKind: 'escola',
+          role: 'aluno',
+          grade: null,
+        },
+      })
+    await links.applySource(adult, now)
+    await links.applySource(learner, now)
+    const sources = await current()
+        .db.select()
+        .from(institutionLinkSources)
+        .where(eq(institutionLinkSources.institutionId, institutionId)),
+      [profileBefore] = await current()
+        .db.select()
+        .from(profiles)
+        .where(eq(profiles.id, profileId)),
+      f = await confirmedDetachment(home.principalId),
+      receipt = await f.detachment.detach(f.command)
+    expect(receipt.counts.adultInstitutionLinksEnded).toBe(1)
+    expect(
+      await current()
+        .db.select()
+        .from(institutionLinkSources)
+        .where(eq(institutionLinkSources.institutionId, institutionId)),
+    ).toEqual(sources)
+    expect((await links.applySource({ ...learner, version: 2 }, now)).active).toBe(true)
+    await current().db.update(users).set({ status: 'active' }).where(eq(users.id, home.principalId))
+    expect(
+      await rejectionOf(() => links.applySource({ ...adult, version: 2 }, now)),
+    ).toHaveProperty('code', 'VALIDATION_ERROR')
+    expect((await links.applySource({ ...adult, version: 2, state: 'ended' }, now)).active).toBe(
+      false,
+    )
+    await current().db.delete(users).where(eq(users.id, home.principalId))
+    expect((await links.applySource({ ...learner, version: 3 }, now)).active).toBe(true)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, profileId)))[0],
+    ).toEqual(profileBefore)
+  })
 
   test('confirmação adulta é atômica, bloqueia somente adulto e conserva perfil/guarda/família', async () => {
     const home = await household(),

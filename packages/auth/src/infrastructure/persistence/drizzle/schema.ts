@@ -218,6 +218,39 @@ export const adultRemovalOperations = auth.table(
   ],
 )
 
+/** Auth-only detachment receipt, retained independently of adult identity or child custody. */
+export const adultAuthDetachments = auth.table(
+  'adult_auth_detachments',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    purposeHash: text('purpose_hash').notNull(),
+    requestHash: text('request_hash').notNull(),
+    receiptHash: text('receipt_hash').notNull(),
+    record: jsonb('record')
+      .$type<
+        import('@sistemazero/core/account-removal/auth-detachment').AdultAuthDetachmentRecord
+      >()
+      .notNull(),
+    detachedAt: timestamp('detached_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'adult_auth_detachments_operation_fk',
+      columns: [t.operationId],
+      foreignColumns: [adultRemovalOperations.id],
+    }).onDelete('restrict'),
+    check(
+      'adult_auth_detachments_hash_ck',
+      sql`${t.purposeHash} ~ '^[a-f0-9]{64}$' and ${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.receiptHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'adult_auth_detachments_record_ck',
+      sql`jsonb_typeof(${t.record})='object' and isfinite(${t.detachedAt})`,
+    ),
+  ],
+)
+
 /**
  * Estado CANÔNICO da família de refresh. As linhas de `refresh_tokens` são
  * consumíveis/rotativas; revogação e modo de suporte precisam sobreviver à
@@ -1995,6 +2028,7 @@ export const schema = {
   userDeletionReceipts,
   adultRemovalCases,
   adultRemovalOperations,
+  adultAuthDetachments,
   refreshTokenFamilies,
   refreshTokens,
   passwordResetTokens,

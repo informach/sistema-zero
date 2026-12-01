@@ -1,5 +1,26 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — P1-02 ativa; encerramento dos vínculos Auth preparado e revisado.**
+Nova Auth0047 oficial acrescenta somente adult_auth_detachments; snapshot e
+journal anteriores intactos. Propósito confirmado real, alvo bloqueado/versionado,
+janela própria de 2s até após INSERT, recibo atômico e replay histórico. Libera
+principal (active→recovery/closed permanece closed), encerra só vínculos e
+credenciais adultos. B mantém guarda por convite, JWT/refresh e tablet cadastrado
+por A; UUID igual adulto/perfil continua separado. Fontes institucionais do perfil
+independem do criador, conta cercada não reativa. Desktop respeita ordem da conta.
+Review037: recriação tardia de OTP/reset/handoff corrigida nos writers com trava
+e estado atuais; RED0/1→GREEN1/10, concorrência real1/6, delta independente limpo.
+SQL265/1388; regressão unitária41/159. Sem DI/rota mutadora/worker/DELETE operacional.
+Guia desvinculacao-auth-remocao-adulta.md. Qualificação remota deste delta pendente.
+Continuam abertos peers Members/Hub, finalização, consumidores, UX, corte e021001.
+Outra frente891cba198 integrada sem perder WIP local de composição (patch de
+preservação em evidências). P103 NÃO aceita: revisão independente encontrou
+revogação de continuidade, namespace de fontes, retry manual, prazo parental e
+autoridade administrativa; dois CHECKs reviews036 ainda sem correção forward.
+Root fará ajustes/revisão e integração. Types891 falhou; SQL/interfaces passaram.
+Não atribuir nova etapa à outra frente. WIP anterior Members/Gateway preservado.
+
+
 **Direção 01/12: otimizar processo, manter organização até fechar P1-02.**
 Não trocar agora para implementador de todasetapas/coordenador separado. Seguir
 eficiencia-execucao.md: blocosfuncionais completos/max2emconstrução-review,

@@ -330,6 +330,13 @@
       "when": 1796140651121,
       "tag": "0046_nappy_blue_blade",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796143790255,
+      "tag": "0047_damp_wild_pack",
+      "breakpoints": true
     }
   ]
 }
