@@ -20,6 +20,8 @@ Recibos: `.cache/mp13-capture-review-fence-{red,green,all-db,types}.log`. A exec
 
 ## Implantação futura
 
+Na revisão da integração, uma regressão adicional comprovou que o diário podia publicar a advertência sem avançar a versão CAS do pagamento. Isso permitiria que uma leitura positiva antiga parecesse atual. O guard agora exige `OLD.version + 1` quando o registro da revisão muda; agendamento/telemetria sem mudança da revisão permanece independente. O teste falhou antes da correção e passou depois, com rollback de metadata/head/outbox. Suíte SQL completa final desta extensão: **278 passaram, cinco pulados, zero falhas**, 1.396 asserções em 21 arquivos; tipos completos de Payments passaram. Recibos adicionais: `.cache/mp13-capture-review-version-{red,all-db,types}.log`. A 0041 continua privada e não foi aplicada a staging/produção.
+
 Auditar readonly colisões históricas da chave reservada antes de implantar. Não foi presumido que ela nunca foi usada, nem criada migration para apagar dado desconhecido. Aplicar 0041 antes de habilitar os produtores da revisão; drenar os binários antigos conforme o protocolo de criação financeira já documentado. O fence de SQL não impede um RPC que um binário antigo envie antes de tentar gravar.
 
 Não reverter o guard enquanto houver revisão persistida ou writer incompatível. A retomada deve preservar auditoria, cabeças e outbox, com a mesma fonte canônica. Nenhuma variável nova surgiu. Handlers, normalização, prova de estorno externo, consumidor financeiro e revisão integrada de MP-13 continuam abertos.

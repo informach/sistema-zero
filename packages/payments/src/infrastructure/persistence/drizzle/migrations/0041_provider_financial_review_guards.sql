@@ -100,6 +100,9 @@ BEGIN
   IF TG_OP = 'INSERT' OR NOT payments.provider_financial_review_valid(current,new_row) THEN
     RAISE EXCEPTION 'Financial review requires an existing owned source and valid provenance' USING ERRCODE='23514',CONSTRAINT='provider_review_shape';
   END IF;
+  IF current IS DISTINCT FROM prior AND NEW.version <> OLD.version+1 THEN
+    RAISE EXCEPTION 'Financial review transition must advance its payment revision' USING ERRCODE='23514',CONSTRAINT='provider_review_revision';
+  END IF;
   FOREACH field IN ARRAY ARRAY['id','consumer_id','provider','method','provider_payment_id','txid','amount_in_cents','currency','subscription_id'] LOOP
     IF new_row->field IS DISTINCT FROM old_row->field THEN
       RAISE EXCEPTION 'Financial review source cannot change' USING ERRCODE='23514',CONSTRAINT='provider_review_identity';

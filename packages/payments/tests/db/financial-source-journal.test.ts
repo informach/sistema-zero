@@ -220,6 +220,24 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     ).not.toBeNull()
     expect((await f.repository.findById(payment.id))?.providerFinancialReview).not.toBeNull()
   })
+  test('review publication cannot bypass the aggregate revision used to reject an older positive read', async () => {
+    const f = await reviewableOneTime()
+    const payment = await f.repository.findById(f.payment.id)
+    if (!payment) throw new Error('Missing controlled payment')
+    payment.recordProviderFinancialReview({ observation: f.observation, observedAt: new Date() })
+    const result = await rejection(
+      journal.transact(f.source, 'funnel', async (tx) => {
+        // The financial journal alone does not replace the payment CAS revision.
+        await tx
+          .update(payments)
+          .set({ metadata: payment.metadata })
+          .where(eq(payments.id, payment.id))
+      }),
+    )
+    expect(result).not.toBeNull()
+    expect((await f.repository.findById(payment.id))?.providerFinancialReview).toBeNull()
+    expect((await journal.observe(f.source, 'funnel')).reference.sourceVersion).toBe(1)
+  })
   test('SQL preserves occurrence identity and permits only one terminal manual resolution', async () => {
     const f = await reviewableOneTime()
     let payment = await f.repository.findById(f.payment.id)
