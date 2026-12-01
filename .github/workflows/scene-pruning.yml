@@ -159,7 +159,8 @@
           "with": {
             "name": "scene-retirement-browser-${{ github.run_id }}",
             "path": "code/promoted-scene-results.json\ncode/packages/community-kids/.cache/scene-results",
-            "retention-days": 14
+            "retention-days": 14,
+            "include-hidden-files": true
           }
         }
       ]

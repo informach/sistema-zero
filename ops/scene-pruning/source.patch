@@ -87211,27 +87211,34 @@ index 0844b2223..f1bc49d0d 100644
                      <option value="moedas-igual">Moedas: igual ou pelo menos</option>
                      <option value="moedas-volta">Moedas: voltar ao lugar na ilha</option>
 diff --git a/packages/admin/src/components/editor/scene-action-editor.tsx b/packages/admin/src/components/editor/scene-action-editor.tsx
-index d4fd10703..0dc67d172 100644
+index d4fd10703..8fab64626 100644
 --- a/packages/admin/src/components/editor/scene-action-editor.tsx
 +++ b/packages/admin/src/components/editor/scene-action-editor.tsx
-@@ -177,14 +177,12 @@ const TODAS: { label: string; value: SceneAction }[] = [
+@@ -7,7 +7,6 @@ import {
+   JEITO_CENAS,
+   JEITO_SCENE_IDS,
+   LIGHTHOUSE_POSITION,
+-  MAP_TILES,
+   SCENE_LIMITS,
+   SCENE_PORTS,
+   type SceneAction,
+@@ -177,38 +176,18 @@ const TODAS: { label: string; value: SceneAction }[] = [
      label: `Comparar com ${operator}`,
      value: { type: 'compare-op' as const, operator },
    })),
 -  { label: 'Pôr o bloco que cria nave', value: { type: 'toggle-block', present: true } },
 -  { label: 'Tirar o bloco que cria nave', value: { type: 'toggle-block', present: false } },
-+
-   ...(['', 'nave', 'folha-nave', 'nave2'] as const).map((name) => ({
-     label: `Nome da folha: ${name || 'vazio'}`,
-     value: { type: 'name-field' as const, name },
-   })),
+-  ...(['', 'nave', 'folha-nave', 'nave2'] as const).map((name) => ({
+-    label: `Nome da folha: ${name || 'vazio'}`,
+-    value: { type: 'name-field' as const, name },
+-  })),
 -  { label: 'Mover só a cratera', value: { type: 'nudge', piece: 'crater', amount: 4 } },
 -  { label: 'Mover a pedra inteira', value: { type: 'nudge', piece: 'body', amount: 10 } },
+-  ...([20, 40, 80] as const).map((frames) => ({
+-    label: `Nascer a cada ${frames} quadros`,
+-    value: { type: 'birth-every' as const, frames },
+-  })),
 +
-   ...([20, 40, 80] as const).map((frames) => ({
-     label: `Nascer a cada ${frames} quadros`,
-     value: { type: 'birth-every' as const, frames },
-@@ -192,8 +190,7 @@ const TODAS: { label: string; value: SceneAction }[] = [
    { label: 'Voltar ao começo (guarda as descobertas)', value: { type: 'restart-case' } },
    { label: 'Exportar um arquivo', value: { type: 'export-file' } },
    { label: 'Importar o arquivo', value: { type: 'import-file' } },
@@ -87241,10 +87248,13 @@ index d4fd10703..0dc67d172 100644
    ...(['lesson', 'studio', 'project'] as const).flatMap((side) =>
      (['azul', 'rosa', 'verde', 'laranja'] as const).map((color) => ({
        label: `Pintar ${side === 'lesson' ? 'a aula' : side === 'studio' ? 'o Estúdio' : 'o projeto'} de ${color}`,
-@@ -204,11 +201,7 @@ const TODAS: { label: string; value: SceneAction }[] = [
-     label: `Tema: ${{ space: 'nave', road: 'carrinho', sea: 'submarino' }[theme]}`,
-     value: { type: 'skin' as const, theme },
-   })),
+       value: { type: 'recolor' as const, side, color },
+     })),
+   ),
+-  ...(['space', 'road', 'sea'] as const).map((theme) => ({
+-    label: `Tema: ${{ space: 'nave', road: 'carrinho', sea: 'submarino' }[theme]}`,
+-    value: { type: 'skin' as const, theme },
+-  })),
 -  { label: 'Ligar a regra de atirar', value: { type: 'rule-toggle', enabled: true } },
 -  { label: 'Desligar a regra de atirar', value: { type: 'rule-toggle', enabled: false } },
 -  { label: 'Mover para a esquerda', value: { type: 'play-move', direction: -1 } },
@@ -87254,7 +87264,7 @@ index d4fd10703..0dc67d172 100644
    ...(['paint', 'create', 'move', 'event', 'lives', 'panel'] as const).flatMap((card) =>
      (['outside', 'start', 'loop', 'event'] as const).map((area) => ({
        label: `${card} → ${area === 'outside' ? 'Fora' : area === 'start' ? 'Ao iniciar' : area === 'loop' ? 'Enquanto estiver rodando' : 'Quando acontecer'}`,
-@@ -239,28 +232,19 @@ const TODAS: { label: string; value: SceneAction }[] = [
+@@ -239,34 +218,22 @@ const TODAS: { label: string; value: SceneAction }[] = [
    { label: 'Restaurar a cena', value: { type: 'reset' } },
    // O núcleo do Iniciante 2D (15/09/2026).
    { label: 'Mudar a velocidade', value: { type: 'velocity', vx: 5, vy: 0 } },
@@ -87287,8 +87297,15 @@ index d4fd10703..0dc67d172 100644
 +
    // ⚠️ Uma opção por LETRA: com uma só, o professor conseguia pintar mas nunca apagar nem pôr
    // a moeda, e a cena inteira é sobre a letra decidir o que aparece.
-   ...MAP_TILES.map((tile) => ({
-@@ -299,25 +283,10 @@ const TODAS: { label: string; value: SceneAction }[] = [
+-  ...MAP_TILES.map((tile) => ({
+-    label: `Escrever "${tile}" no mapa`,
+-    value: { type: 'paint-tile' as const, row: 3, col: 4, tile },
+-  })),
++
+   // As duas cenas de 14/09/2026. O endereço vai com os números da Aula 1 (x 110, y 150) e a
+   // frase da descrição é a canônica do roteiro — o professor edita as duas no próprio passo.
+   { label: 'Levar o Dino a um endereço', value: { type: 'place', x: 110, y: 150 } },
+@@ -299,25 +266,10 @@ const TODAS: { label: string; value: SceneAction }[] = [
    // As seis cenas do lote 4. Os valores de fábrica são os do roteiro de cada uma: o passo
    // grande do fantasma, a lupa que revela a borda, o pedaço 1 da folha.
    // ⚠️ Lote 5 do Raio-X (G4): o ateliê com os nomes do Pinta.
@@ -87316,7 +87333,7 @@ index d4fd10703..0dc67d172 100644
    {
      label: 'Somar ponto a cada quadro',
      value: { type: 'score-place', clock: 'frame', guarded: false },
-@@ -335,46 +304,16 @@ const TODAS: { label: string; value: SceneAction }[] = [
+@@ -335,46 +287,16 @@ const TODAS: { label: string; value: SceneAction }[] = [
      label: 'Somar ponto a cada segundo dentro do Se',
      value: { type: 'score-place', clock: 'second', guarded: true },
    },
@@ -87367,7 +87384,7 @@ index d4fd10703..0dc67d172 100644
  ]
  
  /**
-@@ -388,13 +327,9 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
+@@ -388,13 +310,9 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
    'command-target': ['subject', 'target'],
    shield: ['frames'],
    'compare-op': ['operator'],
@@ -87383,7 +87400,7 @@ index d4fd10703..0dc67d172 100644
    'key-state': ['hasKey'],
    'door-question': ['not'],
    'goal-op': ['op'],
-@@ -404,10 +339,10 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
+@@ -404,10 +322,10 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
    'walk-pace': ['pace'],
    'keep-on-screen': ['enabled'],
    'key-position': ['axis'],
@@ -87396,7 +87413,7 @@ index d4fd10703..0dc67d172 100644
    connect: ['port', 'enabled'],
    border: ['visible'],
    layer: ['front'],
-@@ -416,26 +351,12 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
+@@ -416,26 +334,12 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
    sample: ['kind'],
    // ⚠️ Sem `inspect: ['kind']` desde o lote 5 (G4): a lupa vale para as DUAS pedras, então o tipo
    // sozinho já é a identidade e a lista tem uma opção só.
@@ -87426,7 +87443,7 @@ index d4fd10703..0dc67d172 100644
    // Os Poderes do Construtor (28/11/2026): sem estas, "Desvio 0", "Desvio 1" e "Desvio 2" eram uma
    // opção só, e o mesmo com as duas origens, as três naves e as duas guardas.
    'spread-triple': ['on'],
-@@ -571,8 +492,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
+@@ -571,8 +475,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
      }
    if (action.type === 'step-value')
      return { label: 'Lugar na régua', field: 'value', min: -12, max: 0, value: action.value }
@@ -87436,7 +87453,7 @@ index d4fd10703..0dc67d172 100644
    if (action.type === 'advance')
      return {
        label: 'Tempo em segundos',
-@@ -610,24 +530,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
+@@ -610,24 +513,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
        inteiro: false,
        value: action.unit,
      }
@@ -87462,7 +87479,7 @@ index d4fd10703..0dc67d172 100644
    /* ── O núcleo, o motor e o 3D ─────────────────────────────────────────────────────────────
       ⚠️⚠️ Ação com número e SEM campo aqui é uma ação que o professor escolhe e não consegue
       ajustar: ela fica cravada no valor de fábrica da lista, para sempre, naquele bloco. Foi
-@@ -643,43 +546,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
+@@ -643,43 +529,7 @@ export function campoNumerico(action: SceneAction): CampoNumerico | null {
      }
    if (action.type === 'change')
      return { label: 'Quanto somar', field: 'by' as const, ...L.boxChange, value: action.by }
@@ -87507,7 +87524,7 @@ index d4fd10703..0dc67d172 100644
    // ⚠️ O `place` tem DOIS números, e não é mais o único: `mirror` (interruptor + eixo),
    // `inspect` (qual pedra + lupa), `velocity`, `target`, `direction`, `point`, `orbit`,
    // `place3d` e `paint-tile` também misturam números com outro campo. Quem monta o campo
-@@ -704,16 +571,9 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
+@@ -704,16 +554,9 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
      ]
    // ⚠️ A lupa entra AQUI, e não no campo numérico solto: o zoom viaja junto do interruptor
    // (`kind`), e separá-los deixaria a ação meio escolhida.
@@ -87526,7 +87543,7 @@ index d4fd10703..0dc67d172 100644
    if (action.type === 'stage')
      return [
        {
-@@ -734,57 +594,14 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
+@@ -734,57 +577,14 @@ export function camposDoEndereco(action: SceneAction, scene: SceneId) {
        { label: 'para o lado', field: 'vx' as const, ...SCENE_LIMITS.velocity, value: action.vx },
        { label: 'para baixo', field: 'vy' as const, ...SCENE_LIMITS.velocity, value: action.vy },
      ]
@@ -87587,7 +87604,7 @@ index d4fd10703..0dc67d172 100644
    return null
  }
  
-@@ -831,8 +648,7 @@ export function SceneActionEditor({
+@@ -831,8 +631,7 @@ export function SceneActionEditor({
    return (
      <div className="space-y-3">
        {value.map((action, index) => {
@@ -87597,7 +87614,7 @@ index d4fd10703..0dc67d172 100644
          const endereco = camposDoEndereco(action, scene)
          return (
            // As ações têm identidade posicional; todo campo é controlado.
-@@ -879,23 +695,7 @@ export function SceneActionEditor({
+@@ -879,23 +678,7 @@ export function SceneActionEditor({
                  />
                </label>
              )}
@@ -87622,6 +87639,53 @@ index d4fd10703..0dc67d172 100644
              {action.type === 'advance' && avisoDoTempo(scene, action.seconds, true) && (
                <p className="text-xs text-amber-700" role="status">
                  {avisoDoTempo(scene, action.seconds, true)}
+diff --git a/packages/admin/src/components/professor/lesson-learning-panel.tsx b/packages/admin/src/components/professor/lesson-learning-panel.tsx
+index 6bdd0e719..25b5721c8 100644
+--- a/packages/admin/src/components/professor/lesson-learning-panel.tsx
++++ b/packages/admin/src/components/professor/lesson-learning-panel.tsx
+@@ -8,8 +8,6 @@ import type {
+ import {
+   castText,
+   evaluateExperimentation,
+-  NAVE_FOGO,
+-  onionFireLength,
+   quantos,
+   readExperimentSession,
+   type SceneId,
+@@ -74,31 +72,12 @@ function complementoDaMontagem(scene: SceneId, state: SceneState): string[] {
+         `Desenhar o Dino ${state.render.loop ? 'a cada quadro' : 'só no começo'}`,
+         `Limpar a tela antes ${state.render.erase ? 'ligado' : 'desligado'}`,
+       ]
+-    case 'frames':
+-      return [`${quantos(state.animation.swaps, 'troca', 'trocas')} de quadro até agora`]
+-    case 'onion-skin':
+-      return [
+-        `fogo 2 com ${quantos(onionFireLength(state.animation.shift), 'quadradinho', 'quadradinhos')} (o fogo 1 tem ${NAVE_FOGO.pequeno})`,
+-      ]
++
+     case 'cleanup':
+       return [quantos(state.crowd.removed, 'removido', 'removidos')]
+     case 'lives':
+       return [`fio da vida ${state.lifeline.onHit ? 'ligado' : 'desligado'}`]
+-    case 'group-loop':
+-      return [`${state.hunt.looked.length} de 3 olhados`]
+-    case 'enemy-type':
+-      return [quantos(state.blueprint.born, 'nascido', 'nascidos')]
+-    case 'entity-state':
+-      return [`o estado mora ${state.brains.shared ? 'no jogo' : 'em cada torre'}`]
+-    case 'camera-3d':
+-      return [`menos cores já vistas de uma vez: ${state.orbit.fewest}`]
+-    case 'pick-ray':
+-      return [
+-        `mira em ${state.ray.x}, ${state.ray.y}`,
+-        quantos(state.ray.hits.length, 'caixa já acertada', 'caixas já acertadas'),
+-      ]
+-    case 'shading':
+-      return [`sombra e luz ${state.light.shade ? 'ligadas' : 'desligadas'}`]
++
+     default:
+       return []
+   }
 diff --git a/packages/admin/src/lib/lesson-block-import.ts b/packages/admin/src/lib/lesson-block-import.ts
 index c6b44b634..77ecb0fed 100644
 --- a/packages/admin/src/lib/lesson-block-import.ts
@@ -87713,7 +87777,7 @@ index 14b8173f1..bbfb01d7f 100644
    })
    try {
 diff --git a/packages/admin/tests/scene-once-vs-always-authoring.test.tsx b/packages/admin/tests/scene-once-vs-always-authoring.test.tsx
-index 8a26b517b..e4dbf84c1 100644
+index 8a26b517b..8ce46c896 100644
 --- a/packages/admin/tests/scene-once-vs-always-authoring.test.tsx
 +++ b/packages/admin/tests/scene-once-vs-always-authoring.test.tsx
 @@ -67,12 +67,7 @@ test('o editor oferece os gestos novos para preparar cada cena', () => {
@@ -87736,13 +87800,13 @@ index 8a26b517b..e4dbf84c1 100644
 -      scene="two-clocks"
 -      value={[{ type: 'rate', perSecond: 16 }]}
 +      scene="invincibility"
-+      value={[{ type: 'shield', frames: 20 }]}
++      value={[{ type: 'shield', frames: 45 }]}
        onChange={() => {}}
      />,
    )
 -  expect(html).toContain('value="16"')
 -  expect(html).toContain('Desenhos por segundo')
-+  expect(html).toContain('value="20"')
++  expect(html).toContain('value="45"')
 +  expect(html).toContain('Proteção')
  })
  
@@ -100149,7 +100213,7 @@ index 358ffd663..83756b151 100644
  
    const cenasDosCursos = () => {
 diff --git a/packages/member-shell/src/components/exploration-stage.tsx b/packages/member-shell/src/components/exploration-stage.tsx
-index 1197d6dec..238d75c45 100644
+index 1197d6dec..598f6a720 100644
 --- a/packages/member-shell/src/components/exploration-stage.tsx
 +++ b/packages/member-shell/src/components/exploration-stage.tsx
 @@ -11,23 +11,15 @@ import { Button } from '@sistemazero/ui/button'
@@ -100237,9 +100301,12 @@ index 1197d6dec..238d75c45 100644
    // ⚠️ As duas cenas de 14/09/2026 têm palco PRÓPRIO: uma é sobre o sistema de coordenadas da
    // tela e a outra sobre o que uma pessoa que não vê a tela recebe. Nenhuma das duas cabe no
    // palco compartilhado (chão, árvores, pista), que é sobre o mundo do jogo.
-@@ -341,50 +312,11 @@ function ExplorationStageContent({ activity, state, dispatch, preview }: Explora
+@@ -339,52 +310,13 @@ function ExplorationStageContent({ activity, state, dispatch, preview }: Explora
+   if (m === 'lighthouse-walk') return <LighthouseWalkStage state={state} />
+   if (m === 'draw-loop') return <DrawLoopStage state={state} cast={cast} />
    // ⭐⭐ O ateliê de O Jogo do Meu Jeito (lote 5 do Raio-X, G4): as sete cenas em
-   // `scene-atelie-stages`, com a nave 32 × 32, a grade do espelho, as duas pedras e a folha da aula.
+-  // `scene-atelie-stages`, com a nave 32 × 32, a grade do espelho, as duas pedras e a folha da aula.
++  // `scene-folha-da-nave`, com a nave 32 × 32, a grade do espelho, as duas pedras e a folha da aula.
    // A das vidas segue no `scene-art-stages`.
 -  if (m === 'frames') return <FramesStage state={state} cast={cast} />
 -  if (m === 'onion-skin') return <OnionSkinStage state={state} cast={cast} />
@@ -101756,6 +101823,19 @@ index 8bac14048..3a77ed7f9 100644
      lento: slow,
      onTick: (elapsed) => {
        setTempoDaArte((v) => v + elapsed * 1000)
+diff --git a/packages/member-shell/src/components/scene-art-stages.tsx b/packages/member-shell/src/components/scene-art-stages.tsx
+index 23ed7499b..6f19b301e 100644
+--- a/packages/member-shell/src/components/scene-art-stages.tsx
++++ b/packages/member-shell/src/components/scene-art-stages.tsx
+@@ -13,7 +13,7 @@ import { PlacarDoJogo, VidaDoJogo } from './scene-hud'
+  *
+  * ⚠️⚠️ As cinco cenas de desenho que moravam aqui (`frames`, `onion-skin`, `symmetry`,
+  * `pixel-vector`, `sheet-vs-sprite`) SAÍRAM no lote 5 do Raio-X (16/09/2026, G4), junto com o
+- * redesenho: estão no `scene-atelie-stages.tsx`, com `fill-stroke` e `shading`. O nome do arquivo
++ * redesenho: estão no `scene-folha-da-nave.tsx`, com `fill-stroke` e `shading`. O nome do arquivo
+  * ficou, e ele guarda só a `lives`.
+  */
+ 
 diff --git a/packages/member-shell/src/components/scene-atelie-controls.tsx b/packages/member-shell/src/components/scene-atelie-controls.tsx
 deleted file mode 100644
 index aa269947d..000000000
@@ -102106,12 +102186,13 @@ index aa269947d..000000000
 -  )
 -}
 diff --git a/packages/member-shell/src/components/scene-atelie-stages.tsx b/packages/member-shell/src/components/scene-atelie-stages.tsx
-index 595dcb216..cd9f97256 100644
+deleted file mode 100644
+index 595dcb216..000000000
 --- a/packages/member-shell/src/components/scene-atelie-stages.tsx
-+++ b/packages/member-shell/src/components/scene-atelie-stages.tsx
-@@ -1,22 +1,9 @@
- 'use client'
- 
++++ /dev/null
+@@ -1,1327 +0,0 @@
+-'use client'
+-
 -import type { SceneAction, SceneCast, SceneState } from '@sistemazero/core/learning/scene'
 -import {
 -  FOLHA_DA_NAVE,
@@ -102126,18 +102207,127 @@ index 595dcb216..cd9f97256 100644
 -  symmetryCells,
 -} from '@sistemazero/core/learning/scene'
 -import { type PointerEvent, useEffect, useId, useRef, useState } from 'react'
-+import { FOLHA_DA_NAVE, NAVE_FOGO } from '@sistemazero/core/learning/scene'
-+
- // ⚠️ O enquadramento COMUM (560 × 300): as sete cenas nasceram de novo neste lote, e cena nova herda
- // o `SCENE_VIEW` em vez de escolher o seu (`tests/scene-identity.test.ts`).
+-// ⚠️ O enquadramento COMUM (560 × 300): as sete cenas nasceram de novo neste lote, e cena nova herda
+-// o `SCENE_VIEW` em vez de escolher o seu (`tests/scene-identity.test.ts`).
 -import { SceneCanvas, Texto, SCENE_VIEW as VIEW } from './scene-canvas'
- 
- /**
-  * O ATELIÊ de O Jogo do Meu Jeito, redesenhado no lote 5 do Raio-X (16/09/2026, G4).
-@@ -135,764 +122,6 @@ function NaveDoQuadro({ quadro }: { quadro: number }) {
-   )
- }
- 
+-
+-/**
+- * O ATELIÊ de O Jogo do Meu Jeito, redesenhado no lote 5 do Raio-X (16/09/2026, G4).
+- *
+- * ⭐⭐ As sete cenas de desenho são a PONTE entre a aula e o Pinta, e o desenho não era o da aula: o
+- * Dino do Corre Dino ANDAVA entre os quadros (a Aula 3 chama isso de erro), o espelho tinha um eixo
+- * que o Pinta não tem, a pedra de pixel tinha outra silhueta que a de vetor, a folha era de 64 × 64
+- * com quatro Dinos, a sombra "da mesma cor" era verde-oliva. Aqui o desenho É o da aula:
+- * - a NAVE 32 × 32 com o fogo pequeno e o grande (`frames`, `onion-skin`, `sheet-vs-sprite`), com o
+- *   corpo sempre igual e só o fogo mudando;
+- * - a grade 16 × 16 com o MEIO fixo e os dois espelhos do Pinta (`symmetry`);
+- * - a MESMA curva em vetor e rasterizada em 16 × 16, numa lupa só (`pixel-vector`);
+- * - a pedra do asteroide sobre o xadrez do "Sem cor" (`fill-stroke`) e a bola em três tons de azul
+- *   (`shading`).
+- *
+- * ⚠️⚠️ Nenhuma delas desenha papel do ELENCO (`SCENE_ROLES` do core as lista vazias): o desenho é o
+- * que a criança fez no Pinta, e não uma figura que troca de curso para curso.
+- * ⚠️ As réguas (o tamanho do fogo, as marcas do espelho, a lupa, o recorte) moram no core
+- * (`atelie.ts`): o motor, a faixa e este palco dizem a mesma coisa.
+- * ⚠️ Rótulo dentro do SVG com 18 unidades ou mais: num celular de 360 px o palco encolhe a ~60%, e os
+- * rótulos de 11 e 12 viravam 6 px (relatório g4).
+- */
+-
+-type Retangulo = readonly [number, number, number, number]
+-
+-/* ── A nave 32 × 32 ───────────────────────────────────────────────────────────────────────────── */
+-
+-/** O casco da nave na grade de 32: bico, cabeça, corpo e as duas asas. Simétrico em volta do 16. */
+-const CASCO: readonly Retangulo[] = [
+-  [15, 2, 2, 3],
+-  [13, 5, 6, 4],
+-  [11, 9, 10, 11],
+-  [5, 13, 6, 5],
+-  [21, 13, 6, 5],
+-]
+-/** As pontas vermelhas (o bico e as pontas das asas). */
+-const ALETAS: readonly Retangulo[] = [
+-  [15, 2, 2, 1],
+-  [5, 11, 2, 2],
+-  [25, 11, 2, 2],
+-]
+-const JANELA: Retangulo = [14, 8, 4, 5]
+-
+-/** O fogo de `tamanho` linhas saindo do corpo na linha 20: largo, depois mais fino na ponta. */
+-function linhasDoFogo(tamanho: number): { fogo: Retangulo[]; miolo: Retangulo[] } {
+-  const fogo: Retangulo[] = []
+-  const miolo: Retangulo[] = []
+-  for (let r = 0; r < tamanho; r++) {
+-    const y = NAVE_FOGO.saida + r
+-    const resto = tamanho - r
+-    fogo.push(resto === 1 ? [15, y, 2, 1] : resto === 2 ? [14, y, 4, 1] : [13, y, 6, 1])
+-    if (r < Math.ceil(tamanho / 2)) miolo.push([15, y, 2, 1])
+-  }
+-  return { fogo, miolo }
+-}
+-
+-const caminho = (retangulos: readonly Retangulo[]) =>
+-  retangulos.map(([x, y, w, h]) => `M${x} ${y}h${w}v${h}h${-w}Z`).join('')
+-
+-/** O corpo da nave, na origem da grade de 32. ⚠️ Pintado UMA vez: ele não muda entre os quadros. */
+-function CorpoDaNave() {
+-  return (
+-    <g data-corpo-da-nave>
+-      <path className="text-primary" fill="currentColor" d={caminho(CASCO)} />
+-      <path className="fill-scene-fin" d={caminho(ALETAS)} />
+-      <path className="fill-scene-window" d={caminho([JANELA])} />
+-    </g>
+-  )
+-}
+-
+-/** O contorno de fora do fogo de `tamanho` linhas: desce pela direita e sobe pela esquerda. */
+-function contornoDoFogo(tamanho: number) {
+-  const { fogo } = linhasDoFogo(tamanho)
+-  const [x0 = 0, y0 = 0] = fogo[0] ?? []
+-  let d = `M${x0} ${y0}`
+-  for (const [x, y, w] of fogo) d += `H${x + w}V${y + 1}`
+-  for (const [x, y] of [...fogo].reverse()) d += `H${x}V${y}`
+-  return `${d}Z`
+-}
+-
+-/** O fogo de uma nave, com `tamanho` linhas (`NAVE_FOGO.pequeno` ou `grande`, ou o do fantasma). */
+-function FogoDaNave({ tamanho, fantasma = false }: { tamanho: number; fantasma?: boolean }) {
+-  const { fogo, miolo } = linhasDoFogo(tamanho)
+-  if (fantasma)
+-    return (
+-      /* ⚠️⚠️ O fantasma é SÓ o contorno tracejado do fogo 1, POR CIMA do fogo 2 inteiro. No Pinta ele
+-         fica por baixo, mas lá o quadro novo costuma ter quadradinhos vazios; aqui o fogo 2 é sempre
+-         maior que o 1 e o cobriria inteiro. ⚠️⚠️ E SEM preenchimento (consertos do review da onda B do
+-         lote 5, A2): o claro a 55% cobria o começo do fogo 2, o laranja só aparecia embaixo dele, e a
+-         imagem lia "o fogo 2 é o 1 que DESCEU", o erro que a Aula 3 manda desfazer. */
+-      <g data-fogo={tamanho} data-fantasma>
+-        <path
+-          className="fill-none stroke-scene-a"
+-          d={contornoDoFogo(tamanho)}
+-          strokeWidth="2.5"
+-          strokeDasharray="5 3"
+-          vectorEffect="non-scaling-stroke"
+-        />
+-      </g>
+-    )
+-  return (
+-    <g data-fogo={tamanho}>
+-      <path className="fill-scene-flame" d={caminho(fogo)} />
+-      <path className="fill-scene-flame-core" d={caminho(miolo)} />
+-    </g>
+-  )
+-}
+-
+-/** A nave inteira de um quadro, na origem da grade de 32. */
+-function NaveDoQuadro({ quadro }: { quadro: number }) {
+-  return (
+-    <>
+-      <FogoDaNave tamanho={quadro === 2 ? NAVE_FOGO.grande : NAVE_FOGO.pequeno} />
+-      <CorpoDaNave />
+-    </>
+-  )
+-}
+-
 -/** O papel de um quadro do Pinta: o fundo e a grade fina dos quadradinhos. */
 -function PapelDoQuadro({ tamanho }: { tamanho: number }) {
 -  const linhas = Array.from({ length: tamanho - 1 }, (_, i) => i + 1)
@@ -102896,13 +103086,31 @@ index 595dcb216..cd9f97256 100644
 -  )
 -}
 -
- /* ── sheet-vs-sprite ──────────────────────────────────────────────────────────────────────────── */
- 
- /**
-@@ -918,410 +147,3 @@ export function FolhaDaNave({ fundo = true }: { fundo?: boolean } = {}) {
-     </>
-   )
- }
+-/* ── sheet-vs-sprite ──────────────────────────────────────────────────────────────────────────── */
+-
+-/**
+- * A folha de 64 × 32: a nave do quadro 1 (fogo pequeno) e a do quadro 2 (fogo grande).
+- * ⚠️ Exportada para a folha de quadros do Meu Jeito (`scene-jeito-folha-quadros.tsx`, 29/11/2026),
+- * que mostra o MESMO desenho no jogo: lá, `fundo={false}` tira o papel (a imagem no jogo é
+- * transparente fora da nave).
+- */
+-export function FolhaDaNave({ fundo = true }: { fundo?: boolean } = {}) {
+-  return (
+-    <>
+-      {fundo && (
+-        <rect
+-          className="fill-scene-card"
+-          width={FOLHA_DA_NAVE.largura}
+-          height={FOLHA_DA_NAVE.altura}
+-        />
+-      )}
+-      <NaveDoQuadro quadro={1} />
+-      <g transform={`translate(${FOLHA_DA_NAVE.quadro} 0)`}>
+-        <NaveDoQuadro quadro={2} />
+-      </g>
+-    </>
+-  )
+-}
 -
 -/**
 - * A folha da nave e o jogo, na MESMA régua de pixel.
@@ -104192,6 +104400,161 @@ index b2415e4dd..7d21748ae 100644
    'score-goal': {
      readouts: [
        { label: 'placar', value: '23', tone: 'a' },
+diff --git a/packages/member-shell/src/components/scene-folha-da-nave.tsx b/packages/member-shell/src/components/scene-folha-da-nave.tsx
+new file mode 100644
+index 000000000..cd9f97256
+--- /dev/null
++++ b/packages/member-shell/src/components/scene-folha-da-nave.tsx
+@@ -0,0 +1,149 @@
++'use client'
++
++import { FOLHA_DA_NAVE, NAVE_FOGO } from '@sistemazero/core/learning/scene'
++
++// ⚠️ O enquadramento COMUM (560 × 300): as sete cenas nasceram de novo neste lote, e cena nova herda
++// o `SCENE_VIEW` em vez de escolher o seu (`tests/scene-identity.test.ts`).
++
++/**
++ * O ATELIÊ de O Jogo do Meu Jeito, redesenhado no lote 5 do Raio-X (16/09/2026, G4).
++ *
++ * ⭐⭐ As sete cenas de desenho são a PONTE entre a aula e o Pinta, e o desenho não era o da aula: o
++ * Dino do Corre Dino ANDAVA entre os quadros (a Aula 3 chama isso de erro), o espelho tinha um eixo
++ * que o Pinta não tem, a pedra de pixel tinha outra silhueta que a de vetor, a folha era de 64 × 64
++ * com quatro Dinos, a sombra "da mesma cor" era verde-oliva. Aqui o desenho É o da aula:
++ * - a NAVE 32 × 32 com o fogo pequeno e o grande (`frames`, `onion-skin`, `sheet-vs-sprite`), com o
++ *   corpo sempre igual e só o fogo mudando;
++ * - a grade 16 × 16 com o MEIO fixo e os dois espelhos do Pinta (`symmetry`);
++ * - a MESMA curva em vetor e rasterizada em 16 × 16, numa lupa só (`pixel-vector`);
++ * - a pedra do asteroide sobre o xadrez do "Sem cor" (`fill-stroke`) e a bola em três tons de azul
++ *   (`shading`).
++ *
++ * ⚠️⚠️ Nenhuma delas desenha papel do ELENCO (`SCENE_ROLES` do core as lista vazias): o desenho é o
++ * que a criança fez no Pinta, e não uma figura que troca de curso para curso.
++ * ⚠️ As réguas (o tamanho do fogo, as marcas do espelho, a lupa, o recorte) moram no core
++ * (`atelie.ts`): o motor, a faixa e este palco dizem a mesma coisa.
++ * ⚠️ Rótulo dentro do SVG com 18 unidades ou mais: num celular de 360 px o palco encolhe a ~60%, e os
++ * rótulos de 11 e 12 viravam 6 px (relatório g4).
++ */
++
++type Retangulo = readonly [number, number, number, number]
++
++/* ── A nave 32 × 32 ───────────────────────────────────────────────────────────────────────────── */
++
++/** O casco da nave na grade de 32: bico, cabeça, corpo e as duas asas. Simétrico em volta do 16. */
++const CASCO: readonly Retangulo[] = [
++  [15, 2, 2, 3],
++  [13, 5, 6, 4],
++  [11, 9, 10, 11],
++  [5, 13, 6, 5],
++  [21, 13, 6, 5],
++]
++/** As pontas vermelhas (o bico e as pontas das asas). */
++const ALETAS: readonly Retangulo[] = [
++  [15, 2, 2, 1],
++  [5, 11, 2, 2],
++  [25, 11, 2, 2],
++]
++const JANELA: Retangulo = [14, 8, 4, 5]
++
++/** O fogo de `tamanho` linhas saindo do corpo na linha 20: largo, depois mais fino na ponta. */
++function linhasDoFogo(tamanho: number): { fogo: Retangulo[]; miolo: Retangulo[] } {
++  const fogo: Retangulo[] = []
++  const miolo: Retangulo[] = []
++  for (let r = 0; r < tamanho; r++) {
++    const y = NAVE_FOGO.saida + r
++    const resto = tamanho - r
++    fogo.push(resto === 1 ? [15, y, 2, 1] : resto === 2 ? [14, y, 4, 1] : [13, y, 6, 1])
++    if (r < Math.ceil(tamanho / 2)) miolo.push([15, y, 2, 1])
++  }
++  return { fogo, miolo }
++}
++
++const caminho = (retangulos: readonly Retangulo[]) =>
++  retangulos.map(([x, y, w, h]) => `M${x} ${y}h${w}v${h}h${-w}Z`).join('')
++
++/** O corpo da nave, na origem da grade de 32. ⚠️ Pintado UMA vez: ele não muda entre os quadros. */
++function CorpoDaNave() {
++  return (
++    <g data-corpo-da-nave>
++      <path className="text-primary" fill="currentColor" d={caminho(CASCO)} />
++      <path className="fill-scene-fin" d={caminho(ALETAS)} />
++      <path className="fill-scene-window" d={caminho([JANELA])} />
++    </g>
++  )
++}
++
++/** O contorno de fora do fogo de `tamanho` linhas: desce pela direita e sobe pela esquerda. */
++function contornoDoFogo(tamanho: number) {
++  const { fogo } = linhasDoFogo(tamanho)
++  const [x0 = 0, y0 = 0] = fogo[0] ?? []
++  let d = `M${x0} ${y0}`
++  for (const [x, y, w] of fogo) d += `H${x + w}V${y + 1}`
++  for (const [x, y] of [...fogo].reverse()) d += `H${x}V${y}`
++  return `${d}Z`
++}
++
++/** O fogo de uma nave, com `tamanho` linhas (`NAVE_FOGO.pequeno` ou `grande`, ou o do fantasma). */
++function FogoDaNave({ tamanho, fantasma = false }: { tamanho: number; fantasma?: boolean }) {
++  const { fogo, miolo } = linhasDoFogo(tamanho)
++  if (fantasma)
++    return (
++      /* ⚠️⚠️ O fantasma é SÓ o contorno tracejado do fogo 1, POR CIMA do fogo 2 inteiro. No Pinta ele
++         fica por baixo, mas lá o quadro novo costuma ter quadradinhos vazios; aqui o fogo 2 é sempre
++         maior que o 1 e o cobriria inteiro. ⚠️⚠️ E SEM preenchimento (consertos do review da onda B do
++         lote 5, A2): o claro a 55% cobria o começo do fogo 2, o laranja só aparecia embaixo dele, e a
++         imagem lia "o fogo 2 é o 1 que DESCEU", o erro que a Aula 3 manda desfazer. */
++      <g data-fogo={tamanho} data-fantasma>
++        <path
++          className="fill-none stroke-scene-a"
++          d={contornoDoFogo(tamanho)}
++          strokeWidth="2.5"
++          strokeDasharray="5 3"
++          vectorEffect="non-scaling-stroke"
++        />
++      </g>
++    )
++  return (
++    <g data-fogo={tamanho}>
++      <path className="fill-scene-flame" d={caminho(fogo)} />
++      <path className="fill-scene-flame-core" d={caminho(miolo)} />
++    </g>
++  )
++}
++
++/** A nave inteira de um quadro, na origem da grade de 32. */
++function NaveDoQuadro({ quadro }: { quadro: number }) {
++  return (
++    <>
++      <FogoDaNave tamanho={quadro === 2 ? NAVE_FOGO.grande : NAVE_FOGO.pequeno} />
++      <CorpoDaNave />
++    </>
++  )
++}
++
++/* ── sheet-vs-sprite ──────────────────────────────────────────────────────────────────────────── */
++
++/**
++ * A folha de 64 × 32: a nave do quadro 1 (fogo pequeno) e a do quadro 2 (fogo grande).
++ * ⚠️ Exportada para a folha de quadros do Meu Jeito (`scene-jeito-folha-quadros.tsx`, 29/11/2026),
++ * que mostra o MESMO desenho no jogo: lá, `fundo={false}` tira o papel (a imagem no jogo é
++ * transparente fora da nave).
++ */
++export function FolhaDaNave({ fundo = true }: { fundo?: boolean } = {}) {
++  return (
++    <>
++      {fundo && (
++        <rect
++          className="fill-scene-card"
++          width={FOLHA_DA_NAVE.largura}
++          height={FOLHA_DA_NAVE.altura}
++        />
++      )}
++      <NaveDoQuadro quadro={1} />
++      <g transform={`translate(${FOLHA_DA_NAVE.quadro} 0)`}>
++        <NaveDoQuadro quadro={2} />
++      </g>
++    </>
++  )
++}
 diff --git a/packages/member-shell/src/components/scene-frame.tsx b/packages/member-shell/src/components/scene-frame.tsx
 index 107837466..d88beb191 100644
 --- a/packages/member-shell/src/components/scene-frame.tsx
@@ -104206,6 +104569,54 @@ index 107837466..d88beb191 100644
    const tempoContinuo = relogio && sceneHasContinuousTimeControl(scene)
    const tempoDoPasso = sceneStepSeconds(scene)
    const nomeDoPasso = sceneStepLabel(scene)
+diff --git a/packages/member-shell/src/components/scene-jeito-folha-quadros.tsx b/packages/member-shell/src/components/scene-jeito-folha-quadros.tsx
+index e5920c409..85c9afe11 100644
+--- a/packages/member-shell/src/components/scene-jeito-folha-quadros.tsx
++++ b/packages/member-shell/src/components/scene-jeito-folha-quadros.tsx
+@@ -20,7 +20,7 @@ import {
+ import { useEffect, useState } from 'react'
+ import { SceneButton } from './exploration-stage'
+ import { FundoDoCenario } from './scene-arte'
+-import { FolhaDaNave } from './scene-atelie-stages'
++import { FolhaDaNave } from './scene-folha-da-nave'
+ import { Escolha } from './scene-bench'
+ import { type Palco, SceneCanvas, Texto } from './scene-canvas'
+ import { useSceneCenario } from './scene-cenario-context'
+@@ -36,7 +36,7 @@ import { ActorFigure } from './scene-figures'
+  * do herói), a imagem simples espremida ou o quadro da folha esticado no tamanho da nave, como o
+  * Estúdio desenha. A caixa de colisão (75%) aparece por cima quando a criança a mostra.
+  *
+- * ⚠️ O desenho é o MESMO do ateliê (`FolhaDaNave` do `scene-atelie-stages.tsx`): é a nave que a
++ * ⚠️ O desenho é o MESMO do ateliê (`FolhaDaNave` do `scene-folha-da-nave.tsx`): é a nave que a
+  * criança fez nas Aulas 2 e 3, e não uma figura do elenco. Só a nave de ANTES é o herói do elenco.
+  * ⚠️ A animação troca os quadros no palco (um intervalo no navegador): o motor só guarda a chave e a
+  * velocidade, e no servidor (e no `renderToStaticMarkup`) o quadro na tela é o primeiro.
+diff --git a/packages/member-shell/src/components/scene-jeito-pixel-grade.tsx b/packages/member-shell/src/components/scene-jeito-pixel-grade.tsx
+index fb251570b..158fdf5c2 100644
+--- a/packages/member-shell/src/components/scene-jeito-pixel-grade.tsx
++++ b/packages/member-shell/src/components/scene-jeito-pixel-grade.tsx
+@@ -15,7 +15,7 @@ import {
+ } from '@sistemazero/core/learning/scene'
+ import { SceneButton } from './exploration-stage'
+ import { FundoDoCenario } from './scene-arte'
+-import { FolhaDaNave } from './scene-atelie-stages'
++import { FolhaDaNave } from './scene-folha-da-nave'
+ import { SceneCanvas, Texto, usePalco } from './scene-canvas'
+ import { useSceneCenario } from './scene-cenario-context'
+ import { useQuebra } from './scene-jeito-partida'
+diff --git a/packages/member-shell/src/components/scene-jeito-quadros.tsx b/packages/member-shell/src/components/scene-jeito-quadros.tsx
+index 9ebc053c0..830ddc7a3 100644
+--- a/packages/member-shell/src/components/scene-jeito-quadros.tsx
++++ b/packages/member-shell/src/components/scene-jeito-quadros.tsx
+@@ -15,7 +15,7 @@ import {
+ import { useEffect, useState } from 'react'
+ import { SceneButton } from './exploration-stage'
+ import { FundoDoCenario } from './scene-arte'
+-import { FolhaDaNave } from './scene-atelie-stages'
++import { FolhaDaNave } from './scene-folha-da-nave'
+ import { Escolha } from './scene-bench'
+ import { SceneCanvas, Texto } from './scene-canvas'
+ import { useSceneCenario } from './scene-cenario-context'
 diff --git a/packages/member-shell/src/components/scene-lesson-controls.tsx b/packages/member-shell/src/components/scene-lesson-controls.tsx
 index 1adfaa65e..ac68c1717 100644
 --- a/packages/member-shell/src/components/scene-lesson-controls.tsx
@@ -110382,7 +110793,7 @@ index a0a4cd4cd..000000000
 -  )
 -}
 diff --git a/packages/member-shell/src/components/use-scene-clock.ts b/packages/member-shell/src/components/use-scene-clock.ts
-index fbd3ae0ea..cdddd95c6 100644
+index fbd3ae0ea..14042a7cd 100644
 --- a/packages/member-shell/src/components/use-scene-clock.ts
 +++ b/packages/member-shell/src/components/use-scene-clock.ts
 @@ -1,6 +1,5 @@
@@ -110392,14 +110803,7 @@ index fbd3ae0ea..cdddd95c6 100644
  import { useEffect, useLayoutEffect, useRef } from 'react'
  
  /**
-@@ -17,19 +16,12 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
- export function useSceneClock({
-   ativo,
-   limiar,
--  exato = false,
-   lento,
-   onTick,
- }: {
+@@ -24,11 +23,7 @@ export function useSceneClock({
    ativo: boolean
    /** Quantos segundos juntar antes de mandar um tique (0,04 normal; 0,2 com menos movimento). */
    limiar: number
@@ -110408,34 +110812,20 @@ index fbd3ae0ea..cdddd95c6 100644
 -   * movimento). ⚠️ Sem isso, o tempo medido passa do limiar por até um quadro do navegador, e numa
 -   * fatia do tamanho de UM quadro da animação duas trocas caíam juntas de vez em quando.
 -   */
--  exato?: boolean
++  /** Passo fixo, usado pela câmera lenta do Farol, conservando a sobra até o próximo quadro. */
+   exato?: boolean
    /** "🐢 Mais devagar": o tempo da cena anda pela metade. */
    lento: boolean
-   onTick: (segundos: number) => boolean
-@@ -56,18 +48,16 @@ export function useSceneClock({
-       }
-       if (last !== null) elapsed += Math.min((now - last) / 1000, 0.1) * (lento ? 0.5 : 1)
+@@ -58,8 +53,6 @@ export function useSceneClock({
        last = now
--      if (elapsed >= limiar - (exato ? 1e-6 : 0)) {
--        const continuar = tique.current(exato ? limiar : elapsed)
+       if (elapsed >= limiar - (exato ? 1e-6 : 0)) {
+         const continuar = tique.current(exato ? limiar : elapsed)
 -        // ⚠️ Com `exato`, a sobra fica para a próxima fatia, com teto de UMA fatia: uma aba lenta
 -        // não despeja várias trocas de uma vez.
--        elapsed = exato ? Math.min(Math.max(0, elapsed - limiar), limiar) : 0
-+      if (elapsed >= limiar) {
-+        const continuar = tique.current(elapsed)
-+        elapsed = 0
+         elapsed = exato ? Math.min(Math.max(0, elapsed - limiar), limiar) : 0
          if (!continuar) return
        }
-       frame = requestAnimationFrame(tick)
-     }
-     frame = requestAnimationFrame(tick)
-     return () => cancelAnimationFrame(frame)
--  }, [ativo, limiar, exato, lento])
-+  }, [ativo, limiar, lento])
- }
- 
- /**
-@@ -84,44 +74,6 @@ export function limiarDoRelogio(menosMovimento: boolean): number {
+@@ -84,44 +77,6 @@ export function limiarDoRelogio(menosMovimento: boolean): number {
    return menosMovimento ? 0.2 : 0.04
  }
  
@@ -111313,7 +111703,7 @@ index b2ba85051..e9e5493ff 100644
  const nada = () => {}
  const ilha = () => {
 diff --git a/packages/member-shell/tests/scene-figures.test.tsx b/packages/member-shell/tests/scene-figures.test.tsx
-index 4c14ab2c4..a1e79d1ca 100644
+index 4c14ab2c4..edb941161 100644
 --- a/packages/member-shell/tests/scene-figures.test.tsx
 +++ b/packages/member-shell/tests/scene-figures.test.tsx
 @@ -228,11 +228,6 @@ function conferir(
@@ -111328,8 +111718,32 @@ index 4c14ab2c4..a1e79d1ca 100644
      if (scene === 'fixed-vs-read') {
        const start: SceneStart = { scene }
        const initial = openScene(start)
+@@ -273,7 +268,7 @@ describe('o desenho veste o elenco', () => {
+     // de arma (28/11/2026), a nave e o chefão ou a pedra. A folha de quadros do Meu Jeito
+     // (29/11/2026) desenha a nave de antes (o herói); a nave nova é o desenho da criança.
+     // A aparência e a regra (Aula 1) e a versão publicada (Aula 8) desenham a nave e a pedra.
+-    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(47)
++    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(33)
+   })
+ 
+   test('⚠️⚠️ a tabela SCENE_ROLES é EXATAMENTE o que cada palco desenha', () => {
+@@ -318,12 +313,11 @@ describe('o desenho veste o elenco', () => {
+         falhas.push(`${arquivo} ${f}`)
+     }
+     expect(falhas).toEqual([])
+-    // A produção conserva os manifestos atuais, inclusive as cenas antigas de Meu Jeito.
+-    // As cenas novas ficam disponíveis sem publicar a reescrita do curso.
++    // Os manifestos de Meu Jeito usam as oito cenas novas no cenário da nave.
+     const mundos = new Set(
+       USOS.map((u) => sceneCenario(u.activity.cast, u.activity.scene, u.activity.cenario)),
+     )
+-    expect([...mundos].sort()).toEqual(['corre-dino', 'meu-jeito', 'nave'])
++    expect([...mundos].sort()).toEqual(['corre-dino', 'nave'])
+   })
+ })
+ 
 diff --git a/packages/member-shell/tests/scene-identity.test.ts b/packages/member-shell/tests/scene-identity.test.ts
-index 83d9615fb..9dedc2c27 100644
+index 83d9615fb..267ffb1c0 100644
 --- a/packages/member-shell/tests/scene-identity.test.ts
 +++ b/packages/member-shell/tests/scene-identity.test.ts
 @@ -30,8 +30,14 @@ const PALCOS = [
@@ -111395,6 +111809,18 @@ index 83d9615fb..9dedc2c27 100644
  ] as const
  
  /**
+@@ -104,7 +94,10 @@ describe('cromo é do app, mundo é da cena', () => {
+     // (moldura única, `Texto` do palco, tokens do cromo), em silêncio.
+     const pasta = readdirSync(join(import.meta.dir, '../src/components'))
+     const palcos = pasta.filter(
+-      (f) => /^scene-.+-stages?\.tsx$/.test(f) || f === 'scene-stages.tsx',
++      (f) =>
++        /^scene-.+-stages?\.tsx$/.test(f) ||
++        f === 'scene-stages.tsx' ||
++        (f.startsWith('scene-jeito-') && fonte(f).includes('<SceneCanvas')),
+     )
+     const palcosListados: readonly string[] = PALCOS
+     expect(palcosListados.filter((f) => f !== 'experience-scene.tsx').sort()).toEqual(palcos.sort())
 diff --git a/packages/member-shell/tests/scene-letra-celular.test.tsx b/packages/member-shell/tests/scene-letra-celular.test.tsx
 index b073c1f7f..2bcf57cca 100644
 --- a/packages/member-shell/tests/scene-letra-celular.test.tsx
@@ -113865,8 +114291,25 @@ index e4cbd01c8..45c4a71ba 100644
      })
 -})
 +  })
+diff --git a/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts b/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts
+index d1eb09c70..58cd93c4c 100644
+--- a/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts
++++ b/packages/members/tests/unit/learning-dto-acoes-das-cenas.test.ts
+@@ -69,12 +69,7 @@ function acoesConhecidas(): Map<SceneId, SceneAction[]> {
+     { type: 'command-target', subject: 'shot', target: 'group' },
+     { type: 'shield', frames: 15 },
+     { type: 'step-value', value: -5 },
+-    { type: 'name-field', name: 'nave' },
+-    { type: 'nudge', piece: 'crater', amount: 4 },
+-    { type: 'birth-every', frames: 20 },
+     { type: 'export-file' },
+-    { type: 'publish' },
+-    { type: 'skin', theme: 'sea' },
+     { type: 'touch-hiding-place', id: 0 },
+     { type: 'touch-hiding-place', id: 1 },
+     { type: 'other-hiding-place' },
 diff --git a/packages/members/tests/unit/learning-dto-conformance.test.ts b/packages/members/tests/unit/learning-dto-conformance.test.ts
-index ad810a12a..dd97ac9a9 100644
+index ad810a12a..8c571f77d 100644
 --- a/packages/members/tests/unit/learning-dto-conformance.test.ts
 +++ b/packages/members/tests/unit/learning-dto-conformance.test.ts
 @@ -63,16 +63,8 @@ const validos: Array<[string, InteractiveBlock]> = [
@@ -113938,12 +114381,14 @@ index ad810a12a..dd97ac9a9 100644
        },
      },
    ],
-@@ -384,7 +368,7 @@ const invalidos: Array<[string, unknown]> = [
+@@ -357,8 +341,8 @@ const invalidos: Array<[string, unknown]> = [
+       ...base,
        activity: {
          type: 'experimentation',
-         scene: 'world',
--        setup: { actions: [{ type: 'impulse', force: 9 }] },
-+        setup: { actions: [{ type: 'impulse', force: 2 }] },
+-        scene: 'shading',
+-        setup: { actions: [{ type: 'shade', on: true }], goals: ['meta-inexistente'] },
++        scene: 'hitbox',
++        setup: { actions: [{ type: 'move', distance: 100 }], goals: ['meta-inexistente'] },
        },
      },
    ],

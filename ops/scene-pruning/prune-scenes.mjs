@@ -358,8 +358,10 @@ for (const path of files) {
 // component used by the three current Jeito scenes, and the persisted copy scene, survive.
 for (const [path, entries] of [
   ['packages/member-shell/src/components/scene-atelie-stages.tsx', ['FolhaDaNave']],
+  ['packages/member-shell/src/components/scene-folha-da-nave.tsx', ['FolhaDaNave']],
   ['packages/member-shell/src/components/scene-copies.tsx', ['CopyVsOriginalStage', 'CopyVsOriginalControls']],
 ]) {
+  if (!existsSync(join(root, path))) continue
   const source = readFileSync(join(root, path), 'utf8')
   const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   const declarations = new Map()
