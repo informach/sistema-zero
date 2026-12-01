@@ -173,3 +173,33 @@ encerramento infantil e prazo durante INSERT. O cenário de vídeo legado passou
 1/9; regressão de progresso/HTTP passou17/28. Revisão independente sem achados.
 Essas provas não substituem remoção física adultaV2, decisão de licença, critérios
 da aula, relatórios por curso, integração de consumidores ou fechamentoP1-02.
+
+
+## Quizzes e recibos de tentativa
+
+LearningQuizAttemptRepository recebe contexto atual, aula, bloco, revisão, nonce,
+respostas e nota/política calculadas pela aplicação a partir do conteúdo do
+servidor. A futura rota não pode aceitar nota, aprovação ou cooldown enviados
+pela criança. A persistência deriva sujeito, origem, curso e timestamp; valida
+bloco da aula, tipo/revisão/arquivamento, binding e lifecycle. Continua preparada
+sem DI; não há migração nova nem integração do nonce ao player neste bloco.
+
+O replay exige a mesma tentativa e evidência, incluindo sujeito, aula, bloco,
+revisão, respostas e nota. Repetir a solicitação após perder a resposta não cria
+segunda reprovação nem esbarra no cooldown da própria tentativa. Reutilizar o
+nonce para outro conteúdo, sujeito ou aula produz conflito. Nova tentativa
+continua sujeita ao intervalo; aprovação anterior conserva o gate já liberado.
+O resumo vem da mesma transação, limitado à aula e sem definição/gabarito.
+
+quiz-attempt-store compartilha o SQL anterior de cooldown, histórico e resumo.
+Uma colisão no ID da evidência era ignorada e podia confirmar tentativa sem sua
+evidência: a prova negativa reproduziu RED0/1. Agora a colisão causa conflito e
+rollback completo, inclusive no adapter legado. O guard de prazo também desfaz
+tentativa/evidência/binding/materialização se vencer durante o INSERT.
+
+SQL45/200 passou; regressão de quiz unitária e HTTP93/376 também. Cobertura inclui
+nonce, solicitações simultâneas, troca de autorizador, cerca do criador, namespace
+adulto/infantil de UUID igual, catálogo alterado, fatos sem binding, encerramento
+infantil, revisão e rollback. Revisão independente sem novos achados. A integração
+com correção, entrega de XP, player e licença ainda precisa ser concluída; não é
+fechamento da P1-02 nem resolução do021001 no action-check local.

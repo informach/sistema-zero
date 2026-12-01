@@ -163,6 +163,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "learning_quiz_attempts_by_subject_prepared",
+          "sql": "45pass/0fail/200asserts",
+          "legacyAndHttpRegression": "93pass/0fail/376asserts",
+          "collisionProof": "RED0pass/1fail when evidence conflict was silently skipped; GREEN in final SQL suite",
+          "review": "Independent read-only review clean; no empty round022.",
+          "scope": "Explicit context, lesson/block/revision and stable attempt nonce. Current Auth provenance/course/clock; lesson-scoped summaries and terminal/deadline checks. Replay correlates persisted attempt and evidence without duplicating a failed attempt or bypassing cooldown. Shared legacy SQL now rejects evidence-ID collisions atomically. Grade and retry policy remain server application responsibilities. No DI/migration/public nonce UI;021001 and P1-02 remain open."
+        },
+        {
           "kind": "learning_lesson_state_by_subject_prepared",
           "sql": "36pass/0fail/156asserts",
           "legacyVideoSql": "1pass/0fail/9asserts",

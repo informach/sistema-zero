@@ -1,6 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
 
+## P1-02: quizzes por sujeito (01/12/2026, preparados)
+
+LearningQuizAttemptRepository exige contexto+aula/bloco/revisão, grade e retry
+calculados pela aplicação. Deriva curso/origem/horário no TX qualificado; SEM DI.
+Nonce estável é correlacionado a tentativa+evidência/respostas/nota/revisão; replay
+não duplica reprovação nem consome cooldown. Resumo por aula sob o mesmo snapshot,
+sem gabarito na porta. quiz-attempt-store compartilha SQL com legado: conflito de
+ID da evidência agora recusa e desfaz tentativa, em vez de ignorar inconsistência.
+RED0/1 reproduzido; SQL45/200 e quizunit/HTTP93/376 verdes, revisão independente
+limpa. SemDDL. Não aceitar grade/política da criança em futura rota. Nonce ainda
+não ligado ao player; reportings/cutover/021001 e restanteP102 abertos.
+
+
 ## P1-02: conclusão e retomada por sujeito (01/12/2026, preparadas)
 
 LearningLessonStateRepository exige contexto+aula, sem DI. O helper entrega o

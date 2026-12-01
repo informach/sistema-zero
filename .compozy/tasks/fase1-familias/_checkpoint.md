@@ -3,6 +3,22 @@
 ## Diretriz atual: execução sequencial
 
 
+**P1-02 ativa. Quizzes por sujeito preparados, sem DI.** Porta exige contexto,
+aula/bloco/revisão e nonce; aplicação calcula nota/cooldown no servidor. SQL
+comum preserva histórico/resumo; colisão de receipt agora409 e rollback integral,
+RED0/1→GREEN. Replay correlaciona tentativa+evidência+payload e não consome novo
+cooldown. SQL45/200, quizunit/HTTP93/376; revisão independente limpa, sem022.
+Nenhuma migração. Publicar apenas delta quiz+docs/testSQL; preferências/Gateway
+locais continuam FORA,021001 aberto. Próximo: entregas/rascunhos/certificado e
+integração leituras/escritas do pipeline sob mesma proveniência e janela. Não
+fechar P1-02. Nonce está na porta, ainda não integrado ao player/cliente.
+
+84d1a86fd publicado; SQL7/SSH GitHub aprovados, tipos46572523638 ativos na
+última consulta. Tipos98 todos aprovados46570533774. Globala752 continuaativo;
+84global46572523728pending,98global substituído automaticamente(cancelled).
+Sem cancelamento manual/rollout novo confirmado.01 é única etapa fechada.
+
+
 **P1-02 continua ativa. Conclusão/retomada por sujeito preparadas, sem DI.**
 LearningLessonStateRepository exige contexto+aula, deriva curso travado e usa
 binding188, lifecycle e prazo até pósSQL. Retry concorrente preserva primeira
