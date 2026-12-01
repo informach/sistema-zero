@@ -2626,7 +2626,7 @@ index 8db9b0381..75780aef8 100644
    })
  
 diff --git a/packages/core/src/learning/scene/clock.test.ts b/packages/core/src/learning/scene/clock.test.ts
-index dc9d856c0..4a8242797 100644
+index dc9d856c0..d72f4140d 100644
 --- a/packages/core/src/learning/scene/clock.test.ts
 +++ b/packages/core/src/learning/scene/clock.test.ts
 @@ -47,7 +47,6 @@ const ligar = (port: string, enabled = true) => ({ type: 'connect', port, enable
@@ -2852,7 +2852,7 @@ index dc9d856c0..4a8242797 100644
  }
  
  describe('⭐⭐ o passo avança QUADROS INTEIROS da cena', () => {
-@@ -482,9 +346,8 @@ describe('⭐⭐ o passo avança QUADROS INTEIROS da cena', () => {
+@@ -482,17 +346,14 @@ describe('⭐⭐ o passo avança QUADROS INTEIROS da cena', () => {
      const quadro = SCENE_IDS.filter((s) => sceneStepLabel(s) === 'Avançar 1 quadro')
      // ⚠️ Mudou de propósito (05/10/2026): a `lighthouse-walk` é sobre o quadro do jogo do Farol.
      expect(quadro.sort()).toEqual([
@@ -2863,16 +2863,15 @@ index dc9d856c0..4a8242797 100644
        'lighthouse-walk',
        'spawn',
        'velocity',
-@@ -492,7 +355,7 @@ describe('⭐⭐ o passo avança QUADROS INTEIROS da cena', () => {
+     ])
      expect(sceneStepLabel('once-vs-always')).toBeNull()
      expect(sceneStepSeconds('once-vs-always')).toBe(1 / SCENE_FRAME_RATE['once-vs-always'])
-     // As que chamam de quadro o DESENHO, ou os quadros de outro computador, não podem dizer isso.
+-    // As que chamam de quadro o DESENHO, ou os quadros de outro computador, não podem dizer isso.
 -    for (const s of ['frames', 'delta-time'] as const) expect(sceneStepLabel(s)).toBe('Um passo')
-+    for (const s of [] as const) expect(sceneStepLabel(s)).toBe('Um passo')
      // Sem relógio, sem botão.
      for (const s of SCENE_IDS) {
        expect(sceneStepLabel(s) === null, s).toBe(
-@@ -507,9 +370,7 @@ describe('⭐⭐ o passo avança QUADROS INTEIROS da cena', () => {
+@@ -507,9 +368,7 @@ describe('⭐⭐ o passo avança QUADROS INTEIROS da cena', () => {
      expect(quadrosPorPasso('gravity')).toBe(6)
      // ⚠️ Mudou de propósito (lote 5): a `random` saiu da tabela; a `restart` anda 4 por passo.
      expect(quadrosPorPasso('restart')).toBe(4)
@@ -2882,7 +2881,7 @@ index dc9d856c0..4a8242797 100644
      expect(sceneStepSeconds('score')).toBe(1)
      expect(sceneStepSeconds('draw-loop')).toBe(0.25)
      expect(sceneStepSeconds('spawn')).toBe(1 / 30)
-@@ -548,7 +409,6 @@ describe('⚠️⚠️ nas cenas de quadro LONGO o gesto recomeça o quadro (rev
+@@ -548,7 +407,6 @@ describe('⚠️⚠️ nas cenas de quadro LONGO o gesto recomeça o quadro (rev
    test('a régua: só as de 1 ou 2 quadros por segundo', () => {
      // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): a `diagonal` saiu do relógio.
      expect(SCENE_IDS.filter(sceneLongFrame).sort()).toEqual([
@@ -2890,7 +2889,7 @@ index dc9d856c0..4a8242797 100644
        'lives',
        // ⚠️ Mudou de propósito (lote 5 do Raio-X): a `pool` subiu para 10 por segundo (o cacto anda).
        'score',
-@@ -641,38 +501,9 @@ describe('⚠️⚠️ nas cenas de quadro LONGO o gesto recomeça o quadro (rev
+@@ -641,38 +499,9 @@ describe('⚠️⚠️ nas cenas de quadro LONGO o gesto recomeça o quadro (rev
        s = stepExperiment(cena, s, { type: 'advance', seconds: 0.04 }).session
      expect(s.state.evidence.discoveries).toContain('score-playing')
    })
@@ -2929,7 +2928,7 @@ index dc9d856c0..4a8242797 100644
    test('⚠️⚠️ o comando da criança pede no máximo 1 s e 30 quadros: um segmento roda no máximo 3.000 quadros', () => {
      let pior = 0
      for (const scene of Object.keys(SCENE_FRAME_RATE) as CenaComRelogio[]) {
-@@ -739,16 +570,6 @@ describe('⚠️⚠️ a meta que fala de TEMPO continua pedindo o tempo visto',
+@@ -739,16 +568,6 @@ describe('⚠️⚠️ a meta que fala de TEMPO continua pedindo o tempo visto',
      expect(segurar('score', guardado, 1).evidence.discoveries).toContain('score-start')
    })
  
@@ -2946,7 +2945,7 @@ index dc9d856c0..4a8242797 100644
    test('spawn: a parede só com um segundo inteiro de relógio (30 cactos), e nunca com 0,2 s', () => {
      expect(segurar('spawn', openScene(start('spawn')), 0.2).evidence.discoveries).not.toContain(
        'every-frame',
-@@ -757,34 +578,6 @@ describe('⚠️⚠️ a meta que fala de TEMPO continua pedindo o tempo visto',
+@@ -757,34 +576,6 @@ describe('⚠️⚠️ a meta que fala de TEMPO continua pedindo o tempo visto',
      expect(parede.crowd.born).toBe(30)
      expect(parede.evidence.discoveries).toContain('every-frame')
    })
@@ -4749,27 +4748,9 @@ index c76b83eca..76205a05e 100644
  
  /**
 diff --git a/packages/core/src/learning/scene/evaluate.ts b/packages/core/src/learning/scene/evaluate.ts
-index a41843364..5a76368c5 100644
+index a41843364..163bd42c6 100644
 --- a/packages/core/src/learning/scene/evaluate.ts
 +++ b/packages/core/src/learning/scene/evaluate.ts
-@@ -243,7 +243,7 @@ function degrau(
-   if (scene === 'hitbox' && !d.includes('contact') && sceneAreaPercent(state.contact.width) < 100)
-     return t(
-       'Aumente o Tamanho da área do Dino e aproxime o cacto de novo, um toque de cada vez.',
--      ['contact'],
-+      [],
-     )
-   if (
-     scene === 'acceleration' &&
-@@ -285,7 +285,7 @@ function degrau(
-         t('Deixe o cacto onde bateu. Mude só o Tamanho da área do Dino e compare.', [
-           'area-contrast',
-         ])
--      : t('Aproxime o cacto devagar. Observe a borda da área do Dino.', ['contact'])
-+      : t('Aproxime o cacto devagar. Observe a borda da área do Dino.', [])
-   // ⚠️ Nas cenas de mais de uma missão, a escada fala da missão que FALTA (lote 5 do Raio-X): na
-   // `layers` depois de o Dino aparecer a pista 3 continuava mandando levar o Dino para o fim.
-   // ⚠️⚠️ Com `pilha: 'camadas'` os textos são os do painel Camadas do Pinta (full review de
 @@ -326,66 +326,13 @@ function degrau(
     * - `entity-state`: a escada não falava de `shared` nem de `own`, e com o estado no jogo as metas de
     *   "cada torre" não caem (mudar uma muda as três).
@@ -8283,7 +8264,7 @@ index 20533a91c..681b69e71 100644
  
    class Gravador extends Maos {
 diff --git a/packages/core/src/learning/scene/pistas.ts b/packages/core/src/learning/scene/pistas.ts
-index ce5fa8117..977eb1787 100644
+index ce5fa8117..2f7c3a5c6 100644
 --- a/packages/core/src/learning/scene/pistas.ts
 +++ b/packages/core/src/learning/scene/pistas.ts
 @@ -36,21 +36,14 @@ export const PISTA_DA_META: Record<SceneId, readonly [PistaMeta, PistaMeta, Pist
@@ -8311,15 +8292,6 @@ index ce5fa8117..977eb1787 100644
    world: [['hidden', 'visible'], { algumaDe: ['hidden', 'visible'] }, ['hidden', 'visible']],
    layers: [['front'], ['front'], ['front']],
    gravity: [['floating'], ['landed'], ['floating', 'landed']],
-@@ -101,7 +94,7 @@ export const PISTA_DA_META: Record<SceneId, readonly [PistaMeta, PistaMeta, Pist
-     ['clean-track'],
-     ['screen-only', 'clean-track', 'back-to-menu'],
-   ],
--  hitbox: [['contact'], ['area-contrast'], ['too-small']],
-+  hitbox: [[], ['area-contrast'], ['too-small']],
-   score: [
-     ['score-runaway', 'score-idle-wrong'],
-     ['score-start', 'score-waiting', 'score-playing', 'score-end', 'score-kept'],
 @@ -119,38 +112,13 @@ export const PISTA_DA_META: Record<SceneId, readonly [PistaMeta, PistaMeta, Pist
    random: [['positions'], ['positions', 'velocities'], ['repeat', 'velocities']],
    acceleration: [['old-speed'], ['base-limit'], ['variation-limit']],
@@ -23650,3 +23622,33 @@ index 8d7b49e1f..f655987f6 100644
            t.Literal('moedas-poucas'),
            t.Literal('moedas-igual'),
            t.Literal('moedas-volta'),
+diff --git a/packages/members/tests/integration/jardim-missao-import.test.ts b/packages/members/tests/integration/jardim-missao-import.test.ts
+index 570d49418..4af1162cf 100644
+--- a/packages/members/tests/integration/jardim-missao-import.test.ts
++++ b/packages/members/tests/integration/jardim-missao-import.test.ts
+@@ -53,7 +53,10 @@ for (const audience of ['kids', 'adult'] as const)
+         else expect(ids).toEqual(firstIds)
+         expect(JSON.stringify(draft)).toContain('collectionMemory')
+         expect(JSON.stringify(draft)).toContain('changedGamePosition')
+-        if (n === 2) expect(JSON.stringify(draft)).toContain('jardim-height')
++        if (n === 2) {
++          expect(JSON.stringify(draft)).toContain('jardim-acolhedor')
++          expect(JSON.stringify(draft)).toContain('project-play')
++        }
+         expect(env.courses.lessons.find((l) => l.id === lessonId)?.slug).toBe(`aula-${n}`)
+       }
+     })
+diff --git a/packages/members/tests/unit/quiz.test.ts b/packages/members/tests/unit/quiz.test.ts
+index 7704dd896..4f7203dd8 100644
+--- a/packages/members/tests/unit/quiz.test.ts
++++ b/packages/members/tests/unit/quiz.test.ts
+@@ -174,9 +174,6 @@ test.each([
+   'island-position',
+   'island-height',
+   'island-retest',
+-  'jardim-memory',
+-  'jardim-view',
+-  'jardim-height',
+   'moedas-poucas',
+   'moedas-igual',
+   'moedas-volta',

@@ -12,6 +12,30 @@ const kept = new Set([...policy.manifestScenes, 'copy-vs-original', 'lives'])
 const quiz = new Set(policy.removedQuizScenes)
 const report = []
 const files = []
+// Derive action retirement from the canonical validator after scene branches were removed.
+// A group is dead only when every possible return is false, with no other terminal statement.
+const actionSource = readFileSync(join(root, 'packages/core/src/learning/scene/actions.ts'), 'utf8')
+const actionTree = ts.createSourceFile('actions.ts', actionSource, ts.ScriptTarget.Latest, true)
+const retiredActionTypes = new Set()
+function falseOnly(node) {
+  if (ts.isReturnStatement(node)) return node.expression?.kind === ts.SyntaxKind.FalseKeyword
+  if (ts.isBlock(node)) return node.statements.length > 0 && node.statements.every(falseOnly)
+  if (ts.isIfStatement(node)) return falseOnly(node.thenStatement) && (!node.elseStatement || falseOnly(node.elseStatement))
+  return false
+}
+const validator = actionTree.statements.find(n => ts.isFunctionDeclaration(n) && n.name?.text === 'isSceneAction')
+const actionSwitch = validator?.body?.statements.find(ts.isSwitchStatement)
+if (!actionSwitch) throw Error('Canonical action validator switch missing')
+let pendingActionTypes = []
+for (const clause of actionSwitch.caseBlock.clauses) {
+  if (!ts.isCaseClause(clause) || !ts.isStringLiteral(clause.expression)) { pendingActionTypes = []; continue }
+  pendingActionTypes.push(clause.expression.text)
+  if (!clause.statements.length) continue
+  if (clause.statements.every(falseOnly) && ts.isReturnStatement(clause.statements.at(-1))) for (const type of pendingActionTypes) retiredActionTypes.add(type)
+  pendingActionTypes = []
+}
+if (/const ANIMATIONS: readonly SceneId\[\] = \[\]/.test(actionSource)) retiredActionTypes.add('frame')
+report.push({ retiredActionTypes: [...retiredActionTypes] })
 function scan(dir) {
   for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
     const path = dir + '/' + entry.name
@@ -40,6 +64,7 @@ for (const path of files) {
   const edits = []
   const sceneVariables = new Set(['scene'])
   const sceneName = n => ts.isIdentifier(n) && sceneVariables.has(n.text) || ts.isPropertyAccessExpression(n) && n.name.text === 'scene'
+  const actionType = n => ts.isPropertyAccessExpression(n) && n.name.text === 'type' && ts.isIdentifier(n.expression) && ['action', 'value', 'acao'].includes(n.expression.text)
   const string = n => n && (ts.isAsExpression(n) || ts.isParenthesizedExpression(n)) ? string(n.expression) : n && ts.isStringLiteral(n) ? n.text : undefined
   const text = n => n.getText(tree)
   const sceneTypeNames = new Set(['SceneId', 'SCENE_FRAME_RATE'])
@@ -86,7 +111,8 @@ for (const path of files) {
       const op = n.operatorToken.kind
       if ([ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken].includes(op)) {
         const id = sceneName(n.left) ? string(n.right) : sceneName(n.right) ? string(n.left) : undefined
-        if (retired.has(id)) {
+        const retiredAction = actionType(n.left) ? string(n.right) : actionType(n.right) ? string(n.left) : undefined
+        if (retired.has(id) || retiredActionTypes.has(retiredAction)) {
           const value = op === ts.SyntaxKind.ExclamationEqualsEqualsToken || op === ts.SyntaxKind.ExclamationEqualsToken
           return { code: String(value), value, changed: true }
         }
@@ -159,6 +185,21 @@ for (const path of files) {
       for (const clause of n.caseBlock.clauses)
         if (ts.isCaseClause(clause) && retired.has(string(clause.expression))) edit(clause, '', 'scene-switch-case')
     }
+    if (ts.isSwitchStatement(n) && actionType(n.expression)) {
+      for (const clause of n.caseBlock.clauses)
+        if (ts.isCaseClause(clause) && retiredActionTypes.has(string(clause.expression))) edit(clause, '', 'retired-action-handler')
+    }
+    if (ts.isTypeAliasDeclaration(n) && n.name.text === 'SceneAction' && ts.isUnionTypeNode(n.type)) {
+      for (const member of n.type.types) {
+        if (!ts.isTypeLiteralNode(member)) continue
+        const discriminant = member.members.find(m => ts.isPropertySignature(m) && text(m.name) === 'type')
+        if (!discriminant?.type || !ts.isLiteralTypeNode(discriminant.type) || !retiredActionTypes.has(string(discriminant.type.literal))) continue
+        let start = member.getStart(tree)
+        while (/\s/.test(source[start - 1] ?? '')) start--
+        if (source[start - 1] !== '|') throw Error('Unexpected action union boundary')
+        edits.push({ start: start - 1, end: member.end, replacement: '', kind: 'retired-action-type' })
+      }
+    }
     if (ts.isObjectLiteralExpression(n)) {
       let parent = n.parent
       let typedSceneMap = false
@@ -167,10 +208,16 @@ for (const path of files) {
         parent = parent.parent
       }
       typedSceneMap ||= ts.isVariableDeclaration(parent) && sceneType(parent.type)
-      if (typedSceneMap) {
+      let actionMap = false, actionParent = n.parent
+      while (ts.isParenthesizedExpression(actionParent) || ts.isAsExpression(actionParent) || ts.isSatisfiesExpression(actionParent)) {
+        if (actionParent.type && /SceneAction\[['"]type['"]\]/.test(text(actionParent.type))) actionMap = true
+        actionParent = actionParent.parent
+      }
+      actionMap ||= ts.isVariableDeclaration(actionParent) && actionParent.type && /SceneAction\[['"]type['"]\]/.test(text(actionParent.type))
+      if (typedSceneMap || actionMap) {
         for (const prop of n.properties) {
           const id = prop.name && (ts.isStringLiteral(prop.name) || ts.isIdentifier(prop.name)) ? prop.name.text : undefined
-          if (retired.has(id)) {
+          if (typedSceneMap && retired.has(id) || actionMap && retiredActionTypes.has(id)) {
             let end = prop.end
             while (source[end] === ' ' || source[end] === '\r' || source[end] === '\n') end++
             if (source[end] === ',') end++
@@ -193,6 +240,17 @@ for (const path of files) {
         parent = parent.parent
       }
       typedScenes ||= ts.isVariableDeclaration(parent) && parent.type && /\bSceneId\b/.test(text(parent.type))
+      if (path.endsWith('/scene-action-editor.tsx')) for (const element of n.elements) {
+        if (!ts.isObjectLiteralExpression(element)) continue
+        const value = element.properties.find(p => ts.isPropertyAssignment(p) && text(p.name) === 'value')
+        if (!value || !ts.isObjectLiteralExpression(value.initializer)) continue
+        const type = value.initializer.properties.find(p => ts.isPropertyAssignment(p) && text(p.name) === 'type')
+        if (!type || !retiredActionTypes.has(string(type.initializer))) continue
+        let end = element.end
+        while (/\s/.test(source[end] ?? '')) end++
+        if (source[end] === ',') end++
+        edits.push({ start: element.getStart(tree), end, replacement: '', kind: 'retired-editor-action' })
+      }
       for (const element of n.elements) if ((typedScenes && retired.has(string(element))) || ts.isArrayLiteralExpression(element) && (retired.has(string(element.elements[0])) || /\.test\.tsx?$/.test(path) && [...retired].some(id => string(element.elements[0])?.startsWith(id + '-')))) {
         let end = element.end
         while (/\s/.test(source[end] ?? '')) end++
@@ -328,6 +386,38 @@ for (const name of removedModules) {
   const path = 'packages/member-shell/src/components/' + name
   if (existsSync(join(root, path))) unlinkSync(join(root, path))
   report.push({ path, removedModule: true })
+}
+
+// Remove pure engine helpers whose last caller was a retired action. Public helpers are
+// removed only when no other tracked source references the name. Saved-state readers stay.
+for (const path of ['packages/core/src/learning/scene/engine.ts', 'packages/core/src/learning/scene/nucleo.ts', 'packages/core/src/learning/scene/atelie.ts']) {
+  for (let pass = 0; pass < 30; pass++) {
+    const source = readFileSync(join(root, path), 'utf8')
+    const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true)
+    const counts = new Map()
+    function count(node) {
+      if (ts.isImportDeclaration(node)) return
+      if (ts.isIdentifier(node)) counts.set(node.text, (counts.get(node.text) ?? 0) + 1)
+      ts.forEachChild(node, count)
+    }
+    count(tree)
+    const dead = []
+    for (const statement of tree.statements) {
+      if (!ts.isFunctionDeclaration(statement) || !statement.name || counts.get(statement.name.text) !== 1) continue
+      if (statement.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) {
+        let references = ''
+        try { references = execFileSync('git', ['grep', '-l', '-w', statement.name.text, '--', 'packages', ':!'+path], { encoding: 'utf8' }).trim() }
+        catch (error) { if (error.status !== 1) throw error }
+        if (references) continue
+      }
+      dead.push(statement)
+    }
+    if (!dead.length) break
+    let result = source
+    for (const node of dead.toReversed()) result = result.slice(0, node.getFullStart()) + result.slice(node.end)
+    writeFileSync(join(root, path), result)
+    report.push({ path, removedUnusedEngineFunctions: dead.map(n => n.name.text) })
+  }
 }
 
 // Remove imports of the retired renderers, and unused imports left by removed test cases.
