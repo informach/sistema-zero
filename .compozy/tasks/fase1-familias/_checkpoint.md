@@ -2,6 +2,28 @@
 
 ## Diretriz atual: execução sequencial
 
+**WIP atual: Core learning-identity e produtor Auth learner-storage.** Contratos
+adult_account/learner_profile separados de autor atual e proveniência histórica;
+RPC privado estrito, DI real, sem Gateway/consumidor, sem migration. Reusa Study
+SID/grant/device/guarda/custódia/admissão atuais; readonly, janela até2s com prazo
+até retorno, negativa sem origem. SQL família completo46/171, Core6/7 e HTTP135/524
+passaram; revisão independente sem achado. A bloqueado/B guardião não troca
+criador; remoção físicaV2 NÃO provada (FK principal financeiro impede delete sem
+regularizar relação). ADR007 registra mapa e direção. Preflight readonly01:36UTC:
+preferências prod0/staging5; criações prod3adult/86kids, staging47/507. Metadados69
+tabelas em learning-storage-schema-inventory.json. Não inventar storageUUID antes
+do mapa nem trocar resolveAccountId globalmente. Próximo: fechar/publicar esse
+produtor após checagens e seguir resolvedor Members, portas/writers/readers,
+Jornada/coorte/jobs/mensagens/Hub e remoçãoV2; UX responsável ainda aberta.
+
+**Publicados:**30002061b (tentativas/worker preparado, Auth0044 publicada imutável)
+e deb16c561 (fixture recibo tipada; único erro tipos300 era status:string no teste).
+Deb SQL7 GitHub46554107417 SUCCESS; tipos46554107511 identidade/aprendizagem/
+financeiro SUCCESS, interfaces ainda rodando. 851 tipos aprendizagem também passou
+após guardas reais nas3linhas SQL; producer0186 permanece imutável. Global0c1
+ainda rodando último fato; deb pending substituiu300 autoGitHub, semcancelarativo.
+SemDIworkerfamiliar até produtor Members implantado; Gateway32linhas/teste fora.
+
 **WIP Auth tentativas/worker pronto para publicação aditiva após checks locais.**
 0044_chubby_tusk CLI: duas tabelas novas e currentAttemptId nullable com FK
 composta no job existente; zero backfill/novo índice ativo/fila/contador. Criação

@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: identidade de armazenamento infantil (produtor, 01/12/2026)
+
+POST privado `/auth/internal/learner-storage` tem DI real e exige token interno
+configurado, sem Bearer/x-auth-* ou Gateway. Core/learning-identity distingue
+sujeito de armazenamento do autorizador atual. O leitor reutiliza predicados
+Study atuais e conserva proveniência do pedido/perfil; não usa StudyGrant como
+criador. Divergência falha fechada, negativa não leva proveniência, janela até2s
+revalidada antes do retorno. Sem migration. SQL família46/171, Core6/7 e HTTP135/524;
+revisão independente limpa. Produtor não concede licença ou consentimento;
+consumidor, writers/readers e remoçãoV2 continuam abertos. ADR007 e
+docs/implantacao/fase-1/identidade-armazenamento.md registram limites e mapa.
+
 ## P1-02: tentativas de admissão por fonte (01/12/2026, preparado)
 
 0044_chubby_tusk CLI acrescenta tentativas/mudanças e FK composta nullable do

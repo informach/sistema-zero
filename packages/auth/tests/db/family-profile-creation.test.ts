@@ -16,8 +16,10 @@ import {
 } from '@sistemazero/core/profile-admission'
 import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { Elysia } from 'elysia'
 import postgres from 'postgres'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { ReadLearnerStorageService } from '../../src/application/internal/read-learner-storage.service'
 import { FamilyAdmissionService } from '../../src/application/profiles/family-admission.service'
 import type { LearnerMaterializationGateway } from '../../src/domain/ports/learner-materialization-gateway.port'
 import type { ProfileCapacityGateway } from '../../src/domain/ports/profile-capacity-gateway.port'
@@ -32,6 +34,7 @@ import { DrizzleFamilyAdmissionRepository } from '../../src/infrastructure/persi
 import { DrizzleFamilyProfileCreationRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
+import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleProfileAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/profile-admission.repository'
 import {
   assuranceEvidence,
@@ -45,8 +48,12 @@ import {
   profileGuardians,
   profiles,
   refreshTokenFamilies,
+  studyDevices,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { learnerStorageRoutes } from '../../src/interfaces/http/routes/learner-storage.routes'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 if (process.env.FAMILY_IDENTITY_TEST_REQUIRED === '1' && !configuredUrl)
@@ -256,8 +263,8 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         .where(eq(profileCreationIntents.profileId, profileId))
     )[0]
 
-  async function admission(regularize = false) {
-    const p = await published(regularize),
+  async function admission(regularize = false, invite = false) {
+    const p = await published(regularize, invite),
       h = await home(p.document),
       prepared = await h.repository.prepare(h.actor, h.command)
     let time = now.getTime(),
@@ -350,6 +357,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     }
     return {
       ...h,
+      policy: p,
       prepared,
       clock,
       repository,
@@ -750,6 +758,198 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
           .where(eq(profileAdmissions.profileId, h.prepared.profileId))
       )[0]?.status,
     ).toBe('pending')
+  })
+
+  async function storageStudent() {
+    const h = await admission(false, true),
+      recipient = await home(h.policy.document)
+    await h.next()
+    const invitations = new GuardianInvitationService(
+      new DrizzleGuardianInvitationRepository(db().db, randomUUID, h.clock),
+      h.clock,
+      randomUUID,
+    )
+    const issued = await invitations.issue(
+      h.actor,
+      {
+        profileId: h.prepared.profileId,
+        recipientEmail: `${recipient.actor.actorId}@example.test`,
+        permissions: ['organize_activities'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!issued.delivery) throw new Error('Convite ausente.')
+    await invitations.accept(recipient.actor, issued.delivery.token, randomUUID(), true)
+    const study = new DrizzleStudyAccessRepository(db().db, { clock: h.clock }),
+      deviceHash = randomUUID().replaceAll('-', '').padEnd(64, '0'),
+      sessionId = randomUUID()
+    const created = await study.createGrant({
+      accountUserId: recipient.actor.actorId,
+      profileId: h.prepared.profileId,
+      deviceHash,
+      label: 'Aparelho sintético',
+      expiresAt: new Date(h.clock().getTime() + 3600_000),
+      now: h.clock(),
+    })
+    if (!created) throw new Error('Grant ausente.')
+    const grant = await study.activate(deviceHash, h.prepared.profileId, sessionId, h.clock())
+    if (!grant) throw new Error('Ativação ausente.')
+    await db()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: sessionId,
+        userId: recipient.actor.actorId,
+        kidsContext: { kind: 'student', sessionId, grantId: grant.id, deviceId: grant.deviceId },
+        expiresAt: new Date(h.clock().getTime() + 3600_000),
+        createdAt: h.clock(),
+        updatedAt: h.clock(),
+      })
+    const actor = { userId: recipient.actor.actorId, profileId: h.prepared.profileId, sessionId }
+    const repository = new DrizzleLearnerStorageRepository(db().db, h.clock)
+    return { ...h, recipient, study, grant, storageActor: actor, storageRepository: repository }
+  }
+
+  test('identidade de armazenamento conserva criador A enquanto guardião B autoriza o estudo', async () => {
+    const h = await storageStudent()
+    expect(await h.storageRepository.read(h.storageActor)).toMatchObject({
+      state: 'resolved',
+      actor: h.storageActor,
+      identity: {
+        kind: 'learner_profile',
+        profileId: h.prepared.profileId,
+        creatorAccountSnapshotId: h.actor.actorId,
+      },
+    })
+    expect(h.storageActor.userId).not.toBe(h.actor.actorId)
+    // Unusable creator login proves this reader's independence; physical removal V2 is separate.
+    await db().db.update(users).set({ status: 'blocked' }).where(eq(users.id, h.actor.actorId))
+    expect(await h.storageRepository.read(h.storageActor)).toMatchObject({
+      state: 'resolved',
+      identity: { creatorAccountSnapshotId: h.actor.actorId },
+    })
+    expect(
+      await db().db.select().from(profiles).where(eq(profiles.id, h.prepared.profileId)),
+    ).toHaveLength(1)
+  })
+
+  test.each([
+    'session',
+    'guardian',
+    'device',
+    'profile',
+  ] as const)('identidade de armazenamento revalida %s atual sem devolver proveniência na negativa', async (kind) => {
+    const h = await storageStudent()
+    if (kind === 'session')
+      await db()
+        .db.update(refreshTokenFamilies)
+        .set({ revokedAt: now })
+        .where(eq(refreshTokenFamilies.id, h.storageActor.sessionId))
+    else if (kind === 'guardian')
+      await db()
+        .db.update(profileGuardians)
+        .set({ state: 'revoked', endsAt: now })
+        .where(eq(profileGuardians.userId, h.storageActor.userId))
+    else if (kind === 'device')
+      await h.study.suspend(
+        (await db().db.select().from(studyDevices).where(eq(studyDevices.id, h.grant.deviceId)))[0]
+          ?.tokenHash ?? '',
+        h.clock(),
+      )
+    else
+      await db()
+        .db.update(profiles)
+        .set({ status: 'archived' })
+        .where(eq(profiles.id, h.prepared.profileId))
+    expect(await h.storageRepository.read(h.storageActor)).toEqual({
+      state: 'denied',
+      actor: h.storageActor,
+    })
+  })
+
+  test.each([
+    'profile',
+    'authorizer',
+    'parent_session',
+  ] as const)('identidade de armazenamento recusa contexto trocado de %s', async (kind) => {
+    const h = await storageStudent()
+    const actor =
+      kind === 'profile'
+        ? { ...h.storageActor, profileId: randomUUID() }
+        : kind === 'authorizer'
+          ? { ...h.storageActor, userId: h.actor.actorId }
+          : { ...h.storageActor, sessionId: h.recipient.actor.sessionId }
+    expect(await h.storageRepository.read(actor)).toEqual({ state: 'denied', actor })
+  })
+
+  test('origem canônica inconsistente não vira o delegador ou uma nova conta', async () => {
+    const h = await storageStudent()
+    await db()
+      .db.update(profiles)
+      .set({ accountUserId: h.recipient.actor.actorId })
+      .where(eq(profiles.id, h.prepared.profileId))
+    expect(await code(() => h.storageRepository.read(h.storageActor))).toBe(
+      'STUDY_AUTHORITY_UNAVAILABLE',
+    )
+  })
+
+  test('expiração durante leitura de identidade não devolve snapshot parcialmente autorizado', async () => {
+    const h = await storageStudent()
+    let calls = 0
+    const repository = new DrizzleLearnerStorageRepository(
+      db().db,
+      () => new Date(h.clock().getTime() + (++calls > 1 ? 2000 : 0)),
+    )
+    expect(await code(() => repository.read(h.storageActor))).toBe('STUDY_AUTHORITY_UNAVAILABLE')
+  })
+
+  test('RPC de armazenamento é estrito e privado mesmo com repo e sessão reais', async () => {
+    const h = await storageStudent(),
+      app = new Elysia()
+        .onError({ as: 'global' }, ({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: { debug() {}, info() {}, warn() {}, error() {} },
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          learnerStorageRoutes({
+            service: new ReadLearnerStorageService(h.storageRepository),
+            internalToken: 'synthetic-private',
+          }),
+        )
+    const request = (body: unknown, headers: Record<string, string> = {}) =>
+      new Request('http://auth.test/auth/internal/learner-storage', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-internal-token': 'synthetic-private',
+          ...headers,
+        },
+        body: JSON.stringify(body),
+      })
+    const deniedHeaders: Record<string, string>[] = [
+      { 'x-internal-token': 'wrong' },
+      { authorization: 'Bearer denied' },
+      { 'x-auth-user-id': h.storageActor.userId },
+    ]
+    for (const headers of deniedHeaders)
+      expect((await app.handle(request(h.storageActor, headers))).status).toBe(401)
+    expect(
+      (await app.handle(request({ ...h.storageActor, creatorAccountSnapshotId: randomUUID() })))
+        .status,
+    ).toBe(400)
+    const response = await app.handle(request(h.storageActor))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({
+      state: 'resolved',
+      identity: { creatorAccountSnapshotId: h.actor.actorId },
+    })
   })
 
   test('declaração de responsabilidade inconclusiva não inicia reserva ou materialização', async () => {

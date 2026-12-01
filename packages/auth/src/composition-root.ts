@@ -27,6 +27,7 @@ import { ImpersonationSessionValidator } from './application/impersonation/imper
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
 import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
 import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
+import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
@@ -83,6 +84,7 @@ import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistenc
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
+import { DrizzleLearnerStorageRepository } from './infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzlePasswordResetTokenRepository } from './infrastructure/persistence/drizzle/password-reset-token.repository'
 import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/profile.repository'
@@ -482,6 +484,9 @@ export async function createApplication(env: Env): Promise<Application> {
     studyAccess,
     learnerProfileDetails: new LearnerProfileDetailsService(
       new DrizzleLearnerProfileRepository(db, () => crypto.randomUUID()),
+    ),
+    learnerStorage: new ReadLearnerStorageService(
+      new DrizzleLearnerStorageRepository(db, () => new Date()),
     ),
     // Vínculos com instituições (S2S; o serviço `institutions` passa a chamar no lote 11).
     institutionLinks: new InstitutionLinksService(

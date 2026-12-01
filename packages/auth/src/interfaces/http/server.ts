@@ -27,6 +27,7 @@ import type { ExchangeImpersonationTokenService } from '../../application/impers
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
+import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
@@ -66,12 +67,14 @@ import { impersonationRoutes } from './routes/impersonation.routes'
 import { institutionLinksRoutes } from './routes/institution-links.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
+import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
+  learnerStorage?: ReadLearnerStorageService
   guardianshipPolicies?: GuardianshipPolicyService
   assurance?: AssuranceService
   consentPolicies?: ConsentPolicyService
@@ -277,6 +280,14 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.learnerStorage
+        ? learnerStorageRoutes({
+            service: deps.learnerStorage,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
     .use(
       learnerProfileDetailsRoutes({
         service: deps.learnerProfileDetails,

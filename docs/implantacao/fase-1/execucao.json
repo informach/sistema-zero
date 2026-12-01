@@ -163,6 +163,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "learner_storage_identity_auth_producer",
+          "sql": "46pass/0fail/171asserts",
+          "core": "6pass/0fail/7asserts",
+          "httpRegression": "135pass/0fail/524asserts",
+          "design": ".compozy/tasks/fase1-familias/adrs/007-sujeito-e-proveniencia-da-aprendizagem.md",
+          "preflight": "docs/implantacao/fase-1/evidencias/p1-02/learning-storage-preflight.json",
+          "scope": "Produtor Auth privado com DI e predicados Study atuais, proveniência distinta do delegador; sem migration, Gateway ou consumidor Members. Remoção física V2 e conversão dos fluxos ainda abertas. Não conclui P1-02."
+        },
+        {
           "kind": "family_admission_attempts_and_existing_worker_prepared",
           "migration": "0044_chubby_tusk",
           "sql": "35pass/0fail/151asserts",
