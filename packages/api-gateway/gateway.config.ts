@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/zappy'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
+import { financialGrantRoute } from './src/infrastructure/config/financial-grant-route'
 import { financialRefreshRoute } from './src/infrastructure/config/financial-refresh-route'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
@@ -3646,15 +3647,10 @@ const config: GatewayConfigInput = {
     },
     // Concessão/assinatura (funil → gateway → members): HMAC de borda do funil +
     // o gateway re-assina como consumer `gateway` (members verifica com GATEWAY_HMAC_SECRET).
-    {
-      id: 'members-webhook-grant',
-      methods: ['POST'],
-      pathPattern: '/members/webhooks/grant',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['hmac'] },
-      upstreamAuth: 'resign',
-      rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
-    },
+    financialGrantRoute({
+      membersInternalToken: MEMBERS_INTERNAL_TOKEN,
+      paymentsConsumerId: process.env.GATEWAY_CONSUMER_ID ?? '',
+    }),
     {
       id: 'members-webhook-subscription',
       methods: ['POST'],
