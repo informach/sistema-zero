@@ -1,76 +1,46 @@
-diff --git a/packages/members/tests/db/access-rights-p103.test.ts b/packages/members/tests/db/access-rights-p103.test.ts
-index 202e80b69..29b8f7cb0 100644
---- a/packages/members/tests/db/access-rights-p103.test.ts
-+++ b/packages/members/tests/db/access-rights-p103.test.ts
-@@ -866,12 +866,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
-     const profileId = randomUUID(),
-       source = profileSource(profileId, 'purchase', [studio], T1)
-     await rights.applySource(source, T0)
-+    const grant = source.grants[0]
-+    if (!grant) throw new Error('Concessão obrigatória para a prova do CHECK de trabalho')
-     for (const work of [{}, null, { kind: 'unknown' }]) {
-       const denied = await failure(database.connection.sql`
-         insert into members.access_work_starts
-           (id,profile_id,work,licensed_resource,source_kind,source_id,first_grant_id,started_at,allowed_actions,created_at)
-         values (${randomUUID()},${profileId},${JSON.stringify(work)}::jsonb,${JSON.stringify(studio)}::jsonb,
--          ${source.source.kind},${source.source.id},${source.grants[0]?.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
-+          ${source.source.kind},${source.source.id},${grant.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
-       `)
-       expect(denied).toContain('access_work_starts_work_check')
-     }
-diff --git a/packages/members/tests/guardian-coverage-deadline.test.ts b/packages/members/tests/guardian-coverage-deadline.test.ts
-index f6b47a2c9..12ff6c750 100644
---- a/packages/members/tests/guardian-coverage-deadline.test.ts
-+++ b/packages/members/tests/guardian-coverage-deadline.test.ts
-@@ -10,7 +10,7 @@ const start = Date.parse('2026-12-01T12:00:00.000Z')
- function setup(delays: number[], ends: (number | null)[] = []) {
-   let now = start
-   const actor = { userId: randomUUID(), sessionId: randomUUID() },
--    ids = delays.map(() => randomUUID()),
-+    ids: string[] = delays.map(() => randomUUID()),
-     source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
-     grant = (profileId: string): AccessGrant => ({
-       id: randomUUID(),
-@@ -50,14 +50,19 @@ function setup(delays: number[], ends: (number | null)[] = []) {
-       clock: () => new Date(now),
-       logger: createLogger({ level: 'error' }),
-     })
--  return { actor, ids, service }
-+  const profileIdAt = (index: number) => {
-+    const id = ids[index]
-+    if (!id) throw new Error(`Perfil de teste ausente no índice ${index}`)
-+    return id
-+  }
-+  return { actor, ids, service, profileIdAt }
- }
- 
- test('cobertura não revela concessões depois de vencer o prazo parental durante a leitura', async () => {
-   const f = setup([2000])
-   expect(
-     await f.service.coverage({ actor: f.actor, profileIds: f.ids, resource, action: 'read' }),
--  ).toEqual({ profiles: [{ profileId: f.ids[0], state: 'unavailable' }] })
-+  ).toEqual({ profiles: [{ profileId: f.profileIdAt(0), state: 'unavailable' }] })
- })
- 
- test('fim do lote revalida os prazos dos perfis anteriores sem apagar a resposta atual válida', async () => {
-@@ -68,9 +73,9 @@ test('fim do lote revalida os prazos dos perfis anteriores sem apagar a resposta
-     resource,
-     action: 'read',
-   })
--  expect(result.profiles[0]).toEqual({ profileId: f.ids[0], state: 'unavailable' })
-+  expect(result.profiles[0]).toEqual({ profileId: f.profileIdAt(0), state: 'unavailable' })
-   expect(result.profiles[1]).toMatchObject({
--    profileId: f.ids[1],
-+    profileId: f.profileIdAt(1),
-     state: 'covered',
-     validUntil: new Date(start + 3500).toISOString(),
-   })
-@@ -98,6 +103,6 @@ test('fim do lote também recusa a licença que venceu antes da autorização pa
-     resource,
-     action: 'read',
-   })
--  expect(result.profiles[0]).toEqual({ profileId: f.ids[0], state: 'unavailable' })
--  expect(result.profiles[1]).toMatchObject({ profileId: f.ids[1], state: 'covered' })
-+  expect(result.profiles[0]).toEqual({ profileId: f.profileIdAt(0), state: 'unavailable' })
-+  expect(result.profiles[1]).toMatchObject({ profileId: f.profileIdAt(1), state: 'covered' })
- })
+diff --git a/packages/community-kids/e2e-scenes/fixtures/client.tsx b/packages/community-kids/e2e-scenes/fixtures/client.tsx
+index 88b784928..1ac709764 100644
+--- a/packages/community-kids/e2e-scenes/fixtures/client.tsx
++++ b/packages/community-kids/e2e-scenes/fixtures/client.tsx
+@@ -79,10 +79,37 @@ const blocks: BlocoDoManifesto[] =
+         : curso === 'ilha'
+           ? ([...ilha1.blocks, ...ilha2.blocks, ...ilha3.blocks] as BlocoDoManifesto[])
+           : (PODERES[curso] ?? ([...naveLegado.blocks, ...naveDia5.blocks] as BlocoDoManifesto[]))
+-const source = blocks.find(
+-  (block) =>
+-    block.key === (params.get('block') ?? (PODERES[curso] ? 'experiencia' : 'experiencia-areas')),
+-)
++// Prova do código selecionado para promoção, sem importar ou publicar sua autoria de curso.
++const requestedScene = params.get('scene')
++const selectedScene = SCENE_IDS.find((id) => id === requestedScene)
++if (requestedScene && !selectedScene) throw new Error('Cena de teste desconhecida')
++const source = selectedScene
++  ? {
++      key: selectedScene,
++      content: {
++        kind: 'interactive',
++        required: true,
++        semPerguntaFinal: true,
++        title: sceneModel(selectedScene).title,
++        instructions: sceneModel(selectedScene).instruction,
++        hints: [],
++        activity: {
++          type: 'experimentation',
++          scene: selectedScene,
++          cast: {
++            hero: { name: 'nave', gender: 'f' },
++            obstacle: { name: 'asteroide', gender: 'm' },
++          },
++          cenario: 'nave',
++          setup: { freeExploration: true, goals: sceneDefaultGoalIds(selectedScene) },
++        },
++      },
++    }
++  : blocks.find(
++      (block) =>
++        block.key ===
++        (params.get('block') ?? (PODERES[curso] ? 'experiencia' : 'experiencia-areas')),
++    )
+ if (!source || !isInteractiveBlock(source.content)) throw new Error('Experiência não encontrada')
+ /**
+  * Os testes de layout do palpite precisam de uma cena com palpite. Os cursos deixaram de usá-lo
