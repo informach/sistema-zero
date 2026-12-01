@@ -1,12 +1,16 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import path from 'node:path'
+import { captureFinancialSourceSnapshot } from '@sistemazero/core/commerce'
+import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { registerPaymentEventHandlers } from '../../src/application/event-handlers/payment-event-handlers'
 import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
+import { readPaymentProviderFinancialReview } from '../../src/domain/payment/provider-financial-review'
 import type { CreatedChargeObservation } from '../../src/domain/ports/provider-creation-observation'
+import { ValidationError } from '../../src/domain/shared/errors'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
@@ -202,6 +206,189 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
         await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
       )[0]?.n,
     ).toBe(1)
+  })
+  test('SQL refuses erasing a recorded warning even when the writer bypasses the new aggregate', async () => {
+    const f = await reviewableOneTime()
+    const payment = await f.repository.findById(f.payment.id)
+    if (!payment) throw new Error('Missing controlled payment')
+    payment.recordProviderFinancialReview({ observation: f.observation, observedAt: new Date() })
+    await f.repository.save(payment)
+    expect(
+      await rejection(
+        conn.sql`update payments.payments set metadata=metadata-'providerFinancialReview' where id=${payment.id}`,
+      ),
+    ).not.toBeNull()
+    expect((await f.repository.findById(payment.id))?.providerFinancialReview).not.toBeNull()
+  })
+  test('SQL preserves occurrence identity and permits only one terminal manual resolution', async () => {
+    const f = await reviewableOneTime()
+    let payment = await f.repository.findById(f.payment.id)
+    if (!payment) throw new Error('Missing controlled payment')
+    const observation = {
+      ...f.observation,
+      status: 'PAID' as const,
+      reviewReason: 'MANUAL_SETTLEMENT' as const,
+    }
+    payment.recordProviderFinancialReview({ observation, observedAt: new Date(Date.now() - 1000) })
+    await f.repository.save(payment)
+    for (const fragment of [
+      "metadata=jsonb_set(metadata,'{providerFinancialReview,occurrences,0,reason}','\"CONTESTED\"'::jsonb)",
+      "metadata=jsonb_set(metadata,'{providerFinancialReview,occurrences}','[]'::jsonb)",
+      'amount_in_cents=amount_in_cents+1',
+      "metadata=jsonb_set(metadata,'{providerFinancialReview,occurrences,0,resolution}',jsonb_build_object('kind','FULL_REFUND','providerRefundId','391','observedAt','2026-12-02T12:00:00.000Z','refundedAt','2026-12-01T12:00:00.000Z'))",
+    ])
+      expect(
+        await rejection(
+          conn.sql.unsafe(`update payments.payments set ${fragment} where id=$1`, [payment.id]),
+        ),
+      ).not.toBeNull()
+    payment = await f.repository.findById(payment.id)
+    if (!payment?.paidAt) throw new Error('Missing controlled paid date')
+    expect(
+      payment.resolveManualProviderFinancialReview({
+        observation: { ...observation, reviewReason: undefined, paidAt: payment.paidAt },
+        expectedVersion: payment.version,
+        readStartedAt: new Date(),
+        observedAt: new Date(),
+      }),
+    ).toBe(true)
+    await f.repository.save(payment)
+    const before = await journal.observe(f.source, 'funnel')
+    expect(
+      await rejection(
+        conn.sql`update payments.payments set metadata=jsonb_set(metadata,'{providerFinancialReview,occurrences,0,resolution}','null'::jsonb) where id=${payment.id}`,
+      ),
+    ).not.toBeNull()
+    expect((await journal.observe(f.source, 'funnel')).reference).toEqual(before.reference)
+  })
+  test('an old writer cannot publish PAID directly from a pending source held in review', async () => {
+    const payment = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(1000),
+      method: PaymentMethod.boleto(),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    payment.registerProviderCharge({ providerPaymentId: '391' })
+    const repository = new DrizzlePaymentRepository(conn.db)
+    await repository.save(payment)
+    const current = await repository.findById(payment.id)
+    if (!current) throw new Error('Missing controlled payment')
+    current.recordProviderFinancialReview({
+      observation: {
+        providerPaymentId: '391',
+        localReference: current.id,
+        method: 'BOLETO',
+        currency: 'BRL',
+        amountInCents: 1000n,
+        status: 'PAID',
+        paidAt: null,
+        reviewReason: 'MANUAL_SETTLEMENT',
+      },
+      observedAt: new Date(),
+    })
+    await repository.save(current)
+    expect(
+      await rejection(
+        conn.sql`update payments.payments set status='PAID',paid_at=clock_timestamp(),version=version+1 where id=${payment.id}`,
+      ),
+    ).not.toBeNull()
+    expect((await repository.findById(payment.id))?.status).toBe('PENDING')
+  })
+  test('SQL provenance validation matches canonical owned Core records and refuses malformed shapes', async () => {
+    const f = await reviewableOneTime()
+    f.payment.recordProviderFinancialReview({ observation: f.observation, observedAt: new Date() })
+    const review = f.payment.providerFinancialReview
+    if (!review) throw new Error('Expected review')
+    const occurrence = review.occurrences[0]
+    if (!occurrence) throw new Error('Expected occurrence')
+    const corpus: unknown[] = [
+      review,
+      null,
+      [],
+      {},
+      1,
+      'warning',
+      { ...review, occurrences: null },
+      { ...review, occurrences: [] },
+      { ...review, email: 'private@example.invalid' },
+      { ...review, consumerId: 'other' },
+      { ...review, amountInCents: 1000 },
+      { ...review, providerPaymentId: '392' },
+      { ...review, occurrences: [{ ...occurrence, id: occurrence.id.toUpperCase() }] },
+      { ...review, occurrences: [{ ...occurrence, reason: ['CONTESTED'] }] },
+      { ...review, occurrences: [{ ...occurrence, observedAt: '2026-02-31T12:00:00.000Z' }] },
+      { ...review, occurrences: [{ ...occurrence, resolution: { kind: 'OTHER' } }] },
+      {
+        ...review,
+        occurrences: [
+          {
+            ...occurrence,
+            reason: 'MANUAL_SETTLEMENT',
+            resolution: {
+              kind: 'ACTUAL_PAYMENT',
+              observedAt: occurrence.observedAt,
+              paidAt: f.payment.paidAt?.toISOString(),
+            },
+          },
+        ],
+      },
+    ]
+    for (const candidate of corpus) {
+      let expected = false
+      try {
+        const parsed = readPaymentProviderFinancialReview(candidate, f.payment.toSnapshot())
+        expected = parsed !== null && canonicalJson(parsed) === canonicalJson(candidate)
+      } catch (error) {
+        if (!(error instanceof ValidationError)) throw error
+      }
+      const [row] =
+        await conn.sql`select payments.provider_financial_review_valid(${JSON.stringify(candidate)}::jsonb,to_jsonb(p)) as valid
+        from payments.payments p where p.id=${f.payment.id}`
+      expect(row?.valid).toBe(expected)
+    }
+  })
+  test('SQL fences an old journal that preserves review metadata but omits it from the new paid head', async () => {
+    const f = await reviewableOneTime()
+    const payment = await f.repository.findById(f.payment.id)
+    if (!payment) throw new Error('Missing controlled payment')
+    payment.recordProviderFinancialReview({ observation: f.observation, observedAt: new Date() })
+    await f.repository.save(payment)
+    const current = await journal.observe(f.source, 'funnel')
+    const legacyFacts = structuredClone(current.snapshot.facts)
+    for (const capture of legacyFacts.captures) delete capture.providerReview
+    const [clock] = await other.sql`select clock_timestamp()::text now`
+    const candidate = await captureFinancialSourceSnapshot(legacyFacts, {
+      sourceVersion: current.reference.sourceVersion + 1,
+      capturedAt: new Date(clock!.now).toISOString(),
+    })
+    const eventId = crypto.randomUUID(),
+      version = candidate.snapshot.sourceVersion
+    const reference = {
+      ...current.reference,
+      eventId,
+      sourceVersion: version,
+      snapshotHash: candidate.snapshotHash,
+    }
+    const result = await rejection(
+      other.sql.begin(async (tx) => {
+        // An older binary's actual write protocol, without invoking the new journal/aggregate.
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`payments:entitlement-source:payment:${payment.id}`},0))`
+        await tx`insert into payments.entitlement_source_snapshots
+        (source_kind,source_id,source_version,consumer_id,event_id,content_hash,snapshot_hash,body,captured_at)
+        values ('payment',${payment.id},${version},'funnel',${eventId},${candidate.contentHash},${candidate.snapshotHash},${JSON.stringify(candidate.snapshot)}::jsonb,${candidate.snapshot.capturedAt})`
+        await tx`update payments.entitlement_source_heads set source_version=${version},content_hash=${candidate.contentHash},
+        snapshot_hash=${candidate.snapshotHash},updated_at=${candidate.snapshot.capturedAt} where source_kind='payment' and source_id=${payment.id}`
+        await tx`insert into payments.outbox (id,aggregate_id,event_name,payload)
+        values (${eventId},${payment.id},'entitlement_source.changed',${JSON.stringify(reference)}::jsonb)`
+      }),
+    )
+    expect(result).not.toBeNull()
+    expect((await journal.observe(f.source, 'funnel')).reference).toEqual(current.reference)
+    expect(
+      (
+        await conn.sql`select count(*)::int n from payments.entitlement_source_snapshots where source_id=${payment.id}`
+      )[0]?.n,
+    ).toBe(2)
   })
   test('snapshot, head and small pointer commit together; unchanged observations retain version', async () => {
     const { source } = await oneTime()

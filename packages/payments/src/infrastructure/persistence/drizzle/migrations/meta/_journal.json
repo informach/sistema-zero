@@ -288,6 +288,13 @@
       "when": 1796091514305,
       "tag": "0040_provider_notification_pix_targets",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796093689819,
+      "tag": "0041_provider_financial_review_guards",
+      "breakpoints": true
     }
   ]
 }

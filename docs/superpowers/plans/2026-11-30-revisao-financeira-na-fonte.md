@@ -30,9 +30,9 @@ Arquivos: leitores estritos e handlers Pix/Cobranças/assinatura/reconciliação
 
 - [ ] Separar observação de identidade e aplicação financeira. Obter o dado na borda confiável, reler a fonte, persistir o sinal negativo antes do resultado REVIEW da fila. Não construir prova com dados do callback ou com a mensagem de uma exceção.
 - [ ] Uma leitura positiva iniciada antes de uma revisão concorrente não a resolve. Se a versão mudar durante a rede, repetir GET pelo retry existente; nunca reaproveitar a resposta como se fosse nova.
-- [ ] Gerar migration customizada com guard de metadata reservada e check diferido: a cabeça atual deve refletir as revisões persistidas de suas capturas. Impedir remoção/substituição de ocorrência e omissão no snapshot por writer anterior. Histórico anterior permanece intocado.
+- [x] Gerar migration customizada 0041 com guard de metadata reservada e check diferido: a cabeça atual reflete as revisões persistidas de suas capturas. Remoção/substituição de ocorrência, resolução reaberta e omissão por writer anterior são recusadas. Histórico anterior permanece intocado.
 - [ ] Antes de eventual publicação, auditar somente por leitura colisões históricas da chave reservada nova. Não inferir ausência de uso anterior nem apagar dado desconhecido em migration automática.
-- [ ] Provar old-writer que preserva metadata mas publica captura sem advertência, tentativa de limpar JSON, rollback fonte/head/outbox e sinais fora de ordem. Documentar ordem de rollout.
+- [x] Provar old-writer que preserva metadata mas publica captura sem advertência, tentativa de limpar JSON, rollback fonte/head/outbox e alterações indevidas no histórico. SQL completo: 277 passaram/cinco pulados/zero falhas; tipos passaram; geração sem drift. Ordem de rollout e correção da interferência de eventos diferidos em `docs/qa/multiplayer/MP-13-fence-da-revisao-financeira.md`. Concorrência/reordenação do fluxo nativo completo continua no aceite 5.
 
 ## 4. Normalização e autoridade
 
