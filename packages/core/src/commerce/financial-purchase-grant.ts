@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { canonicalJson } from '../creations/content-fingerprint'
 import { IdentityUuidSchema } from '../identity'
+import { MULTIPLAYER_LIMITS_V1 } from '../multiplayer/limits'
 import {
   FINANCIAL_PURCHASE_DELIVERY_MAX_BYTES,
   FinancialPurchaseDeliverySchema,
@@ -11,6 +12,8 @@ import { PurchasedAccessPolicySchema } from './purchase-access-policy'
 /** Includes the original receipt plus the duplicated compatibility fields, counted as UTF-8. */
 export const FINANCIAL_PURCHASE_GRANT_MAX_BYTES =
   2 * FINANCIAL_PURCHASE_DELIVERY_MAX_BYTES + 4 * 1024
+/** Auth <=5s, source refresh <=12s, then the original financial lease, plus 3s transport margin. */
+export const FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS = MULTIPLAYER_LIMITS_V1.rightsLeaseMs + 20_000
 
 const instant = z.iso
   .datetime({ offset: true })

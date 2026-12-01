@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import {
   FINANCIAL_PURCHASE_GRANT_MAX_BYTES,
+  FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
   PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
 import { canonicalHmacMessage, signHmac, verifyHmacSignature } from '@sistemazero/core/security'
@@ -21,6 +22,7 @@ test('paid grant accepts only Funnel and attests the actual financial owner befo
   const registered = config.routes.find((candidate) => candidate.id === route.id)
   expect(registered?.auth).toEqual(route.auth)
   expect(registered?.maxBodyBytes).toBe(FINANCIAL_PURCHASE_GRANT_MAX_BYTES)
+  expect(registered?.timeoutMs).toBe(FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS)
   let forwards = 0,
     expectedBody = '{}'
   const app = await createApplication(

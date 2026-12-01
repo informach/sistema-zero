@@ -178,6 +178,10 @@ export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 export function buildApp(
   opts: {
     grant?: GrantEntitlementService
+    financialGrant?: Pick<
+      import('../src/application/grant-entitlement/receive-financial-purchase.service').ReceiveFinancialPurchaseService,
+      'execute'
+    >
     manageEntitlement?: ManageEntitlementService
     authGateway?: import('../src/domain/ports/auth-gateway.port').AuthGateway
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
@@ -909,6 +913,7 @@ export function buildApp(
     webhooks: {
       grant,
       internalToken: opts.internalToken,
+      financialGrant: opts.financialGrant,
       grantManual: new GrantManualEntitlementService({
         catalog,
         courses,

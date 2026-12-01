@@ -10,6 +10,7 @@ export {
 export type { FinancialPurchaseGrant } from './financial-purchase-grant'
 export {
   FINANCIAL_PURCHASE_GRANT_MAX_BYTES,
+  FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
   FinancialPurchaseGrantSchema,
 } from './financial-purchase-grant'
 

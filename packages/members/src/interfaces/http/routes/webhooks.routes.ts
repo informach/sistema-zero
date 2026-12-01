@@ -3,6 +3,7 @@ import type { Logger } from '@sistemazero/core/logging'
 import { Elysia, t } from 'elysia'
 import type { AwardGamificationService } from '../../../application/gamification/award-gamification.service'
 import type { GrantEntitlementService } from '../../../application/grant-entitlement/grant-entitlement.service'
+import type { ReceiveFinancialPurchaseService } from '../../../application/grant-entitlement/receive-financial-purchase.service'
 import type { GrantManualEntitlementService } from '../../../application/grant-manual-entitlement/grant-manual-entitlement.service'
 import type { RevokeEntitlementService } from '../../../application/revoke-entitlement/revoke-entitlement.service'
 import type { TeacherThreadsService } from '../../../application/teacher-threads/teacher-threads.service'
@@ -78,6 +79,7 @@ export interface WebhooksRoutesDeps {
   webhookSecret: string
   /** Existing Gateway → Members credential; required for the new financial protocol. */
   internalToken?: string
+  financialGrant?: Pick<ReceiveFinancialPurchaseService, 'execute'>
   toleranceSeconds: number
   now: () => Date
   logger: Logger
@@ -122,8 +124,16 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
           deliveryId,
           internalToken: deps.internalToken,
         })
-        // The atomic receiver is connected only after its transaction and review are complete.
-        if (financial) throw new FinancialSourceUnavailableError()
+        if (financial) {
+          if (!deps.financialGrant) throw new FinancialSourceUnavailableError()
+          const result = await deps.financialGrant.execute(financial.grant, {
+            expectedConsumerId: financial.expectedConsumerId,
+            signal: request.signal,
+          })
+          if (result.outcome === 'applied' || result.outcome === 'refreshed')
+            await deps.hub.notifyAccessChanged(financial.grant.userId, 'grant')
+          return { ok: true, granted: result.value?.granted ?? 0 }
+        }
         if (deliveryId && (await deps.processed.isProcessed(deliveryId))) {
           return { ok: true, deduped: true }
         }

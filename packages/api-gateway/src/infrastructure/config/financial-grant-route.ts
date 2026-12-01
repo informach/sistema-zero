@@ -1,5 +1,6 @@
 import {
   FINANCIAL_PURCHASE_GRANT_MAX_BYTES,
+  FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
   PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
 import type { GatewayConfigInput } from './gateway-config.schema'
@@ -32,6 +33,7 @@ export function financialGrantRoute(input: {
       },
     ],
     maxBodyBytes: FINANCIAL_PURCHASE_GRANT_MAX_BYTES,
+    timeoutMs: FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
     rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
   }
 }

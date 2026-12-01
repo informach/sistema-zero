@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { resolve } from 'node:path'
-import { purchasedOfferFingerprint } from '@sistemazero/core/commerce'
+import {
+  PAYMENTS_SOURCE_CONSUMER_HEADER,
+  purchasedOfferFingerprint,
+} from '@sistemazero/core/commerce'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
@@ -28,6 +31,7 @@ import { DrizzleFinancialSourceUnitOfWork } from '../../src/infrastructure/persi
 import { DrizzleGrantEntitlementUnitOfWork } from '../../src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
 import { DrizzlePurchaseContractRepository } from '../../src/infrastructure/persistence/drizzle/purchase-contract.repository'
 import { financialPurchaseGrantFixture } from '../fixtures/financial-purchase-grant'
+import { buildApp, signedWebhookHeaders } from '../helpers'
 
 async function rejected(operation: Promise<unknown>) {
   try {
@@ -246,6 +250,53 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       const context = { expectedConsumerId: consumerId }
       return { grant, receiver, counts, context, state, clock }
     }
+
+    test('the real HMAC route commits financial access despite an old generic delivery marker', async () => {
+      const f = await fixture(),
+        token = 'controlled-existing-members-token',
+        path = '/members/webhooks/grant',
+        deliveryId = `grant:${f.grant.paymentId}:${f.grant.financialPurchase.reference.eventId}`,
+        http = buildApp({ internalToken: token, financialGrant: f.receiver(members) })
+      await http.processed.markProcessed(deliveryId)
+      function call(body: unknown = f.grant) {
+        const raw = JSON.stringify(body)
+        return http.app.handle(
+          new Request(`http://members.test.invalid${path}`, {
+            method: 'POST',
+            body: raw,
+            headers: {
+              ...signedWebhookHeaders(path, raw, deliveryId),
+              'x-internal-token': token,
+              'x-consumer-id': f.context.expectedConsumerId,
+              [PAYMENTS_SOURCE_CONSUMER_HEADER]: f.context.expectedConsumerId,
+            },
+          }),
+        )
+      }
+      expect((await call({ ...f.grant, financialPurchase: null })).status).toBe(422)
+      expect(f.state.rpcCalls).toBe(0)
+      const response = await call()
+      expect(response.status).toBe(200)
+      expect(await response.json()).toEqual({ ok: true, granted: 1 })
+      expect(http.hubCalls).toHaveLength(1)
+      expect(await f.counts()).toEqual({
+        entitlements: 1,
+        contracts: 1,
+        inbox: 1,
+        heads: 1,
+        sources: 1,
+        outbox: 1,
+      })
+      expect(await (await call()).json()).toEqual({ ok: true, granted: 0 })
+      expect(await f.counts()).toEqual({
+        entitlements: 1,
+        contracts: 1,
+        inbox: 1,
+        heads: 1,
+        sources: 1,
+        outbox: 1,
+      })
+    })
 
     test('first paid receipt commits contract, access, financial inbox/head and source outbox together', async () => {
       const f = await fixture(),

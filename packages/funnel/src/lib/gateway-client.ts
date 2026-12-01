@@ -1,5 +1,6 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
 import {
+  FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
   FINANCIAL_SOURCE_MAX_BYTES,
   type FinancialSourceLookupRequest,
   FinancialSourceLookupRequestSchema,
@@ -36,6 +37,8 @@ export interface GatewayClientOptions {
    * teto menor abortaria cobrança que ainda ia completar.
    */
   paymentTimeoutMs?: number
+  /** Financial grants include Auth, a fresh source read and a bounded local commit. */
+  financialGrantTimeoutMs?: number
 }
 
 const DEFAULT_TIMEOUT_MS = 10_000
@@ -228,6 +231,8 @@ async function readBody(res: Response): Promise<unknown> {
 export function createGatewayClient(opts: GatewayClientOptions) {
   const doFetch = opts.fetchImpl ?? fetch
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS
+  const financialGrantTimeoutMs =
+    opts.financialGrantTimeoutMs ?? opts.timeoutMs ?? FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS + 1000
   const paymentTimeoutMs = opts.paymentTimeoutMs ?? PAYMENT_CREATE_TIMEOUT_MS
 
   /**
@@ -608,7 +613,7 @@ export function createGatewayClient(opts: GatewayClientOptions) {
           headers: buildHeaders('POST', path, rawBody, undefined, deliveryId),
           body: rawBody,
         },
-        timeoutMs,
+        input.financialPurchase ? financialGrantTimeoutMs : timeoutMs,
       )
     },
 

@@ -160,6 +160,7 @@ import type { LiveRewardsPort } from './domain/ports/live-rewards.port'
 import type { MasteryOwner } from './domain/ports/mastery-repository.port'
 import { createStudioRuntimeHosts } from './domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from './domain/studio/runtime-policy'
+import { createFinancialPurchaseReceiver } from './financial-purchase-composition'
 import type { Env } from './infrastructure/config/env'
 import { loadStudioAuthoringPolicy } from './infrastructure/config/studio-authoring-policy'
 import { createAdminPublicationMediaClient } from './infrastructure/course-publication/admin-media.client'
@@ -1631,6 +1632,7 @@ export async function createApplication(env: Env): Promise<Application> {
     webhooks: {
       grant,
       internalToken: env.INTERNAL_API_TOKEN,
+      financialGrant: createFinancialPurchaseReceiver({ db, env, grants: grant, clock }),
       grantManual,
       revoke,
       processed,

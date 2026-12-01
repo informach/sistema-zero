@@ -342,6 +342,36 @@ describe('createGatewayClient (assinatura HMAC de borda)', () => {
         offerRef: commercial.offerSlug,
         financialPurchase: { ...financial, reference: { ...financial.reference, eventId } },
       })
+    let aborted = false
+    const stalledFetch: typeof fetch = Object.assign(
+      async (_input: string | URL | Request, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            aborted = true
+            reject(init.signal?.reason)
+          })
+        }),
+      { preconnect: () => {} },
+    )
+    const bounded = createGatewayClient({
+      baseUrl: 'https://gateway.example',
+      consumerId: 'funnel',
+      hmacSecret: SECRET,
+      timeoutMs: 10_000,
+      financialGrantTimeoutMs: 5,
+      fetchImpl: stalledFetch,
+    })
+    expect(
+      (
+        await bounded.grantMembersAccess({
+          userId: accountId,
+          paymentId,
+          offerRef: commercial.offerSlug,
+          financialPurchase: financial,
+        })
+      ).status,
+    ).toBe(504)
+    expect(aborted).toBe(true)
     const ids = requests.map((request) => request.headers.get('x-delivery-id'))
     expect(ids).toEqual([
       `grant:${paymentId}:${firstEvent}`,
