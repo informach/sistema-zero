@@ -199,6 +199,11 @@ export interface ExtensionDefinition {
   /** Extensões oficiais que não podem coexistir no mesmo projeto. */
   conflictsWith?: readonly string[]
   /**
+   * `unlisted`: fica no catálogo (blocos, conversão, projetos que já a usam) mas não é
+   * oferecida na loja de extensões. Ausente = `listed`.
+   */
+  catalogVisibility?: 'listed' | 'unlisted'
+  /**
    * Degrau mínimo de aprendizado para a categoria da extensão aparecer na paleta
    * (divulgação progressiva). Ausente ⇒ `DEFAULT_EXTENSION_MIN_LEVEL`. Use
    * `extensionMinLevel(ext)` nos call sites (nunca `?? '…'` inline).

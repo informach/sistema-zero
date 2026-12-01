@@ -192,6 +192,7 @@ export const ExtensionManifestSchema = z.object({
     .min(2)
     .max(40)
     .regex(/^[a-z0-9-]+$/, 'id deve ser kebab-case (apenas a-z, 0-9 e -)'),
+  role: z.enum(['primary', 'companion']).optional(),
   name: z.string().min(1).max(MAX_NAME_CHARS),
   version: z.string().regex(/^\d+\.\d+\.\d+$/, 'version deve ser semver simples (ex.: 0.1.0)'),
   description: z.string().min(1).max(MAX_DESCRIPTION_CHARS),

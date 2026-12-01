@@ -7,6 +7,7 @@ import {
   type ExtensionDefinition,
   type ExtensionExample,
   extensionMinLevel,
+  isOfferedInExtensionStore,
   loadExtensionDocs,
   loadExtensionExampleCatalogs,
 } from '#extensions'
@@ -286,16 +287,19 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
           </div>
         )}
         <ul className="space-y-3">
-          {OFFICIAL_CATALOG.filter(
-            (ext) =>
-              installedIds.has(ext.manifest.id) ||
-              ((learning.allowExtensions === undefined ||
-                learning.allowExtensions.includes(ext.manifest.id)) &&
+          {OFFICIAL_CATALOG.filter((ext) =>
+            // Complemento oculto (Multiplayer): só aparece em projeto que já o declara.
+            isOfferedInExtensionStore(ext, {
+              installed: installedIds.has(ext.manifest.id),
+              allowedForProfile:
+                (learning.allowExtensions === undefined ||
+                  learning.allowExtensions.includes(ext.manifest.id)) &&
                 isCategoryAllowed(
                   ext.blockly.toolboxCategory.name,
                   extensionMinLevel(ext),
                   profile,
-                )),
+                ),
+            }),
           ).map((ext) => {
             const installed = installedIds.has(ext.manifest.id)
             const conflictId = ext.conflictsWith?.find((id) => installedIds.has(id))

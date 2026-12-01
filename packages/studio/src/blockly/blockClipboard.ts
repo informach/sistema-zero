@@ -68,6 +68,7 @@ function extensionIdForBlockType(type: string): string | null {
   if (type.startsWith('sz_g3d_')) return 'game-3d'
   if (type.startsWith('sz_gk_')) return 'game-2d-advanced'
   if (type.startsWith('sz_w3d_')) return 'world-3d'
+  if (type.startsWith('multiplayer_')) return 'multiplayer'
   return null
 }
 
