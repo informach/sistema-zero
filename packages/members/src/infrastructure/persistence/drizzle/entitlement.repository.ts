@@ -8,10 +8,8 @@ import {
   asc,
   desc,
   eq,
-  gt,
   inArray,
   isNotNull,
-  isNull,
   lte,
   ne,
   notInArray,
@@ -29,6 +27,12 @@ import type {
   ListMembersResult,
 } from '../../../domain/ports/entitlement-repository.port'
 import type { MembersDatabaseExecutor } from './db'
+import {
+  activeEntitlementAccess,
+  activeLicensedEntitlementAccess,
+  latestLicensedEntitlementExpiry,
+  unavailableLicensedEntitlementAccess,
+} from './entitlement-access.predicate'
 import {
   DrizzleEntitlementAccessReader,
   ENTITLEMENT_ACCESS_READ_LIMIT,
@@ -215,25 +219,28 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     offerSlug: string,
     now: Date,
     excludeSourceId?: string,
+    asOf: Date = now,
   ): Promise<Date | null> {
     const [row] = await this.db
       .select({
-        latest: sql<Date | null>`max(${entitlements.expiresAt})`.mapWith(entitlements.expiresAt),
+        unavailable: sql<boolean>`coalesce(bool_or(${unavailableLicensedEntitlementAccess(entitlements, asOf)}),false)`,
+        latest:
+          sql<Date | null>`max(${latestLicensedEntitlementExpiry(entitlements, now, asOf)})`.mapWith(
+            entitlements.expiresAt,
+          ),
       })
       .from(entitlements)
       .where(
         and(
           eq(entitlements.userId, userId),
-          eq(entitlements.status, 'active'),
           // Nunca uma assinatura: a renovação antecipada é só da compra de prazo fixo.
           eq(entitlements.sourceKind, 'payment'),
-          isNotNull(entitlements.expiresAt),
-          gt(entitlements.expiresAt, now),
           sql`${entitlements.snapshot} ->> 'offerSlug' = ${offerSlug}`,
           sql`${entitlements.snapshot} -> 'accessPolicy' ->> 'mode' = 'fixed'`,
           excludeSourceId ? ne(entitlements.sourceId, excludeSourceId) : undefined,
         ),
       )
+    if (row?.unavailable) throw new EntitlementAccessUnavailableError()
     const latest = row?.latest
     return latest ? new Date(latest) : null
   }
@@ -252,8 +259,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
       .where(
         and(
           inArray(entitlements.userId, [...accountIds]),
-          eq(entitlements.status, 'active'),
-          or(isNull(entitlements.expiresAt), gt(entitlements.expiresAt, now)),
+          activeLicensedEntitlementAccess(entitlements, now),
           inArray(entitlements.sourceKind, ['payment', 'subscription']),
           sql`left(${entitlements.sourceId}, ${INSTITUTION_SOURCE_PREFIX.length}) <> ${INSTITUTION_SOURCE_PREFIX}`,
           sql`jsonb_typeof(${entitlements.snapshot} -> 'offerSlug') = 'string'`,
@@ -283,7 +289,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     // Predicado "ativo agora" reusado p/ `activeCount` e p/ o filtro de status='active'.
     // ⚠️ Em fragmento `sql` cru o Drizzle NÃO aplica o mapper da coluna: um Date
     // viraria `toString()` JS (inparseável no PG → 500). Passe ISO + cast.
-    const activeFilter = sql`${entitlements.status} = 'active' and (${entitlements.expiresAt} is null or ${entitlements.expiresAt} > ${now.toISOString()}::timestamptz)`
+    const activeFilter = activeEntitlementAccess(entitlements, now)
 
     // Membership (HAVING): mantém o grupo se ele tem ≥1 matrícula que casa o filtro.
     // As contagens do sumário continuam sobre o conjunto TODO do membro (não filtrado).

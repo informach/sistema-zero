@@ -8,7 +8,7 @@ export interface MemberSummary {
   userId: string
   /** Total de matrículas (qualquer status). */
   totalCount: number
-  /** Matrículas ATIVAS agora (status='active' E dentro da validade). */
+  /** Matrículas com acesso atual comprovado. O total físico permanece separado. */
   activeCount: number
   /** `granted_at` mais recente entre as matrículas do membro (ordenação da lista). */
   lastGrantedAt: Date
@@ -76,21 +76,25 @@ export interface EntitlementRepository {
   /** Only currently proved grants. Returned models cannot be passed to a writer. */
   listActiveByUser(userId: string, now: Date): Promise<EntitlementReadModel[]>
   /**
-   * A âncora da renovação antecipada (lote 15, `stackOnActiveSameOffer`): o MAIOR `expiresAt` das
-   * matrículas ATIVAS (status e validade em `now`) da conta, de COMPRA (`sourceKind: 'payment'`,
+   * A âncora da renovação antecipada (lote 15, `stackOnActiveSameOffer`): o maior fim de período
+   * pago comprovado depois de `now`, inclusive alocações futuras, de COMPRA (`sourceKind: 'payment'`,
    * nunca assinatura), da mesma oferta (`snapshot.offerSlug`) e de prazo fixo
    * (`snapshot.accessPolicy.mode = 'fixed'`). `excludeSourceId` tira as matrículas da própria
-   * compra (a reentrega do mesmo pagamento não empilha sobre si mesma). `null` = nenhuma.
+   * compra (a reentrega do mesmo pagamento não empilha sobre si mesma). `asOf` confere a prova
+   * no processamento; não confundir com a data histórica do pagamento. `null` = nenhuma.
+   * Compra anterior sem prova disponível exige recuperação; nunca ignorá-la para sobrepor prazos.
    */
   latestActiveFixedExpiry(
     userId: string,
     offerSlug: string,
     now: Date,
     excludeSourceId?: string,
+    asOf?: Date,
   ): Promise<Date | null>
   /**
    * Lote 16 (a contagem das famílias pagantes pelo código, rota interna do `institutions`): o
-   * subconjunto de `accountIds` com uma matrícula ATIVA (status e validade em `now`) PAGA
+   * subconjunto de `accountIds` com um período financeiro atual comprovado (uma restauração
+   * manual após estorno continua dando acesso, mas não conta como pagamento)
    * (`sourceKind` `payment` ou `subscription`) do plano pelo código (`snapshot.offerSlug` em
    * TEXTO, `plano-familia-codigo` ou com o prefixo `plano-familia-codigo-`) e que não vem de
    * instituição (`sourceId` sem `institution:`). Contas distintas. ⚠️ Espelho SQL do

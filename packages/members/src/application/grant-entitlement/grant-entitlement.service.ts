@@ -76,6 +76,7 @@ export interface GrantEntitlementCommand {
 }
 
 export interface GrantEntitlementDeps {
+  clock?: () => Date
   purchaseContracts?: PurchaseContractRepository
   unitOfWork?: GrantEntitlementUnitOfWork
   catalog: CatalogGateway
@@ -159,6 +160,7 @@ export class GrantEntitlementService {
       entitlements: scope.entitlements,
       purchaseContracts: scope.contracts,
       unitOfWork: undefined,
+      clock: scope.clock,
     })
     return scoped.executePrepared(prepared.cmd, prepared.offer, prepared.proposal)
   }
@@ -346,6 +348,7 @@ export class GrantEntitlementService {
       offerSlug,
       cmd.grantedAt,
       cmd.paymentId,
+      (this.deps.clock ?? (() => new Date()))(),
     )
     return current && current.getTime() > cmd.grantedAt.getTime() ? current : cmd.grantedAt
   }

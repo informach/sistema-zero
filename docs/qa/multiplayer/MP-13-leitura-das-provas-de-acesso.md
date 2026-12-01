@@ -119,3 +119,30 @@ Evidência final na árvore já integrada com as entregas externas:
 - Biome e `git diff --check`: sem erros nos arquivos alterados.
 
 O histórico e o CAS continuam sendo agregados de escrita. Sua classificação idempotente no writer não é uma liberação de leitura; as confirmações retornam modelos comprovados. Ainda faltam os predicados SQL diretos do item 5 e a qualificação/medição do item 6. O consumidor financeiro público continua fechado. Não houve push, deploy ou acesso a banco real de staging/produção.
+
+
+## Checkpoint dos leitores SQL e alocações (01/12/2026)
+
+O item 5 está em andamento. Foram integrados o ranking/liga e o alias do plano completo, os totais/filtros ativos do Admin, a contagem de pagantes pelo código e a alocação de compras antecipadas. Lembretes e mensagens de fim não foram declarados concluídos; serão migrados como conjunto, com os relógios e a continuidade de recurso descritos no subplano.
+
+`activeEntitlementAccess` usa a prova corrente da matrícula; prazo/status físicos não são autoridade. As duas leituras financeiras têm critério próprio: pagante exige um intervalo licenciado atual, enquanto a alocação consulta também o último período licenciado futuro. As consultas conferem originais, recibo/cabeça, auditoria, fonte/contrato e exclusão pelas funções SQL existentes, sem carregar corpos de capturas. A busca do último período usa o índice por definição/início, sem percorrer todos os intervalos.
+
+A revisão encontrou duas distinções necessárias. O início comercial é a data do pagamento; a prova só pode ser conferida no relógio atual do processamento, fornecido pela transação. Além disso, ignorar uma compra anterior em revisão permitiria sobreposição: esse caso agora lança `ENTITLEMENT_ACCESS_UNAVAILABLE`, reverte a nova transação e conserva os períodos existentes. Manual independente não reserva tempo pago. O ensaio financeiro real com três compras continua mostrando maio de 2028 sem reescrever o primeiro recibo. A corrida de duas renovações usa normalização financeira dentro do mesmo lock da conta.
+
+O ensaio real de estorno/restauração do Payments confirmou a distinção: a janela manual continua ativa, a hospedagem mantém o prazo manual e a família deixa de contar como pagante. Também não reserva uma renovação baseada nesse prazo gratuito.
+
+As fixtures SQL não promovem recibos atuais em originais. A matriz de famílias chama os serviços originais de concessão, com catálogo de fixture e uma fronteira financeira controlada explicitamente documentada. O UoW real verifica hash/observação e grava contrato, originais, períodos selados e cabeças. Isso não substitui a integração com Payments/ledger, coberta no arquivo financeiro real. As negativas com metadados legados continuam sem autoridade; a classificação desses metadados é comparada diretamente ao Core. A fixture da assinatura vencida agora nasce de uma compra realmente antiga, em vez de editar seu estado depois da concessão.
+
+Ranking e pagantes têm bancos próprios no passo DB de Members do CI (`RANKING_ACCESS_TEST_DATABASE_URL` e `CODE_PLAN_ACCESS_TEST_DATABASE_URL`). O caminho de CI foi executado localmente sobre um servidor descartável, incluindo a lista de responsáveis. As fixtures nativas usam a purga real com cerca de exclusão, sem desativar os guards de retenção. O caso de alocação saiu da fixture esparsa de `expire-lapsed`: passou a ser coberto com contratos e normalização reais no ensaio dos consumidores. O teste de microssegundos do ranking permanece com seus eventos/concorrência; a requalificação dos registros históricos continua sendo trabalho explícito do item 6.
+
+Verificação deste checkpoint:
+
+- Members completo: **3.064 passam, 860 pulados, zero falhas, 27.344 asserções**, 450 arquivos (`.cache/mp13-direct-readers-full-members.log`). O cenário removido da fixture esparsa foi transferido para a prova canônica, não perdido.
+- SQL conjunto: **88 passam, zero falhas, 732 asserções**, cinco arquivos (`.cache/mp13-direct-readers-final-sql.log`).
+- Caminho de bancos do CI: **12 passam, zero falhas, 272 asserções**, três arquivos (`.cache/mp13-direct-readers-ci-databases.log`).
+- Reforço final dos consumidores: **6 passam, zero falhas, 38 asserções**, inclusive rollback integral da tentativa de nova compra diante da anterior desconhecida (`.cache/mp13-direct-readers-final-consumers.log`). Esses seis já pertencem ao conjunto anterior; não somar como cenários distintos.
+- Tipos completos de Members e do grafo de testes Multiplayer, com o TypeScript 5.9.3 instalado nos pacotes, sem erros. O compilador recebe 8 GiB de heap e reutiliza os caches já conferidos. Uma invocação inicial por `bunx` selecionou outra versão; foi descartada e repetida com o binário fixado do projeto.
+
+Um matcher assíncrono do Bun 1.3.11 pendurava a rejeição com I/O real; a mesma operação aguardada diretamente retornou em menos de um segundo. As negativas agora aguardam a operação e conferem o código de domínio recebido. Não foi ampliado o timeout nem mudado o código produtivo para acomodar o runner. A primeira leitura do relógio SQL também revelou que o driver devolve texto; a fixture foi corrigida para converter o valor real, sem declarar um `Date` inexistente.
+
+Não houve nova migration, push, merge em staging, deploy ou uso de bancos de staging/produção. O consumidor financeiro público continua fechado até concluir os leitores restantes e a recuperação/qualificação histórica. Esse checkpoint não certifica a carga global do ranking nem milhares de fontes financeiras positivas.

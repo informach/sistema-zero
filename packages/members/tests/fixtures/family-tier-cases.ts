@@ -5,7 +5,11 @@ import {
   type FamilyTier,
   INSTITUTION_SOURCE_PREFIX,
 } from '@sistemazero/core/family-tier'
-import { GrantEntitlementService } from '../../src/application/grant-entitlement/grant-entitlement.service'
+import {
+  type GrantEntitlementCommand,
+  GrantEntitlementService,
+  type GrantResult,
+} from '../../src/application/grant-entitlement/grant-entitlement.service'
 import { GrantManualEntitlementService } from '../../src/application/grant-manual-entitlement/grant-manual-entitlement.service'
 import type { Course, CourseAudience } from '../../src/domain/course/course'
 import {
@@ -15,6 +19,8 @@ import {
 import type { PurchasedAccessPolicy } from '../../src/domain/entitlement/entitlement-snapshot'
 import type { FulfillmentSpec } from '../../src/domain/entitlement/fulfillment'
 import type { ResolvedOffer, ResolvedOfferItem } from '../../src/domain/ports/catalog-gateway.port'
+import type { EntitlementRepository } from '../../src/domain/ports/entitlement-repository.port'
+import type { IndependentEntitlementGrantWriter } from '../../src/domain/ports/independent-entitlement-grant.port'
 import {
   FakeCatalogGateway,
   InMemoryCourseRepository,
@@ -182,14 +188,18 @@ type Step = (ctx: {
   accountId: string
   buy: (
     offerRef: string,
-    how?: { subscription?: { intervalMonths: number }; accessPolicy?: PurchasedAccessPolicy },
+    how?: {
+      subscription?: { intervalMonths: number }
+      accessPolicy?: PurchasedAccessPolicy
+      grantedAt?: Date
+    },
   ) => Promise<void>
   manual: {
     execute(
       cmd: Parameters<GrantManualEntitlementService['execute']>[0],
     ): ReturnType<GrantManualEntitlementService['execute']>
   }
-  entitlements: InMemoryEntitlementRepository
+  entitlements: EntitlementRepository
 }) => Promise<unknown>
 
 const fixed = (durationValue: number, durationUnit: 'days' | 'months'): PurchasedAccessPolicy => ({
@@ -458,7 +468,7 @@ const SPECS: CaseSpec[] = [
     steps: [
       async ({ accountId, entitlements }) => {
         const productId = randomUUID()
-        entitlements.seed(
+        await entitlements.save(
           EntitlementAggregate.grant({
             id: randomUUID(),
             userId: accountId,
@@ -495,17 +505,11 @@ const SPECS: CaseSpec[] = [
     source: 'assinatura com validade passada: fora da régua e da coorte',
     kind: 'existing',
     steps: [
-      async (ctx) => {
-        await kidsCommunityMonthly(ctx)
-        for (const e of await ctx.entitlements.listByUserId(ctx.accountId)) {
-          const state = e.toSnapshot()
-          ctx.entitlements.byId.set(state.id, {
-            ...state,
-            status: 'expired',
-            expiresAt: new Date(FAMILY_TIER_NOW.getTime() - DAY),
-          })
-        }
-      },
+      ({ buy }) =>
+        buy('comunidade-dos-criadores-mensal', {
+          subscription: { intervalMonths: 1 },
+          grantedAt: new Date('2026-09-28T12:00:00.000Z'),
+        }),
     ],
     today: NONE,
     tier: 'nenhum',
@@ -678,14 +682,41 @@ const SPECS: CaseSpec[] = [
 ]
 
 /** Monta cada caso numa conta nova, pelos serviços de produção, com o catálogo do seed. */
-export async function buildFamilyTierCases(): Promise<FamilyTierCase[]> {
+export async function buildFamilyTierCases(
+  options: {
+    courseSuffix?: string
+    evaluationAt?: Date
+    persistence?: {
+      entitlements: EntitlementRepository
+      grantWriter: IndependentEntitlementGrantWriter
+      purchase(cmd: GrantEntitlementCommand, catalog: FakeCatalogGateway): Promise<GrantResult>
+    }
+  } = {},
+): Promise<FamilyTierCase[]> {
   const out: FamilyTierCase[] = []
+  const courseRef = (ref: string) => (options.courseSuffix ? `${ref}-${options.courseSuffix}` : ref)
+  const shiftDate = (date: Date) =>
+    new Date(
+      date.getTime() +
+        (options.evaluationAt ? options.evaluationAt.getTime() - FAMILY_TIER_NOW.getTime() : 0),
+    )
   for (const spec of SPECS) {
     const catalog = new FakeCatalogGateway()
-    for (const o of offers()) catalog.set(o.offerSlug, o)
+    for (const o of offers())
+      catalog.set(o.offerSlug, {
+        ...o,
+        items: o.items.map((item) => ({
+          ...item,
+          fulfillment:
+            item.fulfillment?.accessType === 'course' && item.fulfillment.courseRef
+              ? { ...item.fulfillment, courseRef: courseRef(item.fulfillment.courseRef) }
+              : item.fulfillment,
+        })),
+      })
     const courses = new InMemoryCourseRepository()
-    for (const c of FAMILY_TIER_COURSES) courses.courses.push(course(c.slug, c.audience))
-    const entitlements = new InMemoryEntitlementRepository()
+    for (const c of FAMILY_TIER_COURSES)
+      courses.courses.push({ ...course(c.slug, c.audience), slug: courseRef(c.slug) })
+    const entitlements = options.persistence?.entitlements ?? new InMemoryEntitlementRepository()
     const grant = new GrantEntitlementService({
       catalog,
       entitlements,
@@ -697,31 +728,43 @@ export async function buildFamilyTierCases(): Promise<FamilyTierCase[]> {
       catalog,
       courses,
       entitlements,
-      grantWriter: {
+      grantWriter: options.persistence?.grantWriter ?? {
         commit: async ({ items }) =>
           (await entitlements.saveMany([...items])) ? 'committed' : 'conflict',
       },
       newId: () => randomUUID(),
-      clock: () => GRANTED_AT,
+      clock: () => shiftDate(GRANTED_AT),
       logger: silentLogger,
     })
     const adminActorId = randomUUID(),
       manual = {
-        execute: (cmd: Parameters<GrantManualEntitlementService['execute']>[0]) =>
-          manualService.execute(cmd, { kind: 'admin', actorId: adminActorId }),
+        execute: (input: Parameters<GrantManualEntitlementService['execute']>[0]) => {
+          let cmd =
+            'courseRef' in input
+              ? { ...input, courseRef: courseRef(input.courseRef) }
+              : { ...input }
+          if ('expiresAt' in cmd && cmd.expiresAt)
+            cmd = { ...cmd, expiresAt: shiftDate(cmd.expiresAt) }
+          if (cmd.mode === 'offer' && cmd.anchorAt)
+            cmd = { ...cmd, anchorAt: shiftDate(cmd.anchorAt) }
+          return manualService.execute(cmd, { kind: 'admin', actorId: adminActorId })
+        },
       }
     const accountId = randomUUID()
     const buy: Parameters<Step>[0]['buy'] = async (offerRef, how = {}) => {
-      const result = await grant.execute({
+      const cmd: GrantEntitlementCommand = {
         userId: accountId,
         offerRef,
         paymentId: randomUUID(),
-        grantedAt: GRANTED_AT,
+        grantedAt: shiftDate(how.grantedAt ?? GRANTED_AT),
         ...(how.subscription
           ? { subscription: { subscriptionId: randomUUID(), ...how.subscription } }
           : {}),
         ...(how.accessPolicy ? { accessPolicy: how.accessPolicy } : {}),
-      })
+      }
+      const result = await (options.persistence
+        ? options.persistence.purchase(cmd, catalog)
+        : grant.execute(cmd))
       if (!result.offerFound || result.granted === 0)
         throw new Error(`a oferta ${offerRef} não concedeu nada`)
     }

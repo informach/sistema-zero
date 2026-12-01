@@ -23,6 +23,8 @@ import {
   notInArray,
   notLike,
   or,
+  type SQL,
+  type SQLWrapper,
   sql,
   sum,
 } from 'drizzle-orm'
@@ -85,6 +87,7 @@ import { RETIRED_ROOM_IDS } from '../../../domain/room/morada-retirement'
 import { RoomItemNotPurchasableError } from '../../../domain/room/room.errors'
 import { TROPHY_FOR_BADGE, TROPHY_SHELF_ITEM_ID } from '../../../domain/room/room-catalog'
 import type { Database } from './db'
+import { activeEntitlementAccess } from './entitlement-access.predicate'
 import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import { lockLearningOwner } from './learning-owner-lock'
 import { contentMissionOpportunities } from './mission-opportunities'
@@ -140,8 +143,7 @@ function activeAudienceAccessPredicate(
   options: { ignoreFamilyTier?: boolean } = {},
 ) {
   return and(
-    eq(entitlements.status, 'active'),
-    or(isNull(entitlements.expiresAt), gt(entitlements.expiresAt, now)),
+    activeEntitlementAccess(entitlements, now),
     or(
       and(eq(entitlements.accessType, 'course'), isNotNull(courses.id)),
       eq(entitlements.accessType, masterAccessType(audience)),
@@ -161,15 +163,22 @@ const fullPlanEntitlements = alias(entitlements, FULL_PLAN_ALIAS)
  * neutra ao Mural e NÃO é de um produto neutro pelo SKU (o perfil extra, lote 13). Mudou a régua
  * no core, mude aqui; `tests/db/ranking-sql.test.ts` confere os dois.
  */
-function countsAsOtherEntitlement(t: typeof fullPlanEntitlements) {
+export function countsAsOtherEntitlement(
+  t: Readonly<{
+    snapshot: SQLWrapper
+    sourceId: SQLWrapper
+    accessType: SQLWrapper
+    courseRef: SQLWrapper
+  }>,
+): SQL<boolean> {
   // Só o valor TEXTO conta, como no TypeScript (`typeof snapshot.sku === 'string'`): snapshot
   // antigo com outro tipo (ou um snapshot que nem é objeto) vira '' e a matrícula conta como outra.
   const textField = (field: 'sku' | 'offerSlug') =>
     sql<string>`(case when jsonb_typeof(${t.snapshot} -> ${sql.raw(`'${field}'`)}) = 'string' then ${t.snapshot} ->> ${sql.raw(`'${field}'`)} else '' end)`
   const sku = textField('sku')
   const offerSlug = textField('offerSlug')
-  return and(
-    notLike(t.sourceId, `${INSTITUTION_SOURCE_PREFIX}%`),
+  return sql<boolean>`${and(
+    notLike(sql`${t.sourceId}`, `${INSTITUTION_SOURCE_PREFIX}%`),
     sql<boolean>`${sku} <> ${CODE_PLAN_PRODUCT_SKU}`,
     sql<boolean>`${offerSlug} <> ${CODE_PLAN_PRODUCT_SKU}`,
     sql<boolean>`${offerSlug} not like ${`${CODE_PLAN_OFFER_SLUG_PREFIX}%`}`,
@@ -180,7 +189,7 @@ function countsAsOtherEntitlement(t: typeof fullPlanEntitlements) {
     ),
     // O SKU não-texto vira '' e fica fora da lista: conta como outra, como no TypeScript.
     notInArray(sku, [...FAMILY_TIER_NEUTRAL_PRODUCT_SKUS]),
-  )
+  )}`
 }
 
 /**
@@ -192,8 +201,7 @@ function accountHasFullPlan(accountId: typeof entitlements.userId, now: Date) {
   // O alias dentro do `sql` cru sai só com o nome: o FROM escreve a tabela de verdade e o apelido.
   return sql<boolean>`exists (select 1 from ${entitlements} as ${sql.identifier(FULL_PLAN_ALIAS)} where ${and(
     eq(fullPlanEntitlements.userId, accountId),
-    eq(fullPlanEntitlements.status, 'active'),
-    or(isNull(fullPlanEntitlements.expiresAt), gt(fullPlanEntitlements.expiresAt, now)),
+    activeEntitlementAccess(fullPlanEntitlements, now),
     countsAsOtherEntitlement(fullPlanEntitlements),
   )})`
 }

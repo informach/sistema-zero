@@ -5,6 +5,11 @@ import {
   INSTITUTION_SOURCE_PREFIX,
   isFullPlanTier,
 } from '@sistemazero/core/family-tier'
+import { eq } from 'drizzle-orm'
+import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
+import { applyMembersHistory } from '../../../multiplayer/tests/helpers/members-history'
+import { createMultiplayerRig } from '../../../multiplayer/tests/helpers/rig'
+import { PurgeUserDataService } from '../../src/application/admin/purge-user-data/purge-user-data.service'
 import type { EntitlementState } from '../../src/domain/entitlement/entitlement.aggregate'
 import { familyTierOfEntitlements } from '../../src/domain/entitlement/family-tier'
 import { localDateSaoPaulo } from '../../src/domain/gamification/gamification'
@@ -13,18 +18,42 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
+import {
+  countsAsOtherEntitlement,
+  DrizzleGamificationRepository,
+} from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { DrizzleIndependentEntitlementGrantWriter } from '../../src/infrastructure/persistence/drizzle/independent-entitlement-grant.transaction'
+import { entitlements as entitlementTable } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import {
   buildFamilyTierCases,
   FAMILY_TIER_COURSES,
-  FAMILY_TIER_NOW,
   type FamilyTierCase,
 } from '../fixtures/family-tier-cases'
-import { prepareTestDatabase } from './test-database'
+import { grantProvedFinancialFixture } from '../fixtures/proved-financial-purchase'
+import { grantProvedIndependentCourse } from '../fixtures/proved-independent-course'
+import { openKidsJourneyTestDatabase, optInKidsJourneyDatabase } from './kids-journey-database'
 
-const testDatabaseUrl = await prepareTestDatabase()
+const testDatabaseUrl = process.env.MP_TEST_DATABASE_URL
+  ? assertDisposableEnvironment(process.env).databaseUrl
+  : (optInKidsJourneyDatabase('RANKING_ACCESS_TEST_DATABASE_URL') ?? null)
+let rig: Awaited<ReturnType<typeof createMultiplayerRig>> | undefined
+beforeAll(async () => {
+  if (!testDatabaseUrl) return
+  if (process.env.MP_TEST_DATABASE_URL) {
+    rig = await createMultiplayerRig()
+    await applyMembersHistory(rig.db.sql)
+  } else {
+    const connection = await openKidsJourneyTestDatabase(testDatabaseUrl)
+    await connection.close()
+  }
+}, 60_000)
+afterAll(async () => {
+  await rig?.dispose()
+})
 if (!testDatabaseUrl) {
-  console.warn('[tests/db] Postgres indisponível (porta 5433?) — ranking SQL PULADO.')
+  console.warn('[tests/db] Ranking requer o runner SQL descartável — ranking SQL PULADO.')
 }
 
 describe.skipIf(!testDatabaseUrl)('ranking geral (SQL real)', () => {
@@ -45,7 +74,6 @@ describe.skipIf(!testDatabaseUrl)('ranking geral (SQL real)', () => {
   beforeAll(async () => {
     conn = createDbConnection(testDatabaseUrl as string)
     await conn.sql`create schema if not exists members`
-    await ensureTables(conn)
     repo = new DrizzleGamificationRepository(conn.db)
 
     const now = '2026-09-06T12:00:00.000Z'
@@ -56,15 +84,11 @@ describe.skipIf(!testDatabaseUrl)('ranking geral (SQL real)', () => {
         (${courseId}, ${courseSlug}, 'Ranking', 'published', 'kids', 'iniciante', '2d', true, ${now}, ${now})`
 
     for (const [index, userId] of users.entries()) {
-      await conn.sql`
-        insert into members.entitlements
-          (id, version, user_id, product_id, product_kind, access_type, course_ref, snapshot,
-           status, source_kind, source_id, granted_at, expires_at, idempotency_key, created_at, updated_at)
-        values
-          (${randomUUID()}, 0, ${userId}, ${randomUUID()}, 'course', 'course', ${courseSlug},
-           ${JSON.stringify({ name: 'Ranking' })}::jsonb, 'active', 'manual', ${`ranking-${index}`},
-           ${now}, ${userId === expired ? '2026-09-01T00:00:00.000Z' : null},
-           ${`ranking-${courseId}-${index}`}, ${now}, ${now})`
+      await grantNativeCourse(conn, userId, courseSlug, new Date(now), {
+        sourceId: `ranking-${index}`,
+        grantedAt: new Date('2026-08-01T12:00:00.000Z'),
+        expiresAt: userId === expired ? new Date('2026-09-01T00:00:00.000Z') : null,
+      })
     }
 
     const profileXpByUser = new Map([
@@ -106,7 +130,7 @@ describe.skipIf(!testDatabaseUrl)('ranking geral (SQL real)', () => {
     await conn.sql`delete from members.xp_events where user_id in ${conn.sql(testUsers)}`
     await conn.sql`delete from members.mission_claims where user_id in ${conn.sql(testUsers)}`
     await conn.sql`delete from members.gamification_profiles where user_id in ${conn.sql(testUsers)}`
-    await conn.sql`delete from members.entitlements where user_id in ${conn.sql(users)}`
+    await purgeAccounts(conn, users)
     await conn.sql`delete from members.courses where id = ${courseId}`
     await conn.close()
   })
@@ -284,140 +308,6 @@ describe.skipIf(!testDatabaseUrl)('ranking geral (SQL real)', () => {
   })
 })
 
-async function ensureTables(conn: DbConnection) {
-  await conn.sql.unsafe('create table if not exists members.courses (id uuid primary key)')
-  for (const column of [
-    "slug text not null default ''",
-    "title text not null default ''",
-    "status text not null default 'published'",
-    "audience text not null default 'kids'",
-    "level text not null default 'iniciante'",
-    "track text not null default '2d'",
-    'sequential_lock boolean not null default true',
-    'video_before_activity boolean not null default false',
-    'created_at timestamptz not null default now()',
-    'updated_at timestamptz not null default now()',
-    // Cursos ao vivo (0113): as consultas da Jornada/Estúdio filtram a modalidade.
-    "modality text not null default 'recorded'",
-  ]) {
-    await conn.sql.unsafe(`alter table members.courses add column if not exists ${column}`)
-  }
-
-  await conn.sql.unsafe('create table if not exists members.entitlements (id uuid primary key)')
-  for (const column of [
-    'version integer not null default 0',
-    'user_id uuid not null',
-    // Como no schema real: cada fixture fornece a identidade do seu produto.
-    'product_id uuid not null',
-    "product_kind text not null default 'course'",
-    "access_type text not null default 'course'",
-    'course_ref text',
-    "snapshot jsonb not null default '{}'::jsonb",
-    "status text not null default 'active'",
-    "source_kind text not null default 'manual'",
-    "source_id text not null default ''",
-    'granted_at timestamptz not null default now()',
-    'expires_at timestamptz',
-    "idempotency_key text not null default ''",
-    'created_at timestamptz not null default now()',
-    'updated_at timestamptz not null default now()',
-  ]) {
-    await conn.sql.unsafe(`alter table members.entitlements add column if not exists ${column}`)
-  }
-
-  await conn.sql.unsafe(
-    'create table if not exists members.gamification_profiles (id uuid primary key)',
-  )
-  for (const column of [
-    'id uuid',
-    'user_id uuid not null',
-    'account_id uuid not null',
-    "audience text not null default 'kids'",
-    'xp integer not null default 0',
-    'streak_current integer not null default 0',
-    'streak_best integer not null default 0',
-    'last_activity_date date',
-    'privileged boolean not null default false',
-    'coin_balance integer not null default 0',
-    'coins_earned_today integer not null default 0',
-    'coins_earned_date date',
-    'lifetime_coins_earned integer not null default 0',
-    'streak_freezes integer not null default 0',
-    'created_at timestamptz not null default now()',
-    'updated_at timestamptz not null default now()',
-  ]) {
-    await conn.sql.unsafe(
-      `alter table members.gamification_profiles add column if not exists ${column}`,
-    )
-  }
-
-  await conn.sql.unsafe('create table if not exists members.xp_events (id uuid primary key)')
-  for (const column of [
-    'user_id uuid not null',
-    "audience text not null default 'adult'",
-    "source_type text not null default 'lesson_complete'",
-    'source_id uuid not null',
-    'amount integer not null default 0',
-    'source_level text',
-    'source_track text',
-    'source_career_slot smallint',
-    'transaction_id xid8 not null default pg_current_xact_id()',
-    'created_at timestamptz not null default now()',
-  ]) {
-    await conn.sql.unsafe(`alter table members.xp_events add column if not exists ${column}`)
-  }
-  await conn.sql.unsafe(
-    'create unique index if not exists xp_events_user_source_uq on members.xp_events (user_id, source_type, source_id)',
-  )
-  await conn.sql.unsafe(
-    'create index if not exists xp_events_ranking_snapshot_idx on members.xp_events (audience, transaction_id, user_id)',
-  )
-
-  await conn.sql.unsafe('create table if not exists members.mission_claims (id uuid primary key)')
-  for (const column of [
-    'id uuid',
-    'user_id uuid not null',
-    "audience text not null default 'kids'",
-    "mission_slug text not null default ''",
-    "period_key text not null default ''",
-    'claimed_at timestamptz not null default now()',
-  ]) {
-    await conn.sql.unsafe(`alter table members.mission_claims add column if not exists ${column}`)
-  }
-  await conn.sql.unsafe(
-    'create unique index if not exists mission_claims_user_mission_period_uq on members.mission_claims (user_id, audience, mission_slug, period_key)',
-  )
-
-  // A coorte do Kids lê a chave dos pais (lote 12): a tabela vem da migration de verdade.
-  const [parentControlsTable] =
-    await conn.sql`select to_regclass('members.parent_controls') as name`
-  if (!parentControlsTable?.name) {
-    const ddl = await Bun.file(
-      new URL(
-        '../../src/infrastructure/persistence/drizzle/migrations/0177_parent_controls.sql',
-        import.meta.url,
-      ),
-    ).text()
-    await conn.sql.unsafe(ddl.replaceAll('--> statement-breakpoint', ''))
-  }
-
-  await conn.sql.unsafe(
-    'create table if not exists members.league_membership (id uuid primary key)',
-  )
-  for (const column of [
-    'user_id uuid not null',
-    'account_id uuid not null',
-    "audience text not null default 'kids'",
-    "week_key text not null default ''",
-    "tier text not null default 'bronze'",
-    'created_at timestamptz not null default now()',
-  ]) {
-    await conn.sql.unsafe(
-      `alter table members.league_membership add column if not exists ${column}`,
-    )
-  }
-}
-
 describe.skipIf(!testDatabaseUrl)(
   'chave dos pais no ranking e na liga gerais (lote 12, SQL real)',
   () => {
@@ -458,7 +348,6 @@ describe.skipIf(!testDatabaseUrl)(
     beforeAll(async () => {
       conn = createDbConnection(testDatabaseUrl as string)
       await conn.sql`create schema if not exists members`
-      await ensureTables(conn)
       repo = new DrizzleGamificationRepository(conn.db)
       for (const [id, audience] of [
         [kidsCourseId, 'kids'],
@@ -476,15 +365,7 @@ describe.skipIf(!testDatabaseUrl)(
         [otherFamily, 'kids'],
         [adultAccount, 'adult'],
       ] as const) {
-        await conn.sql`
-        insert into members.entitlements
-          (id, version, user_id, product_id, product_kind, access_type, course_ref, snapshot,
-           status, source_kind, source_id, granted_at, expires_at, idempotency_key, created_at,
-           updated_at)
-        values
-          (${randomUUID()}, 0, ${account}, ${randomUUID()}, 'course', 'course',
-           ${`chave-${audience}-${suffix}`}, ${JSON.stringify({ name: 'Chave' })}::jsonb, 'active',
-           'manual', ${randomUUID()}, ${at}, null, ${randomUUID()}, ${at}, ${at})`
+        await grantNativeCourse(conn, account, `chave-${audience}-${suffix}`, now)
       }
       for (const [userId, accountId, audience, xp] of [
         [hidden, family, 'kids', 100],
@@ -520,7 +401,7 @@ describe.skipIf(!testDatabaseUrl)(
       await conn.sql`delete from members.parent_controls where user_id in ${conn.sql(profiles)}`
       await conn.sql`delete from members.league_membership where user_id in ${conn.sql(profiles)}`
       await conn.sql`delete from members.gamification_profiles where user_id in ${conn.sql(profiles)}`
-      await conn.sql`delete from members.entitlements where user_id in ${conn.sql(accounts)}`
+      await purgeAccounts(conn, accounts)
       await conn.sql`delete from members.courses where id in ${conn.sql([kidsCourseId, adultCourseId])}`
       await conn.close()
     })
@@ -573,7 +454,8 @@ describe.skipIf(!testDatabaseUrl)(
 )
 
 describe.skipIf(!testDatabaseUrl)('degrau da família na coorte geral (lote 12, SQL real)', () => {
-  const now = FAMILY_TIER_NOW
+  // Shift original purchase dates together; capture the read clock after actual SQL fulfillment.
+  let now = new Date()
   const suffix = randomUUID().slice(0, 8)
   const courseIds: string[] = []
   const profileIds: string[] = []
@@ -584,10 +466,6 @@ describe.skipIf(!testDatabaseUrl)('degrau da família na coorte geral (lote 12, 
 
   // Os slugs dos cursos ganham um sufixo da rodada (o banco de teste é compartilhado); as chaves
   // de comunidade ficam como são (a visita neutra é reconhecida pela chave).
-  const courseRef = (state: EntitlementState) =>
-    state.accessType === 'course' && state.courseRef
-      ? `${state.courseRef}-${suffix}`
-      : state.courseRef
   const caseNamed = (prefix: string) => {
     const found = cases.find((c) => c.name.startsWith(prefix))
     if (!found) throw new Error(`caso ausente: ${prefix}`)
@@ -597,9 +475,7 @@ describe.skipIf(!testDatabaseUrl)('degrau da família na coorte geral (lote 12, 
   beforeAll(async () => {
     conn = createDbConnection(testDatabaseUrl as string)
     await conn.sql`create schema if not exists members`
-    await ensureTables(conn)
     repo = new DrizzleGamificationRepository(conn.db)
-    cases = await buildFamilyTierCases()
     const at = now.toISOString()
     for (const c of FAMILY_TIER_COURSES) {
       const id = randomUUID()
@@ -611,33 +487,34 @@ describe.skipIf(!testDatabaseUrl)('degrau da família na coorte geral (lote 12, 
           (${id}, ${`${c.slug}-${suffix}`}, ${c.slug}, 'published', ${c.audience}, 'iniciante',
            '2d', true, ${at}, ${at})`
     }
-    for (const c of cases) {
-      for (const s of c.states) {
-        await conn.sql`
-          insert into members.entitlements
-            (id, version, user_id, product_id, product_kind, access_type, course_ref, snapshot,
-             status, source_kind, source_id, granted_at, expires_at, idempotency_key, created_at,
-             updated_at)
-          values
-            (${s.id}, 0, ${s.userId}, ${s.productId}, ${s.productKind}, ${s.accessType},
-             ${courseRef(s)}, ${JSON.stringify(s.snapshot)}::jsonb, ${s.status}, ${s.sourceKind},
-             ${s.sourceId}, ${s.grantedAt.toISOString()}, ${s.expiresAt?.toISOString() ?? null},
-             ${s.idempotencyKey}, ${at}, ${at})`
-      }
-    }
-  })
+    const entitlements = new DrizzleEntitlementRepository(conn.db)
+    cases = await buildFamilyTierCases({
+      courseSuffix: suffix,
+      evaluationAt: now,
+      persistence: {
+        entitlements,
+        grantWriter: new DrizzleIndependentEntitlementGrantWriter(
+          conn.db,
+          () => new Date(now.getTime() - 86_400_000),
+        ),
+        purchase: (cmd, catalog) => grantProvedFinancialFixture(conn.db, cmd, catalog),
+      },
+    })
+    const [clock] = await conn.sql<{ at: string }[]>`select clock_timestamp() as at`
+    if (!clock) throw new Error('SQL clock unavailable')
+    now = new Date(Math.max(new Date(clock.at).getTime(), Date.now()))
+  }, 60_000)
 
   afterAll(async () => {
     if (!conn) return
     const accounts = [...cases.map((c) => c.accountId), ...extraAccounts]
     if (profileIds.length > 0)
       await conn.sql`delete from members.gamification_profiles where user_id in ${conn.sql(profileIds)}`
-    if (accounts.length > 0)
-      await conn.sql`delete from members.entitlements where user_id in ${conn.sql(accounts)}`
+    if (accounts.length > 0) await purgeAccounts(conn, accounts)
     if (courseIds.length > 0)
       await conn.sql`delete from members.courses where id in ${conn.sql(courseIds)}`
     await conn.close()
-  })
+  }, 30_000)
 
   test('cada tipo de matrícula: a coorte SQL = a régua de antes E o degrau do core', async () => {
     expect(cases.length).toBeGreaterThanOrEqual(30)
@@ -753,8 +630,39 @@ describe.skipIf(!testDatabaseUrl)('degrau da família na coorte geral (lote 12, 
         snapshot: c.snapshot as EntitlementState['snapshot'],
       }
       const full = familyTierOfEntitlements([institution, legacy]).fullPlan
-      const inCohort = await repo.hasActiveAudienceAccess(accountId, 'kids', now)
-      expect({ caso: c.name, inCohort }).toEqual({ caso: c.name, inCohort: full })
+      // Metadata classification is independent of permission. Malformed legacy rows are
+      // compared directly to Core, and never promoted into an original access authority.
+      const classification = await conn.db
+        .select({ other: countsAsOtherEntitlement(entitlementTable) })
+        .from(entitlementTable)
+        .where(eq(entitlementTable.userId, accountId))
+      expect({ caso: c.name, full: classification.some((row) => row.other) }).toEqual({
+        caso: c.name,
+        full,
+      })
+      expect(await repo.hasActiveAudienceAccess(accountId, 'kids', now)).toBe(false)
     }
   })
 })
+
+async function grantNativeCourse(
+  conn: DbConnection,
+  userId: string,
+  courseRef: string,
+  at: Date,
+  options: { sourceId?: string; grantedAt?: Date; expiresAt?: Date | null } = {},
+) {
+  return grantProvedIndependentCourse(conn.db, {
+    userId,
+    courseRef,
+    asOf: at,
+    grantedAt: options.grantedAt ?? at,
+    sourceId: options.sourceId,
+    expiresAt: options.expiresAt,
+  })
+}
+
+async function purgeAccounts(conn: DbConnection, accounts: readonly string[]) {
+  const purge = new PurgeUserDataService(new DrizzleUserDataPurgeRepository(conn.db))
+  for (const userId of accounts) await purge.execute({ userId, profileIds: [] })
+}

@@ -184,6 +184,7 @@ export class DrizzleFinancialSourceUnitOfWork implements FinancialSourceUnitOfWo
       }
       const scope: FinancialSourceScope = Object.freeze({
         accountId,
+        clock: () => this.now(),
         source: Object.freeze({ ...reference.source }),
         observation: freezeObservation(observation),
         normalizeRights: async () =>

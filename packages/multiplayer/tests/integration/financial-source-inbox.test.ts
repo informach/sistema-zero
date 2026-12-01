@@ -108,6 +108,7 @@ async function fixture(
     multiplayer?: boolean
     hosting?: 'missing' | 'none'
     visitorAudience?: 'kids' | 'adult'
+    offerSlug?: string
   } = {},
 ) {
   const consumerId = 'actual-payments-owner',
@@ -135,7 +136,7 @@ async function fixture(
   const fulfillment: PurchaseFulfillmentSnapshot = options.fulfillment ?? {
     version: 1,
     offerId: randomUUID(),
-    offerSlug: `source-${randomUUID()}`,
+    offerSlug: options.offerSlug ?? `source-${randomUUID()}`,
     advertisedAccessDays: null,
     items: [0, 1].map((index) => ({
       productId: randomUUID(),
@@ -1782,7 +1783,7 @@ test('derived Kids and adult permanent Mural visitors do not become hosting righ
 })
 
 test('real Admin revocation and shorter restoration produce separate manual authority that survives a real recorded refund', async () => {
-  const f = await fixture({ multiplayer: true }),
+  const f = await fixture({ multiplayer: true, offerSlug: 'plano-familia-codigo-6-meses' }),
     cut = f.clock().getTime(),
     release = cut + 1,
     requested = new Date(release + 86400000)
@@ -1790,6 +1791,10 @@ test('real Admin revocation and shorter restoration produce separate manual auth
     await f.prepared.apply(scope)
     await scope.normalizeRights()
   })
+  const payerRepository = new DrizzleEntitlementRepository(connection.db)
+  expect(await payerRepository.listCodePlanPayerAccounts([f.accountId], f.clock())).toEqual([
+    f.accountId,
+  ])
   const item = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
     `payment:${f.source.id}:${f.fulfillment.items[0]?.productId}`,
   )
@@ -1830,6 +1835,15 @@ test('real Admin revocation and shorter restoration produce separate manual auth
   const [manualAfter] = await rig.db
     .sql`select s.snapshot from members.studio_hosting_source_heads h join members.studio_hosting_source_snapshots s using(source_kind,source_id,source_version) where h.source_id=${manualId}`
   expect(manualAfter?.snapshot).toEqual(manualBefore?.snapshot)
+  expect(await payerRepository.listCodePlanPayerAccounts([f.accountId], f.clock())).toEqual([])
+  expect(
+    await payerRepository.latestActiveFixedExpiry(f.accountId, f.fulfillment.offerSlug, f.clock()),
+  ).toBeNull()
+  expect(
+    (await payerRepository.readAccessByIds(f.accountId, [item.id], f.clock()))
+      .get(item.id)
+      ?.isActiveAt(f.clock()),
+  ).toBe(true)
   const binding: PublicationBinding = {
     publicationId: randomUUID(),
     revision: 'a'.repeat(64),

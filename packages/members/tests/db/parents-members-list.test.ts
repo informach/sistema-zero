@@ -1,7 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { PurgeUserDataService } from '../../src/application/admin/purge-user-data/purge-user-data.service'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
+import { grantProvedIndependentCourse } from '../fixtures/proved-independent-course'
 import { openKidsJourneyTestDatabase } from './kids-journey-database'
 
 const target = process.env.PARENTS_LEARNERS_TEST_DATABASE_URL
@@ -35,15 +38,21 @@ describe.skipIf(!target)('lista de responsáveis no Postgres real', () => {
       [expired, 'course', parentSlug, '2026-11-18T00:00:00Z', '2026-11-19T00:00:00Z'],
       [expired, 'course', adultSlug, '2026-11-22T01:00:00Z', null],
     ] as const) {
-      const id = randomUUID()
-      await connection.sql`insert into members.entitlements(id,user_id,product_id,product_kind,access_type,course_ref,snapshot,status,source_kind,source_id,idempotency_key,granted_at,expires_at,created_at,updated_at)
-      values(${id},${userId},${randomUUID()},'course',${accessType},${courseRef},'{}'::jsonb,'active','manual',${id},${id},${grantedAt}::timestamptz,${expiresAt}::timestamptz,now(),now())`
+      await grantProvedIndependentCourse(connection.db, {
+        userId,
+        accessType,
+        courseRef,
+        grantedAt: new Date(grantedAt),
+        asOf: now,
+        expiresAt: expiresAt ? new Date(expiresAt) : null,
+      })
     }
   }, 60000)
   afterAll(async () => {
     if (!connection) return
     try {
-      await connection.sql`delete from members.entitlements where user_id in ${connection.sql(users)}`
+      const purge = new PurgeUserDataService(new DrizzleUserDataPurgeRepository(connection.db))
+      for (const userId of users) await purge.execute({ userId, profileIds: [] })
       await connection.sql`delete from members.courses where id in ${connection.sql([parentId, adultId])}`
     } finally {
       await connection.close()

@@ -10,7 +10,10 @@ import { rethrowFinancialWriterError } from './financial-writer-error'
 import { DrizzlePurchaseContractRepository } from './purchase-contract.repository'
 
 export class DrizzleGrantEntitlementUnitOfWork implements GrantEntitlementUnitOfWork {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
   async run<T>(
     accountId: string,
     operation: (scope: GrantEntitlementScope) => Promise<T>,
@@ -24,6 +27,7 @@ export class DrizzleGrantEntitlementUnitOfWork implements GrantEntitlementUnitOf
         set_config('members.entitlement_admin_action_id','',true)`)
         return operation({
           accountId: lockedAccountId,
+          clock: () => new Date(this.clock().getTime()),
           entitlements: new DrizzleEntitlementRepository(tx),
           contracts: new DrizzlePurchaseContractRepository(tx),
         })

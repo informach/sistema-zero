@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { basename, dirname, resolve } from 'node:path'
 import type { PurchaseFulfillmentSnapshot } from '@sistemazero/core/commerce'
+import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { collectCatalogBenefitsPlan } from '../../../../scripts/multiplayer/catalog-benefits-plan'
 import {
   assertDisposableEnvironment,
@@ -30,6 +31,7 @@ import { DrizzleGrantEntitlementUnitOfWork } from '../../../members/src/infrastr
 import { createHostingBenefitsAuditConnection } from '../../../members/src/infrastructure/persistence/drizzle/hosting-benefits-audit'
 import { hostingInbox } from '../../../members/src/infrastructure/persistence/drizzle/hosting-schema'
 import { DrizzlePurchaseContractRepository } from '../../../members/src/infrastructure/persistence/drizzle/purchase-contract.repository'
+import { grantProvedFinancialFixture } from '../../../members/tests/fixtures/proved-financial-purchase'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
 import { sqlRejection } from '../helpers/sql-error'
@@ -164,6 +166,7 @@ test('preparação executa a concessão na mesma transação de uma inbox e cons
       const accountId = await lockBillingAccount(tx, command.userId)
       const result = await prepared.apply({
         accountId,
+        clock: () => new Date(),
         entitlements: new DrizzleEntitlementRepository(tx),
         contracts: new DrizzlePurchaseContractRepository(tx),
       })
@@ -245,16 +248,28 @@ test('falha no segundo item reverte contrato, itens e recibo, permitindo nova en
 test('duas renovações antecipadas concorrentes empilham seis meses sem perder dias', async () => {
   const { command, fulfillment } = fixture()
   fulfillment.stackOnActiveSameOffer = true
+  command.grantedAt = new Date('2026-01-31T12:00:00.000Z')
   const second = { ...command, paymentId: randomUUID() }
-  const results = await Promise.all([service().execute(command), service().execute(second)])
+  const catalog = {
+    async resolveOfferEntitlements() {
+      throw new Error('Frozen purchase must not consult catalog')
+    },
+  }
+  // Each contender normalizes the original paid source before releasing the account lock.
+  // An unnormalized legacy receipt cannot be used as the next paid allocation.
+  const deliver = (input: GrantEntitlementCommand) =>
+    grantProvedFinancialFixture(connection.db, input, catalog)
+  const results = await Promise.all([deliver(command), deliver(second)])
   expect(results.map((result) => result.granted)).toEqual([1, 1])
   const rows = await rig.db
     .sql`select snapshot,expires_at from members.entitlements where user_id=${command.userId} order by expires_at`
   expect(rows.map((row) => new Date(row.expires_at).toISOString())).toEqual([
-    '2027-07-31T12:00:00.000Z',
-    '2028-01-31T12:00:00.000Z',
+    addUtcCalendarMonths(command.grantedAt, 6).toISOString(),
+    addUtcCalendarMonths(command.grantedAt, 12).toISOString(),
   ])
-  expect(rows[1]!.snapshot.accessStartsAt).toBe('2027-07-31T12:00:00.000Z')
+  expect(rows[1]!.snapshot.accessStartsAt).toBe(
+    addUtcCalendarMonths(command.grantedAt, 6).toISOString(),
+  )
   expect((await service().execute(command)).granted).toBe(0)
 })
 

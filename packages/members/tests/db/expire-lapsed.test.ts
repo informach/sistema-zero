@@ -229,64 +229,6 @@ describe.skipIf(!testDatabaseUrl)('expireLapsed no Postgres real', () => {
     }
   })
 
-  test('lote 15: a âncora da renovação é a maior validade ativa de compra fixa da mesma oferta', async () => {
-    const conta = randomUUID()
-    const outra = randomUUID()
-    const fixed = (offerSlug: string) =>
-      JSON.stringify({
-        offerSlug,
-        accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' },
-      })
-    const linha = async (o: {
-      userId?: string
-      offerSlug?: string
-      snapshot?: string
-      status?: string
-      sourceKind?: string
-      sourceId: string
-      expiresAt: string | null
-    }) => {
-      const id = randomUUID()
-      await conn.sql`
-        insert into members.entitlements
-          (id, user_id, product_id, snapshot, status, source_kind, source_id, expires_at, idempotency_key)
-        values (${id}, ${o.userId ?? conta}, ${randomUUID()},
-          ${o.snapshot ?? fixed(o.offerSlug ?? 'plano-familia-codigo-6-meses')}::jsonb,
-          ${o.status ?? 'active'}, ${o.sourceKind ?? 'payment'}, ${`${marca}${o.sourceId}`},
-          ${o.expiresAt}, ${`${marca}${o.sourceId}-${id}`})
-      `
-    }
-    await linha({ sourceId: 'c6-a', expiresAt: '2000-03-01T00:00:00Z' })
-    await linha({ sourceId: 'c6-b', expiresAt: '2000-05-01T00:00:00Z' })
-    // Não contam: vencida, revogada, assinatura, outra oferta, vitalícia, sem prazo fixo, outra conta.
-    await linha({ sourceId: 'velha', expiresAt: '1999-12-01T00:00:00Z' })
-    await linha({ sourceId: 'revogada', status: 'revoked', expiresAt: '2000-09-01T00:00:00Z' })
-    await linha({
-      sourceId: 'assinatura',
-      sourceKind: 'subscription',
-      expiresAt: '2000-09-01T00:00:00Z',
-    })
-    await linha({
-      sourceId: 'outra-oferta',
-      offerSlug: 'comunidade-dos-criadores-anual',
-      expiresAt: '2000-09-01T00:00:00Z',
-    })
-    await linha({ sourceId: 'vitalicia', expiresAt: null })
-    await linha({
-      sourceId: 'sem-fixo',
-      snapshot: JSON.stringify({ offerSlug: 'plano-familia-codigo-6-meses' }),
-      expiresAt: '2000-09-01T00:00:00Z',
-    })
-    await linha({ userId: outra, sourceId: 'outra-conta', expiresAt: '2000-09-01T00:00:00Z' })
-
-    const slug = 'plano-familia-codigo-6-meses'
-    expect((await repo.latestActiveFixedExpiry(conta, slug, agora))?.toISOString()).toBe(
-      '2000-05-01T00:00:00.000Z',
-    )
-    // Sem as matrículas da própria compra (a reentrega do mesmo pagamento).
-    expect(
-      (await repo.latestActiveFixedExpiry(conta, slug, agora, `${marca}c6-b`))?.toISOString(),
-    ).toBe('2000-03-01T00:00:00.000Z')
-    expect(await repo.latestActiveFixedExpiry(randomUUID(), slug, agora)).toBeNull()
-  })
+  // Paid allocation reads are covered by effective-access-consumers.test.ts with real
+  // original contracts/projections; the sparse expiry fixture owns only physical status updates.
 })
