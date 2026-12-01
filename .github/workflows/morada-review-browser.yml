@@ -1,0 +1,107 @@
+{
+  "name": "Morada — reproduções e correções no navegador",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/morada-trofeus-assets-20261201"
+      ],
+      "paths": [
+        "ops/morada-review-browser/**",
+        ".github/workflows/morada-review-browser.yml"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "morada-review-browser-20261201",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "browser": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "phase": [
+            "before",
+            "after"
+          ]
+        }
+      },
+      "env": {
+        "CODE_DIR": "${{ github.workspace }}/code",
+        "EVIDENCE_DIR": "${{ github.workspace }}/browser-evidence"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "path": "operator",
+            "sparse-checkout": "ops/morada-review-browser"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "04817f100ea84e2bc83f644a2bb1e7df3f653cda",
+            "path": "code"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Aplicar a conferência às APIs reais",
+          "run": "git apply ../operator/ops/morada-review-browser/qa.patch\nif [ \"${{ matrix.phase }}\" = after ]; then git apply ../operator/ops/morada-review-browser/fix.patch; fi",
+          "working-directory": "code"
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile",
+          "working-directory": "code"
+        },
+        {
+          "name": "Preparar fontes Ubuntu verificadas",
+          "run": "sudo \"$(command -v bun)\" --no-env-file scripts/ci/configure-ubuntu-apt.mjs",
+          "working-directory": "code"
+        },
+        {
+          "name": "Instalar Chromium",
+          "run": "bun x --no-install playwright install --with-deps chromium",
+          "working-directory": "code/packages/community-kids"
+        },
+        {
+          "name": "Reproduzir antes ou conferir depois das correções",
+          "run": "node operator/ops/morada-review-browser/browser-runner.mjs",
+          "env": {
+            "MORADA_QA_R2_AUTH": "${{ secrets.MORADA_QA_R2_AUTH_20261201 }}",
+            "ROOM_QA_SCRIPT": "packages/community-kids/scripts/room-review-smoke.ts",
+            "ROOM_REVIEW_EXPECTED_FAILURES": "${{ matrix.phase == 'before' && 'legacy-drag-frame,two-finger-release,abandoned-trophy-session,one-undo-for-shelf-and-trophy' || '' }}"
+          }
+        },
+        {
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "morada-review-${{ matrix.phase }}-${{ github.run_id }}",
+            "path": "browser-evidence",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
