@@ -180,6 +180,10 @@ export function buildApp(
     grant?: GrantEntitlementService
     webhookProcessed?: import('../src/domain/ports/processed-webhook-repository.port').ProcessedWebhookRepository
     memberDetailEntitlements?: import('../src/domain/ports/entitlement-repository.port').EntitlementRepository
+    courseCardEntitlements?: Pick<
+      import('../src/domain/ports/entitlement-repository.port').EntitlementRepository,
+      'listActiveByUser' | 'resolveCourseAccessBatch'
+    >
     courseAccessEntitlements?: Pick<
       import('../src/domain/ports/entitlement-repository.port').EntitlementRepository,
       'resolveCourseAccess' | 'listActiveByUser'
@@ -550,7 +554,7 @@ export function buildApp(
     accessCheck,
     clock,
     new ListMyCoursesService(
-      entitlements,
+      opts.courseCardEntitlements ?? entitlements,
       courses,
       progress,
       positions,
@@ -594,7 +598,7 @@ export function buildApp(
     members: {
       adultJourney,
       listMyCourses: new ListMyCoursesService(
-        entitlements,
+        opts.courseCardEntitlements ?? entitlements,
         courses,
         progress,
         positions,

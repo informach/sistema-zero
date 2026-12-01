@@ -306,6 +306,18 @@ export class InMemoryEntitlementRepository implements EntitlementRepository {
     return { status: 'active', entitlement, window: entitlement.resolution.window }
   }
 
+  async resolveCourseAccessBatch(
+    userId: string,
+    courseRefs: readonly string[],
+    now: Date,
+    opts?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
+  ): Promise<ReadonlyMap<string, CourseEntitlementReadDecision>> {
+    const result = new Map<string, CourseEntitlementReadDecision>()
+    for (const ref of new Set(courseRefs))
+      result.set(ref, await this.resolveCourseAccess(userId, ref, now, opts))
+    return result
+  }
+
   async listActiveByUser(userId: string, now: Date): Promise<EntitlementReadModel[]> {
     return [...this.byId.values()]
       .filter((state) => state.userId === userId && isActive(state, now) && state.grantedAt <= now)

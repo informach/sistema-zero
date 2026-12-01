@@ -97,7 +97,7 @@ function httpFixture(
     catalog = new FakeCatalogGateway(),
     courses = new InMemoryCourseRepository(),
     slug = `native-http-${randomUUID()}`
-  seedSampleCourse(courses, slug, 'published', 'kids')
+  const grantCourse = seedSampleCourse(courses, slug, 'published', 'kids')
   const grantManual = new GrantManualEntitlementService({
       catalog,
       courses,
@@ -113,7 +113,7 @@ function httpFixture(
       requireAdmin: true,
       internalToken: token,
     })
-  return { ...built, slug, token, grantCatalog: catalog }
+  return { ...built, slug, token, grantCatalog: catalog, grantCourseId: grantCourse.courseId }
 }
 
 test('two actual HTTP executors serialize one original and never overwrite the winning authenticated provenance', async () => {
@@ -827,4 +827,102 @@ test('real course HTTP distinguishes unqualified legacy authority from known abs
   const separatelyProved = await http.get()
   expect(separatelyProved.status).toBe(200)
   expect((await separatelyProved.json()).access.expiresAt).toBe('2027-05-01T12:00:00.000Z')
+})
+
+test('a bounded batch resolves 128 real native course windows and preserves account isolation', async () => {
+  const f = fixture(),
+    original = f.item.toSnapshot()
+  const items = Array.from({ length: 128 }, (_, index) => {
+    const productId = randomUUID(),
+      courseRef = `card-batch-${index}`
+    return EntitlementAggregate.grant({
+      ...original,
+      id: randomUUID(),
+      productId,
+      courseRef,
+      idempotencyKey: `card-batch:${f.item.userId}:${productId}`,
+      snapshot: {
+        ...original.snapshot,
+        productId,
+        courseRef,
+        fulfillment: { accessType: 'course', courseRef },
+      },
+    })
+  })
+  expect(await f.writer.saveMany(items, f.origin)).toBe(true)
+  const refs = items.map((item) => item.courseRef!)
+  const at = new Date('2026-11-02T12:00:00.000Z')
+  const started = performance.now()
+  const batch = await new DrizzleEntitlementAccessReader(members.db, f.item.userId).resolveCourses(
+    refs,
+    at,
+  )
+  console.info(
+    `course-windows: 128 native courses resolved in ${Math.round(performance.now() - started)}ms`,
+  )
+  expect(batch.size).toBe(128)
+  expect(
+    items.every((item) => {
+      const decision = batch.get(item.courseRef!)
+      return (
+        decision?.status === 'active' &&
+        decision.entitlement.id === item.id &&
+        decision.window.startsAt === original.grantedAt.toISOString() &&
+        decision.window.endsAt === original.expiresAt?.toISOString()
+      )
+    }),
+  ).toBe(true)
+  const foreign = await new DrizzleEntitlementAccessReader(members.db, randomUUID()).resolveCourses(
+    refs,
+    at,
+  )
+  expect(foreign.size).toBe(128)
+  expect([...foreign.values()].every((decision) => decision.status === 'inactive')).toBe(true)
+})
+
+test('real signed Mural trial cannot turn an unqualified legacy course receipt into a new grant', async () => {
+  const f = httpFixture(),
+    original = fixture().item.toSnapshot()
+  const sourceId = `scholarship:${randomUUID()}`
+  const expiresAt = new Date('2026-11-04T12:00:00.000Z')
+  const parent = EntitlementAggregate.grant({
+    ...original,
+    productId: f.grantCourseId,
+    courseRef: f.slug,
+    sourceId,
+    expiresAt,
+    idempotencyKey: `manual:${original.userId}:${f.grantCourseId}:${sourceId}`,
+    snapshot: {
+      ...original.snapshot,
+      productId: f.grantCourseId,
+      courseRef: f.slug,
+      giftAudience: 'kids',
+      fulfillment: { accessType: 'course', courseRef: f.slug },
+    },
+  })
+  const repository = new DrizzleEntitlementRepository(members.db)
+  expect(await repository.save(parent)).toBe(true)
+  const path = '/members/webhooks/grant-manual',
+    deliveryId = `unqualified-mural:${randomUUID()}`
+  const body = JSON.stringify({
+    mode: 'mural_trial',
+    userId: original.userId,
+    courseRef: f.slug,
+    sourceId,
+    expiresAt: expiresAt.toISOString(),
+    audience: 'kids',
+  })
+  const response = await f.app.handle(
+    new Request(`http://local${path}`, {
+      method: 'POST',
+      body,
+      headers: signedWebhookHeaders(path, body, deliveryId),
+    }),
+  )
+  expect(response.status).toBe(503)
+  expect((await response.json()).error.code).toBe('ENTITLEMENT_ACCESS_UNAVAILABLE')
+  expect(await repository.listByUserId(original.userId)).toHaveLength(1)
+  expect(
+    await rig.db.sql`select 1 from members.processed_webhooks where delivery_id=${deliveryId}`,
+  ).toHaveLength(0)
 })

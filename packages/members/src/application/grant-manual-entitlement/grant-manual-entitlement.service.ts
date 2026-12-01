@@ -9,6 +9,7 @@ import {
   InvalidEntitlementCommandError,
   OfferNotFoundError,
 } from '../../domain/entitlement/entitlement.errors'
+import { EntitlementAccessUnavailableError } from '../../domain/entitlement/entitlement-access-definition'
 import {
   advertisedDaysFor,
   type EntitlementSnapshot,
@@ -109,6 +110,8 @@ export { MURAL_VISITOR_PRODUCT_ID, MURAL_VISITOR_REF } from '../../domain/entitl
 
 const MANUAL_SAVE_MAX_ATTEMPTS = 2
 const MURAL_TRIAL_MAX_MS = 7 * 86_400_000
+const MURAL_TRIAL_REQUIREMENT =
+  'O Mural temporário exige a matrícula ativa do presente, o mesmo vencimento e no máximo sete dias'
 
 export interface GrantManualResult {
   granted: AdminEntitlementView[]
@@ -482,7 +485,7 @@ export class GrantManualEntitlementService {
     if (
       !cmd.sourceId.startsWith('scholarship:') ||
       course?.audience !== audience ||
-      !enrollment?.isActiveAt(now) ||
+      !enrollment ||
       // A matrícula precisa ser o presente DESTE público (gravado pelo `course` S2S). Snapshot
       // antigo sem `giftAudience` só pode ser Kids: o presente adulto nasceu com o campo.
       (enrollment.snapshot.giftAudience ?? 'kids') !== audience ||
@@ -494,10 +497,21 @@ export class GrantManualEntitlementService {
       enrollment.expiresAt.getTime() !== cmd.expiresAt.getTime() ||
       cmd.expiresAt.getTime() > enrollment.toSnapshot().grantedAt.getTime() + MURAL_TRIAL_MAX_MS
     ) {
-      throw new EntitlementConflictError(
-        'O Mural temporário exige a matrícula ativa do presente, o mesmo vencimento e no máximo sete dias',
-      )
+      throw new EntitlementConflictError(MURAL_TRIAL_REQUIREMENT)
     }
+    // The original receipt constrains this redemption's identity and promised deadline;
+    // only the proved current window authorizes an additional benefit.
+    const access = (
+      await this.deps.entitlements.readAccessByIds(cmd.userId, [enrollment.id], now)
+    ).get(enrollment.id)
+    if (access?.resolution.status === 'review') throw new EntitlementAccessUnavailableError()
+    if (
+      access?.resolution.status !== 'active' ||
+      !access.isActiveAt(now) ||
+      (access.resolution.window.endsAt !== null &&
+        cmd.expiresAt.getTime() > Date.parse(access.resolution.window.endsAt))
+    )
+      throw new EntitlementConflictError(MURAL_TRIAL_REQUIREMENT)
     const visitorSnapshot = createMuralVisitorSnapshot('', '', now, audience)
     const trialSnapshot: EntitlementSnapshot = {
       ...visitorSnapshot,

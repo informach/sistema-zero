@@ -294,46 +294,138 @@ export class DrizzleEntitlementAccessReader implements EntitlementAccessReadPort
     return result
   }
 
-  /** One statement proves all eligible branches and returns an unchanged primary receipt plus
-   * a separate continuous course window. Unavailable independent receipts do not erase a valid one. */
+  /** Single and batch decisions use the same proof capture and SQL boundary. */
   async resolveCourse(
     courseRef: string,
     now: Date,
     options?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
   ): Promise<CourseEntitlementReadDecision> {
-    const { at } = captureRequest([], now),
-      scope = z
-        .strictObject({
-          courseRef: z
-            .string()
-            .min(1)
-            .max(4096)
-            .refine((value) => !value.includes('\0')),
-          masterType: z.enum(['all_courses', 'all_kids_courses']).nullable(),
-        })
-        .safeParse({ courseRef, masterType: options?.masterType ?? null })
-    if (!scope.success) throw new EntitlementAccessUnavailableError()
-    const rows = await this.db
-      .select({
-        original: entitlements,
-        decision: sql<unknown>`to_jsonb(course_decision)`,
-        ownDecision: sql<unknown>`to_jsonb(own_decision)`,
+    const decision = (await this.resolveCourses([courseRef], now, options)).get(courseRef)
+    if (!decision) throw new EntitlementAccessUnavailableError()
+    return decision
+  }
+
+  async resolveCourses(
+    courseRefs: readonly string[],
+    now: Date,
+    options?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
+  ): Promise<ReadonlyMap<string, CourseEntitlementReadDecision>> {
+    const { at } = captureRequest([], now)
+    const parsed = z
+      .strictObject({
+        courseRefs: z
+          .array(
+            z
+              .string()
+              .min(1)
+              .max(4096)
+              .refine((value) => !value.includes('\0')),
+          )
+          .max(ENTITLEMENT_ACCESS_READ_LIMIT),
+        masterType: z.enum(['all_courses', 'all_kids_courses']).nullable(),
       })
-      .from(
-        sql`members.resolve_projected_course_access(${this.accountId}::uuid,${scope.data.courseRef},${scope.data.masterType}::text,${at.toISOString()}::timestamptz) course_decision`,
-      )
+      .safeParse({ courseRefs, masterType: options?.masterType ?? null })
+    if (!parsed.success) throw new EntitlementAccessUnavailableError()
+    const refs = [...new Set(parsed.data.courseRefs)]
+    const result = new Map<string, CourseEntitlementReadDecision>()
+    if (!refs.length) return result
+    const payload = JSON.stringify(refs),
+      requested = new Set(refs),
+      masterType = parsed.data.masterType
+    if (new TextEncoder().encode(payload).byteLength > METADATA_BYTES)
+      throw new EntitlementAccessUnavailableError()
+
+    const decisions = this.db.$with('course_access_decisions').as(
+      this.db
+        .select({
+          courseRef: sql<string>`requested.course_ref`.as('course_ref'),
+          primaryId: sql<string | null>`course_decision.primary_entitlement_id`.as('primary_id'),
+          decision: sql<unknown>`to_jsonb(course_decision)`.as('decision'),
+        })
+        .from(sql`jsonb_array_elements_text(${payload}::jsonb) requested(course_ref)`)
+        .leftJoin(
+          sql`lateral members.resolve_projected_course_access(${this.accountId}::uuid,requested.course_ref,${masterType}::text,${at.toISOString()}::timestamptz) course_decision`,
+          sql`true`,
+        ),
+    )
+    const receipt = alias(entitlements, 'course_receipt')
+    // Bound receipt bytes before joining full originals into the response. Multiple cards may
+    // use the same master receipt; that repeated transport is included in the budget.
+    const budget = this.db.$with('course_access_budget').as(
+      this.db
+        .select({
+          totalBytes:
+            sql<number>`coalesce(sum(case when ${receipt.id} is null then 0 else octet_length(to_jsonb(${receipt})::text) end),0)`
+              .mapWith(Number)
+              .as('total_bytes'),
+          maxRowBytes:
+            sql<number>`coalesce(max(case when ${receipt.id} is null then 0 else octet_length(to_jsonb(${receipt})::text) end),0)`
+              .mapWith(Number)
+              .as('max_row_bytes'),
+        })
+        .from(decisions)
+        .leftJoin(
+          receipt,
+          and(eq(receipt.id, decisions.primaryId), eq(receipt.userId, this.accountId)),
+        ),
+    )
+    const rows = await this.db
+      .with(decisions, budget)
+      .select({
+        courseRef: sql<string>`course_access_decisions.course_ref`,
+        original: entitlements,
+        decision: decisions.decision,
+        ownDecision: sql<unknown>`to_jsonb(own_decision)`,
+        totalBytes: budget.totalBytes,
+        maxRowBytes: budget.maxRowBytes,
+      })
+      .from(decisions)
+      .innerJoin(budget, sql`true`)
       .leftJoin(
         entitlements,
-        sql`${entitlements.id}=course_decision.primary_entitlement_id and ${entitlements.userId}=${this.accountId}::uuid`,
+        and(
+          eq(entitlements.id, decisions.primaryId),
+          eq(entitlements.userId, this.accountId),
+          sql`${budget.totalBytes}<=${READ_MODEL_BYTES} and ${budget.maxRowBytes}<=${256 * 1024}`,
+        ),
       )
       .leftJoin(
         sql`lateral members.projected_entitlement_access_window(${this.accountId}::uuid,${entitlements.id},${at.toISOString()}::timestamptz) own_decision`,
         sql`true`,
       )
-    const row = rows[0],
-      decision = courseWindowSchema.safeParse(row?.decision)
-    if (rows.length !== 1 || !row || !decision.success)
-      throw new EntitlementAccessUnavailableError()
+    if (rows.length !== refs.length) throw new EntitlementAccessUnavailableError()
+    let bytes = 0
+    for (const row of rows) {
+      if (
+        !requested.has(row.courseRef) ||
+        result.has(row.courseRef) ||
+        !Number.isSafeInteger(row.totalBytes) ||
+        row.totalBytes < 0 ||
+        row.totalBytes > READ_MODEL_BYTES ||
+        !Number.isSafeInteger(row.maxRowBytes) ||
+        row.maxRowBytes < 0 ||
+        row.maxRowBytes > 256 * 1024
+      )
+        throw new EntitlementAccessUnavailableError()
+      bytes += new TextEncoder().encode(JSON.stringify(row)).byteLength
+      if (bytes > READ_MODEL_BYTES) throw new EntitlementAccessUnavailableError()
+      result.set(row.courseRef, this.captureCourse(row, row.courseRef, masterType, at))
+    }
+    return result
+  }
+
+  private captureCourse(
+    row: {
+      original: typeof entitlements.$inferSelect | null
+      decision: unknown
+      ownDecision: unknown
+    },
+    courseRef: string,
+    masterType: 'all_courses' | 'all_kids_courses' | null,
+    at: Date,
+  ): CourseEntitlementReadDecision {
+    const decision = courseWindowSchema.safeParse(row.decision)
+    if (!decision.success) throw new EntitlementAccessUnavailableError()
     const value = decision.data
     if (value.status !== 'active') {
       if (row.original !== null || value.reason === null)
@@ -346,8 +438,8 @@ export class DrizzleEntitlementAccessReader implements EntitlementAccessReadPort
       row.original.id !== value.primary_entitlement_id ||
       row.original.userId !== this.accountId ||
       !(
-        (row.original.accessType === 'course' && row.original.courseRef === scope.data.courseRef) ||
-        (scope.data.masterType !== null && row.original.accessType === scope.data.masterType)
+        (row.original.accessType === 'course' && row.original.courseRef === courseRef) ||
+        (masterType !== null && row.original.accessType === masterType)
       )
     )
       throw new EntitlementAccessUnavailableError()

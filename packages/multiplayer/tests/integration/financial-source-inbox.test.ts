@@ -1574,6 +1574,7 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
   const courseHttp = buildApp({
     now: new Date(),
     courseAccessEntitlements: new DrizzleEntitlementRepository(connection.db),
+    courseCardEntitlements: new DrizzleEntitlementRepository(connection.db),
   })
   seedSampleCourse(courseHttp.courses, 'studio-0', 'published', 'kids')
   const parentCourse = courseHttp.courses.courses.find((item) => item.slug === 'studio-0')
@@ -1586,6 +1587,36 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
   )
   expect(courseResponse.status).toBe(200)
   expect((await courseResponse.json()).access.expiresAt).toBe('2028-05-29T10:00:00.000Z')
+  const cardResponse = await courseHttp.app.handle(
+    new Request('http://local/members/courses?audience=kids&learner=parents', {
+      headers: { 'x-auth-user-id': first.accountId },
+    }),
+  )
+  expect(cardResponse.status).toBe(200)
+  const cards = await cardResponse.json()
+  expect(cards.courses).toHaveLength(1)
+  expect(cards.courses[0].access.expiresAt).toBe('2028-05-29T10:00:00.000Z')
+  const batch = await reader.resolveCourses(['studio-0', 'studio-0', 'absent-course'], new Date())
+  expect(batch.size).toBe(2)
+  const batchedCourse = batch.get('studio-0')
+  expect(batchedCourse?.status).toBe('active')
+  if (batchedCourse?.status !== 'active') throw new Error('Expected the proved batched course')
+  expect(batchedCourse.window).toEqual(course.window)
+  expect(batchedCourse.entitlement.id).toBe(course.entitlement.id)
+  expect(batch.get('absent-course')).toEqual({
+    status: 'inactive',
+    reason: 'no-course-entitlement',
+  })
+  await expect(reader.resolveCourses(['invalid\0slug'], new Date())).rejects.toMatchObject({
+    code: 'ENTITLEMENT_ACCESS_UNAVAILABLE',
+  })
+  await expect(
+    reader.resolveCourses(
+      Array.from({ length: 4097 }, (_, index) => `course-${index}`),
+      new Date(),
+    ),
+  ).rejects.toMatchObject({ code: 'ENTITLEMENT_ACCESS_UNAVAILABLE' })
+
   expect(
     (
       await new DrizzleEntitlementRepository(connection.db).findById(course.entitlement.id)

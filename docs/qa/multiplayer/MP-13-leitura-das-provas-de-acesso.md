@@ -99,3 +99,23 @@ Evidências locais:
 A rodada SQL conjunta encontrou uma inconsistência da fixture de expiração natural: ela adiantava somente o relógio da aplicação para 2027 e tentava vencer também compras reais ainda vigentes no relógio do banco. O guard recusou corretamente. O teste agora usa um prazo realmente passado e o horário atual, confirma a expiração física e conserva a ausência de ação administrativa fabricada. Nenhum guard ou prazo produtivo foi afrouxado.
 
 Este checkpoint não conclui o item 4: a união futura dos cards em lote continua pendente. SQL direto, recuperação histórica, ativação do consumidor financeiro e o aceite integrado continuam nos itens seguintes.
+
+
+## Fechamento dos consumidores e janelas dos cards (01/12/2026)
+
+O item 4 do subplano de leitores foi concluído e revisado localmente. A consulta por curso, inclusive a forma singular, usa a mesma implementação em lote. Os CTEs compartilham uma visão MVCC entre a escolha da prova, o orçamento dos recibos, os originais e a janela própria. O limite é de 4.096 refs, 4 MiB no pedido e 16 MiB na leitura, com limite individual de recibo. A soma dos originais é conferida no banco antes do join que transporta seus dados. A referência do curso é qualificada no SQL para não colidir com a coluna do recibo. As capacidades `with` e `$with` foram declaradas na porta SQL comum a conexão e transação reais.
+
+`ListMyCoursesService` captura um horário, consulta as janelas em lote e conserva a audiência e a autoridade separada de equipe. O mapper mostra a continuidade do recurso sem mudar os metadados do recibo. Decisão ausente ou em revisão não se torna acesso físico nem um card silenciosamente perdido. O teste HTTP com dois cursos falhava antes, mostrando julho em vez de janeiro; passou com um único lote e os recibos preservados. A negativa de decisão ausente também falhava e passou depois.
+
+O ensaio financeiro real usa três compras: tanto o detalhe quanto o card da área de pais terminam em maio de 2028; o primeiro recibo continua terminando em maio de 2027. Foram conferidos dedupe de refs, curso ausente, NUL e lote excedente. O lote de 128 cursos nativos passou em 101 ms na rodada final, com 128 negativas correspondentes de outra conta. Essa medida qualifica esse cenário, não 4.096 fontes financeiras nem a carga global do ranking.
+
+A revisão dos consumidores identificou `grantMuralTrial` usando a atividade física do curso do presente para autorizar um novo benefício. A identidade, o público, o resgate e o prazo prometido continuam ligados ao recibo; a permissão vem agora do modelo comprovado. Estado em revisão retorna `ENTITLEMENT_ACCESS_UNAVAILABLE`, e inatividade/janela curta recusam o benefício. Os três casos falhavam antes e passam depois. O HTTP HMAC real com um curso legado não qualificado confirmou 503, somente o registro original e nenhum marcador `processed_webhooks` aceito.
+
+Evidência final na árvore já integrada com as entregas externas:
+
+- Members completo: **3.064 passam, 861 pulados, zero falhas, 27.344 asserções**, 450 arquivos. Banco real não é inferido a partir dos casos pulados.
+- Runner descartável protegido: **79 passam, zero falhas, 472 asserções**, em `financial-source-inbox.test.ts` e `independent-entitlement-access.test.ts`.
+- Tipos completos de Members, do grafo de testes Multiplayer e do Studio integrado: sem erros. A correção inicial de tipos foi declarar as capacidades CTE reais no executor, sem casts para esconder a interface.
+- Biome e `git diff --check`: sem erros nos arquivos alterados.
+
+O histórico e o CAS continuam sendo agregados de escrita. Sua classificação idempotente no writer não é uma liberação de leitura; as confirmações retornam modelos comprovados. Ainda faltam os predicados SQL diretos do item 5 e a qualificação/medição do item 6. O consumidor financeiro público continua fechado. Não houve push, deploy ou acesso a banco real de staging/produção.

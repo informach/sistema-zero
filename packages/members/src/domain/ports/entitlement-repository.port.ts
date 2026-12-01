@@ -66,6 +66,13 @@ export interface EntitlementRepository {
     now: Date,
     opts?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
   ): Promise<CourseEntitlementReadDecision>
+  /** One bounded MVCC query for card windows, including proved future continuation. */
+  resolveCourseAccessBatch(
+    userId: string,
+    courseRefs: readonly string[],
+    now: Date,
+    opts?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
+  ): Promise<ReadonlyMap<string, CourseEntitlementReadDecision>>
   /** Only currently proved grants. Returned models cannot be passed to a writer. */
   listActiveByUser(userId: string, now: Date): Promise<EntitlementReadModel[]>
   /**

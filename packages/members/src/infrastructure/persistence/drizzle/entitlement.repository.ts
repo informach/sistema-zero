@@ -172,6 +172,15 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     return new DrizzleEntitlementAccessReader(this.db, userId).resolveCourse(courseRef, now, opts)
   }
 
+  async resolveCourseAccessBatch(
+    userId: string,
+    courseRefs: readonly string[],
+    now: Date,
+    opts?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
+  ): Promise<ReadonlyMap<string, CourseEntitlementReadDecision>> {
+    return new DrizzleEntitlementAccessReader(this.db, userId).resolveCourses(courseRefs, now, opts)
+  }
+
   async listActiveByUser(userId: string, now: Date): Promise<EntitlementReadModel[]> {
     const at = new Date(now.getTime()),
       reader = new DrizzleEntitlementAccessReader(this.db, userId)

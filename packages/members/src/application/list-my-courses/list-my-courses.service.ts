@@ -1,5 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseAudience, ModuleWithLessons } from '../../domain/course/course'
+import { EntitlementAccessUnavailableError } from '../../domain/entitlement/entitlement-access-definition'
 import { EntitlementReadModel } from '../../domain/entitlement/entitlement-read-model'
 import {
   independentCourseAccessReason,
@@ -28,7 +29,10 @@ import { type MyCourseView, toMyCourseView } from '../mappers/views'
  */
 export class ListMyCoursesService {
   constructor(
-    private readonly entitlements: EntitlementRepository,
+    private readonly entitlements: Pick<
+      EntitlementRepository,
+      'listActiveByUser' | 'resolveCourseAccessBatch'
+    >,
     private readonly courses: CourseRepository,
     private readonly progress: ProgressRepository,
     private readonly positions: VideoPositionRepository,
@@ -48,12 +52,13 @@ export class ListMyCoursesService {
     // Curso para pais (14/11/2026): só Kids, fora da Jornada; quem pede é a conta do responsável.
     if (learner === 'parents' && audience !== 'kids') return []
     const parents = learner === 'parents'
+    const now = new Date(this.clock().getTime())
     // Acesso (matrícula) pela CONTA do responsável (sessão de perfil → accountId);
     // progresso/última-aula pelo userId (o perfil). Equipe interna (`privileged`) =
     // chave-mestra VIRTUAL: lista todos os publicados sem consultar matrículas.
     const active = privileged
       ? []
-      : await this.entitlements.listActiveByUser(accountId ?? userId, this.clock())
+      : await this.entitlements.listActiveByUser(accountId ?? userId, now)
 
     // Matrículas de CURSO com courseRef ("mais forte" por curso se duplicada) +
     // a chave-mestra mais forte (se houver). A chave-mestra REAL é POR AUDIÊNCIA
@@ -62,7 +67,7 @@ export class ListMyCoursesService {
     const masterType = audience === 'adult' ? 'all_courses' : 'all_kids_courses'
     const byCourseRef = new Map<string, EntitlementReadModel>()
     let master: EntitlementReadModel | null = privileged
-      ? EntitlementReadModel.staff(userId, this.clock())
+      ? EntitlementReadModel.staff(userId, now)
       : null
     for (const e of active) {
       if (e.accessType === masterType) {
@@ -87,6 +92,17 @@ export class ListMyCoursesService {
         courses.push(...(await this.courses.findAccessibleCoursesBySlugs(missing, learner)))
       }
     }
+
+    const courseAccess = privileged
+      ? null
+      : await this.entitlements.resolveCourseAccessBatch(
+          accountId ?? userId,
+          courses.filter((course) => course.audience === audience).map((course) => course.slug),
+          now,
+          { masterType },
+        )
+    if (courseAccess && [...courseAccess.values()].some((decision) => decision.status === 'review'))
+      throw new EntitlementAccessUnavailableError()
 
     const journeyState =
       audience === 'kids' && !privileged && !parents
@@ -144,8 +160,14 @@ export class ListMyCoursesService {
       // Vitrine por audiência: matrícula específica de curso da OUTRA plataforma
       // não aparece aqui (o acesso segue válido — só não é desta vitrine).
       if (course.audience !== audience) continue
-      const specific = byCourseRef.get(course.slug)
-      const entitlement = pickStronger(specific ?? null, master)
+      const decision = courseAccess?.get(course.slug)
+      if (!privileged && !decision) throw new EntitlementAccessUnavailableError()
+      const entitlement = privileged
+        ? master
+        : decision?.status === 'active'
+          ? decision.entitlement
+          : null
+      const accessWindow = decision?.status === 'active' ? decision.window : undefined
       if (!entitlement) continue
       const progress = computeProgress(completed.get(course.id) ?? 0, totals.get(course.id) ?? 0)
       let continueLessonId = lastAccessed.get(course.id) ?? null
@@ -170,14 +192,20 @@ export class ListMyCoursesService {
       }
       if (parents) {
         views.push({
-          ...toMyCourseView(course, entitlement, progress, continueLessonId, { locked: false }),
-          accessReason: privileged
-            ? 'staff'
-            : parentsCourseAccessReason(course.slug, active, this.clock()),
+          ...toMyCourseView(
+            course,
+            entitlement,
+            progress,
+            continueLessonId,
+            { locked: false },
+            undefined,
+            accessWindow,
+          ),
+          accessReason: privileged ? 'staff' : parentsCourseAccessReason(course.slug, active, now),
         })
         continue
       }
-      const directAccess = independentCourseAccessReason(course.slug, active, this.clock())
+      const directAccess = independentCourseAccessReason(course.slug, active, now)
       views.push({
         ...toMyCourseView(
           course,
@@ -186,6 +214,7 @@ export class ListMyCoursesService {
           continueLessonId,
           directAccess ? { locked: false } : journeyLocks.get(course.id),
           milestones.get(course.id),
+          accessWindow,
         ),
         curriculum: journeyState?.courseContexts.get(course.id),
         accessReason: privileged ? 'staff' : (directAccess ?? 'journey'),
@@ -193,15 +222,6 @@ export class ListMyCoursesService {
     }
     return views
   }
-}
-
-function pickStronger(
-  a: EntitlementReadModel | null,
-  b: EntitlementReadModel | null,
-): EntitlementReadModel | null {
-  if (!a) return b
-  if (!b) return a
-  return isStronger(a, b) ? a : b
 }
 
 function isStronger(a: EntitlementReadModel, b: EntitlementReadModel): boolean {

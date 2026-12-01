@@ -504,6 +504,7 @@ export function toMyCourseView(
   continueLessonId: string | null,
   careerLock: JourneyCourseLockView = { locked: false },
   milestones: CourseMilestonesView = { completed: false, showcased: false },
+  accessWindow?: Readonly<{ startsAt: string; endsAt: string | null }>,
 ): MyCourseView {
   return {
     courseId: course.id,
@@ -518,7 +519,7 @@ export function toMyCourseView(
     journeyRole: course.journeyRole,
     careerLock,
     milestones,
-    access: toAccessView(entitlement),
+    access: toAccessView(entitlement, accessWindow),
     progress,
     continueLessonId,
   }

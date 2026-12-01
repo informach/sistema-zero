@@ -18,6 +18,11 @@ export interface EntitlementAccessReadPort {
     entitlementIds: readonly string[],
     now: Date,
   ): Promise<ReadonlyMap<string, EntitlementReadModel | null>>
+  resolveCourses(
+    courseRefs: readonly string[],
+    now: Date,
+    options?: { masterType?: 'all_courses' | 'all_kids_courses' | null },
+  ): Promise<ReadonlyMap<string, CourseEntitlementReadDecision>>
   resolveCourse(
     courseRef: string,
     now: Date,

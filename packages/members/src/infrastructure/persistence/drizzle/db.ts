@@ -6,7 +6,15 @@ export type Database = PostgresJsDatabase<typeof schema>
 /** Public SQL capabilities shared by a root connection and its real Drizzle transaction. */
 export type MembersDatabaseExecutor = Pick<
   Database,
-  'select' | 'selectDistinct' | 'insert' | 'update' | 'delete' | 'execute' | 'transaction'
+  | 'select'
+  | 'selectDistinct'
+  | 'insert'
+  | 'update'
+  | 'delete'
+  | 'execute'
+  | 'transaction'
+  | '$with'
+  | 'with'
 >
 
 /** Cliente postgres.js cru — usado pelo probe de readiness e pelo advisory lock da limpeza. */
