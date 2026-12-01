@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/members/src/infrastructure/persistence/drizzle/schema.ts
 line: 4929
 severity: medium
@@ -8,6 +8,10 @@ provider_ref: a964ba5c7
 ---
 
 # Issue001: CHECK de continuidade permite trabalho sem discriminante
+
+Resolvido pela0200 oficial gerada por db:generate, sem alterar0198/0199.
+Condição objeto+kind IS TRUE. SQLreal RED0/2→GREEN20/93 inclui negativos{},
+JSONnull e kind desconhecido. Revisão independente confirmou snapshot e journal.
 
 ## Review Comment
 

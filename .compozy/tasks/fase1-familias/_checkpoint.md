@@ -1,5 +1,20 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — Gestão de responsáveis: navegador remoto aprovado; revisão P1-03 avançou.**
+02a interfaces46719336418/SQL46719336275 success: componentes reais em5larguras, criação/entrega
+perdida/reemissão, segredo no fragmento, prévia/aceite/retirada repetíveis, cadastro
+com senha configurada. Capturas1024/320/aceite inspecionadas: identidade parental
+preservada, sem overflow. Artefatos guardian-browser-02a em evidências. Tipos Auth/
+financeiro passaram; aprendizagem falhou por fixture legada degrau da P103, agora
+ajustada para exigir404 da rota removida e preservarMural/ranking. Tipos interfaces
+falharam em2fixtures com mode=writable; corrigido para write, testes16/83. Exige
+novo CI de tipos; publicação não é deploy.
+Review039:4achados +2residuais corrigidos/revistos, SQL20/93, unitários74/246.
+Nova0200 oficial só2CHECKs,0198/0199intactas; reviews036resolvidas. P103continua
+semaceite: adminSIDatual/propósito próprio eD1–D4 pendentes. Outrafrente semnovaetapa.
+Próximobloco fecha fluxo de sessão regular própria/Auth/borda/commit para direitos,
+sem emprestarSID nem autoridade de conversa. P102/021001/corte continuamabertos.
+
 **01/12 — P1-02: fluxo completo de gestão de responsáveis preparado para CI.**
 Core/Auth/Gateway/BFF/Kids: lista própria de crianças sob guarda, diretório por
 criança com autoridade atual e paginação, emissão/retirada/prévia/aceite de convite,

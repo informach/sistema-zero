@@ -4928,7 +4928,7 @@ export const accessWorkStarts = members.table(
     }),
     check(
       'access_work_starts_work_check',
-      sql`${t.work}->>'kind' in ('created_work', 'activity_attempt', 'journey_execution', 'assignment_variation_response')`,
+      sql`(jsonb_typeof(${t.work}) = 'object' and ${t.work}->>'kind' in ('created_work', 'activity_attempt', 'journey_execution', 'assignment_variation_response')) is true`,
     ),
     check('access_work_starts_source_check', sql`${t.sourceKind} <> 'work_continuity'`),
     check(
@@ -4994,7 +4994,7 @@ export const accessManualSources = members.table(
     check('access_manual_sources_reason_check', sql`char_length(${t.reason}) between 3 and 500`),
     check(
       'access_manual_sources_revocation_check',
-      sql`(${t.revokedAt} is null and ${t.revokedBy} is null and ${t.revokeReason} is null) or (${t.revokedAt} is not null and ${t.revokedBy} is not null and char_length(${t.revokeReason}) between 3 and 500)`,
+      sql`((${t.revokedAt} is null and ${t.revokedBy} is null and ${t.revokeReason} is null) or (${t.revokedAt} is not null and ${t.revokedBy} is not null and ${t.revokeReason} is not null and char_length(${t.revokeReason}) between 3 and 500)) is true`,
     ),
     index('access_manual_sources_profile_idx').on(t.profileId, t.createdAt),
   ],

@@ -1,5 +1,16 @@
 # Direitos de acesso (P1-03)
 
+## Revisão de integração pela frente principal
+
+Entrega bb2 integrada, ainda sem aceite. Review039 resolveu isolamento tipo+UUID,
+prazo Auth/licença no lote, ACK manual após vencimento e continuidade por segurança
+antes/depois da seleção/emissão. Escalada manual comercial→segurança mantém ambos
+os recibos; fonte independente continua válida. SQL20/93 e unitários74/246.
+0200 oficial corrige dois CHECKs de0198 por avanço e resolve reviews036, sem
+editar migrations anteriores. Revisão independente confirmou os deltas.
+Continuam pendentes sessão administrativa atual (reviews039/issue_002) e D1–D4.
+Nenhuma etapa nem implantação é declarada concluída por esses testes isolados.
+
 Registro da execução da P1-03 · Direitos positivos, contexto e recursos nativos, feita pela
 frente que concluiu a P1-04 (checkout `D:/sz-p104-20261201`), a partir de 01/12/2026.
 

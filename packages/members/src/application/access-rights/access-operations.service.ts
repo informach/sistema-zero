@@ -5,7 +5,6 @@ import {
   ResourceRefSchema,
 } from '@sistemazero/core/access-rights'
 import { InstantSchema } from '@sistemazero/core/contracts'
-import { ValidationError } from '@sistemazero/core/errors'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { z } from 'zod'
@@ -72,10 +71,6 @@ export class AccessOperationsService {
     const command = ManualGrantInputSchema.parse(input)
     const now = this.deps.clock()
     const endsAt = new Date(command.endsAt)
-    const oneYear = new Date(now)
-    oneYear.setUTCFullYear(oneYear.getUTCFullYear() + 1)
-    if (endsAt.getTime() <= now.getTime() || endsAt.getTime() > oneYear.getTime())
-      throw new ValidationError('O prazo da concessão manual deve terminar em até um ano.')
     return this.deps.operations.grantManual(
       {
         operationId: command.operationId,

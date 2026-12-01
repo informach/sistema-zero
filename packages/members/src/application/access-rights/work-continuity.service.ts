@@ -167,11 +167,12 @@ export class WorkContinuityService {
     // A causa do fim: a revogação da fonte (comercial ou de segurança), a substituição da concessão
     // por uma revisão sem o recurso (comercial) ou o fim natural do período/alocação.
     const revoked = grant.revokedAtMs !== null && grant.revokedAtMs === until
-    const cause: 'period_ended' | 'commercial_end' | 'security_revoked' = !revoked
-      ? 'period_ended'
-      : candidate.sourceState === 'revoked' && ending?.cause === 'security_revoked'
+    const cause: 'period_ended' | 'commercial_end' | 'security_revoked' =
+      candidate.sourceState === 'revoked' && ending?.cause === 'security_revoked'
         ? 'security_revoked'
-        : 'commercial_end'
+        : revoked
+          ? 'commercial_end'
+          : 'period_ended'
     const receiptId = stableAccessId(
       'work-continuity',
       candidate.workStartId,

@@ -455,17 +455,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
       await failure(
         ops.revokeManual(actorUserId, granted.sourceId, { ...revoke, reason: 'Outro' }),
       ),
-    ).toBe('Esta concessão já foi revogada.')
-    // Outra causa com o mesmo motivo não vira sucesso silencioso.
+    ).toBe('Esta operação já foi usada com outro comando.')
+    // Mudar a causa exige uma nova operação, nunca reutilizar a anterior.
     expect(
       await failure(
         ops.revokeManual(actorUserId, granted.sourceId, {
           ...revoke,
-          operationId: randomUUID(),
           cause: 'security_revoked',
         }),
       ),
-    ).toBe('Esta concessão já foi revogada.')
+    ).toBe('Esta operação já foi usada com outro comando.')
     const [ending] = await database.connection.db
       .select()
       .from(accessSourceEndings)
@@ -643,6 +642,198 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     expect(inventory.totals.institution_origin.rights).toBeGreaterThanOrEqual(1)
   }, 30_000)
 
+  for (const scenario of ['antes do worker', 'depois do worker', 'depois da seleção'] as const) {
+    test(`segurança encerra continuidade ${scenario}, inclusive após fim natural`, async () => {
+      at(T0)
+      const profileId = randomUUID(),
+        source = profileSource(profileId, 'purchase', [studio], T1),
+        work = await creation(profileId)
+      await rights.applySource(source, T0)
+      await continuity.recordStart({ profileId, work, licensedResource: studio })
+      at(new Date(T1.getTime() + DAY))
+      const candidates = await operations.continuityCandidates(clockNow, 100)
+      const candidate = candidates.find((row) => row.profileId === profileId)
+      if (!candidate) throw new Error('Candidato esperado')
+      if (scenario === 'depois do worker') {
+        await continuity.runCycle()
+        expect(await decide(profileId, work, 'edit')).toMatchObject({ status: 'allowed' })
+      }
+      await rights.applySource(
+        {
+          ...source,
+          operationId: randomUUID(),
+          expectedVersion: 1,
+          source: { ...source.source, version: 2 },
+          state: 'revoked',
+          endCause: 'security_revoked',
+          grants: [],
+        },
+        clockNow,
+      )
+      if (scenario === 'depois da seleção') {
+        const delayed = new WorkContinuityService({
+          rights,
+          ownership,
+          clock,
+          logger,
+          operations: {
+            insertWorkStarts: operations.insertWorkStarts.bind(operations),
+            continuityCandidates: async () => [candidate],
+            issueContinuity: operations.issueContinuity.bind(operations),
+          },
+        })
+        await delayed.runCycle(100, 1)
+      } else await continuity.runCycle()
+      expect(await decide(profileId, work, 'edit')).toMatchObject({ status: 'denied' })
+      expect(await decide(profileId, work, 'export')).toMatchObject({ status: 'denied' })
+      const state = await operations.profileState(profileId)
+      expect(
+        state.grants.filter(
+          (row) => row.source.kind === 'work_continuity' && row.status === 'active',
+        ),
+      ).toHaveLength(0)
+      if (scenario !== 'depois do worker')
+        expect(state.works[0]?.continuity[0]?.cause).toBe('security_revoked')
+      // Uma fonte legítima independente continua válida.
+      await rights.applySource(
+        profileSource(profileId, 'scholarship', [work], new Date(T1.getTime() + 120 * DAY)),
+        clockNow,
+      )
+      expect(await decide(profileId, work, 'edit')).toMatchObject({
+        status: 'allowed',
+        authority: 'license',
+      })
+    }, 30_000)
+  }
+
+  test('diretório isola fonte por tipo e UUID mesmo em alocação familiar', async () => {
+    at(T0)
+    const alice = randomUUID(),
+      bob = randomUUID(),
+      familyId = randomUUID(),
+      shared = randomUUID(),
+      source = { kind: 'purchase' as const, id: shared, version: 1 },
+      beneficiary = { kind: 'family' as const, familyId },
+      otherSource = { kind: 'manual' as const, id: shared, version: 1 },
+      otherBeneficiary = { kind: 'profile' as const, profileId: bob }
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        beneficiary,
+        profileCapacity: 1,
+        state: 'confirmed',
+        grants: [grant(source, beneficiary, game, T1)],
+      },
+      T0,
+    )
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId: randomUUID(), source, profileId: alice },
+      T0,
+    )
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source: otherSource,
+        beneficiary: otherBeneficiary,
+        profileCapacity: null,
+        state: 'confirmed',
+        grants: [grant(otherSource, otherBeneficiary, studio, T1)],
+      },
+      T0,
+    )
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 1,
+        source: { ...otherSource, version: 2 },
+        beneficiary: otherBeneficiary,
+        profileCapacity: null,
+        state: 'revoked',
+        endCause: 'security_revoked',
+        grants: [],
+      },
+      T0,
+    )
+    const first = await operations.profileState(alice),
+      second = await operations.profileState(bob)
+    expect(first.sources.map((row) => [row.kind, row.id])).toEqual([['purchase', shared]])
+    expect(first.grants.map((row) => row.resource)).toEqual([game])
+    expect(first.sources[0]?.ending).toBeNull()
+    expect(second.sources.map((row) => [row.kind, row.id])).toEqual([['manual', shared]])
+    expect(second.grants.map((row) => row.resource)).toEqual([studio])
+    expect(second.sources[0]?.ending?.cause).toBe('security_revoked')
+  }, 30_000)
+
+  test('admin pode escalar revogação comercial para segurança e repetir ambos os recibos', async () => {
+    at(T0)
+    const profileId = randomUUID(),
+      actor = randomUUID(),
+      work = await creation(profileId),
+      granted = await ops.grantManual(actor, {
+        operationId: randomUUID(),
+        profileId,
+        resource: studio,
+        actions: ['start', 'edit', 'read', 'export'],
+        endsAt: T1.toISOString(),
+        reason: 'Teste de escalada',
+      }),
+      commercial = {
+        operationId: randomUUID(),
+        reason: 'Fim comercial',
+        cause: 'commercial_end' as const,
+      },
+      security = {
+        operationId: randomUUID(),
+        reason: 'Retirada por segurança',
+        cause: 'security_revoked' as const,
+      }
+    await continuity.recordStart({ profileId, work, licensedResource: studio })
+    at(new Date(T0.getTime() + DAY))
+    const first = await ops.revokeManual(actor, granted.sourceId, commercial)
+    await continuity.runCycle()
+    expect(await decide(profileId, work, 'edit')).toMatchObject({ status: 'allowed' })
+    at(new Date(T0.getTime() + 2 * DAY))
+    const second = await ops.revokeManual(actor, granted.sourceId, security)
+    expect(second.version).toBe(first.version + 1)
+    expect(await decide(profileId, work, 'edit')).toMatchObject({ status: 'denied' })
+    expect(await ops.revokeManual(actor, granted.sourceId, commercial)).toEqual(first)
+    expect(await ops.revokeManual(actor, granted.sourceId, security)).toEqual(second)
+    expect(
+      await failure(
+        ops.revokeManual(actor, granted.sourceId, { ...security, reason: 'Outro comando' }),
+      ),
+    ).toContain('outro comando')
+    expect(
+      (await operations.profileState(profileId)).sources.find((row) => row.id === granted.sourceId)
+        ?.ending?.cause,
+    ).toBe('security_revoked')
+  }, 30_000)
+
+  test('concessão manual repete ACK após vigência mas novo comando vencido é recusado', async () => {
+    at(T0)
+    const actor = randomUUID(),
+      input = {
+        operationId: randomUUID(),
+        profileId: randomUUID(),
+        resource: game,
+        actions: ['read' as const],
+        endsAt: T1.toISOString(),
+        reason: 'Concessão de teste',
+      }
+    const first = await ops.grantManual(actor, input)
+    at(new Date(T1.getTime() + DAY))
+    expect(await ops.grantManual(actor, input)).toEqual(first)
+    expect(
+      await failure(ops.grantManual(actor, { ...input, reason: 'Comando diferente' })),
+    ).toContain('outro comando')
+    expect(
+      await failure(ops.grantManual(actor, { ...input, operationId: randomUUID() })),
+    ).toContain('até um ano')
+  }, 30_000)
+
   test('admissão pendente nega mesmo com fonte; decisão é auditada', async () => {
     at(T0)
     const profileId = randomUUID()
@@ -669,5 +860,38 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
     expect(decision).toEqual({ status: 'denied', reason: 'admission_pending' })
     const state = await ops.profileState(profileId)
     expect(state.decisions[0]?.decision).toEqual(decision)
+  }, 30_000)
+
+  test('CHECK de trabalho recusa objeto sem kind, JSON null e discriminante desconhecido', async () => {
+    const profileId = randomUUID(),
+      source = profileSource(profileId, 'purchase', [studio], T1)
+    await rights.applySource(source, T0)
+    for (const work of [{}, null, { kind: 'unknown' }]) {
+      const denied = await failure(database.connection.sql`
+        insert into members.access_work_starts
+          (id,profile_id,work,licensed_resource,source_kind,source_id,first_grant_id,started_at,allowed_actions,created_at)
+        values (${randomUUID()},${profileId},${JSON.stringify(work)}::jsonb,${JSON.stringify(studio)}::jsonb,
+          ${source.source.kind},${source.source.id},${source.grants[0]?.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
+      `)
+      expect(denied).toContain('access_work_starts_work_check')
+    }
+  }, 30_000)
+
+  test('CHECK de revogação manual recusa motivo SQL NULL', async () => {
+    at(T0)
+    const actor = randomUUID(),
+      granted = await ops.grantManual(actor, {
+        operationId: randomUUID(),
+        profileId: randomUUID(),
+        resource: game,
+        actions: ['read'],
+        endsAt: T1.toISOString(),
+        reason: 'Teste de integridade',
+      })
+    expect(
+      await failure(database.connection.sql`update members.access_manual_sources
+      set revoked_at=${T0.toISOString()},revoked_by=${actor},revoke_reason=null
+      where source_id=${granted.sourceId}`),
+    ).toContain('access_manual_sources_revocation_check')
   }, 30_000)
 })

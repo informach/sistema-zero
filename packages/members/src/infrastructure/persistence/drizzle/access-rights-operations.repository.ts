@@ -3,6 +3,8 @@ import {
   AccessGrantSchema,
   type ResourceRef,
 } from '@sistemazero/core/access-rights'
+import { ValidationError } from '@sistemazero/core/errors'
+import { sha256Hex } from '@sistemazero/core/security'
 import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
@@ -16,7 +18,7 @@ import type {
   WorkStartRow,
 } from '../../../domain/ports/access-rights-operations.port'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
-import { lockSource } from './access-source-ledger'
+import { finish, lockAccessOperations, lockSource, replay } from './access-source-ledger'
 import type { Database } from './db'
 import {
   accessDecisionAudit,
@@ -46,6 +48,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
     const conflict = () =>
       new EntitlementConflictError('Esta operação já foi usada com outro comando.')
     return this.db.transaction(async (tx) => {
+      await lockAccessOperations(tx, [command.operationId])
       await lockSource(tx, { kind: 'manual', id: sourceId })
       // Retry da mesma operação (resposta perdida): o início gravado vale, não o relógio de agora.
       const [existing] = await tx
@@ -66,6 +69,16 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           throw conflict()
         return { operationId: command.operationId, version: 1, sourceId, grantId }
       }
+      // Historical ACK is independent of the current clock. A new command still
+      // requires a future, bounded period, under the same source lock as INSERT.
+      const oneYear = new Date(now)
+      oneYear.setUTCFullYear(oneYear.getUTCFullYear() + 1)
+      if (
+        !command.endsAt ||
+        command.endsAt.getTime() <= now.getTime() ||
+        command.endsAt.getTime() > oneYear.getTime()
+      )
+        throw new ValidationError('O prazo da concessão manual deve terminar em até um ano.')
       const receipt = await applyAccessSourceInTransaction(
         tx,
         {
@@ -117,7 +130,21 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
   }
 
   async revokeManual(command: ManualRevokeCommand, now: Date) {
+    const sourceOperationId = stableAccessId('manual-revoke-source-operation', command.operationId),
+      hash = sha256Hex(
+        JSON.stringify({
+          kind: 'manual-revoke',
+          operationId: command.operationId,
+          sourceId: command.sourceId,
+          actorUserId: command.actorUserId,
+          reason: command.reason,
+          cause: command.cause,
+        }),
+      )
     return this.db.transaction(async (tx) => {
+      await lockAccessOperations(tx, [command.operationId, sourceOperationId])
+      const prior = await replay(tx, command.operationId, hash)
+      if (prior) return prior
       await lockSource(tx, { kind: 'manual', id: command.sourceId })
       const [manual] = await tx
         .select()
@@ -147,13 +174,14 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           manual.revokeReason === command.reason &&
           ending?.cause === command.cause
         )
-          return { operationId: command.operationId, version: source.version }
-        throw new EntitlementConflictError('Esta concessão já foi revogada.')
+          return finish(tx, command.operationId, hash, source.version, now)
+        if (!(ending?.cause === 'commercial_end' && command.cause === 'security_revoked'))
+          throw new EntitlementConflictError('Esta concessão já foi revogada.')
       }
       const receipt = await applyAccessSourceInTransaction(
         tx,
         {
-          operationId: command.operationId,
+          operationId: sourceOperationId,
           expectedVersion: source.version,
           source: { kind: 'manual', id: command.sourceId, version: source.version + 1 },
           beneficiary: { kind: 'profile', profileId: manual.profileId },
@@ -168,7 +196,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         .update(accessManualSources)
         .set({ revokedAt: now, revokedBy: command.actorUserId, revokeReason: command.reason })
         .where(eq(accessManualSources.sourceId, command.sourceId))
-      return receipt
+      return finish(tx, command.operationId, hash, receipt.version, now)
     })
   }
 
@@ -180,7 +208,6 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       .where(eq(profileAllocations.profileId, profileId))
       .orderBy(desc(profileAllocations.startsAt))
       .limit(200)
-    const allocatedSources = allocations.map((row) => row.sourceId)
     const sources = await this.db
       .select()
       .from(accessGrantSources)
@@ -190,25 +217,48 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
             eq(accessGrantSources.beneficiaryKind, 'profile'),
             eq(accessGrantSources.beneficiaryId, profileId),
           ),
-          allocatedSources.length ? inArray(accessGrantSources.id, allocatedSources) : sql`false`,
+          allocations.length
+            ? or(
+                ...allocations.map((row) =>
+                  and(
+                    eq(accessGrantSources.kind, row.sourceKind),
+                    eq(accessGrantSources.id, row.sourceId),
+                  ),
+                ),
+              )
+            : sql`false`,
         ),
       )
       .orderBy(desc(accessGrantSources.updatedAt))
       .limit(200)
-    const sourceIds = sources.map((row) => row.id)
-    const grants = sourceIds.length
+    const grants = sources.length
       ? await this.db
           .select()
           .from(accessGrants)
-          .where(inArray(accessGrants.sourceId, sourceIds))
+          .where(
+            or(
+              ...sources.map((row) =>
+                and(eq(accessGrants.sourceKind, row.kind), eq(accessGrants.sourceId, row.id)),
+              ),
+            ),
+          )
           .orderBy(desc(accessGrants.startsAt))
           .limit(500)
       : []
-    const endings = sourceIds.length
+    const endings = sources.length
       ? await this.db
           .select()
           .from(accessSourceEndings)
-          .where(inArray(accessSourceEndings.sourceId, sourceIds))
+          .where(
+            or(
+              ...sources.map((row) =>
+                and(
+                  eq(accessSourceEndings.sourceKind, row.kind),
+                  eq(accessSourceEndings.sourceId, row.id),
+                ),
+              ),
+            ),
+          )
       : []
     const manual = await this.db
       .select()
@@ -464,7 +514,28 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
     now: Date,
   ) {
     await this.db.transaction(async (tx) => {
-      if (input.grants.length)
+      const [work] = await tx
+        .select()
+        .from(accessWorkStarts)
+        .where(eq(accessWorkStarts.id, input.workStartId))
+      if (!work || work.profileId !== input.profileId)
+        throw new EntitlementConflictError('Início de trabalho não corresponde à continuidade.')
+      // The candidate is a read snapshot, not permission to outrun a security revocation.
+      // Both revocation and issuance serialize original source before derived source.
+      await lockSource(tx, { kind: work.sourceKind, id: work.sourceId })
+      const [ending] = await tx
+        .select()
+        .from(accessSourceEndings)
+        .where(
+          and(
+            eq(accessSourceEndings.sourceKind, work.sourceKind),
+            eq(accessSourceEndings.sourceId, work.sourceId),
+          ),
+        )
+      const security = ending?.cause === 'security_revoked',
+        grants = security ? [] : input.grants,
+        cause = security ? 'security_revoked' : input.cause
+      if (grants.length)
         await applyAccessSourceInTransaction(
           tx,
           {
@@ -474,7 +545,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
             beneficiary: { kind: 'profile', profileId: input.profileId },
             profileCapacity: null,
             state: 'confirmed',
-            grants: [...input.grants],
+            grants: [...grants],
           },
           now,
         )
@@ -485,10 +556,10 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           workStartId: input.workStartId,
           grantId: input.grantId,
           allocationId: input.allocationId,
-          cause: input.cause,
+          cause,
           coveredFrom: input.coveredFrom,
           coveredUntil: input.coveredUntil,
-          issuedGrantIds: input.grants.map((grant) => grant.id),
+          issuedGrantIds: grants.map((grant) => grant.id),
           issuedAt: now,
         })
         .onConflictDoNothing()
