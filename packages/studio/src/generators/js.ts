@@ -44,6 +44,13 @@ import {
   gameRulesStatementToCode,
 } from '../official-extensions/game3dRules/codec'
 import { isGameRulesStatement } from '../official-extensions/game3dRules/ir'
+import {
+  collectMultiplayerExpressionIdentifiers,
+  collectMultiplayerIdentifiers,
+  isHoistedMultiplayerStatement,
+  multiplayerStatementToCode,
+} from '../official-extensions/multiplayer/classicCodec'
+import { isMultiplayerStatement } from '../official-extensions/multiplayer/classicIR'
 import { sceneToCode } from '../official-extensions/scene-2d/codec'
 import { isSceneExpression, isSceneStatement } from '../official-extensions/scene-2d/ir'
 import {
@@ -404,8 +411,12 @@ function generateBehaviorJSWithMap(
   const ordered = [...molds, ...behavior.start, ...behavior.events, ...behavior.loops]
   assertJSDepth(ordered)
 
+  // Imports e as regras do Multiplayer saem no nível principal, fora do envelope: o
+  // compilador do servidor só aceita `mp.rules.*` declarado no topo do arquivo.
   const isImport = (statement: JSStatement): boolean =>
-    statement.type === 'importStar' || statement.type === 'importNamed'
+    statement.type === 'importStar' ||
+    statement.type === 'importNamed' ||
+    isHoistedMultiplayerStatement(statement)
   const injectedImports = injectedCanvas3DImports(ordered)
 
   const imports = [...ordered.filter(isImport), ...injectedImports]
@@ -856,6 +867,15 @@ function compileStatementCode(
       body: (body) =>
         compileStatements(body, indent + 1, identifiers, childMapContext(mapContext, base + 1)),
     })
+  }
+  if (isMultiplayerStatement(stmt)) {
+    return multiplayerStatementToCode(stmt, {
+      pad,
+      id: (name) => identifiers.get(name),
+      expression: (value) => compileExpr(value, 0, identifiers, recAt(base)),
+      body: (body) =>
+        compileStatements(body, indent + 1, identifiers, childMapContext(mapContext, base + 1)),
+    }) as string
   }
   if (isRoutedExtensionStatement(stmt)) {
     if (stmt.type.startsWith('g2d:')) return gameTwoDStatementToCode()
@@ -4525,6 +4545,10 @@ function collectStatementIdentifiers(stmt: JSStatement, names: Set<string>): voi
   }
   if (collectGameRulesIdentifiers(stmt, names, collectExprIdentifiers, collectStatementIdentifiers))
     return
+  if (
+    collectMultiplayerIdentifiers(stmt, names, collectExprIdentifiers, collectStatementIdentifiers)
+  )
+    return
   if (stmt.type.startsWith('g2d:')) {
     gameTwoDStatementIdentifiers()
     return
@@ -8153,6 +8177,7 @@ function collectStatementIdentifiers(stmt: JSStatement, names: Set<string>): voi
 
 function collectExprIdentifiers(expr: JSExpr, names: Set<string>): void {
   if (collectGameRulesExpressionIdentifiers(expr, names, collectExprIdentifiers)) return
+  if (collectMultiplayerExpressionIdentifiers(expr, names, collectExprIdentifiers)) return
   if (collectGameKit3DGameplayExpressionIdentifiers(expr, names, collectExprIdentifiers)) return
   if (isSceneExpression(expr)) {
     for (const arg of expr.args) collectExprIdentifiers(arg, names)

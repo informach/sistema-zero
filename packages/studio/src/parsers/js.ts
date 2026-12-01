@@ -56,6 +56,7 @@ import {
   gameRulesExpressionCallToIR,
   gameRulesSimpleValue,
 } from '../official-extensions/game3dRules/codec'
+import * as multiplayer from '../official-extensions/multiplayer/classicCodec'
 import { isSceneExpression } from '../official-extensions/scene-2d/ir'
 import { isThreeKeyCode } from '../official-extensions/threeKeys'
 import {
@@ -146,6 +147,7 @@ function parseJSWithDiagnosticsCore(source: string): ParseJSResult {
     instanceVars: new Set(),
     spriteVars: new Set(),
     eventParamAliases: [],
+    multiplayer: multiplayer.multiplayerParseContext(ast.program.body),
   }
   // A descida recursiva também precisa estar protegida: o Babel parseia
   // aninhamentos profundos sem reclamar e só a recursão do mapeamento estoura a
@@ -247,6 +249,8 @@ interface ParseCtx {
    * inseguro, o listener INTEIRO cai em rawJS verbatim.
    */
   eventParamAliases: string[]
+  /** Nível principal e constantes das regras do Multiplayer (declarações só valem no topo). */
+  multiplayer: ReturnType<typeof multiplayer.multiplayerParseContext>
 }
 
 const KNOWN_EVENT_KINDS: ReadonlySet<EventKind> = new Set([
@@ -435,6 +439,8 @@ function mapStatement(
   ctx: ParseCtx,
 ): JSStatement | JSStatement[] | null {
   if (!node) return null
+  const mp = multiplayer.multiplayerStatementToIR(node, multiplayerTools(source, ctx))
+  if (mp) return mp
   switch (node.type) {
     case 'VariableDeclaration':
       return mapVariable(node, source, ctx)
@@ -5011,6 +5017,12 @@ const platformTools = createPlatformTools({
   isSimpleValue,
   isInlineFunction: (n) => isInlineFunction(n as Node),
   bodyOfFn: (n, source, ctx) => bodyOfFn(n as Node, source, ctx as ParseCtx),
+})
+const multiplayerTools = (source: string, ctx: ParseCtx): multiplayer.MultiplayerParserTools => ({
+  snippet: (n) => snippet(source, n as Node),
+  isTopLevel: (n) => ctx?.multiplayer?.topLevel.has(n) ?? false,
+  ruleConstants: ctx?.multiplayer?.ruleConstants ?? new Set<string>(),
+  ...platformTools(source, ctx),
 })
 function asSZGame3DCall(expr: Node): { method: string; args: Node[] } | null {
   if (expr?.type !== 'CallExpression') return null
@@ -12688,6 +12700,8 @@ function toExpr(node: Node | null | undefined, ctx?: ParseCtx): JSExpr | null {
       // SZGame3D.keyDown / collides / hitAny → perguntas 3D (booleanos).
       const rulesExpr = gameRulesExpressionCallToIR(node, platformTools('', ctx))
       if (rulesExpr) return rulesExpr
+      const mpExpr = multiplayer.multiplayerExpressionToIR(node, platformTools('', ctx))
+      if (mpExpr) return mpExpr
       const g3dExpr = matchGame3DExpr(node, ctx)
       if (g3dExpr) return g3dExpr
       // SZGameKit.keyDown / touching / width / state… → valores do kit profissional.
@@ -12906,7 +12920,9 @@ function isSimpleValue(expr: JSExpr | null): expr is JSExpr {
   if (isSceneExpression(expr)) return expr.args.every(isSimpleValue)
   // Os reporters do lote de plataforma do Jogo 3D vivem no codec da extensão.
   if (PLATFORM_SIMPLE_VALUE_TYPES.has(expr.type)) return true
-  const rulesSimple = gameRulesSimpleValue(expr, isSimpleValue)
+  const rulesSimple =
+    gameRulesSimpleValue(expr, isSimpleValue) ??
+    multiplayer.multiplayerSimpleValue(expr, isSimpleValue)
   if (rulesSimple !== undefined) return rulesSimple
   const gameplaySimple = gameKit3DGameplaySimpleValue(expr, isSimpleValue)
   if (gameplaySimple !== undefined) return gameplaySimple

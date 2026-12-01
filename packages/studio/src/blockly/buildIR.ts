@@ -49,6 +49,10 @@ import {
   gameRulesBlockExpression,
   gameRulesBlockToIR,
 } from '../official-extensions/game3dRules/codec'
+import {
+  multiplayerBlockExpression,
+  multiplayerBlockToIR,
+} from '../official-extensions/multiplayer/classicCodec'
 import { world3DNewBlockToIR } from '../official-extensions/world-3d/worldCodec'
 import { resolveCanvas3DAddonImports } from '../three/canvas3dAddons'
 import { isFullscreenGame3DKit } from '../three/fullscreenKits'
@@ -342,6 +346,11 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
   if (platformExpression) return platformExpression
   const rulesExpression = gameRulesBlockExpression(block, f, exprInput)
   if (rulesExpression) return rulesExpression
+  const multiplayerExpression = multiplayerBlockExpression(block, {
+    field: f,
+    expression: exprInput,
+  })
+  if (multiplayerExpression) return multiplayerExpression
   const gameplayExpression = gameKit3DGameplayBlockExpression(block, f, exprInput)
   if (gameplayExpression) return gameplayExpression
   const webCodec = webCodecForBlockType(block.type)
@@ -1119,11 +1128,14 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
     })
     if (programmingStatement !== PROGRAMMING_CODEC_UNHANDLED) return programmingStatement
   }
-  const rules = gameRulesBlockToIR(block, {
+  const extensionTools = {
     field: f,
     expression: exprInput,
-    statements: (candidate, name) => getStatementChildren(candidate, name, seen),
-  })
+    statements: (candidate: Blockly.Block, name: string) =>
+      getStatementChildren(candidate, name, seen),
+  }
+  const rules =
+    gameRulesBlockToIR(block, extensionTools) ?? multiplayerBlockToIR(block, extensionTools)
   if (rules) {
     seen.add(rules.extensionId)
     return { kind: 'js', value: rules.statement }

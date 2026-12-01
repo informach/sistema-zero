@@ -6,6 +6,8 @@ const PREFIXES: Readonly<Record<string, string>> = {
   g3d: 'game-3d',
   g3k: 'game-3d-advanced',
   w3d: 'world-3d',
+  // Complemento: namespace reservado da IR JavaScript (contrato §3).
+  mp: 'multiplayer',
 }
 
 /** Referências estruturadas também usam o motor quando vêm de blocos do núcleo. */
