@@ -17,7 +17,7 @@
       "env": {
         "CODE_DIR": "${{ github.workspace }}/sistema-zero",
         "ARTES_3D_DIR": "${{ github.workspace }}/artes-3d",
-        "EVIDENCE_DIR": "${{ runner.temp }}/morada-evidence"
+        "EVIDENCE_DIR": "${{ github.workspace }}/morada-evidence"
       },
       "steps": [
         {
@@ -83,7 +83,7 @@
           "uses": "actions/upload-artifact@v4",
           "with": {
             "name": "morada-r2-${{ github.run_id }}",
-            "path": "${{ runner.temp }}/morada-evidence",
+            "path": "${{ github.workspace }}/morada-evidence",
             "if-no-files-found": "warn",
             "retention-days": 30
           }
