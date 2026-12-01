@@ -20,6 +20,10 @@ import {
   PrepareSystemTeamBroadcastSchema,
   SystemTeamBroadcastConflictError,
 } from '../../../domain/conversations/system-team-broadcast'
+import type {
+  SystemTeamBroadcastListQuery,
+  SystemTeamBroadcastRecipientsQuery,
+} from '../../../domain/conversations/system-team-broadcast-query'
 import type { SystemTeamBroadcastRepository } from '../../../domain/ports/system-team-broadcast-repository.port'
 import { canonicalJson } from '../../../domain/shared/stable-json'
 import { lockExistingCanonicalLearnerProfile } from './canonical-learner-profile'
@@ -27,10 +31,10 @@ import type { Database } from './db'
 import {
   accountDeletionFences,
   systemTeamBroadcasts as broadcasts,
-  learningConversationMessages,
-  learningConversations,
   systemTeamBroadcastRecipients as recipients,
 } from './schema'
+import { DrizzleSystemTeamBroadcastReader } from './system-team-broadcast.reader'
+import { emptyBroadcastCounts, readBroadcastCounts } from './system-team-broadcast-counts'
 import { DrizzleSystemTeamBroadcastDelivery } from './system-team-broadcast-delivery'
 import {
   type BroadcastTransaction,
@@ -220,31 +224,28 @@ export class DrizzleSystemTeamBroadcastRepository implements SystemTeamBroadcast
         const row = await readBroadcast(tx, id, false)
         if (row.actorId !== actorId) throw new SystemTeamBroadcastConflictError()
         const manifest = await broadcastManifest(tx, row),
-          [counts] = await tx.execute<{
-            pending: number
-            delivered: number
-            cancelled: number
-            read: number
-          }>(sql`
-          select count(*) filter(where r.status='pending')::int as pending,
-            count(*) filter(where r.status='delivered')::int as delivered,
-            count(*) filter(where r.status='cancelled')::int as cancelled,
-            count(*) filter(where r.status='delivered' and c.student_read_sequence>=1 and m.id is not null)::int as read
-          from ${recipients} r left join ${learningConversations} c on c.id=r.conversation_id
-            and c.subject_kind='learner_profile' and c.subject_id=r.profile_id and c.audience='kids' and c.scope_key='profile' and c.broadcast_id=r.broadcast_id
-          left join ${learningConversationMessages} m on m.id=r.message_id and m.conversation_id=c.id and m.sequence=1 and m.author_role='teacher'
-          where r.broadcast_id=${id}::uuid`)
-        if (!counts) throw new SystemTeamBroadcastConflictError()
+          counts = await readBroadcastCounts(tx, [id])
         return {
           id,
           state: row.state,
           manifestHash: manifest.hash,
           recipients: manifest.count,
-          ...counts,
+          ...(counts.get(id) ?? emptyBroadcastCounts),
         }
       },
       false,
     )
+  }
+
+  list(proof: ResolvedStaffConversationAuthorization, query: SystemTeamBroadcastListQuery) {
+    return new DrizzleSystemTeamBroadcastReader(this.db, this.clock).list(proof, query)
+  }
+  detail(
+    proof: ResolvedStaffConversationAuthorization,
+    id: string,
+    query: SystemTeamBroadcastRecipientsQuery,
+  ) {
+    return new DrizzleSystemTeamBroadcastReader(this.db, this.clock).detail(proof, id, query)
   }
 
   async confirm(proof: ResolvedStaffConversationAuthorization, input: ConfirmSystemTeamBroadcast) {

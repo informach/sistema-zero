@@ -64,6 +64,13 @@ function fixture() {
       profileIds: [profile.profileId],
     },
     repository: SystemTeamBroadcastRepository = {
+      list: async () => {
+        calls.push('list')
+        return { items: [], nextCursor: null }
+      },
+      detail: async () => {
+        throw new Error('Detalhe não configurado neste teste.')
+      },
       prepare: async () => {
         calls.push('prepare')
       },
@@ -330,5 +337,76 @@ test('falha factual preserva a pendência; expiração ao retornar não é repor
   )
   await expect(expired.deliverNext()).rejects.toBeInstanceOf(
     ConversationDeliveryLifecycleUnavailableError,
+  )
+})
+test('consultas validam cursor, limite, status e campos extras antes de acessar Auth', async () => {
+  const f = fixture()
+  for (const query of [
+    { limit: 101 },
+    { limit: 0 },
+    { state: 'unknown' },
+    { before: { createdAt: '2026-12-01T00:00:00.001Z', id: f.command.id } },
+    { actor: f.actor },
+  ])
+    await expect(f.service.list(f.actor, query)).rejects.toThrow()
+  for (const query of [
+    { after: 'not-a-uuid' },
+    { limit: 101 },
+    { status: 'failed' },
+    { creatorAccountSnapshotId: f.profile.creatorAccountSnapshotId },
+  ])
+    await expect(f.service.detail(f.actor, f.command.id, query)).rejects.toThrow()
+  expect(f.calls).toEqual([])
+  expect(await f.service.list(f.actor)).toEqual({ items: [], nextCursor: null })
+  expect(f.calls).toEqual(['authority', 'list'])
+})
+test('consulta captura filtro antes da rede e conserva prazo até o retorno', async () => {
+  const f = fixture(),
+    entered = Promise.withResolvers<void>(),
+    release = Promise.withResolvers<void>(),
+    query = { state: 'draft', limit: 10 }
+  let selected: unknown
+  const service = new SystemTeamBroadcastService(
+      {
+        read: async (request) => {
+          entered.resolve()
+          await release.promise
+          return f.proof(request)
+        },
+      },
+      f.directory,
+      f.lifecycle,
+      {
+        ...f.repository,
+        list: async (proof, input) => {
+          expect(proof.request.action).toBe('read')
+          selected = input
+          return { items: [], nextCursor: null }
+        },
+      },
+      f.clock,
+    ),
+    work = service.list(f.actor, query)
+  await entered.promise
+  query.state = 'cancelled'
+  query.limit = 100
+  release.resolve()
+  await work
+  expect(selected).toEqual({ state: 'draft', limit: 10 })
+  const expired = new SystemTeamBroadcastService(
+    f.authority,
+    f.directory,
+    f.lifecycle,
+    {
+      ...f.repository,
+      list: async () => {
+        f.setTime(base + 2000)
+        return { items: [], nextCursor: null }
+      },
+    },
+    f.clock,
+  )
+  await expect(expired.list(f.actor)).rejects.toBeInstanceOf(
+    StaffConversationAuthorityUnavailableError,
   )
 })

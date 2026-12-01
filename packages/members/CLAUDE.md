@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: consultas nativas dos broadcasts preparadas (01/12/2026)
+
+SystemTeamBroadcastService/Repository list/detail usam ownstaffread Auth atual e
+withSystemTeamConversationRead: RRreadonly/fence/timeout/prazo final. Confirmados
+globais; drafts/cancelados sem confirmação só autor. Manage continua independente
+porautor; isAuthor é fatoUI. Cursor SQLUTC6/UUID desc, destinatáriosUUID/status/
+1..100, resumo e matchingRecipients antescursor/filtro. Count emlote semN+1,
+regra compartilhada prévia/list/detail exige mensagem estável real/namespace/seq.
+DTO sem prova/SID/custódia/origem/pagador. validateBroadcastRecord puro extraído
+sem mudar worker. SQL288/1286 em2 arquivos (envios26/106; novos6/39), unit28/119
+em10 arquivos (envios8/38; novos2/15), reviewindependente limpo. SemDDL/DI/rotas/
+cron/cutover; P102/021001/journalgate e licença/roteamento/consumidores/V2/UX ainda
+abertos. Guia `docs/implantacao/fase-1/consultas-envios-equipe.md`. Novos checks
+remotos não são presumidos.
+
+
 ## P1-02: ledger e worker de broadcasts nativos preparados (01/12/2026)
 
 SystemTeamBroadcastService/repositório obtêm autoridade própria/diretório e

@@ -165,6 +165,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_system_team_broadcast_queries_prepared",
+          "sql": "288pass/0fail/1286asserts in2files; broadcast26/106; new query6/39 including real RR concurrency with table lock",
+          "unit": "28pass/0fail/119asserts in10files; broadcast service8/38; query new2/15",
+          "review": "Independent read-only review clean; scoped Biome/diff",
+          "guide": "docs/implantacao/fase-1/consultas-envios-equipe.md",
+          "scope": "Own current staff read with RR readonly/fence/timeout/final window; global confirmed sends and author-only unconfirmed drafts. SQL UTC6/UUID list keyset, bounded UUID recipient/status page, counts before cursor/filter and batched aggregation without N+1. Shared stable real message/namespace/sequence read rule with preview. Public DTO omits staff proof/SID and child custody/origin/payer. Pure extracted ledger validator preserves worker behavior. Read never grants manage of another author or materializes identity. No DDL/DI/routes/cron/public cutover. Prior92ba14b2c SQL46664209869 and learning/identity/finance types46664209018 passed; interfaces still running in last query. New SHA needs own remote qualification. Audience/license/routing, remaining consumers/V2/UX/joint cutover and P1-02/021001/journal promotion gate remain open."
+        },
+        {
           "kind": "system_team_native_broadcast_ledger_worker_prepared",
           "migration": "0197_cuddly_mysterio; official generator; exactly two new tables, no prior table/index changes",
           "sql": "282pass/0fail/1247asserts in2files; new20/67, including55targets and real SQL receipt timeout rollback",

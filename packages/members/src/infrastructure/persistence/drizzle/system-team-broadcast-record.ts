@@ -28,6 +28,10 @@ export async function readBroadcast(tx: BroadcastTransaction, id: string, lock =
   const query = tx.select().from(broadcasts).where(eq(broadcasts.id, id)),
     [row] = lock ? await query.for('update') : await query
   if (!row) throw new SystemTeamBroadcastConflictError()
+  return validateBroadcastRecord(row)
+}
+/** Shared pure validation: a query must not weaken the worker's durable-purpose checks. */
+export function validateBroadcastRecord(row: typeof broadcasts.$inferSelect) {
   const parsedCommand = PrepareSystemTeamBroadcastSchema.safeParse(row.command),
     parsedPrepared = ResolvedStaffConversationAuthorizationSchema.safeParse(row.preparedAuthority)
   if (!parsedCommand.success || !parsedPrepared.success)

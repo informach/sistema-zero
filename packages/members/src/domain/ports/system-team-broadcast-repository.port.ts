@@ -13,9 +13,24 @@ import type {
   SystemTeamBroadcastDeliveryResult,
   SystemTeamBroadcastPreview,
 } from '../conversations/system-team-broadcast'
+import type {
+  SystemTeamBroadcastDetail,
+  SystemTeamBroadcastListPage,
+  SystemTeamBroadcastListQuery,
+  SystemTeamBroadcastRecipientsQuery,
+} from '../conversations/system-team-broadcast-query'
 
 /** Storage/purpose ledger only. Does not form or authorize the commercial/attendance audience. */
 export interface SystemTeamBroadcastRepository {
+  list(
+    authority: ResolvedStaffConversationAuthorization,
+    query: SystemTeamBroadcastListQuery,
+  ): Promise<SystemTeamBroadcastListPage>
+  detail(
+    authority: ResolvedStaffConversationAuthorization,
+    id: string,
+    query: SystemTeamBroadcastRecipientsQuery,
+  ): Promise<SystemTeamBroadcastDetail>
   prepare(
     authority: ResolvedStaffConversationAuthorization,
     command: PrepareSystemTeamBroadcast,

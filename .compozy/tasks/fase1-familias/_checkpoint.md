@@ -1,5 +1,20 @@
 # Checkpoint de execução — fase 1 inteira
 
+**P1-02 ativa: consultas nativas dos envios preparadas e revisadas.**
+List/detail com própria autoridade staffread atual, RRreadonly/cerca/timeout/
+prazo final; confirmado global e draft/cancelado semconfirmação só autor. Cursor
+UTC6/UUID desc, destinatáriosUUID asc/status/1..100, resumo/total antescursor e
+agregação emlote semN+1. DTOsemprova/SID/custódia/origem/pagador; read por mensagem
+estável real/namespace/seq compartilhado comprévia. Validator puro extraído sem
+mudarworker; leitura não concede manage ou materializa. SQL288/1286 em2 arquivos
+(envios26/106; novos6/39, snapshotRR real comtablelock), serviços/journal28/119 em
+10arquivos (envios8/38; novos2/15). Reviewindependente limpo, semDDL/DI/rotas/cron.
+92ba14b2c passouSQL46664209869 e tiposaprendizagem/identidade/financeiro46664209018;
+interfaces ainda emexecução. NovoSHA teráchecks próprios. Authprodutoresnovos,
+licença/roteamento/consumidores/V2/UX/corte continuamabertos, assimcomoP102/021001
+e gatejournal; WIP antigo/P104 preservados. Guia consultas-envios-equipe.md.
+
+
 **P1-02 ativa: ledger e worker nativos de broadcasts preparados e revisados.**
 Duas tabelas novas pela migration oficial0197_cuddly_mysterio; nenhum objeto
 anterior alterado no snapshot. Rascunho com nonce completo, append aditivo de

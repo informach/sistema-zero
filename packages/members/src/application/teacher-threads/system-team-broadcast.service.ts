@@ -16,6 +16,10 @@ import {
   ConfirmSystemTeamBroadcastSchema,
   PrepareSystemTeamBroadcastSchema,
 } from '../../domain/conversations/system-team-broadcast'
+import {
+  SystemTeamBroadcastListQuerySchema,
+  SystemTeamBroadcastRecipientsQuerySchema,
+} from '../../domain/conversations/system-team-broadcast-query'
 import type { ConversationDeliveryLifecycleSource } from '../../domain/ports/conversation-delivery-lifecycle.port'
 import type { StaffConversationAuthority } from '../../domain/ports/staff-conversation-authority.port'
 import type { StaffRecipientDirectorySource } from '../../domain/ports/staff-recipient-directory.port'
@@ -45,6 +49,21 @@ export class SystemTeamBroadcastService {
     if (proof.state !== 'resolved')
       throw new ForbiddenError('Este envio exige autorização atual da equipe.')
     return captureStaffConversationWindow(proof, action, this.clock)
+  }
+  async list(actor: StaffConversationRequest['actor'], input: unknown = {}) {
+    const query = SystemTeamBroadcastListQuerySchema.parse(input),
+      current = await this.own(actor, 'read'),
+      result = await this.repo.list(current.authorization, query)
+    current.assertCurrent()
+    return result
+  }
+  async detail(actor: StaffConversationRequest['actor'], idInput: unknown, input: unknown = {}) {
+    const id = IdentityUuidSchema.parse(idInput),
+      query = SystemTeamBroadcastRecipientsQuerySchema.parse(input),
+      current = await this.own(actor, 'read'),
+      result = await this.repo.detail(current.authorization, id, query)
+    current.assertCurrent()
+    return result
   }
   async prepare(actor: StaffConversationRequest['actor'], input: unknown) {
     const command = PrepareSystemTeamBroadcastSchema.parse(input),

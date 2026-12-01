@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ForbiddenError } from '@sistemazero/core/http'
 import type {
   ConversationDeliveryLifecycleRecord,
   ConversationDeliveryLifecycleRequest,
@@ -15,6 +16,7 @@ import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staf
 import { eq, inArray } from 'drizzle-orm'
 import postgres from 'postgres'
 import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/conversations/conversation-delivery-lifecycle'
+import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
 import type {
   PrepareSystemTeamBroadcast,
   SystemTeamBroadcastProfile,
@@ -710,6 +712,213 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       null,
       'identity_changed',
     ])
+  })
+  test('lista usa cursor UTC6/UUID em empates e não repete ou pula envios', async () => {
+    const fixtures = [await fixture(), await fixture(), await fixture()]
+    for (const [index, f] of fixtures.entries()) {
+      await f.append()
+      const at = index === 0 ? '2026-12-01T00:00:00.000001Z' : '2026-12-01T00:00:00.000002Z'
+      await db()
+        .sql`update members.system_team_broadcasts set created_at=${at}::timestamptz where id=${f.command.id}::uuid`
+      f.setTime(base + 1)
+      await f.confirm()
+    }
+    const f = first(fixtures),
+      p1 = await f.repo.list(f.proof('read'), { limit: 1 })
+    expect(p1.items).toHaveLength(1)
+    expect(p1.nextCursor?.createdAt).toBe('2026-12-01T00:00:00.000002Z')
+    if (!p1.nextCursor) throw new Error('Cursor ausente.')
+    const p2 = await f.repo.list(f.proof('read'), { limit: 1, before: p1.nextCursor })
+    if (!p2.nextCursor) throw new Error('Segundo cursor ausente.')
+    const p3 = await f.repo.list(f.proof('read'), { limit: 1, before: p2.nextCursor }),
+      ties = fixtures
+        .slice(1)
+        .map((item) => item.command.id)
+        .sort()
+        .reverse()
+    expect([first(p1.items).id, first(p2.items).id, first(p3.items).id]).toEqual([
+      ...ties,
+      f.command.id,
+    ])
+    expect(p3.nextCursor).toBeNull()
+    expect(first(p3.items).createdAt).toBe('2026-12-01T00:00:00.000001Z')
+  })
+  test('outra pessoa da equipe lê só envios confirmados; leitura global não autoriza confirmar', async () => {
+    const f = await fixture(),
+      g = await fixture()
+    await f.append()
+    await g.append()
+    expect(
+      (await f.repo.list(f.proof('read'), { state: 'draft' })).items.map((item) => item.id),
+    ).toEqual([f.command.id])
+    expect(await rejected(() => f.repo.detail(f.proof('read'), g.command.id, {}))).toBeInstanceOf(
+      SystemTeamBroadcastConflictError,
+    )
+    const confirmation = await g.confirm(),
+      detail = await f.repo.detail(f.proof('read'), g.command.id, {})
+    expect(detail).toMatchObject({
+      isAuthor: false,
+      authorId: g.actor.userId,
+      body: g.command.body,
+      manifestHash: confirmation.expectedManifestHash,
+    })
+    expect((await f.repo.list(f.proof('read'), {})).items.map((item) => item.id)).toEqual([
+      g.command.id,
+    ])
+    expect(await rejected(() => f.repo.confirm(f.proof(), confirmation))).toBeInstanceOf(
+      SystemTeamBroadcastConflictError,
+    )
+  })
+  test('detalhe pagina perfis e filtra status sem reduzir resumo/total; DTO não revela custódia/origem/SID', async () => {
+    const f = await fixture(5)
+    await f.append()
+    await f.confirm()
+    const selected = f.profiles.slice(0, 4),
+      request = { ...f.request, profileIds: selected.map((profile) => profile.profileId) },
+      records = selected.map((profile) => ({
+        profileId: profile.profileId,
+        profile: structuredClone(profile),
+      })),
+      last = records.at(-1)
+    if (!last) throw new Error('Destino ausente.')
+    last.profile.status = 'archived'
+    await f.repo.deliver(f.facts(records, request), request)
+    const all = await targets(f.command.id)
+    await db()
+      .db.update(learningConversations)
+      .set({ studentReadSequence: 1 })
+      .where(eq(learningConversations.id, first(all).conversationId))
+    const p1 = await f.repo.detail(f.proof('read'), f.command.id, { status: 'delivered', limit: 1 })
+    expect(p1).toMatchObject({
+      recipients: 5,
+      delivered: 3,
+      pending: 1,
+      cancelled: 1,
+      read: 1,
+      matchingRecipients: 3,
+    })
+    expect(first(p1.items)).toMatchObject({
+      subject: { kind: 'learner_profile', profileId: first(f.profiles).profileId },
+      read: true,
+    })
+    if (!p1.nextCursor) throw new Error('Cursor ausente.')
+    const p2 = await f.repo.detail(f.proof('read'), f.command.id, {
+      status: 'delivered',
+      after: p1.nextCursor,
+      limit: 1,
+    })
+    expect(p2).toMatchObject({ recipients: 5, delivered: 3, matchingRecipients: 3 })
+    expect(first(p2.items).subject.profileId).not.toBe(first(p1.items).subject.profileId)
+    const empty = await f.repo.detail(f.proof('read'), f.command.id, {
+      status: 'delivered',
+      after: 'ffffffff-ffff-4fff-bfff-ffffffffffff',
+    })
+    expect(empty).toMatchObject({ items: [], matchingRecipients: 3, nextCursor: null })
+    const serialized = JSON.stringify(p1)
+    for (const forbidden of [
+      f.actor.sessionId,
+      ...f.profiles.map((profile) => profile.creatorAccountSnapshotId),
+      'preparedAuthority',
+      'confirmedAuthority',
+      'profileSnapshot',
+      'custody',
+    ])
+      expect(serialized).not.toContain(forbidden)
+  })
+  test('lista/detalhe/prévia compartilham leitura real e GET não materializa identidade apagada', async () => {
+    const f = await fixture()
+    await f.append()
+    await f.confirm()
+    await f.repo.deliver(f.facts(), f.request)
+    const target = first(await targets(f.command.id))
+    await db()
+      .db.update(learningConversations)
+      .set({ studentReadSequence: 1 })
+      .where(eq(learningConversations.id, target.conversationId))
+    expect(first((await f.repo.list(f.proof('read'), {})).items).read).toBe(1)
+    await db()
+      .db.delete(learningConversationMessages)
+      .where(eq(learningConversationMessages.id, target.messageId))
+    await db()
+      .db.delete(canonicalLearnerProfiles)
+      .where(eq(canonicalLearnerProfiles.profileId, target.profileId))
+    expect((await f.repo.preview(f.proof('read'), f.command.id)).read).toBe(0)
+    expect(first((await f.repo.list(f.proof('read'), {})).items).read).toBe(0)
+    const detail = await f.repo.detail(f.proof('read'), f.command.id, {})
+    expect(detail.read).toBe(0)
+    expect(first(detail.items).read).toBe(false)
+    expect(
+      await db()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, target.profileId)),
+    ).toHaveLength(0)
+  })
+  test('snapshot readonly mantém contagem anterior à mutação concorrente após selecionar cabeçalho', async () => {
+    const f = await fixture()
+    await f.append()
+    await f.confirm()
+    const locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      blocker = db().sql.begin(async (tx) => {
+        await tx`lock table members.system_team_broadcast_recipients in access exclusive mode`
+        locked.resolve()
+        await release.promise
+        await tx`update members.system_team_broadcast_recipients set status='cancelled',cancellation_reason='cancelled_by_author' where broadcast_id=${f.command.id}::uuid`
+      })
+    await locked.promise
+    const read = f.repo.list(f.proof('read'), {})
+    let observed = false
+    try {
+      for (let attempt = 0; attempt < 100; attempt++) {
+        const [waiting] = await db().sql<
+          { present: boolean }[]
+        >`select exists(select 1 from pg_stat_activity where datname=current_database() and pid<>pg_backend_pid() and wait_event_type='Lock' and wait_event='relation' and query like '%broadcast_id%' and query like '%group by%') as present`
+        if (waiting?.present) {
+          observed = true
+          break
+        }
+        await new Promise((resolve) => setTimeout(resolve, 5))
+      }
+    } finally {
+      release.resolve()
+    }
+    await blocker
+    const result = await read
+    expect(observed).toBe(true)
+    expect(first(result.items)).toMatchObject({ pending: 1, cancelled: 0 })
+    expect(first((await f.repo.list(f.proof('read'), {})).items)).toMatchObject({
+      pending: 0,
+      cancelled: 1,
+    })
+  })
+  test('consulta recusa prova expirada/cercada e corrupção de ledger sem devolver lista vazia falsa', async () => {
+    const f = await fixture()
+    await f.append()
+    await f.confirm()
+    const proof = f.proof('read')
+    f.setTime(base + 2000)
+    expect(await rejected(() => f.repo.list(proof, {}))).toBeInstanceOf(
+      StaffConversationAuthorityUnavailableError,
+    )
+    f.setTime(base)
+    await db()
+      .db.update(broadcasts)
+      .set({ command: { ...f.command, title: 'Hash inconsistente' } })
+      .where(eq(broadcasts.id, f.command.id))
+    expect(await rejected(() => f.repo.list(f.proof('read'), {}))).toBeInstanceOf(
+      SystemTeamBroadcastConflictError,
+    )
+    expect(await rejected(() => f.repo.detail(f.proof('read'), f.command.id, {}))).toBeInstanceOf(
+      SystemTeamBroadcastConflictError,
+    )
+    await db()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: f.actor.userId, createdAt: new Date(base) })
+    expect(await rejected(() => f.repo.list(f.proof('read'), {}))).toBeInstanceOf(ForbiddenError)
+    expect(await rejected(() => f.repo.detail(f.proof('read'), f.command.id, {}))).toBeInstanceOf(
+      ForbiddenError,
+    )
   })
   test('seleção sem custódia ou canônico real não cria destinatário/perfil', async () => {
     const f = await fixture(),
