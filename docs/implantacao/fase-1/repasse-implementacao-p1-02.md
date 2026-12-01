@@ -1,11 +1,23 @@
 # Repasse: concluir a P1-02 sobre a staging integrada
 
+**Fonte principal de aceite:** proposta comercial em
+`C:/Users/tocha/projects/sistema-zero/output/proposta-familias-escolas-2026-11-29/`,
+apoiada pela técnica em
+`C:/Users/tocha/projects/sistema-zero/output/proposta-tecnica-familias-escolas-2026-11-29/`.
+Atender o produto prometido no recorte da fase, não apenas o código/plano.
+Ler [critérios e precedência de revisão](criterios-revisao-propostas.md).
+
 Decisão da direção em01/12/2026: esta sessão passa à coordenação, revisão,
 validação, correções e integração. A sessão Claude Code que estava na P1-10
 assume a implementação e fechamento da P1-02 como prioridade. Preservar seu
 trabalho da P1-10; não disputar duas etapas ao mesmo tempo. A outra sessão Claude
 Code continua P1-05. A coordenação não tem acesso direto a essas sessões:
 mensagens passam pela direção e por coordenacao-frentes.md.
+
+A direção esclareceu depois: a implementadora entrega o que construiu e segue
+para a próxima tarefa; **todos os ajustes ficam com a coordenadora**, sem devolver
+fila de correções. Este repasse orienta a implementação geral; suas pendências
+e aceites continuam sendo conferidos e corrigidos pela coordenação.
 
 ## Base e documentos obrigatórios
 
@@ -178,12 +190,13 @@ e demonstrar os aceites; a coordenação revisa/corrige antes de concluir a etap
 
 ## Mensagem para encaminhar à sessão da P1-10
 
-> Assuma a finalização completa da P1-02 como prioridade, preservando o trabalho
+> Assuma a implementação geral da P1-02 como prioridade, preservando o trabalho
 > da P1-10 para retomada posterior. Atualize sua base pela staging; o estado local
 > da sessão anterior já foi integrado. Leia este repasse, o checkpoint, o plano
 > completo da fase1 e a coordenação. Conclua os fluxos e as pendências listadas,
 > incluindo reviews021/001, admissão/D1–D4, preservação da criança e corte real.
 > Não recomece o levantamento nem simule dependências. Coordene arquivos e DDL
 > compartilhados com a frente P1-05. Entregue código, testes, revisão e evidências
-> para a sessão coordenadora conferir, ajustar e integrar. Não avance para outra
-> etapa nem declare P1-02 concluída antes do aceite integrado.
+> para a sessão coordenadora conferir, corrigir, ajustar e integrar. Após a entrega
+> inicial, siga para a próxima tarefa do plano; todas as correções ficam com a
+> coordenadora. Não declare aceite da etapa antes da conferência integrada.

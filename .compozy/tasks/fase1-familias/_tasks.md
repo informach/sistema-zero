@@ -4,6 +4,11 @@ Controle detalhado: `docs/implantacao/fase-1/execucao.json`. Uma tarefa só term
 
 Diretriz vigente01/12: **esta sessão coordena, revisa, valida, corrige e integra.** A sessão Claude Code da P1-10 assume concluir P1-02 como prioridade, preservando P1-10; a outra sessão Claude Code continua P1-05. Estado WIP integrado por solicitação expressa; nenhuma etapa fechada por isso. Repasse em docs/implantacao/fase-1/repasse-implementacao-p1-02.md e coordenação em coordenacao-frentes.md. Cada etapa exige revisão/aceite e full review integrado ao final. P1-01/P1-04 concluídas; P1-02/P1-03 abertas.
 
+Esclarecimento posterior: Claude Code faz implementação geral e segue à próxima
+tarefa. **Todos os ajustes são desta coordenadora**, inclusive correções técnicas
+e comerciais; não devolver a fila às implementadoras. Entrega inicial e aceite
+final são estados distintos; dependências não são simuladas para fechar etapas.
+
 - [x] P1-01: Fixar baseline, contratos e decisões de transição
 - [ ] P1-02: Família durável, responsáveis e admissão por fonte
 - [ ] P1-03: Direitos positivos, contexto e recursos nativos

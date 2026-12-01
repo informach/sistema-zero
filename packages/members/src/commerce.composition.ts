@@ -1,11 +1,10 @@
 import { FulfillPurchasedComponentsService } from './application/commerce/fulfill-purchased-components.service'
-import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
-import { DrizzlePurchaseSourceReader } from './infrastructure/persistence/drizzle/purchase-source.reader'
+import { DrizzlePurchaseFulfillmentRepository } from './infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 
 /**
  * Módulo de entrega de compras (P1-05), separado do `composition-root`. Usa os direitos da P1-03
- * só por chamada (aplicar fonte, alocar perfil), sem alterar aquele módulo.
+ * dentro de uma transação por comando comercial, incluindo recibo e todas as alocações.
  */
 export function commerceFulfillmentHttpDeps(input: {
   db: Database
@@ -15,8 +14,7 @@ export function commerceFulfillmentHttpDeps(input: {
   return {
     commerceFulfillment: {
       service: new FulfillPurchasedComponentsService({
-        rights: new DrizzleAccessRightsRepository(input.db),
-        sources: new DrizzlePurchaseSourceReader(input.db),
+        purchases: new DrizzlePurchaseFulfillmentRepository(input.db),
         clock: input.clock,
       }),
       internalToken: input.env.INTERNAL_API_TOKEN,

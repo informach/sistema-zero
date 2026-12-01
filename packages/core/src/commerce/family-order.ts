@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import type { ResourceRef } from '../access-rights'
 import { CentsSchema, InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
 import {
   type FamilyOfferBenefits,
@@ -9,6 +8,7 @@ import {
   PurchasedOfferComponentSchema,
 } from '../family-commerce'
 import { IdentityUuidSchema } from '../identity'
+import { addSaoPauloCalendarMonths } from '../time'
 
 /**
  * Pedido familiar com componentes independentes (P1-05). Cada componente leva a própria oferta,
@@ -156,6 +156,40 @@ export const ComponentFulfillmentCommandSchema = z
     period: LicensePeriodSchema,
   })
   .superRefine((command, ctx) => {
+    if (command.componentId !== command.component.id)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['componentId'],
+        message: 'Componente divergente da compra.',
+      })
+    if (command.component.duration.kind !== 'workshop_occurrences') {
+      try {
+        const period = command.period,
+          expected = componentPeriod(
+            command.component,
+            command.fundedAt,
+            period.endsAt === null ? null : { startsAt: period.startsAt, endsAt: period.endsAt },
+          )
+        if (
+          !expected ||
+          period.endsAt === null ||
+          expected.endsAt === null ||
+          Date.parse(period.startsAt) !== Date.parse(expected.startsAt) ||
+          Date.parse(period.endsAt) !== Date.parse(expected.endsAt)
+        )
+          ctx.addIssue({
+            code: 'custom',
+            path: ['period'],
+            message: 'Vigência divergente da aquisição contratada.',
+          })
+      } catch {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['period'],
+          message: 'Calendário da aquisição inválido.',
+        })
+      }
+    }
     const delivery = command.component.delivery
     const needsParent =
       delivery.kind === 'family_profile_extension' && delivery.parent.kind === 'purchase_component'
@@ -251,16 +285,9 @@ export function componentPeriod(
   }
 }
 
-/** Mesmo dia do mês N meses depois (último dia quando o mês é mais curto), em UTC. */
+/** Same local day/time N contractual months later; serialize the resulting instant in UTC. */
 export function addCalendarMonths(instant: string, months: number): string {
-  const date = new Date(instant)
-  const day = date.getUTCDate()
-  const target = new Date(date)
-  target.setUTCDate(1)
-  target.setUTCMonth(target.getUTCMonth() + months)
-  const last = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate()
-  target.setUTCDate(Math.min(day, last))
-  return target.toISOString()
+  return addSaoPauloCalendarMonths(new Date(instant), months).toISOString()
 }
 
 export type FundingGroups = Readonly<{
@@ -378,7 +405,10 @@ export function benefitDelivery(
       profileCapacity: benefits.libraryProfileCapacity * quantity,
     }
   }
-  const resources: ResourceRef[] = []
+  const resources: Extract<
+    PurchasedOfferComponent['delivery'],
+    { kind: 'resource_access' }
+  >['resources'][number][] = []
   if (benefits.journey) resources.push({ kind: 'journey', audience: 'kids' })
   if (benefits.freeTools) for (const tool of FREE_TOOLS) resources.push({ kind: 'free_tool', tool })
   if (benefits.game) resources.push({ kind: 'arquipelago', worldRef: 'vagalume' })

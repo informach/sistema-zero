@@ -2,17 +2,30 @@
 
 ## Direção vigente — implementação transferida, coordenação central
 
+**Alvo de aceite:** as propostas indicadas pela direção em
+output/proposta-familias-escolas-2026-11-29 e
+output/proposta-tecnica-familias-escolas-2026-11-29, principalmente a comercial,
+recortadas pela fase. Ler [critérios de revisão](criterios-revisao-propostas.md)
+e o manifesto de fontes. Plano/código não substituem a promessa de produto.
+
 Em01/12 a direção pediu integrar o estado atual na staging e passar a
 implementação da P1-02 à sessão Claude Code que estava na P1-10. Esta sessão
 fica na coordenação, revisão, validações, correções e integração. As duas sessões
 externas são Claude Code e não estão acessíveis pelos canais Codex desta sessão.
 A direção encaminha mensagens; decisões e bloqueios ficam neste documento.
 
+**Esclarecimento posterior da direção:** todos os ajustes pertencem à sessão
+coordenadora. As sessões Claude Code fazem a implementação geral e seguem para
+a próxima tarefa do plano; não recebem de volta a fila de correções. A coordenação
+revisa, corrige e ajusta diretamente, inclusive divergências com a oferta comercial.
+Entrega inicial pode avançar de fila sem ser marcada completed: aceite técnico/
+comercial e ativação continuam condicionados às provas e dependências reais.
+
 | Frente | Responsabilidade atual | Limite |
 |---|---|---|
-| Claude Code anteriormente P1-10 | Concluir P1-02 como prioridade, conforme repasse | Preservar P1-10, sem avançar duas etapas em paralelo ou declarar aceite antecipado |
+| Claude Code anteriormente P1-10 | Implementação geral P1-02 como prioridade; depois próxima tarefa do plano | Preservar P1-10 e entregar SHA/escopo/evidências; não declarar aceite da coordenação |
 | Claude Code P1-05, checkout D:/sz-p104-20261201 | Checkout/compra/entrega comercial | Não fabricar D1–D4 nem fechar dependências da P1-02/P1-03 |
-| Esta sessão Codex | Revisão de código e integração, testes, correções e aderência ao plano | Não abrir outra linha de implementação; aceitar etapas só após provas reais |
+| Esta sessão Codex | Todas as correções e ajustes, revisão, integração, testes e aderência comercial | Não devolver ajustes às implementadoras; aceitar etapas só após provas reais |
 
 **[Repasse completo e mensagem para a P1-02](repasse-implementacao-p1-02.md).**
 WIP integrado em40d90efad; merge1828706d6 preserva P1-05 atéfff917c90. Conflito
@@ -26,6 +39,22 @@ arquivo/número de migration que assume. Atualizar staging antes de publicar,
 preservar ambas as mudanças e não editar worktree/índice/HEAD de outra frente.
 Migrations publicadas atéAuth0047/Members0200/Payments0031 são imutáveis; consultar
 o remoto vigente antes do próximo número. A coordenadora revisa P1-05 incorporada.
+
+### Ajustes assumidos pela coordenação — P1-05, 01/12
+
+Publicados em df536fbd5/3606c44ef: vigência/calendário comercial e tipos de
+integração. A coordenadora assume agora `application/commerce`,
+`commerce.composition.ts`, nova porta/repositório de fulfillment e os testes
+SQL do comércio. Não altera os consumidores de aprendizagem assumidos na P1-02.
+
+Para corrigir recibos/replay e lote atômico, assume somente a coluna JSON de
+resultado em `access_rights_operations` e o avanço oficial Members **0201**
+(próximo livre na staging3606c44ef). P1-02 mantém Auth0048+/Hub e os demais
+campos Members; deve incorporar este avanço antes de gerar sua próxima
+migration Members0202+. Nenhuma migration publicada será editada. Antes de
+gerar/publicar, conferir novamente staging e preservar avanços concorrentes;
+colisão ainda não publicada será resolvida pela coordenadora pelo gerador.
+Não é aceite da P1-05 nem liberação de D1–D4/financiamento.
 
 As seções abaixo registram o histórico e não substituem esta direção vigente.
 
@@ -92,6 +121,24 @@ Mudanças compartilhadas, cada uma em commit pequeno e separado:
   `composition-root.ts`, `server.ts`, `access-rights` ou Auth depois do merge `1828706d6`.
 - A P1-05 não fabrica D1–D4: família de quem compra, escolha de perfis e cobertura ficam em portas
   que recusam com 503 e o nome da dependência até a P1-02 publicar o contrato.
+- **Revisão independente da entrega inicial (01/12, até `3e4aac46b`): 13 achados, 3 altos.** A entrega
+  da P1-05 ainda **não** foi passada para conferência. Divisão para não haver edição concorrente:
+  - **Funnel, com esta frente** (parte da implementação, fora do recorte da reviews-041): o
+    primeiro `payment.paid` da assinatura não traz `cycleAccess` no Payments real, então o plano
+    mensal pago ia para `needs_review` sem entrega (o teste mandava um período que o Payments não
+    envia); geração consumida sem chegar ao Members; retomada do pedido após falha parcial;
+    financiamento e operação em passos separados; recusa/expiração sem encerrar o pedido nem liberar
+    o crédito; renovação pendente invisível; trava da família contornada por pagamento parcial;
+    lease sem cerca. Arquivos: `packages/funnel/**` da P1-05. Migration assumida: **Funnel `0027`**
+    (só o pedido V2; a `0026` publicada não muda).
+  - **Com a coordenação** (áreas que ela assumiu; esta frente não altera `application/commerce`,
+    `commerce.composition.ts`, testes SQL do comércio, Members `0201` nem o crédito do Payments):
+    (a) a rota interna de entrega aceita o `INTERNAL_API_TOKEN` geral, que Auth e Hub também têm, e
+    o `x-consumer-id` é só um cabeçalho: avaliar token próprio, como o da P1-03 (exige variável nova
+    no Railway, portanto decisão da direção); (b) `allocationId` fixo por fonte e perfil: depois de
+    um `release`, o mesmo perfil não volta para aquela compra, e reenviar a lista com um perfil já
+    alocado falha no meio (soma-se às issues 004 e 005); (c) nada confere se os perfis escolhidos
+    são da família; a porta do Funnel passa a receber a lista para a P1-02 validar.
 
 ### Registro da frente P1-02 (sessão Claude Code ex-P1-10, 01/12/2026)
 

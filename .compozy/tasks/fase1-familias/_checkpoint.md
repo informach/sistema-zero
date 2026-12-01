@@ -1,5 +1,44 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — ajustes comerciais Members concluídos no recorte, etapa aberta.**
+Reviews041/002–005 corrigidos: comando comercial completo e recibo JSON no
+ledger, lote único, renovação preserva intervalos pagos sem preencher lacunas.
+Alocação encerrada não é reutilizada: reentrada cria outra e lista com perfil
+ativo reaproveita sua vaga. Replay precede resposta pendente. RED SQL6/5 e
+residual0/1; GREEN final78/351 em3 arquivos. Triggers específicos comprovam
+rollback na última alocação e no recibo; disputa de capacidade e segurança
+preservadas. Revisão independente final limpa. Migration oficial0201 somente
+ADD result jsonb, journal encadeado; não dispensa reconciliação de produção.
+Primeira regressão77/1 teve timeout da importação fria de helpers no testeHTTP;
+importação movida ao carregamento da suíte, sem aumentar timeout ou esconder
+falha. Correção de tipos do novo benefitDelivery usa só recursos comerciais.
+Guia ajustes-entrega-comercial.md. Tipos/deploy remotos deste delta pendentes;
+P1-02/P1-03/P1-05 abertas. Funnel segue com a implementadora; ajustes de crédito
+e integração final continuam com a coordenadora.
+
+**01/12 — todos os ajustes são da coordenadora; primeiros ajustes P105.**
+Direção esclareceu: Claude Code faz implementação geral e segue a próxima;
+coordenadora revisa/corrige/integra diretamente, sem devolver fila de ajustes.
+Registros de coordenação/repasse/controle atualizados. Fontes comerciaisv7 e
+técnicasv1.5 indicadas pela direção lidas, hashes registrados, oferta comercial
+é critério principal no recorte da fase. Preços continuam hipóteses não ativadas.
+Review041320..fff:6achados,2corrigidosCore(identidade/vigência+calendárioSP),
+4Memberspendentes(noncecompleto,loteatômico,recibocomercial,renovaçãoantecipada).
+CoreRED6/5→GREEN39/173;SQLcomércio6/27 prova recusa semfonte/grant eanualválido.
+ResidualzeromesesDSTRED0/1corrigido, revisão independente limpa no delta final.
+Não é fechamentoP105. CandidatoscréditoPayments semreproduçãoadversarial ainda.
+Plano2026-12-01-p1-05-ajustes-conformidade-comercial.md orienta correçõesRoot.
+
+**01/12 — fonte de aceite reafirmada pela direção.** Proposta comercialv7 em
+output/proposta-familias-escolas-2026-11-29 é o alvo, apoiada pela técnicav1.5 em
+output/proposta-tecnica-familias-escolas-2026-11-29, sempre no recorte da fase.
+Artefatos originais lidos sem alteração; hashes em fontes-propostas-aceite.json,
+política em criterios-revisao-propostas.md. Achados/aceites devem relacionar
+promessa→etapa→fluxoreal→evidência. Preçoshipóteses não ativados; exemplos não
+equivalemacervopublicado. Repasse e coordenação receberamessa precedência.
+320Authprodutor+cc95WIPhandoff publicados; CI/deploy ainda pendentes. A coordenação
+iniciou revisão das publicações P105, sem presumir sua conclusão.
+
 **01/12 — TROCA DE RESPONSABILIDADES, WIP integrado a pedido da direção.**
 Esta sessão passa a coordenar/revisar/validar/corrigir/integrar; não abre outra
 implementação. Duas sessões Claude Code: P105 continua comércio; a que estava na

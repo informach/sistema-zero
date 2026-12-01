@@ -1,5 +1,12 @@
 import { describe, expect, test } from 'bun:test'
-import { saoPauloDayKey, saoPauloMidnight } from './sao-paulo'
+import { addSaoPauloCalendarMonths, saoPauloDayKey, saoPauloMidnight } from './sao-paulo'
+
+test('zero meses preserva o instante mesmo na hora repetida de São Paulo', () => {
+  const instant = new Date('2018-02-18T02:30:00.123Z'),
+    result = addSaoPauloCalendarMonths(instant, 0)
+  expect(result.getTime()).toBe(instant.getTime())
+  expect(result === instant).toBe(false)
+})
 
 describe('saoPauloDayKey', () => {
   test('mantém o dia anterior entre a meia-noite UTC e a virada civil de São Paulo', () => {

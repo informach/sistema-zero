@@ -4788,6 +4788,8 @@ export const accessRightsOperations = members.table('access_rights_operations', 
   id: uuid('id').primaryKey(),
   requestHash: varchar('request_hash', { length: 64 }).notNull(),
   resultVersion: integer('result_version').notNull(),
+  /** Complete durable receipt for operations whose result is not just a source revision. */
+  result: jsonb('result').$type<unknown>(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
 })
 

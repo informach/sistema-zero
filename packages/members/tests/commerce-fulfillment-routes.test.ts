@@ -51,11 +51,12 @@ describe('P1-05: rotas internas da entrega', () => {
     const ok = await post(app(calls), { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel' })
     expect(ok.status).toBe(200)
     expect(ok.headers.get('cache-control')).toBe('private, no-store')
-    for (const headers of [
+    const rejectedHeaders: Record<string, string>[] = [
       { 'x-internal-token': TOKEN, 'x-consumer-id': 'member-shell' },
       { 'x-internal-token': 'outro-token-qualquer-0123', 'x-consumer-id': 'funnel' },
       { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel', 'x-auth-user-id': randomUUID() },
-    ])
+    ]
+    for (const headers of rejectedHeaders)
       expect((await post(app(calls), headers)).status).toBe(401)
     expect((await post(app(calls, undefined), { 'x-consumer-id': 'funnel' })).status).toBe(401)
     expect(calls).toHaveLength(1)
