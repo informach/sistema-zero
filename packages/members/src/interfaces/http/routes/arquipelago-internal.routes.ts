@@ -9,7 +9,6 @@ import { ProjectStructureAnalysisLimitError } from '@sistemazero/core/learning'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
-import type { AccessCheckService } from '../../../application/access-check/access-check.service'
 import type { GuardianCoverageService } from '../../../application/access-rights/guardian-coverage.service'
 import type { LearnerAccessService } from '../../../application/access-rights/learner-access.service'
 import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
@@ -49,8 +48,6 @@ const PerguntaDoJogador = z.object({
 })
 /** O quarto de um perfil (a visita de um irmão): de quem e em que público. */
 const PerguntaDoQuarto = z.object({ userId: z.uuid(), audience: Publico })
-/** O degrau da família (lote 12): sempre da CONTA (no Kids, a responsável). */
-const PerguntaDoDegrau = z.object({ accountId: z.uuid() })
 /** P1-03: a sessão de estudo que o jogo recebeu da borda e a ação pedida. */
 const PerguntaDoDireito = z.strictObject({
   actor: LearnerProfileActorSchema,
@@ -178,8 +175,6 @@ export function arquipelagoInternalRoutes(deps: {
   quartos?: Pick<ArquipelagoRoomService, 'quarto'> & Partial<Pick<ArquipelagoRoomService, 'casa'>>
   /** O ambiente Python de um desafio aberto no jogo (C02b); ausente, 424. */
   ambiente?: Pick<ArquipelagoRuntimeService, 'autorizar'>
-  /** O degrau da família da conta (lote 12, Famílias e Escolas); ausente, 424. */
-  degrau?: Pick<AccessCheckService, 'familyTier'>
   /**
    * P1-03: direito positivo ao jogo pela sessão de estudo (decisão atual, com o Auth) e a
    * cobertura de cada perfil para o cartão do responsável. Ausente, 424 (o jogo fecha).
@@ -221,25 +216,6 @@ export function arquipelagoInternalRoutes(deps: {
             etapas: adulto.policy.stages.map((etapa) => ({ id: etapa.id, titulo: etapa.title })),
           },
         }
-      })
-      /**
-       * O degrau da família da CONTA (29/11/2026, lote 12), no formato `DegrauDosMembrosSchema`:
-       * `planoCompleto: false` = só matrículas da instituição e/ou do plano pelo código (o jogo
-       * fecha). Rota nova, e não um campo no `/jogador`: aquele formato é estrito no jogo, e um
-       * campo a mais derrubaria o serviço do jogo anterior durante o deploy.
-       */
-      .get('/degrau', async ({ query, set }) => {
-        const pergunta = PerguntaDoDegrau.safeParse(query)
-        if (!pergunta.success) {
-          set.status = 400
-          return { error: { code: 'INVALID_QUERY' } }
-        }
-        if (!deps.degrau) {
-          set.status = 424
-          return { error: { code: 'DEGRAU_INDISPONIVEL' } }
-        }
-        const { familyTier, fullPlan } = await deps.degrau.familyTier(pergunta.data.accountId)
-        return { degrau: familyTier, planoCompleto: fullPlan }
       })
       /**
        * P1-03: o direito ao jogo da criança, positivo e atual (`ResourceRef` arquipelago). A sessão

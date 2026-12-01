@@ -665,6 +665,31 @@ O corte depende da implantação prévia de `/auth/internal/guardian-authorizati
 Não publicar o consumidor antes dessa prova. Migração183 e os arquivos desse corte ainda estão
 em integração no checkout de fase1; a presença deste texto não declara rollout concluído.
 
+## P1-03: decisão de acesso ligada, continuidade 30/90 e sombra (01/12/2026)
+
+Guia: `docs/implantacao/fase-1/direitos-acesso.md`. DI própria em `src/access-rights.composition.ts`
+(o `composition-root` só chama `createAccessRights`, espalha `accessRightsHttpDeps` no
+`createServer`, passa `direito` ao jogo e a sombra às rotas de membros, e liga `start/stop`).
+- Camadas: identidade atual do Auth (`access-identity`; ator da criança pelo `learner-storage` com
+  `verifiedActor`), política (`MembersAccessPolicyAuthority`: chaves dos pais, limite diário, posse
+  do trabalho; só retira ações), licença (`licenseCoverage`, união positiva) e auditoria. Sem Auth
+  configurado a identidade responde `null` (indisponível), nunca liberado.
+- `licenseCoverage` é só a camada de licença: serve à decisão, ao responsável, ao Admin e à sombra.
+  Não use para autorizar uso.
+- Migration 0198: `access_source_endings` (primeiro encerramento, gravado na mesma transação da
+  revogação; `endCause` do comando, padrão `commercial_end`), `access_work_starts`,
+  `access_work_continuity`, `access_manual_sources`, `access_shadow_observations` e índice de
+  retenção da auditoria. `applyAccessSourceInTransaction` aplica a fonte dentro da transação do
+  chamador (concessão manual e continuidade).
+- Worker (60 s, no `start`): `WorkContinuityService.runCycle` emite `work_continuity` com ids
+  estáveis (`stableAccessId`), contados do fim real; retenção de 30 dias da sombra e 180 da auditoria.
+- Rotas: privadas `/members/internal/access/*` (token `MEMBERS_ACCESS_RIGHTS_TOKEN`, ausente =
+  401); jogo `/members/internal/arquipelago/{direito,cobertura,cobertura-das-casas}` (a `/degrau`
+  saiu); equipe `/members/admin/access-rights/*` (escrita só `superadmin|admin`, sem suporte);
+  responsável `/members/parents/family-access`.
+- ⚠️ Testes de banco: no Bun 1.3.11, `expect(promessa).rejects` sobre transação Drizzle/postgres-js
+  deixa a transação parada depois do BEGIN. Use `promessa.then(() => null, (e) => e.message)`.
+
 ## Fase 1: concessões positivas em sombra (30/11/2026, em integração)
 
 P1-03 acrescenta `access_grant_sources`, `access_grants`, `profile_allocations`,

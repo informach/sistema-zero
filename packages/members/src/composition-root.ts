@@ -1437,7 +1437,6 @@ export async function createApplication(env: Env): Promise<Application> {
       ambiente: studioRuntimePolicy
         ? new ArquipelagoRuntimeService(studioRuntimePolicy)
         : undefined,
-      degrau: accessCheck,
       direito: accessRights.arquipelago,
       token: env.ARQUIPELAGO_MEMBERS_TOKEN,
     },

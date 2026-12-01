@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Direitos de acesso (P1-03, 01/12/2026)
+
+`/admin/membros/direitos` (aba Direitos em Alunos, só no Kids): consulta do perfil, conferência da
+cobertura (só licença), concessão manual com prazo e motivo e revogação (só administração; a
+equipe lê), sombra e inventário dos direitos antigos. BFF em `src/app/api/access-rights/*` via
+`src/server/access-rights.ts`. Prova: `tests/access-rights-browser.mjs`.
+- ⚠️ Componente filho que pede dados no próprio efeito abre o próprio `useCommunityRequests`: o
+  efeito do filho roda antes do efeito da página que abre o canal, e o pedido seria cancelado.
+
 ## Responsabilidade inicial (fase1,30/11/2026)
 
 `/admin/responsabilidade-inicial` e menu homônimo: admin/superadmin, lenteKids;
