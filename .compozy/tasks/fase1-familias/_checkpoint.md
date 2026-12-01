@@ -2,6 +2,15 @@
 
 ## Diretriz atual: execução sequencial
 
+**Atualização da direção em01/12: P1-04 autorizada em outra sessão.**
+Esta sessão continua P1-02; outra sessão assume a etapa inteira de preços,
+catálogo e cotações. Cada frente revisa/corrige antes de outra etapa. Regras em
+docs/implantacao/fase-1/coordenacao-frentes.md eexecucao.json. Checkouts separados,
+contratos compartilhados coordenados e integração staging sem sobrescritas.
+Nenhuma outra etapa ganha nova frente por esta autorização; full review mantido.
+Blocos históricos abaixo que proíbem toda frente paralela foram superados
+somente para P1-04. P1-01 segue única concluída; P102 segue aberta.
+
 **P1-02 ativa: vínculo nativo do Estúdio preparado, sem DI.**
 Prepare readonly sem perfil/namespace/baseline; confirmação exige hash e ambiente
 compatível com publicação do servidor. Vínculo imutável após republicação, origem
