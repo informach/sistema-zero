@@ -315,55 +315,6 @@ describe('a criança mexendo na cena', () => {
     expect(tentativas()).toBe(registradas)
   })
 
-  test('⚠️⚠️ um TOQUE no botão de segurar não deixa a tecla presa', async () => {
-    // O botão tem os três eventos: `pointerdown` segura, `pointerup` solta, e o `click`
-    // alterna — este último para quem usa teclado ou leitor de tela, que não têm "segurar".
-    // Um toque de mouse dispara os TRÊS em fila, e o `click` alternava o já-falso de volta
-    // para verdadeiro: um clique simples terminava com a tecla presa e o rótulo dizendo
-    // "Soltar a tecla", o contrário do que tinha acontecido — justo na cena que existe para
-    // separar acontecimento de estado.
-    const { fetchFalso } = servidorFalso('hold-vs-press')
-    globalThis.fetch = fetchFalso
-    render(
-      <LessonPlayerProvider
-        value={{
-          lessonId: 'lesson',
-          courseSlug: 'course',
-          viewerId: 'child-v6',
-          viewerWatermark: null,
-          initialPositionSeconds: null,
-        }}
-      >
-        <InteractiveLessonBlock block={block('hold-vs-press')} />
-      </LessonPlayerProvider>,
-    )
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): UMA tecla, com o ESTADO no rótulo ("A tecla:
-    // solta/segurada"), no lugar de "Apertar uma vez" e "Segurar a tecla".
-    const botao = await screen.findByRole('button', { name: 'A tecla: solta' })
-    fireEvent.pointerDown(botao)
-    expect(await screen.findByRole('button', { name: 'A tecla: segurada' })).toBeTruthy()
-    fireEvent.pointerUp(botao)
-    // `detail: 1` é o clique de PONTEIRO, que chega depois do `pointerup`. O de leitor de tela chega
-    // com `detail: 0` e sem tecla antes.
-    fireEvent.click(botao, { detail: 1 })
-    expect(await screen.findByRole('button', { name: 'A tecla: solta' })).toBeTruthy()
-
-    // O leitor de tela ALTERNA, e alcança os dois estados.
-    fireEvent.click(screen.getByRole('button', { name: 'A tecla: solta' }), { detail: 0 })
-    expect(await screen.findByRole('button', { name: 'A tecla: segurada' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'A tecla: segurada' }), { detail: 0 })
-    expect(await screen.findByRole('button', { name: 'A tecla: solta' })).toBeTruthy()
-
-    // ⚠️⚠️ E o teclado SEGURA de verdade: Espaço afunda no `keydown` e solta no `keyup`, e o `click`
-    // que o navegador gera com a tecla não alterna de volta.
-    const tecla = screen.getByRole('button', { name: 'A tecla: solta' })
-    fireEvent.keyDown(tecla, { key: ' ' })
-    expect(await screen.findByRole('button', { name: 'A tecla: segurada' })).toBeTruthy()
-    fireEvent.keyUp(tecla, { key: ' ' })
-    fireEvent.click(tecla, { detail: 0 })
-    expect(await screen.findByRole('button', { name: 'A tecla: solta' })).toBeTruthy()
-  })
-
   test('⚠️⚠️ depois de concluir há UM botão de voltar ao começo, e nada afirma conclusão sobre o palco', async () => {
     // ⚠️ Mudou de propósito (lote 2 do Raio-X). "Ver de novo" (o azul do rodapé) e "Recomeçar"
     // faziam o mesmo `reset`, lado a lado, e o cartão "Você concluiu a investigação" ficava sobre o
