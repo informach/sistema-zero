@@ -20,6 +20,26 @@ export const ADULT_MURAL_VISITOR_PRODUCT_ID = '00000000-0000-0000-0000-000000000
 
 export type MuralAudience = 'kids' | 'adult'
 
+/** Shared by original grants and financial reconciliation. Never consult today's catalog. */
+export function fullMuralAudienceOf(offer: {
+  items: readonly {
+    kind: string
+    fulfillment?: { accessType: string; courseRef?: string | null } | null
+  }[]
+}): MuralAudience | null {
+  for (const audience of ['kids', 'adult'] as const)
+    if (
+      offer.items.some(
+        (item) =>
+          item.kind === 'community' &&
+          item.fulfillment?.accessType === 'community' &&
+          item.fulfillment.courseRef === MURAL_GIFT_ACCESS[audience].fullRef,
+      )
+    )
+      return audience
+  return null
+}
+
 /** As chaves e os produtos sintéticos do Mural de cada público. */
 export const MURAL_GIFT_ACCESS = {
   kids: {

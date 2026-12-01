@@ -34,8 +34,8 @@ function proofColumns(snapshot: EntitlementAccessSnapshot) {
     entitlementId: binding.entitlementId,
     accountId: binding.accountId,
     productId: binding.productId,
-    sourceKind: binding.source.kind,
-    sourceId: binding.source.id,
+    sourceKind: financial.reference.source.kind,
+    sourceId: financial.reference.source.id,
     revision: snapshot.revision,
     eventId: snapshot.eventId,
     financialVersion: financial.reference.sourceVersion,
@@ -82,7 +82,7 @@ export class DrizzleEntitlementAccessStore {
         if (
           !parsed.success ||
           parsed.data.binding.accountId !== this.accountId ||
-          canonicalJson(parsed.data.binding.source) !== canonicalJson(this.source)
+          canonicalJson(parsed.data.financial.reference.source) !== canonicalJson(this.source)
         )
           throw new EntitlementAccessConflictError()
         return parsed.data
@@ -161,14 +161,7 @@ export class DrizzleEntitlementAccessStore {
     const rows = await this.tx
       .select({ id: entitlements.id })
       .from(entitlements)
-      .where(
-        and(
-          eq(entitlements.userId, this.accountId),
-          eq(entitlements.sourceKind, this.source.kind),
-          eq(entitlements.sourceId, this.source.id),
-          inArray(entitlements.id, [...ids]),
-        ),
-      )
+      .where(and(eq(entitlements.userId, this.accountId), inArray(entitlements.id, [...ids])))
       .orderBy(asc(entitlements.id))
       .for('update')
     if (rows.length !== ids.length) throw new EntitlementAccessConflictError()

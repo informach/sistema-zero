@@ -8,8 +8,10 @@ import {
   EntitlementAccessConflictError,
   type EntitlementAccessProposal,
   EntitlementAccessProposalSchema,
+  EntitlementAccessSnapshotSchema,
   prepareEntitlementAccessSnapshot,
 } from '../../src/domain/entitlement/entitlement-access-state'
+import { MURAL_GIFT_ACCESS, type MuralAudience } from '../../src/domain/entitlement/mural-visitor'
 
 const at = '2026-11-01T00:00:00.000Z',
   later = '2026-11-02T00:00:00.000Z'
@@ -229,7 +231,12 @@ test('strict proof rejects duplicate or foreign dependencies, unknown authority 
       financial: { ...good.financial, reference: { ...good.financial.reference, version: 2 } },
     },
     { ...good, dependencies: [...good.dependencies.slice(0, 3), good.dependencies[0]] },
-    update(structuredClone(good), 'normalizer', 2, ENTITLEMENT_ACCESS_NORMALIZER.hash),
+    update(
+      structuredClone(good),
+      'normalizer',
+      ENTITLEMENT_ACCESS_NORMALIZER.version + 1,
+      ENTITLEMENT_ACCESS_NORMALIZER.hash,
+    ),
     {
       ...good,
       dependencies: good.dependencies.map((v) =>
@@ -304,4 +311,127 @@ test('invalid event and time are rejected even on a replay; changes cannot reuse
   expect(() => prepareEntitlementAccessSnapshot(next, full, randomUUID(), later)).toThrow(
     EntitlementAccessConflictError,
   )
+})
+
+function derivedProposal(
+  kind: 'payment' | 'subscription' = 'subscription',
+  audience: MuralAudience = 'kids',
+) {
+  const input = proposal(),
+    parent = { kind, id: kind === 'payment' ? input.binding.source.id : randomUUID() }
+  input.binding.productId = MURAL_GIFT_ACCESS[audience].visitorProductId
+  input.binding.derivation = {
+    version: 1,
+    kind: 'mural-visitor',
+    audience,
+    parentSource: parent,
+    anchorEntitlementId: randomUUID(),
+    anchorSnapshotHash: '1'.repeat(64),
+  }
+  input.financial.reference.source = parent
+  input.dependencies = input.dependencies.map((dep) =>
+    dep.kind === 'payments' ? { ...dep, id: `${kind}:${parent.id}` } : dep,
+  )
+  return input
+}
+
+test('the explicit visitor binding preserves its physical receipt and the actual financial parent', () => {
+  const recurring = derivedProposal(),
+    snapshot = first(recurring)
+  expect(snapshot.proposal.binding.source.kind).toBe('payment')
+  expect(snapshot.proposal.financial.reference.source.kind).toBe('subscription')
+  expect(snapshot.proposal.binding.derivation?.parentSource).toEqual(
+    recurring.financial.reference.source,
+  )
+  for (const audience of ['kids', 'adult'] as const)
+    expect(first(derivedProposal('payment', audience)).proposal.binding.derivation?.audience).toBe(
+      audience,
+    )
+})
+
+test('an arbitrary source change, invented product, cyclic anchor, adult subscription and unknown derivation cannot pass', () => {
+  const good = derivedProposal()
+  const mutations: ((input: EntitlementAccessProposal) => void)[] = [
+    (input) => {
+      delete input.binding.derivation
+    },
+    (input) => {
+      input.binding.productId = randomUUID()
+    },
+    (input) => {
+      input.binding.source.kind = 'subscription'
+    },
+    (input) => {
+      input.binding.derivation!.parentSource.id = randomUUID()
+    },
+    (input) => {
+      input.binding.derivation!.anchorEntitlementId = input.binding.entitlementId
+    },
+    (input) => {
+      input.binding.derivation!.audience = 'adult'
+      input.binding.productId = MURAL_GIFT_ACCESS.adult.visitorProductId
+    },
+  ]
+  for (const mutate of mutations) {
+    const input = structuredClone(good)
+    mutate(input)
+    expect(() => first(input)).toThrow(EntitlementAccessConflictError)
+  }
+  expect(() =>
+    first({
+      ...good,
+      binding: { ...good.binding, derivation: { ...good.binding.derivation, bypass: true } },
+    }),
+  ).toThrow(EntitlementAccessConflictError)
+})
+
+test('the parent, anchor and audience are immutable original binding data', () => {
+  const input = derivedProposal('payment'),
+    saved = first(input)
+  for (const key of ['anchorEntitlementId', 'anchorSnapshotHash'] as const) {
+    const next = structuredClone(input)
+    next.binding.derivation![key] = key === 'anchorEntitlementId' ? randomUUID() : '2'.repeat(64)
+    expect(() => prepareEntitlementAccessSnapshot(next, saved, randomUUID(), later)).toThrow(
+      EntitlementAccessConflictError,
+    )
+  }
+  const otherAudience = structuredClone(input)
+  otherAudience.binding.productId = MURAL_GIFT_ACCESS.adult.visitorProductId
+  otherAudience.binding.derivation!.audience = 'adult'
+  expect(() => prepareEntitlementAccessSnapshot(otherAudience, saved, randomUUID(), later)).toThrow(
+    EntitlementAccessConflictError,
+  )
+})
+
+test('an intact V1 history remains readable and upgrades without rewriting original hashes; V1 cannot produce a new write', () => {
+  const input = proposal(),
+    raw = EntitlementAccessSnapshotSchema.parse(first(input))
+  const oldHash = digest([
+    'members.entitlement-access-normalizer',
+    1,
+    'separate-cash-license-manual',
+    'original-grace-before-cuts',
+    'disjoint-indexed-periods',
+    'current-financial-and-admin-heads',
+    'known-zero-without-course-policy',
+  ])
+  update(raw.proposal, 'normalizer', 1, oldHash)
+  raw.dependencyHash = digest(raw.proposal.dependencies)
+  raw.contentHash = digest(raw.proposal)
+  raw.watermarks = raw.watermarks.map((dep) =>
+    dep.kind === 'normalizer' ? { ...dep, version: 1, hash: oldHash } : dep,
+  )
+  const { snapshotHash: _discard, ...body } = raw
+  const legacy = assertEntitlementAccessSnapshot({
+    ...body,
+    snapshotHash: digest(['members.entitlement-access-snapshot', 1, body]),
+  })
+  expect(legacy.bindingHash).toBe(raw.bindingHash)
+  expect(legacy.proposal.binding).toEqual(input.binding)
+  expect(() => first(legacy.proposal)).toThrow(EntitlementAccessConflictError)
+  const next = prepareEntitlementAccessSnapshot(input, legacy, randomUUID(), later)
+  expect(next.snapshot.revision).toBe(2)
+  expect(next.snapshot.bindingHash).toBe(legacy.bindingHash)
+  expect(next.snapshot.proposal.financial).toEqual(legacy.proposal.financial)
+  expect(legacy.snapshotHash).toBe(digest(['members.entitlement-access-snapshot', 1, body]))
 })

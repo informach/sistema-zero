@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import type { HostingSource } from '@sistemazero/core/multiplayer'
-import { and, asc, eq, inArray, sql } from 'drizzle-orm'
+import { and, asc, eq, inArray, or, sql } from 'drizzle-orm'
 import { captureEntitlementCoursePolicyDependency } from '../../../domain/entitlement/course-access-policy'
 import { captureEntitlementAccessDefinition } from '../../../domain/entitlement/entitlement-access-definition'
 import {
@@ -16,8 +16,13 @@ import { readPurchasedHostingBenefits } from '../../../domain/entitlement/hostin
 import { normalizeLicensedCourseCaptures } from '../../../domain/entitlement/licensed-course-coverage'
 import {
   createMuralVisitorSnapshot,
+  fullMuralAudienceOf,
   MURAL_GIFT_ACCESS,
 } from '../../../domain/entitlement/mural-visitor'
+import {
+  normalizeMuralVisitorCaptures,
+  scopeMuralVisitorCaptures,
+} from '../../../domain/entitlement/mural-visitor-coverage'
 import type {
   FinancialRightsNormalization,
   FinancialSourceScope,
@@ -58,10 +63,22 @@ export async function normalizeFinancialEntitlementsAndHosting(
     contract = await scope.contracts.find(scope.accountId, source)
   if (!contract || contract.fulfilledAt === null || contract.accountId !== scope.accountId)
     throw new FinancialSourceConflictError()
-  const selector = and(
-    eq(entitlements.userId, scope.accountId),
-    eq(entitlements.sourceKind, source.kind),
-    eq(entitlements.sourceId, source.id),
+  const muralAudience = fullMuralAudienceOf(contract.fulfillment),
+    visitorAudience =
+      contract.accessPolicy.mode === 'fixed' ||
+      (contract.accessPolicy.mode === 'billing_cycle' && muralAudience === 'kids')
+        ? muralAudience
+        : null,
+    visitorKey = visitorAudience
+      ? `${source.kind === 'subscription' ? 'subscription-visitor' : 'payment'}:${source.id}:${MURAL_GIFT_ACCESS[visitorAudience].visitorProductId}`
+      : null
+  const selector = or(
+    and(
+      eq(entitlements.userId, scope.accountId),
+      eq(entitlements.sourceKind, source.kind),
+      eq(entitlements.sourceId, source.id),
+    ),
+    visitorKey ? eq(entitlements.idempotencyKey, visitorKey) : undefined,
   )
   const metadata = await tx
     .select({
@@ -178,30 +195,23 @@ export async function normalizeFinancialEntitlementsAndHosting(
   for (const row of rows) {
     const item = originalItems.get(row.productId)
     if (!item) {
-      // A generated visitor receipt is expressly non-hosting, not an unapproved legacy benefit map.
-      const visitor = (['kids', 'adult'] as const).find(
-        (audience) => row.productId === MURAL_GIFT_ACCESS[audience].visitorProductId,
-      )
-      const included =
-        visitor &&
-        contract.accessPolicy.mode === 'fixed' &&
-        source.kind === 'payment' &&
-        contract.fulfillment.items.some(
-          (entry) =>
-            entry.kind === 'community' &&
-            entry.fulfillment.accessType === 'community' &&
-            entry.fulfillment.courseRef === MURAL_GIFT_ACCESS[visitor].fullRef,
-        )
+      // Its explicit derivation is prepared after the full original anchor has been checked below.
       if (
-        !visitor ||
-        !included ||
+        !visitorAudience ||
+        row.productId !== MURAL_GIFT_ACCESS[visitorAudience].visitorProductId ||
+        row.idempotencyKey !== visitorKey ||
+        row.userId !== scope.accountId ||
+        row.offerId !== contract.fulfillment.offerId ||
+        row.sourceKind !== 'payment' ||
+        row.subscriptionId !== null ||
+        (source.kind === 'payment' && row.sourceId !== source.id) ||
         canonicalJson(row.snapshot) !==
           canonicalJson(
             createMuralVisitorSnapshot(
               contract.fulfillment.offerId,
               contract.fulfillment.offerSlug,
               row.grantedAt,
-              visitor,
+              visitorAudience,
             ),
           )
       )
@@ -483,6 +493,145 @@ export async function normalizeFinancialEntitlementsAndHosting(
     })
   }
   if (seen.size !== contract.fulfillment.items.length) throw new FinancialSourceConflictError()
+  if (visitorAudience) {
+    const visitor = rows.find((row) => row.idempotencyKey === visitorKey),
+      fullRef = MURAL_GIFT_ACCESS[visitorAudience].fullRef,
+      anchor = rows
+        .filter((row) => {
+          const item = originalItems.get(row.productId)
+          return (
+            item?.kind === 'community' &&
+            item.fulfillment.accessType === 'community' &&
+            item.fulfillment.courseRef === fullRef
+          )
+        })
+        .sort((a, b) => a.productId.localeCompare(b.productId))[0]
+    if (!visitor || !anchor) throw new FinancialSourceConflictError()
+    const history = grouped.get(visitor.id) ?? [],
+      coverage = normalizeMuralVisitorCaptures(observation.snapshot, {
+        version: 1,
+        audience: visitorAudience,
+        financialSource: source,
+        originPaymentId: visitor.sourceId,
+        grantedAt: visitor.grantedAt.toISOString(),
+        parentAccessPolicy: contract.accessPolicy,
+      }),
+      rights = scopeMuralVisitorCaptures(coverage, {
+        entitlement: visitor,
+        actions: history,
+        asOf: clock().toISOString(),
+      }),
+      timeline = rights.status === 'resolved' ? rights.context.timeline : null,
+      prior = previousAccess.get(visitor.id),
+      priorUnexplained =
+        prior &&
+        previousReasons.get(prior.proposal.licensed.hash) === 'administrative-state-unexplained',
+      retainedHash = priorUnexplained
+        ? prior.proposal.dependencies.find((entry) => entry.kind === 'admin')?.hash
+        : undefined,
+      knownRefund = observation.snapshot.facts.captures.some(
+        (capture) =>
+          capture.paymentId === visitor.sourceId &&
+          capture.state === 'REFUNDED' &&
+          capture.refundedAt !== null &&
+          capture.refundedAt === visitor.revokedAt?.toISOString(),
+      ),
+      unexplainedHash = digest({
+        version: 1,
+        reason: 'administrative-state-unexplained',
+        entitlementId: visitor.id,
+        revokedAt: visitor.revokedAt?.toISOString() ?? null,
+        actions: history.map(({ id, payloadHash }) => ({ id, payloadHash })),
+      }),
+      unexplained =
+        (!knownRefund && visitor.status === 'revoked' && timeline?.status === 'none') ||
+        (priorUnexplained && !(knownRefund && retainedHash === unexplainedHash)),
+      licensed = rememberDefinition(
+        unexplained
+          ? {
+              version: 1,
+              status: 'review',
+              reason: 'administrative-state-unexplained',
+              intervals: [],
+            }
+          : visitor.status === 'pending' || rights.status !== 'resolved'
+            ? {
+                version: 1,
+                status: 'review',
+                reason: 'administrative-intent-unresolved',
+                intervals: [],
+              }
+            : rights.licensed.status === 'review'
+              ? { version: 1, status: 'review', reason: rights.licensed.reason, intervals: [] }
+              : {
+                  version: 1,
+                  status: 'resolved',
+                  intervals: rights.licensed.windows.map(({ startsAt, endsAt }) => ({
+                    startsAt,
+                    endsAt,
+                  })),
+                },
+      ),
+      manual =
+        rights.status !== 'resolved'
+          ? rememberDefinition({
+              version: 1,
+              status: 'review',
+              reason: 'administrative-intent-unresolved',
+              intervals: [],
+            })
+          : rights.administrative.status === 'none'
+            ? null
+            : rememberDefinition({
+                version: 1,
+                status: 'resolved',
+                intervals: rights.administrative.windows.map(({ startsAt, endsAt }) => ({
+                  startsAt,
+                  endsAt,
+                })),
+              })
+    accessProposals.push({
+      binding: {
+        entitlementId: visitor.id,
+        accountId: visitor.userId,
+        productId: visitor.productId,
+        source: { kind: 'payment', id: visitor.sourceId },
+        snapshotHash: digest(visitor.snapshot),
+        contractHash: contract.contractHash,
+        derivation: {
+          version: 1,
+          kind: 'mural-visitor',
+          audience: visitorAudience,
+          parentSource: source,
+          anchorEntitlementId: anchor.id,
+          anchorSnapshotHash: digest(anchor.snapshot),
+        },
+      },
+      financial: { reference, inputHash: financialInputHash },
+      licensed,
+      manual,
+      dependencies: [
+        ENTITLEMENT_ACCESS_NORMALIZER_DEPENDENCY,
+        {
+          kind: 'admin',
+          id: visitor.id,
+          version: timeline === null ? null : timeline.status === 'none' ? 0 : timeline.revision,
+          hash: digest(history.map(({ id, payloadHash }) => ({ id, payloadHash }))),
+        },
+        captureEntitlementCoursePolicyDependency(
+          visitor.id,
+          visitor.snapshot.accessPolicy,
+          visitor.snapshot,
+        ),
+        {
+          kind: 'payments',
+          id: `${source.kind}:${source.id}`,
+          version: reference.sourceVersion,
+          hash: financialInputHash,
+        },
+      ],
+    })
+  }
   // Capacity and every proposal have been prepared before the first shared definition is written.
   const access = await accessStore.writeAll(
     accessProposals,

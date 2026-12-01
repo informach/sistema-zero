@@ -1,14 +1,17 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import {
   PAYMENTS_SOURCE_CONSUMER_HEADER,
   purchasedOfferFingerprint,
 } from '@sistemazero/core/commerce'
+import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { applyMembersHistory } from '../../../multiplayer/tests/helpers/members-history'
 import { createMultiplayerRig } from '../../../multiplayer/tests/helpers/rig'
+import { sqlRejection } from '../../../multiplayer/tests/helpers/sql-error'
 import { buildCyclePayment } from '../../../payments/src/application/subscription/cycle-payment'
 import { PaymentAggregate } from '../../../payments/src/domain/payment/payment.aggregate'
 import { SubscriptionAggregate } from '../../../payments/src/domain/subscription/subscription.aggregate'
@@ -23,13 +26,21 @@ import { migrate } from '../../../payments/tests/drizzle-migrator'
 import { GrantEntitlementService } from '../../src/application/grant-entitlement/grant-entitlement.service'
 import { PrepareFinancialPurchaseService } from '../../src/application/grant-entitlement/prepare-financial-purchase.service'
 import { ReceiveFinancialPurchaseService } from '../../src/application/grant-entitlement/receive-financial-purchase.service'
+import { ManageEntitlementService } from '../../src/application/manage-entitlement/manage-entitlement.service'
+import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { FinancialSourceUnavailableError } from '../../src/domain/entitlement/financial-source.errors'
+import {
+  createMuralVisitorSnapshot,
+  MURAL_GIFT_ACCESS,
+} from '../../src/domain/entitlement/mural-visitor'
 import type { FinancialSourceUnitOfWork } from '../../src/domain/ports/financial-source-transaction.port'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleEntitlementAdminUnitOfWork } from '../../src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
 import { DrizzleFinancialSourceUnitOfWork } from '../../src/infrastructure/persistence/drizzle/financial-source.transaction'
 import { DrizzleGrantEntitlementUnitOfWork } from '../../src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
 import { DrizzlePurchaseContractRepository } from '../../src/infrastructure/persistence/drizzle/purchase-contract.repository'
+import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { financialPurchaseGrantFixture } from '../fixtures/financial-purchase-grant'
 import { buildApp, signedWebhookHeaders } from '../helpers'
 
@@ -104,7 +115,9 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       await repository.save(parent)
       parent = (await repository.findById(parent.id))!
       const nativeSubscription = `native-sub-${crypto.randomUUID()}`,
-        nativeCharge = `native-charge-${crypto.randomUUID()}`
+        nativeCharge = String(
+          Number.parseInt(crypto.randomUUID().replaceAll('-', '').slice(0, 12), 16) + 1,
+        )
       parent.registerProviderSubscription(nativeSubscription)
       parent.registerInitialProviderPayment(nativeCharge)
       parent.activate()
@@ -179,9 +192,23 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       return { payment: storedPayment, source: { kind: 'payment' as const, id: payment.id } }
     }
 
-    async function fixture(recurring = false) {
-      const grant = financialPurchaseGrantFixture(recurring),
-        consumerId = 'actual-money-owner',
+    async function fixture(recurring = false, mural?: 'kids' | 'adult') {
+      const grant = financialPurchaseGrantFixture(recurring)
+      if (mural) {
+        const item = grant.purchaseFulfillment.items[0]!
+        item.kind = 'community'
+        item.sku = MURAL_GIFT_ACCESS[mural].fullRef
+        item.name = `Mural ${mural}`
+        item.fulfillment = {
+          accessType: 'community',
+          courseRef: item.sku,
+          studioHosting: { version: 1, singlePlayer: true, multiplayer: true },
+        }
+        grant.financialPurchase.commercial.purchaseFulfillment = structuredClone(
+          grant.purchaseFulfillment,
+        )
+      }
+      const consumerId = 'actual-money-owner',
         paidAt = new Date(Date.now() - 100),
         journal = new DrizzleFinancialSourceJournal(money.db),
         cash = recurring
@@ -252,8 +279,395 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         return row
       }
       const context = { expectedConsumerId: consumerId }
-      return { grant, receiver, counts, context, state, clock }
+      async function normalize(connection = members) {
+        const observed = await journal.observe(source, consumerId),
+          observation = await journal.resolveCurrent(observed.reference, consumerId),
+          [head] = await rig.db
+            .sql`select contract_hash from members.financial_entitlement_source_heads where source_kind=${source.kind} and source_id=${source.id}`
+        if (!head) throw new Error('Controlled original financial head is missing')
+        return new DrizzleFinancialSourceUnitOfWork(connection.db, clock).run(
+          {
+            accountId: grant.userId,
+            expectedConsumerId: consumerId,
+            requested: observation.reference,
+            observation,
+            contractHash: head.contract_hash,
+          },
+          (scope) => scope.normalizeRights(),
+        )
+      }
+      return { grant, receiver, counts, context, state, clock, source, cash, paidAt, normalize }
     }
+
+    async function projectedVisitor(f: Awaited<ReturnType<typeof fixture>>) {
+      const rows = await rig.db.sql`
+        select e.id,e.product_id,e.source_id,e.idempotency_key,h.source_kind,h.source_id as parent_id,h.revision::int as revision,
+          s.snapshot,d.status as licensed_status,d.reason,
+          coalesce((select jsonb_agg(jsonb_build_object('startsAt',i.starts_at,'endsAt',i.ends_at) order by i.starts_at)
+            from members.entitlement_access_intervals i where i.definition_hash=h.licensed_definition_hash),'[]'::jsonb) as periods,
+          coalesce((select jsonb_agg(jsonb_build_object('startsAt',i.starts_at,'endsAt',i.ends_at) order by i.starts_at)
+            from members.entitlement_access_intervals i where i.definition_hash=h.manual_definition_hash),'[]'::jsonb) as manual_periods
+        from members.entitlements e join members.entitlement_access_heads h on h.entitlement_id=e.id
+          join members.entitlement_access_snapshots s on s.entitlement_id=e.id and s.revision=h.revision
+          join members.entitlement_access_definitions d on d.definition_hash=h.licensed_definition_hash
+        where e.user_id=${f.grant.userId} and e.product_id in (${MURAL_GIFT_ACCESS.kids.visitorProductId},${MURAL_GIFT_ACCESS.adult.visitorProductId})`
+      if (rows.length !== 1) throw new Error('Expected the single actual derived visitor')
+      return rows[0]!
+    }
+
+    test.each([
+      'kids',
+      'adult',
+    ] as const)('fixed %s Mural projects the exact permanent bonus without a synthetic purchase or hosting grant', async (audience) => {
+      const f = await fixture(false, audience)
+      expect((await f.receiver(members).execute(f.grant, f.context)).value?.granted).toBe(2)
+      const visitor = await projectedVisitor(f),
+        binding = visitor.snapshot.proposal.binding
+      expect(visitor.product_id).toBe(MURAL_GIFT_ACCESS[audience].visitorProductId)
+      expect(visitor.source_kind).toBe('payment')
+      expect(visitor.parent_id).toBe(f.source.id)
+      expect(visitor.source_id).toBe(f.grant.paymentId)
+      expect(binding.derivation).toMatchObject({
+        version: 1,
+        kind: 'mural-visitor',
+        audience,
+        parentSource: f.source,
+      })
+      expect(binding.source).toEqual({ kind: 'payment', id: f.grant.paymentId })
+      expect(visitor.licensed_status).toBe('resolved')
+      expect(visitor.periods).toHaveLength(1)
+      expect(visitor.periods[0].endsAt).toBeNull()
+      const [counts] = await rig.db.sql`select
+        (select count(*)::int from members.financial_entitlement_source_heads where account_id=${f.grant.userId}) as money,
+        (select count(*)::int from members.purchase_fulfillment_contracts where account_id=${f.grant.userId}) as contracts,
+        (select count(*)::int from members.studio_hosting_source_heads where account_id=${f.grant.userId}) as hosting,
+        (select count(*)::int from members.entitlement_access_heads where account_id=${f.grant.userId}) as access`
+      expect(counts).toEqual({ money: 1, contracts: 1, hosting: 1, access: 2 })
+      await f.normalize()
+      expect((await projectedVisitor(f)).revision).toBe(1)
+    })
+
+    test('Kids recurring visitor keeps its physical origin and parent financial head after cancellation', async () => {
+      const f = await fixture(true, 'kids')
+      await f.receiver(members).execute(f.grant, f.context)
+      const before = await projectedVisitor(f)
+      expect(before.source_id).toBe(f.grant.paymentId)
+      expect(before.source_kind).toBe('subscription')
+      expect(before.parent_id).toBe(f.source.id)
+      expect(before.snapshot.proposal.binding.source).toEqual({
+        kind: 'payment',
+        id: f.grant.paymentId,
+      })
+      expect(before.idempotency_key).toBe(
+        `subscription-visitor:${f.source.id}:${MURAL_GIFT_ACCESS.kids.visitorProductId}`,
+      )
+      const repository = new DrizzleSubscriptionRepository(money.db),
+        parent = (await repository.findById(f.source.id))!
+      parent.cancel()
+      await repository.save(parent)
+      await f.normalize()
+      const after = await projectedVisitor(f)
+      expect(after.periods).toEqual(before.periods)
+      expect(after.periods[0].endsAt).toBeNull()
+      expect(after.revision).toBe(2)
+      expect(after.snapshot.proposal.binding).toEqual(before.snapshot.proposal.binding)
+    })
+
+    test('adult recurring full Mural does not invent the Kids visitor exception', async () => {
+      const f = await fixture(true, 'adult')
+      expect((await f.receiver(members).execute(f.grant, f.context)).value?.granted).toBe(1)
+      expect(
+        await rig.db
+          .sql`select 1 from members.entitlement_access_heads where account_id=${f.grant.userId}`,
+      ).toHaveLength(1)
+      expect(
+        await rig.db
+          .sql`select 1 from members.entitlements where user_id=${f.grant.userId} and product_id=${MURAL_GIFT_ACCESS.adult.visitorProductId}`,
+      ).toHaveLength(0)
+    })
+
+    test('a later paid and refunded cycle never replaces or refunds the recorded visitor origin', async () => {
+      const f = await fixture(true, 'kids')
+      await f.receiver(members).execute(f.grant, f.context)
+      const before = await projectedVisitor(f),
+        repository = new DrizzleSubscriptionRepository(money.db),
+        payments = new DrizzlePaymentRepository(money.db),
+        parent = (await repository.findById(f.source.id))!,
+        chargeId = `later-cycle-${crypto.randomUUID()}`,
+        child = buildCyclePayment({ subscription: parent, chargeId, status: 'PENDING' })
+      await payments.save(child)
+      const paidAt = new Date(),
+        stored = (await payments.findById(child.id))!
+      stored.confirmSubscriptionChargePaid({
+        subscriptionId: parent.id,
+        provider: parent.provider,
+        providerPaymentId: chargeId,
+        amount: parent.amount,
+        paidAt,
+        access: {
+          version: 1,
+          kind: 'VERIFIED_PERIOD',
+          period: {
+            startsAt: paidAt.toISOString(),
+            endsAt: addUtcCalendarMonths(paidAt, 1).toISOString(),
+          },
+        },
+      })
+      await payments.save(stored)
+      await repository.recordPaidCycle({
+        subscriptionId: parent.id,
+        consumerId: parent.consumerId,
+        provider: parent.provider,
+        providerSubscriptionId: parent.providerSubscriptionId!,
+        chargeId,
+        paidAt,
+      })
+      await f.normalize()
+      expect((await projectedVisitor(f)).periods).toEqual(before.periods)
+      const later = (await payments.findById(child.id))!
+      later.refund({
+        providerRefundId: `later-refund-${crypto.randomUUID()}`,
+        refundedAt: new Date(),
+      })
+      await payments.save(later)
+      await f.normalize()
+      const after = await projectedVisitor(f)
+      expect(after.periods).toEqual(before.periods)
+      expect(after.snapshot.proposal.binding).toEqual(before.snapshot.proposal.binding)
+      expect(after.revision).toBe(3)
+    })
+
+    test('two real first executors create one visitor receipt and later replays keep both business revisions unchanged', async () => {
+      const f = await fixture(true, 'kids'),
+        results = await Promise.all([
+          f.receiver(members).execute(f.grant, f.context),
+          f.receiver(other).execute(f.grant, f.context),
+        ])
+      expect(results.reduce((sum, item) => sum + (item.value?.granted ?? 0), 0)).toBe(2)
+      expect((await projectedVisitor(f)).revision).toBe(1)
+      await Promise.all([f.normalize(), f.normalize(other)])
+      expect((await projectedVisitor(f)).revision).toBe(1)
+      const [counts] = await rig.db
+        .sql`select count(*)::int as n from members.entitlement_access_snapshots where account_id=${f.grant.userId}`
+      expect(counts?.n).toBe(2)
+    })
+
+    test('SQL rejects a foreign anchor, altered anchor hash, wrong audience and missing derivation before trusting a producer', async () => {
+      const f = await fixture(true, 'kids'),
+        foreign = await fixture(true, 'kids')
+      await f.receiver(members).execute(f.grant, f.context)
+      await foreign.receiver(members).execute(foreign.grant, foreign.context)
+      const actual = await projectedVisitor(f),
+        otherVisitor = await projectedVisitor(foreign),
+        [history] = await rig.db
+          .sql`select to_jsonb(s) as value from members.entitlement_access_snapshots s where entitlement_id=${actual.id} and revision=1`,
+        digest = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
+      if (!history) throw new Error('Controlled real history missing')
+      for (const attack of [
+        'foreign-anchor',
+        'anchor-hash',
+        'audience',
+        'missing-derivation',
+      ] as const) {
+        const row = structuredClone(history.value),
+          body = row.snapshot,
+          derivation = body.proposal.binding.derivation
+        if (attack === 'foreign-anchor') {
+          derivation.anchorEntitlementId =
+            otherVisitor.snapshot.proposal.binding.derivation.anchorEntitlementId
+          derivation.anchorSnapshotHash =
+            otherVisitor.snapshot.proposal.binding.derivation.anchorSnapshotHash
+        } else if (attack === 'anchor-hash') derivation.anchorSnapshotHash = '1'.repeat(64)
+        else if (attack === 'audience') derivation.audience = 'adult'
+        else delete body.proposal.binding.derivation
+        body.revision = row.revision = 2
+        body.eventId = row.event_id = crypto.randomUUID()
+        body.recordedAt = row.recorded_at = new Date().toISOString()
+        body.bindingHash = row.binding_hash = digest(body.proposal.binding)
+        body.contentHash = row.content_hash = digest(body.proposal)
+        const { snapshotHash: _hash, ...unsigned } = body
+        body.snapshotHash = row.snapshot_hash = digest([
+          'members.entitlement-access-snapshot',
+          1,
+          unsigned,
+        ])
+        expect(
+          await sqlRejection(rig.db.sql`insert into members.entitlement_access_snapshots
+          select * from jsonb_populate_record(null::members.entitlement_access_snapshots,${JSON.stringify(row)}::jsonb)`),
+        ).toMatchObject({ code: '23514', constraint: 'entitlement_access_visitor_binding' })
+      }
+      expect((await projectedVisitor(f)).revision).toBe(1)
+    })
+
+    test('terminal deletion removes the cross-source visitor head and retains its immutable minimal history', async () => {
+      const f = await fixture(true, 'kids')
+      await f.receiver(members).execute(f.grant, f.context)
+      const visitor = await projectedVisitor(f),
+        now = new Date()
+      await new DrizzleUserDataPurgeRepository(members.db).purgeForUser({
+        accountId: f.grant.userId,
+        userIds: [f.grant.userId],
+        cleanup: { id: crypto.randomUUID(), prefixes: [], createdAt: now, notBefore: now },
+      })
+      expect(
+        await rig.db
+          .sql`select 1 from members.entitlement_access_heads where account_id=${f.grant.userId}`,
+      ).toHaveLength(0)
+      expect(
+        await rig.db.sql`select 1 from members.entitlements where user_id=${f.grant.userId}`,
+      ).toHaveLength(0)
+      expect(
+        await rig.db
+          .sql`select 1 from members.entitlement_access_snapshots where entitlement_id=${visitor.id}`,
+      ).toHaveLength(1)
+      expect((await f.receiver(members).execute(f.grant, f.context)).outcome).toBe(
+        'account-deleted',
+      )
+    })
+
+    test('an unverified historical visitor origin is retained for review and SQL refuses to turn it into licensed periods', async () => {
+      const f = await fixture(true, 'kids'),
+        product = MURAL_GIFT_ACCESS.kids,
+        grantedAt = new Date(f.grant.paidAt),
+        receipt = EntitlementAggregate.grant({
+          id: crypto.randomUUID(),
+          userId: f.grant.userId,
+          productId: product.visitorProductId,
+          productKind: 'community',
+          accessType: 'community',
+          courseRef: product.visitorRef,
+          offerId: f.grant.purchaseFulfillment.offerId,
+          snapshot: createMuralVisitorSnapshot(
+            f.grant.purchaseFulfillment.offerId,
+            f.grant.purchaseFulfillment.offerSlug,
+            grantedAt,
+            'kids',
+          ),
+          sourceKind: 'payment',
+          sourceId: crypto.randomUUID(),
+          subscriptionId: null,
+          grantedAt,
+          expiresAt: null,
+          idempotencyKey: `subscription-visitor:${f.source.id}:${product.visitorProductId}`,
+        })
+      await new DrizzleEntitlementRepository(members.db).save(receipt)
+      await f.receiver(members).execute(f.grant, f.context)
+      const visitor = await projectedVisitor(f)
+      expect(visitor.licensed_status).toBe('review')
+      expect(visitor.reason).toBe('visitor-capture-unresolved')
+      expect(visitor.periods).toEqual([])
+      const [original] = await rig.db
+          .sql`select to_jsonb(s) as value from members.entitlement_access_snapshots s where entitlement_id=${visitor.id} and revision=1`,
+        [positive] = await rig.db
+          .sql`select licensed_definition_hash as hash from members.entitlement_access_heads where account_id=${f.grant.userId} and entitlement_id<>${visitor.id}`
+      if (!original || !positive) throw new Error('Controlled real receipts missing')
+      const row = structuredClone(original.value),
+        body = row.snapshot,
+        digest = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
+      body.proposal.licensed = { hash: positive.hash, status: 'resolved', intervalCount: 1 }
+      row.licensed_definition_hash = positive.hash
+      body.revision = row.revision = 2
+      body.eventId = row.event_id = crypto.randomUUID()
+      body.recordedAt = row.recorded_at = new Date().toISOString()
+      body.contentHash = row.content_hash = digest(body.proposal)
+      const { snapshotHash: _hash, ...unsigned } = body
+      body.snapshotHash = row.snapshot_hash = digest([
+        'members.entitlement-access-snapshot',
+        1,
+        unsigned,
+      ])
+      expect(
+        await sqlRejection(rig.db.sql`insert into members.entitlement_access_snapshots
+        select * from jsonb_populate_record(null::members.entitlement_access_snapshots,${JSON.stringify(row)}::jsonb)`),
+      ).toMatchObject({ code: '23514', constraint: 'entitlement_access_visitor_origin' })
+      expect((await projectedVisitor(f)).revision).toBe(1)
+    })
+
+    test.each([
+      false,
+      true,
+    ])('refund of the recorded origin clips the visitor in its actual parent transaction, recurring: %s', async (recurring) => {
+      const f = await fixture(recurring, 'kids')
+      await f.receiver(members).execute(f.grant, f.context)
+      const repository = new DrizzlePaymentRepository(money.db),
+        paid = (await repository.findById(f.grant.paymentId))!,
+        refundedAt = new Date()
+      paid.refund({ providerRefundId: `confirmed-refund-${crypto.randomUUID()}`, refundedAt })
+      await repository.save(paid)
+      await f.normalize()
+      const visitor = await projectedVisitor(f)
+      expect(visitor.licensed_status).toBe('resolved')
+      expect(visitor.periods).toHaveLength(1)
+      expect(new Date(visitor.periods[0].endsAt).toISOString()).toBe(refundedAt.toISOString())
+      expect(visitor.parent_id).toBe(f.source.id)
+      expect(visitor.revision).toBe(2)
+    })
+
+    test('the visitor own Admin audit normalizes through the parent and restoration keeps only its independent manual window', async () => {
+      const f = await fixture(true, 'kids')
+      await f.receiver(members).execute(f.grant, f.context)
+      const visitor = await projectedVisitor(f),
+        actorId = crypto.randomUUID(),
+        admin = new ManageEntitlementService(
+          new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+        )
+      await admin.execute({ id: visitor.id, actorId, action: 'revoke' })
+      const revoked = await projectedVisitor(f)
+      expect(revoked.revision).toBe(2)
+      expect(revoked.periods).toHaveLength(1)
+      expect(revoked.periods[0].endsAt).not.toBeNull()
+      const until = new Date(Date.now() + 86_400_000)
+      await admin.execute({ id: visitor.id, actorId, action: 'extend', expiresAt: until })
+      const restored = await projectedVisitor(f)
+      expect(restored.revision).toBe(3)
+      expect(restored.periods).toEqual(revoked.periods)
+      expect(restored.manual_periods).toHaveLength(1)
+      expect(new Date(restored.manual_periods[0].endsAt).toISOString()).toBe(until.toISOString())
+      expect(
+        await rig.db
+          .sql`select 1 from members.studio_hosting_source_heads where account_id=${f.grant.userId} and source_id=${`entitlement-admin:${visitor.id}`}`,
+      ).toHaveLength(0)
+    })
+
+    test('a real provider warning closes the visitor paid branch and preserves its independently audited manual window', async () => {
+      const f = await fixture(true, 'kids')
+      await f.receiver(members).execute(f.grant, f.context)
+      const visitor = await projectedVisitor(f),
+        actorId = crypto.randomUUID(),
+        admin = new ManageEntitlementService(
+          new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+        )
+      await admin.execute({ id: visitor.id, actorId, action: 'revoke' })
+      await admin.execute({
+        id: visitor.id,
+        actorId,
+        action: 'extend',
+        expiresAt: new Date(Date.now() + 86_400_000),
+      })
+      const manual = (await projectedVisitor(f)).manual_periods,
+        payments = new DrizzlePaymentRepository(money.db),
+        paid = (await payments.findById(f.grant.paymentId))!
+      paid.recordProviderFinancialReview({
+        observation: {
+          providerPaymentId: paid.providerPaymentId!,
+          localReference: paid.id,
+          method: paid.method.type,
+          currency: 'BRL',
+          amountInCents: paid.amount.amountInCents,
+          status: 'PAID',
+          paidAt: paid.paidAt!,
+          reviewReason: 'MANUAL_SETTLEMENT',
+        },
+        observedAt: new Date(),
+      })
+      await payments.save(paid)
+      await f.normalize()
+      const reviewed = await projectedVisitor(f)
+      expect(reviewed.licensed_status).toBe('review')
+      expect(reviewed.reason).toBe('visitor-capture-unresolved')
+      expect(reviewed.periods).toEqual([])
+      expect(reviewed.manual_periods).toEqual(manual)
+    })
 
     test('the real HMAC route commits financial access despite an old generic delivery marker', async () => {
       const f = await fixture(),
@@ -401,8 +815,11 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       })
     })
 
-    test('a normalization/outbox failure rolls back the first grant and receipt, then retries safely', async () => {
-      const f = await fixture(),
+    test.each([
+      undefined,
+      'kids',
+    ] as const)('a normalization/outbox failure rolls back the first grant and receipt, then retries safely, visitor: %s', async (audience) => {
+      const f = await fixture(false, audience),
         real = new DrizzleFinancialSourceUnitOfWork(members.db, f.clock),
         failing: FinancialSourceUnitOfWork = {
           run(input, work) {
@@ -430,7 +847,13 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         sources: 0,
         outbox: 0,
       })
-      expect((await f.receiver(members).execute(f.grant, f.context)).value?.granted).toBe(1)
+      expect(
+        await rig.db
+          .sql`select 1 from members.entitlement_access_snapshots where account_id=${f.grant.userId}`,
+      ).toHaveLength(0)
+      expect((await f.receiver(members).execute(f.grant, f.context)).value?.granted).toBe(
+        audience ? 2 : 1,
+      )
     })
 
     test('a lease expiring after local normalization cannot commit the grant or its outbox', async () => {

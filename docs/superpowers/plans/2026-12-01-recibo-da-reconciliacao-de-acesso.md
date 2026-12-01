@@ -18,9 +18,21 @@ A exceção de expiração natural comprovada permanece: uma redução física n
 
 ## Sequência
 
-1. [ ] Concluir os períodos e a autoridade do visitante derivado do Mural, para que nenhuma matrícula de um contrato cumprido fique fora da projeção.
+1. [x] Concluir os períodos e a autoridade do visitante derivado do Mural, para que nenhuma matrícula de um contrato cumprido fique fora da projeção.
 2. [ ] Definir e testar o hash limitado do recibo de estado físico, separado dos hashes históricos e da revisão de negócio. Mudança em versão/status/datas ou no ponteiro precisa mudar o recibo; atualização só do relógio não cria uma nova permissão.
 3. [ ] Gerar chave do pai, tabela e guards customizadas, nessa ordem. Não reescrever migrations anteriores. Preservar exclusão terminal com cascade do recibo e retenção do histórico mínimo existente.
 4. [ ] Gravar/conferir o recibo no armazenamento transacional das cabeças, inclusive no replay e no caso de cabeça inalterada com CAS físico novo. Conferir o conjunto inteiro antes de reconhecer sucesso.
 5. [ ] Ensaiar escritor antigo na mesma versão financeira, primeira concessão sem projeção, contrato antigo já cumprido, registro vazio, replay, expiração natural, Admin concorrente, avanço da fonte, falha depois das escritas e exclusão. Exigir rollback completo sem apagar dinheiro registrado.
 6. [ ] Rever leitores e implantação em conjunto: readers compatíveis e reconciliação explícita de fontes registradas antes da ativação pública. A ausência de recibo em dados antigos requer reconciliação, sem promoção positiva silenciosa.
+
+## Detalhamento após conferir o visitante
+
+O estado limitado do recibo deve identificar a matrícula, conta, produto, fonte física, versão CAS, status, datas de validade/revogação e o ponteiro da cabeça. O hash inclui esses valores, em um namespace próprio e versionado. O horário de observação fica fora do hash. Guardar status/datas também em colunas permite conferir uma expiração natural posterior sem inventar uma licença ou carregar snapshots comerciais nos leitores. O snapshot original continua vinculado pela cabeça e deve ser conferido ao preparar o recibo.
+
+Na gravação, bloquear as linhas reais e preparar o conjunto inteiro antes de inserir definições. Selar/gravar as cabeças e, então, registrar o estado físico conferido de cada matrícula, inclusive quando a cabeça de negócio não mudou. Um replay idêntico não precisa atualizar o horário do recibo. O ponteiro composto para a cabeça corrente será deferido; a atualização da cabeça sem o recibo correspondente não pode chegar ao commit.
+
+O resolvedor SQL do writer atual precisa reconhecer também a fonte pai do visitante Kids recorrente. Usar a cabeça de acesso já vinculada ou o idempotency key exato do recibo sentinela; não tratar essa cobrança física como compra avulsa. A regra será usada tanto na proteção prévia de identidade/CAS quanto na conferência do recibo financeiro ou administrativo. Sem isso, a nova exigência de reconciliação deixaria uma brecha para writers antigos do visitante.
+
+A conferência do conjunto deve observar o estado final da transação. Além da matrícula e da cabeça financeira, uma passagem do contrato para cumprido precisa exigir as projeções de todos os itens e do visitante prometido, quando a fonte já estiver registrada. Isso cobre um contrato antigo cumprido depois do primeiro registro financeiro, mesmo sem outra atualização na cabeça da fonte. Contrato ainda não cumprido pode registrar evidência, mas inserir uma matrícula financeira continua exigindo a reconciliação dessa matrícula.
+
+Rever os testes antigos que hoje simulam um writer financeiro com gravação bruta e somente recibo de inbox. Onde o ensaio representa concessão bem-sucedida, ele deve exercer contrato cumprido e normalização reais. Onde representa writer incompleto, exigir rejeição e rollback. Não enfraquecer as guards para preservar um fixture incompleto.

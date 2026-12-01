@@ -5,6 +5,7 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import { DomainError } from '../shared/errors'
 import { ENTITLEMENT_ACCESS_INTERVAL_LIMIT } from './entitlement-access-definition'
+import { MURAL_GIFT_ACCESS } from './mural-visitor'
 
 const digest = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
@@ -19,7 +20,7 @@ const instant = z.iso
   })
   .transform((value) => new Date(value).toISOString())
 
-export const ENTITLEMENT_ACCESS_NORMALIZER = Object.freeze({
+const legacyNormalizer = Object.freeze({
   id: 'members.entitlement-access',
   version: 1,
   hash: digest([
@@ -30,6 +31,20 @@ export const ENTITLEMENT_ACCESS_NORMALIZER = Object.freeze({
     'disjoint-indexed-periods',
     'current-financial-and-admin-heads',
     'known-zero-without-course-policy',
+  ]),
+})
+export const ENTITLEMENT_ACCESS_NORMALIZER = Object.freeze({
+  id: 'members.entitlement-access',
+  version: 2,
+  hash: digest([
+    'members.entitlement-access-normalizer',
+    2,
+    'separate-cash-license-manual',
+    'original-grace-before-cuts',
+    'disjoint-indexed-periods',
+    'current-financial-and-admin-heads',
+    'known-zero-without-course-policy',
+    'derived-mural-visitor-parent-source',
   ]),
 })
 export const EMPTY_ENTITLEMENT_ACCESS_AUDIT_HASH = digest([])
@@ -50,85 +65,115 @@ const definition = z
   })
   .refine((value) => value.status !== 'review' || value.intervalCount === 0)
 
-export const EntitlementAccessProposalSchema = z
-  .strictObject({
-    binding: z.strictObject({
-      entitlementId: IdentityUuidSchema,
-      accountId: IdentityUuidSchema,
-      productId: IdentityUuidSchema,
-      source: FinancialSourceReferenceSchema.shape.source,
-      snapshotHash: hash,
-      contractHash: hash,
-    }),
-    financial: z.strictObject({ reference: FinancialSourceReferenceSchema, inputHash: hash }),
-    licensed: definition,
-    manual: definition.nullable(),
-    dependencies: z.array(dependency).length(4),
-  })
-  .superRefine((proposal, ctx) => {
-    const binding = proposal.binding,
-      reference = proposal.financial.reference,
-      expected = new Map<string, string>([
-        ['payments', `${binding.source.kind}:${binding.source.id}`],
-        ['admin', binding.entitlementId],
-        ['course-policy', binding.entitlementId],
-        ['normalizer', ENTITLEMENT_ACCESS_NORMALIZER.id],
-      ]),
-      seen = new Set<string>()
-    let invalid =
-      reference.source.kind !== binding.source.kind || reference.source.id !== binding.source.id
-    for (const item of proposal.dependencies) {
-      if (seen.has(item.kind) || item.id !== expected.get(item.kind)) invalid = true
-      seen.add(item.kind)
-      if (
-        item.kind === 'payments' &&
-        (item.version !== reference.sourceVersion || item.hash !== proposal.financial.inputHash)
-      )
-        invalid = true
-      if (
-        item.kind === 'normalizer' &&
-        (item.version !== ENTITLEMENT_ACCESS_NORMALIZER.version ||
-          item.hash !== ENTITLEMENT_ACCESS_NORMALIZER.hash)
-      )
-        invalid = true
-      if (item.kind === 'admin') {
+function proposalSchema(allowHistorical: boolean) {
+  return z
+    .strictObject({
+      binding: z.strictObject({
+        entitlementId: IdentityUuidSchema,
+        accountId: IdentityUuidSchema,
+        productId: IdentityUuidSchema,
+        source: FinancialSourceReferenceSchema.shape.source,
+        snapshotHash: hash,
+        contractHash: hash,
+        derivation: z
+          .strictObject({
+            version: z.literal(1),
+            kind: z.literal('mural-visitor'),
+            audience: z.enum(['kids', 'adult']),
+            parentSource: FinancialSourceReferenceSchema.shape.source,
+            anchorEntitlementId: IdentityUuidSchema,
+            anchorSnapshotHash: hash,
+          })
+          .optional(),
+      }),
+      financial: z.strictObject({ reference: FinancialSourceReferenceSchema, inputHash: hash }),
+      licensed: definition,
+      manual: definition.nullable(),
+      dependencies: z.array(dependency).length(4),
+    })
+    .superRefine((proposal, ctx) => {
+      const binding = proposal.binding,
+        reference = proposal.financial.reference,
+        expected = new Map<string, string>([
+          ['payments', `${reference.source.kind}:${reference.source.id}`],
+          ['admin', binding.entitlementId],
+          ['course-policy', binding.entitlementId],
+          ['normalizer', ENTITLEMENT_ACCESS_NORMALIZER.id],
+        ]),
+        seen = new Set<string>()
+      let invalid =
+        reference.source.kind !== binding.source.kind || reference.source.id !== binding.source.id
+      const derived = binding.derivation
+      if (derived) {
+        invalid =
+          binding.source.kind !== 'payment' ||
+          binding.productId !== MURAL_GIFT_ACCESS[derived.audience].visitorProductId ||
+          reference.source.kind !== derived.parentSource.kind ||
+          reference.source.id !== derived.parentSource.id ||
+          derived.anchorEntitlementId === binding.entitlementId ||
+          (reference.source.kind === 'payment' && reference.source.id !== binding.source.id) ||
+          (reference.source.kind === 'subscription' && derived.audience !== 'kids')
+      }
+      for (const item of proposal.dependencies) {
+        if (seen.has(item.kind) || item.id !== expected.get(item.kind)) invalid = true
+        seen.add(item.kind)
         if (
-          item.version === 0 &&
-          (item.hash !== EMPTY_ENTITLEMENT_ACCESS_AUDIT_HASH || proposal.manual !== null)
+          item.kind === 'payments' &&
+          (item.version !== reference.sourceVersion || item.hash !== proposal.financial.inputHash)
         )
           invalid = true
         if (
+          item.kind === 'normalizer' &&
+          !(
+            (item.version === ENTITLEMENT_ACCESS_NORMALIZER.version &&
+              item.hash === ENTITLEMENT_ACCESS_NORMALIZER.hash) ||
+            (allowHistorical &&
+              !derived &&
+              item.version === legacyNormalizer.version &&
+              item.hash === legacyNormalizer.hash)
+          )
+        )
+          invalid = true
+        if (item.kind === 'admin') {
+          if (
+            item.version === 0 &&
+            (item.hash !== EMPTY_ENTITLEMENT_ACCESS_AUDIT_HASH || proposal.manual !== null)
+          )
+            invalid = true
+          if (
+            item.version === null &&
+            (proposal.licensed.status !== 'review' || proposal.manual?.status !== 'review')
+          )
+            invalid = true
+        }
+        if (
+          item.kind === 'course-policy' &&
           item.version === null &&
-          (proposal.licensed.status !== 'review' || proposal.manual?.status !== 'review')
+          proposal.licensed.status !== 'review' &&
+          proposal.licensed.intervalCount > 0
         )
           invalid = true
       }
+      if (invalid)
+        ctx.addIssue({
+          code: 'custom',
+          message: 'As dependências não correspondem à autoridade do acesso.',
+        })
       if (
-        item.kind === 'course-policy' &&
-        item.version === null &&
-        proposal.licensed.status !== 'review' &&
-        proposal.licensed.intervalCount > 0
+        new TextEncoder().encode(canonicalJson(proposal)).byteLength >
+        ENTITLEMENT_ACCESS_PROPOSAL_MAX_BYTES
       )
-        invalid = true
-    }
-    if (invalid)
-      ctx.addIssue({
-        code: 'custom',
-        message: 'As dependências não correspondem à autoridade do acesso.',
-      })
-    if (
-      new TextEncoder().encode(canonicalJson(proposal)).byteLength >
-      ENTITLEMENT_ACCESS_PROPOSAL_MAX_BYTES
-    )
-      ctx.addIssue({ code: 'custom', message: 'A proposta de acesso excede o limite.' })
-  })
+        ctx.addIssue({ code: 'custom', message: 'A proposta de acesso excede o limite.' })
+    })
+}
+export const EntitlementAccessProposalSchema = proposalSchema(false)
 
 export const EntitlementAccessSnapshotSchema = z.strictObject({
   version: z.literal(1),
   revision: version.refine((value) => value > 0),
   eventId: IdentityUuidSchema,
   recordedAt: instant,
-  proposal: EntitlementAccessProposalSchema,
+  proposal: proposalSchema(true),
   bindingHash: hash,
   dependencyHash: hash,
   contentHash: hash,

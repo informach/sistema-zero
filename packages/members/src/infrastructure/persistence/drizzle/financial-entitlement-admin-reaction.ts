@@ -5,8 +5,10 @@ import {
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { and, eq, sql } from 'drizzle-orm'
 import { FinancialSourceConflictError } from '../../../domain/entitlement/financial-source.errors'
+import { MURAL_GIFT_ACCESS } from '../../../domain/entitlement/mural-visitor'
 import { HostingSourceUnavailableError } from '../../../domain/studio/hosting-source-state'
 import type { Database } from './db'
+import { entitlementAccessHeads } from './entitlement-access-head-schema'
 import { normalizeFinancialEntitlementsAndHosting } from './financial-entitlement-normalizer'
 import { assertFinancialSourceHeadRecord } from './financial-source-record'
 import { financialEntitlementSourceHeads as heads } from './financial-source-schema'
@@ -23,7 +25,29 @@ export async function reactToFinancialEntitlementAdmin(
 ): Promise<string | null> {
   if (row.sourceKind !== 'payment' && row.sourceKind !== 'subscription') return null
   if (!IdentityUuidSchema.safeParse(row.sourceId).success) return null
-  const source = { kind: row.sourceKind, id: row.sourceId }
+  const [accessHead] = await tx
+    .select({
+      accountId: entitlementAccessHeads.accountId,
+      kind: entitlementAccessHeads.sourceKind,
+      id: entitlementAccessHeads.sourceId,
+    })
+    .from(entitlementAccessHeads)
+    .where(eq(entitlementAccessHeads.entitlementId, row.id))
+    .limit(1)
+  if (accessHead && accessHead.accountId !== row.userId) throw new FinancialSourceConflictError()
+  const parts = row.idempotencyKey.split(':'),
+    recordedParent =
+      row.sourceKind === 'payment' &&
+      row.productId === MURAL_GIFT_ACCESS.kids.visitorProductId &&
+      parts.length === 3 &&
+      parts[0] === 'subscription-visitor' &&
+      parts[2] === row.productId &&
+      IdentityUuidSchema.safeParse(parts[1]).success
+        ? { kind: 'subscription' as const, id: parts[1]! }
+        : null,
+    source = accessHead
+      ? { kind: accessHead.kind, id: accessHead.id }
+      : (recordedParent ?? { kind: row.sourceKind, id: row.sourceId })
   const selector = and(eq(heads.sourceKind, source.kind), eq(heads.sourceId, source.id))
   const [metadata] = await tx
     .select({

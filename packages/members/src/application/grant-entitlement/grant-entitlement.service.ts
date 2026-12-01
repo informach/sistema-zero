@@ -17,6 +17,7 @@ import {
 } from '../../domain/entitlement/entitlement-snapshot'
 import {
   createMuralVisitorSnapshot,
+  fullMuralAudienceOf,
   MURAL_GIFT_ACCESS,
   type MuralAudience,
 } from '../../domain/entitlement/mural-visitor'
@@ -500,23 +501,7 @@ interface MuralVisitorGrant {
   audience: MuralAudience
 }
 
-/**
- * O público do Mural COMPLETO que a oferta inclui como item, se incluir. É o que decide a visita
- * permanente depois do prazo (`fixedTermMuralVisitorAudience`).
- */
-export function fullMuralAudienceOf(offer: Pick<ResolvedOffer, 'items'>): MuralAudience | null {
-  for (const audience of ['kids', 'adult'] as const)
-    if (
-      offer.items.some(
-        (item) =>
-          item.kind === 'community' &&
-          item.fulfillment?.accessType === 'community' &&
-          item.fulfillment.courseRef === MURAL_GIFT_ACCESS[audience].fullRef,
-      )
-    )
-      return audience
-  return null
-}
+export { fullMuralAudienceOf } from '../../domain/entitlement/mural-visitor'
 
 /**
  * Regra geral (15/11/2026, no lugar do mapa fixo das ofertas do Desafio): uma oferta de PRAZO FIXO
