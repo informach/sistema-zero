@@ -123,7 +123,7 @@
         {
           "name": "Lint e formatação completos",
           "if": "always()",
-          "run": "bun run ci",
+          "run": "bun x --no-install biome ci . --diagnostic-level=error --max-diagnostics=100",
           "working-directory": "code"
         },
         {
@@ -131,7 +131,7 @@
           "uses": "actions/upload-artifact@v4",
           "with": {
             "name": "staging-code-${{ github.run_id }}",
-            "path": "code/members-tests.log\ncode/parity-formatting.patch\ncode/parity-style-initial.json",
+            "path": "code/members-tests.log\nparity-formatting.patch\nparity-style-initial.json",
             "retention-days": 14
           }
         }

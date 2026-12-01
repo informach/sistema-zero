@@ -1,3 +1,70 @@
+diff --git a/packages/community-kids/e2e-art-slots/fixtures/serve.ts b/packages/community-kids/e2e-art-slots/fixtures/serve.ts
+index 0214a4d00..9d1fc780d 100644
+--- a/packages/community-kids/e2e-art-slots/fixtures/serve.ts
++++ b/packages/community-kids/e2e-art-slots/fixtures/serve.ts
+@@ -230,7 +230,6 @@ const authoringApp: MembersApp = {
+   },
+ }
+ 
+-
+ /**
+  * Prepara o curso de exemplo do helper com as aulas do extra (só os slugs e os blocos dele). O
+  * helper traz duas aulas; as que passam disso são cópias da última, nas posições seguintes.
+diff --git a/packages/community-kids/tests/molda-conformance.test.ts b/packages/community-kids/tests/molda-conformance.test.ts
+index 92ecc973c..a28433314 100644
+--- a/packages/community-kids/tests/molda-conformance.test.ts
++++ b/packages/community-kids/tests/molda-conformance.test.ts
+@@ -70,8 +70,12 @@ describe('a tool `molda` no members (fonte)', () => {
+       `ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-pinta';`,
+     )
+     const doMolda = read(`${MIGRATIONS}/0179_molda_block.sql`)
+-    expect(doMolda).toContain(`ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-molda';`)
+-    expect(doMolda).toContain(`ALTER TYPE "members"."lesson_block_kind" ADD VALUE IF NOT EXISTS 'molda';`)
++    expect(doMolda).toContain(
++      `ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-molda';`,
++    )
++    expect(doMolda).toContain(
++      `ALTER TYPE "members"."lesson_block_kind" ADD VALUE IF NOT EXISTS 'molda';`,
++    )
+     const files = readdirSync(join(ROOT, MIGRATIONS)).filter((f) => f.endsWith('.sql'))
+     const withMolda = files.filter((f) =>
+       read(`${MIGRATIONS}/${f}`).includes(
+diff --git a/packages/members/tests/access-rights-routes.test.ts b/packages/members/tests/access-rights-routes.test.ts
+index 4a763698f..57543171e 100644
+--- a/packages/members/tests/access-rights-routes.test.ts
++++ b/packages/members/tests/access-rights-routes.test.ts
+@@ -1,6 +1,6 @@
+ import { describe, expect, test } from 'bun:test'
+-import type { AccessDecision } from '@sistemazero/core/access-rights'
+ import { randomUUID } from 'node:crypto'
++import type { AccessDecision } from '@sistemazero/core/access-rights'
+ import { createLogger } from '@sistemazero/core/logging'
+ import { type AnyElysia, Elysia } from 'elysia'
+ import type { AccessOperationsService } from '../src/application/access-rights/access-operations.service'
+@@ -275,8 +275,11 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
+       'x-auth-kids-session-id': randomUUID(),
+     }
+     expect(
+-      (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers: parent }))
+-        .status,
++      (
++        await call(app, `/members/parents/family-access?profileId=${profileId}`, {
++          headers: parent,
++        })
++      ).status,
+     ).toBe(200)
+     for (const headers of [
+       { ...parent, 'x-auth-account-id': randomUUID() },
+@@ -285,7 +288,8 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
+       { ...parent, 'x-auth-kids-session-id': 'sem-sessao' },
+     ])
+       expect(
+-        (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers })).status,
++        (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers }))
++          .status,
+       ).not.toBe(200)
+     expect(reads).toHaveLength(1)
+   })
 diff --git a/packages/members/tests/integration/art-slots-course.test.ts b/packages/members/tests/integration/art-slots-course.test.ts
 index d54470253..ca2383536 100644
 --- a/packages/members/tests/integration/art-slots-course.test.ts
@@ -87,26 +154,20 @@ index d54470253..ca2383536 100644
 -  })
 -})
 diff --git a/packages/members/tests/integration/meu-jeito-import.test.ts b/packages/members/tests/integration/meu-jeito-import.test.ts
-index cf48bec94..034f7b456 100644
+index cf48bec94..45c4a71ba 100644
 --- a/packages/members/tests/integration/meu-jeito-import.test.ts
 +++ b/packages/members/tests/integration/meu-jeito-import.test.ts
-@@ -20,13 +20,16 @@
- import { describe, expect, test } from 'bun:test'
- import { randomUUID } from 'node:crypto'
- import { resolve } from 'node:path'
-+import { z } from 'zod'
- import {
-   isLearningManifest,
+@@ -25,7 +25,10 @@ import {
    type LearningManifest,
    manifestoParaDestino,
  } from '@sistemazero/core/learning'
++import { z } from 'zod'
++import { importedLearningId } from '../../src/domain/learning/learning-import'
  import { changeDraft, publishDraft, readDraft } from '../draft-authoring-helpers'
 +import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
  import { buildApp, seedSampleCourse } from '../helpers'
-+import { importedLearningId } from '../../src/domain/learning/learning-import'
  
  const aulaSlug = (n: number) => `aula-${String(n).padStart(2, '0')}`
- const ehPinta = (n: number) => n >= 2 && n <= 5
 @@ -112,7 +115,8 @@ function legado(n: number, novo: LearningManifest): unknown {
  for (const audience of ['kids', 'adult'] as const)
    describe(`O Jogo do Meu Jeito ${audience}: as oito aulas pela importação`, () => {
@@ -117,22 +178,35 @@ index cf48bec94..034f7b456 100644
        const slug = `o-jogo-do-meu-jeito${audience === 'adult' ? '-adulto' : ''}`
        const course = seedSampleCourse(env.courses, slug, 'published', audience)
        // O seed reserva duas aulas; as outras seis são criadas no mesmo módulo, como no Admin.
-@@ -151,6 +155,29 @@ for (const audience of ['kids', 'adult'] as const)
+@@ -151,6 +155,42 @@ for (const audience of ['kids', 'adult'] as const)
            }),
          )
        async function importar(n: number, document: unknown) {
 +        if (isLearningManifest(document)) {
 +          const targetResponse = await request(n, 'import-preview', { document, mode: 'preserve' })
 +          expect(targetResponse.status).toBe(200)
-+          const targets = z.object({ sections: z.array(z.object({
-+            id: z.string(), workspaceBlockId: z.string().nullable(),
-+          })) }).parse(await targetResponse.json())
++          const targets = z
++            .object({
++              sections: z.array(
++                z.object({
++                  id: z.string(),
++                  workspaceBlockId: z.string().nullable(),
++                }),
++              ),
++            })
++            .parse(await targetResponse.json())
 +          for (const block of document.blocks) {
 +            if (!('content' in block) || block.content.kind !== 'pinta' || block.content.gallery)
 +              continue
-+            const workspace = document.sections.find(section => section.workspaceKey === block.key)
-+            const sectionId = workspace ? importedLearningId(lessonOf(n), 'section', workspace.key) : null
-+            const blockId = targets.sections.find(section => section.id === sectionId)?.workspaceBlockId
++            const workspace = document.sections.find(
++              (section) => section.workspaceKey === block.key,
++            )
++            const sectionId = workspace
++              ? importedLearningId(lessonOf(n), 'section', workspace.key)
++              : null
++            const blockId = targets.sections.find(
++              (section) => section.id === sectionId,
++            )?.workspaceBlockId
 +            if (!blockId) throw new Error('A prévia precisa informar o ID preservado da oficina.')
 +            const attached = await models.publish(
 +              env.app,
