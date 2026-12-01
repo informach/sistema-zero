@@ -2529,8 +2529,128 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         contentFingerprint: `synthetic-${version}`,
       }
     }
-    return { ...fixture, blockId, revision, command }
+    return {
+      ...fixture,
+      blockId,
+      revision,
+      command,
+      publication: {
+        ...fixture.publication,
+        blocks: [{ id: blockId, revision, kind, sortOrder: 0 }],
+      },
+    }
   }
+
+  test.each([
+    'course',
+    'lesson',
+    'structure',
+    'modality',
+    'move',
+    'other-block',
+  ] as const)('nova entrega não usa publicação antiga após mudança de %s enquanto aguarda escrita', async (change) => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      another = await sectionFixture(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock),
+      command = fixture.command(),
+      otherBlockId = randomUUID(),
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    await current()
+      .db.insert(lessonBlocks)
+      .values({
+        id: otherBlockId,
+        lessonId: fixture.lessonId,
+        sortOrder: 1,
+        kind: 'rich_text',
+        content: { kind: 'rich_text', markdown: 'Publicado' },
+        contentRevision: '1'.repeat(32),
+      })
+    const publication = {
+      ...fixture.publication,
+      blocks: [
+        ...fixture.publication.blocks,
+        { id: otherBlockId, revision: '1'.repeat(32), kind: 'rich_text', sortOrder: 1 },
+      ],
+    }
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${c.profileId}`},0))`,
+      )
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => repo.save(c.scope, command, publication))
+    try {
+      await waitForDatabaseWait()
+      if (change === 'course')
+        await current()
+          .db.update(courses)
+          .set({ status: 'draft' })
+          .where(eq(courses.id, fixture.courseId))
+      if (change === 'lesson')
+        await current()
+          .db.update(lessons)
+          .set({ isPublished: false })
+          .where(eq(lessons.id, fixture.lessonId))
+      if (change === 'structure')
+        await current()
+          .db.update(lessonStructures)
+          .set({ revision: randomUUID() })
+          .where(eq(lessonStructures.lessonId, fixture.lessonId))
+      if (change === 'modality')
+        await current()
+          .db.update(courses)
+          .set({ modality: 'live' })
+          .where(eq(courses.id, fixture.courseId))
+      if (change === 'move') {
+        const [module] = await current()
+          .db.select()
+          .from(modules)
+          .where(eq(modules.courseId, another.courseId))
+        if (!module) throw new Error('Módulo sintético ausente.')
+        await current()
+          .db.update(lessons)
+          .set({ courseId: another.courseId, moduleId: module.id, sortOrder: 1 })
+          .where(eq(lessons.id, fixture.lessonId))
+      }
+      if (change === 'other-block')
+        await current()
+          .db.update(lessonBlocks)
+          .set({ contentRevision: '2'.repeat(32) })
+          .where(eq(lessonBlocks.id, otherBlockId))
+      release.resolve()
+      const failure = await pending
+      expect(failure).toBeInstanceOf(
+        change === 'course'
+          ? CourseNotFoundError
+          : change === 'lesson'
+            ? LessonNotFoundError
+            : LearningConflictError,
+      )
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.userId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+  })
 
   async function galleryFixture(
     c: ReturnType<typeof child>,
@@ -2572,6 +2692,104 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     return { ...fixture.command(), id, project: { ...project, copyGeneration: generation } }
   }
 
+  test('sondagem de recibo desconhecido é readonly e não classifica perfil ou namespace', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock),
+      command = fixture.command()
+    expect(await repo.findReceipt(c.scope, command)).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(0)
+  })
+
+  test.each([
+    'inline',
+    'gallery',
+  ] as const)('sondagem de recibo %s preserva ACK antigo após republicação e correlaciona o pedido inteiro', async (mode) => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock),
+      command = mode === 'gallery' ? await galleryFixture(c, fixture) : fixture.command()
+    await repo.save(c.scope, command, fixture.publication)
+    await current()
+      .db.update(lessonBlocks)
+      .set({ contentRevision: '8'.repeat(32) })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    expect(await repo.findReceipt(withAnotherAuthorizer(c.scope, 2), command)).toEqual({
+      state: 'replayed',
+      submittedAt: clock(),
+    })
+    for (const change of [
+      { message: 'Outro recado' },
+      { messageSpoken: true },
+      { contentFingerprint: 'outro' },
+      { project: { changed: true } },
+      { revision: '8'.repeat(32) },
+    ])
+      expect(
+        await rejected(() => repo.findReceipt(c.scope, { ...command, ...change })),
+      ).toBeInstanceOf(LearningConflictError)
+    expect(await rejected(() => repo.findReceipt(child().scope, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    const wrongLesson = await submissionFixture()
+    expect(
+      await rejected(() =>
+        repo.findReceipt(c.scope, { ...command, lessonId: wrongLesson.lessonId }),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      (await repo.find(c.scope, fixture.lessonId, fixture.blockId))?.previousSubmittedAt,
+    ).toBeNull()
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(1)
+  })
+
+  test('sondagem de recibo normaliza somente UUIDs e recusa sessão vencida ou perfil encerrado', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      repo = new DrizzleLearningSubmissionRepository(current().db, clock),
+      command = fixture.command()
+    await repo.save(c.scope, command, fixture.publication)
+    expect(
+      await repo.findReceipt(c.scope, {
+        ...command,
+        id: command.id.toUpperCase(),
+        lessonId: command.lessonId.toUpperCase(),
+        blockId: command.blockId.toUpperCase(),
+      }),
+    ).toEqual({ state: 'replayed', submittedAt: clock() })
+    expect(
+      await rejected(() =>
+        new DrizzleLearningSubmissionRepository(
+          current().db,
+          () => new Date(base + 2001),
+        ).findReceipt(c.scope, command),
+      ),
+    ).toBeInstanceOf(LearningIdentityUnavailableError)
+    await current()
+      .db.update(canonicalLearnerProfiles)
+      .set({ deletedAt: clock() })
+      .where(eq(canonicalLearnerProfiles.profileId, c.profileId))
+    expect(await rejected(() => repo.findReceipt(c.scope, command))).toBeInstanceOf(
+      LearnerProfileConflictError,
+    )
+  })
+
   test.each([
     'studio',
     'pinta',
@@ -2588,14 +2806,17 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .db.insert(accountDeletionFences)
       .values({ accountId: c.creator, createdAt: clock() })
     expect(await repo.find(c.scope, fixture.lessonId, fixture.blockId)).toBeNull()
-    expect((await repo.save(c.scope, first)).state).toBe('recorded')
-    expect((await repo.save(next, first)).state).toBe('replayed')
+    expect((await repo.save(c.scope, first, fixture.publication)).state).toBe('recorded')
+    expect((await repo.save(next, first, fixture.publication)).state).toBe('replayed')
     expect(
       (await repo.find(next, fixture.lessonId, fixture.blockId))?.previousSubmittedAt,
     ).toBeNull()
     time = base + 100
-    await repo.save(next, second)
-    expect(await repo.save(next, first)).toEqual({ state: 'replayed', submittedAt: clock() })
+    await repo.save(next, second, fixture.publication)
+    expect(await repo.save(next, first, fixture.publication)).toEqual({
+      state: 'replayed',
+      submittedAt: clock(),
+    })
     expect(await repo.find(next, fixture.lessonId, fixture.blockId)).toMatchObject({
       project: second.project,
       previousSubmittedAt: clock(),
@@ -2631,8 +2852,8 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       command = fixture.command(),
       repo = new DrizzleLearningSubmissionRepository(current().db, clock)
     const receipts = await Promise.all([
-      repo.save(c.scope, command),
-      repo.save(withAnotherAuthorizer(c.scope), command),
+      repo.save(c.scope, command, fixture.publication),
+      repo.save(withAnotherAuthorizer(c.scope), command, fixture.publication),
     ])
     expect(receipts.map((x) => x.state).sort()).toEqual(['recorded', 'replayed'])
     expect(
@@ -2649,18 +2870,24 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       other = await submissionFixture(),
       command = fixture.command(),
       repo = new DrizzleLearningSubmissionRepository(current().db, clock)
-    await repo.save(c.scope, command)
+    await repo.save(c.scope, command, fixture.publication)
     expect(
-      await rejected(() => repo.save(c.scope, { ...command, project: { altered: true } })),
+      await rejected(() =>
+        repo.save(c.scope, { ...command, project: { altered: true } }, fixture.publication),
+      ),
     ).toBeInstanceOf(LearningConflictError)
     expect(
-      await rejected(() => repo.save(c.scope, { ...command, message: 'Outro recado' })),
+      await rejected(() =>
+        repo.save(c.scope, { ...command, message: 'Outro recado' }, fixture.publication),
+      ),
     ).toBeInstanceOf(LearningConflictError)
-    expect(await rejected(() => repo.save(child().scope, command))).toBeInstanceOf(
-      LearningConflictError,
-    )
     expect(
-      await rejected(() => repo.save(c.scope, { ...other.command(), id: command.id })),
+      await rejected(() => repo.save(child().scope, command, fixture.publication)),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      await rejected(() =>
+        repo.save(c.scope, { ...other.command(), id: command.id }, other.publication),
+      ),
     ).toBeInstanceOf(LearningConflictError)
     expect(await repo.find(c.scope, other.lessonId, fixture.blockId)).toBeNull()
     expect(await repo.summarize(c.scope, other.lessonId)).toEqual(new Map())
@@ -2669,7 +2896,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .set({ contentRevision: '8'.repeat(32) })
       .where(eq(lessonBlocks.id, fixture.blockId))
     expect(
-      await rejected(() => repo.save(c.scope, { ...command, id: randomUUID() })),
+      await rejected(() =>
+        repo.save(c.scope, { ...command, id: randomUUID() }, fixture.publication),
+      ),
     ).toBeInstanceOf(LearningConflictError)
   })
 
@@ -2677,7 +2906,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(),
       fixture = await submissionFixture(),
       repo = new DrizzleLearningSubmissionRepository(current().db, clock)
-    await repo.save(c.scope, fixture.command())
+    await repo.save(c.scope, fixture.command(), fixture.publication)
     await current()
       .db.update(studioSubmissions)
       .set({ accountId: randomUUID() })
@@ -2688,9 +2917,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await rejected(() => repo.summarize(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearningConflictError,
     )
-    expect(await rejected(() => repo.save(c.scope, fixture.command(2)))).toBeInstanceOf(
-      LearningConflictError,
-    )
+    expect(
+      await rejected(() => repo.save(c.scope, fixture.command(2), fixture.publication)),
+    ).toBeInstanceOf(LearningConflictError)
   })
 
   test('recibo aceito da entrega confirma replay após nova publicação sem regravar projeto ou backup', async () => {
@@ -2698,17 +2927,19 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       fixture = await submissionFixture(),
       command = fixture.command(),
       repo = new DrizzleLearningSubmissionRepository(current().db, clock)
-    await repo.save(c.scope, command)
+    await repo.save(c.scope, command, fixture.publication)
     await current()
       .db.update(lessonBlocks)
       .set({ contentRevision: '8'.repeat(32) })
       .where(eq(lessonBlocks.id, fixture.blockId))
-    expect(await repo.save(withAnotherAuthorizer(c.scope), command)).toEqual({
+    expect(await repo.save(withAnotherAuthorizer(c.scope), command, fixture.publication)).toEqual({
       state: 'replayed',
       submittedAt: clock(),
     })
     expect(
-      await rejected(() => repo.save(c.scope, { ...command, id: randomUUID() })),
+      await rejected(() =>
+        repo.save(c.scope, { ...command, id: randomUUID() }, fixture.publication),
+      ),
     ).toBeInstanceOf(LearningConflictError)
     expect(
       (await repo.find(c.scope, fixture.lessonId, fixture.blockId))?.previousSubmittedAt,
@@ -2726,7 +2957,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       fixture = await submissionFixture(),
       repo = new DrizzleLearningSubmissionRepository(current().db, clock),
       adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId }
-    await repo.save(c.scope, fixture.command())
+    await repo.save(c.scope, fixture.command(), fixture.publication)
     await current()
       .db.update(courses)
       .set({ audience: 'adult' })
@@ -2734,9 +2965,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await rejected(() => repo.summarize(adult, fixture.lessonId))).toBeInstanceOf(
       LearningConflictError,
     )
-    expect(await rejected(() => repo.save(adult, fixture.command()))).toBeInstanceOf(
-      LearningConflictError,
-    )
+    expect(
+      await rejected(() => repo.save(adult, fixture.command(), fixture.publication)),
+    ).toBeInstanceOf(LearningConflictError)
     await current()
       .db.update(canonicalLearnerProfiles)
       .set({ deletedAt: clock() })
@@ -2744,9 +2975,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await rejected(() => repo.summarize(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearnerProfileConflictError,
     )
-    expect(await rejected(() => repo.save(c.scope, fixture.command()))).toBeInstanceOf(
-      LearnerProfileConflictError,
-    )
+    expect(
+      await rejected(() => repo.save(c.scope, fixture.command(), fixture.publication)),
+    ).toBeInstanceOf(LearnerProfileConflictError)
   })
 
   test('galeria exige geração registrada, nonce correlacionado e origem Auth antes de reter arquivos', async () => {
@@ -2756,11 +2987,17 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       command = await galleryFixture(c, fixture),
       foreign = await galleryFixture(c, fixture, randomUUID())
     expect(
-      await rejected(() => repo.save(c.scope, { ...command, id: randomUUID() })),
+      await rejected(() =>
+        repo.save(c.scope, { ...command, id: randomUUID() }, fixture.publication),
+      ),
     ).toBeInstanceOf(LearningConflictError)
-    expect(await rejected(() => repo.save(c.scope, foreign))).toBeInstanceOf(LearningConflictError)
-    expect((await repo.save(c.scope, command)).state).toBe('recorded')
-    expect((await repo.save(withAnotherAuthorizer(c.scope), command)).state).toBe('replayed')
+    expect(await rejected(() => repo.save(c.scope, foreign, fixture.publication))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect((await repo.save(c.scope, command, fixture.publication)).state).toBe('recorded')
+    expect(
+      (await repo.save(withAnotherAuthorizer(c.scope), command, fixture.publication)).state,
+    ).toBe('replayed')
     expect(
       await current()
         .db.select()
@@ -2790,7 +3027,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       await release.promise
     })
     await locked.promise
-    const pending = rejectedOrNull(() => repo.save(c.scope, command))
+    const pending = rejectedOrNull(() => repo.save(c.scope, command, fixture.publication))
     try {
       await waitForDatabaseWait()
       time = base + 2001
@@ -2859,7 +3096,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         }),
       ),
     ).toBeInstanceOf(LearningConflictError)
-    await new DrizzleLearningSubmissionRepository(current().db, clock).save(c.scope, command)
+    await new DrizzleLearningSubmissionRepository(current().db, clock).save(
+      c.scope,
+      command,
+      fixture.publication,
+    )
     expect(await repo.reserve(c.scope, reservation)).toBe('retained')
     expect(await rejected(() => repo.assertActive(c.scope, reservation))).toBeInstanceOf(
       LearningConflictError,

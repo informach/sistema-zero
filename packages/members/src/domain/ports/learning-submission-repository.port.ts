@@ -1,4 +1,5 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { LearningLessonPublication } from '../learning/lesson-publication'
 import type {
   StudioSubmissionDetail,
   StudioSubmissionState,
@@ -22,9 +23,15 @@ export interface LearningSubmissionReceipt {
 }
 
 export interface LearningSubmissionRepository {
+  /** Read-only ACK probe, before validating a new document against the current publication. */
+  findReceipt(
+    context: LearningStorageContext,
+    input: SaveLearningSubmission,
+  ): Promise<LearningSubmissionReceipt | null>
   save(
     context: LearningStorageContext,
     input: SaveLearningSubmission,
+    publication: LearningLessonPublication,
   ): Promise<LearningSubmissionReceipt>
   summarize(
     context: LearningStorageContext,

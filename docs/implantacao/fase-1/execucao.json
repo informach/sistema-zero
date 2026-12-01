@@ -165,6 +165,13 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_submission_receipt_probe_and_publication_prepared",
+          "sql": "129pass/0fail/615asserts",
+          "publicationRaceRed": "0pass/6fail; valid owned fixtures, actual quota wait",
+          "independentReview": "clean; no empty reviews-027",
+          "scope": "ACK readonly antes da validação de novo efeito, correlação integral compartilhada, publicação completa obrigatória em nova entrega. Sem DDL/DI/rotas; validação documental/cópias/recados/XP e021001 continuam abertos. Não conclui P1-02."
+        },
+        {
           "kind": "native_recorded_studio_binding_prepared",
           "sql": "119pass/0fail/564asserts",
           "newFocusedSql": "8pass/0fail/31asserts",

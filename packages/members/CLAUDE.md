@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-02: recibo e publicação das entregas (01/12/2026, sem DI)
+
+LearningSubmissionRepository.findReceipt é readonly, não classifica nem grava.
+Correlaciona mesmo corpo/metadados/sujeito/origem/revisão que save; UUID canônico,
+fingerprint opaco intacto. Save exige LearningLessonPublication completa, mas
+reconhece nonce aceito antes de conferir publicação atual. Não usar save para
+sondar replay: validar documento novo na aplicação antes do efeito. Seis corridas
+de catálogo reproduzidas RED0/6 e corrigidas; SQL129/615 e review independente
+limpo. Sem DDL/DI; validação de documentos/cópias/recados/XP seguem pendentes.
+Não encerra021001/P102. Ver conferencia-de-atividades-por-sujeito.md.
+
 ## P1-02: vínculo nativo do Estúdio (01/12/2026, sem DI)
 
 LearnerStudioBindingService prepara/confirmar via LearningStudioBindingRepository.

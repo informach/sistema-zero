@@ -1,6 +1,21 @@
 # Checkpoint de execução — fase 1 inteira
 
-## Diretriz atual: execução sequencial
+## Diretriz atual: etapas completas por frente
+
+**P1-02 ativa: protocolo de recibo/publicação das entregas preparado.**
+findReceipt readonly correlaciona o mesmo corpo completo de save, sem
+materializar perfil/namespace. UUIDs canônicos, opacos preservados. Save exige
+publicação completa para novo efeito DEPOIS do ACK aceito; não regrava projeto/
+backup em replay após republicação. Seis corridas reais RED0/6→GREEN6: curso,
+aula, estrutura, modalidade, curso movido, outro bloco. Primeiro ensaio com enum
+inválido da fixture não foi contado; corrigido antes da reprodução real.
+SQL129/615 passou; review independente limpo, sem reviews-027 vazio. Sem DDL,
+DI/rotas/efeitos externos. Documento/galeria/recados/XP ecomposição seguem abertos.
+0e4d SQL7 GitHub46599572915 aprovado; tipos46599573015 em andamento na última
+consulta. Global a07: todos E2E/SQL/testes passaram, typecheck ainda ativo. Auth
+verifiedActor READY não presumido. Próximo: validação compartilhada dos documentos
+e demais consumidores/efeitos, autorização real, V2 eUX.021001/P102 abertos.
+P1-04 autorizada em OUTRA sessão; preservar essa frente nos acompanhamentos.
 
 **Atualização da direção em01/12: P1-04 autorizada em outra sessão.**
 Esta sessão continua P1-02; outra sessão assume a etapa inteira de preços,

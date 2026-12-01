@@ -205,6 +205,33 @@ local de baseline/runtime: 8 testes/105 asserções. Revisão independente sem n
 achado. Sem migration, rota ou DI nova. Autorizações de execução, entregas,
 criações e efeitos derivados ainda precisam da integração completa.
 
+### Recibo de entrega antes da validação de um novo efeito
+
+`LearningSubmissionRepository.findReceipt` consulta o recibo em transação
+somente leitura. Um pedido desconhecido retorna ausência sem materializar perfil
+ou namespace. Um pedido aceito precisa corresponder ao sujeito, origem, aula,
+bloco, revisão, documento, recado, marca de fala e fingerprint originais. UUIDs
+são normalizados; hashes e fingerprints opacos não são alterados.
+
+A aplicação pode consultar esse ACK antes de validar uma entrega nova contra
+limites ou conteúdo que tenham mudado. A consulta não executa `save` como
+sondagem e não cria efeito. O próprio `save` compartilha a mesma correlação e
+reconhece o recibo antes da publicação atual, preservando projeto e backup.
+
+Toda entrega nova exige o snapshot completo usado nas guardas: curso,
+modalidade, estrutura e todos os blocos ativos. Essa conferência acontece sob
+as travas de publicação. Se outra alteração ocorrer durante a espera, o pedido
+não é redirecionado silenciosamente ao conteúdo novo. Seis testes reproduziram
+a aceitação indevida no componente preparado: retirar curso/aula, alterar
+estrutura/modalidade, mover a aula e modificar outro bloco. Antes da correção,
+0/6; depois, todos passam com rollback da materialização e dos fatos.
+
+SQL 129 testes/615 asserções, incluindo consulta de recibos inline/galeria,
+correlação integral, normalização de UUIDs, sessão vencida e perfil encerrado.
+Revisão independente sem novo achado. Sem DI, DDL ou nova rota. A validação dos
+documentos, as cópias externas e os efeitos de recados/recompensas continuam
+obrigações da composição completa; este protocolo não os simula.
+
 ### Composição pública ainda pendente
 
 Este recorte não encerra o achado 021001 no consumidor: o corte real ainda
