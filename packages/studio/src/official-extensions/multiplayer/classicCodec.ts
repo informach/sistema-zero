@@ -26,6 +26,7 @@ import {
   type MultiplayerExprOp,
   type MultiplayerOnNode,
 } from './classicIR'
+import { multiplayerNamespaceScopes } from './namespaceScopes'
 import {
   camelOperation,
   catalogOperation,
@@ -829,6 +830,7 @@ export function multiplayerExpressionToCode(
 // ================================================================ código → IR
 
 export interface MultiplayerParserTools {
+  isNamespaceAvailable(node: unknown): boolean
   /** Trecho original do nó (sem a indentação comum), para preservar o que não vira bloco. */
   snippet(node: unknown): string
   /** O nó é um statement do nível principal da unidade analisada? */
@@ -877,7 +879,10 @@ export function multiplayerStatementToIR(
 ): JSStatement | undefined {
   const statement = asNode(node)
   if (!statement) return undefined
-  if (statement.type === 'VariableDeclaration') return ruleConstantToIR(statement, tools)
+  if (statement.type === 'VariableDeclaration') {
+    const constant = ruleConstantToIR(statement, tools)
+    return constant && tools.isNamespaceAvailable(node) ? constant : undefined
+  }
   if (statement.type !== 'ExpressionStatement') return undefined
   const call = asNode(statement.expression)
   if (call?.type !== 'CallExpression') return undefined
@@ -885,6 +890,8 @@ export function multiplayerStatementToIR(
   const rulesMethod = rulesMethodName(call.callee)
   if (rulesMethod !== null) {
     const op = declarationOp(rulesMethod)
+    if ((!op && !catalogOperation(rulesMethod)) || !tools.isNamespaceAvailable(node))
+      return undefined
     const plain = args.length === 1 && asNode(args[0])?.type !== 'SpreadElement'
     if (op && plain && !call.optional && tools.isTopLevel(node)) {
       return declaration(op, parseRuleLit(args[0], tools)) as unknown as JSStatement
@@ -895,7 +902,7 @@ export function multiplayerStatementToIR(
   }
   const localOp = catalogOperation(localMethodName(call.callee))
   // Só os 31 IDs são do Multiplayer: `mp.andar()` de um objeto do aluno segue o parser comum.
-  if (localOp === null) return undefined
+  if (localOp === null || !tools.isNamespaceAvailable(node)) return undefined
   const local = call.optional ? null : localCallToIR(localOp, args, tools)
   return (local as JSStatement | null) ?? raw(node, tools)
 }
@@ -973,12 +980,13 @@ function localCallToIR(
 /** Consulta local em posição de valor (`mp.myPlayer()`). */
 export function multiplayerExpressionToIR(
   node: unknown,
-  tools: Pick<MultiplayerParserTools, 'toExpr' | 'isSimpleValue'>,
+  tools: Pick<MultiplayerParserTools, 'toExpr' | 'isSimpleValue' | 'isNamespaceAvailable'>,
 ): JSExpr | undefined {
   const call = asNode(node)
   if (call?.type !== 'CallExpression' || call.optional) return undefined
   const op = catalogOperation(localMethodName(call.callee))
-  if (!op || !(EXPR_OP_SET as ReadonlySet<string>).has(op)) return undefined
+  if (!op || !(EXPR_OP_SET as ReadonlySet<string>).has(op) || !tools.isNamespaceAvailable(node))
+    return undefined
   const exprOp = op as MultiplayerExprOp
   const args = Array.isArray(call.arguments) ? (call.arguments as unknown[]) : []
   const withId = MULTIPLAYER_EXPR_ID_OPS.has(exprOp)
@@ -1055,6 +1063,7 @@ export function multiplayerParseContext(
   scope: MultiplayerTopLevelScope = 'all',
 ): {
   topLevel: ReadonlySet<unknown>
+  isNamespaceAvailable(node: unknown): boolean
   ruleConstants: ReadonlySet<string>
 } {
   const topLevel = topLevelStatements(body, comments, scope)
@@ -1085,7 +1094,17 @@ export function multiplayerParseContext(
   }
   referenced.delete(MP_GLOBAL)
   const ruleConstants = new Set([...referenced].filter((name) => constants.has(name)))
-  return { topLevel, ruleConstants }
+  // Ordinary projects do not need an additional AST walk. Build lexical ownership only
+  // when a catalogued API call (or one of its rule constants) actually needs classification.
+  let namespace: ReturnType<typeof multiplayerNamespaceScopes> | undefined
+  return {
+    topLevel,
+    ruleConstants,
+    isNamespaceAvailable: (node) => {
+      namespace ??= multiplayerNamespaceScopes(body)
+      return namespace(node)
+    },
+  }
 }
 
 /**

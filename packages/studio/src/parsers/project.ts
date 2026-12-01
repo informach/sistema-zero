@@ -131,14 +131,17 @@ function parseBehaviorSource(source: string): {
   // uma regra do Multiplayer escrita ali continua dentro da função (o compilador a recusa).
   // O que estava fora (antes da abertura ou colado depois do fechamento) continua sendo.
   const sectionOptions = envelope.stripped ? { multiplayerTopLevel: 'none' as const } : {}
-  const marker = `// ${MULTIPLAYER_TOP_LEVEL_MARKER}`
+  // The boundary must not collide with a comment already written by the student. Its
+  // identity is internal to this parse, and positions are still read from the same AST.
+  const occupied = new Set(source.match(/__szMultiplayerNivelPrincipal(?:_\d+)?/g) ?? [])
+  let boundary = MULTIPLAYER_TOP_LEVEL_MARKER
+  for (let suffix = 1; occupied.has(boundary); suffix++)
+    boundary = `${MULTIPLAYER_TOP_LEVEL_MARKER}_${suffix}`
+  const marker = `// ${boundary}`
   // Analisa com a linha de fronteira e garante que ela não sobra em lugar nenhum: se a unidade
   // tem erro de sintaxe, ela inteira vira código avançado, e o marcador sai dali também.
   const parseWithBoundary = (text: string[], side: 'before' | 'after') => {
-    const scope =
-      side === 'before'
-        ? { before: MULTIPLAYER_TOP_LEVEL_MARKER }
-        : { after: MULTIPLAYER_TOP_LEVEL_MARKER }
+    const scope = side === 'before' ? { before: boundary } : { after: boundary }
     const result = parseJSWithDiagnostics(text.join('\n'), { multiplayerTopLevel: scope })
     const statements = result.statements.map((statement) =>
       statement.type === 'rawJS'

@@ -5029,9 +5029,13 @@ const platformTools = createPlatformTools({
   isInlineFunction: (n) => isInlineFunction(n as Node),
   bodyOfFn: (n, source, ctx) => bodyOfFn(n as Node, source, ctx as ParseCtx),
 })
-const multiplayerTools = (source: string, ctx: ParseCtx): multiplayer.MultiplayerParserTools => ({
+const multiplayerTools = (
+  source: string,
+  ctx: ParseCtx | undefined,
+): multiplayer.MultiplayerParserTools => ({
   snippet: (n) => snippet(source, n as Node),
   isTopLevel: (n) => ctx?.multiplayer?.topLevel.has(n) ?? false,
+  isNamespaceAvailable: (n) => ctx?.multiplayer?.isNamespaceAvailable(n) ?? false,
   ruleConstants: ctx?.multiplayer?.ruleConstants ?? new Set<string>(),
   ...platformTools(source, ctx),
 })
@@ -12711,7 +12715,7 @@ function toExpr(node: Node | null | undefined, ctx?: ParseCtx): JSExpr | null {
       // SZGame3D.keyDown / collides / hitAny → perguntas 3D (booleanos).
       const rulesExpr = gameRulesExpressionCallToIR(node, platformTools('', ctx))
       if (rulesExpr) return rulesExpr
-      const mpExpr = multiplayer.multiplayerExpressionToIR(node, platformTools('', ctx))
+      const mpExpr = multiplayer.multiplayerExpressionToIR(node, multiplayerTools('', ctx))
       if (mpExpr) return mpExpr
       const g3dExpr = matchGame3DExpr(node, ctx)
       if (g3dExpr) return g3dExpr
