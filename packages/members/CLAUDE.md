@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## Histórico Pinta: referência congelada na listagem
+
+learning-evidence-store seleciona candidato project somente kindPinta e o
+valida pelo Core/ForOwner antes de acrescentar pintaDocument ao resumo. Não
+selecionar payload inteiro nem gerar download na lista. Se bloco foi apagado
+(SET NULL), usar itemId do snapshot já validado e ainda conferir owner atual.
+Campo intermediário nunca sai; inline, extra, versão inválida e owner/bloco
+divergentes ficam sem referência. Detalhe autorizado preservado. SQL6/33,
+RED do CI reproduzido e review independente limpo; sem migration/autorização
+nova ou qualificação do restante da frente CT.
+
 ## P1-02: seleção paginada de fonte e janela D2 (01/12/2026)
 
 Fonte familiar informativa inclui grant presente ou futuro, nunca vencido ou

@@ -1,3 +1,4 @@
+import { PintaLessonDeliverySchema, pintaLessonDeliveryForOwner } from '@sistemazero/core/learning'
 import { and, desc, eq, lt, or, sql } from 'drizzle-orm'
 import type { Database } from './db'
 import { lessonEvidence } from './schema'
@@ -34,7 +35,12 @@ export async function readLearningEvidence(
       sectionId: lessonEvidence.sectionId,
       revision: lessonEvidence.revision,
       createdAt: lessonEvidence.createdAt,
-      payload: sql<unknown>`jsonb_build_object('sectionTitle', ${lessonEvidence.payload}->'sectionTitle', 'blockTitle', coalesce(${lessonEvidence.payload}->'definition'->'title', ${lessonEvidence.payload}->'definition'->'initialProject'->'name'), 'score', coalesce(${lessonEvidence.payload}->'score', ${lessonEvidence.payload}->'attempt'->'score'), 'passed', coalesce(${lessonEvidence.payload}->'passed', ${lessonEvidence.payload}->'attempt'->'passed'), 'results', ${lessonEvidence.payload}->'results', 'checks', ${lessonEvidence.payload}->'checks')`,
+      payload: sql<
+        Record<string, unknown>
+      >`jsonb_build_object('sectionTitle', ${lessonEvidence.payload}->'sectionTitle', 'blockTitle', coalesce(${lessonEvidence.payload}->'definition'->'title', ${lessonEvidence.payload}->'definition'->'initialProject'->'name'), 'score', coalesce(${lessonEvidence.payload}->'score', ${lessonEvidence.payload}->'attempt'->'score'), 'passed', coalesce(${lessonEvidence.payload}->'passed', ${lessonEvidence.payload}->'attempt'->'passed'), 'results', ${lessonEvidence.payload}->'results', 'checks', ${lessonEvidence.payload}->'checks')`,
+      // Só a referência congelada: o arquivo e a avaliação privada continuam
+      // na leitura de detalhe autorizada. Projetos inline não são carregados.
+      pintaReference: sql<unknown>`case when ${lessonEvidence.payload}->'project'->>'kind' = 'pinta-lesson-delivery' then ${lessonEvidence.payload}->'project' else null end`,
     })
     .from(lessonEvidence)
     .where(
@@ -53,7 +59,22 @@ export async function readLearningEvidence(
     )
     .orderBy(desc(lessonEvidence.createdAt), desc(lessonEvidence.id))
     .limit(101)
-  return rows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() }))
+  return rows.map(({ pintaReference, ...row }) => {
+    const parsed = PintaLessonDeliverySchema.safeParse(pintaReference)
+    const reference = parsed.success
+      ? pintaLessonDeliveryForOwner(parsed.data, {
+          userId: owner.userId,
+          // A exclusão do bloco faz SET NULL; o snapshot mantém sua referência
+          // histórica e ainda precisa pertencer ao usuário autenticado.
+          blockId: row.blockId ?? parsed.data.source.itemId,
+        })
+      : null
+    return {
+      ...row,
+      payload: reference ? { ...row.payload, pintaDocument: reference } : row.payload,
+      createdAt: row.createdAt.toISOString(),
+    }
+  })
 }
 export async function readLearningEvidenceItem(
   db: Pick<Database, 'select'>,

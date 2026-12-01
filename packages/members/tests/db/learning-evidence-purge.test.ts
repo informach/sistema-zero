@@ -343,10 +343,53 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
       project: snapshot,
       privateEvaluation: 'somente-no-detalhe-autorizado',
     })
+    const otherUser = randomUUID(),
+      otherBlock = randomUUID(),
+      foreign = {
+        ...snapshot,
+        source: {
+          ...snapshot.source,
+          storageKey: pintaLessonDeliveryKey(otherUser, f.blockId, requestId, copyGeneration),
+        },
+      }
+    for (const project of [
+      foreign,
+      {
+        ...snapshot,
+        source: {
+          ...snapshot.source,
+          itemId: otherBlock,
+          storageKey: pintaLessonDeliveryKey(f.owner.userId, otherBlock, requestId, copyGeneration),
+        },
+      },
+      { ...snapshot, version: 2 },
+      { ...snapshot, inlineDocument: 'conteudo-privado-que-nao-pode-aparecer' },
+      { kind: 'studio-project', inlineDocument: 'conteudo-privado-que-nao-pode-aparecer' },
+    ]) {
+      await db
+        .update(lessonEvidence)
+        .set({ payload: { project, privateEvaluation: 'somente-no-detalhe-autorizado' } })
+        .where(eq(lessonEvidence.id, id))
+      const history = await repo.listEvidence(f.owner, f.lessonId)
+      expect(history[0]?.payload).not.toHaveProperty('pintaDocument')
+      expect(JSON.stringify(history)).not.toContain('somente-no-detalhe-autorizado')
+      expect(JSON.stringify(history)).not.toContain('conteudo-privado-que-nao-pode-aparecer')
+    }
+    await db
+      .update(lessonEvidence)
+      .set({ payload: { project: snapshot } })
+      .where(eq(lessonEvidence.id, id))
     await db.delete(lessonBlocks).where(eq(lessonBlocks.id, f.blockId))
     expect((await repo.listEvidence(f.owner, f.lessonId))[0]?.payload).toMatchObject({
       pintaDocument: snapshot,
     })
+    await db
+      .update(lessonEvidence)
+      .set({ payload: { project: foreign } })
+      .where(eq(lessonEvidence.id, id))
+    expect((await repo.listEvidence(f.owner, f.lessonId))[0]?.payload).not.toHaveProperty(
+      'pintaDocument',
+    )
     expect(
       await repo.getEvidence({ userId: randomUUID(), accountId: randomUUID() }, f.lessonId, id),
     ).toBeNull()
