@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import type { AccessDecision } from '@sistemazero/core/access-rights'
 import { randomUUID } from 'node:crypto'
 import { createLogger } from '@sistemazero/core/logging'
 import { type AnyElysia, Elysia } from 'elysia'
@@ -13,16 +14,16 @@ const RIGHTS = 'rights-token-0123456789abcdef0123456789'
 const ARQ = 'arquipelago-token-0123456789abcdef012345'
 const INTERNAL = 'internal-token-0123456789'
 const actor = { userId: randomUUID(), profileId: randomUUID(), sessionId: randomUUID() }
-const allowed = {
+const allowed: AccessDecision = {
   status: 'allowed',
   authority: 'license',
   sourceGrantIds: [randomUUID()],
   actions: ['execute'],
   validUntil: '2026-12-01T12:00:02.000Z',
   authorizationVersion: 1,
-} as const
+}
 
-const logger = createLogger({ service: 'members-p103-routes', level: 'error' })
+const logger = createLogger({ level: 'error' })
 /** O mesmo mapeamento de erros do servidor (401/403/422/503 em vez de 500). */
 function withErrors(plugin: AnyElysia) {
   return new Elysia()
@@ -47,7 +48,7 @@ describe('P1-03: fronteira privada dos direitos', () => {
   const asked: unknown[] = []
   const deps = (token: string | undefined) => ({
     learner: {
-      decide: async (input: unknown) => {
+      decide: async (input: unknown): Promise<AccessDecision> => {
         asked.push(input)
         return allowed
       },
@@ -260,7 +261,7 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
         service: {
           familyAccess: async (parent, profileId) => {
             reads.push({ parent, profileId })
-            return { profileId }
+            return { profileId, sources: [], grants: [], allocations: [], works: [] }
           },
         },
         internalToken: INTERNAL,
@@ -274,7 +275,7 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
       'x-auth-kids-session-id': randomUUID(),
     }
     expect(
-      (await call(app, `/members/family-access?profileId=${profileId}`, { headers: parent }))
+      (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers: parent }))
         .status,
     ).toBe(200)
     for (const headers of [
@@ -284,7 +285,7 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
       { ...parent, 'x-auth-kids-session-id': 'sem-sessao' },
     ])
       expect(
-        (await call(app, `/members/family-access?profileId=${profileId}`, { headers })).status,
+        (await call(app, `/members/parents/family-access?profileId=${profileId}`, { headers })).status,
       ).not.toBe(200)
     expect(reads).toHaveLength(1)
   })

@@ -1,0 +1,121 @@
+import { describe, expect, test } from 'bun:test'
+import type { AccessDecision } from '@sistemazero/core/access-rights'
+import { DireitoAoJogo, type LeitorDoDireito } from '../../src/application/direito-ao-jogo'
+import type { Jogador, Responsavel } from '../../src/domain/jogador'
+
+const PERFIL = '11111111-1111-4111-8111-111111111111'
+const CONTA = '22222222-2222-4222-8222-222222222222'
+const SESSAO = '33333333-3333-4333-8333-333333333333'
+const OUTRO = '44444444-4444-4444-8444-444444444444'
+const crianca: Jogador = {
+  id: PERFIL,
+  publico: 'kids',
+  contaId: CONTA,
+  equipe: false,
+  somenteLeitura: false,
+  sessaoId: SESSAO,
+}
+const responsavel: Responsavel = {
+  contaId: CONTA,
+  equipe: false,
+  somenteLeitura: false,
+  sessaoId: SESSAO,
+}
+
+function liberado(ate: number): AccessDecision {
+  return {
+    status: 'allowed',
+    authority: 'license',
+    sourceGrantIds: ['55555555-5555-4555-8555-555555555555'],
+    actions: ['execute'],
+    validUntil: new Date(ate).toISOString(),
+    authorizationVersion: 1,
+  }
+}
+
+function leitor(
+  responder: () => Promise<AccessDecision>,
+  chamadas: unknown[] = [],
+): LeitorDoDireito {
+  return {
+    lerDireito: async (ator) => {
+      chamadas.push(ator)
+      return responder()
+    },
+    lerCobertura: async (_responsavel, perfis) => ({
+      profiles: perfis.map((profileId) =>
+        profileId === PERFIL
+          ? { state: 'covered', profileId, sourceGrantIds: [profileId], validUntil: null }
+          : { state: 'not_authorized', profileId },
+      ),
+    }),
+    lerCasasCobertas: async (perfis) => perfis.filter((id) => id === PERFIL),
+  }
+}
+
+describe('direito positivo ao jogo (P1-03)', () => {
+  test('a sessão da criança vai ao Members com conta, perfil e sessão; liberado só com fonte', async () => {
+    let agora = 1_000_000
+    const chamadas: unknown[] = []
+    const direito = new DireitoAoJogo({
+      leitor: leitor(async () => liberado(agora + 2_000), chamadas),
+      agora: () => agora,
+    })
+    expect((await direito.comDireito(crianca)).direito).toBe('liberado')
+    expect(chamadas).toEqual([{ userId: CONTA, profileId: PERFIL, sessionId: SESSAO }])
+    agora += 1_000
+    await direito.comDireito(crianca)
+    expect(chamadas).toHaveLength(1)
+    agora += 1_500
+    await direito.comDireito(crianca)
+    expect(chamadas).toHaveLength(2)
+  })
+
+  test('negado fecha; indisponível, sem Members ou sem sessão nunca libera', async () => {
+    const negado = new DireitoAoJogo({
+      leitor: leitor(async () => ({ status: 'denied', reason: 'not_covered' })),
+    })
+    expect((await negado.comDireito(crianca)).direito).toBe('negado')
+    const fora = new DireitoAoJogo({
+      leitor: leitor(async () => {
+        throw new Error('fora do ar')
+      }),
+    })
+    expect((await fora.comDireito(crianca)).direito).toBe('indisponivel')
+    const temporario = new DireitoAoJogo({
+      leitor: leitor(async () => ({
+        status: 'temporarily_unavailable',
+        reason: 'identity_unavailable',
+        retryAfterSeconds: 2,
+      })),
+    })
+    expect((await temporario.comDireito(crianca)).direito).toBe('indisponivel')
+    expect((await new DireitoAoJogo({ leitor: null }).comDireito(crianca)).direito).toBe(
+      'indisponivel',
+    )
+    expect((await negado.comDireito({ ...crianca, sessaoId: null })).direito).toBe('negado')
+  })
+
+  test('equipe e público adulto não são consultados', async () => {
+    const chamadas: unknown[] = []
+    const direito = new DireitoAoJogo({ leitor: leitor(async () => liberado(0), chamadas) })
+    expect((await direito.comDireito({ ...crianca, equipe: true })).direito).toBeUndefined()
+    expect(
+      (await direito.comDireito({ ...crianca, publico: 'adulto', contaId: null })).direito,
+    ).toBeUndefined()
+    expect(chamadas).toEqual([])
+  })
+
+  test('cobertura do responsável por perfil e casas cobertas; falha não mostra nada', async () => {
+    const direito = new DireitoAoJogo({ leitor: leitor(async () => liberado(0)) })
+    expect([...((await direito.daFamilia(responsavel, [PERFIL, OUTRO])) ?? [])]).toEqual([PERFIL])
+    expect(await direito.daFamilia({ ...responsavel, sessaoId: null }, [PERFIL])).toEqual(new Set())
+    expect([...((await direito.casasCobertas([PERFIL, OUTRO])) ?? [])]).toEqual([PERFIL])
+    const semMembers = new DireitoAoJogo({ leitor: null })
+    expect(await semMembers.daFamilia(responsavel, [PERFIL])).toBeNull()
+    expect(await semMembers.casasCobertas([PERFIL])).toBeNull()
+    expect([
+      ...((await semMembers.daFamilia({ ...responsavel, equipe: true }, [PERFIL])) ?? []),
+    ]).toEqual([PERFIL])
+  })
+})

@@ -23,10 +23,11 @@ import {
 import type { Jogador, Responsavel } from '../domain/jogador'
 import type { RepositorioDoJogo, SalvamentoNoBanco } from '../domain/repositorio.port'
 import type { RepositorioSessoesTempo } from '../domain/repositorio-sessoes-tempo.port'
-import type { DegrauDaFamilia } from './degrau-da-familia'
+import type { DireitoAoJogo } from './direito-ao-jogo'
 import {
   AcessoBloqueadoError,
   AparenciaNaoCompradaError,
+  DireitoIndisponivelError,
   SalvamentoGrandeDemaisError,
   SalvamentoIlegivelError,
   SessaoTempoNaoPermitidaError,
@@ -49,14 +50,14 @@ export class ServicoDoJogo {
     /** As aparências da galeria já pagas (29/10/2026); sem ela, nenhuma da galeria é aceita. */
     private readonly aparenciasPagas?: (jogador: Jogador) => Promise<ReadonlySet<string>>,
     /**
-     * O degrau da família (lote 12): `/acesso` e o cartão dos pais leem aqui. As outras rotas do
-     * jogo passam pela porta da borda HTTP (`exigirDegrau`, em `interfaces/http/degrau.ts`).
+     * O direito positivo ao jogo (P1-03): `/acesso` e o cartão dos pais leem aqui. As outras rotas
+     * do jogo passam pela porta da borda HTTP (`exigirDireito`, em `interfaces/http/direito.ts`).
      */
-    private readonly degrau?: Pick<DegrauDaFamilia, 'comDegrau' | 'daConta'>,
+    private readonly direito?: Pick<DireitoAoJogo, 'comDireito' | 'daFamilia'>,
   ) {}
 
   async acesso(jogador: Jogador): Promise<Acesso> {
-    const decisao = await this.decidirComDegrau(jogador)
+    const decisao = await this.decidirComDireito(jogador)
     const [limite, usado] = await Promise.all([
       this.limiteDe(jogador),
       this.repo.lerTempo(jogador.id, diaDeSaoPaulo(this.agora())),
@@ -162,10 +163,10 @@ export class ServicoDoJogo {
     perfis: readonly string[],
   ): Promise<LeituraDoLimiteDaFamilia> {
     const limite = (await this.repo.lerLimite(responsavel.contaId)) ?? LIMITE_DIARIO_PADRAO_MINUTOS
-    // As crianças herdam o degrau da família da conta (lote 12); só pergunta com o jogo ligado.
-    const planoCompleto =
-      this.politica.modo !== 'desligado' && perfis.length > 0
-        ? await this.degrau?.daConta(responsavel)
+    // Só a criança com direito ao jogo vê (P1-03); só pergunta com o jogo ligado.
+    const cobertos =
+      this.politica.modo !== 'desligado' && perfis.length > 0 && this.direito
+        ? await this.direito.daFamilia(responsavel, perfis)
         : undefined
     return {
       limiteDiarioMinutos: limite,
@@ -173,19 +174,21 @@ export class ServicoDoJogo {
         contaId: responsavel.contaId,
         equipe: responsavel.equipe,
         perfis,
-        ...(planoCompleto === undefined ? {} : { planoCompleto }),
+        ...(cobertos === undefined ? {} : { cobertos }),
       }),
     }
   }
 
   /**
-   * A decisão com o degrau da família: só pergunta ao Members quando o resto da política já
-   * liberou (jogo desligado ou fora da lista não gasta leitura).
+   * A decisão com o direito positivo ao jogo: só pergunta ao Members quando o resto da política já
+   * liberou (jogo desligado ou fora da lista não gasta leitura). Indisponível nunca libera.
    */
-  private async decidirComDegrau(jogador: Jogador): Promise<Decisao> {
+  private async decidirComDireito(jogador: Jogador): Promise<Decisao> {
     const decisao = decidirAcesso(this.politica, jogador)
-    if (!decisao.liberado || !this.degrau) return decisao
-    return decidirAcesso(this.politica, await this.degrau.comDegrau(jogador))
+    if (!decisao.liberado || !this.direito) return decisao
+    const lido = await this.direito.comDireito(jogador)
+    if (lido.direito === 'indisponivel') throw new DireitoIndisponivelError()
+    return decidirAcesso(this.politica, lido)
   }
 
   async gravarLimiteDaFamilia(responsavel: Responsavel, minutos: number): Promise<number> {

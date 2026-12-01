@@ -799,6 +799,8 @@ jobs:
 
       - name: Catálogo de famílias, larguras e retomada de preparação
         run: node packages/admin/tests/family-catalog-browser.mjs
+      - name: Direitos de acesso, concessão manual e retomada da operação
+        run: node packages/admin/tests/access-rights-browser.mjs
       - name: Autorizações, revisão e retomada das operações
         run: node packages/admin/tests/consent-policies-browser.mjs
       - name: Autorizações na identidade visual dos responsáveis

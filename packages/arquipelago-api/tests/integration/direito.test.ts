@@ -2,9 +2,9 @@ import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { DegrauDosMembros } from '@sistemazero/arquipelago-contracts'
+import type { AccessDecision } from '@sistemazero/core/access-rights'
 import { createLogger } from '@sistemazero/core/logging'
-import { DegrauDaFamilia, type LeitorDoDegrau } from '../../src/application/degrau-da-familia'
+import { DireitoAoJogo, type LeitorDoDireito } from '../../src/application/direito-ao-jogo'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
 import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
@@ -16,15 +16,17 @@ import { DesafiosEmMemoria, desafiosDesligados } from '../fakes/desafios'
 import { RepositorioEmMemoria } from '../fakes/memoria'
 
 /**
- * Degrau da família (29/11/2026, Famílias e Escolas, lote 12): a conta com APENAS matrículas da
- * instituição e/ou do plano pelo código não abre o jogo. `/acesso` responde o motivo; toda outra
- * rota de quem joga recebe 403 `ACESSO_BLOQUEADO` pela porta da borda. A criança herda a conta.
+ * Direito positivo ao jogo (P1-03, 01/12/2026; antes, o degrau da família): a criança só joga com
+ * fonte atual decidida pelo Members para a sessão dela. `/acesso` responde o motivo; toda outra
+ * rota de quem joga recebe 403 `ACESSO_BLOQUEADO` pela porta da borda. Members fora = 424, nunca
+ * liberado. Equipe e público adulto não são consultados (o adulto segue só pela política).
  */
 const TOKEN = 'token-interno-de-teste'
 const PERFIL = '11111111-1111-4111-8111-111111111111'
-const CONTA_CODIGO = '22222222-2222-4222-8222-222222222222'
-const CONTA_COMPLETA = '66666666-6666-4666-8666-666666666666'
-const ADULTO_INSTITUICAO = '44444444-4444-4444-8444-444444444444'
+const CONTA_SEM_FONTE = '22222222-2222-4222-8222-222222222222'
+const CONTA_COM_FONTE = '66666666-6666-4666-8666-666666666666'
+const ADULTO = '44444444-4444-4444-8444-444444444444'
+const SESSAO = '77777777-7777-4777-8777-777777777777'
 const AGORA = new Date('2026-11-29T15:00:00Z')
 
 const dir = mkdtempSync(join(tmpdir(), 'arq-degrau-'))
@@ -34,19 +36,28 @@ let repo: RepositorioEmMemoria
 let politica: PoliticaDeAcesso
 let app: ReturnType<typeof createServer>
 let leituras: string[]
-let degrauDe: (conta: string) => Promise<DegrauDosMembros>
+let direitoDe: (conta: string) => Promise<AccessDecision>
 
 function montar() {
-  const leitor: LeitorDoDegrau = {
-    lerDegrau: async (conta) => {
-      leituras.push(conta)
-      return degrauDe(conta)
+  const leitor: LeitorDoDireito = {
+    lerDireito: async (ator) => {
+      leituras.push(ator.userId)
+      expect(ator).toEqual({ userId: ator.userId, profileId: PERFIL, sessionId: SESSAO })
+      return direitoDe(ator.userId)
     },
+    lerCobertura: async (responsavel, perfis) => ({
+      profiles: perfis.map((profileId) =>
+        responsavel.userId === CONTA_COM_FONTE
+          ? { state: 'covered', profileId, sourceGrantIds: [profileId], validUntil: null }
+          : { state: 'not_covered', profileId },
+      ),
+    }),
+    lerCasasCobertas: async () => [],
   }
-  const degrau = new DegrauDaFamilia({ leitor })
+  const direito = new DireitoAoJogo({ leitor })
   app = createServer({
     logger: createLogger({ level: 'error' }),
-    servico: new ServicoDoJogo(repo, politica, () => AGORA, undefined, undefined, degrau),
+    servico: new ServicoDoJogo(repo, politica, () => AGORA, undefined, undefined, direito),
     cartas: new ServicoDasCartas(politica, new LeiturasDosMembros(null)),
     equipe: new ServicoDaEquipe(
       new DesafiosEmMemoria(),
@@ -57,7 +68,7 @@ function montar() {
     ),
     desafios: desafiosDesligados(politica),
     cliente: { dir, servirMapas: false },
-    degrau: { familia: degrau, politica },
+    direito: { direito, politica },
     tokenInterno: TOKEN,
     readiness: async () => {},
   })
@@ -67,12 +78,17 @@ beforeEach(() => {
   repo = new RepositorioEmMemoria()
   politica = { modo: 'aberto', publicos: new Set(['kids', 'adulto']), lista: new Set() }
   leituras = []
-  degrauDe = async (conta) =>
-    conta === CONTA_CODIGO
-      ? { degrau: 'plano-pelo-codigo', planoCompleto: false }
-      : conta === ADULTO_INSTITUICAO
-        ? { degrau: 'instituicao', planoCompleto: false }
-        : { degrau: 'completo', planoCompleto: true }
+  direitoDe = async (conta) =>
+    conta === CONTA_COM_FONTE
+      ? {
+          status: 'allowed',
+          authority: 'license',
+          sourceGrantIds: ['88888888-8888-4888-8888-888888888888'],
+          actions: ['execute'],
+          validUntil: new Date(Date.now() + 2_000).toISOString(),
+          authorizationVersion: 1,
+        }
+      : { status: 'denied', reason: 'not_covered' }
   montar()
 })
 
@@ -81,6 +97,7 @@ const crianca = (conta: string, papel = 'member') => ({
   'x-auth-user-id': PERFIL,
   'x-auth-account-id': conta,
   'x-auth-kids-context': 'student',
+  'x-auth-kids-session-id': SESSAO,
   'x-auth-user-role': papel,
   'x-auth-user-status': 'active',
 })
@@ -88,6 +105,7 @@ const responsavel = (conta: string) => ({
   'x-internal-token': TOKEN,
   'x-auth-user-id': conta,
   'x-auth-kids-context': 'parent',
+  'x-auth-kids-session-id': SESSAO,
   'x-auth-user-role': 'member',
   'x-auth-user-status': 'active',
 })
@@ -102,14 +120,14 @@ async function chamar(metodo: string, caminho: string, headers: Record<string, s
   return { status: r.status, json }
 }
 
-describe('degrau da família no Arquipélago (lote 12)', () => {
-  test('só o plano pelo código: /acesso fecha com o motivo do contrato, pela conta', async () => {
-    const r = await chamar('GET', '/arquipelago/acesso', crianca(CONTA_CODIGO))
+describe('direito positivo ao jogo no Arquipélago (P1-03)', () => {
+  test('sem fonte atual: /acesso fecha com o motivo do contrato, pela sessão da criança', async () => {
+    const r = await chamar('GET', '/arquipelago/acesso', crianca(CONTA_SEM_FONTE))
     expect(r.status).toBe(200)
     expect(r.json).toMatchObject({ liberado: false, motivo: 'publico-desligado' })
-    expect(leituras).toEqual([CONTA_CODIGO])
+    expect(leituras).toEqual([CONTA_SEM_FONTE])
     // Com a barra do fim, a porta não toma o lugar da resposta do /acesso.
-    const comBarra = await chamar('GET', '/arquipelago/acesso/', crianca(CONTA_CODIGO))
+    const comBarra = await chamar('GET', '/arquipelago/acesso/', crianca(CONTA_SEM_FONTE))
     expect(comBarra.status === 403).toBe(false)
   })
 
@@ -119,78 +137,73 @@ describe('degrau da família no Arquipélago (lote 12)', () => {
       ['GET', '/arquipelago/cartas'],
       ['POST', '/arquipelago/tempo/sessao'],
     ] as const) {
-      const r = await chamar(metodo, caminho, crianca(CONTA_CODIGO))
+      const r = await chamar(metodo, caminho, crianca(CONTA_SEM_FONTE))
       expect(r.status).toBe(403)
       expect(r.json).toMatchObject({
         error: { code: 'ACESSO_BLOQUEADO' },
         motivo: 'publico-desligado',
       })
     }
-    // Uma leitura por conta no minuto (cache), não uma por pedido.
-    expect(leituras).toEqual([CONTA_CODIGO])
   })
 
-  test('só a instituição fecha também o adulto (a conta é a própria pessoa)', async () => {
-    const r = await chamar('GET', '/arquipelago/acesso', {
-      'x-internal-token': TOKEN,
-      'x-auth-user-id': ADULTO_INSTITUICAO,
-      'x-auth-user-role': 'member',
-      'x-auth-user-status': 'active',
-    })
-    expect(r.json).toMatchObject({ liberado: false, motivo: 'publico-desligado' })
-  })
-
-  test('degrau completo abre como antes', async () => {
+  test('com fonte atual (compra, bolsa ou concessão manual) a criança joga', async () => {
     expect(
-      (await chamar('GET', '/arquipelago/acesso', crianca(CONTA_COMPLETA))).json,
+      (await chamar('GET', '/arquipelago/acesso', crianca(CONTA_COM_FONTE))).json,
     ).toMatchObject({ liberado: true, motivo: null })
-    expect((await chamar('GET', '/arquipelago/salvamento', crianca(CONTA_COMPLETA))).status).toBe(
+    expect((await chamar('GET', '/arquipelago/salvamento', crianca(CONTA_COM_FONTE))).status).toBe(
       200,
     )
   })
 
-  test('a equipe nunca é consultada e entra', async () => {
-    const r = await chamar('GET', '/arquipelago/acesso', crianca(CONTA_CODIGO, 'staff'))
-    expect(r.json).toMatchObject({ liberado: true })
-    expect(
-      (await chamar('GET', '/arquipelago/salvamento', crianca(CONTA_CODIGO, 'staff'))).status,
-    ).toBe(200)
-    expect(leituras).toEqual([])
-  })
-
-  test('Members fora: falha aberta (a trava é negativa) e não pergunta de novo a cada pedido', async () => {
-    degrauDe = async () => {
+  test('Members fora: 424 DIREITO_INDISPONIVEL, nunca liberado', async () => {
+    direitoDe = async () => {
       throw new Error('fora do ar')
     }
-    expect((await chamar('GET', '/arquipelago/acesso', crianca(CONTA_CODIGO))).json).toMatchObject({
-      liberado: true,
+    for (const caminho of ['/arquipelago/acesso', '/arquipelago/salvamento']) {
+      const r = await chamar('GET', caminho, crianca(CONTA_COM_FONTE))
+      expect(r.status).toBe(424)
+      expect(r.json).toMatchObject({ error: { code: 'DIREITO_INDISPONIVEL' } })
+    }
+  })
+
+  test('a equipe e o público adulto não são consultados', async () => {
+    const r = await chamar('GET', '/arquipelago/acesso', crianca(CONTA_SEM_FONTE, 'staff'))
+    expect(r.json).toMatchObject({ liberado: true })
+    expect(
+      (await chamar('GET', '/arquipelago/salvamento', crianca(CONTA_SEM_FONTE, 'staff'))).status,
+    ).toBe(200)
+    const adulto = await chamar('GET', '/arquipelago/acesso', {
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': ADULTO,
+      'x-auth-user-role': 'member',
+      'x-auth-user-status': 'active',
     })
-    expect((await chamar('GET', '/arquipelago/salvamento', crianca(CONTA_CODIGO))).status).toBe(200)
-    expect(leituras).toEqual([CONTA_CODIGO])
+    expect(adulto.json).toMatchObject({ liberado: true })
+    expect(leituras).toEqual([])
   })
 
   test('jogo desligado: o motivo é o da política, sem gastar leitura no Members', async () => {
     politica.modo = 'desligado'
     montar()
-    const r = await chamar('GET', '/arquipelago/acesso', crianca(CONTA_CODIGO))
+    const r = await chamar('GET', '/arquipelago/acesso', crianca(CONTA_SEM_FONTE))
     expect(r.json).toMatchObject({ liberado: false, motivo: 'desligado' })
     expect(
-      (await chamar('GET', '/arquipelago/salvamento', crianca(CONTA_CODIGO))).json,
+      (await chamar('GET', '/arquipelago/salvamento', crianca(CONTA_SEM_FONTE))).json,
     ).toMatchObject({ motivo: 'desligado' })
     expect(leituras).toEqual([])
   })
 
-  test('cartão dos pais: nenhuma criança vê o jogo com a conta sem o degrau completo', async () => {
+  test('cartão dos pais: só vê quem tem o jogo coberto, perfil a perfil', async () => {
     const fechado = await chamar(
       'GET',
       `/arquipelago/familia/limite?perfis=${PERFIL}`,
-      responsavel(CONTA_CODIGO),
+      responsavel(CONTA_SEM_FONTE),
     )
     expect(fechado.json).toMatchObject({ algumaCriancaVe: false })
     const aberto = await chamar(
       'GET',
       `/arquipelago/familia/limite?perfis=${PERFIL}`,
-      responsavel(CONTA_COMPLETA),
+      responsavel(CONTA_COM_FONTE),
     )
     expect(aberto.json).toMatchObject({ algumaCriancaVe: true })
   })

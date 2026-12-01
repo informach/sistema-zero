@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   algumaCriancaVe,
   decidirAcesso,
-  MOTIVO_DO_DEGRAU,
+  MOTIVO_SEM_DIREITO,
   type PoliticaDeAcesso,
 } from '../../src/domain/acesso'
 import type { Jogador } from '../../src/domain/jogador'
@@ -96,34 +96,36 @@ describe('alguma criança da família vê o jogo (cartão dos pais)', () => {
   })
 })
 
-describe('degrau da família (lote 12)', () => {
-  test('só instituição e/ou plano pelo código fecha, com o motivo do contrato', () => {
-    expect(decidirAcesso(politica({}), { ...crianca, planoCompleto: false })).toEqual({
-      liberado: false,
-      motivo: MOTIVO_DO_DEGRAU,
-    })
-    expect(MOTIVO_DO_DEGRAU).toBe('publico-desligado')
+describe('direito positivo ao jogo (P1-03)', () => {
+  test('sem fonte atual fecha com o motivo do contrato; indisponível também não libera', () => {
+    for (const direito of ['negado', 'indisponivel'] as const)
+      expect(decidirAcesso(politica({}), { ...crianca, direito })).toEqual({
+        liberado: false,
+        motivo: MOTIVO_SEM_DIREITO,
+      })
+    expect(MOTIVO_SEM_DIREITO).toBe('publico-desligado')
   })
 
-  test('degrau completo ou não lido (sem Members) abre como antes', () => {
-    expect(decidirAcesso(politica({}), { ...crianca, planoCompleto: true }).liberado).toBe(true)
+  test('com fonte, ou não lido (equipe, adulto), segue a política', () => {
+    expect(decidirAcesso(politica({}), { ...crianca, direito: 'liberado' }).liberado).toBe(true)
     expect(decidirAcesso(politica({}), crianca).liberado).toBe(true)
   })
 
   test('a equipe passa; desligado e lista seguem com os motivos deles', () => {
     expect(
-      decidirAcesso(politica({}), { ...crianca, equipe: true, planoCompleto: false }).liberado,
+      decidirAcesso(politica({}), { ...crianca, equipe: true, direito: 'negado' }).liberado,
     ).toBe(true)
     expect(
-      decidirAcesso(politica({ modo: 'desligado' }), { ...crianca, planoCompleto: false }).motivo,
+      decidirAcesso(politica({ modo: 'desligado' }), { ...crianca, direito: 'negado' }).motivo,
     ).toBe('desligado')
   })
 
-  test('cartão dos pais: as crianças herdam o degrau da conta', () => {
+  test('cartão dos pais: só a criança coberta vê; indisponível = nenhuma', () => {
     const familia = { contaId: 'c1', equipe: false, perfis: ['p1', 'p2'] }
-    expect(algumaCriancaVe(politica({}), { ...familia, planoCompleto: false })).toBe(false)
-    expect(algumaCriancaVe(politica({}), { ...familia, planoCompleto: true })).toBe(true)
-    expect(algumaCriancaVe(politica({}), { ...familia, equipe: true, planoCompleto: false })).toBe(
+    expect(algumaCriancaVe(politica({}), { ...familia, cobertos: new Set() })).toBe(false)
+    expect(algumaCriancaVe(politica({}), { ...familia, cobertos: new Set(['p2']) })).toBe(true)
+    expect(algumaCriancaVe(politica({}), { ...familia, cobertos: null })).toBe(false)
+    expect(algumaCriancaVe(politica({}), { ...familia, equipe: true, cobertos: new Set() })).toBe(
       true,
     )
   })

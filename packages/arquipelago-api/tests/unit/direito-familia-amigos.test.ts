@@ -11,14 +11,14 @@ import {
   CasaDeAmigoIndisponivelError,
   type RepositorioDasVisitasDeAmigos,
 } from '../../src/domain/visitas-de-amigos.port'
-import { exigirDegrau } from '../../src/interfaces/http/degrau'
+import { exigirDireito } from '../../src/interfaces/http/direito'
 import { FamiliaEmMemoria } from '../fakes/familia'
 import { RepositorioEmMemoria } from '../fakes/memoria'
 
 /**
- * Degrau da família (lote 12, correções da revisão): a porta casa o caminho sem a barra do fim, e
- * a criança da conta só com a instituição e/ou o plano pelo código não "vê o jogo" na semana da
- * família nem tem a casa visitável por amigos.
+ * Direito positivo ao jogo (P1-03; antes, o degrau da família): a porta casa o caminho sem a barra
+ * do fim, e a criança sem fonte atual não "vê o jogo" na semana da família nem tem a casa
+ * visitável por amigos.
  */
 const TOKEN = 'token-interno-de-teste'
 const LIA = '11111111-1111-4111-8111-111111111111'
@@ -54,11 +54,11 @@ describe('a porta casa o caminho sem a barra do fim', () => {
     'x-auth-user-status': 'active',
   }
   const porta = {
-    familia: { comDegrau: async (j: Jogador) => ({ ...j, planoCompleto: false }) },
+    direito: { comDireito: async (j: Jogador) => ({ ...j, direito: 'negado' as const }) },
     politica,
   }
   const passar = (caminho: string) =>
-    exigirDegrau(caminho, crianca, { porta, tokenInterno: TOKEN }).then(
+    exigirDireito(caminho, crianca, { porta, tokenInterno: TOKEN }).then(
       () => 'passou',
       (erro: unknown) => (erro instanceof AcessoBloqueadoError ? 'bloqueou' : 'outro'),
     )
@@ -78,8 +78,8 @@ describe('a porta casa o caminho sem a barra do fim', () => {
   })
 })
 
-describe('semana da família com o degrau da conta', () => {
-  function montar(planoCompleto: boolean | undefined) {
+describe('semana da família com o direito de cada perfil', () => {
+  function montar(cobertos: ReadonlySet<string> | null | undefined) {
     const repo = new RepositorioEmMemoria()
     repo.contas.set(LIA, CONTA)
     return new ServicoDaFamilia({
@@ -91,26 +91,28 @@ describe('semana da família com o degrau da conta', () => {
       leituras: new LeiturasDosMembros(null),
       logger,
       agora: () => AGORA,
-      degrau: { daConta: async () => planoCompleto },
+      ...(cobertos === undefined ? {} : { direito: { daFamilia: async () => cobertos } }),
     })
   }
 
-  test('só a instituição ou o plano pelo código: nenhuma criança vê o jogo', async () => {
-    const semana = await montar(false).semana(responsavel(), [LIA])
-    expect(semana.algumaCriancaVe).toBe(false)
-    expect(semana.criancas).toEqual([])
+  test('sem fonte, ou cobertura indisponível: nenhuma criança vê o jogo', async () => {
+    for (const cobertos of [new Set<string>(), null]) {
+      const semana = await montar(cobertos).semana(responsavel(), [LIA])
+      expect(semana.algumaCriancaVe).toBe(false)
+      expect(semana.criancas).toEqual([])
+    }
   })
 
-  test('degrau completo, ou não lido: a semana de antes', async () => {
-    for (const plano of [true, undefined]) {
-      const semana = await montar(plano).semana(responsavel(), [LIA])
+  test('com fonte, ou sem Members configurado no teste: a semana de antes', async () => {
+    for (const cobertos of [new Set([LIA]), undefined]) {
+      const semana = await montar(cobertos).semana(responsavel(), [LIA])
       expect(semana.algumaCriancaVe).toBe(true)
       expect(semana.criancas.map((c) => c.perfilId)).toEqual([LIA])
     }
   })
 })
 
-describe('visitas de amigos com o degrau da conta anfitriã', () => {
+describe('visitas de amigos com o direito do anfitrião', () => {
   const nunca = async (): Promise<never> => {
     throw new Error('não deveria ser chamado neste teste')
   }
@@ -144,11 +146,14 @@ describe('visitas de amigos com o degrau da conta anfitriã', () => {
       politica,
       logger,
       agora: () => AGORA,
-      degrau: { planoCompleto: async (contaId) => !fechadas.has(contaId) },
+      direito: {
+        casasCobertas: async (perfis: readonly string[]) =>
+          new Set(perfis.filter((id) => !fechadas.has(id))),
+      },
     })
 
-  test('a casa da criança sem o degrau completo não aparece nem abre', async () => {
-    const s = servico(new Set([CONTA_ANFITRIA]))
+  test('a casa da criança sem direito ao jogo não aparece nem abre', async () => {
+    const s = servico(new Set([ANFITRIAO]))
     expect((await s.casas(visitante)).casas).toEqual([])
     let erro: unknown = null
     try {
@@ -159,16 +164,16 @@ describe('visitas de amigos com o degrau da conta anfitriã', () => {
     expect(erro instanceof CasaDeAmigoIndisponivelError).toBe(true)
   })
 
-  test('com o degrau completo a casa continua visitável', async () => {
+  test('com direito ao jogo a casa continua visitável', async () => {
     const s = servico(new Set())
     expect((await s.casas(visitante)).casas).toEqual([{ id: 'casa-1', apelido: 'Casa da Bia' }])
     expect((await s.casa(visitante, 'casa-1')).id).toBe('casa-1')
   })
 
-  test('o responsável não gera convite para a criança sem o degrau completo', async () => {
+  test('o responsável não gera convite para a criança sem direito ao jogo', async () => {
     let erro: unknown = null
     try {
-      await servico(new Set([CONTA])).gerarConvite(responsavel(), LIA)
+      await servico(new Set([LIA])).gerarConvite(responsavel(), LIA)
     } catch (e) {
       erro = e
     }

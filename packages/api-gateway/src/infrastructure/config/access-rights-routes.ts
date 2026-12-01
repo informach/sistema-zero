@@ -1,0 +1,51 @@
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
+import type { GatewayConfigInput } from './gateway-config.schema'
+
+type Route = NonNullable<GatewayConfigInput['routes']>[number]
+
+/**
+ * Direitos positivos (P1-03). A equipe lê o estado e a cobertura de um perfil; só a administração
+ * concede ou revoga (o Members confere de novo, inclusive sessão de suporte). O responsável lê a
+ * cobertura do próprio perfil acompanhado na área dos pais (`/members/parents/*`, já liberada
+ * para a sessão de responsável pela política do Kids; o Members exige `read_progress` atual).
+ * As rotas privadas `/members/internal/access/*` (produtores de fonte) não passam pela borda.
+ */
+export function accessRightsGatewayRoutes(transforms: Route['transforms']): Route[] {
+  return [
+    ...[
+      ['profile', 'GET', 'profiles/:profileId', 120],
+      ['coverage', 'POST', 'coverage', 60],
+      ['shadow', 'GET', 'shadow', 30],
+      ['legacy-inventory', 'GET', 'legacy-inventory', 10],
+      ['manual-grant', 'POST', 'manual-grants', 30],
+      ['manual-revoke', 'POST', 'manual-grants/:sourceId/revoke', 30],
+    ].map<Route>(([id, method, path, limit]) => {
+      const write = String(id).startsWith('manual-')
+      return {
+        id: `members-access-rights-${id}`,
+        methods: [method === 'GET' ? 'GET' : 'POST'],
+        pathPattern: `/members/admin/access-rights/${path}`,
+        service: 'members',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: {
+          roles: write ? [...TEAM_ADMIN_ROLES] : [...TEAM_ROLES],
+          statuses: ['active'],
+        },
+        transforms,
+        rateLimit: { max: Number(limit), windowMs: 60_000, by: 'principal' },
+        ...(method === 'POST' ? { maxBodyBytes: 8192 } : {}),
+        ...(write ? { audit: {} } : {}),
+      }
+    }),
+    {
+      id: 'members-parents-family-access',
+      methods: ['GET'],
+      pathPattern: '/members/parents/family-access',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+  ]
+}
