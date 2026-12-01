@@ -196,7 +196,11 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       grant.paidAt = paidAt.toISOString()
       const state = { now: Date.parse(observation.observedAt) + 1, rpcCalls: 0 },
         clock = () => new Date(Math.max(state.now, Date.now()))
-      function receiver(connection: typeof members, override?: FinancialSourceUnitOfWork) {
+      function receiver(
+        connection: typeof members,
+        override?: FinancialSourceUnitOfWork,
+        graceDays = 0,
+      ) {
         return new ReceiveFinancialPurchaseService({
           prepare: new PrepareFinancialPurchaseService({
             clock,
@@ -231,7 +235,7 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
             purchaseContracts: new DrizzlePurchaseContractRepository(connection.db),
             unitOfWork: new DrizzleGrantEntitlementUnitOfWork(connection.db),
             newId: () => crypto.randomUUID(),
-            graceDays: 0,
+            graceDays,
           }),
           financial: override ?? new DrizzleFinancialSourceUnitOfWork(connection.db, clock),
         })
@@ -343,6 +347,43 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       expect(new Date(String(row?.expires_at)).toISOString()).toBe(
         addUtcCalendarMonths(new Date(f.grant.paidAt), 1).toISOString(),
       )
+      expect(await f.counts()).toEqual({
+        entitlements: 1,
+        contracts: 1,
+        inbox: 1,
+        heads: 1,
+        sources: 1,
+        outbox: 1,
+      })
+    })
+
+    test('the first recurring delivery freezes course grace and a changed server cannot extend that old receipt', async () => {
+      const f = await fixture(true)
+      expect(
+        (await f.receiver(members, undefined, 3).execute(f.grant, f.context)).value?.granted,
+      ).toBe(1)
+      const [original] = await rig.db
+        .sql`select snapshot,expires_at from members.entitlements where user_id=${f.grant.userId}`
+      expect(original?.snapshot.courseAccessPolicy).toEqual({
+        version: 1,
+        subscriptionGraceDays: 3,
+      })
+      const oldDeadline = String(original?.expires_at)
+      const paidPeriodEnd = addUtcCalendarMonths(new Date(f.grant.paidAt), 1).getTime()
+      expect(new Date(oldDeadline).getTime()).toBe(paidPeriodEnd + 3 * 86_400_000)
+      const [hosting] = await rig.db
+        .sql`select snapshot from members.studio_hosting_source_snapshots
+        where account_id=${f.grant.userId} order by source_version desc limit 1`
+      expect(hosting?.snapshot.resolution.intervals[0]?.endsAt).toBe(
+        new Date(paidPeriodEnd).toISOString(),
+      )
+      expect(
+        (await f.receiver(members, undefined, 12).execute(f.grant, f.context)).value?.granted,
+      ).toBe(0)
+      const [replayed] = await rig.db
+        .sql`select snapshot,expires_at from members.entitlements where user_id=${f.grant.userId}`
+      expect(String(replayed?.expires_at)).toBe(oldDeadline)
+      expect(replayed?.snapshot.courseAccessPolicy).toEqual(original?.snapshot.courseAccessPolicy)
       expect(await f.counts()).toEqual({
         entitlements: 1,
         contracts: 1,

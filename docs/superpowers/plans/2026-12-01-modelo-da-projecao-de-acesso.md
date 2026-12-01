@@ -17,6 +17,12 @@ Preservar a linha e o snapshot da matrícula como recibo e estado do escritor. A
 
 Financeiro e manual mantêm autoridades separadas. Dinheiro em revisão não impede uma extensão manual real; uma alteração monetária não cria nem estende a autoridade manual. A leitura forma a união dos intervalos comprovados, sem atravessar lacunas. O intervalo atual termina no fim da união contínua que contém o instante consultado. Início futuro, expiração e reabertura de períodos já comprovados são resolvidos pelo relógio na própria leitura, sem depender de job.
 
+### Carência comercial existente
+
+Foi conferido também `SUBSCRIPTION_GRACE_DAYS` (padrão atual: três dias) e o cálculo de `GrantEntitlementService`. Preservar essa licença de curso/ferramenta sem adicioná-la aos fatos de dinheiro usados para hospedagem. As matrículas V2 novas precisam congelar a política de carência no próprio snapshot imutável; renovação usa a política original, não uma variável alterada depois. Uma matrícula financeira histórica sem essa prova exige revisão, sem inferir a carência pelo prazo resultante da linha, que pode incluir intervenção administrativa.
+
+O cálculo de períodos licenciados de curso deve ter tipo/saída distintos da cobertura monetária. Aplicar a carência do recibo antes dos cortes por estorno e pela auditoria, para que ela não estenda uma suspensão nem sobreviva a um estorno anterior ao período. A extensão manual continua apenas no prazo solicitado. Essa conferência precisa preceder a persistência das cabeças de acesso; a política existente não pode desaparecer por reutilização indevida dos intervalos estritos de dinheiro.
+
 ### Definições de intervalos
 
 Usar definições imutáveis identificadas pelo hash canônico do conteúdo, compartilháveis entre matrículas com intervalos iguais. A definição descreve intervalos ou revisão; não concede permissão por si só e não contém um contrato comercial fictício. O vínculo de autoridade fica na cabeça da matrícula.

@@ -3,8 +3,13 @@ import { PurchaseFulfillmentSnapshotSchema } from '@sistemazero/core/commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
+import {
+  capturePurchasedCourseAccessPolicy,
+  readPurchasedCourseAccessPolicy,
+} from '../../domain/entitlement/course-access-policy'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { InvalidPurchasedAccessPolicyError } from '../../domain/entitlement/entitlement.errors'
+import { EntitlementAccessUnavailableError } from '../../domain/entitlement/entitlement-access-definition'
 import {
   advertisedDaysFor,
   type EntitlementSnapshot,
@@ -284,6 +289,9 @@ export class GrantEntitlementService {
         fulfillment: item.fulfillment,
         resolvedAt: cmd.grantedAt.toISOString(),
         accessPolicy,
+        ...(contract && accessPolicy.mode === 'billing_cycle'
+          ? { courseAccessPolicy: capturePurchasedCourseAccessPolicy(this.deps.graceDays) }
+          : {}),
         // Prazo divulgado (25/11/2026): o e-mail dos dias a mais sai no fim dele.
         ...advertisedDaysFor(offer.advertisedAccessDays, accessPolicy, fixedExpiry),
         // Lote 15: o período começa no fim do atual da mesma oferta (renovação antecipada).
@@ -413,13 +421,25 @@ export class GrantEntitlementService {
     period: BillingPeriod | null,
   ): Promise<boolean> {
     const idempotencyKey = `subscription:${sub.subscriptionId}:${item.productId}`
-    const expiresAt = period
-      ? new Date(Date.parse(period.endsAt) + this.deps.graceDays * 86_400_000)
-      : sub.intervalMonths && sub.intervalMonths > 0
-        ? computeSubscriptionExpiry(cmd.grantedAt, sub.intervalMonths, this.deps.graceDays)
-        : null
-
     const existing = await this.deps.entitlements.findByIdempotencyKey(idempotencyKey)
+    const frozen = readPurchasedCourseAccessPolicy(existing?.snapshot ?? snapshot)
+    // A historical V2 receipt without this policy cannot adopt a new runtime value as its past.
+    if (existing?.snapshot.schemaVersion === 2 && frozen.status === 'review') return false
+    const graceDays =
+      frozen.status === 'resolved' ? frozen.policy.subscriptionGraceDays : this.deps.graceDays
+    const expiresAt = period
+      ? new Date(Date.parse(period.endsAt) + graceDays * 86_400_000)
+      : sub.intervalMonths && sub.intervalMonths > 0
+        ? computeSubscriptionExpiry(cmd.grantedAt, sub.intervalMonths, graceDays)
+        : null
+    if (
+      expiresAt &&
+      (!Number.isFinite(expiresAt.getTime()) ||
+        expiresAt.getUTCFullYear() < 100 ||
+        expiresAt.getUTCFullYear() > 9999)
+    )
+      throw new EntitlementAccessUnavailableError()
+
     if (existing) {
       if (!expiresAt) return false
       return this.extendWithRetry(existing, expiresAt, cmd.grantedAt, idempotencyKey)
