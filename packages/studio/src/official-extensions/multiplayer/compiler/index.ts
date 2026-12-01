@@ -20,6 +20,7 @@ import {
   STUDIO_PROJECT_JSON_LIMITS,
 } from '@sistemazero/core/studio/project-json'
 import { type ServerPythonParser, ServerPythonSyntaxError } from '../../../python/language/server'
+import { multiplayerEngineDimension } from '../engineDimension'
 import { lowerJavaScript } from './lower-js'
 import { lowerPython } from './lower-python'
 import { compilerProjectHash } from './project-hash'
@@ -177,17 +178,7 @@ export async function compileMultiplayerProject(
             .sort((a, b) => b.rulePath!.length - a.rulePath!.length)[0],
         })),
       }
-    const expectedDimension = [
-      'game-2d',
-      'game-2d-advanced',
-      'python-turtle',
-      'python-pgzero',
-      'python-pygame',
-      'python-raylib-2d',
-    ].includes(captured.descriptor.engineId)
-      ? '2d'
-      : '3d'
-    if (checked.value.dimension !== expectedDimension)
+    if (checked.value.dimension !== multiplayerEngineDimension(captured.descriptor.engineId))
       throw new CompilerProblem('A dimensão das regras precisa corresponder ao motor do jogo.')
     const manifest = parseMultiplayerManifest({
       formatVersion: 1,

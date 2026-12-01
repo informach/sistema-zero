@@ -26,6 +26,7 @@ const KNOWN_METADATA = new Set([
   'projectTools',
   'coverAssetName',
   'studentTests',
+  'multiplayer',
   'storageVersion',
 ])
 
