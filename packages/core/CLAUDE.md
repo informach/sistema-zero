@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/core
 
+## P1-02: caso adulto durável (01/12/2026)
+
+account-removal/case usa projeções factuais existentes em arrays integrais,
+sem operador/paginação/cap200; valida origem/targetadult/ordemUUID/duplicatas.
+Comandos capture/cancel/read estritos; nonceUID+comando, receipt mínimo e
+recordaceitação própria superadmin atual/purposecapturaoucancel<=2s.
+Scopehash/capturehash/cancelhash versionados; TTL720h e contagens persistidas
+separadas do payload. Draft/cancelled nunca autorizam execução/purgaV2.
+Core4/22(novo)/regressão8/44; Auth232/1188/HTTP139/556/reviewindependentelimpo.
+Guia casos-remocao-adulta.md; P102/021001/V2operacional/corte abertos.
+
+
 ## P1-02: inventário de remoção adulta (01/12/2026)
 
 Novo subpath account-removal: pedido estrito purpose/actor/targetadult, cinco

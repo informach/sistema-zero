@@ -25,6 +25,7 @@ import type { ChangeImpersonationModeService } from '../../application/impersona
 import type { CreateImpersonationTokenService } from '../../application/impersonation/create-impersonation-token.service'
 import type { ExchangeImpersonationTokenService } from '../../application/impersonation/exchange-impersonation-token.service'
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
+import type { AdultRemovalCaseService } from '../../application/internal/adult-removal-case.service'
 import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
 import type { ReadAdultRemovalPreflightService } from '../../application/internal/read-adult-removal-preflight.service'
@@ -59,6 +60,7 @@ import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
+import { adultRemovalCaseRoutes } from './routes/adult-removal-case.routes'
 import { adultRemovalPreflightRoutes } from './routes/adult-removal-preflight.routes'
 import { ageQualificationRoutes, assuranceAdminRoutes } from './routes/assurance.routes'
 import { authRoutes } from './routes/auth.routes'
@@ -89,6 +91,7 @@ export interface HttpDeps {
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
+  adultRemovalCases?: AdultRemovalCaseService
   historyIdentityInspection?: InspectHistoryIdentitiesService
   guardianshipPolicies?: GuardianshipPolicyService
   assurance?: AssuranceService
@@ -295,6 +298,14 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.adultRemovalCases
+        ? adultRemovalCaseRoutes({
+            service: deps.adultRemovalCases,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
     .use(
       deps.adultRemovalPreflight
         ? adultRemovalPreflightRoutes({

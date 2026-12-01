@@ -9,6 +9,7 @@
     "./commerce": "./src/commerce/index.ts",
     "./identity": "./src/identity/index.ts",
     "./account-removal": "./src/account-removal/index.ts",
+    "./account-removal/case": "./src/account-removal/case.ts",
     "./family-identity": "./src/family-identity/index.ts",
     "./learning-identity": "./src/learning-identity/index.ts",
     "./profile-admission": "./src/profile-admission/index.ts",

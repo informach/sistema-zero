@@ -316,6 +316,13 @@
       "when": 1796087390649,
       "tag": "0044_chubby_tusk",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796138755386,
+      "tag": "0045_flashy_fabian_cortez",
+      "breakpoints": true
     }
   ]
 }

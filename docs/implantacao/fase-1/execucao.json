@@ -165,6 +165,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "auth_adult_removal_draft_cases_prepared",
+          "sql": "232pass/0fail/1188asserts; new14/89; concurrency RED23505→GREEN1/3",
+          "http": "139pass/0fail/556asserts including registration of all3private routes; positive actualSQL",
+          "core": "8pass/0fail/44asserts; new4/22",
+          "review": "Independent read-only initial and delta clean; official0045snapshot exactly1newtable/0existingchanged/lineageverified",
+          "guide": "docs/implantacao/fase-1/casos-remocao-adulta.md",
+          "scope": "Capture/read/cancel diagnostic drafts only. Actual current own regular superadmin <=2s/session expiry/finalguard with private mandatory token noBearer/noXauth/noStore and realDI. WritesRC sorted account/user locks then ownSID and nonce/case; complete scope oneSQL snapshot >200 without page concatenation; readsRRreadonly. FullactorUID+command nonce and historicalACK after absenttarget/cancel/TTL/newownSID, no renew/reopen/recreation. Payload720hours separatemetadata, internalboundedSKIPLOCKED retention noHTTP/cron; corruption503 and JSONnull/SQLnullpurge reason constraints. Migration0045official newtableonly. No user/profile/guardian/family/session/license mutation or operational removal. Prior fde59f23types46673751480 identity failed on2HTTPtest typing errors now fixed by Coreparse and explicitheaders, no casts; priorSQL46673751442/interfaces46673751268passed. GlobalCIe33446669436899failed4browserinstall jobs apt/network, no deploy/bypass. NewSHAneedsremotequalification. P102/021001/confirmation+executionV2/consumers/UX/cutover/journalgate remainopen; heldWIP/P104untouched."
+        },
+        {
           "kind": "auth_adult_removal_current_preflight_prepared",
           "sql": "218pass/0fail/1099asserts; new6/53 including201profiles→200+1 and real SQL timeout",
           "http": "138pass/0fail/543asserts including server registration; positive private endpoint uses actual SQL separately",

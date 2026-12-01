@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/auth
 
+## P1-02: casos de remoção adulta preparados (01/12/2026)
+
+adult-removal-case captura/cancela/lê drafts, não confirma/executa remoçãoV2.
+DI real/3rotas privadas/tokenconfig obrigatório/noBearer/xauth/no-store.
+Sessão própria regular superadmin atual/<=2s/finalguard. WritesRC com contas/
+usuários ordenados→SID→nonce/case; scope1SQLsnapshotintegral, readsRRreadonly.
+Não usar RRwrite: snapshot anterior à espera duplica INSERT em replayconcorrente
+(RED23505→GREEN1/3). Nonce autorUID+comando completo/ACKhistórico apósTTL,
+cancel/alvoausente/novaSIDprópria; sóautor cancela/hash/reason, não reabre.
+Payload720h separado metadados, maintenanceboundedSKIPLOCKED semrota/cron.
+Auth0045 somente tabela nova; JSONnull/motivoSQLnull rejeitados. Projeções
+compartilhadas preservam preflightv1. SQL232/1188(novos14/89), HTTP139/556,
+Core8/44/reviewindependente+deltalimpos. Guia casos-remocao-adulta.md.
+Corrigidos doisTSdo testeHTTPpreflight (JSONCoreparse/headersRecord); nova
+qualificação remota necessária. P102/021001/consumidores/UX/V2operacional/
+corte/gatejournal abertos; nenhuma mutação fora do ledger nemprodução.
+
+
 ## P1-02: inventário Auth da remoção adulta preparado (01/12/2026)
 
 adult-removal-preflight é fonte privada com DI real, token configurado obrigatório,

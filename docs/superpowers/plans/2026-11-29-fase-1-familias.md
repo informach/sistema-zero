@@ -166,6 +166,14 @@ export async function assertP101(sut: ProbeP101) {
 
 ### P1-02 · Família durável, responsáveis e admissão por fonte
 
+**Execução 01/12/2026:** caso durável adulto draft/cancel/read/retenção implementado
+e revisado: Auth0045 somente tabela nova, scope integral1SQL/writesRC+locks,
+readsRR/ownsuperadmin<=2s, noncecompleto/ACKsemrenovação/TTL720h/SKIPLOCKED.
+SQL232/1188(novos14/89), HTTP139/556, Core8/44; reviewindependente+deltalimpos.
+Guia [casos-remocao-adulta.md](../../implantacao/fase-1/casos-remocao-adulta.md).
+Não confirma nem executa remoção; P1-02 e021001 permanecem abertos. Qualificação
+remota nova obrigatória, inclusive correção dos doisTSdo testeHTTPpreflight.
+
 **Responsável:** Auth + Members + experiência de responsáveis. **Depende de:** `P1-01`
 
 **Cobertura:** R19 · R20 · R23 · R28 · R31 · R55 · R59 · R77 · R80 · R95; E01/E02; T01/T02/T03/T04/T27/T36.

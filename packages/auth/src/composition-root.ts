@@ -25,6 +25,7 @@ import { CreateImpersonationTokenService } from './application/impersonation/cre
 import { ExchangeImpersonationTokenService } from './application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from './application/impersonation/impersonation-session-validator'
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
+import { AdultRemovalCaseService } from './application/internal/adult-removal-case.service'
 import { InspectHistoryIdentitiesService } from './application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from './application/internal/read-adult-removal-preflight.service'
@@ -76,6 +77,7 @@ import {
 import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleAdultRemovalCaseRepository } from './infrastructure/persistence/drizzle/adult-removal-case.repository'
 import { DrizzleAdultRemovalPreflightRepository } from './infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAgeAssessmentRepository } from './infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from './infrastructure/persistence/drizzle/assurance-policy.repository'
@@ -509,6 +511,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     adultRemovalPreflight: new ReadAdultRemovalPreflightService(
       new DrizzleAdultRemovalPreflightRepository(db, () => new Date()),
+    ),
+    adultRemovalCases: new AdultRemovalCaseService(
+      new DrizzleAdultRemovalCaseRepository(db, () => new Date()),
     ),
     historyIdentityInspection: new InspectHistoryIdentitiesService(
       new DrizzleHistoryIdentityInspectionRepository(db, () => new Date()),

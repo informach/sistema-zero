@@ -3,8 +3,14 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import path from 'node:path'
 import {
   AdultRemovalPreflightRequestSchema,
+  AdultRemovalPreflightSchema,
   canonicalAdultRemovalPreflight,
 } from '@sistemazero/core/account-removal'
+import {
+  ADULT_REMOVAL_DRAFT_RETENTION_MS,
+  AdultRemovalCaseReceiptSchema,
+  CaptureAdultRemovalCaseRequestSchema,
+} from '@sistemazero/core/account-removal/case'
 import type {
   ConsentContext,
   ConsentPurpose,
@@ -50,6 +56,7 @@ import { GuardianService } from '../../src/application/guardians/guardian.servic
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
+import { AdultRemovalCaseService } from '../../src/application/internal/adult-removal-case.service'
 import { InspectHistoryIdentitiesService } from '../../src/application/internal/inspect-history-identities.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
@@ -72,10 +79,16 @@ import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/fami
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
 import { newParentKidsSession } from '../../src/domain/study-access/policy'
+import {
+  AdultRemovalCaseConflictError,
+  AdultRemovalCaseReviewRequiredError,
+  AdultRemovalCaseUnavailableError,
+} from '../../src/domain/user/adult-removal-case.errors'
 import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adult-removal-preflight.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleAdultRemovalCaseRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
 import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
@@ -96,6 +109,7 @@ import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
 import {
   accountDeletionPreparations,
+  adultRemovalCases,
   auditLogs,
   schema as authSchema,
   consentPolicies,
@@ -129,6 +143,7 @@ import { DrizzleUserRepository } from '../../src/infrastructure/persistence/driz
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
+import { adultRemovalCaseRoutes } from '../../src/interfaces/http/routes/adult-removal-case.routes'
 import { adultRemovalPreflightRoutes } from '../../src/interfaces/http/routes/adult-removal-preflight.routes'
 import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-policies.routes'
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
@@ -307,6 +322,595 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       repo: new DrizzleAdultRemovalPreflightRepository(current().db, () => now),
     }
   }
+  async function removalCaseFixture(accountId?: string) {
+    const targetId = accountId ?? (await household()).principalId,
+      inspector = await removalInspector(targetId),
+      account = (await inspector.repo.read(inspector.request)).facts.account
+    if (!account) throw new Error('Alvo real obrigatório na captura.')
+    return {
+      request: CaptureAdultRemovalCaseRequestSchema.parse({
+        actor: inspector.request.actor,
+        command: {
+          id: randomUUID(),
+          target: { kind: 'adult_account', accountId: targetId },
+          expectedAccountVersion: account.version,
+          expectedAccountCreatedAt: account.createdAt,
+          reason: 'Análise administrativa solicitada para esta identidade adulta.',
+        },
+      }),
+      repo: new DrizzleAdultRemovalCaseRepository(current().db, () => now),
+    }
+  }
+
+  test('caso adulto dá ACK para capturas idênticas concorrentes após espera real por lock', async () => {
+    const f = await removalCaseFixture(),
+      results = await Promise.allSettled([f.repo.capture(f.request), f.repo.capture(f.request)])
+    for (const result of results) if (result.status === 'rejected') throw result.reason
+    expect(results.every((result) => result.status === 'fulfilled')).toBe(true)
+    if (results[0]?.status !== 'fulfilled' || results[1]?.status !== 'fulfilled')
+      throw new Error('As duas capturas devem retornar recibo histórico.')
+    expect(results[0].value).toEqual(results[1].value)
+    expect(
+      await current()
+        .db.select()
+        .from(adultRemovalCases)
+        .where(eq(adultRemovalCases.id, f.request.command.id)),
+    ).toHaveLength(1)
+  })
+
+  test('caso adulto captura escopo integral, preserva conta/crianças/guarda e não vaza payload no recibo', async () => {
+    const home = await household(),
+      b = await companion(home.profileId, ['organize_activities']),
+      shared = await legacyProfile(home.principalId, home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, shared, now)
+    const inspector = await removalInspector(home.principalId),
+      before = await inspector.repo.read(inspector.request),
+      f = await removalCaseFixture(home.principalId),
+      receipt = await f.repo.capture(f.request),
+      after = await inspector.repo.read(inspector.request),
+      [stored] = await current()
+        .db.select()
+        .from(adultRemovalCases)
+        .where(eq(adultRemovalCases.id, receipt.id))
+    expect(after.facts).toEqual(before.facts)
+    expect(after.snapshotHash).toBe(before.snapshotHash)
+    expect(receipt).toMatchObject({
+      state: 'draft',
+      snapshotState: 'retained',
+      counts: {
+        profiles: 2,
+        guardianships: 2,
+        financialFamilies: 1,
+        memberships: 1,
+        adultInstitutionLinks: 0,
+      },
+    })
+    expect(stored?.scopeSnapshot?.facts.profiles.map((p) => p.profileId)).toEqual(
+      [home.profileId, shared].sort(),
+    )
+    expect(stored?.captureRecord.acceptance.actorId).toBe(f.request.actor.userId)
+    expect(stored?.captureRecord.acceptance.sessionSnapshotId).toBe(f.request.actor.sessionId)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, b.userId),
+            ),
+          )
+      )[0]?.state,
+    ).toBe('active')
+    for (const secret of [
+      f.request.actor.sessionId,
+      f.request.command.reason,
+      'scopeSnapshot',
+      'acceptance',
+      'Criança Teste',
+      'canonicalBody',
+    ])
+      expect(JSON.stringify(receipt)).not.toContain(secret)
+    expect(await f.repo.read({ actor: f.request.actor, caseId: receipt.id })).toEqual(receipt)
+  })
+
+  test('caso adulto inclui mais de200 perfis em uma captura e mantém precisão SQL de microssegundos', async () => {
+    const accountId = await newUser(),
+      ids = Array.from({ length: 201 }, () => randomUUID()).sort()
+    await current()
+      .db.insert(profiles)
+      .values(
+        ids.map(
+          (id) =>
+            ({
+              id,
+              accountUserId: accountId,
+              name: 'Inventário integral',
+              admissionState: 'ready',
+              birthDate: '2018-01-10',
+              createdAt: now,
+              updatedAt: now,
+            }) satisfies typeof profiles.$inferInsert,
+        ),
+      )
+    await current()
+      .sql`update auth.users set created_at='2026-11-28T12:00:00.123456Z'::timestamptz where id=${accountId}::uuid`
+    const f = await removalCaseFixture(accountId),
+      receipt = await f.repo.capture(f.request),
+      [stored] = await current()
+        .db.select()
+        .from(adultRemovalCases)
+        .where(eq(adultRemovalCases.id, receipt.id))
+    expect(receipt.counts.profiles).toBe(201)
+    expect(stored?.scopeSnapshot?.facts.profiles.map((p) => p.profileId)).toEqual(ids)
+    expect(stored?.scopeSnapshot?.facts.profiles.every((p) => p.custody === null)).toBe(true)
+    expect(stored?.scopeSnapshot?.facts.account.createdAt).toBe('2026-11-28T12:00:00.123456Z')
+    expect(
+      await rejectionOf(() =>
+        f.repo.capture({
+          ...f.request,
+          command: {
+            ...f.request.command,
+            id: randomUUID(),
+            expectedAccountCreatedAt: '2026-11-28T12:00:00.123455Z',
+          },
+        }),
+      ),
+    ).toBeInstanceOf(AdultRemovalCaseConflictError)
+  })
+
+  test('caso adulto vincula nonce ao comando completo e autor, sem alterar captura no conflito', async () => {
+    const f = await removalCaseFixture(),
+      first = await f.repo.capture(f.request),
+      other = await removalCaseFixture(f.request.command.target.accountId)
+    for (const input of [
+      {
+        ...f.request,
+        command: {
+          ...f.request.command,
+          reason: 'Outra justificativa administrativa para este pedido.',
+        },
+      },
+      {
+        ...f.request,
+        command: {
+          ...f.request.command,
+          expectedAccountVersion: f.request.command.expectedAccountVersion + 1,
+        },
+      },
+      {
+        ...f.request,
+        command: {
+          ...f.request.command,
+          target: { kind: 'adult_account' as const, accountId: await newUser() },
+        },
+      },
+      { ...f.request, actor: other.request.actor },
+    ])
+      expect(await rejectionOf(() => f.repo.capture(input))).toBeInstanceOf(
+        AdultRemovalCaseConflictError,
+      )
+    expect(await f.repo.capture(f.request)).toEqual(first)
+    const variants = await Promise.allSettled([
+      f.repo.capture({
+        ...f.request,
+        command: { ...f.request.command, id: other.request.command.id },
+      }),
+      f.repo.capture({
+        ...f.request,
+        command: {
+          ...f.request.command,
+          id: other.request.command.id,
+          reason: 'Motivo alternativo de revisão administrativa desta conta.',
+        },
+      }),
+    ])
+    expect(variants.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+    const rejected = variants.find((r) => r.status === 'rejected')
+    expect(
+      rejected?.status === 'rejected' && rejected.reason instanceof AdultRemovalCaseConflictError,
+    ).toBe(true)
+  })
+
+  test('caso adulto recusa self, alvo protegido, versão divergente e sessão/papel reais inválidos', async () => {
+    const f = await removalCaseFixture()
+    expect(
+      await rejectionOf(() =>
+        f.repo.capture({
+          ...f.request,
+          command: {
+            ...f.request.command,
+            expectedAccountVersion: f.request.command.expectedAccountVersion + 1,
+          },
+        }),
+      ),
+    ).toBeInstanceOf(AdultRemovalCaseConflictError)
+    for (const role of ['admin', 'superadmin'] as const) {
+      await current()
+        .db.update(users)
+        .set({ role })
+        .where(eq(users.id, f.request.command.target.accountId))
+      expect(await rejectionOf(() => f.repo.capture(f.request))).toBeInstanceOf(ForbiddenError)
+    }
+    await current()
+      .db.update(users)
+      .set({ role: 'customer' })
+      .where(eq(users.id, f.request.command.target.accountId))
+    expect(
+      await rejectionOf(() =>
+        f.repo.capture({
+          ...f.request,
+          command: {
+            ...f.request.command,
+            target: { kind: 'adult_account', accountId: f.request.actor.userId },
+          },
+        }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    for (const role of ['admin', 'staff', 'customer'] as const) {
+      await current().db.update(users).set({ role }).where(eq(users.id, f.request.actor.userId))
+      expect(await rejectionOf(() => f.repo.capture(f.request))).toBeInstanceOf(ForbiddenError)
+    }
+    await current()
+      .db.update(users)
+      .set({ role: 'superadmin' })
+      .where(eq(users.id, f.request.actor.userId))
+    expect(
+      await rejectionOf(() =>
+        f.repo.capture({ ...f.request, actor: { ...f.request.actor, sessionId: randomUUID() } }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, f.request.actor.sessionId))
+    expect(await rejectionOf(() => f.repo.capture(f.request))).toBeInstanceOf(ForbiddenError)
+    expect(
+      await current()
+        .db.select()
+        .from(adultRemovalCases)
+        .where(eq(adultRemovalCases.id, f.request.command.id)),
+    ).toHaveLength(0)
+  })
+
+  test('caso adulto cancela somente pelo autor e hash observado, repete comando igual sem reabrir', async () => {
+    const f = await removalCaseFixture(),
+      first = await f.repo.capture(f.request),
+      other = await removalCaseFixture(),
+      command = {
+        caseId: first.id,
+        expectedScopeHash: first.scopeHash,
+        reason: 'Análise encerrada sem executar remoção desta identidade.',
+      }
+    expect(
+      await rejectionOf(() => f.repo.cancel({ actor: other.request.actor, command })),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() =>
+        f.repo.cancel({
+          actor: f.request.actor,
+          command: { ...command, expectedScopeHash: '0'.repeat(64) },
+        }),
+      ),
+    ).toBeInstanceOf(AdultRemovalCaseConflictError)
+    const cancelled = await f.repo.cancel({ actor: f.request.actor, command })
+    expect(cancelled.state).toBe('cancelled')
+    expect(cancelled.captureHash).toBe(first.captureHash)
+    expect(await f.repo.cancel({ actor: f.request.actor, command })).toEqual(cancelled)
+    expect(
+      await rejectionOf(() =>
+        f.repo.cancel({
+          actor: f.request.actor,
+          command: { ...command, reason: 'Outro motivo suficiente para cancelar esta análise.' },
+        }),
+      ),
+    ).toBeInstanceOf(AdultRemovalCaseConflictError)
+    expect(await f.repo.capture(f.request)).toEqual(cancelled)
+  })
+
+  test('caso adulto mantém ACK após expiração e expurgo sem renovar payload, inclusive com nova sessão própria', async () => {
+    const f = await removalCaseFixture(),
+      first = await f.repo.capture(f.request)
+    let time = now.getTime() + ADULT_REMOVAL_DRAFT_RETENTION_MS - 1
+    const repo = new DrizzleAdultRemovalCaseRepository(current().db, () => new Date(time))
+    expect(await repo.purgeExpired({ operationId: randomUUID(), limit: 1 })).toEqual({ purged: 0 })
+    time++
+    const actor = { ...f.request.actor, sessionId: randomUUID() }
+    await current()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: actor.sessionId,
+        userId: actor.userId,
+        createdAt: new Date(time),
+        updatedAt: new Date(time),
+        expiresAt: new Date(time + 3600000),
+      })
+    const expired = await repo.capture({ ...f.request, actor })
+    expect(expired).toEqual({ ...first, snapshotState: 'expired' })
+    const sweep = await repo.purgeExpired({ operationId: randomUUID(), limit: 200 })
+    expect(sweep.purged).toBeGreaterThanOrEqual(1)
+    expect(sweep.purged).toBeLessThanOrEqual(200)
+    const purged = await repo.capture({ ...f.request, actor })
+    expect(purged).toEqual({ ...first, snapshotState: 'purged' })
+    expect(await repo.read({ actor, caseId: first.id })).toEqual(purged)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(adultRemovalCases)
+          .where(eq(adultRemovalCases.id, first.id))
+      )[0]?.scopeSnapshot,
+    ).toBeNull()
+    expect(await repo.purgeExpired({ operationId: randomUUID(), limit: 1 })).toEqual({ purged: 0 })
+    expect(
+      await repo.cancel({
+        actor,
+        command: {
+          caseId: first.id,
+          expectedScopeHash: first.scopeHash,
+          reason: 'Rascunho expirado encerrado após revisão administrativa.',
+        },
+      }),
+    ).toMatchObject({ state: 'cancelled', snapshotState: 'purged', captureHash: first.captureHash })
+  })
+
+  test('caso adulto replay não consulta nem recria alvo removido fisicamente no banco descartável', async () => {
+    const accountId = await newUser(),
+      f = await removalCaseFixture(accountId),
+      first = await f.repo.capture(f.request)
+    await current().db.delete(users).where(eq(users.id, accountId))
+    expect(await f.repo.capture(f.request)).toEqual(first)
+    expect(await current().db.select().from(users).where(eq(users.id, accountId))).toHaveLength(0)
+    expect(first.counts).toEqual({
+      profiles: 0,
+      guardianships: 0,
+      financialFamilies: 0,
+      memberships: 0,
+      adultInstitutionLinks: 0,
+    })
+  })
+
+  test('caso adulto reverte gravação quando a janela vence depois do INSERT', async () => {
+    const f = await removalCaseFixture()
+    let time = now.getTime()
+    const db = observedDatabase((query) => {
+        if (query.startsWith('insert into "auth"."adult_removal_cases"')) time += 2000
+      }),
+      expired = new DrizzleAdultRemovalCaseRepository(db, () => new Date(time))
+    expect(await rejectionOf(() => expired.capture(f.request))).toBeInstanceOf(
+      AdultRemovalCaseUnavailableError,
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(adultRemovalCases)
+        .where(eq(adultRemovalCases.id, f.request.command.id)),
+    ).toHaveLength(0)
+    expect((await f.repo.capture(f.request)).state).toBe('draft')
+  })
+
+  test('caso adulto detecta corrupção e SQL rejeita JSON null e expurgo com motivo ausente', async () => {
+    const f = await removalCaseFixture(),
+      first = await f.repo.capture(f.request),
+      id = first.id
+    expect(
+      await databaseError(
+        () =>
+          current()
+            .sql`update auth.adult_removal_cases set scope_snapshot='null'::jsonb where id=${id}::uuid`,
+      ),
+    ).toBe('23514')
+    expect(
+      await databaseError(
+        () =>
+          current()
+            .sql`update auth.adult_removal_cases set scope_snapshot=null,payload_purged_at=expires_at,payload_purge_operation_id=${randomUUID()}::uuid,payload_purge_reason=null where id=${id}::uuid`,
+      ),
+    ).toBe('23514')
+    await current()
+      .sql`update auth.adult_removal_cases set capture_record=jsonb_set(capture_record,'{counts,profiles}','999'::jsonb) where id=${id}::uuid`
+    expect(
+      await rejectionOf(() => f.repo.read({ actor: f.request.actor, caseId: id })),
+    ).toBeInstanceOf(AdultRemovalCaseUnavailableError)
+    expect(await rejectionOf(() => f.repo.capture(f.request))).toBeInstanceOf(
+      AdultRemovalCaseUnavailableError,
+    )
+  })
+
+  test('caso adulto HTTP privado grava/lê/cancela com sessão real e rejeita controles do navegador', async () => {
+    const f = await removalCaseFixture(),
+      createApp = (internalToken: string | undefined) =>
+        new Elysia()
+          .onError({ as: 'global' }, ({ code, error, set }) => {
+            const result = buildErrorResponse({
+              code,
+              error,
+              logger: createLogger({ level: 'error' }),
+            })
+            set.status = result.status
+            return result.body
+          })
+          .use(
+            adultRemovalCaseRoutes({ service: new AdultRemovalCaseService(f.repo), internalToken }),
+          ),
+      app = createApp('case-private'),
+      headers = { 'content-type': 'application/json', 'x-internal-token': 'case-private' },
+      send = (
+        action: string,
+        body: unknown,
+        additional: Record<string, string> = {},
+        target = app,
+      ) =>
+        target.handle(
+          new Request(`http://localhost/auth/internal/adult-removal-cases/${action}`, {
+            method: 'POST',
+            headers: { ...headers, ...additional },
+            body: JSON.stringify(body),
+          }),
+        )
+    const invalidHeaders: Record<string, string>[] = [
+      { authorization: 'Bearer browser' },
+      { 'x-auth-user-id': f.request.actor.userId },
+      { 'x-internal-token': 'wrong' },
+    ]
+    for (const additional of invalidHeaders)
+      expect((await send('capture', f.request, additional)).status).toBe(401)
+    expect((await send('capture', f.request, {}, createApp(undefined))).status).toBe(401)
+    expect((await send('capture', { ...f.request, allowDeleted: true })).status).toBe(400)
+    const captured = await send('capture', f.request)
+    expect(captured.status).toBe(200)
+    expect(captured.headers.get('cache-control')).toBe('private, no-store')
+    const receipt = AdultRemovalCaseReceiptSchema.parse(await captured.json())
+    expect((await send('read', { actor: f.request.actor, caseId: receipt.id })).status).toBe(200)
+    expect(
+      (
+        await send('cancel', {
+          actor: f.request.actor,
+          command: {
+            caseId: receipt.id,
+            expectedScopeHash: receipt.scopeHash,
+            reason: 'Encerramento administrativo sem remover nenhuma identidade.',
+          },
+        })
+      ).status,
+    ).toBe(200)
+    expect((await send('read', { actor: f.request.actor, caseId: randomUUID() })).status).toBe(404)
+  })
+
+  test('caso adulto recusa remoção legada, alvo inexistente e sessões especiais sem gravar', async () => {
+    const f = await removalCaseFixture(),
+      target = f.request.command.target.accountId
+    await current()
+      .db.insert(accountDeletionPreparations)
+      .values({ userId: target, profileIds: [] })
+    expect(await rejectionOf(() => f.repo.capture(f.request))).toBeInstanceOf(
+      AdultRemovalCaseReviewRequiredError,
+    )
+    await current()
+      .db.delete(accountDeletionPreparations)
+      .where(eq(accountDeletionPreparations.userId, target))
+    await current().db.insert(userDeletionReceipts).values({ userId: target, profileIds: [] })
+    expect(await rejectionOf(() => f.repo.capture(f.request))).toBeInstanceOf(
+      AdultRemovalCaseReviewRequiredError,
+    )
+    await current().db.delete(userDeletionReceipts).where(eq(userDeletionReceipts.userId, target))
+    expect(
+      await rejectionOf(() =>
+        f.repo.capture({
+          ...f.request,
+          command: {
+            ...f.request.command,
+            target: { kind: 'adult_account', accountId: randomUUID() },
+          },
+        }),
+      ),
+    ).toHaveProperty('code', 'USER_NOT_FOUND')
+    for (const change of [
+      { expiresAt: now },
+      { impersonatorUserId: randomUUID() },
+      {
+        kidsContext: {
+          kind: 'parent' as const,
+          sessionId: f.request.actor.sessionId,
+          authenticatedAt: Math.floor(now.getTime() / 1000),
+        },
+      },
+      {
+        desktopContext: {
+          app: 'marketing' as const,
+          deviceId: randomUUID(),
+          sessionId: randomUUID(),
+        },
+      },
+    ]) {
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({
+          expiresAt: new Date(now.getTime() + 3600000),
+          impersonatorUserId: null,
+          kidsContext: null,
+          desktopContext: null,
+          ...change,
+        })
+        .where(eq(refreshTokenFamilies.id, f.request.actor.sessionId))
+      expect(await rejectionOf(() => f.repo.capture(f.request))).toBeInstanceOf(ForbiddenError)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(adultRemovalCases)
+        .where(eq(adultRemovalCases.id, f.request.command.id)),
+    ).toHaveLength(0)
+  })
+
+  test('caso adulto trata timeout SQL real sem gravar e pode retomar após desbloqueio', async () => {
+    const f = await removalCaseFixture(),
+      entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      blocker = current().sql.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`adult-removal-case:${f.request.command.id}`},0))`
+        entered.resolve()
+        await release.promise
+      })
+    await entered.promise
+    let error: unknown
+    try {
+      error = await rejectionOf(() => f.repo.capture(f.request))
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    expect(error).toBeInstanceOf(AdultRemovalCaseUnavailableError)
+    expect(
+      await current()
+        .db.select()
+        .from(adultRemovalCases)
+        .where(eq(adultRemovalCases.id, f.request.command.id)),
+    ).toHaveLength(0)
+    expect((await f.repo.capture(f.request)).state).toBe('draft')
+  })
+
+  test('caso adulto retenção usa SKIP LOCKED e não retém payload depois da liberação', async () => {
+    const f = await removalCaseFixture(),
+      first = await f.repo.capture(f.request),
+      repo = new DrizzleAdultRemovalCaseRepository(
+        current().db,
+        () => new Date(now.getTime() + ADULT_REMOVAL_DRAFT_RETENTION_MS),
+      ),
+      entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      blocker = current().sql.begin(async (tx) => {
+        await tx`select id from auth.adult_removal_cases where id=${first.id}::uuid for update`
+        entered.resolve()
+        await release.promise
+      })
+    await entered.promise
+    try {
+      await repo.purgeExpired({ operationId: randomUUID(), limit: 200 })
+      expect(
+        (
+          await current()
+            .db.select()
+            .from(adultRemovalCases)
+            .where(eq(adultRemovalCases.id, first.id))
+        )[0]?.scopeSnapshot,
+      ).not.toBeNull()
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    expect(await repo.purgeExpired({ operationId: randomUUID(), limit: 1 })).toEqual({ purged: 1 })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(adultRemovalCases)
+          .where(eq(adultRemovalCases.id, first.id))
+      )[0]?.scopeSnapshot,
+    ).toBeNull()
+  })
+
   test('inventário V2 separa adulto, perfis preservados, guarda, financeiro e vínculos mesmo com UUID igual', async () => {
     const home = await household(),
       other = await household(),
@@ -588,12 +1192,15 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     )
     expect(ok.status).toBe(200)
     expect(ok.headers.get('cache-control')).toBe('private, no-store')
-    expect((await ok.json()).facts.account.accountId).toBe(home.principalId)
-    for (const additional of [
+    expect(AdultRemovalPreflightSchema.parse(await ok.json()).facts.account?.accountId).toBe(
+      home.principalId,
+    )
+    const rejectedHeaders: Record<string, string>[] = [
       { authorization: 'Bearer browser' },
       { 'x-auth-user-id': f.request.actor.userId },
       { 'x-internal-token': 'wrong' },
-    ]) {
+    ]
+    for (const additional of rejectedHeaders) {
       const rejected = await app.handle(
         new Request(path, {
           method: 'POST',

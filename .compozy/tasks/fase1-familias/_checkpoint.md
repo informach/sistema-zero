@@ -1,5 +1,24 @@
 # Checkpoint de execução — fase 1 inteira
 
+**P1-02 ativa: caso adulto draft/cancel/read/retenção implementado e revisado.**
+Core/account-removal/case +AuthDI/3rotas privadas/tokenconfig/noBearer/xauth,
+ownregularSupadmin real/lease<=2s. WritesRC+locks ordenados+scope1SQL; readsRR.
+REDconcorrência23505→GREEN1/3; captura integral201perfils/µs semteto200 nem
+páginasconcatenadas. NoncecompletoUID+comando/ACKapósalvoausente/TTL/cancel sem
+renovar/recriar; novaSIDprópria permitida. Sóautor cancela comscopehash/reason.
+PayloadTTL720h separado dos metadados; retentioninterna boundedSKIPLOCKED,
+semrota/cron; JSONnull/motivoSQLnullrejeitados. Auth0045geradaoficialmente,
+somente1tabelanova/0alterações antigas/lineageverificado. Nãooperauser/perfil/
+guarda/família/licença/sessão/purgaexterna/removalV2. ScopeORsópreservação.
+SQL232/1188(novos14/89), HTTP139/556, Core8/44; reviewindependente/delta limpos.
+Guia casos-remocao-adulta.md. CorrigidostiposdotesteHTTPpreflightfde59f23:
+JSONunknown→Coreparse/headersRecord, semcasts; run46673751480falhouidentidade,
+SQL46673751442/Interfaces46673751268verdes. NovoSHAprecisa CI próprio.
+Globale33446669436899falhou4jobs eminstallbrowser/apt/rede, semdeploy;
+nãobypass. P102/021001/consumidores/UX/confirmar+executarV2/corte/gatejournal
+abertos; WIPantigo/P104intactos. Seguir propósito confirmado V2 e consumidores.
+
+
 **P1-02 ativa: inventário Auth da remoção adulta preparado/revisado.**
 Core/account-removal e produtor Auth com DI real/token configurado obrigatório,
 noBearer/xAuth/noStore; próprio superadmin regular atual, RRreadonly/lease<=2s/

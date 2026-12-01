@@ -24,6 +24,7 @@ import { ChangeImpersonationModeService } from '../../src/application/impersonat
 import { CreateImpersonationTokenService } from '../../src/application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from '../../src/application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
+import { AdultRemovalCaseService } from '../../src/application/internal/adult-removal-case.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
@@ -57,6 +58,7 @@ import type { AccessIdentityRepository } from '../../src/domain/ports/access-ide
 import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/profile/conversation-delivery-lifecycle.errors'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
+import { AdultRemovalCaseUnavailableError } from '../../src/domain/user/adult-removal-case.errors'
 import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adult-removal-preflight.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import type { UserRole } from '../../src/domain/user/user.role'
@@ -94,6 +96,7 @@ function buildApp(
     staffRecipientDirectory?: ReadStaffRecipientDirectoryService
     conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
     adultRemovalPreflight?: ReadAdultRemovalPreflightService
+    adultRemovalCases?: AdultRemovalCaseService
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -285,6 +288,7 @@ function buildApp(
     staffRecipientDirectory: opts.staffRecipientDirectory,
     conversationDeliveryLifecycle: opts.conversationDeliveryLifecycle,
     adultRemovalPreflight: opts.adultRemovalPreflight,
+    adultRemovalCases: opts.adultRemovalCases,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
       publish: unexpectedAssuranceCall,
@@ -3979,6 +3983,56 @@ test('estado de destinatários para entregas está registrado no servidor e trad
   expect(calls).toBe(0)
   expect((await app.handle(post(path, body, headers))).status).toBe(503)
   expect(calls).toBe(1)
+})
+
+test('casos da remoção adulta estão registrados no servidor com token/schema antes da aplicação', async () => {
+  let calls = 0
+  const unavailable = async () => {
+      calls++
+      throw new AdultRemovalCaseUnavailableError()
+    },
+    service = new AdultRemovalCaseService({
+      capture: unavailable,
+      cancel: unavailable,
+      read: unavailable,
+    }),
+    { app } = buildApp({ adultRemovalCases: service }),
+    actor = { userId: randomUUID(), sessionId: randomUUID() },
+    capture = {
+      actor,
+      command: {
+        id: randomUUID(),
+        target: { kind: 'adult_account', accountId: randomUUID() },
+        expectedAccountVersion: 0,
+        expectedAccountCreatedAt: '2026-11-29T12:00:00.000000Z',
+        reason: 'Análise administrativa sem executar a remoção.',
+      },
+    },
+    cancel = {
+      actor,
+      command: {
+        caseId: capture.command.id,
+        expectedScopeHash: '0'.repeat(64),
+        reason: 'Cancelamento administrativo sem remover identidades.',
+      },
+    },
+    read = { actor, caseId: capture.command.id },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  for (const [action, body] of [
+    ['capture', capture],
+    ['cancel', cancel],
+    ['read', read],
+  ] as const) {
+    const path = `/auth/internal/adult-removal-cases/${action}`
+    expect((await app.handle(post(path, body))).status).toBe(401)
+    expect((await app.handle(post(path, { ...body, approvedPurpose: true }, headers))).status).toBe(
+      400,
+    )
+    const result = await app.handle(post(path, body, headers))
+    expect(result.status).toBe(503)
+    expect(result.headers.get('cache-control')).toBe('private, no-store')
+  }
+  expect(calls).toBe(3)
 })
 
 test('inventário da remoção adulta está registrado no servidor, privado e sem autorização de apagar', async () => {
