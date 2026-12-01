@@ -67,6 +67,7 @@ import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
+import { adultRemovalAdminRoutes } from './routes/adult-removal-admin.routes'
 import { adultRemovalCaseRoutes } from './routes/adult-removal-case.routes'
 import { adultRemovalOperationRoutes } from './routes/adult-removal-operation.routes'
 import { adultRemovalPreflightRoutes } from './routes/adult-removal-preflight.routes'
@@ -118,6 +119,7 @@ export interface HttpDeps {
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalCases?: AdultRemovalCaseService
   adultRemovalOperations?: AdultRemovalOperationService
+  adultRemovalFinalizations?: Parameters<typeof adultRemovalAdminRoutes>[0]['finalizations']
   adultRemovalPurpose?: ReadAdultRemovalPurposeService
   historyIdentityInspection?: InspectHistoryIdentitiesService
   guardianshipPolicies?: GuardianshipPolicyService
@@ -312,6 +314,21 @@ export function createServer(deps: HttpDeps) {
     app.use(
       adultRemovalOperationRoutes({
         service: deps.adultRemovalOperations,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (
+    deps.adultRemovalOperations &&
+    deps.adultRemovalCases &&
+    deps.adultRemovalPreflight &&
+    deps.adultRemovalFinalizations
+  )
+    app.use(
+      adultRemovalAdminRoutes({
+        preflight: deps.adultRemovalPreflight,
+        cases: deps.adultRemovalCases,
+        operations: deps.adultRemovalOperations,
+        finalizations: deps.adultRemovalFinalizations,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

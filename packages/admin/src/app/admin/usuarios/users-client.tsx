@@ -51,6 +51,7 @@ import {
   USER_STATUSES,
   type UserView,
 } from '@/lib/types'
+import { AdultRemovalDialog } from './adult-removal-dialog'
 import { type RowActionItem, RowActionsMenu } from './row-actions-menu'
 
 const LIMIT = 20
@@ -171,6 +172,11 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
   // Exclusão com dupla confirmação (digitar o e-mail).
   const [deletingUser, setDeletingUser] = useState<UserView | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState('')
+  const [adultRemoval, setAdultRemoval] = useState<{
+    id: string
+    name: string
+    email: string
+  } | null>(null)
 
   function askDelete(u: UserView) {
     setDeleteConfirm('')
@@ -184,6 +190,16 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
       setDeletingUser(null)
       await load()
     } catch (err) {
+      // Conta com família, guarda ou vínculo: a exclusão comum é recusada e segue pela V2.
+      if ((err as ApiError).code === 'ACCOUNT_REMOVAL_REQUIRED') {
+        setAdultRemoval({
+          id: deletingUser.id,
+          name: fullName(deletingUser),
+          email: deletingUser.email,
+        })
+        setDeletingUser(null)
+        return
+      }
       // Mantém o modal aberto p/ nova tentativa idempotente. A preparação pode já
       // ter bloqueado a conta e alguma purga pode ter concluído, mas nenhum passo
       // volta a liberar escrita nem impede o retry seguro.
@@ -535,6 +551,14 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
   return (
     <div className="space-y-6">
       {confirmDialog}
+      <AdultRemovalDialog
+        key={adultRemoval?.id ?? 'fechado'}
+        account={adultRemoval}
+        onClose={() => {
+          setAdultRemoval(null)
+          void load()
+        }}
+      />
       <ConfirmDialog
         open={deletingUser !== null}
         onClose={() => setDeletingUser(null)}

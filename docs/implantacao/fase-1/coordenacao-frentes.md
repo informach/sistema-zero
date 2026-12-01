@@ -248,6 +248,19 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
     O worker (`AdultRemovalWorker`, 60 s) só sobe com `HUB_BASE_URL`, `HUB_INTERNAL_TOKEN` e
     `MEMBERS_INTERNAL_TOKEN` no Auth; `HUB_*` são opcionais novos, ainda não criados no Railway.
     Par fora do ar deixa a operação pendente (nunca finaliza sem os dois recibos).
+  - A6, painel: rotas Auth `/auth/admin/adult-removal/{preflight,cases,cases/:id,cases/:id/cancel,
+    operations,operations/:id}` (ator = `x-auth-user-id` + sessão regular injetada pelo Gateway;
+    corpos estritos) e as seis rotas do Gateway só para superadmin, escritas auditadas. No Admin,
+    a exclusão comum que recebe `ACCOUNT_REMOVAL_REQUIRED` abre o diálogo da remoção V2 (análise,
+    motivo, confirmação e acompanhamento); o BFF tira a conta do caminho, nunca do corpo.
+  - **Roteiro do staging para a coordenação (A6):** (1) confirmar o SHA implantado do Auth, do
+    Members, do Hub e do Gateway e as migrations Auth `0048`, Members `0202` e Hub `0030`; (2) criar
+    no painel do Railway `AUTH_BASE_URL`/`AUTH_INTERNAL_TOKEN` no Hub e `HUB_BASE_URL`/
+    `HUB_INTERNAL_TOKEN` no Auth (o token do Hub = `INTERNAL_API_TOKEN` do Hub) e só então incluí-las
+    em `.railway/variables.ts`; (3) com uma conta de teste A (principal) e B (responsável convidado)
+    de uma criança, remover A pelo Admin e conferir: criança e estudo com B, família em
+    `recovery_pending`, recibos nas três tabelas e o login de A apagado; (4) apagar os dados de
+    teste conforme a regra de limpeza de QA do Admin.
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

@@ -66,3 +66,45 @@ test('autoridade familiar do comércio: só o funnel, por HMAC, nunca JWT nem cr
     ),
   ).toBe(false)
 })
+
+test('remoção adulta V2 no painel: só superadmin por JWT, escritas auditadas, nunca Kids', () => {
+  const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
+  const id = '33333333-3333-4333-8333-333333333333'
+  const userId = '22222222-2222-4222-8222-222222222222'
+  for (const [method, path, routeId, audited] of [
+    ['POST', '/auth/admin/adult-removal/preflight', 'auth-admin-adult-removal-preflight', true],
+    ['POST', '/auth/admin/adult-removal/cases', 'auth-admin-adult-removal-case-capture', true],
+    ['GET', `/auth/admin/adult-removal/cases/${id}`, 'auth-admin-adult-removal-case-read', false],
+    [
+      'POST',
+      `/auth/admin/adult-removal/cases/${id}/cancel`,
+      'auth-admin-adult-removal-case-cancel',
+      true,
+    ],
+    ['POST', '/auth/admin/adult-removal/operations', 'auth-admin-adult-removal-confirm', true],
+    [
+      'GET',
+      `/auth/admin/adult-removal/operations/${id}`,
+      'auth-admin-adult-removal-operation-read',
+      false,
+    ],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route?.id).toBe(routeId)
+    expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+    expect(route?.authorize).toMatchObject({ roles: ['superadmin'], statuses: ['active'] })
+    expect(Boolean(route?.audit)).toBe(audited)
+    expect(
+      kidsMayAccess(
+        { kind: 'parent', sessionId: userId, authenticatedAt: 1 },
+        path,
+        method,
+        userId,
+      ),
+    ).toBe(false)
+  }
+  // O protocolo interno (sem sessão de navegador) segue fora da borda.
+  expect(
+    registry.resolve('POST', '/auth/internal/adult-removal-operations/confirm', 'v1'),
+  ).toBeUndefined()
+})

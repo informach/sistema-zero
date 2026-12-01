@@ -10,7 +10,10 @@ import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-rout
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
-import { familyIdentityGatewayRoutes } from './src/infrastructure/config/family-identity-routes'
+import {
+  adultRemovalAdminGatewayRoutes,
+  familyIdentityGatewayRoutes,
+} from './src/infrastructure/config/family-identity-routes'
 import { familyOrderGatewayRoutes } from './src/infrastructure/config/family-order-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
@@ -1480,6 +1483,7 @@ const config: GatewayConfigInput = {
     // e aplica o ownership. Path literal `/auth/profiles` (2 segmentos) não colide
     // com `/auth/admin/*`. PR2 fará o auth recusar a gestão em sessão DE PERFIL.
     ...familyIdentityGatewayRoutes(authInternalTransforms),
+    ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',
       methods: ['GET'],

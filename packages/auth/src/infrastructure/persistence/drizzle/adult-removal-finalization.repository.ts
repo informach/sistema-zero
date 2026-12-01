@@ -52,6 +52,14 @@ export class DrizzleAdultRemovalFinalizationRepository {
     private readonly db: Database,
     private readonly clock: () => Date,
   ) {}
+  /** Recibo da finalização, ou `null` enquanto a operação está pendente. */
+  async read(operationId: string): Promise<AdultRemovalFinalizationReceipt | null> {
+    const [row] = await this.db
+      .select()
+      .from(finalizations)
+      .where(eq(finalizations.operationId, operationId))
+    return row ? receiptOf(row) : null
+  }
   /** Operações confirmadas ainda sem finalização, das mais antigas para as mais novas. */
   async listPending(limit: number) {
     const rows = await this.db
