@@ -1002,7 +1002,10 @@ export function buildApp(
         }),
       manageEntitlement:
         opts.manageEntitlement ??
-        new ManageEntitlementService(new FakeEntitlementAdminUnitOfWork(entitlements, clock)),
+        new ManageEntitlementService(
+          new FakeEntitlementAdminUnitOfWork(entitlements, clock),
+          entitlements,
+        ),
       teacherThreads,
       challengeAdmin: new ChallengeAdminService(challengeConfig, clock),
       revokeCertificate: new RevokeCertificateService(certificates, clock),

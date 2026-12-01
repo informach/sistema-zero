@@ -31,7 +31,10 @@ export interface ManageEntitlementCommand {
  * persiste com concorrência otimista (`version`). Re-lê p/ devolver a versão atual.
  */
 export class ManageEntitlementService {
-  constructor(private readonly unitOfWork: EntitlementAdminUnitOfWork) {}
+  constructor(
+    private readonly unitOfWork: EntitlementAdminUnitOfWork,
+    private readonly access: Pick<EntitlementRepository, 'readAccessByIds'>,
+  ) {}
 
   async execute(cmd: ManageEntitlementCommand): Promise<AdminEntitlementView> {
     const input = {
@@ -43,14 +46,18 @@ export class ManageEntitlementService {
     )
     // Invalidate only after the transaction has committed.
     if (input.action !== 'extend') invalidateToolOwnership(result.userId)
-    return result
+    // Resolve the response after commit: a read failure must never undo an accepted revoke.
+    const models = await this.access.readAccessByIds(result.userId, [result.id], result.now)
+    const model = models.get(result.id)
+    if (!model) throw new EntitlementNotFoundError()
+    return toAdminEntitlementView(model)
   }
 
   private async apply(
     cmd: ManageEntitlementCommand,
     repository: EntitlementRepository,
     now: Date,
-  ): Promise<AdminEntitlementView> {
+  ): Promise<{ id: string; userId: string; now: Date }> {
     const entitlement = await repository.findById(cmd.id)
     if (!entitlement) throw new EntitlementNotFoundError()
     if (!Number.isFinite(now.getTime()))
@@ -90,7 +97,6 @@ export class ManageEntitlementService {
 
     const ok = await repository.update(entitlement)
     if (!ok) throw new EntitlementConflictError('Conflito de concorrência ao atualizar a matrícula')
-    const fresh = await repository.findById(cmd.id)
-    return toAdminEntitlementView(fresh ?? entitlement)
+    return { id: entitlement.id, userId: entitlement.userId, now: new Date(now.getTime()) }
   }
 }

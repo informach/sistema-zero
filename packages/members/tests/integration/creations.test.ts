@@ -1201,6 +1201,7 @@ describe('criações guardadas na conta — HTTP', () => {
     )
     await new ManageEntitlementService(
       new FakeEntitlementAdminUnitOfWork(again.entitlements, () => new Date()),
+      again.entitlements,
     ).execute({
       id: seeded.id,
       action: 'revoke',

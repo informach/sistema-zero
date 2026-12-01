@@ -80,3 +80,22 @@ A conferência visual usou a célula JSX extraída do componente atual, os compo
 Recibos: `.cache/mp13-admin-read-closing-targeted.log`, `.cache/mp13-admin-read-wired-http-sql.log`, `.cache/mp13-admin-read-wired-members-types.log`, `.cache/mp13-admin-read-wired-test-types.log` e `.cache/mp13-admin-read-admin-types.log`. A regressão ampla do checkpoint `88837e55f` passou no checkout fixado enquanto este lote era implementado: 3.056 testes, 861 ignorados sem SQL, 27.318 verificações, zero falhas, 101,89 s.
 
 O mapper ainda aceita os agregados dos DTOs de confirmação de escrita existentes; esses chamadores continuam no item 4. Também faltam a união futura dos cards em lote, SQL direto/contagens/lembretes, recuperação histórica e consumidor financeiro. Nenhuma dessas pendências foi marcada como concluída. A revisão e integração dos sete commits da MP-29 iniciaram em branch isolada; a autoria Python da MP-30 pode seguir na outra sessão, sem SDK provisório nem aceite antes de suas dependências.
+
+
+## Confirmações de gravação com acesso comprovado (01/12/2026)
+
+As respostas do grant manual e da gestão de matrícula agora passam pelo mesmo modelo de leitura comprovada usado no detalhe administrativo. O mapper deixou de aceitar agregados persistidos e não tem fallback positivo baseado no status físico. Origem, versão e datas do registro continuam separados da janela efetiva.
+
+O grant lê a prova depois do commit e captura um horário novo, após as chamadas ao catálogo e a gravação atômica. A gestão administrativa devolve a identidade persistida da transação e consulta o modelo fora dela: uma indisponibilidade da leitura não desfaz uma revogação aceita. A invalidação dos caches de corte ocorre antes dessa leitura. O repositório de consulta usa a conexão de aplicação, sem escapar com um adaptador ligado a uma transação encerrada.
+
+Evidências locais:
+
+- Os três testes novos falharam no código anterior e passaram depois: estado em revisão apesar do registro ativo, janela comprovada separada do recibo e falha de leitura posterior a revogação confirmada.
+- Seleção de aplicação/HTTP: 107 testes, 801 asserções, sem falha.
+- SQL consolidado: 161 testes em cinco arquivos, 1.303 asserções, sem falha. A repetição específica com os campos da confirmação HTTP passou nos 16 casos nativos, 114 asserções.
+- Regressão completa de Members: 3.059 testes passaram, 861 cenários de banco foram pulados fora do runner protegido, sem falha, 27.326 asserções. Os cenários SQL acima rodaram explicitamente com o runner protegido e banco descartável.
+- Tipos completos de Members e do grafo de testes Multiplayer passaram. A última conferência incremental dos testes acompanha as asserções HTTP adicionais.
+
+A rodada SQL conjunta encontrou uma inconsistência da fixture de expiração natural: ela adiantava somente o relógio da aplicação para 2027 e tentava vencer também compras reais ainda vigentes no relógio do banco. O guard recusou corretamente. O teste agora usa um prazo realmente passado e o horário atual, confirma a expiração física e conserva a ausência de ação administrativa fabricada. Nenhum guard ou prazo produtivo foi afrouxado.
+
+Este checkpoint não conclui o item 4: a união futura dos cards em lote continua pendente. SQL direto, recuperação histórica, ativação do consumidor financeiro e o aceite integrado continuam nos itens seguintes.

@@ -1345,6 +1345,7 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   const manageEntitlement = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(db, clock),
+    new DrizzleEntitlementRepository(db),
   )
   // Exclusão de usuário (painel): purga TODOS os dados do aluno em transação.
   const userDataPurgeRepository = new DrizzleUserDataPurgeRepository(db)

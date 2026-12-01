@@ -97,6 +97,7 @@ async function fixture(expiresAt: Date | null = new Date('2027-05-01T00:00:00.00
   await repository.save(item)
   const service = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, clock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   return { item, actorId, repository, service }
 }
@@ -115,6 +116,7 @@ test('actual SQL admin history yields bounded manual windows and preserves the r
   let operationTime = clock()
   const service = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, () => operationTime),
+    new DrizzleEntitlementRepository(connection.db),
   )
   await service.execute({
     id: f.item.id,
@@ -290,10 +292,12 @@ test('explicit no-op revoke is retained as admin intent while natural expiry cre
   const actions = await rig.db
     .sql`select previous_version,resulting_version,resulting_status from members.entitlement_admin_actions where entitlement_id=${f.item.id} order by resulting_version`
   expect(actions.map((action) => action.resulting_version)).toEqual([1, 2])
-  const natural = await fixture()
-  expect(
-    await natural.repository.expireLapsed(new Date('2027-06-01T00:00:00.000Z'), 100),
-  ).toBeGreaterThan(0)
+  // The SQL writer fence uses the database's real clock. Advancing only the application
+  // clock into 2027 would also sweep unrelated, still-paid financial receipts from this rig.
+  const sweepAt = new Date()
+  const natural = await fixture(new Date(sweepAt.getTime() - 1000))
+  expect(await natural.repository.expireLapsed(sweepAt, 100)).toBeGreaterThan(0)
+  expect((await natural.repository.findById(natural.item.id))?.status).toBe('expired')
   expect(
     await rig.db
       .sql`select id from members.entitlement_admin_actions where entitlement_id=${natural.item.id}`,
@@ -412,6 +416,7 @@ test('concurrent admin changes serialize in two SQL connections and retain both 
   const f = await fixture()
   const second = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(other.db, clock),
+    new DrizzleEntitlementRepository(other.db),
   )
   await Promise.all([
     f.service.execute({
@@ -490,6 +495,7 @@ test('a backwards server clock cannot backdate new administrative authority', as
   const oldClock = () => new Date('2026-11-29T12:00:00.000Z')
   const oldService = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, oldClock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   const error = await rejected(
     oldService.execute({

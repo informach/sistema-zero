@@ -540,7 +540,7 @@ export class GrantManualEntitlementService {
     origin: IndependentEntitlementGrantOrigin,
   ): Promise<GrantManualResult> {
     for (let attempt = 0; attempt < MANUAL_SAVE_MAX_ATTEMPTS; attempt++) {
-      const views: AdminEntitlementView[] = []
+      const ids: string[] = []
       const pending: EntitlementAggregate[] = []
 
       for (const grant of grants) {
@@ -548,7 +548,7 @@ export class GrantManualEntitlementService {
         const existing = await this.deps.entitlements.findByIdempotencyKey(idempotencyKey)
         if (existing) {
           if (existing.isActiveAt(grant.now)) {
-            views.push(toAdminEntitlementView(existing))
+            ids.push(existing.id)
             continue
           }
           throwManualConflict()
@@ -556,12 +556,23 @@ export class GrantManualEntitlementService {
 
         const entitlement = buildManualEntitlement(grant, idempotencyKey, this.deps.newId())
         pending.push(entitlement)
-        views.push(toAdminEntitlementView(entitlement))
+        ids.push(entitlement.id)
       }
 
       const outcome = await this.deps.grantWriter.commit({ accountId, items: pending, origin })
       if (outcome === 'duplicate-delivery') return { granted: [], deduped: true }
-      if (outcome === 'committed') return { granted: views }
+      if (outcome === 'committed') {
+        // Catalog lookup and the write may take time. Evaluate only after the original,
+        // proof windows and delivery marker have committed, using a fresh read clock.
+        const now = new Date(this.deps.clock().getTime())
+        const access = await this.deps.entitlements.readAccessByIds(accountId, ids, now)
+        return {
+          granted: ids.flatMap((id) => {
+            const model = access.get(id)
+            return model ? [toAdminEntitlementView(model)] : []
+          }),
+        }
+      }
 
       // Corrida com outro grant manual: nenhum item do lote ficou persistido
       // (`commit` é transacional), então recarrega e tenta classificar de novo

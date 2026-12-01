@@ -1065,6 +1065,7 @@ test('a real finite Admin grant still authorizes after financial proof expiry wi
   })
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
     `payment:${f.source.id}:${f.fulfillment.items[0]?.productId}`,
@@ -1093,6 +1094,7 @@ test('an actual Admin revoke immediately updates financial execution without ano
     .sql`select source_version,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   for (const item of f.fulfillment.items) {
     const entitlement = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
@@ -1194,6 +1196,7 @@ test('an old audited writer cannot commit without reconciliation; the current Ad
   ).toEqual(before)
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   for (const item of f.fulfillment.items) {
     const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
@@ -1213,6 +1216,7 @@ test('an old audited writer cannot silently replace a manual restoration; the cu
   })
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   const ids: string[] = []
   for (const item of f.fulfillment.items) {
@@ -1253,6 +1257,7 @@ test('an outdated Admin dependency cannot create hosting uncertainty when origin
   })
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   for (const item of f.fulfillment.items) {
     const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
@@ -1280,6 +1285,7 @@ test('an Admin restoration immediately publishes its own finite authority while 
   })
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   const ids: string[] = []
   for (const item of f.fulfillment.items) {
@@ -1339,6 +1345,7 @@ test('Admin hosting reaction rolls back entitlement, audit, source heads and epo
     create trigger test_reject_admin_policy before insert on members.hosting_outbox for each row execute function members.test_reject_admin_policy();`)
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   try {
     await rig.db.sql`insert into members.test_admin_policy_failures values (${binding.profileId})`
@@ -1707,6 +1714,7 @@ test('actual financial normalization preserves the explicit false benefit and re
     const until = new Date(f.clock().getTime() + 3_600_000)
     await new ManageEntitlementService(
       new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+      new DrizzleEntitlementRepository(connection.db),
     ).execute({ id: actual.id, actorId: randomUUID(), action: 'extend', expiresAt: until })
     const [projected] = await rig.db
       .sql`select h.admin_version,l.status as licensed,m.status as manual,m.interval_count as manual_count,
@@ -1758,6 +1766,7 @@ test('real Admin revocation and shorter restoration produce separate manual auth
   let adminTime = new Date(cut)
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, () => adminTime),
+    new DrizzleEntitlementRepository(connection.db),
   )
   const actorId = randomUUID()
   await admin.execute({ id: item.id, actorId, action: 'revoke' })
@@ -1854,6 +1863,7 @@ test('a status-only reactivation cannot clear an unexplained administrative hist
   const requested = new Date(f.clock().getTime() + 6 * 3600000),
     admin = new ManageEntitlementService(
       new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+      new DrizzleEntitlementRepository(connection.db),
     )
   for (const item of f.fulfillment.items) {
     const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
@@ -2432,6 +2442,7 @@ test('actual admin authority can update a fenced source, but an unsigned marker 
   if (!item) throw new Error('Controlled entitlement missing')
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+    new DrizzleEntitlementRepository(connection.db),
   )
   await admin.execute({
     id: item.id,

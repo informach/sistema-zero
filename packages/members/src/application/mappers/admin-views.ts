@@ -1,6 +1,5 @@
 import type { CertificateRecord } from '../../domain/certificate/certificate'
-import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
-import { EntitlementReadModel } from '../../domain/entitlement/entitlement-read-model'
+import type { EntitlementReadModel } from '../../domain/entitlement/entitlement-read-model'
 import type { MemberCourseRating } from '../../domain/ports/course-rating-repository.port'
 import type { MemberSummary } from '../../domain/ports/entitlement-repository.port'
 
@@ -48,25 +47,18 @@ export interface AdminEntitlementView {
   accessEvaluatedAt?: string
 }
 
-export function toAdminEntitlementView(
-  e: EntitlementAggregate | EntitlementReadModel,
-  now: Date = new Date(),
-): AdminEntitlementView {
+export function toAdminEntitlementView(e: EntitlementReadModel): AdminEntitlementView {
   const s = e.toSnapshot(),
-    resolution = e instanceof EntitlementReadModel ? e.resolution : null
+    resolution = e.resolution
   return {
     id: s.id,
     userId: s.userId,
     version: s.version,
     status: s.status,
-    activeNow: resolution ? resolution.status === 'active' : e.isActiveAt(now),
-    ...(resolution
-      ? {
-          accessStatus: resolution.status,
-          accessWindow: resolution.status === 'active' ? resolution.window : null,
-          accessEvaluatedAt: resolution.evaluatedAt,
-        }
-      : {}),
+    activeNow: resolution.status === 'active',
+    accessStatus: resolution.status,
+    accessWindow: resolution.status === 'active' ? resolution.window : null,
+    accessEvaluatedAt: resolution.evaluatedAt,
     accessType: s.accessType,
     productId: s.productId,
     productKind: s.productKind,

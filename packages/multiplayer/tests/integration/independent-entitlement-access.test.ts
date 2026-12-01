@@ -139,6 +139,15 @@ test('two actual HTTP executors serialize one original and never overwrite the w
   for (const attempt of attempts) {
     if (attempt.status === 'rejected') throw attempt.reason
     expect(attempt.value.status).toBe(201)
+    const response = await attempt.value.json()
+    expect(response.granted[0]).toMatchObject({
+      userId: ownerId,
+      status: 'active',
+      activeNow: true,
+      accessStatus: 'active',
+      accessWindow: { startsAt: '2026-11-01T12:00:00.000Z', endsAt: null },
+      accessEvaluatedAt: '2026-11-01T12:00:00.000Z',
+    })
   }
   const before = await rig.db
     .sql`select record_hash,record from members.independent_entitlement_grants where account_id=${ownerId}`
@@ -470,8 +479,18 @@ test('real native Admin revocation and restoration preserve a gap and only the r
   let at = new Date('2026-11-05T12:00:00.000Z')
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(members.db, () => new Date(at)),
+    new DrizzleEntitlementRepository(members.db),
   )
-  await admin.execute({ id: f.item.id, actorId: f.origin.actorId, action: 'revoke' })
+  const revokedView = await admin.execute({
+    id: f.item.id,
+    actorId: f.origin.actorId,
+    action: 'revoke',
+  })
+  expect(revokedView).toMatchObject({
+    activeNow: false,
+    accessStatus: 'inactive',
+    accessWindow: null,
+  })
   expect(await reader.resolveCourse('native-course', at)).toEqual({
     status: 'inactive',
     reason: 'outside-current-window',
@@ -733,6 +752,7 @@ test('real course HTTP consumes native read proofs, keeps writer aggregates sepa
   let at = new Date('2026-11-05T12:00:00.000Z')
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(members.db, () => at),
+    new DrizzleEntitlementRepository(members.db),
   )
   await admin.execute({ id: f.item.id, actorId: f.origin.actorId, action: 'revoke' })
   http.clockRef.now = new Date('2026-11-07T12:00:00.000Z')

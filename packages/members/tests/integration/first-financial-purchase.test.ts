@@ -723,6 +723,7 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         actorId = crypto.randomUUID(),
         admin = new ManageEntitlementService(
           new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+          new DrizzleEntitlementRepository(members.db),
         )
       await admin.execute({ id: visitor.id, actorId, action: 'revoke' })
       const revoked = await projectedVisitor(f)
@@ -749,6 +750,7 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         actorId = crypto.randomUUID(),
         admin = new ManageEntitlementService(
           new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+          new DrizzleEntitlementRepository(members.db),
         )
       await admin.execute({ id: visitor.id, actorId, action: 'revoke' })
       await admin.execute({

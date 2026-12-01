@@ -426,6 +426,7 @@ test.each([
       if (!row) throw new Error('Expected actual entitlement')
       const admin = new ManageEntitlementService(
         new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+        new DrizzleEntitlementRepository(members.db),
       )
       await admin.execute({ id: row.id, actorId: randomUUID(), action: 'revoke' })
       await admin.execute({ id: row.id, actorId: randomUUID(), action: 'extend', expiresAt: until })
@@ -570,6 +571,7 @@ test.each(nativeRefundMatrix)(
         if (!row) throw new Error('Expected real purchased entitlement')
         const admin = new ManageEntitlementService(
           new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+          new DrizzleEntitlementRepository(members.db),
         )
         await admin.execute({ id: row.id, actorId: randomUUID(), action: 'revoke' })
         await admin.execute({
@@ -712,6 +714,7 @@ test('an independently audited restoration survives a provider review with its o
   if (!row) throw new Error('Expected actual entitlement')
   const admin = new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+    new DrizzleEntitlementRepository(members.db),
   )
   await admin.execute({ id: row.id, actorId: randomUUID(), action: 'revoke' })
   const until = new Date(Date.now() + 3600_000)
@@ -864,6 +867,7 @@ test.each(
   if (!before?.entitlement_id) throw new Error('Historical course projection missing')
   await new ManageEntitlementService(
     new DrizzleEntitlementAdminUnitOfWork(members.db, f.clock),
+    new DrizzleEntitlementRepository(members.db),
   ).execute({
     id: String(before.entitlement_id),
     actorId: randomUUID(),
@@ -1044,7 +1048,10 @@ test.each([
             await barrier
             return scope.normalizeRights()
           })
-        : new ManageEntitlementService(pausedAdmin).execute(command)
+        : new ManageEntitlementService(
+            pausedAdmin,
+            new DrizzleEntitlementRepository(members.db),
+          ).execute(command)
     work.push(first)
     await Promise.race([
       held,
@@ -1054,7 +1061,10 @@ test.each([
     ])
     const competing =
       order === 'financial-first'
-        ? new ManageEntitlementService(realAdmin).execute(command)
+        ? new ManageEntitlementService(
+            realAdmin,
+            new DrizzleEntitlementRepository(members.db),
+          ).execute(command)
         : f.unit.run(input, (scope) => scope.normalizeRights())
     work.push(competing)
     release()

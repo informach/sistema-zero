@@ -123,7 +123,7 @@ export class GetMemberDetailService {
     )
     const entitlementViews = ents.flatMap((item) => {
       const proof = proofs.get(item.id)
-      return proof ? [toAdminEntitlementView(proof, now)] : []
+      return proof ? [toAdminEntitlementView(proof)] : []
     })
     const accountProgress = progressFor(userId)
 
