@@ -1,0 +1,22 @@
+[
+  {
+    "scene": "layers",
+    "part": "prediction",
+    "first": true
+  },
+  {
+    "scene": "cleanup",
+    "part": "prediction",
+    "first": false
+  },
+  {
+    "scene": "variable",
+    "part": "prediction",
+    "first": true
+  },
+  {
+    "scene": "timed-shield",
+    "part": "explain",
+    "first": true
+  }
+]
