@@ -35,10 +35,12 @@ import {
 import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/family-admission.repository'
 import { DrizzleFamilyAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/family-authority.repository'
+import { DrizzleFamilyCommerceAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/family-commerce-authority.repository'
 import { DrizzleFamilyProfileCreationRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
+import { DrizzleLegacyFamilyBridgeRepository } from '../../src/infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleProfileAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/profile-admission.repository'
 import { DrizzleProfileCreationTermsRepository } from '../../src/infrastructure/persistence/drizzle/profile-creation-terms.repository'
 import {
@@ -1894,6 +1896,86 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         .where(eq(familyAccounts.id, h.command.familyId))
       const closed = await repository.authorize(request, now)
       expect(closed).toMatchObject({ allowed: false, familyVersion: null })
+    })
+  })
+  describe('autoridade familiar do comércio (P1-05, por conta)', () => {
+    test('família de quem compra, gestão para escolher perfis e só perfis admitidos', async () => {
+      const h = await admission(),
+        repository = new DrizzleFamilyCommerceAuthorityRepository(db().db),
+        familyId = h.command.familyId
+      expect(
+        await repository.answer({ op: 'buyer_family', accountId: h.actor.actorId }, now),
+      ).toEqual({
+        op: 'buyer_family',
+        family: { familyId, familyVersion: expect.any(Number) },
+      })
+      const stranger = await home(h.policy.document)
+      expect(await repository.answer({ op: 'buyer_family', accountId: randomUUID() }, now)).toEqual(
+        { op: 'buyer_family', family: null },
+      )
+      expect(
+        (
+          await repository.answer(
+            { op: 'select_profiles', accountId: h.actor.actorId, familyId },
+            now,
+          )
+        ).op === 'select_profiles',
+      ).toBe(true)
+      expect(
+        await repository.answer(
+          { op: 'select_profiles', accountId: h.actor.actorId, familyId },
+          now,
+        ),
+      ).toEqual({ op: 'select_profiles', allowed: true })
+      expect(
+        await repository.answer(
+          { op: 'select_profiles', accountId: stranger.actor.actorId, familyId },
+          now,
+        ),
+      ).toEqual({ op: 'select_profiles', allowed: false })
+      // Perfil ainda pendente não conta como admitido; depois do worker, conta.
+      expect(await repository.answer({ op: 'admitted_profiles', familyId }, now)).toEqual({
+        op: 'admitted_profiles',
+        profileIds: [],
+      })
+      await h.next()
+      expect(await repository.answer({ op: 'admitted_profiles', familyId }, now)).toEqual({
+        op: 'admitted_profiles',
+        profileIds: [h.prepared.profileId],
+      })
+    })
+  })
+  describe('D3: ponte perfil → família → conta antiga', () => {
+    test('fatos na ordem pedida, perfil ausente explícito e sem dono inventado', async () => {
+      const h = await admission(),
+        missing = randomUUID(),
+        bridge = new DrizzleLegacyFamilyBridgeRepository(db().db)
+      const result = await bridge.read({ profileIds: [missing, h.prepared.profileId] })
+      expect(result.records.map((record) => record.profileId)).toEqual([
+        missing,
+        h.prepared.profileId,
+      ])
+      expect(result.records[0]).toMatchObject({
+        found: false,
+        familyId: null,
+        legacyAccountUserId: null,
+        backfill: null,
+      })
+      expect(result.records[1]).toMatchObject({
+        found: true,
+        status: 'active',
+        custody: 'family_account',
+        familyId: h.command.familyId,
+        familyPrincipalUserId: h.actor.actorId,
+        legacyAccountUserId: h.actor.actorId,
+        backfill: null,
+      })
+      expect(
+        await bridge.read({ profileIds: [missing, missing] }).then(
+          () => null,
+          (cause: Error) => cause.name,
+        ),
+      ).toBe('ZodError')
     })
   })
 })

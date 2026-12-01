@@ -281,6 +281,73 @@ export const FamilyAuthorityDecisionSchema = z
   .readonly()
 export type FamilyAuthorityDecision = z.infer<typeof FamilyAuthorityDecisionSchema>
 
+/**
+ * Autoridade familiar para o comércio (P1-05), S2S por conta: o Funnel recebe a conta de quem
+ * compra do BFF assinado e pergunta ao Auth a família com cobrança, a gestão para escolher perfis e
+ * os perfis admitidos. Não concede guarda, licença nem acesso a perfis.
+ */
+export const FamilyCommerceAuthorityRequestSchema = z
+  .discriminatedUnion('op', [
+    z.strictObject({ op: z.literal('buyer_family'), accountId: IdentityUuidSchema }),
+    z.strictObject({
+      op: z.literal('select_profiles'),
+      accountId: IdentityUuidSchema,
+      familyId: IdentityUuidSchema,
+    }),
+    z.strictObject({ op: z.literal('admitted_profiles'), familyId: IdentityUuidSchema }),
+  ])
+  .readonly()
+export type FamilyCommerceAuthorityRequest = z.infer<typeof FamilyCommerceAuthorityRequestSchema>
+export const FamilyCommerceAuthorityResultSchema = z.discriminatedUnion('op', [
+  z.strictObject({
+    op: z.literal('buyer_family'),
+    family: z
+      .strictObject({ familyId: IdentityUuidSchema, familyVersion: VersionSchema })
+      .readonly()
+      .nullable(),
+  }),
+  z.strictObject({ op: z.literal('select_profiles'), allowed: z.boolean() }),
+  z.strictObject({
+    op: z.literal('admitted_profiles'),
+    profileIds: z.array(IdentityUuidSchema).max(100).readonly(),
+  }),
+])
+export type FamilyCommerceAuthorityResult = z.infer<typeof FamilyCommerceAuthorityResultSchema>
+
+/**
+ * D3 — ponte explícita perfil → família durável → conta antiga, para migrar direitos legados em
+ * fontes `legacy`. Fatos, não autorização: a conta antiga identifica de quem eram as matrículas
+ * históricas; nunca recria adulto apagado nem promove guardião a dono financeiro.
+ */
+export const LegacyFamilyBridgeRequestSchema = z
+  .strictObject({
+    profileIds: z
+      .array(IdentityUuidSchema)
+      .min(1)
+      .max(100)
+      .refine((ids) => new Set(ids).size === ids.length, 'IDs repetidos.')
+      .readonly(),
+  })
+  .readonly()
+export type LegacyFamilyBridgeRequest = z.infer<typeof LegacyFamilyBridgeRequestSchema>
+export const LegacyFamilyBridgeRecordSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    found: z.boolean(),
+    status: z.enum(['active', 'archived']).nullable(),
+    custody: z.enum(['family_account', 'institutional_provisional', 'recovery_pending']).nullable(),
+    familyId: IdentityUuidSchema.nullable(),
+    familyPrincipalUserId: IdentityUuidSchema.nullable(),
+    legacyAccountUserId: IdentityUuidSchema.nullable(),
+    backfill: z.enum(['pending', 'preserved', 'already_canonical', 'needs_review']).nullable(),
+  })
+  .readonly()
+export type LegacyFamilyBridgeRecord = z.infer<typeof LegacyFamilyBridgeRecordSchema>
+export const LegacyFamilyBridgeSchema = z
+  .strictObject({ records: z.array(LegacyFamilyBridgeRecordSchema).min(1).max(100).readonly() })
+  .readonly()
+export type LegacyFamilyBridge = z.infer<typeof LegacyFamilyBridgeSchema>
+
 /** Cadastro privado: consentimentos e direitos de acesso têm seus próprios comandos. */
 export const ParentProfileDetailsChangesSchema = z
   .strictObject({

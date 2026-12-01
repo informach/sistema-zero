@@ -100,6 +100,7 @@ import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/dr
 import { DrizzleFamilyRepository } from './infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/family-admission.repository'
 import { DrizzleFamilyAuthorityRepository } from './infrastructure/persistence/drizzle/family-authority.repository'
+import { DrizzleFamilyCommerceAuthorityRepository } from './infrastructure/persistence/drizzle/family-commerce-authority.repository'
 import { DrizzleFamilyProfileCreationRepository } from './infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from './infrastructure/persistence/drizzle/guardian-invitation.repository'
@@ -109,6 +110,7 @@ import { DrizzleImpersonationTokenRepository } from './infrastructure/persistenc
 import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from './infrastructure/persistence/drizzle/learner-storage.repository'
+import { DrizzleLegacyFamilyBridgeRepository } from './infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzlePasswordResetTokenRepository } from './infrastructure/persistence/drizzle/password-reset-token.repository'
 import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/profile.repository'
@@ -531,6 +533,8 @@ export async function createApplication(env: Env): Promise<Application> {
       ),
     ),
     familyAuthority: new DrizzleFamilyAuthorityRepository(db),
+    familyCommerceAuthority: new DrizzleFamilyCommerceAuthorityRepository(db),
+    legacyFamilyBridge: new DrizzleLegacyFamilyBridgeRepository(db),
     readGuardianAuthorization: new ReadGuardianAuthorizationService(
       new DrizzleGuardianAuthorizationRepository(db),
       () => new Date(),

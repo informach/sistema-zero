@@ -76,7 +76,11 @@ import { consentPoliciesRoutes } from './routes/consent-policies.routes'
 import { consentStateRoutes } from './routes/consent-state.routes'
 import { conversationDeliveryLifecycleRoutes } from './routes/conversation-delivery-lifecycle.routes'
 import { desktopRoutes } from './routes/desktop.routes'
-import { familyAuthorityRoutes } from './routes/family-authority.routes'
+import {
+  familyAuthorityRoutes,
+  familyCommerceAuthorityRoutes,
+  legacyFamilyBridgeRoutes,
+} from './routes/family-authority.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianManagementRoutes } from './routes/guardian-management.routes'
@@ -120,6 +124,10 @@ export interface HttpDeps {
   readGuardianAuthorization?: ReadGuardianAuthorizationService
   /** D2 (P1-02): autoridade familiar atual para consumidores internos. */
   familyAuthority?: Parameters<typeof familyAuthorityRoutes>[0]['authority']
+  /** Autoridade familiar por conta para o comércio (P1-05), S2S. */
+  familyCommerceAuthority?: Parameters<typeof familyCommerceAuthorityRoutes>[0]['authority']
+  /** D3: ponte perfil → família → conta antiga (Members, migração de direitos legados). */
+  legacyFamilyBridge?: Parameters<typeof legacyFamilyBridgeRoutes>[0]['bridge']
   readAccessIdentity: ReadAccessIdentityService
   staffOperations?: StaffOperationsService
   browserSessions?: BrowserSessionService
@@ -273,6 +281,30 @@ export function createServer(deps: HttpDeps) {
       }),
     )
   }
+  // P1-02: autoridade familiar (D2, sessão parental) e autoridade por conta do comércio (P1-05).
+  if (deps.familyAuthority)
+    app.use(
+      familyAuthorityRoutes({
+        authority: deps.familyAuthority,
+        clock: () => new Date(),
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.familyCommerceAuthority)
+    app.use(
+      familyCommerceAuthorityRoutes({
+        authority: deps.familyCommerceAuthority,
+        clock: () => new Date(),
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.legacyFamilyBridge)
+    app.use(
+      legacyFamilyBridgeRoutes({
+        bridge: deps.legacyFamilyBridge,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
   return app
     .use(
       deps.studyAccess
@@ -441,15 +473,6 @@ export function createServer(deps: HttpDeps) {
       deps.readGuardianAuthorization
         ? guardianAuthorizationRoutes({
             service: deps.readGuardianAuthorization,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.familyAuthority
-        ? familyAuthorityRoutes({
-            authority: deps.familyAuthority,
-            clock: () => new Date(),
             internalToken: deps.env.AUTH_INTERNAL_TOKEN,
           })
         : new Elysia(),

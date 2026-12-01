@@ -50,3 +50,19 @@ test('família e guardiões: rotas reais exigem JWT e ficam fechadas ao aluno', 
     registry.resolve('GET', `/auth/profiles/${profileId}/guardians/${userId}`, 'v1'),
   ).toBeUndefined()
 })
+
+test('autoridade familiar do comércio: só o funnel, por HMAC, nunca JWT nem criança', () => {
+  const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
+  const route = registry.resolve('POST', '/auth/internal/family-commerce-authority', 'v1')?.route
+  expect(route?.id).toBe('auth-internal-family-commerce-authority')
+  expect(route?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['funnel'] })
+  const userId = '22222222-2222-4222-8222-222222222222'
+  expect(
+    kidsMayAccess(
+      { kind: 'parent', sessionId: userId, authenticatedAt: 1 },
+      '/auth/internal/family-commerce-authority',
+      'POST',
+      userId,
+    ),
+  ).toBe(false)
+})

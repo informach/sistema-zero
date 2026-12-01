@@ -168,6 +168,21 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
   efetivamente gerado será anotado nesta seção antes do push.
 - Passos no staging real (SHA implantado, backfill, sessão real) vão em roteiro para a coordenação.
 
+- **Entregas P1-02 de 01/12 (tarde) para a coordenação conferir:**
+  - `c16aa05e`: admissão canônica composta no worker do Auth, criação por fonte, rotas públicas
+    (termos, criação, consulta, troca), D2 `/auth/internal/family-authority` e leitura de fontes
+    no Members (ajustes já assumidos pela coordenadora).
+  - `0b69c268`: BFF member-shell e tela Kids `/pais/familia/nova`.
+  - Bloco seguinte: `/auth/internal/family-commerce-authority` (S2S por conta, Gateway só
+    `funnel`): `buyer_family` (manage_billing; principal primeiro, ambiguidade = null),
+    `select_profiles` (manage_family) e `admitted_profiles` (ready + custódia familiar). Atende as
+    portas `buyerFamily`/`canSelectProfiles` da P1-05 e o número de admitidos da `coverage`; a
+    cobertura de licenças continua com P1-03/P1-05. O adaptador do Funnel não foi ligado aqui.
+  - D3 `/auth/internal/legacy-family-bridge` (S2S direto do Members, sem Gateway): custódia,
+    família, principal, dono histórico e último backfill por perfil, na ordem pedida.
+  - D1: sem produtor novo. O ator adulto já é atestado por `guardian-authorization` (ação sobre
+    um perfil) e `family-authority` (ação sobre a família); consumidores devem usar um dos dois.
+
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 
 Assumida pela sessão que concluiu a P1-04, no checkout `D:/sz-p104-20261201`. A

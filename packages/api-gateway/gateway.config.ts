@@ -1248,6 +1248,17 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
+      // P1-02 → P1-05: família de quem compra, gestão para escolher perfis e perfis admitidos.
+      id: 'auth-internal-family-commerce-authority',
+      methods: ['POST'],
+      pathPattern: '/auth/internal/family-commerce-authority',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      transforms: authInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'auth-jwks',
       methods: ['GET'],
       pathPattern: '/auth/.well-known/jwks.json',
