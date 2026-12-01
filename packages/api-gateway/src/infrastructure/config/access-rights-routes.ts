@@ -47,5 +47,16 @@ export function accessRightsGatewayRoutes(transforms: Route['transforms']): Rout
       transforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    {
+      // P1-02: fontes da família para criar perfil; o Members exige a gestão atestada pelo Auth (D2).
+      id: 'members-parents-family-profile-sources',
+      methods: ['GET'],
+      pathPattern: '/members/parents/families/:familyId/profile-sources',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
   ]
 }

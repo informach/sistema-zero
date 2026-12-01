@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/members
 
+## P1-05: entrega comercial atômica e cobertura financiada (01/12/2026)
+
+`commerce.composition.ts` compõe PurchaseFulfillment, com o comando integral,
+recibo histórico validado no ledger existente e uma TX por entrega/seleção.
+Migration oficial0201 adiciona somente access_rights_operations.result JSONnullable.
+Não reconstituir recibo a partir de versão/capacidade atuais. Replay precede
+pendências; nonces diferentes não convertem o mesmo comando em outra compra.
+Renovação conserva os intervalos pagos; só coalescer recurso/ações/política
+iguais e períodos adjacentes/sobrepostos. Lacunas não pagas e revogação terminal
+continuam preservadas. Alocações têm identidade da operação; reentrada conserva
+o histórico ended. Perfis já ativos em uma lista não consomem outra vaga.
+SQL dirigido78/351, revisão independente do delta limpa. Não fecha D1–D4,
+financiamento/checkout inteiro/P1-05. Guia ajustes-entrega-comercial.md; promoção
+do journal Members continua condicionada ao runbook de reconciliação.
+
 ## P1-02: fonte do propósito adulto preparada (01/12/2026)
 
 AdultRemovalPurposeSource/domain/account-removal/purpose-source/gateway HTTP

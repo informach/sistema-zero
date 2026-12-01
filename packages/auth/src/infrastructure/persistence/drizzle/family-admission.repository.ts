@@ -28,7 +28,7 @@ import { ProfileCreationConflictError } from '../../../domain/profile/profile.er
 import { readCurrentProfileEducationQualification } from './age-assessment.repository'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
-import { withCurrentParentCommand } from './parent-session-state'
+import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import {
   auditLogs,
   familyAccounts,
@@ -713,6 +713,42 @@ export class DrizzleFamilyAdmissionRepository implements FamilyAdmissionReposito
           return view(target)
         },
       )
+    })
+  }
+
+  /** Read-only: current attempt only for a guardian who can follow this child right now. */
+  async view(actorInput: VerifiedActor, profileId: string) {
+    const actor = VerifiedActorSchema.parse(actorInput),
+      at = now(this.clock)
+    return readForCurrentParent(this.db, this.clock, actor, at, async (tx, userId) => {
+      const authority = await readGuardianAuthority(
+        tx,
+        userId,
+        profileId,
+        'read_progress',
+        at,
+        false,
+      )
+      if (!authority) throw new ForbiddenError('Perfil indisponível.')
+      const [row] = await tx
+        .select({ attempt: profileAdmissionAttempts, profile: profiles })
+        .from(profileAdmissions)
+        .innerJoin(profiles, eq(profiles.id, profileAdmissions.profileId))
+        .innerJoin(
+          profileAdmissionAttempts,
+          eq(profileAdmissionAttempts.id, profileAdmissions.currentAttemptId),
+        )
+        .where(eq(profileAdmissions.profileId, profileId))
+      if (
+        row?.profile.status !== 'active' ||
+        row.profile.custodyKind !== 'family_account' ||
+        row.attempt.profileId !== profileId
+      )
+        throw new ForbiddenError('Perfil indisponível.')
+      return {
+        value: view(row.attempt),
+        validUntil: authority.validUntil?.getTime() ?? Number.POSITIVE_INFINITY,
+      }
     })
   }
 }

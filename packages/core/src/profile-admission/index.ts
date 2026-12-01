@@ -1,9 +1,12 @@
 import { z } from 'zod'
-import { GrantSourceSchema } from '../access-rights'
+import { GrantSourceSchema, ResourceRefSchema } from '../access-rights'
 import { InitialProfileAgeDeclarationSchema } from '../assurance'
-import { InstantSchema, VersionSchema } from '../contracts'
+import { InstantSchema, PolicyVersionSchema, Sha256Schema, VersionSchema } from '../contracts'
 import { LearnerIdentitySchema } from '../family-identity'
-import { GuardianCreationDeclarationCommandSchema } from '../guardianship'
+import {
+  GuardianCreationDeclarationCommandSchema,
+  GuardianshipPolicyViewSchema,
+} from '../guardianship'
 import { IdentityUuidSchema } from '../identity'
 
 export const PROFILE_CAPACITY_CONFLICT_CODES = [
@@ -178,3 +181,47 @@ export const FamilyAdmissionViewSchema = z
   })
   .readonly()
 export type FamilyAdmissionView = z.infer<typeof FamilyAdmissionViewSchema>
+
+/**
+ * What the parent reviews before preparing a profile: the current published responsibility text and
+ * the age-declaration policy for educational access. Reading it grants nothing; the preparation
+ * re-checks both policies under their own fences.
+ */
+export const ProfileCreationTermsSchema = z
+  .strictObject({
+    guardianship: GuardianshipPolicyViewSchema.nullable(),
+    ageDeclaration: z
+      .strictObject({
+        policyId: IdentityUuidSchema,
+        policyVersion: PolicyVersionSchema,
+        bodySha256: Sha256Schema,
+        methodRef: IdentityUuidSchema,
+        rationale: z.string().trim().min(1).max(8_000),
+      })
+      .readonly()
+      .nullable(),
+  })
+  .readonly()
+export type ProfileCreationTerms = z.infer<typeof ProfileCreationTermsSchema>
+
+/**
+ * Fontes da família com capacidade de perfis, para o responsável escolher na criação. É um
+ * retrato informativo: a reserva no worker reconfere tudo e pode recusar (vaga, vigência).
+ */
+export const FamilyProfileSourceViewSchema = z
+  .strictObject({
+    source: GrantSourceSchema,
+    profileCapacity: z.number().int().min(1).max(100_000),
+    allocated: z.number().int().min(0).max(100_000),
+    endsAt: InstantSchema.nullable(),
+    resources: z.array(ResourceRefSchema).max(50).readonly(),
+  })
+  .readonly()
+export type FamilyProfileSourceView = z.infer<typeof FamilyProfileSourceViewSchema>
+export const FamilyProfileSourcesSchema = z
+  .strictObject({
+    familyId: IdentityUuidSchema,
+    sources: z.array(FamilyProfileSourceViewSchema).max(100).readonly(),
+  })
+  .readonly()
+export type FamilyProfileSources = z.infer<typeof FamilyProfileSourcesSchema>

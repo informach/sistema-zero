@@ -1408,6 +1408,13 @@
       "when": 1796151574304,
       "tag": "0200_clean_tomorrow_man",
       "breakpoints": true
+    },
+    {
+      "idx": 201,
+      "version": "7",
+      "when": 1796155906519,
+      "tag": "0201_watery_raider",
+      "breakpoints": true
     }
   ]
 }

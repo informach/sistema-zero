@@ -1,5 +1,34 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — crédito P1-05 revisado e corrigido.** Reviews042 com dois achados
+confirmados em Postgres: emissão divergente ignorada e saldo incoerente durante
+aplicação concorrente. RED3/2→GREEN5/19. Emissão compara valor sob trava;
+saldo usa único snapshot SQL. Banco próprio criado/removido; sem cobrança,
+sem DDL e sem provider externo. Context7/fontes atuais consultados. Revisão
+independente final limpa. Run9013 apontou fake GatewayClient incompleto no
+Funnel e ID opcional na asserção Members: contratos do dublê e guarda da fixture
+corrigidos, sem casts/supressões. Funnel23/88; tipos finais ainda remotos.
+Entrega P102 c16aa05ef/3077c6fe2 incorporada: revisão independente encontrou
+fontes futuras ocultas, limite antes da elegibilidade e janela D2 incompleta.
+Root vai reproduzir/corrigir diretamente; não devolve fila à implementadora.
+P1-02/P1-03/P1-05 continuam abertas.
+
+**01/12 — ajustes comerciais Members concluídos no recorte, etapa aberta.**
+Reviews041/002–005 corrigidos: comando comercial completo e recibo JSON no
+ledger, lote único, renovação preserva intervalos pagos sem preencher lacunas.
+Alocação encerrada não é reutilizada: reentrada cria outra e lista com perfil
+ativo reaproveita sua vaga. Replay precede resposta pendente. RED SQL6/5 e
+residual0/1; GREEN final78/351 em3 arquivos. Triggers específicos comprovam
+rollback na última alocação e no recibo; disputa de capacidade e segurança
+preservadas. Revisão independente final limpa. Migration oficial0201 somente
+ADD result jsonb, journal encadeado; não dispensa reconciliação de produção.
+Primeira regressão77/1 teve timeout da importação fria de helpers no testeHTTP;
+importação movida ao carregamento da suíte, sem aumentar timeout ou esconder
+falha. Correção de tipos do novo benefitDelivery usa só recursos comerciais.
+Guia ajustes-entrega-comercial.md. Tipos/deploy remotos deste delta pendentes;
+P1-02/P1-03/P1-05 abertas. Funnel segue com a implementadora; ajustes de crédito
+e integração final continuam com a coordenadora.
+
 **01/12 — todos os ajustes são da coordenadora; primeiros ajustes P105.**
 Direção esclareceu: Claude Code faz implementação geral e segue a próxima;
 coordenadora revisa/corrige/integra diretamente, sem devolver fila de ajustes.

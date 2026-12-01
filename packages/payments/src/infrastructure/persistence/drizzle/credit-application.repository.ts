@@ -44,9 +44,18 @@ async function lockAccount(tx: Tx, consumerId: string, accountId: string) {
 
 /** Disponível = emitido − aplicado + revertido − reservado (as reservas não viram lançamento). */
 async function available(tx: Tx, consumerId: string, accountId: string): Promise<number> {
-  const [ledger] = await tx
+  // A single statement observes ledger and reservations in the same PostgreSQL snapshot.
+  const [balance] = await tx
     .select({
-      total: sql<string>`coalesce(sum(case when ${creditLedgerEntries.kind} = 'applied' then -${creditLedgerEntries.amountCents} else ${creditLedgerEntries.amountCents} end), 0)`,
+      total: sql<string>`(
+        coalesce(sum(case when ${creditLedgerEntries.kind} = 'applied'
+          then -${creditLedgerEntries.amountCents} else ${creditLedgerEntries.amountCents} end), 0)
+        - (select coalesce(sum(${creditApplications.amountCents}), 0)
+          from ${creditApplications}
+          where ${creditApplications.consumerId} = ${consumerId}
+            and ${creditApplications.accountId} = ${accountId}
+            and ${creditApplications.state} = 'reserved')
+      )::text`,
     })
     .from(creditLedgerEntries)
     .where(
@@ -55,17 +64,10 @@ async function available(tx: Tx, consumerId: string, accountId: string): Promise
         eq(creditLedgerEntries.accountId, accountId),
       ),
     )
-  const [reserved] = await tx
-    .select({ total: sql<string>`coalesce(sum(${creditApplications.amountCents}), 0)` })
-    .from(creditApplications)
-    .where(
-      and(
-        eq(creditApplications.consumerId, consumerId),
-        eq(creditApplications.accountId, accountId),
-        eq(creditApplications.state, 'reserved'),
-      ),
-    )
-  return Number(ledger?.total ?? 0) - Number(reserved?.total ?? 0)
+  const cents = Number(balance?.total ?? 0)
+  if (!Number.isSafeInteger(cents))
+    throw new CreditApplicationConflictError('Saldo fora do limite de centavos inteiros.')
+  return cents
 }
 
 /**
@@ -89,19 +91,34 @@ export class DrizzleCreditApplicationRepository {
       throw new CreditApplicationConflictError('Crédito emitido deve ser positivo.')
     await this.db.transaction(async (tx) => {
       await lockAccount(tx, input.consumerId, input.accountId)
-      await tx
-        .insert(creditLedgerEntries)
-        .values({
-          id: randomUUID(),
-          consumerId: input.consumerId,
-          accountId: input.accountId,
-          kind: 'issued',
-          amountCents: input.amountCents,
-          applicationId: null,
-          reference: input.reference,
-          createdAt: now,
-        })
-        .onConflictDoNothing()
+      const [existing] = await tx
+        .select()
+        .from(creditLedgerEntries)
+        .where(
+          and(
+            eq(creditLedgerEntries.consumerId, input.consumerId),
+            eq(creditLedgerEntries.accountId, input.accountId),
+            eq(creditLedgerEntries.kind, 'issued'),
+            eq(creditLedgerEntries.reference, input.reference),
+          ),
+        )
+      if (existing) {
+        if (existing.amountCents !== input.amountCents)
+          throw new CreditApplicationConflictError(
+            'Esta referência de crédito já foi usada com outro valor.',
+          )
+        return
+      }
+      await tx.insert(creditLedgerEntries).values({
+        id: randomUUID(),
+        consumerId: input.consumerId,
+        accountId: input.accountId,
+        kind: 'issued',
+        amountCents: input.amountCents,
+        applicationId: null,
+        reference: input.reference,
+        createdAt: now,
+      })
     })
   }
 

@@ -4,12 +4,13 @@ import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/fam
 import { PurchasedOfferComponentSchema } from '@sistemazero/core/family-commerce'
 import { and, eq } from 'drizzle-orm'
 import type { z } from 'zod'
-import {
-  FulfillPurchasedComponentsService,
-  purchaseSourceId,
-} from '../../src/application/commerce/fulfill-purchased-components.service'
+import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
+import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
+import type { AccessSelection } from '../../src/domain/access-rights/access-facts'
+import { purchaseSourceId } from '../../src/domain/commerce/purchase-delivery'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import { DrizzlePurchaseSourceReader } from '../../src/infrastructure/persistence/drizzle/purchase-source.reader'
 import {
   accessGrants,
@@ -66,6 +67,21 @@ async function failure(promise: Promise<unknown>) {
   )
 }
 
+async function failureCauses(promise: Promise<unknown>) {
+  return promise.then(
+    () => null,
+    (error: unknown) => {
+      const messages: string[] = []
+      let cause = error
+      while (cause instanceof Error) {
+        messages.push(cause.message)
+        cause = cause.cause
+      }
+      return messages.join('\n')
+    },
+  )
+}
+
 describe.skipIf(!accessRightsDatabaseUrl)(
   'P1-05: entrega de componentes no PostgreSQL real',
   () => {
@@ -76,8 +92,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
       service = new FulfillPurchasedComponentsService({
-        rights: new DrizzleAccessRightsRepository(database.connection.db),
-        sources: new DrizzlePurchaseSourceReader(database.connection.db),
+        purchases: new DrizzlePurchaseFulfillmentRepository(database.connection.db),
         clock,
       })
     }, 120_000)
@@ -166,6 +181,363 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           (grant) => grant.endsAt?.toISOString() === first.period.endsAt,
         ),
       ).toBe(true)
+    }, 30_000)
+
+    test('nonce de entrega cobre snapshot, termos e aceite, mesmo com os mesmos grants', async () => {
+      const first = command(component({}))
+      const receipt = await service.fulfill(first)
+      for (const changed of [
+        { ...first, snapshotSha256: 'e'.repeat(64) },
+        {
+          ...first,
+          component: {
+            ...first.component,
+            sourceOffer: { ...first.component.sourceOffer, termsVersion: 'outros-termos' },
+          },
+        },
+        {
+          ...first,
+          component: {
+            ...first.component,
+            sourceOffer: { ...first.component.sourceOffer, acceptanceRecordRef: randomUUID() },
+          },
+        },
+      ])
+        expect(await failure(service.fulfill(changed))).toBe(
+          'Esta operação já foi usada com outro comando.',
+        )
+      expect(await service.fulfill(first)).toEqual(receipt)
+      expect(await grantsOf(first.orderId, first.componentId)).toHaveLength(2)
+    }, 30_000)
+
+    test('nonce concluído não vira pendência se o mesmo comando for trocado por oficina', async () => {
+      const first = command(component({}))
+      const receipt = await service.fulfill(first)
+      const occurrence = randomUUID()
+      const workshop = component({
+        id: first.componentId,
+        delivery: {
+          kind: 'resource_access',
+          resources: [{ kind: 'workshop_occurrence', occurrenceId: occurrence }],
+          actions: ['read'],
+          profileCapacity: null,
+        },
+        duration: {
+          kind: 'workshop_occurrences',
+          offeringId: randomUUID(),
+          occurrenceIds: [occurrence],
+          preparationStartsAt: '2026-12-10T12:00:00.000Z',
+          continuationEndsAt: '2027-01-09T12:00:00.000Z',
+          exportEndsAt: '2027-03-10T12:00:00.000Z',
+        },
+        occurrencePriceAllocations: [
+          { occurrenceId: occurrence, netCents: first.component.netCents },
+        ],
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
+      expect(await failure(service.fulfill({ ...first, component: workshop }))).toBe(
+        'Esta operação já foi usada com outro comando.',
+      )
+      expect(await service.fulfill(first)).toEqual(receipt)
+    }, 30_000)
+
+    test('seleção tem nonce do lote inteiro e recibo histórico independente do estado atual', async () => {
+      const first = command(component({}))
+      await service.fulfill(first)
+      const a = randomUUID(),
+        b = randomUUID()
+      const selection = {
+        operationId: randomUUID(),
+        orderId: first.orderId,
+        componentId: first.componentId,
+        beneficiary: first.beneficiary,
+        profileIds: [a],
+      }
+      const receipt = await service.selectProfiles(selection)
+      expect(await failure(service.selectProfiles({ ...selection, profileIds: [a, b] }))).toBe(
+        'Esta operação já foi usada com outro comando.',
+      )
+      await service.selectProfiles({ ...selection, operationId: randomUUID(), profileIds: [b] })
+      expect(await service.selectProfiles(selection)).toEqual(receipt)
+      expect(receipt.allocated).toBe(1)
+    }, 30_000)
+
+    test('lote maior que a capacidade não consome a primeira vaga ao falhar', async () => {
+      const item = component({
+        delivery: {
+          kind: 'resource_access',
+          resources: [{ kind: 'journey', audience: 'kids' }],
+          actions: ['read'],
+          profileCapacity: 1,
+        },
+      })
+      const first = command(item)
+      await service.fulfill(first)
+      const selection = {
+        operationId: randomUUID(),
+        orderId: first.orderId,
+        componentId: first.componentId,
+        beneficiary: first.beneficiary,
+        profileIds: [randomUUID(), randomUUID()],
+      }
+      expect(await failure(service.selectProfiles(selection))).toBe(
+        'Todas as vagas desta fonte estão alocadas.',
+      )
+      const allocations = await database.connection.db
+        .select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, purchaseSourceId(first.orderId, item.id)))
+      expect(allocations).toHaveLength(0)
+    }, 30_000)
+
+    test('falha na última alocação da compra reverte fonte, grants e primeira alocação', async () => {
+      const plan = component({})
+      const [a, b] = [randomUUID(), randomUUID()].sort()
+      if (!a || !b) throw new Error('Fixture sem dois perfis ordenados.')
+      const extra = component({
+        delivery: {
+          kind: 'family_profile_extension',
+          parent: { kind: 'purchase_component', componentId: plan.id },
+          additionalProfiles: 2,
+          allocation: { kind: 'selected_profiles', profileIds: [a, b] },
+        },
+      })
+      const first = command(extra, { parentComponent: plan })
+      // Trigger de falha real no banco descartável: nenhum método de produção é substituído.
+      await database.connection.sql.unsafe(
+        `create function members.fail_commerce_allocation() returns trigger language plpgsql as $$ begin if NEW.profile_id = '${b}'::uuid then raise exception 'falha da última alocação'; end if; return NEW; end $$`,
+      )
+      await database.connection.sql.unsafe(
+        'create trigger fail_commerce_allocation before insert on members.profile_allocations for each row execute function members.fail_commerce_allocation()',
+      )
+      try {
+        expect(await failureCauses(service.fulfill(first))).toContain('falha da última alocação')
+        expect(
+          await new DrizzlePurchaseSourceReader(database.connection.db).current(
+            purchaseSourceId(first.orderId, extra.id),
+          ),
+        ).toBeNull()
+        expect(await grantsOf(first.orderId, extra.id)).toHaveLength(0)
+        expect(
+          await database.connection.db
+            .select()
+            .from(profileAllocations)
+            .where(eq(profileAllocations.sourceId, purchaseSourceId(first.orderId, extra.id))),
+        ).toHaveLength(0)
+      } finally {
+        await database.connection.sql.unsafe(
+          'drop trigger fail_commerce_allocation on members.profile_allocations',
+        )
+        await database.connection.sql.unsafe('drop function members.fail_commerce_allocation()')
+      }
+      expect((await service.fulfill(first)).status).toBe('completed')
+    }, 30_000)
+
+    test('renovação antecipada mantém dezembro e janeiro; lacuna sem pagamento não é preenchida', async () => {
+      const first = command(component({}))
+      await service.fulfill(first)
+      const profileId = randomUUID()
+      await service.selectProfiles({
+        operationId: randomUUID(),
+        orderId: first.orderId,
+        componentId: first.componentId,
+        beneficiary: first.beneficiary,
+        profileIds: [profileId],
+      })
+      const selection: AccessSelection = {
+        profileId,
+        resource: { kind: 'journey', audience: 'kids' },
+        action: 'read',
+      }
+      const rights = new DrizzleAccessRightsRepository(database.connection.db)
+      const covered = async (at: string) =>
+        licenseCoverage(selection, await rights.evidence(selection), new Date(at)).state ===
+        'covered'
+      await service.fulfill({
+        ...first,
+        operationId: randomUUID(),
+        generation: 2,
+        period: { startsAt: '2027-01-01T12:05:00.000Z', endsAt: '2027-02-01T12:05:00.000Z' },
+      })
+      for (const at of [
+        '2026-12-15T12:00:00.000Z',
+        '2027-01-01T12:04:59.999Z',
+        '2027-01-01T12:05:00.000Z',
+        '2027-02-01T12:04:59.999Z',
+      ])
+        expect(await covered(at)).toBe(true)
+      expect(await covered('2027-02-01T12:05:00.000Z')).toBe(false)
+      await service.fulfill({
+        ...first,
+        operationId: randomUUID(),
+        generation: 3,
+        period: { startsAt: '2027-03-01T12:05:00.000Z', endsAt: '2027-04-01T12:05:00.000Z' },
+      })
+      expect(await covered('2027-02-15T12:00:00.000Z')).toBe(false)
+      expect(await covered('2027-03-15T12:00:00.000Z')).toBe(true)
+      expect(await covered('2026-12-15T12:00:00.000Z')).toBe(true)
+    }, 30_000)
+
+    test('lista pode repetir perfil ativo e o perfil liberado volta com outra alocação histórica', async () => {
+      const first = command(component({}))
+      await service.fulfill(first)
+      const a = randomUUID(),
+        b = randomUUID()
+      const selection = {
+        operationId: randomUUID(),
+        orderId: first.orderId,
+        componentId: first.componentId,
+        beneficiary: first.beneficiary,
+        profileIds: [a],
+      }
+      const receipt = await service.selectProfiles(selection)
+      const oldAllocation = receipt.allocationIds[0]
+      if (!oldAllocation) throw new Error('Fixture sem alocação.')
+      const both = await service.selectProfiles({
+        ...selection,
+        operationId: randomUUID(),
+        profileIds: [a, b],
+      })
+      expect(both.allocated).toBe(2)
+      expect(both.allocationIds).toContain(oldAllocation)
+      await new DrizzleAccessRightsRepository(database.connection.db).release(
+        {
+          operationId: randomUUID(),
+          allocationId: oldAllocation,
+          expectedVersion: 1,
+        },
+        new Date('2026-12-01T12:06:00.001Z'),
+      )
+      const later = new FulfillPurchasedComponentsService({
+        purchases: new DrizzlePurchaseFulfillmentRepository(database.connection.db),
+        clock: () => new Date('2026-12-01T12:06:00.002Z'),
+      })
+      const returned = await later.selectProfiles({ ...selection, operationId: randomUUID() })
+      expect(returned.allocated).toBe(2)
+      expect(returned.allocationIds).not.toContain(oldAllocation)
+      expect(await service.selectProfiles(selection)).toEqual(receipt)
+      const [history] = await database.connection.db
+        .select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.id, oldAllocation))
+      expect(history?.state).toBe('ended')
+    }, 30_000)
+
+    test('mesmo nonce concorrente retorna o mesmo recibo e concorrência não excede capacidade', async () => {
+      const first = command(
+        component({
+          delivery: {
+            kind: 'resource_access',
+            resources: [{ kind: 'journey', audience: 'kids' }],
+            actions: ['read'],
+            profileCapacity: 1,
+          },
+        }),
+      )
+      const receipts = await Promise.all([service.fulfill(first), service.fulfill(first)])
+      expect(receipts[0]).toEqual(receipts[1])
+      const selection = {
+        operationId: randomUUID(),
+        orderId: first.orderId,
+        componentId: first.componentId,
+        beneficiary: first.beneficiary,
+        profileIds: [randomUUID()],
+      }
+      const same = await Promise.all([
+        service.selectProfiles(selection),
+        service.selectProfiles(selection),
+      ])
+      expect(same[0]).toEqual(same[1])
+      // Outra fonte, uma vaga e duas operações distintas: uma vence, a outra não escreve.
+      const other = command(component({ delivery: first.component.delivery }))
+      await service.fulfill(other)
+      const races = await Promise.allSettled(
+        [randomUUID(), randomUUID()].map((profileId) =>
+          service.selectProfiles({
+            ...selection,
+            operationId: randomUUID(),
+            orderId: other.orderId,
+            componentId: other.componentId,
+            beneficiary: other.beneficiary,
+            profileIds: [profileId],
+          }),
+        ),
+      )
+      expect(races.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+      expect(races.filter((result) => result.status === 'rejected')).toHaveLength(1)
+      expect(
+        (
+          await new DrizzlePurchaseSourceReader(database.connection.db).current(
+            purchaseSourceId(other.orderId, other.componentId),
+          )
+        )?.activeAllocations,
+      ).toBe(1)
+    }, 30_000)
+
+    test('falha ao persistir recibo final reverte toda a entrega e retry conclui uma única vez', async () => {
+      const first = command(component({}))
+      await database.connection.sql.unsafe(
+        `create function members.fail_commerce_receipt() returns trigger language plpgsql as $$ begin if NEW.id = '${first.operationId}'::uuid then raise exception 'falha do recibo final'; end if; return NEW; end $$`,
+      )
+      await database.connection.sql.unsafe(
+        'create trigger fail_commerce_receipt before insert on members.access_rights_operations for each row execute function members.fail_commerce_receipt()',
+      )
+      try {
+        expect(await failureCauses(service.fulfill(first))).toContain('falha do recibo final')
+        expect(await grantsOf(first.orderId, first.componentId)).toHaveLength(0)
+        expect(
+          await new DrizzlePurchaseSourceReader(database.connection.db).current(
+            purchaseSourceId(first.orderId, first.componentId),
+          ),
+        ).toBeNull()
+      } finally {
+        await database.connection.sql.unsafe(
+          'drop trigger fail_commerce_receipt on members.access_rights_operations',
+        )
+        await database.connection.sql.unsafe('drop function members.fail_commerce_receipt()')
+      }
+      const receipt = await service.fulfill(first)
+      expect(await service.fulfill(first)).toEqual(receipt)
+      expect(await grantsOf(first.orderId, first.componentId)).toHaveLength(2)
+    }, 30_000)
+
+    test('revogação de segurança continua terminal e retry antigo só devolve o recibo histórico', async () => {
+      const first = command(component({}))
+      const receipt = await service.fulfill(first)
+      const sourceId = purchaseSourceId(first.orderId, first.componentId)
+      await new DrizzleAccessRightsRepository(database.connection.db).applySource(
+        {
+          operationId: randomUUID(),
+          expectedVersion: 1,
+          source: { kind: 'purchase', id: sourceId, version: 2 },
+          beneficiary: first.beneficiary,
+          profileCapacity: 2,
+          state: 'revoked',
+          endCause: 'security_revoked',
+          grants: [],
+        },
+        clock(),
+      )
+      expect(await service.fulfill(first)).toEqual(receipt)
+      expect(
+        await failure(
+          service.fulfill({
+            ...first,
+            operationId: randomUUID(),
+            generation: 3,
+            period: { startsAt: '2027-02-01T12:05:00.000Z', endsAt: '2027-03-01T12:05:00.000Z' },
+          }),
+        ),
+      ).toBe('A revisão não pode transferir a fonte ou reabrir uma fonte revogada.')
+      expect(
+        (await grantsOf(first.orderId, first.componentId)).filter(
+          (grant) => grant.status === 'active',
+        ),
+      ).toHaveLength(0)
+      expect(
+        (await new DrizzlePurchaseSourceReader(database.connection.db).current(sourceId))?.state,
+      ).toBe('revoked')
     }, 30_000)
 
     test('renovação verificada é a geração seguinte; fora de ordem conflita e é retomada', async () => {

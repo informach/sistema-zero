@@ -25,4 +25,6 @@ export interface FamilyAdmissionRepository {
     failure: FamilyAdmissionFailure,
   ): Promise<boolean>
   change(actor: VerifiedActor, command: FamilyAdmissionChangeCommand): Promise<FamilyAdmissionView>
+  /** Current attempt for a guardian with read_progress; no lease, no effect. */
+  view(actor: VerifiedActor, profileId: string): Promise<FamilyAdmissionView>
 }

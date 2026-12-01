@@ -31,6 +31,7 @@ import {
   profileReservationCancellations,
   schema,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { buildApp } from '../helpers'
 
 const configuredUrl = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !configuredUrl)
@@ -1357,7 +1358,6 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
     sut: DrizzleProfileCapacityRepository,
     token: string | undefined = 'admission-synthetic-token',
   ): Promise<{ handle(request: Request): Promise<Response> }> {
-    const { buildApp } = await import('../helpers')
     return buildApp({
       profileCapacity: { service: new ProfileCapacityService(sut), admissionToken: token },
     }).app
