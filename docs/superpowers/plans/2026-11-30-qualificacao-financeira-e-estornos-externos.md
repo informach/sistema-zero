@@ -19,9 +19,9 @@ Pedido de cancelamento não encerra o período já pago. Reembolso parcial não 
 
 **Arquivos:** parsers/clientes Efí existentes, `provider-creation-observation.ts`, `read-settlement-charge.ts`, testes de gateway/observação e recibo de durabilidade.
 
-- [ ] Conferir contrato documentado de detalhe e, se necessário, de outro GET oficial que forneça instante/valor de recebimento. Se houver consulta alternativa, selecionar exclusivamente a cobrança de ID exato e conferir identidade, método e principal; não escolher por contato, proximidade de data ou ordem da lista. Paginação e chamadas devem ter limites e orçamento explícitos. Não usar mensagem livre do histórico como recibo monetário.
-- [ ] Representar sinais qualificados de revisão (manual, contestação/devolução ou divergência) separadamente da data paga. Falta de evidência não é indisponibilidade e nunca vira PAID. Uma observação de identidade ainda pode permitir associação sem conceder dinheiro.
-- [ ] Revisar parser, transporte real com fetch controlado, tipos e testes da ligação. Registrar o que foi documentado, observado no provedor e somente simulado; não misturar as três provas.
+- [x] Conferir contrato documentado de detalhe e consulta alternativa. A listagem beta e o SDK PHP oficial confirmam `custom_id` e `date_of: creation`, mas não resolvem a inconsistência de `paid_value` nem homologam o detalhe pago. Não foi acrescentado fallback beta ou pesquisa por contato/data. Boleto sem instante efetivo continua em conferência; a homologação externa permanece aberta acima.
+- [x] Representar sinais qualificados de revisão (manual, contestação/devolução) separadamente da data paga. `reviewReason` é opcional e finito; a leitura canônica valida identidade/método/moeda antes de devolver erro de conferência específico. Pix com devolução válida, inclusive parcial, pendente ou recusada, não prova novo pagamento nem estorno integral. JSON malformado continua inválido. Uma observação de identidade ainda permite associação sem conceder dinheiro.
+- [x] Revisar parser, transporte real com fetch controlado, tipos e testes da ligação. Evidência em `docs/qa/multiplayer/MP-13-sinais-de-revisao-financeira.md`. A entrega de contrato defensivo está revisada. Ela não encerra a qualificação externa nem substitui a persistência da revisão na fonte da entrega 3.
 
 ## Entrega 2: recibos Pix duráveis na fila existente
 

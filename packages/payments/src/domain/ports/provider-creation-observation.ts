@@ -17,6 +17,16 @@ export class ProviderObservationExpiredError extends DomainError {
   }
 }
 
+/** A qualified identity can carry a warning without proving a refund amount or effective date. */
+export type ProviderFinancialReviewReason = 'MANUAL_SETTLEMENT' | 'CONTESTED' | 'REFUND_OBSERVED'
+
+export class ProviderFinancialReviewRequiredError extends DomainError {
+  readonly code = 'PROVIDER_FINANCIAL_REVIEW_REQUIRED'
+  constructor(readonly reason: ProviderFinancialReviewReason) {
+    super('A situação financeira desta cobrança exige conferência.')
+  }
+}
+
 export interface ProviderCreationReader {
   readonly provider: string
   pixCreationReference(paymentId: string): string
@@ -38,6 +48,7 @@ export interface CreatedChargeObservation {
   amountInCents: bigint
   status: ProviderChargeStatus
   paidAt: Date | null
+  reviewReason?: ProviderFinancialReviewReason
   failureReason?: string
   pixQrCode?: PixQrCode
   boleto?: BoletoDetails

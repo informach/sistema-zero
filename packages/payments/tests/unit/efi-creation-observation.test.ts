@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { notificationFailure } from '../../src/application/provider-notification-outcome'
 import { readSettlementCharge } from '../../src/application/settlement/read-settlement-charge'
 import {
   parseCreatedCharge,
@@ -44,6 +45,82 @@ function pix() {
 
 describe('strict creation observations from Efí', () => {
   test.each([
+    'EM_PROCESSAMENTO',
+    'DEVOLVIDO',
+    'NAO_REALIZADO',
+  ])('Pix refund %s remains explicit review, never full-refund or paid proof', async (status) => {
+    const observation = parseCreatedPix(
+      {
+        ...pix(),
+        pix: [{ ...pix().pix[0], devolucoes: [{ id: 'refund1', valor: '1.00', status }] }],
+      },
+      txid,
+    )
+    expect(observation.reviewReason).toBe('REFUND_OBSERVED')
+    expect(observation.status).toBe('PAID')
+    expect(observation.paidAt).toBeNull()
+    const gateway = new FakePixGateway()
+    gateway.observeCreatedCharge = async () => observation
+    await expect(readSettlementCharge(gateway, { method: 'PIX', id: txid })).rejects.toMatchObject({
+      code: 'PROVIDER_FINANCIAL_REVIEW_REQUIRED',
+      reason: 'REFUND_OBSERVED',
+    })
+  })
+  test('review never substitutes for identity validation', async () => {
+    const gateway = new FakePixGateway()
+    gateway.observeCreatedCharge = async () => ({
+      ...parseCreatedCharge({ data: { ...card().data, status: 'refunded' } }, '391'),
+      providerPaymentId: '392',
+    })
+    await expect(
+      readSettlementCharge(gateway, { method: 'CREDIT_CARD', id: '391' }),
+    ).rejects.toMatchObject({
+      code: 'PROVIDER_CREATION_EVIDENCE_INVALID',
+    })
+  })
+  test('a malformed refund cannot be sanitized into an absent warning or accepted receipt', () => {
+    for (const refund of [
+      { id: 'refund1', valor: '1.00', status: ['DEVOLVIDO'] },
+      { id: 'refund1', valor: '1.00', status: 'UNKNOWN' },
+      { id: '../refund1', valor: '1.00', status: 'DEVOLVIDO' },
+      { id: 'refund1', valor: '27.01', status: 'DEVOLVIDO' },
+      { id: 'refund1', valor: 1, status: 'DEVOLVIDO' },
+    ])
+      expect(() =>
+        parseCreatedPix(
+          {
+            ...pix(),
+            pix: [{ ...pix().pix[0], devolucoes: [refund] }],
+          },
+          txid,
+        ),
+      ).toThrow()
+  })
+  test.each([
+    ['settled', 'MANUAL_SETTLEMENT'],
+    ['contested', 'CONTESTED'],
+    ['refunded', 'REFUND_OBSERVED'],
+  ] as const)('preserves native %s as explicit review without inventing its effective date', async (status, reason) => {
+    const raw = { data: { ...card().data, status, paid_at: '2026-11-30T13:00:00Z' } }
+    const observation = parseCreatedCharge(raw, '391')
+    expect(observation.reviewReason).toBe(reason)
+    expect(observation.paidAt).toBeNull()
+    const gateway = new FakePixGateway()
+    gateway.observeCreatedCharge = async () => observation
+    let failure: unknown
+    try {
+      await readSettlementCharge(gateway, { method: 'CREDIT_CARD', id: '391' })
+    } catch (error) {
+      failure = error
+    }
+    expect(failure).toMatchObject({ code: 'PROVIDER_FINANCIAL_REVIEW_REQUIRED', reason })
+    expect(notificationFailure(failure)).toEqual({
+      kind: 'REVIEW',
+      reason:
+        reason === 'MANUAL_SETTLEMENT' ? 'PROVIDER_EVIDENCE_INVALID' : 'REFUND_REQUIRES_REVIEW',
+    })
+  })
+  test.each([
     'banking_billet',
     'credit_card',
   ] as const)('manual settled is not actual paid evidence for %s even with a recorded date', async (method) => {
@@ -67,7 +144,10 @@ describe('strict creation observations from Efí', () => {
         method: method === 'banking_billet' ? 'BOLETO' : 'CREDIT_CARD',
         id: '391',
       }),
-    ).rejects.toMatchObject({ code: 'PROVIDER_CREATION_EVIDENCE_INVALID' })
+    ).rejects.toMatchObject({
+      code: 'PROVIDER_FINANCIAL_REVIEW_REQUIRED',
+      reason: 'MANUAL_SETTLEMENT',
+    })
     expect(gateway.createdCount + gateway.boletoCreatedCount + gateway.cardCreatedCount).toBe(0)
   })
   test('a manual history entry cannot supply or conflict with the actual later paid instant', () => {

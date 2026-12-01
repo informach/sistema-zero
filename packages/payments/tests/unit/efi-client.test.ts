@@ -141,6 +141,60 @@ test('creation reader refuses a foreign method and missing response identity', a
   ).toBe(true)
 })
 
+test('native read transport preserves financial warnings without issuing settlement or refund commands', async () => {
+  const txid = '4edf0c0921fd4483868e4cb3a81db922'
+  let status = 'settled'
+  const calls = installFetch(({ url }) => {
+    if (url.endsWith('/authorize') || url.endsWith('/oauth/token'))
+      return jsonResponse(200, { access_token: 'controlled-token' })
+    if (url.endsWith('/charge/391'))
+      return jsonResponse(200, {
+        data: {
+          charge_id: 391,
+          custom_id: '4edf0c09-21fd-4483-868e-4cb3a81db922',
+          total: 2700,
+          items: [{ value: 2700, amount: 1 }],
+          status,
+          payment: { method: 'banking_billet', created_at: '2026-11-30 10:00:00' },
+        },
+      })
+    if (url.endsWith(`/cob/${txid}`))
+      return jsonResponse(200, {
+        txid,
+        status: 'CONCLUIDA',
+        valor: { original: '27.00' },
+        pix: [
+          {
+            valor: '27.00',
+            horario: '2026-11-30T13:00:00Z',
+            devolucoes: [{ id: 'refund1', valor: '1.00', status: 'EM_PROCESSAMENTO' }],
+          },
+        ],
+      })
+    return jsonResponse(404, {})
+  })
+  const gateway = new EfiPaymentGateway(pixClient(), creationCobrancasClient())
+  for (const [native, reason] of [
+    ['settled', 'MANUAL_SETTLEMENT'],
+    ['contested', 'CONTESTED'],
+    ['refunded', 'REFUND_OBSERVED'],
+  ] as const) {
+    status = native
+    const observed = await gateway.observeCreatedCharge({ method: 'BOLETO', id: '391' })
+    expect(observed.reviewReason).toBe(reason)
+    expect(observed.paidAt).toBeNull()
+    expect(observed.providerPaymentId).toBe('391')
+  }
+  const observed = await gateway.observeCreatedCharge({ method: 'PIX', id: txid })
+  expect(observed.reviewReason).toBe('REFUND_OBSERVED')
+  expect(observed.paidAt).toBeNull()
+  expect(
+    calls
+      .filter((call) => !call.url.endsWith('/authorize') && !call.url.endsWith('/oauth/token'))
+      .map((call) => call.method),
+  ).toEqual(['GET', 'GET', 'GET', 'GET'])
+})
+
 function pixClient(overrides: Partial<ConstructorParameters<typeof EfiClient>[0]> = {}) {
   return new EfiClient({
     clientId: 'id',

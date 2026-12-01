@@ -2,6 +2,7 @@ import type { BoletoDetails } from '../../../domain/payment/payment.aggregate'
 import type {
   CreatedChargeObservation,
   CreatedSubscriptionObservation,
+  ProviderFinancialReviewReason,
 } from '../../../domain/ports/provider-creation-observation'
 import { ProviderCreationEvidenceError } from '../../../domain/ports/provider-creation-observation'
 import { cardFailureReason } from './card-failure-reason'
@@ -176,6 +177,14 @@ export function parseCreatedCharge(raw: unknown, expectedId: string): CreatedCha
   const status =
     method === 'CREDIT_CARD' ? mapCardStatus(data.status) : mapCobrancasStatus(data.status)
   const amountInCents = principal(data)
+  const reviewReason: ProviderFinancialReviewReason | undefined =
+    data.status === 'settled'
+      ? 'MANUAL_SETTLEMENT'
+      : data.status === 'contested'
+        ? 'CONTESTED'
+        : data.status === 'refunded'
+          ? 'REFUND_OBSERVED'
+          : undefined
   if (method === 'CREDIT_CARD' && integer(data.total) !== amountInCents) return invalid()
   return {
     providerPaymentId,
@@ -184,7 +193,11 @@ export function parseCreatedCharge(raw: unknown, expectedId: string): CreatedCha
     currency: currency(data),
     amountInCents,
     status,
-    paidAt: status === 'PAID' ? (chargePaidAt(data, method === 'CREDIT_CARD') ?? null) : null,
+    paidAt:
+      status === 'PAID' && !reviewReason
+        ? (chargePaidAt(data, method === 'CREDIT_CARD') ?? null)
+        : null,
+    ...(reviewReason ? { reviewReason } : {}),
     ...(method === 'BOLETO' && payment?.banking_billet != null
       ? { boleto: boletoInstructions(payment) }
       : {}),
@@ -266,17 +279,30 @@ export function parseCreatedPix(raw: unknown, expectedTxid: string): CreatedChar
     }
   }
   let paidAt: Date | undefined
+  let reviewReason: ProviderFinancialReviewReason | undefined
   if (data.pix !== undefined) {
     if (!Array.isArray(data.pix) || data.pix.length > 100) return invalid()
     let received = 0n
     for (const value of data.pix) {
       const pix = object(value)
-      if (
-        pix.devolucoes !== undefined &&
-        (!Array.isArray(pix.devolucoes) || pix.devolucoes.length > 0)
-      )
-        return invalid()
-      received += pixAmount(pix.valor)
+      const receivedAmount = pixAmount(pix.valor)
+      if (pix.devolucoes !== undefined) {
+        if (!Array.isArray(pix.devolucoes) || pix.devolucoes.length > 100) return invalid()
+        for (const value of pix.devolucoes) {
+          const refund = object(value)
+          if (
+            typeof refund.id !== 'string' ||
+            !/^[a-zA-Z0-9]{1,35}$/.test(refund.id) ||
+            typeof refund.status !== 'string' ||
+            !['EM_PROCESSAMENTO', 'DEVOLVIDO', 'NAO_REALIZADO'].includes(refund.status) ||
+            pixAmount(refund.valor) > receivedAmount
+          )
+            return invalid()
+          // A warning, not confirmation of a full refund. The request instant is not settlement.
+          reviewReason = 'REFUND_OBSERVED'
+        }
+      }
+      received += receivedAmount
       if (status === 'PAID' && data.pix.length === 1 && pix.horario !== undefined) {
         if (typeof pix.horario !== 'string' || !/(?:Z|[+-]\d{2}:\d{2})$/.test(pix.horario))
           return invalid()
@@ -292,7 +318,8 @@ export function parseCreatedPix(raw: unknown, expectedTxid: string): CreatedChar
     currency: currency(data),
     amountInCents,
     status,
-    paidAt: paidAt ?? null,
+    paidAt: reviewReason ? null : (paidAt ?? null),
+    ...(reviewReason ? { reviewReason } : {}),
     ...(copiaECola ? { pixQrCode: { copiaECola, ...(locationId ? { locationId } : {}) } } : {}),
     ...(expiresAt ? { expiresAt } : {}),
   }

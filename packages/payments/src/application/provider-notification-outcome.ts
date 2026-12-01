@@ -1,6 +1,7 @@
 import { TooManyRequestsError } from '@sistemazero/core/http'
 import {
   ProviderCreationEvidenceError,
+  ProviderFinancialReviewRequiredError,
   ProviderObservationExpiredError,
 } from '../domain/ports/provider-creation-observation'
 import type { NotificationResult } from '../domain/ports/provider-notification-queue.port'
@@ -23,6 +24,14 @@ export function notificationFailure(error: unknown): NotificationResult {
   if (error instanceof TooManyRequestsError) return { kind: 'REVIEW', reason: 'TOO_MANY_ENTRIES' }
   if (error instanceof ProviderObservationExpiredError)
     return { kind: 'RETRY', reason: 'SOURCE_READ_EXPIRED' }
+  if (error instanceof ProviderFinancialReviewRequiredError)
+    return {
+      kind: 'REVIEW',
+      reason:
+        error.reason === 'MANUAL_SETTLEMENT'
+          ? 'PROVIDER_EVIDENCE_INVALID'
+          : 'REFUND_REQUIRES_REVIEW',
+    }
   if (error instanceof ProviderCreationEvidenceError)
     return { kind: 'REVIEW', reason: 'PROVIDER_EVIDENCE_INVALID' }
   if (error instanceof ValidationError || error instanceof InvalidStateTransitionError)

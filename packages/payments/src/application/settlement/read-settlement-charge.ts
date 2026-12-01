@@ -2,6 +2,7 @@ import type { ProviderCharge } from '../../domain/ports/payment-gateway.port'
 import {
   ProviderCreationEvidenceError,
   type ProviderCreationReader,
+  ProviderFinancialReviewRequiredError,
   ProviderObservationExpiredError,
 } from '../../domain/ports/provider-creation-observation'
 
@@ -18,9 +19,11 @@ export async function readSettlementCharge(
   if (
     proof.providerPaymentId !== input.id ||
     proof.method !== input.method ||
-    proof.currency !== 'BRL' ||
-    (proof.status === 'PAID' && (!proof.paidAt || !Number.isFinite(proof.paidAt.getTime())))
+    proof.currency !== 'BRL'
   )
+    throw new ProviderCreationEvidenceError()
+  if (proof.reviewReason) throw new ProviderFinancialReviewRequiredError(proof.reviewReason)
+  if (proof.status === 'PAID' && (!proof.paidAt || !Number.isFinite(proof.paidAt.getTime())))
     throw new ProviderCreationEvidenceError()
   return {
     providerPaymentId: proof.providerPaymentId,
