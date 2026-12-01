@@ -26,9 +26,10 @@ import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { formatCents } from '@/lib/format'
 
 type OfferState = FamilyPricingStateView['offers'][number]
+type Approval = FamilyPricingStateView['approvals'][number]
 type Action =
-  | { kind: 'draft' | 'publish' | 'withdraw'; offer: OfferState }
-  | { kind: 'revoke'; approval: FamilyPricingStateView['approvals'][number] }
+  | { kind: 'draft' | 'publish' | 'withdraw' | 'discard'; offerId: string }
+  | { kind: 'revoke'; approvalId: string }
 
 const OFFER_STATUS: Record<OfferState['offerStatus'], string> = {
   draft: 'Rascunho',
@@ -126,6 +127,8 @@ export function FamilyPriceRevisions({
                 {view.offers.map((offer) => {
                   const latest = offer.revisions[0]
                   const head = offer.head
+                  const draft = latest?.state === 'draft' ? latest : null
+                  const staleDraft = draft !== null && draft.sourceSha256 !== view.sourceSha256
                   return (
                     <TableRow key={offer.offerId} data-offer={offer.code}>
                       <TableCell className="whitespace-normal align-top">
@@ -149,23 +152,47 @@ export function FamilyPriceRevisions({
                         ) : (
                           <p className="text-muted-foreground">Sem revisão publicada</p>
                         )}
-                        {latest && latest.state === 'draft' ? (
+                        {draft ? (
                           <p className="mt-1 text-muted-foreground">
-                            Revisão {latest.revision} aguardando publicação
+                            Revisão {draft.revision} aguardando publicação
+                          </p>
+                        ) : null}
+                        {staleDraft ? (
+                          <p className="mt-1 font-medium text-destructive">
+                            Rascunho feito com outra versão da tabela de preços. Descarte e crie uma
+                            revisão nova.
                           </p>
                         ) : null}
                       </TableCell>
                       <TableCell className="align-top">
                         <div className="flex flex-wrap justify-end gap-2">
-                          {latest && latest.state === 'draft' ? (
-                            <Button size="sm" onClick={() => setAction({ kind: 'publish', offer })}>
-                              Publicar revisão {latest.revision}
-                            </Button>
+                          {draft ? (
+                            <>
+                              {staleDraft ? null : (
+                                <Button
+                                  size="sm"
+                                  onClick={() =>
+                                    setAction({ kind: 'publish', offerId: offer.offerId })
+                                  }
+                                >
+                                  Publicar revisão {draft.revision}
+                                </Button>
+                              )}
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() =>
+                                  setAction({ kind: 'discard', offerId: offer.offerId })
+                                }
+                              >
+                                Descartar rascunho
+                              </Button>
+                            </>
                           ) : (
                             <Button
                               size="sm"
                               variant="outline"
-                              onClick={() => setAction({ kind: 'draft', offer })}
+                              onClick={() => setAction({ kind: 'draft', offerId: offer.offerId })}
                             >
                               Nova revisão
                             </Button>
@@ -174,7 +201,9 @@ export function FamilyPriceRevisions({
                             <Button
                               size="sm"
                               variant="outline"
-                              onClick={() => setAction({ kind: 'withdraw', offer })}
+                              onClick={() =>
+                                setAction({ kind: 'withdraw', offerId: offer.offerId })
+                              }
                             >
                               Retirar
                             </Button>
@@ -226,7 +255,7 @@ export function FamilyPriceRevisions({
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => setAction({ kind: 'revoke', approval })}
+                        onClick={() => setAction({ kind: 'revoke', approvalId: approval.id })}
                       >
                         Revogar
                       </Button>
@@ -246,12 +275,14 @@ export function FamilyPriceRevisions({
       )}
       <RevisionDialog
         action={action}
+        view={view}
         send={send}
         onClose={() => setAction(null)}
         onDone={() => {
           setAction(null)
           void load()
         }}
+        onFailure={() => void load()}
       />
     </Card>
   )
@@ -259,29 +290,36 @@ export function FamilyPriceRevisions({
 
 type Send = ReturnType<typeof useCommunityRequests>['send']
 
-/** Um operationId por intenção: repetir depois de resposta perdida consulta a mesma operação. */
+/**
+ * Um id por intenção e por pedido: repetir depois de resposta perdida consulta a mesma
+ * operação; corrigir um campo só gera id novo para o pedido que mudou.
+ */
 function useOperation() {
-  const current = useRef<{ fingerprint: string; ids: Record<string, string> } | null>(null)
-  return (fingerprint: string, names: readonly string[]) => {
-    if (current.current?.fingerprint !== fingerprint)
-      current.current = {
-        fingerprint,
-        ids: Object.fromEntries(names.map((name) => [name, crypto.randomUUID()])),
-      }
-    return current.current.ids
+  const current = useRef(new Map<string, { fingerprint: string; id: string }>())
+  return (name: string, fingerprint: string) => {
+    const known = current.current.get(name)
+    if (known?.fingerprint === fingerprint) return known.id
+    const id = crypto.randomUUID()
+    current.current.set(name, { fingerprint, id })
+    return id
   }
 }
 
 function RevisionDialog({
   action,
+  view,
   send,
   onClose,
   onDone,
+  onFailure,
 }: {
   action: Action | null
+  view: FamilyPricingStateView | null
   send: Send
   onClose: () => void
   onDone: () => void
+  /** Falha (conflito, aceite inválido): a página relê o estado; o diálogo continua aberto. */
+  onFailure: () => void
 }) {
   const id = useId()
   const operation = useOperation()
@@ -289,14 +327,23 @@ function RevisionDialog({
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const actionKey = action
-    ? `${action.kind}:${action.kind === 'revoke' ? action.approval.id : action.offer.offerId}`
+    ? `${action.kind}:${action.kind === 'revoke' ? action.approvalId : action.offerId}`
     : null
   useEffect(() => {
     setFields(actionKey?.startsWith('draft:') ? { guaranteeDays: '7' } : {})
     setError(null)
   }, [actionKey])
-  if (!action) return null
-  const offer = action.kind === 'revoke' ? null : action.offer
+  if (!action || !view) return null
+  // Sempre o estado mais recente: depois de um conflito, o head e o rascunho são relidos.
+  const offer: OfferState | null =
+    action.kind === 'revoke'
+      ? null
+      : (view.offers.find((item) => item.offerId === action.offerId) ?? null)
+  const approval: Approval | null =
+    action.kind === 'revoke'
+      ? (view.approvals.find((item) => item.id === action.approvalId) ?? null)
+      : null
+  if (action.kind === 'revoke' ? !approval : !offer) return null
   const latest = offer?.revisions[0]
   const value = (name: string) => fields[name] ?? ''
   const field = (name: string, label: string, props: Record<string, unknown> = {}) => (
@@ -323,9 +370,11 @@ function RevisionDialog({
       setSaving(true)
       if (action.kind === 'revoke') {
         if (!trimmed.reason) throw new Error('Explique por que o aceite será revogado.')
-        await send(`/api/catalog/family-prices/approvals/${action.approval.id}/revoke`, 'POST', {
+        await send(`/api/catalog/family-prices/approvals/${action.approvalId}/revoke`, 'POST', {
           reason: trimmed.reason,
         })
+      } else if (!offer) {
+        throw new Error('Esta oferta não está mais na lista. Atualize as revisões.')
       } else if (action.kind === 'draft') {
         const guaranteeDays = Number(trimmed.guaranteeDays)
         if (
@@ -340,9 +389,9 @@ function RevisionDialog({
             'Informe a versão, o endereço https e o SHA-256 (64 caracteres) dos termos, e a garantia em dias.',
           )
         const body = {
-          offerId: action.offer.offerId,
-          expectedPreviousRevision: action.offer.latestRevision,
-          sourceCode: action.offer.code,
+          offerId: offer.offerId,
+          expectedPreviousRevision: offer.latestRevision,
+          sourceCode: offer.code,
           terms: {
             version: trimmed.termsVersion,
             sha256: trimmed.termsSha256,
@@ -350,10 +399,9 @@ function RevisionDialog({
           },
           guaranteeDays,
         }
-        const ids = operation(JSON.stringify(body), ['revisionId'])
         await send('/api/catalog/family-prices/revisions', 'POST', {
           ...body,
-          revisionId: ids.revisionId,
+          revisionId: operation('revision', JSON.stringify(body)),
         })
       } else if (action.kind === 'publish') {
         if (latest?.state !== 'draft') throw new Error('Não há revisão para publicar.')
@@ -365,39 +413,71 @@ function RevisionDialog({
             throw new Error(
               'Informe o endereço https e o SHA-256 (64 caracteres) dos dois documentos de aceite.',
             )
-        const fingerprint = JSON.stringify({ revision: latest.id, ...trimmed })
-        const ids = operation(fingerprint, ['pricing', 'delivery', 'publish'])
+        if (latest.sourceSha256 !== view.sourceSha256)
+          throw new Error('Rascunho feito com outra versão da tabela de preços. Descarte-o.')
+        // Cada aceite tem id próprio: corrigir um documento não duplica o outro aceite.
+        const refs: Record<string, string> = {}
         for (const [kind, prefix] of [
           ['pricing', 'pricing'],
           ['delivery_qualification', 'delivery'],
-        ] as const)
+        ] as const) {
+          const document = {
+            revision: latest.id,
+            url: trimmed[`${prefix}Url`],
+            sha256: trimmed[`${prefix}Sha256`],
+          }
+          refs[prefix] = operation(prefix, JSON.stringify(document))
           await send('/api/catalog/family-prices/approvals', 'POST', {
-            approvalId: ids[prefix],
+            approvalId: refs[prefix],
             kind,
             scope: 'homologation',
-            sourceSha256: latest.sourceSha256,
-            offerIds: [action.offer.offerId],
-            documentUrl: trimmed[`${prefix}Url`],
-            documentSha256: trimmed[`${prefix}Sha256`],
+            revisionIds: [latest.id],
+            documentUrl: document.url,
+            documentSha256: document.sha256,
           })
+        }
+        const publish = {
+          revision: latest.id,
+          expectedHeadId: offer.head?.revisionId ?? null,
+          pricingApprovalRecordRef: refs.pricing,
+          deliveryQualificationRecordRef: refs.delivery,
+        }
         await send(`/api/catalog/family-prices/revisions/${latest.id}/publish`, 'POST', {
-          operationId: ids.publish,
-          expectedHeadId: action.offer.head?.revisionId ?? null,
-          pricingApprovalRecordRef: ids.pricing,
-          deliveryQualificationRecordRef: ids.delivery,
+          operationId: operation('publish', JSON.stringify(publish)),
+          expectedHeadId: publish.expectedHeadId,
+          pricingApprovalRecordRef: publish.pricingApprovalRecordRef,
+          deliveryQualificationRecordRef: publish.deliveryQualificationRecordRef,
         })
       } else {
-        const headId = action.offer.head?.revisionId
-        if (!headId) throw new Error('Não há revisão publicada para retirar.')
-        if (!trimmed.reason) throw new Error('Explique por que a revisão será retirada.')
-        const ids = operation(JSON.stringify({ headId, reason: trimmed.reason }), ['operation'])
-        await send(`/api/catalog/family-prices/revisions/${headId}/withdraw`, 'POST', {
-          operationId: ids.operation,
+        // Retirar a revisão publicada ou descartar o rascunho pendente (mesma operação no Catalog).
+        const target =
+          action.kind === 'discard'
+            ? latest?.state === 'draft'
+              ? latest.id
+              : null
+            : offer.head?.state === 'published'
+              ? offer.head.revisionId
+              : null
+        if (!target)
+          throw new Error(
+            action.kind === 'discard'
+              ? 'Não há rascunho para descartar.'
+              : 'Não há revisão publicada para retirar.',
+          )
+        if (!trimmed.reason)
+          throw new Error(
+            action.kind === 'discard'
+              ? 'Explique por que o rascunho será descartado.'
+              : 'Explique por que a revisão será retirada.',
+          )
+        await send(`/api/catalog/family-prices/revisions/${target}/withdraw`, 'POST', {
+          operationId: operation('withdraw', JSON.stringify({ target, reason: trimmed.reason })),
           reason: trimmed.reason,
         })
       }
       onDone()
     } catch (cause) {
+      if (!isCanceledCommunityRequest(cause)) onFailure()
       if (!isCanceledCommunityRequest(cause))
         setError(
           message(
@@ -411,13 +491,15 @@ function RevisionDialog({
   }
 
   const title =
-    action.kind === 'revoke'
-      ? 'Revogar o aceite'
-      : action.kind === 'draft'
-        ? 'Nova revisão de preço'
-        : action.kind === 'publish'
-          ? `Publicar revisão ${latest?.revision ?? ''}`
-          : 'Retirar a revisão publicada'
+    action.kind === 'discard'
+      ? 'Descartar o rascunho'
+      : action.kind === 'revoke'
+        ? 'Revogar o aceite'
+        : action.kind === 'draft'
+          ? 'Nova revisão de preço'
+          : action.kind === 'publish'
+            ? `Publicar revisão ${latest?.revision ?? ''}`
+            : 'Retirar a revisão publicada'
   return (
     <Dialog
       open
@@ -435,13 +517,15 @@ function RevisionDialog({
           </Button>
           <Button type="submit" form={`${id}-form`} disabled={saving}>
             {saving ? <Spinner /> : null}
-            {action.kind === 'revoke'
-              ? 'Revogar aceite'
-              : action.kind === 'draft'
-                ? 'Criar revisão'
-                : action.kind === 'publish'
-                  ? 'Registrar aceites e publicar'
-                  : 'Retirar revisão'}
+            {action.kind === 'discard'
+              ? 'Descartar rascunho'
+              : action.kind === 'revoke'
+                ? 'Revogar aceite'
+                : action.kind === 'draft'
+                  ? 'Criar revisão'
+                  : action.kind === 'publish'
+                    ? 'Registrar aceites e publicar'
+                    : 'Retirar revisão'}
           </Button>
         </div>
       }
@@ -494,7 +578,11 @@ function RevisionDialog({
           </>
         ) : (
           <label htmlFor={`${id}-reason`} className="block space-y-2 text-sm font-medium">
-            {action.kind === 'revoke' ? 'Motivo da revogação' : 'Motivo da retirada'}
+            {action.kind === 'revoke'
+              ? 'Motivo da revogação'
+              : action.kind === 'discard'
+                ? 'Motivo do descarte'
+                : 'Motivo da retirada'}
             <Textarea
               id={`${id}-reason`}
               required

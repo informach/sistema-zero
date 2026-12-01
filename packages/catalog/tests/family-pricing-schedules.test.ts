@@ -1,24 +1,25 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import {
-  calculateSchedulePrice,
-  type PreparedPriceTable,
-  PriceCalculationError,
-} from '@sistemazero/core/family-commerce'
+import { calculateSchedulePrice, type PreparedPriceTable } from '@sistemazero/core/family-commerce'
 import {
   buildFamilyQuote,
   FamilyPriceRevisionSchema,
 } from '../src/domain/pricing/family-price-revision'
-import { buildPreparedPricing } from '../src/domain/pricing/prepared-schedules'
+import {
+  buildPreparedPricing,
+  calculatePreparedPrice,
+  preparedScheduleId,
+} from '../src/domain/pricing/prepared-schedules'
 import {
   buildFamilyPriceDrafts,
+  type FamilyDraftOffer,
   type FamilyPricingSource,
   familyPricingSource,
   simulateFamilyPriceDrafts,
 } from '../src/domain/pricing/pricing-table'
 
 const asOf = '2026-12-01T12:00:00.000Z'
-const options = { scheduleIdForCode: () => randomUUID(), version: 1, validFrom: asOf }
+const options = { version: 1, validFrom: asOf }
 function prepared(source: FamilyPricingSource = familyPricingSource()) {
   return buildPreparedPricing(source, options)
 }
@@ -27,30 +28,16 @@ function table(code: string, source?: FamilyPricingSource): PreparedPriceTable {
   if (!found) throw new Error(`Tabela ${code} ausente.`)
   return found
 }
-function total(
-  code: string,
-  quantity: number,
-  qualifying = quantity,
-  source?: FamilyPricingSource,
-) {
-  return calculateSchedulePrice(table(code, source).schedule, {
+function total(code: string, quantity: number, qualifying?: number, source?: FamilyPricingSource) {
+  return calculatePreparedPrice(table(code, source), {
+    quantity,
     qualifyingQuantity: qualifying,
-    billableQuantity: quantity,
     asOf,
   }).grossCents
 }
-function errorCode(action: () => unknown) {
-  try {
-    action()
-  } catch (error) {
-    if (error instanceof PriceCalculationError) return error.code
-    throw error
-  }
-  return null
-}
 
 describe('uma configuração: tabelas preparadas sem publicação (R74, R75, R92)', () => {
-  test('todas vêm da fonte com hash, ficam sem publicar e sem lacuna de preço', () => {
+  test('todas vêm da fonte com hash, ficam sem publicar, sem lacuna de preço e com id estável', () => {
     const view = prepared()
     expect(view.sourceSha256).toBe(familyPricingSource().sourceSha256)
     expect(view.approvalState).toBe('hypothesis')
@@ -59,17 +46,33 @@ describe('uma configuração: tabelas preparadas sem publicação (R74, R75, R92
       expect(item.schedule.policyVersion).toBe(familyPricingSource().prices.version)
       expect(item.schedule.bands[0]?.from).toBe(1)
       expect(item.schedule.bands.at(-1)?.through).toBeNull()
+      expect(item.schedule.id).toBe(preparedScheduleId(view.sourceSha256, item.code))
     }
-    // A fase 1 não publica B2B: nenhuma tabela institucional vira rascunho de oferta familiar.
+    expect(prepared().tables.map((item) => item.schedule.id)).toEqual(
+      view.tables.map((item) => item.schedule.id),
+    )
+    // A fase 1 não publica B2B: nenhuma tabela preparada vira rascunho de oferta familiar.
     const familyCodes = new Set(
-      buildFamilyPriceDrafts(options).map((draft) => draft.code as string),
+      buildFamilyPriceDrafts({ ...options, scheduleIdForCode: () => randomUUID() }).map(
+        (draft) => draft.code as string,
+      ),
     )
     expect(view.tables.some((item) => familyCodes.has(item.code))).toBe(false)
-    expect(
-      view.tables
-        .filter((item) => item.schedule.buyer === 'institution')
-        .every((item) => item.releasedBy !== 'P1-16'),
-    ).toBe(true)
+  })
+
+  test('cada tabela diz se o preço é mensal, total do prazo ou por compra', () => {
+    const basis = Object.fromEntries(prepared().tables.map((item) => [item.code, item.priceBasis]))
+    expect(basis).toMatchObject({
+      'parceria-familiar-mensal': 'per_month',
+      'parceria-familiar-6-meses': 'term_total',
+      'flex-escola-vaga': 'per_month',
+      'reserva-anual-vaga': 'per_month',
+      'biblioteca-instituicao-mensal': 'per_month',
+      'biblioteca-instituicao-12-meses': 'term_total',
+      'oficinas-presencial-unidade': 'per_month',
+      'oficina-oficial-online-ingresso': 'per_purchase',
+    })
+    expect(table('reserva-anual-vaga')).toMatchObject({ termMonths: 12, autoRenew: false })
   })
 
   test('T26 parceria: limites 1/9/10/29/30/99/100 famílias e programa novo na faixa inicial', () => {
@@ -89,17 +92,19 @@ describe('uma configuração: tabelas preparadas sem publicação (R74, R75, R92
     expect(total('parceria-familiar-6-meses', 1, 100)).toBe(34900)
   })
 
-  test('T26 Flex: mínimo de dez vagas, preço por vaga', () => {
-    expect(errorCode(() => total('flex-escola-vaga', 9))).toBe('MINIMUM_QUANTITY')
-    expect(total('flex-escola-vaga', 10)).toBe(49900)
-    expect(errorCode(() => total('flex-parceira-vaga', 9))).toBe('MINIMUM_QUANTITY')
-    expect(total('flex-parceira-vaga', 11)).toBe(11 * 4990)
+  test('T26 Flex: piso de dez vagas (R$ 499) e preço por vaga acima dele', () => {
+    for (const code of ['flex-escola-vaga', 'flex-parceira-vaga']) {
+      expect(total(code, 1)).toBe(49900)
+      expect(total(code, 8)).toBe(49900)
+      expect(total(code, 10)).toBe(49900)
+      expect(total(code, 11)).toBe(11 * 4990)
+    }
   })
 
-  test('T26 Reserva: mínimo cinquenta e blocos marginais 50/51/100/101/250', () => {
-    expect(errorCode(() => total('reserva-anual-vaga', 49))).toBe('MINIMUM_QUANTITY')
+  test('T26 Reserva: piso de cinquenta e blocos marginais 50/51/100/101/250', () => {
     const first = 50 * 3990
     const second = first + 50 * 3490
+    expect(total('reserva-anual-vaga', 49)).toBe(first)
     expect(total('reserva-anual-vaga', 50)).toBe(first)
     expect(total('reserva-anual-vaga', 51)).toBe(first + 3490)
     expect(total('reserva-anual-vaga', 100)).toBe(second)
@@ -112,7 +117,7 @@ describe('uma configuração: tabelas preparadas sem publicação (R74, R75, R92
       (entry) => entry.schedule.calculation === 'graduated',
     )) {
       let previous = 0
-      for (let quantity = item.schedule.minimumQuantity; quantity <= 300; quantity++) {
+      for (let quantity = 1; quantity <= 300; quantity++) {
         const value = total(item.code, quantity)
         expect(value).toBeGreaterThanOrEqual(previous)
         previous = value
@@ -139,7 +144,7 @@ describe('uma configuração: tabelas preparadas sem publicação (R74, R75, R92
     expect(total('oficinas-online-turma-unidade', 10)).toBe(4 * 104900 + 5 * 99900 + 96900)
   })
 
-  test('regras preparadas vêm da mesma fonte (oficinas, faturamento e programa)', () => {
+  test('regras preparadas trazem tudo o que a fonte define (oficinas, faturamento, cancelamento)', () => {
     const { rules } = prepared()
     expect(rules.officialWorkshops).toMatchObject({
       onlineCapacity: 8,
@@ -148,6 +153,12 @@ describe('uma configuração: tabelas preparadas sem publicação (R74, R75, R92
       continuationDays: 30,
       consultExportDays: 90,
     })
+    expect(rules.officialWorkshops.onsiteReferenceCondition.length).toBeGreaterThan(0)
+    expect(rules.officialWorkshopCancellation).toMatchObject({
+      guaranteeDays: 7,
+      beforeStart: 'allocated_price_full_refund',
+      processingTargetBusinessDays: 10,
+    })
     expect(rules.institutionWorkshops).toMatchObject({
       educatorsPerUnit: 4,
       onsiteParticipants: 40,
@@ -155,9 +166,23 @@ describe('uma configuração: tabelas preparadas sem publicação (R74, R75, R92
       classroomParticipants: 40,
       includedOccurrencesPerMonth: 8,
       maxMinutesPerOccurrence: 60,
+      participantContentLicenseRequired: true,
     })
-    expect(rules.institutionBilling).toMatchObject({ cutoffDay: 1, statementDay: 3, dueDay: 10 })
+    expect(rules.institutionBilling).toMatchObject({
+      cutoffDay: 1,
+      statementDay: 3,
+      dueDay: 10,
+      initialPeriod: 'calendar_prorata',
+    })
     expect(total('oficina-oficial-online-ingresso', 1)).toBe(8990)
+  })
+
+  test('a fonte recusa campo desconhecido em vez de descartá-lo', () => {
+    const extra = structuredClone(familyPricingSource()) as FamilyPricingSource & {
+      prices: Record<string, unknown>
+    }
+    extra.prices.nova_regra = { cents: 1 }
+    expect(() => buildPreparedPricing(extra, options)).toThrow()
   })
 })
 
@@ -167,32 +192,23 @@ describe('T34 e cenário 5: mudar um parâmetro muda tabela e cotação pelo mes
     change(source.prices)
     return source
   }
-
-  test('anual direto: rascunho simulado e cotação acompanham o novo valor', () => {
-    const changed = mutated((prices) => {
-      prices.family_complete.annual_cents = 99900
-    })
-    const [draft] = simulateFamilyPriceDrafts(changed, options).filter(
-      (item) => item.code === 'familia-completa-12-meses-v1',
-    )
-    if (!draft) throw new Error('Rascunho ausente.')
-    expect(draft.schedule.bands[0]?.unitPriceCents).toBe(99900)
-    // Simulação não é publicável; o cálculo da tabela é o mesmo usado pela cotação.
-    expect(
-      calculateSchedulePrice(draft.schedule, { qualifyingQuantity: 1, billableQuantity: 1, asOf })
-        .grossCents,
-    ).toBe(99900)
-    const sourceDraft = buildFamilyPriceDrafts(options).find(
-      (item) => item.code === 'familia-completa-12-meses-v1',
-    )
-    if (!sourceDraft) throw new Error('Rascunho da fonte ausente.')
+  /**
+   * O motor de cotação só aceita revisão da fonte empacotada. Para provar o cálculo com o
+   * parâmetro novo, a tabela simulada é marcada como fonte apenas neste teste.
+   */
+  function quoteFor(draft: FamilyDraftOffer) {
+    const asSource: FamilyDraftOffer = {
+      ...draft,
+      approvalState: 'hypothesis',
+      provenance: { kind: 'source', sourceSha256: 'f'.repeat(64) },
+    }
     const revision = FamilyPriceRevisionSchema.parse({
       id: randomUUID(),
       offerId: randomUUID(),
       productId: randomUUID(),
       description: 'Anual',
       revision: 1,
-      draft: sourceDraft,
+      draft: asSource,
       terms: {
         version: 'termos-v1',
         sha256: 'd'.repeat(64),
@@ -202,7 +218,7 @@ describe('T34 e cenário 5: mudar um parâmetro muda tabela e cotação pelo mes
       createdAt: asOf,
       createdBy: randomUUID(),
     })
-    const quoted = buildFamilyQuote(
+    return buildFamilyQuote(
       {
         quoteId: randomUUID(),
         checkoutContextId: randomUUID(),
@@ -224,10 +240,39 @@ describe('T34 e cenário 5: mudar um parâmetro muda tabela e cotação pelo mes
         checkoutTermsVersion: 'checkout-v1',
         newId: () => randomUUID(),
       },
+    ).snapshot.saleTotalCents
+  }
+  function annual(drafts: readonly FamilyDraftOffer[]) {
+    const found = drafts.find((item) => item.code === 'familia-completa-12-meses-v1')
+    if (!found) throw new Error('Rascunho anual ausente.')
+    return found
+  }
+
+  test('anual direto: tabela e cotação acompanham o novo valor pelo mesmo delta', () => {
+    const draftOptions = { ...options, scheduleIdForCode: () => randomUUID() }
+    const original = annual(buildFamilyPriceDrafts(draftOptions))
+    const changed = annual(
+      simulateFamilyPriceDrafts(
+        mutated((prices) => {
+          prices.family_complete.annual_cents = 99900
+        }),
+        draftOptions,
+      ),
     )
-    // Tabela da fonte e cotação coincidem; a diferença da simulação é exatamente o delta.
-    expect(quoted.snapshot.saleTotalCents).toBe(sourceDraft.schedule.bands[0]?.unitPriceCents)
-    expect(99900 - quoted.snapshot.saleTotalCents).toBe(99900 - 97000)
+    const tableDelta =
+      calculateSchedulePrice(changed.schedule, { qualifyingQuantity: 1, billableQuantity: 1, asOf })
+        .grossCents -
+      calculateSchedulePrice(original.schedule, {
+        qualifyingQuantity: 1,
+        billableQuantity: 1,
+        asOf,
+      }).grossCents
+    expect(quoteFor(original)).toBe(97000)
+    expect(quoteFor(changed)).toBe(99900)
+    expect(quoteFor(changed) - quoteFor(original)).toBe(tableDelta)
+    expect(tableDelta).toBe(2900)
+    // A simulação continua sem poder ser publicada.
+    expect(changed.provenance.kind).toBe('simulation')
   })
 
   test('tabelas preparadas: bloco da Reserva e faixa da parceria mudam totais pelo delta', () => {
@@ -238,10 +283,12 @@ describe('T34 e cenário 5: mudar um parâmetro muda tabela e cotação pelo mes
       block.monthly_cents_per_seat += 100
       tier.monthly_cents -= 500
     })
-    expect(total('reserva-anual-vaga', 100, 100, changed) - total('reserva-anual-vaga', 100)).toBe(
-      50 * 100,
+    expect(
+      total('reserva-anual-vaga', 100, undefined, changed) - total('reserva-anual-vaga', 100),
+    ).toBe(50 * 100)
+    expect(total('reserva-anual-vaga', 50, undefined, changed)).toBe(
+      total('reserva-anual-vaga', 50),
     )
-    expect(total('reserva-anual-vaga', 50, 50, changed)).toBe(total('reserva-anual-vaga', 50))
     expect(total('parceria-familiar-mensal', 1, 10, changed)).toBe(7990 - 500)
     expect(total('parceria-familiar-mensal', 1, 9, changed)).toBe(8990)
   })

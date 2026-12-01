@@ -74,23 +74,34 @@ O Catalog decide com essa cobertura e a grava na cotação. Os casos recusados s
 - perfil extra sem plano, ou com prazo diferente do plano da mesma cotação;
 - recurso que já cobre todos os perfis admitidos.
 
+As unidades do mesmo recurso somam juntas, mesmo quando o mensal e o anual estão na mesma cotação. A quantidade não passa dos perfis sem cobertura: contam os admitidos (ou a capacidade do plano do carrinho) mais os perfis extras do carrinho. Perfil extra num plano vigente é recusado. Ele entra no mesmo contrato, com valor proporcional, pela mudança de plano da P1-06.
+
+A reserva (`claim`) exige a cobertura medida de novo, reconfere as regras e grava essa cobertura (`claim_coverage`, migration 0018). Repetir a mesma cotação com cobertura medida de novo devolve a cotação original. A cotação não sabe qual é a família, então duas compras de plano abertas ao mesmo tempo e ainda não pagas não se enxergam aqui. Quem as serializa é o pedido da P1-05, que trava por família antes de cobrar.
+
 Na P1-05 a cobertura passa a vir do `AccessDecision` da P1-03, nunca do navegador. A continuidade explícita (R34) e a escolha tardia dos perfis também ficam com a P1-05.
 
-**Uma configuração só.** A fonte empacotada é validada por inteiro. Parceria por faixa de famílias pagantes, Flex, Reserva, adicionais institucionais (mensal e 12 meses, com o anual igual a dez mensalidades), pacotes de oficinas e ingressos oficiais viram **tabelas preparadas**. São só leitura (`GET /catalog/admin/family-prices/prepared`): sem oferta, sem revisão e sem cotação. Cada tabela indica a etapa que pode publicá-la (P1-16, P2-04, P2-05 ou P2-12). A F1 não publica B2B.
+**Uma configuração só.** A fonte empacotada é validada por inteiro e recusa campo desconhecido. Parceria por faixa de famílias pagantes, Flex, Reserva, adicionais institucionais (mensal e 12 meses, com o anual igual a dez mensalidades), pacotes de oficinas e ingressos oficiais viram **tabelas preparadas**. São só leitura (`GET /catalog/admin/family-prices/prepared`): sem oferta, sem revisão e sem cotação. Cada tabela indica a etapa que pode publicá-la (P1-16, P2-04, P2-05 ou P2-12). A F1 não publica B2B.
 
 As provas cobrem:
 - as faixas do T26 (1/9/10/29/30/99/100 famílias, Flex com mínimo de 10, Reserva com 50/51/100/101/250);
+- os pisos de cobrança da fonte (Flex cobra pelo menos 10 vagas, ou R$ 499; Reserva cobra pelo menos 50), sem recusar a contagem menor;
 - o total progressivo que nunca decresce;
+- a indicação, em cada tabela, de que o preço é mensal, total do prazo ou por compra;
 - a mudança de parâmetro em memória, que altera tabela e cotação pelo mesmo valor (cenário 5 e T34).
 
-**Aceites verificáveis.** A tabela `family_price_approvals` (migration gerada `0017`) registra o aceite de preço e a qualificação da entrega, com documento, hash, escopo (`homologation` ou `sale`), ofertas cobertas, autor e revogação. Publicar uma revisão exige os dois aceites, ativos, distintos, cobrindo a oferta e com o mesmo hash de fonte da revisão. Revogar não despublica; para parar a cotação, retira-se a revisão. O escopo `sale` fica para a ativação final da P1-21, que esta etapa não implementa.
+**Aceites amarrados à revisão.** A tabela `family_price_approvals` (migrations geradas `0017` e `0019`) registra o aceite de preço e a qualificação da entrega. Cada aceite guarda o documento, o hash, o escopo (`homologation` ou `sale`), as **revisões exatas** aceitas, o autor e a revogação; a oferta e a fonte saem das revisões. Publicar uma revisão exige os dois aceites, ativos, distintos e cobrindo aquela revisão. Um aceite da revisão 1 não publica a revisão 2, mesmo na mesma oferta. Revogar não despublica; para parar a cotação, retira-se a revisão.
+
+Limites conhecidos, registrados para a direção:
+- qualquer administrador registra o aceite (a separação entre quem aceita e quem publica é decisão pendente);
+- o hash do documento é declarado, e o Catalog não o confere;
+- o escopo `sale` só será exigido na ativação final da P1-21.
 
 **Leitura e operação.** `GET /catalog/admin/family-prices/state` mostra, por oferta, a revisão vigente, o histórico, as publicações e retiradas, os aceites e a contagem de cotações, sem dados de pedido. O Admin ganhou a seção "Revisões de preço" em `Catálogo → Famílias`, onde se pode:
 - criar uma revisão a partir da fonte;
 - registrar os aceites de homologação e publicar;
 - retirar com motivo.
 
-Cada ação guarda o mesmo identificador para retomar depois de resposta perdida. O seed (`db:seed plan|status|apply`) inspeciona as 13 ofertas familiares contra a fonte, com o head de cada uma. O `apply` nunca cria nem altera esses cadastros.
+Também é possível descartar um rascunho e revogar um aceite. Rascunho feito com outra versão da tabela não pode ser publicado. Cada pedido guarda seu próprio identificador para retomar depois de resposta perdida, e corrigir um documento não duplica o outro aceite. Depois de uma falha, a tela relê o estado. O seed (`db:seed plan|status|apply`) inspeciona as 13 ofertas familiares contra a fonte, com o head de cada uma. O `apply` nunca cria nem altera esses cadastros.
 
 **Cenários obrigatórios do plano.**
 
@@ -100,7 +111,7 @@ Cada ação guarda o mesmo identificador para retomar depois de resposta perdida
 | 2. Biblioteca extra não aumenta perfis do plano | Unidade + SQL: duas licenças mantêm a capacidade do plano em 2 |
 | 3. Plano direto não recompra jogo ou ferramentas | Unidade + SQL: recusa na mesma cotação e com plano vigente; nenhuma cotação gravada |
 | 4. Anual novo é compra única; assinatura anual antiga não é convertida | SQL: o editor e a revisão recusam converter a oferta antiga; o anual novo sai `one_time`, sem renovação |
-| 5. Parâmetros mudam tabela e cotação pelo mesmo valor | Unidade: simulação, tabela da fonte e cotação; tabelas preparadas |
+| 5. Parâmetros mudam tabela e cotação pelo mesmo valor | Unidade: a tabela simulada passa pelo motor de cotação; cotação e tabela variam pelo mesmo delta (R$ 29,00); tabelas preparadas |
 | Probe `quoteDirectAnnual` | `tests/proposta/p1-04.test.ts`, pelas rotas reais (preparar, revisar, aceitar, publicar, cotar) e lendo a cotação persistida: `{97000, autoRenew:false, 2 perfis, jogo incluído}` |
 
 **Limites que não são da P1-04.**

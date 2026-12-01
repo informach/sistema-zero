@@ -18,6 +18,12 @@ export const FamilyPriceApprovalSchema = z
     kind: FamilyPriceApprovalKindSchema,
     scope: FamilyPriceApprovalScopeSchema,
     sourceSha256: Sha256Schema,
+    /** Revisões exatas aceitas: um aceite não vale para revisão posterior da mesma oferta. */
+    revisionIds: z
+      .array(IdentityUuidSchema)
+      .max(100)
+      .refine((ids) => new Set(ids).size === ids.length, 'Revisão repetida.')
+      .readonly(),
     offerIds: z
       .array(IdentityUuidSchema)
       .min(1)

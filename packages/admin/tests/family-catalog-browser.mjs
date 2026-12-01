@@ -177,8 +177,9 @@ try {
             id: body.approvalId,
             kind: body.kind,
             scope: body.scope,
-            sourceSha256: body.sourceSha256,
-            offerIds: body.offerIds,
+            sourceSha256: source.sourceSha256,
+            revisionIds: body.revisionIds,
+            offerIds: [ids.monthly],
             documentUrl: body.documentUrl,
             documentSha256: body.documentSha256,
             createdBy: randomUUID(),
@@ -356,6 +357,7 @@ try {
     [approvalWrites[1].body.approvalId, approvalWrites[2].body.approvalId],
   )
   assert.equal(published.body.expectedHeadId, null)
+  assert.deepEqual(approvalWrites[2].body.revisionIds, [draftRevisionId])
   await page.getByText('Revisão 1, publicada', { exact: false }).waitFor()
   await page.getByRole('button', { name: 'Retirar', exact: true }).click()
   await dialog.getByLabel('Motivo da retirada').fill('Termos em revisão.')

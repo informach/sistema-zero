@@ -18,7 +18,20 @@ export const PreparedPriceTableSchema = z
     publication: z.literal('prepared_unpublished'),
     termMonths: z.union([z.literal(1), z.literal(6), z.literal(12)]),
     autoRenew: z.boolean(),
+    /**
+     * O que o preço da tabela representa: valor mensal (cobrado a cada mês do prazo),
+     * total do prazo pago de uma vez, ou valor por compra (ingresso).
+     */
+    priceBasis: z.enum(['per_month', 'term_total', 'per_purchase']),
+    /** Piso de cobrança: abaixo dele cobra-se o piso (Flex 10, Reserva 50); nulo sem piso. */
+    billingFloorQuantity: positive.nullable(),
     schedule: PriceScheduleSchema.readonly(),
+  })
+  .superRefine((table, ctx) => {
+    if (table.priceBasis === 'term_total' && table.autoRenew)
+      ctx.addIssue({ code: 'custom', message: 'Total antecipado não renova sozinho.' })
+    if (table.billingFloorQuantity !== null && table.schedule.minimumQuantity !== 1)
+      ctx.addIssue({ code: 'custom', message: 'Piso de cobrança não recusa quantidade menor.' })
   })
   .readonly()
 export type PreparedPriceTable = z.infer<typeof PreparedPriceTableSchema>
@@ -44,6 +57,9 @@ export const PreparedPricingRulesSchema = z
         statementDay: positive,
         dueDay: positive,
         initialDueDays: positive,
+        initialPeriod: z.string().min(1),
+        terminalPeriod: z.string().min(1),
+        expansion: z.string().min(1),
         timezone: z.literal('America/Sao_Paulo'),
       })
       .readonly(),
@@ -67,6 +83,8 @@ export const PreparedPricingRulesSchema = z
           .readonly(),
         schoolDefaultOnlineFormat: z.enum(['guided_group', 'classroom']),
         recordingIncludedByDefault: z.boolean(),
+        /** O pacote só se vende com licença de conteúdo dos participantes. */
+        participantContentLicenseRequired: z.boolean(),
       })
       .readonly(),
     officialWorkshops: z
@@ -79,7 +97,16 @@ export const PreparedPricingRulesSchema = z
         formationDeadlineHours: positive,
         continuationDays: positive,
         consultExportDays: positive,
+        onsiteReferenceCondition: z.string().min(1),
+      })
+      .readonly(),
+    officialWorkshopCancellation: z
+      .strictObject({
         guaranteeDays: nonNegative,
+        beforeStart: z.string().min(1),
+        startedOrNoShow: z.string().min(1),
+        providerFailure: z.string().min(1),
+        processingTargetBusinessDays: positive,
       })
       .readonly(),
   })

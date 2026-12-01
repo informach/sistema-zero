@@ -134,6 +134,13 @@
       "when": 1796114062634,
       "tag": "0018_worried_namora",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796115196920,
+      "tag": "0019_demonic_bucky",
+      "breakpoints": true
     }
   ]
 }

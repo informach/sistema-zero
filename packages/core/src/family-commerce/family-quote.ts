@@ -32,21 +32,9 @@ const profileCount = z.number().int().min(0).max(100_000)
 export const FamilyQuoteCoverageSchema = z
   .strictObject({
     asOf: InstantSchema,
-    /** Plano familiar vigente (direto, parceria ou legado), o que ele já inclui e seu prazo. */
+    /** Plano familiar vigente (direto, parceria ou legado) e o que ele já inclui. */
     activeFamilyPlan: z
-      .strictObject({
-        includesGame: z.boolean(),
-        includesFreeTools: z.boolean(),
-        term: z
-          .discriminatedUnion('mode', [
-            z.strictObject({ mode: z.literal('billing_cycle') }),
-            z.strictObject({
-              mode: z.literal('fixed'),
-              months: z.union([z.literal(6), z.literal(12)]),
-            }),
-          ])
-          .readonly(),
-      })
+      .strictObject({ includesGame: z.boolean(), includesFreeTools: z.boolean() })
       .readonly()
       .nullable(),
     admittedProfiles: profileCount,

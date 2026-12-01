@@ -79,6 +79,7 @@ function approvalView(row: typeof familyPriceApprovals.$inferSelect): FamilyPric
     kind: row.kind,
     scope: row.scope,
     sourceSha256: row.sourceSha256,
+    revisionIds: row.revisionIds,
     offerIds: row.offerIds,
     documentUrl: row.documentUrl,
     documentSha256: row.documentSha256,
@@ -309,17 +310,11 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
             .for('update')
         ).map((approval) => [approval.id, approvalView(approval)]),
       )
-      const sourceSha256 =
-        document.draft.provenance.kind === 'source' ? document.draft.provenance.sourceSha256 : ''
       for (const [ref, kind] of [
         [command.pricingApprovalRecordRef, 'pricing'],
         [command.deliveryQualificationRecordRef, 'delivery_qualification'],
       ] as const) {
-        const refusal = approvalRefusal(approvals.get(ref), {
-          kind,
-          offerId: offer.id,
-          sourceSha256,
-        })
+        const refusal = approvalRefusal(approvals.get(ref), { kind, revisionId: row.id })
         if (refusal) approvalInvalid(refusal)
       }
       await tx
@@ -373,25 +368,47 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           conflict('Identidade de aceite já usada com outro registro.')
         return approvalView(previous)
       }
+      // O aceite cobre revisões exatas; oferta e fonte saem delas, não do pedido.
       const covered = await tx
-        .select({ id: offers.id, status: offers.status, content: offers.content })
-        .from(offers)
-        .where(inArray(offers.id, command.offerIds))
+        .select({
+          revision: familyPriceRevisions,
+          status: offers.status,
+          content: offers.content,
+        })
+        .from(familyPriceRevisions)
+        .innerJoin(offers, eq(offers.id, familyPriceRevisions.offerId))
+        .where(inArray(familyPriceRevisions.id, command.revisionIds))
       if (
-        covered.length !== command.offerIds.length ||
+        covered.length !== command.revisionIds.length ||
         covered.some(
-          (offer) => offer.content?.commerceModel !== 'family_v2' || offer.status === 'archived',
+          (item) =>
+            item.content?.commerceModel !== 'family_v2' ||
+            item.status === 'archived' ||
+            item.revision.state === 'withdrawn',
         )
       )
-        unavailable('O aceite só cobre ofertas familiares preparadas.')
+        unavailable('O aceite só cobre revisões vigentes de ofertas familiares preparadas.')
+      const sources = new Set(
+        covered.map((item) => {
+          const document = FamilyPriceRevisionSchema.parse(item.revision.document)
+          return document.draft.provenance.kind === 'source'
+            ? document.draft.provenance.sourceSha256
+            : ''
+        }),
+      )
+      const [sourceSha256] = sources
+      if (sources.size !== 1 || !sourceSha256)
+        unavailable('Um aceite cobre revisões de uma única versão da tabela de preços.')
+      const offerIds = [...new Set(covered.map((item) => item.revision.offerId))]
       const [row] = await tx
         .insert(familyPriceApprovals)
         .values({
           id: command.approvalId,
           kind: command.kind,
           scope: command.scope,
-          sourceSha256: command.sourceSha256,
-          offerIds: [...command.offerIds],
+          sourceSha256,
+          revisionIds: [...command.revisionIds],
+          offerIds,
           documentUrl: command.documentUrl,
           documentSha256: command.documentSha256,
           actorUserId: command.actorUserId,
@@ -791,7 +808,9 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
         if (!product) unavailable('Produto indisponível.')
         assertSellable(offer, product, now)
       }
-      // Outra compra pode ter mudado a cobertura desde a cotação (ex.: dois checkouts abertos).
+      // A cobertura pode ter mudado desde a cotação (outra compra já entregue, bolsa, troca).
+      // Não serializa compras paralelas da mesma família ainda não pagas: a cotação não tem
+      // chave de família; o pedido da P1-05 trava por família antes de cobrar.
       const drafts = new Map(
         revisions.map((revision) => {
           const document = FamilyPriceRevisionSchema.parse(revision.document)

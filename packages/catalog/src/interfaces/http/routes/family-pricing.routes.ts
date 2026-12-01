@@ -25,17 +25,7 @@ export function familyPricingRoutes(deps: {
       asOf: t.String({ minLength: 20, maxLength: 40 }),
       activeFamilyPlan: t.Union([
         t.Object(
-          {
-            includesGame: t.Boolean(),
-            includesFreeTools: t.Boolean(),
-            term: t.Union([
-              t.Object({ mode: t.Literal('billing_cycle') }, { additionalProperties: false }),
-              t.Object(
-                { mode: t.Literal('fixed'), months: t.Union([t.Literal(6), t.Literal(12)]) },
-                { additionalProperties: false },
-              ),
-            ]),
-          },
+          { includesGame: t.Boolean(), includesFreeTools: t.Boolean() },
           { additionalProperties: false },
         ),
         t.Null(),
@@ -142,8 +132,7 @@ export function familyPricingRoutes(deps: {
             approvalId: id,
             kind: t.Union([t.Literal('pricing'), t.Literal('delivery_qualification')]),
             scope: t.Union([t.Literal('homologation'), t.Literal('sale')]),
-            sourceSha256: t.String({ pattern: '^[a-f0-9]{64}$' }),
-            offerIds: t.Array(id, { minItems: 1, maxItems: 100 }),
+            revisionIds: t.Array(id, { minItems: 1, maxItems: 100 }),
             documentUrl: t.String({ pattern: '^https://', maxLength: 2000 }),
             documentSha256: t.String({ pattern: '^[a-f0-9]{64}$' }),
           },

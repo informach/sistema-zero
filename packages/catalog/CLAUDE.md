@@ -16,19 +16,25 @@ Contratos em `@sistemazero/core/family-commerce` (cotação, cobertura, tabelas 
   meses (pix/cartão, sem renovação automática); mensal = assinatura no cartão. Avatar e quarto
   não têm SKU. Simulação (`simulateFamilyPriceDrafts`) nunca vira revisão publicável.
 - **Tabelas preparadas** (`prepared-schedules.ts`, rota `GET .../family-prices/prepared`):
-  parceria por faixa de famílias pagantes (volume, `paid_family_program_snapshot`), Flex (mín. 10),
-  Reserva (mín. 50, blocos marginais), adicionais institucionais (mensal e 12 meses = ×10) e
-  oficinas. Só leitura: NÃO são ofertas, não têm revisão nem cotação. `releasedBy` diz a etapa
-  que pode publicá-las (P1-16, P2-04, P2-05, P2-12). A F1 não publica B2B.
+  parceria por faixa de famílias pagantes (volume, `paid_family_program_snapshot`), Flex (piso
+  de cobrança 10), Reserva (piso 50, blocos marginais), adicionais institucionais (mensal e 12
+  meses = ×10) e oficinas. Só leitura: NÃO são ofertas, não têm revisão nem cotação.
+  `releasedBy` diz a etapa que pode publicá-las (P1-16, P2-04, P2-05, P2-12). A F1 não publica B2B.
+  `priceBasis` diz se o valor é mensal, total do prazo ou por compra (a Reserva é por vaga e por
+  mês; os adicionais de 12 meses são o total). Piso não recusa quantidade menor: use
+  `calculatePreparedPrice`, que cobra `max(quantidade, piso)`. Ids derivados da fonte e do código.
+  A fonte é `strictObject`: campo novo em `PRECOS` quebra a validação até ser modelado aqui.
 - **Revisões:** `family_price_revisions` (imutáveis), `family_price_heads` (atual),
   `family_price_publications` (log publicar/retirar). Publicar copia preço/termos para a linha
   da oferta, mas NÃO a ativa. O editor genérico não muda preço/termos de `family_v2`, não a ativa
   e não converte oferta antiga (assinatura anual antiga continua como está).
-- **Aceites verificáveis** (`family_price_approvals`, migration 0017): `pricing` e
-  `delivery_qualification`, escopo `homologation` ou `sale`. Publicar exige os dois, ativos,
-  distintos, cobrindo a oferta e com o mesmo `sourceSha256` da revisão (erro
-  `FAMILY_PRICE_APPROVAL_INVALID`, 422). Revogar não despublica: para parar, retire a revisão.
-  O escopo `sale` será exigido pela ativação (P1-21), que ainda não existe.
+- **Aceites** (`family_price_approvals`, migrations 0017 e 0019): `pricing` e
+  `delivery_qualification`, escopo `homologation` ou `sale`, sobre REVISÕES exatas
+  (`revisionIds`; oferta e fonte são derivadas). Publicar exige os dois, ativos, distintos e
+  cobrindo aquela revisão (erro `FAMILY_PRICE_APPROVAL_INVALID`, 422): aceite da revisão 1 não
+  publica a revisão 2. Revogar não despublica: para parar, retire a revisão. Limites conhecidos:
+  qualquer admin registra o aceite (separação de funções é decisão pendente da direção), o hash do
+  documento é declarado, não conferido, e o escopo `sale` só será exigido na ativação (P1-21).
 - **Cotação** (`buildFamilyQuote`): cada componente congela unidade, quantidade, prazo
   (`accessPolicy`), `autoRenew`, renovação (`automatic_cycle` com os mesmos termos e aviso de
   30 dias para aumento, ou `none`), termos, garantia, meios de pagamento, benefícios e o hash da
@@ -38,13 +44,21 @@ Contratos em `@sistemazero/core/family-commerce` (cotação, cobertura, tabelas 
   o checkout interno informa `coverage` (plano vigente e o que inclui, perfis admitidos e já
   cobertos por jogo, criação livre e cada biblioteca, com `asOf` dentro da validade). Recusa
   (`FAMILY_QUOTE_NOT_ELIGIBLE`, 422): jogo/criação livre já incluídos no plano (na cotação ou
-  vigente), segundo plano base (troca de plano é P1-06), perfil extra sem plano ou com prazo
-  diferente do plano da mesma cotação, recurso que já cobre todos os perfis admitidos. A cobertura
-  é gravada na cotação; na P1-05 ela passa a vir do `AccessDecision` (P1-03), nunca do navegador.
+  vigente); segundo plano base (troca de plano é P1-06); perfil extra sem plano, com prazo
+  diferente do plano do carrinho, ou num plano vigente (entra no mesmo contrato com valor
+  proporcional, P1-06); quantidade acima dos perfis sem cobertura (admitidos ou capacidade do
+  plano do carrinho, mais extras do carrinho), somando mensal e anual do mesmo recurso. A cobertura
+  é gravada na cotação e a reserva (`claim`) exige cobertura medida de novo, reconfere e a grava
+  em `claim_coverage` (0018). A cotação não tem chave de família: compras paralelas ainda não
+  pagas da mesma família são serializadas pelo pedido da P1-05. Na P1-05 a cobertura vem do
+  `AccessDecision` (P1-03), nunca do navegador. Repetir a cotação com cobertura medida de novo
+  devolve a original (identidade = seleção e contexto).
 - **Reserva:** trava pedido e depois cotação; índice único protege pedido→cotação; o relógio é
   reavaliado depois das travas. `claimedAt` não é pagamento nem aceite humano.
-- **Leitura administrativa:** `GET .../family-prices/state` (head, histórico, aceites, contagem
-  de cotações, sem dados de pedido) e a seção "Revisões de preço" em `/admin/catalogo/familias`.
+- **Leitura administrativa:** `GET .../family-prices/state` (head com preço e termos, histórico,
+  aceites, contagem de cotações, sem dados de pedido) e a seção "Revisões de preço" em
+  `/admin/catalogo/familias`: criar, descartar rascunho, registrar aceites e publicar, retirar,
+  revogar aceite. Rascunho de outra versão da fonte não pode ser publicado.
 - **Seed:** `db:seed plan|status|apply` inclui `family` (inspeção das 13 ofertas contra a fonte:
   ausente/preparada/bloqueada, preço e head). O seed NUNCA cria nem altera ofertas familiares; a
   preparação é `POST .../family-prices/prepare` (Admin), com recibo.

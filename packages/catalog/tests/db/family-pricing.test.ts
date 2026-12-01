@@ -192,22 +192,17 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     return { offerId, productId, revision, command }
   }
   /** Aceites reais de preço e de entrega (escopo de homologação) para a oferta. */
-  async function approvals(
-    offerId: string,
-    overrides: Partial<{ sourceSha256: string; offerIds: string[] }> = {},
-  ) {
+  async function approvals(revisionId: string) {
     const register = (kind: 'pricing' | 'delivery_qualification') =>
       repository.registerApproval(
         {
           approvalId: randomUUID(),
           kind,
           scope: 'homologation',
-          sourceSha256: familyPricingSource().sourceSha256,
-          offerIds: [offerId],
+          revisionIds: [revisionId],
           documentUrl: 'https://aceites.example.invalid/familias/homologacao',
           documentSha256: 'e'.repeat(64),
           actorUserId: randomUUID(),
-          ...overrides,
         },
         now,
       )
@@ -219,18 +214,13 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     }
   }
   async function publish(revisionId: string, expectedHeadId: string | null = null) {
-    const [row] = await current()
-      .db.select({ offerId: familyPriceRevisions.offerId })
-      .from(familyPriceRevisions)
-      .where(eq(familyPriceRevisions.id, revisionId))
-    if (!row) throw new Error('Revisão de teste ausente.')
     return repository.publish(
       {
         operationId: randomUUID(),
         revisionId,
         expectedHeadId,
         actorUserId: randomUUID(),
-        ...(await approvals(row.offerId)),
+        ...(await approvals(revisionId)),
       },
       now,
     )
@@ -272,7 +262,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   test('publicação exige aceites reais de preço e entrega, ativos, da oferta e da mesma fonte', async () => {
     const item = await draftOffer()
     const other = await draftOffer('familia-completa-mensal-v1')
-    const valid = await approvals(item.offerId)
+    const valid = await approvals(item.revision.id)
     const attempt = (refs: Partial<typeof valid>) =>
       failureMessage(() =>
         repository.publish(
@@ -298,11 +288,8 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       deliveryQualificationRecordRef: valid.pricingApprovalRecordRef,
     }
     expect(await attempt(swapped)).toContain('outro tipo')
-    expect(await attempt(await approvals(other.offerId))).toContain('não cobre esta oferta')
-    expect(
-      await attempt(await approvals(item.offerId, { sourceSha256: 'f'.repeat(64) })),
-    ).toContain('outra versão da fonte')
-    const revoked = await approvals(item.offerId)
+    expect(await attempt(await approvals(other.revision.id))).toContain('não cobre esta revisão')
+    const revoked = await approvals(item.revision.id)
     const revocation = {
       approvalId: revoked.pricingApprovalRecordRef,
       actorUserId: randomUUID(),
@@ -334,20 +321,57 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(published.id).toBe(item.revision.id)
   })
 
+  test('aceite dado para uma revisão não autoriza revisão posterior da mesma oferta', async () => {
+    const item = await active('familia-completa-mensal-v1')
+    const oldRefs = await approvals(item.revision.id)
+    const next = await repository.createDraft(
+      {
+        revisionId: randomUUID(),
+        offerId: item.offerId,
+        expectedPreviousRevision: 1,
+        sourceCode: item.command.sourceCode,
+        actorUserId: randomUUID(),
+        guaranteeDays: 0,
+        terms: { ...terms, version: 'terms-test-v3', sha256: 'c'.repeat(64) },
+      },
+      now,
+    )
+    expect(
+      await failureMessage(() =>
+        repository.publish(
+          {
+            operationId: randomUUID(),
+            revisionId: next.id,
+            expectedHeadId: item.revision.id,
+            actorUserId: randomUUID(),
+            ...oldRefs,
+          },
+          now,
+        ),
+      ),
+    ).toContain('não cobre esta revisão')
+    expect((await publish(next.id, item.revision.id)).id).toBe(next.id)
+  })
+
   test('aceite é idempotente, cobre só ofertas familiares e outra identidade com o mesmo id conflita', async () => {
     const item = await draftOffer()
     const command = {
       approvalId: randomUUID(),
       kind: 'pricing' as const,
       scope: 'homologation' as const,
-      sourceSha256: familyPricingSource().sourceSha256,
-      offerIds: [item.offerId],
+      revisionIds: [item.revision.id],
       documentUrl: 'https://aceites.example.invalid/familias/v1',
       documentSha256: 'e'.repeat(64),
       actorUserId: randomUUID(),
     }
     const approval = await repository.registerApproval(command, now)
-    expect(approval).toMatchObject({ state: 'active', kind: 'pricing', offerIds: [item.offerId] })
+    expect(approval).toMatchObject({
+      state: 'active',
+      kind: 'pricing',
+      revisionIds: [item.revision.id],
+      offerIds: [item.offerId],
+      sourceSha256: familyPricingSource().sourceSha256,
+    })
     expect(await repository.registerApproval(command, new Date(now.getTime() + 5_000))).toEqual(
       approval,
     )
@@ -357,11 +381,11 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(
       await failureMessage(() =>
         repository.registerApproval(
-          { ...command, approvalId: randomUUID(), offerIds: [randomUUID()] },
+          { ...command, approvalId: randomUUID(), revisionIds: [randomUUID()] },
           now,
         ),
       ),
-    ).toContain('ofertas familiares')
+    ).toContain('revisões vigentes')
   })
 
   test('publicação e retry preservam a revisão, sem transformar o anual em assinatura', async () => {
@@ -371,7 +395,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       revisionId: item.revision.id,
       expectedHeadId: null,
       actorUserId: randomUUID(),
-      ...(await approvals(item.offerId)),
+      ...(await approvals(item.revision.id)),
     }
     expect(await repository.publish(command, now)).toEqual(item.revision)
     expect(await repository.publish(command, now)).toEqual(item.revision)
@@ -709,7 +733,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     })
   })
 
-  test('reserva reconfere a cobertura: segunda compra aberta não vira segundo plano', async () => {
+  test('reserva reconfere a cobertura medida agora: plano já entregue recusa outro plano', async () => {
     const monthly = await active('familia-completa-mensal-v1')
     const annual = await active('familia-completa-12-meses-v1')
     const first = selection(monthly.offerId)
@@ -718,11 +742,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     await repository.quote(second, now)
     const paidPlan = {
       ...noCoverage,
-      activeFamilyPlan: {
-        includesGame: true,
-        includesFreeTools: true,
-        term: { mode: 'billing_cycle' as const },
-      },
+      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
       admittedProfiles: 2,
       gameCoveredProfiles: 2,
       freeToolsCoveredProfiles: 2,
@@ -731,7 +751,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       { quoteId: first.quoteId, checkoutContextId: first.checkoutContextId, orderId: randomUUID() },
       now,
     )
-    // O checkout mede de novo: a família já tem plano por causa da primeira compra.
+    // O checkout mede de novo: a primeira compra já foi paga e entregue, a família tem plano.
     const refused = await failureMessage(() =>
       claimEnabled(
         {
@@ -779,11 +799,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     const tools = await active('ferramentas-livres-12-meses-v1')
     const withDirect = {
       ...noCoverage,
-      activeFamilyPlan: {
-        includesGame: true,
-        includesFreeTools: true,
-        term: { mode: 'billing_cycle' as const },
-      },
+      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
       admittedProfiles: 2,
       gameCoveredProfiles: 2,
       freeToolsCoveredProfiles: 2,
@@ -1069,8 +1085,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       approvalId: randomUUID(),
       kind: 'pricing',
       scope: 'homologation',
-      sourceSha256: familyPricingSource().sourceSha256,
-      offerIds: [item.offerId],
+      revisionIds: [item.revision.id],
       documentUrl: 'https://aceites.example.invalid/familias/http',
       documentSha256: 'e'.repeat(64),
     }

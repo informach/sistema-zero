@@ -30,7 +30,6 @@ export class FamilyPricingService {
   /** Tabelas preparadas (parceria, instituições, oficinas): leitura, sem publicação na F1. */
   prepared() {
     return buildPreparedPricing(familyPricingSource(), {
-      scheduleIdForCode: () => crypto.randomUUID(),
       version: 1,
       validFrom: this.clock().toISOString(),
     })

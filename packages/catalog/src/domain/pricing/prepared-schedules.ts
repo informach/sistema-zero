@@ -1,15 +1,41 @@
 import { InstantSchema, VersionSchema } from '@sistemazero/core/contracts'
 import {
+  calculateSchedulePrice,
   type FamilyPreparedPricingView,
   FamilyPreparedPricingViewSchema,
   type PreparedPriceTable,
   PriceScheduleSchema,
 } from '@sistemazero/core/family-commerce'
+import { sha256Hex } from '@sistemazero/core/security'
 import { type FamilyPricingSource, FamilyPricingSourceSchema } from './pricing-table'
 
 type Band = { from: number; through: number | null; unitPriceCents: number }
+
+/** Identidade estável por fonte e código: a mesma tabela tem o mesmo id em toda leitura. */
+export function preparedScheduleId(sourceSha256: string, code: string): string {
+  const hex = sha256Hex(`prepared-price-table:${sourceSha256}:${code}`)
+  const variant = ((Number.parseInt(hex[16] ?? '0', 16) & 0x3) | 0x8).toString(16)
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20, 32)}`
+}
+
+/**
+ * Total de uma tabela preparada, aplicando o piso de cobrança (Flex 10, Reserva 50):
+ * abaixo do piso cobra-se o piso, sem recusar a contagem menor.
+ */
+export function calculatePreparedPrice(
+  table: PreparedPriceTable,
+  input: Readonly<{ quantity: number; qualifyingQuantity?: number; asOf: string }>,
+) {
+  const billable = Math.max(input.quantity, table.billingFloorQuantity ?? 0)
+  return calculateSchedulePrice(table.schedule, {
+    billableQuantity: billable,
+    qualifyingQuantity: input.qualifyingQuantity ?? billable,
+    asOf: input.asOf,
+  })
+}
 type Options = Readonly<{
-  scheduleIdForCode: (code: string) => string
+  /** Padrão: id estável derivado da fonte e do código. */
+  scheduleIdForCode?: (code: string) => string
   version: number
   validFrom: string
 }>
@@ -50,8 +76,11 @@ export function buildPreparedPricing(
   const version = VersionSchema.parse(options.version)
   const validFrom = InstantSchema.parse(options.validFrom)
   const tables: PreparedPriceTable[] = []
+  const scheduleId =
+    options.scheduleIdForCode ?? ((code: string) => preparedScheduleId(source.sourceSha256, code))
   function add(
-    entry: Omit<PreparedPriceTable, 'publication' | 'schedule'> & {
+    entry: Omit<PreparedPriceTable, 'publication' | 'schedule' | 'billingFloorQuantity'> & {
+      billingFloorQuantity?: number
       schedule: Pick<
         PreparedPriceTable['schedule'],
         'buyer' | 'unit' | 'calculation' | 'minimumQuantity' | 'bands' | 'quantityAuthority'
@@ -66,8 +95,10 @@ export function buildPreparedPricing(
       publication: 'prepared_unpublished',
       termMonths: entry.termMonths,
       autoRenew: entry.autoRenew,
+      priceBasis: entry.priceBasis,
+      billingFloorQuantity: entry.billingFloorQuantity ?? null,
       schedule: PriceScheduleSchema.parse({
-        id: options.scheduleIdForCode(entry.code),
+        id: scheduleId(entry.code),
         version,
         currency: 'BRL',
         validFrom,
@@ -93,6 +124,7 @@ export function buildPreparedPricing(
       releasedBy: 'P2-04',
       termMonths,
       autoRenew: termMonths === 1,
+      priceBasis: termMonths === 1 ? 'per_month' : 'term_total',
       schedule: {
         buyer: 'family',
         unit: 'family_contract',
@@ -129,11 +161,13 @@ export function buildPreparedPricing(
       releasedBy,
       termMonths: 1,
       autoRenew: true,
+      priceBasis: 'per_month',
+      billingFloorQuantity: minimum,
       schedule: {
         buyer: 'institution',
         unit: 'educational_seat',
         calculation: 'fixed',
-        minimumQuantity: minimum,
+        minimumQuantity: 1,
         quantityAuthority: 'purchased_quantity',
         bands: [
           {
@@ -150,11 +184,14 @@ export function buildPreparedPricing(
     releasedBy: 'P2-05',
     termMonths: prices.educational_reserved.term_months,
     autoRenew: false,
+    // Preço por vaga e por mês, cobrado mensalmente durante os 12 meses do contrato.
+    priceBasis: 'per_month',
+    billingFloorQuantity: prices.educational_reserved.min_seats,
     schedule: {
       buyer: 'institution',
       unit: 'educational_seat',
       calculation: 'graduated',
-      minimumQuantity: prices.educational_reserved.min_seats,
+      minimumQuantity: 1,
       quantityAuthority: 'contracted_reserve',
       bands: marginal(
         prices.educational_reserved.marginal_blocks.map((block) => ({
@@ -183,6 +220,7 @@ export function buildPreparedPricing(
         releasedBy: 'P2-05',
         termMonths: prepaid ? annual.term_months : 1,
         autoRenew: prepaid ? annual.auto_renew : true,
+        priceBasis: prepaid ? 'term_total' : 'per_month',
         schedule: {
           buyer: 'institution',
           unit,
@@ -219,6 +257,7 @@ export function buildPreparedPricing(
       releasedBy: 'P2-12',
       termMonths: 1,
       autoRenew: true,
+      priceBasis: 'per_month',
       schedule: {
         buyer: 'institution',
         unit: 'operational_unit',
@@ -249,6 +288,7 @@ export function buildPreparedPricing(
       releasedBy: 'P1-16',
       termMonths: 1,
       autoRenew: false,
+      priceBasis: 'per_purchase',
       schedule: {
         buyer: 'family',
         unit: 'workshop_participation',
@@ -280,6 +320,9 @@ export function buildPreparedPricing(
         statementDay: prices.institution_billing.statement_day,
         dueDay: prices.institution_billing.ordinary_due_day,
         initialDueDays: prices.institution_billing.initial_due_days,
+        initialPeriod: prices.institution_billing.initial_period,
+        terminalPeriod: prices.institution_billing.terminal_period,
+        expansion: prices.institution_billing.expansion,
         timezone: prices.institution_billing.timezone,
       },
       flexNoticeDays: prices.educational_flex.notice_days,
@@ -299,6 +342,7 @@ export function buildPreparedPricing(
         },
         schoolDefaultOnlineFormat: workshops.school_default_online_format,
         recordingIncludedByDefault: workshops.recording_included_by_default,
+        participantContentLicenseRequired: workshops.participant_content_license_required,
       },
       officialWorkshops: {
         onlineMinPaid: official.online_min_paid,
@@ -309,7 +353,15 @@ export function buildPreparedPricing(
         formationDeadlineHours: official.formation_deadline_hours,
         continuationDays: official.continuation_days,
         consultExportDays: official.consult_export_days,
+        onsiteReferenceCondition: official.onsite_reference_condition,
+      },
+      officialWorkshopCancellation: {
         guaranteeDays: prices.official_workshop_cancellation.guarantee_days,
+        beforeStart: prices.official_workshop_cancellation.before_start,
+        startedOrNoShow: prices.official_workshop_cancellation.started_or_no_show,
+        providerFailure: prices.official_workshop_cancellation.provider_failure,
+        processingTargetBusinessDays:
+          prices.official_workshop_cancellation.processing_target_business_days,
       },
     },
   })

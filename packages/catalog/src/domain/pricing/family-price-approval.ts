@@ -12,12 +12,12 @@ export const RegisterFamilyPriceApprovalSchema = z.strictObject({
   approvalId: IdentityUuidSchema,
   kind: FamilyPriceApprovalKindSchema,
   scope: FamilyPriceApprovalScopeSchema,
-  sourceSha256: Sha256Schema,
-  offerIds: z
+  /** Revisões exatas aceitas; oferta e fonte são derivadas delas pelo Catalog. */
+  revisionIds: z
     .array(IdentityUuidSchema)
     .min(1)
     .max(100)
-    .refine((ids) => new Set(ids).size === ids.length, 'Oferta repetida.'),
+    .refine((ids) => new Set(ids).size === ids.length, 'Revisão repetida.'),
   documentUrl: z
     .url()
     .max(2_000)
@@ -36,18 +36,17 @@ export type RevokeFamilyPriceApproval = z.infer<typeof RevokeFamilyPriceApproval
 
 /**
  * Motivo para o aceite não autorizar a publicação da revisão, ou `null`.
- * Aceite revogado, de outro tipo, de outra oferta ou de outra fonte não serve.
+ * Aceite revogado, de outro tipo ou de outra revisão (inclusive anterior da mesma oferta)
+ * não serve. A revisão fixa oferta, preço, termos, garantia e fonte.
  */
 export function approvalRefusal(
   approval: FamilyPriceApproval | undefined,
-  expected: Readonly<{ kind: FamilyPriceApproval['kind']; offerId: string; sourceSha256: string }>,
+  expected: Readonly<{ kind: FamilyPriceApproval['kind']; revisionId: string }>,
 ): string | null {
   const label = expected.kind === 'pricing' ? 'O aceite de preço' : 'A qualificação da entrega'
   if (!approval) return `${label} não foi registrado.`
   if (approval.kind !== expected.kind) return `${label} referencia um registro de outro tipo.`
   if (approval.state !== 'active') return `${label} foi revogado.`
-  if (!approval.offerIds.includes(expected.offerId)) return `${label} não cobre esta oferta.`
-  if (approval.sourceSha256 !== expected.sourceSha256)
-    return `${label} foi dado sobre outra versão da fonte de preços.`
+  if (!approval.revisionIds.includes(expected.revisionId)) return `${label} não cobre esta revisão.`
   return null
 }

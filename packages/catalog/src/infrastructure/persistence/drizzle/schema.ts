@@ -364,6 +364,8 @@ export const familyPriceApprovals = catalog.table(
     kind: text('kind').notNull(),
     scope: text('scope').notNull(),
     sourceSha256: text('source_sha256').notNull(),
+    // Registros anteriores a esta coluna ficam com lista vazia e não autorizam nenhuma revisão.
+    revisionIds: jsonb('revision_ids').$type<string[]>().notNull().default(sql`'[]'::jsonb`),
     offerIds: jsonb('offer_ids').$type<string[]>().notNull(),
     documentUrl: text('document_url').notNull(),
     documentSha256: text('document_sha256').notNull(),

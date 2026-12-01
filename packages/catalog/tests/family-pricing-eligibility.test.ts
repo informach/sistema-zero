@@ -46,8 +46,6 @@ const newFamily: FamilyQuoteCoverage = {
   libraries: [],
 }
 
-const monthlyTerm = { mode: 'billing_cycle' as const }
-
 function revision(code: string) {
   const found = revisions.get(code)
   if (!found) throw new Error(`Código ${code} ausente da fonte.`)
@@ -134,7 +132,7 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
   test('plano vigente que inclui o jogo recusa o avulso; plano sem jogo pode comprá-lo', () => {
     const withDirect = {
       ...newFamily,
-      activeFamilyPlan: { includesGame: true, includesFreeTools: true, term: monthlyTerm },
+      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
       admittedProfiles: 2,
       gameCoveredProfiles: 2,
       freeToolsCoveredProfiles: 2,
@@ -148,11 +146,7 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
     // Parceria (F2): criação livre incluída, Arquipélago avulso.
     const partner = {
       ...newFamily,
-      activeFamilyPlan: {
-        includesGame: false,
-        includesFreeTools: true,
-        term: { mode: 'fixed' as const, months: 6 as const },
-      },
+      activeFamilyPlan: { includesGame: false, includesFreeTools: true },
       admittedProfiles: 2,
       freeToolsCoveredProfiles: 2,
     }
@@ -187,7 +181,7 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
   test('outro plano base com plano vigente é troca de plano, não compra nova', () => {
     const active = {
       ...newFamily,
-      activeFamilyPlan: { includesGame: true, includesFreeTools: true, term: monthlyTerm },
+      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
     }
     expect(refusal(() => quote([['familia-completa-mensal-v1', 1]], active)).message).toContain(
       'troca de plano',
@@ -220,13 +214,17 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
         ['perfil-extra-12-meses-v1', 1],
       ]).snapshot.saleTotalCents,
     ).toBe(97000 + 47880)
+    // Plano vigente: o perfil entra no mesmo contrato, com valor proporcional (P1-06).
     const withPlan = {
       ...newFamily,
-      activeFamilyPlan: { includesGame: true, includesFreeTools: true, term: monthlyTerm },
+      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
     }
-    expect(quote([['perfil-extra-1-meses-v1', 1]], withPlan).components[0]?.unit).toBe(
-      'additional_profile',
-    )
+    for (const code of [
+      'perfil-extra-1-meses-v1',
+      'perfil-extra-6-meses-v1',
+      'perfil-extra-12-meses-v1',
+    ])
+      expect(refusal(() => quote([[code, 1]], withPlan)).message).toContain('mudança de plano')
   })
 
   test('biblioteca extra não aumenta a capacidade do plano (cenário 2)', () => {
@@ -263,52 +261,96 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
   })
 
   test('quantidade se limita aos perfis sem cobertura, contando os extras do carrinho', () => {
-    const family = {
-      ...newFamily,
-      activeFamilyPlan: { includesGame: false, includesFreeTools: true, term: monthlyTerm },
-      admittedProfiles: 3,
-      gameCoveredProfiles: 2,
-      freeToolsCoveredProfiles: 3,
-    }
+    // Família sem plano, com três perfis e jogo avulso em dois.
+    const family = { ...newFamily, admittedProfiles: 3, gameCoveredProfiles: 2 }
     expect(refusal(() => quote([['arquipelago-mensal-v1', 5]], family)).message).toContain(
       'passa dos perfis',
     )
     expect(quote([['arquipelago-mensal-v1', 1]], family).snapshot.saleTotalCents).toBe(1990)
-    // Todos cobertos, mas o carrinho traz um perfil novo: o jogo dele é comprável.
-    const allCovered = { ...family, gameCoveredProfiles: 3 }
-    expect(refusal(() => quote([['arquipelago-mensal-v1', 1]], allCovered)).message).toContain(
-      'já cobre todos',
-    )
+    // Biblioteca já cobre os dois perfis; o plano com um perfil extra traz um perfil novo.
+    const library = {
+      ...newFamily,
+      admittedProfiles: 2,
+      libraries: [{ library: 'school' as const, coveredProfiles: 2 }],
+    }
+    expect(
+      refusal(() =>
+        quote(
+          [
+            ['familia-completa-mensal-v1', 1],
+            ['biblioteca-school-mensal-v1', 1],
+          ],
+          library,
+        ),
+      ).message,
+    ).toContain('já cobre todos')
     expect(
       quote(
         [
+          ['familia-completa-mensal-v1', 1],
           ['perfil-extra-1-meses-v1', 1],
-          ['arquipelago-mensal-v1', 1],
+          ['biblioteca-school-mensal-v1', 1],
         ],
-        allCovered,
+        library,
       ).snapshot.saleTotalCents,
-    ).toBe(3990 + 1990)
+    ).toBe(9700 + 3990 + 1990)
   })
 
-  test('perfil extra avulso segue o prazo do plano vigente', () => {
-    const monthlyPlan = {
-      ...newFamily,
-      activeFamilyPlan: { includesGame: true, includesFreeTools: true, term: monthlyTerm },
-    }
-    for (const code of ['perfil-extra-6-meses-v1', 'perfil-extra-12-meses-v1'])
-      expect(refusal(() => quote([[code, 1]], monthlyPlan)).message).toContain('prazo do plano')
-    const annualPlan = {
-      ...monthlyPlan,
-      activeFamilyPlan: {
-        includesGame: true,
-        includesFreeTools: true,
-        term: { mode: 'fixed' as const, months: 12 as const },
-      },
-    }
-    expect(quote([['perfil-extra-12-meses-v1', 1]], annualPlan).snapshot.saleTotalCents).toBe(47880)
-    expect(refusal(() => quote([['perfil-extra-1-meses-v1', 1]], annualPlan)).code).toBe(
-      'FAMILY_QUOTE_NOT_ELIGIBLE',
-    )
+  test('mensal e anual do mesmo recurso somam juntos na conta de perfis', () => {
+    const twoProfiles = { ...newFamily, admittedProfiles: 2 }
+    expect(
+      refusal(() =>
+        quote(
+          [
+            ['arquipelago-mensal-v1', 2],
+            ['arquipelago-12-meses-v1', 2],
+          ],
+          twoProfiles,
+        ),
+      ).message,
+    ).toContain('passa dos perfis')
+    expect(
+      refusal(() =>
+        quote(
+          [
+            ['biblioteca-school-mensal-v1', 1],
+            ['biblioteca-school-12-meses-v1', 1],
+          ],
+          twoProfiles,
+        ),
+      ).message,
+    ).toContain('passa dos perfis')
+    expect(
+      refusal(() =>
+        quote(
+          [
+            ['ferramentas-livres-mensal-v1', 1],
+            ['ferramentas-livres-12-meses-v1', 2],
+          ],
+          twoProfiles,
+        ),
+      ).code,
+    ).toBe('FAMILY_QUOTE_NOT_ELIGIBLE')
+    // Um perfil no mensal e outro no anual cabe nos dois perfis.
+    expect(
+      quote(
+        [
+          ['arquipelago-mensal-v1', 1],
+          ['arquipelago-12-meses-v1', 1],
+        ],
+        twoProfiles,
+      ).snapshot.saleTotalCents,
+    ).toBe(1990 + 19900)
+    // Bibliotecas diferentes não somam entre si.
+    expect(
+      quote(
+        [
+          ['biblioteca-school-12-meses-v1', 1],
+          ['biblioteca-autonomy_coexistence-12-meses-v1', 1],
+        ],
+        twoProfiles,
+      ).components,
+    ).toHaveLength(2)
   })
 
   test('cobertura desatualizada ou com data futura não decide a compra', () => {

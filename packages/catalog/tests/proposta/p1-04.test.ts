@@ -1,13 +1,18 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
-import { FamilyPricingQuoteSchema } from '@sistemazero/core/family-commerce'
+import {
+  FamilyCatalogPreparationSchema,
+  FamilyPriceApprovalSchema,
+  FamilyPricingQuoteSchema,
+} from '@sistemazero/core/family-commerce'
 import { createLogger } from '@sistemazero/core/logging'
 import { eq, inArray } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import postgres from 'postgres'
 import { FamilyPricingService } from '../../src/application/family-pricing/family-pricing.service'
+import { FamilyPriceRevisionSchema } from '../../src/domain/pricing/family-price-revision'
 import { familyPricingSource } from '../../src/domain/pricing/pricing-table'
 import {
   createDbConnection,
@@ -126,7 +131,7 @@ describe.skipIf(!configuredUrl)('P1-04 · probe da cotação familiar no Postgre
         body: JSON.stringify(body),
       }),
     )
-    const json = await response.json()
+    const json: unknown = await response.json()
     if (response.status !== 200)
       throw new Error(`${route} respondeu ${response.status}: ${JSON.stringify(json)}`)
     return json
@@ -137,42 +142,45 @@ describe.skipIf(!configuredUrl)('P1-04 · probe da cotação familiar no Postgre
       const db = connection?.db
       if (!db) throw new Error('Banco não preparado.')
       // 1. Preparação administrativa real: seis produtos e treze ofertas em rascunho.
-      const receipt = await post(
-        '/catalog/admin/family-prices/prepare',
-        { operationId: randomUUID(), expectedSourceSha256: familyPricingSource().sourceSha256 },
-        operator,
+      const receipt = FamilyCatalogPreparationSchema.parse(
+        await post(
+          '/catalog/admin/family-prices/prepare',
+          { operationId: randomUUID(), expectedSourceSha256: familyPricingSource().sourceSha256 },
+          operator,
+        ),
       )
-      const offer = receipt.offers.find(
-        (item: { code: string }) => item.code === 'familia-completa-12-meses-v1',
-      )
+      const offer = receipt.offers.find((item) => item.code === 'familia-completa-12-meses-v1')
       if (!offer) throw new Error('Oferta anual não preparada.')
       // 2. Revisão a partir da fonte versionada e publicação controlada pelo head.
-      const revision = await post(
-        '/catalog/admin/family-prices/revisions',
-        {
-          revisionId: randomUUID(),
-          offerId: offer.id,
-          expectedPreviousRevision: 0,
-          sourceCode: 'familia-completa-12-meses-v1',
-          terms,
-          guaranteeDays: 7,
-        },
-        operator,
-      )
-      // Aceites de homologação registrados pela gestão: preço e qualificação da entrega.
-      const approval = (kind: string) =>
-        post(
-          '/catalog/admin/family-prices/approvals',
+      const revision = FamilyPriceRevisionSchema.parse(
+        await post(
+          '/catalog/admin/family-prices/revisions',
           {
-            approvalId: randomUUID(),
-            kind,
-            scope: 'homologation',
-            sourceSha256: familyPricingSource().sourceSha256,
-            offerIds: [offer.id],
-            documentUrl: 'https://aceites.example.invalid/familias/probe',
-            documentSha256: 'e'.repeat(64),
+            revisionId: randomUUID(),
+            offerId: offer.id,
+            expectedPreviousRevision: 0,
+            sourceCode: 'familia-completa-12-meses-v1',
+            terms,
+            guaranteeDays: 7,
           },
           operator,
+        ),
+      )
+      // Aceites de homologação registrados pela gestão: preço e qualificação da entrega.
+      const approval = async (kind: string) =>
+        FamilyPriceApprovalSchema.parse(
+          await post(
+            '/catalog/admin/family-prices/approvals',
+            {
+              approvalId: randomUUID(),
+              kind,
+              scope: 'homologation',
+              revisionIds: [revision.id],
+              documentUrl: 'https://aceites.example.invalid/familias/probe',
+              documentSha256: 'e'.repeat(64),
+            },
+            operator,
+          ),
         )
       const pricing = await approval('pricing')
       const delivery = await approval('delivery_qualification')

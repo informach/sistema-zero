@@ -16,32 +16,44 @@ import source from './family-pricing.source.json'
 const positive = z.number().int().min(1).max(2_147_483_647)
 const nonNegative = z.number().int().min(0).max(2_147_483_647)
 // Faixa marginal da fonte: `to: null` é a faixa aberta final.
-const seatBlock = z.object({
+const seatBlock = z.strictObject({
   from: positive,
   to: positive.nullable(),
   monthly_cents_per_seat: CentsSchema,
 })
-const profileBlock = z.object({
+const profileBlock = z.strictObject({
   from: positive,
   to: positive.nullable(),
   monthly_cents: CentsSchema,
 })
-const unitTier = z.object({ min_units: positive, monthly_cents: CentsSchema })
-const workshopFormat = z.object({
+const unitTier = z.strictObject({ min_units: positive, monthly_cents: CentsSchema })
+const workshopFormat = z.strictObject({
   max_participants: positive,
   unit_tiers: z.array(unitTier).min(1),
   additional_block_cents: CentsSchema,
 })
-// Tudo o que é preço ou regra comercial é validado; custos internos ficam fora do read-model.
+// Tudo é validado e campo desconhecido é recusado (fonte nova exige revisar este schema).
+// Custos internos são aceitos na fonte, mas `familyPricingSource` os retira do read-model.
 // Uma única configuração alimenta ofertas familiares (publicáveis) e tabelas preparadas (F2+).
-export const FamilyPricingSourceSchema = z.object({
+export const FamilyPricingSourceSchema = z.strictObject({
   sourcePath: z.string().min(1),
   sourceSha256: Sha256Schema,
   publicationState: z.literal('hypothesis'),
-  prices: z.object({
+  prices: z.strictObject({
     version: z.string().min(1),
+    status: z.string().min(1),
     currency: z.literal('BRL'),
-    family_complete: z.object({
+    native_profile_resources: z.array(z.enum(['avatar', 'personal_room'])).min(1),
+    educational_base: z.strictObject({
+      journey: z.literal('all_published_kids'),
+      tools: z.literal('within_lesson'),
+      community: z.literal('institution_local'),
+      libraries_included: z.literal(false),
+      free_tools_included: z.literal(false),
+      game_included: z.literal(false),
+      workshops_included: z.literal(false),
+    }),
+    family_complete: z.strictObject({
       monthly_cents: CentsSchema,
       annual_cents: CentsSchema,
       profiles: positive,
@@ -51,7 +63,7 @@ export const FamilyPricingSourceSchema = z.object({
     }),
     partner_family_tiers: z
       .array(
-        z.object({
+        z.strictObject({
           min_paid_families: positive,
           max_paid_families: positive.nullable(),
           monthly_cents: CentsSchema,
@@ -60,24 +72,24 @@ export const FamilyPricingSourceSchema = z.object({
       )
       .min(1),
     new_partner_program_policy: z.literal('first_band_without_fabricating_paid_families'),
-    educational_flex: z.object({
+    educational_flex: z.strictObject({
       monthly_cents_per_seat: CentsSchema,
       school_min_seats: positive,
       partner_min_seats: positive,
       notice_days: nonNegative,
     }),
-    educational_reserved: z.object({
+    educational_reserved: z.strictObject({
       term_months: z.literal(12),
       min_seats: positive,
       calculation: z.literal('graduated'),
       marginal_blocks: z.array(seatBlock).min(1),
     }),
-    extra_profile: z.object({
+    extra_profile: z.strictObject({
       monthly_cents: CentsSchema,
       six_month_cents: CentsSchema,
       annual_cents: CentsSchema,
     }),
-    library: z.object({
+    library: z.strictObject({
       family_monthly_cents: CentsSchema,
       family_annual_cents: CentsSchema,
       family_profiles: positive,
@@ -85,26 +97,26 @@ export const FamilyPricingSourceSchema = z.object({
       scope: z.literal('all_current_and_new_published_during_term'),
       institution_blocks: z.array(profileBlock).min(1),
     }),
-    free_tools: z.object({
+    free_tools: z.strictObject({
       monthly_cents_per_profile: CentsSchema,
       annual_cents_per_profile: CentsSchema,
       institution_blocks: z.array(profileBlock).min(1),
     }),
-    arquipelago: z.object({
+    arquipelago: z.strictObject({
       monthly_cents_per_profile: CentsSchema,
       annual_cents_per_profile: CentsSchema,
       sponsor_blocks: z.array(profileBlock).min(1),
     }),
-    institution_addon_annual_rule: z.object({
+    institution_addon_annual_rule: z.strictObject({
       term_months: z.literal(12),
       monthly_total_multiplier: positive,
       auto_renew: z.literal(false),
     }),
-    institution_monthly_addon_cancellation: z.object({
+    institution_monthly_addon_cancellation: z.strictObject({
       effective: z.literal('end_of_paid_period'),
       extra_notice_days: nonNegative,
     }),
-    institution_billing: z.object({
+    institution_billing: z.strictObject({
       ordinary_cutoff_day: positive,
       statement_day: positive,
       ordinary_due_day: positive,
@@ -114,11 +126,11 @@ export const FamilyPricingSourceSchema = z.object({
       expansion: z.string().min(1),
       timezone: z.literal('America/Sao_Paulo'),
     }),
-    institution_workshops: z.object({
+    institution_workshops: z.strictObject({
       calculation: z.literal('graduated'),
       participant_content_license_required: z.boolean(),
       onsite_unit_tiers: z.array(unitTier).min(1),
-      online_formats: z.object({ guided_group: workshopFormat, classroom: workshopFormat }),
+      online_formats: z.strictObject({ guided_group: workshopFormat, classroom: workshopFormat }),
       school_default_online_format: z.enum(['guided_group', 'classroom']),
       included_occurrences_per_month: positive,
       max_minutes_per_occurrence: positive,
@@ -129,7 +141,7 @@ export const FamilyPricingSourceSchema = z.object({
       onsite_additional_block_cents: CentsSchema,
       recording_included_by_default: z.boolean(),
     }),
-    official_workshops: z.object({
+    official_workshops: z.strictObject({
       online_seat_cents: CentsSchema,
       online_min_paid: positive,
       online_capacity: positive,
@@ -142,7 +154,8 @@ export const FamilyPricingSourceSchema = z.object({
       continuation_days: positive,
       consult_export_days: positive,
     }),
-    official_workshop_cancellation: z.object({
+    cost_assumptions: z.record(z.string(), z.number()).optional(),
+    official_workshop_cancellation: z.strictObject({
       guarantee_days: nonNegative,
       before_start: z.string().min(1),
       started_or_no_show: z.string().min(1),
@@ -207,7 +220,9 @@ export const FamilyDraftOfferSchema = z
 export type FamilyDraftOffer = z.infer<typeof FamilyDraftOfferSchema>
 
 export function familyPricingSource(): FamilyPricingSource {
-  return FamilyPricingSourceSchema.parse(source)
+  const parsed = FamilyPricingSourceSchema.parse(source)
+  const { cost_assumptions: _costs, ...prices } = parsed.prices
+  return { ...parsed, prices }
 }
 
 /** Converte fonte aprovada para revisão em rascunhos; não altera ofertas vendidas nem ativa catálogo. */
