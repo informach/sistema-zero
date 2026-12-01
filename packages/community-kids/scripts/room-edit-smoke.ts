@@ -263,8 +263,9 @@ await shot(page, '05-quadro')
 // 6. Troféu: um de cada; o ladrilho diz "No quarto ✓" e Duplicar some.
 await page.keyboard.press('Escape')
 await page.getByRole('button', { name: 'Troféus', exact: true }).click()
+// O nome que a criança lê vem do catálogo ("Console de Criador" desde 01/12/2026).
 await page
-  .getByRole('button', { name: /Troféu.*console/i })
+  .getByRole('button', { name: piece(TROPHY).label })
   .first()
   .click()
 await page.waitForTimeout(400)
@@ -284,6 +285,9 @@ h = await house(page)
 const trophies = h.instances.filter((i) => i.pieceId === TROPHY)
 if (trophies.length === 1) ok(`troféu: um no quarto (${trophies[0]?.parentId ?? 'no chão'})`)
 else fail(`troféu: ${trophies.length} na casa`)
+// Com os troféus na metade do tamanho (01/12/2026), ele cabe na prateleira da vitrine.
+if (trophies[0]?.parentId === 'vitrine') ok(`troféu: na vitrine (${trophies[0].slotId})`)
+else fail(`troféu: fora da vitrine (${trophies[0]?.parentId ?? 'no chão'})`)
 if (await page.getByText('No quarto ✓').first().isVisible()) ok('troféu: "No quarto ✓" na loja')
 else fail('troféu: o ladrilho não diz "No quarto ✓"')
 await page.getByText('No quarto ✓').first().click()
