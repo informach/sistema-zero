@@ -39,6 +39,32 @@ jobs:
           cat "$RUNNER_TEMP/farol-audio/levels.txt"
           ffmpeg -nostdin -hide_banner -loglevel error -ss 2 -i "$RUNNER_TEMP/farol-audio/video.mp4" -frames:v 1 "$RUNNER_TEMP/farol-audio/inicio.png"
           ffmpeg -nostdin -hide_banner -loglevel error -ss 35 -i "$RUNNER_TEMP/farol-audio/video.mp4" -frames:v 1 "$RUNNER_TEMP/farol-audio/final.png"
+      - name: Gerar transcrição nova no provedor se o Vimeo continuar pendente
+        env:
+          RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const root=process.env.RUNNER_TEMP+'/farol-audio';
+          const vars=JSON.parse(execFileSync('railway',['variable','list','--project','415d5a1c-5f75-432c-8445-b395d0977ce3','--environment','f634cff6-aafb-4804-8b69-172fad4e946e','--service','admin','--json'],{encoding:'utf8'}));
+          const r=await fetch('https://api.vimeo.com/videos/1244916243/texttracks',{headers:{Authorization:'Bearer '+vars.VIMEO_ACCESS_TOKEN}});if(!r.ok)throw Error('Vimeo tracks HTTP'+r.status);
+          const tracks=(await r.json()).data.filter(t=>t.active&&t.language.startsWith('pt')&&t.id!==346467525);
+          if(tracks.length){console.log('A transcrição nova do Vimeo ficou disponível; nenhuma transcrição adicional solicitada.');process.exit(0);}
+          if(!vars.ELEVENLABS_API_KEY)throw Error('Speech provider not configured');
+          const form=new FormData();form.append('file',new Blob([readFileSync(root+'/video.mp4')],{type:'video/mp4'}),'farol-aula4-parte2.mp4');form.append('model_id','scribe_v2');form.append('language_code','por');form.append('timestamps_granularity','word');form.append('tag_audio_events','false');
+          const response=await fetch('https://api.elevenlabs.io/v1/speech-to-text',{method:'POST',headers:{'xi-api-key':vars.ELEVENLABS_API_KEY},body:form,signal:AbortSignal.timeout(180000)});
+          if(!response.ok)throw Error('Speech provider HTTP'+response.status);
+          const result=await response.json(),words=result.words?.filter(w=>w.type==='word');
+          if(!words?.length||words.some(w=>!Number.isFinite(w.start)||!Number.isFinite(w.end)||w.start<0||w.end<w.start||w.end>40))throw Error('Invalid timed transcript');
+          const cues=[];let pending=[];
+          function flush(){if(!pending.length)return;cues.push({start:pending[0].start,end:pending.at(-1).end,text:pending.map(w=>w.text).join(' ')});pending=[];}
+          for(const w of words){if(pending.length&&(pending.map(w=>w.text).join(' ').length+w.text.length>74||w.end-pending[0].start>4))flush();pending.push(w);if(pending.length>=4&&/[.!?]$/.test(w.text))flush();}flush();
+          function stamp(value){const n=Math.round(value*1000);return String(Math.floor(n/3600000)).padStart(2,'0')+':'+String(Math.floor(n/60000)%60).padStart(2,'0')+':'+String(Math.floor(n/1000)%60).padStart(2,'0')+'.'+String(n%1000).padStart(3,'0');}
+          const vtt='WEBVTT\n\n'+cues.map((c,i)=>String(i+1)+'\n'+stamp(c.start)+' --> '+stamp(c.end)+'\n'+c.text+'\n').join('\n');
+          writeFileSync(root+'/scribe-response.json',JSON.stringify({sourceVersion:'/videos/1244916243/versions/1260284147',model:'scribe_v2',result},null,2));writeFileSync(root+'/scribe.vtt',vtt);
+          console.log(JSON.stringify({model:'scribe_v2',language:result.language_code,text:result.text,cues:cues.length,end:words.at(-1).end}));
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,4 +73,6 @@ jobs:
             ${{ runner.temp }}/farol-audio/levels.txt
             ${{ runner.temp }}/farol-audio/inicio.png
             ${{ runner.temp }}/farol-audio/final.png
+            ${{ runner.temp }}/farol-audio/scribe.vtt
+            ${{ runner.temp }}/farol-audio/scribe-response.json
           if-no-files-found: ignore
