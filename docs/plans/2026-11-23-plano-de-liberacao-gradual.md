@@ -440,16 +440,16 @@ Conferência concluída dos **84 manifestos previstos na staging `984273ef`**, e
 
 <!-- morada-release-checkpoint -->
 
-### Quarto, troféus e cenas — estado atual
+### Quarto, troféus e cenas — concluído em produção
 
-R2 concluído e verificado: 6.693 arquivos em cada bucket privado, dez novos enviados por bucket, catálogo idêntico. Arte integrada à main de artes-3d e credenciais temporárias removidas.
+Publicado e aceito em 01ef34e39fa68cef78212fd37acbef079156cbd6, PR312. CI oficial46801183949:17/17; plano46801183956 vazio; ondas46807806621 e46808824002 aprovadas. Sete serviços saudáveis, predecessores retirados e Jornada4 preservada. Código já presente na staging; fechamento de histórico/recibos no PR317, com os avanços concorrentes preservados e nenhuma alteração funcional diante da staging. Seu deploy segue o CI.
 
-Quarto e Construir existentes publicados em 63db485727 pelas ondas 46753133796 e 46755049086, com serviços saudáveis, Jornada4 e 10 casas/218 instâncias preservadas. O aceite Kids encontrou cache CORS entre aplicativos; a correção passou em navegador/R2 real, mas ainda não foi publicada.
+R2 concluído e verificado:6.693 arquivos em cada bucket privado, dez novos enviados por bucket, catálogo idêntico. Arte integrada à main de artes-3d e credenciais temporárias removidas.
 
-Limpeza implementada e integrada à staging: 29 cenas e três quizzes retirados, 52 cenas/67 previsões preservadas, incluindo Meu Jeito novo. Fontes e derivados atuais sincronizados, geradores/prévia antigos retirados. Nenhum curso cadastrado alterado ou publicado.
+Limpeza concluída:29 cenas e três quizzes retirados;52 cenas/67 previsões preservadas, incluindo Meu Jeito novo (oito/24). Fontes e derivados atuais sincronizados, geradores/prévia antigos retirados. Nenhum curso cadastrado alterado ou publicado.
 
-Candidata b9e8dd2bc, PR312: CI oficial 46801183949 aprovado nos 17 grupos e plano 46801183956 aprovado sem mudanças. Fixtures SQL corrigidos sem mudar runtime ou remover asserções; 572 testes Members reais aprovados e paridade integrada pelo PR316. A prova complementar 46801182652 passou em toda a seção SQL canônica, inclusive Pensa e Auth. Merge normal concluído em 01ef34e39fa68cef78212fd37acbef079156cbd6 com árvore idêntica à aprovada; a onda Members/Auth 46807806621 passou com Jornada4 e 10 casas/218 instâncias preservadas, sem perdas/alterações/escritas no aceite readonly. A onda dos aplicativos 46808824002 está em andamento. Falta concluir essa onda e o aceite normal Comunidade/Kids. Testes pesados somente no GitHub.
+Aceite publicado Comunidade → Kids com cache normal: Casa guardada/Salvo, vitrine/modelos/texturas carregados, zero erros de console e46/82 GET R2 todos200. Sem compra, colocação de peça ou salvamento manual. Conferência posterior preservou10 casas/218 instâncias, fingerprint idêntico e nenhuma perda/alteração/escrita pelo probe.297/304 cursos, zero referências aos IDs retirados e cargas/metadados preservados.
 
-Planos detalhados: 2026-12-01-quarto-cenas-staging.md e 2026-12-01-limpeza-de-cenas.md. LG03, LG10 e Arquipélago V2 continuam por último por dependerem de conteúdo.
+Testes pesados somente no GitHub. Checkout compartilhado54/WIP e Pinta original preservados; próxima integração pelo checkout limpo sistema-zero-staging-parity. Planos:2026-12-01-quarto-cenas-staging.md e2026-12-01-limpeza-de-cenas.md. LG03, LG10 e Arquipélago V2 continuam por último por dependerem de conteúdo.
 
 <!-- /morada-release-checkpoint -->

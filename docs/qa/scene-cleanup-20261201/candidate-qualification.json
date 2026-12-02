@@ -1,5 +1,5 @@
 {
-  "state": "PR312_BACKEND_PASSED_CLIENTS_DEPLOYING",
+  "state": "PRODUCTION_ACCEPTED_STAGING_HISTORY_PR317_READY",
   "base": "63db485727d292951e28558aabe705788960b3ce",
   "sourceManifests": 84,
   "productionManifests": 63,
@@ -107,7 +107,7 @@
     "publishedJourney": 4
   },
   "houseAcceptance": {
-    "at": "2026-12-02T04:17:15.840Z",
+    "at": "2026-12-02T04:40:04.671Z",
     "source": "01ef34e39fa68cef78212fd37acbef079156cbd6",
     "summary": {
       "houses": 10,
@@ -126,7 +126,7 @@
   },
   "applicationsProduction": {
     "run": 46808824002,
-    "state": "RUN_ACKNOWLEDGED",
+    "state": "PRODUCTION_WAVE_PASSED",
     "source": "01ef34e39fa68cef78212fd37acbef079156cbd6"
   },
   "currentUsage": {
@@ -134,7 +134,7 @@
     "receipts": [
       {
         "environment": "production",
-        "at": "2026-12-02T04:17:15.964Z",
+        "at": "2026-12-02T04:40:04.691Z",
         "deployedSource": "01ef34e39fa68cef78212fd37acbef079156cbd6",
         "courseCount": 297,
         "retiredReferences": 0,
@@ -148,7 +148,7 @@
       },
       {
         "environment": "staging",
-        "at": "2026-12-02T04:17:15.422Z",
+        "at": "2026-12-02T04:40:04.237Z",
         "deployedSource": "d560c24ac392defef16cc81b2cf37235bad954d2",
         "courseCount": 304,
         "retiredReferences": 0,
@@ -161,5 +161,102 @@
         "truncated": false
       }
     ]
+  },
+  "publishedBrowser": {
+    "state": "PUBLISHED_NORMAL_CACHE_BOTH_APPS_PASSED",
+    "source": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+    "sequence": [
+      "community/arquipelago",
+      "kids/quarto"
+    ],
+    "cacheCleared": false,
+    "noStoreOverride": false,
+    "community": {
+      "consoleErrors": 0,
+      "warnings": 14,
+      "saveIndicator": "Casa guardada",
+      "newVitrineVisible": true,
+      "vitrineSelectedNotPlaced": true,
+      "screenshot": "published-community-construir.png"
+    },
+    "kids": {
+      "consoleErrors": 0,
+      "warnings": 1,
+      "saveIndicator": "Salvo",
+      "existingRoomItems": 17,
+      "modelsAndTexturesVisuallyLoaded": true,
+      "trophiesAndEmptyVitrineVisible": true,
+      "screenshot": "published-kids-quarto.png"
+    },
+    "network": {
+      "community": {
+        "requests": 93,
+        "r2Requests": 46,
+        "r2Successes": 46,
+        "failedRequests": 0,
+        "signedQueryValuesPublished": false
+      },
+      "kids": {
+        "requests": 165,
+        "r2Requests": 82,
+        "r2Successes": 82,
+        "failedRequests": 0,
+        "signedQueryValuesPublished": false
+      }
+    },
+    "purchases": 0,
+    "piecesPlaced": 0,
+    "manualHouseSaves": 0,
+    "own3dTabsClosed": true,
+    "originalPintaTabUntouched": true,
+    "at": "2026-12-02T04:39:08.866Z"
+  },
+  "productionHealth": {
+    "state": "SEVEN_EXPECTED_DEPLOYMENTS_HEALTHY",
+    "source": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+    "checkedAt": "2026-12-02T04:38:46.050Z",
+    "services": [
+      {
+        "name": "admin",
+        "deployment": "a1a73ee2-b2d4-480f-8cad-a45b84852d64",
+        "state": "online"
+      },
+      {
+        "name": "community",
+        "deployment": "b0edf7f4-d5e8-4eb9-b7af-71520863d553",
+        "state": "online"
+      },
+      {
+        "name": "community-kids",
+        "deployment": "9e2e21db-b7a0-4cc4-8ef6-2fcf01b26545",
+        "state": "online"
+      },
+      {
+        "name": "api-gateway",
+        "deployment": "923e1053-f577-4299-9170-fdeb03946547",
+        "state": "online"
+      },
+      {
+        "name": "arquipelago-api",
+        "deployment": "ddbb8bd9-2461-43de-b11f-f8369ceb3828",
+        "state": "online"
+      },
+      {
+        "name": "auth",
+        "deployment": "87c9f1cf-c035-427b-bdc7-addec797461c",
+        "state": "online"
+      },
+      {
+        "name": "members",
+        "deployment": "265d1e73-77ea-48d8-87d9-25a82cec1610",
+        "state": "online"
+      }
+    ],
+    "pendingWork": 0
+  },
+  "stagingHistoryIntegration": {
+    "pr": 317,
+    "mainAncestor": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+    "functionalChangesComparedWithCurrentStaging": 0
   }
 }

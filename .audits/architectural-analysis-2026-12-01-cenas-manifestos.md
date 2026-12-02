@@ -1,8 +1,14 @@
-# Cenas e manifestos previstos — conferência de 01/12/2026
+# Cenas e manifestos previstos — conferência e execução
 
-Escopo: todos os manifestos previstos em `docs/aulas-interativas`, considerando **somente as cenas novas de Meu Jeito**, conforme orientação da usuária. O levantamento original de referências está preservado abaixo. A execução posterior em checkout isolado remove29 cenas e3quizzes, preservando copy-vs-original e lives por uso real. Sem deploy desta limpeza neste registro.
+Escopo: todos os84 manifestos previstos na staging, considerando as oito cenas novas de Meu Jeito e suas24 previsões. A análise inicial e seu inventário histórico ficam preservados abaixo.
 
-Atualização de execução,01/12 às21:25UTC: consultas readonly em produção/staging cobriram aulas inclusive arquivadas, rascunhos e versão anterior, tentativas/progresso e snapshots; zero referências aos32IDs retirados, sem truncagem/escrita. Quatro consumidores em tipos e28 percursos de navegador aprovados na rodada46749554644; repetição do teste do Admin ainda em curso. [Plano e critérios de promoção](../docs/plans/2026-12-01-limpeza-de-cenas.md). A candidata mantém63manifestos produtivos e modifica apenas9referências necessárias, sem antecipar os21arquivos novos de conteúdo da staging.
+Execução concluída em produção em02/12/2026, fonte 01ef34e39fa68cef78212fd37acbef079156cbd6, PR312. Retiradas29 cenas e três quizzes sem uso,50 comandos e seis conexões exclusivos; mantidos52 cenas/67 previsões e copy-vs-original/lives por uso real. Fontes/derivados atuais e repertório sincronizados; autoria/geradores/prévia antigos retirados. Corpus produtivo63, dez manifestos atualizados; nenhum curso cadastrado importado, editado ou publicado.
+
+CI oficial46801183949 aprovado nos17 grupos, plano46801183956 vazio e ondas46807806621/46808824002 aprovadas. Sete serviços saudáveis e Jornada4. Aceite normal Comunidade/Construir → Kids/Meu quarto: zero erros de console, modelos/vitrine/texturas visíveis e46/82 GET R2 todos200. Probes readonly finais:10 casas/218 instâncias preservadas,297/304 cursos, zero referências aos32 IDs retirados, zero alterações de cargas/metadados ou escrita pelos probes.
+
+Código presente na staging antes da promoção; fechamento de histórico/recibos no PR317, sem alterar seu código funcional ou sobrescrever Famílias. Deploy staging segue seu CI. Próxima integração local pelo checkout limpo sistema-zero-staging-parity; checkout compartilhado54/WIP preservado. Testes e geração pesados somente no GitHub. [Plano e recibos atuais](../docs/plans/2026-12-01-quarto-cenas-staging.md).
+
+As constatações, contagens e pendências nas seções seguintes descrevem o levantamento inicial de01/12, anterior à execução.
 
 ## Fonte correta e defasagem local
 
