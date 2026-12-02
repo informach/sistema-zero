@@ -13,6 +13,16 @@ export {
   FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
   FinancialPurchaseGrantSchema,
 } from './financial-purchase-grant'
+export type {
+  FinancialSourceRecoveryRequest,
+  FinancialSourceRecoveryResult,
+} from './financial-source-recovery'
+export {
+  FINANCIAL_SOURCE_RECOVERY_MAX_BYTES,
+  FinancialSourceRecoveryRequestSchema,
+  FinancialSourceRecoveryResultSchema,
+  readFinancialSourceRecoveryResult,
+} from './financial-source-recovery'
 
 export type {
   FinancialSourceFacts,

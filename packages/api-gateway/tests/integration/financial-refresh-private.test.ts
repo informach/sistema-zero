@@ -4,18 +4,22 @@ import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import config from '../../gateway.config'
 import { createApplication } from '../../src/composition-root'
 import { loadEnv } from '../../src/infrastructure/config/env'
+import { financialRecoveryRoute } from '../../src/infrastructure/config/financial-recovery-route'
 import { financialRefreshRoute } from '../../src/infrastructure/config/financial-refresh-route'
 import { fakeForwarder } from '../helpers'
 
-test('only Members may refresh a bound purchase through Funnel; Gateway overwrites financial identity', async () => {
+test.each([
+  financialRefreshRoute,
+  financialRecoveryRoute,
+])('only Members may access each private financial route; Gateway overwrites financial identity: %p', async (makeRoute) => {
   const owner = 'real-payments-consumer',
     token = 'controlled-funnel-token'
-  const route = financialRefreshRoute({ funnelInternalToken: token, paymentsConsumerId: owner })
+  const route = makeRoute({ funnelInternalToken: token, paymentsConsumerId: owner })
   const registered = config.routes.find((candidate) => candidate.id === route.id)
   expect(registered?.pathPattern).toBe(route.pathPattern)
   expect(registered?.auth).toEqual(route.auth)
   const secret = 'controlled-members-financial-refresh-secret'
-  const path = '/funnel/internal/financial-source-refresh'
+  const path = route.pathPattern
   let forwards = 0
   const app = await createApplication(loadEnv({ TRUST_PROXY: 'true', TRUSTED_PROXY_HOPS: '1' }), {
     rawConfig: {
@@ -34,7 +38,7 @@ test('only Members may refresh a bound purchase through Funnel; Gateway overwrit
     },
     forwarder: fakeForwarder(async (upstream) => {
       forwards++
-      expect(upstream.path).toBe('/api/internal/financial-source-refresh')
+      expect(upstream.path).toBe(path.replace('/funnel/', '/api/'))
       expect(upstream.headers.get('x-internal-token')).toBe(token)
       expect(upstream.headers.get(PAYMENTS_SOURCE_CONSUMER_HEADER)).toBe(owner)
       return Response.json({ financialObservation: 'controlled-upstream-response' })

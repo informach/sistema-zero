@@ -27,6 +27,7 @@ try {
       'packages/multiplayer/tests',
       'packages/multiplayer-sim/tests',
       'packages/multiplayer-client/tests',
+      'packages/funnel/tests/integration/financial-source-recovery.db.test.ts',
     ],
     {
       cwd: resolve(import.meta.dir, '../..'),

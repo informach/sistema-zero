@@ -8,6 +8,7 @@ import {
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { financialGrantRoute } from './src/infrastructure/config/financial-grant-route'
+import { financialRecoveryRoute } from './src/infrastructure/config/financial-recovery-route'
 import { financialRefreshRoute } from './src/infrastructure/config/financial-refresh-route'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
@@ -501,6 +502,10 @@ const config: GatewayConfigInput = {
     },
   },
   routes: [
+    financialRecoveryRoute({
+      funnelInternalToken: FUNNEL_INTERNAL_TOKEN,
+      paymentsConsumerId: process.env.GATEWAY_CONSUMER_ID ?? '',
+    }),
     financialRefreshRoute({
       funnelInternalToken: FUNNEL_INTERNAL_TOKEN,
       paymentsConsumerId: process.env.GATEWAY_CONSUMER_ID ?? '',
