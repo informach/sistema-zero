@@ -14,7 +14,9 @@
 //
 //   Este script ESTENDE a `community-direct-download` p/ os DOIS apps × dev/staging/prod
 //   (mantém métodos/headers como SUPERCONJUNTO — zero regressão no fluxo adulto que já
-//   funciona) e PRESERVA a `admin-direct-upload`. `PutBucketCors` SUBSTITUI a config
+//   funciona) e PRESERVA a `admin-direct-upload`, só acrescentando a ela o cabeçalho
+//   `x-amz-checksum-sha256` (P1-10: o PUT do material das bibliotecas prende o SHA-256 do corpo
+//   na assinatura; sem o cabeçalho liberado, o preflight do navegador barra o envio). `PutBucketCors` SUBSTITUI a config
 //   inteira → faz GET, MESCLA e PUTa. IDEMPOTENTE (re-rodar converge p/ o mesmo estado).
 //
 // USO (bun carrega o .env do cwd — rode de dentro de packages/admin):
@@ -112,7 +114,18 @@ console.log(`bucket: ${bucket}`)
 console.log(`\n── CORS ATUAL (${current.length} regra(s)) ──`)
 console.log(JSON.stringify(current, null, 2))
 
-const preserved = current.filter((r) => !isOurRule(r))
+// O material das bibliotecas (P1-10) manda o SHA-256 assinado no PUT. Só acrescenta; nunca tira.
+const ADMIN_UPLOAD_RULE_ID = 'admin-direct-upload'
+const CHECKSUM_HEADER = 'x-amz-checksum-sha256'
+function withChecksumHeader(rule: CORSRule): CORSRule {
+  if (rule.ID !== ADMIN_UPLOAD_RULE_ID) return rule
+  const headers = rule.AllowedHeaders ?? []
+  const lower = headers.map((header) => header.toLowerCase())
+  if (lower.includes('*') || lower.includes(CHECKSUM_HEADER)) return rule
+  return { ...rule, AllowedHeaders: [...headers, CHECKSUM_HEADER] }
+}
+
+const preserved = current.filter((r) => !isOurRule(r)).map(withChecksumHeader)
 const merged = [...preserved, DOWNLOAD_RULE]
 console.log(
   `\n── CORS PROPOSTO (${merged.length} regra(s): ${preserved.length} preservada(s) + 1 download dos apps de aluno) ──`,

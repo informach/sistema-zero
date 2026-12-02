@@ -15,7 +15,7 @@ import type {
 /**
  * Bibliotecas de atividades (P1-10). Usa só variáveis existentes. A leitura infantil fica
  * composta (sem rota pública) até o player da P1-11; a confirmação de material depende do
- * consumer HMAC `admin` no Gateway, e a consulta da venda, do consumer `funnel`.
+ * consumer HMAC `admin-bff` no Gateway, e a consulta da venda, do consumer `funnel`.
  */
 export function createActivityLibrary(input: {
   db: Database

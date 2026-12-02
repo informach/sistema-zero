@@ -1,5 +1,26 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — integração da unidade comercial e coordenação de novas migrations.**
+A coordenação integrou a entrega B5 da P1-10 e a reserva da P1-14, preservando
+as evidências de ambas. O commit1b624a9d4 contém a unidade comercial revisada,
+a fonte Auth de prévia e as correções temporais/diagnósticas. O merge seguinte
+publica o conjunto; nenhum aceite final foi marcado. A P1-14 pode seguir na
+worktree própria, sem reatribuição. Reservas de núcleo nativo da P1-02 permanecem.
+
+0207_mute_kronos foi gerada oficialmente e entra nesta publicação. A próxima
+migration Members não está automaticamente cedida a nenhuma frente: E6/E7
+(rating com namespace), P1-14 (help_*) e conversas/purga v3 precisam anunciar
+schema e journal atual antes de gerar. A coordenação registra a próxima reserva
+concreta e integra o journal sequencialmente; não gerar números concorrentes nem
+inventar timestamps. Trabalho em serviços e interfaces pode continuar sem DDL.
+
+Para preservar o CI completo em curso, novas entregas de implementação devem
+usar a branch da frente e informar SHA/repasse à coordenação para integração em
+lote na staging. Reservas/documentação podem ficar nessa branch até o repasse;
+não publicar somente um aviso na staging enquanto uma rodada de validação está
+ativa. Isso não dispensa testes, revisão ou gates de implantação.
+
+
 **02/12 — preview da equipe e sequência interna da aprendizagem.**
 A coordenação reserva Core staff/learning-preview e fonte Auth privada
 staff-learning-preview (repo/serviço/rota/DI), staff-session-state e os testes
@@ -14,7 +35,7 @@ broadcasts continuam com o apoio próprio, sob review/integração da coordenaç
 As quatro etapas permanecem abertas e não há nova liberação de venda/V2.
 
 
-**02/12 — P1-14 disponível para repasse; conferência das quatro etapas continua.**
+**02/12 — P1-14 preparando worktree; conferência das quatro etapas continua.**
 A P1-10 já tem sessão externa. A tarefa destinada à nova sessão é P1-14, no
 repasse-p1-14-ajuda-recados-moderacao.md, preservando a reserva do núcleo nativo
 de recados da P1-02 com a coordenação. A usuária confirmou que a nova sessão está preparando a worktree da P1-14;
@@ -28,6 +49,27 @@ Os arquivos dessas correções e o checkpoint de fechamento ficam reservados
 foi congelada com SQL Members80/338, Funnel64/477 e probe4DB5/79; a coordenação
 assumiu revisão final, ajustes e publicação. Isso não encerra as etapas.
 
+
+**02/12 — P1-14 (frente Claude Code ex-P1-09): reserva antes de editar.**
+Base staging 63ab8d7da. Arquivos próprios, todos novos: Core support-routing;
+Members domain/application/infrastructure support-routing, rotas e composição
+próprias e testes; Gateway support-routing-routes.ts; Helpdesk casos protegidos
+(expansão de tickets e ticket_access_exclusions na 0021 pelo CLI, relato protegido
+da criança, filtro admin/superadmin, IA desligada e aviso neutro); helpdesk-app;
+Hub (dono do espaço na fila e consent-state social_publication só nos espaços SZ);
+telas de ajuda do Kids, member-shell e Admin; template helpdesk-reply-protegido no
+seed, sem rodar. Ganchos mínimos em compartilhados: Members schema.ts (tabelas
+help_* e agregado), composition-root/server (1–2 linhas), error-handler (HELP_*),
+learning.service.ts (só extrair helpOrigin público do help(), sem mudar regra),
+gateway.config.ts (1 linha), kids-access-policy.ts (estudante: relato protegido
+liberado; section-help negado, pois a ajuda da criança passa a /members/help-requests),
+core/package.json e workflows ci/SQL/UI. Consome sem editar o núcleo de recados
+(studentPostByContext e leituras) e o Auth (guardian-authorization communicate,
+learner-storage, institution-links/check, consent-state). Migration Members: a
+próxima livre depois da 0207 reservada, gerada só após a 0207 publicada. Sem tocar
+P1-02/03/05/09/10. Dependências abertas registradas, sem simular: preferência
+principal e lista S2S de vínculos (Auth), destino institucional (F2), P1-11,
+oficina oficial (P1-15/16) e lista S2S de responsáveis.
 
 **02/12 — reservas atuais: P1-02 recados nativos e 0207 para ponte de direitos legados.**
 A coordenação assume o núcleo de identidade/persistência dos recados da P1-02:
@@ -50,6 +92,26 @@ e Kids8/38. Prova nova Auth+Members reais1/30, incluindo renovação, replay,
 compra independente preservada e perda atual de autoridade; falta a nova asserção
 de indisponibilidade e a qualificação remota do conjunto. As etapas continuam abertas.
 
+
+**02/12 — P1-10 B5 (fechamento): reserva e entrega para conferência.**
+Reservados e editados só arquivos desta frente: packages/admin bibliotecas (telas,
+BFF src/server/activity-library.ts, src/lib/activity-library.ts), src/server/r2.ts
+(opção nova checksumSha256 no presign privado, sem mudar as chamadas existentes;
+o corpo de objeto grande demais agora é fechado), scripts/r2-cors-private.ts (só
+acrescenta x-amz-checksum-sha256 à regra admin-direct-upload; nunca tira), testes
+do Admin, docs bibliotecas.md/contratos-runtime.md, CLAUDE.md de Core/Members/
+Gateway/Funil/Admin (seções P1-10 novas no topo; nota antiga do funil corrigida),
+comentário do consumidor em members activity-library.composition.ts, execucao.json
+(evidência P1-10) e checkpoint. Conferido antes: sem entregas não publicadas nesses
+arquivos (staging em e4e4336d5). Revisão independente do B4 9d83180d7: 9 achados,
+todos com RED/GREEN. Pedido à coordenação, na staging: (1) criar ADMIN_HMAC_SECRET
+(24+ caracteres, mesmo valor) no Admin e no Gateway e então registrar em
+.railway/variables.ts; (2) em packages/admin, `bun scripts/r2-cors-private.ts`
+(confere) e `--apply` por bucket privado para liberar x-amz-checksum-sha256. Sem (2)
+o envio de material é barrado no preflight; sem (1) a confirmação responde 503.
+Aviso: `biome ci .` acusa formatação em
+docs/implantacao/fase-1/evidencias/2026-12-02-classificacao-aprendizagem.json
+(arquivo da coordenação, não tocado). P1-10 continua in_progress.
 
 **02/12 — P1-10 B4 (Admin): reserva de arquivos antes de editar.**
 Frente Claude Code reserva: packages/admin src/server/activity-library.ts (BFF novo),

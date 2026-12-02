@@ -16,11 +16,19 @@ trata como replay). Telas em `app/admin/bibliotecas/`:
   `expectedCurrentRevisionId` = a revisão `current` (ou null).
 - Revisão (`editorial-review-panel.tsx`): uma linha por variante × critério (projeto base
   "Não cumpre" e solução "Cumpre" de partida). Quem salvou o rascunho é recusado pelo
-  servidor (`SELF_REVIEW`); a tela não tenta adivinhar.
+  servidor (`SELF_REVIEW`); a tela não tenta adivinhar. Vale a revisão MAIS RECENTE da prévia:
+  pedido de mudanças depois de uma aprovação segura o publicar. A prévia também vence quando a
+  biblioteca muda (`libraryVersion` ≠ versão da biblioteca), como no Members.
 - Materiais (`materials-panel.tsx`): SHA-256 no navegador → reserva → PUT direto no R2
-  privado (`activity-materials/<sha256>`) → confirmação, que o BFF relê e assina com
-  `ADMIN_HMAC_SECRET` (`admin-bff`). Licença E nota da licença obrigatórias (o Members exige as
-  duas). Reserva de arquivo já confirmado devolve `upload: null` e não sobe de novo.
+  privado (`activity-materials/<sha256>`) → confirmação `{materialId, sha256}`. O PUT assina
+  `x-amz-checksum-sha256` (R2 recusa outro corpo: a URL de 1 h não troca os bytes depois de
+  confirmar); ⚠️ o CORS `admin-direct-upload` do bucket privado precisa liberar esse cabeçalho
+  (`scripts/r2-cors-private.ts` acrescenta; aplicar com `--apply` por ambiente). A confirmação
+  usa `requireLocalAdminSession` (token conferido, nunca `getSession`), relê o objeto e manda os
+  fatos MEDIDOS assinados com `ADMIN_HMAC_SECRET` (`admin-bff`); o Members confere contra a
+  reserva. Licença E nota da licença obrigatórias. Reserva de arquivo já confirmado devolve
+  `upload: null`. O `requestId` da reserva é liberado assim que ela responde (o replay devolveria
+  a reserva vencida). A lista de materiais do Members traz os 200 mais novos (limite conhecido).
 - ⚠️ `fieldset` não encolhe sozinho: todos levam `min-w-0` (a 320px estourava a página).
 Testes: `tests/activity-library-bff.test.ts`, `tests/activity-libraries-ui.test.ts`
 (fixture em processo isolado), `tests/nav.test.ts` e o navegador

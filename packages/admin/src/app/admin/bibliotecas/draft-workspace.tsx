@@ -124,8 +124,12 @@ export function DraftWorkspace({
   }, [load])
 
   const latestPreview = loaded?.previews[0] ?? null
+  const draftChanged =
+    latestPreview !== null && latestPreview.draftVersion !== loaded?.draft.version
+  // O Members também recusa (PREVIEW_STALE) a prévia de outra versão da biblioteca.
+  const libraryChanged = latestPreview !== null && latestPreview.libraryVersion !== library.version
   const previewIsCurrent =
-    latestPreview !== null && loaded !== null && latestPreview.draftVersion === loaded.draft.version
+    latestPreview !== null && loaded !== null && !draftChanged && !libraryChanged
 
   useEffect(() => {
     if (!latestPreview) {
@@ -154,13 +158,13 @@ export function DraftWorkspace({
     [content, loaded],
   )
   const currentRevisionId = loaded?.revisions.find((revision) => revision.current)?.id ?? null
-  const approval =
+  // Vale a revisão MAIS RECENTE da prévia atual: um pedido de mudanças depois de uma aprovação
+  // segura a publicação até outra aprovação.
+  const latestReview =
     previewIsCurrent && latestPreview?.ready
-      ? (reviews.find(
-          (review) =>
-            review.decision === 'approved' && review.contentSha256 === latestPreview.contentSha256,
-        ) ?? null)
+      ? (reviews.find((review) => review.contentSha256 === latestPreview.contentSha256) ?? null)
       : null
+  const approval = latestReview?.decision === 'approved' ? latestReview : null
 
   async function save() {
     if (!loaded || !content) return
@@ -332,9 +336,11 @@ export function DraftWorkspace({
                 <Badge variant={latestPreview.ready ? 'success' : 'destructive'}>
                   {latestPreview.ready ? 'Pronta para revisar' : 'Com faltas'}
                 </Badge>
-                {previewIsCurrent ? null : (
+                {draftChanged ? (
                   <Badge variant="warning">Desatualizada: o rascunho mudou depois dela</Badge>
-                )}
+                ) : libraryChanged ? (
+                  <Badge variant="warning">Desatualizada: a biblioteca mudou depois dela</Badge>
+                ) : null}
                 <span className="text-muted-foreground">
                   Gerada em {formatDateTime(latestPreview.createdAt)} sobre a versão{' '}
                   {latestPreview.draftVersion}
@@ -372,7 +378,9 @@ export function DraftWorkspace({
                 ? 'Gere uma prévia do rascunho salvo.'
                 : !latestPreview.ready
                   ? 'Corrija as faltas da prévia e gere outra.'
-                  : 'Falta a aprovação de outra pessoa da equipe.'}
+                  : latestReview?.decision === 'changes_requested'
+                    ? 'A revisão mais recente pede mudanças.'
+                    : 'Falta a aprovação de outra pessoa da equipe.'}
           </p>
           <Button disabled={!canWrite || busy !== null || !approval || dirty} onClick={publish}>
             {busy === 'publish' ? <Spinner /> : null} Publicar a atividade

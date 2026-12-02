@@ -122,7 +122,14 @@ try {
     if (url.pathname === '/r2/put' && req.method === 'PUT') {
       const chunks = []
       for await (const chunk of req) chunks.push(chunk)
-      uploadedBytes = Buffer.concat(chunks)
+      const bytes = Buffer.concat(chunks)
+      // Como o R2: o corpo precisa bater com o SHA-256 assinado no cabeçalho.
+      const declared = req.headers['x-amz-checksum-sha256']
+      if (!declared || declared !== createHash('sha256').update(bytes).digest('base64')) {
+        res.writeHead(400)
+        return res.end()
+      }
+      uploadedBytes = bytes
       res.writeHead(200)
       return res.end()
     }
@@ -190,12 +197,16 @@ try {
           upload: {
             url: `http://127.0.0.1:${server.address().port}/r2/put`,
             method: 'PUT',
-            headers: { 'content-type': record.mime },
+            headers: {
+              'content-type': record.mime,
+              'x-amz-checksum-sha256': Buffer.from(record.sha256, 'hex').toString('base64'),
+            },
           },
         })
       }
       if (path === '/materials/confirm') {
         const record = materials.find((m) => m.id === body.materialId)
+        assert.equal(body.sha256, record.sha256)
         assert.ok(uploadedBytes)
         assert.equal(createHash('sha256').update(uploadedBytes).digest('hex'), record.sha256)
         Object.assign(record, { state: 'confirmed', confirmedAt: at })

@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — P1-10 B5 (fechamento da frente Claude Code), sem aceite.**
+B1–B4 em 7d579dd29/26ea8b8c5/3cb0e8f1e/c3f706bd0/531d91d45/410d7e068/9d83180d7.
+Revisão independente do B4: 9 achados, todos corrigidos com RED/GREEN (PUT com
+SHA-256 assinado, confirmação com sessão estrita e fatos medidos sem depender da
+lista, nova reserva depois de falha no envio, prévia vencida pela versão da
+biblioteca, revisão mais recente vale, substituta só posterior, currículo sem
+espaços, corpo R2 fechado). Admin 1263/0, tela 10, BFF 8, navegador OK.
+Docs: bibliotecas.md, contratos-runtime.md, CLAUDE.md de Core/Members/Gateway/
+Funil/Admin. Pendências na staging (coordenação): ADMIN_HMAC_SECRET (Admin e
+Gateway) e x-amz-checksum-sha256 no CORS admin-direct-upload. P1-10 in_progress.
+
 **02/12 — fechamento após reconciliação tardia (18:26 UTC).**
 Uma navegação nova apareceu depois da classificação inicial. Captura 79f4ee4b-975f-4134-b13c-553836720948:
 mesma criança ativa e já canônica, uma aula nova; confirmação explícita e CAS

@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Bibliotecas de atividades (P1-10, 02/12/2026)
+
+`activity-library-routes.ts`: `members-admin-activity-libraries-*` (JWT, equipe lê, admin
+escreve com `audit`; rascunho e revisão com corpo de 1 MB, mesmo valor do Members) e
+`members-activity-libraries-internal-*` (HMAC: `material-confirm` só para `admin-bff`,
+`published` só para `funnel`). O consumidor `admin-bff` só entra na config com
+`ADMIN_HMAC_SECRET` (opcional; o mesmo valor no Admin). A leitura infantil não tem rota até a
+P1-11. Teste: `tests/unit/activity-library-routes-config.test.ts`.
+
 ## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
 
 learning-history-routes.ts: ids members-admin-learning-history-* (NÃO usar o prefixo

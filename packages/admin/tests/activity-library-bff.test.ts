@@ -12,6 +12,8 @@ const originalGateway = { ...(await import('../src/server/gateway')) }
 const originalR2 = { ...(await import('../src/server/r2')) }
 const originalHmac = { ...(await import('../src/server/admin-hmac')) }
 const originalSession = { ...(await import('../src/server/session')) }
+const originalLocalSession = { ...(await import('../src/server/local-admin-session')) }
+const { NextResponse } = await import('next/server')
 
 type Call = { path: string; method: string; body: unknown }
 const calls: Call[] = []
@@ -23,6 +25,7 @@ let gatewayReply: (call: Call) => { status: number; body: unknown } = () => ({
 })
 let digest: { sha256: string; bytes: number; contentType: string | null } | null = null
 let session: { role: string; status: string } | null = { role: 'admin', status: 'active' }
+let signedReply: { status: number; body: unknown } = { status: 200, body: { confirmed: true } }
 
 mock.module('../src/server/gateway', () => ({
   ...originalGateway,
@@ -44,7 +47,7 @@ mock.module('../src/server/admin-hmac', () => ({
   ...originalHmac,
   adminSignedFetch: async (path: string, opts: { body: unknown }) => {
     signed.push({ path, method: 'POST', body: opts.body })
-    return { status: 200, body: { confirmed: true } }
+    return signedReply
   },
 }))
 mock.module('../src/server/session', () => ({
@@ -52,11 +55,27 @@ mock.module('../src/server/session', () => ({
   getSession: async () =>
     session ? { id: ID, email: 'a@b.test', firstName: 'A', lastName: 'B', ...session } : null,
 }))
+// A confirmação usa a sessão estrita (token conferido, uma renovação, mesma origem): o dublê
+// só decide pelo papel e pelo status, como o helper real depois de validar o token.
+mock.module('../src/server/local-admin-session', () => ({
+  ...originalLocalSession,
+  requireLocalAdminSession: async (message: string) => {
+    if (!session)
+      return NextResponse.json(
+        { error: { code: 'UNAUTHORIZED', message: 'Sessão expirada.' } },
+        { status: 401 },
+      )
+    if (!['admin', 'superadmin'].includes(session.role) || session.status !== 'active')
+      return NextResponse.json({ error: { code: 'FORBIDDEN', message } }, { status: 403 })
+    return { id: ID, email: 'a@b.test', firstName: 'A', lastName: 'B', ...session }
+  },
+}))
 afterAll(() => {
   mock.module('../src/server/gateway', () => originalGateway)
   mock.module('../src/server/r2', () => originalR2)
   mock.module('../src/server/admin-hmac', () => originalHmac)
   mock.module('../src/server/session', () => originalSession)
+  mock.module('../src/server/local-admin-session', () => originalLocalSession)
 })
 
 const libraries = await import('../src/app/api/activity-library/libraries/route')
@@ -113,6 +132,7 @@ beforeEach(() => {
   gatewayReply = () => ({ status: 200, body: { ok: true } })
   digest = null
   session = { role: 'admin', status: 'active' }
+  signedReply = { status: 200, body: { confirmed: true } }
 })
 
 test('cada rota válida segue ao caminho certo do Members, sem cache', async () => {
@@ -278,7 +298,7 @@ const reservation = {
   licenseNote: 'Produzido pela equipe.',
 }
 
-test('a reserva devolve o PUT assinado preso à chave pelo conteúdo, ao tipo e ao tamanho', async () => {
+test('a reserva devolve o PUT assinado preso à chave, ao tipo, ao tamanho e ao SHA-256', async () => {
   gatewayReply = () => ({ status: 201, body: record('reserved') })
   const response = await reserve.POST(send('POST', reservation))
   expect(response.status).toBe(201)
@@ -288,11 +308,16 @@ test('a reserva devolve o PUT assinado preso à chave pelo conteúdo, ao tipo e 
       key: `activity-materials/${SHA}`,
       contentType: 'application/pdf',
       contentLength: 1024,
+      checksumSha256: SHA,
       expiresInSeconds: 3600,
     },
   ])
   expect(body.upload.url).toBe(`https://r2.test/activity-materials/${SHA}?assinado`)
-  expect(body.upload.headers).toEqual({ 'content-type': 'application/pdf' })
+  // O R2 recusa um corpo diferente do hash reservado: trocar os bytes depois de confirmar falha.
+  expect(body.upload.headers).toEqual({
+    'content-type': 'application/pdf',
+    'x-amz-checksum-sha256': Buffer.from(SHA, 'hex').toString('base64'),
+  })
 })
 
 test('material já confirmado não sobe de novo; recusa do Members passa como veio', async () => {
@@ -352,26 +377,28 @@ test('a recusa da publicação leva os motivos conferidos; o resto do corpo de e
   })
 })
 
-test('confirmação: só a administração, e só com o objeto relido conferindo com a reserva', async () => {
-  gatewayReply = () => ({ status: 200, body: [record('reserved')] })
+test('confirmação: sessão estrita da administração e o objeto relido conferindo com o pedido', async () => {
+  const body = { materialId: ID, sha256: SHA }
   session = { role: 'staff', status: 'active' }
-  expect((await confirm.POST(send('POST', { materialId: ID }))).status).toBe(403)
+  expect((await confirm.POST(send('POST', body))).status).toBe(403)
   session = { role: 'admin', status: 'suspended' }
-  expect((await confirm.POST(send('POST', { materialId: ID }))).status).toBe(403)
-  expect(calls).toEqual([])
+  expect((await confirm.POST(send('POST', body))).status).toBe(403)
+  session = null
+  const expired = await confirm.POST(send('POST', body))
+  expect(expired.status).toBe(401)
+  expect(expired.headers.get('cache-control')).toBe('private, no-store')
+  expect(signed).toEqual([])
 
   session = { role: 'admin', status: 'active' }
-  const missing = await confirm.POST(send('POST', { materialId: ID }))
+  const missing = await confirm.POST(send('POST', body))
   expect(missing.status).toBe(409)
 
   for (const wrong of [
     { sha256: 'c'.repeat(64), bytes: 1024, contentType: 'application/pdf' },
-    { sha256: SHA, bytes: 1023, contentType: 'application/pdf' },
-    { sha256: SHA, bytes: 1024, contentType: 'image/png' },
     { sha256: SHA, bytes: 1024, contentType: null },
   ]) {
     digest = wrong
-    const response = await confirm.POST(send('POST', { materialId: ID }))
+    const response = await confirm.POST(send('POST', body))
     expect(response.status).toBe(422)
     expect(((await response.json()) as { error: { code: string } }).error.code).toBe(
       'MATERIAL_UNVERIFIED',
@@ -380,9 +407,10 @@ test('confirmação: só a administração, e só com o objeto relido conferindo
   expect(signed).toEqual([])
 
   digest = { sha256: SHA, bytes: 1024, contentType: 'application/pdf; charset=binary' }
-  const ok = await confirm.POST(send('POST', { materialId: ID }))
+  const ok = await confirm.POST(send('POST', body))
   expect(ok.status).toBe(200)
   expect(ok.headers.get('cache-control')).toBe('private, no-store')
+  // Os fatos MEDIDOS vão ao Members, que os confere contra a reserva; nada de lista no meio.
   expect(signed).toEqual([
     {
       path: '/members/internal/activity-libraries/materials/confirm',
@@ -390,15 +418,21 @@ test('confirmação: só a administração, e só com o objeto relido conferindo
       body: { materialId: ID, sha256: SHA, mime: 'application/pdf', bytes: 1024 },
     },
   ])
+  expect(calls).toEqual([])
 })
 
-test('confirmação de material que não está na lista é 404 e o confirmado não é reassinado', async () => {
-  gatewayReply = () => ({ status: 200, body: [{ ...record('reserved'), id: OTHER }] })
-  expect((await confirm.POST(send('POST', { materialId: ID }))).status).toBe(404)
-  gatewayReply = () => ({ status: 200, body: [record('confirmed')] })
-  expect((await confirm.POST(send('POST', { materialId: ID }))).status).toBe(200)
-  expect(signed).toEqual([])
-  expect((await confirm.POST(send('POST', { materialId: ID, sha256: SHA }))).status).toBe(400)
+test('confirmação não depende da lista de materiais; a recusa do Members passa como veio', async () => {
+  digest = { sha256: SHA, bytes: 1023, contentType: 'image/png' }
+  signedReply = {
+    status: 422,
+    body: { error: { code: 'MATERIAL_UNVERIFIED', message: 'Não confere com o reservado.' } },
+  }
+  const refused = await confirm.POST(send('POST', { materialId: ID, sha256: SHA }))
+  expect(refused.status).toBe(422)
+  expect(signed[0]?.body).toEqual({ materialId: ID, sha256: SHA, mime: 'image/png', bytes: 1023 })
+  expect(calls).toEqual([])
+  for (const invalid of [{ materialId: ID }, { materialId: ID, sha256: SHA, extra: 1 }])
+    expect((await confirm.POST(send('POST', invalid))).status).toBe(400)
 })
 
 test('digestStream soma o SHA-256 em pedaços e para no teto', async () => {

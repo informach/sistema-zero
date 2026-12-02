@@ -81,7 +81,8 @@ export function RevisionsPanel({
                 <WithdrawForm
                   revision={revision}
                   replacements={sorted.filter(
-                    (other) => other.id !== revision.id && other.withdrawal === null,
+                    // O Members só aceita substituta POSTERIOR da mesma atividade.
+                    (other) => other.number > revision.number && other.withdrawal === null,
                   )}
                   expectedCurrentRevisionId={currentRevisionId}
                   onCancel={() => setWithdrawing(null)}
