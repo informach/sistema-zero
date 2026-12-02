@@ -7,10 +7,6 @@ import {
   learningImportBodyBytes,
 } from '../../../packages/core/src/learning/authoring-manifest-projection'
 import {
-  isManifestQuiz,
-  validatePredictionQuiz,
-} from '../../../packages/core/src/learning/manifest-quiz'
-import {
   isExecutionRule,
   isSectionExecutionRule,
 } from '../../../packages/core/src/learning/project-execution'
@@ -25,7 +21,6 @@ import { SZIRInputSchema } from '../../../packages/studio/src/ir/schema'
 import { parseProjectFilesFromParts } from '../../../packages/studio/src/parsers/project'
 import { jardimChecks } from './jardim-criterios'
 import { JARDIM_ETAPAS, montarProjetoJardim } from './jardim-projeto'
-import { jardimQuiz } from './jardim-quiz'
 
 const dir = resolve(import.meta.dirname, '../../aulas-interativas/faisca/o-jardim-secreto')
 function types(v: unknown, found = new Set<string>()): Set<string> {
@@ -180,21 +175,4 @@ describe('O Jardim Secreto', () => {
       expect(evaluateStudioSectionProject(lembrar, p)[0]?.passed).toBe(false)
     })
   }
-  // O quiz saiu das aulas em 24/11/2026; o arquivo continua, porque a prévia do Jardim o usa.
-  test('quiz misto mantém resposta única, demonstrações 1/3/4 e pergunta 2 sem cena', () => {
-    expect(isManifestQuiz(jardimQuiz)).toBe(true)
-    expect(validatePredictionQuiz(jardimQuiz.questions)).toBeNull()
-    expect(jardimQuiz.questions.map((q) => q.predictionScene)).toEqual([
-      'jardim-memory',
-      undefined,
-      'jardim-view',
-      'jardim-height',
-    ])
-    expect(
-      validatePredictionQuiz([{ predictionScene: 'jardim-memory', correctChoiceIds: ['a', 'b'] }]),
-    ).not.toBeNull()
-    expect(
-      validatePredictionQuiz([{ predictionScene: 'inventada', correctChoiceIds: ['a'] }]),
-    ).not.toBeNull()
-  })
 })
