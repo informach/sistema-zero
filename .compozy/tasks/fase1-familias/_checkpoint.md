@@ -1,5 +1,14 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — relatório de curso por guarda composto, sem corte das páginas ainda.**
+GetGuardianCourseProgressService/reader ligados na DI/HTTP/Gateway/BFF Kids;
+CoreDTO correlaciona perfil/curso, sem conteúdo ou prova. SQL6/20, HTTP17/85,
+BFF6/46, Gateway64/840 e revisão independente limpa. Guia progresso-parental.md
+inclui inventário do dashboard ainda pendente. Não fechar unidade2/048003.
+ecc5e6b3a: SQL7/imagemAuth passaram; tipos de identidade recusou duas asserções
+de teste novas, corrigidas com fixture tipada e hash obrigatório, sem cast.
+Tipos/interfaces/CI do próximo SHA obrigatórios; roteiro real ainda não executado.
+
 **02/12 — unidade1 do diretório parental preparada; 048003 continua aberta.**
 Fonte Auth atual + transporte Gateway/BFF/SSR implementados com união explícita,
 snapshot único, paginação integral e privacidade do acompanhante. SQL11/137,

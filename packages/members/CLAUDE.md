@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## Progresso parental por guarda composto (02/12/2026)
+
+GET /members/parents/children/:profileId/courses/:courseId/progress usa Auth
+read_progress atual e DrizzleGuardianCourseProgressReader/withGuardianLearningRead.
+Namespace infantil persistido, RRreadonly/proveniência/prazo até projeção, sem
+licença presumida ou Study fictício. DI compartilha gateway de guarda com controles;
+identidade parental extraída literalmente em parent-actor. DTO Core estrito com
+perfil/curso, sem blocos/prova/origem/SID; query extra recusada na URL original,
+pois normalização podia removê-la. SQL6/20, HTTP+controles17/85, review limpo.
+Guia progresso-parental.md; dashboard/páginas/048003/A1+A2 ainda pendentes.
+
 ## Histórico Pinta: referência congelada na listagem
 
 learning-evidence-store seleciona candidato project somente kindPinta e o

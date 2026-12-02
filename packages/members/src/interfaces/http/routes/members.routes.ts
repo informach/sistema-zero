@@ -1,7 +1,5 @@
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
-import { ParentProfileActorSchema } from '@sistemazero/core/family-identity'
 import { MoradaHouseSchema } from '@sistemazero/core/morada'
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
 import {
   StudioFreeRuntimeRequestSchema,
   StudioLessonRuntimeRequestSchema,
@@ -145,6 +143,7 @@ import {
   ZappyInternalResponseBody,
   ZappyQuestionParams,
 } from '../dtos'
+import { resolveParentActor as parentActor } from '../parent-actor'
 
 export interface MembersRoutesDeps {
   /** P1-03: comparação em sombra das ferramentas livres; nunca muda a resposta. */
@@ -298,21 +297,6 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       !headers['x-auth-impersonator-id'] &&
       !isPrivilegedActor(headers),
   })
-  // Só a conta do responsável: o gateway manda `x-auth-account-id` apenas em sessão de perfil.
-  const parentActor = (headers: Record<string, string | undefined>) => {
-    if (
-      headers['x-auth-account-id'] ||
-      headers['x-auth-kids-context'] !== 'parent' ||
-      headers['x-auth-impersonator-id']
-    )
-      throw new AccessDeniedError('Use a sessão do responsável na área dos pais.')
-    const actor = ParentProfileActorSchema.safeParse({
-      userId: resolveUserId(headers),
-      sessionId: headers[KIDS_IDENTITY_HEADERS.sessionId],
-    })
-    if (!actor.success) throw new AccessDeniedError('Entre novamente na área dos responsáveis.')
-    return actor.data
-  }
   const zappyActorAccess = async (actor: {
     userId: string
     accountId: string

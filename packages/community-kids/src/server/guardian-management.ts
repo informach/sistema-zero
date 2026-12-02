@@ -4,6 +4,7 @@ import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/rou
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
 import { createGuardianSignupRoute } from '@sistemazero/member-shell/routes/guardian-signup'
 import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
+import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
 import { createParentLearnerDirectoryRoutes } from '@sistemazero/member-shell/routes/parent-learner-directory'
 import { createParentProfileDetailsRoutes } from '@sistemazero/member-shell/routes/parent-profile-details'
 import { publicAuthPost } from '@sistemazero/member-shell/server/gateway'
@@ -34,6 +35,10 @@ export const familyProfileDetails = createParentProfileDetailsRoutes(
   shell.gateway.gatewayFetch,
 )
 export const parentLearnerDirectory = createParentLearnerDirectoryRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+export const parentCourseProgress = createParentCourseProgressRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )

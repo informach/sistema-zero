@@ -33,7 +33,9 @@ test('originais arquivados conservam os bytes e hashes da cadeia publicada subst
     const bytes = await readFile(
       fileURLToPath(new URL(`auth-0049-0050-original/${name}`, evidence)),
     )
-    expect(createHash('sha256').update(bytes).digest('hex')).toBe(manifest.sha256[name])
+    const expected = manifest.sha256[name]
+    if (!expected) throw new Error(`Hash do original ausente: ${name}`)
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(expected)
   }
   for (const migration of SUPERSEDED_AUTH_MIGRATIONS)
     expect(manifest.sha256[`${migration.tag}.sql`]).toBe(migration.hash)

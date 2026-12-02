@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  type ParentLearnerDirectoryEntry,
   ParentLearnerDirectoryEntrySchema,
   ParentLearnerDirectoryPageSchema,
   parentDirectoryProfileId,
@@ -17,7 +18,7 @@ const guarded = {
     guardian: { role: 'companion', permissions: ['read_progress'], authorizationVersion: 2 },
   },
 }
-const legacy = {
+const legacy: ParentLearnerDirectoryEntry = {
   kind: 'legacy_profile',
   profile: {
     id,

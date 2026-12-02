@@ -1,4 +1,5 @@
 import type { ParentProfileActor } from '@sistemazero/core/family-identity'
+import { ParentCourseProgressSchema } from '@sistemazero/core/family-identity/parent-progress'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { captureGuardianActionWindow } from '../../domain/guardians/guardian-action-authorization'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
@@ -9,7 +10,7 @@ import { authorizeGuardianAction } from './authorize-guardian-action'
 export class GetGuardianCourseProgressService {
   constructor(
     private readonly deps: {
-      authority: GuardianAuthorizationAuthority
+      authority: GuardianAuthorizationAuthority | undefined
       reader: GuardianCourseProgressReader
       clock: () => Date
     },
@@ -24,7 +25,8 @@ export class GetGuardianCourseProgressService {
     })
     const current = captureGuardianActionWindow(authorization, 'read_progress', this.deps.clock)
     const progress = await this.deps.reader.read(current.authorization, courseId)
-    const result = {
+    const result = ParentCourseProgressSchema.parse({
+      profileId: current.authorization.profileId,
       courseId: progress.course.id,
       title: progress.course.title,
       totalLessons: progress.totalLessons,
@@ -40,7 +42,7 @@ export class GetGuardianCourseProgressService {
           completed: progress.completedLessonIds.includes(lesson.id),
         })),
       ),
-    }
+    })
     current.assertCurrent()
     return result
   }

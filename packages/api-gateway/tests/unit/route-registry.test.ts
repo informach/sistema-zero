@@ -631,6 +631,26 @@ test('Famílias e Escolas, lote 2: chaves dos pais por criança, conta ativa e s
   expect(registry.resolve('POST', path, 'v1')?.route.id).toBeUndefined()
 })
 
+test('progresso parental por guarda tem rota própria JWT somente leitura e permanece fechado à criança', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const path =
+    '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/courses/5fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/progress'
+  const match = registry.resolve('GET', path, 'v1')
+  expect(match?.route).toMatchObject({
+    id: 'members-guardian-course-progress',
+    service: 'members',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+  })
+  expect(match?.params).toEqual({
+    profileId: '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010',
+    courseId: '5fa0e474-1f0d-4a52-9a6a-3f2b8c85e010',
+  })
+  expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
+})
+
 test('Famílias e Escolas, lote 4: tempo de uso (batimento, leitura do dia e a dos pais)', () => {
   const registry = new RouteRegistry(
     realConfig.routes.map((route) => routeConfigSchema.parse(route)),

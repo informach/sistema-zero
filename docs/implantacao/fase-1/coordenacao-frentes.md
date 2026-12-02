@@ -1,5 +1,14 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — canal de progresso parental composto; dashboard ainda pendente.**
+Relatório próprio Members/Gateway/BFF Kids exige read_progress atual, sujeito
+infantil e janela original até SQL/projeção. SQL6/20, HTTP+controles17/85,
+BFF6/46 e Gateway64/840; revisão independente limpa. Guia
+[progresso parental](progresso-parental.md). Não liga ainda as páginas ou fecha048003.
+ecc5e6b3a passou SQL46796252059 e imagemAuth46796252136; tipos detectou somente
+duas asserções de teste (literal alargado e hash opcional), corrigidas sem cast.
+Novo SHA exigido. Interfaces/CI globais ainda em curso no momento do registro.
+
 **02/12 — fonte do diretório parental preparada; percurso ainda aberto.**
 Auth/Gateway/BFF/SSR agora têm fonte discriminada por guarda atual, com legado
 estritamente separado. SQL11/137, transporte15/87 e revisão independente final

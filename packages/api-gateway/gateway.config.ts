@@ -3017,6 +3017,16 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
+      id: 'members-guardian-course-progress',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/courses/:courseId/progress',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-usage-heartbeat',
       methods: ['POST'],
       pathPattern: '/members/usage/heartbeat',

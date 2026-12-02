@@ -19,6 +19,7 @@
     "./family-identity": "./src/family-identity/index.ts",
     "./family-identity/guardian-management": "./src/family-identity/guardian-management.ts",
     "./family-identity/parent-directory": "./src/family-identity/parent-directory.ts",
+    "./family-identity/parent-progress": "./src/family-identity/parent-progress.ts",
     "./learning-identity": "./src/learning-identity/index.ts",
     "./profile-admission": "./src/profile-admission/index.ts",
     "./profile-admission/requests": "./src/profile-admission/requests.ts",

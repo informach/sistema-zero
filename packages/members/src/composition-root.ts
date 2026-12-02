@@ -81,6 +81,7 @@ import { GetShowcasePayloadService } from './application/get-showcase-payload/ge
 import { GetStudioCarryoverService } from './application/get-studio-carryover/get-studio-carryover.service'
 import { GrantEntitlementService } from './application/grant-entitlement/grant-entitlement.service'
 import { GrantManualEntitlementService } from './application/grant-manual-entitlement/grant-manual-entitlement.service'
+import { GetGuardianCourseProgressService } from './application/guardians/get-guardian-course-progress.service'
 import { HelpService } from './application/help/help.service'
 import { IssueCertificateService } from './application/issue-certificate/issue-certificate.service'
 import { KidsJourneyConfigurationService } from './application/kids-journey/kids-journey-configuration.service'
@@ -224,6 +225,7 @@ import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizz
 import { DrizzleFamilyProfileSourcesReader } from './infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzleGalleryCopyRepository } from './infrastructure/persistence/drizzle/gallery-copy.repository'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
+import { DrizzleGuardianCourseProgressReader } from './infrastructure/persistence/drizzle/guardian-course-progress.reader'
 import {
   DrizzleHelpCollectionRepository,
   DrizzleHelpTutorialRepository,
@@ -970,16 +972,23 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
   )
-  // Chaves dos pais por criança (frente Famílias e Escolas, lote 2).
-  const parentControls = new ParentControlsService(
-    new DrizzleParentControlsRepository(db, clock),
-    clock,
+  const guardianAuthority =
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
       ? createGuardianAuthorizationHttpGateway({
           baseUrl: env.AUTH_BASE_URL,
           internalToken: env.AUTH_INTERNAL_TOKEN,
         })
-      : undefined,
+      : undefined
+  const guardianProgress = new GetGuardianCourseProgressService({
+    authority: guardianAuthority,
+    reader: new DrizzleGuardianCourseProgressReader(db, clock),
+    clock,
+  })
+  // Chaves dos pais por criança (frente Famílias e Escolas, lote 2).
+  const parentControls = new ParentControlsService(
+    new DrizzleParentControlsRepository(db, clock),
+    clock,
+    guardianAuthority,
   )
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
   const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)
@@ -1444,6 +1453,7 @@ export async function createApplication(env: Env): Promise<Application> {
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),
     familyProfileSources: { service: familyProfileSources, internalToken: env.INTERNAL_API_TOKEN },
+    guardianProgress: { service: guardianProgress, internalToken: env.INTERNAL_API_TOKEN },
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN

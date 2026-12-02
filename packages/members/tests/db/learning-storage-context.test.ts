@@ -5548,6 +5548,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       clock: now,
     })
     expect(await service.execute(selection.actor, c.profileId, fixture.courseId)).toEqual({
+      profileId: c.profileId,
       courseId: fixture.courseId,
       title: 'Aula sintética',
       totalLessons: 1,
@@ -5563,6 +5564,49 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .from(canonicalLearnerProfiles)
         .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
     ).toMatchObject([{ creatorAccountSnapshotId: c.creator }])
+  })
+
+  test('relatório parental conserva namespace infantil com UUID adulto igual e nega mudança de audiência do catálogo', async () => {
+    const c = child(true),
+      fixture = await platformActionFixture(),
+      selection = guardianSelection(c)
+    await preferences().setPalette(c.scope, 'green')
+    await nativeSections().checkAction(c.scope, fixture.lesson, fixture.command)
+    await nativeLessonState().complete(c.scope, fixture.lesson)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.profileId, createdAt: clock() })
+    const service = new GetGuardianCourseProgressService({
+      authority: {
+        async authorize(request) {
+          return {
+            ...request,
+            allowed: true,
+            authorizationVersion: 3,
+            validUntil: selection.validUntil,
+          }
+        },
+      },
+      reader: new DrizzleGuardianCourseProgressReader(current().db, clock),
+      clock,
+    })
+    expect(await service.execute(selection.actor, c.profileId, fixture.courseId)).toMatchObject({
+      profileId: c.profileId,
+      completedLessons: 1,
+    })
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult' })
+      .where(eq(courses.id, fixture.courseId))
+    expect(
+      await rejected(() => service.execute(selection.actor, c.profileId, fixture.courseId)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toMatchObject([{ creatorAccountSnapshotId: c.creator, deletedAt: null }])
   })
 
   test('relatório parental reautoriza a cada leitura e nunca materializa identidade ausente no GET', async () => {

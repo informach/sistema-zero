@@ -51,6 +51,7 @@ import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
 import { type CreationsRoutesDeps, creationsRoutes } from './routes/creations.routes'
 import { familyAccessRoutes } from './routes/family-access.routes'
 import { familyProfileSourcesRoutes } from './routes/family-profile-sources.routes'
+import { guardianProgressRoutes } from './routes/guardian-progress.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type HelpRoutesDeps, helpRoutes } from './routes/help.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
@@ -83,6 +84,7 @@ import { studioSealedWriteRoutes } from './routes/studio-sealed-writes.routes'
 import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  guardianProgress?: Parameters<typeof guardianProgressRoutes>[0]
   /** P1-03: direitos positivos (S2S, equipe e responsável). */
   accessRightsInternal?: Parameters<typeof accessRightsInternalRoutes>[0]
   accessRightsAdmin?: Parameters<typeof accessRightsAdminRoutes>[0]
@@ -337,6 +339,11 @@ export function createServer(deps: HttpDeps) {
   // Cada factory continua validando integralmente seus próprios handlers e contratos.
   app.use(healthRoutes(deps.readiness))
   app.use(membersRoutes(deps.members))
+  app.use(
+    guardianProgressRoutes(
+      deps.guardianProgress ?? { service: undefined, internalToken: deps.members.internalToken },
+    ),
+  )
   app.use(
     studioAiAccountRoutes({
       service: deps.members.studioAiAccount,
