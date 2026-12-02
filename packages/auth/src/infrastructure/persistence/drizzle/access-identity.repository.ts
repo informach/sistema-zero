@@ -21,6 +21,7 @@ import {
   studyGrants,
   users,
 } from './schema'
+import { familyStudyStatePredicate } from './study-custody-state'
 
 /** A conta emissora da sessão é actorId; o perfil efetivo é sempre separado. */
 export class DrizzleAccessIdentityRepository implements AccessIdentityRepository {
@@ -84,7 +85,7 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
       const [family] = await this.db
         .select({ id: familyAccounts.id })
         .from(familyAccounts)
-        .where(and(eq(familyAccounts.id, profile.familyId), eq(familyAccounts.state, 'active')))
+        .where(and(eq(familyAccounts.id, profile.familyId), familyStudyStatePredicate()))
         .limit(1)
       if (!family) return result()
     }

@@ -10362,6 +10362,47 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     )
   }
 
+  test('escopo preserva guarda em família sem principal e recusa recuperação incoerente ou encerrada', async () => {
+    const home = await household()
+    const other = await companion(home.profileId, ['read_progress', 'organize_activities'])
+    const parent = await parentSession(other.userId)
+    const opened = await openStudySession(other.userId, home.profileId)
+    const sut = accessIdentityService()
+    const guardianRequest = {
+      actor: { ...actor(other.userId), sessionId: parent.sessionId },
+      profileId: home.profileId,
+      action: 'read',
+    } as const
+    const learnerRequest = {
+      actor: {
+        ...actor(other.userId),
+        kind: 'learner',
+        sessionId: opened.claim.sessionId,
+        effectiveProfileId: home.profileId,
+      },
+      profileId: home.profileId,
+      action: 'edit',
+    } as const
+    await current()
+      .db.update(familyAccounts)
+      .set({ state: 'recovery_pending', principalUserId: null })
+      .where(eq(familyAccounts.id, home.family.id))
+    expect(await sut.execute(guardianRequest)).toMatchObject({ actorAllowed: true })
+    expect(await sut.execute(learnerRequest)).toMatchObject({ actorAllowed: true })
+    await current()
+      .db.update(familyAccounts)
+      .set({ principalUserId: home.principalId })
+      .where(eq(familyAccounts.id, home.family.id))
+    expect(await sut.execute(guardianRequest)).toMatchObject({ actorAllowed: false })
+    expect(await sut.execute(learnerRequest)).toMatchObject({ actorAllowed: false })
+    await current()
+      .db.update(familyAccounts)
+      .set({ state: 'closed', principalUserId: null })
+      .where(eq(familyAccounts.id, home.family.id))
+    expect(await sut.execute(guardianRequest)).toMatchObject({ actorAllowed: false })
+    expect(await sut.execute(learnerRequest)).toMatchObject({ actorAllowed: false })
+  })
+
   test('escopo de acesso revalida a permissão da ação sem transformar acompanhamento em edição', async () => {
     const home = await household()
     const other = await companion(home.profileId, ['read_progress'])

@@ -1,5 +1,6 @@
 # Coordenação das frentes — fase 1
 
+
 **02/12 — etapa 2 A1+A2, área E0 (seções e action-check) entregue para conferência.**
 Commit f6df83f23 na staging. Sem migration nova (journal
 Members segue em 0206). Arquivos: Members learner-subject.ts, lesson-section-gate.ts,
@@ -18,6 +19,28 @@ quiz, project-check, entregas/galeria/Pinta, bindings/ao vivo, leitores, retirad
 teste de guarda) no repasse e em persistencia-sujeito.md. Ramo legado transitório do
 LessonSectionGate (showcase-eligibility) sai com E5/E8. A frente volta à P1-10 (B4).
 P1-02 aberta.
+
+**02/12 — fechamento em execução; reservas de arquivos e primeira correção integrada.**
+Coordenação mantém autoria das correções e o aceite final. No mesmo checkout,
+apoio de implementação reservado por domínio: aprendizagem A1+A2 (Members,
+regiões correspondentes da composição/rotas/wrappers); autoridade e cobertura
+comercial (Funnel, Auth família-comércio, Core contratos e novo módulo Members
+de cobertura fora de aprendizagem); interface de bolsas (Admin e cartão Kids).
+Não há autorização para publicar trabalho parcial dessas frentes. A coordenação
+faz integração, revisão e publicação após os cenários pertinentes.
+Correção Auth: o escopo P1-03 agora compartilha a regra de estudo da família
+`recovery_pending` com principal NULL, preservando a autoridade atual de B após
+remoção de A. Custódia de perfil em recuperação continua recusada; família
+encerrada ou recuperação com principal também. RED SQL reproduzido, GREEN
+1 teste/8 verificações; probe com Auth/Members/Hub reais passou 1/19 incluindo
+a leitura de B após a remoção real de A. Sem DDL, operação real ou produção.
+Em bolsas, a coordenação reserva scholarship-library-state/repository/service,
+Core scholarships, rota de opções e Gateway scholarship-routes. No módulo da
+P1-10 activity-library.repository, somente exportar o predicado de publicação
+existente para reutilizá-lo, sem alterar a regra nem a autoria. P1-10 continua
+com a sessão externa. As quatro etapas seguem abertas até o aceite completo.
+
+
 **02/12 — nova direção: coordenação fecha P1-02/P1-03/P1-05/P1-09; outra frente P1-14.**
 A usuária pediu terminar implementação, conferência, entrega e conclusão das
 quatro etapas. A coordenação assume as pendências, preserva trabalho entregue

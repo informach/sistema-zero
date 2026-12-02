@@ -235,6 +235,8 @@ function probe(stack: P102Stack): ProbeP102 {
       const materialized = await stack.membersSql<{ profile_id: string }[]>`
         select profile_id from members.canonical_learner_profiles
         where profile_id = ${profileId} and deleted_at is null`
+      // A remoção financeira não revoga a leitura do segundo guardião na P1-03.
+      expect(await identityAllowed(guest.session.actor, profileId)).toBe(true)
       return {
         buyerRemoved: buyer.length === 0,
         familyState: familyRow?.state ?? null,
