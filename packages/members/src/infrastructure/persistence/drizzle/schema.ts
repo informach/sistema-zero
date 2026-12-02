@@ -5847,6 +5847,8 @@ export const helpRouteEvents = members.table(
   'help_route_events',
   {
     id: uuid('id').primaryKey(),
+    /** Ordem de gravação: eventos do mesmo instante continuam na ordem em que aconteceram. */
+    sequence: bigint('sequence', { mode: 'number' }).generatedAlwaysAsIdentity().notNull(),
     requestId: uuid('request_id')
       .notNull()
       .references(() => helpRequests.id, { onDelete: 'restrict' }),
@@ -5866,8 +5868,8 @@ export const helpRouteEvents = members.table(
       'help_route_events_actor_check',
       sql`${t.actorKind} in ('learner', 'guardian', 'system')`,
     ),
-    index('help_route_events_request_idx').on(t.requestId, t.occurredAt),
-    index('help_route_events_conversation_idx').on(t.conversationId, t.occurredAt),
+    index('help_route_events_request_idx').on(t.requestId, t.sequence),
+    index('help_route_events_conversation_idx').on(t.conversationId, t.sequence),
   ],
 )
 

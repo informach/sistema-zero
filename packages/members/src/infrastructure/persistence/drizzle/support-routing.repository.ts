@@ -357,7 +357,7 @@ export class DrizzleSupportRoutingRepository implements SupportRoutingRepository
           eq(helpRouteEvents.conversationId, conversationId),
         ),
       )
-      .orderBy(asc(helpRouteEvents.occurredAt), asc(helpRouteEvents.id))
+      .orderBy(asc(helpRouteEvents.sequence))
       .limit(200)
     return {
       route: route ? toRoute(route) : null,
