@@ -1,0 +1,64 @@
+import { describe, expect, test } from 'bun:test'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+const root = resolve(import.meta.dir, '../../..')
+const course = 'docs/aulas-interativas/faisca/o-jardim-secreto'
+const read = (p: string) => readFileSync(resolve(root, p), 'utf8')
+const json = (p: string) => JSON.parse(read(p))
+const names = ['regador-azul', 'flor-fechada', 'flor-aberta']
+const svg = (url: string) =>
+  url.startsWith('data:image/svg+xml;base64,')
+    ? Buffer.from(url.split(',')[1]!, 'base64').toString('utf8')
+    : decodeURIComponent(url.slice(url.indexOf(',') + 1))
+
+function checkAssets(value: unknown): number {
+  if (!value || typeof value !== 'object') return 0
+  const obj = value as Record<string, unknown>
+  let checked = 0
+  if (Array.isArray(obj.assets)) {
+    const assets = obj.assets as { name: string; dataUrl: string }[]
+    for (const name of names) {
+      const asset = assets.find((a) => a.name === name)
+      expect(asset, name).toBeDefined()
+      expect(svg(asset!.dataUrl), name).toBe(read(`docs/design/jardim-secreto/assets/${name}.svg`))
+      checked++
+    }
+  }
+  for (const child of Object.values(obj)) checked += checkAssets(child)
+  return checked
+}
+
+describe('Jardim: continuidade da arte publicada em 02/12/2026', () => {
+  test('entrada, solução, experiência e todos os exemplos incorporam as mesmas artes atuais', () => {
+    expect(checkAssets(json(`${course}/jardim-2d-inicio.szproject.json`))).toBe(3)
+    expect(checkAssets(json(`${course}/jardim-2d.szproject.json`))).toBe(3)
+    const manifest = json(`${course}/aula-1.manifesto.json`)
+    expect(checkAssets(manifest)).toBeGreaterThan(6)
+    const studio = manifest.blocks.find((b: any) => b.content?.kind === 'studio').content
+    const ids = Object.keys(studio.projectExamples.examples)
+    expect(ids.length).toBeGreaterThan(0)
+    expect(ids.every((id) => id.startsWith('fa15ca00-0001-'))).toBe(true)
+  })
+
+  test('arquivos da animação e pôster correspondem ao manifesto e à fonte editável', () => {
+    const all = json('art/edisvg/exports/manifest.json').artifacts
+    const entries = all.filter((a: any) => a.key === 'jardim-secreto-m1-b1-a1')
+    expect(entries).toHaveLength(1)
+    const a = entries[0]
+    const hash = (path: string) =>
+      createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex')
+    expect(hash(`art/edisvg/sources/${a.source}`)).toBe(a.sourceSha256)
+    expect(hash(`art/edisvg/exports/${a.file}`)).toBe(a.sha256)
+    expect(hash(`art/edisvg/exports/${a.poster.file}`)).toBe(a.poster.sha256)
+  })
+
+  test('as duas aulas mantêm a missão sem os quizzes retirados', () => {
+    for (const number of [1, 2]) {
+      const m = json(`${course}/aula-${number}.manifesto.json`)
+      expect(m.blocks.some((b: any) => b.content?.kind === 'quiz')).toBe(false)
+      expect(JSON.stringify(m)).not.toMatch(/jardim-(height|memory|view)/)
+    }
+  })
+})

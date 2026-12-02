@@ -101,6 +101,12 @@ export interface PoderConfig<
   aulas: PoderAula<E>[]
   /** Os ids dos exemplos do Estúdio: `${idBase}-0000-4000-800<aula>-<etapa>` (não mudam). */
   idBase: string
+  /**
+   * A revisão dos exemplos de uma dimensão já publicada: um exemplo guardado é imutável, e a
+   * importação recusa o mesmo id com outra solução. A revisão N troca o `0000` do id por N em
+   * hexadecimal, só nas aulas daquela dimensão.
+   */
+  revisaoDosExemplos?: Partial<Record<PoderDimensao, number>>
   /** O jogo pronto da abertura. */
   jogoPronto: {
     title: string
@@ -162,8 +168,9 @@ export async function gerarPoder<
     }
     visit(projects[cfg.etapaFinal].blocksState)
     inventory[aula.dimension] = [...palette].sort()
+    const revisao = (cfg.revisaoDosExemplos?.[aula.dimension] ?? 0).toString(16).padStart(4, '0')
     const id = (p: E) =>
-      `${cfg.idBase}-0000-4000-800${index}-${String((cfg.idEtapas ?? cfg.etapas).indexOf(p) + 1).padStart(12, '0')}`
+      `${cfg.idBase}-${revisao}-4000-800${index}-${String((cfg.idEtapas ?? cfg.etapas).indexOf(p) + 1).padStart(12, '0')}`
     const authoredProject = (part: E) => {
       const project = projects[part]
       if (!isStudioAuthoringProject(project)) throw Error(`Projeto inválido: ${part}`)
