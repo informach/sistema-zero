@@ -64,7 +64,7 @@
         {
           "name": "Estilo do conjunto completo",
           "if": "always()",
-          "run": "bun run ci > source-style.log 2>&1"
+          "run": "bun x --no-install biome ci . --diagnostic-level=error --max-diagnostics=20 > source-style.log 2>&1"
         },
         {
           "if": "always()",
