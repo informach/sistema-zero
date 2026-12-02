@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Recusa do responsável na publicação do Mural (P1-14, 02/12/2026)
+
+`ShowcaseService` confere `social_publication` (contexto `platform`) no Auth antes de publicar a
+criança no Mural dos Criadores: recusa → 403 `SOCIAL_PUBLICATION_REFUSED` (entrega privada como
+alternativa), indisponível → 503; pendente ou permitido seguem. Mural da instituição não muda.
+Sem `AUTH_BASE_URL`/`AUTH_INTERNAL_TOKEN` (produção) a checagem fica desligada e o boot avisa
+`hub.publication_consent_disabled`. Prova de moderação pelo dono: `moderation-owner.test.ts`.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
 ## Hub completo para o probe da P1-02 (02/12/2026, só teste)
 
 tests/support/serve-hub-for-p102.ts cria banco p102_hub_* com as migrations oficiais, sobe
