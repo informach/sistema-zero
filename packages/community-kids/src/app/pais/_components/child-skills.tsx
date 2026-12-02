@@ -2,13 +2,14 @@
 
 import {
   SKILLS,
+  type SkillCount,
   skillHighlightSentence,
   skillPracticeText,
   skillTimesLabel,
 } from '@sistemazero/core/skills'
 import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import type { ChildDashboardView, ProfileView } from '@/lib/types'
+import type { ProfileView } from '@/lib/types'
 import { parentCourseHref } from '../parent-routes'
 import { type ChildrenStats, statsFor } from './use-children-stats'
 
@@ -21,7 +22,11 @@ import { type ChildrenStats, statsFor } from './use-children-stats'
 /**
  * Tela B6, aba Progresso: as habilidades do mês, da mais praticada para a menos, em barras.
  */
-export function SkillsMonthCard({ child }: { child: ChildDashboardView }) {
+export function SkillsMonthCard({
+  child,
+}: {
+  child: { profileId: string; name: string; skills?: { month: readonly SkillCount[] } | null }
+}) {
   const month = child.skills?.month ?? []
   if (!month.length) return null
   const most = month[0]?.count ?? 1

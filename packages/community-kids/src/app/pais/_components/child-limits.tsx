@@ -24,16 +24,37 @@ import { ChildConsents } from './child-consents'
  * aparecer no ranking (o geral e a liga da semana). Lote 17: participar do Clube dos Criadores
  * (desligada, o hub fecha o Clube inteiro para esta criança, regra adotada 71).
  */
-export function ChildLimits({ profileId, name }: { profileId: string; name: string }) {
+export function ChildLimits({
+  profileId,
+  name,
+  readUsage = true,
+}: {
+  profileId: string
+  name: string
+  readUsage?: boolean
+}) {
   return (
     <div className="flex flex-col gap-4">
-      <ChildControlSettings key={`controls:${profileId}`} profileId={profileId} name={name} />
+      <ChildControlSettings
+        key={`controls:${profileId}:${readUsage}`}
+        profileId={profileId}
+        name={name}
+        readUsage={readUsage}
+      />
       <ChildConsents key={`consents:${profileId}`} profileId={profileId} name={name} />
     </div>
   )
 }
 
-function ChildControlSettings({ profileId, name }: { profileId: string; name: string }) {
+function ChildControlSettings({
+  profileId,
+  name,
+  readUsage,
+}: {
+  profileId: string
+  name: string
+  readUsage: boolean
+}) {
   const [controls, setControls] = useState<ParentControls | null>(null)
   /** `missing` = o perfil não foi achado (tentar de novo não resolve); `transient` = falha passageira. */
   const [failed, setFailed] = useState<'missing' | 'transient' | null>(null)
@@ -54,19 +75,20 @@ function ChildControlSettings({ profileId, name }: { profileId: string; name: st
         if (alive) setFailed('transient')
       })
     // O tempo de uso é uma leitura à parte: se falhar, só a frase do tempo some.
-    fetch(`/api/parents/children/${encodeURIComponent(profileId)}/usage`)
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`tempo ${res.status}`)
-        const body = (await res.json()) as { usage?: ChildUsageView }
-        if (alive) setUsage(body.usage ?? false)
-      })
-      .catch(() => {
-        if (alive) setUsage(false)
-      })
+    if (readUsage)
+      fetch(`/api/parents/children/${encodeURIComponent(profileId)}/usage`)
+        .then(async (res) => {
+          if (!res.ok) throw new Error(`tempo ${res.status}`)
+          const body = (await res.json()) as { usage?: ChildUsageView }
+          if (alive) setUsage(body.usage ?? false)
+        })
+        .catch(() => {
+          if (alive) setUsage(false)
+        })
     return () => {
       alive = false
     }
-  }, [profileId])
+  }, [profileId, readUsage])
 
   // Uma gravação por vez: enquanto uma chave grava, as outras esperam. Com duas no ar, a que
   // falhasse voltaria a foto de antes por cima da outra, e a tela mostraria o que não foi salvo.
@@ -124,7 +146,7 @@ function ChildControlSettings({ profileId, name }: { profileId: string; name: st
         <h2 id="limites-tempo" className="sz-display font-extrabold text-lg">
           Tempo de uso
         </h2>
-        <UsageSummary usage={usage} name={name} />
+        {readUsage ? <UsageSummary usage={usage} name={name} /> : null}
         <label className="kids-carta flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
           <span className="flex items-center gap-2 font-extrabold">
             <Clock className="size-4" aria-hidden="true" /> Limite por dia

@@ -1,5 +1,20 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — percurso parental nativo preparado, sem aceite integrado.**
+Início/Família/ficha/acompanhamento/menu usam diretório; B sem compra não é
+convertido em proprietário financeiro. Abas por permissão, privado só principal
+autorizado, ausência/recortes explícitos, criação pela fonte familiar. Menu sem
+cache global, abort e descarte tardio. Form/nonce por kind+perfil. Achado de
+PATCH tardio navegando sobre outro alvo teve RED real e correção; revisão final
+limpa. Regressão85/316, páginas reais com doubles5cenários em subprocesso;
+browser320/390/768/1280 preparado, ainda não qualificado. Guias atualizados.
+048003/fontes externas/seletores/A7/A8/A1+A2/P1-02 continuam abertos.
+
+Fonte anterior65b216fb7: SQL46804215823/sete, tipos46804215938/quatro e interfaces
+46804215974 aprovados. CI global46804215903 pendente da execução anterior.
+Railway READONLY03:58UTC segue d560c24 nos quatro serviços. Nenhuma remoção
+A→B, limpeza remota ou ativaçãoV2. Novo delta exige tipos/build/browser do SHA.
+
 **02/12 — integração externa PR316 conferida, sem qualificar staging remoto.**
 a7806cbf1 conserva a83e1793b e21589713c. Os três ensaios SQL agora têm bancos
 próprios; corrigido timeout de preparação avatar-swap para120s, mesma janela das

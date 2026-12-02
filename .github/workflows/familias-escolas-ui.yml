@@ -38,6 +38,8 @@ jobs:
         run: node node_modules/@playwright/test/cli.js install chromium
       - name: Cadastro parental e autorizações com leitura de limites pendente
         run: node packages/community-kids/tests/parent-profile-details-browser.mjs
+      - name: Navegação parental por guarda na identidade visual dos responsáveis
+        run: node packages/community-kids/tests/guarded-parent-browser.mjs
       - name: Envio do desenho da aula, continuidade e uso real no jogo
         working-directory: packages/community-kids
         run: bun run e2e:art-slots

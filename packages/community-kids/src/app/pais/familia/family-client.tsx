@@ -1,11 +1,13 @@
 'use client'
 
+import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import Link from 'next/link'
 import { canAddProfile, type ProfileAllowance } from '@/lib/profile-allowance'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoLimitCard } from '../_components/arquipelago-limit-card'
 import { AddChildCard, ChildCard } from '../_components/child-card'
+import { GuardedChildCard } from '../_components/guarded-child-card'
 import { SECONDARY_ACTION } from '../_components/parent-actions'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
@@ -20,6 +22,7 @@ import { type ExtraProfileOffer, ProfileAllowanceNote } from '../profile-allowan
 export function FamilyClient({
   parentName,
   profiles,
+  guardedProfiles = [],
   profileAllowance,
   avatarPhotoByProfile,
   access,
@@ -29,6 +32,7 @@ export function FamilyClient({
 }: {
   parentName?: string
   profiles: ProfileView[]
+  guardedProfiles?: readonly GuardedProfileSummary[]
   profileAllowance: ProfileAllowance
   avatarPhotoByProfile: Record<string, string | null>
   /** Autorizações de cada filho lidas no servidor; `null` = a consulta falhou. */
@@ -40,8 +44,10 @@ export function FamilyClient({
   /** O perfil extra que a família pode incluir agora (lote 15); `null` = não pode ou não se sabe. */
   extraProfile?: ExtraProfileOffer | null
 }) {
-  const stats = useChildrenStats()
-  const canCreateProfile = canAddProfile(profileAllowance, profiles.length)
+  const stats = useChildrenStats(profiles.length > 0)
+  // A guardian directory cannot establish consumption of this account's legacy paid allowance.
+  const usesLegacyAllowance = guardedProfiles.length === 0
+  const canCreateProfile = usesLegacyAllowance && canAddProfile(profileAllowance, profiles.length)
   const limited = profileAllowance.kind === 'limited'
   const addNote = limited
     ? `Seu plano tem ${profileAllowance.maxProfiles} perfis. Você usa ${profiles.length}.`
@@ -79,11 +85,18 @@ export function FamilyClient({
               studentDestination={studentDestination}
             />
           ))}
+          {guardedProfiles.map((profile) => (
+            <GuardedChildCard
+              key={profile.profileId}
+              profile={profile}
+              studentDestination={studentDestination}
+            />
+          ))}
           {canCreateProfile ? <AddChildCard note={addNote} /> : null}
         </ul>
         {/* O limite do plano já mora no cartão de adicionar; o recado só aparece no limite,
             ilimitado ou quando a consulta falhou. */}
-        {!canCreateProfile || !limited ? (
+        {usesLegacyAllowance && (!canCreateProfile || !limited) ? (
           <ProfileAllowanceNote
             allowance={profileAllowance}
             profilesCount={profiles.length}
@@ -91,7 +104,7 @@ export function FamilyClient({
           />
         ) : null}
       </ParentSection>
-      <ArquipelagoLimitCard />
+      {usesLegacyAllowance ? <ArquipelagoLimitCard /> : null}
     </ParentShell>
   )
 }

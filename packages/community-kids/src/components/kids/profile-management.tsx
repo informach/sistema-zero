@@ -1,5 +1,6 @@
 'use client'
 
+import type { ParentProfileDetails } from '@sistemazero/core/family-identity'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
@@ -103,9 +104,12 @@ export function ProfileForm({
   onCancel,
   onSave,
   onArchive,
-  canonical = false,
+  canonical: legacyCanonical = false,
 }: {
-  editing: { mode: 'create' } | { mode: 'edit'; profile: ProfileView }
+  editing:
+    | { mode: 'create' }
+    | { mode: 'edit'; profile: ProfileView }
+    | { mode: 'canonical'; details: ParentProfileDetails; label: string }
   busy: boolean
   /** Passo `form` do tutorial guiado dos pais: dica do Zappy no topo. */
   showGuideHint?: boolean
@@ -120,13 +124,21 @@ export function ProfileForm({
    */
   canonical?: boolean
 }) {
-  const isEdit = editing.mode === 'edit'
-  const profile = isEdit ? editing.profile : null
+  const isEdit = editing.mode !== 'create'
+  const profile = editing.mode === 'edit' ? editing.profile : null
+  const details = editing.mode === 'canonical' ? editing.details : null
+  const canonical = editing.mode === 'canonical' || legacyCanonical
+  const label = editing.mode === 'canonical' ? editing.label : profile?.name
   const [name, setName] = useState(
-    profile?.fullName ?? (profile?.identityConfirmed === undefined ? (profile?.name ?? '') : ''),
+    details?.fullName ??
+      profile?.fullName ??
+      (profile?.identityConfirmed === undefined ? (profile?.name ?? '') : ''),
   )
-  const [publicNickname, setPublicNickname] = useState(profile?.publicNickname ?? '')
-  const [birthDate, setBirthDate] = useState(profile?.birthDate ?? '')
+  const [publicNickname, setPublicNickname] = useState(
+    details?.publicNickname ?? profile?.publicNickname ?? '',
+  )
+  const initialBirthDate = details?.birthDate ?? profile?.birthDate ?? ''
+  const [birthDate, setBirthDate] = useState(initialBirthDate)
   const [publicProfileEnabled, setPublicProfileEnabled] = useState(
     profile?.publicProfileEnabled ?? false,
   )
@@ -137,7 +149,7 @@ export function ProfileForm({
   // vez do toast genérico ("Bê" e "Jô" caíam num "Não foi possível salvar").
   const trimmedName = name.trim()
   const nameTooShort = trimmedName.length > 0 && trimmedName.length < 3
-  const birthDateChanged = birthDate !== (profile?.birthDate ?? '')
+  const birthDateChanged = birthDate !== initialBirthDate
   const ageRestricted =
     birthDate.length > 0 && birthDateChanged && isProfileAgeRestricted(birthDate, today)
   // A data é obrigatória (23/10/2026). O aviso só aparece depois da primeira tentativa de salvar,
@@ -169,7 +181,7 @@ export function ProfileForm({
       {/* O formulário num cartão branco, dentro da moldura da área dos pais. */}
       <section className="kids-carta flex flex-col gap-6 px-6 py-8 md:px-10 md:py-10">
         <h1 className="sz-display text-[clamp(1.75rem,3vw,2.25rem)]">
-          {isEdit ? `Editar o perfil de ${profile?.name}` : 'Adicionar filho(a)'}
+          {isEdit ? `Editar o perfil de ${label}` : 'Adicionar filho(a)'}
         </h1>
         {/* `noValidate`: sem ele, o aviso do próprio navegador ("Preencha este campo.") barra o
             envio antes do `onSubmit` e a mensagem da plataforma nunca aparece. */}

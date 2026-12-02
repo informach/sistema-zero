@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Páginas parentais por guarda (02/12/2026, aceite integrado pendente)
+
+Início/Família/ficha/acompanhamento/menu usam readParentLearnerDirectory/read.
+GuardedChildClient ramifica ANTES de listReadonly, sem ProfileView fictício.
+Permissões controlam abas; privado só principal+organize_activities. ProfileForm
+modo canonical recebe ParentProfileDetails real. Editor keyed por kind+perfil,
+nonce inclui profileId; lifecycle síncrono invalida continuações de PATCH/GET e
+contingências ao desmontar/trocar sessão, sem rollback presumido. RED de navegação
+tardia reproduzido/corrigido. Menu sem cache global, todas as páginas ou falha,
+abort/storage/sessão limpam nomes e descartam resposta tardia. Foto antiga só
+legado comprovado. Guardas não viram vagas/créditos/limite familiar do jogo;
+atalho independente Adicionar pela família preserva criação por fonte. Dashboard
+local mínimo, not_recorded/recortes explícitos; readUsage separado de consentir.
+Regressão85/316; páginas reais com doubles em subprocesso5cenários, não Auth real.
+Browser visual preparado no workflow. Fontes externas, seletores,048003 e P1-02
+abertos. Guias diretorio-parental.md/progresso-parental.md; Next/Auth integrados,
+tipos/browser remotos e corte A1+A2 ainda obrigatórios. Não reabrir lista financeira.
+
 ## Acompanhamento da admissão familiar
 
 family-admission-poll faz consultas seriais privadas, backoff2–30s após erro,

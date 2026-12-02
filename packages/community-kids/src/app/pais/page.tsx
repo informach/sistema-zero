@@ -1,4 +1,5 @@
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
+import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
 import { SKILL_IDS, SKILLS } from '@sistemazero/core/skills'
 import { lessonNumbers } from '@sistemazero/member-shell/lib/course-outline'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
@@ -18,9 +19,10 @@ import {
   listParentCourses,
 } from '@/server/members'
 import { loadParentSaleOffers } from '@/server/parent-course-offers'
-import { listReadonly } from '@/server/profiles'
+import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
 import { resolveParentArea } from './parent-access'
+import { parentDirectoryGroups } from './parent-directory-presentation'
 import { childHref } from './parent-routes'
 import { ParentsClient } from './parents-client'
 
@@ -34,16 +36,20 @@ export default async function ParentsPage({
   if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
   const params = await searchParams
   const [profilesRes, allowanceRes, parentCourses] = await Promise.all([
-    listReadonly(),
+    readParentLearnerDirectory(),
     getProfileAllowanceReadonly(),
     // Os cursos para pais da conta: best-effort, nunca derrubam o Início.
     listParentCourses().catch(() => null),
   ])
-  if (profilesRes.status !== 200) return <ProfilesUnavailable />
-  const profiles = profilesRes.body?.profiles ?? []
+  if (profilesRes.kind === 'unauthorized') redirect('/login/responsavel')
+  if (profilesRes.kind !== 'ok') return <ProfilesUnavailable />
+  const { legacy: profiles, guarded } = parentDirectoryGroups(profilesRes.value)
   // O atalho antigo de reautenticação (`?child=`) abre a página da criança, onde mora o acesso.
   const studentDestination = requestedStudyDestination(params.aluno) ?? undefined
-  if (params.child && profiles.some((profile) => profile.id === params.child))
+  if (
+    params.child &&
+    profilesRes.value.some((entry) => parentDirectoryProfileId(entry) === params.child)
+  )
     redirect(childHref(params.child, 'aparelhos', studentDestination))
   const allowance = resolveProfileAllowance({
     status: allowanceRes.status,
@@ -51,7 +57,11 @@ export default async function ParentsPage({
   })
   // A régua única do Início e da Família (`resolveParentArea`): quem comprou só um curso para
   // pais (15/11/2026) entra no Início, que leva ao curso.
-  const area = resolveParentArea({ profilesCount: profiles.length, allowance, parentCourses })
+  const area = resolveParentArea({
+    profilesCount: profiles.length + guarded.length,
+    allowance,
+    parentCourses,
+  })
   if (area.tela === 'indisponivel') return <ProfilesUnavailable reason="allowance" />
   if (area.tela === 'nao-incluido') return <ProfilesNotIncluded />
   const { purpose, courses } = area
@@ -92,6 +102,7 @@ export default async function ParentsPage({
       accountId={session.id}
       parentName={session.firstName}
       initialProfiles={profiles}
+      guardedProfiles={guarded}
       profileAllowance={allowance}
       avatarPhotoByProfile={photos}
       initialAccess={access}

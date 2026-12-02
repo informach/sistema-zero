@@ -35,8 +35,9 @@ Tipos46799775141/quatro grupos e SQL46799775027/sete serviços do25cf passaram;
 o novo SHA exige novamente CI/E2E. Não confundir essa conferência estática com
 build ou inicialização Next aprovada.
 
-Páginas, menu e seleção ainda não consomem o diretório/relatório novos.048003
-continua aberta. Ferramentas/cobertura, ranking e jogos dependem de suas fontes
+Páginas e menu agora consomem o diretório/relatório novos, com percurso por
+permissões separado do legado; guia diretorio-parental.md. Seletores e aceite
+integrado ainda pendentes:048003 continua aberta. Ferramentas/cobertura, ranking e jogos dependem de suas fontes
 qualificadas; ausência desse módulo no DTO local não é ausência de atividade.
 
 ## Leitura dos fatos locais
@@ -122,8 +123,9 @@ antes do caso de uso, pois a normalização HTTP removia o campo desconhecido.
 Revisão independente somente leitura sem achados. Tipos e SQL completos do
 novo SHA permanecem obrigatórios no GitHub.
 
-**Ainda não é o percurso parental completo nem fecha048003.** A ficha, início,
-menu e seleção continuam pendentes. As fontes locais já compartilham o snapshot;
+**Ainda não é o percurso parental completo nem fecha048003.** A ficha, início
+e menu estão preparados; seleção e qualificação integrada continuam pendentes.
+As fontes locais já compartilham o snapshot;
 as externas conservam sua autoridade própria:
 
 | Parte | Reuso e limite |

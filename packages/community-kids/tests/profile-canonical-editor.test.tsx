@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
-import type { ParentProfileDetails } from '@sistemazero/core/family-identity'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import type { GuardedProfileSummary, ParentProfileDetails } from '@sistemazero/core/family-identity'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ProfileEditor } from '../src/app/pais/_components/profile-editor'
 import type { ProfileView } from '../src/lib/types'
 
@@ -34,6 +34,14 @@ const details: ParentProfileDetails = {
   whatsapp: null,
   identityConfirmed: true,
 }
+const guarded: GuardedProfileSummary = {
+  profileId: id,
+  label: 'Sofia',
+  avatarUrl: null,
+  admission: 'ready',
+  custodyKind: 'family_account',
+  guardian: { role: 'principal', permissions: ['organize_activities'], authorizationVersion: 2 },
+}
 
 type Call = { url: string; method: string; body: Record<string, unknown> | null }
 const originalFetch = globalThis.fetch
@@ -41,7 +49,7 @@ const originalAssign = window.location.assign
 let calls: Call[]
 let destinos: string[]
 
-function serve(handler: (call: Call) => Response) {
+function serve(handler: (call: Call) => Response | Promise<Response>) {
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const call = {
       url: String(input),
@@ -71,6 +79,115 @@ afterEach(() => {
 })
 
 describe('editor do perfil com cadastro canônico', () => {
+  for (const interruption of ['target', 'session'] as const)
+    it(`resposta tardia da gravação não navega após troca de ${interruption}`, async () => {
+      const otherId = '22222222-2222-4222-8222-222222222222'
+      const pending: { acknowledge?: () => void } = {}
+      serve((call) => {
+        if (call.method === 'GET')
+          return Response.json(
+            call.url.includes(otherId)
+              ? { ...details, profileId: otherId, fullName: 'Lua Silva' }
+              : details,
+          )
+        return new Promise<Response>((resolve) => {
+          pending.acknowledge = () =>
+            resolve(
+              Response.json({ requestId: call.body?.requestId, profileId: id, detailsVersion: 5 }),
+            )
+        })
+      })
+      const mounted = render(<ProfileEditor guardedProfile={guarded} embedded />)
+      await screen.findByDisplayValue(details.fullName)
+      fireEvent.change(screen.getByLabelText('Apelido público'), { target: { value: 'Fada Azul' } })
+      salvar(mounted.container)
+      await waitFor(() => expect(typeof pending.acknowledge).toBe('function'))
+      if (interruption === 'target') {
+        mounted.rerender(
+          <ProfileEditor
+            guardedProfile={{ ...guarded, profileId: otherId, label: 'Lua' }}
+            embedded
+          />,
+        )
+        await screen.findByDisplayValue('Lua Silva')
+      } else act(() => window.dispatchEvent(new Event('sz:session-changed')))
+      const complete = pending.acknowledge
+      if (!complete) throw new Error('Gravação pendente ausente')
+      await act(async () => {
+        complete()
+        await Promise.resolve()
+      })
+      expect(destinos).toEqual([])
+      expect(
+        screen.getByDisplayValue(interruption === 'target' ? 'Lua Silva' : details.fullName),
+      ).toBeTruthy()
+    })
+  it('mudar de criança desmonta o cadastro anterior antes da nova leitura, mesmo com a mesma versão', async () => {
+    const otherId = '22222222-2222-4222-8222-222222222222'
+    const pending: { answer?: (response: Response) => void } = {}
+    globalThis.fetch = Object.assign(
+      async (input: RequestInfo | URL) => {
+        if (String(input).includes(otherId))
+          return new Promise<Response>((resolve) => {
+            pending.answer = resolve
+          })
+        return Response.json(details)
+      },
+      { preconnect: originalFetch.preconnect },
+    )
+    const mounted = render(<ProfileEditor guardedProfile={guarded} embedded />)
+    await screen.findByDisplayValue(details.fullName)
+    mounted.rerender(
+      <ProfileEditor guardedProfile={{ ...guarded, profileId: otherId, label: 'Lua' }} embedded />,
+    )
+    expect(screen.queryByDisplayValue(details.fullName) === null).toBe(true)
+    expect(screen.getByRole('status').textContent).toContain('Abrindo')
+    if (!pending.answer) throw new Error('Nova leitura ausente')
+    pending.answer(Response.json({ ...details, profileId: otherId, fullName: 'Lua Silva' }))
+    await screen.findByDisplayValue('Lua Silva')
+  })
+  it('abre diretamente pelo resumo de guarda, sem fabricar ProfileView ou escolhas de participação', async () => {
+    serve((call) =>
+      call.method === 'GET'
+        ? Response.json(details)
+        : Response.json({ requestId: call.body?.requestId, profileId: id, detailsVersion: 5 }),
+    )
+    const { container } = render(<ProfileEditor guardedProfile={guarded} embedded />)
+    await screen.findByDisplayValue(details.fullName)
+    expect(screen.queryByRole('button', { name: 'Arquivar perfil' }) === null).toBe(true)
+    expect(screen.queryByRole('checkbox') === null).toBe(true)
+    fireEvent.change(screen.getByLabelText('Apelido público'), { target: { value: 'Fada Azul' } })
+    salvar(container)
+    await waitFor(() => expect(destinos).toHaveLength(1))
+    expect(calls.find((call) => call.method === 'PATCH')?.body?.changes).toEqual({
+      publicNickname: 'Fada Azul',
+    })
+    expect(calls.every((call) => call.url === `/api/parents/children/${id}/cadastro`)).toBe(true)
+  })
+
+  for (const guardian of [
+    { role: 'companion', permissions: ['organize_activities'], authorizationVersion: 2 },
+    { role: 'principal', permissions: ['read_progress'], authorizationVersion: 2 },
+  ] satisfies GuardedProfileSummary['guardian'][])
+    it(`não busca dados privados sem principal e ação: ${guardian.role}/${guardian.permissions.join(',')}`, async () => {
+      serve(() => Response.json(details))
+      const { container } = render(
+        <ProfileEditor guardedProfile={{ ...guarded, guardian }} embedded />,
+      )
+      expect(screen.getByText(/edição do cadastro é feita pelo responsável principal/)).toBeTruthy()
+      expect(container.querySelector('form') === null).toBe(true)
+      expect(calls).toHaveLength(0)
+    })
+
+  it('resumo por guarda seguido de resposta legada pede nova navegação, sem abrir o editor antigo', async () => {
+    serve(() => Response.json({ kind: 'legacy_profile', profileId: id }))
+    const { container } = render(<ProfileEditor guardedProfile={guarded} embedded />)
+    await screen.findByText(/vínculo deste perfil mudou/)
+    expect(container.querySelector('form') === null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Arquivar perfil' }) === null).toBe(true)
+    expect(calls).toHaveLength(1)
+  })
+
   it('perfil canônico: abre com o cadastro do Auth, sem as chaves de participação, e salva só o que mudou', async () => {
     serve((call) =>
       call.method === 'GET'

@@ -1,5 +1,22 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — páginas parentais por guarda preparadas; aceite integrado pendente.**
+Início/Família/ficha/acompanhamento/menu usam diretório atual. B sem compra
+alcança o relatório local sem lista financeira, privado só principal+ação,
+abas por permissões e contagem de guardas separada da capacidade. Menu sem
+cache global e sem resposta tardia após troca de sessão. Formulário/nonce
+isolados por kind+perfil; revisão encontrou ACK de PATCH antigo navegando
+sobre o perfil seguinte, reproduzido RED e corrigido. Review final limpo.
+Regressão conjunta85/316; teste isolado adicional exercita5 páginas/cenários
+com doubles (não somar às85). Navegador visual preparado no workflow, não
+executado localmente. Guia diretorio-parental.md. Fontes externas, seleção,
+prova Auth/Next ponta a ponta e048003/A7/A8/A1+A2/P1-02 continuam abertos.
+
+65b216fb7 passou SQL46804215823/sete, tipos46804215938/quatro e interfaces
+46804215974. Isso antecede este delta de páginas. CI global46804215903 aguarda
+o46799775544 ativo, sem dispensa/cancelamento manual. Railway READONLY03:58UTC:
+Auth/Members/Hub/Gateway continuam d560c24. Sem rollout novo, teste A→B ou limpeza.
+
 **02/12 — PR316 integrada e fixtures SQL conferidas pela coordenação.**
 Integração a7806cbf1 preserva a83e1793b e staging21589713c. Os três bancos de
 ensaio agora são distintos, sem alteração de runtime/migration. A regressão

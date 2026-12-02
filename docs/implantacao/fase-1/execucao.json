@@ -168,6 +168,16 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "guardian_parental_pages_and_navigation_prepared",
+          "guide": "docs/implantacao/fase-1/diretorio-parental.md",
+          "codeStatus": "implemented_pending_new_sha_remote_and_integrated_qualification",
+          "focusedUiRegression": "85pass/0fail/316asserts/12files; includes isolated five-scenario real-page orchestration subprocess with controlled transport",
+          "latePatchRegression": "RED redirects to previous child after held PATCH acknowledgement; GREEN invalidates continuation on target or session change without assuming server rollback",
+          "review": "two readonly independent reviews; one late mutation continuation finding corrected; final review clean",
+          "browser": "guarded-parent-browser.mjs prepared in interfaces workflow at320/390/768/1280; real client components/fonts/CSS with controlled transport, not run locally, not Auth/Next acceptance",
+          "scope": "Directory-backed parent pages/menu, native minimum dashboard, action-based tabs, private details only authorized principal, no global name cache or synthetic ProfileView. Guarded-child count does not imply financial capacity; independent family-source creation stays available. External report sources, selectors,048003,A7,A8,A1+A2,P1-02 and staging A-to-B/cleanup remain pending; no V2 activation or new rollout claimed."
+        },
+        {
           "kind": "guardian_local_dashboard_public_projection_and_read_transport",
           "guide": "docs/implantacao/fase-1/progresso-parental.md",
           "codeStatus": "implemented_pending_new_sha_remote_qualification",
@@ -1795,29 +1805,29 @@
     }
   ],
   "verificationAtHead": {
-    "sha": "25cf8aff2",
+    "sha": "65b216fb7ebb81ccdef204f95ad3f96ceed66b44",
     "sql": {
-      "runId": 46799775027,
+      "runId": 46804215823,
       "result": "success",
       "services": 7
     },
     "types": {
-      "runId": 46799775141,
+      "runId": 46804215938,
       "result": "success_all_four_lanes"
     },
     "interfaces": {
-      "runId": 46796252039,
-      "result": "success_at_ecc5e6b3a; later_local_dashboard_deltas_require_new_run"
+      "runId": 46804215974,
+      "result": "success_at_65b216fb7_before_guardian_parental_page_delta"
     },
     "authImage": {
       "runId": 46796252136,
       "result": "success_at_ecc5e6b3a; Auth_migration_and_image_sources_unchanged_in_25cf8aff2"
     },
     "globalCi": {
-      "runId": 46799775544,
-      "result": "Kids_boot_failed_conflicting_dynamic_slug_names; static_preflight_fix_in_next_source_batch; other_jobs_not_waived"
+      "runId": 46804215903,
+      "result": "pending_behind_active_previous_global_run; no bypass_or_manual_cancellation; new_parental_page_delta_requires_own_run"
     },
-    "qualification": "Qualifica tipos e SQL do diretório/canal de curso e fatos locais no SHA indicado. Não qualifica a projeção pública posterior, novos limites, SSR/BFF ou a correção do boot Next. Novo CI integral obrigatório. Push não comprova rollout, corte A1+A2, remoção A→B ou homologação da fase1."
+    "qualification": "Qualifica tipos/SQL/interfaces da fonte, projeção pública, limites e SSR/BFF no SHA indicado, anterior ao novo delta de páginas parentais. Não qualifica esse delta, boot Next/E2E do conjunto ou implantação. Novo CI integral obrigatório. Railway READONLY03:58UTC continua d560c24 nos quatro serviços; push não comprova rollout, corte A1+A2, remoção A→B ou homologação da fase1."
   },
-  "updatedAt": "2026-12-02T01:40:09Z"
+  "updatedAt": "2026-12-02T04:00:15Z"
 }

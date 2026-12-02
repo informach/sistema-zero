@@ -134,18 +134,18 @@ cobertura de ferramentas vem do serviço próprio de cobertura, sem simular Stud
   `child-progress.tsx`, `profile-editor.tsx`; ProfileForm apenas no que for comum.
 - Helpers de navegação/apresentação com os dois casos tipados explicitamente.
 
-- [ ] Início/Família/menu/ficha usam a fonte parental. Resumo comum contém só
+- [x] Início/Família/menu/ficha usam a fonte parental. Resumo comum contém só
   identidade e admissão declaradas. Nome privado/nascimento/telefone não são
   inferidos a partir de campos ausentes ou de um papel genérico de conta.
-- [ ] Separar apresentação do cadastro canônico do ProfileView legado. Formulário
+- [x] Separar apresentação do cadastro canônico do ProfileView legado. Formulário
   privado só é solicitado quando a ação é permitida; acompanhante vê as ações
   delegadas, sem editor que sempre terminaria em404.
-- [ ] Derivar abas/ações das permissões existentes e manter a verificação nos
+- [x] Derivar abas/ações das permissões existentes e manter a verificação nos
   endpoints. Curso/admissão/aparelho/acompanhamento não são liberados pela lista.
-- [ ] Corrigir capacidade/guia: acompanhar crianças não consome automaticamente
+- [x] Corrigir capacidade/guia: acompanhar crianças não consome automaticamente
   vagas de compra própria nem impõe assinatura ao convidado. Criar perfil segue
   o fluxo por fonte já preparado.
-- [ ] Substituir cache global do menu por estado vinculado à sessão/documento,
+- [x] Substituir cache global do menu por estado vinculado à sessão/documento,
   com invalidação em troca/revogação/falha. Nenhum nome da sessão anterior reaparece.
 - [ ] Provar página e navegação reais contra o produtor Auth, além dos testes
   de componente. Manter identidade dos responsáveis e viewport320/390/768/1280.
@@ -169,8 +169,9 @@ cobertura de ferramentas vem do serviço próprio de cobertura, sem simular Stud
   reais e leem o histórico correto, com revogação/privacidade provadas. A fase
   permanece aberta até seus demais requisitos e aceites integrais.
 
-Unidade1 preparada e testada localmente, com revisão independente. Isso ainda
-não qualifica as páginas, o corte ou a implantação. Evidências e limites em
+Unidades1 e percurso local da3 preparados e testados, com revisão independente.
+Dashboard local da2 composto; fontes externas ainda pendentes. Isso ainda
+não qualifica navegador integrado, corte ou implantação. Evidências e limites em
 `docs/implantacao/fase-1/diretorio-parental.md`. Regularização etária de perfis
 existentes é outra unidade da A7; o diagnóstico está em afericao-etaria.md e
 deve conservar declaração insuficiente, políticas publicadas e revisão humana.

@@ -26,6 +26,13 @@ function serve(handler: (url: string, init?: RequestInit) => Response | Promise<
 }
 
 describe('aba Limites', () => {
+  test('gerenciar limites não busca tempo de uso quando a guarda não permite ler progresso', async () => {
+    const calls = serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    await screen.findByRole('switch', { name: /conversar com o Zappy/ })
+    expect(calls.some((call) => call.url.endsWith('/usage'))).toBe(false)
+    expect(screen.queryByText(/horas nesta semana/) === null).toBe(true)
+  })
   test('mostra a chave ligada e desliga ao tocar', async () => {
     const calls = serve((_url, init) =>
       init?.method === 'PUT'

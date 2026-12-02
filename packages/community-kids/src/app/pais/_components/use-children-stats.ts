@@ -14,9 +14,10 @@ export type ChildrenStats =
  * O progresso das crianças (XP, sequência, medalhas, a semana, a jornada). Uma consulta por
  * página; falha não derruba a área: cada tela mostra o que tem sem os números.
  */
-export function useChildrenStats(): ChildrenStats {
+export function useChildrenStats(enabled = true): ChildrenStats {
   const [stats, setStats] = useState<ChildrenStats>({ state: 'loading' })
   useEffect(() => {
+    if (!enabled) return
     let alive = true
     fetch('/api/parents/children-stats')
       .then((res) => (res.ok ? res.json() : Promise.reject(res)))
@@ -29,8 +30,8 @@ export function useChildrenStats(): ChildrenStats {
     return () => {
       alive = false
     }
-  }, [])
-  return stats
+  }, [enabled])
+  return enabled ? stats : { state: 'failed' }
 }
 
 export function statsFor(stats: ChildrenStats, profileId: string): ChildDashboardView | null {

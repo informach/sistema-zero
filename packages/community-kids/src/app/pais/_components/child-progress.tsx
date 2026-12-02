@@ -216,7 +216,7 @@ function JourneyCard({ child }: { child: ChildDashboardView }) {
  * No currículo, o que conta para a próxima conquista nas pílulas da tela da criança (cursos da
  * trilha, missão e Poderes). A família lê os mesmos números que a criança.
  */
-function CurriculumProgress({
+export function CurriculumProgress({
   view,
 }: {
   view: NonNullable<NonNullable<ChildDashboardView['career']>['curriculum']>
