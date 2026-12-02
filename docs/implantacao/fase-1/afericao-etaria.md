@@ -227,3 +227,12 @@ familiar, integração de admissão e transferência manual com duas aprovaçõe
 O registro etário não substitui as provas próprias de guarda ou consentimento.
 Reversão operacional: manter consumidores desligados e conservar o ledger;
 não apagar tabelas ou publicar política alternativa para contornar falha.
+
+## Regularização de perfis antigos (pendência registrada na A7, 02/12/2026)
+
+A criação por fonte já envia a declaração etária. Para perfis antigos sem avaliação, e para o perfil
+cujo nascimento muda no cadastro canônico (o Auth sobe `ageVersion`), não existe produtor próprio do
+responsável. Os únicos caminhos hoje são a revisão da equipe ("Verificar idade" na ficha do Admin) e a
+orientação `needs_action` da admissão. O editor canônico só avisa que a idade precisa de nova
+conferência. Não fabricar avaliação nem tratar a declaração como confirmação. A autorregularização
+pelo responsável continua aberta na P1-02.

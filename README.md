@@ -49,7 +49,7 @@ Gateway. Cada serviço é um pacote em `packages/*`, deployável de forma indepe
 |---|---|---|
 | [`@sistemazero/api-gateway`](packages/api-gateway) | 3000 | Borda/PEP: proxy, auth (HMAC+JWT), RBAC, rate limit, LB, CORS, transforms |
 | [`@sistemazero/payments`](packages/payments) | 3001 | Pagamentos (Pix/boleto/cartão + assinaturas) via **Efí Pay** — DDD/Hexagonal |
-| [`@sistemazero/auth`](packages/auth) | 3002 | Identidade (IdP): registro/login + JWT (access/refresh), RBAC, reset/definição de senha |
+| [`@sistemazero/auth`](packages/auth) | 3002 | Identidade (IdP): registro/login + JWT (access/refresh), RBAC, reset/definição de senha; família durável, guardiões, convites, admissão por fonte, consentimentos e cadastro parental (rotas em `api-gateway/src/infrastructure/config/family-identity-routes.ts`) |
 | [`@sistemazero/catalog`](packages/catalog) | 3003 | Catálogo: produtos, combos e ofertas (fonte da verdade comercial) + entitlements — DDD/Hexagonal |
 | [`@sistemazero/members`](packages/members) | 3004 | Área de membros: matrícula/entitlement + cursos/aulas (blocos polimórficos) + progresso — DDD/Hexagonal |
 | [`@sistemazero/admin`](packages/admin) | 3005 | Painel admin (Next.js 16, BFF via gateway): catálogo, usuários, pagamentos, membros |

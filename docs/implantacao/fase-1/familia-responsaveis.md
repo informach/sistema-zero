@@ -12,10 +12,10 @@ Etapa ativa. A fundação já existente será integrada até cumprir os cenário
 | Sessões genéricas e diretório parental | [Leitores preparados](leitores-parentais.md),602542269 publicado, SQL7 remoto aprovado; tipos e implantação em acompanhamento |
 | Comandos com SID/recência até o commit | [Preparação transacional](comandos-parentais.md), SQL154/669 e HTTP59/240, revisão independente sem novos achados; qualificação remota e implantação pendentes antes de montar as rotas públicas |
 | Cadastro privado e cercas de edição/arquivo/listas | [Preparação por guarda atual](cadastro-parental.md); autoedição Kids integrada e qualificada no0228. Cadastro parental/arquivo canônico e diretório ainda sem integração completa |
-| BFF e experiência de responsáveis/convidados | Integração pendente |
+| BFF e experiência de responsáveis/convidados | Rotas de família, convites, guarda, admissão, consentimentos e cadastro canônico registradas no Auth e no Gateway (`family-identity-routes.ts`); Kids com shims em `/api/parents/*`, autorizações na aba Limites e cadastro canônico na aba Perfil (A7, 02/12/2026). Arquivamento canônico, seleção para responsáveis secundários e prova em staging real ainda abertos |
 | Admissão por fonte/capacidade e ingresso sem assinatura | [Produtor de reserva Members e transporte Auth preparados](admissao-por-fonte.md); intenção/worker/criação e UX ainda pendentes |
 | Aferição e regularização por risco | [Políticas, ledger, leitor e gestão administrativa integrados](afericao-etaria.md); navegador46530856465/SQL7 aprovados. Declaração da criação, política real, consumidores e regularização familiar ainda pendentes |
-| Remoção adulta V2 sem apagar a criança | Pendente |
+| Remoção adulta V2 sem apagar a criança | Preparada atrás de `ADULT_REMOVAL_V2_ENABLED` (desligada); ver [casos](casos-remocao-adulta.md), [confirmação](confirmacao-remocao-adulta.md) e [agendamento](agendamento-remocao-adulta.md) e a revisão 046 com a coordenação |
 | Revisão completa e aceite da P1-02 | Pendente; nenhuma das pendências acima é dispensada |
 
 - [x] Persistência durável de família, guardiões, convites, prova de autoridade e revogação, com SQL e revisão independente.
@@ -67,3 +67,18 @@ Ainda faltam qualificação remota/implantação desse novo bloco e a revisão d
 ## Frentes preservadas
 
 O rascunho local da biblioteca foi retirado do caminho de integração de P1-02 e guardado em `.tmp/p1-10-184-parked`. A migração inédita184 foi arquivada e removida pelo comando oficial drizzle-kit drop; a183 não foi reescrita. Fontes, SQL, snapshot e journal anterior estão preservados para referência. Na P1-10, restaurar as fontes e gerar migration nova sobre o histórico então atual; não restaurar o journal ou snapshot antigo por cópia. Isso não executou DDL em staging/produção.
+
+## Atualização da A7 (02/12/2026)
+
+- Consentimentos: `parentConsentsRoutes` registrada no Auth; Gateway expõe
+  `GET /auth/profiles/:profileId/consents/review` e `POST /auth/profiles/:profileId/consents`;
+  o Kids monta `createParentConsentRoutes` em `/api/parents/children/:id/consents` e a seção
+  Autorizações da aba Limites. Suporte recebe `PARENT_SESSION_REQUIRED` e não vê botões.
+- Cadastro: `GET|PATCH /auth/parents/profiles/:id/details` no Gateway; o member-shell ganhou
+  `createParentProfileDetailsRoutes` e o Kids o shim `/api/parents/children/:id/cadastro`. O editor
+  da aba Perfil lê o cadastro canônico: com custódia familiar salva só o que mudou, com versões e
+  `requestId` estável; 404 mantém o PATCH antigo; outra falha pede nova tentativa, sem cair no antigo.
+- Corte: [roteiro do backfill em staging](roteiro-backfill-familias-staging.md) para a coordenação e
+  preflight somente leitura do journal Members ([gate](reconciliacao-journal-members.md)).
+- Provas locais: Gateway config 3/150, member-shell 8/62, Kids consentimentos+editor 11/43,
+  preflight 5/14 e banco local descartável. Tipos globais e navegador continuam no GitHub.
