@@ -77,6 +77,9 @@ COPY packages/members/scripts/bootstrap-kids-journey.ts \
      packages/members/scripts/conceder-morada.ts \
      packages/members/scripts/avatar-swap-bank.json ./packages/members/scripts/
 COPY packages/members/scripts/publish-course.ts ./packages/members/scripts/
+COPY packages/members/scripts/journal-preflight.ts packages/members/scripts/journal-state.ts \
+     packages/members/scripts/journal-historical-lineage.ts packages/members/scripts/journal-historical-facts.ts ./packages/members/scripts/
+COPY packages/members/scripts/journal-history ./packages/members/scripts/journal-history
 COPY packages/members/scripts/lib ./packages/members/scripts/lib
 COPY scripts/release/start.mjs scripts/release/kids-journey-bootstrap.mjs \
      scripts/release/kids-journey-targets.mjs ./scripts/release/

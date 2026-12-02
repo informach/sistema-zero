@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## Preflight do journal com linhagem comprovada (02/12/2026)
+
+classifyJournal foi extraído literalmente para scripts/journal-state e continua
+reexportado pelo CLI. journal-historical-lineage só reconhece tuplas exatas0059
+original/carimbo corrigido e0091 retirada, com .raw/âncoras/hash/tamanho conferidos.
+0091 antiga não substitui registro atual. Leitor journal-historical-facts mantém
+journal e pg_catalog no mesmo RRreadonly/8s; information_schema não prova ausência
+por filtrar privilégios. Comparar default inteiro, sem apagar parênteses. strict
+preserva diagnóstico bruto, appliedKnown não ganha aplicações sintéticas.
+Unit16/53 e SQL5/26: CLI real, role restrita, sentinelaZappy e195–202+migrate2x,
+sem reexecutar0059 ou mudar journal real. DoisP2 corrigidos com RED2SQL/GREEN5/26;
+re-review limpo. Docker/smoke incluem CLI/helpers/.raw. Tipos/imagem/operação real
+ainda necessários. Gate0177 produção e gates de remoção/backfill permanecem.
+
 ## Dashboard local público composto (02/12/2026)
 
 GetGuardianDashboardService e GET parents/children/:profileId/dashboard usam

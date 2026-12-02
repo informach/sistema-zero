@@ -1,5 +1,18 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — fonte etária qualificada; reconciliação operacional preparada.**
+ab6137c0f: tipos46816115730 quatroverdes, interfaces46816115705 verde. Artifact
+15572363901/hash83399dbe4cd1c3533995c4a24ac5ad6cb5d28cf7333fd9b0cbf253f255d947c2
+conferido e cadastro320/1280 inspecionado após ajuste de fonte/copy. CI global
+46816115656 em execução; sem implantação nova presumida.
+
+Novo delta Members: linhagens0059/0091 exatas, strict intacto e leitura pg_catalog
+RRreadonly comjournal, sem reexecutarSQL antigo/mudarhash. Unit16/53 eSQL5/26,
+incluindoCLIreal, role restrita, sentinela e195–202+migrate2x. Review050: doisP2
+RED2SQL→GREEN5/26 corrigidos; re-review limpo. Docker/smoke ampliados paraCLI/raw.
+Qualificação remota da imagem/tipos/SQL e preflight real ainda pendentes. Nenhuma
+operação de staging/produção, remoção ou limpeza efetuada. P1-02/A7/A8/gatesabertos.
+
 **02/12 — estado remoto conferido05:01UTC.**
 Auth/Members/Hub por SSH readonly e Gateway por deploySUCCESS seguemd560c24.
 Auth0048/0049, Members0202, Hub0030 ausentes por hash/timestamp/tabela; prova

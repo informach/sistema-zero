@@ -69,6 +69,14 @@ Esses ajustes visuais/textuais exigem nova execução. A tipagem de dois fixture
 Core apontada no CI foi corrigida pelos tipos reais, sem casts. Novos tipos
 e teste controlado não substituem o percurso Next/Auth implantado.
 
+Qualificação posterior doab6137c0f: quatro grupos de tipos46816115730 aprovados
+e interfaces46816115705 aprovadas. Artifact15572363901 teve SHA256
+83399dbe4cd1c3533995c4a24ac5ad6cb5d28cf7333fd9b0cbf253f255d947c2 conferido;
+cadastro320/1280 inspecionados após os ajustes de título/copy. Essa qualificação
+fecha a pendência visual desses ajustes; CI global e implantação continuam
+independentes. A SQL/imagemAuth de012 continuam evidência da fonte correspondente,
+sem alterações posteriores de runtime nesses produtores.
+
 O bloco ainda depende de qualificação remota e do aceite integrado. Não aprova
 política operacional nem ativa recursos sociais. Corte A1+A2, critérios046002/003,
 A8, teste remoto A→B e limpeza continuam separados e pendentes.

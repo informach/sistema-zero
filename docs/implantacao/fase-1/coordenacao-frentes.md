@@ -1,5 +1,24 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — reconciliação histórica preparada e ensaiada, sem escrita em staging.**
+0059 original+carimbo corrigido e0091 retirada têm arquivos brutos/tuplas/âncoras
+exatas fora da cadeia ativa. O CLI conserva strict e appliedKnown reais, mostra
+recognized/rejected e recusa outros desconhecidos. Reader usa journal+pg_catalog
+no mesmo RRreadonly/8s, com default integral e sem ausência filtrada por privilégios.
+Unit16/53 e SQL5/26: CLI real, papel restrito, sentinelaZappy preservada, aplicação
+195–202 e retomada pelo migrador oficial com hashes históricos intactos. DoisP2
+independentes reproduzidos REDSQL2falhas e corrigidos; revisão final limpa.
+Docker/smoke incluem grafo e artefatos. Tipos/SQL/imagem do novo SHA e preflight
+readonly real continuam obrigatórios; não alterar journal/SQL/carimbo aplicado.
+Guia [reconciliação do journal](reconciliacao-journal-members.md); reviews050.
+
+ab6137c0f passou quatro tipos46816115730 e interfaces46816115705. Capturas finais
+320/1280 do cadastro baixadas/inspecionadas; artifact15572363901/hash
+83399dbe4cd1c3533995c4a24ac5ad6cb5d28cf7333fd9b0cbf253f255d947c2 conferido.
+CI global46816115656 em andamento. Essa qualificação antecede o novo delta de
+operações; não comprova implantação. A7/A8/A1+A2/046002/003/P1-02, testeA→B e
+limpeza remota permanecem abertos. Produção0177 continua bloqueada separadamente.
+
 **02/12 — interface012 aprovada; journal Members exige reconciliação histórica.**
 SQL46813740659: sete suítes aprovadas. ImagemAuth46813740625 aprovada.
 Interfaces46813740596/job143230101482 aprovada; artifact15572811861/hash

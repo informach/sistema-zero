@@ -65,6 +65,10 @@ Linhas Members explicadas por Git, ainda sem aceite operacional:
   `0091-retirada.sql.raw`: exportar os blobs Git exatos, nunca reconstruir texto.
 - Create `packages/members/scripts/journal-historical-lineage.ts`: catálogo
   fixo, verificação dos artefatos/âncoras e projeção pura da reconciliação.
+- Create `packages/members/scripts/journal-state.ts`: classificador estrito
+  compartilhado, com exportações anteriores preservadas pelo CLI.
+- Create `packages/members/scripts/journal-historical-facts.ts`: leitura de
+  journal/pg_catalog no mesmo snapshot readonly, sem filtragem por privilégios.
 - Modify `packages/members/scripts/journal-preflight.ts`: manter classifyJournal
   intacto; ler fatos de schema e journal no mesmo RRreadonly; publicar diagnóstico
   estrito e a classificação reconciliada de modo explícito, com códigos claros.
@@ -76,22 +80,22 @@ Linhas Members explicadas por Git, ainda sem aceite operacional:
 preservada, linhagens reconhecidas e listas residuais. Não aumentar appliedKnown
 com uma aplicação sintética nem esconder registros desconhecidos.
 
-- [ ] Conferir readonly as definições atuais de content_revision(varchar32,
+- [x] Conferir readonly as definições atuais de content_revision(varchar32,
   NOT NULL e default esperado), zappy_student_notebook(boolean, NOT NULL,
   defaultfalse) e ausência de support_block_ids. Conferir independentemente a
   aplicação/hash atual da0091. Registrar somente metadados mínimos.
-- [ ] Arquivar os dois blobs, conferir SHA256/bytes e registrar origem/tupla/
+- [x] Arquivar os dois blobs, conferir SHA256/bytes e registrar origem/tupla/
   relação sem inserir arquivos no journal do Drizzle.
-- [ ] Escrever testes que falham com a classificação estrita atual: história
+- [x] Escrever testes que falham com a classificação estrita atual: história
   exata comprovada, carimbo divergente, arquivo/âncora alterados, coluna/default
   inválidos, hash adicional desconhecido e0091 atual ausente. Esta última deve
   continuar bloqueada mesmo com o DROP antigo comprovado.
-- [ ] Implementar o reconhecimento mínimo.0059 antiga só pode explicar0059
+- [x] Implementar o reconhecimento mínimo.0059 antiga só pode explicar0059
   atual com hash/when de âncora exatos e pós-condição positiva.0091 retirada só
   pode ser histórico extra; exigir0091 atual aplicada e suas pós-condições.
-- [ ] Integrar leitor readonly real com timeout. Ausência/ambiguidade/falha
+- [x] Integrar leitor readonly real com timeout. Ausência/ambiguidade/falha
   técnica não viram aprovação. SQL bruto de cliente e flags não entram na API.
-- [ ] Executar testes dirigidos, Biome e revisão independente. Preservar o
+- [x] Executar testes dirigidos, Biome e revisão independente. Preservar o
   comportamento bruto/classificador e todos os desconhecidos não catalogados.
 
 ## Unidade2 — ensaio SQL e qualificação operacional
@@ -106,14 +110,14 @@ com uma aplicação sintética nem esconder registros desconhecidos.
 **Interfaces:** o ensaio chama o mesmo leitor/classificador do CLI; os fixtures
 históricos pertencem exclusivamente ao banco criado pelo próprio teste.
 
-- [ ] Preparar banco descartável representando o histórico aplicado (sem
+- [x] Preparar banco descartável representando o histórico aplicado (sem
   acessar staging/produção). Conservar o registro original da0059 e o extra0091,
   com a0091 atual comprovada separadamente. Não simular sucesso só por arrays.
-- [ ] Incluir dado sentinela Zappy: reconciliar não deve executar0059 novamente,
+- [x] Incluir dado sentinela Zappy: reconciliar não deve executar0059 novamente,
   apagar chunks ou recolocar sources em processamento.
-- [ ] Ensaiar cadeia pendente0195–0202 pelo migrador oficial sobre esse histórico;
+- [x] Ensaiar cadeia pendente0195–0202 pelo migrador oficial sobre esse histórico;
   conferir tabelas/constraints/retomada e journal preservado.
-- [ ] Ensaiar negações: coluna/default divergentes,0091 atual ausente, unknown
+- [x] Ensaiar negações: coluna/default divergentes,0091 atual ausente, unknown
   adicional e histórico semelhante ao problema0177 de produção. Continuar
   bloqueando marca que pularia178–184 e não inventar hash de aplicação.
 - [ ] Publicar somente após revisão/testes. Tipos/SQL/GitHub no SHA próprio.
@@ -124,3 +128,9 @@ históricos pertencem exclusivamente ao banco criado pelo próprio teste.
 O plano não inclui alteração do banco de staging. Se as pós-condições falharem,
 interromper a reconciliação daquele estado e projetar correção oficial adiante,
 com ensaio e revisão próprios; nunca normalizar o journal para ocultar a falha.
+
+Provas:16/53 em três arquivos unitários; SQL real5/26. Dois achados independentes
+tiveram RED SQL2falhas e correção: agrupamento do default e ocultação por privilégio.
+Revisão final sem residual identificado. Docker/smoke incluem CLI e artefatos;
+imagem e operação real continuam pendentes. Não confundir fixture local do
+histórico com reparo no journal de staging; nenhum desses dados reais foi escrito.

@@ -5,7 +5,9 @@
  * gravada em `drizzle.members_migrations`. Uma migration do repositório com `when` abaixo dessa
  * marca, e cujo hash não está gravado, é pulada em silêncio. Este script compara o journal do
  * pacote com o histórico real do banco e sai com código 2 quando algo seria pulado ou quando o
- * banco tem migrations que o repositório não conhece (por exemplo, a `177` da main na produção).
+ * banco tem migrations não reconhecidas (por exemplo, a `177` da main na produção). Duas
+ * linhagens históricas exatas podem ser comprovadas por arquivo/âncora/schema; o resultado
+ * bruto permanece em `strict`, sem alterar dados, hashes ou carimbos aplicados.
  *
  * Nada é escrito: a transação é `READ ONLY`. Uso (de `packages/members`):
  *   bun run db:journal-preflight --environment staging
@@ -15,44 +17,18 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import postgres from 'postgres'
 import { z } from 'zod'
+import { readMemberJournalSnapshot } from './journal-historical-facts'
+import {
+  readHistoricalArchiveProofs,
+  reconcileHistoricalJournal,
+} from './journal-historical-lineage'
 
-export type JournalEntry = { idx: number; tag: string; when: number }
-export type AppliedMigration = { hash: string; createdAt: number }
-export type JournalPreflight = {
-  watermark: number | null
-  appliedKnown: number
-  pending: JournalEntry[]
-  wouldSkip: JournalEntry[]
-  unknownApplied: AppliedMigration[]
-  ok: boolean
-}
-
-/** Classificação pura: mesma regra do migrador (`watermark < when` aplica). */
-export function classifyJournal(
-  entries: readonly (JournalEntry & { hash: string })[],
-  applied: readonly AppliedMigration[],
-): JournalPreflight {
-  const watermark = applied.length ? Math.max(...applied.map((row) => row.createdAt)) : null
-  const appliedHashes = new Set(applied.map((row) => row.hash))
-  const journalHashes = new Set(entries.map((entry) => entry.hash))
-  const pending: JournalEntry[] = []
-  const wouldSkip: JournalEntry[] = []
-  let appliedKnown = 0
-  for (const { hash, ...entry } of entries) {
-    if (appliedHashes.has(hash)) appliedKnown++
-    else if (watermark === null || entry.when > watermark) pending.push(entry)
-    else wouldSkip.push(entry)
-  }
-  const unknownApplied = applied.filter((row) => !journalHashes.has(row.hash))
-  return {
-    watermark,
-    appliedKnown,
-    pending,
-    wouldSkip,
-    unknownApplied,
-    ok: wouldSkip.length === 0 && unknownApplied.length === 0,
-  }
-}
+export {
+  type AppliedMigration,
+  classifyJournal,
+  type JournalEntry,
+  type JournalPreflight,
+} from './journal-state'
 
 const MIGRATIONS = join(import.meta.dir, '../src/infrastructure/persistence/drizzle/migrations')
 
@@ -93,18 +69,11 @@ function parseEnvironment(args: string[]) {
 async function main() {
   const { target, databaseUrl } = parseEnvironment(process.argv.slice(2))
   const entries = readJournal()
+  const archives = readHistoricalArchiveProofs()
   const sql = postgres(databaseUrl, { max: 1, onnotice: () => {} })
   try {
-    const applied = await sql.begin(async (tx) => {
-      await tx`set transaction isolation level repeatable read read only`
-      const [exists] = await tx<{ present: boolean }[]>`
-        select to_regclass('drizzle.members_migrations') is not null as present`
-      if (!exists?.present) return []
-      const rows = await tx<{ hash: string; created_at: string }[]>`
-        select hash, created_at::text as created_at from drizzle.members_migrations`
-      return rows.map((row) => ({ hash: row.hash, createdAt: Number(row.created_at) }))
-    })
-    const result = classifyJournal(entries, applied)
+    const { applied, schema } = await readMemberJournalSnapshot(sql)
+    const result = reconcileHistoricalJournal({ entries, applied, schema, archives })
     console.log(
       JSON.stringify({
         environment: target,

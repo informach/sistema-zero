@@ -168,6 +168,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "members_historical_journal_lineage_prepared",
+          "guide": "docs/implantacao/fase-1/reconciliacao-journal-members.md",
+          "status": "code_and_local_proofs_prepared_pending_remote_image_types_sql_and_operational_preflight",
+          "unit": "16pass/0fail/53asserts; strict classifier preserved and production177 barrier retained",
+          "sql": "5pass/0fail/26asserts; real readonly CLI, restricted role, Zappy sentinel, official195-202 and idempotent resume without rewriting historical hashes",
+          "review": "Two medium findings corrected; RED2SQL/GREEN5SQL; final independent readonly review clean",
+          "scope": "Exact historical0059 tuple and retired0091 extra; raw artifacts outside active migrations, SHA/size/current anchors/schema required, independent current0091 application mandatory. Strict output and actual appliedKnown preserved. Docker/image smoke prepared. No staging/prod journal mutation, old SQL replay, V2 activation, A-to-B or remote cleanup. A7/A8/A1+A2/046002/003/P1-02 and production177 remain open."
+        },
+        {
           "kind": "parent_existing_profile_age_regularization_prepared",
           "guide": "docs/implantacao/fase-1/regularizacao-etaria-parental.md",
           "status": "implemented_pending_new_sha_remote_browser_types_and_integrated_qualification",
@@ -1815,29 +1824,31 @@
     }
   ],
   "verificationAtHead": {
-    "sha": "65b216fb7ebb81ccdef204f95ad3f96ceed66b44",
+    "sha": "ab6137c0f04de0e4aa24d3209530f55517f3e548",
     "sql": {
-      "runId": 46804215823,
+      "runId": 46813740659,
+      "sourceSha": "012d8a408e059ba03caff92317a89ed1a3bc6dff",
       "result": "success",
       "services": 7
     },
     "types": {
-      "runId": 46804215938,
+      "runId": 46816115730,
       "result": "success_all_four_lanes"
     },
     "interfaces": {
-      "runId": 46804215974,
-      "result": "success_at_65b216fb7_before_guardian_parental_page_delta"
+      "runId": 46816115705,
+      "result": "success; final age declaration/header/copy at320/1280 inspected; artifact15572363901 SHA256 verified"
     },
     "authImage": {
-      "runId": 46796252136,
-      "result": "success_at_ecc5e6b3a; Auth_migration_and_image_sources_unchanged_in_25cf8aff2"
+      "runId": 46813740625,
+      "sourceSha": "012d8a408e059ba03caff92317a89ed1a3bc6dff",
+      "result": "success; Auth runtime/image sources unchanged in subsequent UI/test/documentation commits"
     },
     "globalCi": {
-      "runId": 46804215903,
-      "result": "pending_behind_active_previous_global_run; no bypass_or_manual_cancellation; new_parental_page_delta_requires_own_run"
+      "runId": 46816115656,
+      "result": "in_progress_at_last_observation; no bypass_or_manual_cancellation"
     },
-    "qualification": "Qualifica tipos/SQL/interfaces da fonte, projeção pública, limites e SSR/BFF no SHA indicado, anterior ao novo delta de páginas parentais. Não qualifica esse delta, boot Next/E2E do conjunto ou implantação. Novo CI integral obrigatório. Railway READONLY03:58UTC continua d560c24 nos quatro serviços; push não comprova rollout, corte A1+A2, remoção A→B ou homologação da fase1."
+    "qualification": "Tipos/interfaces doab613 e SQL/imagemAuth das fontes explícitas acima qualificam seus percursos controlados, não Auth/Next implantados. Novo delta operacional do journal Members só tem provas locais até seu CI próprio; não é qualificado por esses runs. Railway READONLY05:01-05:16UTC continua d560c24 e tabelas novas ausentes. Push não comprova rollout, corteA1+A2, remoçãoA→B ou homologação da fase1."
   },
-  "updatedAt": "2026-12-02T04:58:02Z"
+  "updatedAt": "2026-12-02T05:47:28Z"
 }
