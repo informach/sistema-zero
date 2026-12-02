@@ -1,0 +1,102 @@
+name: Repertório — atualizar fonte Meu Jeito
+on:
+  push:
+    branches: [ops/repertorio-meu-jeito-20261202]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arquipelago:
+    name: arquipelago
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: arquipelago_test
+        ports:
+          - 55432:5432
+        # Banco descartável: fsync em disco do runner variou além do hook de 5 s.
+        # tmpfs mantém Postgres/migrations/transações e o timeout original; não é produção.
+        options: >-
+          --tmpfs /var/lib/postgresql/data:rw
+          --health-cmd "pg_isready -U postgres -d arquipelago_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 7af52355d93f6e76ae3eb55e4cb67a2ebab817a2
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências congeladas
+        run: bun install --frozen-lockfile
+      - name: Regenerar inventário a partir das fontes atuais
+        run: bun --no-env-file docs/desafios-do-jogo/repertorio-local.ts
+      - name: Exigir mudança exclusiva da fonte Meu Jeito
+        run: |
+          node <<'JS'
+          const fs = require('fs'), cp = require('child_process'), assert = require('assert/strict'), crypto = require('crypto');
+          const path='docs/desafios-do-jogo/repertorio-local.json', course='construtor/o-jogo-do-meu-jeito';
+          const before=JSON.parse(cp.execFileSync('git',['show','HEAD:'+path],{encoding:'utf8'})), after=JSON.parse(fs.readFileSync(path,'utf8'));
+          const i=before.fontes.findIndex(f=>f.pasta===course);assert(i>=0);assert.equal(after.fontes[i].pasta,course);
+          const old=before.fontes[i], current=after.fontes[i];assert.deepEqual({...old,blocos:current.blocos},current);
+          const palette=JSON.parse(fs.readFileSync('docs/aulas-interativas/'+course+'/blocos.json','utf8'));assert.deepEqual(current.blocos,palette['2d']);
+          before.fontes[i]=current;assert.deepEqual(before,after);assert.equal(after.desafios.length,128);
+          assert.equal(cp.execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim(),path);
+          fs.writeFileSync('repertorio-receipt.json',JSON.stringify({base:'7af52355d93f6e76ae3eb55e4cb67a2ebab817a2',onlySourceChanged:course,activities:128,oldBlocks:old.blocos,newBlocks:current.blocos,sha256:crypto.createHash('sha256').update(fs.readFileSync(path)).digest('hex'),liveCourseWrites:0},null,2)+'\n');
+          JS
+      - name: Conferir estilo do inventário gerado
+        run: bun x --no-install biome ci docs/desafios-do-jogo/repertorio-local.json
+      - name: Contratos e API do jogo
+        run: |
+          bun test --cwd packages/arquipelago-contracts
+          bun test --cwd packages/arquipelago-api tests/unit tests/integration
+      - name: Revisões, migrations e concorrência no Postgres
+        working-directory: packages/arquipelago-api
+        run: bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/arquipelago_test
+      - name: Cliente e recuperação com API e banco
+        working-directory: packages/arquipelago
+        run: bun test tests
+        env:
+          ARQUIPELAGO_TEMPO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/arquipelago_test
+      - name: Tipos e build independente do jogo
+        run: |
+          bun run --cwd packages/arquipelago-contracts typecheck
+          bun run --cwd packages/arquipelago-api typecheck
+          bun run --cwd packages/arquipelago typecheck
+          bun run --cwd packages/arquipelago build
+      - name: Instalar Chromium para a prova do jogo
+        working-directory: packages/arquipelago
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Recuperação de tempo no navegador
+        working-directory: packages/arquipelago
+        run: bun run test:tempo-browser
+        env:
+          ARQUIPELAGO_BROWSER_CHANNEL: chromium
+      - name: Salvamento, duas abas e pausa da física no navegador
+        working-directory: packages/arquipelago
+        run: bun run test:salvamento-browser
+        env:
+          ARQUIPELAGO_BROWSER_CHANNEL: chromium
+      - name: Guardar inventário e prova de escopo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repertorio-meu-jeito-${{ github.run_id }}
+          path: |
+            docs/desafios-do-jogo/repertorio-local.json
+            docs/desafios-do-jogo/repertorio-local.md
+            repertorio-receipt.json
+          retention-days: 14
