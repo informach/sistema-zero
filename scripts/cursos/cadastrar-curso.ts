@@ -20,6 +20,11 @@
  *   publicar     publica as aulas, grava módulos (título e resumo do modulos.md) e curso (título,
  *                descrições, capa e os blocos liberados do blocos.json) e publica o curso
  *
+ * Para atualizar um curso já cadastrado e com os vídeos finais (sem os passos midia e ligar, que
+ * poriam de volta os vídeos provisórios): aulas, depois caderno (envia o PDF da pasta e troca o
+ * anexo do caderno, se mudou) e republicar (valida e publica só as aulas; módulos, curso e capa
+ * ficam como estão).
+ *
  * Depois: a animação de cada módulo (animacao-do-modulo.ts), a base do Zappy
  * (base-do-zappy.ts atualizar) e a conferência (conferir-curso.ts).
  *
@@ -35,7 +40,16 @@ import { parseArgs } from 'node:util'
 import { AMBIENTES, noServico, variaveis } from './lib/railway'
 
 const RAIZ = resolve(import.meta.dir, '../..')
-const PASSOS = ['inspecionar', 'aulas', 'midia', 'ligar', 'vozes', 'publicar'] as const
+const PASSOS = [
+  'inspecionar',
+  'aulas',
+  'midia',
+  'ligar',
+  'vozes',
+  'publicar',
+  'caderno',
+  'republicar',
+] as const
 const { values: op, positionals } = parseArgs({
   allowPositionals: true,
   options: {
@@ -274,6 +288,16 @@ if (passo === 'inspecionar') {
   mostrar({ ...resumo, blocos: Object.keys(vozes).length })
   if (r.semVoz) throw new Error(`${r.semVoz} falas sem voz: rode de novo`)
   mostrar(await remoto('vozes', { vozes }))
+} else if (passo === 'caderno') {
+  if (!existsSync(caderno)) throw new Error('Falta passo-a-passo-do-projeto.pdf')
+  const enviado = noAdmin<{ url: string; sha256: string; bytes: number }>({
+    acao: 'caderno',
+    prefixoR2: `admin/staging/${slug}`,
+    caderno,
+  })
+  mostrar(await remoto('caderno', { caderno: { url: enviado.url, bytes: enviado.bytes } }))
+} else if (passo === 'republicar') {
+  mostrar(await remoto('publicar', { soAulas: true }))
 } else if (passo === 'publicar') {
   if (!existsSync(arquivoDeEstado)) throw new Error('Rode o passo midia antes')
   const estado = JSON.parse(readFileSync(arquivoDeEstado, 'utf8')) as {
