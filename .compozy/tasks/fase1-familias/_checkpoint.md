@@ -1,5 +1,15 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — entrega P1-09 revisada; privacidade HTTP corrigida pela coordenação.**
+Revisão051 tem quatro achados, um corrigido: SQL/params/cause privados deixam
+de chegar ao logger/Sentry pelo fallback HTTP Members. RED0/1; SDK/HTTP34/153
+e SQL/probe18/243,52 testes sem falhas/skips; review readonly sem achados.
+Não é auditoria de todos os logs. Restam autorização/relógio após locks,
+avisos após renovação e termos congelados na aprovação. Fonte entregue não é
+aceite completo. Tipos/SQL remotos deste novo bloco pendentes. P1-05/55d9ddb6e
+aprovou quatro tipos46851462320 e sete SQL46851462396, sem presumir CI/rollout.
+P1-05 segue ativa e P1-02 segue externa, aguardando sua entrega para revisão.
+
 **02/12 — P1-05: seis das sete pendências adicionais corrigidas no código.**
 Novo recorte sem DDL mostra ciclo pago/verificado sem operação incremental por
 componente, após5min. Somente diagnóstico requires_review; não presume

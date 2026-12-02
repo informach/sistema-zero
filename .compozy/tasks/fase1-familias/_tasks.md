@@ -1,5 +1,10 @@
 # Implementação da fase 1
 
+02/12: revisão051 da entrega P1-09 tem quatro achados, um corrigido pela root
+(privacidade HTTP). SDK/HTTP34/153 + SQL/probe18/243,52 testes sem falhas/skips;
+sem aceite completo. Três ajustes restantes são da coordenação. P1-05/55d9ddb6e
+aprovou quatro tipos e sete SQL remotos; CI/rollout não presumidos. P1-02 externa.
+
 02/12: ciclo pago sem operação incremental agora fica visível por componente,
 sem retirar acesso ou inventar estorno; P1-05 SQL49/384 e contratos152/646,
 revisão limpa. Novo bloco aguarda publicação/gates. Seis de sete achados

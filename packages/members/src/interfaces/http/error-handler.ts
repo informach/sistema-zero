@@ -31,6 +31,7 @@ import { PintaCausalError } from '../../domain/creations/pinta-causal-graph'
 import { PintaPaletteWriteError } from '../../domain/creations/pinta-palette-write'
 import { StudioSealedWriteError } from '../../domain/creations/studio-sealed-write'
 import { HelpTutorialConflictError, HelpTutorialInvalidError } from '../../domain/help/help.errors'
+import { databaseErrorForTelemetry } from '../../infrastructure/observability/database-error'
 
 export type { ErrorEnvelope }
 
@@ -424,7 +425,8 @@ export function buildErrorResponse(input: {
   // Erro inesperado: loga com stack (serializeError, aninhado em `error:` — nunca
   // espalhado, colidiria com `message` do evento), espelhando o gateway/auth.
   // Exceção inesperada (500) → Sentry com stack (o espelho pula 'unhandled.error').
-  Sentry.captureException(error)
-  input.logger.error('unhandled.error', { error: serializeError(error) })
+  const safeError = databaseErrorForTelemetry(error)
+  Sentry.captureException(safeError)
+  input.logger.error('unhandled.error', { error: serializeError(safeError) })
   return { status: 500, body: envelope('INTERNAL_ERROR', 'Erro interno') }
 }

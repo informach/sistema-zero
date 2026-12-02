@@ -1687,6 +1687,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_scholarship_http_database_privacy",
+          "review": ".compozy/tasks/fase1-familias/reviews-051/issue_004.md",
+          "red": "0pass/1fail_real_Drizzle_HTTP_logger",
+          "httpAndSdk": { "passed": 34, "failed": 0, "assertions": 153 },
+          "sqlAndProbe": { "passed": 18, "failed": 0, "assertions": 243 },
+          "independentReview": "no_findings_readonly",
+          "scope": "Members HTTP fallback only; removes SQL/params/cause from logger and real SDK envelope. No DDL/ORM upgrade or P1-02 change. Three other review051 findings remain; remote types/SQL/full acceptance pending."
+        },
+        {
           "kind": "external_implementation_publication_observed",
           "commits": [
             "064d17026",

@@ -1,5 +1,15 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — root assume os quatro ajustes da revisão051 da entrega P1-09.**
+Não devolver correções à implementadora. Privacidade HTTP corrigida no código:
+mesmo erro seguro para logger/Sentry, sem SQL/params/cause; SDK/HTTP34/153 e
+SQL/probe18/243 (52 testes, zero falhas/skips), revisão independente limpa.
+Faltam001 autorização/relógio após locks,002 avisos obsoletos e003 termos
+congelados na aprovação. Tipos/SQL remotos deste bloco ainda necessários.
+Sem bolsa/email/cobrança real ou aceite integrado; P1-02 permanece externa.
+P1-05/55d9ddb6e: quatro tipos46851462320 e sete SQL46851462396 aprovados;
+não pressupõe CI geral ou implantação. Pendências financeiras mantidas.
+
 **02/12 — ciclos pagos sem operação: observabilidade P1-05 corrigida.**
 Cycle-attention projeta paymentId/paidAt/período/componentes com
 requires_review/no_incremental_operation. Atenção inclui o fato após5min de

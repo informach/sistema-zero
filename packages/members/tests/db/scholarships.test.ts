@@ -10,7 +10,7 @@ import type {
   ScholarshipBudgetInput,
   ScholarshipProgramView,
 } from '@sistemazero/core/scholarships'
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import { ScholarshipService } from '../../src/application/scholarships/scholarship.service'
 import { ScholarshipCycleService } from '../../src/application/scholarships/scholarship-cycle.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
@@ -18,6 +18,7 @@ import type { AccessSelection } from '../../src/domain/access-rights/access-fact
 import type { FamilyAuthority } from '../../src/domain/ports/family-authority.port'
 import type { SendEmailInput } from '../../src/domain/ports/messaging-gateway.port'
 import type { StaffAccessRightsAuthority } from '../../src/domain/ports/staff-access-rights-authority.port'
+import { databaseErrorForTelemetry } from '../../src/infrastructure/observability/database-error'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
@@ -32,6 +33,7 @@ import {
   scholarshipOperations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleScholarshipRepository } from '../../src/infrastructure/persistence/drizzle/scholarship.repository'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const DAY = 86_400_000
@@ -569,6 +571,29 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
       { index: 2, state: 'released' },
     ])
   }, 60_000)
+
+  test('telemetria HTTP de falha SQL real omite os parâmetros, pelo Drizzle e pelo driver', async () => {
+    const secret = 'PARAMETRO_PRIVADO_SQL_QA'
+    const reads = [
+      () => db().execute(sql`select ${secret}::uuid`),
+      () => database.connection.sql`select ${secret}::uuid`,
+    ]
+    for (const read of reads) {
+      const error = await read().then(
+        () => null,
+        (cause: unknown) => cause,
+      )
+      if (!(error instanceof Error)) throw new Error('O Postgres não recusou o UUID de teste.')
+      const safe = databaseErrorForTelemetry(error)
+      if (!(safe instanceof Error)) throw new Error('Erro seguro ausente.')
+      expect(safe.name).toBe('DatabaseError')
+      expect(safe.message).toContain('22P02')
+      expect(safe.cause).toBeUndefined()
+      expect(safe.stack?.includes(secret)).toBe(false)
+      expect(buildErrorResponse({ code: 'UNKNOWN', error, logger }).status).toBe(500)
+      expect(logs.join('\n')).not.toContain(secret)
+    }
+  }, 60000)
 
   test('bolsa não vira família pagante, entitlement, pagamento nem faturamento', async () => {
     const program = await openProgram()
