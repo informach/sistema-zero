@@ -133,11 +133,13 @@ Helper usa provider/parser real da linguagem e alias de import declarado no fixt
 
 ## MP-31 · Formato do projeto e publicação imutável
 
+**Estado:** parte local implementada e revisada em `6d3c1fef3` a `eff64b430`, na branch `feat/multiplayer-projeto-mp31`: registro no documento v3, conferência, cópias sem dados de sala e conversão para o formato 3 com cópia do original. Não concluída: faltam a publicação no servidor, a MP-27, a MP-22, os parâmetros pedagógicos (sem contrato), a suíte completa e o typecheck. Ver [evidências MP-31](../../../qa/multiplayer/MP-31.md).
+
 **Depende de:** MP-02, MP-08, MP-27, MP-29, MP-30. **Produz:** migração de formato que guarda MultiplayerManifest/configuração sem segredos e pipeline publish que revalida compilação.
 
 **Arquivos:** modificar `packages/studio/src/core/{project,projectDocument,projectPublication}.ts`, `projects/importSnapshot.ts`, `state/projectValidation.ts`, `state/pythonProjectValidation.ts`, `project-migrations/index.ts`; criar `project-migrations/multiplayer.ts`, `core/multiplayer-project.test.ts`; modificar snapshots e publicação em member-shell/runtime.
 
-- [ ] Testar export/import sem credenciais:
+- [x] Testar export/import sem credenciais:
 
 ```ts
 test('documento guardado não transfere sessão de rede', () => {
