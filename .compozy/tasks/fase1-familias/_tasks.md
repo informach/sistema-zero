@@ -1,5 +1,13 @@
 # Implementação da fase 1
 
+Direção vigente02/12: a frente externa que entregou P1-05 recebe **P1-09 — bolsas
+próprias**, conforme docs/implantacao/fase-1/repasse-implementacao-p1-09.md.
+Correções/revisão/integração P1-05 ficam exclusivamente com a coordenação;
+6bfa7a7f4 não entra inteiro e a Funnel0028 publicada não é substituída. P1-09
+está atribuída, ainda sem implementação/aceite comprovados. P1-03 foi entregue,
+mas continua aberta para aceite integrado com P1-02; não tratar como inexistente
+nem como concluída. Os registros históricos abaixo não alteram esta direção.
+
 Controle detalhado: `docs/implantacao/fase-1/execucao.json`. Uma tarefa só termina com sua integração e seus aceites comprovados.
 
 Diretriz vigente01/12: **esta sessão coordena, revisa, valida, corrige e integra.** A sessão Claude Code da P1-10 assume concluir P1-02 como prioridade, preservando P1-10; a outra sessão Claude Code continua P1-05. Estado WIP integrado por solicitação expressa; nenhuma etapa fechada por isso. Repasse em docs/implantacao/fase-1/repasse-implementacao-p1-02.md e coordenação em coordenacao-frentes.md. Cada etapa exige revisão/aceite e full review integrado ao final. P1-01/P1-04 concluídas; P1-02/P1-03 abertas.

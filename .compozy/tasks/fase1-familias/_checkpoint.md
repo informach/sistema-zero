@@ -1,5 +1,15 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — repasse de coordenação confirmado pela direção.**
+Frente externa P1-05 recebe implementação geral P1-09, em módulos próprios
+Core/Members/Admin, com hooks e próxima migration registrados antes de alterar.
+Guia: docs/implantacao/fase-1/repasse-implementacao-p1-09.md. Root mantém todos
+os ajustes P1-02/P1-05; não integrar6bfa7a7f4 inteiro nem substituir Funnel0028.
+Revisão complementar confirmou sete pendências financeiras além da045004;
+hash bruto já corrigido não foi duplicado. Fila em revisao-complementar-p1-05.md.
+Nenhuma cobrança/ativação. P1-03 geral entregue, aceite real D1–D4/P1-02 pendente;
+controle distingue entrega e aceite. P1-09 atribuída, ainda não iniciada/aceita.
+
 **02/12 — produtores exclusivos adultos: perfil, concessão e captura corrigidos.**
 Predicado adulto compartilhado com o armazenamento nativo. Save recusa403;
 freezeGranted retornafalse; captura não reabre cursos por entitlement retido.

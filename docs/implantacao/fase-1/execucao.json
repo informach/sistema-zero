@@ -13,11 +13,11 @@
   "proposalContractsSha256": "ea39e5fa309746aed052dd3717426328886a35493d6a235f385e498ac732f831",
   "releaseState": "not_released",
   "executionProtocol": {
-    "changedOn": "2026-12-01",
-    "direction": "Direção de01/12: esta sessão assume coordenação, revisão, validação, correções e integração. Duas sessões Claude Code implementam: a da P1-10 assume concluir P1-02 como prioridade e preserva P1-10; a outra continua P1-05. Cada etapa exige revisão e aceite integrado, com full review ao final. P1-02 permanece aberta.",
+    "changedOn": "2026-12-02",
+    "direction": "Direção02/12: coordenação mantém correções/revisão/integração P1-02 e P1-05; a frente que entregou P1-05 recebe a implementação geral P1-09. P1-03 entregue, com aceite integrado pendente P1-02. Não integrar6bfa7a7f4 inteiro; Funnel0028 publicada é imutável. Nenhum aceite/liberação presumido.",
     "activeTask": "P1-02",
-    "parallelAuthorizedTasks": ["P1-05"],
-    "externalFrontHandoff": "A sessão Claude Code da P1-10 recebe implementação geral P1-02; P1-05 permanece na outra sessão. Depois da entrega inicial seguem à próxima tarefa; todos os ajustes e correções são da coordenadora, sem devolver fila de achados. Comunicação pela direção/documento comum, sem acesso direto ao Claude Code. Repasse em docs/implantacao/fase-1/repasse-implementacao-p1-02.md. WIP integrado por solicitação expressa, sem aceite/liberação presumidos.",
+    "parallelAuthorizedTasks": ["P1-09"],
+    "externalFrontHandoff": "Repasse P1-09 autorizado pela direção02/12, em docs/implantacao/fase-1/repasse-implementacao-p1-09.md. Módulos próprios Core/Members/Admin; registrar hooks e próxima migration livre antes de editar/gerar. P1-05 financeira exclusivamente com a coordenação; sete achados adicionais em revisao-complementar-p1-05.md. A outra frente P1-02/P1-10 segue seu escopo já definido; nenhuma nova tarefa inferida para ela. Todos os ajustes são da coordenação.",
     "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
     "efficiencyDocument": "docs/implantacao/fase-1/eficiencia-execucao.md",
     "efficiencyPolicy": "Nova organização autorizada01/12: duas implementadoras Claude Code e esta coordenadora. Prioridade de fechamento P1-02, outra frente P1-05; preservar P1-10. Blocos funcionais completos, testes dirigidos durante construção e regressão no fechamento ou por nova falha/alteração; tipos/build/browser pesados no GitHub. Coordenar arquivos/journals antes de colisões e não repetir revisões integrais por microajuste. Nenhum aceite ou gate dispensado.",
@@ -1329,10 +1329,15 @@
         }
       ],
       "limitations": [
-        "DI e rota interna de identidade no Auth registradas; política parental/pedagógica, DI Members, comparação em sombra e cutover ainda pendentes.",
-        "Recibos persistidos de cobertura, integração com donos do conteúdo e worker de continuidade ainda não operacionais.",
-        "Comandos de fonte/alocação ainda internos ao repository; nenhum endpoint público permite autoatribuir licença."
-      ]
+        "A implementação geral, DI, workers e operação descritos em direitos-acesso.md foram entregues; a lista anterior de componentes ainda ausentes era histórica e foi substituída por esta distinção.",
+        "Aceite integrado de D1-D4 e da autoridade administrativa atual depende da P1-02 real e da implantação; dublês do Auth nas provas isoladas não o substituem.",
+        "Guardas legados em sombra e cortes por P1-10/11/12/13 seguem o escopo aprovado; P1-03 permanece in_progress até o aceite, sem homologação automática de oferta ou produção."
+      ],
+      "implementationDelivery": {
+        "state": "delivered_pending_integrated_acceptance",
+        "evidence": "docs/implantacao/fase-1/direitos-acesso.md",
+        "clarification": "Entrega geral não equivale a aceite. Provar D1-D4 com Auth real, família/responsáveis, escolha de perfis, origem antiga e admissão; produtores/consumidores e staging precisam estar integrados."
+      }
     },
     {
       "id": "P1-04",
@@ -1554,6 +1559,16 @@
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-042",
           "sqlRegression": { "passed": 5, "failed": 0, "assertions": 19 },
           "scope": "SQL reproduced divergent issuance reference and incoherent concurrent balance; fixed payload comparison under account lock and single-statement balance snapshot. Independent delta review clean. No DDL or provider call. New delta types/deploy pending; P1-05 and complete future credit/refund stages remain open."
+        },
+        {
+          "kind": "financial_correction_ownership_confirmed",
+          "owner": "coordenação",
+          "report": "docs/implantacao/fase-1/revisao-complementar-p1-05.md",
+          "suspendedCommit": "6bfa7a7f4",
+          "wholeCommitIntegration": "forbidden_conflicts_with_financial_rules",
+          "additionalFindings": 7,
+          "sourceReview": "readonly_independent_at2d0bb8b62; raw_snapshot_hash_already_fixed_not_reflagged",
+          "scope": "Unknown execution never expires by time; recoverable subscription not canceled; canonical first period only. External front assigned P1-09. No real charge, production or sale activation."
         }
       ],
       "limitations": [
@@ -1598,7 +1613,15 @@
       "acceptance": ["T01", "T02", "T17"],
       "status": "pending",
       "evidence": [],
-      "limitations": []
+      "limitations": [],
+      "assignment": {
+        "assignedOn": "2026-12-02",
+        "assignee": "frente externa que implementou P1-05",
+        "handoff": "docs/implantacao/fase-1/repasse-implementacao-p1-09.md",
+        "implementationState": "assigned_not_yet_started_or_delivered",
+        "acceptanceState": "pending_real_P1-02_P1-03_P1-04_integration",
+        "correctionsOwner": "coordenação"
+      }
     },
     {
       "id": "P1-10",
@@ -1898,5 +1921,5 @@
       "result": "success_actual_image_and_cli_raw_artifacts_smoke"
     }
   },
-  "updatedAt": "2026-12-02T06:30:33Z"
+  "updatedAt": "2026-12-02T07:49:24.793Z"
 }

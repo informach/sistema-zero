@@ -1,5 +1,23 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — nova tarefa da frente P1-05: implementação geral P1-09.**
+A direção pediu a próxima tarefa. A frente que implementou P1-05 pode assumir
+**P1-09 — bolsas próprias do Sistema Zero**, conforme o repasse
+[repasse-implementacao-p1-09.md](repasse-implementacao-p1-09.md). Escopo completo
+de programas/orçamento/aprovação/concessão/painel, sem instituição obrigatória,
+em módulos próprios Core/Members/Admin. Registrar hooks compartilhados e próxima
+migration livre antes de editar/gerar; não reservar0203 cegamente nem reescrever
+schema/composição/Gateway. Aceite depende dos produtores reais P1-02/P1-03/P1-04.
+
+Correções P1-05 e recuperação financeira continuam exclusivamente com a
+coordenação; não integrar6bfa7a7f4 inteiro. Funnel0028 já publicada é imutável.
+O aviso f52ba9f1e já faz parte da staging;045001/002/003/005 foram corrigidas,
+e o consumidor não estima primeiro período.045004 ainda precisa da fonte
+canônica Payments. Os achados adicionais do commit suspenso serão tratados
+pela coordenação, preservando UNKNOWN e assinatura recuperável. A nova tarefa
+não autoriza P1-06/07/08 nem retomar os arquivos financeiros. Bolsa não simula
+pagamento e não libera oferta. P1-09 ainda não foi iniciada/aceita por este registro.
+
 **02/12 — perfil e Jornada adulta cercados; captura coletiva corrigida.**
 O save do perfil adulto e freezeGranted agora consultam o mesmo predicado
 terminal adulto do armazenamento nativo. Captura exclui encerrados antes da
