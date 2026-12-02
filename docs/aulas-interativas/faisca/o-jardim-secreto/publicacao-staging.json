@@ -1,0 +1,112 @@
+{
+  "environment": "staging",
+  "purpose": "Kids de staging com os vídeos finais das duas aulas (24/11/2026); antes, vídeos provisórios de 2 segundos para a gravação das partes",
+  "course": {
+    "id": "8183249d-3e2b-5105-a5da-8b8653f2d84a",
+    "slug": "jornada-faisca-missao",
+    "title": "O Jardim Secreto",
+    "status": "published",
+    "module": {
+      "id": "77aeb918-7228-43b9-ae68-a2fc366b6beb",
+      "title": "Faça o jardim florescer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "4fa1db60-2b47-44f0-819e-f887950cb853",
+      "slug": "aula-1",
+      "title": "Faça o jardim florescer em 2D",
+      "sections": 5,
+      "videos": 5
+    },
+    {
+      "id": "cb688ff3-9d28-4fb9-b7d0-87a579ea5dd2",
+      "slug": "aula-2",
+      "title": "Leve sua missão para o 3D",
+      "sections": 5,
+      "videos": 5
+    }
+  ],
+  "capas": "capas-das-aulas/aula-0N-parte-0M.png (10), no molde das capas de A Ilha do Farol; geradas por docs/aulas-interativas-tecnico/recursos/jardim-secreto/capas-das-aulas",
+  "workbook": "passo-a-passo-do-projeto.pdf no bloco de materiais da Parte 5 da Aula 1, marcado como caderno do aluno para o Zappy (zappyStudentNotebook) desde 24/11/2026",
+  "pendente": [],
+  "observacao": "A comparação da publicação de cursos (course-sync.ts, authoringComparable) trata zappyStudentNotebook: false no rascunho como diferente do campo ausente na versão publicada; o anexo foi gravado sem o campo para a cópia não acusar edição pendente. Em 24/11/2026 o anexo passou a ter zappyStudentNotebook: true, gravado no rascunho e publicado.",
+  "vozesDoZappy": "24/11/2026: as 10 pontes das duas aulas com voz (5 por aula), geradas pelo prepare do sincronizador (sem alterar curso nenhum) e publicadas; os 10 áudios conferidos (200, audio/mpeg)",
+  "blocosLiberados": "24/11/2026: studioUnlockBlocks do curso Kids de staging com 41 blocos, a união do 2D e do 3D do blocos.json; estava vazio",
+  "videosFinais": {
+    "data": "2026-11-24",
+    "como": "scripts/cursos/trocar-videos.ts: versão nova de cada vídeo no Vimeo (mesmo id e endereço), capa da parte reaplicada, duração gravada na aula e aulas republicadas",
+    "origem": "Downloads/O Jardim Secreto/Finalizadas (AulaNN - Parte N.mp4)",
+    "partes": {
+      "1-1": {
+        "vimeo": "1249500046",
+        "segundos": 87
+      },
+      "1-2": {
+        "vimeo": "1249500048",
+        "segundos": 76
+      },
+      "1-3": {
+        "vimeo": "1249500047",
+        "segundos": 79
+      },
+      "1-4": {
+        "vimeo": "1249500083",
+        "segundos": 53
+      },
+      "1-5": {
+        "vimeo": "1249500085",
+        "segundos": 45
+      },
+      "2-1": {
+        "vimeo": "1249500086",
+        "segundos": 67
+      },
+      "2-2": {
+        "vimeo": "1249500124",
+        "segundos": 69
+      },
+      "2-3": {
+        "vimeo": "1249500125",
+        "segundos": 79
+      },
+      "2-4": {
+        "vimeo": "1249500126",
+        "segundos": 56
+      },
+      "2-5": {
+        "vimeo": "1249500155",
+        "segundos": 25
+      }
+    },
+    "observacao": "A Parte 5 da Aula 1 travou no processamento do Vimeo (mais de 1 h); a versão travada foi descartada e o arquivo reenviado."
+  },
+  "baseDoZappy": "24/11/2026, sem navegador (scripts/cursos/base-do-zappy.ts atualizar): transcrições dos 10 vídeos e o texto do caderno (34.666 caracteres) na base; relatório sem pendências",
+  "adulto": {
+    "data": "2026-11-24",
+    "curso": "jornada-faisca-missao-adulto (ab60dccb-ee4f-5f2f-a5e9-f146a981fe77)",
+    "como": "scripts/cursos/publicar-curso.ts --operacao adulto --ambiente staging (copy-adult pelo operador publish-course.ts)",
+    "trabalho": "2173d338-6cf0-42f4-baf2-f245e763e3a3, concluído com 41 de 41 tarefas",
+    "conferido": "2 aulas publicadas com os 10 vídeos finais e as durações, 41 blocos liberados, PDF marcado como caderno do aluno para o Zappy",
+    "anterior": "o trabalho d1a62abf-a6f2-47b1-b273-3f7fdf1df151 (vídeos provisórios) tinha falhado na preparação das mídias"
+  },
+  "artes2d": {
+    "data": "2026-12-02",
+    "estado": "publicado-e-conferido-kids-e-adulto",
+    "oQue": "Regador e flores 2D novos: jogo incorporado, projetos inicial/final, exemplos, PDF e animação do módulo.",
+    "correcao": "Os oito objetivos de flor do manifesto leem flor.imageName. Projeto novo, projeto anterior, controle negativo e 3D aprovados no GitHub.",
+    "qualificacao": "https://github.com/informach/sistema-zero/actions/runs/46957455433",
+    "pdf": {
+      "bytes": 1905441,
+      "sha256": "22bd0dd7c22a1cdd1595c02e0fca63e99b7300d2a88a38e3575eef7dcb3dfd19",
+      "paginas": 26,
+      "bytesConferidosNoR2Privado": true
+    },
+    "trabalhos": {
+      "copiaAdulto": "88c99f71-6377-43b4-b6ed-2e81c23b4b1d"
+    },
+    "conferido": "Duas aulas, dez vídeos finais, 41 blocos, três artes idênticas nas seis cópias de cada aula 2D, oito critérios atuais, IDs de curso/aulas mantidos, programas e modelos 3D preservados; base do Zappy sem pendências.",
+    "videos": "A promoção reutiliza o operador oficial e guarda as cópias Vimeo próprias de produção; as durações e o conteúdo final existente são preservados.",
+    "pendente": "Regravar e reeditar os vídeos da Aula 1 com as artes novas (entrega editorial posterior)."
+  }
+}
