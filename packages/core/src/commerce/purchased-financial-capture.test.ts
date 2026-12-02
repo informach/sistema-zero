@@ -7,6 +7,7 @@ import {
 import {
   PurchasedFinancialCaptureConflictError,
   verifyPurchasedFinancialCapture,
+  verifyRecoverablePurchasedCapture,
 } from './purchased-financial-capture'
 import {
   type PurchasedOfferSnapshotV2,
@@ -424,4 +425,136 @@ test('the delivery transports only the strict original receipt/reference, withou
     { ...value, commercial: { ...value.commercial, couponCode: 'é'.repeat(40000) } },
   ])
     expect(FinancialPurchaseDeliverySchema.safeParse(invalid).success).toBe(false)
+})
+
+test('recovery prefers a proved paid initial capture without treating array position or an older date as initial authority', async () => {
+  const f = await fixture(true),
+    initial = f.facts.captures[0]!
+  f.facts.captures.unshift({
+    ...structuredClone(initial),
+    paymentId: crypto.randomUUID(),
+    providerPaymentId: 'earlier-cycle',
+    paidAt: '2026-11-29T12:00:00.000Z',
+  })
+  const checked = await verifyRecoverablePurchasedCapture(await f.observe(), f.input)
+  expect(checked.assessment).toMatchObject({
+    kind: 'PAID',
+    paymentId: f.paymentId,
+    paidAt: initial.paidAt,
+  })
+})
+
+test('recovery chooses a deterministic independent paid cycle when initial money is refunded', async () => {
+  const f = await fixture(true),
+    initial = f.facts.captures[0]!
+  initial.state = 'REFUNDED'
+  initial.refundedAt = f.now
+  const older = {
+    ...structuredClone(initial),
+    paymentId: '10000000-0000-4000-8000-000000000001',
+    providerPaymentId: 'older-paid',
+    state: 'PAID' as const,
+    refundedAt: null,
+    paidAt: '2026-11-29T12:00:00.000Z',
+  }
+  const tie = {
+    ...older,
+    paymentId: '20000000-0000-4000-8000-000000000002',
+    providerPaymentId: 'same-date-other',
+  }
+  f.facts.captures.push(
+    tie,
+    {
+      ...older,
+      paymentId: crypto.randomUUID(),
+      providerPaymentId: 'newer-paid',
+      paidAt: '2026-11-30T12:00:00.000Z',
+    },
+    older,
+  )
+  const checked = await verifyRecoverablePurchasedCapture(await f.observe(), f.input)
+  expect(checked.assessment).toMatchObject({
+    kind: 'PAID',
+    paymentId: older.paymentId,
+    paidAt: older.paidAt,
+    billingPeriod: older.billingPeriod,
+  })
+  expect(checked.observation.snapshot.facts.initialPaymentId).toBe(f.paymentId)
+  f.facts.captures.reverse()
+  expect((await verifyRecoverablePurchasedCapture(await f.observe(), f.input)).assessment).toEqual(
+    checked.assessment,
+  )
+})
+
+test('recovery cannot infer missing initial identity from an independently paid cycle', async () => {
+  const f = await fixture(true)
+  delete f.facts.initialPaymentId
+  expect((await verifyRecoverablePurchasedCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'INITIAL_CAPTURE_UNAVAILABLE',
+  })
+})
+
+test('recovery skips an unconfirmed independent cycle and preserves first-capture review if no money qualifies', async () => {
+  const f = await fixture(true),
+    initial = f.facts.captures[0]!
+  initial.state = 'REFUNDED'
+  initial.refundedAt = f.now
+  f.facts.captures.push({
+    ...structuredClone(initial),
+    paymentId: crypto.randomUUID(),
+    providerPaymentId: 'unconfirmed-cycle',
+    state: 'PAID',
+    refundedAt: null,
+    ledgerConfirmed: false,
+  })
+  expect((await verifyRecoverablePurchasedCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'CAPTURE_NOT_PAID',
+  })
+})
+
+test('a refunded one-time original never qualifies for recovery and unavailable is not an authoritative empty source', async () => {
+  const f = await fixture(),
+    capture = f.facts.captures[0]!
+  f.facts.status = 'REFUNDED'
+  capture.state = 'REFUNDED'
+  capture.refundedAt = f.now
+  expect(
+    (await verifyRecoverablePurchasedCapture(await f.observe(), f.input)).assessment.kind,
+  ).toBe('REVIEW')
+  f.facts.captures = []
+  f.facts.unavailable = 'SOURCE_BYTES_LIMIT'
+  expect((await verifyRecoverablePurchasedCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'SOURCE_UNAVAILABLE',
+  })
+})
+
+test('recoverable selection freezes authority and commercial terms before hashing yields', async () => {
+  const f = await fixture(),
+    observation = await f.observe(),
+    pending = verifyRecoverablePurchasedCapture(observation, f.input)
+  f.input.expectedConsumerId = 'body-changed'
+  f.input.initialPaymentId = crypto.randomUUID()
+  f.commercial.termsVersion = 'changed'
+  observation.snapshot.facts.captures[0]!.amountInCents = '1'
+  expect((await pending).assessment).toMatchObject({ kind: 'PAID', paymentId: f.paymentId })
+})
+
+test('recovery checks all 4096 owned captures once within the original proof budget', async () => {
+  const f = await fixture(true),
+    template = structuredClone(f.facts.captures[0]!)
+  f.facts.captures = Array.from({ length: 4096 }, (_, index) => ({
+    ...structuredClone(template),
+    paymentId: index === 2048 ? f.paymentId : crypto.randomUUID(),
+    providerPaymentId: `native-${index}`,
+  }))
+  const observation = await f.observe(),
+    at = Date.now()
+  const checked = await verifyRecoverablePurchasedCapture(observation, f.input)
+  const duration = Date.now() - at
+  expect(checked.assessment).toMatchObject({ kind: 'PAID', paymentId: f.paymentId })
+  expect(duration).toBeLessThan(5000)
+  console.info(`recoverable-capture: 4096 owned captures checked in ${duration}ms`)
 })

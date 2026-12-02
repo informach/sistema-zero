@@ -43,23 +43,20 @@ export class PurchasedFinancialCaptureConflictError extends Error {
  * source, consumer and initial capture from trusted stored/attested authority, never the response.
  * Call before Auth, observe again after Auth, and retain the original lease through Members commit.
  */
-export async function verifyPurchasedFinancialCapture(
-  value: unknown,
-  input: {
-    source: FinancialSourceReference['source']
-    expectedConsumerId: string
-    purchaseContractId: string
-    initialPaymentId: string
-    paymentId: string
-    commercial: PurchasedOfferSnapshotV2
-    clock: () => Date
-  },
-) {
+type PurchasedFinancialSourceAuthority = {
+  source: FinancialSourceReference['source']
+  expectedConsumerId: string
+  purchaseContractId: string
+  initialPaymentId: string
+  commercial: PurchasedOfferSnapshotV2
+  clock: () => Date
+}
+
+async function verifyOriginalSource(value: unknown, input: PurchasedFinancialSourceAuthority) {
   // Clone/validate every caller-owned authority input before the first hash yields.
   const source = FinancialSourceLookupRequestSchema.parse({ source: input.source }).source,
     purchaseContractId = IdentityUuidSchema.parse(input.purchaseContractId),
     initialPaymentId = IdentityUuidSchema.parse(input.initialPaymentId),
-    paymentId = IdentityUuidSchema.parse(input.paymentId),
     expectedConsumerId = input.expectedConsumerId,
     clock = input.clock,
     captured = FinancialSourceObservationSchema.parse(value),
@@ -67,7 +64,7 @@ export async function verifyPurchasedFinancialCapture(
   if (
     commercial?.version !== 2 ||
     (source.kind === 'subscription') !== (commercial.pricingMode === 'subscription') ||
-    (source.kind === 'payment' && (source.id !== paymentId || initialPaymentId !== paymentId))
+    (source.kind === 'payment' && source.id !== initialPaymentId)
   )
     throw new PurchasedFinancialCaptureConflictError()
   const hash = await purchasedOfferFingerprint(commercial)
@@ -84,9 +81,21 @@ export async function verifyPurchasedFinancialCapture(
     (facts.initialPaymentId !== undefined && facts.initialPaymentId !== initialPaymentId)
   )
     throw new PurchasedFinancialCaptureConflictError()
+  return { observation, commercial, initialPaymentId }
+}
+
+export async function verifyPurchasedFinancialCapture(
+  value: unknown,
+  input: PurchasedFinancialSourceAuthority & { paymentId: string },
+) {
+  const paymentId = IdentityUuidSchema.parse(input.paymentId)
+  const { observation, commercial, initialPaymentId } = await verifyOriginalSource(value, input)
+  const facts = observation.snapshot.facts
+  if (facts.source.kind === 'payment' && facts.source.id !== paymentId)
+    throw new PurchasedFinancialCaptureConflictError()
   const assessment = assessCapture(
     facts,
-    paymentId,
+    facts.captures.find((capture) => capture.paymentId === paymentId),
     initialPaymentId,
     commercial,
     observation.snapshot.capturedAt,
@@ -94,9 +103,55 @@ export async function verifyPurchasedFinancialCapture(
   return { observation, assessment }
 }
 
+/** Initial role is already proven by the immutable source. A later capture can
+ * independently fund first delivery, without being relabelled as the initial one.
+ * Verify/hash the bounded snapshot once; assess each capture in linear time. */
+export async function verifyRecoverablePurchasedCapture(
+  value: unknown,
+  input: PurchasedFinancialSourceAuthority,
+) {
+  const { observation, commercial, initialPaymentId } = await verifyOriginalSource(value, input)
+  const facts = observation.snapshot.facts
+  let selected: Extract<PurchasedFinancialCaptureAssessment, { kind: 'PAID' }> | undefined
+  let initialAssessment: PurchasedFinancialCaptureAssessment | undefined
+  for (const capture of facts.captures) {
+    const assessment = assessCapture(
+      facts,
+      capture,
+      initialPaymentId,
+      commercial,
+      observation.snapshot.capturedAt,
+    )
+    if (capture.paymentId === initialPaymentId) initialAssessment = assessment
+    if (assessment.kind !== 'PAID') continue
+    if (
+      !selected ||
+      assessment.paymentId === initialPaymentId ||
+      (selected.paymentId !== initialPaymentId &&
+        (Date.parse(assessment.paidAt) < Date.parse(selected.paidAt) ||
+          (Date.parse(assessment.paidAt) === Date.parse(selected.paidAt) &&
+            assessment.paymentId < selected.paymentId)))
+    )
+      selected = assessment
+  }
+  return {
+    observation,
+    assessment:
+      selected ??
+      initialAssessment ??
+      assessCapture(
+        facts,
+        undefined,
+        initialPaymentId,
+        commercial,
+        observation.snapshot.capturedAt,
+      ),
+  }
+}
+
 function assessCapture(
   facts: FinancialSourceFacts,
-  paymentId: string,
+  capture: FinancialSourceFacts['captures'][number] | undefined,
   initialPaymentId: string,
   commercial: PurchasedOfferSnapshotV2,
   capturedAt: string,
@@ -117,8 +172,8 @@ function assessCapture(
     ].every(Number.isSafeInteger)
   )
     return review('COMMERCIAL_AMOUNT_UNSAFE')
-  const capture = facts.captures.find((item) => item.paymentId === paymentId)
   if (!capture) return review('CAPTURE_MISSING')
+  const paymentId = capture.paymentId
   if (capture.state !== 'PAID') return review('CAPTURE_NOT_PAID')
   if (capture.providerPaymentId === null) return review('CAPTURE_IDENTITY_UNAVAILABLE')
   const amount =

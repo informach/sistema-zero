@@ -76,6 +76,7 @@ export type {
 export {
   PurchasedFinancialCaptureConflictError,
   verifyPurchasedFinancialCapture,
+  verifyRecoverablePurchasedCapture,
 } from './purchased-financial-capture'
 export type {
   PurchasedOfferSnapshot,

@@ -6,6 +6,7 @@ import {
   verifyPurchasedFinancialCapture,
 } from '@sistemazero/core/commerce'
 import {
+  FinancialAccountInactiveError,
   FinancialSourceConflictError,
   FinancialSourceUnavailableError,
 } from '../../domain/entitlement/financial-source.errors'
@@ -49,7 +50,7 @@ export class PrepareFinancialPurchaseService {
       throw new FinancialSourceUnavailableError()
     }
     // Account deletion/inactivity cannot be bypassed by a formerly valid paid notification.
-    if (!active) throw new FinancialSourceConflictError()
+    if (!active) throw new FinancialAccountInactiveError()
     let proof: Awaited<ReturnType<typeof verifyPurchasedFinancialCapture>>
     try {
       const response = await this.deps.authority.refresh(

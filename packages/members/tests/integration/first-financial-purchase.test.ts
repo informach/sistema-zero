@@ -23,10 +23,12 @@ import { DrizzleFinancialSourceJournal } from '../../../payments/src/infrastruct
 import { DrizzlePaymentRepository } from '../../../payments/src/infrastructure/persistence/drizzle/payment.repository'
 import { DrizzleSubscriptionRepository } from '../../../payments/src/infrastructure/persistence/drizzle/subscription.repository'
 import { migrate } from '../../../payments/tests/drizzle-migrator'
+import { DeliverRecoveredFinancialPurchaseService } from '../../src/application/grant-entitlement/deliver-recovered-financial-purchase.service'
 import { FinancialSourceNotificationWorker } from '../../src/application/grant-entitlement/financial-source-notification.worker'
 import { GrantEntitlementService } from '../../src/application/grant-entitlement/grant-entitlement.service'
 import { PrepareFinancialPurchaseService } from '../../src/application/grant-entitlement/prepare-financial-purchase.service'
 import { ReceiveFinancialPurchaseService } from '../../src/application/grant-entitlement/receive-financial-purchase.service'
+import { ReconcileFinancialSourceService } from '../../src/application/grant-entitlement/reconcile-financial-source.service'
 import { ReconcileFulfilledFinancialSourceService } from '../../src/application/grant-entitlement/reconcile-fulfilled-financial-source.service'
 import { ManageEntitlementService } from '../../src/application/manage-entitlement/manage-entitlement.service'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
@@ -337,6 +339,40 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
           context,
         )
       }
+      function processor(
+        connection = members,
+        overrides: Partial<
+          ConstructorParameters<typeof DeliverRecoveredFinancialPurchaseService>[0]
+        > = {},
+      ) {
+        return new ReconcileFinancialSourceService({
+          fulfilled: reconciler(connection),
+          firstDelivery: new DeliverRecoveredFinancialPurchaseService({
+            clock,
+            receiver: receiver(connection),
+            authority: {
+              async refresh(request, context) {
+                await connection.db.execute(sql`select 1`)
+                if (
+                  request.accountId !== grant.userId ||
+                  request.contractId !== grant.financialPurchase.contractId
+                )
+                  throw new Error('Recovered original is not this source owner')
+                return journal.resolveCurrent(request.reference, context.expectedConsumerId)
+              },
+            },
+            ...overrides,
+          }),
+        })
+      }
+      async function clearNotifications() {
+        // Delete only this fixture's scheduling rows in the verified disposable database.
+        await members.sql.begin(async (tx) => {
+          await tx`update members.financial_notification_sources set token=null,event_id=null,lease_until=null where source_kind=${source.kind} and source_id=${source.id}`
+          await tx`delete from members.financial_source_notifications where source_kind=${source.kind} and source_id=${source.id}`
+          await tx`delete from members.financial_notification_sources where source_kind=${source.kind} and source_id=${source.id}`
+        })
+      }
       return {
         grant,
         receiver,
@@ -349,6 +385,8 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         paidAt,
         normalize,
         reconciler,
+        processor,
+        clearNotifications,
         grantLegacy: () =>
           grantService(members).execute({
             ...grant,
@@ -366,6 +404,39 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
               : {}),
           }),
       }
+    }
+
+    async function addPaidCycle(f: Awaited<ReturnType<typeof fixture>>) {
+      const subscriptions = new DrizzleSubscriptionRepository(money.db),
+        payments = new DrizzlePaymentRepository(money.db),
+        parent = (await subscriptions.findById(f.source.id))!,
+        chargeId = `recovered-cycle-${crypto.randomUUID()}`,
+        child = buildCyclePayment({ subscription: parent, chargeId, status: 'PENDING' })
+      await payments.save(child)
+      const paidAt = new Date(),
+        period = {
+          startsAt: paidAt.toISOString(),
+          endsAt: addUtcCalendarMonths(paidAt, 1).toISOString(),
+        },
+        paid = (await payments.findById(child.id))!
+      paid.confirmSubscriptionChargePaid({
+        subscriptionId: parent.id,
+        provider: parent.provider,
+        providerPaymentId: chargeId,
+        amount: parent.amount,
+        paidAt,
+        access: { version: 1, kind: 'VERIFIED_PERIOD', period },
+      })
+      await payments.save(paid)
+      await subscriptions.recordPaidCycle({
+        subscriptionId: parent.id,
+        consumerId: parent.consumerId,
+        provider: parent.provider,
+        providerSubscriptionId: parent.providerSubscriptionId!,
+        chargeId,
+        paidAt,
+      })
+      return { paymentId: child.id, period, paidAt }
     }
 
     test('an original pending recovery performs no transaction or buyer lookup', async () => {
@@ -465,6 +536,7 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         ).toEqual(before.map((row) => row.toSnapshot()))
       } finally {
         await worker.stop()
+        await f.clearNotifications()
       }
     })
 
@@ -486,6 +558,217 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         expect(await f.counts()).toEqual(before)
       } finally {
         await worker.stop()
+        await f.clearNotifications()
+      }
+    })
+
+    test.each([
+      false,
+      true,
+    ])('a recovered paid notification completes first delivery in the real financial transaction, recurring: %s', async (recurring) => {
+      const f = await fixture(recurring),
+        queue = new DrizzleFinancialSourceNotificationQueue(members.db)
+      await queue.record(f.grant.financialPurchase.reference, f.context)
+      const worker = new FinancialSourceNotificationWorker(queue, f.processor())
+      try {
+        expect(await worker.runOnce()).toBe(1)
+        const rows = await new DrizzleEntitlementRepository(members.db).listByUserId(f.grant.userId)
+        expect(rows).toHaveLength(1)
+        const [notification] =
+          await members.sql`select state,outcome from members.financial_source_notifications where event_id=${f.grant.financialPurchase.reference.eventId}`
+        expect(notification).toMatchObject({ state: 'completed', outcome: 'applied' })
+        expect((await f.counts())?.contracts).toBe(1)
+        expect((await f.counts())?.heads).toBe(1)
+        const reader = new DrizzleEntitlementAccessReader(members.db, f.grant.userId)
+        expect(
+          (await reader.readMany([rows[0]!.id], new Date())).get(rows[0]!.id)?.resolution.status,
+        ).toBe('active')
+        expect(await queue.record(f.grant.financialPurchase.reference, f.context)).toEqual({
+          duplicate: true,
+        })
+        expect(await worker.runOnce()).toBe(0)
+        expect(
+          await new DrizzleEntitlementRepository(members.db).listByUserId(f.grant.userId),
+        ).toHaveLength(1)
+      } finally {
+        await worker.stop()
+        await f.clearNotifications()
+      }
+    })
+
+    test('a refund before recovered delivery cannot invoke the receiver or create a first grant', async () => {
+      const f = await fixture(),
+        before = await f.counts(),
+        payments = new DrizzlePaymentRepository(money.db),
+        paid = (await payments.findById(f.grant.paymentId))!
+      paid.refund({
+        providerRefundId: `before-delivery-${crypto.randomUUID()}`,
+        refundedAt: new Date(),
+      })
+      await payments.save(paid)
+      const processor = f.processor(members, {
+        receiver: {
+          async execute() {
+            throw new Error('A refunded original must not enter grant preparation')
+          },
+        },
+      })
+      expect(
+        await rejected(
+          processor.execute({ reference: f.grant.financialPurchase.reference }, f.context),
+        ),
+      ).toBeInstanceOf(FinancialSourceUnavailableError)
+      expect(await f.counts()).toEqual(before)
+    })
+
+    test('money is observed again after recovered preparation and an intervening refund rolls back first delivery', async () => {
+      const f = await fixture(),
+        before = await f.counts(),
+        payments = new DrizzlePaymentRepository(money.db)
+      let entered = 0
+      const processor = f.processor(members, {
+        receiver: {
+          async execute(grant, context) {
+            ++entered
+            const paid = (await payments.findById(f.grant.paymentId))!
+            paid.refund({
+              providerRefundId: `during-delivery-${crypto.randomUUID()}`,
+              refundedAt: new Date(),
+            })
+            await payments.save(paid)
+            return f.receiver(members).execute(grant, context)
+          },
+        },
+      })
+      expect(
+        await rejected(
+          processor.execute({ reference: f.grant.financialPurchase.reference }, f.context),
+        ),
+      ).toBeInstanceOf(FinancialSourceUnavailableError)
+      expect(entered).toBe(1)
+      expect(await f.counts()).toEqual(before)
+    })
+
+    test('two recovered first deliveries share one actual source and preserve the winning original', async () => {
+      const f = await fixture(),
+        request = { reference: f.grant.financialPurchase.reference }
+      const results = await Promise.all([
+        f.processor().execute(request, f.context),
+        f.processor(other).execute(request, f.context),
+      ])
+      expect(results.every((value) => ['applied', 'refreshed'].includes(value.status))).toBe(true)
+      expect((await f.counts())?.entitlements).toBe(1)
+      expect((await f.counts())?.contracts).toBe(1)
+      expect((await f.counts())?.heads).toBe(1)
+      const contract = await new DrizzlePurchaseContractRepository(members.db).find(
+        f.grant.userId,
+        f.source,
+      )
+      expect(contract?.purchasedAt.toISOString()).toBe(f.paidAt.toISOString())
+    })
+
+    test('an independently paid later cycle can deliver recovered access after the proved initial money was refunded', async () => {
+      const f = await fixture(true),
+        payments = new DrizzlePaymentRepository(money.db),
+        initial = (await payments.findById(f.grant.paymentId))!
+      initial.refund({
+        providerRefundId: `recovered-initial-${crypto.randomUUID()}`,
+        refundedAt: new Date(),
+      })
+      await payments.save(initial)
+      const later = await addPaidCycle(f)
+      expect(
+        await f.processor().execute({ reference: f.grant.financialPurchase.reference }, f.context),
+      ).toMatchObject({ status: 'applied' })
+      const contract = await new DrizzlePurchaseContractRepository(members.db).find(
+        f.grant.userId,
+        f.source,
+      )
+      expect(contract?.purchasedAt.toISOString()).toBe(later.paidAt.toISOString())
+      const [receipt] = await new DrizzleEntitlementRepository(members.db).listByUserId(
+        f.grant.userId,
+      )
+      expect(receipt?.toSnapshot().grantedAt.toISOString()).toBe(later.paidAt.toISOString())
+      expect(receipt?.subscriptionId).toBe(f.source.id)
+      const reader = new DrizzleEntitlementAccessReader(members.db, f.grant.userId)
+      expect(
+        (await reader.readMany([receipt!.id], new Date())).get(receipt!.id)?.resolution.status,
+      ).toBe('active')
+      const observation = await new DrizzleFinancialSourceJournal(money.db).resolveCurrent(
+        f.grant.financialPurchase.reference,
+        f.context.expectedConsumerId,
+      )
+      expect(observation.snapshot.facts.initialPaymentId).toBe(f.grant.paymentId)
+    })
+
+    test('a concurrent webhook winning with another paid cycle is reread without replacing its purchasedAt', async () => {
+      const f = await fixture(true),
+        later = await addPaidCycle(f),
+        paidWebhook = structuredClone(f.grant)
+      paidWebhook.paymentId = later.paymentId
+      paidWebhook.paidAt = later.paidAt.toISOString()
+      paidWebhook.subscription!.billingPeriod = later.period
+      const processor = f.processor(members, {
+        receiver: {
+          async execute(grant, context) {
+            // The recovered path selected the proved initial capture before this real webhook won.
+            expect((grant as typeof f.grant).paymentId).toBe(f.grant.paymentId)
+            await f.receiver(other).execute(paidWebhook, context)
+            return f.receiver(members).execute(grant, context)
+          },
+        },
+      })
+      expect(
+        await processor.execute({ reference: f.grant.financialPurchase.reference }, f.context),
+      ).toMatchObject({ status: 'refreshed' })
+      const contract = await new DrizzlePurchaseContractRepository(members.db).find(
+        f.grant.userId,
+        f.source,
+      )
+      expect(contract?.purchasedAt.toISOString()).toBe(later.paidAt.toISOString())
+      expect((await f.counts())?.contracts).toBe(1)
+      expect((await f.counts())?.entitlements).toBe(1)
+      expect((await f.counts())?.heads).toBe(1)
+    })
+
+    test('failure after recovered normalization rolls back its grant and the durable worker can retry', async () => {
+      const f = await fixture(),
+        queue = new DrizzleFinancialSourceNotificationQueue(members.db),
+        before = await f.counts(),
+        actual = new DrizzleFinancialSourceUnitOfWork(members.db, f.clock)
+      const broken: FinancialSourceUnitOfWork = {
+        run(input, work) {
+          return actual.run(input, async (scope) => {
+            await work(scope)
+            throw new Error('Injected recovered grant failure')
+          })
+        },
+      }
+      await queue.record(f.grant.financialPurchase.reference, f.context)
+      const first = new FinancialSourceNotificationWorker(
+        queue,
+        f.processor(members, { receiver: f.receiver(members, broken) }),
+      )
+      const second = new FinancialSourceNotificationWorker(
+        new DrizzleFinancialSourceNotificationQueue(other.db),
+        f.processor(other),
+      )
+      try {
+        expect(await first.runOnce()).toBe(1)
+        expect(await f.counts()).toEqual(before)
+        const [pending] =
+          await members.sql`select state,attempts from members.financial_source_notifications where event_id=${f.grant.financialPurchase.reference.eventId}`
+        expect(pending).toMatchObject({ state: 'pending', attempts: 1 })
+        await members.sql`update members.financial_source_notifications set next_attempt_at=updated_at where event_id=${f.grant.financialPurchase.reference.eventId}`
+        expect(await second.runOnce()).toBe(1)
+        expect((await f.counts())?.entitlements).toBe(1)
+        const [completed] =
+          await members.sql`select state,attempts from members.financial_source_notifications where event_id=${f.grant.financialPurchase.reference.eventId}`
+        expect(completed).toMatchObject({ state: 'completed', attempts: 2 })
+      } finally {
+        await first.stop()
+        await second.stop()
+        await f.clearNotifications()
       }
     })
 
