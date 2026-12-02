@@ -1,5 +1,26 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — P1-14 (frente Claude Code ex-P1-09): reserva antes de editar.**
+Base staging 63ab8d7da. Arquivos próprios, todos novos: Core support-routing;
+Members domain/application/infrastructure support-routing, rotas e composição
+próprias e testes; Gateway support-routing-routes.ts; Helpdesk casos protegidos
+(expansão de tickets e ticket_access_exclusions na 0021 pelo CLI, relato protegido
+da criança, filtro admin/superadmin, IA desligada e aviso neutro); helpdesk-app;
+Hub (dono do espaço na fila e consent-state social_publication só nos espaços SZ);
+telas de ajuda do Kids, member-shell e Admin; template helpdesk-reply-protegido no
+seed, sem rodar. Ganchos mínimos em compartilhados: Members schema.ts (tabelas
+help_* e agregado), composition-root/server (1–2 linhas), error-handler (HELP_*),
+learning.service.ts (só extrair helpOrigin público do help(), sem mudar regra),
+gateway.config.ts (1 linha), kids-access-policy.ts (estudante: relato protegido
+liberado; section-help negado, pois a ajuda da criança passa a /members/help-requests),
+core/package.json e workflows ci/SQL/UI. Consome sem editar o núcleo de recados
+(studentPostByContext e leituras) e o Auth (guardian-authorization communicate,
+learner-storage, institution-links/check, consent-state). Migration Members: a
+próxima livre depois da 0207 reservada, gerada só após a 0207 publicada. Sem tocar
+P1-02/03/05/09/10. Dependências abertas registradas, sem simular: preferência
+principal e lista S2S de vínculos (Auth), destino institucional (F2), P1-11,
+oficina oficial (P1-15/16) e lista S2S de responsáveis.
+
 **02/12 — reservas atuais: P1-02 recados nativos e 0207 para ponte de direitos legados.**
 A coordenação assume o núcleo de identidade/persistência dos recados da P1-02:
 TeacherThreads (assinaturas com contexto nativo, sem alterar regras comerciais
