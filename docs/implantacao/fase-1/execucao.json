@@ -168,6 +168,23 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "a7_consents_canonical_details_cutover_runbook_prepared",
+          "commits": ["9f4631364", "1f9f31c65", "40e15806a", "a9e2fe538", "8e750f2a9", "d80286414"],
+          "guides": [
+            "docs/implantacao/fase-1/roteiro-backfill-familias-staging.md",
+            "docs/implantacao/fase-1/reconciliacao-journal-members.md",
+            "docs/implantacao/fase-1/cadastro-parental.md",
+            "docs/implantacao/fase-1/consentimentos.md",
+            "docs/implantacao/fase-1/afericao-etaria.md"
+          ],
+          "gatewayConfig": "3pass/0fail/150asserts",
+          "memberShellDetailsRoute": "8pass/0fail/62asserts",
+          "kidsConsentsAndEditor": "11pass/0fail/43asserts",
+          "membersJournalPreflight": "5pass/0fail/14asserts plus local PostgreSQL16 empty/main-177 runs (exit0/exit2)",
+          "qualification": "pending_new_sha_types_browser_ci_rollout",
+          "scope": "Consentimentos e cadastro canônico montados no Auth/Gateway/Kids; roteiro do backfill e preflight do journal para a coordenação executar. Regularização etária de perfis antigos sem produtor parental (pendência). Sem migration nova, sem staging, sem aceite da P1-02."
+        },
+        {
           "kind": "adult_removal_admin_recovery_prepared",
           "guide": "docs/implantacao/fase-1/recuperacao-remocao-admin.md",
           "review": ".compozy/tasks/fase1-familias/reviews-047/issue_001.md",
