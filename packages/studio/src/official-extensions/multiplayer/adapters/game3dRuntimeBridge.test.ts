@@ -24,6 +24,7 @@ import {
   createGame3dRuntimeBridge,
   type Game3dReplicaAppearance,
   type Game3dRuntimeHost,
+  REPLICA_PART_LIMIT,
 } from './game3dRuntimeBridge'
 
 const RULES = game3dRules('competitive-action')
@@ -37,6 +38,8 @@ interface Setup {
   window: Game3dWindow
   bridge: Game3dRuntimeHost
   rejected: string[]
+  /** Erros dos assinantes da ponte (o `reportError`). */
+  reported: unknown[]
 }
 
 function setup(
@@ -49,6 +52,7 @@ function setup(
 ): Setup {
   const window = options.window ?? createGame3dWindow(MODELS, IMAGES)
   const rejected: string[] = []
+  const reported: unknown[] = []
   const bridge = createGame3dRuntimeBridge({
     api: window.api,
     events: window.events,
@@ -63,9 +67,11 @@ function setup(
       return ok
     },
     ...(options.camera ? { camera: options.camera } : {}),
+    hud: window.hud,
+    reportError: (error) => reported.push(error),
   })
   window.run(options.wrap === false ? undefined : bridge.projectFactory)
-  return { window, bridge, rejected }
+  return { window, bridge, rejected, reported }
 }
 
 function view(
@@ -265,6 +271,10 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     const meshA = modelMesh(rootA)
     const meshB = modelMesh(rootB)
     expect(meshA !== null && meshB !== null).toBe(true)
+    // O GLB chega com a cor aprovada da definição (pedida enquanto o cubo de reserva aparecia).
+    expect(`#${(meshB!.material as THREE.MeshStandardMaterial).color.getHexString()}`).toBe(
+      GAME_3D_APPEARANCE[KIND.coin]!.color,
+    )
     // O parse é um só (cache do runtime): a geometria do arquivo é compartilhada.
     expect(meshA!.geometry === meshB!.geometry).toBe(true)
     expect(meshA!.material === meshB!.material).toBe(false)
@@ -308,6 +318,10 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     const part = root.children[0] as THREE.Mesh
     await window.releaseModels()
     expect(part.userData.sz.modelLoaded).toBe(false)
+    // O cubo de reserva nasce cinza no motor: a ponte o pinta com a cor aprovada da moeda.
+    expect(`#${(part.material as THREE.MeshStandardMaterial).color.getHexString()}`).toBe(
+      GAME_3D_APPEARANCE[KIND.coin]!.color,
+    )
     // A moeda tem raio 0,4: o cubo de reserva tem 0,8 de lado, centrado na entidade.
     const box = new THREE.Box3().setFromObject(part)
     expect(box.max.x - box.min.x).toBeCloseTo(0.8, 6)
@@ -412,21 +426,64 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     expect(project.window.scene()!.camera.position.toArray()).toEqual(before)
   })
 
-  test('efeitos: placar no HUD (volta depois do recomeço) e tremor só no respawn do próprio herói', async () => {
+  test('câmera: herói que deixa de ser do jogador ou sai devolve o enquadramento do projeto', () => {
+    const { window, bridge } = setup()
+    const scene = window.scene()!
+    const original = {
+      position: scene.camera.position.toArray(),
+      quaternion: scene.camera.quaternion.toArray(),
+    }
+    const own = bridge.createReplica(
+      view(1, KIND.hero, [0, 0.75, 0], { owned: true, ownerSlot: 1 }),
+    )
+    // Um segundo herói do mesmo jogador não disputa a câmera (sem pular de um para outro).
+    const second = bridge.createReplica(
+      view(5, KIND.hero, [6, 0.75, 0], { owned: true, ownerSlot: 1 }),
+    )
+    window.frame()
+    expect(scene.camera.position.toArray()).toEqual([0, 4.75, 7])
+    bridge.applyReplica(second, view(5, KIND.hero, [6, 0.75, 1], { owned: true, ownerSlot: 1 }))
+    window.frame()
+    expect(scene.camera.position.toArray()).toEqual([0, 4.75, 7])
+    // O herói passou para outro jogador: a câmera volta ao projeto e não o segue mais.
+    bridge.applyReplica(own, view(1, KIND.hero, [5, 0.75, 7], { ownerSlot: 2 }))
+    window.frame()
+    expect(scene.camera.position.toArray()).toEqual(original.position)
+    expect(scene.camera.quaternion.toArray()).toEqual(original.quaternion)
+    bridge.removeReplica(second)
+    // Herói próprio que sai da cena também devolve.
+    const back = bridge.createReplica(
+      view(6, KIND.hero, [2, 0.75, 0], { owned: true, ownerSlot: 1 }),
+    )
+    window.frame()
+    expect(scene.camera.position.toArray()).toEqual([2, 4.75, 7])
+    bridge.removeReplica(back)
+    window.frame()
+    expect(scene.camera.position.toArray()).toEqual(original.position)
+  })
+
+  test('efeitos: placar na camada do anfitrião (não no HUD da criança) e tremor só no próprio respawn', async () => {
     const { window, bridge } = setup()
     bridge.createReplica(view(1, KIND.hero, [0, 1, 0], { owned: true, ownerSlot: 1 }))
     bridge.createReplica(view(2, KIND.hero, [2, 1, 0], { ownerSlot: 2 }))
     const effect = (kind: string, entityId: number | null, value: unknown = null) =>
       ({ effectId: `${kind}-${entityId}`, kind, entityId, recipient: null, value }) as never
+    // O HUD do jogo é da criança; o placar da partida não escreve nele.
+    window.api.hudText('top-left', 'Vidas: 3')
     bridge.presentEffect(effect('score', null, 2))
-    expect(window.hudTexts()).toEqual(['Pontos: 2'])
+    expect(window.hostHud()).toBe('Pontos: 2')
+    expect(window.hudTexts()).toEqual(['Vidas: 3'])
     bridge.presentEffect(effect('teleport', 2))
     expect(window.shakes()).toBe(0)
     bridge.presentEffect(effect('teleport', 1))
     expect(window.shakes()).toBe(1)
+    // O recomeço do jogo é do motor; a partida continua e o placar dela fica.
     bridge.restart()
     await settle()
-    expect(window.hudTexts()).toEqual(['Pontos: 2'])
+    expect(window.hostHud()).toBe('Pontos: 2')
+    expect(window.hudTexts()).toEqual([])
+    bridge.clear()
+    expect(window.hostHud()).toBe('')
   })
 
   test('restart pela prévia: cena nova, handles velhos recusados, réplicas recriadas uma vez', async () => {
@@ -453,6 +510,94 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     expect(window.warnings).toEqual([])
   })
 
+  test('troca de cena percebida dentro de uma chamada: avisa, recusa a chamada e não duplica', async () => {
+    const { window, bridge } = setup({ wrap: false })
+    const events: string[] = []
+    bridge.createReplica(view(1, KIND.hero, [0, 1, 0]))
+    bridge.createReplica(view(2, KIND.hero, [2, 1, 0]))
+    // O adaptador recria tudo no aviso de recomeço (o comportamento natural).
+    bridge.subscribeLifecycle((event) => {
+      events.push(event)
+      if (event === 'restart') {
+        bridge.createReplica(view(1, KIND.hero, [0, 1, 0]))
+        bridge.createReplica(view(2, KIND.hero, [2, 1, 0]))
+      }
+    })
+    window.api.restart()
+    await settle()
+    // A consulta não troca de cena nem avisa: só diz que nada vale na cena nova.
+    expect(bridge.findBoundEntity(1) === null).toBe(true)
+    expect(events).toEqual([])
+    // A chamada que percebe a troca avisa e é recusada como da execução anterior.
+    expect(errorCode(() => bridge.createReplica(view(1, KIND.hero, [0, 1, 0])))).toBe(
+      'STALE_HANDLE',
+    )
+    expect(events).toEqual(['restart'])
+    expect(window.scene()!._models).toHaveLength(2)
+    expect(bridge.findBoundEntity(1) === null).toBe(false)
+  })
+
+  test('erro de um assinante não para os outros nem vira erro do "Ao iniciar" da criança', async () => {
+    const { window, bridge, reported } = setup()
+    const events: string[] = []
+    bridge.subscribeLifecycle(() => {
+      throw new Error('falha do adaptador')
+    })
+    bridge.subscribeLifecycle((event) => events.push(event))
+    bridge.subscribeInput(() => {
+      throw new Error('falha na entrada')
+    })
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    bridge.restart()
+    await settle()
+    window.key('ArrowLeft', 'keydown')
+    expect(events).toEqual(['restart'])
+    expect(inputs).toHaveLength(1)
+    expect(reported.map(String)).toEqual(['Error: falha do adaptador', 'Error: falha na entrada'])
+    expect(window.warnings.some((text) => text.includes('Ao iniciar'))).toBe(false)
+  })
+
+  test('as réplicas não tomam o espaço nem os cliques do jogo da criança', async () => {
+    const { window, bridge } = setup()
+    const scene = window.scene()!
+    let created = 0
+    let refused = ''
+    for (let id = 1000; id < 1300 && !refused; id++) {
+      try {
+        bridge.createReplica(view(id, KIND.platform, [0, -50, 0]))
+        created++
+      } catch (error) {
+        refused = codeOf(error)
+      }
+    }
+    // Plataforma = raiz + uma peça: cem réplicas cabem nas duzentas peças da ponte.
+    expect(created).toBe(REPLICA_PART_LIMIT / 2)
+    expect(refused).toBe('PRESENTATION_INVALID')
+    // O jogo ainda cria os próprios objetos, sem o aviso de limite.
+    for (let index = 0; index < 90; index++)
+      expect(window.api.createBox(scene, { size: 1, color: '#000000' }) === null).toBe(false)
+    expect(window.warnings).toEqual([])
+    // A limpeza devolve o espaço das réplicas.
+    bridge.clear()
+    // Nenhuma peça de réplica (nem o GLB que chega dentro dela) responde ao clique do projeto.
+    const coin = bridge.createReplica(view(20, KIND.coin, [0, 1, 0]))
+    await window.releaseModels()
+    bridge.applyReplica(coin, view(20, KIND.coin, [0, 1, 0]))
+    const root = lastRoot(window)
+    let meshes = 0
+    root.traverse((node) => {
+      if (node !== root && (node as THREE.Mesh).isMesh) {
+        meshes++
+        const hits: THREE.Intersection[] = []
+        node.raycast(new THREE.Raycaster(), hits)
+        expect(hits).toHaveLength(0)
+        expect(node.raycast === THREE.Mesh.prototype.raycast).toBe(false)
+      }
+    })
+    expect(meshes).toBeGreaterThan(1)
+  })
+
   test('recomeço pedido pelo próprio projeto, com e sem a fábrica embrulhada', async () => {
     for (const wrap of [true, false]) {
       const { window, bridge } = setup({ wrap })
@@ -474,7 +619,7 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     }
   })
 
-  test('a fábrica da criança que lança erro não deixa a ponte presa à cena descartada', async () => {
+  test('a fábrica da criança que lança erro DEPOIS de entregar a cena: a ponte segue na cena nova', async () => {
     const window = createGame3dWindow(MODELS, IMAGES)
     let runs = 0
     const solo = window.soloFactory
@@ -493,6 +638,54 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     expect(events).toEqual(['restart'])
     bridge.createReplica(view(1, KIND.hero, [0, 1, 0]))
     expect(lastRoot(window).parent === window.scene()!.scene).toBe(true)
+  })
+
+  test('a fábrica que lança erro ANTES de entregar a cena: avisa o recomeço e não usa a cena morta', async () => {
+    const window = createGame3dWindow(MODELS, IMAGES)
+    let runs = 0
+    let failing = true
+    const broken = () => {
+      runs++
+      if (runs > 1 && failing) {
+        // Cria a cena e falha antes da última linha (a que entrega a cena ao anfitrião).
+        window.api.createScene('palco')
+        throw new Error('erro no Ao iniciar')
+      }
+      window.soloFactory()
+    }
+    const { bridge } = setup({ window, wrap: false })
+    window.api.runProject(bridge.projectFactory(broken))
+    const events: string[] = []
+    bridge.subscribeLifecycle((event) => events.push(event))
+    const old = bridge.createReplica(view(1, KIND.hero, [0, 1, 0]))
+    const dead = window.scene()!
+    bridge.restart()
+    await settle()
+    expect(events).toEqual(['restart'])
+    // O anfitrião ainda devolve a cena descartada: nada é criado nela.
+    expect(window.scene() === dead && dead._disposed).toBe(true)
+    expect(errorCode(() => bridge.createReplica(view(1, KIND.hero, [0, 1, 0])))).toBe('DETACHED')
+    expect(errorCode(() => bridge.applyReplica(old, view(1, KIND.hero, [0, 1, 0])))).toBe(
+      'DETACHED',
+    )
+    expect(dead._models ?? []).toHaveLength(0)
+    // O próximo recomeço dá certo: a ponte volta a apresentar, sem aviso a mais.
+    failing = false
+    bridge.restart()
+    await settle()
+    expect(events).toEqual(['restart'])
+    bridge.createReplica(view(1, KIND.hero, [0, 1, 0]))
+    expect(lastRoot(window).parent === window.scene()!.scene).toBe(true)
+  })
+
+  test('descarte depois de um recomeço do projeto sem a fábrica embrulhada não lança', async () => {
+    const { window, bridge } = setup({ wrap: false })
+    bridge.createReplica(view(1, KIND.hero, [0, 1, 0], { owned: true, ownerSlot: 1 }))
+    window.api.restart()
+    await settle()
+    expect(() => bridge.dispose()).not.toThrow()
+    expect(window.scene()!._models ?? []).toHaveLength(0)
+    expect(window.warnings).toEqual([])
   })
 
   test('clear e dispose: réplicas saem, listeners voltam aos do jogo e a ponte descartada recusa', () => {
@@ -527,7 +720,7 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
   test('o jogo individual roda igual com e sem a ponte, inclusive no recomeço', async () => {
     const solo = createGame3dWindow(MODELS, IMAGES)
     solo.run()
-    const { window } = setup()
+    const { window, bridge } = setup()
     const picture = (target: Game3dWindow) => {
       const scene = target.scene()!
       return {
@@ -550,6 +743,36 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
       window.frame()
     }
     expect(picture(window)).toEqual(picture(solo))
+    expect(window.warnings).toEqual(solo.warnings)
+
+    // Uma partida inteira e o descarte: nada da ponte fica no jogo individual.
+    bridge.createReplica(view(1, KIND.hero, [3, 0.75, -2], { owned: true, ownerSlot: 1 }))
+    bridge.createReplica(view(50, KIND.platform, [0, 1.5, 6]))
+    bridge.presentEffect({
+      effectId: 'pontos',
+      kind: 'score',
+      entityId: null,
+      recipient: null,
+      value: 5,
+    } as never)
+    for (let frame = 0; frame < 5; frame++) {
+      solo.frame()
+      window.frame()
+    }
+    expect(window.scene()!.camera.position.toArray()).not.toEqual(
+      solo.scene()!.camera.position.toArray(),
+    )
+    bridge.dispose()
+    for (let frame = 0; frame < 5; frame++) {
+      solo.frame()
+      window.frame()
+    }
+    expect(picture(window)).toEqual(picture(solo))
+    expect(window.scene()!.camera.quaternion.toArray()).toEqual(
+      solo.scene()!.camera.quaternion.toArray(),
+    )
+    expect(window.hudTexts()).toEqual(solo.hudTexts())
+    expect(window.hostHud()).toBe('')
     expect(window.warnings).toEqual(solo.warnings)
   })
 })

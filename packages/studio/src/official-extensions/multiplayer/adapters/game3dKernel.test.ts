@@ -245,7 +245,7 @@ describe('ponte do Jogo 3D com o kernel qualificado e a sala local', () => {
         const scores = match.effects(slot).filter((effect) => effect.kind === 'score')
         expect(scores).toHaveLength(1)
         match.seat(slot).bridge.presentEffect(scores[0]!)
-        expect(match.seat(slot).window.hudTexts()).toEqual(['Pontos: 1'])
+        expect(match.seat(slot).window.hostHud()).toBe('Pontos: 1')
       }
 
       // Enter na janela 3 devolve uma moeda: outra geração no kernel, outra réplica na tela.
@@ -464,7 +464,7 @@ describe('ponte do Jogo 3D com o kernel qualificado e a sala local', () => {
           for (const slot of SLOTS) {
             const effect = match.effects(slot).find((item) => item.effectId === turn!.effectId)!
             match.seat(slot).bridge.presentEffect(effect)
-            expect(match.seat(slot).window.hudTexts()).toEqual(['Vez do Jogador 2'])
+            expect(match.seat(slot).window.hostHud()).toBe('Vez do Jogador 2')
           }
         }
       } finally {

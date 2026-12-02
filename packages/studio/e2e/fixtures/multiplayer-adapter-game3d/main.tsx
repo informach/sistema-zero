@@ -40,7 +40,6 @@ const SAMPLE_COIN = 21
 
 interface FrameWindow extends Game3dWindow {
   readonly iframe: HTMLIFrameElement
-  dispose(): void
 }
 
 async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<FrameWindow> {
@@ -64,8 +63,11 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
   doc.write(
     '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Jogo 3D</title>' +
       `<script type="importmap">${JSON.stringify(imports)}</script></head>` +
-      '<body style="margin:0;background:#0b1020;overflow:hidden">' +
+      '<body style="margin:0;background:#0b1020;overflow:hidden;position:relative">' +
       '<canvas id="palco" width="480" height="270" style="display:block;width:100%;height:100%"></canvas>' +
+      // A camada do Multiplayer é do anfitrião (o placar da partida), separada do HUD do jogo.
+      '<div data-mp-hud role="status" style="position:absolute;right:8px;bottom:8px;' +
+      'padding:2px 8px;border-radius:8px;background:#0f172a;color:#fff;font:bold 14px sans-serif"></div>' +
       '</body></html>',
   )
   doc.close()
@@ -132,11 +134,11 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
         (element) => element.textContent ?? '',
       ),
     shakes: () => shakes,
-    dispose() {
-      try {
-        api.disposeAll()
-      } catch {}
+    hud: (text) => {
+      const layer = doc.querySelector('[data-mp-hud]')
+      if (layer) layer.textContent = text
     },
+    hostHud: () => doc.querySelector('[data-mp-hud]')?.textContent ?? '',
   }
 }
 
@@ -311,10 +313,10 @@ function Fixture() {
       },
     })
 
-  /** Encerra a sala, descarta o WebGL de cada tela e tira os iframes. */
+  /** Encerra a sala (que descarta o WebGL de cada tela) e tira os iframes. */
   const closeRoom = async (match: Game3dRoom) => {
     await match.close()
-    for (const frame of frames.current.splice(0)) frame.dispose()
+    frames.current.length = 0
     for (const slot of SLOTS) hosts.current[slot]?.replaceChildren()
   }
 

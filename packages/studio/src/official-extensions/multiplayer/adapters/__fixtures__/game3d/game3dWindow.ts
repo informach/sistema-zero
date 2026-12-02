@@ -37,6 +37,7 @@ export interface Game3dTestApi extends Game3dBridgeApi {
   disposeAll(): void
   keyDown(code: string): boolean
   setTexture(object: RealThree.Object3D, name: string, repeat?: number): void
+  hudText(corner: string, value: string): void
   createScene(canvasId: string): RuntimeScene
 }
 
@@ -81,8 +82,12 @@ export interface Game3dWindow {
   releaseModels(): Promise<void>
   /** Quantos modelos esperam no portão. */
   heldModels(): number
-  /** Textos do HUD desta janela, na ordem do documento. */
+  /** Textos do HUD DO JOGO (o `hudText` da criança) nesta janela. */
   hudTexts(): string[]
+  /** A camada de texto do Multiplayer do anfitrião nesta janela (o `hud` da ponte). */
+  readonly hud: (text: string) => void
+  /** O texto atual da camada do anfitrião. */
+  hostHud(): string
   /** Quantos tremores de câmera o runtime recebeu. */
   shakes(): number
 }
@@ -104,7 +109,9 @@ export function createGame3dWindow(
   let time = 1000
   let shakes = 0
   const document = globalThis.document.implementation.createHTMLDocument('Jogo 3D')
-  document.body.innerHTML = '<canvas id="palco" width="480" height="270"></canvas>'
+  document.body.innerHTML =
+    '<canvas id="palco" width="480" height="270"></canvas><div data-mp-hud role="status"></div>'
+  const hostLayer = document.querySelector('[data-mp-hud]')!
 
   const add = (name: string, listener: Listener) => {
     const group = listeners.get(name) ?? []
@@ -221,5 +228,9 @@ export function createGame3dWindow(
         (element) => element.textContent ?? '',
       ),
     shakes: () => shakes,
+    hud: (text) => {
+      hostLayer.textContent = text
+    },
+    hostHud: () => hostLayer.textContent ?? '',
   }
 }

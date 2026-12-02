@@ -8,13 +8,19 @@
  * Fronteiras do runtime que esta ponte respeita:
  * - o runtime não tem acessor público da cena atual: o anfitrião entrega `world()`;
  * - `restart` descarta TODAS as cenas e roda a fábrica do projeto de novo, numa cena nova: nada do
- *   que a ponte criou sobrevive. O anfitrião passa a fábrica por `host.projectFactory(fn)`; ao fim
- *   de cada execução a ponte adota a cena nova, invalida os handles e avisa `restart` (o mesmo vale
- *   para o "recomeçar" pedido pelo próprio projeto). Sem o embrulho, a troca de cena é percebida na
- *   chamada seguinte;
+ *   que a ponte criou sobrevive. O anfitrião passa a fábrica por `host.projectFactory(fn)`; cada
+ *   execução da fábrica depois da primeira é um recomeço (da prévia ou do "recomeçar" do próprio
+ *   projeto): a ponte solta a cena anterior, invalida os handles e avisa `restart` FORA de qualquer
+ *   chamada do adaptador. Sem o embrulho, a troca de cena é percebida na chamada seguinte, que avisa
+ *   `restart` e é recusada com `STALE_HANDLE` (o aviso é a única via de recriar as réplicas);
  * - os recursos são do runtime: geometria primitiva compartilhada com contagem de usos, material
  *   próprio por peça, textura e GLB em cache do documento. Remover uma réplica é `remove(world,
  *   obj)`, que só descarta o que era dela; a ponte não descarta recurso por conta própria;
+ * - as réplicas não ocupam o espaço do jogo: no máximo `REPLICA_PART_LIMIT` peças por cena (o
+ *   motor aceita 300 objetos e não diferencia quem os criou), nenhuma é clicável pelo projeto e o
+ *   placar do Multiplayer vai para a camada do anfitrião (`hud`), não para o HUD da criança;
+ * - a câmera que acompanha o próprio herói volta ao enquadramento do projeto quando o herói deixa
+ *   de ser do jogador, sai da cena, na limpeza e no descarte;
  * - quaternion e escala por eixo não têm bloco: a ponte escreve no `Object3D` que o motor devolveu;
  * - não há pausa pública: `stop()` solta as teclas da partida e avisa o adaptador;
  * - o modelo GLB é só aparência: o tamanho vem dos colliders das regras e, enquanto o arquivo não
@@ -39,6 +45,8 @@ import { type Game3dReplicaShape, game3dModelSize, game3dReplicaShapes } from '.
 /** Uma cena do motor (o `world` de `createScene`); a ponte só a repassa à API. */
 export interface Game3dWorld {
   readonly scene: object
+  /** A câmera ativa (o motor troca o objeto quando muda de modo: lida na hora). */
+  readonly camera: Object3D
 }
 
 /** O recorte da API pública do runtime que a ponte usa. */
@@ -59,8 +67,8 @@ export interface Game3dBridgeApi {
   remove(world: Game3dWorld, object: Object3D): void
   cameraMode(world: Game3dWorld, mode: string, object: Object3D): void
   cameraDistance(world: Game3dWorld, distance: number, height: number): void
+  setCameraPosition(world: Game3dWorld, x: number, y: number, z: number): void
   animate(world: Game3dWorld, callback: (dt: number) => void): void
-  hudText(corner: string, value: string): void
   cameraShake(strength: number, seconds: number): void
   restart(): void
 }
@@ -105,11 +113,18 @@ export interface Game3dBridgeOptions {
   readonly approvedAsset: (kind: 'model3d' | 'image', name: string) => boolean
   /** `follow-own` (padrão): a câmera acompanha o próprio herói; `project`: fica com o projeto. */
   readonly camera?: 'follow-own' | 'project'
+  /** A camada de texto do Multiplayer do anfitrião (placar, vez, fim); `''` apaga. */
+  readonly hud: (text: string) => void
+  /**
+   * Erro de um assinante da ponte (o adaptador). Não pode parar os outros assinantes nem virar
+   * "erro no Ao iniciar" da criança. Padrão: relançado fora da pilha da chamada.
+   */
+  readonly reportError?: (error: unknown) => void
 }
 
 /** O lado do anfitrião: a prévia passa a fábrica do projeto, para, reinicia ou descarta. */
 export interface Game3dRuntimeHost extends Game3dRuntimeBridge {
-  /** Embrulha a fábrica do projeto (`runProject`): ao fim de cada execução a ponte adota a cena. */
+  /** Embrulha a fábrica do projeto (`runProject`): cada execução depois da primeira é recomeço. */
   projectFactory(factory: () => void): () => void
   /** A prévia pede o recomeço: o runtime recomeça fora do quadro e a ponte avisa `restart`. */
   restart(): void
@@ -119,7 +134,7 @@ export interface Game3dRuntimeHost extends Game3dRuntimeBridge {
   resume(): void
   /** Remove todas as réplicas e invalida os handles (troca de sala ou de adaptador). */
   clear(): void
-  /** Descarte final: réplicas, listeners e assinaturas. Idempotente. */
+  /** Descarte final: réplicas, câmera, placar, listeners e assinaturas. Idempotente. */
   dispose(): void
 }
 
@@ -130,6 +145,8 @@ interface Replica {
   readonly root: Object3D
   readonly parts: readonly Object3D[]
   readonly kind: number
+  /** Peças contadas no limite da cena (a raiz e as peças). */
+  readonly cost: number
   color: string
   hidden: boolean
   owned: boolean
@@ -151,11 +168,17 @@ const BUTTON_KEYS: readonly string[] = ['Enter', 'KeyE']
 /** Distância e altura da câmera que acompanha o próprio herói, em blocos. */
 const FOLLOW_DISTANCE = 7
 const FOLLOW_HEIGHT = 4
-const HUD_CORNER = 'top-left'
+/**
+ * Peças de réplica por cena (raízes e peças). O motor aceita 300 objetos e 300 modelos por cena:
+ * sobram pelo menos 100 de cada para o jogo da criança.
+ */
+export const REPLICA_PART_LIMIT = 200
 
 const clamp = (value: number) => Math.max(-1, Math.min(1, value))
 /** Sem `-0` na entrada: o kernel e as comparações tratam o zero como um só. */
 const plain = (value: number) => (value === 0 ? 0 : value)
+/** O mesmo silêncio que o motor dá ao cubo de reserva: o raio do clique passa direto. */
+function noRaycast() {}
 
 export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dRuntimeHost {
   const { api, events, descriptor, controls } = options
@@ -163,13 +186,29 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     throw new PresentationError('ENGINE_MISMATCH', 'A ponte do Jogo 3D só apresenta regras 3D.')
   const shapes = game3dReplicaShapes(options.rules)
   const followMode = options.camera ?? 'follow-own'
+  const report =
+    options.reportError ??
+    ((error: unknown) => {
+      setTimeout(() => {
+        throw error
+      }, 0)
+    })
   let generation = 1
   let nextLocalId = 1
   let disposed = false
   let stopped = false
   let world: Game3dWorld | null = null
-  let cameraTarget: Replica | null = null
-  let hud = ''
+  /** A cena que um recomeço descartou (o anfitrião pode ainda devolvê-la). */
+  let deadWorld: Game3dWorld | null = null
+  let factoryRuns = 0
+  /** Peças das réplicas na cena atual. */
+  let cost = 0
+  /** O herói que a câmera acompanha e o enquadramento do projeto antes disso. */
+  let camera: {
+    target: Replica
+    position: [number, number, number]
+    quaternion: [number, number, number, number]
+  } | null = null
   const replicas = new Map<number, Replica>()
   const byEntity = new Map<number, number>()
   const inputListeners = new Set<(input: PlayerInput) => void>()
@@ -182,15 +221,26 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     if (disposed) throw new PresentationError('DETACHED', 'A ponte do Jogo 3D já foi descartada.')
   }
 
+  /** Um assinante que lança erro não impede os outros (o erro vai para `reportError`). */
+  function notify<T>(listeners: Iterable<(value: T) => void>, value: T) {
+    for (const listener of [...listeners]) {
+      try {
+        listener(value)
+      } catch (error) {
+        report(error)
+      }
+    }
+  }
+
   function emitLifecycle(event: RuntimeLifecycleEvent) {
-    for (const listener of [...lifecycleListeners]) listener(event)
+    notify(lifecycleListeners, event)
   }
 
   function emitInput(action: string, values: readonly number[]) {
     seq++
     // O tick é carimbado pelo adaptador em `collectInput`; aqui só a ordem local importa.
     const input: PlayerInput = { seq, tick: 0, action, values }
-    for (const listener of [...inputListeners]) listener(input)
+    notify(inputListeners, input)
   }
 
   function direction(): { x: number; y: number } {
@@ -252,37 +302,89 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     emitMovement(false)
   }
 
+  /**
+   * Devolve a câmera ao enquadramento do projeto (o de antes de a ponte acompanhar o herói). Numa
+   * cena que o motor já descartou não há o que devolver: o recomeço refaz a câmera do projeto.
+   */
+  function releaseCamera() {
+    const current = camera
+    camera = null
+    if (!current || current.target.world !== world) return
+    const scene = current.target.world
+    const [x, y, z] = current.position
+    api.setCameraPosition(scene, x, y, z)
+    const [qx, qy, qz, qw] = current.quaternion
+    scene.camera.quaternion.set(qx, qy, qz, qw)
+  }
+
+  function follow(replica: Replica) {
+    if (camera) return
+    const view = replica.world.camera
+    camera = {
+      target: replica,
+      position: [view.position.x, view.position.y, view.position.z],
+      quaternion: [view.quaternion.x, view.quaternion.y, view.quaternion.z, view.quaternion.w],
+    }
+    api.cameraDistance(replica.world, FOLLOW_DISTANCE, FOLLOW_HEIGHT)
+    api.cameraMode(replica.world, 'longe', replica.root)
+  }
+
   /** Remove uma réplica pela API do motor; numa cena já descartada não sobra o que liberar. */
   function removeFromWorld(replica: Replica) {
-    if (cameraTarget === replica) cameraTarget = null
+    if (camera?.target === replica) releaseCamera()
+    if (replica.world === world) cost -= replica.cost
     api.remove(replica.world, replica.root)
   }
 
   function dropAll() {
+    if (camera) releaseCamera()
     for (const replica of replicas.values()) removeFromWorld(replica)
     replicas.clear()
     byEntity.clear()
-    cameraTarget = null
     generation++
   }
 
-  /** Uma cena nova do projeto: as réplicas da anterior morrem e o adaptador recria. */
-  function adopt(next: Game3dWorld) {
+  /** Troca a cena da ponte; devolve se havia uma anterior (as réplicas dela morreram). */
+  function switchTo(next: Game3dWorld | null): boolean {
     const previous = world
+    if (previous) {
+      // A cena anterior foi descartada pelo motor: a câmera dela não volta.
+      camera = null
+      dropAll()
+    }
     world = next
+    cost = 0
     // Sem laço de animação a cena não redesenha; o callback vazio é descartado com a cena.
-    api.animate(next, () => {})
-    if (hud) api.hudText(HUD_CORNER, hud)
-    if (previous === null) return
-    dropAll()
-    emitLifecycle('restart')
+    if (next) api.animate(next, () => {})
+    return previous !== null
   }
 
+  /**
+   * A cena em que esta chamada trabalha. Se o projeto trocou de cena sem passar pela fábrica
+   * embrulhada, a troca é percebida aqui: a ponte avisa `restart` e recusa ESTA chamada (feita
+   * para a execução anterior); o adaptador recria pelo aviso.
+   */
   function currentWorld(): Game3dWorld {
     const next = options.world()
-    if (!next) throw new PresentationError('DETACHED', 'O projeto ainda não criou a cena 3D.')
-    if (next !== world) adopt(next)
+    if (!next || next === deadWorld)
+      throw new PresentationError('DETACHED', 'O projeto ainda não criou a cena 3D.')
+    if (next === world) return next
+    if (switchTo(next)) {
+      emitLifecycle('restart')
+      throw new PresentationError(
+        'STALE_HANDLE',
+        'O jogo recomeçou numa cena nova: o aviso de recomeço já foi dado.',
+      )
+    }
     return next
+  }
+
+  /** As peças da réplica (e o GLB que chegar dentro delas) ficam fora dos cliques do projeto. */
+  function quiet(replica: Replica) {
+    for (const part of replica.parts)
+      part.traverse((node) => {
+        if (node.raycast !== noRaycast) node.raycast = noRaycast
+      })
   }
 
   function partColor(replica: Replica, color: string) {
@@ -307,23 +409,22 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
       replica.hidden = hidden
       api.setVisible(replica.root, hidden ? 'hide' : 'show')
     }
-    if (
-      followMode === 'follow-own' &&
-      appearance.followCamera &&
-      replica.owned &&
-      cameraTarget !== replica
-    ) {
-      cameraTarget = replica
-      api.cameraDistance(replica.world, FOLLOW_DISTANCE, FOLLOW_HEIGHT)
-      api.cameraMode(replica.world, 'longe', replica.root)
-    }
+    quiet(replica)
+    if (camera?.target === replica && !replica.owned) releaseCamera()
+    // Um só herói acompanhado por janela: o primeiro que for do jogador.
+    else if (followMode === 'follow-own' && appearance.followCamera && replica.owned)
+      follow(replica)
   }
+
+  const usesModelOf = (appearance: Game3dReplicaAppearance) =>
+    Boolean(appearance.model && options.approvedAsset('model3d', appearance.model))
 
   function buildParts(
     scene: Game3dWorld,
     root: Object3D,
     shape: Game3dReplicaShape,
     appearance: Game3dReplicaAppearance,
+    usesModel: boolean,
   ): Object3D[] {
     const made: Object3D[] = []
     const attach = (part: Object3D | null) => {
@@ -336,7 +437,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
       made.push(part)
       return part
     }
-    if (appearance.model && options.approvedAsset('model3d', appearance.model)) {
+    if (usesModel && appearance.model) {
       // O modelo encaixa pela maior medida da forma das regras, centrado nela.
       const part = attach(api.createModelFile(scene, appearance.model, game3dModelSize(shape)))
       part.position.set(shape.center[0], shape.center[1], shape.center[2])
@@ -390,7 +491,8 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     engineId: 'game-3d',
     findBoundEntity(entityId) {
       alive()
-      currentWorld()
+      // Consulta sem efeito: numa cena que a ponte ainda não adotou, nenhuma réplica vale.
+      if (options.world() !== world) return null
       const localId = byEntity.get(entityId)
       return localId === undefined ? null : (replicas.get(localId)?.handle ?? null)
     },
@@ -408,6 +510,13 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
       const shape = shapes[kind]
       if (!appearance || !shape)
         throw new PresentationError('PRESENTATION_INVALID', 'Definição sem aparência aprovada.')
+      const usesModel = usesModelOf(appearance)
+      const price = 1 + (usesModel ? 1 : shape.parts.length)
+      if (cost + price > REPLICA_PART_LIMIT)
+        throw new PresentationError(
+          'PRESENTATION_INVALID',
+          `As réplicas chegaram ao limite de ${REPLICA_PART_LIMIT} peças nesta cena.`,
+        )
       const root = api.createModel(scene)
       if (!root)
         throw new PresentationError(
@@ -416,7 +525,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
         )
       let parts: Object3D[]
       try {
-        parts = buildParts(scene, root, shape, appearance)
+        parts = buildParts(scene, root, shape, appearance, usesModel)
       } catch (error) {
         api.remove(scene, root)
         throw error
@@ -433,12 +542,16 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
         root,
         parts,
         kind,
-        color: appearance.color,
+        cost: price,
+        // Vazio: o primeiro `place` pinta todas as peças, inclusive o cubo de reserva do modelo
+        // (que nasce cinza) e o GLB quando chegar (o motor lembra a cor pedida).
+        color: '',
         hidden: false,
         owned: false,
       }
       replicas.set(handle.localId, replica)
       byEntity.set(view.entityId, handle.localId)
+      cost += price
       place(replica, view)
       return handle
     },
@@ -458,12 +571,13 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     presentEffect(effect: ConfirmedEffect) {
       alive()
       currentWorld()
+      let text: string | null = null
       switch (effect.kind) {
         case 'score':
-          hud = `Pontos: ${typeof effect.value === 'number' ? effect.value : 0}`
+          text = `Pontos: ${typeof effect.value === 'number' ? effect.value : 0}`
           break
         case 'objective':
-          hud = `Moedas: ${typeof effect.value === 'number' ? effect.value : 0}`
+          text = `Moedas: ${typeof effect.value === 'number' ? effect.value : 0}`
           break
         case 'turn':
           if (
@@ -471,10 +585,10 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
             typeof effect.value === 'object' &&
             effect.value.kind === 'player-ref'
           )
-            hud = `Vez do Jogador ${effect.value.slot}`
+            text = `Vez do Jogador ${effect.value.slot}`
           break
         case 'result':
-          hud = 'Fim da partida'
+          text = 'Fim da partida'
           break
         case 'teleport': {
           // Respawn do próprio herói: um tremor de câmera local por efeito recebido.
@@ -487,7 +601,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
           // Nascer, sumir e dono chegam pelas réplicas.
           return
       }
-      api.hudText(HUD_CORNER, hud)
+      if (text !== null) options.hud(text)
     },
     subscribeInput(listener) {
       alive()
@@ -497,7 +611,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
       const { x, y } = direction()
       if (controls.movement && values && (x !== 0 || y !== 0)) {
         seq++
-        listener({ seq, tick: 0, action: controls.movement.action, values })
+        notify([listener], { seq, tick: 0, action: controls.movement.action, values })
       }
       return () => {
         inputListeners.delete(listener)
@@ -512,13 +626,22 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     },
     projectFactory(factory) {
       return () => {
+        const rerun = factoryRuns++ > 0
         try {
           factory()
         } finally {
-          // A fábrica roda no começo e a cada recomeço (da prévia ou do próprio projeto), numa
-          // cena nova; um erro da criança não pode deixar a ponte presa à cena descartada.
-          const next = disposed ? null : options.world()
-          if (next && next !== world) adopt(next)
+          // Um erro da criança não pode deixar a ponte presa à cena descartada.
+          if (!disposed) {
+            const next = options.world()
+            if (rerun) {
+              // O motor descarta TODAS as cenas antes de rodar a fábrica de novo: a anterior
+              // morreu mesmo que o anfitrião ainda a devolva (a fábrica falhou antes de entregar
+              // a nova, por exemplo).
+              const previous = world
+              if (previous) deadWorld = previous
+              if (switchTo(next && next !== previous ? next : null)) emitLifecycle('restart')
+            } else if (next && next !== world) switchTo(next)
+          }
         }
       }
     },
@@ -540,17 +663,14 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     clear() {
       alive()
       dropAll()
-      hud = ''
+      options.hud('')
     },
     dispose() {
       if (disposed) return
       emitLifecycle('dispose')
       disposed = true
-      for (const replica of replicas.values()) removeFromWorld(replica)
-      replicas.clear()
-      byEntity.clear()
-      generation++
-      cameraTarget = null
+      dropAll()
+      options.hud('')
       events.removeEventListener('keydown', onKeyDown)
       events.removeEventListener('keyup', onKeyUp)
       events.removeEventListener('blur', releaseAll)

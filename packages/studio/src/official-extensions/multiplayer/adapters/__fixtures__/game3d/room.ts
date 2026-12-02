@@ -108,6 +108,7 @@ export async function openGame3dRoom(options: {
       descriptor: GAME_3D_PRESENTATION,
       controls,
       approvedAsset: (kind, name) => kind === 'model3d' && name in GAME_3D_MODELS,
+      hud: window.hud,
       ...(options.camera ? { camera: options.camera } : {}),
     })
     window.run(bridge.projectFactory)
@@ -170,7 +171,11 @@ export async function openGame3dRoom(options: {
     },
     async close() {
       await room.dispose()
-      for (const seat of seats.values()) seat.bridge.dispose()
+      for (const seat of seats.values()) {
+        seat.bridge.dispose()
+        // Como a página fechando: o runtime de cada janela libera cenas, caches e listeners.
+        seat.window.api.disposeAll()
+      }
     },
   }
   return match
