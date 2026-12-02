@@ -40,6 +40,8 @@ test('game-2d confirma a moeda uma vez nos três modos', async () => {
 
 ## MP-35 · Jogo 2D Avançado
 
+**Estado:** parte local entregue em 02/12/2026 numa branch própria, sem integração: ponte (`adapters/game2dAdvancedRuntimeBridge.ts`, só pela API pública de `SZGameKit`, sem alterar o runtime nem gerar fontes portáteis), `createGame2dAdvancedAdapter` e o mapeamento da física de `campaignPhysics.ts` para o kernel (pulo medido 2,498 contra 2,526 tiles da campanha), com testes diretos (plataforma móvel, salto, coleta concorrente, colisão, respawn, cem ciclos) e Chromium. Não concluída: ligação ao runner comum da MP-33, compilação dos blocos de campanha, servidor/ponte/SDK (MP-18/21/22), Pro/export e homologação. Ver [relatório](../../../qa/multiplayer/MP-35.md).
+
 **Arquivos:** criar `multiplayer/adapters/game2dAdvanced.ts`, `game2dAdvanced.test.ts`; modificar `official-extensions/game-2d-advanced/{runtime,runtimeContract,campaignPhysics}.ts` e módulos relevantes em `runtime/` identificados por export público; atualizar inventário de fontes portáteis pelo gerador.
 
 **Interface:** `createGame2dAdvancedAdapter(runtime:Game2dAdvancedRuntimeBridge):Adapter`. Constantes compartilhadas de campanha têm uma fonte canônica, a mesma já usada pelo motor, explicitamente mapeada para os parâmetros do kernel na compilação.
