@@ -1,5 +1,22 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — conferência operacional somente leitura após9376b8f14.**
+Evidência: evidencias/2026-12-02-conferencia-comercial.json. SSH com RRreadonly,
+statement_timeout8s e lock_timeout2s, sem API Efí/mutação/PII. Members0203 confere
+hash/carimbo e tabelas de bolsas. Messaging f1e tem os quatro templates ativos,
+email/v0/variáveis corretas: o db:deploy já executou templates:seed automaticamente.
+Logo o cadastro na staging deixa de ser pendência; nenhuma bolsa ou mensagem
+criada (programas/concessões/avisos/mensagens=0). Produção não foi alterada.
+Payments staging vazio;0033 confere,0034/35 e colunas ainda ausentes. Runtimef1e
+não é a fonte9376. Inventário de produção apenas totais: dois contratos Efí em
+curso, zero identidade de origem/pricing/recibo cruzável pelo leitor novo.
+Não inferir primeiraID de menor charge/datas/contador. Qualificar evidência
+original desses dois antes do corte, preservando contratos/direitos existentes.
+Nenhum pedido legado system:first-charge-* nas duas bases. P1-05 continua aberta.
+9376 passou sete SQL46889007250; três tipos46889007109 verdes, interfaces ainda
+em execução na consulta. CI geral46889007134 já está executando, sem falhas
+registradas na consulta; isso não é aprovação. P1-02 permanece externa.
+
 **02/12 — credencial comercial: fonte revisada e par staging criado sem deploy.**
 RED0/2→Members3/30, Gateway130/778, probe3bancos3/65 exit0; revisão independente
 sem achados. DI e duas rotas usam somente MEMBERS_COMMERCE_DELIVERY_TOKEN;

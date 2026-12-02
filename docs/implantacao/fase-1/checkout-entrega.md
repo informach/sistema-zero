@@ -181,6 +181,17 @@ de configuração próprio, mas não estão nesse percurso.
 
 ## Dependências pendentes
 
+Inventário somente de leitura02/12: staging não tem assinaturas;0033 foi
+conferida por hash/carimbo.0034/0035 e suas colunas ainda ausentes, coerente com
+runtimef1e anterior às correções de calendário. Produção executava8e24c452 e
+tem dois contratos Efí em curso: nenhum traz identidade de origem persistida,
+identidade promocional ou recibo de criação atualmente cruzável pelo novo leitor.
+Esses totais são candidatos de migração, sem provar ausência de documentação
+externa. Recuperar/qualificar a evidência original antes do corte; não escolher
+a menor cobrança, usar paidAt/contador, inventar aceite ou criar fonte financeira
+para contornar a falta. Nenhum contrato, cobrança ou acesso foi alterado.
+Fatos sem dados pessoais: `evidencias/2026-12-02-conferencia-comercial.json`.
+
 | Dep. | Dono | Para quê | Até lá |
 |---|---|---|---|
 | D5 | P1-02 | Família de quem compra, com `manage_billing` | 503 `P1-02`. |

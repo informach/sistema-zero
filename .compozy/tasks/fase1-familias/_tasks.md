@@ -1,5 +1,10 @@
 # Implementação da fase 1
 
+02/12:9376 fonte publicada; sete SQL verdes, tipos interfaces/CIgeral pendentes.
+Banco staging confirma0203 e quatro templates ativos de bolsa, zero envios/
+concessões. Produção readonly: dois contratos sem origem recuperável pelo novo
+leitor, qualificação pendente antes do corte. P1-05/P1-09 em andamento, P1-02 externa.
+
 02/12: credencial exclusiva comercial revisada na fonte; Members3/30, Gateway
 130/778 e probe3/65 verdes. Par staging criado sem deploy; runtime aindaf1e,
 novo SHA/gates/convergência pendentes.050 quatro tipos/sete SQL verdes, CIgeral

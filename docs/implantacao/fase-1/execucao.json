@@ -1550,6 +1550,18 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_readonly_financial_runtime_inventory",
+          "evidence": "docs/implantacao/fase-1/evidencias/2026-12-02-conferencia-comercial.json",
+          "publishedSource": "9376b8f14bfd0d6e30a2cf2e5db7ee16335bbe3b",
+          "sqlRun": 46889007250,
+          "sqlResult": "all_seven_services_passed",
+          "typesRun": 46889007109,
+          "typesResult": "financial_identity_learning_passed_interfaces_still_running_at_observation",
+          "fullCiRun": 46889007134,
+          "fullCiResult": "in_progress_no_failure_at_observation_not_approved",
+          "scope": "Readonly staging metadata confirms f1e runtime, Payments0033 matched,0034/35 columns absent and zero subscriptions. Production readonly at8e24c452 has two ongoing EFI subscriptions, zero persisted origin/pricing identity/joinable creation receipt. Candidate counts only, no inferred backfill, provider call, contract/rights/money change. Qualify original evidence before production cut. No historical first-setup cancellation in either base. P1-05 remains in_progress."
+        },
+        {
           "kind": "coordinator_commercial_delivery_credential",
           "plan": "docs/superpowers/plans/2026-12-02-credencial-entrega-comercial-p1-05.md",
           "membersHttpEnvComposition": { "passed": 3, "failed": 0, "assertions": 30 },
@@ -1765,6 +1777,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "scholarship_readonly_schema_and_templates_qualification",
+          "evidence": "docs/implantacao/fase-1/evidencias/2026-12-02-conferencia-comercial.json",
+          "qualifiedCommit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
+          "migration": "0203_medical_goliath_hash_and_clock_matched",
+          "templates": "all_four_present_active_email_v0_expected_variables_after_automatic_db_deploy_seed",
+          "stagingCounts": { "programs": 0, "awards": 0, "notices": 0, "messages": 0 },
+          "scope": "RRreadonly metadata/counts only, no private notes/recipients read. Template provisioning no longer pending in staging: automatic deployment seed confirmed, no coordinator seed or real email/grant. Production templates not qualified or changed. P1-02/P1-03/P1-10 integrated acceptance and access cutover remain pending; P1-09 stays in_progress."
+        },
+        {
           "kind": "scholarship_full_ci_and_runtime_source_qualification",
           "qualifiedCommit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
           "fullCiRun": 46866229637,
@@ -1774,7 +1795,7 @@
             "admin": "70457d0c-d793-43b9-b4b8-c88ccf442124",
             "messaging": "39a48c2b-5bb2-47f0-ae60-8818566e3647"
           },
-          "scope": "Readonly Railway confirms SUCCESS at qualified SHA containing review051/e906 corrections. No template seed, real scholarship, message, P1-03 cutover or integrated P1-02/P1-03/P1-10 acceptance. Keep 503 standard dependency semantics; institutional courtesy separate and unchanged for phase2. P1-09 remains in_progress."
+          "scope": "Readonly Railway confirms SUCCESS at qualified SHA containing review051/e906 corrections. Template provisioning subsequently confirmed by readonly database check: automatic deploy seed. No coordinator seed, real scholarship/message, P1-03 cutover or integrated P1-02/P1-03/P1-10 acceptance. Keep 503 standard dependency semantics; institutional courtesy separate and unchanged for phase2. P1-09 remains in_progress."
         },
         {
           "kind": "scholarship_global_ci_test_remediation",

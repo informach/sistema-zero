@@ -1,5 +1,14 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 —9376b8f14 publicado, conferência de banco e inventário registrados.**
+Sete SQL46889007250 verdes, três tipos46889007109 verdes/interfaces em execução;
+CI geral46889007134 executando, sem aceite presumido. Readonly confirma0203,
+quatro templates de bolsa ativos pelo seed automático do deploy e zero concessões/
+mensagens. P1-09 mantém integração/corte pendentes. Payments staging sem contratos,
+0034/35 ausentes no bináriof1e; produção tem dois contratos sem origem recuperável
+pelo leitor novo: qualificação antes do corte, sem backfill estimado ou mudança
+de acesso/dinheiro. P1-02 externa. Evidência2026-12-02-conferencia-comercial.json.
+
 **02/12 — entrega comercial com credencial exclusiva revisada na fonte.**
 Members3/30, Gateway130/778 e probe3DB3/65 exit0; revisão limpa, sem DDL.
 Novo token criado só staging/skipDeploys, manifesto apenas staging. Convergência
