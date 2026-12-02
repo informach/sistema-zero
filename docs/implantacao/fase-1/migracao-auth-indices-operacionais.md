@@ -23,6 +23,10 @@ continua na migration. Nenhum SQL/snapshot/journal gerado foi editado à mão;
 
 Os originais publicados, incluindo snapshots e journal, foram preservados byte
 a byte em [arquivo de auditoria](evidencias/p1-02/auth-0049-0050-original/).
+Os snapshots e o journal arquivados usam sufixo `.json.raw`: são evidências
+brutas, sem reformatação automática. Os bytes e os cinco hashes são conferidos
+por `migration-archive.test.ts`. Não houve exceção de formatação no código ativo
+ou dispensa de CI; os SQL originais também mantêm os hashes da linhagem recusada.
 Hashes SQL SHA-256:
 
 | Artefato original | SHA-256 |

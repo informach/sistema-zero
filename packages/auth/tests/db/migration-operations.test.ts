@@ -160,7 +160,7 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
           entries: z.array(z.object({ idx: z.number() }).passthrough()),
         })
         .passthrough()
-        .parse(JSON.parse(await readFile(join(originalFolder, '_journal.json'), 'utf8')))
+        .parse(JSON.parse(await readFile(join(originalFolder, '_journal.json.raw'), 'utf8')))
       // Owned disposable fixture only; no repository migration/journal is edited.
       await writeFile(
         join(prefix, 'meta/_journal.json'),
@@ -281,7 +281,7 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
     try {
       await cp(migrationsFolder, historical, { recursive: true })
       await rm(join(historical, '0049_family_requests_and_removal_schedule.sql'))
-      await cp(join(originalFolder, '_journal.json'), join(historical, 'meta/_journal.json'))
+      await cp(join(originalFolder, '_journal.json.raw'), join(historical, 'meta/_journal.json'))
       for (const entry of SUPERSEDED_AUTH_MIGRATIONS) {
         const filename = `${entry.tag}.sql`
         const original = await readFile(join(originalFolder, filename))
