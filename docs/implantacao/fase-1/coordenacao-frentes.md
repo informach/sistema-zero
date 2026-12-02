@@ -331,6 +331,18 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
     de uma criança, remover A pelo Admin e conferir: criança e estudo com B, família em
     `recovery_pending`, recibos nas três tabelas e o login de A apagado; (4) apagar os dados de
     teste conforme a regra de limpeza de QA do Admin.
+  - **Correção urgente (A7, antes do deploy da `staging` atual):** o roteador do Elysia monta a
+    árvore no primeiro pedido e falha quando o mesmo trecho tem nomes de parâmetro diferentes no
+    MESMO método. As rotas de admissão da A3 (`/auth/profiles/:profileId/admission`, GET e POST)
+    conviviam com `/auth/profiles/:id/...`: com o Auth da `staging` composto, TODO pedido falharia
+    na montagem. As rotas passaram a usar `:id` (as URLs não mudam; o Gateway não muda). O teste
+    `tests/unit/route-param-names.test.ts` varre os caminhos e falha nessa divergência (RED com a
+    versão anterior, GREEN agora). Nada disso foi implantado: os serviços seguem em `d560c24`.
+  - A7, Auth: `parentConsentsRoutes` (`GET /auth/profiles/:id/consents/review`, `POST
+    /auth/profiles/:id/consents`) e `parentProfileDetailsRoutes` (`GET|PATCH
+    /auth/parents/profiles/:id/details`) montados no bloco da família, com DI real
+    (`ParentProfileDetailsService` sobre `DrizzleProfileAdministrationRepository`). O teste HTTP do
+    painel da remoção V2 ganhou o serviço de recuperação que a coordenação passou a exigir.
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

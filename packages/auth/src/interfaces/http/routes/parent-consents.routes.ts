@@ -42,7 +42,7 @@ export function parentConsentsRoutes(deps: {
   }
   return new Elysia()
     .get(
-      '/auth/profiles/:profileId/consents/review',
+      '/auth/profiles/:id/consents/review',
       async ({ params, query, headers, set }) => {
         set.headers['cache-control'] = 'private, no-store'
         const parent = actor(headers)
@@ -50,7 +50,7 @@ export function parentConsentsRoutes(deps: {
         if ((query.contextKind === 'platform') !== (query.contextId === undefined))
           throw new ValidationError('Selecione a aplicação correta da autorização.')
         const selection = ConsentSelectionSchema.parse({
-          profileId: params.profileId,
+          profileId: params.id,
           purpose: query.purpose,
           context:
             query.contextKind === 'platform'
@@ -62,7 +62,7 @@ export function parentConsentsRoutes(deps: {
         return deps.service.review(parent, selection)
       },
       {
-        params: t.Object({ profileId: id }),
+        params: t.Object({ id }),
         query: t.Object(
           {
             purpose,
@@ -74,18 +74,18 @@ export function parentConsentsRoutes(deps: {
       },
     )
     .post(
-      '/auth/profiles/:profileId/consents',
+      '/auth/profiles/:id/consents',
       async ({ params, body, headers, set }) => {
         set.headers['cache-control'] = 'private, no-store'
         const result = await deps.service.record(actor(headers), {
           ...body,
-          profileId: params.profileId,
+          profileId: params.id,
         })
         set.status = 201
         return result
       },
       {
-        params: t.Object({ profileId: id }),
+        params: t.Object({ id }),
         body: z.strictObject({
           requestId: commandFields.requestId,
           purpose: commandFields.purpose,

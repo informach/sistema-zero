@@ -31,7 +31,7 @@ export function familyProfilesRoutes(deps: {
       internalToken: deps.internalToken,
     })
   const familyParams = z.strictObject({ familyId: IdentityUuidSchema })
-  const profileParams = z.strictObject({ profileId: IdentityUuidSchema })
+  const profileParams = z.strictObject({ id: IdentityUuidSchema })
   return new Elysia()
     .use(familyProfileRequestRoutes(deps))
     .get(
@@ -66,22 +66,22 @@ export function familyProfilesRoutes(deps: {
       },
     )
     .get(
-      '/auth/profiles/:profileId/admission',
+      '/auth/profiles/:id/admission',
       async ({ headers, params, set }) => {
         set.headers['cache-control'] = 'private, no-store'
         const { actor } = await parentSession(headers)
-        return deps.creation.view(actor, params.profileId)
+        return deps.creation.view(actor, params.id)
       },
       { params: profileParams },
     )
     .post(
-      '/auth/profiles/:profileId/admission/changes',
+      '/auth/profiles/:id/admission/changes',
       async ({ headers, params, body, set }) => {
         set.headers['cache-control'] = 'private, no-store'
         const { actor } = await parentSession(headers)
         const result = await deps.creation.change(
           actor,
-          FamilyAdmissionChangeCommandSchema.parse({ ...body, profileId: params.profileId }),
+          FamilyAdmissionChangeCommandSchema.parse({ ...body, profileId: params.id }),
         )
         set.status = 202
         return result

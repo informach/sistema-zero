@@ -22,6 +22,7 @@ import { GetOwnProfileService } from './application/get-me/get-own-profile.servi
 import { GuardianService } from './application/guardians/guardian.service'
 import { GuardianInvitationService } from './application/guardians/guardian-invitation.service'
 import { GuardianshipPolicyService } from './application/guardians/guardianship-policy.service'
+import { ParentProfileDetailsService } from './application/guardians/parent-profile-details.service'
 import { ChangeImpersonationModeService } from './application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from './application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from './application/impersonation/exchange-impersonation-token.service'
@@ -127,6 +128,7 @@ import { DrizzleLegacyFamilyBridgeRepository } from './infrastructure/persistenc
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzlePasswordResetTokenRepository } from './infrastructure/persistence/drizzle/password-reset-token.repository'
 import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/profile.repository'
+import { DrizzleProfileAdministrationRepository } from './infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleProfileAdmissionRepository } from './infrastructure/persistence/drizzle/profile-admission.repository'
 import { DrizzleProfileAdultNoticeRepository } from './infrastructure/persistence/drizzle/profile-adult-notice.repository'
 import { DrizzleProfileCohortRepository } from './infrastructure/persistence/drizzle/profile-cohort.repository'
@@ -575,6 +577,9 @@ export async function createApplication(env: Env): Promise<Application> {
         () => new Date(),
         () => crypto.randomUUID(),
       ),
+    ),
+    parentProfileDetails: new ParentProfileDetailsService(
+      new DrizzleProfileAdministrationRepository(db, () => crypto.randomUUID()),
     ),
     consents: new ConsentService(
       new DrizzleConsentRepository(
