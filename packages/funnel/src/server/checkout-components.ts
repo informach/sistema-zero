@@ -9,6 +9,7 @@ import {
 } from '@sistemazero/core/commerce/family-order'
 import type { PurchasedOfferComponent } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
+import { AttentionInputSchema, type AttentionPage } from './family-order/attention'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
 import { creditDecision, creditRequiresReview } from './family-order/plan'
 import {
@@ -802,9 +803,11 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       return view(detail)
     },
 
-    async attention(): Promise<FamilyOrderAttention[]> {
-      const ids = await deps.store.attention(
+    async attention(rawInput: unknown = {}): Promise<AttentionPage<FamilyOrderAttention>> {
+      const pagination = AttentionInputSchema.parse(rawInput)
+      const { ids, nextCursor } = await deps.store.attention(
         new Date(deps.clock().getTime() - PAID_WITHOUT_DELIVERY_ALERT_MS),
+        pagination,
       )
       if (ids.length) deps.log('order.paid_without_delivery', { count: ids.length })
       const orders: FamilyOrderAttention[] = []
@@ -827,7 +830,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             })),
         })
       }
-      return orders
+      return { orders, nextCursor }
     },
   }
 }

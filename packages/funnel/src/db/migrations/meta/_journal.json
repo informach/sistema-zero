@@ -204,6 +204,13 @@
       "when": 1796159855814,
       "tag": "0028_wakeful_newton_destine",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796200801975,
+      "tag": "0029_sweet_squadron_supreme",
+      "breakpoints": true
     }
   ]
 }

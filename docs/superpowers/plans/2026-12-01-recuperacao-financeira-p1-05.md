@@ -85,6 +85,41 @@ por avanço oficial reservado e provas adversariais; nenhum backfill estimado.
 
 ## Verificação e implantação
 
+### Diagnóstico factual045004, confirmado02/12 (sem implementação do produtor)
+
+O resolvedor atual soma o intervalo a cada createdAt de cobrança. Reprodução
+local executada com a função real,0pass/2fail: origem28/02/2027 deveria terminar
+31/03, mas retorna28/03; origem29/01 seguida de cobrança28/02 deveria terminar
+29/03, mas retorna28/03. Casos inteiramente sintéticos, nenhuma chamada Efí.
+Regra de referência: documentação oficial de assinatura já citada acima.
+
+Normal createSubscription não persiste a primeiraID, embora a resposta a
+exponha; registerFirstCharge hoje exige firstChargePricing. Separar identidade
+universal da cobrança inicial do preço promocional. Notificação não pode usar
+cyclesCompleted para decidir INITIAL_CAPTURE: fora de ordem não prova início.
+PAID/NULL inicial hoje não é aceito pela conferência, que exige REVIEW_REQUIRED;
+criar um caminho cercado de conferência desse fato, sem reemitir pagamento.
+
+Para parte dos legados há prova de criação na própria idempotency_keys.COMPLETED:
+response.id/consumerId/providerSubscriptionId e firstPayment.id originais.
+Uma leitura readonly pode cruzar esses campos com a chave da assinatura e o
+Payment.subscriptionId/providerPaymentId. Não usar reserve/complete para obter
+ou inventar esse recibo. firstChargePricing.ID também é referência factual.
+Sem prova explícita, não escolher mínimo/posição do history ou contador local.
+
+Parser estrito deve exigir subscription_id explícito e plan.interval/plan_id
+compatíveis. O mapper atual usa fallbackId e descarta intervalo observado;
+manter parsing tolerante de outros usos separado da prova financeira. Histórico
+só localiza a primeiraID já provada e a cobrança corrente, sem decidir a origem.
+
+Persistir âncora imutável com identidades, criação observada, intervalo, fuso,
+versão de calendário e proveniência. Resolver limites diretamente da âncora,
+inclusive último dia/dia numérico/bissexto e meia-noite de São Paulo. Mesmo
+resolvedor em criação, notificação, retry, recovery e confirmação; fonte
+ausente/divergente mantém dinheiro confirmado e período pendente. Não converter
+VERIFIED legado automaticamente. A próxima migration Payments ainda NÃO está
+reservada/gerada;0033 pertence somente à recusa de crédito já publicada.
+
 Context7 Drizzle/Postgres e documentação oficial Efí consultados antes de
 alterar fluxo financeiro. Provas dirigidas/SQL em banco próprio; tipos, suites
 globais e browser no GitHub. Read-only review independente do delta final.

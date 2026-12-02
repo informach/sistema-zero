@@ -1,5 +1,12 @@
 # Implementação da fase 1
 
+Atualização financeira02/12: crédito17ae7af32 passou quatro tipos e SQL
+Funnel/Payments; CI completo/rollout ainda pendentes. Paginação de atenção
+implementada de ponta a ponta na API interna, comSQL47/337, contratos149/637
+e revisão/ano0000 corrigido2/24. Novo delta aguarda publicação/tipos/SQL.
+Não fecha P1-05. P1-02 segue externa, revisão só após entrega; nenhum arquivo
+de sua implementação foi alterado por estes recortes financeiros.
+
 **Direção posterior02/12:** implementação P1-02 fica com a sessão externa;
 esta coordenação só a revisa/integra após a entrega. Foco ativo root: correções
 financeiras P1-05. Bloco crédito corrigido localmente com recusa durável na

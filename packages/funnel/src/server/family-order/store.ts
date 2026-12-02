@@ -30,6 +30,7 @@ import {
   orderFundings,
   purchasedComponents,
 } from '../../db/schema'
+import type { AttentionInput } from './attention'
 import { stableUuid } from './build-order'
 import { deriveDelivery, deriveOrderState, planOperations } from './plan'
 import { FamilyOrderConflictError } from './ports'
@@ -874,26 +875,43 @@ export function createFamilyOrderStore(db: Database) {
      * Dinheiro confirmado há mais que o limite sem a entrega correspondente (renovação inclusive)
      * e tudo que está em revisão. Pedido que só espera pagamento não entra.
      */
-    async attention(cutoff: Date, limit = 100) {
+    async attention(cutoff: Date, pagination: AttentionInput) {
       const before = sql`${cutoff.toISOString()}::timestamptz`
       const rows = await db
-        .select({ id: familyOrders.id })
+        .select({
+          id: familyOrders.id,
+          createdAt: sql<string>`to_char(${familyOrders.createdAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+        })
         .from(familyOrders)
         .where(
-          or(
-            eq(familyOrders.state, 'needs_review'),
-            sql`exists (select 1 from ${orderFundings} f
+          and(
+            pagination.after
+              ? sql`(${familyOrders.createdAt}, ${familyOrders.id}) >
+            (${pagination.after.createdAt}::timestamptz, ${pagination.after.orderId}::uuid)`
+              : undefined,
+            or(
+              eq(familyOrders.state, 'needs_review'),
+              sql`exists (select 1 from ${orderFundings} f
               inner join ${purchasedComponents} c on c.order_id=f.order_id and c.component_id=f.component_id
               where f.order_id=${familyOrders.id} and f.source_kind='payment' and f.state='confirmed'
               and f.confirmed_at < ${before} and c.funding_state='pending')`,
-            sql`exists (select 1 from ${fulfillmentOperations} where ${fulfillmentOperations.orderId} = ${familyOrders.id} and ${fulfillmentOperations.state} <> 'completed' and ${fulfillmentOperations.createdAt} < ${before})`,
-            sql`exists (select 1 from ${orderCycles} where ${orderCycles.orderId} = ${familyOrders.id} and ${orderCycles.state} = 'awaiting_period' and ${orderCycles.createdAt} < ${before})`,
-            sql`exists (select 1 from ${purchasedComponents} where ${purchasedComponents.orderId} = ${familyOrders.id} and ${purchasedComponents.fundingState} = 'funded' and ${purchasedComponents.fundedAt} < ${before} and not exists (select 1 from ${fulfillmentOperations} where ${fulfillmentOperations.orderId} = ${purchasedComponents.orderId} and ${fulfillmentOperations.componentId} = ${purchasedComponents.componentId}))`,
+              sql`exists (select 1 from ${fulfillmentOperations} where ${fulfillmentOperations.orderId} = ${familyOrders.id} and ${fulfillmentOperations.state} <> 'completed' and ${fulfillmentOperations.createdAt} < ${before})`,
+              sql`exists (select 1 from ${orderCycles} where ${orderCycles.orderId} = ${familyOrders.id} and ${orderCycles.state} = 'awaiting_period' and ${orderCycles.createdAt} < ${before})`,
+              sql`exists (select 1 from ${purchasedComponents} where ${purchasedComponents.orderId} = ${familyOrders.id} and ${purchasedComponents.fundingState} = 'funded' and ${purchasedComponents.fundedAt} < ${before} and not exists (select 1 from ${fulfillmentOperations} where ${fulfillmentOperations.orderId} = ${purchasedComponents.orderId} and ${fulfillmentOperations.componentId} = ${purchasedComponents.componentId}))`,
+            ),
           ),
         )
-        .orderBy(asc(familyOrders.createdAt))
-        .limit(limit)
-      return rows.map((row) => row.id)
+        .orderBy(asc(familyOrders.createdAt), asc(familyOrders.id))
+        .limit(pagination.limit + 1)
+      const page = rows.slice(0, pagination.limit)
+      const last = page.at(-1)
+      return {
+        ids: page.map((row) => row.id),
+        nextCursor:
+          rows.length > pagination.limit && last
+            ? { createdAt: last.createdAt, orderId: last.id }
+            : null,
+      }
     },
   }
 }
