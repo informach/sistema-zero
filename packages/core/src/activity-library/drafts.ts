@@ -7,11 +7,7 @@ import {
   ActivityVariantSchema,
 } from './content'
 import { ActivityDraftCriterionSchema } from './criteria'
-import {
-  type ActivityLibrarySlugSchema,
-  ActivityProjectRefSchema,
-  LearnerDocumentRefSchema,
-} from './materials'
+import { ActivityProjectRefSchema, LearnerDocumentRefSchema } from './materials'
 
 const contentFields = ActivityPublicationContentSchema.unwrap().shape
 const variantFields = ActivityVariantSchema.unwrap().shape
@@ -79,12 +75,8 @@ export const ActivityDraftContentSchema = z
   .readonly()
 export type ActivityDraftContent = z.infer<typeof ActivityDraftContentSchema>
 
-export function emptyActivityDraftContent(
-  libraryKind: z.infer<typeof ActivityLibrarySlugSchema>,
-  title: string,
-): ActivityDraftContent {
+export function emptyActivityDraftContent(title: string): ActivityDraftContent {
   return ActivityDraftContentSchema.parse({
-    libraryKind,
     title,
     description: '',
     objectives: [],
@@ -128,7 +120,8 @@ export const PublishActivityDraftCommandSchema = z
     expectedCurrentRevisionId: IdentityUuidSchema.nullable(),
     previewId: IdentityUuidSchema,
     contentSha256: Sha256Schema,
-    reviewed: z.literal(true),
+    /** Aprovação editorial gravada no servidor; um booleano do cliente não prova revisão. */
+    reviewId: IdentityUuidSchema,
   })
   .readonly()
 export const ActivityDraftViewSchema = z

@@ -1,5 +1,6 @@
 import { z } from 'zod'
-import { ContentRefSchema, Sha256Schema } from '../contracts'
+import { ContentRefSchema, InstantSchema, Sha256Schema } from '../contracts'
+import { IdentityUuidSchema } from '../identity'
 
 /**
  * Identificador estável de uma biblioteca criada pela autoria (Escolar, Matemática, Bíblia...).
@@ -54,3 +55,58 @@ export const MaterialRefSchema = z.union([
   PublicationFichaRefSchema,
 ])
 export type MaterialRef = z.infer<typeof MaterialRefSchema>
+
+/**
+ * Para quem o arquivo é. A referência no conteúdo exige a audiência certa: material da criança
+ * (`learner`), guia da família (`guardian`), guia profissional (`professional`) e solução
+ * privada da revisão (`reviewer`), que nunca sai para a criança.
+ */
+export const ActivityMaterialAudienceSchema = z.enum([
+  'learner',
+  'guardian',
+  'professional',
+  'reviewer',
+])
+export const ACTIVITY_MATERIAL_MAX_BYTES = 50 * 1024 * 1024
+const mime = z
+  .string()
+  .max(100)
+  .regex(/^[a-z]+\/[a-z0-9][a-z0-9.+-]*$/)
+/** A licença mora no registro do material, conferido pelo hash; a referência não a declara. */
+const licenseFields = {
+  licenseRef: ContentRefSchema,
+  licenseNote: z.string().trim().min(1).max(2_000),
+}
+/**
+ * A licença pode chegar vazia do formulário só para o servidor recusar com o motivo próprio
+ * (`ASSET_LICENSE_REQUIRED`): nenhum material é guardado sem licença.
+ */
+export const ReserveActivityMaterialCommandSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    sha256: Sha256Schema,
+    mime,
+    bytes: z.number().int().min(1).max(ACTIVITY_MATERIAL_MAX_BYTES),
+    audience: ActivityMaterialAudienceSchema,
+    title: z.string().trim().min(1).max(160),
+    licenseRef: licenseFields.licenseRef.nullable(),
+    licenseNote: licenseFields.licenseNote.nullable(),
+  })
+  .readonly()
+export const ActivityMaterialRecordSchema = z
+  .strictObject({
+    id: IdentityUuidSchema,
+    sha256: Sha256Schema,
+    mime,
+    bytes: z.number().int().min(1).max(ACTIVITY_MATERIAL_MAX_BYTES),
+    audience: ActivityMaterialAudienceSchema,
+    title: z.string().trim().min(1).max(160),
+    ...licenseFields,
+    state: z.enum(['reserved', 'confirmed']),
+    createdAt: InstantSchema,
+    confirmedAt: InstantSchema.nullable(),
+  })
+  .readonly()
+export type ActivityMaterialAudience = z.infer<typeof ActivityMaterialAudienceSchema>
+export type ReserveActivityMaterialCommand = z.infer<typeof ReserveActivityMaterialCommandSchema>
+export type ActivityMaterialRecord = z.infer<typeof ActivityMaterialRecordSchema>

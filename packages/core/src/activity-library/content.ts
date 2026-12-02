@@ -6,7 +6,6 @@ import {
   ActivityAssetRefSchema,
   ActivityDeviceSchema,
   ActivityFormatSchema,
-  ActivityLibrarySlugSchema,
   ActivityProjectRefSchema,
   ActivityToolSchema,
   HomeActivityGuideRefSchema,
@@ -199,10 +198,12 @@ export const ActivityVariantSchema = z
   .readonly()
 export type ActivityVariant = z.infer<typeof ActivityVariantSchema>
 
-/** Complete editorial content. This schema is not a publication or a proof of pedagogical quality. */
+/**
+ * Complete editorial content. This schema is not a publication or a proof of pedagogical quality.
+ * The library owns the activity (and its curricular policy); the content does not name it.
+ */
 export const ActivityPublicationContentSchema = z
   .strictObject({
-    libraryKind: ActivityLibrarySlugSchema,
     title,
     description,
     objectives: z.array(ActivityObjectiveSchema).min(1).max(20).readonly(),
@@ -368,15 +369,6 @@ export const ActivityPublicationContentSchema = z
           message: 'A variante precisa trabalhar todos os critérios definidos.',
         })
     }
-    if (
-      content.libraryKind === 'school' &&
-      !content.curricularReferences.some((reference) => reference.framework === 'BNCC')
-    )
-      ctx.addIssue({
-        code: 'custom',
-        path: ['curricularReferences'],
-        message: 'A ficha escolar precisa de referência BNCC verificável.',
-      })
   })
   .readonly()
 export type ActivityPublicationContent = z.infer<typeof ActivityPublicationContentSchema>
