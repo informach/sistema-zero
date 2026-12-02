@@ -66,3 +66,10 @@ de purga é prometido e nenhum worker é habilitado por esta correção.
 Última base integrada25ddf8361 passou interfaces46772874216,
 SQL46772874157 e tipos46772874271. O CI geral46772874281 ainda executava;
 essas provas não incluem o delta novo deste documento. Push não comprova rollout.
+
+Primeira qualificação ad206573b: SQL46777254350 passou sete serviços; três
+grupos de tipos passaram e interfaces ainda executava. Browser46777254303
+falhou ao compilar: DTO Admin importava peer.ts, que agregava hashing Node.
+Separados contratos puros em peer-contract.ts e wrapper de hash servidor na
+API peer existente, sem polyfill/mock/relaxar validação. Core3/8 e Admin13/75
+preservados; browser novo obrigatório. A falha não foi tratada como aceite.

@@ -10,7 +10,10 @@ import {
   AdultRemovalPreflightRequestSchema,
   AdultRemovalPreflightSchema,
 } from './index'
-import { type AdultRemovalFinalizationReceipt, AdultRemovalFinalizationReceiptSchema } from './peer'
+import {
+  type AdultRemovalFinalizationReceipt,
+  AdultRemovalFinalizationReceiptSchema,
+} from './peer-contract'
 
 /** Estado da orquestração composta no Auth; não é prova de limpeza de um alvo. */
 export const AdultRemovalExecutionStateSchema = z.enum(['paused', 'enabled'])

@@ -1,5 +1,14 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — primeira prova Admin e roteiro real de staging conferidos.**
+Browserad206/run46777254303 revelou cryptoNode entrando pelo contrato peer.
+Separados DTO puro e wrapper de hashing servidor, preservando API/hash; Core3/8
+e Admin13/75 passaram, novo browser obrigatório. SQLad206/run46777254350 passou
+sete serviços; tipos três grupos passaram, interfaces ainda em execução.
+Railway Auth/Members/Hub/Gateway continuamd560c24, sem presumir migrationsnovas.
+Variáveis A6 criadas por referência em staging, skipDeploys:true, gate explícito
+false. Teste A→B/limpeza ainda não executado:046002/003 e corte/probe pendentes.
+
 **01/12 — recuperação Admin integrada em código, qualificação pendente.**
 047001 implementada pela coordenação: consulta canônica por alvo/operação,
 drafts próprios paginados antes do limite, motivo só vigente, janela original,
