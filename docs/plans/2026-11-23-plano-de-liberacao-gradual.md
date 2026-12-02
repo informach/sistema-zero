@@ -435,4 +435,6 @@ Kids qualificado em46768137826: tipos,1.723 testes e estilo. O CI46769361177 pas
 
 Autoria completa qualificada em46788204728:1.022 testes Docs,3.545 Core,1.369 Blockly, tipos Studio,51 manifestos sem avisos,305 clipes/63 aulas sem erros e estilo integral. Fontes/derivados novos sincronizados da staging, geração antiga e prévia Jardim retiradas. A retirada passou também1.232 testes na staging e foi integrada pelo PR315 em77c270ea9. Corpus produtivo63; nenhum curso publicado. Faltam CI oficial17/17, plano, promoção e aceite publicado da limpeza/CORS. Testes pesados somente no GitHub.
 
+Inventário de repertório atualizado e qualificado em46789418710:2.870 testes Arquipélago, tipos/build e ensaios reais de salvamento, duas abas, física e construção. Só a fonte Meu Jeito mudou;128 atividades preservadas, sem publicação. A candidata seguinte precisa CI oficial integral novo; a rodada anterior encontrou somente esse inventário até agora, com os quatro grupos de tipos e seis outros grupos já aprovados.
+
 <!-- /morada-release-checkpoint -->

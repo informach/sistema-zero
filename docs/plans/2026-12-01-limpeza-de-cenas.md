@@ -119,3 +119,15 @@ Qualificação46788204728 aprovada integralmente:1.022 testes de autoria/136.167
 A prévia independente do Jardim, seu quiz, arte gerada, exportação e comandos antigos foram retirados: oito arquivos e o teste exclusivo da prévia, preservando as verificações das duas missões atuais. Essa retirada passou na staging em46787666381:1.232 testes/311.790 asserções, manifestos, falas, roteiros e estilo. PR315 integrado em77c270ea931fbb7b57e5b4e8d7970e4accb50435; a integração local limpa está no worktree sistema-zero-staging-parity. Frentes concorrentes preservadas.
 
 Conferidas as188 fontes contra essa staging: apenas o inventário51/70, cinco cursos ausentes de produção na prova genérica e a formatação dos dois snapshots diferem. Os dados e o código funcional são os mesmos. Faltam o novo CI canônico17/17 e plano vazio, promoção em ondas pelo controlador, prova readonly das casas/uso e aceites publicados. Nenhum curso importado, editado ou publicado; nenhum teste pesado local.
+
+
+### CI canônico: inventário derivado de repertório
+
+A candidata7af52355d iniciou CI46788949647; plano46788949662 aprovado e vazio. O grupo Arquipélago encontrou uma diferença no inventário derivado docs/desafios-do-jogo/repertorio-local.json: a lista de blocos da fonte Meu Jeito ainda era a anterior. A geração está sendo repetida no GitHub em46789418710, com recusa de qualquer mudança fora dessa única fonte; o job canônico completo do Arquipélago foi preservado. Contratos/API e bancos passaram após a regeneração; as verificações restantes continuam. Os demais grupos do CI oficial seguem para detectar outras pendências antes da candidata seguinte. Sem enfraquecer asserções nem alterar desafios/cursos publicados.
+
+
+### Repertório derivado corrigido e qualificado
+
+Prova46789418710 aprovada com o job canônico completo do Arquipélago:274 testes de contratos,318 API,72 banco e2.206 cliente; tipos/build e navegador reais aprovados, incluindo IndexedDB, conflito, duas abas, física pausada e construção com confirmar/cancelar/desfazer. O inventário foi regenerado no GitHub: somente a fonte Meu Jeito muda (11 linhas acrescentadas/9 retiradas),128 atividades preservadas e relatório Markdown idêntico. SHA-256 do JSON: dab6c455d546ee373ead28f2fce9aa1b5d261a1e19f8c6c63a67a31c4ce55df6. A fonte correspondente já é idêntica na staging.
+
+O CI46788949647 da candidata anterior mantém a falha desse inventário; os quatro grupos de tipos, Python, Windows, macOS, WebKit, Firefox e imagem Members já passaram. A correção exige nova rodada integral na fonte atualizada. Uma prova independente do grupo geral com todos os passos canônicos também foi iniciada, sem autoridade de publicação; ela não substitui o CI oficial. Nenhum teste/gate enfraquecido ou processo pesado local; nenhuma publicação de curso.

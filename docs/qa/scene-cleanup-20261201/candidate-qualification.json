@@ -49,5 +49,23 @@
       "artExportRemoved": true
     },
     "liveCourseWrites": 0
+  },
+  "repertoire": {
+    "run": 46789418710,
+    "base": "7af52355d93f6e76ae3eb55e4cb67a2ebab817a2",
+    "path": "docs/desafios-do-jogo/repertorio-local.json",
+    "sha256": "dab6c455d546ee373ead28f2fce9aa1b5d261a1e19f8c6c63a67a31c4ce55df6",
+    "onlySourceChanged": "construtor/o-jogo-do-meu-jeito",
+    "activities": 128,
+    "canonicalJobPreserved": true,
+    "liveCourseWrites": 0,
+    "tests": {
+      "contracts": 274,
+      "api": 318,
+      "database": 72,
+      "client": 2206
+    },
+    "typesAndBuild": "passed",
+    "browser": "Real IndexedDB, conflict, two tabs, paused physics, construction confirm/cancel/undo passed"
   }
 }
