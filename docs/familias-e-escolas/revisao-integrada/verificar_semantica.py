@@ -15,6 +15,11 @@ def rendered_checks():
     for path in sorted(COMM.glob('*.html')):
         reader=Reader(); source=path.read_text(encoding='utf-8'); reader.feed(source)
         text=' '.join(reader.words)
+        for closed_catalog in ('São duas bibliotecas opcionais', 'Há uma Biblioteca Escolar e uma Biblioteca de Autonomia e Convivência'):
+            assert closed_catalog not in text,(path.name,'catalog must be extensible',closed_catalog)
+        assert 'catálogo de bibliotecas' in text.lower(),(path.name,'open library catalog missing')
+        if path.stem != 'index':
+            assert all(topic in text for topic in ('Matemática','Português','Socioemocional','Questões bíblicas')),(path.name,'topics must be examples')
         for pattern in [r'seis atividades por (?:biblioteca|coleção)',r'coleção.{0,40}R\$\s*97',r'encontro sugerido de 75',r'no máximo uma instituição ativa',r'cada coleção avulsa de seis',r'mais restritiva em toda a experiência']:
             assert not re.search(pattern,text,re.I),(path.name,pattern)
         if path.stem[:2] in ('01','02','03','04'):
@@ -132,6 +137,10 @@ def specification_checks():
             if width is None:width=len(cells)
             else:assert len(cells)==width,(p.name,line_number,'inconsistent Markdown table columns',len(cells),width)
     contracts=(TECH/'contratos.ts').read_text(encoding='utf-8')
+    assert "library: 'school' | 'autonomy_coexistence'" not in contracts
+    assert 'export type ActivityLibrary = Readonly<' in contracts and 'libraryId: Id' in contracts
+    library_spec=(TECH/'03-bibliotecas-aprendizagem.md').read_text(encoding='utf-8')
+    assert 'sem quantidade ou lista de temas fixa' in library_spec and 'sem alteração de enum' in library_spec
     for token in ('JourneyOrigin','publicationFichaRef','learnerDocumentRef','WorkshopFloorGrant','WorkshopQuotaScope','AgeAssuranceDecision','SupportSubject','component_funding.confirmed','route_pending','ProjectImportProposal','closed_pending_validation','workshop_occurrences','sourceOffer','occurrencePriceAllocations','GroupBooking','GroupInvitation'):
         assert token in contracts,token
     assert 'activeInstitutionId' not in contracts

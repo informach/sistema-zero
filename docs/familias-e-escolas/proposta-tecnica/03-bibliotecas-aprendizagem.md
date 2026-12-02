@@ -2,7 +2,11 @@
 
 ## 1. Modelo pedagógico implementável
 
-Jornada do Criador é a formação base. Biblioteca Escolar e Biblioteca de Autonomia e Convivência são acervos adicionais, com filtros, revisões, guias e direitos próprios. Uma atividade é uma experiência curta de autoria e uso do jogo. A oferta atual de biblioteca concede o acervo completo abrangido pela licença, com atividades atuais e novas publicações durante sua vigência, também para famílias. Coleção é uma organização editorial e pode identificar compras legadas; não limita a nova oferta a seis atividades. Percurso sugerido e plano combinado organizam itens existentes, sem criar nova Jornada obrigatória.
+Jornada do Criador é a formação base. As bibliotecas são acervos adicionais de um catálogo criado e ampliado pelo Sistema Zero no Admin, como o catálogo de cursos. Matemática, Português, Socioemocional e Questões bíblicas são exemplos de temas possíveis; Escolar e Autonomia e Convivência também são exemplos, sem quantidade ou lista de temas fixa. Cada biblioteca possui identidade própria, nome, descrição, filtros, revisões, guias e direitos aplicáveis.
+
+Uma atividade é uma experiência curta de autoria e uso do jogo. Cada oferta identifica as bibliotecas contratadas. A licença concede todo o acervo aplicável dessas bibliotecas, com atividades atuais e novas publicações durante sua vigência, também para famílias. Coleção é uma organização editorial e pode identificar compras legadas; não limita a oferta a seis atividades. Percurso sugerido e plano combinado organizam itens existentes, sem criar nova Jornada obrigatória.
+
+Criar uma biblioteca no Admin gera ID estável e slug único configuráveis, sem alteração de enum ou código para acrescentar um tema. O catálogo vendável referencia somente bibliotecas publicadas com pelo menos uma atividade vigente. Título e tema são metadados editoriais; não conferem licença nem definem sozinhos o contexto de uso. Famílias, escolas e instituições selecionam as bibliotecas publicadas previstas na oferta, respeitando variantes, guias e permissões. Novas bibliotecas podem receber ofertas próprias ou integrar pacotes explicitamente contratados.
 
 A base B2B paga pela escola ou instituição inclui toda a Jornada, ferramentas necessárias dentro das aulas, Mural e Clube locais e avatar/quarto gratuitos. Biblioteca, ferramentas livres, Arquipélago e organização de oficinas são adicionais independentes. Quem contrata somente a base atribui cursos da Jornada; o professor não recebe atribuição de atividades da biblioteca por ter uma turma ou papel docente. Essas restrições da vaga educacional não reduzem os direitos B2C da Comunidade direta ou pela parceria; a contratação direta mantém Arquipélago incluído nas condições do capítulo09. Fontes simultâneas são resolvidas por perfil, contexto e ação.
 
@@ -20,7 +24,7 @@ O produto mantém ajuda disponível, pausa, retomada e formas alternativas de co
 
 | Tabela/módulo no Members | Campos obrigatórios e restrições |
 |---|---|
-| `activity_libraries` | Chave estável escolar/autonomia-convivencia, filtros e taxonomias versionadas |
+| `activity_libraries` | ID estável, slug único configurável, nome, descrição, estado editorial, filtros e taxonomias versionadas; catálogo aberto administrado pelo Sistema Zero |
 | `activities` | ID, slug único, biblioteca, título de trabalho, responsável editorial e estado do catálogo |
 | `activity_drafts` | Documento editável, revisão de concorrência, operações idempotentes e revisão de origem |
 | `activity_revisions` | ID imutável, atividade, número, documento completo, hash, autor, aprovadores, publicação e manifest de ativos |

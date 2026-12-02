@@ -1,8 +1,14 @@
 # Revisão integrada das propostas · 29/11/2026
 
-Parecer: a proposta faz sentido como uma plataforma com formação base, acervos adicionais e oficinas que reutilizam conteúdo publicado. A revisão encontrou inconsistências comerciais e lacunas de autorização, aprendizagem, cobrança e operação. As correções foram incorporadas à revisão comercial 7 e à especificação técnica 1.4. O escopo continua sendo o produto completo.
+Parecer: a proposta faz sentido como uma plataforma com formação base, acervos adicionais e oficinas que reutilizam conteúdo publicado. A revisão encontrou inconsistências comerciais e lacunas de autorização, aprendizagem, cobrança e operação. As correções foram incorporadas à revisão comercial 7 e à especificação técnica 1.5. O escopo continua sendo o produto completo.
 
 Este parecer avalia documentos, contratos propostos e arquivos gerados. Não é uma declaração de que a plataforma já implementa esses comportamentos.
+
+## Esclarecimento de 02/12/2026: catálogo aberto de bibliotecas
+
+Biblioteca Escolar e Autonomia/Convivência eram exemplos, não dois produtos fixos nem uma lista fechada de temas. O Sistema Zero pode criar e publicar novas bibliotecas pelo Admin, como faz com cursos: Matemática, Português, Socioemocional e Questões bíblicas também são exemplos. Cada biblioteca tem identidade própria, título, descrição e atividades; o tema não determina automaticamente contexto de uso ou licença. Os contratos documentais passam a referenciar `libraryId`, sem enumeração dos temas.
+
+As ofertas identificam as bibliotecas contratadas. Durante a vigência, cada uma inclui todas as suas atividades publicadas e as novas atividades que receber; isso não significa acesso automático a qualquer outra biblioteca criada depois. Os preços numéricos e as demais condições comerciais foram preservados. Propostas, contratos documentais, diretrizes e plano da fase 1 incorporam essa distinção; a implementação continua sujeita à conferência da coordenação.
 
 ## Regra consolidada
 

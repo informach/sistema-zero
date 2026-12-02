@@ -1,5 +1,23 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — esclarecimento da usuária: bibliotecas formam um catálogo aberto.**
+Escolar e Autonomia/Convivência eram exemplos, não dois tipos obrigatórios nem
+uma lista fechada. O Sistema Zero deve poder criar novas bibliotecas pelo Admin,
+como cursos: Matemática, Português, Socioemocional e Questões bíblicas também são
+exemplos. Identidade estável por biblioteca; temas configuráveis, sem enumeração
+fixa em contratos ou necessidade de mudança de código para adicionar um tema.
+As ofertas identificam as bibliotecas contratadas; todas as atividades publicadas
+nessas bibliotecas e as novas atividades durante a vigência estão incluídas.
+Criar outra biblioteca não a inclui automaticamente em uma compra anterior.
+Os 128 valores numéricos da tabela proposta foram preservados. Propostas comercial
+e técnica, contratos documentais, diretrizes e plano da fase 1 foram ajustados;
+HTML/PDF/ZIP passam pela verificação integrada documental antes da entrega.
+Na revisão da P1-10, conferir também seletor administrativo, catálogo comercial,
+concessões de bolsa e demais consumidores: os nomes antigos podem servir como
+exemplos ou registros iniciais, nunca como restrição estrutural. Este registro
+não declara a implementação pronta nem muda a prioridade: a frente externa
+continua na etapa 2 A1+A2 da P1-02; P1-10 parcial preservada e aguardando.
+
 **02/12 — P1-10 B3 guardado e P1-10 parada; frente Claude Code passa à etapa 2 A1+A2.**
 O B3 (HTTP Members/Gateway/funil) já estava pronto e verificado quando a direção
 de retomar a etapa 2 chegou; foi só preservado em commits pequenos, sem abrir B4/B5.
