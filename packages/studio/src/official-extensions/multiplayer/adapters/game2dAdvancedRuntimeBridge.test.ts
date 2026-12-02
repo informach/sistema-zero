@@ -68,12 +68,12 @@ describe('ponte de apresentação do Jogo 2D Avançado', () => {
     const handle = bridge.createReplica(view(1))
     window.frame()
     const character = window.drawnCharacters().find((item) => item.color === '#facc15')!
-    // Palco 1280×720, origem no centro, 16 px por tile e y para baixo no canvas.
-    expect(character.x).toBe(640 + 16 - 6)
-    expect(character.y).toBe(360 - 32 - 7.5)
+    // Palco 480×270 do projeto, origem no centro, 16 px por tile e y para baixo no canvas.
+    expect(character.x).toBe(240 + 16 - 6)
+    expect(character.y).toBe(135 - 32 - 7.5)
     const half = Math.SQRT1_2
     bridge.applyReplica(handle, view(1, { position: [-2, 0, 0], rotation: [0, 0, half, half] }))
-    expect(character.x).toBe(640 - 32 - 6)
+    expect(character.x).toBe(240 - 32 - 6)
     // +90° no kernel (anti-horário, y para cima) é -90° no canvas; o motor gira em graus.
     expect(character._angle).toBeCloseTo(-90, 10)
     expect(bridge.findBoundEntity(1)).toBe(handle)
