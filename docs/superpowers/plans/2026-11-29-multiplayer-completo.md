@@ -117,6 +117,8 @@ Registrar o resultado da validação contra os arquivos que ela efetivamente con
 
 Entrega recebida da MP-30: sete commits de `55a06f69d` a `34b8d24f7`, em conferência nesta frente. A sessão externa foi orientada a acrescentar o teste de mapa de fonte e ajustar o rótulo técnico antes de adiantar somente a persistência local da MP-31 em branch separada. Não estão delegados publicação no servidor, retenção de revisões, SDK, runtime, financeiro ou infraestrutura. A MP-31 não pode ser marcada inteira sem suas dependências. A integração exige preservar os contratos e corrigir a divergência da paleta Python registrada no QA da MP-30.
 
+Atualização de 02/12: as entregas locais da MP-31 e da superfície Python foram incorporadas à frente principal e passaram pela [revisão conjunta](../../qa/multiplayer/integracao-editor-20261202.md), com cinco defeitos corrigidos, tipos completos, geração oficial e suíte completa do Estúdio aprovada. A paleta tem cinco subcategorias e foi conferida nos três motores de navegador. MP-30 e MP-31 continuam parciais pelas dependências reais de runtime, publicação e jornada. O [núcleo local e painel isolado da MP-32](../../qa/multiplayer/MP-32-tarefa-simulador-20261202.md) ficam reservados à sessão externa a partir de `6a52e4447`; esta frente mantém a integração, os direitos e o financeiro. Não criar ponte ou autorização provisória para antecipar o aceite das dependências.
+
 ## 6. Marcos de integração da versão completa
 
 | Marco | Prova para encerrar | Ainda não é conclusão do produto |

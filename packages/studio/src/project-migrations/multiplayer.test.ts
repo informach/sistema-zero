@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import {
   createStudioRuntimeRelease,
   type StudioRuntimeRelease,
@@ -10,6 +10,7 @@ import { findExtension } from '../official-extensions'
 import { gameStorageKey } from '../state/gameStorage'
 import { readAllKeys, readValues, writeInOneTransaction } from '../state/idbTransaction'
 import { persistProject } from '../state/persistence'
+import { beginProjectOpening } from '../state/projectOpening'
 import { projectThumbKey } from '../state/projectStorageKeys'
 import { projectStorageEntries } from '../state/projectStorageRecords'
 import {
@@ -315,5 +316,48 @@ describe('conversão do projeto guardado', () => {
     expect(results.filter((result) => result.backupKey).length).toBe(1)
     expect(await listLocalProjectBackups(source.id)).toHaveLength(1)
     expect((await loadSanitizedProjectById(source.id))!.formatVersion).toBe(3)
+  })
+
+  test('uma abertura ainda carregando impede a conversão e preserva todos os registros', async () => {
+    const source = legacyGame()
+    await persistProject(source)
+    const records = await allRecords(),
+      scope = captureProjectStorageScope(),
+      releaseOpening = beginProjectOpening(scope, source.id)
+    try {
+      await expect(
+        convertStoredProjectForMultiplayer(source.id, { javascriptRelease: release, scope }),
+      ).rejects.toMatchObject({ code: 'migration-pending' })
+      expect(await allRecords()).toEqual(records)
+    } finally {
+      releaseOpening()
+    }
+  })
+
+  test('abrir o editor durante a preparação não permite promover a conversão por baixo dele', async () => {
+    const source = legacyGame()
+    await persistProject(source)
+    const records = await allRecords(),
+      scope = captureProjectStorageScope(),
+      { markProjectClosed, markProjectOpen } = await import('../state/persistence')
+    let opened = false
+    const nativeDigest = crypto.subtle.digest.bind(crypto.subtle)
+    const digest = spyOn(crypto.subtle, 'digest').mockImplementation((algorithm, bytes) => {
+      if (!opened) {
+        opened = true
+        markProjectOpen(source.id)
+      }
+      return nativeDigest(algorithm, bytes)
+    })
+    try {
+      await expect(
+        convertStoredProjectForMultiplayer(source.id, { javascriptRelease: release, scope }),
+      ).rejects.toMatchObject({ code: 'migration-pending' })
+      expect(opened).toBe(true)
+      expect(await allRecords()).toEqual(records)
+    } finally {
+      digest.mockRestore()
+      if (opened) markProjectClosed(source.id)
+    }
   })
 })

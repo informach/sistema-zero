@@ -59,6 +59,7 @@ export function promoteLocalMigration(
   expected: ReadonlyArray<readonly [IDBValidKey, unknown]>,
   write: IdbWrite,
   identity = 'studio-project-migration',
+  beforePromotion?: () => void,
 ): Promise<boolean> {
   return conditionalWrite(
     store,
@@ -69,6 +70,7 @@ export function promoteLocalMigration(
       const promoted = values.every((value, index) =>
         localSnapshotsEqual(value, expected[index]![1]),
       )
+      if (promoted) beforePromotion?.()
       return { write: promoted ? write : {}, result: promoted }
     },
   )

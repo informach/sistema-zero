@@ -17,6 +17,7 @@ import {
 import { prepareEditableStudioProject } from '../state/editableProjectValidation'
 import { prepareProjectStorageWrite, readValues } from '../state/idbTransaction'
 import { isProjectOpenAnywhere } from '../state/persistence'
+import { isProjectOpening } from '../state/projectOpening'
 import { notifyMirrorChanged, notifyProjectChanged } from '../state/projectPersistenceEvents'
 import { recoverProjectWrites } from '../state/projectStorageCoordinator'
 import {
@@ -139,6 +140,15 @@ export async function convertStoredProjectForMultiplayer(
   options: { javascriptRelease: StudioRuntimeRelease; scope?: ProjectStorageScope },
 ): Promise<StoredMultiplayerMigration> {
   const scope = options.scope ?? captureProjectStorageScope()
+  const assertAvailable = () => {
+    scope.signal?.throwIfAborted()
+    if (isProjectOpenAnywhere(id) || isProjectOpening(scope, id))
+      throw new ProjectDocumentError(
+        'migration-pending',
+        'Feche o projeto e aguarde sua abertura terminar antes de convertê-lo. Nada foi alterado.',
+        id,
+      )
+  }
   // O armazenamento retido (perfil com cenário do Pinta) tem o próprio editor e não entra aqui.
   const retained =
     isRegionalProjectScope(scope) &&
@@ -149,12 +159,7 @@ export async function convertStoredProjectForMultiplayer(
       'Este projeto não pode ser convertido aqui. O original foi preservado.',
       id,
     )
-  if (isProjectOpenAnywhere(id))
-    throw new ProjectDocumentError(
-      'migration-pending',
-      'Feche o projeto antes de convertê-lo. Nada foi alterado.',
-      id,
-    )
+  assertAvailable()
   let outcome: StoredMultiplayerMigration | undefined
   await runSerializedProjectWrite(scope, id, async () => {
     const recovered = await recoverProjectWrites(scope, id)
@@ -245,6 +250,9 @@ export async function convertStoredProjectForMultiplayer(
         expected,
         await prepareProjectStorageWrite({ puts }),
         scope.identity,
+        // Revalidate inside the same synchronous IDB decision that writes the
+        // converted record and its backup, after parsing/hashing have yielded.
+        assertAvailable,
       ).catch(interruptedByExit)
       if (promoted === true) {
         outcome = { project: converted, backupKey, changes: migration.changes }

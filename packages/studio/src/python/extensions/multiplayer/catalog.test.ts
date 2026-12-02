@@ -152,11 +152,12 @@ describe('a paleta Python do Multiplayer é a do JavaScript', () => {
         pythonCategoryLabel('multiplayer', name),
       ),
     ).toEqual(javascript)
-    expect(PYTHON_MULTIPLAYER_PALETTE.map((family) => family.name)).toEqual(
-      javascript.map(withoutIcon) as (typeof PYTHON_MULTIPLAYER_PALETTE)[number]['name'][],
-    )
+    const pythonNames: string[] = PYTHON_MULTIPLAYER_PALETTE.map((family) => family.name)
+    expect(pythonNames).toEqual(javascript.map(withoutIcon))
     for (const [index, family] of MULTIPLAYER_PALETTE.entries()) {
-      const python = PYTHON_MULTIPLAYER_PALETTE[index]!.sections.map((section) => section.name)
+      const python: string[] = PYTHON_MULTIPLAYER_PALETTE[index]!.sections.map(
+        (section) => section.name,
+      )
       const javascriptSections = family.sections.map((section) => section.name)
       // As seções do JavaScript, na mesma ordem relativa (o Python pode ter a de regras a mais).
       expect(
@@ -184,7 +185,8 @@ describe('a paleta Python do Multiplayer é a do JavaScript', () => {
   })
 
   test('além dos 31, só a forma na regra e as peças de valor, ao lado do conceito', () => {
-    expect([...BOTH_PLACES].sort()).toEqual(
+    const bothPlaces: string[] = [...BOTH_PLACES]
+    expect(bothPlaces.sort()).toEqual(
       [
         'bind_player',
         'current_player',

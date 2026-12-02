@@ -17,6 +17,7 @@ export const STUDIO_PROJECT_SESSION_KEYS: ReadonlySet<string> = new Set([
   'inviteToken',
   'reconnectionToken',
   'refreshToken',
+  'roomId',
   'seat',
   'seatReservation',
   'sessionId',

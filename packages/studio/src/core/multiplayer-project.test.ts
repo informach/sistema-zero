@@ -1,5 +1,9 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
-import { canonicalRulesBytes, MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
+import {
+  canonicalRulesBytes,
+  MULTIPLAYER_LIMITS_V1,
+  validateRules,
+} from '@sistemazero/core/multiplayer'
 import { compilationMatchesProject } from '../official-extensions/multiplayer/compiler'
 import { migrateProjectDocument } from '../project-migrations'
 import { prepareEditableStudioProject } from '../state/editableProjectValidation'
@@ -68,10 +72,13 @@ describe('os quatro tipos de projeto guardam o registro', () => {
       const opened = (await prepareEditableStudioProject(JSON.parse(saved)))!
       expect(opened.multiplayer).toEqual(record)
       expect(opened.multiplayer?.rulesHash).toBe(result.manifest.rulesHash)
-      expect(opened.multiplayer?.manifest).toEqual(result.manifest)
-      expect(canonicalRulesBytes(opened.multiplayer!.rules as never)).toEqual(
-        canonicalRulesBytes(result.rules),
-      )
+      expect(opened.multiplayer?.manifest).toEqual({
+        ...result.manifest,
+        enabledModes: [...result.manifest.enabledModes],
+      })
+      const checkedRules = validateRules(opened.multiplayer!.rules)
+      if (!checkedRules.ok) throw new Error('The reopened multiplayer rules were not valid')
+      expect(canonicalRulesBytes(checkedRules.value)).toEqual(canonicalRulesBytes(result.rules))
       expect(JSON.stringify(opened)).toContain(JSON.stringify(source))
       expect(multiplayerProjectStatus(opened)).toBe('server-check-required')
       // Ponto fixo: abrir o que foi guardado não muda mais nada.
@@ -255,7 +262,7 @@ describe('dados adulterados, limites e versões futuras', () => {
         await refusal(raw, 'future-format')
         // Os leitores de cada linguagem, chamados direto, dão a mesma resposta.
         const direct = await Promise.resolve()
-          .then(() =>
+          .then(async () =>
             language === 'python'
               ? refinePythonProjectDocument(raw)
               : refineJavaScriptProjectDocument(raw),

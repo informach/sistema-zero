@@ -405,7 +405,7 @@ describe('extensões, desfazer e conversão para Pro', () => {
       const { record } = fixture(language, 'classic')
       const store = createProjectStore()
       store.getState().hydrateProject(await opened(language, 'classic'))
-      let original: Project | undefined
+      let original: EditableStudioProject | undefined
       await store.getState().convertToPro(async (copy) => {
         original = copy
         await persistProject(copy)
@@ -420,9 +420,12 @@ describe('extensões, desfazer e conversão para Pro', () => {
 })
 
 describe('credenciais de sala nunca são guardadas', () => {
-  const session = Object.fromEntries(
-    [...STUDIO_PROJECT_SESSION_KEYS].map((key) => [key, `segredo-${key}`]),
-  )
+  const session = {
+    ...Object.fromEntries([...STUDIO_PROJECT_SESSION_KEYS].map((key) => [key, `segredo-${key}`])),
+    // RoomBinding carries this real session identifier; do not derive the whole
+    // privacy fixture from the sanitizer's own list, which could omit a field.
+    roomId: 'segredo-roomId',
+  }
 
   test('um projeto em plena partida sai limpo em todos os caminhos, com o código intacto', async () => {
     for (const [language, kind] of VARIANTS) {

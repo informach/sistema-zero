@@ -154,52 +154,56 @@ test('regras reais de coleta produzem bytes idênticos em JS e Python sem execut
   expect(js.evidence.projectHash).not.toBe(py.evidence.projectHash)
   expect(js.sourceMap.every((m) => m.end > m.start)).toBe(true)
 })
-test('código arbitrário e namespace substituído não se tornam autoridade', async () => {
-  for (const text of [
+// Each case owns the default test budget. Do not aggregate many independent
+// CPython processes under the same five-second test deadline.
+test.each([
+  [
+    'callback executável',
     `${source('javascript')}\nmp.rules.action({ id:'evil', when: () => true, effects: [] });`,
-    `const mp = {rules:{configure(){}}};\n${source('javascript')}`,
-    `${source('javascript')}\nmp.rules.action(JSON.parse('{}'));`,
-    `${source('javascript')}\nmp.rules['action']({});`,
-    `const rules = mp.rules;\n${source('javascript')}\nrules.action({});`,
+  ],
+  ['namespace substituído', `const mp = {rules:{configure(){}}};\n${source('javascript')}`],
+  ['JSON executado', `${source('javascript')}\nmp.rules.action(JSON.parse('{}'));`],
+  ['acesso por índice', `${source('javascript')}\nmp.rules['action']({});`],
+  ['alias das regras', `const rules = mp.rules;\n${source('javascript')}\nrules.action({});`],
+  [
+    'alias da declaração',
     `const declare = mp.rules.action;\n${source('javascript')}\ndeclare({});`,
-    `${source('javascript')}\nglobalThis.mp.rules.action({});`,
+  ],
+  ['globalThis', `${source('javascript')}\nglobalThis.mp.rules.action({});`],
+  [
+    'regra dentro de função',
     `${source('javascript')}\nfunction neverCalled() { mp.rules.action({id:'hidden', when:{kind:'literal',value:true}, effects:[],trigger:'tick',allowedRoles:[],phaseIds:[],arguments:[]}); }`,
-  ])
-    expect((await compile('javascript', text)).ok).toBe(false)
-  expect(
-    (
-      await compile(
-        'python',
-        `${source('python')}\nsz.rules.action(id='evil', when=lambda: True, effects=[])`,
-      )
-    ).ok,
-  ).toBe(false)
-  expect((await compile('python', `def sz():\n    pass\n${source('python')}`)).ok).toBe(false)
-  expect(
-    (await compile('python', `rules = sz.rules\n${source('python')}\nrules.action({})`)).ok,
-  ).toBe(false)
+  ],
+] as const)('JavaScript recusa autoridade por %s', async (_name, text) => {
+  expect((await compile('javascript', text)).ok).toBe(false)
 })
-test('Python recusa importar ou dar apelido ao namespace, em vez de esquecer as regras', async () => {
-  // Antes, `import sz as x` passava: `x.rules.action(...)` era tratado como código local e a
-  // regra sumia do artefato em silêncio.
-  for (const header of [
-    'import sz as x',
-    'import sz.rules',
-    'import sz.rules as regras',
-    'from sz import rules',
-    'from sz import rules as regras',
-    'from sz.rules import action',
-  ]) {
-    const result = await compile('python', `${header}\n${source('python')}`)
-    expect(result.ok, header).toBe(false)
-    if (!result.ok)
-      expect(JSON.stringify(result.diagnostics), header).toContain(
-        'sem importar nem dar outro nome',
-      )
-  }
-  // Um módulo de outro nome que só começa com "sz" continua livre.
+
+test.each([
+  ['lambda', `${source('python')}\nsz.rules.action(id='evil', when=lambda: True, effects=[])`],
+  ['namespace substituído', `def sz():\n    pass\n${source('python')}`],
+  ['alias das regras', `rules = sz.rules\n${source('python')}\nrules.action({})`],
+] as const)('Python recusa autoridade por %s', async (_name, text) => {
+  expect((await compile('python', text)).ok).toBe(false)
+})
+
+test.each([
+  'import sz as x',
+  'import sz.rules',
+  'import sz.rules as regras',
+  'from sz import rules',
+  'from sz import rules as regras',
+  'from sz.rules import action',
+])('Python recusa importar ou dar apelido ao namespace: %s', async (header) => {
+  const result = await compile('python', `${header}\n${source('python')}`)
+  expect(result.ok, header).toBe(false)
+  if (!result.ok)
+    expect(JSON.stringify(result.diagnostics), header).toContain('sem importar nem dar outro nome')
+})
+
+test('Python conserva o módulo do aluno cujo nome só começa com sz', async () => {
   expect((await compile('python', `import szinho\n${source('python')}`)).ok).toBe(true)
 })
+
 test('alteração de apresentação invalida o recibo, preservando o hash das regras', async () => {
   const original = project('javascript', source('javascript'))
   const a = await compile('javascript')

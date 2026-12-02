@@ -108,7 +108,7 @@ Helpers chamam geradores/parsers reais e recusam diagnóstico inesperado; não n
 
 ## MP-30 · Catálogo e codecs Python completos
 
-**Estado:** catálogo, codecs, ida e volta e revisão implementados em `55a06f69d` a `f6a80393c`, na branch `feat/multiplayer-python-mp30`. Superfície da paleta corrigida em `b7719c32c` e `05909c1b2` (branch `fix/multiplayer-python-superficie`): mesmas cinco subcategorias, seções, ordem e tons do JavaScript; 31 operações e 45 blocos visíveis (as dez formas na regra e as quatro peças de valor ficam ao lado do conceito). Não concluída: falta a MP-22 (aprovação dos blocos e release que declara o complemento), a suíte completa e o typecheck. Errata do exemplo abaixo: a chamada é `sz.request_action(...)` (bloco `sz_py_multiplayer_request_action`); `sz.multiplayer.send_action` e o alias de import são recusados pelo compilador e ficam como código. Ver [evidências MP-30](../../../qa/multiplayer/MP-30.md).
+**Estado:** catálogo, codecs, ida e volta, mapa de fonte e superfície da paleta incorporados e revisados na frente principal. Mesmas cinco subcategorias, seções, ordem e tons do JavaScript; 31 operações e 45 blocos visíveis (as dez formas na regra e as quatro peças de valor ficam ao lado do conceito). Tipos completos, suíte completa do Estúdio e conferência da toolbox em Chromium, Firefox e WebKit aprovados em 02/12/2026. Não concluída: faltam a MP-22 (aprovação dos blocos, ponte e release que declara o complemento) e o aceite da autoria infantil integrada. A chamada é `sz.request_action(...)`; `sz.multiplayer.send_action` e o alias de import são recusados pelo compilador e ficam como código. Ver [revisão da integração](../../../qa/multiplayer/integracao-editor-20261202.md) e [evidências MP-30](../../../qa/multiplayer/MP-30.md).
 
 **Depende de:** MP-08, MP-22, MP-29. **Produz:** PythonBlockCodec e módulo autoral de multiplayer com equivalência de IR.
 
@@ -118,22 +118,22 @@ Helpers chamam geradores/parsers reais e recusam diagnóstico inesperado; não n
 
 ```ts
 test('a chamada fornecida retorna ao bloco específico', () => {
-  const result = parsePythonFixture('sz.multiplayer.send_action("collect", [7])')
-  expect(result.blocks[0].type).toBe('multiplayer_request_action')
+  const result = parsePythonFixture('sz.request_action("collect", [7])')
+  expect(result.blocks[0].type).toBe('sz_py_multiplayer_request_action')
   expect(result.diagnostics).toEqual([])
 })
 ```
 
-Helper usa provider/parser real da linguagem e alias de import declarado no fixture; testar também `import ... as ...` e chamada qualificada.
+Helper usa o provider/parser real da linguagem e o namespace fornecido pelo host. Testar como negativas as formas de importação e aliases que o compilador recusa, preservando o código original.
 - [x] Rodar runner Studio; adicionar ownership de blocos para o complemento, ordem de codecs antes dos genéricos e catálogo de assinaturas/tipos. Não inventar um `python/blocks/generator.ts` que não faz parte desta arquitetura.
 - [ ] Implementar as mesmas primitivas de regra e apresentação das categorias JS, source maps e mensagens Python. Instalação exige um dos cinco motores compatíveis e respeita composição única; importação sem adapter não perde nós.
 - [x] Rodar catálogo/roundtrip/compilador e lint Python; comparar artefatos semânticos entre linguagens. Gerar fontes Python pelo gerador dono, conferir diff e checks. Registrar MP-30 e comitar.
 
-**Conferência da MP-30 na integração:** tipos e testes dirigidos aprovados após correções. A divergência da paleta (45 codecs visíveis em seis subcategorias) foi corrigida na sessão externa sem ocultar blocos: cinco subcategorias e as seções do JavaScript, com a forma na regra ao lado do conceito; aguarda a conferência da integração. Teste de mapa de fonte e rótulo do valor de regra entregues em `5afe68b21` e `3a9930071`. SDK/release da MP-22 continuam sendo dependências reais. Ver [QA da MP-30](../../../qa/multiplayer/MP-30.md).
+**Conferência da MP-30 na integração:** a superfície foi incorporada como `46e97eb76`, `7c21eca32` e `6a52e4447`, sem ocultar blocos. A integração corrigiu as duas asserções de tipos e o tutor, que podia abrir outro ramo ou fechar a seção atual. A suíte completa passou com 13.094 testes e zero falhas. Teste de mapa de fonte e rótulo do valor de regra entregues em `5afe68b21` e `3a9930071`. SDK/release da MP-22 continuam sendo dependências reais. Ver [QA da MP-30](../../../qa/multiplayer/MP-30.md).
 
 ## MP-31 · Formato do projeto e publicação imutável
 
-**Estado:** parte local implementada e revisada em `6d3c1fef3` a `eff64b430`, na branch `feat/multiplayer-projeto-mp31`: registro no documento v3, conferência, cópias sem dados de sala e conversão para o formato 3 com cópia do original. Não concluída: faltam a publicação no servidor, a MP-27, a MP-22, os parâmetros pedagógicos (sem contrato), a suíte completa e o typecheck. Ver [evidências MP-31](../../../qa/multiplayer/MP-31.md).
+**Estado:** parte local incorporada e revisada na frente principal: registro no documento v3, conferência, cópias sem dados de sala e conversão para o formato 3 com cópia do original. A integração corrigiu o vazamento de `roomId` e duas corridas com a abertura do editor. Suíte completa, tipos dos consumidores e geração do runtime aprovados; nenhum deploy. Não concluída: faltam a publicação no servidor, a MP-27, a MP-22, os parâmetros pedagógicos (sem contrato), as telas e os aceites integrados. Ver [revisão da integração](../../../qa/multiplayer/integracao-editor-20261202.md) e [evidências MP-31](../../../qa/multiplayer/MP-31.md).
 
 **Depende de:** MP-02, MP-08, MP-27, MP-29, MP-30. **Produz:** migração de formato que guarda MultiplayerManifest/configuração sem segredos e pipeline publish que revalida compilação.
 
