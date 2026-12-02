@@ -26,6 +26,7 @@ import {
   PresentationError,
   type Unsubscribe,
 } from '../adapter-runtime-contract'
+import { simulatorControls } from '../simulator/rulesControls'
 
 export const GAME_2D_PRESENTATION: AdapterPresentationDescriptor = Object.freeze({
   engineId: 'game-2d',
@@ -57,6 +58,8 @@ export function createGame2dAdapter(runtime: Game2dRuntimeBridge): Adapter {
   let last: ParticipantState | null = null
   let queued: PlayerInput[] = []
   let seq = 0
+  let movementAction: string | null = null
+  let movementPulse: PlayerInput | null = null
   let subscriptions: Unsubscribe[] = []
 
   const ensureAttached = () => {
@@ -99,7 +102,10 @@ export function createGame2dAdapter(runtime: Game2dRuntimeBridge): Adapter {
   function onLifecycle(event: 'stop' | 'restart' | 'dispose') {
     // Na pausa a ponte já soltou as teclas: a entrada zero fica na fila para o kernel parar o
     // personagem quando a sala voltar (descartá-la deixaria o último movimento valendo).
-    if (event === 'stop') return
+    if (event === 'stop') {
+      movementPulse = null
+      return
+    }
     // Os handles morreram com a execução anterior (restart) ou com a ponte (dispose).
     bound.clear()
     if (event === 'restart' && last) reconcile(last)
@@ -110,6 +116,7 @@ export function createGame2dAdapter(runtime: Game2dRuntimeBridge): Adapter {
     for (const unsubscribe of subscriptions) unsubscribe()
     subscriptions = []
     queued = []
+    movementPulse = null
     attached = false
   }
 
@@ -127,26 +134,43 @@ export function createGame2dAdapter(runtime: Game2dRuntimeBridge): Adapter {
         ),
       )
       slot = context.playerSlot
+      movementAction = simulatorControls(context.rules).movement?.action ?? null
       attached = true
-      subscriptions = [
-        runtime.subscribeInput((input) => {
-          if (!attached) return
-          // Movimento contínuo: vale o mais recente; botões entram todos, na ordem.
-          if (
-            queued.length &&
-            queued[queued.length - 1]!.action === input.action &&
-            input.values.length
-          )
-            queued[queued.length - 1] = input
-          else queued.push(input)
-        }),
-        runtime.subscribeLifecycle(onLifecycle),
-      ]
+      try {
+        subscriptions.push(
+          runtime.subscribeInput((input) => {
+            if (!attached) return
+            if (input.action === movementAction && input.values.some((value) => value !== 0))
+              movementPulse = input
+            // Movimento contínuo: vale o mais recente; botões entram todos, na ordem.
+            const movementIndex =
+              input.action === movementAction
+                ? queued.findIndex((pending) => pending.action === movementAction)
+                : -1
+            if (movementIndex >= 0) queued[movementIndex] = input
+            else queued.push(input)
+          }),
+        )
+        subscriptions.push(runtime.subscribeLifecycle(onLifecycle))
+      } catch (error) {
+        release()
+        throw error
+      }
     },
     collectInput(tick) {
       ensureAttached()
-      const inputs = queued.map((input) => ({ ...input, seq: ++seq, tick }))
+      const pending = queued
       queued = []
+      const index = pending.findIndex((input) => input.action === movementAction)
+      const latest = pending[index]
+      if (latest && movementPulse && latest.values.every((value) => value === 0)) {
+        // A complete press/release between ticks still gets one simulation tick.
+        // The release remains queued for the next tick so velocity cannot stick.
+        pending[index] = movementPulse
+        queued.push(latest)
+      }
+      movementPulse = null
+      const inputs = pending.map((input) => ({ ...input, seq: ++seq, tick }))
       return inputs
     },
     applyConfirmed(state, effects: readonly ConfirmedEffect[]) {

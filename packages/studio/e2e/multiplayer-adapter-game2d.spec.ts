@@ -134,7 +134,7 @@ async function open(page: Page) {
   await page.route('**/rules.json', (route) =>
     route.fulfill({ body: rules, contentType: 'application/json' }),
   )
-  await page.goto(url)
+  await page.goto(`${url}?engine=${encodeURIComponent(test.info().project.name)}`)
   await expect(page.locator('[data-sz-mp33-status="ready"]')).toBeVisible({ timeout: 60_000 })
   expect((await proof(page)).kernelHash).toBe(createHash('sha256').update(kernel).digest('hex'))
 }
@@ -182,7 +182,7 @@ test('o harness aprova o Jogo 2D nos três modos, com o runtime real no Chromium
   )
   expect(failures).toEqual([])
   for (const evidence of evidences) {
-    expect(evidence).toMatchObject({ passed: true, environment: 'chromium', scope: 'local' })
+    expect(evidence).toMatchObject({ passed: true, environment: info.project.name, scope: 'local' })
     expect(evidence.pending.length).toBeGreaterThan(0)
   }
   const summary = evidences.map((evidence) => ({
@@ -239,6 +239,7 @@ test('partida ao vivo: canvas pintados, teclado só move o próprio herói, priv
   await expect(page.locator('[data-sz-mp-frame]')).toHaveCount(0)
   // As checagens do harness valeram também durante a partida ao vivo.
   await expect.poll(async () => (await proof(page)).liveFailures).toEqual([])
+  expect((await proof(page)).error).toBeNull()
 })
 
 test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas, com as telas abertas', async ({
@@ -264,10 +265,12 @@ test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas, 
 
 test('cem recomeços e dez encerramentos no navegador: réplicas, listeners, kernel e memória', async ({
   page,
+  browserName,
 }, info) => {
   test.setTimeout(300_000)
   await open(page)
   const heap = async () => {
+    if (browserName !== 'chromium') return null
     const client = await page.context().newCDPSession(page)
     await client.send('Performance.enable')
     await client.send('HeapProfiler.collectGarbage')

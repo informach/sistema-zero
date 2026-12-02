@@ -71,7 +71,7 @@ export interface AdapterEvidence {
   readonly checks: readonly AdapterCheck[]
   readonly artifactHashes: Readonly<Record<string, string>>
   /** Onde rodou: runtime real numa janela falsa do Bun ou no Chromium. */
-  readonly environment: 'bun-window-falsa' | 'chromium'
+  readonly environment: 'bun-window-falsa' | 'chromium' | 'firefox' | 'webkit'
   /** Sempre local: nenhuma destas verificações vale como homologação online. */
   readonly scope: 'local'
   /** `official` ou `fixture:<nome>`: o runner de release só aceita `official`. */
@@ -195,11 +195,16 @@ class Match {
       networkSeed: 0x33,
     })
     const match = new Match(room, rules, scenario, ledger, request)
-    for (const slot of SLOTS) await room.join(slot)
-    await room.start()
-    for (const slot of SLOTS) match.seats.set(slot, match.createSeat(slot))
-    for (const slot of SLOTS) await match.attach(slot)
-    return match
+    try {
+      for (const slot of SLOTS) await room.join(slot)
+      await room.start()
+      for (const slot of SLOTS) match.seats.set(slot, match.createSeat(slot))
+      for (const slot of SLOTS) await match.attach(slot)
+      return match
+    } catch (error) {
+      await match.close()
+      throw error
+    }
   }
 
   private createSeat(slot: PlayerSlot): Seat {
@@ -577,21 +582,28 @@ const reconexao: ScenarioRun = async (match) => {
     (slot) => hero && match.seat(slot).host.findBoundEntity(hero.entityId) === null,
   )
   await match.room.join(3)
-  await match.until('a vaga 3 voltar', () => match.room.stats().players.includes(3), 30)
-  // A previsão da vaga nova compila o kernel fora do passo (MP-32): espera em tempo real, com a
-  // sala andando, como numa partida de verdade.
-  await match.until(
-    'a vaga 3 conectar',
-    () => {
-      try {
-        return match.room.view(3).current().confirmed !== null
-      } catch {
-        return false
-      }
-    },
-    300,
-    20,
+  // The replay advances the same four ticks while the new prediction initializes.
+  // Native compilation time must not choose how many authoritative frames are replayed.
+  await match.advance(4)
+  match.ledger.expect(
+    'reconnect',
+    match.scenario,
+    match.room.stats().players.includes(3),
+    () => 'a vaga 3 não foi admitida no ponto seguro dos quatro ticks previstos',
   )
+  let connected = false
+  for (let attempt = 0; attempt < 300; attempt++) {
+    try {
+      connected = match.room.view(3).current().confirmed !== null
+    } catch {
+      connected = false
+    }
+    if (connected) break
+    // Preparation only: the kernel replay stays fixed. The six-second ceiling
+    // is the same as the previous 300 attempts at 20 ms each.
+    await new Promise((done) => setTimeout(done, 20))
+  }
+  if (!connected) throw new Error('A previsão da vaga 3 não ficou pronta no prazo de preparação.')
   await match.attach(3)
   await match.advance(5)
   const back = heroOf(match, 3)
@@ -766,14 +778,15 @@ async function runScenario(
   ledger: CheckLedger,
   label = definition.name,
 ): Promise<ScenarioHashes> {
-  const match = await Match.open(
-    request,
-    definition.variant(request.mode),
-    label,
-    ledger,
-    definition.network,
-  )
+  let match: Match | undefined
   try {
+    match = await Match.open(
+      request,
+      definition.variant(request.mode),
+      label,
+      ledger,
+      definition.network,
+    )
     await definition.run(match)
     for (const seat of match.seats.values()) match.inspect(seat, true)
     return await match.hashes()
@@ -783,9 +796,11 @@ async function runScenario(
       label,
       `o cenário parou: ${error instanceof Error ? error.message : String(error)}`,
     )
-    return await match.hashes()
+    return match
+      ? await match.hashes()
+      : { kernel: await sha256('null'), presentation: await sha256('[]') }
   } finally {
-    await match.close()
+    await match?.close()
   }
 }
 
@@ -839,6 +854,17 @@ export async function runAdapterVerification(
       scenario.modes.includes(request.mode) &&
       (!request.scenarios || request.scenarios.includes(scenario.name)),
   )
+  if (
+    !selected.length ||
+    request.scenarios?.some((name) => !selected.some((scenario) => scenario.name === name))
+  ) {
+    ledger.fail(
+      'checks-complete',
+      'registro',
+      'A seleção precisa conter cenários existentes para o modo solicitado.',
+    )
+    return evidence(request, ledger, stateHashes)
+  }
   for (const scenario of selected)
     stateHashes[scenario.name] = await runScenario(request, scenario, ledger)
   if (!request.scenarios) {
@@ -857,16 +883,24 @@ export async function runAdapterVerification(
   // Reprodução: a mesma partida com as mesmas sementes dá os mesmos hashes.
   const first = selected.find((scenario) => scenario.name === 'partida')
   if (first) {
-    const again = await runScenario(request, first, new CheckLedger(), 'partida')
+    const replay = new CheckLedger()
+    const again = await runScenario(request, first, replay, 'partida')
+    const failures = replay.list().filter((check) => !check.passed)
+    for (const check of failures)
+      ledger.fail(check.name, `replay:${check.scenario}`, check.detail ?? 'A reprodução reprovou.')
     const original = stateHashes.partida!
     ledger.expect(
       'deterministic-replay',
       'partida',
-      again.kernel === original.kernel && again.presentation === original.presentation,
+      failures.length === 0 &&
+        again.kernel === original.kernel &&
+        again.presentation === original.presentation,
       () =>
-        `segunda rodada com hashes diferentes: kernel ${original.kernel.slice(0, 12)}→` +
-        `${again.kernel.slice(0, 12)}, tela ${original.presentation.slice(0, 12)}→` +
-        `${again.presentation.slice(0, 12)}`,
+        failures.length
+          ? `segunda rodada reprovou: ${failures.map((check) => check.name).join(', ')}`
+          : `segunda rodada com hashes diferentes: kernel ${original.kernel.slice(0, 12)}→` +
+            `${again.kernel.slice(0, 12)}, tela ${original.presentation.slice(0, 12)}→` +
+            `${again.presentation.slice(0, 12)}`,
     )
   }
   return evidence(request, ledger, stateHashes)
@@ -882,6 +916,31 @@ export interface CycleSample {
   /** Listeners a mais que a ponte deixou em cada janela (constante enquanto ligada). */
   readonly listenerDelta: readonly number[]
   readonly memory: number | null
+}
+
+/** The exported checks must reject a bad sample even outside the test assertion layer. */
+export function inspectCycleSample(
+  sample: CycleSample,
+  baseline: { entities: number; listenerDelta: readonly number[] },
+  ledger: CheckLedger,
+) {
+  const sameReplicas =
+    sample.entities > 0 &&
+    sample.entities === baseline.entities &&
+    sample.replicas.length === SLOTS.length &&
+    sample.replicas.every((count) => count === sample.entities)
+  const sameListeners =
+    sample.listenerDelta.length === SLOTS.length &&
+    sample.listenerDelta.every((count, index) => count === baseline.listenerDelta[index])
+  ledger.expect(
+    'reset',
+    'ciclos',
+    sameReplicas && sameListeners && sample.kernelInstances === 5,
+    () =>
+      `ciclo ${sample.cycle}: ${sample.entities} entidades (esperado ${baseline.entities}); ` +
+      `réplicas=${JSON.stringify(sample.replicas)}, listeners=${JSON.stringify(sample.listenerDelta)}, ` +
+      `kernels=${sample.kernelInstances}`,
+  )
 }
 
 /** Leitura de um ciclo, feita sobre a partida recebida (nunca sobre a variável do laço). */
@@ -921,6 +980,8 @@ export async function runResetCycles(
   const samples: CycleSample[] = []
   let match = await Match.open(request, request.mode, 'ciclos', ledger)
   await match.advance(2)
+  const baseline = sampleCycle(match, 0, false, undefined)
+  inspectCycleSample(baseline, baseline, ledger)
   try {
     for (let cycle = 1; cycle <= options.cycles; cycle++) {
       const dispose = cycle % options.disposeEvery === 0
@@ -929,7 +990,9 @@ export async function runResetCycles(
         match = await Match.open(request, request.mode, 'ciclos', ledger)
       } else await match.resetRoom()
       await match.advance(2)
-      samples.push(sampleCycle(match, cycle, dispose, options.memory))
+      const sample = sampleCycle(match, cycle, dispose, options.memory)
+      inspectCycleSample(sample, baseline, ledger)
+      samples.push(sample)
     }
   } finally {
     await match.close()
@@ -955,8 +1018,16 @@ export async function openLiveMatch(
 ): Promise<LiveMatch> {
   const ledger = new CheckLedger()
   const match = await Match.open(request, variant, 'ao-vivo', ledger)
+  let advances: Promise<void> = Promise.resolve()
+  let closing: Promise<AdapterCheck[]> | null = null
   return {
-    advance: () => match.advance(),
+    advance() {
+      if (closing)
+        return Promise.reject(new LocalRoomError('DISPOSED', 'A partida local foi encerrada.'))
+      const pending = advances.then(() => match.advance())
+      advances = pending.catch(() => undefined)
+      return pending
+    },
     tick: () => match.room.stats().tick,
     heroPosition(owner, viewer = owner) {
       const hero = heroOf(match, owner, viewer)
@@ -970,9 +1041,12 @@ export async function openLiveMatch(
       }))
     },
     replicas: (slot) => match.seat(slot).observed.liveReplicas().length,
-    async close() {
-      await match.close()
-      return ledger.list()
+    close() {
+      closing ??= advances.then(async () => {
+        await match.close()
+        return ledger.list()
+      })
+      return closing
     },
   }
 }

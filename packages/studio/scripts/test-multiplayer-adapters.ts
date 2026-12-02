@@ -40,7 +40,9 @@ export function parseRunnerArguments(argv: readonly string[]): RunnerOptions {
   let target: string = 'browser'
   let out: string | null = null
   for (const argument of argv) {
-    const [flag, value] = argument.split('=', 2) as [string, string | undefined]
+    const separator = argument.indexOf('=')
+    const flag = separator < 0 ? argument : argument.slice(0, separator)
+    const value = separator < 0 ? undefined : argument.slice(separator + 1)
     if (flag === '--engine' && value) engine = value
     else if (flag === '--mode' && value) modes = [...(modes ?? []), value as MultiplayerMode]
     else if (flag === '--all-modes' && value === undefined) modes = [...MODES]
@@ -52,7 +54,7 @@ export function parseRunnerArguments(argv: readonly string[]): RunnerOptions {
       )
     else throw new RunnerUsageError(`Argumento desconhecido: ${argument}`)
   }
-  if (!engine || !(engine in MULTIPLAYER_ENGINE_LANGUAGES))
+  if (!engine || !Object.hasOwn(MULTIPLAYER_ENGINE_LANGUAGES, engine))
     throw new RunnerUsageError(`Informe --engine=<id> de um motor conhecido (recebi ${engine}).`)
   if (!modes?.length) throw new RunnerUsageError('Informe --mode=<modo> ou --all-modes.')
   for (const mode of modes)
@@ -69,7 +71,7 @@ export async function runAdapterRunner(options: RunnerOptions) {
   return {
     runner: 'test:multiplayer-adapters',
     scope: 'local' as const,
-    passed: evidences.every((evidence) => evidence.passed),
+    passed: evidences.length > 0 && evidences.every((evidence) => evidence.passed),
     evidences,
   }
 }

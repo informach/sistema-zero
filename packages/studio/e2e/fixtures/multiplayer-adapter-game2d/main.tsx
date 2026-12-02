@@ -150,8 +150,11 @@ function Fixture() {
   useEffect(() => {
     loadInputs().then(
       ({ kernel, compiled }) => {
+        const engine = new URLSearchParams(location.search).get('engine')
+        if (engine !== 'chromium' && engine !== 'firefox' && engine !== 'webkit')
+          throw new Error('O teste deve informar o motor do navegador.')
         environment.current = {
-          name: 'chromium',
+          name: engine,
           kernel,
           rules: compiled.rules,
           createWindow: (slot) => createFrameWindow(hosts.current[slot]!, slot),
@@ -215,6 +218,7 @@ function Fixture() {
       match
         .advance()
         .then(() => {
+          if (live.current !== match) return
           if (match.tick() % 5 !== 0) return
           setProof((current) => ({
             ...current,
@@ -228,7 +232,9 @@ function Fixture() {
             },
           }))
         })
-        .catch((error) => setProof((current) => ({ ...current, error: String(error) })))
+        .catch((error) => {
+          if (live.current === match) setProof((current) => ({ ...current, error: String(error) }))
+        })
         .finally(() => {
           busy = false
         })

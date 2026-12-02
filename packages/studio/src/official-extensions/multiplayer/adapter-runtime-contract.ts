@@ -221,6 +221,19 @@ export function decodeParticipantState(bytes: Uint8Array): ParticipantState {
   const privateState = parsePrivateStateShape(record.privateState)
   if (!publicState.ok || !privateState.ok)
     throw new PresentationError('STATE_INVALID', 'Estado confirmado fora do formato do kernel.')
+  const pub = publicState.value
+  const own = privateState.value
+  if (
+    pub.tick !== own.tick ||
+    pub.revision !== own.revision ||
+    !pub.players.includes(own.playerSlot) ||
+    pub.seatEpochs.find((seat) => seat.playerSlot === own.playerSlot)?.epoch !== own.seatEpoch ||
+    own.entities.some((entity) => entity.ownerSlot !== own.playerSlot)
+  )
+    throw new PresentationError(
+      'STATE_INVALID',
+      'Estado público e privado de participações diferentes.',
+    )
   return { publicState: publicState.value, privateState: privateState.value }
 }
 

@@ -105,9 +105,9 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-30 | Catálogo/codecs Python | 08,22,29 | [ ] [Integração parcial e achados](../../../qa/multiplayer/MP-30.md) |
 | MP-31 | Formato e publicação | 02,08,27,29,30 | [ ] [Persistência local e revisão da integração](../../../qa/multiplayer/integracao-editor-20261202.md) |
 | MP-32 | Simulador quatro pessoas | 07,21,22,31 | [ ] [Núcleo local e revisão da integração](../../../qa/multiplayer/MP-32-integracao-20261202.md); faltam ponte, motores e servidor reais |
-| MP-33 | Harness de adapters | 05-08,18,21,22,32 | [ ] |
-| MP-34 | game-2d | 08,18,21,31,33 | [ ] |
-| MP-35 | game-2d-advanced | 08,18,21,31,33 | [ ] |
+| MP-33 | Harness de adapters | 05-08,18,21,22,32 | [ ] [Revisão local e paridade em quatro ambientes](../../../qa/multiplayer/MP-33-integracao-20261202.md); dependências online pendentes |
+| MP-34 | game-2d | 08,18,21,31,33 | [ ] [Ponte e adaptador locais](../../../qa/multiplayer/MP-33-integracao-20261202.md); aceite completo pendente |
+| MP-35 | game-2d-advanced | 08,18,21,31,33 | [ ] [Escopo independente para a sessão externa](../../../qa/multiplayer/MP-35-tarefa-adaptador-local-20261202.md) |
 | MP-36 | game-3d | 08,18,21,31,33 | [ ] |
 | MP-37 | game-3d-advanced | 08,18,21,31,33 | [ ] |
 | MP-38 | world-3d | 08,18,21,31,33 | [ ] |

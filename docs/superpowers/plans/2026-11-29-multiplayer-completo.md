@@ -121,6 +121,8 @@ Atualização de 02/12: as entregas locais da MP-31 e da superfície Python fora
 
 Recebimento da MP-32 em 02/12: os sete commits externos foram incorporados à frente principal. A [revisão da integração](../../qa/multiplayer/MP-32-integracao-20261202.md) corrigiu participação antiga, filas/reenvios, pausa, descarte, supervisão, toque e acessibilidade. O kernel ganhou qualificação comum e preparo para os três motores de navegador no CI. A suíte completa passou com 13.159 testes; os três navegadores passaram com 26 testes e uma exceção de toque no Firefox. A checagem global final de tipos passou. MP-32 continua aberta por MP-18/21/22 e pelos adaptadores reais; nenhum deploy foi feito. O total integralmente aceito permanece em 10 de 64.
 
+Recebimento da MP-33 em 02/12: incorporados os oito commits externos, incluindo o trecho local da MP-34. A [revisão corrente](../../qa/multiplayer/MP-33-integracao-20261202.md) registra correções de preparação, input, encerramento, validação das evidências e replay, além dos três navegadores e da paridade local entre quatro ambientes. A suíte global passou com 13.198 testes, sete pulados e zero falhas; tipos globais aprovados. A entrega externa da MP-35 foi recebida ao final desta conferência e será revisada com a base e o runner comuns, incluindo o reenvio contínuo do movimento nos dois motores. A sessão externa pode avançar na ponte local da MP-36. MP-33/34/35 continuam parciais; o total integralmente aceito permanece em 10 de 64.
+
 ## 6. Marcos de integração da versão completa
 
 | Marco | Prova para encerrar | Ainda não é conclusão do produto |

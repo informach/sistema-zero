@@ -171,14 +171,26 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
   }
 
   function emitLifecycle(event: RuntimeLifecycleEvent) {
-    for (const listener of [...lifecycleListeners]) listener(event)
+    for (const listener of [...lifecycleListeners]) {
+      try {
+        listener(event)
+      } catch (error) {
+        console.error('[multiplayer-adapter] observador de lifecycle falhou', error)
+      }
+    }
   }
 
   function emitInput(action: string, values: readonly number[]) {
     seq++
     // O tick é carimbado pelo adaptador em `collectInput`; aqui só a ordem local importa.
     const input: PlayerInput = { seq, tick: 0, action, values }
-    for (const listener of [...inputListeners]) listener(input)
+    for (const listener of [...inputListeners]) {
+      try {
+        listener(input)
+      } catch (error) {
+        console.error('[multiplayer-adapter] observador de entrada falhou', error)
+      }
+    }
   }
 
   function emitMovement() {
@@ -423,8 +435,8 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
     },
     dispose() {
       if (disposed) return
-      emitLifecycle('dispose')
       disposed = true
+      emitLifecycle('dispose')
       destroyAll(false)
       stopDraw?.()
       stopDraw = null

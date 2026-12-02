@@ -18,7 +18,7 @@ Cada tarefa abaixo depende de MP-08, MP-18, MP-21, MP-31 e MP-33. A tarefa produ
 
 ## MP-34 · Jogo 2D
 
-**Estado:** trecho local entregue com a MP-33 em 02/12/2026, sem integração: ponte de apresentação (`adapters/game2dRuntimeBridge.ts`, só pela API pública do runtime, sem alterar `game-2d/runtime*`) e `createGame2dAdapter`, aprovados pelo harness nos três modos no alvo `browser` (local). Não concluída: registro no produto e ligação com a prévia (MP-21/22), servidor (MP-18), fase e respawn, diagnóstico de bloco local em sprite compartilhado e homologação. Ver [MP-33](../../../qa/multiplayer/MP-33.md).
+**Estado:** ponte e adaptador locais incorporados com a MP-33 em 02/12/2026 e corrigidos na [revisão da integração](../../../qa/multiplayer/MP-33-integracao-20261202.md). A ponte usa a API pública do runtime, sem alterar `game-2d/runtime*`. Três modalidades e híbrido conferidos localmente no Bun e nos três navegadores, com paridade de hashes. O pulso de input entre ticks foi corrigido. Não concluída: registro no produto, prévia/SDK (MP-21/22), servidor (MP-18), fase/respawn, diagnóstico de movimento local em sprite compartilhado, controles completos e homologação assinada.
 
 **Arquivos:** criar `packages/studio/src/official-extensions/multiplayer/adapters/game2d.ts`, `game2d.test.ts`; modificar `official-extensions/game-2d/{runtime,runtimeContract,classicContracts,classicIR,actionIR}.ts` e registro do adapter.
 
