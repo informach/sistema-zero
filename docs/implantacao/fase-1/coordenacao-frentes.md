@@ -37,6 +37,36 @@ conversas fecha writer+status+rota+evento na mesma TX e adapta o aceite SQL.
 
 # Coordenação das frentes — fase 1
 
+**02/12 — P1-14 (frente Claude Code ex-P1-09): entregue para conferência, sem aceite.**
+Staging: reserva 749030406; implementação 827826e86, 20f2b42b2, aa934b35d,
+1254cf534, 688df3346, 15f065ae3, ff66af1b2, c72a0bdd4, c27dadc2a, 69bef24d7,
+0ac58b375; revisão 41069e1f9; docs ae10a8793; testes da sabotagem 00bc1424e.
+Migrations: Members 0208_kind_angel (help_requests, help_routes,
+help_route_events; nenhuma tabela existente alterada) e Helpdesk
+0021_abnormal_veda (expansão de tickets e ticket_access_exclusions). Guia e
+roteiro: ajuda-recados-moderacao.md. Provas locais, um arquivo por vez com
+Postgres descartável: Core 15; Members SQL 17, probe 1, aula 15, unidade 5;
+Helpdesk SQL 11 e assertP114; Hub 5+2; Gateway 4; Kids 7; Messaging 2. GitHub:
+SQL e interfaces verdes em ae10a8793, com a prova de navegador da ajuda; tipos
+verdes em d01af0068; CI geral cancelado por publicações seguidas, sem verde
+completo. Revisão independente: 11 achados, 9 corrigidos com teste e 2
+registrados abaixo. Sabotagem: 37 casos, 37 acusados. 00bc1424e só acrescenta
+testes, inclusive em tests/db/support-routing.test.ts, que a frente de conversas
+vai adaptar ao writer na mesma TX.
+Integração não concluída: Auth (sessão de estudo, guardian-authorization
+communicate, institution-links/check, consent-state) só por dublês validados
+pelos schemas do Core; o adaptador de vínculos rodou por HTTP real contra
+servidor local rotulado. Para a coordenação (módulos reservados): expurgo das
+help_* no user-data-purge (P1-02); recado geral vazio se o núcleo antigo cair
+entre conversa e mensagem; vínculo criado depois do token só entra na
+renovação, até a lista S2S do Auth; Hub sem AUTH_BASE_URL/AUTH_INTERNAL_TOKEN
+deixa a checagem de publicação desligada (aviso no boot); seed do template
+helpdesk-reply-protegido não rodado. Dependências abertas: preferência
+principal e lista S2S de vínculos (P1-02/Auth), P1-03, P1-11, oficina oficial
+(P1-15/16), lista S2S de responsáveis e destino institucional (F2). Responsável
+nominal das filas fica com a direção; prazos só os da proposta comercial. Sem
+venda, produção, envio real nem variável alterada.
+
 **02/12 — integração da unidade comercial e coordenação de novas migrations.**
 A coordenação integrou a entrega B5 da P1-10 e a reserva da P1-14, preservando
 as evidências de ambas. O commit1b624a9d4 contém a unidade comercial revisada,

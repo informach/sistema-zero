@@ -2487,9 +2487,133 @@
       "dependencies": ["P1-02", "P1-03", "P1-11"],
       "requirements": ["R12", "R50", "R51", "R54", "R57", "R78", "R79", "R94", "R95"],
       "acceptance": ["T12", "T19", "T27", "T36"],
-      "status": "pending",
-      "evidence": [],
-      "limitations": []
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "implementation_front_publication",
+          "commits": [
+            "749030406",
+            "827826e86",
+            "20f2b42b2",
+            "aa934b35d",
+            "1254cf534",
+            "688df3346",
+            "15f065ae3",
+            "ff66af1b2",
+            "c72a0bdd4",
+            "c27dadc2a",
+            "69bef24d7",
+            "0ac58b375",
+            "41069e1f9",
+            "ae10a8793",
+            "00bc1424e"
+          ],
+          "migrations": {
+            "members": "0208_kind_angel (help_requests, help_routes, help_route_events; no existing table altered)",
+            "helpdesk": "0021_abnormal_veda (tickets purpose/protection/subject/requester kind, nullable requester_email by CHECK, ticket_access_exclusions)"
+          },
+          "guide": "docs/implantacao/fase-1/ajuda-recados-moderacao.md",
+          "scope": "Server-routed child help (origin verified, strict body, no recipient from the browser): no active link -> Sistema Zero recado in the existing inbox; links without a valid principal -> private route_pending with the family; Auth outage -> 503 with nothing stored. Guardian reads child conversations with current communicate permission (404 otherwise, read-only). Helpdesk own channels before any profile (financial, privacy, safety); privacy and safety protected: admin/superadmin only, exclusion of the cited person, no AI (also by CHECK), neutral e-mail. Child protected report without account ownership, receipt only, no reply. Hub blocks child publication in Sistema Zero spaces only on guardian refusal (503 on Auth outage); moderation follows the space owner. Admin route/history panel and queue counts; Kids help center and parents area; helpdesk-app protected card."
+        },
+        {
+          "kind": "local_verification",
+          "database": "disposable PostgreSQL 16 with official migrations (ACCESS_RIGHTS_TEST_REQUIRED=1, HELPDESK_TEST_REQUIRED=1)",
+          "core": {
+            "file": "tests/support-routing-contracts.test.ts",
+            "passed": 15,
+            "failed": 0
+          },
+          "membersSql": {
+            "file": "tests/db/support-routing.test.ts",
+            "passed": 17,
+            "failed": 0
+          },
+          "membersProbe": {
+            "file": "tests/proposta/p1-14.test.ts",
+            "passed": 1,
+            "failed": 0
+          },
+          "membersComposition": {
+            "file": "tests/db/pinta-recovery-help-http.test.ts",
+            "passed": 2,
+            "failed": 0
+          },
+          "membersLearning": {
+            "file": "tests/integration/learning.test.ts",
+            "passed": 15,
+            "failed": 0
+          },
+          "membersUnit": {
+            "file": "tests/unit/support-route.test.ts",
+            "passed": 5,
+            "failed": 0
+          },
+          "helpdeskSql": {
+            "file": "tests/integration/drizzle-protected-tickets.test.ts",
+            "passed": 11,
+            "failed": 0
+          },
+          "helpdeskProbe": {
+            "file": "tests/proposta/p1-14.test.ts",
+            "assert": "assertP114",
+            "passed": 1,
+            "failed": 0
+          },
+          "helpdeskRegression": "customer-tickets 9, tickets 11, reply 19, ai 6, triage 11+28, stats 3, ingest 19, drizzle repositories/triage/automation/reply/outbox/ingestion green",
+          "hub": {
+            "consent": 5,
+            "moderationOwner": 2,
+            "showcase": 44,
+            "institutionModeration": 7,
+            "failed": 0
+          },
+          "gateway": {
+            "supportRoutingConfig": 4,
+            "config": 63,
+            "routeRegistry": 40,
+            "kidsPolicy": 25,
+            "failed": 0
+          },
+          "kids": {
+            "supportRouting": 7,
+            "lessonSections": 49,
+            "helpdeskConversation": 5,
+            "failed": 0
+          },
+          "messaging": {
+            "protectedCopy": 2,
+            "failed": 0
+          },
+          "sabotage": {
+            "cases": 37,
+            "detected": 37,
+            "method": "one protection broken per run, targeted single-file suite, restored by inverse replacement with SHA-256 check; 4 rounds, survivors closed by new tests in 00bc1424e"
+          },
+          "qualification": "Single-file local runs and Biome only; types, builds, browser proof and full suites run on GitHub. Auth producers (study session, guardian authorization, institution-link check) are labelled doubles validated by Core schemas; the Members affiliation adapter is exercised over real HTTP against a local labelled server. Doubles do not count as integration acceptance."
+        },
+        {
+          "kind": "independent_review",
+          "findings": 11,
+          "corrected": 9,
+          "registered": 2,
+          "unconfirmedRisk": 1,
+          "fixCommit": "41069e1f9",
+          "scope": "Corrected with tests: pool exhaustion in delivery (lease instead of row lock held across the writer), protected ticket re-promotion violating the AI CHECK, child report \"about\" dropped, stats counting protected cases for staff, self-exclusion leaving a case unreachable, guardian pagination, stuck delivering requests (UTF-16 cap + cancel), token claim cap, UI copy/AI button/summary error. Registered for coordination (reserved P1-02 modules): account/profile purge must delete help_* rows; legacy thread writer is not atomic (rare empty general thread). Residual: token-claim window for links created after the current token. Unconfirmed risk mitigated by copy: replies to the protected e-mail would land in the common mailbox."
+        },
+        {
+          "kind": "ci_observation",
+          "result": "GitHub: interfaces green with the new help-routing browser proof (run 46984328171 step \"Ajuda da criança...\"); types failures at 1254cf534/aa934b35d were this front (route param conflict and three type errors) fixed in ff66af1b2; later types failure at 0ac58b375 was in auth server.ts (coordination) and green at 312878db4; SQL green at 69bef24d7, d01af0068 and ae10a8793; interfaces green at ae10a8793; types green at d01af0068 (ae10a8793 still running at the last check). Global CI repeatedly cancelled by newer pushes; no green full CI declared."
+        }
+      ],
+      "limitations": [
+        "Aceite integrado pendente: P1-02 (preferência principal e lista S2S de vínculos no Auth, conversas canônicas, expurgo das tabelas help_*), P1-03 (direitos em sombra) e P1-11 (contexto de execução da atividade).",
+        "Destino institucional (F2) só como política testada; oficina oficial (P1-15/P1-16) responde indisponível; sem lista S2S de responsáveis, não há aviso externo de recado.",
+        "Checagem de publicação do Hub desligada onde o Hub não tem AUTH_BASE_URL/AUTH_INTERNAL_TOKEN (produção); seed do template helpdesk-reply-protegido não rodado.",
+        "Vínculo criado depois do token atual só entra na decisão na renovação do token (até a lista S2S do Auth).",
+        "Responsável nominal de cada fila a definir pela direção; prazos apenas os da proposta comercial.",
+        "Sem envio real, venda ou produção. Ajustes, integração e aceite final com a coordenação."
+      ],
+      "assignment": "Frente Claude Code (sessão ex-P1-09), repasse-p1-14-ajuda-recados-moderacao.md; entregue para conferência da coordenação, sem aceite."
     },
     {
       "id": "P1-15",
