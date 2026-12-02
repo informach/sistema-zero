@@ -1,5 +1,14 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — qualificação antecipada da imagem operacional.**
+c54500566 publica reconciliação ensaiada; tipos46820491077 eSQL46820491087 em
+execução, CIgeral46820491072 pendente. O workflow Members—imagem e operadores
+reusa o build/smoke real do job members-image para validar o empacotamento em
+paralelo quando Docker/CLI/artefatos mudam. Sem banco/rede no smoke, somente
+contents:read e concorrência porSHA sem cancelamento. O CIgeral e o aceite de
+implantação seguem obrigatórios. Não adicionar credenciais nem executar reparos
+de journal para acelerar o roteiro. Esse workflow ainda precisa sua execução.
+
 **02/12 — reconciliação histórica preparada e ensaiada, sem escrita em staging.**
 0059 original+carimbo corrigido e0091 retirada têm arquivos brutos/tuplas/âncoras
 exatas fora da cadeia ativa. O CLI conserva strict e appliedKnown reais, mostra
