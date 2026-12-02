@@ -78,6 +78,11 @@ export interface PythonBlockCodec {
   owner: PythonBlockOwner
   title: string
   category: PythonCategory | string
+  /**
+   * Seção da paleta dentro da categoria, como as seções das extensões JavaScript ("Na sua tela",
+   * "Regras do servidor"). Só apresentação: não entra no código nem no estado salvo do bloco.
+   */
+  section?: string
   level: 1 | 2 | 3
   role: PythonBlockRole
   help: string
