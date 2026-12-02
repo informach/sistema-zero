@@ -21,6 +21,7 @@ import {
   GAME_2D_ADVANCED_PIXELS_PER_UNIT,
   type Game2dAdvancedKernelPhysics,
 } from '../../game2dAdvancedPhysics'
+import { ADVANCED_SOLO_SCRIPT } from './project'
 
 export type AdvancedRulesVariant = 'cooperative' | 'turn-based' | 'competitive-action'
 
@@ -405,21 +406,6 @@ export function advancedRules(
     ],
   }
 }
-
-/**
- * A fábrica da parte individual do projeto: um cenário próprio desenhado pelo jogo (não é do
- * Multiplayer). No Estúdio o anfitrião a entrega a `runProject` (`GAME_2D_ADVANCED_LIFECYCLE`).
- */
-export const ADVANCED_SOLO_FACTORY = `function () {
-  var cenario = SZGameKit.createCharacter({ w: 48, h: 16, color: '#7c3aed' });
-  SZGameKit.placeCharacter(cenario, 16, SZGameKit.height() - 32);
-  window.cenario = cenario;
-  SZGameKit.onDraw(function () { SZGameKit.drawCharacter(cenario); });
-}`
-
-/** O projeto individual como a criança o escreve: roda igual com e sem a ponte. */
-export const ADVANCED_SOLO_SCRIPT = `SZGameKit.runProject(${ADVANCED_SOLO_FACTORY});
-SZGameKit.start();`
 
 /** O `script.js` do projeto: regras declaradas e a parte individual. */
 export function advancedProjectScript(

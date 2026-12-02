@@ -12,7 +12,7 @@
 import { gameKitRuntime } from '../../../../game-2d-advanced/runtime'
 import type { GameKitEntity, GameKitRuntimeApi } from '../../../../game-2d-advanced/runtimeContract'
 import type { Game2dAdvancedEventTarget } from '../../game2dAdvancedRuntimeBridge'
-import { ADVANCED_SOLO_FACTORY } from './rules'
+import { ADVANCED_SOLO_FACTORY } from './project'
 
 type Listener = (event: Record<string, unknown>) => void
 
