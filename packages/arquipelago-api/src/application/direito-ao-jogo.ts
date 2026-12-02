@@ -23,6 +23,7 @@ const TETO_DE_PERFIS = 20
 
 interface Guardado {
   direito: DireitoNoJogo
+  desde: number
   ate: number
 }
 
@@ -61,8 +62,10 @@ export class DireitoAoJogo {
     if (!jogador.contaId || !jogador.sessaoId) return 'indisponivel'
     const chave = `${jogador.id}:${jogador.sessaoId}`.toLowerCase()
     const agora = this.agora()
+    if (!Number.isFinite(agora)) return 'indisponivel'
     const guardado = this.sessoes.get(chave)
-    if (guardado && guardado.ate > agora) return guardado.direito
+    if (guardado && agora >= guardado.desde && guardado.ate > agora) return guardado.direito
+    this.sessoes.delete(chave)
     let decisao: AccessDecision
     try {
       decisao = await leitor.lerDireito({
@@ -82,12 +85,21 @@ export class DireitoAoJogo {
       decisao.status === 'allowed'
         ? Math.min(Date.parse(decisao.validUntil), agora + TETO_DO_CACHE_MS)
         : agora + TETO_DO_CACHE_MS
+    // O tempo de transporte também consome a janela; resposta tardia não autoriza nem é cacheada.
+    const recebidoEm = this.agora()
+    if (
+      !Number.isFinite(recebidoEm) ||
+      recebidoEm < agora ||
+      !Number.isFinite(ate) ||
+      recebidoEm >= ate
+    )
+      return 'indisponivel'
     if (!this.sessoes.has(chave) && this.sessoes.size >= MAXIMO_DE_SESSOES) {
       const maisAntiga = this.sessoes.keys().next().value
       if (maisAntiga !== undefined) this.sessoes.delete(maisAntiga)
     }
     this.sessoes.delete(chave)
-    this.sessoes.set(chave, { direito, ate })
+    this.sessoes.set(chave, { direito, desde: agora, ate })
     return direito
   }
 

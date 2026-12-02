@@ -44,6 +44,7 @@ import { ReadLearnerStorageService } from './application/internal/read-learner-s
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { ReadStaffAccessRightsAuthorityService } from './application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
+import { ReadStaffLearningPreviewService } from './application/internal/read-staff-learning-preview.service'
 import { ReadStaffRecipientDirectoryService } from './application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
@@ -141,6 +142,7 @@ import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/driz
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleStaffAccessRightsAuthorityRepository } from './infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/persistence/drizzle/staff-conversation-authority.repository'
+import { DrizzleStaffLearningPreviewRepository } from './infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from './infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
@@ -599,7 +601,7 @@ export async function createApplication(env: Env): Promise<Application> {
       ),
     ),
     familyAuthority: new DrizzleFamilyAuthorityRepository(db),
-    familyCommerceAuthority: new DrizzleFamilyCommerceAuthorityRepository(db),
+    familyCommerceAuthority: new DrizzleFamilyCommerceAuthorityRepository(db, () => new Date()),
     legacyFamilyBridge: new DrizzleLegacyFamilyBridgeRepository(db),
     readGuardianAuthorization: new ReadGuardianAuthorizationService(
       new DrizzleGuardianAuthorizationRepository(db),
@@ -634,6 +636,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     staffAccessRightsAuthority: new ReadStaffAccessRightsAuthorityService(
       new DrizzleStaffAccessRightsAuthorityRepository(db, () => new Date()),
+    ),
+    staffLearningPreview: new ReadStaffLearningPreviewService(
+      new DrizzleStaffLearningPreviewRepository(db, () => new Date()),
     ),
     staffConversationAuthority: new ReadStaffConversationAuthorityService(
       new DrizzleStaffConversationAuthorityRepository(db, () => new Date()),

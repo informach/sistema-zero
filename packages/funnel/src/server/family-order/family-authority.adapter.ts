@@ -1,0 +1,97 @@
+import {
+  FamilyCommerceCoverageRequestSchema,
+  FamilyCommerceCoverageResultSchema,
+  isCurrentFamilyCommerceProof,
+} from '@sistemazero/core/family-commerce'
+import {
+  type FamilyCommerceAuthorityRequest,
+  FamilyCommerceAuthorityRequestSchema,
+  FamilyCommerceAuthorityResultSchema,
+} from '@sistemazero/core/family-identity'
+import type { GatewayClient } from '../../lib/gateway-client'
+import {
+  type FamilyAuthority,
+  FamilyOrderConflictError,
+  OrderDependencyUnavailableError,
+} from './ports'
+
+/** Não promove resposta ausente, perfil estrangeiro ou leitura vencida a autoridade/cobertura. */
+export function gatewayFamilyAuthority(
+  gateway: GatewayClient,
+  clock: () => Date = () => new Date(),
+): FamilyAuthority {
+  const read = async (input: FamilyCommerceAuthorityRequest) => {
+    const request = FamilyCommerceAuthorityRequestSchema.parse(input),
+      startedAt = clock()
+    const response = await gateway.postSigned('/auth/internal/family-commerce-authority', request)
+    const parsed =
+      response.status === 200 ? FamilyCommerceAuthorityResultSchema.safeParse(response.body) : null
+    if (
+      !parsed?.success ||
+      (parsed.data.op !== 'checkout_scope' && parsed.data.op !== 'selection_scope') ||
+      !isCurrentFamilyCommerceProof(parsed.data, startedAt, clock()) ||
+      parsed.data.accountId !== ('accountId' in request ? request.accountId : undefined)
+    )
+      throw new OrderDependencyUnavailableError(
+        'P1-02',
+        'Não foi possível conferir a autoridade familiar atual.',
+      )
+    const result = parsed.data
+    return {
+      result,
+      assertCurrent() {
+        if (!isCurrentFamilyCommerceProof(result, startedAt, clock()))
+          throw new OrderDependencyUnavailableError(
+            'P1-02',
+            'A conferência de autoridade familiar venceu antes do efeito.',
+          )
+      },
+    }
+  }
+  return {
+    async buyerFamily(accountId, familyId) {
+      const { result, assertCurrent } = await read({
+        op: 'checkout_scope',
+        accountId,
+        ...(familyId ? { familyId } : {}),
+      })
+      if (result.op !== 'checkout_scope')
+        throw new OrderDependencyUnavailableError('P1-02', 'Resposta familiar divergente.')
+      if (familyId && result.family?.familyId !== familyId)
+        throw new FamilyOrderConflictError('A conta não administra a cobrança desta família.')
+      if (!result.family)
+        throw new FamilyOrderConflictError(
+          'A conta não administra a cobrança de uma família ativa.',
+        )
+      return { familyId: result.family.familyId, assertCurrent }
+    },
+    async canSelectProfiles(accountId, familyId, profileIds) {
+      const { result } = await read({ op: 'selection_scope', accountId, familyId, profileIds })
+      if (
+        result.op !== 'selection_scope' ||
+        result.familyId !== familyId ||
+        JSON.stringify(result.profileIds) !== JSON.stringify(profileIds)
+      )
+        throw new OrderDependencyUnavailableError('P1-02', 'Resposta de seleção divergente.')
+      return result.allowed
+    },
+    async coverage(input) {
+      const request = FamilyCommerceCoverageRequestSchema.parse(input),
+        startedAt = clock()
+      const response = await gateway.postSigned('/members/internal/commerce/coverage', request)
+      const parsed =
+        response.status === 200 ? FamilyCommerceCoverageResultSchema.safeParse(response.body) : null
+      if (
+        !parsed?.success ||
+        parsed.data.accountId !== request.accountId ||
+        parsed.data.familyId !== request.familyId ||
+        !isCurrentFamilyCommerceProof(parsed.data, startedAt, clock())
+      )
+        throw new OrderDependencyUnavailableError(
+          'members',
+          'Não foi possível conferir integralmente a cobertura desta família.',
+        )
+      return parsed.data.coverage
+    },
+  }
+}

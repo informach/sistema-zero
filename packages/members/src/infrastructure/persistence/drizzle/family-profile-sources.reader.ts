@@ -6,8 +6,9 @@ import {
   familyProfileSourcesPosition,
 } from '@sistemazero/core/profile-admission'
 import { and, eq, gt, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm'
+import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import type { Database } from './db'
-import { accessGrantSources, accessGrants, profileAllocations } from './schema'
+import { accessGrantSources, accessGrants, entitlements, profileAllocations } from './schema'
 
 /**
  * Snapshot read-only das fontes confirmadas da família com capacidade de perfis: vagas ativas e
@@ -58,6 +59,35 @@ export class DrizzleFamilyProfileSourcesReader {
           .limit(query.limit + 1)
         const hasMore = sources.length > query.limit
         const pageSources = sources.slice(0, query.limit)
+        const legacySources = pageSources.filter((source) => source.kind === 'legacy')
+        if (legacySources.length) {
+          const legacy = await tx
+            .select({
+              id: entitlements.id,
+              version: entitlements.version,
+              status: entitlements.status,
+            })
+            .from(entitlements)
+            .where(
+              inArray(
+                entitlements.id,
+                legacySources.map((source) => source.id),
+              ),
+            )
+          if (
+            legacySources.some(
+              (source) =>
+                !legacy.some(
+                  (row) =>
+                    row.id === source.id &&
+                    source.legacyEntitlementVersion !== null &&
+                    row.version === source.legacyEntitlementVersion &&
+                    row.status !== 'revoked',
+                ),
+            )
+          )
+            throw new ParentAuthorityUnavailableError()
+        }
         const last = pageSources.at(-1)
         const page = {
           limit: query.limit,

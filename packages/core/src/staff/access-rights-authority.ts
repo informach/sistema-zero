@@ -7,7 +7,7 @@ export const StaffAccessRightsRequestSchema = z
   .strictObject({
     purpose: z.literal('access_rights_admin'),
     actor: z.strictObject({ userId: IdentityUuidSchema, sessionId: IdentityUuidSchema }).readonly(),
-    action: z.enum(['read', 'grant_manual', 'revoke_manual']),
+    action: z.enum(['read', 'grant_manual', 'revoke_manual', 'migrate_legacy']),
   })
   .readonly()
 export type StaffAccessRightsRequest = z.infer<typeof StaffAccessRightsRequestSchema>

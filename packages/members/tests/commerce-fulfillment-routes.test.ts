@@ -13,6 +13,24 @@ const logger = createLogger({ level: 'error' })
 function app(calls: unknown[], token: string | null = TOKEN) {
   const service = new FulfillPurchasedComponentsService({
     clock: () => new Date(),
+    // Dublê só desta borda HTTP; a autoridade SQL/HTTP integrada tem bateria própria.
+    authority: {
+      async checkoutScope() {
+        throw new Error('Fora deste cenário de seleção.')
+      },
+      async selectionScope(accountId, familyId, profileIds) {
+        const now = new Date()
+        return {
+          op: 'selection_scope',
+          accountId,
+          familyId,
+          profileIds,
+          allowed: true,
+          checkedAt: now.toISOString(),
+          validUntil: new Date(now.getTime() + 2_000).toISOString(),
+        }
+      },
+    },
     purchases: {
       fulfill: async (body) => {
         calls.push(body)
@@ -49,7 +67,7 @@ const post = (
     new Request(`http://members.test/members/internal/commerce/${path}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...headers },
-      body: JSON.stringify(selection),
+      body: JSON.stringify({ accountId: randomUUID(), command: selection }),
     }),
   )
 
@@ -59,6 +77,7 @@ describe('P1-05: rotas internas da entrega', () => {
     const ok = await post(app(calls), { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel' })
     expect(ok.status).toBe(200)
     expect(ok.headers.get('cache-control')).toBe('private, no-store')
+    expect(calls[0]).toEqual(selection)
     const rejectedHeaders: Record<string, string>[] = [
       { 'x-internal-token': TOKEN, 'x-consumer-id': 'member-shell' },
       { 'x-internal-token': 'outro-token-qualquer-0123', 'x-consumer-id': 'funnel' },

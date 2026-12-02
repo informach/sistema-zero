@@ -233,11 +233,18 @@ export function createFamilyOrderStore(db: Database) {
   }
 
   /** Única porta de escrita depois da criação: trava o pedido, aplica o efeito e deriva o resto. */
-  async function change<T>(orderId: string, now: Date, effect: (tx: Tx) => Promise<T>): Promise<T> {
+  async function change<T>(
+    orderId: string,
+    now: Date,
+    effect: (tx: Tx) => Promise<T>,
+    authorization?: Readonly<{ assertCurrent(): void }>,
+  ): Promise<T> {
     return db.transaction(async (tx) => {
       await lockKey(tx, `family-order-state:${orderId}`)
+      authorization?.assertCurrent()
       const result = await effect(tx)
       await settle(tx, orderId, now)
+      authorization?.assertCurrent()
       return result
     })
   }
@@ -285,9 +292,14 @@ export function createFamilyOrderStore(db: Database) {
      * pedido já pago em parte), a família não abre outro: compras paralelas são serializadas antes
      * de reservar crédito ou cobrar.
      */
-    async create(input: NewFamilyOrder, now: Date): Promise<OrderRow> {
+    async create(
+      input: NewFamilyOrder,
+      now: Date,
+      authorization?: Readonly<{ assertCurrent(): void }>,
+    ): Promise<OrderRow> {
       return db.transaction(async (tx) => {
         await lockKey(tx, `family-order:${input.order.familyId}`)
+        authorization?.assertCurrent()
         const [same] = await tx
           .select()
           .from(familyOrders)
@@ -300,6 +312,7 @@ export function createFamilyOrderStore(db: Database) {
         if (same) {
           if (same.requestHash !== input.order.requestHash)
             throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
+          authorization?.assertCurrent()
           return same
         }
         const [open] = await tx
@@ -357,6 +370,7 @@ export function createFamilyOrderStore(db: Database) {
         await tx
           .insert(orderFundings)
           .values(input.fundings.map((funding) => ({ ...funding, state: 'pending' as const })))
+        authorization?.assertCurrent()
         return row
       })
     },
@@ -438,34 +452,43 @@ export function createFamilyOrderStore(db: Database) {
      * encerrada nesse meio-tempo e não pode mais ser feita. Resposta perdida deixa `attemptedAt`
      * marcado: aquela cobrança nunca é tratada como "não feita".
      */
-    async beginDispatch(charge: Pick<ChargeRow, 'id' | 'orderId'>, now: Date): Promise<boolean> {
-      return change(charge.orderId, now, async (tx) => {
-        const [order] = await tx
-          .select()
-          .from(familyOrders)
-          .where(eq(familyOrders.id, charge.orderId))
-        if (
-          order?.state !== 'awaiting_payment' ||
-          order.snapshotInvalidAt ||
-          !readOrderSnapshot(order).ok
-        )
-          return false
-        const rows = await tx
-          .update(orderCharges)
-          .set({
-            attemptedAt: sql`coalesce(${orderCharges.attemptedAt}, ${now.toISOString()}::timestamptz)`,
-            updatedAt: now,
-          })
-          .where(
-            and(
-              eq(orderCharges.id, charge.id),
-              eq(orderCharges.orderId, charge.orderId),
-              eq(orderCharges.state, 'pending'),
-            ),
+    async beginDispatch(
+      charge: Pick<ChargeRow, 'id' | 'orderId'>,
+      now: Date,
+      authorization?: Readonly<{ assertCurrent(): void }>,
+    ): Promise<boolean> {
+      return change(
+        charge.orderId,
+        now,
+        async (tx) => {
+          const [order] = await tx
+            .select()
+            .from(familyOrders)
+            .where(eq(familyOrders.id, charge.orderId))
+          if (
+            order?.state !== 'awaiting_payment' ||
+            order.snapshotInvalidAt ||
+            !readOrderSnapshot(order).ok
           )
-          .returning({ id: orderCharges.id })
-        return rows.length > 0
-      })
+            return false
+          const rows = await tx
+            .update(orderCharges)
+            .set({
+              attemptedAt: sql`coalesce(${orderCharges.attemptedAt}, ${now.toISOString()}::timestamptz)`,
+              updatedAt: now,
+            })
+            .where(
+              and(
+                eq(orderCharges.id, charge.id),
+                eq(orderCharges.orderId, charge.orderId),
+                eq(orderCharges.state, 'pending'),
+              ),
+            )
+            .returning({ id: orderCharges.id })
+          return rows.length > 0
+        },
+        authorization,
+      )
     },
 
     async recordDispatch(

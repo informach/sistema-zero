@@ -17,10 +17,11 @@ export function accessRightsGatewayRoutes(transforms: Route['transforms']): Rout
       ['coverage', 'POST', 'coverage', 60],
       ['shadow', 'GET', 'shadow', 30],
       ['legacy-inventory', 'GET', 'legacy-inventory', 10],
+      ['legacy-migration', 'POST', 'legacy-migrations', 10],
       ['manual-grant', 'POST', 'manual-grants', 30],
       ['manual-revoke', 'POST', 'manual-grants/:sourceId/revoke', 30],
     ].map<Route>(([id, method, path, limit]) => {
-      const write = String(id).startsWith('manual-')
+      const write = String(id).startsWith('manual-') || id === 'legacy-migration'
       return {
         id: `members-access-rights-${id}`,
         methods: [method === 'GET' ? 'GET' : 'POST'],

@@ -21,6 +21,7 @@ import { applyAccessSourceInTransaction } from './access-rights.repository'
 import { withAccessRightsAdminContext } from './access-rights-admin-context'
 import { finish, lockAccessOperations, lockSource, replay } from './access-source-ledger'
 import type { Database } from './db'
+import { legacySourceCurrentPredicate, lockCurrentLegacySource } from './legacy-access-source-state'
 import {
   accessDecisionAudit,
   accessGrantSources,
@@ -429,7 +430,8 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         left join ${profileAllocations} a on g.beneficiary_kind <> 'profile'
           and a.source_kind = ws.source_kind and a.source_id = ws.source_id and a.profile_id = ws.profile_id
         left join ${accessSourceEndings} e on e.source_kind = ws.source_kind and e.source_id = ws.source_id
-        where g.beneficiary_kind = 'profile' or a.id is not null
+        where (g.beneficiary_kind = 'profile' or a.id is not null)
+          and ${legacySourceCurrentPredicate({ kind: sql`s.kind`, id: sql`s.id`, legacyVersion: sql`s.legacy_entitlement_version` })}
       ), seg as (
         select b.*,
           greatest(b.g_starts, coalesce(b.a_starts, b.g_starts)) as seg_start,
@@ -541,6 +543,21 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       // The candidate is a read snapshot, not permission to outrun a security revocation.
       // Both revocation and issuance serialize original source before derived source.
       await lockSource(tx, { kind: work.sourceKind, id: work.sourceId })
+      if (work.sourceKind === 'legacy') {
+        const [original] = await tx
+          .select()
+          .from(accessGrantSources)
+          .where(
+            and(
+              eq(accessGrantSources.kind, work.sourceKind),
+              eq(accessGrantSources.id, work.sourceId),
+            ),
+          )
+        if (!original || !(await lockCurrentLegacySource(tx, original)))
+          throw new EntitlementConflictError(
+            'A origem legada da continuidade precisa de qualificação atual.',
+          )
+      }
       const [ending] = await tx
         .select()
         .from(accessSourceEndings)

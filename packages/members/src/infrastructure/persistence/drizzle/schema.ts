@@ -4692,12 +4692,18 @@ export const accessGrantSources = members.table(
     beneficiaryKind: text('beneficiary_kind').notNull(),
     beneficiaryId: uuid('beneficiary_id').notNull(),
     profileCapacity: integer('profile_capacity'),
+    /** Versão factual da matrícula V1 qualificada pela migração explícita (P1-05). */
+    legacyEntitlementVersion: integer('legacy_entitlement_version'),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     primaryKey({ columns: [t.kind, t.id] }),
     unique('access_sources_owner_uq').on(t.kind, t.id, t.beneficiaryKind, t.beneficiaryId),
     check('access_sources_version_check', sql`${t.version} > 0`),
+    check(
+      'access_sources_legacy_version_check',
+      sql`${t.legacyEntitlementVersion} is null or (${t.kind} = 'legacy' and ${t.legacyEntitlementVersion} >= 0)`,
+    ),
     check(
       'access_sources_kind_check',
       sql`${t.kind} in ('purchase', 'scholarship', 'manual', 'legacy', 'work_continuity', 'institution_contract', 'institution_link')`,

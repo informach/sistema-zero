@@ -214,14 +214,9 @@
           "needsReview": 3
         }
       },
-      "statuses": [
-        200,
-        200
-      ],
+      "statuses": [200, 200],
       "qualified": true,
-      "results": [
-        "Registrada"
-      ],
+      "results": ["Registrada"],
       "alerts": []
     },
     "closingRecheck": {
@@ -257,14 +252,9 @@
           "needsReview": 3
         }
       },
-      "statuses": [
-        200,
-        200
-      ],
+      "statuses": [200, 200],
       "qualified": true,
-      "results": [
-        "Registrada"
-      ],
+      "results": ["Registrada"],
       "alerts": []
     },
     "additionalLearnerDecision": 1,
@@ -365,11 +355,7 @@
   "handoff": "../repasse-p1-02-a1-a2-etapa-2.md",
   "laterUserDirection": {
     "resumeP102Stage2Now": true,
-    "preservePartialP110Commits": [
-      "7d579dd29",
-      "26ea8b8c5",
-      "3cb0e8f1e"
-    ],
+    "preservePartialP110Commits": ["7d579dd29", "26ea8b8c5", "3cb0e8f1e"],
     "P110ReviewedOrAccepted": false,
     "qualifiedRuntimeSourceStill": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
     "preservedP110Migration": "0206_milky_microbe"

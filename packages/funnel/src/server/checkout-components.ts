@@ -12,6 +12,7 @@ import { z } from 'zod'
 import { AttentionInputSchema, type AttentionPage } from './family-order/attention'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
 import { type UnplannedPaidCycle, unplannedPaidCycles } from './family-order/cycle-attention'
+import { familyOrderDiagnostic as errorText } from './family-order/diagnostics'
 import { creditDecision, creditRequiresReview } from './family-order/plan'
 import {
   type CatalogQuotes,
@@ -174,10 +175,6 @@ function retryDelay(attempts: number) {
   return Math.min(30_000 * 2 ** Math.max(0, attempts - 1), 30 * 60_000)
 }
 
-function errorText(error: unknown) {
-  return error instanceof Error ? error.message : String(error)
-}
-
 function assertOrderCredit(
   receipt: CreditApplicationReceipt,
   order: OrderDetail['order'],
@@ -306,7 +303,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       await deps.store.finishOperation(operation, { receipt }, deps.clock())
       return 'done'
     } catch (error) {
-      if (error instanceof DeliveryRefusedError) return review(error.message)
+      if (error instanceof DeliveryRefusedError) return review(errorText(error))
       const now = deps.clock()
       deps.log('family_order.fulfillment_retry', {
         orderId: operation.orderId,
@@ -455,7 +452,10 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             method: oneTimeMethod,
           })
       }
-      if (!(await deps.store.beginDispatch(charge, deps.clock()))) return
+      const authority = await deps.family.buyerFamily(input.accountId, detail.order.familyId)
+      authority.assertCurrent()
+      if (!(await deps.store.beginDispatch(charge, deps.clock(), authority))) return
+      authority.assertCurrent()
       const result = await send()
       if (result.state === 'unknown') {
         deps.log('family_order.charge_unknown', { orderId: charge.orderId, chargeId: charge.id })
@@ -490,6 +490,10 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
   /** Continua o pedido de onde parou. Criar e repetir a mesma chave passam por aqui. */
   async function proceed(orderId: string, input: ParsedOrderInput): Promise<FamilyOrderView> {
     await deps.store.settle(orderId, deps.clock())
+    // A retomada interativa também exige autoridade atual antes de novo efeito financeiro.
+    const current = await detailOrThrow(orderId)
+    const authority = await deps.family.buyerFamily(input.accountId, current.order.familyId)
+    authority.assertCurrent()
     // Crédito reservado antes de cobrar: sem saldo, nenhuma cobrança é criada.
     await settleCredit(orderId)
     const detail = await detailOrThrow(orderId)
@@ -620,7 +624,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       }
       const { familyId } = await deps.family.buyerFamily(input.accountId)
       const orderId = stableUuid(input.accountId, input.idempotencyKey)
-      const coverage = await deps.family.coverage(familyId)
+      const coverage = await deps.family.coverage({ accountId: input.accountId, familyId })
       const quote = await deps.catalog.claim(input.quoteId, {
         checkoutContextId: input.checkoutContextId,
         orderId,
@@ -719,6 +723,8 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
           })
         return rows
       })
+      const authority = await deps.family.buyerFamily(input.accountId, familyId)
+      authority.assertCurrent()
       const order = await deps.store.create(
         {
           order: {
@@ -756,6 +762,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
           fundings,
         },
         now,
+        authority,
       )
       return proceed(order.id, input)
     },
@@ -833,8 +840,6 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       const input = SelectOrderProfilesInputSchema.parse(raw)
       const detail = await detailOrThrow(input.orderId)
       const { familyId } = detail.order
-      if (detail.order.accountId !== input.accountId)
-        throw new FamilyOrderNotFoundError('Pedido não encontrado.')
       if (!(await deps.family.canSelectProfiles(input.accountId, familyId, input.profileIds)))
         throw new FamilyOrderConflictError(
           'Só quem administra a família escolhe os perfis, e todos precisam ser dela.',
@@ -844,13 +849,16 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         (item) => item.componentId === input.componentId && item.state === 'completed',
       )
       if (!delivered) throw new FamilyOrderConflictError('Este componente ainda não foi entregue.')
-      return deps.members.selectProfiles({
-        operationId: input.operationId,
-        orderId: input.orderId,
-        componentId: input.componentId,
-        beneficiary: { kind: 'family', familyId },
-        profileIds: input.profileIds,
-      })
+      return deps.members.selectProfiles(
+        {
+          operationId: input.operationId,
+          orderId: input.orderId,
+          componentId: input.componentId,
+          beneficiary: { kind: 'family', familyId },
+          profileIds: input.profileIds,
+        },
+        input.accountId,
+      )
     },
 
     async status(accountId: string, orderId: string): Promise<FamilyOrderView> {

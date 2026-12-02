@@ -1,10 +1,13 @@
 import {
+  AuthorizedProfileSelectionSchema,
   ComponentFulfillmentCommandSchema,
-  ProfileSelectionCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
+import { FamilyCommerceCoverageRequestSchema } from '@sistemazero/core/family-commerce'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia } from 'elysia'
+import type { FamilyCommerceCoverageService } from '../../../application/commerce/family-commerce-coverage.service'
 import type { FulfillPurchasedComponentsService } from '../../../application/commerce/fulfill-purchased-components.service'
+import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { assertInternalCaller } from '../auth'
 
 /**
@@ -14,6 +17,7 @@ import { assertInternalCaller } from '../auth'
 export function commerceFulfillmentRoutes(deps: {
   service: FulfillPurchasedComponentsService
   deliveryToken: string | undefined
+  coverage?: Pick<FamilyCommerceCoverageService, 'read'>
 }) {
   return new Elysia({ prefix: '/members/internal/commerce' })
     .onTransform(({ headers, set }) => {
@@ -31,7 +35,15 @@ export function commerceFulfillmentRoutes(deps: {
     .post('/fulfillments', ({ body }) => deps.service.fulfill(body), {
       body: ComponentFulfillmentCommandSchema,
     })
-    .post('/profile-selections', ({ body }) => deps.service.selectProfiles(body), {
-      body: ProfileSelectionCommandSchema,
+    .post('/profile-selections', ({ body }) => deps.service.selectProfilesAuthorized(body), {
+      body: AuthorizedProfileSelectionSchema,
     })
+    .post(
+      '/coverage',
+      ({ body }) => {
+        if (!deps.coverage) throw new ParentAuthorityUnavailableError()
+        return deps.coverage.read(body)
+      },
+      { body: FamilyCommerceCoverageRequestSchema },
+    )
 }

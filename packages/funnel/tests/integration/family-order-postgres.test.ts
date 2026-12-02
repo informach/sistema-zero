@@ -30,6 +30,7 @@ import { gatewayCredits } from '../../src/server/family-order/gateway-adapters'
 import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
   type CreditsPort,
+  FamilyOrderConflictError,
   OrderDependencyUnavailableError,
 } from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
@@ -210,6 +211,110 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       await tx.delete(familyOrders).where(inArray(familyOrders.id, ids))
     })
   }
+
+  test('autoridade revogada não retoma cobrança de pedido conhecido antes sem efeito financeiro', async () => {
+    const source = inMemoryCredits(10000)
+    let unavailable = true
+    const ctx = setup([ANNUAL_LIBRARY], 10000, {
+      ...source.port,
+      async reserve(command) {
+        if (unavailable)
+          throw new OrderDependencyUnavailableError(
+            'payments',
+            'Indisponível na primeira tentativa.',
+          )
+        return source.port.reserve(command)
+      },
+    })
+    const input = ctx.input({ creditCents: 5000 })
+    try {
+      expect(await failure(ctx.service.create(input))).toBeInstanceOf(
+        OrderDependencyUnavailableError,
+      )
+      unavailable = false
+      ctx.stages.family.buyerFamily = async () => {
+        throw new FamilyOrderConflictError('Permissão de cobrança revogada.')
+      }
+      expect(await failure(ctx.service.create(input))).toBeInstanceOf(FamilyOrderConflictError)
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect(source.applications.size).toBe(0)
+    } finally {
+      const stored = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (stored) await removeOrders([stored.id])
+    }
+  })
+
+  test('gestor familiar atual seleciona licença paga por outro adulto sem assumir a compra', async () => {
+    const ctx = setup([ANNUAL_LIBRARY]),
+      profileId = randomUUID(),
+      guardianId = randomUUID()
+    ctx.stages.familyProfiles.add(profileId)
+    const order = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    const component = order.components[0]
+    if (!component) throw new Error('Componente ausente.')
+    expect(
+      await ctx.service.selectProfiles({
+        accountId: guardianId,
+        orderId: order.orderId,
+        componentId: component.componentId,
+        operationId: randomUUID(),
+        profileIds: [profileId],
+      }),
+    ).toMatchObject({ allocated: 1 })
+    expect(await failure(ctx.service.status(guardianId, order.orderId))).toBeInstanceOf(Error)
+    expect((await ctx.store.detail(order.orderId))?.order.accountId).toBe(ctx.accountId)
+    expect(ctx.payments.calls).toHaveLength(1)
+  })
+
+  test('janela original vencida aguardando a trava familiar desfaz a criação antes de crédito/cobrança', async () => {
+    const ctx = setup([ANNUAL_LIBRARY], 5000),
+      held = Promise.withResolvers<number>(),
+      release = Promise.withResolvers<void>()
+    ctx.stages.family.buyerFamily = async () => {
+      const startedAt = now.getTime()
+      return {
+        familyId: ctx.stages.familyId,
+        assertCurrent() {
+          if (now.getTime() - startedAt >= 2000)
+            throw new OrderDependencyUnavailableError('P1-02', 'Janela original vencida.')
+        },
+      }
+    }
+    const blocker = db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`family-order:${ctx.stages.familyId}`}, 0))`,
+      )
+      const [row] = await tx.execute<{ pid: number }>(sql`select pg_backend_pid() as pid`)
+      if (!row) throw new Error('PID da barreira ausente.')
+      held.resolve(row.pid)
+      await release.promise
+    })
+    const pid = await held.promise
+    const attempt = failure(ctx.create({ creditCents: 5000 }))
+    try {
+      const deadline = performance.now() + 3000
+      let blocked = false
+      while (!blocked && performance.now() < deadline) {
+        const [row] = await db.execute<{ blocked: boolean }>(
+          sql`select exists(select 1 from pg_stat_activity where datname=current_database() and ${pid}=any(pg_blocking_pids(pid))) as blocked`,
+        )
+        blocked = row?.blocked === true
+        if (!blocked) await new Promise<void>((resolve) => setImmediate(resolve))
+      }
+      expect(blocked).toBe(true)
+      now = new Date(now.getTime() + 2001)
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    expect(await attempt).toBeInstanceOf(OrderDependencyUnavailableError)
+    expect(
+      await db.select().from(familyOrders).where(eq(familyOrders.accountId, ctx.accountId)),
+    ).toHaveLength(0)
+    expect(ctx.credits.applications.size).toBe(0)
+    expect(ctx.payments.calls).toHaveLength(0)
+  })
 
   test('consultas canônicas avançam em lote5 e reivindicações concorrentes não repetem o lote', async () => {
     const contexts: ReturnType<typeof setup>[] = [],
@@ -455,6 +560,22 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         familyId: ctx.stages.familyId,
       })
       expect(ctx.payments.calls).toHaveLength(charged)
+    }, 60_000)
+
+    test('diagnóstico persistido da entrega não copia dados privados da exceção SQL', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const restricted = 'SQL params: responsavel@example.invalid CPF52998224725 card-token-ensaio'
+      ctx.members.port.fulfill = async () => {
+        throw new Error(restricted)
+      }
+      const order = await ctx.create()
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.operations[0]?.state).toBe('pending')
+      expect(detail?.operations[0]?.lastError).toBe(
+        'Falha inesperada na operação; conferir o pedido.',
+      )
+      expect(JSON.stringify(await ctx.service.attention())).not.toContain(restricted)
     }, 60_000)
 
     test('4: pago com o Members fora do ar fica visível e o ciclo recupera sem cobrar de novo', async () => {
@@ -1390,7 +1511,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
       expect(await ctx.status(order.orderId)).toMatchObject({
         state: 'needs_review',
-        components: [{ reviewReason: 'A fonte foi alterada; recarregue antes de continuar.' }],
+        components: [
+          { reviewReason: 'A entrega foi recusada pelo Members; conferir o componente.' },
+        ],
       })
       ctx.members.refuse(null)
       now = new Date('2027-01-01T12:06:00.000Z')

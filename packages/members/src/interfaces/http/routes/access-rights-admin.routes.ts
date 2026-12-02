@@ -5,6 +5,7 @@ import { Elysia, t } from 'elysia'
 import {
   type AccessOperationsService,
   CoverageQuerySchema,
+  LegacyMigrationInputSchema,
   ManualGrantInputSchema,
   ManualRevokeInputSchema,
 } from '../../../application/access-rights/access-operations.service'
@@ -80,6 +81,14 @@ export function accessRightsAdminRoutes(deps: {
     )
     .get('/legacy-inventory', ({ headers }) =>
       deps.service.legacyInventory(ownRegularActor(headers)),
+    )
+    .post(
+      '/legacy-migrations',
+      ({ body, headers }) => {
+        requireRightsWriter(headers)
+        return deps.service.migrateLegacy(ownRegularActor(headers), body)
+      },
+      { body: LegacyMigrationInputSchema },
     )
     .post(
       '/manual-grants',

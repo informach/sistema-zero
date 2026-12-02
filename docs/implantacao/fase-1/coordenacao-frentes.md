@@ -1,5 +1,34 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — preview da equipe e sequência interna da aprendizagem.**
+A coordenação reserva Core staff/learning-preview e fonte Auth privada
+staff-learning-preview (repo/serviço/rota/DI), staff-session-state e os testes
+novos na família: propósito próprio, alvo course/lesson e papel/SID atuais.
+SQL14/80; a prova do refresh250ms reproduziu janela indevida2s e agora limita
+à sessão realmente viva. O consumidor Members está com a frente de aprendizagem.
+Não criar licença nem sessão fictícia para prévia. Guia previa-equipe.md.
+Após congelar a unidade comercial qualificada, o apoio de comércio passa a E6/E7
+(leitores de curso/progresso/certificados/downloads) em composição separada;
+o apoio de aprendizagem mantém E4/E5 e E8 final. Recados, inbox, histórico e
+broadcasts continuam com o apoio próprio, sob review/integração da coordenação.
+As quatro etapas permanecem abertas e não há nova liberação de venda/V2.
+
+
+**02/12 — P1-14 disponível para repasse; conferência das quatro etapas continua.**
+A P1-10 já tem sessão externa. A tarefa destinada à nova sessão é P1-14, no
+repasse-p1-14-ajuda-recados-moderacao.md, preservando a reserva do núcleo nativo
+de recados da P1-02 com a coordenação. A usuária confirmou que a nova sessão está preparando a worktree da P1-14;
+implementação ainda não confirmada. Manter a tarefa e as reservas do repasse.
+Tipos e interfaces da correção0314add5d passaram; CI geral falhou somente na
+formatação do JSON de evidência de classificação, já corrigida sem alterar dados.
+A coordenação qualificou correções de validade após auditoria, transporte e
+antes do recibo Hub (decisão36/130, Arquipélago38/110 e HubSQL4/20).
+Os arquivos dessas correções e o checkpoint de fechamento ficam reservados
+à coordenação; não há novo corte, oferta ou ativação V2. A unidade comercial
+foi congelada com SQL Members80/338, Funnel64/477 e probe4DB5/79; a coordenação
+assumiu revisão final, ajustes e publicação. Isso não encerra as etapas.
+
+
 **02/12 — reservas atuais: P1-02 recados nativos e 0207 para ponte de direitos legados.**
 A coordenação assume o núcleo de identidade/persistência dos recados da P1-02:
 TeacherThreads (assinaturas com contexto nativo, sem alterar regras comerciais

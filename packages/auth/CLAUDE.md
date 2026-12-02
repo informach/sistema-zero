@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Prévia atual da equipe — P1-02, 02/12/2026
+
+Fonte privada `/auth/internal/staff-learning-preview`, finalidade learning_preview,
+ator/SID regulares próprios e alvo discriminado course/lesson. Sem licença ou fato
+de aprendizagem. Reusa readCurrentStaffSession RR; o prazo é min2s/família/último
+refresh normal vivo, com o mesmo predicado da existência. Fonte exige token interno
+configurado e rejeita identidade de browser/suporte/Kids. Fonte composta em DI e
+servidor; sem Gateway público ou DDL. SQL14/80 dirigido; novo SHA exige CI e aceite
+Members. Guia docs/implantacao/fase-1/previa-equipe.md.
+
 ## Prova de aceite da P1-02 (A8, 02/12/2026, aceite pendente)
 
 tests/proposta/p1-02.test.ts: Auth montado NO teste (support/p102-stack.ts espelha só o necessário

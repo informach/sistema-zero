@@ -40,6 +40,7 @@ import type { ReadLearnerStorageService } from '../../application/internal/read-
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
+import type { ReadStaffLearningPreviewService } from '../../application/internal/read-staff-learning-preview.service'
 import type { ReadStaffRecipientDirectoryService } from '../../application/internal/read-staff-recipient-directory.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
@@ -105,6 +106,7 @@ import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.route
 import { staffRoutes } from './routes/staff.routes'
 import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from './routes/staff-conversation-authority.routes'
+import { staffLearningPreviewRoutes } from './routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-directory.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
 
@@ -117,6 +119,7 @@ export interface HttpDeps {
     terms: { current(): Promise<ProfileCreationTerms> }
   }
   learnerStorage?: ReadLearnerStorageService
+  staffLearningPreview?: ReadStaffLearningPreviewService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
@@ -500,6 +503,14 @@ export function createServer(deps: HttpDeps) {
       deps.staffAccessRightsAuthority
         ? staffAccessRightsAuthorityRoutes({
             service: deps.staffAccessRightsAuthority,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.staffLearningPreview
+        ? staffLearningPreviewRoutes({
+            service: deps.staffLearningPreview,
             internalToken: deps.env.AUTH_INTERNAL_TOKEN,
           })
         : new Elysia(),

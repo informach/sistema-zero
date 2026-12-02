@@ -85,6 +85,50 @@ describe('direito positivo ao jogo (P1-03)', () => {
     expect(chamadas).toHaveLength(2)
   })
 
+  for (const [prazo, latencia] of [
+    [100, 100],
+    [10_000, 2_000],
+  ]) {
+    test(`resposta perde a validade durante o transporte (${prazo}/${latencia}) e não entra no cache`, async () => {
+      let agora = 1_000_000
+      let chamadas = 0
+      const direito = new DireitoAoJogo({
+        leitor: leitor(async () => {
+          chamadas += 1
+          const decisao = liberado(agora + prazo)
+          agora += latencia
+          return decisao
+        }),
+        agora: () => agora,
+      })
+      expect((await direito.comDireito(crianca)).direito).toBe('indisponivel')
+      expect((await direito.comDireito(crianca)).direito).toBe('indisponivel')
+      expect(chamadas).toBe(2)
+    })
+  }
+
+  test('um relógio que recua durante a retomada não ressuscita a autorização anterior do cache', async () => {
+    let agora = 1_000
+    let chamadas = 0
+    const direito = new DireitoAoJogo({
+      leitor: leitor(async () => {
+        chamadas += 1
+        if (chamadas === 1) return liberado(3_000)
+        if (chamadas === 2) {
+          agora = 2_000
+          return liberado(5_000)
+        }
+        return { status: 'denied', reason: 'not_covered' }
+      }),
+      agora: () => agora,
+    })
+    expect((await direito.comDireito(crianca)).direito).toBe('liberado')
+    agora = 3_100
+    expect((await direito.comDireito(crianca)).direito).toBe('indisponivel')
+    expect((await direito.comDireito(crianca)).direito).toBe('negado')
+    expect(chamadas).toBe(3)
+  })
+
   test('negado fecha; indisponível, sem Members ou sem sessão nunca libera', async () => {
     const negado = new DireitoAoJogo({
       leitor: leitor(async () => ({ status: 'denied', reason: 'not_covered' })),

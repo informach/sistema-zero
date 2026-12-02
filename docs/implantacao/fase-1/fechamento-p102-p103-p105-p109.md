@@ -61,3 +61,76 @@ objetos e jobs adultos. Recibos históricos não são reescritos.
 Os testes pesados de tipos/build/browser ficam no GitHub. Executar testes
 dirigidos localmente em bancos GUID próprios; teste pulado não qualifica SQL.
 Registrar SHA, resultado remoto e runtime efetivo antes do aceite de cada etapa.
+
+## Conferência de validade e retorno de CI em02/12
+
+O commit0314add5d corrige a declaração da dependência de teste do Admin e os
+substitutos de fetch que não conservavam preconnect do Bun. Admin7/45 e
+Kids5/33 passaram; instalação congelada sem atualização de dependências.
+Tipos46966574773 e interfaces46966574766 passaram nesse SHA. SQL46962948010
+passou na unidade funcional anteriorba3d880de; não é prova de mudanças futuras.
+O CI completo46966574887 falhou no lint da evidência JSON de classificação.
+A formatação foi corrigida e a equivalência do conteúdo JSON foi conferida;
+o novo SHA ainda exige CI completo próprio.
+
+Nova revisão temporal da coordenação, ainda sujeita à qualificação remota do
+próximo SHA:
+
+- Members: uma autorização calculada antes da auditoria não é devolvida como
+  liberada se seu prazo terminar durante o SQL. Não renova identidade, política
+  ou licença; o registro mantém o cálculo e seu instante original. RED1 e
+  GREEN36/130 nas três suítes dirigidas de decisão/continuidade.
+- Arquipélago: o transporte consome o prazo original, com limite total de2s;
+  resposta tardia não libera nem entra no cache. Uma entrada não utilizável sai
+  antes do RPC, impedindo reaparecimento depois de regressão do relógio.
+  RED2 de transporte e RED1 encontrado por revisão independente; GREEN38/110
+  em quatro suítes, incluindo HTTP. O apoio reviu o delta corrigido sem outro
+  achado; os testes foram executados pela coordenação.
+- Hub: o propósito Auth original atravessa os efeitos SQL e a gravação do
+  recibo. Se vencer antes do recibo, a transação desfaz a limpeza e não grava
+  sucesso. RED1 e GREEN4/20 no PostgreSQL GUID descartável, depois removido.
+  Não acrescenta destinação nem cerca os demais escritores do Hub;046002
+  continua aberta.
+
+A sessão externa P1-10 permanece ativa. O repasse P1-14 está publicado e
+registrado; não há confirmação de início da nova sessão. A coordenação mantém
+as quatro etapas em andamento e não autoriza venda ou remoção V2 por estes
+checks parciais.
+
+## Fonte atual de prévia e diagnósticos da compra
+
+A fonte Auth de prévia está descrita em previa-equipe.md: finalidade própria,
+alvo course/lesson, sessão/papel atuais e prazo do refresh vivo. SQL14/80
+qualifica a fonte e a regressão das primitivas compartilhadas. Falta aceite do
+consumidor nativo e qualificação remota do novo SHA.
+
+O checkout usa diagnósticos por categoria controlada. Texto remoto, exceção SQL
+ou objeto arbitrário não é copiado para logs, lastError ou revisão do componente.
+Os identificadores do pedido/operação continuam disponíveis para conferência.
+RED2 unitários e RED1 SQL de persistência foram reproduzidos; GREEN27/76 nos
+quatro arquivos unitários e3/16 no SQL dirigido. A frente de comércio executa a
+regressão financeira integral antes do freeze, sem trocar as regras de cobrança.
+
+P1-10 B4 foi integrado atée4e4336d5, preservando a autoria e os arquivos publicados
+pela frente externa. Isso não declara aceite funcional do B4 pela coordenação.
+A usuária confirmou a preparação da worktree externa da P1-14; a implementação
+ainda não foi confirmada. Manter a tarefa e o núcleo nativo reservado à P1-02.
+
+## Unidade comercial congelada para integração
+
+A frente entregou62arquivos, detalhados em entrega-p1-05-autoridade-cobertura.md.
+SQL Members80/338, revalidação final da cobertura4/6, Funnel64/477 e probe real
+Auth/Funnel/Members/Payments+Gateway5/79 passaram. A coordenação revisou os fluxos
+e os achados de namespace, recuperação familiar, autorização, prazo e privacidade.
+A migração0207 é aditiva, gerada oficialmente e sem DML; precisa anteceder o
+binário que consulta a coluna. O recorte não migra clientes automaticamente.
+
+A interface de escolha de criança existente pela fonte, sem expor o pedido de
+outro pagador, continua na P1-18. A criação mínima pela fonte já existe na D2.
+Coortes V1 sem prova de período, namespace, origem ou pool de capacidade seguem
+para prévia/migração P1-20. Não convertê-las em direitos inexistentes nem em
+concessões manuais. O corte de clientes reais exige equivalência qualificada.
+
+O apoio comercial passa a E6/E7 da P1-02, após este freeze; alterações da unidade
+entregue e seu aceite integrado passam à coordenação. Nenhuma das quatro etapas
+foi encerrada por testes isolados ou por este repasse.

@@ -10,15 +10,26 @@ import type { Logger } from '@sistemazero/core/logging'
 import type { StaffAccessRightsRequest } from '@sistemazero/core/staff'
 import { z } from 'zod'
 import { licenseCoverage } from '../../domain/access-rights/access-decision'
-import { authorizeAccessRightsAdmin } from '../../domain/access-rights/admin-authorization'
+import {
+  authorizeAccessRightsAdmin,
+  StaffAccessRightsUnavailableError,
+} from '../../domain/access-rights/admin-authorization'
 import {
   classifyLegacyRight,
   LEGACY_RIGHT_CLASSES,
   type LegacyRightClass,
 } from '../../domain/access-rights/legacy-coverage'
+import {
+  type LegacyMigrationInput,
+  LegacyMigrationInputSchema,
+} from '../../domain/access-rights/legacy-migration'
 import type { AccessRightsOperations } from '../../domain/ports/access-rights-operations.port'
 import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
+import type { LegacyEntitlementMigration } from '../../domain/ports/legacy-entitlement-migration.port'
+import type { ScholarshipFamilyDirectory } from '../../domain/ports/scholarship-family-directory.port'
 import type { StaffAccessRightsAuthority } from '../../domain/ports/staff-access-rights-authority.port'
+
+export { LegacyMigrationInputSchema }
 
 const DAY = 86_400_000
 /** Concessão manual é de homologação ou suporte: sempre com prazo, até o mesmo dia do ano seguinte. */
@@ -68,6 +79,8 @@ export class AccessOperationsService {
       clock: () => Date
       logger: Logger
       admin?: StaffAccessRightsAuthority
+      legacyMigration?: LegacyEntitlementMigration
+      legacyFamilyBridge?: ScholarshipFamilyDirectory
     },
   ) {}
 
@@ -89,6 +102,36 @@ export class AccessOperationsService {
     const window = await this.authorize(actor, 'read'),
       result = await work()
     window.assertCurrent()
+    return result
+  }
+
+  /** Migração explícita de matrícula existente; não aceita recurso, período ou dono do navegador. */
+  async migrateLegacy(actor: StaffAccessRightsRequest['actor'], input: LegacyMigrationInput) {
+    const command = LegacyMigrationInputSchema.parse(input)
+    const startedAt = this.deps.clock().getTime()
+    const window = await this.authorize(actor, 'migrate_legacy')
+    if (!this.deps.legacyMigration || !this.deps.legacyFamilyBridge)
+      throw new StaffAccessRightsUnavailableError()
+    const assertCurrent = () => {
+      const now = window.assertCurrent()
+      if (!Number.isFinite(startedAt) || now < startedAt || now - startedAt >= 2_000)
+        throw new StaffAccessRightsUnavailableError()
+    }
+    let records: Awaited<ReturnType<ScholarshipFamilyDirectory['resolve']>>
+    try {
+      records = await this.deps.legacyFamilyBridge.resolve(command.profileIds)
+    } catch {
+      throw new StaffAccessRightsUnavailableError()
+    }
+    assertCurrent()
+    const result = await this.deps.legacyMigration.migrate({
+      command,
+      actorUserId: actor.userId,
+      authorization: window.authorization,
+      records,
+      assertCurrent,
+    })
+    assertCurrent()
     return result
   }
 

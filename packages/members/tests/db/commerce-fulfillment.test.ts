@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
 import { PurchasedOfferComponentSchema } from '@sistemazero/core/family-commerce'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import type { z } from 'zod'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
@@ -130,6 +130,90 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           ),
         )
     }
+
+    test.each([
+      600, 2001,
+    ])('seleção atualiza o instante depois da trava (%ims): prazo vencido não aloca', async (advanceMs) => {
+      const item = component({}),
+        first = command(item),
+        accountId = randomUUID(),
+        profileId = randomUUID()
+      if (first.beneficiary.kind !== 'family') throw new Error('Família ausente.')
+      const familyId = first.beneficiary.familyId
+      let at = clock()
+      const endsAt = new Date(at.getTime() + 500).toISOString()
+      await service.fulfill({ ...first, period: { startsAt: fundedAt, endsAt } })
+      const purchases = new DrizzlePurchaseFulfillmentRepository(database.connection.db)
+      const authorized = new FulfillPurchasedComponentsService({
+        purchases,
+        clock: () => at,
+        authority: {
+          checkoutScope: async () => {
+            throw new Error('Não usado nesta prova de seleção.')
+          },
+          async selectionScope(account, family, ids) {
+            const checkedAt = at.toISOString()
+            return {
+              op: 'selection_scope',
+              accountId: account,
+              familyId: family,
+              profileIds: ids,
+              allowed: true,
+              checkedAt,
+              validUntil: new Date(at.getTime() + 2000).toISOString(),
+            }
+          },
+        },
+      })
+      const held = Promise.withResolvers<number>(),
+        release = Promise.withResolvers<void>()
+      const blocker = database.connection.db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`access-source:purchase:${purchaseSourceId(first.orderId, first.componentId)}`}, 0))`,
+        )
+        const [row] = await tx.execute<{ pid: number }>(sql`select pg_backend_pid() as pid`)
+        if (!row) throw new Error('PID da barreira ausente.')
+        held.resolve(row.pid)
+        await release.promise
+      })
+      const pid = await held.promise
+      const pending = failure(
+        authorized.selectProfilesAuthorized({
+          accountId,
+          command: {
+            operationId: randomUUID(),
+            orderId: first.orderId,
+            componentId: first.componentId,
+            beneficiary: { kind: 'family', familyId },
+            profileIds: [profileId],
+          },
+        }),
+      )
+      try {
+        const deadline = performance.now() + 3000
+        let blocked = false
+        while (!blocked && performance.now() < deadline) {
+          const [row] = await database.connection.sql<
+            { blocked: boolean }[]
+          >`select exists(select 1 from pg_stat_activity where datname=current_database() and ${pid}=any(pg_blocking_pids(pid))) as blocked`
+          blocked = row?.blocked === true
+          if (!blocked) await new Promise<void>((resolve) => setImmediate(resolve))
+        }
+        expect(blocked).toBe(true)
+        at = new Date(at.getTime() + advanceMs)
+      } finally {
+        release.resolve()
+        await blocker
+      }
+      const error = await pending
+      expect(error).not.toBeNull()
+      if (advanceMs >= 2000) expect(error).toContain('autorização')
+      const allocations = await database.connection.db
+        .select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, purchaseSourceId(first.orderId, first.componentId)))
+      expect(allocations).toHaveLength(0)
+    })
 
     test('entrega repetida: uma licença, termos e vigência do snapshot preservados', async () => {
       const plan = component({})

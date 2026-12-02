@@ -4,6 +4,7 @@ import { parseStudioBuildSubmission, studioBuildSchema } from '../studio/build-c
 
 export * from './access-rights-authority'
 export * from './conversation-authority'
+export * from './learning-preview'
 export * from './recipient-directory'
 
 const id = z.string().uuid()

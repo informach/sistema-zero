@@ -1,4 +1,5 @@
 import type { FamilyOrderService } from '../checkout-components'
+import { familyOrderDiagnostic } from './diagnostics'
 
 /** Cada fila mantém sua própria execução; lentidão financeira não ocupa a fila de entregas. */
 export function familyOrderCycleTick(
@@ -25,7 +26,7 @@ export function familyOrderCycleTick(
       if (claimed > 0) log(lane.event, { claimed })
     } catch (error) {
       log(`${lane.event}_error`, {
-        message: error instanceof Error ? error.message : String(error),
+        message: familyOrderDiagnostic(error),
       })
     } finally {
       lane.running = false

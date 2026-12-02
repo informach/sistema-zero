@@ -52,14 +52,17 @@ export class CreditRefusedError extends Error {
  * `manage_family` para escolher perfis e a cobertura medida para a reserva da cotação.
  */
 export interface FamilyAuthority {
-  buyerFamily(accountId: string): Promise<{ familyId: string }>
+  buyerFamily(
+    accountId: string,
+    familyId?: string,
+  ): Promise<{ familyId: string; assertCurrent(): void }>
   /** Precisa conferir a autoridade **e** que todos os perfis escolhidos são desta família. */
   canSelectProfiles(
     accountId: string,
     familyId: string,
     profileIds: readonly string[],
   ): Promise<boolean>
-  coverage(familyId: string): Promise<FamilyQuoteCoverage>
+  coverage(input: Readonly<{ accountId: string; familyId: string }>): Promise<FamilyQuoteCoverage>
 }
 /** P1-10 (L1): id da biblioteca publicada com esse slug; nunca inventado pelo checkout. */
 export interface LibraryDirectory {
@@ -158,7 +161,10 @@ export interface CreditsPort {
 }
 export interface MembersDelivery {
   fulfill(command: ComponentFulfillmentCommand): Promise<ComponentFulfillmentReceipt>
-  selectProfiles(command: ProfileSelectionCommand): Promise<ProfileSelectionReceipt>
+  selectProfiles(
+    command: ProfileSelectionCommand,
+    accountId: string,
+  ): Promise<ProfileSelectionReceipt>
 }
 
 /** Portas das etapas que ainda não existem: respondem indisponível, sem fabricar nada. */

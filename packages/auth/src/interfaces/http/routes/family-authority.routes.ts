@@ -52,7 +52,11 @@ export function familyCommerceAuthorityRoutes(deps: {
   return new Elysia().post(
     '/auth/internal/family-commerce-authority',
     async ({ body, headers, set }) => {
-      if (!deps.internalToken || Object.keys(headers).some((name) => name.startsWith('x-auth-')))
+      if (
+        !deps.internalToken ||
+        headers.authorization ||
+        Object.keys(headers).some((name) => name.startsWith('x-auth-'))
+      )
         throw new UnauthorizedError('Origem interna inválida.')
       requireInternalToken(headers, deps.internalToken)
       set.headers['cache-control'] = 'private, no-store'

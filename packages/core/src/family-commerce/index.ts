@@ -1,3 +1,4 @@
+export * from './authority'
 export * from './benefits'
 export * from './catalog-view'
 export * from './family-quote'

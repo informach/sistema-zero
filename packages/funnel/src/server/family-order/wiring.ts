@@ -5,11 +5,12 @@ import { familyOrderCycleTick } from './cycle-runner'
 import {
   gatewayCatalogQuotes,
   gatewayCredits,
+  gatewayFamilyAuthority,
   gatewayLibraryDirectory,
   gatewayMembersDelivery,
   gatewayPayments,
 } from './gateway-adapters'
-import { pendingFamilyAuthority, pendingWorkshopQuotes } from './ports'
+import { pendingWorkshopQuotes } from './ports'
 import { createFamilyOrderStore } from './store'
 
 const CYCLE_MS = 30_000
@@ -29,7 +30,7 @@ export function familyOrderService(
   service ??= createFamilyOrderService({
     store: createFamilyOrderStore(db),
     catalog: gatewayCatalogQuotes(gateway),
-    family: pendingFamilyAuthority,
+    family: gatewayFamilyAuthority(gateway),
     libraries: gatewayLibraryDirectory(gateway),
     workshops: pendingWorkshopQuotes,
     payments: gatewayPayments(gateway),

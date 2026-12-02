@@ -9,6 +9,7 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { AdultRemovalPeerService } from '../../src/application/account-removal/adult-removal-peer.service'
+import { captureAdultRemovalPurpose } from '../../src/domain/account-removal/adult-removal'
 import { createAdultRemovalPurposeHttpGateway } from '../../src/infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import {
@@ -215,6 +216,46 @@ describe.skipIf(!databaseUrl)('par Hub da remoção adulta V2 (PostgreSQL)', () 
     expect(remainingAppeals).toEqual([{ audience: 'kids' }])
     const again = await peer().purge(command)
     expect(again.receiptHash).toBe(receipt.receiptHash)
+  })
+
+  test('propósito vencido antes do recibo desfaz os efeitos SQL da limpeza', async () => {
+    const s = await seed(),
+      operationId = randomUUID(),
+      command = {
+        purpose: 'adult_removal_peer_v2' as const,
+        namespace: 'hub' as const,
+        operationId,
+        target: { kind: 'adult_account' as const, accountId: s.accountId },
+        expectedPurposeHash: '1'.repeat(64),
+      },
+      proof = purpose(operationId, s.accountId)
+    let current = at + 10
+    const { assertCurrent } = captureAdultRemovalPurpose(
+      proof,
+      proof.request,
+      () => new Date(current),
+    )
+    const repository = new DrizzleAdultRemovalPeerRepository(connection.db, () => {
+      // O SQL já aconteceu quando a limpeza captura o instante do recibo.
+      current = at + 2_000
+      return new Date(current)
+    })
+    const failure = await repository.purge(command, assertCurrent).then(
+      () => null,
+      (error: { code?: string }) => error.code,
+    )
+    expect(failure).toBe('ADULT_REMOVAL_PURPOSE_UNAVAILABLE')
+    expect(
+      (await connection.db.select().from(appeals).where(eq(appeals.authorId, s.accountId))).length,
+    ).toBe(2)
+    expect(
+      (
+        await connection.db
+          .select()
+          .from(adultRemovalPeerReceipts)
+          .where(eq(adultRemovalPeerReceipts.operationId, operationId))
+      ).length,
+    ).toBe(0)
   })
 
   test('sem confirmação nada é apagado nem registrado', async () => {

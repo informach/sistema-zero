@@ -286,6 +286,18 @@ export type FamilyAuthorityDecision = z.infer<typeof FamilyAuthorityDecisionSche
  * compra do BFF assinado e pergunta ao Auth a família com cobrança, a gestão para escolher perfis e
  * os perfis admitidos. Não concede guarda, licença nem acesso a perfis.
  */
+export const FAMILY_COMMERCE_AUTHORITY_WINDOW_MS = 2_000
+const commerceIds = z
+  .array(IdentityUuidSchema)
+  .max(100)
+  .refine((ids) => new Set(ids).size === ids.length, 'Identidade repetida.')
+  .readonly()
+const commerceWindow = { checkedAt: InstantSchema, validUntil: InstantSchema }
+const validCommerceWindow = (value: { checkedAt: string; validUntil: string }) => {
+  const elapsed = Date.parse(value.validUntil) - Date.parse(value.checkedAt)
+  return elapsed > 0 && elapsed <= FAMILY_COMMERCE_AUTHORITY_WINDOW_MS
+}
+
 export const FamilyCommerceAuthorityRequestSchema = z
   .discriminatedUnion('op', [
     z.strictObject({ op: z.literal('buyer_family'), accountId: IdentityUuidSchema }),
@@ -295,6 +307,17 @@ export const FamilyCommerceAuthorityRequestSchema = z
       familyId: IdentityUuidSchema,
     }),
     z.strictObject({ op: z.literal('admitted_profiles'), familyId: IdentityUuidSchema }),
+    z.strictObject({
+      op: z.literal('checkout_scope'),
+      accountId: IdentityUuidSchema,
+      familyId: IdentityUuidSchema.optional(),
+    }),
+    z.strictObject({
+      op: z.literal('selection_scope'),
+      accountId: IdentityUuidSchema,
+      familyId: IdentityUuidSchema,
+      profileIds: commerceIds,
+    }),
   ])
   .readonly()
 export type FamilyCommerceAuthorityRequest = z.infer<typeof FamilyCommerceAuthorityRequestSchema>
@@ -311,6 +334,33 @@ export const FamilyCommerceAuthorityResultSchema = z.discriminatedUnion('op', [
     op: z.literal('admitted_profiles'),
     profileIds: z.array(IdentityUuidSchema).max(100).readonly(),
   }),
+  z
+    .strictObject({
+      op: z.literal('checkout_scope'),
+      accountId: IdentityUuidSchema,
+      ...commerceWindow,
+      family: z
+        .strictObject({
+          familyId: IdentityUuidSchema,
+          familyVersion: VersionSchema,
+          /** Donos V1 ligados por fato histórico à família; membros atuais não são inferidos. */
+          legacyAccountIds: commerceIds,
+          profileIds: commerceIds,
+        })
+        .readonly()
+        .nullable(),
+    })
+    .refine(validCommerceWindow, 'Janela da autoridade comercial inválida.'),
+  z
+    .strictObject({
+      op: z.literal('selection_scope'),
+      accountId: IdentityUuidSchema,
+      familyId: IdentityUuidSchema,
+      profileIds: commerceIds,
+      allowed: z.boolean(),
+      ...commerceWindow,
+    })
+    .refine(validCommerceWindow, 'Janela da autoridade comercial inválida.'),
 ])
 export type FamilyCommerceAuthorityResult = z.infer<typeof FamilyCommerceAuthorityResultSchema>
 

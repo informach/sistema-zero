@@ -1,5 +1,5 @@
 import { TEAM_ROLES } from '@sistemazero/core/identity'
-import { and, eq, exists, gt, inArray, isNotNull, isNull, notExists } from 'drizzle-orm'
+import { and, eq, exists, gt, inArray, isNotNull, isNull, notExists, sql } from 'drizzle-orm'
 import { StaffAuthorityUnavailableError } from '../../../domain/staff/staff-authority.errors'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
@@ -12,11 +12,28 @@ export async function readCurrentStaffSession(
   request: { readonly actor: { readonly userId: string; readonly sessionId: string } },
   at: Date,
 ) {
+  const liveRefresh = and(
+    eq(refreshTokens.familyId, refreshTokenFamilies.id),
+    eq(refreshTokens.userId, users.id),
+    isNull(refreshTokens.activeProfileId),
+    isNull(refreshTokens.rotatedAt),
+    isNull(refreshTokens.revokedAt),
+    gt(refreshTokens.expiresAt, at),
+  )
+  const latestRefreshExpiry = db
+    .select({
+      value: sql<Date>`max(${refreshTokens.expiresAt})`,
+    })
+    .from(refreshTokens)
+    .where(liveRefresh)
   const [row] = await db
     .select({
       role: users.role,
       version: users.version,
-      expiresAt: refreshTokenFamilies.expiresAt,
+      expiresAt:
+        sql<Date>`least(${refreshTokenFamilies.expiresAt}, (${latestRefreshExpiry}))`.mapWith(
+          refreshTokenFamilies.expiresAt,
+        ),
     })
     .from(refreshTokenFamilies)
     .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
@@ -37,21 +54,7 @@ export async function readCurrentStaffSession(
         isNull(refreshTokenFamilies.kidsContext),
         isNull(refreshTokenFamilies.desktopContext),
         isNull(refreshTokenFamilies.impersonatorUserId),
-        exists(
-          db
-            .select({ id: refreshTokens.id })
-            .from(refreshTokens)
-            .where(
-              and(
-                eq(refreshTokens.familyId, refreshTokenFamilies.id),
-                eq(refreshTokens.userId, users.id),
-                isNull(refreshTokens.activeProfileId),
-                isNull(refreshTokens.rotatedAt),
-                isNull(refreshTokens.revokedAt),
-                gt(refreshTokens.expiresAt, at),
-              ),
-            ),
-        ),
+        exists(db.select({ id: refreshTokens.id }).from(refreshTokens).where(liveRefresh)),
         notExists(
           db
             .select({ id: refreshTokens.id })

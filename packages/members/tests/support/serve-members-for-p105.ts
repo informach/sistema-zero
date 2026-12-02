@@ -16,50 +16,58 @@ import { activityLibraryFixture } from './activity-library-fixture'
 const deliveryToken = process.env.P105_MEMBERS_DELIVERY_TOKEN
 if (!deliveryToken) throw new Error('P105_MEMBERS_DELIVERY_TOKEN ausente.')
 const database = await openAccessRightsDatabase()
-const library = await activityLibraryFixture(
-  new DrizzleActivityLibraryRepository(database.connection.db, () => new Date()),
-  { author: randomUUID(), reviewer: randomUUID() },
-)
-  .publishedLibrary()
-  .then(
-    (published) => published.library,
-    async (error: unknown) => {
-      await database.close()
-      throw error
-    },
+let app: Awaited<ReturnType<typeof createApplication>> | undefined
+let socket: ReturnType<typeof Bun.serve> | undefined
+let failure: { error: unknown } | undefined
+try {
+  const { library } = await activityLibraryFixture(
+    new DrizzleActivityLibraryRepository(database.connection.db, () => new Date()),
+    { author: randomUUID(), reviewer: randomUUID() },
+  ).publishedLibrary()
+  socket = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(null) })
+  const port = socket.port
+  await socket.stop(true)
+  socket = undefined
+  app = await createApplication(
+    loadEnv({
+      NODE_ENV: 'test',
+      DATABASE_URL: database.url,
+      HOST: '127.0.0.1',
+      PORT: String(port),
+      GATEWAY_HMAC_SECRET: 'p105-gateway-secret',
+      INTERNAL_API_TOKEN: 'p105-members-general-test-token-0123456789',
+      MEMBERS_COMMERCE_DELIVERY_TOKEN: deliveryToken,
+      AUTH_BASE_URL: process.env.P105_AUTH_BASE_URL,
+      AUTH_INTERNAL_TOKEN: process.env.P105_AUTH_INTERNAL_TOKEN,
+    }),
   )
-const socket = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(null) })
-const port = socket.port
-await socket.stop(true)
-const app = await createApplication(
-  loadEnv({
-    NODE_ENV: 'test',
-    DATABASE_URL: database.url,
-    HOST: '127.0.0.1',
-    PORT: String(port),
-    GATEWAY_HMAC_SECRET: 'p105-gateway-secret',
-    INTERNAL_API_TOKEN: 'p105-members-general-test-token-0123456789',
-    MEMBERS_COMMERCE_DELIVERY_TOKEN: deliveryToken,
-  }),
-)
-await app.start()
-// Prefixo fixo: os logs estruturados do serviço também saem no stdout em JSON.
-console.log(
-  `P105_MEMBERS_READY ${JSON.stringify({ port, databaseUrl: database.url, libraryId: library.id })}`,
-)
-
-let stopping = false
-async function stop() {
-  if (stopping) return
-  stopping = true
+  await app.start()
+  console.log(
+    `P105_MEMBERS_READY ${JSON.stringify({ port, databaseUrl: database.url, libraryId: library.id, librarySlug: library.slug })}`,
+  )
+  await new Promise<void>((resolve) => {
+    process.once('SIGTERM', () => resolve())
+    process.once('SIGINT', () => resolve())
+    process.stdin.once('end', () => resolve())
+    process.stdin.resume()
+  })
+} catch (error) {
+  failure = { error }
+}
+const errors: unknown[] = []
+const attempt = async (work: () => unknown) => {
   try {
-    await app.stop()
-  } finally {
-    await database.close()
-    process.exit(0)
+    await work()
+  } catch (error) {
+    errors.push(error)
   }
 }
-process.on('SIGTERM', () => void stop())
-process.on('SIGINT', () => void stop())
-process.stdin.on('end', () => void stop())
-process.stdin.resume()
+await attempt(() => socket?.stop(true))
+await attempt(() => app?.stop())
+await attempt(() => database.close())
+if (failure || errors.length)
+  throw new AggregateError(
+    [...(failure ? [failure.error] : []), ...errors],
+    'Falha no Members do probe ou na limpeza do banco próprio.',
+  )
+process.exit(0)

@@ -108,12 +108,13 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
         if (previous.requestHash !== requestHash) throw new AdultRemovalPeerConflictError()
         return receiptOf(previous)
       }
-      // O propósito confirmado é imutável; basta estar atual ao começar o efeito.
+      // A prova original acompanha todos os efeitos e o recibo, sem renovar a janela.
       assertPurposeCurrent()
       await tx.execute(sql`select set_config('statement_timeout','60000ms',true)`)
       const deleted: Record<string, number> = {},
         retained: Record<string, number> = {}
       for (const step of DELETE_STEPS) {
+        assertPurposeCurrent()
         const rows = await tx
           .delete(step.table)
           .where(step.where(accountId))
@@ -121,6 +122,7 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
         deleted[step.key] = rows.length
       }
       for (const step of RETAINED_STEPS) {
+        assertPurposeCurrent()
         const [row] = await tx
           .select({ n: sql<number>`count(*)::int` })
           .from(step.table)
@@ -129,6 +131,7 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
       }
       const completedAt = this.clock()
       if (!Number.isFinite(completedAt.getTime())) throw new Error('Relógio inválido.')
+      assertPurposeCurrent()
       const record: AdultRemovalPeerRecord = AdultRemovalPeerRecordSchema.parse({
           command,
           requestHash,
@@ -151,6 +154,7 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
         })
         .returning()
       if (!stored) throw new Error('Recibo da remoção adulta não gravado.')
+      assertPurposeCurrent()
       return receiptOf(stored)
     })
   }

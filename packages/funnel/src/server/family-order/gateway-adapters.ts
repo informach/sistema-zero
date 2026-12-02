@@ -6,6 +6,9 @@ import {
 } from '@sistemazero/core/commerce/family-order'
 import { FamilyPricingQuoteSchema } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
+
+export { gatewayFamilyAuthority } from './family-authority.adapter'
+
 import type { GatewayClient, GatewayResult } from '../../lib/gateway-client'
 import { readPaymentError } from '../payment-creation'
 import {
@@ -25,18 +28,6 @@ import {
 
 type Dependency = OrderDependencyUnavailableError['dependency']
 
-function message(body: unknown, fallback: string) {
-  if (body && typeof body === 'object' && 'error' in body) {
-    const error = (body as { error?: { message?: unknown } }).error
-    if (typeof error?.message === 'string') return error.message
-  }
-  if (body && typeof body === 'object' && 'message' in body) {
-    const text = (body as { message?: unknown }).message
-    if (typeof text === 'string') return text
-  }
-  return fallback
-}
-
 /** Credencial, rota ou limite: problema entre serviços, não do pedido. Tenta de novo. */
 const BETWEEN_SERVICES = new Set([401, 403, 408, 425, 429])
 
@@ -47,14 +38,10 @@ function read<T>(dependency: Dependency, result: GatewayResult, schema: z.ZodTyp
     if (parsed.success) return parsed.data
     throw new OrderDependencyUnavailableError(dependency, 'Resposta fora do contrato.')
   }
-  if (result.status === 409)
-    throw new FamilyOrderConflictError(message(result.body, 'Conflito na operação.'))
+  if (result.status === 409) throw new FamilyOrderConflictError('Conflito na operação.')
   if (result.status >= 400 && result.status < 500 && !BETWEEN_SERVICES.has(result.status))
-    throw new FamilyOrderValidationError(message(result.body, 'Pedido recusado.'))
-  throw new OrderDependencyUnavailableError(
-    dependency,
-    message(result.body, 'Serviço indisponível.'),
-  )
+    throw new FamilyOrderValidationError('Pedido recusado.')
+  throw new OrderDependencyUnavailableError(dependency, 'Serviço indisponível.')
 }
 
 export function gatewayCatalogQuotes(gateway: GatewayClient): CatalogQuotes {
@@ -86,7 +73,7 @@ export function gatewayLibraryDirectory(gateway: GatewayClient): LibraryDirector
       if (!parsed?.success || parsed.data.slug !== slug)
         throw new OrderDependencyUnavailableError(
           'members',
-          message(result.body, 'Não foi possível conferir a biblioteca publicada.'),
+          'Não foi possível conferir a biblioteca publicada.',
         )
       return parsed.data.libraryId
     },
@@ -100,18 +87,21 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
       // Só 409 e 422 são recusa do comando. Um 400/404 aparece quando as versões dos serviços
       // divergem durante um deploy: continua pendente, visível, e se resolve sozinho.
       if (result.status === 409 || result.status === 422)
-        throw new DeliveryRefusedError(message(result.body, 'Entrega recusada pelo Members.'))
+        throw new DeliveryRefusedError('Entrega recusada pelo Members.')
       if (result.status >= 400 && result.status < 500)
         throw new OrderDependencyUnavailableError(
           'members',
-          message(result.body, `Entrega não aceita pelo Members (${result.status}).`),
+          `Entrega não aceita pelo Members (${result.status}).`,
         )
       return read('members', result, ComponentFulfillmentReceiptSchema)
     },
-    async selectProfiles(command) {
+    async selectProfiles(command, accountId) {
       return read(
         'members',
-        await gateway.postSigned('/members/internal/commerce/profile-selections', command),
+        await gateway.postSigned('/members/internal/commerce/profile-selections', {
+          accountId,
+          command,
+        }),
         ProfileSelectionReceiptSchema,
       )
     },

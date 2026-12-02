@@ -6,6 +6,7 @@ import {
 import type { AllocateAccessProfile } from '../../../domain/access-rights/source-command'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import { type AccessSourceTransaction, sourceKey } from './access-source-ledger'
+import { lockCurrentLegacySource } from './legacy-access-source-state'
 import {
   accessGrantSources,
   accessGrants,
@@ -68,6 +69,11 @@ export async function allocateProfileInSource(
       'Identidade de alocação cancelada; use outra operação de criação.',
     )
   const [source] = await tx.select().from(accessGrantSources).where(sourceKey(command.source))
+  if (source && !(await lockCurrentLegacySource(tx, source)))
+    conflict(
+      'PROFILE_SOURCE_UNAVAILABLE',
+      'A matrícula legada precisa de qualificação atual antes de admitir outro perfil.',
+    )
   if (
     source?.state !== 'confirmed' ||
     source.version !== command.source.version ||

@@ -16,11 +16,13 @@ import type { LearnerStorageAuthority } from './domain/ports/learner-storage-aut
 import { createAccessIdentityHttpGateway } from './infrastructure/gateways/access-identity-http.gateway'
 import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
+import { createScholarshipFamilyDirectoryHttpGateway } from './infrastructure/gateways/scholarship-family-directory-http.gateway'
 import { createStaffAccessRightsAuthorityHttpGateway } from './infrastructure/gateways/staff-access-rights-authority-http.gateway'
 import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from './infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from './infrastructure/persistence/drizzle/access-work-ownership.repository'
 import type { Database, PgClient } from './infrastructure/persistence/drizzle/db'
+import { DrizzleLegacyEntitlementMigrationRepository } from './infrastructure/persistence/drizzle/legacy-entitlement-migration.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 
 const DAY = 86_400_000
@@ -124,6 +126,8 @@ export function createAccessRights(input: {
     clock,
     logger,
     admin,
+    legacyMigration: new DrizzleLegacyEntitlementMigrationRepository(db, clock),
+    legacyFamilyBridge: auth ? createScholarshipFamilyDirectoryHttpGateway(auth) : undefined,
   })
   const shadow = new AccessShadowService({
     rights,

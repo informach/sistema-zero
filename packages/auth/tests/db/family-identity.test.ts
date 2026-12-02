@@ -75,6 +75,7 @@ import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
 import {
   canonicalStaffRecipientDirectorySnapshot,
   StaffAccessRightsRequestSchema,
+  StaffLearningPreviewRequestSchema,
 } from '@sistemazero/core/staff'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
@@ -103,6 +104,7 @@ import { ReadConversationDeliveryLifecycleService } from '../../src/application/
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { ReadStaffAccessRightsAuthorityService } from '../../src/application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
+import { ReadStaffLearningPreviewService } from '../../src/application/internal/read-staff-learning-preview.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
 import { LearnerProfileDetailsService } from '../../src/application/profiles/learner-profile-details.service'
@@ -215,6 +217,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffAccessRightsAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation-authority.repository'
+import { DrizzleStaffLearningPreviewRepository } from '../../src/infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from '../../src/infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
@@ -240,6 +243,7 @@ import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/par
 import { resolveParentGatewaySession } from '../../src/interfaces/http/routes/parent-session'
 import { staffAccessRightsAuthorityRoutes } from '../../src/interfaces/http/routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from '../../src/interfaces/http/routes/staff-conversation-authority.routes'
+import { staffLearningPreviewRoutes } from '../../src/interfaces/http/routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from '../../src/interfaces/http/routes/staff-recipient-directory.routes'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 
@@ -5078,6 +5082,153 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       await holder
       await pending
     }
+  })
+
+  test('prévia da equipe atesta papel atual e SID próprio com propósito e aula explícitos', async () => {
+    const f = await staffConversationFixture(),
+      other = await staffConversationFixture(),
+      repository = new DrizzleStaffLearningPreviewRepository(current().db, () => now),
+      request = {
+        purpose: 'learning_preview' as const,
+        actor: f.actor,
+        target: { kind: 'lesson' as const, lessonId: randomUUID() },
+      }
+    expect(await repository.read(request)).toMatchObject({
+      state: 'resolved',
+      request,
+      role: 'staff',
+    })
+    expect(
+      (
+        await repository.read({
+          ...request,
+          actor: { ...f.actor, sessionId: other.actor.sessionId },
+        })
+      ).state,
+    ).toBe('denied')
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, f.actor.userId))
+    expect((await repository.read(request)).state).toBe('denied')
+    expect(
+      StaffLearningPreviewRequestSchema.safeParse({ ...request, purpose: 'conversation' }).success,
+    ).toBe(false)
+    expect(
+      StaffLearningPreviewRequestSchema.safeParse({ ...request, privileged: true }).success,
+    ).toBe(false)
+  })
+
+  test('prévia da equipe limita a prova ao refresh vivo e não só à família de sessão', async () => {
+    const f = await staffConversationFixture(),
+      until = new Date(now.getTime() + 250),
+      repository = new DrizzleStaffLearningPreviewRepository(current().db, () => now),
+      request = {
+        purpose: 'learning_preview' as const,
+        actor: f.actor,
+        target: { kind: 'lesson' as const, lessonId: randomUUID() },
+      }
+    await current()
+      .db.update(refreshTokens)
+      .set({ expiresAt: until })
+      .where(eq(refreshTokens.familyId, f.actor.sessionId))
+    expect(await repository.read(request)).toMatchObject({
+      state: 'resolved',
+      validUntil: until.toISOString(),
+    })
+  })
+
+  test('prévia da equipe nega Kids, suporte, sessão revogada e prova que vence durante a leitura', async () => {
+    const f = await staffConversationFixture(),
+      request = {
+        purpose: 'learning_preview' as const,
+        actor: f.actor,
+        target: { kind: 'lesson' as const, lessonId: randomUUID() },
+      },
+      repository = new DrizzleStaffLearningPreviewRepository(current().db, () => now)
+    for (const change of [
+      { revokedAt: now },
+      { impersonatorUserId: randomUUID() },
+      {
+        kidsContext: {
+          kind: 'parent' as const,
+          sessionId: f.actor.sessionId,
+          authenticatedAt: Math.floor(now.getTime() / 1000),
+        },
+      },
+      { expiresAt: now },
+    ]) {
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({
+          revokedAt: null,
+          impersonatorUserId: null,
+          kidsContext: null,
+          expiresAt: new Date(now.getTime() + 3600_000),
+          ...change,
+        })
+        .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+      expect((await repository.read(request)).state).toBe('denied')
+    }
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: new Date(now.getTime() + 250) })
+      .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+    let calls = 0
+    const late = new DrizzleStaffLearningPreviewRepository(
+      current().db,
+      () => new Date(now.getTime() + (++calls >= 3 ? 250 : 0)),
+    )
+    expect(await rejectionOf(() => late.read(request))).toMatchObject({
+      code: 'STAFF_AUTHORITY_UNAVAILABLE',
+    })
+  })
+
+  test('prévia da equipe só aceita fonte privada e não recebe identidade ou autoridade do navegador', async () => {
+    const f = await staffConversationFixture(),
+      secret = 'synthetic-preview-source-secret',
+      service = new ReadStaffLearningPreviewService(
+        new DrizzleStaffLearningPreviewRepository(current().db, () => now),
+      ),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const mapped = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = mapped.status
+          return mapped.body
+        })
+        .use(staffLearningPreviewRoutes({ service, internalToken: secret })),
+      request = {
+        purpose: 'learning_preview' as const,
+        actor: f.actor,
+        target: { kind: 'lesson' as const, lessonId: randomUUID() },
+      },
+      send = (headers: Record<string, string>, body: unknown = request) =>
+        app.handle(
+          new Request('http://local/auth/internal/staff-learning-preview', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body: JSON.stringify(body),
+          }),
+        )
+    for (const headers of [
+      {},
+      { 'x-internal-token': 'wrong' },
+      { 'x-internal-token': secret, authorization: 'Bearer synthetic' },
+      { 'x-internal-token': secret, 'x-auth-user-id': f.actor.userId },
+    ])
+      expect((await send(headers)).status).toBe(401)
+    const response = await send({ 'x-internal-token': secret })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({ state: 'resolved', request })
+    expect(
+      (await send({ 'x-internal-token': secret }, { ...request, purpose: 'access_rights_admin' }))
+        .status,
+    ).toBe(400)
+    expect(
+      (await send({ 'x-internal-token': secret }, { ...request, privileged: true })).status,
+    ).toBe(400)
   })
 
   test('direitos administrativos usam papel atual e SID próprio, com finalidade independente', async () => {

@@ -31,7 +31,7 @@ export function familyOrderGatewayRoutes(
     allowedConsumers: ['funnel'],
   }
   return [
-    ...(['fulfillments', 'profile-selections'] as const).map<Route>((path) => ({
+    ...(['fulfillments', 'profile-selections', 'coverage'] as const).map<Route>((path) => ({
       id: `members-commerce-${path}`,
       methods: ['POST'],
       pathPattern: `/members/internal/commerce/${path}`,

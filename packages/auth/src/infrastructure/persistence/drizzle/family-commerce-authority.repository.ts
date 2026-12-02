@@ -7,6 +7,7 @@ import {
 import { and, asc, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
+import { readFamilyCommerceScope } from './family-commerce-scope.reader'
 import { familyAccounts, familyMembers, profiles, users } from './schema'
 
 /**
@@ -14,7 +15,10 @@ import { familyAccounts, familyMembers, profiles, users } from './schema'
  * conta que o BFF assinou. Um snapshot read-only por pergunta; nada é concedido por esta leitura.
  */
 export class DrizzleFamilyCommerceAuthorityRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
 
   async answer(
     input: FamilyCommerceAuthorityRequest,
@@ -22,6 +26,8 @@ export class DrizzleFamilyCommerceAuthorityRepository {
   ): Promise<FamilyCommerceAuthorityResult> {
     const request = FamilyCommerceAuthorityRequestSchema.parse(input)
     if (!Number.isFinite(now.getTime())) throw new Error('Relógio familiar inválido.')
+    if (request.op === 'checkout_scope' || request.op === 'selection_scope')
+      return readFamilyCommerceScope(this.db, request, now, this.clock)
     return this.db.transaction(
       async (tx) => {
         const membership = (accountId: string, permission: 'manage_family' | 'manage_billing') =>

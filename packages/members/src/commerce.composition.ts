@@ -1,4 +1,8 @@
 import { FulfillPurchasedComponentsService } from './application/commerce/fulfill-purchased-components.service'
+import {
+  familyCommerceAuthority,
+  familyCommerceCoverageHttpDeps,
+} from './family-commerce-coverage.composition'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzlePurchaseFulfillmentRepository } from './infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 
@@ -9,15 +13,21 @@ import { DrizzlePurchaseFulfillmentRepository } from './infrastructure/persisten
 export function commerceFulfillmentHttpDeps(input: {
   db: Database
   clock: () => Date
-  env: Readonly<{ MEMBERS_COMMERCE_DELIVERY_TOKEN?: string }>
+  env: Readonly<{
+    MEMBERS_COMMERCE_DELIVERY_TOKEN?: string
+    AUTH_BASE_URL?: string
+    AUTH_INTERNAL_TOKEN?: string
+  }>
 }) {
   return {
     commerceFulfillment: {
       service: new FulfillPurchasedComponentsService({
         purchases: new DrizzlePurchaseFulfillmentRepository(input.db),
         clock: input.clock,
+        authority: familyCommerceAuthority(input),
       }),
       deliveryToken: input.env.MEMBERS_COMMERCE_DELIVERY_TOKEN,
+      coverage: familyCommerceCoverageHttpDeps(input),
     },
   }
 }

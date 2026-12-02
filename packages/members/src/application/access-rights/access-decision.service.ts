@@ -89,6 +89,22 @@ export class AccessDecisionService {
         retryAfterSeconds: 2,
       }
     }
+    if (decision.status === 'allowed') {
+      const deliveredAt = this.deps.clock().getTime()
+      // A auditoria pode esperar no SQL; a espera nunca renova a autoridade original.
+      if (
+        !Number.isFinite(deliveredAt) ||
+        deliveredAt < now.getTime() ||
+        deliveredAt >= Date.parse(decision.validUntil)
+      ) {
+        this.deps.logger.error('access.decision.expired_before_delivery')
+        return {
+          status: 'temporarily_unavailable',
+          reason: 'runtime_unavailable',
+          retryAfterSeconds: 2,
+        }
+      }
+    }
     return decision
   }
 }

@@ -188,7 +188,11 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
     })
   }
 
-  async selectProfiles(input: ProfileSelectionCommand, now: Date) {
+  async selectProfiles(
+    input: ProfileSelectionCommand,
+    now: Date,
+    authorization?: { assertCurrent(): void; currentTime(): Date },
+  ) {
     const command = ProfileSelectionCommandSchema.parse(input)
     validClock(now)
     const hash = sha256Hex(JSON.stringify({ kind: 'purchase-profile-selection-v2', command }))
@@ -198,14 +202,19 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
     }
     return this.db.transaction(async (tx) => {
       await lockAccessOperations(tx, [command.operationId])
+      authorization?.assertCurrent()
       const prior = await commercialReplay(
         tx,
         command.operationId,
         hash,
         ProfileSelectionReceiptSchema,
       )
-      if (prior) return prior
+      if (prior) {
+        authorization?.assertCurrent()
+        return prior
+      }
       await lockSource(tx, source)
+      authorization?.assertCurrent()
       const [current] = await tx.select().from(accessGrantSources).where(sourceKey(source))
       const ownerId =
         command.beneficiary.kind === 'family'
@@ -232,6 +241,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         )
       const activeByProfile = new Map(assigned.map((row) => [row.profileId, row.id]))
       for (const profileId of [...command.profileIds].sort()) {
+        authorization?.assertCurrent()
         const existingId = activeByProfile.get(profileId)
         if (existingId) {
           allocationIds.push(existingId)
@@ -251,7 +261,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
             source: { ...source, version: current.version },
             profileId,
           },
-          now,
+          authorization?.currentTime() ?? now,
         )
         allocationIds.push(allocationId)
       }
@@ -271,7 +281,15 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         capacity: current.profileCapacity,
         allocated: allocated?.count ?? 0,
       })
-      await recordReceipt(tx, command.operationId, hash, current.version, receipt, now)
+      await recordReceipt(
+        tx,
+        command.operationId,
+        hash,
+        current.version,
+        receipt,
+        authorization?.currentTime() ?? now,
+      )
+      authorization?.assertCurrent()
       return receipt
     })
   }

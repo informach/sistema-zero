@@ -56,11 +56,13 @@ function fixture(
     policy?: 'offline' | 'blocked'
     licenseOffline?: boolean
     auditOffline?: boolean
+    auditAdvanceMs?: number
   } = {},
 ) {
   const calls: string[] = [],
     audits: AccessDecision[] = [],
     errors: string[] = []
+  let elapsed = 0
   const logger: Logger = {
     debug() {},
     info() {},
@@ -70,7 +72,7 @@ function fixture(
     },
   }
   const service = new AccessDecisionService({
-    clock: () => now,
+    clock: () => new Date(now.getTime() + elapsed),
     id: randomUUID,
     logger,
     identity: {
@@ -107,6 +109,7 @@ function fixture(
         calls.push('audit')
         if (options.auditOffline) throw new Error('secret-dependency-context')
         audits.push(input.decision)
+        elapsed += options.auditAdvanceMs ?? 0
       },
     },
   })
@@ -159,6 +162,16 @@ describe('orquestração da decisão com dependências atuais', () => {
     })
     expect(offline.calls).toEqual(['identity', 'policy', 'audit'])
     expect(blocked.calls).toEqual(['identity', 'policy', 'audit'])
+  })
+  test('a espera na auditoria não devolve uma autorização já vencida', async () => {
+    const f = fixture({ auditAdvanceMs: 2_000 })
+    expect(await f.service.decide(actor, selection)).toEqual({
+      status: 'temporarily_unavailable',
+      reason: 'runtime_unavailable',
+      retryAfterSeconds: 2,
+    })
+    expect(f.audits).toHaveLength(1)
+    expect(f.errors).toEqual(['access.decision.expired_before_delivery'])
   })
   test('auditoria obrigatória fora do ar impede autorização sem registro', async () => {
     const f = fixture({ auditOffline: true })

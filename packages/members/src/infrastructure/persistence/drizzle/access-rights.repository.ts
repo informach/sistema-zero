@@ -26,12 +26,16 @@ import {
   sourceKey,
 } from './access-source-ledger'
 import type { Database } from './db'
+import { legacySourceCurrentPredicate } from './legacy-access-source-state'
 import { allocateProfileInSource, endProfileAllocation } from './profile-allocation-state'
 import {
   accessDecisionAudit,
   accessGrantSources,
   accessGrants,
   accessSourceEndings,
+  accessWorkContinuity,
+  accessWorkStarts,
+  entitlements,
   profileAllocations,
 } from './schema'
 
@@ -81,7 +85,20 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
   async evidence(input: AccessSelection) {
     const selection = AccessSelectionSchema.parse(input)
     const rows = await this.db
-      .select({ grant: accessGrants, source: accessGrantSources, allocation: profileAllocations })
+      .select({
+        grant: accessGrants,
+        source: accessGrantSources,
+        allocation: profileAllocations,
+        legacy: entitlements,
+        continuityLegacyCurrent: sql<boolean>`not exists (
+          select 1 from ${accessWorkContinuity} continuity_receipt
+          join ${accessWorkStarts} continuity_work on continuity_work.id = continuity_receipt.work_start_id
+          join ${accessGrantSources} original_source on original_source.kind = continuity_work.source_kind and original_source.id = continuity_work.source_id
+          where ${accessGrantSources.kind} = 'work_continuity'
+            and continuity_receipt.receipt_id = ${accessGrantSources.id}
+            and not ${legacySourceCurrentPredicate({ kind: sql`original_source.kind`, id: sql`original_source.id`, legacyVersion: sql`original_source.legacy_entitlement_version` })}
+        )`,
+      })
       .from(accessGrants)
       .innerJoin(
         accessGrantSources,
@@ -89,6 +106,10 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
           eq(accessGrantSources.kind, accessGrants.sourceKind),
           eq(accessGrantSources.id, accessGrants.sourceId),
         ),
+      )
+      .leftJoin(
+        entitlements,
+        and(eq(accessGrantSources.kind, 'legacy'), eq(entitlements.id, accessGrantSources.id)),
       )
       .leftJoin(
         profileAllocations,
@@ -116,7 +137,13 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
         ),
       )
       .limit(1_001)
-    return rows.map(({ grant, source, allocation }) => {
+    return rows.map(({ grant, source, allocation, legacy, continuityLegacyCurrent }) => {
+      const legacyCurrent =
+        source.kind !== 'legacy' ||
+        (legacy !== null &&
+          source.legacyEntitlementVersion !== null &&
+          legacy.version === source.legacyEntitlementVersion &&
+          (legacy.status !== 'revoked' || source.state === 'revoked'))
       const beneficiary =
         grant.beneficiaryKind === 'profile'
           ? { kind: 'profile', profileId: grant.beneficiaryId }
@@ -135,7 +162,12 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
           policyVersion: grant.policyVersion,
           status: grant.status,
         }),
-        source: { kind: source.kind, id: source.id, version: source.version, state: source.state },
+        source: {
+          kind: source.kind,
+          id: source.id,
+          version: source.version,
+          state: legacyCurrent && continuityLegacyCurrent ? source.state : 'unavailable',
+        },
         allocation: allocation
           ? {
               grantId: grant.id,

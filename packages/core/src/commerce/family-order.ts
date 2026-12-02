@@ -243,6 +243,14 @@ export const ProfileSelectionCommandSchema = z
   })
   .readonly()
 export type ProfileSelectionCommand = z.infer<typeof ProfileSelectionCommandSchema>
+/** Autorização de transporte não participa do hash/recibo imutável da seleção. */
+export const AuthorizedProfileSelectionSchema = z
+  .strictObject({
+    accountId: id,
+    command: ProfileSelectionCommandSchema,
+  })
+  .readonly()
+export type AuthorizedProfileSelection = z.infer<typeof AuthorizedProfileSelectionSchema>
 export const ProfileSelectionReceiptSchema = z
   .strictObject({
     operationId: id,
