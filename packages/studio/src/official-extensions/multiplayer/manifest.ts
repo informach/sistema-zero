@@ -1,4 +1,4 @@
-import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import type { ExtensionManifest } from '#extensions'
 
 /**

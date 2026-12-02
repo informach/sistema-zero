@@ -1,4 +1,4 @@
-import { inspectExtensionRoles } from '@sistemazero/core/multiplayer'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import type { RuntimeCompanionLifecycleContract, RuntimeLifecycleContract } from './types'
 
 export const MULTIPLAYER_LIFECYCLE: RuntimeCompanionLifecycleContract = {

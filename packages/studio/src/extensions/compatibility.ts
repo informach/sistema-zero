@@ -22,4 +22,4 @@ export function findExtensionConflict(
   )?.id
 }
 
-import { isMultiplayerEngineId } from '@sistemazero/core/multiplayer'
+import { isMultiplayerEngineId } from '@sistemazero/core/multiplayer/composition'

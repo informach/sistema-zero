@@ -1,4 +1,4 @@
-import type { MultiplayerOperationName } from '@sistemazero/core/multiplayer'
+import type { MultiplayerOperationName } from '@sistemazero/core/multiplayer/compiler-contract'
 import { z } from 'zod'
 import type { JSExpr, JSStatement } from '../../ir/schema'
 import { type RuleLit, ruleLitSchema } from './ruleLit'

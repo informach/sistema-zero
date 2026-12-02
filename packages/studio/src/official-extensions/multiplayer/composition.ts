@@ -1,4 +1,4 @@
-import { isMultiplayerEngineId } from '@sistemazero/core/multiplayer'
+import { isMultiplayerEngineId } from '@sistemazero/core/multiplayer/composition'
 import { lifecycleContractForExtensions } from '../../extensions/lifecycle'
 
 /**

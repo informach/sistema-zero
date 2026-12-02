@@ -1,5 +1,5 @@
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
-import { inspectExtensionRoles } from '@sistemazero/core/multiplayer'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import { isStudioPublicationId } from '@sistemazero/core/studio/project-format'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { encodeProjectJsonGraph } from '@sistemazero/core/studio/project-json-graph'

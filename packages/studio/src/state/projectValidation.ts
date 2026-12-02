@@ -1,4 +1,4 @@
-import { inspectExtensionRoles } from '@sistemazero/core/multiplayer'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import { projectMetadataSnapshot } from '../core/projectMetadata'
 /** Validação compartilhada de projetos. Sem React, Blockly, disco ou efeitos de gravação. */
 

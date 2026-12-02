@@ -1,7 +1,7 @@
 import {
   MULTIPLAYER_OPERATIONS,
   type MultiplayerOperationName,
-} from '@sistemazero/core/multiplayer'
+} from '@sistemazero/core/multiplayer/compiler-contract'
 import type * as Blockly from 'blockly/core'
 import { z } from 'zod'
 import type { SerializedBlocklyBlock } from '../../codecs/types'

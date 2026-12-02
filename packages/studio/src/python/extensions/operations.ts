@@ -1,4 +1,5 @@
-import { inspectExtensionRoles, MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import { resolveStudioProjectCapabilities } from '@sistemazero/core/studio/project-capabilities'
 import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import type { PythonProjectDocument } from '../../core/editableProject'
