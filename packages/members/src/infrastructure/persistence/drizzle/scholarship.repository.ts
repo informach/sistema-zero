@@ -439,12 +439,13 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
   /** Recibo já gravado, lido antes de qualquer dependência externa (resposta perdida). */
   async replayed(request: Parameters<ScholarshipRepository['replayed']>[0]) {
     const { input } = request
+    // Cada ramo usa `request.input`, estreitado pelo `kind`, sem conversão de tipo.
     const target =
       request.kind === 'award_nominate'
-        ? targets.nominate(input as Parameters<typeof targets.nominate>[0])
+        ? targets.nominate(request.input)
         : request.kind === 'award_approve'
-          ? targets.approve(request.awardId, input)
-          : targets.renew(request.awardId, input as Parameters<typeof targets.renew>[1])
+          ? targets.approve(request.awardId, request.input)
+          : targets.renew(request.awardId, request.input)
     const [prior] = await this.db
       .select()
       .from(scholarshipOperations)
