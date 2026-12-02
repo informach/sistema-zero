@@ -1,5 +1,15 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — qualificação operacional e correção do lint integrado.**
+Imagem Members/operadores46820954545 aprovada, incluindo CLI e arquivos históricos;
+SQL46820491087 passou as sete suítes. Tipos46820491077 têm três grupos aprovados e
+interfaces ainda em execução na conferência. O CI global46816115656 falhou no lint
+do relatório scene-cleanup integrado da PR317; corrigida somente sua formatação,
+com igualdade do JSON antes/depois. Lint global local:20321 arquivos, zero erros.
+Oito evidências com CRLF local foram normalizadas sem diferença no Git ou no JSON.
+O CI global do próximo SHA continua obrigatório; nenhum deploy ou aceite inferido.
+O teste remotoA→B, limpeza,046002/003 e corteA1+A2 permanecem pendentes.
+
 **02/12 — qualificação antecipada da imagem operacional.**
 c54500566 publica reconciliação ensaiada; tipos46820491077 eSQL46820491087 em
 execução, CIgeral46820491072 pendente. O workflow Members—imagem e operadores

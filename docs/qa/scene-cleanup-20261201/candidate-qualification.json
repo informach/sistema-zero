@@ -165,10 +165,7 @@
   "publishedBrowser": {
     "state": "PUBLISHED_NORMAL_CACHE_BOTH_APPS_PASSED",
     "source": "01ef34e39fa68cef78212fd37acbef079156cbd6",
-    "sequence": [
-      "community/arquipelago",
-      "kids/quarto"
-    ],
+    "sequence": ["community/arquipelago", "kids/quarto"],
     "cacheCleared": false,
     "noStoreOverride": false,
     "community": {
