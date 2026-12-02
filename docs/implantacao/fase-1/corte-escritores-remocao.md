@@ -1,7 +1,8 @@
 # Corte dos escritores antes de ativar a remoção adulta
 
 Inventário da coordenação para046002, conferido em01/12 por revisão de código.
-Não é uma implementação ou homologação da cerca. A issue continua aberta.
+O núcleo nativo descrito abaixo foi corrigido em02/12; a issue continua aberta
+até fechar todos os escritores e a implantação, sem homologação global da cerca.
 O propósito comercial é preservar a identidade, o trabalho e o estudo da
 criança com B depois da saída de A, inclusive quando os UUIDs coincidem.
 
@@ -32,7 +33,7 @@ criança com B depois da saída de A, inclusive quando os UUIDs coincidem.
 
 | Conjunto | Código e situação confirmada |
 |---|---|
-| Contexto preparado | `learning-storage-context.ts` e `learning-lesson-context.ts` já levam identidade infantil, janela, binding e proveniência ao efeito. Não substituíram todos os consumidores legados. |
+| Contexto preparado | `learning-storage-context.ts` e `learning-lesson-context.ts` já levam identidade infantil, janela, binding e proveniência ao efeito. O recibo local agora cerca somente adult_account, e a purga toma members-account:A → creation-quota:A na ordem dos writers nativos. Não substituíram todos os consumidores legados. |
 | Contrato legado | `domain/ports/learning-repository.port.ts:LearningOwner` contém apenas usuário e conta. `learning-owner-lock.ts` usa members-account → creation-quota e consulta a cerca global. Precisa ser substituído pelo caminho qualificado no corte A1+A2. |
 | Jornada adulta | `adult-profile.repository`, `adult-journey.repository::freezeGranted` e `creator-journey-course-grants` precisam participar da cerca. Captura coletiva tem ordem própria de locks de tabelas: não adicionar locks de conta depois delas, criando ciclo com award. |
 | Gamificação | `award`, `claimMission`, férias, liga e gasto de moedas possuem proteções diferentes. Incluir a concessão idempotente de inventário; audiência do curso em AwardInput não prova namespace do ator. |
@@ -45,6 +46,25 @@ A composição ainda usa os repositórios antigos de aprendizagem em caminhos
 reais. Não fechar046002 por alterar apenas os adapters preparados. A integração
 de leitores/escritores A1+A2 continua conjunta, incluindo os demais produtores
 de fatos acima e os efeitos que ocorrem sem request de navegador.
+
+### Núcleo nativo corrigido em02/12
+
+`adult_removal_peer_receipts` já é gravado atomicamente com os DELETEs. Sua
+existência para o alvo é cerca terminal exclusivamente no ramo adult_account
+de withLearningStorageRead/Write. A purga trava operação → conta → quota antes
+de conferir replay/propósito/efeitos. Writer anterior termina antes da limpeza;
+writer posterior espera e recusa ao ver o recibo. Não instalar cerca global da
+conta criadora: learner_profile mantém seu ciclo, mesmo com UUIDigualA.
+
+Provas reais Members: RED3 confirmou recriação tardia e ausência dos locks
+compartilhados; GREEN8/51 cobre ambas as ordens, replay preservando a criança
+com origemA/autorizadorB e propósito que vence durante espera sem deixar cerca.
+Regressão do armazenamento:274pass/0fail/1220asserts, sem skips. Revisão
+independente do delta sem achado novo; tipos/SQL do novo SHA ainda obrigatórios.
+Plano: `docs/superpowers/plans/2026-12-02-cerca-terminal-aprendizagem-adulta.md`.
+
+Este recorte não prova writers legados, jobs/R2 ou Hub e não autoriza V2. A
+guarda local também não substitui a autoridade Auth, licença ou corte A1+A2.
 
 ## Hub: identidade, estado e arquivos
 

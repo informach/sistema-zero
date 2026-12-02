@@ -20,3 +20,14 @@ Não bloquear learner_profile B por criador A nem perfil de UUID igual A.
 Provar concorrência com escritor real, chamada atrasada, replay e continuidade
 da criança. Também cobrir escritores legados, não apenas storage novo.
 
+## Avanço de02/12 — issue permanece pending
+
+Núcleo Members: purga agora compartilha members-account → creation-quota com
+o armazenamento nativo, e o recibo durável cerca somente adult_account no
+learning-storage-context. RED3 reproduzido; GREEN8/51 prova writer anterior e
+posterior, mesmaUUID/origemA/autorizadorB, replay e propósito expirado após
+espera. Regressão nativa274/1220; revisão independente sem achados no delta.
+Sem migration, ativaçãoV2 ou operação remota. Legados, jobs/R2, Hub e composição
+A1+A2 continuam pendentes; não confundir este recorte com fechamento da issue.
+Inventário: docs/implantacao/fase-1/corte-escritores-remocao.md.
+

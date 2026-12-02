@@ -1,15 +1,19 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { AdultRemovalPeerReceipt } from '@sistemazero/core/account-removal/peer'
 import {
   AdultRemovalPurposeRequestSchema,
   canonicalAdultRemovalPurpose,
 } from '@sistemazero/core/account-removal/purpose'
+import { ForbiddenError } from '@sistemazero/core/http'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, type SQL, sql } from 'drizzle-orm'
 import type { PgTable } from 'drizzle-orm/pg-core'
 import { AdultRemovalPeerService } from '../../src/application/account-removal/adult-removal-peer.service'
 import { createAdultRemovalPurposeHttpGateway } from '../../src/infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
+import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import {
   adultProfiles,
   adultRemovalPeerReceipts,
@@ -37,6 +41,56 @@ let database: Awaited<ReturnType<typeof openAccessRightsDatabase>> | null = null
 const db = () => {
   if (!database) throw new Error('Banco não preparado.')
   return database.connection.db
+}
+
+function childWithOtherGuardian(accountId: string): LearningStorageContext {
+  const userId = randomUUID(),
+    sessionId = randomUUID()
+  return {
+    kind: 'learner_profile',
+    scope: {
+      state: 'resolved',
+      actor: { userId, profileId: accountId, sessionId },
+      verifiedActor: {
+        kind: 'learner',
+        actorId: userId,
+        sessionId,
+        effectiveProfileId: accountId,
+        familyId: randomUUID(),
+        supportCaseId: null,
+        authorizationVersion: 1,
+      },
+      identity: {
+        kind: 'learner_profile',
+        profileId: accountId,
+        creatorAccountSnapshotId: accountId,
+      },
+      authorizationVersion: 1,
+      checkedAt: new Date(at).toISOString(),
+      validUntil: new Date(at + 2000).toISOString(),
+    },
+  }
+}
+
+type Outcome<T> = { ok: true; value: T } | { ok: false; error: unknown }
+async function outcome<T>(operation: Promise<T>): Promise<Outcome<T>> {
+  return operation.then(
+    (value) => ({ ok: true as const, value }),
+    (error: unknown) => ({ ok: false as const, error }),
+  )
+}
+
+async function waitForDatabaseLock(queryPart: string, advisory = false) {
+  const deadline = Date.now() + 1500
+  while (Date.now() < deadline) {
+    const waiting = await db().execute(sql`select pid from pg_stat_activity
+      where datname=current_database() and pid<>pg_backend_pid()
+      and wait_event_type='Lock' and query like ${`%${queryPart}%`}
+      and (${!advisory} or wait_event='advisory')`)
+    if (waiting.length) return
+    await Bun.sleep(5)
+  }
+  throw new Error(`Não observado bloqueio SQL: ${queryPart}`)
 }
 
 function purposeFor(
@@ -79,8 +133,10 @@ function purposeFor(
     snapshotHash: sha256Hex(canonicalAdultRemovalPurpose({ request, confirmation })),
   }
 }
-function service(answer: (body: { operationId: string }) => Response) {
-  const clock = () => new Date(at + 10)
+function service(
+  answer: (body: { operationId: string }) => Response,
+  clock: () => Date = () => new Date(at + 10),
+) {
   return new AdultRemovalPeerService(
     createAdultRemovalPurposeHttpGateway({
       baseUrl: 'http://auth.test',
@@ -266,6 +322,201 @@ describe.skipIf(!accessRightsDatabaseUrl)('par Members da remoção adulta V2', 
       (error: { code?: string }) => error.code,
     )
     expect(failure).toBe('ADULT_REMOVAL_PEER_CONFLICT')
+  })
+
+  test('recibo cerca adulto tardio sem cercar criança de UUID igual, criador A e autorizador B', async () => {
+    const s = await seed(),
+      peer = service(({ operationId }) => Response.json(purposeFor(operationId, s.accountId))),
+      command = {
+        purpose: 'adult_removal_peer_v2' as const,
+        namespace: 'members' as const,
+        operationId: randomUUID(),
+        target: { kind: 'adult_account' as const, accountId: s.accountId },
+        expectedPurposeHash: '1'.repeat(64),
+      },
+      preferences = new DrizzleLearningPreferencesRepository(db(), () => new Date(at + 10)),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: s.accountId },
+      child = childWithOtherGuardian(s.accountId),
+      receipt = await peer.purge(command)
+    const written = await outcome(preferences.setPalette(adult, 'blue')),
+      read = await outcome(preferences.getPalette(adult))
+    expect(written.ok).toBe(false)
+    expect(read.ok).toBe(false)
+    if (!written.ok) expect(written.error).toBeInstanceOf(ForbiddenError)
+    if (!read.ok) expect(read.error).toBeInstanceOf(ForbiddenError)
+    expect(
+      await count(
+        learningPreferences,
+        and(
+          eq(learningPreferences.subjectKind, 'adult_account'),
+          eq(learningPreferences.subjectId, s.accountId),
+        ),
+      ),
+    ).toBe(0)
+    await preferences.setPalette(child, 'blue')
+    expect(await preferences.getPalette(child)).toBe('blue')
+    expect((await peer.purge(command)).receiptHash).toBe(receipt.receiptHash)
+    expect(await preferences.getPalette(child)).toBe('blue')
+  })
+
+  test('purga aguarda writer real anterior pelos locks compartilhados e depois remove seu efeito', async () => {
+    const s = await seed(),
+      preferences = new DrizzleLearningPreferencesRepository(db(), () => new Date(at + 10)),
+      ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      blocker = outcome(
+        db().transaction(async (tx) => {
+          await tx
+            .select()
+            .from(learningPreferences)
+            .where(
+              and(
+                eq(learningPreferences.subjectKind, 'adult_account'),
+                eq(learningPreferences.subjectId, s.accountId),
+              ),
+            )
+            .for('update')
+          ready.resolve()
+          await release.promise
+        }),
+      )
+    await ready.promise
+    const writer = outcome(
+      preferences.setPalette({ kind: 'adult_account', accountId: s.accountId }, 'blue'),
+    )
+    let purging: Promise<Outcome<AdultRemovalPeerReceipt>> | undefined
+    try {
+      await waitForDatabaseLock('learning_preferences')
+      purging = outcome(
+        service(({ operationId }) => Response.json(purposeFor(operationId, s.accountId))).purge({
+          purpose: 'adult_removal_peer_v2',
+          namespace: 'members',
+          operationId: randomUUID(),
+          target: { kind: 'adult_account', accountId: s.accountId },
+          expectedPurposeHash: '1'.repeat(64),
+        }),
+      )
+      await waitForDatabaseLock('pg_advisory_xact_lock', true)
+    } finally {
+      release.resolve()
+      await blocker
+      await writer
+      await purging
+    }
+    expect((await writer).ok).toBe(true)
+    expect((await purging)?.ok).toBe(true)
+    expect(
+      await count(
+        learningPreferences,
+        and(
+          eq(learningPreferences.subjectKind, 'adult_account'),
+          eq(learningPreferences.subjectId, s.accountId),
+        ),
+      ),
+    ).toBe(0)
+  })
+
+  test('writer real espera purga em curso e é recusado após o recibo, sem ressuscitar preferência', async () => {
+    const s = await seed(),
+      ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      blocker = outcome(
+        db().transaction(async (tx) => {
+          await tx
+            .select()
+            .from(adultProfiles)
+            .where(eq(adultProfiles.userId, s.accountId))
+            .for('update')
+          ready.resolve()
+          await release.promise
+        }),
+      )
+    await ready.promise
+    const purging = outcome(
+      service(({ operationId }) => Response.json(purposeFor(operationId, s.accountId))).purge({
+        purpose: 'adult_removal_peer_v2',
+        namespace: 'members',
+        operationId: randomUUID(),
+        target: { kind: 'adult_account', accountId: s.accountId },
+        expectedPurposeHash: '1'.repeat(64),
+      }),
+    )
+    let writer: Promise<Outcome<void>> | undefined
+    try {
+      await waitForDatabaseLock('adult_profiles')
+      writer = outcome(
+        new DrizzleLearningPreferencesRepository(db(), () => new Date(at + 10)).setPalette(
+          { kind: 'adult_account', accountId: s.accountId },
+          'blue',
+        ),
+      )
+      await waitForDatabaseLock('pg_advisory_xact_lock', true)
+    } finally {
+      release.resolve()
+      await blocker
+      await purging
+      await writer
+    }
+    expect((await purging).ok).toBe(true)
+    const result = await writer
+    expect(result?.ok).toBe(false)
+    if (result && !result.ok) expect(result.error).toBeInstanceOf(ForbiddenError)
+    expect(
+      await count(
+        learningPreferences,
+        and(
+          eq(learningPreferences.subjectKind, 'adult_account'),
+          eq(learningPreferences.subjectId, s.accountId),
+        ),
+      ),
+    ).toBe(0)
+  })
+
+  test('esperar o lock não renova propósito expirado nem deixa recibo ou cerca sem purga', async () => {
+    const s = await seed(),
+      ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      operationId = randomUUID()
+    let now = at + 10
+    const blocker = outcome(
+      db().transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${s.accountId}`},0))`,
+        )
+        ready.resolve()
+        await release.promise
+      }),
+    )
+    await ready.promise
+    const purging = outcome(
+      service(
+        ({ operationId: op }) => Response.json(purposeFor(op, s.accountId)),
+        () => new Date(now),
+      ).purge({
+        purpose: 'adult_removal_peer_v2',
+        namespace: 'members',
+        operationId,
+        target: { kind: 'adult_account', accountId: s.accountId },
+        expectedPurposeHash: '1'.repeat(64),
+      }),
+    )
+    try {
+      await waitForDatabaseLock('pg_advisory_xact_lock', true)
+      now = at + 2000
+    } finally {
+      release.resolve()
+      await blocker
+      await purging
+    }
+    expect((await purging).ok).toBe(false)
+    expect(await count(adultProfiles, eq(adultProfiles.userId, s.accountId))).toBe(1)
+    expect(
+      await count(adultRemovalPeerReceipts, eq(adultRemovalPeerReceipts.operationId, operationId)),
+    ).toBe(0)
+    const preferences = new DrizzleLearningPreferencesRepository(db(), () => new Date(now)),
+      adult: LearningStorageContext = { kind: 'adult_account', accountId: s.accountId }
+    await preferences.setPalette(adult, 'pink')
+    expect(await preferences.getPalette(adult)).toBe('pink')
   })
 
   test('catálogo reclassificado não muda namespace histórico; legado sem sujeito fica para revisão', async () => {

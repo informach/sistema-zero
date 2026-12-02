@@ -1,5 +1,21 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — núcleo da cerca adulta corrigido; roteiro remoto ainda bloqueado.**
+Members agora compartilha operação → conta → quota entre purga e armazenamento
+nativo; o recibo local é cerca somente de adult_account. Criança com UUIDigualA,
+origemA e autorizadorB continua gravando. RED3 → GREEN8/51 no PostgreSQL real,
+incluindo as duas ordens de concorrência e propósito expirado durante espera;
+regressão nativa274/1220, sem skips. Revisão independente sem achado no delta.
+Tipos/SQL do novo SHA ainda necessários. Não encerra046002: legados/jobs/R2/Hub
+e corteA1+A2 continuam necessários;046003 e A7/A8/P1-02 também abertos.
+
+Readiness remoto reconferido06:14UTC: Auth/Members/Hub continuam d560c24;
+Auth0048/0049, Members0202 e Hub0030 ausentes por hash/timestamp/tabela. Gateway
+últimoSUCCESS tambémd560c24. Variáveis presentes, tokens cruzados correspondem,
+V2false. Nenhuma remoçãoA→B ou limpeza remota executada. Tipos46820491077 passaram
+os quatro grupos; SQL46820491087/sete e imagem46820954545 aprovados. O global
+707b4d3e6/run46822230141 está em execução; não substituído por esses suplementos.
+
 **02/12 — qualificação operacional e correção do lint integrado.**
 Imagem Members/operadores46820954545 aprovada, incluindo CLI e arquivos históricos;
 SQL46820491087 passou as sete suítes. Tipos46820491077 têm três grupos aprovados e

@@ -9,7 +9,7 @@ import { LearningIdentityUnavailableError } from '../../../domain/learning/learn
 import { captureLearningStorageWindow } from '../../../domain/learning/learning-storage-window'
 import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import type { Database } from './db'
-import { accountDeletionFences, canonicalLearnerProfiles } from './schema'
+import { accountDeletionFences, adultRemovalPeerReceipts, canonicalLearnerProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -22,6 +22,13 @@ async function assertLifecycle(tx: Transaction, identity: LearningStorageIdentit
       .where(eq(accountDeletionFences.accountId, identity.accountId))
       .limit(1)
     if (fence) throw new ForbiddenError('Esta conta foi excluída.')
+    // This terminal receipt belongs only to adult_account, never to its creator's learners.
+    const [removed] = await tx
+      .select({ operationId: adultRemovalPeerReceipts.operationId })
+      .from(adultRemovalPeerReceipts)
+      .where(eq(adultRemovalPeerReceipts.targetAccountId, identity.accountId))
+      .limit(1)
+    if (removed) throw new ForbiddenError('Este acesso adulto foi encerrado.')
   } else {
     const [profile] = await tx
       .select()

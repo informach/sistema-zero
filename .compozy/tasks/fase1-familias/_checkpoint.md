@@ -1,5 +1,21 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — cerca terminal do armazenamento nativo corrigida, etapa aberta.**
+Purga Members agora segue operação→members-account→creation-quota; recibo local
+nega somente adult_account. Learner_profile de UUIDigualA/origemA/autorizadorB
+continua gravando. RED3/GREEN8/51, regressão274/1220 no PostgreSQL real; review
+independente sem achado no delta. Plano cerca-terminal-aprendizagem-adulta.md;
+inventário corte-escritores-remocao.md. Tipos/SQL do novo SHA ainda obrigatórios.
+Não fecha046002: legados/jobs/R2/Hub e corteA1+A2 continuam pendentes;046003,
+A7/A8/P1-02 e remoçãoA→B/limpeza remota também abertos. V2 permanecefalse.
+
+ReadinessSSH06:14UTC segue d560c24 nos três serviços, tabelas/journal novos ausentes;
+Gateway últimoSUCCESS tambémd560c24. Variáveis presentes/tokens corretos/V2false.
+Tipos c545/run46820491077 quatro aprovados; SQL46820491087 sete e imagem operacional
+ded50/run46820954545 aprovados. Globalab613 falhou no lint do JSON da PR317;
+707b4d3e6 corrige somente formatação e passou lint local20321arquivos, sem mudar
+conteúdo do relatório. Global707/run46822230141 em execução, sem bypass/cancelar.
+
 **02/12 — fonte etária qualificada; reconciliação operacional preparada.**
 ab6137c0f: tipos46816115730 quatroverdes, interfaces46816115705 verde. Artifact
 15572363901/hash83399dbe4cd1c3533995c4a24ac5ad6cb5d28cf7333fd9b0cbf253f255d947c2

@@ -168,13 +168,39 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "members_native_learning_adult_terminal_fence",
+          "guide": "docs/implantacao/fase-1/corte-escritores-remocao.md",
+          "plan": "docs/superpowers/plans/2026-12-02-cerca-terminal-aprendizagem-adulta.md",
+          "status": "local_implementation_and_sql_review_passed_pending_new_sha_remote_qualification",
+          "red": "3fail/0pass; delayed adult write resurrects preference; purge lacks shared writer locks in both orders",
+          "sql": "8pass/0fail/51asserts; real repositories, both lock orders observed in PostgreSQL, same UUID/creatorA/authorizerB, replay, purpose expiry rollback",
+          "regression": "learning-storage-context274pass/0fail/1220asserts; no skips",
+          "review": "independent readonly review clean within native storage scope; no empty review round created",
+          "scope": "Local peer receipt atomically fences only adult_account; purge takes operation/account/quota locks. No account-global child fence, migration, license or authority changes. Legacy writers, jobs/R2, Hub,046002/003,A7/A8/A1+A2,P1-02, remote A-to-B and cleanup remain open; V2false."
+        },
+        {
           "kind": "members_historical_journal_lineage_prepared",
           "guide": "docs/implantacao/fase-1/reconciliacao-journal-members.md",
-          "status": "code_and_local_proofs_prepared_pending_remote_image_types_sql_and_operational_preflight",
+          "status": "remote_types_sql_image_passed_pending_global_ci_deployment_and_readonly_operational_preflight",
           "unit": "16pass/0fail/53asserts; strict classifier preserved and production177 barrier retained",
           "sql": "5pass/0fail/26asserts; real readonly CLI, restricted role, Zappy sentinel, official195-202 and idempotent resume without rewriting historical hashes",
           "review": "Two medium findings corrected; RED2SQL/GREEN5SQL; final independent readonly review clean",
-          "scope": "Exact historical0059 tuple and retired0091 extra; raw artifacts outside active migrations, SHA/size/current anchors/schema required, independent current0091 application mandatory. Strict output and actual appliedKnown preserved. Docker/image smoke prepared. No staging/prod journal mutation, old SQL replay, V2 activation, A-to-B or remote cleanup. A7/A8/A1+A2/046002/003/P1-02 and production177 remain open."
+          "scope": "Exact historical0059 tuple and retired0091 extra; raw artifacts outside active migrations, SHA/size/current anchors/schema required, independent current0091 application mandatory. Strict output and actual appliedKnown preserved. Docker/image smoke prepared. No staging/prod journal mutation, old SQL replay, V2 activation, A-to-B or remote cleanup. A7/A8/A1+A2/046002/003/P1-02 and production177 remain open.",
+          "remoteTypes": {
+            "runId": 46820491077,
+            "sourceSha": "c54500566bf38ce7f8d60f67e8e7fd0644d8dad6",
+            "result": "success_all_four_lanes"
+          },
+          "remoteSql": {
+            "runId": 46820491087,
+            "sourceSha": "c54500566bf38ce7f8d60f67e8e7fd0644d8dad6",
+            "result": "success_all_seven_services"
+          },
+          "remoteImage": {
+            "runId": 46820954545,
+            "sourceSha": "ded50c75fbd024e76ccea88eb0e86cdc32a6ee44",
+            "result": "success_actual_image_and_cli_raw_artifacts_smoke"
+          }
         },
         {
           "kind": "parent_existing_profile_age_regularization_prepared",
@@ -1824,20 +1850,21 @@
     }
   ],
   "verificationAtHead": {
-    "sha": "ab6137c0f04de0e4aa24d3209530f55517f3e548",
+    "sha": "c54500566bf38ce7f8d60f67e8e7fd0644d8dad6",
     "sql": {
-      "runId": 46813740659,
-      "sourceSha": "012d8a408e059ba03caff92317a89ed1a3bc6dff",
-      "result": "success",
-      "services": 7
+      "runId": 46820491087,
+      "sourceSha": "c54500566bf38ce7f8d60f67e8e7fd0644d8dad6",
+      "result": "success_all_seven_services"
     },
     "types": {
-      "runId": 46816115730,
+      "runId": 46820491077,
+      "sourceSha": "c54500566bf38ce7f8d60f67e8e7fd0644d8dad6",
       "result": "success_all_four_lanes"
     },
     "interfaces": {
       "runId": 46816115705,
-      "result": "success; final age declaration/header/copy at320/1280 inspected; artifact15572363901 SHA256 verified"
+      "result": "success; final age declaration/header/copy at320/1280 inspected; artifact15572363901 SHA256 verified",
+      "sourceSha": "ab6137c0f04de0e4aa24d3209530f55517f3e548"
     },
     "authImage": {
       "runId": 46813740625,
@@ -1845,10 +1872,16 @@
       "result": "success; Auth runtime/image sources unchanged in subsequent UI/test/documentation commits"
     },
     "globalCi": {
-      "runId": 46816115656,
-      "result": "in_progress_at_last_observation; no bypass_or_manual_cancellation"
+      "runId": 46822230141,
+      "sourceSha": "707b4d3e66b86a38454fa83d2fb9c81d173d365f",
+      "result": "in_progress_at_observation; predecessor46816115656failed_lint_corrected_in707; no_bypass_or_manual_cancellation"
     },
-    "qualification": "Tipos/interfaces doab613 e SQL/imagemAuth das fontes explícitas acima qualificam seus percursos controlados, não Auth/Next implantados. Novo delta operacional do journal Members só tem provas locais até seu CI próprio; não é qualificado por esses runs. Railway READONLY05:01-05:16UTC continua d560c24 e tabelas novas ausentes. Push não comprova rollout, corteA1+A2, remoçãoA→B ou homologação da fase1."
+    "qualification": "Remote qualifications have explicit source SHAs; they do not qualify the new native fence worktree delta. Railway SSH READONLY06:14UTC: Auth/Members/Hub remain d560c24 and Auth0048/0049, Members0202, Hub0030 absent by hash/timestamp/table; Gateway latestSUCCESS also d560c24. Variables present, crossed tokens match, V2false. No new rollout, operational CLI approval, A1+A2 cut, remote A-to-B, cleanup or phase1 acceptance.",
+    "membersImage": {
+      "runId": 46820954545,
+      "sourceSha": "ded50c75fbd024e76ccea88eb0e86cdc32a6ee44",
+      "result": "success_actual_image_and_cli_raw_artifacts_smoke"
+    }
   },
-  "updatedAt": "2026-12-02T05:47:28Z"
+  "updatedAt": "2026-12-02T06:16:54.899Z"
 }
