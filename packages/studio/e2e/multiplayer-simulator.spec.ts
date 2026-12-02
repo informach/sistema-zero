@@ -1,0 +1,332 @@
+import { createHash } from 'node:crypto'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { basename, dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import AxeBuilder from '@axe-core/playwright'
+import { expect, type Page, test } from '@playwright/test'
+import { build, type PreviewServer, preview } from 'vite'
+
+/**
+ * MP-32 no navegador: o painel real, a sala real num Worker real e o kernel WASM real. O spec só
+ * entrega os bytes do kernel qualificado em `/kernel.wasm`; nada da sala é simulado aqui.
+ *
+ * Sem o artefato o spec FALHA (não pula): construa com
+ * `bun run --cwd packages/multiplayer-sim verify:reproducibility`.
+ */
+
+const repository = fileURLToPath(new URL('../../../', import.meta.url))
+let root: string, server: PreviewServer, url: string, kernel: Buffer
+
+async function qualifiedKernel(): Promise<Buffer> {
+  const cache = resolve(repository, '.cache/multiplayer-sim')
+  let bytes: Buffer, report: { sha256?: string; reproducible?: boolean; rust?: string }
+  try {
+    bytes = await readFile(resolve(cache, 'multiplayer_sim.wasm'))
+    report = JSON.parse(await readFile(resolve(cache, 'build-report.json'), 'utf8'))
+  } catch {
+    throw new Error(
+      'Kernel do Multiplayer ausente. Construa com `bun run --cwd packages/multiplayer-sim verify:reproducibility`.',
+    )
+  }
+  const hash = createHash('sha256').update(bytes).digest('hex')
+  const lock = JSON.parse(
+    await readFile(resolve(repository, 'packages/multiplayer/compatibility.lock.json'), 'utf8'),
+  ) as { wasmHash?: string }
+  if (
+    report.sha256 !== hash ||
+    report.reproducible !== true ||
+    !report.rust?.startsWith('rustc 1.100.1 ') ||
+    lock.wasmHash !== hash
+  )
+    throw new Error('O kernel em .cache não é o qualificado em compatibility.lock.json.')
+  return bytes
+}
+
+test.beforeAll(async () => {
+  test.setTimeout(180_000)
+  kernel = await qualifiedKernel()
+  root = await mkdtemp(join(tmpdir(), 'sz-mp-simulator-'))
+  const configFile = fileURLToPath(new URL('../playground/vite.config.ts', import.meta.url))
+  const fixture = fileURLToPath(new URL('./fixtures/multiplayer-simulator', import.meta.url))
+  await build({
+    configFile,
+    root: fixture,
+    logLevel: 'warn',
+    build: { outDir: root, emptyOutDir: true, target: 'esnext' },
+  })
+  server = await preview({
+    configFile,
+    root: fixture,
+    build: { outDir: root },
+    preview: { host: '127.0.0.1', port: 0, strictPort: false },
+  })
+  const address = server.httpServer.address()
+  if (!address || typeof address === 'string') throw new Error('Fixture server is not listening')
+  url = `http://127.0.0.1:${address.port}`
+})
+
+test.afterAll(async () => {
+  if (server)
+    await new Promise<void>((done, reject) =>
+      server.httpServer.close((error) => (error ? reject(error) : done())),
+    )
+  if (
+    root &&
+    dirname(resolve(root)) === resolve(tmpdir()) &&
+    basename(root).startsWith('sz-mp-simulator-')
+  )
+    await rm(root, { recursive: true, force: true })
+})
+
+interface Proof {
+  scenario: string
+  kernelHash: string | null
+  snapshot: {
+    stats: {
+      status: string
+      generation: number
+      tick: number
+      players: number[]
+      liveKernelInstances: number
+      queues: {
+        inputs: Record<string, number>
+        commands: number
+        pendingActions: number
+        downlinkMessages: Record<string, number>
+        downlinkBytes: Record<string, number>
+      }
+    }
+    views: Record<
+      string,
+      {
+        slot: number
+        tick: number
+        confirmed: {
+          publicState: {
+            entities: {
+              entityId: number
+              ownerSlot: number | null
+              fields: { fieldId: string }[]
+            }[]
+          }
+          privateState: {
+            playerSlot: number
+            lastInputSeq: number | null
+            entities: {
+              ownerSlot: number | null
+              definitionId: string
+              fields: { fieldId: string; value: unknown }[]
+            }[]
+          }
+        } | null
+        actions: { action: string; state: string }[]
+      }
+    >
+  } | null
+}
+
+const proof = async (page: Page): Promise<Proof> =>
+  JSON.parse((await page.getByLabel('Dados da prova').textContent()) ?? '{}')
+
+async function open(page: Page) {
+  await page.route('**/kernel.wasm', (route) =>
+    route.fulfill({ body: kernel, contentType: 'application/wasm' }),
+  )
+  await page.goto(url)
+  await expect(page.locator('[data-sz-mp-status="lobby"]')).toBeVisible({ timeout: 30_000 })
+  await expect.poll(async () => (await proof(page)).snapshot?.stats.players ?? []).toEqual([1, 2])
+}
+
+async function start(page: Page) {
+  await page.getByRole('button', { name: 'Começar' }).click()
+  await expect(page.locator('[data-sz-mp-status="running"]')).toBeVisible({ timeout: 30_000 })
+}
+
+const lastInput = async (page: Page, slot: number) =>
+  (await proof(page)).snapshot?.views[slot]?.confirmed?.privateState.lastInputSeq ?? null
+
+test('painel real com o kernel real: entrar, começar, mover pelo teclado, pausar e recomeçar', async ({
+  page,
+}) => {
+  await open(page)
+  await expect(page.getByRole('note')).toContainText('nada vai para a internet')
+  expect((await proof(page)).kernelHash).toBe(createHash('sha256').update(kernel).digest('hex'))
+  await page.getByRole('button', { name: 'Entrar: Jogador 3' }).click()
+  await expect.poll(async () => (await proof(page)).snapshot?.stats.players).toEqual([1, 2, 3])
+  await start(page)
+  expect((await proof(page)).snapshot?.stats.liveKernelInstances).toBe(4)
+
+  // Teclado: o foco vai para o painel e as teclas 1 a 4 trocam o jogador controlado.
+  await page.locator('[data-sz-mp-focus="1"]').focus()
+  await page.keyboard.press('2')
+  await expect(page.locator('[data-sz-mp-focus="2"]')).toHaveAttribute('aria-pressed', 'true')
+  expect(await lastInput(page, 2)).toBeNull()
+  await page.keyboard.down('ArrowRight')
+  await expect.poll(() => lastInput(page, 2), { timeout: 10_000 }).not.toBeNull()
+  await page.keyboard.up('ArrowRight')
+  // Só o jogador 2 mandou controle.
+  expect(await lastInput(page, 1)).toBeNull()
+  expect(await lastInput(page, 3)).toBeNull()
+
+  // Pausar e continuar pelo teclado.
+  await page.getByRole('button', { name: 'Pausar' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('[data-sz-mp-status="paused"]')).toBeVisible()
+  const paused = (await proof(page)).snapshot!.stats.tick
+  await page.waitForTimeout(500)
+  expect((await proof(page)).snapshot!.stats.tick).toBe(paused)
+  await page.getByRole('button', { name: 'Continuar' }).focus()
+  await page.keyboard.press('Enter')
+  await expect
+    .poll(async () => (await proof(page)).snapshot!.stats.tick)
+    .toBeGreaterThan(paused + 5)
+
+  const generation = (await proof(page)).snapshot!.stats.generation
+  await page.getByRole('button', { name: 'Recomeçar' }).click()
+  await expect.poll(async () => (await proof(page)).snapshot!.stats.generation).toBe(generation + 1)
+  await expect(page.locator('[data-sz-mp-status="running"]')).toBeVisible()
+  expect(await lastInput(page, 2)).toBeNull()
+})
+
+test.describe('toque', () => {
+  test.use({ hasTouch: true })
+  test('tocar escolhe o jogador, o direcional move e o botão pede a ação', async ({ page }) => {
+    await open(page)
+    await start(page)
+    await page.locator('[data-sz-mp-focus="2"]').tap()
+    await expect(page.locator('[data-sz-mp-focus="2"]')).toHaveAttribute('aria-pressed', 'true')
+    // Segurar o direcional com um toque de verdade (eventos de toque do Chromium, não sintéticos).
+    const pad = page.locator('[data-sz-mp-pad="right"]')
+    const box = (await pad.boundingBox())!
+    const touch = await page.context().newCDPSession(page)
+    const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] })
+    await expect(pad).toHaveAttribute('aria-pressed', 'true')
+    await expect.poll(() => lastInput(page, 2), { timeout: 10_000 }).not.toBeNull()
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await touch.detach()
+    await expect(pad).toHaveAttribute('aria-pressed', 'false')
+    await page.getByRole('button', { name: 'Fazer "fire"' }).tap()
+    await expect
+      .poll(async () => (await proof(page)).snapshot?.views[2]?.actions.at(-1)?.state)
+      .toMatch(/accepted|refused/)
+    // A ação confirmável foi respondida pelo kernel (o primeiro resultado vale).
+    expect((await proof(page)).snapshot?.views[2]?.actions.at(-1)?.action).toBe('fire')
+  })
+})
+
+test('cartas ocultas: cada janela mostra só a carta da própria vaga', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'Cartas ocultas' }).click()
+  await expect(page.locator('[data-sz-mp-status="lobby"]')).toBeVisible({ timeout: 30_000 })
+  await expect.poll(async () => (await proof(page)).scenario).toBe('cards')
+  await page.getByRole('button', { name: 'Entrar: Jogador 3' }).click()
+  await page.getByRole('button', { name: 'Entrar: Jogador 4' }).click()
+  await start(page)
+  for (const slot of [1, 2, 3, 4])
+    await expect(page.locator(`[data-sz-mp-private="${slot}"]`)).toContainText(
+      /Só você vê: Carta \d/,
+    )
+  const { snapshot } = await proof(page)
+  for (const slot of ['1', '2', '3', '4']) {
+    const view = snapshot!.views[slot]!
+    expect(view.confirmed!.privateState.playerSlot).toBe(Number(slot))
+    // Os dados privados de cada janela são só da própria vaga...
+    for (const entity of view.confirmed!.privateState.entities)
+      expect(entity.ownerSlot).toBe(Number(slot))
+    // ...e no estado público nenhuma mão mostra a carta.
+    for (const entity of view.confirmed!.publicState.entities)
+      expect(entity.fields.some((field) => field.fieldId === 'card')).toBe(false)
+    // Cada janela tem uma linha privada só (a própria carta).
+    await expect(page.locator(`[data-sz-mp-seat="${slot}"] [data-sz-mp-private]`)).toHaveCount(1)
+  }
+  const text = JSON.stringify(snapshot)
+  expect(/authoritativeFrame|checkpoint|privateStates|diagnostics|seed|deck-count/.test(text)).toBe(
+    false,
+  )
+})
+
+test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas', async ({ page }) => {
+  await open(page)
+  await start(page)
+  for (const theme of ['escuro', 'claro']) {
+    const results = await new AxeBuilder({ page }).include('[data-sz-mp-simulator]').analyze()
+    const blocking = results.violations.filter(
+      (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+    )
+    expect(blocking, theme).toEqual([])
+    await page.screenshot({
+      path: test.info().outputPath(`painel-${theme}.png`),
+      fullPage: true,
+    })
+    if (theme === 'escuro') await page.getByRole('button', { name: 'Tema claro' }).click()
+  }
+})
+
+test('100 ciclos de recomeçar e 10 de encerrar: Workers, filas e memória voltam ao normal', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(900_000)
+  await open(page)
+  await start(page)
+  const measure = async (label: string) => {
+    const client = await page.context().newCDPSession(page)
+    await client.send('Performance.enable')
+    await client.send('HeapProfiler.collectGarbage')
+    const metrics = (await client.send('Performance.getMetrics').catch(() => null)) as {
+      metrics: { name: string; value: number }[]
+    } | null
+    await client.detach()
+    return {
+      label,
+      workers: page.workers().length,
+      memoryBytes: await page.evaluate(() => window.szMeasureMemory?.() ?? null),
+      pageHeapBytes:
+        metrics?.metrics.find((metric) => metric.name === 'JSHeapUsedSize')?.value ?? null,
+      stats: (await proof(page)).snapshot?.stats ?? null,
+    }
+  }
+  await page.waitForTimeout(500)
+  const samples = [await measure('início')]
+  for (let cycle = 1; cycle <= 100; cycle++) {
+    const generation = (await proof(page)).snapshot!.stats.generation
+    await page.getByRole('button', { name: 'Recomeçar' }).click()
+    await expect
+      .poll(async () => (await proof(page)).snapshot?.stats.generation, { timeout: 30_000 })
+      .toBe(generation + 1)
+    await expect(page.locator('[data-sz-mp-status="running"]')).toBeVisible({ timeout: 30_000 })
+    const stats = (await proof(page)).snapshot!.stats
+    expect(stats.liveKernelInstances).toBe(3)
+    expect(stats.queues.commands + stats.queues.pendingActions).toBe(0)
+    expect(Object.values(stats.queues.inputs).every((n) => n === 0)).toBe(true)
+    if (cycle % 25 === 0) samples.push(await measure(`depois de ${cycle} recomeços`))
+  }
+  for (let cycle = 1; cycle <= 10; cycle++) {
+    await page.getByRole('button', { name: 'Encerrar' }).click()
+    await expect(page.getByRole('button', { name: 'Abrir de novo' })).toBeVisible()
+    await expect.poll(() => page.workers().length).toBe(0)
+    await page.getByRole('button', { name: 'Abrir de novo' }).click()
+    await expect(page.locator('[data-sz-mp-status="lobby"]')).toBeVisible({ timeout: 30_000 })
+    await start(page)
+  }
+  await page.waitForTimeout(500)
+  samples.push(await measure('depois de 10 encerramentos'))
+  await writeFile(
+    testInfo.outputPath('mp32-navegador.json'),
+    `${JSON.stringify(samples, null, 2)}\n`,
+  )
+  await testInfo.attach('mp32-navegador.json', {
+    body: JSON.stringify(samples, null, 2),
+    contentType: 'application/json',
+  })
+  // Um Worker vivo por painel aberto, nunca acumulando.
+  for (const sample of samples) expect(sample.workers).toBeLessThanOrEqual(1)
+  const first = samples[0]!
+  const last = samples.at(-1)!
+  // Memória da página e dos Workers: não cresce com os ciclos (folga de duas salas vivas).
+  if (first.memoryBytes !== null && last.memoryBytes !== null)
+    expect(last.memoryBytes - first.memoryBytes).toBeLessThan(2 * 5 * 32 * 1024 * 1024)
+  if (first.pageHeapBytes !== null && last.pageHeapBytes !== null)
+    expect(last.pageHeapBytes - first.pageHeapBytes).toBeLessThan(32 * 1024 * 1024)
+})

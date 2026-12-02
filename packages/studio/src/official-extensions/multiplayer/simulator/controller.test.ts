@@ -6,12 +6,13 @@ import { createLocalRoom } from './controller'
 import {
   type LocalRoomController,
   LocalRoomError,
+  type LocalRoomErrorCode,
   NETWORK_PRESETS,
   type NetworkProfile,
   type PlayerViewState,
 } from './types'
 
-async function expectCode(action: () => unknown, code: string) {
+async function expectCode(action: () => unknown, code: LocalRoomErrorCode) {
   try {
     await action()
   } catch (error) {
