@@ -32,8 +32,15 @@ import {
   openKidsJourneyTestDatabase,
 } from './kids-journey-database'
 
-const target = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
-if (target !== undefined) kidsJourneyTestTarget(target) // An explicit broken contract must fail, never skip.
+// Each suite owns its migrated database; the opt-in URL is only the guarded base.
+const providedDatabaseUrl = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
+const target =
+  providedDatabaseUrl === undefined ? undefined : kidsJourneyTestTarget(providedDatabaseUrl)
+if (target) {
+  target.pathname += '_repository'
+  if (target.pathname.length > 64)
+    throw new Error('Disposable database name exceeds PostgreSQL limit')
+}
 
 describe.skipIf(!target)('Kids journey repository / real migrations', () => {
   let conn: DbConnection
@@ -53,7 +60,7 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
   beforeAll(
     () =>
       ownedWork.track(async () => {
-        conn = await openKidsJourneyTestDatabase(target!)
+        conn = await openKidsJourneyTestDatabase(target!.toString())
         repo = new DrizzleKidsJourneyRepository(conn.db)
         await truncate()
         // Capture a genuine empty-cohort bootstrap once; dedicated tests exercise populated bootstrap.
