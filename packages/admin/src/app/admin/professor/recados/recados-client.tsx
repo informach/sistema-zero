@@ -34,6 +34,7 @@ import { platformTransition } from '@/lib/platform-transition'
 import { threadSubject } from '@/lib/teacher-thread-subject'
 import type { CourseView, Paginated, TeacherThreadRow, TeacherThreadView } from '@/lib/types'
 import { BroadcastPanel } from './broadcast-panel'
+import { HelpQueueSummary } from './help-queue-summary'
 import { CONTEXT_LABELS, CONTEXTS, WORKFLOW_STATUSES, workflowLabel } from './recados-copy'
 import { ThreadDialog } from './thread-dialog'
 
@@ -295,6 +296,8 @@ export function RecadosClient() {
           </div>
         }
       />
+
+      <HelpQueueSummary />
 
       {studentFilter ? (
         <div className="flex items-center gap-2">

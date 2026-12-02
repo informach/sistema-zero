@@ -19,6 +19,9 @@ import {
   type CustomerTicketMessageView,
   type CustomerTicketPage,
   type CustomerTicketView,
+  TICKET_PURPOSE_LABELS,
+  TICKET_PURPOSES,
+  type TicketPurpose,
 } from '../lib/customer-helpdesk'
 import {
   CustomerConversationMessage,
@@ -68,6 +71,20 @@ function messageError(error: unknown): { text: string; parentGateExpired: boolea
 }
 
 /**
+ * P1-14: para onde vai cada canal, mostrado antes de enviar. Prazos são os da proposta comercial
+ * (primeira resposta ou triagem em até um dia útil), sem promessa de solução.
+ */
+const PURPOSE_HINT: Record<TicketPurpose, string> = {
+  support: 'Vai para a equipe de atendimento do Sistema Zero.',
+  financial:
+    'Cobrança, pagamento ou cancelamento. Vai para o atendimento financeiro do Sistema Zero, nunca para escola ou professor.',
+  privacy:
+    'Acesso, correção, cópia ou exclusão de dados. Só a equipe autorizada lê, sem assistente de IA. Respondemos em até um dia útil com o próximo passo.',
+  safety:
+    'Denúncia de conteúdo, contato ou abuso. Canal protegido: só a equipe autorizada lê, nunca a pessoa citada. Triagem em até um dia útil.',
+}
+
+/**
  * Central de conversa do cliente. A identidade continua no BFF e no Helpdesk;
  * este componente recebe apenas o snapshot serializável do primeiro render e
  * conversa exclusivamente com os endpoints same-origin do app.
@@ -77,6 +94,7 @@ export function CustomerHelpdeskPortal({
   initialLoadFailed = false,
   parentAreaHref,
   headingLevel = 'h1',
+  initialPurpose = 'support',
 }: {
   initialPage?: CustomerTicketPage
   initialLoadFailed?: boolean
@@ -84,6 +102,8 @@ export function CustomerHelpdeskPortal({
   parentAreaHref?: string
   /** `h2` quando a página já tem o próprio título (a Ajuda adulta): um `h1` só por página. */
   headingLevel?: 'h1' | 'h2'
+  /** P1-14: canal já escolhido por um atalho (ex.: "Denúncia ou segurança" na Ajuda dos pais). */
+  initialPurpose?: TicketPurpose
 }) {
   const Heading = headingLevel
   const [page, setPage] = useState(initialPage)
@@ -100,6 +120,12 @@ export function CustomerHelpdeskPortal({
   const [notice, setNotice] = useState<string | null>(null)
   const [subject, setSubject] = useState('')
   const [category, setCategory] = useState<CustomerTicketCategory | ''>('')
+  const [purpose, setPurpose] = useState<TicketPurpose>(initialPurpose)
+  // Atalho de canal abre direto o formulário do chamado novo.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só na montagem.
+  useEffect(() => {
+    if (initialPurpose !== 'support') setMode('new')
+  }, [])
   const [firstMessage, setFirstMessage] = useState('')
   const [reply, setReply] = useState('')
   const [formErrors, setFormErrors] = useState<Record<string, string>>({})
@@ -336,10 +362,12 @@ export function CustomerHelpdeskPortal({
           subject: subject.trim(),
           body: firstMessage.trim(),
           category,
+          purpose,
         }),
         subject: subject.trim(),
         body: firstMessage.trim(),
-        ...(category ? { category } : {}),
+        ...(category && purpose === 'support' ? { category } : {}),
+        ...(purpose === 'support' ? {} : { purpose }),
       })
       setPage((current) => ({
         ...current,
@@ -472,22 +500,41 @@ export function CustomerHelpdeskPortal({
                   placeholder="Ex.: não consigo acessar meu curso"
                 />
               </Field>
-              <Field label="Sobre o que você precisa de ajuda?" htmlFor="support-category">
+              <Field label="Canal" htmlFor="support-purpose">
                 <Select
-                  id="support-category"
-                  value={category}
-                  onChange={(event) =>
-                    setCategory(event.target.value as CustomerTicketCategory | '')
-                  }
+                  id="support-purpose"
+                  value={purpose}
+                  onChange={(event) => setPurpose(event.target.value as TicketPurpose)}
+                  aria-describedby="support-purpose-hint"
                 >
-                  <option value="">Escolha uma categoria</option>
-                  {CUSTOMER_TICKET_CATEGORIES.map((item) => (
+                  {TICKET_PURPOSES.map((item) => (
                     <option key={item} value={item}>
-                      {CUSTOMER_TICKET_CATEGORY_LABEL[item]}
+                      {item === 'support' ? 'Atendimento geral' : TICKET_PURPOSE_LABELS[item]}
                     </option>
                   ))}
                 </Select>
               </Field>
+              <p id="support-purpose-hint" className="-mt-2 text-sm text-muted-foreground">
+                {PURPOSE_HINT[purpose]}
+              </p>
+              {purpose === 'support' ? (
+                <Field label="Sobre o que você precisa de ajuda?" htmlFor="support-category">
+                  <Select
+                    id="support-category"
+                    value={category}
+                    onChange={(event) =>
+                      setCategory(event.target.value as CustomerTicketCategory | '')
+                    }
+                  >
+                    <option value="">Escolha uma categoria</option>
+                    {CUSTOMER_TICKET_CATEGORIES.map((item) => (
+                      <option key={item} value={item}>
+                        {CUSTOMER_TICKET_CATEGORY_LABEL[item]}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              ) : null}
               <Field
                 label="Como podemos ajudar?"
                 htmlFor="support-first-message"

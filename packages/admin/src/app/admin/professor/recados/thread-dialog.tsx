@@ -17,6 +17,7 @@ import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { COMMUNITY_NAMES } from '@/lib/platform'
 import { threadSubject } from '@/lib/teacher-thread-subject'
 import type { TeacherThreadView } from '@/lib/types'
+import { HelpRoutePanel } from './help-route-panel'
 import { CONTEXT_DETAIL, WORKFLOW_STATUSES, workflowLabel } from './recados-copy'
 
 /** Teto do corpo — espelha o DTO do members (`TeacherThreadReplyBody`). */
@@ -201,6 +202,7 @@ export function ThreadDialog({ threadId, studentName, onClose, onLoaded }: Props
                 {statusSaved ? 'Salvo' : ''}
               </span>
             </div>
+            <HelpRoutePanel threadId={thread.id} />
             {thread.messages
               .filter((m) => m.helpContext)
               .slice(-1)

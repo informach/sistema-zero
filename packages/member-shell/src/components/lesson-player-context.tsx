@@ -92,6 +92,12 @@ export interface LessonPlayerContextValue {
    */
   helpThread?: { href: (threadId: string) => string; label: string }
   /**
+   * P1-14: o "Preciso de ajuda" da CRIANÇA passa pelo roteamento (`/api/members/help-requests`):
+   * o servidor decide quem responde; com vínculo e sem principal válida o pedido fica guardado
+   * com a família. Só o player da criança no Kids liga; adulto e cursos para pais seguem iguais.
+   */
+  helpRouting?: boolean
+  /**
    * `false` desenha os links do "Como fazer" (`/como-fazer/<slug>`) como TEXTO. A biblioteca de
    * ajuda é da área da criança: nos cursos para pais do Kids a sessão do responsável não a abre.
    * Ausente = link.

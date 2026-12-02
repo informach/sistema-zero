@@ -7,6 +7,7 @@ import { KidsStepCard } from '@/components/kids/kids-step-card'
 import { backToSection } from '@/components/kids/nav'
 import { listTeacherThreadsReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
+import { HelpCenter } from './help-center'
 import { RecadosClient } from './recados-client'
 
 export const dynamic = 'force-dynamic'
@@ -15,7 +16,7 @@ export const dynamic = 'force-dynamic'
 const PASSOS = [
   {
     title: 'Você envia um projeto ou uma dúvida',
-    text: 'Pode ser um projeto enviado do Estúdio, um jogo publicado no Mural ou uma pergunta na aula.',
+    text: 'Pode ser um projeto enviado do Estúdio, um jogo publicado no Mural, uma pergunta na aula ou o botão Preciso de ajuda.',
   },
   {
     title: 'A equipe olha com calma',
@@ -49,6 +50,7 @@ export default async function RecadosPage() {
         />
       </KidsBand>
       <KidsBand tone="ceu">
+        <HelpCenter />
         <RecadosClient initialThreads={threads} initialNextOffset={res.body?.nextOffset ?? null} />
       </KidsBand>
       <KidsBand tone="lilas">
