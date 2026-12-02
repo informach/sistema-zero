@@ -1,9 +1,33 @@
 /** Casos de contrato documental, sem executar serviços ou afirmar preço publicado. */
 import type {
   ActivityAttempt,
+  ActivityLibrary,
   ProjectImportProposal,
   PurchasedOfferSnapshotV2,
 } from '../proposta-tecnica/contratos'
+
+/** Temas ilustrativos de um catálogo administrável, sem lista fechada no contrato. */
+export const librariesByTopic = [
+  { id: 'library-math', slug: 'matematica', title: 'Matemática', description: 'Exemplo de tema.' },
+  {
+    id: 'library-language',
+    slug: 'portugues',
+    title: 'Português',
+    description: 'Exemplo de tema.',
+  },
+  {
+    id: 'library-social',
+    slug: 'socioemocional',
+    title: 'Socioemocional',
+    description: 'Exemplo de tema.',
+  },
+  {
+    id: 'library-biblical',
+    slug: 'questoes-biblicas',
+    title: 'Questões bíblicas',
+    description: 'Exemplo de tema.',
+  },
+] satisfies readonly ActivityLibrary[]
 
 type Component = PurchasedOfferSnapshotV2['components'][number]
 const terms = {

@@ -2,7 +2,6 @@
 from pathlib import Path
 from html import escape
 import base64
-import gzip
 import json
 import re
 import zipfile
@@ -15,24 +14,14 @@ from atendimento4 import aplicar_atendimento4
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'output' / 'proposta-familias-escolas-2026-11-29'
 OUT.mkdir(parents=True, exist_ok=True)
-SOURCE = Path.home() / 'Downloads' / 'Sistema Zero Famílias e Escolas.html'
+FONT_ASSETS = Path(__file__).resolve().parent / 'assets/fonts'
 
 def data_url(path, mime='image/webp'):
     return f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode()
 
-original = SOURCE.read_text(encoding='utf-8')
-font_license = re.search(r'<!--(.*?)-->', original, re.S)[1]
-manifest = json.loads(re.search(r'<script type="__bundler/manifest">(.*?)</script>', original, re.S)[1])
-page = next(v for v in manifest.values() if v['mime'] == 'text/html')
-decoded = gzip.decompress(base64.b64decode(page['data'])).decode()
-assets = json.loads(re.search(r'<script type="__bundler/manifest">(.*?)</script>', decoded, re.S)[1])
-fonts = []
-for asset in assets.values():
-    if asset['mime'] == 'font/woff2':
-        content = base64.b64decode(asset['data'])
-        if asset.get('compressed'):
-            content = gzip.decompress(content)
-        fonts.append(base64.b64encode(content).decode())
+font_license = (FONT_ASSETS / 'LICENSES.txt').read_text(encoding='utf-8')
+fonts = [base64.b64encode((FONT_ASSETS / name).read_bytes()).decode()
+         for name in ['atkinson.woff2', 'bricolage.woff2']]
 FONT_CSS = ''.join(f'@font-face{{font-family:{name};src:url(data:font/woff2;base64,{font}) format("woff2");font-weight:100 900;font-display:swap;}}' for name, font in zip(['Atkinson', 'Bricolage'], fonts))
 IMG = ROOT / 'packages/funnel/public/img/comunidade-dos-criadores'
 FAROL = data_url(IMG / 'jogo-farol.webp')
@@ -810,7 +799,7 @@ overview_cards=''.join(f'<a class="overview-link {cls}" href="{path}"><span clas
 ('02-para-familias.html','','Apresentação comercial','Para famílias.','A experiência da criança, o treino, o lugar dos pais, os planos e a continuidade.','apresentação'),
 ('03-para-instituicoes.html','','Apresentação comercial','Para instituições.','Plano combinado, papéis, modelos de parceria, formação e primeiro ciclo.','apresentação'),
 ('04-para-escolas.html','','Apresentação comercial','Para escolas.','Contraturno e grade, aula, currículo, professor, investimento e implantação.','apresentação')])
-index=f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Proposta visual Famílias e Escolas do Sistema Zero: manual, guia de produção das bibliotecas e três apresentações comerciais."><title>Famílias e Escolas | Sistema Zero</title><!--{font_license}--><style>{FONT_CSS}{CSS}</style></head><body class="overview"><a href="#documentos" class="skip">Ir aos documentos</a><header class="topbar"><a class="brand" href="#inicio"><img src="{LOGO}" width="190" height="24" alt="Sistema Zero"><span class="brand-tag">Famílias e Escolas</span></a><span style="font-size:14px;color:#dce8df">Revisão 7 · 29.11.2026</span></header><main class="main">{hero('Uma Jornada.<br><em>Novas formas de<br>aprender criando.</em>','Criar jogos para treinar habilidades. Jornada de base, Biblioteca Escolar e Biblioteca de Autonomia e Convivência. Proposta, guia de produção e apresentações para cada público.','Famílias e Escolas',meta='<div class="hero-meta"><span class="pill">Manual e guia de produção</span><span class="pill">Três apresentações independentes</span><span class="pill">Leitura e apresentação</span></div>')}<section class="chapter" id="documentos"><p class="section-label">Escolha o documento</p><h2>Um lugar para entender.<br>Três jeitos de apresentar.</h2><p class="lead">Cada arquivo funciona sozinho, sem conexão com a internet. Abra, navegue pelas seções ou use o modo de apresentação.</p><div class="grid two">{overview_cards}</div>{note('<strong>Compartilhe o arquivo certo.</strong> O manual e esta página são para a equipe. Para uma conversa comercial, envie somente o HTML da família, instituição ou escola. Os arquivos comerciais não contêm o manual interno.')}<div class="grid two" style="margin-top:30px">{card('Para ler e decidir','<p>No manual, a busca encontra regras e casos. A tabela “O que muda” reúne as diferenças em relação à proposta original.</p>','plan')}{card('Para conduzir uma conversa','<p>Use “Apresentar” no computador e avance por seções. “Imprimir / PDF” prepara o documento completo, incluindo as respostas das dúvidas.</p>','create')}</div><p class="quiet" style="margin-top:30px">Proposta recomendada para decisão. Condições comerciais e compromissos precisam ser adotados e refletidos nas ofertas formais antes do uso como contratação.</p></section></main><footer class="footer"><span>Sistema Zero · Novembro de 2026</span><span>Conteúdo local · Sem coleta de dados</span></footer></body></html>'''
+index=f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Proposta visual Famílias e Escolas do Sistema Zero: manual, guia de produção das bibliotecas e três apresentações comerciais."><title>Famílias e Escolas | Sistema Zero</title><!--{font_license}--><style>{FONT_CSS}{CSS}</style></head><body class="overview"><a href="#documentos" class="skip">Ir aos documentos</a><header class="topbar"><a class="brand" href="#inicio"><img src="{LOGO}" width="190" height="24" alt="Sistema Zero"><span class="brand-tag">Famílias e Escolas</span></a><span style="font-size:14px;color:#dce8df">Revisão 7 · 29.11.2026</span></header><main class="main">{hero('Uma Jornada.<br><em>Novas formas de<br>aprender criando.</em>','Criar jogos para treinar habilidades. Jornada de base e um catálogo de bibliotecas criado e ampliado pelo Sistema Zero. Proposta, guia de produção e apresentações para cada público.','Famílias e Escolas',meta='<div class="hero-meta"><span class="pill">Manual e guia de produção</span><span class="pill">Três apresentações independentes</span><span class="pill">Leitura e apresentação</span></div>')}<section class="chapter" id="documentos"><p class="section-label">Escolha o documento</p><h2>Um lugar para entender.<br>Três jeitos de apresentar.</h2><p class="lead">Cada arquivo funciona sozinho, sem conexão com a internet. Abra, navegue pelas seções ou use o modo de apresentação.</p><div class="grid two">{overview_cards}</div>{note('<strong>Compartilhe o arquivo certo.</strong> O manual e esta página são para a equipe. Para uma conversa comercial, envie somente o HTML da família, instituição ou escola. Os arquivos comerciais não contêm o manual interno.')}<div class="grid two" style="margin-top:30px">{card('Para ler e decidir','<p>No manual, a busca encontra regras e casos. A tabela “O que muda” reúne as diferenças em relação à proposta original.</p>','plan')}{card('Para conduzir uma conversa','<p>Use “Apresentar” no computador e avance por seções. “Imprimir / PDF” prepara o documento completo, incluindo as respostas das dúvidas.</p>','create')}</div><p class="quiet" style="margin-top:30px">Proposta recomendada para decisão. Condições comerciais e compromissos precisam ser adotados e refletidos nas ofertas formais antes do uso como contratação.</p></section></main><footer class="footer"><span>Sistema Zero · Novembro de 2026</span><span>Conteúdo local · Sem coleta de dados</span></footer></body></html>'''
 index=index.replace('Revisão 7','Revisão 7').replace('Contraturno e grade','Parceria familiar e grade')
 (OUT/'index.html').write_text(index,encoding='utf-8')
 
@@ -841,7 +830,7 @@ Envie somente o arquivo comercial do público adequado. O manual é de uso inter
 Cada arquivo comercial funciona sozinho e não contém a proposta interna.
 
 NATUREZA DA PROPOSTA
-Revisão 7: integra a Jornada do Criador como base e as bibliotecas Escolar e de Autonomia e Convivência.
+Revisão 7, com esclarecimento de 02/12/2026: Jornada como base e catálogo de bibliotecas ampliável pelo Admin. Escolar e Autonomia e Convivência são exemplos; Matemática, Português, Socioemocional e Questões bíblicas também podem ser temas.
 Define construir um minijogo, completar uma parte ou adaptar um jogo preparado antes de jogar.
 Inclui pré-requisitos mínimos, autoria, mediação, pacotes, licenças e critérios de produção.
 As regras são diretrizes propostas desta revisão, não declaração de atividades já implementadas.

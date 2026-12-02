@@ -4,7 +4,7 @@
 
 Valores propostos com hipóteses explícitas, conforme autorização da direção. Não são preços publicados, custos observados ou prova de rentabilidade. Fonte única: `proposta-recomendada/precificacao.py`, objeto `PRECOS`, exportado como `tabela-precos-proposta.json`. Esta revisão substitui as tabelas anteriores conflitantes, sem alterar contrato já comprado.
 
-Avatar e quarto são recursos nativos de todo perfil admitido, sem SKU ou cobrança separada. Os 12 exemplos de atividade são briefs de produção; seis exemplos de cada biblioteca não limitam a licença. Coleção é apenas curadoria editorial ou legado comprovado, não a oferta atual.
+Avatar e quarto são recursos nativos de todo perfil admitido, sem SKU ou cobrança separada. Os 12 exemplos de atividade são briefs de produção; os temas e as quantidades dos exemplos não limitam o catálogo nem a licença. Coleção é apenas curadoria editorial ou legado comprovado, não a oferta atual.
 
 ## 2. Planos familiares
 
@@ -49,7 +49,7 @@ Reserva usa preços marginais: não recalcular todas as vagas pelo último bloco
 | Arquipélago Vagalume | R$ 19,90/perfil/mês neste bloco | R$ 17,90/perfil/mês neste bloco | R$ 14,90/perfil/mês neste bloco |
 
 
-Mínimo um perfil por adicional; não herdar piso dez ou reserva cinquenta da base educacional. Biblioteca é por biblioteca contratada, com todo o catálogo institucional atual e novas publicações na vigência, não só seis atividades. Cada variante mantém adequação; início fixa revisão. Um módulo institucional contém direito de catálogo profissional e cobertura dos perfis contratados. Duas bibliotecas são duas linhas. Contratação familiar já inclui criação livre; completo já inclui jogo; não recomprar a mesma cobertura. Sobreposição com licença doméstica independente exige finalidade/continuidade e aceite explícitos.
+Mínimo um perfil por adicional; não herdar piso dez ou reserva cinquenta da base educacional. Biblioteca é por biblioteca contratada, com todo o catálogo institucional atual e novas publicações na vigência, não só seis atividades. Cada variante mantém adequação; início fixa revisão. Um módulo institucional contém direito de catálogo profissional e cobertura dos perfis contratados. Cada biblioteca contratada é identificada na oferta; duas bibliotecas contratadas geram duas linhas. Contratação familiar já inclui criação livre; completo já inclui jogo; não recomprar a mesma cobertura. Sobreposição com licença doméstica independente exige finalidade/continuidade e aceite explícitos.
 
 Para biblioteca, criação livre e jogo institucionais: a política anual registrada em PRECOS calcula pagamento único a partir do total mensal graduado aceito, sem autorrenovação. A tabela comercial explicita o fator e o período. Não aplicar preço anual unitário pior que o total do bloco correspondente. Fim de um adicional não cancela a base nem os demais. Licença familiar de biblioteca cobre dois perfis; perfil extra familiar não a amplia.
 

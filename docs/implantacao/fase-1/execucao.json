@@ -14,18 +14,19 @@
   "releaseState": "not_released",
   "executionProtocol": {
     "changedOn": "2026-12-02",
-    "direction": "Direção posterior02/12 da usuária: retomar agora A1+A2 etapa 2 da P1-02 e preservar os contratos parciais P1-10 7d579dd29/26ea8b8c5/3cb0e8f1e, ainda sem revisão/aceite. A etapa 1 foi revisada, corrigida e qualificada na staging ceba6c387; cobertura final somente três inativos com revisões justificadas. Repasse próprio liberado à frente externa, revisão/ajustes/integração com a coordenação. P1-02 aberta; não avançar novo bloco P1-10 antes da entrega solicitada. P1-05/P1-09 e aceite P1-03 mantêm pendências próprias. Não integrar 6bfa7a7f4 inteiro nem reescrever Funnel0028. Sem venda, corte de licenças, remoçãoV2 ou produção por este aceite parcial.",
+    "direction": "Direção posterior02/12: a coordenação deve terminar implementação, revisão, integração, entrega e aceite de P1-02/P1-03/P1-05/P1-09. A usuária confirmou outra sessão já na P1-10 e solicitou outra tarefa para nova sessão: repasse P1-14 registrado. Preservar entregas e exigir provas reais de integração; nenhum aceite, venda ou produção presumido.",
     "activeTask": "P1-02",
     "classificationGate": {
       "status": "qualified_with_justified_inactive_reviews",
       "sourceSha": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
-      "stage2ReleasedToExternalFront": true,
+      "stage2ReleasedToExternalFront": false,
       "handoff": "docs/implantacao/fase-1/repasse-p1-02-a1-a2-etapa-2.md",
       "P1_02Complete": false,
-      "P1_10Released": false
+      "P1_10Released": true,
+      "stage2Owner": "coordination"
     },
-    "parallelAuthorizedTasks": ["P1-02", "P1-09"],
-    "externalFrontHandoff": "P1-02: a usuária determinou retomada imediata de A1+A2 etapa 2, em docs/implantacao/fase-1/repasse-p1-02-a1-a2-etapa-2.md. Preservar P1-10 parcial 7d579dd29/26ea8b8c5/3cb0e8f1e, sem tratá-la como revisada. Reconciliar fatos tardios antes do corte. P1-09 entregue e em conferência; nenhuma nova etapa inferida. Ajustes, revisão, integração e aceite continuam com a coordenação; P1-05 financeira exclusivamente com ela.",
+    "parallelAuthorizedTasks": ["P1-02", "P1-03", "P1-05", "P1-09", "P1-10", "P1-14"],
+    "externalFrontHandoff": "P1-10 já com sessão externa, conforme confirmação atual da usuária. Nova frente: P1-14, conforme repasse-p1-14-ajuda-recados-moderacao.md. Coordenação assume fechamento P1-02/P1-03/P1-05/P1-09; conferir possíveis entregas ainda não publicadas antes de editar os mesmos arquivos.",
     "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
     "efficiencyDocument": "docs/implantacao/fase-1/eficiencia-execucao.md",
     "efficiencyPolicy": "Nova organização autorizada01/12: duas implementadoras Claude Code e esta coordenadora. Prioridade de fechamento P1-02, outra frente P1-05; preservar P1-10. Blocos funcionais completos, testes dirigidos durante construção e regressão no fechamento ou por nova falha/alteração; tipos/build/browser pesados no GitHub. Coordenar arquivos/journals antes de colisões e não repetir revisões integrais por microajuste. Nenhum aceite ou gate dispensado.",
@@ -237,11 +238,31 @@
           "migration": "0205_soft_jocasta_generated_result_hash_only_no_default_or_backfill",
           "preflight": "docs/implantacao/fase-1/evidencias/2026-12-02-preflight-classificacao.json",
           "redSql": "10pass_5fail_four_receipt_tampering_and_real_video_writer_concurrency",
-          "classificationSql": { "passed": 16, "failed": 0, "assertions": 111 },
-          "sqlRegressionWithStorage": { "passed": 290, "failed": 0, "assertions": 1331 },
-          "membersRoutesServiceProposal": { "passed": 14, "failed": 0, "assertions": 114 },
-          "admin": { "passed": 7, "failed": 0, "assertions": 45 },
-          "gateway": { "passed": 2, "failed": 0, "assertions": 48 },
+          "classificationSql": {
+            "passed": 16,
+            "failed": 0,
+            "assertions": 111
+          },
+          "sqlRegressionWithStorage": {
+            "passed": 290,
+            "failed": 0,
+            "assertions": 1331
+          },
+          "membersRoutesServiceProposal": {
+            "passed": 14,
+            "failed": 0,
+            "assertions": 114
+          },
+          "admin": {
+            "passed": 7,
+            "failed": 0,
+            "assertions": 45
+          },
+          "gateway": {
+            "passed": 2,
+            "failed": 0,
+            "assertions": 48
+          },
           "scope": "Correções 053 qualificadas em ceba6c387: comando/request_hash, selo versionado completo, efeitos únicos ligados à captura e pós-estado SQL limitado à origem NULL autorizada. Revisão independente e gates remotos aprovados; migrations e serviços conferidos, operação real com 71 vínculos e três revisões justificadas. Ajuste do aviso de resposta perdida também qualificado. Não remove o limite dos writers antigos após o commit; etapa 2 liberada à frente externa, P1-02 aberta e P1-10 parada. Sem produção, cobrança, concessão comercial ou mensagem real."
         },
         {
@@ -349,9 +370,18 @@
           "http": "145pass/0fail/620asserts",
           "bffAndSsr": "15pass/0fail/87asserts",
           "independentReview": "SessionUnavailableError finding corrected; final review clean",
-          "remoteSql": { "runId": 46796252059, "result": "success_all_seven_services" },
-          "remoteInterfaces": { "runId": 46796252039, "result": "success" },
-          "remoteAuthImage": { "runId": 46796252136, "result": "success" },
+          "remoteSql": {
+            "runId": 46796252059,
+            "result": "success_all_seven_services"
+          },
+          "remoteInterfaces": {
+            "runId": 46796252039,
+            "result": "success"
+          },
+          "remoteAuthImage": {
+            "runId": 46796252136,
+            "result": "success"
+          },
           "scope": "Prepared Auth/Gateway/BFF/SSR source; real parental pages, dashboard,048003 and cutover remain open. Two test-assertion type errors corrected in dbac7f9e8, pending final remote qualification."
         },
         {
@@ -457,8 +487,16 @@
           "guide": "docs/implantacao/fase-1/agendamento-remocao-adulta.md",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-046/issue_005.md",
           "migration": "0050_stale_bulldozer",
-          "directedSql": { "passed": 6, "failed": 0, "assertions": 32 },
-          "fullFamilyIdentitySql": { "passed": 292, "failed": 0, "assertions": 1551 },
+          "directedSql": {
+            "passed": 6,
+            "failed": 0,
+            "assertions": 32
+          },
+          "fullFamilyIdentitySql": {
+            "passed": 292,
+            "failed": 0,
+            "assertions": 1551
+          },
           "independentReview": "Post-lock/post-UPDATE window finding reproduced RED2/2, fixed with rollback; final delta clean.",
           "scope": "Canonical confirmation unchanged; operational metadata only. One due claim at a time, lease/token/counter, review/backoff and restart fairness. Actual worker composition uses schedule; default-off gate preserved. No remote/production purge or activation. Other046 findings, global static checks, rollout and P1-02 remain open."
         },
@@ -473,9 +511,21 @@
           "guide": "docs/implantacao/fase-1/recuperacao-pedidos-perfis.md",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-044",
           "migration": "0049_cold_forgotten_one",
-          "sql": { "passed": 62, "failed": 0, "assertions": 298 },
-          "helpers": { "passed": 11, "failed": 0, "assertions": 39 },
-          "transport": { "passed": 13, "failed": 0, "assertions": 196 },
+          "sql": {
+            "passed": 62,
+            "failed": 0,
+            "assertions": 298
+          },
+          "helpers": {
+            "passed": 11,
+            "failed": 0,
+            "assertions": 39
+          },
+          "transport": {
+            "passed": 13,
+            "failed": 0,
+            "assertions": 196
+          },
           "independentReview": "Backend/directory clean. Four UI residuals corrected by coordinator and delta rereviewed clean.",
           "scope": "Own recoverable receipts, fenced negative close, explicit ACK; immutable in-memory body, per-nonce opaque journal, cross-tab Web Locks, server-only lost ACK recovery, cancelled acknowledgement. Dedicated manageable directory paginated before limit, explicit multi-family choice, source version revalidation. Browser expanded but pending GitHub; types d63 still fail Admin OOM, other lanes green. Instrumented remote diagnosis preserves heap/checks. No production/offer/worker activation; P1-02 remains open."
         },
@@ -484,8 +534,16 @@
           "sourceCommit": "c16aa05ef",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-043",
           "guide": "docs/implantacao/fase-1/ajustes-fontes-perfis.md",
-          "sqlRegression": { "passed": 6, "failed": 0, "assertions": 24 },
-          "transportRegression": { "passed": 4, "failed": 0, "assertions": 37 },
+          "sqlRegression": {
+            "passed": 6,
+            "failed": 0,
+            "assertions": 24
+          },
+          "transportRegression": {
+            "passed": 4,
+            "failed": 0,
+            "assertions": 37
+          },
           "scope": "Future-source preparation, eligibility before limit, compound-cursor pagination and D2 time window after RPC/SQL/final projection corrected. Independent final delta review clean. No DDL. Global types/deployment and complete P1-02 acceptance remain open."
         },
         {
@@ -493,15 +551,33 @@
           "path": "docs/implantacao/fase-1/repasse-implementacao-p1-02.md",
           "codeCommit": "40d90efad",
           "integrationCommit": "1828706d63fbe9deff095ff5de73bcbca43af829",
-          "focusedMembers": { "files": 6, "passed": 52, "failed": 0, "assertions": 327 },
-          "membersSql": { "passed": 20, "failed": 0, "assertions": 93 },
+          "focusedMembers": {
+            "files": 6,
+            "passed": 52,
+            "failed": 0,
+            "assertions": 327
+          },
+          "membersSql": {
+            "passed": 20,
+            "failed": 0,
+            "assertions": 93
+          },
           "qualification": "Direction explicitly requested integrating current WIP and moving implementation to the Claude Code session previously on P1-10. Coordinator retains review, corrections, integration and acceptance. Native preference consumer and admin window consumer included as-is; admin DI, reviews021/001, admission D1-D4, distributed removal and cutover remain open. Does not qualify deployment or completion. P1-05 remote incorporated, its full review pending."
         },
         {
           "kind": "own_regular_staff_access_authority_prepared",
           "path": "docs/superpowers/plans/2026-12-01-p1-02-sessao-equipe-direitos.md",
-          "sql": { "passed": 282, "failed": 0, "assertions": 1489 },
-          "httpTokenGateway": { "files": 7, "passed": 190, "failed": 0, "assertions": 742 },
+          "sql": {
+            "passed": 282,
+            "failed": 0,
+            "assertions": 1489
+          },
+          "httpTokenGateway": {
+            "files": 7,
+            "passed": 190,
+            "failed": 0,
+            "assertions": 742
+          },
           "review": ".compozy/tasks/fase1-familias/reviews-040/issue_001.md",
           "qualification": "Prepared producer and boundary, no DDL. GitHub types and actual Auth deployment pending. Members consumer not activated; does not close reviews039/issue_002 or P1-02/P1-03.",
           "scope": "Signed regular JWT sid is actual persisted refresh-family ID, stable on rotation; never inferred from user or borrowed from Kids/desktop/support/profile. Private access_rights_admin purpose verifies current own global role/session, positive current regular refresh, no current profile refresh, account fences and <=2s original window. Real JWT/refresh SQL proves old admin claim cannot override current staff role or revoked family. Gateway strips spoofed SID and redacts logs."
@@ -509,9 +585,22 @@
         {
           "kind": "guardian_management_full_flow_prepared",
           "path": "docs/superpowers/plans/2026-12-01-p1-02-gestao-responsaveis.md",
-          "sql": { "passed": 276, "failed": 0, "assertions": 1451 },
-          "http": { "passed": 141, "failed": 0, "assertions": 570 },
-          "focusedBffGatewayLink": { "files": 5, "passed": 32, "failed": 0, "assertions": 225 },
+          "sql": {
+            "passed": 276,
+            "failed": 0,
+            "assertions": 1451
+          },
+          "http": {
+            "passed": 141,
+            "failed": 0,
+            "assertions": 570
+          },
+          "focusedBffGatewayLink": {
+            "files": 5,
+            "passed": 32,
+            "failed": 0,
+            "assertions": 225
+          },
           "independentReview": ".compozy/tasks/fase1-familias/reviews-038/issue_001.md",
           "qualification": "02a99dffb interfaces46719336418 and SQL46719336275 passed; actual browser five widths and full component interactions; screenshots tablet/mobile/accepted inspected. Identity/finance types passed. Learning failed on previous P1-03 legacy fixture; interface types failed on two new test fixtures mode=writable instead of write. Both corrected, focused16/83; new GitHub types required. No deployment claim.",
           "scope": "Actual own parent-session management/preview APIs and DI, principal-only invitation/revocation, paginated guarded profiles independent of payer, public ordinary registration with direct Kids parent session, safe BFF compensation, fragment-only invitation link, themed Kids screens. No financial promotion, automatic email, DDL or real-account operation. P1-02 remains open for actual consumers, admission, distributed removal, 021001 and cutover. External P1-03 bb2 integrated but not accepted; additional independent findings require root fixes."
@@ -1655,27 +1744,63 @@
         {
           "kind": "coordinator_commercial_delivery_credential",
           "plan": "docs/superpowers/plans/2026-12-02-credencial-entrega-comercial-p1-05.md",
-          "membersHttpEnvComposition": { "passed": 3, "failed": 0, "assertions": 30 },
-          "gatewayRegression": { "passed": 130, "failed": 0, "assertions": 778 },
-          "threeServiceProbe": { "passed": 3, "failed": 0, "assertions": 65 },
+          "membersHttpEnvComposition": {
+            "passed": 3,
+            "failed": 0,
+            "assertions": 30
+          },
+          "gatewayRegression": {
+            "passed": 130,
+            "failed": 0,
+            "assertions": 778
+          },
+          "threeServiceProbe": {
+            "passed": 3,
+            "failed": 0,
+            "assertions": 65
+          },
           "scope": "Dedicated credential only Gateway/Members, no generic fallback, HMAC Funnel plus strip/inject and no user context. Independent review clean; no DDL or real grants/charges. Staging pair provisioned skipDeploys=true, Gateway references Members; names confirmed with redacted values. Manifest only staging, production untouched. New source gates and actual runtime convergence required. Financial services confirmed SUCCESS f1e2417e6, not this source. 050c847a7 passed four types46886191503 and seven SQL46886191544; full CI queued, no bypass."
         },
         {
           "kind": "coordinator_recoverable_first_charge_setup_unit1",
           "plan": "docs/superpowers/plans/2026-12-02-primeira-cobranca-recuperavel-p1-05.md",
           "review": ".compozy/tasks/fase1-familias/reviews-052/issue_001.md",
-          "applicationUnitHttp": { "passed": 524, "failed": 0, "assertions": 1616 },
-          "paymentsSql": { "passed": 219, "failed": 0, "assertions": 941 },
-          "threeServiceProbe": { "passed": 3, "failed": 0, "assertions": 65 },
+          "applicationUnitHttp": {
+            "passed": 524,
+            "failed": 0,
+            "assertions": 1616
+          },
+          "paymentsSql": {
+            "passed": 219,
+            "failed": 0,
+            "assertions": 941
+          },
+          "threeServiceProbe": {
+            "passed": 3,
+            "failed": 0,
+            "assertions": 65
+          },
           "scope": "Unit1 source preserves failed/unknown first charge, explicit configuration and ACK-lost PUT observation; independent review clean. No DDL, provider money calls or rollout. Unit2 consented discounted first-charge retry, new SHA gates, historical cancellation preflight and integrated P1-02/P1-03 acceptance remain pending. 336692137 SQL46883296102 all seven green; financial types RowList assertion corrected in Funnel fixture, not bypassed."
         },
         {
           "kind": "coordinator_discounted_first_charge_retry_unit2",
           "plan": "docs/superpowers/plans/2026-12-02-primeira-cobranca-recuperavel-p1-05.md",
           "unit1Commit": "ec5f1377d06fdbf56fc13fec6153473409dde1d3",
-          "retrySql": { "passed": 34, "failed": 0, "assertions": 130 },
-          "paymentsSql": { "passed": 232, "failed": 0, "assertions": 978 },
-          "applicationUnitHttp": { "passed": 524, "failed": 0, "assertions": 1616 },
+          "retrySql": {
+            "passed": 34,
+            "failed": 0,
+            "assertions": 130
+          },
+          "paymentsSql": {
+            "passed": 232,
+            "failed": 0,
+            "assertions": 978
+          },
+          "applicationUnitHttp": {
+            "passed": 524,
+            "failed": 0,
+            "assertions": 1616
+          },
           "scope": "Unit2 source uses chargeAmount by original identity through intent, final fence, reconciliation and SQL confirmation; initial discounted charge with zero cycles allowed only with canonical current period, explicit future price and consent. Lost ACK never repeats POST/token. Independent review clean. No DDL or financial API calls. New SHA gates, rollout, legacy cancellation inventory and integrated acceptance remain pending; P1-05 not complete."
         },
         {
@@ -1691,8 +1816,17 @@
           "findings": 6,
           "corrected": 2,
           "pending": 4,
-          "coreRegression": { "files": 4, "passed": 39, "failed": 0, "assertions": 173 },
-          "membersSql": { "passed": 6, "failed": 0, "assertions": 27 },
+          "coreRegression": {
+            "files": 4,
+            "passed": 39,
+            "failed": 0,
+            "assertions": 173
+          },
+          "membersSql": {
+            "passed": 6,
+            "failed": 0,
+            "assertions": 27
+          },
           "scope": "Root owns all adjustments. Correlated component ID, deterministic acquired period and Sao Paulo calendar corrected; genuine SQL proves invalid annual periods create no source/grant. Full-command receipt, atomic profile selection and preservation of prepaid current coverage remain pending. Not final review, deployment or P1-05 acceptance."
         },
         {
@@ -1700,14 +1834,23 @@
           "guide": "docs/implantacao/fase-1/ajustes-entrega-comercial.md",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-041",
           "initialFindingsResolved": 6,
-          "sqlRegression": { "files": 3, "passed": 78, "failed": 0, "assertions": 351 },
+          "sqlRegression": {
+            "files": 3,
+            "passed": 78,
+            "failed": 0,
+            "assertions": 351
+          },
           "migration": "0201_watery_raider",
           "scope": "Complete commercial command and durable receipt in existing ledger; atomic delivery/profile batch; prepaid current coverage and unpaid gaps preserved; reentry after release uses new historical allocation; existing active profiles do not consume capacity twice. Independent final delta review clean. Global types/CI and deployment of new delta pending; identity, financing, checkout and full P1-05 acceptance remain open."
         },
         {
           "kind": "coordinator_credit_review_fixes",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-042",
-          "sqlRegression": { "passed": 5, "failed": 0, "assertions": 19 },
+          "sqlRegression": {
+            "passed": 5,
+            "failed": 0,
+            "assertions": 19
+          },
           "scope": "SQL reproduced divergent issuance reference and incoherent concurrent balance; fixed payload comparison under account lock and single-statement balance snapshot. Independent delta review clean. No DDL or provider call. New delta types/deploy pending; P1-05 and complete future credit/refund stages remain open."
         },
         {
@@ -1728,10 +1871,26 @@
             "Payments5pass/1fail: same operation changes from refused to reserved after another credit release",
             "Funnel1pass/1fail: false review after expiration before negative receipt"
           ],
-          "funnelSql": { "passed": 45, "failed": 0, "assertions": 314 },
-          "paymentsSql": { "passed": 7, "failed": 0, "assertions": 35 },
-          "contractAndLegacy": { "passed": 148, "failed": 0, "assertions": 633 },
-          "paymentsHttp": { "passed": 93, "failed": 0, "assertions": 337 },
+          "funnelSql": {
+            "passed": 45,
+            "failed": 0,
+            "assertions": 314
+          },
+          "paymentsSql": {
+            "passed": 7,
+            "failed": 0,
+            "assertions": 35
+          },
+          "contractAndLegacy": {
+            "passed": 148,
+            "failed": 0,
+            "assertions": 633
+          },
+          "paymentsHttp": {
+            "passed": 93,
+            "failed": 0,
+            "assertions": 337
+          },
           "publishedCommit": "17ae7af32a405f9c2105750dda3a0e75e23bf4b8",
           "remoteQualification": "four_type_groups_passed_run46841446522; Funnel_Payments_SQL_passed_run46841447131; full_SQL_failed_Members_lineage_fixture_after0203; global_pending_run_replaced; Railway_runtime_d560c24_not_rolled_out",
           "scope": "Durable refusal in same Payments operation, op/account locks, conservative old errors, tuple correlation, atomic local close, review suspension and own confirmed funding alert. Canonical first period, lost-payment recovery, fair worker, covered cycle disposition and paginated attention remain pending. P1-05 open; no real charge or sale activation."
@@ -1740,9 +1899,21 @@
           "kind": "attention_keyset_pagination",
           "plan": "docs/superpowers/plans/2026-12-02-paginacao-alertas-p1-05.md",
           "migration": "Funnel0029_sweet_squadron_supreme_generated_index_only",
-          "sql": { "passed": 47, "failed": 0, "assertions": 337 },
-          "postReviewSql": { "passed": 2, "failed": 0, "assertions": 24 },
-          "contractAndLegacy": { "passed": 149, "failed": 0, "assertions": 637 },
+          "sql": {
+            "passed": 47,
+            "failed": 0,
+            "assertions": 337
+          },
+          "postReviewSql": {
+            "passed": 2,
+            "failed": 0,
+            "assertions": 24
+          },
+          "contractAndLegacy": {
+            "passed": 149,
+            "failed": 0,
+            "assertions": 637
+          },
           "red": [
             "SQL0pass/1fail: missing nextCursor hides orders after100",
             "SQL0pass/1fail: year0000 reaches PostgreSQL cast instead of422"
@@ -1755,8 +1926,16 @@
           "kind": "independent_financial_and_delivery_cycles",
           "plan": "docs/superpowers/plans/2026-12-02-ciclos-financeiros-p1-05.md",
           "red": "SQL0pass/1fail: same failed6 selected in each round without batch cap",
-          "sql": { "passed": 48, "failed": 0, "assertions": 369 },
-          "contractAndLegacy": { "passed": 152, "failed": 0, "assertions": 646 },
+          "sql": {
+            "passed": 48,
+            "failed": 0,
+            "assertions": 369
+          },
+          "contractAndLegacy": {
+            "passed": 152,
+            "failed": 0,
+            "assertions": 646
+          },
           "independentReview": "no_new_blockers_readonly_no_execution",
           "publishedCommit": "5cf8b062a34a39f674a63c74c6ed900b3c271d1f",
           "remoteQualification": "all_seven_SQL_services_passed_run46846390426; financial_identity_types_passed_run46846390339; learning_P1-09_test_types_failed_and_interfaces_running; full_CI_and_rollout_pending",
@@ -1769,9 +1948,21 @@
           "producerQualification": "four_type_groups_run46862475699_and_seven_SQL_run46862475626_passed",
           "migration": "Funnel0030_brief_eddie_brock_generated_index_only",
           "red": "0pass/1fail_paid_without_webhook_stayed_awaiting_payment",
-          "sql": { "passed": 59, "failed": 0, "assertions": 450 },
-          "contracts": { "passed": 112, "failed": 0, "assertions": 484 },
-          "v1Regression": { "passed": 107, "failed": 0, "assertions": 478 },
+          "sql": {
+            "passed": 59,
+            "failed": 0,
+            "assertions": 450
+          },
+          "contracts": {
+            "passed": 112,
+            "failed": 0,
+            "assertions": 484
+          },
+          "v1Regression": {
+            "passed": 107,
+            "failed": 0,
+            "assertions": 478
+          },
           "independentReview": "no_findings_readonly",
           "remoteQualification": "source_f1e2417e6_four_type_groups_run46866229618_and_all_seven_SQL_services_run46866229720_passed_full_CI_and_rollout_pending",
           "scope": "Canonical PAID/paidAt, consumer/currency and tuple/value correlation; same charge adoption and existing confirmation/delivery ledger. Missing/invalid/404 preserves UNKNOWN without new charge, cancellation or fabricated dates. Fair SQL recency claim max5 and third independent timer lane; covers lost creation response plus webhook, mixed credit, webhook race and disjoint3+3 claims. No P1-02 implementation. Remote consumer gates/rollout, 045004 and actual integrated acceptance pending; P1-05 stays open."
@@ -1784,11 +1975,31 @@
           "plan": "docs/superpowers/plans/2026-12-02-periodo-original-assinatura-p1-05.md",
           "originCommit": "12eddbefc4c50c864ef6815f4aa1343a182f84cc",
           "migration": "Payments0035_cultured_epoch_generated_nullable_operational_timestamp_and_partial_index_only",
-          "paymentsNonSql": { "passed": 513, "failed": 0, "assertions": 1553 },
-          "paymentsSql": { "passed": 215, "failed": 0, "assertions": 912 },
-          "funnelContractAndLegacy": { "passed": 219, "failed": 0, "assertions": 962 },
-          "funnelSql": { "passed": 60, "failed": 0, "assertions": 460 },
-          "threeServiceSqlProbe": { "passed": 3, "failed": 0, "assertions": 65 },
+          "paymentsNonSql": {
+            "passed": 513,
+            "failed": 0,
+            "assertions": 1553
+          },
+          "paymentsSql": {
+            "passed": 215,
+            "failed": 0,
+            "assertions": 912
+          },
+          "funnelContractAndLegacy": {
+            "passed": 219,
+            "failed": 0,
+            "assertions": 962
+          },
+          "funnelSql": {
+            "passed": 60,
+            "failed": 0,
+            "assertions": 460
+          },
+          "threeServiceSqlProbe": {
+            "passed": 3,
+            "failed": 0,
+            "assertions": 65
+          },
           "independentReview": "creation_raw_NULL_recovery_self_version_and_cleanup_findings_corrected_readonly_review_no_execution",
           "scope": "Universal factual first identity; canonical EOM/numeric SP calendar; historical origin only from immutable pricing or exact COMPLETED receipt cross payment. All period producers share strict source/version fences; PAID/NULL and REVIEW repair independently from financial inbox and active parent, via existing period_confirmed outbox only. SQL CAS/refund, fair3+3 and restart5+1; actual Payments/Funnel/Members services/repositories in three private databases, only provider and named external stages simulated. Legacy/current first wire both tested. No real provider call or production. All cited local sets pass without skips; business-audience opt-ins remain canonical-CI-only. New remote gates/rollout and reviews052/001 still pending; P1-05 stays in_progress."
         },
@@ -1797,8 +2008,16 @@
           "plan": "docs/superpowers/plans/2026-12-02-periodo-original-assinatura-p1-05.md",
           "migration": "Payments0034_wide_wither_generated_nullable_column_only_no_estimated_backfill",
           "remoteQualification": "source12eddbefc_all_four_types_run46870938325_and_seven_SQL_services_run46870938253_passed_full_CI_and_rollout_pending",
-          "sql": { "passed": 4, "failed": 0, "assertions": 16 },
-          "unitAndRegression": { "passed": 90, "failed": 0, "assertions": 291 },
+          "sql": {
+            "passed": 4,
+            "failed": 0,
+            "assertions": 16
+          },
+          "unitAndRegression": {
+            "passed": 90,
+            "failed": 0,
+            "assertions": 291
+          },
           "independentReview": "two_findings_corrected_with_tests_no_remaining_findings_readonly",
           "scope": "Internal immutable original charge identity/calendar, EOM/numeric civil SP policy and strict projection in same provider GET. Fractional naive timestamp RED fixed, three runtime TZs agree; symmetric aggregate identity guards. No cutover of old period producers yet. Unit2 lifecycle/enrichment and remote gates/rollout still required; 045004 and P1-05 remain open. P1-02 remains external. No real provider call, sale or production."
         },
@@ -1806,9 +2025,21 @@
           "kind": "canonical_payment_lookup_producer",
           "plan": "docs/superpowers/plans/2026-12-02-reconciliacao-avulsos-p1-05.md",
           "red": "0pass/1fail_missing_lookup_route",
-          "paymentsHttp": { "passed": 94, "failed": 0, "assertions": 346 },
-          "paymentsSql": { "passed": 1, "failed": 0, "assertions": 4 },
-          "gateway": { "passed": 66, "failed": 0, "assertions": 848 },
+          "paymentsHttp": {
+            "passed": 94,
+            "failed": 0,
+            "assertions": 346
+          },
+          "paymentsSql": {
+            "passed": 1,
+            "failed": 0,
+            "assertions": 4
+          },
+          "gateway": {
+            "passed": 66,
+            "failed": 0,
+            "assertions": 848
+          },
           "independentReview": "no_findings_readonly",
           "scope": "Producer unit only. Current aggregate read by existing consumer/key, signed lookup body, no provider/write/new ledger. Gateway HMAC/resign only funnel. HTTP body tampering refused. 404 is not proof of no execution. Consumer correlation, bounded fair claims and separate recovery lane remain unit2; no P1-02 implementation, sale or P1-05 completion. Remote qualification pending."
         },
@@ -1816,8 +2047,16 @@
           "kind": "unplanned_verified_cycle_attention",
           "plan": "docs/superpowers/plans/2026-12-02-ciclos-sem-entrega-p1-05.md",
           "red": "SQL0pass/1fail: older verified paid cycle has no incremental operation and disappears",
-          "sql": { "passed": 49, "failed": 0, "assertions": 384 },
-          "contractAndLegacy": { "passed": 152, "failed": 0, "assertions": 646 },
+          "sql": {
+            "passed": 49,
+            "failed": 0,
+            "assertions": 384
+          },
+          "contractAndLegacy": {
+            "passed": 152,
+            "failed": 0,
+            "assertions": 646
+          },
           "independentReview": "no_findings_readonly_no_execution",
           "remoteQualification": "pending_new_commit_types_sql_and_rollout",
           "scope": "Read-only fact projection by order/charge/cycle/component after5min, requires_review/no_incremental_operation. Does not claim whole coverage from maximum end date or alter fulfilled/components/grants/credit/refund. Financial disposition belongs to P1-07; visibility persists without invented ACK. No DDL, production, sale activation or P1-05 completion."
@@ -1873,7 +2112,12 @@
           "qualifiedCommit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
           "migration": "0203_medical_goliath_hash_and_clock_matched",
           "templates": "all_four_present_active_email_v0_expected_variables_after_automatic_db_deploy_seed",
-          "stagingCounts": { "programs": 0, "awards": 0, "notices": 0, "messages": 0 },
+          "stagingCounts": {
+            "programs": 0,
+            "awards": 0,
+            "notices": 0,
+            "messages": 0
+          },
           "scope": "RRreadonly metadata/counts only, no private notes/recipients read. Template provisioning no longer pending in staging: automatic deployment seed confirmed, no coordinator seed or real email/grant. Production templates not qualified or changed. P1-02/P1-03/P1-10 integrated acceptance and access cutover remain pending; P1-09 stays in_progress."
         },
         {
@@ -1898,7 +2142,11 @@
           "fullCiRun": 46860527928,
           "fullCiResult": "not_passed_messaging_test_type_and_two_desktop_windows_tests",
           "testCorrectionCommit": "e906da72e5eee0d69336ebdc2f0f1d36c7957c66",
-          "messagingCopy": { "passed": 2, "failed": 0, "assertions": 61 },
+          "messagingCopy": {
+            "passed": 2,
+            "failed": 0,
+            "assertions": 61
+          },
           "scope": "Regex capture narrowed without cast before assertion; no template seed or email. Desktop worker Node22/pipe ACL failures recorded outside finance/scholarship delta, no bypass or global CI/rollout acceptance. P1-09 stays in_progress."
         },
         {
@@ -1907,10 +2155,26 @@
           "sourceFindingsCorrected": 4,
           "termsRed": "0pass/1fail_missing_frozen_terms_after_program_change",
           "privateSentinelRed": "0pass/1fail_public_UUID_hex_false_positive",
-          "sqlAndProbe": { "passed": 28, "failed": 0, "assertions": 180 },
-          "httpAndRealSdk": { "passed": 34, "failed": 0, "assertions": 153 },
-          "core": { "passed": 7, "failed": 0, "assertions": 34 },
-          "admin": { "passed": 7, "failed": 0, "assertions": 46 },
+          "sqlAndProbe": {
+            "passed": 28,
+            "failed": 0,
+            "assertions": 180
+          },
+          "httpAndRealSdk": {
+            "passed": 34,
+            "failed": 0,
+            "assertions": 153
+          },
+          "core": {
+            "passed": 7,
+            "failed": 0,
+            "assertions": 34
+          },
+          "admin": {
+            "passed": 7,
+            "failed": 0,
+            "assertions": 46
+          },
           "independentReview": "unwrap_partial_and_community_wording_corrected; no_remaining_delta_findings",
           "remoteQualification": "5ba73e5d4: seven_SQL_passed_run46860527933; interfaces_passed_run46860527952; screenshots_inspected_1024_768_390_320; 1440_mid_transition_not_final_visual_evidence; three_type_groups_passed_run46860527983_interfaces_pending; full_CI_rollout_not_qualified",
           "scope": "Frozen award scope/renewal shown in Admin decision/history with existing tokens. Prior receipts enriched only from immutable award, no receipt/hash rewrite/current-program fallback. CI fixture now uses authorization and verifies SQLSTATE23514; unambiguous private markers and per-case scholarship queue/clock/log isolation in exclusive GUID test DB. No DDL, production mutations, grants/emails or P1-02 implementation. Browser five-width scenario added, execution/visual inspection plus remote types/SQL/CI pending; P1-09 stays in_progress."
@@ -1919,16 +2183,32 @@
           "kind": "coordinator_scholarship_superseded_expiring_notice",
           "review": ".compozy/tasks/fase1-familias/reviews-051/issue_002.md",
           "red": "0pass/1fail_old_expiring_sent_after_renewal",
-          "sqlAndProbe": { "passed": 27, "failed": 0, "assertions": 363 },
-          "httpContracts": { "passed": 7, "failed": 0, "assertions": 39 },
+          "sqlAndProbe": {
+            "passed": 27,
+            "failed": 0,
+            "assertions": 363
+          },
+          "httpContracts": {
+            "passed": 7,
+            "failed": 0,
+            "assertions": 39
+          },
           "scope": "Claim compares current period index with historical notice; old expiring becomes skipped with existing attempt fence, valid renewed remains deliverable. No DDL, external email or P1-02 implementation. Snapshot at claim is not a distributed transaction with email. Remote gates and integrated acceptance pending."
         },
         {
           "kind": "coordinator_scholarship_transaction_authority",
           "review": ".compozy/tasks/fase1-familias/reviews-051/issue_001.md",
           "red": "0pass/1fail_approval_committed_after_original_deadline",
-          "sqlAndLegacy": { "passed": 46, "failed": 0, "assertions": 450 },
-          "httpAndContracts": { "passed": 26, "failed": 0, "assertions": 106 },
+          "sqlAndLegacy": {
+            "passed": 46,
+            "failed": 0,
+            "assertions": 450
+          },
+          "httpAndContracts": {
+            "passed": 26,
+            "failed": 0,
+            "assertions": 106
+          },
           "independentReview": "no_findings_readonly",
           "scope": "Original authorization fences one transaction; effect time after budget/source/allocation locks, no future-budget release after period starts. Replay requires current authority without changing historical hash/receipt. No DDL or P1-02 implementation. Remote types/SQL and integrated acceptance pending."
         },
@@ -1936,8 +2216,16 @@
           "kind": "coordinator_scholarship_http_database_privacy",
           "review": ".compozy/tasks/fase1-familias/reviews-051/issue_004.md",
           "red": "0pass/1fail_real_Drizzle_HTTP_logger",
-          "httpAndSdk": { "passed": 34, "failed": 0, "assertions": 153 },
-          "sqlAndProbe": { "passed": 18, "failed": 0, "assertions": 243 },
+          "httpAndSdk": {
+            "passed": 34,
+            "failed": 0,
+            "assertions": 153
+          },
+          "sqlAndProbe": {
+            "passed": 18,
+            "failed": 0,
+            "assertions": 243
+          },
           "independentReview": "no_findings_readonly",
           "scope": "Members HTTP fallback only; removes SQL/params/cause from logger and real SDK envelope. No DDL/ORM upgrade or P1-02 change. Three other review051 findings remain; remote types/SQL/full acceptance pending."
         },

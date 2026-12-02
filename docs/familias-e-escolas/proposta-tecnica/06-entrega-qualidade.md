@@ -129,7 +129,7 @@ Formação de mediadores precisa de curso/material, lista de participantes, ensa
 |---|---|---|
 | G0 · Fundação | Identidade, direitos e isolamento | Todos os papéis, fontes e revogações demonstrados |
 | G1 · Instituições | Escola e parceira de cadastro a encerramento | Matrícula, turma, plano, atividade, recados, laboratório, relatórios e exportação integrados |
-| G2 · Bibliotecas | Duas bibliotecas e coleções completas | 12 atividades com variantes/guia, autoria, testes, partida, retomada e licenças funcionando |
+| G2 · Bibliotecas | Catálogo ampliável de bibliotecas e atividades publicadas | Cadastro de novos temas pelo Admin e acervo definido para a oferta inicial, com variantes/guia, autoria, testes, partida, retomada e licenças funcionando; os 12 exemplos são referências de produção |
 | G3 · Família | Planos, extras e coleções independentes | Cobertura, segundo responsável, elegibilidade, trocas, carência, cancelamento e continuidade homologados |
 | G4 · Dinheiro/fiscal | Cobrança, contrato, refund e nota completos | Fechamento, contestação, CPF/CNPJ automático, reconciliação e contingência sem duplicação |
 | G5 · Operação | Serviço preparado para funcionar continuamente | Carga/custo medidos, formação, suporte, retenção, monitoramento, runbooks e restauração testados |

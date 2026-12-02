@@ -45,8 +45,8 @@ def aplicar_atendimento4(
         'o destino. Sem envio para todas as instituições ou escolha aleatória.</p>'
     )
     libraries = (
-        '<p><strong>Bibliotecas são opcionais.</strong> A Biblioteca Escolar e a '
-        'Biblioteca de Autonomia e Convivência têm contratação própria; vínculo '
+        '<p><strong>Bibliotecas são opcionais.</strong> O catálogo de bibliotecas '
+        'é criado e ampliado pelo Sistema Zero, com contratação por biblioteca; vínculo '
         'ou plano base não as inclui automaticamente. A licença dá acesso ao '
         'acervo atual do catálogo contratado e às novas publicações adequadas '
         'durante a vigência, sem pacote fechado de seis atividades nem promessa '

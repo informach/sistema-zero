@@ -18,6 +18,36 @@ quiz, project-check, entregas/galeria/Pinta, bindings/ao vivo, leitores, retirad
 teste de guarda) no repasse e em persistencia-sujeito.md. Ramo legado transitório do
 LessonSectionGate (showcase-eligibility) sai com E5/E8. A frente volta à P1-10 (B4).
 P1-02 aberta.
+**02/12 — nova direção: coordenação fecha P1-02/P1-03/P1-05/P1-09; outra frente P1-14.**
+A usuária pediu terminar implementação, conferência, entrega e conclusão das
+quatro etapas. A coordenação assume as pendências, preserva trabalho entregue
+e registra aceite somente com provas integradas. A usuária confirmou uma
+sessão já na P1-10; a suspensão anterior foi superada por essa orientação.
+Para outra sessão, fica o repasse P1-14 em
+repasse-p1-14-ajuda-recados-moderacao.md: ajuda, recados e moderação, sem tocar
+identidade, direitos, checkout, bolsas ou autoria das demais frentes. Reservar
+arquivos compartilhados antes de editar. A P1-14 pode avançar nos contratos
+reais disponíveis; dependências P1-02/P1-03/P1-11 exigem aceite integrado, sem
+destinatários fictícios ou autorização fabricada. Não há nova liberação de
+venda ou produção. Ajustes, integração e aceite seguem com a coordenação.
+
+**02/12 — esclarecimento da usuária: bibliotecas formam um catálogo aberto.**
+Escolar e Autonomia/Convivência eram exemplos, não dois tipos obrigatórios nem
+uma lista fechada. O Sistema Zero deve poder criar novas bibliotecas pelo Admin,
+como cursos: Matemática, Português, Socioemocional e Questões bíblicas também são
+exemplos. Identidade estável por biblioteca; temas configuráveis, sem enumeração
+fixa em contratos ou necessidade de mudança de código para adicionar um tema.
+As ofertas identificam as bibliotecas contratadas; todas as atividades publicadas
+nessas bibliotecas e as novas atividades durante a vigência estão incluídas.
+Criar outra biblioteca não a inclui automaticamente em uma compra anterior.
+Os 128 valores numéricos da tabela proposta foram preservados. Propostas comercial
+e técnica, contratos documentais, diretrizes e plano da fase 1 foram ajustados;
+HTML/PDF/ZIP passam pela verificação integrada documental antes da entrega.
+Na revisão da P1-10, conferir também seletor administrativo, catálogo comercial,
+concessões de bolsa e demais consumidores: os nomes antigos podem servir como
+exemplos ou registros iniciais, nunca como restrição estrutural. Este registro
+não declara a implementação pronta nem muda a prioridade: a frente externa
+continua na etapa 2 A1+A2 da P1-02; P1-10 parcial preservada e aguardando.
 
 **02/12 — P1-10 B3 guardado e P1-10 parada; frente Claude Code passa à etapa 2 A1+A2.**
 O B3 (HTTP Members/Gateway/funil) já estava pronto e verificado quando a direção
