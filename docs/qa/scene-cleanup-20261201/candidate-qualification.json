@@ -67,5 +67,24 @@
     },
     "typesAndBuild": "passed",
     "browser": "Real IndexedDB, conflict, two tabs, paused physics, construction confirm/cancel/undo passed"
+  },
+  "sqlFixtures": {
+    "run": 46799385324,
+    "sourceTree": "940377193214108c23fa41eaa375d84e2e3d8a20",
+    "files": [
+      "packages/members/tests/db/adult-journey-capture.test.ts",
+      "packages/members/tests/db/avatar-swap.test.ts",
+      "packages/members/tests/db/kids-journey.repository.test.ts",
+      "packages/members/tests/db/studio-submission-restore.test.ts"
+    ],
+    "qualification": "Style,Members types and complete real Members SQL suite passed",
+    "wholeTailPassed": false,
+    "remainingCanonicalSql": "Continues independently; isolated Pensa browser requires its exact Chromium, no product failure",
+    "isolatedSuiteTargets": 3,
+    "restorationFixture": "Valid free sort_order5 and real active-block partial unique index",
+    "connectedClientGuard": "Unchanged and verified",
+    "runtimeChanges": 0,
+    "assertionsRemoved": 0,
+    "liveDatabaseWrites": 0
   }
 }

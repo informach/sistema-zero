@@ -32,8 +32,16 @@ import {
   openKidsJourneyTestDatabase,
 } from './kids-journey-database'
 
-const target = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
-if (target !== undefined) kidsJourneyTestTarget(target) // An explicit broken contract must fail, never skip.
+// Each suite owns its migrated database; the opt-in URL is only the guarded base.
+const providedDatabaseUrl = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
+const databaseTarget =
+  providedDatabaseUrl === undefined ? undefined : kidsJourneyTestTarget(providedDatabaseUrl)
+if (databaseTarget) {
+  databaseTarget.pathname += '_repository'
+  if (databaseTarget.pathname.length > 64)
+    throw new Error('Disposable database name exceeds PostgreSQL limit')
+}
+const target = databaseTarget?.toString()
 
 describe.skipIf(!target)('Kids journey repository / real migrations', () => {
   let conn: DbConnection

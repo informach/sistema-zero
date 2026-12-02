@@ -123,3 +123,20 @@ A candidata7af52355d iniciou CI46788949647; plano46788949662 aprovado e vazio. O
 Prova46789418710 aprovada com o job canônico completo do Arquipélago:274 testes de contratos,318 API,72 banco e2.206 cliente; tipos/build e navegador reais aprovados, incluindo IndexedDB, conflito, duas abas, física pausada e construção com confirmar/cancelar/desfazer. O inventário foi regenerado no GitHub: somente a fonte Meu Jeito muda (11 linhas acrescentadas/9 retiradas),128 atividades preservadas e relatório Markdown idêntico. SHA-256 do JSON: dab6c455d546ee373ead28f2fce9aa1b5d261a1e19f8c6c63a67a31c4ce55df6. A fonte correspondente já é idêntica na staging.
 
 O CI46788949647 da candidata anterior mantém a falha desse inventário; os quatro grupos de tipos, Python, Windows, macOS, WebKit, Firefox e imagem Members já passaram. A correção exige nova rodada integral na fonte atualizada. Uma prova independente do grupo geral com todos os passos canônicos também foi iniciada, sem autoridade de publicação; ela não substitui o CI oficial. Nenhum teste/gate enfraquecido ou processo pesado local; nenhuma publicação de curso.
+
+
+### Banco real: correção do isolamento dos fixtures
+
+O CI46790493784 aprovou16 grupos, todas as suítes web/serviços e Studio, autoria e verificações anteriores ao banco. O grupo geral falhou nos testes DB Members; a prova antecipada46790287667 reproduziu duas causas: reutilização de kids_journey_ci por três suítes (a conexão anterior ainda aparecia no servidor) e um fixture de restauração com sort_order3 já ocupado pelo bloco Molda.
+
+Correção em qualificação no GitHub: cada uma das três suítes deriva um banco próprio do URL descartável validado; entradas explícitas inválidas continuam falhando e a proteção contra clientes conectados permanece intacta. A restauração usa a posição livre5 e a mesma unicidade parcial dos blocos ativos, já corrigida na staging. Nenhuma asserção, timeout ou trava de segurança removida, nenhuma mudança de runtime e nenhum banco real de usuário acessado. A sequência canônica completa de banco, inclusive Pensa, comercial, Helpdesk, Marketing e Auth, será conferida antes da próxima candidata. A primeira prova parou somente numa formatação de linha, já corrigida; não executou SQL.
+
+
+A prova46798344203 passou os casos corrigidos de Jornada, recusa de cliente conectado e restauração por account_id. Ela parou em10 hooks de outras suítes porque o operador isolado não tinha incluído os três bancos de apoio criados antes no CI canônico. O operador foi corrigido para executar toda a seção canônica SQL, desde Fiscal, com todas as criações de bancos e pré-requisitos. Nova prova46799385324; a fonte dos quatro fixtures permanece940377193214108c23fa41eaa375d84e2e3d8a20, com estilo/tipos aprovados. Nenhum ajuste no workflow oficial.
+
+
+### Fixtures qualificados em banco real
+
+Prova46799385324, na fonte940377193214108c23fa41eaa375d84e2e3d8a20: estilo/tipos dos quatro fixtures e a suíte completa de banco Members passaram; Fiscal, Payments, Messaging e entregas Python também passaram. Três suítes usam bancos descartáveis próprios e preservam a recusa de clientes conectados. O fixture de restauração ocupa a posição livre5 e exige a unicidade real dos blocos ativos. Nenhuma asserção, timeout ou proteção removida; nenhuma mudança de runtime ou escrita em dados reais.
+
+A prova isolada parou depois na abertura do Pensa, porque precisava do Chromium exato daquele pacote; sua tipagem passou. O operador terá esse preparo e repetirá toda a seção SQL restante. Isso não altera o workflow oficial. A candidata anterior99042dafc passou os16 grupos especializados e todas as suítes gerais anteriores ao banco. Somente os quatro fixtures e os recibos/planos mudam agora; será exigido CI oficial integral novo e plano vazio na fonte final, antes do merge e controlador de produção.

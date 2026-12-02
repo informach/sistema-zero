@@ -437,4 +437,6 @@ Autoria completa qualificada em46788204728:1.022 testes Docs,3.545 Core,1.369 Bl
 
 Inventário de repertório atualizado e qualificado em46789418710:2.870 testes Arquipélago, tipos/build e ensaios reais de salvamento, duas abas, física e construção. Só a fonte Meu Jeito mudou;128 atividades preservadas, sem publicação. A candidata seguinte precisa CI oficial integral novo; a rodada anterior encontrou somente esse inventário até agora, com os quatro grupos de tipos e seis outros grupos já aprovados.
 
+Os quatro fixtures passaram em estilo, tipos e na suíte completa de banco Members em46799385324, após isolar três bancos e corrigir a posição de um bloco. O restante da prova SQL isolada será repetido com o Chromium exato do Pensa; o workflow oficial permanece inalterado. Fonte sem mudanças de runtime, asserções e proteção de clientes preservadas. Os16 grupos especializados e as suítes gerais anteriores ao banco já passaram99042dafc; a candidata final exige nova rodada oficial integral. Nenhum curso publicado ou processo pesado local.
+
 <!-- /morada-release-checkpoint -->

@@ -9,13 +9,22 @@ import {
   swapAvatars,
 } from '../../src/infrastructure/persistence/drizzle/avatar-swap'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
-import { openKidsJourneyTestDatabase } from './kids-journey-database'
+import { kidsJourneyTestTarget, openKidsJourneyTestDatabase } from './kids-journey-database'
 
 /**
  * A troca do avatar antigo pelo do pack (`scripts/swap-avatar.ts`) no SQL de verdade, num banco
  * descartável com as migrations reais. É o único teste que alcança esse SQL.
  */
-const url = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
+// Each suite owns its migrated database; the opt-in URL is only the guarded base.
+const providedDatabaseUrl = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
+const databaseTarget =
+  providedDatabaseUrl === undefined ? undefined : kidsJourneyTestTarget(providedDatabaseUrl)
+if (databaseTarget) {
+  databaseTarget.pathname += '_avatar_swap'
+  if (databaseTarget.pathname.length > 64)
+    throw new Error('Disposable database name exceeds PostgreSQL limit')
+}
+const url = databaseTarget?.toString()
 let connection: DbConnection
 beforeAll(async () => {
   if (url) connection = await openKidsJourneyTestDatabase(url)

@@ -91,11 +91,22 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
       lesson_id uuid,
       kind text,
       sort_order integer,
-      content jsonb
+      content jsonb,
+      archived_at timestamptz
     )`)
-    for (const col of ['lesson_id uuid', 'kind text', 'sort_order integer', 'content jsonb']) {
+    for (const col of [
+      'lesson_id uuid',
+      'kind text',
+      'sort_order integer',
+      'content jsonb',
+      'archived_at timestamptz',
+    ]) {
       await conn.sql.unsafe(`alter table members.lesson_blocks add column if not exists ${col}`)
     }
+    // A mesma unicidade dos blocos ativos (0081), mesmo quando este arquivo roda primeiro.
+    await conn.sql.unsafe(
+      'create unique index if not exists lesson_blocks_lesson_sort_order_uq on members.lesson_blocks (lesson_id, sort_order) where archived_at is null',
+    )
     await conn.sql.unsafe(`create table if not exists members.studio_submissions (
       user_id uuid not null,
       account_id uuid,
@@ -275,7 +286,7 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
   test('herda o account_id de outra entrega da criança quando o manifesto não traz', async () => {
     const outroBloco = randomUUID()
     await conn.sql`insert into members.lesson_blocks (id, lesson_id, kind, sort_order, content)
-      values (${outroBloco}, ${lessonId}, 'studio', 3, '{"kind":"studio"}'::jsonb)`
+      values (${outroBloco}, ${lessonId}, 'studio', 5, '{"kind":"studio"}'::jsonb)`
     await conn.sql`insert into members.studio_submissions (id, user_id, account_id, block_id, lesson_id, course_id, project, submitted_at)
       values (${randomUUID()}, ${crianca}, ${responsavel}, ${outroBloco}, ${lessonId}, ${courseId}, '{"files":{}}'::jsonb, now())`
 
