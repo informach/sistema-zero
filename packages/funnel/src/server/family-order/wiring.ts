@@ -5,10 +5,11 @@ import { familyOrderCycleTick } from './cycle-runner'
 import {
   gatewayCatalogQuotes,
   gatewayCredits,
+  gatewayLibraryDirectory,
   gatewayMembersDelivery,
   gatewayPayments,
 } from './gateway-adapters'
-import { pendingFamilyAuthority, pendingLibraryDirectory, pendingWorkshopQuotes } from './ports'
+import { pendingFamilyAuthority, pendingWorkshopQuotes } from './ports'
 import { createFamilyOrderStore } from './store'
 
 const CYCLE_MS = 30_000
@@ -16,9 +17,9 @@ let service: FamilyOrderService | undefined
 let started = false
 
 /**
- * Pedido familiar V2 (P1-05) com as portas reais (Catalog, Payments, Members pelo Gateway). Família
- * de quem compra, perfis admitidos e escolha de perfis (P1-02), bibliotecas publicadas (P1-10) e
- * ingressos (P1-16) ficam nas portas pendentes: o pedido recusa sem simular nada.
+ * Pedido familiar V2 (P1-05) com as portas reais (Catalog, Payments, Members pelo Gateway; as
+ * bibliotecas publicadas da P1-10 também). Família de quem compra, perfis admitidos e escolha de
+ * perfis (P1-02) e ingressos (P1-16) ficam nas portas pendentes: o pedido recusa sem simular nada.
  */
 export function familyOrderService(
   db: Database,
@@ -29,7 +30,7 @@ export function familyOrderService(
     store: createFamilyOrderStore(db),
     catalog: gatewayCatalogQuotes(gateway),
     family: pendingFamilyAuthority,
-    libraries: pendingLibraryDirectory,
+    libraries: gatewayLibraryDirectory(gateway),
     workshops: pendingWorkshopQuotes,
     payments: gatewayPayments(gateway),
     credits: gatewayCredits(gateway),

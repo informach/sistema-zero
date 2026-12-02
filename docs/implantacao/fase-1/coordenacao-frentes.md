@@ -1,5 +1,27 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — P1-10 B3 guardado e P1-10 parada; frente Claude Code passa à etapa 2 A1+A2.**
+O B3 (HTTP Members/Gateway/funil) já estava pronto e verificado quando a direção
+de retomar a etapa 2 chegou; foi só preservado em commits pequenos, sem abrir B4/B5.
+- Members: rotas /members/admin/activity-*, internas HMAC
+  /members/internal/activity-libraries/{materials/confirm (consumer admin-bff),
+  published (funnel)}, DI activity-library.composition.ts. Sem DDL nova.
+- Gateway: activity-library-routes.ts (members-admin-activity-libraries-*), consumer
+  HMAC admin-bff condicional (ADMIN_HMAC_SECRET/ADMIN_ALLOWED_CIDRS). **Variável nova:
+  criar no painel do Railway (Gateway e, no B4, Admin) antes de entrar em
+  .railway/variables.ts**; sem ela o consumer não existe e a confirmação de material
+  fica indisponível (nada mais muda).
+- Toque P1-05 (commit isolado): funil gatewayLibraryDirectory substitui o
+  pendingLibraryDirectory (que segue exportado, sem uso) e responde "indisponível",
+  nunca null, a qualquer resposta fora do schema/slug. Members purchase-fulfillment
+  recusa (ENTITLEMENT_CONFLICT/409) grant activity_library cujo id não seja biblioteca
+  publicada com atividade vigente, sob FOR SHARE da biblioteca depois das travas do
+  ledger; replay preserva o recibo já entregue (RED com o guard desligado, GREEN 9/9).
+- Lacunas: rota infantil espera P1-11; preço no catálogo só cobre as bibliotecas de
+  exemplo (P1-05/catalog); Admin (B4) e fechamento (B5) parados até a entrega da etapa 2.
+- Provas locais: p1-10 9/9 e commerce-fulfillment + rotas 21/21 (PostgreSQL 16 real),
+  Gateway 429, funil unit 687, typecheck core/members/gateway/funnel e Biome limpos.
+
 **02/12 — fechamento após reconciliação tardia (18:26 UTC).**
 Uma navegação nova apareceu depois da classificação inicial. Captura 79f4ee4b-975f-4134-b13c-553836720948:
 mesma criança ativa e já canônica, uma aula nova; confirmação explícita e CAS

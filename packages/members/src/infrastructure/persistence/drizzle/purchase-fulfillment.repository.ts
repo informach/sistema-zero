@@ -27,6 +27,7 @@ import {
   replay,
   sourceKey,
 } from './access-source-ledger'
+import { lockPublishableActivityLibraries } from './activity-library.repository'
 import type { Database } from './db'
 import { allocateProfileInSource } from './profile-allocation-state'
 import {
@@ -131,6 +132,16 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
           }),
         ),
       )
+      // P1-10: o recurso de biblioteca só nasce de biblioteca publicada e vigente; um UUID qualquer
+      // no comando não vira acesso. O replay acima preserva recibos já entregues.
+      const libraryIds = grants.flatMap((grant) =>
+        grant.resource.kind === 'activity_library' ? [grant.resource.libraryId] : [],
+      )
+      const publishable = await lockPublishableActivityLibraries(tx, libraryIds)
+      if (libraryIds.some((id) => !publishable.has(id.toLowerCase())))
+        throw new EntitlementConflictError(
+          'A biblioteca desta compra não está publicada; a entrega precisa de revisão.',
+        )
       await applyAccessSourceInTransaction(
         tx,
         {

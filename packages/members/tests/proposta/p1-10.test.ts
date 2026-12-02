@@ -13,21 +13,30 @@ import {
   ActivityPublicationContentSchema,
   type EditorialCriterionObservation,
 } from '@sistemazero/core/activity-library'
+import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
+import { PurchasedOfferComponentSchema } from '@sistemazero/core/family-commerce'
 import { LearnerProfileActorSchema } from '@sistemazero/core/family-identity'
 import { LearnerStorageScopeSchema } from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { sha256Hex } from '@sistemazero/core/security'
-import { eq, sql } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import { Elysia } from 'elysia'
 import { createAccessRights } from '../../src/access-rights.composition'
 import { ActivityLearnerService } from '../../src/application/activity-library/activity-learner.service'
+import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { ParentControlsService } from '../../src/application/parent-controls/parent-controls.service'
 import { UsageTimeService } from '../../src/application/usage-time/usage-time.service'
 import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
+import { purchaseSourceId } from '../../src/domain/commerce/purchase-delivery'
 import { DrizzleActivityLibraryRepository } from '../../src/infrastructure/persistence/drizzle/activity-library.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleParentControlsRepository } from '../../src/infrastructure/persistence/drizzle/parent-controls.repository'
-import { activities, activityRevisions } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
+import {
+  accessGrants,
+  activities,
+  activityRevisions,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUsageTimeRepository } from '../../src/infrastructure/persistence/drizzle/usage-time.repository'
 import { accessRightsInternalRoutes } from '../../src/interfaces/http/routes/access-rights-internal.routes'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from '../db/access-rights-database'
@@ -742,6 +751,102 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-10: bibliotecas de atividades', ()
     )
     expect(await repo.publishedLibraryId(lib.slug)).toBeNull()
     expect(await learner.list(actor, lib.id)).toEqual([])
+  }, 90_000)
+
+  test('entrega comercial só aceita biblioteca publicada e vigente; replay preserva o recibo', async () => {
+    const purchases = new FulfillPurchasedComponentsService({
+      purchases: new DrizzlePurchaseFulfillmentRepository(database.connection.db),
+      clock: () => new Date('2026-12-01T12:06:00.000Z'),
+    })
+    const fundedAt = '2026-12-01T12:05:00.000Z'
+    const sale = (libraryId: string): ComponentFulfillmentCommand => {
+      const component = PurchasedOfferComponentSchema.parse({
+        id: randomUUID(),
+        description: 'Biblioteca de atividades',
+        grossCents: 2900,
+        discountCents: 0,
+        netCents: 2900,
+        sourceOffer: {
+          productId: randomUUID(),
+          offerId: randomUUID(),
+          offerRevision: 1,
+          termsVersion: 'termos-biblioteca-v1',
+          termsSha256: 'c'.repeat(64),
+          acceptanceRecordRef: randomUUID(),
+          acceptedAt: '2026-12-01T12:01:00.000Z',
+        },
+        delivery: {
+          kind: 'resource_access',
+          resources: [{ kind: 'activity_library', libraryId, catalogAudience: 'family' }],
+          actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
+          profileCapacity: 2,
+        },
+        acquisition: { kind: 'new_license', startsOn: 'financing_confirmed' },
+        duration: { kind: 'calendar_months', months: 12 },
+        occurrencePriceAllocations: [],
+        billingAgreementRef: null,
+        autoRenew: false,
+        guaranteeDays: 7,
+        refundPolicyVersion: 'refund-v1',
+        profileAllocationPolicyVersion: 'allocation-v1',
+        fulfillmentPolicyVersion: 'fulfillment-v1',
+      })
+      return {
+        operationId: randomUUID(),
+        orderId: randomUUID(),
+        componentId: component.id,
+        generation: 1,
+        snapshotSha256: 'd'.repeat(64),
+        component,
+        parentComponent: null,
+        beneficiary: { kind: 'family', familyId: randomUUID() },
+        fundedAt,
+        period: { startsAt: fundedAt, endsAt: '2027-12-01T12:05:00.000Z' },
+      }
+    }
+    const grantsOf = (command: ComponentFulfillmentCommand) =>
+      database.connection.db
+        .select()
+        .from(accessGrants)
+        .where(
+          and(
+            eq(accessGrants.sourceKind, 'purchase'),
+            eq(accessGrants.sourceId, purchaseSourceId(command.orderId, command.componentId)),
+          ),
+        )
+    // Um UUID qualquer (sem biblioteca) e uma biblioteca ainda em rascunho não viram acesso.
+    const lib = await library(null)
+    for (const libraryId of [randomUUID(), lib.id]) {
+      const command = sale(libraryId)
+      expect((await rejectionOf(purchases.fulfill(command)))?.code).toBe('ENTITLEMENT_CONFLICT')
+      expect(await grantsOf(command)).toEqual([])
+    }
+    await publishApproved(lib)
+    const published = await repo.changeLibraryState(author, {
+      requestId: randomUUID(),
+      libraryId: lib.id,
+      expectedVersion: lib.version,
+      action: 'publish',
+    })
+    const command = sale(lib.id.toUpperCase())
+    const receipt = await purchases.fulfill(command)
+    expect(receipt.status).toBe('completed')
+    const delivered = await grantsOf(command)
+    // O pedido chega em maiúsculas; o ledger guarda o UUID canônico.
+    expect(delivered.map((row) => row.resource)).toEqual([
+      { kind: 'activity_library', libraryId: lib.id.toLowerCase(), catalogAudience: 'family' },
+    ])
+    // Arquivada depois: o replay devolve o mesmo recibo; uma venda nova é recusada.
+    await repo.changeLibraryState(author, {
+      requestId: randomUUID(),
+      libraryId: lib.id,
+      expectedVersion: published.version,
+      action: 'archive',
+    })
+    expect(await purchases.fulfill(command)).toEqual(receipt)
+    const late = sale(lib.id)
+    expect((await rejectionOf(purchases.fulfill(late)))?.code).toBe('ENTITLEMENT_CONFLICT')
+    expect(await grantsOf(late)).toEqual([])
   }, 90_000)
 
   test('retirada sem segurança mantém a leitura fixada e tira a revisão da lista', async () => {

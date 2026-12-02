@@ -1,3 +1,4 @@
+import { PublishedActivityLibraryAnswerSchema } from '@sistemazero/core/activity-library'
 import {
   ComponentFulfillmentReceiptSchema,
   CreditApplicationReceiptSchema,
@@ -15,6 +16,7 @@ import {
   DeliveryRefusedError,
   FamilyOrderConflictError,
   FamilyOrderValidationError,
+  type LibraryDirectory,
   type MembersDelivery,
   OrderDependencyUnavailableError,
   type PayerData,
@@ -64,6 +66,29 @@ export function gatewayCatalogQuotes(gateway: GatewayClient): CatalogQuotes {
         await gateway.claimFamilyQuote(quoteId, input),
         z.object({ quote: FamilyPricingQuoteSchema }).transform((value) => value.quote),
       )
+    },
+  }
+}
+
+/**
+ * P1-10: o Members responde o id só da biblioteca PUBLICADA (com atividade vigente). `null` é
+ * resposta de verdade (não publicada); o pedido recusa com a dependência. Qualquer outra coisa
+ * (status, corpo fora do contrato, slug trocado) é indisponibilidade, nunca "não publicada".
+ */
+export function gatewayLibraryDirectory(gateway: GatewayClient): LibraryDirectory {
+  return {
+    async publishedLibraryId(slug) {
+      const result = await gateway.postSigned('/members/internal/activity-libraries/published', {
+        slug,
+      })
+      const parsed =
+        result.status === 200 ? PublishedActivityLibraryAnswerSchema.safeParse(result.body) : null
+      if (!parsed?.success || parsed.data.slug !== slug)
+        throw new OrderDependencyUnavailableError(
+          'members',
+          message(result.body, 'Não foi possível conferir a biblioteca publicada.'),
+        )
+      return parsed.data.libraryId
     },
   }
 }
