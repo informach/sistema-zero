@@ -6,20 +6,28 @@ import {
   canonicalAdultRemovalPurpose,
 } from '@sistemazero/core/account-removal/purpose'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { EMPTY_ADULT_JOURNEY_POLICY } from '@sistemazero/core/journey'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { DEFAULT_ADULT_PROFILE_PREFERENCES } from '@sistemazero/core/profiles'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, type SQL, sql } from 'drizzle-orm'
 import type { PgTable } from 'drizzle-orm/pg-core'
 import { AdultRemovalPeerService } from '../../src/application/account-removal/adult-removal-peer.service'
 import { createAdultRemovalPurposeHttpGateway } from '../../src/infrastructure/gateways/adult-removal-purpose-http.gateway'
+import { DrizzleAdultJourneyRepository } from '../../src/infrastructure/persistence/drizzle/adult-journey.repository'
+import { DrizzleAdultProfileRepository } from '../../src/infrastructure/persistence/drizzle/adult-profile.repository'
 import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import {
+  adultJourneyGrants,
+  adultJourneyPolicy,
+  adultJourneyReached,
   adultProfiles,
   adultRemovalPeerReceipts,
   certificatesIssued,
   courseRatings,
   courses,
+  entitlements,
   learningLessonSubjects,
   learningPreferences,
   lessonCompletions,
@@ -91,6 +99,49 @@ async function waitForDatabaseLock(queryPart: string, advisory = false) {
     await Bun.sleep(5)
   }
   throw new Error(`Não observado bloqueio SQL: ${queryPart}`)
+}
+
+async function currentAdultJourney() {
+  const repository = new DrizzleAdultJourneyRepository(db())
+  await repository.insertPolicyIfAbsent(EMPTY_ADULT_JOURNEY_POLICY, new Date(at))
+  const policy = await repository.getPolicy()
+  if (!policy) throw new Error('Política de ensaio não criada.')
+  return { repository, version: policy.version }
+}
+
+/** Financial facts remain after adult removal and cannot revive pedagogical grants. */
+async function seedAdultEntitlement(accountId: string) {
+  const id = randomUUID(),
+    productId = randomUUID(),
+    offerId = randomUUID(),
+    now = new Date(at)
+  await db()
+    .insert(entitlements)
+    .values({
+      id,
+      userId: accountId,
+      productId,
+      productKind: 'subscription',
+      accessType: 'all_courses',
+      sourceKind: 'manual',
+      sourceId: id,
+      idempotencyKey: id,
+      snapshot: {
+        offerId,
+        offerSlug: 'ensaio-jornada',
+        productId,
+        sku: 'ensaio-jornada',
+        name: 'Ensaio isolado',
+        kind: 'subscription',
+        accessType: 'all_courses',
+        courseRef: null,
+        fulfillment: null,
+        resolvedAt: now.toISOString(),
+      },
+      grantedAt: now,
+      createdAt: now,
+      updatedAt: now,
+    })
 }
 
 function purposeFor(
@@ -518,6 +569,139 @@ describe.skipIf(!accessRightsDatabaseUrl)('par Members da remoção adulta V2', 
     await preferences.setPalette(adult, 'pink')
     expect(await preferences.getPalette(adult)).toBe('pink')
   })
+
+  test('perfil e concessões individuais adultos não reaparecem depois do recibo', async () => {
+    const s = await seed(),
+      journey = await currentAdultJourney()
+    await service(({ operationId }) => Response.json(purposeFor(operationId, s.accountId))).purge({
+      purpose: 'adult_removal_peer_v2',
+      namespace: 'members',
+      operationId: randomUUID(),
+      target: { kind: 'adult_account', accountId: s.accountId },
+      expectedPurposeHash: '1'.repeat(64),
+    })
+    const saved = await outcome(
+      new DrizzleAdultProfileRepository(db()).save(
+        s.accountId,
+        DEFAULT_ADULT_PROFILE_PREFERENCES,
+        new Date(at),
+      ),
+    )
+    expect(saved.ok).toBe(false)
+    if (!saved.ok) expect(saved.error).toBeInstanceOf(ForbiddenError)
+    expect(
+      await journey.repository.freezeGranted(
+        s.accountId,
+        journey.version,
+        ['studio'],
+        new Date(at),
+        1,
+        [s.adultCourse],
+      ),
+    ).toBe(false)
+    expect(await count(adultProfiles, eq(adultProfiles.userId, s.accountId))).toBe(0)
+    expect(await count(adultJourneyGrants, eq(adultJourneyGrants.userId, s.accountId))).toBe(0)
+    expect(await count(adultJourneyReached, eq(adultJourneyReached.userId, s.accountId))).toBe(0)
+    expect(await journey.repository.listCourseGrants(s.accountId)).toEqual([])
+  })
+
+  test('captura coletiva posterior ao recibo não reabre concessões por matrícula financeira retida', async () => {
+    const s = await seed(),
+      active = await seed(),
+      journey = await currentAdultJourney()
+    await seedAdultEntitlement(s.accountId)
+    await db().update(courses).set({ status: 'published' }).where(eq(courses.id, s.adultCourse))
+    await service(({ operationId }) => Response.json(purposeFor(operationId, s.accountId))).purge({
+      purpose: 'adult_removal_peer_v2',
+      namespace: 'members',
+      operationId: randomUUID(),
+      target: { kind: 'adult_account', accountId: s.accountId },
+      expectedPurposeHash: '1'.repeat(64),
+    })
+    expect(
+      (
+        await journey.repository.savePolicy(
+          EMPTY_ADULT_JOURNEY_POLICY,
+          journey.version,
+          new Date(at),
+        )
+      )?.version,
+    ).toBe(journey.version + 1)
+    expect(await count(entitlements, eq(entitlements.userId, s.accountId))).toBe(1)
+    expect(await journey.repository.listCourseGrants(s.accountId)).toEqual([])
+    expect(await journey.repository.listCourseGrants(active.accountId)).toContain(s.adultCourse)
+  })
+
+  for (const first of ['capture', 'purge'] as const)
+    test(`captura coletiva e purga compartilham barreira sem ciclo de locks: ${first} primeiro`, async () => {
+      const s = await seed(),
+        active = await seed(),
+        journey = await currentAdultJourney(),
+        ready = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>(),
+        command = {
+          purpose: 'adult_removal_peer_v2' as const,
+          namespace: 'members' as const,
+          operationId: randomUUID(),
+          target: { kind: 'adult_account' as const, accountId: s.accountId },
+          expectedPurposeHash: '1'.repeat(64),
+        },
+        peer = service(({ operationId }) => Response.json(purposeFor(operationId, s.accountId)))
+      await seedAdultEntitlement(s.accountId)
+      await db().update(courses).set({ status: 'published' }).where(eq(courses.id, s.adultCourse))
+      const blocker = outcome(
+        db().transaction(async (tx) => {
+          if (first === 'capture')
+            await tx
+              .select()
+              .from(adultJourneyPolicy)
+              .where(eq(adultJourneyPolicy.id, 'adult'))
+              .for('update')
+          else
+            await tx
+              .select()
+              .from(adultProfiles)
+              .where(eq(adultProfiles.userId, s.accountId))
+              .for('update')
+          ready.resolve()
+          await release.promise
+        }),
+      )
+      await ready.promise
+      const capture = () =>
+          journey.repository.savePolicy(EMPTY_ADULT_JOURNEY_POLICY, journey.version, new Date(at)),
+        initial: Promise<Outcome<unknown>> = outcome(
+          first === 'capture' ? capture() : peer.purge(command),
+        )
+      let following: Promise<Outcome<unknown>> | undefined
+      try {
+        await waitForDatabaseLock(first === 'capture' ? 'adult_journey_policy' : 'adult_profiles')
+        following = outcome(first === 'capture' ? peer.purge(command) : capture())
+        await waitForDatabaseLock('adult_removal_peer_receipts')
+      } finally {
+        release.resolve()
+        await blocker
+        await initial
+        await following
+      }
+      expect((await initial).ok).toBe(true)
+      expect((await following)?.ok).toBe(true)
+      expect((await journey.repository.getPolicy())?.version).toBe(journey.version + 1)
+      expect(await count(adultProfiles, eq(adultProfiles.userId, s.accountId))).toBe(0)
+      expect(await journey.repository.listCourseGrants(s.accountId)).toEqual([])
+      expect(await journey.repository.listCourseGrants(active.accountId)).toContain(s.adultCourse)
+      expect(
+        await count(
+          adultRemovalPeerReceipts,
+          eq(adultRemovalPeerReceipts.operationId, command.operationId),
+        ),
+      ).toBe(1)
+      expect((await peer.purge(command)).receiptHash).toMatch(/^[0-9a-f]{64}$/)
+      const preferences = new DrizzleLearningPreferencesRepository(db(), () => new Date(at + 10)),
+        child = childWithOtherGuardian(s.accountId)
+      await preferences.setPalette(child, 'pink')
+      expect(await preferences.getPalette(child)).toBe('pink')
+    })
 
   test('catálogo reclassificado não muda namespace histórico; legado sem sujeito fica para revisão', async () => {
     const s = await seed(),

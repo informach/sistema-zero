@@ -1,5 +1,21 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — perfil e Jornada adulta cercados; captura coletiva corrigida.**
+O save do perfil adulto e freezeGranted agora consultam o mesmo predicado
+terminal adulto do armazenamento nativo. Captura exclui encerrados antes da
+paginação, mesmo com matrícula financeira retida. Sua primeira barreira é SHARE
+dos recibos; a purga toma ROW EXCLUSIVE antes de conta/quota/dados, sem tomar
+contas por participante na captura. RED4 → peer12/80, nativo274/1220 e
+Jornada/captura14/76:300 testes/1376 asserções, sem falhas/skips. Dois bancos de
+Jornada próprios foram removidos após desconexão. Review independente sem novos
+achados. Novo delta exige CI; não é aceite de046002/003/A7/A8/A1+A2/P1-02.
+
+SQL b8b9a538b/run46823702615 passou os sete serviços; tipos46823702382 com três
+grupos aprovados e interfaces em execução na consulta. Global707/run46822230141
+passou quatro tipos e continua suas suítes. Não cancelar ou dispensar o global.
+Demais escritores046002, destinação046003 e consumidoresA1+A2 seguem pendentes;
+não ativarV2 nem executarA→B/limpeza antes da qualificação/implantação integrada.
+
 **02/12 — núcleo da cerca adulta corrigido; roteiro remoto ainda bloqueado.**
 Members agora compartilha operação → conta → quota entre purga e armazenamento
 nativo; o recibo local é cerca somente de adult_account. Criança com UUIDigualA,

@@ -1,4 +1,3 @@
-import { ForbiddenError } from '@sistemazero/core/http'
 import type {
   LearningStorageContext,
   LearningStorageIdentity,
@@ -7,28 +6,17 @@ import { eq, sql } from 'drizzle-orm'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../../../domain/learning/learning-storage-window'
+import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import type { Database } from './db'
-import { accountDeletionFences, adultRemovalPeerReceipts, canonicalLearnerProfiles } from './schema'
+import { canonicalLearnerProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 async function assertLifecycle(tx: Transaction, identity: LearningStorageIdentity) {
   if (identity.kind === 'adult_account') {
-    const [fence] = await tx
-      .select()
-      .from(accountDeletionFences)
-      .where(eq(accountDeletionFences.accountId, identity.accountId))
-      .limit(1)
-    if (fence) throw new ForbiddenError('Esta conta foi excluída.')
-    // This terminal receipt belongs only to adult_account, never to its creator's learners.
-    const [removed] = await tx
-      .select({ operationId: adultRemovalPeerReceipts.operationId })
-      .from(adultRemovalPeerReceipts)
-      .where(eq(adultRemovalPeerReceipts.targetAccountId, identity.accountId))
-      .limit(1)
-    if (removed) throw new ForbiddenError('Este acesso adulto foi encerrado.')
+    await assertAdultNamespaceOpen(tx, identity.accountId)
   } else {
     const [profile] = await tx
       .select()

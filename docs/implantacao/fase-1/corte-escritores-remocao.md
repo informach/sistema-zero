@@ -35,7 +35,7 @@ criança com B depois da saída de A, inclusive quando os UUIDs coincidem.
 |---|---|
 | Contexto preparado | `learning-storage-context.ts` e `learning-lesson-context.ts` já levam identidade infantil, janela, binding e proveniência ao efeito. O recibo local agora cerca somente adult_account, e a purga toma members-account:A → creation-quota:A na ordem dos writers nativos. Não substituíram todos os consumidores legados. |
 | Contrato legado | `domain/ports/learning-repository.port.ts:LearningOwner` contém apenas usuário e conta. `learning-owner-lock.ts` usa members-account → creation-quota e consulta a cerca global. Precisa ser substituído pelo caminho qualificado no corte A1+A2. |
-| Jornada adulta | `adult-profile.repository`, `adult-journey.repository::freezeGranted` e `creator-journey-course-grants` precisam participar da cerca. Captura coletiva tem ordem própria de locks de tabelas: não adicionar locks de conta depois delas, criando ciclo com award. |
+| Jornada adulta | `adult-profile.repository::save` e `adult-journey.repository::freezeGranted` agora consultam a cerca adulta depois do lock de conta. O segundo cobre as concessões adultas de `creator-journey-course-grants`. Captura coletiva toma SHARE da tabela de recibos antes das outras fontes; a purga toma ROW EXCLUSIVE antes de conta/quota. Não adicionar conta depois dos locks coletivos. Provas abaixo; qualificação remota do novo SHA pendente. |
 | Gamificação | `award`, `claimMission`, férias, liga e gasto de moedas possuem proteções diferentes. Incluir a concessão idempotente de inventário; audiência do curso em AwardInput não prova namespace do ator. |
 | Avatar e quarto | `avatar.repository`, `room.repository` e `morada-house.repository` ainda têm escritas diretas. Arquipélago reutiliza lockLearningOwner e precisa preservar a criança mesmo quando o UUID coincide. |
 | Aprendizagem antiga | `learning.repository`, quiz e submissão usam o lock antigo; progresso, posição de vídeo, certificado e avaliação têm caminhos sem a mesma barreira. restorePrevious/markReviewed perdem a identidade discriminada. |
@@ -65,6 +65,28 @@ Plano: `docs/superpowers/plans/2026-12-02-cerca-terminal-aprendizagem-adulta.md`
 
 Este recorte não prova writers legados, jobs/R2 ou Hub e não autoriza V2. A
 guarda local também não substitui a autoridade Auth, licença ou corte A1+A2.
+
+### Perfil adulto e concessões da Jornada corrigidos em02/12
+
+O predicado adulto compartilhado reúne a cerca histórica de conta inteira e o
+recibo terminal local. O perfil adulto recusa save403 após os locks existentes;
+freezeGranted retornafalse antes de gravar capacidades, piso ou cursos. Não
+alterar a Jornada Kids nem aplicar essa regra ao criador de um perfil infantil.
+
+A captura coletiva exclui encerrados antes da paginação. A matrícula financeira
+preservada não pode recolocar alguém removido na coorte pedagógica. Ela toma
+SHARE da tabela de recibos como primeira barreira; a purga toma ROW EXCLUSIVE
+nessa tabela antes de conta/quota/dados. A publicação continua sem locks de
+conta por participante. Ambas as ordens esperam antes de cruzar o efeito.
+
+RED4 reproduziu save tardio, concessões recriadas pela matrícula e falta da
+barreira nas duas ordens. GREEN12/80 na suíte de remoção; regressão nativa274/1220
+e Jornada/captura14/76 em dois bancos próprios, depois removidos. Sem skips.
+Plano: `docs/superpowers/plans/2026-12-02-cerca-jornada-perfil-adultos.md`.
+Revisão independente sem achado novo no delta; qualificação remota ainda pendente.
+
+046002 continua aberta: demais produtores da tabela, legados, jobs/R2 e Hub
+ainda precisam do protocolo completo;046003 e A1+A2 também continuam necessários.
 
 ## Hub: identidade, estado e arquivos
 

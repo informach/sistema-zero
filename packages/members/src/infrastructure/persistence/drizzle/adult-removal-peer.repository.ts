@@ -412,6 +412,9 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`adult-removal-peer:${command.operationId}`},0))`,
       )
+      // Collective journey capture takes SHARE here before source-table locks.
+      // Acquire its conflicting barrier before account/data locks to avoid a lock cycle.
+      await tx.execute(sql`lock table ${adultRemovalPeerReceipts} in row exclusive mode`)
       // Same order as native storage writers. The receipt fences only adult_account;
       // historical creator A and a learner whose UUID equals A remain separate subjects.
       await tx.execute(

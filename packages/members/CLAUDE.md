@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/members
 
+## Cerca local adulta e captura coletiva (02/12/2026, aceite integrado pendente)
+
+adult-namespace-lifecycle reúne cerca global e recibo terminal apenasadult_account.
+Storage nativo, adult-profile.save e adult-journey.freezeGranted usam o predicado;
+não aplicá-lo ao criador de learner_profile. Captura filtra encerrados antes da
+paginação e toma SHARE dos recibos PRIMEIRO, sem conta por participante. Purga
+toma ROW EXCLUSIVE dos recibos ANTES de conta/quota/dados. Inverter cria ciclo.
+RED4/GREENpeer12/80, storage274/1220 e Jornada14/76; revisão independente limpa.
+Outros046002/046003/A1+A2/P1-02 abertos; sem V2 ou purga remota homologada.
+
 ## Preflight do journal com linhagem comprovada (02/12/2026)
 
 classifyJournal foi extraído literalmente para scripts/journal-state e continua

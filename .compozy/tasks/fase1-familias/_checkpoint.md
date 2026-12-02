@@ -1,5 +1,19 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — produtores exclusivos adultos: perfil, concessão e captura corrigidos.**
+Predicado adulto compartilhado com o armazenamento nativo. Save recusa403;
+freezeGranted retornafalse; captura não reabre cursos por entitlement retido.
+SHARE de recibos primeiro na captura e ROW EXCLUSIVE antes de conta/quota na
+purga; nenhum lock de conta por participante. RED4, peer12/80, storage274/1220 e
+Jornada/captura14/76:300 testes/1376 asserções sem falhas/skips; review independente
+limpo no delta. Novo plano cerca-jornada-perfil-adultos.md e inventário atualizados.
+Tipos/SQL do novo SHA ainda necessários. Sem migration, ativação ou remoção remota.
+046002 continua aberta para os demais writers;046003/A7/A8/A1+A2/P1-02 abertos.
+
+B8b9a538b passou SQL46823702615/sete; tipos46823702382 três grupos aprovados,
+interfaces ainda em execução. Global707/run46822230141 passou os quatro tipos,
+continua suítes. Essas fontes não qualificam o novo delta nem afirmam implantação.
+
 **02/12 — cerca terminal do armazenamento nativo corrigida, etapa aberta.**
 Purga Members agora segue operação→members-account→creation-quota; recibo local
 nega somente adult_account. Learner_profile de UUIDigualA/origemA/autorizadorB

@@ -168,15 +168,30 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "adult_profile_and_journey_terminal_fence",
+          "guide": "docs/implantacao/fase-1/corte-escritores-remocao.md",
+          "plan": "docs/superpowers/plans/2026-12-02-cerca-jornada-perfil-adultos.md",
+          "status": "local_sql_and_independent_review_passed_pending_new_sha_remote_qualification",
+          "red": "4fail; late adult profile save, capture resurrects grants from retained financial entitlement, both capture/purge orders lack shared table barrier",
+          "sql": "peer12pass/80asserts; storage274pass/1220asserts; adult_journey_and_capture14pass/76asserts; no failures or skips",
+          "review": "independent readonly review clean; receipt table SHARE first in capture, ROW EXCLUSIVE before account/data locks in purge, no account locks in collective capture",
+          "scope": "Adult-only predicate shared with native storage, profile save and individual grants; collective cohort excludes terminal subjects before pagination. No DDL, financial mutation, new policy, child creator fence, remote purge or V2 activation. Other046002 writers,046003,A7/A8/A1+A2,P1-02 and remote A-to-B/cleanup remain open."
+        },
+        {
           "kind": "members_native_learning_adult_terminal_fence",
           "guide": "docs/implantacao/fase-1/corte-escritores-remocao.md",
           "plan": "docs/superpowers/plans/2026-12-02-cerca-terminal-aprendizagem-adulta.md",
-          "status": "local_implementation_and_sql_review_passed_pending_new_sha_remote_qualification",
+          "status": "local_and_remote_sql_passed_types_interfaces_pending; subsequent_shared_predicate_delta_requires_new_qualification",
           "red": "3fail/0pass; delayed adult write resurrects preference; purge lacks shared writer locks in both orders",
           "sql": "8pass/0fail/51asserts; real repositories, both lock orders observed in PostgreSQL, same UUID/creatorA/authorizerB, replay, purpose expiry rollback",
           "regression": "learning-storage-context274pass/0fail/1220asserts; no skips",
           "review": "independent readonly review clean within native storage scope; no empty review round created",
-          "scope": "Local peer receipt atomically fences only adult_account; purge takes operation/account/quota locks. No account-global child fence, migration, license or authority changes. Legacy writers, jobs/R2, Hub,046002/003,A7/A8/A1+A2,P1-02, remote A-to-B and cleanup remain open; V2false."
+          "scope": "Local peer receipt atomically fences only adult_account; purge takes operation/account/quota locks. No account-global child fence, migration, license or authority changes. Legacy writers, jobs/R2, Hub,046002/003,A7/A8/A1+A2,P1-02, remote A-to-B and cleanup remain open; V2false.",
+          "remoteSql": {
+            "sourceSha": "b8b9a538b00345eb438f9fc7969f224ffdeae9e8",
+            "runId": 46823702615,
+            "result": "success_all_seven_services"
+          }
         },
         {
           "kind": "members_historical_journal_lineage_prepared",
@@ -1883,5 +1898,5 @@
       "result": "success_actual_image_and_cli_raw_artifacts_smoke"
     }
   },
-  "updatedAt": "2026-12-02T06:16:54.899Z"
+  "updatedAt": "2026-12-02T06:30:33Z"
 }

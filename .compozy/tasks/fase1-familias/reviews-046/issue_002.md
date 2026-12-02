@@ -31,3 +31,11 @@ Sem migration, ativaçãoV2 ou operação remota. Legados, jobs/R2, Hub e compos
 A1+A2 continuam pendentes; não confundir este recorte com fechamento da issue.
 Inventário: docs/implantacao/fase-1/corte-escritores-remocao.md.
 
+Produtores exclusivos adultos corrigidos depois: profile.save recusa e
+journey.freezeGranted não concede após recibo; captura coletiva filtra o alvo
+antes da paginação mesmo com entitlement retido. SHARE de recibos primeiro na
+captura; ROW EXCLUSIVE antes dos locks conta/dados na purga. Sem conta por
+participante na captura. RED4; GREEN peer12/80, storage274/1220 e Jornada14/76.
+Revisão independente sem novos achados. Legados/outros writers/Hub/R2 continuam
+abertos; este avanço não fecha a issue nem autoriza V2 ou o teste remoto.
+

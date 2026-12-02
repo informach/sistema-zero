@@ -10,15 +10,10 @@ import {
   captureAdultJourneyBeforeChange,
   lockAdultJourneyCaptureSources,
 } from './adult-journey-capture'
+import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
 import type { Database } from './db'
-import {
-  accountDeletionFences,
-  adultJourneyGrants,
-  adultJourneyPolicy,
-  adultJourneyReached,
-  xpEvents,
-} from './schema'
+import { adultJourneyGrants, adultJourneyPolicy, adultJourneyReached, xpEvents } from './schema'
 
 /** Junta as linhas do ledger em marcos por pessoa e curso (os dois marcos sem cruzar). */
 export function groupMilestones(
@@ -181,11 +176,7 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
         .where(eq(adultJourneyPolicy.id, 'adult'))
         .for('share')
       if (policy?.version !== version) return false
-      const [fence] = await tx
-        .select()
-        .from(accountDeletionFences)
-        .where(eq(accountDeletionFences.accountId, userId))
-      if (fence) return false
+      if (await isAdultNamespaceClosed(tx, userId)) return false
       await saveCreatorCourseGrants(
         tx,
         { userId, accountId: userId, audience: 'adult' },

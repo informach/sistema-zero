@@ -27,6 +27,11 @@ substitui autoridade Auth, licença ou a janela original de até2s. Não renovar
 janela após esperar locks, não chamar dependências sob lock e não expor recibos
 nas respostas públicas.
 
+Complemento posterior da captura coletiva:
+`2026-12-02-cerca-jornada-perfil-adultos.md` acrescenta a barreira ROW EXCLUSIVE
+dos recibos entre operação e conta/quota, pareada com SHARE primeiro na captura.
+O predicado adulto é compartilhado, sem mudar o isolamento infantil deste plano.
+
 ## Unidade de implementação e prova
 
 Arquivos:

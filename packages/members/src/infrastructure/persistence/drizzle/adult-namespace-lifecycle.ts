@@ -1,0 +1,27 @@
+import { ForbiddenError } from '@sistemazero/core/http'
+import { type SQL, sql } from 'drizzle-orm'
+import type { Database } from './db'
+import { accountDeletionFences, adultRemovalPeerReceipts } from './schema'
+
+/** Only adult_account. A historical creator or equal learner UUID never selects this branch. */
+export function adultNamespaceClosed(accountId: string | SQL): SQL {
+  return sql`(exists(select 1 from ${accountDeletionFences}
+    where ${accountDeletionFences.accountId}=${accountId})
+    or exists(select 1 from ${adultRemovalPeerReceipts}
+    where ${adultRemovalPeerReceipts.targetAccountId}=${accountId}))`
+}
+
+/** Caller holds the native account locks or the collective source-table barrier for writes. */
+export async function isAdultNamespaceClosed(db: Pick<Database, 'execute'>, accountId: string) {
+  const [state] = await db.execute<{ closed: boolean }>(
+    sql`select ${adultNamespaceClosed(accountId)} as closed`,
+  )
+  if (!state || typeof state.closed !== 'boolean')
+    throw new Error('Estado do namespace adulto indisponível.')
+  return state.closed
+}
+
+export async function assertAdultNamespaceOpen(db: Pick<Database, 'execute'>, accountId: string) {
+  if (await isAdultNamespaceClosed(db, accountId))
+    throw new ForbiddenError('Este acesso adulto foi encerrado.')
+}
