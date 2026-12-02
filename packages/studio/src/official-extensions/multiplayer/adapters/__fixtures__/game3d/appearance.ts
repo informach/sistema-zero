@@ -11,7 +11,8 @@ export const OTHER_HERO_COLOR = '#38bdf8'
 export const GAME_3D_APPEARANCE: readonly Game3dReplicaAppearance[] = Object.freeze([
   { color: OTHER_HERO_COLOR, ownColor: OWN_HERO_COLOR, followCamera: true },
   { color: '#a78bfa' },
-  { color: '#fbbf24', model: 'moeda' },
+  // Moeda em lilás: no Chromium o amarelo fica só para o próprio herói (conferência de pixel).
+  { color: '#e879f9', model: 'moeda' },
   { color: '#ef4444' },
   { color: '#4ade80' },
   { color: '#64748b' },

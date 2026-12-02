@@ -76,7 +76,8 @@ export async function openGame3dRoom(options: {
   rules: unknown
   kernel: { bytes: Uint8Array; hash: string }
   network?: NetworkProfile
-  windows?: (slot: PlayerSlot) => Game3dWindow
+  /** Uma janela por vaga; no navegador ela abre de forma assíncrona (o runtime é um módulo). */
+  windows?: (slot: PlayerSlot) => Game3dWindow | Promise<Game3dWindow>
   camera?: 'follow-own' | 'project'
 }): Promise<Game3dRoom> {
   const room = await createLocalRoom({
@@ -97,7 +98,7 @@ export async function openGame3dRoom(options: {
   )
   const seats = new Map<PlayerSlot, Game3dSeat>()
   for (const slot of SLOTS) {
-    const window = options.windows?.(slot) ?? createGame3dWindow(GAME_3D_MODELS)
+    const window = (await options.windows?.(slot)) ?? createGame3dWindow(GAME_3D_MODELS)
     const bridge = createGame3dRuntimeBridge({
       api: window.api,
       events: window.events,
