@@ -3,6 +3,7 @@ import { createLogger } from '@sistemazero/core/logging'
 import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
 import { createGuardianSignupRoute } from '@sistemazero/member-shell/routes/guardian-signup'
+import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
 import { publicAuthPost } from '@sistemazero/member-shell/server/gateway'
 import { shell } from './shell'
 
@@ -23,3 +24,5 @@ export const familyProfileCreation = createFamilyProfileCreationRoutes({
   gateway: shell.gateway.gatewayFetch,
   logger,
 })
+/** Autorizações por propósito: o Auth confere a guarda atual e o login recente do responsável. */
+export const familyConsents = createParentConsentRoutes(shell.session, shell.gateway.gatewayFetch)

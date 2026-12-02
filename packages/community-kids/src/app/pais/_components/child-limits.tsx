@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { ChildConsents } from './child-consents'
 
 /**
  * A aba Limites da página do filho (tela B12 da proposta Famílias e Escolas). As chaves valem só
@@ -81,18 +82,25 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
     }
   }
 
+  // As autorizações moram no Auth: continuam disponíveis mesmo quando as chaves do Members falham.
   if (failed === 'missing')
     return (
-      <p className="kids-carta p-5 text-muted-foreground text-sm">
-        Os limites deste perfil ainda não estão disponíveis. Se precisar, fale com o Atendimento em
-        Ajuda.
-      </p>
+      <div className="flex flex-col gap-4">
+        <p className="kids-carta p-5 text-muted-foreground text-sm">
+          Os limites deste perfil ainda não estão disponíveis. Se precisar, fale com o Atendimento
+          em Ajuda.
+        </p>
+        <ChildConsents profileId={profileId} name={name} />
+      </div>
     )
   if (failed)
     return (
-      <p className="kids-carta p-5 text-muted-foreground text-sm">
-        Não foi possível abrir os limites agora. Tente de novo daqui a pouco.
-      </p>
+      <div className="flex flex-col gap-4">
+        <p className="kids-carta p-5 text-muted-foreground text-sm">
+          Não foi possível abrir os limites agora. Tente de novo daqui a pouco.
+        </p>
+        <ChildConsents profileId={profileId} name={name} />
+      </div>
     )
   if (controls === null)
     return (
@@ -200,6 +208,8 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
           onChange={(on) => void save({ clube: on }, 'clube')}
         />
       </section>
+
+      <ChildConsents profileId={profileId} name={name} />
 
       <div className="kids-carta flex items-start gap-3 p-5 text-sm">
         <HeartHandshake className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
