@@ -1,0 +1,145 @@
+import { describe, expect, test } from 'bun:test'
+import { roomConfig, SCENARIOS } from './__tests__/scenarios'
+import { createRoomClock, MAX_CATCH_UP_TICKS } from './clock'
+import { openLocalRoom } from './roomClient'
+import type { RoomRequest, RoomResponse } from './roomProtocol'
+import { LocalRoomError } from './types'
+
+const realWorker = () =>
+  new Worker(new URL('./room.worker.ts', import.meta.url).href, { type: 'module' })
+
+/** Um Worker de mentira: responde ao que `respond` decidir; os outros pedidos ficam sem resposta. */
+function fakeWorker(respond: (request: RoomRequest) => RoomResponse | null) {
+  const fake = {
+    terminated: false,
+    onmessage: null as ((event: MessageEvent<RoomResponse>) => void) | null,
+    onerror: null as ((event: ErrorEvent) => void) | null,
+    postMessage(request: RoomRequest) {
+      const response = respond(request)
+      if (response)
+        queueMicrotask(() => fake.onmessage?.({ data: response } as MessageEvent<RoomResponse>))
+    },
+    terminate() {
+      fake.terminated = true
+    },
+  }
+  return fake
+}
+
+describe('sala local no Worker', () => {
+  test('a página recebe só estatísticas e visões; dispose encerra o Worker', async () => {
+    const client = await openLocalRoom(await roomConfig(SCENARIOS.turns2d.rules), {
+      createWorker: realWorker,
+    })
+    try {
+      for (const slot of [1, 2, 3]) await client.join(slot)
+      await client.start()
+      await client.step(5)
+      const snapshot = client.snapshot!
+      expect(snapshot.stats.status).toBe('running')
+      expect(snapshot.stats.liveKernelInstances).toBe(4)
+      expect(Object.keys(snapshot.views).sort()).toEqual(['1', '2', '3'])
+      expect(snapshot.views[2]!.confirmed!.privateState.playerSlot).toBe(2)
+      expect(
+        /authoritativeFrame|checkpoint|privateStates|diagnostics|seed/.test(
+          JSON.stringify(snapshot),
+        ),
+      ).toBe(false)
+      const id = await client.sendAction(1, { action: 'deal' })
+      expect(id).toMatch(/^[0-9a-f-]{36}$/)
+      await client.step(2)
+    } finally {
+      await client.dispose()
+    }
+    expect(client.closed).toBe(true)
+    await expect(client.step()).rejects.toBeInstanceOf(LocalRoomError)
+  }, 60_000)
+
+  test('um passo que passa do prazo encerra o Worker e a sala fica parada, sem travar a página', async () => {
+    let worker: ReturnType<typeof fakeWorker> | undefined
+    const snapshot = {
+      stats: { status: 'running', liveKernelInstances: 5, failure: null },
+      views: {},
+    } as unknown as RoomResponse extends { snapshot: infer S } ? S : never
+    const client = await openLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules), {
+      createWorker: () => {
+        worker = fakeWorker((request) =>
+          request.method === 'step' ? null : { id: request.id, ok: true, snapshot },
+        )
+        return worker as unknown as Worker
+      },
+    })
+    const started = performance.now()
+    const error = await client.step(1).catch((reason) => reason)
+    expect(error).toBeInstanceOf(LocalRoomError)
+    expect((error as LocalRoomError).code).toBe('FAILED')
+    // Prazo de um tick (100 ms) mais a folga de 100 ms.
+    expect(performance.now() - started).toBeLessThan(1_000)
+    expect(worker!.terminated).toBe(true)
+    expect(client.closed).toBe(true)
+    expect(client.snapshot!.stats.status).toBe('failed')
+    expect(client.snapshot!.stats.failure).toBe('RUNTIME_BUDGET_EXCEEDED')
+    expect(client.snapshot!.stats.liveKernelInstances).toBe(0)
+  })
+})
+
+describe('relógio da sala local', () => {
+  function harness(stepImpl?: (ticks: number) => Promise<void>) {
+    let time = 0
+    let pending: (() => void) | null = null
+    const steps: number[] = []
+    const clock = createRoomClock({
+      now: () => time,
+      schedule: (callback) => {
+        pending = callback
+        return 1
+      },
+      cancel: () => {
+        pending = null
+      },
+      step: stepImpl ?? (async (ticks) => void steps.push(ticks)),
+    })
+    const advance = async (ms: number) => {
+      time += ms
+      const callback = pending
+      pending = null
+      callback?.()
+      await Promise.resolve()
+      await Promise.resolve()
+    }
+    return { clock, steps, advance }
+  }
+
+  test('30 ticks por segundo, com recuperação limitada depois de um atraso', async () => {
+    const { clock, steps, advance } = harness()
+    clock.start()
+    await advance(0)
+    await advance(100) // 3 ticks
+    await advance(5_000) // atraso grande: recupera no máximo 5
+    await advance(34)
+    expect(steps).toEqual([3, MAX_CATCH_UP_TICKS, 1])
+    clock.stop()
+    await advance(1_000)
+    expect(steps).toEqual([3, MAX_CATCH_UP_TICKS, 1])
+  })
+
+  test('um passo nunca começa antes do anterior terminar; erro para o relógio', async () => {
+    let release!: () => void
+    let calls = 0
+    const { clock, advance } = harness(() => {
+      calls++
+      if (calls === 1) return new Promise<void>((resolve) => (release = resolve))
+      return Promise.reject(new Error('quebrou'))
+    })
+    clock.start()
+    await advance(100)
+    await advance(100)
+    expect(calls).toBe(1) // o primeiro ainda não terminou
+    release()
+    await advance(0)
+    await advance(100)
+    expect(calls).toBe(2)
+    await advance(0)
+    expect(clock.running).toBe(false)
+  })
+})
