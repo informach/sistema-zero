@@ -88,7 +88,7 @@ describe('direito positivo ao jogo (P1-03)', () => {
   for (const [prazo, latencia] of [
     [100, 100],
     [10_000, 2_000],
-  ]) {
+  ] as const) {
     test(`resposta perde a validade durante o transporte (${prazo}/${latencia}) e não entra no cache`, async () => {
       let agora = 1_000_000
       let chamadas = 0

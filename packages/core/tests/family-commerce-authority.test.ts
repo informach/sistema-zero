@@ -1,7 +1,9 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  type FamilyCommerceAuthorityRequest,
   FamilyCommerceAuthorityRequestSchema,
+  type FamilyCommerceAuthorityResult,
   FamilyCommerceAuthorityResultSchema,
 } from '../src/family-identity'
 
@@ -9,7 +11,12 @@ test('seleção comercial atesta a conta, a família e exatamente os perfis pedi
   const accountId = randomUUID(),
     familyId = randomUUID(),
     profileId = randomUUID()
-  const request = { op: 'selection_scope', accountId, familyId, profileIds: [profileId] }
+  const request: FamilyCommerceAuthorityRequest = {
+    op: 'selection_scope',
+    accountId,
+    familyId,
+    profileIds: [profileId],
+  }
   expect(FamilyCommerceAuthorityRequestSchema.parse(request)).toEqual(request)
   expect(
     FamilyCommerceAuthorityRequestSchema.safeParse({
@@ -33,7 +40,7 @@ test('seleção comercial atesta a conta, a família e exatamente os perfis pedi
 test('família comercial contém os fatos completos e uma janela curta, nunca estendida', () => {
   const accountId = randomUUID(),
     familyId = randomUUID()
-  const value = {
+  const value: FamilyCommerceAuthorityResult = {
     op: 'checkout_scope',
     accountId,
     checkedAt: '2026-12-02T12:00:00.000Z',

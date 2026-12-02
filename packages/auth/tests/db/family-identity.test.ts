@@ -102,6 +102,9 @@ import { ReadAdultRemovalPurposeService } from '../../src/application/internal/r
 import { ReadAdultRemovalRecoveryService } from '../../src/application/internal/read-adult-removal-recovery.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
+import { ReadLearnerCertificateIdentityService } from '../../src/application/internal/read-learner-certificate-identity.service'
+import { ReadOwnParentSessionService } from '../../src/application/internal/read-own-parent-session.service'
+import { ReadOwnRegularSessionService } from '../../src/application/internal/read-own-regular-session.service'
 import { ReadStaffAccessRightsAuthorityService } from '../../src/application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
 import { ReadStaffLearningPreviewService } from '../../src/application/internal/read-staff-learning-preview.service'
@@ -163,9 +166,12 @@ import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/pe
 import { DrizzleHistoryIdentityInspectionRepository } from '../../src/infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleImpersonationTokenRepository } from '../../src/infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from '../../src/infrastructure/persistence/drizzle/institution-link.repository'
+import { DrizzleLearnerCertificateIdentityRepository } from '../../src/infrastructure/persistence/drizzle/learner-certificate-identity.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleOtpCodeRepository } from '../../src/infrastructure/persistence/drizzle/otp-code.repository'
+import { DrizzleOwnParentSessionRepository } from '../../src/infrastructure/persistence/drizzle/own-parent-session.repository'
+import { DrizzleOwnRegularSessionRepository } from '../../src/infrastructure/persistence/drizzle/own-regular-session.repository'
 import { DrizzleParentAgeDeclarationRepository } from '../../src/infrastructure/persistence/drizzle/parent-age-declaration.repository'
 import { DrizzleParentLearnerDirectoryRepository } from '../../src/infrastructure/persistence/drizzle/parent-learner-directory.repository'
 import { DrizzlePasswordResetTokenRepository } from '../../src/infrastructure/persistence/drizzle/password-reset-token.repository'
@@ -236,7 +242,10 @@ import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/gu
 import { guardianManagementRoutes } from '../../src/interfaces/http/routes/guardian-management.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 import { historyIdentityInspectionRoutes } from '../../src/interfaces/http/routes/history-identity-inspection.routes'
+import { learnerCertificateIdentityRoutes } from '../../src/interfaces/http/routes/learner-certificate-identity.routes'
 import { learnerProfileDetailsRoutes } from '../../src/interfaces/http/routes/learner-profile-details.routes'
+import { ownParentSessionRoutes } from '../../src/interfaces/http/routes/own-parent-session.routes'
+import { ownRegularSessionRoutes } from '../../src/interfaces/http/routes/own-regular-session.routes'
 import { parentAgeDeclarationRoutes } from '../../src/interfaces/http/routes/parent-age-declaration.routes'
 import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
 import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/parent-profile-details.routes'
@@ -5084,6 +5093,320 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
   })
 
+  test('sessão parental própria permite conteúdo antes do primeiro perfil e não vira identidade regular', async () => {
+    const userId = await newUser(),
+      sessionId = parentSessions.get(userId)
+    if (!sessionId) throw new Error('Sessão parental factual ausente.')
+    const request = { purpose: 'own_parent_session' as const, actor: { userId, sessionId } },
+      repository = new DrizzleOwnParentSessionRepository(current().db, () => now)
+    expect(await repository.read(request)).toMatchObject({
+      state: 'resolved',
+      request,
+      accountId: userId,
+      authorizationVersion: 1,
+    })
+    expect(
+      (
+        await new DrizzleOwnRegularSessionRepository(current().db, () => now).read({
+          purpose: 'own_regular_session',
+          actor: request.actor,
+        })
+      ).state,
+    ).toBe('denied')
+    const other = await parentSession(await newUser())
+    expect(
+      (
+        await repository.read({
+          ...request,
+          actor: { ...request.actor, sessionId: other.sessionId },
+        })
+      ).state,
+    ).toBe('denied')
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ kidsContext: null })
+      .where(eq(refreshTokenFamilies.id, sessionId))
+    expect((await repository.read(request)).state).toBe('denied')
+  })
+
+  test('sessão parental própria respeita vencimento, suporte, autenticação futura e cerca terminal', async () => {
+    const userId = await newUser(),
+      sessionId = parentSessions.get(userId)
+    if (!sessionId) throw new Error('Sessão parental factual ausente.')
+    const request = { purpose: 'own_parent_session' as const, actor: { userId, sessionId } },
+      repository = new DrizzleOwnParentSessionRepository(current().db, () => now),
+      parent = {
+        kind: 'parent' as const,
+        sessionId,
+        authenticatedAt: Math.floor(now.getTime() / 1000),
+      }
+    for (const change of [
+      { revokedAt: now },
+      { expiresAt: now },
+      { impersonatorUserId: randomUUID() },
+      { kidsContext: { ...parent, authenticatedAt: parent.authenticatedAt + 1 } },
+    ]) {
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({
+          revokedAt: null,
+          expiresAt: new Date(now.getTime() + 3600_000),
+          impersonatorUserId: null,
+          kidsContext: parent,
+          ...change,
+        })
+        .where(eq(refreshTokenFamilies.id, sessionId))
+      expect((await repository.read(request)).state).toBe('denied')
+    }
+    const until = new Date(now.getTime() + 250)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ kidsContext: parent, expiresAt: until })
+      .where(eq(refreshTokenFamilies.id, sessionId))
+    expect(await repository.read(request)).toMatchObject({
+      state: 'resolved',
+      validUntil: until.toISOString(),
+    })
+    let calls = 0
+    const late = new DrizzleOwnParentSessionRepository(
+      current().db,
+      () => new Date(now.getTime() + (++calls >= 3 ? 250 : 0)),
+    )
+    expect(await rejectionOf(() => late.read(request))).toMatchObject({
+      code: 'OWN_PARENT_SESSION_UNAVAILABLE',
+    })
+    await current().db.insert(accountDeletionPreparations).values({ userId, profileIds: [] })
+    expect((await repository.read(request)).state).toBe('denied')
+  })
+
+  test('sessão parental própria tem fonte HTTP privada sem perfil ou guarda inventada', async () => {
+    const userId = await newUser(),
+      sessionId = parentSessions.get(userId)
+    if (!sessionId) throw new Error('Sessão parental factual ausente.')
+    const secret = 'synthetic-own-parent-token',
+      request = { purpose: 'own_parent_session' as const, actor: { userId, sessionId } },
+      service = new ReadOwnParentSessionService(
+        new DrizzleOwnParentSessionRepository(current().db, () => now),
+      ),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(ownParentSessionRoutes({ service, internalToken: secret })),
+      send = (headers: Record<string, string>, body: unknown = request) =>
+        app.handle(
+          new Request('http://local/auth/internal/own-parent-session', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body: JSON.stringify(body),
+          }),
+        )
+    const invalidHeaders: Record<string, string>[] = [
+      {},
+      { 'x-internal-token': 'wrong' },
+      { 'x-internal-token': secret, authorization: 'Bearer synthetic' },
+      { 'x-internal-token': secret, 'x-auth-user-id': userId },
+    ]
+    for (const headers of invalidHeaders) expect((await send(headers)).status).toBe(401)
+    const response = await send({ 'x-internal-token': secret })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const body = await response.json()
+    expect(body).toMatchObject({ state: 'resolved', request, accountId: userId })
+    for (const key of ['profileId', 'verifiedActor', 'familyId', 'role', 'email'])
+      expect(JSON.stringify(body)).not.toContain(key)
+    expect(
+      (await send({ 'x-internal-token': secret }, { ...request, purpose: 'own_regular_session' }))
+        .status,
+    ).toBe(400)
+  })
+
+  test('sessão regular própria atesta cliente atual sem promover identidade a equipe ou licença', async () => {
+    const f = await staffConversationFixture(),
+      other = await staffConversationFixture(),
+      request = { purpose: 'own_regular_session' as const, actor: f.actor },
+      repository = new DrizzleOwnRegularSessionRepository(current().db, () => now)
+    await current()
+      .db.update(users)
+      .set({ role: 'customer', passwordSetAt: null, version: 9 })
+      .where(eq(users.id, f.actor.userId))
+    expect(await repository.read(request)).toMatchObject({
+      state: 'resolved',
+      request,
+      accountId: f.actor.userId,
+      role: 'customer',
+      userVersion: 9,
+    })
+    expect(
+      (
+        await repository.read({
+          ...request,
+          actor: { ...f.actor, sessionId: other.actor.sessionId },
+        })
+      ).state,
+    ).toBe('denied')
+    expect(
+      (
+        await new DrizzleStaffLearningPreviewRepository(current().db, () => now).read({
+          purpose: 'learning_preview',
+          actor: f.actor,
+          target: { kind: 'course', courseId: randomUUID() },
+        })
+      ).state,
+    ).toBe('denied')
+    await current()
+      .db.update(users)
+      .set({ role: 'admin', version: 10 })
+      .where(eq(users.id, f.actor.userId))
+    expect(await repository.read(request)).toMatchObject({
+      state: 'resolved',
+      role: 'admin',
+      userVersion: 10,
+    })
+    // A finalidade de equipe conserva a exigência de senha preparada.
+    expect(
+      (
+        await new DrizzleStaffAccessRightsAuthorityRepository(current().db, () => now).read({
+          purpose: 'access_rights_admin',
+          actor: f.actor,
+          action: 'read',
+        })
+      ).state,
+    ).toBe('denied')
+  })
+
+  test('sessão regular própria recusa Kids, desktop, suporte, refresh de perfil e conta cercada', async () => {
+    const f = await staffConversationFixture(),
+      request = { purpose: 'own_regular_session' as const, actor: f.actor },
+      repository = new DrizzleOwnRegularSessionRepository(current().db, () => now)
+    for (const change of [
+      { revokedAt: now },
+      { expiresAt: now },
+      { impersonatorUserId: randomUUID() },
+      {
+        kidsContext: {
+          kind: 'parent' as const,
+          sessionId: f.actor.sessionId,
+          authenticatedAt: Math.floor(now.getTime() / 1000),
+        },
+      },
+      {
+        desktopContext: {
+          app: 'marketing' as const,
+          deviceId: randomUUID(),
+          sessionId: f.actor.sessionId,
+        },
+      },
+    ]) {
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({
+          revokedAt: null,
+          expiresAt: new Date(now.getTime() + 3600_000),
+          impersonatorUserId: null,
+          kidsContext: null,
+          desktopContext: null,
+          ...change,
+        })
+        .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+      expect((await repository.read(request)).state).toBe('denied')
+    }
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ desktopContext: null })
+      .where(eq(refreshTokenFamilies.id, f.actor.sessionId))
+    const profileId = await legacyProfile(f.actor.userId)
+    await current()
+      .db.update(refreshTokens)
+      .set({ activeProfileId: profileId })
+      .where(eq(refreshTokens.familyId, f.actor.sessionId))
+    expect((await repository.read(request)).state).toBe('denied')
+    await current()
+      .db.update(refreshTokens)
+      .set({ activeProfileId: null })
+      .where(eq(refreshTokens.familyId, f.actor.sessionId))
+    await current()
+      .db.insert(accountDeletionPreparations)
+      .values({ userId: f.actor.userId, profileIds: [] })
+    expect((await repository.read(request)).state).toBe('denied')
+  })
+
+  test('sessão regular própria conserva o menor prazo do refresh e recusa resultado tardio', async () => {
+    const f = await staffConversationFixture(),
+      request = { purpose: 'own_regular_session' as const, actor: f.actor },
+      until = new Date(now.getTime() + 250)
+    await current()
+      .db.update(refreshTokens)
+      .set({ expiresAt: until })
+      .where(eq(refreshTokens.familyId, f.actor.sessionId))
+    expect(
+      await new DrizzleOwnRegularSessionRepository(current().db, () => now).read(request),
+    ).toMatchObject({ state: 'resolved', validUntil: until.toISOString() })
+    let ticks = 0
+    const delayed = new DrizzleOwnRegularSessionRepository(
+      current().db,
+      () => new Date(now.getTime() + (++ticks >= 3 ? 250 : 0)),
+    )
+    expect(await rejectionOf(() => delayed.read(request))).toMatchObject({
+      code: 'OWN_REGULAR_SESSION_UNAVAILABLE',
+    })
+  })
+
+  test('sessão regular própria tem fonte HTTP privada sem licença ou identidade de navegador', async () => {
+    const f = await staffConversationFixture(),
+      secret = 'synthetic-regular-source-secret',
+      request = { purpose: 'own_regular_session' as const, actor: f.actor },
+      service = new ReadOwnRegularSessionService(
+        new DrizzleOwnRegularSessionRepository(current().db, () => now),
+      ),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const mapped = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = mapped.status
+          return mapped.body
+        })
+        .use(ownRegularSessionRoutes({ service, internalToken: secret })),
+      send = (headers: Record<string, string>, body: unknown = request) =>
+        app.handle(
+          new Request('http://local/auth/internal/own-regular-session', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body: JSON.stringify(body),
+          }),
+        )
+    const invalidHeaders: Record<string, string>[] = [
+      {},
+      { 'x-internal-token': 'wrong' },
+      { 'x-internal-token': secret, authorization: 'Bearer synthetic' },
+      { 'x-internal-token': secret, 'x-auth-user-id': f.actor.userId },
+    ]
+    for (const headers of invalidHeaders) expect((await send(headers)).status).toBe(401)
+    const response = await send({ 'x-internal-token': secret })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const body = await response.json()
+    expect(body).toMatchObject({ state: 'resolved', request, accountId: f.actor.userId })
+    for (const key of ['license', 'verifiedActor', 'profileId', 'refreshToken', 'email'])
+      expect(JSON.stringify(body)).not.toContain(key)
+    expect(
+      (await send({ 'x-internal-token': secret }, { ...request, purpose: 'learning_preview' }))
+        .status,
+    ).toBe(400)
+    expect(
+      (await send({ 'x-internal-token': secret }, { ...request, privileged: true })).status,
+    ).toBe(400)
+  })
+
   test('prévia da equipe atesta papel atual e SID próprio com propósito e aula explícitos', async () => {
     const f = await staffConversationFixture(),
       other = await staffConversationFixture(),
@@ -5211,13 +5534,13 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
             body: JSON.stringify(body),
           }),
         )
-    for (const headers of [
+    const invalidHeaders: Record<string, string>[] = [
       {},
       { 'x-internal-token': 'wrong' },
       { 'x-internal-token': secret, authorization: 'Bearer synthetic' },
       { 'x-internal-token': secret, 'x-auth-user-id': f.actor.userId },
-    ])
-      expect((await send(headers)).status).toBe(401)
+    ]
+    for (const headers of invalidHeaders) expect((await send(headers)).status).toBe(401)
     const response = await send({ 'x-internal-token': secret })
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
@@ -9287,6 +9610,157 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
     return { home, guest, opened, claims, service: learnerService() }
   }
+
+  function certificateRequest(f: Awaited<ReturnType<typeof learnerFixture>>) {
+    return {
+      purpose: 'learner_certificate_identity' as const,
+      actor: {
+        userId: f.guest.userId,
+        profileId: f.home.profileId,
+        sessionId: f.opened.claim.sessionId,
+      },
+    }
+  }
+
+  test('certificado nativo usa a sessão de B e preserva o criador A após remoção física', async () => {
+    const f = await learnerFixture(),
+      request = certificateRequest(f),
+      reader = new DrizzleLearnerCertificateIdentityRepository(current().db, () => now)
+    await current()
+      .db.update(profiles)
+      .set({
+        name: 'Nome privado confirmado',
+        publicNickname: 'Criadora Azul',
+        identityConfirmedAt: now,
+      })
+      .where(eq(profiles.id, f.home.profileId))
+    const aggregate = FamilyAccountAggregate.restore(f.home.family)
+    aggregate.losePrincipal(f.home.principalId, now)
+    const recovered = aggregate.toSnapshot()
+    // Fixture: a perda da conta financeira não muda a custódia nem a proveniência da criança.
+    await current().db.transaction(async (tx) => {
+      await tx
+        .update(familyAccounts)
+        .set({
+          state: recovered.state,
+          principalUserId: recovered.principalUserId,
+          version: recovered.version,
+          updatedAt: new Date(recovered.updatedAt),
+        })
+        .where(eq(familyAccounts.id, f.home.family.id))
+      await tx.delete(users).where(eq(users.id, f.home.principalId))
+    })
+    expect(
+      await current().db.select().from(users).where(eq(users.id, f.home.principalId)),
+    ).toHaveLength(0)
+    expect(await reader.read(request)).toMatchObject({
+      state: 'resolved',
+      request,
+      identity: {
+        kind: 'learner_profile',
+        profileId: f.home.profileId,
+        creatorAccountSnapshotId: f.home.principalId,
+      },
+      certificateIdentity: { fullName: 'Nome privado confirmado', confirmed: true },
+      validUntil: new Date(now.getTime() + 2000).toISOString(),
+    })
+    expect(
+      (await reader.read({ ...request, actor: { ...request.actor, userId: f.home.principalId } }))
+        .state,
+    ).toBe('denied')
+    expect(
+      (await reader.read({ ...request, actor: { ...request.actor, profileId: randomUUID() } }))
+        .state,
+    ).toBe('denied')
+    expect(
+      (
+        await reader.read({
+          ...request,
+          actor: { ...request.actor, sessionId: parentSessions.get(f.guest.userId)! },
+        })
+      ).state,
+    ).toBe('denied')
+  })
+
+  test('certificado nativo não confirma nome por licença e conserva a janela original até a devolução', async () => {
+    const f = await learnerFixture(),
+      request = certificateRequest(f),
+      reader = new DrizzleLearnerCertificateIdentityRepository(current().db, () => now)
+    expect(await reader.read(request)).toMatchObject({
+      state: 'resolved',
+      certificateIdentity: { confirmed: false },
+    })
+    await current()
+      .db.update(studyGrants)
+      .set({ expiresAt: new Date(now.getTime() + 500) })
+      .where(eq(studyGrants.id, f.opened.grant.id))
+    expect(await reader.read(request)).toMatchObject({
+      state: 'resolved',
+      validUntil: new Date(now.getTime() + 500).toISOString(),
+    })
+    let read = false
+    const db = observedDatabase((query) => {
+      if (query.includes('from "auth"."profile_creation_intents"')) read = true
+    })
+    const late = new DrizzleLearnerCertificateIdentityRepository(db, () =>
+      read ? new Date(now.getTime() + 501) : now,
+    )
+    expect(await rejectionOf(() => late.read(request))).toMatchObject({
+      code: 'STUDY_AUTHORITY_UNAVAILABLE',
+    })
+    expect(read).toBe(true)
+    await current()
+      .db.update(studyGrants)
+      .set({ revokedAt: now })
+      .where(eq(studyGrants.id, f.opened.grant.id))
+    expect((await reader.read(request)).state).toBe('denied')
+  })
+
+  test('certificado nativo só expõe nome privado na fonte interna com sessão de estudo atual', async () => {
+    const f = await learnerFixture(),
+      request = certificateRequest(f),
+      secret = 'synthetic-certificate-token',
+      service = new ReadLearnerCertificateIdentityService(
+        new DrizzleLearnerCertificateIdentityRepository(current().db, () => now),
+      ),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(learnerCertificateIdentityRoutes({ service, internalToken: secret })),
+      send = (headers: Record<string, string>) =>
+        app.handle(
+          new Request('http://local/auth/internal/learner-certificate-identity', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body: JSON.stringify(request),
+          }),
+        )
+    const invalidHeaders: Record<string, string>[] = [
+      {},
+      { 'x-internal-token': 'wrong' },
+      { 'x-internal-token': secret, authorization: 'Bearer synthetic' },
+      { 'x-internal-token': secret, 'x-auth-user-id': f.guest.userId },
+    ]
+    for (const headers of invalidHeaders) expect((await send(headers)).status).toBe(401)
+    const response = await send({ 'x-internal-token': secret })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const body = await response.json()
+    expect(body).toMatchObject({
+      state: 'resolved',
+      request,
+      certificateIdentity: { confirmed: false },
+    })
+    expect(body).not.toHaveProperty('verifiedActor')
+    expect(body).not.toHaveProperty('familyId')
+  })
 
   function learnerEdit(nickname = 'Criadora Azul') {
     return {

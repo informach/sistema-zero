@@ -15,7 +15,7 @@ test('qualificação preserva família histórica mesmo quando o responsável at
       resource: { kind: 'journey', audience: 'kids' },
       actions: ['start', 'continue', 'read', 'execute'],
       startsAt: f.row.grantedAt.toISOString(),
-      endsAt: f.row.expiresAt?.toISOString(),
+      endsAt: f.row.expiresAt?.toISOString() ?? null,
     },
   })
   // A classe Kids não vira direito ao jogo ou ferramenta livre.

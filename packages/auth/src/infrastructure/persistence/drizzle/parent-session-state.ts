@@ -1,7 +1,7 @@
 import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
-import { and, eq, gt, inArray, isNull, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, notExists, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import type { VerifiedParentSession } from '../../../domain/ports/family-repository.port'
@@ -12,7 +12,7 @@ import {
 } from '../../../domain/study-access/policy'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { refreshTokenFamilies, users } from './schema'
+import { refreshTokenFamilies, userDeletionReceipts, users } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -32,6 +32,12 @@ export async function readCurrentParentSession(
         eq(refreshTokenFamilies.id, sessionId),
         eq(refreshTokenFamilies.userId, userId),
         activeAccountPredicate(),
+        notExists(
+          db
+            .select({ id: userDeletionReceipts.userId })
+            .from(userDeletionReceipts)
+            .where(eq(userDeletionReceipts.userId, users.id)),
+        ),
         isNull(refreshTokenFamilies.revokedAt),
         isNull(refreshTokenFamilies.impersonatorUserId),
         isNull(refreshTokenFamilies.desktopContext),

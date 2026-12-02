@@ -343,7 +343,10 @@ export function workshopTicket(): Awaited<ReturnType<WorkshopQuotes['priced']>> 
  * Dublês rotulados das etapas ainda abertas: família de quem compra e escolha de perfis (P1-02),
  * biblioteca publicada (P1-10) e ingresso (P1-16). A prova integrada fica pendente delas.
  */
-export function pendingStageDoubles(familyId = randomUUID(), libraryId = randomUUID()) {
+export function pendingStageDoubles(
+  familyId: string = randomUUID(),
+  libraryId: string = randomUUID(),
+) {
   const familyProfiles = new Set<string>()
   const family: FamilyAuthority = {
     buyerFamily: async () => ({ familyId, assertCurrent() {} }),

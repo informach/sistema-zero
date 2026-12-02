@@ -6,6 +6,8 @@
   "private": true,
   "module": "src/index.ts",
   "exports": {
+    "./learning-identity/certificate": "./src/learning-identity/certificate-identity.ts",
+    "./account-session": "./src/account-session/index.ts",
     "./commerce": "./src/commerce/index.ts",
     "./commerce/family-order": "./src/commerce/family-order.ts",
     "./identity": "./src/identity/index.ts",

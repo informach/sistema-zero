@@ -40,7 +40,10 @@ import { ReadAdultRemovalPurposeService } from './application/internal/read-adul
 import { ReadAdultRemovalRecoveryService } from './application/internal/read-adult-removal-recovery.service'
 import { ReadConversationDeliveryLifecycleService } from './application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
+import { ReadLearnerCertificateIdentityService } from './application/internal/read-learner-certificate-identity.service'
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
+import { ReadOwnParentSessionService } from './application/internal/read-own-parent-session.service'
+import { ReadOwnRegularSessionService } from './application/internal/read-own-regular-session.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { ReadStaffAccessRightsAuthorityService } from './application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
@@ -125,10 +128,13 @@ import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistenc
 import { DrizzleHistoryIdentityInspectionRepository } from './infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
+import { DrizzleLearnerCertificateIdentityRepository } from './infrastructure/persistence/drizzle/learner-certificate-identity.repository'
 import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from './infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from './infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
+import { DrizzleOwnParentSessionRepository } from './infrastructure/persistence/drizzle/own-parent-session.repository'
+import { DrizzleOwnRegularSessionRepository } from './infrastructure/persistence/drizzle/own-regular-session.repository'
 import { DrizzleParentAgeDeclarationRepository } from './infrastructure/persistence/drizzle/parent-age-declaration.repository'
 import { DrizzleParentLearnerDirectoryRepository } from './infrastructure/persistence/drizzle/parent-learner-directory.repository'
 import { DrizzlePasswordResetTokenRepository } from './infrastructure/persistence/drizzle/password-reset-token.repository'
@@ -636,6 +642,15 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     staffAccessRightsAuthority: new ReadStaffAccessRightsAuthorityService(
       new DrizzleStaffAccessRightsAuthorityRepository(db, () => new Date()),
+    ),
+    learnerCertificateIdentity: new ReadLearnerCertificateIdentityService(
+      new DrizzleLearnerCertificateIdentityRepository(db, () => new Date()),
+    ),
+    ownParentSession: new ReadOwnParentSessionService(
+      new DrizzleOwnParentSessionRepository(db, () => new Date()),
+    ),
+    ownRegularSession: new ReadOwnRegularSessionService(
+      new DrizzleOwnRegularSessionRepository(db, () => new Date()),
     ),
     staffLearningPreview: new ReadStaffLearningPreviewService(
       new DrizzleStaffLearningPreviewRepository(db, () => new Date()),

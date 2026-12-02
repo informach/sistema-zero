@@ -36,7 +36,10 @@ import type { ReadAdultRemovalPreflightService } from '../../application/interna
 import type { ReadAdultRemovalPurposeService } from '../../application/internal/read-adult-removal-purpose.service'
 import type { ReadConversationDeliveryLifecycleService } from '../../application/internal/read-conversation-delivery-lifecycle.service'
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
+import type { ReadLearnerCertificateIdentityService } from '../../application/internal/read-learner-certificate-identity.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
+import type { ReadOwnParentSessionService } from '../../application/internal/read-own-parent-session.service'
+import type { ReadOwnRegularSessionService } from '../../application/internal/read-own-regular-session.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
@@ -95,8 +98,11 @@ import { historyIdentityInspectionRoutes } from './routes/history-identity-inspe
 import { impersonationRoutes } from './routes/impersonation.routes'
 import { institutionLinksRoutes } from './routes/institution-links.routes'
 import { internalRoutes } from './routes/internal.routes'
+import { learnerCertificateIdentityRoutes } from './routes/learner-certificate-identity.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
 import { learnerStorageRoutes } from './routes/learner-storage.routes'
+import { ownParentSessionRoutes } from './routes/own-parent-session.routes'
+import { ownRegularSessionRoutes } from './routes/own-regular-session.routes'
 import { parentAgeDeclarationRoutes } from './routes/parent-age-declaration.routes'
 import { parentConsentsRoutes } from './routes/parent-consents.routes'
 import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.routes'
@@ -119,6 +125,9 @@ export interface HttpDeps {
     terms: { current(): Promise<ProfileCreationTerms> }
   }
   learnerStorage?: ReadLearnerStorageService
+  learnerCertificateIdentity?: ReadLearnerCertificateIdentityService
+  ownParentSession?: ReadOwnParentSessionService
+  ownRegularSession?: ReadOwnRegularSessionService
   staffLearningPreview?: ReadStaffLearningPreviewService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
@@ -503,6 +512,30 @@ export function createServer(deps: HttpDeps) {
       deps.staffAccessRightsAuthority
         ? staffAccessRightsAuthorityRoutes({
             service: deps.staffAccessRightsAuthority,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.learnerCertificateIdentity
+        ? learnerCertificateIdentityRoutes({
+            service: deps.learnerCertificateIdentity,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.ownParentSession
+        ? ownParentSessionRoutes({
+            service: deps.ownParentSession,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.ownRegularSession
+        ? ownRegularSessionRoutes({
+            service: deps.ownRegularSession,
             internalToken: deps.env.AUTH_INTERNAL_TOKEN,
           })
         : new Elysia(),
