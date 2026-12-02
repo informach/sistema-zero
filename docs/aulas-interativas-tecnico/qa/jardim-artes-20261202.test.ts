@@ -48,7 +48,9 @@ describe('Jardim: continuidade da arte publicada em 02/12/2026', () => {
     expect(entries).toHaveLength(1)
     const a = entries[0]
     const hash = (path: string) =>
-      createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex')
+      createHash('sha256')
+        .update(readFileSync(resolve(root, path)))
+        .digest('hex')
     expect(hash(`art/edisvg/sources/${a.source}`)).toBe(a.sourceSha256)
     expect(hash(`art/edisvg/exports/${a.file}`)).toBe(a.sha256)
     expect(hash(`art/edisvg/exports/${a.poster.file}`)).toBe(a.poster.sha256)
