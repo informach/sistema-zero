@@ -1,5 +1,5 @@
-import { canViewParentArea } from '@/lib/parent-view-session'
 import { redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { listTeacherThreadsReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 import { isParentHelpContext } from '../parent-routes'

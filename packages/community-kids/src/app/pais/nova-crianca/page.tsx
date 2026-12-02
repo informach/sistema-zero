@@ -1,7 +1,7 @@
-import { canViewParentArea } from '@/lib/parent-view-session'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { redirect } from 'next/navigation'
 import { ProfilesNotIncluded, ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { canAddProfile, resolveProfileAllowance } from '@/lib/profile-allowance'
 import { getProfileAllowanceReadonly } from '@/server/members'
 import { listReadonly } from '@/server/profiles'

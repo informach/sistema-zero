@@ -1,5 +1,5 @@
-import { canViewParentArea } from '@/lib/parent-view-session'
 import { redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { getSession } from '@/server/session'
 import { ParentDoubtThread } from './parent-doubt-thread'
 

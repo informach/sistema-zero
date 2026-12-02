@@ -1,5 +1,5 @@
-import { canViewParentArea } from '@/lib/parent-view-session'
 import { notFound, redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { getMyCourse, listParentCatalog } from '@/server/members'
 import { loadParentSaleOffers } from '@/server/parent-course-offers'
 import { getSession } from '@/server/session'

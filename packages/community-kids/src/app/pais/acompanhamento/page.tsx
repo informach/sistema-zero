@@ -1,6 +1,6 @@
-import { canViewParentArea } from '@/lib/parent-view-session'
 import { redirect } from 'next/navigation'
 import { ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { listReadonly } from '@/server/profiles'
 import { getSession } from '@/server/session'
 import { childHref } from '../parent-routes'

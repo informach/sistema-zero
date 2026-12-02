@@ -5,10 +5,7 @@ type ParentViewContext = Pick<SessionUser, 'kids' | 'act' | 'activeProfile'>
 
 export function isParentSupportView(session: ParentViewContext | null | undefined): boolean {
   return Boolean(
-    session?.act &&
-      session.act.mode === 'readonly' &&
-      !session.kids &&
-      !session.activeProfile,
+    session?.act && session.act.mode === 'readonly' && !session.kids && !session.activeProfile,
   )
 }
 

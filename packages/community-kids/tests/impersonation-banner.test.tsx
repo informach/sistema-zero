@@ -37,7 +37,14 @@ describe('ImpersonationBanner', () => {
   })
 
   test('na área dos pais, a faixa identifica a leitura sem oferecer ativação de escrita', () => {
-    render(<ImpersonationBanner studentName="Responsável" actorName="Equipe" mode="readonly" allowWrite={false} />)
+    render(
+      <ImpersonationBanner
+        studentName="Responsável"
+        actorName="Equipe"
+        mode="readonly"
+        allowWrite={false}
+      />,
+    )
     expect(screen.getByText(/somente leitura/)).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Ativar edição' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Encerrar' })).toBeTruthy()

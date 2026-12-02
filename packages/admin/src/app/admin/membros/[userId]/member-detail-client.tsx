@@ -575,7 +575,8 @@ export function MemberDetailClient({
         <div className="flex flex-col gap-3">
           <p className="text-muted-foreground text-sm">
             Abre uma sessão de suporte em outra aba, já entrando como esta pessoa. Na{' '}
-            {COMMUNITY_NAMES.kids}, escolha a área dos pais ou o perfil de uma criança para conferir.
+            {COMMUNITY_NAMES.kids}, escolha a área dos pais ou o perfil de uma criança para
+            conferir.
           </p>
           <Field label="Comunidade" htmlFor="impersonate-platform">
             <Select

@@ -1,5 +1,5 @@
-import { canViewParentArea } from '@/lib/parent-view-session'
 import { redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { getSession } from '@/server/session'
 import { AccountClient } from './account-client'
 

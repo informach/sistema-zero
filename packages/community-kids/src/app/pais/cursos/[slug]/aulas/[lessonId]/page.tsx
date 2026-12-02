@@ -1,7 +1,7 @@
-import { canViewParentArea } from '@/lib/parent-view-session'
 import { notFound, redirect } from 'next/navigation'
 import { LessonPlayer } from '@/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client'
 import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import type { LessonOutlineView } from '@/lib/types'
 import { getLesson, getMyCourse } from '@/server/members'
 import { getSession } from '@/server/session'

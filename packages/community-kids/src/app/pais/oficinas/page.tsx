@@ -1,6 +1,6 @@
-import { canViewParentArea } from '@/lib/parent-view-session'
 import { LiveCatalog } from '@sistemazero/member-shell/components/live/live-catalog'
 import { redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { getSession } from '@/server/session'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle } from '../_components/parent-ui'
