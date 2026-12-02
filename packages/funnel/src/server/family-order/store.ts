@@ -908,6 +908,17 @@ export function createFamilyOrderStore(db: Database) {
               : undefined,
             or(
               eq(familyOrders.state, 'needs_review'),
+              sql`(${familyOrders.reviewReason} is null and ${familyOrders.snapshotInvalidAt} is null
+                and exists (select 1 from ${orderCycles} c
+                  inner join ${orderCharges} ch on ch.id=c.charge_id and ch.order_id=c.order_id
+                  inner join ${purchasedComponents} pc on pc.order_id=c.order_id
+                    and ch.component_ids @> jsonb_build_array(pc.component_id::text)
+                  where c.order_id=${familyOrders.id} and c.state='verified' and c.period is not null
+                    and c.created_at < ${before} and ch.kind='subscription'
+                    and pc.funding_kind='recurring' and pc.funding_state='funded' and pc.review_reason is null
+                    and not exists (select 1 from ${fulfillmentOperations} o
+                      where o.order_id=c.order_id and o.component_id=pc.component_id
+                        and o.cycle_payment_id=c.payment_id)))`,
               sql`exists (select 1 from ${orderFundings} f
               inner join ${purchasedComponents} c on c.order_id=f.order_id and c.component_id=f.component_id
               where f.order_id=${familyOrders.id} and f.source_kind='payment' and f.state='confirmed'

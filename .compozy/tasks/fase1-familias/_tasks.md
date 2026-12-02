@@ -1,5 +1,12 @@
 # Implementação da fase 1
 
+02/12: ciclo pago sem operação incremental agora fica visível por componente,
+sem retirar acesso ou inventar estorno; P1-05 SQL49/384 e contratos152/646,
+revisão limpa. Novo bloco aguarda publicação/gates. Seis de sete achados
+adicionais têm correção no código; leitura de pagamento perdido e045004 seguem
+abertas, assim como aceite integrado. Quatro tipos P1-09/58cf aprovados; não
+conclui a etapa. P1-02 segue externa.
+
 02/12, integração: três correções P1-05 publicadas17ae/9b68/5cf8; sete SQL
 aprovados no último bloco, CI geral/rollout pendentes. Quatro testes P1-09
 ajustados pela coordenação (20testes/247asserções), tipos corrigidos ainda por

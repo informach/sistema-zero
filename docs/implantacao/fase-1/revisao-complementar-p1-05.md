@@ -57,6 +57,16 @@ remotos e rollout do novo delta ainda pendentes. Demais achados continuam aberto
 
 ## Regras vinculantes e estado conferido
 
+Ciclos sem entrega incremental corrigidos no código02/12: registro verificado
+com componente recorrente financiado e sem operação própria aparece após5min,
+com paymentId/paidAt/período/componentIds e requires_review. Não se presume
+"já coberto" pela maior data final de outra operação; lacunas e entregas
+pendentes impedem essa conclusão. O DTO somente descreve o fato persistido.
+Não muda fulfilled, revisões dos componentes, vigência, licença, crédito ou
+estorno; a destinação financeira real é da P1-07. Sem ACK fictício, o caso
+continua visível. RED0/1→SQL49/384 e contratos152/646, sem falhas/skips;
+revisão independente sem achados. Novo SHA ainda precisa tipos/SQL/rollout.
+
 Retomada financeira também corrigida no código02/12: timer com filas separadas
 para entrega e crédito; runFinancialCycle seleciona até5 créditos, marca recência
 na transação SKIP LOCKED e chama Payments depois do commit. Erro não ocupa sempre
@@ -86,7 +96,7 @@ como aprovação das regras acima; não houve cobrança ou operação remota.
 | ErroHTTP genérico de crédito vira recusa financeira definitiva | Na base revisada, `gatewayCredits` usa o leitor genérico;409/404/400 podem encerrar pedido | Corrigido no código: somente422/CREDIT_RESERVATION_REFUSED durável e409/CREDIT_APPLICATION_CONFLICT; demais resultados permanecem incertos; recibos correlacionados. Código antigo não é prova |
 | Crédito retido continua na retomada automática | `holdCredit` não altera pending/reserved; `creditDue` volta a selecionar | Suspensão operacional durável, sem afirmar saldo aplicado/liberado, visível para revisão e fora da retomada automática |
 | Recuperação financeira lenta segura entregas já financiadas | Na base revisada, `runCycle` aguarda resumeOrders antes de entregar | Corrigido no código: filas independentes no timer, teto5 de crédito e reivindicação/recência SQL por rodada; próximo SHA aguarda qualificação remota |
-| Ciclo pago já coberto desaparece da decisão operacional | `planOperations` ignora endsAt<=coveredUntil e não registra destinação | Classificar e exibir ciclo sem entrega incremental, sem criar prazo ou devolução automática e sem invalidar componente que de fato recebeu parte |
+| Ciclo pago sem entrega incremental desaparece da decisão operacional | Na base revisada, `planOperations` ignora endsAt<=coveredUntil | Corrigido no código: alerta/DTO por ciclo e componente sem operação, sem presumir cobertura ou alterar outros direitos; destinação monetária real permanece P1-07 |
 | Primeiros100 alertas ocultam os seguintes | Na base revisada, `attention` limita100 sem cursor | Corrigido no código: paginação created_at/id com precisão SQL6, serviço/HTTP/consumidores e prova100+1; próximo SHA aguarda qualificação remota |
 
 ## Aproveitamento seletivo

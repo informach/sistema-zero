@@ -1,5 +1,20 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — ciclos pagos sem operação: observabilidade P1-05 corrigida.**
+Cycle-attention projeta paymentId/paidAt/período/componentes com
+requires_review/no_incremental_operation. Atenção inclui o fato após5min de
+registro, vinculado ao mesmo pedido/cobrança/componente. Não chama "já coberto"
+pela maior data final, não invalida entregas boas nem cria licença/estorno/ACK.
+Destinação financeira real fica para P1-07; o caso continua visível até então.
+SQL RED0/1→GREEN49/384; contratos152/646,201 testes sem falhas/skips. Revisão
+readonly sem achados. Sem DDL/P1-02; novo SHA requer tipos/SQL/CI/rollout.
+Das sete pendências adicionais P1-05, seis têm correção no código; falta leitura
+canônica de pagamentos cujo aviso se perdeu.045004 produtor também continua
+aberta. P1-05 ainda depende do aceite integrado e não está concluída.
+
+58cf45fb2 publicou os ajustes de teste P1-09. Tipos46848104833 aprovou os
+QUATRO grupos; não significa full review/aceite das bolsas ou implantação.
+
 **02/12 — P1-09: tipos de teste corrigidos e verificados localmente.**
 Os quatro testes assumidos abaixo foram ajustados sem casts novos ou suppressions;
 SQL Members/probe13/210, Kids3/22 e Admin4/15,20 testes sem falhas/skips. A espera

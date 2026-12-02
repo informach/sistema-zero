@@ -1632,6 +1632,16 @@
           "publishedCommit": "5cf8b062a34a39f674a63c74c6ed900b3c271d1f",
           "remoteQualification": "all_seven_SQL_services_passed_run46846390426; financial_identity_types_passed_run46846390339; learning_P1-09_test_types_failed_and_interfaces_running; full_CI_and_rollout_pending",
           "scope": "Two independent timer lanes, bounded5 credit attempts, SQL SKIP LOCKED selection and recency before RPC; parallel3+3 proof. Recency never financial proof; same Payments idempotency, unknown protection and review exclusion. No DDL, charge dispatch, family adapter change, sale activation or P1-05 completion."
+        },
+        {
+          "kind": "unplanned_verified_cycle_attention",
+          "plan": "docs/superpowers/plans/2026-12-02-ciclos-sem-entrega-p1-05.md",
+          "red": "SQL0pass/1fail: older verified paid cycle has no incremental operation and disappears",
+          "sql": { "passed": 49, "failed": 0, "assertions": 384 },
+          "contractAndLegacy": { "passed": 152, "failed": 0, "assertions": 646 },
+          "independentReview": "no_findings_readonly_no_execution",
+          "remoteQualification": "pending_new_commit_types_sql_and_rollout",
+          "scope": "Read-only fact projection by order/charge/cycle/component after5min, requires_review/no_incremental_operation. Does not claim whole coverage from maximum end date or alter fulfilled/components/grants/credit/refund. Financial disposition belongs to P1-07; visibility persists without invented ACK. No DDL, production, sale activation or P1-05 completion."
         }
       ],
       "limitations": [
@@ -1714,7 +1724,8 @@
             "assertions": 15
           },
           "independentReview": "no_findings_readonly_no_execution",
-          "remoteQualification": "pending_corrected_commit_types",
+          "publishedCommit": "58cf45fb295cad4046bfed725999ad27453a97e2",
+          "remoteQualification": "four_type_groups_passed_run46848104833; full_CI_browser_and_rollout_pending",
           "scope": "Test types corrected without new casts/suppressions, SQL assertions preserved, typed route keys and negative IDs preserved. Replaced arbitrary20ms wait with act in existing Kids fixture; no React warning in directed run. No product runtime/schema/API or P1-02 change. SQL Auth/staff producers remain labelled doubles here; full P1-09 acceptance not claimed."
         },
         {

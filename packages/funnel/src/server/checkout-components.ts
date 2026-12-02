@@ -11,6 +11,7 @@ import type { PurchasedOfferComponent } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 import { AttentionInputSchema, type AttentionPage } from './family-order/attention'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
+import { type UnplannedPaidCycle, unplannedPaidCycles } from './family-order/cycle-attention'
 import { creditDecision, creditRequiresReview } from './family-order/plan'
 import {
   type CatalogQuotes,
@@ -131,6 +132,7 @@ export type FamilyOrderAttention = FamilyOrderView &
   Readonly<{
     /** Financial observation and operational review stay separate. */
     credit: Readonly<{ state: OrderDetail['order']['creditState']; requiresReview: boolean }>
+    unplannedCycles: readonly UnplannedPaidCycle[]
     operations: readonly Readonly<{
       componentId: string
       generation: number
@@ -828,6 +830,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             state: detail.order.creditState,
             requiresReview: creditRequiresReview(detail.components),
           },
+          unplannedCycles: unplannedPaidCycles(detail),
           operations: detail.operations
             .filter((item) => item.state !== 'completed')
             .map((item) => ({

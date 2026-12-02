@@ -1,5 +1,15 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — P1-05: seis das sete pendências adicionais corrigidas no código.**
+Novo recorte sem DDL mostra ciclo pago/verificado sem operação incremental por
+componente, após5min. Somente diagnóstico requires_review; não presume
+cobertura por maxendsAt, não altera fulfilled, outros direitos, saldo ou refund.
+Destinação P1-07 permanece, sem ACK fictício. RED0/1→SQL49/384; contratos152/646,
+201 testes, revisão limpa. Novo SHA precisa tipos/SQL/CI/rollout. Restam leitor
+canônico de pagamento sem aviso,045004/período e aceite integrado P1-02/P1-03.
+P1-09 ajustes58cf45fb2 passaram quatro tipos46848104833; full review/aceite ainda
+pendentes. Não retomar P1-02: aguardar entrega da outra sessão.
+
 **02/12 — P1-05 publicada em três blocos; remediação de CI P1-09 pronta.**
 Crédito17ae7af32, paginação9b6883f26 e filas5cf8b062a publicados na staging.
 SQL46846390426 aprovou sete serviços; financeiro/identidade tipos46846390339

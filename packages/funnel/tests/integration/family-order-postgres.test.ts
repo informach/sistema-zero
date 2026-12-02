@@ -402,6 +402,11 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(view.components.map((item) => item.period)).toEqual([null, null])
       expect(view.components.every((item) => item.dependency === 'payments_period')).toBe(true)
       expect(ctx.members.commands).toHaveLength(0)
+      now = new Date('2026-12-01T12:20:00.000Z')
+      const waiting = (await ctx.service.attention()).orders.find(
+        (item) => item.orderId === order.orderId,
+      )
+      expect(waiting?.unplannedCycles).toEqual([])
       const original = verifiedPeriod('2026-12-01T12:00:00.000Z', '2027-01-01T12:00:00.000Z')
       await ctx.webhook(paymentEvents.periodConfirmed(paymentId, subscriptionId, PAID_AT, original))
       const confirmed = await ctx.status(order.orderId)
@@ -674,6 +679,58 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
     }, 60_000)
   })
+
+  test('ciclo confirmado sem entrega incremental permanece visível sem invalidar plano ou avulso', async () => {
+    const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY])
+    const order = await ctx.create()
+    const other = setup([ANNUAL_LIBRARY])
+    const otherOrder = await other.create()
+    const { subscriptionId } = ctx.payments.subscription()
+    const renewal = paymentEvents.renewalPaid(
+      randomUUID(),
+      subscriptionId,
+      '2027-01-01T12:03:00.000Z',
+      JANUARY,
+    )
+    now = new Date('2027-01-01T12:03:00.000Z')
+    expect(await ctx.webhook(renewal)).toBe(200)
+    expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(200)
+    const first = ctx.firstCycle()
+    now = new Date('2027-01-01T12:04:00.000Z')
+    expect(await ctx.webhook(first)).toBe(200)
+    expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    const before = await operationsOf(order.orderId)
+    const delivered = ctx.members.commands.length
+    expect(before).toHaveLength(2)
+    expect(await ctx.attention()).not.toContain(order.orderId)
+    now = new Date('2027-01-01T12:10:00.000Z')
+    expect(await ctx.attention()).toContain(order.orderId)
+    expect(await ctx.attention()).not.toContain(otherOrder.orderId)
+    const page = await ctx.service.attention()
+    const alert = page.orders.find((item) => item.orderId === order.orderId)
+    const plan = order.components.find(
+      (component) => component.description === MONTHLY_PLAN.description,
+    )
+    if (!plan) throw new Error('Plano ausente.')
+    expect(alert).toMatchObject({
+      state: 'fulfilled',
+      unplannedCycles: [
+        {
+          paymentId: ctx.payments.subscription().paymentId,
+          paidAt: PAID_AT,
+          period: FIRST_PERIOD,
+          componentIds: [plan.componentId],
+          status: 'requires_review',
+          reason: 'no_incremental_operation',
+        },
+      ],
+    })
+    expect(alert?.components.every((component) => component.reviewReason === null)).toBe(true)
+    expect(await ctx.webhook(first)).toBe(200)
+    expect(await operationsOf(order.orderId)).toEqual(before)
+    expect(ctx.members.commands).toHaveLength(delivered)
+    expect((await ctx.store.detail(order.orderId))?.cycles).toHaveLength(2)
+  }, 60000)
 
   test('atenção recusa paginação inválida na rota autenticada', async () => {
     const ctx = setup([ANNUAL_LIBRARY])
