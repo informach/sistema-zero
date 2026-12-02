@@ -11,6 +11,7 @@ import {
   UnauthorizedError,
 } from '@sistemazero/core/http'
 import { type Logger, serializeError } from '@sistemazero/core/logging'
+import { SCHOLARSHIP_ERROR_STATUS } from '@sistemazero/core/scholarships'
 import {
   CenarioArquivoAusenteError,
   CenarioArquivoSaindoError,
@@ -35,6 +36,7 @@ export type { ErrorEnvelope }
 
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
+  ...SCHOLARSHIP_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,
   CENARIOS_INDISPONIVEIS: 424,
