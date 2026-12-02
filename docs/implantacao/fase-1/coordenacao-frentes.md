@@ -959,6 +959,12 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
     arquivo entra nos passos SQL do Auth de `ci.yml` e `familias-escolas-sql.yml`, com
     `P102_TEST_DATABASE_URL` no servidor 15439 e `P102_TEST_REQUIRED=1`. Local: 1/18, dois
     controles negativos reprovando. Execução remota, staging e aceite seguem com a coordenação.
+  - **A1+A2 etapa 1, migration Members `0204` assumida (02/12).** O journal da `staging` termina em
+    `0203_medical_goliath` (P1-09). A `0204_naive_sphinx` cria só as quatro tabelas novas da classificação
+    qualificada dos fatos de aula antigos (`learning_history_plans`, `_items`, `_decisions`,
+    `_heads`), gerada por `db:generate`. Arquivos assumidos: Members `schema.ts` (tabelas no fim),
+    `server.ts` e `composition-root.ts` (uma montagem `learning-history.composition.ts`), Gateway
+    (entradas admin novas) e Admin (BFF e página novos). Nenhuma rota de aluno muda nesta etapa.
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

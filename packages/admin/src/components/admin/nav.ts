@@ -11,6 +11,7 @@ import {
   Gift,
   GraduationCap,
   Headset,
+  History,
   Inbox,
   Layers,
   LayoutDashboard,
@@ -202,6 +203,13 @@ export const NAV_GROUPS: NavGroup[] = [
         label: 'Responsabilidade inicial',
         href: '/admin/responsabilidade-inicial',
         icon: Contact,
+        roles: ['superadmin', 'admin'],
+      },
+      {
+        // P1-02: classificação dos fatos de aula antigos antes da troca para o registro novo.
+        label: 'Histórico de aprendizagem',
+        href: '/admin/historico-aprendizagem',
+        icon: History,
         roles: ['superadmin', 'admin'],
       },
       {

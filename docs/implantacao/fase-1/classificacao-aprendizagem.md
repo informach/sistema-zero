@@ -1,0 +1,183 @@
+# Classificação qualificada dos fatos de aula antigos (P1-02, A1+A2 etapa 1)
+
+Status em 02/12/2026: código, migration e provas locais entregues para a revisão da coordenação.
+**Nada foi executado na staging.** A P1-02 continua aberta. Esta etapa não muda nenhuma rota de
+aluno: o caminho nativo por sujeito continua sem consumidor público.
+
+## Por que existe
+
+O caminho nativo de aprendizagem (`learning-lesson-subject.ts`) responde 409
+`LEARNING_SUBJECT_CLASSIFICATION_REQUIRED` para toda aula com fato antigo e sem binding em
+`learning_lesson_subjects`. Ele confere 11 fontes. Converter os consumidores (etapa 2) antes de
+classificar esses fatos travaria, na staging, toda criança com progresso.
+
+Decisões da usuária:
+- classificar primeiro;
+- operar por uma página do Admin;
+- preencher `account_id` NULL na mesma decisão;
+- crianças só com um gate explícito.
+
+## Modelo (migration Members `0204_naive_sphinx`, gerada por `db:generate`)
+
+A unidade de decisão é o **sujeito físico**, o `user_id` das 11 fontes. Uma decisão cobre um
+conjunto revisado de aulas desse sujeito. O fluxo é coorte → conferência → decisão imutável →
+head global, o mesmo padrão revisado das conversas (`0191`/`0192`).
+
+| Tabela | Conteúdo |
+|---|---|
+| `learning_history_plans` | Coorte de 1..200 sujeitos sem binding, por UUID depois de `after`. Guarda o comando, o `request_hash`, o `source_hash` do plano e a prova do operador: conta, sessão e versão. O `id` é o nonce, e o replay só vale para o mesmo comando e ator. |
+| `learning_history_items` | `(plan_id, subject_id)` com o resumo por aula: contagem por fonte, provenance NULL e contas de proveniência. Também guarda o `source_hash` por aula, calculado no PostgreSQL (UTC, µs) sobre `to_jsonb` da linha, de modo que os payloads não saem do SQL. |
+| `learning_history_decisions` | Imutável. Guarda `state` (`classified` ou `needs_review`), `assignments` e o creator. Também guarda `identity_records` e `identity_hash` (Auth) e os efeitos por aula: hash antes e depois e contagem preenchida por fonte. Completam a linha `learner_gate`, `reason`, `replaces_id` e a prova e janela do operador. |
+| `learning_history_heads` | Uma decisão vigente por sujeito. O CAS é feito por `replaces`. |
+
+A leitura do plano e da decisão confere de novo a integridade (hashes, contagens e limites). Uma
+divergência vira conflito, nunca uma visão reparada.
+
+## Proposta (só leitura)
+
+A conferência (`GET …/plans/:id/preview`) consulta os fatos do Auth por
+`/auth/internal/learning-history-identities`: até 200 IDs, ator admin real e janela de 2 s. A
+consulta passa por `createHistoryIdentitySourceHttpGateway` e `captureHistoryIdentitySource`.
+
+| Fatos do Auth | Caso | Proposta |
+|---|---|---|
+| Só perfil ativo, criação e criador coerentes, sem `canonical_learner_profiles` ou `kids_journey_earned` divergentes | `learner_only` | `learner_profile`, com creator igual a `recordCreatorAccountId` |
+| Só conta ativa, sem `removalMarked` e sem cerca adulta | `adult_only` | `adult_account`, com creator igual ao sujeito |
+| Conta e perfil com o mesmo UUID (perfil-padrão legado) | `same_uuid` | `needs_review`. O curso atual aparece só como sugestão por aula. |
+| Arquivado, ausente, removal marcado, cerca adulta, criador divergente ou conflito canônico | `inactive`, `missing`, `removal_marked`, `adult_fenced`, `creator_divergent` ou `learner_conflict` | `needs_review` |
+
+Bloqueios por aula (a aula fica fora da proposta e é contada):
+- `already_bound`: a aula já tem binding;
+- `facts_changed`: o hash vivo é diferente do capturado;
+- `course_mismatch`: o kind não cabe no curso atual. Uma aula adulta não vai para a criança, e
+  vice-versa. Um curso apagado aceita os dois kinds;
+- `divergent_provenance`: há `account_id` não NULL diferente do creator.
+
+A conferência também informa quantas linhas NULL seriam preenchidas e `familiesGated`: o número de
+famílias que passam a ter criança canônica e ficam com a exclusão antiga bloqueada.
+
+## Aplicação
+
+O comando é por sujeito, até 50 por pedido, cada um com um nonce próprio. Uma inspeção Auth serve
+ao lote todo. Cada item leva:
+- `expectedPlanHash`, `expectedSourceHash` e `expectedIdentityHash`;
+- `replaces` e `reason` (20..2000);
+- `decision`;
+- `confirmLearnerHistory`, obrigatório quando há aula `learner_profile`. Sem ele a resposta é 409
+  `HISTORY_LEARNER_GATE_REQUIRED`. O campo enviado sem aula de criança também é recusado.
+
+A transação, em ordem:
+1. Faz a cerca das contas possíveis (ator, conta e criador) e trava o nonce.
+2. Relê o plano com a integridade conferida e compara os hashes esperados. Num replay, exige campos
+   idênticos e o mesmo ator. O replay não restaura um head substituído.
+3. Para criança, chama `lockCanonicalLearnerProfile`, que materializa o perfil canônico com a
+   origem histórica. Para adulto, toma `creation-quota` e confere a cerca adulta.
+4. Toma o advisory do sujeito, faz `FOR UPDATE` no item e o CAS do head por `replaces`.
+5. Toma `courses SHARE`, na mesma ordem dos writers nativos. Confere de novo, por aula, o hash vivo,
+   o curso e a proveniência.
+6. Insere os bindings e preenche só `account_id IS NULL` em `lesson_evidence` e
+   `studio_submissions`. Recalcula as contagens e o hash depois do efeito; ele precisa bater com o
+   capturado.
+7. Grava a decisão. Uma segunda leitura, num statement posterior, confere o hash de novo e faz o
+   upsert do head.
+
+Janela vencida, CAS falho, fonte alterada ou divergência desfazem tudo: bindings, preenchimentos,
+perfil canônico e decisão. Nenhum HTTP roda sob trava. Nada é apagado, e nenhum dado de aluno é
+copiado.
+
+Um lote continua depois de uma recusa de item (`refused` com código). Ele para em `not_attempted`
+quando a autoridade fica indisponível.
+
+## Exposição
+
+- **Members:** `learning-history-admin.routes.ts`, com prefixo `/members/admin/learning-history`:
+  - rotas: `GET /coverage`, `POST /plans`, `GET /plans/:planId`, `GET /plans/:planId/preview` e
+    `POST /decisions` (corpo até 1 MiB);
+  - guarda: token interno e `requireAdmin`. Exige `TEAM_ADMIN_ROLES`, usuário UUID e sessão regular
+    de equipe. Recusa impersonação, contexto Kids, perfil, desktop e `x-auth-account-id`. Todas as
+    respostas saem com `private, no-store`;
+  - DI em `learning-history.composition.ts`. Sem `AUTH_BASE_URL` ou `AUTH_INTERNAL_TOKEN`, as rotas
+    não montam. A autoridade staff `manage` e a fonte de identidades vêm dos produtores Auth já
+    implantados: `f1e2417e6`, CI `46866229637`, deploy-staging verde.
+- **Gateway:** `learning-history-routes.ts`, com os IDs `members-admin-learning-history-*`. Usa JWT,
+  `TEAM_ADMIN_ROLES`, conta ativa e limite por principal. As escritas têm `audit` e
+  `maxBodyBytes`: plans 4 KB, decisions 1 MiB, com timeout de 120 s nas decisões. A
+  `kids-access-policy` nega o caminho para responsável e aluno.
+- **Admin:** a página `/admin/historico-aprendizagem` (admin e superadmin; item "Histórico de
+  aprendizagem" no menu) e o BFF `src/server/learning-history.ts`, mais as rotas
+  `/api/learning-history/*`. A página tem:
+  - a cobertura;
+  - a captura, ou a abertura de uma captura pelo código;
+  - a tabela da proposta. Já vêm marcados só os sujeitos `classified` e ainda sem decisão;
+  - o motivo da decisão;
+  - um **passo próprio para as crianças**, com o número de crianças e de famílias bloqueadas e uma
+    caixa de confirmação;
+  - o envio em lotes de até 50 itens e 1.000.000 bytes, um lote por vez;
+  - o resultado por sujeito.
+
+## Limites conhecidos (para a revisão)
+
+- **Cobertura:** a contagem é uma varredura completa das 11 fontes, dentro da janela de 2 s da
+  autoridade. Em escala, ela pode responder 503 (`STAFF_AUTHORITY_UNAVAILABLE`). Nesse caso a
+  capture por coortes continua funcionando; o gate da etapa 2 precisa de uma contagem que caiba na
+  janela, ou de uma leitura operacional fora da rota.
+- **Writers antigos:** eles não tomam as travas do sujeito. A releitura do hash depois do efeito
+  desfaz a decisão quando um writer antigo grava no meio. Mesmo assim, um fato gravado **depois**
+  do commit, numa aula já vinculada, não muda de dono, e a etapa 2 precisa retirar esses writers.
+- **Mesmo UUID e casos de revisão:** quando o operador marca um sujeito `needs_review`, a página
+  registra uma decisão `needs_review`: motivo e head, sem binding nem preenchimento. Ela não monta
+  assignments por aula para o perfil-padrão com o mesmo UUID: escolher o kind por grupo de aulas
+  exige outra tela, ou um comando revisado direto na rota. Esse é o conjunto "revisões
+  justificadas" do roteiro abaixo.
+- A troca de kind de um binding existente é recusada (`already_bound`): um fato vinculado não muda
+  de dono.
+
+## Roteiro de staging (a coordenação executa)
+
+Pré-requisitos:
+- o SHA desta entrega implantado no Members, Gateway e Admin da staging, conferido no job de
+  deploy, nunca presumido pelo Git;
+- a `0204` aplicada pelo preDeploy (conferir `drizzle.__drizzle_migrations` e as quatro tabelas);
+- o Auth em `f1e2417e6` ou posterior.
+
+1. Entrar no Admin da staging com uma conta admin real, numa sessão regular sem suporte, e abrir
+   **Histórico de aprendizagem**. Anotar a cobertura inicial: sujeitos e aulas por fonte.
+2. Capturar a primeira coorte (por exemplo 50 pessoas, sem "Começar depois de"), com o motivo.
+   Guardar o código da captura.
+3. Conferir a proposta. Sujeitos `needs_review` e aulas bloqueadas ficam fora; anotar os casos.
+4. **Adultos primeiro:** desmarcar as crianças, escrever o motivo e registrar. Conferir os
+   resultados e confirmar que a cobertura caiu.
+5. **Crianças:** reabrir a captura pelo código e marcar só as crianças. No passo próprio, conferir
+   as crianças e famílias bloqueadas, confirmar e registrar.
+6. Repetir com "Começar depois de" (a página preenche com o `upperBound`) até a captura vir vazia.
+7. Critério para a etapa 2: a cobertura chega a zero, ou restam só sujeitos `needs_review` e aulas
+   bloqueadas, cada um com a justificativa registrada para regularização. Se a cobertura responder
+   503 por escala, registrar e decidir com a direção a leitura operacional equivalente.
+8. Controle ponta a ponta: para um sujeito classificado, o caminho nativo (quando composto na etapa
+   2) deixa de responder 409. Hoje isso é provado no SQL local.
+
+Parar e acionar esta frente quando houver: 409 `HISTORY_CLASSIFICATION_CONFLICT` repetido no mesmo
+sujeito sem nenhuma escrita concorrente, `LEARNING_HISTORY_SOURCE_UNAVAILABLE` persistente ou
+diferença entre a cobertura e as decisões.
+
+## Provas locais
+
+- **SQL** (`tests/db/learning-history-classification.test.ts`, PostgreSQL 16 com
+  `ACCESS_RIGHTS_TEST_REQUIRED=1`): **9/86**. Cobrem:
+  - limites e replay da coorte;
+  - os casos da proposta: mesmo UUID, arquivado, removal, criador divergente, `kids_journey`
+    incoerente e aula adulta para criança;
+  - o binding das 11 fontes, o preenchimento NULL com contagem e hash, e o divergente recusado;
+  - o gate das crianças, o CAS do head e a fonte alterada entre a conferência e a aplicação;
+  - a janela vencida com rollback integral e a troca de kind recusada;
+  - o controle ponta a ponta: o leitor nativo deixa de responder 409, e a purga antiga continua
+    recusando a criança canônica.
+- **Members HTTP e serviço:** rotas 5, serviço 6 e journal 3, num total de **14/103**.
+- **Gateway:** unidade **375/3819**, incluindo a configuração nova (2/48).
+- **Admin:** modelo, BFF, componente (processo isolado, 2/14) e menu, num total de **26/158**.
+- Typecheck de Core, Members, Gateway e Admin sem erros; Biome limpo nos pacotes tocados.
+
+Pendentes:
+- os runs remotos deste SHA;
+- a execução na staging (coordenação);
+- a etapa 2 (corte conjunto dos consumidores e retirada dos writers antigos).

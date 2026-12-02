@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
+
+/admin/historico-aprendizagem (admin|superadmin) e BFF src/server/learning-history.ts
+→ /api/learning-history/{coverage,plans,plans/[planId],plans/[planId]/preview,decisions},
+private no-store. Modelo puro em src/lib/learning-history.ts: seleção padrão só
+classified sem decisão; confirmLearnerHistory só nos sujeitos com aula de criança;
+replaces = currentDecisionId; lotes ≤50 itens e 1.000.000 bytes, enviados um por vez.
+Crianças exigem um passo próprio (crianças e famílias bloqueadas + caixa). Componente
+testado em processo isolado (tests/fixtures/learning-history-ui.tsx). Não aplica
+nada na staging por si; quem executa é a coordenação (classificacao-aprendizagem.md).
+
 ## Remoção adulta V2: confirmação não equivale à execução
 
 Preflight e acompanhamento usam Core/account-removal/admin; execução vem do

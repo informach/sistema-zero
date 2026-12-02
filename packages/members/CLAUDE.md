@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/members
 
+## A1+A2 etapa 1: classificação dos fatos de aula antigos (02/12/2026)
+
+0204_naive_sphinx (db:generate) cria só learning_history_plans/items/decisions/heads.
+Sujeito físico = user_id das 11 fontes; decisão imutável por sujeito, head com CAS
+replaces, nonce = id com replay só idêntico. Preview Auth learning-history-identities
+(≤200, janela2s) propõe learner_only/adult_only; same_uuid/inativo/removal/cerca/
+divergente = needs_review. Bloqueios por aula: already_bound, facts_changed,
+course_mismatch, divergent_provenance. Aplicação: cerca contas → nonce → plano →
+lockCanonicalLearnerProfile (gate confirmLearnerHistory, senão409
+HISTORY_LEARNER_GATE_REQUIRED) ou creation-quota+cerca adulta → advisory sujeito →
+item FOR UPDATE → head CAS → courses SHARE; binding + preenche só account_id NULL
+de lesson_evidence/studio_submissions, hash antes/depois e segunda leitura após a
+decisão. Writers antigos não tomam essas travas: a etapa 2 precisa retirá-los.
+Rotas /members/admin/learning-history (requireAdmin, sessão regular, sem perfil/
+suporte/desktop, no-store, decisions1MiB); DI learning-history.composition.ts só
+com Auth configurado. Coverage é varredura completa na janela2s: pode dar503 em
+escala. SQL9/86, HTTP+serviço+journal14/103. Nenhuma rota de aluno mudou; staging
+e etapa 2 com a coordenação. Guia docs/implantacao/fase-1/classificacao-aprendizagem.md.
+
 ## Members completo para o probe da P1-02 (02/12/2026, só teste)
 
 tests/support/serve-members-for-p102.ts sobe createApplication real (banco openAccessRightsDatabase

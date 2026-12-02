@@ -5312,6 +5312,149 @@ export const scholarshipNotifications = members.table(
   ],
 )
 
+/** P1-02 A1+A2: immutable cohort of legacy lesson facts without a subject binding. Not a decision. */
+export const learningHistoryPlans = members.table(
+  'learning_history_plans',
+  {
+    id: uuid('id').primaryKey(),
+    sourceVersion: varchar('source_version', { length: 40 }).notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    command: jsonb('command')
+      .$type<import('@sistemazero/core/learning-identity').CaptureLessonHistory>()
+      .notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    afterId: uuid('after_id'),
+    upperBound: uuid('upper_bound'),
+    itemCount: integer('item_count').notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('learning_history_plans_source_check', sql`${t.sourceVersion}='learning-lessons-v1'`),
+    check('learning_history_plans_actor_version_check', sql`${t.actorVersion}>=0`),
+    check('learning_history_plans_count_check', sql`${t.itemCount} between 0 and 200`),
+    check(
+      'learning_history_plans_bounds_check',
+      sql`(${t.itemCount}=0 and ${t.upperBound} is null) or (${t.itemCount}>0 and ${t.upperBound} is not null and (${t.afterId} is null or ${t.upperBound}>${t.afterId}))`,
+    ),
+    check(
+      'learning_history_plans_hash_check',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+  ],
+)
+
+export const learningHistoryItems = members.table(
+  'learning_history_items',
+  {
+    planId: uuid('plan_id')
+      .notNull()
+      .references(() => learningHistoryPlans.id, { onDelete: 'cascade' }),
+    subjectId: uuid('subject_id').notNull(),
+    lessonCount: integer('lesson_count').notNull(),
+    lessons: jsonb('lessons')
+      .$type<import('@sistemazero/core/learning-identity').LessonHistoryLesson[]>()
+      .notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.planId, t.subjectId] }),
+    check('learning_history_items_hash_check', sql`${t.sourceHash} ~ '^[a-f0-9]{64}$'`),
+    check(
+      'learning_history_items_lessons_check',
+      sql`${t.lessonCount}>0 and jsonb_typeof(${t.lessons})='array' and jsonb_array_length(${t.lessons})=${t.lessonCount}`,
+    ),
+  ],
+)
+
+/** Immutable reviewed decisions. The effect (bindings, NULL provenance fill) commits with the row. */
+export const learningHistoryDecisions = members.table(
+  'learning_history_decisions',
+  {
+    id: uuid('id').primaryKey(),
+    planId: uuid('plan_id').notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    planHash: varchar('plan_hash', { length: 64 }).notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    identityHash: varchar('identity_hash', { length: 64 }).notNull(),
+    identityRecords: jsonb('identity_records')
+      .$type<import('@sistemazero/core/learning-identity').HistoryIdentityInspection['records']>()
+      .notNull(),
+    state: text('state').$type<'classified' | 'needs_review'>().notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    adultLessonCount: integer('adult_lesson_count').notNull(),
+    learnerLessonCount: integer('learner_lesson_count').notNull(),
+    assignments: jsonb('assignments')
+      .$type<
+        import('@sistemazero/core/learning-identity').LessonHistoryDecisionView['assignments']
+      >()
+      .notNull(),
+    effects: jsonb('effects')
+      .$type<import('@sistemazero/core/learning-identity').LessonHistoryDecisionView['effects']>()
+      .notNull(),
+    learnerGate: boolean('learner_gate').notNull(),
+    reason: varchar('reason', { length: 2000 }).notNull(),
+    replacesId: uuid('replaces_id'),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionSnapshotId: uuid('actor_session_snapshot_id').notNull(),
+    actorVersion: integer('actor_version').notNull(),
+    actorRole: text('actor_role').notNull(),
+    authorityCheckedAt: timestamp('authority_checked_at', { withTimezone: true }).notNull(),
+    authorityValidUntil: timestamp('authority_valid_until', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'learning_history_decisions_item_fk',
+      columns: [t.planId, t.subjectId],
+      foreignColumns: [learningHistoryItems.planId, learningHistoryItems.subjectId],
+    }).onDelete('restrict'),
+    unique('learning_history_decisions_identity_uq').on(t.planId, t.subjectId, t.id),
+    index('learning_history_decisions_subject_idx').on(t.subjectId),
+    check(
+      'learning_history_decisions_state_check',
+      sql`(${t.state}='needs_review' and ${t.adultLessonCount}=0 and ${t.learnerLessonCount}=0 and ${t.creatorAccountSnapshotId} is null and not ${t.learnerGate} and ${t.assignments}='[]'::jsonb and ${t.effects}='[]'::jsonb) or (${t.state}='classified' and ${t.adultLessonCount}>=0 and ${t.learnerLessonCount}>=0 and ${t.adultLessonCount}+${t.learnerLessonCount} between 1 and 2000 and jsonb_typeof(${t.assignments})='array' and jsonb_array_length(${t.assignments}) between 1 and 2 and jsonb_array_length(${t.effects})=${t.adultLessonCount}+${t.learnerLessonCount} and ${t.learnerGate}=(${t.learnerLessonCount}>0) and (${t.learnerLessonCount}=0)=(${t.creatorAccountSnapshotId} is null))`,
+    ),
+    check(
+      'learning_history_decisions_hash_check',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.planHash} ~ '^[a-f0-9]{64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.identityHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'learning_history_decisions_evidence_check',
+      sql`jsonb_typeof(${t.identityRecords})='array' and jsonb_array_length(${t.identityRecords})=1`,
+    ),
+    check(
+      'learning_history_decisions_actor_check',
+      sql`${t.actorVersion}>=0 and ${t.actorRole} in ('admin','superadmin') and ${t.createdAt}>=${t.authorityCheckedAt} and ${t.createdAt}<${t.authorityValidUntil} and ${t.authorityValidUntil}<=${t.authorityCheckedAt}+interval '2 seconds'`,
+    ),
+    check('learning_history_decisions_reason_check', sql`char_length(${t.reason})>0`),
+  ],
+)
+
+/** One current decision per physical subject, across all captured cohorts. */
+export const learningHistoryHeads = members.table(
+  'learning_history_heads',
+  {
+    subjectId: uuid('subject_id').primaryKey(),
+    planId: uuid('plan_id').notNull(),
+    decisionId: uuid('decision_id').notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'learning_history_heads_decision_fk',
+      columns: [t.planId, t.subjectId, t.decisionId],
+      foreignColumns: [
+        learningHistoryDecisions.planId,
+        learningHistoryDecisions.subjectId,
+        learningHistoryDecisions.id,
+      ],
+    }).onDelete('restrict'),
+  ],
+)
+
 export const schema = {
   learningPreferences,
   learningLessonSubjects,
@@ -5441,6 +5584,10 @@ export const schema = {
   conversationHistoryItems,
   conversationHistoryClassifications,
   conversationHistoryClassificationHeads,
+  learningHistoryPlans,
+  learningHistoryItems,
+  learningHistoryDecisions,
+  learningHistoryHeads,
   conversationSourceOperations,
   conversationSourceControls,
   conversationHistoryBackups,

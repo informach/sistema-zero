@@ -58,6 +58,11 @@ import { type InternalRoutesDeps, internalRoutes } from './routes/internal.route
 import { kidsJourneyRoutes } from './routes/kids-journey.routes'
 import { kidsProfileAdmissionRoutes } from './routes/kids-profile-admission.routes'
 import { type LearningRoutesDeps, learningRoutes } from './routes/learning.routes'
+import {
+  LEARNING_HISTORY_DECISIONS_BODY_BYTES,
+  LEARNING_HISTORY_DECISIONS_PATH,
+  learningHistoryAdminRoutes,
+} from './routes/learning-history-admin.routes'
 import { type LessonSetsRoutesDeps, lessonSetsRoutes } from './routes/lesson-sets.routes'
 import { type LiveRoutesDeps, liveRoutes } from './routes/live.routes'
 import { type LiveCourseRoutesDeps, liveCourseRoutes } from './routes/live-course.routes'
@@ -97,6 +102,7 @@ export interface HttpDeps {
   commerceFulfillment?: Parameters<typeof commerceFulfillmentRoutes>[0]
   /** P1-09: bolsas próprias (equipe e área dos responsáveis). */
   scholarships?: Parameters<typeof scholarshipRoutes>[0]
+  learningHistory?: Parameters<typeof learningHistoryAdminRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
@@ -224,6 +230,8 @@ function bodyLimitForPath(pathname: string, env: Env): number {
     return Math.max(env.MAX_STUDIO_BODY_BYTES, env.MAX_REQUEST_BODY_BYTES)
   }
   if (/^\/members\/internal\/(?:adult\/)?pensa\//.test(pathname)) return 1024 * 1024
+  // Lote de até 50 decisões do histórico de aulas; o Admin divide lotes maiores (P1-02).
+  if (pathname === LEARNING_HISTORY_DECISIONS_PATH) return LEARNING_HISTORY_DECISIONS_BODY_BYTES
   // Uma definição fixada/restauração pode conter o documento inteiro, limitado a 8 MiB.
   if (
     /^\/members\/cenarios\/cenarios\/[^/]+\/lotes$/.test(pathname) ||
@@ -443,6 +451,7 @@ export function createServer(deps: HttpDeps) {
   )
   app.use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
+  app.use(deps.learningHistory ? learningHistoryAdminRoutes(deps.learningHistory) : new Elysia())
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())

@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
+
+learning-history-routes.ts: ids members-admin-learning-history-* (NÃO usar o prefixo
+members-learning-, reservado às rotas de aluno no config.test). JWT, TEAM_ADMIN_ROLES,
+conta ativa, rateLimit por principal; escritas com audit e maxBodyBytes (plans4KB,
+decisions1MiB) e timeout120s em decisions. kidsMayAccess nega responsável e aluno.
+
 ## Identidade da sessão regular de equipe
 
 `x-auth-regular-session-id` só vem do sid assinado de contexto regular sem

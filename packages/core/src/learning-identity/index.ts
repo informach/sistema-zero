@@ -5,6 +5,7 @@ import { IdentityUuidSchema } from '../identity'
 
 export * from './conversation-delivery-lifecycle'
 export * from './history-inspection'
+export * from './lesson-history'
 
 /** Storage subject, independent of the current authorizer, payer and custody. */
 export const LearningSubjectSchema = z

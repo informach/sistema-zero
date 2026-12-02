@@ -53,6 +53,7 @@ describe('nav — grupos e helpers de seção', () => {
       'Autorizações',
       'Verificação de idade',
       'Responsabilidade inicial',
+      'Histórico de aprendizagem',
       'Auditoria',
     ])
   })
@@ -138,6 +139,10 @@ describe('nav — grupos e helpers de seção', () => {
     expect(pathIsRoleRestricted('/admin/professor/entregas')).toBe(false)
     expect(canAccessSection('staff', '/admin/auditoria')).toBe(false)
     expect(canAccessSection('admin', '/admin/auditoria')).toBe(true)
+    expect(pathIsRoleRestricted('/admin/historico-aprendizagem')).toBe(true)
+    expect(canAccessSection('staff', '/admin/historico-aprendizagem')).toBe(false)
+    expect(canAccessSection('admin', '/admin/historico-aprendizagem')).toBe(true)
+    expect(pathIsPlatformScoped('/admin/historico-aprendizagem')).toBe(false)
     expect(canAccessSection('staff', '/admin/pagamentos/transacoes')).toBe(true)
     // Path fora da nav é liberado (o gate binário do layout cobre).
     expect(canAccessSection('staff', '/admin/qualquer-coisa')).toBe(true)

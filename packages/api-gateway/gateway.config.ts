@@ -19,6 +19,7 @@ import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-p
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
+import { learningHistoryGatewayRoutes } from './src/infrastructure/config/learning-history-routes'
 import {
   pintaCausalRoutes,
   pintaRecoveryHelpRoute,
@@ -1705,6 +1706,7 @@ const config: GatewayConfigInput = {
     ...familyOrderGatewayRoutes(membersInternalTransforms),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),
+    ...learningHistoryGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),
     ...guardianshipPolicyGatewayRoutes(authInternalTransforms),

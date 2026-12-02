@@ -105,6 +105,14 @@ precisam de regularização explícita; não há seed ou reparo automático no b
 Só depois da qualificação e da reconciliação do journal Members pode ocorrer a
 promoção produtiva. Recursos ativos e histórico dos clientes devem ser mantidos.
 
+Atualização de 02/12/2026: a classificação qualificada existe como etapa 1 do corte A1+A2:
+- coorte, conferência pelo Auth, decisão imutável por sujeito, head e preenchimento NULL
+  auditado (migration `0204`);
+- rotas admin, Gateway e a página do Admin "Histórico de aprendizagem".
+
+Guia e roteiro de staging: `classificacao-aprendizagem.md`. A execução na staging fica com a
+coordenação. A troca dos consumidores (etapa 2) só começa com a cobertura confirmada.
+
 Auth produtor realmente implantado, integração do consumidor, demais recursos,
 coorte/jobs/Hub, remoçãoV2 e UX dos responsáveis continuam na P1-02. Este bloco
 de persistência não conclui a etapa nem libera a oferta familiar.

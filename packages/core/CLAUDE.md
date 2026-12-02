@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/core
 
+## Histórico de aulas: comandos e visões (02/12/2026)
+
+learning-identity/lesson-history: LESSON_HISTORY_SOURCES (as 11 fontes),
+CaptureLessonHistorySchema (limit1..200, reason5..1000), ClassifyLessonHistory(Batch)
+Schema (≤50 itens, id/subjectId únicos, reason20..2000, confirmLearnerHistory) e as
+visões Plan/Preview/BatchResult/Coverage. Puro: proposta e efeitos ficam no Members.
+
 ## Projeção do acompanhamento parental (02/12/2026)
 
 family-identity/parent-dashboard é DTO mínimo de read_progress: jornada,
