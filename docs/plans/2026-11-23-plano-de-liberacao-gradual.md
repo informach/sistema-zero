@@ -423,14 +423,16 @@ Ainda sem merge/deploy de aplicação. A configuração está conciliada (plano 
 
 <!-- morada-release-checkpoint -->
 
-### Quarto, troféus e cenas — 01/12/2026
+### Quarto, troféus e cenas — atualização da promoção
 
-R2 concluído nos dois buckets:6.693 arquivos por bucket, dez novos enviados, catálogo idêntico e hashes verificados. Arte integrada à main de artes-3d; secrets temporários removidos.
+R2 concluído nos dois buckets: 6.693 arquivos por bucket, dez novos enviados, catálogo idêntico e hashes verificados. Arte integrada à main de artes-3d; secrets temporários removidos.
 
-Paridade de código concluída pelo PR311, merge30e620cb44a0235244012026ef2c50c57d13033f, preservando a frente concorrente. A candidata de produção edb66a8c8 é ancestral da staging. O checkout integrado é sistema-zero-staging-parity; o checkout principal e seus54 commits locais permanecem preservados.
+Quarto e Construir existentes publicados em63db485727 pelas ondas46753133796 e46755049086, com saúde e predecessores retirados. Jornada4 e10 casas/218 instâncias preservadas. O aceite Kids encontrou cache CORS entre aplicativos; a correção foi aprovada com R2 real e navegador em46764390386, mas ainda aguarda promoção.
 
-Quarto: PR310 integrado à main63db485727 e publicado pelas ondas46753133796 e46755049086 nos seis serviços, com saúde e retirada dos predecessores. Jornada4 e10 casas/218 instâncias preservadas;18 mapas de materiais vazios são a normalização já existente. Construir da Comunidade abriu a vitrine nova sem erro. O aceite Kids identificou reaproveitamento de cache CORS da Comunidade; a correção assina URLs por origem e revisa os endereços para descartar302antigos. Prova de navegador real46764390386 aprovada nos dois domínios e no retorno, com cache habilitado; secret temporário removido. Correção candidata integrada à staging pelo PR313. PR312 aguarda migração dos testes Kids que citavam cenas retiradas, novo CI integral e promoção canônica; qualificação remota46766961719 em curso. Não considerar o aceite Kids concluído apenas pelo deploy saudável.
+Limpeza candidata:29 cenas e3 quizzes sem uso retirados,50 comandos e6 conexões exclusivos removidos;52 cenas/67 previsões mantidas, incluindo as8 novas de Meu Jeito e suas24 previsões. Consulta readonly mais recente: zero referências aos32 IDs, cargas/metadados dos297/304 cursos preservados, nenhuma escrita. Nenhum curso publicado.
 
-Limpeza:84 manifestos analisados;29 cenas,3 quizzes,50 comandos e6 conexões exclusivas retirados na candidata, preservando8 cenas/24 previsões Meu Jeito e2 cenas com uso histórico real. Produção conserva63manifestos e atualiza só9referências;21novos ficam na staging. Quatro tipos e10.120 testes da retirada isolada aprovados; candidata conjunta com CORS também passou nos quatro tipos. Uma expectativa antiga da miniatura foi corrigida e repetida com19testes aprovados. Navegador/R2 real e CI integral finais ainda pendentes; nenhum deploy desta limpeza e nenhum curso publicado. Leituras readonly:297/304cursos, zero referências aos32IDs, metadados preservados, nenhuma escrita/truncagem. [Plano, provas e operações restantes](2026-12-01-quarto-cenas-staging.md).
+Kids qualificado em46768137826: tipos,1.723 testes e estilo. O CI46769361177 passou nos16 grupos especializados e nos testes web/serviços, mas encontrou uma expectativa antiga do Studio sobre Meu Jeito. A correção já existente na staging passou1.363 testes Blockly/41.417 asserções, tipos e estilo em46778584607.
+
+Autoria completa qualificada em46788204728:1.022 testes Docs,3.545 Core,1.369 Blockly, tipos Studio,51 manifestos sem avisos,305 clipes/63 aulas sem erros e estilo integral. Fontes/derivados novos sincronizados da staging, geração antiga e prévia Jardim retiradas. A retirada passou também1.232 testes na staging e foi integrada pelo PR315 em77c270ea9. Corpus produtivo63; nenhum curso publicado. Faltam CI oficial17/17, plano, promoção e aceite publicado da limpeza/CORS. Testes pesados somente no GitHub.
 
 <!-- /morada-release-checkpoint -->

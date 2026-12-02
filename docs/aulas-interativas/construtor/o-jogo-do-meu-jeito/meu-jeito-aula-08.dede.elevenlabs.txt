@@ -1,9 +1,13 @@
-[curious] E se eu mudar o projeto depois de publicar, o Mural muda junto?
+[curious] E se eu achar um erro depois de publicar?
 
 [long pause]
 
-[curious] E se alguma coisa não funcionar?
+[curious] E se eu mudar o jogo depois de publicar, o Mural muda junto?
 
 [long pause]
 
-[curious] E para mandar o jogo para alguém?
+[curious] Quem vai ler essa descrição?
+
+[long pause]
+
+[curious] Por que testar tudo de novo, se cada parte já funcionava?

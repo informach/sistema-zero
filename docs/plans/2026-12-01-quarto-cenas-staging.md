@@ -44,7 +44,7 @@ Prova inicial com o R2 real46760035873 aprovada: URLs distintas, GET200 e Allow-
 
 Fonte editorial analisada:84 manifestos atuais da staging984273ef. Retirar29 cenas nativas,3 quizzes e seus50 comandos exclusivos. Manter52 cenas (50 previstas+copy-vs-original e lives por uso real),67 previsões, as8 cenas novas do Meu Jeito e suas24 previsões.
 
-A candidata de produção conserva seus63 manifestos, atualizando somente8 do Meu Jeito e a aula2 do Jardim, que citavam cenas retiradas. Os21 manifestos novos e as demais alterações editoriais permanecem na staging; nenhum curso será importado/publicado por esta execução. O inventário completo84 continua sendo a base da decisão de preservar/remover.
+A candidata de produção conserva seus63 manifestos, atualizando8 do Meu Jeito e as duas aulas do Jardim, que citavam cenas retiradas. Os21 manifestos novos e as demais alterações editoriais permanecem na staging; nenhum curso será importado/publicado por esta execução. O inventário completo84 continua sendo a base da decisão de preservar/remover.
 
 Retirada de módulos, ações, catálogos e controles em C:/Users/tocha/projects/sistema-zero-cenas-limpeza. O leitor conserva os campos necessários dos estados já guardados, sem manter os recursos antigos na autoria. A rodada46749554644 aprovou os quatro consumidores em tipos,28 percursos de navegador,3.480 testes Core,3.005 Shell e2.512 Members. Admin teve1.115 testes aprovados e uma expectativa antiga: a opção selecionada é shield:45, não um campo numérico value=45. A correção confere diretamente o HTML real renderizado pelo componente. O relógio preciso do Farol permanece, pois tem consumidor ativo; o helper antigo sem função foi retirado.
 
@@ -72,3 +72,42 @@ CI canônico46764119675 bloqueado por fixtures de cenas retiradas nos testes Kid
 Qualificação46768137826 aprovada: tipos Kids, suíte completa1.723 testes/9.659 asserções e estilo integral. A rodada46766961719 tinha1.722 aprovados e uma contagem antiga de conexões: agora o teste exige exatamente13, contando duplicatas entre cenas, e continua verificando todos os controles abertos/fechados e seus motivos acessíveis. Fixtures genéricos de HUD, escolha de valor, slider, indicador de tempo e tamanho de toque usam cenas mantidas. Testes exclusivos das cenas retiradas e o módulo de testes inteiramente aposentado foram removidos. Sem aliases, reabertura dos IDs antigos ou exclusões de gates.
 
 O CI integral anterior46764119675 terminou com os14 demais grupos aprovados; typecheck-2 e E2E Kids falharam pelos fixtures retirados e o agregado ci foi barrado pelo gate de tipos. A nova candidata corrige esses fixtures e precisa passar uma rodada integral nova antes da promoção. A prova CORS de navegador46764390386 passou; o aceite publicado ainda será repetido após o deploy.
+
+
+### Candidata final e paridade confirmada
+
+PR312 atualizado para9abf2a3f7d7216172616a59ac6e46ff61aed5cf6, árvore323104bd1def09747946774310e678fb52591834. CI integral46769361177 em execução. Plano Railway46769361183 aprovado, zero mudanças e nenhum passo destrutivo.
+
+PR314 integrado à staging em611f1a1d75f00643e2a3804c2755f33b2d3e4e20, preservando a frente concorrente e5017b870. O código e os testes Kids da candidata já estão na staging antes da promoção. Migrations e manifestos dessa staging ficaram inalterados pela integração. A única diferença no conjunto de cenas é o fixture editorial existente:51 manifestos no escopo do teste produtivo e70 na staging; textos/asserções restantes são idênticos. Nenhuma publicação de cursos.
+
+
+### Última validação integral: ajuste de teste editorial
+
+CI46769361177 concluiu16 grupos especializados e o passo de testes web/serviços com sucesso. O grupo geral falhou em um único teste do Studio: toolboxRestrict ainda esperava zero objetivos do projeto no Meu Jeito antigo. Os oito manifestos novos contêm objetivos válidos; eles não serão revertidos. A staging25ddf8361 já tem a prova correta: quatro aulas de Estúdio com os blocos exigidos disponíveis na paleta e quatro aulas de Pinta sem objetivos de Estúdio. A correção está sendo qualificada no GitHub antes de uma nova rodada integral; não há promoção desta candidata vermelha.
+
+O preparo de mídia terminou após downloads lentos do mirror Ubuntu EC2: um pacote de13,6MB levou212s entre registros. O diagnóstico auxiliar46775502593 foi encerrado quando o CI principal avançou. Nenhum timeout/gate foi relaxado, e nenhum processo pesado rodou localmente.
+
+
+### Correção do teste do Studio qualificada
+
+Workflow46778584607 aprovado:1.363 testes Blockly em114 arquivos,41.417 asserções, tipagem e estilo do Studio. A correção existente na staging foi copiada byte a byte; os oito manifestos Meu Jeito usados pela prova são idênticos nos dois ramos. Commit96f5fc5d331c565892c08e39ff2ff070d85d78b0 altera somente toolboxRestrict.test.ts, sem mudança de runtime ou conteúdo. CI integral46779384119 e plano46779383942 iniciados na árvore4aa4916dfafff4a67dbd74a7e30ca84b59c6fae4.
+
+A staging25ddf8361 já contém todo o runtime da base9abf2a3f7 e o arquivo corrigido do Studio; também conserva as asserções extras e a limpeza de helpers da outra frente. A paridade será conferida pelo ancestral de runtime e pelo blob exato desse único teste adicional, sem adiantar um merge vazio durante a janela de CD concorrente. O merge de metadados/documentação pode acompanhar o encerramento após a janela. Nenhuma funcionalidade produtiva fica ausente da staging.
+
+
+### Estado atual: fontes e derivados sincronizados; qualificação pendente
+
+A prova dirigida46783709059 confirmou25 falhas de autoria: os manifestos novos ainda conviviam com o gerador e roteiros antigos. O CI46779384119 foi encerrado sem promoção após esse diagnóstico. A prova complementar46780058842 aprovou a suíte completa do Studio e parou nas convenções dos manifestos; o trecho SQL não chegou a executar.
+
+Sincronizados101 arquivos da staging6bc2e4312: fontes, roteiros, vozes e derivados dos dois cursos existentes Meu Jeito e Jardim, suas dependências de autoria e o teste editorial do Studio. Retirados os geradores/dados antigos substituídos. O corpus continua com63 manifestos,51 no escopo da QA: dez manifestos atualizados (oito Meu Jeito e as duas aulas do Jardim), sem incorporar os21 manifestos adicionais da staging. O validador conserva51 no inventário e a prova genérica não importa os cinco Poderes ainda ausentes de produção; as asserções aplicáveis foram preservadas. A regra Pinta permite confirmação posterior somente pela entrega atualizada do mesmo workspace na mesma aula.
+
+Qualificação abrangente46786756384 no GitHub: manifestos, falas, roteiros, toda a autoria, estilo integral, Core, Blockly e tipagem do Studio. Nenhuma importação/publicação de curso ou escrita em dados reais. Depois de aprovada: nova candidata e CI oficial integral, paridade de código, promoção canônica, preservação das casas e aceite real dos modelos no navegador com cache normal.
+
+
+### Autoria qualificada e integrada à staging
+
+Qualificação46788204728 aprovada integralmente:1.022 testes de autoria/136.167 asserções,3.545 testes Core/201.762 asserções,1.369 Blockly/41.505 asserções e tipagem do Studio;51 manifestos válidos, zero avisos,305 clipes em63 aulas, zero erros de roteiro, falas conferidas e estilo integral. Os188 arquivos incluem as dependências e recursos necessários à geração nova. Dois snapshots de projeto foram apenas formatados, com JSON idêntico à staging; nenhuma exclusão de formatação foi adicionada.
+
+A prévia independente do Jardim, seu quiz, arte gerada, exportação e comandos antigos foram retirados: oito arquivos e o teste exclusivo da prévia, preservando as verificações das duas missões atuais. Essa retirada passou na staging em46787666381:1.232 testes/311.790 asserções, manifestos, falas, roteiros e estilo. PR315 integrado em77c270ea931fbb7b57e5b4e8d7970e4accb50435; a integração local limpa está no worktree sistema-zero-staging-parity. Frentes concorrentes preservadas.
+
+Conferidas as188 fontes contra essa staging: apenas o inventário51/70, cinco cursos ausentes de produção na prova genérica e a formatação dos dois snapshots diferem. Os dados e o código funcional são os mesmos. Faltam o novo CI canônico17/17 e plano vazio, promoção em ondas pelo controlador, prova readonly das casas/uso e aceites publicados. Nenhum curso importado, editado ou publicado; nenhum teste pesado local.

@@ -3,7 +3,7 @@
   "base": "63db485727d292951e28558aabe705788960b3ce",
   "sourceManifests": 84,
   "productionManifests": 63,
-  "updatedManifests": 9,
+  "updatedManifests": 10,
   "removedScenes": 29,
   "removedQuizzes": 3,
   "retainedScenes": 52,
@@ -35,5 +35,19 @@
   "kidsTypes": "passed",
   "kidsTests": 1723,
   "kidsAssertions": 9659,
-  "kidsStyle": "passed"
+  "kidsStyle": "passed",
+  "authoring": {
+    "run": 46788204728,
+    "sourceStaging": "6bc2e4312121659f4adc4f5208e6e06167e56c27",
+    "files": 188,
+    "sourceTree": "54b343f4f5ad292f6f67a72ce994bdd196199226",
+    "checks": "Manifestos, falas, roteiros, autoria integral, estilo, Core, Blockly e tipos do Studio aprovados",
+    "retiredPreview": {
+      "files": 8,
+      "reason": "Standalone preview uses only the three retired Jardim prediction scenes; neither lesson has a quiz",
+      "retiredTest": "Only exclusive preview quiz test removed; both lesson mission/project checks preserved",
+      "artExportRemoved": true
+    },
+    "liveCourseWrites": 0
+  }
 }

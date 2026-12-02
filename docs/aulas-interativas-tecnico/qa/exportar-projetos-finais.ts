@@ -11,7 +11,6 @@ import {
 import { PASTA_CURSOS } from './caminhos'
 import { etapasDino, projetoDino } from './corre-dino-etapas'
 import { montarProjetoFarol } from './desafio-farol-projeto'
-import { etapasMeuJeito, projetoMeuJeito } from './meu-jeito-etapas'
 import { etapasNave, projetoNave } from './nave-contra-asteroides-etapas'
 
 function tiposDeBlocos(value: unknown, result = new Set<string>()): Set<string> {
@@ -43,11 +42,6 @@ function materiais() {
       curso: 'corre-dino',
       projeto: projetoDino(13),
       etapas: Object.values(etapasDino()),
-    },
-    {
-      curso: 'o-jogo-do-meu-jeito',
-      projeto: projetoMeuJeito(8),
-      etapas: Object.values(etapasMeuJeito()),
     },
   ]
 }

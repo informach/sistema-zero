@@ -1,79 +1,95 @@
-[engaging, energetic, conversational voice] Um desenho animado é feito de muitos desenhos, mostrados um depois do outro. De um desenho para o outro, quase tudo fica igual, e só um pedacinho muda.
+[upbeat, welcoming voice] Oi! A sua nave já está desenhada. Hoje ela ganha um fogo no motor que pulsa.
 
-[engaging, energetic, conversational voice] No Pinta, cada desenho da animação se chama quadro. A sua nave vai ter dois quadros: no quadro 1, o fogo do motor é pequeno, e no quadro 2, ele é maior. E dá para escolher quantos quadros passam por segundo.
+[engaging, energetic, conversational voice] No jogo pronto, o fogo embaixo da nave fica curto e comprido, sem parar.
 
-[engaging, energetic, conversational voice] Já viu aqueles livrinhos com um desenho em cada página? Quando você passa as páginas, o desenho muda de uma página para a outra. Cada página é um quadro.
+[engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[curious] E se as páginas passarem bem rápido?
+[interested, animated voice] Olha o fogo do motor aqui embaixo: ele cresce e diminui.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] Como um desenho parado consegue se mexer?
 
-[upbeat, encouraging voice] Agora você vai investigar quando o fogo da nave parece se mexer e quando ele fica parado. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Com dois desenhos quase iguais, trocando bem rápido. Você vai ver como.
 
-[long pause]
-
-[confident, clear, unhurried voice] Abra a sua nave no Pinta. Tá vendo? O motor ainda está sem fogo, porque as linhas de baixo estão vazias. Lembra da experiência da parte anterior? O fogo pulsou com um quadro de fogo pequeno e outro de fogo maior. Agora a gente vai desenhar o fogo pequeno.
-
-[engaging, energetic, conversational voice] No quadro 1, use o Lápis e uma cor quente para desenhar o fogo nas linhas livres embaixo da nave.
-
-[engaging, energetic, conversational voice] Faça uma chama pequena, porque no quadro 2 ela ainda vai crescer um pouco. Se quiser, coloque um centro mais claro.
-
-[engaging, energetic, conversational voice] Depois confira o seu fogo. A chama precisa encostar no motor, porque um fogo solto parece que não sai da nave. Ela também precisa caber na grade, e o corpo e a cabine precisam continuar como estavam.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[upbeat, encouraging voice] Agora é a sua vez: jogue a versão pronta e olhe o fogo do motor. Quando terminar, clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] No quadro 2, o fogo da sua nave vai ser só um pouco maior que o do quadro 1. Mas, enquanto você desenha o quadro 2, o quadro 1 não fica na tela.
+[engaging, energetic, conversational voice] Uma animação é uma sequência de desenhos que passam bem rápido, um depois do outro. Cada desenho é um quadro.
 
-[engaging, energetic, conversational voice] Sabe quando você quer desenhar uma coisa só um pouco maior que outra? Fica mais fácil quando as duas estão à vista.
+[engaging, energetic, conversational voice] Quando os quadros são quase iguais, com uma mudança pequena, o olho vê movimento. Se tudo muda, o desenho parece tremer.
 
-[engaging, energetic, conversational voice] O Pinta tem uma ferramenta para ajudar nisso: o Fantasma.
+[engaging, energetic, conversational voice] Sabe aqueles bloquinhos em que cada folha tem um desenho e, quando você passa as folhas rápido com o dedão, o boneco se mexe? Cada folha é um quadro.
 
-[curious] Dá para acertar o tamanho do fogo sem o Fantasma?
+[engaging, energetic, conversational voice] No seu jogo, a nave vai ter dois quadros: num, o fogo do motor é curto; no outro, mais comprido. Passando os dois, o motor pulsa.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] E se os dois quadros forem iguaizinhos?
 
-[upbeat, encouraging voice] Agora você vai investigar o que o Fantasma mostra e como ele ajuda a deixar o fogo 2 um pouco maior que o fogo 1, sem passar da borda. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
 
-[long pause]
-
-[engaging, energetic, conversational voice] Ligue a Prévia. Tá vendo? O fogo não pulsa, porque a animação tem um quadro só. Lembra da experiência da parte anterior? Vendo o fogo 1 clarinho por baixo, deu para deixar o fogo 2 só um pouco maior que ele. Agora a gente vai desenhar esse segundo fogo!
-
-[engaging, energetic, conversational voice] Os quadros da animação ficam numa faixa embaixo do desenho, chamada Spritesheet. Nessa faixa, selecione o quadro 1 e clique em Duplicar quadro. Agora a animação tem um quadro 2, igualzinho ao quadro 1.
-
-[engaging, energetic, conversational voice] Selecione o quadro 2 e ligue o Fantasma do quadro anterior. [confident, clear, unhurried voice] Repare: por enquanto, você não vê diferença, porque o quadro 2 é uma cópia igual e cobre o fantasma.
-
-[curious] Ainda está igual. Qual pedaço eu mudo?
-
-[engaging, energetic, conversational voice] Só a ponta do fogo muda. Com Selecionar e mover, cerque somente a ponta do fogo e mova essa ponta um quadradinho para baixo.
-
-[interested, animated voice] Olha só: no espaço que abriu, aparece clarinha a ponta do quadro 1, mostrando onde ela estava. Solte a seleção e preencha esse espaço com o Lápis.
-
-[engaging, energetic, conversational voice] Não selecione o corpo da nave, porque, se o corpo mudar de lugar, a nave pula na animação. E, se a chama encostar na borda, diminua a mudança até ela caber inteira.
-
-[engaging, energetic, conversational voice] Para conferir, troque entre o quadro 1 e o quadro 2: o corpo e a cabine ficam no mesmo lugar, e só o fogo cresce. Depois desligue o Fantasma para ver o desenho sem ele.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[upbeat, encouraging voice] Agora você vai investigar quadros iguais, quadros com uma mudança pequena e a velocidade da animação. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Agora dê um nome à sua animação. Na faixa Spritesheet, clique em Renomear animação, ao lado do nome atual da animação, que é parado.
+[engaging, energetic, conversational voice] O Pinta abre com a nave que você enviou na aula passada. Hoje ela ganha o fogo do motor, nas quatro linhas vazias embaixo dela.
 
-[engaging, energetic, conversational voice] Escreva voando e confirme. Esse nome é importante, porque é por ele que você vai escolher essa animação no Estúdio.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[engaging, energetic, conversational voice] Depois, em Velocidade, deixe 8 quadros por segundo e ligue a Prévia. [interested, animated voice] Olha só: o fogo pulsa, como na experiência dos quadros.
+[confident, clear, unhurried voice] Embaixo, na faixa Spritesheet, confira que o quadro 1 da animação voando está escolhido.
 
-[reassuring, encouraging voice] Se no seu desenho não ficou assim, confira: a nave fica no lugar, a chama não é cortada na borda e a animação voando tem dois quadros. Para achar o que mudou, pare a Prévia e compare os dois quadros.
+[confident, clear, unhurried voice] Clique no Lápis, escolha um laranja e desenhe um fogo curto embaixo do motor, com duas linhas de altura.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[confident, clear, unhurried voice] Com um amarelo, pinte o meio do fogo. O fogo fica mais quente no centro.
+
+[curious] O fogo pode usar as quatro linhas?
+
+[engaging, energetic, conversational voice] Neste quadro, não. O fogo curto usa duas linhas, e o comprido, do quadro 2, vai usar as quatro. É essa diferença que faz o motor pulsar.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Hora de enviar a sua nave animada! Antes, confira na sua nave: a nave tem quadros de 32 por 32, a animação voando tem dois quadros a 8 por segundo, e só o fogo muda, sempre inteiro dentro da grade. Se alguma coisa estiver diferente, volte à parte em que ela foi feita e ajuste. Depois espere aparecer Guardado na sua conta no Pinta, porque a galeria da aula só mostra o que já está guardado na sua conta.
+[engaging, energetic, conversational voice] Agora o quadro 2. Ele precisa ser quase igual ao quadro 1, só com o fogo mais comprido. O jeito mais fácil é duplicar o quadro 1.
 
-[engaging, energetic, conversational voice] Agora volte para a aba da aula e clique em Escolher no Pinta. Na janela Minhas criações do Pinta, selecione a sua nave. Se a sua criação não aparecer, confira se ela ficou guardada na sua conta e clique em Atualizar galeria.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[upbeat, encouraging voice] Se quiser, escreva uma mensagem no campo Recado. Depois clique em Enviar (1) e espere aparecer Recebido!
+[confident, clear, unhurried voice] Na faixa Spritesheet, clique no quadro 2, que está vazio, e em Apagar quadro.
 
-[engaging, energetic, conversational voice] Esse envio guarda uma cópia deste momento, e você continua criando no Pinta. Por último, clique em Concluir aula.
+[confident, clear, unhurried voice] Agora clique no quadro 1 e em Duplicar quadro. Aparece um quadro 2 igualzinho ao 1.
+
+[confident, clear, unhurried voice] Com o quadro 2 escolhido, clique em Fantasma do quadro anterior. O quadro 1 aparece clarinho por baixo.
+
+[confident, clear, unhurried voice] Com o Lápis, deixe o fogo do quadro 2 mais comprido, usando as quatro linhas. Não mexa no corpo da nave.
+
+[curious] E se eu mexer na nave inteira no quadro 2?
+
+[engaging, energetic, conversational voice] Aí a nave pula de um lado para o outro e parece tremer. Mude só o fogo.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Hora de ver o motor pulsar.
+
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
+
+[confident, clear, unhurried voice] Na Prévia, clique em Reproduzir. O Pinta passa o quadro 1 e o quadro 2, sem parar.
+
+[interested, animated voice] Repare: só o fogo muda, e por isso o motor pulsa e a nave fica parada.
+
+[confident, clear, unhurried voice] Se quiser mudar o ritmo, clique em Configurações da animação e mude a Velocidade. O desenho leva essa velocidade para o jogo.
+
+[curious] E quando a minha nave vai para o jogo?
+
+[engaging, energetic, conversational voice] Na Aula 6. Quando você envia o desenho, ele fica guardado com o nome minha-nave, e o jogo vai buscar lá.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[confident, clear, unhurried voice] Quando gostar, clique em Reduzir. Depois clique em Enviar meu desenho, aqui em cima do Pinta, e confirme em Enviar.
+
+[pleased, lively voice] Pronto, a sua nave tem um motor que pulsa!
+
+[engaging, energetic, conversational voice] Depois do envio, ainda tem algumas perguntas para você pensar nos quadros. Quando aparecer Desenho enviado!, clique em Próxima parte.

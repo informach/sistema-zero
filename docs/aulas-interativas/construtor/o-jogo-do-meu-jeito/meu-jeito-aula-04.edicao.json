@@ -8,34 +8,66 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-preenchimento-contorno",
-    "video-novo-asteroide",
-    "video-forma-pedra",
-    "video-curvas",
-    "video-crateras",
-    "video-entrega"
+    "video-v2-abertura",
+    "video-v2-experiencia",
+    "video-v2-forma",
+    "video-v2-curvas",
+    "video-v2-crateras"
   ],
   "intervencoes": [
     {
-      "id": "video-preenchimento-contorno-K1",
-      "clipe": "video-preenchimento-contorno",
+      "id": "video-v2-abertura-K1",
+      "clipe": "video-v2-abertura",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "Sabe um livro de colorir? Você pinta por dentro de cada desenho com uma cor e pode passar outra cor por cima da linha.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que sobra da pedra quando o",
-      "falaPrincipal": "E se uma das partes ficar em Sem cor, o que sobra?",
-      "falaPersonagem": "E se uma das partes ficar em Sem cor, o que sobra?",
+      "ancoraAntes": "no jogo e aperte Enter para começar a partida. Repare nas pedras que caem: a borda delas é lisinha, sem quadradinhos.",
+      "ancoraDepois": "Porque ela é feita de formas, e não de pixels. Nesta aula você vai entender a diferença. Agora é a sua vez: jogue a",
+      "falaPrincipal": "Por que a pedra não tem quadradinhos como a nave?",
+      "falaPersonagem": "Por que a pedra não tem quadradinhos como a nave?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-crateras-K1",
-      "clipe": "video-crateras",
+      "id": "video-v2-experiencia-K1",
+      "clipe": "video-v2-experiencia",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "Arraste dentro da pedra para criar uma cratera. Olha só: a cratera aparece por cima da pedra, onde você desenhou.",
-      "ancoraDepois": "Pode, sim. Os tamanhos são escolha sua. Para fazer outras, use Selecionar, clique na cratera e use Ctrl+C e Ctrl+V para",
-      "falaPrincipal": "Posso fazer uma cratera grande e outra pequena?",
-      "falaPersonagem": "Posso fazer uma cratera grande e outra pequena?",
+      "ancoraAntes": "pedra é desenhada num quadro de 64 por 64. No jogo, ela aparece com 48 por 48, e o vetor continua com a borda lisinha.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "E se o caminho ficar aberto, a pedra perde a cor de dentro?",
+      "falaPersonagem": "E se o caminho ficar aberto, a pedra perde a cor de dentro?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-v2-forma-K1",
+      "clipe": "video-v2-forma",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "para as chamas da próxima aula. Para fechar, clique de novo no ponto do começo. A forma fecha e ganha a cor de dentro.",
+      "ancoraDepois": "Aí a Caneta marca mais um ponto. Para fechar, o clique precisa cair em cima do ponto do começo. Se alguma coisa saiu",
+      "falaPrincipal": "E se eu clicar longe do começo?",
+      "falaPersonagem": "E se eu clicar longe do começo?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-v2-curvas-K1",
+      "clipe": "video-v2-curvas",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "todos. Uma pedra com algumas pontas fica mais natural. Para mudar a forma, arraste um ponto para fora ou para dentro.",
+      "ancoraDepois": "Arraste o ponto de volta, ou clique em Desfazer. No vetor, dá para ajustar quantas vezes quiser. Se o quadro ficar",
+      "falaPrincipal": "E se eu puxar demais?",
+      "falaPersonagem": "E se eu puxar demais?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-v2-crateras-K1",
+      "clipe": "video-v2-crateras",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "Assim, a cor nova não pinta a pedra. Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.",
+      "ancoraDepois": "Não precisa. Clique no Contorno e escolha Sem cor: a cratera fica só com a cor de dentro. Desenhe três crateras de",
+      "falaPrincipal": "E a cratera precisa de contorno?",
+      "falaPersonagem": "E a cratera precisa de contorno?",
       "tags": ["[curious]"]
     }
   ]

@@ -1,293 +1,241 @@
-# Roteiro de produção · Desenhe sua nave em pixel art
+# Roteiro de produção · A sua nave em pixel art
 
-**Produção:** a professora grava toda a fala principal. Na montagem kids, Dedé substitui somente os trechos da tabela, com a mesma frase e sem voz sobreposta. O master funciona sozinho no adulto. Notas e recados da página não são gravados. [Direção de voz e edição](../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md).
+A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para gerar a voz integral. Na montagem kids, Dedé substitui somente as frases das tabelas de substituição, com a voz do arquivo .dede.elevenlabs.txt e sem voz sobreposta; o adulto usa o master integral. O palco não desenha no Pinta: as partes do Pinta são gravadas à mão, com o Na tela em prosa (as deixas da fala e o que a mão faz); a abertura e a experiência seguem os verbos do palco. Gravação e publicação desta revisão ainda não confirmadas.
 
-## Seção 1. Aproxime duas formas de desenhar
+**Antes de gravar:** use um perfil de ensaio sem envio nesta aula. Não preencha Recado no envio. Mostre Desenho enviado! só quando esses estados aparecerem de verdade.
 
-### Clipe `video-bordas` · Aproxime duas formas de desenhar
+## Parte 1. A sua nave em pixel art
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+**Clipe:** `video-v2-abertura`
 
-**Clipe:** `video-bordas`
-
-**Na tela:** No "No Pinta, existem dois jeitos de desenhar", mostrar a experiência na aula, parada, com as duas pedras de longe. No "Imagina um desenho montado com pecinhas", mostrar o meme ilustrado (2 a 3 s) do Zappy montando uma pedra com pecinhas [na edição: meme das pecinhas]. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e mostrar as duas pedras paradas, de longe, sem aproximar: o que acontece com cada borda é a descoberta da criança. No "O Zappy vai te mostrando", mostrar o Zappy [apontar zappy]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte]. O meme é desenho nosso, com o Zappy ou os personagens do jogo, sem foto de pessoa real nem meme da internet; fica 2 a 3 segundos na tela, sem cobrir a experiência, e a narração explica sem depender dele. Não fazer os testes pela criança nem dizer o resultado antes do teste: a criança descobre na experiência, com o Zappy (convite à investigação, 02/11/2026). Não falar de blocos, áreas do Estúdio, regra nem código: a experiência trabalha só a ideia (01/11/2026).
+**Na tela:** No "Oi", a tela mostra o título A sua nave em pixel art sobre a cena inicial do jogo pronto [na edição: título A sua nave em pixel art]. No "Clique no jogo e aperte Enter", ampliar o jogo pronto [ampliar jogo], clicar no meio do jogo [tocar jogo] e apertar Enter [tecla Enter]. No "Repare na nave aqui embaixo: dá para ver os quadradinhos na borda dela.", apontar [apontar jogo 400 428]. No "E eu consigo desenhar uma nave com tão poucos quadradinhos?", manter a cena parada. No "Agora é a sua vez", voltar ao tamanho da aula [voltar à aula]. No "Quando terminar, clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não mostrar o Pinta: o desenho vem nas próximas partes.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] No Pinta, existem dois jeitos de desenhar: em pixel e em vetor. A sua nave vai ser em pixel, e a sua pedra, na aula 4, vai ser em vetor.
+[upbeat, welcoming voice] Oi! Hoje você vai desenhar a sua nave, quadradinho por quadradinho.
 
-[engaging, energetic, conversational voice] O desenho em pixel é feito de quadradinhos pintados, um do lado do outro. O desenho em vetor é feito de pontos ligados por linhas.
+[engaging, energetic, conversational voice] Este é o jogo pronto de novo: a nave dele foi desenhada no Pinta, numa grade de 32 por 32 quadradinhos.
 
-[engaging, energetic, conversational voice] Imagina um desenho montado com pecinhas quadradas de brinquedo. Ele é como o desenho em pixel: cada pecinha é um quadradinho.
+[engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[engaging, energetic, conversational voice] Pense numa pedra em pixel e numa pedra em vetor, com a mesma forma, vistas bem de perto, como numa lupa. Será que as bordas continuam parecidas? O que você acha? Isso você vai testar na experiência.
+[interested, animated voice] Repare na nave aqui embaixo: dá para ver os quadradinhos na borda dela.
 
-[upbeat, encouraging voice] Agora você vai investigar a borda de cada pedra, de perto e de longe. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-```
+[curious] E eu consigo desenhar uma nave com tão poucos quadradinhos?
 
+[engaging, energetic, conversational voice] Consegue, sim! Com o espelho e o balde de tinta, fica mais fácil do que parece.
 
-**Falas dentro da experiência:** `packages/core/src/learning/scene/guia-livre/pixel-vector.ts`, com a tela em `packages/member-shell/src/components/scene-livre/pixel-vector.tsx`. O Zappy acompanha o estado real e sugere o próximo teste; os controles ficam livres e as descobertas contam em qualquer ordem.
-
-**Recado na página (não gravar):** Sua vez! Investigue a borda de cada pedra, de perto e de longe. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-
-## Seção 2. Prepare a folha da nave
-
-### Clipe `video-nova-nave` · Prepare a folha da nave
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-nova-nave`
-
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista. No "Nesta parte, clique em Abrir meu Pinta", clicar no botão e mostrar o Pinta na outra aba. No "clique em Criar novo", abrir a escolha. No "escolha Pixel art", escolher Pixel art, Personagem e Médio, 32 por 32. No "escreva nave", escrever o nome. No "Depois clique em Começar a desenhar", clicar e mostrar a grade vazia. No "Repare: o desenho abre com uma grade quadrada", apontar a grade e as quatro linhas de baixo. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? De perto, a pedra de pixel mostrava os quadradinhos, um por um, porque ela é feita deles. A sua nave vai ser feita assim, quadradinho por quadradinho, em Pixel art. Agora a gente vai criar o desenho dela no Pinta.
-
-[engaging, energetic, conversational voice] Nesta parte, clique em Abrir meu Pinta. Em Meus desenhos, clique em Criar novo.
-
-[engaging, energetic, conversational voice] Em Como você quer desenhar?, escolha Pixel art. Em O que você quer criar?, escolha Personagem. Em Qual o tamanho?, escolha Médio, 32 por 32.
-
-[engaging, energetic, conversational voice] Em Qual o nome?, escreva nave. Depois clique em Começar a desenhar.
-
-[curious] E por que o nome tem que ser nave?
-
-[engaging, energetic, conversational voice] O nome precisa ser nave, porque é por esse nome que você vai encontrar o desenho quando ele for para o jogo. Se você já tem a nave deste curso, abra esse desenho e continue nele, em vez de criar outra igual.
-
-[confident, clear, unhurried voice] Repare: o desenho abre com uma grade quadrada. Deixe as quatro linhas de baixo da grade livres, porque elas vão ser o lugar do fogo do motor.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[upbeat, encouraging voice] Agora é a sua vez: jogue a versão pronta e olhe a nave de perto. Quando terminar, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-nova-nave-K1 | Dedé | 1 | Em Qual o tamanho?, escolha Médio, 32 por 32. Em Qual o nome?, escreva nave. Depois clique em Começar a desenhar. | E por que o nome tem que ser nave? | O nome precisa ser nave, porque é por esse nome que você vai encontrar o desenho quando ele for para o jogo. Se você já | [curious] |
+| video-v2-abertura-K1 | Dedé | 1 | no jogo e aperte Enter para começar a partida. Repare na nave aqui embaixo: dá para ver os quadradinhos na borda dela. | E eu consigo desenhar uma nave com tão poucos quadradinhos? | Consegue, sim! Com o espelho e o balde de tinta, fica mais fácil do que parece. Agora é a sua vez: jogue a versão | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Jogue a versão pronta e olhe de perto os quadradinhos da nave. Quando terminar, clique em Próxima parte.
 
-- `video-nova-nave-K1`: entrada — Mostrar o desenho nave recém-criado, com a grade vazia. Saída — Apontar o nome nave no alto do Pinta enquanto a professora explica.
+## Parte 2. A grade de pixels
 
+**Clipe:** `video-v2-experiencia`
 
-**Recado na página (não gravar):** Agora prepare o desenho da sua nave! Crie uma arte de personagem em Pixel art, tamanho Médio, chamada nave. Quando aparecer Guardado na sua conta, volte a esta aba e clique em Próxima parte.
-
-## Seção 3. Descubra o que o espelho repete
-
-### Clipe `video-espelho` · Descubra o que o espelho repete
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-espelho`
-
-**Na tela:** No "o Pinta tem o espelho", mostrar a experiência na aula, parada, com o papel em branco. No "Sabe quando você pinga tinta numa folha", mostrar o meme ilustrado (2 a 3 s) do Zappy abrindo a folha dobrada [na edição: meme da folha dobrada]. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e mostrar a nave parada, com o papel em branco, sem pintar nem ligar espelho: onde a tinta aparece é a descoberta da criança. No "O Zappy vai te mostrando", mostrar o Zappy [apontar zappy]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte]. O meme é desenho nosso, com o Zappy ou os personagens do jogo, sem foto de pessoa real nem meme da internet; fica 2 a 3 segundos na tela, sem cobrir a experiência, e a narração explica sem depender dele. Não fazer os testes pela criança nem dizer o resultado antes do teste: a criança descobre na experiência, com o Zappy (convite à investigação, 02/11/2026). Não falar de blocos, áreas do Estúdio, regra nem código: a experiência trabalha só a ideia (01/11/2026).
+**Na tela:** A experiência aparece no tamanho da aula, com a cena parada. Do "Sabe colorir com aquarela" até o "a tinta escorre para fora", a tela fica parada, e a edição troca esse trecho por um desenho nosso com o Zappy pintando com aquarela um desenho de contorno aberto, e a tinta escorrendo pelo buraquinho [na edição: o Zappy e a aquarela]. No "No seu jogo", a tela volta para a experiência. No "pense na sua resposta e diga em voz alta", manter a cena parada, sem apontar controles. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e deixar a cena parada, com a grade do espelho vazia, a forma do balde sem tinta e a nave no tamanho do desenho. No "O Zappy vai te mostrando", apontar o Zappy ao lado da fala dele [apontar zappy]. No "Quando terminar", voltar ao tamanho da aula [voltar à aula]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não falar de blocos nem de código. O vídeo explica a ideia e convida, sem mostrar os controles nem a ordem dos testes (molde do Cadê, 02/11/2026).
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] A sua nave vai ter dois lados iguais, como a maioria das naves. Para você não desenhar cada lado duas vezes, o Pinta tem o espelho.
+[engaging, energetic, conversational voice] A sua nave vai ser desenhada em pixel art. Pixel é cada quadradinho da grade, e o desenho é feito pintando um quadradinho de cada vez.
 
-[engaging, energetic, conversational voice] O espelho repete o seu traço do outro lado de uma linha do meio. O Pinta tem dois espelhos, cada um com a sua própria linha do meio, e tem o Balde de tinta, que pinta uma parte inteira de uma vez.
+[engaging, energetic, conversational voice] O Pinta tem ajudas para isso: o espelho repete do outro lado o que você desenha, e o balde de tinta pinta de uma vez uma área fechada.
 
-[engaging, energetic, conversational voice] Sabe quando você pinga tinta numa folha, dobra a folha no meio e abre? A mancha aparece dos dois lados da dobra. No espelho, a dobra é a linha do meio.
+[engaging, energetic, conversational voice] Sabe colorir com aquarela? Se a linha do desenho tiver um buraquinho, a tinta escorre para fora.
 
-[curious] E o Balde de tinta, o espelho copia também?
+[engaging, energetic, conversational voice] No seu jogo, a nave tem 32 quadradinhos de largura e 32 de altura. No jogo, ela aparece maior, e cada quadradinho vira um bloquinho.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] E se eu ampliar a minha nave, ela fica mais lisinha?
 
-[upbeat, encouraging voice] Agora você vai investigar onde a tinta aparece com os espelhos desligados, com cada espelho ligado e com o Balde de tinta. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
+
+[upbeat, encouraging voice] Agora você vai investigar o espelho, o balde de tinta e a nave ampliada. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-espelho-K1 | Dedé | 1 | folha, dobra a folha no meio e abre? A mancha aparece dos dois lados da dobra. No espelho, a dobra é a linha do meio. | E o Balde de tinta, o espelho copia também? | O que você acha? Isso você vai testar na experiência. Agora você vai investigar onde a tinta aparece com os espelhos | [curious] |
+| video-v2-experiencia-K1 | Dedé | 1 | a nave tem 32 quadradinhos de largura e 32 de altura. No jogo, ela aparece maior, e cada quadradinho vira um bloquinho. | E se eu ampliar a minha nave, ela fica mais lisinha? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Falas dentro da experiência:** exportadas em `zappy-etapas.json`. A orientação sugere comparações pelo estado observado; os controles permanecem livres.
 
-- `video-espelho-K1`: entrada — Manter o meme da folha dobrada e a experiência com o papel em branco. Saída — Seguir sem fazer o teste: a professora só convida a testar.
+**Recado na página (não gravar):** Sua vez! Investigue o espelho, o balde de tinta e a nave ampliada. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 
+## Parte 3. A borda da nave com o espelho
 
-**Falas dentro da experiência:** `packages/core/src/learning/scene/guia-livre/symmetry.ts`, com a tela em `packages/member-shell/src/components/scene-livre/symmetry.tsx`. O Zappy acompanha o estado real e sugere o próximo teste; os controles ficam livres e as descobertas contam em qualquer ordem.
+**Clipe:** `video-v2-contorno`
 
-**Recado na página (não gravar):** Sua vez! Investigue onde a tinta aparece com cada espelho e com o Balde. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-
-## Seção 4. Feche o contorno da nave
-
-### Clipe `video-contorno` · Feche o contorno da nave
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-contorno`
-
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista. No "Abra a sua nave no Pinta", mostrar a grade da nave. No "clique em Espelho lado a lado", ligar o espelho e mostrar a linha do meio. No "Escolha a Linha", desenhar metade da ponta, a lateral e uma asa em trechos pequenos. No "Olha só", apontar o outro lado aparecendo. No "Feche a base", fechar acima das quatro linhas livres. No "Depois aproxime a imagem", aproximar e procurar aberturas. No "No fim, clique de novo em Espelho lado a lado", desligar e mostrar a nave inteira. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com o bloco do Pinta da aula: a grade de 32 por 32, vazia. No "Este é o Pinta, aqui dentro da aula. A grade tem 32 quadradinhos de largura e 32 de altura, e cada quadradinho é um pixel da sua nave.", apontar a grade. No "Se aparecer a janela Dicas rápidas, leia as dicas e clique em Entendi!.", clicar em **Entendi!** nas Dicas rápidas. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Embaixo, na faixa Spritesheet, a animação voando tem dois quadros. Hoje você desenha só no quadro 1, que já vem escolhido. O quadro 2 fica para a próxima aula.", apontar a faixa **Spritesheet** e o quadro 1 escolhido. No "Na caixa de ferramentas, clique no Espelho lado a lado. Agora, o que você desenhar de um lado do meio aparece do outro.", clicar em **Espelho lado a lado** e mostrar a linha do meio da grade. No "Clique no Lápis e escolha uma cor escura no painel de cores. Ela vai ser a borda da nave.", clicar em **Lápis** e escolher um azul-escuro nas cores. No "Desenhe a borda de metade da nave, do bico, no alto, até a ponta da asa. O espelho desenha a outra metade.", desenhar com o Lápis a borda do bico até a asa esquerda, e o espelho completando a direita. No "Feche a borda embaixo da nave e deixe as quatro linhas de baixo da grade vazias. Elas são do fogo do motor.", fechar a borda embaixo, deixando as quatro linhas de baixo vazias. No "Clique na Borracha e apague só aquele quadradinho. Com o espelho ligado, a Borracha apaga dos dois lados.", clicar em **Borracha** e apagar um quadradinho, dos dois lados. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? Cada traço de um lado apareceu também do outro lado da linha do meio, como num espelho. Por isso, agora a gente vai desenhar só metade do contorno da sua nave.
+[engaging, energetic, conversational voice] Este é o Pinta, aqui dentro da aula. A grade tem 32 quadradinhos de largura e 32 de altura, e cada quadradinho é um pixel da sua nave.
 
-[confident, clear, unhurried voice] Abra a sua nave no Pinta. Escolha uma cor escura para o contorno e clique em Espelho lado a lado para ligar.
+[confident, clear, unhurried voice] Se aparecer a janela Dicas rápidas, leia as dicas e clique em Entendi!.
 
-[engaging, energetic, conversational voice] Escolha a Linha e arraste trechos pequenos para desenhar metade da ponta, a lateral e uma asa. [interested, animated voice] Olha só: o espelho desenha o outro lado sozinho. A largura e o formato são escolha sua.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[engaging, energetic, conversational voice] Feche a base da nave acima das quatro linhas livres do fogo.
+[engaging, energetic, conversational voice] Embaixo, na faixa Spritesheet, a animação voando tem dois quadros. Hoje você desenha só no quadro 1, que já vem escolhido. O quadro 2 fica para a próxima aula.
 
-[engaging, energetic, conversational voice] Depois aproxime a imagem e confira se não ficou nenhuma abertura entre os trechos, porque, por uma abertura, a tinta do Balde escapa para fora da nave. Se faltar um quadradinho, feche com o Lápis.
+[confident, clear, unhurried voice] Na caixa de ferramentas, clique no Espelho lado a lado. Agora, o que você desenhar de um lado do meio aparece do outro.
 
-[engaging, energetic, conversational voice] No fim, clique de novo em Espelho lado a lado para desligar e confira se a nave cabe na grade, com o espaço do motor livre.
+[confident, clear, unhurried voice] Clique no Lápis e escolha uma cor escura no painel de cores. Ela vai ser a borda da nave.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
-```
+[confident, clear, unhurried voice] Desenhe a borda de metade da nave, do bico, no alto, até a ponta da asa. O espelho desenha a outra metade.
 
+[confident, clear, unhurried voice] Feche a borda embaixo da nave e deixe as quatro linhas de baixo da grade vazias. Elas são do fogo do motor.
 
-**Recado na página (não gravar):** Agora desenhe o contorno da sua nave! Com o Espelho lado a lado ligado, faça um corpo com duas asas e deixe quatro linhas livres embaixo. Quando aparecer Guardado na sua conta, volte a esta aba e clique em Próxima parte.
+[curious] E se eu errar um quadradinho?
 
-## Seção 5. Pinte o corpo e a cabine
+[engaging, energetic, conversational voice] Clique na Borracha e apague só aquele quadradinho. Com o espelho ligado, a Borracha apaga dos dois lados.
 
-### Clipe `video-cores` · Pinte o corpo e a cabine
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-cores`
-
-**Na tela:** No "Agora pinte o corpo da sua nave", mostrar o contorno sem cor. No "pegue o Balde de tinta e clique dentro do contorno", escolher roxo e clicar dentro do corpo. No "Olha só", apontar a cor parando no contorno. No "clique dentro de cada uma também", pintar as asas separadas. No "desenhar uma cabine", desenhar a cabine com outra cor. No "afaste a imagem", afastar e mostrar a nave pequena. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora pinte o corpo da sua nave.
-
-[curious] Posso escolher outra cor, como roxo?
-
-[engaging, energetic, conversational voice] Pode ser roxa, sim. Escolha uma cor, pegue o Balde de tinta e clique dentro do contorno.
-
-[interested, animated voice] Olha só: a cor enche o corpo até a linha do contorno. Se ela escapar para fora, é porque ficou uma abertura. Clique em Desfazer, feche a abertura com o Lápis e tente de novo.
-
-[engaging, energetic, conversational voice] Se as asas ficaram separadas do corpo, clique dentro de cada uma também, porque o Balde enche só a parte fechada em que você clicou.
-
-[engaging, energetic, conversational voice] Depois escolha outra cor e use o Lápis ou a Linha para desenhar uma cabine dentro do corpo, deixando o espaço do motor vazio.
-
-[engaging, energetic, conversational voice] Para conferir, afaste a imagem e veja se você reconhece a nave pequena, porque no jogo ela aparece pequena.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-cores-K1 | Dedé | 1 | Agora pinte o corpo da sua nave. | Posso escolher outra cor, como roxo? | Pode ser roxa, sim. Escolha uma cor, pegue o Balde de tinta e clique dentro do contorno. Olha só: a cor enche o corpo | [curious] |
+| video-v2-contorno-K1 | Dedé | 1 | metade. Feche a borda embaixo da nave e deixe as quatro linhas de baixo da grade vazias. Elas são do fogo do motor. | E se eu errar um quadradinho? | Clique na Borracha e apague só aquele quadradinho. Com o espelho ligado, a Borracha apaga dos dois lados. Se alguma | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Ligue o Espelho lado a lado e, com o Lápis, desenhe a borda da nave, bem fechada, deixando as quatro linhas de baixo vazias. Quando gostar, clique em Reduzir e em Próxima parte.
 
-- `video-cores-K1`: entrada — Mostrar o contorno ainda sem cor e o espaço do motor livre. Saída — Usar roxo como escolha do exemplo e seguir com o Balde de tinta.
+## Parte 4. As cores da nave com o balde
 
+**Clipe:** `video-v2-cores`
 
-**Recado na página (não gravar):** Agora pinte o corpo e a cabine da sua nave! Preencha a nave com o Balde e desenhe uma cabine dentro do corpo. Quando aparecer Guardado na sua conta, volte a esta aba e clique em Próxima parte.
-
-## Seção 6. Mude o lado da luz
-
-### Clipe `video-luz` · Mude o lado da luz
-
-**Estimativa de gravação:** aproximadamente 1 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-luz`
-
-**Na tela:** No "Agora falta ela parecer redonda", mostrar a experiência na aula, parada, com a bola de um tom só. No "Imagina uma bola deixada no quintal", mostrar o meme ilustrado (2 a 3 s) do Zappy de óculos escuros ao lado da bola [na edição: meme da bola no sol]. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e mostrar a bola parada, com um tom só, sem ligar a sombra e a luz nem mudar o sol: o que acontece com a bola é a descoberta da criança. No "O Zappy vai te mostrando", mostrar o Zappy [apontar zappy]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte]. O meme é desenho nosso, com o Zappy ou os personagens do jogo, sem foto de pessoa real nem meme da internet; fica 2 a 3 segundos na tela, sem cobrir a experiência, e a narração explica sem depender dele. Não fazer os testes pela criança nem dizer o resultado antes do teste: a criança descobre na experiência, com o Zappy (convite à investigação, 02/11/2026). Não falar de blocos, áreas do Estúdio, regra nem código: a experiência trabalha só a ideia (01/11/2026).
+**Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com a borda da nave na grade, desenhada na parte anterior. No "Agora a cor de dentro. O Balde de tinta pinta de uma vez todos os quadradinhos que se encostam e têm a mesma cor.", apontar a nave com a borda. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Clique no Balde de tinta e escolha a cor do corpo da nave no painel de cores.", clicar em **Balde de tinta** e escolher um azul-claro. No "Clique dentro da nave. O corpo inteiro fica pintado de uma vez.", clicar dentro da nave com o balde e mostrar o corpo pintado. No "Agora a janela. Clique no Retângulo, escolha um ciano e desenhe um retângulo pequeno no meio do corpo.", clicar em **Retângulo**, escolher um ciano e desenhar a janela no meio do corpo. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] A sua nave já tem cor. Agora falta ela parecer redonda, como uma coisa de verdade, e não chapada como um adesivo.
+[engaging, energetic, conversational voice] Agora a cor de dentro. O Balde de tinta pinta de uma vez todos os quadradinhos que se encostam e têm a mesma cor.
 
-[engaging, energetic, conversational voice] Para isso, quem desenha usa luz e sombra: um tom mais claro e um tom mais escuro da mesma cor.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[engaging, energetic, conversational voice] Imagina uma bola deixada no quintal num dia de sol. Um lado dela fica virado para o sol, e o outro fica do lado contrário.
+[confident, clear, unhurried voice] Clique no Balde de tinta e escolha a cor do corpo da nave no painel de cores.
 
-[curious] E se o sol mudar de lado?
+[confident, clear, unhurried voice] Clique dentro da nave. O corpo inteiro fica pintado de uma vez.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] E se a tinta escapar para fora da nave?
 
-[upbeat, encouraging voice] Agora você vai investigar o que a sombra, a luz e o lado do sol fazem com a forma da bola. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Então a borda tem um buraco. Clique em Desfazer, feche o buraco com o Lápis e use o Balde de tinta de novo.
+
+[confident, clear, unhurried voice] Agora a janela. Clique no Retângulo, escolha um ciano e desenhe um retângulo pequeno no meio do corpo.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-luz-K1 | Dedé | 1 | uma bola deixada no quintal num dia de sol. Um lado dela fica virado para o sol, e o outro fica do lado contrário. | E se o sol mudar de lado? | O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que a sombra, a luz e o lado do sol | [curious] |
+| video-v2-cores-K1 | Dedé | 1 | e escolha a cor do corpo da nave no painel de cores. Clique dentro da nave. O corpo inteiro fica pintado de uma vez. | E se a tinta escapar para fora da nave? | Então a borda tem um buraco. Clique em Desfazer, feche o buraco com o Lápis e use o Balde de tinta de novo. Agora a | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Pinte o corpo da nave com o Balde de tinta e desenhe a janela com o Retângulo, de outra cor. Quando gostar, clique em Reduzir e em Próxima parte.
 
-- `video-luz-K1`: entrada — Manter o meme da bola no quintal e a bola da experiência com um tom só. Saída — Seguir sem fazer o teste: a professora pergunta e convida a testar.
+## Parte 5. Um toque de luz
 
+**Clipe:** `video-v2-luz`
 
-**Falas dentro da experiência:** `packages/core/src/learning/scene/guia-livre/shading.ts`, com a tela em `packages/member-shell/src/components/scene-livre/shading.tsx`. O Zappy acompanha o estado real e sugere o próximo teste; os controles ficam livres e as descobertas contam em qualquer ordem.
-
-**Recado na página (não gravar):** Sua vez! Investigue o que a sombra, a luz e o lado do sol fazem com a bola. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-
-## Seção 7. Escolha um lado para a luz
-
-### Clipe `video-volume` · Escolha um lado para a luz
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-volume`
-
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista: primeiro o teste, com o resultado que o Tá vendo? cita à vista, e depois a lembrança da experiência. No "Olhe a sua nave no Pinta", mostrar a nave pintada com um tom em cada parte. No "Primeiro, decida de qual lado vem a luz", apontar o lado escolhido. No "Escolha um tom mais claro", pintar a faixa clara com o Lápis. No "Depois escolha um tom mais escuro", pintar a faixa escura do outro lado. No "Olha só", afastar e mostrar a nave arredondada. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com a nave pintada, com a janela no meio. No "Um toque de luz deixa a nave com volume. A luz é uma cor mais clara do mesmo tom.", apontar o corpo da nave. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Clique no Conta-gotas e clique no corpo da nave. Ele pega a cor que já está no desenho.", clicar em **Conta-gotas** e no corpo da nave. No "No painel de cores, escolha um tom mais claro dessa cor. Com o Lápis, pinte uma faixa de luz no alto de cada asa.", escolher um tom mais claro e pintar com o Lápis uma faixa no alto das asas. No "Se quiser, use a Linha para um risco reto de luz no corpo: clique no começo, segure, arraste e solte no fim.", clicar em **Linha** e fazer um risco reto no corpo. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Olhe a sua nave no Pinta. Tá vendo? Ela parece chapada, porque cada parte tem um tom só. Lembra da experiência da parte anterior? Com um lado claro e outro escuro, a bola pareceu redonda. Agora a gente vai fazer isso na sua nave!
+[engaging, energetic, conversational voice] Um toque de luz deixa a nave com volume. A luz é uma cor mais clara do mesmo tom.
 
-[engaging, energetic, conversational voice] Primeiro, decida de qual lado vem a luz.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[engaging, energetic, conversational voice] Escolha um tom mais claro da cor do corpo e pinte com o Lápis uma faixa pequena desse lado.
+[confident, clear, unhurried voice] Clique no Conta-gotas e clique no corpo da nave. Ele pega a cor que já está no desenho.
 
-[engaging, energetic, conversational voice] Depois escolha um tom mais escuro e pinte uma faixa do lado oposto. Se quiser, faça o mesmo na cabine. As cores são suas: use a sua paleta, mesmo que ela seja bem diferente do exemplo.
+[confident, clear, unhurried voice] No painel de cores, escolha um tom mais claro dessa cor. Com o Lápis, pinte uma faixa de luz no alto de cada asa.
 
-[interested, animated voice] Olha só: com o claro de um lado e o escuro do outro, a sua nave começa a parecer redonda. [reassuring, encouraging voice] Se no seu desenho não ficou assim, confira: os tons aparecem de perto e de longe, o contorno continua fechado e a luz vem do mesmo lado no corpo e na cabine.
+[confident, clear, unhurried voice] Se quiser, use a Linha para um risco reto de luz no corpo: clique no começo, segure, arraste e solte no fim.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[curious] E a luz precisa ficar dos dois lados?
+
+[engaging, energetic, conversational voice] Com o espelho ligado, ela aparece dos dois lados, e a nave fica parelha. Se quiser a luz de um lado só, desligue o Espelho lado a lado antes.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
 ```
 
+**Substituições na edição kids:**
 
-**Recado na página (não gravar):** Agora dê luz e sombra à sua nave! Escolha um lado para a luz e pinte um tom claro desse lado e um escuro do outro. Quando aparecer Guardado na sua conta, volte a esta aba e clique em Próxima parte.
+| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| video-v2-luz-K1 | Dedé | 1 | cada asa. Se quiser, use a Linha para um risco reto de luz no corpo: clique no começo, segure, arraste e solte no fim. | E a luz precisa ficar dos dois lados? | Com o espelho ligado, ela aparece dos dois lados, e a nave fica parelha. Se quiser a luz de um lado só, desligue o | [curious] |
 
-## Seção 8. Envie o desenho da nave
+No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-### Clipe `video-entrega` · Envie o desenho da nave
+**Recado na página (não gravar):** Sua vez! Pegue a cor da nave com o Conta-gotas, escolha um tom mais claro e pinte a luz com o Lápis ou a Linha. Quando gostar, clique em Reduzir e em Próxima parte.
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+## Parte 6. Confira e envie a nave
 
-**Clipe:** `video-entrega`
+**Clipe:** `video-v2-envio`
 
-**Na tela:** No "confira na sua nave", mostrar a arte nave com 32 por 32. No "espere aparecer Guardado na sua conta", mostrar o aviso no Pinta. No "clique em Escolher no Pinta", voltar à aba da aula e abrir a galeria. No "selecione a sua nave", marcar a nave. No "Depois clique em Enviar (1)", clicar e mostrar Recebido!. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "Por último, clique em Concluir aula", clicar em **Concluir aula**.
+**Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com a nave pronta na grade. No "Antes de enviar, confira as quatro linhas de baixo da grade. Elas precisam estar vazias, para o fogo do motor da próxima aula.", apontar as quatro linhas de baixo da grade. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Conte as linhas de baixo. Se a nave encostou nelas, clique em Selecionar e mover, marque a nave inteira e arraste um pouco para cima.", clicar em **Selecionar e mover**, marcar a nave inteira e arrastar para cima. No "Clique fora da nave para soltar a seleção no lugar.", clicar fora da seleção. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "clique em Enviar meu desenho", clicar em **Enviar meu desenho** e, no "confirme em Enviar", em **Enviar**. No "Pronto, a sua nave em pixel art está desenhada!", mostrar a mensagem **Desenho enviado!**. No "Quando aparecer Desenho enviado!, clique em Próxima parte", clicar em **Próxima parte**. Não preencher o recado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Hora de enviar a sua nave! Antes, confira na sua nave: a arte se chama nave, tem 32 por 32, corpo e cabine legíveis, espaço livre embaixo e a luz vindo de um lado só. Se alguma coisa estiver diferente, volte à parte em que ela foi feita e ajuste. Depois espere aparecer Guardado na sua conta no Pinta, porque a galeria da aula só mostra o que já está guardado na sua conta.
+[engaging, energetic, conversational voice] Antes de enviar, confira as quatro linhas de baixo da grade. Elas precisam estar vazias, para o fogo do motor da próxima aula.
 
-[engaging, energetic, conversational voice] Agora volte para a aba da aula e clique em Escolher no Pinta. Na janela Minhas criações do Pinta, selecione a sua nave. Se a sua criação não aparecer, confira se ela ficou guardada na sua conta e clique em Atualizar galeria.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[upbeat, encouraging voice] Se quiser, escreva uma mensagem no campo Recado. Depois clique em Enviar (1) e espere aparecer Recebido!
+[confident, clear, unhurried voice] Conte as linhas de baixo. Se a nave encostou nelas, clique em Selecionar e mover, marque a nave inteira e arraste um pouco para cima.
 
-[engaging, energetic, conversational voice] Esse envio guarda uma cópia deste momento, e você continua criando no Pinta. Por último, clique em Concluir aula.
+[confident, clear, unhurried voice] Clique fora da nave para soltar a seleção no lugar.
+
+[curious] E por que a nave não pode ir até o fim da grade?
+
+[engaging, energetic, conversational voice] Porque o fogo vai embaixo dela. Se a nave ocupar a grade inteira, o fogo não cabe.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[confident, clear, unhurried voice] Quando gostar, clique em Reduzir. Depois clique em Enviar meu desenho, aqui em cima do Pinta, e confirme em Enviar.
+
+[pleased, lively voice] Pronto, a sua nave em pixel art está desenhada!
+
+[engaging, energetic, conversational voice] Depois do envio, ainda tem algumas perguntas para você pensar na grade de pixels. Quando aparecer Desenho enviado!, clique em Próxima parte.
 ```
 
+**Substituições na edição kids:**
 
-**Recado na página (não gravar):** Hora de enviar a sua nave! Confira se a arte se chama nave e tem 32 por 32. Depois clique em Escolher no Pinta, selecione a nave e clique em Enviar (1). Quando aparecer Recebido!, clique em Concluir aula.
+| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| video-v2-envio-K1 | Dedé | 1 | e mover, marque a nave inteira e arraste um pouco para cima. Clique fora da nave para soltar a seleção no lugar. | E por que a nave não pode ir até o fim da grade? | Porque o fogo vai embaixo dela. Se a nave ocupar a grade inteira, o fogo não cabe. Se alguma coisa saiu diferente do | [curious] |
+
+No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
+
+**Recado na página (não gravar):** Hora de enviar! Confira se as quatro linhas de baixo estão vazias; se precisar, suba a nave com Selecionar e mover. Clique em Reduzir, em Enviar meu desenho e confirme em Enviar. Quando aparecer Desenho enviado!, clique em Próxima parte.
+
+## Parte 7. Pense na grade de pixels
+
+Quiz sem vídeo: escolha, cena da previsão, explicação e nova tentativa. Resposta corrigida pelo servidor.
+
+**Recado na página (não gravar):** Escolha uma resposta e clique em Ver o que acontece ou, nas perguntas sem cena, em Responder. Observe a cena e a explicação. Você pode tentar de novo. Quando terminar, clique em Concluir aula.

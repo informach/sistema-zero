@@ -1,303 +1,448 @@
-/** Material único dos dois públicos, com a mesma fonte e os mesmos blocos das aulas. */
+/**
+ * Passo a passo do projeto de "O Jogo do Meu Jeito" (extra do Construtor, reescrito em 29/11/2026),
+ * na receita do caderno visual (`../caderno-visual/README.md`): as folhas do Pinta no molde de "Meu
+ * primeiro desenho no Pinta" (prints da aula com marcas numeradas e os cards das ferramentas com o
+ * botão da tela) e as do Estúdio no molde dos Poderes do Construtor (o esquema dos encaixes que
+ * mudaram desde a etapa anterior, desenhado dos próprios projetos do curso por
+ * `../construtor-base/blocos.ts`).
+ *
+ * Todo texto que a criança lê mora em `caderno-conteudo.json` (montado da aula por
+ * `montar-caderno.ts`): aqui ficam só a composição, as cenas do jogo, os prints e a capa. O gerador
+ * recusa um JSON que não seja o que a aula monta hoje, um kicker com a parte errada e um card de
+ * ferramenta com nome que não é o da tela.
+ *
+ * As cenas do jogo juntam o cenário, as naves e as pedras do projeto do curso; a nave e a pedra
+ * desenhadas são as dos prints (`desenhos.ts`). Os prints e as caixas das marcas ficam em `telas/`
+ * (`capturar-telas.ts`). A capa (`caderno-visual/arte/capa-meu-jeito.jpg`) sai de `gerar-capa.ts`.
+ *
+ * Gerar e conferir: `bun gerar-caderno.ts` e depois `node renderizar-caderno.mjs`.
+ */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { FRAME_BLOCKS } from '../../../../packages/studio/src/blockly/blocks/frames'
-import { JS_BLOCKS } from '../../../../packages/studio/src/blockly/blocks/js'
-import { MATH_BLOCKS } from '../../../../packages/studio/src/blockly/blocks/math'
-import { VALUE_BLOCKS } from '../../../../packages/studio/src/blockly/blocks/values'
-import { gameTwoDBlocks } from '../../../../packages/studio/src/official-extensions/game-2d/blocks'
+import { COPY } from '../../../../packages/pinta/src/core/copy'
 import { FONTE as baloo } from '../../../../packages/studio/src/official-extensions/gameUiFonts/baloo2'
 import { FONTE as nunito } from '../../../../packages/studio/src/official-extensions/gameUiFonts/nunito'
-import { renderProjectToPreviewDocAsync } from '../../../../packages/studio/src/preview/renderProject'
-import type { Block } from '../../qa/corre-dino-projetos-qa'
-import { aulasMeuJeito, falasSecao, type SecaoMeuJeito } from '../../qa/gerar-meu-jeito'
-import { etapasMeuJeito, projetoMeuJeito } from '../../qa/meu-jeito-etapas'
-import { naveQuadro, pedraQuadro, svgSheet } from './artes-referencia'
+import { jeitoAulas } from '../../qa/gerar-meu-jeito'
+import { type JeitoEtapa, projetoJeito } from '../../qa/meu-jeito-projeto'
+import {
+  arteDoCurso,
+  cabecalho,
+  caixa,
+  capaHtml,
+  cssDoCaderno,
+  entrega,
+  icone,
+  nota,
+  paragrafos,
+  passo,
+  rodape,
+} from '../caderno-visual/visual'
+import { B, desenhosDaMudanca } from '../construtor-base/blocos'
+import { naveSvg, pedraSvg } from './desenhos'
+import { ARQUIVO_DO_CONTEUDO, conteudoDoCaderno } from './montar-caderno'
+
+type Cena =
+  | 'jogo-trilha'
+  | 'jogo-nave'
+  | 'jogo-meu-jeito'
+  | 'nave'
+  | 'nave-fogo'
+  | 'pedra'
+  | 'pedra-chama'
+type Marca = { n: string; alvo: string; text: string }
+type Item = {
+  kind: string
+  title?: string
+  text?: string
+  tone?: string
+  number?: number
+  list?: string[]
+  layout?: string
+  before?: JeitoEtapa
+  after?: JeitoEtapa
+  focus?: string[]
+  days?: { kicker: string; title: string; text: string; pages: string }[]
+  images?: { scene: Cena; caption: string }[]
+  screens?: { image: string; caption: string; marks: Marca[] }[]
+  tools?: { image?: string; title: string; text: string }[]
+}
+type Pagina = {
+  id: string
+  aula?: number
+  secao?: string
+  scene?: Cena
+  kicker: string
+  title: string
+  subtitle: string
+  items: Item[]
+}
+type Conteudo = ReturnType<typeof conteudoDoCaderno> & { paginas: Pagina[] }
+type Caixa = { x: number; y: number; w: number; h: number }
 
 const root = resolve(import.meta.dir, '../../../..')
-const pastaTemporaria = `tmp/pdfs/meu-jeito`
-const out = resolve(root, pastaTemporaria)
-mkdirSync(out, { recursive: true })
-const reference = readFileSync(
-  resolve(import.meta.dir, '../cade-todo-mundo/caderno-do-aluno.template.html'),
+const conteudo = JSON.parse(readFileSync(ARQUIVO_DO_CONTEUDO, 'utf8')) as Conteudo
+const marcas = JSON.parse(
+  readFileSync(resolve(import.meta.dir, 'telas/marcas.json'), 'utf8'),
+) as Record<string, { largura: number; altura: number; caixas: Record<string, Caixa> }>
+const pages = conteudo.paginas
+const fontes = `@font-face{font-family:Nunito;src:url(data:font/woff2;base64,${nunito.base64}) format('woff2');font-weight:400 800}
+@font-face{font-family:'Baloo 2';src:url(data:font/woff2;base64,${baloo.base64}) format('woff2');font-weight:400 800}`
+const arte = arteDoCurso('capa-meu-jeito.jpg')
+
+/** Um print do Pinta (`telas/`), como data URL. */
+function tela(arquivo: string): string {
+  const tipo = arquivo.endsWith('.png') ? 'png' : 'jpeg'
+  if (!marcas[arquivo]) throw new Error(`Print sem registro em telas/marcas.json: ${arquivo}`)
+  const dados = readFileSync(resolve(import.meta.dir, 'telas', arquivo)).toString('base64')
+  return `data:image/${tipo};base64,${dados}`
+}
+
+// ── O caderno acompanha a aula real ──────────────────────────────────────────
+if (JSON.stringify(conteudoDoCaderno()) !== JSON.stringify(conteudo))
+  throw new Error('caderno-conteudo.json está velho: rode montar-caderno.ts.')
+const aulas = jeitoAulas()
+for (const page of pages) {
+  if (!page.secao) continue
+  const aula = aulas.find((a) => a.numero === page.aula)
+  if (!aula) throw new Error(`${page.id}: aula desconhecida (${page.aula})`)
+  const m = page.kicker.match(/^Aula (\d) · Parte (\d+) · /)
+  if (!m || Number(m[1]) !== aula.numero) throw new Error(`${page.id}: o kicker diz outra aula.`)
+  const parte = aula.trechos.findIndex((t) => t.key === page.secao) + 1
+  if (parte !== Number(m[2]))
+    throw new Error(`${page.id}: a seção ${page.secao} é a Parte ${parte} da aula, não a ${m[2]}.`)
+}
+// Os cards das ferramentas e as marcas usam os nomes da tela: os do Pinta e os do bloco.
+const rotulosDaTela = new Set<string>(['Expandir', 'Reduzir', 'Enviar meu desenho'])
+const juntar = (v: unknown) => {
+  if (typeof v === 'string') rotulosDaTela.add(v.replace(/\s*\(.*\)$/, ''))
+  else if (v && typeof v === 'object') Object.values(v).forEach(juntar)
+}
+juntar(COPY)
+const blocoDoPinta = readFileSync(
+  resolve(root, 'packages/member-shell/src/components/pinta/pinta-block.tsx'),
   'utf8',
 )
-const fonts = `@font-face{font-family:Nunito;src:url(data:font/woff2;base64,${nunito.base64}) format('woff2');font-weight:400 800}@font-face{font-family:'Baloo 2';src:url(data:font/woff2;base64,${baloo.base64}) format('woff2');font-weight:400 800}`
-const css = reference
-  .match(/<style>([\s\S]*?)<\/style>/)?.[1]
-  ?.replace('/* {{FONT_FACES}} */', fonts)
-if (!css) throw new Error('CSS de referência ausente')
-const escapeHtml = (s: string) =>
-  s
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-const definitions = new Map(
-  [...FRAME_BLOCKS, ...JS_BLOCKS, ...MATH_BLOCKS, ...VALUE_BLOCKS, ...gameTwoDBlocks].map((b) => [
-    b.type,
-    b,
-  ]),
+if (!blocoDoPinta.includes("{expanded ? 'Reduzir' : 'Expandir'}"))
+  throw new Error('O Expandir do bloco de Pinta mudou: confira os cards e os prints.')
+for (const page of pages)
+  for (const item of page.items) {
+    for (const t of item.tools ?? [])
+      if (!rotulosDaTela.has(t.title))
+        throw new Error(`${page.id}: o card ${t.title} não tem um nome da tela.`)
+    for (const s of item.screens ?? [])
+      for (const m of s.marks)
+        for (const [, b] of m.text.matchAll(/<b>([^<]+)<\/b>/g))
+          if (!rotulosDaTela.has(b ?? ''))
+            throw new Error(`${page.id}: a marca cita ${b}, que não é um nome da tela.`)
+  }
+const semBotao = pages.flatMap((p) =>
+  p.items.flatMap((i) => (i.tools ?? []).filter((t) => !t.image).map((t) => `${p.id}: ${t.title}`)),
 )
-const colors: Record<string, string> = {}
-const field = (s: string) => `<span class="field">${escapeHtml(s)}</span>`
-function blockColor(type: string) {
-  const color = definitions.get(type)?.colour
-  if (typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color))
-    throw new Error(`Cor ausente: ${type}`)
-  colors[type] = color
-  return color
+if (semBotao.length) throw new Error(`Cards sem o recorte do botão: ${semBotao.join(', ')}`)
+
+// ── As cenas ─────────────────────────────────────────────────────────────────
+const svgUrl = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
+const assets = new Map(
+  (projetoJeito('nave', { arte: false }).assets ?? []).map((a) => [a.name, a.dataUrl]),
+)
+const imagem = (nome: string) => {
+  const url = assets.get(nome)
+  if (!url) throw new Error(`Imagem ausente no projeto: ${nome}`)
+  return url
 }
-function value(type: string, label: string) {
-  return `<span class="value-block" data-block-type="${type}" style="background-color:${blockColor(type)}">${label}</span>`
+/** O palco do jogo (800 × 480): o cenário, três pedras, um laser e a nave embaixo. */
+function cenaDoJogo(tipo: 'jogo-trilha' | 'jogo-nave' | 'jogo-meu-jeito', recorte: string): string {
+  const cenario = imagem(tipo === 'jogo-trilha' ? 'cenario-aurora' : 'cenario-nebulosa')
+  const nave = tipo === 'jogo-trilha' ? imagem('nave-falcao-azul') : svgUrl(naveSvg(1))
+  const pedra = (q: 0 | 1) =>
+    tipo === 'jogo-meu-jeito' ? svgUrl(pedraSvg(q)) : imagem('asteroide-rocha-lunar')
+  const lado = tipo === 'jogo-meu-jeito' ? 60 : 48
+  const corpo = [
+    `<image href="${cenario}" x="0" y="0" width="800" height="480" preserveAspectRatio="xMidYMid slice"/>`,
+    `<image href="${pedra(0)}" x="250" y="185" width="${lado}" height="${lado}"/>`,
+    `<image href="${pedra(1)}" x="470" y="160" width="${lado}" height="${lado}"/>`,
+    `<image href="${pedra(0)}" x="545" y="270" width="${lado}" height="${lado}"/>`,
+    `<image href="${imagem('laser-ciano')}" x="395" y="300" width="10" height="28"/>`,
+    `<image href="${nave}" x="372" y="360" width="56" height="64" preserveAspectRatio="none" style="image-rendering:pixelated"/>`,
+  ].join('')
+  const [, , largura, altura] = recorte.split(' ')
+  return svgUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="${recorte}">${corpo}</svg>`,
+  )
 }
-function block(type: string, label: string, children = '') {
-  const color = blockColor(type)
-  return `<div class="block" data-block-type="${type}" style="background-color:${color}">${label}${children ? `<div class="event-body">${children}</div>` : ''}</div>`
+const CENAS: Record<Cena, { src: string; enquadre: string }> = {
+  'jogo-trilha': { src: cenaDoJogo('jogo-trilha', '150 150 500 280'), enquadre: 'center' },
+  'jogo-nave': { src: cenaDoJogo('jogo-nave', '150 150 500 280'), enquadre: 'center' },
+  'jogo-meu-jeito': { src: cenaDoJogo('jogo-meu-jeito', '150 150 500 280'), enquadre: 'center' },
+  nave: { src: tela('cena-nave.jpg'), enquadre: 'center' },
+  'nave-fogo': { src: tela('cena-nave-fogo.jpg'), enquadre: 'center' },
+  pedra: { src: tela('cena-pedra.jpg'), enquadre: 'center' },
+  'pedra-chama': { src: tela('cena-pedra-chama.jpg'), enquadre: 'center' },
 }
-const former = `<div class="former">${escapeHtml('Blocos que você já montou nas aulas anteriores')}</div>`
-const start = (body: string) => block('sz_frame_start', 'Ao iniciar', body)
-// Os valores vêm dos programas originais, e os rótulos e cores das definições do Estúdio.
-// Os trechos omitidos são indicados, sem fingir que o diagrama é o projeto inteiro.
-type Argument = {
-  type: string
-  name?: string
-  options?: [string, string][]
+/** As cenas da abertura: a faixa larga do jogo. */
+const VISTAS: Partial<Record<Cena, string>> = {
+  'jogo-trilha': cenaDoJogo('jogo-trilha', '120 90 560 340'),
+  'jogo-meu-jeito': cenaDoJogo('jogo-meu-jeito', '120 90 560 340'),
 }
-type Definition = {
-  output?: unknown
-  [key: string]: unknown
+/** A miniatura de cada aula no "Encontre seu passo". */
+const miniatura = (n: number) => {
+  const nave = `<img src="${svgUrl(naveSvg(1))}" alt="">`
+  const pedra = `<img src="${svgUrl(pedraSvg(0))}" alt="">`
+  if (n === 1) return `<img src="${imagem('cenario-nebulosa')}" alt="" class="indice-cenario">`
+  if (n === 8) return nave + pedra
+  return [2, 3, 6].includes(n) ? nave : pedra
 }
-const stages = etapasMeuJeito()
-function all(value: unknown): Block[] {
-  if (!value || typeof value !== 'object') return []
-  if (Array.isArray(value)) return value.flatMap(all)
-  const object = value as Record<string, unknown>
-  return [
-    ...(typeof object.type === 'string' ? [value as Block] : []),
-    ...Object.values(object).flatMap(all),
-  ]
+
+// ── As peças da página ───────────────────────────────────────────────────────
+const escapar = (t: string) =>
+  t.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+/** O caminho da paleta escrito na aula ("(Jogo 2D → Sprites → Animação)") ganha a cor de caminho. */
+const comCaminho = (t: string) =>
+  t.replace(/Jogo 2D → [^)]+/g, (c) => `<span class="caminho">${c}</span>`)
+/** Um texto da aula (passos e testes): escapado, com os botões em negrito e o caminho em cor. */
+const daAula = (t: string) =>
+  comCaminho(
+    escapar(t).replace(
+      /\b(Expandir|Entendi!|Enviar meu desenho|Verificar projeto|Rodar de novo|Reduzir|Desfazer|Fechar|Compartilhar|Publicar|Concluir aula)(?=[\s.,:;!]|$)/g,
+      '<b>$1</b>',
+    ),
+  ).replace(/confirme em Enviar\b/g, 'confirme em <b>Enviar</b>')
+
+function boxStyle(item: Item): { tom: 'azul' | 'amarelo' | 'lilas'; icone: string } {
+  if (item.tone === 'experience') return { tom: 'amarelo', icone: 'controle' }
+  return { tom: 'azul', icone: 'livro' }
 }
-function pick(n: number, type: string, predicate: (b: Block) => boolean = () => true): Block {
-  const found = all(stages[n]).find((b) => b.type === type && predicate(b))
-  if (!found) throw new Error(`Bloco ausente na etapa ${n}: ${type}`)
-  const copy = structuredClone(found)
-  delete copy.next
-  return copy
-}
-function renderChain(node: Block | undefined): string {
-  return node ? render(node) + renderChain(node.next?.block) : ''
-}
-function input(node: Block, key: string): string {
-  const child = node.inputs?.[key]?.block ?? node.inputs?.[key]?.shadow
-  return child ? render(child) : ''
-}
-function render(node: Block): string {
-  if (node.type === 'previous-content') return former
-  if (node.type === 'sz_val_number') return field(String(node.fields?.NUM ?? 0))
-  if (node.type === 'sz_val_text') return value(node.type, field(String(node.fields?.TEXT ?? '')))
-  if (node.type === 'sz_val_join')
-    return value(
-      node.type,
-      `juntar texto ${Object.keys(node.inputs ?? {})
-        .map((key) => input(node, key))
-        .join(' + ')}`,
+
+function indexCards(item: Item): string {
+  const aulas = (item.days ?? [])
+    .map(
+      (d, i) =>
+        `<div class="indice-dia"><div class="indice-mini">${miniatura(i + 1)}</div><div class="indice-dia-texto"><div class="kicker">${d.kicker}</div><h3>${d.title}</h3><p>${d.text}</p><p class="indice-paginas">${d.pages}</p></div></div>`,
     )
-  if (node.type === 'sz_js_if_else') {
-    let branches = renderChain(node.inputs?.THEN?.block)
-    const state = node.extraState as
-      | {
-          elseIf?: number
-          hasElse?: boolean
-        }
-      | undefined
-    for (let i = 0; i < (state?.elseIf ?? 0); i++)
-      branches += `<div class="branch">Senão se ${input(node, `ELSEIF_COND${i}`)}</div>${renderChain(node.inputs?.[`ELSEIF_THEN${i}`]?.block)}`
-    if (state?.hasElse)
-      branches += `<div class="branch">Senão</div>${renderChain(node.inputs?.ELSE?.block)}`
-    return block(node.type, `Se ${input(node, 'COND')}`, branches)
-  }
-  const definition = definitions.get(node.type) as Definition | undefined
-  if (!definition) throw new Error(`Definição ausente: ${node.type}`)
-  const lines: string[] = []
-  let children = ''
-  for (let row = 0; typeof definition[`message${row}`] === 'string'; row++) {
-    const args = (definition[`args${row}`] ?? []) as Argument[]
-    const label = escapeHtml(definition[`message${row}`] as string)
-      .replace(/%(\d+)/g, (_, digit: string) => {
-        const argument = args[Number(digit) - 1]
-        if (!argument?.name) return ''
-        if (argument.type === 'input_statement') {
-          children += renderChain(node.inputs?.[argument.name]?.block)
-          return ''
-        }
-        if (argument.type === 'input_value') return input(node, argument.name)
-        const raw = String(node.fields?.[argument.name] ?? '')
-        const option = argument.options?.find((entry) => entry[1] === raw)?.[0]
-        return field(typeof option === 'string' ? option : raw)
-      })
-      .trim()
-    if (label) lines.push(label)
-  }
-  const label = lines.join('<br>')
-  return definition.output !== undefined
-    ? value(node.type, label)
-    : block(node.type, label, children)
+    .join('')
+  return `<div class="indice-dias">${aulas}</div>`
 }
-const piece = (n: number, type: string, predicate?: (b: Block) => boolean) =>
-  render(pick(n, type, predicate))
-// Legendas, notas e cartões passam por `t()`; as artes (só desenho) e os blocos ficam iguais.
-const figure = (body: string, size: number, kids: string) => {
-  const label = escapeHtml(kids)
-  return `<figure class="art-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label}">${body}</svg><figcaption>${label}</figcaption></figure>`
+
+function views(item: Item): string {
+  const figuras = (item.images ?? [])
+    .map(
+      (v) =>
+        `<figure class="vista"><div class="vista-img" role="img" aria-label="${conteudo.cenas[v.scene]}" style="background-image:url(${VISTAS[v.scene] ?? CENAS[v.scene].src})"></div><figcaption>${v.caption}</figcaption></figure>`,
+    )
+    .join(`<span class="vista-seta">${icone('setas', 'vista-seta-icone')}</span>`)
+  return `<div class="vistas">${figuras}</div>`
 }
-const pair = (name: 'nave' | 'asteroide') =>
-  `<div class="art-pair">${[0, 1].map((i) => figure(name === 'nave' ? naveQuadro(i) : pedraQuadro(i), name === 'nave' ? 32 : 64, `Quadro ${i + 1}`)).join('')}</div><p class="small">${escapeHtml(`O corpo fica no lugar. Compare o fogo${name === 'asteroide' ? ' e as crateras' : ''}. Este desenho é uma referência; escolha suas cores e formas.`)}</p>`
-const sheet = (name: 'nave' | 'asteroide') =>
-  `<div class="sheet">${svgSheet(name)}</div><p class="small">${escapeHtml(`Folha ${name === 'nave' ? '64 × 32' : '128 × 64'}: dois quadros de ${name === 'nave' ? '32 × 32' : '64 × 64'}. No bloco, a contagem dos quadros começa em 0.`)}</p>`
-const cards = (items: string[]) =>
-  `<div class="flow">${items.map((s, i) => `<div><span>${i + 1}</span><p>${escapeHtml(s)}</p></div>`).join('')}</div>`
-const diagrams: string[][] = [
-  [
-    cards([
-      'Seu jogo concluído na última fase de Nave Contra Asteroides.',
-      'Baixar o projeto guarda um arquivo .szproject.json.',
-      'Importar abre uma cópia no seu Estúdio. Mudar a cópia não muda o jogo da aula.',
-    ]),
-  ],
-  [
-    figure(
-      naveQuadro(0).replace(/<path d="M13 28[\s\S]*?<\/g>/, '</g>'),
-      32,
-      'Exemplo de nave: reserve as quatro linhas de baixo para o motor.',
-    ),
-  ],
-  [pair('nave'), sheet('nave')],
-  [
-    figure(
-      `<path d="M9 39 Q6 28 20 27 Q30 20 42 28 Q57 30 56 44 Q54 59 39 61 Q25 66 14 57 Q6 52 9 39Z" fill="#7f7198" stroke="#403951" stroke-width="2"/><ellipse cx="28" cy="39" rx="7" ry="5" fill="#574967"/><ellipse cx="40" cy="52" rx="5" ry="4" fill="#574967"/>`,
-      64,
-      'Exemplo de asteroide: forma fechada, crateras e espaço para o fogo.',
-    ),
-  ],
-  [
-    pair('asteroide'),
-    cards([
-      'Na frente: pedra e crateras.',
-      'No meio: chama menor e clara.',
-      'Atrás: chama maior. Confira a ordem nos dois quadros.',
-    ]),
-  ],
-  [
-    start(piece(6, 'sz_g2d_setup_stage') + piece(6, 'sz_g2d_create_image_sprite') + former),
-    start(former + piece(6, 'sz_g2d_load_spritesheet') + piece(6, 'sz_g2d_animate_sprite')),
-    sheet('nave'),
-  ],
-  [
-    start(
-      former + piece(7, 'sz_g2d_load_spritesheet', (b) => b.fields?.NAME === 'folha-asteroide'),
-    ),
-    block('sz_frame_loops', 'Enquanto estiver rodando', piece(7, 'sz_g2d_every_frames')),
-    sheet('asteroide'),
-  ],
-  [
-    cards([
-      'Projeto salvo: você continua editando no Estúdio.',
-      'Publicação: uma cópia daquele momento no Mural. Se quiser, compartilhe o seu jogo.',
-      'Envio: clique em Escolher no Estúdio, selecione o cartão do seu jogo e clique em Enviar (1). Espere aparecer Recebido!',
-    ]),
-  ],
-]
-/**
- * A página de uma experiência (02/11/2026, molde do Cadê): o que investigar e a liberdade de ordem,
- * sem a sequência de testes nem o resultado. Os pedidos de cada descoberta ficam na experiência,
- * com o Zappy; no papel, uma lista numerada deles virava o roteiro dos testes.
- */
-function objetivosDaInvestigacao(section: SecaoMeuJeito): string[] {
-  return [
-    section.activity!.instructions,
-    'O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.',
-  ]
+
+/** Os prints, em cartões, com a marca numerada sobre o controle e a legenda de cada número. */
+function screens(item: Item): string {
+  const figuras = (item.screens ?? [])
+    .map((t) => {
+      const caixas = marcas[t.image]?.caixas ?? {}
+      const sobre = t.marks
+        .map((m) => {
+          const c = caixas[m.alvo]
+          if (!c) throw new Error(`Marca sem caixa: ${t.image}/${m.alvo}`)
+          const [w, h] = [c.w + 1.2, c.h + 3.6]
+          // Na faixa baixa e larga, o número fica centrado em cima do botão; nos outros, no canto.
+          const num =
+            item.layout === 'faixa'
+              ? `left:${c.x}%;top:${c.y - h / 2}%`
+              : `left:${Math.min(c.x + w / 2, 97)}%;top:${Math.min(c.y + h / 2, 92)}%`
+          return `<span class="tela-alvo" style="left:${c.x - w / 2}%;top:${c.y - h / 2}%;width:${w}%;height:${h}%"></span><span class="tela-num" style="${num}">${m.n}</span>`
+        })
+        .join('')
+      const legenda = t.marks
+        .map((m) => `<li><span class="legenda-num">${m.n}</span><span>${m.text}</span></li>`)
+        .join('')
+      return `<figure class="tela"><div class="tela-print"><img src="${tela(t.image)}" alt="${t.caption}">${sobre}</div><div class="tela-texto"><figcaption>${t.caption}</figcaption><ol class="legenda">${legenda}</ol></div></figure>`
+    })
+    .join('')
+  return `<h3 class="titulo-secao">${icone('tela', 'titulo-icone')}${item.title ?? ''}</h3><div class="telas telas--${item.layout ?? 'um'}">${figuras}</div>`
 }
-const chapters = aulasMeuJeito.map((lesson, i) => {
-  const chunks: string[] = []
-  for (const section of lesson.sections) {
-    const heading = `<h3 class="section-head">${escapeHtml(section.title)}</h3>`
-    if (section.questions) {
-      chunks.push(
-        `${heading}<div class="note">${escapeHtml(section.bridge)} ${escapeHtml('As perguntas ficam na aula.')}</div>`,
-      )
-      continue
-    }
-    // O caderno é da criança. Desde 02/11/2026 a experiência é exploração livre com o Zappy: a
-    // página dela traz o que investigar (a instrução da experiência), sem sequência de testes e
-    // nunca o resultado. O resto usa a fala do Mapa (`falasSecao(…, 'mapa')`):
-    // sem os parágrafos do narrador no jogo pronto, sem os chamados de atenção, que apontam para o
-    // vídeo, e com um fecho que não manda pausar nem voltar a "esta aba", que o PDF não tem.
-    const speech = section.activity ? objetivosDaInvestigacao(section) : falasSecao(section, 'mapa')
-    // Mantenha a abertura junto da primeira ação e a saída junto do último teste.
-    // Cada passo conserva seu parágrafo e número, mesmo quando ocupa a mesma página.
-    for (let p = 0; p < speech.length; ) {
-      const remaining = speech.length - p
-      const size = p === 0 ? Math.min(2, remaining) : remaining === 2 ? 2 : 1
-      chunks.push(
-        `${p === 0 ? heading : ''}${speech
-          .slice(p, p + size)
-          .map(
-            (paragraph, offset) =>
-              `<div class="step"><span class="number">${p + offset + 1}</span><p>${escapeHtml(paragraph)}</p></div>`,
-          )
-          .join('')}`,
-      )
-      p += size
-    }
-  }
+
+/** Os cards das ferramentas: o botão como está na tela, o nome e o que ele faz. */
+function tools(item: Item): string {
+  const cards = (item.tools ?? [])
+    .map(
+      (t) =>
+        `<div class="ferramenta"><div class="ferramenta-botao">${t.image ? `<img src="${tela(t.image)}" alt="${t.title}">` : ''}<h3>${t.title}</h3></div><p>${t.text}</p></div>`,
+    )
+    .join('')
+  return `<h3 class="titulo-secao">${icone('brilho', 'titulo-icone')}${item.title ?? ''}</h3><div class="ferramentas">${cards}</div>`
+}
+
+/** O esquema dos encaixes que mudaram desde a etapa anterior, um por área. */
+function drawing(item: Item): string {
+  if (!item.before || !item.after) throw new Error('Esquema sem etapas')
+  const desenhos = desenhosDaMudanca(
+    projetoJeito(item.before),
+    projetoJeito(item.after),
+    item.focus ?? [],
+  )
+  if (!desenhos.length) throw new Error(`Nada mudou de ${item.before} para ${item.after}`)
+  return desenhos.map((d) => B.esquema(item.title ?? '', d.area, d.html)).join('')
+}
+
+/** Os testes levam os botões em negrito; o que investigar (os nomes das metas) não tem botão. */
+const lista = (itens: string[], comBotoes = true) =>
+  `<ul class="lista">${itens.map((t) => `<li>${comBotoes ? daAula(t) : escapar(t)}</li>`).join('')}</ul>`
+
+function renderItem(item: Item): string {
+  if (item.kind === 'drawing') return drawing(item)
+  if (item.kind === 'index') return indexCards(item)
+  if (item.kind === 'views') return views(item)
+  if (item.kind === 'screens') return screens(item)
+  if (item.kind === 'tools') return tools(item)
+  const text = item.text ?? ''
+  if (item.kind === 'text') return `<div class="texto">${paragrafos(text)}</div>`
+  if (item.kind === 'note') return nota(text)
+  if (item.kind === 'step') return passo(String(item.number), '', daAula(text))
+  if (item.kind === 'tests')
+    return caixa({
+      tom: 'amarelo',
+      icone: 'olho',
+      titulo: item.title,
+      html: lista(item.list ?? []),
+    })
+  if (item.kind === 'delivery') return entrega(item.title ?? '', text)
+  if (item.kind === 'box')
+    return caixa({
+      ...boxStyle(item),
+      titulo: item.title,
+      html: item.list ? lista(item.list, false) : text,
+    })
+  throw new Error(`Item desconhecido no caderno: ${item.kind}`)
+}
+
+/** A cor de cada folha: a nave (pixel) no verde-água do curso, a pedra no roxo, o Estúdio no azul. */
+function tema(page: Pagina): string {
+  if (page.id === 'pinta-vetor' || page.aula === 4 || page.aula === 5) return 'tema-roxo'
+  if (page.id === 'pinta-pixel' || page.aula === 2 || page.aula === 3) return ''
+  return 'tema-azul'
+}
+
+// ── As folhas ────────────────────────────────────────────────────────────────
+const montadas = pages.map((page) => {
+  const body = page.items.map(renderItem).join('')
+  const topo =
+    page.id === 'abertura'
+      ? `<div class="abertura"><div class="kicker">${page.kicker}</div><h2>${page.title}</h2><p>${page.subtitle}</p></div>`
+      : cabecalho({
+          cena: CENAS[page.scene ?? 'jogo-meu-jeito'].src,
+          alt: conteudo.cenas[page.scene ?? 'jogo-meu-jeito'],
+          kicker: page.kicker,
+          titulo: page.title,
+          resumo: escapar(page.subtitle),
+          enquadre: CENAS[page.scene ?? 'jogo-meu-jeito'].enquadre,
+        })
   return {
-    title: lesson.title,
-    label: `Aula ${i + 1}`,
-    chunks,
-    diagrams: diagrams[i]!.map(
-      (d) =>
-        `<div class="blocks">${d}</div><p class="small">${escapeHtml('Compare com a sua criação.')}${d.includes('data-block-type') ? ` ${escapeHtml('Os blocos destes desenhos têm os mesmos nomes, valores e cores do Estúdio, e os que você já montou nas aulas anteriores aparecem resumidos.')}` : ''}</p>`,
-    ),
+    id: page.id,
+    html: (numero: string) =>
+      `<section class="page ${tema(page)}" data-id="${page.id}"><div class="inner">${topo}<div class="content">${body}</div></div>${rodape(conteudo.curso, numero)}</section>`,
   }
 })
-const data = JSON.stringify(chapters).replaceAll('<', '\u003c')
-// O que a página monta no navegador também passa por `t()`. Os textos entram já escapados nos
-// literais do script, como estavam escritos no kids, para o HTML kids sair igual.
-const ui = {
-  titulo: 'O Jogo do Meu Jeito · Passo a passo do projeto',
-  alt: 'O jogo O Jogo do Meu Jeito em funcionamento',
-  selo: 'Passo a passo do projeto',
-  capa: 'Desenhe, anime e coloque suas criações no jogo.',
-  capaFim: 'Do seu desenho à sua versão jogável.',
-  continuacao: 'continuação',
-  rodape: 'O Jogo do Meu Jeito | Passo a passo do projeto',
-  percurso: 'Seu percurso',
-  percursoTitulo: 'Seu desenho dentro do jogo',
-  abertura:
-    'Este é o seu Passo a passo do projeto! Consulte quando precisar de um passo, um valor ou um teste: leia aqui na aula ou baixe para guardar.',
-  nota: 'Continue no seu cartão do Estúdio e nas suas artes do Pinta. As imagens deste mapa são exemplos: as cores e as formas das suas artes são escolha sua. Só os nomes, os tamanhos e as animações precisam combinar com os blocos, porque é por eles que o jogo encontra as suas artes. No fim de cada aula, você envia as suas criações para a equipe: clique em Escolher no Pinta ou em Escolher no Estúdio, selecione o que você fez e clique em Enviar (1). O número mostra quantas criações você marcou.',
-  confira: 'Referências para conferir',
-  confiraRotulo: 'referências',
+function pageNumber(id: string): number {
+  const index = montadas.findIndex((sheet) => sheet.id === id)
+  if (index < 0) throw new Error(`Página citada no caderno não existe: ${id}`)
+  return index + 2
 }
-/** Texto num literal '…' do script: HTML escapado e aspas e barras protegidas. */
-const js = (s: string) =>
-  escapeHtml(s).replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', '\\n')
-// O adulto não tem mascote: a capa sai sem o Zappy.
-const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escapeHtml(ui.titulo)}</title><style>${css}
-.art-pair{display:flex;gap:8mm}.art-frame{margin:0;flex:1;text-align:center}.art-frame svg{width:60mm;height:60mm;background:#f5f1ff;border:1px solid #ddd6ee;border-radius:10px}.art-frame figcaption{font:700 11pt Nunito;margin-top:4mm}.sheet svg{width:125mm;height:auto;background:#f5f1ff;border:1px solid #ddd6ee;border-radius:10px}.flow{display:grid;gap:4mm}.flow>div{display:flex;gap:4mm;align-items:center;border:1px solid #dbd3ef;border-radius:12px;padding:4mm;background:#f8f5ff}.flow span{font:800 18pt Nunito;color:#7655b5}.flow p{margin:0;font-size:12pt}.content{padding-top:4mm}.content>.entry{margin-bottom:4mm}.content .section-head{margin-top:2mm}.content .step{font-size:11pt}.content .blocks{margin:0;display:grid;gap:10px}.former{font:700 10pt Nunito;color:#585a7a;padding:7px;background:#f2f3fa;border-radius:6px}.branch{font:800 10pt Nunito;color:#1f2042;padding:6px}.field{white-space:normal}.value-block{display:inline-block;border-radius:12px;padding:3px 8px;color:#fff;font-weight:800;line-height:1.6}.value-block .field{padding:1px 5px;font-size:inherit}.cover-art{height:48%;background:#07162e;display:flex;align-items:center}.cover-art img{width:100%;height:auto!important;object-fit:contain!important}.cover h1{font-size:38pt}.cover .cover-bottom{margin-top:10mm}.lesson-title{font-size:24pt;margin-top:3mm}.index{display:grid;gap:12px;margin-top:6mm}.index p{font-size:11pt}.diagram-page .content .block{font-size:9.5pt}.diagram-page .event-body{gap:5px;padding:6px;margin-top:6px}
-</style></head><body><section class="page cover" data-id="capa"><div class="cover-art"><img class="scene" src="jogo.png" alt="${escapeHtml(ui.alt)}"></div><div class="cover-copy"><span class="badge">${escapeHtml(ui.selo)}</span><h1>O jogo<br><em>do meu jeito</em></h1><p>${escapeHtml(ui.capa)}</p><div class="cover-bottom">${escapeHtml(ui.capaFim)}</div></div></section>
-<script>const chapters=${data};
-function page(chapter, more=false, diagram=false){const p=document.createElement('section');p.className='page'+(diagram?' diagram-page':'');p.dataset.id=chapter.label; p.innerHTML='<div class="inner"><div class="kicker">'+chapter.label+(more?' · ${js(ui.continuacao)}':'')+'</div><h2 class="lesson-title">'+chapter.title+'</h2><div class="content"></div></div><div class="page-no"><span class="brand">${js(ui.rodape)}</span><span class="count"></span></div>';document.body.append(p);return p;}
-async function layout(){await document.fonts.ready;const index=page({label:'${js(ui.percurso)}',title:'${js(ui.percursoTitulo)}'});const content=index.querySelector('.content');content.innerHTML='<p class="lead">${js(ui.abertura)}</p><div class="index">'+chapters.map(c=>'<p><strong>'+c.label+'.</strong> '+c.title+'</p>').join('')+'</div><div class="note" style="margin-top:6mm">${js(ui.nota)}</div>';
-for(const chapter of chapters){let sheet=page(chapter);for(const chunk of chapter.chunks){const node=document.createElement('div');node.className='entry';node.innerHTML=chunk;sheet.querySelector('.content').append(node);const limit=sheet.querySelector('.page-no').getBoundingClientRect().top-24;if(node.getBoundingClientRect().bottom>limit){node.remove();sheet=page(chapter,true);sheet.querySelector('.content').append(node);}}
-
-for(const fragment of chapter.diagrams){const diagram=document.createElement('div');diagram.className='entry';diagram.innerHTML='<h3 class="section-head">${js(ui.confira)}</h3>'+fragment;sheet.classList.add('diagram-page');sheet.querySelector('.content').append(diagram);if(diagram.getBoundingClientRect().bottom>sheet.querySelector('.page-no').getBoundingClientRect().top-24){diagram.remove();if(!sheet.querySelector('.blocks'))sheet.classList.remove('diagram-page');sheet=page({label:chapter.label+' · ${js(ui.confiraRotulo)}',title:chapter.title},false,true);sheet.querySelector('.content').append(diagram);}}}
-const pages=[...document.querySelectorAll('.page')];pages.forEach((p,i)=>{const c=p.querySelector('.count');if(c)c.textContent=(i+1)+' / '+pages.length});window.cadernoPronto=true;}
-layout();</script></body></html>`
+/** `{{pagina:id}}` é a folha; `{{ultima-pagina:id}}`, a última folha da parte, com a continuação. */
+const withPages = (text: string) =>
+  text
+    .replace(/\{\{pagina:([a-z0-9-]+)\}\}/g, (_, id: string) => String(pageNumber(id)))
+    .replace(/\{\{ultima-pagina:([a-z0-9-]+)\}\}/g, (_, id: string) =>
+      String(
+        montadas.some((s) => s.id === `${id}-continua`)
+          ? pageNumber(`${id}-continua`)
+          : pageNumber(id),
+      ),
+    )
+const total = montadas.length + 1
+const cover = capaHtml({ arte, iconeSelo: 'mapa', ...conteudo.capa, tema: 'capa--jeito' })
+/** Os nomes das imagens e das folhas não quebram no hífen: só no texto, nunca nas tags. */
+const semQuebra = (html: string) =>
+  html.replace(
+    />([^<]+)</g,
+    (_, texto: string) =>
+      `>${texto.replace(/\b((?:minha|nave|cenario|asteroide)-[a-z-]+[a-z])\b/g, '<span class="sem-quebra">$1</span>')}<`,
+  )
+const body = semQuebra(
+  montadas.map((sheet, index) => withPages(sheet.html(`${index + 2} / ${total}`))).join('\n'),
+)
+// Cores do curso: o verde-água da nave desenhada nos destaques, a tinta azul-noite do espaço nos
+// títulos, o roxo da nebulosa no painel da capa e no envio, e o laranja do fogo do motor na faixa.
+const cursoCss = `
+body { --fundo: #f6fafb; --tinta: #14203f; --texto: #3c4658; --destaque: #157a82; --destaque-claro: #dff2f3; --caminho: #3d5ce0;
+  --entrega-fundo: #2a1f5c; --entrega-borda: #2a1f5c; --entrega-texto: #ffffff; --entrega-rotulo: #ffd23f; --entrega-forte: #ffd23f; }
+.capa--jeito { --capa-painel: #2a1f5c; --capa-painel-fundo: linear-gradient(#33246e, #140f33); --capa-amarelo: #ffd23f; --capa-frase: #d9d2ff; --selo-fundo: #e8692b; --selo-topo: 606px; --selo-altura: 62px; --selo-largura: 540px; --selo-letra: 27px; --titulo-topo: 692px; --frase-largura: 500px; }
+.abertura { margin-bottom: 4mm; }
+.abertura h2 { font-size: 28pt; margin: 1mm 0 1mm; }
+.abertura p { font-size: 13pt; font-weight: 800; color: var(--tinta); }
+.titulo-icone { width: 5.4mm; height: 5.4mm; color: var(--destaque); flex: none; }
+.titulo-secao { display: flex; align-items: center; gap: 2.4mm; }
+.lista { margin: 0; padding-left: 5mm; display: grid; gap: 1.2mm; }
+.lista li { line-height: 1.4; }
+.vistas { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 2mm; align-items: center; }
+.vista { margin: 0; background: #fff; border: 1px solid #d9e4ea; border-radius: 16px; padding: 2.6mm; box-shadow: 0 4px 14px #14203f10; }
+.vista-img { height: 44mm; border-radius: 10px; background-size: cover; background-position: center; }
+.vista figcaption { font-size: 9.8pt; font-weight: 800; color: var(--tinta); text-align: center; margin-top: 1.6mm; }
+.vista-seta { color: var(--destaque); }
+.vista-seta-icone { width: 6mm; height: 6mm; }
+.indice-dias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
+.indice-dia { display: flex; align-items: flex-start; gap: 3mm; border-radius: 14px; padding: 3mm 3.4mm; border: 1px solid #c6e3e5; background: #e7f4f5; }
+.indice-dia-texto { flex: 1; min-width: 0; }
+.indice-dia h3 { font-size: 12.4pt; margin: .6mm 0 1mm; line-height: 1.15; }
+.indice-dia p { font-size: 9pt; font-weight: 600; line-height: 1.35; }
+.indice-dia .indice-paginas { margin-top: 1.4mm; font-weight: 800; color: var(--destaque); }
+.indice-mini { flex: none; width: 17mm; display: flex; flex-wrap: wrap; gap: 1mm; justify-content: center; background: #fff; border-radius: 10px; padding: 1.4mm; border: 1px solid #c6e3e5; }
+.indice-mini img { width: 14mm; height: 14mm; image-rendering: pixelated; }
+.indice-mini img + img { width: 12mm; height: 12mm; }
+.indice-mini .indice-cenario { width: 14mm; height: 14mm; object-fit: cover; border-radius: 6px; image-rendering: auto; }
+/* Os prints do Pinta, com as marcas e a legenda. */
+.telas { display: grid; gap: 3mm; align-items: start; }
+.telas--dois { grid-template-columns: .8fr 1.2fr; }
+.tela { margin: 0; background: #fff; border: 1px solid #d9e4ea; border-radius: 14px; padding: 2mm 2mm 2.4mm; }
+.tela-print { position: relative; border-radius: 9px; border: 1px solid #e0e6ea; }
+.tela-print img { display: block; width: 100%; border-radius: 8px; }
+.tela figcaption { margin: 1.8mm 1mm 0; font-size: 9.2pt; font-weight: 800; color: var(--texto); line-height: 1.3; }
+.telas--lado .tela { display: grid; grid-template-columns: minmax(0, 1fr) 47mm; gap: 3.4mm; align-items: center; padding: 2.4mm 3.4mm 2.4mm 2.4mm; }
+.telas--lado figcaption { margin: 0 0 2.4mm; }
+.telas--lado .legenda { flex-direction: column; gap: 1.7mm; margin: 0; }
+.telas--lado .legenda li { align-items: flex-start; }
+.tela-alvo { position: absolute; border: 2.2px solid var(--destaque); border-radius: 7px; box-shadow: 0 0 0 2px #ffffffd9; }
+.tela-num { position: absolute; transform: translate(-30%, -30%); width: 6mm; height: 6mm; display: grid; place-items: center; border-radius: 50%; background: var(--destaque); color: #fff; font-family: 'Baloo 2', Arial, sans-serif; font-weight: 800; font-size: 10pt; border: 2px solid #fff; }
+/* A faixa Spritesheet é baixa e larga: a marca fica em cima do botão, e o número acima dele. */
+.telas--faixa .tela-num { transform: translate(-50%, -115%); }
+.telas--faixa .tela-print { margin-top: 5mm; }
+.legenda { list-style: none; margin: 1.8mm 1mm 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.4mm 4mm; }
+.legenda li { display: flex; align-items: center; gap: 1.6mm; font-size: 9.6pt; font-weight: 700; color: var(--texto); line-height: 1.3; }
+.legenda-num { flex: none; width: 5.2mm; height: 5.2mm; display: grid; place-items: center; border-radius: 50%; background: var(--destaque); color: #fff; font-family: 'Baloo 2', Arial, sans-serif; font-weight: 800; font-size: 9pt; }
+/* Os cards das ferramentas: o botão como está na tela, o nome e o que ele faz. */
+.ferramentas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2mm; }
+.ferramenta { background: #fff; border: 1px solid #d9e4ea; border-radius: 12px; padding: 2mm 2.4mm 2.2mm; }
+.ferramenta-botao { display: flex; flex-wrap: wrap; align-items: center; gap: 1mm 2mm; margin-bottom: 1mm; }
+.ferramenta-botao img { height: 7mm; width: auto; max-width: 100%; }
+.ferramenta h3 { font-family: 'Baloo 2', Arial, sans-serif; font-size: 11pt; line-height: 1.1; }
+.ferramenta p { font-size: 8.8pt; font-weight: 600; line-height: 1.32; color: var(--texto); text-wrap: pretty; }
+/* As folhas das partes: os passos, o teste e o envio mais juntos que nas folhas de abertura. */
+.content { gap: 3.4mm; }
+.passo-numero { width: 8.4mm; height: 8.4mm; font-size: 13pt; }
+.passo-corpo { padding-top: .6mm; }
+.sem-quebra { white-space: nowrap; }
+/* Os esquemas mais altos ficam um pouco menores, para o teste e o envio caberem na folha. */
+[data-id="aula-1-titulo"] .esquema-painel > * { zoom: .76; }
+[data-id="aula-1-titulo"] .content { gap: 2.2mm; }
+.cabecalho-cena { position: relative; overflow: hidden; background: #e9eef6; }
+.cabecalho-cena img { position: absolute; inset: 0; }
+`
+const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Passo a passo do projeto - ${conteudo.curso}</title><style>${cssDoCaderno(fontes)}\n${cursoCss}</style></head><body>${cover}${body}</body></html>`
+if (html.includes('{{')) throw new Error('Campo do caderno sem preencher.')
+const pasta = 'tmp/pdfs/meu-jeito'
+const out = resolve(root, pasta)
+mkdirSync(out, { recursive: true })
 writeFileSync(resolve(out, 'caderno.html'), html)
-writeFileSync(resolve(out, 'cores-estudio.json'), JSON.stringify(colors, null, 2))
-const project = projetoMeuJeito(8)
-writeFileSync(resolve(out, 'jogo.html'), await renderProjectToPreviewDocAsync(project))
-console.log(`Caderno e jogo de referência preparados em ${pastaTemporaria}.`)
+writeFileSync(
+  resolve(out, 'cores-estudio.json'),
+  JSON.stringify(Object.fromEntries(B.usadas), null, 2),
+)
+console.log(`${total} páginas preparadas em ${pasta}/caderno.html`)
