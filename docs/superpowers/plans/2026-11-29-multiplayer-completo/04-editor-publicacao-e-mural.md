@@ -108,7 +108,7 @@ Helpers chamam geradores/parsers reais e recusam diagnóstico inesperado; não n
 
 ## MP-30 · Catálogo e codecs Python completos
 
-**Estado:** catálogo, codecs, ida e volta e revisão implementados em `55a06f69d` a `f6a80393c`, na branch `feat/multiplayer-python-mp30`. Não concluída: falta a MP-22 (aprovação dos blocos e release que declara o complemento), o aceite da MP-29, a suíte completa e o typecheck. Errata do exemplo abaixo: a chamada é `sz.request_action(...)` (bloco `sz_py_multiplayer_request_action`); `sz.multiplayer.send_action` e o alias de import são recusados pelo compilador e ficam como código. Ver [evidências MP-30](../../../qa/multiplayer/MP-30.md).
+**Estado:** catálogo, codecs, ida e volta e revisão implementados em `55a06f69d` a `f6a80393c`, na branch `feat/multiplayer-python-mp30`. Superfície da paleta corrigida em `b7719c32c` e `05909c1b2` (branch `fix/multiplayer-python-superficie`): mesmas cinco subcategorias, seções, ordem e tons do JavaScript; 31 operações e 45 blocos visíveis (as dez formas na regra e as quatro peças de valor ficam ao lado do conceito). Não concluída: falta a MP-22 (aprovação dos blocos e release que declara o complemento), a suíte completa e o typecheck. Errata do exemplo abaixo: a chamada é `sz.request_action(...)` (bloco `sz_py_multiplayer_request_action`); `sz.multiplayer.send_action` e o alias de import são recusados pelo compilador e ficam como código. Ver [evidências MP-30](../../../qa/multiplayer/MP-30.md).
 
 **Depende de:** MP-08, MP-22, MP-29. **Produz:** PythonBlockCodec e módulo autoral de multiplayer com equivalência de IR.
 
@@ -129,7 +129,7 @@ Helper usa provider/parser real da linguagem e alias de import declarado no fixt
 - [ ] Implementar as mesmas primitivas de regra e apresentação das categorias JS, source maps e mensagens Python. Instalação exige um dos cinco motores compatíveis e respeita composição única; importação sem adapter não perde nós.
 - [x] Rodar catálogo/roundtrip/compilador e lint Python; comparar artefatos semânticos entre linguagens. Gerar fontes Python pelo gerador dono, conferir diff e checks. Registrar MP-30 e comitar.
 
-**Conferência da MP-30 na integração:** tipos e testes dirigidos aprovados após correções; ainda há divergência entre a paleta entregue (45 codecs visíveis em seis subcategorias) e a superfície comum de cinco subcategorias do contrato. Corrigir a autoria e a apresentação sem ocultar blocos necessários para ajustar uma contagem. Teste de mapa de fonte e rótulo do valor de regra estão reservados à sessão externa, antes da persistência local da MP-31. SDK/release da MP-22 continuam sendo dependências reais. Ver [QA da MP-30](../../../qa/multiplayer/MP-30.md).
+**Conferência da MP-30 na integração:** tipos e testes dirigidos aprovados após correções. A divergência da paleta (45 codecs visíveis em seis subcategorias) foi corrigida na sessão externa sem ocultar blocos: cinco subcategorias e as seções do JavaScript, com a forma na regra ao lado do conceito; aguarda a conferência da integração. Teste de mapa de fonte e rótulo do valor de regra entregues em `5afe68b21` e `3a9930071`. SDK/release da MP-22 continuam sendo dependências reais. Ver [QA da MP-30](../../../qa/multiplayer/MP-30.md).
 
 ## MP-31 · Formato do projeto e publicação imutável
 
