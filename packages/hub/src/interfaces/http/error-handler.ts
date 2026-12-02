@@ -42,6 +42,9 @@ const DOMAIN_STATUS: Record<string, number> = {
   CONCURRENCY_CONFLICT: 409,
   // O mural de cada instituição (lote 17).
   WALL_CLOSED: 403,
+  // P1-14: escolha do responsável sobre publicar criações nos espaços do Sistema Zero.
+  SOCIAL_PUBLICATION_REFUSED: 403,
+  PUBLICATION_CONSENT_UNAVAILABLE: 503,
   WALL_GRADE_MISSING: 403,
   NOT_WALL_STAFF: 403,
   KIDS_ONLY: 403,

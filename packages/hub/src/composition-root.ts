@@ -32,6 +32,7 @@ import {
 } from './infrastructure/config/env'
 import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { createMembersHttpGateway } from './infrastructure/gateways/members-http.gateway'
+import { createPublicationConsentHttpGateway } from './infrastructure/gateways/publication-consent-http.gateway'
 import { createStudioArtifactHttpGateway } from './infrastructure/gateways/studio-artifact-http.gateway'
 import { createStudioReservationCleanupHttpGateway } from './infrastructure/gateways/studio-reservation-cleanup-http.gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
@@ -185,6 +186,18 @@ export async function createApplication(env: Env): Promise<Application> {
     moderationRepo,
     () => new Date(),
   )
+  // P1-14: escolha do responsável sobre publicar criações nos espaços do Sistema Zero.
+  const publicationConsent =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? createPublicationConsentHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+        })
+      : undefined
+  if (!publicationConsent)
+    logger.warn('hub.publication_consent_disabled', {
+      hint: 'AUTH_BASE_URL/AUTH_INTERNAL_TOKEN ausentes: a recusa de publicação do responsável não é conferida',
+    })
   const showcaseService = new ShowcaseService(
     communityRead,
     threadRepo,
@@ -195,6 +208,7 @@ export async function createApplication(env: Env): Promise<Application> {
     {
       channelSlug: showcaseWallChannelSlug(env),
       adultWalls: new Set(['mural-dos-criadores-adulto']),
+      consent: publicationConsent,
     },
   )
   const deliverStudioCleanups = new DeliverStudioCleanupsService(

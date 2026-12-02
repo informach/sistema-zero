@@ -16,15 +16,18 @@ import {
   AccessUnavailableError,
   ChannelNotFoundError,
   PostingNotAllowedError,
+  PublicationConsentUnavailableError,
   ShowcaseMoveNotAllowedError,
   ShowcaseNotFoundError,
   ShowcaseOtherWallError,
+  SocialPublicationRefusedError,
   SpaceNotFoundError,
   WallClosedError,
   WallGradeMissingError,
 } from '../../domain/hub-errors'
 import type { CommunityReadRepository } from '../../domain/ports/community-read-repository.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
+import type { PublicationConsentSource } from '../../domain/ports/publication-consent.port'
 import type {
   StudioReservationInput,
   StudioReservationOutcome,
@@ -230,14 +233,34 @@ export class ShowcaseService {
       channelSlug?: string
       /** Slugs das Mostras ADULTAS (destino adulto). */
       adultWalls?: ReadonlySet<string>
+      /**
+       * P1-14: escolha do responsável sobre publicar nos espaços do Sistema Zero. Sem fonte
+       * configurada (produção ainda sem o Auth no Hub), a checagem fica desligada e o boot avisa.
+       */
+      consent?: PublicationConsentSource
     } = {},
   ) {
     this.identities = new PublicAuthorIdentities(members)
     this.showcaseChannelSlug = options.channelSlug ?? 'parede'
     this.adultWalls = options.adultWalls ?? new Set()
+    this.consent = options.consent
   }
   private readonly showcaseChannelSlug: string
   private readonly adultWalls: ReadonlySet<string>
+  private readonly consent: PublicationConsentSource | undefined
+
+  /**
+   * P1-14 (decisão da direção, 02/12/2026): no espaço do Sistema Zero a criança publica como hoje,
+   * a menos que o responsável tenha recusado a publicação de criações. Recusa → 403 com a entrega
+   * privada como alternativa; fonte indisponível → 503, nada publicado. O mural da instituição
+   * segue a regra dele (F2). Equipe interna não passa por aqui.
+   */
+  private async assertPublicationConsent(actor: Actor) {
+    if (!this.consent || !actor.kidsContext || actor.privileged) return
+    const state = await this.consent.current(actor.userId)
+    if (state === 'denied') throw new SocialPublicationRefusedError()
+    if (state === 'temporarily_unavailable') throw new PublicationConsentUnavailableError()
+  }
 
   private reservationInput(
     actor: Actor,
@@ -634,6 +657,7 @@ export class ShowcaseService {
       throw new PostingNotAllowedError('O projeto e o destino precisam pertencer ao mesmo público')
     if (space.wallKind === 'criadores') {
       if (!options.skipCreatorsGuard) await this.assertNotVisitorOnly(actor, audience)
+      await this.assertPublicationConsent(actor)
       return {
         space,
         channel: await this.curatedChannel(space),
