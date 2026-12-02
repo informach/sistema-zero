@@ -479,6 +479,36 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
     })
 
+    test('só quem tem o lease grava a entrega; um segundo entregador espera', async () => {
+      const kid = child()
+      writerFailure = 'before'
+      expect(await failure(service.request({ ...input(kid), command: generalCommand() }))).toBe(
+        'HELP_ROUTE_UNAVAILABLE',
+      )
+      writerFailure = 'none'
+      const [stalled] = await requestsOf(kid.profileId)
+      if (!stalled) throw new Error('pedido ausente')
+      const at = new Date(now.getTime() + 60 * 60_000)
+      const first = await repository.acquireDelivery(stalled.id, at)
+      if (first.kind !== 'acquired') throw new Error('lease não reservado')
+      expect((await repository.acquireDelivery(stalled.id, at)).kind).toBe('busy')
+      // Lease vencido: outro entregador reserva, e o lease antigo não conclui mais nada.
+      const later = new Date(at.getTime() + 10 * 60_000)
+      expect((await repository.acquireDelivery(stalled.id, later)).kind).toBe('acquired')
+      expect(
+        await failure(repository.finishDelivery(stalled.id, first.lease, randomUUID(), later)),
+      ).toBe('HELP_ROUTE_UNAVAILABLE')
+      const [still] = await requestsOf(kid.profileId)
+      expect(still).toMatchObject({ state: 'delivering', conversationId: null })
+      expect(await threadsOf(kid.profileId)).toHaveLength(0)
+      await repository.cancel(
+        stalled.id,
+        still?.version ?? 0,
+        { kind: 'learner', id: kid.profileId },
+        new Date(later.getTime() + 10 * 60_000),
+      )
+    })
+
     test('rajada de pedidos com o pool pequeno não trava (entrega sem segurar conexão)', async () => {
       // O pool desta bateria tem 5 conexões. Com a trava longa, cada entrega segurava uma e
       // esperava outra para gravar o recado: 8 ao mesmo tempo travavam até o timeout do banco.
@@ -564,6 +594,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           }),
         ),
       ).toBe('HELP_VERSION_CONFLICT')
+      // Duas abas leram a versão 1 antes da gravação: a escrita confere a versão de novo.
+      expect(
+        await failure(
+          repository.keepPending(
+            pending.requestId,
+            1,
+            'principal_required',
+            { kind: 'learner', id: kid.profileId },
+            now,
+          ),
+        ),
+      ).toBe('HELP_VERSION_CONFLICT')
       activeLinks.clear()
       const delivered = await service.retry({
         ...input(kid),
@@ -647,6 +689,22 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         'PARENT_AUTHORITY_UNAVAILABLE',
       )
       guardianDown = false
+
+      // Pedido guardado de outra criança pelo perfil autorizado: 404, e o pedido segue intacto.
+      const cousin = child([SCHOOL])
+      activeLinks.add(`${cousin.profileId}:${SCHOOL}`)
+      const cousinPending = await service.request({ ...input(cousin), command: generalCommand() })
+      if (cousinPending.state !== 'route_pending') throw new Error('não ficou pendente')
+      expect(
+        await failure(
+          guardian.cancel(parent, kid.profileId, cousinPending.requestId, { expectedVersion: 1 }),
+        ),
+      ).toBe('HELP_NOT_FOUND')
+      const [untouched] = await database.connection.db
+        .select()
+        .from(helpRequests)
+        .where(eq(helpRequests.id, cousinPending.requestId))
+      expect(untouched?.state).toBe('route_pending')
 
       // Responsável cancela o pedido guardado; a criança não o reenvia depois.
       const canceled = await guardian.cancel(parent, kid.profileId, pending.requestId, {

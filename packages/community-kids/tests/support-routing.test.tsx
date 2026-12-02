@@ -225,6 +225,26 @@ describe('BFFs da ajuda', () => {
       (await asParent.collection.GET(new Request('http://kids.test/api/members/help-requests')))
         .status,
     ).toBe(403)
+    // Responsável com um perfil ativo também não pede ajuda em nome da criança.
+    const parentCalls: string[] = []
+    const parentOnProfile = createChildHelpRoutes({
+      session: sessionOf({ ...parent, activeProfile: { id: ID } }),
+      gateway: async (path) => {
+        parentCalls.push(path)
+        return { status: 201, body: { state: 'delivered', requestId: ID } }
+      },
+    })
+    expect(
+      (
+        await parentOnProfile.collection.POST(
+          new Request('http://kids.test/api/members/help-requests', {
+            method: 'POST',
+            body: '{}',
+          }),
+        )
+      ).status,
+    ).toBe(403)
+    expect(parentCalls).toEqual([])
     const support = createChildHelpRoutes({
       session: sessionOf({ ...student, act: { mode: 'readonly' } }),
       gateway: async () => ({ status: 201, body: {} }),
