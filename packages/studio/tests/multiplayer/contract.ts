@@ -22,10 +22,7 @@ import {
   type ParticipantState,
   PresentationError,
 } from '../../src/official-extensions/multiplayer/adapter-runtime-contract'
-import {
-  type Game2dRuntimeHost,
-  game2dSpritePosition,
-} from '../../src/official-extensions/multiplayer/adapters/game2dRuntimeBridge'
+import type { Game2dRuntimeHost } from '../../src/official-extensions/multiplayer/adapters/game2dRuntimeBridge'
 import type { RuntimeObservation } from './game2dWindow'
 
 export const CHECK_NAMES = [
@@ -51,6 +48,7 @@ export const CHECK_NAMES = [
   'input',
   'solo-intact',
   'deterministic-replay',
+  'checks-complete',
 ] as const
 export type CheckName = (typeof CHECK_NAMES)[number]
 
@@ -307,19 +305,30 @@ function inspectTransform(
     (item) => item.entityId === entity.entityId && item.generation === entity.generation,
   )
   const position = predicted?.position ?? entity.position
-  const expected = game2dSpritePosition(
-    seat.descriptor,
-    seat.stage,
-    { w: sprite.w, h: sprite.h },
-    position,
-  )
+  const rotation = predicted?.rotation ?? entity.rotation
+  // Conversão declarada no descritor do adaptador, recalculada aqui sem usar o código da ponte.
+  const { unitsPerKernelUnit: scale, origin, verticalAxis } = seat.descriptor
+  const flip = verticalAxis === 'y-down' ? -1 : 1
+  const expectedX =
+    (origin === 'stage-center' ? seat.stage.width / 2 : 0) + position[0] * scale - sprite.w / 2
+  const expectedY =
+    (origin === 'stage-center' ? seat.stage.height / 2 : 0) +
+    flip * position[1] * scale -
+    sprite.h / 2
+  const expectedAngle = flip * 2 * Math.atan2(rotation[2], rotation[3])
+  const full = 2 * Math.PI
+  const turn = ((((sprite.angle ?? 0) - expectedAngle) % full) + full) % full
+  const angleError = Math.min(turn, full - turn)
   ledger.expect(
     'transform',
     scenario,
-    Math.abs(sprite.x - expected.x) < EPSILON && Math.abs(sprite.y - expected.y) < EPSILON,
+    Math.abs(sprite.x - expectedX) < EPSILON &&
+      Math.abs(sprite.y - expectedY) < EPSILON &&
+      angleError < EPSILON,
     () =>
-      `${at}: entidade ${entity.entityId} em (${sprite.x}, ${sprite.y}) px; o kernel ` +
-      `${predicted ? 'previu' : 'confirmou'} (${expected.x}, ${expected.y}) px`,
+      `${at}: entidade ${entity.entityId} em (${sprite.x}, ${sprite.y}) px e ${sprite.angle} rad; ` +
+      `o kernel ${predicted ? 'previu' : 'confirmou'} (${expectedX}, ${expectedY}) px e ` +
+      `${expectedAngle} rad`,
   )
 }
 

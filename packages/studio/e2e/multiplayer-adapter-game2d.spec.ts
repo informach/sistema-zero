@@ -106,6 +106,7 @@ interface Proof {
     }[]
     failures: string[]
   } | null
+  liveFailures: string[] | null
   live: {
     tick: number
     heroes: Record<string, [number, number] | null>
@@ -138,7 +139,10 @@ async function open(page: Page) {
   expect((await proof(page)).kernelHash).toBe(createHash('sha256').update(kernel).digest('hex'))
 }
 
-/** Pixels pintados pelo runtime no canvas de um iframe (fundo do palco excluído). */
+/**
+ * Pixels pintados no canvas de um iframe, fora do fundo do palco e fora do sprite de cenário do
+ * jogo individual (64×24 em x 16, y 320): sobram as réplicas da partida.
+ */
 async function paintedPixels(page: Page, slot: number) {
   const frame = page.frameLocator(`[data-sz-mp-frame="${slot}"]`)
   return frame.locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
@@ -147,8 +151,11 @@ async function paintedPixels(page: Page, slot: number) {
     const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
     let painted = 0
     for (let index = 0; index < data.length; index += 4) {
+      const x = (index / 4) % canvas.width
+      const y = Math.floor(index / 4 / canvas.width)
+      if (x >= 14 && x < 82 && y >= 318 && y < 346) continue
       const [r, g, b] = [data[index]!, data[index + 1]!, data[index + 2]!]
-      // O fundo do palco é #11172a; contam os pixels das réplicas e do cenário.
+      // O fundo do palco é #11172a.
       if (Math.abs(r - 0x11) + Math.abs(g - 0x17) + Math.abs(b - 0x2a) > 60) painted++
     }
     return painted
@@ -158,12 +165,12 @@ async function paintedPixels(page: Page, slot: number) {
 test('o harness aprova o Jogo 2D nos três modos, com o runtime real no Chromium', async ({
   page,
 }, info) => {
-  test.setTimeout(600_000)
+  test.setTimeout(300_000)
   await open(page)
   await expect(page.getByRole('note')).toContainText('nada vai para a internet')
   await page.getByRole('button', { name: 'Verificar os três modos' }).click()
   await expect
-    .poll(async () => (await proof(page)).evidences.length, { timeout: 540_000, intervals: [2000] })
+    .poll(async () => (await proof(page)).evidences.length, { timeout: 240_000, intervals: [2000] })
     .toBe(3)
   await expect(page.locator('[data-sz-mp33-status="ready"]')).toBeVisible({ timeout: 60_000 })
   const { evidences, error } = await proof(page)
@@ -230,11 +237,14 @@ test('partida ao vivo: canvas pintados, teclado só move o próprio herói, priv
   await page.getByRole('button', { name: 'Encerrar partida' }).click()
   await expect(page.locator('[data-sz-mp33-status="ready"]')).toBeVisible()
   await expect(page.locator('[data-sz-mp-frame]')).toHaveCount(0)
+  // As checagens do harness valeram também durante a partida ao vivo.
+  await expect.poll(async () => (await proof(page)).liveFailures).toEqual([])
 })
 
 test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas, com as telas abertas', async ({
   page,
 }) => {
+  test.setTimeout(120_000)
   await open(page)
   await page.getByRole('button', { name: 'Partida ao vivo' }).click()
   await expect.poll(async () => (await proof(page)).live?.tick ?? 0).toBeGreaterThan(5)
@@ -255,7 +265,7 @@ test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas, 
 test('cem recomeços e dez encerramentos no navegador: réplicas, listeners, kernel e memória', async ({
   page,
 }, info) => {
-  test.setTimeout(600_000)
+  test.setTimeout(300_000)
   await open(page)
   const heap = async () => {
     const client = await page.context().newCDPSession(page)
@@ -269,7 +279,7 @@ test('cem recomeços e dez encerramentos no navegador: réplicas, listeners, ker
   await page.getByRole('button', { name: 'Recomeçar cem vezes' }).click()
   await expect
     .poll(async () => (await proof(page)).cycles?.samples.length ?? 0, {
-      timeout: 540_000,
+      timeout: 240_000,
       intervals: [2000],
     })
     .toBe(100)

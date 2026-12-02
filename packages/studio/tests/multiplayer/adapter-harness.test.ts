@@ -51,6 +51,7 @@ describe('harness de adaptadores: caminho positivo com o Jogo 2D real', () => {
         'input',
         'solo-intact',
         'deterministic-replay',
+        'checks-complete',
       ] as const)
         expect(names.has(name)).toBe(true)
       expect(Object.keys(evidence.stateHashes)).toContain('hibrido')

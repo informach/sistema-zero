@@ -35,8 +35,13 @@ const APPEARANCE: Game2dReplicaAppearance[] = [
 function setup(window: Game2dWindow = createGame2dWindow(FAMILY_GAME_SCRIPT)) {
   const created: GameTwoDSprite[] = []
   const destroyed = new Set<GameTwoDSprite>()
+  const drawn: GameTwoDSprite[] = []
   const api = {
     ...window.api,
+    drawSprite: (context: Parameters<typeof window.api.drawSprite>[0], sprite: GameTwoDSprite) => {
+      drawn.push(sprite)
+      window.api.drawSprite(context, sprite)
+    },
     createSprite: (options?: Parameters<typeof window.api.createSprite>[0]) => {
       const sprite = window.api.createSprite(options)
       created.push(sprite)
@@ -56,8 +61,20 @@ function setup(window: Game2dWindow = createGame2dWindow(FAMILY_GAME_SCRIPT)) {
     controls: simulatorControls(fixture),
   })
   const live = () => created.filter((sprite) => !destroyed.has(sprite))
-  return { window, bridge, created, live }
+  return { window, bridge, created, live, drawn }
 }
+
+const score = (value: number) => ({
+  effectId: `3:public:${value}`,
+  tick: 3,
+  seatEpoch: null,
+  recipient: null,
+  kind: 'score' as const,
+  subjectId: 'family',
+  entityId: null,
+  entityGeneration: null,
+  value,
+})
 
 const view = (entityId: number, overrides: Partial<AuthorizedEntityView> = {}) =>
   ({
@@ -83,7 +100,8 @@ describe('ponte de apresentação do Jogo 2D', () => {
     const half = Math.SQRT1_2
     bridge.applyReplica(handle, view(1, { position: [-2, 0, 0], rotation: [0, 0, half, half] }))
     expect(sprite!.x).toBe(240 - 24 - 8)
-    expect(sprite!.angle).toBeCloseTo(Math.PI / 2, 10)
+    // +90° no kernel (anti-horário, y para cima) é -90° no canvas, que tem y para baixo.
+    expect(sprite!.angle).toBeCloseTo(-Math.PI / 2, 10)
 
     window.takeDrawCalls()
     window.frame()
@@ -119,12 +137,13 @@ describe('ponte de apresentação do Jogo 2D', () => {
     expect(live()[0]!.opacity).toBe(0)
   })
 
-  test('restart do jogo invalida handles, recria o desenho e avisa o adaptador', () => {
+  test('restart da execução pela prévia invalida handles, mantém o placar e avisa o adaptador', () => {
     const { bridge, live, window } = setup()
     const events: RuntimeLifecycleEvent[] = []
     bridge.subscribeLifecycle((event) => events.push(event))
     const old = bridge.createReplica(view(1))
-    window.api.restart()
+    bridge.presentEffect(score(1))
+    bridge.restart()
     expect(events).toEqual(['restart'])
     expect(live()).toHaveLength(0)
     expect(() => bridge.applyReplica(old, view(1))).toThrow('execução anterior')
@@ -132,12 +151,65 @@ describe('ponte de apresentação do Jogo 2D', () => {
 
     const fresh = bridge.createReplica(view(1))
     expect(fresh.generation).toBe(old.generation + 1)
-    // O loop de desenho voltou: o reset do runtime tinha soltado todos os loops.
+    window.takeDrawCalls()
+    window.frame()
+    // O jogo e o desenho das réplicas (e o placar, que não some no restart) voltaram.
+    expect(window.takeDrawCalls()).toBeGreaterThan(0)
+    expect(window.global('cenario')).toBeTruthy()
+  })
+
+  test('restart do próprio jogo não mexe nas réplicas e o desenho volta na próxima aplicação', () => {
+    const { bridge, live, window, drawn } = setup()
+    const events: RuntimeLifecycleEvent[] = []
+    bridge.subscribeLifecycle((event) => events.push(event))
+    const handle = bridge.createReplica(view(1))
+    window.api.restart()
+    // A partida é do kernel: o bloco "reiniciar" do aluno não derruba as réplicas.
+    expect(events).toEqual([])
+    expect(live()).toHaveLength(1)
+    // Sem aplicação nova, o loop limpo pelo restart não desenha a réplica...
+    drawn.length = 0
+    window.frame()
+    expect(drawn).toEqual([])
+    // ...e a próxima aplicação devolve o desenho.
+    bridge.applyReplica(handle, view(1, { position: [2, 2, 0] }))
+    window.frame()
+    expect(drawn).toEqual([live()[0]!])
+  })
+
+  test('jogo sem preparação: com a ponte, o restart só avisa, como sem ela', () => {
+    const script = `
+SZGame2D.setupStage(480, 360, '#11172a');
+var ctx = document.getElementById('tela').getContext('2d');
+window.cenario = SZGame2D.createSprite({ x: 16, y: 320, w: 64, h: 24, color: '#7c3aed' });
+SZGame2D.gameLoop(function () { SZGame2D.clear(); SZGame2D.drawSprite(ctx, window.cenario); }, 'jogo');
+`
+    const solo = createGame2dWindow(script)
+    solo.api.restart()
+    const { bridge, window } = setup(createGame2dWindow(script))
+    bridge.createReplica(view(1))
+    window.api.restart()
+    bridge.dispose()
+    window.api.restart()
+    // Mesmo aviso e o loop do jogo segue vivo, nos dois casos.
+    expect(window.errors).toEqual(solo.errors)
+    expect(window.errors.join(' ')).toContain('onStart')
     window.takeDrawCalls()
     window.frame()
     expect(window.takeDrawCalls()).toBeGreaterThan(0)
-    // O sprite do jogo individual sobreviveu ao restart.
-    expect(window.global('cenario')).toBeTruthy()
+  })
+
+  test('descartar a ponte antiga não apaga o desenho da nova no mesmo runtime', () => {
+    const window = createGame2dWindow(FAMILY_GAME_SCRIPT)
+    const first = setup(window)
+    const second = setup(window)
+    first.bridge.createReplica(view(1))
+    second.bridge.createReplica(view(2))
+    first.bridge.dispose()
+    second.drawn.length = 0
+    window.frame()
+    expect(second.drawn).toEqual([second.live()[0]!])
+    second.bridge.dispose()
   })
 
   test('teclado da janela vira entrada das regras, e solta tudo na perda de foco e na pausa', () => {

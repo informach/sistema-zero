@@ -120,6 +120,8 @@ interface Proof {
   kernelHash: string | null
   evidences: AdapterEvidence[]
   cycles: { samples: CycleSample[]; failures: string[] } | null
+  /** Checagens reprovadas da partida ao vivo, conferidas ao encerrar. */
+  liveFailures: string[] | null
   live: {
     tick: number
     heroes: Record<number, readonly [number, number] | null>
@@ -136,6 +138,7 @@ function Fixture() {
     kernelHash: null,
     evidences: [],
     cycles: null,
+    liveFailures: null,
     live: null,
     error: null,
   })
@@ -191,8 +194,14 @@ function Fixture() {
     timer.current = null
     const match = live.current
     live.current = null
-    if (match) await match.close()
-    setProof((current) => ({ ...current, status: 'ready' }))
+    const checks = match ? await match.close() : []
+    setProof((current) => ({
+      ...current,
+      status: 'ready',
+      liveFailures: checks
+        .filter((check) => !check.passed)
+        .map((check) => `${check.name}: ${check.detail}`),
+    }))
   }
 
   const startLive = async () => {

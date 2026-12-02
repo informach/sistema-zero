@@ -27,7 +27,7 @@ export interface Game2dWindow {
   readonly errors: readonly string[]
   /** Quantos listeners a janela tem agora (todos os tipos). */
   listenerCount(): number
-  /** Roda um quadro do runtime (passo fixo de 1/60 s). */
+  /** Roda um quadro: cada `requestAnimationFrame` pendente uma vez (passo fixo de 1/60 s). */
   frame(): void
   key(key: string, type: 'keydown' | 'keyup'): void
   fire(type: string, event?: Record<string, unknown>): void
@@ -229,11 +229,11 @@ export function createGame2dWindow(gameScript: string): Game2dWindow {
       return total
     },
     frame() {
+      // Um quadro do navegador: roda uma vez cada requestAnimationFrame pendente.
       time += 1000 / 60
-      const next = [...frames.entries()][0]
-      if (!next) return
-      frames.delete(next[0])
-      next[1]()
+      const pending = [...frames.entries()]
+      for (const [id] of pending) frames.delete(id)
+      for (const [, callback] of pending) callback()
     },
     key(key, type) {
       for (const listener of [...(listeners.get(type) ?? [])]) listener({ key, repeat: false })
@@ -262,11 +262,11 @@ var ctx = document.getElementById('tela').getContext('2d');
 window.ctx = ctx;
 SZGame2D.onStart(function () {
   window.cenario = SZGame2D.createSprite({ x: 16, y: 320, w: 64, h: 24, color: '#7c3aed' });
+  SZGame2D.gameLoop(function () {
+    SZGame2D.clear();
+    SZGame2D.drawSprite(ctx, window.cenario);
+  }, 'jogo');
 }, 'cenario');
-SZGame2D.gameLoop(function () {
-  SZGame2D.clear();
-  SZGame2D.drawSprite(ctx, window.cenario);
-}, 'jogo');
 `
 
 /** Observa o que a ponte faz no runtime: sprites que ela criou, os vivos e os destruídos. */

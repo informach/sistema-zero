@@ -74,7 +74,8 @@ export function bunEnvironment(): Promise<HarnessEnvironment> {
     const sources = await Promise.all(
       ADAPTER_SOURCES.map((path) => readFile(resolve(studio, path), 'utf8')),
     )
-    hashes['game-2d-adapter'] = sha256(sources.join('\n'))
+    // Fim de linha normalizado: o mesmo hash no Windows (CRLF na cópia de trabalho) e no CI.
+    hashes['game-2d-adapter'] = sha256(sources.join('\n').replace(/\r\n/g, '\n'))
     return {
       name: 'bun-window-falsa',
       kernel,

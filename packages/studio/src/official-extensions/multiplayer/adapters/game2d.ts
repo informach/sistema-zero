@@ -8,7 +8,7 @@
  * - reconcilia por `(entityId, generation)` do kernel: nova geração é outra réplica;
  * - efeitos confirmados são apresentados uma única vez por `effectId` enquanto estiver ligado
  *   (a sala reenviando a mesma janela de efeitos ou um snapshot duplicado não repete nada);
- * - no restart do jogo, recria tudo a partir do último estado confirmado;
+ * - no restart da execução (avisado pela ponte), recria as réplicas do último estado confirmado;
  * - `detach` remove as réplicas e cancela as assinaturas.
  */
 import type { PlayerInput, PlayerSlot } from '@sistemazero/core/multiplayer'
@@ -97,10 +97,9 @@ export function createGame2dAdapter(runtime: Game2dRuntimeBridge): Adapter {
   }
 
   function onLifecycle(event: 'stop' | 'restart' | 'dispose') {
-    if (event === 'stop') {
-      queued = []
-      return
-    }
+    // Na pausa a ponte já soltou as teclas: a entrada zero fica na fila para o kernel parar o
+    // personagem quando a sala voltar (descartá-la deixaria o último movimento valendo).
+    if (event === 'stop') return
     // Os handles morreram com a execução anterior (restart) ou com a ponte (dispose).
     bound.clear()
     if (event === 'restart' && last) reconcile(last)

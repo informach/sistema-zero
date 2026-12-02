@@ -7,10 +7,13 @@
  * sprites individuais) continua do jeito que o projeto fez.
  *
  * Fronteiras do runtime que esta ponte respeita:
- * - o reset do `restart()` limpa os loops de quadro: o desenho das réplicas é registrado de novo;
- * - não existe remoção de `onStart`: a ponte usa UM id estável (`mp:bridge-start`), que a próxima
- *   ponte do mesmo runtime substitui, e o corpo fica inerte depois do descarte;
- * - uma ponte por runtime.
+ * - a ponte não registra `onStart`: isso mudaria o `restart()` de um jogo individual sem
+ *   preparação (o runtime só avisa e não reinicia quando não há `onStart`);
+ * - o `restart()` do próprio jogo limpa os loops de quadro, mas não destrói sprites: as réplicas
+ *   continuam (a partida é do kernel, não do jogo local) e o desenho volta na próxima aplicação;
+ * - o restart da EXECUÇÃO vem do anfitrião (`host.restart()`), que reinicia o jogo, invalida os
+ *   handles e avisa `restart` ao adaptador;
+ * - cada ponte tem o seu id de loop: descartar uma ponte antiga não apaga o desenho da nova.
  */
 import type { PlayerInput } from '@sistemazero/core/multiplayer'
 import type {
@@ -40,7 +43,7 @@ export type Game2dBridgeApi = Pick<
   | 'setOpacity'
   | 'drawSprite'
   | 'gameLoop'
-  | 'onStart'
+  | 'restart'
   | 'stageWidth'
   | 'stageHeight'
   | 'blink'
@@ -85,6 +88,8 @@ export interface Game2dBridgeOptions {
 
 /** O lado do anfitrião: a prévia/harness para, limpa ou descarta a execução. */
 export interface Game2dRuntimeHost extends Game2dRuntimeBridge {
+  /** A prévia reiniciou a execução: o jogo recomeça, os handles morrem e o adaptador recria. */
+  restart(): void
   /** A execução parou (pausa da prévia): solta as teclas e avisa `stop`. */
   stop(): void
   /** Volta a aceitar teclas depois de `stop`. */
@@ -114,8 +119,16 @@ const MOVE_KEYS: Readonly<Record<string, readonly [number, number]>> = {
 }
 const BUTTON_KEYS: readonly string[] = [' ', 'Enter']
 
-const angleOf = (rotation: readonly [number, number, number, number]) =>
-  2 * Math.atan2(rotation[2], rotation[3])
+/** Ângulo em z do quaternion, no sentido do motor (no canvas y-down, o giro inverte). */
+export function game2dSpriteAngle(
+  descriptor: AdapterPresentationDescriptor,
+  rotation: readonly [number, number, number, number],
+): number {
+  const angle = 2 * Math.atan2(rotation[2], rotation[3])
+  return descriptor.verticalAxis === 'y-down' ? -angle : angle
+}
+
+let bridgeInstances = 0
 
 /** Converte a posição do kernel para o canto superior esquerdo do sprite, em pixels do palco. */
 export function game2dSpritePosition(
@@ -142,8 +155,8 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
   let nextLocalId = 1
   let disposed = false
   let stopped = false
-  let registeringStart = true
   let stopDraw: (() => void) | null = null
+  const loopId = `mp:replicas:${++bridgeInstances}`
   let hud: GameTwoDSprite | null = null
   const replicas = new Map<number, Replica>()
   const byEntity = new Map<number, number>()
@@ -227,7 +240,7 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
     const size = { w: replica.sprite.w, h: replica.sprite.h }
     const { x, y } = game2dSpritePosition(descriptor, stageSize(), size, view.position)
     api.setPosition(replica.sprite, x, y)
-    replica.sprite.angle = angleOf(view.rotation)
+    replica.sprite.angle = game2dSpriteAngle(descriptor, view.rotation)
     const hidden = appearance?.hiddenWhen
       ? view.presentation[appearance.hiddenWhen] === true
       : false
@@ -246,9 +259,12 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
     if (hud) api.drawSprite(context, hud)
   }
 
-  function registerDraw() {
-    stopDraw?.()
-    stopDraw = api.gameLoop(draw, 'mp:replicas')
+  /**
+   * Garante o loop de desenho. Registrar de novo com o mesmo id e a mesma função não duplica nada;
+   * depois de um `restart()` do jogo (que limpa os loops), devolve o desenho das réplicas.
+   */
+  function ensureDraw() {
+    stopDraw = api.gameLoop(draw, loopId)
   }
 
   function resolve(handle: LocalEntityHandle): Replica {
@@ -263,21 +279,16 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
     return replica
   }
 
-  function destroyAll() {
+  /** Remove as réplicas e invalida os handles; o placar some só na troca de sala ou no descarte. */
+  function destroyAll(keepHud: boolean) {
     for (const replica of replicas.values()) api.destroySprite(replica.sprite)
     replicas.clear()
     byEntity.clear()
-    if (hud) api.destroySprite(hud)
-    hud = null
+    if (hud && !keepHud) {
+      api.destroySprite(hud)
+      hud = null
+    }
     generation++
-  }
-
-  function onRuntimeStart() {
-    if (registeringStart || disposed) return
-    // `restart()` do jogo: o reset do runtime soltou o loop de desenho e a cena recomeçou.
-    destroyAll()
-    registerDraw()
-    emitLifecycle('restart')
   }
 
   function showText(text: string) {
@@ -291,9 +302,7 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
   events.addEventListener('keyup', onKeyUp)
   events.addEventListener('blur', releaseAll)
   events.addEventListener('visibilitychange', releaseAll)
-  api.onStart(onRuntimeStart, 'mp:bridge-start')
-  registeringStart = false
-  registerDraw()
+  ensureDraw()
 
   const host: Game2dRuntimeHost = {
     engineId: 'game-2d',
@@ -329,6 +338,7 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
       replicas.set(handle.localId, replica)
       byEntity.set(view.entityId, handle.localId)
       place(replica, view)
+      ensureDraw()
       return handle
     },
     applyReplica(handle, view) {
@@ -337,6 +347,7 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
       if (view.entityId !== replica.entityId)
         throw new PresentationError('UNKNOWN_HANDLE', 'Handle ligado a outra entidade.')
       place(replica, view)
+      ensureDraw()
     },
     removeReplica(handle) {
       const replica = resolve(handle)
@@ -346,6 +357,7 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
     },
     presentEffect(effect: ConfirmedEffect) {
       alive()
+      ensureDraw()
       switch (effect.kind) {
         case 'score':
           showText(`Pontos: ${typeof effect.value === 'number' ? effect.value : 0}`)
@@ -398,15 +410,22 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
       if (disposed) return
       stopped = false
     },
+    restart() {
+      alive()
+      api.restart()
+      destroyAll(true)
+      ensureDraw()
+      emitLifecycle('restart')
+    },
     clear() {
       alive()
-      destroyAll()
+      destroyAll(false)
     },
     dispose() {
       if (disposed) return
       emitLifecycle('dispose')
       disposed = true
-      destroyAll()
+      destroyAll(false)
       stopDraw?.()
       stopDraw = null
       events.removeEventListener('keydown', onKeyDown)

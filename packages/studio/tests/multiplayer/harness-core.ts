@@ -40,6 +40,7 @@ import {
 } from '../../src/official-extensions/multiplayer/simulator/types'
 import {
   type AdapterCheck,
+  CHECK_NAMES,
   CheckLedger,
   guarded,
   inspectEffects,
@@ -612,37 +613,62 @@ const reconexao: ScenarioRun = async (match) => {
 /** Pausa, restart do jogo numa janela e recomeço da sala. */
 const pausaReinicioRecomeco: ScenarioRun = async (match) => {
   await match.advance(5)
-  // Pausa: a sala recusa passo, as janelas param de mandar entrada e nada muda na tela.
+  // Pausa com a seta apertada: a sala recusa passo, nada muda na tela, a tecla apertada durante a
+  // pausa não vale e, na volta, o personagem para (a entrada zero da pausa chega ao kernel).
+  match.seat(1).window.key('ArrowLeft', 'keydown')
+  await match.advance(3)
   match.room.pause()
   for (const seat of match.seats.values()) seat.host.stop()
   const frozen = JSON.stringify(SLOTS.map((slot) => presentationPicture(match.seat(slot).record)))
-  match.seat(1).window.key('ArrowLeft', 'keydown')
+  match.seat(1).window.key('ArrowDown', 'keydown')
   let refused = false
   try {
     await match.room.step()
   } catch (error) {
     refused = error instanceof LocalRoomError && error.code === 'PAUSED'
   }
-  const queued = match.seat(1).adapter?.collectInput(match.room.stats().tick + 1) ?? []
   for (const seat of match.seats.values()) match.present(seat)
+  const unchanged =
+    JSON.stringify(SLOTS.map((slot) => presentationPicture(match.seat(slot).record))) === frozen
+  match.seat(1).window.key('ArrowDown', 'keyup')
   match.seat(1).window.key('ArrowLeft', 'keyup')
+  match.room.resume()
+  for (const seat of match.seats.values()) seat.host.resume()
+  await match.advance(8)
+  const settled = heroOf(match, 1)?.position ?? null
+  await match.advance(4)
+  const later = heroOf(match, 1)?.position ?? null
+  const stopped =
+    settled !== null &&
+    later !== null &&
+    Math.abs(later[0] - settled[0]) < 1e-9 &&
+    Math.abs(later[1] - settled[1]) < 1e-9
   match.ledger.expect(
     'pause',
     match.scenario,
-    refused &&
-      queued.length === 0 &&
-      JSON.stringify(SLOTS.map((slot) => presentationPicture(match.seat(slot).record))) === frozen,
-    () => `passo recusado: ${refused}; entradas na pausa: ${queued.length}; a tela mudou na pausa`,
+    refused && unchanged && stopped,
+    () =>
+      `passo recusado: ${refused}; tela igual na pausa: ${unchanged}; herói 1 parado depois ` +
+      `da pausa: ${stopped} (${settled?.join(',')} → ${later?.join(',')})`,
   )
-  match.room.resume()
-  for (const seat of match.seats.values()) seat.host.resume()
-  await match.advance(3)
 
-  // Restart do jogo na janela 2: handles antigos morrem, réplicas voltam, o cenário fica.
+  // Restart do próprio jogo (bloco "reiniciar" do aluno): a partida é do kernel, as réplicas
+  // continuam ligadas e o desenho volta; o cenário individual também.
   const seat2 = match.seat(2)
+  const bound = seat2.record.handles.size
+  seat2.window.api.restart()
+  await match.advance(2)
+  match.ledger.expect(
+    'solo-intact',
+    match.scenario,
+    seat2.record.handles.size === bound && Boolean(seat2.window.global('cenario')),
+    () => `o restart do jogo mudou as réplicas (${bound} → ${seat2.record.handles.size})`,
+  )
+
+  // Restart da execução pela prévia: handles antigos morrem, réplicas voltam, o cenário fica.
   const old = [...seat2.record.handles.values()][0]
   const view = old ? seat2.record.views.get(old.entityId) : undefined
-  seat2.window.api.restart()
+  seat2.host.restart()
   let stale = false
   if (old && view)
     try {
@@ -815,6 +841,19 @@ export async function runAdapterVerification(
   )
   for (const scenario of selected)
     stateHashes[scenario.name] = await runScenario(request, scenario, ledger)
+  if (!request.scenarios) {
+    // Evidência completa: toda checagem do contrato precisa ter sido exercida por algum cenário.
+    const seen = new Set(ledger.list().map((check) => check.name))
+    const missing = CHECK_NAMES.filter(
+      (name) => name !== 'checks-complete' && name !== 'deterministic-replay' && !seen.has(name),
+    )
+    ledger.expect(
+      'checks-complete',
+      'registro',
+      missing.length === 0,
+      () => `checagens que nenhum cenário exerceu: ${missing.join(', ')}`,
+    )
+  }
   // Reprodução: a mesma partida com as mesmas sementes dá os mesmos hashes.
   const first = selected.find((scenario) => scenario.name === 'partida')
   if (first) {
@@ -845,6 +884,31 @@ export interface CycleSample {
   readonly memory: number | null
 }
 
+/** Leitura de um ciclo, feita sobre a partida recebida (nunca sobre a variável do laço). */
+function sampleCycle(
+  match: Match,
+  cycle: number,
+  dispose: boolean,
+  memory: (() => number | null) | undefined,
+): CycleSample {
+  const replicas: number[] = []
+  const listenerDelta: number[] = []
+  for (const slot of SLOTS) {
+    const seat = match.seat(slot)
+    replicas.push(seat.observed.liveReplicas().length)
+    listenerDelta.push(seat.window.listenerCount() - seat.baseline)
+  }
+  return {
+    cycle,
+    kind: dispose ? 'encerramento' : 'recomeço',
+    kernelInstances: match.room.stats().liveKernelInstances,
+    entities: match.publicState(1)?.entities.length ?? -1,
+    replicas,
+    listenerDelta,
+    memory: memory?.() ?? null,
+  }
+}
+
 /**
  * Cem ciclos (ou o pedido) de recomeço da sala, com um encerramento completo a cada
  * `disposeEvery`: réplicas, listeners, instâncias do kernel e memória precisam ficar estáveis.
@@ -865,17 +929,7 @@ export async function runResetCycles(
         match = await Match.open(request, request.mode, 'ciclos', ledger)
       } else await match.resetRoom()
       await match.advance(2)
-      samples.push({
-        cycle,
-        kind: dispose ? 'encerramento' : 'recomeço',
-        kernelInstances: match.room.stats().liveKernelInstances,
-        entities: match.publicState(1)?.entities.length ?? -1,
-        replicas: SLOTS.map((slot) => match.seat(slot).observed.liveReplicas().length),
-        listenerDelta: SLOTS.map(
-          (slot) => match.seat(slot).window.listenerCount() - match.seat(slot).baseline,
-        ),
-        memory: options.memory?.() ?? null,
-      })
+      samples.push(sampleCycle(match, cycle, dispose, options.memory))
     }
   } finally {
     await match.close()

@@ -13,7 +13,16 @@ test('cem recomeços e dez encerramentos: réplicas, listeners, kernel e memóri
       adapter: { name: 'official', create: createGame2dAdapter },
       environment: await bunEnvironment(),
     },
-    { cycles: 100, disposeEvery: 10, memory: () => process.memoryUsage().rss },
+    {
+      cycles: 100,
+      disposeEvery: 10,
+      // Coleta forçada antes de medir: as memórias WASM (32 MiB cada) só voltam ao sistema depois
+      // que o coletor solta as instâncias descartadas.
+      memory: () => {
+        Bun.gc(true)
+        return process.memoryUsage().rss
+      },
+    },
   )
   expect(
     checks
@@ -35,11 +44,13 @@ test('cem recomeços e dez encerramentos: réplicas, listeners, kernel e memóri
     ])
     expect(sample.listenerDelta).toEqual(listeners)
   }
-  // Memória do processo: depois do aquecimento, sem crescer com os ciclos.
-  const warm = samples[9]!.memory!
-  const last = samples.at(-1)!.memory!
+  // Memória do processo: média de dez ciclos depois do aquecimento contra a dos dez últimos.
+  const mean = (from: number, to: number) =>
+    samples.slice(from, to).reduce((total, sample) => total + sample.memory!, 0) / (to - from)
+  const warm = mean(10, 20)
+  const last = mean(90, 100)
   console.log(
     JSON.stringify({ rssAquecido: warm, rssFinal: last, crescimentoMiB: (last - warm) / 2 ** 20 }),
   )
-  expect(last - warm).toBeLessThan(96 * 2 ** 20)
+  expect(last - warm).toBeLessThan(64 * 2 ** 20)
 }, 600_000)
