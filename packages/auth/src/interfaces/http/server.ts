@@ -118,6 +118,7 @@ export interface HttpDeps {
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
+  adultRemovalRecovery?: Parameters<typeof adultRemovalAdminRoutes>[0]['recovery']
   adultRemovalCases?: AdultRemovalCaseService
   adultRemovalOperations?: AdultRemovalOperationService
   adultRemovalFinalizations?: Parameters<typeof adultRemovalAdminRoutes>[0]['finalizations']
@@ -323,11 +324,13 @@ export function createServer(deps: HttpDeps) {
     deps.adultRemovalOperations &&
     deps.adultRemovalCases &&
     deps.adultRemovalPreflight &&
+    deps.adultRemovalRecovery &&
     deps.adultRemovalFinalizations
   )
     app.use(
       adultRemovalAdminRoutes({
         preflight: deps.adultRemovalPreflight,
+        recovery: deps.adultRemovalRecovery,
         cases: deps.adultRemovalCases,
         operations: deps.adultRemovalOperations,
         finalizations: deps.adultRemovalFinalizations,

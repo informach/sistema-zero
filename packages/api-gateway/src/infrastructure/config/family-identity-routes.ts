@@ -102,6 +102,12 @@ export function adultRemovalAdminGatewayRoutes(transforms: Route['transforms']):
   })
   return [
     route('auth-admin-adult-removal-preflight', 'POST', '/auth/admin/adult-removal/preflight', 30),
+    route(
+      'auth-admin-adult-removal-recovery',
+      'GET',
+      '/auth/admin/adult-removal/targets/:id/recovery',
+      60,
+    ),
     route('auth-admin-adult-removal-case-capture', 'POST', '/auth/admin/adult-removal/cases', 10),
     route('auth-admin-adult-removal-case-read', 'GET', '/auth/admin/adult-removal/cases/:id', 60),
     route(

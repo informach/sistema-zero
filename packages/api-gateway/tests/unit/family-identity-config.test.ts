@@ -86,6 +86,12 @@ test('remoção adulta V2 no painel: só superadmin por JWT, escritas auditadas,
   const userId = '22222222-2222-4222-8222-222222222222'
   for (const [method, path, routeId, audited] of [
     ['POST', '/auth/admin/adult-removal/preflight', 'auth-admin-adult-removal-preflight', true],
+    [
+      'GET',
+      `/auth/admin/adult-removal/targets/${id}/recovery`,
+      'auth-admin-adult-removal-recovery',
+      false,
+    ],
     ['POST', '/auth/admin/adult-removal/cases', 'auth-admin-adult-removal-case-capture', true],
     ['GET', `/auth/admin/adult-removal/cases/${id}`, 'auth-admin-adult-removal-case-read', false],
     [

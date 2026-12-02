@@ -16,3 +16,12 @@ acompanhar a anterior. Preservar referências/comando por operador e alvo e
 recuperar caso/operação existentes. Não registrar motivo/PII em armazenamento
 do navegador. Provar perda de ACK→reabrir→mesma operação, sem efeito duplicado.
 
+Correção implementada pela coordenação: fonte por alvo com operação prioritária
+ou drafts próprios paginados; UI recupera antes de nova análise, seleção explícita,
+comando congelado, cancelamento reconhecido e invalidação de respostas antigas.
+AuthSQL296/1572 +delta6/32, BFF8/60, collector5/15, Gateway3/130; TTL e motivo
+redigido ajustados após revisão independente. Browser real no workflow GitHub
+adicionado, com HTTP simulado. Continua pending até qualificação browser/tipos
+do novo SHA; não é aceite da fase nem ativação do worker. Guia:
+docs/implantacao/fase-1/recuperacao-remocao-admin.md.
+

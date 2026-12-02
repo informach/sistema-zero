@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — recuperação Admin integrada em código, qualificação pendente.**
+047001 implementada pela coordenação: consulta canônica por alvo/operação,
+drafts próprios paginados antes do limite, motivo só vigente, janela original,
+comandos congelados e retomada após recarga, cancelamento explícito e isolamento
+de alvo/operador. AuthSQL296/1572 +delta6/32, BFF8/60, collector5/15,
+Gateway3/130. Revisão independente apontou TTL, conflito expirado e motivo
+indevido no DTO; corrigidos. Browser novo encaminhado ao GitHub, sem build/
+browser/tsc local; issue continua pending. Base25dd passou interfaces46772874216,
+SQL46772874157 e tipos46772874271, CI geral ainda em execução. Não qualifica
+delta novo nem rollout. Gate destrutivo false; P1-02/P1-03/P1-05 abertas.
+
 **01/12 — conciliação com PR314 da frente de cenas.**
 Publicação concorrente611f1a1d7 preservada por merge, sem force-push. Nos três
 conflitos foram mantidos quatro casos genéricos portados pela outra frente,

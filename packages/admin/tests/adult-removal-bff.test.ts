@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, expect, mock, test } from 'bun:test'
 import {
   AdultRemovalAdminPreflightSchema,
+  AdultRemovalAdminRecoverySchema,
   AdultRemovalAdminStatusSchema,
 } from '@sistemazero/core/account-removal/admin'
 import { AdultRemovalCaseReceiptSchema } from '@sistemazero/core/account-removal/case'
@@ -14,11 +15,12 @@ mock.module('server-only', () => ({}))
 const originalGateway = { ...(await import('../src/server/gateway')) }
 const calls: { path: string; method: string; body: unknown }[] = []
 let reply: { status: number; body: unknown } = { status: 200, body: { ok: true } }
+const replies: { status: number; body: unknown }[] = []
 mock.module('../src/server/gateway', () => ({
   ...originalGateway,
   gatewayFetch: async (path: string, opts: { method?: string; body?: unknown } = {}) => {
     calls.push({ path, method: opts.method ?? 'GET', body: opts.body })
-    return reply
+    return replies.shift() ?? reply
   },
 }))
 afterAll(() => mock.module('../src/server/gateway', () => originalGateway))
@@ -116,6 +118,7 @@ const post = (body: unknown, id = ACCOUNT) =>
 
 beforeEach(() => {
   calls.length = 0
+  replies.length = 0
   reply = { status: 200, body: { ok: true } }
 })
 
@@ -275,6 +278,85 @@ test('IDs UUID maiúsculos na entrada correlacionam com recibos canônicos', asy
   expect(calls[2]?.body).toMatchObject({ operationId: OP, caseId: OP, accountId: ACCOUNT })
 })
 
+test('recuperação por alvo preserva paginação e nunca interpreta404 como ausência de análise', async () => {
+  const view = AdultRemovalAdminRecoverySchema.parse({
+      operatorId: OTHER,
+      target,
+      executionState: 'paused',
+      result: {
+        state: 'cases',
+        cases: [{ receipt, reason, canConfirm: true }],
+        page: { limit: 1, nextCursor: null },
+      },
+    }),
+    get = (query: string) =>
+      route.GET(
+        new Request(`https://admin.test/api/admin/users/${ACCOUNT}/adult-removal?${query}`),
+        context(),
+      )
+  reply = { status: 200, body: view }
+  const response = await get(`recovery=1&limit=1&cursor=${OTHER}`)
+  expect(response.status).toBe(200)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(calls[0]?.path).toBe(
+    `/auth/admin/adult-removal/targets/${ACCOUNT}/recovery?limit=1&cursor=${OTHER}`,
+  )
+  for (const body of [
+    { ...view, target: { ...target, accountId: OTHER } },
+    {
+      ...view,
+      result: {
+        ...view.result,
+        state: 'cases',
+        cases: [
+          {
+            receipt: { ...receipt, target: { ...target, accountId: OTHER } },
+            reason,
+            canConfirm: true,
+          },
+        ],
+        page: { limit: 1, nextCursor: null },
+      },
+    },
+    { ...view, result: { state: 'cases', cases: [], page: { limit: 2, nextCursor: null } } },
+  ]) {
+    reply = { status: 200, body }
+    expect((await get('recovery=1&limit=1')).status).toBe(503)
+  }
+  reply = { status: 404, body: { error: { code: 'NOT_FOUND' } } }
+  expect((await get('recovery=1')).status).toBe(503)
+  calls.length = 0
+  for (const query of [
+    'recovery=1&userId=x',
+    'recovery=1&limit=0',
+    'recovery=1&cursor=x',
+    'recovery=1&recovery=1',
+    `recovery=1&operationId=${OP}`,
+  ])
+    expect((await get(query)).status).toBe(400)
+  expect(calls).toHaveLength(0)
+})
+
+test('cancelamento confere o alvo imutável antes do POST e exige recibo cancelled', async () => {
+  const cancelled = { ...receipt, state: 'cancelled', cancelledAt: at }
+  replies.push({ status: 200, body: receipt }, { status: 200, body: cancelled })
+  expect(
+    (await post({ action: 'cancel', caseId: OP, expectedScopeHash: sha, reason })).status,
+  ).toBe(200)
+  expect(calls.map((call) => [call.method, call.path])).toEqual([
+    ['GET', `/auth/admin/adult-removal/cases/${OP}`],
+    ['POST', `/auth/admin/adult-removal/cases/${OP}/cancel`],
+  ])
+  expect(calls[1]?.body).toEqual({ expectedScopeHash: sha, reason })
+  calls.length = 0
+  reply = { status: 200, body: { ...receipt, target: { ...target, accountId: OTHER } } }
+  expect(
+    (await post({ action: 'cancel', caseId: OP, expectedScopeHash: sha, reason })).status,
+  ).toBe(503)
+  expect(calls).toHaveLength(1)
+  expect(calls[0]?.method).toBe('GET')
+})
+
 test('recusa do Auth volta no envelope de erro', async () => {
   reply = {
     status: 409,
@@ -283,4 +365,33 @@ test('recusa do Auth volta no envelope de erro', async () => {
   const response = await post({ action: 'preflight' })
   expect(response.status).toBe(409)
   expect(await response.json()).toMatchObject({ error: { code: 'ADULT_REMOVAL_CASE_CONFLICT' } })
+})
+
+test('consulta específica do caso confere alvo e identificador; consultas misturadas são recusadas', async () => {
+  const get = (query: string) =>
+    route.GET(
+      new Request(`https://admin.test/api/admin/users/${ACCOUNT}/adult-removal?${query}`),
+      context(),
+    )
+  reply = { status: 200, body: receipt }
+  const response = await get(`caseId=${OP}`)
+  expect(response.status).toBe(200)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(calls[0]?.path).toBe(`/auth/admin/adult-removal/cases/${OP}`)
+  for (const body of [
+    { ...receipt, id: OTHER },
+    { ...receipt, target: { ...target, accountId: OTHER } },
+  ]) {
+    reply = { status: 200, body }
+    expect((await get(`caseId=${OP}`)).status).toBe(503)
+  }
+  calls.length = 0
+  for (const query of [
+    `caseId=${OP}&operationId=${OP}`,
+    `caseId=${OP}&recovery=1`,
+    'caseId=x',
+    `caseId=${OP}&caseId=${OP}`,
+  ])
+    expect((await get(query)).status).toBe(400)
+  expect(calls).toHaveLength(0)
 })

@@ -32,3 +32,26 @@ export function confirmAdultRemoval(input: {
 export function readAdultRemovalOperation(operationId: string) {
   return gatewayFetch(`${base}/operations/${encodeURIComponent(operationId)}`)
 }
+
+export function readAdultRemovalRecovery(
+  accountId: string,
+  query: { cursor?: string; limit: number },
+) {
+  const params = new URLSearchParams({ limit: String(query.limit) })
+  if (query.cursor) params.set('cursor', query.cursor)
+  return gatewayFetch(`${base}/targets/${encodeURIComponent(accountId)}/recovery?${params}`)
+}
+export function readAdultRemovalCase(caseId: string) {
+  return gatewayFetch(`${base}/cases/${encodeURIComponent(caseId)}`)
+}
+export function cancelAdultRemovalCase(input: {
+  caseId: string
+  expectedScopeHash: string
+  reason: string
+}) {
+  const { caseId, ...body } = input
+  return gatewayFetch(`${base}/cases/${encodeURIComponent(caseId)}/cancel`, {
+    method: 'POST',
+    body,
+  })
+}

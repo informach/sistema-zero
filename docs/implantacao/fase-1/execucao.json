@@ -168,6 +168,18 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "adult_removal_admin_recovery_prepared",
+          "guide": "docs/implantacao/fase-1/recuperacao-remocao-admin.md",
+          "review": ".compozy/tasks/fase1-familias/reviews-047/issue_001.md",
+          "sqlRegression": "296pass/0fail/1572asserts",
+          "sqlFinalDelta": "6pass/0fail/32asserts",
+          "bff": "8pass/0fail/60asserts",
+          "collector": "5pass/0fail/15asserts",
+          "gateway": "3pass/0fail/130asserts",
+          "qualification": "pending_new_sha_browser_types_ci_rollout",
+          "scope": "Recuperação canônica de caso/operação, motivos vigentes, cancelamento e sessão própria; não encerra P1-02 nem ativa o worker. Sem migration nova."
+        },
+        {
           "kind": "coordinator_durable_adult_removal_schedule",
           "guide": "docs/implantacao/fase-1/agendamento-remocao-adulta.md",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-046/issue_005.md",
@@ -1668,18 +1680,19 @@
     }
   ],
   "verificationAtHead": {
-    "sha": "f7e0da71b3e11aed7a174a283425eb891fb26798",
+    "sha": "25ddf8361278b9fbfb31aff7403eb494ebcee7ee",
     "sql": {
-      "runId": 46345967966,
+      "runId": 46772874157,
       "result": "success",
-      "services": 6
+      "services": 7
     },
     "types": {
-      "runId": 46345967963,
-      "result": "success",
-      "packages": 14
+      "runId": 46772874271,
+      "result": "success"
     },
-    "qualification": "Suplementos aprovados na base anterior ao bloco Catalog atual. CI global próprio ainda em execução; não equivale à homologação da fase1."
+    "interfaces": { "runId": 46772874216, "result": "success" },
+    "globalCi": { "runId": 46772874281, "result": "in_progress_at_last_read" },
+    "qualification": "Base integrada antes da recuperação Admin. Não cobre o delta posterior, não comprova rollout e não equivale à homologação da fase1."
   },
   "updatedAt": "2026-11-30T03:39:04.936345+00:00"
 }

@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/account-removal'
 import {
   AdultRemovalAdminPreflightSchema,
+  AdultRemovalAdminRecoverySchema,
   AdultRemovalAdminStatusSchema,
 } from '@sistemazero/core/account-removal/admin'
 import { DetachAdultAuthRequestSchema } from '@sistemazero/core/account-removal/auth-detachment'
@@ -91,6 +92,7 @@ import { InspectHistoryIdentitiesService } from '../../src/application/internal/
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
 import { ReadAdultRemovalPurposeService } from '../../src/application/internal/read-adult-removal-purpose.service'
+import { ReadAdultRemovalRecoveryService } from '../../src/application/internal/read-adult-removal-recovery.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { ReadStaffAccessRightsAuthorityService } from '../../src/application/internal/read-staff-access-rights-authority.service'
@@ -131,6 +133,7 @@ import { DrizzleAdultRemovalFinalizationRepository } from '../../src/infrastruct
 import { DrizzleAdultRemovalOperationRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAdultRemovalPurposeRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-purpose.repository'
+import { DrizzleAdultRemovalRecoveryRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-recovery.repository'
 import {
   ADULT_REMOVAL_LEASE_MS,
   DrizzleAdultRemovalSchedule,
@@ -1014,6 +1017,234 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
   }
 
+  test('recuperação Admin: consulta própria recupera o caso e a operação sem recriar efeitos', async () => {
+    const f = await removalCaseFixture(),
+      reader = new DrizzleAdultRemovalRecoveryRepository(current().db, () => now),
+      request = {
+        actor: f.request.actor,
+        target: f.request.command.target,
+        cursor: null,
+        limit: 20,
+      }
+    expect(await reader.read(request)).toEqual({
+      state: 'cases',
+      cases: [],
+      page: { limit: 20, nextCursor: null },
+    })
+    const captured = await f.repo.capture(f.request),
+      recovered = await reader.read(request)
+    expect(recovered).toMatchObject({
+      state: 'cases',
+      cases: [{ receipt: captured, canConfirm: true, reason: f.request.command.reason }],
+    })
+    expect(await reader.read(request)).toEqual(recovered)
+    expect(
+      await current()
+        .db.select()
+        .from(adultRemovalCases)
+        .where(eq(adultRemovalCases.targetAccountId, request.target.accountId)),
+    ).toHaveLength(1)
+    const other = await removalInspector(request.target.accountId)
+    expect(await reader.read({ ...request, actor: other.request.actor })).toEqual({
+      state: 'cases',
+      cases: [],
+      page: { limit: 20, nextCursor: null },
+    })
+    const operations = new DrizzleAdultRemovalOperationRepository(current().db, () => now),
+      command = {
+        operationId: randomUUID(),
+        caseId: captured.id,
+        target: request.target,
+        expectedCaptureHash: captured.captureHash,
+        expectedScopeHash: captured.scopeHash,
+        reason: f.request.command.reason,
+      },
+      receipt = await operations.confirm({ actor: request.actor, command })
+    expect(await reader.read(request)).toEqual({ state: 'operation', operation: receipt })
+    expect(await reader.read({ ...request, actor: other.request.actor })).toEqual({
+      state: 'operation',
+      operation: receipt,
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(adultRemovalOperations)
+        .where(eq(adultRemovalOperations.targetAccountId, request.target.accountId)),
+    ).toHaveLength(1)
+  })
+
+  test('recuperação Admin: paginação filtra cancelados e outro autor antes do limite', async () => {
+    const f = await removalCaseFixture(),
+      other = await removalInspector(f.request.command.target.accountId),
+      ids: [string, string, string, string] = [
+        randomUUID(),
+        randomUUID(),
+        randomUUID(),
+        randomUUID(),
+      ]
+    ids.sort()
+    const [foreignId, cancelledId, firstId, secondId] = ids
+    await f.repo.capture({
+      ...f.request,
+      actor: other.request.actor,
+      command: { ...f.request.command, id: foreignId },
+    })
+    const cancelled = await f.repo.capture({
+      ...f.request,
+      command: { ...f.request.command, id: cancelledId },
+    })
+    await f.repo.cancel({
+      actor: f.request.actor,
+      command: {
+        caseId: cancelled.id,
+        expectedScopeHash: cancelled.scopeHash,
+        reason: 'Cancelamento desta análise duplicada para a conferência.',
+      },
+    })
+    await f.repo.capture({ ...f.request, command: { ...f.request.command, id: firstId } })
+    await f.repo.capture({ ...f.request, command: { ...f.request.command, id: secondId } })
+    const reader = new DrizzleAdultRemovalRecoveryRepository(current().db, () => now),
+      query = { actor: f.request.actor, target: f.request.command.target, cursor: null, limit: 1 },
+      first = await reader.read(query)
+    expect(first).toMatchObject({
+      state: 'cases',
+      cases: [{ receipt: { id: firstId } }],
+      page: { limit: 1, nextCursor: firstId },
+    })
+    if (first.state !== 'cases') throw new Error('Página esperada.')
+    expect(await reader.read({ ...query, cursor: first.page.nextCursor })).toMatchObject({
+      state: 'cases',
+      cases: [{ receipt: { id: secondId } }],
+      page: { limit: 1, nextCursor: null },
+    })
+  })
+
+  test('recuperação Admin: vencimento oculta motivo e recusa confirmação; papel e prazo continuam atuais', async () => {
+    const f = await removalCaseFixture(),
+      captured = await f.repo.capture(f.request),
+      request = {
+        actor: f.request.actor,
+        target: f.request.command.target,
+        cursor: null,
+        limit: 20,
+      },
+      expires = new Date(captured.expiresAt)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: new Date(expires.getTime() + 86400000) })
+      .where(eq(refreshTokenFamilies.id, f.request.actor.sessionId))
+    await current()
+      .db.update(refreshTokens)
+      .set({ expiresAt: new Date(expires.getTime() + 86400000) })
+      .where(eq(refreshTokens.familyId, f.request.actor.sessionId))
+    const expired = await new DrizzleAdultRemovalRecoveryRepository(
+      current().db,
+      () => expires,
+    ).read(request)
+    expect(expired).toMatchObject({
+      state: 'cases',
+      cases: [
+        { receipt: { id: captured.id, snapshotState: 'expired' }, reason: null, canConfirm: false },
+      ],
+    })
+    let ticks = 0
+    const late = new DrizzleAdultRemovalRecoveryRepository(
+      current().db,
+      () => new Date(now.getTime() + (ticks++ < 3 ? 0 : 2000)),
+    )
+    expect(await rejectionOf(() => late.read(request))).toHaveProperty(
+      'code',
+      'ADULT_REMOVAL_CASE_UNAVAILABLE',
+    )
+    await current()
+      .db.update(users)
+      .set({ role: 'staff' })
+      .where(eq(users.id, f.request.actor.userId))
+    expect(
+      await rejectionOf(() =>
+        new DrizzleAdultRemovalRecoveryRepository(current().db, () => now).read(request),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('recuperação Admin: caso que vence depois da projeção não devolve motivo nem confirmação vencidos', async () => {
+    const f = await removalCaseFixture(),
+      receipt = await f.repo.capture(f.request),
+      end = Date.parse(receipt.expiresAt)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: new Date(end + 86400000) })
+      .where(eq(refreshTokenFamilies.id, f.request.actor.sessionId))
+    await current()
+      .db.update(refreshTokens)
+      .set({ expiresAt: new Date(end + 86400000) })
+      .where(eq(refreshTokens.familyId, f.request.actor.sessionId))
+    let ticks = 0
+    const source = new DrizzleAdultRemovalRecoveryRepository(
+      current().db,
+      () => new Date(ticks++ < 7 ? end - 100 : end),
+    )
+    expect(
+      await rejectionOf(() =>
+        source.read({
+          actor: f.request.actor,
+          target: f.request.command.target,
+          cursor: null,
+          limit: 20,
+        }),
+      ),
+    ).toHaveProperty('code', 'ADULT_REMOVAL_CASE_UNAVAILABLE')
+  })
+
+  test('recuperação Admin: SID alheio, revogado ou sobreposto não lê drafts, e uma nova sessão própria recupera motivo vigente', async () => {
+    const f = await removalCaseFixture(),
+      captured = await f.repo.capture(f.request),
+      other = await removalInspector(f.request.command.target.accountId),
+      source = new DrizzleAdultRemovalRecoveryRepository(current().db, () => now),
+      request = {
+        actor: f.request.actor,
+        target: f.request.command.target,
+        cursor: null,
+        limit: 20,
+      }
+    expect(
+      await rejectionOf(() =>
+        source.read({
+          ...request,
+          actor: { ...request.actor, sessionId: other.request.actor.sessionId },
+        }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, request.actor.sessionId))
+    expect(await rejectionOf(() => source.read(request))).toBeInstanceOf(ForbiddenError)
+    const actor = { ...request.actor, sessionId: randomUUID() }
+    await current()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: actor.sessionId,
+        userId: actor.userId,
+        createdAt: now,
+        updatedAt: now,
+        expiresAt: new Date(now.getTime() + 3600000),
+      })
+    await regularStaffRefresh(actor, now)
+    expect(await source.read({ ...request, actor })).toMatchObject({
+      state: 'cases',
+      cases: [{ receipt: { id: captured.id }, reason: f.request.command.reason, canConfirm: true }],
+    })
+    const home = await household()
+    await current()
+      .db.update(refreshTokens)
+      .set({ activeProfileId: home.profileId })
+      .where(eq(refreshTokens.familyId, actor.sessionId))
+    expect(await rejectionOf(() => source.read({ ...request, actor }))).toBeInstanceOf(
+      ForbiddenError,
+    )
+  })
+
   async function confirmedDetachment(accountId?: string) {
     const f = await removalConfirmationFixture(accountId),
       confirmed = await f.operations.confirm(f.confirmation)
@@ -1491,6 +1722,19 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect((await finalization.listPending(50)).map((row) => row.operationId)).not.toContain(
       operationId,
     )
+    const recovered = await new DrizzleAdultRemovalRecoveryRepository(current().db, () => now).read(
+      {
+        actor: f.confirmation.actor,
+        target: f.command.target,
+        cursor: null,
+        limit: 20,
+      },
+    )
+    expect(recovered).toMatchObject({
+      state: 'operation',
+      operation: { operationId, target: f.command.target },
+    })
+    expect(await finalization.read(operationId)).toEqual(receipt)
   })
 
   test('finalização V2 espera a conta antes da operação e concorre com replay da desvinculação', async () => {
@@ -1566,6 +1810,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const f = await removalConfirmationFixture(),
       routes = new Elysia().use(
         adultRemovalAdminRoutes({
+          recovery: new ReadAdultRemovalRecoveryService(
+            new DrizzleAdultRemovalRecoveryRepository(current().db, () => now),
+          ),
           preflight: new ReadAdultRemovalPreflightService(
             new DrizzleAdultRemovalPreflightRepository(current().db, () => now),
           ),
@@ -1596,6 +1843,15 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const before = AdultRemovalAdminPreflightSchema.parse(await preflight.json())
     expect(before.executionState).toBe('paused')
     expect(before.preflight.facts.account?.accountId).toBe(target)
+    const recovery = await send(`/targets/${target}/recovery`)
+    expect(recovery.status).toBe(200)
+    expect(recovery.headers.get('cache-control')).toBe('private, no-store')
+    expect(AdultRemovalAdminRecoverySchema.parse(await recovery.json())).toMatchObject({
+      target: { accountId: target },
+      executionState: 'paused',
+      result: { state: 'cases', cases: [{ receipt: { id: f.draft.id } }] },
+    })
+    expect((await send(`/targets/${target}/recovery?unexpected=1`)).status).toBe(422)
     const command = f.confirmation.command
     const confirmed = await send('/operations', {
       operationId: command.operationId,
@@ -1612,6 +1868,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(after.executionState).toBe('paused')
     expect(after.operation.target.accountId).toBe(target)
     expect(after.finalization).toBeNull()
+    const recovered = await send(`/targets/${target}/recovery`)
+    expect(AdultRemovalAdminRecoverySchema.parse(await recovered.json())).toMatchObject({
+      result: { state: 'operation', operation: { operationId: command.operationId } },
+    })
     expect((await current().db.select().from(users).where(eq(users.id, target)))[0]?.status).toBe(
       'blocked',
     )

@@ -1,5 +1,6 @@
 import {
   AdultRemovalAdminPreflightSchema,
+  AdultRemovalAdminRecoverySchema,
   AdultRemovalAdminStatusSchema,
   type AdultRemovalExecutionState,
 } from '@sistemazero/core/account-removal/admin'
@@ -11,6 +12,7 @@ import { z } from 'zod'
 import type { AdultRemovalCaseService } from '../../../application/internal/adult-removal-case.service'
 import type { AdultRemovalOperationService } from '../../../application/internal/adult-removal-operation.service'
 import type { ReadAdultRemovalPreflightService } from '../../../application/internal/read-adult-removal-preflight.service'
+import type { ReadAdultRemovalRecoveryService } from '../../../application/internal/read-adult-removal-recovery.service'
 import type { DrizzleAdultRemovalFinalizationRepository } from '../../../infrastructure/persistence/drizzle/adult-removal-finalization.repository'
 import { requireInternalToken } from '../internal-auth'
 
@@ -63,6 +65,7 @@ function ownRegularActor(headers: Headers) {
  */
 export function adultRemovalAdminRoutes(deps: {
   preflight: ReadAdultRemovalPreflightService
+  recovery: ReadAdultRemovalRecoveryService
   cases: AdultRemovalCaseService
   operations: AdultRemovalOperationService
   finalizations: Pick<DrizzleAdultRemovalFinalizationRepository, 'read'>
@@ -74,6 +77,28 @@ export function adultRemovalAdminRoutes(deps: {
       set.headers['cache-control'] = 'private, no-store'
       requireInternalToken(headers, deps.internalToken)
     })
+    .get(
+      '/targets/:id/recovery',
+      async ({ headers, params, query }) =>
+        AdultRemovalAdminRecoverySchema.parse({
+          operatorId: ownRegularActor(headers).userId,
+          target: { kind: 'adult_account', accountId: params.id },
+          executionState: deps.executionState,
+          result: await deps.recovery.execute({
+            actor: ownRegularActor(headers),
+            target: { kind: 'adult_account', accountId: params.id },
+            cursor: query.cursor ?? null,
+            limit: query.limit ?? 20,
+          }),
+        }),
+      {
+        params: t.Object({ id: Uuid }),
+        query: z.strictObject({
+          cursor: IdentityUuidSchema.optional(),
+          limit: z.coerce.number().int().min(1).max(50).optional(),
+        }),
+      },
+    )
     .post(
       '/preflight',
       async ({ headers, body }) =>

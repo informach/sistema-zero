@@ -34,6 +34,7 @@ import { InspectHistoryIdentitiesService } from './application/internal/inspect-
 import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from './application/internal/read-adult-removal-preflight.service'
 import { ReadAdultRemovalPurposeService } from './application/internal/read-adult-removal-purpose.service'
+import { ReadAdultRemovalRecoveryService } from './application/internal/read-adult-removal-recovery.service'
 import { ReadConversationDeliveryLifecycleService } from './application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
@@ -96,6 +97,7 @@ import { DrizzleAdultRemovalFinalizationRepository } from './infrastructure/pers
 import { DrizzleAdultRemovalOperationRepository } from './infrastructure/persistence/drizzle/adult-removal-operation.repository'
 import { DrizzleAdultRemovalPreflightRepository } from './infrastructure/persistence/drizzle/adult-removal-preflight.repository'
 import { DrizzleAdultRemovalPurposeRepository } from './infrastructure/persistence/drizzle/adult-removal-purpose.repository'
+import { DrizzleAdultRemovalRecoveryRepository } from './infrastructure/persistence/drizzle/adult-removal-recovery.repository'
 import { DrizzleAdultRemovalSchedule } from './infrastructure/persistence/drizzle/adult-removal-schedule.repository'
 import { DrizzleAgeAssessmentRepository } from './infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from './infrastructure/persistence/drizzle/assurance-policy.repository'
@@ -629,6 +631,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     adultRemovalPreflight: new ReadAdultRemovalPreflightService(
       new DrizzleAdultRemovalPreflightRepository(db, () => new Date()),
+    ),
+    adultRemovalRecovery: new ReadAdultRemovalRecoveryService(
+      new DrizzleAdultRemovalRecoveryRepository(db, () => new Date()),
     ),
     adultRemovalCases: new AdultRemovalCaseService(
       new DrizzleAdultRemovalCaseRepository(db, () => new Date()),

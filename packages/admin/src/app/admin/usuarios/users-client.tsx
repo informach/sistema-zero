@@ -554,6 +554,7 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
       <AdultRemovalDialog
         key={adultRemoval?.id ?? 'fechado'}
         account={adultRemoval}
+        operatorId={currentUser.id}
         onClose={() => {
           setAdultRemoval(null)
           void load()
