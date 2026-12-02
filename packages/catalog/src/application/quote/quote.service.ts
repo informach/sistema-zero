@@ -1,3 +1,4 @@
+import { FamilyQuoteScopeRequestSchema } from '@sistemazero/core/family-commerce'
 import type { FamilyPricingRepository } from '../../domain/ports/family-pricing-repository.port'
 import {
   ClaimFamilyQuoteSchema,
@@ -25,6 +26,10 @@ export class FamilyQuoteService {
         'Novas contratações familiares ainda não foram liberadas.',
       )
     return this.repository.quote(parsed, this.clock())
+  }
+
+  scope(input: unknown) {
+    return this.repository.scope(parseCommand(FamilyQuoteScopeRequestSchema, input))
   }
 
   claim(input: unknown) {

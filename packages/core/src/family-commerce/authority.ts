@@ -2,13 +2,14 @@ import { z } from 'zod'
 import { InstantSchema } from '../contracts'
 import { FAMILY_COMMERCE_AUTHORITY_WINDOW_MS } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
-import { FamilyQuoteCoverageSchema } from './family-quote'
+import { FamilyQuoteCoverageSchema, FamilyQuoteLibrarySelectionSchema } from './family-quote'
 
 /** Consulta interna: conta atestada pelo BFF; não é um corpo público do navegador. */
 export const FamilyCommerceCoverageRequestSchema = z
   .strictObject({
     accountId: IdentityUuidSchema,
     familyId: IdentityUuidSchema,
+    libraries: FamilyQuoteLibrarySelectionSchema.default([]),
   })
   .readonly()
 export type FamilyCommerceCoverageRequest = z.infer<typeof FamilyCommerceCoverageRequestSchema>
@@ -17,6 +18,7 @@ export const FamilyCommerceCoverageResultSchema = z
   .strictObject({
     accountId: IdentityUuidSchema,
     familyId: IdentityUuidSchema,
+    libraries: FamilyQuoteLibrarySelectionSchema,
     checkedAt: InstantSchema,
     validUntil: InstantSchema,
     coverage: FamilyQuoteCoverageSchema,
@@ -26,7 +28,9 @@ export const FamilyCommerceCoverageResultSchema = z
     if (
       elapsed <= 0 ||
       elapsed > FAMILY_COMMERCE_AUTHORITY_WINDOW_MS ||
-      value.coverage.asOf !== value.checkedAt
+      value.coverage.asOf !== value.checkedAt ||
+      JSON.stringify([...value.libraries].sort()) !==
+        JSON.stringify(value.coverage.libraries.map((l) => l.library).sort())
     )
       ctx.addIssue({ code: 'custom', message: 'Janela original da cobertura comercial inválida.' })
   })

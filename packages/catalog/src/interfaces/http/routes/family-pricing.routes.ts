@@ -226,6 +226,18 @@ export function familyPricingRoutes(deps: {
       },
     )
     .post(
+      '/catalog/internal/family-prices/quotes/:id/scope',
+      ({ headers, body, params, set }) => {
+        checkout(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.scope({ quoteId: params.id, ...body })
+      },
+      {
+        params: t.Object({ id }),
+        body: t.Object({ checkoutContextId: id }, { additionalProperties: false }),
+      },
+    )
+    .post(
       '/catalog/internal/family-prices/quotes/:id/claim',
       ({ headers, body, params, set }) => {
         checkout(headers)

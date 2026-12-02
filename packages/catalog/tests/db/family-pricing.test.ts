@@ -63,7 +63,10 @@ const noCoverage = {
   admittedProfiles: 0,
   gameCoveredProfiles: 0,
   freeToolsCoveredProfiles: 0,
-  libraries: [],
+  libraries: [
+    { library: 'school', coveredProfiles: 0 },
+    { library: 'autonomy_coexistence', coveredProfiles: 0 },
+  ],
 }
 let connection: DbConnection | null = null
 let admin: ReturnType<typeof postgres> | null = null
@@ -1408,5 +1411,28 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
           .where(eq(offers.code, 'familia-completa-12-meses-v1'))
       )[0]?.priceCents,
     ).toBe(97000)
+  })
+  test('escopo da cotação lê só as bibliotecas persistidas no contexto, sem claim ou expiração artificial do replay', async () => {
+    const library = await active('biblioteca-school-12-meses-v1'),
+      command = selection(library.offerId),
+      quote = await repository.quote(command, now),
+      request = { quoteId: command.quoteId, checkoutContextId: command.checkoutContextId }
+    expect(await repository.scope(request)).toEqual({ ...request, libraries: ['school'] })
+    const [before] = await current()
+      .db.select()
+      .from(familyPricingQuotes)
+      .where(eq(familyPricingQuotes.id, command.quoteId))
+    expect(before?.claimedOrderId).toBeNull()
+    expect(before?.document).toEqual(quote)
+    const wrong = await repository.scope({ ...request, checkoutContextId: randomUUID() }).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(wrong).toMatchObject({ code: 'FAMILY_QUOTE_NOT_FOUND' })
+    const [after] = await current()
+      .db.select()
+      .from(familyPricingQuotes)
+      .where(eq(familyPricingQuotes.id, command.quoteId))
+    expect(after).toEqual(before)
   })
 })

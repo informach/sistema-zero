@@ -4,7 +4,10 @@ import {
   CreditApplicationReceiptSchema,
   ProfileSelectionReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
-import { FamilyPricingQuoteSchema } from '@sistemazero/core/family-commerce'
+import {
+  FamilyPricingQuoteSchema,
+  FamilyQuoteLibraryScopeSchema,
+} from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 
 export { gatewayFamilyAuthority } from './family-authority.adapter'
@@ -46,6 +49,18 @@ function read<T>(dependency: Dependency, result: GatewayResult, schema: z.ZodTyp
 
 export function gatewayCatalogQuotes(gateway: GatewayClient): CatalogQuotes {
   return {
+    async scope(quoteId, checkoutContextId) {
+      const scope = read(
+        'catalog',
+        await gateway.postSigned(`/catalog/internal/family-prices/quotes/${quoteId}/scope`, {
+          checkoutContextId,
+        }),
+        FamilyQuoteLibraryScopeSchema,
+      )
+      if (scope.quoteId !== quoteId || scope.checkoutContextId !== checkoutContextId)
+        throw new OrderDependencyUnavailableError('catalog', 'Escopo de cotação divergente.')
+      return scope
+    },
     async claim(quoteId, input) {
       // A reserva devolve `{quote, claim}`; o preço vem da cotação persistida no Catalog.
       return read(

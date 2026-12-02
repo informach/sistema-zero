@@ -110,9 +110,9 @@ test('cobertura mantém plano sem perfil alocado e não transforma erro ou outro
     freeToolsCoveredProfiles: 0,
     libraries: [],
   }
-  const source = { accountId, familyId, checkedAt: at, validUntil: until, coverage }
+  const source = { accountId, familyId, libraries: [], checkedAt: at, validUntil: until, coverage }
   const f = fixture(source)
-  expect(await f.port.coverage({ accountId, familyId })).toEqual(coverage)
+  expect(await f.port.coverage({ accountId, familyId, libraries: [] })).toEqual(coverage)
   expect(f.calls[0]?.path).toBe('/members/internal/commerce/coverage')
   for (const invalid of [
     null,
@@ -121,12 +121,12 @@ test('cobertura mantém plano sem perfil alocado e não transforma erro ou outro
     { ...source, accountId: randomUUID() },
     { ...source, coverage: { ...coverage, admittedProfiles: 1, gameCoveredProfiles: 2 } },
   ])
-    expect(await failure(fixture(invalid).port.coverage({ accountId, familyId }))).toBeInstanceOf(
-      OrderDependencyUnavailableError,
-    )
+    expect(
+      await failure(fixture(invalid).port.coverage({ accountId, familyId, libraries: [] })),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
   for (const status of [401, 403, 404, 409, 503])
     expect(
-      await failure(fixture(source, status).port.coverage({ accountId, familyId })),
+      await failure(fixture(source, status).port.coverage({ accountId, familyId, libraries: [] })),
     ).toBeInstanceOf(OrderDependencyUnavailableError)
 })
 
@@ -144,4 +144,42 @@ test('janela vencida na recepção não é reiniciada pelo consumidor', async ()
   expect(await failure(f.port.buyerFamily(accountId))).toBeInstanceOf(
     OrderDependencyUnavailableError,
   )
+})
+
+test('prova de biblioteca faltante, extra ou de outra seleção não é cobertura zero', async () => {
+  const accountId = randomUUID(),
+    familyId = randomUUID(),
+    coverage = {
+      asOf: at,
+      activeFamilyPlan: null,
+      admittedProfiles: 1,
+      gameCoveredProfiles: 0,
+      freeToolsCoveredProfiles: 0,
+      libraries: [{ library: 'matematica', coveredProfiles: 1 }],
+    },
+    source = {
+      accountId,
+      familyId,
+      libraries: ['matematica'],
+      checkedAt: at,
+      validUntil: until,
+      coverage,
+    }
+  expect(
+    await fixture(source).port.coverage({ accountId, familyId, libraries: ['matematica'] }),
+  ).toEqual(coverage)
+  for (const invalid of [
+    { ...source, libraries: [] },
+    { ...source, coverage: { ...coverage, libraries: [] } },
+    {
+      ...source,
+      libraries: ['portugues'],
+      coverage: { ...coverage, libraries: [{ library: 'portugues', coveredProfiles: 0 }] },
+    },
+  ])
+    expect(
+      await failure(
+        fixture(invalid).port.coverage({ accountId, familyId, libraries: ['matematica'] }),
+      ),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
 })

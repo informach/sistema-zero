@@ -32,7 +32,12 @@ export class FamilyCommerceCoverageService {
     assertCurrent()
     if (!scope.family || scope.family.familyId !== request.familyId)
       throw new ForbiddenError('A conta não administra a cobrança desta família.')
-    const coverage = await this.deps.reader.read(scope.family, startedAt, assertCurrent)
+    const coverage = await this.deps.reader.read(
+      scope.family,
+      startedAt,
+      assertCurrent,
+      request.libraries,
+    )
     assertCurrent()
     return FamilyCommerceCoverageResultSchema.parse({
       ...request,

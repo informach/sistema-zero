@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
+import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
 import { eq } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -343,7 +344,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     })
     const service = createFamilyOrderService({
       store: createFamilyOrderStore(db),
-      catalog: { claim: async () => quote },
+      catalog: { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote },
       family: gatewayFamilyAuthority(gateway),
       libraries: gatewayLibraryDirectory(gateway),
       workshops: stages.workshops,
@@ -646,6 +647,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     const coverage = await gatewayFamilyAuthority(gateway).coverage({
       accountId: p.accountId,
       familyId: p.family.familyId,
+      libraries: [publishedLibrary.slug],
     })
     expect(coverage).toMatchObject({
       activeFamilyPlan: null,

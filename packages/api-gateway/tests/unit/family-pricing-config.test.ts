@@ -24,7 +24,11 @@ test('catálogo familiar: escrita e leitura da fonte exigem gestão ativa por JW
   }
 })
 test('cotações e reserva usam HMAC exclusivo do funil; não há curinga administrativo', () => {
-  for (const path of ['quotes', 'quotes/11111111-1111-4111-8111-111111111111/claim']) {
+  for (const path of [
+    'quotes',
+    'quotes/11111111-1111-4111-8111-111111111111/claim',
+    'quotes/11111111-1111-4111-8111-111111111111/scope',
+  ]) {
     const route = registry.resolve('POST', `/catalog/internal/family-prices/${path}`, 'v1')?.route
     expect(route?.auth).toMatchObject({
       required: true,

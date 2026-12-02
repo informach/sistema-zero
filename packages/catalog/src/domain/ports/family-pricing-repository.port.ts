@@ -4,6 +4,8 @@ import type {
   FamilyPricingQuote,
   FamilyPricingStateView,
   FamilyQuoteClaim,
+  FamilyQuoteLibraryScope,
+  FamilyQuoteScopeRequest,
   PrepareFamilyCatalogCommand,
 } from '@sistemazero/core/family-commerce'
 import type {
@@ -29,6 +31,7 @@ export interface FamilyPricingRepository {
   publish(command: PublishFamilyPrice, now: Date): Promise<FamilyPriceRevision>
   withdraw(command: WithdrawFamilyPrice, now: Date): Promise<void>
   quote(command: QuoteFamilyPrices, now: Date): Promise<FamilyPricingQuote>
+  scope(command: FamilyQuoteScopeRequest): Promise<FamilyQuoteLibraryScope>
   claim(
     command: ClaimFamilyQuote,
     clock: () => Date,

@@ -43,7 +43,10 @@ const newFamily: FamilyQuoteCoverage = {
   admittedProfiles: 0,
   gameCoveredProfiles: 0,
   freeToolsCoveredProfiles: 0,
-  libraries: [],
+  libraries: [
+    { library: 'school', coveredProfiles: 0 },
+    { library: 'autonomy_coexistence', coveredProfiles: 0 },
+  ],
 }
 
 function revision(code: string) {
@@ -162,7 +165,10 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
       admittedProfiles: 2,
       gameCoveredProfiles: 2,
       freeToolsCoveredProfiles: 2,
-      libraries: [{ library: 'school' as const, coveredProfiles: 2 }],
+      libraries: [
+        { library: 'school' as const, coveredProfiles: 2 },
+        { library: 'autonomy_coexistence', coveredProfiles: 0 },
+      ],
     }
     for (const code of [
       'arquipelago-mensal-v1',
@@ -363,4 +369,12 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
       'data futura',
     )
   })
+})
+
+test('biblioteca sem cobertura medida explicitamente não é tratada como zero para cobrar', () => {
+  const result = refusal(() =>
+    quote([['biblioteca-school-mensal-v1', 1]], { ...newFamily, libraries: [] }),
+  )
+  expect(result.code).toBe('FAMILY_QUOTE_NOT_ELIGIBLE')
+  expect(result.message).toContain('cobertura')
 })

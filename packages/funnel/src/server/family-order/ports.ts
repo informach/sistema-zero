@@ -10,6 +10,7 @@ import type {
 import type {
   FamilyPricingQuote,
   FamilyQuoteCoverage,
+  FamilyQuoteLibraryScope,
   PricingQuoteSnapshot,
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
@@ -62,7 +63,13 @@ export interface FamilyAuthority {
     familyId: string,
     profileIds: readonly string[],
   ): Promise<boolean>
-  coverage(input: Readonly<{ accountId: string; familyId: string }>): Promise<FamilyQuoteCoverage>
+  coverage(
+    input: Readonly<{
+      accountId: string
+      familyId: string
+      libraries: readonly ActivityLibrarySlug[]
+    }>,
+  ): Promise<FamilyQuoteCoverage>
 }
 /** P1-10 (L1): id da biblioteca publicada com esse slug; nunca inventado pelo checkout. */
 export interface LibraryDirectory {
@@ -77,6 +84,7 @@ export interface WorkshopQuotes {
   >
 }
 export interface CatalogQuotes {
+  scope(quoteId: string, checkoutContextId: string): Promise<FamilyQuoteLibraryScope>
   claim(
     quoteId: string,
     input: Readonly<{ checkoutContextId: string; orderId: string; coverage: FamilyQuoteCoverage }>,

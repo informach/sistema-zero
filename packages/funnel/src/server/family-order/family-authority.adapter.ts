@@ -85,6 +85,8 @@ export function gatewayFamilyAuthority(
         !parsed?.success ||
         parsed.data.accountId !== request.accountId ||
         parsed.data.familyId !== request.familyId ||
+        JSON.stringify([...parsed.data.libraries].sort()) !==
+          JSON.stringify([...request.libraries].sort()) ||
         !isCurrentFamilyCommerceProof(parsed.data, startedAt, clock())
       )
         throw new OrderDependencyUnavailableError(

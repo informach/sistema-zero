@@ -70,6 +70,9 @@ export class FamilyPricingService {
   quote(input: unknown) {
     return this.quotes.quote(input)
   }
+  scope(input: unknown) {
+    return this.quotes.scope(input)
+  }
   claim(input: unknown) {
     return this.quotes.claim(input)
   }

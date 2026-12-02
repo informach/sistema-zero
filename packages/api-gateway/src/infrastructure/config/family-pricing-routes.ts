@@ -27,8 +27,12 @@ export function familyPricingGatewayRoutes(transforms: Route['transforms']): Rou
       rateLimit: { max: Number(limit), windowMs: 60_000, by: 'principal' },
       ...(method === 'POST' ? { maxBodyBytes: Number(maxBody), audit: {} } : {}),
     })),
-    ...['quotes', 'quotes/:id/claim'].map<Route>((path, index) => ({
-      id: `catalog-family-price-${index ? 'claim' : 'quote'}`,
+    ...[
+      ['quote', 'quotes'],
+      ['claim', 'quotes/:id/claim'],
+      ['scope', 'quotes/:id/scope'],
+    ].map<Route>(([id, path]) => ({
+      id: `catalog-family-price-${id}`,
       methods: ['POST'],
       pathPattern: `/catalog/internal/family-prices/${path}`,
       service: 'catalog',

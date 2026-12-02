@@ -1,7 +1,8 @@
 import { AccessGrantSchema } from '@sistemazero/core/access-rights'
+import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
 import {
-  FAMILY_QUOTE_MAX_LIBRARIES,
   FamilyQuoteCoverageSchema,
+  FamilyQuoteLibrarySelectionSchema,
 } from '@sistemazero/core/family-commerce'
 import { and, eq, gt, inArray, isNull, or, sql } from 'drizzle-orm'
 import { licenseCoverage } from '../../../domain/access-rights/access-decision'
@@ -29,11 +30,21 @@ export class DrizzleFamilyCommerceCoverageRepository {
     scope: NonNullable<FamilyCheckoutScope['family']>,
     now: Date,
     assertCurrent: () => void,
+    requestedLibraries: readonly ActivityLibrarySlug[] = [],
   ) {
     const result = await this.db.transaction(
       async (tx) => {
         await tx.execute(sql`set local statement_timeout = '2000ms'`)
         assertCurrent()
+        const selection = FamilyQuoteLibrarySelectionSchema.parse(requestedLibraries),
+          libraries = selection.length
+            ? await tx
+                .select({ id: activityLibraries.id, slug: activityLibraries.slug })
+                .from(activityLibraries)
+                .where(inArray(activityLibraries.slug, [...selection]))
+            : []
+        if (libraries.length !== selection.length) throw new ParentAuthorityUnavailableError()
+        const selectedLibraryIds = libraries.map((library) => library.id)
         const legacy = scope.legacyAccountIds.length
           ? await tx
               .select()
@@ -115,6 +126,12 @@ export class DrizzleFamilyCommerceCoverageRepository {
             and(
               eq(accessGrants.sourceVersion, accessGrantSources.version),
               or(
+                sql`${accessGrants.resource}->>'kind' <> 'activity_library'`,
+                selectedLibraryIds.length
+                  ? inArray(sql`${accessGrants.resource}->>'libraryId'`, selectedLibraryIds)
+                  : sql`false`,
+              ),
+              or(
                 and(
                   eq(accessGrants.beneficiaryKind, 'family'),
                   eq(accessGrants.beneficiaryId, scope.familyId),
@@ -131,7 +148,6 @@ export class DrizzleFamilyCommerceCoverageRepository {
         if (rows.length > 10_000) throw new ParentAuthorityUnavailableError()
         const evidence = new Map<string, GrantEvidence[]>()
         const familyGrants = new Map<string, ReturnType<typeof AccessGrantSchema.parse>[]>()
-        const libraryIds = new Set<string>()
         for (const row of rows) {
           if (
             row.source.kind === 'legacy' &&
@@ -161,11 +177,6 @@ export class DrizzleFamilyCommerceCoverageRepository {
             policyVersion: row.grant.policyVersion,
             status: row.grant.status,
           })
-          if (
-            grant.resource.kind === 'activity_library' &&
-            grant.resource.catalogAudience === 'family'
-          )
-            libraryIds.add(grant.resource.libraryId)
           if (
             beneficiary.kind === 'family' &&
             beneficiary.familyId === scope.familyId &&
@@ -217,15 +228,6 @@ export class DrizzleFamilyCommerceCoverageRepository {
             evidence.set(profileId, list)
           }
         }
-        if (libraryIds.size > FAMILY_QUOTE_MAX_LIBRARIES)
-          throw new ParentAuthorityUnavailableError()
-        const libraries = libraryIds.size
-          ? await tx
-              .select({ id: activityLibraries.id, slug: activityLibraries.slug })
-              .from(activityLibraries)
-              .where(inArray(activityLibraries.id, [...libraryIds]))
-          : []
-        if (libraries.length !== libraryIds.size) throw new ParentAuthorityUnavailableError()
         const covered = (
           profileId: string,
           resource: Parameters<typeof licenseCoverage>[0]['resource'],

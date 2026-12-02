@@ -7,6 +7,7 @@ import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persiste
 import { DrizzleFamilyCommerceCoverageRepository } from '../../src/infrastructure/persistence/drizzle/family-commerce-coverage.repository'
 import {
   accessGrantSources,
+  activityLibraries,
   entitlements,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -224,5 +225,81 @@ describe.skipIf(!accessRightsDatabaseUrl)('cobertura comercial familiar — fato
       gameCoveredProfiles: 1,
       freeToolsCoveredProfiles: 1,
     })
+  })
+  test('mais de vinte bibliotecas próprias não limitam o catálogo e a cobertura mede só a seleção cotada', async () => {
+    const familyId = randomUUID(),
+      profileId = randomUUID(),
+      creator = randomUUID(),
+      owner = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+      beneficiary = { kind: 'family' as const, familyId },
+      libraries = Array.from({ length: 23 }, (_, i) => ({
+        id: randomUUID(),
+        slug: `lib-${randomUUID().slice(0, 8)}-${i}`,
+      })),
+      db = database.connection.db,
+      rights = new DrizzleAccessRightsRepository(db)
+    await db.insert(activityLibraries).values(
+      libraries.map((library) => ({
+        ...library,
+        title: 'Biblioteca teste',
+        description: 'Fatos de cobertura',
+        state: 'published',
+        version: 1,
+        publishedAt: now,
+        createdBy: creator,
+        updatedBy: creator,
+        createdAt: now,
+        updatedAt: now,
+      })),
+    )
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source: owner,
+        beneficiary,
+        profileCapacity: 1,
+        state: 'confirmed',
+        grants: libraries.slice(0, 22).map((library) => ({
+          id: randomUUID(),
+          source: owner,
+          beneficiary,
+          resource: {
+            kind: 'activity_library' as const,
+            libraryId: library.id,
+            catalogAudience: 'family' as const,
+          },
+          actions: ['start'],
+          startsAt: '2026-12-01T00:00:00.000Z',
+          endsAt: '2027-01-01T00:00:00.000Z',
+          policyVersion: 'test-open-catalog-v1',
+          status: 'active',
+        })),
+      },
+      now,
+    )
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId: randomUUID(), source: owner, profileId },
+      now,
+    )
+    const reader = new DrizzleFamilyCommerceCoverageRepository(db),
+      selection = [libraries[21]!.slug, libraries[22]!.slug],
+      scope = { familyId, familyVersion: 1, legacyAccountIds: [creator], profileIds: [profileId] }
+    const coverage = await reader.read(scope, now, () => {}, selection)
+    expect(coverage.libraries).toHaveLength(2)
+    expect(coverage.libraries).toEqual(
+      expect.arrayContaining([
+        { library: selection[0], coveredProfiles: 1 },
+        { library: selection[1], coveredProfiles: 0 },
+      ]),
+    )
+    expect((await reader.read(scope, now, () => {}, [])).libraries).toEqual([])
+    const missing = await reader
+      .read(scope, now, () => {}, ['unknown-library'])
+      .then(
+        () => null,
+        (error: unknown) => error,
+      )
+    expect(missing).toMatchObject({ code: 'PARENT_AUTHORITY_UNAVAILABLE' })
   })
 })

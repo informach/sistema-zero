@@ -5,6 +5,7 @@ import {
   type CreditApplicationReceipt,
   ReserveCreditCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
+import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
 import { eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -113,7 +114,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     let quote = familyQuote(items)
     const service = createFamilyOrderService({
       store,
-      catalog: { claim: async () => quote },
+      catalog: { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote },
       family: stages.family,
       libraries: stages.libraries,
       workshops: stages.workshops,
@@ -1566,10 +1567,11 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('biblioteca sem id publicado recusa com a dependência P1-10, sem cobrar nem gravar pedido', async () => {
-      const ctx = setup([ANNUAL_LIBRARY])
+      const ctx = setup([ANNUAL_LIBRARY]),
+        quote = familyQuote([ANNUAL_LIBRARY])
       const service = createFamilyOrderService({
         store: ctx.store,
-        catalog: { claim: async () => familyQuote([ANNUAL_LIBRARY]) },
+        catalog: { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote },
         family: ctx.stages.family,
         libraries: { publishedLibraryId: async () => null },
         workshops: ctx.stages.workshops,
@@ -1579,7 +1581,11 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         clock: () => now,
         log: () => {},
       })
-      const error = await failure(service.create(ctx.input()))
+      const error = await failure(
+        service.create(
+          ctx.input({ quoteId: quote.snapshot.id, checkoutContextId: quote.checkoutContextId }),
+        ),
+      )
       expect(error instanceof OrderDependencyUnavailableError && error.dependency).toBe('P1-10')
       expect(ctx.payments.calls).toHaveLength(0)
       const stored = await db

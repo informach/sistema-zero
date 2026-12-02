@@ -1,3 +1,20 @@
+## Coordenação — cotação com catálogo aberto, 02/12/2026
+
+Fechada unidade de escopo de bibliotecas: o teto20 pertence à seleção de cotação,
+não ao inventário familiar. Catalog publica leitura mínima quote/context→slugs;
+Funnel correlaciona antes/depois claim; Members mede exatamente a seleção. Prova
+faltante não vira zero. Comando/hash/preços/mandato e recuperação anteriores mantidos.
+Guia: escopo-cotacao-bibliotecas.md. MembersSQL5/10, Catalog33/160, Funnel64/477,
+unidades/HTTP90/315, quatro serviços reais+Gateway5/79; revisão independente dos
+27 arquivos sem bloqueador. CI do novo SHA ainda necessário; nenhuma etapa concluída.
+
+P1-02: fontes Auth atuais publicadas e quatro grupos de tipos do312878db4 verdes;
+CI global cancelado por publicação de outra frente, sem declarar aceite geral.
+Help canônico está em revisão: writer/status/rota/evento na mesma TX e origem aceita
+com lifecycle do perfil, sem confundir autorizador B com criador A. Frontes E6/E7,
+E8 e conversas seguem com reservas específicas. Root assume Hub/free writers e
+integração final; a saída para a próxima tarefa não transfere ajustes para Claude.
+
 ## Coordenação — fontes Auth e configuração da biblioteca, 02/12/2026
 
 Integrei P1-14 até c27dadc2a e publiquei c1a98a342, incluindo as fontes próprias

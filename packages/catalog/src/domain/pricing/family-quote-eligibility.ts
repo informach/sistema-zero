@@ -79,6 +79,11 @@ export function familyQuoteIneligibility(
       return 'O Arquipélago Vagalume já está incluído no plano da família.'
     if (resource.key === 'free_tools' && (base?.benefits.freeTools || plan?.includesFreeTools))
       return 'A criação livre já está incluída no plano da família.'
+    if (
+      draft.benefits.library &&
+      !coverage.libraries.some((entry) => entry.library === draft.benefits.library)
+    )
+      return 'Confira a cobertura desta biblioteca antes de cotar ou reservar a compra.'
     const covered =
       resource.key === 'game'
         ? coverage.gameCoveredProfiles

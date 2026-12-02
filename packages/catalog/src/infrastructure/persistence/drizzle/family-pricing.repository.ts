@@ -5,6 +5,9 @@ import {
   type FamilyPricingStateView,
   FamilyPricingStateViewSchema,
   FamilyQuoteClaimSchema,
+  type FamilyQuoteScopeRequest,
+  FamilyQuoteScopeRequestSchema,
+  familyQuoteLibraryScope,
   type PrepareFamilyCatalogCommand,
 } from '@sistemazero/core/family-commerce'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -704,6 +707,26 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
       })
       return document
     })
+  }
+
+  async scope(input: FamilyQuoteScopeRequest) {
+    const command = FamilyQuoteScopeRequestSchema.parse(input)
+    const [row] = await this.db
+      .select()
+      .from(familyPricingQuotes)
+      .where(
+        and(
+          eq(familyPricingQuotes.id, command.quoteId),
+          eq(familyPricingQuotes.checkoutContextId, command.checkoutContextId),
+        ),
+      )
+      .limit(1)
+    if (!row)
+      throw new FamilyPricingError(
+        'FAMILY_QUOTE_NOT_FOUND',
+        'Cotação não encontrada neste contexto.',
+      )
+    return familyQuoteLibraryScope(storedQuote(row.document))
   }
 
   async claim(input: ClaimFamilyQuote, clock: () => Date, allowNew: boolean) {

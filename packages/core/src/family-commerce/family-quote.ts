@@ -26,6 +26,27 @@ const profileCount = z.number().int().min(0).max(100_000)
 /** Bibliotecas são livres (P1-10); o teto só limita a cotação, sem lista fixa de tipos. */
 export const FAMILY_QUOTE_MAX_LIBRARIES = 20
 
+/** Escopo mínimo de uma cotação persistida; leitura interna sem reservar ou aceitar a compra. */
+export const FamilyQuoteLibrarySelectionSchema = z
+  .array(ActivityLibrarySlugSchema)
+  .max(FAMILY_QUOTE_MAX_LIBRARIES)
+  .refine((values) => new Set(values).size === values.length, 'Biblioteca repetida.')
+  .readonly()
+export const FamilyQuoteScopeRequestSchema = z
+  .strictObject({
+    quoteId: IdentityUuidSchema,
+    checkoutContextId: IdentityUuidSchema,
+  })
+  .readonly()
+export type FamilyQuoteScopeRequest = z.infer<typeof FamilyQuoteScopeRequestSchema>
+export const FamilyQuoteLibraryScopeSchema = z
+  .strictObject({
+    ...FamilyQuoteScopeRequestSchema.unwrap().shape,
+    libraries: FamilyQuoteLibrarySelectionSchema,
+  })
+  .readonly()
+export type FamilyQuoteLibraryScope = z.infer<typeof FamilyQuoteLibraryScopeSchema>
+
 /**
  * Cobertura vigente da família, informada pelo checkout interno a partir das fontes
  * de direito (P1-03). O Catalog não consulta outro serviço: decide sobre esta prova e
@@ -234,3 +255,14 @@ export const FamilyQuoteClaimSchema = z
   })
   .readonly()
 export type FamilyQuoteClaim = z.infer<typeof FamilyQuoteClaimSchema>
+
+/** Projeção pura: só pode ser usada como fonte pelo dono da cotação persistida. */
+export function familyQuoteLibraryScope(quote: FamilyPricingQuote): FamilyQuoteLibraryScope {
+  return FamilyQuoteLibraryScopeSchema.parse({
+    quoteId: quote.snapshot.id,
+    checkoutContextId: quote.checkoutContextId,
+    libraries: [
+      ...new Set(quote.components.flatMap((c) => (c.benefits.library ? [c.benefits.library] : []))),
+    ].sort(),
+  })
+}

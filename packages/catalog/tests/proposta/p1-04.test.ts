@@ -211,7 +211,10 @@ describe.skipIf(!configuredUrl)('P1-04 · probe da cotação familiar no Postgre
             admittedProfiles: 0,
             gameCoveredProfiles: 0,
             freeToolsCoveredProfiles: 0,
-            libraries: [],
+            libraries: [
+              { library: 'school', coveredProfiles: 0 },
+              { library: 'autonomy_coexistence', coveredProfiles: 0 },
+            ],
           },
         },
         { 'x-internal-token': token },

@@ -8,6 +8,7 @@ import {
   fundingGroups,
 } from '@sistemazero/core/commerce/family-order'
 import type { PurchasedOfferComponent } from '@sistemazero/core/family-commerce'
+import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 import { AttentionInputSchema, type AttentionPage } from './family-order/attention'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
@@ -624,12 +625,32 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       }
       const { familyId } = await deps.family.buyerFamily(input.accountId)
       const orderId = stableUuid(input.accountId, input.idempotencyKey)
-      const coverage = await deps.family.coverage({ accountId: input.accountId, familyId })
+      const quoteScope = await deps.catalog.scope(input.quoteId, input.checkoutContextId)
+      if (
+        quoteScope.quoteId !== input.quoteId ||
+        quoteScope.checkoutContextId !== input.checkoutContextId
+      )
+        throw new OrderDependencyUnavailableError('catalog', 'Escopo de cotação divergente.')
+      const coverage = await deps.family.coverage({
+        accountId: input.accountId,
+        familyId,
+        libraries: quoteScope.libraries,
+      })
       const quote = await deps.catalog.claim(input.quoteId, {
         checkoutContextId: input.checkoutContextId,
         orderId,
         coverage,
       })
+      const claimedScope = familyQuoteLibraryScope(quote)
+      if (
+        claimedScope.quoteId !== quoteScope.quoteId ||
+        claimedScope.checkoutContextId !== quoteScope.checkoutContextId ||
+        JSON.stringify(claimedScope.libraries) !== JSON.stringify([...quoteScope.libraries].sort())
+      )
+        throw new OrderDependencyUnavailableError(
+          'catalog',
+          'A seleção reservada diverge da cotação conferida.',
+        )
       const libraryIds: Record<string, string | null> = {}
       for (const component of quote.components) {
         const library = component.benefits.library

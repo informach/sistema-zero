@@ -352,13 +352,13 @@ export function pendingStageDoubles(
     buyerFamily: async () => ({ familyId, assertCurrent() {} }),
     canSelectProfiles: async (_accountId, id, profileIds) =>
       id === familyId && profileIds.every((profileId) => familyProfiles.has(profileId)),
-    coverage: async () => ({
+    coverage: async ({ libraries }) => ({
       asOf: QUOTED_AT,
       activeFamilyPlan: null,
       admittedProfiles: 0,
       gameCoveredProfiles: 0,
       freeToolsCoveredProfiles: 0,
-      libraries: [],
+      libraries: libraries.map((library) => ({ library, coveredProfiles: 0 })),
     }),
   }
   const libraries: LibraryDirectory = { publishedLibraryId: async () => libraryId }
