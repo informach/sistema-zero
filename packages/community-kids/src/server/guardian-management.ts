@@ -4,6 +4,7 @@ import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/rou
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
 import { createGuardianSignupRoute } from '@sistemazero/member-shell/routes/guardian-signup'
 import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
+import { createParentProfileDetailsRoutes } from '@sistemazero/member-shell/routes/parent-profile-details'
 import { publicAuthPost } from '@sistemazero/member-shell/server/gateway'
 import { shell } from './shell'
 
@@ -26,3 +27,8 @@ export const familyProfileCreation = createFamilyProfileCreationRoutes({
 })
 /** Autorizações por propósito: o Auth confere a guarda atual e o login recente do responsável. */
 export const familyConsents = createParentConsentRoutes(shell.session, shell.gateway.gatewayFetch)
+/** Cadastro canônico: só o responsável principal, sessão atual, login recente e versões (CAS). */
+export const familyProfileDetails = createParentProfileDetailsRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
