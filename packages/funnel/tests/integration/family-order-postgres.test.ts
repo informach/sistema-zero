@@ -1,6 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
+import {
+  type CreditApplicationReceipt,
+  ReserveCreditCommandSchema,
+} from '@sistemazero/core/commerce/family-order'
 import { eq, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -13,11 +17,16 @@ import {
   orderCycles,
   schema,
 } from '../../src/db/schema'
+import { createGatewayClient } from '../../src/lib/gateway-client'
 import {
   type CreateFamilyOrderInput,
   createFamilyOrderService,
 } from '../../src/server/checkout-components'
-import { OrderDependencyUnavailableError } from '../../src/server/family-order/ports'
+import { gatewayCredits } from '../../src/server/family-order/gateway-adapters'
+import {
+  type CreditsPort,
+  OrderDependencyUnavailableError,
+} from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import {
@@ -87,7 +96,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   }, 30_000)
 
   /** Uma família nova por cenário, com a compra já descrita pelos itens cotados. */
-  function setup(items: Parameters<typeof familyQuote>[0], balance = 0) {
+  function setup(items: Parameters<typeof familyQuote>[0], balance = 0, creditPort?: CreditsPort) {
     now = new Date('2026-12-01T12:03:00.000Z')
     const stages = pendingStageDoubles()
     const payments = recordingPayments()
@@ -103,7 +112,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       libraries: stages.libraries,
       workshops: stages.workshops,
       payments: payments.port,
-      credits: credits.port,
+      credits: creditPort ?? credits.port,
       members: members.port,
       clock: () => now,
       log: (message) => {
@@ -595,6 +604,50 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   })
 
   describe('recusa, vencimento e compras paralelas', () => {
+    test('recusa durável sem cobrança encerra crédito e pedido sem bloquear nova compra', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const input = ctx.input({ creditCents: 5000 })
+      expect(await failureMessage(ctx.service.create(input))).toBe(
+        'Crédito insuficiente para este pedido.',
+      )
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (!order) throw new Error('Pedido não encontrado.')
+      expect(order).toMatchObject({
+        state: 'canceled',
+        creditState: 'released',
+        creditApplicationId: null,
+      })
+      expect(ctx.payments.created).toHaveLength(0)
+      expect(ctx.credits.calls).toEqual(['reserve'])
+      expect((await ctx.service.create(input)).state).toBe('canceled')
+      expect(ctx.credits.calls).toEqual(['reserve'])
+      ctx.requote([ANNUAL_LIBRARY])
+      expect((await ctx.create()).state).toBe('awaiting_payment')
+    }, 60000)
+
+    test('recusa durável após expiração conclui a liberação local sem revisão falsa', async () => {
+      const source = inMemoryCredits(0)
+      let expire = async (_orderId: string) => {}
+      const ctx = setup([ANNUAL_LIBRARY], 0, {
+        ...source.port,
+        reserve: async (command) => {
+          await expire(command.orderId)
+          return source.port.reserve(command)
+        },
+      })
+      expire = async (orderId) => {
+        await ctx.store.closeUncharged(orderId, 'expired', now)
+      }
+      const input = ctx.input({ creditCents: 5000 })
+      expect(await failureMessage(ctx.service.create(input))).toBe(
+        'Crédito insuficiente para este pedido.',
+      )
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      expect(order).toMatchObject({ state: 'expired', creditState: 'released' })
+      expect(ctx.payments.created).toHaveLength(0)
+      expect(await ctx.attention()).not.toContain(order?.id)
+    }, 60000)
+
     test('assinatura que nem chega a ser criada encerra tudo: avulso não é cobrado e o crédito volta', async () => {
       const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY], 10_000)
       ctx.payments.behavior.subscription = 'rejected'
@@ -751,9 +804,11 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
 
     test('crédito que o Payments recusa depois do pagamento para em revisão, sem repetir para sempre', async () => {
       const ctx = setup([ANNUAL_LIBRARY], 10_000)
-      const order = await ctx.create({ creditCents: 5_000 })
+      const input = ctx.input({ creditCents: 5_000 })
+      const order = await ctx.service.create(input)
       const [application] = [...ctx.credits.applications.keys()]
-      ctx.credits.forceRelease(application as string)
+      if (!application) throw new Error('Reserva de ensaio ausente.')
+      ctx.credits.forceRelease(application)
       expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
         200,
       )
@@ -761,7 +816,147 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(view.state).toBe('needs_review')
       expect(view.components[0]?.reviewReason).toContain('recusou aplicar o crédito')
       expect(ctx.members.commands).toHaveLength(0)
+      const attempts = ctx.credits.calls.length
+      now = new Date('2026-12-01T12:20:00.000Z')
+      await ctx.service.runCycle()
+      await ctx.service.create(input)
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      expect(ctx.credits.calls.length).toBe(attempts)
+      expect((await ctx.store.detail(order.orderId))?.order.creditState).toBe('reserved')
+      expect(await ctx.attention()).toContain(order.orderId)
     }, 60_000)
+
+    test('erro HTTP genérico de crédito não libera intenção e a mesma operação pode retomar', async () => {
+      const credits = inMemoryCredits(10000)
+      let outage = true
+      const fetchImpl: typeof fetch = Object.assign(
+        async (_target: string | URL | Request, init?: RequestInit) => {
+          if (outage)
+            return Response.json(
+              { error: { code: 'NOT_FOUND', message: 'Rota temporariamente ausente.' } },
+              { status: 404 },
+            )
+          const command = ReserveCreditCommandSchema.parse(JSON.parse(String(init?.body)))
+          return Response.json(await credits.port.reserve(command), { status: 201 })
+        },
+        { preconnect() {} },
+      )
+      const port = gatewayCredits(
+        createGatewayClient({
+          baseUrl: 'http://payments.test',
+          consumerId: 'funnel',
+          hmacSecret: 'segredo-de-teste',
+          fetchImpl,
+        }),
+      )
+      const ctx = setup([ANNUAL_LIBRARY], 10000, port)
+      const input = ctx.input({ creditCents: 5000 })
+      expect(await failure(ctx.service.create(input))).toBeInstanceOf(
+        OrderDependencyUnavailableError,
+      )
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (!order) throw new Error('Intenção de ensaio não persistida.')
+      expect(order.state).toBe('awaiting_payment')
+      expect(order.creditState).toBe('pending')
+      expect(ctx.payments.calls).toHaveLength(0)
+      outage = false
+      await ctx.service.create(input)
+      expect(ctx.payments.calls).toHaveLength(1)
+      expect(credits.states()).toEqual(['reserved'])
+    })
+
+    test('dinheiro confirmado com crédito temporariamente indisponível aparece após cinco minutos', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10000)
+      const order = await ctx.create({ creditCents: 5000 })
+      ctx.credits.fail({ call: 'apply', mode: 'down' })
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        502,
+      )
+      now = new Date(Date.parse(PAID_AT) + 5 * 60000 - 1)
+      expect(await ctx.attention()).not.toContain(order.orderId)
+      now = new Date(Date.parse(PAID_AT) + 5 * 60000 + 1)
+      expect(await ctx.attention()).toContain(order.orderId)
+      expect(ctx.members.commands).toHaveLength(0)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.components[0]?.fundingState).toBe('pending')
+      expect(detail?.order.creditState).toBe('reserved')
+      const attention = (await ctx.service.attention()).find(
+        (entry) => entry.orderId === order.orderId,
+      )
+      expect(attention?.credit).toEqual({ state: 'reserved', requiresReview: false })
+    })
+
+    test('outro componente que aguarda pagamento não vira alerta de crédito por um plano já entregue', async () => {
+      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY], 10000)
+      const order = await ctx.create({ creditCents: 5000 })
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      now = new Date(Date.parse(PAID_AT) + 6 * 60000)
+      expect(await ctx.attention()).not.toContain(order.orderId)
+      expect(ctx.members.commands).toHaveLength(1)
+    })
+
+    test('erro tardio não põe em revisão o crédito cuja aplicação já foi confirmada', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10000)
+      const order = await ctx.create({ creditCents: 5000 })
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        200,
+      )
+      await ctx.store.holdCredit(order.orderId, 'Erro de uma tentativa anterior.', now)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.order.creditState).toBe('applied')
+      expect(detail?.order.state).toBe('fulfilled')
+      expect(detail?.components[0]?.reviewReason).toBeNull()
+    })
+
+    const changedReceipts: Record<
+      string,
+      (receipt: CreditApplicationReceipt) => CreditApplicationReceipt
+    > = {
+      operation: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, operationId: randomUUID() },
+      }),
+      account: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, accountId: randomUUID() },
+      }),
+      order: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, orderId: randomUUID() },
+      }),
+      amount: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, amountCents: 1 },
+      }),
+      application: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, id: randomUUID() },
+      }),
+    }
+    for (const [field, change] of Object.entries(changedReceipts))
+      test(`serviço recusa recibo de apply com ${field} divergente e recupera sem cobrar de novo`, async () => {
+        const source = inMemoryCredits(10000)
+        let divergent = true
+        const port: CreditsPort = {
+          ...source.port,
+          async apply(id) {
+            const receipt = await source.port.apply(id)
+            return divergent ? change(receipt) : receipt
+          },
+        }
+        const ctx = setup([ANNUAL_LIBRARY], 10000, port)
+        const order = await ctx.create({ creditCents: 5000 })
+        const event = paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT)
+        expect(await ctx.webhook(event)).toBe(502)
+        expect((await ctx.store.detail(order.orderId))?.order.creditState).toBe('reserved')
+        expect(ctx.members.commands).toHaveLength(0)
+        divergent = false
+        expect(await ctx.webhook(event)).toBe(200)
+        expect(ctx.payments.calls).toHaveLength(1)
+        expect(source.states()).toEqual(['applied'])
+        expect(source.available()).toBe(5000)
+        expect(ctx.members.commands).toHaveLength(1)
+      })
   })
 
   describe('integridade da entrega', () => {

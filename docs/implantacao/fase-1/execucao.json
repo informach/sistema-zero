@@ -14,9 +14,9 @@
   "releaseState": "not_released",
   "executionProtocol": {
     "changedOn": "2026-12-02",
-    "direction": "Direção02/12: coordenação mantém correções/revisão/integração P1-02 e P1-05; a frente que entregou P1-05 recebe a implementação geral P1-09. P1-03 entregue, com aceite integrado pendente P1-02. Não integrar6bfa7a7f4 inteiro; Funnel0028 publicada é imutável. Nenhum aceite/liberação presumido.",
-    "activeTask": "P1-02",
-    "parallelAuthorizedTasks": ["P1-09"],
+    "direction": "Direção02/12: coordenação corrige P1-05; P1-02 permanece em implementação pela outra sessão e só será revisada/integrada após sua entrega. A frente que entregou P1-05 recebe P1-09. P1-03 entregue, com aceite integrado pendente P1-02. Não integrar6bfa7a7f4 inteiro; Funnel0028 publicada é imutável. Nenhum aceite/liberação presumido.",
+    "activeTask": "P1-05",
+    "parallelAuthorizedTasks": ["P1-02", "P1-09"],
     "externalFrontHandoff": "Repasse P1-09 autorizado pela direção02/12, em docs/implantacao/fase-1/repasse-implementacao-p1-09.md. Módulos próprios Core/Members/Admin; registrar hooks e próxima migration livre antes de editar/gerar. P1-05 financeira exclusivamente com a coordenação; sete achados adicionais em revisao-complementar-p1-05.md. A outra frente P1-02/P1-10 segue seu escopo já definido; nenhuma nova tarefa inferida para ela. Todos os ajustes são da coordenação.",
     "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
     "efficiencyDocument": "docs/implantacao/fase-1/eficiencia-execucao.md",
@@ -1590,6 +1590,21 @@
           "additionalFindings": 7,
           "sourceReview": "readonly_independent_at2d0bb8b62; raw_snapshot_hash_already_fixed_not_reflagged",
           "scope": "Unknown execution never expires by time; recoverable subscription not canceled; canonical first period only. External front assigned P1-09. No real charge, production or sale activation."
+        },
+        {
+          "kind": "credit_refusal_review_and_attention_corrections",
+          "plan": "docs/superpowers/plans/2026-12-02-recusa-recuperacao-credito-p1-05.md",
+          "migration": "Payments0033_purple_sway_generated",
+          "red": [
+            "Payments5pass/1fail: same operation changes from refused to reserved after another credit release",
+            "Funnel1pass/1fail: false review after expiration before negative receipt"
+          ],
+          "funnelSql": { "passed": 45, "failed": 0, "assertions": 314 },
+          "paymentsSql": { "passed": 7, "failed": 0, "assertions": 35 },
+          "contractAndLegacy": { "passed": 148, "failed": 0, "assertions": 633 },
+          "paymentsHttp": { "passed": 93, "failed": 0, "assertions": 337 },
+          "remoteQualification": "pending_new_commit_types_sql_and_rollout",
+          "scope": "Durable refusal in same Payments operation, op/account locks, conservative old errors, tuple correlation, atomic local close, review suspension and own confirmed funding alert. Canonical first period, lost-payment recovery, fair worker, covered cycle disposition and paginated attention remain pending. P1-05 open; no real charge or sale activation."
         }
       ],
       "limitations": [

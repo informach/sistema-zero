@@ -75,6 +75,7 @@ import {
   pintaRecoveryHelpRoutes,
 } from './routes/pinta-recovery-help.routes'
 import { profileCapacityRoutes } from './routes/profile-capacity.routes'
+import { scholarshipRoutes } from './routes/scholarship.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
@@ -94,6 +95,8 @@ export interface HttpDeps {
   adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
   /** P1-05: entrega de componentes comprados (só o funil, pelo Gateway). */
   commerceFulfillment?: Parameters<typeof commerceFulfillmentRoutes>[0]
+  /** P1-09: bolsas próprias (equipe e área dos responsáveis). */
+  scholarships?: Parameters<typeof scholarshipRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
@@ -439,6 +442,7 @@ export function createServer(deps: HttpDeps) {
     deps.commerceFulfillment ? commerceFulfillmentRoutes(deps.commerceFulfillment) : new Elysia(),
   )
   app.use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
+  app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())

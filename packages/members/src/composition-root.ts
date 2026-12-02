@@ -1429,6 +1429,23 @@ export async function createApplication(env: Env): Promise<Application> {
     parentControls,
     usage: usageTime,
   })
+  // P1-09: bolsas próprias (módulo próprio; ver scholarships.composition.ts).
+  const scholarships = createScholarships({
+    db,
+    sql: connection.sql,
+    env,
+    clock,
+    logger,
+    auth: authGateway,
+    messaging:
+      env.GATEWAY_URL && env.MEMBERS_HMAC_SECRET
+        ? createGatewayMessagingClient({
+            gatewayUrl: env.GATEWAY_URL,
+            consumerId: 'members',
+            hmacSecret: env.MEMBERS_HMAC_SECRET,
+          })
+        : null,
+  })
   // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
   const familyProfileSources = new FamilyProfileSourcesService(
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
@@ -1466,6 +1483,7 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
+    ...scholarships.httpDeps,
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN
         ? {
@@ -1962,6 +1980,7 @@ export async function createApplication(env: Env): Promise<Application> {
     async start() {
       publicationWorker?.start()
       accessRights.start()
+      scholarships.start()
       if (studioBuilder.executionAvailable || studioBuilder.adultExecutionAvailable)
         studioBuilderCoordinator.start()
       stopLiveRecording = liveRecording?.start()
@@ -2043,6 +2062,7 @@ export async function createApplication(env: Env): Promise<Application> {
       if (renewalReminderTimer) clearInterval(renewalReminderTimer)
       if (bootCycleTimer) clearTimeout(bootCycleTimer)
       await accessRights.stop()
+      await scholarships.stop()
       await studioBuilderCoordinator.stop()
       await stopLiveRecording?.()
       if (adultJourneySeed) await adultJourneySeed
@@ -2069,3 +2089,4 @@ import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learn
 import { DrizzleLearningPreferencesRepository } from './infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'
+import { createScholarships } from './scholarships.composition'

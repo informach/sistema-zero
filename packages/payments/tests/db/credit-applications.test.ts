@@ -2,11 +2,16 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
-import { DrizzleCreditApplicationRepository } from '../../src/infrastructure/persistence/drizzle/credit-application.repository'
+import {
+  CreditNotAvailableError,
+  DrizzleCreditApplicationRepository,
+} from '../../src/infrastructure/persistence/drizzle/credit-application.repository'
 import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { silentLogger } from '../fakes/in-memory'
 import { prepareTestDatabase } from './test-database'
 
 const databaseUrl = await prepareTestDatabase('sistemazero_credit_applications_test')
@@ -81,6 +86,117 @@ describe.skipIf(!databaseUrl)('P1-05: aplicação de crédito no PostgreSQL real
     )
     expect(await credits.balance(consumer, accountId)).toBe(10100)
   }, 30_000)
+
+  test('recusa de reserva permanece negativa após outro crédito ser liberado', async () => {
+    const accountId = randomUUID()
+    await credits.issue(
+      { consumerId: consumer, accountId, amountCents: 5000, reference: 'recusa-duravel' },
+      now,
+    )
+    const other = await credits.reserve(
+      consumer,
+      {
+        operationId: randomUUID(),
+        accountId,
+        orderId: randomUUID(),
+        amountCents: 1000,
+      },
+      now,
+    )
+    const command = {
+      operationId: randomUUID(),
+      accountId,
+      orderId: randomUUID(),
+      amountCents: 5000,
+    }
+    // A decisão A já aconteceu, mas sua resposta só será usada depois do retry B.
+    const delayedRefusal = await failure(credits.reserve(consumer, command, now))
+    expect(delayedRefusal).toBe('Crédito insuficiente para este pedido.')
+    const refusalError = await credits.reserve(consumer, command, now).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(refusalError).toBeInstanceOf(CreditNotAvailableError)
+    expect(
+      buildErrorResponse({ code: 'UNKNOWN', error: refusalError, logger: silentLogger }),
+    ).toMatchObject({
+      status: 422,
+      body: { error: { code: 'CREDIT_RESERVATION_REFUSED' } },
+    })
+    await credits.transition(consumer, other.application.id, 'released', now)
+    const restarted = new DrizzleCreditApplicationRepository(connection.db)
+    expect(await failure(restarted.reserve(consumer, command, now))).toBe(delayedRefusal)
+    expect(
+      await failure(restarted.reserve(consumer, command, new Date('2036-12-01T12:00:00Z'))),
+    ).toBe(delayedRefusal)
+    expect(await credits.balance(consumer, accountId)).toBe(5000)
+    const [refusal] = await connection.sql`select id, state from payments.credit_applications
+      where consumer_id=${consumer} and operation_id=${command.operationId}`
+    expect(refusal?.state).toBe('refused')
+    if (!refusal) throw new Error('Decisão negativa não persistida.')
+    for (const target of ['applied', 'released'] as const)
+      expect(await failure(credits.transition(consumer, refusal.id, target, now))).toBe(
+        'Esta reserva foi recusada; crie outro pedido para tentar novamente.',
+      )
+    for (const changed of [
+      { ...command, amountCents: 1 },
+      { ...command, orderId: randomUUID() },
+      { ...command, accountId: randomUUID() },
+    ])
+      expect(await failure(credits.reserve(consumer, changed, now))).toBe(
+        'Esta operação já foi usada com outro pedido.',
+      )
+    const anotherOrder = await credits.reserve(
+      consumer,
+      {
+        ...command,
+        operationId: randomUUID(),
+        orderId: randomUUID(),
+      },
+      now,
+    )
+    expect(anotherOrder.application.state).toBe('reserved')
+  }, 30000)
+
+  test('mesma operação concorrente com contas diferentes não vira duas reservas', async () => {
+    const accounts = [randomUUID(), randomUUID()]
+    const operationId = randomUUID()
+    const orderId = randomUUID()
+    for (const accountId of accounts)
+      await credits.issue(
+        {
+          consumerId: consumer,
+          accountId,
+          amountCents: 5000,
+          reference: 'op-concorrente',
+        },
+        now,
+      )
+    const outcomes = await Promise.all(
+      accounts.map((accountId) =>
+        failure(
+          credits.reserve(
+            consumer,
+            {
+              operationId,
+              accountId,
+              orderId,
+              amountCents: 5000,
+            },
+            now,
+          ),
+        ),
+      ),
+    )
+    expect(outcomes.filter((value) => value === null)).toHaveLength(1)
+    expect(
+      outcomes.filter((value) => value === 'Esta operação já foi usada com outro pedido.'),
+    ).toHaveLength(1)
+    const balances = await Promise.all(
+      accounts.map((accountId) => credits.balance(consumer, accountId)),
+    )
+    expect(balances.sort((a, b) => a - b)).toEqual([0, 5000])
+  }, 30000)
 
   test('mesma referência de emissão com outro valor conflita sem mudar o saldo', async () => {
     const input = {

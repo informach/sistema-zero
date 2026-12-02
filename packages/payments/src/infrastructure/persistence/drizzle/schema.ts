@@ -916,7 +916,9 @@ export const creditApplications = paymentsSchema.table(
     accountId: uuid('account_id').notNull(),
     orderId: uuid('order_id').notNull(),
     amountCents: integer('amount_cents').notNull(),
-    state: text('state').$type<'reserved' | 'applied' | 'released' | 'reversed'>().notNull(),
+    state: text('state')
+      .$type<'reserved' | 'applied' | 'released' | 'reversed' | 'refused'>()
+      .notNull(),
     operationId: uuid('operation_id').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -924,7 +926,7 @@ export const creditApplications = paymentsSchema.table(
   (t) => [
     check(
       'credit_applications_state_check',
-      sql`${t.state} in ('reserved', 'applied', 'released', 'reversed')`,
+      sql`${t.state} in ('reserved', 'applied', 'released', 'reversed', 'refused')`,
     ),
     check('credit_applications_amount_check', sql`${t.amountCents} > 0`),
     uniqueIndex('credit_applications_operation_uq').on(t.consumerId, t.operationId),

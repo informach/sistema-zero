@@ -68,6 +68,7 @@ import type {
 import type { MoradaHouse } from '@sistemazero/core/morada'
 import type { Palette } from '@sistemazero/core/palette'
 import type { PensaOperationStep, PensaOperationView } from '@sistemazero/core/pensa'
+import type { ScholarshipRenewal, ScholarshipScope } from '@sistemazero/core/scholarships'
 import type {
   StudioProAssistanceJournal,
   StudioProBuilderCost,
@@ -5042,6 +5043,275 @@ export const accessShadowObservations = members.table(
   ],
 )
 
+/**
+ * P1-09: bolsas próprias. Programa, orçamento, concessão e períodos são canônicos aqui; o acesso
+ * sai por uma fonte positiva `scholarship` (P1-03). Nenhuma linha vira venda, pagamento ou nota.
+ */
+export const scholarshipPrograms = members.table(
+  'scholarship_programs',
+  {
+    id: uuid('id').primaryKey(),
+    ownerKind: text('owner_kind').notNull(),
+    ownerInstitutionId: uuid('owner_institution_id'),
+    name: text('name').notNull(),
+    criteria: text('criteria').notNull(),
+    eligibility: text('eligibility').notNull(),
+    scope: jsonb('scope').$type<ScholarshipScope>().notNull(),
+    renewal: jsonb('renewal').$type<ScholarshipRenewal>().notNull(),
+    state: text('state').notNull(),
+    version: integer('version').notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'scholarship_programs_owner_check',
+      sql`(${t.ownerKind} = 'platform' and ${t.ownerInstitutionId} is null) or (${t.ownerKind} = 'institution' and ${t.ownerInstitutionId} is not null)`,
+    ),
+    check('scholarship_programs_state_check', sql`${t.state} in ('draft', 'active', 'closed')`),
+    check('scholarship_programs_version_check', sql`${t.version} > 0`),
+    check(
+      'scholarship_programs_text_check',
+      sql`char_length(${t.name}) between 3 and 120 and char_length(${t.criteria}) between 10 and 2000 and char_length(${t.eligibility}) between 3 and 1000`,
+    ),
+    index('scholarship_programs_state_idx').on(t.state, t.updatedAt),
+  ],
+)
+
+export const scholarshipBudgets = members.table(
+  'scholarship_budgets',
+  {
+    id: uuid('id').primaryKey(),
+    programId: uuid('program_id')
+      .notNull()
+      .references(() => scholarshipPrograms.id, { onDelete: 'restrict' }),
+    startsOn: date('starts_on', { mode: 'string' }).notNull(),
+    endsOn: date('ends_on', { mode: 'string' }).notNull(),
+    placesLimit: integer('places_limit'),
+    amountLimitCents: bigint('amount_limit_cents', { mode: 'number' }),
+    awardValueCents: bigint('award_value_cents', { mode: 'number' }),
+    placesReserved: integer('places_reserved').notNull().default(0),
+    amountReservedCents: bigint('amount_reserved_cents', { mode: 'number' }).notNull().default(0),
+    version: integer('version').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'scholarship_budgets_limit_check',
+      sql`${t.placesLimit} is not null or ${t.amountLimitCents} is not null`,
+    ),
+    check(
+      'scholarship_budgets_value_check',
+      sql`(${t.amountLimitCents} is null) = (${t.awardValueCents} is null) and (${t.awardValueCents} is null or ${t.awardValueCents} > 0)`,
+    ),
+    check('scholarship_budgets_window_check', sql`${t.endsOn} > ${t.startsOn}`),
+    check(
+      'scholarship_budgets_places_check',
+      sql`${t.placesReserved} >= 0 and (${t.placesLimit} is null or (${t.placesLimit} > 0 and ${t.placesReserved} <= ${t.placesLimit}))`,
+    ),
+    check(
+      'scholarship_budgets_amount_check',
+      sql`${t.amountReservedCents} >= 0 and (${t.amountLimitCents} is null or (${t.amountLimitCents} > 0 and ${t.amountReservedCents} <= ${t.amountLimitCents}))`,
+    ),
+    check('scholarship_budgets_version_check', sql`${t.version} > 0`),
+    index('scholarship_budgets_program_idx').on(t.programId, t.startsOn),
+  ],
+)
+
+export const scholarshipAwards = members.table(
+  'scholarship_awards',
+  {
+    id: uuid('id').primaryKey(),
+    programId: uuid('program_id')
+      .notNull()
+      .references(() => scholarshipPrograms.id, { onDelete: 'restrict' }),
+    familyId: uuid('family_id').notNull(),
+    profileIds: uuid('profile_ids').array().notNull(),
+    /** Termos congelados na indicação: mudar o programa não muda concessões existentes. */
+    scope: jsonb('scope').$type<ScholarshipScope>().notNull(),
+    renewal: jsonb('renewal').$type<ScholarshipRenewal>().notNull(),
+    state: text('state').notNull(),
+    version: integer('version').notNull(),
+    requestedBy: uuid('requested_by').notNull(),
+    decidedBy: uuid('decided_by'),
+    decidedAt: timestamp('decided_at', { withTimezone: true }),
+    renewalsUsed: integer('renewals_used').notNull().default(0),
+    sourceVersion: integer('source_version').notNull().default(0),
+    periodIndex: integer('period_index'),
+    periodStartsAt: timestamp('period_starts_at', { withTimezone: true }),
+    periodEndsAt: timestamp('period_ends_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'scholarship_awards_state_check',
+      sql`${t.state} in ('pending', 'active', 'rejected', 'canceled', 'revoked', 'ended')`,
+    ),
+    check('scholarship_awards_version_check', sql`${t.version} > 0`),
+    check('scholarship_awards_profiles_check', sql`cardinality(${t.profileIds}) between 1 and 100`),
+    check(
+      'scholarship_awards_decision_check',
+      sql`(${t.state} = 'pending') = (${t.decidedBy} is null) and (${t.decidedBy} is null) = (${t.decidedAt} is null)`,
+    ),
+    // Quem indica não aprova: segunda barreira da regra da direção.
+    check(
+      'scholarship_awards_four_eyes_check',
+      sql`${t.state} not in ('active', 'revoked', 'ended') or ${t.decidedBy} <> ${t.requestedBy}`,
+    ),
+    check(
+      'scholarship_awards_period_check',
+      sql`((${t.periodIndex} is null) = (${t.state} in ('pending', 'rejected', 'canceled'))) and (${t.periodIndex} is null) = (${t.periodEndsAt} is null) and (${t.periodIndex} is null) = (${t.periodStartsAt} is null) and (${t.periodEndsAt} is null or ${t.periodEndsAt} > ${t.periodStartsAt})`,
+    ),
+    check(
+      'scholarship_awards_counters_check',
+      sql`${t.renewalsUsed} >= 0 and ${t.sourceVersion} >= 0`,
+    ),
+    index('scholarship_awards_state_idx').on(t.state, t.periodEndsAt, t.id),
+    index('scholarship_awards_list_idx').on(t.state, t.updatedAt, t.id),
+    index('scholarship_awards_family_idx').on(t.familyId),
+    index('scholarship_awards_program_idx').on(t.programId, t.state),
+  ],
+)
+
+/** Texto restrito (justificativa e motivos): tabela própria, lida só pelo detalhe restrito. */
+export const scholarshipAwardNotes = members.table(
+  'scholarship_award_notes',
+  {
+    id: uuid('id').primaryKey(),
+    awardId: uuid('award_id')
+      .notNull()
+      .references(() => scholarshipAwards.id, { onDelete: 'restrict' }),
+    kind: text('kind').notNull(),
+    text: text('text').notNull(),
+    authorUserId: uuid('author_user_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'scholarship_award_notes_kind_check',
+      sql`${t.kind} in ('nomination', 'rejection', 'cancellation', 'revocation', 'renewal')`,
+    ),
+    check('scholarship_award_notes_text_check', sql`char_length(${t.text}) between 10 and 2000`),
+    index('scholarship_award_notes_award_idx').on(t.awardId, t.createdAt),
+  ],
+)
+
+export const scholarshipAwardPeriods = members.table(
+  'scholarship_award_periods',
+  {
+    awardId: uuid('award_id')
+      .notNull()
+      .references(() => scholarshipAwards.id, { onDelete: 'restrict' }),
+    periodIndex: integer('period_index').notNull(),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
+    sourceVersion: integer('source_version').notNull(),
+    budgetId: uuid('budget_id')
+      .notNull()
+      .references(() => scholarshipBudgets.id, { onDelete: 'restrict' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.awardId, t.periodIndex] }),
+    check('scholarship_award_periods_index_check', sql`${t.periodIndex} >= 1`),
+    check('scholarship_award_periods_window_check', sql`${t.endsAt} > ${t.startsAt}`),
+  ],
+)
+
+/** Uma reserva por concessão e período: replay, ACK perdido e corrida não consomem duas vezes. */
+export const scholarshipBudgetReservations = members.table(
+  'scholarship_budget_reservations',
+  {
+    id: uuid('id').primaryKey(),
+    budgetId: uuid('budget_id')
+      .notNull()
+      .references(() => scholarshipBudgets.id, { onDelete: 'restrict' }),
+    awardId: uuid('award_id')
+      .notNull()
+      .references(() => scholarshipAwards.id, { onDelete: 'restrict' }),
+    periodIndex: integer('period_index').notNull(),
+    places: integer('places').notNull(),
+    amountCents: bigint('amount_cents', { mode: 'number' }).notNull(),
+    state: text('state').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    releasedAt: timestamp('released_at', { withTimezone: true }),
+  },
+  (t) => [
+    unique('scholarship_budget_reservations_period_uq').on(t.awardId, t.periodIndex),
+    check(
+      'scholarship_budget_reservations_state_check',
+      sql`${t.state} in ('consumed', 'released')`,
+    ),
+    check(
+      'scholarship_budget_reservations_release_check',
+      sql`(${t.state} = 'released') = (${t.releasedAt} is not null)`,
+    ),
+    check(
+      'scholarship_budget_reservations_values_check',
+      sql`${t.places} = 1 and ${t.amountCents} >= 0 and ${t.periodIndex} >= 1`,
+    ),
+    index('scholarship_budget_reservations_budget_idx').on(t.budgetId, t.state),
+  ],
+)
+
+/** Livro de idempotência e histórico (sem texto restrito): o mesmo operationId devolve o recibo. */
+export const scholarshipOperations = members.table(
+  'scholarship_operations',
+  {
+    id: uuid('id').primaryKey(),
+    kind: text('kind').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    actorUserId: uuid('actor_user_id'),
+    programId: uuid('program_id'),
+    awardId: uuid('award_id'),
+    result: jsonb('result').$type<unknown>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('scholarship_operations_hash_check', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+    index('scholarship_operations_award_idx').on(t.awardId, t.createdAt),
+    index('scholarship_operations_program_idx').on(t.programId, t.createdAt),
+  ],
+)
+
+/** Saída durável dos avisos à família: uma linha por concessão, período e tipo. */
+export const scholarshipNotifications = members.table(
+  'scholarship_notifications',
+  {
+    id: uuid('id').primaryKey(),
+    awardId: uuid('award_id')
+      .notNull()
+      .references(() => scholarshipAwards.id, { onDelete: 'restrict' }),
+    periodIndex: integer('period_index').notNull(),
+    kind: text('kind').notNull(),
+    state: text('state').notNull(),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    sentAt: timestamp('sent_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('scholarship_notifications_uq').on(t.awardId, t.periodIndex, t.kind),
+    check(
+      'scholarship_notifications_kind_check',
+      sql`${t.kind} in ('awarded', 'expiring', 'renewed', 'ended')`,
+    ),
+    check(
+      'scholarship_notifications_state_check',
+      sql`${t.state} in ('pending', 'sent', 'skipped')`,
+    ),
+    check(
+      'scholarship_notifications_sent_check',
+      sql`(${t.state} = 'sent') = (${t.sentAt} is not null) and ${t.attempts} >= 0`,
+    ),
+    index('scholarship_notifications_due_idx').on(t.state, t.nextAttemptAt),
+  ],
+)
+
 export const schema = {
   learningPreferences,
   learningLessonSubjects,
@@ -5058,6 +5328,14 @@ export const schema = {
   accessWorkContinuity,
   accessManualSources,
   accessShadowObservations,
+  scholarshipPrograms,
+  scholarshipBudgets,
+  scholarshipAwards,
+  scholarshipAwardNotes,
+  scholarshipAwardPeriods,
+  scholarshipBudgetReservations,
+  scholarshipOperations,
+  scholarshipNotifications,
   cenarioPublicacoes,
   cenarioPublicacaoArquivos,
   cenarioPerfisPublicados,

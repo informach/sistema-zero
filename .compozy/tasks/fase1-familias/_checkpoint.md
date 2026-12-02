@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — direção vigente: root corrige P1-05; aguarda entrega externa P1-02.**
+Não retomar implementação P1-02. P1-09 com outra frente; entregas externas só
+serão aceitas após revisão/integração pela coordenação. ActiveTask corrigida.
+Bloco crédito pronto localmente: recusa persistida no Payments (0033 gerada),
+erros/recibos correlacionados, revisão suspende chamadas, alerta após pagamento.
+Corrida negativa tardia reproduzida RED5/1 e corrigida na fonte; encerramento
+local atômico evita revisão falsa após expiração (RED1/1). SQL Funnel45/314,
+SQL Payments7/35, regressão148/633 e HTTP93/337, sem falhas/skips;293/1319.
+Tipagem/SQL remotos/rollout e demais pendências financeiras ainda necessários;
+venda desativada, P1-05 aberta. Não integrar6bfa7a7f4 inteiro nem alterar0028.
+
 **02/12 — repasse115087e59 publicado; correção dirigida do CI preparada.**
 P1-09 atribuída à frente externa P1-05; correções financeiras continuam com root.
 P1-03 entregue, aceite integrado pendente. Relatório complementar P1-05 contém

@@ -1422,6 +1422,13 @@
       "when": 1796158057964,
       "tag": "0202_talented_loners",
       "breakpoints": true
+    },
+    {
+      "idx": 203,
+      "version": "7",
+      "when": 1796199013846,
+      "tag": "0203_medical_goliath",
+      "breakpoints": true
     }
   ]
 }

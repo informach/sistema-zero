@@ -37,6 +37,16 @@ export class DeliveryRefusedError extends Error {
   readonly code = 'DELIVERY_REFUSED'
 }
 
+/** Only a canonical Payments error proves refusal; an HTTP status by itself does not. */
+export class CreditRefusedError extends Error {
+  constructor(
+    readonly reason: 'not_available' | 'conflict',
+    message: string,
+  ) {
+    super(message)
+  }
+}
+
 /**
  * P1-02 (D5/D2/D3): família durável de quem compra com `manage_billing`, autoridade
  * `manage_family` para escolher perfis e a cobertura medida para a reserva da cotação.

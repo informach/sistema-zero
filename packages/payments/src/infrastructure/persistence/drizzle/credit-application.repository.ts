@@ -11,7 +11,8 @@ import type { Database } from './db'
 import { creditApplications, creditLedgerEntries } from './schema'
 
 export class CreditNotAvailableError extends DomainError {
-  readonly code = 'CREDIT_NOT_AVAILABLE'
+  /** Só emitido após confirmar a decisão negativa na operação durável. */
+  readonly code = 'CREDIT_RESERVATION_REFUSED'
 }
 export class CreditApplicationConflictError extends DomainError {
   readonly code = 'CREDIT_APPLICATION_CONFLICT'
@@ -24,6 +25,10 @@ type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Row = typeof creditApplications.$inferSelect
 
 function view(row: Row): CreditApplication {
+  if (row.state === 'refused')
+    throw new CreditApplicationConflictError(
+      'Esta reserva foi recusada; crie outro pedido para tentar novamente.',
+    )
   return {
     id: row.id,
     accountId: row.accountId,
@@ -132,7 +137,10 @@ export class DrizzleCreditApplicationRepository {
     now: Date,
   ): Promise<CreditApplicationReceipt> {
     const command = ReserveCreditCommandSchema.parse(input)
-    return this.db.transaction(async (tx) => {
+    const receipt = await this.db.transaction(async (tx) => {
+      // A operação é única inclusive se o mesmo ID chega com outra conta.
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(
+        ${`credit-operation:${consumerId}:${command.operationId}`}, 0))`)
       await lockAccount(tx, consumerId, command.accountId)
       const [existing] = await tx
         .select()
@@ -150,14 +158,14 @@ export class DrizzleCreditApplicationRepository {
           existing.amountCents !== command.amountCents
         )
           throw new CreditApplicationConflictError('Esta operação já foi usada com outro pedido.')
+        if (existing.state === 'refused') return null
         return {
           application: view(existing),
           availableCents: await available(tx, consumerId, command.accountId),
         }
       }
       const free = await available(tx, consumerId, command.accountId)
-      if (free < command.amountCents)
-        throw new CreditNotAvailableError('Crédito insuficiente para este pedido.')
+      const refused = free < command.amountCents
       const [row] = await tx
         .insert(creditApplications)
         .values({
@@ -166,15 +174,19 @@ export class DrizzleCreditApplicationRepository {
           accountId: command.accountId,
           orderId: command.orderId,
           amountCents: command.amountCents,
-          state: 'reserved',
+          state: refused ? 'refused' : 'reserved',
           operationId: command.operationId,
           createdAt: now,
           updatedAt: now,
         })
         .returning()
       if (!row) throw new CreditApplicationConflictError('Reserva não gravada.')
+      if (refused) return null
       return { application: view(row), availableCents: free - command.amountCents }
     })
+    // Lançar dentro da transação apagaria a recusa e permitiria outra decisão no retry.
+    if (!receipt) throw new CreditNotAvailableError('Crédito insuficiente para este pedido.')
+    return receipt
   }
 
   /** Aplicar e liberar são terminais e idempotentes; aplicar grava o lançamento no razão. */
@@ -202,6 +214,10 @@ export class DrizzleCreditApplicationRepository {
         .where(eq(creditApplications.id, applicationId))
         .for('update')
       if (!current) throw new CreditApplicationNotFoundError('Aplicação de crédito não encontrada.')
+      if (current.state === 'refused')
+        throw new CreditApplicationConflictError(
+          'Esta reserva foi recusada; crie outro pedido para tentar novamente.',
+        )
       if (current.state !== target) {
         if (current.state !== 'reserved')
           throw new CreditApplicationConflictError(

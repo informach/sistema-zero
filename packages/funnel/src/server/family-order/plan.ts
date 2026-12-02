@@ -238,3 +238,12 @@ export function creditDecision(
   if (!charges.length || charges.some((item) => item.state === 'paid')) return 'apply' as const
   return charges.some((item) => item.state !== 'failed') ? ('wait' as const) : ('release' as const)
 }
+
+/** One shared credit application must stop while any credit-dependent component needs review. */
+export function creditRequiresReview(
+  components: readonly Readonly<{ creditCents: number; reviewReason: string | null }>[],
+): boolean {
+  return components.some(
+    (component) => component.creditCents > 0 && component.reviewReason !== null,
+  )
+}
