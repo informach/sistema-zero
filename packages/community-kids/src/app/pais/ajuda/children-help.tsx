@@ -35,7 +35,13 @@ type PendingRequest = {
 type ChildState =
   | { status: 'idle' | 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'ready'; conversations: Conversation[]; hasMore: boolean; requests: PendingRequest[] }
+  | {
+      status: 'ready'
+      conversations: Conversation[]
+      hasMore: boolean
+      page: number
+      requests: PendingRequest[]
+    }
 
 const ORIGIN: Record<Conversation['contextType'], string> = {
   lesson_section: 'Dúvida na aula',
@@ -79,6 +85,7 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
     childId: string
     conversation: Conversation
     messages: Message[]
+    nextCursor: string | null
   } | null>(null)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
@@ -100,6 +107,7 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
           status: 'ready',
           conversations: conversations.conversations,
           hasMore: conversations.hasMore,
+          page: 0,
           requests: requests.requests,
         },
       }))
@@ -115,10 +123,80 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
     setBusy(true)
     setNotice(null)
     try {
-      const view = await apiGet<{ messages: Message[] }>(
+      const view = await apiGet<{ messages: Message[]; nextCursor: string | null }>(
         `/api/parents/children/${child.id}/recados/${conversation.id}`,
       )
-      setOpen({ childId: child.id, conversation, messages: view.messages })
+      setOpen({
+        childId: child.id,
+        conversation,
+        messages: view.messages,
+        nextCursor: view.nextCursor,
+      })
+    } catch (error) {
+      setNotice(errorText(error))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  /** Conversas além das 50 primeiras, na mesma ordem (mais recente primeiro). */
+  async function moreConversations(child: HelpChild) {
+    const current = states[child.id]
+    if (current?.status !== 'ready' || !current.hasMore) return
+    setBusy(true)
+    setNotice(null)
+    try {
+      const page = current.page + 1
+      const next = await apiGet<{ conversations: Conversation[]; hasMore: boolean }>(
+        `/api/parents/children/${child.id}/recados?page=${page}`,
+      )
+      setStates((all) => {
+        const state = all[child.id]
+        if (state?.status !== 'ready') return all
+        const seen = new Set(state.conversations.map((item) => item.id))
+        return {
+          ...all,
+          [child.id]: {
+            ...state,
+            page,
+            hasMore: next.hasMore,
+            conversations: [
+              ...state.conversations,
+              ...next.conversations.filter((item) => !seen.has(item.id)),
+            ],
+          },
+        }
+      })
+    } catch (error) {
+      setNotice(errorText(error))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  /** Mensagens anteriores da conversa aberta (a pergunta original pode estar lá). */
+  async function olderMessages(child: HelpChild) {
+    if (!open?.nextCursor || open.childId !== child.id) return
+    setBusy(true)
+    setNotice(null)
+    try {
+      const view = await apiGet<{ messages: Message[]; nextCursor: string | null }>(
+        `/api/parents/children/${child.id}/recados/${open.conversation.id}?before=${encodeURIComponent(open.nextCursor)}`,
+      )
+      setOpen((current) =>
+        current && current.conversation.id === open.conversation.id
+          ? {
+              ...current,
+              nextCursor: view.nextCursor,
+              messages: [
+                ...view.messages.filter(
+                  (message) => !current.messages.some((item) => item.id === message.id),
+                ),
+                ...current.messages,
+              ],
+            }
+          : current,
+      )
     } catch (error) {
       setNotice(errorText(error))
     } finally {
@@ -216,18 +294,19 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
                                 {request.body}
                               </p>
                             ) : null}
-                            {request.state === 'route_pending' ? (
-                              <button
-                                type="button"
-                                className="mt-2 min-h-11 underline"
-                                disabled={busy}
-                                onClick={() => void cancel(child, request)}
-                              >
-                                Cancelar pedido
-                              </button>
-                            ) : (
-                              <p className="mt-1">Enviando para a equipe.</p>
-                            )}
+                            {request.state === 'delivering' ? (
+                              <p className="mt-1">
+                                Enviando para a equipe. Se não for enviado, você pode cancelar.
+                              </p>
+                            ) : null}
+                            <button
+                              type="button"
+                              className="mt-2 min-h-11 underline"
+                              disabled={busy}
+                              onClick={() => void cancel(child, request)}
+                            >
+                              Cancelar pedido
+                            </button>
                           </li>
                         ))}
                       </ul>
@@ -260,6 +339,16 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
                       ))}
                     </ul>
                   )}
+                  {state.hasMore ? (
+                    <button
+                      type="button"
+                      className="min-h-11 self-start underline"
+                      disabled={busy}
+                      onClick={() => void moreConversations(child)}
+                    >
+                      Ver mais conversas
+                    </button>
+                  ) : null}
                   {open?.childId === child.id ? (
                     <section
                       aria-label={`Conversa: ${open.conversation.title ?? ORIGIN[open.conversation.contextType]}`}
@@ -281,6 +370,16 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
                         Participam: {child.name} e {ownerLabel(open.conversation.owner)}. Você
                         acompanha sem aparecer na conversa.
                       </p>
+                      {open.nextCursor ? (
+                        <button
+                          type="button"
+                          className="min-h-11 self-start underline"
+                          disabled={busy}
+                          onClick={() => void olderMessages(child)}
+                        >
+                          Mensagens anteriores
+                        </button>
+                      ) : null}
                       <ol className="flex flex-col gap-2">
                         {open.messages.map((message) => (
                           <li key={message.id} className="rounded-lg bg-muted/40 p-2">

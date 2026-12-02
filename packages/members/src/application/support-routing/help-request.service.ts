@@ -29,7 +29,6 @@ import {
   GENERAL_HELP_TITLE,
   type HelpDelivery,
   type HelpRequestRecord,
-  HelpRoutingError,
   helpErrors,
   helpMessageId,
   helpRequestHash,
@@ -208,35 +207,44 @@ export class HelpRequestService {
     return { requests: rows.map(toRequestView) }
   }
 
-  /** Conclui a entrega com a linha travada; falha transitória fica para o ciclo e responde 503. */
+  /**
+   * Entrega com lease curto: reserva, grava o recado sem transação aberta (id determinístico) e
+   * conclui. Outra entrega em curso → 503 (quem tem o lease termina); falha ao gravar devolve o
+   * lease e fica para o ciclo.
+   */
   async deliver(request: HelpRequestRecord): Promise<HelpRequestResult> {
+    const claim = await this.deps.repository.acquireDelivery(request.id, this.deps.clock())
+    if (claim.kind === 'done') return deliveredResult(claim.request)
+    if (claim.kind === 'busy') throw helpErrors.unavailable()
+    let conversationId: string
     try {
-      const done = await this.deps.repository.completeDelivery(
-        request.id,
-        (locked) => this.deps.writer.post(locked),
-        this.deps.clock(),
-      )
-      if (!done.conversationId) throw helpErrors.state()
-      this.deps.logger.info('help.request_delivered', {
-        requestId: done.id,
-        conversationId: done.conversationId,
-      })
-      return { state: 'delivered', requestId: done.id, conversationId: done.conversationId }
+      conversationId = await this.deps.writer.post(claim.request)
     } catch (error) {
-      if (error instanceof HelpRoutingError && error.code !== 'HELP_ROUTE_UNAVAILABLE') throw error
-      await this.deps.repository.deferDelivery(request.id, this.deps.clock()).catch(() => {})
+      await this.deps.repository
+        .releaseDelivery(request.id, claim.lease, this.deps.clock())
+        .catch(() => {})
       this.deps.logger.warn('help.delivery_deferred', {
         requestId: request.id,
         error: error instanceof Error ? error.name : 'unknown',
       })
       throw helpErrors.unavailable()
     }
+    const done = await this.deps.repository.finishDelivery(
+      request.id,
+      claim.lease,
+      conversationId,
+      this.deps.clock(),
+    )
+    this.deps.logger.info('help.request_delivered', {
+      requestId: done.id,
+      conversationId: done.conversationId,
+    })
+    return deliveredResult(done)
   }
 
   private async replay(existing: HelpRequestRecord, hash: string): Promise<HelpRequestResult> {
     if (existing.requestHash !== hash) throw helpErrors.operationConflict()
-    if (existing.state === 'delivered' && existing.conversationId)
-      return { state: 'delivered', requestId: existing.id, conversationId: existing.conversationId }
+    if (existing.state === 'delivered') return deliveredResult(existing)
     if (existing.state === 'route_pending') return pendingResult(existing)
     if (existing.state === 'canceled') return { state: 'canceled', requestId: existing.id }
     return this.deliver(existing)
@@ -361,6 +369,11 @@ function parseVersion(command: unknown) {
   const parsed = HelpRequestVersionCommandSchema.safeParse(command)
   if (!parsed.success) throw new ValidationError('Informe a versão do pedido.')
   return parsed.data
+}
+
+function deliveredResult(request: HelpRequestRecord): HelpRequestResult {
+  if (request.state !== 'delivered' || !request.conversationId) throw helpErrors.state()
+  return { state: 'delivered', requestId: request.id, conversationId: request.conversationId }
 }
 
 function pendingResult(request: HelpRequestRecord): HelpRequestResult {

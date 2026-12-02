@@ -58,8 +58,10 @@ export function promoteTicket(ticket: Ticket, input: PromoteTicketInput): void {
   ticket.aiDraftAt = null
   ticket.aiDraftEdited = false
   ticket.aiClassification = null
-  ticket.aiStatus = input.aiEnabled ? 'pending' : 'skipped'
-  ticket.aiNextAttemptAt = input.aiEnabled ? input.at : null
+  // P1-14: caso protegido volta à fila sem IA (CHECK `tickets_protected_ai_check`).
+  const ai = input.aiEnabled && ticket.protection !== 'protected'
+  ticket.aiStatus = ai ? 'pending' : 'skipped'
+  ticket.aiNextAttemptAt = ai ? input.at : null
   ticket.aiAttempts = 0
   ticket.aiLastError = null
   ticket.updatedAt = input.at

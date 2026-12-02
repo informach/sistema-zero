@@ -25,7 +25,9 @@ const ABOUT = [
   { value: 'other', label: 'Outra coisa' },
 ] as const
 
-const PENDING_TEXT = 'Guardado. Um adulto da sua família vai escolher quem responde.'
+// F1: ninguém escolhe destino ainda (a escolha da família chega com a P1-02/F2). Só o que acontece.
+const PENDING_TEXT =
+  'Ela ficou guardada aqui e ainda não foi enviada para ninguém. Um adulto da sua família consegue ver.'
 
 function messageOf(error: unknown, fallback: string) {
   const known = error as Partial<ApiError> | null
@@ -310,7 +312,7 @@ export function HelpCenter() {
                     <RotateCcw className="size-4" aria-hidden />
                     Tentar enviar de novo
                   </button>
-                  {request.state === 'route_pending' ? (
+                  {request.state === 'route_pending' || request.state === 'delivering' ? (
                     <button
                       type="button"
                       className="rounded-full px-4 py-2 text-sm underline"

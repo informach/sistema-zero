@@ -1,4 +1,5 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { MAX_INSTITUTION_LINK_CLAIMS } from '@sistemazero/core/institutions'
 import type { AffiliationFacts } from '@sistemazero/core/support-routing'
 import { z } from 'zod'
 import type { ProfileAffiliationDirectory } from '../../domain/ports/support-routing.port'
@@ -52,6 +53,10 @@ export function createProfileAffiliationHttpDirectory(options: {
       try {
         const results = await Promise.all(candidates.map((id) => active(profileId, id)))
         const activeIds = candidates.filter((_, index) => results[index])
+        // O token corta em 10 vínculos: com a lista cheia e nenhum ativo, pode haver um 11º ativo
+        // fora dela. Sem a lista S2S do Auth, isso não vira "sem vínculo".
+        if (activeIds.length === 0 && candidates.length >= MAX_INSTITUTION_LINK_CLAIMS)
+          return { state: 'unavailable' }
         return {
           state: 'known',
           activeInstitutionIds: activeIds,

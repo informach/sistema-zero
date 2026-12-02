@@ -270,8 +270,15 @@ export class DrizzleTicketRepository implements TicketRepository {
     return { items, total: totalRow?.value ?? 0 }
   }
 
-  async stats(now: Date): Promise<TicketStats> {
+  async stats(now: Date, viewer?: TicketViewer): Promise<TicketStats> {
     const w = statsWindows(now)
+    // P1-14: caso protegido só conta para admin não afastado (como a fila).
+    const scope = viewer?.canReadProtected
+      ? this.connection.sql`and (protection = 'standard' or not exists (
+          select 1 from helpdesk.ticket_access_exclusions e
+          where e.ticket_id = helpdesk.tickets.id and e.account_id = ${viewer.userId}
+        ))`
+      : this.connection.sql`and protection = 'standard'`
     // `count(*)` do postgres.js chega como STRING (bigint) → sempre coagir.
     const num = (v: unknown) => Number(v ?? 0)
     // Volume agrupado por dia SP: `- interval '3 hours'` reproduz o offset fixo
@@ -298,7 +305,7 @@ export class DrizzleTicketRepository implements TicketRepository {
           from helpdesk.tickets
           -- O painel nunca conta ruído: ticket triado nasce closed com resolved_at
           -- e, sem esta exclusão, inflaria os resolvidos.
-          where triage = 'human'
+          where triage = 'human' ${scope}
         )
         select
           count(*) filter (where status = 'new') as new_count,
@@ -314,7 +321,7 @@ export class DrizzleTicketRepository implements TicketRepository {
       this.connection.sql`
         select to_char(created_at - interval '3 hours', 'YYYY-MM-DD') as day, count(*) as n
         from helpdesk.tickets
-        where created_at >= ${w.seriesStartIso} and triage = 'human'
+        where created_at >= ${w.seriesStartIso} and triage = 'human' ${scope}
         group by day
       `,
     ])

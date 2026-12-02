@@ -203,6 +203,8 @@ describe.skipIf(!helpdeskTestDatabaseUrl)('P1-14: canais próprios do Atendiment
       .where(eq(tickets.requesterProfileId, child.profileId))
     expect(reports).toHaveLength(1)
     const report = reports[0]
+    // O "sobre quem" fica no caso para a triagem protegida (orienta afastar quem foi citado).
+    expect(report?.subject).toBe('Relato protegido da criança: sobre uma pessoa adulta')
     expect(report).toMatchObject({
       protection: 'protected',
       purpose: 'safety',
@@ -332,6 +334,50 @@ describe.skipIf(!helpdeskTestDatabaseUrl)('P1-14: canais próprios do Atendiment
       .from(portalNotificationOutbox)
       .where(eq(portalNotificationOutbox.ticketId, report?.id ?? randomUUID()))
     expect(notices).toHaveLength(0)
+  })
+
+  test('caso protegido sai e volta à fila sem religar a IA', async () => {
+    const created = await open('privacy')
+    const id = (created.body as { ticket: { id: string } }).ticket.id
+    const patch = async (triage: 'system' | 'human') => {
+      const current = await row(id)
+      return app.call('PATCH', `/helpdesk/tickets/${id}`, staffHeaders(admin), {
+        triage,
+        version: current?.version ?? 0,
+      })
+    }
+    expect((await patch('system')).status).toBe(200)
+    expect((await patch('human')).status).toBe(200)
+    expect(await row(id)).toMatchObject({
+      triage: 'human',
+      aiStatus: 'skipped',
+      protection: 'protected',
+    })
+  })
+
+  test('contagens do painel seguem quem olha: staff não conta caso protegido', async () => {
+    const stats = async (member: { id: string; role: 'staff' | 'admin' | 'superadmin' }) =>
+      (
+        (await app.call('GET', '/helpdesk/tickets/stats', staffHeaders(member))).body as {
+          counts: { new: number; open: number; waiting: number }
+        }
+      ).counts
+    const beforeStaff = await stats(staff)
+    const beforeAdmin = await stats(admin)
+    await open('safety')
+    expect(await stats(staff)).toEqual(beforeStaff)
+    expect((await stats(admin)).new).toBe(beforeAdmin.new + 1)
+  })
+
+  test('ninguém se afasta do próprio caso', async () => {
+    const created = await open('safety')
+    const id = (created.body as { ticket: { id: string } }).ticket.id
+    const self = await app.call('POST', `/helpdesk/tickets/${id}/exclusions`, staffHeaders(admin), {
+      accountId: admin.id,
+      reason: 'conflict',
+    })
+    expect(self.status).toBe(409)
+    expect(await queueIds(admin)).toContain(id)
   })
 
   test('CHECKs: relato com e-mail, protegido sem finalidade própria e comum com dono criança', async () => {

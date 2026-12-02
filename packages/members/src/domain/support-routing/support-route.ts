@@ -163,9 +163,3 @@ export function applicableDecision(decision: HelpRoutingDecision): ApplicableDec
   if (decision.owner.kind === 'platform') return { kind: 'deliver', decision }
   return { kind: 'pending', reason: 'principal_required' }
 }
-
-/** Tentativa seguinte do ciclo de recuperação: espera crescente, teto de seis horas. */
-export function nextDeliveryAttempt(now: Date, attempts: number): Date {
-  const delay = Math.min(6 * 60 * 60_000, 60_000 * 2 ** Math.max(0, attempts - 1))
-  return new Date(now.getTime() + delay)
-}

@@ -65,19 +65,26 @@ export interface SupportRoutingRepository {
     actor: HelpActor,
     now: Date,
   ): Promise<HelpRequestRecord>
-  /**
-   * Entrega sob trava da linha: `deliver` roda com o pedido travado (outra conexão grava o recado),
-   * depois marca entregue, cria a rota da conversa (se ainda não houver) e o evento.
-   */
-  completeDelivery(
+  /** Reserva a entrega por lease curto (transação curta, sem segurar conexão na escrita). */
+  acquireDelivery(
     requestId: string,
-    deliver: (request: HelpRequestRecord) => Promise<string>,
+    now: Date,
+  ): Promise<
+    | { kind: 'acquired'; request: HelpRequestRecord; lease: Date }
+    | { kind: 'done'; request: HelpRequestRecord }
+    | { kind: 'busy' }
+  >
+  /** Conclui a entrega de quem tem o lease; lease perdido sem conclusão = indisponível. */
+  finishDelivery(
+    requestId: string,
+    lease: Date,
+    conversationId: string,
     now: Date,
   ): Promise<HelpRequestRecord>
-  /** Falha transitória ao entregar: agenda a próxima tentativa do ciclo. */
-  deferDelivery(requestId: string, now: Date): Promise<void>
-  /** Pedidos entregando cuja próxima tentativa venceu, com lease para uma réplica por vez. */
-  claimStalled(now: Date, limit: number): Promise<HelpRequestRecord[]>
+  /** Falha ao gravar: devolve o próprio lease e agenda a próxima tentativa (espera crescente). */
+  releaseDelivery(requestId: string, lease: Date, now: Date): Promise<void>
+  /** Pedidos em "entregando" com a próxima tentativa vencida e sem entrega em curso. */
+  listStalled(now: Date, limit: number): Promise<HelpRequestRecord[]>
   listForProfile(profileId: string, limit: number): Promise<HelpRequestRecord[]>
   routesOf(conversationIds: readonly string[]): Promise<Map<string, HelpRouteRecord>>
   routeHistory(

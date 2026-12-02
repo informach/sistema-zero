@@ -196,12 +196,12 @@ describe('pedido da criança', () => {
     ).toBe(false)
   })
 
-  test('mede o texto em caracteres e recusa vazio', () => {
+  test('mede o texto como o núcleo de recados (UTF-16) e recusa vazio', () => {
     expect(HelpRequestCommandSchema.safeParse({ ...valid, body: '   ' }).success).toBe(false)
-    expect(HelpRequestCommandSchema.safeParse({ ...valid, body: '😀'.repeat(8000) }).success).toBe(
+    expect(HelpRequestCommandSchema.safeParse({ ...valid, body: '😀'.repeat(4000) }).success).toBe(
       true,
     )
-    expect(HelpRequestCommandSchema.safeParse({ ...valid, body: '😀'.repeat(8001) }).success).toBe(
+    expect(HelpRequestCommandSchema.safeParse({ ...valid, body: '😀'.repeat(4001) }).success).toBe(
       false,
     )
   })

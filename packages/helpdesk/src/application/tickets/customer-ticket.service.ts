@@ -51,6 +51,12 @@ export interface CreateLearnerReportInput {
 }
 
 const LEARNER_REPORT_SUBJECT = 'Relato protegido da criança'
+const LEARNER_REPORT_ABOUT: Record<NonNullable<CreateLearnerReportInput['about']>, string> = {
+  adult: 'sobre uma pessoa adulta',
+  child: 'sobre outra criança',
+  content: 'sobre algo visto na plataforma',
+  other: 'sobre outra coisa',
+}
 
 export interface CustomerTicketListInput {
   status?: TicketStatus
@@ -285,13 +291,16 @@ export class CustomerTicketService {
     const at = this.now()
     const ticketId = this.idGen()
     const body = input.body.trim()
+    const subject = input.about
+      ? `${LEARNER_REPORT_SUBJECT}: ${LEARNER_REPORT_ABOUT[input.about]}`
+      : LEARNER_REPORT_SUBJECT
     const ticket = {
       id: ticketId,
       version: 0,
       gmailThreadId: null,
       source: 'portal' as const,
       portal: 'kids' as const,
-      subject: LEARNER_REPORT_SUBJECT,
+      subject,
       status: 'new' as const,
       resolvedAt: null,
       category: 'outro' as const,
@@ -336,7 +345,7 @@ export class CustomerTicketService {
         ticketId,
         body,
         requester: { accountId: learner.profileId, email: '', name: null },
-        subject: LEARNER_REPORT_SUBJECT,
+        subject,
         at,
       }),
       fromEmail: null,
