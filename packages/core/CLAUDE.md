@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/core
 
+## Diretório parental explícito (02/12/2026)
+
+Subpath family-identity/parent-directory discrimina legacy_profile (DTO privado
+legado) e guarded_profile (GuardedProfileSummary). Não converte guarda em domínio
+financeiro, admissão ou licença. Página estrita até100, IDs únicos crescentes e
+cursor da última entrada; dados privados no resumo canônico são recusados. Testes
+3/13; com contratos familiares13/69. Consumidor UI/progresso ainda pendente048003.
+
 ## Vigência comercial por componente
 
 `commerce/family-order` correlaciona componentId e aquisição/período congelados;

@@ -1749,20 +1749,26 @@
     }
   ],
   "verificationAtHead": {
-    "sha": "9d15a14da698e3477334a9ff743fe8b9ad306b6e",
+    "sha": "cf4866aebc0da1b0297d4ec487da6142ba78ee38",
     "sql": {
-      "runId": 46787310608,
+      "runId": 46790612230,
       "result": "success",
       "services": 7
     },
     "types": {
-      "runId": 46787310400,
-      "result": "identity_lane_failed; numeric duration and RowList typing fixes pending final SHA; other lanes not waived"
+      "runId": 46790612197,
+      "result": "success_all_four_lanes"
     },
-    "interfaces": { "runId": 46787310434, "result": "success" },
-    "authImage": { "runId": 46787310514, "result": "success" },
-    "globalCi": { "runId": 46787310491, "result": "pending_at_recording" },
-    "qualification": "Integra A7f092 e migração operacional inicial, antes do endurecimento contra desconexão e das duas correções A7. Não cobre esses deltas, não comprova rollout e não equivale à homologação da fase1."
+    "interfaces": { "runId": 46790612301, "result": "success" },
+    "authImage": {
+      "runId": 46789360086,
+      "result": "success_at_6df6fe602; migration_and_image_sources_unchanged_in_cf4866aeb"
+    },
+    "globalCi": {
+      "runId": 46790612440,
+      "result": "main_job_failed_formatting_three_immutable_archived_jsons; other_jobs_in_progress_at_recording; fixed_by_9946a4b2d_pending_new_global_ci"
+    },
+    "qualification": "Qualifica tipos, SQL e interfaces das correções A7 no SHA indicado, sem qualificar o novo diretório parental posterior. CI global ainda obrigatório após9946a4b2d. Push não comprova rollout, corte A1+A2, remoção A→B ou homologação da fase1."
   },
   "updatedAt": "2026-12-02T01:40:09Z"
 }

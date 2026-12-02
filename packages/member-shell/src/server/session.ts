@@ -15,6 +15,7 @@ import { parseActClaim, parseProfileClaim } from '../lib/act'
 import { expireCookieOptions, type SessionCookieNames } from '../lib/cookies'
 import { getEnv, isProd } from '../lib/env'
 import { learnerIdentity } from '../lib/learner-identity'
+import { SessionUnavailableError } from '../lib/session-errors'
 import type { SessionUser } from '../lib/types'
 
 /** Par de tokens devolvido pelo @sistemazero/auth (via gateway). */
@@ -39,11 +40,7 @@ export type AccessVerdict =
   | { ok: true; user: SessionUser }
   | { ok: false; expired: boolean; unavailable?: boolean }
 
-export class SessionUnavailableError extends Error {
-  constructor() {
-    super('Não foi possível conferir a sessão agora. Tente novamente.')
-  }
-}
+export { SessionUnavailableError }
 
 /** Módulo de sessão de um app (ver `createSessionModule`). */
 export type SessionModule = ReturnType<typeof createSessionModule>

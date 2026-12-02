@@ -83,6 +83,7 @@ import { ConsentPolicyService } from '../../src/application/consents/consent-pol
 import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { ParentLearnerDirectoryService } from '../../src/application/guardians/parent-learner-directory.service'
 import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { AdultRemovalCaseService } from '../../src/application/internal/adult-removal-case.service'
@@ -156,6 +157,7 @@ import { DrizzleInstitutionLinkRepository } from '../../src/infrastructure/persi
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleOtpCodeRepository } from '../../src/infrastructure/persistence/drizzle/otp-code.repository'
+import { DrizzleParentLearnerDirectoryRepository } from '../../src/infrastructure/persistence/drizzle/parent-learner-directory.repository'
 import { DrizzlePasswordResetTokenRepository } from '../../src/infrastructure/persistence/drizzle/password-reset-token.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
@@ -5041,6 +5043,160 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       new DrizzleProfileAdministrationRepository(db, randomUUID, clock),
     )
   }
+
+  function parentDirectory(clock: () => Date = () => now) {
+    return new ParentLearnerDirectoryService(
+      new DrizzleParentLearnerDirectoryRepository(current().db, clock),
+    )
+  }
+
+  test('diretório parental combina legado próprio e guarda, sem exigir compra ou expor cadastro privado canônico', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, ['read_progress']),
+      legacyId = await legacyProfile(guest.userId),
+      service = parentDirectory()
+    const page = await service.list(actor(guest.userId), { limit: 25, after: null })
+    expect(page.profiles).toHaveLength(2)
+    expect(page.nextCursor).toBe(null)
+    const guarded = page.profiles.find((entry) => entry.kind === 'guarded_profile')
+    expect(guarded?.kind === 'guarded_profile' ? guarded.profile : null).toMatchObject({
+      profileId: home.profileId,
+      guardian: { role: 'companion', permissions: ['read_progress'] },
+    })
+    expect(guarded?.kind === 'guarded_profile' && 'birthDate' in guarded.profile).toBe(false)
+    expect(guarded?.kind === 'guarded_profile' && 'whatsapp' in guarded.profile).toBe(false)
+    const legacy = await service.read(actor(guest.userId), legacyId)
+    expect(legacy.kind === 'legacy_profile' ? legacy.profile : null).toMatchObject({
+      id: legacyId,
+      birthDate: '2018-01-10',
+    })
+    expect(await rejectionOf(() => service.read(actor(home.principalId), legacyId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+    // Existing financial/legacy directory remains fenced and excludes the canonical child.
+    expect(
+      await new DrizzleProfileRepository(current().db).listLegacyForSession(home.principalId, true),
+    ).toHaveLength(0)
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.userId, guest.userId),
+          eq(profileGuardians.profileId, home.profileId),
+        ),
+      )
+    expect(
+      await rejectionOf(() => service.read(actor(guest.userId), home.profileId)),
+    ).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+  })
+
+  test('diretório parental conserva a criança com B quando o login cadastrador A não existe', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, ['read_progress']),
+      service = parentDirectory()
+    // Coherent owned fixture only: no remote removal/orchestration is claimed by this read test.
+    await current()
+      .db.update(familyAccounts)
+      .set({ principalUserId: null, state: 'recovery_pending' })
+      .where(eq(familyAccounts.id, home.family.id))
+    await current().db.delete(users).where(eq(users.id, home.principalId))
+    const entry = await service.read(actor(guest.userId), home.profileId)
+    expect(entry.kind).toBe('guarded_profile')
+    const [preserved] = await current()
+      .db.select({ id: profiles.id, creator: profiles.accountUserId })
+      .from(profiles)
+      .where(eq(profiles.id, home.profileId))
+    expect(preserved).toEqual({ id: home.profileId, creator: home.principalId })
+    expect(
+      (await service.list(actor(guest.userId), { limit: 25, after: null })).profiles,
+    ).toHaveLength(1)
+  })
+
+  test('diretório parental pagina mais de100 perfis sem perder, duplicar ou fingir capacidade financeira', async () => {
+    const userId = await newUser(),
+      ids = Array.from({ length: 105 }, () => randomUUID()).sort(),
+      service = parentDirectory()
+    await current()
+      .db.insert(profiles)
+      .values(
+        ids.map((id) => ({
+          id,
+          accountUserId: userId,
+          name: 'Perfil legado',
+          admissionState: 'pending' as const,
+          birthDate: null,
+          createdAt: now,
+          updatedAt: now,
+        })),
+      )
+    const found: string[] = []
+    let after: string | null = null
+    do {
+      const page = await service.list(actor(userId), { limit: 17, after })
+      for (const entry of page.profiles) {
+        if (entry.kind !== 'legacy_profile') throw new Error('Namespace inesperado.')
+        found.push(entry.profile.id)
+        expect(entry.profile.admissionState).toBe('pending')
+      }
+      after = page.nextCursor
+    } while (after !== null)
+    expect(found).toEqual(ids)
+    expect(new Set(found).size).toBe(105)
+  })
+
+  test('diretório parental nega suporte/SID revogado e não publica após vencer a janela', async () => {
+    const home = await household(),
+      service = parentDirectory()
+    expect(
+      await rejectionOf(() =>
+        service.list(
+          { ...actor(home.principalId), supportCaseId: randomUUID() },
+          { limit: 25, after: null },
+        ),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() =>
+        service.list(
+          { ...actor(home.principalId), sessionId: randomUUID() },
+          { limit: 25, after: null },
+        ),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+    let reads = 0
+    const expired = parentDirectory(() => (++reads === 1 ? now : new Date(now.getTime() + 2001)))
+    expect(
+      await rejectionOf(() => expired.read(actor(home.principalId), home.profileId)),
+    ).toMatchObject({ code: 'FAMILY_AUTHORITY_UNAVAILABLE' })
+  })
+
+  test('diretório combinado conserva o prazo do lookahead canônico mesmo quando a página só exibe legado', async () => {
+    const userId = await newUser(),
+      ids = [randomUUID(), randomUUID()].sort(),
+      legacyId = ids[0],
+      canonicalId = ids[1]
+    if (!legacyId || !canonicalId) throw new Error('IDs da prova ausentes.')
+    await legacyProfile(userId, legacyId)
+    await legacyProfile(userId, canonicalId)
+    expect(await repository.preserveLegacyOwner(userId, canonicalId, now)).not.toBeNull()
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(now.getTime() + 500) })
+      .where(
+        and(eq(guardianAuthorities.profileId, canonicalId), eq(guardianAuthorities.userId, userId)),
+      )
+    const first = await parentDirectory().list(actor(userId), { limit: 1, after: null })
+    expect(first.profiles[0]?.kind).toBe('legacy_profile')
+    expect(first.nextCursor).toBe(legacyId)
+    let calls = 0
+    const expired = parentDirectory(() => (++calls === 1 ? now : new Date(now.getTime() + 600)))
+    expect(
+      await rejectionOf(() => expired.list(actor(userId), { limit: 1, after: null })),
+    ).toMatchObject({ code: 'FAMILY_AUTHORITY_UNAVAILABLE' })
+  })
 
   function editCommand(name = 'Nome atualizado') {
     return {

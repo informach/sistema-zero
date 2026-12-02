@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — unidade1 do diretório parental preparada; 048003 continua aberta.**
+Fonte Auth atual + transporte Gateway/BFF/SSR implementados com união explícita,
+snapshot único, paginação integral e privacidade do acompanhante. SQL11/137,
+SSR/BFF15/87, regressão parental75/481 e revisão final limpa. Guia em
+docs/implantacao/fase-1/diretorio-parental.md. Páginas, relatório nativo e menu
+continuam pendentes no plano próprio, sem backfill nem corte por este commit.
+cf4866aeb: tipos/SQL7/interfaces aprovados; CI global principal falhou somente
+na formatação dos originais JSON arquivados. Corrigido em9946a4b2d com extensão
+.json.raw e teste SHA256 dos cinco originais, sem alterar seus bytes. Novo CI
+global obrigatório. Roteiro staging/046002/003/A1+A2/A7/A8/P1-02 permanecem abertos.
+
 **02/12 — navegador integrado encontrou transbordo; percurso parental ainda tem lacuna real.**
 6df6fe602 passou SQL dos sete serviços (46789359977) e imagem Auth (46789360086).
 O navegador46789359997 falhou no cadastro390 por botões sem quebra de linha;

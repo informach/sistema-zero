@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Diretório parental por guarda (02/12/2026)
+
+GET /auth/parents/learners e /:id usam ParentLearnerDirectoryService e um snapshot
+readForCurrentParent RRreadonly. Duas consultas limit+1: guarda/prova vigentes e
+legado próprio sem custódia nem histórico de guarda. União UUID ordenada, até100,
+prazo inclui lookahead. Resumo canônico nunca recebe campos privados de ProfileView;
+não depende do login do criador nem concede licença/cobrança/ação. Predicado legado
+e consulta de guardas extraídos e compartilhados sem ampliar filtros antigos.
+SQL dirigido11/137; HTTP145/620. Guia diretorio-parental.md. Páginas/progresso e
+048003 continuam pendentes, sem backfill ou aceite de P1-02.
+
 ## Remoção adulta V2: corte operacional e ordem de locks
 
 ADULT_REMOVAL_V2_ENABLED é false por padrão; tokens/URLs não são autorização

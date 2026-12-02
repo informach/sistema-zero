@@ -97,6 +97,7 @@ import { internalRoutes } from './routes/internal.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
 import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { parentConsentsRoutes } from './routes/parent-consents.routes'
+import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.routes'
 import { parentProfileDetailsRoutes } from './routes/parent-profile-details.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
@@ -133,6 +134,8 @@ export interface HttpDeps {
   consents?: ConsentService
   /** Cadastro privado canônico do perfil pelo responsável (P1-02/A7); exige `familyManagement`. */
   parentProfileDetails?: Parameters<typeof parentProfileDetailsRoutes>[0]['details']
+  /** Parental directory by current guardian authority, separate from financial/legacy profiles. */
+  parentLearnerDirectory?: Parameters<typeof parentLearnerDirectoryRoutes>[0]['directory']
   readGuardianAuthorization?: ReadGuardianAuthorizationService
   /** D2 (P1-02): autoridade familiar atual para consumidores internos. */
   familyAuthority?: Parameters<typeof familyAuthorityRoutes>[0]['authority']
@@ -276,6 +279,14 @@ export function createServer(deps: HttpDeps) {
         parentProfileDetailsRoutes({
           service: deps.familyManagement.guardians,
           details: deps.parentProfileDetails,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+    if (deps.parentLearnerDirectory)
+      app.use(
+        parentLearnerDirectoryRoutes({
+          service: deps.familyManagement.guardians,
+          directory: deps.parentLearnerDirectory,
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         }),
       )

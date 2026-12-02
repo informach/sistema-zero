@@ -17,6 +17,7 @@ import {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
+import { legacyProfileReadPredicate } from './legacy-profile-read'
 import { persistProfileDetails, profileFromRow, voiceInputEventRow } from './profile-details-state'
 import {
   institutionLinks,
@@ -72,16 +73,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
       .select({ profile: profiles })
       .from(profiles)
       .innerJoin(users, eq(users.id, profiles.accountUserId))
-      .where(
-        and(
-          eq(profiles.accountUserId, accountUserId),
-          activeAccountPredicate(),
-          eq(profiles.status, 'active'),
-          includePending ? undefined : eq(profiles.admissionState, 'ready'),
-          isNull(profiles.custodyKind),
-          sql`not (${profileHasGuardianHistory()})`,
-        ),
-      )
+      .where(legacyProfileReadPredicate(accountUserId, includePending))
       .orderBy(asc(profiles.sortOrder), asc(profiles.id))
     return rows.map(({ profile }) => profileFromRow(profile))
   }

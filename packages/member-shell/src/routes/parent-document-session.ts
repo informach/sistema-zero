@@ -1,5 +1,7 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { NextResponse } from 'next/server'
+import { SessionUnavailableError } from '../lib/session-errors'
+import type { SessionUser } from '../lib/types'
 import type { SessionModule } from '../server/session'
 
 export function privateParentResponse(body: unknown, status = 200) {
@@ -14,7 +16,21 @@ export async function readParentDocumentSession(
   session: Pick<SessionModule, 'getSession'>,
   request: Request,
 ) {
-  const user = await session.getSession()
+  request.signal.throwIfAborted()
+  let user: SessionUser | null
+  try {
+    user = await session.getSession()
+  } catch (cause) {
+    request.signal.throwIfAborted()
+    if (cause instanceof SessionUnavailableError)
+      return parentRequestError(
+        'FAMILY_AUTHORITY_UNAVAILABLE',
+        'Não conseguimos conferir a sessão dos responsáveis agora. Tente novamente.',
+        503,
+      )
+    throw cause
+  }
+  request.signal.throwIfAborted()
   if (!user)
     return parentRequestError('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
   if (user.status !== 'active' || user.kids?.kind !== 'parent' || user.act || user.activeProfile)

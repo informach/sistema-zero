@@ -7,6 +7,7 @@ import {
   type VerifiedActor,
   VerifiedActorSchema,
 } from '@sistemazero/core/family-identity'
+import { ParentLearnerDirectoryPageSchema } from '@sistemazero/core/family-identity/parent-directory'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { parseKidsSessionClaim, sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -31,6 +32,7 @@ import { GetOwnProfileService } from '../../src/application/get-me/get-own-profi
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { GuardianshipPolicyService } from '../../src/application/guardians/guardianship-policy.service'
+import { ParentLearnerDirectoryService } from '../../src/application/guardians/parent-learner-directory.service'
 import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ChangeImpersonationModeService } from '../../src/application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from '../../src/application/impersonation/create-impersonation-token.service'
@@ -155,6 +157,7 @@ function buildApp(
     familyProfiles?: HttpDeps['familyProfiles']
     consents?: HttpDeps['consents']
     parentProfileDetails?: HttpDeps['parentProfileDetails']
+    parentLearnerDirectory?: HttpDeps['parentLearnerDirectory']
     adultRemovalFinalizations?: { read(id: string): Promise<null> }
     adultRemovalRecovery?: HttpDeps['adultRemovalRecovery']
   } = {},
@@ -355,6 +358,7 @@ function buildApp(
     familyProfiles: opts.familyProfiles,
     consents: opts.consents,
     parentProfileDetails: opts.parentProfileDetails,
+    parentLearnerDirectory: opts.parentLearnerDirectory,
     adultRemovalFinalizations: opts.adultRemovalFinalizations as never,
     adultRemovalRecovery: opts.adultRemovalRecovery,
     guardianshipPolicies: new GuardianshipPolicyService({
@@ -4341,7 +4345,28 @@ test('composição parental monta admissão, consentimentos e cadastro juntos; G
       authorizationVersion: 1,
     }),
     detailsCalls: { actor: VerifiedActor; profileId: string; commandHash?: string }[] = [],
-    consentCalls: { userId: string; sessionId: string; profileId: string }[] = []
+    consentCalls: { userId: string; sessionId: string; profileId: string }[] = [],
+    directoryCalls: { actor: VerifiedActor; target: string }[] = [],
+    directoryPage = ParentLearnerDirectoryPageSchema.parse({
+      profiles: [
+        {
+          kind: 'guarded_profile',
+          profile: {
+            profileId,
+            label: 'Perfil acompanhado',
+            avatarUrl: null,
+            admission: 'pending',
+            custodyKind: 'family_account',
+            guardian: {
+              role: 'companion',
+              permissions: ['read_progress'],
+              authorizationVersion: 1,
+            },
+          },
+        },
+      ],
+      nextCursor: null,
+    })
   let live = true
   const { app } = buildApp({
     familyManagement: familyHttpManagement(async (id, sid) => {
@@ -4385,6 +4410,17 @@ test('composição parental monta admissão, consentimentos e cadastro juntos; G
           createdAt: now.toISOString(),
           expiresAt: null,
         })
+      },
+    }),
+    parentLearnerDirectory: new ParentLearnerDirectoryService({
+      list: async (parent, page) => {
+        expect(page).toEqual({ limit: 10, after: null })
+        directoryCalls.push({ actor: parent, target: 'page' })
+        return directoryPage
+      },
+      read: async (parent, id) => {
+        directoryCalls.push({ actor: parent, target: id })
+        return directoryPage.profiles[0] ?? null
       },
     }),
     parentProfileDetails: new ParentProfileDetailsService({
@@ -4467,9 +4503,28 @@ test('composição parental monta admissão, consentimentos e cadastro juntos; G
     { actor, profileId },
     { actor, profileId, commandHash: sha256Hex(JSON.stringify({ profileId, command })) },
   ])
+  const directory = await app.handle(
+    new Request('http://localhost/auth/parents/learners?limit=10', { headers }),
+  )
+  expect(directory.status).toBe(200)
+  expect(directory.headers.get('cache-control')).toBe('private, no-store')
+  expect(await directory.json()).toEqual(directoryPage)
+  const selected = await app.handle(
+    new Request(`http://localhost/auth/parents/learners/${profileId}`, { headers }),
+  )
+  expect(selected.status).toBe(200)
+  expect(await selected.json()).toEqual(directoryPage.profiles[0])
+  expect(directoryCalls).toEqual([
+    { actor, target: 'page' },
+    { actor, target: profileId },
+  ])
   live = false
   expect((await app.handle(new Request(`http://localhost${path}`, { headers }))).status).toBe(401)
   expect(detailsCalls).toHaveLength(2)
+  expect(
+    (await app.handle(new Request('http://localhost/auth/parents/learners', { headers }))).status,
+  ).toBe(401)
+  expect(directoryCalls).toHaveLength(2)
 })
 
 test('fonte de propósito adulto está registrada e não aceita aprovação/identidade do navegador', async () => {

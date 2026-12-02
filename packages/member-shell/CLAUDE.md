@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Diretório parental preparado (02/12/2026)
+
+Factory routes/parent-learner-directory e leitor SSR server/parent-learner-directory
+mantêm a união Core, sessão parental própria e respostas privadas/no-store. BFF
+exige SID do documento; SSR usa cookies atuais e Gateway readonly. Coletor puro
+percorre páginas até null ou falha integralmente, sem cache global nem truncamento.
+404 desconhecido não é família vazia/legado. SessionUnavailableError extraída para
+lib/session-errors e reexportada pelo módulo original: mesma classe; borda parental
+traduz somente essa falha em503 e preserva abortos/erros inesperados. SSR+BFF15/87,
+regressão parental75/481. Shim Kids preparado; páginas/progresso/048003 ainda abertos.
+
 ## Quarto: montar o quarto (01/12/2026)
 
 Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu), depois do

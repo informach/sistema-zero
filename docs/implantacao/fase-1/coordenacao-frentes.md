@@ -1,5 +1,16 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — fonte do diretório parental preparada; percurso ainda aberto.**
+Auth/Gateway/BFF/SSR agora têm fonte discriminada por guarda atual, com legado
+estritamente separado. SQL11/137, transporte15/87 e revisão independente final
+sem achados; páginas e acompanhamento ainda não consomem a fonte. Detalhes em
+[diretório parental](diretorio-parental.md). 048003/A7/A8/P1-02 continuam abertas.
+cf4866aeb passou interfaces46790612301, tipos46790612197 e SQL46790612230.
+O job principal do CI global recusou a formatação dos três originais JSON
+arquivados. Correção9946a4b2d conserva bytes/hash em arquivos .json.raw, sem
+dispensa de validação do código ou alteração de migração ativa. Novo CI exigido.
+Nenhum teste remoto A→B/limpeza ou mudança do gate V2 foi executado.
+
 **Próximo ajuste da coordenação: diretório parental completo (048003).**
 FamilyPage e ChildPage ainda usam a lista Auth legada, que exclui custódia/guardas;
 o perfil canônico não alcança a página real. Corrigir diretório, navegação e

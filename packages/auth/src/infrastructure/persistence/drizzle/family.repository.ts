@@ -28,6 +28,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
 import { revokeGuardianStudyAccess } from './family-study-revocation'
+import { readGuardedProfileDirectoryRows } from './guarded-profile-directory'
 import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
 import {
   readCurrentParentSession,
@@ -378,60 +379,14 @@ export class DrizzleFamilyRepository implements FamilyRepository {
   /** Guarda atual do perfil, independente da associação administrativa/financeira à família. */
   async listGuardedProfiles(actor: VerifiedActor, now: Date, page: FamilyPageRequest) {
     return readForCurrentParent(this.db, this.clock, actor, now, async (tx, userId) => {
-      const rows = await tx
-        .select({
-          profileId: profiles.id,
-          label: profiles.name,
-          avatarUrl: profiles.avatarUrl,
-          admission: profiles.admissionState,
-          custodyKind: profiles.custodyKind,
-          guardianEndsAt: profileGuardians.endsAt,
-          authorityExpiresAt: guardianAuthorities.expiresAt,
-          guardian: {
-            role: profileGuardians.role,
-            permissions: profileGuardians.permissions,
-            authorizationVersion: profileGuardians.authorizationVersion,
-          },
-        })
-        .from(profileGuardians)
-        .innerJoin(users, eq(users.id, profileGuardians.userId))
-        .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
-        .innerJoin(
-          guardianAuthorities,
-          eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
-        )
-        .where(
-          and(
-            eq(profileGuardians.userId, userId),
-            activeAccountPredicate(),
-            eq(profileGuardians.state, 'active'),
-            eq(profiles.status, 'active'),
-            inArray(profiles.custodyKind, ['family_account', 'recovery_pending']),
-            page.after ? gt(profiles.id, page.after) : undefined,
-            lte(profileGuardians.startsAt, now),
-            or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
-            guardianAuthorityMatchesActivation(),
-            eq(guardianAuthorities.state, 'confirmed'),
-            lte(guardianAuthorities.assessedAt, now),
-            or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
-          ),
-        )
-        .orderBy(asc(profiles.id))
-        .limit(page.limit + 1)
-      const selected = rows
-        .slice(0, page.limit)
-        .map(({ guardianEndsAt, authorityExpiresAt, ...summary }) => summary)
+      const rows = await readGuardedProfileDirectoryRows(tx, userId, now, page)
+      const selected = rows.slice(0, page.limit).map((row) => row.summary)
       return {
         value: GuardedProfilePageSchema.parse({
           profiles: selected,
           nextCursor: rows.length > page.limit ? (selected.at(-1)?.profileId ?? null) : null,
         }),
-        validUntil: Math.min(
-          ...rows.flatMap((row) => [
-            row.guardianEndsAt?.getTime() ?? Number.POSITIVE_INFINITY,
-            row.authorityExpiresAt?.getTime() ?? Number.POSITIVE_INFINITY,
-          ]),
-        ),
+        validUntil: Math.min(...rows.map((row) => row.validUntil)),
       }
     })
   }

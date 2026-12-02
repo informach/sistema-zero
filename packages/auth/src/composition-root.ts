@@ -22,6 +22,7 @@ import { GetOwnProfileService } from './application/get-me/get-own-profile.servi
 import { GuardianService } from './application/guardians/guardian.service'
 import { GuardianInvitationService } from './application/guardians/guardian-invitation.service'
 import { GuardianshipPolicyService } from './application/guardians/guardianship-policy.service'
+import { ParentLearnerDirectoryService } from './application/guardians/parent-learner-directory.service'
 import { ParentProfileDetailsService } from './application/guardians/parent-profile-details.service'
 import { ChangeImpersonationModeService } from './application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from './application/impersonation/create-impersonation-token.service'
@@ -126,6 +127,7 @@ import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/dr
 import { DrizzleLearnerStorageRepository } from './infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from './infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
+import { DrizzleParentLearnerDirectoryRepository } from './infrastructure/persistence/drizzle/parent-learner-directory.repository'
 import { DrizzlePasswordResetTokenRepository } from './infrastructure/persistence/drizzle/password-reset-token.repository'
 import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from './infrastructure/persistence/drizzle/profile-administration.repository'
@@ -580,6 +582,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     parentProfileDetails: new ParentProfileDetailsService(
       new DrizzleProfileAdministrationRepository(db, () => crypto.randomUUID()),
+    ),
+    parentLearnerDirectory: new ParentLearnerDirectoryService(
+      new DrizzleParentLearnerDirectoryRepository(db, () => new Date()),
     ),
     consents: new ConsentService(
       new DrizzleConsentRepository(
