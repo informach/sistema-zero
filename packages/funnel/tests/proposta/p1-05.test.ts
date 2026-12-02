@@ -54,34 +54,40 @@ export async function assertP105(sut: ProbeP105) {
  * também saem no stdout; sem drenar, o pipe enche e o processo filho trava).
  */
 function membersReady(stdout: ReadableStream<Uint8Array>, prefix = P105_READY) {
-  return new Promise<{ port: number; databaseUrl?: string }>((resolveReady, reject) => {
-    const reader = stdout.getReader()
-    const decoder = new TextDecoder()
-    let buffer = ''
-    let found = false
-    void (async () => {
-      for (;;) {
-        const chunk = await reader.read()
-        if (chunk.done) break
-        if (found) continue
-        buffer += decoder.decode(chunk.value, { stream: true })
-        const line = buffer.split('\n').find((text) => text.startsWith(prefix))
-        if (line) {
-          found = true
-          try {
-            resolveReady(
-              z
-                .object({ port: z.number().int().positive(), databaseUrl: z.string().optional() })
-                .parse(JSON.parse(line.slice(prefix.length))),
-            )
-          } catch (error) {
-            reject(error)
+  return new Promise<{ port: number; databaseUrl?: string; libraryId?: string }>(
+    (resolveReady, reject) => {
+      const reader = stdout.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ''
+      let found = false
+      void (async () => {
+        for (;;) {
+          const chunk = await reader.read()
+          if (chunk.done) break
+          if (found) continue
+          buffer += decoder.decode(chunk.value, { stream: true })
+          const line = buffer.split('\n').find((text) => text.startsWith(prefix))
+          if (line) {
+            found = true
+            try {
+              resolveReady(
+                z
+                  .object({
+                    port: z.number().int().positive(),
+                    databaseUrl: z.string().optional(),
+                    libraryId: z.uuid().optional(),
+                  })
+                  .parse(JSON.parse(line.slice(prefix.length))),
+              )
+            } catch (error) {
+              reject(error)
+            }
           }
         }
-      }
-      if (!found) reject(new Error('Members do probe encerrou antes de subir.'))
-    })()
-  })
+        if (!found) reject(new Error('Members do probe encerrou antes de subir.'))
+      })()
+    },
+  )
 }
 
 const P105_READY = 'P105_MEMBERS_READY '
@@ -115,6 +121,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
   let members: ReturnType<typeof Bun.spawn>
   let membersSql: ReturnType<typeof postgres>
   let membersBase = ''
+  let publishedLibraryId: ReturnType<typeof randomUUID>
   let paymentsProducer: ReturnType<typeof Bun.spawn>
   let paymentsBase = ''
   let gatewayProxy: ReturnType<typeof Bun.serve>
@@ -147,6 +154,9 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     const ready = await membersReady(membersStdout)
     membersBase = `http://127.0.0.1:${ready.port}`
     if (!ready.databaseUrl) throw new Error('O probe Members não informou seu banco.')
+    // Biblioteca publicada pelo fluxo real de autoria no Members de teste (a entrega recusa outra).
+    if (!ready.libraryId) throw new Error('O probe Members não publicou a biblioteca.')
+    publishedLibraryId = ready.libraryId as ReturnType<typeof randomUUID>
     membersSql = postgres(ready.databaseUrl, { max: 1, onnotice: () => {} })
     paymentsProducer = Bun.spawn(['bun', 'tests/support/serve-canonical-period-for-p105.ts'], {
       cwd: resolve(import.meta.dir, '../../../payments'),
@@ -205,7 +215,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
   }, 60_000)
 
   function purchase(items: Parameters<typeof familyQuote>[0], paymentsPort?: PaymentsPort) {
-    const stages = pendingStageDoubles()
+    const stages = pendingStageDoubles(randomUUID(), publishedLibraryId)
     const payments = recordingPayments()
     const quote = familyQuote(items)
     const service = createFamilyOrderService({

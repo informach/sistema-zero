@@ -1,6 +1,17 @@
 # Coordenação das frentes — fase 1
 
 
+**02/12 — P1-10: probe P1-05 entrega com biblioteca publicada pelo fluxo real.**
+O B3 531d91d45 fez a entrega recusar biblioteca não publicada e o SQL/Funnel
+caiu (grantCount 0≠1: o probe usava UUID inventado). Toque mínimo registrado na
+P1-05: o Members de teste (tests/support/serve-members-for-p105.ts) publica uma
+biblioteca pelo fluxo real de autoria (material confirmado, prévia sem
+diagnóstico, aprovação de outro revisor, publicação) e devolve libraryId na
+linha P105_MEMBERS_READY; funnel tests/proposta/p1-05.test.ts usa esse id.
+Montagem extraída para members tests/support/activity-library-fixture.ts,
+compartilhada com p1-10.test.ts. Sem mudança de produção nem autoridade falsa.
+Local: P1-05 3/3, P1-10 9/9, tipos funnel/members limpos.
+
 **02/12 — etapa 2 A1+A2, área E0 (seções e action-check) entregue para conferência.**
 Commit f6df83f23 na staging. Sem migration nova (journal
 Members segue em 0206). Arquivos: Members learner-subject.ts, lesson-section-gate.ts,
