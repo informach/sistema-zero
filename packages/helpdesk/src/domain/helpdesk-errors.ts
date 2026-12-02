@@ -53,6 +53,26 @@ export class ConnectionNotConnectedError extends DomainError {
     super(message)
   }
 }
+/** P1-14: caso protegido nunca passa pela IA (resumo, rascunho, classificação ou resposta). */
+export class TicketProtectedError extends DomainError {
+  readonly code = 'TICKET_PROTECTED'
+  constructor(message = 'Caso protegido: atendimento só por pessoas da equipe autorizada, sem IA') {
+    super(message)
+  }
+}
+/** Operação que não vale para o estado atual do chamado (ex.: afastar num caso comum). */
+export class InvalidTicketStateError extends DomainError {
+  readonly code = 'INVALID_TICKET_STATE'
+}
+/** P1-14: relato da criança não tem canal de resposta; a equipe registra notas internas. */
+export class LearnerReportReplyError extends DomainError {
+  readonly code = 'LEARNER_REPORT_NO_REPLY'
+  constructor(
+    message = 'Relato da criança: registre notas internas e siga o procedimento do caso protegido',
+  ) {
+    super(message)
+  }
+}
 export class TicketNotHumanError extends DomainError {
   readonly code = 'TICKET_NOT_HUMAN'
   constructor(message = 'Ação indisponível para ticket automatizado') {

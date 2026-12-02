@@ -10,7 +10,7 @@ import { CustomerTicketService } from '../src/application/tickets/customer-ticke
 import { ReplyService } from '../src/application/tickets/reply.service'
 import { TicketService } from '../src/application/tickets/ticket.service'
 import { initialHandling } from '../src/domain/ticket/automation'
-import type { Ticket } from '../src/domain/ticket/ticket'
+import { STANDARD_TICKET_SCOPE, type Ticket } from '../src/domain/ticket/ticket'
 import type { TicketMessage } from '../src/domain/ticket/ticket-message'
 import { loadEnv } from '../src/infrastructure/config/env'
 import { PortalNotificationWorker } from '../src/infrastructure/workers/portal-notification-worker'
@@ -302,6 +302,7 @@ export function makeTicket(overrides: Partial<Ticket> = {}): Ticket {
     category: null,
     categoryManual: false,
     priority: null,
+    ...STANDARD_TICKET_SCOPE,
     requesterName: 'Maria Silva',
     requesterEmail: 'maria@example.com',
     requesterAccountId: null,

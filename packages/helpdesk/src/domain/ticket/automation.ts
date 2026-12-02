@@ -66,11 +66,19 @@ export function requestedHuman(text: string): boolean {
 export function ineligibleReason(
   ticket: Pick<
     Ticket,
-    'source' | 'gmailThreadId' | 'triage' | 'humanTakeover' | 'category' | 'requesterAccountId'
+    | 'source'
+    | 'gmailThreadId'
+    | 'triage'
+    | 'humanTakeover'
+    | 'category'
+    | 'requesterAccountId'
+    | 'protection'
   >,
   question: string,
   policy: AutomationPolicy,
 ): HandoffReason | null {
+  // P1-14: caso protegido nunca vai ao assistente, nem para "responder rápido".
+  if (ticket.protection === 'protected') return 'sensitive'
   if (requestedHuman(question)) return 'customer_requested'
   if (
     ticket.source !== 'portal' ||

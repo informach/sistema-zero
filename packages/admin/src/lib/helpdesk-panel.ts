@@ -40,7 +40,8 @@ export function toAttentionView(page: CursorPage<TicketView>): HelpdeskAttention
         {
           id: ticket.id,
           subject: ticket.subject,
-          requester: ticket.requesterName || ticket.requesterEmail,
+          // Relato protegido da criança não tem nome nem e-mail (P1-14).
+          requester: ticket.requesterName || ticket.requesterEmail || 'Relato protegido',
           assignedToName: ticket.assignedToName,
           slaState: sla.state,
           remainingMinutes: sla.remainingMinutes,

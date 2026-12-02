@@ -5,6 +5,7 @@ import type {
   ListTicketsFilter,
   TicketOperationalPatch,
   TicketRepository,
+  TicketViewer,
 } from '../../../domain/ports/ticket-repository.port'
 import type { Ticket } from '../../../domain/ticket/ticket'
 import type { TicketMessage } from '../../../domain/ticket/ticket-message'
@@ -13,7 +14,18 @@ import { densifyVolume, statsWindows, type TicketStats } from '../../../domain/t
 import { humanTakeoverSet, supersedeJobs } from './automation-transactions'
 import type { Database, DbConnection } from './db'
 import { escapeLike } from './pg-errors'
-import { ticketMessages, tickets } from './schema'
+import { ticketAccessExclusions, ticketMessages, tickets } from './schema'
+
+/** P1-14: chamado comum para toda a equipe; protegido só para admin não afastado. */
+function visibleTo(viewer: TicketViewer | undefined) {
+  if (!viewer?.canReadProtected) return eq(tickets.protection, 'standard')
+  return sql`(${tickets.protection} = 'standard' or not exists (
+    select 1 from ${ticketAccessExclusions}
+    where ${ticketAccessExclusions.ticketId} = ${tickets.id}
+      and ${ticketAccessExclusions.accountId} = ${viewer.userId}
+  ))`
+}
+
 import { recordAutomationHandoff, recordResolutionReopened } from './ticket-events'
 
 type TicketUpdateDatabase = Pick<Database, 'update'>
@@ -78,6 +90,40 @@ export class DrizzleTicketRepository implements TicketRepository {
   async create(ticket: Ticket): Promise<void> {
     await this.db.insert(tickets).values(ticket)
   }
+
+  async readAccess(id: string, viewer: TicketViewer) {
+    const [row] = await this.db
+      .select({ protection: tickets.protection, visible: sql<boolean>`${visibleTo(viewer)}` })
+      .from(tickets)
+      .where(eq(tickets.id, id))
+      .limit(1)
+    if (!row) return 'missing' as const
+    return row.visible ? ('allowed' as const) : ('denied' as const)
+  }
+
+  async addExclusion(input: Parameters<TicketRepository['addExclusion']>[0]) {
+    return this.db.transaction(async (tx) => {
+      const [ticket] = await tx
+        .select({ protection: tickets.protection })
+        .from(tickets)
+        .where(eq(tickets.id, input.ticketId))
+        .for('update')
+      if (!ticket) return 'missing' as const
+      if (ticket.protection !== 'protected') return 'not_protected' as const
+      const inserted = await tx
+        .insert(ticketAccessExclusions)
+        .values({
+          ticketId: input.ticketId,
+          accountId: input.accountId,
+          reason: input.reason,
+          createdBy: input.createdBy,
+          createdAt: input.at,
+        })
+        .onConflictDoNothing()
+        .returning({ ticketId: ticketAccessExclusions.ticketId })
+      return inserted.length > 0 ? ('added' as const) : ('existing' as const)
+    })
+  }
   async appendNote(note: TicketMessage, at: Date): Promise<boolean> {
     return this.db.transaction(async (tx) => {
       const [previous] = await tx
@@ -141,7 +187,8 @@ export class DrizzleTicketRepository implements TicketRepository {
 
   async list(filter: ListTicketsFilter, now: Date): Promise<{ items: Ticket[]; total: number }> {
     // O cursor congela a admissão de tickets novos e o relógio usado pelo SLA.
-    const conditions = [lte(tickets.createdAt, now)]
+    const conditions = [lte(tickets.createdAt, now), visibleTo(filter.viewer)]
+    if (filter.protection === 'protected') conditions.push(eq(tickets.protection, 'protected'))
     // A fila nunca mistura atendimento com ruído: ausente = só `human`.
     conditions.push(
       filter.triage === 'automated' ? ne(tickets.triage, 'human') : eq(tickets.triage, 'human'),
@@ -302,6 +349,7 @@ export class DrizzleTicketRepository implements TicketRepository {
       where id = (
         select id from helpdesk.tickets
         where ai_status in ('pending', 'processing') and ai_next_attempt_at <= ${nowIso}
+          and protection = 'standard'
         order by ai_next_attempt_at
         limit 1
         for update skip locked

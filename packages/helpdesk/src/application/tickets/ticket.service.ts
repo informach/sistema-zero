@@ -1,6 +1,7 @@
 import type { TicketDetailResponse } from '@sistemazero/helpdesk-contracts'
 import {
   ConcurrencyConflictError,
+  InvalidTicketStateError,
   TicketCursorInvalidError,
   TicketNotFoundError,
 } from '../../domain/helpdesk-errors'
@@ -9,6 +10,7 @@ import type {
   ListTicketsFilter,
   TicketOperationalPatch,
   TicketRepository,
+  TicketViewer,
 } from '../../domain/ports/ticket-repository.port'
 import type {
   Ticket,
@@ -243,6 +245,34 @@ export class TicketService {
       .reverse()
       .find((message) => message.direction === 'inbound' && message.triage === 'human')
     return last ? (last.gmailInternalDate ?? last.createdAt) : null
+  }
+
+  /**
+   * P1-14: toda rota da equipe por id passa aqui. Caso protegido fora do alcance responde como
+   * inexistente (404), sem revelar que o caso existe.
+   */
+  async assertReadable(id: string, viewer: TicketViewer): Promise<void> {
+    if ((await this.tickets.readAccess(id, viewer)) !== 'allowed') throw new TicketNotFoundError()
+  }
+
+  /** P1-14: admin afasta uma pessoa (citada ou em conflito) de um caso protegido. */
+  async exclude(
+    viewer: TicketViewer,
+    id: string,
+    input: { accountId: string; reason: 'accused' | 'conflict' },
+  ): Promise<{ excluded: true }> {
+    if (!viewer.canReadProtected) throw new TicketNotFoundError()
+    const outcome = await this.tickets.addExclusion({
+      ticketId: id,
+      accountId: input.accountId,
+      reason: input.reason,
+      createdBy: viewer.userId,
+      at: this.now(),
+    })
+    if (outcome === 'missing') throw new TicketNotFoundError()
+    if (outcome === 'not_protected')
+      throw new InvalidTicketStateError('Afastamento só existe em caso protegido')
+    return { excluded: true }
   }
 
   private async requireTicket(id: string): Promise<Ticket> {
