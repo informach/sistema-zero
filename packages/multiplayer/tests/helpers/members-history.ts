@@ -4,12 +4,12 @@ import type { Sql } from 'postgres'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 
 /** Explicitly reviewed owner history; unexpected additions still fail before replay. */
-export const REVIEWED_MEMBERS_MIGRATION_COUNT = 212
+export const REVIEWED_MEMBERS_MIGRATION_COUNT = 214
 
 /** Replays the real owner history in disposable SQL. Historical enum additions need commits. */
 export async function applyMembersHistory(
   client: Sql,
-  beforeHosting: boolean | 'before-access-point' = false,
+  beforeHosting: boolean | 'before-access-point' | 'before-financial-notifications' = false,
 ) {
   assertDisposableEnvironment(process.env)
   const files = readMigrationFiles({
@@ -44,7 +44,13 @@ export async function applyMembersHistory(
     )
   })
   const targetCount =
-    beforeHosting === 'before-access-point' ? 211 : beforeHosting ? 181 : files.length
+    beforeHosting === 'before-access-point'
+      ? 211
+      : beforeHosting === 'before-financial-notifications'
+        ? 212
+        : beforeHosting
+          ? 181
+          : files.length
   for (let position = appliedCount; position < targetCount; position++) {
     const file = files[position]!
     await client.begin(async (tx) => {

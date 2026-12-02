@@ -9,6 +9,10 @@ import {
   entitlementAccessIntervals,
 } from './entitlement-access-schema'
 import { entitlementAdminActions } from './entitlement-admin-schema'
+import {
+  financialNotificationSources,
+  financialSourceNotifications,
+} from './financial-notification-schema'
 import { financialSourceRefreshClaims } from './financial-refresh-schema'
 import { financialEntitlementSourceHeads } from './financial-source-schema'
 import { studioHostingSourceHeads, studioHostingSourceSnapshots } from './hosting-source-schema'
@@ -28,6 +32,10 @@ export {
   entitlementAccessIntervals,
 } from './entitlement-access-schema'
 export { entitlementAdminActions } from './entitlement-admin-schema'
+export {
+  financialNotificationSources,
+  financialSourceNotifications,
+} from './financial-notification-schema'
 export { financialSourceRefreshClaims } from './financial-refresh-schema'
 export { financialEntitlementSourceHeads } from './financial-source-schema'
 export { studioHostingSourceHeads, studioHostingSourceSnapshots } from './hosting-source-schema'
@@ -4104,6 +4112,8 @@ export const schema = {
   entitlementAdminActions,
   financialEntitlementSourceHeads,
   financialSourceRefreshClaims,
+  financialNotificationSources,
+  financialSourceNotifications,
   purchaseFulfillmentContracts,
   studioPublicationBindings,
   studioHostingIntervals,

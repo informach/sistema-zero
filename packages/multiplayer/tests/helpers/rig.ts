@@ -5,6 +5,10 @@ import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/tes
 import { migrateMultiplayer } from '../../src/infrastructure/persistence/drizzle/migrate'
 import { rooms } from '../../src/infrastructure/persistence/drizzle/schema'
 
+/** Three bounded pool closes plus reconnect/drop deadlines and scheduling margin. A
+ * five-second hook cannot safely cover these sequential owned-resource operations. */
+export const OWNED_RIG_CLEANUP_TIMEOUT_MS = 30_000
+
 /** SQL capability of the integrated rig. HTTP/rights capabilities are added with their real services. */
 export async function createMultiplayerRig(options: { isolatedDatabase?: boolean } = {}) {
   const environment = assertDisposableEnvironment(process.env)
@@ -14,7 +18,16 @@ export async function createMultiplayerRig(options: { isolatedDatabase?: boolean
     // Only the verified disposable local server; never reuse/drop a pre-existing database.
     const name = `mp_isolated_${randomUUID().replaceAll('-', '')}`
     if (!/^mp_isolated_[a-f0-9]{32}$/.test(name)) throw new Error('Invalid owned database name')
-    const admin = postgres(environment.databaseUrl, { max: 1, onnotice() {} })
+    const admin = postgres(environment.databaseUrl, {
+      max: 1,
+      onnotice() {},
+      connect_timeout: 5,
+      connection: {
+        statement_timeout: 5000,
+        lock_timeout: 1500,
+        idle_in_transaction_session_timeout: 10_000,
+      },
+    })
     try {
       await admin.unsafe(`create database "${name}"`)
     } catch (error) {

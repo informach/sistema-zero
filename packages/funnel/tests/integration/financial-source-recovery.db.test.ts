@@ -13,7 +13,10 @@ import { schema } from '../../../funnel/src/db/schema'
 import { handleFinancialRecovery } from '../../../funnel/src/server/financial-recovery-http'
 import { financialRecoveryFixture } from '../../../funnel/tests/fakes/financial-recovery'
 import { FinancialSourceRecoveryGateway } from '../../../members/src/infrastructure/gateways/financial-source-recovery.gateway'
-import { createMultiplayerRig } from '../../../multiplayer/tests/helpers/rig'
+import {
+  createMultiplayerRig,
+  OWNED_RIG_CLEANUP_TIMEOUT_MS,
+} from '../../../multiplayer/tests/helpers/rig'
 
 describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
   'read-only recovery in disposable owner SQL',
@@ -53,7 +56,7 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       } finally {
         await rig?.dispose()
       }
-    })
+    }, OWNED_RIG_CLEANUP_TIMEOUT_MS)
 
     test.each([
       { subscription: false, bindSource: true, bindBuyer: true, expected: 'resolved' },

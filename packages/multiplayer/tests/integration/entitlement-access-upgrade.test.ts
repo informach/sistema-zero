@@ -6,7 +6,7 @@ import { FakeCatalogGateway } from '../../../members/tests/fakes/in-memory'
 import { grantProvedFinancialFixture } from '../../../members/tests/fixtures/proved-financial-purchase'
 import { grantProvedIndependentResource } from '../../../members/tests/fixtures/proved-independent-course'
 import { applyMembersHistory } from '../helpers/members-history'
-import { createMultiplayerRig } from '../helpers/rig'
+import { createMultiplayerRig, OWNED_RIG_CLEANUP_TIMEOUT_MS } from '../helpers/rig'
 
 let rig: Awaited<ReturnType<typeof createMultiplayerRig>>
 let connection: ReturnType<typeof createDbConnection>
@@ -21,12 +21,20 @@ beforeAll(async () => {
   }
 }, 60_000)
 afterAll(async () => {
+  const started = performance.now()
   try {
     await connection?.close()
+    console.info(
+      `access-upgrade cleanup: owner pool closed in ${Math.round(performance.now() - started)}ms`,
+    )
   } finally {
+    const disposalStarted = performance.now()
     await rig?.dispose()
+    console.info(
+      `access-upgrade cleanup: isolated rig disposed in ${Math.round(performance.now() - disposalStarted)}ms`,
+    )
   }
-})
+}, OWNED_RIG_CLEANUP_TIMEOUT_MS)
 
 test('0211 upgrades populated, proved originals without rewriting data or qualifying historical receipts', async () => {
   const userId = randomUUID(),
@@ -110,7 +118,8 @@ test('0211 upgrades populated, proved originals without rewriting data or qualif
     return result
   }
   const original = await data()
-  await applyMembersHistory(rig.db.sql)
+  // Qualify 0211 itself; later additive migrations have their own populated-upgrade proof.
+  await applyMembersHistory(rig.db.sql, 'before-financial-notifications')
   expect(await data()).toEqual(original)
   const after = await repository.resolveCourseAccessBatch(
     userId,
@@ -136,6 +145,6 @@ test('0211 upgrades populated, proved originals without rewriting data or qualif
   >`select count(*)::int as count from drizzle.members_migrations`
   expect(journal?.count).toBe(212)
   // Replaying the verified history is idempotent on this populated database.
-  await applyMembersHistory(rig.db.sql)
+  await applyMembersHistory(rig.db.sql, 'before-financial-notifications')
   expect(await data()).toEqual(original)
 }, 30_000)
