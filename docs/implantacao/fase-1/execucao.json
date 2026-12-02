@@ -1649,6 +1649,7 @@
         },
         {
           "kind": "canonical_initial_subscription_period_source",
+          "fixtureIsolation": "fe7_run46880606586_proved_shared_database_queue_fixture_contamination_not_a_product_queue_filter_issue_root_moved_this_suite_to_own_GUID_database_SQL6_36_passed_new_remote_gates_required_Hub_install_timeout_before_tests",
           "publishedCommit": "da3bc2b3e91427ae644ddb9cb2043e478f27c14f",
           "remoteQualification": "all_seven_SQL_services_passed_run46879114642_learning_and_identity_types_passed_run46879114461_financial_failed_TS2769_test_RowList_assertion_root_corrected_data_comparison_SQL6_36_passed_new_types_still_required_full_CI_and_rollout_pending",
           "plan": "docs/superpowers/plans/2026-12-02-periodo-original-assinatura-p1-05.md",

@@ -1,5 +1,15 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — fe7d74e4a: prova da fila passa a ter banco exclusivo.**
+SQL46880606586 apontou outra linha elegível deixada por uma suíte no banco
+compartilhado: claim3+3 está correto/global, a fixture supunha seis linhas só
+suas. Root cria banco GUID exclusivo para canonical-subscription-period, com
+loopback explícito, migrations reais e fechamento/drop sem força. Não filtrar
+fila de produção por consumidor, aumentar limite ou apagar dados de outra suíte.
+Hub desse run expirou na instalação após8min; não executou seus testes. Não é
+falha de código nem prova verde. Nova publicação qualificará a fixture isolada.
+P1-02 permanece externa. Setup052 está em WIP separado, sem publicação aqui.
+
 **02/12 — da3bc2b3e: sete SQL aprovados; ajuste de tipo de fixture.**
 SQL46879114642 passou os sete serviços, inclusive o probe dos três bancos.
 Tipos46879114461: aprendizagem e identidade passaram; financeiro apontou

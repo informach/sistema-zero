@@ -1,5 +1,11 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — qualificação da prova de fila isolada, sem ajuste de produto.**
+fe7/SQL46880606586 selecionou uma linha de outra suíte no banco compartilhado;
+root isolou a bateria em GUID próprio e SQL6/36 passou. Fila global continua
+igual. Hub expirou no install antes dos testes. Nova fonte precisa seus gates.
+Configuração/recusa052 segue WIP local separado e não entra nesta publicação.
+
 **02/12 — da3bc2b3e publicado; sete SQL46879114642 verdes.**
 Financeiro46879114461 acusou TS2769 só na asserção RowList/array do teste SQL.
 Root compara linhas tipadas, sem cast/supressão; SQL dirigido6/36 passou.

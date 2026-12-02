@@ -93,8 +93,8 @@ e sete SQL46870938253; nova unidade ainda requer seus próprios gates e rollout.
 
 Provas finais locais: Payments513/1553 sem SQL +215/912 SQL em20arquivos;
 Funnel219/962 contrato/legado +60/460 SQL; probe de três serviços/DBs3/65.
-Total1010 testes/3952 asserções sem falhas/skips nesses conjuntos. Cinco opt-ins
-de business-audience têm banco próprio no CI canônico, fora do SQL local citado.
+Total1010 testes/3952 asserções sem falhas/skips nesses conjuntos. A suíte
+business-audience tem três testes e banco próprio no CI canônico, fora do SQL local citado.
 Só Efí/etapas externas rotuladas são dublês no probe; criação, repos/outbox
 Payments, webhook/pedido Funnel e concessões Members são reais. Nenhum provedor
 financeiro real, bolsa, envio ou produção foi acionado.
