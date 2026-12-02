@@ -1,5 +1,12 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — da3bc2b3e: sete SQL aprovados; ajuste de tipo de fixture.**
+SQL46879114642 passou os sete serviços, inclusive o probe dos três bancos.
+Tipos46879114461: aprendizagem e identidade passaram; financeiro apontou
+TS2769 em canonical-subscription-period.test.ts:297, comparação RowList/array.
+Root tipa as colunas e compara somente as linhas, sem cast/supressão; lógica
+de produto inalterada. Demais tipos/CI/rollout seguem pendentes, sem aceite.
+
 **02/12 — fonte045004 completa, aguardando publicação/qualificação remota.**
 Origem0034/12eddbefc: quatro tipos46870938325 e sete SQL46870938253 verdes.
 Unidade2 usa0035_cultured_epoch gerada, somente carimbo/índice operacional.

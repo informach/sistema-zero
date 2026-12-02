@@ -292,8 +292,11 @@ describe.skipIf(!url)('Período original e retomada — PostgreSQL real', () => 
     expect(seen).toHaveLength(6)
     expect(new Set(seen).size).toBe(6)
     expect(seen.includes(first.paymentId)).toBe(true)
-    const counts =
-      await connection.sql`select status,count(*)::int as n from payments.payments where consumer_id=${consumerId} group by status`
-    expect(counts).toEqual([{ status: 'PAID', n: 6 }])
+    const counts = await connection.sql<
+      { status: string; n: number }[]
+    >`select status,count(*)::int as n from payments.payments where consumer_id=${consumerId} group by status`
+    expect(counts.map((row) => ({ status: row.status, n: row.n }))).toEqual([
+      { status: 'PAID', n: 6 },
+    ])
   })
 })

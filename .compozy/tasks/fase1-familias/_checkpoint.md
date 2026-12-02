@@ -1,5 +1,11 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — da3bc2b3e publicado; sete SQL46879114642 verdes.**
+Financeiro46879114461 acusou TS2769 só na asserção RowList/array do teste SQL.
+Root compara linhas tipadas, sem cast/supressão; SQL dirigido6/36 passou.
+Tipos de aprendizagem/identidade verdes; nova qualificação do ajuste ainda
+necessária. Nenhuma lógica de produto mudou. Próximo trabalho segue052/001.
+
 **02/12 — P1-05/045004, produtor e retomada completos no código (unidade2).**
 0035_cultured_epoch gerada só para carimbo operacional/índice, sem backfill.
 950 testes de Payments/Funnel/probe +60 SQLFunnel:1010/3952 verdes sem skips

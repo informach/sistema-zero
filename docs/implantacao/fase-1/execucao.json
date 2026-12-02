@@ -1649,6 +1649,8 @@
         },
         {
           "kind": "canonical_initial_subscription_period_source",
+          "publishedCommit": "da3bc2b3e91427ae644ddb9cb2043e478f27c14f",
+          "remoteQualification": "all_seven_SQL_services_passed_run46879114642_learning_and_identity_types_passed_run46879114461_financial_failed_TS2769_test_RowList_assertion_root_corrected_data_comparison_SQL6_36_passed_new_types_still_required_full_CI_and_rollout_pending",
           "plan": "docs/superpowers/plans/2026-12-02-periodo-original-assinatura-p1-05.md",
           "originCommit": "12eddbefc4c50c864ef6815f4aa1343a182f84cc",
           "migration": "Payments0035_cultured_epoch_generated_nullable_operational_timestamp_and_partial_index_only",
