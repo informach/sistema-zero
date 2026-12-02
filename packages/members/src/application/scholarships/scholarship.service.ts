@@ -15,6 +15,7 @@ import {
   FamilyScholarshipsResponseSchema,
   NominateScholarshipCommandSchema,
   ScholarshipAwardListQuerySchema,
+  ScholarshipLibraryQuerySchema,
   TransitionScholarshipProgramCommandSchema,
   UpdateScholarshipProgramCommandSchema,
 } from '@sistemazero/core/scholarships'
@@ -266,6 +267,14 @@ export class ScholarshipService {
 
   programs(actor: StaffActor) {
     return this.read(actor, () => this.deps.repository.programs())
+  }
+
+  async libraries(actor: StaffActor, query: unknown) {
+    const parsed = ScholarshipLibraryQuerySchema.parse(query)
+    const window = await this.authorize(actor, 'grant_manual')
+    const result = await this.deps.repository.libraries(parsed)
+    window.assertCurrent()
+    return result
   }
 
   awards(actor: StaffActor, query: unknown) {

@@ -42,6 +42,107 @@ function route(user: unknown, reply: { status: number; body: unknown }) {
 afterEach(() => cleanup())
 
 describe('P1-09: bolsas da família na área dos pais', () => {
+  test('erro depois da primeira página é visível e Tentar de novo reinicia a consulta completa', async () => {
+    const first = 'a0000000-0000-4000-8000-000000000001'
+    const second = 'a0000000-0000-4000-8000-000000000002'
+    const original = globalThis.fetch
+    let fail = true
+    let starts = 0
+    globalThis.fetch = async (input) => {
+      const path = String(input)
+      if (path.includes('/bolsas'))
+        return Response.json({ items: path.includes(second) ? [item] : [] })
+      const next = new URL(path, 'http://kids.test').searchParams.has('cursor')
+      if (next && fail)
+        return Response.json(
+          { error: { code: 'UNAVAILABLE', message: 'Indisponível' } },
+          { status: 503 },
+        )
+      if (!next) starts += 1
+      return Response.json({
+        families: [
+          {
+            familyId: next ? second : first,
+            version: 1,
+            label: 'Família',
+            createdAt: item.period.startsAt,
+          },
+        ],
+        page: { limit: 50, nextCursor: next ? null : first },
+      })
+    }
+    try {
+      const view = render(<FamilyScholarships names={new Map([[CHILD, 'Lia']])} />)
+      await waitFor(() => expect(view.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy())
+      expect(view.container.querySelector('[data-scholarship]')).toBe(null)
+      fail = false
+      await act(async () => view.getByRole('button', { name: 'Tentar de novo' }).click())
+      await waitFor(() => expect(view.container.textContent).toContain(item.programName))
+      expect(starts).toBe(2)
+    } finally {
+      cleanup()
+      globalThis.fetch = original
+    }
+  })
+
+  test('cartão percorre o diretório manage_family e encontra a bolsa depois da primeira página', async () => {
+    const ids = Array.from(
+      { length: 51 },
+      (_, index) => `a0000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+    )
+    const family = (familyId: string) => ({
+      familyId,
+      version: 1,
+      label: 'Família gerenciável',
+      createdAt: '2027-01-10T15:00:00.000Z',
+    })
+    const original = globalThis.fetch
+    const calls: string[] = []
+    globalThis.fetch = async (input) => {
+      const path = String(input)
+      calls.push(path)
+      const url = new URL(path, 'http://kids.test')
+      const body =
+        url.pathname === '/api/parents/familias/criacao'
+          ? {
+              families: (url.searchParams.has('cursor') ? ids.slice(50) : ids.slice(0, 50)).map(
+                family,
+              ),
+              page: { limit: 50, nextCursor: url.searchParams.has('cursor') ? null : ids[49] },
+            }
+          : {
+              items: path.includes(`${ids[50]}/bolsas`)
+                ? [item]
+                : path.includes(`${ids[10]}/bolsas`)
+                  ? [
+                      {
+                        ...item,
+                        awardId: randomUUID(),
+                        programName: 'Bolsa na décima primeira família',
+                      },
+                    ]
+                  : [],
+            }
+      return Response.json(body)
+    }
+    try {
+      const view = render(<FamilyScholarships names={new Map([[CHILD, 'Lia']])} />)
+      await waitFor(() => expect(view.container.textContent).toContain(item.programName))
+      expect(view.container.textContent).toContain('Bolsa na décima primeira família')
+      expect(calls.filter((path) => path.includes('/bolsas'))).toHaveLength(51)
+      expect(calls.filter((path) => path.includes('/criacao'))).toHaveLength(2)
+      expect(calls).toContain(`/api/parents/familias/criacao?limit=50&cursor=${ids[49]}`)
+      expect(
+        calls.some(
+          (path) => new URL(path, 'http://kids.test').pathname === '/api/parents/familias',
+        ),
+      ).toBe(false)
+    } finally {
+      cleanup()
+      globalThis.fetch = original
+    }
+  })
+
   test('rota: sessão do responsável lê a família da URL; resposta pelo contrato, sem cache', async () => {
     const target = route(parent, { status: 200, body: { items: [item] } })
     const response = await target.GET(new Request('http://kids.test/x'), context())
@@ -104,9 +205,20 @@ describe('P1-09: bolsas da família na área dos pais', () => {
         ? bolsas
         : {
             families: [
-              { id: FAMILY, state: 'active' },
-              { id: OTHER, state: 'active' },
+              {
+                familyId: FAMILY,
+                version: 1,
+                label: 'Família de Lia',
+                createdAt: item.period.startsAt,
+              },
+              {
+                familyId: OTHER,
+                version: 1,
+                label: 'Outra família',
+                createdAt: item.period.startsAt,
+              },
             ],
+            page: { limit: 50, nextCursor: null },
           }
       return new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } })
     }) as typeof fetch

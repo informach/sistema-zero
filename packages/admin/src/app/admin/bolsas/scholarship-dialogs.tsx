@@ -10,11 +10,20 @@ import { Dialog } from '@sistemazero/ui/dialog'
 import { Input } from '@sistemazero/ui/input'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { type FormEvent, type ReactNode, useEffect, useId, useState } from 'react'
-import type { useCommunityRequests } from '@/components/admin/community-page'
+import {
+  type FormEvent,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react'
+import { useCommunityRequests } from '@/components/admin/community-page'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { reaisToCents } from '@/lib/format'
 import { AwardTerms } from './scholarship-award-terms'
+import { loadScholarshipLibraries } from './scholarship-libraries'
 import {
   type Award,
   day,
@@ -22,10 +31,11 @@ import {
   HISTORY_KIND,
   NOTE_KIND,
   type Program,
-  presetOf,
   programInput,
   SCOPE_PRESETS,
-  type ScopePreset,
+  type ScholarshipLibrary,
+  type ScopeChoice,
+  scopeLabel,
   shortId,
 } from './scholarship-model'
 
@@ -131,25 +141,51 @@ export function ProgramDialog({
   const [name, setName] = useState(program?.name ?? '')
   const [criteria, setCriteria] = useState(program?.criteria ?? '')
   const [eligibility, setEligibility] = useState(program?.eligibility ?? '')
-  const [preset, setPreset] = useState<ScopePreset>(program ? presetOf(program.scope) : 'plan')
+  const [preset, setPreset] = useState<ScopeChoice>(program ? 'preserve' : 'plan')
   const [libraryId, setLibraryId] = useState(program?.scope.libraryId ?? '')
+  const [libraries, setLibraries] = useState<readonly ScholarshipLibrary[] | null>(null)
+  const [librariesFailed, setLibrariesFailed] = useState(false)
+  const libraryRequest = useRef<AbortController | null>(null)
+  const { get } = useCommunityRequests('kids')
   const [periodMonths, setPeriodMonths] = useState(program?.scope.periodMonths ?? 6)
   const [maxRenewals, setMaxRenewals] = useState(
     program?.renewal.kind === 'review' ? program.renewal.maxRenewals : 0,
   )
   const { saving, error, setError, run } = useSave(onDone)
-  const needsLibrary = Boolean(SCOPE_PRESETS.find((item) => item.id === preset)?.benefits.library)
+  const needsLibrary = preset === 'library'
+  const reloadLibraries = useCallback(() => {
+    libraryRequest.current?.abort()
+    const controller = new AbortController()
+    libraryRequest.current = controller
+    setLibraries(null)
+    setLibrariesFailed(false)
+    void loadScholarshipLibraries((path) => get<unknown>(path), controller.signal).then(
+      (items) => {
+        if (!controller.signal.aborted) setLibraries(items)
+      },
+      () => {
+        if (!controller.signal.aborted) setLibrariesFailed(true)
+      },
+    )
+  }, [get])
+  useEffect(() => {
+    if (!needsLibrary) return
+    reloadLibraries()
+    return () => libraryRequest.current?.abort()
+  }, [needsLibrary, reloadLibraries])
   const submit = () => {
     if (name.trim().length < 3 || criteria.trim().length < 10 || eligibility.trim().length < 3)
       return setError('Preencha nome, critérios (10 letras ou mais) e elegibilidade.')
-    if (needsLibrary && !UUID.test(libraryId.trim()))
-      return setError('Informe o identificador da biblioteca publicada (UUID).')
+    const library = libraries?.find((item) => item.id === libraryId)
+    if (needsLibrary && (!library || librariesFailed))
+      return setError('Aguarde o catálogo e selecione uma biblioteca publicada.')
     const input = programInput({
       name,
       criteria,
       eligibility,
       preset,
-      libraryId,
+      library,
+      existingScope: program?.scope,
       periodMonths,
       maxRenewals,
     })
@@ -210,26 +246,60 @@ export function ProgramDialog({
           id={`${id}-scope`}
           className={select}
           value={preset}
-          onChange={(e) => setPreset(e.target.value as ScopePreset)}
+          onChange={(e) => {
+            const choice = e.target.value
+            const known = SCOPE_PRESETS.find((item) => item.id === choice)
+            if (known) setPreset(known.id)
+            else if (choice === 'library' || (choice === 'preserve' && program)) setPreset(choice)
+          }}
         >
+          {program ? (
+            <option value="preserve">Manter cobertura atual: {scopeLabel(program.scope)}</option>
+          ) : null}
           {SCOPE_PRESETS.map((item) => (
             <option key={item.id} value={item.id}>
               {item.label}
             </option>
           ))}
+          <option value="library">Biblioteca publicada, 2 perfis</option>
         </select>
       </label>
       {needsLibrary ? (
-        <label htmlFor={`${id}-library`} className={field}>
-          Biblioteca publicada
-          <Input
-            id={`${id}-library`}
-            value={libraryId}
-            onChange={(e) => setLibraryId(e.target.value)}
-            className="font-mono"
-            placeholder="00000000-0000-4000-8000-000000000000"
-          />
-        </label>
+        <div className="space-y-2">
+          <label htmlFor={`${id}-library`} className={field}>
+            Biblioteca publicada
+            <select
+              id={`${id}-library`}
+              className={select}
+              value={libraries?.some((item) => item.id === libraryId) ? libraryId : ''}
+              disabled={libraries === null || librariesFailed}
+              onChange={(event) => setLibraryId(event.target.value)}
+            >
+              <option value="">Selecione uma biblioteca</option>
+              {libraries?.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          {librariesFailed ? (
+            <div role="alert" className="space-y-2 text-sm">
+              <p>Não conseguimos consultar as bibliotecas publicadas.</p>
+              <Button type="button" variant="outline" onClick={reloadLibraries}>
+                Tentar de novo
+              </Button>
+            </div>
+          ) : libraries === null ? (
+            <p role="status" className="text-sm text-muted-foreground">
+              Consultando bibliotecas publicadas…
+            </p>
+          ) : libraries.length === 0 ? (
+            <p role="status" className="text-sm text-muted-foreground">
+              Nenhuma biblioteca publicada está disponível para novas bolsas.
+            </p>
+          ) : null}
+        </div>
       ) : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <label htmlFor={`${id}-months`} className={field}>

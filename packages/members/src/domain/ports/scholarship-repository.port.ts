@@ -11,6 +11,8 @@ import type {
   ScholarshipAwardRestrictedView,
   ScholarshipFinanceSummary,
   ScholarshipHistoryEntry,
+  ScholarshipLibraryPage,
+  ScholarshipLibraryQuery,
   ScholarshipProgramView,
   TransitionScholarshipProgramCommand,
   UpdateScholarshipProgramCommand,
@@ -104,6 +106,7 @@ export interface ScholarshipRepository {
 
   awardCheck(awardId: string): Promise<ScholarshipAwardCheck | null>
   programs(): Promise<ScholarshipProgramView[]>
+  libraries(query: ScholarshipLibraryQuery): Promise<ScholarshipLibraryPage>
   awards(
     query: ScholarshipAwardListQuery,
     now: Date,

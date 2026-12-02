@@ -19,8 +19,11 @@ import {
 } from '@sistemazero/core/account-removal/case'
 import { ConfirmAdultRemovalRequestSchema } from '@sistemazero/core/account-removal/confirmation'
 import {
+  ADULT_REMOVAL_RETENTION_POLICIES,
   type AdultRemovalPeerNamespace,
+  type AdultRemovalPeerReceipt,
   type AdultRemovalPeerRequest,
+  adultRemovalPeerReceiptHash,
   canonicalAdultRemovalPeerRecord,
   canonicalAdultRemovalPeerRequest,
 } from '@sistemazero/core/account-removal/peer'
@@ -2188,10 +2191,15 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       record = {
         command,
         requestHash: sha256Hex(canonicalAdultRemovalPeerRequest(command)),
-        policy: `${namespace}-adult-namespace-v1`,
+        policy: ADULT_REMOVAL_RETENTION_POLICIES[namespace].policy,
         completedAt: now.toISOString(),
         deleted: { exemplo: 1 },
-        retained: {},
+        retained: Object.fromEntries(
+          Object.keys(ADULT_REMOVAL_RETENTION_POLICIES[namespace].dispositions).map((key) => [
+            key,
+            0,
+          ]),
+        ),
       }
     return {
       namespace,
@@ -2206,6 +2214,47 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       retained: record.retained,
     }
   }
+
+  test('finalização V2 exige destino qualificado e não toma recibo parcial por limpeza concluída', async () => {
+    for (const change of [
+      (receipt: AdultRemovalPeerReceipt) => ({ ...receipt, policy: 'politica-desconhecida' }),
+      (receipt: AdultRemovalPeerReceipt) => ({ ...receipt, retained: {} }),
+      (receipt: AdultRemovalPeerReceipt) => ({
+        ...receipt,
+        retained: { ...receipt.retained, creations: 1 },
+      }),
+      (receipt: AdultRemovalPeerReceipt) => ({
+        ...receipt,
+        retained: { ...receipt.retained, nova_categoria: 0 },
+      }),
+    ]) {
+      const home = await household(),
+        f = await confirmedDetachment(home.principalId)
+      await f.detachment.detach(f.command)
+      const { operationId, expectedPurposeHash } = f.command
+      const changed = change(
+        peerReceipt('members', operationId, home.principalId, expectedPurposeHash),
+      )
+      const member = { ...changed, receiptHash: adultRemovalPeerReceiptHash(changed) }
+      const hub = peerReceipt('hub', operationId, home.principalId, expectedPurposeHash)
+      const sut = new DrizzleAdultRemovalFinalizationRepository(current().db, () => now)
+      expect(
+        await rejectionOf(() =>
+          sut.finalize({
+            purpose: 'adult_removal_finalize_v2',
+            operationId,
+            target: f.command.target,
+            expectedPurposeHash,
+            peers: [member, hub],
+          }),
+        ),
+      ).toHaveProperty('code', 'ADULT_REMOVAL_DESTINATION_REVIEW_REQUIRED')
+      expect(
+        await current().db.select().from(users).where(eq(users.id, home.principalId)),
+      ).toHaveLength(1)
+      expect(await sut.read(operationId)).toBeNull()
+    }
+  })
 
   test('finalização V2 só apaga o login com os vínculos encerrados e o recibo íntegro de cada par', async () => {
     const home = await household(),

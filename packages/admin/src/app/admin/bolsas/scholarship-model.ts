@@ -1,5 +1,6 @@
 import type {
   ScholarshipAwardAdminView,
+  ScholarshipLibraryPage,
   ScholarshipProgramInput,
   ScholarshipProgramView,
   ScholarshipScope,
@@ -59,24 +60,9 @@ export const SCOPE_PRESETS = [
   },
   { id: 'game', label: 'Jogo Arquipélago, 1 perfil', benefits: { ...NONE, game: true } },
   {
-    id: 'library-school',
-    label: 'Biblioteca escolar publicada, 2 perfis',
-    benefits: {
-      ...NONE,
-      libraryProfileCapacity: 2,
-      library: 'school',
-      includesNewLibraryPublications: true,
-    },
-  },
-  {
-    id: 'library-autonomy',
-    label: 'Biblioteca de autonomia e convivência publicada, 2 perfis',
-    benefits: {
-      ...NONE,
-      libraryProfileCapacity: 2,
-      library: 'autonomy_coexistence',
-      includesNewLibraryPublications: true,
-    },
+    id: 'tools',
+    label: 'Ferramentas de criação, 1 perfil',
+    benefits: { ...NONE, freeTools: true },
   },
 ] as const satisfies readonly {
   id: string
@@ -85,12 +71,14 @@ export const SCOPE_PRESETS = [
 }[]
 
 export type ScopePreset = (typeof SCOPE_PRESETS)[number]['id']
+export type ScopeChoice = ScopePreset | 'library' | 'preserve'
+export type ScholarshipLibrary = ScholarshipLibraryPage['items'][number]
 
-export function presetOf(scope: ScholarshipScope): ScopePreset {
+export function presetOf(scope: ScholarshipScope): ScopePreset | null {
   const found = SCOPE_PRESETS.find(
     (preset) => JSON.stringify(preset.benefits) === JSON.stringify(scope.benefits),
   )
-  return found?.id ?? 'plan'
+  return found?.id ?? null
 }
 
 export function scopeLabel(scope: ScholarshipScope) {
@@ -112,21 +100,38 @@ export function programInput(form: {
   name: string
   criteria: string
   eligibility: string
-  preset: ScopePreset
-  libraryId: string
+  preset: ScopeChoice
+  library?: ScholarshipLibrary | null
+  existingScope?: ScholarshipScope
   periodMonths: number
   maxRenewals: number
 }): ScholarshipProgramInput {
-  const preset = SCOPE_PRESETS.find((item) => item.id === form.preset) ?? SCOPE_PRESETS[0]
+  let scope: ScholarshipScope
+  if (form.preset === 'preserve') {
+    if (!form.existingScope) throw new Error('Não há cobertura anterior para preservar.')
+    scope = { ...form.existingScope, periodMonths: form.periodMonths }
+  } else if (form.preset === 'library') {
+    if (!form.library) throw new Error('Selecione uma biblioteca publicada.')
+    scope = {
+      benefits: {
+        ...NONE,
+        libraryProfileCapacity: 2,
+        library: form.library.slug,
+        includesNewLibraryPublications: true,
+      },
+      libraryId: form.library.id,
+      periodMonths: form.periodMonths,
+    }
+  } else {
+    const preset = SCOPE_PRESETS.find((item) => item.id === form.preset)
+    if (!preset) throw new Error('Selecione uma cobertura válida.')
+    scope = { benefits: { ...preset.benefits }, libraryId: null, periodMonths: form.periodMonths }
+  }
   return {
     name: form.name.trim(),
     criteria: form.criteria.trim(),
     eligibility: form.eligibility.trim(),
-    scope: {
-      benefits: { ...preset.benefits },
-      libraryId: preset.benefits.library ? form.libraryId.trim().toLowerCase() : null,
-      periodMonths: form.periodMonths,
-    },
+    scope,
     renewal:
       form.maxRenewals > 0 ? { kind: 'review', maxRenewals: form.maxRenewals } : { kind: 'none' },
   }

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { type AccessAction, type ResourceRef, ResourceRefSchema } from '../access-rights'
+import { ActivityLibrarySlugSchema } from '../activity-library/materials'
 import { BenefitDeliveryError, benefitDelivery } from '../commerce/family-order'
 import { CentsSchema, InstantSchema, VersionSchema } from '../contracts'
 import { FamilyOfferBenefitsSchema } from '../family-commerce/benefits'
@@ -107,6 +108,29 @@ export const ScholarshipScopeSchema = z
   })
   .readonly()
 export type ScholarshipScope = z.infer<typeof ScholarshipScopeSchema>
+
+/** Escolhas publicadas do catálogo aberto; a concessão confere novamente o ID e o slug. */
+export const ScholarshipLibraryQuerySchema = z.strictObject({
+  afterId: IdentityUuidSchema.optional(),
+  limit: z.coerce.number().int().min(1).max(100).default(100),
+})
+export type ScholarshipLibraryQuery = z.infer<typeof ScholarshipLibraryQuerySchema>
+export const ScholarshipLibraryPageSchema = z
+  .strictObject({
+    items: z
+      .array(
+        z.strictObject({
+          id: IdentityUuidSchema,
+          slug: ActivityLibrarySlugSchema,
+          title: z.string().trim().min(3).max(120),
+        }),
+      )
+      .max(100)
+      .readonly(),
+    nextCursor: IdentityUuidSchema.nullable(),
+  })
+  .readonly()
+export type ScholarshipLibraryPage = z.infer<typeof ScholarshipLibraryPageSchema>
 
 export const ScholarshipRenewalSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('none') }),

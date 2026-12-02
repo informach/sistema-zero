@@ -14,6 +14,7 @@ export function scholarshipGatewayRoutes(transforms: Route['transforms']): Route
   const team = [...TEAM_ROLES],
     admin = [...TEAM_ADMIN_ROLES]
   const staffRoutes: [string, Method, string, string[], number, number][] = [
+    ['libraries', 'GET', 'scholarship-libraries', admin, 60, 0],
     ['programs', 'GET', 'scholarship-programs', team, 60, 0],
     ['program-create', 'POST', 'scholarship-programs', admin, 20, 16_384],
     ['program-update', 'PATCH', 'scholarship-programs/:programId', admin, 20, 16_384],

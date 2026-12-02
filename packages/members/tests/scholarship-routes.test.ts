@@ -82,6 +82,32 @@ const budget = {
 }
 
 describe('P1-09: rotas das bolsas no Members', () => {
+  test('escolha de biblioteca é paginada e exclusiva da administração', async () => {
+    const { call, calls } = app()
+    expect((await call('GET', '/members/admin/scholarship-libraries', team('staff'))).status).toBe(
+      403,
+    )
+    const after = randomUUID()
+    const response = await call(
+      'GET',
+      `/members/admin/scholarship-libraries?afterId=${after}&limit=2`,
+      team('admin'),
+    )
+    expect(response.status).toBe(200)
+    expect(calls).toEqual([
+      {
+        method: 'libraries',
+        args: [
+          { userId, sessionId },
+          { afterId: after, limit: 2 },
+        ],
+      },
+    ])
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(
+      (await call('GET', '/members/admin/scholarship-libraries?limit=101', team('admin'))).status,
+    ).toBe(400)
+  })
   test('equipe lê, indica e retira indicação; ator é a sessão regular própria; sem cache', async () => {
     const { call, calls } = app()
     const response = await call('GET', '/members/admin/scholarship-programs', team('staff'))

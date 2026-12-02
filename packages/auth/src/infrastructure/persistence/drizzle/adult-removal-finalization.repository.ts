@@ -7,6 +7,7 @@ import {
   canonicalAdultRemovalFinalization,
   type FinalizeAdultRemovalRequest,
   FinalizeAdultRemovalRequestSchema,
+  qualifyAdultRemovalPeerDestination,
 } from '@sistemazero/core/account-removal/peer'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, isNull, sql } from 'drizzle-orm'
@@ -15,7 +16,10 @@ import {
   AdultRemovalCaseConflictError,
   AdultRemovalCaseNotFoundError,
 } from '../../../domain/user/adult-removal-case.errors'
-import { AdultRemovalFinalizationPendingError } from '../../../domain/user/adult-removal-finalization.errors'
+import {
+  AdultRemovalDestinationReviewRequiredError,
+  AdultRemovalFinalizationPendingError,
+} from '../../../domain/user/adult-removal-finalization.errors'
 import { readAdultAuthDetachment } from './adult-auth-detachment-record'
 import {
   adultRemovalConfirmedPurpose,
@@ -127,7 +131,7 @@ export class DrizzleAdultRemovalFinalizationRepository {
       const namespaces = new Set(command.peers.map((peer) => peer.namespace))
       if (namespaces.size !== 2 || !namespaces.has('members') || !namespaces.has('hub'))
         throw new AdultRemovalFinalizationPendingError()
-      for (const peer of command.peers)
+      for (const peer of command.peers) {
         if (
           peer.operationId !== command.operationId ||
           peer.target.accountId !== accountId ||
@@ -135,6 +139,9 @@ export class DrizzleAdultRemovalFinalizationRepository {
           adultRemovalPeerReceiptHash(peer) !== peer.receiptHash
         )
           throw new AdultRemovalCaseConflictError()
+        if (qualifyAdultRemovalPeerDestination(peer).state !== 'qualified')
+          throw new AdultRemovalDestinationReviewRequiredError()
+      }
       if (!target) throw new AdultAuthDetachmentReviewRequiredError()
       // O encerramento precisa continuar valendo: nada de principal ou guarda reaberta.
       const [reopened] = await tx.execute<{ present: boolean }>(sql`select exists(

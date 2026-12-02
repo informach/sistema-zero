@@ -39,6 +39,7 @@ import {
   scholarshipPeriod,
   scopeCapacity,
 } from '../../../domain/scholarships/scholarship-program'
+import { canonicalJson } from '../../../domain/shared/stable-json'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
 import { withAccessRightsAdminContext } from './access-rights-admin-context'
 import {
@@ -58,6 +59,7 @@ import {
   scholarshipOperations,
   scholarshipPrograms,
 } from './schema'
+import { assertScholarshipLibrary, readScholarshipLibraries } from './scholarship-library-state'
 
 type Tx = AccessSourceTransaction
 type AwardRow = typeof scholarshipAwards.$inferSelect
@@ -524,6 +526,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         const now = at()
         if (owner.kind !== 'platform') throw scholarshipErrors.owner()
         scopeCapacity(program.scope)
+        await assertScholarshipLibrary(tx, program.scope)
         const id = stableAccessId('scholarship-program', operationId)
         await tx.insert(scholarshipPrograms).values({
           id,
@@ -566,6 +569,8 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         if (current.state === 'closed')
           throw scholarshipErrors.state('Programa encerrado não muda.')
         scopeCapacity(program.scope)
+        if (canonicalJson(current.scope) !== canonicalJson(program.scope))
+          await assertScholarshipLibrary(tx, program.scope)
         const now = at()
         await tx
           .update(scholarshipPrograms)
@@ -606,6 +611,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           (current.state === 'draft' && (state === 'active' || state === 'closed')) ||
           (current.state === 'active' && state === 'closed')
         if (!allowed) throw scholarshipErrors.state('Mudança de estado do programa não permitida.')
+        if (state === 'active') await assertScholarshipLibrary(tx, current.scope)
         const now = at()
         await tx
           .update(scholarshipPrograms)
@@ -742,6 +748,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           throw scholarshipErrors.state('O programa não está aberto a indicações.')
         if (profileIds.length > scopeCapacity(program.scope))
           throw scholarshipErrors.beneficiary('Mais perfis do que a bolsa cobre.')
+        await assertScholarshipLibrary(tx, program.scope)
         const sorted = [...profileIds].sort()
         for (const profileId of sorted)
           await tx.execute(
@@ -824,6 +831,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
             tx,
             stableAccessId('scholarship-allocation', awardId, profileId),
           )
+        await assertScholarshipLibrary(tx, scope)
         const now = at()
         const day = saoPauloDayKey(now)
         if (day < budget.startsOn || day >= budget.endsOn)
@@ -1131,6 +1139,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         const sourceOperationId = stableAccessId('scholarship-source', awardId, String(version))
         await lockAccessOperations(tx, [sourceOperationId])
         await lockSource(tx, sourceOf(awardId, version))
+        await assertScholarshipLibrary(tx, scope)
         const now = at()
         if (now.getTime() >= award.periodEndsAt.getTime())
           throw scholarshipErrors.state('O período já terminou; faça uma nova indicação.')
@@ -1204,6 +1213,10 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
       .from(scholarshipPrograms)
       .orderBy(desc(scholarshipPrograms.updatedAt), desc(scholarshipPrograms.id))
     return programViews(this.db, rows)
+  }
+
+  libraries(query: Parameters<ScholarshipRepository['libraries']>[0]) {
+    return readScholarshipLibraries(this.db, query)
   }
 
   async awards(query: ScholarshipAwardListQuery, now: Date) {

@@ -9,6 +9,7 @@ import {
   DecideScholarshipCommandSchema,
   NominateScholarshipCommandSchema,
   ScholarshipAwardListQuerySchema,
+  ScholarshipLibraryQuerySchema,
   TransitionScholarshipProgramCommandSchema,
   UpdateScholarshipProgramCommandSchema,
 } from '@sistemazero/core/scholarships'
@@ -67,6 +68,14 @@ export function scholarshipRoutes(deps: {
       requireAdmin(headers, deps.requireAdminEnabled)
     })
     .get('/scholarship-programs', ({ headers }) => deps.service.programs(staffActor(headers)))
+    .get(
+      '/scholarship-libraries',
+      ({ headers, query }) => {
+        adminOnly(headers)
+        return deps.service.libraries(staffActor(headers), query)
+      },
+      { query: ScholarshipLibraryQuerySchema },
+    )
     .post(
       '/scholarship-programs',
       ({ headers, body }) => {

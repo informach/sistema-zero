@@ -30,6 +30,8 @@ import { AdultRemovalOrchestratorService } from '../../../src/application/intern
 import { ReadAccessIdentityService } from '../../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPurposeService } from '../../../src/application/internal/read-adult-removal-purpose.service'
 import { ReadGuardianAuthorizationService } from '../../../src/application/internal/read-guardian-authorization.service'
+import { ReadLearnerStorageService } from '../../../src/application/internal/read-learner-storage.service'
+import { ReadStaffAccessRightsAuthorityService } from '../../../src/application/internal/read-staff-access-rights-authority.service'
 import { FamilyAdmissionService } from '../../../src/application/profiles/family-admission.service'
 import { createAdultRemovalPeerHttpGateway } from '../../../src/infrastructure/gateways/adult-removal-peer-http.gateway'
 import { createMembersLearnerMaterializationGateway } from '../../../src/infrastructure/gateways/members-learner-materialization.gateway'
@@ -51,10 +53,13 @@ import {
 } from '../../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyRepository } from '../../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyAdmissionRepository } from '../../../src/infrastructure/persistence/drizzle/family-admission.repository'
+import { DrizzleFamilyAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/family-authority.repository'
 import { DrizzleFamilyProfileCreationRepository } from '../../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
+import { DrizzleLearnerStorageRepository } from '../../../src/infrastructure/persistence/drizzle/learner-storage.repository'
+import { DrizzleLegacyFamilyBridgeRepository } from '../../../src/infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import {
   profileAdmissionAttempts,
   profileAdmissions,
@@ -64,12 +69,19 @@ import {
   refreshTokens,
   users,
 } from '../../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleStaffAccessRightsAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStudyAccessRepository } from '../../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { buildErrorResponse } from '../../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../../src/interfaces/http/routes/access-identity.routes'
 import { adultRemovalPurposeRoutes } from '../../../src/interfaces/http/routes/adult-removal-purpose.routes'
+import {
+  familyAuthorityRoutes,
+  legacyFamilyBridgeRoutes,
+} from '../../../src/interfaces/http/routes/family-authority.routes'
 import { guardianAuthorizationRoutes } from '../../../src/interfaces/http/routes/guardian-authorization.routes'
+import { learnerStorageRoutes } from '../../../src/interfaces/http/routes/learner-storage.routes'
 import { parentConsentsRoutes } from '../../../src/interfaces/http/routes/parent-consents.routes'
+import { staffAccessRightsAuthorityRoutes } from '../../../src/interfaces/http/routes/staff-access-rights-authority.routes'
 
 /** Servidor local e caminho nomeado: a prova nunca aponta para um banco que não seja descartável. */
 /** Criança de 9 anos hoje: data fixa venceria quando ela fizesse 18. */
@@ -339,6 +351,33 @@ export async function startP102Stack(configuredUrl: string) {
           internalToken: tokens.authInternal,
         }),
       )
+      .use(
+        familyAuthorityRoutes({
+          authority: new DrizzleFamilyAuthorityRepository(db),
+          clock,
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        legacyFamilyBridgeRoutes({
+          bridge: new DrizzleLegacyFamilyBridgeRepository(db),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        learnerStorageRoutes({
+          service: new ReadLearnerStorageService(new DrizzleLearnerStorageRepository(db, clock)),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        staffAccessRightsAuthorityRoutes({
+          service: new ReadStaffAccessRightsAuthorityService(
+            new DrizzleStaffAccessRightsAuthorityRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
     handler = (request) => app.handle(request)
 
     // --- Fixtures (todas pelo caminho de produção) ---
@@ -419,8 +458,8 @@ export async function startP102Stack(configuredUrl: string) {
       }
     }
     /** Conta regular de superadmin com sessão e refresh próprios (a remoção V2 exige). */
-    async function superadmin() {
-      const userId = await user('superadmin'),
+    async function superadmin(role: 'superadmin' | 'admin' | 'staff' = 'superadmin') {
+      const userId = await user(role),
         sessionId = randomUUID(),
         at = clock()
       await db.insert(refreshTokenFamilies).values({
@@ -682,6 +721,60 @@ export async function startP102Stack(configuredUrl: string) {
       })
     }
 
+    async function membersRequest(
+      route: string,
+      options: {
+        method?: 'GET' | 'POST'
+        body?: unknown
+        headers?: Record<string, string>
+      } = {},
+    ) {
+      return fetch(`${members.url}${route}`, {
+        method: options.method ?? 'GET',
+        headers: {
+          ...options.headers,
+          'content-type': 'application/json',
+          ...(route.startsWith('/members/internal/access/')
+            ? { 'x-access-rights-token': tokens.membersAccessRights }
+            : { 'x-internal-token': tokens.membersInternal }),
+        },
+        ...(options.body === undefined ? {} : { body: JSON.stringify(options.body) }),
+      })
+    }
+
+    async function studySession(userId: string, profileId: string) {
+      const studies = new DrizzleStudyAccessRepository(db),
+        at = clock()
+      const deviceHash = sha256Hex(randomUUID())
+      const grant = await studies.createGrant({
+        accountUserId: userId,
+        profileId,
+        deviceHash,
+        label: 'Tablet da prova integrada',
+        expiresAt: new Date(at.getTime() + 86_400_000),
+        now: at,
+      })
+      if (!grant) throw new Error('Autorização real do aparelho recusada.')
+      const sessionId = randomUUID()
+      const claim = {
+        kind: 'student',
+        sessionId,
+        deviceId: grant.deviceId,
+        grantId: grant.id,
+      } as const
+      if (!(await studies.activate(deviceHash, profileId, sessionId, at)))
+        throw new Error('Ativação real da sessão de estudo recusada.')
+      await db.insert(refreshTokenFamilies).values({
+        id: sessionId,
+        userId,
+        kidsContext: claim,
+        expiresAt: new Date(at.getTime() + 3_600_000),
+        createdAt: at,
+        updatedAt: at,
+      })
+      return { userId, profileId, sessionId }
+    }
+
     return {
       db,
       sql: connection.sql,
@@ -708,6 +801,9 @@ export async function startP102Stack(configuredUrl: string) {
       inviteGuardian,
       guardianRow,
       authPost,
+      membersRequest,
+      studySession,
+      stopAuthority: () => server.stop(true),
       admission,
       stop,
     }

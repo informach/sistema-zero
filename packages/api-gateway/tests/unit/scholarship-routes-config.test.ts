@@ -11,6 +11,7 @@ const ADMIN = ['superadmin', 'admin']
 
 test('bolsas (P1-09): a equipe lê, indica e retira a indicação; o resto é da administração', () => {
   for (const [method, path, roles] of [
+    ['GET', 'scholarship-libraries', ADMIN],
     ['GET', 'scholarship-programs', TEAM],
     ['GET', 'scholarship-awards', TEAM],
     ['GET', `scholarship-awards/${ID}/history`, TEAM],

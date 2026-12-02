@@ -9,6 +9,7 @@ import {
 
 // The browser consumes pure contracts; server consumers retain their existing API.
 export * from './peer-contract'
+export * from './peer-destination'
 
 /** Recalcula o hash de um recibo de par a partir dele mesmo (o pedido é reconstruível). */
 export function adultRemovalPeerReceiptHash(input: AdultRemovalPeerReceipt) {

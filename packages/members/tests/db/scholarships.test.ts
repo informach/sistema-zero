@@ -9,6 +9,7 @@ import type {
   ScholarshipAwardAdminView,
   ScholarshipBudgetInput,
   ScholarshipProgramView,
+  ScholarshipScope,
 } from '@sistemazero/core/scholarships'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { ScholarshipService } from '../../src/application/scholarships/scholarship.service'
@@ -21,11 +22,13 @@ import type { SendEmailInput } from '../../src/domain/ports/messaging-gateway.po
 import type { StaffAccessRightsAuthority } from '../../src/domain/ports/staff-access-rights-authority.port'
 import { databaseErrorForTelemetry } from '../../src/infrastructure/observability/database-error'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleActivityLibraryRepository } from '../../src/infrastructure/persistence/drizzle/activity-library.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
 import {
   accessGrantSources,
   accessSourceEndings,
+  activityLibraries,
   entitlements,
   profileAllocations,
   scholarshipAwards,
@@ -35,6 +38,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleScholarshipRepository } from '../../src/infrastructure/persistence/drizzle/scholarship.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { publishedScholarshipLibrary } from '../support/published-scholarship-library'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const DAY = 86_400_000
@@ -174,6 +178,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
   async function openProgram(
     budget: Partial<ScholarshipBudgetInput> = {},
     renewal: { kind: 'none' } | { kind: 'review'; maxRenewals: number } = { kind: 'none' },
+    scope: ScholarshipScope = { benefits: PLAN, libraryId: null, periodMonths: 6 },
   ): Promise<ScholarshipProgramView> {
     const created = await service.createProgram(admin, {
       operationId: randomUUID(),
@@ -182,7 +187,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
         name: 'Bolsa Jornada Sistema Zero',
         criteria: 'Criança com interesse em criação e família sem condição de pagar.',
         eligibility: 'Famílias diretas',
-        scope: { benefits: PLAN, libraryId: null, periodMonths: 6 },
+        scope,
         renewal,
       },
     })
@@ -219,6 +224,125 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
   }
 
   const db = () => database.connection.db
+
+  function libraryScope(id: string, slug: string): ScholarshipScope {
+    return {
+      benefits: {
+        ...PLAN,
+        familyProfileCapacity: 0,
+        journey: false,
+        globalCommunity: false,
+        freeTools: false,
+        libraryProfileCapacity: 2,
+        library: slug,
+        includesNewLibraryPublications: true,
+      },
+      libraryId: id,
+      periodMonths: 6,
+    }
+  }
+
+  test('biblioteca inexistente, não publicada ou sem atividade não cria programa nem reserva', async () => {
+    expect(
+      await failure(openProgram({}, { kind: 'none' }, libraryScope(randomUUID(), 'matematica'))),
+    ).toBe('SCHOLARSHIP_SCOPE_INVALID')
+    const library = await new DrizzleActivityLibraryRepository(db(), clock).createLibrary(
+      admin.userId,
+      {
+        requestId: randomUUID(),
+        slug: `draft-${randomUUID().slice(0, 8)}`,
+        title: 'Biblioteca em preparação',
+        description: 'Acervo sem atividade publicada.',
+        curriculumFramework: null,
+      },
+    )
+    for (const state of ['draft', 'published', 'archived']) {
+      await db()
+        .update(activityLibraries)
+        .set({ state, publishedAt: now })
+        .where(eq(activityLibraries.id, library.id))
+      expect(
+        await failure(openProgram({}, { kind: 'none' }, libraryScope(library.id, library.slug))),
+      ).toBe('SCHOLARSHIP_SCOPE_INVALID')
+    }
+    expect(await repository.programs()).toEqual([])
+  })
+
+  test('acervo publicado confere slug no efeito; retirada bloqueia novos direitos e preserva recibo e revogação', async () => {
+    const library = await publishedScholarshipLibrary(db(), clock)
+    expect(
+      await failure(openProgram({}, { kind: 'none' }, libraryScope(library.id, 'outro-assunto'))),
+    ).toBe('SCHOLARSHIP_SCOPE_INVALID')
+    const program = await openProgram(
+      {},
+      { kind: 'review', maxRenewals: 1 },
+      libraryScope(library.id, library.slug),
+    )
+    const pending = await nominate(program.id, family().profileIds)
+    const operationId = randomUUID()
+    await db()
+      .update(activityLibraries)
+      .set({ state: 'archived' })
+      .where(eq(activityLibraries.id, library.id))
+    const renamed = await service.updateProgram(admin, program.id, {
+      operationId: randomUUID(),
+      expectedVersion: program.version,
+      program: {
+        name: 'Novo nome sem alterar os direitos',
+        criteria: program.criteria,
+        eligibility: program.eligibility,
+        scope: program.scope,
+        renewal: program.renewal,
+      },
+    })
+    expect(renamed.scope).toEqual(program.scope)
+    expect(await failure(approve(pending, admin, operationId))).toBe('SCHOLARSHIP_SCOPE_INVALID')
+    expect((await repository.awardCheck(pending.id))?.state).toBe('pending')
+    expect(await db().select().from(scholarshipBudgetReservations)).toHaveLength(0)
+    await db()
+      .update(activityLibraries)
+      .set({ state: 'published' })
+      .where(eq(activityLibraries.id, library.id))
+    const awarded = await approve(pending, admin, operationId)
+    expect(awarded.scope.libraryId).toBe(library.id)
+    await db()
+      .update(activityLibraries)
+      .set({ state: 'archived' })
+      .where(eq(activityLibraries.id, library.id))
+    expect(await approve(pending, admin, operationId)).toEqual(awarded)
+    expect(
+      await failure(
+        service.renew(admin, awarded.id, {
+          operationId: randomUUID(),
+          expectedVersion: awarded.version,
+          reason: 'Nova revisão da equipe para renovação.',
+        }),
+      ),
+    ).toBe('SCHOLARSHIP_SCOPE_INVALID')
+    expect(
+      (
+        await service.revoke(admin, awarded.id, {
+          operationId: randomUUID(),
+          expectedVersion: awarded.version,
+          reason: 'Encerramento da bolsa a pedido da família.',
+        })
+      ).state,
+    ).toBe('revoked')
+  })
+
+  test('seletor percorre catálogo publicado por cursor e não oferece rascunhos', async () => {
+    const library = await publishedScholarshipLibrary(db(), clock)
+    const seen: string[] = []
+    let afterId: string | undefined
+    do {
+      const page = await service.libraries(admin, { limit: 1, ...(afterId ? { afterId } : {}) })
+      seen.push(...page.items.map((item) => item.id))
+      afterId = page.nextCursor ?? undefined
+    } while (afterId)
+    expect(new Set(seen).size).toBe(seen.length)
+    expect(seen).toContain(library.id)
+    expect(await failure(service.libraries(admin, { afterId: 'invalido' }))).not.toBeNull()
+  })
 
   beforeEach(async () => {
     // Só este arquivo usa este banco GUID do harness. Cada cenário começa com sua própria fila;

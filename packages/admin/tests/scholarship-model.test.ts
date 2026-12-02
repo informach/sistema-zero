@@ -16,7 +16,6 @@ const base = {
   name: 'Bolsa Jornada',
   criteria: 'Criança com interesse em criação e família sem condição de pagar.',
   eligibility: 'Famílias diretas',
-  libraryId: '',
   periodMonths: 6,
   maxRenewals: 0,
 }
@@ -29,7 +28,6 @@ describe('P1-09: modelo da tela de bolsas', () => {
       const input = programInput({
         ...base,
         preset: preset.id,
-        libraryId: '3D1C2F5E-7B8A-4C9D-8E0F-1A2B3C4D5E6F',
         maxRenewals: 2,
       })
       expect(ScholarshipProgramInputSchema.safeParse(input).success).toBe(true)
@@ -50,6 +48,43 @@ describe('P1-09: modelo da tela de bolsas', () => {
     expect(canWithdraw(award({}), 'equipe-1', false)).toBe(true)
     expect(canWithdraw(award({}), 'equipe-2', false)).toBe(false)
     expect(canWithdraw(award({}), 'admin-2', true)).toBe(true)
+  })
+
+  test('editar somente o nome preserva uma cobertura fora dos presets', () => {
+    const scope = ScholarshipProgramInputSchema.parse({
+      ...programInput({ ...base, preset: 'plan' }),
+      scope: {
+        ...programInput({ ...base, preset: 'plan' }).scope,
+        benefits: {
+          ...SCOPE_PRESETS[0].benefits,
+          familyProfileCapacity: 1,
+        },
+      },
+    }).scope
+    expect(presetOf(scope)).toBe(null)
+    const edited = programInput({
+      ...base,
+      name: 'Nome atualizado',
+      preset: 'preserve',
+      existingScope: scope,
+    })
+    expect(edited.scope).toEqual(scope)
+    expect(edited.name).toBe('Nome atualizado')
+  })
+
+  test('bibliotecas novas usam slug e id da seleção publicada, sem lista fixa de temas', () => {
+    const library = {
+      id: '3d1c2f5e-7b8a-4c9d-8e0f-1a2b3c4d5e6f',
+      slug: 'matematica-criativa',
+      title: 'Matemática criativa',
+    }
+    const input = programInput({ ...base, preset: 'library', library })
+    expect(ScholarshipProgramInputSchema.safeParse(input).success).toBe(true)
+    expect(input.scope.libraryId).toBe(library.id)
+    expect(input.scope.benefits.library).toBe(library.slug)
+    expect(input.scope.benefits.includesNewLibraryPublications).toBe(true)
+    expect(input.scope.benefits.libraryProfileCapacity).toBe(2)
+    expect(() => programInput({ ...base, preset: 'library' })).toThrow()
   })
 
   test('nova tentativa reaproveita a operação; conflito e indisponibilidade têm texto próprio', () => {

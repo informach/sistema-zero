@@ -6,6 +6,8 @@ import {
   ScholarshipAwardRestrictedViewSchema,
   ScholarshipFinanceSummarySchema,
   ScholarshipHistoryEntrySchema,
+  ScholarshipLibraryPageSchema,
+  ScholarshipLibraryQuerySchema,
   ScholarshipProgramViewSchema,
 } from '@sistemazero/core/scholarships'
 import { z } from 'zod'
@@ -53,6 +55,22 @@ function byId(id: string, work: () => Promise<GatewayResponse<unknown>>) {
 
 export function listScholarshipPrograms() {
   return project(gatewayFetch('/members/admin/scholarship-programs'), ProgramList)
+}
+export function listScholarshipLibraries(search: URLSearchParams) {
+  const afterId = search.get('afterId')
+  const query = ScholarshipLibraryQuerySchema.safeParse({
+    ...(afterId === null ? {} : { afterId }),
+    limit: search.get('limit') ?? 100,
+  })
+  if (!query.success)
+    return Promise.resolve({
+      status: 400,
+      body: { error: { code: 'VALIDATION_ERROR', message: 'Página de bibliotecas inválida.' } },
+    })
+  return project(
+    gatewayFetch('/members/admin/scholarship-libraries', { query: query.data }),
+    ScholarshipLibraryPageSchema,
+  )
 }
 export function createScholarshipProgram(body: unknown) {
   return project(

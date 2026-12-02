@@ -1,18 +1,11 @@
 'use client'
 
-import {
-  FamilyScholarshipsResponseSchema,
-  type FamilyScholarshipView,
-} from '@sistemazero/core/scholarships'
-import { useCallback, useEffect, useState } from 'react'
-import { z } from 'zod'
+import type { FamilyScholarshipView } from '@sistemazero/core/scholarships'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { apiGet } from '@/lib/api'
 import { SECONDARY_ACTION } from '../../_components/parent-actions'
 import { ParentSection } from '../../_components/parent-ui'
-
-const Families = z.object({
-  families: z.array(z.object({ id: z.string().uuid(), state: z.string() })).max(100),
-})
+import { loadFamilyScholarships } from './family-scholarships-load'
 
 function date(instant: string) {
   return new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' }).format(
@@ -45,48 +38,28 @@ export function scholarshipStatus(item: FamilyScholarshipView) {
 export function FamilyScholarships({ names }: { names: ReadonlyMap<string, string> }) {
   const [items, setItems] = useState<FamilyScholarshipView[] | null>(null)
   const [failed, setFailed] = useState(false)
-  const load = useCallback(async (signal: AbortSignal) => {
+  const pending = useRef<AbortController | null>(null)
+  const load = useCallback(async () => {
+    pending.current?.abort()
+    const controller = new AbortController()
+    pending.current = controller
+    const { signal } = controller
     setFailed(false)
+    setItems(null)
     try {
-      const { families } = Families.parse(
-        await apiGet<unknown>('/api/parents/familias', undefined, { signal }),
-      )
-      // Cada família responde sozinha: a que esta conta não gere (403) é só ignorada, e as bolsas
-      // das outras continuam aparecendo. A falha só aparece quando nada pôde ser lido.
-      const pages = await Promise.allSettled(
-        families
-          .filter((family) => family.state !== 'closed')
-          .slice(0, 10)
-          .map(async (family) =>
-            FamilyScholarshipsResponseSchema.parse(
-              await apiGet<unknown>(`/api/parents/familias/${family.id}/bolsas`, undefined, {
-                signal,
-              }),
-            ),
-          ),
+      const result = await loadFamilyScholarships(
+        (path, requestSignal) => apiGet<unknown>(path, undefined, { signal: requestSignal }),
+        signal,
       )
       if (signal.aborted) return
-      const read = pages.flatMap((page) => (page.status === 'fulfilled' ? [page.value] : []))
-      const unavailable = pages.some(
-        (page) =>
-          page.status === 'rejected' &&
-          !(
-            page.reason &&
-            typeof page.reason === 'object' &&
-            'status' in page.reason &&
-            page.reason.status === 403
-          ),
-      )
-      if (unavailable && read.length === 0) return setFailed(true)
-      setItems(read.flatMap((page) => page.items))
+      setItems(result)
     } catch {
       if (!signal.aborted) setFailed(true)
     }
   }, [])
   useEffect(() => {
-    const controller = new AbortController()
-    void load(controller.signal)
-    return () => controller.abort()
+    void load()
+    return () => pending.current?.abort()
   }, [load])
 
   if (failed)
@@ -96,17 +69,21 @@ export function FamilyScholarships({ names }: { names: ReadonlyMap<string, strin
           <p className="m-0">
             Não conseguimos ver as bolsas agora. Nada mudou no acesso dos seus filhos.
           </p>
-          <button
-            type="button"
-            className={SECONDARY_ACTION}
-            onClick={() => void load(new AbortController().signal)}
-          >
+          <button type="button" className={SECONDARY_ACTION} onClick={() => void load()}>
             Tentar de novo
           </button>
         </div>
       </ParentSection>
     )
-  if (!items || items.length === 0) return null
+  if (!items)
+    return (
+      <ParentSection title="Bolsas da família" id="conta-bolsas">
+        <p role="status" className="text-sm text-muted-foreground">
+          Consultando bolsas da família…
+        </p>
+      </ParentSection>
+    )
+  if (items.length === 0) return null
   return (
     <ParentSection title="Bolsas da família" id="conta-bolsas">
       <ul className="m-0 flex list-none flex-col gap-3 p-0">

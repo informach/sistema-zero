@@ -1,5 +1,26 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — reservas atuais: P1-02 recados nativos e 0207 para ponte de direitos legados.**
+A coordenação assume o núcleo de identidade/persistência dos recados da P1-02:
+TeacherThreads (assinaturas com contexto nativo, sem alterar regras comerciais
+de destinatário), conversas aprendiz/equipe, histórico/importação/ativação e
+broadcasts/jobs. A frente externa P1-14 mantém ajuda/roteamento/moderação, deve
+consumir esse núcleo e registrar na coordenação antes de editar os mesmos arquivos.
+Não criar uma segunda caixa nem concluir integração por dublê. Composição de
+conversas ficará em módulo próprio, com alterações mínimas nas regiões TeacherThreads
+e Broadcast, distintas das regiões de aprendizagem e comércio.
+Próxima migration Members reservada à ponte explícita matrícula → fonte `legacy`:
+campo aditivo `legacyEntitlementVersion` em access_grant_sources, com geração
+oficial sobre journal atualizado (local e remoto ainda0206 nesta reserva).
+Fonte vencida/revogada ou cuja versão não corresponda à matrícula não autoriza
+o corte. Preservar o histórico e conferir o journal novamente antes de gerar.
+As provas P1-05/P1-10 agora compartilham a fixture editorial real da410d7e068;
+a coordenação integrou essa publicação e preservou as alterações Jardim externas.
+Testes próprios de bolsas: SQL31/197, rotas/Gateway8/122; interface Admin16/77
+e Kids8/38. Prova nova Auth+Members reais1/30, incluindo renovação, replay,
+compra independente preservada e perda atual de autoridade; falta a nova asserção
+de indisponibilidade e a qualificação remota do conjunto. As etapas continuam abertas.
+
 
 **02/12 — P1-10: probe P1-05 entrega com biblioteca publicada pelo fluxo real.**
 O B3 531d91d45 fez a entrega recusar biblioteca não publicada e o SQL/Funnel

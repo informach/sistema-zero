@@ -26,6 +26,7 @@ const decisions = await import(
 )
 const finance = await import('../src/app/api/scholarships/finance/route')
 const restricted = await import('../src/app/api/scholarships/awards/[awardId]/restricted/route')
+const libraries = await import('../src/app/api/scholarships/libraries/route')
 
 const AWARD = '3d1c2f5e-7b8a-4c9d-8e0f-1a2b3c4d5e6f'
 const at = '2027-01-10T15:00:00.000Z'
@@ -72,6 +73,47 @@ beforeEach(() => {
 })
 
 describe('P1-09: BFF das bolsas', () => {
+  test('catálogo publicado pagina por UUID, ignora parâmetros alheios e não tem cache', async () => {
+    const library = { id: AWARD, slug: 'matematica-criativa', title: 'Matemática criativa' }
+    reply = { status: 200, body: { items: [library], nextCursor: AWARD } }
+    const response = await libraries.GET(
+      new Request(
+        `http://admin.test/api/scholarships/libraries?afterId=${AWARD}&limit=20&audience=kids&actor=forjado`,
+      ),
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toEqual(reply.body)
+    expect(calls).toEqual([
+      {
+        path: '/members/admin/scholarship-libraries',
+        method: 'GET',
+        body: undefined,
+        query: { afterId: AWARD, limit: 20 },
+      },
+    ])
+  })
+
+  test('catálogo rejeita cursor/limite inválido antes do Gateway e campos privados do produtor', async () => {
+    for (const query of ['afterId=outro', 'limit=101', 'limit=0', 'limit=1.5'])
+      expect(
+        (await libraries.GET(new Request(`http://admin.test/api/scholarships/libraries?${query}`)))
+          .status,
+      ).toBe(400)
+    expect(calls).toEqual([])
+    reply = {
+      status: 200,
+      body: {
+        items: [{ id: AWARD, slug: 'matematica', title: 'Matemática', guide: 'privado' }],
+        nextCursor: null,
+      },
+    }
+    expect(
+      (await libraries.GET(new Request('http://admin.test/api/scholarships/libraries'))).status,
+    ).toBe(502)
+    expect(calls.at(-1)?.query).toEqual({ limit: 100 })
+  })
+
   test('lista só leva ao Gateway os filtros conhecidos e devolve a página pelo contrato', async () => {
     reply = { status: 200, body: { items: [award], nextCursor: null } }
     const response = await awards.GET(
