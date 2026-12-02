@@ -51,7 +51,9 @@ export function FamilyScholarships({ names }: { names: ReadonlyMap<string, strin
       const { families } = Families.parse(
         await apiGet<unknown>('/api/parents/familias', undefined, { signal }),
       )
-      const pages = await Promise.all(
+      // Cada família responde sozinha: a que esta conta não gere (403) é só ignorada, e as bolsas
+      // das outras continuam aparecendo. A falha só aparece quando nada pôde ser lido.
+      const pages = await Promise.allSettled(
         families
           .filter((family) => family.state !== 'closed')
           .slice(0, 10)
@@ -63,7 +65,20 @@ export function FamilyScholarships({ names }: { names: ReadonlyMap<string, strin
             ),
           ),
       )
-      if (!signal.aborted) setItems(pages.flatMap((page) => page.items))
+      if (signal.aborted) return
+      const read = pages.flatMap((page) => (page.status === 'fulfilled' ? [page.value] : []))
+      const unavailable = pages.some(
+        (page) =>
+          page.status === 'rejected' &&
+          !(
+            page.reason &&
+            typeof page.reason === 'object' &&
+            'status' in page.reason &&
+            page.reason.status === 403
+          ),
+      )
+      if (unavailable && read.length === 0) return setFailed(true)
+      setItems(read.flatMap((page) => page.items))
     } catch {
       if (!signal.aborted) setFailed(true)
     }

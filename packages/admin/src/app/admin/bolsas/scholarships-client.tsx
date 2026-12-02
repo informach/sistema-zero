@@ -286,7 +286,7 @@ function ProgramsView({
               Sem orçamento: nenhuma bolsa deste programa pode ser aprovada.
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-border">
+            <div className="relative overflow-x-auto rounded-lg border border-border">
               <Table>
                 <caption className="sr-only">Orçamentos do programa {program.name}.</caption>
                 <TableHeader>
@@ -294,9 +294,7 @@ function ProgramsView({
                     <TableHead>Janela</TableHead>
                     <TableHead>Vagas usadas</TableHead>
                     <TableHead>Valor usado</TableHead>
-                    <TableHead>
-                      <span className="sr-only">Ações</span>
-                    </TableHead>
+                    <TableHead className="text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -421,7 +419,7 @@ function AwardsView({
     return <Card className="p-5 text-sm text-muted-foreground">{EMPTY[tab]}</Card>
   return (
     <div className="space-y-3">
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="relative overflow-x-auto rounded-lg border border-border">
         <Table>
           <caption className="sr-only">Bolsas: {EMPTY[tab]}</caption>
           <TableHeader>
@@ -430,9 +428,7 @@ function AwardsView({
               <TableHead>Família e perfis</TableHead>
               <TableHead>Situação</TableHead>
               <TableHead>Período</TableHead>
-              <TableHead>
-                <span className="sr-only">Ações</span>
-              </TableHead>
+              <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -572,7 +568,7 @@ function FinanceView({ get }: { get: Requests['get'] }) {
       {summary.programs.length === 0 ? (
         <p className="text-sm text-muted-foreground">Nenhum programa ainda.</p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-border">
+        <div className="relative overflow-x-auto rounded-lg border border-border">
           <Table>
             <caption className="sr-only">Resumo financeiro das bolsas.</caption>
             <TableHeader>

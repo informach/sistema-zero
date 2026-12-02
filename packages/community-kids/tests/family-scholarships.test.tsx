@@ -89,11 +89,25 @@ describe('P1-09: bolsas da família na área dos pais', () => {
     expect(scholarshipCovers(item as never)).toBe('a Jornada e as ferramentas de criação')
     const original = globalThis.fetch
     let bolsas: unknown = { items: [item] }
+    let read = 0
+    const OTHER = randomUUID()
     globalThis.fetch = (async (input: RequestInfo | URL) => {
       const url = String(input)
+      // Outra família que esta conta não gere: 403 só dela, sem apagar as bolsas da primeira.
+      if (url.includes(`/familias/${OTHER}/bolsas`))
+        return new Response(JSON.stringify({ error: { code: 'FORBIDDEN', message: 'x' } }), {
+          status: 403,
+          headers: { 'content-type': 'application/json' },
+        })
+      if (url.includes('/bolsas')) read += 1
       const body = url.includes('/bolsas')
         ? bolsas
-        : { families: [{ id: FAMILY, state: 'active' }] }
+        : {
+            families: [
+              { id: FAMILY, state: 'active' },
+              { id: OTHER, state: 'active' },
+            ],
+          }
       return new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } })
     }) as typeof fetch
     try {
@@ -108,7 +122,15 @@ describe('P1-09: bolsas da família na área dos pais', () => {
       expect(text.includes('A equipe pode renovar antes do fim.')).toBe(true)
       cleanup()
       bolsas = { items: [] }
+      read = 0
       const empty = await act(async () => render(<FamilyScholarships names={new Map()} />))
+      await waitFor(() => {
+        if (read < 1) throw new Error('bolsas ainda não lidas')
+      })
+      await act(async () => {
+        for (let tick = 0; tick < 3; tick += 1)
+          await new Promise((resolve) => setTimeout(resolve, 0))
+      })
       expect(empty.container.textContent).toBe('')
     } finally {
       globalThis.fetch = original

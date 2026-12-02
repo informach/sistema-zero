@@ -23,7 +23,19 @@ export const ScholarshipOwnerSchema = z.discriminatedUnion('kind', [
 export type ScholarshipOwner = Readonly<z.infer<typeof ScholarshipOwnerSchema>>
 
 const LocalDateSchema = z.iso.date()
-const text = (min: number, max: number) => z.string().trim().min(min).max(max)
+/**
+ * Tamanho em caracteres (pontos de código), igual ao `char_length` do Postgres: emoji conta 1.
+ * Com `.min/.max` (unidades UTF-16) um texto passaria aqui e falharia no banco.
+ */
+const text = (min: number, max: number) =>
+  z
+    .string()
+    .max(max * 2)
+    .trim()
+    .refine((value) => {
+      const length = [...value].length
+      return length >= min && length <= max
+    }, `Use de ${min} a ${max} caracteres.`)
 const ProfileIdsSchema = z
   .array(IdentityUuidSchema)
   .min(1)

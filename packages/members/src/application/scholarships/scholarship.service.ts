@@ -100,8 +100,8 @@ export class ScholarshipService {
 
   async createProgram(actor: StaffActor, input: unknown) {
     const command = CreateScholarshipProgramCommandSchema.parse(input)
-    if (command.owner.kind !== 'platform') throw scholarshipErrors.owner()
     const window = await this.authorize(actor, 'grant_manual')
+    if (command.owner.kind !== 'platform') throw scholarshipErrors.owner()
     const view = await this.deps.repository.createProgram(
       { ...command, actorUserId: actor.userId },
       this.at(window),
@@ -158,11 +158,19 @@ export class ScholarshipService {
     return view
   }
 
-  /** Qualquer pessoa da equipe indica; a família é conferida no Auth antes de gravar. */
+  /**
+   * Qualquer pessoa da equipe indica. Ordem: autoriza a equipe, devolve o recibo de um pedido
+   * repetido sem consultar a família, e só então confere a família no Auth e grava.
+   */
   async nominate(actor: StaffActor, input: unknown) {
     const command = NominateScholarshipCommandSchema.parse(input)
-    const familyId = await this.family(command.profileIds)
     const window = await this.authorize(actor, 'read')
+    const prior = await this.deps.repository.replayed({
+      kind: 'award_nominate',
+      input: { ...command, actorUserId: actor.userId },
+    })
+    if (prior) return prior
+    const familyId = await this.family(command.profileIds)
     const view = await this.deps.repository.nominate(
       { ...command, familyId, actorUserId: actor.userId },
       this.at(window),
@@ -173,10 +181,17 @@ export class ScholarshipService {
 
   async approve(actor: StaffActor, awardId: string, input: unknown) {
     const command = ApproveScholarshipCommandSchema.parse(input)
-    const check = await this.check(awardId)
+    const window = await this.authorize(actor, 'grant_manual')
+    const id = IdentityUuidSchema.parse(awardId)
+    const prior = await this.deps.repository.replayed({
+      kind: 'award_approve',
+      awardId: id,
+      input: { ...command, actorUserId: actor.userId },
+    })
+    if (prior) return prior
+    const check = await this.check(id)
     assertDistinctApprover(check.requestedBy, actor.userId)
     const familyId = await this.family(check.profileIds)
-    const window = await this.authorize(actor, 'grant_manual')
     const view = await this.deps.repository.approve(
       IdentityUuidSchema.parse(awardId),
       { ...command, familyId, actorUserId: actor.userId },
@@ -226,10 +241,17 @@ export class ScholarshipService {
 
   async renew(actor: StaffActor, awardId: string, input: unknown) {
     const command = DecideScholarshipCommandSchema.parse(input)
-    const check = await this.check(awardId)
+    const window = await this.authorize(actor, 'grant_manual')
+    const id = IdentityUuidSchema.parse(awardId)
+    const prior = await this.deps.repository.replayed({
+      kind: 'award_renew',
+      awardId: id,
+      input: { ...command, actorUserId: actor.userId },
+    })
+    if (prior) return prior
+    const check = await this.check(id)
     if ((await this.family(check.profileIds)) !== check.familyId)
       throw scholarshipErrors.beneficiary('A família do perfil mudou; faça uma nova indicação.')
-    const window = await this.authorize(actor, 'grant_manual')
     const view = await this.deps.repository.renew(
       IdentityUuidSchema.parse(awardId),
       { ...command, actorUserId: actor.userId },
@@ -264,8 +286,7 @@ export class ScholarshipService {
     const window = await this.authorize(actor, 'read')
     if (!(TEAM_ADMIN_ROLES as readonly string[]).includes(window.authorization.role))
       throw new ForbiddenError('Só a administração lê a justificativa da bolsa.')
-    this.at(window)
-    const view = await this.deps.repository.restricted(id)
+    const view = await this.deps.repository.restricted(id, this.at(window))
     window.assertCurrent()
     if (!view) throw scholarshipErrors.notFound()
     this.log('scholarship.award.restricted_read', { awardId: id, actorUserId: actor.userId })

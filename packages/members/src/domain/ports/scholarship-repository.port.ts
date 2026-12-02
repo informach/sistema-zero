@@ -31,6 +31,9 @@ export type ClaimedScholarshipNotification = Readonly<{
   programName: string
   periodEndsAt: Date
   renewable: boolean
+  /** Família da concessão: o aviso só vai ao responsável desta família. */
+  familyId: string
+  awardState: ScholarshipAwardAdminView['state']
 }>
 
 export type ScholarshipAwardCheck = Readonly<{
@@ -102,7 +105,18 @@ export interface ScholarshipRepository {
     query: ScholarshipAwardListQuery,
     now: Date,
   ): Promise<{ items: ScholarshipAwardAdminView[]; nextCursor: string | null }>
-  restricted(awardId: string): Promise<ScholarshipAwardRestrictedView | null>
+  restricted(awardId: string, now: Date): Promise<ScholarshipAwardRestrictedView | null>
+  /** Recibo gravado do mesmo pedido (resposta perdida), sem consultar o Auth; outro pedido conflita. */
+  replayed(
+    request:
+      | Readonly<{ kind: 'award_nominate'; input: NominateScholarshipCommand & Actor }>
+      | Readonly<{
+          kind: 'award_approve'
+          awardId: string
+          input: ApproveScholarshipCommand & Actor
+        }>
+      | Readonly<{ kind: 'award_renew'; awardId: string; input: DecideScholarshipCommand & Actor }>,
+  ): Promise<ScholarshipAwardAdminView | null>
   history(awardId: string): Promise<ScholarshipHistoryEntry[]>
   financeSummary(now: Date): Promise<ScholarshipFinanceSummary>
   familyScholarships(familyId: string, now: Date): Promise<FamilyScholarshipView[]>

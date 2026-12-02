@@ -1,3 +1,6 @@
+import { DomainError, ValidationError } from '@sistemazero/core/errors'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   FamilyScholarshipViewSchema,
   type ScholarshipAwardAdminView,
@@ -64,32 +67,93 @@ function encodeCursor(row: Pick<AwardRow, 'updatedAt' | 'id'>) {
 }
 function decodeCursor(cursor: string | undefined) {
   if (!cursor) return null
+  let parts: unknown
   try {
-    const [at, id] = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')) as unknown[]
-    const date = new Date(String(at))
-    if (typeof id !== 'string' || !Number.isFinite(date.getTime())) return null
-    return { at: date, id }
+    parts = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8'))
   } catch {
-    return null
+    throw new ValidationError('Cursor de bolsas inválido.')
   }
+  const [at, id] = Array.isArray(parts) ? parts : []
+  const date = new Date(String(at)),
+    parsed = IdentityUuidSchema.safeParse(id)
+  if (!parsed.success || !Number.isFinite(date.getTime()))
+    throw new ValidationError('Cursor de bolsas inválido.')
+  return { at: date, id: parsed.data }
+}
+
+/** Erro de gravação sem a consulta nem os parâmetros (que podem trazer texto restrito). */
+class ScholarshipStorageError extends Error {
+  constructor(code: string | null) {
+    super(`Falha ao gravar a bolsa${code ? ` (${code})` : ''}.`)
+    this.name = 'ScholarshipStorageError'
+  }
+}
+
+function sanitized(error: unknown) {
+  if (error instanceof DomainError || error instanceof ForbiddenError) return error
+  const nested = (error as { cause?: { code?: unknown }; code?: unknown } | null) ?? null
+  const code = nested?.cause?.code ?? nested?.code
+  return new ScholarshipStorageError(
+    typeof code === 'string' && /^[0-9A-Z]{5}$/.test(code) ? code : null,
+  )
+}
+
+type OperationMeta = {
+  operationId: string
+  kind: ScholarshipOperationKind
+  actorUserId: string | null
+  target: Record<string, unknown>
+}
+
+function operationHash(meta: OperationMeta) {
+  return sha256Hex(
+    JSON.stringify({ kind: meta.kind, actor: meta.actorUserId, target: meta.target }),
+  )
+}
+
+/** Alvos do hash: só o pedido do cliente e o ator; nada que o servidor descobre depois. */
+const targets = {
+  nominate: (input: {
+    programId: string
+    profileIds: readonly string[]
+    justification: string
+  }) => ({
+    programId: input.programId,
+    profileIds: [...input.profileIds],
+    justification: sha256Hex(input.justification),
+  }),
+  approve: (awardId: string, input: { expectedVersion: number }) => ({
+    awardId,
+    expectedVersion: input.expectedVersion,
+  }),
+  renew: (awardId: string, input: { expectedVersion: number; reason: string }) => ({
+    awardId,
+    expectedVersion: input.expectedVersion,
+    reason: sha256Hex(input.reason),
+  }),
 }
 
 function sourceOf(awardId: string, version: number) {
   return { kind: 'scholarship' as const, id: awardId, version }
 }
 
-/** Programa ativo, sem limite atingido e com renovações restantes. */
-function renewableOf(award: AwardRow, programState: string) {
+/** Ativa, programa aberto, renovações restantes e o período atual em curso (nada já renovado). */
+function renewableOf(award: AwardRow, programState: string, now: Date) {
   return (
     award.state === 'active' &&
     programState === 'active' &&
-    award.renewalsUsed < renewalsAllowed(award.renewal)
+    award.renewalsUsed < renewalsAllowed(award.renewal) &&
+    award.periodStartsAt !== null &&
+    award.periodEndsAt !== null &&
+    award.periodStartsAt.getTime() <= now.getTime() &&
+    now.getTime() < award.periodEndsAt.getTime()
   )
 }
 
 function adminView(
   award: AwardRow,
   program: Pick<ProgramRow, 'name' | 'state'>,
+  now: Date,
 ): ScholarshipAwardAdminView {
   return ScholarshipAwardAdminViewSchema.parse({
     id: award.id,
@@ -111,7 +175,7 @@ function adminView(
           }
         : null,
     renewalsUsed: award.renewalsUsed,
-    renewable: renewableOf(award, program.state),
+    renewable: renewableOf(award, program.state, now),
     createdAt: award.createdAt.toISOString(),
     updatedAt: award.updatedAt.toISOString(),
   })
@@ -310,7 +374,7 @@ async function notify(
     .onConflictDoNothing()
 }
 
-async function awardResult(tx: Tx, awardId: string) {
+async function awardResult(tx: Tx, awardId: string, now: Date) {
   const [row] = await tx
     .select({
       award: scholarshipAwards,
@@ -321,7 +385,7 @@ async function awardResult(tx: Tx, awardId: string) {
     .innerJoin(scholarshipPrograms, eq(scholarshipPrograms.id, scholarshipAwards.programId))
     .where(eq(scholarshipAwards.id, awardId))
   if (!row) throw scholarshipErrors.notFound()
-  return adminView(row.award, row)
+  return adminView(row.award, row, now)
 }
 
 /**
@@ -333,46 +397,68 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
 
   /** O mesmo operationId devolve o recibo gravado; com outro pedido, conflito; falha não grava. */
   private operation<T>(
-    meta: {
-      operationId: string
-      kind: ScholarshipOperationKind
-      actorUserId: string | null
-      target: Record<string, unknown>
-    },
+    meta: OperationMeta,
     schema: z.ZodType<T>,
     now: Date,
     work: (tx: Tx) => Promise<{ result: T; programId?: string; awardId?: string }>,
   ): Promise<T> {
     validClock(now)
-    const hash = sha256Hex(
-      JSON.stringify({ kind: meta.kind, actor: meta.actorUserId, target: meta.target }),
-    )
-    return this.db.transaction(async (tx) => {
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`scholarship-operation:${meta.operationId}`}, 0))`,
-      )
-      const [prior] = await tx
-        .select()
-        .from(scholarshipOperations)
-        .where(eq(scholarshipOperations.id, meta.operationId))
-      if (prior) {
-        if (prior.requestHash !== hash || prior.kind !== meta.kind)
-          throw scholarshipErrors.operation()
-        return schema.parse(prior.result)
-      }
-      const done = await work(tx)
-      await tx.insert(scholarshipOperations).values({
-        id: meta.operationId,
-        kind: meta.kind,
-        requestHash: hash,
-        actorUserId: meta.actorUserId,
-        programId: done.programId ?? null,
-        awardId: done.awardId ?? null,
-        result: done.result,
-        createdAt: now,
+    const hash = operationHash(meta)
+    return this.db
+      .transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`scholarship-operation:${meta.operationId}`}, 0))`,
+        )
+        const [prior] = await tx
+          .select()
+          .from(scholarshipOperations)
+          .where(eq(scholarshipOperations.id, meta.operationId))
+        if (prior) {
+          if (prior.requestHash !== hash || prior.kind !== meta.kind)
+            throw scholarshipErrors.operation()
+          return schema.parse(prior.result)
+        }
+        const done = await work(tx)
+        await tx.insert(scholarshipOperations).values({
+          id: meta.operationId,
+          kind: meta.kind,
+          requestHash: hash,
+          actorUserId: meta.actorUserId,
+          programId: done.programId ?? null,
+          awardId: done.awardId ?? null,
+          result: done.result,
+          createdAt: now,
+        })
+        return done.result
       })
-      return done.result
+      .catch((error: unknown) => {
+        throw sanitized(error)
+      })
+  }
+
+  /** Recibo já gravado, lido antes de qualquer dependência externa (resposta perdida). */
+  async replayed(request: Parameters<ScholarshipRepository['replayed']>[0]) {
+    const { input } = request
+    const target =
+      request.kind === 'award_nominate'
+        ? targets.nominate(input as Parameters<typeof targets.nominate>[0])
+        : request.kind === 'award_approve'
+          ? targets.approve(request.awardId, input)
+          : targets.renew(request.awardId, input as Parameters<typeof targets.renew>[1])
+    const [prior] = await this.db
+      .select()
+      .from(scholarshipOperations)
+      .where(eq(scholarshipOperations.id, input.operationId))
+    if (!prior) return null
+    const hash = operationHash({
+      operationId: input.operationId,
+      kind: request.kind,
+      actorUserId: input.actorUserId,
+      target,
     })
+    if (prior.requestHash !== hash || prior.kind !== request.kind)
+      throw scholarshipErrors.operation()
+    return ScholarshipAwardAdminViewSchema.parse(prior.result)
   }
 
   createProgram(input: Parameters<ScholarshipRepository['createProgram']>[0], now: Date) {
@@ -585,7 +671,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         operationId,
         kind: 'award_nominate',
         actorUserId,
-        target: { programId, profileIds, familyId, justification: sha256Hex(justification) },
+        target: targets.nominate({ programId, profileIds, justification }),
       },
       ScholarshipAwardAdminViewSchema,
       now,
@@ -637,7 +723,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           { operationId, awardId: id, kind: 'nomination', text: justification, actorUserId },
           now,
         )
-        return { result: await awardResult(tx, id), programId, awardId: id }
+        return { result: await awardResult(tx, id, now), programId, awardId: id }
       },
     )
   }
@@ -649,7 +735,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         operationId,
         kind: 'award_approve',
         actorUserId,
-        target: { awardId, expectedVersion, familyId },
+        target: targets.approve(awardId, { expectedVersion }),
       },
       ScholarshipAwardAdminViewSchema,
       now,
@@ -723,7 +809,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           })
           .where(eq(scholarshipAwards.id, awardId))
         await notify(tx, { awardId, periodIndex: 1, kind: 'awarded' }, now)
-        return { result: await awardResult(tx, awardId), programId: award.programId, awardId }
+        return { result: await awardResult(tx, awardId, now), programId: award.programId, awardId }
       },
     )
   }
@@ -758,7 +844,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         if (award.state !== 'pending') throw scholarshipErrors.state('A indicação já foi decidida.')
         if (state === 'rejected') assertDistinctApprover(award.requestedBy, actorUserId)
         else if (!admin && award.requestedBy !== actorUserId)
-          throw scholarshipErrors.state('Só quem indicou ou a administração retira a indicação.')
+          throw new ForbiddenError('Só quem indicou ou a administração retira a indicação.')
         await tx
           .update(scholarshipAwards)
           .set({
@@ -780,7 +866,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           },
           now,
         )
-        return { result: await awardResult(tx, awardId), programId: award.programId, awardId }
+        return { result: await awardResult(tx, awardId, now), programId: award.programId, awardId }
       },
     )
   }
@@ -878,7 +964,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           .where(eq(scholarshipAwards.id, awardId))
         await note(tx, { operationId, awardId, kind: 'revocation', text: reason, actorUserId }, now)
         await notify(tx, { awardId, periodIndex: current.periodIndex, kind: 'ended' }, now)
-        return { result: await awardResult(tx, awardId), programId: award.programId, awardId }
+        return { result: await awardResult(tx, awardId, now), programId: award.programId, awardId }
       },
     )
   }
@@ -890,7 +976,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         operationId,
         kind: 'award_renew',
         actorUserId,
-        target: { awardId, expectedVersion, reason: sha256Hex(reason) },
+        target: targets.renew(awardId, { expectedVersion, reason }),
       },
       ScholarshipAwardAdminViewSchema,
       now,
@@ -976,7 +1062,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           .where(eq(scholarshipAwards.id, awardId))
         await note(tx, { operationId, awardId, kind: 'renewal', text: reason, actorUserId }, now)
         await notify(tx, { awardId, periodIndex: period.index, kind: 'renewed' }, now)
-        return { result: await awardResult(tx, awardId), programId: award.programId, awardId }
+        return { result: await awardResult(tx, awardId, now), programId: award.programId, awardId }
       },
     )
   }
@@ -999,7 +1085,6 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
       .select()
       .from(scholarshipPrograms)
       .orderBy(desc(scholarshipPrograms.updatedAt), desc(scholarshipPrograms.id))
-      .limit(200)
     return programViews(this.db, rows)
   }
 
@@ -1014,6 +1099,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           : query.filter === 'expiring'
             ? and(
                 eq(scholarshipAwards.state, 'active'),
+                gt(scholarshipAwards.periodEndsAt, now),
                 lte(scholarshipAwards.periodEndsAt, new Date(now.getTime() + 7 * DAY)),
               )
             : inArray(scholarshipAwards.state, [...CLOSED_STATES])
@@ -1045,12 +1131,13 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
     const page = rows.slice(0, query.limit)
     const last = page.at(-1)
     return {
-      items: page.map((row) => adminView(row.award, row)),
+      items: page.map((row) => adminView(row.award, row, now)),
       nextCursor: rows.length > query.limit && last ? encodeCursor(last.award) : null,
     }
   }
 
-  async restricted(awardId: string) {
+  async restricted(awardId: string, now: Date) {
+    validClock(now)
     const [row] = await this.db
       .select({
         award: scholarshipAwards,
@@ -1067,7 +1154,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
       .where(eq(scholarshipAwardNotes.awardId, awardId))
       .orderBy(asc(scholarshipAwardNotes.createdAt), asc(scholarshipAwardNotes.id))
     return ScholarshipAwardRestrictedViewSchema.parse({
-      award: adminView(row.award, row),
+      award: adminView(row.award, row, now),
       notes: notes.map((item) => ({
         kind: item.kind,
         text: item.text,
@@ -1158,7 +1245,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
             startsAt: award.periodStartsAt.toISOString(),
             endsAt: award.periodEndsAt.toISOString(),
           },
-          renewable: !elapsed && renewableOf(award, program.state),
+          renewable: !elapsed && renewableOf(award, program.state, now),
         }),
       ]
     })
@@ -1292,7 +1379,9 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           profileIds: row.award.profileIds,
           programName: row.name,
           periodEndsAt: row.periodEndsAt,
-          renewable: renewableOf(row.award, row.state),
+          renewable: renewableOf(row.award, row.state, now),
+          familyId: row.award.familyId,
+          awardState: row.award.state as ClaimedScholarshipNotification['awardState'],
         })
       }
       return claimed

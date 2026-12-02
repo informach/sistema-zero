@@ -10,7 +10,7 @@ import type {
   ScholarshipBudgetInput,
   ScholarshipProgramView,
 } from '@sistemazero/core/scholarships'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, inArray } from 'drizzle-orm'
 import { ScholarshipService } from '../../src/application/scholarships/scholarship.service'
 import { ScholarshipCycleService } from '../../src/application/scholarships/scholarship-cycle.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
@@ -350,6 +350,29 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
     const budget = (await service.programs(admin)).find((item) => item.id === program.id)
       ?.budgets[0]
     expect(budget?.placesReserved).toBe(1)
+    // Revogar não passa pela leitura prévia do recibo: o conflito vem do livro dentro da transação.
+    const revocation = randomUUID()
+    const revoked = await service.revoke(admin, nominated.id, {
+      operationId: revocation,
+      expectedVersion: first.version,
+      reason: REASON,
+    })
+    expect(
+      await service.revoke(admin, nominated.id, {
+        operationId: revocation,
+        expectedVersion: first.version,
+        reason: REASON,
+      }),
+    ).toEqual(revoked)
+    expect(
+      await failure(
+        service.revoke(admin, nominated.id, {
+          operationId: revocation,
+          expectedVersion: first.version,
+          reason: `${REASON} Outro texto.`,
+        }),
+      ),
+    ).toBe('SCHOLARSHIP_OPERATION_CONFLICT')
   }, 60_000)
 
   test('quem indica não aprova; equipe sem administração não aprova; nada muda', async () => {
@@ -513,6 +536,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
       reason: REASON,
     })
     expect(renewed).toMatchObject({ renewalsUsed: 1, period: { index: 2 } })
+    // O próximo período já está renovado: nem o Admin nem a família veem "pode renovar".
+    expect(renewed.renewable).toBe(false)
     expect(
       await failure(
         service.renew(admin, award.id, {
@@ -651,6 +676,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
     ])
 
     now = new Date(endsAt.getTime() + 1_000)
+    // Vencida mas ainda não encerrada pelo ciclo: não aparece em "A vencer".
+    expect(
+      (await service.awards(staffer, { filter: 'expiring' })).items.map((item) => item.id),
+    ).not.toContain(award.id)
     await cycle.runCycle()
     const [ended] = await db()
       .select()
@@ -683,5 +712,129 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
       select count(*)::int as total from members.scholarship_notifications where award_id = ${award.id} and state = 'sent'`
     expect(notificationCount?.total).toBe(3)
     now = new Date('2027-01-10T15:00:00.000Z')
+  }, 60_000)
+
+  test('replay devolve o recibo sem consultar a família, mesmo com a guarda mudada ou o Auth fora', async () => {
+    const program = await openProgram()
+    const { profileIds } = family()
+    const nomination = {
+      operationId: randomUUID(),
+      programId: program.id,
+      profileIds: [...profileIds],
+      justification: JUSTIFICATION,
+    }
+    const nominated = await service.nominate(staffer, nomination)
+    familiesDown = true
+    expect(await service.nominate(staffer, nomination)).toEqual(nominated)
+    familiesDown = false
+    const operationId = randomUUID()
+    const approved = await approve(nominated, admin, operationId)
+    const record = records.get(profileIds[0] as string) as LegacyFamilyBridgeRecord
+    records.set(record.profileId, { ...record, familyId: randomUUID() })
+    expect(await approve(nominated, admin, operationId)).toEqual(approved)
+    familiesDown = true
+    expect(await approve(nominated, admin, operationId)).toEqual(approved)
+    familiesDown = false
+    expect(await count('reservations', nominated.id)).toBe(1)
+  }, 60_000)
+
+  test('falha de gravação não leva o texto restrito para a mensagem do erro', async () => {
+    const program = await openProgram()
+    const { familyId, profileIds } = family()
+    const short = 'curto 7f3a'.slice(0, 9)
+    const error = await repository
+      .nominate(
+        {
+          operationId: randomUUID(),
+          programId: program.id,
+          profileIds,
+          justification: short,
+          familyId,
+          actorUserId: staffer.userId,
+        },
+        now,
+      )
+      .then(
+        () => null,
+        (failure: unknown) => failure as Error,
+      )
+    expect(error?.name).toBe('ScholarshipStorageError')
+    expect(`${error?.message} ${JSON.stringify(error)}`.includes(short)).toBe(false)
+    expect(await count('notifications', randomUUID())).toBe(0)
+  }, 60_000)
+
+  test('equipe não retira indicação de outra pessoa; cursor adulterado é 400', async () => {
+    const program = await openProgram()
+    const nominated = await nominate(program.id, family().profileIds, staffer)
+    const otherStaff = actor('staff')
+    expect(
+      await failure(
+        service.cancel(otherStaff, nominated.id, {
+          operationId: randomUUID(),
+          expectedVersion: nominated.version,
+          reason: REASON,
+        }),
+      ),
+    ).toBe('ForbiddenError')
+    const forged = Buffer.from(JSON.stringify(['2027-01-01T00:00:00.000Z', 'x'])).toString(
+      'base64url',
+    )
+    expect(await failure(service.awards(staffer, { filter: 'pending', cursor: forged }))).toBe(
+      'VALIDATION_ERROR',
+    )
+  }, 60_000)
+
+  test('aviso só vai à família da bolsa e não sai depois da revogação', async () => {
+    const program = await openProgram({ placesLimit: 5 }, { kind: 'review', maxRenewals: 1 })
+    const { profileIds, principal } = family()
+    const sent: SendEmailInput[] = []
+    const cycle = new ScholarshipCycleService({
+      repository,
+      families,
+      auth: {
+        getAccountIdentities: async (ids) =>
+          ids.map((id) => ({ id, email: `${id}@example.com`, firstName: 'Ana', activated: true })),
+      },
+      messaging: { sendEmail: async (input) => void sent.push(input) },
+      clock,
+      logger,
+    })
+    const award = await approve(await nominate(program.id, profileIds))
+    const renewed = await service.renew(admin, award.id, {
+      operationId: randomUUID(),
+      expectedVersion: award.version,
+      reason: REASON,
+    })
+    await service.revoke(admin, award.id, {
+      operationId: randomUUID(),
+      expectedVersion: renewed.version,
+      reason: REASON,
+    })
+    const moved = family()
+    const other = await approve(await nominate(program.id, moved.profileIds))
+    const record = records.get(moved.profileIds[0] as string) as LegacyFamilyBridgeRecord
+    records.set(record.profileId, {
+      ...record,
+      familyId: randomUUID(),
+      familyPrincipalUserId: randomUUID(),
+    })
+    await cycle.deliver()
+    expect(sent.map((item) => [item.templateKey, item.recipient.email])).toEqual([
+      ['scholarship-ended', `${principal}@example.com`],
+    ])
+    const states = await db()
+      .select({
+        award: scholarshipNotifications.awardId,
+        kind: scholarshipNotifications.kind,
+        state: scholarshipNotifications.state,
+      })
+      .from(scholarshipNotifications)
+      .where(inArray(scholarshipNotifications.awardId, [award.id, other.id]))
+    expect(
+      states
+        .filter((item) => item.state === 'skipped')
+        .map((item) => item.kind)
+        .sort(),
+    ).toEqual(['awarded', 'awarded', 'renewed'])
   }, 60_000)
 })

@@ -150,6 +150,18 @@ describe('P1-09: contratos das bolsas', () => {
     expect(
       NominateScholarshipCommandSchema.safeParse({ ...command, familyId: randomUUID() }).success,
     ).toBe(false)
+    // Tamanho em caracteres, como o char_length do banco: 7 caracteres com emoji não passam.
+    const cap = '\u{1F393}'
+    expect(
+      NominateScholarshipCommandSchema.safeParse({
+        ...command,
+        justification: `Ok ${cap.repeat(4)}`,
+      }).success,
+    ).toBe(false)
+    expect(
+      NominateScholarshipCommandSchema.safeParse({ ...command, justification: cap.repeat(10) })
+        .success,
+    ).toBe(true)
     const [id] = command.profileIds
     expect(
       NominateScholarshipCommandSchema.safeParse({ ...command, profileIds: [id, id] }).success,

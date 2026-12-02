@@ -12,6 +12,8 @@ const DELIVERY_BATCH = 20
 const LEASE_MS = 60_000
 /** Espera crescente entre tentativas: 1, 2, 4, 8... minutos, até seis horas. */
 const MAX_BACKOFF_MS = 6 * 3_600_000
+/** Avisos que só fazem sentido com a bolsa ativa; revogada ou encerrada, eles são descartados. */
+const ACTIVE_ONLY = new Set(['awarded', 'expiring', 'renewed'])
 /** Depois disso o aviso é abandonado com log de erro (sem conteúdo restrito). */
 export const SCHOLARSHIP_NOTIFICATION_MAX_ATTEMPTS = 8
 
@@ -76,6 +78,12 @@ export class ScholarshipCycleService {
     return sent
   }
 
+  private async skip(item: ClaimedScholarshipNotification, reason: string) {
+    await this.deps.repository.settleNotification(item, { state: 'skipped' }, this.deps.clock())
+    this.deps.logger.warn('scholarship.notification.skipped', { notificationId: item.id, reason })
+    return false
+  }
+
   private async send(
     item: ClaimedScholarshipNotification,
     families: ScholarshipFamilyDirectory,
@@ -83,19 +91,17 @@ export class ScholarshipCycleService {
     messaging: MessagingGateway,
   ) {
     try {
+      if (ACTIVE_ONLY.has(item.kind) && item.awardState !== 'active')
+        return this.skip(item, 'award_not_active')
       const records = await families.resolve(item.profileIds)
+      // A guarda pode ter mudado: o aviso só vai ao responsável da família da concessão.
+      if (records.some((record) => record.familyId !== item.familyId))
+        return this.skip(item, 'family_changed')
       const principal = records.find(
         (record) => record.familyPrincipalUserId,
       )?.familyPrincipalUserId
       const [identity] = principal ? await auth.getAccountIdentities([principal]) : []
-      if (!identity) {
-        await this.deps.repository.settleNotification(item, { state: 'skipped' }, this.deps.clock())
-        this.deps.logger.warn('scholarship.notification.skipped', {
-          notificationId: item.id,
-          reason: 'no_recipient',
-        })
-        return false
-      }
+      if (!identity) return this.skip(item, 'no_recipient')
       const name = identity.firstName || 'família'
       await messaging.sendEmail({
         templateKey: SCHOLARSHIP_TEMPLATES[item.kind],

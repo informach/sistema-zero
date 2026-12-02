@@ -52,6 +52,34 @@ function app(fail?: Error) {
 }
 
 const decide = { operationId: randomUUID(), expectedVersion: 1 }
+const program = {
+  name: 'Bolsa Jornada',
+  criteria: 'Critério educacional da equipe.',
+  eligibility: 'Famílias diretas',
+  scope: {
+    benefits: {
+      familyProfileCapacity: 2,
+      libraryProfileCapacity: 0,
+      additionalProfileCapacity: 0,
+      journey: true,
+      globalCommunity: true,
+      freeTools: true,
+      game: false,
+      library: null,
+      includesNewLibraryPublications: false,
+    },
+    libraryId: null,
+    periodMonths: 6,
+  },
+  renewal: { kind: 'none' },
+}
+const budget = {
+  startsOn: '2027-01-01',
+  endsOn: '2028-01-01',
+  placesLimit: 3,
+  amountLimitCents: null,
+  awardValueCents: null,
+}
 
 describe('P1-09: rotas das bolsas no Members', () => {
   test('equipe lê, indica e retira indicação; ator é a sessão regular própria; sem cache', async () => {
@@ -104,6 +132,23 @@ describe('P1-09: rotas das bolsas no Members', () => {
         { ...decide, state: 'active' },
       ],
       ['GET', `/members/admin/scholarship-awards/${awardId}/restricted`, undefined],
+      [
+        'POST',
+        `/members/admin/scholarship-awards/${awardId}/reject`,
+        { ...decide, reason: 'Motivo restrito da recusa da equipe.' },
+      ],
+      [
+        'POST',
+        '/members/admin/scholarship-programs',
+        { operationId: randomUUID(), owner: { kind: 'platform' }, program },
+      ],
+      ['PATCH', `/members/admin/scholarship-programs/${programId}`, { ...decide, program }],
+      ['POST', `/members/admin/scholarship-programs/${programId}/budgets`, { ...decide, budget }],
+      [
+        'PATCH',
+        `/members/admin/scholarship-budgets/${programId}`,
+        { ...decide, placesLimit: 5, amountLimitCents: null },
+      ],
     ] as const)
       expect((await call(method, path, team('staff'), body)).status).toBe(403)
     expect(calls).toEqual([])
