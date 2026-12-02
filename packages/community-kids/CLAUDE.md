@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Ajuda da criança e recados do filho (P1-14, 02/12/2026)
+
+`/recados` ganhou a central de ajuda (`help-center.tsx`): dúvida geral, pedidos guardados
+(tentar de novo, cancelar) e "Quero contar algo que me incomodou" (só a confirmação; nada
+listado). A ajuda da aula da criança liga `helpRouting` no player. `/pais/ajuda`: recados de
+cada filho (`children-help.tsx`, só leitura) e atalhos dos canais próprios
+(`/pais/ajuda/atendimento?canal=`). BFFs em `server/support-routing-route.ts`, remontados pelos
+contratos do Core. Prova de navegador: `tests/help-routing-browser.mjs`.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
 ## Declaração etária na ficha parental (02/12/2026, CI/aceite pendentes)
 
 ProfileEditor canônico monta ParentAgeRegularization, somente depois de fonte

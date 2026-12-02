@@ -7,6 +7,20 @@
 
 Guia operacional deste package. Leia antes de editar.
 
+## Canais próprios e casos protegidos (P1-14, 02/12/2026)
+
+Migration `0021_abnormal_veda`: `tickets.purpose` (`support|financial|privacy|safety`),
+`protection` (privacidade e denúncia ⇒ `protected`, CHECK), `subject_kind/subject_id`,
+`requester_kind` (`adult_account|learner_profile`), `requester_profile_id`; `requester_email`
+nulo só no relato da criança (CHECK); `ticket_access_exclusions` (afastados do caso).
+- Protegido: lista, detalhe e toda rota da equipe por id (hook do `tickets.routes`) só para
+  admin/superadmin não afastado; staff recebe 404. IA fora (claim, append, assistente, rotas
+  manuais) e CHECK `tickets_protected_ai_check`. Aviso com o template `helpdesk-reply-protegido`.
+- `POST /helpdesk/learner/protected-reports`: sessão de estudante, sem conta dona, recibo só,
+  `customer_commands` com o perfil como dono da chave. Resposta recusada (409), só notas.
+- `ListTicketsFilter.viewer` ausente = só chamados comuns (padrão mais restrito).
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
 ## O que é
 
 **Help desk com IA para a caixa `contato@sistemazero.com.br` e o portal do responsável** (só

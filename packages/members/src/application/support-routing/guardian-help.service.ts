@@ -89,6 +89,7 @@ export class GuardianHelpService {
         createdAt: message.createdAt,
       })),
       hasMore: thread.nextCursor !== null,
+      nextCursor: thread.nextCursor,
     }
   }
 

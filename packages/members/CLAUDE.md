@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/members
 
+## Ajuda, recados e roteamento (P1-14, 02/12/2026)
+
+Migration `0208_kind_angel`: `help_requests` (pedido da criança, `UNIQUE (profile_id,
+operation_id)`, texto só enquanto `route_pending`/`delivering`), `help_routes` (uma rota por
+conversa, ligada pelo id do recado, sem FK ao núcleo de recados) e `help_route_events` (só
+acréscimos, `sequence` identity para ordem dentro do mesmo instante).
+- `HelpRequestService` (`/members/help-requests`): sessão de estudo atestada, origem conferida
+  (`LearningService.helpOrigin`; atividade pela P1-03), vínculos pelo claim `x-auth-institutions`
+  conferido um a um em `/auth/internal/institution-links/check`, decisão `decideHelpRoute` do Core.
+  Sem vínculo → recado do Sistema Zero; vínculo sem principal → `route_pending` só com a família.
+- A criança é recusada no `section-help` antigo; adulto e cursos para pais seguem nele.
+- Escrita pelo `TeacherThreadsService.studentPostByContext` (consumido): id de mensagem
+  determinístico e lease curto do pedido, sem transação aberta durante a escrita (segurar a
+  conexão enquanto o núcleo pede outra travava o pool); recado geral não duplica após queda. Ciclo de
+  recuperação a cada 5 min (lock `30792292938117762`).
+- Responsável: `/members/parents/children/:profileId/{conversations,help-requests}` com
+  `communicate` atual no Auth (recusa = 404, queda = 503); só leitura, sem marcar lido.
+- Equipe: `/members/admin/teacher-threads/:id/route` (o parâmetro TEM de ser `:id`: o roteador
+  recusa outro nome na mesma posição e derruba a composição) e `/members/admin/help-routing/summary`.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
 ## Biblioteca de atividades: autoria, publicação e venda (P1-10, 02/12/2026)
 
 Migration `0206_milky_microbe`: `activity_libraries` (slug único e imutável, state, version,

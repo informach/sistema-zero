@@ -2309,7 +2309,7 @@ export const seeds = [
         ctaButton('Ver a resposta', '{{link}}'),
         divider,
         small(
-          'Este e-mail é só um aviso. Para continuar a conversa, use a Ajuda pelo botão acima: respostas a este e-mail podem virar um chamado separado.',
+          'Não responda a este e-mail: a resposta não fica protegida. Para continuar a conversa, use a Ajuda pelo botão acima.',
         ),
         fallbackLink('{{link}}'),
       ].join('\n'),

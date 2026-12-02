@@ -1,5 +1,13 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Ajuda, recados e canais próprios (P1-14, 02/12/2026)
+
+`support-routing-routes.ts`: `members-help-requests-*` (criança), `members-parents-child-*`
+(responsável; o cancelamento é auditado), `members-admin-help-routing-summary` (equipe) e, no
+Helpdesk, `helpdesk-learner-protected-report` e `helpdesk-ticket-exclusions` (admin, auditado).
+`kids-access-policy.ts` libera ao estudante só o POST exato `/helpdesk/learner/protected-reports`.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
 ## Bibliotecas de atividades (P1-10, 02/12/2026)
 
 `activity-library-routes.ts`: `members-admin-activity-libraries-*` (JWT, equipe lê, admin

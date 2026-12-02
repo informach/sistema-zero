@@ -124,7 +124,8 @@ export interface TicketRepository {
     at: Date
   }): Promise<'added' | 'existing' | 'not_protected' | 'missing'>
   /** Agregados do painel (contagens por status + resolvidos + série). */
-  stats(now: Date): Promise<TicketStats>
+  /** P1-14: contagens só do que quem olha pode ler (sem `viewer`, só chamados comuns). */
+  stats(now: Date, viewer?: TicketViewer): Promise<TicketStats>
 
   // ── Fila de IA (ai_status/ai_next_attempt_at; sem tocar em `version`) ──
   /**

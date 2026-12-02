@@ -13,7 +13,6 @@ import {
   type HelpRequestRecord,
   helpErrors,
   helpEventId,
-  nextDeliveryAttempt,
   type StoredHelpRoute,
 } from '../../../domain/support-routing/support-route'
 import type { Database } from './db'
@@ -148,11 +147,51 @@ export class DrizzleSupportRoutingRepository implements SupportRoutingRepository
     })
   }
 
+  /**
+   * Cancela o pedido guardado ou o que parou em "entregando" depois de falhar (sem entrega em
+   * curso: lease livre e ao menos uma tentativa). O texto sai junto.
+   */
   async cancel(requestId: string, expectedVersion: number, actor: HelpActor, now: Date) {
-    return this.transition(requestId, expectedVersion, actor, now, 'canceled', null, {
-      state: 'canceled',
-      pendingReason: null,
-      body: null,
+    return this.db.transaction(async (tx) => {
+      const [row] = await tx
+        .update(helpRequests)
+        .set({
+          state: 'canceled',
+          pendingReason: null,
+          route: null,
+          body: null,
+          leaseUntil: null,
+          nextAttemptAt: null,
+          version: sql`${helpRequests.version} + 1`,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(helpRequests.id, requestId),
+            eq(helpRequests.version, expectedVersion),
+            or(
+              eq(helpRequests.state, 'route_pending'),
+              and(
+                eq(helpRequests.state, 'delivering'),
+                sql`${helpRequests.attempts} >= 1`,
+                or(isNull(helpRequests.leaseUntil), lt(helpRequests.leaseUntil, now)),
+              ),
+            ),
+          ),
+        )
+        .returning()
+      if (!row) {
+        const [current] = await tx
+          .select({ state: helpRequests.state, version: helpRequests.version })
+          .from(helpRequests)
+          .where(eq(helpRequests.id, requestId))
+          .limit(1)
+        if (!current) throw helpErrors.notFound()
+        if (current.version !== expectedVersion) throw helpErrors.version()
+        throw helpErrors.state()
+      }
+      await this.appendEvent(tx, row.id, null, 'canceled', null, actor, now)
+      return toRecord(row)
     })
   }
 
@@ -162,7 +201,7 @@ export class DrizzleSupportRoutingRepository implements SupportRoutingRepository
     expectedVersion: number,
     actor: HelpActor,
     now: Date,
-    kind: 'retried' | 'canceled',
+    kind: 'retried',
     reason: string | null,
     set: Partial<typeof helpRequests.$inferInsert>,
   ) {
@@ -193,24 +232,38 @@ export class DrizzleSupportRoutingRepository implements SupportRoutingRepository
     })
   }
 
-  async completeDelivery(
-    requestId: string,
-    deliver: (request: HelpRequestRecord) => Promise<string>,
-    now: Date,
-  ) {
+  /**
+   * Reserva a entrega por um lease curto, numa transação curta. A escrita do recado acontece
+   * DEPOIS, sem transação aberta aqui: segurar uma conexão do pool enquanto o núcleo de recados
+   * pede outra travaria o Members numa rajada de pedidos.
+   */
+  async acquireDelivery(requestId: string, now: Date) {
+    const lease = new Date(now.getTime() + LEASE_MS)
+    const [row] = await this.db
+      .update(helpRequests)
+      .set({ leaseUntil: lease })
+      .where(
+        and(
+          eq(helpRequests.id, requestId),
+          eq(helpRequests.state, 'delivering'),
+          or(isNull(helpRequests.leaseUntil), lt(helpRequests.leaseUntil, now)),
+        ),
+      )
+      .returning()
+    if (row) return { kind: 'acquired' as const, request: toRecord(row), lease }
+    const current = await this.find(requestId)
+    if (!current) throw helpErrors.notFound()
+    if (current.state === 'delivered') return { kind: 'done' as const, request: current }
+    if (current.state === 'delivering') return { kind: 'busy' as const }
+    throw helpErrors.state()
+  }
+
+  /**
+   * Conclui a entrega de quem tem o lease: marca entregue, cria a rota da conversa (se ainda
+   * não houver) e o evento. Lease perdido: se outro já concluiu, devolve o entregue; senão 503.
+   */
+  async finishDelivery(requestId: string, lease: Date, conversationId: string, now: Date) {
     return this.db.transaction(async (tx) => {
-      const [locked] = await tx
-        .select()
-        .from(helpRequests)
-        .where(eq(helpRequests.id, requestId))
-        .for('update')
-      if (!locked) throw helpErrors.notFound()
-      if (locked.state === 'delivered') return toRecord(locked)
-      const route = locked.route as unknown as StoredHelpRoute | null
-      if (locked.state !== 'delivering' || !route) throw helpErrors.state()
-      // O recado é gravado pelo núcleo de recados (outra conexão) com a linha travada aqui:
-      // duas tentativas do mesmo pedido nunca gravam em paralelo.
-      const conversationId = await deliver(toRecord(locked))
       const [row] = await tx
         .update(helpRequests)
         .set({
@@ -222,19 +275,35 @@ export class DrizzleSupportRoutingRepository implements SupportRoutingRepository
           version: sql`${helpRequests.version} + 1`,
           updatedAt: now,
         })
-        .where(eq(helpRequests.id, requestId))
+        .where(
+          and(
+            eq(helpRequests.id, requestId),
+            eq(helpRequests.state, 'delivering'),
+            eq(helpRequests.leaseUntil, lease),
+          ),
+        )
         .returning()
-      if (!row) throw helpErrors.notFound()
+      if (!row) {
+        const [current] = await tx
+          .select()
+          .from(helpRequests)
+          .where(eq(helpRequests.id, requestId))
+          .limit(1)
+        if (current?.state === 'delivered') return toRecord(current)
+        throw helpErrors.unavailable()
+      }
+      const route = row.route as unknown as StoredHelpRoute | null
+      if (!route) throw helpErrors.state()
       const { decision } = route
       await tx
         .insert(helpRoutes)
         .values({
           conversationId,
           subjectKind: 'profile',
-          subjectId: locked.profileId,
-          purpose: locked.purpose,
-          originKind: locked.originKind,
-          origin: locked.origin,
+          subjectId: row.profileId,
+          purpose: row.purpose,
+          originKind: row.originKind,
+          origin: row.origin,
           ownerKind: decision.owner.kind,
           ownerInstitutionId:
             decision.owner.kind === 'institution' ? decision.owner.institutionId : null,
@@ -243,15 +312,15 @@ export class DrizzleSupportRoutingRepository implements SupportRoutingRepository
           reason: decision.reason,
           policyVersion: route.policyVersion,
           affiliationVersion: route.affiliationVersion,
-          firstRequestId: locked.id,
+          firstRequestId: row.id,
           decidedAt: now,
         })
         .onConflictDoNothing()
       await tx
         .insert(helpRouteEvents)
         .values({
-          id: helpEventId(locked.id, 'delivered'),
-          requestId: locked.id,
+          id: helpEventId(row.id, 'delivered'),
+          requestId: row.id,
           conversationId,
           kind: 'delivered',
           reason: decision.reason,
@@ -264,52 +333,40 @@ export class DrizzleSupportRoutingRepository implements SupportRoutingRepository
     })
   }
 
-  async deferDelivery(requestId: string, now: Date) {
-    const [row] = await this.db
-      .select({ attempts: helpRequests.attempts })
-      .from(helpRequests)
-      .where(and(eq(helpRequests.id, requestId), eq(helpRequests.state, 'delivering')))
-      .limit(1)
-    if (!row) return
+  /** Falha ao gravar o recado: devolve o lease (só o próprio) e agenda a próxima tentativa. */
+  async releaseDelivery(requestId: string, lease: Date, now: Date) {
     await this.db
       .update(helpRequests)
       .set({
         attempts: sql`${helpRequests.attempts} + 1`,
-        nextAttemptAt: nextDeliveryAttempt(now, row.attempts + 1),
+        nextAttemptAt: sql`${now.toISOString()}::timestamptz + make_interval(secs => least(21600, 60 * power(2, ${helpRequests.attempts})))`,
         leaseUntil: null,
         updatedAt: now,
       })
-      .where(and(eq(helpRequests.id, requestId), eq(helpRequests.state, 'delivering')))
+      .where(
+        and(
+          eq(helpRequests.id, requestId),
+          eq(helpRequests.state, 'delivering'),
+          eq(helpRequests.leaseUntil, lease),
+        ),
+      )
   }
 
-  async claimStalled(now: Date, limit: number) {
-    return this.db.transaction(async (tx) => {
-      const due = await tx
-        .select({ id: helpRequests.id })
-        .from(helpRequests)
-        .where(
-          and(
-            eq(helpRequests.state, 'delivering'),
-            or(isNull(helpRequests.nextAttemptAt), lte(helpRequests.nextAttemptAt, now)),
-            or(isNull(helpRequests.leaseUntil), lt(helpRequests.leaseUntil, now)),
-          ),
-        )
-        .orderBy(asc(helpRequests.nextAttemptAt))
-        .limit(limit)
-        .for('update', { skipLocked: true })
-      if (due.length === 0) return []
-      const rows = await tx
-        .update(helpRequests)
-        .set({ leaseUntil: new Date(now.getTime() + LEASE_MS) })
-        .where(
-          inArray(
-            helpRequests.id,
-            due.map((row) => row.id),
-          ),
-        )
-        .returning()
-      return rows.map(toRecord)
-    })
+  /** Pedidos em "entregando" com a próxima tentativa vencida e sem entrega em curso. */
+  async listStalled(now: Date, limit: number) {
+    const rows = await this.db
+      .select()
+      .from(helpRequests)
+      .where(
+        and(
+          eq(helpRequests.state, 'delivering'),
+          or(isNull(helpRequests.nextAttemptAt), lte(helpRequests.nextAttemptAt, now)),
+          or(isNull(helpRequests.leaseUntil), lt(helpRequests.leaseUntil, now)),
+        ),
+      )
+      .orderBy(asc(helpRequests.nextAttemptAt))
+      .limit(limit)
+    return rows.map(toRecord)
   }
 
   async listForProfile(profileId: string, limit: number) {

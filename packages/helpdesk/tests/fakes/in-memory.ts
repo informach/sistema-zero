@@ -176,13 +176,15 @@ export class InMemoryTicketRepository implements TicketRepository {
     }
   }
 
-  async stats(now: Date): Promise<TicketStats> {
+  async stats(now: Date, viewer?: TicketViewer): Promise<TicketStats> {
     const w = statsWindows(now)
     const seriesStart = new Date(w.seriesStartIso).getTime()
     const todayStart = new Date(w.todayStartIso).getTime()
     const weekStart = new Date(w.weekStartIso).getTime()
     // O painel nunca conta ruído (espelha o `where triage = 'human'` do SQL).
-    const all = [...this.rows.values()].filter((t) => t.triage === 'human')
+    const all = [...this.rows.values()].filter(
+      (t) => t.triage === 'human' && this.visible(t, viewer),
+    )
     const createdByDay = new Map<string, number>()
     let slaAtRisk = 0
     let slaBreached = 0

@@ -59,14 +59,14 @@ export class HelpRoutingCycleService {
   ) {}
 
   async runCycle() {
-    const stalled = await this.deps.repository.claimStalled(this.deps.clock(), CYCLE_BATCH)
+    const stalled = await this.deps.repository.listStalled(this.deps.clock(), CYCLE_BATCH)
     let delivered = 0
     for (const request of stalled) {
       try {
         await this.deps.requests.deliver(request)
         delivered += 1
       } catch {
-        // `deliver` já reagendou e registrou; a próxima volta tenta de novo.
+        // `deliver` já devolveu o lease e reagendou; outra entrega em curso também cai aqui.
       }
     }
     if (stalled.length > 0)

@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Origem e destino dos recados (P1-14, 02/12/2026)
+
+O diálogo do recado mostra "Origem e destino" (`help-route-panel.tsx`, BFF
+`/api/members/teacher-threads/[id]/roteamento`) e Recados mostra o resumo da fila só com
+contagens (`help-queue-summary.tsx`). O painel de atendimento aceita solicitante sem e-mail
+(relato protegido da criança).
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
 ## Bibliotecas de atividades (P1-10 B4, 02/12/2026)
 
 `/admin/bibliotecas` (Conteúdo, ícone `Library`): a equipe lê (`ReadOnlyNotice`); Admin cria

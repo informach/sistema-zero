@@ -299,6 +299,7 @@ export function TicketDetailClient({ ticketId }: { ticketId: string }) {
               onSent={softReload}
               onStale={softReload}
               onTicketUpdated={handleTicketUpdated}
+              aiAllowed={ticket.protection === 'standard'}
             />
           ) : null}
         </div>

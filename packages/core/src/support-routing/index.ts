@@ -267,12 +267,11 @@ export type HelpRoute = z.infer<typeof HelpRouteSchema>
 export const HELP_BODY_MAX = 8000
 const HelpBodySchema = z
   .string()
-  .max(HELP_BODY_MAX * 2)
   .trim()
-  .refine((value) => {
-    const length = [...value].length
-    return length >= 1 && length <= HELP_BODY_MAX
-  }, `Escreva de 1 a ${HELP_BODY_MAX} caracteres.`)
+  .min(1, 'Escreva a sua dúvida.')
+  // Em unidades UTF-16, como o núcleo de recados confere (`body.length`): o limite do banco
+  // (char_length) fica garantido e um texto aceito aqui nunca trava na entrega.
+  .max(HELP_BODY_MAX, `Escreva até ${HELP_BODY_MAX} caracteres.`)
 
 /**
  * Pedido de ajuda da criança. O objeto é estrito: destino, dono, instituição, perfil ou família no
@@ -393,6 +392,8 @@ export const GuardianConversationSchema = z
     conversation: GuardianConversationSummarySchema,
     messages: z.array(GuardianConversationMessageSchema).readonly(),
     hasMore: z.boolean(),
+    /** Cursor das mensagens anteriores (`before`); nulo no início da conversa. */
+    nextCursor: z.string().min(1).max(200).nullable(),
   })
   .readonly()
 export type GuardianConversation = z.infer<typeof GuardianConversationSchema>

@@ -58,7 +58,9 @@ export function ticketsRoutes(deps: TicketsRoutesDeps) {
         { query: TicketsQuery },
       )
       // ANTES de `/:id` (rota estática vence a paramétrica; o `stats` nunca casa o UUID).
-      .get('/helpdesk/tickets/stats', () => deps.tickets.stats())
+      .get('/helpdesk/tickets/stats', ({ headers }) =>
+        deps.tickets.stats(resolveTicketViewer(headers)),
+      )
       .get('/helpdesk/tickets/:id/runs', ({ params }) => deps.answers.runs.byTicket(params.id), {
         params: IdParams,
       })

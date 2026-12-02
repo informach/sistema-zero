@@ -87,8 +87,8 @@ export class TicketService {
   }
 
   /** Agregados do painel (contagens, resolvidos e série de volume). */
-  async stats(): Promise<TicketStats> {
-    return this.tickets.stats(this.now())
+  async stats(viewer?: TicketViewer): Promise<TicketStats> {
+    return this.tickets.stats(this.now(), viewer)
   }
 
   async byId(id: string): Promise<TicketDetailResponse> {
@@ -262,6 +262,9 @@ export class TicketService {
     input: { accountId: string; reason: 'accused' | 'conflict' },
   ): Promise<{ excluded: true }> {
     if (!viewer.canReadProtected) throw new TicketNotFoundError()
+    // Quem afasta continua no caso: o caso nunca fica sem ninguém da equipe protegida.
+    if (input.accountId.toLowerCase() === viewer.userId.toLowerCase())
+      throw new InvalidTicketStateError('Não é possível afastar a si mesmo do caso')
     const outcome = await this.tickets.addExclusion({
       ticketId: id,
       accountId: input.accountId,

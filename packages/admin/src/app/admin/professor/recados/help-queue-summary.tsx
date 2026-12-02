@@ -20,11 +20,18 @@ function age(oldestAt: string | null, now: string) {
  */
 export function HelpQueueSummary() {
   const [summary, setSummary] = useState<Summary | null>(null)
+  const [failed, setFailed] = useState(false)
   useEffect(() => {
     apiGet<Summary>('/api/members/help-routing/summary')
       .then(setSummary)
-      .catch(() => setSummary(null))
+      .catch(() => setFailed(true))
   }, [])
+  if (failed)
+    return (
+      <p role="status" className="text-sm text-muted-foreground">
+        O resumo da fila da ajuda está indisponível agora.
+      </p>
+    )
   if (!summary) return null
   const items = [
     { label: 'Ajuda aguardando a equipe', bucket: summary.awaitingTeam },

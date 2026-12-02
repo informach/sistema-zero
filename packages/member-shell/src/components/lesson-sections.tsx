@@ -912,7 +912,7 @@ function LessonSectionsContent({
         pending = result.state === 'route_pending'
         if (pending)
           setHelpStatus(
-            'Sua pergunta ficou guardada. Um adulto da sua família vai escolher quem responde. Ela aparece nos seus recados.',
+            'Sua pergunta ficou guardada e ainda não foi enviada para ninguém. Um adulto da sua família consegue ver. Ela aparece nos seus recados.',
           )
       } else {
         const result = await apiSend<{ threadId: string }>(

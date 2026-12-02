@@ -479,6 +479,101 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
     })
 
+    test('só quem tem o lease grava a entrega; um segundo entregador espera', async () => {
+      const kid = child()
+      writerFailure = 'before'
+      expect(await failure(service.request({ ...input(kid), command: generalCommand() }))).toBe(
+        'HELP_ROUTE_UNAVAILABLE',
+      )
+      writerFailure = 'none'
+      const [stalled] = await requestsOf(kid.profileId)
+      if (!stalled) throw new Error('pedido ausente')
+      const at = new Date(now.getTime() + 60 * 60_000)
+      const first = await repository.acquireDelivery(stalled.id, at)
+      if (first.kind !== 'acquired') throw new Error('lease não reservado')
+      expect((await repository.acquireDelivery(stalled.id, at)).kind).toBe('busy')
+      // Lease vencido: outro entregador reserva, e o lease antigo não conclui mais nada.
+      const later = new Date(at.getTime() + 10 * 60_000)
+      expect((await repository.acquireDelivery(stalled.id, later)).kind).toBe('acquired')
+      expect(
+        await failure(repository.finishDelivery(stalled.id, first.lease, randomUUID(), later)),
+      ).toBe('HELP_ROUTE_UNAVAILABLE')
+      const [still] = await requestsOf(kid.profileId)
+      expect(still).toMatchObject({ state: 'delivering', conversationId: null })
+      expect(await threadsOf(kid.profileId)).toHaveLength(0)
+      await repository.cancel(
+        stalled.id,
+        still?.version ?? 0,
+        { kind: 'learner', id: kid.profileId },
+        new Date(later.getTime() + 10 * 60_000),
+      )
+    })
+
+    test('rajada de pedidos com o pool pequeno não trava (entrega sem segurar conexão)', async () => {
+      // O pool desta bateria tem 5 conexões. Com a trava longa, cada entrega segurava uma e
+      // esperava outra para gravar o recado: 8 ao mesmo tempo travavam até o timeout do banco.
+      const kids = Array.from({ length: 8 }, () => child())
+      const started = Date.now()
+      const results = await Promise.all(
+        kids.map((kid) => service.request({ ...input(kid), command: generalCommand() })),
+      )
+      expect(results.every((result) => result.state === 'delivered')).toBe(true)
+      expect(Date.now() - started).toBeLessThan(10_000)
+      for (const kid of kids) expect(await messagesOf(kid.profileId)).toHaveLength(1)
+    }, 20_000)
+
+    test('pedido parado em entregando pode ser cancelado pela criança e pelo responsável', async () => {
+      const kid = child()
+      const parent = { userId: randomUUID(), sessionId: randomUUID() }
+      guardians.set(parent.userId, new Set([kid.profileId]))
+      writerFailure = 'before'
+      expect(await failure(service.request({ ...input(kid), command: generalCommand() }))).toBe(
+        'HELP_ROUTE_UNAVAILABLE',
+      )
+      const [stalled] = await requestsOf(kid.profileId)
+      if (!stalled) throw new Error('pedido ausente')
+      const listed = await guardian.requests(parent, kid.profileId)
+      expect(listed.requests).toEqual([
+        expect.objectContaining({ id: stalled.id, state: 'delivering' }),
+      ])
+      const canceled = await guardian.cancel(parent, kid.profileId, stalled.id, {
+        expectedVersion: stalled.version,
+      })
+      expect(canceled).toMatchObject({ state: 'canceled', body: null })
+      writerFailure = 'none'
+      now = new Date(now.getTime() + 60 * 60_000)
+      await cycle.runCycle()
+      expect(await threadsOf(kid.profileId)).toHaveLength(0)
+      // Entrega ainda não tentada (sem falha) não é cancelável: está em curso.
+      const fresh = child()
+      writerFailure = 'before'
+      await failure(service.request({ ...input(fresh), command: generalCommand() }))
+      writerFailure = 'none'
+      const [again] = await requestsOf(fresh.profileId)
+      await database.connection.db
+        .update(helpRequests)
+        .set({ attempts: 0 })
+        .where(eq(helpRequests.id, again?.id ?? randomUUID()))
+      expect(
+        await failure(
+          service.cancel({
+            ...input(fresh),
+            requestId: again?.id ?? randomUUID(),
+            command: { expectedVersion: again?.version ?? 1 },
+          }),
+        ),
+      ).toBe('HELP_INVALID_STATE')
+    })
+
+    test('lista de vínculos cheia no token e nenhum ativo: indisponível, não Sistema Zero', async () => {
+      const claims = Array.from({ length: 10 }, () => randomUUID())
+      const kid = child(claims)
+      expect(await failure(service.request({ ...input(kid), command: generalCommand() }))).toBe(
+        'HELP_ROUTE_UNAVAILABLE',
+      )
+      expect(await requestsOf(kid.profileId)).toHaveLength(0)
+    })
+
     test('nova tentativa respeita a versão; sem vínculo, o pedido guardado é entregue', async () => {
       const kid = child([SCHOOL])
       activeLinks.add(`${kid.profileId}:${SCHOOL}`)
@@ -497,6 +592,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             requestId: pending.requestId,
             command: { expectedVersion: 1 },
           }),
+        ),
+      ).toBe('HELP_VERSION_CONFLICT')
+      // Duas abas leram a versão 1 antes da gravação: a escrita confere a versão de novo.
+      expect(
+        await failure(
+          repository.keepPending(
+            pending.requestId,
+            1,
+            'principal_required',
+            { kind: 'learner', id: kid.profileId },
+            now,
+          ),
         ),
       ).toBe('HELP_VERSION_CONFLICT')
       activeLinks.clear()
@@ -554,6 +661,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         undefined,
       )
       expect(opened.messages).toHaveLength(1)
+      expect(opened.nextCursor).toBeNull()
       expect(opened.messages[0]?.body).toContain(BODY_MARKER)
       // Ler como responsável não marca como lido pela criança.
       const [thread] = await threadsOf(kid.profileId)
@@ -581,6 +689,22 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         'PARENT_AUTHORITY_UNAVAILABLE',
       )
       guardianDown = false
+
+      // Pedido guardado de outra criança pelo perfil autorizado: 404, e o pedido segue intacto.
+      const cousin = child([SCHOOL])
+      activeLinks.add(`${cousin.profileId}:${SCHOOL}`)
+      const cousinPending = await service.request({ ...input(cousin), command: generalCommand() })
+      if (cousinPending.state !== 'route_pending') throw new Error('não ficou pendente')
+      expect(
+        await failure(
+          guardian.cancel(parent, kid.profileId, cousinPending.requestId, { expectedVersion: 1 }),
+        ),
+      ).toBe('HELP_NOT_FOUND')
+      const [untouched] = await database.connection.db
+        .select()
+        .from(helpRequests)
+        .where(eq(helpRequests.id, cousinPending.requestId))
+      expect(untouched?.state).toBe('route_pending')
 
       // Responsável cancela o pedido guardado; a criança não o reenvia depois.
       const canceled = await guardian.cancel(parent, kid.profileId, pending.requestId, {

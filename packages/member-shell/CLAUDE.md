@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Ajuda roteada e canal do atendimento (P1-14, 02/12/2026)
+
+`LessonPlayerContextValue.helpRouting`: o "Preciso de ajuda" da aula vai a
+`/api/members/help-requests` com a origem `lesson_section` (estado "guardado" quando o servidor
+segura o pedido). Sem a flag, o caminho antigo `section-help` segue idêntico. O
+`CustomerHelpdeskPortal` tem a escolha do canal (`purpose`) e o BFF do atendimento a repassa.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
 ## action-check com operationId (02/12/2026, P1-02 etapa 2 E0)
 
 O BFF 'action-check' aceita só {revision, operationId} (estrito). SectionPlatformAction

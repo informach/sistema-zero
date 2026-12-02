@@ -360,6 +360,38 @@ describe('learning activities and sections', () => {
     ).toBe(400)
     expect(ctx.teacherThreadsRepo.messages).toHaveLength(1)
   })
+  test('P1-14: a criança não usa o caminho antigo da ajuda da aula (o servidor decide o destino)', async () => {
+    const ctx = setup()
+    const section = defaultLessonSection(
+      randomUUID(),
+      'Minha dúvida',
+      ctx.courses.blocks.filter((b) => b.lessonId === ctx.lessonId).map((b) => b.id),
+    )
+    ctx.learningRepository.structures.set(ctx.lessonId, {
+      revision: randomUUID(),
+      sections: [section],
+    })
+    // Com acesso ao curso, a única barreira é a sessão de estudo (sem ela, o recado seria gravado).
+    const profileId = randomUUID()
+    grantLifetime(ctx.entitlements, { userId: profileId, courseRef: ctx.slug })
+    const response = await ctx.app.handle(
+      new Request(`http://localhost/members/lessons/${ctx.lessonId}/section-help`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-auth-user-status': 'active',
+          'x-auth-kids-context': 'student',
+          'x-auth-kids-session-id': randomUUID(),
+          'x-auth-user-id': profileId,
+          'x-auth-account-id': USER,
+        },
+        body: JSON.stringify({ requestId: randomUUID(), sectionId: section.id, body: 'Socorro' }),
+      }),
+    )
+    expect(response.status).toBe(403)
+    expect(JSON.stringify(await response.json())).toContain('Preciso de ajuda')
+    expect(ctx.teacherThreadsRepo.messages).toHaveLength(0)
+  })
   for (const kind of ['studio', 'pinta'] as const) {
     test(`${kind} experiment authoring survives the HTTP schema and never requires submission`, async () => {
       const ctx = setup({ pintaLessonModelSource: models.source })
