@@ -104,7 +104,9 @@ export class ScholarshipCycleService {
           nome: name,
           programa: item.programName,
           fim: saoPauloDate(item.periodEndsAt),
-          renovavel: item.renewable ? 'sim' : 'nao',
+          renovacao: item.renewable
+            ? 'A equipe ainda pode renovar a bolsa antes do fim.'
+            : 'Esta bolsa não prevê renovação.',
           link: `${(this.deps.kidsUrl ?? '').replace(/\/$/, '')}/pais/conta`,
         },
         idempotencyKey: `scholarship:${item.id}`,

@@ -14,6 +14,7 @@ import { WeeklyReportToggle } from '../_components/weekly-report-toggle'
 import { AccountData, type AccountDataView } from './_components/account-data'
 import { type ChildAccess, ChildrenAccess } from './_components/children-access'
 import { CodeButton } from './_components/code-dialog'
+import { FamilyScholarships } from './_components/family-scholarships'
 import { IfSomethingChanges } from './_components/if-something-changes'
 import { PayingToday } from './_components/paying-today'
 
@@ -61,6 +62,9 @@ export function AccountClient({
         <div className="flex min-w-0 flex-col gap-6">
           <PayingToday view={plans} maxProfiles={maxProfiles} childNames={childNames} />
           <ChildrenAccess view={plans} items={kids} maxProfiles={profileLimit} />
+          <FamilyScholarships
+            names={new Map((kids ?? []).map((child) => [child.id, child.name]))}
+          />
           {/* "Minhas compras" é o nome que os Termos de Uso e as páginas de venda dão ao lugar do
               cancelamento: o título precisa continuar existindo nesta página. */}
           <ParentSection title="Minhas compras" id="parents-my-purchases" className="min-w-0">
