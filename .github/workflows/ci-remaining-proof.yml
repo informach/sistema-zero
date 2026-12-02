@@ -1,0 +1,466 @@
+name: CI — prova antecipada do restante de Studio e PostgreSQL
+on:
+  push:
+    branches: [ops/ci-remaining-proof-20261202]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  remaining-proof:
+    name: Studio e PostgreSQL restantes (qualificação isolada)
+    # CI 41497950279 atingiu 60 min no typecheck global, após as provas passarem.
+    # Dê margem ao monorepo sem ampliar os deadlines individuais ou do produto.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      marketing-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review
+        ports:
+          - 15439:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d marketing_review"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      engagement-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review
+        ports:
+          - 15465:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d marketing_review"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      fiscal-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 96f5fc5d331c565892c08e39ff2ff070d85d78b0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Mesma minor do dev local — lockfile e comportamento de teste estáveis.
+          bun-version: '1.3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - name: Verificar tipos do promotor operacional Python
+        run: bun run --cwd packages/studio-runtime typecheck:promoter
+
+      - name: Conferir declarações portáteis da conversão Pro
+        run: bun run --cwd packages/studio check:pro-runtime-declarations
+
+      - name: Verificar barreira de manutenção
+        run: bun test scripts/release scripts/ci ./scripts/molda-cenarios-arte.test.ts
+
+      - name: Auditar dependências da imagem do Studio Pro
+        working-directory: packages/studio-runtime
+        run: bun run audit:image
+
+      - name: Construir imagem do Studio Pro
+        working-directory: packages/studio-runtime
+        run: bun run build:image
+
+      - name: Verificar imagem e objetivos dos kits no sandbox sem rede
+        working-directory: packages/studio-runtime
+        run: |
+          bun tests/image-smoke.ts
+          bun tests/validation-smoke.ts
+          bun tests/templates-smoke.ts
+
+      - name: Compilar o cenário regional Pro sem rede e preservar seu PNG
+        env:
+          STUDIO_REGIONAL_TEST_IMAGE: sistemazero-studio-runtime:verify
+        run: bun --no-env-file test ./packages/member-shell/tests/studio-regional-build.test.ts
+
+      - name: Lint (biome ci)
+        run: bun run ci
+
+      # Studio's isolated unit runner intentionally discovers only src/. These QA
+      # helpers live beside Playwright specs and local CLIs, so select them explicitly.
+      - name: Validate local Python qualification contracts
+        run: |
+          bun --no-env-file test ./scripts/local-studio-stack/isolation.test.ts ./scripts/local-studio-stack/python-input.test.ts ./experiments/studio-python-runtime/qualification/space_arena.test.ts
+          python3 -B -m unittest discover -s experiments/studio-python-runtime/qualification -p input_presentation_test.py
+
+      - name: Validate Python performance and reproduction instruments
+        working-directory: packages/studio
+        run: bun --no-env-file test ./scripts/python/reproduction.test.ts ./scripts/python/approved-eval.test.ts ./e2e-runtime/performanceAcceptance.test.ts ./e2e-runtime/gamePerformance.test.ts ./e2e-python-editor/f1AcceptanceReporter.test.ts
+
+      - name: Verificar cancelamento Python por RPC no runtime real
+        working-directory: packages/studio-language-service
+        run: bun run verify:rpc
+        timeout-minutes: 2
+
+      - name: Preparar e verificar biblioteca padrão Python hermética
+        env:
+          STUDIO_PYTHON_BUILD_TEST_VENDOR_DIRECTORY: .cache/studio-python-runtime/vendor
+        run: |
+          bun packages/studio/scripts/build-python-runtime.ts
+          bun test ./packages/studio/scripts/python/prepare-stdlib.test.ts
+          bun test ./packages/studio/scripts/python/provided-modules.test.ts
+
+      - name: Provar objetivos Python com programas reais no sandbox sem rede
+        timeout-minutes: 8
+        env:
+          STUDIO_PYTHON_TEST_CACHE: ${{ github.workspace }}/.cache/studio-python-runtime
+        run: |
+          bun packages/studio-runtime/tests/python-mission-smoke.ts
+          bun packages/studio-runtime/tests/python-playtest-smoke.ts --docker --health
+
+      - name: Provar objetivos Jogo 3D e three.js no sandbox sem rede
+        timeout-minutes: 5
+        env:
+          STUDIO_PYTHON_TEST_CACHE: ${{ github.workspace }}/.cache/studio-python-runtime
+        run: bun packages/studio-runtime/tests/three-objectives-smoke.ts
+
+      - name: Preservar evidências dos objetivos Python e 3D
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-project-mission-evidence
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            .cache/studio-python-runtime/playtest-docker/**/native-output.json
+            .cache/studio-python-runtime/playtest-docker/**/python-playtest-result.json
+            .cache/studio-python-runtime/playtest-docker/**/cleanup.json
+            .cache/studio-python-runtime/mission-docker/**/process.json
+            .cache/studio-python-runtime/mission-docker/**/judge.json
+            .cache/studio-python-runtime/mission-docker/**/cleanup.json
+            .cache/studio-python-runtime/mission-docker/**/python-mission-options.json
+            .cache/studio-python-runtime/mission-docker/**/python-mission-result.json
+            .cache/studio-python-runtime/three-objectives/**/summary.json
+            .cache/studio-python-runtime/three-objectives/**/cleanup.json
+            .cache/studio-python-runtime/three-objectives/**/scene.jpg
+
+      - name: Preparar testes de mídia das oficinas
+        working-directory: packages/live-recorder
+        run: |
+          sudo apt-get update
+          # Speech models and GPU driver recommendations are not used by these tests.
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          bunx playwright install --with-deps chromium
+          # Ubuntu 24 restringe user namespaces de binários fora dos perfis do sistema.
+          # Autorizar somente o Chromium instalado pelo Playwright mantém seu sandbox ativo.
+          sudo tee /etc/apparmor.d/sistemazero-playwright >/dev/null <<EOF
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile sistemazero-playwright "$HOME/.cache/ms-playwright/**/chrome" flags=(unconfined) {
+            userns,
+          }
+          profile sistemazero-playwright-headless "$HOME/.cache/ms-playwright/**/chrome-headless-shell" flags=(unconfined) {
+            userns,
+          }
+          EOF
+          sudo apparmor_parser -r /etc/apparmor.d/sistemazero-playwright
+
+      - name: Verificar transporte do runtime do gravador
+        working-directory: packages/live-recorder
+        run: |
+          # O gravador precisa do handshake Playwright corrigido no Bun 1.4.
+          # O restante do monorepo conserva seu runtime de testes atual.
+          npm install --prefix "$RUNNER_TEMP/live-recorder-runtime" --no-audit --no-fund bun@1.4.3
+          LIVE_RECORDER_BUN="$RUNNER_TEMP/live-recorder-runtime/node_modules/.bin/bun" bun run test:transport
+
+      # O Bun 1.3.11 ainda pode encerrar a VM durante o descarte de workers reais
+      # (oven-sh/bun#33936). A suíte completa usa o runtime corrigido, como o gravador;
+      # o restante do pipeline mantém seu runtime e a geração de artefatos atual.
+      - name: Testes do Molda no runtime corrigido de workers
+        working-directory: packages/molda
+        run: |
+          npm install --prefix "$RUNNER_TEMP/molda-runtime" --no-audit --no-fund bun@1.4.4
+          export PATH="$RUNNER_TEMP/molda-runtime/node_modules/.bin:$PATH"
+          bun --version
+          bun run test
+
+      # Pacotes puros e rápidos: documento, comandos e migração dos cenários 3D, a
+      # oficina e o cliente dos agentes. Nenhum outro job os executava.
+      - name: Cenários 3D (núcleo, motor, oficina e agente)
+        run: |
+          bun run --cwd packages/molda-cenarios conferir:runtime
+          bun run --cwd packages/studio check:scene3d-runtime
+          bun test --cwd packages/molda-cenarios-core
+          bun test --cwd packages/molda-cenarios-motor
+          bun test --cwd packages/molda-cenarios
+          bun test --cwd packages/molda-cenarios-agente
+
+      - name: Preparar navegadores das provas de persistência do Studio
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+
+      - name: Instalar o compilador confiável para as provas fora da imagem
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+
+      - name: Preparar o Chromium exato do executor Pro fora da imagem
+        # Os exports usam o playwright-core fixado no runtime, que tem revisão
+        # própria de Chromium; o browser do Studio/gravador não o substitui.
+        run: node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
+
+      # Credenciais e posse de portas do runtime são homologadas no Windows; o
+      # FFmpeg empacotado do desktop também precisa de uma plataforma suportada.
+      # Web/services already passed on identical runtime; the official CI repeats them.
+
+      # As provas das áreas do Python com o CPython de verdade (`areas.differential` e
+      # `areas.transaction`) usam o analisador do Estúdio, que chama `ast.parse(..., optimize=0)`
+      # (Python 3.13, o do Pyodide). Sem o 3.13 elas pulam; aqui elas rodam (22/11/2026).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Testes do Studio com CPU disponível para os projetos grandes
+        run: bun run --filter '@sistemazero/studio' test
+        env:
+          # WebKit roda com as mesmas asserções no job obrigatório studio-storage-macos.
+          # WORKAROUND do port Linux: perde o journal no reload com CAS grande em voo;
+          # macOS e Windows passaram o mesmo cenário (run 38838008325 / prova local).
+          # macOS é a referência recomendada para Safari: playwright.dev/docs/browsers#webkit.
+          STUDIO_STORAGE_BROWSER: chromium
+
+      - name: Verificar IR gerada dos exemplos e receitas de jogos
+        working-directory: packages/studio
+        run: |
+          bun run check:game-3d-examples
+          bun run check:world-3d-examples
+          bun run check:game-2d-recipes
+          bun run check:game-2d-advanced-recipes
+
+      - name: Verificar fontes, regras e exports dos kits de jogos
+        working-directory: packages/studio
+        run: |
+          bun run check:pro-kits
+          bun run check:pro-typescript-libs
+          bun run check:python-text-sources
+          bun run check:python-visual-examples
+          bun run check:pgzero-games
+          bun run check:raylib-games
+          bun run check:pygame-games
+          (cd ../pinta && bun run check:pygame-gallery && bun run test:scripts)
+          # O trecho da cena no pinta.py é gerado do pacote portátil do Pinta.
+          bun scripts/gen-pinta-scene-python.ts --check
+          # Homologação dos cenários sem navegador: gera em pasta temporária e confere Tiled
+          # (ida e volta pelo importador), o hash do Phaser e o py_compile do projeto Pygame.
+          # Os dois códigos gerados dos cenários regionais também são conferidos: o adaptador
+          # regional do Phaser e o runtime regional composto nos jogos 2D do Estúdio.
+          (cd ../pinta && bun run check:phaser && bun run check:region-phaser && bun run check:homologacao)
+          bun run check:pinta-region-runtime
+          bun --no-env-file test ./scripts/python/reference-game-audio.test.ts ./scripts/python/generate-visual-example-block-metadata.test.ts ./scripts/python/pgzero-art-png.test.ts
+          bun run test:canvas-survival
+          bun run test:grid-games
+          bun run verify:canvas-export
+          bun run verify:grid-export
+
+      # ⚠️ Este portão nunca rodou no CI: ele só era encadeado pelo `test:coverage` do
+      # pacote, e o passo global chama `test`. Ele reprova quando um módulo declarado
+      # crítico sai do grafo de import dos testes — o `bun test` verde não percebe isso.
+      - name: Alcance dos testes do Community Kids
+        working-directory: packages/community-kids
+        run: bun run test:reachability
+
+      # Valida os 42 manifestos comuns, versionados junto dos roteiros em
+      # docs/aulas-interativas/<posto>/<curso>.
+      - name: Manifestos das aulas interativas
+        run: |
+          bun docs/aulas-interativas-tecnico/qa/validar-manifestos.ts
+
+
+      - name: Falas ElevenLabs atualizadas
+        run: bun docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts --check
+
+      - name: Roteiros das aulas interativas
+        run: python3 docs/aulas-interativas-tecnico/validar-roteiros.py
+
+      # O `bun run --filter '*' test` só cobre packages/*: os testes dos cinco cursos e os guardas
+      # do vocabulário comum (docs/aulas-interativas-tecnico/qa) nunca rodavam aqui (06/10/2026).
+      # Não precisam de banco nem de navegador: leem os manifestos e montam os projetos com o
+      # Blockly do Studio sobre o happy-dom.
+      - name: Testes dos cursos e guardas de vocabulário
+        run: bun test docs/aulas-interativas-tecnico/qa
+
+      - name: Tutoriais do Como Fazer
+        run: bun docs/como-fazer/validar.ts
+
+      - name: Testes DB fiscal (Postgres real)
+        run: cd packages/fiscal && bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+
+      # O passo geral não fornece TEST_DATABASE_URL: sem estas etapas, as provas
+      # financeiras de transação, concorrência e migrações seriam puladas.
+      - name: Criar bancos descartáveis de Payments e Messaging
+        run: |
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE payments_financial_ci"
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE messaging_recovery_ci_test"
+
+      - name: Testes DB payments (Postgres real)
+        working-directory: packages/payments
+        run: bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/payments_financial_ci
+
+      - name: Testes DB messaging (Postgres real)
+        working-directory: packages/messaging
+        run: bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/messaging_recovery_ci_test
+
+      # ⚠️ A pasta INTEIRA, como no fiscal acima. Até 15/08 esta linha apontava para UM
+      # arquivo, então os outros 10 — justamente os documentados como "o único teste que
+      # alcança este SQL", porque o fake in-memory o reimplementa em JS — nunca rodaram no
+      # CI: eles PULAM sozinhos sem Postgres (`describe.skipIf`) e o passo verde do
+      # `bun test` geral parecia cobri-los.
+      - name: Criar banco descartável para upgrade das aulas
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE sz_aulas_qa_ci"
+
+      - name: Criar banco descartável para ledger e revisões do Studio
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE studio_pro_review"
+
+      - name: Criar banco descartável para entregas e builder Python
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE sz_gallery_qa_ci"
+
+      - name: Criar banco descartável para a migração de linguagem do Zappy
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE studio_test_zappy_135"
+
+      - name: Entregas e autorizações Python com PostgreSQL real
+        working-directory: packages/members
+        run: |
+          # A primeira prova aplica o histórico real antes das provas do builder.
+          bun test ./tests/db/gallery-copy.repository.test.ts
+          bun test ./tests/db/python-builder-authorization.test.ts
+          bun test ./tests/integration/python-builder-ack.test.ts
+        env:
+          GALLERY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_gallery_qa_ci
+          STUDIO_BUILDER_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_gallery_qa_ci
+
+      - name: Testes DB members (Postgres real)
+        run: cd packages/members && bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
+          LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci
+          PARENTS_LEARNERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_parents_members_ci
+          STUDIO_REVIEW_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_pro_review
+          STUDIO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_ci
+          ZAPPY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_zappy_135
+          KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
+          ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
+          KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
+          CREATOR_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_ci
+          CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
+          MASTERY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_ci
+          MASTERY_CONCURRENCY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_concurrency_ci
+          MASTERY_RETENTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_retention_ci
+          # Pinta causal, paletas e Estúdio selado: cada arquivo cria e migra o próprio banco
+          # `kids_journey_*` e, neste passo, FALHA se a variável sumir (nunca pula calado).
+          PINTA_CAUSAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_ci
+          PINTA_CAUSAL_HTTP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_http_ci
+          PINTA_CAUSAL_ADOPTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_adoption_ci
+          PINTA_PALETTE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_palette_ci
+          PINTA_RECOVERY_HELP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_recovery_help_ci
+          STUDIO_SEALED_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_studio_sealed_ci
+          COURSE_REMINDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_course_reminders_ci
+          # Molda Cenários: o teste cria o banco `cenarios_*` se ele ainda não existe.
+          CENARIOS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/cenarios_ci
+
+      - name: Pensa integrado com API e PostgreSQL reais
+        working-directory: packages/pensa
+        run: |
+          bun run typecheck:e2e
+          bun run e2e:native
+        env:
+          PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
+
+      - name: Testes DB referrals (Postgres real)
+        run: cd packages/referrals && bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+
+      - name: Migração do preço anual (Postgres isolado)
+        working-directory: packages/catalog
+        run: bun test tests/application/annual-price-migration.db.test.ts
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+
+      - name: Separação comercial Kids e Adultos (Postgres isolado)
+        run: |
+          PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE catalog_audience_test"
+          PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE payments_audience_test"
+          bun test --cwd packages/catalog tests/application/catalog-audience.db.test.ts
+          bun test --cwd packages/payments tests/db/business-audience.test.ts
+        env:
+          CATALOG_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/catalog_audience_test
+          BUSINESS_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/payments_audience_test
+
+      - name: Criar banco descartável do Helpdesk
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE helpdesk_test"
+
+      - name: Testes DB helpdesk (Postgres real)
+        working-directory: packages/helpdesk
+        run: |
+          bun run db:migrate
+          bun test tests/integration/drizzle-*.test.ts
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
+          HELPDESK_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
+
+      - name: Testes DB marketing (Postgres real)
+        run: |
+          cd packages/marketing
+          bun run db:migrate
+          bun test tests/*.postgres.test.ts
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review
+          MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review
+          ENGAGEMENT_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15465/marketing_review
+
+      - name: Criar banco isolado das sessões de autenticação
+        run: PGPASSWORD=postgres psql -h 127.0.0.1 -p 15439 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE marketing_review_tests"
+
+      - name: Testes DB auth, sessões desktop e navegador (Postgres real)
+        working-directory: packages/auth
+        run: |
+          bun run db:migrate
+          bun test tests/db
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          # Fresh database is created by the guarded harness to exercise pre-existing profiles before 0023.
+          PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
+
+      - name: Evidências do Pensa integrado
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pensa-native-failure
+          path: packages/pensa/.cache/playwright-native-results
+          if-no-files-found: ignore
+
+  # O jogo tem uma prova própria: um problema no executor Pro não pode impedir que
+  # suas revisões, migrations, contratos e cliente sejam exercitados neste mesmo commit.
