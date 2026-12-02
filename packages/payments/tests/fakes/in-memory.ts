@@ -24,6 +24,7 @@ import type {
   ProviderNotificationEntry,
   ProviderSubscription,
   ProviderSubscriptionCharge,
+  ProviderSubscriptionConfiguration,
   ProviderSubscriptionStatus,
   RefundObservation,
   RefundPixInput,
@@ -486,7 +487,9 @@ export class FakePixGateway implements PaymentGateway {
   async createPlan(input: CreatePlanInput): Promise<CreatePlanOutput> {
     this.planCreatedCount++
     // plan_id determinístico por (intervalo, repetições) → o registro reusa entre assinaturas.
-    return { planId: `plan-${input.intervalMonths}-${input.repeats ?? 'inf'}` }
+    const planId = `plan-${input.intervalMonths}-${input.repeats ?? 'inf'}`
+    this.planIntervals.set(planId, input.intervalMonths)
+    return { planId }
   }
 
   async createCardSubscription(
@@ -494,6 +497,8 @@ export class FakePixGateway implements PaymentGateway {
   ): Promise<CreateCardSubscriptionOutput> {
     if (this.failSubscriptionCreate) throw new Error('falha simulada na criação da assinatura')
     this.subscriptionCreatedCount++
+    this.subscriptionPlanIds.set(`sub-${input.subscriptionId.slice(0, 8)}`, input.planId)
+    this.recurringAmounts.set(`sub-${input.subscriptionId.slice(0, 8)}`, input.amount.amountInCents)
     const firstChargeId = this.firstChargeStatus
       ? (this.firstChargeId ?? `subcharge-${input.subscriptionId.slice(0, 8)}`)
       : undefined
@@ -508,7 +513,20 @@ export class FakePixGateway implements PaymentGateway {
   }
 
   async getSubscription(providerSubscriptionId: string): Promise<ProviderSubscription> {
+    const planId = this.subscriptionPlanIds.get(providerSubscriptionId)
+    const interval = planId ? this.planIntervals.get(planId) : undefined
     return {
+      configurationSource:
+        this.subscriptionConfigurations.get(providerSubscriptionId) ??
+        (planId && interval
+          ? {
+              providerSubscriptionId,
+              providerPlanId: planId,
+              intervalMonths: interval,
+              status: this.subscriptionStatus,
+              amountInCents: this.recurringAmounts.get(providerSubscriptionId),
+            }
+          : undefined),
       billingSource: this.subscriptionBillingSources.get(providerSubscriptionId),
       amountInCents: this.recurringAmounts.get(providerSubscriptionId),
       providerSubscriptionId,
@@ -522,6 +540,9 @@ export class FakePixGateway implements PaymentGateway {
   /** Explicit factual fixture only. Tolerant history never guesses first identity/calendar. */
   readonly subscriptionBillingSources = new Map<string, SubscriptionBillingSource>()
   readonly recurringAmounts = new Map<string, bigint>()
+  readonly planIntervals = new Map<string, number>()
+  readonly subscriptionPlanIds = new Map<string, string>()
+  readonly subscriptionConfigurations = new Map<string, ProviderSubscriptionConfiguration>()
   preparationCount = 0
   activationCount = 0
   failUpdateSubscriptionAmount = false
@@ -530,6 +551,7 @@ export class FakePixGateway implements PaymentGateway {
   ) {
     this.preparationCount++
     const providerSubscriptionId = `sub-${input.subscriptionId.slice(0, 8)}`
+    this.subscriptionPlanIds.set(providerSubscriptionId, input.planId)
     const firstChargeId = `subcharge-${input.subscriptionId.slice(0, 8)}`
     this.amountByCardChargeId.set(firstChargeId, input.amount.amountInCents)
     this.recurringAmounts.set(providerSubscriptionId, input.amount.amountInCents)

@@ -1,5 +1,10 @@
 # Implementação da fase 1
 
+02/12:052 unidade1 revisada no código: preservação de cobrança recuperável e
+configuração com prova explícita.524/1616 +SQL219/941 +probe3/65 verdes. Retry
+consentido inicial/unidade2 pendente, gates/rollout sem aceite.336 sete SQL
+verdes; RowList do probe corrigido neste delta. P1-05 em andamento, P1-02 externa.
+
 02/12:045004 tem produtor/retomada/probe corrigidos no código,1010/3952 locais
 verdes; nova qualificação remota e rollout ainda requeridos. P1-05 continua
 em andamento: próximo ajuste root reviews052/001 (setup cancela recusa/24h),

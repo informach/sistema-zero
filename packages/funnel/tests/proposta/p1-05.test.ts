@@ -453,7 +453,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       await webhook(event)
       await webhook(event)
     }
-    expect(await sourcesOf(stages.familyId)).toEqual([
+    expect((await sourcesOf(stages.familyId)).map((row) => ({ ...row }))).toEqual([
       { id: source.id, version: 2, state: 'confirmed' },
     ])
     const renewed = (await activeGrants(source.id)).filter(

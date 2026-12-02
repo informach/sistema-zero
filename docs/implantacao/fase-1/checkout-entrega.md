@@ -8,6 +8,25 @@ descreve o pedido, o financiamento e a recuperação, no Funnel. A entrega no Me
 **Nada aqui libera venda:** `FAMILY_COMMERCE_ENABLED` continua `false`, o Catalog recusa cotação
 nova e as portas da família (P1-02) recusam o pedido. Nenhuma cobrança real foi feita.
 
+### Primeira cobrança promocional recuperável
+
+Recusa do cartão, HTTP400/422 de ativação, resposta perdida e prazo de24h não
+autorizam cancelar a assinatura preparada. Preservar os IDs da assinatura e da
+cobrança; não repetir ativação. O recebimento é conciliado mesmo quando a consulta
+da configuração está indisponível. Para confirmar o preço das renovações, exigir
+fonte explícita com mesmo ID/plano/intervalo/status e valor positivo; campo ausente
+permanece pendente. PUT absoluto seguido de GET confirma inclusive resposta perdida.
+`renewalPriceConfirmed` exige configuração correta e primeiro pagamento PAID.
+
+Erro persistente de preço mantém trabalho durável e alerta operacional; acompanhar
+antes da próxima cobrança, sem inventar cancelamento CONSUMER. Pedido explícito
+preserva autor/origem e fica com o executor central. Antes do corte, inventariar
+pedidos legados `system:first-charge-*` já persistidos: a correção não reclassifica
+histórico nem impede que um executor antigo execute tais pedidos. Venda permanece
+desligada até qualificação. A regularização explícita da primeira cobrança ainda
+é unidade2 do plano `2026-12-02-primeira-cobranca-recuperavel-p1-05.md`; esta mudança
+de preparação isolada não declara todo o fluxo recuperável aceito.
+
 ## Fluxo
 
 1. **Cotação reservada.** O Funnel reserva no Catalog (P1-04) a cotação para o pedido. Preço,

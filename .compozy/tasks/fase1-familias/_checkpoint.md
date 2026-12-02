@@ -1,5 +1,13 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 —052 unidade1 fonte revisada, sem aceite do fluxo completo.**
+Preserva primeira assinatura/cobrança recusada ou incerta, não cancela por24h;
+configuração explícita+GET pósPUT protege preço. Regressão524/1616, SQL219/941
+e probe3/65 verdes, revisão independente limpa; sem DDL/efeitos reais. Unidade2
+retry consentido da primeira com desconto ainda pendente.336 passou sete SQL;
+tipos do probe requerem correção RowList incluída neste delta. Novos gates e
+rollout/aceite integrados pendentes. P1-09 em conferência, P1-02 externa.
+
 **02/12 — qualificação da prova de fila isolada, sem ajuste de produto.**
 fe7/SQL46880606586 selecionou uma linha de outra suíte no banco compartilhado;
 root isolou a bateria em GUID próprio e SQL6/36 passou. Fila global continua

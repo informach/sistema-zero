@@ -1550,6 +1550,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_recoverable_first_charge_setup_unit1",
+          "plan": "docs/superpowers/plans/2026-12-02-primeira-cobranca-recuperavel-p1-05.md",
+          "review": ".compozy/tasks/fase1-familias/reviews-052/issue_001.md",
+          "applicationUnitHttp": { "passed": 524, "failed": 0, "assertions": 1616 },
+          "paymentsSql": { "passed": 219, "failed": 0, "assertions": 941 },
+          "threeServiceProbe": { "passed": 3, "failed": 0, "assertions": 65 },
+          "scope": "Unit1 source preserves failed/unknown first charge, explicit configuration and ACK-lost PUT observation; independent review clean. No DDL, provider money calls or rollout. Unit2 consented discounted first-charge retry, new SHA gates, historical cancellation preflight and integrated P1-02/P1-03 acceptance remain pending. 336692137 SQL46883296102 all seven green; financial types RowList assertion corrected in Funnel fixture, not bypassed."
+        },
+        {
           "kind": "external_front_partial_publication",
           "commits": ["a6f165c4f", "fff917c90"],
           "integrationCommit": "1828706d63fbe9deff095ff5de73bcbca43af829",

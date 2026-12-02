@@ -23,3 +23,10 @@ Provar RED→GREEN: primeira FAILED após24h mantém mesma identidade e retomada
 PENDING/UNKNOWN após24h não são canceladas pelo tempo; captura posterior grava
 dinheiro/período uma vez; falha comprovada de preço e cancelamento explícito
 conservam suas proteções. Revisão independente e gates antes de aceite.
+
+02/12 — unidade1 corrigida no código: remove cancelamento por recusa/tempo,
+preserva autoria explícita, concilia dinheiro sem depender do GET e confirma
+configuração pela projeção estrita e GET posterior ao PUT. RED5/6, regressão
+524/1616, SQL219/941, probe3/65; revisão independente sem novos achados.
+Permanece pending: unidade2 (regularização consentida da primeira com desconto),
+gates do novo SHA, preflight dos pedidos legados e aceite integrado.

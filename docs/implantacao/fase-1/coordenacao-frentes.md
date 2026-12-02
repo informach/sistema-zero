@@ -1,5 +1,22 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — root:052 unidade1 corrigida; unidade2 continua pendente.**
+Preparação preserva assinatura/cobrança em recusa HTTP400/422, FAILED/PENDING
+e após24h. Preço futuro tem projeção explícita; PUT absoluto com resposta
+perdida é confirmado por GET. Sem configuração ou valor, pendência/alerta;
+dinheiro real é observado independentemente desse GET. Pedido ADMIN durante
+PUT preserva autoria e impede confirmação do setup. Sem DDL/cobrança real.
+RED5/6; regressão524/1616, PaymentsSQL219/941 e probe3serviços3/65 verdes.
+Revisão independente limpa. Antes do corte, inventariar cancelamentos legados
+system:first-charge-*; não reclassificar nem executar automaticamente no teste.
+336692137 passou os sete SQL46883296102. Tipos46883296230 falharam só em
+asserção RowList no probe Funnel; root corrige copiando linhas, sem supressão.
+Novo SHA precisa gates próprios. Próximo bloco052 unidade2: retry consentido
+da primeira cobrança descontada, com mesmo ID e fonte canônica, sem novo débito
+por resposta incerta. P1-05/reviews052 abertas, venda desligada.
+P1-09 formalmente entregue à conferência, continua em andamento; não autorizar
+nova etapa à frente. P1-02 permanece externa até entrega; não editar/revisar.
+
 **02/12 — fe7d74e4a: prova da fila passa a ter banco exclusivo.**
 SQL46880606586 apontou outra linha elegível deixada por uma suíte no banco
 compartilhado: claim3+3 está correto/global, a fixture supunha seis linhas só
