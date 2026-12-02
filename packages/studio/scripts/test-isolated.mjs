@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const packageRoot = fileURLToPath(new URL('../', import.meta.url))
 const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/
 const sensitivePath =
-  /^(?:src\/(?:blockly\/|python\/blocks\/|components\/blocks\/|official-extensions\/multiplayer\/(?:simulator|adapters)\/)|tests\/multiplayer\/)/
+  /^(?:src\/(?:blockly\/|python\/blocks\/|components\/|official-extensions\/multiplayer\/(?:simulator|adapters)\/)|tests\/multiplayer\/)/
 
 function discover(directory, prefix = 'src') {
   return readdirSync(directory, { withFileTypes: true })
@@ -31,6 +31,8 @@ if (files.length === 0) throw new Error('No Studio tests were discovered')
 // The simulator, the adapters and their harness measure process RSS and own real
 // Workers/WASM instances. Their resource assertions must not include retained heaps
 // from unrelated suites.
+// Component suites own a shared browser document, stores, mocks and timers;
+// give each file its own realm instead of sharing the full components process.
 const groups = new Map()
 for (const file of files) {
   const parts = file.split('/')

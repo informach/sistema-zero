@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { CATEGORY_COLORS, ensureWhiteTextContrast, szThemeFor } from './publicTheme'
 
@@ -24,7 +25,7 @@ describe('visual do Blockly para outras ferramentas', () => {
     expect(Object.keys(CATEGORY_COLORS).length).toBeGreaterThan(0)
   })
 
-  test('o Estúdio não depende de pacote do jogo', () => {
+  test('o Estúdio não depende de pacote do jogo', async () => {
     const manifesto = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8')) as Record<
       string,
       Record<string, string> | undefined
@@ -32,9 +33,18 @@ describe('visual do Blockly para outras ferramentas', () => {
     for (const campo of ['dependencies', 'devDependencies', 'peerDependencies'])
       for (const nome of Object.keys(manifesto[campo] ?? {}))
         expect([campo, nome.startsWith('@sistemazero/arquipelago')]).toEqual([campo, false])
-    const importam = arquivos(join(raiz, 'src')).filter((f) =>
-      /from '@sistemazero\/arquipelago/.test(readFileSync(f, 'utf8')),
-    )
-    expect(importam).toEqual([])
+    const fontes = arquivos(join(raiz, 'src'))
+    const importam: string[] = []
+    let proximo = 0
+    const conferir = async () => {
+      for (;;) {
+        const caminho = fontes[proximo++]
+        if (!caminho) return
+        if (/from '@sistemazero\/arquipelago/.test(await readFile(caminho, 'utf8')))
+          importam.push(caminho)
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(16, fontes.length) }, conferir))
+    expect(importam.sort()).toEqual([])
   })
 })
