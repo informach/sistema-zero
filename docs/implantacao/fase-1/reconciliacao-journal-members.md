@@ -25,3 +25,30 @@ precisa respeitar geração oficial e revisão operacional da migração antes d
 qualquer escrita em produção. Esse gate pertence à reconciliação/implantação da
 fase1; não impede desenvolver e qualificar o produtor no staging, cuja cadeia
 contém as dependências. A evidência atual não qualifica uma migração de produção.
+
+## Preflight somente leitura do journal (P1-02 A7)
+
+`packages/members/scripts/journal-preflight.ts` compara o journal do pacote com
+`drizzle.members_migrations` do banco alvo, pela mesma regra do migrador (aplica só
+`when` estritamente maior que a maior marca gravada; o hash é o sha256 do arquivo
+`.sql`). Roda numa transação `REPEATABLE READ READ ONLY` e não escreve nada. Fica no
+pacote Members, e não em `scripts/ops/`, para usar o `postgres` e o journal do próprio
+pacote. A coordenação roda, de `packages/members`, com `DATABASE_URL` do alvo:
+
+```bash
+bun run db:journal-preflight --environment production
+```
+
+A saída é uma linha JSON: `watermark`, `appliedKnown`, `pending` (acima da marca, vão
+ser aplicadas), `wouldSkip` (abaixo da marca sem hash gravado: seriam puladas em
+silêncio) e `unknownApplied` (hashes no banco que o repositório não conhece, como a
+`177_certificate_workload` da main). Código 0 com `ok: true`; código 2 quando
+`wouldSkip` ou `unknownApplied` não estão vazios; código 1 em falha técnica ou quando
+`--environment` não bate com `RAILWAY_ENVIRONMENT_NAME` (o alvo `local` exige
+loopback fora do Railway).
+
+Código 2 mantém o gate fechado: o script só diagnostica, não repara nem decide a
+reconciliação. Conferido localmente em PostgreSQL 16 descartável: banco vazio (tudo
+pendente, código 0) e uma linha com a marca da `177` da main (as 185 entradas de
+`when` menor saem em `wouldSkip`, 18 em `pending`, a linha desconhecida em
+`unknownApplied`, código 2). Teste unitário: `tests/unit/journal-preflight.test.ts`.

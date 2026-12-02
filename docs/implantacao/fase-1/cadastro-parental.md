@@ -1,6 +1,6 @@
 # P1-02 — cadastro privado e ponte de propriedade antiga
 
-Preparação do Auth para a área dos responsáveis. A factory HTTP nova ainda não é registrada; não há novo formulário nem ativação de família canônica neste bloco. A P1-02 continua aberta.
+Preparação do Auth para a área dos responsáveis. Desde a A7 (02/12/2026) a factory está registrada no Auth e no Gateway e o Kids a usa na aba Perfil (seção "Editor canônico no Kids"). Nenhuma família real foi ativada por isso. A P1-02 continua aberta.
 
 ## Quem administra
 
@@ -41,3 +41,20 @@ Arquivar uma criança canônica ainda precisa integração própria. A [autoedi�
 SQL completo169testes/752asserções. RED reproduziu edição e arquivamento indevidos pelo comprador, os leitores quebrados durante a extração e validação HTTP500; os cenários foram corrigidos. [Reviews-008](../../../.compozy/tasks/fase1-familias/reviews-008/_meta.md) registra os dois achados independentes e sua resolução. Há provas de principal diferente do comprador, CAS concorrente, replay, login encerrado/antigo, limites de autoridade e rollback integral.
 
 HTTP legado59/240, estudo28/151, admissão/escritas legadas20/86 e unidades10/25 foram executados neste bloco; migração passou no guard de índices e no drizzle-kit check. Tipos e verificações globais serão qualificados no GitHub no SHA publicado. Esses resultados não equivalem a implantação, interface pronta ou conclusão da etapa.
+
+## Editor canônico no Kids (A7, 02/12/2026)
+
+`createParentProfileDetailsRoutes` (member-shell) exige sessão própria do responsável no documento,
+mesma origem e corpo estrito de até 8 KB, e confere o recibo (`requestId`, perfil e versão maior que a
+esperada). Mapeia 404 para `PROFILE_NOT_FOUND`, 403 de recência para `PARENT_REAUTH_REQUIRED` e os três
+conflitos 409 com frase própria; resposta fora do contrato vira 503. No Kids, `profile-editor.tsx` lê
+o cadastro antes de abrir o formulário. A rota vem do servidor: 404 (perfil legado ou responsável não
+principal) mantém o `PATCH /api/profiles/:id`; 5xx mostra "Tentar de novo" e nunca o editor antigo.
+O formulário canônico envia só o que mudou (nome, apelido público, nascimento), com
+`expectedDetailsVersion`, `expectedGuardianVersion` e um `requestId` estável por conteúdo e versões:
+repetir depois de perder a resposta usa o mesmo. Conflito relê o cadastro. Perfil público e fala saem
+do formulário canônico porque são autorizações próprias na aba Limites. Mudar o nascimento avisa que
+a idade precisa de nova conferência (o Auth sobe `ageVersion`). Testes:
+`member-shell/tests/parent-profile-details-route.test.ts` (8/62) e
+`community-kids/tests/profile-canonical-editor.test.tsx` (6). Arquivamento canônico continua sem
+integração.

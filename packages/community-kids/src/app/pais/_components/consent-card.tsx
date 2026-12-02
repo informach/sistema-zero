@@ -15,7 +15,7 @@ import { AlertCircle, CheckCircle2, RefreshCw, ShieldCheck } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { PRIMARY_ACTION, SECONDARY_ACTION, StatusChip } from './parent-ui'
 
-const PURPOSE_LABELS: Record<ConsentPurpose, string> = {
+export const PURPOSE_LABELS: Record<ConsentPurpose, string> = {
   learning_followup: 'Acompanhamento da aprendizagem',
   community_participation: 'Participação na comunidade',
   social_publication: 'Publicação de criações',
@@ -57,6 +57,8 @@ function errorMessage(cause: unknown) {
     switch (cause.code) {
       case 'PARENT_REAUTH_REQUIRED':
         return 'Entre novamente na sua conta para confirmar a decisão.'
+      case 'PARENT_SESSION_REQUIRED':
+        return 'Use a própria sessão do responsável para ver e decidir as autorizações.'
       case 'PROFILE_NOT_FOUND':
       case 'FORBIDDEN':
         return 'Estas autorizações não estão disponíveis para sua conta agora.'

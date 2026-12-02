@@ -103,6 +103,7 @@ export function ProfileForm({
   onCancel,
   onSave,
   onArchive,
+  canonical = false,
 }: {
   editing: { mode: 'create' } | { mode: 'edit'; profile: ProfileView }
   busy: boolean
@@ -113,6 +114,11 @@ export function ProfileForm({
   onCancel: () => void
   onSave: (values: ProfileFormValues, existing?: ProfileView) => void
   onArchive: (p: ProfileView) => void
+  /**
+   * Cadastro canônico (P1-02, perfil com custódia familiar): só nome, apelido e nascimento são
+   * cadastro. O perfil público e a fala viram autorizações próprias, na aba Limites.
+   */
+  canonical?: boolean
 }) {
   const isEdit = editing.mode === 'edit'
   const profile = isEdit ? editing.profile : null
@@ -269,6 +275,12 @@ export function ProfileForm({
               max={today}
               onChange={(e) => setBirthDate(e.target.value)}
             />
+            {canonical && birthDateChanged ? (
+              <p role="status" className="mt-1 font-semibold text-xs">
+                Mudar a data pede uma nova conferência da idade pela equipe antes de liberar novos
+                acessos. O perfil e o que a criança já fez continuam.
+              </p>
+            ) : null}
             <p className="mt-1 text-muted-foreground text-xs">
               A data mostra a idade da criança para a equipe e faz a plataforma avisar você quando
               ela completar 18 anos. Ela nunca aparece para outras crianças, e só os responsáveis
@@ -285,60 +297,70 @@ export function ProfileForm({
             </p>
           </Field>
 
-          {/* Também na CRIAÇÃO (04/08/2026): o pai decide o perfil público já no primeiro
+          {canonical ? (
+            <p className="rounded-2xl bg-background p-4 text-muted-foreground text-xs">
+              O perfil público, a fala e as outras escolhas de participação agora são autorizações
+              próprias. Elas ficam na aba Limites, na seção Autorizações.
+            </p>
+          ) : (
+            <>
+              {/* Também na CRIAÇÃO (04/08/2026): o pai decide o perfil público já no primeiro
             preenchimento — antes o opt-in só existia na edição, e ninguém voltava para
             ligá-lo. Nasce DESLIGADO (opt-in de verdade); o auth aceita o campo no create
             desde o mesmo lote. */}
-          <label className="flex items-start gap-3 rounded-2xl bg-background p-4">
-            <input
-              name="publicProfileEnabled"
-              type="checkbox"
-              checked={publicProfileEnabled}
-              onChange={(e) => setPublicProfileEnabled(e.target.checked)}
-              className="mt-1 size-4 accent-primary"
-            />
-            <span className="flex flex-col gap-1">
-              <span className="font-semibold text-sm">Perfil público na comunidade kids</span>
-              <span className="text-muted-foreground text-xs">
-                Mostra nome, avatar, conquistas e quarto para outras crianças da plataforma. Só
-                aparece para quem está dentro da plataforma, nunca na internet aberta. Nunca mostra
-                e-mail, telefone ou nascimento.
-              </span>
-            </span>
-          </label>
+              <label className="flex items-start gap-3 rounded-2xl bg-background p-4">
+                <input
+                  name="publicProfileEnabled"
+                  type="checkbox"
+                  checked={publicProfileEnabled}
+                  onChange={(e) => setPublicProfileEnabled(e.target.checked)}
+                  className="mt-1 size-4 accent-primary"
+                />
+                <span className="flex flex-col gap-1">
+                  <span className="font-semibold text-sm">Perfil público na comunidade kids</span>
+                  <span className="text-muted-foreground text-xs">
+                    Mostra nome, avatar, conquistas e quarto para outras crianças da plataforma. Só
+                    aparece para quem está dentro da plataforma, nunca na internet aberta. Nunca
+                    mostra e-mail, telefone ou nascimento.
+                  </span>
+                </span>
+              </label>
 
-          {voiceAvailable ? (
-            <label className="flex items-start gap-3 rounded-2xl bg-background p-4">
-              <input
-                name="voiceInputEnabled"
-                type="checkbox"
-                checked={voiceInputEnabled}
-                onChange={(e) => setVoiceInputEnabled(e.target.checked)}
-                className="mt-1 size-4 accent-primary"
-              />
-              <span className="flex flex-col gap-1">
-                <span className="font-semibold text-sm">
-                  Falar em vez de escrever (recomendado)
-                </span>
-                <span className="text-muted-foreground text-xs">
-                  Para pedir ajuda, a criança pode falar em vez de digitar. Facilita muito para quem
-                  ainda escreve devagar. A fala vai a um serviço de transcrição fora do Brasil e
-                  vira texto na hora; nós não guardamos a gravação. Quem lê esse texto é a nossa
-                  equipe, ou o Zappy quando a dúvida é para ele: outras crianças não veem.
-                </span>
-              </span>
-            </label>
-          ) : null}
-          {voiceAvailable ? (
-            <a
-              href={POLITICA_PRIVACIDADE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="-mt-3 inline-flex min-h-11 items-center self-start px-1 text-primary text-xs underline underline-offset-4"
-            >
-              Como tratamos a fala na Política de Privacidade
-            </a>
-          ) : null}
+              {voiceAvailable ? (
+                <label className="flex items-start gap-3 rounded-2xl bg-background p-4">
+                  <input
+                    name="voiceInputEnabled"
+                    type="checkbox"
+                    checked={voiceInputEnabled}
+                    onChange={(e) => setVoiceInputEnabled(e.target.checked)}
+                    className="mt-1 size-4 accent-primary"
+                  />
+                  <span className="flex flex-col gap-1">
+                    <span className="font-semibold text-sm">
+                      Falar em vez de escrever (recomendado)
+                    </span>
+                    <span className="text-muted-foreground text-xs">
+                      Para pedir ajuda, a criança pode falar em vez de digitar. Facilita muito para
+                      quem ainda escreve devagar. A fala vai a um serviço de transcrição fora do
+                      Brasil e vira texto na hora; nós não guardamos a gravação. Quem lê esse texto
+                      é a nossa equipe, ou o Zappy quando a dúvida é para ele: outras crianças não
+                      veem.
+                    </span>
+                  </span>
+                </label>
+              ) : null}
+              {voiceAvailable ? (
+                <a
+                  href={POLITICA_PRIVACIDADE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="-mt-3 inline-flex min-h-11 items-center self-start px-1 text-primary text-xs underline underline-offset-4"
+                >
+                  Como tratamos a fala na Política de Privacidade
+                </a>
+              ) : null}
+            </>
+          )}
 
           {/* Os botões em pílula, como no resto do app (o ui desenha cantos de 8px). */}
           <div className="flex items-center justify-between gap-3 [&_button]:min-h-11 [&_button]:rounded-full [&_button]:px-5">

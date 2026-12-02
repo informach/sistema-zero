@@ -7,7 +7,7 @@ type Route = GatewayConfigInput['routes'][number]
 export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Route[] {
   const route = (
     id: string,
-    method: 'GET' | 'POST' | 'DELETE',
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
     pathPattern: string,
     max: number,
   ): Route => ({
@@ -81,6 +81,11 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
       '/auth/profiles/:profileId/admission/changes',
       20,
     ),
+    // P1-02/A7: consentimentos e cadastro canônico (o Auth confere guarda, SID e login recente).
+    route('auth-profile-consent-review', 'GET', '/auth/profiles/:profileId/consents/review', 120),
+    route('auth-profile-consent-record', 'POST', '/auth/profiles/:profileId/consents', 20),
+    route('auth-parent-profile-details-read', 'GET', '/auth/parents/profiles/:id/details', 120),
+    route('auth-parent-profile-details-edit', 'PATCH', '/auth/parents/profiles/:id/details', 20),
   ]
 }
 

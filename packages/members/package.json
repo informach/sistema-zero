@@ -14,6 +14,7 @@
     "pensa:maintenance": "bun run scripts/pensa-maintenance.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:journal-preflight": "bun scripts/journal-preflight.ts",
     "db:push": "drizzle-kit push",
     "journey:bootstrap": "bun run scripts/bootstrap-kids-journey.ts",
     "career:finalize-first-steps": "bun run scripts/finalize-first-steps-rollout.ts",

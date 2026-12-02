@@ -1,6 +1,6 @@
 # P1-02 — aparelho familiar e histórico de autorizações
 
-Este bloco não encerra a P1-02. As rotas públicas novas de família/convites e sua experiência integrada continuam sem registro; admissão por fonte, aferição, exclusão adulta V2 e demais leitores permanecem abertos. A nova oferta continua fechada.
+Este bloco não encerra a P1-02. As rotas públicas de família/convites estão registradas no Gateway desde a A3 e a experiência parental ganhou consentimentos e cadastro canônico na A7 (02/12/2026), sem ativação real de famílias; admissão por fonte, aferição, exclusão adulta V2 e demais leitores permanecem abertos. A nova oferta continua fechada.
 
 ## Identidade e autoridade
 

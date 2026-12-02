@@ -360,6 +360,17 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
     /auth/parents/profiles/:id/details`) montados no bloco da família, com DI real
     (`ParentProfileDetailsService` sobre `DrizzleProfileAdministrationRepository`). O teste HTTP do
     painel da remoção V2 ganhou o serviço de recuperação que a coordenação passou a exigir.
+  - A7, Gateway e Kids (02/12): rotas de consentimento e cadastro no `family-identity-routes.ts`
+    (`9f4631364`); autorizações por finalidade na aba Limites (`1f9f31c65`); cadastro canônico na
+    aba Perfil, com 404 mantendo o PATCH antigo e conflito relendo (`40e15806a`, `a9e2fe538`).
+    Sem migration nova.
+  - A7, corte (`8e750f2a9`): [roteiro do backfill em staging](roteiro-backfill-familias-staging.md)
+    e `bun run --cwd packages/members db:journal-preflight --environment <alvo>` (somente leitura;
+    código 2 = migration seria pulada ou hash desconhecido). Ficou em `packages/members/scripts/`,
+    não em `scripts/ops/`, para usar o journal e o `postgres` do pacote. A coordenação roda os dois.
+  - Pendências abertas da A7: regularização etária de perfis antigos sem produtor parental (só
+    revisão da equipe e orientação da admissão), arquivamento canônico, seleção para responsáveis
+    secundários e a troca de `voiceInputEnabled` pelo consentimento (decisão de corte).
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

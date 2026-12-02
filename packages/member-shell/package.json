@@ -19,6 +19,8 @@
     "./routes/family-profile-creation": "./src/routes/family-profile-creation.ts",
     "./routes/guardian-management": "./src/routes/guardian-management.ts",
     "./routes/guardian-signup": "./src/routes/guardian-signup.ts",
+    "./routes/parent-consents": "./src/routes/parent-consents.ts",
+    "./routes/parent-profile-details": "./src/routes/parent-profile-details.ts",
     "./routes/live": "./src/routes/live.ts",
     "./routes/live-pro-runtime": "./src/routes/live-pro-runtime.ts",
     "./routes/live-materials": "./src/routes/live-materials.ts",
