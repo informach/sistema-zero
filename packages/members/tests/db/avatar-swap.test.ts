@@ -17,15 +17,17 @@ import { kidsJourneyTestTarget, openKidsJourneyTestDatabase } from './kids-journ
  */
 // Each suite owns its migrated database; the opt-in URL is only the guarded base.
 const providedDatabaseUrl = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
-const url =
+const databaseTarget =
   providedDatabaseUrl === undefined ? undefined : kidsJourneyTestTarget(providedDatabaseUrl)
-if (url) {
-  url.pathname += '_avatar_swap'
-  if (url.pathname.length > 64) throw new Error('Disposable database name exceeds PostgreSQL limit')
+if (databaseTarget) {
+  databaseTarget.pathname += '_avatar_swap'
+  if (databaseTarget.pathname.length > 64)
+    throw new Error('Disposable database name exceeds PostgreSQL limit')
 }
+const url = databaseTarget?.toString()
 let connection: DbConnection
 beforeAll(async () => {
-  if (url) connection = await openKidsJourneyTestDatabase(url.toString())
+  if (url) connection = await openKidsJourneyTestDatabase(url)
 })
 afterAll(async () => {
   await connection?.close()
