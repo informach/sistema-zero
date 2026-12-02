@@ -1,3 +1,31 @@
+## Coordenação — entrega P1-14 e origem comercial factual, 02/12/2026
+
+Recebida a P1-14 até1dd15ccf8 para conferência, sem aceite. Integração publicada
+em87a926361, junto da fonte privada Auth de origem comercial legada c5c9d49c7.
+A origem financeiraC, o criador históricoA e o autorizador StudyB são distintos;
+nenhum desses IDs substitui o outro. Esta fonte não liga o corte comercial da
+P1-03: cursos/ferramentas/ranking/Mural continuam na decisão sombra aprovada.
+SQL e interfaces do87a passaram; tipos/CI global ainda em execução nesta nota.
+
+A coordenação assume os ajustes e a integração da P1-14. Conflitos com o corte
+nativo foram preservados em .tmp/integracao-p114-final-1dd-20261202 e resolvidos
+sem descartar trabalho. O writer canônico grava conversa, mensagem, pedido,
+rota e evento na mesma transação. O novo cancelamento de entrega falha fica
+preservado sob os locks de perfil e CAS; não reinserir acquire/finish entre TXs.
+Prova de persistência Help pós-integração23/139, com Auth explicitamente simulado;
+origem de aula, autoridade atual da equipe e probe Auth real ainda em qualificação.
+
+P1-14 permanece em andamento: purga de pedidos, vínculos atuais/principal,
+modelo de e-mail protegido no ambiente e integração final não estão aceitos.
+Uma custódiaNULL não prova perfil privado legado: o produtor Auth deve atestar
+essa condição factual antes do aceite completo de envios coletivos.
+
+As reservas internas seguem: identidade/aprendizagem E8 entregue para revisão,
+depois fixtures Hub do mesmo corte; comércio E6/E7 e consumidores V1; conversas,
+Help e broadcasts. Root mantém Hub, arquivos/jobs, revisão e integração final.
+P1-02/03/05/09 continuam em andamento. Não houve produção, cobrança, mensagem
+real, bolsa real nem ativação de venda ou remoção adulta.
+
 ## Coordenação — cotação com catálogo aberto, 02/12/2026
 
 Fechada unidade de escopo de bibliotecas: o teto20 pertence à seleção de cotação,

@@ -203,6 +203,7 @@ describe.skipIf(!helpdeskTestDatabaseUrl)('P1-14: canais próprios do Atendiment
       .where(eq(tickets.requesterProfileId, child.profileId))
     expect(reports).toHaveLength(1)
     const report = reports[0]
+    if (!report) throw new Error('O relato protegido não foi persistido.')
     // O "sobre quem" fica no caso para a triagem protegida (orienta afastar quem foi citado).
     expect(report?.subject).toBe('Relato protegido da criança: sobre uma pessoa adulta')
     expect(report).toMatchObject({

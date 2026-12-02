@@ -31,7 +31,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import { DEFAULT_TRIAGE_RULES, type TriageRules } from '../../../domain/mail/triage'
 import type { SendEmailInput } from '../../../domain/ports/messaging-gateway.port'
-import type { AiClassification } from '../../../domain/ticket/ticket'
+import type { AiClassification, Ticket } from '../../../domain/ticket/ticket'
 import type { AttachmentMeta } from '../../../domain/ticket/ticket-message'
 
 // Compartilha o MESMO Postgres dos demais serviços, mas é dono do schema
@@ -189,7 +189,7 @@ export const tickets = helpdesk.table(
     purpose: ticketPurposeEnum('purpose').notNull().default('support'),
     protection: ticketProtectionEnum('protection').notNull().default('standard'),
     /** Sujeito do atendimento formal: a conta (padrão) ou o perfil no relato da criança. */
-    subjectKind: text('subject_kind').notNull().default('account'),
+    subjectKind: text('subject_kind').$type<Ticket['subjectKind']>().notNull().default('account'),
     subjectId: uuid('subject_id'),
     requesterKind: ticketRequesterKindEnum('requester_kind').notNull().default('adult_account'),
     /** Só no relato protegido da criança: o perfil que relatou (nunca a conta responsável). */

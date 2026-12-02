@@ -569,9 +569,11 @@ export class InMemoryCustomerTicketRepository implements CustomerTicketRepositor
 
   private owns(ticket: Ticket, owner: CustomerTicketOwner): boolean {
     return (
-      ticket.requesterAccountId === owner.accountId ||
-      (ticket.requesterAccountId === null &&
-        ticket.requesterEmail.toLowerCase() === owner.email.toLowerCase())
+      ticket.requesterKind === 'adult_account' &&
+      (ticket.requesterAccountId === owner.accountId ||
+        (ticket.requesterAccountId === null &&
+          ticket.requesterEmail !== null &&
+          ticket.requesterEmail.toLowerCase() === owner.email.toLowerCase()))
     )
   }
   private replay(key: string, hash: string) {

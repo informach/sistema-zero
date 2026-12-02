@@ -111,6 +111,7 @@ if (mode === 'score') {
       const reason = ineligibleReason(
         {
           source: 'portal',
+          protection: 'standard',
           gmailThreadId: null,
           triage: 'human',
           humanTakeover: false,
