@@ -52,8 +52,9 @@ export function makeAcceptedPurchaseFinancialRecovery(deps: {
       throw new AcceptedPurchaseFinancialRecoveryError(502)
     }
     ensureActive()
-    if (observation.snapshot.facts.unavailable)
-      throw new AcceptedPurchaseFinancialRecoveryError(503)
+    // Unavailable captures are still current negative/review knowledge. Recovering the
+    // commercial owner must let Members persist that knowledge, never retain an old grant
+    // merely because the latest money state cannot authorize a new one.
     const original = observation.snapshot.facts.purchaseContract,
       current = observation.reference
     const finish = async (result: unknown) => {

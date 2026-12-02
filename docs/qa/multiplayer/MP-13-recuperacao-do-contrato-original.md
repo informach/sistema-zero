@@ -8,6 +8,10 @@ Funil observa a fonte pelo cliente privado existente, confere hash/versão/consu
 
 O resultado é discriminado: `original-required`, `source-binding-required`, `buyer-required` ou `resolved`. Somente o último contém UUID da conta e recibo comercial completo. Nenhum deles significa acesso ativo ou confirmação de dinheiro. Pendência, zero capturas e estorno podem recuperar um original conhecido; não criam conta nem concessão. Ausência de original não recorre ao catálogo ou à matrícula física.
 
+Na conferência da próxima etapa, a fonte com `unavailable` também foi mantida elegível para localizar o original: é conhecimento financeiro de revisão que o consumidor precisa persistir, sem permitir uma primeira concessão. Rejeitar essa consulta impediria o avanço da cabeça de uma compra já entregue. O ensaio de corpo adulterado continua recusado. O resultado `resolved` qualifica exclusivamente o original comercial e seu vínculo, incluindo nesse caso uma referência atual de revisão.
+
+Após esse ajuste, a regressão conjunta repetiu os 1.551 testes sem falhas (`.cache/mp13-original-recovery-review-knowledge.log`) e o Astro repetiu os 493 arquivos sem erros (`.cache/mp13-original-recovery-review-knowledge-types.log`). Não foram necessárias mudanças nos contratos, transporte ou SQL.
+
 Pedidos têm teto de 4 KiB. A resposta tem teto de 72 KiB mais 256 bytes para o envelope. Não transporta nomes/contatos do comprador, contexto completo do lead, tokens ou observação financeira de 2 MiB. Respostas usam `no-store`; erros desconhecidos são reduzidos a código genérico. O cliente de Members valida estrutura, correlação de fonte/consumidor, monotonicidade e divergência na mesma versão.
 
 O transporte financeiro de Members foi extraído para compartilhar assinatura, configuração, cancelamento, limite de bytes e prazo de doze segundos. A verificação semântica da resposta também fica dentro desse prazo. As regras específicas da observação fresca continuam no adaptador de refresh; recuperação comercial não substitui essas regras.

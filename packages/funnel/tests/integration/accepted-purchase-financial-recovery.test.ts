@@ -231,10 +231,14 @@ test('forged ownership, malformed input and an already aborted call perform no n
   expect(f.calls()).toBe(0)
 })
 
-test('unavailable or unverified financial evidence cannot qualify an original', async () => {
+test('unavailable capture history still locates the original owner, but an unverified body cannot', async () => {
   const f = await fixture()
   f.respond(await f.observation({ unavailable: 'CAPTURE_LIMIT' }, 2))
-  expect(await rejection(() => f.recover(f.request))).toMatchObject({ status: 503 })
+  expect(await f.recover(f.request)).toMatchObject({
+    status: 'resolved',
+    accountId: f.accountId,
+    receipt: { reference: { sourceVersion: 2 } },
+  })
   const corrupt: FinancialSourceObservation = structuredClone(f.original)
   corrupt.snapshot.facts.purchaseContract = null
   f.respond(corrupt)
