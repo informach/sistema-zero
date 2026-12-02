@@ -170,6 +170,8 @@ function adminView(
     programName: program.name,
     familyId: award.familyId,
     profileIds: award.profileIds,
+    scope: award.scope,
+    renewal: award.renewal,
     state: award.state,
     version: award.version,
     requestedBy: award.requestedBy,
@@ -397,6 +399,27 @@ async function awardResult(tx: Tx, awardId: string, now: Date) {
   return adminView(row.award, row, now)
 }
 
+/** Acrescenta apenas termos congelados aos recibos publicados antes destes campos no DTO. */
+async function awardReceipt(reader: Reader, input: unknown) {
+  const receipt = ScholarshipAwardAdminViewSchema.unwrap()
+    .partial({ scope: true, renewal: true })
+    .parse(input)
+  if (receipt.scope && receipt.renewal) return ScholarshipAwardAdminViewSchema.parse(receipt)
+  const [frozen] = await reader
+    .select({ scope: scholarshipAwards.scope, renewal: scholarshipAwards.renewal })
+    .from(scholarshipAwards)
+    .where(eq(scholarshipAwards.id, receipt.id))
+  if (!frozen)
+    throw scholarshipErrors.state(
+      'Termos históricos da concessão indisponíveis; revisão necessária.',
+    )
+  return ScholarshipAwardAdminViewSchema.parse({
+    ...receipt,
+    scope: receipt.scope ?? frozen.scope,
+    renewal: receipt.renewal ?? frozen.renewal,
+  })
+}
+
 /**
  * Repositório canônico das bolsas. Ordem das travas em todo comando: operação → concessão →
  * programa → orçamento → operação/fonte dos direitos → alocações. Nenhuma chamada externa aqui.
@@ -438,7 +461,10 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         if (prior) {
           if (prior.requestHash !== hash || prior.kind !== meta.kind)
             throw scholarshipErrors.operation()
-          return schema.parse(prior.result)
+          const result = meta.kind.startsWith('award_')
+            ? await awardReceipt(tx, prior.result)
+            : prior.result
+          return schema.parse(result)
         }
         const at = () => new Date(window.assertCurrent())
         const done = await work(tx, at)
@@ -482,7 +508,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
     })
     if (prior.requestHash !== hash || prior.kind !== request.kind)
       throw scholarshipErrors.operation()
-    return ScholarshipAwardAdminViewSchema.parse(prior.result)
+    return awardReceipt(this.db, prior.result)
   }
 
   createProgram(

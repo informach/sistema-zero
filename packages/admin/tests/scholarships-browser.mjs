@@ -58,12 +58,16 @@ function program(body) {
   }
 }
 function award(programId, requestedBy, profileIds) {
+  const source = programs.find((entry) => entry.id === programId)
+  assert.ok(source)
   const item = {
     id: randomUUID(),
     programId,
     programName: programs.find((entry) => entry.id === programId)?.name ?? 'Bolsa',
     familyId: randomUUID(),
     profileIds,
+    scope: structuredClone(source.scope),
+    renewal: structuredClone(source.renewal),
     state: 'pending',
     version: 1,
     requestedBy,
@@ -146,7 +150,16 @@ try {
         entry.state = body.state
         entry.version += 1
         // Indicação de outra pessoa da equipe já esperando a análise.
-        if (body.state === 'active') award(entry.id, OTHER, [randomUUID()])
+        if (body.state === 'active') {
+          award(entry.id, OTHER, [randomUUID()])
+          // O programa muda após a indicação: a análise deve conservar seis meses e duas renovações.
+          entry.scope = {
+            ...entry.scope,
+            benefits: { ...entry.scope.benefits, game: true },
+            periodMonths: 3,
+          }
+          entry.renewal = { kind: 'none' }
+        }
         return send(entry)
       }
       if (path === '/api/scholarships/awards' && req.method === 'POST') {
@@ -274,6 +287,7 @@ try {
     .getByLabel('Critérios educacionais')
     .fill('Criança com interesse em criação e família sem condição de pagar.')
   await dialog.getByLabel('Quem pode receber').fill('Famílias diretas')
+  await dialog.getByLabel('Renovações pela equipe').selectOption('2')
   await dialog.getByRole('button', { name: 'Criar programa', exact: true }).click()
   await dialog.waitFor({ state: 'detached' })
   const card = page.locator('[data-program]').first()
@@ -314,6 +328,27 @@ try {
   assert.equal(await own.getByRole('button', { name: 'Aprovar', exact: true }).isDisabled(), true)
   await others.getByRole('button', { name: 'Aprovar', exact: true }).click()
   dialog = page.getByRole('dialog')
+  const terms = dialog.getByRole('region', { name: 'Termos da indicação' })
+  await terms.getByText('6 meses', { exact: true }).waitFor()
+  await terms.getByText('Até 2 renovações', { exact: false }).waitFor()
+  await terms.getByText('Todos os cursos da Jornada do Criador', { exact: true }).waitFor()
+  assert.equal(programs[0].scope.periodMonths, 3)
+  assert.equal(programs[0].renewal.kind, 'none')
+  assert.equal((await terms.innerText()).includes('Arquipélago Vagalume'), false)
+  assert.equal((await terms.innerText()).includes(JUSTIFICATION), false)
+  for (const width of [1440, 1024, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 })
+    assert.equal(
+      await terms.evaluate((element) => element.scrollWidth <= element.clientWidth),
+      true,
+      `termos da aprovação cortados em ${width}px`,
+    )
+    await page.screenshot({
+      path: join(artifacts, `bolsas-aprovacao-termos-${width}.png`),
+      fullPage: true,
+    })
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 })
   await dialog.getByRole('button', { name: 'Aprovar', exact: true }).click()
   await dialog.getByText('Outra pessoa da equipe mudou este registro', { exact: false }).waitFor()
   await dialog.getByRole('button', { name: 'Aprovar', exact: true }).click()
@@ -328,6 +363,10 @@ try {
   await active.getByRole('button', { name: 'Histórico', exact: true }).click()
   dialog = page.getByRole('dialog')
   await dialog.getByText('Aprovação', { exact: true }).waitFor()
+  await dialog
+    .getByRole('region', { name: 'Termos da indicação' })
+    .getByText('6 meses', { exact: true })
+    .waitFor()
   await dialog.locator('[data-restricted]').getByText(JUSTIFICATION, { exact: true }).waitFor()
   await dialog.getByRole('button', { name: 'Fechar', exact: true }).first().click()
   await dialog.waitFor({ state: 'detached' })

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   type LegacyFamilyBridgeRecord,
@@ -15,6 +15,7 @@ import { ScholarshipService } from '../../src/application/scholarships/scholarsh
 import { ScholarshipCycleService } from '../../src/application/scholarships/scholarship-cycle.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import type { AccessSelection } from '../../src/domain/access-rights/access-facts'
+import { authorizeAccessRightsAdmin } from '../../src/domain/access-rights/admin-authorization'
 import type { FamilyAuthority } from '../../src/domain/ports/family-authority.port'
 import type { SendEmailInput } from '../../src/domain/ports/messaging-gateway.port'
 import type { StaffAccessRightsAuthority } from '../../src/domain/ports/staff-access-rights-authority.port'
@@ -48,8 +49,10 @@ const PLAN = {
   library: null,
   includesNewLibraryPublications: false,
 } as const
-const JUSTIFICATION = 'Justificativa restrita: situação familiar sensível 7f3a.'
-const REASON = 'Motivo restrito da decisão da equipe 9c1d.'
+const JUSTIFICATION_MARKER = 'JUSTIFICATIVA_PRIVADA_QA_7f3a'
+const REASON_MARKER = 'MOTIVO_PRIVADO_QA_9c1d'
+const JUSTIFICATION = `Justificativa restrita: situação familiar sensível ${JUSTIFICATION_MARKER}.`
+const REASON = `Motivo restrito da decisão da equipe ${REASON_MARKER}.`
 const JOURNEY: AccessSelection['resource'] = { kind: 'journey', audience: 'kids' }
 
 async function failure(promise: Promise<unknown>) {
@@ -143,9 +146,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
     },
   }
 
-  function family(size = 1, custody: LegacyFamilyBridgeRecord['custody'] = 'family_account') {
-    const familyId = randomUUID(),
-      principal = randomUUID()
+  function family(
+    size = 1,
+    custody: LegacyFamilyBridgeRecord['custody'] = 'family_account',
+    familyId = randomUUID(),
+  ) {
+    const principal = randomUUID()
     const profileIds = Array.from({ length: size }, () => randomUUID())
     for (const profileId of profileIds)
       records.set(profileId, {
@@ -213,6 +219,22 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
   }
 
   const db = () => database.connection.db
+
+  beforeEach(async () => {
+    // Só este arquivo usa este banco GUID do harness. Cada cenário começa com sua própria fila;
+    // avisos de outros testes não podem disputar o lote de entrega de vinte itens.
+    await db().execute(sql`truncate table members.scholarship_programs,
+      members.scholarship_budgets, members.scholarship_awards,
+      members.scholarship_award_notes, members.scholarship_award_periods,
+      members.scholarship_budget_reservations, members.scholarship_notifications,
+      members.scholarship_operations`)
+    now = new Date('2027-01-10T15:00:00.000Z')
+    familiesDown = false
+    staffDown = false
+    records.clear()
+    managers.clear()
+    logs.length = 0
+  })
 
   async function whileScholarshipLocked<T>(
     lock: 'budget' | 'source' | 'receipts',
@@ -763,6 +785,40 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
     expect(await failure(nominate(program.id, profileIds))).toBe('SCHOLARSHIP_INVALID_STATE')
   }, 60_000)
 
+  test('termos da indicação aparecem congelados na análise e na aprovação após mudança do programa', async () => {
+    const program = await openProgram({}, { kind: 'review', maxRenewals: 2 })
+    const pending = await nominate(program.id, family().profileIds)
+    await service.updateProgram(admin, program.id, {
+      operationId: randomUUID(),
+      expectedVersion: program.version,
+      program: {
+        name: program.name,
+        criteria: program.criteria,
+        eligibility: program.eligibility,
+        scope: { benefits: { ...PLAN, game: true }, libraryId: null, periodMonths: 3 },
+        renewal: { kind: 'none' },
+      },
+    })
+    const page = await service.awards(admin, { filter: 'pending', programId: program.id })
+    const listed = page.items.find((item) => item.id === pending.id)
+    expect(listed).toMatchObject({ scope: program.scope, renewal: program.renewal })
+    expect(listed).not.toHaveProperty('justification')
+    const operationId = randomUUID()
+    const approved = await approve(pending, admin, operationId)
+    expect(approved).toMatchObject({ scope: program.scope, renewal: program.renewal })
+    // Recibo do contrato já publicado sem os dois novos campos. Não alterar seu hash histórico.
+    await db().execute(
+      sql`update members.scholarship_operations set result=result - 'scope' - 'renewal' where id=${operationId}`,
+    )
+    expect(await approve(pending, admin, operationId)).toEqual(approved)
+    const [record] = await db()
+      .select()
+      .from(scholarshipOperations)
+      .where(eq(scholarshipOperations.id, operationId))
+    expect(record?.result).not.toHaveProperty('scope')
+    expect(record?.result).not.toHaveProperty('renewal')
+  }, 60_000)
+
   test('revogar a bolsa preserva compra, outras fontes, alocações e a continuidade 30/90', async () => {
     const program = await openProgram()
     const { familyId, profileIds } = family()
@@ -917,20 +973,32 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
 
   test('justificativa restrita não sai nas visões da equipe, financeira, familiar nem nos logs', async () => {
     const program = await openProgram()
-    const { familyId, profileIds } = family()
+    // IDs públicos podem conter os quatro dígitos usados pelo antigo detector de vazamento.
+    const { familyId, profileIds } = family(
+      1,
+      'family_account',
+      '7f3a0000-0000-4000-8000-000000009c1d',
+    )
     const award = await approve(await nominate(program.id, profileIds))
     const guardian = { userId: randomUUID(), sessionId: randomUUID() }
     managers.add(`${guardian.userId}:${familyId}`)
+    const rejected = await nominate(program.id, family().profileIds)
+    await service.reject(admin, rejected.id, {
+      operationId: randomUUID(),
+      expectedVersion: rejected.version,
+      reason: REASON,
+    })
     const outputs = [
       await service.awards(staffer, { filter: 'active' }),
       await service.financeSummary(staffer),
       await service.familyScholarships(guardian, familyId),
       await service.history(staffer, award.id),
       await service.programs(staffer),
+      await service.awards(staffer, { filter: 'closed', programId: program.id }),
     ].map((value) => JSON.stringify(value))
     for (const output of [...outputs, ...logs]) {
-      expect(output.includes('7f3a')).toBe(false)
-      expect(output.includes('9c1d')).toBe(false)
+      expect(output.includes(JUSTIFICATION_MARKER)).toBe(false)
+      expect(output.includes(REASON_MARKER)).toBe(false)
     }
     expect(outputs[2]).toContain('"programName":"Bolsa Jornada Sistema Zero"')
     expect(await failure(service.restricted(staffer, award.id))).toBe('ForbiddenError')
@@ -994,7 +1062,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
         link: 'https://kids.example.com/pais/conta',
       },
     })
-    expect(JSON.stringify(sent)).not.toContain('7f3a')
+    expect(JSON.stringify(sent)).not.toContain(JUSTIFICATION_MARKER)
 
     now = new Date(endsAt.getTime() - 6 * DAY)
     await cycle.runCycle()
@@ -1144,6 +1212,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
     const program = await openProgram()
     const { familyId, profileIds } = family()
     const short = 'curto 7f3a'.slice(0, 9)
+    const window = await authorizeAccessRightsAdmin(
+      staff,
+      { purpose: 'access_rights_admin', actor: staffer, action: 'read' },
+      clock,
+    )
     const error = await repository
       .nominate(
         {
@@ -1154,14 +1227,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
           familyId,
           actorUserId: staffer.userId,
         },
-        now,
+        window.authorization,
       )
       .then(
         () => null,
-        (failure: unknown) => failure as Error,
+        (failure: unknown) => failure,
       )
-    expect(error?.name).toBe('ScholarshipStorageError')
-    expect(`${error?.message} ${JSON.stringify(error)}`.includes(short)).toBe(false)
+    if (!(error instanceof Error)) throw new Error('O banco deveria recusar a nota curta.')
+    expect(error.name).toBe('ScholarshipStorageError')
+    expect(error.message).toContain('23514')
+    expect(`${error.message} ${JSON.stringify(error)}`.includes(short)).toBe(false)
     expect(await count('notifications', randomUUID())).toBe(0)
   }, 60_000)
 

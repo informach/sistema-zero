@@ -14,6 +14,7 @@ import { type FormEvent, type ReactNode, useEffect, useId, useState } from 'reac
 import type { useCommunityRequests } from '@/components/admin/community-page'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { reaisToCents } from '@/lib/format'
+import { AwardTerms } from './scholarship-award-terms'
 import {
   type Award,
   day,
@@ -569,6 +570,7 @@ export function DecisionDialog({
         {award.programName} · família {shortId(award.familyId)} ·{' '}
         {award.profileIds.length === 1 ? '1 perfil' : `${award.profileIds.length} perfis`}
       </p>
+      <AwardTerms award={award} />
       {decision === 'approve' ? null : (
         <label htmlFor={`${id}-reason`} className={field}>
           Motivo (restrito à administração)
@@ -631,6 +633,7 @@ export function DetailsDialog({
       onClose={onClose}
       onSubmit={() => {}}
     >
+      <AwardTerms award={award} />
       {history === null && !failed ? <Spinner /> : null}
       {history ? (
         <ol className="space-y-2 text-sm" data-history={award.id}>

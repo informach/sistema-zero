@@ -1,5 +1,11 @@
 # Implementação da fase 1
 
+02/12: quatro achados da revisão051 corrigidos no código. Final dirigido76/413
+(SQL28, HTTP/SDK34, Core7, Admin7), zero falhas/skips. Termos congelados no Admin;
+browser de cinco larguras ampliado, execução/tipos/SQL/CI do novo SHA pendentes.
+P1-09 permanece in_progress, sem aceite integrado. Repasse externo registrado;
+P1-05 antiga não integrada e P1-02 mantida com a outra sessão.
+
 02/12: revisão051 com três de quatro achados corrigidos. Vencimento superado
 por renovação não é enviado na retomada; SQL27/363 e HTTP7/39 verdes. Resta
 termos congelados na aprovação. CI SQL anterior falhou em teste de desconexão

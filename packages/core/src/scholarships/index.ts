@@ -288,6 +288,9 @@ export const ScholarshipAwardAdminViewSchema = z
     programName: z.string(),
     familyId: IdentityUuidSchema,
     profileIds: ProfileIdsSchema,
+    /** Termos imutáveis da indicação; não são os dados atuais do programa. */
+    scope: ScholarshipScopeSchema,
+    renewal: ScholarshipRenewalSchema,
     state: ScholarshipAwardStateSchema,
     version: VersionSchema,
     requestedBy: IdentityUuidSchema,

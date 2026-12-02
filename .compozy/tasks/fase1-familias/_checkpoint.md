@@ -1,5 +1,19 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — revisão051: quatro achados corrigidos no código; P1-09 aberta.**
+Termos congelados aparecem na decisão/histórico do Admin, sem notas; recibos
+anteriores enriquecidos só pela concessão imutável, sem regravar/hash/programa
+atual. RED SQL0/1, revisão corrigiu unwrap/partial e texto de Mural/Clube.
+Bateria final: SQL/probe28/180, HTTP/SDK34/153, Core7/34 e Admin7/46:76 testes,
+413 asserções, zero falhas/skips. Roteiro visual em cinco larguras ampliado;
+execução só GitHub, ainda pendente. Sem DDL/bolsa/email real/aceite integrado.
+Fixtures de CI corrigidas: sentinela privada não hexadecimal evita colisão com
+UUID público (RED0/1); chamada direta usa prova original e exige SQLSTATE23514.
+Fila/logs/relógio isolados por cenário no banco GUID EXCLUSIVO do harness,
+evitando disputa entre testes pelo lote20; não elevar lote nem forçar envio.
+Tipos/SQL/interfaces/CI do novo SHA e dependências operacionais permanecem.
+Repasse externo recebido, P1-05 antigo preservado sem integração. P1-02 externa.
+
 **02/12 — avisos de vencimento superados corrigidos (051/002).**
 RED SQL 0/1 reproduziu expiring antigo após renovação. Snapshot da reivindicação
 agora inclui período atual; vencimento anterior fica skipped, renewed continua

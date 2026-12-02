@@ -139,3 +139,17 @@ um período que começou enquanto a operação esperava não é devolvido.
 Repetir um pedido continua devolvendo o recibo original, com autorização atual,
 sem consultar novamente a família para reconstruir um fato histórico. Sem DDL.
 Provas locais dirigidas não substituem tipos, SQL remoto ou aceite integrado.
+
+## Termos que a administração confere
+
+A análise e o histórico apresentam a cobertura, os perfis contemplados, o limite
+previsto, a duração de cada período e a regra de renovação da indicação. Alterar
+o programa não muda esses termos. O resumo usa o mesmo visual dos diálogos do
+Admin e se adapta à largura disponível. Mural e Clube respeitam os vínculos do
+perfil; a bolsa não muda atendimento ou moderação. Justificativas e motivos
+continuam exclusivamente na seção restrita.
+
+Os recibos publicados antes destes dois campos são enriquecidos somente com os
+termos imutáveis da própria concessão, sem regravar recibo ou hash. Não se usa a
+versão atual do programa para reconstruir o passado. Termos ausentes ou inválidos
+exigem revisão e não viram uma cobertura presumida.

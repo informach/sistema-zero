@@ -1687,6 +1687,19 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_scholarship_frozen_terms_and_review051_close",
+          "review": ".compozy/tasks/fase1-familias/reviews-051",
+          "sourceFindingsCorrected": 4,
+          "termsRed": "0pass/1fail_missing_frozen_terms_after_program_change",
+          "privateSentinelRed": "0pass/1fail_public_UUID_hex_false_positive",
+          "sqlAndProbe": { "passed": 28, "failed": 0, "assertions": 180 },
+          "httpAndRealSdk": { "passed": 34, "failed": 0, "assertions": 153 },
+          "core": { "passed": 7, "failed": 0, "assertions": 34 },
+          "admin": { "passed": 7, "failed": 0, "assertions": 46 },
+          "independentReview": "unwrap_partial_and_community_wording_corrected; no_remaining_delta_findings",
+          "scope": "Frozen award scope/renewal shown in Admin decision/history with existing tokens. Prior receipts enriched only from immutable award, no receipt/hash rewrite/current-program fallback. CI fixture now uses authorization and verifies SQLSTATE23514; unambiguous private markers and per-case scholarship queue/clock/log isolation in exclusive GUID test DB. No DDL, production mutations, grants/emails or P1-02 implementation. Browser five-width scenario added, execution/visual inspection plus remote types/SQL/CI pending; P1-09 stays in_progress."
+        },
+        {
           "kind": "coordinator_scholarship_superseded_expiring_notice",
           "review": ".compozy/tasks/fase1-familias/reviews-051/issue_002.md",
           "red": "0pass/1fail_old_expiring_sent_after_renewal",

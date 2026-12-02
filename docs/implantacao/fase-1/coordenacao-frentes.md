@@ -1,5 +1,28 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — repasse externo P1-09 recebido; quatro ajustes da root preparados/publicados.**
+Entrega geral permanece in_progress, sem CI completo/aceite integrado presumido.
+Privacidade96d38f80a, autorizaçãoe0805666e e avisosa3d6d5b4e publicados. Último
+ajuste (051/003) apresenta termos congelados na decisão/histórico, com visual do
+Admin, sem notas privadas. Recibo antigo não é regravado; enriquecimento só com
+termos da mesma concessão. SQL28/180, HTTP/SDK34/153, Core7/34, Admin7/46:
+76 testes verdes. Roteiro visual ampliado em cinco larguras; novo SHA requer
+tipos/SQL/interfaces/CI e conferência dos artefatos. Não há bolsa/envio real.
+
+CI46857659616 apontou uma chamada de teste ainda com Date em vez de prova:
+corrigida, agora exige SQLSTATE23514 para comprovar falha real da nota no banco.
+SQL46858118708 apontou detector privado de quatro dígitos hexadecimais. UUID
+público determinístico reproduziu RED0/1; marcadores inequívocos mantêm a prova
+de privacidade. Fixtures agora isolam fila/logs/relógio no banco GUID exclusivo;
+o lote20 do produto não foi ampliado para fazer testes passarem.
+
+O repasse confirma templates não cadastrados e nenhuma bolsa/mensagem real;
+dependências P1-02/P1-03/P1-10 e aceite integrado continuam. Não mudar cortesia
+institucional legada por esta revisão.503 continua como contrato atual; eventual
+padronização de dependências no Gateway requer revisão própria, sem alterar a
+P1-02 antes da entrega externa. Commit P1-05 antigo preservado em
+D:/sz-p105-preservado, sem integração. Todos os ajustes seguem com a root.
+
 **02/12 — root corrige aviso obsoleto de bolsa renovada (051/002).**
 Reivindicação compara índice histórico e atual; expiring superado persiste
 skipped pela cerca existente, preservando renewed. RED0/1, SQL/probe27/363 e

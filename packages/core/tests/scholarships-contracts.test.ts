@@ -174,6 +174,8 @@ describe('P1-09: contratos das bolsas', () => {
       id: randomUUID(),
       programId: randomUUID(),
       programName: 'Bolsa Jornada',
+      scope: { benefits: PLAN, libraryId: null, periodMonths: 6 },
+      renewal: { kind: 'review', maxRenewals: 2 },
       familyId: randomUUID(),
       profileIds: [randomUUID()],
       state: 'active',
