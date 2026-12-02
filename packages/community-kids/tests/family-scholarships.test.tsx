@@ -48,29 +48,32 @@ describe('P1-09: bolsas da família na área dos pais', () => {
     const original = globalThis.fetch
     let fail = true
     let starts = 0
-    globalThis.fetch = async (input) => {
-      const path = String(input)
-      if (path.includes('/bolsas'))
-        return Response.json({ items: path.includes(second) ? [item] : [] })
-      const next = new URL(path, 'http://kids.test').searchParams.has('cursor')
-      if (next && fail)
-        return Response.json(
-          { error: { code: 'UNAVAILABLE', message: 'Indisponível' } },
-          { status: 503 },
-        )
-      if (!next) starts += 1
-      return Response.json({
-        families: [
-          {
-            familyId: next ? second : first,
-            version: 1,
-            label: 'Família',
-            createdAt: item.period.startsAt,
-          },
-        ],
-        page: { limit: 50, nextCursor: next ? null : first },
-      })
-    }
+    globalThis.fetch = Object.assign(
+      async (input: RequestInfo | URL) => {
+        const path = String(input)
+        if (path.includes('/bolsas'))
+          return Response.json({ items: path.includes(second) ? [item] : [] })
+        const next = new URL(path, 'http://kids.test').searchParams.has('cursor')
+        if (next && fail)
+          return Response.json(
+            { error: { code: 'UNAVAILABLE', message: 'Indisponível' } },
+            { status: 503 },
+          )
+        if (!next) starts += 1
+        return Response.json({
+          families: [
+            {
+              familyId: next ? second : first,
+              version: 1,
+              label: 'Família',
+              createdAt: item.period.startsAt,
+            },
+          ],
+          page: { limit: 50, nextCursor: next ? null : first },
+        })
+      },
+      { preconnect: original.preconnect },
+    )
     try {
       const view = render(<FamilyScholarships names={new Map([[CHILD, 'Lia']])} />)
       await waitFor(() => expect(view.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy())
@@ -98,33 +101,36 @@ describe('P1-09: bolsas da família na área dos pais', () => {
     })
     const original = globalThis.fetch
     const calls: string[] = []
-    globalThis.fetch = async (input) => {
-      const path = String(input)
-      calls.push(path)
-      const url = new URL(path, 'http://kids.test')
-      const body =
-        url.pathname === '/api/parents/familias/criacao'
-          ? {
-              families: (url.searchParams.has('cursor') ? ids.slice(50) : ids.slice(0, 50)).map(
-                family,
-              ),
-              page: { limit: 50, nextCursor: url.searchParams.has('cursor') ? null : ids[49] },
-            }
-          : {
-              items: path.includes(`${ids[50]}/bolsas`)
-                ? [item]
-                : path.includes(`${ids[10]}/bolsas`)
-                  ? [
-                      {
-                        ...item,
-                        awardId: randomUUID(),
-                        programName: 'Bolsa na décima primeira família',
-                      },
-                    ]
-                  : [],
-            }
-      return Response.json(body)
-    }
+    globalThis.fetch = Object.assign(
+      async (input: RequestInfo | URL) => {
+        const path = String(input)
+        calls.push(path)
+        const url = new URL(path, 'http://kids.test')
+        const body =
+          url.pathname === '/api/parents/familias/criacao'
+            ? {
+                families: (url.searchParams.has('cursor') ? ids.slice(50) : ids.slice(0, 50)).map(
+                  family,
+                ),
+                page: { limit: 50, nextCursor: url.searchParams.has('cursor') ? null : ids[49] },
+              }
+            : {
+                items: path.includes(`${ids[50]}/bolsas`)
+                  ? [item]
+                  : path.includes(`${ids[10]}/bolsas`)
+                    ? [
+                        {
+                          ...item,
+                          awardId: randomUUID(),
+                          programName: 'Bolsa na décima primeira família',
+                        },
+                      ]
+                    : [],
+              }
+        return Response.json(body)
+      },
+      { preconnect: original.preconnect },
+    )
     try {
       const view = render(<FamilyScholarships names={new Map([[CHILD, 'Lia']])} />)
       await waitFor(() => expect(view.container.textContent).toContain(item.programName))
@@ -192,36 +198,41 @@ describe('P1-09: bolsas da família na área dos pais', () => {
     let bolsas: unknown = { items: [item] }
     let read = 0
     const OTHER = randomUUID()
-    globalThis.fetch = (async (input: RequestInfo | URL) => {
-      const url = String(input)
-      // Outra família que esta conta não gere: 403 só dela, sem apagar as bolsas da primeira.
-      if (url.includes(`/familias/${OTHER}/bolsas`))
-        return new Response(JSON.stringify({ error: { code: 'FORBIDDEN', message: 'x' } }), {
-          status: 403,
+    globalThis.fetch = Object.assign(
+      async (input: RequestInfo | URL) => {
+        const url = String(input)
+        // Outra família que esta conta não gere: 403 só dela, sem apagar as bolsas da primeira.
+        if (url.includes(`/familias/${OTHER}/bolsas`))
+          return new Response(JSON.stringify({ error: { code: 'FORBIDDEN', message: 'x' } }), {
+            status: 403,
+            headers: { 'content-type': 'application/json' },
+          })
+        if (url.includes('/bolsas')) read += 1
+        const body = url.includes('/bolsas')
+          ? bolsas
+          : {
+              families: [
+                {
+                  familyId: FAMILY,
+                  version: 1,
+                  label: 'Família de Lia',
+                  createdAt: item.period.startsAt,
+                },
+                {
+                  familyId: OTHER,
+                  version: 1,
+                  label: 'Outra família',
+                  createdAt: item.period.startsAt,
+                },
+              ],
+              page: { limit: 50, nextCursor: null },
+            }
+        return new Response(JSON.stringify(body), {
           headers: { 'content-type': 'application/json' },
         })
-      if (url.includes('/bolsas')) read += 1
-      const body = url.includes('/bolsas')
-        ? bolsas
-        : {
-            families: [
-              {
-                familyId: FAMILY,
-                version: 1,
-                label: 'Família de Lia',
-                createdAt: item.period.startsAt,
-              },
-              {
-                familyId: OTHER,
-                version: 1,
-                label: 'Outra família',
-                createdAt: item.period.startsAt,
-              },
-            ],
-            page: { limit: 50, nextCursor: null },
-          }
-      return new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } })
-    }) as typeof fetch
+      },
+      { preconnect: original.preconnect },
+    )
     try {
       const shown = render(<FamilyScholarships names={new Map([[CHILD, 'Lia']])} />)
       await waitFor(() => {

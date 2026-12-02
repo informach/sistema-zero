@@ -70,11 +70,14 @@ function fillNewProgram() {
 describe('P1-09: programa de bolsas no formulário real', () => {
   test('editar apenas o nome mantém a cobertura fora dos presets e não consulta catálogo', async () => {
     const sent: unknown[] = []
-    globalThis.fetch = async (_path, init) => {
-      if (init?.method !== 'PATCH') throw new Error('Consulta inesperada')
-      sent.push(JSON.parse(String(init.body)))
-      return Response.json({})
-    }
+    globalThis.fetch = Object.assign(
+      async (_path: RequestInfo | URL, init?: RequestInit) => {
+        if (init?.method !== 'PATCH') throw new Error('Consulta inesperada')
+        sent.push(JSON.parse(String(init.body)))
+        return Response.json({})
+      },
+      { preconnect: originalFetch.preconnect },
+    )
     render(<Harness editing />)
     fireEvent.change(screen.getByLabelText('Nome que a família vê'), {
       target: { value: 'Nome atualizado' },
@@ -89,18 +92,21 @@ describe('P1-09: programa de bolsas no formulário real', () => {
   test('catálogo tem erro e retomada; uma biblioteca nova é selecionada pelo título e salva com id e slug', async () => {
     let fail = true
     const sent: unknown[] = []
-    globalThis.fetch = async (_path, init) => {
-      if (init?.method === 'POST') {
-        sent.push(JSON.parse(String(init.body)))
-        return Response.json({})
-      }
-      return fail
-        ? Response.json(
-            { error: { code: 'UNAVAILABLE', message: 'Indisponível' } },
-            { status: 503 },
-          )
-        : Response.json({ items: [library], nextCursor: null })
-    }
+    globalThis.fetch = Object.assign(
+      async (_path: RequestInfo | URL, init?: RequestInit) => {
+        if (init?.method === 'POST') {
+          sent.push(JSON.parse(String(init.body)))
+          return Response.json({})
+        }
+        return fail
+          ? Response.json(
+              { error: { code: 'UNAVAILABLE', message: 'Indisponível' } },
+              { status: 503 },
+            )
+          : Response.json({ items: [library], nextCursor: null })
+      },
+      { preconnect: originalFetch.preconnect },
+    )
     render(<Harness />)
     fillNewProgram()
     fireEvent.change(screen.getByLabelText('O que a bolsa cobre'), { target: { value: 'library' } })
