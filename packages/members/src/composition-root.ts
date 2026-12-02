@@ -1447,7 +1447,7 @@ export async function createApplication(env: Env): Promise<Application> {
         : null,
   })
   // P1-02 (A1+A2 etapa 1): classificação dos fatos de aula antigos, só administração.
-  const learningHistory = createLearningHistory({ db, env, clock })
+  const learningHistory = createLearningHistory({ db, env, clock, logger })
   // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
   const familyProfileSources = new FamilyProfileSourcesService(
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN

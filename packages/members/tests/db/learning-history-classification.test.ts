@@ -344,6 +344,50 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ).toBeInstanceOf(StaffConversationAuthorityUnavailableError)
     })
 
+    test('prévia: criança canônica excluída vai para revisão; cerca adulta é conferida por pessoa', async () => {
+      // Review 3075ad251: a deleted canonical learner was proposed and every apply was refused.
+      const r = subjectRange(),
+        kids = await lesson('kids'),
+        adult = await lesson('adult'),
+        creator = randomUUID(),
+        deleted = r.id(1),
+        openAdult = r.id(2),
+        fencedAdult = r.id(3)
+      await allFacts(deleted, creator, kids)
+      await allFacts(openAdult, openAdult, adult)
+      await allFacts(fencedAdult, fencedAdult, adult)
+      await current()
+        .db.insert(canonicalLearnerProfiles)
+        .values({
+          profileId: deleted,
+          creatorAccountSnapshotId: creator,
+          createdAt: new Date(base - 60_000),
+          deletedAt: new Date(base - 30_000),
+        })
+      await current()
+        .db.insert(accountDeletionFences)
+        .values({ accountId: fencedAdult, createdAt: new Date(base - 1000) })
+      const plan = await capture(r.after, 3),
+        records = new Map<string, HistoryIdentityRecord>([
+          [deleted, learnerRecord(deleted, creator)],
+          [openAdult, adultRecord(openAdult)],
+          [fencedAdult, adultRecord(fencedAdult)],
+        ]),
+        preview = await previews().preview(
+          inspectionFor(
+            proof(),
+            plan.items.map((row) => records.get(row.subjectId) as HistoryIdentityRecord),
+          ),
+          plan.id,
+        ),
+        by = (id: string) => preview.subjects.find((row) => row.subjectId === id)
+      expect(by(deleted)?.identityCase).toBe('learner_conflict')
+      expect(by(deleted)?.proposal).toEqual({ state: 'needs_review' })
+      expect(by(openAdult)?.identityCase).toBe('adult_only')
+      expect(by(fencedAdult)?.identityCase).toBe('adult_fenced')
+      expect(preview.totals.familiesGated).toBe(0)
+    })
+
     test('prévia propõe cada caso de identidade, bloqueia aula de outro espaço e proveniência divergente', async () => {
       const r = subjectRange(),
         kids = await lesson('kids'),

@@ -13,10 +13,14 @@ HISTORY_LEARNER_GATE_REQUIRED) ou creation-quota+cerca adulta → advisory sujei
 item FOR UPDATE → head CAS → courses SHARE; binding + preenche só account_id NULL
 de lesson_evidence/studio_submissions, hash antes/depois e segunda leitura após a
 decisão. Writers antigos não tomam essas travas: a etapa 2 precisa retirá-los.
+Lote: uma inspeção Auth POR ITEM (janela própria); ForbiddenError vira FORBIDDEN e
+erro inesperado vira HISTORY_ITEM_FAILED + restantes not_attempted, sem perder os
+gravados. Proposta ≤1000 aulas (lessonHistoryProposal); canônica excluída =
+learner_conflict; cerca adulta da coorte num statement (unnest).
 Rotas /members/admin/learning-history (requireAdmin, sessão regular, sem perfil/
 suporte/desktop, no-store, decisions1MiB); DI learning-history.composition.ts só
 com Auth configurado. Coverage é varredura completa na janela2s: pode dar503 em
-escala. SQL9/86, HTTP+serviço+journal14/103. Nenhuma rota de aluno mudou; staging
+escala. SQL10/91, HTTP5+serviço7+proposta2+journal3; revisão de 3075ad251 com RED/GREEN. Nenhuma rota de aluno mudou; staging
 e etapa 2 com a coordenação. Guia docs/implantacao/fase-1/classificacao-aprendizagem.md.
 
 ## Members completo para o probe da P1-02 (02/12/2026, só teste)

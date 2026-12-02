@@ -23,22 +23,29 @@ import {
 const at = Date.parse('2026-12-02T00:00:00.000Z')
 const sha = 'c'.repeat(64)
 
-function proof(request: StaffConversationRequest, role: 'admin' | 'staff' = 'admin') {
+function proof(
+  request: StaffConversationRequest,
+  role: 'admin' | 'staff' = 'admin',
+  now: number = at,
+) {
   return {
     state: 'resolved' as const,
     request,
     role,
     userVersion: 0,
-    checkedAt: new Date(at).toISOString(),
-    validUntil: new Date(at + 2000).toISOString(),
+    checkedAt: new Date(now).toISOString(),
+    validUntil: new Date(now + 2000).toISOString(),
   }
 }
 
-function inspection(request: HistoryIdentityInspectionRequest): HistoryIdentityInspection {
+function inspection(
+  request: HistoryIdentityInspectionRequest,
+  now: number = at,
+): HistoryIdentityInspection {
   const records = request.ids.map((id) => ({ id, account: null, profile: null, creation: null }))
   return {
     request,
-    operator: proof({ actor: request.actor, action: 'manage' }),
+    operator: proof({ actor: request.actor, action: 'manage' }, 'admin', now),
     records,
     snapshotHash: sha256Hex(canonicalHistoryIdentityRecords(records)),
   }
@@ -65,6 +72,8 @@ function harness(
     classify?: LessonHistoryClassificationRepository['classify']
     role?: 'admin' | 'staff'
     denied?: boolean
+    /** Milliseconds each classify call takes on the injected clock. */
+    classifyTakes?: number
   } = {},
 ) {
   let time = at
@@ -110,6 +119,7 @@ function harness(
   const classifier: LessonHistoryClassificationRepository = {
     classify: async (...args) => {
       calls.classify++
+      time += options.classifyTakes ?? 0
       if (options.classify) return options.classify(...args)
       throw new Error('classify não configurado')
     },
@@ -126,7 +136,7 @@ function harness(
     {
       inspect: async (request) => {
         calls.inspect++
-        return inspection(request)
+        return inspection(request, time)
       },
     },
     plans,
@@ -206,7 +216,7 @@ test('lote: recusa por pessoa não interrompe; Auth indisponível interrompe o r
   let index = 0
   const h = harness({
     classify: async (source, command, assertCurrent) => {
-      expect(source.request.ids).toEqual(items.map((row) => row.subjectId))
+      expect(source.request.ids).toEqual([command.subjectId])
       expect(typeof assertCurrent).toBe('function')
       const current = index++
       if (current === 0) throw new LessonHistoryLearnerGateRequiredError()
@@ -215,7 +225,7 @@ test('lote: recusa por pessoa não interrompe; Auth indisponível interrompe o r
     },
   })
   const { results } = await h.service.classify(actor(), { items })
-  expect(h.calls.inspect).toBe(1)
+  expect(h.calls.inspect).toBe(3)
   expect(results.map((row) => row.state)).toEqual([
     'refused',
     'recorded',
@@ -226,7 +236,7 @@ test('lote: recusa por pessoa não interrompe; Auth indisponível interrompe o r
   expect(h.calls.classify).toBe(3)
 })
 
-test('conflito de domínio vira recusa do item; falha inesperada sobe e não é mascarada', async () => {
+test('conflito de domínio vira recusa do item; falha inesperada vira recusa e encerra o lote', async () => {
   const conflict = harness({
     classify: async () => {
       throw new HistoryClassificationConflictError()
@@ -234,14 +244,44 @@ test('conflito de domínio vira recusa do item; falha inesperada sobe e não é 
   })
   const { results } = await conflict.service.classify(actor(), { items: [item()] })
   expect(results[0]).toMatchObject({ state: 'refused', code: 'HISTORY_CLASSIFICATION_CONFLICT' })
+  // Review 3075ad251: an unexpected error after committed items used to discard every result.
+  const items = [item(), item(), item(), item()]
+  let index = 0
   const broken = harness({
-    classify: async () => {
-      throw new TypeError('quebrou')
+    classify: async (_source, command) => {
+      const current = index++
+      if (current === 0) return { state: 'recorded', decision: { id: command.id } as never }
+      if (current === 1) throw new ForbiddenError('Conta cercada.')
+      throw Object.assign(new Error('duplicate key'), { code: '23505' })
     },
   })
-  const failure = await broken.service.classify(actor(), { items: [item()] }).then(
-    () => null,
+  const outcome = await broken.service.classify(actor(), { items }).then(
+    (value) => value,
     (e) => e,
   )
-  expect(failure).toBeInstanceOf(TypeError)
+  expect(outcome instanceof Error).toBe(false)
+  expect(outcome.results.map((row: { state: string }) => row.state)).toEqual([
+    'recorded',
+    'refused',
+    'refused',
+    'not_attempted',
+  ])
+  expect(outcome.results[1]).toMatchObject({ code: 'FORBIDDEN' })
+  expect(outcome.results[2]).toMatchObject({ code: 'HISTORY_ITEM_FAILED' })
+})
+
+test('cada pessoa do lote tem a própria janela do Auth: um lote lento não vence no meio', async () => {
+  // Review 3075ad251: one inspection served the whole batch, so items after ~2 s all failed.
+  const items = [item(), item(), item()]
+  const h = harness({
+    classifyTakes: 1500,
+    classify: async (_source, command, assertCurrent) => {
+      assertCurrent?.()
+      expect(typeof assertCurrent).toBe('function')
+      return { state: 'recorded', decision: { id: command.id } as never }
+    },
+  })
+  const { results } = await h.service.classify(actor(), { items })
+  expect(results.map((row) => row.state)).toEqual(['recorded', 'recorded', 'recorded'])
+  expect(h.calls.inspect).toBe(3)
 })

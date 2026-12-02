@@ -3,13 +3,17 @@
 ## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
 
 /admin/historico-aprendizagem (admin|superadmin) e BFF src/server/learning-history.ts
-→ /api/learning-history/{coverage,plans,plans/[planId],plans/[planId]/preview,decisions},
+→ /api/learning-history/{cobertura,plans,plans/[planId],plans/[planId]/preview,decisions}
+(⚠️ não usar o segmento `coverage`: o .gitignore da raiz ignora a pasta e o arquivo some do commit),
 private no-store. Modelo puro em src/lib/learning-history.ts: seleção padrão só
 classified sem decisão; confirmLearnerHistory só nos sujeitos com aula de criança;
 replaces = currentDecisionId; lotes ≤50 itens e 1.000.000 bytes, enviados um por vez.
 Crianças exigem um passo próprio (crianças e famílias bloqueadas + caixa). Componente
 testado em processo isolado (tests/fixtures/learning-history-ui.tsx). Não aplica
 nada na staging por si; quem executa é a coordenação (classificacao-aprendizagem.md).
+Exceção à regra dos IDs: a tabela mostra o código curto de cada pessoa e o código da
+captura, porque a página não busca nomes (privacidade) e o código é o que reabre a captura.
+Lote recusado mantém o aviso e o motivo digitado e reabre a captura (heads novos).
 
 ## Remoção adulta V2: confirmação não equivale à execução
 

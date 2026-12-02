@@ -43,6 +43,7 @@ export class LearningHistoryService {
     private readonly previews: LessonHistoryPreviewReader,
     private readonly classifier: LessonHistoryClassificationRepository,
     private readonly clock: () => Date,
+    private readonly logger?: { error(event: string, fields: Record<string, unknown>): void },
   ) {}
 
   private async manage(actor: Actor) {
@@ -114,15 +115,13 @@ export class LearningHistoryService {
     return result
   }
 
-  /** One Auth inspection for the batch, then one transaction per subject, in order. */
+  /**
+   * One transaction per subject, in order, each with its own Auth inspection taken before any lock:
+   * a batch never outlives a 2 s authority window. Results of committed items always come back;
+   * an unexpected failure is reported on its item and stops the rest (not attempted).
+   */
   async classify(actor: Actor, input: unknown): Promise<{ results: LessonHistoryBatchResult[] }> {
     const batch = ClassifyLessonHistoryBatchSchema.parse(input),
-      request = HistoryIdentityInspectionRequestSchema.parse({
-        actor,
-        ids: batch.items.map((item) => item.subjectId),
-      }),
-      inspection = await this.identities.inspect(request),
-      source = captureHistoryIdentitySource(inspection, request, this.clock),
       results: LessonHistoryBatchResult[] = []
     let stopped = false
     for (const item of batch.items) {
@@ -131,26 +130,36 @@ export class LearningHistoryService {
         continue
       }
       try {
-        const outcome = await this.classifier.classify(
-          source.inspection,
-          item,
-          source.assertCurrent,
-        )
+        const request = HistoryIdentityInspectionRequestSchema.parse({
+            actor,
+            ids: [item.subjectId],
+          }),
+          inspection = await this.identities.inspect(request),
+          source = captureHistoryIdentitySource(inspection, request, this.clock),
+          outcome = await this.classifier.classify(source.inspection, item, source.assertCurrent)
         results.push({ id: item.id, subjectId: item.subjectId, ...outcome })
       } catch (cause) {
-        if (
-          cause instanceof StaffConversationAuthorityUnavailableError ||
-          cause instanceof HistoryIdentitySourceUnavailableError
-        )
+        const refused = (code: string, message: string) =>
+          results.push({ id: item.id, subjectId: item.subjectId, state: 'refused', code, message })
+        if (cause instanceof DomainError) {
+          if (
+            cause instanceof StaffConversationAuthorityUnavailableError ||
+            cause instanceof HistoryIdentitySourceUnavailableError
+          )
+            stopped = true
+          refused(cause.code, cause.message)
+        } else if (cause instanceof ForbiddenError) refused('FORBIDDEN', cause.message)
+        else {
           stopped = true
-        if (!(cause instanceof DomainError)) throw cause
-        results.push({
-          id: item.id,
-          subjectId: item.subjectId,
-          state: 'refused',
-          code: cause.code,
-          message: cause.message,
-        })
+          this.logger?.error('learning_history.classify_item_failed', {
+            subjectId: item.subjectId,
+            error: cause instanceof Error ? cause.name : typeof cause,
+          })
+          refused(
+            'HISTORY_ITEM_FAILED',
+            'Não consegui registrar esta decisão. As seguintes não foram tentadas.',
+          )
+        }
       }
     }
     return { results }

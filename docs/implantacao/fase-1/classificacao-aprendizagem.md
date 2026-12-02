@@ -58,8 +58,9 @@ famílias que passam a ter criança canônica e ficam com a exclusão antiga blo
 
 ## Aplicação
 
-O comando é por sujeito, até 50 por pedido, cada um com um nonce próprio. Uma inspeção Auth serve
-ao lote todo. Cada item leva:
+O comando é por sujeito, até 50 por pedido, cada um com um nonce próprio. **Cada item tem a própria
+inspeção Auth**, feita antes das travas, e a transação dele cabe nessa janela de 2 s: um lote lento
+não vence no meio. Cada item leva:
 - `expectedPlanHash`, `expectedSourceHash` e `expectedIdentityHash`;
 - `replaces` e `reason` (20..2000);
 - `decision`;
@@ -85,8 +86,11 @@ Janela vencida, CAS falho, fonte alterada ou divergência desfazem tudo: binding
 perfil canônico e decisão. Nenhum HTTP roda sob trava. Nada é apagado, e nenhum dado de aluno é
 copiado.
 
-Um lote continua depois de uma recusa de item (`refused` com código). Ele para em `not_attempted`
-quando a autoridade fica indisponível.
+Um lote continua depois de uma recusa de item: `refused` com o código de domínio, ou `FORBIDDEN`
+quando a cerca de uma conta recusa. Ele para, com os itens restantes em `not_attempted`, quando a
+autoridade fica indisponível ou quando um erro inesperado acontece. No erro inesperado o item sai
+como `HISTORY_ITEM_FAILED` e há um log `learning_history.classify_item_failed`. Os resultados dos
+itens já gravados sempre voltam.
 
 ## Exposição
 
@@ -105,7 +109,7 @@ quando a autoridade fica indisponível.
   `kids-access-policy` nega o caminho para responsável e aluno.
 - **Admin:** a página `/admin/historico-aprendizagem` (admin e superadmin; item "Histórico de
   aprendizagem" no menu) e o BFF `src/server/learning-history.ts`, mais as rotas
-  `/api/learning-history/*`. A página tem:
+  `/api/learning-history/*` (a cobertura em `/api/learning-history/cobertura`). A página tem:
   - a cobertura;
   - a captura, ou a abertura de uma captura pelo código;
   - a tabela da proposta. Já vêm marcados só os sujeitos `classified` e ainda sem decisão;
@@ -131,6 +135,15 @@ quando a autoridade fica indisponível.
   justificadas" do roteiro abaixo.
 - A troca de kind de um binding existente é recusada (`already_bound`): um fato vinculado não muda
   de dono.
+- **Teto por decisão:** a proposta leva no máximo 1000 aulas por pessoa
+  (`LESSON_HISTORY_DECISION_LESSONS_MAX`). O restante continua sem binding e volta numa captura
+  seguinte, onde uma nova decisão (`replaces`) o acrescenta ao mesmo espaço.
+- **Conferência de 200 pessoas:** a cerca adulta é lida num statement só para toda a coorte. O resumo
+  das 11 fontes e os hashes continuam dentro da janela de 2 s, então uma coorte grande pode responder
+  503. A página captura 50 por padrão; se a staging mostrar 503 nessa faixa, o próximo passo é
+  reduzir a coorte ou medir os índices, sem alargar a janela.
+- Uma criança com perfil canônico já excluído vai para revisão (`learner_conflict`): a aplicação
+  recusaria a materialização.
 
 ## Roteiro de staging (a coordenação executa)
 
@@ -163,7 +176,7 @@ diferença entre a cobertura e as decisões.
 ## Provas locais
 
 - **SQL** (`tests/db/learning-history-classification.test.ts`, PostgreSQL 16 com
-  `ACCESS_RIGHTS_TEST_REQUIRED=1`): **9/86**. Cobrem:
+  `ACCESS_RIGHTS_TEST_REQUIRED=1`): **10/91**. Cobrem:
   - limites e replay da coorte;
   - os casos da proposta: mesmo UUID, arquivado, removal, criador divergente, `kids_journey`
     incoerente e aula adulta para criança;
@@ -171,8 +184,9 @@ diferença entre a cobertura e as decisões.
   - o gate das crianças, o CAS do head e a fonte alterada entre a conferência e a aplicação;
   - a janela vencida com rollback integral e a troca de kind recusada;
   - o controle ponta a ponta: o leitor nativo deixa de responder 409, e a purga antiga continua
-    recusando a criança canônica.
-- **Members HTTP e serviço:** rotas 5, serviço 6 e journal 3, num total de **14/103**.
+    recusando a criança canônica;
+  - a criança canônica excluída e a cerca adulta lida por pessoa num statement só.
+- **Members HTTP, serviço e proposta:** rotas 5, serviço 7, proposta 2 e journal 3.
 - **Gateway:** unidade **375/3819**, incluindo a configuração nova (2/48).
 - **Admin:** modelo, BFF, componente (processo isolado, 2/14) e menu, num total de **26/158**.
 - Typecheck de Core, Members, Gateway e Admin sem erros; Biome limpo nos pacotes tocados.
@@ -181,3 +195,20 @@ Pendentes:
 - os runs remotos deste SHA;
 - a execução na staging (coordenação);
 - a etapa 2 (corte conjunto dos consumidores e retirada dos writers antigos).
+
+## Revisão independente de `3075ad251` (02/12/2026)
+
+Dez achados, sete importantes e três menores, todos tratados no commit seguinte:
+
+| # | Achado | RED | GREEN |
+|---|---|---|---|
+| 1 | Rota BFF `/api/learning-history/coverage` fora do commit: o `.gitignore` da raiz ignora `coverage` | `git check-ignore` apontava `.gitignore:18` e `git ls-tree 3075ad251` não listava o arquivo | Segmento renomeado para `cobertura`; o arquivo deixa de ser ignorado; BFF e componente 3/25 |
+| 2 | Uma inspeção Auth servia ao lote inteiro: depois de cerca de 2 s, os itens restantes falhavam | Serviço: item de 1,5 s, o segundo vencia | Inspeção por item; serviço 7/31 |
+| 3 | Conferência com uma consulta de cerca adulta por pessoa dentro da janela de 2 s | Estrutural (o tempo em escala não foi reproduzido localmente) | Uma consulta para a coorte toda, com a semântica conferida por pessoa no SQL (fechada e aberta) |
+| 4 | Lote recusado: o aviso e o motivo sumiam ao reabrir a captura | Componente: o alerta ausente depois de 503 | O aviso e o motivo ficam, e a captura reabre com os heads novos; 3/16 |
+| 5 | Erro inesperado no meio do lote descartava os resultados já gravados (500) | Serviço: `ForbiddenError` e 23505 derrubavam a resposta | `FORBIDDEN` por item; inesperado vira `HISTORY_ITEM_FAILED`, com o resto `not_attempted` e log |
+| 6 | Pessoa com mais de 1000 aulas gerava um comando que o schema recusa (400 no lote) | Proposta: 1001 aulas | Teto de 1000 por decisão, o restante numa captura seguinte; 2/6 |
+| 7 | Criança canônica excluída era proposta, e a aplicação sempre recusava | SQL: `learner_only` em vez de `learner_conflict` | `deletedAt` vira `learner_conflict`; SQL 10/91 |
+| 8 | Comentário do Gateway sobre a janela por transação | — | Corrigido junto com o #2 |
+| 9 | Travessão no texto visível do Admin | — | "Nenhuma" |
+| 10 | IDs no texto visível do Admin | — | Exceção justificada no `CLAUDE.md` do Admin: a página não busca nomes, e o código reabre a captura |

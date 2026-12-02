@@ -26,7 +26,8 @@ export function learningHistoryGatewayRoutes(transforms: Route['transforms']): R
     transforms,
     rateLimit: { max: limit, windowMs: 60_000, by: 'principal' },
     ...(method === 'GET' ? {} : { maxBodyBytes, audit: {} }),
-    // Up to 50 sequential short transactions, each bounded by its 2 s authority window.
+    // Up to 50 sequential items, each with its own Auth inspection and a transaction inside that
+    // 2 s window (one Auth round trip plus one short transaction per item).
     ...(id === 'decisions' ? { timeoutMs: 120_000 } : {}),
   }))
 }

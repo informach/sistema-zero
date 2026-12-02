@@ -2,6 +2,7 @@ import {
   canonicalHistoryIdentityRecords,
   type HistoryIdentityInspection,
   type HistoryIdentityRecord,
+  LESSON_HISTORY_DECISION_LESSONS_MAX,
   type LessonHistoryBlocker,
   type LessonHistoryCourseFit,
   type LessonHistoryIdentityCase,
@@ -11,12 +12,12 @@ import {
   type LessonHistorySubjectPreview,
 } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import { HistoryClassificationConflictError } from '../../../domain/conversations/conversation-history-classification'
 import { captureHistoryIdentitySource } from '../../../domain/conversations/history-identity-source'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { LessonHistoryPreviewReader } from '../../../domain/learning-history/lesson-history'
-import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
+import { adultNamespaceClosed } from './adult-namespace-lifecycle'
 import {
   type ConversationHistoryTransaction,
   withConversationHistoryAuthority,
@@ -74,9 +75,38 @@ export function lessonHistoryDivergent(lesson: LessonHistoryLesson, creator: str
   return lesson.provenanceAccounts.some((account) => account !== creator)
 }
 
+/**
+ * Proposal for one subject: the lessons without blockers go to the single fitting namespace, at most
+ * LESSON_HISTORY_DECISION_LESSONS_MAX per decision. The rest stays unbound and comes back in a later
+ * capture, where a new decision replaces this one and adds them to the same namespace.
+ */
+export function lessonHistoryProposal(
+  single: Kind | null,
+  previews: readonly Pick<LessonHistoryLessonPreview, 'lessonId' | 'blockers'>[],
+): { proposal: LessonHistorySubjectPreview['proposal']; assignable: string[] } {
+  const assignable = single
+    ? previews
+        .filter((row) => row.blockers.length === 0)
+        .slice(0, LESSON_HISTORY_DECISION_LESSONS_MAX)
+        .map((row) => row.lessonId)
+    : []
+  return {
+    assignable,
+    proposal:
+      single && assignable.length
+        ? { state: 'classified', assignments: [{ subjectKind: single, lessonIds: assignable }] }
+        : { state: 'needs_review' },
+  }
+}
+
 function identityCase(
   record: HistoryIdentityRecord,
-  facts: { canonicalCreator: string | null; earnedAccount: string | null; adultClosed: boolean },
+  facts: {
+    canonicalCreator: string | null
+    canonicalDeleted: boolean
+    earnedAccount: string | null
+    adultClosed: boolean
+  },
 ): LessonHistoryIdentityCase {
   if (!record.account && !record.profile) return 'missing'
   if (record.account && record.profile) return 'same_uuid'
@@ -84,7 +114,9 @@ function identityCase(
     const creator = record.profile.recordCreatorAccountId
     if (record.profile.status !== 'active') return 'inactive'
     if (record.creation && record.creation.creatorAccountId !== creator) return 'creator_divergent'
+    // A deleted canonical learner is terminal: lockCanonicalLearnerProfile refuses it.
     if (
+      facts.canonicalDeleted ||
       (facts.canonicalCreator !== null && facts.canonicalCreator !== creator) ||
       (facts.earnedAccount !== null && facts.earnedAccount !== creator)
     )
@@ -145,22 +177,41 @@ export class DrizzleLessonHistoryPreviewReader implements LessonHistoryPreviewRe
               .select({
                 profileId: canonicalLearnerProfiles.profileId,
                 creator: canonicalLearnerProfiles.creatorAccountSnapshotId,
+                deletedAt: canonicalLearnerProfiles.deletedAt,
               })
               .from(canonicalLearnerProfiles)
               .where(inArray(canonicalLearnerProfiles.profileId, subjectIds)),
             earned = await tx
               .select({ userId: kidsJourneyEarned.userId, accountId: kidsJourneyEarned.accountId })
               .from(kidsJourneyEarned)
-              .where(inArray(kidsJourneyEarned.userId, subjectIds))
+              .where(inArray(kidsJourneyEarned.userId, subjectIds)),
+            // One statement for every adult candidate, not one round trip per subject.
+            adultIds = plan.items
+              .filter((_, index) => inspection.records[index]?.account)
+              .map((item) => item.subjectId),
+            closedAdults = new Set(
+              adultIds.length
+                ? (
+                    await tx.execute<{ id: string; closed: boolean }>(
+                      sql`select ids.id::text as id, ${adultNamespaceClosed(sql.raw('ids.id'))} as closed
+                        from unnest(array[${sql.join(
+                          adultIds.map((id) => sql`${id}`),
+                          sql`,`,
+                        )}]::uuid[]) as ids(id)`,
+                    )
+                  )
+                    .filter((row) => row.closed === true)
+                    .map((row) => row.id)
+                : [],
+            )
           const subjects: LessonHistorySubjectPreview[] = []
           for (const [index, item] of plan.items.entries()) {
             const record = inspection.records[index] as HistoryIdentityRecord,
               canonicalRow = canonical.find((row) => row.profileId === item.subjectId),
-              adultClosed = record.account
-                ? await isAdultNamespaceClosed(tx, item.subjectId)
-                : false,
+              adultClosed = Boolean(record.account) && closedAdults.has(item.subjectId),
               kase = identityCase(record, {
                 canonicalCreator: canonicalRow?.creator ?? null,
+                canonicalDeleted: Boolean(canonicalRow?.deletedAt),
                 earnedAccount:
                   earned.find((row) => row.userId === item.subjectId)?.accountId ?? null,
                 adultClosed,
@@ -201,16 +252,7 @@ export class DrizzleLessonHistoryPreviewReader implements LessonHistoryPreviewRe
                 blockers,
               }
             })
-            const assignable = single
-                ? previews.filter((row) => row.blockers.length === 0).map((row) => row.lessonId)
-                : [],
-              proposal: LessonHistorySubjectPreview['proposal'] =
-                single && assignable.length
-                  ? {
-                      state: 'classified',
-                      assignments: [{ subjectKind: single, lessonIds: assignable }],
-                    }
-                  : { state: 'needs_review' },
+            const { proposal, assignable } = lessonHistoryProposal(single, previews),
               chosen = new Set(assignable),
               fills = previews
                 .filter((row) => chosen.has(row.lessonId))

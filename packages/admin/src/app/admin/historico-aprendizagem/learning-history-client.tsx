@@ -75,7 +75,7 @@ export function LearningHistoryClient() {
   const loadCoverage = useCallback(async () => {
     setCoverageFailed(false)
     try {
-      const value = await apiGet<LessonHistoryCoverage>('/api/learning-history/coverage')
+      const value = await apiGet<LessonHistoryCoverage>('/api/learning-history/cobertura')
       if (mounted.current) setCoverage(value)
     } catch {
       if (mounted.current) setCoverageFailed(true)
@@ -172,6 +172,7 @@ export function LearningHistoryClient() {
     setBusy('record')
     setError(null)
     const all: LessonHistoryBatchResult[] = []
+    let failure: string | null = null
     try {
       for (const items of batches) {
         const response = await apiSend<{ results: LessonHistoryBatchResult[] }>(
@@ -183,16 +184,23 @@ export function LearningHistoryClient() {
         if (response.results.some((row) => row.state === 'not_attempted')) break
       }
     } catch (cause) {
-      if (mounted.current) setError(learningHistoryErrorMessage(cause as ApiError))
+      const message = learningHistoryErrorMessage(cause as ApiError)
+      failure = all.length
+        ? `${message} As decisões da lista abaixo foram registradas; as outras não foram enviadas.`
+        : message
     }
     if (!mounted.current) return
-    setResults(all)
     setBusy(null)
-    setReason('')
     setStep('select')
     setGateConfirmed(false)
+    // A failed request keeps the typed reason for the retry; a complete one starts clean.
+    if (!failure) setReason('')
     void loadCoverage()
-    await openPlan(preview.planId).then(() => setResults(all))
+    // Reopen the plan so retries carry the new heads; the results and the error come back after it.
+    await openPlan(preview.planId)
+    if (!mounted.current) return
+    setResults(all)
+    if (failure) setError(failure)
   }
 
   return (
@@ -338,9 +346,9 @@ export function LearningHistoryClient() {
                             <span className="ml-2 text-muted-foreground text-xs">já decidida</span>
                           ) : null}
                         </TableCell>
-                        <TableCell>{blocked ? `${blocked} aulas` : '—'}</TableCell>
+                        <TableCell>{blocked ? `${blocked} aulas` : 'Nenhuma'}</TableCell>
                         <TableCell>
-                          {row.fills.lessonEvidence + row.fills.studioSubmissions || '—'}
+                          {row.fills.lessonEvidence + row.fills.studioSubmissions || 'Nenhuma'}
                         </TableCell>
                       </TableRow>
                     )

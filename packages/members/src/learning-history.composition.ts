@@ -22,6 +22,7 @@ export function createLearningHistory(input: {
     REQUIRE_ADMIN: boolean
   }>
   clock: () => Date
+  logger?: { error(event: string, fields: Record<string, unknown>): void }
 }): { httpDeps: { learningHistory?: Parameters<typeof learningHistoryAdminRoutes>[0] } } {
   const { env, clock, db } = input
   if (!env.AUTH_BASE_URL || !env.AUTH_INTERNAL_TOKEN) return { httpDeps: {} }
@@ -33,6 +34,7 @@ export function createLearningHistory(input: {
     new DrizzleLessonHistoryPreviewReader(db, clock),
     new DrizzleLessonHistoryClassificationRepository(db, clock),
     clock,
+    input.logger,
   )
   return {
     httpDeps: {

@@ -127,7 +127,7 @@ test('captura, confere, pede o passo das crianças e manda o gate só para a cri
       method = init?.method ?? 'GET',
       body = init?.body ? JSON.parse(String(init.body)) : undefined
     sent.push({ url, method, body })
-    if (url.endsWith('/coverage'))
+    if (url.endsWith('/cobertura'))
       return reply({
         checkedAt: '2026-12-02T12:00:00.000Z',
         unboundSubjects: decided ? 1 : 3,
@@ -201,7 +201,7 @@ test('captura, confere, pede o passo das crianças e manda o gate só para a cri
 test('erro do servidor aparece com a frase da tela e não registra nada', async () => {
   globalThis.fetch = (async (input: RequestInfo | URL) => {
     const url = String(input)
-    if (url.endsWith('/coverage'))
+    if (url.endsWith('/cobertura'))
       return reply({ error: { code: 'STAFF_AUTHORITY_UNAVAILABLE', message: 'x' } }, 503)
     if (url.includes('/plans/'))
       return reply({ error: { code: 'HISTORY_CLASSIFICATION_CONFLICT', message: 'x' } }, 409)
@@ -219,4 +219,41 @@ test('erro do servidor aparece com a frase da tela e não registra nada', async 
   expect(
     document.querySelector('[role="alert"]')?.textContent?.includes('mudaram desde a conferência'),
   ).toBe(true)
+})
+
+test('lote recusado pelo servidor mantém o aviso e o motivo digitado', async () => {
+  // Review 3075ad251: reopening the plan after a failed batch cleared the error and the reason.
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input),
+      method = init?.method ?? 'GET'
+    if (url.endsWith('/cobertura'))
+      return reply({
+        checkedAt: '2026-12-02T12:00:00.000Z',
+        unboundSubjects: 3,
+        unboundLessons: 3,
+        bySource: {},
+        heads: { classified: 0, needsReview: 0 },
+      })
+    if (url.endsWith('/preview')) return reply(preview)
+    if (url.endsWith(`/plans/${planId}`)) return reply(plan)
+    if (url.endsWith('/decisions') && method === 'POST')
+      return reply({ error: { code: 'STAFF_AUTHORITY_UNAVAILABLE', message: 'x' } }, 503)
+    return reply({}, 404)
+  }) as typeof fetch
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  roots.push({ root, container })
+  await act(async () => root.render(<LearningHistoryClient />))
+  await settle()
+  await type('lh-plan', planId)
+  await click(button('Abrir'))
+  const adultOnly = [...document.querySelectorAll<HTMLInputElement>('input[aria-label^="Incluir"]')]
+  await click(adultOnly[1] as HTMLInputElement)
+  const motivo = 'Conferido com o curso e a família de cada pessoa.'
+  await type('lh-reason', motivo)
+  await click(button('Registrar 1 decisão'))
+  const alert = document.querySelector('[role="alert"]')?.textContent ?? ''
+  expect(alert.includes('Não consegui confirmar a sua autorização agora')).toBe(true)
+  expect((document.getElementById('lh-reason') as HTMLTextAreaElement).value).toBe(motivo)
 })

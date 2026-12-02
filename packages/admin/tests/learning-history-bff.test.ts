@@ -16,7 +16,7 @@ mock.module('../src/server/gateway', () => ({
 }))
 afterAll(() => mock.module('../src/server/gateway', () => originalGateway))
 
-const coverage = await import('../src/app/api/learning-history/coverage/route')
+const coverage = await import('../src/app/api/learning-history/cobertura/route')
 const plans = await import('../src/app/api/learning-history/plans/route')
 const plan = await import('../src/app/api/learning-history/plans/[planId]/route')
 const preview = await import('../src/app/api/learning-history/plans/[planId]/preview/route')

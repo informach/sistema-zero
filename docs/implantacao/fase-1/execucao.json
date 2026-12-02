@@ -1252,16 +1252,15 @@
           "kind": "lesson_history_classification_stage1_local",
           "runbook": "docs/implantacao/fase-1/classificacao-aprendizagem.md",
           "migration": "members/0204_naive_sphinx",
-          "sqlPassed": 9,
-          "sqlAssertions": 86,
-          "membersHttpServicePassed": 14,
-          "membersHttpServiceAssertions": 103,
+          "sqlPassed": 10,
+          "sqlAssertions": 91,
+          "membersHttpServicePassed": 17,
           "gatewayUnitPassed": 375,
           "gatewayUnitAssertions": 3819,
           "adminPassed": 26,
           "adminAssertions": 158,
           "failed": 0,
-          "qualification": "Classificação qualificada dos fatos de aula antigos: coorte durável, conferência pelos fatos Auth implantados (f1e2417e6), decisão imutável por sujeito com head CAS, bindings e preenchimento só de account_id NULL com hash antes/depois, gate explícito das crianças. Rotas admin Members, Gateway e página Admin com passo próprio das crianças. Nenhuma rota de aluno mudou; writers antigos ainda fora das travas (etapa 2 os retira). Cobertura é varredura completa na janela de 2s. Sem staging, sem corte dos consumidores, sem aceite; P1-02 continua aberta."
+          "qualification": "Classificação qualificada dos fatos de aula antigos: coorte durável, conferência pelos fatos Auth implantados (f1e2417e6), decisão imutável por sujeito com head CAS, bindings e preenchimento só de account_id NULL com hash antes/depois, gate explícito das crianças. Rotas admin Members, Gateway e página Admin com passo próprio das crianças. Nenhuma rota de aluno mudou; writers antigos ainda fora das travas (etapa 2 os retira). Revisão independente de 3075ad251: sete achados importantes corrigidos com RED/GREEN (rota BFF ignorada pelo .gitignore, janela por item, erros por item, aviso do lote, teto de 1000 aulas, canônica excluída, cerca adulta em lote). Cobertura é varredura completa na janela de 2s. Sem staging, sem corte dos consumidores, sem aceite; P1-02 continua aberta."
         }
       ],
       "limitations": [
