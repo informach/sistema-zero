@@ -11,6 +11,7 @@ import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import { lessonDraftCloudFor } from '@sistemazero/member-shell/lib/lesson-draft-transport'
+import { loadPintaLessonDelivery } from '@sistemazero/member-shell/lib/pinta-lesson-document'
 import { lessonStudioProjectId } from '@sistemazero/member-shell/lib/studio-project-id'
 
 import type {
@@ -24,6 +25,7 @@ import type {
 } from '@sistemazero/member-shell/lib/types'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { resumoDoDesenho } from './pinta-delivery-summary'
 
 type Fixture = {
   slug: string
@@ -155,32 +157,7 @@ function glbDe(dataUrl: string | undefined) {
  *   rascunho da conta grava (`lesson-studio-draft.ts`: conferido e `replaceLocalProject`) e roda
  *   numa página SEM o Estúdio montado (o salvamento dele gravaria por cima).
  */
-/**
- * Um desenho do Pinta como ele viaja (`pintaAssetToWire`), resumido para o teste: o tamanho do
- * quadro e, por animação, os pixels de cada quadro (as camadas, uma lista de números por camada).
- */
-function resumoDoDesenho(asset: unknown) {
-  const a = asset as {
-    name: string
-    kind: string
-    frameWidth: number
-    frameHeight: number
-    animations: { name: string; frames: { data: number[] }[][] }[]
-  }
-  return {
-    name: a.name,
-    kind: a.kind,
-    frameWidth: a.frameWidth,
-    frameHeight: a.frameHeight,
-    animations: a.animations.map((animation) => ({
-      name: animation.name,
-      frames: animation.frames.map((camadas) => camadas.map((cel) => cel.data.join(',')).join('|')),
-    })),
-  }
-}
-
 function atalhosDoEnsaio(fixture: Fixture) {
-  const AULA = { namespace: '' } as const
   async function aulaDoCurso(aula: string) {
     const lessonId = fixture.lessons?.[aula]
     if (!lessonId) throw new Error(`Aula ausente: ${aula}`)
@@ -240,12 +217,26 @@ function atalhosDoEnsaio(fixture: Fixture) {
       const { lessonId, lesson } = await aulaDoCurso(aula)
       const block = lesson.blocks.find((b) => (b.content as { kind: string }).kind === 'pinta')
       if (!block) throw new Error(`A ${aula} não tem bloco de Pinta`)
-      const { asset } = (await (
-        await fetch(
-          `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(block.id)}/pinta-submission`,
-        )
-      ).json()) as { asset: unknown | null }
-      return asset ? resumoDoDesenho(asset) : null
+      const response = await fetch(
+        `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(block.id)}/pinta-submission`,
+      )
+      if (!response.ok)
+        throw new Error(`Não foi possível consultar a entrega: HTTP ${response.status}`)
+      const view: unknown = await response.json()
+      if (
+        typeof view === 'object' &&
+        view !== null &&
+        !Array.isArray(view) &&
+        Object.keys(view).length === 1 &&
+        'asset' in view &&
+        view.asset === null
+      )
+        return null
+      const document = await loadPintaLessonDelivery(view, {
+        userId: fixture.viewerId,
+        blockId: block.id,
+      })
+      return resumoDoDesenho(document.root)
     },
     async materiaisDoEstudio(aula: string) {
       const { atual } = await projetoDaAula(aula)

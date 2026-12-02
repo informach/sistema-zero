@@ -36,3 +36,7 @@ e mantém appeals pelo snapshot histórico. REDs reais e GREEN4/32+3/17;
 review final limpo.002/003 continuam abertas; SQL/tipos do novoSHA pendentes.
 Não habilitar worker ou declarar remoção final pelo ajuste de namespace.
 
+Qualificação920: SQL46779668447 passou sete serviços e tipos46779668535
+passou quatro lanes; interfaces46779668540 também passou. Não prova rollout
+nem encerra002/003.
+

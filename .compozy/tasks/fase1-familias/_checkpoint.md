@@ -1,5 +1,17 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — página durável de acompanhamento e fixture nativa em qualificação.**
+Base920 passou interfaces46779668540, SQL46779668447/7serviços e tipos46779668535/
+4lanes.047001 permanece aberta: review do fluxo real encontrou alvo ausente da
+lista após finalização. Criada página privada por referência, operador da sessão,
+sem lookup do usuário; reload/fechar/reabrir preservam acompanhamento. Admin15/82
+e revisão independente limpos, browser ampliado pendente. Capturas320/390
+inspecionadas; screenshot1280 passará a desabilitar só a animação da captura.
+Art-slotsce81 avançou e revelou helper antigo lendo referência como desenho.
+Fixture usa leitor oficial do documento inteiro, dono/bloco e tipo pixel-sprite;
+helper2/6+codec13/61 e review limpo. Nenhum produto/URL/autoridade relaxado.
+E2E remoto seguinte obrigatório. Flags e roteiroA→B continuam pendentes de046.
+
 **01/12 — Admin browser920 passou; espera caduca do CI geral localizada.**
 Run46779668540 concluiu passo de recuperação Admin com sucesso: ACK perdido,
 recarga, cancelled,21casos e isolamento de alvo/operador. Workflow/capturas ainda
