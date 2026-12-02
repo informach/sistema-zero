@@ -1,0 +1,75 @@
+{
+  "name": "Staging — autoria sem prévia retirada",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/staging-authoring-cleanup-20261202"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "docs": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 25,
+      "steps": [
+        {
+          "uses": "actions/checkout@v5"
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.13"
+          }
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile"
+        },
+        {
+          "name": "Manifestos de staging",
+          "if": "always()",
+          "run": "bun docs/aulas-interativas-tecnico/qa/validar-manifestos.ts > stage-manifests.log 2>&1"
+        },
+        {
+          "name": "Falas",
+          "if": "always()",
+          "run": "bun docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts --check > stage-voices.log 2>&1"
+        },
+        {
+          "name": "Roteiros",
+          "if": "always()",
+          "run": "python3 docs/aulas-interativas-tecnico/validar-roteiros.py > stage-scripts.log 2>&1"
+        },
+        {
+          "name": "Autoria integral de staging",
+          "if": "always()",
+          "run": "bun --no-env-file test docs/aulas-interativas-tecnico/qa > stage-tests.log 2>&1"
+        },
+        {
+          "name": "Estilo",
+          "if": "always()",
+          "run": "bun run ci > stage-style.log 2>&1"
+        },
+        {
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "staging-authoring-${{ github.run_id }}",
+            "path": "stage-*.log",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
