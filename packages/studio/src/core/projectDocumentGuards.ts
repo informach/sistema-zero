@@ -81,18 +81,18 @@ export function projectFormatVersion(raw: unknown): number {
       'future-format',
       'Este projeto foi salvo por uma versão mais nova do Estúdio. Atualize a página para abri-lo.',
     )
-  assertProjectMultiplayerFormat(raw)
   // Nenhuma versão gravou o registro antes do formato 3. Os leitores antigos o perderiam, e a
   // conversão para o 3 o aceitaria sem conferir: melhor recusar aqui e preservar o original.
-  if (
-    version !== SUPPORTED_PROJECT_FORMAT_VERSION &&
-    Object.getOwnPropertyDescriptor(raw, 'multiplayer')?.value !== undefined
-  )
-    throw new ProjectDocumentError(
-      'invalid-document',
-      'Os dados do Multiplayer não pertencem a esta versão do projeto. O original foi preservado.',
-      '$.multiplayer',
-    )
+  // Vem antes da conferência de versão: num formato antigo, "atualize a página" não resolveria.
+  if (version !== SUPPORTED_PROJECT_FORMAT_VERSION) {
+    const record = Object.getOwnPropertyDescriptor(raw, 'multiplayer')
+    if (record && (!('value' in record) || record.value !== undefined))
+      throw new ProjectDocumentError(
+        'invalid-document',
+        'Os dados do Multiplayer não pertencem a esta versão do projeto. O original foi preservado.',
+        '$.multiplayer',
+      )
+  } else assertProjectMultiplayerFormat(raw)
   return version
 }
 

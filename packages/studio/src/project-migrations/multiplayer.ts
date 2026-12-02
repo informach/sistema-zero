@@ -69,7 +69,7 @@ function refuseSession(document: Record<string, unknown>): void {
   if (Object.keys(document).some((key) => STUDIO_PROJECT_SESSION_KEYS.has(key)))
     throw new ProjectDocumentError(
       'invalid-document',
-      'O projeto guarda dados de uma sala. Nada foi convertido e o original foi preservado.',
+      'O projeto guarda dados de uma sala. Abra e salve o projeto uma vez (os dados saem ao salvar) e tente de novo. Nada foi convertido.',
     )
 }
 
@@ -102,10 +102,15 @@ export async function migrateProjectForMultiplayer(
     upgraded = result.document
     changes.push(...result.changes)
   } catch (error) {
-    if (!(error instanceof StudioProjectUpgradeError)) throw error
+    if (error instanceof StudioProjectUpgradeError)
+      throw new ProjectDocumentError(
+        error.code === 'future-format' ? 'future-format' : 'invalid-document',
+        error.message,
+      )
+    // O esquema estrito recusa um campo que o formato 3 não conhece.
     throw new ProjectDocumentError(
-      error.code === 'future-format' ? 'future-format' : 'invalid-document',
-      error.message,
+      'invalid-document',
+      'Este projeto tem dados que o formato novo não conhece. Nada foi convertido e o original foi preservado.',
     )
   }
   const document = await prepareEditableStudioProject(StudioProjectDocumentSchema.parse(upgraded))

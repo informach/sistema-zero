@@ -8,6 +8,7 @@ import { createEmptyProject, type Project } from '../core/project'
 import { projectPublicationId } from '../core/projectPublication'
 import { withoutProjectSession } from '../core/projectSession'
 import { downloadProjectAsJSON } from '../export/download'
+import { createPersistenceService } from '../persistence/service'
 import {
   importProjectSnapshot,
   loadProjectSnapshotForCloud,
@@ -468,6 +469,35 @@ describe('credenciais de sala nunca são guardadas', () => {
           [key]: 'segredo',
         }),
       ).rejects.toThrow()
+  })
+
+  test('o que vai ao host (salvar, cópia em blocos e cada mudança) sai sem dados de sala', async () => {
+    const store = createProjectStore()
+    const source = (await opened('javascript', 'classic')) as Project
+    store.setState({ project: { ...source, ...session } as Project })
+    const sent: string[] = []
+    const service = createPersistenceService(store, {
+      load: async () => null,
+      save: async (project) => {
+        sent.push(JSON.stringify(project))
+      },
+    })
+    service.handlers = {
+      onSave: (project) => {
+        sent.push(JSON.stringify(project))
+      },
+      onChange: (project) => {
+        sent.push(JSON.stringify(project))
+      },
+    }
+    await service.promoteToPro()
+    store.getState().rename('Depois de virar Pro')
+    await service.save()
+    expect(sent.length).toBeGreaterThan(3)
+    for (const text of sent) expect(text).not.toContain('segredo-')
+    expect(
+      sent.some((text) => text.includes(fixture('javascript', 'classic').record.rulesHash!)),
+    ).toBe(true)
   })
 
   test('sem credencial, o projeto devolvido é o mesmo objeto', () => {

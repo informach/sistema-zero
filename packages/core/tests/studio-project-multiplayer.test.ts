@@ -121,6 +121,8 @@ describe('versões do registro', () => {
     expect(issue(undefined)).toBeNull()
     expect(issue(configuration)).toBeNull()
     expect(issue(compiled)).toBeNull()
+    // Uma correção (terceiro número) do compilador não muda o formato das regras.
+    expect(issue({ ...compiled, rules: { ...rules, compilerVersion: '1.0.7' } })).toBeNull()
   })
 
   test('cada versão mais nova é formato futuro, mesmo com outra parte inválida', () => {
@@ -146,7 +148,7 @@ describe('versões do registro', () => {
         (key) =>
           [{ ...compiled, rules: { ...rules, [key]: 2 } }, `$.multiplayer.rules.${key}`] as const,
       ),
-      ...['1.0.1', '1.1.0', '1.10.0', '2.0.0'].map(
+      ...['1.1.0', '1.10.0', '2.0.0'].map(
         (compilerVersion) =>
           [
             { ...compiled, rules: { ...rules, compilerVersion } },

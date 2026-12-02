@@ -149,6 +149,7 @@ describe('conversão pura', () => {
         'invalid-document',
       ],
       [{ ...legacyGame(), formatVersion: 4 }, { javascriptRelease: release }, 'future-format'],
+      [{ ...legacyGame(), campoDoFuturo: 1 }, { javascriptRelease: release }, 'invalid-document'],
     ] as const) {
       const before = JSON.stringify(raw)
       await expect(migrateProjectForMultiplayer(raw, options)).rejects.toMatchObject({ code })

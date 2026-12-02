@@ -127,8 +127,12 @@ describe('documentos antigos', () => {
 
   test('v1 e v2 com o registro são recusados em todos os leitores, sem perder o original', async () => {
     const { record } = fixture('javascript', 'classic')
-    for (const formatVersion of [undefined, 1, 2]) {
-      const raw = { ...createEmptyProject('antigo', 'Antigo'), formatVersion, multiplayer: record }
+    for (const [formatVersion, multiplayer] of [undefined, 1, 2].flatMap((version) => [
+      [version, record],
+      // Um registro "mais novo" num formato antigo: atualizar a página não resolveria.
+      [version, { version: 2, novo: true }],
+    ])) {
+      const raw = { ...createEmptyProject('antigo', 'Antigo'), formatVersion, multiplayer }
       const before = JSON.stringify(raw)
       const readers: (() => unknown)[] = [
         () => sanitizeStoredProject(raw),

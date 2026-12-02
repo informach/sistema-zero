@@ -43,12 +43,20 @@ function isObject(value: unknown): value is object {
 
 const SEMVER = /^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/
 
-/** Uma versão menor do compilador na mesma versão principal continua legível. */
+/**
+ * A versão do compilador que gerou a cópia das regras. Compara só os dois primeiros números: uma
+ * correção (terceiro número) não muda o formato. Uma versão principal mais nova é formato futuro;
+ * uma principal mais antiga não é lida. Valor fora de `x.y.z` é inválido (o compilador só grava
+ * versões exatas).
+ *
+ * ⚠️ Um valor novo de enum (motor, modo) também precisa subir `version` do registro: sem isso, o
+ * esquema estrito o lê como dado inválido, não como formato futuro.
+ */
 function compilerIssue(value: unknown): StudioProjectMultiplayerIssue['code'] | null {
   const found = typeof value === 'string' ? SEMVER.exec(value) : null
   if (!found) return 'invalid-document'
   const known = SEMVER.exec(MULTIPLAYER_COMPILER_VERSION)!
-  for (let part = 1; part <= 3; part++) {
+  for (let part = 1; part <= 2; part++) {
     const difference = Number(found[part]) - Number(known[part])
     if (difference > 0) return 'future-format'
     if (difference < 0) return part === 1 ? 'invalid-document' : null
