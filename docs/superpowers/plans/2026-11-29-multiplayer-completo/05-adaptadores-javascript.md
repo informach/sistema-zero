@@ -62,6 +62,8 @@ test('o adapter avançado conserva o resultado do replay canônico', async () =>
 
 ## MP-36 · Jogo 3D
 
+**Estado:** parte local entregue em 02/12/2026 numa branch própria, sem integração e sem adaptador (a base comum dos adaptadores ainda não existe): ponte (`adapters/game3dRuntimeBridge.ts`, só pela API pública de `SZGame3D`, sem alterar o runtime nem gerar fontes portáteis) e a forma de cada réplica pelos colliders das regras (`adapters/game3dPresentation.ts`), com testes diretos em passos explícitos com o kernel qualificado e a sala local (transformações, quaternion, escala, entrada, câmera local, pausa, reinício, remoção, recursos compartilhados, GLB atrasado e removido antes de carregar, `asset-delay-same-state`, cem ciclos) e Chromium com WebGL. Não concluída: `createGame3dAdapter` sobre a base comum e ligação ao runner da MP-33, servidor/ponte/SDK (MP-18/21/22), reconnect, fim do direito, Pro/export e homologação. Ver [relatório](../../../qa/multiplayer/MP-36.md).
+
 **Arquivos:** criar `multiplayer/adapters/game3d.ts`, `game3d.test.ts`; modificar `official-extensions/game-3d/{runtime,runtimePlatform,runtimeScene,runtimeModelAssets}.ts`; atualizar bootstrap/contrato de cena e geradores correspondentes.
 
 **Interface:** `createGame3dAdapter(runtime:Game3dRuntimeBridge):Adapter`; mesh local aponta para entidade estável; collider é artefato de regras, não resultado arbitrário de carregamento GLB no cliente.
