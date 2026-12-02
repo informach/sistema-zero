@@ -21,10 +21,13 @@ jobs:
           node-version: '24'
       - run: bun install --frozen-lockfile
       - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Conferir as dependências dos comandos usados na publicação
+        run: |
+          bun build --target=bun --conditions=react-server --outdir .cache/jardim-review/commands scripts/cursos/cadastrar-curso.ts scripts/cursos/publicar-curso.ts scripts/cursos/conferir-curso.ts scripts/cursos/base-do-zappy.ts scripts/cursos/animacao-do-modulo.ts scripts/cursos/lib/midia-no-admin.ts scripts/cursos/lib/guardar-animacao-no-admin.ts scripts/cursos/lib/extrair-no-admin.ts
       - name: Validar projeto, missão, exemplos e integridade das artes
         run: |
           bun --no-env-file test docs/aulas-interativas-tecnico/qa/jardim-artes-20261202.test.ts docs/aulas-interativas-tecnico/qa/jardim-secreto.test.ts
-          bunx --no-install biome check docs/aulas-interativas-tecnico/qa/jardim-artes-20261202.test.ts docs/aulas-interativas-tecnico/qa/poder-gerador.ts docs/design/jardim-secreto/gerar-artes.ts scripts/cursos/lib/edisvg.ts
+          bunx --no-install biome check docs/aulas-interativas-tecnico/qa/jardim-artes-20261202.test.ts docs/aulas-interativas-tecnico/qa/jardim-criterios.ts docs/aulas-interativas-tecnico/qa/jardim-browser.ts docs/aulas-interativas-tecnico/qa/gerar-jardim-secreto.ts docs/aulas-interativas-tecnico/qa/poder-gerador.ts docs/design/jardim-secreto/gerar-artes.ts docs/aulas-interativas-tecnico/recursos/jardim-secreto/animacao-dos-modulos.ts scripts/cursos
       - name: Preparar navegador remoto
         run: |
           sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
