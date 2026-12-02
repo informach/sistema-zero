@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
+import { setTimeout } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -97,6 +98,47 @@ function databaseCode(error: unknown): string | null {
 }
 
 describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real', () => {
+  test('perder a conexão entre statements encerra o runner sem reconectar nem migrar', async () => {
+    await withDatabase(async (sql, url) => {
+      const holder = postgres(url, { max: 1, connect_timeout: 3, onnotice: () => {} })
+      let pending: Promise<unknown> | null = null
+      try {
+        await holder`select pg_advisory_lock(hashtextextended('auth-deployment-migrations-v1',0))`
+        pending = migrateAuthDatabase(url).then(
+          () => ({ accepted: true }),
+          (error: unknown) => ({ error }),
+        )
+        let killed = false
+        const deadline = performance.now() + 5_000
+        while (!killed && performance.now() < deadline) {
+          const [idle] = await sql<{ pid: number }[]>`
+            select pid from pg_stat_activity where datname=current_database()
+              and application_name='sistema-zero-auth-migrator' and state='idle'
+              and query like '%pg_try_advisory_lock%' limit 1`
+          if (idle) {
+            const [result] = await sql<{ killed: boolean }[]>`
+              select pg_terminate_backend(${idle.pid}) as killed`
+            killed = result?.killed === true
+          } else await setTimeout(5)
+        }
+        expect(killed).toBe(true)
+        // Release lets an incorrectly reconnecting runner proceed, so the negative is observable.
+        await holder`select pg_advisory_unlock(hashtextextended('auth-deployment-migrations-v1',0))`
+        const outcome = await pending
+        expect(typeof outcome === 'object' && outcome !== null && 'error' in outcome).toBe(true)
+        const [state] = await sql<{ journal: string | null }[]>`
+          select to_regclass('drizzle.auth_migrations')::text as journal`
+        expect(state?.journal).toBe(null)
+        await migrateAuthDatabase(url)
+        expect(await journal(sql)).toHaveLength(50)
+      } finally {
+        await holder`select pg_advisory_unlock_all()`
+        await holder.end({ timeout: 3 })
+        if (pending) await pending
+      }
+    })
+  }, 45_000)
+
   test('serializa dois migradores completos concorrentes sem duplicar o histórico', async () => {
     await withDatabase(async (sql, url) => {
       await Promise.all([migrateAuthDatabase(url), migrateAuthDatabase(url)])

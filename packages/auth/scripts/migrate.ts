@@ -8,13 +8,27 @@ import { assertAuthMigrationLineage, ensureProfileRequestIndexes } from './migra
 /** Official Drizzle migrator and online indexes share one process/session and deployment lock. */
 export async function migrateAuthDatabase(databaseUrl: string) {
   if (!databaseUrl) throw new Error('DATABASE_URL é obrigatória para a migração do Auth.')
+  let locked = false
+  let closing = false
+  let connectionLost = false
+  let terminated: Promise<void> | null = null
   const sql = postgres(databaseUrl, {
     max: 1,
     connect_timeout: 5,
     max_lifetime: 0,
-    connection: { lock_timeout: '5000ms', statement_timeout: '120000ms' },
+    connection: {
+      lock_timeout: '5000ms',
+      statement_timeout: '120000ms',
+      application_name: 'sistema-zero-auth-migrator',
+    },
+    onclose: () => {
+      if (closing || connectionLost) return
+      connectionLost = true
+      // A lost session also loses its advisory lock. End the pool permanently;
+      // postgres-js must not reconnect and continue later phases without that lock.
+      terminated = sql.end({ timeout: 0 })
+    },
   })
-  let locked = false
   try {
     const deadline = performance.now() + 120_000
     while (!locked) {
@@ -32,6 +46,7 @@ export async function migrateAuthDatabase(databaseUrl: string) {
       }
     }
     await assertAuthMigrationLineage(sql)
+    if (connectionLost) throw new Error('Sessão de migração perdida; reinicie o comando completo.')
     await migrate(drizzle(sql), {
       migrationsFolder: fileURLToPath(
         new URL('../src/infrastructure/persistence/drizzle/migrations', import.meta.url),
@@ -39,14 +54,16 @@ export async function migrateAuthDatabase(databaseUrl: string) {
       migrationsTable: 'auth_migrations',
       migrationsSchema: 'drizzle',
     })
+    if (connectionLost) throw new Error('Sessão de migração perdida; reinicie o comando completo.')
     await ensureProfileRequestIndexes(sql)
     console.log('Auth: schema migrado e índices operacionais válidos.')
   } finally {
     try {
-      if (locked)
+      if (locked && !connectionLost)
         await sql`select pg_advisory_unlock(hashtextextended('auth-deployment-migrations-v1',0))`
     } finally {
-      await sql.end({ timeout: 5 })
+      closing = true
+      await (terminated ?? sql.end({ timeout: 5 }))
     }
   }
 }

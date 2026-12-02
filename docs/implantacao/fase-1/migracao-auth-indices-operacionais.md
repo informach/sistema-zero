@@ -44,6 +44,11 @@ Railway. Agora chama `scripts/migrate.ts`, que usa o migrador oficial
 
 Uma conexão, no mesmo processo, conserva o lock de implantação durante as etapas:
 
+Qualquer perda dessa conexão encerra definitivamente o pool da execução. Não há
+reconexão retomando fases sem a trava; o operador precisa repetir o comando
+completo. Teste real encerra o backend entre statements durante a espera, libera
+a trava para um sucessor e confirma que o runner antigo não migra/reconecta.
+
 1. Adquire a trava consultando `pg_try_advisory_lock`, com espera assíncrona
    limitada a120s entre statements encerradas. Uma espera SQL bloqueante manteria
    snapshot e poderia produzir deadlock com CREATE INDEX CONCURRENTLY.
@@ -76,8 +81,9 @@ válidos. Continua obrigatória a qualificação SQL/tipos/CI geral do SHA integ
 
 ## Provas e limites
 
-PostgreSQL16 local descartável: cinco cenários SQL e três testes do guard,
-8pass/0fail/29asserts. Incluem dois runners simultâneos; espera por ALTER TABLE
+PostgreSQL16 local descartável: seis cenários SQL e três testes do guard,
+9pass/0fail/33asserts. Incluem dois runners simultâneos; desconexão definitiva;
+espera por ALTER TABLE
 bloqueado com rollback e nova tentativa; CREATE CONCURRENTLY interrompido de
 verdade; recusa de índice divergente sem mudar OID; e a cadeia original aplicada
 pelo migrador oficial, cuja recusa conserva journal e dados. O teste de
