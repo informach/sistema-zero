@@ -1,0 +1,277 @@
+import {
+  type ConfirmedSnapshot,
+  type KernelInput,
+  MULTIPLAYER_LIMITS_V1 as limits,
+  type PlayerSlot,
+  type RuleCommand,
+} from '@sistemazero/core/multiplayer'
+import { LocalRoomError, type NetworkProfile, PLAYER_SLOTS } from './types'
+
+/**
+ * Rede simulada da sala local. Determinística: um gerador com semente decide atraso, variação,
+ * perda, duplicata e reordenação, e o relógio é próprio (ms), separado do tick do kernel.
+ *
+ * Dois tipos de canal, como no protocolo:
+ * - **Controles** (inputs de movimento) são descartáveis: podem se perder, chegar duas vezes ou
+ *   fora de ordem. A autoridade usa o de maior `seq` por vaga e o kernel recusa `seq` velho.
+ * - **Ações confirmáveis e estados confirmados** vão num canal confiável e ordenado (como o
+ *   WebSocket da sala real): uma perda vira atraso de reenvio e segura os seguintes, a ordem de
+ *   envio se mantém, e uma duplicata é um reenvio que chega logo depois do original.
+ *
+ * Filas com recusa explícita, nos limites de `MULTIPLAYER_LIMITS_V1`: controles por jogador em
+ * trânsito (`maxQueuedInputsPerPlayer`) e bytes de estado esperando entrega por conexão
+ * (`maxConnectionSendQueueBytes`). O teto de ações pendentes por sala fica no controlador, que
+ * sabe quando uma ação foi respondida.
+ */
+
+export const TICK_MS = 1000 / limits.authoritativeHz
+/** Menor espera de reenvio de um pacote perdido no canal confiável (como o RTO mínimo do TCP). */
+export const MIN_RETRANSMIT_MS = 200
+
+export interface UplinkInput {
+  kind: 'input'
+  slot: PlayerSlot
+  input: KernelInput
+}
+export interface UplinkCommand {
+  kind: 'command'
+  slot: PlayerSlot
+  seatEpoch: number
+  command: RuleCommand
+  /** O tick confirmado que o jogador via ao pedir (base da janela de rebobinar). */
+  viewTick: number
+}
+export type UplinkMessage = UplinkInput | UplinkCommand
+
+export interface NetworkCounters {
+  sent: number
+  delivered: number
+  lost: number
+  duplicated: number
+  reordered: number
+}
+
+interface Packet<T> {
+  due: number
+  order: number
+  message: T
+  bytes: number
+}
+
+export function validateNetworkProfile(profile: NetworkProfile): NetworkProfile {
+  const within = (value: unknown, max: number) =>
+    typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= max
+  if (
+    !profile ||
+    typeof profile !== 'object' ||
+    !within(profile.latencyMs, 1000) ||
+    !within(profile.jitterMs, 500) ||
+    !within(profile.loss, 0.5) ||
+    !within(profile.duplicate, 0.5) ||
+    !within(profile.reorder, 0.5)
+  )
+    throw new LocalRoomError('INVALID_NETWORK', 'Perfil de rede fora dos limites do simulador.')
+  return {
+    latencyMs: profile.latencyMs,
+    jitterMs: profile.jitterMs,
+    loss: profile.loss,
+    duplicate: profile.duplicate,
+    reorder: profile.reorder,
+  }
+}
+
+/** Gerador mulberry32: rápido, com semente de 32 bits e sem depender do relógio. */
+function random(seed: number): () => number {
+  let state = seed >>> 0
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let t = state
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+const bySchedule = <T>(a: Packet<T>, b: Packet<T>) => a.due - b.due || a.order - b.order
+
+export interface VirtualNetwork {
+  /** Agora, em ms do relógio da rede. */
+  readonly now: number
+  advanceTick(): void
+  profile(slot: PlayerSlot): NetworkProfile
+  setProfile(profile: NetworkProfile, slot?: PlayerSlot): void
+  /** Controle descartável. Recusa explícita com a fila do jogador cheia. */
+  sendInput(slot: PlayerSlot, input: KernelInput): void
+  /** Ação confirmável, no canal confiável e ordenado. */
+  sendCommand(message: UplinkCommand): void
+  /** Estado confirmado de uma vaga. `false`: a fila da conexão estourou e foi esvaziada. */
+  sendSnapshot(slot: PlayerSlot, snapshot: ConfirmedSnapshot): boolean
+  /** O que chegou à autoridade, na ordem de chegada. */
+  takeUplink(): UplinkMessage[]
+  /** O que chegou a um jogador, na ordem de envio. */
+  takeDownlink(slot: PlayerSlot): ConfirmedSnapshot[]
+  /** Esquece o que estava a caminho de/para uma vaga (saída, troca de geração). */
+  dropSlot(slot: PlayerSlot): void
+  clear(): void
+  queuedInputs(slot: PlayerSlot): number
+  queuedCommands(): number
+  downlink(slot: PlayerSlot): { messages: number; bytes: number }
+  readonly counters: Readonly<NetworkCounters>
+}
+
+export function createVirtualNetwork(options: {
+  seed: number
+  profile: NetworkProfile
+}): VirtualNetwork {
+  const next = random(options.seed)
+  const base = validateNetworkProfile(options.profile)
+  const profiles = new Map<PlayerSlot, NetworkProfile>(PLAYER_SLOTS.map((slot) => [slot, base]))
+  let now = 0
+  let order = 0
+  let up: Packet<UplinkMessage>[] = []
+  const down = new Map<PlayerSlot, Packet<ConfirmedSnapshot>[]>()
+  /** Último horário de entrega de cada canal ordenado (`up:slot` e `down:slot`). */
+  const ordered = new Map<string, number>()
+  const counters: NetworkCounters = { sent: 0, delivered: 0, lost: 0, duplicated: 0, reordered: 0 }
+  const encoder = new TextEncoder()
+
+  const jitter = (profile: NetworkProfile) => next() * profile.jitterMs
+  const roll = (chance: number) => chance > 0 && next() < chance
+
+  /** Canal confiável e ordenado: a perda vira reenvio, a ordem de envio se mantém. */
+  function reliable<T>(
+    queue: Packet<T>[],
+    channel: string,
+    profile: NetworkProfile,
+    message: T,
+    bytes: number,
+  ) {
+    counters.sent++
+    let due = now + profile.latencyMs + jitter(profile)
+    while (roll(profile.loss)) {
+      counters.lost++
+      due += Math.max(MIN_RETRANSMIT_MS, 2 * profile.latencyMs)
+    }
+    due = Math.max(due, ordered.get(channel) ?? 0)
+    ordered.set(channel, due)
+    queue.push({ due, order: order++, message, bytes })
+    if (roll(profile.duplicate)) {
+      counters.duplicated++
+      const again = due + 1
+      ordered.set(channel, again)
+      queue.push({ due: again, order: order++, message, bytes })
+    }
+  }
+
+  const network: VirtualNetwork = {
+    get now() {
+      return now
+    },
+    get counters() {
+      return { ...counters }
+    },
+    advanceTick() {
+      now += TICK_MS
+    },
+    profile(slot) {
+      return { ...profiles.get(slot)! }
+    },
+    setProfile(profile, slot) {
+      const safe = validateNetworkProfile(profile)
+      for (const target of slot === undefined ? PLAYER_SLOTS : [slot]) profiles.set(target, safe)
+    },
+    sendInput(slot, input) {
+      if (network.queuedInputs(slot) >= limits.maxQueuedInputsPerPlayer)
+        throw new LocalRoomError(
+          'INPUT_QUEUE_FULL',
+          `O jogador ${slot} já tem ${limits.maxQueuedInputsPerPlayer} controles a caminho.`,
+        )
+      const profile = profiles.get(slot)!
+      const bytes = encoder.encode(JSON.stringify(input)).byteLength
+      counters.sent++
+      if (roll(profile.loss)) {
+        counters.lost++
+        return
+      }
+      let due = now + profile.latencyMs + jitter(profile)
+      if (roll(profile.reorder)) {
+        counters.reordered++
+        due += TICK_MS * (1 + Math.floor(next() * 3))
+      }
+      up.push({ due, order: order++, message: { kind: 'input', slot, input }, bytes })
+      if (roll(profile.duplicate)) {
+        counters.duplicated++
+        up.push({
+          due: due + jitter(profile) + TICK_MS,
+          order: order++,
+          message: { kind: 'input', slot, input },
+          bytes,
+        })
+      }
+    },
+    sendCommand(message) {
+      const bytes = encoder.encode(JSON.stringify(message.command)).byteLength
+      reliable(up, `up:${message.slot}`, profiles.get(message.slot)!, message, bytes)
+    },
+    sendSnapshot(slot, snapshot) {
+      const queue = down.get(slot) ?? []
+      down.set(slot, queue)
+      const bytes = encoder.encode(JSON.stringify(snapshot)).byteLength
+      const waiting = queue.reduce((total, packet) => total + packet.bytes, 0)
+      if (waiting + bytes > limits.maxConnectionSendQueueBytes) {
+        // Como a sala real: a conexão que não acompanha cai e volta com um estado novo.
+        // Nada é descartado em silêncio: o jogador fica em "precisa sincronizar".
+        counters.lost += queue.length + 1
+        queue.length = 0
+        ordered.delete(`down:${slot}`)
+        return false
+      }
+      reliable(queue, `down:${slot}`, profiles.get(slot)!, snapshot, bytes)
+      return true
+    },
+    takeUplink() {
+      const arrived = up.filter((packet) => packet.due <= now).sort(bySchedule)
+      if (arrived.length) up = up.filter((packet) => packet.due > now)
+      counters.delivered += arrived.length
+      return arrived.map((packet) => packet.message)
+    },
+    takeDownlink(slot) {
+      const queue = down.get(slot)
+      if (!queue?.length) return []
+      const arrived = queue.filter((packet) => packet.due <= now).sort(bySchedule)
+      if (!arrived.length) return []
+      down.set(
+        slot,
+        queue.filter((packet) => packet.due > now),
+      )
+      counters.delivered += arrived.length
+      return arrived.map((packet) => packet.message)
+    },
+    dropSlot(slot) {
+      up = up.filter((packet) => packet.message.slot !== slot)
+      down.delete(slot)
+      ordered.delete(`up:${slot}`)
+      ordered.delete(`down:${slot}`)
+    },
+    clear() {
+      up = []
+      down.clear()
+      ordered.clear()
+    },
+    queuedInputs(slot) {
+      return up.filter((packet) => packet.message.kind === 'input' && packet.message.slot === slot)
+        .length
+    },
+    queuedCommands() {
+      return up.filter((packet) => packet.message.kind === 'command').length
+    },
+    downlink(slot) {
+      const queue = down.get(slot) ?? []
+      return {
+        messages: queue.length,
+        bytes: queue.reduce((total, packet) => total + packet.bytes, 0),
+      }
+    },
+  }
+  return network
+}
