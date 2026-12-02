@@ -72,6 +72,13 @@ import { guardianAuthorizationRoutes } from '../../../src/interfaces/http/routes
 import { parentConsentsRoutes } from '../../../src/interfaces/http/routes/parent-consents.routes'
 
 /** Servidor local e caminho nomeado: a prova nunca aponta para um banco que não seja descartável. */
+/** Criança de 9 anos hoje: data fixa venceria quando ela fizesse 18. */
+function childBirthDate() {
+  const date = new Date()
+  date.setUTCFullYear(date.getUTCFullYear() - 9)
+  return date.toISOString().slice(0, 10)
+}
+
 export function p102DatabaseUrl() {
   const configured = process.env.P102_TEST_DATABASE_URL
   if (process.env.P102_TEST_REQUIRED === '1' && !configured)
@@ -223,7 +230,8 @@ export async function startP102Stack(configuredUrl: string) {
       P102_AUTH_INTERNAL_TOKEN: tokens.authInternal,
     }
     const packages = path.resolve(import.meta.dir, '../../../..')
-    const [members, hub] = await Promise.all([
+    // allSettled: se um serviço falhar no boot, o outro que subiu também é encerrado.
+    const started = await Promise.allSettled([
       spawnService(
         'Members',
         path.join(packages, 'members/tests/support/serve-members-for-p102.ts'),
@@ -242,7 +250,13 @@ export async function startP102Stack(configuredUrl: string) {
         'P102_HUB_READY',
       ),
     ])
-    cleanups.push(members.stop, hub.stop)
+    for (const result of started)
+      if (result.status === 'fulfilled') cleanups.push(result.value.stop)
+    const [membersStarted, hubStarted] = started
+    if (membersStarted.status === 'rejected') throw membersStarted.reason
+    if (hubStarted.status === 'rejected') throw hubStarted.reason
+    const members = membersStarted.value,
+      hub = hubStarted.value
     const membersSql = postgres(members.databaseUrl, { max: 2, onnotice: () => {} })
     cleanups.push(() => membersSql.end({ timeout: 2 }))
 
@@ -561,7 +575,7 @@ export async function startP102Stack(configuredUrl: string) {
         familyId: home.familyId,
         expectedFamilyVersion: await familyVersion(home.familyId),
         source,
-        child: { name, publicNickname: 'Criador', birthDate: '2017-01-02' },
+        child: { name, publicNickname: 'Criador', birthDate: childBirthDate() },
         declaration: {
           policyId: guardianship.id,
           policyVersion: guardianship.policyVersion,
@@ -590,16 +604,18 @@ export async function startP102Stack(configuredUrl: string) {
 
     /** Roda o worker existente até a admissão do perfil assentar (sem fila paralela). */
     async function settleAdmission(profileId: string) {
-      for (let round = 0; round < 8; round++) {
+      // Prazo em segundos, não em voltas: runner lento não vira falso negativo.
+      const deadline = Date.now() + 30_000
+      while (Date.now() < deadline) {
         const at = clock()
-        const claimed = await admission.processNext(at, new Date(at.getTime() + 30_000), profileId)
+        await admission.processNext(at, new Date(at.getTime() + 30_000), profileId)
         const state = await admissionState(profileId)
         if (
           state.profile === 'ready' ||
           ['needs_action', 'cancelled'].includes(state.attempt ?? '')
         )
           return state
-        if (!claimed) await Bun.sleep(50)
+        await Bun.sleep(100)
       }
       return admissionState(profileId)
     }

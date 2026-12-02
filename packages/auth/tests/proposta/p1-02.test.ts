@@ -207,9 +207,10 @@ function probe(stack: P102Stack): ProbeP102 {
           },
         }),
       )
-      // Os pares podem pedir outra volta enquanto seus jobs duráveis assentam.
+      // Os pares podem pedir outra volta enquanto seus jobs duráveis assentam; prazo em segundos.
       let finalized = false
-      for (let round = 0; round < 10 && !finalized; round++) {
+      const deadline = Date.now() + 60_000
+      while (!finalized && Date.now() < deadline) {
         try {
           const receipt = await stack.services.removal.advance({
             operationId: confirmed.operationId,
@@ -220,8 +221,8 @@ function probe(stack: P102Stack): ProbeP102 {
         } catch (cause) {
           if ((cause as { code?: string }).code !== 'ADULT_REMOVAL_FINALIZATION_PENDING')
             throw cause
-          await Bun.sleep(300)
         }
+        if (!finalized) await Bun.sleep(300)
       }
       if (!finalized) throw new Error('A remoção V2 não finalizou com os pares reais.')
       const buyer = await stack.db.select().from(users).where(eq(users.id, home.principalId))
