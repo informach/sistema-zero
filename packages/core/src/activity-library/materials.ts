@@ -110,3 +110,9 @@ export const ActivityMaterialRecordSchema = z
 export type ActivityMaterialAudience = z.infer<typeof ActivityMaterialAudienceSchema>
 export type ReserveActivityMaterialCommand = z.infer<typeof ReserveActivityMaterialCommandSchema>
 export type ActivityMaterialRecord = z.infer<typeof ActivityMaterialRecordSchema>
+
+/**
+ * Consumidor HMAC do BFF do Admin na borda. Só alcança a confirmação de material (a borda limita
+ * por `allowedRouteIds`); o Members confere o mesmo id. Não é papel de usuário.
+ */
+export const ACTIVITY_MATERIAL_CONFIRM_CONSUMER = 'admin-bff'

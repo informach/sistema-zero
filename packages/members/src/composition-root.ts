@@ -1448,6 +1448,8 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // P1-02 (A1+A2 etapa 1): classificação dos fatos de aula antigos, só administração.
   const learningHistory = createLearningHistory({ db, env, clock, logger })
+  // P1-10: bibliotecas de atividades (autoria no Admin, diretório da venda, leitura infantil).
+  const activityLibrary = createActivityLibrary({ db, env, clock, access: accessRights.learner })
   // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
   const familyProfileSources = new FamilyProfileSourcesService(
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
@@ -1487,6 +1489,7 @@ export async function createApplication(env: Env): Promise<Application> {
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
     ...scholarships.httpDeps,
     ...learningHistory.httpDeps,
+    ...activityLibrary.httpDeps,
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN
         ? {
@@ -2082,6 +2085,7 @@ export async function createApplication(env: Env): Promise<Application> {
 }
 
 import { accessRightsHttpDeps, createAccessRights } from './access-rights.composition'
+import { createActivityLibrary } from './activity-library.composition'
 import { GalleryDeliveryService } from './application/learning/gallery-delivery.service'
 import { PlatformActionService } from './application/learning/platform-action.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'

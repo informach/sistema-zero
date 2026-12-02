@@ -51,6 +51,35 @@ import {
 } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/**
+ * Biblioteca vendável: publicada e com ao menos uma atividade vigente. É a mesma régua do
+ * diretório da venda e da entrega comercial (o id que o funil recebe é o que a entrega aceita).
+ */
+const publishableLibrary = and(
+  eq(activityLibraries.state, 'published'),
+  sql`exists (select 1 from ${activities} where ${activities.libraryId} = ${activityLibraries.id} and ${activities.currentRevisionId} is not null)`,
+)
+
+/**
+ * Na transação da entrega: trava em SHARE as bibliotecas pedidas (arquivar toma UPDATE e espera) e
+ * devolve só as vendáveis. Toma a trava depois das do ledger de direitos; a autoria nunca toma as
+ * do ledger, então não há ciclo.
+ */
+export async function lockPublishableActivityLibraries(
+  tx: Transaction,
+  libraryIds: readonly string[],
+): Promise<ReadonlySet<string>> {
+  const ids = [...new Set(libraryIds.map((id) => id.toLowerCase()))].sort()
+  if (ids.length === 0) return new Set()
+  const rows = await tx
+    .select({ id: activityLibraries.id })
+    .from(activityLibraries)
+    .where(and(inArray(activityLibraries.id, ids), publishableLibrary))
+    .orderBy(asc(activityLibraries.id))
+    .for('share')
+  return new Set(rows.map((row) => row.id.toLowerCase()))
+}
 type Executor = Database | Transaction
 type LibraryRow = typeof activityLibraries.$inferSelect
 type RevisionRow = typeof activityRevisions.$inferSelect
@@ -327,13 +356,7 @@ export class DrizzleActivityLibraryRepository {
     const [row] = await this.db
       .select({ id: activityLibraries.id })
       .from(activityLibraries)
-      .where(
-        and(
-          eq(activityLibraries.slug, slug),
-          eq(activityLibraries.state, 'published'),
-          sql`exists (select 1 from ${activities} where ${activities.libraryId} = ${activityLibraries.id} and ${activities.currentRevisionId} is not null)`,
-        ),
-      )
+      .where(and(eq(activityLibraries.slug, slug), publishableLibrary))
     return row?.id ?? null
   }
 

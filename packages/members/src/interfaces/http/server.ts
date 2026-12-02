@@ -29,6 +29,14 @@ import { buildErrorResponse } from './error-handler'
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accessRightsAdminRoutes } from './routes/access-rights-admin.routes'
 import { accessRightsInternalRoutes } from './routes/access-rights-internal.routes'
+import {
+  ACTIVITY_DRAFT_BODY_BYTES,
+  ACTIVITY_DRAFT_SAVE_PATH,
+  ACTIVITY_REVIEW_BODY_BYTES,
+  ACTIVITY_REVIEW_PATH,
+  activityLibraryAdminRoutes,
+  activityLibraryInternalRoutes,
+} from './routes/activity-library.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adultJourneyRoutes } from './routes/adult-journey.routes'
 import { adultProfileRoutes } from './routes/adult-profile.routes'
@@ -103,6 +111,8 @@ export interface HttpDeps {
   /** P1-09: bolsas próprias (equipe e área dos responsáveis). */
   scholarships?: Parameters<typeof scholarshipRoutes>[0]
   learningHistory?: Parameters<typeof learningHistoryAdminRoutes>[0]
+  activityLibraryAdmin?: Parameters<typeof activityLibraryAdminRoutes>[0]
+  activityLibraryInternal?: Parameters<typeof activityLibraryInternalRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
@@ -232,6 +242,9 @@ function bodyLimitForPath(pathname: string, env: Env): number {
   if (/^\/members\/internal\/(?:adult\/)?pensa\//.test(pathname)) return 1024 * 1024
   // Lote de até 50 decisões do histórico de aulas; o Admin divide lotes maiores (P1-02).
   if (pathname === LEARNING_HISTORY_DECISIONS_PATH) return LEARNING_HISTORY_DECISIONS_BODY_BYTES
+  // Rascunho inteiro e revisão com todas as observações de critério (P1-10).
+  if (ACTIVITY_DRAFT_SAVE_PATH.test(pathname)) return ACTIVITY_DRAFT_BODY_BYTES
+  if (ACTIVITY_REVIEW_PATH.test(pathname)) return ACTIVITY_REVIEW_BODY_BYTES
   // Uma definição fixada/restauração pode conter o documento inteiro, limitado a 8 MiB.
   if (
     /^\/members\/cenarios\/cenarios\/[^/]+\/lotes$/.test(pathname) ||
@@ -452,6 +465,16 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.learningHistory ? learningHistoryAdminRoutes(deps.learningHistory) : new Elysia())
+  app.use(
+    deps.activityLibraryAdmin
+      ? activityLibraryAdminRoutes(deps.activityLibraryAdmin)
+      : new Elysia(),
+  )
+  app.use(
+    deps.activityLibraryInternal
+      ? activityLibraryInternalRoutes(deps.activityLibraryInternal)
+      : new Elysia(),
+  )
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())

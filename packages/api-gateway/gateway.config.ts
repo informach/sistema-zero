@@ -1,3 +1,4 @@
+import { ACTIVITY_MATERIAL_CONFIRM_CONSUMER } from '@sistemazero/core/activity-library'
 import { SUPERADMIN_ONLY, TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import { SECTION_PYTHON_PROJECT_TEST_BODY_BYTES } from '@sistemazero/core/learning'
 import { MORADA_LIMITS } from '@sistemazero/core/morada/schema'
@@ -6,6 +7,7 @@ import {
   ZAPPY_SOURCE_REQUEST_MAX_BYTES,
 } from '@sistemazero/core/zappy'
 import { accessRightsGatewayRoutes } from './src/infrastructure/config/access-rights-routes'
+import { activityLibraryGatewayRoutes } from './src/infrastructure/config/activity-library-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
@@ -151,6 +153,13 @@ const MEMBERS_ALLOWED_CIDRS = (process.env.MEMBERS_ALLOWED_CIDRS ?? '0.0.0.0/0,:
 // depois de executar acesso, piloto, segurança infantil, RAG e quota.
 const MEMBER_SHELL_HMAC_SECRET = process.env.MEMBER_SHELL_HMAC_SECRET ?? ''
 const MEMBER_SHELL_ALLOWED_CIDRS = (process.env.MEMBER_SHELL_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
+  .split(',')
+  .map((c) => c.trim())
+  .filter(Boolean)
+// O BFF do Admin como consumer HMAC (P1-10): confirma o material da biblioteca de atividades
+// depois de reler o objeto e conferir o SHA-256. Condicional: sem segredo, nada é confirmado.
+const ADMIN_HMAC_SECRET = process.env.ADMIN_HMAC_SECRET ?? ''
+const ADMIN_ALLOWED_CIDRS = (process.env.ADMIN_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
   .split(',')
   .map((c) => c.trim())
   .filter(Boolean)
@@ -381,6 +390,17 @@ const config: GatewayConfigInput = {
             id: 'member-shell',
             hmacSecret: MEMBER_SHELL_HMAC_SECRET,
             allowedCidrs: MEMBER_SHELL_ALLOWED_CIDRS,
+          },
+        ]
+      : []),
+    ...(ADMIN_HMAC_SECRET
+      ? [
+          {
+            id: ACTIVITY_MATERIAL_CONFIRM_CONSUMER,
+            hmacSecret: ADMIN_HMAC_SECRET,
+            allowedCidrs: ADMIN_ALLOWED_CIDRS,
+            // Só a confirmação de material: o Admin não ganha outras rotas por HMAC.
+            allowedRouteIds: ['members-activity-libraries-internal-material-confirm'],
           },
         ]
       : []),
@@ -1709,6 +1729,7 @@ const config: GatewayConfigInput = {
     }),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),
+    ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),

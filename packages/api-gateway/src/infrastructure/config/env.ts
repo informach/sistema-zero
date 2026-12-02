@@ -263,6 +263,10 @@ const EnvSchema = z
     MEMBER_SHELL_HMAC_SECRET: optionalSecret,
     MEMBER_SHELL_ALLOWED_CIDRS: z.string().optional(),
 
+    // Consumer HMAC do BFF do Admin (P1-10: confirmação de material da biblioteca).
+    ADMIN_HMAC_SECRET: optionalSecret,
+    ADMIN_ALLOWED_CIDRS: z.string().optional(),
+
     // Consumer HMAC do marketing (lembrete de publicação manual via /messaging/send).
     MARKETING_HMAC_SECRET: optionalSecret,
     MARKETING_ALLOWED_CIDRS: z.string().optional(),
