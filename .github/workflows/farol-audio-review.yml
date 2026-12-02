@@ -1,0 +1,50 @@
+name: Farol — conferir áudio remotamente
+on:
+  push:
+    branches: [ops/farol-media-20261202]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-railway
+      - name: Baixar somente a versão nova da Aula 4 Parte 2
+        env:
+          RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/farol-audio"
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process';
+          import {writeFileSync} from 'node:fs';
+          const vars=JSON.parse(execFileSync('railway',['variable','list','--project','415d5a1c-5f75-432c-8445-b395d0977ce3','--environment','f634cff6-aafb-4804-8b69-172fad4e946e','--service','admin','--json'],{encoding:'utf8'}));
+          async function get(path){const r=await fetch('https://api.vimeo.com'+path,{headers:{Authorization:'Bearer '+vars.VIMEO_ACCESS_TOKEN},signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('Vimeo HTTP '+r.status);return r.json();}
+          const version=await get('/videos/1244916243/versions/1260284147');
+          if(!version.active||version.transcode?.status!=='complete'||version.filename!=='Farol-20261202-Aula4-Parte2-16c46ce2cc0b.mp4')throw Error('Unexpected active version');
+          const files=version.play?.progressive?.filter(f=>f.width>=640).sort((a,b)=>a.size-b.size);
+          if(!files?.length)throw Error('No playable rendition');
+          const r=await fetch(files[0].link,{signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error('Rendition HTTP '+r.status);
+          const body=Buffer.from(await r.arrayBuffer());if(body.length>30*1024*1024)throw Error('Rendition too large');
+          writeFileSync(process.env.RUNNER_TEMP+'/farol-audio/video.mp4',body,{mode:0o600});
+          console.log(JSON.stringify({version:version.uri,duration:version.duration,rendition:{width:files[0].width,height:files[0].height,bytes:body.length}}));
+          JS
+      - name: Conferir codec e nível de áudio no executor remoto
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          ffprobe -v error -show_entries stream=codec_name,codec_type,duration -of json "$RUNNER_TEMP/farol-audio/video.mp4"
+          ffmpeg -nostdin -hide_banner -i "$RUNNER_TEMP/farol-audio/video.mp4" -vn -af volumedetect -f null - 2> "$RUNNER_TEMP/farol-audio/levels.txt"
+          cat "$RUNNER_TEMP/farol-audio/levels.txt"
+          ffmpeg -nostdin -hide_banner -loglevel error -ss 2 -i "$RUNNER_TEMP/farol-audio/video.mp4" -frames:v 1 "$RUNNER_TEMP/farol-audio/inicio.png"
+          ffmpeg -nostdin -hide_banner -loglevel error -ss 35 -i "$RUNNER_TEMP/farol-audio/video.mp4" -frames:v 1 "$RUNNER_TEMP/farol-audio/final.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: farol-audio-aula4-parte2
+          path: |
+            ${{ runner.temp }}/farol-audio/levels.txt
+            ${{ runner.temp }}/farol-audio/inicio.png
+            ${{ runner.temp }}/farol-audio/final.png
+          if-no-files-found: ignore
