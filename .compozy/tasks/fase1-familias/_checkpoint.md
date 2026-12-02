@@ -1,5 +1,18 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — namespace histórico corrigido; staging ainda sem A6 implantada.**
+046001 funcionalmente resolvida: binding histórico + proveniência por linha
+no Members; certificados/legado/rating ambíguos preservados. Hub só apaga appeals
+com snapshot históricoadult, demais fatos ambíguos preservados. REDs catálogo/
+origem comprovados, SQL4/32+3/17 e review final limpo. Políticasv2 não alteram
+recibos antigos;046002/003 continuam abertas. Nenhuma migration ou purga real.
+SSHREADONLY confirmou A48/M202/H30 e A49/A50 ausentes no journal/tabelas de
+stagingd560. Referências de variáveis criadas sem deploy e verificadas por
+igualdade privada; gatefalse. A→B/limpezaQA ainda pendentes, não executados.
+Browser0d5 avançou após separarcrypto; falhou na verificação do viewport320. Imagem390
+inspecionada: diálogo mantém identidade. Controles da fixture agora quebram linha
+e capturas antecedem a asserção; nova provaGitHub obrigatória,047001 aberta.
+
 **01/12 — primeira prova Admin e roteiro real de staging conferidos.**
 Browserad206/run46777254303 revelou cryptoNode entrando pelo contrato peer.
 Separados DTO puro e wrapper de hashing servidor, preservando API/hash; Core3/8

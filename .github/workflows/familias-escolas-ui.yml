@@ -31,6 +31,8 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Instalar Chromium do consumidor
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Recuperação de análise e remoção adulta, confirmação e isolamento da sessão
+        run: node packages/admin/tests/adult-removal-browser.mjs
       - name: Catálogo familiar responsivo e retomada de preparação
         run: node packages/admin/tests/family-catalog-browser.mjs
       - name: Direitos de acesso, concessão manual e retomada da operação
@@ -41,8 +43,6 @@ jobs:
         run: node packages/admin/tests/assurance-policies-browser.mjs
       - name: Responsabilidade inicial, texto, permissões e versões
         run: node packages/admin/tests/guardianship-policies-browser.mjs
-      - name: Recuperação de análise e remoção adulta, confirmação e isolamento da sessão
-        run: node packages/admin/tests/adult-removal-browser.mjs
       - name: Autorizações na identidade visual dos responsáveis
         run: node packages/community-kids/tests/parent-consent-browser.mjs
       - name: Convites e gestão de responsáveis na identidade visual Kids

@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/members/src/infrastructure/persistence/drizzle/adult-removal-peer.repository.ts
 line: 76
 severity: high
@@ -20,4 +20,13 @@ revisão explícita; não fabricar classificação pelo catálogo atual. No Memb
 considerar learning_lesson_subjects. No Hub, a audiência histórica de appeals
 é uma prova diferente: não remover esse discriminador correto. Provar com
 reclassificação Kids→adult, UUID igual e certificado legado sem sujeito.
+
+Resolvida funcionalmente pela coordenação: Members usa binding histórico de
+aprendizagem e confere origem dos seis fatos que a têm. Sem binding/origem
+incompatível e certificados sem sujeito ficam preservados/ambiguous. Hub mantém
+appeals pelo snapshot histórico e preserva demais fatos sem prova histórica.
+Políticasv2 novas não reescrevem recibos. REDs catálogo e proveniência comprovados;
+SQLMembers4/32,Hub3/17; revisão independente final limpa. NovoSQL/tipos remotos
+pendentes.046002/003 e gatefalse permanecem; não é aceite de remoção final.
+Guia:docs/implantacao/fase-1/namespace-historico-remocao.md.
 

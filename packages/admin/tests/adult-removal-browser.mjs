@@ -237,11 +237,11 @@ await runConsoleBrowser({
     )
     for (const width of [1280, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 })
+      await page.screenshot({ path: join(artifacts, `analise-${width}.png`), fullPage: true })
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         true,
       )
-      await page.screenshot({ path: join(artifacts, `analise-${width}.png`), fullPage: true })
     }
     await dialog.getByRole('button', { name: 'Confirmar e bloquear a conta', exact: true }).click()
     await dialog.getByRole('alert').waitFor()

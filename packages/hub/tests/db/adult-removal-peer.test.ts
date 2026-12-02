@@ -178,7 +178,7 @@ describe.skipIf(!databaseUrl)('par Hub da remoção adulta V2 (PostgreSQL)', () 
     return { accountId, ids }
   }
 
-  test('apaga a interação em espaços adultos e preserva a do perfil Kids de UUID igual', async () => {
+  test('apaga somente appeals adultos históricos e preserva interações sem namespace comprovado', async () => {
     const s = await seed(),
       command = {
         purpose: 'adult_removal_peer_v2' as const,
@@ -188,9 +188,16 @@ describe.skipIf(!databaseUrl)('par Hub da remoção adulta V2 (PostgreSQL)', () 
         expectedPurposeHash: '1'.repeat(64),
       },
       receipt = await peer().purge(command)
-    expect(receipt.policy).toBe('hub-adult-namespace-v1')
-    expect(receipt.deleted).toEqual({ reactions: 1, read_state: 1, mutes_bans: 0, appeals: 1 })
-    expect(receipt.retained).toEqual({ threads: 0, comments: 0, moderation_seen: 0 })
+    expect(receipt.policy).toBe('hub-adult-namespace-v2')
+    expect(receipt.deleted).toEqual({ appeals: 1 })
+    expect(receipt.retained).toEqual({
+      ambiguous_reactions: 2,
+      ambiguous_read_state: 2,
+      ambiguous_mutes_bans: 0,
+      ambiguous_threads: 0,
+      ambiguous_comments: 0,
+      ambiguous_moderation_seen: 0,
+    })
     const kidsReactions = await connection.db
       .select()
       .from(reactions)
@@ -238,5 +245,43 @@ describe.skipIf(!databaseUrl)('par Hub da remoção adulta V2 (PostgreSQL)', () 
           .where(eq(adultRemovalPeerReceipts.operationId, operationId))
       ).length,
     ).toBe(0)
+  })
+
+  test('trocar audiência do espaço não apaga interação infantil; appeals mantêm audiência histórica', async () => {
+    const s = await seed()
+    await connection.db
+      .update(spaces)
+      .set({ audience: 'adult' })
+      .where(eq(spaces.id, s.ids.kids.space))
+    await connection.db
+      .update(spaces)
+      .set({ audience: 'kids' })
+      .where(eq(spaces.id, s.ids.adult.space))
+    const command = {
+      purpose: 'adult_removal_peer_v2' as const,
+      namespace: 'hub' as const,
+      operationId: randomUUID(),
+      target: { kind: 'adult_account' as const, accountId: s.accountId },
+      expectedPurposeHash: '1'.repeat(64),
+    }
+    const receipt = await peer().purge(command)
+    expect(
+      (await connection.db.select().from(reactions).where(eq(reactions.userId, s.accountId)))
+        .length,
+    ).toBe(2)
+    expect(
+      (await connection.db.select().from(readState).where(eq(readState.userId, s.accountId)))
+        .length,
+    ).toBe(2)
+    expect(
+      await connection.db
+        .select({ audience: appeals.spaceAudience })
+        .from(appeals)
+        .where(eq(appeals.authorId, s.accountId)),
+    ).toEqual([{ audience: 'kids' }])
+    expect(receipt.retained.ambiguous_reactions).toBe(2)
+    expect(receipt.retained.ambiguous_read_state).toBe(2)
+    expect(receipt.deleted.appeals).toBe(1)
+    expect(await peer().purge(command)).toEqual(receipt)
   })
 })

@@ -1,5 +1,26 @@
 # Coordenação das frentes — fase 1
 
+## Roteiro A6 conferido pela coordenação —01/12,21:25BRT
+
+Direção reiterou roteiro de staging e próximos blocosA7/A8/corte conjuntoA1+A2.
+Conferidos viaRailway e SSHREADONLY: Auth/Members/Hub/Gateway continuamd560c24.
+Auth0048,Members0202,Hub0030 (e posterioresAuth0049/0050) não estão aplicadas;
+journal e tabelas ausentes. Evidências e contexto:
+[namespace histórico e roteiro real](namespace-historico-remocao.md).
+
+Criadas em staging, sem deploy, as referênciasAUTH_* noHub eHUB_* noAuth;
+leitura privada confirmou URLs/tokens corretos eADULT_REMOVAL_V2_ENABLED=false.
+Valores não foram guardados em documentos/logs. NomesHub registrados noIaC.
+Sem teste remotoA→B nem limpezaQA ainda: dependem de implantação atualizada,
+cercas046002, política046003 e consumidoresA1+A2. Não ativar por ter credenciais.
+Os ajustes são da coordenadora; implementadoras seguem a fila autorizada e
+suas entregas continuam sujeitas à revisão e ao aceite comercial por fase.
+
+046001 corrigida no código/SQL descartável; demais detalhes no guia.047001
+aguarda browserGitHub/tipos próprios após separar DTO decryptoNode. Nenhuma
+declaração deP1-02 completa. Auth0050 já publicada eme879117af; próximo número
+deve ser escolhido sobre staging atual, sem editar0048/0049/0050.
+
 Reserva da coordenação01/12: Auth0050 para metadados de agendamento das
 operações adultas já confirmadas (046005), sobre0049 publicada. Nenhuma frente
 deve gerar outra0050 até integrar essa unidade. Plano em

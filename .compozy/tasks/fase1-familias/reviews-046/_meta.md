@@ -8,8 +8,8 @@ created_at: 2026-12-01T21:25:32Z
 ## Summary
 
 - Total: 5
-- Resolved: 2
-- Unresolved: 3
+- Resolved: 3
+- Unresolved: 2
 
 Revisão integrada das entregas8e07b9730/298bb73dd/1f8a58afb: três
 achados altos e dois médios na remoção adulta V2. Revisão independente somente leitura,
@@ -29,4 +29,10 @@ e arquivo completo292/1551; revisão identificou prazo pós-espera/UPDATE,
 reproduzidoRED e corrigido com rollback, delta final limpo. Auth0050 somente
 metadados; nenhum propósito/recibo/conta produtiva alterado. 001/002/003 seguem
 abertas e a flag continua false; não é aceite operacional da remoção V2.
+
+001 corrigida funcionalmente depois dessas provas: catálogo saiu da classificação,
+Members exige binding histórico e proveniência coerente, Hub preserva ambíguos
+e mantém appeals pelo snapshot histórico. REDs reais e GREEN4/32+3/17;
+review final limpo.002/003 continuam abertas; SQL/tipos do novoSHA pendentes.
+Não habilitar worker ou declarar remoção final pelo ajuste de namespace.
 

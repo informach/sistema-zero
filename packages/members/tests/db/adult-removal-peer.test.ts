@@ -13,9 +13,14 @@ import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/pers
 import {
   adultProfiles,
   adultRemovalPeerReceipts,
+  certificatesIssued,
+  courseRatings,
   courses,
+  learningLessonSubjects,
   learningPreferences,
   lessonCompletions,
+  lessonEvidence,
+  lessonSectionProgress,
   lessons,
   modules,
   xpEvents,
@@ -87,7 +92,7 @@ function service(answer: (body: { operationId: string }) => Response) {
     clock,
   )
 }
-async function seed() {
+async function seed(kidsCreatorId?: string) {
   const accountId = randomUUID(),
     now = new Date(at - 60_000),
     kidsCourse = randomUUID(),
@@ -171,7 +176,25 @@ async function seed() {
       { subjectKind: 'adult_account', subjectId: accountId, palette: 'blue', updatedAt: now },
       { subjectKind: 'learner_profile', subjectId: accountId, palette: 'pink', updatedAt: now },
     ])
-  return { accountId, kidsLesson, adultLesson }
+  await db()
+    .insert(learningLessonSubjects)
+    .values([
+      {
+        subjectId: accountId,
+        lessonId: kidsLesson,
+        subjectKind: 'learner_profile',
+        creatorAccountSnapshotId: kidsCreatorId ?? accountId,
+        createdAt: now,
+      },
+      {
+        subjectId: accountId,
+        lessonId: adultLesson,
+        subjectKind: 'adult_account',
+        creatorAccountSnapshotId: accountId,
+        createdAt: now,
+      },
+    ])
+  return { accountId, kidsLesson, adultLesson, kidsCourse, adultCourse }
 }
 async function count(table: PgTable, where: SQL | undefined) {
   const rows = await db().select({ one: sql`1` }).from(table).where(where)
@@ -199,7 +222,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('par Members da remoção adulta V2', 
       },
       receipt = await peer.purge(command)
     expect(receipt.state).toBe('peer_purged')
-    expect(receipt.policy).toBe('members-adult-namespace-v1')
+    expect(receipt.policy).toBe('members-adult-namespace-v2')
     expect(receipt.deleted.adult_profiles).toBe(1)
     expect(receipt.deleted.xp_events).toBe(1)
     expect(receipt.deleted.lesson_completions).toBe(1)
@@ -243,6 +266,161 @@ describe.skipIf(!accessRightsDatabaseUrl)('par Members da remoção adulta V2', 
       (error: { code?: string }) => error.code,
     )
     expect(failure).toBe('ADULT_REMOVAL_PEER_CONFLICT')
+  })
+
+  test('catálogo reclassificado não muda namespace histórico; legado sem sujeito fica para revisão', async () => {
+    const s = await seed(),
+      now = new Date(at - 60000),
+      moduleId = randomUUID(),
+      legacyLesson = randomUUID()
+    await db().insert(modules).values({
+      id: moduleId,
+      courseId: s.kidsCourse,
+      title: 'Legado',
+      sortOrder: 1,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db().insert(lessons).values({
+      id: legacyLesson,
+      moduleId,
+      courseId: s.kidsCourse,
+      slug: legacyLesson,
+      title: 'Sem classificação',
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db().insert(lessonCompletions).values({
+      id: randomUUID(),
+      userId: s.accountId,
+      lessonId: legacyLesson,
+      courseId: s.kidsCourse,
+      completedAt: now,
+    })
+    await db().insert(courseRatings).values({
+      id: randomUUID(),
+      userId: s.accountId,
+      courseId: s.kidsCourse,
+      ratingHalf: 10,
+      createdAt: now,
+      updatedAt: now,
+    })
+    const certificate = (courseId: string) => ({
+      id: randomUUID(),
+      userId: s.accountId,
+      accountId: s.accountId,
+      courseId,
+      courseRef: courseId,
+      serial: randomUUID(),
+      studentName: 'Pessoa',
+      courseTitle: 'Curso histórico',
+      completedAt: now,
+      issuedAt: now,
+    })
+    await db()
+      .insert(certificatesIssued)
+      .values([
+        { ...certificate(s.kidsCourse), subjectKind: null },
+        { ...certificate(s.adultCourse), subjectKind: 'adult_account' },
+        { ...certificate(randomUUID()), subjectKind: 'learner_profile' },
+      ])
+    await db().update(courses).set({ audience: 'adult' }).where(eq(courses.id, s.kidsCourse))
+    await db().update(courses).set({ audience: 'kids' }).where(eq(courses.id, s.adultCourse))
+    const peer = service(({ operationId }) => Response.json(purposeFor(operationId, s.accountId)))
+    const command = {
+      purpose: 'adult_removal_peer_v2' as const,
+      namespace: 'members' as const,
+      operationId: randomUUID(),
+      target: { kind: 'adult_account' as const, accountId: s.accountId },
+      expectedPurposeHash: '1'.repeat(64),
+    }
+    const receipt = await peer.purge(command)
+    const completions = await db()
+      .select({ lessonId: lessonCompletions.lessonId })
+      .from(lessonCompletions)
+      .where(eq(lessonCompletions.userId, s.accountId))
+    expect(completions.map((row) => row.lessonId).sort()).toEqual(
+      [s.kidsLesson, legacyLesson].sort(),
+    )
+    const certificates = await db()
+      .select({ subjectKind: certificatesIssued.subjectKind })
+      .from(certificatesIssued)
+      .where(eq(certificatesIssued.userId, s.accountId))
+    expect(certificates.map((row) => row.subjectKind ?? 'unclassified').sort()).toEqual([
+      'learner_profile',
+      'unclassified',
+    ])
+    expect(await count(courseRatings, eq(courseRatings.userId, s.accountId))).toBe(1)
+    expect(receipt.deleted.lesson_completions).toBe(1)
+    expect(receipt.retained.ambiguous_lesson_completions).toBe(1)
+    expect(receipt.retained.ambiguous_certificates_issued).toBe(1)
+    expect(receipt.retained.ambiguous_course_ratings).toBe(1)
+    expect(await peer.purge(command)).toEqual(receipt)
+  })
+
+  test('binding adulto não repara proveniência divergente ou nula dos próprios fatos', async () => {
+    const foreign = randomUUID(),
+      s = await seed(foreign),
+      now = new Date(at)
+    await db()
+      .insert(lessonEvidence)
+      .values(
+        [s.accountId, foreign, null].map((accountId) => ({
+          id: randomUUID(),
+          userId: s.accountId,
+          accountId,
+          lessonId: s.adultLesson,
+          kind: 'platform_action' as const,
+          revision: 'r1',
+          payload: {},
+          createdAt: now,
+        })),
+      )
+    await db()
+      .insert(lessonSectionProgress)
+      .values(
+        [s.accountId, foreign].map((accountId) => ({
+          userId: s.accountId,
+          accountId,
+          lessonId: s.adultLesson,
+          sectionId: randomUUID(),
+          revision: 'r1',
+        })),
+      )
+    await db().insert(lessonEvidence).values({
+      id: randomUUID(),
+      userId: s.accountId,
+      accountId: foreign,
+      lessonId: s.kidsLesson,
+      kind: 'platform_action',
+      revision: 'r1',
+      payload: {},
+      createdAt: now,
+    })
+    await db().insert(lessonSectionProgress).values({
+      userId: s.accountId,
+      accountId: foreign,
+      lessonId: s.kidsLesson,
+      sectionId: randomUUID(),
+      revision: 'r1',
+    })
+    const receipt = await service(({ operationId }) =>
+      Response.json(purposeFor(operationId, s.accountId)),
+    ).purge({
+      purpose: 'adult_removal_peer_v2',
+      namespace: 'members',
+      operationId: randomUUID(),
+      target: { kind: 'adult_account', accountId: s.accountId },
+      expectedPurposeHash: '1'.repeat(64),
+    })
+    expect(await count(lessonEvidence, eq(lessonEvidence.userId, s.accountId))).toBe(3)
+    expect(await count(lessonSectionProgress, eq(lessonSectionProgress.userId, s.accountId))).toBe(
+      2,
+    )
+    expect(receipt.deleted.lesson_evidence).toBe(1)
+    expect(receipt.deleted.lesson_section_progress).toBe(1)
+    expect(receipt.retained.ambiguous_lesson_evidence).toBe(2)
+    expect(receipt.retained.ambiguous_lesson_section_progress).toBe(1)
   })
 
   test('sem confirmação, com hash diferente ou Auth fora do ar nada é apagado', async () => {

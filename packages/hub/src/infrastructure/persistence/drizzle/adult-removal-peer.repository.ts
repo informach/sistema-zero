@@ -9,7 +9,7 @@ import {
   canonicalAdultRemovalPeerRequest,
 } from '@sistemazero/core/account-removal/peer'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, inArray, or, type SQL, sql } from 'drizzle-orm'
+import { and, eq, type SQL, sql } from 'drizzle-orm'
 import type { PgTable } from 'drizzle-orm/pg-core'
 import {
   AdultRemovalPeerConflictError,
@@ -19,58 +19,25 @@ import type { Database } from './db'
 import {
   adultRemovalPeerReceipts,
   appeals,
-  channels,
   comments,
   moderationSeen,
   mutesBans,
   reactions,
   readState,
-  spaces,
   threads,
 } from './schema'
 
-export const HUB_ADULT_NAMESPACE_POLICY = 'hub-adult-namespace-v1'
+export const HUB_ADULT_NAMESPACE_POLICY = 'hub-adult-namespace-v2'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
-const adultSpaces = () =>
-  sql`(select ${spaces.id} from ${spaces} where ${spaces.audience} = 'adult')`
-const adultChannels = () =>
-  sql`(select ${channels.id} from ${channels} where ${channels.spaceId} in ${adultSpaces()})`
-const adultThreads = () =>
-  sql`(select ${threads.id} from ${threads} where ${threads.channelId} in ${adultChannels()})`
-const adultComments = () =>
-  sql`(select ${comments.id} from ${comments} where ${comments.threadId} in ${adultThreads()})`
-
 /**
- * Namespace adulto no Hub (regra v1): estado de interação da conta em espaços ADULTOS. O
- * perfil-padrão legado tem o mesmo UUID da conta, então nada é apagado só pelo `user_id`:
- * o espaço precisa ser adulto. Conteúdo publicado (tópicos/comentários) é histórico público e só
- * é contado; anonimizar é decisão à parte.
+ * Namespace adulto no Hub: appeals têm snapshot histórico de audiência próprio.
+ * Outros fatos não têm namespace imutável do sujeito. O catálogo atual não o prova:
+ * preservar e contar ambiguidade, inclusive quando o perfil Kids tem UUID igual.
+ * A destinação desses resíduos precisa de revisão antes da finalização (046003).
  */
 const DELETE_STEPS: Step[] = [
-  {
-    key: 'reactions',
-    table: reactions,
-    where: (a) =>
-      and(
-        eq(reactions.userId, a),
-        or(
-          and(eq(reactions.targetType, 'thread'), inArray(reactions.targetId, adultThreads())),
-          and(eq(reactions.targetType, 'comment'), inArray(reactions.targetId, adultComments())),
-        ),
-      ),
-  },
-  {
-    key: 'read_state',
-    table: readState,
-    where: (a) => and(eq(readState.userId, a), inArray(readState.channelId, adultChannels())),
-  },
-  {
-    key: 'mutes_bans',
-    table: mutesBans,
-    where: (a) => and(eq(mutesBans.userId, a), inArray(mutesBans.spaceId, adultSpaces())),
-  },
   {
     key: 'appeals',
     table: appeals,
@@ -78,18 +45,25 @@ const DELETE_STEPS: Step[] = [
   },
 ]
 const RETAINED_STEPS: Step[] = [
+  { key: 'ambiguous_reactions', table: reactions, where: (a) => eq(reactions.userId, a) },
+  { key: 'ambiguous_read_state', table: readState, where: (a) => eq(readState.userId, a) },
+  { key: 'ambiguous_mutes_bans', table: mutesBans, where: (a) => eq(mutesBans.userId, a) },
   {
-    key: 'threads',
+    key: 'ambiguous_threads',
     table: threads,
-    where: (a) => and(eq(threads.authorId, a), inArray(threads.channelId, adultChannels())),
+    where: (a) => eq(threads.authorId, a),
   },
   {
-    key: 'comments',
+    key: 'ambiguous_comments',
     table: comments,
-    where: (a) => and(eq(comments.authorId, a), inArray(comments.threadId, adultThreads())),
+    where: (a) => eq(comments.authorId, a),
   },
   // Sem espaço/audiência: pode ser do perfil-padrão Kids de UUID igual.
-  { key: 'moderation_seen', table: moderationSeen, where: (a) => eq(moderationSeen.userId, a) },
+  {
+    key: 'ambiguous_moderation_seen',
+    table: moderationSeen,
+    where: (a) => eq(moderationSeen.userId, a),
+  },
 ]
 
 function receiptOf(row: typeof adultRemovalPeerReceipts.$inferSelect): AdultRemovalPeerReceipt {

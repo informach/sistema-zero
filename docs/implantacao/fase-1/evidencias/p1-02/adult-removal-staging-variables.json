@@ -1,0 +1,11 @@
+{
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "scope": "configuration readback only; values and secrets omitted; running services not restarted",
+  "checks": {
+    "workerExplicitlyDisabled": true,
+    "authHubUrlMatchesPrivateService": true,
+    "hubAuthUrlMatchesPrivateService": true,
+    "authHubTokenMatchesExistingToken": true,
+    "hubAuthTokenMatchesExistingToken": true
+  }
+}

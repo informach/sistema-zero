@@ -9,7 +9,7 @@ import {
   canonicalAdultRemovalPeerRequest,
 } from '@sistemazero/core/account-removal/peer'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, inArray, isNull, or, type SQL, sql } from 'drizzle-orm'
+import { and, eq, inArray, isNull, ne, notExists, or, type SQL, sql } from 'drizzle-orm'
 import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core'
 import { AdultRemovalPeerConflictError } from '../../../domain/account-removal/peer-errors'
 import type { AdultRemovalPeerRepository } from '../../../domain/ports/adult-removal-peer.port'
@@ -25,7 +25,6 @@ import {
   certificatesIssued,
   coinEvents,
   courseRatings,
-  courses,
   creationInventoryFloors,
   creations,
   creatorJourneyCourseGrants,
@@ -33,6 +32,7 @@ import {
   leagueMembership,
   learningAttempts,
   learningConversations,
+  learningLessonSubjects,
   learningPreferences,
   lessonBlockProgress,
   lessonCompletions,
@@ -40,7 +40,6 @@ import {
   lessonNavigation,
   lessonProgress,
   lessonSectionProgress,
-  lessons,
   masteryAwards,
   masterySubmissions,
   missionClaims,
@@ -62,26 +61,102 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v1'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v2'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
 /**
- * Namespace adulto no Members (regra v1). Só apaga o que é do adulto sem ambiguidade:
- * tabelas exclusivas de adulto, linhas `audience = 'adult'` da própria conta, fatos de aulas de
- * cursos adultos e sujeitos `adult_account` explícitos. Nunca usa `OR account_id`/criador: o
- * perfil-padrão legado tem o MESMO UUID da conta e os dados Kids dele (audiência kids) ficam.
+ * Namespace adulto no Members (regra v2). Só apaga fatos classificados historicamente:
+ * tabelas exclusivas de adulto, audience da própria linha e binding adult_account por aula.
+ * Não usa catálogo ou criador para inferir namespace. O perfil de UUID igual fica preservado;
+ * registros sem classificação são contados para revisão, sem receber sujeito inventado.
  */
-function adultLessons() {
-  return sql`(select ${lessons.id} from ${lessons} join ${courses} on ${courses.id} = ${lessons.courseId} where ${courses.audience} = 'adult')`
+function adultLessons(accountId: string) {
+  return sql`(select ${learningLessonSubjects.lessonId} from ${learningLessonSubjects}
+    where ${learningLessonSubjects.subjectId}=${accountId}
+    and ${learningLessonSubjects.subjectKind}='adult_account')`
 }
-function adultCourses() {
-  return sql`(select ${courses.id} from ${courses} where ${courses.audience} = 'adult')`
-}
-const byLesson = (user: AnyPgColumn, lesson: AnyPgColumn) => (accountId: string) =>
-  and(eq(user, accountId), inArray(lesson, adultLessons()))
+const byLesson =
+  (user: AnyPgColumn, lesson: AnyPgColumn, origin: AnyPgColumn | null) => (accountId: string) =>
+    and(
+      eq(user, accountId),
+      inArray(lesson, adultLessons(accountId)),
+      origin ? eq(origin, accountId) : undefined,
+    )
 const adultAudience = (user: AnyPgColumn, audience: AnyPgColumn) => (accountId: string) =>
   and(eq(user, accountId), eq(audience, 'adult'))
+
+const LESSON_FACTS: {
+  key: string
+  table: PgTable
+  user: AnyPgColumn
+  lesson: AnyPgColumn
+  origin: AnyPgColumn | null
+}[] = [
+  {
+    key: 'lesson_navigation',
+    table: lessonNavigation,
+    user: lessonNavigation.userId,
+    lesson: lessonNavigation.lessonId,
+    origin: lessonNavigation.accountId,
+  },
+  {
+    key: 'lesson_section_progress',
+    table: lessonSectionProgress,
+    user: lessonSectionProgress.userId,
+    lesson: lessonSectionProgress.lessonId,
+    origin: lessonSectionProgress.accountId,
+  },
+  {
+    key: 'lesson_block_progress',
+    table: lessonBlockProgress,
+    user: lessonBlockProgress.userId,
+    lesson: lessonBlockProgress.lessonId,
+    origin: lessonBlockProgress.accountId,
+  },
+  {
+    key: 'learning_attempts',
+    table: learningAttempts,
+    user: learningAttempts.userId,
+    lesson: learningAttempts.lessonId,
+    origin: learningAttempts.accountId,
+  },
+  {
+    key: 'lesson_evidence',
+    table: lessonEvidence,
+    user: lessonEvidence.userId,
+    lesson: lessonEvidence.lessonId,
+    origin: lessonEvidence.accountId,
+  },
+  {
+    key: 'lesson_completions',
+    table: lessonCompletions,
+    user: lessonCompletions.userId,
+    lesson: lessonCompletions.lessonId,
+    origin: null,
+  },
+  {
+    key: 'lesson_progress',
+    table: lessonProgress,
+    user: lessonProgress.userId,
+    lesson: lessonProgress.lessonId,
+    origin: null,
+  },
+  {
+    key: 'quiz_attempts',
+    table: quizAttempts,
+    user: quizAttempts.userId,
+    lesson: quizAttempts.lessonId,
+    origin: null,
+  },
+  {
+    key: 'studio_submissions',
+    table: studioSubmissions,
+    user: studioSubmissions.userId,
+    lesson: studioSubmissions.lessonId,
+    origin: studioSubmissions.accountId,
+  },
+]
 
 // Ordem respeita as FKs: submissões de maestria levam revisões/selos em cascata.
 const DELETE_STEPS: Step[] = [
@@ -116,13 +191,8 @@ const DELETE_STEPS: Step[] = [
     where: (a) =>
       and(
         eq(certificatesIssued.userId, a),
-        or(
-          eq(certificatesIssued.subjectKind, 'adult_account'),
-          and(
-            isNull(certificatesIssued.subjectKind),
-            inArray(certificatesIssued.courseId, adultCourses()),
-          ),
-        ),
+        eq(certificatesIssued.subjectKind, 'adult_account'),
+        eq(certificatesIssued.accountId, a),
       ),
   },
   {
@@ -196,63 +266,57 @@ const DELETE_STEPS: Step[] = [
     table: gamificationProfiles,
     where: adultAudience(gamificationProfiles.userId, gamificationProfiles.audience),
   },
-  {
-    key: 'lesson_navigation',
-    table: lessonNavigation,
-    where: byLesson(lessonNavigation.userId, lessonNavigation.lessonId),
-  },
-  {
-    key: 'lesson_section_progress',
-    table: lessonSectionProgress,
-    where: byLesson(lessonSectionProgress.userId, lessonSectionProgress.lessonId),
-  },
-  {
-    key: 'lesson_block_progress',
-    table: lessonBlockProgress,
-    where: byLesson(lessonBlockProgress.userId, lessonBlockProgress.lessonId),
-  },
-  {
-    key: 'learning_attempts',
-    table: learningAttempts,
-    where: byLesson(learningAttempts.userId, learningAttempts.lessonId),
-  },
-  {
-    key: 'lesson_evidence',
-    table: lessonEvidence,
-    where: byLesson(lessonEvidence.userId, lessonEvidence.lessonId),
-  },
-  {
-    key: 'lesson_completions',
-    table: lessonCompletions,
-    where: byLesson(lessonCompletions.userId, lessonCompletions.lessonId),
-  },
-  {
-    key: 'lesson_progress',
-    table: lessonProgress,
-    where: byLesson(lessonProgress.userId, lessonProgress.lessonId),
-  },
-  {
-    key: 'quiz_attempts',
-    table: quizAttempts,
-    where: byLesson(quizAttempts.userId, quizAttempts.lessonId),
-  },
-  {
-    key: 'studio_submissions',
-    table: studioSubmissions,
-    where: byLesson(studioSubmissions.userId, studioSubmissions.lessonId),
-  },
-  {
-    key: 'course_ratings',
-    table: courseRatings,
-    where: (a) => and(eq(courseRatings.userId, a), inArray(courseRatings.courseId, adultCourses())),
-  },
+  ...LESSON_FACTS.map((step) => ({
+    key: step.key,
+    table: step.table,
+    where: byLesson(step.user, step.lesson, step.origin),
+  })),
 ]
 
 /**
  * Adultos com arquivos no armazenamento ou histórico sob controle próprio (conversas pausadas,
- * Pensa compartilhado): a regra v1 só CONTA. Apagar exige limpeza de objetos e revisão própria.
+ * Pensa compartilhado): só CONTA. Apagar exige limpeza de objetos e revisão própria (046003).
  */
 const RETAINED_STEPS: Step[] = [
+  ...LESSON_FACTS.map((step) => ({
+    key: `ambiguous_${step.key}`,
+    table: step.table,
+    where: (a: string) =>
+      and(
+        eq(step.user, a),
+        notExists(sql`(select 1 from ${learningLessonSubjects}
+          where ${and(eq(learningLessonSubjects.subjectId, a), eq(learningLessonSubjects.lessonId, step.lesson), step.origin ? eq(learningLessonSubjects.creatorAccountSnapshotId, step.origin) : undefined)})`),
+      ),
+  })),
+  {
+    key: 'ambiguous_certificates_issued',
+    table: certificatesIssued,
+    where: (a) =>
+      and(
+        eq(certificatesIssued.userId, a),
+        or(
+          isNull(certificatesIssued.subjectKind),
+          and(
+            eq(certificatesIssued.subjectKind, 'adult_account'),
+            ne(certificatesIssued.accountId, a),
+          ),
+        ),
+      ),
+  },
+  {
+    key: 'ambiguous_course_ratings',
+    table: courseRatings,
+    where: (a) => eq(courseRatings.userId, a),
+  },
+  {
+    key: 'adult_namespace_bindings',
+    table: learningLessonSubjects,
+    where: (a) =>
+      and(
+        eq(learningLessonSubjects.subjectId, a),
+        eq(learningLessonSubjects.subjectKind, 'adult_account'),
+      ),
+  },
   {
     key: 'creations',
     table: creations,

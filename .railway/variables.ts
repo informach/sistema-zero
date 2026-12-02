@@ -3,6 +3,9 @@ import { preserve } from 'railway/iac'
 // Apenas nomes. Valores e referências permanecem no Railway de cada ambiente.
 const common: Record<string, string[]> = {
   hub: [
+    // A6: referências provisionadas no staging sem reiniciar serviços; worker Auth segue false.
+    'AUTH_BASE_URL',
+    'AUTH_INTERNAL_TOKEN',
     'ADULT_BFF_BASE_URL',
     'DATABASE_POOL_MAX',
     'DATABASE_URL',

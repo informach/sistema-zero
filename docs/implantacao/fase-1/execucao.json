@@ -180,6 +180,21 @@
           "scope": "Recuperação canônica de caso/operação, motivos vigentes, cancelamento e sessão própria; não encerra P1-02 nem ativa o worker. Sem migration nova."
         },
         {
+          "kind": "historical_namespace_and_staging_a6_readiness",
+          "guide": "docs/implantacao/fase-1/namespace-historico-remocao.md",
+          "review": ".compozy/tasks/fase1-familias/reviews-046/issue_001.md",
+          "membersSql": "4pass/0fail/32asserts",
+          "hubSql": "3pass/0fail/17asserts",
+          "serviceRoutes": "2pass/0fail/17asserts",
+          "independentReview": "clean_after_catalogue_and_provenance_red_green",
+          "deployedStagingSha": "d560c24ac392defef16cc81b2cf37235bad954d2",
+          "stagingMigrations": "Auth0048/0049/0050,Members0202,Hub0030 absent; READONLY journal and tables checked",
+          "stagingVariables": "created references Auth/Hub without deploy; private comparisons correct; worker explicitly false",
+          "remoteQaRemoval": "not_executed_pending_rollout_046002_046003_and_consumer_cutover",
+          "qualification": "pending_new_sha_sql_types_ci_rollout",
+          "scope": "Políticas v2 preservam história infantil/ambígua; recibos antigos não mudam. Não finaliza remoção nem encerra P1-02."
+        },
+        {
           "kind": "coordinator_durable_adult_removal_schedule",
           "guide": "docs/implantacao/fase-1/agendamento-remocao-adulta.md",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-046/issue_005.md",

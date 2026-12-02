@@ -24,7 +24,7 @@ function Fixture() {
       <p>
         Prova com componente, fontes e identidade visual reais. Somente o transporte é simulado.
       </p>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         {accounts.map((item) => (
           <Button key={item.id} onClick={() => setAccount(item)}>
             Abrir {item.name}
