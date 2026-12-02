@@ -23,6 +23,15 @@ experiência, projetos inicial/final, exemplos, PDF e animação do módulo.
 
 ## Conferências e operação
 
+A revisão encontrou uma regressão real no objetivo de florescer: o trecho final
+dos SVGs codificados passou a ser compartilhado pelas duas flores. O projeto
+correto foi reprovado no navegador remoto; uma regressão mínima confirmou
+13 testes aprovados e 1 falha antes da correção. O critério agora lê
+`flor.imageName`, identidade semântica já fornecida pelo motor produtivo, e os
+oito critérios incorporados ao manifesto foram atualizados. Não foi ampliado
+nenhum limite do executor. Projetos guardados com as artes anteriores conservam
+os mesmos nomes de imagem e recebem uma prova de continuidade separada.
+
 Em 02/12, a leitura remota inicial confirmou o PDF novo no Kids de staging e o
 PDF anterior no Kids de produção. Os dois ambientes têm duas aulas publicadas,
 dez vídeos finais e 41 blocos. Foram guardadas cópias dos documentos, rascunhos,

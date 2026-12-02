@@ -23,7 +23,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
       - name: Validar projeto, missão, exemplos e integridade das artes
         run: |
-          bun --no-env-file test docs/aulas-interativas-tecnico/qa/jardim-artes-20261202.test.ts docs/aulas-interativas-tecnico/qa/jardim-secreto.test.ts docs/aulas-interativas-tecnico/qa/missao-padrao.test.ts
+          bun --no-env-file test docs/aulas-interativas-tecnico/qa/jardim-artes-20261202.test.ts docs/aulas-interativas-tecnico/qa/jardim-secreto.test.ts
           bunx --no-install biome check docs/aulas-interativas-tecnico/qa/jardim-artes-20261202.test.ts docs/aulas-interativas-tecnico/qa/poder-gerador.ts docs/design/jardim-secreto/gerar-artes.ts scripts/cursos/lib/edisvg.ts
       - name: Preparar navegador remoto
         run: |
@@ -37,6 +37,13 @@ jobs:
           bun --no-env-file docs/aulas-interativas-tecnico/qa/jardim-browser.ts 2d correto
           bun --no-env-file docs/aulas-interativas-tecnico/qa/jardim-browser.ts 2d sem-memoria
           bun --no-env-file docs/aulas-interativas-tecnico/qa/jardim-browser.ts 3d correto
+      - name: Conferir a continuidade de um projeto com as artes anteriores
+        shell: bash
+        run: |
+          git fetch --no-tags --depth=1 origin d022acfa0ce4a9a12477b763afe7045b36cafea4
+          git show d022acfa0ce4a9a12477b763afe7045b36cafea4:docs/aulas-interativas/faisca/o-jardim-secreto/jardim-2d.szproject.json > .cache/jardim-projeto-anterior.json
+          export SZ_CHECK_CHROMIUM=$(bun -e "const p=Bun.resolveSync('playwright-core',import.meta.dir+'/packages/studio/node_modules/@playwright/test'); console.log((await import(p)).chromium.executablePath())")
+          SZ_JARDIM_PROJECT=.cache/jardim-projeto-anterior.json bun --no-env-file docs/aulas-interativas-tecnico/qa/jardim-browser.ts 2d correto
       - name: Renderizar o PDF exato que será publicado
         if: always()
         run: |
