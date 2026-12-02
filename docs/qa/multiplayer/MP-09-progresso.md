@@ -1,6 +1,6 @@
-# MP-09: banco e rig transacional em implementação
+# MP-09: histórico de implementação do banco e rig
 
-Estado: etapa em andamento. A capacidade SQL está implementada e revisada; o rig de serviços ainda depende das implementações reais de autoria, direitos e salas. Nenhuma escrita em produção. MP-09 não está marcado como concluído na matriz.
+Estado atual em 02/12/2026: MP-09 concluída e revisada localmente. O [recibo final](MP-09.md) registra o rig com HTTP e serviços reais, a revisão e os 366 testes aprovados. Os parágrafos seguintes são checkpoints anteriores, cuja pendência de infraestrutura foi resolvida nesse aceite. As provas do produto de salas permanecem nas MP-17/18/23/24; nenhuma escrita em produção.
 
 Checkpoint de código: `9afb0e4d5`, no worktree isolado. As verificações abaixo pertencem a essa implementação; a integração local é registrada separadamente após sua conferência.
 

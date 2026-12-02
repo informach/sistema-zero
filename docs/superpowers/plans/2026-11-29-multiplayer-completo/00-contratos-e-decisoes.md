@@ -415,6 +415,8 @@ Sandbox fala com host por MessageChannel validado: origem quando disponível, ja
 
 MP-01 cria `scripts/multiplayer/verify-plan-contracts.ts`, fixtures públicas sintéticas e `scripts/multiplayer/test-env.ts`. MP-09 cria `packages/multiplayer/tests/helpers/rig.ts` e MP-33 cria o harness de motores. O rig inicializa bancos descartáveis e portas reais de persistência, fornece relógio controlado, concorrência e chamadas autenticadas. Helpers são infraestrutura de teste; não adicionar métodos ao domínio só para inspecionar internals.
 
+O aceite da infraestrutura MP-09 usa factories explícitas e os serviços reais já disponíveis. Sem implementação registrada, a capacidade falha; não inventa autorização, partidas ou um publicador Multiplayer. A prova de Auth/Hub/Worker/Members está no [recibo MP-09](../../../qa/multiplayer/MP-09.md). Duas réplicas de partidas, concorrência HTTP das cotas, admissão e recuperação continuam obrigatórias nas MP-17/18/23/24; manifesto e artefato Multiplayer aprovado pertencem às MP-27/31. Isso evita condicionar a fundação às tarefas que dependem dela sem reduzir os aceites do produto.
+
 Os trechos de teste dos subplanos são casos iniciais para gravar nos arquivos indicados. Não são evidência de execução atual. Funções de fixtures têm dono na tarefa que as introduz e valores completos no próprio teste quando relevantes. Cada teste crítico deve observar resposta, estado persistido ou comportamento entre processos, sem apenas afirmar que um mock foi chamado.
 
 ## 13. Fontes primárias usadas nesta escolha

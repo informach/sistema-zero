@@ -1,108 +1,134 @@
-import { randomUUID } from 'node:crypto'
-import { drizzle } from 'drizzle-orm/postgres-js'
-import postgres from 'postgres'
-import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
-import { migrateMultiplayer } from '../../src/infrastructure/persistence/drizzle/migrate'
-import { rooms } from '../../src/infrastructure/persistence/drizzle/schema'
+import { createMultiplayerDatabaseRig } from './database-rig'
+import { type RigNodeFactory, RigServiceNodes } from './service-nodes'
 
-/** Three bounded pool closes plus reconnect/drop deadlines and scheduling margin. A
- * five-second hook cannot safely cover these sequential owned-resource operations. */
-export const OWNED_RIG_CLEANUP_TIMEOUT_MS = 30_000
+export { OWNED_RIG_CLEANUP_TIMEOUT_MS } from './database-rig'
+export type MultiplayerDatabaseRig = Awaited<ReturnType<typeof createMultiplayerDatabaseRig>>
 
-/** SQL capability of the integrated rig. HTTP/rights capabilities are added with their real services. */
-export async function createMultiplayerRig(options: { isolatedDatabase?: boolean } = {}) {
-  const environment = assertDisposableEnvironment(process.env)
-  const target = new URL(environment.databaseUrl)
-  let owned: { admin: ReturnType<typeof postgres>; name: string } | undefined
-  if (options.isolatedDatabase) {
-    // Only the verified disposable local server; never reuse/drop a pre-existing database.
-    const name = `mp_isolated_${randomUUID().replaceAll('-', '')}`
-    if (!/^mp_isolated_[a-f0-9]{32}$/.test(name)) throw new Error('Invalid owned database name')
-    const admin = postgres(environment.databaseUrl, {
-      max: 1,
-      onnotice() {},
-      connect_timeout: 5,
-      connection: {
-        statement_timeout: 5000,
-        lock_timeout: 1500,
-        idle_in_transaction_session_timeout: 10_000,
-      },
-    })
-    try {
-      await admin.unsafe(`create database "${name}"`)
-    } catch (error) {
-      await admin.end({ timeout: 5 })
-      throw error
-    }
-    owned = { admin, name }
-    target.pathname = `/${name}`
+export interface RigDomainFixtures<Binding, Manifest, Interval, Publication, Grant> {
+  seedPublication(binding: Binding, manifest: Manifest): Promise<Publication>
+  grantInterval(profileId: string, interval: Interval): Promise<Grant>
+}
+export interface RigServices<Binding, Manifest, Interval, Publication, Grant> {
+  readonly nodes: ReadonlyMap<string, RigNodeFactory>
+  readonly fixtures?: RigDomainFixtures<Binding, Manifest, Interval, Publication, Grant>
+}
+export type RigContext = Pick<MultiplayerDatabaseRig, 'authorProfileId' | 'clock' | 'db'> & {
+  /** Register a resource as soon as it is acquired, including during failed setup. */
+  own(dispose: () => Promise<void>): void
+  readonly signal: AbortSignal
+}
+
+/** A failed setup must retain a way to retire resources whose first cleanup failed. */
+export class RigSetupCleanupError extends AggregateError {
+  constructor(
+    original: unknown,
+    cleanup: unknown,
+    readonly retryCleanup: () => Promise<void>,
+  ) {
+    super([original, cleanup], 'Falha ao preparar e limpar o rig integrado.')
   }
-  const client = postgres(target.toString(), {
-    max: 4,
-    onnotice() {},
-    connection: {
-      application_name: environment.namespace,
-      statement_timeout: 5000,
-      lock_timeout: 1500,
-      idle_in_transaction_session_timeout: 10_000,
-    },
-  })
-  async function releaseOwnedDatabase() {
-    if (!owned) return
-    try {
-      await owned.admin.unsafe(`drop database "${owned.name}"`)
-    } finally {
-      await owned.admin.end({ timeout: 5 })
-    }
+}
+
+export type MultiplayerRig = Awaited<ReturnType<typeof createMultiplayerRig>>
+
+/** SQL is always real. Consumers register their actual application factories and domain seeds;
+ * absent capabilities fail explicitly, and never produce fake HTTP or permission decisions. */
+export async function createMultiplayerRig<
+  Binding = never,
+  Manifest = never,
+  Interval = never,
+  Publication = never,
+  Grant = never,
+>(
+  options: {
+    isolatedDatabase?: boolean
+    services?: (
+      context: RigContext,
+    ) => Promise<RigServices<Binding, Manifest, Interval, Publication, Grant>>
+  } = {},
+) {
+  const database = await createMultiplayerDatabaseRig(options)
+  const resources = new Set<() => Promise<void>>()
+  const operations = new Set<Promise<unknown>>()
+  const controller = new AbortController()
+  let closing = false
+  let disposal: Promise<void> | undefined
+  let nodes = new RigServiceNodes(new Map())
+  const dispose = (): Promise<void> => {
+    if (disposal) return disposal
+    closing = true
+    controller.abort(new Error('O rig está encerrando.'))
+    disposal = (async () => {
+      const failures: unknown[] = []
+      try {
+        await nodes.dispose()
+      } catch (error) {
+        failures.push(error)
+      }
+      await Promise.allSettled([...operations])
+      for (const close of [...resources].reverse()) {
+        try {
+          await close()
+          resources.delete(close)
+        } catch (error) {
+          failures.push(error)
+        }
+      }
+      // A listener/pool that failed to close must not be hidden by dropping its database.
+      if (failures.length) throw new AggregateError(failures, 'Falha ao limpar os serviços do rig.')
+      await database.dispose()
+    })().catch((error) => {
+      disposal = undefined
+      throw error
+    })
+    return disposal
   }
   try {
-    await migrateMultiplayer(client)
+    const services = await options.services?.({
+      authorProfileId: database.authorProfileId,
+      clock: database.clock,
+      db: database.db,
+      signal: controller.signal,
+      own(close) {
+        if (closing) throw new Error('O rig está encerrando.')
+        resources.add(close)
+      },
+    })
+    nodes = new RigServiceNodes(new Map(services?.nodes ?? []))
+    const fixtures = services?.fixtures
+    function run<T>(work: () => Promise<T>): Promise<T> {
+      if (closing) return Promise.reject(new Error('O rig está encerrando.'))
+      const operation = Promise.resolve().then(work)
+      operations.add(operation)
+      return operation.finally(() => {
+        operations.delete(operation)
+      })
+    }
+    return {
+      ...database,
+      api: { request: nodes.request.bind(nodes) },
+      startNode: nodes.startNode.bind(nodes),
+      stopNode: nodes.stopNode.bind(nodes),
+      seedPublication(binding: Binding, manifest: Manifest): Promise<Publication> {
+        return run(() => {
+          if (!fixtures) throw new Error('Registre a factory real de publicação neste rig.')
+          return fixtures.seedPublication(binding, manifest)
+        })
+      },
+      grantInterval(profileId: string, interval: Interval): Promise<Grant> {
+        return run(() => {
+          if (!fixtures) throw new Error('Registre a factory real de direitos neste rig.')
+          return fixtures.grantInterval(profileId, interval)
+        })
+      },
+      dispose,
+    }
   } catch (error) {
-    await client.end({ timeout: 5 })
-    await releaseOwnedDatabase()
+    try {
+      await dispose()
+    } catch (cleanup) {
+      throw new RigSetupCleanupError(error, cleanup, dispose)
+    }
     throw error
-  }
-  const authorProfileId = randomUUID()
-  const orm = drizzle(client)
-  let clockValue = Date.now()
-  let disposed = false
-  return {
-    authorProfileId,
-    clock: {
-      now: () => new Date(clockValue),
-      set(iso: string) {
-        const value = Date.parse(iso)
-        if (!Number.isFinite(value)) throw new Error('Instante inválido.')
-        clockValue = value
-      },
-    },
-    db: {
-      databaseUrl: target.toString(),
-      sql: client,
-      orm,
-      async insertRoom(value: typeof rooms.$inferInsert) {
-        await orm.insert(rooms).values(value)
-        return value.id
-      },
-      async insertAuthorSlot(value: { profileId: string; slot: number }) {
-        await client`insert into multiplayer.author_room_slots(profile_id,slot) values (${value.profileId},${value.slot})`
-      },
-      async countAuthorSlots(profileId: string) {
-        const rows = await client<
-          { count: number }[]
-        >`select count(*)::integer as count from multiplayer.author_room_slots where profile_id=${profileId}`
-        return rows[0]!.count
-      },
-      migrate: () => migrateMultiplayer(client),
-    },
-    async dispose() {
-      if (disposed) return
-      disposed = true
-      try {
-        await client.end({ timeout: 5 })
-      } finally {
-        await releaseOwnedDatabase()
-      }
-    },
   }
 }

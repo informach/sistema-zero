@@ -16,7 +16,7 @@ Aplicam-se as restrições do plano principal. Não trocar a semântica de cance
 
 ## MP-09 · Esquema, migrações e rig transacional
 
-**Estado:** implementação em andamento, aceite ainda aberto. Ver [progresso MP-09](../../../qa/multiplayer/MP-09-progresso.md).
+**Estado:** concluída e revisada localmente em 02/12/2026. Ver [recibo final MP-09](../../../qa/multiplayer/MP-09.md); o [progresso anterior](../../../qa/multiplayer/MP-09-progresso.md) preserva os checkpoints SQL.
 
 **Depende de:** MP-01, MP-03. **Produz:** tabelas do contrato §9; `createMultiplayerRig():Promise<MultiplayerRig>` em testes.
 
@@ -39,13 +39,14 @@ test('o banco recusa slot quatro mesmo sem passar pela aplicação', async () =>
 `insertAuthorSlot` é helper SQL do rig, não método do domínio. Incluir unique de vaga, host ativo, chave idempotente e operação de comando.
 - [x] Rodar `bun scripts/multiplayer/test-env.ts -- bun test packages/multiplayer/tests/db/schema.test.ts` **novo runner MP-01**; implementar schemas com checks, índices e locks ordenados. Migração expand primeiro, backfill custom gerado separado, verificação e tighten depois.
 - [x] Ensaiar banco vazio, banco com dados antigos, reaplicação e interrupção de backfill. Conferir journal, snapshot e SQL gerados; configurar orçamento de lock e relatório de índices. Reversão de aplicação mantém tabelas aditivas.
-- [ ] Repetir testes SQL reais e typechecks dos pacotes alterados; guardar plano de migração, contagem antes/depois e recibo MP-09, sem credenciais. Comitar arquivos explícitos.
+- [x] Qualificar o contrato completo do rig com HTTP real, Auth/Hub, Worker/R2 e Members, relógio, seeds validados, dois listeners e pools independentes, reinício e falhas de limpeza. Capacidade ausente é recusada, sem autorização simulada.
+- [x] Repetir testes SQL reais e typechecks dos pacotes alterados; guardar plano de migração, contagem antes/depois e recibo MP-09, sem credenciais. Comitar arquivos explícitos.
 
-**Evidência parcial:** [progresso MP-09](../../../qa/multiplayer/MP-09-progresso.md) e [objetos SQL conferidos](../../../qa/multiplayer/MP-09-banco.json). A expansão cria tabelas novas e não tem backfill; a interrupção exercitada é do migrador real aguardando lock. As demais migrações de dados seguem exigidas em suas tarefas. O rig de HTTP e serviços ainda precisa da ligação às implementações de MP-10 a MP-18; a tarefa permanece aberta até seu aceite integrado. Não há stub de autorização ou sucesso HTTP substituindo essa ligação.
+**Evidência final:** [aceite MP-09](../../../qa/multiplayer/MP-09.md) e [objetos/journals SQL conferidos](../../../qa/multiplayer/MP-09-banco.json). Suíte completa: 366 testes, zero falhas; tipos completos de Multiplayer, Members e Core aprovados. A expansão cria tabelas novas e não tem backfill; a interrupção exercitada é do migrador real aguardando lock. As demais migrações de dados seguem exigidas em suas tarefas. A composição do rig é qualificada com serviços já disponíveis; salas, admissão, duas réplicas de partidas, recuperação e publicação Multiplayer aprovada continuam obrigatórias nas MP-17/18/23/24/27/31. Esses aceites não são substituídos pelos dois listeners Members. Não há stub de autorização ou sucesso HTTP.
 
 ## MP-10 · Vínculo confiável de autoria e inventário das publicações
 
-**Estado:** implementado e revisado em `a21d616c6`; ver [recibo MP-10](../../../qa/multiplayer/MP-10-progresso.md). MP-09 já fornece a capacidade SQL; seu rig completo segue aberto até a ligação aos serviços reais.
+**Estado:** implementado e revisado em `a21d616c6`; ver [recibo MP-10](../../../qa/multiplayer/MP-10-progresso.md). O rig MP-09 agora inclui a composição com os serviços reais de autoria e hospedagem.
 
 **Depende de:** MP-09. **Produz:** `resolvePublicationBinding(publicationId,revision):Promise<PublicationBinding>`; nenhum fallback financeiro por nickname/authorId.
 

@@ -22,7 +22,8 @@ export async function createStudioHostingNode(options: {
   return {
     url: `http://127.0.0.1:${app.server.port}`,
     dispose: async () => {
-      await app.stop()
+      // This helper owns the listener. Retire pooled keep-alive connections as well.
+      if (app.server) await app.stop(true)
     },
   }
 }
