@@ -15,6 +15,7 @@ import type {
   TransitionScholarshipProgramCommand,
   UpdateScholarshipProgramCommand,
 } from '@sistemazero/core/scholarships'
+import type { ResolvedStaffAccessRightsAuthorization } from '@sistemazero/core/staff'
 
 type Actor = Readonly<{ actorUserId: string }>
 
@@ -47,56 +48,56 @@ export type ScholarshipAwardCheck = Readonly<{
 export interface ScholarshipRepository {
   createProgram(
     input: CreateScholarshipProgramCommand & Actor,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipProgramView>
   updateProgram(
     programId: string,
     input: UpdateScholarshipProgramCommand & Actor,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipProgramView>
   transitionProgram(
     programId: string,
     input: TransitionScholarshipProgramCommand & Actor,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipProgramView>
   addBudget(
     programId: string,
     input: AddScholarshipBudgetCommand & Actor,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipProgramView>
   adjustBudget(
     budgetId: string,
     input: AdjustScholarshipBudgetCommand & Actor,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipProgramView>
   nominate(
     input: NominateScholarshipCommand & Actor & Readonly<{ familyId: string }>,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipAwardAdminView>
   approve(
     awardId: string,
     input: ApproveScholarshipCommand & Actor & Readonly<{ familyId: string }>,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipAwardAdminView>
   reject(
     awardId: string,
     input: DecideScholarshipCommand & Actor,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipAwardAdminView>
   cancel(
     awardId: string,
     input: DecideScholarshipCommand & Actor & Readonly<{ admin: boolean }>,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipAwardAdminView>
   revoke(
     awardId: string,
     input: DecideScholarshipCommand & Actor,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipAwardAdminView>
   renew(
     awardId: string,
     input: DecideScholarshipCommand & Actor,
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ): Promise<ScholarshipAwardAdminView>
 
   awardCheck(awardId: string): Promise<ScholarshipAwardCheck | null>

@@ -1,5 +1,14 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — root conclui no código a proteção transacional das bolsas.**
+Revisão051/001 usa a prova original até a checagem final da TX e o mesmo relógio
+na DI. Efeito calculado após locks, orçamento civil revalidado, revogação sem
+devolver período iniciado enquanto espera. Replay mantém recibo e exige prova
+atual. RED 0/1; SQL/probe/P1-03 46/450 e HTTP/contratos 26/106, revisão limpa.
+Sem DDL; helper compartilhado mudou só para expor a janela no callback, mantendo
+seus consumidores. Tipos/SQL remotos ainda necessários. Restam051/002 e003.
+Privacidade96d38f80a publicada. P1-02 não retomada; P1-05 permanece aberta.
+
 **02/12 — root assume os quatro ajustes da revisão051 da entrega P1-09.**
 Não devolver correções à implementadora. Privacidade HTTP corrigida no código:
 mesmo erro seguro para logger/Sentry, sem SQL/params/cause; SDK/HTTP34/153 e

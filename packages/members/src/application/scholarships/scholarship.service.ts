@@ -104,7 +104,7 @@ export class ScholarshipService {
     if (command.owner.kind !== 'platform') throw scholarshipErrors.owner()
     const view = await this.deps.repository.createProgram(
       { ...command, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.program.created', { programId: view.id, version: view.version })
     return view
@@ -116,7 +116,7 @@ export class ScholarshipService {
     const view = await this.deps.repository.updateProgram(
       IdentityUuidSchema.parse(programId),
       { ...command, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.program.updated', { programId: view.id, version: view.version })
     return view
@@ -128,7 +128,7 @@ export class ScholarshipService {
     const view = await this.deps.repository.transitionProgram(
       IdentityUuidSchema.parse(programId),
       { ...command, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.program.state', { programId: view.id, state: view.state })
     return view
@@ -140,7 +140,7 @@ export class ScholarshipService {
     const view = await this.deps.repository.addBudget(
       IdentityUuidSchema.parse(programId),
       { ...command, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.budget.added', { programId: view.id, version: view.version })
     return view
@@ -152,7 +152,7 @@ export class ScholarshipService {
     const view = await this.deps.repository.adjustBudget(
       IdentityUuidSchema.parse(budgetId),
       { ...command, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.budget.adjusted', { programId: view.id, budgetId })
     return view
@@ -169,11 +169,12 @@ export class ScholarshipService {
       kind: 'award_nominate',
       input: { ...command, actorUserId: actor.userId },
     })
+    window.assertCurrent()
     if (prior) return prior
     const familyId = await this.family(command.profileIds)
     const view = await this.deps.repository.nominate(
       { ...command, familyId, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.award.nominated', { awardId: view.id, programId: view.programId })
     return view
@@ -188,6 +189,7 @@ export class ScholarshipService {
       awardId: id,
       input: { ...command, actorUserId: actor.userId },
     })
+    window.assertCurrent()
     if (prior) return prior
     const check = await this.check(id)
     assertDistinctApprover(check.requestedBy, actor.userId)
@@ -195,7 +197,7 @@ export class ScholarshipService {
     const view = await this.deps.repository.approve(
       IdentityUuidSchema.parse(awardId),
       { ...command, familyId, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.award.approved', { awardId: view.id, state: view.state })
     return view
@@ -207,7 +209,7 @@ export class ScholarshipService {
     const view = await this.deps.repository.reject(
       IdentityUuidSchema.parse(awardId),
       { ...command, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.award.rejected', { awardId: view.id, state: view.state })
     return view
@@ -221,7 +223,7 @@ export class ScholarshipService {
     const view = await this.deps.repository.cancel(
       IdentityUuidSchema.parse(awardId),
       { ...command, actorUserId: actor.userId, admin },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.award.canceled', { awardId: view.id, state: view.state })
     return view
@@ -233,7 +235,7 @@ export class ScholarshipService {
     const view = await this.deps.repository.revoke(
       IdentityUuidSchema.parse(awardId),
       { ...command, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.award.revoked', { awardId: view.id, state: view.state })
     return view
@@ -248,6 +250,7 @@ export class ScholarshipService {
       awardId: id,
       input: { ...command, actorUserId: actor.userId },
     })
+    window.assertCurrent()
     if (prior) return prior
     const check = await this.check(id)
     if ((await this.family(check.profileIds)) !== check.familyId)
@@ -255,7 +258,7 @@ export class ScholarshipService {
     const view = await this.deps.repository.renew(
       IdentityUuidSchema.parse(awardId),
       { ...command, actorUserId: actor.userId },
-      this.at(window),
+      window.authorization,
     )
     this.log('scholarship.award.renewed', { awardId: view.id, renewals: view.renewalsUsed })
     return view

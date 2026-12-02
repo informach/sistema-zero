@@ -4,6 +4,7 @@ import type {
 } from '@sistemazero/core/staff'
 import { sql } from 'drizzle-orm'
 import {
+  type AccessRightsAdminWindow,
   captureAccessRightsAdminWindow,
   StaffAccessRightsUnavailableError,
 } from '../../../domain/access-rights/admin-authorization'
@@ -18,7 +19,7 @@ export async function withAccessRightsAdminContext<T>(
   actorUserId: string,
   action: StaffAccessRightsRequest['action'],
   clock: () => Date,
-  work: (tx: AccessSourceTransaction) => Promise<T>,
+  work: (tx: AccessSourceTransaction, window: AccessRightsAdminWindow) => Promise<T>,
 ): Promise<T> {
   const window = captureAccessRightsAdminWindow(
     authorization,
@@ -34,7 +35,7 @@ export async function withAccessRightsAdminContext<T>(
       const remaining = window.deadline - window.assertCurrent()
       await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true)`)
       window.assertCurrent()
-      const result = await work(tx)
+      const result = await work(tx, window)
       window.assertCurrent()
       return result
     })

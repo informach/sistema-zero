@@ -126,3 +126,16 @@ Nenhuma mudança nas tabelas de direitos: `access_grant_sources` já aceitava `s
 | Templates no banco da mensageria | operação | seed não foi rodado em nenhum ambiente |
 | Cortesia automática do Lote 16 (Institutions) | coordenação/direção | continua ativa; não é bolsa SZ e não foi alterada |
 | Tela completa da família | P1-18 | cartão mínimo na Conta |
+
+## Proteção transacional das decisões (revisão da coordenação, 02/12)
+
+A autorização original da equipe acompanha cada comando de escrita, fora do
+hash e do recibo histórico. A mesma transação cerca operação, orçamento e fonte
+de acesso; expiração ou timeout desfaz todos os efeitos. O instante efetivo é
+capturado após as travas relevantes. Na aprovação, o dia civil ainda deve caber
+no orçamento; na renovação, o período deve continuar em curso. Na revogação,
+um período que começou enquanto a operação esperava não é devolvido.
+
+Repetir um pedido continua devolvendo o recibo original, com autorização atual,
+sem consultar novamente a família para reconstruir um fato histórico. Sem DDL.
+Provas locais dirigidas não substituem tipos, SQL remoto ou aceite integrado.

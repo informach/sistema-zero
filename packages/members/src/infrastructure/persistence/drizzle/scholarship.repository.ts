@@ -14,6 +14,10 @@ import {
   ScholarshipProgramViewSchema,
 } from '@sistemazero/core/scholarships'
 import { sha256Hex } from '@sistemazero/core/security'
+import type {
+  ResolvedStaffAccessRightsAuthorization,
+  StaffAccessRightsRequest,
+} from '@sistemazero/core/staff'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, asc, desc, eq, gt, inArray, lte, or, sql } from 'drizzle-orm'
 import type { z } from 'zod'
@@ -36,9 +40,14 @@ import {
   scopeCapacity,
 } from '../../../domain/scholarships/scholarship-program'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
-import { type AccessSourceTransaction, lockAccessOperations } from './access-source-ledger'
+import { withAccessRightsAdminContext } from './access-rights-admin-context'
+import {
+  type AccessSourceTransaction,
+  lockAccessOperations,
+  lockSource,
+} from './access-source-ledger'
 import type { Database } from './db'
-import { allocateProfileInSource } from './profile-allocation-state'
+import { allocateProfileInSource, lockProfileAllocation } from './profile-allocation-state'
 import {
   scholarshipAwardNotes,
   scholarshipAwardPeriods,
@@ -101,7 +110,7 @@ function sanitized(error: unknown) {
 type OperationMeta = {
   operationId: string
   kind: ScholarshipOperationKind
-  actorUserId: string | null
+  actorUserId: string
   target: Record<string, unknown>
 }
 
@@ -393,19 +402,32 @@ async function awardResult(tx: Tx, awardId: string, now: Date) {
  * programa → orçamento → operação/fonte dos direitos → alocações. Nenhuma chamada externa aqui.
  */
 export class DrizzleScholarshipRepository implements ScholarshipRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date,
+  ) {}
 
   /** O mesmo operationId devolve o recibo gravado; com outro pedido, conflito; falha não grava. */
   private operation<T>(
     meta: OperationMeta,
     schema: z.ZodType<T>,
-    now: Date,
-    work: (tx: Tx) => Promise<{ result: T; programId?: string; awardId?: string }>,
+    authorization: ResolvedStaffAccessRightsAuthorization,
+    work: (tx: Tx, at: () => Date) => Promise<{ result: T; programId?: string; awardId?: string }>,
   ): Promise<T> {
-    validClock(now)
     const hash = operationHash(meta)
-    return this.db
-      .transaction(async (tx) => {
+    const action: StaffAccessRightsRequest['action'] =
+      meta.kind === 'award_reject' || meta.kind === 'award_revoke'
+        ? 'revoke_manual'
+        : meta.kind === 'award_nominate' || meta.kind === 'award_cancel'
+          ? 'read'
+          : 'grant_manual'
+    return withAccessRightsAdminContext(
+      this.db,
+      authorization,
+      meta.actorUserId,
+      action,
+      this.clock,
+      async (tx, window) => {
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`scholarship-operation:${meta.operationId}`}, 0))`,
         )
@@ -418,7 +440,8 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
             throw scholarshipErrors.operation()
           return schema.parse(prior.result)
         }
-        const done = await work(tx)
+        const at = () => new Date(window.assertCurrent())
+        const done = await work(tx, at)
         await tx.insert(scholarshipOperations).values({
           id: meta.operationId,
           kind: meta.kind,
@@ -427,13 +450,13 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           programId: done.programId ?? null,
           awardId: done.awardId ?? null,
           result: done.result,
-          createdAt: now,
+          createdAt: at(),
         })
         return done.result
-      })
-      .catch((error: unknown) => {
-        throw sanitized(error)
-      })
+      },
+    ).catch((error: unknown) => {
+      throw sanitized(error)
+    })
   }
 
   /** Recibo já gravado, lido antes de qualquer dependência externa (resposta perdida). */
@@ -462,13 +485,17 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
     return ScholarshipAwardAdminViewSchema.parse(prior.result)
   }
 
-  createProgram(input: Parameters<ScholarshipRepository['createProgram']>[0], now: Date) {
+  createProgram(
+    input: Parameters<ScholarshipRepository['createProgram']>[0],
+    authorization: ResolvedStaffAccessRightsAuthorization,
+  ) {
     const { operationId, actorUserId, owner, program } = input
     return this.operation(
       { operationId, kind: 'program_create', actorUserId, target: { owner, program } },
       ScholarshipProgramViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
+        const now = at()
         if (owner.kind !== 'platform') throw scholarshipErrors.owner()
         scopeCapacity(program.scope)
         const id = stableAccessId('scholarship-program', operationId)
@@ -495,7 +522,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
   updateProgram(
     programId: string,
     input: Parameters<ScholarshipRepository['updateProgram']>[1],
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ) {
     const { operationId, actorUserId, expectedVersion, program } = input
     return this.operation(
@@ -506,13 +533,14 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         target: { programId, expectedVersion, program },
       },
       ScholarshipProgramViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
         const current = await lockProgram(tx, programId, 'update')
         if (current.version !== expectedVersion) throw scholarshipErrors.version()
         if (current.state === 'closed')
           throw scholarshipErrors.state('Programa encerrado não muda.')
         scopeCapacity(program.scope)
+        const now = at()
         await tx
           .update(scholarshipPrograms)
           .set({
@@ -533,7 +561,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
   transitionProgram(
     programId: string,
     input: Parameters<ScholarshipRepository['transitionProgram']>[1],
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ) {
     const { operationId, actorUserId, expectedVersion, state } = input
     return this.operation(
@@ -544,14 +572,15 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         target: { programId, expectedVersion, state },
       },
       ScholarshipProgramViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
         const current = await lockProgram(tx, programId, 'update')
         if (current.version !== expectedVersion) throw scholarshipErrors.version()
         const allowed =
           (current.state === 'draft' && (state === 'active' || state === 'closed')) ||
           (current.state === 'active' && state === 'closed')
         if (!allowed) throw scholarshipErrors.state('Mudança de estado do programa não permitida.')
+        const now = at()
         await tx
           .update(scholarshipPrograms)
           .set({ state, version: current.version + 1, updatedAt: now })
@@ -564,7 +593,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
   addBudget(
     programId: string,
     input: Parameters<ScholarshipRepository['addBudget']>[1],
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ) {
     const { operationId, actorUserId, expectedVersion, budget } = input
     return this.operation(
@@ -575,8 +604,8 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         target: { programId, expectedVersion, budget },
       },
       ScholarshipProgramViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
         const current = await lockProgram(tx, programId, 'update')
         if (current.version !== expectedVersion) throw scholarshipErrors.version()
         if (current.state === 'closed')
@@ -594,6 +623,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           .limit(1)
         if (overlap)
           throw scholarshipErrors.state('A janela se sobrepõe a outro orçamento do programa.')
+        const now = at()
         await tx.insert(scholarshipBudgets).values({
           id: stableAccessId('scholarship-budget', operationId),
           programId,
@@ -618,7 +648,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
   adjustBudget(
     budgetId: string,
     input: Parameters<ScholarshipRepository['adjustBudget']>[1],
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
   ) {
     const { operationId, actorUserId, expectedVersion, placesLimit, amountLimitCents } = input
     return this.operation(
@@ -629,8 +659,8 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         target: { budgetId, expectedVersion, placesLimit, amountLimitCents },
       },
       ScholarshipProgramViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
         const [found] = await tx
           .select({ programId: scholarshipBudgets.programId })
           .from(scholarshipBudgets)
@@ -652,6 +682,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           (amountLimitCents !== null && amountLimitCents < budget.amountReservedCents)
         )
           throw scholarshipErrors.budget('O novo limite fica abaixo do que já foi concedido.')
+        const now = at()
         await tx
           .update(scholarshipBudgets)
           .set({ placesLimit, amountLimitCents, version: budget.version + 1, updatedAt: now })
@@ -665,7 +696,10 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
     )
   }
 
-  nominate(input: Parameters<ScholarshipRepository['nominate']>[0], now: Date) {
+  nominate(
+    input: Parameters<ScholarshipRepository['nominate']>[0],
+    authorization: ResolvedStaffAccessRightsAuthorization,
+  ) {
     const { operationId, actorUserId, programId, profileIds, justification, familyId } = input
     return this.operation(
       {
@@ -675,8 +709,8 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         target: targets.nominate({ programId, profileIds, justification }),
       },
       ScholarshipAwardAdminViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
         const program = await lockProgram(tx, programId, 'share')
         if (program.state !== 'active')
           throw scholarshipErrors.state('O programa não está aberto a indicações.')
@@ -705,6 +739,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           throw scholarshipErrors.state(
             'Já existe indicação ou bolsa ativa deste programa para o perfil.',
           )
+        const now = at()
         const id = stableAccessId('scholarship-award', operationId)
         await tx.insert(scholarshipAwards).values({
           id,
@@ -729,7 +764,11 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
     )
   }
 
-  approve(awardId: string, input: Parameters<ScholarshipRepository['approve']>[1], now: Date) {
+  approve(
+    awardId: string,
+    input: Parameters<ScholarshipRepository['approve']>[1],
+    authorization: ResolvedStaffAccessRightsAuthorization,
+  ) {
     const { operationId, actorUserId, expectedVersion, familyId } = input
     return this.operation(
       {
@@ -739,8 +778,8 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         target: targets.approve(awardId, { expectedVersion }),
       },
       ScholarshipAwardAdminViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
         const award = await lockAward(tx, awardId, expectedVersion)
         if (award.state !== 'pending') throw scholarshipErrors.state('A indicação já foi decidida.')
         assertDistinctApprover(award.requestedBy, actorUserId)
@@ -749,12 +788,24 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         const program = await lockProgram(tx, award.programId, 'share')
         if (program.state !== 'active') throw scholarshipErrors.state('O programa não está aberto.')
         const scope = award.scope
-        const period = scholarshipPeriod(1, now, scope.periodMonths)
-        const budget = await lockCoveringBudget(tx, award.programId, period.startsAt)
-        await reserve(tx, { budget, awardId, periodIndex: 1 }, now)
+        const budget = await lockCoveringBudget(tx, award.programId, at())
         const source = sourceOf(awardId, 1)
         const sourceOperationId = stableAccessId('scholarship-source', awardId, '1')
         await lockAccessOperations(tx, [sourceOperationId])
+        await lockSource(tx, source)
+        for (const profileId of [...award.profileIds].sort())
+          await lockProfileAllocation(
+            tx,
+            stableAccessId('scholarship-allocation', awardId, profileId),
+          )
+        const now = at()
+        const day = saoPauloDayKey(now)
+        if (day < budget.startsOn || day >= budget.endsOn)
+          throw scholarshipErrors.budget(
+            'A janela do orçamento mudou durante a espera; tente novamente.',
+          )
+        const period = scholarshipPeriod(1, now, scope.periodMonths)
+        await reserve(tx, { budget, awardId, periodIndex: 1 }, now)
         await applyAccessSourceInTransaction(
           tx,
           {
@@ -815,19 +866,27 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
     )
   }
 
-  reject(awardId: string, input: Parameters<ScholarshipRepository['reject']>[1], now: Date) {
-    return this.closePending(awardId, input, 'rejected', now)
+  reject(
+    awardId: string,
+    input: Parameters<ScholarshipRepository['reject']>[1],
+    authorization: ResolvedStaffAccessRightsAuthorization,
+  ) {
+    return this.closePending(awardId, input, 'rejected', authorization)
   }
 
-  cancel(awardId: string, input: Parameters<ScholarshipRepository['cancel']>[1], now: Date) {
-    return this.closePending(awardId, input, 'canceled', now, input.admin)
+  cancel(
+    awardId: string,
+    input: Parameters<ScholarshipRepository['cancel']>[1],
+    authorization: ResolvedStaffAccessRightsAuthorization,
+  ) {
+    return this.closePending(awardId, input, 'canceled', authorization, input.admin)
   }
 
   private closePending(
     awardId: string,
     input: Parameters<ScholarshipRepository['reject']>[1],
     state: 'rejected' | 'canceled',
-    now: Date,
+    authorization: ResolvedStaffAccessRightsAuthorization,
     admin = false,
   ) {
     const { operationId, actorUserId, expectedVersion, reason } = input
@@ -839,13 +898,14 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         target: { awardId, expectedVersion, reason: sha256Hex(reason) },
       },
       ScholarshipAwardAdminViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
         const award = await lockAward(tx, awardId, expectedVersion)
         if (award.state !== 'pending') throw scholarshipErrors.state('A indicação já foi decidida.')
         if (state === 'rejected') assertDistinctApprover(award.requestedBy, actorUserId)
         else if (!admin && award.requestedBy !== actorUserId)
           throw new ForbiddenError('Só quem indicou ou a administração retira a indicação.')
+        const now = at()
         await tx
           .update(scholarshipAwards)
           .set({
@@ -872,7 +932,11 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
     )
   }
 
-  revoke(awardId: string, input: Parameters<ScholarshipRepository['revoke']>[1], now: Date) {
+  revoke(
+    awardId: string,
+    input: Parameters<ScholarshipRepository['revoke']>[1],
+    authorization: ResolvedStaffAccessRightsAuthorization,
+  ) {
     const { operationId, actorUserId, expectedVersion, reason } = input
     return this.operation(
       {
@@ -882,8 +946,8 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         target: { awardId, expectedVersion, reason: sha256Hex(reason) },
       },
       ScholarshipAwardAdminViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
         const award = await lockAward(tx, awardId, expectedVersion)
         if (award.state !== 'active')
           throw scholarshipErrors.state('Só uma bolsa ativa pode ser revogada.')
@@ -892,50 +956,66 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           .from(scholarshipAwardPeriods)
           .where(eq(scholarshipAwardPeriods.awardId, awardId))
           .orderBy(asc(scholarshipAwardPeriods.periodIndex))
-        const future = periods.filter((period) => refundable(period, now))
-        const current = [...periods].reverse().find((period) => !refundable(period, now))
-        if (!current) throw scholarshipErrors.state('A bolsa ainda não tem período iniciado.')
-        // Devolve ao orçamento só o período que ainda não começou (decisão da direção, 02/12).
-        if (future.length) {
-          const reservations = await tx
-            .select()
-            .from(scholarshipBudgetReservations)
-            .where(
-              and(
-                eq(scholarshipBudgetReservations.awardId, awardId),
-                eq(scholarshipBudgetReservations.state, 'consumed'),
-                inArray(
-                  scholarshipBudgetReservations.periodIndex,
-                  future.map((period) => period.periodIndex),
-                ),
-              ),
-            )
-            .orderBy(asc(scholarshipBudgetReservations.budgetId))
-          for (const reservation of reservations) {
+        const reservations = await tx
+          .select()
+          .from(scholarshipBudgetReservations)
+          .where(
+            and(
+              eq(scholarshipBudgetReservations.awardId, awardId),
+              eq(scholarshipBudgetReservations.state, 'consumed'),
+            ),
+          )
+          .orderBy(asc(scholarshipBudgetReservations.budgetId))
+        const budgets = new Map<string, BudgetRow>()
+        for (const reservation of reservations) {
+          if (!budgets.has(reservation.budgetId)) {
             const [budget] = await tx
               .select()
               .from(scholarshipBudgets)
               .where(eq(scholarshipBudgets.id, reservation.budgetId))
               .for('update')
             if (!budget) throw scholarshipErrors.notFound()
+            budgets.set(budget.id, budget)
+          }
+        }
+        const version = award.sourceVersion + 1
+        const sourceOperationId = stableAccessId('scholarship-source', awardId, String(version))
+        await lockAccessOperations(tx, [sourceOperationId])
+        await lockSource(tx, sourceOf(awardId, version))
+        const now = at()
+        const future = new Set(
+          periods.filter((period) => refundable(period, now)).map((period) => period.periodIndex),
+        )
+        const current = [...periods].reverse().find((period) => !refundable(period, now))
+        if (!current) throw scholarshipErrors.state('A bolsa ainda não tem período iniciado.')
+        // Classificar só depois de esperar todos os orçamentos e a fonte.
+        for (const reservation of reservations) {
+          if (future.has(reservation.periodIndex)) {
+            const budget = budgets.get(reservation.budgetId)
+            if (!budget) throw scholarshipErrors.notFound()
+            const updated = {
+              ...budget,
+              placesReserved: budget.placesReserved - reservation.places,
+              amountReservedCents: budget.amountReservedCents - reservation.amountCents,
+              version: budget.version + 1,
+              updatedAt: now,
+            }
             await tx
               .update(scholarshipBudgets)
               .set({
-                placesReserved: budget.placesReserved - reservation.places,
-                amountReservedCents: budget.amountReservedCents - reservation.amountCents,
-                version: budget.version + 1,
+                placesReserved: updated.placesReserved,
+                amountReservedCents: updated.amountReservedCents,
+                version: updated.version,
                 updatedAt: now,
               })
               .where(eq(scholarshipBudgets.id, budget.id))
+            budgets.set(budget.id, updated)
             await tx
               .update(scholarshipBudgetReservations)
               .set({ state: 'released', releasedAt: now })
               .where(eq(scholarshipBudgetReservations.id, reservation.id))
           }
         }
-        const version = award.sourceVersion + 1
-        const sourceOperationId = stableAccessId('scholarship-source', awardId, String(version))
-        await lockAccessOperations(tx, [sourceOperationId])
         // Encerramento comercial: preserva a continuidade 30/90 e não toca outras fontes.
         await applyAccessSourceInTransaction(
           tx,
@@ -970,7 +1050,11 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
     )
   }
 
-  renew(awardId: string, input: Parameters<ScholarshipRepository['renew']>[1], now: Date) {
+  renew(
+    awardId: string,
+    input: Parameters<ScholarshipRepository['renew']>[1],
+    authorization: ResolvedStaffAccessRightsAuthorization,
+  ) {
     const { operationId, actorUserId, expectedVersion, reason } = input
     return this.operation(
       {
@@ -980,8 +1064,8 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         target: targets.renew(awardId, { expectedVersion, reason }),
       },
       ScholarshipAwardAdminViewSchema,
-      now,
-      async (tx) => {
+      authorization,
+      async (tx, at) => {
         const award = await lockAward(tx, awardId, expectedVersion)
         if (
           award.state !== 'active' ||
@@ -994,9 +1078,10 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         if (program.state !== 'active') throw scholarshipErrors.state('O programa não está aberto.')
         if (award.renewalsUsed >= renewalsAllowed(award.renewal))
           throw scholarshipErrors.state('Esta bolsa não tem mais renovações disponíveis.')
-        if (now.getTime() >= award.periodEndsAt.getTime())
+        const beforeBudget = at()
+        if (beforeBudget.getTime() >= award.periodEndsAt.getTime())
           throw scholarshipErrors.state('O período já terminou; faça uma nova indicação.')
-        if (now.getTime() < award.periodStartsAt.getTime())
+        if (beforeBudget.getTime() < award.periodStartsAt.getTime())
           throw scholarshipErrors.state('O próximo período já está renovado.')
         const scope = award.scope
         const period = scholarshipPeriod(
@@ -1005,7 +1090,6 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           scope.periodMonths,
         )
         const budget = await lockCoveringBudget(tx, award.programId, period.startsAt)
-        await reserve(tx, { budget, awardId, periodIndex: period.index }, now)
         const [first] = await tx
           .select({ startsAt: scholarshipAwardPeriods.startsAt })
           .from(scholarshipAwardPeriods)
@@ -1020,6 +1104,13 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
         const version = award.sourceVersion + 1
         const sourceOperationId = stableAccessId('scholarship-source', awardId, String(version))
         await lockAccessOperations(tx, [sourceOperationId])
+        await lockSource(tx, sourceOf(awardId, version))
+        const now = at()
+        if (now.getTime() >= award.periodEndsAt.getTime())
+          throw scholarshipErrors.state('O período já terminou; faça uma nova indicação.')
+        if (now.getTime() < award.periodStartsAt.getTime())
+          throw scholarshipErrors.state('O próximo período já está renovado.')
+        await reserve(tx, { budget, awardId, periodIndex: period.index }, now)
         await applyAccessSourceInTransaction(
           tx,
           {

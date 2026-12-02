@@ -73,7 +73,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: probe das bolsas próprias', (
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
     const service = new ScholarshipService({
-      repository: new DrizzleScholarshipRepository(database.connection.db),
+      repository: new DrizzleScholarshipRepository(database.connection.db, () => now),
       families: {
         resolve: async (profileIds) =>
           LegacyFamilyBridgeSchema.parse({

@@ -213,6 +213,310 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
   }
 
   const db = () => database.connection.db
+
+  async function whileScholarshipLocked<T>(
+    lock: 'budget' | 'source' | 'receipts',
+    targetId: string,
+    work: () => Promise<T>,
+    advance: () => void,
+  ) {
+    const held = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = database.connection.sql.begin(async (tx) => {
+      if (lock === 'budget')
+        await tx`select id from members.scholarship_budgets where id=${targetId} for update`
+      else if (lock === 'source')
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`access-source:scholarship:${targetId}`},0))`
+      else await tx`lock table members.scholarship_operations in access exclusive mode`
+      held.resolve()
+      await release.promise
+    })
+    await held.promise
+    const pending = work()
+    // Attach immediately so a deadline rejection cannot become unhandled.
+    const outcome = pending.then(
+      (value) => ({ value }),
+      (error: unknown) => ({ error }),
+    )
+    try {
+      let waiting = false
+      for (let attempt = 0; attempt < 150 && !waiting; attempt++) {
+        const [row] = await database.connection.sql<{ waiting: boolean }[]>`
+          select exists(select 1 from pg_stat_activity where datname=current_database()
+            and wait_event_type='Lock' and query like ${lock === 'budget' ? '%scholarship_budgets%' : lock === 'source' ? '%pg_advisory_xact_lock%' : '%scholarship_operations%'}) as waiting`
+        waiting = row?.waiting === true
+      }
+      expect(waiting).toBe(true)
+      advance()
+    } finally {
+      release.resolve()
+      await holder
+    }
+    const result = await outcome
+    if ('error' in result) throw result.error
+    return result.value
+  }
+
+  test('aprovação que espera orçamento não confirma após vencer a autorização original', async () => {
+    const saved = now
+    try {
+      const program = await openProgram()
+      const budget = program.budgets[0]
+      if (!budget) throw new Error('Orçamento ausente.')
+      const pending = await nominate(program.id, family().profileIds)
+      const operationId = randomUUID()
+      const result = await failure(
+        whileScholarshipLocked(
+          'budget',
+          budget.id,
+          () => approve(pending, admin, operationId),
+          () => {
+            now = new Date(saved.getTime() + 1_001)
+          },
+        ),
+      )
+      expect(result).toBe('STAFF_AUTHORITY_UNAVAILABLE')
+      const [award] = await db()
+        .select()
+        .from(scholarshipAwards)
+        .where(eq(scholarshipAwards.id, pending.id))
+      expect(award?.state).toBe('pending')
+      expect(
+        await db()
+          .select()
+          .from(scholarshipOperations)
+          .where(eq(scholarshipOperations.id, operationId)),
+      ).toHaveLength(0)
+      expect(
+        await db()
+          .select()
+          .from(scholarshipBudgetReservations)
+          .where(eq(scholarshipBudgetReservations.awardId, pending.id)),
+      ).toHaveLength(0)
+      expect(
+        await db().select().from(accessGrantSources).where(eq(accessGrantSources.id, pending.id)),
+      ).toHaveLength(0)
+      // Outra prova atual permite repetir o MESMO comando; sessão/prazo não entram no hash.
+      const approved = await approve(pending, admin, operationId)
+      now = new Date(now.getTime() + 5_000)
+      const replay = await approve(pending, admin, operationId)
+      expect(replay).toEqual(approved)
+      expect(await count('reservations', pending.id)).toBe(1)
+    } finally {
+      now = saved
+    }
+  }, 60_000)
+
+  test('aprovação ainda válida usa o instante após esperar a fonte, sem antecipar o período', async () => {
+    const saved = now
+    try {
+      const program = await openProgram()
+      const pending = await nominate(program.id, family().profileIds)
+      const approved = await whileScholarshipLocked(
+        'source',
+        pending.id,
+        () => approve(pending),
+        () => {
+          now = new Date(saved.getTime() + 500)
+        },
+      )
+      expect(approved.period?.startsAt).toBe(now.toISOString())
+      expect(approved.decidedAt).toBe(now.toISOString())
+    } finally {
+      now = saved
+    }
+  }, 60_000)
+
+  test('aprovação bloqueada na fonte não conserva reserva ou recibo com prova vencida', async () => {
+    const saved = now
+    try {
+      const program = await openProgram()
+      const pending = await nominate(program.id, family().profileIds)
+      const operationId = randomUUID()
+      expect(
+        await failure(
+          whileScholarshipLocked(
+            'source',
+            pending.id,
+            () => approve(pending, admin, operationId),
+            () => {
+              now = new Date(saved.getTime() + 1_001)
+            },
+          ),
+        ),
+      ).toBe('STAFF_AUTHORITY_UNAVAILABLE')
+      expect(await count('reservations', pending.id)).toBe(0)
+      expect(await count('sources', pending.id)).toBe(0)
+      expect(
+        await db()
+          .select()
+          .from(scholarshipOperations)
+          .where(eq(scholarshipOperations.id, operationId)),
+      ).toHaveLength(0)
+    } finally {
+      now = saved
+    }
+  }, 60_000)
+
+  test('mudança de dia civil durante a espera não concede fora da janela do orçamento', async () => {
+    const saved = now
+    try {
+      const program = await openProgram()
+      const budget = program.budgets[0]
+      if (!budget) throw new Error('Orçamento ausente.')
+      const pending = await nominate(program.id, family().profileIds)
+      now = new Date('2028-01-01T02:59:59.500Z')
+      expect(
+        await failure(
+          whileScholarshipLocked(
+            'budget',
+            budget.id,
+            () => approve(pending),
+            () => {
+              now = new Date('2028-01-01T03:00:00.001Z')
+            },
+          ),
+        ),
+      ).toBe('SCHOLARSHIP_BUDGET_EXHAUSTED')
+      expect(await count('reservations', pending.id)).toBe(0)
+      expect(await count('sources', pending.id)).toBe(0)
+    } finally {
+      now = saved
+    }
+  }, 60_000)
+
+  test('timeout real da fonte permanece indisponibilidade e faz rollback integral', async () => {
+    const program = await openProgram()
+    const pending = await nominate(program.id, family().profileIds)
+    const operationId = randomUUID()
+    const held = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = database.connection.sql.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(hashtextextended(${`access-source:scholarship:${pending.id}`},0))`
+      held.resolve()
+      await release.promise
+    })
+    await held.promise
+    try {
+      expect(await failure(approve(pending, admin, operationId))).toBe(
+        'STAFF_AUTHORITY_UNAVAILABLE',
+      )
+      expect(await count('reservations', pending.id)).toBe(0)
+      expect(await count('sources', pending.id)).toBe(0)
+      expect(
+        await db()
+          .select()
+          .from(scholarshipOperations)
+          .where(eq(scholarshipOperations.id, operationId)),
+      ).toHaveLength(0)
+    } finally {
+      release.resolve()
+      await holder
+    }
+  }, 60_000)
+
+  test('replay rápido também recusa se a prova vencer esperando a leitura do recibo', async () => {
+    const saved = now
+    try {
+      const program = await openProgram()
+      const pending = await nominate(program.id, family().profileIds)
+      const operationId = randomUUID()
+      const approved = await approve(pending, admin, operationId)
+      expect(
+        await failure(
+          whileScholarshipLocked(
+            'receipts',
+            pending.id,
+            () => approve(pending, admin, operationId),
+            () => {
+              now = new Date(saved.getTime() + 1_001)
+            },
+          ),
+        ),
+      ).toBe('STAFF_AUTHORITY_UNAVAILABLE')
+      expect(await approve(pending, admin, operationId)).toEqual(approved)
+      expect(await count('reservations', pending.id)).toBe(1)
+    } finally {
+      now = saved
+    }
+  }, 60_000)
+
+  test('revogação ainda válida não devolve período que iniciou durante a espera do orçamento', async () => {
+    const saved = now
+    try {
+      const program = await openProgram({}, { kind: 'review', maxRenewals: 2 })
+      const budget = program.budgets[0]
+      if (!budget) throw new Error('Orçamento ausente.')
+      const approved = await approve(await nominate(program.id, family().profileIds))
+      const renewed = await service.renew(admin, approved.id, {
+        operationId: randomUUID(),
+        expectedVersion: approved.version,
+        reason: REASON,
+      })
+      if (!renewed.period) throw new Error('Período ausente.')
+      const boundary = Date.parse(renewed.period.startsAt)
+      now = new Date(boundary - 500)
+      const revoked = await whileScholarshipLocked(
+        'budget',
+        budget.id,
+        () =>
+          service.revoke(admin, approved.id, {
+            operationId: randomUUID(),
+            expectedVersion: renewed.version,
+            reason: REASON,
+          }),
+        () => {
+          now = new Date(boundary + 1)
+        },
+      )
+      expect(revoked.period?.index).toBe(2)
+      const reservations = await db()
+        .select()
+        .from(scholarshipBudgetReservations)
+        .where(eq(scholarshipBudgetReservations.awardId, approved.id))
+      expect(reservations).toHaveLength(2)
+      expect(reservations.every((row) => row.state === 'consumed')).toBe(true)
+      expect(
+        (await repository.programs()).find((row) => row.id === program.id)?.budgets[0]
+          ?.placesReserved,
+      ).toBe(2)
+    } finally {
+      now = saved
+    }
+  }, 60_000)
+
+  test('renovação ainda autorizada recusa período que terminou esperando o orçamento', async () => {
+    const saved = now
+    try {
+      const program = await openProgram({}, { kind: 'review', maxRenewals: 2 })
+      const budget = program.budgets[0]
+      if (!budget) throw new Error('Orçamento ausente.')
+      const approved = await approve(await nominate(program.id, family().profileIds))
+      if (!approved.period) throw new Error('Período ausente.')
+      const boundary = Date.parse(approved.period.endsAt)
+      now = new Date(boundary - 500)
+      expect(
+        await failure(
+          whileScholarshipLocked(
+            'budget',
+            budget.id,
+            () =>
+              service.renew(admin, approved.id, {
+                operationId: randomUUID(),
+                expectedVersion: approved.version,
+                reason: REASON,
+              }),
+            () => {
+              now = new Date(boundary + 1)
+            },
+          ),
+        ),
+      ).toBe('SCHOLARSHIP_INVALID_STATE')
+      expect(await count('reservations', approved.id)).toBe(1)
+    } finally {
+      now = saved
+    }
+  }, 60_000)
   async function covered(profileId: string, at = now) {
     const selection: AccessSelection = { profileId, resource: JOURNEY, action: 'read' }
     const rights = new DrizzleAccessRightsRepository(db())
@@ -243,7 +547,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
 
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
-    repository = new DrizzleScholarshipRepository(database.connection.db)
+    repository = new DrizzleScholarshipRepository(database.connection.db, clock)
     service = new ScholarshipService({
       repository,
       families,

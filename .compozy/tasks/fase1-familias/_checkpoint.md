@@ -1,5 +1,14 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — autorização das bolsas corrigida na persistência.**
+Revisão051/001: prova original até a checagem final da TX, timeout/rollback;
+instante depois dos locks de orçamento/fonte/alocações. Período iniciado durante
+espera não é devolvido. Replay exige janela atual, hash/recibo estáveis.
+RED 0/1; SQL/probe/P1-03 46/450 e HTTP/contratos 26/106, 72 testes verdes;
+revisão independente sem achados. Sem DDL ou implementação P1-02. Privacidade
+publicada em96d38f80a. Tipos/SQL remotos do novo bloco pendentes. Restam dois
+achados P1-09 (avisos e termos); P1-05 e seu aceite integrado continuam abertos.
+
 **02/12 — entrega P1-09 revisada; privacidade HTTP corrigida pela coordenação.**
 Revisão051 tem quatro achados, um corrigido: SQL/params/cause privados deixam
 de chegar ao logger/Sentry pelo fallback HTTP Members. RED0/1; SDK/HTTP34/153

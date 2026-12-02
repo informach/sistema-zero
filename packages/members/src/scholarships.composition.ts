@@ -38,7 +38,7 @@ export function createScholarships(input: {
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
       ? { baseUrl: env.AUTH_BASE_URL, internalToken: env.AUTH_INTERNAL_TOKEN }
       : null
-  const repository = new DrizzleScholarshipRepository(input.db)
+  const repository = new DrizzleScholarshipRepository(input.db, clock)
   const families = authHttp ? createScholarshipFamilyDirectoryHttpGateway(authHttp) : undefined
   const service = new ScholarshipService({
     repository,

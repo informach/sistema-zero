@@ -1,5 +1,10 @@
 # Implementação da fase 1
 
+02/12: revisão051 com dois de quatro achados corrigidos no código (privacidade
+HTTP e autorização/instante após locks). Último bloco: SQL/probe/legado46/450 e
+HTTP/contratos26/106; revisão sem novos achados. Tipos/SQL remotos pendentes.
+Restam avisos obsoletos e termos congelados. P1-02 aguarda entrega externa.
+
 02/12: revisão051 da entrega P1-09 tem quatro achados, um corrigido pela root
 (privacidade HTTP). SDK/HTTP34/153 + SQL/probe18/243,52 testes sem falhas/skips;
 sem aceite completo. Três ajustes restantes são da coordenação. P1-05/55d9ddb6e

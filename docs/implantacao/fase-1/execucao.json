@@ -1687,6 +1687,15 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_scholarship_transaction_authority",
+          "review": ".compozy/tasks/fase1-familias/reviews-051/issue_001.md",
+          "red": "0pass/1fail_approval_committed_after_original_deadline",
+          "sqlAndLegacy": { "passed": 46, "failed": 0, "assertions": 450 },
+          "httpAndContracts": { "passed": 26, "failed": 0, "assertions": 106 },
+          "independentReview": "no_findings_readonly",
+          "scope": "Original authorization fences one transaction; effect time after budget/source/allocation locks, no future-budget release after period starts. Replay requires current authority without changing historical hash/receipt. No DDL or P1-02 implementation. Remote types/SQL and integrated acceptance pending."
+        },
+        {
           "kind": "coordinator_scholarship_http_database_privacy",
           "review": ".compozy/tasks/fase1-familias/reviews-051/issue_004.md",
           "red": "0pass/1fail_real_Drizzle_HTTP_logger",
