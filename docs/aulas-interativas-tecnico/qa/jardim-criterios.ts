@@ -47,6 +47,7 @@ export function jardimChecks(d: JardimDimensao, part: JardimEtapa): SectionProje
           compare: yes ? 'notEquals' : 'equals',
           value: -1,
         }
+  // Em 2D, a identidade da imagem vale também para projetos com as artes anteriores.
   const flower = (open: boolean): ExecutionExpectation =>
     three
       ? {
@@ -54,8 +55,6 @@ export function jardimChecks(d: JardimDimensao, part: JardimEtapa): SectionProje
           compare: open ? 'equals' : 'notEquals',
           value: true,
         }
-      // Identidade semântica mantida pelo motor ao criar/trocar a imagem. Vale
-      // também para projetos guardados antes da troca das artes, sem comparar SVGs.
       : equal('flor.imageName', open ? 'flor-aberta' : 'flor-fechada')
   const movements: ExecutionStep[] = []
   const checkpoints: { afterStep: number; expect: ExecutionExpectation }[] = []
