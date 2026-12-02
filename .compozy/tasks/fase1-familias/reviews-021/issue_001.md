@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/members/src/application/learning/section-progression.service.ts
 line: 729
 severity: medium
@@ -31,9 +31,19 @@ guardião atual como criador. Não realizar HTTP sob locks.
 
 ## Triage
 
-- Decision: `UNREVIEWED`
-- Notes: Achado confirmado pelo mantenedor. A nova porta de progresso por sujeito
-  está em preparação local, mas ainda não está ligada ao action-check; o achado
-  permanece aberto. Registro por revisão somente leitura, sem nova execução de
-  testes pelo revisor. Fora do escopo: conversão geral de avatar/quarto e demais
-  writers ainda pendentes da P1-02.
+- Decision: `FIXED`
+- Notes: Etapa 2 A1+A2, área E0 (02/12/2026). A rota action-check resolve o
+  sujeito uma vez (createLearnerSubjectFactory sobre createLearningStorageRequest,
+  fora de lock) e chama LearnerSectionProgressionService.checkAction com o mesmo
+  contexto: cor, evidência platform_action, recibo do operationId e progresso da
+  seção gravam juntos por DrizzleLearningPlatformActionRepository na janela do
+  contexto, com rollback integral se vencer. PlatformActionService e o
+  saveSectionProgress da rota saíram no mesmo commit; o SectionProgressionService
+  legado não grava mais seção na leitura. Corpo {revision, operationId} trocado na
+  rota Members, no BFF estrito do member-shell e em section-platform-action.tsx
+  (id repetido só sem resposta). Provas: SQL tests/db/learning-storage-context.test.ts
+  274/0 (inclui expiração durante o INSERT com trava real e zero evidência, replay
+  e conflito do operationId); HTTP platform-action-progression 11/0 (evidência nas
+  coordenadas do sujeito e não do autorizador, replay, suporte 403); BFF 11/0;
+  componente RED (id novo a cada clique) → GREEN. Aceite e reconferência na
+  staging ficam com a coordenação; demais áreas da etapa 2 continuam abertas.

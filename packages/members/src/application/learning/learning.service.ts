@@ -32,7 +32,7 @@ import type { ProgressRepository } from '../../domain/ports/progress-repository.
 import type { CheckAccessService } from '../access/check-access.service'
 import { assertLessonUnlockedFromState } from '../lesson-locking/lesson-locking'
 import type { TeacherThreadsService } from '../teacher-threads/teacher-threads.service'
-import type { LearningStorageProvider } from './learning-storage-provider'
+import type { LearnerGateSubject, LessonSectionGate } from './lesson-section-gate'
 import type { SectionProgressionService } from './section-progression.service'
 
 export interface LearningActor extends LearningOwner {
@@ -47,6 +47,8 @@ export class LearningService {
     private readonly clock: () => Date,
     private readonly teacherThreads: TeacherThreadsService,
     readonly sections: SectionProgressionService,
+    /** Portão e assentamento nativos das partes (etapa 2 da A1+A2). */
+    readonly gate: LessonSectionGate,
   ) {}
 
   private async requireLesson(actor: LearningActor, lessonId: string, signal?: AbortSignal) {
@@ -110,13 +112,17 @@ export class LearningService {
       },
     }
   }
-  async navigation(actor: LearningActor, lessonId: string, sectionId: string, opening = false) {
+  async navigation(
+    actor: LearningActor,
+    subject: LearnerGateSubject,
+    lessonId: string,
+    sectionId: string,
+    opening = false,
+  ) {
     const lesson = await this.requireLesson(actor, lessonId)
     // Avançar é o momento em que as partes "envio em dia" ANTES do destino são gravadas (o player
     // manda o rascunho para a conta logo antes). Ver `SectionSettle`.
-    await this.sections.assertSection(actor, lesson, sectionId, actor.privileged, {
-      settle: { before: sectionId },
-    })
+    await this.gate.assertSection(subject, lesson, sectionId, { settle: { before: sectionId } })
     const structure = playbackLessonStructure(lesson, await this.structure(lesson))
     if (!structure.sections.some((s) => s.id === sectionId))
       throw new LessonNotFoundError('Seção não encontrada')
@@ -129,6 +135,7 @@ export class LearningService {
    */
   async help(
     actor: LearningActor,
+    subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
     body: string,
@@ -136,14 +143,13 @@ export class LearningService {
   ) {
     const { requestId, spoken } = options
     const lesson = await this.requireLesson(actor, lessonId)
-    await this.sections.assertSection(actor, lesson, sectionId, actor.privileged)
+    const progress = await this.gate.assertSection(subject, lesson, sectionId)
     const section = playbackLessonStructure(lesson, await this.structure(lesson)).sections.find(
       (s) => s.id === sectionId,
     )
     if (!section) throw new LessonNotFoundError('Seção não encontrada')
     const course = await this.courses.findCourseById(lesson.courseId)
     if (!course) throw new LessonNotFoundError()
-    const progress = await this.sections.read(actor, lesson)
     const threadId = await this.teacherThreads.studentPostByContext({
       dedupeId: requestId
         ? deterministicSourceId(
@@ -174,12 +180,13 @@ export class LearningService {
   }
   async save(
     actor: LearningActor,
+    subject: LearnerGateSubject,
     lessonId: string,
     blockId: string,
     input: LearningProgressInput,
   ) {
     const lesson = await this.requireLesson(actor, lessonId)
-    await this.sections.assertBlock(actor, lesson, blockId, actor.privileged)
+    await this.gate.assertBlock(subject, lesson, blockId)
     const block = lesson.blocks.find((item) => item.id === blockId)
     const structure =
       block?.kind === 'ebook' ? playbackLessonStructure(lesson, await this.structure(lesson)) : null
@@ -205,12 +212,13 @@ export class LearningService {
 
   async attempt(
     actor: LearningActor,
+    subject: LearnerGateSubject,
     lessonId: string,
     blockId: string,
     input: Omit<LearningProgressInput, 'positionSeconds'> & { id: string },
   ) {
     const lesson = await this.requireLesson(actor, lessonId)
-    await this.sections.assertBlock(actor, lesson, blockId, actor.privileged)
+    await this.gate.assertBlock(subject, lesson, blockId)
     const block = lesson.blocks.find((item) => item.id === blockId)
     const existing = await this.repository.findAttempt(actor, input.id)
     const saved =
@@ -223,23 +231,27 @@ export class LearningService {
     const progress = await this.repository.recordAttempt(actor, lessonId, attempt)
     const recorded = await this.repository.findAttempt(actor, input.id)
     if (!recorded) throw new LearningConflictError()
-    return { attempt: recorded, progress, sectionProgress: await this.sections.read(actor, lesson) }
+    return { attempt: recorded, progress, sectionProgress: await this.gate.read(subject, lesson) }
   }
+  /** Ação da plataforma pelo caminho nativo; o `operationId` do cliente é o nonce (021/001). */
   async checkAction(
     actor: LearningActor,
+    subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
-    revision: string,
-    storage: LearningStorageProvider,
+    command: { revision: string; operationId: string },
   ) {
     const lesson = await this.requireLesson(actor, lessonId)
-    const course = await this.courses.findCourseById(lesson.courseId)
-    if (!course) throw new LessonNotFoundError()
-    return this.sections.checkAction(actor, lesson, sectionId, revision, course.audience, storage)
+    return this.gate.checkAction(subject, lesson, {
+      id: command.operationId,
+      sectionId,
+      revision: command.revision,
+    })
   }
   /** O executor liga o contêiner da criança quando ela abre a parte (23/11/2026). */
   async warmProjectCheck(
     actor: LearningActor,
+    subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
     revision: string,
@@ -251,14 +263,8 @@ export class LearningService {
       privileged: actor.privileged,
     }
     const lesson = await this.requireLesson(capturedActor, lessonId, signal)
-    return this.sections.warmProjectCheck(
-      capturedActor,
-      lesson,
-      sectionId,
-      revision,
-      capturedActor.privileged,
-      signal,
-    )
+    await this.gate.assertSection(subject, lesson, sectionId, { signal })
+    return this.sections.warmProjectCheck(capturedActor, lesson, sectionId, revision)
   }
   async checkProject(
     actor: LearningActor,

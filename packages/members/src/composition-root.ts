@@ -90,8 +90,10 @@ import { KidsJourneyProfilesService } from './application/kids-journey/kids-jour
 import { KidsJourneyQueryService } from './application/kids-journey/kids-journey-query.service'
 import { KidsProfileAdmissionService } from './application/kids-journey/kids-profile-admission.service'
 import { ProfileCapacityService } from './application/kids-journey/profile-capacity.service'
+import { LearnerSectionProgressionService } from './application/learning/learner-section-progression.service'
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
+import { LessonSectionGate } from './application/learning/lesson-section-gate'
 import { PintaLessonDeliveryService } from './application/learning/pinta-lesson-delivery.service'
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
 import { PintaLessonModelReadService } from './application/learning/pinta-lesson-model-read.service'
@@ -1016,7 +1018,6 @@ export async function createApplication(env: Env): Promise<Application> {
     quizAttempts,
     studioSubmissions,
     clock,
-    new PlatformActionService(avatarRepo, roomRepo, preferencesRepository),
     certificates,
     creationsRepo,
     async (courseId) => (await courses.findCourseById(courseId))?.modality ?? 'recorded',
@@ -1025,6 +1026,22 @@ export async function createApplication(env: Env): Promise<Application> {
     async (courseId) => (await courses.findCourseById(courseId))?.audience ?? 'kids',
     { checker: pythonProjectChecker, bindings: studioBindings, live: liveWorkspace },
   )
+  // Etapa 2 da A1+A2: o portão e o assentamento das partes são nativos (sujeito atestado pelo
+  // Auth); o SectionProgressionService antigo só calcula para os S2S ainda não trocados.
+  const learnerSections = new LearnerSectionProgressionService({
+    facts: new DrizzleLearningSectionFactsReader(db, clock),
+    sections: new DrizzleLearningSectionProgressRepository(db, clock),
+    actions: new DrizzleLearningPlatformActionRepository(db, clock),
+    appearance: new DrizzleLearningAppearanceReader(db, clock),
+    preferences: preferencesRepository,
+    clock,
+  })
+  const sectionGate = new LessonSectionGate(learnerSections, sectionProgression)
+  const learnerSubject = createLearnerSubjectFactory({
+    internalToken: env.INTERNAL_API_TOKEN,
+    learner,
+    clock,
+  })
   const learning = new LearningService(
     learningRepository,
     courses,
@@ -1033,6 +1050,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     teacherThreads,
     sectionProgression,
+    sectionGate,
   )
   const getLesson = new GetLessonService(
     checkAccess,
@@ -1052,12 +1070,7 @@ export async function createApplication(env: Env): Promise<Application> {
     sectionProgression,
     clock,
   )
-  const resolveEbook = new GetEbookDownloadService(
-    checkAccess,
-    courses,
-    progress,
-    sectionProgression,
-  )
+  const resolveEbook = new GetEbookDownloadService(checkAccess, courses, progress, sectionGate)
   liveRewardsImpl = new LiveRewardsService(awardGamification)
   const adultProfileRepository = new DrizzleAdultProfileRepository(db)
   const adultProfile = new AdultProfileService(
@@ -1235,7 +1248,7 @@ export async function createApplication(env: Env): Promise<Application> {
     courses,
     progress,
     studioSubmissions,
-    sectionProgression,
+    sectionGate,
     studioBindings,
   )
   const getArtSlots = new GetArtSlotsService(
@@ -1243,7 +1256,7 @@ export async function createApplication(env: Env): Promise<Application> {
     courses,
     progress,
     studioSubmissions,
-    sectionProgression,
+    sectionGate,
   )
   const openLessonStudio = new OpenLessonStudioService(
     new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
@@ -1255,14 +1268,14 @@ export async function createApplication(env: Env): Promise<Application> {
     courses,
     progress,
     studioSubmissions,
-    sectionProgression,
+    sectionGate,
   )
   const getShowcasePayload = new GetShowcasePayloadService(
     checkAccess,
     courses,
     progress,
     studioSubmissions,
-    sectionProgression,
+    sectionGate,
   )
   const studioSubmissionsAdmin = new StudioSubmissionsAdminService(studioSubmissions, clock)
   const getCertificate = new GetCertificateService(
@@ -1270,7 +1283,7 @@ export async function createApplication(env: Env): Promise<Application> {
     courses,
     progress,
     certificates,
-    sectionProgression,
+    sectionGate,
   )
   const issueCertificate = new IssueCertificateService(
     checkAccess,
@@ -1587,6 +1600,7 @@ export async function createApplication(env: Env): Promise<Application> {
       ),
       preferences,
       learner,
+      learnerSubject,
       clock,
       learning,
       imports: new LearningImportService(studioDrafts, courses),
@@ -1611,6 +1625,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accountDeletionFence: userDataPurgeRepository,
     readiness,
     members: {
+      learnerSubject,
       accessShadow: accessRights.shadow,
       adultJourney,
       listMyCourses,
@@ -2087,14 +2102,18 @@ export async function createApplication(env: Env): Promise<Application> {
 import { accessRightsHttpDeps, createAccessRights } from './access-rights.composition'
 import { createActivityLibrary } from './activity-library.composition'
 import { GalleryDeliveryService } from './application/learning/gallery-delivery.service'
-import { PlatformActionService } from './application/learning/platform-action.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import { LearningPreferencesService } from './application/profile-preferences/learning-preferences.service'
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
+import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
+import { DrizzleLearningPlatformActionRepository } from './infrastructure/persistence/drizzle/learning-platform-action.repository'
 import { DrizzleLearningPreferencesRepository } from './infrastructure/persistence/drizzle/learning-preferences.repository'
+import { DrizzleLearningSectionFactsReader } from './infrastructure/persistence/drizzle/learning-section-facts.reader'
+import { DrizzleLearningSectionProgressRepository } from './infrastructure/persistence/drizzle/learning-section-progress.repository'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'
+import { createLearnerSubjectFactory } from './interfaces/http/learner-subject'
 import { createLearningHistory } from './learning-history.composition'
 import { createScholarships } from './scholarships.composition'

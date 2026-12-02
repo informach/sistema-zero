@@ -68,8 +68,10 @@ import { IssueCertificateService } from '../src/application/issue-certificate/is
 import type { KidsJourneyConfigurationService } from '../src/application/kids-journey/kids-journey-configuration.service'
 import { KidsJourneyProfilesService } from '../src/application/kids-journey/kids-journey-profiles.service'
 import { KidsJourneyQueryService } from '../src/application/kids-journey/kids-journey-query.service'
+import { LearnerSectionProgressionService } from '../src/application/learning/learner-section-progression.service'
 import { LearningService } from '../src/application/learning/learning.service'
 import { LearningImportService } from '../src/application/learning/learning-import.service'
+import { LessonSectionGate } from '../src/application/learning/lesson-section-gate'
 import { PintaLessonDeliveryService } from '../src/application/learning/pinta-lesson-delivery.service'
 import { PintaLessonModelAuthoringService } from '../src/application/learning/pinta-lesson-model-authoring.service'
 import { PintaLessonModelReadService } from '../src/application/learning/pinta-lesson-model-read.service'
@@ -137,6 +139,7 @@ import { DrizzlePensaProjectRepository } from '../src/infrastructure/persistence
 import { DrizzlePensaRewardsRepository } from '../src/infrastructure/persistence/drizzle/pensa-rewards.repository'
 import { DrizzlePensaTeamRepository } from '../src/infrastructure/persistence/drizzle/pensa-team.repository'
 import { EncryptedRankingCursorCodec } from '../src/infrastructure/security/ranking-cursor.codec'
+import { createLearnerSubjectFactory } from '../src/interfaces/http/learner-subject'
 import { createServer } from '../src/interfaces/http/server'
 import { InMemoryAdultJourneyRepository } from './fakes/adult-journey-in-memory'
 import { InMemoryAdultProfileRepository } from './fakes/adult-profile-in-memory'
@@ -173,6 +176,13 @@ import { InMemoryKidsJourneySnapshots } from './fakes/kids-journey-in-memory'
 import { InMemoryLearningRepository } from './fakes/learning-in-memory'
 import { InMemoryLessonDraftRepository } from './fakes/lesson-draft-in-memory'
 import { InMemoryLiveLessonAccess } from './fakes/live-lesson-access-in-memory'
+import {
+  grantingLearnerStorageAuthority,
+  InMemoryLearningAppearanceReader,
+  InMemoryLearningPlatformActionRepository,
+  InMemoryLearningSectionFactsReader,
+  InMemoryLearningSectionProgressRepository,
+} from './fakes/native-learning-in-memory'
 import { InMemoryParentControlsRepository } from './fakes/parent-controls-in-memory'
 import { InMemoryStudioLessonBindingRepository } from './fakes/studio-lesson-binding-in-memory'
 import { InMemoryToolUsageRepository } from './fakes/tool-usage-in-memory'
@@ -463,12 +473,10 @@ export function buildApp(
   const learningRepository = new InMemoryLearningRepository()
   const studioBindings = new InMemoryStudioLessonBindingRepository()
   const preferencesRepository = new InMemoryLearningPreferencesRepository()
+  // Etapa 2 da A1+A2: as rotas de aula resolvem o sujeito pelo Auth. O dublê padrão atesta o aluno
+  // da sessão (janela de 2 s no relógio do teste); a negação é exercida pelos testes que a pedem.
   const learner = new ResolveLearnerExecutionService(
-    opts.learnerStorageAuthority ?? {
-      async read(actor) {
-        return { state: 'denied', actor }
-      },
-    },
+    opts.learnerStorageAuthority ?? grantingLearnerStorageAuthority(clock),
   )
   const sectionProgression = new SectionProgressionService(
     learningRepository,
@@ -476,7 +484,6 @@ export function buildApp(
     quizAttempts,
     studioSubmissions,
     clock,
-    new PlatformActionService(avatar, room, preferencesRepository),
     certificates,
     creations,
     async (courseId) => (await courses.findCourseById(courseId))?.modality ?? 'recorded',
@@ -491,6 +498,32 @@ export function buildApp(
         }
       : undefined,
   )
+  const learnerSectionFacts = new InMemoryLearningSectionFactsReader({
+    learning: learningRepository,
+    courses,
+    progress,
+    quizzes: quizAttempts,
+    submissions: studioSubmissions,
+    certificates,
+    positions,
+    drafts: creations,
+  })
+  const learnerSectionProgress = new InMemoryLearningSectionProgressRepository(learningRepository)
+  const learnerSections = new LearnerSectionProgressionService({
+    facts: learnerSectionFacts,
+    sections: learnerSectionProgress,
+    actions: new InMemoryLearningPlatformActionRepository(learningRepository, clock),
+    appearance: new InMemoryLearningAppearanceReader(avatar, room),
+    preferences: preferencesRepository,
+    clock,
+  })
+  const sectionGate = new LessonSectionGate(learnerSections, sectionProgression)
+  const learnerTestToken = opts.internalToken ?? LEARNING_TEST_INTERNAL_TOKEN
+  const learnerSubject = createLearnerSubjectFactory({
+    internalToken: learnerTestToken,
+    learner,
+    clock,
+  })
   const learning = new LearningService(
     learningRepository,
     courses,
@@ -499,6 +532,7 @@ export function buildApp(
     clock,
     teacherThreads,
     sectionProgression,
+    sectionGate,
   )
   const drafts = new InMemoryLessonDraftRepository(
     courses,
@@ -602,6 +636,7 @@ export function buildApp(
       ),
       preferences: new LearningPreferencesService(preferencesRepository),
       learner,
+      learnerSubject,
       clock,
 
       learning,
@@ -625,6 +660,7 @@ export function buildApp(
     coursePromotion: opts.coursePromotion,
     coursePromotionSource: opts.coursePromotionSource,
     members: {
+      learnerSubject,
       adultJourney,
       listMyCourses: new ListMyCoursesService(
         entitlements,
@@ -672,7 +708,7 @@ export function buildApp(
         sectionProgression,
         clock,
       ),
-      resolveEbook: new GetEbookDownloadService(checkAccess, courses, progress, sectionProgression),
+      resolveEbook: new GetEbookDownloadService(checkAccess, courses, progress, sectionGate),
       markComplete: new MarkLessonCompleteService(
         checkAccess,
         courses,
@@ -706,7 +742,7 @@ export function buildApp(
         courses,
         progress,
         studioSubmissions,
-        sectionProgression,
+        sectionGate,
         studioBindings,
       ),
       getArtSlots: new GetArtSlotsService(
@@ -714,14 +750,14 @@ export function buildApp(
         courses,
         progress,
         studioSubmissions,
-        sectionProgression,
+        sectionGate,
       ),
       getOwnStudioSubmission: new GetOwnStudioSubmissionService(
         checkAccess,
         courses,
         progress,
         studioSubmissions,
-        sectionProgression,
+        sectionGate,
       ),
       teacherThreads,
       getShowcasePayload: new GetShowcasePayloadService(
@@ -729,7 +765,7 @@ export function buildApp(
         courses,
         progress,
         studioSubmissions,
-        sectionProgression,
+        sectionGate,
       ),
       profileAllowance: new GetProfileAllowanceService(
         entitlements,
@@ -748,7 +784,7 @@ export function buildApp(
         courses,
         progress,
         certificates,
-        sectionProgression,
+        sectionGate,
       ),
       issueCertificate: new IssueCertificateService(
         checkAccess,
@@ -1078,7 +1114,7 @@ export function buildApp(
         courses,
         progress,
         studioSubmissions,
-        sectionProgression,
+        sectionGate,
       ),
       validateCertificate: new ValidateCertificateService(certificates, courses),
       internalToken: opts.internalToken,
@@ -1101,7 +1137,11 @@ export function buildApp(
     },
   })
 
+  // Com token próprio configurado, o teste controla o x-internal-token (inclusive a ausência).
+  withLearnerTestHeaders(app, opts.internalToken === undefined ? learnerTestToken : null)
   return {
+    learnerSectionProgress,
+    sectionGate,
     parentControlsRepo,
     usageTimeRepo,
     checkAccess,
@@ -1557,8 +1597,40 @@ export function signedWebhookHeaders(
 }
 
 import { GalleryDeliveryService } from '../src/application/learning/gallery-delivery.service'
-import { PlatformActionService } from '../src/application/learning/platform-action.service'
 import { ResolveLearnerExecutionService } from '../src/application/learning/resolve-learner-execution.service'
 import { LearningPreferencesService } from '../src/application/profile-preferences/learning-preferences.service'
 import { InMemoryGalleryCopyRepository } from './fakes/gallery-copy'
 import { InMemoryLearningPreferencesRepository } from './fakes/learning-preferences-in-memory'
+
+/** Token interno das rotas de aula nos testes HTTP (o contexto atestado exige origem configurada). */
+export const LEARNING_TEST_INTERNAL_TOKEN = 'members-learning-test'
+/** Sessão de estudo padrão das fixtures antigas que já declaravam `x-auth-kids-context: student`. */
+export const LEARNING_TEST_KIDS_SESSION_ID = '00000000-0000-4000-8000-0000000051d1'
+
+/**
+ * Encanamento de teste: completa, SÓ quando ausentes, os cabeçalhos que o gateway real sempre
+ * injeta (token interno, status da conta, SID do estudo Kids). Os testes que exercem a recusa
+ * mandam o cabeçalho explícito (inclusive vazio), e ele é preservado.
+ */
+export function withLearnerTestHeaders(
+  app: { handle(request: Request): Promise<Response> },
+  token: string | null,
+) {
+  const handle = app.handle.bind(app)
+  app.handle = (request: Request) => {
+    if (!request.headers.has('x-auth-user-id')) return handle(request)
+    const headers = new Headers(request.headers)
+    if (token && !headers.has('x-internal-token')) headers.set('x-internal-token', token)
+    if (!headers.has('x-auth-user-status')) headers.set('x-auth-user-status', 'active')
+    // O Gateway sempre marca a sessão de perfil Kids como student; fixtures antigas só mandavam a conta.
+    if (
+      headers.has('x-auth-account-id') &&
+      !headers.has('x-auth-kids-context') &&
+      headers.get('x-auth-account-id') !== headers.get('x-auth-user-id')
+    )
+      headers.set('x-auth-kids-context', 'student')
+    if (headers.get('x-auth-kids-context') === 'student' && !headers.has('x-auth-kids-session-id'))
+      headers.set('x-auth-kids-session-id', LEARNING_TEST_KIDS_SESSION_ID)
+    return handle(new Request(request, { headers }))
+  }
+}

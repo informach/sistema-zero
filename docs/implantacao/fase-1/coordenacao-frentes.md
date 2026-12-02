@@ -1,5 +1,24 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — etapa 2 A1+A2, área E0 (seções e action-check) entregue para conferência.**
+Commit por área na staging (SHA no registro do push). Sem migration nova (journal
+Members segue em 0206). Arquivos: Members learner-subject.ts, lesson-section-gate.ts,
+learning-storage-request.ts (supportRefusal), learning/members/internal routes,
+composition-root (LearnerSectionProgressionService composto), serviços de aula/ebook/
+carryover/art-slots/showcase/entrega própria/certificado/conclusão; member-shell BFF
+learning.ts e section-platform-action.tsx. Retirados: PlatformActionService e a gravação
+de seção dentro do SectionProgressionService.read. Issue reviews-021/001 marcada
+resolved pela frente (aceite com a coordenação). Provas locais: SQL storage-context
+274/0, Members unit+HTTP 2925/0, member-shell BFF 11/0 e componente RED/GREEN,
+typecheck members/member-shell. Writers das demais fontes seguem legados até E1–E7:
+recapturar fatos tardios a cada deploy, conforme o roteiro. Pela direção posterior
+(coordenação fecha P1-02), esta frente para na E0: E1–E8 NÃO iniciadas, sem trabalho
+local pendente; plano por área (atividades/material, conclusão/posição/certificado,
+quiz, project-check, entregas/galeria/Pinta, bindings/ao vivo, leitores, retirada e
+teste de guarda) no repasse e em persistencia-sujeito.md. Ramo legado transitório do
+LessonSectionGate (showcase-eligibility) sai com E5/E8. A frente volta à P1-10 (B4).
+P1-02 aberta.
+
 **02/12 — P1-10 B3 guardado e P1-10 parada; frente Claude Code passa à etapa 2 A1+A2.**
 O B3 (HTTP Members/Gateway/funil) já estava pronto e verificado quando a direção
 de retomar a etapa 2 chegou; foi só preservado em commits pequenos, sem abrir B4/B5.

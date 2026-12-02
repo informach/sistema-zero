@@ -23,6 +23,7 @@ import {
   resolveUserId,
 } from '../auth'
 import { IdParams } from '../dtos'
+import type { LearnerSubjectFactory } from '../learner-subject'
 import {
   LearningAttemptBody,
   LearningBlockParams,
@@ -37,7 +38,6 @@ import {
   SectionProjectBody,
   SectionProjectParams,
 } from '../learning.dtos'
-import { createLearningStorageRequest } from '../learning-storage-request'
 import {
   DraftCommandSchema,
   DraftPublishSchema,
@@ -56,6 +56,8 @@ export interface LearningRoutesDeps {
   preferences: LearningPreferencesService
   learner: Pick<ResolveLearnerExecutionService, 'resolve'>
   clock: () => Date
+  /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
+  learnerSubject: LearnerSubjectFactory
   imports: LearningImportService
   drafts: LessonDraftRepository
   pintaModels: PintaLessonModelAuthoringService
@@ -71,6 +73,7 @@ const actor = (headers: Record<string, string | undefined>) => ({
 })
 
 export function learningRoutes(deps: LearningRoutesDeps) {
+  const subject = deps.learnerSubject
   return new Elysia({ name: 'learning', prefix: '/members' })
     .use(galleryDeliveryRoutes(deps))
     .use(pintaLessonDeliveryRoutes(deps))
@@ -83,46 +86,66 @@ export function learningRoutes(deps: LearningRoutesDeps) {
       ({ headers, params, body }) =>
         deps.learning.checkAction(
           actor(headers),
+          subject(headers),
           params.lessonId,
           params.sectionId,
-          body.revision,
-          createLearningStorageRequest({
-            headers,
-            internalToken: deps.internalToken,
-            learner: deps.learner,
-            clock: deps.clock,
-          }),
+          body,
         ),
       {
         params: SectionProjectParams,
-        body: t.Object({ revision: t.String({ format: 'uuid' }) }),
+        body: t.Object(
+          {
+            revision: t.String({ format: 'uuid' }),
+            operationId: t.String({ format: 'uuid' }),
+          },
+          { additionalProperties: false },
+        ),
       },
     )
     .put(
       '/lessons/:lessonId/navigation',
       ({ headers, params, body }) =>
-        deps.learning.navigation(actor(headers), params.lessonId, body.sectionId, body.opening),
+        deps.learning.navigation(
+          actor(headers),
+          subject(headers),
+          params.lessonId,
+          body.sectionId,
+          body.opening,
+        ),
       { params: LearningLessonParams, body: LearningNavigationBody },
     )
     .post(
       '/lessons/:lessonId/section-help',
       ({ headers, params, body }) =>
-        deps.learning.help(actor(headers), params.lessonId, body.sectionId, body.body, {
-          requestId: body.requestId,
-          spoken: body.spoken,
-        }),
+        deps.learning.help(
+          actor(headers),
+          subject(headers),
+          params.lessonId,
+          body.sectionId,
+          body.body,
+          {
+            requestId: body.requestId,
+            spoken: body.spoken,
+          },
+        ),
       { params: LearningLessonParams, body: LearningHelpBody },
     )
     .put(
       '/lessons/:lessonId/blocks/:blockId/learning-progress',
       ({ headers, params, body }) =>
-        deps.learning.save(actor(headers), params.lessonId, params.blockId, body),
+        deps.learning.save(actor(headers), subject(headers), params.lessonId, params.blockId, body),
       { params: LearningBlockParams, body: LearningProgressBody },
     )
     .post(
       '/lessons/:lessonId/blocks/:blockId/learning-attempts',
       ({ headers, params, body }) =>
-        deps.learning.attempt(actor(headers), params.lessonId, params.blockId, body),
+        deps.learning.attempt(
+          actor(headers),
+          subject(headers),
+          params.lessonId,
+          params.blockId,
+          body,
+        ),
       { params: LearningBlockParams, body: LearningAttemptBody },
     )
     .post(
@@ -143,6 +166,7 @@ export function learningRoutes(deps: LearningRoutesDeps) {
       async ({ headers, params, body, request, set }) => {
         const result = await deps.learning.warmProjectCheck(
           actor(headers),
+          subject(headers),
           params.lessonId,
           params.sectionId,
           body.revision,

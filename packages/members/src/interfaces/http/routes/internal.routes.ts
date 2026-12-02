@@ -102,6 +102,11 @@ export function internalRoutes(deps: InternalRoutesDeps) {
         '/showcase-eligibility',
         ({ query }) =>
           deps.showcasePayload.execute(
+            // S2S do hub ainda sem o contexto atestado do aluno: só lê a trava (troca na área E5).
+            {
+              legacy: { userId: query.userId, accountId: query.accountId },
+              privileged: query.privileged === 'true',
+            },
             query.userId,
             query.lessonId,
             query.blockId,

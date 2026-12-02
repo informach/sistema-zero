@@ -31,7 +31,7 @@ export function createLearningRoutes({
         liveContext: SectionProjectLiveContextSchema.optional(),
       })
       .strict(),
-    'action-check': z.object({ revision: z.uuid() }).strict(),
+    'action-check': z.object({ revision: z.uuid(), operationId: z.uuid() }).strict(),
     // A criança abriu a parte: o executor já liga o contêiner dela (23/11/2026).
     'project-check-warm': z.object({ revision: z.uuid() }).strict(),
     navigation: z.object({ sectionId: z.uuid(), opening: z.boolean().optional() }).strict(),

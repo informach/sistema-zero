@@ -155,7 +155,8 @@ export class LearnerSectionProgressionService {
     const context = LearningStorageContextSchema.parse(input),
       lesson = structuredClone(lessonInput),
       blockId = IdentityUuidSchema.parse(blockInput)
-    if (!lesson.blocks.some((block) => block.id === blockId)) throw new LessonNotFoundError()
+    // Bloco fora das partes abertas (inclusive inexistente) é 423: a seção barra antes de dizer
+    // se o bloco existe, mesmo contrato público do legado.
     const inspection = await this.inspectCaptured(context, lesson, options)
     const { structure } = inspection.facts,
       state = inspection.sectionProgress
@@ -221,8 +222,9 @@ export class LearnerSectionProgressionService {
     if (facts.structure.revision !== request.structureRevision) throw new LearningConflictError()
     const section = facts.structure.sections.find((item) => item.id === request.sectionId),
       action = section?.completion?.platformAction
-    if (!section || !action)
-      throw new ValidationError('Esta seção não possui uma ação da plataforma.')
+    // Mesmo contrato público do legado: parte inexistente é 404, parte sem ação é 400.
+    if (!section) throw new LessonNotFoundError('Seção não encontrada')
+    if (!action) throw new ValidationError('Esta seção não possui uma ação da plataforma.')
     if (sectionCompletionIssues([section], lesson.blocks).length)
       throw new ValidationError('Os critérios desta seção precisam ser ajustados pelo professor.')
     const view = await this.settle(context, lesson, facts, options)

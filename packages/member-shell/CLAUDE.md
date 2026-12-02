@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## action-check com operationId (02/12/2026, P1-02 etapa 2 E0)
+
+O BFF 'action-check' aceita só {revision, operationId} (estrito). SectionPlatformAction
+sorteia o id por conferência (chave aula:parte:revisão), REPETE o mesmo id só quando
+nenhuma resposta chegou (falha de rede) e zera depois de qualquer resposta (sucesso ou
+erro com status). Testes: learning-routes.test.ts e section-platform-action.test.ts
+(fixture happy-dom em processo próprio).
+
 ## Regularização etária e escopo de paletas (02/12/2026)
 
 routes/parent-age-declaration é BFF privado principal-only; sessão própria do

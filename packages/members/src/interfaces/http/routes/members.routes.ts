@@ -143,9 +143,12 @@ import {
   ZappyInternalResponseBody,
   ZappyQuestionParams,
 } from '../dtos'
+import type { LearnerSubjectFactory } from '../learner-subject'
 import { resolveParentActor as parentActor } from '../parent-actor'
 
 export interface MembersRoutesDeps {
+  /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
+  learnerSubject: LearnerSubjectFactory
   /** P1-03: comparação em sombra das ferramentas livres; nunca muda a resposta. */
   accessShadow?: {
     observeTools(profileId: string, legacy: Readonly<Record<string, boolean>>): void
@@ -1206,6 +1209,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params, query }) => {
           const userId = resolveUserId(headers)
           return deps.getLesson.execute(
+            deps.learnerSubject(headers),
             userId,
             params.slug,
             params.lessonId,
@@ -1258,6 +1262,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params }) => {
           const userId = resolveUserId(headers)
           return deps.resolveEbook.execute(
+            deps.learnerSubject(headers),
             userId,
             params.slug,
             params.lessonId,
@@ -1273,6 +1278,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params }) => {
           const userId = resolveUserId(headers)
           return deps.markComplete.execute(
+            deps.learnerSubject(headers),
             userId,
             params.lessonId,
             isPrivilegedActor(headers),
@@ -1339,6 +1345,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params }) => {
           const userId = resolveUserId(headers)
           return deps.getOwnStudioSubmission.execute(
+            deps.learnerSubject(headers),
             userId,
             params.lessonId,
             params.blockId,
@@ -1373,6 +1380,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params }) => {
           const userId = resolveUserId(headers)
           const { project } = await deps.getOwnStudioSubmission.execute(
+            deps.learnerSubject(headers),
             userId,
             params.lessonId,
             params.blockId,
@@ -1412,6 +1420,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params }) => {
           const userId = resolveUserId(headers)
           const { project } = await deps.getOwnStudioSubmission.execute(
+            deps.learnerSubject(headers),
             userId,
             params.lessonId,
             params.blockId,
@@ -1432,6 +1441,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params }) => {
           const userId = resolveUserId(headers)
           return deps.getStudioCarryover.execute(
+            deps.learnerSubject(headers),
             userId,
             params.lessonId,
             params.blockId,
@@ -1493,6 +1503,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params }) => {
           const userId = resolveUserId(headers)
           const { project } = await deps.getStudioCarryover.execute(
+            deps.learnerSubject(headers),
             userId,
             params.lessonId,
             params.blockId,
@@ -1511,6 +1522,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         '/lessons/:lessonId/blocks/:blockId/art-slots',
         async ({ headers, params }) =>
           deps.getArtSlots.execute(
+            deps.learnerSubject(headers),
             resolveUserId(headers),
             params.lessonId,
             params.blockId,
@@ -1527,6 +1539,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params }) => {
           const userId = resolveUserId(headers)
           return deps.getShowcasePayload.execute(
+            deps.learnerSubject(headers),
             userId,
             params.lessonId,
             params.blockId,
@@ -1615,6 +1628,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             lessonId: params.lessonId,
             blockId: params.blockId,
             privileged: isPrivilegedActor(headers),
+            subject: deps.learnerSubject(headers),
           })
         },
         { params: CertificateParams },

@@ -16,7 +16,6 @@ import {
   type SectionProjectLiveContext,
   SectionProjectLiveContextSchema,
   type SectionPythonProjectCheck,
-  sectionCompletionIssues,
   sectionProjectChecksEnvironmentIssue,
   summarizeSectionObjectives,
 } from '@sistemazero/core/learning'
@@ -69,8 +68,6 @@ import type { AwardGamificationService } from '../gamification/award-gamificatio
 import type { LiveWorkspaceService } from '../live/live-workspace.service'
 import type { GamificationDeltaView } from '../mappers/views'
 import type { PythonProjectCheckerService } from '../studio/python-project-checker.service'
-import type { LearningStorageProvider } from './learning-storage-provider'
-import type { PlatformActionService } from './platform-action.service'
 
 export class SectionProgressionService {
   constructor(
@@ -79,7 +76,6 @@ export class SectionProgressionService {
     private readonly quizzes: QuizAttemptRepository,
     private readonly submissions: StudioSubmissionRepository,
     private readonly clock: () => Date,
-    private readonly actions: PlatformActionService,
     private readonly certificates: CertificateRepository,
     /** Os rascunhos da fase guardados na conta (o "envio em dia"). Sem eles, o critério deixa passar. */
     private readonly drafts?: Pick<CreationsRepository, 'getDraftStates'>,
@@ -145,20 +141,18 @@ export class SectionProgressionService {
   /**
    * Aquecimento do "Verificar projeto" (23/11/2026): a criança abriu uma parte com objetivos que
    * rodam o jogo, e o executor já liga o contêiner dela. A mesma conferência da verificação (parte
-   * aberta para quem não é da equipe, revisão de agora); nada é guardado nem premiado. Python não
-   * usa esse contêiner.
+   * aberta para quem não é da equipe, conferida por quem chama; revisão de agora); nada é guardado
+   * nem premiado. Python não usa esse contêiner.
    */
   async warmProjectCheck(
     owner: LearningOwner,
     lesson: LessonWithContent,
     sectionId: string,
     revision: string,
-    privileged: boolean,
-    signal?: AbortSignal,
   ): Promise<{ warming: boolean }> {
+    // A trava da parte é conferida ANTES, pelo portão nativo (`LessonSectionGate`), por quem chama.
     const executor = this.executor
     if (!executor?.warm) return { warming: false }
-    if (!privileged) await this.assertSection(owner, lesson, sectionId, false, { signal })
     const structure = await this.repository.getStructure(lesson.id)
     if (!structure || structure.revision !== revision) throw new LearningConflictError()
     const section = structure.sections.find((s) => s.id === sectionId)
@@ -426,7 +420,7 @@ export class SectionProgressionService {
             (await this.courseAudience?.(lesson.courseId)) ?? 'kids',
           ),
         )
-    const { view, newlyComplete } = calculateSectionProgress({
+    const { view } = calculateSectionProgress({
       lesson,
       structure,
       lessonCompleted: completedLessons.includes(lesson.id),
@@ -440,17 +434,9 @@ export class SectionProgressionService {
       settle: options.settle,
       now: this.clock(),
     })
-    // Persist validated evidence, never the current navigation position. CAS prevents stale publication writes.
-    if (!structure.legacyLayout && newlyComplete.length)
-      await owned(() =>
-        this.repository.saveSectionProgress(
-          owner,
-          lesson.id,
-          structure.revision,
-          newlyComplete,
-          this.blockRevisions(lesson),
-        ),
-      )
+    // Etapa 2 da A1+A2 (02/12/2026): este cálculo pelo login NÃO grava mais parte concluída. Quem
+    // assenta é o `LearnerSectionProgressionService`, no namespace do sujeito atestado pelo Auth
+    // (`LessonSectionGate`); aqui só os S2S ainda não trocados leem a trava.
     return view
   }
 
@@ -515,56 +501,6 @@ export class SectionProgressionService {
       throw new SectionLockedError()
   }
 
-  async checkAction(
-    owner: LearningOwner,
-    lesson: LessonWithContent,
-    sectionId: string,
-    revision: string,
-    audience: import('../../domain/course/course').CourseAudience,
-    storage: LearningStorageProvider,
-  ) {
-    await this.assertSection(owner, lesson, sectionId)
-    const structure = await this.repository.getStructure(lesson.id)
-    if (!structure || structure.revision !== revision) throw new LearningConflictError()
-    const section = structure.sections.find((s) => s.id === sectionId)
-    const action = section?.completion?.platformAction
-    if (!section || !action)
-      throw new ValidationError('Esta seção não possui uma ação da plataforma.')
-    if (sectionCompletionIssues([section], lesson.blocks).length)
-      throw new ValidationError('Os critérios desta seção precisam ser ajustados pelo professor.')
-    const result = await this.actions.check(owner.userId, audience, action, storage)
-    await this.repository.saveSectionProgress(
-      owner,
-      lesson.id,
-      revision,
-      [
-        {
-          sectionId,
-          revision: sectionProgressRevision(section, lesson),
-          completedAt: result.passed ? this.clock().toISOString() : null,
-          projectPassed: false,
-        },
-      ],
-      this.blockRevisions(lesson),
-      {
-        id: randomUUID(),
-        kind: 'platform_action',
-        blockId: null,
-        sectionId,
-        revision: sectionProgressRevision(section, lesson),
-        createdAt: this.clock().toISOString(),
-        payload: { ...result, sectionTitle: section.title, structureRevision: revision },
-      },
-    )
-    return { ...result, sectionProgress: await this.read(owner, lesson) }
-  }
-
-  /**
-   * "Verificar esta parte": confere no SERVIDOR cada objetivo da parte no projeto enviado. A parte
-   * passa quando todos os OBRIGATÓRIOS passam numa mesma verificação (`projectPassed`, pegajoso
-   * dentro da revisão); os extras nunca trancam. O último resultado de cada objetivo fica guardado
-   * (a lista se lembra ao reabrir a fase) e a criança recebe só `{id, passed}`, nunca a regra.
-   */
   async checkProject(
     owner: LearningOwner,
     lesson: LessonWithContent,

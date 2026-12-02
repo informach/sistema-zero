@@ -91,12 +91,27 @@ repositório em memória, não substitui a prova SQL nem comprova integração r
 Unidade/HTTP do resolvedor31/74 e transporte25/35 passaram (conjunto56/109).
 Revisão independente somente leitura sem novo achado; nenhum round vazio criado.
 
-No corte de integração, retirar os dois handlers antigos de learning.routes.ts
-e converter no mesmo corte o leitor da escolha de cor de PlatformActionService,
-que hoje ainda consulta ProfilePreferencesRepository. Não registrar factories em
-duplicidade nem trocar somente o escritor. Confirmar antes o produtor Auth
-realmente implantado e repetir o preflight de preferências produtivas. Os checks
-complementares de669967f4b (tipos14, SQL7, interfaces e SSH) passaram no GitHub;
-a validação global ainda estava em execução na última consulta. Isso não é prova
-de rollout. Converter os demais writers/readers, Jornada/coorte/jobs/conversas,
-ferramentas e Hub e concluir remoçãoV2/UX continuam na P1-02, ainda aberta.
+As rotas GET/PUT de preferências já usam LearningPreferencesService e o repositório
+nativo; o action-check lê a cor pelo mesmo repositório (etapa 2, área E0).
+
+## Etapa 2 A1+A2: consumidor → sujeito → prova (atualizada por área)
+
+O sujeito de cada requisição de aula vem de `createLearnerSubjectFactory`
+(`interfaces/http/learner-subject.ts`), sobre `createLearningStorageRequest`, uma vez por
+requisição e fora de lock. Aluno Kids = `learner_profile` atestado pelo Auth; adulto em
+curso adulto = `adult_account`. Não há fallback para o adulto, o pagador ou o curso atual.
+Suporte (impersonação) recebe 403 "Esta sessão de suporte não abre aulas da criança.".
+A equipe com a prévia (`isPrivilegedActor`) lê sem gravar fato nem trancar seção.
+
+| Consumidor | Sujeito / porta | Prova | Área |
+|---|---|---|---|
+| action-check (`{revision, operationId}`) | `LearnerSectionProgressionService.checkAction` + `DrizzleLearningPlatformActionRepository` | SQL storage-context 274/0 (expiração no INSERT, replay); HTTP platform-action 11/0; BFF; componente RED/GREEN | E0 |
+| settle de seção em navegação, ajuda, save, attempt, warm | `LessonSectionGate` → nativo `assertSection/assertBlock` | suíte HTTP Members 2925/0 | E0 |
+| visão da aula, conclusão (settle), ebook, carryover, art-slots, showcase, entrega própria, certificado GET | `LessonSectionGate` (nativo `readAccessible/read/assertBlock/blockAvailable`) | suíte HTTP Members 2925/0 | E0 |
+| relatório admin e verificação de projeto | leitura legada sem gravar (o `read` legado não persiste mais) | idem | E0 (project-check sai em E4) |
+
+Ramo transitório: a rota interna showcase-eligibility ainda usa o caminho legado de
+leitura (sem gravação) até a área E5; o `LessonSectionGate` concentra esse ramo e sai
+em E8. Os writers das demais fontes (atividades, conclusão, quiz, entregas, bindings)
+continuam legados até as áreas E1–E7: 409 em fato tardio sem binding é esperado até a
+recaptura do último commit.

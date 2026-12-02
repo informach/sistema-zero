@@ -16,6 +16,8 @@ export function createLearningStorageRequest(options: {
   internalToken: string | undefined
   learner: Pick<ResolveLearnerExecutionService, 'resolve'>
   clock?: () => Date
+  /** Mensagem própria da recusa a sessões de suporte (as aulas usam a frase decidida pela dona). */
+  supportRefusal?: string
 }): LearningStorageProvider {
   const headers = { ...options.headers },
     token = options.internalToken,
@@ -43,7 +45,9 @@ export function createLearningStorageRequest(options: {
       headers['x-auth-impersonator-id'] !== undefined ||
       headers['x-auth-impersonation-mode'] !== undefined
     )
-      throw new ForbiddenError('Esta sessão de suporte não permite esta ação.')
+      throw new ForbiddenError(
+        options.supportRefusal ?? 'Esta sessão de suporte não permite esta ação.',
+      )
     const kind = headers['x-auth-kids-context']
     let result: LearningStorageContext
     if (kind === 'student') {

@@ -10,6 +10,7 @@ import type { StudioSubmissionRepository } from '../../domain/ports/studio-submi
 import type { VideoPositionRepository } from '../../domain/ports/video-position-repository.port'
 import type { CheckAccessService } from '../access/check-access.service'
 import type { LearningService } from '../learning/learning.service'
+import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 import { assertLessonUnlockedFromState, usesSequentialLock } from '../lesson-locking/lesson-locking'
 import type { LessonDetailView } from '../mappers/views'
 import { buildLessonBaseView, decorateLessonDetailView } from './lesson-detail-projection'
@@ -28,6 +29,7 @@ export class GetLessonService {
   ) {}
 
   async execute(
+    subject: LearnerGateSubject,
     userId: string,
     courseSlug: string,
     lessonId: string,
@@ -109,16 +111,11 @@ export class GetLessonService {
     if (hasComingSoonBlock(lesson.blocks) && !privileged)
       return { ...view, requirements: lessonCompletionRequirements(view) }
     const structure = await this.learning.read({ userId, accountId: accountId ?? userId }, lesson)
-    const owner = { userId, accountId: accountId ?? userId }
-    const sectionProgress = privileged
-      ? undefined
-      : await this.learning.sections.read(owner, lesson)
+    const { sectionProgress, accessible } = privileged
+      ? { sectionProgress: undefined, accessible: null }
+      : await this.learning.gate.readAccessible(subject, lesson)
     if (sectionProgress && structure.revision !== sectionProgress.revision)
       throw new LearningConflictError()
-    const accessible =
-      sectionProgress && !privileged
-        ? await this.learning.sections.accessibleBlockIds(lesson, sectionProgress)
-        : null
     // Sem progresso por seção (conta da equipe, aula de layout antigo) os requisitos saem bloco a
     // bloco, aqui E na tela, que os recalcula a partir de `blocks`. Por isso o estado do
     // certificado vai DENTRO do bloco: só no `requirements` ele não chegava ao botão, e o

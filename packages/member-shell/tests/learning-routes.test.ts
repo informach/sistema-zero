@@ -194,6 +194,34 @@ describe('learning BFF boundary', () => {
     ).toBe(413)
     expect(calls).toHaveLength(1)
   })
+  test('a conferência da ação leva revisão e operationId, sem aceitar outro sujeito', async () => {
+    const { routes, calls } = setup()
+    const section = { params: Promise.resolve({ lessonId, sectionId: blockId }) }
+    const operationId = '55555555-5555-4555-8555-555555555555'
+    expect(
+      (await routes.learningActionCheck.POST(request({ revision: lessonId, operationId }), section))
+        .status,
+    ).toBe(200)
+    expect(calls[0]).toEqual({
+      path: `/members/lessons/${lessonId}/sections/${blockId}/action-check`,
+      opts: { method: 'POST', body: { revision: lessonId, operationId } },
+    })
+    for (const body of [
+      { revision: lessonId },
+      { revision: lessonId, operationId: 'not-a-uuid' },
+      { revision: lessonId, operationId, userId: user.id },
+    ])
+      expect((await routes.learningActionCheck.POST(request(body), section)).status).toBe(400)
+    expect(
+      (
+        await routes.learningActionCheck.POST(
+          request({ revision: lessonId, operationId }, 'other-profile'),
+          section,
+        )
+      ).status,
+    ).toBe(409)
+    expect(calls).toHaveLength(1)
+  })
   test('o aquecimento leva só a revisão, com a mesma fronteira de perfil', async () => {
     const { routes, calls } = setup()
     const section = { params: Promise.resolve({ lessonId, sectionId: blockId }) }

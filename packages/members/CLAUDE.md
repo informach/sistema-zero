@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/members
 
+## A1+A2 etapa 2, área E0: seções e action-check nativos (02/12/2026)
+
+Sujeito por requisição: createLearnerSubjectFactory (learner-subject.ts) sobre
+createLearningStorageRequest, uma vez e fora de lock; deps.learnerSubject nas rotas
+de aula e de membros. Sem fallback adulto/pagador/curso; suporte 403 com
+LEARNING_SUPPORT_REFUSAL; equipe privilegiada = prévia (lê, não grava nem tranca).
+LessonSectionGate(native, legacy) é o único gate de seção dos serviços; o ramo
+legado ({legacy, privileged}) só serve S2S transitório (showcase-eligibility) e sai
+em E8. SectionProgressionService.read NÃO grava mais; PlatformActionService saiu.
+action-check exige {revision, operationId}; replay devolve o recibo, outro id na
+mesma operação é 409. Contrato público preservado: bloco fora das partes abertas
+(inclusive inexistente) 423; parte inexistente 404. Testes HTTP: fakes nativos em
+tests/fakes/native-learning-in-memory.ts e withLearnerTestHeaders (helpers) que
+completa x-internal-token (só sem internalToken próprio), status active, contexto
+student para sessão de perfil e kids-session-id. Evidência nativa fica em
+{perfil, criador histórico}, não no autorizador. Guia persistencia-sujeito.md.
+
 ## A1+A2 etapa 1: classificação dos fatos de aula antigos (02/12/2026)
 
 0204_naive_sphinx (db:generate) cria só learning_history_plans/items/decisions/heads.

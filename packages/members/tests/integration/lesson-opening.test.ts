@@ -153,7 +153,8 @@ describe('abertura conserva a navegação já guardada', () => {
           headers: {
             'content-type': 'application/json',
             'x-auth-user-id': userId,
-            'x-auth-account-id': accountId,
+            // Sessão de conta (adulto/responsável) não carrega x-auth-account-id; só a de perfil.
+            ...(profile ? { 'x-auth-account-id': accountId } : {}),
           },
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         }),

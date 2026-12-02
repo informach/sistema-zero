@@ -11,7 +11,7 @@ import type { StudioLessonBindingRepository } from '../../domain/ports/studio-le
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
 import type { CheckAccessService } from '../access/check-access.service'
-import type { SectionProgressionService } from '../learning/section-progression.service'
+import type { LessonGateCaller, LessonSectionGate } from '../learning/lesson-section-gate'
 import { assertLessonUnlocked } from '../lesson-locking/lesson-locking'
 
 /** Projeto carregado da aula contínua anterior (mesma cadeia). `null` se não há. */
@@ -41,11 +41,12 @@ export class GetStudioCarryoverService {
     private readonly courses: CourseRepository,
     private readonly progress: ProgressRepository,
     private readonly submissions: StudioSubmissionRepository,
-    private readonly sections: SectionProgressionService,
+    private readonly gate: LessonSectionGate,
     private readonly bindings?: StudioLessonBindingRepository,
   ) {}
 
   async execute(
+    caller: LessonGateCaller,
     userId: string,
     lessonId: string,
     blockId: string,
@@ -67,12 +68,7 @@ export class GetStudioCarryoverService {
       { lessonId },
     )
     await assertLessonUnlocked(this.courses, this.progress, course, lessonId, userId, privileged)
-    await this.sections.assertBlock(
-      { userId, accountId: accountId ?? userId },
-      lesson,
-      blockId,
-      privileged,
-    )
+    await this.gate.assertBlock(caller, lesson, blockId)
 
     const block = lesson.blocks.find((b) => b.id === blockId)
     if (block?.content.kind !== kind) {

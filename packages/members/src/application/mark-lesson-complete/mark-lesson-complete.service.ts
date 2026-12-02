@@ -12,6 +12,7 @@ import { computeProgress } from '../../domain/progress/progress'
 import type { CheckAccessService } from '../access/check-access.service'
 import type { AwardGamificationService } from '../gamification/award-gamification.service'
 import type { LearningService } from '../learning/learning.service'
+import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 import { assertLessonUnlockedFromState } from '../lesson-locking/lesson-locking'
 import { type LessonCompleteView, toCourseProgressView } from '../mappers/views'
 
@@ -36,6 +37,7 @@ export class MarkLessonCompleteService {
   ) {}
 
   async execute(
+    subject: LearnerGateSubject,
     userId: string,
     lessonId: string,
     privileged = false,
@@ -85,9 +87,7 @@ export class MarkLessonCompleteService {
       const sectionProgress =
         privileged || learning.legacyLayout
           ? undefined
-          : await this.learning.sections.read({ userId, accountId: accountId ?? userId }, lesson, {
-              settle: 'all',
-            })
+          : await this.learning.gate.read(subject, lesson, { settle: 'all' })
       const requirements = learningLessonRequirements(
         lesson,
         {

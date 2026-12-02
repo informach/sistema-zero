@@ -3,19 +3,15 @@ import {
   defaultLessonSection,
   ProjectStructureAnalysisLimitError,
 } from '@sistemazero/core/learning'
-import { PlatformActionService } from '../../src/application/learning/platform-action.service'
 import { SectionProgressionService } from '../../src/application/learning/section-progression.service'
 import type { LessonWithContent } from '../../src/domain/course/course'
 import {
-  InMemoryAvatarRepository,
   InMemoryCertificateRepository,
   InMemoryProgressRepository,
   InMemoryQuizAttemptRepository,
-  InMemoryRoomRepository,
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
-import { InMemoryLearningPreferencesRepository } from '../fakes/learning-preferences-in-memory'
 
 const pro = (files: Record<string, string>) => ({
   kind: 'pro',
@@ -79,11 +75,6 @@ test.each([
     new InMemoryQuizAttemptRepository(),
     new InMemoryStudioSubmissionRepository(),
     () => new Date('2026-10-18T00:00:00Z'),
-    new PlatformActionService(
-      new InMemoryAvatarRepository(),
-      new InMemoryRoomRepository(),
-      new InMemoryLearningPreferencesRepository(),
-    ),
     new InMemoryCertificateRepository(),
     undefined,
     undefined,
