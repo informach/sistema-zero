@@ -1565,6 +1565,44 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_readonly_financial_runtime_inventory",
+          "evidence": "docs/implantacao/fase-1/evidencias/2026-12-02-conferencia-comercial.json",
+          "publishedSource": "9376b8f14bfd0d6e30a2cf2e5db7ee16335bbe3b",
+          "sqlRun": 46889007250,
+          "sqlResult": "all_seven_services_passed",
+          "typesRun": 46889007109,
+          "typesResult": "financial_identity_learning_passed_interfaces_still_running_at_observation",
+          "fullCiRun": 46889007134,
+          "fullCiResult": "in_progress_no_failure_at_observation_not_approved",
+          "scope": "Readonly staging metadata confirms f1e runtime, Payments0033 matched,0034/35 columns absent and zero subscriptions. Production readonly at8e24c452 has two ongoing EFI subscriptions, zero persisted origin/pricing identity/joinable creation receipt. Candidate counts only, no inferred backfill, provider call, contract/rights/money change. Qualify original evidence before production cut. No historical first-setup cancellation in either base. P1-05 remains in_progress."
+        },
+        {
+          "kind": "coordinator_commercial_delivery_credential",
+          "plan": "docs/superpowers/plans/2026-12-02-credencial-entrega-comercial-p1-05.md",
+          "membersHttpEnvComposition": { "passed": 3, "failed": 0, "assertions": 30 },
+          "gatewayRegression": { "passed": 130, "failed": 0, "assertions": 778 },
+          "threeServiceProbe": { "passed": 3, "failed": 0, "assertions": 65 },
+          "scope": "Dedicated credential only Gateway/Members, no generic fallback, HMAC Funnel plus strip/inject and no user context. Independent review clean; no DDL or real grants/charges. Staging pair provisioned skipDeploys=true, Gateway references Members; names confirmed with redacted values. Manifest only staging, production untouched. New source gates and actual runtime convergence required. Financial services confirmed SUCCESS f1e2417e6, not this source. 050c847a7 passed four types46886191503 and seven SQL46886191544; full CI queued, no bypass."
+        },
+        {
+          "kind": "coordinator_recoverable_first_charge_setup_unit1",
+          "plan": "docs/superpowers/plans/2026-12-02-primeira-cobranca-recuperavel-p1-05.md",
+          "review": ".compozy/tasks/fase1-familias/reviews-052/issue_001.md",
+          "applicationUnitHttp": { "passed": 524, "failed": 0, "assertions": 1616 },
+          "paymentsSql": { "passed": 219, "failed": 0, "assertions": 941 },
+          "threeServiceProbe": { "passed": 3, "failed": 0, "assertions": 65 },
+          "scope": "Unit1 source preserves failed/unknown first charge, explicit configuration and ACK-lost PUT observation; independent review clean. No DDL, provider money calls or rollout. Unit2 consented discounted first-charge retry, new SHA gates, historical cancellation preflight and integrated P1-02/P1-03 acceptance remain pending. 336692137 SQL46883296102 all seven green; financial types RowList assertion corrected in Funnel fixture, not bypassed."
+        },
+        {
+          "kind": "coordinator_discounted_first_charge_retry_unit2",
+          "plan": "docs/superpowers/plans/2026-12-02-primeira-cobranca-recuperavel-p1-05.md",
+          "unit1Commit": "ec5f1377d06fdbf56fc13fec6153473409dde1d3",
+          "retrySql": { "passed": 34, "failed": 0, "assertions": 130 },
+          "paymentsSql": { "passed": 232, "failed": 0, "assertions": 978 },
+          "applicationUnitHttp": { "passed": 524, "failed": 0, "assertions": 1616 },
+          "scope": "Unit2 source uses chargeAmount by original identity through intent, final fence, reconciliation and SQL confirmation; initial discounted charge with zero cycles allowed only with canonical current period, explicit future price and consent. Lost ACK never repeats POST/token. Independent review clean. No DDL or financial API calls. New SHA gates, rollout, legacy cancellation inventory and integrated acceptance remain pending; P1-05 not complete."
+        },
+        {
           "kind": "external_front_partial_publication",
           "commits": ["a6f165c4f", "fff917c90"],
           "integrationCommit": "1828706d63fbe9deff095ff5de73bcbca43af829",
@@ -1664,6 +1702,7 @@
         },
         {
           "kind": "canonical_initial_subscription_period_source",
+          "fixtureIsolation": "fe7_run46880606586_proved_shared_database_queue_fixture_contamination_not_a_product_queue_filter_issue_root_moved_this_suite_to_own_GUID_database_SQL6_36_passed_new_remote_gates_required_Hub_install_timeout_before_tests",
           "publishedCommit": "da3bc2b3e91427ae644ddb9cb2043e478f27c14f",
           "remoteQualification": "all_seven_SQL_services_passed_run46879114642_learning_and_identity_types_passed_run46879114461_financial_failed_TS2769_test_RowList_assertion_root_corrected_data_comparison_SQL6_36_passed_new_types_still_required_full_CI_and_rollout_pending",
           "plan": "docs/superpowers/plans/2026-12-02-periodo-original-assinatura-p1-05.md",
@@ -1710,8 +1749,8 @@
       ],
       "limitations": [
         "Full coordinator review pending; integrated dependencies P1-02/P1-03 and complete P1-05 scenarios remain required.",
-        "reviews052/001: existing FirstChargeSetup cancels recoverable first charge or unknown attempt after24h; root corrects next. Sale remains disabled.",
-        "Dedicated delivery credential and qualification of legacy recurring contracts without recoverable first-charge origin remain required before release; new period-source remote gates and actual runtime SHA still pending."
+        "reviews052/001 corrected in ec5f1377d/050c847a7 with independent review, four types46886191503 and seven SQL46886191544 green. Current full CI and rollout, historical cancellation inventory and integrated acceptance remain pending. Sale remains disabled.",
+        "Dedicated delivery credential corrected in source and provisioned only in staging without deploy; new source gates and Gateway/Members runtime convergence remain required. Legacy recurring contracts without recoverable first-charge origin still require qualification. Runtime confirmed f1e2417e6 in financial services; it excludes later045/052 changes."
       ]
     },
     {
@@ -1752,6 +1791,27 @@
       "acceptance": ["T01", "T02", "T17"],
       "status": "in_progress",
       "evidence": [
+        {
+          "kind": "scholarship_readonly_schema_and_templates_qualification",
+          "evidence": "docs/implantacao/fase-1/evidencias/2026-12-02-conferencia-comercial.json",
+          "qualifiedCommit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
+          "migration": "0203_medical_goliath_hash_and_clock_matched",
+          "templates": "all_four_present_active_email_v0_expected_variables_after_automatic_db_deploy_seed",
+          "stagingCounts": { "programs": 0, "awards": 0, "notices": 0, "messages": 0 },
+          "scope": "RRreadonly metadata/counts only, no private notes/recipients read. Template provisioning no longer pending in staging: automatic deployment seed confirmed, no coordinator seed or real email/grant. Production templates not qualified or changed. P1-02/P1-03/P1-10 integrated acceptance and access cutover remain pending; P1-09 stays in_progress."
+        },
+        {
+          "kind": "scholarship_full_ci_and_runtime_source_qualification",
+          "qualifiedCommit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
+          "fullCiRun": 46866229637,
+          "fullCiResult": "success_including_deploy_staging",
+          "runtime": {
+            "members": "fb656595-6fa8-4ee1-bd09-54a0981ae6dd",
+            "admin": "70457d0c-d793-43b9-b4b8-c88ccf442124",
+            "messaging": "39a48c2b-5bb2-47f0-ae60-8818566e3647"
+          },
+          "scope": "Readonly Railway confirms SUCCESS at qualified SHA containing review051/e906 corrections. Template provisioning subsequently confirmed by readonly database check: automatic deploy seed. No coordinator seed, real scholarship/message, P1-03 cutover or integrated P1-02/P1-03/P1-10 acceptance. Keep 503 standard dependency semantics; institutional courtesy separate and unchanged for phase2. P1-09 remains in_progress."
+        },
         {
           "kind": "scholarship_global_ci_test_remediation",
           "qualifiedCommit": "5ba73e5d4b515cf9fb4102ede83924ef8f6dd3a6",

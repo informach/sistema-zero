@@ -1,5 +1,26 @@
 # Implementação da fase 1
 
+02/12:9376 fonte publicada; sete SQL verdes, tipos interfaces/CIgeral pendentes.
+Banco staging confirma0203 e quatro templates ativos de bolsa, zero envios/
+concessões. Produção readonly: dois contratos sem origem recuperável pelo novo
+leitor, qualificação pendente antes do corte. P1-05/P1-09 em andamento, P1-02 externa.
+
+02/12: credencial exclusiva comercial revisada na fonte; Members3/30, Gateway
+130/778 e probe3/65 verdes. Par staging criado sem deploy; runtime aindaf1e,
+novo SHA/gates/convergência pendentes.050 quatro tipos/sete SQL verdes, CIgeral
+em fila. CI completof1e verde e serviços confirmados, incluindo Bolsas; P1-09
+continua em andamento por seed/corte/integração. P1-02 permanece externa.
+
+02/12:052 unidade2 revisada no código: retry consentido da primeira descontada,
+mesma cobrança e prova canônica/preço futuro. SQL34/130; regressão232/978 e
+524/1616 verdes, revisão limpa. Novo SHA/gates/rollout e aceite pendentes.
+P1-05 em andamento; P1-02 externa, P1-09 segue em conferência.
+
+02/12:052 unidade1 revisada no código: preservação de cobrança recuperável e
+configuração com prova explícita.524/1616 +SQL219/941 +probe3/65 verdes. Retry
+consentido inicial/unidade2 pendente, gates/rollout sem aceite.336 sete SQL
+verdes; RowList do probe corrigido neste delta. P1-05 em andamento, P1-02 externa.
+
 02/12:045004 tem produtor/retomada/probe corrigidos no código,1010/3952 locais
 verdes; nova qualificação remota e rollout ainda requeridos. P1-05 continua
 em andamento: próximo ajuste root reviews052/001 (setup cancela recusa/24h),

@@ -7,8 +7,8 @@ import { createApplication } from '../../src/composition-root'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { openAccessRightsDatabase } from '../db/access-rights-database'
 
-const internalToken = process.env.P105_MEMBERS_INTERNAL_TOKEN
-if (!internalToken) throw new Error('P105_MEMBERS_INTERNAL_TOKEN ausente.')
+const deliveryToken = process.env.P105_MEMBERS_DELIVERY_TOKEN
+if (!deliveryToken) throw new Error('P105_MEMBERS_DELIVERY_TOKEN ausente.')
 const database = await openAccessRightsDatabase()
 const socket = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(null) })
 const port = socket.port
@@ -20,7 +20,8 @@ const app = await createApplication(
     HOST: '127.0.0.1',
     PORT: String(port),
     GATEWAY_HMAC_SECRET: 'p105-gateway-secret',
-    INTERNAL_API_TOKEN: internalToken,
+    INTERNAL_API_TOKEN: 'p105-members-general-test-token-0123456789',
+    MEMBERS_COMMERCE_DELIVERY_TOKEN: deliveryToken,
   }),
 )
 await app.start()

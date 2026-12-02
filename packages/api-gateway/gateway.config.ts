@@ -1703,7 +1703,10 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
     ...familyPricingGatewayRoutes(catalogInternalTransforms),
-    ...familyOrderGatewayRoutes(membersInternalTransforms),
+    ...familyOrderGatewayRoutes({
+      deliveryToken: process.env.MEMBERS_COMMERCE_DELIVERY_TOKEN,
+      membersInternalToken: MEMBERS_INTERNAL_TOKEN,
+    }),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),

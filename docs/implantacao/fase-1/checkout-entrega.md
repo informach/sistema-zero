@@ -8,6 +8,33 @@ descreve o pedido, o financiamento e a recuperação, no Funnel. A entrega no Me
 **Nada aqui libera venda:** `FAMILY_COMMERCE_ENABLED` continua `false`, o Catalog recusa cotação
 nova e as portas da família (P1-02) recusam o pedido. Nenhuma cobrança real foi feita.
 
+### Primeira cobrança promocional recuperável
+
+Recusa do cartão, HTTP400/422 de ativação, resposta perdida e prazo de24h não
+autorizam cancelar a assinatura preparada. Preservar os IDs da assinatura e da
+cobrança; não repetir ativação. O recebimento é conciliado mesmo quando a consulta
+da configuração está indisponível. Para confirmar o preço das renovações, exigir
+fonte explícita com mesmo ID/plano/intervalo/status e valor positivo; campo ausente
+permanece pendente. PUT absoluto seguido de GET confirma inclusive resposta perdida.
+`renewalPriceConfirmed` exige configuração correta e primeiro pagamento PAID.
+
+Erro persistente de preço mantém trabalho durável e alerta operacional; acompanhar
+antes da próxima cobrança, sem inventar cancelamento CONSUMER. Pedido explícito
+preserva autor/origem e fica com o executor central. Antes do corte, inventariar
+pedidos legados `system:first-charge-*` já persistidos: a correção não reclassifica
+histórico nem impede que um executor antigo execute tais pedidos. Venda permanece
+desligada até qualificação.
+
+Regularização explícita usa a mesma cobrança e o consentimento existente. O valor
+é `chargeAmount(chargeId)` em aplicação, conciliação e confirmação SQL: primeiro
+ciclo de4850 e renovação9700 continuam distintos. Zero ciclos pagos não impede
+conferir uma primeira cobrança identificada; contador não concede autorização.
+Primeira promocional exige preço futuro confirmado na fonte, período canônico
+vigente e nova conferência depois do consentimento. Ausência de prova bloqueia
+o POST. Resposta perdida conserva UNKNOWN/token usado; conferência posterior
+somente GET, com autoria e período auditados, sem novo débito. Duas abas disputam
+a mesma operação CAS. Fonte corrigida não é aceite integrado ou liberação de venda.
+
 ## Fluxo
 
 1. **Cotação reservada.** O Funnel reserva no Catalog (P1-04) a cotação para o pedido. Preço,
@@ -154,6 +181,17 @@ de configuração próprio, mas não estão nesse percurso.
 
 ## Dependências pendentes
 
+Inventário somente de leitura02/12: staging não tem assinaturas;0033 foi
+conferida por hash/carimbo.0034/0035 e suas colunas ainda ausentes, coerente com
+runtimef1e anterior às correções de calendário. Produção executava8e24c452 e
+tem dois contratos Efí em curso: nenhum traz identidade de origem persistida,
+identidade promocional ou recibo de criação atualmente cruzável pelo novo leitor.
+Esses totais são candidatos de migração, sem provar ausência de documentação
+externa. Recuperar/qualificar a evidência original antes do corte; não escolher
+a menor cobrança, usar paidAt/contador, inventar aceite ou criar fonte financeira
+para contornar a falta. Nenhum contrato, cobrança ou acesso foi alterado.
+Fatos sem dados pessoais: `evidencias/2026-12-02-conferencia-comercial.json`.
+
 | Dep. | Dono | Para quê | Até lá |
 |---|---|---|---|
 | D5 | P1-02 | Família de quem compra, com `manage_billing` | 503 `P1-02`. |
@@ -164,9 +202,20 @@ de configuração próprio, mas não estão nesse percurso.
 | C1 | P1-06/P1-07 | Emissão de crédito e razão completo | `issue()` sem rota. Ninguém tem crédito na staging. |
 | A1 | P1-21 | Venda ativada | `FAMILY_COMMERCE_ENABLED=false`. |
 
-**Pendência de segurança/implantação:** um token próprio para a rota de
-entrega do Members. Hoje ela aceita o `INTERNAL_API_TOKEN` geral, que Auth e Hub também têm, e o
-`x-consumer-id` é só um cabeçalho. Um token próprio exige variável nova no Railway.
+**Credencial exclusiva, fonte corrigida; implantação pendente:**
+`MEMBERS_COMMERCE_DELIVERY_TOKEN` substitui o token geral somente nas duas rotas
+de entrega/seleção do Members. Gateway autentica HMAC Funnel, remove qualquer
+token/identidade recebidos e injeta o dedicado. Members não aceita token geral,
+Bearer, identidade de usuário ou ausência de configuração. Segredo curto/vazio
+ou reutilizado em outra finalidade recusa o boot; nenhuma autorização por um
+`x-consumer-id` isolado. Sem fallback para INTERNAL_API_TOKEN.
+
+O par foi criado só na staging, sem deploy/reinício. Gateway referencia o segredo
+do Members; Auth/Hub/Funnel não o recebem. Manifesto preserva apenas staging;
+produção precisa provisionamento próprio no corte. Conferir gates do novo SHA,
+binários dos dois serviços e negativas HTTP antes do aceite. Runtime conferido
+em f1e2417e6 ainda usa o contrato anterior. Plano e provas:
+`2026-12-02-credencial-entrega-comercial-p1-05.md`.
 
 **Fora desta etapa:** telas do checkout e do "pagamento confirmado, liberando acesso" (P1-18);
 carência, troca e cancelamento (P1-06); estorno (`payment.refunded`) e crédito recorrente

@@ -1,5 +1,43 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 —9376b8f14 publicado, conferência de banco e inventário registrados.**
+Sete SQL46889007250 verdes, três tipos46889007109 verdes/interfaces em execução;
+CI geral46889007134 executando, sem aceite presumido. Readonly confirma0203,
+quatro templates de bolsa ativos pelo seed automático do deploy e zero concessões/
+mensagens. P1-09 mantém integração/corte pendentes. Payments staging sem contratos,
+0034/35 ausentes no bináriof1e; produção tem dois contratos sem origem recuperável
+pelo leitor novo: qualificação antes do corte, sem backfill estimado ou mudança
+de acesso/dinheiro. P1-02 externa. Evidência2026-12-02-conferencia-comercial.json.
+
+**02/12 — entrega comercial com credencial exclusiva revisada na fonte.**
+Members3/30, Gateway130/778 e probe3DB3/65 exit0; revisão limpa, sem DDL.
+Novo token criado só staging/skipDeploys, manifesto apenas staging. Convergência
+pendente: quatro serviços financeiros ainda em f1e2417e6 SUCCESS. Esse SHA teve
+CI46866229637 verde; Admin/Messaging também nesse SHA. P1-09 continua aberta
+por integração/seed/corte, P1-05 por novo SHA/gates/legados/aceite real.050 passou
+quatro tipos46886191503 e sete SQL46886191544, CI geral em fila. P1-02 externa.
+
+**02/12 —052 unidade2 fonte revisada, gates/implantação pendentes.**
+Primeira recusada com desconto/zero ciclos passa no retry explícito pelo valor
+correto, sem alterar renovação, repetir POST incerto ou consentimento. SQL34/130;
+regressão SQL232/978 e unit/app/HTTP524/1616 verdes, revisão independente limpa.
+Unidade1ec5 publicada; unidade2 exige publicação/gates. Sem DDL/débito real.
+P1-05 permanece aberta; P1-02 externa e P1-09 em conferência, sem aceite.
+
+**02/12 —052 unidade1 fonte revisada, sem aceite do fluxo completo.**
+Preserva primeira assinatura/cobrança recusada ou incerta, não cancela por24h;
+configuração explícita+GET pósPUT protege preço. Regressão524/1616, SQL219/941
+e probe3/65 verdes, revisão independente limpa; sem DDL/efeitos reais. Unidade2
+retry consentido da primeira com desconto ainda pendente.336 passou sete SQL;
+tipos do probe requerem correção RowList incluída neste delta. Novos gates e
+rollout/aceite integrados pendentes. P1-09 em conferência, P1-02 externa.
+
+**02/12 — qualificação da prova de fila isolada, sem ajuste de produto.**
+fe7/SQL46880606586 selecionou uma linha de outra suíte no banco compartilhado;
+root isolou a bateria em GUID próprio e SQL6/36 passou. Fila global continua
+igual. Hub expirou no install antes dos testes. Nova fonte precisa seus gates.
+Configuração/recusa052 segue WIP local separado e não entra nesta publicação.
+
 **02/12 — da3bc2b3e publicado; sete SQL46879114642 verdes.**
 Financeiro46879114461 acusou TS2769 só na asserção RowList/array do teste SQL.
 Root compara linhas tipadas, sem cast/supressão; SQL dirigido6/36 passou.

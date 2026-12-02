@@ -100,7 +100,7 @@ export class HandleSubscriptionNotificationService {
       expected &&
       (subscription.id !== expected.subscriptionId ||
         subscription.consumerId !== expected.consumerId ||
-        subscription.amount.amountInCents !== expected.amountInCents)
+        subscription.chargeAmount(chargeId).amountInCents !== expected.amountInCents)
     )
       throw new ValidationError('A conferência pertence a outra assinatura')
 

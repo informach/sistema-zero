@@ -116,6 +116,23 @@ Nenhuma mudança nas tabelas de direitos: `access_grant_sources` já aceitava `s
 
 ## Dependências e pendências (sem simulação)
 
+Conferência posterior ao repasse: CI completo46866229637 passou em f1e2417e6,
+que contém as correções051/e906. Railway confirmou esse SHA SUCCESS no Members,
+Admin e Messaging. Isso qualifica fonte/CI desses ajustes; não comprova seed,
+acesso final, cenários familiares ou entrega de mensagens. P1-09 segue em andamento.
+Indisponibilidade de dependência conserva503 no padrão Members, sem424 para
+evitar circuit breaker. A cortesia institucional não compõe a oferta familiar
+nem o orçamento das bolsas SZ; sua revisão pertence à fase2.
+
+Leitura transacional somente de leitura confirmou0203 por hash/carimbo e as
+tabelas de programas, concessões e avisos. O deploy f1e executou automaticamente
+`db:deploy → templates:seed`: os quatro templates existem, ativos, canalemail,
+versão0, com nome/programa/fim/renovacao/link. Não é mais pendência de cadastro
+na staging. Contagens: zero programas, concessões, avisos e mensagens. Nenhum
+seed adicional ou envio foi executado pela coordenação. Produção não foi
+alterada; o cadastro dos templates lá continua sem qualificação nesta conferência.
+Evidência: `evidencias/2026-12-02-conferencia-comercial.json`.
+
 | Item | Dono | Situação |
 |---|---|---|
 | Acesso de fato pela fonte `scholarship` | P1-03 | fonte real gravada; P1-03 ainda em sombra |
@@ -123,7 +140,7 @@ Nenhuma mudança nas tabelas de direitos: `access_grant_sources` já aceitava `s
 | Biblioteca publicada | P1-10 | escopo de biblioteca exige o id publicado |
 | Bolsa de perfil extra / ingresso | P1-06 / P1-16 | fora do escopo desta fase |
 | Volume de famílias pagantes | P2-04 | o snapshot futuro deve excluir `scholarship`; a contagem atual (`listCodePlanPayerAccounts`) já exclui |
-| Templates no banco da mensageria | operação | seed não foi rodado em nenhum ambiente |
+| Templates no banco da mensageria | operação | staging: quatro ativos conferidos após seed automático do deploy f1e; produção ainda não qualificada |
 | Cortesia automática do Lote 16 (Institutions) | coordenação/direção | continua ativa; não é bolsa SZ e não foi alterada |
 | Tela completa da família | P1-18 | cartão mínimo na Conta |
 

@@ -8,10 +8,7 @@ import { ResolveSubscriptionPeriodService } from '../../src/application/subscrip
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
-import {
-  createDbConnection,
-  type DbConnection,
-} from '../../src/infrastructure/persistence/drizzle/db'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleIdempotencyStore } from '../../src/infrastructure/persistence/drizzle/idempotency.store'
 import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
@@ -19,6 +16,7 @@ import { DrizzleSubscriptionOriginReader } from '../../src/infrastructure/persis
 import { DrizzleSubscriptionPeriodQueue } from '../../src/infrastructure/persistence/drizzle/subscription-period.queue'
 import { SubscriptionPeriodReconciliationWorker } from '../../src/infrastructure/workers/subscription-period-reconciliation-worker'
 import { FakePixGateway, silentLogger } from '../fakes/in-memory'
+import { openIsolatedPeriodDatabase } from './isolated-period-database'
 import { prepareTestDatabase } from './test-database'
 
 const url = await prepareTestDatabase('sistemazero_canonical_period_test')
@@ -37,9 +35,12 @@ describe.skipIf(!url)('Período original e retomada — PostgreSQL real', () => 
   let subscriptions: DrizzleSubscriptionRepository
   let payments: DrizzlePaymentRepository
   let origins: DrizzleSubscriptionOriginReader
+  let closeDatabase: (() => Promise<void>) | undefined
   beforeAll(async () => {
     if (!url) throw new Error('Banco não disponível')
-    connection = createDbConnection(url, { max: 5 })
+    const isolated = await openIsolatedPeriodDatabase(url)
+    connection = isolated.connection
+    closeDatabase = isolated.close
     await migrate(connection.db, {
       migrationsFolder: path.join(
         import.meta.dir,
@@ -59,7 +60,7 @@ describe.skipIf(!url)('Período original e retomada — PostgreSQL real', () => 
     await connection.sql`delete from payments.payments where consumer_id=${consumerId}`
     await connection.sql`delete from payments.subscriptions where consumer_id=${consumerId}`
   })
-  afterAll(async () => connection?.close())
+  afterAll(async () => closeDatabase?.())
   async function fixture(withOrigin = true, legacyNull = false) {
     const providerId = crypto.randomUUID(),
       chargeId = crypto.randomUUID()

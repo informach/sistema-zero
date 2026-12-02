@@ -89,7 +89,7 @@ const funnelUrl = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
 const membersUrl = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.FAMILY_ORDERS_TEST_REQUIRED === '1' && (!funnelUrl || !membersUrl))
   throw new Error('FAMILY_ORDERS_TEST_DATABASE_URL e ACCESS_RIGHTS_TEST_DATABASE_URL obrigatórias.')
-const MEMBERS_TOKEN = 'p105-members-internal-token-0123456789'
+const MEMBERS_TOKEN = 'p105-commercial-delivery-only-token-0123456789'
 const FUNNEL_TOKEN = 'p105-funnel-internal-token'
 
 async function stopFixture(child: ReturnType<typeof Bun.spawn>) {
@@ -136,7 +136,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       env: {
         ...process.env,
         ACCESS_RIGHTS_TEST_DATABASE_URL: membersUrl,
-        P105_MEMBERS_INTERNAL_TOKEN: MEMBERS_TOKEN,
+        P105_MEMBERS_DELIVERY_TOKEN: MEMBERS_TOKEN,
       },
       stdin: 'pipe',
       stdout: 'pipe',
@@ -453,7 +453,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       await webhook(event)
       await webhook(event)
     }
-    expect(await sourcesOf(stages.familyId)).toEqual([
+    expect((await sourcesOf(stages.familyId)).map((row) => ({ ...row }))).toEqual([
       { id: source.id, version: 2, state: 'confirmed' },
     ])
     const renewed = (await activeGrants(source.id)).filter(

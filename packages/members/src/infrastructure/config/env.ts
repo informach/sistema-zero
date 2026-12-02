@@ -148,6 +148,12 @@ const EnvSchema = z
     MEMBERS_PROFILE_ADMISSION_TOKEN: z.string().min(16).optional(),
     // P1-03: produtores de fonte e donos de conteúdo (S2S, sem Gateway). Ausente = rotas recusam.
     MEMBERS_ACCESS_RIGHTS_TOKEN: z.string().min(32).optional(),
+    // Exclusiva Gateway→Members, só entrega/seleção de compras; ausência sempre recusa essas rotas.
+    MEMBERS_COMMERCE_DELIVERY_TOKEN: z
+      .string()
+      .min(32)
+      .regex(/^[!-~]+$/)
+      .optional(),
     // P1-03: fração das observações de sombra gravadas (a métrica de log conta todas).
     ACCESS_SHADOW_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0.1),
 
@@ -457,6 +463,19 @@ const EnvSchema = z
       'INTERNAL_API_TOKEN é obrigatório em produção (defesa em profundidade da API do aluno)',
     path: ['INTERNAL_API_TOKEN'],
   })
+  .refine(
+    (env) =>
+      !env.MEMBERS_COMMERCE_DELIVERY_TOKEN ||
+      ![
+        env.INTERNAL_API_TOKEN,
+        env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+        env.MEMBERS_ACCESS_RIGHTS_TOKEN,
+      ].includes(env.MEMBERS_COMMERCE_DELIVERY_TOKEN),
+    {
+      message: 'A credencial de entrega comercial deve ser exclusiva.',
+      path: ['MEMBERS_COMMERCE_DELIVERY_TOKEN'],
+    },
+  )
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.MEMBERS_PROFILE_ADMISSION_TOKEN), {
     message: 'MEMBERS_PROFILE_ADMISSION_TOKEN é obrigatório em produção para a admissão Kids',
     path: ['MEMBERS_PROFILE_ADMISSION_TOKEN'],

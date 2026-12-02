@@ -1,5 +1,99 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — conferência operacional somente leitura após9376b8f14.**
+Evidência: evidencias/2026-12-02-conferencia-comercial.json. SSH com RRreadonly,
+statement_timeout8s e lock_timeout2s, sem API Efí/mutação/PII. Members0203 confere
+hash/carimbo e tabelas de bolsas. Messaging f1e tem os quatro templates ativos,
+email/v0/variáveis corretas: o db:deploy já executou templates:seed automaticamente.
+Logo o cadastro na staging deixa de ser pendência; nenhuma bolsa ou mensagem
+criada (programas/concessões/avisos/mensagens=0). Produção não foi alterada.
+Payments staging vazio;0033 confere,0034/35 e colunas ainda ausentes. Runtimef1e
+não é a fonte9376. Inventário de produção apenas totais: dois contratos Efí em
+curso, zero identidade de origem/pricing/recibo cruzável pelo leitor novo.
+Não inferir primeiraID de menor charge/datas/contador. Qualificar evidência
+original desses dois antes do corte, preservando contratos/direitos existentes.
+Nenhum pedido legado system:first-charge-* nas duas bases. P1-05 continua aberta.
+9376 passou sete SQL46889007250; três tipos46889007109 verdes, interfaces ainda
+em execução na consulta. CI geral46889007134 já está executando, sem falhas
+registradas na consulta; isso não é aprovação. P1-02 permanece externa.
+
+**02/12 — credencial comercial: fonte revisada e par staging criado sem deploy.**
+RED0/2→Members3/30, Gateway130/778, probe3bancos3/65 exit0; revisão independente
+sem achados. DI e duas rotas usam somente MEMBERS_COMMERCE_DELIVERY_TOKEN;
+geral/Bearer/identidade/ausência recusados. Gateway remove forjados antes de
+injetar exclusivo. Env recusa segredo curto/vazio/reutilizado; sem fallback/DDL.
+Par criado apenas staging com skipDeploys=true, sem reinício: segredo96hex no
+Members e referência no Gateway. Nomes confirmados; valores não expostos.
+Manifesto só staging; produção intocada. Fonte nova precisa tipos/SQL/CI/rollout.
+050c847a7 passou quatro tipos46886191503 e sete SQL46886191544; CI geral na fila
+da execução fe7/46880606700. Não cancelar/burlar a fila. f1e2417e6 passou
+CI46866229637 e deploy; Railway confirma esse SHA SUCCESS em Members fb656595,
+Gateway c0f42fcc, Payments b1a84d20 e Funnel80bb1848. Portanto045/052 e credencial
+ainda não estão nos binários; não declarar homologação por presença de variável.
+P1-02 externa, P1-05 em andamento. P1-09 também permanece em andamento.
+
+**P1-09 — qualificação remota posterior à entrega, sem aceite integrado.**
+f1e2417e6 tem CI completo verde46866229637, incluindo correções051/e906;
+Railway confirma SUCCESS nesse SHA também em Admin70457d0c e Messaging39a48c2b.
+Isso atualiza a limitação de CI cancelado do repasse. Não executou seed dos
+quatro templates, concessão/e-mail real ou corte P1-03. Mantido503 quando a
+dependência está indisponível, conforme contrato Members; não trocar por424
+apenas para contornar circuit breaker. Erros genéricos já sanitizados pela
+coordenação. Cortesia institucional continua separada, inalterada e fora da
+oferta familiar desta fase; revisar na fase2. Aceite P1-02/P1-03/P1-10 pendente.
+
+**02/12 — reserva root: credencial exclusiva de entrega da P1-05.**
+052 unidades1/2 publicadas ec5f1377d e050c847a7; gates novos em andamento.
+Próximo ajuste é a pendência de segurança já registrada: Members entrega ainda
+aceita token genérico compartilhado. Reservados somente commerce.composition,
+commerce-fulfillment.routes/test, nova propriedade opcional do env Members,
+family-order-routes/config Gateway e manifesto Railway. Sem migration nem
+mudanças na composição principal/autoridade da P1-02. Token exclusivo
+MEMBERS_COMMERCE_DELIVERY_TOKEN, sem fallback, só Gateway/Members. Provas e
+implantação no plano2026-12-02-credencial-entrega-comercial-p1-05.md.
+
+**02/12 — root:052 unidade2 revisada no código.**
+Retry explícito da mesma primeira cobrança de4850, renovação9700 e cycles0;
+chargeAmount em todas as cercas, inclusive confirmação transacional. Exige
+preço futuro correto na fonte, período canônico vigente e consentimento;
+UNKNOWN não reutiliza token/POST, conferência só GET com audit existente.
+RED SQL21/2→34/130, regressão PaymentsSQL232/978 e unit/app/HTTP524/1616 verdes.
+Sete fontes inválidas, duas abas e alterações pósconsentimento cobertas;
+revisão independente limpa. Sem DDL/efeitos reais. ec5f1377d/unidade1 publicada,
+gates ainda em execução; unidade2 exige novo SHA/gates.052/P1-05 permanecem
+abertas até qualificação, preflight legado e aceite real. P1-02 segue externa.
+
+ec5f1377d: sete SQL46885121044 verdes e tipos financeiro/identidade/aprendizagem
+46885121072 verdes; interfaces ainda em execução. Probe atualizado3/65 e exit0,
+com limpeza dos três bancos. CI geral pendente, sem aprovação presumida.
+
+**02/12 — root:052 unidade1 corrigida; unidade2 continua pendente.**
+Preparação preserva assinatura/cobrança em recusa HTTP400/422, FAILED/PENDING
+e após24h. Preço futuro tem projeção explícita; PUT absoluto com resposta
+perdida é confirmado por GET. Sem configuração ou valor, pendência/alerta;
+dinheiro real é observado independentemente desse GET. Pedido ADMIN durante
+PUT preserva autoria e impede confirmação do setup. Sem DDL/cobrança real.
+RED5/6; regressão524/1616, PaymentsSQL219/941 e probe3serviços3/65 verdes.
+Revisão independente limpa. Antes do corte, inventariar cancelamentos legados
+system:first-charge-*; não reclassificar nem executar automaticamente no teste.
+336692137 passou os sete SQL46883296102. Tipos46883296230 falharam só em
+asserção RowList no probe Funnel; root corrige copiando linhas, sem supressão.
+Novo SHA precisa gates próprios. Próximo bloco052 unidade2: retry consentido
+da primeira cobrança descontada, com mesmo ID e fonte canônica, sem novo débito
+por resposta incerta. P1-05/reviews052 abertas, venda desligada.
+P1-09 formalmente entregue à conferência, continua em andamento; não autorizar
+nova etapa à frente. P1-02 permanece externa até entrega; não editar/revisar.
+
+**02/12 — fe7d74e4a: prova da fila passa a ter banco exclusivo.**
+SQL46880606586 apontou outra linha elegível deixada por uma suíte no banco
+compartilhado: claim3+3 está correto/global, a fixture supunha seis linhas só
+suas. Root cria banco GUID exclusivo para canonical-subscription-period, com
+loopback explícito, migrations reais e fechamento/drop sem força. Não filtrar
+fila de produção por consumidor, aumentar limite ou apagar dados de outra suíte.
+Hub desse run expirou na instalação após8min; não executou seus testes. Não é
+falha de código nem prova verde. Nova publicação qualificará a fixture isolada.
+P1-02 permanece externa. Setup052 está em WIP separado, sem publicação aqui.
+
 **02/12 — da3bc2b3e: sete SQL aprovados; ajuste de tipo de fixture.**
 SQL46879114642 passou os sete serviços, inclusive o probe dos três bancos.
 Tipos46879114461: aprendizagem e identidade passaram; financeiro apontou

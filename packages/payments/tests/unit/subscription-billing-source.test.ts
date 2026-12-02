@@ -1,7 +1,10 @@
 import { expect, test } from 'bun:test'
 import path from 'node:path'
 import { parseSubscriptionDetail } from '../../src/infrastructure/gateways/efi/efi-cobrancas.mapper'
-import { parseSubscriptionBillingSource } from '../../src/infrastructure/gateways/efi/subscription-billing-source'
+import {
+  parseSubscriptionBillingSource,
+  parseSubscriptionConfiguration,
+} from '../../src/infrastructure/gateways/efi/subscription-billing-source'
 
 const data = {
   subscription_id: 500,
@@ -9,6 +12,41 @@ const data = {
   plan: { plan_id: 77, interval: 1 },
   history: [{ charge_id: 900, created_at: '2027-02-28 09:00:00', status: 'paid' }],
 }
+
+test('configuração explícita separa identidade/preço do histórico e não promove ausência ou fallback', () => {
+  const raw = {
+    data: {
+      subscription_id: 500,
+      status: 'active',
+      plan: { plan_id: 77, interval: 1 },
+      value: 9700,
+    },
+  }
+  expect(parseSubscriptionConfiguration(raw)).toEqual({
+    providerSubscriptionId: '500',
+    providerPlanId: '77',
+    intervalMonths: 1,
+    status: 'ACTIVE',
+    amountInCents: 9700n,
+  })
+  for (const value of [undefined, null, '9700', 0, -1, 9700.5, Number.MAX_SAFE_INTEGER + 1])
+    expect(
+      parseSubscriptionConfiguration({ data: { ...raw.data, value } })?.amountInCents,
+    ).toBeUndefined()
+  for (const invalid of [
+    { ...raw.data, subscription_id: undefined, id: 500 },
+    { ...raw.data, plan: undefined },
+    { ...raw.data, plan: { id: 77, interval: 1 } },
+    { ...raw.data, plan: { plan_id: 77, interval: '1' } },
+    { ...raw.data, status: 'unexpected' },
+    { ...raw.data, status: undefined },
+  ])
+    expect(parseSubscriptionConfiguration({ data: invalid })).toBeUndefined()
+  expect(
+    parseSubscriptionConfiguration({ data: { ...raw.data, status: 'canceled', value: undefined } })
+      ?.status,
+  ).toBe('CANCELED')
+})
 test('frações sem offset conservam o mesmo dia civil em runtimes com TZ diferentes', () => {
   const script = `
     import { parseSubscriptionBillingSource } from './src/infrastructure/gateways/efi/subscription-billing-source.ts'

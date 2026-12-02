@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
+import { FirstChargeSetupService } from '../../src/application/create-subscription/first-charge-setup.service'
 import { HandleSubscriptionNotificationService } from '../../src/application/handle-subscription-notification/handle-subscription-notification.service'
 import { SubscriptionActivationRejectedError } from '../../src/domain/subscription/activation-rejected.error'
+import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
+import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
 import type { EfiClient } from '../../src/infrastructure/gateways/efi/efi.client'
 import { EfiGatewayError } from '../../src/infrastructure/gateways/efi/efi.errors'
@@ -70,6 +73,100 @@ const subscriptionInput = {
     state: 'SP',
   },
 }
+
+test('two-step com parsers reais confirma preço por GET após ACK perdido sem cancelar ou repetir ativação', async () => {
+  const subscriptions = new InMemorySubscriptionRepository(),
+    payments = new InMemoryPaymentRepository()
+  let price = 4850,
+    updates = 0,
+    activations = 0
+  let body: unknown
+  const gateway = new EfiPaymentGateway(
+    mockClient({}),
+    mockCobrancas({
+      prepareSubscription: async () => ({
+        data: {
+          subscription_id: 25328,
+          status: 'new',
+          charges: [{ charge_id: 511842, status: 'new' }],
+        },
+      }),
+      activateSubscription: async () => {
+        activations++
+        return {
+          data: {
+            subscription_id: 25328,
+            status: 'active',
+            charge: { id: 511842, status: 'paid' },
+            first_execution: '30/11/2026',
+          },
+        }
+      },
+      detailCharge: async () => ({
+        data: {
+          charge_id: 511842,
+          total: 4850,
+          status: 'paid',
+          paid_at: '2026-12-02T12:00:00.000Z',
+        },
+      }),
+      detailSubscription: async () => ({
+        data: {
+          subscription_id: 25328,
+          status: 'active',
+          value: price,
+          plan: { plan_id: 2758, interval: 1 },
+          history: [{ charge_id: 511842, status: 'paid', created_at: '2026-11-30 09:00:00' }],
+        },
+      }),
+      updateSubscriptionItems: async (_id, input) => {
+        body = input
+        updates++
+        price = 9700
+        throw new EfiGatewayError('Synthetic lost update response', undefined, undefined, 500)
+      },
+    }),
+  )
+  const clock = () => new Date('2026-12-02T15:00:00Z')
+  const cycles = new HandleSubscriptionNotificationService(
+    subscriptions,
+    payments,
+    gateway,
+    new InMemoryWebhookInbox(),
+    silentLogger,
+    clock,
+  )
+  const setup = new FirstChargeSetupService(
+    subscriptions,
+    payments,
+    gateway,
+    cycles,
+    silentLogger,
+    clock,
+  )
+  const parent = SubscriptionAggregate.create({
+    consumerId: 'funnel',
+    amount: Money.fromCents(9700),
+    firstChargeAmountInCents: 4850,
+    providerPlanId: '2758',
+    intervalMonths: 1,
+    card: { brand: 'visa', last4: '4242' },
+    idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+  })
+  const view = await setup.create(parent, {
+    ...subscriptionInput,
+    subscriptionId: parent.id,
+    planId: '2758',
+  })
+  expect(view.firstPayment?.status).toBe('PAID')
+  expect((await subscriptions.findById(parent.id))?.firstChargePricing?.renewalPriceConfirmed).toBe(
+    true,
+  )
+  expect(body).toEqual([{ name: 'Assinatura', value: 9700, amount: 1 }])
+  expect(updates).toBe(1)
+  expect(activations).toBe(1)
+  expect(payments.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(1)
+})
 
 test('RAW oficial one-step charge.id/first_execution atravessa gateway e criação sem perder identidade', async () => {
   const subscriptions = new InMemorySubscriptionRepository(),

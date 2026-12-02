@@ -53,7 +53,8 @@ export class ConfirmSubscriptionRetryService {
       subscription.consumerId !== operation.consumerId ||
       subscription.provider !== this.gateway.provider ||
       subscription.providerSubscriptionId !== operation.providerSubscriptionId ||
-      subscription.amount.amountInCents !== operation.amountInCents ||
+      subscription.chargeAmount(operation.providerPaymentId).amountInCents !==
+        operation.amountInCents ||
       subscription.amount.currency !== operation.currency
     )
       throw new ValidationError('A origem da operação não corresponde à assinatura')
