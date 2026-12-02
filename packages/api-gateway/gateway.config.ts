@@ -24,6 +24,7 @@ import {
   pintaRecoveryHelpRoute,
   studioSealedRoutes,
 } from './src/infrastructure/config/pinta-causal-routes'
+import { scholarshipGatewayRoutes } from './src/infrastructure/config/scholarship-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
 
 /**
@@ -1694,6 +1695,7 @@ const config: GatewayConfigInput = {
     ...familyPricingGatewayRoutes(catalogInternalTransforms),
     ...familyOrderGatewayRoutes(membersInternalTransforms),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
+    ...scholarshipGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),
     ...guardianshipPolicyGatewayRoutes(authInternalTransforms),
