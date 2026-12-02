@@ -1,4 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { parseRunnerArguments, RunnerUsageError } from '../../scripts/test-multiplayer-adapters'
 import { MODES, verifyAdapter } from './adapter-harness'
 import type { AdapterCheck } from './contract'
 import { verifyFixtureAdapter } from './defective-adapters'
@@ -110,4 +114,46 @@ describe('harness de adaptadores: fronteiras', () => {
     expect(pro.passed).toBe(false)
     expect(failedNames(pro.checks)).toEqual(['target-supported'])
   }, 60_000)
+
+  test('o runner recusa fixtures e não alcança os adaptadores defeituosos', () => {
+    expect(() => parseRunnerArguments(['--engine=game-2d', '--all-modes', '--fixture=x'])).toThrow(
+      RunnerUsageError,
+    )
+    expect(() => parseRunnerArguments(['--engine=game-2d', '--adapter=fixture:x'])).toThrow(
+      'só verifica o adaptador oficial',
+    )
+    expect(() => parseRunnerArguments(['--engine=motor', '--all-modes'])).toThrow(RunnerUsageError)
+    expect(() => parseRunnerArguments(['--engine=game-2d'])).toThrow('--all-modes')
+    expect(parseRunnerArguments(['--engine=game-2d', '--all-modes'])).toEqual({
+      engine: 'game-2d',
+      modes: MODES,
+      target: 'browser',
+      out: null,
+    })
+    const studio = resolve(import.meta.dir, '../..')
+    for (const path of [
+      'scripts/test-multiplayer-adapters.ts',
+      'tests/multiplayer/adapter-harness.ts',
+    ])
+      expect(readFileSync(resolve(studio, path), 'utf8')).not.toMatch(
+        /from\s+['"][^'"]*defective-adapters['"]/,
+      )
+  })
+
+  test('o runner sai com 1 quando uma checagem reprova e com 2 para argumento inválido', () => {
+    const studio = resolve(import.meta.dir, '../..')
+    const run = (...args: string[]) =>
+      spawnSync('bun', ['--no-env-file', 'scripts/test-multiplayer-adapters.ts', ...args], {
+        cwd: studio,
+        encoding: 'utf8',
+        windowsHide: true,
+      })
+    const missing = run('--engine=game-3d', '--mode=cooperative')
+    expect(missing.status).toBe(1)
+    const report = JSON.parse(missing.stdout) as { passed: boolean; scope: string }
+    expect(report).toMatchObject({ passed: false, scope: 'local' })
+    expect(
+      run('--engine=game-2d', '--all-modes', '--fixture=duplicates-effect-and-leaks').status,
+    ).toBe(2)
+  }, 120_000)
 })
