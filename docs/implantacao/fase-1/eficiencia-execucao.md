@@ -51,6 +51,15 @@ precisam ser medidos na execução GitHub. Os outros testes continuam custando t
 
 ## Protocolo de execução a partir de agora
 
+O recorte novo de recuperação Admin foi antecipado no workflow suplementar de
+interfaces, mantendo as demais suítes. Em920, o passo passou antes do término
+do conjunto. O CI25dd revelou depois uma espera E2E caduca no envio Pinta:
+o trace mostra document-delivery200, mas a espera ainda procurava submission.
+Correção só do predicado e provaart-slots também antecipada no suplemento;
+instalação usa a CLI do consumidor correto. Não aumentar timeout, retirar teste,
+cancelar CI ativo ou interpretar sucesso do passo como deploy/aceite da fase.
+Os artefatos dessa prova passam a ser guardados no suplemento também.
+
 ### Falha transitória de leitura do GitHub
 
 O deploy do run46700393677 falhou em01/12 às18:31UTC, antes de acessar os

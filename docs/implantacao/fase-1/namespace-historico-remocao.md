@@ -57,6 +57,9 @@ ADULT_REMOVAL_V2_ENABLED=false explícito. Leitura privada confirmou igualdade
 dos tokens existentes, URLs privadas corretas e gatefalse; somente booleanos
 foram guardados emadult-removal-staging-variables.json. Nenhum serviço reiniciado.
 Os nomes do Hub passam a constar em.railway/variables.ts após a criação.
+Os cinco nomes A6 ficam somente emextra.staging, pois a leitura de produção
+confirmou que lá ainda não existem. Nenhuma variável de produção foi criada.
+Regressão da configuração Railway36/232 passou.
 
 Não foi criada/removida uma conta de teste remota nem afirmado que a criança
 estuda comB na implantação real. O testeA→B e a limpeza deQA são autorizados
