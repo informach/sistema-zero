@@ -102,6 +102,8 @@ export interface HarnessEnvironment {
   readonly rules: Readonly<Record<RulesVariant, unknown>>
   /** Uma janela nova com o runtime real e a parte individual do projeto. */
   createWindow(slot: PlayerSlot): Game2dWindow
+  /** Devolve a janela depois do descarte (o navegador remove o iframe). */
+  releaseWindow?(window: Game2dWindow): void
   readonly artifactHashes: Readonly<Record<string, string>>
 }
 
@@ -394,6 +396,7 @@ class Match {
         runtimeErrors.length === 0,
         () => `vaga ${seat.slot}: o runtime registrou ${runtimeErrors[0]}`,
       )
+      this.request.environment.releaseWindow?.(seat.window)
     }
     this.ledger.pass('adapter-errors', this.scenario)
   }
@@ -878,4 +881,44 @@ export async function runResetCycles(
     await match.close()
   }
   return { samples, checks: ledger.list() }
+}
+
+/** Uma partida que o anfitrião dirige no próprio ritmo (a página do e2e, a 30 Hz). */
+export interface LiveMatch {
+  advance(): Promise<void>
+  tick(): number
+  /** Posição confirmada do herói de `owner`, vista pela janela de `viewer`. */
+  heroPosition(owner: PlayerSlot, viewer?: PlayerSlot): readonly [number, number] | null
+  /** Chaves privadas que cada janela recebeu, por entidade. */
+  privateShown(slot: PlayerSlot): { entityId: number; ownerSlot: number | null; keys: string[] }[]
+  replicas(slot: PlayerSlot): number
+  close(): Promise<AdapterCheck[]>
+}
+
+export async function openLiveMatch(
+  request: VerificationRequest,
+  variant: RulesVariant = request.mode,
+): Promise<LiveMatch> {
+  const ledger = new CheckLedger()
+  const match = await Match.open(request, variant, 'ao-vivo', ledger)
+  return {
+    advance: () => match.advance(),
+    tick: () => match.room.stats().tick,
+    heroPosition(owner, viewer = owner) {
+      const hero = heroOf(match, owner, viewer)
+      return hero ? [hero.position[0], hero.position[1]] : null
+    },
+    privateShown(slot) {
+      return [...match.seat(slot).record.views.values()].map((view) => ({
+        entityId: view.entityId,
+        ownerSlot: view.ownerSlot,
+        keys: Object.keys(view.presentation).filter((key) => key.startsWith('private.')),
+      }))
+    },
+    replicas: (slot) => match.seat(slot).observed.liveReplicas().length,
+    async close() {
+      await match.close()
+      return ledger.list()
+    },
+  }
 }
