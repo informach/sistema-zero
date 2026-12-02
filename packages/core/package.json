@@ -33,6 +33,7 @@
     "./family-commerce": "./src/family-commerce/index.ts",
     "./contracts": "./src/contracts/index.ts",
     "./access-rights": "./src/access-rights/index.ts",
+    "./scholarships": "./src/scholarships/index.ts",
     "./learning-context": "./src/learning-context/index.ts",
     "./pensa": "./src/pensa/index.ts",
     "./live": "./src/live/index.ts",
