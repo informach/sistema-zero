@@ -1,5 +1,14 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — PR316 integrada e fixtures SQL conferidas pela coordenação.**
+Integração a7806cbf1 preserva a83e1793b e staging21589713c. Os três bancos de
+ensaio agora são distintos, sem alteração de runtime/migration. A regressão
+conjunta revelou timeout5s do beforeAll de avatar-swap: ele agora aplica toda a
+cadeia num banco novo. Corrigido para120s somente nesse hook, como as outras
+suítes; nenhum timeout de comportamento alterado. RED53pass/1fail; GREEN56/1269
+com deadline padrão dos testes e limpeza dos três bancos próprios. Isso não
+substitui CI, implantação, A7/A8 ou o roteiro remoto A→B.
+
 **02/12 — dashboard local público composto; correção do boot Next em validação.**
 Members/Gateway/BFF/SSR agora projetam fatos mínimos de read_progress, com
 not_recorded/recortes explícitos e sem origem/ator/SID/prova. SQL17/57,

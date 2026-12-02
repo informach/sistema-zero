@@ -1,5 +1,12 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — integração externa PR316 conferida, sem qualificar staging remoto.**
+a7806cbf1 conserva a83e1793b e21589713c. Os três ensaios SQL agora têm bancos
+próprios; corrigido timeout de preparação avatar-swap para120s, mesma janela das
+outras migrations de teste. RED53pass/1fail; GREEN56/1269 com timeout padrão dos
+testes. Bancos próprios limpos no finally. Runtime/migrations sem alteração.
+Novo CI do conjunto continua necessário;048003/P1-02/A7/A8/A1+A2 abertos.
+
 **02/12 — projeção pública do dashboard e SSR/BFF compostos, UI ainda pendente.**
 ParentDashboardSchema +CreatorJourneyViewSchema, GetGuardianDashboardService,
 rota Members/DI/Gateway e transporte Kids com estados/recortes explícitos.
