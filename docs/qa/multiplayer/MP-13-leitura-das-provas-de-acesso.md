@@ -269,3 +269,22 @@ Passaram seis ensaios SQL/CLI reais, **54 asserções**, incluindo a recusa espe
 Members completo passou com **3.082 testes, 874 pulados, zero falhas, 27.375 asserções**, 451 arquivos. Tipos completos de Members/testes Multiplayer e Biome sem erros. A alteração posterior da fixture foi repetida nos testes direcionados; o código do serviço não mudou por essa correção da matriz. Evidências em `.cache/mp13-authority-audit-reviewed-sql.log`, `.cache/mp13-authority-audit-cli-unit.log`, `.cache/mp13-audit-full-members.log` e `.cache/mp13-audit-*-types.log`.
 
 Esta entrega é diagnóstico observacional por página, não certificação de prontidão global ou recuperação de autoridade. Não inclui automaticamente fontes sem matrícula e não transforma metadados em originais. A URL é exigida somente para a execução privada da CLI, sem variável obrigatória nova no Railway. MP-13, recuperação histórica e consumidor público continuam pendentes. Nenhum ambiente de staging/produção foi acessado.
+
+## Confirmação atômica da reentrega nativa (01/12/2026)
+
+A qualificação histórica reproduziu uma falha real: a idempotência física pulava um curso antigo e confirmava a entrega mesmo sem original comprovado. O HTTP/HMAC retornava 200 tanto para o curso isolado quanto para o combo que acrescentava Mural/visitante. O marcador durável podia impedir uma tentativa posterior. As duas negativas falharam no código anterior com 200 em vez de 503 (`.cache/mp13-native-redelivery-authority-red.log`).
+
+A porta privada agora recebe as referências/versões existentes usadas pelo serviço. O writer valida o limite conjunto de 130 itens/referências, identidade e duplicação, segura o lock da conta e consulta a prova atual dessas matrículas dentro da transação. A referência precisa pertencer ao dono, conservar a versão esperada e ter atividade nativa independente comprovada. Ausência/revisão reverte o lote; uma entrega interna inédita vazia não cria marcador. Conflito de versão é uma exceção privada, convertida em `conflict` somente fora da transação, para reverter também os itens já inseridos.
+
+O teste com Admin real corta o acesso depois da classificação: nenhum novo recibo, original, cabeça, definição, período ou marcador fica commitado. O corte anterior permanece. Uma reentrega válida conserva o original e sua procedência; o marcador commitado e a retenção continuam protegendo o retry após perda de resposta. A confirmação administrativa posterior ao commit conserva seus campos efetivos próprios, como antes. O diagnóstico histórico não é convertido em autorização.
+
+A revisão encontrou ainda aliases de UUID: a mesma conta em maiúsculas perdia sua chave idempotente e uma comparação privada recusava a identidade equivalente. As duas negativas foram reproduzidas. Serviço/writer agora usam o dono canônico do contrato Core e as notificações do Hub usam a mesma identidade. A notificação em maiúsculas também falhou antes da correção (`.cache/mp13-native-owner-alias-red.log`, `.cache/mp13-native-notify-owner-red.log`). Outra conta continua recusada, sem criar marcador.
+
+Verificação final:
+
+- Arquivo nativo: **24 passam, zero falhas, 156 asserções**, incluindo HTTP/HMAC real, rollback, CAS, corpo original preservado, aliases, retenção e contas concorrentes (`.cache/mp13-native-redelivery-reviewed-sql.log`).
+- Rodada integrada: **138 passam, zero falhas, 891 asserções**, sete arquivos (`.cache/mp13-native-redelivery-integrated-review.log`). Os 24 casos nativos pertencem a esse conjunto; não somar como cenários diferentes.
+- Members completo: **3.082 passam, 874 pulados, zero falhas, 27.375 asserções**, 451 arquivos (`.cache/mp13-native-redelivery-full-members.log`). Casos de banco pulados não foram inferidos como qualificados.
+- Tipos completos de Members e dos testes Multiplayer, Biome e diff sem erros. A fixture de linhas SQL foi tipada pelo resultado real e comparada como array, preservando os metadados `RowList` do driver fora da expectativa; o arquivo SQL foi repetido após esse ajuste de teste.
+
+Nenhuma migration, adoção de legado, variável produtiva ou deploy. A recuperação histórica permanece necessária: esta mudança impede confirmar uma entrega sem prova, não inventa o original ausente. O consumidor público financeiro continua fechado.

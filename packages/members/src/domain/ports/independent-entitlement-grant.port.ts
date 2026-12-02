@@ -7,6 +7,9 @@ export interface IndependentEntitlementGrantWriter {
   commit(input: {
     accountId: string
     items: readonly EntitlementAggregate[]
+    /** Receipts reused by idempotency must be proved under the same owner lock/commit.
+     * A physical active row is not an accepted original or a completed delivery. */
+    requiredExisting?: readonly { id: string; version: number }[]
     origin: IndependentEntitlementGrantOrigin
   }): Promise<'committed' | 'conflict' | 'duplicate-delivery'>
 }

@@ -182,6 +182,8 @@ export class GrantManualEntitlementService {
     origin: IndependentEntitlementGrantOrigin,
   ): Promise<GrantManualResult> {
     cmd = structuredClone(cmd)
+    // UUID identity is case-insensitive; idempotency namespaces must use the canonical owner.
+    cmd.userId = cmd.userId.toLowerCase()
     origin = captureIndependentEntitlementGrantOrigin(origin)
     const now = this.deps.clock()
     const expiresAt = cmd.mode === 'mural_visitor' ? null : (cmd.expiresAt ?? null)
@@ -556,6 +558,7 @@ export class GrantManualEntitlementService {
     for (let attempt = 0; attempt < MANUAL_SAVE_MAX_ATTEMPTS; attempt++) {
       const ids: string[] = []
       const pending: EntitlementAggregate[] = []
+      const requiredExisting: { id: string; version: number }[] = []
 
       for (const grant of grants) {
         const idempotencyKey = manualIdempotencyKey(grant)
@@ -563,6 +566,7 @@ export class GrantManualEntitlementService {
         if (existing) {
           if (existing.isActiveAt(grant.now)) {
             ids.push(existing.id)
+            requiredExisting.push({ id: existing.id, version: existing.version })
             continue
           }
           throwManualConflict()
@@ -573,7 +577,12 @@ export class GrantManualEntitlementService {
         ids.push(entitlement.id)
       }
 
-      const outcome = await this.deps.grantWriter.commit({ accountId, items: pending, origin })
+      const outcome = await this.deps.grantWriter.commit({
+        accountId,
+        items: pending,
+        requiredExisting,
+        origin,
+      })
       if (outcome === 'duplicate-delivery') return { granted: [], deduped: true }
       if (outcome === 'committed') {
         // Catalog lookup and the write may take time. Evaluate only after the original,

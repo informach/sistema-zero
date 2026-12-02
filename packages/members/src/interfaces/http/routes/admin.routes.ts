@@ -527,7 +527,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             actorId: resolveUserId(headers),
           })
           // Comunidade: avisa o hub p/ liberar espaços gated na hora (best-effort).
-          await deps.hub.notifyAccessChanged(body.userId, 'grant')
+          await deps.hub.notifyAccessChanged(body.userId.toLowerCase(), 'grant')
           set.status = 201
           return result
         },

@@ -113,14 +113,285 @@ function httpFixture(
       requireAdmin: true,
       internalToken: token,
     })
-  return { ...built, slug, token, grantCatalog: catalog, grantCourseId: grantCourse.courseId }
+  return {
+    ...built,
+    slug,
+    token,
+    grantManual,
+    grantCatalog: catalog,
+    grantCourseId: grantCourse.courseId,
+  }
 }
+
+test.each([
+  { combo: false },
+  { combo: true },
+])('an unqualified existing course cannot acknowledge a native delivery or commit new combo items: %p', async ({
+  combo,
+}) => {
+  const f = httpFixture(),
+    ownerId = randomUUID(),
+    sourceId = `scholarship:${randomUUID()}`
+  const productId = f.grantCourseId,
+    deliveryId = `legacy-ack:${randomUUID()}`
+  const expiresAt = new Date('2026-11-16T12:00:00.000Z')
+  const legacy = EntitlementAggregate.grant({
+    id: randomUUID(),
+    userId: ownerId,
+    productId,
+    productKind: 'course',
+    accessType: 'course',
+    courseRef: f.slug,
+    offerId: null,
+    sourceKind: 'manual',
+    sourceId,
+    grantedAt: new Date('2026-11-01T12:00:00.000Z'),
+    expiresAt,
+    idempotencyKey: `manual:${ownerId}:${productId}:${sourceId}`,
+    snapshot: {
+      offerId: '',
+      offerSlug: '',
+      productId,
+      sku: f.slug,
+      name: 'Recibo legado sem original',
+      kind: 'course',
+      accessType: 'course',
+      courseRef: f.slug,
+      fulfillment: { accessType: 'course', courseRef: f.slug },
+      resolvedAt: '2026-11-01T12:00:00.000Z',
+    },
+  })
+  expect(await new DrizzleEntitlementRepository(members.db).save(legacy)).toBe(true)
+  const offerSlug = `legacy-combo-${randomUUID()}`
+  f.grantCatalog.set(offerSlug, {
+    offerId: randomUUID(),
+    offerSlug,
+    accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+    items: [
+      {
+        productId,
+        sku: f.slug,
+        name: 'Curso',
+        kind: 'course',
+        isPrimary: true,
+        fulfillment: { accessType: 'course', courseRef: f.slug },
+      },
+      {
+        productId: randomUUID(),
+        sku: 'mural',
+        name: 'Mural',
+        kind: 'community',
+        isPrimary: false,
+        fulfillment: { accessType: 'community', courseRef: MURAL_GIFT_ACCESS.kids.fullRef },
+      },
+    ],
+  })
+  const body = JSON.stringify(
+    combo
+      ? {
+          mode: 'offer',
+          userId: ownerId,
+          offerRef: offerSlug,
+          sourceId,
+          useOfferAccessPolicy: true,
+          anchorAt: '2026-11-01T12:00:00.000Z',
+        }
+      : {
+          mode: 'course',
+          userId: ownerId,
+          courseRef: f.slug,
+          sourceId,
+          expiresAt: expiresAt.toISOString(),
+        },
+  )
+  const path = '/members/webhooks/grant-manual'
+  const response = await f.app.handle(
+    new Request(`http://local${path}`, {
+      method: 'POST',
+      body,
+      headers: signedWebhookHeaders(path, body, deliveryId),
+    }),
+  )
+  expect(response.status).toBe(503)
+  expect((await response.json()).error.code).toBe('ENTITLEMENT_ACCESS_UNAVAILABLE')
+  const rows = await members.sql<
+    { id: string; version: number }[]
+  >`select id,version from members.entitlements where user_id = ${ownerId}`
+  expect([...rows]).toEqual([{ id: legacy.id, version: 0 }])
+  expect(
+    await members.sql`select 1 from members.independent_entitlement_grants where account_id = ${ownerId}`,
+  ).toHaveLength(0)
+  expect(
+    await members.sql`select 1 from members.processed_webhooks where delivery_id = ${deliveryId}`,
+  ).toHaveLength(0)
+  expect(f.hubCalls).toEqual([])
+})
+
+test('a proved existing native course can durably acknowledge a new delivery without replacing its original', async () => {
+  const f = httpFixture(),
+    ownerId = randomUUID(),
+    sourceId = `scholarship:${randomUUID()}`
+  await f.grantManual.execute(
+    {
+      mode: 'course',
+      userId: ownerId,
+      courseRef: f.slug,
+      sourceId,
+      expiresAt: new Date('2026-11-16T12:00:00.000Z'),
+    },
+    { kind: 'admin', actorId: randomUUID() },
+  )
+  const before =
+    await members.sql`select record_hash,record from members.independent_entitlement_grants where account_id = ${ownerId}`
+  const body = JSON.stringify({
+    mode: 'course',
+    userId: ownerId.toUpperCase(),
+    courseRef: f.slug,
+    sourceId,
+    expiresAt: '2026-11-16T12:00:00.000Z',
+  })
+  const deliveryId = `native-existing:${randomUUID()}`,
+    path = '/members/webhooks/grant-manual'
+  for (let retry = 0; retry < 2; retry++) {
+    const response = await f.app.handle(
+      new Request(`http://local${path}`, {
+        method: 'POST',
+        body,
+        headers: signedWebhookHeaders(path, body, deliveryId),
+      }),
+    )
+    expect(response.status).toBe(200)
+  }
+  expect(
+    await members.sql`select record_hash,record from members.independent_entitlement_grants where account_id = ${ownerId}`,
+  ).toEqual(before)
+  expect(
+    await members.sql`select 1 from members.processed_webhooks where delivery_id = ${deliveryId} and event_name = 'grant-manual.independent'`,
+  ).toHaveLength(1)
+  expect(f.hubCalls).toEqual([{ userId: ownerId, event: 'grant' }])
+})
+
+test('UUID case aliases preserve the same native owner and never accept another account claim', async () => {
+  const f = fixture()
+  const writer = new DrizzleIndependentEntitlementGrantWriter(
+    members.db,
+    () => new Date('2026-11-01T12:00:00.000Z'),
+  )
+  expect(
+    await writer.commit({
+      accountId: f.item.userId.toUpperCase(),
+      items: [f.item],
+      origin: f.origin,
+    }),
+  ).toBe('committed')
+  const deliveryId = `foreign-existing:${randomUUID()}`
+  let caught: unknown
+  try {
+    await writer.commit({
+      accountId: randomUUID(),
+      items: [],
+      requiredExisting: [{ id: f.item.id, version: f.item.version }],
+      origin: { kind: 'internal-command', deliveryId },
+    })
+  } catch (error) {
+    caught = error
+  }
+  expect(caught).toMatchObject({ code: 'ENTITLEMENT_ACCESS_UNAVAILABLE' })
+  expect(
+    await members.sql`select 1 from members.processed_webhooks where delivery_id = ${deliveryId}`,
+  ).toHaveLength(0)
+})
+
+test('a real Admin cut after classification makes the stale existing CAS roll back every new native sibling', async () => {
+  const f = fixture()
+  expect(await f.writer.saveMany([f.item])).toBe(true)
+  const expectedVersion = f.item.version
+  await new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(members.db, () => new Date('2026-11-05T12:00:00.000Z')),
+    new DrizzleEntitlementRepository(members.db),
+  ).execute({ id: f.item.id, action: 'revoke', actorId: f.origin.actorId })
+  const productId = randomUUID(),
+    pendingId = randomUUID()
+  const at = new Date('2026-11-06T12:00:00.000Z')
+  const pending = EntitlementAggregate.grant({
+    id: pendingId,
+    userId: f.item.userId,
+    productId,
+    productKind: 'community',
+    accessType: 'community',
+    courseRef: MURAL_GIFT_ACCESS.kids.fullRef,
+    offerId: null,
+    sourceKind: 'manual',
+    sourceId: 'new-sibling',
+    grantedAt: at,
+    expiresAt: new Date('2026-11-16T12:00:00.000Z'),
+    idempotencyKey: `native-race:${pendingId}`,
+    snapshot: {
+      offerId: '',
+      offerSlug: '',
+      productId,
+      sku: 'mural-race',
+      name: 'Mural do novo lote',
+      kind: 'community',
+      accessType: 'community',
+      courseRef: MURAL_GIFT_ACCESS.kids.fullRef,
+      fulfillment: { accessType: 'community', courseRef: MURAL_GIFT_ACCESS.kids.fullRef },
+      resolvedAt: at.toISOString(),
+    },
+  })
+  const storage = () => members.sql`select
+    (select count(*)::int from members.entitlement_access_definitions) as definitions,
+    (select count(*)::int from members.entitlement_access_intervals) as intervals`
+  const before = await storage()
+  const deliveryId = `native-cas:${randomUUID()}`
+  const outcome = await new DrizzleIndependentEntitlementGrantWriter(members.db, () => at).commit({
+    accountId: f.item.userId,
+    items: [pending],
+    requiredExisting: [{ id: f.item.id, version: expectedVersion }],
+    origin: { kind: 'internal-command', deliveryId },
+  })
+  expect(outcome).toBe('conflict')
+  expect(
+    await members.sql`select 1 from members.entitlements where id = ${pendingId}`,
+  ).toHaveLength(0)
+  expect(
+    await members.sql`select 1 from members.independent_entitlement_grants where entitlement_id = ${pendingId}`,
+  ).toHaveLength(0)
+  expect(
+    await members.sql`select 1 from members.independent_entitlement_access_heads where entitlement_id = ${pendingId}`,
+  ).toHaveLength(0)
+  expect(
+    await members.sql`select 1 from members.processed_webhooks where delivery_id = ${deliveryId}`,
+  ).toHaveLength(0)
+  expect(await storage()).toEqual(before)
+  expect((await new DrizzleEntitlementRepository(members.db).findById(f.item.id))?.status).toBe(
+    'revoked',
+  )
+})
+
+test('an empty fresh delivery cannot create a successful native marker', async () => {
+  const deliveryId = `native-empty:${randomUUID()}`
+  let caught: unknown
+  try {
+    await new DrizzleIndependentEntitlementGrantWriter(members.db).commit({
+      accountId: randomUUID(),
+      items: [],
+      origin: { kind: 'internal-command', deliveryId },
+    })
+  } catch (error) {
+    caught = error
+  }
+  expect(caught).toMatchObject({ code: 'ENTITLEMENT_ACCESS_UNAVAILABLE' })
+  expect(
+    await members.sql`select 1 from members.processed_webhooks where delivery_id = ${deliveryId}`,
+  ).toHaveLength(0)
+})
 
 test('two actual HTTP executors serialize one original and never overwrite the winning authenticated provenance', async () => {
   const f = httpFixture(),
     ownerId = randomUUID(),
     actors = [randomUUID(), randomUUID()],
-    body = JSON.stringify({ mode: 'course', userId: ownerId, courseRef: f.slug }),
+    body = JSON.stringify({ mode: 'course', userId: ownerId.toUpperCase(), courseRef: f.slug }),
     send = (actorId: string) =>
       f.app.handle(
         new Request('http://local/members/admin/entitlements', {

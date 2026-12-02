@@ -249,7 +249,7 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
           )
           if (result.deduped) return { ok: true, deduped: true }
           if (deliveryId) await deps.processed.markProcessed(deliveryId, 'grant-manual')
-          await deps.hub.notifyAccessChanged(body.userId, 'grant')
+          await deps.hub.notifyAccessChanged(body.userId.toLowerCase(), 'grant')
           return { ok: true, granted: result.granted.length }
         } catch (error) {
           if (error instanceof CourseNotFoundError) {
