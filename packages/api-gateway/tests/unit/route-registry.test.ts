@@ -5,6 +5,19 @@ import { routeConfigSchema } from '../../src/infrastructure/config/gateway-confi
 import { institutionsGatewayFromEnv } from '../../src/infrastructure/config/institutions-routes'
 import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
 
+test('dashboard parental tem rota exata JWT somente leitura', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const path = '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/dashboard'
+  expect(registry.resolve('GET', path, 'v1')?.route).toMatchObject({
+    id: 'members-guardian-dashboard',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+  })
+  expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
+})
+
 const r = (o: { id: string; methods: string[]; pathPattern: string }) =>
   routeConfigSchema.parse({ ...o, service: 'p' })
 

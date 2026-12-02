@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Transporte parental de relatório e dashboard (02/12/2026)
+
+parent-report-source compartilha sessão do documento, cancelamento, prazo e
+falhas entre parent-course-progress e parent-dashboard. lib/parent-report-source
+também classifica no SSR readonly: ausência conhecida/pending/unavailable não
+viram relatório vazio. DashboardReader só envia cookies pelo Gateway readonly;
+Members/Auth atestam a sessão/permissão real. Sem ator do chamador/cacheglobal.
+CoreSchemas conferem alvo/privacidade/estados/recortes. Shims Kids usam [id]
+existente, factories params.id (HTTP Members continua :profileId), evitando o
+conflito Next detectado no CI. BFFSSR+curso12/89. UI/048003 continuam pendentes.
+
 ## Diretório parental preparado (02/12/2026)
 
 Factory routes/parent-learner-directory e leitor SSR server/parent-learner-directory

@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## Dashboard local público composto (02/12/2026)
+
+GetGuardianDashboardService e GET parents/children/:profileId/dashboard usam
+Auth read_progress atual, mesmo snapshot do reader e prazo até projeção final.
+ParentDashboardSchema omite origem/conta/SID/ator/prova; gamif ausente permanece
+not_recorded, com currículo e recortes explícitos. Lookahead2001/501 entrega
+2000/500 e informa limited; passedBefore recebe a fatia anterior. Wrappers
+legados preservam saída, tópicos desempateIDs estável. SQL conjunto17/57,
+HTTP7/61, BFFSSR12/89, revisão final limpa. Fonte pública local não concede
+licença nem substitui cobertura/ranking/jogos. UI/corte/048003/P1-02 pendentes.
+
 ## Fatos locais do dashboard por guarda preparados (02/12/2026, sem DI/HTTP)
 
 DrizzleGuardianDashboardReader usa withGuardianLearningRead e só executores do

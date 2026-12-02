@@ -1,6 +1,45 @@
-# Progresso de curso por guarda — canal preparado
+# Acompanhamento parental por guarda — fontes e transporte
 
-## Fatos locais do dashboard preparados, sem DI/HTTP
+## Dashboard local composto
+
+`GET /members/parents/children/:profileId/dashboard` compõe
+GetGuardianDashboardService e o reader local. Auth atesta read_progress a cada
+consulta, com a janela original até a projeção final. ParentDashboardSchema
+transporta só os fatos mínimos: jornada, contadores, semana, habilidades e
+tópicos. O agregado ausente vira not_recorded, sem XP fictício. Origem, conta,
+ator, SID e prova ficam fora. CreatorJourneyViewSchema valida a projeção
+curricular completa, reutiliza a rubrica e preserva o título do catálogo.
+
+Gateway, BFF Kids e leitor SSR readonly estão ligados. O BFF exige o documento;
+o SSR envia os cookies da request pelo Gateway readonly, e Members/Auth
+revalidam a identidade/permissão real. Nenhum ator vem do chamador. Alvo,
+estado e resposta são conferidos, sem cache global ou reserva financeira.
+Curso e dashboard compartilham transporte/classificação das falhas. O fato
+local não concede licença de conteúdo, ferramenta ou acesso à comunidade.
+
+Limites2000/500 são explícitos em limits.skills/limits.topics. O lookahead
+consulta uma linha a mais, entrega o recorte anterior e conserva passedBefore
+sobre as verificações já fatiadas. Tópicos têm desempate estável por IDs.
+O teste real2000→2001 confirmou flags distintas sem remover registros.
+
+SQL conjunto17/57 (inclui projeção pública real de B sem compra e revogação);
+BFF/SSR/curso12/89; servidor composto7/61; Gateway65/844; Core23/104;
+regressão SQL legada2/22. Revisões independentes dos fatos, limites e transporte
+sem residual. Esses números são testes/asserções, não aceite da unidade inteira.
+
+O CI global25cf8aff2 detectou conflito Next entre [id] e [profileId] na mesma
+rota. Corrigidos os dois shims novos para [id] existente; factories e contextos
+acompanham o nome, sem mudar a URL ou os parâmetros HTTP do Members. Preflight
+rápido percorre as rotas reais: RED1fail com o conflito, GREEN1/1 após a correção.
+Tipos46799775141/quatro grupos e SQL46799775027/sete serviços do25cf passaram;
+o novo SHA exige novamente CI/E2E. Não confundir essa conferência estática com
+build ou inicialização Next aprovada.
+
+Páginas, menu e seleção ainda não consomem o diretório/relatório novos.048003
+continua aberta. Ferramentas/cobertura, ranking e jogos dependem de suas fontes
+qualificadas; ausência desse módulo no DTO local não é ausência de atividade.
+
+## Leitura dos fatos locais
 
 GuardianDashboardReader e DrizzleGuardianDashboardReader compõem jornada,
 gamificação, contadores de cursos/entregas, semana, tópicos e habilidades no
@@ -18,12 +57,11 @@ Entrega infantil continua contada se a audiência atual do curso mudar. Agregado
 infantil de gamificação ausente permanece null, sem cópia do adulto ou XP zero
 fabricado. Não há HTTP dentro do snapshot nem dependência do login do criador.
 
-O novo leitor ainda não é endpoint ou DTO público: o registro de gamificação
-contém proveniência interna e precisa de projeção mínima antes do transporte.
-Ferramentas/cobertura, ranking e jogos dependem das respectivas fontes
-qualificadas. Permanecem os limites existentes de2000 fatos por consulta de
-habilidades e500 linhas de tópicos; o transporte final deve explicitar o recorte,
-sem apresentar uma leitura limitada como total integral do período.
+O registro bruto de gamificação contém proveniência interna e não sai pelo
+transporte. O serviço aplica a projeção mínima descrita acima. A apresentação
+deve usar as flags de recorte, sem apresentar uma leitura limitada como total
+integral do período. O source reader permanece independente dos módulos
+externos de ferramentas/cobertura, ranking e jogos.
 
 A revisão independente encontrou assimetria nos contadores: conclusão de aula
 ou módulo arquivado entrava no numerador, mas não no denominador. Agora ambos
@@ -84,18 +122,17 @@ antes do caso de uso, pois a normalização HTTP removia o campo desconhecido.
 Revisão independente somente leitura sem achados. Tipos e SQL completos do
 novo SHA permanecem obrigatórios no GitHub.
 
-**Ainda não é o dashboard parental completo nem fecha048003.** A ficha, início,
-menu e contadores antigos continuam pendentes. O retrato novo deve compor os
-leitores abaixo na mesma transação autorizada, sem chamar repositório global
-ou conceder a B a identidade de A:
+**Ainda não é o percurso parental completo nem fecha048003.** A ficha, início,
+menu e seleção continuam pendentes. As fontes locais já compartilham o snapshot;
+as externas conservam sua autoridade própria:
 
 | Parte | Reuso e limite |
 |---|---|
-| Jornada | Extrair o corpo de readSnapshot de kids-journey.repository para função que aceite tx; compartilhar projectKidsJourney/getManyStates, sem reconcile/freeze/seed. |
+| Jornada | readKidsJourneySnapshot aceita tx e reutiliza projectKidsJourney/getManyStates, sem reconcile/freeze/seed. |
 | Maestrias e concessões | readMasteryJourneyFacts/listCreatorCourseGrants aceitam tx e conferem a proveniência contra creatorAccountSnapshotId. |
-| Gamificação | Usar audiência persistida kids; conferir accountId dos agregados contra origem histórica. Registro ausente não vira XP/nível fictícios. |
-| Habilidades | Extrair skillFacts/skillFactsFrom/weeklyTopics para leitores no tx; qualificar as aulas antes de contar e compartilhar a projeção pura. |
-| Entregas | Qualificar binding/proveniência por aula antes da agregação; o contador antigo classifica pela audiência atual do curso e não serve de fonte histórica. |
+| Gamificação | Audiência persistida kids e conferência da origem histórica. Registro ausente permanece explícito. |
+| Habilidades | Consultas compartilhadas no tx e projeção existente, com binding antes do limite e flags de recorte. |
+| Entregas | Agregação usa binding/proveniência por aula; o contador antigo baseado em audiência atual não é usado como fonte histórica. |
 | Ferramentas | GuardianCoverageService, conservando not_authorized/not_covered/unavailable. Falha não vira owned=false. |
 | Jogos publicados | O HubGateway antigo só recebe UUID/data, sem namespace do sujeito; não assumir essa qualificação no novo retrato nem fazer HTTP dentro do snapshot SQL. |
 

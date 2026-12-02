@@ -16,6 +16,7 @@ export interface GuardianDashboardFacts {
   submissionsCount: number
   learningTopics: LearningTopicSummary[]
   skills: ChildSkillsView
+  limits: { skills: boolean; topics: boolean }
   week: {
     xpEarned: number
     lessonsCompleted: number

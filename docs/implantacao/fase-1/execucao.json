@@ -168,6 +168,20 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "guardian_local_dashboard_public_projection_and_read_transport",
+          "guide": "docs/implantacao/fase-1/progresso-parental.md",
+          "codeStatus": "implemented_pending_new_sha_remote_qualification",
+          "sql": "17pass/0fail/57asserts",
+          "core": "23pass/0fail/104asserts",
+          "bffAndSsrAndCourseRegression": "12pass/0fail/89asserts",
+          "composedHttp": "7pass/0fail/61asserts",
+          "gateway": "65pass/0fail/844asserts",
+          "readLimits": "2000/500 retained; 2001/501 lookahead; public limits flags; real SQL2000-to-2001 proof",
+          "nextBootCorrection": "25cf global Kids E2E failed conflicting[id]/[profileId]; both new shims moved to existing[id], factories/context consistent; fast tree preflight RED1fail/GREEN1pass1assert; next E2E required",
+          "review": "independent Core/limits/authority/transport reviews clean; final slug/context delta clean",
+          "scope": "Real DI and GET of local minimal facts; no financial/source/session payload; not_recorded is explicit; SSR only readonly request cookies and Members/Auth real authority. UI/menu/directory cutover and048003 remain pending; no activation, backfill or staging removal/cleanup."
+        },
+        {
           "kind": "parent_guardian_directory_source_and_transport",
           "codeCommit": "ecc5e6b3a",
           "guide": "docs/implantacao/fase-1/diretorio-parental.md",
@@ -1781,26 +1795,29 @@
     }
   ],
   "verificationAtHead": {
-    "sha": "cf4866aebc0da1b0297d4ec487da6142ba78ee38",
+    "sha": "25cf8aff2",
     "sql": {
-      "runId": 46790612230,
+      "runId": 46799775027,
       "result": "success",
       "services": 7
     },
     "types": {
-      "runId": 46790612197,
+      "runId": 46799775141,
       "result": "success_all_four_lanes"
     },
-    "interfaces": { "runId": 46790612301, "result": "success" },
+    "interfaces": {
+      "runId": 46796252039,
+      "result": "success_at_ecc5e6b3a; later_local_dashboard_deltas_require_new_run"
+    },
     "authImage": {
-      "runId": 46789360086,
-      "result": "success_at_6df6fe602; migration_and_image_sources_unchanged_in_cf4866aeb"
+      "runId": 46796252136,
+      "result": "success_at_ecc5e6b3a; Auth_migration_and_image_sources_unchanged_in_25cf8aff2"
     },
     "globalCi": {
-      "runId": 46790612440,
-      "result": "main_job_failed_formatting_three_immutable_archived_jsons; other_jobs_in_progress_at_recording; fixed_by_9946a4b2d_pending_new_global_ci"
+      "runId": 46799775544,
+      "result": "Kids_boot_failed_conflicting_dynamic_slug_names; static_preflight_fix_in_next_source_batch; other_jobs_not_waived"
     },
-    "qualification": "Qualifica tipos, SQL e interfaces das correções A7 no SHA indicado, sem qualificar o novo diretório parental posterior. CI global ainda obrigatório após9946a4b2d. Push não comprova rollout, corte A1+A2, remoção A→B ou homologação da fase1."
+    "qualification": "Qualifica tipos e SQL do diretório/canal de curso e fatos locais no SHA indicado. Não qualifica a projeção pública posterior, novos limites, SSR/BFF ou a correção do boot Next. Novo CI integral obrigatório. Push não comprova rollout, corte A1+A2, remoção A→B ou homologação da fase1."
   },
   "updatedAt": "2026-12-02T01:40:09Z"
 }

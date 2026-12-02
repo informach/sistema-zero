@@ -19,7 +19,7 @@ import type { Database } from './db'
 import { readGamificationProfile } from './gamification-profile-read'
 import { withGuardianLearningRead } from './guardian-learning-read'
 import { readKidsJourneySnapshot } from './kids-journey.repository'
-import { readSkillFacts, readWeeklyTopics } from './learning-report-facts'
+import { readSkillFactsReport, readWeeklyTopicsReport } from './learning-report-facts'
 import { readLearningReportSubjects } from './learning-report-subjects'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import { publishedLessonPredicate } from './published-lesson-predicate'
@@ -88,8 +88,8 @@ export class DrizzleGuardianDashboardReader implements GuardianDashboardReader {
               )
               .groupBy(lessons.courseId)
           : [],
-        readWeeklyTopics(tx, owner.accountId, owner.userId, 'kids', weekFrom, now, qualified),
-        readSkillFacts(tx, owner.accountId, owner.userId, 'kids', since, now, qualified),
+        readWeeklyTopicsReport(tx, owner.accountId, owner.userId, 'kids', weekFrom, now, qualified),
+        readSkillFactsReport(tx, owner.accountId, owner.userId, 'kids', since, now, qualified),
         tx.execute<{
           xpEarned: string
           lessonsCompleted: string
@@ -145,8 +145,9 @@ export class DrizzleGuardianDashboardReader implements GuardianDashboardReader {
         coursesInProgress,
         coursesCompleted,
         submissionsCount: nonnegativeCount(row.submissionsCount),
-        learningTopics: topics,
-        skills: childSkillsView(skills, { weekFrom, monthFrom }),
+        learningTopics: topics.topics,
+        skills: childSkillsView(skills.facts, { weekFrom, monthFrom }),
+        limits: { skills: skills.limited, topics: topics.limited },
         week: {
           xpEarned: nonnegativeCount(row.xpEarned),
           lessonsCompleted: nonnegativeCount(row.lessonsCompleted),

@@ -19,7 +19,7 @@ export type LearningReportExecutor = Pick<Database, 'select' | 'execute'>
 /** Teto já existente: preserva as linhas mais recentes do Mapa. */
 const SKILL_FACTS_LIMIT = 2000
 
-export async function readSkillFacts(
+export async function readSkillFactsReport(
   db: LearningReportExecutor,
   accountId: string,
   userId: string,
@@ -27,7 +27,7 @@ export async function readSkillFacts(
   since: Date,
   until: Date,
   qualifiedLessonIds?: readonly string[],
-): Promise<SkillFacts> {
+): Promise<{ facts: SkillFacts; limited: boolean }> {
   const qualified =
     qualifiedLessonIds === undefined ? undefined : inArray(lessons.id, [...qualifiedLessonIds])
   const published = and(
@@ -57,7 +57,7 @@ export async function readSkillFacts(
       )
       // As mais novas ficam quando passa do teto (a semana nunca some).
       .orderBy(desc(lessonSectionProgress.completedAt))
-      .limit(SKILL_FACTS_LIMIT),
+      .limit(SKILL_FACTS_LIMIT + 1),
     // Só o resultado de cada objetivo sai do banco (o projeto guardado na evidência fica lá).
     db
       .select({
@@ -81,9 +81,33 @@ export async function readSkillFacts(
         ),
       )
       .orderBy(desc(lessonEvidence.createdAt))
-      .limit(SKILL_FACTS_LIMIT),
+      .limit(SKILL_FACTS_LIMIT + 1),
   ])
-  return readSkillFactsFrom(db, { userId, accountId }, completions, verifications, since)
+  return {
+    facts: await readSkillFactsFrom(
+      db,
+      { userId, accountId },
+      completions.slice(0, SKILL_FACTS_LIMIT),
+      verifications.slice(0, SKILL_FACTS_LIMIT),
+      since,
+    ),
+    limited: completions.length > SKILL_FACTS_LIMIT || verifications.length > SKILL_FACTS_LIMIT,
+  }
+}
+
+/** Existing callers retain their facts-only contract. Native reports also expose the read boundary. */
+export async function readSkillFacts(
+  db: LearningReportExecutor,
+  accountId: string,
+  userId: string,
+  audience: CourseAudience,
+  since: Date,
+  until: Date,
+  qualifiedLessonIds?: readonly string[],
+): Promise<SkillFacts> {
+  return (
+    await readSkillFactsReport(db, accountId, userId, audience, since, until, qualifiedLessonIds)
+  ).facts
 }
 
 /**
@@ -246,7 +270,7 @@ async function readSkillFactsFrom(
     passedBefore,
   }
 }
-export async function readWeeklyTopics(
+export async function readWeeklyTopicsReport(
   db: LearningReportExecutor,
   accountId: string,
   userId: string,
@@ -285,10 +309,10 @@ export async function readWeeklyTopics(
         qualifiedLessonIds === undefined ? undefined : inArray(lessons.id, [...qualifiedLessonIds]),
       ),
     )
-    .orderBy(asc(lessons.sortOrder))
-    .limit(500)
+    .orderBy(asc(lessons.sortOrder), asc(lessons.id), asc(lessonBlockProgress.blockId))
+    .limit(501)
   const topics = new Map<string, { lessonId: string; lessonTitle: string; topics: string[] }>()
-  for (const row of rows) {
+  for (const row of rows.slice(0, 500)) {
     const lesson = topics.get(row.lessonId) ?? {
       lessonId: row.lessonId,
       lessonTitle: row.lessonTitle,
@@ -300,5 +324,19 @@ export async function readWeeklyTopics(
     }
     topics.set(row.lessonId, lesson)
   }
-  return [...topics.values()]
+  return { topics: [...topics.values()], limited: rows.length > 500 }
+}
+
+export async function readWeeklyTopics(
+  db: LearningReportExecutor,
+  accountId: string,
+  userId: string,
+  audience: CourseAudience,
+  since: Date,
+  until: Date,
+  qualifiedLessonIds?: readonly string[],
+) {
+  return (
+    await readWeeklyTopicsReport(db, accountId, userId, audience, since, until, qualifiedLessonIds)
+  ).topics
 }

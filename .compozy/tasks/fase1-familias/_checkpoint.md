@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — projeção pública do dashboard e SSR/BFF compostos, UI ainda pendente.**
+ParentDashboardSchema +CreatorJourneyViewSchema, GetGuardianDashboardService,
+rota Members/DI/Gateway e transporte Kids com estados/recortes explícitos.
+Source bruto não sai; B sem compra e revogação real na provaSQL. SQL17/57,
+BFFSSR12/89, HTTP7/61, Gateway65/844, Core23/104, review final limpo.
+25cf: tipos4grupos/SQL7 aprovados. CI global Kids falhou por shims novos em
+[profileId] coexistindo com[id]. Uniformizado[id], factories/contexts ajustados;
+preflight de árvore RED1fail→GREEN1/1. Novo CI/E2E necessário. Detalhes em
+progresso-parental.md. Páginas/menu/seleção/048003/A7/A8/A1+A2/P1-02 abertos;
+V2 permanece desligado e roteiro remoto ainda não executado.
+
 **02/12 — leitor de fatos locais do dashboard preparado, sem DI/HTTP ainda.**
 Mesmo tx autorizado para jornada/gamificação/cursos/entregas/semana/tópicos/
 habilidades. Qualificação pelo binding histórico antes de filtrar/contar; UUID

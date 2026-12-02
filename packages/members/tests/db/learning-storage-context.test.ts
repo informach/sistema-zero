@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
 import {
@@ -21,6 +22,7 @@ import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/s
 import { and, eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
 import { GetGuardianCourseProgressService } from '../../src/application/guardians/get-guardian-course-progress.service'
+import { GetGuardianDashboardService } from '../../src/application/guardians/get-guardian-dashboard.service'
 import { LearnerActivityService } from '../../src/application/learning/learner-activity.service'
 import { LearnerLessonStateService } from '../../src/application/learning/learner-lesson-state.service'
 import { LearnerLessonViewService } from '../../src/application/learning/learner-lesson-view.service'
@@ -5658,6 +5660,68 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toMatchObject([{ creatorAccountSnapshotId: c.creator, deletedAt: null }])
   })
 
+  test('dashboard público reautoriza B sem compra e publica só projeção mínima, sem dados de origem ou prova', async () => {
+    const c = child(),
+      fixture = await platformActionFixture(),
+      selection = guardianSelection(c)
+    await preferences().setPalette(c.scope, 'green')
+    await seedGuardianDashboardJourney(c)
+    await nativeSections().checkAction(c.scope, fixture.lesson, fixture.command)
+    await nativeLessonState().complete(c.scope, fixture.lesson)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    let allowed = true,
+      calls = 0
+    const service = new GetGuardianDashboardService({
+      authority: {
+        async authorize(request) {
+          calls++
+          expect(request).toEqual({
+            actor: selection.actor,
+            profileId: c.profileId,
+            permission: 'read_progress',
+          })
+          return {
+            ...request,
+            allowed,
+            authorizationVersion: allowed ? 3 : null,
+            validUntil: selection.validUntil,
+          }
+        },
+      },
+      reader: new DrizzleGuardianDashboardReader(current().db, clock),
+      clock,
+    })
+    const view = await service.execute(selection.actor, c.profileId)
+    expect(ParentDashboardSchema.safeParse(JSON.parse(JSON.stringify(view))).success).toBe(true)
+    expect(view).toMatchObject({
+      profileId: c.profileId,
+      gamification: { state: 'not_recorded' },
+      counts: { coursesCompleted: 1 },
+      limits: { skills: false, topics: false },
+    })
+    const serialized = JSON.stringify(view)
+    for (const forbidden of [
+      'accountId',
+      'creatorAccountSnapshotId',
+      'actor',
+      'sessionId',
+      'authorizationVersion',
+      'validUntil',
+    ])
+      expect(serialized.includes(`"${forbidden}"`)).toBe(false)
+    expect(serialized.includes(c.creator)).toBe(false)
+    const [purchases] = await current()
+      .sql`select count(*)::int as count from members.entitlements where user_id=${selection.actor.userId}::uuid`
+    expect(purchases?.count).toBe(0)
+    allowed = false
+    expect(await rejected(() => service.execute(selection.actor, c.profileId))).toBeInstanceOf(
+      ContentNotFoundError,
+    )
+    expect(calls).toBe(2)
+  })
+
   test('dashboard por guarda mantém agregado infantil ausente sem copiar adulto nem criar XP zero', async () => {
     const c = child(true)
     await preferences().setPalette(c.scope, 'green')
@@ -5834,6 +5898,46 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       completed: 0,
       inProgress: 0,
     })
+  })
+
+  test('dashboard por guarda identifica recorte de habilidades sem transformar teto em total integral', async () => {
+    const c = child(),
+      fixture = await platformActionFixture()
+    await preferences().setPalette(c.scope, 'green')
+    await seedGuardianDashboardJourney(c)
+    await nativeSections().checkAction(c.scope, fixture.lesson, fixture.command)
+    const rows = Array.from({ length: 2000 }, (_, index): typeof lessonEvidence.$inferInsert => ({
+      id: randomUUID(),
+      userId: c.profileId,
+      accountId: c.creator,
+      lessonId: fixture.lessonId,
+      sectionId: fixture.sectionId,
+      kind: 'section_project',
+      revision: 'f'.repeat(32),
+      payload: { results: [{ checkId: 'synthetic-goal', passed: true }] },
+      createdAt: new Date(base - 2001 + index),
+    }))
+    await current().db.insert(lessonEvidence).values(rows)
+    const reader = new DrizzleGuardianDashboardReader(current().db, () => new Date(base + 500)),
+      selection = guardianSelection(c)
+    expect((await reader.read(selection)).limits).toEqual({ skills: false, topics: false })
+    await current()
+      .db.insert(lessonEvidence)
+      .values({
+        id: randomUUID(),
+        userId: c.profileId,
+        accountId: c.creator,
+        lessonId: fixture.lessonId,
+        sectionId: fixture.sectionId,
+        kind: 'section_project',
+        revision: 'f'.repeat(32),
+        payload: { results: [{ checkId: 'synthetic-goal', passed: true }] },
+        createdAt: clock(),
+      })
+    expect((await reader.read(selection)).limits).toEqual({ skills: true, topics: false })
+    const [stored] = await current()
+      .sql`select count(*)::int as count from members.lesson_evidence where user_id=${c.profileId}::uuid and kind='section_project'`
+    expect(stored?.count).toBe(2001)
   })
 
   test('dashboard por guarda mantém prazo original durante a leitura conjunta e não publica snapshot tardio', async () => {

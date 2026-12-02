@@ -187,6 +187,9 @@ describe('áreas separadas no servidor', () => {
     const progress = '/members/parents/children/andre/courses/curso/progress'
     expect(kidsMayAccess(parent, progress, 'GET', 'pai')).toBe(true)
     expect(kidsMayAccess(student, progress, 'GET', 'andre')).toBe(false)
+    const dashboard = '/members/parents/children/andre/dashboard'
+    expect(kidsMayAccess(parent, dashboard, 'GET', 'pai')).toBe(true)
+    expect(kidsMayAccess(student, dashboard, 'GET', 'andre')).toBe(false)
     expect(kidsMayAccess(parent, '/payments/my', 'GET', 'pai')).toBe(true)
     // Chaves dos pais por criança (Famílias e Escolas, lote 2): só o responsável.
     const controls = '/members/parents/children/andre/controls'

@@ -82,6 +82,7 @@ import { GetStudioCarryoverService } from './application/get-studio-carryover/ge
 import { GrantEntitlementService } from './application/grant-entitlement/grant-entitlement.service'
 import { GrantManualEntitlementService } from './application/grant-manual-entitlement/grant-manual-entitlement.service'
 import { GetGuardianCourseProgressService } from './application/guardians/get-guardian-course-progress.service'
+import { GetGuardianDashboardService } from './application/guardians/get-guardian-dashboard.service'
 import { HelpService } from './application/help/help.service'
 import { IssueCertificateService } from './application/issue-certificate/issue-certificate.service'
 import { KidsJourneyConfigurationService } from './application/kids-journey/kids-journey-configuration.service'
@@ -226,6 +227,7 @@ import { DrizzleFamilyProfileSourcesReader } from './infrastructure/persistence/
 import { DrizzleGalleryCopyRepository } from './infrastructure/persistence/drizzle/gallery-copy.repository'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleGuardianCourseProgressReader } from './infrastructure/persistence/drizzle/guardian-course-progress.reader'
+import { DrizzleGuardianDashboardReader } from './infrastructure/persistence/drizzle/guardian-dashboard.reader'
 import {
   DrizzleHelpCollectionRepository,
   DrizzleHelpTutorialRepository,
@@ -984,6 +986,11 @@ export async function createApplication(env: Env): Promise<Application> {
     reader: new DrizzleGuardianCourseProgressReader(db, clock),
     clock,
   })
+  const guardianDashboard = new GetGuardianDashboardService({
+    authority: guardianAuthority,
+    reader: new DrizzleGuardianDashboardReader(db, clock),
+    clock,
+  })
   // Chaves dos pais por criança (frente Famílias e Escolas, lote 2).
   const parentControls = new ParentControlsService(
     new DrizzleParentControlsRepository(db, clock),
@@ -1453,7 +1460,11 @@ export async function createApplication(env: Env): Promise<Application> {
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),
     familyProfileSources: { service: familyProfileSources, internalToken: env.INTERNAL_API_TOKEN },
-    guardianProgress: { service: guardianProgress, internalToken: env.INTERNAL_API_TOKEN },
+    guardianProgress: {
+      service: guardianProgress,
+      dashboard: guardianDashboard,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN

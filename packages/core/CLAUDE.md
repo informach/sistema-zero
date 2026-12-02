@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/core
 
+## Projeção do acompanhamento parental (02/12/2026)
+
+family-identity/parent-dashboard é DTO mínimo de read_progress: jornada,
+gamificação recorded/not_recorded, contadores/semana/skills/tópicos e limits.
+Sem origem/ator/SID/prova ou direitos comerciais. CreatorJourneyViewSchema
+valida o currículo projetado, reutiliza Rubric e preserva títulos do catálogo
+sem trim/max adicional. Core23/104; SQL real do serviço valida o DTO público.
+As flags de recorte precisam aparecer na UI; não converter not_recorded em XP0.
+
 ## Diretório parental explícito (02/12/2026)
 
 Subpath family-identity/parent-directory discrimina legacy_profile (DTO privado

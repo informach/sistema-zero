@@ -23,6 +23,7 @@
     "./routes/parent-profile-details": "./src/routes/parent-profile-details.ts",
     "./routes/parent-learner-directory": "./src/routes/parent-learner-directory.ts",
     "./routes/parent-course-progress": "./src/routes/parent-course-progress.ts",
+    "./routes/parent-dashboard": "./src/routes/parent-dashboard.ts",
     "./lib/parent-learner-directory": "./src/lib/parent-learner-directory.ts",
     "./server/parent-learner-directory": "./src/server/parent-learner-directory.ts",
     "./routes/live": "./src/routes/live.ts",

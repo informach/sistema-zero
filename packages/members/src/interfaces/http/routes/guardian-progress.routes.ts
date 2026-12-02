@@ -2,6 +2,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { GetGuardianCourseProgressService } from '../../../application/guardians/get-guardian-course-progress.service'
+import type { GetGuardianDashboardService } from '../../../application/guardians/get-guardian-dashboard.service'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { assertInternalCaller } from '../auth'
 import { resolveParentActor } from '../parent-actor'
@@ -9,6 +10,7 @@ import { resolveParentActor } from '../parent-actor'
 /** Reporting is independent of purchase, creator login and the child's Study session. */
 export function guardianProgressRoutes(deps: {
   service: Pick<GetGuardianCourseProgressService, 'execute'> | undefined
+  dashboard?: Pick<GetGuardianDashboardService, 'execute'>
   internalToken: string | undefined
 }) {
   return new Elysia()
@@ -20,6 +22,20 @@ export function guardianProgressRoutes(deps: {
         throw new UnauthorizedError('Origem interna não configurada.')
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
     })
+    .get(
+      '/members/parents/children/:profileId/dashboard',
+      ({ headers, params, request }) => {
+        const actor = resolveParentActor(headers)
+        if (new URL(request.url).searchParams.size > 0)
+          throw new ValidationError('A consulta de progresso não aceita filtros adicionais.')
+        if (!deps.dashboard) throw new ParentAuthorityUnavailableError()
+        return deps.dashboard.execute(actor, params.profileId)
+      },
+      {
+        params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+        query: t.Object({}, { additionalProperties: false }),
+      },
+    )
     .get(
       '/members/parents/children/:profileId/courses/:courseId/progress',
       ({ headers, params, request }) => {

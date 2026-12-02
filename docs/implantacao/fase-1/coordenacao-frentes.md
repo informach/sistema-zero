@@ -1,5 +1,16 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — dashboard local público composto; correção do boot Next em validação.**
+Members/Gateway/BFF/SSR agora projetam fatos mínimos de read_progress, com
+not_recorded/recortes explícitos e sem origem/ator/SID/prova. SQL17/57,
+transporte12/89, HTTP7/61, Gateway65/844, Core23/104; revisão final limpa.
+Guia [acompanhamento](progresso-parental.md). Páginas e048003 continuam pendentes.
+25cf8aff2 passou tipos46799775141/quatro grupos e SQL46799775027/sete serviços;
+CI global Kids recusou o boot por [id] vs[profileId] dos novos shims. Corrigido
+para[id], com contexts/factories consistentes. Preflight rápido RED1fail→GREEN1/1.
+Não é aceite de Next/E2E: novo SHA precisa do CI inteiro. Nenhuma implantação,
+remoção A→B, limpeza remota ou ativaçãoV2 foi presumida.
+
 **02/12 — fatos locais do dashboard preparados e contagem corrigida.**
 Jornada/gamificação/cursos/entregas/semana/tópicos/habilidades compartilham
 snapshot por guarda; fatos adultos e infantis não se misturam pelo UUID ou pela

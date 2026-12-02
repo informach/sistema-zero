@@ -377,6 +377,101 @@ export interface CreatorJourneyView {
   stages: readonly CreatorStageView[]
   masteries: readonly CreatorMasteryView[]
 }
+
+const CourseViewSchema = z
+  .strictObject({
+    courseId: IdentityUuidSchema,
+    state: z.enum(['locked', 'available', 'completed', 'unavailable']),
+    title: z.string().optional(),
+  })
+  .readonly()
+const WorkshopViewSchema = z
+  .strictObject({
+    id: Id,
+    title: Title,
+    courseIds: CourseIds,
+    courses: z.array(CourseViewSchema).readonly(),
+    completed: z.boolean(),
+    available: z.boolean(),
+  })
+  .readonly()
+const StageViewSchema = z
+  .strictObject({
+    level: z.enum(CREATOR_POST_LEVELS),
+    title: Title,
+    genre: Title.optional(),
+    goal: z.string().trim().min(1).max(500).optional(),
+    available: z.boolean(),
+    completed: z.boolean(),
+    earned: z.boolean(),
+    pairCompleted: z.boolean(),
+    base2d: CourseViewSchema,
+    base3d: CourseViewSchema,
+    mission: CourseViewSchema,
+    powers: z
+      .array(
+        z
+          .strictObject({
+            mechanicId: Id,
+            title: Title,
+            courseIds: CourseIds,
+            courses: z.array(CourseViewSchema).readonly(),
+            completed: z.boolean(),
+            available: z.boolean(),
+          })
+          .readonly(),
+      )
+      .readonly(),
+    minimumPowers: z.number().int().nonnegative(),
+    powersCompleted: z.number().int().nonnegative(),
+    extras: z.array(CourseViewSchema.unwrap().extend({ title: Title }).readonly()).readonly(),
+  })
+  .readonly()
+const MasteryLevelViewSchema = z
+  .strictObject({
+    level: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+    title: Title,
+    available: z.boolean(),
+    completed: z.boolean(),
+    earned: z.boolean(),
+    nucleusCourseIds: CourseIds,
+    nucleusCourses: z.array(CourseViewSchema).readonly(),
+    nucleusCompleted: z.boolean(),
+    workshops: z.array(WorkshopViewSchema).readonly(),
+    workshopsCompleted: z.number().int().nonnegative(),
+    project: CourseViewSchema.nullable(),
+    rubric: Rubric,
+    approvedCriteriaIds: z.array(Id).readonly(),
+    approvedSubmissionId: IdentityUuidSchema.nullable(),
+    approval: z.enum(['pending', 'changes-requested', 'approved']),
+  })
+  .readonly()
+
+/** Strict transport contract for the projected view; never a policy, authority or tool license. */
+export const CreatorJourneyViewSchema = z
+  .strictObject({
+    level: z.enum(JOURNEY_LEVEL_SLUGS),
+    nextLevel: z.enum(JOURNEY_LEVEL_SLUGS).nullable(),
+    paused: z.boolean(),
+    capabilities: z.array(z.enum(CREATOR_CAPABILITIES)).readonly(),
+    retainedCourseIds: z.array(IdentityUuidSchema).readonly(),
+    stages: z.array(StageViewSchema).length(7).readonly(),
+    masteries: z
+      .array(
+        z
+          .strictObject({
+            id: z.enum(CREATOR_MASTERY_IDS),
+            title: Title,
+            opensAfterPair: z.enum(CREATOR_POST_LEVELS),
+            available: z.boolean(),
+            levels: z.array(MasteryLevelViewSchema).length(3).readonly(),
+          })
+          .readonly(),
+      )
+      .length(6)
+      .readonly(),
+  })
+  .readonly()
 export interface CreatorJourneyProjectionInput {
   curriculum: CreatorJourneyCurriculum
   completedCourseIds: readonly string[]

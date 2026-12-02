@@ -29,7 +29,7 @@ const report = ParentCourseProgressSchema.parse({
   lessons: [{ id: lessonId, title: 'Aula', completed: true }],
 })
 const context = (profile = profileId, course = courseId) => ({
-  params: Promise.resolve({ profileId: profile, courseId: course }),
+  params: Promise.resolve({ id: profile, courseId: course }),
 })
 const request = (tail = '', sid = sessionId, signal?: AbortSignal) =>
   new Request(
