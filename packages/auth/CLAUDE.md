@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Prova de aceite da P1-02 (A8, 02/12/2026, aceite pendente)
+
+tests/proposta/p1-02.test.ts: Auth montado NO teste (support/p102-stack.ts espelha só o necessário
+do composition-root, sem alterá-lo) com Drizzle real e rotas de produção; Members e Hub reais em
+processos (tests/support/serve-*-for-p102.ts de cada pacote), três bancos descartáveis com as
+migrations oficiais. O Auth escuta antes de compor (handler trocável, 503 até ficar pronto) porque
+Members/Hub precisam da URL dele no boot. Relógio real em todos. P102_TEST_DATABASE_URL local
+(/fase1_auth ou /marketing_review_tests) e P102_TEST_REQUIRED=1 no CI. Local1/18, controles
+negativos reprovam. Mudar contrato de guardian-authorization, access-identity, admissão, remoção V2
+ou consentimentos exige rodar este probe. Guia familia-responsaveis.md.
+
 ## Consentimento pelo suporte: só recusa ou retira (A8, 02/12/2026, aceite pendente)
 
 Impersonação em escrita, sem Kids/perfil/desktop/SID parental: review (canAllow false,

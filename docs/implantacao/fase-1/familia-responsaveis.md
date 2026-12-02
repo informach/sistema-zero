@@ -83,3 +83,32 @@ O rascunho local da biblioteca foi retirado do caminho de integração de P1-02 
   preflight somente leitura do journal Members ([gate](reconciliacao-journal-members.md)).
 - Provas locais: Gateway config 3/150, member-shell 8/62, Kids consentimentos+editor 11/43,
   preflight 5/14 e banco local descartável. Tipos globais e navegador continuam no GitHub.
+
+## Prova de aceite da A8 (02/12/2026, aceite da coordenação pendente)
+
+`packages/auth/tests/proposta/p1-02.test.ts` exporta `ProbeP102`/`assertP102` com conector real:
+Auth composto no processo do teste (repositórios Drizzle e as rotas de produção
+guardian-authorization, access-identity, propósito da remoção e consentimentos), Members e Hub
+completos (`createApplication`) em processos próprios
+(`packages/members/tests/support/serve-members-for-p102.ts` e
+`packages/hub/tests/support/serve-hub-for-p102.ts`), três bancos PostgreSQL descartáveis com as
+migrations oficiais e HTTP real entre os serviços. Cada cenário confere linhas persistidas.
+
+| Cenário | Prova |
+|---|---|
+| 1. Revogação com sessão aberta | Convite real aceito por B; antes, guardian-authorization e access-identity liberam B; `revokeCompanion` com a versão da guarda; a família de refresh de B continua sem `revoked_at` e as duas leituras negam; perfil `active`/`ready` e A segue autorizado |
+| 2. Remoção do comprador | Preflight → caso → confirmação → `AdultRemovalOrchestratorService.advance` com os pares Members e Hub reais até `finalized`; usuário A ausente, família `recovery_pending` com principal `NULL`, criança `active`, guarda de B `active` e `canonical_learner_profiles` intacto |
+| 3. Última vaga | Fonte familiar com capacidade 1, duas admissões em `processNext` paralelo: uma `ready`, outra recusada com `PROFILE_CAPACITY_FULL`, e uma única alocação ativa no Members |
+| 4. Ingresso oficial sem plano | Fonte só com `official_workshop_participation`; a admissão chega a `ready` e a única alocação ativa é dessa fonte |
+| 5. Suporte e a fala | Impersonação real em escrita: `allow` → 403 `CONSENT_SUPPORT_ALLOW_FORBIDDEN` sem linha nova; `deny` → 201 com `support_actor_user_id` do operador; revisão efetiva `denied` |
+
+- Execução: `P102_TEST_DATABASE_URL` (servidor local, caminho `/fase1_auth` ou
+  `/marketing_review_tests`) e `P102_TEST_REQUIRED=1`, que reprova se a variável faltar. No CI, os
+  passos SQL do Auth em `ci.yml` e `familias-escolas-sql.yml` rodam o arquivo com as duas variáveis.
+- Local (PostgreSQL 16 descartável, Bun 1.4.4): 1 teste, 18 asserções, cerca de 7 s, nenhum banco
+  remanescente. Controles negativos: sem a revogação o cenário 1 reprova (`readAllowed` true) e com
+  capacidade 2 o cenário 3 reprova (2 prontos). Sem a variável o arquivo é pulado; com
+  `REQUIRED=1` e sem a variável, reprova.
+- Não prova: staging real, interface (V01–V12), tablet físico, `ADULT_REMOVAL_V2_ENABLED` em
+  ambiente real nem os achados 001–003 da revisão 046 (com a coordenação). A P1-02 continua aberta.
+

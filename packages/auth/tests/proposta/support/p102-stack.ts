@@ -1,0 +1,702 @@
+/**
+ * Montagem da prova de aceite da P1-02: Auth composto no próprio processo do teste (repositórios
+ * Drizzle reais, relógio real, banco descartável com as migrations oficiais) e Members e Hub
+ * completos em processos separados (`createApplication` real de cada serviço, cada um com seu
+ * banco descartável). Os três conversam só por HTTP, com os tokens próprios de cada fronteira.
+ *
+ * Não há dublê de autoridade: as políticas são publicadas pelos repositórios reais, a guarda nasce
+ * da declaração aceita, o segundo responsável aceita um convite real e a admissão passa pela reserva
+ * e pela materialização do Members. O relógio é o real porque o Members confere a janela de 2 s das
+ * respostas do Auth e o Auth confere a das respostas do Members.
+ */
+import { randomUUID } from 'node:crypto'
+import path from 'node:path'
+import type { ResourceRef } from '@sistemazero/core/access-rights'
+import type { AssurancePolicyDocument } from '@sistemazero/core/assurance'
+import type { VerifiedActor } from '@sistemazero/core/family-identity'
+import type { GuardianshipPolicyDocument } from '@sistemazero/core/guardianship'
+import { createLogger } from '@sistemazero/core/logging'
+import type { PrepareFamilyProfileCommand } from '@sistemazero/core/profile-admission'
+import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
+import { and, eq } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/postgres-js'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { Elysia } from 'elysia'
+import postgres from 'postgres'
+import { ConsentService } from '../../../src/application/consents/consent.service'
+import { GuardianService } from '../../../src/application/guardians/guardian.service'
+import { GuardianInvitationService } from '../../../src/application/guardians/guardian-invitation.service'
+import { AdultRemovalOrchestratorService } from '../../../src/application/internal/adult-removal-orchestrator.service'
+import { ReadAccessIdentityService } from '../../../src/application/internal/read-access-identity.service'
+import { ReadAdultRemovalPurposeService } from '../../../src/application/internal/read-adult-removal-purpose.service'
+import { ReadGuardianAuthorizationService } from '../../../src/application/internal/read-guardian-authorization.service'
+import { FamilyAdmissionService } from '../../../src/application/profiles/family-admission.service'
+import { createAdultRemovalPeerHttpGateway } from '../../../src/infrastructure/gateways/adult-removal-peer-http.gateway'
+import { createMembersLearnerMaterializationGateway } from '../../../src/infrastructure/gateways/members-learner-materialization.gateway'
+import { createMembersProfileCapacityGateway } from '../../../src/infrastructure/gateways/members-profile-capacity.gateway'
+import { DrizzleAccessIdentityRepository } from '../../../src/infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleAdultAuthDetachmentRepository } from '../../../src/infrastructure/persistence/drizzle/adult-auth-detachment.repository'
+import { DrizzleAdultRemovalCaseRepository } from '../../../src/infrastructure/persistence/drizzle/adult-removal-case.repository'
+import { DrizzleAdultRemovalFinalizationRepository } from '../../../src/infrastructure/persistence/drizzle/adult-removal-finalization.repository'
+import { DrizzleAdultRemovalOperationRepository } from '../../../src/infrastructure/persistence/drizzle/adult-removal-operation.repository'
+import { DrizzleAdultRemovalPreflightRepository } from '../../../src/infrastructure/persistence/drizzle/adult-removal-preflight.repository'
+import { DrizzleAdultRemovalPurposeRepository } from '../../../src/infrastructure/persistence/drizzle/adult-removal-purpose.repository'
+import { DrizzleAdultRemovalSchedule } from '../../../src/infrastructure/persistence/drizzle/adult-removal-schedule.repository'
+import { DrizzleAssurancePolicyRepository } from '../../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
+import { DrizzleConsentRepository } from '../../../src/infrastructure/persistence/drizzle/consent.repository'
+import { DrizzleConsentPolicyRepository } from '../../../src/infrastructure/persistence/drizzle/consent-policy.repository'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleFamilyRepository } from '../../../src/infrastructure/persistence/drizzle/family.repository'
+import { DrizzleFamilyAdmissionRepository } from '../../../src/infrastructure/persistence/drizzle/family-admission.repository'
+import { DrizzleFamilyProfileCreationRepository } from '../../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
+import { DrizzleGuardianAuthorizationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleGuardianInvitationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
+import { DrizzleGuardianshipPolicyRepository } from '../../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
+import {
+  profileAdmissionAttempts,
+  profileAdmissions,
+  profileGuardians,
+  profiles,
+  refreshTokenFamilies,
+  refreshTokens,
+  users,
+} from '../../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleStudyAccessRepository } from '../../../src/infrastructure/persistence/drizzle/study-access.repository'
+import { buildErrorResponse } from '../../../src/interfaces/http/error-handler'
+import { accessIdentityRoutes } from '../../../src/interfaces/http/routes/access-identity.routes'
+import { adultRemovalPurposeRoutes } from '../../../src/interfaces/http/routes/adult-removal-purpose.routes'
+import { guardianAuthorizationRoutes } from '../../../src/interfaces/http/routes/guardian-authorization.routes'
+import { parentConsentsRoutes } from '../../../src/interfaces/http/routes/parent-consents.routes'
+
+/** Servidor local e caminho nomeado: a prova nunca aponta para um banco que não seja descartável. */
+export function p102DatabaseUrl() {
+  const configured = process.env.P102_TEST_DATABASE_URL
+  if (process.env.P102_TEST_REQUIRED === '1' && !configured)
+    throw new Error('P102_TEST_DATABASE_URL obrigatória.')
+  if (!configured) return null
+  const target = new URL(configured)
+  if (
+    !['postgres:', 'postgresql:'].includes(target.protocol) ||
+    !['localhost', '127.0.0.1', '[::1]'].includes(target.hostname) ||
+    !['/fase1_auth', '/marketing_review_tests'].includes(target.pathname)
+  )
+    throw new Error('A prova da P1-02 exige PostgreSQL local descartável identificado.')
+  return configured
+}
+
+const tokens = {
+  authInternal: 'p102-auth-internal-token-0123456789abcdef',
+  membersInternal: 'p102-members-internal-token-0123456789ab',
+  membersAdmission: 'p102-members-admission-token-0123456789a',
+  membersAccessRights: 'p102-members-access-rights-token-0123456789',
+  hubInternal: 'p102-hub-internal-token-0123456789abcdef',
+} as const
+
+type Ready = { port: number; databaseUrl: string }
+type Service = { url: string; databaseUrl: string; stop(): Promise<void> }
+
+/** Lê a linha `PREFIXO {json}` e continua drenando o stdout, para o pipe nunca encher. */
+async function spawnService(
+  name: string,
+  script: string,
+  env: Record<string, string>,
+  prefix: string,
+): Promise<Service> {
+  const proc = Bun.spawn(['bun', script], {
+    cwd: path.resolve(path.dirname(script), '../..'),
+    env: { ...process.env, ...env },
+    stdin: 'pipe',
+    stdout: 'pipe',
+    stderr: 'inherit',
+  })
+  const ready = new Promise<Ready>((resolve, reject) => {
+    void (async () => {
+      const reader = proc.stdout.getReader(),
+        decoder = new TextDecoder()
+      let buffer = '',
+        found = false
+      try {
+        for (;;) {
+          const { value, done } = await reader.read()
+          if (done) break
+          if (found) continue
+          buffer += decoder.decode(value, { stream: true })
+          for (let index = buffer.indexOf('\n'); index >= 0; index = buffer.indexOf('\n')) {
+            const line = buffer.slice(0, index)
+            buffer = buffer.slice(index + 1)
+            if (line.startsWith(`${prefix} `)) {
+              found = true
+              buffer = ''
+              resolve(JSON.parse(line.slice(prefix.length + 1)) as Ready)
+              break
+            }
+          }
+        }
+      } catch (cause) {
+        if (!found) reject(cause)
+      }
+      if (!found) reject(new Error(`${name} encerrou antes de ficar pronto.`))
+    })()
+  })
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const stop = async () => {
+    if (proc.exitCode !== null || proc.signalCode !== null) return
+    proc.kill('SIGTERM')
+    const forced = setTimeout(() => proc.kill('SIGKILL'), 20_000)
+    try {
+      await proc.exited
+    } finally {
+      clearTimeout(forced)
+    }
+  }
+  try {
+    const result = await Promise.race([
+      ready,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`${name} não ficou pronto em 120 s.`)), 120_000)
+      }),
+    ])
+    return { url: `http://127.0.0.1:${result.port}`, databaseUrl: result.databaseUrl, stop }
+  } catch (cause) {
+    await stop()
+    throw cause
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+export type P102Stack = Awaited<ReturnType<typeof startP102Stack>>
+
+export async function startP102Stack(configuredUrl: string) {
+  const clock = () => new Date()
+  const cleanups: (() => Promise<void>)[] = []
+  const stop = async () => {
+    for (const cleanup of cleanups.splice(0).reverse())
+      await cleanup().catch((cause: unknown) => console.error(cause))
+  }
+  try {
+    // Banco do Auth com as migrations oficiais.
+    const target = new URL(configuredUrl)
+    const databaseName = `p102_auth_${randomUUID().replaceAll('-', '')}`
+    target.pathname = '/postgres'
+    const admin = postgres(target.toString(), { max: 1, onnotice: () => {} })
+    cleanups.push(() => admin.end({ timeout: 2 }))
+    await admin.unsafe(`create database "${databaseName}"`)
+    cleanups.push(async () => {
+      await admin.unsafe(`drop database if exists "${databaseName}" with (force)`)
+    })
+    target.pathname = `/${databaseName}`
+    // Migrador próprio, sem os NOTICE de identificador truncado das migrations oficiais.
+    const migrator = postgres(target.toString(), { max: 1, onnotice: () => {} })
+    try {
+      await migrate(drizzle(migrator), {
+        migrationsFolder: path.join(
+          import.meta.dir,
+          '../../../src/infrastructure/persistence/drizzle/migrations',
+        ),
+        migrationsSchema: 'drizzle',
+        migrationsTable: 'auth_migrations',
+      })
+    } finally {
+      await migrator.end({ timeout: 2 })
+    }
+    const connection: DbConnection = createDbConnection(target.toString(), { max: 10 })
+    cleanups.push(() => connection.close())
+    const db = connection.db
+
+    // O Auth escuta antes de existir: Members e Hub precisam da URL dele para subir.
+    let handler: (request: Request) => Response | Promise<Response> = () =>
+      new Response('Auth ainda subindo.', { status: 503 })
+    const server = Bun.serve({
+      hostname: '127.0.0.1',
+      port: 0,
+      fetch: (request) => handler(request),
+    })
+    cleanups.push(() => server.stop(true))
+    const authUrl = `http://127.0.0.1:${server.port}`
+    const shared = {
+      P102_TEST_DATABASE_URL: configuredUrl,
+      P102_AUTH_BASE_URL: authUrl,
+      P102_AUTH_INTERNAL_TOKEN: tokens.authInternal,
+    }
+    const packages = path.resolve(import.meta.dir, '../../../..')
+    const [members, hub] = await Promise.all([
+      spawnService(
+        'Members',
+        path.join(packages, 'members/tests/support/serve-members-for-p102.ts'),
+        {
+          ...shared,
+          P102_MEMBERS_INTERNAL_TOKEN: tokens.membersInternal,
+          P102_MEMBERS_ADMISSION_TOKEN: tokens.membersAdmission,
+          P102_MEMBERS_ACCESS_RIGHTS_TOKEN: tokens.membersAccessRights,
+        },
+        'P102_MEMBERS_READY',
+      ),
+      spawnService(
+        'Hub',
+        path.join(packages, 'hub/tests/support/serve-hub-for-p102.ts'),
+        { ...shared, P102_HUB_INTERNAL_TOKEN: tokens.hubInternal },
+        'P102_HUB_READY',
+      ),
+    ])
+    cleanups.push(members.stop, hub.stop)
+    const membersSql = postgres(members.databaseUrl, { max: 2, onnotice: () => {} })
+    cleanups.push(() => membersSql.end({ timeout: 2 }))
+
+    // Auth composto como no composition-root, só com o que os cinco cenários usam.
+    const logger = createLogger({ level: 'error' })
+    const family = new DrizzleFamilyRepository(db, randomUUID, clock)
+    const guardians = new GuardianService(family, clock)
+    const invitations = new GuardianInvitationService(
+      new DrizzleGuardianInvitationRepository(db, randomUUID, clock),
+      clock,
+      randomUUID,
+    )
+    const creation = new DrizzleFamilyProfileCreationRepository(db, clock, randomUUID)
+    const admission = new FamilyAdmissionService(
+      new DrizzleFamilyAdmissionRepository(db, clock),
+      createMembersProfileCapacityGateway({
+        baseUrl: members.url,
+        admissionToken: tokens.membersAdmission,
+      }),
+      createMembersLearnerMaterializationGateway({
+        baseUrl: members.url,
+        admissionToken: tokens.membersAdmission,
+      }),
+      clock,
+      logger,
+    )
+    const removal = new AdultRemovalOrchestratorService({
+      schedule: new DrizzleAdultRemovalSchedule(db, clock, randomUUID),
+      detachment: new DrizzleAdultAuthDetachmentRepository(db, clock),
+      peers: [
+        createAdultRemovalPeerHttpGateway({
+          namespace: 'members',
+          baseUrl: members.url,
+          internalToken: tokens.membersInternal,
+        }),
+        createAdultRemovalPeerHttpGateway({
+          namespace: 'hub',
+          baseUrl: hub.url,
+          internalToken: tokens.hubInternal,
+        }),
+      ],
+      finalization: new DrizzleAdultRemovalFinalizationRepository(db, clock),
+      logger,
+    })
+    const app = new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        guardianAuthorizationRoutes({
+          service: new ReadGuardianAuthorizationService(
+            new DrizzleGuardianAuthorizationRepository(db),
+            clock,
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        accessIdentityRoutes({
+          service: new ReadAccessIdentityService(
+            new DrizzleAccessIdentityRepository(db, new DrizzleStudyAccessRepository(db)),
+            clock,
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        adultRemovalPurposeRoutes({
+          service: new ReadAdultRemovalPurposeService(
+            new DrizzleAdultRemovalPurposeRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        parentConsentsRoutes({
+          service: new ConsentService(new DrizzleConsentRepository(db, clock, randomUUID)),
+          internalToken: tokens.authInternal,
+        }),
+      )
+    handler = (request) => app.handle(request)
+
+    // --- Fixtures (todas pelo caminho de produção) ---
+    async function user(role: typeof users.$inferInsert.role = 'customer') {
+      const id = randomUUID(),
+        at = clock()
+      await db.insert(users).values({
+        id,
+        email: `${id}@example.test`,
+        passwordHash: 'synthetic',
+        firstName: 'Pessoa',
+        lastName: 'Sintética',
+        role,
+        status: 'active',
+        passwordSetAt: at,
+        createdAt: at,
+        updatedAt: at,
+      })
+      return id
+    }
+    /** Sessão parental real (família de refresh com contexto `parent` e login de agora). */
+    async function parentSession(userId: string) {
+      const sessionId = randomUUID(),
+        at = clock(),
+        authenticatedAt = Math.floor(at.getTime() / 1000)
+      await db.insert(refreshTokenFamilies).values({
+        id: sessionId,
+        userId,
+        kidsContext: { kind: 'parent', sessionId, authenticatedAt },
+        expiresAt: new Date(at.getTime() + 3_600_000),
+        createdAt: at,
+        updatedAt: at,
+      })
+      const actor: VerifiedActor = {
+        actorId: userId,
+        sessionId,
+        familyId: null,
+        kind: 'adult',
+        effectiveProfileId: null,
+        supportCaseId: null,
+        authorizationVersion: 1,
+      }
+      const headers = {
+        'x-internal-token': tokens.authInternal,
+        'x-auth-user-id': userId,
+        'x-auth-user-role': 'customer',
+        'x-auth-user-status': 'active',
+        [KIDS_IDENTITY_HEADERS.context]: 'parent',
+        [KIDS_IDENTITY_HEADERS.authTime]: String(authenticatedAt),
+        [KIDS_IDENTITY_HEADERS.sessionId]: sessionId,
+        'content-type': 'application/json',
+      }
+      return { sessionId, actor, headers }
+    }
+    /** Sessão de suporte real: família de refresh do alvo com o operador como impersonador. */
+    async function supportSession(targetUserId: string) {
+      const operator = await user('admin'),
+        at = clock()
+      await db.insert(refreshTokenFamilies).values({
+        id: randomUUID(),
+        userId: targetUserId,
+        impersonatorUserId: operator,
+        impersonationWritable: true,
+        expiresAt: new Date(at.getTime() + 3_600_000),
+        createdAt: at,
+        updatedAt: at,
+      })
+      return {
+        operator,
+        headers: {
+          'x-internal-token': tokens.authInternal,
+          'x-auth-user-id': targetUserId,
+          'x-auth-user-role': 'customer',
+          'x-auth-user-status': 'active',
+          'x-auth-impersonator-id': operator,
+          'content-type': 'application/json',
+        },
+      }
+    }
+    /** Conta regular de superadmin com sessão e refresh próprios (a remoção V2 exige). */
+    async function superadmin() {
+      const userId = await user('superadmin'),
+        sessionId = randomUUID(),
+        at = clock()
+      await db.insert(refreshTokenFamilies).values({
+        id: sessionId,
+        userId,
+        expiresAt: new Date(at.getTime() + 3_600_000),
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db.insert(refreshTokens).values({
+        id: randomUUID(),
+        userId,
+        familyId: sessionId,
+        tokenHash: sha256Hex(randomUUID()),
+        expiresAt: new Date(at.getTime() + 3_600_000),
+        createdAt: at,
+      })
+      return { userId, sessionId }
+    }
+
+    // Políticas reais, publicadas uma vez pela equipe (revisão humana sintética).
+    const policyOperator = await user('admin')
+    const guardianshipPolicies = new DrizzleGuardianshipPolicyRepository(db, clock, randomUUID)
+    const draftGuardianship = await guardianshipPolicies.createDraft(policyOperator, {
+      requestId: randomUUID(),
+      policyVersion: randomUUID(),
+      textVersion: 'p102-v1',
+      textBody:
+        'Texto sintético de responsabilidade pelo perfil, só para o banco descartável da prova.',
+      rules: {
+        declarationResult: 'accept_scoped_declaration',
+        permissions: ['read_progress', 'organize_activities', 'manage_consents'],
+        validitySeconds: 3600,
+      },
+    })
+    await guardianshipPolicies.publish(policyOperator, {
+      requestId: randomUUID(),
+      policyId: draftGuardianship.id,
+      reviewedBodySha256: draftGuardianship.bodySha256,
+      expectedPublishedPolicyId: (await guardianshipPolicies.current())?.id ?? null,
+      confirmation: 'reviewed_guardianship_policy',
+    })
+    const guardianship: GuardianshipPolicyDocument = (
+      await guardianshipPolicies.review(policyOperator, draftGuardianship.id)
+    ).document
+    const assurance = new DrizzleAssurancePolicyRepository(db, clock, randomUUID)
+    const draftAge = await assurance.createDraft(policyOperator, {
+      requestId: randomUUID(),
+      purpose: 'educational_access',
+      subjectKind: 'profile',
+      policyVersion: randomUUID(),
+      rules: {
+        methods: ['declared_age', 'manual_age_review'],
+        allowedAgeBands: ['under_13', '13_to_15', '16_to_17'],
+        maxValiditySeconds: 3600,
+        onInconclusive: 'restricted_education',
+        rationale: 'Regra educacional sintética exclusiva do banco descartável da prova.',
+      },
+    })
+    await assurance.publish(policyOperator, {
+      requestId: randomUUID(),
+      policyId: draftAge.id,
+      reviewedBodySha256: draftAge.bodySha256,
+      expectedPublishedPolicyId: (await assurance.review(policyOperator, draftAge.id))
+        .currentPolicyId,
+      confirmation: 'reviewed_policy_rules',
+    })
+    const age: AssurancePolicyDocument = (await assurance.review(policyOperator, draftAge.id))
+      .document
+    const declaredAge = age.methods.find((method) => method.kind === 'declared_age')
+    if (!declaredAge) throw new Error('Política etária sem declaração.')
+    const declaredAgeMethodId = declaredAge.id
+    const consentPolicies = new DrizzleConsentPolicyRepository(db, clock, randomUUID)
+    const consentId = randomUUID()
+    const consentDraft = await consentPolicies.createDraft(policyOperator, {
+      requestId: consentId,
+      purpose: 'conversational_ai',
+      contextKind: 'platform',
+      policyVersion: `policy-${consentId}`,
+      textVersion: `text-${consentId}`,
+      textBody: `Texto sintético de autorização da conversa com o Zappy ${consentId}`,
+    })
+    await consentPolicies.publish(policyOperator, {
+      requestId: randomUUID(),
+      policyId: consentId,
+      expectedCurrentPolicyId: (await consentPolicies.inspect(policyOperator, consentId))
+        .currentPolicyId,
+      textSha256: consentDraft.policy.textSha256,
+      reviewed: true,
+    })
+    const voicePolicyId = consentId
+
+    /** Responsável principal: conta, sessão parental e família financeira canônica. */
+    async function household() {
+      const principalId = await user(),
+        session = await parentSession(principalId),
+        familyId = randomUUID()
+      const created = await family.createForPrincipal(session.actor, familyId)
+      if (!created) throw new Error('Família não criada.')
+      return { principalId, familyId, familyVersion: created.version, session }
+    }
+
+    /** Fonte familiar no Members pela fronteira privada dos direitos (o produtor da P1-05). */
+    async function familySource(
+      familyId: string,
+      resources: ResourceRef[],
+      profileCapacity: number,
+      kind: 'purchase' | 'scholarship' = 'purchase',
+    ) {
+      const source = { kind, id: randomUUID(), version: 1 } as const,
+        beneficiary = { kind: 'family', familyId } as const,
+        now = clock().getTime()
+      const response = await fetch(`${members.url}/members/internal/access/sources`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-access-rights-token': tokens.membersAccessRights,
+        },
+        body: JSON.stringify({
+          operationId: randomUUID(),
+          expectedVersion: 0,
+          source,
+          beneficiary,
+          profileCapacity,
+          state: 'confirmed',
+          grants: resources.map((resource) => ({
+            id: randomUUID(),
+            source,
+            beneficiary,
+            resource,
+            actions: ['start', 'read'],
+            startsAt: new Date(now - 86_400_000).toISOString(),
+            endsAt: new Date(now + 30 * 86_400_000).toISOString(),
+            policyVersion: 'p102-v1',
+            status: 'active',
+          })),
+        }),
+      })
+      if (!response.ok)
+        throw new Error(`Fonte recusada pelo Members: ${response.status} ${await response.text()}`)
+      return source
+    }
+
+    /** Prepara a criança pela transação local do Auth (declarações reais, perfil pendente). */
+    async function prepareChild(
+      home: Awaited<ReturnType<typeof household>>,
+      source: { kind: 'purchase' | 'scholarship'; id: string; version: number },
+      name = 'Criança Sintética',
+    ) {
+      const command: PrepareFamilyProfileCommand = {
+        requestId: randomUUID(),
+        familyId: home.familyId,
+        expectedFamilyVersion: await familyVersion(home.familyId),
+        source,
+        child: { name, publicNickname: 'Criador', birthDate: '2017-01-02' },
+        declaration: {
+          policyId: guardianship.id,
+          policyVersion: guardianship.policyVersion,
+          textVersion: guardianship.textVersion,
+          reviewedBodySha256: guardianship.bodySha256,
+          confirmation: 'i_accept_responsibility_for_this_child',
+        },
+        ageDeclaration: {
+          policyId: age.id,
+          policyVersion: age.policyVersion,
+          methodRef: declaredAgeMethodId,
+          reviewedBodySha256: age.bodySha256,
+          confirmation: 'i_declare_birth_date_for_this_child',
+        },
+      }
+      const prepared = await creation.prepare(home.session.actor, command)
+      return prepared.profileId
+    }
+    async function familyVersion(familyId: string) {
+      const rows = await connection.sql<{ version: number }[]>`
+        select version from auth.family_accounts where id = ${familyId}`
+      const version = rows[0]?.version
+      if (version === undefined) throw new Error('Família ausente.')
+      return version
+    }
+
+    /** Roda o worker existente até a admissão do perfil assentar (sem fila paralela). */
+    async function settleAdmission(profileId: string) {
+      for (let round = 0; round < 8; round++) {
+        const at = clock()
+        const claimed = await admission.processNext(at, new Date(at.getTime() + 30_000), profileId)
+        const state = await admissionState(profileId)
+        if (
+          state.profile === 'ready' ||
+          ['needs_action', 'cancelled'].includes(state.attempt ?? '')
+        )
+          return state
+        if (!claimed) await Bun.sleep(50)
+      }
+      return admissionState(profileId)
+    }
+    async function admissionState(profileId: string) {
+      const [row] = await db
+        .select({
+          profile: profiles.admissionState,
+          status: profileAdmissions.status,
+          attempt: profileAdmissionAttempts.state,
+          failure: profileAdmissionAttempts.failureCode,
+          lastError: profileAdmissions.lastErrorCode,
+        })
+        .from(profiles)
+        .leftJoin(profileAdmissions, eq(profileAdmissions.profileId, profiles.id))
+        .leftJoin(
+          profileAdmissionAttempts,
+          eq(profileAdmissionAttempts.id, profileAdmissions.currentAttemptId),
+        )
+        .where(eq(profiles.id, profileId))
+      if (!row) throw new Error('Perfil ausente.')
+      return row
+    }
+
+    /** Convite real do principal, aceito pelo segundo responsável na sessão parental dele. */
+    async function inviteGuardian(
+      home: Awaited<ReturnType<typeof household>>,
+      profileId: string,
+      permissions: ('read_progress' | 'organize_activities' | 'manage_consents')[],
+    ) {
+      const guestId = await user(),
+        session = await parentSession(guestId)
+      const issued = await invitations.issue(
+        home.session.actor,
+        {
+          profileId,
+          recipientEmail: `${guestId}@example.test`,
+          permissions,
+          requestId: randomUUID(),
+          replaces: null,
+        },
+        true,
+      )
+      if (!issued.delivery) throw new Error('Convite sem segredo entregue.')
+      await invitations.accept(session.actor, issued.delivery.token, randomUUID(), true)
+      return { guestId, session }
+    }
+    async function guardianRow(profileId: string, userId: string) {
+      const [row] = await db
+        .select()
+        .from(profileGuardians)
+        .where(and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, userId)))
+      return row ?? null
+    }
+
+    async function authPost(route: string, body: unknown, headers: Record<string, string> = {}) {
+      return fetch(`${authUrl}${route}`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-internal-token': tokens.authInternal,
+          ...headers,
+        },
+        body: JSON.stringify(body),
+      })
+    }
+
+    return {
+      db,
+      sql: connection.sql,
+      membersSql,
+      authUrl,
+      members,
+      hub,
+      voicePolicyId,
+      services: { guardians, removal },
+      removalRepositories: {
+        preflight: new DrizzleAdultRemovalPreflightRepository(db, clock),
+        cases: new DrizzleAdultRemovalCaseRepository(db, clock),
+        operations: new DrizzleAdultRemovalOperationRepository(db, clock),
+      },
+      user,
+      parentSession,
+      supportSession,
+      superadmin,
+      household,
+      familySource,
+      prepareChild,
+      settleAdmission,
+      admissionState,
+      inviteGuardian,
+      guardianRow,
+      authPost,
+      admission,
+      stop,
+    }
+  } catch (cause) {
+    await stop()
+    throw cause
+  }
+}

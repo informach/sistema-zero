@@ -1237,6 +1237,16 @@
           "transportAssertions": 42,
           "failed": 0,
           "qualification": "Motivos de reserva tipados no Core; alocação comum conserva erro anterior. Adapter Auth preparado SEM DI/worker com credencial própria, recibo exatamente correlacionado e falha fechada. Revisão independente sem novos achados. Produtor Members90dd publicado, SQL remoto encontrou timeout de bootstrap em teste antigo corrigido50f2946e6; tipos MembersOOM sob investigação/hipótese657afa9f2. Tipos/SQL remotos do novo SHA e rollout pendentes. Nenhuma admissão/custódia real ativada; P1-02 continua aberta."
+        },
+        {
+          "kind": "p1_02_acceptance_probe_local",
+          "runbook": "docs/implantacao/fase-1/familia-responsaveis.md",
+          "probe": "packages/auth/tests/proposta/p1-02.test.ts",
+          "passed": 1,
+          "assertions": 18,
+          "failed": 0,
+          "negativeControls": 2,
+          "qualification": "Auth composto no teste com repositórios Drizzle e rotas de produção; Members e Hub completos em processos próprios, bancos PostgreSQL16 descartáveis com migrations oficiais e HTTP real. Cinco cenários (revogação com sessão aberta, remoção V2 do comprador com pares reais, última vaga, ingresso oficial sem plano, suporte sem autorizar a fala) conferidos no estado persistido. Controles negativos sem revogação e com capacidade2 reprovam. Incluído nos passos SQL do Auth em ci.yml e familias-escolas-sql.yml com P102_TEST_REQUIRED=1; execução remota a confirmar. Sem staging, UI, V2 real ou aceite; P1-02 continua aberta."
         }
       ],
       "limitations": [

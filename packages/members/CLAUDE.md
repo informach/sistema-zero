@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/members
 
+## Members completo para o probe da P1-02 (02/12/2026, só teste)
+
+tests/support/serve-members-for-p102.ts sobe createApplication real (banco openAccessRightsDatabase
++ publishKidsSeedForTest) ligado ao Auth do probe e imprime P102_MEMBERS_READY {port,databaseUrl};
+SIGTERM/fim do stdin encerra e apaga o banco. Quem o roda é packages/auth/tests/proposta/p1-02.test.ts.
+Env nova de loadEnv obrigatória em teste precisa entrar aqui, senão o probe da P1-02 reprova no CI.
+
 ## Cerca local adulta e captura coletiva (02/12/2026, aceite integrado pendente)
 
 adult-namespace-lifecycle reúne cerca global e recibo terminal apenasadult_account.

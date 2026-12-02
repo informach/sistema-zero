@@ -696,6 +696,14 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
     `userId` do responsável (a FK da autoridade é dele) e o ator real em `support_actor_user_id`,
     também no `impersonatorId` da auditoria. O BFF do member-shell e a UI Kids continuam recusando
     o suporte: expor isso no produto é decisão da coordenação.
+  - **A8, prova de aceite (02/12).** `packages/auth/tests/proposta/p1-02.test.ts` e o suporte
+    `tests/proposta/support/p102-stack.ts` (Auth), mais dois arquivos novos só de teste em pacotes de
+    outras frentes: `packages/members/tests/support/serve-members-for-p102.ts` e
+    `packages/hub/tests/support/serve-hub-for-p102.ts` (sobem o `createApplication` real em processo
+    próprio, sem tocar `src/`). Sem migration nova (próximo Auth livre continua `0051`). CI: o
+    arquivo entra nos passos SQL do Auth de `ci.yml` e `familias-escolas-sql.yml`, com
+    `P102_TEST_DATABASE_URL` no servidor 15439 e `P102_TEST_REQUIRED=1`. Local: 1/18, dois
+    controles negativos reprovando. Execução remota, staging e aceite seguem com a coordenação.
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

@@ -565,6 +565,7 @@ jobs:
         run: |
           bun run db:migrate
           bun test tests/db
+          bun test tests/proposta/p1-02.test.ts
         env:
           DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
           MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
@@ -573,6 +574,9 @@ jobs:
           PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
           FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
           FAMILY_IDENTITY_TEST_REQUIRED: '1'
+          # Prova de aceite P1-02: Auth montado, Members e Hub em processos, bancos próprios.
+          P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          P102_TEST_REQUIRED: '1'
 
       - name: Evidências do Pensa integrado
         if: failure()

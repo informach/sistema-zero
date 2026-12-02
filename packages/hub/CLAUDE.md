@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Hub completo para o probe da P1-02 (02/12/2026, só teste)
+
+tests/support/serve-hub-for-p102.ts cria banco p102_hub_* com as migrations oficiais, sobe
+createApplication real ligado ao Auth do probe (par da remoção adulta V2) e imprime
+P102_HUB_READY {port,databaseUrl}; SIGTERM/fim do stdin encerra e apaga o banco. Quem o roda é
+packages/auth/tests/proposta/p1-02.test.ts. Env nova obrigatória do loadEnv precisa entrar aqui.
+
 ## Correções da revisão dos lotes1–19 (29/11/2026)
 
 - A autorização lida fora da transação acompanha a escrita como escopo esperado. Mudar o canal
