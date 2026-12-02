@@ -60,7 +60,7 @@ de purga é prometido e nenhum worker é habilitado por esta correção.
 - Browser no GitHub usa componente/CSS/fontes reais e HTTP explicitamente
   simulado: ACK perdido, reabertura/recarga, cancelamento, novo ID,21 casos,
   troca de alvo, mudança de operador e responsividade320/390/768/1280.
-- Permanecem abertos046001/002/003,021001 e045004. Provas locais deste recorte
+- Permanecem abertos046002/003,021001 e045004. Provas locais deste recorte
   não qualificam esses outros caminhos nem autorizam produção.
 
 Última base integrada25ddf8361 passou interfaces46772874216,
@@ -73,3 +73,22 @@ falhou ao compilar: DTO Admin importava peer.ts, que agregava hashing Node.
 Separados contratos puros em peer-contract.ts e wrapper de hash servidor na
 API peer existente, sem polyfill/mock/relaxar validação. Core3/8 e Admin13/75
 preservados; browser novo obrigatório. A falha não foi tratada como aceite.
+
+Qualificação seguinte:920636215 passou interfaces46779668540, as quatro
+lanes de tipos46779668535 e SQL46779668447 (sete serviços). Capturas320 e390
+inspecionadas, sem transbordo; a de1280 pegou a animação de entrada, por isso
+o harness passa a capturar com animations:disabled, sem alterar o produto.
+
+Revisão do fluxo completo encontrou uma lacuna de navegação: depois de apagado,
+o alvo some da lista de usuários. A exclusão comum recusada agora abre uma
+página própria em`/admin/usuarios/remocao/[id]`. Ela exige sessão de superadmin
+e UUID canônico, usa somente a referência do alvo e o operador da sessão e
+não busca a linha do usuário. A referência permanece na URL ao recarregar;
+fechar o diálogo permite reabri-lo nessa página. Nome, email e motivo não vão
+para a URL. A autorização efetiva continua no Auth atual, não na referência.
+
+Página/transporte/collector15/82 passaram e revisão independente ficou limpa.
+Browser ampliado usa o client real dessa página para confirmação com ACK
+perdido, finalização simulada, recarga e reabertura sem nova captura/confirmação.
+Este delta novo ainda precisa de GitHub e inspeção das capturas.047001 continua
+pending até essa qualificação. Não foi executada remoção real em staging.

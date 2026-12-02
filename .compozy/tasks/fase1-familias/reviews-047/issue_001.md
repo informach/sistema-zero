@@ -25,3 +25,10 @@ adicionado, com HTTP simulado. Continua pending até qualificação browser/tipo
 do novo SHA; não é aceite da fase nem ativação do worker. Guia:
 docs/implantacao/fase-1/recuperacao-remocao-admin.md.
 
+Browser920/run46779668540, SQL46779668447 e tipos46779668535 passaram.
+No fluxo integrado foi encontrada outra lacuna: alvo finalizado some da lista
+de usuários. Implementada página privada por referência, sem depender da linha
+do usuário; reload/fechar/reabrir consultam o servidor. Página e regressão Admin
+15/82, review limpo; browser real ampliado ainda pendente, por isso não fechar
+a issue com base apenas na primeira fixture.
+

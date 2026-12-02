@@ -90,7 +90,7 @@ export function AdultRemovalDialog({
   operatorId,
   onClose,
 }: {
-  account: { id: string; name: string; email: string } | null
+  account: { id: string; name?: string; email?: string } | null
   operatorId: string
   onClose: () => void
 }) {
@@ -344,7 +344,13 @@ export function AdultRemovalDialog({
       open={account !== null}
       onClose={onClose}
       title="Remover conta com família"
-      description={account ? `${account.name} (${account.email})` : undefined}
+      description={
+        account
+          ? account.name && account.email
+            ? `${account.name} (${account.email})`
+            : `Referência da conta: ${account.id}`
+          : undefined
+      }
     >
       <div className="space-y-4 text-sm" aria-busy={busy}>
         {notice && <p role="status">{notice}</p>}
