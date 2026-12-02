@@ -168,6 +168,16 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "parent_existing_profile_age_regularization_prepared",
+          "guide": "docs/implantacao/fase-1/regularizacao-etaria-parental.md",
+          "status": "implemented_pending_new_sha_remote_browser_types_and_integrated_qualification",
+          "sqlFocused": "12pass/0fail/61asserts; real duplicate, birth-edit lock race, B as current principal without buyer A, historical receipt, human preservation and INSERT expiry rollback",
+          "sqlRegressionBeforeFinalReadNameAdjustment": "identity+assurance345pass/1949asserts; initial_creation62pass/298asserts",
+          "local": "Core3/22; domain18/48; parent_transports34/254; parent_UI40/155; Gateway3/170",
+          "review": "Independent readonly backend and integration reviews; unknown404 classification finding corrected and covered for both BFF methods",
+          "scope": "Existing ledger, no DDL. Principal/action/current own SID/recent login; insufficient educational declaration, no automatic admission/license/consents. Human review/revocation preserved; historical ACK does not assert current qualification. Responsive browser prepared; A7/A8/A1+A2/046002/003/P1-02 and remote A-to-B/cleanup remain open. No staging policy publication or V2 activation."
+        },
+        {
           "kind": "guardian_parental_pages_and_navigation_prepared",
           "guide": "docs/implantacao/fase-1/diretorio-parental.md",
           "codeStatus": "implemented_pending_new_sha_remote_and_integrated_qualification",
@@ -1829,5 +1839,5 @@
     },
     "qualification": "Qualifica tipos/SQL/interfaces da fonte, projeção pública, limites e SSR/BFF no SHA indicado, anterior ao novo delta de páginas parentais. Não qualifica esse delta, boot Next/E2E do conjunto ou implantação. Novo CI integral obrigatório. Railway READONLY03:58UTC continua d560c24 nos quatro serviços; push não comprova rollout, corte A1+A2, remoção A→B ou homologação da fase1."
   },
-  "updatedAt": "2026-12-02T04:00:15Z"
+  "updatedAt": "2026-12-02T04:58:02Z"
 }

@@ -189,25 +189,28 @@ export function MoldaClient({
       const connectPalettes = (account: string | null) => {
         paletteBridgeCleanup.current?.()
         const pintaLocal = p.createPintaPersistence({ namespace: localNamespace })
-        const pintaCloud = viewerId
-          ? createCreationsCloud({
-              tool: 'pinta',
-              pintaPaletteWriteEnabled: !!account,
-              audience,
-              maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION,
-              viewerId,
-            })
-          : null
-        const mirroredPinta = pintaCloud
-          ? createCloudMirroredPintaPersistence({
-              local: pintaLocal,
-              cloud: pintaCloud,
-              viewerId: viewerId!,
-              localNamespace,
-              isAssetOpen: p.isPintaAssetOpen,
-              subscribeAssetOpenState: p.subscribePintaAssetOpenState,
-            })
-          : null
+        // An absent account scope means local use, never a downgrade to the legacy palette API.
+        const pintaCloud =
+          viewerId && account
+            ? createCreationsCloud({
+                tool: 'pinta',
+                pintaPaletteWriteEnabled: true,
+                audience,
+                maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION,
+                viewerId,
+              })
+            : null
+        const mirroredPinta =
+          pintaCloud && viewerId
+            ? createCloudMirroredPintaPersistence({
+                local: pintaLocal,
+                cloud: pintaCloud,
+                viewerId,
+                localNamespace,
+                isAssetOpen: p.isPintaAssetOpen,
+                subscribeAssetOpenState: p.subscribePintaAssetOpenState,
+              })
+            : null
         const pintaPersistence = mirroredPinta ?? pintaLocal
         const sharedPalettes = p.createPaletteLibraryStore(pintaPersistence)
         const detachPalettes = sharedPalettes.getState().attachPersistence()

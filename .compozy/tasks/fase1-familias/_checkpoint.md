@@ -1,5 +1,20 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — A7: regularização etária ligada no percurso, qualificação remota pendente.**
+Novo guia regularizacao-etaria-parental.md: Core/Auth/Gateway/BFF/ficha Kids,
+principal+ação/SID/login recente, declaração insuficiente e recibo histórico,
+sem admissão/licença/social implícitos ou DDL. SQL12/61 dirigido; regressões
+anteriores345/1949 e criação62/298; UI40/155, BFF34/254, Core3/22, domínio18/48,
+Gateway3/170. Review independente achou404 desconhecido virando recusa;
+corrigido. Browser do cadastro ampliado, ainda precisa executar/inspecionar.
+
+Tipos4f2 quatro e interfaces4f2 aprovados, sem presumir o novo delta. Global554
+falhou em três fixtures comerciais do menu e em corrida real de paletas no
+Molda. Fixtures atualizadas, comandos financeiros preservados23/88. Escopo
+Pinta ausente agora usa só local; CAS em voo retido torna a regressão
+determinística, RED legado confirmado. Novo CI obrigatório. Sem implantação
+nova comprovada, política real, remoção remota/limpeza ou encerramentoA7/A8/P1-02.
+
 **02/12 — visual do percurso aprovado por etapa; workflow precisa nova execução.**
 Navegador de guarda554 passou320/390/768/1280. Artifact15568299058/hash conferido
 e seis capturas inspecionadas, identidade/fontes/CSS preservados. Suíte interfaces

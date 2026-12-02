@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Declaração etária na ficha parental (02/12/2026, CI/aceite pendentes)
+
+ProfileEditor canônico monta ParentAgeRegularization, somente depois de fonte
+positiva principal+ação. Nascimento salvo e termos publicados, checkbox explícito,
+sem promover declaração a verificação/admissão/licença. Nonce por comando/perfil,
+retry após perda de ACK mantém pedido; recibo confirmado leva a nova leitura do
+estado atual. Conflito exige reler, login recente tem retorno real à aba Perfil.
+Troca de alvo/sessão invalida continuação e limpa dados. Estados humano/revogado/
+pendente/indisponível distintos; não simular fila de atendimento. UI parental40/155,
+browser do cadastro ampliado320/390/768/1280; execução/inspeção do novo SHA ainda
+obrigatória. Guia regularizacao-etaria-parental.md. Sem aceiteA7/A8/P1-02.
+
 ## Páginas parentais por guarda (02/12/2026, aceite integrado pendente)
 
 Início/Família/ficha/acompanhamento/menu usam readParentLearnerDirectory/read.

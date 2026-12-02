@@ -11,6 +11,7 @@ import {
   type AgeQualificationFacts,
   qualifyAge,
 } from '../../src/domain/assurance/age-qualification'
+import { parentAgeRegularizationState } from '../../src/domain/assurance/parent-age-regularization'
 
 const at = new Date('2026-11-30T12:00:00.000Z'),
   policyId = crypto.randomUUID(),
@@ -87,6 +88,91 @@ function facts(
     now: new Date(at.getTime() + 10_000),
   }
 }
+
+test('regularização parental não substitui revisão humana, avaliação vigente ou revogação', () => {
+  for (const declared of [false, true]) {
+    const f = facts({ declared })
+    if (!f.assessment) throw new Error('Fixture sem avaliação')
+    const latest = {
+      assessmentId: f.assessment.id,
+      method: declared ? ('declared_age' as const) : ('manual_age_review' as const),
+      revoked: false,
+    }
+    expect(
+      parentAgeRegularizationState({
+        birthDate: '2016-04-10',
+        policy: f.policy,
+        qualification: qualifyAge(f),
+        latest,
+      }),
+    ).toEqual({
+      state: 'not_required',
+      basis: declared ? 'restricted_education' : 'human_verification',
+    })
+    expect(
+      parentAgeRegularizationState({
+        birthDate: '2016-04-10',
+        policy: f.policy,
+        qualification: { status: 'regularization_required', reason: 'revoked' },
+        latest: { ...latest, revoked: true },
+      }),
+    ).toEqual({ state: 'manual_review_required', reason: 'revoked_evidence' })
+    const expired = parentAgeRegularizationState({
+      birthDate: '2016-04-10',
+      policy: f.policy,
+      qualification: { status: 'regularization_required', reason: 'expired' },
+      latest,
+    })
+    expect(expired.state).toBe(declared ? 'declaration_available' : 'manual_review_required')
+  }
+})
+test('regularização de ausência/alteração declaratória usa a política educativa real, sem completar falha com permissão', () => {
+  const current = policy()
+  const base = {
+    birthDate: '2016-04-10',
+    policy: current,
+    qualification: { status: 'regularization_required' as const, reason: 'missing' as const },
+    latest: null,
+  }
+  const available = parentAgeRegularizationState(base)
+  expect(available.state).toBe('declaration_available')
+  if (available.state !== 'declaration_available') throw new Error('Declaração esperada')
+  expect(available.terms).toEqual({
+    policyId: current.id,
+    policyVersion: current.policyVersion,
+    methodRef: declaredId,
+    bodySha256: current.bodySha256,
+    rationale: current.rules.rationale,
+  })
+  expect(parentAgeRegularizationState({ ...base, birthDate: null })).toEqual({
+    state: 'birth_date_required',
+  })
+  expect(parentAgeRegularizationState({ ...base, policy: null })).toEqual({
+    state: 'temporarily_unavailable',
+    reason: 'policy_unavailable',
+  })
+  expect(
+    parentAgeRegularizationState({
+      ...base,
+      qualification: { status: 'temporarily_unavailable', reason: 'assessment_unavailable' },
+    }),
+  ).toEqual({ state: 'temporarily_unavailable', reason: 'assessment_unavailable' })
+  expect(
+    parentAgeRegularizationState({
+      ...base,
+      policy: policy({
+        rules: { ...current.rules, methods: ['manual_age_review'] },
+        methods: [{ id: manualId, kind: 'manual_age_review' }],
+      }),
+    }),
+  ).toEqual({ state: 'manual_review_required', reason: 'declaration_not_supported' })
+  expect(
+    parentAgeRegularizationState({
+      ...base,
+      latest: { assessmentId: profileId, method: 'declared_age', revoked: false },
+    }),
+  ).toEqual({ state: 'temporarily_unavailable', reason: 'assessment_unavailable' })
+})
 
 test('avaliação etária confirmada não fabrica guarda ou consentimento e respeita lease curto', () => {
   const f = facts(),

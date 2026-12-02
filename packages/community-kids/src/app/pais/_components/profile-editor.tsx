@@ -17,6 +17,7 @@ import {
   readCanonicalDetails,
   saveCanonicalDetails,
 } from './canonical-profile-details'
+import { ParentAgeRegularization } from './parent-age-regularization'
 import { ParentShell } from './parent-shell'
 import { archiveProfile, RemoveProfileDialog, showProfileActionError } from './remove-profile'
 
@@ -308,6 +309,7 @@ function ProfileEditorForTarget({
     </p>
   ) : (
     <>
+      {canonical && <ParentAgeRegularization profileId={canonical.profileId} />}
       <ProfileForm
         key={canonical ? `canonical-${canonical.detailsVersion}` : 'legacy'}
         editing={editing}

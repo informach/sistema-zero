@@ -88,6 +88,18 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
     route('auth-profile-consent-record', 'POST', '/auth/profiles/:profileId/consents', 20),
     route('auth-parent-profile-details-read', 'GET', '/auth/parents/profiles/:id/details', 120),
     route('auth-parent-profile-details-edit', 'PATCH', '/auth/parents/profiles/:id/details', 20),
+    route(
+      'auth-parent-age-declaration-review',
+      'GET',
+      '/auth/parents/profiles/:id/age-declaration',
+      60,
+    ),
+    route(
+      'auth-parent-age-declaration-record',
+      'POST',
+      '/auth/parents/profiles/:id/age-declaration',
+      10,
+    ),
   ]
 }
 

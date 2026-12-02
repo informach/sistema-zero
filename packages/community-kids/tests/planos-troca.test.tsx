@@ -66,6 +66,8 @@ beforeEach(() => {
         body: typeof init?.body === 'string' ? (JSON.parse(init.body) as unknown) : undefined,
       }
       calls.push(call)
+      if (call.method === 'GET' && call.path === '/api/parents/learners?limit=100')
+        return Response.json({ profiles: [], nextCursor: null })
       const { status, body } = answer(call)
       return new Response(JSON.stringify(body), {
         status,
@@ -97,7 +99,14 @@ const loose = (name: string) =>
 const card = (name: string) => within(screen.getByRole('region', { name: loose(name) }))
 // A moldura da área dos pais lê os filhos e as fotos: fora do que esta tela pede.
 const SHELL_READS = new Set(['/api/profiles', '/api/parents/avatares'])
-const actions = () => calls.filter((c) => !SHELL_READS.has(c.path))
+const actions = () =>
+  calls.filter(
+    (c) =>
+      !(
+        c.method === 'GET' &&
+        (SHELL_READS.has(c.path) || c.path === '/api/parents/learners?limit=100')
+      ),
+  )
 const commerceCall = () => calls.find((c) => c.path === '/api/commerce')?.body
 
 describe('lote 15: os cartões e a compra comum', () => {

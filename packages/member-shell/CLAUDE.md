@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Regularização etária e escopo de paletas (02/12/2026)
+
+routes/parent-age-declaration é BFF privado principal-only; sessão própria do
+documento/CSRF/8KiB, resposta/alvo/nonce/versão correlacionados. Não encaminha
+autoridade etária, cadastro alternativo ou notas administrativas. Recibo histórico
+não é qualificação. 404 desconhecido é503; PROFILE_NOT_FOUND conhecido recusa.
+NovoBFF6/48 e regressão parental34/254; guia regularizacao-etaria-parental.md.
+
+Molda só cria espelho Pinta com viewerId e PintaAccountScope qualificado; ausência
+de escopo é local-only, nunca downgrade à API de paletas legada. A nuvem Molda
+permanece independente. Fixture com GETCAS retido, troca de escopo e promises
+reais reproduziu RED do GETlegado; correção preserva paleta local e modelo.
+
 ## Transporte parental de relatório e dashboard (02/12/2026)
 
 parent-report-source compartilha sessão do documento, cancelamento, prazo e

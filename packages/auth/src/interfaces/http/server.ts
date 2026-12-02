@@ -96,6 +96,7 @@ import { institutionLinksRoutes } from './routes/institution-links.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
 import { learnerStorageRoutes } from './routes/learner-storage.routes'
+import { parentAgeDeclarationRoutes } from './routes/parent-age-declaration.routes'
 import { parentConsentsRoutes } from './routes/parent-consents.routes'
 import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.routes'
 import { parentProfileDetailsRoutes } from './routes/parent-profile-details.routes'
@@ -134,6 +135,7 @@ export interface HttpDeps {
   consents?: ConsentService
   /** Cadastro privado canônico do perfil pelo responsável (P1-02/A7); exige `familyManagement`. */
   parentProfileDetails?: Parameters<typeof parentProfileDetailsRoutes>[0]['details']
+  parentAgeDeclarations?: Parameters<typeof parentAgeDeclarationRoutes>[0]['declarations']
   /** Parental directory by current guardian authority, separate from financial/legacy profiles. */
   parentLearnerDirectory?: Parameters<typeof parentLearnerDirectoryRoutes>[0]['directory']
   readGuardianAuthorization?: ReadGuardianAuthorizationService
@@ -287,6 +289,14 @@ export function createServer(deps: HttpDeps) {
         parentLearnerDirectoryRoutes({
           service: deps.familyManagement.guardians,
           directory: deps.parentLearnerDirectory,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+    if (deps.parentAgeDeclarations)
+      app.use(
+        parentAgeDeclarationRoutes({
+          service: deps.familyManagement.guardians,
+          declarations: deps.parentAgeDeclarations,
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         }),
       )

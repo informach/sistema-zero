@@ -38,9 +38,9 @@ O dashboard mostra fatos locais, ausência de agregado e recortes explicitamente
 não preenche falhas com zeros nem inventa ranking/jogos/cobertura. Gerenciar
 limites não busca uso sem read_progress; consentimentos continuam independentes.
 Mantidos ParentShell, kids-carta, fontes, tokens, avatares e componentes existentes.
-Prova visual com navegação Família→ficha e Início em320/390/768/1280 está preparada
-no workflow de interfaces, ainda sujeita a execução/inspeção. Ela usa transporte
-controlado e não substitui aceite contra Auth/Next implantados.
+Prova visual com navegação Família→ficha e Início em320/390/768/1280 integra
+o workflow de interfaces e teve a etapa executada/inspecionada como registrado
+abaixo. Ela usa transporte controlado e não substitui aceite contra Auth/Next implantados.
 
 A etapa visual de5547762a4 passou no job143207287318/run46806963926. As capturas
 Família320/1280, Progresso320/768, Permissões390 e Início1280 foram baixadas e

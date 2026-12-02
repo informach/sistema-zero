@@ -57,6 +57,15 @@ function serve(handler: (call: Call) => Response | Promise<Response>) {
       body: init?.body ? JSON.parse(String(init.body)) : null,
     }
     calls.push(call)
+    if (call.method === 'GET' && call.url.endsWith('/declaracao-etaria'))
+      return Response.json({
+        profileId: call.url.split('/')[4],
+        label: 'Sofia',
+        birthDate: details.birthDate,
+        profileAgeVersion: 1,
+        guardianAuthorizationVersion: 2,
+        status: { state: 'temporarily_unavailable', reason: 'policy_unavailable' },
+      })
     return handler(call)
   }) as typeof fetch
 }
@@ -162,7 +171,13 @@ describe('editor do perfil com cadastro canônico', () => {
     expect(calls.find((call) => call.method === 'PATCH')?.body?.changes).toEqual({
       publicNickname: 'Fada Azul',
     })
-    expect(calls.every((call) => call.url === `/api/parents/children/${id}/cadastro`)).toBe(true)
+    expect(
+      calls.every(
+        (call) =>
+          call.url === `/api/parents/children/${id}/cadastro` ||
+          (call.method === 'GET' && call.url === `/api/parents/children/${id}/declaracao-etaria`),
+      ),
+    ).toBe(true)
   })
 
   for (const guardian of [
@@ -279,7 +294,7 @@ describe('editor do perfil com cadastro canônico', () => {
     fireEvent.change(screen.getByLabelText('Apelido público'), { target: { value: 'Fada' } })
     salvar(container)
     await screen.findByDisplayValue('Sofia v6')
-    expect(calls.filter((c) => c.method === 'GET')).toHaveLength(2)
+    expect(calls.filter((c) => c.method === 'GET' && c.url.endsWith('/cadastro'))).toHaveLength(2)
     expect(destinos).toHaveLength(0)
   })
 

@@ -3,6 +3,7 @@ import { createLogger } from '@sistemazero/core/logging'
 import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
 import { createGuardianSignupRoute } from '@sistemazero/member-shell/routes/guardian-signup'
+import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
 import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
 import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
 import { createParentDashboardRoutes } from '@sistemazero/member-shell/routes/parent-dashboard'
@@ -44,6 +45,10 @@ export const parentCourseProgress = createParentCourseProgressRoutes(
   shell.gateway.gatewayFetch,
 )
 export const parentDashboard = createParentDashboardRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+export const parentAgeDeclaration = createParentAgeDeclarationRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )

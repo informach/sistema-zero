@@ -29,6 +29,7 @@ import {
   AdultRemovalPurposeSchema,
   canonicalAdultRemovalPurpose,
 } from '@sistemazero/core/account-removal/purpose'
+import { DeclareExistingProfileAgeCommandSchema } from '@sistemazero/core/assurance/parent-age-declaration'
 import type {
   ConsentContext,
   ConsentPurpose,
@@ -83,6 +84,7 @@ import { ConsentPolicyService } from '../../src/application/consents/consent-pol
 import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { ParentAgeDeclarationService } from '../../src/application/guardians/parent-age-declaration.service'
 import { ParentLearnerDirectoryService } from '../../src/application/guardians/parent-learner-directory.service'
 import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
@@ -139,6 +141,8 @@ import {
   ADULT_REMOVAL_LEASE_MS,
   DrizzleAdultRemovalSchedule,
 } from '../../src/infrastructure/persistence/drizzle/adult-removal-schedule.repository'
+import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
+import { DrizzleAssurancePolicyRepository } from '../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
 import { DrizzleConversationDeliveryLifecycleRepository } from '../../src/infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
@@ -157,6 +161,7 @@ import { DrizzleInstitutionLinkRepository } from '../../src/infrastructure/persi
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleOtpCodeRepository } from '../../src/infrastructure/persistence/drizzle/otp-code.repository'
+import { DrizzleParentAgeDeclarationRepository } from '../../src/infrastructure/persistence/drizzle/parent-age-declaration.repository'
 import { DrizzleParentLearnerDirectoryRepository } from '../../src/infrastructure/persistence/drizzle/parent-learner-directory.repository'
 import { DrizzlePasswordResetTokenRepository } from '../../src/infrastructure/persistence/drizzle/password-reset-token.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
@@ -168,6 +173,10 @@ import {
   adultRemovalCases,
   adultRemovalExecution,
   adultRemovalOperations,
+  assuranceDecisionRevocations,
+  assuranceDecisions,
+  assuranceEvidence,
+  assurancePolicies,
   auditLogs,
   schema as authSchema,
   consentPolicies,
@@ -222,6 +231,7 @@ import { guardianManagementRoutes } from '../../src/interfaces/http/routes/guard
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 import { historyIdentityInspectionRoutes } from '../../src/interfaces/http/routes/history-identity-inspection.routes'
 import { learnerProfileDetailsRoutes } from '../../src/interfaces/http/routes/learner-profile-details.routes'
+import { parentAgeDeclarationRoutes } from '../../src/interfaces/http/routes/parent-age-declaration.routes'
 import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
 import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/parent-profile-details.routes'
 import { resolveParentGatewaySession } from '../../src/interfaces/http/routes/parent-session'
@@ -362,6 +372,535 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         createdAt: at,
       })
   }
+
+  async function ageDeclarationFixture() {
+    const home = await household(),
+      operator = await newUser()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, operator))
+    const policies = new DrizzleAssurancePolicyRepository(current().db, () => now, randomUUID)
+    const [head] = await current()
+      .db.select({ id: assurancePolicies.id })
+      .from(assurancePolicies)
+      .where(
+        and(
+          eq(assurancePolicies.purpose, 'educational_access'),
+          eq(assurancePolicies.subjectKind, 'profile'),
+          eq(assurancePolicies.state, 'published'),
+        ),
+      )
+    const policy = await policies.createDraft(operator, {
+      requestId: randomUUID(),
+      purpose: 'educational_access',
+      subjectKind: 'profile',
+      policyVersion: randomUUID(),
+      rules: {
+        methods: ['declared_age', 'manual_age_review'],
+        allowedAgeBands: ['under_13', '13_to_15', '16_to_17'],
+        maxValiditySeconds: 3600,
+        onInconclusive: 'restricted_education',
+        rationale: 'Política sintética de regularização; sem aprovação operacional real.',
+      },
+    })
+    await policies.publish(operator, {
+      requestId: randomUUID(),
+      policyId: policy.id,
+      reviewedBodySha256: policy.bodySha256,
+      expectedPublishedPolicyId: head?.id ?? null,
+      confirmation: 'reviewed_policy_rules',
+    })
+    const clock = { value: now },
+      service = new ParentAgeDeclarationService(
+        new DrizzleParentAgeDeclarationRepository(current().db, randomUUID, () => clock.value),
+      )
+    const parent = actor(home.principalId),
+      view = await service.review(parent, home.profileId)
+    if (view.status.state !== 'declaration_available')
+      throw new Error('Declaração deveria estar disponível.')
+    const terms = view.status.terms
+    const command = DeclareExistingProfileAgeCommandSchema.parse({
+      requestId: randomUUID(),
+      expectedProfileAgeVersion: view.profileAgeVersion,
+      expectedGuardianVersion: view.guardianAuthorizationVersion,
+      declaration: {
+        policyId: terms.policyId,
+        policyVersion: terms.policyVersion,
+        reviewedBodySha256: terms.bodySha256,
+        methodRef: terms.methodRef,
+        confirmation: 'i_declare_birth_date_for_this_child',
+      },
+    })
+    return { ...home, parent, operator, policies, policy, clock, service, command, view }
+  }
+
+  test('regularização etária parental registra declaração insuficiente, sem admitir perfil nem conceder guarda', async () => {
+    const f = await ageDeclarationFixture()
+    const legacyName = 'Nome histórico extenso '.repeat(12)
+    await current()
+      .db.update(profiles)
+      .set({ name: legacyName, publicNickname: null })
+      .where(eq(profiles.id, f.profileId))
+    expect((await f.service.review(f.parent, f.profileId)).label).toBe(legacyName)
+    await current()
+      .db.update(profiles)
+      .set({ admissionState: 'pending' })
+      .where(eq(profiles.id, f.profileId))
+    const receipt = await f.service.declare(f.parent, f.profileId, f.command)
+    expect(receipt.profileAgeVersion).toBe(1)
+    const rows = await current()
+      .db.select()
+      .from(assuranceEvidence)
+      .where(eq(assuranceEvidence.profileId, f.profileId))
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({
+      methodKind: 'declared_age',
+      outcome: 'declared',
+      ageBand: 'under_13',
+      profileAgeVersion: 1,
+    })
+    const qualification = await new DrizzleAgeAssessmentRepository(
+      current().db,
+      () => now,
+      randomUUID,
+    ).qualify({ kind: 'profile', profileId: f.profileId }, 'educational_access')
+    expect(qualification.status).toBe('restricted_education')
+    if (qualification.status !== 'restricted_education') throw new Error('Qualificação esperada.')
+    expect(qualification.assessment).toMatchObject({
+      state: 'inconclusive',
+      confidence: 'insufficient',
+    })
+    expect((await f.service.review(f.parent, f.profileId)).status).toEqual({
+      state: 'not_required',
+      basis: 'restricted_education',
+    })
+    const [profile] = await current().db.select().from(profiles).where(eq(profiles.id, f.profileId))
+    expect(profile?.admissionState).toBe('pending')
+  })
+
+  test('regularização etária parental conserva recibo histórico após nova SID, versão etária e política retirada', async () => {
+    const f = await ageDeclarationFixture(),
+      first = await f.service.declare(f.parent, f.profileId, f.command)
+    await current()
+      .db.update(profiles)
+      .set({ birthDate: '2017-01-10', ageVersion: 2 })
+      .where(eq(profiles.id, f.profileId))
+    await f.policies.withdraw(f.operator, {
+      requestId: randomUUID(),
+      policyId: f.policy.id,
+      expectedBodySha256: f.policy.bodySha256,
+      reason: 'retired',
+    })
+    const next = await parentSession(f.principalId)
+    expect(
+      await f.service.declare({ ...f.parent, sessionId: next.sessionId }, f.profileId, f.command),
+    ).toEqual(first)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, f.profileId)),
+    ).toHaveLength(1)
+    expect(
+      await rejectionOf(() =>
+        f.service.declare(f.parent, f.profileId, { ...f.command, expectedProfileAgeVersion: 2 }),
+      ),
+    ).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
+  })
+
+  test('regularização etária parental exige principal, guarda atual e sessão própria recente', async () => {
+    const f = await ageDeclarationFixture(),
+      guest = await companion(f.profileId, ['organize_activities'])
+    expect(
+      await rejectionOf(() => f.service.review(actor(guest.userId), f.profileId)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() => f.service.declare(actor(guest.userId), f.profileId, f.command)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    const stale = await parentSession(f.principalId, Math.floor(now.getTime() / 1000) - 3600)
+    expect(
+      await rejectionOf(() =>
+        f.service.declare({ ...f.parent, sessionId: stale.sessionId }, f.profileId, f.command),
+      ),
+    ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+    await closeParentSession(f.parent)
+    expect(
+      await rejectionOf(() => f.service.declare(f.parent, f.profileId, f.command)),
+    ).toBeInstanceOf(UnauthorizedError)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, f.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('regularização etária parental recusa versões e termos alterados antes de qualquer evidência', async () => {
+    const f = await ageDeclarationFixture()
+    for (const command of [
+      { ...f.command, expectedProfileAgeVersion: 2 },
+      {
+        ...f.command,
+        declaration: { ...f.command.declaration, reviewedBodySha256: '0'.repeat(64) },
+      },
+      { ...f.command, declaration: { ...f.command.declaration, policyId: randomUUID() } },
+    ])
+      expect(
+        await rejectionOf(() => f.service.declare(f.parent, f.profileId, command)),
+      ).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
+    expect(
+      await rejectionOf(() =>
+        f.service.declare(f.parent, f.profileId, { ...f.command, expectedGuardianVersion: 2 }),
+      ),
+    ).toBeInstanceOf(GuardianVersionConflictError)
+    await current().db.update(profiles).set({ birthDate: null }).where(eq(profiles.id, f.profileId))
+    expect((await f.service.review(f.parent, f.profileId)).status).toEqual({
+      state: 'birth_date_required',
+    })
+    expect(
+      await rejectionOf(() => f.service.declare(f.parent, f.profileId, f.command)),
+    ).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, f.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('regularização etária parental não rebaixa avaliação humana vigente, vencida ou revogada', async () => {
+    const f = await ageDeclarationFixture(),
+      ages = new DrizzleAgeAssessmentRepository(current().db, () => f.clock.value, randomUUID)
+    const method = f.policy.methods.find((item) => item.kind === 'manual_age_review')
+    if (!method) throw new Error('Método humano ausente.')
+    const assessment = await ages.recordReviewed(f.operator, {
+      requestId: randomUUID(),
+      policyId: f.policy.id,
+      methodRef: method.id,
+      subject: { kind: 'profile', profileId: f.profileId },
+      expectedProfileAgeVersion: 1,
+      outcome: 'verified',
+      ageBand: 'under_13',
+      expiresAt: new Date(now.getTime() + 10_000).toISOString(),
+      reviewNote: 'Revisão humana sintética.',
+    })
+    expect((await f.service.review(f.parent, f.profileId)).status).toEqual({
+      state: 'not_required',
+      basis: 'human_verification',
+    })
+    expect(
+      await rejectionOf(() => f.service.declare(f.parent, f.profileId, f.command)),
+    ).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
+    f.clock.value = new Date(now.getTime() + 11_000)
+    expect((await f.service.review(f.parent, f.profileId)).status).toEqual({
+      state: 'manual_review_required',
+      reason: 'prior_human_review',
+    })
+    await ages.revoke(f.operator, {
+      requestId: randomUUID(),
+      assessmentId: assessment.id,
+      reason: 'policy_review',
+    })
+    expect((await f.service.review(f.parent, f.profileId)).status).toEqual({
+      state: 'manual_review_required',
+      reason: 'revoked_evidence',
+    })
+    expect(
+      await rejectionOf(() => f.service.declare(f.parent, f.profileId, f.command)),
+    ).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, f.profileId)),
+    ).toHaveLength(1)
+  })
+
+  test('regularização etária parental renova declaração vencida atomicamente e não ressuscita recibo anterior', async () => {
+    const f = await ageDeclarationFixture(),
+      first = await f.service.declare(f.parent, f.profileId, f.command)
+    f.clock.value = new Date(now.getTime() + 3_601_000)
+    const session = await parentSession(
+        f.principalId,
+        Math.floor(f.clock.value.getTime() / 1000),
+        f.clock.value,
+      ),
+      parent = { ...f.parent, sessionId: session.sessionId }
+    expect((await f.service.review(parent, f.profileId)).status.state).toBe('declaration_available')
+    const next = await f.service.declare(parent, f.profileId, {
+      ...f.command,
+      requestId: randomUUID(),
+    })
+    expect(next.assessmentId === first.assessmentId).toBe(false)
+    expect(await f.service.declare(parent, f.profileId, f.command)).toEqual(first)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceDecisionRevocations)
+        .where(eq(assuranceDecisionRevocations.decisionId, first.assessmentId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceDecisions)
+        .innerJoin(assuranceEvidence, eq(assuranceEvidence.id, assuranceDecisions.evidenceId))
+        .where(eq(assuranceEvidence.profileId, f.profileId)),
+    ).toHaveLength(2)
+  })
+
+  test('regularização etária parental confirma uma única operação concorrente e mantém nonce vinculado ao perfil', async () => {
+    const f = await ageDeclarationFixture()
+    const results = await Promise.all([
+      f.service.declare(f.parent, f.profileId, f.command),
+      f.service.declare(f.parent, f.profileId, f.command),
+    ])
+    expect(results[0]).toEqual(results[1])
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, f.profileId)),
+    ).toHaveLength(1)
+    const other = await legacyProfile(f.principalId)
+    await repository.preserveLegacyOwner(f.principalId, other, now)
+    expect(await rejectionOf(() => f.service.declare(f.parent, other, f.command))).toMatchObject({
+      code: 'AGE_ASSESSMENT_CONFLICT',
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, other)),
+    ).toHaveLength(0)
+  })
+
+  test('regularização etária parental desfaz sucessora, revogação e auditoria se a janela vencer durante o INSERT', async () => {
+    const f = await ageDeclarationFixture(),
+      first = await f.service.declare(f.parent, f.profileId, f.command)
+    f.clock.value = new Date(now.getTime() + 3_601_000)
+    const start = f.clock.value.getTime(),
+      session = await parentSession(f.principalId, Math.floor(start / 1000), f.clock.value)
+    let observed = false
+    const db = observedDatabase((query) => {
+      if (query.startsWith('insert into "auth"."assurance_decisions"')) {
+        observed = true
+        f.clock.value = new Date(start + 2001)
+      }
+    })
+    const service = new ParentAgeDeclarationService(
+        new DrizzleParentAgeDeclarationRepository(db, randomUUID, () => f.clock.value),
+      ),
+      command = { ...f.command, requestId: randomUUID() }
+    expect(
+      await rejectionOf(() =>
+        service.declare({ ...f.parent, sessionId: session.sessionId }, f.profileId, command),
+      ),
+    ).toMatchObject({ code: 'FAMILY_AUTHORITY_UNAVAILABLE' })
+    expect(observed).toBe(true)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, f.profileId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceDecisionRevocations)
+        .where(eq(assuranceDecisionRevocations.decisionId, first.assessmentId)),
+    ).toHaveLength(0)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toHaveLength(0)
+  })
+
+  test('regularização etária parental segue o principal atual B sem depender do comprador A', async () => {
+    const f = await ageDeclarationFixture(),
+      successor = await newUser(),
+      authorityId = randomUUID()
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.profileId, f.profileId),
+          eq(profileGuardians.userId, f.principalId),
+        ),
+      )
+    await current().db.insert(guardianAuthorities).values({
+      id: authorityId,
+      profileId: f.profileId,
+      userId: successor,
+      method: 'manual_review',
+      purpose: 'profile_guardianship',
+      state: 'confirmed',
+      policyVersion: 'manual-test-v1',
+      verifiedBy: f.operator,
+      evidenceRef: randomUUID(),
+      assessedAt: now,
+    })
+    await current()
+      .db.insert(profileGuardians)
+      .values({
+        profileId: f.profileId,
+        userId: successor,
+        role: 'principal',
+        state: 'active',
+        permissions: ['organize_activities'],
+        authorityDecisionRef: authorityId,
+        activationBasis: 'verified_transfer',
+        startsAt: now,
+      })
+    await current().db.update(users).set({ status: 'blocked' }).where(eq(users.id, f.principalId))
+    const result = await f.service.declare(actor(successor), f.profileId, f.command)
+    expect(result.profileId).toBe(f.profileId)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, f.profileId)))[0]
+        ?.accountUserId,
+    ).toBe(f.principalId)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(assuranceEvidence)
+          .where(eq(assuranceEvidence.profileId, f.profileId))
+      )[0]?.recordedBy,
+    ).toBe(successor)
+    expect(await rejectionOf(() => f.service.review(f.parent, f.profileId))).toBeInstanceOf(
+      UnauthorizedError,
+    )
+  })
+
+  test('regularização etária parental HTTP confere origem, contexto e contrato estrito nas rotas reais', async () => {
+    const f = await ageDeclarationFixture(),
+      parent = await parentSession(f.principalId),
+      logger = createLogger({ level: 'error' })
+    const app = new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        parentAgeDeclarationRoutes({
+          service: new GuardianService(repository, () => now),
+          declarations: f.service,
+          internalToken: 'family-http-test-internal-token',
+        }),
+      )
+    const url = `http://test/auth/parents/profiles/${f.profileId}/age-declaration`
+    const read = await app.handle(new Request(url, { headers: parent.headers }))
+    expect(read.status).toBe(200)
+    expect(read.headers.get('cache-control')).toBe('private, no-store')
+    expect(await read.json()).toMatchObject({
+      profileId: f.profileId,
+      status: { state: 'declaration_available' },
+    })
+    for (const headers of [
+      { ...parent.headers, 'x-internal-token': 'wrong' },
+      { ...parent.headers, [KIDS_IDENTITY_HEADERS.context]: 'student' },
+    ])
+      expect((await app.handle(new Request(url, { headers }))).status).toBeOneOf([401, 403])
+    const invalid = await app.handle(
+      new Request(url, {
+        method: 'POST',
+        headers: parent.headers,
+        body: JSON.stringify({ ...f.command, outcome: 'verified' }),
+      }),
+    )
+    expect(invalid.status).toBe(400)
+    const write = await app.handle(
+      new Request(url, {
+        method: 'POST',
+        headers: parent.headers,
+        body: JSON.stringify(f.command),
+      }),
+    )
+    expect(write.status).toBe(200)
+    expect(await write.json()).toMatchObject({
+      profileId: f.profileId,
+      requestId: f.command.requestId,
+    })
+  })
+
+  test('regularização etária parental espera a edição concorrente do nascimento e recusa a versão anterior', async () => {
+    const f = await ageDeclarationFixture(),
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>(),
+      attempted = Promise.withResolvers<void>()
+    const blocker = current().sql.begin(async (tx) => {
+      await tx`select id from auth.profiles where id=${f.profileId}::uuid for update`
+      locked.resolve()
+      await release.promise
+      await tx`update auth.profiles set birth_date='2017-01-10', age_version=age_version+1 where id=${f.profileId}::uuid`
+    })
+    await locked.promise
+    let observed = false
+    const db = observedDatabase((query) => {
+      if (query.includes('from "auth"."profiles"') && query.includes('for update')) {
+        observed = true
+        attempted.resolve()
+      }
+    })
+    const service = new ParentAgeDeclarationService(
+      new DrizzleParentAgeDeclarationRepository(db, randomUUID, () => now),
+    )
+    const outcome = service.declare(f.parent, f.profileId, f.command).then(
+      (value) => ({ value, error: null }),
+      (error: unknown) => ({ value: null, error }),
+    )
+    try {
+      await Promise.race([attempted.promise, outcome.then(() => undefined)])
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    expect(observed).toBe(true)
+    expect((await outcome).error).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, f.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('regularização etária parental não aceita nonce anterior usado em revisão humana ou revogação', async () => {
+    const f = await ageDeclarationFixture()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, f.principalId))
+    const ages = new DrizzleAgeAssessmentRepository(current().db, () => now, randomUUID),
+      method = f.policy.methods.find((item) => item.kind === 'manual_age_review')
+    if (!method) throw new Error('Método humano ausente.')
+    const assessment = await ages.recordReviewed(f.principalId, {
+      requestId: f.command.requestId,
+      policyId: f.policy.id,
+      methodRef: method.id,
+      subject: { kind: 'profile', profileId: f.profileId },
+      expectedProfileAgeVersion: 1,
+      outcome: 'verified',
+      ageBand: 'under_13',
+      expiresAt: new Date(now.getTime() + 10_000).toISOString(),
+      reviewNote: 'Revisão humana sintética.',
+    })
+    expect(
+      await rejectionOf(() => f.service.declare(f.parent, f.profileId, f.command)),
+    ).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
+    const requestId = randomUUID()
+    await ages.revoke(f.principalId, {
+      requestId,
+      assessmentId: assessment.id,
+      reason: 'policy_review',
+    })
+    expect(
+      await rejectionOf(() =>
+        f.service.declare(f.parent, f.profileId, { ...f.command, requestId }),
+      ),
+    ).toMatchObject({ code: 'AGE_ASSESSMENT_CONFLICT' })
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.profileId, f.profileId)),
+    ).toHaveLength(1)
+  })
 
   async function staffConversationFixture() {
     const userId = await newUser(),

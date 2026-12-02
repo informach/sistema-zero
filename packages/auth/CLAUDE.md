@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Declaração etária parental de perfil existente (02/12/2026, aceite pendente)
+
+ParentAgeDeclarationService/repository/rotas/DI próprios, GET+POST privado por
+principal+organize_activities/SID atual/login recente para gravar, incluindo
+perfil pendente. Não depende de comprador/criador; sem admissão/licença/social
+automáticos. Ledger existente, sem DDL. Hash de comando normalizado sem SID/hora,
+replay histórico sob autoridade atual antes de CAS/política; humano/revogado não
+é rebaixado. Só declaração fraca elegível é substituída atomicamente. Lock conta→
+perfil→SID→nonce→sujeito→política, janela parental original até commit; reader
+RRreadonly inclui validade positiva. SQL12/61; regressões anteriores345/1949 e
+criação62/298. Guia regularizacao-etaria-parental.md. CI/browser/implantação e
+A7/A8/A1+A2/P1-02 continuam abertos; não publicar política nem ativar V2 por isso.
+
 ## Diretório parental por guarda (02/12/2026)
 
 GET /auth/parents/learners e /:id usam ParentLearnerDirectoryService e um snapshot

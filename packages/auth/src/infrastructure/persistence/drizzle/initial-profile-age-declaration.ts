@@ -6,6 +6,7 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, sql } from 'drizzle-orm'
 import { buildAgeAssessment } from '../../../domain/assurance/age-assessment'
 import { AgeAssessmentConflictError } from '../../../domain/assurance/age-assessment.errors'
+import { requireDeclaredEducationPolicy } from '../../../domain/assurance/declared-education-policy'
 import { profileAgeBandAt } from '../../../domain/assurance/profile-age-band'
 import { readAssurancePolicyDocument } from './assurance-policy.repository'
 import type { Database } from './db'
@@ -32,16 +33,10 @@ export async function recordInitialProfileAgeDeclaration(
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended('assurance-policy:educational_access:profile', 0))`,
   )
-  const policy = await readAssurancePolicyDocument(tx, declaration.policyId)
-  if (
-    policy?.state !== 'published' ||
-    policy.purpose !== 'educational_access' ||
-    policy.subjectKind !== 'profile' ||
-    policy.policyVersion !== declaration.policyVersion ||
-    policy.bodySha256 !== declaration.reviewedBodySha256 ||
-    policy.methods.find((method) => method.id === declaration.methodRef)?.kind !== 'declared_age'
+  const policy = requireDeclaredEducationPolicy(
+    await readAssurancePolicyDocument(tx, declaration.policyId),
+    declaration,
   )
-    throw new AgeAssessmentConflictError()
   const [existing] = await tx
     .select({ id: assuranceEvidence.id })
     .from(assuranceEvidence)

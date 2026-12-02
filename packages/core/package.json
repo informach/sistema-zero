@@ -26,6 +26,7 @@
     "./profile-admission/requests": "./src/profile-admission/requests.ts",
     "./profile-admission/families": "./src/profile-admission/families.ts",
     "./assurance": "./src/assurance/index.ts",
+    "./assurance/parent-age-declaration": "./src/assurance/parent-age-declaration.ts",
     "./guardianship": "./src/guardianship/index.ts",
     "./consents": "./src/consents/index.ts",
     "./activity-library": "./src/activity-library/index.ts",

@@ -89,7 +89,7 @@ function view(row: AssessmentRow, at: Date): AgeAssuranceDecision {
     guardianAuthorityDecisionRef: null,
   })
 }
-async function assessmentById(db: ReadDb, id: string): Promise<AssessmentRow | null> {
+export async function assessmentById(db: ReadDb, id: string): Promise<AssessmentRow | null> {
   const [row] = await db
     .select({
       decision: assuranceDecisions,
@@ -119,12 +119,12 @@ async function lockAccounts(tx: Transaction, ids: string[]) {
     .orderBy(asc(users.id))
     .for('update')
 }
-async function lockOperation(tx: Transaction, actor: string, requestId: string) {
+export async function lockOperation(tx: Transaction, actor: string, requestId: string) {
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended(${`age-assessment-op:${actor}:${requestId}`}, 0))`,
   )
 }
-async function lockSubject(
+export async function lockSubject(
   tx: Transaction,
   subject: AgeAssuranceDecision['subject'],
   purpose: string,
@@ -152,7 +152,7 @@ type CurrentAgeFacts = {
   account: Pick<typeof users.$inferSelect, 'id' | 'firstName' | 'lastName'> | null
   rows: AssessmentRow[]
 }
-async function readCurrentAgeFacts(
+export async function readCurrentAgeFacts(
   db: ReadDb,
   subject: AgeAssuranceDecision['subject'],
   purpose: AssurancePurpose,
@@ -209,7 +209,7 @@ async function readCurrentAgeFacts(
 function subjectPresent(facts: CurrentAgeFacts, subject: AgeAssuranceDecision['subject']) {
   return subject.kind === 'profile' ? facts.profile?.status === 'active' : Boolean(facts.account)
 }
-function qualificationFromFacts(
+export function qualificationFromFacts(
   facts: CurrentAgeFacts,
   subject: AgeAssuranceDecision['subject'],
   purpose: AssurancePurpose,

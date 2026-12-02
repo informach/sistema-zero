@@ -1,5 +1,28 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — A7: regularização etária parental preparada, sem aceite de implantação.**
+Percurso Core/Auth/DI/GET+POST/Gateway/BFF/Kids na ficha privada: principal+ação,
+SID atual e login recente; declaração educativa insuficiente, sem admissão,
+licença ou consentimentos automáticos. Recibo histórico separado do estado
+atual; revisão humana e revogação preservadas; substituição declaratória
+atômica. Sem migration nova ou publicação de política remota. SQL dirigido12/61,
+regressões345/1949 e criação62/298; UI40/155, transportes34/254, Core3/22,
+domínio18/48 e Gateway3/170. Review independente achou404 de rota interpretado
+como recusa; corrigido/coberto nos dois métodos. Browser responsivo preparado
+no ensaio do cadastro, ainda precisa CI/inspeção do novo SHA. Guia
+[regularização etária parental](regularizacao-etaria-parental.md).
+
+4f2d7f412 passou quatro grupos de tipos46808351728 e interfaces46808351767.
+O global554/run46806963938 falhou em quatro testes Kids: três fixtures ainda
+tratavam a leitura nova do menu como comando comercial; corrigidas mantendo
+payloads financeiros exatos,23/88. O quarto expôs bug real: retirar escopo
+Pinta no Molda criava espelho legado. Sem escopo agora é persistência local;
+CAS só com escopo. Ensaio com resposta CAS retida reproduz RED e preserva
+paleta/modelo após correção; nenhum prazo ou gate foi ampliado/dispensado.
+O global4f2/run46808351638 continua exigido e seu código antecede essas correções.
+Auth READONLY segue d560c24. A7/A8/A1+A2/046002/003/P1-02, teste remotoA→B e
+limpeza continuam abertos. Não ativar V2 ou remover dados por ter variáveis.
+
 **02/12 — conferência visual e correção de indisponibilidade parental.**
 5547762a4 passou a etapa de navegador do percurso por guarda em320/390/768/1280.
 Artifact15568299058/hash67c16a578eeaf5672b44358e88e9c4587b937f96d3cfdc7635f9459fb8ea177c
