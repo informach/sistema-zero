@@ -43,6 +43,9 @@ export const GAME_3D_LIFECYCLE: RuntimeLifecycleContract = {
   // encerra listeners e timers do código gerado antes de cada execução.
   managedProjectRun: true,
   restartMethod: 'restart',
+  // Pausa do anfitrião (separada do fim de jogo da criança): solta as teclas e congela a partida.
+  pauseMethod: 'pause',
+  resumeMethod: 'resume',
   disposeMethod: 'disposeAll',
 }
 
