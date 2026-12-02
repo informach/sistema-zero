@@ -1,5 +1,12 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 —052 unidade2 fonte revisada, gates/implantação pendentes.**
+Primeira recusada com desconto/zero ciclos passa no retry explícito pelo valor
+correto, sem alterar renovação, repetir POST incerto ou consentimento. SQL34/130;
+regressão SQL232/978 e unit/app/HTTP524/1616 verdes, revisão independente limpa.
+Unidade1ec5 publicada; unidade2 exige publicação/gates. Sem DDL/débito real.
+P1-05 permanece aberta; P1-02 externa e P1-09 em conferência, sem aceite.
+
 **02/12 —052 unidade1 fonte revisada, sem aceite do fluxo completo.**
 Preserva primeira assinatura/cobrança recusada ou incerta, não cancela por24h;
 configuração explícita+GET pósPUT protege preço. Regressão524/1616, SQL219/941

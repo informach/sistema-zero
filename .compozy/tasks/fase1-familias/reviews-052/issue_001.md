@@ -30,3 +30,10 @@ configuração pela projeção estrita e GET posterior ao PUT. RED5/6, regressã
 524/1616, SQL219/941, probe3/65; revisão independente sem novos achados.
 Permanece pending: unidade2 (regularização consentida da primeira com desconto),
 gates do novo SHA, preflight dos pedidos legados e aceite integrado.
+
+Unidade2 também corrigida no código: chargeAmount por ID em intenção/POST,
+notificação e confirmação SQL; primeira descontada admite retry explícito com
+zero ciclos, fonte do preço futuro e período vigente. Resposta perdida só GET,
+sem repetir token/débito. RED21/2→SQL34/130; regressão SQL232/978 e524/1616.
+Revisão independente limpa. Status continua pending pelos gates/rollout,
+inventário dos pedidos antigos e aceite integrado, não por falta da unidade2.

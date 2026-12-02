@@ -1,5 +1,20 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — root:052 unidade2 revisada no código.**
+Retry explícito da mesma primeira cobrança de4850, renovação9700 e cycles0;
+chargeAmount em todas as cercas, inclusive confirmação transacional. Exige
+preço futuro correto na fonte, período canônico vigente e consentimento;
+UNKNOWN não reutiliza token/POST, conferência só GET com audit existente.
+RED SQL21/2→34/130, regressão PaymentsSQL232/978 e unit/app/HTTP524/1616 verdes.
+Sete fontes inválidas, duas abas e alterações pósconsentimento cobertas;
+revisão independente limpa. Sem DDL/efeitos reais. ec5f1377d/unidade1 publicada,
+gates ainda em execução; unidade2 exige novo SHA/gates.052/P1-05 permanecem
+abertas até qualificação, preflight legado e aceite real. P1-02 segue externa.
+
+ec5f1377d: sete SQL46885121044 verdes e tipos financeiro/identidade/aprendizagem
+46885121072 verdes; interfaces ainda em execução. Probe atualizado3/65 e exit0,
+com limpeza dos três bancos. CI geral pendente, sem aprovação presumida.
+
 **02/12 — root:052 unidade1 corrigida; unidade2 continua pendente.**
 Preparação preserva assinatura/cobrança em recusa HTTP400/422, FAILED/PENDING
 e após24h. Preço futuro tem projeção explícita; PUT absoluto com resposta

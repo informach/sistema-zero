@@ -67,15 +67,25 @@ Arquivos: RetrySubscriptionChargeService, ConfirmSubscriptionRetryService,
 notificação e repositório de operação. Reutilizar consentimento/execução única
 existentes; mudar apenas as cercas que confundem preço cheio e preço da cobrança.
 
-- [ ] RED SQL: primeira FAILED de4850, renovação9700, cyclesCompleted0; consentir
+- [x] RED SQL: primeira FAILED de4850, renovação9700, cyclesCompleted0; consentir
   retry da mesma charge, sem nova assinatura. UNKNOWN mantém proibição de repetir
   POST/token; conferência posterior apenas GET, com audit/outbox existentes.
-- [ ] Usar chargeAmount(chargeId) em todas as cercas de aplicação e SQL. Fonte
+- [x] Usar chargeAmount(chargeId) em todas as cercas de aplicação e SQL. Fonte
   canônica identifica primeira cobrança; contador não concede permissão.
-- [ ] Para primeira promocional, retry só com preço futuro confirmado na fonte.
+- [x] Para primeira promocional, retry só com preço futuro confirmado na fonte.
   Sem período original vigente/prova/consentimento/autoridade, nenhum POST.
-- [ ] Provar duas abas, resposta perdida, valor/família/período divergentes e
+- [x] Provar duas abas, resposta perdida, valor/família/período divergentes e
   cancelamento concorrente; regressão de renovação comum continua verde.
+
+Unidade2: RED SQL21/2→GREEN34/130, incluindo duas abas, sete projeções inválidas,
+mudanças de preço/cancelamento/vencimento após consentimento e confirmação SQL
+por GET depois de ACK perdido. Regressão SQL completa232/978 (21 arquivos) e
+aplicação/unit/HTTP524/1616 sem falhas/skips. Revisão independente somente leitura
+sem achados. Sem DDL nem chamada financeira real. Unidade1 publicada ec5f1377d;
+esta unidade ainda precisa seu SHA, gates e qualificação de implantação.
+Probe posterior Payments/Funnel/Members3/65 verde e exit0. ec5f1377d passou sete
+SQL46885121044; tipos46885121072 financeiro/identidade/aprendizagem verdes,
+interfaces em execução na consulta. CI geral não aprovado.
 
 ## 3. Revisão e gates
 

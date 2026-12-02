@@ -23,9 +23,17 @@ antes da próxima cobrança, sem inventar cancelamento CONSUMER. Pedido explíci
 preserva autor/origem e fica com o executor central. Antes do corte, inventariar
 pedidos legados `system:first-charge-*` já persistidos: a correção não reclassifica
 histórico nem impede que um executor antigo execute tais pedidos. Venda permanece
-desligada até qualificação. A regularização explícita da primeira cobrança ainda
-é unidade2 do plano `2026-12-02-primeira-cobranca-recuperavel-p1-05.md`; esta mudança
-de preparação isolada não declara todo o fluxo recuperável aceito.
+desligada até qualificação.
+
+Regularização explícita usa a mesma cobrança e o consentimento existente. O valor
+é `chargeAmount(chargeId)` em aplicação, conciliação e confirmação SQL: primeiro
+ciclo de4850 e renovação9700 continuam distintos. Zero ciclos pagos não impede
+conferir uma primeira cobrança identificada; contador não concede autorização.
+Primeira promocional exige preço futuro confirmado na fonte, período canônico
+vigente e nova conferência depois do consentimento. Ausência de prova bloqueia
+o POST. Resposta perdida conserva UNKNOWN/token usado; conferência posterior
+somente GET, com autoria e período auditados, sem novo débito. Duas abas disputam
+a mesma operação CAS. Fonte corrigida não é aceite integrado ou liberação de venda.
 
 ## Fluxo
 

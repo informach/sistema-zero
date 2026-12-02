@@ -1,5 +1,10 @@
 # Implementação da fase 1
 
+02/12:052 unidade2 revisada no código: retry consentido da primeira descontada,
+mesma cobrança e prova canônica/preço futuro. SQL34/130; regressão232/978 e
+524/1616 verdes, revisão limpa. Novo SHA/gates/rollout e aceite pendentes.
+P1-05 em andamento; P1-02 externa, P1-09 segue em conferência.
+
 02/12:052 unidade1 revisada no código: preservação de cobrança recuperável e
 configuração com prova explícita.524/1616 +SQL219/941 +probe3/65 verdes. Retry
 consentido inicial/unidade2 pendente, gates/rollout sem aceite.336 sete SQL
