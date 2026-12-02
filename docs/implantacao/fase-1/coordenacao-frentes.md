@@ -34,6 +34,32 @@ pela coordenação, preservando UNKNOWN e assinatura recuperável. A nova tarefa
 não autoriza P1-06/07/08 nem retomar os arquivos financeiros. Bolsa não simula
 pagamento e não libera oferta. P1-09 ainda não foi iniciada/aceita por este registro.
 
+**02/12 — registro da frente P1-09 (sessão ex-P1-05, checkout D:/sz-p104-20261201).**
+Iniciada sobre `e2e6a79e2`. O commit local `6bfa7a7f4` da P1-05 saiu do HEAD e
+está preservado em `D:/sz-p105-preservado/` (bundle verificado + patch); não entra
+na P1-09. Decisões da direção: quem indica não aprova (aprovação só admin/superadmin
+e sempre outra pessoa); revogar devolve ao orçamento só o período ainda não iniciado.
+
+- **Migration reservada:** Members **0203** (última publicada 0202; sem outra reserva
+  neste documento), somente pelo gerador oficial, com tabelas novas `scholarship_*`.
+  Nenhum DDL nas tabelas de direitos (`access_grant_sources` já aceita `scholarship`).
+- **Módulos próprios:** `packages/core/src/scholarships/`, `packages/members/src/{domain,application}/scholarships/`,
+  repositório/rotas/composição próprios das bolsas no Members,
+  `packages/api-gateway/src/infrastructure/config/scholarship-routes.ts`,
+  `packages/admin/src/app/admin/bolsas/` (dentro do guarda de papel do admin, em vez de
+  `src/app/scholarships`), BFF `admin/src/{server,app/api}/scholarships`, testes e guia `bolsas.md`.
+- **Ganchos em arquivos compartilhados (só para as bolsas):** `members/.../schema.ts`
+  (tabelas novas), `members/src/composition-root.ts` e `interfaces/http/server.ts`
+  (1–2 linhas cada, mais o ciclo), `api-gateway/gateway.config.ts` (1 linha),
+  `core/package.json` (export `./scholarships`), `admin/.../nav.ts` (1 item),
+  `community-kids/src/app/pais/conta` (cartão e BFF da família),
+  `messaging/scripts/seed-templates.ts` (4 templates, sem rodar seed) e
+  `.github/workflows/{ci,familias-escolas-sql,familias-escolas-ui}.yml` (provas).
+- **Contratos consumidos sem alteração:** Auth `legacy-family-bridge` (perfil → família,
+  Members direto) e `family-authority` (`manage_family`), Core `benefitDelivery`/
+  `FamilyOfferBenefits` e as funções em processo da P1-03. Nenhuma mudança em Auth,
+  Funnel, Payments, Referrals ou Institutions; a cortesia do Lote 16 fica para decisão.
+
 **02/12 — perfil e Jornada adulta cercados; captura coletiva corrigida.**
 O save do perfil adulto e freezeGranted agora consultam o mesmo predicado
 terminal adulto do armazenamento nativo. Captura exclui encerrados antes da
