@@ -1,5 +1,14 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — entrega A7 externa integrada e provas ajustadas pela coordenação.**
+cd05e81d1/6bc2e4312 revisados, merge sem conflito sobre os ajustes locais.
+Auth monta consentimentos/cadastro parentais e padroniza parâmetroid. Removidas
+dependênciasnever/casts novos das fixtures, DTOs/ator/alvo/contexto/hash conferidos,
+GET/PATCH positivos e sessão revogada. Admissão+consentimento+cadastro no mesmo
+servidor: RED realMemoirist0/1 ao restaurar parâmetro anterior, restaurado antes
+da publicação; GREEN147/614. SQL parental33/197. Review final limpo. Guia
+revisao-integracao-a7.md. NovoCI obrigatório; A7/A8/P1-02 e remoção remota abertas.
+
 **01/12 — página durável de acompanhamento e fixture nativa em qualificação.**
 Base920 passou interfaces46779668540, SQL46779668447/7serviços e tipos46779668535/
 4lanes.047001 permanece aberta: review do fluxo real encontrou alvo ausente da

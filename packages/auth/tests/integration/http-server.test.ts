@@ -1,5 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ConsentDecisionSchema, ParentConsentReviewSchema } from '@sistemazero/core/consents'
+import {
+  ParentProfileDetailsReceiptSchema,
+  ParentProfileDetailsSchema,
+  type VerifiedActor,
+  VerifiedActorSchema,
+} from '@sistemazero/core/family-identity'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { parseKidsSessionClaim, sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -17,10 +24,14 @@ import { SearchProfilesService } from '../../src/application/admin/search-profil
 import { SetUserPasswordService } from '../../src/application/admin/set-password/set-user-password.service'
 import { UpdateUserService } from '../../src/application/admin/update-user/update-user.service'
 import { AssuranceService } from '../../src/application/assurance/assurance.service'
+import { ConsentService } from '../../src/application/consents/consent.service'
 import { EnsureBuyerService } from '../../src/application/ensure-buyer/ensure-buyer.service'
 import { GetMeService } from '../../src/application/get-me/get-me.service'
 import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
+import { GuardianService } from '../../src/application/guardians/guardian.service'
+import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { GuardianshipPolicyService } from '../../src/application/guardians/guardianship-policy.service'
+import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ChangeImpersonationModeService } from '../../src/application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from '../../src/application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from '../../src/application/impersonation/exchange-impersonation-token.service'
@@ -30,6 +41,7 @@ import { AdultRemovalOperationService } from '../../src/application/internal/adu
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
 import { ReadAdultRemovalPurposeService } from '../../src/application/internal/read-adult-removal-purpose.service'
+import { ReadAdultRemovalRecoveryService } from '../../src/application/internal/read-adult-removal-recovery.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
@@ -47,6 +59,7 @@ import { ResetPasswordService } from '../../src/application/password-reset/reset
 import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
 import { CreateProfileService } from '../../src/application/profiles/create-profile.service'
 import { ExitProfileSessionService } from '../../src/application/profiles/exit-profile-session.service'
+import { FamilyProfileCreationService } from '../../src/application/profiles/family-profile-creation.service'
 import { GetPublicProfileService } from '../../src/application/profiles/get-public-profile.service'
 import { LearnerProfileDetailsService } from '../../src/application/profiles/learner-profile-details.service'
 import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
@@ -58,6 +71,7 @@ import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { RegisterService } from '../../src/application/register/register.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import type { AccessIdentityRepository } from '../../src/domain/ports/access-identity-repository.port'
+import type { FamilyRepository } from '../../src/domain/ports/family-repository.port'
 import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/profile/conversation-delivery-lifecycle.errors'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
@@ -69,7 +83,7 @@ import type { UserRole } from '../../src/domain/user/user.role'
 import type { UserStatus } from '../../src/domain/user/user.status'
 import { Email } from '../../src/domain/value-objects/email'
 import type { Env } from '../../src/infrastructure/config/env'
-import { createServer } from '../../src/interfaces/http/server'
+import { createServer, type HttpDeps } from '../../src/interfaces/http/server'
 import {
   FakeMessagingClient,
   FakeProfileAllowanceGateway,
@@ -91,6 +105,40 @@ const COMMUNITY_URL = 'http://localhost:3007'
 const KIDS_COMMUNITY_URL = 'http://localhost:3008'
 const INTERNAL_TOKEN = 'internal-token-de-teste'
 
+const unexpectedFamilyHttpCall = async () => {
+  throw new Error('Operação familiar fora do recorte HTTP.')
+}
+function familyHttpManagement(
+  resolveParentSessionActor: FamilyRepository['resolveParentSessionActor'] = unexpectedFamilyHttpCall,
+) {
+  return {
+    guardians: new GuardianService(
+      {
+        readManagement: unexpectedFamilyHttpCall,
+        resolveParentSessionActor,
+        listGuardedProfiles: unexpectedFamilyHttpCall,
+        createForPrincipal: unexpectedFamilyHttpCall,
+        listForUser: unexpectedFamilyHttpCall,
+        authorizeMember: unexpectedFamilyHttpCall,
+        authorizeGuardian: unexpectedFamilyHttpCall,
+        preserveLegacyOwner: unexpectedFamilyHttpCall,
+        revokeCompanion: unexpectedFamilyHttpCall,
+      },
+      () => new Date(),
+    ),
+    invitations: new GuardianInvitationService(
+      {
+        preview: unexpectedFamilyHttpCall,
+        issue: unexpectedFamilyHttpCall,
+        withdraw: unexpectedFamilyHttpCall,
+        accept: unexpectedFamilyHttpCall,
+      },
+      () => new Date(),
+      randomUUID,
+    ),
+  }
+}
+
 function buildApp(
   opts: {
     otpCooldownSeconds?: number
@@ -103,11 +151,12 @@ function buildApp(
     adultRemovalPurpose?: ReadAdultRemovalPurposeService
     adultRemovalCases?: AdultRemovalCaseService
     adultRemovalOperations?: AdultRemovalOperationService
-    familyManagement?: never
-    consents?: never
-    parentProfileDetails?: never
+    familyManagement?: HttpDeps['familyManagement']
+    familyProfiles?: HttpDeps['familyProfiles']
+    consents?: HttpDeps['consents']
+    parentProfileDetails?: HttpDeps['parentProfileDetails']
     adultRemovalFinalizations?: { read(id: string): Promise<null> }
-    adultRemovalRecovery?: never
+    adultRemovalRecovery?: HttpDeps['adultRemovalRecovery']
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -303,6 +352,7 @@ function buildApp(
     adultRemovalCases: opts.adultRemovalCases,
     adultRemovalOperations: opts.adultRemovalOperations,
     familyManagement: opts.familyManagement,
+    familyProfiles: opts.familyProfiles,
     consents: opts.consents,
     parentProfileDetails: opts.parentProfileDetails,
     adultRemovalFinalizations: opts.adultRemovalFinalizations as never,
@@ -4146,7 +4196,11 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
         read: record as never,
       }),
       adultRemovalFinalizations: { read: async () => null },
-      adultRemovalRecovery: { execute: record } as never,
+      adultRemovalRecovery: new ReadAdultRemovalRecoveryService({
+        read: async () => {
+          throw new Error('Esta prova não deve consultar a recuperação.')
+        },
+      }),
     }),
     userId = randomUUID(),
     sessionId = randomUUID(),
@@ -4195,18 +4249,30 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
 })
 
 test('consentimentos e cadastro canônico estão montados só para a sessão do responsável', async () => {
-  const seen: { userId: string; sessionId: string }[] = [],
-    record = async (actor: { userId: string; sessionId: string }) => {
-      seen.push(actor)
-      return { ok: true }
+  const unexpected = async () => {
+      throw new Error('Operação fora do recorte desta prova HTTP.')
     },
+    seen: { userId: string; sessionId: string }[] = [],
     { app } = buildApp({
-      familyManagement: {
-        guardians: { currentParentActor: async () => null },
-        invitations: {},
-      } as never,
-      consents: { review: record, record } as never,
-      parentProfileDetails: { read: async () => null, edit: async () => null } as never,
+      familyManagement: familyHttpManagement(),
+      consents: new ConsentService({
+        review: async (actor, selection) => {
+          seen.push(actor)
+          return ParentConsentReviewSchema.parse({
+            selection,
+            policy: null,
+            ownDecision: null,
+            effective: { state: 'temporarily_unavailable', reason: 'policy_unavailable' },
+            custody: 'family_account',
+            blockedByGeneralDecision: false,
+            reauthenticationRequired: false,
+            canAllow: false,
+          })
+        },
+        record: unexpected,
+        current: unexpected,
+      }),
+      parentProfileDetails: new ParentProfileDetailsService({ read: unexpected, edit: unexpected }),
     }),
     userId = randomUUID(),
     sessionId = randomUUID(),
@@ -4224,7 +4290,9 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
     review = `/auth/profiles/${profileId}/consents/review?purpose=voice_messages&contextKind=platform`,
     request = (headers: Record<string, string>) =>
       app.handle(new Request(`http://localhost${review}`, { headers }))
-  expect((await request(parent)).status).toBe(200)
+  const response = await request(parent)
+  expect(response.status).toBe(200)
+  expect(ParentConsentReviewSchema.parse(await response.json()).selection.profileId).toBe(profileId)
   expect(seen).toEqual([{ userId, sessionId }])
   expect((await request({ ...parent, 'x-auth-impersonator-id': randomUUID() })).status).toBe(403)
   expect((await request({ ...parent, 'x-auth-account-id': randomUUID() })).status).toBe(403)
@@ -4236,7 +4304,7 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
         requestId: randomUUID(),
         purpose: 'voice_messages',
         context: { kind: 'platform' },
-        decision: 'granted',
+        decision: 'allow',
         expectedSequence: 0,
         replacesDecisionId: null,
         policyId: randomUUID(),
@@ -4254,6 +4322,154 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
     }),
   )
   expect(details.status).toBe(401)
+})
+
+test('composição parental monta admissão, consentimentos e cadastro juntos; GET e PATCH preservam ator e alvo', async () => {
+  const userId = randomUUID(),
+    sessionId = randomUUID(),
+    profileId = randomUUID(),
+    policyId = randomUUID(),
+    workshopId = randomUUID(),
+    now = new Date(),
+    actor = VerifiedActorSchema.parse({
+      actorId: userId,
+      sessionId,
+      familyId: null,
+      kind: 'adult',
+      effectiveProfileId: null,
+      supportCaseId: null,
+      authorizationVersion: 1,
+    }),
+    detailsCalls: { actor: VerifiedActor; profileId: string; commandHash?: string }[] = [],
+    consentCalls: { userId: string; sessionId: string; profileId: string }[] = []
+  let live = true
+  const { app } = buildApp({
+    familyManagement: familyHttpManagement(async (id, sid) => {
+      if (!live || id !== userId || sid !== sessionId) return null
+      return {
+        actor,
+        authenticatedAt: Math.floor(now.getTime() / 1000),
+        expiresAt: new Date(now.getTime() + 60000).toISOString(),
+      }
+    }),
+    familyProfiles: {
+      creation: new FamilyProfileCreationService(
+        { prepare: unexpectedFamilyHttpCall },
+        { change: unexpectedFamilyHttpCall, view: unexpectedFamilyHttpCall },
+        () => now,
+        silentLogger,
+        { list: unexpectedFamilyHttpCall },
+      ),
+      terms: { current: unexpectedFamilyHttpCall },
+    },
+    consents: new ConsentService({
+      review: unexpectedFamilyHttpCall,
+      current: unexpectedFamilyHttpCall,
+      record: async (parent, command) => {
+        consentCalls.push({ ...parent, profileId: command.profileId })
+        return ConsentDecisionSchema.parse({
+          id: command.requestId,
+          profileId: command.profileId,
+          userId: parent.userId,
+          purpose: command.purpose,
+          context: command.context,
+          decision: command.decision,
+          sequence: 1,
+          guardianAuthorizationVersion: 1,
+          authorityDecisionRef: policyId,
+          policyId: command.policyId,
+          policyVersion: 'fixture-v1',
+          textVersion: 'fixture-v1',
+          textSha256: 'a'.repeat(64),
+          replacesDecisionId: null,
+          createdAt: now.toISOString(),
+          expiresAt: null,
+        })
+      },
+    }),
+    parentProfileDetails: new ParentProfileDetailsService({
+      read: async (parent, id) => {
+        detailsCalls.push({ actor: parent, profileId: id })
+        return ParentProfileDetailsSchema.parse({
+          profileId: id,
+          detailsVersion: 1,
+          guardianAuthorizationVersion: 1,
+          fullName: 'Perfil da prova',
+          publicNickname: null,
+          birthDate: null,
+          avatarUrl: null,
+          whatsapp: null,
+          identityConfirmed: true,
+        })
+      },
+      edit: async (parent, id, command, commandHash) => {
+        detailsCalls.push({ actor: parent, profileId: id, commandHash })
+        return ParentProfileDetailsReceiptSchema.parse({
+          requestId: command.requestId,
+          profileId: id,
+          detailsVersion: 2,
+        })
+      },
+    }),
+  })
+  const headers = {
+    'x-internal-token': INTERNAL_TOKEN,
+    'x-auth-user-id': userId,
+    'x-auth-user-role': 'customer',
+    'x-auth-user-status': 'active',
+    'x-auth-kids-context': 'parent',
+    'x-auth-kids-auth-time': String(Math.floor(now.getTime() / 1000)),
+    'x-auth-kids-session-id': sessionId,
+  }
+  const recorded = await app.handle(
+    post(
+      `/auth/profiles/${profileId}/consents`,
+      {
+        requestId: randomUUID(),
+        purpose: 'voice_messages',
+        context: { kind: 'workshop_session', sessionId: workshopId },
+        decision: 'deny',
+        expectedSequence: 0,
+        replacesDecisionId: null,
+        policyId,
+      },
+      headers,
+    ),
+  )
+  expect(recorded.status).toBe(201)
+  expect(ConsentDecisionSchema.parse(await recorded.json())).toMatchObject({
+    profileId,
+    userId,
+    purpose: 'voice_messages',
+    context: { kind: 'workshop_session', sessionId: workshopId },
+    decision: 'deny',
+  })
+  expect(consentCalls).toEqual([{ userId, sessionId, profileId }])
+  const path = `/auth/parents/profiles/${profileId}/details`,
+    response = await app.handle(new Request(`http://localhost${path}`, { headers }))
+  expect(response.status).toBe(200)
+  expect(ParentProfileDetailsSchema.parse(await response.json()).profileId).toBe(profileId)
+  const command = {
+      requestId: randomUUID(),
+      expectedDetailsVersion: 1,
+      expectedGuardianVersion: 1,
+      changes: { name: 'Nome conferido' },
+    },
+    patch = post(path, command, headers)
+  const changed = await app.handle(new Request(patch, { method: 'PATCH' }))
+  expect(changed.status).toBe(200)
+  expect(ParentProfileDetailsReceiptSchema.parse(await changed.json())).toEqual({
+    requestId: command.requestId,
+    profileId,
+    detailsVersion: 2,
+  })
+  expect(detailsCalls).toEqual([
+    { actor, profileId },
+    { actor, profileId, commandHash: sha256Hex(JSON.stringify({ profileId, command })) },
+  ])
+  live = false
+  expect((await app.handle(new Request(`http://localhost${path}`, { headers }))).status).toBe(401)
+  expect(detailsCalls).toHaveLength(2)
 })
 
 test('fonte de propósito adulto está registrada e não aceita aprovação/identidade do navegador', async () => {

@@ -195,6 +195,17 @@
           "scope": "Políticas v2 preservam história infantil/ambígua; recibos antigos não mudam. Não finaliza remoção nem encerra P1-02."
         },
         {
+          "kind": "a7_parental_route_composition_review",
+          "sourceCommit": "cd05e81d1",
+          "sourceMerge": "6bc2e4312",
+          "guide": "docs/implantacao/fase-1/revisao-integracao-a7.md",
+          "routeCollisionRed": "0pass/1fail; Memoirist conflicting parameter names in actual composed server",
+          "httpAndScannerGreen": "147pass/0fail/614asserts",
+          "parentalSql": "33pass/0fail/197asserts",
+          "independentReview": "clean_after_typed_ports_dto_and_positive_composition_proofs",
+          "scope": "Integra montagem real, consentimentos e cadastro privados; não encerra A7/A8/P1-02 nem executa teste remoto destrutivo."
+        },
+        {
           "kind": "coordinator_durable_adult_removal_schedule",
           "guide": "docs/implantacao/fase-1/agendamento-remocao-adulta.md",
           "reviewPath": ".compozy/tasks/fase1-familias/reviews-046/issue_005.md",
@@ -1695,19 +1706,19 @@
     }
   ],
   "verificationAtHead": {
-    "sha": "25ddf8361278b9fbfb31aff7403eb494ebcee7ee",
+    "sha": "9206362150c06febfc269e43a8e10a9d672c295e",
     "sql": {
-      "runId": 46772874157,
+      "runId": 46779668447,
       "result": "success",
       "services": 7
     },
     "types": {
-      "runId": 46772874271,
+      "runId": 46779668535,
       "result": "success"
     },
-    "interfaces": { "runId": 46772874216, "result": "success" },
-    "globalCi": { "runId": 46772874281, "result": "in_progress_at_last_read" },
-    "qualification": "Base integrada antes da recuperação Admin. Não cobre o delta posterior, não comprova rollout e não equivale à homologação da fase1."
+    "interfaces": { "runId": 46779668540, "result": "success" },
+    "globalCi": { "runId": 46779668518, "result": "cancelled_by_pending_concurrency_replacement" },
+    "qualification": "Base integrada antes da página de acompanhamento por referência, da fixture nativa Pinta e da entrega A7. Não cobre esses deltas, não comprova rollout e não equivale à homologação da fase1."
   },
   "updatedAt": "2026-11-30T03:39:04.936345+00:00"
 }

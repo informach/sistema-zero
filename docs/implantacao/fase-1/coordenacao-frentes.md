@@ -1,5 +1,12 @@
 # Coordenação das frentes — fase 1
 
+Entrega A7cd05e81d1/6bc2e4312 recebida e integrada pela coordenação com revisão
+do código, correção das fixtures semnevers e prova conjunta real do roteador.
+RED de colisãoMemoirist confirmado, GREENHTTP+scanner147/614, SQLparental33/197,
+review final limpo. Não equivale a A7 completo ou implantação. Detalhes em
+[revisão da integração A7](revisao-integracao-a7.md). Todos os ajustes continuam
+com a coordenadora. Interfaces/tipos/CI do conjunto seguinte ainda obrigatórios.
+
 ## Roteiro A6 conferido pela coordenação —01/12,21:25BRT
 
 Direção reiterou roteiro de staging e próximos blocosA7/A8/corte conjuntoA1+A2.
