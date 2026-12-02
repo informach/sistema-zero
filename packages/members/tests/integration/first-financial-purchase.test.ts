@@ -26,6 +26,7 @@ import { migrate } from '../../../payments/tests/drizzle-migrator'
 import { GrantEntitlementService } from '../../src/application/grant-entitlement/grant-entitlement.service'
 import { PrepareFinancialPurchaseService } from '../../src/application/grant-entitlement/prepare-financial-purchase.service'
 import { ReceiveFinancialPurchaseService } from '../../src/application/grant-entitlement/receive-financial-purchase.service'
+import { ReconcileFulfilledFinancialSourceService } from '../../src/application/grant-entitlement/reconcile-fulfilled-financial-source.service'
 import { ManageEntitlementService } from '../../src/application/manage-entitlement/manage-entitlement.service'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { FinancialSourceUnavailableError } from '../../src/domain/entitlement/financial-source.errors'
@@ -283,21 +284,55 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         return row
       }
       const context = { expectedConsumerId: consumerId }
-      async function normalize(connection = members) {
-        const observed = await journal.observe(source, consumerId),
-          observation = await journal.resolveCurrent(observed.reference, consumerId),
-          [head] = await rig.db
-            .sql`select contract_hash from members.financial_entitlement_source_heads where source_kind=${source.kind} and source_id=${source.id}`
-        if (!head) throw new Error('Controlled original financial head is missing')
-        return new DrizzleFinancialSourceUnitOfWork(connection.db, clock).run(
-          {
-            accountId: grant.userId,
-            expectedConsumerId: consumerId,
-            requested: observation.reference,
-            observation,
-            contractHash: head.contract_hash,
+      function reconciler(
+        connection = members,
+        overrides: Partial<
+          ConstructorParameters<typeof ReconcileFulfilledFinancialSourceService>[0]
+        > = {},
+      ) {
+        return new ReconcileFulfilledFinancialSourceService({
+          clock,
+          contracts: new DrizzlePurchaseContractRepository(connection.db),
+          financial: new DrizzleFinancialSourceUnitOfWork(connection.db, clock),
+          recovery: {
+            async recover(request, context) {
+              await connection.db.execute(sql`select 1`)
+              const current = await journal.resolveCurrent(
+                request.reference,
+                context.expectedConsumerId,
+              )
+              // The immutable original came from this fixture before native Payments creation;
+              // the private Funnel lookup is exercised separately against its own real SQL.
+              return {
+                version: 1,
+                status: 'resolved',
+                accountId: grant.userId,
+                receipt: {
+                  ...structuredClone(grant.financialPurchase),
+                  reference: current.reference,
+                },
+              }
+            },
           },
-          (scope) => scope.normalizeRights(),
+          accounts: {
+            async isActive(accountId) {
+              await connection.db.execute(sql`select 1`)
+              return accountId === grant.userId
+            },
+          },
+          authority: {
+            async refresh(request, context) {
+              await connection.db.execute(sql`select 1`)
+              return journal.resolveCurrent(request.reference, context.expectedConsumerId)
+            },
+          },
+          ...overrides,
+        })
+      }
+      async function normalize(connection = members) {
+        return reconciler(connection).execute(
+          { reference: grant.financialPurchase.reference },
+          context,
         )
       }
       return {
@@ -311,6 +346,7 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         cash,
         paidAt,
         normalize,
+        reconciler,
         grantLegacy: () =>
           grantService(members).execute({
             ...grant,
@@ -329,6 +365,290 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
           }),
       }
     }
+
+    test('an original pending recovery performs no transaction or buyer lookup', async () => {
+      const f = await fixture(),
+        before = await f.counts()
+      const service = f.reconciler(members, {
+        recovery: {
+          async recover(request) {
+            return { version: 1, status: 'buyer-required', reference: request.reference }
+          },
+        },
+        accounts: {
+          async isActive() {
+            throw new Error('A pending original cannot request a buyer lookup')
+          },
+        },
+        financial: {
+          async run() {
+            throw new Error('A pending original cannot open a grant transaction')
+          },
+        },
+      })
+      expect(
+        await service.execute({ reference: f.grant.financialPurchase.reference }, f.context),
+      ).toMatchObject({ status: 'recovery-required', reason: 'buyer-required' })
+      expect(await f.counts()).toEqual(before)
+    })
+
+    test('a recovered original without a fulfilled Members contract requires first delivery without writing', async () => {
+      const f = await fixture(),
+        before = await f.counts()
+      expect(await f.normalize()).toMatchObject({
+        status: 'first-delivery-required',
+        original: { accountId: f.grant.userId },
+      })
+      expect(await f.counts()).toEqual(before)
+    })
+
+    test('reconciling an already delivered refund removes the paid permission without rewriting its original receipt', async () => {
+      const f = await fixture()
+      await f.receiver(members).execute(f.grant, f.context)
+      const before = await new DrizzleEntitlementRepository(members.db).listByUserId(f.grant.userId)
+      const repository = new DrizzlePaymentRepository(money.db),
+        paid = await repository.findById(f.grant.paymentId)
+      if (!paid) throw new Error('Actual paid source missing')
+      paid.refund({
+        providerRefundId: `reconcile-refund-${crypto.randomUUID()}`,
+        refundedAt: new Date(),
+      })
+      await repository.save(paid)
+      expect(await f.normalize()).toMatchObject({ status: 'applied' })
+      const after = await new DrizzleEntitlementRepository(members.db).listByUserId(f.grant.userId)
+      expect(after.map((row) => row.toSnapshot())).toEqual(before.map((row) => row.toSnapshot()))
+      const reader = new DrizzleEntitlementAccessReader(members.db, f.grant.userId)
+      const item = before[0]
+      if (!item) throw new Error('Actual original receipt missing')
+      expect((await reader.readMany([item.id], new Date())).get(item.id)?.resolution.status).toBe(
+        'inactive',
+      )
+    })
+
+    test('a recovered commercial definition cannot replace the delivered contract before another money lookup', async () => {
+      const f = await fixture()
+      await f.receiver(members).execute(f.grant, f.context)
+      const before = await f.counts(),
+        original = structuredClone(f.grant.financialPurchase)
+      original.commercial.termsVersion = 'another-commercial-contract'
+      const service = f.reconciler(members, {
+        recovery: {
+          async recover() {
+            return { version: 1, status: 'resolved', accountId: f.grant.userId, receipt: original }
+          },
+        },
+        accounts: {
+          async isActive() {
+            throw new Error('Conflicting original cannot reach Auth')
+          },
+        },
+      })
+      expect(
+        await rejected(
+          service.execute({ reference: f.grant.financialPurchase.reference }, f.context),
+        ),
+      ).toMatchObject({ code: 'FINANCIAL_SOURCE_CONFLICT' })
+      expect(await f.counts()).toEqual(before)
+    })
+
+    test('an inactive account cannot be reconciled into a new financial permission', async () => {
+      const f = await fixture()
+      await f.receiver(members).execute(f.grant, f.context)
+      const before = await f.counts()
+      const service = f.reconciler(members, {
+        accounts: {
+          async isActive() {
+            return false
+          },
+        },
+      })
+      expect(
+        await rejected(
+          service.execute({ reference: f.grant.financialPurchase.reference }, f.context),
+        ),
+      ).toMatchObject({ code: 'FINANCIAL_SOURCE_CONFLICT' })
+      expect(await f.counts()).toEqual(before)
+    })
+
+    test('a previously observed paid replay cannot replace the refund applied through the source consumer', async () => {
+      const f = await fixture()
+      await f.receiver(members).execute(f.grant, f.context)
+      const journal = new DrizzleFinancialSourceJournal(money.db),
+        oldPointer = await journal.observe(f.source, f.context.expectedConsumerId),
+        old = await journal.resolveCurrent(oldPointer.reference, f.context.expectedConsumerId),
+        payments = new DrizzlePaymentRepository(money.db),
+        paid = await payments.findById(f.grant.paymentId)
+      if (!paid) throw new Error('Actual paid source missing')
+      paid.refund({
+        providerRefundId: `reconcile-order-${crypto.randomUUID()}`,
+        refundedAt: new Date(),
+      })
+      await payments.save(paid)
+      const applied = await f.normalize(),
+        before = await f.counts()
+      if (!('sourceVersion' in applied)) throw new Error('Actual refund not applied')
+      const stale = f.reconciler(other, {
+        recovery: {
+          async recover() {
+            return {
+              version: 1,
+              status: 'resolved',
+              accountId: f.grant.userId,
+              receipt: { ...structuredClone(f.grant.financialPurchase), reference: old.reference },
+            }
+          },
+        },
+        authority: {
+          async refresh() {
+            return old
+          },
+        },
+      })
+      expect(await stale.execute({ reference: old.reference }, f.context)).toEqual({
+        status: 'obsolete',
+        sourceVersion: applied.sourceVersion,
+      })
+      const after = await f.counts()
+      expect(after?.entitlements).toBe(before?.entitlements)
+      expect(after?.outbox).toBe(before?.outbox)
+      const [head] =
+        await members.sql`select source_version::int from members.financial_entitlement_source_heads where account_id=${f.grant.userId}`
+      expect(head?.source_version).toBe(applied.sourceVersion)
+      const [receipt] = await new DrizzleEntitlementRepository(members.db).listByUserId(
+        f.grant.userId,
+      )
+      if (!receipt) throw new Error('Actual original receipt missing')
+      expect(
+        (
+          await new DrizzleEntitlementAccessReader(members.db, f.grant.userId).readMany(
+            [receipt.id],
+            new Date(),
+          )
+        ).get(receipt.id)?.resolution.status,
+      ).toBe('inactive')
+    })
+
+    test('an unqualified credit original cannot enter the positive reconciliation path', async () => {
+      const f = await fixture(true)
+      await f.receiver(members).execute(f.grant, f.context)
+      const receipt = structuredClone(f.grant.financialPurchase),
+        before = await f.counts()
+      receipt.commercial.planChangeCreditCents = 100
+      receipt.commercial.chargedPriceCents -= 100
+      let authCalls = 0
+      const service = f.reconciler(members, {
+        recovery: {
+          async recover() {
+            return { version: 1, status: 'resolved', accountId: f.grant.userId, receipt }
+          },
+        },
+        accounts: {
+          async isActive() {
+            authCalls++
+            return true
+          },
+        },
+      })
+      expect(
+        await rejected(
+          service.execute({ reference: f.grant.financialPurchase.reference }, f.context),
+        ),
+      ).toBeInstanceOf(FinancialSourceUnavailableError)
+      expect(authCalls).toBe(0)
+      expect(await f.counts()).toEqual(before)
+    })
+
+    test('a canceled reconciliation starts neither recovery nor financial work', async () => {
+      const f = await fixture(),
+        controller = new AbortController(),
+        before = await f.counts()
+      let calls = 0
+      controller.abort()
+      const service = f.reconciler(members, {
+        recovery: {
+          async recover(request) {
+            calls++
+            return { version: 1, status: 'buyer-required', reference: request.reference }
+          },
+        },
+      })
+      expect(
+        await rejected(
+          service.execute(
+            { reference: f.grant.financialPurchase.reference },
+            { ...f.context, signal: controller.signal },
+          ),
+        ),
+      ).toBeInstanceOf(FinancialSourceUnavailableError)
+      expect(calls).toBe(0)
+      expect(await f.counts()).toEqual(before)
+    })
+
+    test('failure after an existing source normalization rolls back its new inbox, heads and outbox before retry', async () => {
+      const f = await fixture()
+      await f.receiver(members).execute(f.grant, f.context)
+      const payments = new DrizzlePaymentRepository(money.db),
+        paid = await payments.findById(f.grant.paymentId)
+      if (!paid) throw new Error('Actual paid source missing')
+      paid.refund({
+        providerRefundId: `reconcile-rollback-${crypto.randomUUID()}`,
+        refundedAt: new Date(),
+      })
+      await payments.save(paid)
+      const before = await f.counts(),
+        real = new DrizzleFinancialSourceUnitOfWork(members.db, f.clock)
+      const service = f.reconciler(members, {
+        financial: {
+          run(input, work) {
+            return real.run(input, async (scope) => {
+              await work(scope)
+              throw new Error('controlled-existing-source-after-normalization')
+            })
+          },
+        },
+      })
+      expect(
+        await rejected(
+          service.execute({ reference: f.grant.financialPurchase.reference }, f.context),
+        ),
+      ).toMatchObject({ message: 'controlled-existing-source-after-normalization' })
+      expect(await f.counts()).toEqual(before)
+      expect(await f.normalize()).toMatchObject({ status: 'applied' })
+    })
+
+    test('deletion after recovering the fulfilled contract is terminal in the actual reconciliation fence', async () => {
+      const f = await fixture()
+      await f.receiver(members).execute(f.grant, f.context)
+      const service = f.reconciler(members, {
+        accounts: {
+          async isActive() {
+            const now = new Date()
+            await new DrizzleUserDataPurgeRepository(members.db).purgeForUser({
+              accountId: f.grant.userId,
+              userIds: [f.grant.userId],
+              cleanup: { id: crypto.randomUUID(), prefixes: [], createdAt: now, notBefore: now },
+            })
+            // The Auth lookup was already accepted while deletion reached the local fence.
+            return true
+          },
+        },
+      })
+      expect(
+        await service.execute({ reference: f.grant.financialPurchase.reference }, f.context),
+      ).toMatchObject({ status: 'account-deleted' })
+      expect(
+        await members.sql`select 1 from members.entitlements where user_id=${f.grant.userId}`,
+      ).toHaveLength(0)
+      expect(
+        await members.sql`select 1 from members.purchase_fulfillment_contracts where account_id=${f.grant.userId}`,
+      ).toHaveLength(0)
+      expect(
+        await members.sql`select 1 from members.studio_hosting_projection where account_id=${f.grant.userId} and (single_player_allowed or multiplayer_allowed)`,
+      ).toHaveLength(0)
+      expect(
+        await members.sql`select 1 from members.account_deletion_fences where account_id=${f.grant.userId}`,
+      ).toHaveLength(1)
+    })
 
     async function projectedVisitor(f: Awaited<ReturnType<typeof fixture>>) {
       const rows = await rig.db.sql`
