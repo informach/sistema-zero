@@ -4997,3 +4997,26 @@ só com token interno e `x-consumer-id: funnel`, recusando `x-auth-*`.
   autoridade do responsável (`manage_family`) é da P1-02 e fica na porta do Funnel.
 - Provas: `tests/db/commerce-fulfillment.test.ts` e `tests/commerce-fulfillment-routes.test.ts`. O
   script `tests/support/serve-members-for-p105.ts` sobe o Members completo para o probe do Funnel.
+
+## Bolsas próprias do Sistema Zero (P1-09, 02/12/2026)
+
+Guia: `docs/implantacao/fase-1/bolsas.md`. Módulo próprio: `domain/scholarships`,
+`application/scholarships` (serviço e ciclo), `scholarship.repository.ts`,
+`routes/scholarship.routes.ts` e `scholarships.composition.ts` (ganchos de 1 a 2 linhas no
+`composition-root`, no `server.ts` e no mapa de erros). Migration 0203.
+
+- A aprovação é uma transação só: orçamento com `FOR UPDATE`, reserva única por concessão e
+  período, `applyAccessSourceInTransaction` (fonte `scholarship`, id = id da concessão) e
+  `allocateProfileInSource`. Nunca use `entitlements`, o grant-manual nem o prefixo
+  `scholarship:`: esse prefixo é o presente de indicação do Referrals e vira `gift`.
+- Quem indicou não aprova nem recusa (serviço e `CHECK` no banco). Revogação é `commercial_end`
+  e devolve ao orçamento só períodos não iniciados. O término natural não revoga a fonte.
+- A família vem do Auth (`/auth/internal/legacy-family-bridge`, cliente
+  `scholarship-family-directory-http.gateway.ts`); a equipe é atestada pela finalidade
+  `access_rights_admin`. Sem Auth configurado, indicar, aprovar e a leitura da família dão 503.
+- Justificativa e motivos só em `scholarship_award_notes` e na rota `/restricted`; logs só com ids.
+- Provas: `tests/db/scholarships.test.ts` (Postgres real, `ACCESS_RIGHTS_TEST_DATABASE_URL`),
+  `tests/proposta/p1-09.test.ts`, `tests/scholarship-routes.test.ts` e
+  `tests/scholarship-family-directory-contract.test.ts` (rota real do Auth).
+- `tests/db/journal-historical-lineage.test.ts` deriva a cadeia pendente do journal: migration nova
+  não quebra mais essa prova.

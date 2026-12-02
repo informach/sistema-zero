@@ -799,3 +799,11 @@ Plano e testes: docs/plans/2026-10-29-arquipelago-minijogos.md.
 ### Mutação institucional S2S versionada (revisão 001, 29/11/2026)
 
 O consumidor `institutions` alcança `POST /auth/internal/institution-link-sources/apply` (`auth-internal-institution-link-sources-apply`) e a leitura `GET /auth/internal/institution-links/check`. As rotas antigas de gravar/encerrar por ID agregado foram removidas. HMAC, allowlist do consumidor e token interno Auth continuam obrigatórios. A troca exige deploy coordenado Auth/Institutions/Gateway; não deixar uma rota antiga como bypass do ledger/tombstones.
+
+### Bolsas próprias (P1-09, 02/12/2026)
+
+`src/infrastructure/config/scholarship-routes.ts` (uma linha no `gateway.config.ts`): a equipe lê,
+indica e retira a indicação; programa, orçamento, aprovar, recusar, revogar, renovar e a
+justificativa (`/restricted`) são `TEAM_ADMIN_ROLES`, com auditoria nas escritas. A leitura da
+família usa `/members/parents/families/:familyId/scholarships`, já coberta pela política do Kids
+para a sessão do responsável. Teste: `tests/unit/scholarship-routes-config.test.ts`.

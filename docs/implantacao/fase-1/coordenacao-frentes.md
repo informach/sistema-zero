@@ -116,6 +116,20 @@ pela coordenação, preservando UNKNOWN e assinatura recuperável. A nova tarefa
 não autoriza P1-06/07/08 nem retomar os arquivos financeiros. Bolsa não simula
 pagamento e não libera oferta. P1-09 ainda não foi iniciada/aceita por este registro.
 
+**02/12 — P1-09 entregue para conferência da coordenação (não concluída).**
+Guia [bolsas.md](bolsas.md). Commits 064d17026 (Core), c8ce62b4d (Members 0203), cf7381c7e
+(Members), e152464aa (Gateway), 141e71cde (Admin), 586f40043 (Kids e templates), 8ab3d7eb0 (CI),
+fe9f03e46 e c1b9fc49d (correções). Ganchos fora da reserva inicial, só para as bolsas:
+`members/src/interfaces/http/error-handler.ts` (códigos das bolsas no mapa), `admin/tests/nav.test.ts`
+(rótulo do menu) e `members/tests/db/journal-historical-lineage.test.ts`: a prova da coordenação
+fixava as pendentes em 195–202 e quebrou com a 0203; agora deriva a cadeia do journal oficial,
+mantendo 195–202 como início. Provas locais: SQL 16/219, probe 1/8, 29 sabotagens acusadas;
+revisão independente com 13 achados, 12 corrigidos. Para decidir: dependência fora responde 503
+(padrão de STAFF/PARENT_AUTHORITY_UNAVAILABLE; 424 evitaria o disjuntor do Gateway) e o
+`error-handler` global ainda registra a mensagem de `DrizzleQueryError` com parâmetros em outros
+módulos (as bolsas já trocam o erro por um sem parâmetros). Pendentes: P1-03 sombra, aceite P1-02,
+P1-10, P2-04, seed dos templates, cortesia do Lote 16 e CI completo verde.
+
 **02/12 — registro da frente P1-09 (sessão ex-P1-05, checkout D:/sz-p104-20261201).**
 Iniciada sobre `e2e6a79e2`. O commit local `6bfa7a7f4` da P1-05 saiu do HEAD e
 está preservado em `D:/sz-p105-preservado/` (bundle verificado + patch); não entra

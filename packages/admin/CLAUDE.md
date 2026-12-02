@@ -2508,3 +2508,14 @@ recusa, `corPermitida`). Regras: `docs/arquipelago-regras.md` §7.12. Testes:
 Medição do Arquipélago mostra minijogos aprovados quando o serviço traz a categoria, respeitando a proteção de grupos pequenos.
 
 Plano e testes: docs/plans/2026-10-29-arquipelago-minijogos.md.
+
+## Bolsas (P1-09, 02/12/2026)
+
+Tela `Negócio > Bolsas` em `src/app/admin/bolsas` (dentro do guarda de `/admin`, não em
+`src/app/scholarships`). BFF `src/server/scholarships.ts` + `src/app/api/scholarships/**`: valida
+ids, filtros e a ação da decisão antes do Gateway e remonta cada resposta pelo contrato estrito do
+Core (campo a mais vira 502, então a justificativa não chega a listas nem ao resumo financeiro).
+Quem indicou vê "Aprovar" apagado; o Members confere de novo. A tela reaproveita o `operationId`
+na nova tentativa (`operationKeeper`). Testes: `tests/scholarship-model.test.ts`,
+`tests/scholarships-bff.test.ts` e a prova `tests/scholarships-browser.mjs` (CI e
+`familias-escolas-ui.yml`). Guia: `docs/implantacao/fase-1/bolsas.md`.

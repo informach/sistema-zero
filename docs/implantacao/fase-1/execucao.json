@@ -1698,16 +1698,125 @@
             "community-kids/tests/family-scholarships.test.tsx",
             "admin/tests/scholarships-bff.test.ts"
           ],
-          "membersSql": { "passed": 13, "failed": 0, "assertions": 210 },
-          "kids": { "passed": 3, "failed": 0, "assertions": 22 },
-          "admin": { "passed": 4, "failed": 0, "assertions": 15 },
+          "membersSql": {
+            "passed": 13,
+            "failed": 0,
+            "assertions": 210
+          },
+          "kids": {
+            "passed": 3,
+            "failed": 0,
+            "assertions": 22
+          },
+          "admin": {
+            "passed": 4,
+            "failed": 0,
+            "assertions": 15
+          },
           "independentReview": "no_findings_readonly_no_execution",
           "remoteQualification": "pending_corrected_commit_types",
           "scope": "Test types corrected without new casts/suppressions, SQL assertions preserved, typed route keys and negative IDs preserved. Replaced arbitrary20ms wait with act in existing Kids fixture; no React warning in directed run. No product runtime/schema/API or P1-02 change. SQL Auth/staff producers remain labelled doubles here; full P1-09 acceptance not claimed."
+        },
+        {
+          "kind": "implementation_front_publication",
+          "front": "Claude Code ex-P1-05, checkout D:/sz-p104-20261201",
+          "guide": "docs/implantacao/fase-1/bolsas.md",
+          "handoff": "docs/implantacao/fase-1/repasse-implementacao-p1-09.md",
+          "commits": [
+            "7d7b6e13d",
+            "064d17026",
+            "c8ce62b4d",
+            "cf7381c7e",
+            "e152464aa",
+            "141e71cde",
+            "586f40043",
+            "8ab3d7eb0",
+            "fe9f03e46",
+            "c1b9fc49d"
+          ],
+          "migration": "0203_medical_goliath",
+          "decisions": [
+            "Quem indica não aprova nem recusa; aprovação só admin/superadmin (direção, 02/12).",
+            "Revogar devolve ao orçamento só o período ainda não iniciado (direção, 02/12)."
+          ],
+          "scope": "Core scholarships contracts; Members programs, budgets, nomination, approval, rejection, withdrawal, revocation, renewal, cycle and notification outbox over a positive scholarship source (P1-03 in-process functions); Gateway routes; Admin panel Bolsas with strict BFF projection; Kids parents card; four messaging templates (seed not run)."
+        },
+        {
+          "kind": "local_verification",
+          "database": "disposable PostgreSQL with official Members migrations (ACCESS_RIGHTS_TEST_REQUIRED=1)",
+          "membersSql": {
+            "file": "tests/db/scholarships.test.ts",
+            "passed": 16,
+            "failed": 0,
+            "assertions": 219
+          },
+          "probe": {
+            "file": "tests/proposta/p1-09.test.ts",
+            "passed": 1,
+            "failed": 0,
+            "assertions": 8
+          },
+          "membersHttp": {
+            "passed": 5,
+            "failed": 0
+          },
+          "authContract": {
+            "file": "tests/scholarship-family-directory-contract.test.ts",
+            "passed": 2,
+            "failed": 0
+          },
+          "core": {
+            "passed": 7,
+            "failed": 0
+          },
+          "gateway": {
+            "passed": 2,
+            "failed": 0,
+            "assertions": 81
+          },
+          "admin": {
+            "bff": 4,
+            "model": 3,
+            "nav": 19,
+            "failed": 0
+          },
+          "kids": {
+            "passed": 3,
+            "failed": 0
+          },
+          "messaging": {
+            "passed": 2,
+            "failed": 0
+          },
+          "sabotage": {
+            "cases": 29,
+            "detected": 29
+          },
+          "qualification": "Single-file local runs and Biome only; types, builds, browser proof and full suites run on GitHub. Auth producers are labelled doubles validated by Core schemas in SQL/probe; the Members client is proven against the real Auth legacy-family-bridge route."
+        },
+        {
+          "kind": "independent_review",
+          "findings": 13,
+          "corrected": 12,
+          "registered": 1,
+          "fixCommit": "c1b9fc49d",
+          "scope": "Restricted text leak on storage failure and UTF-16 vs char_length mismatch, notification to a different family, stale notifications after revocation, renewable flag after renewal, partial 403 in parents card, replay depending on Auth/family, authorization order, forged cursor, withdraw status, expiring list bound, silent program cap and missing route-test cases corrected with tests. Registered for coordination: dependency outage mapped to 503 like STAFF/PARENT_AUTHORITY_UNAVAILABLE (424 alternative)."
+        },
+        {
+          "kind": "ci_observation",
+          "sha": "8ab3d7eb0",
+          "result": "Families SQL failed in coordination test journal-historical-lineage (hardcoded pending 195-202 broken by 0203), fixed in fe9f03e46; interfaces failed in the new scholarships browser proof (horizontal scroll at 390px), fixed in c1b9fc49d. Global CI cancelled by a newer push. No green full CI declared yet."
         }
       ],
       "limitations": [
-        "Coordinator full commercial/technical review, browser proof and integrated P1-02/P1-03/P1-04 acceptance remain pending."
+        "Coordinator full commercial/technical review, browser proof and integrated P1-02/P1-03/P1-04 acceptance remain pending.",
+        "Acesso de fato pela fonte scholarship depende da ativação da P1-03 (sombra).",
+        "Aceite integrado depende da P1-02 (família durável, guarda e gestão D2/D3) e da P1-03.",
+        "Escopo de biblioteca exige id publicado (P1-10); bolsa de perfil extra (P1-06) e de ingresso (P1-16) fora desta fase.",
+        "Snapshot de volume de famílias pagantes (P2-04) ainda não existe: deve excluir scholarship.",
+        "Templates scholarship-* não foram semeados em nenhum ambiente; nenhuma bolsa ou mensagem real.",
+        "Cortesia automática do Lote 16 (Institutions) segue ativa e não foi alterada: decisão da coordenação/direção.",
+        "Tipos, prova de navegador e CI completo do delta final pendentes no GitHub."
       ],
       "assignment": {
         "assignedOn": "2026-12-02",
