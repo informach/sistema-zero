@@ -26,7 +26,11 @@ describe('P1-09: avisos das bolsas próprias', () => {
       const text = block(key)
       expect(text).toContain("channel: 'email'")
       expect(text).toContain(`variables: [${VARIABLES.map((name) => `'${name}'`).join(', ')}]`)
-      for (const used of text.matchAll(/\{\{(\w+)\}\}/g)) expect(VARIABLES).toContain(used[1])
+      for (const used of text.matchAll(/\{\{(\w+)\}\}/g)) {
+        const variable = used[1]
+        if (variable === undefined) throw new Error('Nome de variável ausente no template.')
+        expect(VARIABLES).toContain(variable)
+      }
     }
   })
 
