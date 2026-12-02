@@ -11,7 +11,7 @@ const userId = randomUUID(),
   profileId = randomUUID(),
   courseId = randomUUID()
 const token = 'guardian-report-private-token'
-const headers = {
+const headers: Record<string, string> = {
   'x-internal-token': token,
   'x-auth-user-id': userId,
   'x-auth-user-status': 'active',
@@ -43,7 +43,11 @@ function fixture(problem?: Error) {
       },
     },
   })
-  const read = (inputHeaders = headers, tail = '', target = profileId) =>
+  const read = (
+    inputHeaders: Record<string, string> = headers,
+    tail = '',
+    target: string = profileId,
+  ) =>
     ctx.app.handle(
       new Request(
         `http://members.test/members/parents/children/${target}/courses/${courseId}/progress${tail}`,
@@ -63,7 +67,7 @@ test('servidor composto monta relatório parental com SID próprio, alvo exato e
   ])
 })
 test('origem, sessão infantil, conta híbrida, suporte e SID inválido não chegam ao relatório', async () => {
-  for (const patch of [
+  const variations: readonly Record<string, string>[] = [
     { 'x-internal-token': '' },
     { 'x-internal-token': 'wrong' },
     { 'x-auth-kids-context': 'student' },
@@ -72,7 +76,8 @@ test('origem, sessão infantil, conta híbrida, suporte e SID inválido não che
     { 'x-auth-impersonator-id': randomUUID() },
     { 'x-auth-kids-session-id': '' },
     { 'x-auth-kids-session-id': 'invalid' },
-  ]) {
+  ]
+  for (const patch of variations) {
     const ctx = fixture(),
       response = await ctx.read({ ...headers, ...patch })
     expect(response.status).toBeGreaterThanOrEqual(400)

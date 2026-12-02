@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — leitor de fatos locais do dashboard preparado, sem DI/HTTP ainda.**
+Mesmo tx autorizado para jornada/gamificação/cursos/entregas/semana/tópicos/
+habilidades. Qualificação pelo binding histórico antes de filtrar/contar; UUID
+igual e retag não misturam adulto/criança. Missing aggregate permanece null.
+Contadores novo e legados corrigidos para não contar aula/módulo arquivado:
+predicado comum, RED real e GREEN15/40. SQL legado2/22, projeção10/45, revisão
+final sem residual. Guia progresso-parental.md documenta limites e pendências.
+dbac7f9e8 SQL7 passou; tipos recusou dois parâmetros de fixture, corrigidos com
+tipos explícitos. Sem aprovação do novo SHA, implantação ou QA remoto. Railway
+dos quatro serviços segue d560c24; V2 desligado,048003/A7/A8/A1+A2/P1-02 abertos.
+
 **02/12 — relatório de curso por guarda composto, sem corte das páginas ainda.**
 GetGuardianCourseProgressService/reader ligados na DI/HTTP/Gateway/BFF Kids;
 CoreDTO correlaciona perfil/curso, sem conteúdo ou prova. SQL6/20, HTTP17/85,

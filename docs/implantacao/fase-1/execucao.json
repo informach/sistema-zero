@@ -168,6 +168,38 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "parent_guardian_directory_source_and_transport",
+          "codeCommit": "ecc5e6b3a",
+          "guide": "docs/implantacao/fase-1/diretorio-parental.md",
+          "sql": "11pass/0fail/137asserts",
+          "core": "13pass/0fail/69asserts",
+          "gateway": "3pass/0fail/160asserts",
+          "http": "145pass/0fail/620asserts",
+          "bffAndSsr": "15pass/0fail/87asserts",
+          "independentReview": "SessionUnavailableError finding corrected; final review clean",
+          "remoteSql": { "runId": 46796252059, "result": "success_all_seven_services" },
+          "remoteInterfaces": { "runId": 46796252039, "result": "success" },
+          "remoteAuthImage": { "runId": 46796252136, "result": "success" },
+          "scope": "Prepared Auth/Gateway/BFF/SSR source; real parental pages, dashboard,048003 and cutover remain open. Two test-assertion type errors corrected in dbac7f9e8, pending final remote qualification."
+        },
+        {
+          "kind": "guardian_progress_channel_and_local_dashboard_facts_preparation",
+          "channelCommit": "dbac7f9e8",
+          "guide": "docs/implantacao/fase-1/progresso-parental.md",
+          "latestLocalSql": "15pass/0fail/40asserts; dashboard8 and course-report7",
+          "legacyReaderSql": "2pass/0fail/22asserts",
+          "projectionRegression": "10pass/0fail/45asserts",
+          "channelHttpAndControls": "17pass/0fail/85asserts",
+          "channelBff": "6pass/0fail/46asserts",
+          "channelGateway": "64pass/0fail/840asserts",
+          "review": "Archived lesson/module numerator finding corrected with shared predicate; RED2fail on new reader and separately on legacy counters, final GREEN and read-only delta review clean",
+          "remoteChannelSql": {
+            "runId": 46797312976,
+            "result": "success_all_seven_services_before_local_dashboard_delta"
+          },
+          "scope": "Course report channel composed; local dashboard facts reader prepared without DI/HTTP/public DTO. No financial-authority substitution, missing aggregate stays absent, bindings qualify history before counting. New local delta and two fixture type corrections require next SHA remote checks. Dashboard pages, limits presentation, games/ranking/tools,048003,A7,A8,A1+A2 and P1-02 remain open; no staging QA removal or cleanup executed."
+        },
+        {
           "kind": "coordinator_a7_legacy_proof_and_independent_consents",
           "sourceCommit": "f092374f45c9ca799654dfc349fd769a3feff21b",
           "guide": "docs/implantacao/fase-1/revisao-integracao-a7.md",

@@ -20,6 +20,7 @@ import { listArtSlotBlocks } from './art-slots.repository'
 import type { Database } from './db'
 import { lessonContentAvailable } from './lesson-availability'
 import { memberStudioContentProjection } from './member-studio-content-projection'
+import { publishedLessonPredicate } from './published-lesson-predicate'
 import {
   courses,
   lessonAttachments,
@@ -499,14 +500,7 @@ export class DrizzleCourseRepository implements CourseRepository {
       .select({ courseId: lessons.courseId, c: count() })
       .from(lessons)
       .innerJoin(modules, eq(modules.id, lessons.moduleId))
-      .where(
-        and(
-          inArray(lessons.courseId, courseIds),
-          isNull(lessons.archivedAt),
-          isNull(modules.archivedAt),
-          eq(lessons.isPublished, true),
-        ),
-      )
+      .where(and(inArray(lessons.courseId, courseIds), publishedLessonPredicate()))
       .groupBy(lessons.courseId)
     return new Map(rows.map((r) => [r.courseId, r.c]))
   }

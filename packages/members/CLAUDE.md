@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## Fatos locais do dashboard por guarda preparados (02/12/2026, sem DI/HTTP)
+
+DrizzleGuardianDashboardReader usa withGuardianLearningRead e só executores do
+mesmo tx. readKidsJourneySnapshot extraído, projeção KidsJourneyQueryService
+reusada; getters de gamificação/skills/tópicos compartilhados com wrappers antigos.
+learning-report-subjects particiona por binding histórico, recusa desconhecido e
+proveniência divergente antes das somas; não classifica por courses.audience atual.
+IDs qualificados filtram skills/tópicos antes do limite. Agregado ausente=null,
+sem adulto fallback/registro XP fictício; entrega persiste no relatório após retag.
+Numerador/denominador usam publishedLessonPredicate (joinmodules/semarquivados),
+também corrigidos os dois contadores publicados legados. RED2/2 +GREEN15/40,
+legadoSQL2/22, projeção10/45, revisão final limpa. Guia progresso-parental.md.
+DTO público não pode serializar origem do agregado. Limites2000/500 herdados
+precisam recorte explícito na apresentação. Ferramentas/cobertura/jogos/ranking,
+dashboardUI/corte/048003 e P1-02 ainda pendentes.
+
 ## Progresso parental por guarda composto (02/12/2026)
 
 GET /members/parents/children/:profileId/courses/:courseId/progress usa Auth

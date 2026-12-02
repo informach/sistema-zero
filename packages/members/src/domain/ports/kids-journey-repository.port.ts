@@ -4,6 +4,7 @@ import type {
   KidsJourneyCourseFact,
   KidsJourneyEarned,
   KidsJourneyPolicy,
+  KidsJourneyView,
 } from '@sistemazero/core/journey'
 import type { FamilyLearnerMaterializationCommand } from '@sistemazero/core/profile-admission'
 import type { CourseLevel, CourseTrack } from '../course/course'
@@ -12,6 +13,11 @@ import type { CourseLevel, CourseTrack } from '../course/course'
 export interface KidsJourneyOwner {
   userId: string
   accountId: string
+}
+
+export interface KidsJourneyProfileState {
+  journey: KidsJourneyView
+  milestones: readonly KidsCourseMilestone[]
 }
 
 /** Raw tags are needed for field-by-field fallback of pre-snapshot XP events. */

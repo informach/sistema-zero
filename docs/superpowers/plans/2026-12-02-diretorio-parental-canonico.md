@@ -105,8 +105,13 @@ dados lidos, falta de permissão, pendência de materialização e indisponibili
 O retrato inclui apenas fatos de aprendizagem/gamificação/entregas do sujeito;
 cobertura de ferramentas vem do serviço próprio de cobertura, sem simular Study.
 
-- [ ] Inventariar as consultas do dashboard legado e extrair projeções puras
+- [x] Inventariar as consultas do dashboard legado e extrair projeções puras
   reaproveitáveis. Permanecem separadas da autorização financeira existente.
+
+  Fontes locais preparadas em GuardianDashboardReader, sem DI/HTTP do dashboard.
+  Reuso da projeção KidsJourneyQueryService com executor do snapshot; guias e
+  provas em progresso-parental.md. Cobertura/ferramentas, jogos, ranking, DTO
+  público completo e integração das páginas continuam pendentes nesta unidade.
 - [ ] Compor o leitor de progresso por guarda já preparado e criar o retrato
   nativo necessário à página. Ler identidade durável Members e namespace infantil;
   não materializar, premiar, reconciliar ou alterar acesso durante relatório.

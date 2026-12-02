@@ -2,6 +2,7 @@ import type { ParentProfileActor } from '@sistemazero/core/family-identity'
 import { ParentCourseProgressSchema } from '@sistemazero/core/family-identity/parent-progress'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { captureGuardianActionWindow } from '../../domain/guardians/guardian-action-authorization'
+import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
 import type { GuardianCourseProgressReader } from '../../domain/ports/guardian-course-progress-reader.port'
 import { authorizeGuardianAction } from './authorize-guardian-action'
@@ -25,7 +26,7 @@ export class GetGuardianCourseProgressService {
     })
     const current = captureGuardianActionWindow(authorization, 'read_progress', this.deps.clock)
     const progress = await this.deps.reader.read(current.authorization, courseId)
-    const result = ParentCourseProgressSchema.parse({
+    const result = ParentCourseProgressSchema.safeParse({
       profileId: current.authorization.profileId,
       courseId: progress.course.id,
       title: progress.course.title,
@@ -43,7 +44,8 @@ export class GetGuardianCourseProgressService {
         })),
       ),
     })
+    if (!result.success) throw new ParentAuthorityUnavailableError(result.error)
     current.assertCurrent()
-    return result
+    return result.data
   }
 }

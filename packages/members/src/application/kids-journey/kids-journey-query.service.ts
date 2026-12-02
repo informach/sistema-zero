@@ -3,7 +3,6 @@ import {
   analyzeKidsJourneyReadiness,
   type CreatorJourneyCurriculum,
   KIDS_CREATOR_CAPABILITIES,
-  type KidsCourseMilestone,
   type KidsJourneyStaffPreview,
   type KidsJourneyView,
   projectKidsJourney,
@@ -17,6 +16,7 @@ import {
 import type {
   KidsJourneyOwner,
   KidsJourneyPolicyRecord,
+  KidsJourneyProfileState,
   KidsJourneyRepository,
 } from '../../domain/ports/kids-journey-repository.port'
 import { creatorCourseContexts } from '../creator-journey/course-context'
@@ -32,10 +32,7 @@ function assertPublished(policy: KidsJourneyPolicyRecord): void {
     throw new KidsJourneyUnavailableError()
 }
 
-export interface KidsJourneyProfileState {
-  journey: KidsJourneyView
-  milestones: readonly KidsCourseMilestone[]
-}
+export type { KidsJourneyProfileState } from '../../domain/ports/kids-journey-repository.port'
 
 /**
  * Normal readers require a materialized Members registry row. Preview/bootstrap may simulate a

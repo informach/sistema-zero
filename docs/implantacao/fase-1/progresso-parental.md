@@ -1,5 +1,48 @@
 # Progresso de curso por guarda — canal preparado
 
+## Fatos locais do dashboard preparados, sem DI/HTTP
+
+GuardianDashboardReader e DrizzleGuardianDashboardReader compõem jornada,
+gamificação, contadores de cursos/entregas, semana, tópicos e habilidades no
+mesmo withGuardianLearningRead. O getter de gamificação, a leitura de snapshot
+da Jornada e as consultas de habilidades/tópicos foram extraídos para uso no tx;
+os wrappers legados conservam seus contratos. KidsJourneyProfileState reside
+na porta de domínio e continua reexportado pela aplicação, sem domínio importar
+aplicação. A projeção da Jornada é a mesma, sem reconciliar ou inicializar.
+
+learning-report-subjects separa os fatos por binding histórico. Namespace adulto
+conhecido fica fora mesmo após o curso mudar para Kids; fato sem classificação
+recusa o relatório. Proveniência divergente não é escondida por um filtro prévio
+de conta. As aulas qualificadas filtram tópicos/habilidades antes dos limites.
+Entrega infantil continua contada se a audiência atual do curso mudar. Agregado
+infantil de gamificação ausente permanece null, sem cópia do adulto ou XP zero
+fabricado. Não há HTTP dentro do snapshot nem dependência do login do criador.
+
+O novo leitor ainda não é endpoint ou DTO público: o registro de gamificação
+contém proveniência interna e precisa de projeção mínima antes do transporte.
+Ferramentas/cobertura, ranking e jogos dependem das respectivas fontes
+qualificadas. Permanecem os limites existentes de2000 fatos por consulta de
+habilidades e500 linhas de tópicos; o transporte final deve explicitar o recorte,
+sem apresentar uma leitura limitada como total integral do período.
+
+A revisão independente encontrou assimetria nos contadores: conclusão de aula
+ou módulo arquivado entrava no numerador, mas não no denominador. Agora ambos
+usam publishedLessonPredicate, com join do módulo. Corrigidos também os dois
+contadores publicados legados do ProgressRepository, sem apagar marcos ou
+reclassificar fatos. RED real dos dois casos no reader novo e, separadamente,
+nos contadores legados; GREEN conjunto15/40. Desses,8 casos são do dashboard
+e7 de relatório de curso. SQL dos leitores legados2/22; projeção/consumidores
+anteriores10/45. Revisão final sem residual no delta. Na regressão local um
+import gte/lte retirado indevidamente foi detectado e restaurado antes do push.
+
+Fonte incoerente do relatório de curso passa a503, sem culpar a validação da
+família. Tipos GitHub do dbac7f9e8 detectaram dois parâmetros de fixture estreitos
+demais (UUID template e headers); corrigidos com tipos explícitos, sem cast.
+Novos tipos/SQL/interfaces/CI do SHA seguinte continuam obrigatórios. Nenhum
+aceite de unidade2,048003,A7,A8 ou P1-02 foi declarado.
+
+## Canal de relatório de curso composto
+
 `GET /members/parents/children/:profileId/courses/:courseId/progress` compõe o
 GetGuardianCourseProgressService e o DrizzleGuardianCourseProgressReader já
 preparados. A sessão própria do responsável e o SID atual são obrigatórios;

@@ -1,5 +1,17 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — fatos locais do dashboard preparados e contagem corrigida.**
+Jornada/gamificação/cursos/entregas/semana/tópicos/habilidades compartilham
+snapshot por guarda; fatos adultos e infantis não se misturam pelo UUID ou pela
+audiência atual. Fonte ainda sem DI/HTTP/DTO público do dashboard. Revisão achou
+aula/módulo arquivado contando indevidamente como conclusão: corrigidos leitor
+novo e contadores legados, com predicado comum e RED/GREEN real. SQL15/40,
+SQL legado2/22 e regressão de projeção10/45. Guia progresso-parental.md.
+dbac7f9e8 passou SQL7/46797312976; tipos encontrou só dois parâmetros de fixture
+novos estreitos demais, corrigidos sem cast. Novo SHA obrigatório. Leitura atual
+Railway: Auth/Members/Hub/Gateway seguem d560c24. Variáveis já preparadas em
+staging; roteiro remoto A→B/limpeza ainda não executado. P1-02/048003 abertos.
+
 **02/12 — canal de progresso parental composto; dashboard ainda pendente.**
 Relatório próprio Members/Gateway/BFF Kids exige read_progress atual, sujeito
 infantil e janela original até SQL/projeção. SQL6/20, HTTP+controles17/85,

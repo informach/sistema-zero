@@ -294,6 +294,24 @@ async function readProfiles(
   )
 }
 
+/** Caller owns the read-only snapshot and authority. No initialization, locks or writes. */
+export async function readKidsJourneySnapshot(
+  tx: Transaction,
+  owners: readonly KidsJourneyOwner[],
+): Promise<KidsJourneySnapshot> {
+  const unique = new Map<string, KidsJourneyOwner>()
+  for (const input of owners) {
+    const owner = OwnerSchema.parse(input)
+    const previous = unique.get(owner.userId)
+    if (previous && previous.accountId !== owner.accountId)
+      throw new Error('Conflicting Kids journey owners')
+    unique.set(owner.userId, owner)
+  }
+  const policy = await readPolicy(tx)
+  const catalog = await readCatalog(tx)
+  return { policy, catalog, profiles: await readProfiles(tx, [...unique.values()], catalog) }
+}
+
 async function saveEarned(
   tx: Transaction,
   owner: KidsJourneyOwner,
@@ -902,22 +920,11 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
   }
 
   async readSnapshot(owners: readonly KidsJourneyOwner[]): Promise<KidsJourneySnapshot> {
-    const unique = new Map<string, KidsJourneyOwner>()
-    for (const input of owners) {
-      const owner = OwnerSchema.parse(input)
-      if (unique.has(owner.userId) && unique.get(owner.userId)!.accountId !== owner.accountId)
-        throw new Error('Conflicting Kids journey owners')
-      unique.set(owner.userId, owner)
-    }
     // No GET/freeze helper here: preview and batch readers share this read-only transaction.
-    return this.db.transaction(
-      async (tx) => {
-        const policy = await readPolicy(tx)
-        const catalog = await readCatalog(tx)
-        return { policy, catalog, profiles: await readProfiles(tx, [...unique.values()], catalog) }
-      },
-      { isolationLevel: 'repeatable read', accessMode: 'read only' },
-    )
+    return this.db.transaction((tx) => readKidsJourneySnapshot(tx, owners), {
+      isolationLevel: 'repeatable read',
+      accessMode: 'read only',
+    })
   }
 
   async freezeEarned(

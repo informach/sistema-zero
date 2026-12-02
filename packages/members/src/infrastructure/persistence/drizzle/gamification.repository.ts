@@ -85,6 +85,7 @@ import { RETIRED_ROOM_IDS } from '../../../domain/room/morada-retirement'
 import { RoomItemNotPurchasableError } from '../../../domain/room/room.errors'
 import { TROPHY_FOR_BADGE, TROPHY_SHELF_ITEM_ID } from '../../../domain/room/room-catalog'
 import type { Database } from './db'
+import { readGamificationProfile } from './gamification-profile-read'
 import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import { lockLearningOwner } from './learning-owner-lock'
 import { contentMissionOpportunities } from './mission-opportunities'
@@ -871,28 +872,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     userId: string,
     audience: CourseAudience,
   ): Promise<GamificationProfileRecord | null> {
-    const [row] = await this.db
-      .select()
-      .from(gamificationProfiles)
-      .where(
-        and(eq(gamificationProfiles.userId, userId), eq(gamificationProfiles.audience, audience)),
-      )
-      .limit(1)
-    if (!row) return null
-    return {
-      userId: row.userId,
-      accountId: row.accountId,
-      xp: row.xp,
-      streakCurrent: row.streakCurrent,
-      streakBest: row.streakBest,
-      lastActivityDate: row.lastActivityDate,
-      coinBalance: row.coinBalance,
-      streakFreezes: row.streakFreezes,
-      // Display do streak projeta o freeze grátis prestes a ser concedido (casa com o award).
-      freezeGrantedMonth: row.freezeGrantedMonth,
-      vacationFrom: row.vacationFrom,
-      vacationTo: row.vacationTo,
-    }
+    return readGamificationProfile(this.db, userId, audience)
   }
 
   async listByUserIds(

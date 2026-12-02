@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
 import {
   defaultLessonSection,
   evaluateLearning,
@@ -103,6 +104,7 @@ import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/dr
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGuardianCourseProgressReader } from '../../src/infrastructure/persistence/drizzle/guardian-course-progress.reader'
+import { DrizzleGuardianDashboardReader } from '../../src/infrastructure/persistence/drizzle/guardian-dashboard.reader'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLearningActivityRepository } from '../../src/infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
@@ -120,6 +122,7 @@ import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructu
 import { DrizzleLearningStudioBindingRepository } from '../../src/infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission.repository'
 import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
+import { DrizzleProgressRepository } from '../../src/infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/quiz-attempt.repository'
 import { DrizzleRoomRepository } from '../../src/infrastructure/persistence/drizzle/room.repository'
 import {
@@ -139,6 +142,9 @@ import {
   courses,
   creations,
   galleryCopyAttempts,
+  gamificationProfiles,
+  kidsJourneyEarned,
+  kidsJourneyPolicy,
   learningAttempts,
   learningConversationMessages,
   learningConversationStaffReads,
@@ -164,6 +170,8 @@ import {
   teacherBroadcastRecipients,
   teacherBroadcasts,
   teacherThreads,
+  userBadges,
+  xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffConversationRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation.repository'
 import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader'
@@ -5514,6 +5522,347 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     }
   }
 
+  async function seedGuardianDashboardJourney(c: ReturnType<typeof child>) {
+    // Synthetic published source in this file's own disposable database, never a runtime policy seed.
+    await current()
+      .db.insert(kidsJourneyPolicy)
+      .values({
+        id: 'kids',
+        version: 1,
+        phase: 'published',
+        policy: initialKidsJourneyPolicy(),
+        updatedAt: clock(),
+      })
+      .onConflictDoNothing()
+    await current()
+      .db.insert(kidsJourneyEarned)
+      .values({
+        userId: c.profileId,
+        accountId: c.creator,
+        level: 'coder',
+        capabilities: ['studio', 'pinta'],
+        policyVersion: 1,
+        updatedAt: clock(),
+      })
+  }
+
+  test('dashboard por guarda conserva fatos infantis com A cercado e UUID adulto igual, sem reclassificar pelo catálogo', async () => {
+    const c = child(true),
+      lesson = await platformActionFixture(),
+      delivery = await submissionFixture(),
+      adult = await submissionFixture('studio', 'adult')
+    await preferences().setPalette(c.scope, 'green')
+    await seedGuardianDashboardJourney(c)
+    await nativeSections().checkAction(c.scope, lesson.lesson, lesson.command)
+    await nativeLessonState().complete(c.scope, lesson.lesson)
+    const submissions = new DrizzleLearningSubmissionRepository(current().db, clock)
+    await submissions.save(c.scope, delivery.command(), delivery.publication)
+    await submissions.save(
+      { kind: 'adult_account', accountId: c.profileId },
+      adult.command(),
+      adult.publication,
+    )
+    await current()
+      .db.insert(gamificationProfiles)
+      .values([
+        {
+          id: randomUUID(),
+          userId: c.profileId,
+          accountId: c.creator,
+          audience: 'kids',
+          xp: 7,
+          createdAt: clock(),
+          updatedAt: clock(),
+        },
+        {
+          id: randomUUID(),
+          userId: c.profileId,
+          accountId: c.profileId,
+          audience: 'adult',
+          xp: 90,
+          createdAt: clock(),
+          updatedAt: clock(),
+        },
+      ])
+    await current()
+      .db.insert(xpEvents)
+      .values([
+        {
+          id: randomUUID(),
+          userId: c.profileId,
+          audience: 'kids',
+          sourceType: 'lesson_complete',
+          sourceId: lesson.lessonId,
+          amount: 7,
+          createdAt: clock(),
+        },
+        {
+          id: randomUUID(),
+          userId: c.profileId,
+          audience: 'adult',
+          sourceType: 'lesson_complete',
+          sourceId: adult.lessonId,
+          amount: 90,
+          createdAt: clock(),
+        },
+      ])
+    await current()
+      .db.insert(userBadges)
+      .values([
+        {
+          id: randomUUID(),
+          userId: c.profileId,
+          audience: 'kids',
+          badgeSlug: 'synthetic-child',
+          unlockedAt: clock(),
+        },
+        {
+          id: randomUUID(),
+          userId: c.profileId,
+          audience: 'adult',
+          badgeSlug: 'synthetic-adult',
+          unlockedAt: clock(),
+        },
+      ])
+    // The adult fact remains adult even after today's catalogue moves to Kids.
+    await current()
+      .db.update(courses)
+      .set({ audience: 'kids' })
+      .where(eq(courses.id, adult.courseId))
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    const reader = new DrizzleGuardianDashboardReader(current().db, () => new Date(base + 500)),
+      selection = guardianSelection(c)
+    const view = await reader.read(selection)
+    expect(view).toMatchObject({
+      profileId: c.profileId,
+      gamification: { xp: 7 },
+      badgesCount: 1,
+      coursesCompleted: 1,
+      submissionsCount: 1,
+      week: { xpEarned: 7, lessonsCompleted: 1, badgesUnlocked: 1, submissionsSubmitted: 1 },
+    })
+    expect(view.journey.journey.earned.level).toBe('coder')
+    // Child delivery history survives a subsequent catalogue-audience change.
+    await current()
+      .db.update(courses)
+      .set({ audience: 'adult' })
+      .where(eq(courses.id, delivery.courseId))
+    expect((await reader.read(selection)).submissionsCount).toBe(1)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+    ).toMatchObject([{ creatorAccountSnapshotId: c.creator, deletedAt: null }])
+  })
+
+  test('dashboard por guarda mantém agregado infantil ausente sem copiar adulto nem criar XP zero', async () => {
+    const c = child(true)
+    await preferences().setPalette(c.scope, 'green')
+    await seedGuardianDashboardJourney(c)
+    await current().db.insert(gamificationProfiles).values({
+      id: randomUUID(),
+      userId: c.profileId,
+      accountId: c.profileId,
+      audience: 'adult',
+      xp: 99,
+      createdAt: clock(),
+      updatedAt: clock(),
+    })
+    const view = await new DrizzleGuardianDashboardReader(current().db, clock).read(
+      guardianSelection(c),
+    )
+    expect(view.gamification).toBeNull()
+    expect(view).toMatchObject({
+      badgesCount: 0,
+      coursesInProgress: 0,
+      coursesCompleted: 0,
+      submissionsCount: 0,
+      learningTopics: [],
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(gamificationProfiles)
+        .where(
+          and(
+            eq(gamificationProfiles.userId, c.profileId),
+            eq(gamificationProfiles.audience, 'kids'),
+          ),
+        ),
+    ).toHaveLength(0)
+  })
+
+  test('dashboard por guarda recusa fato sem classificação em vez de omiti-lo como ausência de atividade', async () => {
+    const c = child(),
+      fixture = await sectionFixture()
+    await preferences().setPalette(c.scope, 'green')
+    await seedGuardianDashboardJourney(c)
+    await current().db.insert(lessonCompletions).values({
+      id: randomUUID(),
+      userId: c.profileId,
+      lessonId: fixture.lessonId,
+      courseId: fixture.courseId,
+      completedAt: clock(),
+    })
+    expect(
+      await rejected(() =>
+        new DrizzleGuardianDashboardReader(current().db, clock).read(guardianSelection(c)),
+      ),
+    ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('dashboard por guarda filtra habilidades pelo binding antes do limite, sem somar fatos adultos retaguados', async () => {
+    const c = child(true),
+      childLesson = await sectionFixture(),
+      adultLesson = await sectionFixture('adult')
+    await preferences().setPalette(c.scope, 'green')
+    await seedGuardianDashboardJourney(c)
+    for (const [fixture, skill] of [
+      [childLesson, 'planejar'],
+      [adultLesson, 'criar'],
+    ] as const) {
+      await current()
+        .db.update(lessonStructures)
+        .set({
+          sections: [
+            {
+              ...defaultLessonSection(fixture.sectionId, 'Parte', []),
+              skills: [skill],
+              completion: { version: 1, blockIds: [], platformAction: 'change-theme' },
+            },
+          ],
+        })
+        .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    }
+    const sections = new DrizzleLearningSectionProgressRepository(current().db, clock)
+    await sections.save(c.scope, childLesson.input, childLesson.publication)
+    await sections.save(
+      { kind: 'adult_account', accountId: c.profileId },
+      adultLesson.input,
+      adultLesson.publication,
+    )
+    await current()
+      .db.update(courses)
+      .set({ audience: 'kids' })
+      .where(eq(courses.id, adultLesson.courseId))
+    const view = await new DrizzleGuardianDashboardReader(
+      current().db,
+      () => new Date(base + 500),
+    ).read(guardianSelection(c))
+    expect(view.skills.week).toEqual([{ skill: 'planejar', count: 1 }])
+    expect(view.skills.month).toEqual([{ skill: 'planejar', count: 1 }])
+  })
+
+  test('dashboard por guarda não esconde proveniência divergente por filtrar a conta atual antes da qualificação', async () => {
+    const c = child(),
+      fixture = await platformActionFixture()
+    await preferences().setPalette(c.scope, 'green')
+    await seedGuardianDashboardJourney(c)
+    await nativeSections().checkAction(c.scope, fixture.lesson, fixture.command)
+    await current()
+      .db.update(lessonEvidence)
+      .set({ accountId: randomUUID() })
+      .where(eq(lessonEvidence.userId, c.profileId))
+    expect(
+      await rejected(() =>
+        new DrizzleGuardianDashboardReader(current().db, clock).read(guardianSelection(c)),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+  })
+
+  test.each([
+    'lesson',
+    'module',
+  ] as const)('dashboard por guarda não conclui curso com %s arquivado no numerador', async (kind) => {
+    const c = child(),
+      fixture = await platformActionFixture(),
+      activeModule = randomUUID(),
+      activeLesson = randomUUID()
+    await preferences().setPalette(c.scope, 'green')
+    await seedGuardianDashboardJourney(c)
+    await nativeSections().checkAction(c.scope, fixture.lesson, fixture.command)
+    await nativeLessonState().complete(c.scope, fixture.lesson)
+    await current().db.insert(modules).values({
+      id: activeModule,
+      courseId: fixture.courseId,
+      title: 'Módulo ativo',
+      sortOrder: 1,
+      createdAt: clock(),
+      updatedAt: clock(),
+    })
+    await current()
+      .db.insert(lessons)
+      .values({
+        id: activeLesson,
+        moduleId: activeModule,
+        courseId: fixture.courseId,
+        slug: `active-${activeLesson}`,
+        title: 'Aula ativa ainda não concluída',
+        sortOrder: 0,
+        isPublished: true,
+        createdAt: clock(),
+        updatedAt: clock(),
+      })
+    if (kind === 'lesson')
+      await current()
+        .db.update(lessons)
+        .set({ archivedAt: clock() })
+        .where(eq(lessons.id, fixture.lessonId))
+    else
+      await current()
+        .db.update(modules)
+        .set({ archivedAt: clock() })
+        .where(eq(modules.id, fixture.lesson.moduleId))
+    const view = await new DrizzleGuardianDashboardReader(current().db, clock).read(
+      guardianSelection(c),
+    )
+    const legacy = new DrizzleProgressRepository(current().db)
+    expect(
+      await legacy.countCompletedPublishedByCourseIds(c.profileId, [fixture.courseId]),
+    ).toEqual(new Map())
+    expect(await legacy.countCompletedPublished(c.profileId, fixture.courseId)).toBe(0)
+    expect({ completed: view.coursesCompleted, inProgress: view.coursesInProgress }).toEqual({
+      completed: 0,
+      inProgress: 0,
+    })
+  })
+
+  test('dashboard por guarda mantém prazo original durante a leitura conjunta e não publica snapshot tardio', async () => {
+    const c = child(),
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    await preferences().setPalette(c.scope, 'green')
+    await seedGuardianDashboardJourney(c)
+    let time = base
+    const reader = new DrizzleGuardianDashboardReader(current().db, () => new Date(time))
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`lock table members.gamification_profiles in access exclusive mode`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => reader.read(guardianSelection(c)))
+    try {
+      await waitForDatabaseWait('relation')
+      time = base + 1001
+      release.resolve()
+      expect(await pending).toBeInstanceOf(ParentAuthorityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+  })
+
   test('responsável lê progresso com sessão própria após expirar estudo e cercar criador, sem assumir origem ou expor conteúdo', async () => {
     const c = child(),
       fixture = await platformActionFixture(),
@@ -5607,6 +5956,31 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .from(canonicalLearnerProfiles)
         .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
     ).toMatchObject([{ creatorAccountSnapshotId: c.creator, deletedAt: null }])
+  })
+
+  test('relatório parental trata fonte incoerente como indisponibilidade, sem atribuir erro de validação à família', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      selection = guardianSelection(c)
+    await preferences().setPalette(c.scope, 'green')
+    await current().db.update(courses).set({ title: '' }).where(eq(courses.id, fixture.courseId))
+    const service = new GetGuardianCourseProgressService({
+      authority: {
+        async authorize(request) {
+          return {
+            ...request,
+            allowed: true,
+            authorizationVersion: 3,
+            validUntil: selection.validUntil,
+          }
+        },
+      },
+      reader: new DrizzleGuardianCourseProgressReader(current().db, clock),
+      clock,
+    })
+    expect(
+      await rejected(() => service.execute(selection.actor, c.profileId, fixture.courseId)),
+    ).toBeInstanceOf(ParentAuthorityUnavailableError)
   })
 
   test('relatório parental reautoriza a cada leitura e nunca materializa identidade ausente no GET', async () => {
