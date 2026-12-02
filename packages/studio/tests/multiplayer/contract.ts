@@ -7,23 +7,21 @@
  * acrescenta método de inspeção ao produto.
  */
 import type {
+  EngineId,
   EntityStateView,
   PlayerSlot,
   PredictionRender,
   SharedValue,
 } from '@sistemazero/core/multiplayer'
-import type { GameTwoDSprite } from '../../src/official-extensions/game-2d/runtimeContract'
 import {
   type AdapterPresentationDescriptor,
   type AuthorizedEntityView,
   type ConfirmedEffect,
-  type Game2dRuntimeBridge,
+  type EngineRuntimeBridge,
   type LocalEntityHandle,
   type ParticipantState,
   PresentationError,
 } from '../../src/official-extensions/multiplayer/adapter-runtime-contract'
-import type { Game2dRuntimeHost } from '../../src/official-extensions/multiplayer/adapters/game2dRuntimeBridge'
-import type { RuntimeObservation } from './game2dWindow'
 
 export const CHECK_NAMES = [
   'adapter-registered',
@@ -91,12 +89,36 @@ export class CheckLedger {
   }
 }
 
+/** Native presentation observed outside the adapter; angle is always radians. */
+export interface NativeReplica {
+  readonly x: number
+  readonly y: number
+  readonly w: number
+  readonly h: number
+  readonly angle?: number
+  readonly color?: string
+  readonly opacity?: number
+}
+export interface PresentationObservation {
+  liveReplicas(): readonly NativeReplica[]
+  liveSprites(): readonly NativeReplica[]
+  lastReplica(): NativeReplica | null
+  destroyed(entity: unknown): boolean
+}
+export interface PresentationHost extends EngineRuntimeBridge<EngineId> {
+  stop(): void
+  resume(): void
+  restart(): void
+  clear(): void
+  dispose(): void
+}
+
 interface RecordedHandle {
   readonly handle: LocalEntityHandle
   readonly entityId: number
   /** Geração da entidade no kernel quando a réplica nasceu. */
   readonly kernelGeneration: number
-  readonly sprite: GameTwoDSprite | null
+  readonly sprite: NativeReplica | null
 }
 
 /** O que uma vaga pediu à ponte, gravado na passagem. */
@@ -125,11 +147,11 @@ export class SeatRecord {
  * acontece de fato no runtime é visto pela `RuntimeObservation`.
  */
 export function recordingBridge(
-  host: Game2dRuntimeHost,
+  host: PresentationHost,
   record: SeatRecord,
-  observed: RuntimeObservation,
+  observed: PresentationObservation,
   currentState: () => ParticipantState | null,
-): Game2dRuntimeBridge {
+): EngineRuntimeBridge<EngineId> {
   const generationOf = (entityId: number) =>
     currentState()?.publicState.entities.find((entity) => entity.entityId === entityId)
       ?.generation ?? -1
@@ -138,7 +160,7 @@ export function recordingBridge(
     if (event === 'restart') record.clearHandles()
   })
   return {
-    engineId: 'game-2d',
+    engineId: host.engineId,
     findBoundEntity(entityId) {
       record.calls++
       return host.findBoundEntity(entityId)
@@ -210,8 +232,8 @@ export interface SeatSnapshot {
   readonly state: ParticipantState
   readonly render: PredictionRender | null
   readonly record: SeatRecord
-  readonly host: Game2dRuntimeHost
-  readonly observed: RuntimeObservation
+  readonly host: PresentationHost
+  readonly observed: PresentationObservation
   readonly stage: { width: number; height: number }
   readonly definitions: ReadonlyMap<string, number>
   readonly descriptor: AdapterPresentationDescriptor

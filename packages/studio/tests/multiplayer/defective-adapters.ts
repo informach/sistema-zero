@@ -10,6 +10,7 @@ import type {
   Adapter,
   AuthorizedEntityView,
   Game2dRuntimeBridge,
+  LocalEntityHandle,
   RuntimeLifecycleEvent,
 } from '../../src/official-extensions/multiplayer/adapter-runtime-contract'
 import { createGame2dAdapter } from '../../src/official-extensions/multiplayer/adapters/game2d'
@@ -59,8 +60,17 @@ function leaksPrivateState(bridge: Game2dRuntimeBridge): Adapter {
 
 /** Não escuta o restart do jogo: segue usando os handles da execução anterior. */
 function keepsStaleReferences(bridge: Game2dRuntimeBridge): Adapter {
+  // A broken engine association cache also survives the restart. Without this defect,
+  // the shared adapter can recover by asking the real bridge for its current binding.
+  const staleBindings = new Map<number, LocalEntityHandle>()
   return createGame2dAdapter({
     ...bridge,
+    createReplica(view) {
+      const handle = bridge.createReplica(view)
+      staleBindings.set(view.entityId, handle)
+      return handle
+    },
+    findBoundEntity: (id) => staleBindings.get(id) ?? bridge.findBoundEntity(id),
     subscribeLifecycle: (listener) =>
       bridge.subscribeLifecycle((event: RuntimeLifecycleEvent) => {
         if (event !== 'restart') listener(event)

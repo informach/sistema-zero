@@ -123,6 +123,8 @@ Recebimento da MP-32 em 02/12: os sete commits externos foram incorporados à fr
 
 Recebimento da MP-33 em 02/12: incorporados os oito commits externos, incluindo o trecho local da MP-34. A [revisão corrente](../../qa/multiplayer/MP-33-integracao-20261202.md) registra correções de preparação, input, encerramento, validação das evidências e replay, além dos três navegadores e da paridade local entre quatro ambientes. A suíte global passou com 13.198 testes, sete pulados e zero falhas; tipos globais aprovados. A entrega externa da MP-35 foi recebida ao final desta conferência e será revisada com a base e o runner comuns, incluindo o reenvio contínuo do movimento nos dois motores. A sessão externa pode avançar na ponte local da MP-36. MP-33/34/35 continuam parciais; o total integralmente aceito permanece em 10 de 64.
 
+Revisão da MP-35 em 02/12: os sete commits foram incorporados e corrigidos na [integração local](../../qa/multiplayer/MP-35-integracao-20261202.md). Jogo 2D e Avançado compartilham o reconciliador e o harness; o runner verifica os três modos e o híbrido. Foram corrigidas falhas de entrada, ciclo de vida, preparação/encerramento e retenção de réplicas no runtime. Geração oficial e tipos de Studio/Core aprovados. A suíte completa passou com 13.247 testes, sete pulados e zero falhas; os 1.049 arquivos foram executados em 317 processos. Os resultados finais estão no relatório. A ponte local da MP-36 está reservada à sessão externa; esta frente mantém a base comum e a integração. MP-35 continua parcial, sem liberação online nem deploy. O total integralmente aceito permanece em 10 de 64.
+
 ## 6. Marcos de integração da versão completa
 
 | Marco | Prova para encerrar | Ainda não é conclusão do produto |

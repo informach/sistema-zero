@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-02",
+  "status": "passed",
+  "scope": "local",
+  "source": {
+    "base": "f8c12af07",
+    "trackedDeltaSha256": "0a7362441c06f094e95ce6b54c103cb022d903570e2b93e8e21b61a1dd574cdd",
+    "untrackedSources": {
+      "packages/studio/src/official-extensions/multiplayer/adapters/replicaAdapter.test.ts": "4c3f88ea2a4720d331d56225bcd5c0aeb3f5c1d1e55b2bfbaa521c0900087e8e",
+      "packages/studio/src/official-extensions/multiplayer/adapters/replicaAdapter.ts": "8513df7a01f8c05e2c3e7a04beebacfa11de3ed17691255ca4ba6d9c8d52c461",
+      "packages/studio/tests/multiplayer/game2dAdvancedPresentation.ts": "ba6cb058bb6a7a1f5c05967d61caf35ccd1a26ebc5db6c481a4bd2c34cad5751",
+      "packages/studio/tests/multiplayer/mp35-integration-review.test.ts": "4af5589736b2fb5601ff6ad89b6078919467c2e10516cae2265b391ea24cdf98"
+    }
+  },
+  "studio": {
+    "passed": 13247,
+    "failed": 0,
+    "skipped": 7,
+    "files": 1049,
+    "processes": 317,
+    "assertions": 860401,
+    "log": ".cache/mp35-studio-final3.log"
+  },
+  "types": {
+    "studio": "passed",
+    "core": "passed"
+  },
+  "browser": {
+    "projects": ["chromium", "firefox", "webkit"],
+    "game2dCases": 12,
+    "game2dHarnessRepeatedAfterButtonFix": 3,
+    "advancedCases": 9,
+    "cyclesPerProject": 100,
+    "closuresPerProject": 10
+  },
+  "runners": {
+    "game-2d": {
+      "cooperative": 92,
+      "turn-based": 104,
+      "competitive-action": 92
+    },
+    "game-2d-advanced": {
+      "cooperative": 92,
+      "turn-based": 104,
+      "competitive-action": 92
+    }
+  },
+  "game2dParity": {
+    "engineId": "game-2d",
+    "scope": "local",
+    "comparisons": 132,
+    "mismatches": []
+  },
+  "generatedChecks": [
+    "check:pro-engine-copies",
+    "check:pro-runtime-declarations",
+    "check:validation-profile"
+  ],
+  "pending": [
+    "Compilação de blocos de campanha e paridade completa do controlador",
+    "Origem e câmera deslocadas",
+    "Ponte/SDK e prévias reais MP-21/22",
+    "Servidor e confirmação durável MP-18",
+    "Publicação, Pro/export, autorização e catálogo assinados",
+    "Paridade completa do contrato do Avançado entre Bun e os três navegadores"
+  ],
+  "pushed": false,
+  "deployed": false,
+  "liveDatabaseTouched": false
+}

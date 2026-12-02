@@ -211,14 +211,26 @@ export function createGame2dAdvancedRuntimeBridge(
   }
 
   function emitLifecycle(event: RuntimeLifecycleEvent) {
-    for (const listener of [...lifecycleListeners]) listener(event)
+    for (const listener of [...lifecycleListeners]) {
+      try {
+        listener(event)
+      } catch (error) {
+        console.error('[multiplayer-adapter] observador de lifecycle falhou', error)
+      }
+    }
   }
 
   function emitInput(action: string, values: readonly number[]) {
     seq++
     // O tick é carimbado pelo adaptador em `collectInput`; aqui só a ordem local importa.
     const input: PlayerInput = { seq, tick: 0, action, values }
-    for (const listener of [...inputListeners]) listener(input)
+    for (const listener of [...inputListeners]) {
+      try {
+        listener(input)
+      } catch (error) {
+        console.error('[multiplayer-adapter] observador de entrada falhou', error)
+      }
+    }
   }
 
   function horizontal(): number {
@@ -345,6 +357,7 @@ export function createGame2dAdvancedRuntimeBridge(
       if (!appearance)
         throw new PresentationError('PRESENTATION_INVALID', 'Definição sem aparência aprovada.')
       const character = api.createCharacter({
+        trackHitbox: false,
         w: appearance.w,
         h: appearance.h,
         color: appearance.color,
@@ -417,7 +430,12 @@ export function createGame2dAdvancedRuntimeBridge(
       // Um adaptador novo (recomeço da sala) recebe a tecla que já está segurada.
       if (controls.movement && horizontal() !== 0) {
         seq++
-        listener({ seq, tick: 0, action: controls.movement.action, values: [horizontal(), 0] })
+        try {
+          listener({ seq, tick: 0, action: controls.movement.action, values: [horizontal(), 0] })
+        } catch (error) {
+          inputListeners.delete(listener)
+          throw error
+        }
       }
       return () => {
         inputListeners.delete(listener)
@@ -468,8 +486,8 @@ export function createGame2dAdvancedRuntimeBridge(
     },
     dispose() {
       if (disposed) return
-      emitLifecycle('dispose')
       disposed = true
+      emitLifecycle('dispose')
       dropAll(false)
       drawToken++
       events.removeEventListener('keydown', onKeyDown)

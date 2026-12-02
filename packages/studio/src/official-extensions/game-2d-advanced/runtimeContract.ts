@@ -642,7 +642,13 @@ export interface GameKitKnownApi extends AdvancedSpriteSceneApi {
   campaignHero(): GameKitEntity | null
   campaignProgress(): GameKitCampaignSave
   onDraw(fn: (context: CanvasRenderingContext2D) => void): void
-  createCharacter(opts?: Partial<GameKitEntity> & { speed?: number }): GameKitEntity
+  createCharacter(
+    opts?: Partial<GameKitEntity> & {
+      speed?: number
+      /** False for presentation replicas whose collider belongs to the multiplayer kernel. */
+      trackHitbox?: boolean
+    },
+  ): GameKitEntity
   placeCharacter(c: GameKitEntity, x: number, y: number): void
   setHitbox(who: GameKitEntity, ox: number, oy: number, w: number, h: number): void
   setHitboxShape(who: GameKitEntity, shape: string, radius?: number): void

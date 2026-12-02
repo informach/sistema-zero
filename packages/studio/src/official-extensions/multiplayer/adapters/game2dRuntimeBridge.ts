@@ -193,9 +193,9 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
     }
   }
 
-  function emitMovement() {
+  function currentMovement() {
     const movement = controls.movement
-    if (!movement) return
+    if (!movement) return null
     let x = 0
     let y = 0
     if (!stopped)
@@ -208,11 +208,22 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
       }
     x = Math.max(-1, Math.min(1, x))
     y = Math.max(-1, Math.min(1, y))
+    return {
+      movement,
+      x,
+      y,
+      values: Array.from({ length: movement.arity }, (_, i) => (i === 0 ? x : i === 1 ? y : 0)),
+    }
+  }
+
+  function emitMovement() {
+    const current = currentMovement()
+    if (!current) return
+    const { movement, x, y, values } = current
     const signature = `${x},${y}`
     if (signature === lastMove) return
     lastMove = signature
     // Regras 2D: os dois eixos vêm primeiro; um argumento extra (pular) fica em zero.
-    const values = Array.from({ length: movement.arity }, (_, i) => (i === 0 ? x : i === 1 ? y : 0))
     emitInput(movement.action, values)
   }
 
@@ -401,6 +412,15 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
     subscribeInput(listener) {
       alive()
       inputListeners.add(listener)
+      const current = currentMovement()
+      if (current?.values.some((value) => value !== 0)) {
+        try {
+          listener({ seq: ++seq, tick: 0, action: current.movement.action, values: current.values })
+        } catch (error) {
+          inputListeners.delete(listener)
+          throw error
+        }
+      }
       return () => {
         inputListeners.delete(listener)
       }

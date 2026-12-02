@@ -167,6 +167,15 @@ test('partida ao vivo: réplicas pintadas, andar e pular pelo teclado real, plat
     await expect.poll(() => pixelsOf(page, slot, PLATFORM)).toBeGreaterThan(40)
   }
   const before = (await proof(page)).live!
+  // Observe displacement, rather than two endpoints that can be one full period apart.
+  await expect
+    .poll(async () => {
+      const current = (await proof(page)).live?.platformX
+      return current === null || current === undefined || before.platformX === null
+        ? 0
+        : Math.abs(current - before.platformX)
+    })
+    .toBeGreaterThan(0.01)
   // Teclado de verdade, no iframe do Jogador 1: anda para a esquerda.
   await page.frameLocator('[data-sz-mp-frame="1"]').locator('canvas').click()
   await page.keyboard.down('ArrowLeft')
@@ -191,7 +200,6 @@ test('partida ao vivo: réplicas pintadas, andar e pular pelo teclado real, plat
   for (const slot of ['2', '3']) {
     expect(after.heroes[slot]![0]).toBeCloseTo(before.heroes[slot]![0], 2)
   }
-  expect(after.platformX).not.toBe(before.platformX)
   for (const [slot, shown] of Object.entries(after.privateShown)) {
     for (const entity of shown) if (entity.keys.length) expect(entity.ownerSlot).toBe(Number(slot))
     // E o próprio herói de cada janela traz o campo privado do dono.
@@ -208,6 +216,7 @@ test('partida ao vivo: réplicas pintadas, andar e pular pelo teclado real, plat
   await expect(page.locator('[data-sz-mp35-status="ready"]')).toBeVisible()
   await expect(page.locator('[data-sz-mp-frame]')).toHaveCount(0)
   await expect.poll(async () => (await proof(page)).liveFailures).toEqual([])
+  expect((await proof(page)).error).toBeNull()
 })
 
 test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas, com as telas abertas', async ({
@@ -227,14 +236,17 @@ test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas, 
   }
   await page.getByRole('button', { name: 'Encerrar partida' }).click()
   await expect.poll(async () => (await proof(page)).liveFailures).toEqual([])
+  expect((await proof(page)).error).toBeNull()
 })
 
 test('cem recomeços e dez encerramentos no navegador: kernel, réplicas, iframes e memória', async ({
   page,
+  browserName,
 }, info) => {
   test.setTimeout(300_000)
   await open(page)
   const heap = async () => {
+    if (browserName !== 'chromium') return null
     const client = await page.context().newCDPSession(page)
     await client.send('Performance.enable')
     await client.send('HeapProfiler.collectGarbage')
@@ -253,6 +265,7 @@ test('cem recomeços e dez encerramentos no navegador: kernel, réplicas, iframe
   const { cycles, error } = await proof(page)
   expect(error).toBeNull()
   for (const sample of cycles!) {
+    expect(sample.entities).toBeGreaterThan(0)
     expect(sample.kernelInstances).toBe(5)
     expect(sample.replicas).toEqual([
       sample.entities,

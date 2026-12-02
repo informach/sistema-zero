@@ -124,6 +124,20 @@ describe('gk — a sonda de trabalho do quadro', () => {
     expect(s.visitas).toBe(0)
   })
 
+  it('uma fábrica reiniciada não deixa personagens antigos no overlay', async () => {
+    const c = await cena()
+    c.h.api.runProject(() => c.h.api.createCharacter({ w: 12, h: 16 }))
+    c.h.api.showHitboxes()
+    for (let index = 1; index <= 220; index++) {
+      c.h.api.restartGame()
+      c.spy.clear()
+      c.perf(true)
+      c.h.nextFrame(index * QUADRO_MS)
+      expect(c.perf().caixas).toBe(1)
+      expect(c.spy.strokes.length + c.spy.arcs.length).toBe(1)
+    }
+  })
+
   it('⭐⭐ o "para cada par" CORTA o trabalho', async () => {
     const c = await cena()
     c.h.api.defineMold('tiro', { w: 4, h: 4 })

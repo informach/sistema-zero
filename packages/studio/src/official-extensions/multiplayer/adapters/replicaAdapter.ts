@@ -1,0 +1,248 @@
+/** Shared reconciliation for engine presentation. Physics and authorization stay in the kernel. */
+import type { EngineId, PlayerInput, PlayerSlot } from '@sistemazero/core/multiplayer'
+import {
+  type Adapter,
+  type AdapterPresentationDescriptor,
+  authorizedView,
+  decodeParticipantState,
+  decodePredictionRender,
+  type EngineRuntimeBridge,
+  type LocalEntityHandle,
+  type ParticipantState,
+  PresentationError,
+  type Unsubscribe,
+} from '../adapter-runtime-contract'
+
+export interface MovementLayout {
+  readonly action: string
+  /** Continuous axes come first; the remaining values are one-tick buttons. */
+  readonly axes: number
+}
+
+interface Bound {
+  readonly generation: number
+  readonly handle: LocalEntityHandle
+}
+
+/** The caller supplies the real engine bridge, units and compiled input layout. */
+export function createReplicaAdapter<E extends EngineId>(
+  runtime: EngineRuntimeBridge<E>,
+  descriptor: AdapterPresentationDescriptor,
+  controls: (rules: unknown) => MovementLayout | null,
+): Adapter {
+  let attached = false
+  let slot: PlayerSlot = 1
+  let definitions = new Map<string, number>()
+  const bound = new Map<number, Bound>()
+  const presented = new Set<string>()
+  let last: ParticipantState | null = null
+  let queued: PlayerInput[] = []
+  let movement: MovementLayout | null = null
+  let continuous: PlayerInput | null = null
+  let pulse: PlayerInput | null = null
+  let seq = 0
+  let subscriptions: Unsubscribe[] = []
+
+  function ensureAttached() {
+    if (!attached) throw new PresentationError('DETACHED', 'O adaptador não está ligado.')
+  }
+
+  function release() {
+    // Mark detached before callbacks: an unsubscribe may synchronously notify the bridge.
+    attached = false
+    const pending = subscriptions
+    subscriptions = []
+    queued = []
+    continuous = null
+    pulse = null
+    const errors: unknown[] = []
+    for (const unsubscribe of pending) {
+      try {
+        unsubscribe()
+      } catch (error) {
+        errors.push(error)
+      }
+    }
+    if (errors.length) throw new AggregateError(errors, 'Falha ao desligar as assinaturas.')
+  }
+
+  function reconcile(state: ParticipantState) {
+    const seen = new Set<number>()
+    for (const entity of state.publicState.entities) {
+      if (!definitions.has(entity.definitionId)) continue
+      seen.add(entity.entityId)
+      const view = authorizedView(entity, state, definitions)
+      const current = bound.get(entity.entityId)
+      // clear/restart can invalidate local handles while the authoritative entity survives.
+      const actual = runtime.findBoundEntity(entity.entityId)
+      if (current && current.generation === entity.generation && actual === current.handle) {
+        runtime.applyReplica(current.handle, view)
+        continue
+      }
+      if (actual) runtime.removeReplica(actual)
+      bound.set(entity.entityId, {
+        generation: entity.generation,
+        handle: runtime.createReplica(view),
+      })
+    }
+    for (const [entityId, current] of bound) {
+      if (seen.has(entityId)) continue
+      if (runtime.findBoundEntity(entityId) === current.handle)
+        runtime.removeReplica(current.handle)
+      bound.delete(entityId)
+    }
+  }
+
+  function onInput(input: PlayerInput) {
+    if (!attached) return
+    if (!movement || input.action !== movement.action) {
+      queued.push(input)
+      return
+    }
+    const axes = movement.axes
+    continuous = {
+      ...input,
+      values: input.values.map((value, index) => (index < axes ? value : 0)),
+    }
+    if (input.values.slice(0, axes).some((value) => value !== 0)) pulse = continuous
+    const index = queued.findIndex((pending) => pending.action === input.action)
+    const previous = queued[index]
+    // A jump is an edge: another direction/release in this tick must not erase it.
+    const next = {
+      ...input,
+      values: input.values.map((value, i) =>
+        i < axes ? value : value === 1 || previous?.values[i] === 1 ? 1 : 0,
+      ),
+    }
+    if (index >= 0) queued[index] = next
+    else queued.push(next)
+  }
+
+  function onLifecycle(event: 'stop' | 'restart' | 'dispose') {
+    if (event === 'stop') {
+      pulse = null
+      if (continuous) {
+        continuous = { ...continuous, values: continuous.values.map(() => 0) }
+        queued = queued.filter((input) => input.action !== movement?.action)
+        queued.push(continuous)
+      }
+      return
+    }
+    bound.clear()
+    if (event === 'restart' && last) reconcile(last)
+    if (event === 'dispose') {
+      presented.clear()
+      last = null
+      release()
+    }
+  }
+
+  return {
+    engineId: runtime.engineId,
+    descriptor,
+    async attach(context) {
+      if (attached) throw new PresentationError('DETACHED', 'O adaptador já está ligado.')
+      if (runtime.engineId !== descriptor.engineId)
+        throw new PresentationError('ENGINE_MISMATCH', 'Descritor de outro motor.')
+      const rules = context.rules as { dimension?: unknown; entities?: { id?: unknown }[] }
+      if (rules?.dimension !== descriptor.dimension || !Array.isArray(rules.entities))
+        throw new PresentationError('ENGINE_MISMATCH', 'Regras de outra dimensão.')
+      definitions = new Map(
+        rules.entities.flatMap((entity, index) =>
+          typeof entity.id === 'string' ? [[entity.id, index] as const] : [],
+        ),
+      )
+      slot = context.playerSlot
+      movement = controls(context.rules)
+      attached = true
+      try {
+        subscriptions.push(runtime.subscribeInput(onInput))
+        subscriptions.push(runtime.subscribeLifecycle(onLifecycle))
+      } catch (error) {
+        try {
+          release()
+        } catch (cleanupError) {
+          throw new AggregateError([error, cleanupError], 'Falha ao ligar e limpar o adaptador.')
+        }
+        throw error
+      }
+    },
+    collectInput(tick) {
+      ensureAttached()
+      const pending = queued
+      queued = []
+      const index = pending.findIndex((input) => input.action === movement?.action)
+      const latest = pending[index]
+      const savedPulse = pulse
+      const axes = movement?.axes ?? 0
+      if (
+        latest &&
+        savedPulse &&
+        movement &&
+        latest.values.slice(0, movement.axes).every((v) => v === 0)
+      )
+        pending[index] = {
+          ...latest,
+          values: latest.values.map((value, i) => (i < axes ? (savedPulse.values[i] ?? 0) : value)),
+        }
+      else if (continuous && index < 0) pending.push(continuous)
+      pulse = null
+      return pending.map((input) => ({ ...input, seq: ++seq, tick }))
+    },
+    applyConfirmed(state, effects) {
+      ensureAttached()
+      const decoded = decodeParticipantState(state)
+      if (decoded.privateState.playerSlot !== slot)
+        throw new PresentationError('STATE_INVALID', 'Estado de outra participação.')
+      last = decoded
+      reconcile(decoded)
+      for (const effect of effects) {
+        if (presented.has(effect.effectId)) continue
+        if (effect.recipient !== null && effect.recipient !== slot) continue
+        runtime.presentEffect(effect)
+        presented.add(effect.effectId)
+        if (presented.size > 1024) {
+          const oldest = presented.values().next().value
+          if (oldest !== undefined) presented.delete(oldest)
+        }
+      }
+    },
+    applyPredicted(render) {
+      ensureAttached()
+      if (!last) return
+      const decoded = decodePredictionRender(render)
+      const byId = new Map(last.publicState.entities.map((entity) => [entity.entityId, entity]))
+      for (const predicted of decoded.entities) {
+        const entity = byId.get(predicted.entityId)
+        const current = bound.get(predicted.entityId)
+        if (!entity || !current || current.generation !== predicted.generation) continue
+        runtime.applyReplica(current.handle, {
+          ...authorizedView(entity, last, definitions),
+          position: [...predicted.position],
+          rotation: [...predicted.rotation],
+        })
+      }
+    },
+    detach() {
+      if (!attached) return
+      const errors: unknown[] = []
+      for (const [entityId, current] of bound) {
+        try {
+          if (runtime.findBoundEntity(entityId) === current.handle)
+            runtime.removeReplica(current.handle)
+        } catch (error) {
+          errors.push(error)
+        }
+      }
+      bound.clear()
+      presented.clear()
+      last = null
+      try {
+        release()
+      } catch (error) {
+        errors.push(error)
+      }
+      if (errors.length) throw new AggregateError(errors, 'Falha ao remover as réplicas.')
+    },
+  }
+}

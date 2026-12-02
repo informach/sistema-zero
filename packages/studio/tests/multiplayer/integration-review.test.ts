@@ -16,7 +16,12 @@ import { simulatorControls } from '../../src/official-extensions/multiplayer/sim
 import { bunEnvironment, verifyAdapter } from './adapter-harness'
 import { CheckLedger } from './contract'
 import { createGame2dWindow, FAMILY_GAME_SCRIPT, observeRuntime } from './game2dWindow'
-import { inspectCycleSample, openLiveMatch, runAdapterVerification } from './harness-core'
+import {
+  bridgeForEngine,
+  inspectCycleSample,
+  openLiveMatch,
+  runAdapterVerification,
+} from './harness-core'
 
 test('uma falha de descarte só na segunda reprodução também reprova a evidência', async () => {
   let created = 0
@@ -29,9 +34,9 @@ test('uma falha de descarte só na segunda reprodução também reprova a evidê
     adapter: {
       name: 'fixture:second-replay-leak',
       create(bridge) {
-        if (++created <= 4) return createGame2dAdapter(bridge)
+        if (++created <= 4) return createGame2dAdapter(bridgeForEngine(bridge, 'game-2d'))
         return createGame2dAdapter({
-          ...bridge,
+          ...bridgeForEngine(bridge, 'game-2d'),
           subscribeInput(listener) {
             bridge.subscribeInput(listener)
             return () => {}
@@ -177,7 +182,7 @@ test('um toque de movimento entre ticks produz um pulso e depois a parada', asyn
     s.window.key('ArrowRight', 'keyup')
     expect(s.adapter.collectInput(2).map((input) => input.values)).toEqual([[1, 0]])
     expect(s.adapter.collectInput(3).map((input) => input.values)).toEqual([[0, 0]])
-    expect(s.adapter.collectInput(4)).toHaveLength(0)
+    expect(s.adapter.collectInput(4).map((input) => input.values)).toEqual([[0, 0]])
   } finally {
     s.adapter.detach()
     s.host.dispose()
@@ -287,7 +292,7 @@ test('uma falha de attach reprova o cenário e libera todas as janelas preparada
     adapter: {
       name: 'fixture:attach-failure',
       create(bridge) {
-        const adapter = createGame2dAdapter(bridge)
+        const adapter = createGame2dAdapter(bridgeForEngine(bridge, 'game-2d'))
         return {
           ...adapter,
           async attach(context) {

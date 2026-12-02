@@ -20,6 +20,7 @@ import {
 import { createLocalRoom } from '../../../simulator/controller'
 import {
   type LocalRoomController,
+  LocalRoomError,
   NETWORK_PRESETS,
   type NetworkProfile,
   type PlayerView,
@@ -171,129 +172,165 @@ export async function openAdvancedMatch(options: {
     network: options.network ?? NETWORK_PRESETS.ideal,
     networkSeed: 0x35,
   })
-  for (const slot of SLOTS) await room.join(slot)
-  await room.start()
-  const controls = game2dAdvancedControls(options.rules)
   const seats = new Map<PlayerSlot, AdvancedSeat>()
-  for (const slot of SLOTS) {
-    const window = (options.windows ?? createGameKitWindow)(slot)
-    const host = createGame2dAdvancedRuntimeBridge({
-      api: window.api,
-      events: window.events,
-      appearance: appearanceList(options.rules),
-      descriptor: GAME_2D_ADVANCED_PRESENTATION,
-      controls,
-    })
-    await window.run(host.projectFactory)
-    const record: SeatRecord = {
-      bound: new Map(),
-      views: new Map(),
-      presented: [],
-      presentedKinds: [],
-      subscriptions: 0,
-      errors: [],
+  try {
+    for (const slot of SLOTS) await room.join(slot)
+    await room.start()
+    const controls = game2dAdvancedControls(options.rules)
+    for (const slot of SLOTS) {
+      const window = (options.windows ?? createGameKitWindow)(slot)
+      const host = createGame2dAdvancedRuntimeBridge({
+        api: window.api,
+        events: window.events,
+        appearance: appearanceList(options.rules),
+        descriptor: GAME_2D_ADVANCED_PRESENTATION,
+        controls,
+      })
+      const record: SeatRecord = {
+        bound: new Map(),
+        views: new Map(),
+        presented: [],
+        presentedKinds: [],
+        subscriptions: 0,
+        errors: [],
+      }
+      const seat: AdvancedSeat = {
+        slot,
+        window,
+        host,
+        bridge: recordingBridge(host, window, record, () => seat.state),
+        record,
+        adapter: null,
+        view: null,
+        state: null,
+        render: null,
+        seen: new Set(),
+      }
+      seats.set(slot, seat)
+      await window.run(host.projectFactory)
     }
-    const seat: AdvancedSeat = {
-      slot,
-      window,
-      host,
-      bridge: recordingBridge(host, window, record, () => seat.state),
-      record,
-      adapter: null,
-      view: null,
-      state: null,
-      render: null,
-      seen: new Set(),
-    }
-    seats.set(slot, seat)
-  }
 
-  const guard = (seat: AdvancedSeat, run: () => void) => {
-    try {
-      run()
-    } catch (error) {
-      seat.record.errors.push(error instanceof Error ? error.message : String(error))
+    const guard = (seat: AdvancedSeat, run: () => void) => {
+      try {
+        run()
+      } catch (error) {
+        seat.record.errors.push(error instanceof Error ? error.message : String(error))
+      }
     }
-  }
 
-  const match: AdvancedMatch = {
-    room,
-    rules: options.rules,
-    seats,
-    seat: (slot) => seats.get(slot)!,
-    async attach(slot, override) {
-      const seat = seats.get(slot)!
-      seat.view = room.view(slot)
-      seat.adapter = (override ?? factory)(seat.bridge)
-      await seat.adapter.attach({ playerSlot: slot, rules: options.rules })
-    },
-    detach(seat) {
-      if (!seat.adapter) return
-      guard(seat, () => seat.adapter!.detach())
-      seat.adapter = null
-      seat.view = null
-    },
-    async advance(count = 1) {
-      for (let index = 0; index < count; index++) {
-        const tick = room.stats().tick + 1
-        for (const seat of seats.values()) {
-          if (!seat.adapter || !seat.view) continue
-          guard(seat, () => {
-            for (const input of seat.adapter!.collectInput(tick)) {
-              // Andar/pular é controle (descartável); botões são ações confirmáveis.
-              if (input.action === game2dAdvancedControls(options.rules).movement?.action)
-                seat.view!.sendInput({ action: input.action, values: input.values })
-              else seat.view!.sendAction({ action: input.action, values: input.values })
+    let advances = Promise.resolve()
+    let closing: Promise<void> | null = null
+    const match: AdvancedMatch = {
+      room,
+      rules: options.rules,
+      seats,
+      seat: (slot) => seats.get(slot)!,
+      async attach(slot, override) {
+        const seat = seats.get(slot)!
+        seat.view = room.view(slot)
+        seat.adapter = (override ?? factory)(seat.bridge)
+        await seat.adapter.attach({ playerSlot: slot, rules: options.rules })
+      },
+      detach(seat) {
+        if (!seat.adapter) return
+        guard(seat, () => seat.adapter!.detach())
+        seat.adapter = null
+        seat.view = null
+      },
+      advance(count = 1) {
+        if (closing)
+          return Promise.reject(new LocalRoomError('DISPOSED', 'A sala está encerrando.'))
+        const result = advances.then(async () => {
+          for (let index = 0; index < count; index++) {
+            const tick = room.stats().tick + 1
+            for (const seat of seats.values()) {
+              if (!seat.adapter || !seat.view) continue
+              guard(seat, () => {
+                for (const input of seat.adapter!.collectInput(tick)) {
+                  // Andar/pular é controle (descartável); botões são ações confirmáveis.
+                  if (input.action === game2dAdvancedControls(options.rules).movement?.action)
+                    seat.view!.sendInput({ action: input.action, values: input.values })
+                  else seat.view!.sendAction({ action: input.action, values: input.values })
+                }
+              })
             }
-          })
+            await room.step()
+            for (const seat of seats.values()) match.present(seat)
+          }
+        })
+        // The caller receives the rejection. Cleanup still waits for a failed tick to settle.
+        advances = result.catch(() => {})
+        return result
+      },
+      present(seat) {
+        if (!seat.adapter || !seat.view) return
+        const state = seat.view.current()
+        if (!state.confirmed) return
+        seat.state = state.confirmed
+        seat.render = state.render
+        for (const effect of state.effects)
+          if (effect.recipient === null || effect.recipient === seat.slot)
+            seat.seen.add(effect.effectId)
+        guard(seat, () =>
+          seat.adapter!.applyConfirmed(encodeParticipantState(state.confirmed!), state.effects),
+        )
+        if (state.render)
+          guard(seat, () => seat.adapter!.applyPredicted(encodePredictionRender(state.render!)))
+        // Dois quadros do motor (60 Hz) por tick do kernel (30 Hz).
+        seat.window.frame()
+        seat.window.frame()
+      },
+      async resetRoom() {
+        await room.reset()
+        for (const seat of seats.values()) {
+          match.detach(seat)
+          seat.host.clear()
+          seat.record.bound.clear()
+          seat.record.views.clear()
+          seat.record.presented.length = 0
+          seat.record.presentedKinds.length = 0
+          seat.seen.clear()
+          seat.state = null
         }
-        await room.step()
-        for (const seat of seats.values()) match.present(seat)
+        await room.start()
+        for (const slot of SLOTS) await match.attach(slot)
+      },
+      close() {
+        closing ??= advances.then(async () => {
+          await room.dispose()
+          for (const seat of seats.values()) {
+            match.detach(seat)
+            seat.host.dispose()
+          }
+        })
+        return closing
+      },
+    }
+    for (const slot of SLOTS) await match.attach(slot)
+    return match
+  } catch (error) {
+    const errors: unknown[] = [error]
+    for (const seat of seats.values()) {
+      try {
+        seat.adapter?.detach()
+      } catch (failure) {
+        errors.push(failure)
       }
-    },
-    present(seat) {
-      if (!seat.adapter || !seat.view) return
-      const state = seat.view.current()
-      if (!state.confirmed) return
-      seat.state = state.confirmed
-      seat.render = state.render
-      for (const effect of state.effects)
-        if (effect.recipient === null || effect.recipient === seat.slot)
-          seat.seen.add(effect.effectId)
-      guard(seat, () =>
-        seat.adapter!.applyConfirmed(encodeParticipantState(state.confirmed!), state.effects),
-      )
-      if (state.render)
-        guard(seat, () => seat.adapter!.applyPredicted(encodePredictionRender(state.render!)))
-      // Dois quadros do motor (60 Hz) por tick do kernel (30 Hz).
-      seat.window.frame()
-      seat.window.frame()
-    },
-    async resetRoom() {
-      await room.reset()
-      for (const seat of seats.values()) {
-        match.detach(seat)
-        seat.host.clear()
-        seat.record.bound.clear()
-        seat.record.views.clear()
-        seat.record.presented.length = 0
-        seat.record.presentedKinds.length = 0
-        seat.seen.clear()
-        seat.state = null
-      }
-      await room.start()
-      for (const slot of SLOTS) await match.attach(slot)
-    },
-    async close() {
-      await room.dispose()
-      for (const seat of seats.values()) {
-        match.detach(seat)
+      try {
         seat.host.dispose()
+      } catch (failure) {
+        errors.push(failure)
       }
-    },
+    }
+    try {
+      await room.dispose()
+    } catch (failure) {
+      errors.push(failure)
+    }
+    throw errors.length === 1
+      ? error
+      : new AggregateError(errors, 'Falha ao preparar e limpar a partida.')
   }
-  for (const slot of SLOTS) await match.attach(slot)
-  return match
 }
 
 /** Onde o personagem precisa estar, recalculado pelo descritor (sem usar o código da ponte). */

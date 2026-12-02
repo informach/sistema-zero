@@ -977,8 +977,9 @@ ${gameKitShellRuntime}
     };
     c._bornX = c.x;
     c._bornY = c.y;
-    // Só para o overlay de caixas de colisão alcançar quem não entra em combate.
-    if (characters.length < MAX_TRACKED_CHARACTERS) characters.push(c);
+    // O overlay local acompanha personagens do jogo individual. Réplicas visuais de uma
+    // autoridade externa têm o colisor no kernel e não pertencem a este registro.
+    if (o.trackHitbox !== false && characters.length < MAX_TRACKED_CHARACTERS) characters.push(c);
     return c;
   }
 
@@ -3443,6 +3444,8 @@ ${towerDefenseRuntime}
   }
 
   function resetProjectOwnedResources() {
+    // A fábrica seguinte cria seus próprios personagens; o overlay não retém os anteriores.
+    characters.length = 0;
     for (var bi = 0; bi < projectButtons.length; bi++) {
       var button = projectButtons[bi];
       if (button && button.parentNode) button.parentNode.removeChild(button);

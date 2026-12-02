@@ -46,6 +46,7 @@ type KitApiKey = keyof Pick<
   | 'setBackdrop'
   | 'drawBackdrop'
   | 'runProject'
+  | 'restartGame'
   | 'drawBackground'
   | 'cameraFollow'
   | 'showHitboxes'

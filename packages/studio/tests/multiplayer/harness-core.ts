@@ -17,9 +17,10 @@ import type {
 } from '@sistemazero/core/multiplayer'
 import {
   type Adapter,
+  type AdapterPresentationDescriptor,
+  type EngineRuntimeBridge,
   encodeParticipantState,
   encodePredictionRender,
-  type Game2dRuntimeBridge,
   type ParticipantState,
   PresentationError,
 } from '../../src/official-extensions/multiplayer/adapter-runtime-contract'
@@ -27,7 +28,6 @@ import { GAME_2D_PRESENTATION } from '../../src/official-extensions/multiplayer/
 import {
   createGame2dRuntimeBridge,
   type Game2dReplicaAppearance,
-  type Game2dRuntimeHost,
 } from '../../src/official-extensions/multiplayer/adapters/game2dRuntimeBridge'
 import { createLocalRoom } from '../../src/official-extensions/multiplayer/simulator/controller'
 import { simulatorControls } from '../../src/official-extensions/multiplayer/simulator/rulesControls'
@@ -45,11 +45,13 @@ import {
   guarded,
   inspectEffects,
   inspectSeat,
+  type PresentationHost,
+  type PresentationObservation,
   presentationPicture,
   recordingBridge,
   SeatRecord,
 } from './contract'
-import { type Game2dWindow, observeRuntime, type RuntimeObservation } from './game2dWindow'
+import { type Game2dWindow, observeRuntime } from './game2dWindow'
 
 export type AdapterTarget = 'browser' | 'native-python' | 'web-export' | 'pro'
 export type RulesVariant = MultiplayerMode | 'hybrid'
@@ -96,7 +98,26 @@ export const FAMILY_APPEARANCE: Readonly<Record<string, Game2dReplicaAppearance>
   ball: { w: 12, h: 12, color: '#a3e635' },
 }
 
+export type PresentationWindow = Pick<
+  Game2dWindow,
+  'key' | 'frame' | 'global' | 'listenerCount' | 'errors'
+>
+export interface HarnessPresentation {
+  readonly controlAction: string | null
+  readonly actionKey: string
+  readonly window: PresentationWindow
+  readonly observed: PresentationObservation
+  readonly host: PresentationHost
+  readonly baseline: number
+  stage(): { width: number; height: number }
+  restartProject(): void
+  release(): void
+}
+
 export interface HarnessEnvironment {
+  readonly engineId?: EngineId
+  readonly descriptor?: AdapterPresentationDescriptor
+  createPresentation?(slot: PlayerSlot, rules: unknown): Promise<HarnessPresentation>
   readonly name: AdapterEvidence['environment']
   readonly kernel: { bytes: Uint8Array; hash: string }
   /** Regras compiladas pelo compilador real, por variante. */
@@ -108,10 +129,20 @@ export interface HarnessEnvironment {
   readonly artifactHashes: Readonly<Record<string, string>>
 }
 
+/** Narrow a driver only after checking its actual engine identity. */
+export function bridgeForEngine<E extends EngineId>(
+  bridge: EngineRuntimeBridge<EngineId>,
+  engineId: E,
+): EngineRuntimeBridge<E> {
+  if (bridge.engineId !== engineId)
+    throw new PresentationError('ENGINE_MISMATCH', 'Ponte de outro motor no harness.')
+  return { ...bridge, engineId }
+}
+
 export interface AdapterUnderTest {
   /** `official` ou `fixture:<nome>`. */
   readonly name: string
-  create(bridge: Game2dRuntimeBridge): Adapter
+  create(bridge: EngineRuntimeBridge<EngineId>): Adapter
 }
 
 export interface VerificationRequest {
@@ -150,11 +181,12 @@ function appearanceList(rules: unknown): Game2dReplicaAppearance[] {
 
 interface Seat {
   readonly slot: PlayerSlot
-  readonly window: Game2dWindow
-  readonly observed: RuntimeObservation
-  readonly host: Game2dRuntimeHost
+  readonly presentation: HarnessPresentation
+  readonly window: PresentationWindow
+  readonly observed: PresentationObservation
+  readonly host: PresentationHost
   readonly record: SeatRecord
-  readonly bridge: Game2dRuntimeBridge
+  readonly bridge: EngineRuntimeBridge<EngineId>
   readonly baseline: number
   adapter: Adapter | null
   view: PlayerView | null
@@ -198,7 +230,7 @@ class Match {
     try {
       for (const slot of SLOTS) await room.join(slot)
       await room.start()
-      for (const slot of SLOTS) match.seats.set(slot, match.createSeat(slot))
+      for (const slot of SLOTS) match.seats.set(slot, await match.createSeat(slot))
       for (const slot of SLOTS) await match.attach(slot)
       return match
     } catch (error) {
@@ -207,21 +239,16 @@ class Match {
     }
   }
 
-  private createSeat(slot: PlayerSlot): Seat {
-    const window = this.request.environment.createWindow(slot)
-    const baseline = window.listenerCount()
-    const observed = observeRuntime(window.api)
-    const host = createGame2dRuntimeBridge({
-      api: observed.api,
-      events: window.events,
-      context: () => window.context,
-      appearance: appearanceList(this.rules),
-      descriptor: GAME_2D_PRESENTATION,
-      controls: simulatorControls(this.rules),
-    })
+  private async createSeat(slot: PlayerSlot): Promise<Seat> {
+    const env = this.request.environment
+    const presentation = env.createPresentation
+      ? await env.createPresentation(slot, this.rules)
+      : this.createBasicPresentation(slot)
+    const { window, observed, host, baseline } = presentation
     const record = new SeatRecord()
     const seat: Seat = {
       slot,
+      presentation,
       window,
       observed,
       host,
@@ -244,6 +271,34 @@ class Match {
     return seat
   }
 
+  private createBasicPresentation(slot: PlayerSlot): HarnessPresentation {
+    const env = this.request.environment
+    if (!env.createWindow) throw new Error('O ambiente não fornece janelas do motor.')
+    const window = env.createWindow(slot)
+    const baseline = window.listenerCount()
+    const observed = observeRuntime(window.api)
+    const controls = simulatorControls(this.rules)
+    const host = createGame2dRuntimeBridge({
+      api: observed.api,
+      events: window.events,
+      context: () => window.context,
+      appearance: appearanceList(this.rules),
+      descriptor: GAME_2D_PRESENTATION,
+      controls,
+    })
+    return {
+      window,
+      observed,
+      host,
+      baseline,
+      controlAction: controls.movement?.action ?? null,
+      actionKey: ' ',
+      stage: () => ({ width: window.api.stageWidth(), height: window.api.stageHeight() }),
+      restartProject: () => window.api.restart(),
+      release: () => env.releaseWindow?.(window),
+    }
+  }
+
   async attach(slot: PlayerSlot) {
     const seat = this.seats.get(slot)!
     seat.view = this.room.view(slot)
@@ -262,8 +317,11 @@ class Match {
       for (const seat of this.seats.values()) {
         if (!seat.adapter || !seat.view) continue
         guarded(this.ledger, this.scenario, `vaga ${seat.slot} collectInput`, () => {
-          for (const input of seat.adapter!.collectInput(tick))
-            seat.view!.sendInput({ action: input.action, values: input.values })
+          for (const input of seat.adapter!.collectInput(tick)) {
+            const request = { action: input.action, values: input.values }
+            if (input.action === seat.presentation.controlAction) seat.view!.sendInput(request)
+            else seat.view!.sendAction(request)
+          }
         })
       }
       await this.room.step()
@@ -303,9 +361,9 @@ class Match {
         record: seat.record,
         host: seat.host,
         observed: seat.observed,
-        stage: { width: seat.window.api.stageWidth(), height: seat.window.api.stageHeight() },
+        stage: seat.presentation.stage(),
         definitions: this.definitions,
-        descriptor: GAME_2D_PRESENTATION,
+        descriptor: this.request.environment.descriptor ?? GAME_2D_PRESENTATION,
       },
       this.ledger,
       this.scenario,
@@ -402,7 +460,7 @@ class Match {
         runtimeErrors.length === 0,
         () => `vaga ${seat.slot}: o runtime registrou ${runtimeErrors[0]}`,
       )
-      this.request.environment.releaseWindow?.(seat.window)
+      seat.presentation.release()
     }
     this.ledger.pass('adapter-errors', this.scenario)
   }
@@ -457,6 +515,22 @@ const partida: ScenarioRun = async (match) => {
     match.scenario,
     moved1 < -0.5 && Math.abs(moved2) < 1e-9,
     () => `a seta na janela 1 moveu o herói 1 em ${moved1} e o herói 2 em ${moved2}`,
+  )
+}
+
+/** A key-bound button must use the acknowledged action channel, even on a lossy network. */
+const botoes: ScenarioRun = async (match) => {
+  await match.advance(3)
+  const seat = match.seat(1)
+  seat.window.key(seat.presentation.actionKey, 'keydown')
+  seat.window.key(seat.presentation.actionKey, 'keyup')
+  const accepted = () => seat.view!.current().actions.some((action) => action.state === 'accepted')
+  await match.until('o botão receber confirmação da ação', accepted)
+  match.ledger.expect(
+    'input',
+    match.scenario,
+    accepted(),
+    () => 'O botão não recebeu confirmação pelo canal de ações.',
   )
 }
 
@@ -668,7 +742,7 @@ const pausaReinicioRecomeco: ScenarioRun = async (match) => {
   // continuam ligadas e o desenho volta; o cenário individual também.
   const seat2 = match.seat(2)
   const bound = seat2.record.handles.size
-  seat2.window.api.restart()
+  seat2.presentation.restartProject()
   await match.advance(2)
   match.ledger.expect(
     'solo-intact',
@@ -759,6 +833,7 @@ interface ScenarioDefinition {
 
 export const SCENARIOS: readonly ScenarioDefinition[] = [
   { name: 'partida', modes: MODES, variant: (mode) => mode, network: FLAKY, run: partida },
+  { name: 'botoes', modes: MODES, variant: (mode) => mode, network: FLAKY, run: botoes },
   { name: 'coleta', modes: MODES, variant: (mode) => mode, run: coleta },
   { name: 'vez', modes: ['turn-based'], variant: (mode) => mode, run: vez },
   { name: 'nascer-e-sumir', modes: MODES, variant: (mode) => mode, run: nascerESumir },
@@ -840,7 +915,7 @@ export async function runAdapterVerification(
     return evidence(request, ledger, stateHashes)
   }
   ledger.pass('target-supported', 'registro')
-  if (!request.adapter || request.engineId !== 'game-2d') {
+  if (!request.adapter || request.engineId !== (request.environment.engineId ?? 'game-2d')) {
     ledger.fail(
       'adapter-registered',
       'registro',

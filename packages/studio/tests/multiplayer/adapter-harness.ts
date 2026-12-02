@@ -12,19 +12,21 @@
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import type { EngineId, MultiplayerMode } from '@sistemazero/core/multiplayer'
+import type { EngineId, MultiplayerMode, PlayerSlot } from '@sistemazero/core/multiplayer'
 import { gameTwoDRuntime } from '../../src/official-extensions/game-2d/runtime'
-import type {
-  Adapter,
-  Game2dRuntimeBridge,
-} from '../../src/official-extensions/multiplayer/adapter-runtime-contract'
+import { gameKitRuntime } from '../../src/official-extensions/game-2d-advanced/runtime'
 import { createGame2dAdapter } from '../../src/official-extensions/multiplayer/adapters/game2d'
+import { createGame2dAdvancedAdapter } from '../../src/official-extensions/multiplayer/adapters/game2dAdvanced'
+import { GAME_2D_ADVANCED_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/game2dAdvancedPhysics'
 import { qualifiedKernel } from '../../src/official-extensions/multiplayer/simulator/__tests__/kernel'
-import { compileFamilyRules } from './fixtures'
+import { compileFamilyRules, type FamilyEngine } from './fixtures'
+import { createAdvancedPresentation } from './game2dAdvancedPresentation'
 import { createGame2dWindow, FAMILY_GAME_SCRIPT } from './game2dWindow'
 import {
   type AdapterEvidence,
   type AdapterTarget,
+  type AdapterUnderTest,
+  bridgeForEngine,
   type HarnessEnvironment,
   type RulesVariant,
   runAdapterVerification,
@@ -34,16 +36,17 @@ export type { AdapterEvidence, AdapterTarget } from './harness-core'
 export { MODES } from './harness-core'
 
 /** Adaptadores oficiais que o harness conhece. Registro de TESTE, não do produto nem do catálogo. */
-export const OFFICIAL_ADAPTERS: Partial<
-  Record<EngineId, (bridge: Game2dRuntimeBridge) => Adapter>
-> = {
-  'game-2d': createGame2dAdapter,
+export const OFFICIAL_ADAPTERS: Partial<Record<EngineId, AdapterUnderTest['create']>> = {
+  'game-2d': (bridge) => createGame2dAdapter(bridgeForEngine(bridge, 'game-2d')),
+  'game-2d-advanced': (bridge) =>
+    createGame2dAdvancedAdapter(bridgeForEngine(bridge, 'game-2d-advanced')),
 }
 
 const studio = resolve(import.meta.dir, '../..')
 const ADAPTER_SOURCES = [
   'src/official-extensions/multiplayer/adapter-runtime-contract.ts',
   'src/official-extensions/multiplayer/adapters/game2d.ts',
+  'src/official-extensions/multiplayer/adapters/replicaAdapter.ts',
   'src/official-extensions/multiplayer/adapters/game2dRuntimeBridge.ts',
 ]
 const VARIANTS: readonly RulesVariant[] = [
@@ -55,28 +58,51 @@ const VARIANTS: readonly RulesVariant[] = [
 
 const sha256 = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
 
-let environment: Promise<HarnessEnvironment> | undefined
+const environments = new Map<FamilyEngine, Promise<HarnessEnvironment>>()
 
 /** Kernel qualificado, regras compiladas e hashes dos artefatos, uma vez por processo. */
-export function bunEnvironment(): Promise<HarnessEnvironment> {
-  environment ??= (async () => {
+export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<HarnessEnvironment> {
+  const existing = environments.get(engine)
+  if (existing) return existing
+  const environment: Promise<HarnessEnvironment> = (async () => {
+    if (engine === 'game-2d-advanced' && !globalThis.document) {
+      const { GlobalRegistrator } = await import('@happy-dom/global-registrator')
+      GlobalRegistrator.register({ settings: { disableIframePageLoading: true } })
+    }
     const kernel = await qualifiedKernel()
     const rules = {} as Record<RulesVariant, unknown>
     const hashes: Record<string, string> = {
       kernel: kernel.hash,
-      'game-2d-runtime': sha256(gameTwoDRuntime),
+      [`${engine}-runtime`]: sha256(engine === 'game-2d' ? gameTwoDRuntime : gameKitRuntime),
     }
     for (const variant of VARIANTS) {
-      const compiled = await compileFamilyRules(variant, kernel.hash)
+      const compiled = await compileFamilyRules(variant, kernel.hash, engine)
       rules[variant] = compiled.rules
       hashes[`rules:${variant}`] = compiled.manifest.rulesHash
     }
     const sources = await Promise.all(
-      ADAPTER_SOURCES.map((path) => readFile(resolve(studio, path), 'utf8')),
+      (engine === 'game-2d'
+        ? ADAPTER_SOURCES
+        : [
+            'src/official-extensions/multiplayer/adapter-runtime-contract.ts',
+            'src/official-extensions/multiplayer/adapters/replicaAdapter.ts',
+            'src/official-extensions/multiplayer/adapters/game2dAdvanced.ts',
+            'src/official-extensions/multiplayer/adapters/game2dAdvancedRuntimeBridge.ts',
+            'src/official-extensions/multiplayer/adapters/game2dAdvancedPhysics.ts',
+          ]
+      ).map((path) => readFile(resolve(studio, path), 'utf8')),
     )
     // Fim de linha normalizado: o mesmo hash no Windows (CRLF na cópia de trabalho) e no CI.
-    hashes['game-2d-adapter'] = sha256(sources.join('\n').replace(/\r\n/g, '\n'))
+    hashes[`${engine}-adapter`] = sha256(sources.join('\n').replace(/\r\n/g, '\n'))
     return {
+      engineId: engine,
+      ...(engine === 'game-2d-advanced'
+        ? {
+            descriptor: GAME_2D_ADVANCED_PRESENTATION,
+            createPresentation: (_slot: PlayerSlot, rules: unknown) =>
+              createAdvancedPresentation(rules),
+          }
+        : {}),
       name: 'bun-window-falsa',
       kernel,
       rules,
@@ -84,6 +110,7 @@ export function bunEnvironment(): Promise<HarnessEnvironment> {
       artifactHashes: hashes,
     }
   })()
+  environments.set(engine, environment)
   return environment
 }
 
@@ -99,7 +126,7 @@ export async function verifyAdapter(
     mode,
     target,
     adapter: create ? { name: 'official', create } : null,
-    environment: await bunEnvironment(),
+    environment: await bunEnvironment(engineId === 'game-2d-advanced' ? engineId : 'game-2d'),
     scenarios: options.scenarios,
   })
 }

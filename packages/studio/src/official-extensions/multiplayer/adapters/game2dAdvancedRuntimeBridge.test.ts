@@ -262,4 +262,26 @@ describe('ponte de apresentação do Jogo 2D Avançado', () => {
     expect(window.api.state()).toBe(solo.api.state())
     expect(window.errors).toEqual(solo.errors)
   })
+
+  test('réplicas removidas não ocupam o registro de caixas do motor individual', async () => {
+    const { bridge, window } = await setup()
+    try {
+      window.fire('keydown', { key: '`', code: 'Backquote' })
+      window.frame()
+      window.takeDrawCalls()
+      window.frame()
+      const baseline = window.takeDrawCalls()
+      expect(baseline).toBeGreaterThan(0)
+      for (let index = 0; index < 220; index++) {
+        const handle = bridge.createReplica(view(index + 1))
+        window.frame()
+        expect(window.takeDrawCalls()).toBeGreaterThan(baseline)
+        bridge.removeReplica(handle)
+        window.frame()
+        expect(window.takeDrawCalls()).toBe(baseline)
+      }
+    } finally {
+      bridge.dispose()
+    }
+  })
 })

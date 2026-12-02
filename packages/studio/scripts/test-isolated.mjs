@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url))
 const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/
+const uiTestFile = /\.(?:test|spec)\.[cm]?[jt]sx$/
 const sensitivePath =
   /^(?:src\/(?:blockly\/|python\/blocks\/|components\/|official-extensions\/multiplayer\/(?:simulator|adapters)\/)|tests\/multiplayer\/)/
 
@@ -31,16 +32,18 @@ if (files.length === 0) throw new Error('No Studio tests were discovered')
 // The simulator, the adapters and their harness measure process RSS and own real
 // Workers/WASM instances. Their resource assertions must not include retained heaps
 // from unrelated suites.
-// Component suites own a shared browser document, stores, mocks and timers;
-// give each file its own realm instead of sharing the full components process.
+// UI suites in every folder own a browser document, stores, contexts, mocks and timers;
+// give each TSX/JSX file its own realm, including src/studio and src/monaco panels.
+// Keep the explicit components rule too: some component tests use a .ts suffix.
 const groups = new Map()
 for (const file of files) {
   const parts = file.split('/')
-  const key = sensitivePath.test(file)
-    ? file
-    : parts.length > 2
-      ? parts.slice(0, 2).join('/')
-      : parts[0]
+  const key =
+    sensitivePath.test(file) || uiTestFile.test(file)
+      ? file
+      : parts.length > 2
+        ? parts.slice(0, 2).join('/')
+        : parts[0]
   const group = groups.get(key) ?? []
   group.push(`./${file}`)
   groups.set(key, group)

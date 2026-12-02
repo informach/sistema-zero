@@ -49,7 +49,9 @@ const phase = (id: string, mode: string, next: string | null, untilTick: number 
 })
 
 /** As regras de cada variante, ainda como dados do projeto (antes de compilar). */
-export function familyRules(variant: RulesVariant): Json {
+export type FamilyEngine = 'game-2d' | 'game-2d-advanced'
+
+export function familyRules(variant: RulesVariant, engine: FamilyEngine = 'game-2d'): Json {
   const base = structuredClone(race2d) as Json
   const actions = [...(base.actions as Json[])]
   if (variant === 'hybrid') {
@@ -70,12 +72,41 @@ export function familyRules(variant: RulesVariant): Json {
     if (variant === 'turn-based') actions.push({ ...PASS_ACTION, phaseIds: ['play'] })
   }
   base.actions = actions
+  if (engine === 'game-2d-advanced') {
+    const checked = validateRules(base)
+    if (!checked.ok) throw new Error(JSON.stringify(checked.diagnostics))
+    // The common scenarios exercise the same neutral scene in both real engines.
+    // The campaign's platform physics has its separate real-kernel suite (MP-35).
+    return {
+      ...checked.value,
+      actions: checked.value.actions.map((action) =>
+        action.id !== 'move'
+          ? action
+          : {
+              ...action,
+              arguments: [action.arguments[0], { id: 'jump', valueType: { kind: 'boolean' } }],
+              effects: action.effects.map((effect) =>
+                effect.kind !== 'control'
+                  ? effect
+                  : {
+                      ...effect,
+                      axes: [effect.axes[0], { kind: 'literal', value: 0 }, effect.axes[2]],
+                      jump: { kind: 'argument', argumentId: 'jump' },
+                    },
+              ),
+            },
+      ),
+    }
+  }
   return base
 }
 
 /** O `script.js` do projeto: regras declaradas e a parte de jogo individual. */
-export function familyProjectScript(variant: RulesVariant): string {
-  const checked = validateRules(familyRules(variant))
+export function familyProjectScript(
+  variant: RulesVariant,
+  engine: FamilyEngine = 'game-2d',
+): string {
+  const checked = validateRules(familyRules(variant, engine))
   if (!checked.ok) throw new Error(JSON.stringify(checked.diagnostics))
   const { actions, ...configuration } = checked.value
   return [
@@ -84,11 +115,11 @@ export function familyProjectScript(variant: RulesVariant): string {
       ({ condition, ...action }) =>
         `mp.rules.action(${JSON.stringify({ ...action, when: condition })});`,
     ),
-    FAMILY_GAME_SCRIPT,
+    engine === 'game-2d' ? FAMILY_GAME_SCRIPT : '',
   ].join('\n')
 }
 
-function familyProject(variant: RulesVariant) {
+function familyProject(variant: RulesVariant, engine: FamilyEngine) {
   return {
     formatVersion: 3,
     id: `multiplayer-adapter-${variant}`,
@@ -99,7 +130,7 @@ function familyProject(variant: RulesVariant) {
     ir: null,
     blocksState: null,
     installedExtensions: [
-      { id: 'game-2d', version: '1.0.0', installedAt: 1 },
+      { id: engine, version: '1.0.0', installedAt: 1 },
       { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
     ],
     programmingLanguage: 'javascript',
@@ -113,7 +144,7 @@ function familyProject(variant: RulesVariant) {
     files: {
       'index.html': '<canvas></canvas>',
       'style.css': '',
-      'script.js': familyProjectScript(variant),
+      'script.js': familyProjectScript(variant, engine),
     },
   }
 }
@@ -126,13 +157,14 @@ const JS_ONLY_PARSER = {
 export async function compileFamilyRules(
   variant: RulesVariant,
   kernelHash: string,
+  engine: FamilyEngine = 'game-2d',
 ): Promise<Extract<CompileResult, { ok: true }>> {
   const result = await compileMultiplayerProject(
     {
-      project: familyProject(variant),
+      project: familyProject(variant, engine),
       // Descritor de teste: o inventário aprovado é do host confiável (MP-21/22), não daqui.
       descriptor: {
-        engineId: 'game-2d',
+        engineId: engine,
         language: 'javascript',
         engineVersion: '1.0.0',
         adapterVersion: '1.0.0',

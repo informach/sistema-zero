@@ -275,11 +275,15 @@ function Fixture() {
         match
           .advance()
           .then(() => {
+            if (live.current !== match) return
             misplaced.current += countMisplaced(match)
             if (match.room.stats().tick % 5 !== 0) return
             setProof((current) => ({ ...current, live: liveProof(match, misplaced.current) }))
           })
-          .catch((error) => setProof((current) => ({ ...current, error: String(error) })))
+          .catch((error) => {
+            if (live.current === match)
+              setProof((current) => ({ ...current, error: String(error) }))
+          })
           .finally(() => {
             busy = false
           })
