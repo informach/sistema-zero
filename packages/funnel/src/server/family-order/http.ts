@@ -48,7 +48,7 @@ export async function handleFamilyOrderAction(
                 body as Parameters<FamilyOrderService['selectProfiles']>[0],
               )
             : action === 'attention'
-              ? { orders: await deps.orders.attention() }
+              ? await deps.orders.attention(body)
               : null
     if (result === null) return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
     return json(result, 200, { 'cache-control': 'private, no-store' })

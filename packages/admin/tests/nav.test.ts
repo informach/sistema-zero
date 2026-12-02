@@ -46,6 +46,7 @@ describe('nav — grupos e helpers de seção', () => {
       'Notas fiscais',
       'Catálogo',
       'Campanhas',
+      'Bolsas',
       'Origem das vendas',
       'Zappy e Pensa',
       'Atendimento',

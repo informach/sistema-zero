@@ -1,5 +1,24 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — alertas P1-05: paginação integral com a coordenação.**
+Crédito17ae7af32 publicado,293 testes locais e revisão independente sem novos
+achados. Quatro grupos de tipos e SQL Funnel/Payments remotos aprovados; restante
+do CI/rollout pendente. Runtime Railway ainda d560c24, não afirmar implantado.
+Paginação100+1, rota interna e índice de ordem prontos localmente: SQL47/337,
+contratos149/637; revisão achou ano0000, RED0/1 e GREEN dirigido2/24 após
+correção. Funnel0029_sweet_squadron_supreme gerada sobre0028 oficial, somente
+índice created_at/id. Novo SHA ainda requer tipos/SQL/CI/rollout.
+Sem alterações na P1-02 ou P1-09.045004 continua aberta: âncora factual da
+primeira cobrança e calendário Efí exigem resolvedor comum e qualificação de
+legados; contador/data de pagamento/menor histórico não provam primeiraID.
+Diagnóstico/reprodução do calendário0/2 e caminho factual de recibo legado
+registrados no plano financeiro2026-12-01. Não implementado esse produtor.
+
+SQL46841447131/Members falhou somente no teste journal-historical-lineage:163,
+lista fixa195..202 não contempla0203 publicada pela P1-09. Não tratar como
+falha do runtime financeiro nem como SQL geral aprovado. Nenhuma alteração
+na P1-02 pela coordenação: sua revisão permanece após entrega da outra sessão.
+
 **02/12 — foco da coordenação corrigido pela direção: P1-05.**
 A implementação P1-02 continua com a outra sessão. A coordenação aguardará sua
 entrega para revisar e integrar; não retoma sua implementação agora. A frente

@@ -1,5 +1,17 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — crédito publicado17ae7af32; paginação financeira pronta localmente.**
+Crédito: quatro grupos tipos46841446522 aprovados; SQL46841447131 aprovou
+Funnel/Payments/Catalog/Institutions/Hub/Auth. Members falhou no teste de
+linhagem com lista fixa até202 após0203/P1-09. Global desse SHA substituído na
+fila; Railway ainda d560c24, sem rollout presumido. Não rever P1-02 até entrega.
+Paginação: store/serviço/HTTP/consumidores, cursor created_at/id com6casas,
+Funnel0029 gerada só índice. RED0/1 e SQL47/337; contratos149/637. Revisão achou
+ano0000 aceito pelo Zod e recusado pelo SQL; RED0/1→GREEN dirigido2/24.
+Pendentes novo SHA/tipos/SQL/rollout.045004/calendário reproduzido0/2 e
+diagnóstico detalhado no plano financeiro2026-12-01; produtor não alterado.
+Demais pendências P1-05 permanecem; nenhuma venda/cobrança/produção.
+
 **02/12 — direção vigente: root corrige P1-05; aguarda entrega externa P1-02.**
 Não retomar implementação P1-02. P1-09 com outra frente; entregas externas só
 serão aceitas após revisão/integração pela coordenação. ActiveTask corrigida.

@@ -35,7 +35,7 @@ describe('P1-05: rota interna do pedido familiar', () => {
     const orders = {
       attention: async () => {
         reached = true
-        return []
+        return { orders: [], nextCursor: null }
       },
     }
     expect((await call('attention', {}, orders, null)).status).toBe(401)
@@ -55,6 +55,22 @@ describe('P1-05: rota interna do pedido familiar', () => {
     expect(response.headers.get('retry-after')).toBe('30')
     const body = (await response.json()) as { error: { code: string; dependency: string } }
     expect(body.error).toMatchObject({ code: 'FAMILY_ORDER_DEPENDENCY', dependency: 'P1-02' })
+  })
+
+  test('atenção encaminha a paginação e devolve a posição com precisão SQL', async () => {
+    const cursor = { createdAt: '2026-11-01T01:02:03.123456Z', orderId: randomUUID() }
+    const input = { limit: 100, after: cursor }
+    let seen: unknown
+    const response = await call('attention', input, {
+      attention: async (body) => {
+        seen = body
+        return { orders: [], nextCursor: cursor }
+      },
+    })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(seen).toEqual(input)
+    expect(await response.json()).toEqual({ orders: [], nextCursor: cursor })
   })
 
   test('ação desconhecida, corpo inválido, conflito e consulta sem cache', async () => {

@@ -1603,8 +1603,23 @@
           "paymentsSql": { "passed": 7, "failed": 0, "assertions": 35 },
           "contractAndLegacy": { "passed": 148, "failed": 0, "assertions": 633 },
           "paymentsHttp": { "passed": 93, "failed": 0, "assertions": 337 },
-          "remoteQualification": "pending_new_commit_types_sql_and_rollout",
+          "publishedCommit": "17ae7af32a405f9c2105750dda3a0e75e23bf4b8",
+          "remoteQualification": "four_type_groups_passed_run46841446522; Funnel_Payments_SQL_passed_run46841447131; full_SQL_failed_Members_lineage_fixture_after0203; global_pending_run_replaced; Railway_runtime_d560c24_not_rolled_out",
           "scope": "Durable refusal in same Payments operation, op/account locks, conservative old errors, tuple correlation, atomic local close, review suspension and own confirmed funding alert. Canonical first period, lost-payment recovery, fair worker, covered cycle disposition and paginated attention remain pending. P1-05 open; no real charge or sale activation."
+        },
+        {
+          "kind": "attention_keyset_pagination",
+          "plan": "docs/superpowers/plans/2026-12-02-paginacao-alertas-p1-05.md",
+          "migration": "Funnel0029_sweet_squadron_supreme_generated_index_only",
+          "sql": { "passed": 47, "failed": 0, "assertions": 337 },
+          "postReviewSql": { "passed": 2, "failed": 0, "assertions": 24 },
+          "contractAndLegacy": { "passed": 149, "failed": 0, "assertions": 637 },
+          "red": [
+            "SQL0pass/1fail: missing nextCursor hides orders after100",
+            "SQL0pass/1fail: year0000 reaches PostgreSQL cast instead of422"
+          ],
+          "remoteQualification": "pending_new_commit_types_sql_and_rollout",
+          "scope": "Full internal API/service/store pagination with created_at/id and six SQL microsecond decimals,100+1 proof and cursor independent of prior row. Existing pending credit/period/review details preserved. No UI yet; P1-18 consumes nextCursor and refreshes first page of live queue. P1-05 remains open."
         }
       ],
       "limitations": [

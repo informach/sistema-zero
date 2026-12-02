@@ -9,6 +9,7 @@ import {
   Crown,
   Gamepad2,
   Gift,
+  GraduationCap,
   Headset,
   Inbox,
   Layers,
@@ -174,6 +175,8 @@ export const NAV_GROUPS: NavGroup[] = [
         match: '/admin/catalogo',
       },
       { label: 'Campanhas', href: '/admin/embaixadores', icon: Gift },
+      // P1-09: bolsas próprias; a equipe lê e indica, a administração decide (Members confere).
+      { label: 'Bolsas', href: '/admin/bolsas', icon: GraduationCap },
       {
         label: 'Origem das vendas',
         href: '/admin/origem-das-vendas',

@@ -47,6 +47,8 @@ jobs:
         run: node packages/admin/tests/family-catalog-browser.mjs
       - name: Direitos de acesso, concessão manual e retomada da operação
         run: node packages/admin/tests/access-rights-browser.mjs
+      - name: Bolsas, orçamento, aprovação por outra pessoa e resumo financeiro
+        run: node packages/admin/tests/scholarships-browser.mjs
       - name: Autorizações, revisão e retomada das operações
         run: node packages/admin/tests/consent-policies-browser.mjs
       - name: Verificação de idade, revisão das regras e retomada das operações

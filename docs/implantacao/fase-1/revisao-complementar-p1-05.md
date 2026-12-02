@@ -32,8 +32,28 @@ script oficial;0028/0032 preservadas. Plano contém implantação e rollback.
 Provas locais: Funnel SQL45/314, Payments SQL7/35, contratos/regressão Funnel
 148/633 e HTTP Payments93/337:293 testes/1319 asserções, sem falhas ou skips.
 Uma segunda reprodução RED1pass/1fail mostrou revisão falsa após expiração,
-corrigida pela transação única. Biome/diff limpos. Tipos, SQL remotos e rollout
-do novo SHA ainda pendentes. Não significa conclusão P1-05 nem ativação da venda.
+corrigida pela transação única. Biome/diff limpos. Publicado17ae7af32;
+tipos46841446522 aprovou quatro grupos, SQL46841447131 aprovou Funnel/Payments
+e mais quatro serviços. Members falhou por fixture de linhagem que enumera
+até202 e recebeu203 da P1-09. CI global desse SHA foi substituído na fila;
+runtime Railway consultado ainda d560c24. Não afirmar implantação nem aceite
+integrado; P1-02 aguarda entrega externa. P1-05/venda continuam abertas/desligadas.
+
+## Alertas: paginação integral corrigida no código (02/12)
+
+Store, serviço e rota interna agora retornam orders/nextCursor, até100 por
+página, ordenados por created_at/id. A posição mantém os seis microssegundos
+do SQL, sem Date/offset; não depende do caso anterior continuar na fila.
+Cursor/limite são estritos e a autenticação interna continua obrigatória.
+Fila viva: reiniciar a primeira página mostra novos casos anteriores à posição.
+P1-18 deve consumir nextCursor; a rota interna ainda não é uma tela comercial.
+
+Funnel0029_sweet_squadron_supreme, gerada, cria somente o índice da ordem.
+RED SQL0/1 reproduziu o limite escondido. GREEN47/337 e contratos149/637.
+Revisão encontrou ano0000 aceito pelo schema, recusado pelo Postgres:
+RED0/1; schema restringido e GREEN dirigido2/24, incluindo100+1 com timestamp
+igual e remoção do último caso da página anterior. Sem falhas/skips; tipos/SQL
+remotos e rollout do novo delta ainda pendentes. Demais achados continuam abertos.
 
 ## Regras vinculantes e estado conferido
 
@@ -59,7 +79,7 @@ como aprovação das regras acima; não houve cobrança ou operação remota.
 | Crédito retido continua na retomada automática | `holdCredit` não altera pending/reserved; `creditDue` volta a selecionar | Suspensão operacional durável, sem afirmar saldo aplicado/liberado, visível para revisão e fora da retomada automática |
 | Recuperação financeira lenta segura entregas já financiadas | `runCycle` faz resumeOrders antes de reivindicar entregas; ciclo único aguarda todas as chamadas | Entregas elegíveis primeiro e orçamento limitado/fair de recuperação externa |
 | Ciclo pago já coberto desaparece da decisão operacional | `planOperations` ignora endsAt<=coveredUntil e não registra destinação | Classificar e exibir ciclo sem entrega incremental, sem criar prazo ou devolução automática e sem invalidar componente que de fato recebeu parte |
-| Primeiros100 alertas ocultam os seguintes | `attention` limita100, sem cursor no consumidor | Paginação determinística ponta a ponta e prova100+1, sem perder casos antigos ou novos |
+| Primeiros100 alertas ocultam os seguintes | Na base revisada, `attention` limita100 sem cursor | Corrigido no código: paginação created_at/id com precisão SQL6, serviço/HTTP/consumidores e prova100+1; próximo SHA aguarda qualificação remota |
 
 ## Aproveitamento seletivo
 

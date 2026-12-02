@@ -1,0 +1,1 @@
+CREATE INDEX "family_orders_attention_page_idx" ON "funil"."family_orders" USING btree ("created_at","id");

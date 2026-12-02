@@ -160,7 +160,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(result.ok).toBe(true)
       expect(result.strict.ok).toBe(false)
       expect(result.recognized).toHaveLength(2)
-      expect(result.pending.map((row) => row.idx)).toEqual([195, 196, 197, 198, 199, 200, 201, 202])
+      // Pendente = toda a cadeia oficial depois do 194 da fixture (195–202 e as migrations novas,
+      // como a 0203 das bolsas): a lista não fica presa ao último número publicado.
+      const pending = entries.filter((row) => row.idx > 194).map((row) => row.idx)
+      expect(pending.slice(0, 8)).toEqual([195, 196, 197, 198, 199, 200, 201, 202])
+      expect(result.pending.map((row) => row.idx)).toEqual(pending)
       const child = Bun.spawn(
         [process.execPath, 'scripts/journal-preflight.ts', '--environment', 'local'],
         {

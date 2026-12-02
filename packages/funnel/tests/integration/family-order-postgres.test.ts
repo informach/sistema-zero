@@ -5,16 +5,20 @@ import {
   type CreditApplicationReceipt,
   ReserveCreditCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
-import { eq, sql } from 'drizzle-orm'
+import { eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
+import { z } from 'zod'
 import { createFunnelRepo } from '../../src/db/repo'
 import {
   componentAcceptances,
   familyOrders,
   fulfillmentOperations,
+  orderCharges,
   orderCycles,
+  orderFundings,
+  purchasedComponents,
   schema,
 } from '../../src/db/schema'
 import { createGatewayClient } from '../../src/lib/gateway-client'
@@ -23,6 +27,7 @@ import {
   createFamilyOrderService,
 } from '../../src/server/checkout-components'
 import { gatewayCredits } from '../../src/server/family-order/gateway-adapters'
+import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
   type CreditsPort,
   OrderDependencyUnavailableError,
@@ -147,7 +152,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       requote: (next: Parameters<typeof familyQuote>[0]) => {
         quote = familyQuote(next)
       },
-      attention: async () => (await service.attention()).map((item) => item.orderId),
+      attention: async () => (await service.attention()).orders.map((item) => item.orderId),
       /** Entrega pelo webhook real; sem `deliveryId`, cada chamada é uma reentrega diferente. */
       async webhook(body: unknown, deliveryId = `entrega-${++deliveries}`) {
         const response = await handlePaymentWebhook(
@@ -270,7 +275,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect((await ctx.status(order.orderId)).state).toBe('paid_pending_fulfillment')
       expect(await ctx.attention()).not.toContain(order.orderId)
       now = new Date('2026-12-01T12:20:00.000Z')
-      const alert = (await ctx.service.attention()).find((item) => item.orderId === order.orderId)
+      const alert = (await ctx.service.attention()).orders.find(
+        (item) => item.orderId === order.orderId,
+      )
       expect(alert?.operations).toMatchObject([
         { generation: 1, state: 'pending', attempts: 1, lastError: 'Members indisponível.' },
       ])
@@ -603,6 +610,99 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
   })
 
+  test('atenção recusa paginação inválida na rota autenticada', async () => {
+    const ctx = setup([ANNUAL_LIBRARY])
+    const cursor = { createdAt: '2026-11-01T01:02:03.123456Z', orderId: randomUUID() }
+    for (const body of [
+      { limit: 0 },
+      { limit: 101 },
+      { limit: 1.5 },
+      { limit: '100' },
+      { after: { ...cursor, orderId: 'outro-pedido' } },
+      { after: { ...cursor, createdAt: '2026-11-01T01:02:03.123Z' } },
+      { after: { ...cursor, createdAt: '2026-11-31T01:02:03.123456Z' } },
+      { after: { ...cursor, createdAt: '0000-01-01T00:00:00.000000Z' } },
+      { after: { ...cursor, extra: true } },
+      { accountId: randomUUID() },
+    ]) {
+      const response = await handleFamilyOrderAction(
+        new Request('http://funnel.test/api/internal/family-orders/attention', {
+          method: 'POST',
+          headers: { 'x-internal-token': TOKEN },
+          body: JSON.stringify(body),
+        }),
+        'attention',
+        { internalToken: TOKEN, orders: ctx.service },
+      )
+      expect(response.status).toBe(422)
+    }
+  }, 60000)
+
+  test('alerta pagina100+1 na rota real, preserva microssegundos e não exige cursor ainda na fila', async () => {
+    const ids: string[] = []
+    const pageSchema = z.object({
+      orders: z.array(z.object({ orderId: z.uuid() })),
+      nextCursor: z.object({ createdAt: z.string(), orderId: z.uuid() }).nullable(),
+    })
+    const ctx = setup([ANNUAL_LIBRARY])
+    try {
+      for (let count = 0; count < 101; count++)
+        ids.push((await setup([ANNUAL_LIBRARY]).create()).orderId)
+      await db
+        .update(familyOrders)
+        .set({
+          state: 'needs_review',
+          reviewReason: 'Conferência financeira QA',
+          createdAt: sql`'2026-11-01T01:02:03.123456Z'::timestamptz`,
+        })
+        .where(inArray(familyOrders.id, ids))
+      let after: z.infer<typeof pageSchema>['nextCursor'] = null
+      const seen: string[] = []
+      for (let count = 0; count < 5; count++) {
+        const response = await handleFamilyOrderAction(
+          new Request('http://funnel.test/api/internal/family-orders/attention', {
+            method: 'POST',
+            headers: { 'x-internal-token': TOKEN },
+            body: JSON.stringify({ limit: 100, ...(after ? { after } : {}) }),
+          }),
+          'attention',
+          { internalToken: TOKEN, orders: ctx.service },
+        )
+        expect(response.status).toBe(200)
+        expect(response.headers.get('cache-control')).toBe('private, no-store')
+        const body: unknown = await response.json()
+        expect(body).toHaveProperty('nextCursor')
+        const page = pageSchema.parse(body)
+        expect(page.orders.length).toBeLessThanOrEqual(100)
+        seen.push(...page.orders.map((item) => item.orderId))
+        if (count === 0) {
+          expect(page.orders).toHaveLength(100)
+          expect(page.nextCursor?.createdAt).toBe('2026-11-01T01:02:03.123456Z')
+          expect(page.nextCursor?.orderId).toBe(page.orders.at(-1)?.orderId)
+          if (!page.nextCursor) throw new Error('A página seguinte desapareceu.')
+          await db
+            .update(familyOrders)
+            .set({ state: 'awaiting_payment', reviewReason: null })
+            .where(eq(familyOrders.id, page.nextCursor.orderId))
+        }
+        after = page.nextCursor
+        if (!after) break
+      }
+      expect(after).toBeNull()
+      expect(new Set(seen).size).toBe(seen.length)
+      expect(ids.every((id) => seen.includes(id))).toBe(true)
+    } finally {
+      if (ids.length)
+        await db.transaction(async (tx) => {
+          await tx.delete(componentAcceptances).where(inArray(componentAcceptances.orderId, ids))
+          await tx.delete(orderFundings).where(inArray(orderFundings.orderId, ids))
+          await tx.delete(orderCharges).where(inArray(orderCharges.orderId, ids))
+          await tx.delete(purchasedComponents).where(inArray(purchasedComponents.orderId, ids))
+          await tx.delete(familyOrders).where(inArray(familyOrders.id, ids))
+        })
+    }
+  }, 120000)
+
   describe('recusa, vencimento e compras paralelas', () => {
     test('recusa durável sem cobrança encerra crédito e pedido sem bloquear nova compra', async () => {
       const ctx = setup([ANNUAL_LIBRARY])
@@ -880,7 +980,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const detail = await ctx.store.detail(order.orderId)
       expect(detail?.components[0]?.fundingState).toBe('pending')
       expect(detail?.order.creditState).toBe('reserved')
-      const attention = (await ctx.service.attention()).find(
+      const attention = (await ctx.service.attention()).orders.find(
         (entry) => entry.orderId === order.orderId,
       )
       expect(attention?.credit).toEqual({ state: 'reserved', requiresReview: false })
