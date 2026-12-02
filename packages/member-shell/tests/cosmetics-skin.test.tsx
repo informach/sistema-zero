@@ -278,7 +278,7 @@ describe('AdultAvatarConfigurator', () => {
     expect(html).toContain(`<strong>Prévia: ${chapeu?.label}.</strong>`)
     expect(html).toContain('Agora não')
     expect(html).toContain(`Desbloquear por ${pago?.price} moedas`)
-    expect(html).toContain(`src="/api/avatar3d/${chapeu?.thumb}"`)
+    expect(html).toContain(`src="/api/avatar3d/${chapeu?.thumb}?cors=1"`)
     expect(EMOJI.test(html)).toBe(false)
   })
 

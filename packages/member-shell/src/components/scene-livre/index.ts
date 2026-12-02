@@ -10,9 +10,9 @@ import { LivreCopyVsOriginal } from './copy-vs-original'
 import { comTelaDoDino, TELAS_DINO_A } from './dino'
 import { LivreDrawLoop } from './draw-loop'
 import { LivreEnemyFire } from './enemy-fire'
-import { LivreFillStroke } from './fill-stroke'
+
 import { LivreFixedVsRead } from './fixed-vs-read'
-import { LivreFrames } from './frames'
+
 import { LivreGameState } from './game-state'
 import { LivreGravity } from './gravity'
 import { LivreHitbox } from './hitbox'
@@ -21,27 +21,23 @@ import { LivreInvincibility } from './invincibility'
 import { TELAS_LIVRES_DO_JEITO } from './jeito'
 import { LivreJumpSound } from './jump-sound'
 import { LivreLayers } from './layers'
-import { LivreMotionAmount } from './motion-amount'
+
 import { LivreNumberLine } from './number-line'
 import { LivreOnceVsAlways } from './once-vs-always'
-import { LivreOnionSkin } from './onion-skin'
-import { LivrePixelVector } from './pixel-vector'
-import { LivrePublishedCopy } from './published-copy'
+
 import { LivreRandom } from './random'
 import { LivreRestart } from './restart'
-import { LivreSameRulesNewSkin } from './same-rules-new-skin'
+
 import { LivreScore } from './score'
 import { LivreScoreGoal } from './score-goal'
 import { LivreScreenReader } from './screen-reader'
-import { LivreShading } from './shading'
-import { LivreSheetVsSprite } from './sheet-vs-sprite'
+
 import { LivreSpawn } from './spawn'
 import { LivreSpreadShot } from './spread-shot'
 import { LivreStageSize } from './stage-size'
-import { LivreSymmetry } from './symmetry'
+
 import { LivreTimedShield } from './timed-shield'
-import { LivreTwoClocks } from './two-clocks'
-import { LivreUniqueNames } from './unique-names'
+
 import { LivreVariable } from './variable'
 import { LivreVelocity } from './velocity'
 import { LivreWeaponSwap } from './weapon-swap'
@@ -68,18 +64,7 @@ export const TELAS_LIVRES: Partial<Record<SceneId, ComponentType>> = {
   velocity: LivreVelocity,
   world: LivreWorld,
   'copy-vs-original': LivreCopyVsOriginal,
-  'fill-stroke': LivreFillStroke,
-  frames: LivreFrames,
-  'motion-amount': LivreMotionAmount,
-  'onion-skin': LivreOnionSkin,
-  'pixel-vector': LivrePixelVector,
-  'published-copy': LivrePublishedCopy,
-  'same-rules-new-skin': LivreSameRulesNewSkin,
-  shading: LivreShading,
-  'sheet-vs-sprite': LivreSheetVsSprite,
-  symmetry: LivreSymmetry,
-  'two-clocks': LivreTwoClocks,
-  'unique-names': LivreUniqueNames,
+
   // O Corre Dino, frente B (02/11/2026).
   'stage-size': LivreStageSize,
   'screen-reader': LivreScreenReader,

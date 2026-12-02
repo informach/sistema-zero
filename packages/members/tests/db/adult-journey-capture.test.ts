@@ -14,9 +14,18 @@ import {
   masteryReviews,
   masterySubmissions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
-import { openKidsJourneyTestDatabase } from './kids-journey-database'
+import { kidsJourneyTestTarget, openKidsJourneyTestDatabase } from './kids-journey-database'
 
-const target = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
+// Each suite owns its migrated database; the opt-in URL is only the guarded base.
+const providedDatabaseUrl = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
+const databaseTarget =
+  providedDatabaseUrl === undefined ? undefined : kidsJourneyTestTarget(providedDatabaseUrl)
+if (databaseTarget) {
+  databaseTarget.pathname += '_adult_capture'
+  if (databaseTarget.pathname.length > 64)
+    throw new Error('Disposable database name exceeds PostgreSQL limit')
+}
+const target = databaseTarget?.toString()
 describe.skipIf(!target)('adult outgoing journey capture (real local migrations)', () => {
   let connection: DbConnection
   let repository: DrizzleAdultJourneyRepository

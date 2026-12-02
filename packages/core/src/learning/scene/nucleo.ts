@@ -27,11 +27,6 @@ export function holdLaneSnap(x: number): number {
   return start + lugar * step
 }
 
-/** O próximo lugar da pista: depois do 430 vem o 40 (o resto da divisão dá a volta). */
-export function holdLaneNext(x: number): number {
-  return holdLaneSnap(holdLaneSnap(x) + HOLD_LANE.step)
-}
-
 /** Segurando por tantos quadros a de baixo "não parou de andar" (0,75 s a 4 por segundo). */
 export const HOLD_RUNNING_STEPS = 3
 /** Uma segurada de pelo menos 1 s (4 quadros): a que mostra a de cima com um passo só. */
@@ -118,12 +113,6 @@ export const CAMERA_WALK_STEP = 40
  * mapa. O motor aceita o mundo inteiro (`SCENE_LIMITS.worldX`); quem limita é o botão da bancada.
  */
 export const CAMERA_WALK_MAX = CAMERA_WORLD.width - CAMERA_WALK_STEP
-/** Onde a tela começa no mundo: parada em 0, ou com o Dino no meio (presa nas pontas do mundo). */
-export function cameraWindow(heroX: number, follow: boolean): number {
-  if (!follow) return 0
-  const { width, screen } = CAMERA_WORLD
-  return Math.max(0, Math.min(width - screen, heroX - screen / 2))
-}
 
 /* ── `contact`: duas regras, a mesma batida ─────────────────────────────────────────────────── */
 
@@ -156,19 +145,6 @@ export const COOLDOWN_SHOT = { speed: 100, end: 440, glued: 20, max: 12 } as con
  * do botão). ⚠️ Era meio segundo, na boca da arma, longe do botão: sumia antes de a criança olhar.
  */
 export const COOLDOWN_REFUSED_SECONDS = 1
-
-/**
- * A recarga como a criança fala, e como o Estúdio conta: o bloco "fazer no máximo uma vez a cada
- * … quadros" é em QUADROS (60 por segundo), e a cena é em segundos.
- */
-export function rechargeWords(seconds: number): string {
-  if (seconds <= 0) return 'nenhuma'
-  const inteiros = Math.floor(seconds)
-  const meio = seconds - inteiros >= 0.5
-  if (inteiros === 0) return 'meio segundo'
-  const base = inteiros === 1 ? '1 segundo' : `${inteiros} segundos`
-  return meio ? `${base} e meio` : base
-}
 export const rechargeFrames = (seconds: number) => Math.round(seconds * 60)
 
 /* ── `aim`: a seta e o tiro ──────────────────────────────────────────────────────────────────── */
@@ -213,42 +189,10 @@ export const DIAGONAL_REACH = 60
 
 export type DiagonalWalkKind = 'reto' | 'diagonal' | 'corrigida'
 
-/**
- * Onde o Dino para depois de andar 1 segundo com estas setas, a partir do começo.
- *
- * ⚠️ Sem correção cada seta dá o passo inteiro, e juntas elas somam: 60 para o lado e 60 para baixo
- * dão 84,85 de caminho (quase uma vez e meia o reto, e não o dobro). Com a correção cada eixo anda
- * 60 dividido pela raiz de 2, e o caminho volta a ter 60, como no bloco "Mover sprite … em 4
- * direções com setas" do Estúdio.
- */
-export function diagonalStride(
-  dx: number,
-  dy: number,
-  even: boolean,
-): { x: number; y: number; distance: number; kind: DiagonalWalkKind } | null {
-  if (dx === 0 && dy === 0) return null
-  const diagonal = dx !== 0 && dy !== 0
-  const eixo = diagonal && even ? DIAGONAL_REACH / Math.SQRT2 : DIAGONAL_REACH
-  // ⚠️ A distância sai dos números INTEIROS da conta, antes de arredondar x e y: com 42,43 nos dois
-  // eixos a correção dava 60,01, e "anda o mesmo que o reto" mentia por um centésimo.
-  return {
-    x: Number((dx * eixo).toFixed(2)),
-    y: Number((dy * eixo).toFixed(2)),
-    distance: Number(Math.hypot(dx * eixo, dy * eixo).toFixed(2)),
-    kind: !diagonal ? 'reto' : even ? 'corrigida' : 'diagonal',
-  }
-}
-
 /* ── `tilemap`: o mapa escrito ───────────────────────────────────────────────────────────────── */
 
 /** A coluna onde o Dino cai: ele para no primeiro bloco que encontra, de cima para baixo. */
 export const TILEMAP_DINO_COLUMN = 2
-
-/** A linha do bloco em que o Dino pousa, ou `null` quando a coluna dele não tem chão. */
-export function tilemapLanding(rows: readonly string[]): number | null {
-  const linha = rows.findIndex((r) => r[TILEMAP_DINO_COLUMN] === '#')
-  return linha < 0 ? null : linha
-}
 
 /**
  * A linha `row` é do MEIO e tem três moedas seguidas: o "...ooo...." da previsão. ⚠️ A última linha é

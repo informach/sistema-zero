@@ -1,13 +1,17 @@
-[curious] Como faz para a pedra aparecer na frente da chama?
+[curious] Como a chama fica atrás da pedra?
 
 [long pause]
 
-[curious] Ué, a chama ficou na frente da pedra?
+[curious] E se eu levar a chama para o fim da lista, onde ela vai aparecer?
 
 [long pause]
 
-[curious] Como eu levo o miolo para esse lugar da lista?
+[curious] E como eu levo a chama para trás?
 
 [long pause]
 
-[curious] E se a pedra inteira andar bastante de um quadro para o outro?
+[curious] E se eu arrastar a pedra inteira?
+
+[long pause]
+
+[curious] E se a pedra estiver pulando?

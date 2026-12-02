@@ -72,8 +72,8 @@ test('⚠️⚠️ o objetivo que não existe é NOMEADO, e "Tirar do caso" deix
 test('⚠️ nenhum objetivo entra sozinho no lugar: o aviso lista os dois e a troca é DELA', async () => {
   const tela = await montar({
     type: 'experimentation',
-    scene: 'sheet-vs-sprite',
-    setup: { goals: ['cut', 'two-cells', 'crop-whole'] },
+    scene: 'hitbox',
+    setup: { goals: ['cut', 'two-cells', 'contact'] },
   })
   try {
     const texto = tela.aviso()?.textContent ?? ''
@@ -81,7 +81,7 @@ test('⚠️ nenhum objetivo entra sozinho no lugar: o aviso lista os dois e a t
     expect(texto).toContain('two-cells')
     await tela.tirar()
     // Só o que ela tinha marcado de verdade sobra: nada é escolhido no lugar do que saiu.
-    expect(tela.activity.setup).toEqual({ goals: ['crop-whole'] })
+    expect(tela.activity.setup).toEqual({ goals: ['contact'] })
   } finally {
     await tela.desmontar()
   }

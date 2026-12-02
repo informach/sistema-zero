@@ -15,9 +15,9 @@ import {
 } from '@sistemazero/core/learning/scene'
 import { SceneButton } from './exploration-stage'
 import { FundoDoCenario } from './scene-arte'
-import { FolhaDaNave } from './scene-atelie-stages'
 import { SceneCanvas, Texto, usePalco } from './scene-canvas'
 import { useSceneCenario } from './scene-cenario-context'
+import { FolhaDaNave } from './scene-folha-da-nave'
 import { useQuebra } from './scene-jeito-partida'
 
 /**

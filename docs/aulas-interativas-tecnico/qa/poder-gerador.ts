@@ -1,7 +1,7 @@
 /**
  * O gerador comum dos quatro Poderes do Faísca (Moedas no caminho, O segredo da cabana, A ponte
- * apressada e O baú dos símbolos) e da missão O Jardim Secreto, que tem o mesmo esqueleto sem a
- * experiência. Antes eram quatro geradores quase iguais; cada `gerar-<poder>.ts`
+ * apressada e O baú dos símbolos) e das missões do posto (O Jardim Secreto, do Faísca, e A Estação
+ * de Reciclagem, do Construtor), que têm o mesmo esqueleto sem a experiência. Antes eram quatro geradores quase iguais; cada `gerar-<poder>.ts`
  * agora só descreve o curso (`PoderConfig`) e chama `gerarPoder`.
  *
  * Revisão de 23/11/2026, no molde do Cadê, da Chave do Farol e da Ilha do Farol:
@@ -43,7 +43,8 @@ export type PoderDimensao = '2d' | '3d'
 export type PoderTrecho<E extends string = string> = {
   key: string
   title: string
-  kind: 'intro' | 'material' | 'experience' | 'build' | 'delivery' | 'quiz'
+  /** `fecho`: só o vídeo, depois do envio (a comemoração da missão, 24/11/2026). */
+  kind: 'intro' | 'material' | 'experience' | 'build' | 'delivery' | 'quiz' | 'fecho'
   etapa?: E
   /** O recado do Zappy na página, logo depois do vídeo (ou antes do quiz). Não é gravado. */
   ponte: string
@@ -75,8 +76,10 @@ export interface PoderConfig<
 > {
   /** O nome do curso, como aparece para a criança ("Moedas no caminho"). */
   nome: string
-  /** A pasta em docs/aulas-interativas/faisca. */
+  /** A pasta em docs/aulas-interativas/<trilha>. */
   pasta: string
+  /** A trilha do curso (a pasta do posto em docs/aulas-interativas). Sem ela, `faisca`. */
+  trilha?: string
   /** O começo dos nomes dos arquivos ("moedas" → moedas-aula-1.manifesto.json, moedas-2d.szproject.json). */
   prefixo: string
   /** O nome dos arquivos de uma aula, quando não é `<prefixo>-<slug>` (o Jardim usa só `aula-1`). */
@@ -85,6 +88,11 @@ export interface PoderConfig<
   tipo?: string
   curso: string
   etapas: readonly E[]
+  /**
+   * A ordem dos ids dos exemplos, quando não é a das etapas: as etapas novas (as partes longas
+   * divididas em 24/11/2026) entram no fim, para os ids das que já existiam não mudarem.
+   */
+  idEtapas?: readonly E[]
   etapaFinal: E
   montarProjeto: (dimensao: PoderDimensao, etapa: E) => P
   checks: (dimensao: PoderDimensao, etapa: E) => Objetivos
@@ -104,6 +112,18 @@ export interface PoderConfig<
   experiencia?: Record<string, unknown>
   /** A cena das falas do Zappy dentro da experiência (`zappy-etapas.json`). */
   cenaDoZappy?: Parameters<typeof discoverySpeechSteps>[0]
+  /**
+   * O jeito das partes de construção no roteiro. Sem ele, a montagem guiada completa no vídeo (os
+   * Poderes). A missão do posto (o Jardim) mostra o que o jogo precisa fazer, sem montar.
+   */
+  notaDeProducao?: string
+  /**
+   * A nota do roteiro 3D sobre o teclado. Sem ela, a do Faísca (o personagem anda com as setas na
+   * velocidade 4).
+   */
+  notaDoTeclado3D?: string
+  /** Onde fica a ajuda, no resumo de cada aula. Sem ela, a ajuda livre no Passo a passo. */
+  ajuda?: string
   /** O passo a passo em texto (`passo-a-passo.md`) e a organização do curso (`modulos.md`). */
   passoAPasso: string
   modulos: string
@@ -115,7 +135,10 @@ export async function gerarPoder<
   E extends string,
   P extends { blocksState?: unknown; assets?: Ativos },
 >(cfg: PoderConfig<E, P>) {
-  const dir = resolve(import.meta.dirname, `../../aulas-interativas/faisca/${cfg.pasta}`)
+  const dir = resolve(
+    import.meta.dirname,
+    `../../aulas-interativas/${cfg.trilha ?? 'faisca'}/${cfg.pasta}`,
+  )
   mkdirSync(dir, { recursive: true })
   // No formato da CI (biome ci). O JSON acima do files.maxSize do Biome (2 MiB, como o manifesto da
   // Aula 1 de Moedas) o Biome não formata nem confere: esse sai do JSON.stringify, como antes.
@@ -140,7 +163,7 @@ export async function gerarPoder<
     visit(projects[cfg.etapaFinal].blocksState)
     inventory[aula.dimension] = [...palette].sort()
     const id = (p: E) =>
-      `${cfg.idBase}-0000-4000-800${index}-${String(cfg.etapas.indexOf(p) + 1).padStart(12, '0')}`
+      `${cfg.idBase}-0000-4000-800${index}-${String((cfg.idEtapas ?? cfg.etapas).indexOf(p) + 1).padStart(12, '0')}`
     const authoredProject = (part: E) => {
       const project = projects[part]
       if (!isStudioAuthoringProject(project)) throw Error(`Projeto inválido: ${part}`)
@@ -156,6 +179,11 @@ export async function gerarPoder<
     const sections: LearningManifest['sections'] = [],
       blocks: LearningManifest['blocks'] = []
     for (const t of aula.trechos) {
+      // Os tipos que o caderno destaca precisam existir no projeto final (um nome errado, como
+      // sz_val_boolean no lugar de sz_val_bool, passava calado e o destaque nunca acendia).
+      for (const type of 'blockTypes' in t ? ((t.blockTypes as string[] | undefined) ?? []) : [])
+        if (!palette.has(type))
+          throw Error(`${aula.slug}/${t.key}: bloco ${type} ausente do projeto final da aula`)
       const keys: string[] = [],
         required: string[] = []
       if (t.kind !== 'quiz') {
@@ -230,12 +258,15 @@ export async function gerarPoder<
             ? 'application'
             : t.kind === 'delivery'
               ? 'delivery'
-              : t.kind === 'material'
-                ? 'material'
+              : // Depois da entrega, o Passo a passo é um fechamento (a missão o entrega no fim).
+                t.kind === 'material'
+                ? entregue
+                  ? 'closing'
+                  : 'material'
                 : t.kind === 'experience'
                   ? 'exploration'
                   : // Depois da entrega, o quiz é o "Quiz de fechamento" (section-templates.ts).
-                    t.kind === 'quiz' && entregue
+                    (t.kind === 'quiz' || t.kind === 'fecho') && entregue
                     ? 'closing'
                     : 'explanation',
         objective: `${t.title}.`,
@@ -266,7 +297,7 @@ export async function gerarPoder<
         projectExamples: { version: 1, examples, sections: mapping },
       },
     })
-    if (index === 0)
+    if (aula.trechos.some((t) => t.kind === 'material'))
       blocks.push({
         key: 'materiais',
         content: {
@@ -304,9 +335,10 @@ export async function gerarPoder<
       comKids
         ? `Na montagem kids, ${avatar} substitui somente as frases das tabelas de substituição, com a voz do arquivo .${avatar === 'Dedé' ? 'dede' : 'debinha'}.elevenlabs.txt e sem voz sobreposta; o adulto usa o master integral.`
         : 'Sem intervenções de personagens.'
-    } Montagem guiada completa no vídeo, um gesto por vez, com o destino à vista antes da peça. ${
+    } ${cfg.notaDeProducao ?? 'Montagem guiada completa no vídeo, um gesto por vez, com o destino à vista antes da peça.'} ${
       aula.dimension === '3d'
-        ? 'O jogo é de teclado: o robô dá o foco ao jogo (Rodar de novo no Estúdio, ou um toque no jogo pronto) antes de segurar as setas. Os tempos das setas no Na tela são estimativas para a velocidade 4 e se acertam no Verificar plano. '
+        ? (cfg.notaDoTeclado3D ??
+          'O jogo é de teclado: o robô dá o foco ao jogo (Rodar de novo no Estúdio, ou um toque no jogo pronto) antes de segurar as setas. Os tempos das setas no Na tela são estimativas para a velocidade 4 e se acertam no Verificar plano. ')
         : ''
     }Gravação e publicação desta revisão ainda não confirmadas.\n\n**Antes de gravar:** use um perfil de ensaio sem envio nesta aula. Mostre o projeto da dimensão correta. Não preencha Recado no envio. Mostre Objetivo cumprido! e Projeto enviado! só quando esses estados aparecerem de verdade.\n\n`
     for (const [i, t] of aula.trechos.entries())
@@ -324,7 +356,7 @@ export async function gerarPoder<
       write(`${arquivo}${ext}`, text)
     write(
       `${arquivo}.md`,
-      `# ${aula.title}\n\n${cfg.tipo ?? 'Poder do Faísca'} · ${cfg.nome} · ${aula.dimension.toUpperCase()}. Um projeto contínuo, enviado na última construção. Ajuda livre no Passo a passo do projeto; sem certificado nem publicação obrigatória.\n\n${sections.map((s, i) => `## Parte ${i + 1}. ${s.title}\n\n${s.objective}\n\n- Intenção: ${s.intent}.\n- Blocos: ${s.blockKeys.join(', ')}.\n- Estúdio: ${s.workspaceKey ?? 'não'}.\n- Conclusão: ${s.completion?.blockIds.join(', ') || 'avanço livre'}${s.completion?.submissionUpToDate ? '; envio atualizado' : ''}.\n\n${s.completion?.projectChecks?.map((c: { label: string }) => `- ${c.label}`).join('\n') ?? ''}`).join('\n\n')}\n\n${comKids ? `Na edição kids, ${avatar} diz as frases das tabelas de substituição do roteiro.\n\n` : ''}[Fala integral](${roteiro}) · [Passo a passo](passo-a-passo.md).\n`,
+      `# ${aula.title}\n\n${cfg.tipo ?? 'Poder do Faísca'} · ${cfg.nome} · ${aula.dimension.toUpperCase()}. Um projeto contínuo, enviado na última construção. ${cfg.ajuda ?? 'Ajuda livre no Passo a passo do projeto'}; sem certificado nem publicação obrigatória.\n\n${sections.map((s, i) => `## Parte ${i + 1}. ${s.title}\n\n${s.objective}\n\n- Intenção: ${s.intent}.\n- Blocos: ${s.blockKeys.join(', ')}.\n- Estúdio: ${s.workspaceKey ?? 'não'}.\n- Conclusão: ${s.completion?.blockIds.join(', ') || 'avanço livre'}${s.completion?.submissionUpToDate ? '; envio atualizado' : ''}.\n\n${s.completion?.projectChecks?.map((c: { label: string }) => `- ${c.label}`).join('\n') ?? ''}`).join('\n\n')}\n\n${comKids ? `Na edição kids, ${avatar} diz as frases das tabelas de substituição do roteiro.\n\n` : ''}[Fala integral](${roteiro}) · [Passo a passo](passo-a-passo.md).\n`,
     )
     const final = projects[cfg.etapaFinal]
     const comeco = projects[inicio]

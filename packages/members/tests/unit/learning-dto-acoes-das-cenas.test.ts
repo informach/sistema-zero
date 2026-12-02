@@ -33,6 +33,29 @@ const app = new Elysia().post('/', ({ body }) => body, {
   body: t.Object({ content: InteractiveBlockSchema }),
 })
 
+test.each([
+  { type: 'publish' },
+  { type: 'open-mural' },
+  { type: 'frame', index: 1 },
+  { type: 'rate', perSecond: 2 },
+  { type: 'mirror-mode', mode: 'x' },
+  { type: 'recharge', seconds: 1 },
+  { type: 'see-points', level: 'metade' },
+])('a borda HTTP recusa o comando retirado $type mesmo em uma cena mantida', async (action) => {
+  const content = {
+    ...blocoCom('draw-loop', []),
+    activity: { type: 'experimentation', scene: 'draw-loop', setup: { actions: [action] } },
+  }
+  const response = await app.handle(
+    new Request('http://localhost/', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ content }),
+    }),
+  )
+  expect(response.status).toBe(422)
+})
+
 /** Um bloco de experimentação que carrega as ações na configuração inicial da cena. */
 function blocoCom(scene: SceneId, actions: SceneAction[]): InteractiveBlock {
   return {
@@ -69,12 +92,7 @@ function acoesConhecidas(): Map<SceneId, SceneAction[]> {
     { type: 'command-target', subject: 'shot', target: 'group' },
     { type: 'shield', frames: 15 },
     { type: 'step-value', value: -5 },
-    { type: 'name-field', name: 'nave' },
-    { type: 'nudge', piece: 'crater', amount: 4 },
-    { type: 'birth-every', frames: 20 },
     { type: 'export-file' },
-    { type: 'publish' },
-    { type: 'skin', theme: 'sea' },
     { type: 'touch-hiding-place', id: 0 },
     { type: 'touch-hiding-place', id: 1 },
     { type: 'other-hiding-place' },

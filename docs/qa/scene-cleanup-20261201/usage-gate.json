@@ -1,0 +1,33 @@
+{
+  "state": "PASSED",
+  "receipts": [
+    {
+      "environment": "production",
+      "at": "2026-12-01T22:15:16.667Z",
+      "deployedSource": "63db485727d292951e28558aabe705788960b3ce",
+      "courseCount": 297,
+      "retiredReferences": 0,
+      "retiredIds": [],
+      "workloadChanges": 0,
+      "removedCourses": 0,
+      "addedCourses": 0,
+      "courseMetadataChanges": 0,
+      "writes": 0,
+      "truncated": false
+    },
+    {
+      "environment": "staging",
+      "at": "2026-12-01T22:15:16.354Z",
+      "deployedSource": "d560c24ac392defef16cc81b2cf37235bad954d2",
+      "courseCount": 304,
+      "retiredReferences": 0,
+      "retiredIds": [],
+      "workloadChanges": 0,
+      "removedCourses": 0,
+      "addedCourses": 0,
+      "courseMetadataChanges": 0,
+      "writes": 0,
+      "truncated": false
+    }
+  ]
+}

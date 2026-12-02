@@ -420,3 +420,23 @@ Fase operacional restrita: o plano46603066023 mostrou apenas dois acréscimos de
 Candidata final b046991a2, PR309. A qualificação dirigida46606368564 aprovou12/12grupos:9pacotes em tipos,6.582casos funcionais,38SQL, schema completo migrado, contraprova de precisão do Pinta,28ensaios de cenas e3percursos Pinta/Molda→Estúdio com executor real. O modelo criado no Molda chegou ao jogo, cumpriu objetivos e foi entregue com os mesmos bytes. A única mudança posterior foi formatação/documentação; os gates da árvore final são46607422689 (dirigido),46607430736 (CI),46607430312 (plano) e46607430323 (equivalência).
 
 Ainda sem merge/deploy de aplicação. A configuração está conciliada (plano anterior com delta zero). A referência para preservação dos cursos é a leitura SQL readonly completa de297ids únicos, fonte d726d4cd, migration0177. A paginação anterior do Admin tinha uma linha duplicada; os296registros únicos dela coincidem com a referência completa. Nenhum curso será publicado por esta entrega. Detalhes no [plano de execução](2026-12-01-pinta-molda-cenas-promocao.md).
+
+<!-- morada-release-checkpoint -->
+
+### Quarto, troféus e cenas — atualização da promoção
+
+R2 concluído nos dois buckets: 6.693 arquivos por bucket, dez novos enviados, catálogo idêntico e hashes verificados. Arte integrada à main de artes-3d; secrets temporários removidos.
+
+Quarto e Construir existentes publicados em63db485727 pelas ondas46753133796 e46755049086, com saúde e predecessores retirados. Jornada4 e10 casas/218 instâncias preservadas. O aceite Kids encontrou cache CORS entre aplicativos; a correção foi aprovada com R2 real e navegador em46764390386, mas ainda aguarda promoção.
+
+Limpeza candidata:29 cenas e3 quizzes sem uso retirados,50 comandos e6 conexões exclusivos removidos;52 cenas/67 previsões mantidas, incluindo as8 novas de Meu Jeito e suas24 previsões. Consulta readonly mais recente: zero referências aos32 IDs, cargas/metadados dos297/304 cursos preservados, nenhuma escrita. Nenhum curso publicado.
+
+Kids qualificado em46768137826: tipos,1.723 testes e estilo. O CI46769361177 passou nos16 grupos especializados e nos testes web/serviços, mas encontrou uma expectativa antiga do Studio sobre Meu Jeito. A correção já existente na staging passou1.363 testes Blockly/41.417 asserções, tipos e estilo em46778584607.
+
+Autoria completa qualificada em46788204728:1.022 testes Docs,3.545 Core,1.369 Blockly, tipos Studio,51 manifestos sem avisos,305 clipes/63 aulas sem erros e estilo integral. Fontes/derivados novos sincronizados da staging, geração antiga e prévia Jardim retiradas. A retirada passou também1.232 testes na staging e foi integrada pelo PR315 em77c270ea9. Corpus produtivo63; nenhum curso publicado. Faltam CI oficial17/17, plano, promoção e aceite publicado da limpeza/CORS. Testes pesados somente no GitHub.
+
+Inventário de repertório atualizado e qualificado em46789418710:2.870 testes Arquipélago, tipos/build e ensaios reais de salvamento, duas abas, física e construção. Só a fonte Meu Jeito mudou;128 atividades preservadas, sem publicação. A candidata seguinte precisa CI oficial integral novo; a rodada anterior encontrou somente esse inventário até agora, com os quatro grupos de tipos e seis outros grupos já aprovados.
+
+Os quatro fixtures passaram em estilo, tipos e na suíte completa de banco Members em46799385324, após isolar três bancos e corrigir a posição de um bloco. O restante da prova SQL isolada será repetido com o Chromium exato do Pensa; o workflow oficial permanece inalterado. Fonte sem mudanças de runtime, asserções e proteção de clientes preservadas. Os16 grupos especializados e as suítes gerais anteriores ao banco já passaram99042dafc; a candidata final exige nova rodada oficial integral. Nenhum curso publicado ou processo pesado local.
+
+<!-- /morada-release-checkpoint -->

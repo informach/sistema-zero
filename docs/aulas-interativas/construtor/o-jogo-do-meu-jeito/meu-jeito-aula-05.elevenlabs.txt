@@ -1,101 +1,99 @@
-[engaging, energetic, conversational voice] No seu asteroide, o fogo vai ficar atrás da pedra, saindo por cima dela. Quando duas formas ficam uma em cima da outra, uma delas aparece na frente e cobre um pedaço da outra.
+[upbeat, welcoming voice] Oi! A sua pedra está pronta. Hoje ela ganha chamas atrás e crateras que mudam de lugar.
 
-[engaging, energetic, conversational voice] No Pinta, a lista Camadas mostra a ordem das formas. Cada forma ocupa uma linha da lista.
+[engaging, energetic, conversational voice] No jogo pronto, cada pedra cai com chamas atrás dela, e as crateras trocam de lugar.
 
-[engaging, energetic, conversational voice] Sabe quando você empilha figurinhas na mesa? Uma fica por cima da outra, e só dá para ver um pedaço da de baixo.
+[engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[curious] Como faz para a pedra aparecer na frente da chama?
+[interested, animated voice] Olha esta pedra: as chamas ficam atrás dela, e não na frente.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] Como a chama fica atrás da pedra?
 
-[upbeat, encouraging voice] Agora você vai investigar o que muda no desenho quando a pedra sobe e desce na lista Camadas. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] É a ordem das formas que decide. Você vai ver nesta aula.
 
-[long pause]
-
-[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? A chama cobria a pedra quando estava em cima na lista Camadas. Por isso, agora a gente vai desenhar o fogo do seu asteroide e deixar a chama abaixo da pedra na lista.
-
-[confident, clear, unhurried voice] Abra o asteroide no Pinta e selecione o quadro 1. Clique fora das formas para não deixar nada selecionado.
-
-[engaging, energetic, conversational voice] Escolha uma cor quente em Preenchimento e deixe o Contorno em Sem cor.
-
-[engaging, energetic, conversational voice] Com a Caneta, marque pontos formando uma chama no espaço acima da pedra e clique no primeiro ponto para fechar. Deixe a base da chama entrar um pouco na pedra.
-
-[curious] Ué, a chama ficou na frente da pedra?
-
-[interested, animated voice] Tá vendo? A base da chama cobre um pedaço da pedra, porque a chama foi a última forma desenhada e ficou em cima na lista Camadas.
-
-[engaging, energetic, conversational voice] Para mudar isso, use Selecionar e clique na chama. Depois clique em Uma camada para trás até a pedra e as crateras ficarem na frente dela.
-
-[interested, animated voice] Olha só: a pedra e as crateras aparecem na frente do fogo. [reassuring, encouraging voice] Se no seu desenho não ficou assim, confira na lista Camadas: a pedra e as crateras ficam acima da chama.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[upbeat, encouraging voice] Agora é a sua vez: jogue a versão pronta e olhe as pedras de perto. Quando terminar, clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Agora faça um centro mais claro no fogo, que vai ser o miolo da chama. Selecione a chama e use Ctrl+C e Ctrl+V para fazer uma cópia dela.
+[engaging, energetic, conversational voice] As formas do desenho ficam empilhadas, como folhas uma em cima da outra. A forma de cima aparece na frente e cobre o que está embaixo.
 
-[engaging, energetic, conversational voice] Na cópia, escolha uma cor mais clara em Preenchimento. Depois arraste um canto da caixa em volta dela para deixar a cópia menor.
+[engaging, energetic, conversational voice] No painel Camadas, a lista mostra a pilha: quem está no alto da lista aparece na frente.
 
-[engaging, energetic, conversational voice] Leve esse miolo para dentro da chama maior. Se precisar, use Editar os pontos para ajustar a ponta.
+[engaging, energetic, conversational voice] Sabe montar um sanduíche? O pão de cima cobre o queijo, e o queijo cobre o presunto. Se você mudar a ordem, o que aparece por cima muda.
 
-[engaging, energetic, conversational voice] Agora confira a ordem. O miolo precisa aparecer na frente da chama maior e atrás da pedra. Na lista Camadas, ele fica logo acima da chama maior e abaixo da pedra, porque a forma mais acima na lista aparece na frente.
+[engaging, energetic, conversational voice] No seu jogo, a chama é a última forma desenhada, por isso ela começa no alto da lista Camadas. E, no segundo quadro, só as crateras e as pontas das chamas mudam: a pedra inteira fica no lugar.
 
-[curious] Como eu levo o miolo para esse lugar da lista?
+[curious] E se eu levar a chama para o fim da lista, onde ela vai aparecer?
 
-[engaging, energetic, conversational voice] Com o miolo selecionado, olhe onde ele está na lista Camadas. Se ele estiver acima da pedra, clique em Uma camada para trás. Se estiver abaixo da chama maior, clique em Uma camada para a frente. Clique uma vez de cada vez, olhando a lista, até ele ficar entre a chama maior e a pedra.
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
 
-[interested, animated voice] Olha só: o miolo claro aparece dentro da chama, e a pedra continua na frente do fogo. Por último, confira se as duas chamas cabem inteiras no quadro.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[upbeat, encouraging voice] Agora você vai investigar a ordem das formas e o que muda de um quadro para o outro. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] A sua pedra também vai ganhar dois quadros, como a nave. Por isso, vale pensar em quanto o desenho deve mudar do quadro 1 para o quadro 2. Dá para mudar só um pedaço da pedra, como a cratera, ou mudar a pedra inteira de lugar.
+[engaging, energetic, conversational voice] O Pinta abre com a pedra que você enviou na aula passada. Hoje ela ganha chamas, na parte de cima do quadro.
 
-[engaging, energetic, conversational voice] Sabe aqueles livrinhos de folhear? De uma página para a outra, o desenho pode mudar um pouquinho ou mudar muito.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[curious] E se a pedra inteira andar bastante de um quadro para o outro?
+[confident, clear, unhurried voice] Clique na Caneta e escolha um laranja no Preenchimento. No Contorno, escolha Sem cor.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[confident, clear, unhurried voice] Marque os pontos de uma chama com três pontas, saindo de cima da pedra e entrando um pouco nela. Feche no ponto do começo.
 
-[upbeat, encouraging voice] Agora você vai investigar quanto a pedra pode mudar do quadro 1 para o quadro 2, mexendo só na cratera ou na pedra inteira. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[interested, animated voice] Olha só: a chama ficou na frente da pedra, cobrindo um pedaço dela. No painel Camadas, a chama está no alto da lista.
 
-[long pause]
+[curious] E como eu levo a chama para trás?
 
-[engaging, energetic, conversational voice] Ligue a Prévia do asteroide. Tá vendo? A pedra fica parada, porque a animação tem um quadro só. Lembra da experiência da parte anterior? Quando só a cratera andava um pouco, a pedra parecia girar. Agora a gente vai fazer isso no seu asteroide!
+[engaging, energetic, conversational voice] Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima. Ela desce para o fim da lista, e a pedra passa a cobrir a chama.
 
-[engaging, energetic, conversational voice] Na faixa Spritesheet, selecione o quadro 1 e clique em Duplicar quadro.
+[engaging, energetic, conversational voice] No celular, a barra de cima não tem esse botão. Abra Cores e camadas, embaixo do desenho, e arraste a chama para o fim da lista Camadas.
 
-[engaging, energetic, conversational voice] No quadro 2, use Selecionar e mova uma cratera um pouco para o lado, mantendo a cratera dentro da pedra. Se quiser, faça uma mudança pequena em outra cratera.
+[confident, clear, unhurried voice] Se quiser, faça uma chama menor, amarela, dentro da laranja. Antes de escolher o amarelo, clique em Selecionar e num lugar vazio do quadro para soltar a seleção. Assim, a chama laranja continua laranja.
 
-[engaging, energetic, conversational voice] Depois escolha Editar os pontos numa chama e mexa a ponta dela um pouco. Faça o mesmo no miolo, sem levar o fogo para fora do quadro.
+[confident, clear, unhurried voice] Com a Caneta e o amarelo, desenhe a chama menor. Leve a amarela para o fundo também e, depois, um passo para a frente, com Uma camada para a frente.
 
-[engaging, energetic, conversational voice] Não mova o corpo da pedra, porque, se ele mudar de lugar, a pedra pula na animação.
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
 
-[engaging, energetic, conversational voice] Por último, troque entre os dois quadros: o corpo fica no lugar, e só os detalhes mudam. [reassuring, encouraging voice] Se no seu desenho não ficou assim, confira: o corpo da pedra está na mesma posição nos dois quadros, e a pedra e as crateras continuam na frente do fogo nos dois.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Agora dê um nome à animação da pedra. Na faixa Spritesheet, clique em Renomear animação e troque parado por girando.
+[engaging, energetic, conversational voice] Agora a pedra vai ganhar vida, com um quadro 2 quase igual ao quadro 1.
 
-[engaging, energetic, conversational voice] Esse nome vai ajudar você a escolher essa animação no Estúdio.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[engaging, energetic, conversational voice] Depois deixe a Velocidade em 8 quadros por segundo e ligue a Prévia. [interested, animated voice] Olha só: as crateras e o fogo mudam um pouco, e o corpo fica no lugar.
+[confident, clear, unhurried voice] Na faixa Spritesheet, clique no quadro 2, que está vazio, e em Apagar quadro. Depois clique no quadro 1 e em Duplicar quadro.
 
-[engaging, energetic, conversational voice] A pedra não dá uma volta completa, porque só os detalhes mudam de um quadro para o outro. Mesmo assim, os dois desenhos dão a impressão de que ela está girando.
+[confident, clear, unhurried voice] No quadro 2 novo, clique em Fantasma do quadro anterior. O quadro 1 aparece clarinho por baixo.
 
-[reassuring, encouraging voice] Se no seu desenho não ficou assim, confira: o corpo está no mesmo lugar nos dois quadros, nenhuma ponta é cortada na borda e a animação girando tem dois quadros.
+[confident, clear, unhurried voice] Clique em Selecionar e arraste cada cratera um pouquinho para o lado. Só as crateras.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[confident, clear, unhurried voice] Com Editar os pontos, clique na chama e puxe as pontas dela um pouco para cima.
+
+[curious] E se eu arrastar a pedra inteira?
+
+[engaging, energetic, conversational voice] Aí a pedra pula a cada quadro. A pedra fica no lugar, e só os detalhes mudam.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Hora de enviar as suas duas artes! Antes, confira nas suas duas artes: a nave tem 32 por 32 e a animação voando, e o asteroide tem 64 por 64 e a animação girando. Cada animação tem dois quadros a 8 por segundo, sem cortes nas bordas. Se alguma coisa estiver diferente, volte à parte em que ela foi feita e ajuste. Depois espere aparecer Guardado na sua conta no Pinta, porque a galeria da aula só mostra o que já está guardado na sua conta.
+[engaging, energetic, conversational voice] Hora de ver a pedra viva.
 
-[engaging, energetic, conversational voice] Agora volte para a aba da aula e clique em Escolher no Pinta. Na janela Minhas criações do Pinta, selecione a nave e o asteroide. Se a sua criação não aparecer, confira se ela ficou guardada na sua conta e clique em Atualizar galeria.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[upbeat, encouraging voice] Se quiser, escreva uma mensagem no campo Recado. Depois clique em Enviar (2) e espere aparecer Recebido!
+[confident, clear, unhurried voice] Na Prévia, clique em Reproduzir. As crateras e as chamas mexem, e a pedra fica no lugar.
 
-[engaging, energetic, conversational voice] Esse envio guarda uma cópia deste momento, e você continua criando no Pinta. Por último, clique em Concluir aula.
+[curious] E se a pedra estiver pulando?
+
+[engaging, energetic, conversational voice] Então ela mudou de lugar no quadro 2. Volte ao quadro 2 e arraste a pedra de volta, com o Fantasma ligado.
+
+[interested, animated voice] Quando você envia, a pedra fica guardada com o nome minha-pedra. Na Aula 7, cada pedra do jogo vai nascer com o seu desenho.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[confident, clear, unhurried voice] Quando gostar, clique em Reduzir. Depois clique em Enviar meu desenho, aqui em cima do Pinta, e confirme em Enviar.
+
+[pleased, lively voice] Pronto, a sua pedra tem chamas atrás e crateras que mudam!
+
+[engaging, energetic, conversational voice] Depois do envio, ainda tem algumas perguntas para você pensar nas camadas e nos quadros. Quando aparecer Desenho enviado!, clique em Próxima parte.

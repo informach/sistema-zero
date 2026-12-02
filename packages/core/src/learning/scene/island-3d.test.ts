@@ -58,18 +58,7 @@ describe('Island exploration', () => {
     s = stepExperiment(a, { state: s, past: [], trials: [] }, { type: 'reset' }).session.state
     expect(s.evidence.discoveries).toEqual([])
   })
-  test('recusa valores coerçáveis e metas de experimentos incompatíveis', () => {
-    expect(isSceneAction({ type: 'island-view', view: ['side'] }, 'island-3d')).toBe(false)
-    expect(isSceneAction({ type: 'island-axis', axis: ['x'], value: 2 }, 'island-3d')).toBe(false)
-    expect(isSceneSetup({ goals: ['axis-x', 'contact-touch'] }, 'island-3d')).toBe(false)
-    expect(isSceneSetup({ goals: ['axis-z'] }, 'island-3d')).toBe(true)
-    const a = start(['axis-z'])
-    let s = openScene(a)
-    s = stepScene(a, s, { type: 'island-axis', axis: 'z', value: 4 })
-    s = stepScene(a, s, { type: 'island-restart' })
-    s = stepScene(a, s, { type: 'island-axis', axis: 'z', value: -4 })
-    expect(s.evidence.discoveries).toContain('axis-z')
-  })
+
   test('only testing earns contact evidence; edits invalidate the previous result', () => {
     const a = start(['contact-apart', 'contact-touch'])
     let s = openScene(a)
