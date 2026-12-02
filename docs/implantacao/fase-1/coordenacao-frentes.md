@@ -1,5 +1,21 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — repasse publicado e regressões do CI em correção pela coordenação.**
+115087e59 publica o repasse P1-09 e mantém a P1-05 financeira com root. P1-03
+está entregue para integração, ainda sem aceite real D1–D4/P1-02; os controles
+agora distinguem esses estados. Nenhuma etapa foi marcada concluída.
+
+O CI707/run46822230141 passou browser e quatro tipos, mas falhou no teste Kids
+que ainda exigia o link da oferta adulta já removida. SQL2d0/run46825276723
+passou seis serviços e falhou em três casos Members: dois schemas parciais sem
+adult_removal_peer_receipts e uma mensagem antiga de recusa. Tipos2d0/run46825276853
+passou três grupos e achou duas inferências genéricas no teste de concorrência.
+Correção sem mudar runtime: fixtures adultas agora usam bancos próprios/cadeia
+oficial; teste de acesso confere ForbiddenError, formulário confere bloqueio e
+não envio; outcomes tipados por ramo. SQL15/102, upgrade111/723 e UI10/27 locais
+sem falhas/skips; URL vazia deve falhar, nunca virar skip. Novo SHA precisa CI.
+Nenhuma implantação, ativaçãoV2, remoçãoA→B ou limpeza remota presumida.
+
 **02/12 — nova tarefa da frente P1-05: implementação geral P1-09.**
 A direção pediu a próxima tarefa. A frente que implementou P1-05 pode assumir
 **P1-09 — bolsas próprias do Sistema Zero**, conforme o repasse

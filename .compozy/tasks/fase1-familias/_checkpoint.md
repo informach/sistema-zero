@@ -1,5 +1,17 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — repasse115087e59 publicado; correção dirigida do CI preparada.**
+P1-09 atribuída à frente externa P1-05; correções financeiras continuam com root.
+P1-03 entregue, aceite integrado pendente. Relatório complementar P1-05 contém
+sete pendências confirmadas por leitura; não integrar6bfa7a7f4 inteiro.
+
+707CI falhou na fixture Kids do link adulto removido;2d0 SQL achou dois schemas
+parciais sem receiptTable e mensagem antiga; tipos2d0 acharam duas inferências
+de Promise no teste. Fixtures isoladas usam migrations reais, sem enfraquecer
+cerca/runtime; outcomes por ramo e assertions de recusa/bloqueio. Provas locais
+15/102 +111/723 SQL e UI10/27, zero falhas/skips. Novo SHA necessita tipos/SQL/CI;
+staging não implantada nem homologada. A7/A8/A1+A2/046002/003/P1-02 permanecem abertos.
+
 **02/12 — repasse de coordenação confirmado pela direção.**
 Frente externa P1-05 recebe implementação geral P1-09, em módulos próprios
 Core/Members/Admin, com hooks e próxima migration registrados antes de alterar.

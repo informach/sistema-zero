@@ -168,6 +168,17 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "native_adult_fence_ci_fixture_and_type_regressions_corrected",
+          "sourceSha": "2d0bb8b62cdd4d237c9a7b3a7f25f5fa30869998",
+          "failedSqlRun": 46825276723,
+          "failedTypeRun": 46825276853,
+          "failedGlobalRun": 46822230141,
+          "failures": "Two partial legacy SQL schemas lack receipt table; old message assertion; two generic union Promise inference errors; old Kids fixture requires removed adult-offer link.",
+          "correction": "Test-only: owned fully migrated databases for adult community/retention tests; empty configured URL rejects; ForbiddenError and disabled-save assertions; outcomes inferred in separate branches. No runtime or migration weakened.",
+          "verification": "Postgres15pass/102asserts plus upgrade111pass/723asserts; Kids10pass/27asserts; no failures/skips. Empty URL negative probe rejected before connection. Types and full CI require new SHA on GitHub.",
+          "scope": "P1-02 and integrated acceptance remain open; no staging rollout, V2, A-to-B or remote cleanup. P1-09 handoff115087e59 remains published and financial corrections stay with coordinator."
+        },
+        {
           "kind": "adult_profile_and_journey_terminal_fence",
           "guide": "docs/implantacao/fase-1/corte-escritores-remocao.md",
           "plan": "docs/superpowers/plans/2026-12-02-cerca-jornada-perfil-adultos.md",
@@ -1912,7 +1923,7 @@
     "globalCi": {
       "runId": 46822230141,
       "sourceSha": "707b4d3e66b86a38454fa83d2fb9c81d173d365f",
-      "result": "in_progress_at_observation; predecessor46816115656failed_lint_corrected_in707; no_bypass_or_manual_cancellation"
+      "result": "failed_service_tests_old_Kids_adult_offer_link_fixture; browser_and_four_types_passed; fixture_corrected_pending_new_sha; no_bypass_or_manual_cancellation"
     },
     "qualification": "Remote qualifications have explicit source SHAs; they do not qualify the new native fence worktree delta. Railway SSH READONLY06:14UTC: Auth/Members/Hub remain d560c24 and Auth0048/0049, Members0202, Hub0030 absent by hash/timestamp/table; Gateway latestSUCCESS also d560c24. Variables present, crossed tokens match, V2false. No new rollout, operational CLI approval, A1+A2 cut, remote A-to-B, cleanup or phase1 acceptance.",
     "membersImage": {
@@ -1921,5 +1932,5 @@
       "result": "success_actual_image_and_cli_raw_artifacts_smoke"
     }
   },
-  "updatedAt": "2026-12-02T07:49:24.793Z"
+  "updatedAt": "2026-12-02T07:57:21Z"
 }

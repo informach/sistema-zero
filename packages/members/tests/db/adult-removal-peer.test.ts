@@ -670,13 +670,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('par Members da remoção adulta V2', 
       await ready.promise
       const capture = () =>
           journey.repository.savePolicy(EMPTY_ADULT_JOURNEY_POLICY, journey.version, new Date(at)),
-        initial: Promise<Outcome<unknown>> = outcome(
-          first === 'capture' ? capture() : peer.purge(command),
-        )
+        initial: Promise<Outcome<unknown>> =
+          first === 'capture' ? outcome(capture()) : outcome(peer.purge(command))
       let following: Promise<Outcome<unknown>> | undefined
       try {
         await waitForDatabaseLock(first === 'capture' ? 'adult_journey_policy' : 'adult_profiles')
-        following = outcome(first === 'capture' ? peer.purge(command) : capture())
+        following = first === 'capture' ? outcome(peer.purge(command)) : outcome(capture())
         await waitForDatabaseLock('adult_removal_peer_receipts')
       } finally {
         release.resolve()

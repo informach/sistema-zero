@@ -2,25 +2,25 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { DrizzleAdultJourneyRepository } from '../../src/infrastructure/persistence/drizzle/adult-journey.repository'
-import {
-  createDbConnection,
-  type DbConnection,
-} from '../../src/infrastructure/persistence/drizzle/db'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleStudioUnlockRepository } from '../../src/infrastructure/persistence/drizzle/studio-unlock.repository'
-import { prepareTestDatabase } from './test-database'
+import { openAccessRightsDatabase } from './access-rights-database'
 
 /**
  * O fim do acesso pelo SQL de verdade: a varredura `expireLapsed`, o `expired` e o `canceled` da
  * assinatura só mexem em `entitlements`. A jornada adulta (capacidades congeladas e piso), o
  * posto Kids (`kids_journey_earned`) e a paleta do Estúdio (`studio_block_grants`) ficam iguais.
  *
- * ⚠️ O relógio é 1985 de propósito: a varredura é GLOBAL e o banco de tests/db é compartilhado
- * (ver `expire-lapsed.test.ts`, que usa 1999/2000). As linhas daqui são apagadas no fim.
+ * A suíte cria seu próprio banco, aplica a cadeia oficial e o remove ao terminar. A varredura
+ * global nunca alcança os dados das outras suítes. O relógio histórico continua controlado.
  */
-const url = await prepareTestDatabase()
+const url = process.env.TEST_DATABASE_URL
+if (url !== undefined && !url.trim())
+  throw new Error('TEST_DATABASE_URL foi definida, mas está vazia.')
 describe.skipIf(!url)('jornada sobrevive ao fim do acesso (Postgres real)', () => {
   let conn: DbConnection
+  let owned: Awaited<ReturnType<typeof openAccessRightsDatabase>> | undefined
   let entitlements: DrizzleEntitlementRepository
   const marca = '1985-journey-'
   const adult = randomUUID()
@@ -28,52 +28,15 @@ describe.skipIf(!url)('jornada sobrevive ao fim do acesso (Postgres real)', () =
   const child = randomUUID()
   const course = randomUUID()
   const now = new Date('1985-06-01T00:00:00Z')
-  // A política só é apagada no fim se ESTE arquivo a criou (o banco é compartilhado).
-  let insertedPolicy = false
-
   beforeAll(async () => {
-    conn = createDbConnection(url as string)
+    if (!url) throw new Error('URL de ensaio ausente.')
+    owned = await openAccessRightsDatabase(url)
+    conn = owned.connection
     entitlements = new DrizzleEntitlementRepository(conn.db)
-    await conn.sql.unsafe(`create table if not exists members.entitlements (
-      id uuid primary key, user_id uuid not null)`)
-    await conn.sql.unsafe(`alter table members.entitlements
-      add column if not exists version integer not null default 0,
-      add column if not exists product_id uuid not null default gen_random_uuid(),
-      add column if not exists product_kind text not null default 'course',
-      add column if not exists access_type text not null default 'course',
-      add column if not exists course_ref text,
-      add column if not exists offer_id uuid,
-      add column if not exists snapshot jsonb not null default '{}'::jsonb,
-      add column if not exists status text not null default 'active',
-      add column if not exists source_kind text not null default 'payment',
-      add column if not exists source_id text not null default 'seed',
-      add column if not exists subscription_id text,
-      add column if not exists granted_at timestamp with time zone not null default now(),
-      add column if not exists expires_at timestamp with time zone,
-      add column if not exists revoked_at timestamp with time zone,
-      add column if not exists idempotency_key text not null default gen_random_uuid()::text,
-      add column if not exists created_at timestamp with time zone not null default now(),
-      add column if not exists updated_at timestamp with time zone not null default now()`)
-    // `audience` é enum no schema real; texto basta (mesmo DDL de studio-unlock.repository.test).
-    await conn.sql.unsafe(`create table if not exists members.studio_block_grants (
-      id uuid primary key, user_id uuid not null, audience text not null default 'kids',
-      course_id uuid not null, blocks jsonb not null, granted_at timestamptz not null)`)
-    await conn.sql.unsafe(`create unique index if not exists studio_block_grants_user_course_uq
-      on members.studio_block_grants (user_id, audience, course_id)`)
-    await conn.sql.unsafe(`create table if not exists members.account_deletion_fences (
-      account_id uuid primary key, created_at timestamptz not null)`)
-  })
+  }, 120_000)
 
   afterAll(async () => {
-    await conn.sql`delete from members.entitlements where source_id like ${`${marca}%`}`
-    await conn.sql`delete from members.adult_journey_grants where user_id = ${adult}`
-    await conn.sql`delete from members.adult_journey_reached where user_id = ${adult}`
-    await conn.sql`delete from members.kids_journey_earned where user_id = ${child}`
-    await conn.sql`delete from members.studio_block_grants where user_id in (${adult}, ${child})`
-    if (insertedPolicy)
-      await conn.sql`delete from members.adult_journey_policy
-        where id = 'adult' and version = 1 and updated_at = ${now.toISOString()}`
-    await conn.sql.end()
+    await owned?.close()
   })
 
   async function journeyRows() {
@@ -97,27 +60,27 @@ describe.skipIf(!url)('jornada sobrevive ao fim do acesso (Postgres real)', () =
     ) => {
       await conn.sql`insert into members.entitlements
         (id, user_id, product_id, access_type, product_kind, course_ref, status, source_kind, source_id,
-         subscription_id, expires_at, idempotency_key, snapshot)
+         subscription_id, expires_at, idempotency_key, snapshot, granted_at, created_at, updated_at)
         values (${randomUUID()}, ${userId}, ${randomUUID()}, 'community', 'tool', ${ref}, 'active', 'payment',
           ${`${marca}${label}`}, ${subscriptionId}, ${expiresAt}, ${`${marca}${label}`},
-          ${JSON.stringify({ sku: ref, accessType: 'community', courseRef: ref })}::jsonb)`
+          ${JSON.stringify({ sku: ref, accessType: 'community', courseRef: ref })}::jsonb,
+          ${now.toISOString()}, ${now.toISOString()}, ${now.toISOString()})`
     }
     await seed(adult, 'adult-estudio-completo', `${marca}sub-adult`, '1985-05-01T00:00:00Z', 'a1')
     await seed(account, 'estudio-completo', `${marca}sub-kids`, '1985-07-01T00:00:00Z', 'k1')
     await seed(account, 'pinta', `${marca}sub-kids-2`, '1985-07-01T00:00:00Z', 'k2')
 
     // Estado conquistado: capacidades e piso adultos pelo repositório real, posto Kids e paleta.
-    const inserted = await conn.sql`insert into members.adult_journey_policy
+    await conn.sql`insert into members.adult_journey_policy
       (id, version, policy, updated_at)
       values ('adult', 1, '{"schemaVersion":1,"stages":[]}'::jsonb, ${now.toISOString()})
-      on conflict (id) do nothing
-      returning id`
-    insertedPolicy = inserted.length > 0
+      on conflict (id) do nothing`
     const [policy] = await conn.sql<{ version: number }[]>`
       select version from members.adult_journey_policy where id = 'adult'`
     const adultJourney = new DrizzleAdultJourneyRepository(conn.db)
+    if (!policy) throw new Error('Política de ensaio ausente.')
     expect(
-      await adultJourney.freezeGranted(adult, policy!.version, ['studio', 'pinta'], now, 2),
+      await adultJourney.freezeGranted(adult, policy.version, ['studio', 'pinta'], now, 2),
     ).toBe(true)
     await conn.sql`insert into members.kids_journey_earned
       (user_id, account_id, level, capabilities, entry_tiers, policy_version, updated_at)

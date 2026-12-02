@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
+import { ForbiddenError } from '@sistemazero/core/http'
 import type { GallerySubmission } from '@sistemazero/core/learning'
 import {
   defaultLessonSection,
@@ -575,12 +576,8 @@ describe.skipIf(!url)(
           notBefore: now,
         },
       })
-      expect(await rejected(() => repo.getPalette(context))).toMatchObject({
-        message: 'Esta conta foi excluída.',
-      })
-      expect(await rejected(() => repo.setPalette(context, 'pink'))).toMatchObject({
-        message: 'Esta conta foi excluída.',
-      })
+      expect(await rejected(() => repo.getPalette(context))).toBeInstanceOf(ForbiddenError)
+      expect(await rejected(() => repo.setPalette(context, 'pink'))).toBeInstanceOf(ForbiddenError)
     })
     test('concurrent watched intervals merge without replacing the earlier half', async () => {
       const { db } = get(),

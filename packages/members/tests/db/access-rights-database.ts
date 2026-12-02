@@ -16,24 +16,27 @@ import {
 export const accessRightsDatabaseUrl = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !accessRightsDatabaseUrl)
   throw new Error('ACCESS_RIGHTS_TEST_DATABASE_URL obrigatória nesta bateria.')
-if (accessRightsDatabaseUrl) {
-  const url = new URL(accessRightsDatabaseUrl)
+function identifiedDatabaseUrl(raw: string) {
+  const url = new URL(raw)
   if (
+    !['postgres:', 'postgresql:'].includes(url.protocol) ||
     !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) ||
     !['/fase1_auth', '/sistemazero'].includes(url.pathname)
   )
     throw new Error('A prova exige uma conexão PostgreSQL local descartável identificada.')
+  return url
 }
+if (accessRightsDatabaseUrl) identifiedDatabaseUrl(accessRightsDatabaseUrl)
 
-export async function openAccessRightsDatabase(): Promise<{
+export async function openAccessRightsDatabase(baseDatabaseUrl = accessRightsDatabaseUrl): Promise<{
   connection: DbConnection
   /** URL do banco novo (o probe da P1-05 sobe o Members completo apontando para ele). */
   url: string
   close(): Promise<void>
 }> {
-  if (!accessRightsDatabaseUrl) throw new Error('URL ausente.')
+  if (!baseDatabaseUrl) throw new Error('URL ausente.')
   const databaseName = `access_rights_members_${randomUUID().replaceAll('-', '')}`
-  const url = new URL(accessRightsDatabaseUrl)
+  const url = identifiedDatabaseUrl(baseDatabaseUrl)
   url.pathname = '/postgres'
   const admin = postgres(url.toString(), { max: 1, connect_timeout: 3, onnotice: () => {} })
   await admin.unsafe(`create database "${databaseName}"`)
