@@ -26,6 +26,7 @@ let loseCapture = true,
   expireOnConfirm = false,
   wrongOperator = false,
   failRead = false,
+  finalized = false,
   heldRead = null
 let held = Promise.withResolvers(),
   release = null
@@ -134,6 +135,7 @@ function reset() {
   expireOnConfirm = false
   wrongOperator = false
   failRead = false
+  finalized = false
   heldRead = null
 }
 
@@ -160,7 +162,27 @@ await runConsoleBrowser({
         return send(cases.get(url.searchParams.get('caseId')).receipt)
       const operation = operations.get(accountId)
       assert.equal(operation?.operationId, url.searchParams.get('operationId'))
-      return send({ operation, finalization: null, executionState: 'paused' })
+      return send({
+        operation,
+        finalization: finalized
+          ? {
+              operationId: operation.operationId,
+              target: operation.target,
+              purposeHash: operation.purposeHash,
+              detachmentReceiptHash: sha,
+              peers: ['members', 'hub'].map((namespace) => ({
+                namespace,
+                policy: `${namespace}-adult-namespace-v2`,
+                receiptHash: sha,
+              })),
+              deleted: { users: 1 },
+              finalizedAt: at,
+              state: 'finalized',
+              recordHash: sha,
+            }
+          : null,
+        executionState: 'paused',
+      })
     }
     if (body.action === 'preflight') return send(preflight(accountId))
     writes.push({ accountId, body })
@@ -237,7 +259,11 @@ await runConsoleBrowser({
     )
     for (const width of [1280, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 })
-      await page.screenshot({ path: join(artifacts, `analise-${width}.png`), fullPage: true })
+      await page.screenshot({
+        path: join(artifacts, `analise-${width}.png`),
+        fullPage: true,
+        animations: 'disabled',
+      })
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         true,
@@ -256,7 +282,11 @@ await runConsoleBrowser({
       })),
       { local: [], session: [] },
     )
-    await page.screenshot({ path: join(artifacts, 'confirmacao-recuperada.png'), fullPage: true })
+    await page.screenshot({
+      path: join(artifacts, 'confirmacao-recuperada.png'),
+      fullPage: true,
+      animations: 'disabled',
+    })
 
     // Conflict is a known rollback: an expired case remains available for explicit cancellation.
     reset()
@@ -343,6 +373,24 @@ await runConsoleBrowser({
       0,
     )
     assert.equal(writes.length, 0)
+    // Actual recovery page remains reachable after the login disappears from the users list.
+    reset()
+    const durable = makeCase()
+    cases.set(durable.receipt.id, durable)
+    loseConfirm = true
+    await page.goto(`${origin}/admin/usuarios/remocao/${A}`)
+    await recorded()
+    await dialog.getByRole('button', { name: 'Confirmar e bloquear a conta', exact: true }).click()
+    await dialog.getByRole('alert').waitFor()
+    finalized = true
+    await page.reload()
+    await dialog.getByText('Remoção concluída em', { exact: false }).waitFor()
+    await close()
+    await page.getByRole('button', { name: 'Consultar pedido existente', exact: true }).click()
+    await dialog.getByText('Remoção concluída em', { exact: false }).waitFor()
+    assert.equal(writes.filter((write) => write.body.action === 'confirm').length, 1)
+    assert.equal(writes.filter((write) => write.body.action === 'capture').length, 0)
+    assert.equal(new URL(page.url()).pathname, `/admin/usuarios/remocao/${A}`)
     console.log(
       'Remoção Admin: ACK perdido, reabertura, cancelamento, 21 casos, isolamento de alvo/sessão e identidade responsiva verificados com transporte simulado.',
     )

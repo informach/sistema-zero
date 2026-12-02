@@ -2,6 +2,7 @@ import { Button } from '@sistemazero/ui/button'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AdultRemovalDialog } from '../../src/app/admin/usuarios/adult-removal-dialog'
+import { AdultRemovalRecoveryClient } from '../../src/app/admin/usuarios/adult-removal-recovery-client'
 
 const operatorId = '22222222-2222-4222-8222-222222222222'
 const accounts = [
@@ -42,4 +43,15 @@ function Fixture() {
 }
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
-createRoot(root).render(<Fixture />)
+const reference = location.pathname.match(
+  /^\/admin\/usuarios\/remocao\/(11111111-1111-4111-8111-111111111111)$/,
+)?.[1]
+createRoot(root).render(
+  reference ? (
+    <main className="mx-auto max-w-5xl p-6">
+      <AdultRemovalRecoveryClient targetId={reference} operatorId={operatorId} />
+    </main>
+  ) : (
+    <Fixture />
+  ),
+)

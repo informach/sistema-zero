@@ -44,6 +44,14 @@ worker destrutivo permanece false. Nenhum teste chama serviços implantados.
 
 ## Provas
 
+Complemento identificado na revisão do fluxo real: a lista de usuários não é um
+índice durável de operações, pois o login finalizado desaparece. O redirecionamento
+da exclusão comum recusada deve abrir `/admin/usuarios/remocao/[id]`, página privada
+superadmin com UUID canônico e sessão atual. Ela consulta somente pelo alvo;
+não exige buscar o usuário e não coloca nome/email/motivo na URL. Recarregar
+mantém a referência, fechar/reabrir na mesma página relê o servidor. Componente
+real da página entra na prova browser com operação finalizada e login ausente.
+
 - SQL real: nenhum GET materializa registros; perda de ACK encontra mesmo
   caso/operação, inclusive alvo finalizado ausente; papel/SID atuais, perda
   de autoria, TTL/purga, múltiplas páginas, isolamento de alvo e finalguard.
