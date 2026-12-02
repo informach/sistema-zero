@@ -180,6 +180,8 @@ Fixtures alimentam entradas fixas, não uma implementação alternativa das regr
 
 ## MP-33 · Harness comum de homologação de adaptadores
 
+**Estado:** escopo local entregue em 02/12/2026 numa branch própria, sem integração: contrato de apresentação (`adapter-runtime-contract.ts`), harness comum com `verifyAdapter` e o runner `test:multiplayer-adapters`, quatro adaptadores defeituosos só de fixture (efeito duplicado, privado de outra vaga, referência antiga, descarte incompleto) e o caminho positivo com o runtime real do Jogo 2D, a sala local e o kernel qualificado, no Bun e no Chromium. Não concluída: servidor, ponte e SDK reais (MP-18/21/22), outros motores e alvos, `adapter-support.json` e catálogo. Os resultados são locais, não homologação online. Ver [relatório](../../../qa/multiplayer/MP-33.md).
+
 **Depende de:** MP-05 a MP-08, MP-18, MP-21, MP-22, MP-32. **Produz:** `verifyAdapter(engineId,mode,target):Promise<AdapterEvidence>` e runner `test:multiplayer-adapters` do Studio.
 
 **Arquivos:** criar `packages/studio/tests/multiplayer/{adapter-harness,fixtures,contract}.ts`, `adapter-harness.test.ts`, `scripts/test-multiplayer-adapters.ts`, `src/official-extensions/multiplayer/adapter-runtime-contract.ts`; modificar scripts do Studio. `target='browser'|'native-python'|'web-export'|'pro'` e `AdapterEvidence={engineId,mode,target,passed,stateHashes,checks,artifactHashes}`.
