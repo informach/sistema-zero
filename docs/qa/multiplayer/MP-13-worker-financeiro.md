@@ -1,5 +1,7 @@
 # MP-13: worker financeiro
 
+O orçamento deste checkpoint foi ampliado posteriormente na [composição do consumidor](MP-13-composicao-privada-do-consumidor.md): worker de até 65 segundos e reserva de até 75, conservando os quinze segundos da prova monetária. As evidências abaixo descrevem o lote original.
+
 O worker consome até quatro notificações de fontes diferentes por instância. A reserva SQL termina antes de chamar o reconciliador; duas réplicas compartilham as reservas duráveis. Chamadas simultâneas a `runOnce` compartilham a mesma execução. Seu retorno conta trabalhos reservados, não concessões financeiras bem-sucedidas.
 
 Cada trabalho conserva separadamente o consumidor autenticado e passa uma cópia da referência ao processador. O prazo de processamento é de até 35 segundos e sempre termina pelo menos cinco segundos antes do vencimento conhecido da reserva. Esse limite não altera o prazo da prova monetária. Cancelamento interrompe a espera inclusive de porta não cooperativa; o reconciliador real reconfere o sinal antes das escritas e após esperas. Uma resposta atrasada não confirma a fila. Encerramento é terminal e não agenda novo polling.

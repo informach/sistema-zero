@@ -1,5 +1,7 @@
 # MP-13: fila financeira durável
 
+O orçamento deste checkpoint foi ampliado posteriormente na [composição do consumidor](MP-13-composicao-privada-do-consumidor.md), de 45 para 75 segundos, por migration nova e sem alterar a prova monetária. As evidências abaixo conservam o estado revisado deste lote original.
+
 As notificações ficam em duas tabelas privadas de Members, com identidade imutável por evento e fonte/versão. A recepção exige o consumidor autenticado separadamente da referência. A fila conserva esse contexto no dono da fonte; o trabalho devolve `expectedConsumerId` dessa coluna, sem obter autenticação do corpo do evento. Nenhuma operação da fila cria conta, contrato, matrícula ou permissão.
 
 Reservas de 45 segundos são exclusivas por fonte, limitadas a quatro trabalhos por lote e coordenadas entre processos por SQL, token e CAS. Os locks terminam antes do processamento. Expiração e novas versões não deixam o executor anterior concluir ou liberar trabalho alheio. A conclusão registra a versão efetivamente observada; pendências guardam somente razões enumeradas, contador e backoff limitado. Esses prazos de agendamento não renovam a observação financeira de quinze segundos.

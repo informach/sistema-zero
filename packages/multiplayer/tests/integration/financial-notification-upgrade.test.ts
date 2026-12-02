@@ -7,6 +7,7 @@ import { DrizzleFinancialSourceNotificationQueue } from '../../../members/src/in
 import { grantProvedIndependentResource } from '../../../members/tests/fixtures/proved-independent-course'
 import { applyMembersHistory, REVIEWED_MEMBERS_MIGRATION_COUNT } from '../helpers/members-history'
 import { createMultiplayerRig, OWNED_RIG_CLEANUP_TIMEOUT_MS } from '../helpers/rig'
+import { sqlRejection } from '../helpers/sql-error'
 
 let rig: Awaited<ReturnType<typeof createMultiplayerRig>>,
   connection: ReturnType<typeof createDbConnection>
@@ -71,7 +72,100 @@ test('generated snapshots add only the two queue tables and retain the custom mi
   const { id: _generatedId, prevId: _generatedPrior, ...generatedBody } = generated,
     { id: _customId, prevId: _customPrior, ...customBody } = custom
   expect(customBody).toEqual(generatedBody)
+  const budget = snapshot.parse(
+    await Bun.file(
+      new URL(
+        '../../../members/src/infrastructure/persistence/drizzle/migrations/meta/0214_snapshot.json',
+        import.meta.url,
+      ),
+    ).json(),
+  )
+  expect(budget.prevId).toBe(custom.id)
+  expect(Object.keys(budget.tables).sort()).toEqual(Object.keys(custom.tables).sort())
+  for (const [name, table] of Object.entries(custom.tables))
+    if (name !== 'members.financial_notification_sources')
+      expect(budget.tables[name]).toEqual(table)
 })
+
+test('0214 preserves an old 45-second reservation and completion while admitting the complete recovered-delivery budget', async () => {
+  const owned = await createMultiplayerRig({ isolatedDatabase: true })
+  let db: ReturnType<typeof createDbConnection> | undefined
+  try {
+    await applyMembersHistory(owned.db.sql, 'before-financial-worker')
+    db = createDbConnection(owned.db.databaseUrl)
+    const queue = new DrizzleFinancialSourceNotificationQueue(db.db),
+      expectedConsumerId = 'controlled-budget-upgrade-owner',
+      reference = {
+        version: 1 as const,
+        eventId: randomUUID(),
+        source: { kind: 'payment' as const, id: randomUUID() },
+        consumerId: expectedConsumerId,
+        sourceVersion: 1,
+        snapshotHash: 'b'.repeat(64),
+      },
+      token = randomUUID()
+    await queue.record(reference, { expectedConsumerId })
+    // Exact persisted shape from the preceding release, without rewriting its migration.
+    const [old] = await db.sql<{ until: string }[]>`
+      with clock as materialized (select date_trunc('milliseconds',clock_timestamp()) as at)
+      update members.financial_notification_sources set token=${token},event_id=${reference.eventId},
+        updated_at=clock.at,lease_until=clock.at+interval '45 seconds'
+      from clock where source_id=${reference.source.id} returning lease_until::text as until`
+    if (!old) throw new Error('Missing old owned scheduling lease')
+    await db.sql`update members.financial_source_notifications set attempts=1,last_attempt_at=received_at,next_attempt_at=${old.until} where event_id=${reference.eventId}`
+    const before =
+      await db.sql`select to_jsonb(o) as body from members.financial_notification_sources o where source_id=${reference.source.id}`
+    await applyMembersHistory(owned.db.sql)
+    const after =
+      await db.sql`select to_jsonb(o) as body from members.financial_notification_sources o where source_id=${reference.source.id}`
+    expect([...after]).toEqual([...before])
+    expect(
+      await queue.finish(
+        {
+          expectedConsumerId,
+          reference,
+          token,
+          attempt: 1,
+          leaseUntil: new Date(old.until).toISOString(),
+        },
+        { status: 'completed', outcome: 'applied', observedSourceVersion: 1 },
+      ),
+    ).toBe(true)
+    const next = {
+      ...reference,
+      eventId: randomUUID(),
+      source: { kind: 'payment' as const, id: randomUUID() },
+    }
+    await queue.record(next, { expectedConsumerId })
+    const work = await queue.claim()
+    expect(work).toHaveLength(1)
+    const [duration] = await db.sql<
+      { ms: number }[]
+    >`select (extract(epoch from (lease_until-updated_at))*1000)::int as ms from members.financial_notification_sources where source_id=${next.source.id}`
+    expect(duration?.ms).toBe(75000)
+    expect(
+      await sqlRejection(
+        db.sql`update members.financial_notification_sources set lease_until=updated_at+interval '76 seconds' where source_id=${next.source.id}`,
+      ),
+    ).toMatchObject({ code: '23514', constraint: 'financial_notification_source_lease' })
+    expect(
+      await queue.finish(work[0]!, {
+        status: 'completed',
+        outcome: 'refreshed',
+        observedSourceVersion: 1,
+      }),
+    ).toBe(true)
+    expect(await db.sql`select 1 from members.financial_entitlement_source_heads`).toHaveLength(0)
+    expect(await db.sql`select 1 from members.entitlements`).toHaveLength(0)
+    await applyMembersHistory(owned.db.sql)
+  } finally {
+    try {
+      await db?.close()
+    } finally {
+      await owned.dispose()
+    }
+  }
+}, 60_000)
 
 test('0212/0213 upgrade a populated previous database without reinterpreting original or historical access, and replay idempotently', async () => {
   const userId = randomUUID(),

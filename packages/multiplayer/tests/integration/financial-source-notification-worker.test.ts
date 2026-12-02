@@ -411,7 +411,7 @@ test('invalid processor versions cannot acknowledge the notified newer version',
 })
 
 test('configuration deadlines and batch bounds are validated before any claim', () => {
-  for (const options of [{ workTimeoutMs: 0 }, { workTimeoutMs: 35001 }, { pollIntervalMs: 0 }])
+  for (const options of [{ workTimeoutMs: 0 }, { workTimeoutMs: 65001 }, { pollIntervalMs: 0 }])
     expect(() =>
       worker(
         queue(),
@@ -496,4 +496,39 @@ test('polling recovers from a real SQL claim failure without duplicating the att
   }
   await value.stop()
   expect(await row(ref)).toMatchObject({ state: 'completed', attempts: 1 })
+})
+
+test('a rejected real claim does not prevent shutdown from settling before SQL resources close', async () => {
+  const q = queue(),
+    ref = reference(),
+    claimed = deferred<void>(),
+    release = deferred<void>()
+  await q.record(ref, context)
+  const value = worker(
+    {
+      record: q.record.bind(q),
+      finish: q.finish.bind(q),
+      async claim(limit) {
+        await q.claim(limit)
+        claimed.resolve()
+        await release.promise
+        // The claim committed, but its acknowledgement was lost. Its durable lease is retained.
+        throw new Error('controlled lost claim response')
+      },
+    },
+    {
+      async execute() {
+        throw new Error('No processor can run without receiving a claim')
+      },
+    },
+  )
+  const running = value.runOnce()
+  const rejected = running.catch(() => 'rejected')
+  await claimed.promise
+  const stop = value.stop()
+  release.resolve()
+  await stop
+  expect(await rejected).toBe('rejected')
+  expect(await row(ref)).toMatchObject({ state: 'pending', attempts: 1, outcome: null })
+  expect(await value.runOnce()).toBe(0)
 })

@@ -6,6 +6,7 @@ import {
   purchasedOfferFingerprint,
 } from '@sistemazero/core/commerce'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
+import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
@@ -38,6 +39,7 @@ import {
   MURAL_GIFT_ACCESS,
 } from '../../src/domain/entitlement/mural-visitor'
 import type { FinancialSourceUnitOfWork } from '../../src/domain/ports/financial-source-transaction.port'
+import { createFinancialPurchaseConsumer } from '../../src/financial-purchase-composition'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleEntitlementAccessReader } from '../../src/infrastructure/persistence/drizzle/entitlement-access.reader'
@@ -376,6 +378,7 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       return {
         grant,
         receiver,
+        grantService,
         counts,
         context,
         state,
@@ -729,6 +732,126 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       expect((await f.counts())?.contracts).toBe(1)
       expect((await f.counts())?.entitlements).toBe(1)
       expect((await f.counts())?.heads).toBe(1)
+    })
+
+    test('the real consumer factory uses authenticated HTTP for original, Auth and current money before committing delivery and refund', async () => {
+      const f = await fixture(),
+        secret = 'controlled-consumer-factory-hmac-secret',
+        token = 'controlled-consumer-auth-token',
+        trace: string[] = [],
+        journal = new DrizzleFinancialSourceJournal(money.db)
+      let buyerReady = false
+      const boundary = Bun.serve({
+        port: 0,
+        hostname: '127.0.0.1',
+        async fetch(request) {
+          const path = new URL(request.url).pathname,
+            raw = await request.text()
+          // No consumer transaction is allowed to hold either single-connection pool across HTTP.
+          await Promise.all([members.sql`select 1`, other.sql`select 1`])
+          if (path === '/auth/internal/users/emails') {
+            if (request.headers.get('x-internal-token') !== token)
+              return new Response(null, { status: 401 })
+            expect(JSON.parse(raw)).toEqual({ ids: [f.grant.userId] })
+            trace.push('auth')
+            return Response.json({ users: [{ id: f.grant.userId, status: 'active' }] })
+          }
+          const signature = verifyHmacSignature({
+            secret,
+            body: canonicalHmacMessage({ method: request.method, path, body: raw }),
+            signatureHeader: request.headers.get('x-signature') ?? '',
+            nowSeconds: Math.floor(Date.now() / 1000),
+            toleranceSeconds: 300,
+          })
+          if (!signature.valid || request.headers.get('x-consumer-id') !== 'members')
+            return new Response(null, { status: 401 })
+          const body = JSON.parse(raw)
+          const current = await journal.resolveCurrent(body.reference, f.context.expectedConsumerId)
+          if (path === '/funnel/internal/financial-source-recovery') {
+            trace.push('recovery')
+            return Response.json(
+              buyerReady
+                ? {
+                    version: 1,
+                    status: 'resolved',
+                    accountId: f.grant.userId,
+                    receipt: {
+                      ...structuredClone(f.grant.financialPurchase),
+                      reference: current.reference,
+                    },
+                  }
+                : { version: 1, status: 'buyer-required', reference: current.reference },
+            )
+          }
+          if (path === '/funnel/internal/financial-source-refresh') {
+            expect(body.accountId).toBe(f.grant.userId)
+            expect(body.contractId).toBe(f.grant.financialPurchase.contractId)
+            trace.push('refresh')
+            return Response.json(current)
+          }
+          return new Response(null, { status: 404 })
+        },
+      })
+      const env = {
+          AUTH_BASE_URL: boundary.url.origin,
+          AUTH_INTERNAL_TOKEN: token,
+          AUTH_REQUEST_TIMEOUT_MS: 5000,
+          GATEWAY_URL: boundary.url.origin,
+          MEMBERS_HMAC_SECRET: secret,
+          INTERNAL_API_TOKEN: 'controlled-incoming-internal-token',
+        },
+        input = { db: members.db, env, grants: f.grantService(members), clock: f.clock },
+        consumer = createFinancialPurchaseConsumer(input)
+      if (!consumer) throw new Error('The configured financial consumer was not composed')
+      try {
+        for (const key of [
+          'AUTH_BASE_URL',
+          'AUTH_INTERNAL_TOKEN',
+          'GATEWAY_URL',
+          'MEMBERS_HMAC_SECRET',
+          'INTERNAL_API_TOKEN',
+        ] as const)
+          expect(
+            createFinancialPurchaseConsumer({ ...input, env: { ...env, [key]: '' } }),
+          ).toBeUndefined()
+        await consumer.queue.record(f.grant.financialPurchase.reference, f.context)
+        expect(await consumer.worker.runOnce()).toBe(1)
+        expect(trace).toEqual(['recovery'])
+        expect((await f.counts())?.entitlements).toBe(0)
+        const [pending] =
+          await members.sql`select state,last_reason from members.financial_source_notifications where event_id=${f.grant.financialPurchase.reference.eventId}`
+        expect(pending).toMatchObject({ state: 'pending', last_reason: 'BUYER_REQUIRED' })
+        buyerReady = true
+        await members.sql`update members.financial_source_notifications set next_attempt_at=updated_at where event_id=${f.grant.financialPurchase.reference.eventId}`
+        expect(await consumer.worker.runOnce()).toBe(1)
+        expect(trace).toEqual(['recovery', 'recovery', 'refresh', 'auth', 'refresh'])
+        const [receipt] = await new DrizzleEntitlementRepository(members.db).listByUserId(
+          f.grant.userId,
+        )
+        const reader = new DrizzleEntitlementAccessReader(members.db, f.grant.userId)
+        expect(
+          (await reader.readMany([receipt!.id], new Date())).get(receipt!.id)?.resolution.status,
+        ).toBe('active')
+        const payments = new DrizzlePaymentRepository(money.db),
+          paid = (await payments.findById(f.grant.paymentId))!
+        paid.refund({
+          providerRefundId: `composed-refund-${crypto.randomUUID()}`,
+          refundedAt: new Date(),
+        })
+        await payments.save(paid)
+        const refunded = await journal.observe(f.source, f.context.expectedConsumerId)
+        await consumer.queue.record(refunded.reference, f.context)
+        expect(await consumer.worker.runOnce()).toBe(1)
+        expect(trace.slice(-3)).toEqual(['recovery', 'auth', 'refresh'])
+        expect(
+          (await reader.readMany([receipt!.id], new Date())).get(receipt!.id)?.resolution.status,
+        ).toBe('inactive')
+        expect((await f.counts())?.contracts).toBe(1)
+      } finally {
+        await consumer.worker.stop()
+        await boundary.stop(true)
+        await f.clearNotifications()
+      }
     })
 
     test('failure after recovered normalization rolls back its grant and the durable worker can retry', async () => {

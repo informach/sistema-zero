@@ -3,7 +3,10 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import { FINANCIAL_NOTIFICATION_REASONS } from '../ports/financial-source-notification-queue.port'
 
-export const FINANCIAL_NOTIFICATION_LEASE_MS = 45_000
+// Recovery + pre-Auth qualification + post-Auth observation: 3 * 12s; Auth: 5s;
+// original financial proof/commit: <=15s. Leave scheduling/acknowledgement margin.
+export const FINANCIAL_NOTIFICATION_LEASE_MS = 75_000
+export const FINANCIAL_NOTIFICATION_WORK_TIMEOUT_MS = 65_000
 export const FINANCIAL_NOTIFICATION_BATCH_LIMIT = 4
 export const FINANCIAL_NOTIFICATION_ATTEMPT_LIMIT = 2147483647
 

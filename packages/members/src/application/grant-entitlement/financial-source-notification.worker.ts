@@ -7,6 +7,7 @@ import {
 } from '../../domain/entitlement/financial-source.errors'
 import {
   FINANCIAL_NOTIFICATION_BATCH_LIMIT,
+  FINANCIAL_NOTIFICATION_WORK_TIMEOUT_MS,
   FinancialNotificationFinishSchema,
   FinancialNotificationWorkSchema,
 } from '../../domain/entitlement/financial-source-notification'
@@ -25,7 +26,12 @@ import type {
 } from './reconcile-fulfilled-financial-source.service'
 
 const OptionsSchema = z.strictObject({
-  workTimeoutMs: z.number().int().min(1).max(35_000).default(35_000),
+  workTimeoutMs: z
+    .number()
+    .int()
+    .min(1)
+    .max(FINANCIAL_NOTIFICATION_WORK_TIMEOUT_MS)
+    .default(FINANCIAL_NOTIFICATION_WORK_TIMEOUT_MS),
   pollIntervalMs: z.number().int().min(10).max(60_000).default(2000),
 })
 const WorkBatchSchema = z
@@ -187,6 +193,8 @@ export class FinancialSourceNotificationWorker {
     if (this.timer) clearTimeout(this.timer)
     this.timer = null
     for (const controller of this.controllers) controller.abort()
-    await this.running
+    // A failed claim is reported by the loop/caller. It must not prevent the host
+    // from closing its SQL pool after all in-flight work has settled.
+    await this.running?.catch(() => {})
   }
 }

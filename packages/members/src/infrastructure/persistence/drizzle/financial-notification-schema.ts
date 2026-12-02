@@ -44,7 +44,7 @@ export const financialNotificationSources = members.table(
     ),
     check(
       'financial_notification_source_lease',
-      sql`((${t.token} is null)=(${t.eventId} is null) and (${t.token} is null)=(${t.leaseUntil} is null) and (${t.leaseUntil} is null or (isfinite(${t.leaseUntil}) and ${t.leaseUntil}>${t.updatedAt} and ${t.leaseUntil}<=${t.updatedAt}+interval '45 seconds'))) is true`,
+      sql`((${t.token} is null)=(${t.eventId} is null) and (${t.token} is null)=(${t.leaseUntil} is null) and (${t.leaseUntil} is null or (isfinite(${t.leaseUntil}) and ${t.leaseUntil}>${t.updatedAt} and ${t.leaseUntil}<=${t.updatedAt}+interval '75 seconds'))) is true`,
     ),
     check(
       'financial_notification_source_dates',
