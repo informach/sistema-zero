@@ -103,7 +103,11 @@ function buildApp(
     adultRemovalPurpose?: ReadAdultRemovalPurposeService
     adultRemovalCases?: AdultRemovalCaseService
     adultRemovalOperations?: AdultRemovalOperationService
+    familyManagement?: never
+    consents?: never
+    parentProfileDetails?: never
     adultRemovalFinalizations?: { read(id: string): Promise<null> }
+    adultRemovalRecovery?: never
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -298,7 +302,11 @@ function buildApp(
     adultRemovalPurpose: opts.adultRemovalPurpose,
     adultRemovalCases: opts.adultRemovalCases,
     adultRemovalOperations: opts.adultRemovalOperations,
+    familyManagement: opts.familyManagement,
+    consents: opts.consents,
+    parentProfileDetails: opts.parentProfileDetails,
     adultRemovalFinalizations: opts.adultRemovalFinalizations as never,
+    adultRemovalRecovery: opts.adultRemovalRecovery,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
       publish: unexpectedAssuranceCall,
@@ -4138,6 +4146,7 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
         read: record as never,
       }),
       adultRemovalFinalizations: { read: async () => null },
+      adultRemovalRecovery: { execute: record } as never,
     }),
     userId = randomUUID(),
     sessionId = randomUUID(),
@@ -4183,6 +4192,68 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
     { userId, sessionId },
     { userId, sessionId },
   ])
+})
+
+test('consentimentos e cadastro canônico estão montados só para a sessão do responsável', async () => {
+  const seen: { userId: string; sessionId: string }[] = [],
+    record = async (actor: { userId: string; sessionId: string }) => {
+      seen.push(actor)
+      return { ok: true }
+    },
+    { app } = buildApp({
+      familyManagement: {
+        guardians: { currentParentActor: async () => null },
+        invitations: {},
+      } as never,
+      consents: { review: record, record } as never,
+      parentProfileDetails: { read: async () => null, edit: async () => null } as never,
+    }),
+    userId = randomUUID(),
+    sessionId = randomUUID(),
+    profileId = randomUUID(),
+    parent = {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-id': userId,
+      'x-auth-user-email': 'responsavel@example.test',
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+      'x-auth-kids-context': 'parent',
+      'x-auth-kids-auth-time': String(Math.floor(Date.now() / 1000)),
+      'x-auth-kids-session-id': sessionId,
+    },
+    review = `/auth/profiles/${profileId}/consents/review?purpose=voice_messages&contextKind=platform`,
+    request = (headers: Record<string, string>) =>
+      app.handle(new Request(`http://localhost${review}`, { headers }))
+  expect((await request(parent)).status).toBe(200)
+  expect(seen).toEqual([{ userId, sessionId }])
+  expect((await request({ ...parent, 'x-auth-impersonator-id': randomUUID() })).status).toBe(403)
+  expect((await request({ ...parent, 'x-auth-account-id': randomUUID() })).status).toBe(403)
+  expect((await request({ ...parent, 'x-internal-token': 'outro' })).status).toBe(401)
+  const extra = await app.handle(
+    post(
+      `/auth/profiles/${profileId}/consents`,
+      {
+        requestId: randomUUID(),
+        purpose: 'voice_messages',
+        context: { kind: 'platform' },
+        decision: 'granted',
+        expectedSequence: 0,
+        replacesDecisionId: null,
+        policyId: randomUUID(),
+        profileId,
+      },
+      parent,
+    ),
+  )
+  expect(extra.status).toBe(400)
+  expect(seen).toHaveLength(1)
+  // O cadastro canônico existe na borda privada (o resto é provado no SQL).
+  const details = await app.handle(
+    new Request(`http://localhost/auth/parents/profiles/${profileId}/details`, {
+      headers: { 'x-auth-user-id': userId },
+    }),
+  )
+  expect(details.status).toBe(401)
 })
 
 test('fonte de propósito adulto está registrada e não aceita aprovação/identidade do navegador', async () => {
