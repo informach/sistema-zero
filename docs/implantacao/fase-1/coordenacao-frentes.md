@@ -22,6 +22,28 @@ compra independente preservada e perda atual de autoridade; falta a nova asserç
 de indisponibilidade e a qualificação remota do conjunto. As etapas continuam abertas.
 
 
+**02/12 — P1-10 B4 (Admin): reserva de arquivos antes de editar.**
+Frente Claude Code reserva: packages/admin src/server/activity-library.ts (BFF novo),
+src/server/admin-hmac.ts (assinatura HMAC admin-bff para a confirmação interna de
+material), src/app/api/activity-library/* (rotas finas novas), src/app/admin/bibliotecas/*
+(telas novas), src/lib/activity-library.ts (modelo puro), a entrada "Bibliotecas" no
+grupo conteudo de src/components/admin/nav.ts, uma exportação nova de leitura em fluxo
+do bucket privado em src/server/r2.ts (sem mudar as existentes), lib/env.ts com
+ADMIN_HMAC_SECRET opcional (Railway: criar no painel antes de .railway/variables.ts),
+tests novos do Admin, passo do navegador no ci.yml e o CLAUDE.md do Admin. Nada de
+bolsas (P1-09), comércio (P1-05) ou P1-14. Conferido: sem entregas locais não
+publicadas nesses arquivos; nav.ts/r2.ts sem mudança desde 3075ad251/141e71cde.
+Entrega do B4 (sem aceite): BFF com 15 rotas finas (private, no-store; Zod do Core;
+confirmação de material relendo o objeto e assinando admin-bff), tela /admin/bibliotecas
+(lista, dados e publicar/arquivar da biblioteca, rascunho em seções com versão esperada,
+prévia com diagnóstico por caminho, revisão por critério, publicação da prévia aprovada,
+retirada com motivo e impacto, envio de material com hash no navegador e licença
+completa). Testes: BFF 8, tela em processo isolado 5 (wrapper 1), nav 20, navegador
+activity-library-browser.mjs (cinco larguras, capturas em .cache/fase1-familias/bibliotecas)
+no ci.yml e no familias-escolas-ui.yml. Pendente com a coordenação: criar
+ADMIN_HMAC_SECRET no Railway (Admin) e o consumidor admin-bff no Gateway antes de
+registrar em .railway/variables.ts; sem ela a confirmação de material responde 503.
+
 **02/12 — P1-10: probe P1-05 entrega com biblioteca publicada pelo fluxo real.**
 O B3 531d91d45 fez a entrega recusar biblioteca não publicada e o SQL/Funnel
 caiu (grantCount 0≠1: o probe usava UUID inventado). Toque mínimo registrado na

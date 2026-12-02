@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Bibliotecas de atividades (P1-10 B4, 02/12/2026)
+
+`/admin/bibliotecas` (Conteúdo, ícone `Library`): a equipe lê (`ReadOnlyNotice`); Admin cria
+bibliotecas livres (slug imutável, currículo opcional), escreve rascunhos, revisa e publica.
+BFF `src/server/activity-library.ts` + 15 rotas finas em `src/app/api/activity-library/*`
+(private, no-store; corpo validado pelo Zod do Core, campo a mais = 400; id do caminho igual
+ao do corpo). Modelo puro em `src/lib/activity-library.ts` (recados, rótulos, caminho das
+faltas "variante 1 › etapa 2 › documento da criança", edições imutáveis do rascunho,
+`pendingRequestIds`: o mesmo pedido sem resposta repete o mesmo `requestId`, que o Members
+trata como replay). Telas em `app/admin/bibliotecas/`:
+- Rascunho (`draft-workspace.tsx`): salvar manda `expectedVersion`; "Gerar a prévia" só com
+  tudo salvo; prévia desatualizada quando `draftVersion` ≠ versão do rascunho; publicar só
+  com aprovação (`approved`) da prévia atual com o mesmo `contentSha256`, e
+  `expectedCurrentRevisionId` = a revisão `current` (ou null).
+- Revisão (`editorial-review-panel.tsx`): uma linha por variante × critério (projeto base
+  "Não cumpre" e solução "Cumpre" de partida). Quem salvou o rascunho é recusado pelo
+  servidor (`SELF_REVIEW`); a tela não tenta adivinhar.
+- Materiais (`materials-panel.tsx`): SHA-256 no navegador → reserva → PUT direto no R2
+  privado (`activity-materials/<sha256>`) → confirmação, que o BFF relê e assina com
+  `ADMIN_HMAC_SECRET` (`admin-bff`). Licença E nota da licença obrigatórias (o Members exige as
+  duas). Reserva de arquivo já confirmado devolve `upload: null` e não sobe de novo.
+- ⚠️ `fieldset` não encolhe sozinho: todos levam `min-w-0` (a 320px estourava a página).
+Testes: `tests/activity-library-bff.test.ts`, `tests/activity-libraries-ui.test.ts`
+(fixture em processo isolado), `tests/nav.test.ts` e o navegador
+`tests/activity-library-browser.mjs` (no ci.yml). Sem `ADMIN_HMAC_SECRET` a confirmação
+de material responde 503 `ADMIN_HMAC_NOT_CONFIGURED`; sem R2, 503 `MEDIA_NOT_CONFIGURED`.
+
 ## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
 
 /admin/historico-aprendizagem (admin|superadmin) e BFF src/server/learning-history.ts

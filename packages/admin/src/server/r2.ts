@@ -4,6 +4,7 @@ import {
   DeleteObjectCommand,
   DeleteObjectsCommand,
   GetObjectCommand,
+  type GetObjectCommandOutput,
   HeadObjectCommand,
   ListObjectsV2Command,
   PutObjectCommand,
@@ -15,6 +16,7 @@ import { deleteObjectPrefixes } from '@sistemazero/core/creations'
 import type { VerifiedGzipBlob } from '@sistemazero/core/http/gzip-file'
 import { pintaLessonModelUploadKey } from '@sistemazero/core/learning/pinta-lesson-model'
 import { getEnv } from '@/lib/env'
+import { digestStream, type ObjectDigest, ObjectTooLargeError } from './activity-material-digest'
 import { createCourseObjectCopier } from './course-object-copy'
 
 const DEFAULT_CACHE_CONTROL = 'public, max-age=31536000, immutable'
@@ -287,6 +289,31 @@ export async function r2ReadPrivateObject(reference: string): Promise<Uint8Array
     throw new Error('PDF excede 50 MB para extração de texto')
   }
   return bytes
+}
+
+/**
+ * SHA-256, tamanho e tipo de um objeto do bucket PRIVADO, lidos em pedaços (P1-10: o BFF confere
+ * o material enviado antes de confirmá-lo). Objeto ausente devolve `null`; acima do teto, recusa.
+ */
+export async function r2DigestPrivateObject(
+  key: string,
+  maxBytes: number,
+): Promise<(ObjectDigest & { contentType: string | null }) | null> {
+  const cfg = requirePrivateR2Config()
+  let result: GetObjectCommandOutput
+  try {
+    result = await getClient(cfg).send(
+      new GetObjectCommand({ Bucket: cfg.bucket, Key: normalizeKey(key) }),
+    )
+  } catch (error) {
+    const name = (error as { name?: string }).name
+    if (name === 'NoSuchKey' || name === 'NotFound') return null
+    throw error
+  }
+  if ((result.ContentLength ?? 0) > maxBytes) throw new ObjectTooLargeError()
+  if (!result.Body) return null
+  const digest = await digestStream(result.Body.transformToWebStream(), maxBytes)
+  return { ...digest, contentType: result.ContentType ?? null }
 }
 
 export interface R2PresignPrivatePutInput {

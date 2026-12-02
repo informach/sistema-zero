@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { Layers } from 'lucide-react'
+import { Layers, Library } from 'lucide-react'
 import {
   activeHref,
   canAccessSection,
@@ -35,6 +35,7 @@ describe('nav — grupos e helpers de seção', () => {
       'Desafio do mês',
       'Conjuntos',
       'Mapa de habilidades',
+      'Bibliotecas',
       'Jogo',
       'Cenários 3D',
       'Como fazer',
@@ -267,5 +268,20 @@ describe('nav — Instituições (Famílias e Escolas, lote 11)', () => {
     expect(labels).toContain('Escolas e parceiras')
     expect(pathIsRoleRestricted('/admin/instituicoes')).toBe(false)
     expect(canAccessSection('staff', '/admin/instituicoes')).toBe(true)
+  })
+})
+
+describe('nav — Bibliotecas de atividades (P1-10)', () => {
+  test('mora em Conteúdo, depois do Mapa de habilidades, e a equipe inteira vê', () => {
+    const conteudo = NAV_GROUPS.find((g) => g.id === 'conteudo')
+    const items = conteudo?.items ?? []
+    const index = items.findIndex((i) => i.label === 'Bibliotecas')
+    expect(items[index]?.href).toBe('/admin/bibliotecas')
+    expect(items[index - 1]?.label).toBe('Mapa de habilidades')
+    expect(items[index]?.icon).toBe(Library)
+    expect(sectionForPath('/admin/bibliotecas')).toBe('conteudo')
+    expect(activeHref('/admin/bibliotecas')).toBe('/admin/bibliotecas')
+    const labels = visibleGroups('staff').flatMap((group) => group.items.map((item) => item.label))
+    expect(labels).toContain('Bibliotecas')
   })
 })

@@ -820,6 +820,8 @@ jobs:
         run: node packages/admin/tests/access-rights-browser.mjs
       - name: Bolsas, orçamento, aprovação por outra pessoa e resumo financeiro
         run: node packages/admin/tests/scholarships-browser.mjs
+      - name: Bibliotecas de atividades, prévia, revisão por outra pessoa e material
+        run: node packages/admin/tests/activity-library-browser.mjs
       - name: Autorizações, revisão e retomada das operações
         run: node packages/admin/tests/consent-policies-browser.mjs
       - name: Autorizações na identidade visual dos responsáveis

@@ -15,6 +15,7 @@ import {
   Inbox,
   Layers,
   LayoutDashboard,
+  Library,
   LifeBuoy,
   type LucideIcon,
   MessageSquareText,
@@ -132,6 +133,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'Conjuntos', href: '/admin/conjuntos', icon: Layers },
       // Famílias e Escolas, lote 6: as seis habilidades e a marcação de cada curso.
       { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades', icon: Compass },
+      // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
+      { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
       { label: 'Jogo', href: '/admin/jogo', icon: Gamepad2 },
       {
         label: 'Cenários 3D',
