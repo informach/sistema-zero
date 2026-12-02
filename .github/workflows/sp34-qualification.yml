@@ -1,0 +1,49 @@
+name: SP34 — qualificação isolada do céu GLB
+on:
+  push:
+    branches: [ops/sp34-qualification-20261202]
+permissions:
+  contents: read
+concurrency:
+  group: sp34-qualification
+  cancel-in-progress: false
+jobs:
+  glb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Lint dos dois arquivos promovidos
+        run: bunx --no-install biome check packages/studio/src/official-extensions/three3dModelsRuntime.ts packages/studio/src/official-extensions/three3dModelsRuntime.test.ts
+      - name: GLB real, cópias, cache, limites e composição dos três motores
+        working-directory: packages/studio
+        run: bun --no-env-file test ./src/official-extensions/three3dModelsRuntime.test.ts
+      - name: Controle negativo na base produtiva, seguido da restauração exata
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=packages/studio/src/official-extensions/three3dModelsRuntime.ts
+          git hash-object "$file" > /tmp/sp34-before
+          git show 01ef34e39fa68cef78212fd37acbef079156cbd6:"$file" > "$file"
+          set +e
+          (cd packages/studio && bun --no-env-file test ./src/official-extensions/three3dModelsRuntime.test.ts -t szSemNevoa) > /tmp/sp34-red.log 2>&1
+          result=$?
+          set -e
+          cat /tmp/sp34-red.log
+          test "$result" -ne 0
+          grep -F '(fail)' /tmp/sp34-red.log | grep -F szSemNevoa
+          grep -F '1 fail' /tmp/sp34-red.log
+          git restore --source=HEAD --worktree -- "$file"
+          git hash-object "$file" > /tmp/sp34-after
+          cmp /tmp/sp34-before /tmp/sp34-after
+          (cd packages/studio && bun --no-env-file test ./src/official-extensions/three3dModelsRuntime.test.ts -t szSemNevoa)
+          git diff --exit-code
