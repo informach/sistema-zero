@@ -1,5 +1,14 @@
 import { conditionalGeneration, conditionalWrite, type IdbWrite } from '../state/idbTransaction'
+import { encodeProjectJsonGraph } from '../state/projectJsonGraph'
 import type { ProjectStorageScope } from '../state/projectStorageRuntime'
+
+/** SHA-256 do grafo JSON dos registros (o mesmo `project-json-graph-v1` das migrações locais). */
+export async function localRecordsDigest(value: unknown): Promise<string> {
+  const bytes = new TextEncoder().encode(encodeProjectJsonGraph(value))
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('')
+}
 
 /** Compare captured JSON snapshots without recursion or invoking accessors. */
 export function localSnapshotsEqual(a: unknown, b: unknown): boolean {
