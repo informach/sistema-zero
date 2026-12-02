@@ -1618,8 +1618,19 @@
             "SQL0pass/1fail: missing nextCursor hides orders after100",
             "SQL0pass/1fail: year0000 reaches PostgreSQL cast instead of422"
           ],
-          "remoteQualification": "pending_new_commit_types_sql_and_rollout",
+          "publishedCommit": "9b6883f2671a4b69800d058bce204946278c1823",
+          "remoteQualification": "Funnel_Payments_SQL_passed_run46844545534; financial_identity_types_passed_run46844545776; Members_SQL_lineage_fixture_failed_and_learning_types_failed_in_P1-09_tests; global_replaced_and_rollout_pending",
           "scope": "Full internal API/service/store pagination with created_at/id and six SQL microsecond decimals,100+1 proof and cursor independent of prior row. Existing pending credit/period/review details preserved. No UI yet; P1-18 consumes nextCursor and refreshes first page of live queue. P1-05 remains open."
+        },
+        {
+          "kind": "independent_financial_and_delivery_cycles",
+          "plan": "docs/superpowers/plans/2026-12-02-ciclos-financeiros-p1-05.md",
+          "red": "SQL0pass/1fail: same failed6 selected in each round without batch cap",
+          "sql": { "passed": 48, "failed": 0, "assertions": 369 },
+          "contractAndLegacy": { "passed": 152, "failed": 0, "assertions": 646 },
+          "independentReview": "no_new_blockers_readonly_no_execution",
+          "remoteQualification": "pending_new_commit_types_sql_and_rollout",
+          "scope": "Two independent timer lanes, bounded5 credit attempts, SQL SKIP LOCKED selection and recency before RPC; parallel3+3 proof. Recency never financial proof; same Payments idempotency, unknown protection and review exclusion. No DDL, charge dispatch, family adapter change, sale activation or P1-05 completion."
         }
       ],
       "limitations": [

@@ -146,6 +146,10 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       accountId,
       input,
       logs,
+      cycle: async () => {
+        await service.runFinancialCycle()
+        return service.runCycle()
+      },
       create: (extra: Partial<CreateFamilyOrderInput> = {}) => service.create(input(extra)),
       status: (orderId: string) => service.status(accountId, orderId),
       /** Cotação nova, para uma segunda compra da mesma família. */
@@ -192,6 +196,67 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       .orderBy(fulfillmentOperations.componentId, fulfillmentOperations.generation)
   const generations = async (orderId: string) =>
     (await operationsOf(orderId)).map((item) => `${item.generation}:${item.state}`).sort()
+
+  test('retomada financeira limita o lote e avança além dos pedidos que continuam falhando', async () => {
+    const source = inMemoryCredits(10000)
+    const attempts: string[] = []
+    const contexts: ReturnType<typeof setup>[] = []
+    const ids: string[] = []
+    try {
+      for (let count = 0; count < 6; count++) {
+        const ctx = setup([ANNUAL_LIBRARY], 10000, {
+          ...source.port,
+          reserve: async (command) => {
+            attempts.push(command.orderId)
+            throw new OrderDependencyUnavailableError('payments', 'Payments indisponível.')
+          },
+        })
+        const input = ctx.input({ creditCents: 5000 })
+        expect(await failure(ctx.service.create(input))).toBeInstanceOf(
+          OrderDependencyUnavailableError,
+        )
+        const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+        if (!order) throw new Error('Intenção de crédito não gravada.')
+        contexts.push(ctx)
+        ids.push(order.id)
+      }
+      const first = contexts[0]
+      if (!first) throw new Error('Família ausente.')
+      now = new Date('2026-12-01T12:20:00.000Z')
+      attempts.length = 0
+      await first.cycle()
+      const firstBatch = attempts.length
+      await first.cycle()
+      expect(firstBatch).toBe(5)
+      expect(attempts).toHaveLength(6)
+      expect(new Set(attempts).size).toBe(6)
+      expect(ids.every((id) => attempts.includes(id))).toBe(true)
+      for (const ctx of contexts) expect(ctx.payments.created).toHaveLength(0)
+      for (const id of ids) {
+        const detail = await first.store.detail(id)
+        expect(detail?.order.creditState).toBe('pending')
+        expect(detail?.charges).toMatchObject([{ state: 'pending', attemptedAt: null }])
+      }
+      now = new Date('2026-12-01T12:30:00.000Z')
+      const claim = { cutoff: new Date('2026-12-01T12:28:00.000Z'), now, limit: 3 }
+      const parallel = await Promise.all([
+        first.store.claimCreditDue(claim),
+        first.store.claimCreditDue(claim),
+      ])
+      expect(parallel.map((batch) => batch.length)).toEqual([3, 3])
+      expect(new Set(parallel.flat()).size).toBe(6)
+      expect(ids.every((id) => parallel.flat().includes(id))).toBe(true)
+    } finally {
+      if (ids.length)
+        await db.transaction(async (tx) => {
+          await tx.delete(componentAcceptances).where(inArray(componentAcceptances.orderId, ids))
+          await tx.delete(orderFundings).where(inArray(orderFundings.orderId, ids))
+          await tx.delete(orderCharges).where(inArray(orderCharges.orderId, ids))
+          await tx.delete(purchasedComponents).where(inArray(purchasedComponents.orderId, ids))
+          await tx.delete(familyOrders).where(inArray(familyOrders.id, ids))
+        })
+    }
+  }, 60000)
 
   describe('cenários do aceite', () => {
     test('1 e 2: mensal, anual e oficina com vigências próprias; aviso repetido e fora de ordem, uma licença', async () => {
@@ -282,7 +347,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         { generation: 1, state: 'pending', attempts: 1, lastError: 'Members indisponível.' },
       ])
       ctx.members.setMode('up')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
       expect(await ctx.attention()).not.toContain(order.orderId)
       expect(ctx.payments.calls).toHaveLength(1)
@@ -298,7 +363,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(await generations(order.orderId)).toEqual(['1:pending'])
       ctx.members.setMode('up')
       now = new Date('2026-12-01T12:20:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
       expect(ctx.members.receipts.size).toBe(1)
     }, 60_000)
@@ -431,7 +496,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(await ctx.attention()).toContain(order.orderId)
       ctx.members.setMode('up')
       now = new Date('2027-01-01T13:06:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect(ctx.members.commands.map((item) => item.generation)).toEqual([1, 2])
       expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
       // Pedido já concluído volta a alertar quando a renovação paga não chega ao Members.
@@ -527,7 +592,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
           ctx.credits.fail(null)
           if (resume === 'ciclo') {
             now = new Date('2026-12-01T12:10:00.000Z')
-            await ctx.service.runCycle()
+            await ctx.cycle()
           }
           expect((await ctx.service.create(input)).state).toBe('fulfilled')
           expect(ctx.credits.states()).toEqual(['applied'])
@@ -801,7 +866,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(await ctx.webhook(paymentEvents.expired(ctx.payments.oneTime()))).toBe(502)
       ctx.credits.fail(null)
       now = new Date('2026-12-01T12:20:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect(ctx.credits.states()).toEqual(['released'])
       expect(ctx.credits.available()).toBe(10_000)
     }, 60_000)
@@ -864,20 +929,20 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       ctx.payments.behavior.one_time = 'lost'
       const order = await ctx.create({ creditCents: 5_000 })
       now = new Date('2026-12-02T12:00:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
       now = new Date('2026-12-02T12:10:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
       now = new Date('2026-12-02T12:15:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect(ctx.credits.states()).toEqual(['reserved'])
       ctx.requote([ANNUAL_LIBRARY])
       expect(await failure(ctx.create())).not.toBeNull()
       ctx.payments.behavior.one_time = 'open'
       const late = paymentEvents.oneTimePaid(ctx.payments.oneTime(), '2026-12-02T12:16:00.000Z')
       for (let time = 0; time < 2; time++) expect(await ctx.webhook(late)).toBe(200)
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
       expect(ctx.members.commands).toHaveLength(1)
       expect(ctx.credits.states()).toEqual(['applied'])
@@ -894,9 +959,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       ctx.credits.fail(null)
       expect(ctx.payments.calls).toHaveLength(0)
       now = new Date('2026-12-02T12:10:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       now = new Date('2026-12-02T12:13:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect((await ctx.status(order.id)).state).toBe('expired')
       expect(ctx.credits.states()).toEqual(['released'])
       expect(ctx.credits.available()).toBe(10_000)
@@ -918,7 +983,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(ctx.members.commands).toHaveLength(0)
       const attempts = ctx.credits.calls.length
       now = new Date('2026-12-01T12:20:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       await ctx.service.create(input)
       await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
       expect(ctx.credits.calls.length).toBe(attempts)
@@ -1143,7 +1208,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         ),
       )
       now = new Date('2027-01-01T18:00:00.000Z')
-      await ctx.service.runCycle()
+      await ctx.cycle()
       expect(await generations(order.orderId)).toEqual(['1:needs_review', '2:pending'])
       expect(ctx.members.commands).toHaveLength(1)
       expect(await ctx.attention()).toContain(order.orderId)

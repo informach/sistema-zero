@@ -57,6 +57,14 @@ remotos e rollout do novo delta ainda pendentes. Demais achados continuam aberto
 
 ## Regras vinculantes e estado conferido
 
+Retomada financeira também corrigida no código02/12: timer com filas separadas
+para entrega e crédito; runFinancialCycle seleciona até5 créditos, marca recência
+na transação SKIP LOCKED e chama Payments depois do commit. Erro não ocupa sempre
+os primeiros lugares; recência não autoriza novo débito nem libera UNKNOWN.
+RED0/1 e GREEN48/369; contratos+fila152/646. Prova SQL3+3 concorrente sem
+duplicação e promessas controladas com financeiro pendente/entrega avançando.
+Revisão sem novos achados. Próximo SHA ainda aguarda tipos/SQL/CI/implantação.
+
 - Tentativa com resultado UNKNOWN não expira só por24h nem libera dinheiro ou
   nova cobrança.045001/002 corrigidas na staging.
 - Assinatura com primeira cobrança recusada continua recuperável: não cancelar
@@ -77,7 +85,7 @@ como aprovação das regras acima; não houve cobrança ou operação remota.
 | Dinheiro confirmado com crédito pendente não aparece no alerta | `family-order/store::attention` exige componente funded ou operação/ciclo já criado | Incluir financiamento monetário confirmado do próprio componente há mais de5min, mesmo com crédito ainda pendente |
 | ErroHTTP genérico de crédito vira recusa financeira definitiva | Na base revisada, `gatewayCredits` usa o leitor genérico;409/404/400 podem encerrar pedido | Corrigido no código: somente422/CREDIT_RESERVATION_REFUSED durável e409/CREDIT_APPLICATION_CONFLICT; demais resultados permanecem incertos; recibos correlacionados. Código antigo não é prova |
 | Crédito retido continua na retomada automática | `holdCredit` não altera pending/reserved; `creditDue` volta a selecionar | Suspensão operacional durável, sem afirmar saldo aplicado/liberado, visível para revisão e fora da retomada automática |
-| Recuperação financeira lenta segura entregas já financiadas | `runCycle` faz resumeOrders antes de reivindicar entregas; ciclo único aguarda todas as chamadas | Entregas elegíveis primeiro e orçamento limitado/fair de recuperação externa |
+| Recuperação financeira lenta segura entregas já financiadas | Na base revisada, `runCycle` aguarda resumeOrders antes de entregar | Corrigido no código: filas independentes no timer, teto5 de crédito e reivindicação/recência SQL por rodada; próximo SHA aguarda qualificação remota |
 | Ciclo pago já coberto desaparece da decisão operacional | `planOperations` ignora endsAt<=coveredUntil e não registra destinação | Classificar e exibir ciclo sem entrega incremental, sem criar prazo ou devolução automática e sem invalidar componente que de fato recebeu parte |
 | Primeiros100 alertas ocultam os seguintes | Na base revisada, `attention` limita100 sem cursor | Corrigido no código: paginação created_at/id com precisão SQL6, serviço/HTTP/consumidores e prova100+1; próximo SHA aguarda qualificação remota |
 

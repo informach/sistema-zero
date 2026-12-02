@@ -160,6 +160,8 @@ const CLAIM_BATCH = 5
 export const PAID_WITHOUT_DELIVERY_ALERT_MS = 5 * 60_000
 /** Chamada de crédito interrompida: o ciclo espera a requisição original terminar ou morrer. */
 const CREDIT_RESUME_MS = 2 * 60_000
+/** No máximo5 créditos por rodada; RPCs financeiros reais têm timeout próprio no Gateway. */
+const FINANCIAL_BATCH = 5
 /** Compra sem nenhuma cobrança registrada: depois disso a família volta a poder comprar. */
 export const STALE_ORDER_MS = 24 * 60 * 60_000
 
@@ -530,14 +532,21 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         if (await deps.store.closeUncharged(orderId, 'expired', deps.clock()))
           deps.log('family_order.expired', { orderId })
       })
-    for (const orderId of await deps.store.creditDue(new Date(now - CREDIT_RESUME_MS)))
-      await guarded(orderId, () => settleCredit(orderId))
+    const creditOrders = await deps.store.claimCreditDue({
+      cutoff: new Date(now - CREDIT_RESUME_MS),
+      now: new Date(now),
+      limit: FINANCIAL_BATCH,
+    })
+    for (const orderId of creditOrders) await guarded(orderId, () => settleCredit(orderId))
+    return creditOrders.length
   }
 
   return {
-    /** Ciclo: crédito interrompido, compra abandonada e entregas pendentes. Devolve as entregas. */
+    /** Retomada financeira tem fila própria; não segura a entrega de quem já está financiado. */
+    runFinancialCycle: resumeOrders,
+
+    /** Somente entregas pendentes; devolve as operações reivindicadas. */
     async runCycle(limit = 50): Promise<number> {
-      await resumeOrders()
       let claimed = 0
       while (claimed < limit) {
         const operations = await deps.store.claimOperations({

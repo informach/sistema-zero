@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — filas independentes P1-05 preparadas para publicação.**
+runCycle só entrega, runFinancialCycle retoma até5 créditos; timer separado por
+fila. claimCreditDue marca recência antes de RPC sob SKIP LOCKED, sem DDL ou
+prova financeira por TTL. RED0/1→SQL48/369, contratos+fila152/646,200 testes.
+Revisão readonly sem novos achados. Tipos/SQL/CI/rollout do novo SHA pendentes.
+Não tocar implementação P1-02: aguardar entrega. wiring.ts alterado só timer,
+portas familiares seguem pendentes. Crédito17ae e paginação9b6883 publicados;
+SQL financeiro aprovou, gates gerais ainda abertos por falhas externas/filas.
+fe9f03e46 corrigiu fixture203 por outra frente, sem presumir aceite.045004,
+reconciliação de avulso pago e destinação de ciclo já coberto continuam abertos.
+
 **02/12 — crédito publicado17ae7af32; paginação financeira pronta localmente.**
 Crédito: quatro grupos tipos46841446522 aprovados; SQL46841447131 aprovou
 Funnel/Payments/Catalog/Institutions/Hub/Auth. Members falhou no teste de

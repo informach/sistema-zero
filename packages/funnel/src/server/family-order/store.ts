@@ -729,39 +729,56 @@ export function createFamilyOrderStore(db: Database) {
       return rows.map((row) => row.id)
     },
 
-    /** Pedidos com crédito por reservar, aplicar ou devolver (chamada ao Payments interrompida). */
-    async creditDue(cutoff: Date, limit = 50) {
+    /**
+     * Marca a rodada antes do RPC: erro não mantém os primeiros pedidos sempre na frente.
+     * Recência só agenda retomada; a operação idempotente do Payments continua sendo a cerca.
+     */
+    async claimCreditDue(input: Readonly<{ cutoff: Date; now: Date; limit: number }>) {
+      const { cutoff, now, limit } = input
       const charge = (condition: SQL) =>
         sql`exists (select 1 from ${orderCharges} where ${orderCharges.orderId} = ${familyOrders.id} and ${condition})`
       const open = (kind: 'one_time' | 'subscription') =>
         charge(
           sql`${orderCharges.kind} = ${kind} and ${orderCharges.state} in ('pending', 'dispatched')`,
         )
-      const rows = await db
-        .select({ id: familyOrders.id })
-        .from(familyOrders)
-        .where(
-          and(
-            lt(familyOrders.updatedAt, cutoff),
-            isNull(familyOrders.snapshotInvalidAt),
-            notExists(sql`(select 1 from ${purchasedComponents}
+      return db.transaction(async (tx) => {
+        const rows = await tx
+          .select({ id: familyOrders.id })
+          .from(familyOrders)
+          .where(
+            and(
+              lt(familyOrders.updatedAt, cutoff),
+              isNull(familyOrders.snapshotInvalidAt),
+              notExists(sql`(select 1 from ${purchasedComponents}
               where ${purchasedComponents.orderId}=${familyOrders.id}
               and ${purchasedComponents.creditCents}>0 and ${purchasedComponents.reviewReason} is not null)`),
-            or(
-              eq(familyOrders.creditState, 'pending'),
-              and(
-                eq(familyOrders.creditState, 'reserved'),
-                or(
-                  sql`exists (select 1 from ${orderFundings} where ${orderFundings.orderId} = ${familyOrders.id} and ${orderFundings.sourceKind} = 'credit' and ${orderFundings.state} = 'failed')`,
-                  sql`case when ${charge(sql`${orderCharges.kind} = 'one_time'`)} then not ${open('one_time')} else not ${open('subscription')} end`,
+              or(
+                eq(familyOrders.creditState, 'pending'),
+                and(
+                  eq(familyOrders.creditState, 'reserved'),
+                  or(
+                    sql`exists (select 1 from ${orderFundings} where ${orderFundings.orderId} = ${familyOrders.id} and ${orderFundings.sourceKind} = 'credit' and ${orderFundings.state} = 'failed')`,
+                    sql`case when ${charge(sql`${orderCharges.kind} = 'one_time'`)} then not ${open('one_time')} else not ${open('subscription')} end`,
+                  ),
                 ),
               ),
             ),
-          ),
-        )
-        .orderBy(asc(familyOrders.updatedAt))
-        .limit(limit)
-      return rows.map((row) => row.id)
+          )
+          .orderBy(asc(familyOrders.updatedAt), asc(familyOrders.id))
+          .limit(limit)
+          .for('update', { skipLocked: true })
+        if (rows.length)
+          await tx
+            .update(familyOrders)
+            .set({ updatedAt: now })
+            .where(
+              inArray(
+                familyOrders.id,
+                rows.map((row) => row.id),
+              ),
+            )
+        return rows.map((row) => row.id)
+      })
     },
 
     /**

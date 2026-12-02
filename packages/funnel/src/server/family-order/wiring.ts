@@ -1,6 +1,7 @@
 import type { Database } from '../../db/client'
 import type { GatewayClient } from '../../lib/gateway-client'
 import { createFamilyOrderService, type FamilyOrderService } from '../checkout-components'
+import { familyOrderCycleTick } from './cycle-runner'
 import {
   gatewayCatalogQuotes,
   gatewayCredits,
@@ -13,7 +14,6 @@ import { createFamilyOrderStore } from './store'
 const CYCLE_MS = 30_000
 let service: FamilyOrderService | undefined
 let started = false
-let running = false
 
 /**
  * Pedido familiar V2 (P1-05) com as portas reais (Catalog, Payments, Members pelo Gateway). Família
@@ -40,7 +40,7 @@ export function familyOrderService(
   return service
 }
 
-/** Retomada das entregas pendentes (Members fora, timeout): uma vez por processo, `SKIP LOCKED`. */
+/** Duas filas por processo: entregas e retomada financeira, ambas com reivindicação no banco. */
 export function startFamilyOrderCycle(
   db: Database,
   gateway: GatewayClient,
@@ -49,22 +49,6 @@ export function startFamilyOrderCycle(
   if (started) return
   started = true
   const orders = familyOrderService(db, gateway, log)
-  const timer = setInterval(() => {
-    if (running) return
-    running = true
-    void orders
-      .runCycle()
-      .then((claimed) => {
-        if (claimed > 0) log('family_order.cycle', { claimed })
-      })
-      .catch((error: unknown) =>
-        log('family_order.cycle_error', {
-          message: error instanceof Error ? error.message : String(error),
-        }),
-      )
-      .finally(() => {
-        running = false
-      })
-  }, CYCLE_MS)
+  const timer = setInterval(familyOrderCycleTick(orders, log), CYCLE_MS)
   timer.unref?.()
 }

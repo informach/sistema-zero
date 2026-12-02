@@ -1,5 +1,10 @@
 # Implementação da fase 1
 
+P1-05,02/12: filas de entrega/retomada financeira separadas, lote de crédito5,
+recência SQL antes do RPC para avançar além dos mesmos casos com falha. SQL48/369
+e contratos152/646, revisão sem novos achados. Publicação/tipos/SQL/rollout do
+novo bloco ainda pendentes; sem DDL, nova cobrança ou aceite completo da etapa.
+
 Atualização financeira02/12: crédito17ae7af32 passou quatro tipos e SQL
 Funnel/Payments; CI completo/rollout ainda pendentes. Paginação de atenção
 implementada de ponta a ponta na API interna, comSQL47/337, contratos149/637

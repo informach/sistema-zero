@@ -1,5 +1,24 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — filas P1-05 independentes prontas localmente, sem DDL.**
+runCycle só entrega; runFinancialCycle retoma até5 créditos. O timer30s inicia
+as duas filas com flags independentes, entrega primeiro; falha/espera no
+Payments não ocupa o controle de entrega. claimCreditDue marca a recência
+sob FOR UPDATE SKIP LOCKED antes de sair ao RPC, sem lock durante HTTP.
+Recência agenda novas tentativas, não prova execução/liberação de dinheiro.
+SQL RED0/1 (6tentativas, deveria5), GREEN48/369; contratos+fila152/646.
+SQL inclui duas reivindicações3+3 disjuntas; unitário com promessas controladas
+prova independência e ausência de sobreposição por fila. Review sem novos
+achados; novo SHA ainda precisa tipos/SQL/CI/rollout. wiring.ts mudou apenas
+o agendamento, mantendo portas familiares pendentes. P1-02 continua externa.
+
+Paginação9b6883f26 publicada: SQL46844545534 aprovou Funnel/Payments e quatro
+outros; Members falhou na mesma fixture até202. Tipos46844545776 financeiro e
+identidade aprovados, aprendizagem falhou em testes novos P1-09 (scholarships
+561/682 e probe97); interfaces ainda em execução. fe9f03e46 publicou correção
+da fixture de linhagem por outra frente, ainda sem qualificação presumida.
+Nenhuma falha externa foi silenciada ou tomada como aceite financeiro geral.
+
 **02/12 — alertas P1-05: paginação integral com a coordenação.**
 Crédito17ae7af32 publicado,293 testes locais e revisão independente sem novos
 achados. Quatro grupos de tipos e SQL Funnel/Payments remotos aprovados; restante
