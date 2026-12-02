@@ -328,6 +328,19 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     return definition !== undefined && decodeActionValues(definition.arguments, values).ok
   }
 
+  function commandQueued(message: UplinkCommand): boolean {
+    const { slot, seatEpoch, command } = message
+    return (
+      network.hasCommand(slot, seatEpoch, command.operationId) ||
+      backlog.some(
+        (item) =>
+          item.slot === slot &&
+          item.seatEpoch === seatEpoch &&
+          item.command.operationId === command.operationId,
+      )
+    )
+  }
+
   function epochOf(slot: PlayerSlot): number {
     return (
       state?.seatEpochs.find((item) => item.playerSlot === slot)?.epoch ?? epochs.get(slot) ?? 1
@@ -363,6 +376,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       for (const record of seat.actions.values()) {
         if (record.status.state !== 'pending') continue
         if (network.now - record.lastSentAt < ACTION_RETRY_MS) continue
+        if (commandQueued(record.message)) continue
         record.status.attempts++
         record.lastSentAt = network.now
         network.sendCommand(record.message)
@@ -594,18 +608,32 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     return count
   }
 
-  function seatFor(slot: number, gen: number): Seat {
+  function seatFor(slot: PlayerSlot, gen: number, binding: Seat): Seat {
     alive()
-    if (gen !== generation)
-      throw new LocalRoomError('STALE_VIEW', 'Esta visão é de uma rodada anterior.')
-    const seat = seats.get(slotOf(slot))
-    if (!seat) throw new LocalRoomError('NOT_JOINED', 'Este jogador não está na sala.')
+    const seat = seats.get(slot)
+    if (gen !== generation || seat !== binding)
+      throw new LocalRoomError('STALE_VIEW', 'Esta visão é de uma participação anterior.')
     return seat
   }
 
+  function leaveSlot(slot: PlayerSlot, participation?: { generation: number; seat: Seat }) {
+    alive()
+    return serialized(async () => {
+      alive()
+      if (participation) seatFor(slot, participation.generation, participation.seat)
+      if (pendingJoins.delete(slot)) return
+      if (!roster.has(slot))
+        throw new LocalRoomError('NOT_JOINED', 'Este jogador não está na sala.')
+      if (status === 'lobby' || status === 'failed') roster.delete(slot)
+      else pendingLeaves.add(slot)
+    })
+  }
+
   function makeView(slot: PlayerSlot, gen: number): PlayerView {
+    // A capability belongs to this occupation, not just to a reusable slot number.
+    const binding = seats.get(slot)!
     const subscribe = (listener: (state: PlayerViewState) => void) => {
-      const seat = seatFor(slot, gen)
+      const seat = seatFor(slot, gen, binding)
       seat.listeners.add(listener)
       return () => {
         seat.listeners.delete(listener)
@@ -613,11 +641,11 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     }
     return {
       slot,
-      current: () => viewState(seatFor(slot, gen)),
+      current: () => viewState(seatFor(slot, gen, binding)),
       subscribe,
       subscribeState: subscribe,
       sendInput(input) {
-        const seat = seatFor(slot, gen)
+        const seat = seatFor(slot, gen, binding)
         if (status !== 'running' || !seat.prediction)
           throw new LocalRoomError('WRONG_STATUS', 'A partida ainda não começou para este jogador.')
         const values = [...(input.values ?? [])]
@@ -635,12 +663,18 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
         seat.pendingInput = { action: input.action, values }
       },
       sendAction(request: LocalActionRequest) {
-        const seat = seatFor(slot, gen)
+        const seat = seatFor(slot, gen, binding)
         if (status !== 'running' || !seat.prediction)
           throw new LocalRoomError('WRONG_STATUS', 'A partida ainda não começou para este jogador.')
+        const operationId = request.operationId ?? crypto.randomUUID()
+        const known = seat.actions.get(operationId)
         const command = {
-          operationId: request.operationId ?? crypto.randomUUID(),
-          expectedRevision: request.expectedRevision ?? seat.latest?.publicState.revision ?? 0,
+          operationId,
+          expectedRevision:
+            request.expectedRevision ??
+            known?.message.command.expectedRevision ??
+            seat.latest?.publicState.revision ??
+            0,
           action: request.action,
           entityId: request.entityId ?? null,
           values: [...(request.values ?? [])],
@@ -651,14 +685,23 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           !validAction(command.action, command.values)
         )
           throw new LocalRoomError('INVALID_INPUT', 'Ação fora do formato das regras.')
-        const known = seat.actions.get(command.operationId)
+        if (known) {
+          const original = known.message.command
+          if (
+            command.action !== original.action ||
+            command.entityId !== original.entityId ||
+            command.values.length !== original.values.length ||
+            command.values.some((value, index) => value !== original.values[index])
+          )
+            throw new LocalRoomError('INVALID_INPUT', 'Um reenvio precisa manter a mesma ação.')
+        }
         if (!known && pendingActions() >= limits.maxPendingCommandsPerRoom)
           throw new LocalRoomError(
             'COMMAND_QUEUE_FULL',
             `A sala já tem ${limits.maxPendingCommandsPerRoom} ações esperando resposta.`,
           )
-        // Um pedido do jogador (mesmo um reenvio com o mesmo `operationId`) leva o que ele mandou
-        // agora; o reenvio automático repete a última mensagem.
+        // The action payload is immutable. An explicitly refreshed revision is
+        // an observation/precondition, not a different business operation.
         const message: UplinkCommand = {
           kind: 'command',
           slot,
@@ -677,15 +720,18 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           message,
           lastSentAt: network.now,
         }
-        // O mesmo `operationId` de novo é um reenvio: o kernel deduplica nos 256 recentes.
         record.message = message
-        record.status.attempts++
-        record.lastSentAt = network.now
         seat.actions.set(command.operationId, record)
-        network.sendCommand(message)
+        // Only one logical request may wait in the transport/backlog. Simulated
+        // wire duplicates still reach the kernel, which keeps its own finite dedupe.
+        if (!commandQueued(message)) {
+          record.status.attempts++
+          record.lastSentAt = network.now
+          network.sendCommand(message)
+        }
         return command.operationId
       },
-      leave: () => controller.leave(slot),
+      leave: () => leaveSlot(slot, { generation: gen, seat: binding }),
     }
   }
 
@@ -753,16 +799,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       })
     },
     leave(value) {
-      const slot = slotOf(value)
-      alive()
-      return serialized(async () => {
-        alive()
-        if (pendingJoins.delete(slot)) return
-        if (!roster.has(slot))
-          throw new LocalRoomError('NOT_JOINED', 'Este jogador não está na sala.')
-        if (status === 'lobby' || status === 'failed') roster.delete(slot)
-        else pendingLeaves.add(slot)
-      })
+      return leaveSlot(slotOf(value))
     },
     start() {
       alive()
@@ -842,6 +879,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
         if (status !== 'running') throw new LocalRoomError('WRONG_STATUS', 'A partida não começou.')
         try {
           for (let index = 0; index < ticks; index++) {
+            if (controller.status === 'paused') break
             await tickOnce(gen)
             if (gen !== generation) return
           }

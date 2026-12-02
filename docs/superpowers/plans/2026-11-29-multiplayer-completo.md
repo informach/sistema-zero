@@ -119,6 +119,8 @@ Entrega recebida da MP-30: sete commits de `55a06f69d` a `34b8d24f7`, em confer�
 
 Atualização de 02/12: as entregas locais da MP-31 e da superfície Python foram incorporadas à frente principal e passaram pela [revisão conjunta](../../qa/multiplayer/integracao-editor-20261202.md), com cinco defeitos corrigidos, tipos completos, geração oficial e suíte completa do Estúdio aprovada. A paleta tem cinco subcategorias e foi conferida nos três motores de navegador. MP-30 e MP-31 continuam parciais pelas dependências reais de runtime, publicação e jornada. O [núcleo local e painel isolado da MP-32](../../qa/multiplayer/MP-32-tarefa-simulador-20261202.md) ficam reservados à sessão externa a partir de `6a52e4447`; esta frente mantém a integração, os direitos e o financeiro. Não criar ponte ou autorização provisória para antecipar o aceite das dependências.
 
+Recebimento da MP-32 em 02/12: os sete commits externos foram incorporados à frente principal. A [revisão da integração](../../qa/multiplayer/MP-32-integracao-20261202.md) corrigiu participação antiga, filas/reenvios, pausa, descarte, supervisão, toque e acessibilidade. O kernel ganhou qualificação comum e preparo para os três motores de navegador no CI. A suíte completa passou com 13.159 testes; os três navegadores passaram com 26 testes e uma exceção de toque no Firefox. A checagem global final de tipos passou. MP-32 continua aberta por MP-18/21/22 e pelos adaptadores reais; nenhum deploy foi feito. O total integralmente aceito permanece em 10 de 64.
+
 ## 6. Marcos de integração da versão completa
 
 | Marco | Prova para encerrar | Ainda não é conclusão do produto |

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -19,27 +20,16 @@ const repository = fileURLToPath(new URL('../../../', import.meta.url))
 let root: string, server: PreviewServer, url: string, kernel: Buffer
 
 async function qualifiedKernel(): Promise<Buffer> {
-  const cache = resolve(repository, '.cache/multiplayer-sim')
-  let bytes: Buffer, report: { sha256?: string; reproducible?: boolean; rust?: string }
-  try {
-    bytes = await readFile(resolve(cache, 'multiplayer_sim.wasm'))
-    report = JSON.parse(await readFile(resolve(cache, 'build-report.json'), 'utf8'))
-  } catch {
-    throw new Error(
-      'Kernel do Multiplayer ausente. Construa com `bun run --cwd packages/multiplayer-sim verify:reproducibility`.',
-    )
-  }
+  const verified = JSON.parse(
+    execFileSync(
+      'bun',
+      ['--no-env-file', resolve(repository, 'scripts/multiplayer/qualified-kernel.ts')],
+      { cwd: repository, encoding: 'utf8', windowsHide: true },
+    ),
+  ) as { hash: string }
+  const bytes = await readFile(resolve(repository, '.cache/multiplayer-sim/multiplayer_sim.wasm'))
   const hash = createHash('sha256').update(bytes).digest('hex')
-  const lock = JSON.parse(
-    await readFile(resolve(repository, 'packages/multiplayer/compatibility.lock.json'), 'utf8'),
-  ) as { wasmHash?: string }
-  if (
-    report.sha256 !== hash ||
-    report.reproducible !== true ||
-    !report.rust?.startsWith('rustc 1.100.1 ') ||
-    lock.wasmHash !== hash
-  )
-    throw new Error('O kernel em .cache não é o qualificado em compatibility.lock.json.')
+  if (hash !== verified.hash) throw new Error('O kernel mudou depois da qualificação.')
   return bytes
 }
 
@@ -128,6 +118,14 @@ interface Proof {
 
 const proof = async (page: Page): Promise<Proof> =>
   JSON.parse((await page.getByLabel('Dados da prova').textContent()) ?? '{}')
+
+test.afterEach(async ({ page }, info) => {
+  if (info.status !== info.expectedStatus)
+    await info.attach('estado-da-sala', {
+      body: JSON.stringify(await proof(page)),
+      contentType: 'application/json',
+    })
+})
 
 async function open(page: Page) {
   await page.route('**/kernel.wasm', (route) =>
@@ -255,22 +253,36 @@ test('entrar na janela de ponto seguro: o novo jogador ganha visão e a sala seg
 })
 
 test.describe('toque', () => {
+  test.skip(
+    ({ browserName }) => browserName === 'firefox',
+    'O Firefox do Playwright não oferece contexto de toque.',
+  )
   test.use({ hasTouch: true })
-  test('tocar escolhe o jogador, o direcional move e o botão pede a ação', async ({ page }) => {
+  test('tocar escolhe o jogador, o direcional move e o botão pede a ação', async ({
+    page,
+    browserName,
+  }) => {
     await open(page)
     await start(page)
     await page.locator('[data-sz-mp-focus="2"]').tap()
     await expect(page.locator('[data-sz-mp-focus="2"]')).toHaveAttribute('aria-pressed', 'true')
     // Segurar o direcional com um toque de verdade (eventos de toque do Chromium, não sintéticos).
     const pad = page.locator('[data-sz-mp-pad="right"]')
+    await pad.scrollIntoViewIfNeeded()
     const box = (await pad.boundingBox())!
-    const touch = await page.context().newCDPSession(page)
-    const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
-    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] })
-    await expect(pad).toHaveAttribute('aria-pressed', 'true')
-    await expect.poll(() => lastInput(page, 2), { timeout: 10_000 }).not.toBeNull()
-    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-    await touch.detach()
+    if (browserName === 'chromium') {
+      const touch = await page.context().newCDPSession(page)
+      const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] })
+      await expect(pad).toHaveAttribute('aria-pressed', 'true')
+      await expect.poll(() => lastInput(page, 2), { timeout: 10_000 }).not.toBeNull()
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+      await touch.detach()
+    } else {
+      // Native WebKit touchscreen input, without a Chromium-only CDP channel.
+      await pad.tap()
+      await expect.poll(() => lastInput(page, 2), { timeout: 10_000 }).not.toBeNull()
+    }
     await expect(pad).toHaveAttribute('aria-pressed', 'false')
     await page.getByRole('button', { name: 'Fazer "fire"' }).tap()
     await expect
@@ -315,6 +327,9 @@ test('cartas ocultas: cada janela mostra só a carta da própria vaga', async ({
 test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas', async ({ page }) => {
   await open(page)
   await start(page)
+  // Audit a stable screen: Axe itself can block the page while the Worker keeps running.
+  await page.getByRole('button', { name: 'Pausar', exact: true }).click()
+  await expect(page.locator('[data-sz-mp-status="paused"]')).toBeVisible()
   for (const theme of ['escuro', 'claro']) {
     const results = await new AxeBuilder({ page }).include('[data-sz-mp-simulator]').analyze()
     const blocking = results.violations.filter(
@@ -329,20 +344,49 @@ test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas',
   }
 })
 
+test('a mensagem de falha mantém contraste nos dois temas', async ({ page }) => {
+  await open(page)
+  await start(page)
+  // Deliver a Worker failure to the real supervisor. This exercises the actual
+  // failure UI and termination path without substituting the room or its kernel.
+  await page.evaluate(() => {
+    Worker.prototype.postMessage = new Proxy(Worker.prototype.postMessage, {
+      apply(post, worker: Worker, args) {
+        if ((args[0] as { method?: string })?.method === 'step') {
+          worker.dispatchEvent(new ErrorEvent('error', { cancelable: true, message: 'QA: Worker' }))
+          return
+        }
+        return Reflect.apply(post, worker, args)
+      },
+    })
+  })
+  await expect(page.locator('[data-sz-mp-status="failed"]')).toBeVisible()
+  for (const theme of ['escuro', 'claro']) {
+    const results = await new AxeBuilder({ page }).include('[data-sz-mp-simulator]').analyze()
+    expect(
+      results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+      theme,
+    ).toEqual([])
+    if (theme === 'escuro') await page.getByRole('button', { name: 'Tema claro' }).click()
+  }
+})
+
 test('100 ciclos de recomeçar e 10 de encerrar: Workers, filas e memória voltam ao normal', async ({
   page,
+  browserName,
 }, testInfo) => {
   test.setTimeout(900_000)
   await open(page)
   await start(page)
   const measure = async (label: string) => {
-    const client = await page.context().newCDPSession(page)
-    await client.send('Performance.enable')
-    await client.send('HeapProfiler.collectGarbage')
-    const metrics = (await client.send('Performance.getMetrics').catch(() => null)) as {
-      metrics: { name: string; value: number }[]
-    } | null
-    await client.detach()
+    let metrics: { metrics: { name: string; value: number }[] } | null = null
+    if (browserName === 'chromium') {
+      const client = await page.context().newCDPSession(page)
+      await client.send('Performance.enable')
+      await client.send('HeapProfiler.collectGarbage')
+      metrics = await client.send('Performance.getMetrics').catch(() => null)
+      await client.detach()
+    }
     return {
       label,
       workers: page.workers().length,
@@ -389,7 +433,8 @@ test('100 ciclos de recomeçar e 10 de encerrar: Workers, filas e memória volta
   for (const sample of samples) expect(sample.workers).toBeLessThanOrEqual(1)
   const first = samples[0]!
   const last = samples.at(-1)!
-  // Memória da página e dos Workers: não cresce com os ciclos (folga de duas salas vivas).
+  // Optional page-memory readings do not measure the Worker's WASM allocations.
+  // Worker termination and the real Bun lifecycle tests cover those resources.
   if (first.memoryBytes !== null && last.memoryBytes !== null)
     expect(last.memoryBytes - first.memoryBytes).toBeLessThan(2 * 5 * 32 * 1024 * 1024)
   if (first.pageHeapBytes !== null && last.pageHeapBytes !== null)

@@ -140,8 +140,8 @@ export function PlayerWindow({
       data-focused={focused ? 'true' : undefined}
     >
       <TestMap view={view} controls={controls} t={t} />
+      <span className="text-sm text-sz-fg-soft">{t('tick', { n: view.tick })}</span>
       <div role="status" aria-live="polite" className="flex flex-col gap-0.5 text-sm">
-        <span className="text-sz-fg-soft">{t('tick', { n: view.tick })}</span>
         {view.needsResync ? <span>{t('syncing')}</span> : null}
         {status ? <span className="font-bold">{status}</span> : null}
         {state?.teams[0] ? <span>{t('score', { n: state.teams[0].score })}</span> : null}

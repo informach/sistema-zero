@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url'
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url))
 const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/
-const sensitivePath = /^src\/(?:blockly\/|python\/blocks\/|components\/blocks\/)/
+const sensitivePath =
+  /^src\/(?:blockly\/|python\/blocks\/|components\/blocks\/|official-extensions\/multiplayer\/simulator\/)/
 
 function discover(directory, prefix = 'src') {
   return readdirSync(directory, { withFileTypes: true })
@@ -23,6 +24,8 @@ if (files.length === 0) throw new Error('No Studio tests were discovered')
 // Bun 1.3 runs the suite in one shared global. Blockly's event group and undo
 // queue belong to that global, so tests in other files can change their state.
 // Run those files in fresh processes while keeping the rest in directory groups.
+// The simulator also measures process RSS and owns real Workers/WASM instances.
+// Its resource assertions must not include retained heaps from unrelated suites.
 const groups = new Map()
 for (const file of files) {
   const parts = file.split('/')

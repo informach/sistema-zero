@@ -69,6 +69,7 @@ export default defineConfig({
         /student-tests\.spec\.ts/,
         /student-tests-hostile\.spec\.ts/,
         /pro-light-runtime\.spec\.ts/,
+        /multiplayer-simulator\.spec\.ts/,
       ],
       use: {
         ...devices['Desktop Firefox'],
@@ -97,6 +98,7 @@ export default defineConfig({
         /student-tests\.spec\.ts/,
         /student-tests-hostile\.spec\.ts/,
         /pro-light-runtime\.spec\.ts/,
+        /multiplayer-simulator\.spec\.ts/,
       ],
       use: { ...devices['Desktop Safari'] },
     },

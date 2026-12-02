@@ -9,10 +9,12 @@ export default defineConfig({
   outputDir: '../.cache/multiplayer-simulator-browser',
   reporter: 'list',
   use: {
-    ...devices['Desktop Chrome'],
-    // Chromium completo (headless novo): mede a memória da página e dos Workers.
-    channel: 'chromium',
     viewport: { width: 1280, height: 900 },
     trace: 'retain-on-failure',
   },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chromium' } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
 })

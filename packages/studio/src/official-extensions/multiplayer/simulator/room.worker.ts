@@ -1,4 +1,3 @@
-/// <reference lib="webworker" />
 import { createLocalRoom } from './controller'
 import type { RoomRequest, RoomResponse, RoomSnapshot } from './roomProtocol'
 import { type LocalRoomController, LocalRoomError, PLAYER_SLOTS, type PlayerSlot } from './types'

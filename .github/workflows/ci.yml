@@ -36,6 +36,42 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/staging' }}
 
 jobs:
+  multiplayer-kernel:
+    name: multiplayer-kernel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Instalar dependências do kernel
+        run: bun install --frozen-lockfile --ignore-scripts
+      - uses: actions/cache@v4
+        id: kernel-cache
+        with:
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          key: multiplayer-kernel-v1-${{ runner.os }}-${{ hashFiles('packages/multiplayer-sim/native/src/**', 'packages/multiplayer-sim/native/Cargo.toml', 'packages/multiplayer-sim/native/Cargo.lock', 'packages/multiplayer-sim/rust-toolchain.toml', 'packages/multiplayer-sim/Dockerfile.toolchain', 'packages/multiplayer-sim/scripts/build.ts', 'packages/multiplayer-sim/scripts/build-container.ts', 'packages/multiplayer/compatibility.lock.json') }}
+      - name: Construir o kernel duas vezes a partir da fonte
+        if: steps.kernel-cache.outputs.cache-hit != 'true'
+        run: bun --no-env-file run --cwd packages/multiplayer-sim verify:reproducibility
+      - name: Conferir fonte, build, lock e ABI antes de distribuir aos testes
+        run: |
+          bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+          bun --no-env-file test scripts/ci/multiplayer-kernel.test.ts scripts/multiplayer/qualified-kernel.test.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
   ci:
     name: ci
     # LG06 (46203330050): a qualificação completa passou em 89min55s, com 37min no
@@ -809,6 +845,8 @@ jobs:
 
   studio-e2e-chromium:
     name: studio-e2e-chromium-${{ matrix.shard }}
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -844,6 +882,13 @@ jobs:
 
       - name: Instalar o compilador confiável para os jogos Pro
         run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para o simulador
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
 
       - name: Cenários do Pinta e pacote Phaser em desktop e toque
         if: matrix.shard == 1
@@ -900,6 +945,8 @@ jobs:
 
   studio-e2e-firefox:
     name: studio-e2e-firefox
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -914,6 +961,13 @@ jobs:
 
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para o simulador
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
 
       - name: Instalar Firefox do Playwright
         working-directory: packages/studio
@@ -936,6 +990,8 @@ jobs:
   # specs dessa gravação (`testMatch` do projeto `webkit` no playwright.config.ts).
   studio-e2e-webkit:
     name: studio-e2e-webkit
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
     runs-on: macos-latest
     timeout-minutes: 20
     steps:
@@ -947,6 +1003,13 @@ jobs:
 
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para o simulador
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
 
       - name: Instalar WebKit do Playwright
         working-directory: packages/studio
@@ -1034,7 +1097,7 @@ jobs:
 
   deploy-staging:
     name: deploy-staging
-    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-webkit, members-image, molda-cenarios-e2e]
+    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04

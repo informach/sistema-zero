@@ -160,6 +160,23 @@ describe('rede simulada da sala local', () => {
     expect(lossy.sendSnapshot(1, snapshot(2))).toBe(true)
   })
 
+  test('o limite de bytes também conta as duplicatas de estado', () => {
+    for (let seed = 1; seed <= 32; seed++) {
+      const network = createVirtualNetwork({
+        seed,
+        profile: profile({ latencyMs: 200, loss: 0.5, duplicate: 0.5 }),
+      })
+      let accepted = 0
+      while (network.sendSnapshot(1, snapshot(1, 60 * 1024))) {
+        expect(network.downlink(1).sendQueueBytes, `seed ${seed}`).toBeLessThanOrEqual(
+          limits.maxConnectionSendQueueBytes,
+        )
+        if (++accepted > 1000) throw new Error('a fila nunca atingiu o limite')
+      }
+      expect(network.downlink(1)).toEqual({ messages: 0, bytes: 0, sendQueueBytes: 0 })
+    }
+  })
+
   test('perfis fora dos limites são recusados; cada vaga pode ter o seu', () => {
     const network = createVirtualNetwork({ seed: 1, profile: NETWORK_PRESETS.ideal })
     for (const bad of [

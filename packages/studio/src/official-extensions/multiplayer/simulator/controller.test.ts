@@ -351,7 +351,9 @@ describe('sala local: achados da revisão', () => {
       expect(room.journal().every((frame) => frame.commands.length <= FRAME_COMMAND_LIMIT)).toBe(
         true,
       )
-      expect(room.journal().flatMap((frame) => frame.commands)).toHaveLength(33)
+      // Repeated submission of the same logical request no longer allocates
+      // unbounded copies. Wire duplication is exercised with distinct actions below.
+      expect(room.journal().flatMap((frame) => frame.commands)).toHaveLength(1)
     } finally {
       await room.dispose()
     }
@@ -364,6 +366,9 @@ describe('sala local: achados da revisão', () => {
       await settle(busy)
       expect(busy.status).toBe('running')
       expect(busy.stats().network.duplicated).toBeGreaterThan(0)
+      expect(busy.journal().flatMap((frame) => frame.commands).length).toBeGreaterThan(
+        FRAME_COMMAND_LIMIT,
+      )
       expect(busy.journal().every((frame) => frame.commands.length <= FRAME_COMMAND_LIMIT)).toBe(
         true,
       )

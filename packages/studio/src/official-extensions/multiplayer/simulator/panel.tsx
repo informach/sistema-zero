@@ -113,6 +113,10 @@ function SimulatorRoom({
       })
       .catch((error) => {
         console.error('[multiplayer-simulator] a sala de teste não abriu', error)
+        unsubscribe()
+        void opened?.dispose().catch((closeError) => {
+          console.error('[multiplayer-simulator] a sala não terminou de encerrar', closeError)
+        })
         if (alive) setPhase('closed')
       })
     return () => {
@@ -237,7 +241,11 @@ function SimulatorRoom({
       const direction = KEY_DIRECTION[event.key]
       if (direction) held.current.delete(direction)
     }
-    const release = () => held.current.clear()
+    const release = () => {
+      held.current.clear()
+      pulse.current.clear()
+      setPressed(new Set())
+    }
     window.addEventListener('keyup', keyUp)
     window.addEventListener('blur', release)
     return () => {
@@ -287,6 +295,8 @@ function SimulatorRoom({
       aria-pressed={pressed.has(direction)}
       disabled={status !== 'running'}
       onPointerDown={(event) => {
+        // A native tap may end before the next simulation tick. Keep one pulse.
+        pulse.current.add(direction)
         press(direction, true)
         try {
           // Segurar o dedo e arrastar para fora do botão continua valendo até soltar.
@@ -296,7 +306,10 @@ function SimulatorRoom({
         }
       }}
       onPointerUp={() => press(direction, false)}
-      onPointerCancel={() => press(direction, false)}
+      onPointerCancel={() => {
+        pulse.current.delete(direction)
+        press(direction, false)
+      }}
       onLostPointerCapture={() => press(direction, false)}
       onClick={(event) => {
         if (event.detail === 0) tap(direction)
@@ -320,7 +333,11 @@ function SimulatorRoom({
           <h2 id="sz-mp-sim-title" className="sz-ui-display m-0 text-xl">
             {t('title')}
           </h2>
-          <span className={`sz-pro-pill sz-pro-pill--${pill}`} data-sz-mp-status={status}>
+          <span
+            className={`sz-pro-pill sz-pro-pill--${pill}`}
+            data-sz-mp-status={status}
+            style={{ color: 'var(--color-sz-fg)' }}
+          >
             {statusText}
           </span>
         </div>

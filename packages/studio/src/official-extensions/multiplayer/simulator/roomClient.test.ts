@@ -1,4 +1,5 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, spyOn, test } from 'bun:test'
+import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import { roomConfig, SCENARIOS } from './__tests__/scenarios'
 import { createRoomClock, MAX_CATCH_UP_TICKS } from './clock'
 import { openLocalRoom } from './roomClient'
@@ -75,7 +76,7 @@ describe('sala local no Worker', () => {
     const error = await client.step(1).catch((reason) => reason)
     expect(error).toBeInstanceOf(LocalRoomError)
     expect((error as LocalRoomError).code).toBe('FAILED')
-    // Prazo de um tick (100 ms) mais a folga de 100 ms.
+    // Prazo externo do contrato, sem multiplicar pelo tamanho de um lote.
     expect(performance.now() - started).toBeLessThan(1_000)
     expect(worker!.terminated).toBe(true)
     expect(client.closed).toBe(true)
@@ -100,6 +101,99 @@ test('uma sala que não abre não deixa o Worker vivo', async () => {
   }).catch((reason) => reason)
   expect(error).toBeInstanceOf(LocalRoomError)
   expect(worker!.terminated).toBe(true)
+})
+
+test('uma assinatura com erro não prende pedidos nem impede as demais assinaturas', async () => {
+  const worker = fakeWorker((request) =>
+    request.method === 'join' ? null : { id: request.id, ok: true, snapshot: null },
+  )
+  const client = await openLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules), {
+    createWorker: () => worker as unknown as Worker,
+  })
+  const log = spyOn(console, 'error').mockImplementation(() => {})
+  let delivered = 0
+  const unsubscribe = client.subscribe(() => {
+    throw new Error('assinatura defeituosa')
+  })
+  client.subscribe(() => delivered++)
+  try {
+    const pending = client.join(1)
+    expect(() =>
+      worker.onmessage?.({
+        data: { id: 2, ok: true, snapshot: null },
+      } as MessageEvent<RoomResponse>),
+    ).not.toThrow()
+    await pending
+    expect(delivered).toBe(1)
+    expect(log).toHaveBeenCalledTimes(1)
+  } finally {
+    unsubscribe()
+    await client.dispose()
+    log.mockRestore()
+  }
+})
+
+test.each([1, 5, 30])('um lote de %s ticks não amplia o prazo do tick bloqueado', async (ticks) => {
+  let worker: ReturnType<typeof fakeWorker> | undefined
+  const client = await openLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules), {
+    createWorker: () => {
+      worker = fakeWorker((request) =>
+        request.method === 'step' ? null : { id: request.id, ok: true, snapshot: null },
+      )
+      return worker as unknown as Worker
+    },
+  })
+  const pending = client.step(ticks).catch((error: unknown) => error)
+  try {
+    await new Promise((done) => setTimeout(done, limits.kernelDeadlineMs + 25))
+    expect(client.closed).toBe(true)
+    expect(worker!.terminated).toBe(true)
+    expect(await pending).toBeInstanceOf(LocalRoomError)
+  } finally {
+    await client.dispose()
+  }
+})
+
+test('um reset cancela os ticks ainda não enviados do lote anterior', async () => {
+  const requests: RoomRequest[] = []
+  const client = await openLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules), {
+    createWorker: () =>
+      fakeWorker((request) => {
+        requests.push(request)
+        return { id: request.id, ok: true, snapshot: null }
+      }) as unknown as Worker,
+  })
+  try {
+    const pending = client.step(5)
+    await Promise.resolve()
+    await client.reset()
+    await pending
+    expect(
+      requests.filter((request) => request.method === 'step').map((request) => request.ticks),
+    ).toEqual([1])
+  } finally {
+    await client.dispose()
+  }
+})
+
+test.each([
+  0,
+  -1,
+  31,
+  1.5,
+  Number.NaN,
+  Number.POSITIVE_INFINITY,
+])('recusa lote inválido %s sem encerrar o Worker', async (ticks) => {
+  const client = await openLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules), {
+    createWorker: () =>
+      fakeWorker((request) => ({ id: request.id, ok: true, snapshot: null })) as unknown as Worker,
+  })
+  try {
+    await expect(client.step(ticks)).rejects.toMatchObject({ code: 'INVALID_INPUT' })
+    expect(client.closed).toBe(false)
+  } finally {
+    await client.dispose()
+  }
 })
 
 describe('relógio da sala local', () => {

@@ -11,7 +11,7 @@ import {
  * O lado da página da sala local. A sala roda num Worker (`room.worker.ts`); a página manda
  * pedidos e recebe só as estatísticas e as visões das vagas (`RoomSnapshot`).
  *
- * Supervisão (contrato: `kernelDeadlineMs`): cada passo tem prazo de 100 ms por tick. Passou do
+ * Supervisão (contrato: `kernelDeadlineMs`): cada tick tem prazo externo de 100 ms. Passou do
  * prazo, o Worker é encerrado inteiro (com as cinco instâncias do kernel) e a sala fica em
  * `failed`, em vez de travar a página. `dispose()` também encerra o Worker.
  */
@@ -56,6 +56,8 @@ export async function openLocalRoom(
   let nextId = 1
   let closed = false
   let snapshot: RoomSnapshot | null = null
+  let stepEpoch = Symbol()
+  let stepChain: Promise<void> = Promise.resolve()
   const listeners = new Set<(snapshot: RoomSnapshot | null) => void>()
   const waiting = new Map<
     number,
@@ -67,7 +69,13 @@ export async function openLocalRoom(
   >()
 
   function publish() {
-    for (const listener of [...listeners]) listener(snapshot)
+    for (const listener of [...listeners]) {
+      try {
+        listener(snapshot)
+      } catch (error) {
+        console.error('[multiplayer-simulator] uma assinatura da sala parou', error)
+      }
+    }
   }
 
   /** Encerra o Worker inteiro: as instâncias do kernel e o que estiver na fila somem juntos. */
@@ -145,17 +153,38 @@ export async function openLocalRoom(
     join: (slot) => control({ method: 'join', slot }),
     leave: (slot) => control({ method: 'leave', slot }),
     start: () => request({ method: 'start' }, ROOM_SETUP_DEADLINE_MS).then(() => undefined),
-    step: (ticks = 1) =>
-      request(
-        { method: 'step', ticks },
-        // Prazo do contrato por tick do kernel; a mensagem e a cópia das visões cabem na folga.
-        ticks * limits.kernelDeadlineMs + limits.kernelDeadlineMs,
-      ).then(() => undefined),
-    pause: () => control({ method: 'pause' }),
+    step(ticks = 1) {
+      if (closed)
+        return Promise.reject(new LocalRoomError('DISPOSED', 'A sala de teste foi encerrada.'))
+      if (!Number.isInteger(ticks) || ticks < 1 || ticks > limits.authoritativeHz)
+        return Promise.reject(
+          new LocalRoomError('INVALID_INPUT', 'Avance de 1 a 30 ticks por vez.'),
+        )
+      const epoch = stepEpoch
+      const run = stepChain.then(async () => {
+        for (let index = 0; index < ticks; index++) {
+          if (closed) throw new LocalRoomError('DISPOSED', 'A sala de teste foi encerrada.')
+          if (epoch !== stepEpoch) return
+          // A batch never enlarges the watchdog: acknowledge one tick before
+          // sending the next, with the same absolute per-call budget.
+          await request({ method: 'step', ticks: 1 }, limits.kernelDeadlineMs)
+        }
+      })
+      stepChain = run.catch(() => undefined)
+      return run
+    },
+    pause() {
+      stepEpoch = Symbol()
+      return control({ method: 'pause' })
+    },
     resume: () => control({ method: 'resume' }),
-    reset: () => request({ method: 'reset' }, ROOM_SETUP_DEADLINE_MS).then(() => undefined),
+    reset() {
+      stepEpoch = Symbol()
+      return request({ method: 'reset' }, ROOM_SETUP_DEADLINE_MS).then(() => undefined)
+    },
     async dispose() {
       if (closed) return
+      stepEpoch = Symbol()
       try {
         await control({ method: 'dispose' })
       } catch {

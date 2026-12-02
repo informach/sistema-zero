@@ -45,6 +45,20 @@ export function createRoomClock(options: RoomClockOptions): RoomClock {
   /** Cada `start()` abre uma volta nova: um passo de uma volta anterior não reagenda nada. */
   let lap = 0
 
+  async function runStep(ticks: number, current: number) {
+    try {
+      await options.step(ticks)
+    } catch (error) {
+      if (current !== lap) return
+      running = false
+      cancel(handle)
+      options.onError?.(error)
+    } finally {
+      // The actual pending step owns this fence across stop/start cycles.
+      busy = false
+    }
+  }
+
   function frame(current: number) {
     if (!running || current !== lap) return
     handle = schedule(() => frame(current))
@@ -60,17 +74,7 @@ export function createRoomClock(options: RoomClockOptions): RoomClock {
       carry = 0
     }
     busy = true
-    options
-      .step(ticks)
-      .catch((error) => {
-        if (current !== lap) return
-        running = false
-        cancel(handle)
-        options.onError?.(error)
-      })
-      .finally(() => {
-        if (current === lap) busy = false
-      })
+    void runStep(ticks, current)
   }
 
   return {
@@ -80,7 +84,6 @@ export function createRoomClock(options: RoomClockOptions): RoomClock {
     start() {
       if (running) return
       running = true
-      busy = false
       lap++
       last = now()
       carry = 0

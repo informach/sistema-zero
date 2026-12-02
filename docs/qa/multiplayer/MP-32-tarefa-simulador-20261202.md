@@ -30,3 +30,7 @@ Não alterar Core, compilador, persistência, catálogo/codec Python, ponte do t
 - Rodar testes direcionados por arquivo, tipos do código afetado e Biome. Se executar Python, usar CPython 3.14.2. Suíte completa do Estúdio e tipos globais serão repetidos na integração.
 - Fazer revisão final, corrigir achados e entregar commits locais pequenos, lista de arquivos, comandos/resultados, evidências do navegador e pendências. Não fazer push, merge, deploy ou acessar banco remoto.
 - Criar `docs/qa/multiplayer/MP-32.md`; atualizar somente a seção MP-32 do subplano 04, identificando o escopo local entregue. Não editar matriz 09 ou plano principal. Não marcar a MP-32 inteira concluída: a integração real com MP-21/22 e os aceites correspondentes continuam obrigatórios.
+
+## Recebimento
+
+Os sete commits foram incorporados à frente principal em 02/12/2026. A [revisão e a conferência conjunta](MP-32-integracao-20261202.md) ficam sob responsabilidade desta frente. A reserva externa deste escopo foi atendida; a MP-32 continua parcial pelas dependências descritas acima. A worktree externa não foi modificada nem apagada.

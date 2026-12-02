@@ -36,7 +36,7 @@ async function loadKernel() {
 
 declare global {
   interface Window {
-    /** Memória da página e dos Workers (precisa de isolamento entre origens). */
+    /** Memória exposta pelo navegador; não comprova a memória WASM do Worker. */
     szMeasureMemory?: () => Promise<number | null>
   }
 }

@@ -1,12 +1,18 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { SCENARIOS } from './__tests__/scenarios'
+import { PlayerWindow } from './PlayerWindow'
 import { MultiplayerSimulatorPanel } from './panel'
 import { simulatorCopy, simulatorCopyKeys } from './panelCopy'
 import type { LocalRoomClient } from './roomClient'
 import type { RoomSnapshot } from './roomProtocol'
 import { movementValues, simulatorControls } from './rulesControls'
-import type { LocalRoomConfig, LocalRoomStats, PlayerSlot } from './types'
+import {
+  type LocalRoomConfig,
+  type LocalRoomStats,
+  NETWORK_PRESETS,
+  type PlayerSlot,
+} from './types'
 
 afterEach(cleanup)
 
@@ -85,6 +91,43 @@ function fakeClient() {
 }
 
 const config = { rules: SCENARIOS.cooperation2d.rules } as unknown as LocalRoomConfig
+
+test('falha ao preparar as vagas fecha o cliente já aberto', async () => {
+  const { client, calls } = fakeClient()
+  client.join = async () => {
+    throw new Error('a vaga não pôde ser preparada')
+  }
+  render(<MultiplayerSimulatorPanel config={config} openRoom={async () => client} />)
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Abrir de novo' })).toBeTruthy())
+  await waitFor(() => expect(calls).toContain('dispose'))
+})
+
+test('o contador de 30 Hz fica fora das regiões de anúncio do leitor de tela', () => {
+  render(
+    <PlayerWindow
+      slot={1}
+      focused={true}
+      controls={simulatorControls(SCENARIOS.cooperation2d.rules)}
+      t={simulatorCopy('pt-BR')}
+      view={{
+        slot: 1,
+        seatEpoch: 1,
+        tick: 42,
+        connected: true,
+        needsResync: false,
+        confirmed: null,
+        render: null,
+        effects: [],
+        outcomes: [],
+        actions: [],
+        network: NETWORK_PRESETS.ideal,
+      }}
+    />,
+  )
+  const hasLiveAncestor =
+    screen.getByText('Passo 42').closest('[role="status"], [aria-live]') !== null
+  expect(hasLiveAncestor).toBe(false)
+})
 
 describe('painel de teste do Multiplayer', () => {
   test('mostra que é teste local, os quatro jogadores e troca o controlado por 1 a 4', async () => {

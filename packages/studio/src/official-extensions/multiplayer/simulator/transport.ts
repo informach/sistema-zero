@@ -121,6 +121,7 @@ export interface VirtualNetwork {
   clear(): void
   queuedInputs(slot: PlayerSlot): number
   queuedCommands(): number
+  hasCommand(slot: PlayerSlot, seatEpoch: number, operationId: string): boolean
   /** Estados a caminho de um jogador; `sendQueueBytes` é só o que ainda espera para sair. */
   downlink(slot: PlayerSlot): { messages: number; bytes: number; sendQueueBytes: number }
   readonly counters: Readonly<NetworkCounters>
@@ -141,6 +142,16 @@ export function createVirtualNetwork(options: {
   const ordered = new Map<string, number>()
   const counters: NetworkCounters = { sent: 0, delivered: 0, lost: 0, duplicated: 0, reordered: 0 }
   const encoder = new TextEncoder()
+
+  const sendQueueBytes = (queue: readonly Packet<unknown>[]) =>
+    queue.reduce((total, packet) => total + (packet.departAt > now ? packet.bytes : 0), 0)
+
+  function rejectDownlink(slot: PlayerSlot, queue: Packet<ConfirmedSnapshot>[], rejected: number) {
+    counters.lost += queue.length + rejected
+    queue.length = 0
+    ordered.delete(`down:${slot}`)
+    return false
+  }
 
   const jitter = (profile: NetworkProfile) => next() * profile.jitterMs
   const roll = (chance: number) => chance > 0 && next() < chance
@@ -213,7 +224,7 @@ export function createVirtualNetwork(options: {
         message: { kind: 'input', slot, input },
         bytes,
       })
-      if (roll(profile.duplicate)) {
+      if (roll(profile.duplicate) && network.queuedInputs(slot) < limits.maxQueuedInputsPerPlayer) {
         counters.duplicated++
         up.push({
           due: due + jitter(profile) + TICK_MS,
@@ -233,18 +244,17 @@ export function createVirtualNetwork(options: {
       down.set(slot, queue)
       const bytes = encoder.encode(JSON.stringify(snapshot)).byteLength
       // Conta só a fila de envio (o que ainda não saiu), não o que já está a caminho.
-      const waiting = queue
-        .filter((packet) => packet.departAt > now)
-        .reduce((total, packet) => total + packet.bytes, 0)
+      const waiting = sendQueueBytes(queue)
       if (waiting + bytes > limits.maxConnectionSendQueueBytes) {
         // Como a sala real: a conexão que não acompanha cai e volta com um estado novo.
         // Nada é descartado em silêncio: o jogador fica em "precisa sincronizar".
-        counters.lost += queue.length + 1
-        queue.length = 0
-        ordered.delete(`down:${slot}`)
-        return false
+        return rejectDownlink(slot, queue, 1)
       }
       reliable(queue, `down:${slot}`, profiles.get(slot)!, snapshot, bytes)
+      // Reliable delivery may allocate an additional wire copy. Account for it
+      // before accepting this connection's queue, not just for the original.
+      if (sendQueueBytes(queue) > limits.maxConnectionSendQueueBytes)
+        return rejectDownlink(slot, queue, 0)
       return true
     },
     takeUplink() {
@@ -283,14 +293,21 @@ export function createVirtualNetwork(options: {
     queuedCommands() {
       return up.filter((packet) => packet.message.kind === 'command').length
     },
+    hasCommand(slot, seatEpoch, operationId) {
+      return up.some(
+        ({ message }) =>
+          message.kind === 'command' &&
+          message.slot === slot &&
+          message.seatEpoch === seatEpoch &&
+          message.command.operationId === operationId,
+      )
+    },
     downlink(slot) {
       const queue = down.get(slot) ?? []
       return {
         messages: queue.length,
         bytes: queue.reduce((total, packet) => total + packet.bytes, 0),
-        sendQueueBytes: queue
-          .filter((packet) => packet.departAt > now)
-          .reduce((total, packet) => total + packet.bytes, 0),
+        sendQueueBytes: sendQueueBytes(queue),
       }
     },
   }
