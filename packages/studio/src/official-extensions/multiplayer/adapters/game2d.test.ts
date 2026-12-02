@@ -124,7 +124,7 @@ describe('adaptador do Jogo 2D com o kernel real', () => {
 
       for (const each of seats) {
         // Uma réplica por entidade do kernel, sem duplicata.
-        expect(each.observed.liveSprites()).toHaveLength(entitiesOf(each.view).length)
+        expect(each.observed.liveReplicas()).toHaveLength(entitiesOf(each.view).length)
       }
 
       // Coleta da moeda 10 pelo jogador 1: o kernel decide e as duas telas escondem a moeda.
@@ -156,13 +156,13 @@ describe('adaptador do Jogo 2D com o kernel real', () => {
 
       // Restart do jogo na janela 1: réplicas novas (o HUD da ponte sai junto), cenário intacto.
       seats[0]!.window.api.restart()
-      expect(seats[0]!.observed.liveSprites()).toHaveLength(entitiesOf(seats[0]!.view).length)
+      expect(seats[0]!.observed.liveReplicas()).toHaveLength(entitiesOf(seats[0]!.view).length)
       expect(seats[0]!.window.global('cenario')).toBeTruthy()
 
       for (const each of seats) {
         each.adapter.detach()
         // O HUD de placar é da ponte; o adaptador tirou as réplicas e as assinaturas.
-        expect(each.observed.liveSprites().length).toBeLessThanOrEqual(1)
+        expect(each.observed.liveReplicas()).toHaveLength(0)
         expect(each.subscriptions()).toBe(0)
         each.host.dispose()
         expect(each.observed.liveSprites()).toHaveLength(0)

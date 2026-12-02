@@ -269,36 +269,50 @@ SZGame2D.gameLoop(function () {
 }, 'jogo');
 `
 
-/** Observa o que a ponte faz no runtime: sprites vivos que ela criou e os que destruiu. */
+/** Observa o que a ponte faz no runtime: sprites que ela criou, os vivos e os destruídos. */
 export interface RuntimeObservation {
   /** A API real embrulhada: é ela que a ponte recebe. */
   readonly api: GameTwoDRuntimeApi
+  /** Sprites comuns vivos criados pela ponte (as réplicas). */
+  liveReplicas(): GameTwoDSprite[]
+  /** Todos os sprites vivos criados pela ponte (réplicas e textos). */
   liveSprites(): GameTwoDSprite[]
-  created(): number
+  /** O último sprite comum criado. */
+  lastReplica(): GameTwoDSprite | null
+  /** A ponte destruiu este sprite? (Um sprite do jogo individual nunca pode aparecer aqui.) */
+  destroyed(sprite: unknown): boolean
 }
 
 export function observeRuntime(api: GameTwoDRuntimeApi): RuntimeObservation {
-  const live = new Set<GameTwoDSprite>()
-  let created = 0
-  const track = <T extends GameTwoDSprite>(sprite: T) => {
-    created++
-    live.add(sprite)
-    return sprite
-  }
+  const replicas = new Set<GameTwoDSprite>()
+  const texts = new Set<GameTwoDSprite>()
+  const destroyed = new WeakSet<object>()
+  let last: GameTwoDSprite | null = null
   const wrapped = Object.create(api) as GameTwoDRuntimeApi
   Object.assign(wrapped, {
-    createSprite: (options?: Parameters<GameTwoDRuntimeApi['createSprite']>[0]) =>
-      track(api.createSprite(options)),
-    createTextSprite: (text: unknown, x: number, y: number) =>
-      track(api.createTextSprite(text, x, y)),
+    createSprite: (options?: Parameters<GameTwoDRuntimeApi['createSprite']>[0]) => {
+      const sprite = api.createSprite(options)
+      replicas.add(sprite)
+      last = sprite
+      return sprite
+    },
+    createTextSprite: (text: unknown, x: number, y: number) => {
+      const sprite = api.createTextSprite(text, x, y)
+      texts.add(sprite)
+      return sprite
+    },
     destroySprite: (sprite: GameTwoDSprite) => {
-      live.delete(sprite)
+      replicas.delete(sprite)
+      texts.delete(sprite)
+      destroyed.add(sprite)
       api.destroySprite(sprite)
     },
   })
   return {
     api: wrapped,
-    liveSprites: () => [...live],
-    created: () => created,
+    liveReplicas: () => [...replicas],
+    liveSprites: () => [...replicas, ...texts],
+    lastReplica: () => last,
+    destroyed: (sprite) => typeof sprite === 'object' && sprite !== null && destroyed.has(sprite),
   }
 }
