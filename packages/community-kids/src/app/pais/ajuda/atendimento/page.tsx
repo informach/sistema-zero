@@ -1,3 +1,4 @@
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { CustomerHelpdeskPortal } from '@sistemazero/member-shell/components/customer-helpdesk-portal'
 import type { CustomerTicketPage } from '@sistemazero/member-shell/lib/customer-helpdesk'
 import { ArrowLeft } from 'lucide-react'
@@ -16,7 +17,7 @@ export const dynamic = 'force-dynamic'
  */
 export default async function AtendimentoPage() {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const response = await shell.gateway.gatewayFetchReadonly<CustomerTicketPage>(
     '/helpdesk/portal/tickets',
     { query: { limit: 50 } },

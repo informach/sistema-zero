@@ -1,3 +1,4 @@
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { notFound, redirect } from 'next/navigation'
 import { getMyCourse, listParentCatalog } from '@/server/members'
 import { loadParentSaleOffers } from '@/server/parent-course-offers'
@@ -13,7 +14,7 @@ export const dynamic = 'force-dynamic'
  */
 export default async function ParentCoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const { slug } = await params
   const courseRes = await getMyCourse(slug)
   if (courseRes.status === 200 && courseRes.body)

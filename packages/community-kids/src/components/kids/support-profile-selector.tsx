@@ -2,6 +2,7 @@
 
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
+import Link from 'next/link'
 import { useState } from 'react'
 import { studyRequest } from '@/lib/study-access-client'
 
@@ -33,12 +34,27 @@ export function SupportProfileSelector({
   return (
     <section className="w-full space-y-6">
       <ImpersonationBanner studentName={familyName} actorName={actorName} mode={mode} />
-      <h1 className="sz-display text-3xl">Escolha o perfil para conferir</h1>
+      <h1 className="sz-display text-3xl">O que você quer conferir?</h1>
       <p className="text-muted-foreground">
         Você está em uma sessão de suporte. Escolher um perfil não autoriza este aparelho para a
         família.
       </p>
-      {profiles.length === 0 ? <p>Esta família ainda não tem perfis cadastrados.</p> : null}
+      {mode === 'readonly' ? (
+        <Link
+          href="/pais"
+          className="kid-pop flex min-h-24 flex-col justify-center gap-2 rounded-2xl border-2 border-primary bg-primary/10 p-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        >
+          <strong className="sz-display text-xl">Área dos pais</strong>
+          <span>Conferir os cursos e o acesso da conta em modo de leitura.</span>
+        </Link>
+      ) : (
+        <p>Desative a edição na faixa de suporte para conferir a área dos pais.</p>
+      )}
+      {profiles.length === 0 ? (
+        <p>Esta família ainda não tem perfis de criança. A área dos pais continua disponível.</p>
+      ) : (
+        <h2 className="sz-display text-xl">Perfis das crianças</h2>
+      )}
       <ul className="kids-grade-centrada [--grade-vao:0.75rem] sm:[--grade-colunas:2]">
         {profiles.map((profile) => (
           <li key={profile.id}>

@@ -1,3 +1,4 @@
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { notFound, redirect } from 'next/navigation'
 import { LessonPlayer } from '@/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client'
 import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
@@ -21,7 +22,7 @@ export default async function ParentLessonPage({
   params: Promise<{ slug: string; lessonId: string }>
 }) {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const { slug, lessonId } = await params
   const [courseRes, lessonRes] = await Promise.all([getMyCourse(slug), getLesson(slug, lessonId)])
   if (courseRes.status === 403) redirect(parentCourseHref(slug))

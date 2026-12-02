@@ -1,3 +1,4 @@
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { redirect } from 'next/navigation'
 import { listTeacherThreadsReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
@@ -8,7 +9,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function AjudaPage() {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   // As dúvidas mandadas pelo "Preciso de ajuda" dos cursos para pais (14/11/2026): best-effort.
   const threads = await listTeacherThreadsReadonly().catch(() => null)
   const doubts =

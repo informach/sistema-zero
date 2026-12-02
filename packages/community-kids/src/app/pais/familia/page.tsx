@@ -1,3 +1,4 @@
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { redirect } from 'next/navigation'
 import { ProfilesNotIncluded, ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
 import { requestedStudyDestination } from '@/lib/entry-destination'
@@ -25,7 +26,7 @@ export default async function FamilyPage({
   searchParams: Promise<{ aluno?: string }>
 }) {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const params = await searchParams
   const [profilesRes, allowanceRes, parentCourses] = await Promise.all([
     listReadonly(),
