@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { getSession } from '@/server/session'
 import { ParentDoubtThread } from './parent-doubt-thread'
 
@@ -14,7 +15,7 @@ export default async function ParentDoubtPage({
   params: Promise<{ threadId: string }>
 }) {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const { threadId } = await params
   return <ParentDoubtThread parentName={session.firstName} threadId={threadId} />
 }

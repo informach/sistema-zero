@@ -1,6 +1,7 @@
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
 import { redirect } from 'next/navigation'
 import { ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
 import { childHref } from '../parent-routes'
@@ -20,7 +21,7 @@ export default async function AcompanhamentoPage({
   searchParams: Promise<{ crianca?: string }>
 }) {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const profilesRes = await readParentLearnerDirectory()
   if (profilesRes.kind === 'unauthorized') redirect('/login/responsavel')
   if (profilesRes.kind !== 'ok') return <ProfilesUnavailable />

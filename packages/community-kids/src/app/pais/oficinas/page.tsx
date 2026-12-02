@@ -1,12 +1,13 @@
 import { LiveCatalog } from '@sistemazero/member-shell/components/live/live-catalog'
 import { redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { getSession } from '@/server/session'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle } from '../_components/parent-ui'
 
 export default async function ParentWorkshopsPage() {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   return (
     <ParentShell active="oficinas" parentName={session.firstName}>
       {/* Sem invólucro próprio (redesenho de 14/11/2026): a mesma largura e o mesmo respiro das

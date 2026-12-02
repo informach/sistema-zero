@@ -3,6 +3,7 @@ import type { CustomerTicketPage } from '@sistemazero/member-shell/lib/customer-
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
 import { ParentShell } from '../../_components/parent-shell'
@@ -25,7 +26,7 @@ export default async function AtendimentoPage({
   // P1-14: atalho de canal próprio (cobrança, privacidade ou denúncia) vindo da Ajuda.
   const canal = (await searchParams).canal
   const initialPurpose = CHANNELS.find((item) => item === canal) ?? 'support'
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const response = await shell.gateway.gatewayFetchReadonly<CustomerTicketPage>(
     '/helpdesk/portal/tickets',
     { query: { limit: 50 } },

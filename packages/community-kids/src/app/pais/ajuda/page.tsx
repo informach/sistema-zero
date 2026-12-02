@@ -1,5 +1,6 @@
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
 import { redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { listTeacherThreadsReadonly } from '@/server/members'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
@@ -11,7 +12,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function AjudaPage() {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   // As dúvidas mandadas pelo "Preciso de ajuda" dos cursos para pais (14/11/2026): best-effort.
   const [threads, directory] = await Promise.all([
     listTeacherThreadsReadonly().catch(() => null),
