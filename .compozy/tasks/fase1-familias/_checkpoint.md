@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — visual do percurso aprovado por etapa; workflow precisa nova execução.**
+Navegador de guarda554 passou320/390/768/1280. Artifact15568299058/hash conferido
+e seis capturas inspecionadas, identidade/fontes/CSS preservados. Suíte interfaces
+46806963926 recusou depois fixture de criação ainda esperando /api/profiles no
+menu; atualizada para /api/parents/learners com página explícita, sem afrouxar
+rota desconhecida. Novo CI obrigatório. Tipos de interfaces ainda em execução.
+Correção adicional da fonte parental do jogo: indisponibilidade não equivale a
+ausência de licença; semana/limite424 e conjunto parcial descartado, sem mudar
+direito de uso. RED3/GREEN37/133 em4suítes; revisão independente limpa. B no jogo
+continua pendente por grade/namespace de conta; sem migração/ativação/remoção.
+
 **02/12 — percurso parental nativo preparado, sem aceite integrado.**
 Início/Família/ficha/acompanhamento/menu usam diretório; B sem compra não é
 convertido em proprietário financeiro. Abas por permissão, privado só principal

@@ -74,7 +74,8 @@ await runKidsComponentBrowser(
       let raw = ''
       for await (const chunk of request) raw += chunk
       const body = raw ? JSON.parse(raw) : null
-      if (url.pathname === '/api/profiles') return send({ profiles: [] })
+      // The menu uses the guardian directory; its navigation has a separate browser proof.
+      if (url.pathname === '/api/parents/learners') return send({ profiles: [], nextCursor: null })
       if (url.pathname === '/api/parents/avatares') return send({ avatars: {} })
       if (url.pathname === '/api/parents/familias/criacao')
         return send({

@@ -42,6 +42,13 @@ Prova visual com navegação Família→ficha e Início em320/390/768/1280 está
 no workflow de interfaces, ainda sujeita a execução/inspeção. Ela usa transporte
 controlado e não substitui aceite contra Auth/Next implantados.
 
+A etapa visual de5547762a4 passou no job143207287318/run46806963926. As capturas
+Família320/1280, Progresso320/768, Permissões390 e Início1280 foram baixadas e
+inspecionadas, com identidade e legibilidade preservadas. O artifact15568299058
+foi conferido por SHA25667c16a578eeaf5672b44358e88e9c4587b937f96d3cfdc7635f9459fb8ea177c.
+O workflow inteiro falhou posteriormente porque a fixture de criação ainda
+recusava o novo endpoint do menu; corrigida, exige nova execução completa.
+
 **048003/A7/A8/P1-02 continuam abertas.** Permanecem fontes externas do relatório,
 seletores financeiros/de inscrição, prova ponta a ponta, regularização etária,
 corte A1+A2 e gates de remoção. O roteiro remoto A→B/limpeza não foi executado.

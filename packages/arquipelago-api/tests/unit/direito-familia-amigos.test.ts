@@ -1,10 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 import { criarSalvamentoInicial, PERMISSOES_PADRAO } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
-import { AcessoBloqueadoError, IrmaoNaoEncontradoError } from '../../src/application/erros'
+import {
+  AcessoBloqueadoError,
+  DireitoIndisponivelError,
+  IrmaoNaoEncontradoError,
+} from '../../src/application/erros'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
 import { ServicoDaFamilia } from '../../src/application/servico-da-familia'
 import { ServicoDasVisitasDeAmigos } from '../../src/application/servico-das-visitas-de-amigos'
+import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
 import type { PoliticaDeAcesso } from '../../src/domain/acesso'
 import type { Jogador, Responsavel } from '../../src/domain/jogador'
 import {
@@ -95,12 +100,30 @@ describe('semana da família com o direito de cada perfil', () => {
     })
   }
 
-  test('sem fonte, ou cobertura indisponível: nenhuma criança vê o jogo', async () => {
-    for (const cobertos of [new Set<string>(), null]) {
-      const semana = await montar(cobertos).semana(responsavel(), [LIA])
-      expect(semana.algumaCriancaVe).toBe(false)
-      expect(semana.criancas).toEqual([])
-    }
+  test('sem fonte confirmada: nenhuma criança vê o jogo', async () => {
+    const semana = await montar(new Set()).semana(responsavel(), [LIA])
+    expect(semana.algumaCriancaVe).toBe(false)
+    expect(semana.criancas).toEqual([])
+  })
+
+  test('semana com cobertura indisponível recusa, sem declarar a família sem jogo', async () => {
+    await expect(montar(null).semana(responsavel(), [LIA])).rejects.toBeInstanceOf(
+      DireitoIndisponivelError,
+    )
+  })
+
+  test('limite com cobertura indisponível recusa, sem declarar a família sem jogo', async () => {
+    const game = new ServicoDoJogo(
+      new RepositorioEmMemoria(),
+      politica,
+      () => AGORA,
+      undefined,
+      undefined,
+      { comDireito: async (jogador) => jogador, daFamilia: async () => null },
+    )
+    await expect(game.lerLimiteDaFamilia(responsavel(), [LIA])).rejects.toBeInstanceOf(
+      DireitoIndisponivelError,
+    )
   })
 
   test('com fonte, ou sem Members configurado no teste: a semana de antes', async () => {

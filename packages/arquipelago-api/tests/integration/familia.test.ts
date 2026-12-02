@@ -14,6 +14,7 @@ import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
 import type { ModoDosDesafios } from '../../src/application/servico-dos-desafios'
 import type { PoliticaDeAcesso } from '../../src/domain/acesso'
 import type { ConclusaoGuardada } from '../../src/domain/desafios.port'
+import type { Jogador } from '../../src/domain/jogador'
 import { MembrosIndisponiveisError, type PortaDosMembros } from '../../src/domain/membros.port'
 import { createServer } from '../../src/interfaces/http/server'
 import { DesafiosEmMemoria, desafiosDesligados } from '../fakes/desafios'
@@ -37,11 +38,18 @@ let membros: PortaDosMembros | null
 let conclusoes: Map<string, Pick<ConclusaoGuardada, 'concluidoEm' | 'ilha'>[]>
 let app: ReturnType<typeof createServer>
 
-function montar() {
+function montar(cobertura?: ReadonlySet<string> | null) {
   const logger = createLogger({ level: 'error' })
+  const direito =
+    cobertura === undefined
+      ? undefined
+      : {
+          comDireito: async (jogador: Jogador) => jogador,
+          daFamilia: async () => cobertura,
+        }
   app = createServer({
     logger,
-    servico: new ServicoDoJogo(repo, politica, () => AGORA),
+    servico: new ServicoDoJogo(repo, politica, () => AGORA, undefined, undefined, direito),
     cartas: new ServicoDasCartas(politica, new LeiturasDosMembros(membros)),
     equipe: new ServicoDaEquipe(
       new DesafiosEmMemoria(),
@@ -62,6 +70,7 @@ function montar() {
       leituras: new LeiturasDosMembros(membros),
       logger,
       agora: () => AGORA,
+      ...(direito ? { direito } : {}),
     }),
     cliente: { dir: '/nao-existe', servirMapas: false },
     tokenInterno: TOKEN,
@@ -133,6 +142,13 @@ const semana = async (perfis: string) => {
 }
 
 describe('a semana da família', () => {
+  for (const path of ['semana', 'limite'])
+    test(`${path}: falha da cobertura responde424 sem afirmar que não existe licença`, async () => {
+      montar(null)
+      const result = await chamar('GET', `/arquipelago/familia/${path}?perfis=${LIA}`, responsavel)
+      expect(result.status).toBe(424)
+      expect(result.json).toMatchObject({ error: { code: 'DIREITO_INDISPONIVEL' } })
+    })
   test('quem jogou nesta conta tem a semana; quem vê e não jogou fica em "ainda sem jogo"', async () => {
     await jogar(LIA)
     await repo.somarTempo(LIA, '2026-10-27', 1200, AGORA)

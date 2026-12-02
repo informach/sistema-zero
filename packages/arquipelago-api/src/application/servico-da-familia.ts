@@ -22,7 +22,7 @@ import {
   janelaDaSemana,
 } from '../domain/semana-da-familia'
 import type { DireitoAoJogo } from './direito-ao-jogo'
-import { AcessoBloqueadoError, SomenteLeituraError } from './erros'
+import { AcessoBloqueadoError, DireitoIndisponivelError, SomenteLeituraError } from './erros'
 import type { LeiturasDosMembros } from './leituras-dos-membros'
 import type { ModoDosDesafios } from './servico-dos-desafios'
 
@@ -46,7 +46,8 @@ export class ServicoDaFamilia {
       agora?: () => Date
       /**
        * O direito positivo ao jogo (P1-03): só a criança coberta "vê o jogo" na semana; cobertura
-       * indisponível = nenhuma. Ausente (testes sem Members), nada fecha por ele.
+       * indisponível recusa a leitura com424, sem afirmar falta de licença. Ausente (testes sem
+       * Members), conserva o comportamento das fixtures isoladas.
        */
       direito?: Pick<DireitoAoJogo, 'daFamilia'>
     },
@@ -68,8 +69,9 @@ export class ServicoDaFamilia {
       pelaPolitica.length > 0 && this.deps.direito
         ? await this.deps.direito.daFamilia(responsavel, pelaPolitica)
         : undefined
+    if (cobertos === null) throw new DireitoIndisponivelError()
     const veem =
-      cobertos === undefined ? pelaPolitica : pelaPolitica.filter((id) => cobertos?.has(id))
+      cobertos === undefined ? pelaPolitica : pelaPolitica.filter((id) => cobertos.has(id))
     const base = { inicio: janela.inicio, fim: janela.fim, limiteDiarioMinutos: limite }
     if (veem.length === 0)
       return { ...base, algumaCriancaVe: false, criancas: [], aindaSemJogo: [] }

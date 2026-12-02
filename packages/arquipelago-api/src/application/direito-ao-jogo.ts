@@ -102,7 +102,8 @@ export class DireitoAoJogo {
     if (responsavel.equipe) return new Set(perfis)
     const leitor = this.deps.leitor
     if (!leitor) return null
-    if (!responsavel.sessaoId || perfis.length === 0) return new Set()
+    if (perfis.length === 0) return new Set()
+    if (!responsavel.sessaoId) return null
     try {
       const cobertos = new Set<string>()
       for (let inicio = 0; inicio < perfis.length; inicio += TETO_DE_PERFIS) {
@@ -110,8 +111,10 @@ export class DireitoAoJogo {
           { userId: responsavel.contaId, sessionId: responsavel.sessaoId },
           perfis.slice(inicio, inicio + TETO_DE_PERFIS),
         )
-        for (const perfil of resposta.profiles)
+        for (const perfil of resposta.profiles) {
+          if (perfil.state === 'unavailable') return null
           if (perfil.state === 'covered') cobertos.add(perfil.profileId)
+        }
       }
       return cobertos
     } catch (erro) {

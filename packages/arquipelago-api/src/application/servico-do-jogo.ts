@@ -168,6 +168,7 @@ export class ServicoDoJogo {
       this.politica.modo !== 'desligado' && perfis.length > 0 && this.direito
         ? await this.direito.daFamilia(responsavel, perfis)
         : undefined
+    if (cobertos === null) throw new DireitoIndisponivelError()
     return {
       limiteDiarioMinutos: limite,
       algumaCriancaVe: algumaCriancaVe(this.politica, {
