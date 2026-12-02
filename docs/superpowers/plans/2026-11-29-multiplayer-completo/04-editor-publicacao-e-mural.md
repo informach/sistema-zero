@@ -156,6 +156,8 @@ Se serialização existente usa outro nome público, adaptar helper local para e
 
 ## MP-32 · Simulador local de quatro jogadores
 
+**Estado:** escopo local implementado, revisado e verificado no navegador em `3791e86e4` a `1446efcae`, na branch `feat/multiplayer-simulador-mp32`. Entregues: `createLocalRoom` com o kernel WASM real (assíncrono), a rede simulada determinística, o isolamento por vaga, pausa, reset e descarte, o Worker supervisionado e o painel Kids com teclado e toque. A paridade é com o kernel direto: cooperação, turnos, ação e híbrido, em 2D e 3D. Não concluída: faltam a ligação com as prévias e a ponte reais (MP-21/22), a tela dos motores e a troca de motor (MP-33), a comparação com o servidor real (MP-18), o build do kernel no CI antes do e2e, a suíte completa e o typecheck. Ver [evidências MP-32](../../../qa/multiplayer/MP-32.md).
+
 **Depende de:** MP-07, MP-21, MP-22, MP-31. **Produz:** `createLocalRoom(config):LocalRoomController`, com `join(slot)`, `injectNetwork(profile)`, `step`, `reset`, `dispose`; utiliza mesmo kernel e regras.
 
 **Arquivos:** criar `packages/studio/src/official-extensions/multiplayer/simulator/{controller,transport,panel}.tsx` separando arquivos TS puros de UI, `simulator.test.ts`; integrar no preview e controles do Estúdio; criar `packages/studio/e2e/multiplayer-simulator.spec.ts`.
