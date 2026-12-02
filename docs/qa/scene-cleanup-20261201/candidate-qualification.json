@@ -1,9 +1,9 @@
 {
-  "state": "CANDIDATE_CONSUMERS_QUALIFIED_FINAL_CI_PENDING",
+  "state": "PRODUCTION_ACCEPTED_STAGING_HISTORY_PR317_READY",
   "base": "63db485727d292951e28558aabe705788960b3ce",
   "sourceManifests": 84,
   "productionManifests": 63,
-  "updatedManifests": 9,
+  "updatedManifests": 10,
   "removedScenes": 29,
   "removedQuizzes": 3,
   "retainedScenes": 52,
@@ -35,5 +35,228 @@
   "kidsTypes": "passed",
   "kidsTests": 1723,
   "kidsAssertions": 9659,
-  "kidsStyle": "passed"
+  "kidsStyle": "passed",
+  "authoring": {
+    "run": 46788204728,
+    "sourceStaging": "6bc2e4312121659f4adc4f5208e6e06167e56c27",
+    "files": 188,
+    "sourceTree": "54b343f4f5ad292f6f67a72ce994bdd196199226",
+    "checks": "Manifestos, falas, roteiros, autoria integral, estilo, Core, Blockly e tipos do Studio aprovados",
+    "retiredPreview": {
+      "files": 8,
+      "reason": "Standalone preview uses only the three retired Jardim prediction scenes; neither lesson has a quiz",
+      "retiredTest": "Only exclusive preview quiz test removed; both lesson mission/project checks preserved",
+      "artExportRemoved": true
+    },
+    "liveCourseWrites": 0
+  },
+  "repertoire": {
+    "run": 46789418710,
+    "base": "7af52355d93f6e76ae3eb55e4cb67a2ebab817a2",
+    "path": "docs/desafios-do-jogo/repertorio-local.json",
+    "sha256": "dab6c455d546ee373ead28f2fce9aa1b5d261a1e19f8c6c63a67a31c4ce55df6",
+    "onlySourceChanged": "construtor/o-jogo-do-meu-jeito",
+    "activities": 128,
+    "canonicalJobPreserved": true,
+    "liveCourseWrites": 0,
+    "tests": {
+      "contracts": 274,
+      "api": 318,
+      "database": 72,
+      "client": 2206
+    },
+    "typesAndBuild": "passed",
+    "browser": "Real IndexedDB, conflict, two tabs, paused physics, construction confirm/cancel/undo passed"
+  },
+  "sqlFixtures": {
+    "run": 46799385324,
+    "sourceTree": "940377193214108c23fa41eaa375d84e2e3d8a20",
+    "files": [
+      "packages/members/tests/db/adult-journey-capture.test.ts",
+      "packages/members/tests/db/avatar-swap.test.ts",
+      "packages/members/tests/db/kids-journey.repository.test.ts",
+      "packages/members/tests/db/studio-submission-restore.test.ts"
+    ],
+    "qualification": "Style,Members types and complete real Members SQL suite passed",
+    "wholeTailPassed": true,
+    "remainingCanonicalSql": "All canonical SQL steps passed, including Pensa real browser/API/PostgreSQL and Auth; exact product source verified",
+    "isolatedSuiteTargets": 3,
+    "restorationFixture": "Valid free sort_order5 and real active-block partial unique index",
+    "connectedClientGuard": "Unchanged and verified",
+    "runtimeChanges": 0,
+    "assertionsRemoved": 0,
+    "liveDatabaseWrites": 0,
+    "wholeTailRun": 46801182652
+  },
+  "promotedSource": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+  "approvedHead": "b9e8dd2bc5402f82765064cdba61e8d4bbba98cc",
+  "officialCi": {
+    "run": 46801183949,
+    "attempt": 1,
+    "groups": 17,
+    "state": "SUCCESS"
+  },
+  "productionPlan": {
+    "run": 46801183956,
+    "state": "SUCCESS_EMPTY"
+  },
+  "backendProduction": {
+    "run": 46807806621,
+    "state": "PRODUCTION_WAVE_PASSED",
+    "source": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+    "publishedJourney": 4
+  },
+  "houseAcceptance": {
+    "at": "2026-12-02T04:40:04.671Z",
+    "source": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+    "summary": {
+      "houses": 10,
+      "instances": 218,
+      "bytes": 14365,
+      "fingerprint": "01c89f3c16839764682bf2308f49a93d"
+    },
+    "checkedHouses": 10,
+    "invalidHouses": 0,
+    "removedInstances": 0,
+    "changedInstances": 0,
+    "unchangedWriteRejections": 0,
+    "emptyMaterialMapsNormalized": 18,
+    "previousReaderBodyIdentical": true,
+    "writes": 0
+  },
+  "applicationsProduction": {
+    "run": 46808824002,
+    "state": "PRODUCTION_WAVE_PASSED",
+    "source": "01ef34e39fa68cef78212fd37acbef079156cbd6"
+  },
+  "currentUsage": {
+    "state": "PASSED",
+    "receipts": [
+      {
+        "environment": "production",
+        "at": "2026-12-02T04:40:04.691Z",
+        "deployedSource": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+        "courseCount": 297,
+        "retiredReferences": 0,
+        "retiredIds": [],
+        "workloadChanges": 0,
+        "removedCourses": 0,
+        "addedCourses": 0,
+        "courseMetadataChanges": 0,
+        "writes": 0,
+        "truncated": false
+      },
+      {
+        "environment": "staging",
+        "at": "2026-12-02T04:40:04.237Z",
+        "deployedSource": "d560c24ac392defef16cc81b2cf37235bad954d2",
+        "courseCount": 304,
+        "retiredReferences": 0,
+        "retiredIds": [],
+        "workloadChanges": 0,
+        "removedCourses": 0,
+        "addedCourses": 0,
+        "courseMetadataChanges": 0,
+        "writes": 0,
+        "truncated": false
+      }
+    ]
+  },
+  "publishedBrowser": {
+    "state": "PUBLISHED_NORMAL_CACHE_BOTH_APPS_PASSED",
+    "source": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+    "sequence": [
+      "community/arquipelago",
+      "kids/quarto"
+    ],
+    "cacheCleared": false,
+    "noStoreOverride": false,
+    "community": {
+      "consoleErrors": 0,
+      "warnings": 14,
+      "saveIndicator": "Casa guardada",
+      "newVitrineVisible": true,
+      "vitrineSelectedNotPlaced": true,
+      "screenshot": "published-community-construir.png"
+    },
+    "kids": {
+      "consoleErrors": 0,
+      "warnings": 1,
+      "saveIndicator": "Salvo",
+      "existingRoomItems": 17,
+      "modelsAndTexturesVisuallyLoaded": true,
+      "trophiesAndEmptyVitrineVisible": true,
+      "screenshot": "published-kids-quarto.png"
+    },
+    "network": {
+      "community": {
+        "requests": 93,
+        "r2Requests": 46,
+        "r2Successes": 46,
+        "failedRequests": 0,
+        "signedQueryValuesPublished": false
+      },
+      "kids": {
+        "requests": 165,
+        "r2Requests": 82,
+        "r2Successes": 82,
+        "failedRequests": 0,
+        "signedQueryValuesPublished": false
+      }
+    },
+    "purchases": 0,
+    "piecesPlaced": 0,
+    "manualHouseSaves": 0,
+    "own3dTabsClosed": true,
+    "originalPintaTabUntouched": true,
+    "at": "2026-12-02T04:39:08.866Z"
+  },
+  "productionHealth": {
+    "state": "SEVEN_EXPECTED_DEPLOYMENTS_HEALTHY",
+    "source": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+    "checkedAt": "2026-12-02T04:38:46.050Z",
+    "services": [
+      {
+        "name": "admin",
+        "deployment": "a1a73ee2-b2d4-480f-8cad-a45b84852d64",
+        "state": "online"
+      },
+      {
+        "name": "community",
+        "deployment": "b0edf7f4-d5e8-4eb9-b7af-71520863d553",
+        "state": "online"
+      },
+      {
+        "name": "community-kids",
+        "deployment": "9e2e21db-b7a0-4cc4-8ef6-2fcf01b26545",
+        "state": "online"
+      },
+      {
+        "name": "api-gateway",
+        "deployment": "923e1053-f577-4299-9170-fdeb03946547",
+        "state": "online"
+      },
+      {
+        "name": "arquipelago-api",
+        "deployment": "ddbb8bd9-2461-43de-b11f-f8369ceb3828",
+        "state": "online"
+      },
+      {
+        "name": "auth",
+        "deployment": "87c9f1cf-c035-427b-bdc7-addec797461c",
+        "state": "online"
+      },
+      {
+        "name": "members",
+        "deployment": "265d1e73-77ea-48d8-87d9-25a82cec1610",
+        "state": "online"
+      }
+    ],
+    "pendingWork": 0
+  },
+  "stagingHistoryIntegration": {
+    "pr": 317,
+    "mainAncestor": "01ef34e39fa68cef78212fd37acbef079156cbd6",
+    "functionalChangesComparedWithCurrentStaging": 0
+  }
 }
