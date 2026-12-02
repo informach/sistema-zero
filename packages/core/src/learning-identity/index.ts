@@ -2,10 +2,12 @@ import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { LearnerProfileActorSchema, VerifiedActorSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
+import { LearnerStorageIdentitySchema } from './storage-identity'
 
 export * from './conversation-delivery-lifecycle'
 export * from './history-inspection'
 export * from './lesson-history'
+export * from './storage-identity'
 
 /** Storage subject, independent of the current authorizer, payer and custody. */
 export const LearningSubjectSchema = z
@@ -15,23 +17,6 @@ export const LearningSubjectSchema = z
   ])
   .readonly()
 export type LearningSubject = z.infer<typeof LearningSubjectSchema>
-
-export const LearnerStorageIdentitySchema = z
-  .strictObject({
-    kind: z.literal('learner_profile'),
-    profileId: IdentityUuidSchema,
-    creatorAccountSnapshotId: IdentityUuidSchema,
-  })
-  .readonly()
-export type LearnerStorageIdentity = z.infer<typeof LearnerStorageIdentitySchema>
-
-export const LearningStorageIdentitySchema = z
-  .union([
-    LearnerStorageIdentitySchema,
-    z.strictObject({ kind: z.literal('adult_account'), accountId: IdentityUuidSchema }).readonly(),
-  ])
-  .readonly()
-export type LearningStorageIdentity = z.infer<typeof LearningStorageIdentitySchema>
 
 /** The private caller derives these IDs from the authenticated student session. */
 export const LearnerStorageScopeRequestSchema = LearnerProfileActorSchema

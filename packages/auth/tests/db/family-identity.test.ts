@@ -103,6 +103,7 @@ import { ReadAdultRemovalRecoveryService } from '../../src/application/internal/
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { ReadLearnerCertificateIdentityService } from '../../src/application/internal/read-learner-certificate-identity.service'
+import { ReadLearnerLegacyAccessOriginService } from '../../src/application/internal/read-learner-legacy-access-origin.service'
 import { ReadOwnParentSessionService } from '../../src/application/internal/read-own-parent-session.service'
 import { ReadOwnRegularSessionService } from '../../src/application/internal/read-own-regular-session.service'
 import { ReadStaffAccessRightsAuthorityService } from '../../src/application/internal/read-staff-access-rights-authority.service'
@@ -167,6 +168,7 @@ import { DrizzleHistoryIdentityInspectionRepository } from '../../src/infrastruc
 import { DrizzleImpersonationTokenRepository } from '../../src/infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from '../../src/infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleLearnerCertificateIdentityRepository } from '../../src/infrastructure/persistence/drizzle/learner-certificate-identity.repository'
+import { DrizzleLearnerLegacyAccessOriginRepository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleOtpCodeRepository } from '../../src/infrastructure/persistence/drizzle/otp-code.repository'
@@ -243,6 +245,7 @@ import { guardianManagementRoutes } from '../../src/interfaces/http/routes/guard
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 import { historyIdentityInspectionRoutes } from '../../src/interfaces/http/routes/history-identity-inspection.routes'
 import { learnerCertificateIdentityRoutes } from '../../src/interfaces/http/routes/learner-certificate-identity.routes'
+import { learnerLegacyAccessOriginRoutes } from '../../src/interfaces/http/routes/learner-legacy-access-origin.routes'
 import { learnerProfileDetailsRoutes } from '../../src/interfaces/http/routes/learner-profile-details.routes'
 import { ownParentSessionRoutes } from '../../src/interfaces/http/routes/own-parent-session.routes'
 import { ownRegularSessionRoutes } from '../../src/interfaces/http/routes/own-regular-session.routes'
@@ -9760,6 +9763,164 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
     expect(body).not.toHaveProperty('verifiedActor')
     expect(body).not.toHaveProperty('familyId')
+  })
+
+  function legacyOriginRequest(f: Awaited<ReturnType<typeof learnerFixture>>) {
+    return {
+      purpose: 'learner_legacy_access_origin' as const,
+      actor: {
+        userId: f.guest.userId,
+        profileId: f.home.profileId,
+        sessionId: f.opened.claim.sessionId,
+      },
+    }
+  }
+  test('origem legada do estudo separa criador A, autorizador B e registro financeiro C após remoção física', async () => {
+    const f = await learnerFixture(),
+      legacyAccountId = await newUser(),
+      request = legacyOriginRequest(f),
+      repository = new DrizzleLearnerLegacyAccessOriginRepository(current().db, () => now)
+    await current()
+      .db.update(familyAccounts)
+      .set({ legacyOwnerUserId: legacyAccountId })
+      .where(eq(familyAccounts.id, f.home.family.id))
+    const aggregate = FamilyAccountAggregate.restore(f.home.family)
+    aggregate.losePrincipal(f.home.principalId, now)
+    const recovered = aggregate.toSnapshot()
+    await current().db.transaction(async (tx) => {
+      await tx
+        .update(familyAccounts)
+        .set({
+          state: recovered.state,
+          principalUserId: null,
+          version: recovered.version,
+          updatedAt: new Date(recovered.updatedAt),
+        })
+        .where(eq(familyAccounts.id, f.home.family.id))
+      await tx.delete(users).where(inArray(users.id, [f.home.principalId, legacyAccountId]))
+    })
+    const result = await repository.read(request)
+    expect(result).toMatchObject({
+      state: 'resolved',
+      request,
+      identity: {
+        kind: 'learner_profile',
+        profileId: f.home.profileId,
+        creatorAccountSnapshotId: f.home.principalId,
+      },
+      family: { familyId: f.home.family.id, legacyAccountId },
+      validUntil: new Date(now.getTime() + 2000).toISOString(),
+    })
+    expect(result).not.toHaveProperty('license')
+    expect(
+      (
+        await repository.read({
+          ...request,
+          actor: { ...request.actor, userId: f.home.principalId },
+        })
+      ).state,
+    ).toBe('denied')
+    expect(
+      (
+        await repository.read({
+          ...request,
+          actor: { ...request.actor, sessionId: parentSessions.get(f.guest.userId)! },
+        })
+      ).state,
+    ).toBe('denied')
+  })
+  test('origem legada ausente não inventa comprador e a janela original cobre a leitura da família', async () => {
+    const f = await learnerFixture(),
+      request = legacyOriginRequest(f),
+      repository = new DrizzleLearnerLegacyAccessOriginRepository(current().db, () => now)
+    await current()
+      .db.update(familyAccounts)
+      .set({ legacyOwnerUserId: null })
+      .where(eq(familyAccounts.id, f.home.family.id))
+    expect(await repository.read(request)).toMatchObject({
+      state: 'resolved',
+      family: { familyId: f.home.family.id, legacyAccountId: null },
+    })
+    await current()
+      .db.update(studyGrants)
+      .set({ expiresAt: new Date(now.getTime() + 500) })
+      .where(eq(studyGrants.id, f.opened.grant.id))
+    expect(await repository.read(request)).toMatchObject({
+      state: 'resolved',
+      validUntil: new Date(now.getTime() + 500).toISOString(),
+    })
+    let read = false
+    const db = observedDatabase((query) => {
+        if (query.includes('from "auth"."family_accounts"')) read = true
+      }),
+      late = new DrizzleLearnerLegacyAccessOriginRepository(db, () =>
+        read ? new Date(now.getTime() + 501) : now,
+      )
+    expect(await rejectionOf(() => late.read(request))).toMatchObject({
+      code: 'STUDY_AUTHORITY_UNAVAILABLE',
+    })
+    expect(read).toBe(true)
+    await current()
+      .db.update(studyGrants)
+      .set({ revokedAt: now })
+      .where(eq(studyGrants.id, f.opened.grant.id))
+    expect((await repository.read(request)).state).toBe('denied')
+  })
+  test('origem legada só tem fonte HTTP privada com sessão atual, sem preço ou direito fabricado', async () => {
+    const f = await learnerFixture(),
+      request = legacyOriginRequest(f),
+      secret = 'synthetic-legacy-origin-token',
+      service = new ReadLearnerLegacyAccessOriginService(
+        new DrizzleLearnerLegacyAccessOriginRepository(current().db, () => now),
+      ),
+      app = new Elysia()
+        .onError(({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(learnerLegacyAccessOriginRoutes({ service, internalToken: secret })),
+      send = (headers: Record<string, string>, body: unknown = request) =>
+        app.handle(
+          new Request('http://local/auth/internal/learner-legacy-access-origin', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body: JSON.stringify(body),
+          }),
+        )
+    const invalidHeaders: Record<string, string>[] = [
+      {},
+      { 'x-internal-token': 'wrong' },
+      { 'x-internal-token': secret, authorization: 'Bearer synthetic' },
+      { 'x-internal-token': secret, 'x-auth-user-id': f.guest.userId },
+    ]
+    for (const headers of invalidHeaders) expect((await send(headers)).status).toBe(401)
+    expect(
+      (await send({ 'x-internal-token': secret }, { ...request, legacyAccountId: f.guest.userId }))
+        .status,
+    ).toBe(400)
+    const response = await send({ 'x-internal-token': secret })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const result = await response.json()
+    expect(result).toMatchObject({
+      state: 'resolved',
+      request,
+      family: { familyId: f.home.family.id, legacyAccountId: f.home.principalId },
+    })
+    for (const key of [
+      'license',
+      'price',
+      'email',
+      'studentName',
+      'principalUserId',
+      'verifiedActor',
+    ])
+      expect(result).not.toHaveProperty(key)
   })
 
   function learnerEdit(nickname = 'Criadora Azul') {

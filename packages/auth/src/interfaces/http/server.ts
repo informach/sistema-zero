@@ -37,6 +37,7 @@ import type { ReadAdultRemovalPurposeService } from '../../application/internal/
 import type { ReadConversationDeliveryLifecycleService } from '../../application/internal/read-conversation-delivery-lifecycle.service'
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadLearnerCertificateIdentityService } from '../../application/internal/read-learner-certificate-identity.service'
+import type { ReadLearnerLegacyAccessOriginService } from '../../application/internal/read-learner-legacy-access-origin.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
 import type { ReadOwnParentSessionService } from '../../application/internal/read-own-parent-session.service'
 import type { ReadOwnRegularSessionService } from '../../application/internal/read-own-regular-session.service'
@@ -99,6 +100,7 @@ import { impersonationRoutes } from './routes/impersonation.routes'
 import { institutionLinksRoutes } from './routes/institution-links.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { learnerCertificateIdentityRoutes } from './routes/learner-certificate-identity.routes'
+import { learnerLegacyAccessOriginRoutes } from './routes/learner-legacy-access-origin.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
 import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { ownParentSessionRoutes } from './routes/own-parent-session.routes'
@@ -125,6 +127,7 @@ export interface HttpDeps {
     terms: { current(): Promise<ProfileCreationTerms> }
   }
   learnerStorage?: ReadLearnerStorageService
+  learnerLegacyAccessOrigin?: ReadLearnerLegacyAccessOriginService
   learnerCertificateIdentity?: ReadLearnerCertificateIdentityService
   ownParentSession?: ReadOwnParentSessionService
   ownRegularSession?: ReadOwnRegularSessionService
@@ -453,6 +456,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       staffAccessRightsAuthorityRoutes({
         service: deps.staffAccessRightsAuthority,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.learnerLegacyAccessOrigin)
+    app.use(
+      learnerLegacyAccessOriginRoutes({
+        service: deps.learnerLegacyAccessOrigin,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

@@ -46,6 +46,7 @@ import { ReadAdultRemovalPurposeService } from '../../src/application/internal/r
 import { ReadAdultRemovalRecoveryService } from '../../src/application/internal/read-adult-removal-recovery.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadLearnerCertificateIdentityService } from '../../src/application/internal/read-learner-certificate-identity.service'
+import { ReadLearnerLegacyAccessOriginService } from '../../src/application/internal/read-learner-legacy-access-origin.service'
 import { ReadOwnParentSessionService } from '../../src/application/internal/read-own-parent-session.service'
 import { ReadOwnRegularSessionService } from '../../src/application/internal/read-own-regular-session.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
@@ -165,6 +166,7 @@ function buildApp(
     ownRegularSession?: HttpDeps['ownRegularSession']
     ownParentSession?: HttpDeps['ownParentSession']
     learnerCertificateIdentity?: HttpDeps['learnerCertificateIdentity']
+    learnerLegacyAccessOrigin?: HttpDeps['learnerLegacyAccessOrigin']
     adultRemovalRecovery?: HttpDeps['adultRemovalRecovery']
   } = {},
 ) {
@@ -358,6 +360,7 @@ function buildApp(
     ownRegularSession: opts.ownRegularSession,
     ownParentSession: opts.ownParentSession,
     learnerCertificateIdentity: opts.learnerCertificateIdentity,
+    learnerLegacyAccessOrigin: opts.learnerLegacyAccessOrigin,
     conversationDeliveryLifecycle: opts.conversationDeliveryLifecycle,
     adultRemovalPreflight: opts.adultRemovalPreflight,
     adultRemovalPurpose: opts.adultRemovalPurpose,
@@ -4683,9 +4686,15 @@ test('política de responsabilidade está registrada e recusa origem não admini
     ).toBe(403)
 })
 
-test('as três fontes próprias são compostas sem espalhar o guard privado para health ou login', async () => {
+test('as fontes próprias e a origem legada são compostas sem espalhar o guard privado para health ou login', async () => {
   let calls = 0
   const { app } = buildApp({
+    learnerLegacyAccessOrigin: new ReadLearnerLegacyAccessOriginService({
+      async read(request) {
+        calls++
+        return { state: 'denied', request }
+      },
+    }),
     ownRegularSession: new ReadOwnRegularSessionService({
       async read(request) {
         calls++
@@ -4709,6 +4718,13 @@ test('as três fontes próprias são compostas sem espalhar o guard privado para
     cases = [
       { path: 'own-regular-session', body: { purpose: 'own_regular_session', actor } },
       { path: 'own-parent-session', body: { purpose: 'own_parent_session', actor } },
+      {
+        path: 'learner-legacy-access-origin',
+        body: {
+          purpose: 'learner_legacy_access_origin',
+          actor: { ...actor, profileId: randomUUID() },
+        },
+      },
       {
         path: 'learner-certificate-identity',
         body: {
@@ -4735,7 +4751,7 @@ test('as três fontes próprias são compostas sem espalhar o guard privado para
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(await response.json()).toEqual({ state: 'denied', request: item.body })
   }
-  expect(calls).toBe(3)
+  expect(calls).toBe(4)
   expect((await app.handle(new Request('http://localhost/health'))).status).toBe(200)
   expect((await app.handle(post('/auth/login', {}))).status).toBe(400)
 })
