@@ -83,6 +83,12 @@ Atualização A7 (02/12/2026): rotas montadas no Auth/Gateway, factory composta 
 
 ## Transporte de autoridade para os consumidores
 
+Revisão da coordenação A7: os controles Members e as autorizações Auth são componentes irmãos
+estáveis, com chave por perfil. A leitura pendente ou falha dos limites não impede abrir a
+finalidade. Quando os limites chegam, não remontam o cartão nem apagam a marca de leitura ou a
+tentativa em curso. Regressão inclui Members pendente, Auth respondendo e chegada tardia dos
+controles. A prova visual integrada de cadastro/Limites está no workflow de interfaces.
+
 O adapter `createConsentHttpGateway`, no Members, consulta o estado atual no Auth com credencial interna, seleção canônica e prazo limitado. Não envia identidade declarada pelo navegador nem guarda consentimento em cache por perfil, curso, instituição, ingresso ou SKU. Confere perfil, finalidade, contexto e validade após ler a resposta; resposta expirada, de outro contexto ou com dados extras é recusada. Negativa, pendência e indisponibilidade permanecem distintas de um aceite. Não há fallback por preferência operacional ou licença comercial.
 
 Esse transporte ainda não está ligado aos consumidores. Ele será composto depois da autorização de identidade e junto às políticas parentais e pedagógicas específicas da operação. Sua preparação tem seis testes focados e 31 asserções; não equivale a liberar microfone, câmera, publicação ou IA.

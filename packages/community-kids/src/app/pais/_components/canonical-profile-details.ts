@@ -1,9 +1,9 @@
 import {
   type EditParentProfileDetailsCommand,
   type ParentProfileDetails,
+  ParentProfileDetailsReadSchema,
   type ParentProfileDetailsReceipt,
   ParentProfileDetailsReceiptSchema,
-  ParentProfileDetailsSchema,
 } from '@sistemazero/core/family-identity'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import type { ProfileFormValues } from '@/components/kids/profile-management'
@@ -11,9 +11,8 @@ import { CONNECTION_ERROR, CONNECTION_MESSAGE, StudyRequestError } from '@/lib/s
 
 /**
  * Cadastro canônico (P1-02): perfis com custódia familiar são editados pelo Auth com versões
- * (CAS) e só pelo responsável principal. A página decide pelo servidor: a leitura canônica
- * responde 404 para perfil antigo (ou para quem não é o principal), e só aí o editor de antes
- * continua valendo.
+ * (CAS) e só pelo responsável principal. O editor antigo exige resposta positiva e explícita
+ * do Auth sobre o perfil próprio sem custódia/guardas. Erro404 nunca classifica o cadastro.
  */
 const path = (profileId: string) => `/api/parents/children/${profileId}/cadastro`
 const FALLBACK = 'Não conseguimos salvar o cadastro agora. Tente de novo em instantes.'
@@ -22,9 +21,14 @@ async function failure(response: Response): Promise<StudyRequestError> {
   let code: string | null = null
   let message: string | null = null
   try {
-    const data = (await response.json()) as { error?: { code?: unknown; message?: unknown } }
-    code = typeof data?.error?.code === 'string' ? data.error.code : null
-    message = typeof data?.error?.message === 'string' ? data.error.message : null
+    const data: unknown = await response.json()
+    if (typeof data === 'object' && data !== null && 'error' in data) {
+      const detail = data.error
+      if (typeof detail === 'object' && detail !== null) {
+        code = 'code' in detail && typeof detail.code === 'string' ? detail.code : null
+        message = 'message' in detail && typeof detail.message === 'string' ? detail.message : null
+      }
+    }
   } catch {
     // Página de erro fora do JSON: frase geral.
   }
@@ -33,7 +37,7 @@ async function failure(response: Response): Promise<StudyRequestError> {
   return new StudyRequestError(code, message ?? FALLBACK)
 }
 
-/** `null` = perfil fora do cadastro canônico desta conta (a página usa o editor de antes). */
+/** `null` only after positive, correlated Auth proof of an owned legacy profile. */
 export async function readCanonicalDetails(
   profileId: string,
   signal?: AbortSignal,
@@ -45,12 +49,11 @@ export async function readCanonicalDetails(
     signal?.throwIfAborted()
     throw new StudyRequestError(CONNECTION_ERROR, CONNECTION_MESSAGE)
   }
-  if (response.status === 404) return null
   if (!response.ok) throw await failure(response)
-  const parsed = ParentProfileDetailsSchema.safeParse(await response.json().catch(() => null))
+  const parsed = ParentProfileDetailsReadSchema.safeParse(await response.json().catch(() => null))
   if (!parsed.success || parsed.data.profileId !== profileId)
     throw new StudyRequestError(CONNECTION_ERROR, CONNECTION_MESSAGE)
-  return parsed.data
+  return 'kind' in parsed.data ? null : parsed.data
 }
 
 export async function saveCanonicalDetails(

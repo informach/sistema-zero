@@ -2,6 +2,12 @@
 
 Correção044001/003 pela coordenação. Não é aceite final da P1-02.
 
+Atualização02/12: a0049 original nunca foi aplicada em staging/produção. O trecho
+não aplicado0049/0050 foi regenerado oficialmente; ACK/ledger agora entram pela
+0049_family_requests_and_removal_schedule e índices são operacionaisCONCURRENTLY.
+Originais arquivados, hashes recusados pelo runner e prefixo0000–0048 intacto.
+Seguir o [guia vigente](migracao-auth-indices-operacionais.md).
+
 Auth reutiliza os recibos de criação/troca. GET e listas privadas não reconhecem
 pedidos nem acionam workers. Resultado histórico sem autorização atual informa
 somente que houve registro, sem detalhes da criança. Rótulo corrente e família

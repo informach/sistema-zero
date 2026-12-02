@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ChildConsents } from '../src/app/pais/_components/child-consents'
+import { ChildLimits } from '../src/app/pais/_components/child-limits'
 
 // Autorizações por finalidade na aba Limites (P1-02 A7): o cartão só lê o Auth quando a linha abre,
 // grava pelo BFF de consentimentos e não mostra botão numa sessão recusada (suporte).
@@ -58,6 +60,25 @@ function open(name: RegExp) {
 }
 
 describe('autorizações da criança', () => {
+  test('Auth abre enquanto Members está pendente e a decisão permanece aberta quando os limites chegam', async () => {
+    const controls = Promise.withResolvers<Response>()
+    const calls = serve((url) => {
+      if (url.endsWith('/controls')) return controls.promise
+      if (url.endsWith('/usage')) return Response.json({}, { status: 503 })
+      return Response.json(review())
+    })
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
+    expect(screen.getByText('Abrindo os limites…')).toBeTruthy()
+    open(/Conversa com o Zappy/)
+    await screen.findByText('O Zappy conversa sobre a aula.')
+    expect(calls.filter((call) => call.url.includes('/consents?'))).toHaveLength(1)
+    controls.resolve(Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
+    await screen.findByRole('switch', { name: /Deixar Gabriel conversar com o Zappy/ })
+    await waitFor(() => expect(screen.queryByText('Abrindo os limites…') === null).toBe(true))
+    expect(screen.getByText('O Zappy conversa sobre a aula.')).toBeTruthy()
+    expect(calls.filter((call) => call.url.includes('/consents?'))).toHaveLength(1)
+  })
+
   test('lista as finalidades sem ler o Auth antes de abrir', () => {
     const calls = serve(() => Response.json({}))
     render(<ChildConsents profileId={PERFIL} name="Gabriel" />)

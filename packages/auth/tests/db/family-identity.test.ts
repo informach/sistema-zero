@@ -5051,6 +5051,49 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
   }
 
+  test('cadastro parental só comprova legado próprio ativo sem custódia ou qualquer guarda', async () => {
+    const userId = await newUser(),
+      outsider = await newUser(),
+      profileId = await legacyProfile(userId),
+      service = detailsService()
+    expect(await service.read(actor(userId), profileId)).toEqual({
+      kind: 'legacy_profile',
+      profileId,
+    })
+    expect(await rejectionOf(() => service.read(actor(outsider), profileId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+    await current()
+      .db.update(profiles)
+      .set({ status: 'archived' })
+      .where(eq(profiles.id, profileId))
+    expect(await rejectionOf(() => service.read(actor(userId), profileId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+    await current().db.update(profiles).set({ status: 'active' }).where(eq(profiles.id, profileId))
+    expect(await repository.preserveLegacyOwner(userId, profileId, now)).not.toBeNull()
+    const canonical = await service.read(actor(userId), profileId)
+    expect('kind' in canonical).toBe(false)
+    const guest = await companion(profileId, ['organize_activities'])
+    expect(await rejectionOf(() => service.read(actor(guest.userId), profileId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, userId)))
+    expect(await rejectionOf(() => service.read(actor(userId), profileId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: null, familyId: null })
+      .where(eq(profiles.id, profileId))
+    expect(await rejectionOf(() => service.read(actor(userId), profileId))).toMatchObject({
+      code: 'PROFILE_NOT_FOUND',
+    })
+  })
+
   test('cadastro parental usa o principal atual do perfil, sem exigir que seja o comprador', async () => {
     const home = await household(),
       successor = await newUser(),
@@ -5102,7 +5145,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .db.update(profiles)
       .set({ name: legacyName })
       .where(eq(profiles.id, home.profileId))
-    expect((await service.read(actor(successor), home.profileId)).fullName).toBe(legacyName)
+    expect(await service.read(actor(successor), home.profileId)).toMatchObject({
+      fullName: legacyName,
+    })
     const command = {
       ...editCommand(),
       changes: { name: 'Cadastro corrigido', birthDate: '2017-02-12' },
@@ -5191,7 +5236,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
     ).toHaveLength(1)
-    expect((await service.read(actor(home.principalId), home.profileId)).detailsVersion).toBe(2)
+    expect(await service.read(actor(home.principalId), home.profileId)).toMatchObject({
+      detailsVersion: 2,
+    })
   })
 
   test('cadastro parental serializa duas edições e exige versão atual da autorização', async () => {
@@ -5331,7 +5378,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
           .where(eq(profileDetailsOperations.requestId, command.requestId)),
       ).toEqual([])
     }
-    expect((await service.read(actor(home.principalId), home.profileId)).detailsVersion).toBe(1)
+    expect(await service.read(actor(home.principalId), home.profileId)).toMatchObject({
+      detailsVersion: 1,
+    })
   })
 
   test('API de cadastro parental exige sessão atual e só grava campos do cadastro', async () => {

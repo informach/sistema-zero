@@ -46,15 +46,18 @@ HTTP legado59/240, estudo28/151, admissão/escritas legadas20/86 e unidades10/25
 
 `createParentProfileDetailsRoutes` (member-shell) exige sessão própria do responsável no documento,
 mesma origem e corpo estrito de até 8 KB, e confere o recibo (`requestId`, perfil e versão maior que a
-esperada). Mapeia 404 para `PROFILE_NOT_FOUND`, 403 de recência para `PARENT_REAUTH_REQUIRED` e os três
+esperada). Mapeia 404 com código conhecido para `PROFILE_NOT_FOUND`, 403 de recência para `PARENT_REAUTH_REQUIRED` e os três
 conflitos 409 com frase própria; resposta fora do contrato vira 503. No Kids, `profile-editor.tsx` lê
-o cadastro antes de abrir o formulário. A rota vem do servidor: 404 (perfil legado ou responsável não
-principal) mantém o `PATCH /api/profiles/:id`; 5xx mostra "Tentar de novo" e nunca o editor antigo.
+o cadastro antes de abrir o formulário. O editor temporário antigo exige200 com prova positiva
+`{kind:'legacy_profile',profileId}`. O Auth só a emite para perfil próprio ativo, custódia nula e
+ausência de qualquer histórico de guarda, sob sessão parental atual. Um404, inclusive de quem não
+é principal, nunca abre esse editor;404 de rota/infraestrutura desconhecida vira503 no BFF.
+Falhas mostram "Tentar de novo", sem oferecer PATCH legado para perfil canônico.
 O formulário canônico envia só o que mudou (nome, apelido público, nascimento), com
 `expectedDetailsVersion`, `expectedGuardianVersion` e um `requestId` estável por conteúdo e versões:
 repetir depois de perder a resposta usa o mesmo. Conflito relê o cadastro. Perfil público e fala saem
 do formulário canônico porque são autorizações próprias na aba Limites. Mudar o nascimento avisa que
 a idade precisa de nova conferência (o Auth sobe `ageVersion`). Testes:
-`member-shell/tests/parent-profile-details-route.test.ts` (8/62) e
-`community-kids/tests/profile-canonical-editor.test.tsx` (6). Arquivamento canônico continua sem
+`member-shell/tests/parent-profile-details-route.test.ts` (9/69) e
+`community-kids/tests/profile-canonical-editor.test.tsx` (8). Arquivamento canônico continua sem
 integração.

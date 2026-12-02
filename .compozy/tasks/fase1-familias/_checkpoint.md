@@ -1,5 +1,18 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — revisão complementar A7 corrigida, qualificação remota em curso.**
+Entrega f092 integrada no9d15a14da. SQL46787310608/sete serviços, imagem realAuth
+46787310514 e interfaces46787310434 passaram; Pinta/Estúdio4passed,2.7min.
+Runner endurecido eme6a4042cb contra perda de sessão/reconexão semlock, SQL9/33;
+RED real ao retirar a proteção, código final restaurado e GREEN1/4.
+Dois achadosA7 corrigidos:404 não prova legado (agora200estritoAuth próprioativo
+sem custódia/guardas) e consentimentos não podem aguardarMembers. Componentes
+irmãos estáveis conservam decisão aberta. BFF9/69, Kids20/78, SQL13/79 e HTTP+
+scanner148/614 passaram; duas revisões finais limpas. Browser integrado de
+cadastro/Limites usa CSS/fontes/componentes reais, HTTPsimulado, sóGitHub.
+Tipo/SQL/browser/CI do SHA seguinte obrigatórios. Não qualifica remoção real:
+046002/003, consumidoresA1+A2, A7/A8/P1-02 e roteiroA→B/limpeza continuam abertos.
+
 **02/12 — índices Auth seguros preparados; A7 adicional recebida para revisão.**
 CI recusou corretamente índices transacionais da0049. Preflight READONLY nos
 dois ambientes provou0049/0050 nunca aplicadas; originais byte-idênticos arquivados,

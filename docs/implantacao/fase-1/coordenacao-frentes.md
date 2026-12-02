@@ -1,6 +1,27 @@
 # Coordenação das frentes — fase 1
 
-**Reserva da coordenação: correção do trecho Auth0049/0050 não aplicado.**
+**02/12 — correção da cadeia Auth integrada; revisão complementar A7.**
+O commit `9d15a14da` integra a entrega externa A7 (`f092`) e a regeneração
+oficial da cadeia Auth não aplicada. Passaram SQL dos sete serviços
+(`46787310608`), interfaces (`46787310434`) e imagem real Auth (`46787310514`).
+Tipos apontou duas incompatibilidades no novo script/teste: corrigidas com
+milissegundos numéricos e comparação do array de linhas. Novo SHA obrigatório.
+O ajuste `e6a4042cb` encerra o pool após perder a conexão, impedindo reconexão
+sem lock. SQL: 9 testes e 33 asserções, com RED/GREEN por encerramento do backend. Guia:
+[migração operacional](migracao-auth-indices-operacionais.md). A reserva do trecho
+0049/0050 está encerrada: gerar o próximo número sobre staging atual; não editar
+a nova0049 nem usar os originais arquivados. Registros abaixo preservam contexto
+anterior e não substituem esta instrução vigente.
+
+A entrega A7 recebeu revisão independente e ajustes da coordenadora: legado
+exige prova positiva do Auth para perfil próprio ativo, sem custódia ou histórico
+de guarda. Um404 não abre o editor antigo. Autorizações não aguardam o Members
+nem remontam quando os limites chegam. Passaram BFF (9/69), Kids (20/78), SQL
+parental (13/79) e HTTP/scanner (148/614), em testes/asserções.
+Prova de navegador integrada com identidade, CSS e fontes reais preparada no
+GitHub. Tipos, navegador e CI do SHA final continuam obrigatórios; A7/A8/P1-02 abertos.
+
+**Contexto da regeneração do trecho Auth0049/0050 não aplicado.**
 Preflight READ ONLY de02/12,01:08UTC comprovou ambas ausentes nos journals de
 staging e produção; tabelas alvo vazias em staging e ausentes em produção.
 CI recusou índices transacionais da0049. A coordenadora preserva os originais

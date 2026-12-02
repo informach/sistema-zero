@@ -36,6 +36,8 @@ jobs:
       - name: Instalar Chromium da prova Pinta e Estúdio
         working-directory: packages/community-kids
         run: node node_modules/@playwright/test/cli.js install chromium
+      - name: Cadastro parental e autorizações com leitura de limites pendente
+        run: node packages/community-kids/tests/parent-profile-details-browser.mjs
       - name: Envio do desenho da aula, continuidade e uso real no jogo
         working-directory: packages/community-kids
         run: bun run e2e:art-slots

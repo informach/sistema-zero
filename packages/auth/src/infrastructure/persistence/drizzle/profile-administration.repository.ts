@@ -1,6 +1,7 @@
 import {
   type EditParentProfileDetailsCommand,
-  type ParentProfileDetails,
+  LegacyParentProfileDetailsSchema,
+  type ParentProfileDetailsRead,
   type ParentProfileDetailsReceipt,
   ParentProfileDetailsReceiptSchema,
   ParentProfileDetailsSchema,
@@ -17,7 +18,7 @@ import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import { persistProfileDetails } from './profile-details-state'
-import { auditLogs, profileDetailsOperations, profiles, users } from './schema'
+import { auditLogs, profileDetailsOperations, profileGuardians, profiles, users } from './schema'
 
 /** A prova é lida junto da gravação; nenhuma HTTP é executada sob lock. */
 export class DrizzleProfileAdministrationRepository implements ProfileAdministrationRepository {
@@ -29,12 +30,26 @@ export class DrizzleProfileAdministrationRepository implements ProfileAdministra
 
   async read(actor: VerifiedActor, profileId: string) {
     const now = this.clock()
-    return readForCurrentParent<ParentProfileDetails | null>(
+    return readForCurrentParent<ParentProfileDetailsRead | null>(
       this.db,
       this.clock,
       actor,
       now,
       async (tx) => {
+        const [row] = await tx.select().from(profiles).where(eq(profiles.id, profileId)).limit(1)
+        if (row?.status !== 'active') return { value: null, validUntil: Infinity }
+        if (row.custodyKind === null && row.accountUserId === actor.actorId) {
+          const [guardian] = await tx
+            .select({ userId: profileGuardians.userId })
+            .from(profileGuardians)
+            .where(eq(profileGuardians.profileId, profileId))
+            .limit(1)
+          if (!guardian)
+            return {
+              value: LegacyParentProfileDetailsSchema.parse({ kind: 'legacy_profile', profileId }),
+              validUntil: Infinity,
+            }
+        }
         const authority = await readGuardianAuthority(
           tx,
           actor.actorId,
@@ -44,8 +59,7 @@ export class DrizzleProfileAdministrationRepository implements ProfileAdministra
           false,
         )
         if (authority?.guardian.role !== 'principal') return { value: null, validUntil: Infinity }
-        const [row] = await tx.select().from(profiles).where(eq(profiles.id, profileId)).limit(1)
-        if (!row || !['family_account', 'recovery_pending'].includes(row.custodyKind ?? ''))
+        if (!['family_account', 'recovery_pending'].includes(row.custodyKind ?? ''))
           return { value: null, validUntil: Infinity }
         return {
           value: ParentProfileDetailsSchema.parse({

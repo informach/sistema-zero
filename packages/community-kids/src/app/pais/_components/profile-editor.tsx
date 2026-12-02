@@ -73,7 +73,7 @@ export function ProfileEditor({
         if (!controller.signal.aborted) setCanonical(details)
       },
       (error) => {
-        // Só o 404 volta ao editor antigo; qualquer outra falha pede para tentar de novo.
+        // Erro de leitura não autoriza o editor antigo; somente prova positiva do Auth.
         if (!controller.signal.aborted) setCanonicalError(studyErrorMessage(error))
       },
     )

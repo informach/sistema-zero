@@ -11,9 +11,12 @@ staging. Produção fica fora: é outra execução, com outro `runId`, depois do
    O SHA precisa conter a `0034_cold_hydra`, e o journal aplicado precisa bater com a última
    migration do Auth desse SHA.
 2. Backup do banco de staging com restauração ensaiada e registrada (horário, hash do dump).
-3. Writers antigos de aprendizagem retirados (A1+A2) ou explicitamente aceitos como fora do
-   escopo desta coorte pela coordenação. Enquanto houver writer antigo, perfis novos continuam
-   nascendo legados e entram só na segunda coorte (passo 5).
+3. Corte conjunto dos consumidores de aprendizagem A1+A2 qualificado. Nenhum writer antigo
+   pode alcançar os perfis da coorte após a conversão; uma flag ou guarda HTTP não basta.
+   Writers temporários estritamente legados só podem permanecer se sua recusa transacional
+   de custódia/guarda canônica estiver comprovada. Não dispensar o corte por uma aceitação
+   genérica de risco. A admissão nova segue seu contrato; o inventário identifica quais
+   perfis posteriores à captura ainda precisam da segunda coorte (passo 5).
 4. `ADULT_REMOVAL_V2_ENABLED` continua desligado durante o backfill; nenhuma remoção roda junto.
 5. Sessão no ambiente `staging` do serviço Auth (`RAILWAY_ENVIRONMENT_NAME=staging`): a
    ferramenta recusa um alvo que não bata com o ambiente.

@@ -168,6 +168,32 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_a7_legacy_proof_and_independent_consents",
+          "sourceCommit": "f092374f45c9ca799654dfc349fd769a3feff21b",
+          "guide": "docs/implantacao/fase-1/revisao-integracao-a7.md",
+          "findings": 2,
+          "corrected": 2,
+          "parentalSql": "13pass/0fail/79asserts",
+          "bff": "9pass/0fail/69asserts",
+          "kids": "20pass/0fail/78asserts",
+          "httpAndScanner": "148pass/0fail/614asserts",
+          "independentReviews": "two final read-only reviews, no residual finding in this scope",
+          "browser": "integrated parent editor and Limits with Members pending; GitHub only; pending final SHA",
+          "scope": "Positive Auth legacy proof replaces error-based fallback; stable sibling consent component. Does not close A7/A8/P1-02, execute backfill/removal or authorize rollout."
+        },
+        {
+          "kind": "auth_unapplied_chain_online_indexes",
+          "commits": ["56aff7932", "9d15a14da", "e6a4042cb"],
+          "guide": "docs/implantacao/fase-1/migracao-auth-indices-operacionais.md",
+          "preflight": "READ ONLY staging and production: original0049/0050 never applied; archive byte-identical; prefix0000-0048 unchanged",
+          "operationalSql": "9pass/0fail/33asserts including concurrent runners, lock rollback/retry, cancelled index, old applied lineage refusal and terminal connection loss",
+          "familyRegression": "359pass/0fail/1874asserts before A7 adjustment",
+          "imageRunId": 46787310514,
+          "imageResult": "success_at_9d15a14da_before_disconnect_hardening",
+          "typeFeedback": "9d identity lane rejected duration strings and RowList equality typing; corrected with numeric milliseconds/plain row array; final SHA qualification pending",
+          "scope": "Official generator and migrator; online indexes outside migration transaction. No applied journal rewritten, no production mutation, worker remains false."
+        },
+        {
           "kind": "a7_consents_canonical_details_cutover_runbook_prepared",
           "commits": ["9f4631364", "1f9f31c65", "40e15806a", "a9e2fe538", "8e750f2a9", "d80286414"],
           "guides": [
@@ -193,7 +219,7 @@
           "bff": "8pass/0fail/60asserts",
           "collector": "5pass/0fail/15asserts",
           "gateway": "3pass/0fail/130asserts",
-          "qualification": "pending_new_sha_browser_types_ci_rollout",
+          "qualification": "scoped_recovery_qualified_at_b6b74f233; browser step46782642109, types46782642029, SQL46782642170; rollout and phase acceptance pending",
           "scope": "Recuperação canônica de caso/operação, motivos vigentes, cancelamento e sessão própria; não encerra P1-02 nem ativa o worker. Sem migration nova."
         },
         {
@@ -1723,19 +1749,20 @@
     }
   ],
   "verificationAtHead": {
-    "sha": "9206362150c06febfc269e43a8e10a9d672c295e",
+    "sha": "9d15a14da698e3477334a9ff743fe8b9ad306b6e",
     "sql": {
-      "runId": 46779668447,
+      "runId": 46787310608,
       "result": "success",
       "services": 7
     },
     "types": {
-      "runId": 46779668535,
-      "result": "success"
+      "runId": 46787310400,
+      "result": "identity_lane_failed; numeric duration and RowList typing fixes pending final SHA; other lanes not waived"
     },
-    "interfaces": { "runId": 46779668540, "result": "success" },
-    "globalCi": { "runId": 46779668518, "result": "cancelled_by_pending_concurrency_replacement" },
-    "qualification": "Base integrada antes da página de acompanhamento por referência, da fixture nativa Pinta e da entrega A7. Não cobre esses deltas, não comprova rollout e não equivale à homologação da fase1."
+    "interfaces": { "runId": 46787310434, "result": "success" },
+    "authImage": { "runId": 46787310514, "result": "success" },
+    "globalCi": { "runId": 46787310491, "result": "pending_at_recording" },
+    "qualification": "Integra A7f092 e migração operacional inicial, antes do endurecimento contra desconexão e das duas correções A7. Não cobre esses deltas, não comprova rollout e não equivale à homologação da fase1."
   },
-  "updatedAt": "2026-11-30T03:39:04.936345+00:00"
+  "updatedAt": "2026-12-02T01:40:09Z"
 }

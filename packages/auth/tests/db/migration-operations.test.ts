@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { setTimeout } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
+import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
@@ -33,6 +34,7 @@ type Sql = ReturnType<typeof postgres>
 const migrationsFolder = fileURLToPath(
   new URL('../../src/infrastructure/persistence/drizzle/migrations', import.meta.url),
 )
+const currentMigrationCount = readMigrationFiles({ migrationsFolder }).length
 const originalFolder = fileURLToPath(
   new URL(
     '../../../../docs/implantacao/fase-1/evidencias/p1-02/auth-0049-0050-original',
@@ -130,7 +132,7 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
           select to_regclass('drizzle.auth_migrations')::text as journal`
         expect(state?.journal).toBe(null)
         await migrateAuthDatabase(url)
-        expect(await journal(sql)).toHaveLength(50)
+        expect(await journal(sql)).toHaveLength(currentMigrationCount)
       } finally {
         await holder`select pg_advisory_unlock_all()`
         await holder.end({ timeout: 3 })
@@ -143,8 +145,8 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
     await withDatabase(async (sql, url) => {
       await Promise.all([migrateAuthDatabase(url), migrateAuthDatabase(url)])
       const entries = await journal(sql)
-      expect(entries).toHaveLength(50)
-      expect(new Set(entries.map((entry) => entry.hash)).size).toBe(50)
+      expect(entries).toHaveLength(currentMigrationCount)
+      expect(new Set(entries.map((entry) => entry.hash)).size).toBe(currentMigrationCount)
       await ensureProfileRequestIndexes(sql)
     })
   }, 45_000)
@@ -197,7 +199,7 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
           await holder.end({ timeout: 3 })
         }
         await migrateAuthDatabase(url)
-        expect(await journal(sql)).toHaveLength(50)
+        expect(await journal(sql)).toHaveLength(currentMigrationCount)
       })
     } finally {
       await removeTemporaryFixture(prefix, 'auth-migration-prefix-')
@@ -208,14 +210,14 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
     await withDatabase(async (sql, url) => {
       await migrateAuthDatabase(url)
       const first = await journal(sql)
-      expect(first).toHaveLength(50)
+      expect(first).toHaveLength(currentMigrationCount)
       const indices = await sql<{ name: string; valid: boolean; ready: boolean }[]>`
         select c.relname as name, i.indisvalid as valid, i.indisready as ready
         from pg_index i join pg_class c on c.oid=i.indexrelid
         join pg_namespace n on n.oid=c.relnamespace
         where n.nspname='auth' and c.relname in ${sql(PROFILE_REQUEST_INDEXES.map((s) => s.name))}
         order by c.relname`
-      expect(indices).toEqual(
+      expect([...indices]).toEqual(
         PROFILE_REQUEST_INDEXES.map((s) => ({ name: s.name, valid: true, ready: true })).sort(
           (a, b) => a.name.localeCompare(b.name),
         ),

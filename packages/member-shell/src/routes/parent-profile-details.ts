@@ -1,7 +1,7 @@
 import {
   EditParentProfileDetailsCommandSchema,
+  ParentProfileDetailsReadSchema,
   ParentProfileDetailsReceiptSchema,
-  ParentProfileDetailsSchema,
 } from '@sistemazero/core/family-identity'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -48,8 +48,7 @@ function upstreamError(result: GatewayResponse) {
     return code === 'PARENT_REAUTH_REQUIRED'
       ? error('PARENT_REAUTH_REQUIRED', 'Entre novamente para alterar o cadastro.', 403)
       : error('FORBIDDEN', 'Este cadastro não está disponível para sua conta.', 403)
-  // Any 404 means "not a canonical profile you lead": the page keeps the legacy editor.
-  if (result.status === 404)
+  if (result.status === 404 && code === 'PROFILE_NOT_FOUND')
     return error('PROFILE_NOT_FOUND', 'Este cadastro não está disponível para sua conta.', 404)
   if (result.status === 409) {
     const messages: Record<string, string> = {
@@ -60,7 +59,8 @@ function upstreamError(result: GatewayResponse) {
       PROFILE_DETAILS_REQUEST_CONFLICT:
         'Esta tentativa já foi usada para outra alteração. Abra o cadastro de novo.',
     }
-    if (code && code in messages) return error(code, messages[code] as string, 409)
+    const message = code ? messages[code] : undefined
+    if (code && message) return error(code, message, 409)
   }
   if (result.status === 400 && code === 'PROFILE_AGE_RESTRICTED')
     return error(
@@ -88,7 +88,7 @@ export function createParentProfileDetailsRoutes(
       })
       request.signal.throwIfAborted()
       if (result.status !== 200) return upstreamError(result)
-      const parsed = ParentProfileDetailsSchema.safeParse(result.body)
+      const parsed = ParentProfileDetailsReadSchema.safeParse(result.body)
       if (!parsed.success || parsed.data.profileId !== profileId.data) return unavailable()
       return response(parsed.data)
     },

@@ -25,6 +25,15 @@ import { ChildConsents } from './child-consents'
  * (desligada, o hub fecha o Clube inteiro para esta criança, regra adotada 71).
  */
 export function ChildLimits({ profileId, name }: { profileId: string; name: string }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <ChildControlSettings key={`controls:${profileId}`} profileId={profileId} name={name} />
+      <ChildConsents key={`consents:${profileId}`} profileId={profileId} name={name} />
+    </div>
+  )
+}
+
+function ChildControlSettings({ profileId, name }: { profileId: string; name: string }) {
   const [controls, setControls] = useState<ParentControls | null>(null)
   /** `missing` = o perfil não foi achado (tentar de novo não resolve); `transient` = falha passageira. */
   const [failed, setFailed] = useState<'missing' | 'transient' | null>(null)
@@ -82,7 +91,7 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
     }
   }
 
-  // As autorizações moram no Auth: continuam disponíveis mesmo quando as chaves do Members falham.
+  // Autorizações são um componente irmão independente, inclusive durante esta leitura.
   if (failed === 'missing')
     return (
       <div className="flex flex-col gap-4">
@@ -90,7 +99,6 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
           Os limites deste perfil ainda não estão disponíveis. Se precisar, fale com o Atendimento
           em Ajuda.
         </p>
-        <ChildConsents profileId={profileId} name={name} />
       </div>
     )
   if (failed)
@@ -99,7 +107,6 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
         <p className="kids-carta p-5 text-muted-foreground text-sm">
           Não foi possível abrir os limites agora. Tente de novo daqui a pouco.
         </p>
-        <ChildConsents profileId={profileId} name={name} />
       </div>
     )
   if (controls === null)
@@ -208,8 +215,6 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
           onChange={(on) => void save({ clube: on }, 'clube')}
         />
       </section>
-
-      <ChildConsents profileId={profileId} name={name} />
 
       <div className="kids-carta flex items-start gap-3 p-5 text-sm">
         <HeartHandshake className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />

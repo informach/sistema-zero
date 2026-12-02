@@ -384,6 +384,15 @@ export const ParentProfileDetailsSchema = z
   })
   .readonly()
 export type ParentProfileDetails = z.infer<typeof ParentProfileDetailsSchema>
+/** Positive server proof for the temporary pre-backfill editor; absence/error never proves legacy. */
+export const LegacyParentProfileDetailsSchema = z
+  .strictObject({ kind: z.literal('legacy_profile'), profileId: IdentityUuidSchema })
+  .readonly()
+export const ParentProfileDetailsReadSchema = z.union([
+  ParentProfileDetailsSchema,
+  LegacyParentProfileDetailsSchema,
+])
+export type ParentProfileDetailsRead = z.infer<typeof ParentProfileDetailsReadSchema>
 export const ParentProfileDetailsReceiptSchema = z
   .strictObject({
     requestId: IdentityUuidSchema,

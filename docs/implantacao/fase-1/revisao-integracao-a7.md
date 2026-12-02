@@ -1,5 +1,35 @@
 # Revisão da integração A7 — rotas parentais
 
+## Entrega complementar f092 e correções da coordenação
+
+Integrada no9d15a14da sem conflito e sem perder correções anteriores. A revisão
+encontrou dois problemas, corrigidos pela coordenadora:
+
+- Um404 não distinguia legado de falta de autoridade principal ou de rota
+  ausente. O Auth agora responde200 com `{kind:'legacy_profile',profileId}`
+  apenas para perfil próprio ativo, custódia nula e sem qualquer histórico de
+  guarda, sob sessão atual. BFF/cliente validam a prova e o alvo.404 conhecido
+  é recusa de cadastro; desconhecido vira503. Nenhum erro abre o editor antigo.
+  PATCH legado mantém suas próprias guardas transacionais; o principal
+  canônico continua usando CAS. Perfil alheio, arquivado, migrado e guarda
+  revogada não recebem prova de legado.
+- O retorno inicial de carregamento dos controles impedia montar autorizações.
+  ControlesMembers e consentimentosAuth agora são irmãos com chave do perfil.
+  Consulta pendente/falha dos limites não bloqueia a decisão; chegada tardia não
+  remonta o cartão nem apaga sua marca de leitura ou a tentativa em curso.
+
+BFF9/69, Kids20/78, SQLparental13/79 e HTTP+scanner148/614 passaram. Duas
+revisões finais independentes não encontraram novos problemas no recorte.
+Browser integrado de cadastro e Limites, responsivo320/390/768/1280, foi
+acrescentado ao workflow existente. Usa componentes, fontes e CSS reais e
+transporte controlado; só executa no GitHub, não substitui SQL ou implantação.
+
+9d15a14da, antes deste ajuste, passou imagemAuth46787310514, SQL46787310608 e
+interfaces46787310434; art-slots4passed/2.7min. Esses resultados não qualificam
+o delta seguinte, a ativação de família real, a remoção adulta ou a fase inteira.
+
+## Primeira entrega de composição
+
 Entrega externa cd05e81d1, publicada por merge6bc2e4312, revisada e integrada
 pela coordenação sem perder as correções de recuperação Admin e de QA Pinta.
 Nenhuma etapa foi encerrada por esta integração.

@@ -27,11 +27,11 @@ só sai com subjectKindadult e conta de proveniência coerente; null/contradiç�
 vai para ambiguidade. Avaliação de curso sem namespace histórico é ambígua.
 Bindings adultos permanecem como metadados de classificação, contados à parte.
 
-- [ ] Acrescentar SQL RED com troca das audiências dos cursos, UUID igual,
+- [x] Acrescentar SQL RED com troca das audiências dos cursos, UUID igual,
   binding infantil/adulto, progresso sem binding e certificados com/sem sujeito.
-- [ ] Substituir subqueries do catálogo por binding histórico; separar passos
+- [x] Substituir subqueries do catálogo por binding histórico; separar passos
   de retenção ambígua; manter fatos explicitamente segmentados por audience.
-- [ ] Provar exclusão adulta histórica, criança intacta, legado ambíguo contado
+- [x] Provar exclusão adulta histórica, criança intacta, legado ambíguo contado
   e replay imutável no banco descartável da suíte access-rights.
 
 ## Unidade2: Hub
@@ -42,16 +42,21 @@ namespace histórico de sujeito: preservar e contar como ambiguous_<tabela>,
 sem juntar ao catálogo atual. Appeals.spaceAudience é snapshot histórico
 próprio e continua autorizando exclusão apenasadult. Não retirar esse filtro.
 
-- [ ] Acrescentar SQL RED que troca as audiências dos espaços antes da purga:
+- [x] Acrescentar SQL RED que troca as audiências dos espaços antes da purga:
   interações do UUID igual permanecem e appeals seguem seu snapshot original.
-- [ ] Remover classificação por espaços/canais/tópicos atuais e explicitar as
+- [x] Remover classificação por espaços/canais/tópicos atuais e explicitar as
   retenções ambíguas no recibo da políticav2.
-- [ ] Provar retorno imutável/replay, ausência de efeitos sem confirmação e
+- [x] Provar retorno imutável/replay, ausência de efeitos sem confirmação e
   transação atômica. Banco loopback criado e removido com nome validado próprio.
 
 ## Aceite do recorte
 
-- [ ] Revisão independente e Biome dirigido; SQL dos dois serviços sem skips.
-- [ ] Registrar prova e novas políticas sem afirmar limpeza final ou completar
+- [x] Revisão independente e Biome dirigido; SQL dos dois serviços sem skips.
+- [x] Registrar prova e novas políticas sem afirmar limpeza final ou completar
   P1-02.046002 cerca de escritores e046003 destinação/aceite de retenções seguem
   abertos; worker permanece false. Tipos/SQL remotos do novo SHA são obrigatórios.
+
+Qualificação do recorte: SQL Members4/32 e Hub3/17, revisão final limpa;
+base920636215 passou tipos46779668535 e SQL46779668447. O conjunto9d15a14da
+passou novamente SQL46787310608 nos sete serviços. Prova de046001, sem
+qualificar046002/003, purga remota ou conclusão da fase.

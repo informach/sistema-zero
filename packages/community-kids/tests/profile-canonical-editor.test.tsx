@@ -6,8 +6,8 @@ import type { ProfileView } from '../src/lib/types'
 
 /**
  * Cadastro canônico (P1-02): o editor da aba Perfil pergunta ao servidor. Perfil com custódia
- * familiar é editado pela rota canônica com versões e requestId; a leitura que responde 404 (perfil
- * antigo ou responsável secundário) mantém o PATCH de antes. Outras falhas não caem no antigo.
+ * familiar é editado pela rota canônica com versões e requestId; só uma prova positiva do Auth
+ * permite o editor antigo. Responsável secundário e falhas404 não autorizam essa alternativa.
  */
 
 const id = '11111111-1111-4111-8111-111111111111'
@@ -165,10 +165,10 @@ describe('editor do perfil com cadastro canônico', () => {
     expect(destinos).toHaveLength(0)
   })
 
-  it('perfil antigo (404): o editor de antes continua, com o PATCH de sempre', async () => {
+  it('perfil antigo comprovado pelo Auth: continua no editor temporário, com PATCH legado protegido', async () => {
     serve((call) =>
       call.method === 'GET'
-        ? Response.json({ error: { code: 'PROFILE_NOT_FOUND', message: 'x' } }, { status: 404 })
+        ? Response.json({ kind: 'legacy_profile', profileId: id })
         : Response.json({ profile: { ...perfil, publicNickname: 'Fada' } }),
     )
     const { container } = render(<ProfileEditor profile={perfil} embedded />)
@@ -178,6 +178,18 @@ describe('editor do perfil com cadastro canônico', () => {
     await waitFor(() => expect(destinos).toHaveLength(1))
     expect(calls.find((c) => c.method === 'PATCH')?.url).toBe(`/api/profiles/${id}`)
   })
+
+  for (const code of ['PROFILE_NOT_FOUND', 'NOT_FOUND'])
+    it(`404 ${code} não oferece o editor antigo nem tenta escrever`, async () => {
+      serve(() =>
+        Response.json({ error: { code, message: 'Cadastro indisponível.' } }, { status: 404 }),
+      )
+      const { container } = render(<ProfileEditor profile={perfil} embedded />)
+      await screen.findByRole('button', { name: 'Tentar de novo' })
+      expect(container.querySelector('form') === null).toBe(true)
+      expect(screen.queryByRole('checkbox', { name: /Perfil público/ }) === null).toBe(true)
+      expect(calls.some((call) => call.method === 'PATCH')).toBe(false)
+    })
 
   it('falha que não é 404 não cai no editor antigo: pede para tentar de novo', async () => {
     let fail = true

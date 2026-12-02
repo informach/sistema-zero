@@ -95,15 +95,30 @@ describe('canonical parent profile details BFF', () => {
     expect((await routes.GET(request(), context('../me'))).status).toBe(400)
   })
 
-  test('a non-canonical profile answers 404 so the page keeps the legacy editor', async () => {
+  test('only a positive, correlated legacy proof opens the temporary legacy editor', async () => {
+    const proof = { kind: 'legacy_profile', profileId }
+    const positive = fixture(parent, proof)
+    const response = await positive.routes.GET(request(), context())
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual(proof)
+    const wrongTarget = fixture(parent, { ...proof, profileId: parentId })
+    expect((await wrongTarget.routes.GET(request(), context())).status).toBe(503)
+  })
+
+  test('known missing authority stays unavailable; route/infrastructure 404 never proves legacy', async () => {
+    const known = fixture(parent, { error: { code: 'PROFILE_NOT_FOUND', message: 'x' } }, 404)
+    const denied = await known.routes.GET(request(), context())
+    expect(denied.status).toBe(404)
+    expect((await denied.json()).error.code).toBe('PROFILE_NOT_FOUND')
     for (const body of [
-      { error: { code: 'PROFILE_NOT_FOUND', message: 'x' } },
       { error: 'NOT_FOUND' },
+      { error: { code: 'NOT_FOUND' } },
+      'missing route',
     ]) {
       const { routes } = fixture(parent, body, 404)
       const result = await routes.GET(request(), context())
-      expect(result.status).toBe(404)
-      expect((await result.json()).error.code).toBe('PROFILE_NOT_FOUND')
+      expect(result.status).toBe(503)
+      expect((await result.json()).error.code).toBe('SERVICE_UNAVAILABLE')
     }
   })
 

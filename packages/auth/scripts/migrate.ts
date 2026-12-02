@@ -17,8 +17,8 @@ export async function migrateAuthDatabase(databaseUrl: string) {
     connect_timeout: 5,
     max_lifetime: 0,
     connection: {
-      lock_timeout: '5000ms',
-      statement_timeout: '120000ms',
+      lock_timeout: 5000,
+      statement_timeout: 120000,
       application_name: 'sistema-zero-auth-migrator',
     },
     onclose: () => {
