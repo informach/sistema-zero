@@ -1,0 +1,430 @@
+{
+  "environment": "staging",
+  "scope": "P1-02 A1+A2 etapa1; P1-02 permanece aberta",
+  "source": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
+  "remote": {
+    "types": {
+      "run": 46924502504,
+      "passed": 4
+    },
+    "sql": {
+      "run": 46924502481,
+      "passed": 7,
+      "p102RequiredProofExecuted": true,
+      "receiptAndConcurrentWriterRegressionsExecuted": true
+    },
+    "interfaces": {
+      "run": 46924503031,
+      "result": "success"
+    },
+    "global": {
+      "run": 46924502736,
+      "ciJob": 143621102417,
+      "verificationJobsPassed": 17,
+      "result": "success",
+      "totalJobsIncludingDeploymentPassed": 18
+    },
+    "deployment": {
+      "job": 143645940837,
+      "status": "success",
+      "completedAt": "2026-12-02T17:55:14Z"
+    }
+  },
+  "preflightBeforeMigration": "2026-12-02-preflight-classificacao.json",
+  "membersRuntime": {
+    "environment": "staging",
+    "observedAt": "2026-12-02T17:30:08.234Z",
+    "commit": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
+    "readOnly": true,
+    "checks": {
+      "plans": true,
+      "items": true,
+      "decisions": true,
+      "heads": true,
+      "result_hash_not_null": true,
+      "result_hash_check": true
+    },
+    "counts": {
+      "plans": 0,
+      "decisions": 0,
+      "heads": 0,
+      "invalid_seals": 0
+    },
+    "migrations": [
+      {
+        "tag": "0204_naive_sphinx",
+        "hash": "ed19b16c28e32d60adc432b7ec26e80a9b550bcd7b4e48418e46e2a8e4aafa83",
+        "when": 1796215423955,
+        "matchedHashAndClock": true
+      },
+      {
+        "tag": "0205_soft_jocasta",
+        "hash": "bf450959a5399be7c1507e1234c649463f213eb6023452d35eeb02631a8e27f5",
+        "when": 1796227679510,
+        "matchedHashAndClock": true
+      }
+    ]
+  },
+  "classification": {
+    "regularAdministrativeSession": true,
+    "planId": "3391e843-fc5f-4d5d-9327-e40790e85b3a",
+    "remainingPlanId": "fa0942b4-ecc5-4b10-a157-e698f6a112ce",
+    "coverage": {
+      "checkedAt": "2026-12-02T18:26:35.005Z",
+      "unboundSubjects": 3,
+      "unboundLessons": 20,
+      "bySource": {
+        "lessonSectionProgress": 17,
+        "lessonEvidence": 0,
+        "lessonNavigation": 7,
+        "lessonBlockProgress": 17,
+        "learningAttempts": 0,
+        "lessonCompletions": 14,
+        "lessonProgress": 0,
+        "quizAttempts": 0,
+        "studioSubmissions": 0,
+        "galleryCopyAttempts": 0,
+        "studioLessonBindings": 0
+      },
+      "heads": {
+        "classified": 16,
+        "needsReview": 3
+      }
+    },
+    "coverageStatus": 200,
+    "previewStatus": 200,
+    "remainingJustified": true,
+    "remaining": [
+      {
+        "identityCase": "inactive",
+        "lessons": 1,
+        "decisionId": "0a57fedd-8b26-4d59-96bf-965e17ac8800"
+      },
+      {
+        "identityCase": "inactive",
+        "lessons": 5,
+        "decisionId": "c1351358-f37b-4519-9191-52f8ea063785"
+      },
+      {
+        "identityCase": "inactive",
+        "lessons": 14,
+        "decisionId": "63a2cfcf-8ef9-45df-b1e5-d11edfd9d716"
+      }
+    ],
+    "httpRequests": 27,
+    "allRequestsSuccessful": true,
+    "decisionRequests": [
+      {
+        "ms": 1043,
+        "status": 200
+      },
+      {
+        "ms": 1039,
+        "status": 200
+      },
+      {
+        "ms": 580,
+        "status": 200
+      }
+    ],
+    "cohortPreviewRoundTripMs": 370,
+    "alerts": [],
+    "initialCoverage": {
+      "checkedAt": "2026-12-02T17:54:54.117Z",
+      "unboundSubjects": 19,
+      "unboundLessons": 91,
+      "bySource": {
+        "lessonSectionProgress": 42,
+        "lessonEvidence": 41,
+        "lessonNavigation": 68,
+        "lessonBlockProgress": 39,
+        "learningAttempts": 20,
+        "lessonCompletions": 46,
+        "lessonProgress": 0,
+        "quizAttempts": 23,
+        "studioSubmissions": 10,
+        "galleryCopyAttempts": 0,
+        "studioLessonBindings": 24
+      },
+      "heads": {
+        "classified": 0,
+        "needsReview": 0
+      }
+    },
+    "emptyTailPlanId": "1a35a0a6-afe9-46bf-99ae-f121c5c11fa8",
+    "emptyTailSubjects": 0,
+    "adultRecorded": 9,
+    "learnerRecorded": 7,
+    "needsReviewRecorded": 3,
+    "refused": 0,
+    "stage2Released": true,
+    "status": "qualified_with_justified_inactive_reviews",
+    "remainingReason": "Auth atual indica inativo ou arquivado; preservar fatos sem inferir namespace pelo curso atual, sem preenchimento, acesso ou perfil canônico, até regularização.",
+    "ui": {
+      "tablet": {
+        "viewportWidth": 768,
+        "documentWidth": 754,
+        "horizontalOverflow": false,
+        "screenshotInspected": true
+      },
+      "mobile": {
+        "viewportWidth": 390,
+        "documentWidth": 376,
+        "horizontalOverflow": false,
+        "layoutMetricsChecked": true
+      },
+      "adminIdentityPreserved": true,
+      "viewportRestored": true
+    },
+    "limits": [
+      "A coorte real medida tem 19 pessoas; não constitui benchmark de 200 pessoas ou grandes históricos.",
+      "Os writers antigos seguem ativos até a etapa 2; recapturar e reconciliar fatos tardios antes do corte.",
+      "P1-02 não concluída; P1-10, remoçãoV2, fontes de acesso e produção não liberadas por este aceite parcial."
+    ],
+    "lateReconciliation": {
+      "observedLateUnbound": {
+        "subjects": 4,
+        "lessons": 21,
+        "checkedAt": "2026-12-02T18:23:34.687Z"
+      },
+      "latePlanId": "79f4ee4b-975f-4134-b13c-553836720948",
+      "lateCase": "one new navigation lesson for an already classified active learner",
+      "lateRecorded": 1,
+      "newCanonicalProfiles": 0,
+      "additionalOriginFills": 0,
+      "coverage": {
+        "checkedAt": "2026-12-02T18:26:35.005Z",
+        "unboundSubjects": 3,
+        "unboundLessons": 20,
+        "bySource": {
+          "lessonSectionProgress": 17,
+          "lessonEvidence": 0,
+          "lessonNavigation": 7,
+          "lessonBlockProgress": 17,
+          "learningAttempts": 0,
+          "lessonCompletions": 14,
+          "lessonProgress": 0,
+          "quizAttempts": 0,
+          "studioSubmissions": 0,
+          "galleryCopyAttempts": 0,
+          "studioLessonBindings": 0
+        },
+        "heads": {
+          "classified": 16,
+          "needsReview": 3
+        }
+      },
+      "statuses": [
+        200,
+        200
+      ],
+      "qualified": true,
+      "results": [
+        "Registrada"
+      ],
+      "alerts": []
+    },
+    "closingRecheck": {
+      "observedLateUnbound": {
+        "subjects": 4,
+        "lessons": 21,
+        "checkedAt": "2026-12-02T18:23:34.687Z"
+      },
+      "latePlanId": "79f4ee4b-975f-4134-b13c-553836720948",
+      "lateCase": "one new navigation lesson for an already classified active learner",
+      "lateRecorded": 1,
+      "newCanonicalProfiles": 0,
+      "additionalOriginFills": 0,
+      "coverage": {
+        "checkedAt": "2026-12-02T18:26:35.005Z",
+        "unboundSubjects": 3,
+        "unboundLessons": 20,
+        "bySource": {
+          "lessonSectionProgress": 17,
+          "lessonEvidence": 0,
+          "lessonNavigation": 7,
+          "lessonBlockProgress": 17,
+          "learningAttempts": 0,
+          "lessonCompletions": 14,
+          "lessonProgress": 0,
+          "quizAttempts": 0,
+          "studioSubmissions": 0,
+          "galleryCopyAttempts": 0,
+          "studioLessonBindings": 0
+        },
+        "heads": {
+          "classified": 16,
+          "needsReview": 3
+        }
+      },
+      "statuses": [
+        200,
+        200
+      ],
+      "qualified": true,
+      "results": [
+        "Registrada"
+      ],
+      "alerts": []
+    },
+    "additionalLearnerDecision": 1,
+    "consolidated": {
+      "adultSubjects": 9,
+      "learnerSubjects": 7,
+      "adultLessonBindings": 16,
+      "learnerLessonBindings": 56,
+      "uniqueBindings": 72,
+      "decisions": 20,
+      "heads": 19,
+      "canonicalLearners": 7,
+      "originFills": 8
+    }
+  },
+  "noProductionChanges": true,
+  "noCustomerChargesGrantsOrMessages": true,
+  "verifiedServices": [
+    {
+      "name": "gateway",
+      "id": "6e24dcf9-d3c4-4e5b-a0a1-60d7cf03b4ab",
+      "status": "SUCCESS",
+      "sha": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74"
+    },
+    {
+      "name": "members",
+      "id": "cfa3588e-7d6f-42e7-8ecf-2aa51e4ca0c6",
+      "status": "SUCCESS",
+      "sha": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74"
+    },
+    {
+      "name": "auth",
+      "id": "aed3b49c-a83d-4bd7-8e0d-72bafcb6fe19",
+      "status": "SUCCESS",
+      "sha": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74"
+    },
+    {
+      "name": "admin",
+      "id": "84d14e6b-3411-41a1-945d-4a35cb3cf347",
+      "status": "SUCCESS",
+      "sha": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74"
+    }
+  ],
+  "membersRuntimeAfterOperation": {
+    "environment": "staging",
+    "observedAt": "2026-12-02T18:26:36.505Z",
+    "commit": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
+    "readOnly": true,
+    "checks": {
+      "plans": true,
+      "items": true,
+      "decisions": true,
+      "heads": true,
+      "result_hash_not_null": true,
+      "result_hash_check": true
+    },
+    "counts": {
+      "plans": 4,
+      "decisions": 20,
+      "heads": 19,
+      "invalid_seals": 0
+    },
+    "summary": {
+      "decisions": 20,
+      "classified": 17,
+      "reviews": 3,
+      "adult_lessons": 16,
+      "learner_lessons": 56,
+      "learner_gates": 8,
+      "learner_profiles": 7,
+      "learner_creator_accounts": 5,
+      "effects": 72,
+      "invalid_reasons": 0,
+      "evidence_fills": 8,
+      "submission_fills": 0,
+      "matching_canonical_learners": 7
+    },
+    "bindings": {
+      "expected": 72,
+      "unique_expected": 72,
+      "matching": 72
+    },
+    "migrations": [
+      {
+        "tag": "0204_naive_sphinx",
+        "hash": "ed19b16c28e32d60adc432b7ec26e80a9b550bcd7b4e48418e46e2a8e4aafa83",
+        "when": 1796215423955,
+        "matchedHashAndClock": true
+      },
+      {
+        "tag": "0205_soft_jocasta",
+        "hash": "bf450959a5399be7c1507e1234c649463f213eb6023452d35eeb02631a8e27f5",
+        "when": 1796227679510,
+        "matchedHashAndClock": true
+      }
+    ]
+  },
+  "handoff": "../repasse-p1-02-a1-a2-etapa-2.md",
+  "laterUserDirection": {
+    "resumeP102Stage2Now": true,
+    "preservePartialP110Commits": [
+      "7d579dd29",
+      "26ea8b8c5",
+      "3cb0e8f1e"
+    ],
+    "P110ReviewedOrAccepted": false,
+    "qualifiedRuntimeSourceStill": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
+    "preservedP110Migration": "0206_milky_microbe"
+  },
+  "membersRuntimeAfterInitialOperation": {
+    "environment": "staging",
+    "observedAt": "2026-12-02T18:04:33.543Z",
+    "commit": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
+    "readOnly": true,
+    "checks": {
+      "plans": true,
+      "items": true,
+      "decisions": true,
+      "heads": true,
+      "result_hash_not_null": true,
+      "result_hash_check": true
+    },
+    "counts": {
+      "plans": 3,
+      "decisions": 19,
+      "heads": 19,
+      "invalid_seals": 0
+    },
+    "summary": {
+      "decisions": 19,
+      "classified": 16,
+      "reviews": 3,
+      "adult_lessons": 16,
+      "learner_lessons": 55,
+      "learner_gates": 7,
+      "learner_creator_accounts": 5,
+      "effects": 71,
+      "invalid_reasons": 0,
+      "evidence_fills": 8,
+      "submission_fills": 0,
+      "matching_canonical_learners": 7
+    },
+    "bindings": {
+      "expected": 71,
+      "unique_expected": 71,
+      "matching": 71
+    },
+    "migrations": [
+      {
+        "tag": "0204_naive_sphinx",
+        "hash": "ed19b16c28e32d60adc432b7ec26e80a9b550bcd7b4e48418e46e2a8e4aafa83",
+        "when": 1796215423955,
+        "matchedHashAndClock": true
+      },
+      {
+        "tag": "0205_soft_jocasta",
+        "hash": "bf450959a5399be7c1507e1234c649463f213eb6023452d35eeb02631a8e27f5",
+        "when": 1796227679510,
+        "matchedHashAndClock": true
+      }
+    ]
+  }
+}

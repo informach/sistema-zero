@@ -1,5 +1,17 @@
 # Implementação da fase 1
 
+Direção posterior02/12: usuária determinou retomar agora A1+A2 etapa 2 e
+preservar os commits parciais P1-10 7d579dd29/26ea8b8c5/3cb0e8f1e, ainda sem aceite.
+
+02/12: A1+A2 etapa 1 qualificada na staging ceba6c387:18 jobs/CI/deploy46924502736
+verdes;72 vínculos classificados e conferidos,3 inativos/20 vínculos com revisões
+justificadas. Repasse da etapa 2 registrado e liberado à frente externa.
+P1-02 aberta; P1-10/corte de licenças/remoção V2/produção não liberados.
+
+02/12: ceba6c387 passou tipos 46924502504, seteSQL 46924502481,
+interfaces 46924503031 e17 jobs/ci46924502736. Deploy143645940837 em execução;
+classificação/cobertura ainda pendentes. Etapa2/P1-10 aguardam; P1-02 aberta.
+
 02/12: P1-02 A1+A2 etapa1 entregue f421; root revisou e corrigiu053.0205 oficial,
 SQL290/1331 e demais testes dirigidos verdes, revisão limpa. Gates/implantação/
 classificação ainda pendentes, P1-02 aberta e etapa2/P1-10 aguardando cobertura.

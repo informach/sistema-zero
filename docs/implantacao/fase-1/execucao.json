@@ -14,10 +14,18 @@
   "releaseState": "not_released",
   "executionProtocol": {
     "changedOn": "2026-12-02",
-    "direction": "Direção02/12: recebida entrega parcial f4216447a da P1-02 A1+A2 etapa1 para revisão, ajustes, implantação e classificação pela coordenação. P1-02 continua aberta; etapa2 externa só após cobertura qualificada, P1-10 parada. Correções053 pertencem à root. P1-05/P1-09 e aceite P1-03 continuam com pendências próprias. Não integrar6bfa7a7f4 inteiro; Funnel0028 publicada é imutável. Nenhum aceite/liberação presumido.",
+    "direction": "Direção posterior02/12 da usuária: retomar agora A1+A2 etapa 2 da P1-02 e preservar os contratos parciais P1-10 7d579dd29/26ea8b8c5/3cb0e8f1e, ainda sem revisão/aceite. A etapa 1 foi revisada, corrigida e qualificada na staging ceba6c387; cobertura final somente três inativos com revisões justificadas. Repasse próprio liberado à frente externa, revisão/ajustes/integração com a coordenação. P1-02 aberta; não avançar novo bloco P1-10 antes da entrega solicitada. P1-05/P1-09 e aceite P1-03 mantêm pendências próprias. Não integrar 6bfa7a7f4 inteiro nem reescrever Funnel0028. Sem venda, corte de licenças, remoçãoV2 ou produção por este aceite parcial.",
     "activeTask": "P1-02",
+    "classificationGate": {
+      "status": "qualified_with_justified_inactive_reviews",
+      "sourceSha": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
+      "stage2ReleasedToExternalFront": true,
+      "handoff": "docs/implantacao/fase-1/repasse-p1-02-a1-a2-etapa-2.md",
+      "P1_02Complete": false,
+      "P1_10Released": false
+    },
     "parallelAuthorizedTasks": ["P1-02", "P1-09"],
-    "externalFrontHandoff": "Repasse P1-09 autorizado pela direção02/12, em docs/implantacao/fase-1/repasse-implementacao-p1-09.md. Módulos próprios Core/Members/Admin; registrar hooks e próxima migration livre antes de editar/gerar. P1-05 financeira exclusivamente com a coordenação; sete achados adicionais em revisao-complementar-p1-05.md. A outra frente P1-02/P1-10 segue seu escopo já definido; nenhuma nova tarefa inferida para ela. Todos os ajustes são da coordenação.",
+    "externalFrontHandoff": "P1-02: a usuária determinou retomada imediata de A1+A2 etapa 2, em docs/implantacao/fase-1/repasse-p1-02-a1-a2-etapa-2.md. Preservar P1-10 parcial 7d579dd29/26ea8b8c5/3cb0e8f1e, sem tratá-la como revisada. Reconciliar fatos tardios antes do corte. P1-09 entregue e em conferência; nenhuma nova etapa inferida. Ajustes, revisão, integração e aceite continuam com a coordenação; P1-05 financeira exclusivamente com ela.",
     "coordination": "docs/implantacao/fase-1/coordenacao-frentes.md",
     "efficiencyDocument": "docs/implantacao/fase-1/eficiencia-execucao.md",
     "efficiencyPolicy": "Nova organização autorizada01/12: duas implementadoras Claude Code e esta coordenadora. Prioridade de fechamento P1-02, outra frente P1-05; preservar P1-10. Blocos funcionais completos, testes dirigidos durante construção e regressão no fechamento ou por nova falha/alteração; tipos/build/browser pesados no GitHub. Coordenar arquivos/journals antes de colisões e não repetir revisões integrais por microajuste. Nenhum aceite ou gate dispensado.",
@@ -168,7 +176,58 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_lesson_history_stage1_qualified_on_staging",
+          "sourceSha": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
+          "globalCiAndDeploymentRun": 46924502736,
+          "globalJobsIncludingDeploymentPassed": 18,
+          "evidenceFile": "docs/implantacao/fase-1/evidencias/2026-12-02-classificacao-aprendizagem.json",
+          "handoff": "docs/implantacao/fase-1/repasse-p1-02-a1-a2-etapa-2.md",
+          "classified": {
+            "adults": 9,
+            "adultLessonBindings": 16,
+            "learners": 7,
+            "learnerLessonBindings": 56
+          },
+          "remaining": {
+            "inactiveSubjects": 3,
+            "lessonBindings": 20,
+            "allHavePersistedNeedsReviewDecision": true
+          },
+          "databaseVerified": {
+            "decisions": 20,
+            "heads": 19,
+            "uniqueExpectedAndMatchedBindings": 72,
+            "canonicalLearners": 7,
+            "evidenceOriginFills": 8,
+            "submissionOriginFills": 0,
+            "invalidSeals": 0,
+            "classifiedDecisions": 17
+          },
+          "stage2ReleasedToExternalFront": true,
+          "qualification": "Cobertura qualificada por revisões justificadas, não zero. Captura inicial com 71 vínculos e reconciliação posterior de uma aula de navegação da mesma criança: 72 vínculos consolidados, 20 decisões e 19 heads. Sete crianças distintas; sem perfil ou origem extra no caso tardio. Os três inativos/20 vínculos continuam com motivo persistido. Sessão regular e confirmação infantil; migrations e serviços conferidos. Writers antigos seguem ativos: nova conferência no corte da etapa 2. P1-02 em andamento; P1-10 parcial preservada conforme direção posterior, sem aceite.",
+          "lateReconciliation": {
+            "planId": "79f4ee4b-975f-4134-b13c-553836720948",
+            "newNavigationLessonForExistingLearner": true,
+            "newCanonicalProfiles": 0,
+            "replacesPreviousDecision": true,
+            "qualifiedAt": "2026-12-02T18:26:35.005Z"
+          }
+        },
+        {
           "kind": "coordinator_lesson_history_review053_source_corrections",
+          "correctedSource": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
+          "remoteQualification": {
+            "typesRun": 46924502504,
+            "sqlRun": 46924502481,
+            "interfacesRun": 46924503031,
+            "globalRun": 46924502736,
+            "result": "all_four_types_seven_sql_interfaces_and_seventeen_global_jobs_including_ci_passed",
+            "p102RequiredProof": "five_scenarios_executed_and_passed_Auth_log_143615274384",
+            "review053Sql": "receipt_mutations_and_real_writer_race_passed_Members_log_143615274387",
+            "deployJob": 143645940837,
+            "deployment": "success_verified_actual_staging_sources_and_migrations",
+            "classification": "qualified_72_bound_3_inactive_subjects_20_lessons_with_persisted_review_reasons_stage2_released_P1_02_open_P1_10_paused"
+          },
           "deliveredSource": "f4216447a09e443fcf3dbb083b296878057938bd",
           "deliveryCiRun": 46896331611,
           "deliveryCiResult": "sixteen_verification_jobs_and_required_ci_passed_deploy_failed_before_Railway_502_baseline_attempt_jobs46866229637",
@@ -183,7 +242,7 @@
           "membersRoutesServiceProposal": { "passed": 14, "failed": 0, "assertions": 114 },
           "admin": { "passed": 7, "failed": 0, "assertions": 45 },
           "gateway": { "passed": 2, "failed": 0, "assertions": 48 },
-          "scope": "Request reconstructed and checked; versioned immutable result seal, unique assignments/effects and beforeHash tied to captured plan. Same-statement raw/expected normalized SQL hash before binding, post-effect compares sole allowed NULL-to-owner transform, including fills0. Independent final delta review clean. Admin lost-ACK copy corrected with51adults/two-batch test. 0204/published journal prefix preserved; staging tables absent/zero decisions preflight justifies strict new column without retrospective seal. New SHA gates/deploy, real Admin classification and final coverage remain pending. Regular administrative browser session available. Stage2/P1-10 not started; P1-02 not complete. No production changes, grants or financial effects."
+          "scope": "Correções 053 qualificadas em ceba6c387: comando/request_hash, selo versionado completo, efeitos únicos ligados à captura e pós-estado SQL limitado à origem NULL autorizada. Revisão independente e gates remotos aprovados; migrations e serviços conferidos, operação real com 71 vínculos e três revisões justificadas. Ajuste do aviso de resposta perdida também qualificado. Não remove o limite dos writers antigos após o commit; etapa 2 liberada à frente externa, P1-02 aberta e P1-10 parada. Sem produção, cobrança, concessão comercial ou mensagem real."
         },
         {
           "kind": "native_adult_fence_ci_fixture_and_type_regressions_corrected",
@@ -1282,9 +1341,9 @@
         }
       ],
       "limitations": [
-        "APIs familiares/convites/cadastro parental ainda não registradas. Autoedição do aluno integrada no Kids e qualificada em navegador0228; ativação familiar continua pendente.",
-        "Área parental integrada, criação/admissão completa por fonte e exclusão adultaV2 continuam em construção. Políticas e avaliação etária administrativas têm DI/UI; declaração etária integra a preparação local, mas cadastro/consumidores ainda não foram ativados. Backfill operacional não ativado.",
-        "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente."
+        "A7/A8 publicadas; o aceite integrado da P1-02 continua pendente da etapa 2 A1+A2 e da revisão/operação finais pela coordenação.",
+        "Classificação da staging qualificada por revisões justificadas: 71 vínculos classificados e três cadastros inativos com 20 vínculos preservados. Reconciliar fatos tardios antes do corte; a cobertura não é prova permanente.",
+        "Etapa 2 autoriza implementação dos consumidores e writers nativos, sem ativação automática de remoção V2, fontes P1-03, venda ou P1-10. Preservar a área adulta enquanto houver compras vigentes."
       ]
     },
     {

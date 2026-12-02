@@ -1,5 +1,52 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — fechamento após reconciliação tardia (18:26 UTC).**
+Uma navegação nova apareceu depois da classificação inicial. Captura 79f4ee4b-975f-4134-b13c-553836720948:
+mesma criança ativa e já canônica, uma aula nova; confirmação explícita e CAS
+do recibo anterior, sem novo perfil ou origem preenchida. Consolidado verificado
+no PostgreSQL: 72 bindings únicos,20 decisões,19 heads,7 canônicas distintas e 8 origens
+de evidências. Cobertura voltou a 3 inativos/20 vínculos, todos justificados.
+A etapa 2 está liberada; conferir fatos tardios novamente no corte.
+
+**02/12 — direção posterior da usuária: retomar agora A1+A2 etapa 2 da P1-02.**
+Após a qualificação da cobertura, a usuária escolheu retomar imediatamente a
+etapa 2 e preservar o trabalho parcial da P1-10. Manter os commits 7d579dd29,
+26ea8b8c5 e 3cb0e8f1e de contratos e persistência de bibliotecas; não desfazer, sobrescrever ou tratá-los
+como aceitos. A qualificação operacional abaixo vale para ceba6c387, não para
+essas publicações posteriores. Repasse técnico e prioridade de execução em
+repasse-p1-02-a1-a2-etapa-2.md. A frente externa retoma a P1-02; revisão e ajustes
+seguem com a coordenação. Não abrir outro bloco da P1-10 antes dessa entrega.
+
+**02/12 — etapa 1 A1+A2 qualificada na staging; repasse da etapa 2 registrado.**
+Fonte ceba6c387. CI 46924502736 completo e deploy 143645940837 aprovados; 18 jobs
+verdes. Members/Gateway/Auth/Admin confirmados SUCCESS no mesmo SHA.0204/0205
+conferidas por hash/carimbo, tabelas e restrições. Operação por sessão regular
+do Admin: 19 pessoas/91 vínculos pendentes →9 adultos/16 vínculos e 7 crianças/55 vínculos
+classificados. Confirmação explícita das crianças com aviso de até 5 famílias.
+Restam3 cadastros inativos/20 vínculos, todos com decisão needs_review e motivo;
+nenhum acesso/perfil concedido a eles. Conferência PostgreSQL readonly:19 decisões,
+19 heads,71 vínculos esperados/únicos/encontrados,7 canônicas coerentes,8 preenchimentos
+de origem em evidências e zero em entregas, zero selos inválidos/motivos ausentes.
+Todos os27 pedidos administrativos observados foram200; coorte real 19, prévia370 ms.
+Não é benchmark de200 pessoas. Evidência: evidencias/2026-12-02-classificacao-aprendizagem.json.
+
+**Liberada à frente P1-02 somente a implementação da etapa 2 A1+A2.** Repasse
+concreto: repasse-p1-02-a1-a2-etapa-2.md. Preservar0204/0205 e as três revisões;
+reconferir fatos tardios antes do corte, pois os writers antigos continuam ativos.
+Ajustes/revisão/integração/aceite continuam com a coordenação. P1-02 aberta e
+P1-10 parada até a entrega integral. Nenhum corte de licenças, remoção V2 ou produção.
+
+**02/12 — ceba6c387 qualificado no código; implantação em execução.**
+Tipos 46924502504 (quatro), SQL 46924502481 (sete), interfaces 46924503031 e
+17 jobs do CI 46924502736, incluindo ci, aprovados. Conferidos os logs: prova
+P1-02 com os cinco cenários e P102_TEST_REQUIRED=1 executada; adulterações
+do recibo e corrida do escritor real recusadas no PostgreSQL. Deploy-staging
+job 143645940837 começou pelo fluxo oficial. Não publicar durante a onda nem
+presumir rollout por checks verdes. Baseline Node readonly conferiu9376, sem
+acesso ao Railway. Prévia preparatória readonly conta19sujeitos/91aulas;
+isso não substitui cobertura, conferência e decisões pelas rotas administrativas.
+Nenhuma classificação remota. Etapa2/P1-10 continuam aguardando cobertura.
+
 **02/12 — P1-10 B2: Members0206_milky_microbe (frente Claude Code ex-P1-10).**
 Journal da staging conferido (terminava em0205_soft_jocasta); db:generate criou
 só as dez tabelas novas da biblioteca (activity_libraries/operations/activities/

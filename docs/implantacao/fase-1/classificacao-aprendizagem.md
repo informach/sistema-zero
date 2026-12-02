@@ -199,10 +199,40 @@ diferença entre a cobertura e as decisões.
 - **Admin:** modelo, BFF, componente (processo isolado, 2/14) e menu, num total de **26/158**.
 - Typecheck de Core, Members, Gateway e Admin sem erros; Biome limpo nos pacotes tocados.
 
-Pendentes:
-- os runs remotos do SHA corrigido pela coordenação;
-- a execução na staging (coordenação);
-- a etapa 2 (corte conjunto dos consumidores e retirada dos writers antigos).
+Estado atual: runs remotos e operação na staging qualificados em ceba6c387,
+conforme o registro abaixo. Pendente a etapa 2 (corte conjunto dos consumidores
+e retirada dos writers antigos), liberada à frente externa. P1-02 não concluída.
+
+## Operação da coordenação — 02/12/2026
+
+CI 46924502736 e deploy 143645940837 aprovados; 18 jobs verdes. Tipos 46924502504,
+SQL 46924502481 e interfaces 46924503031 aprovados. Members/Gateway/Auth/Admin
+confirmados SUCCESS no SHA ceba6c387.0204/0205 conferidas por hash/carimbo no
+journal real, com tabelas, NOTNULL e CHECK do selo. Sem selo retroativo.
+
+Sessão regular do Admin, sem impersonação. Captura 3391e843-fc5f-4d5d-9327-e40790e85b3a:
+19 pessoas/91 vínculos. Registrados primeiro9 adultos/16 vínculos, depois7 crianças/
+55 vínculos com a confirmação explícita e aviso de até 5 famílias. A captura
+1a35a0a6-afe9-46bf-99ae-f121c5c11fa8 depois do limite superior veio vazia.
+Nova captura desde o início, fa0942b4-ecc5-4b10-a157-e698f6a112ce, isolou os
+três inativos/20 vínculos. Todos receberam needs_review com motivo persistido:
+aguardar regularização no Auth, sem inferir espaço pelo curso nem criar acesso.
+
+Cobertura final:3 sujeitos/20 vínculos; heads: 16 classified / 3 needs_review. Todos os
+remanescentes correspondem exatamente aos três inativos revisados (1, 5 e 14 aulas).
+PostgreSQL readonly confirmou19 decisões/heads,71 vínculos únicos/esperados/
+encontrados,7 canônicas coerentes,8 origens de evidências preenchidas e zero em
+entregas, zero selos inválidos/motivos curtos. Nenhuma recusa na operação.
+
+Coorte real 19: prévia370 ms, cobertura inicial331 ms;27 pedidos administrativos
+observados, todos com status 200. Isso não mede 200 pessoas nem grandes históricos. Tablet768
+inspecionado visualmente; métricas768/390 sem transbordamento horizontal da página.
+Evidência agregada, sem dados pessoais: evidencias/2026-12-02-classificacao-aprendizagem.json.
+
+Critério satisfeito por revisões justificadas; etapa 2 liberada no repasse
+repasse-p1-02-a1-a2-etapa-2.md. Repetir a conferência antes do corte: os writers
+antigos ainda podem produzir fatos tardios. Não é liberação de P1-10, remoção V2,
+licenças, venda ou produção, nem conclusão da P1-02.
 
 ## Revisão da coordenação —053
 
@@ -223,8 +253,9 @@ não comprovados.0204 e prefixo do journal permanecem intactos.
 CI f421:16jobs+ci verdes, incluindo A8 f39503698/620eca45c (ancestrais conferidos).
 Deploy falhou502 na consulta do baseline antes de Railway; o cliente já tinha
 retentativa limitada. Novo código precisa seus gates; não publicar f421 com
-achados conhecidos nem contornar o baseline por deploy direto. P1-02 permanece
-aberta, etapa2/P1-10 paradas até cobertura qualificada.
+achados conhecidos nem contornar o baseline por deploy direto. A operação
+registrada acima qualificou a cobertura e liberou a etapa 2 à frente externa.
+P1-02 permanece aberta; P1-10 aguarda sua conclusão integral.
 
 ## Revisão independente de `3075ad251` (02/12/2026)
 
@@ -242,3 +273,19 @@ Dez achados, sete importantes e três menores, todos tratados no commit seguinte
 | 8 | Comentário do Gateway sobre a janela por transação | — | Corrigido junto com o #2 |
 | 9 | Travessão no texto visível do Admin | — | "Nenhuma" |
 | 10 | IDs no texto visível do Admin | — | Exceção justificada no `CLAUDE.md` do Admin: a página não busca nomes, e o código reabre a captura |
+
+## Reconciliação tardia antes do repasse
+
+Às 18:23 UTC, a nova conferência encontrou uma navegação criada depois da
+classificação inicial: quatro sujeitos/21 vínculos pendentes. A captura
+`79f4ee4b-975f-4134-b13c-553836720948` mostrou somente uma aula nova de criança
+ativa e já canônica, além dos três inativos conhecidos. A aula foi vinculada
+com nova confirmação explícita e CAS do recibo anterior, sem outro perfil ou
+preenchimento de origem.
+
+Conferência final às 18:26 UTC: 72 bindings únicos (16 adultos/56 infantis),
+20 decisões, 19 heads, sete canônicas distintas, oito origens de evidências
+preenchidas e zero selos inválidos. Permanecem somente os três inativos com
+20 vínculos e justificativas persistidas. A etapa 2 continua liberada, conforme
+a prioridade confirmada pela usuária. A existência desse fato tardio reforça
+a obrigação de reconciliar novamente no corte dos writers antigos.

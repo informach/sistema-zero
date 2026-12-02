@@ -1,5 +1,39 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — fechamento após reconciliação tardia (18:26 UTC).**
+Uma navegação nova apareceu depois da classificação inicial. Captura 79f4ee4b-975f-4134-b13c-553836720948:
+mesma criança ativa e já canônica, uma aula nova; confirmação explícita e CAS
+do recibo anterior, sem novo perfil ou origem preenchida. Consolidado verificado
+no PostgreSQL: 72 bindings únicos,20 decisões,19 heads,7 canônicas distintas e 8 origens
+de evidências. Cobertura voltou a 3 inativos/20 vínculos, todos justificados.
+A etapa 2 está liberada; conferir fatos tardios novamente no corte.
+
+**Direção posterior da usuária em 02/12:** retomar agora A1+A2 etapa 2 da P1-02
+e preservar a P1-10 parcial7d579dd29/26ea8b8c5/3cb0e8f1e. Esses contratos novos continuam
+sem revisão/aceite da coordenação; CI e operação qualificados abaixo são de
+ceba6c387. A frente externa retoma a etapa 2; root não assume essa implementação.
+
+**02/12 — operação A1+A2 etapa 1 concluída pelo critério de revisões justificadas.**
+ceba6c387:18 jobs/CI/deploy46924502736 aprovados, quatro serviços centrais
+confirmados no SHA;0204/0205/hash/carimbo/restrições conferidos. Admin regular:
+9 adultos/16 vínculos e 7 crianças/55 vínculos registrados;3 inativos/20 vínculos restantes
+com justificativas individuais.71 vínculos únicos confirmados no banco,7 canônicas,
+8 origens de evidências preenchidas,19 decisões/heads, zero selos inválidos.
+Coorte 3391e843-fc5f-4d5d-9327-e40790e85b3a; revisões fa0942b4-ecc5-4b10-a157-e698f6a112ce.
+Evidência2026-12-02-classificacao-aprendizagem.json e repasse-p1-02-a1-a2-etapa-2.md.
+Etapa2 liberada à frente externa; root revisa/corrige depois da entrega. Recapturar
+fatos tardios antes do corte. P1-02 continua aberta; P1-10/remoção V2/licenças/produção
+não liberadas. Não iniciar implementação da etapa 2 nesta coordenação.
+
+**02/12 — ceba6c387: gates aprovados, deploy em execução.**
+Tipos 46924502504/quatro, SQL 46924502481/sete e interfaces 46924503031 verdes.
+CI 46924502736 tem17 jobs aprovados, inclusive ci; deploy 143645940837 começou.
+Logs confirmam prova A8 executada (P102_TEST_REQUIRED=1) e regressões053 SQL.
+Baseline readonly com Node selecionou9376; nenhuma alteração de infra exigida.
+Não publicar durante a onda. Conferir fontes/migrations0204+0205 e usar sessão
+administrativa real. Preparação readonly19sujeitos/91aulas não é cobertura
+qualificada; nenhuma classificação remota ainda. Etapa2/P1-10 paradas; P1-02 aberta.
+
 **02/12 — entrega parcial P1-02/A1+A2 etapa1 revisada pela coordenação.**
 f421 integrado;16jobs+ci aprovados, deploy502 baseline antesRailway. Dois
 residuais053 reproduzidos/corrigidos;0205 oficial só result_hash/CHECK,0204
