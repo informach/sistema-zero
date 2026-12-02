@@ -219,6 +219,7 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
                   sourceId: body.sourceId,
                   useOfferAccessPolicy: body.useOfferAccessPolicy,
                   accessPolicy: body.accessPolicy,
+                  advertisedAccessDays: body.advertisedAccessDays,
                   anchorAt: body.anchorAt ? new Date(body.anchorAt) : undefined,
                   audience: body.audience,
                 }

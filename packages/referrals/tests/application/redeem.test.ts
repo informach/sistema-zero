@@ -139,6 +139,7 @@ describe('RedeemScholarshipService', () => {
         sourceId: `scholarship:${r.id}`,
         anchorAt: r.createdAt.toISOString(),
         accessPolicy: { mode: 'fixed', durationValue: 7, durationUnit: 'days' },
+        advertisedAccessDays: null,
         audience: 'kids',
         deliveryId: `scholarship:offer:${KIDS_GIFT_OFFER.offerId}:${r.id}`,
       } satisfies GrantManualOfferInput,
@@ -252,9 +253,33 @@ describe('RedeemScholarshipService', () => {
     expect((await service.execute(input)).kind).toBe('completed')
     expect(gateway.callsOf('grantManualOffer').at(-1)!.input).toMatchObject({
       accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' },
+      advertisedAccessDays: null,
     })
     const email = gateway.callsOf('sendEmail')[0]!.input as SendEmailInput
     expect(email.variables.prazo).toStartWith('por 6 meses, até ')
+  })
+
+  test.each([
+    7,
+    null,
+  ])('retomada envia o anúncio capturado (%s), mesmo após mudança do catálogo', async (advertised) => {
+    catalog.offers = [
+      { ...KIDS_GIFT_OFFER, accessDurationValue: 15, advertisedAccessDays: advertised },
+    ]
+    gateway.grantResult = { status: 502, body: {} }
+    expect((await service.execute(input)).kind).toBe('upstream_error')
+    expect(repo.redemptions[0]?.advertisedDays).toBe(advertised)
+    catalog.offers = [{ ...KIDS_GIFT_OFFER, accessDurationValue: 30, advertisedAccessDays: 3 }]
+    gateway.grantResult = { status: 200, body: {} }
+    expect((await service.execute(input)).kind).toBe('completed')
+    const attempts = gateway.callsOf('grantManualOffer').map((call) => call.input)
+    expect(attempts).toHaveLength(2)
+    for (const attempt of attempts)
+      expect(attempt).toMatchObject({
+        accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+        advertisedAccessDays: advertised,
+        anchorAt: repo.redemptions[0]?.createdAt.toISOString(),
+      })
   })
 
   test('oferta pausada continua servindo de presente', async () => {

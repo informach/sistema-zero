@@ -807,7 +807,12 @@ export class RedeemScholarshipService {
               offerRef,
               sourceId: `scholarship:${redemption.id}`,
               anchorAt: redemption.createdAt.toISOString(),
-              ...(redemption.giftAccessPolicy ? { accessPolicy: redemption.giftAccessPolicy } : {}),
+              ...(redemption.giftAccessPolicy
+                ? {
+                    accessPolicy: redemption.giftAccessPolicy,
+                    advertisedAccessDays: redemption.advertisedDays,
+                  }
+                : {}),
               audience: redemption.audience,
               deliveryId: `scholarship:offer:${offerRef}:${redemption.id}`,
             })

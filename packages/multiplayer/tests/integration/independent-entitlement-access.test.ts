@@ -431,9 +431,13 @@ test('two actual HTTP executors serialize one original and never overwrite the w
   ).toEqual(before)
 })
 
-test('a fifteen-day gift keeps seven advertised days and the permanent visitor without creating hosting authority', async () => {
+test.each([
+  7,
+  null,
+])('the gift preserves original announcement %s despite catalog drift, and its independent visitor', async (advertised) => {
   const f = httpFixture(),
     ownerId = randomUUID(),
+    deliveryId = `native-gift:${randomUUID()}`,
     sourceId = `scholarship:${randomUUID()}`,
     offerId = randomUUID(),
     offerSlug = `native-gift-${randomUUID()}`
@@ -441,7 +445,7 @@ test('a fifteen-day gift keeps seven advertised days and the permanent visitor w
     offerId,
     offerSlug,
     accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
-    advertisedAccessDays: 7,
+    advertisedAccessDays: 3,
     items: [
       {
         productId: randomUUID(),
@@ -469,13 +473,15 @@ test('a fifteen-day gift keeps seven advertised days and the permanent visitor w
       sourceId,
       useOfferAccessPolicy: true,
       anchorAt: '2026-11-01T12:00:00.000Z',
+      accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+      advertisedAccessDays: advertised,
       audience: 'kids',
     }),
     response = await f.app.handle(
       new Request(`http://local${path}`, {
         method: 'POST',
         body,
-        headers: signedWebhookHeaders(path, body, `native-gift:${randomUUID()}`),
+        headers: signedWebhookHeaders(path, body, deliveryId),
       }),
     )
   expect(response.status).toBe(200)
@@ -498,12 +504,112 @@ test('a fifteen-day gift keeps seven advertised days and the permanent visitor w
     } else {
       expect(model?.resolution.status).toBe('inactive')
       expect(item.expiresAt?.toISOString()).toBe('2026-11-16T12:00:00.000Z')
-      expect(item.snapshot.advertisedAccessDays).toBe(7)
-      expect(item.snapshot.advertisedEndsAt).toBe('2026-11-08T12:00:00.000Z')
+      expect(item.snapshot.advertisedAccessDays).toBe(advertised ?? undefined)
+      expect(item.snapshot.advertisedEndsAt).toBe(
+        advertised === null ? undefined : '2026-11-08T12:00:00.000Z',
+      )
     }
   }
   expect(
     await rig.db.sql`select 1 from members.studio_hosting_source_heads where account_id=${ownerId}`,
+  ).toHaveLength(0)
+  const originals = await rig.db
+    .sql`select record_hash,record from members.independent_entitlement_grants where account_id=${ownerId} order by entitlement_id`
+  expect(originals).toHaveLength(3)
+  f.grantCatalog.set(offerSlug, {
+    offerId,
+    offerSlug,
+    items: [],
+    accessPolicy: { mode: 'fixed', durationValue: 30, durationUnit: 'days' },
+    advertisedAccessDays: 2,
+  })
+  const retry = await f.app.handle(
+    new Request(`http://local${path}`, {
+      method: 'POST',
+      body,
+      headers: signedWebhookHeaders(path, body, deliveryId),
+    }),
+  )
+  // The same authenticated delivery is acknowledged by its retained native marker,
+  // independently of subsequent catalog changes. A new delivery is a separate command.
+  expect(retry.status).toBe(200)
+  expect(await retry.json()).toEqual({ ok: true, deduped: true })
+  expect(
+    await rig.db
+      .sql`select record_hash,record from members.independent_entitlement_grants where account_id=${ownerId} order by entitlement_id`,
+  ).toEqual(originals)
+})
+
+test.each([
+  { name: 'no policy', accessPolicy: undefined },
+  { name: 'no anchor', anchorAt: undefined },
+  { name: 'not an offer-policy gift', useOfferAccessPolicy: false },
+  { name: 'advertisement equals real access', advertisedAccessDays: 15 },
+  { name: 'advertisement exceeds real access', advertisedAccessDays: 16 },
+  { name: 'zero advertisement', advertisedAccessDays: 0 },
+  { name: 'fractional advertisement', advertisedAccessDays: 1.5 },
+  {
+    name: 'months cannot be announced as bonus days',
+    accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' },
+  },
+  {
+    name: 'lifetime cannot announce bonus days',
+    accessPolicy: { mode: 'lifetime', durationValue: null, durationUnit: null },
+  },
+])('an invalid original gift announcement cannot create rows or acknowledge delivery: $name', async (override) => {
+  const f = httpFixture(),
+    ownerId = randomUUID(),
+    deliveryId = `bad-gift-promise:${randomUUID()}`
+  f.grantCatalog.set('valid-gift-offer', {
+    offerId: randomUUID(),
+    offerSlug: 'valid-gift-offer',
+    accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+    items: [
+      {
+        productId: randomUUID(),
+        sku: f.slug,
+        name: 'Curso',
+        kind: 'course',
+        isPrimary: true,
+        fulfillment: { accessType: 'course', courseRef: f.slug },
+      },
+    ],
+  })
+  const { name: _name, ...fields } = override
+  const body = JSON.stringify({
+    mode: 'offer',
+    userId: ownerId,
+    offerRef: 'valid-gift-offer',
+    sourceId: `scholarship:${randomUUID()}`,
+    useOfferAccessPolicy: true,
+    accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+    anchorAt: '2026-11-01T12:00:00.000Z',
+    audience: 'kids',
+    advertisedAccessDays: 7,
+    ...fields,
+  })
+  const path = '/members/webhooks/grant-manual'
+  const response = await f.app.handle(
+    new Request(`http://local${path}`, {
+      method: 'POST',
+      body,
+      headers: signedWebhookHeaders(path, body, deliveryId),
+    }),
+  )
+  expect(response.status).toBe(
+    override.name === 'zero advertisement' || override.name === 'fractional advertisement'
+      ? 400
+      : 502,
+  )
+  expect(
+    await rig.db.sql`select 1 from members.entitlements where user_id=${ownerId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select 1 from members.independent_entitlement_grants where account_id=${ownerId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db.sql`select 1 from members.processed_webhooks where delivery_id=${deliveryId}`,
   ).toHaveLength(0)
 })
 

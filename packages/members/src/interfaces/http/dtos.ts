@@ -442,6 +442,9 @@ export const GrantManualWebhookBody = t.Union([
     // Presente da campanha (15/11/2026): o prazo vem da oferta, a partir de `anchorAt`.
     useOfferAccessPolicy: t.Optional(t.Boolean()),
     accessPolicy: t.Optional(PurchasedAccessPolicyBody),
+    advertisedAccessDays: t.Optional(
+      t.Union([t.Integer({ minimum: 1, maximum: 2147483647 }), t.Null()]),
+    ),
     anchorAt: t.Optional(t.String({ format: 'date-time', maxLength: 40 })),
     audience: GiftAudienceField,
   }),

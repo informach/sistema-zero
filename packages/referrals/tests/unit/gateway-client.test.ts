@@ -111,6 +111,29 @@ describe('createReferralsGatewayClient — corpo e headers no fio', () => {
     expect(headers['x-signature']).toMatch(/^t=\d+,v1=[0-9a-f]{64}$/)
   })
 
+  test.each([
+    7,
+    null,
+  ])('grantManualOffer preserva a promessa capturada %s no corpo assinado', async (advertised) => {
+    const { client, seen } = capture()
+    await client.grantManualOffer({
+      userId: 'u-1',
+      offerRef: 'gift-offer',
+      sourceId: 'scholarship:r-1',
+      anchorAt: '2026-11-01T12:00:00.000Z',
+      audience: 'kids',
+      deliveryId: 'frozen-promise',
+      accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+      advertisedAccessDays: advertised,
+    })
+    expect(JSON.parse(String(seen[0]?.init.body))).toMatchObject({
+      mode: 'offer',
+      useOfferAccessPolicy: true,
+      advertisedAccessDays: advertised,
+      accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+    })
+  })
+
   test('grantManualCourse envia mode:"course" no corpo (DTO do members exige)', async () => {
     const { client, seen } = capture()
     const res = await client.grantManualCourse({

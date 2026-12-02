@@ -472,6 +472,76 @@ describe('POST /members/webhooks/grant-manual (bolsa do referrals)', () => {
     expect(curso?.snapshot.advertisedAccessDays).toBe(7)
   })
 
+  test.each([
+    7,
+    null,
+  ])('presente conserva anúncio original %s sem adotar o catálogo posterior', async (advertised) => {
+    const { app, courses, catalog, entitlements } = buildApp()
+    const course = seedSampleCourse(courses)
+    catalog.set('cade-frozen-announcement', {
+      ...offerWithMural('cade-frozen-announcement', course.slug),
+      accessPolicy: { mode: 'fixed', durationValue: 30, durationUnit: 'days' },
+      advertisedAccessDays: 3,
+    })
+    const raw = JSON.stringify({
+      userId: USER,
+      mode: 'offer',
+      offerRef: 'cade-frozen-announcement',
+      sourceId: 'scholarship:frozen-announcement',
+      useOfferAccessPolicy: true,
+      accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+      anchorAt: '2026-11-15T12:00:00.000Z',
+      audience: 'kids',
+      advertisedAccessDays: advertised,
+    })
+    expect((await post(app, raw, 'gm-frozen-announcement')).status).toBe(200)
+    const rows = (await entitlements.listByUserId(USER)).map((row) => row.toSnapshot())
+    const receipt = rows.find((row) => row.courseRef === course.slug)
+    expect(receipt?.expiresAt?.toISOString()).toBe('2026-11-30T12:00:00.000Z')
+    expect(receipt?.snapshot.advertisedAccessDays).toBe(advertised ?? undefined)
+    expect(receipt?.snapshot.advertisedEndsAt).toBe(
+      advertised === null ? undefined : '2026-11-22T12:00:00.000Z',
+    )
+  })
+
+  test.each([
+    {
+      policy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' },
+      expectedEnd: '2027-05-15T12:00:00.000Z',
+    },
+    {
+      policy: { mode: 'lifetime', durationValue: null, durationUnit: null },
+      expectedEnd: undefined,
+    },
+  ])('ausência capturada de anúncio é válida também com prazo em meses ou vitalício: %p', async ({
+    policy,
+    expectedEnd,
+  }) => {
+    const { app, courses, catalog, entitlements } = buildApp()
+    const course = seedSampleCourse(courses)
+    catalog.set('gift-no-announcement', {
+      ...offerWithCourse('gift-no-announcement', course.slug),
+      accessPolicy: { mode: 'fixed', durationValue: 15, durationUnit: 'days' },
+      advertisedAccessDays: 3,
+    })
+    const raw = JSON.stringify({
+      userId: USER,
+      mode: 'offer',
+      offerRef: 'gift-no-announcement',
+      sourceId: 'scholarship:no-announcement',
+      useOfferAccessPolicy: true,
+      accessPolicy: policy,
+      advertisedAccessDays: null,
+      anchorAt: '2026-11-15T12:00:00.000Z',
+      audience: 'kids',
+    })
+    expect((await post(app, raw, 'gift-no-announcement')).status).toBe(200)
+    const [receipt] = await entitlements.listByUserId(USER)
+    expect(receipt?.expiresAt?.toISOString()).toBe(expectedEnd)
+    expect(receipt?.snapshot.advertisedAccessDays).toBeUndefined()
+    expect(receipt?.snapshot.advertisedEndsAt).toBeUndefined()
+  })
+
   test('presente de oferta vitalícia sem Mural: só o curso, sem prazo e sem visita', async () => {
     const { app, courses, catalog, entitlements } = buildApp()
     const course = seedSampleCourse(courses)

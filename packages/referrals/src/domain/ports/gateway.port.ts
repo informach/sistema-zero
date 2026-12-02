@@ -49,6 +49,8 @@ export interface GrantManualOfferInput {
   anchorAt: string
   /** Política congelada no resgate, antes de uma eventual mudança no catálogo. */
   accessPolicy?: GiftAccessPolicy
+  /** Capturado no resgate. `null` preserva a ausência de anúncio; ausente é protocolo antigo. */
+  advertisedAccessDays?: number | null
   audience: GiftAudience
   deliveryId: string
 }

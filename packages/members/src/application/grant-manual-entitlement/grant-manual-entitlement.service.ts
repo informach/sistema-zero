@@ -67,6 +67,8 @@ export type GrantManualCommand =
       useOfferAccessPolicy?: boolean
       /** Política aceita no resgate S2S; ausente mantém a leitura legada do catálogo. */
       accessPolicy?: PurchasedAccessPolicy
+      /** Promessa capturada no resgate. `null` impede adotar um anúncio posterior do catálogo. */
+      advertisedAccessDays?: number | null
       /** Início do prazo (a data do resgate, estável nas re-entregas). Ausente = agora. */
       anchorAt?: Date
       /** Público do presente, gravado no snapshot (`giftAudience`) para os avisos de fim. */
@@ -233,9 +235,30 @@ export class GrantManualEntitlementService {
     sourceId?: string,
     gift?: Pick<
       Extract<GrantManualCommand, { mode: 'offer' }>,
-      'useOfferAccessPolicy' | 'anchorAt' | 'audience' | 'accessPolicy'
+      'useOfferAccessPolicy' | 'anchorAt' | 'audience' | 'accessPolicy' | 'advertisedAccessDays'
     >,
   ): Promise<GrantOneInput[]> {
+    const advertised = gift?.advertisedAccessDays
+    if (advertised !== undefined) {
+      const policy = gift?.accessPolicy
+      if (
+        !gift?.useOfferAccessPolicy ||
+        !policy ||
+        policy.mode === 'billing_cycle' ||
+        !gift.anchorAt ||
+        !Number.isFinite(gift.anchorAt.getTime()) ||
+        (advertised !== null &&
+          (!Number.isInteger(advertised) ||
+            advertised <= 0 ||
+            advertised > 2147483647 ||
+            policy.mode !== 'fixed' ||
+            policy.durationUnit !== 'days' ||
+            advertised >= policy.durationValue))
+      )
+        throw new InvalidEntitlementCommandError(
+          'O prazo anunciado exige a política e a data originais do resgate, abaixo do prazo real em dias',
+        )
+    }
     const offer = await this.deps.catalog.resolveOfferEntitlements(offerRef)
     if (!offer) throw new OfferNotFoundError()
     // Oferta sem nenhum item resolvível (drift de contrato no catálogo) — o admin
@@ -290,7 +313,11 @@ export class GrantManualEntitlementService {
         resolvedAt: now.toISOString(),
         ...(accessPolicy ? { accessPolicy } : {}),
         ...(gift?.audience ? { giftAudience: gift.audience } : {}),
-        ...advertisedDaysFor(offer.advertisedAccessDays, accessPolicy, expiresAt),
+        ...advertisedDaysFor(
+          advertised === undefined ? offer.advertisedAccessDays : (advertised ?? undefined),
+          accessPolicy,
+          expiresAt,
+        ),
       }
       grants.push({
         userId,
