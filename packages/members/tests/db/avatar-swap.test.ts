@@ -21,8 +21,7 @@ const url =
   providedDatabaseUrl === undefined ? undefined : kidsJourneyTestTarget(providedDatabaseUrl)
 if (url) {
   url.pathname += '_avatar_swap'
-  if (url.pathname.length > 64)
-    throw new Error('Disposable database name exceeds PostgreSQL limit')
+  if (url.pathname.length > 64) throw new Error('Disposable database name exceeds PostgreSQL limit')
 }
 let connection: DbConnection
 beforeAll(async () => {
