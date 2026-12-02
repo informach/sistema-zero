@@ -8,33 +8,67 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-dois-relogios",
-    "video-folha-pedra",
-    "video-trocar-pedra",
-    "video-animar-pedra",
-    "video-entrega"
+    "video-v2-abertura",
+    "video-v2-experiencia",
+    "video-v2-folha-pedra",
+    "video-v2-trocar-pedra",
+    "video-v2-animar-pedra",
+    "video-v2-caixa-pedra"
   ],
   "intervencoes": [
     {
-      "id": "video-dois-relogios-K1",
-      "clipe": "video-dois-relogios",
+      "id": "video-v2-abertura-K1",
+      "clipe": "video-v2-abertura",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "desenhos por segundo. Pense numa máquina que solta piões: ela solta um pião novo de tempos em tempos, e cada pião gira.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que cada relógio muda nas pedras, e",
-      "falaPrincipal": "Se a máquina soltar mais rápido, os piões giram mais rápido também?",
-      "falaPersonagem": "Se a máquina soltar mais rápido, os piões giram mais rápido também?",
+      "ancoraAntes": "e aperte Enter para começar a partida. Repare: toda pedra nova já nasce animada, com as crateras e as chamas mexendo.",
+      "ancoraDepois": "Ela precisa ganhar a animação ao nascer. Você vai ver como nesta aula. Agora é a sua vez: jogue a versão pronta e olhe",
+      "falaPrincipal": "Cada pedra precisa aprender a se mexer sozinha?",
+      "falaPersonagem": "Cada pedra precisa aprender a se mexer sozinha?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-trocar-pedra-K1",
-      "clipe": "video-trocar-pedra",
+      "id": "video-v2-experiencia-K1",
+      "clipe": "video-v2-experiencia",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "imagem. Agora comece a partida. Olha só: as suas imagens caem em lugares diferentes, porque o sorteio continua no x.",
-      "ancoraDepois": "É que cada pedra ainda mostra a folha inteira, com os dois desenhos. Falta ligar a animação de cada pedra, e isso fica",
-      "falaPrincipal": "Por que a pedra ficou espremida?",
-      "falaPersonagem": "Por que a pedra ficou espremida?",
+      "ancoraAntes": "ganha a animação chamas, com as crateras e as chamas mexendo, e a caixa de 100 por cento, do tamanho da pedra inteira.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "E se eu deixar o relógio das pedras mais lento, as chamas mexem mais devagar?",
+      "falaPersonagem": "E se eu deixar o relógio das pedras mais lento, as chamas mexem mais devagar?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-v2-folha-pedra-K1",
+      "clipe": "video-v2-folha-pedra",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "e heroi-andando por minha-pedra. Nos quadros, troque os dois 32 por 64: a pedra foi desenhada num quadro maior.",
+      "ancoraDepois": "Aí o jogo recortaria só um pedaço da pedra. O tamanho do quadro precisa ser o mesmo do desenho. Confira se ficou assim:",
+      "falaPrincipal": "E se eu deixar 32?",
+      "falaPersonagem": "E se eu deixar 32?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-v2-trocar-pedra-K1",
+      "clipe": "video-v2-trocar-pedra",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "48. Clique em Rodar de novo e aperte Enter. As pedras são as suas, mas espremidas: a folha ainda não foi usada.",
+      "ancoraDepois": "Serve. O bloco roda de novo a cada pedra que nasce, e o nome vale para a pedra que acabou de nascer. Se algo não",
+      "falaPrincipal": "Um nome só serve para todas as pedras?",
+      "falaPersonagem": "Um nome só serve para todas as pedras?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-v2-caixa-pedra-K1",
+      "clipe": "video-v2-caixa-pedra",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "e a regra continua a mesma. Clique em Rodar de novo e aperte Enter. Dispare nas suas pedras e deixe uma bater na nave.",
+      "ancoraDepois": "A caixa continua a mesma: 48 por 48. O desenho muda o que você vê, e a caixa decide o que bate. Se algo não funcionou",
+      "falaPrincipal": "E se a minha pedra tiver muito espaço vazio em volta?",
+      "falaPersonagem": "E se a minha pedra tiver muito espaço vazio em volta?",
       "tags": ["[curious]"]
     }
   ]

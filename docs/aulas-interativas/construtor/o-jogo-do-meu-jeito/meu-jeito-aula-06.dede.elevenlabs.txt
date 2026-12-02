@@ -1,21 +1,17 @@
-[curious] E se a nave e a folha tiverem o mesmo nome?
+[curious] E a minha nave vai pulsar igual a essa?
 
 [long pause]
 
-[curious] Já trouxe os desenhos. Eles já vão aparecer no jogo?
+[curious] E se eu recortar no tamanho errado?
 
 [long pause]
 
-[curious] E se o recorte for maior ou menor que um desenho?
+[curious] Por que a minha nave ficou espremida?
 
 [long pause]
 
-[curious] O bloco novo já está preenchido. E o antigo?
+[curious] E por que a nave continua espremida?
 
 [long pause]
 
-[curious] Que nome eu dou para essa folha?
-
-[long pause]
-
-[curious] No Pinta era um e dois. Por que aqui é zero e um?
+[curious] E a minha nave ficou mais fácil de acertar?

@@ -1,7 +1,6 @@
 import type { LearningManifest } from '../../../packages/core/src/learning'
 import { SERVER_BLOCK_CATALOG } from '../../../packages/studio/src/blockly/blockCatalog'
 import { courseProjects as dinoProjects } from './corre-dino-projetos-qa'
-import { courseProjects as meuJeitoProjects } from './meu-jeito-projetos-qa'
 import { etapasNave, ORDEM_NAVE } from './nave-contra-asteroides-etapas'
 import { courseProjects as naveProjects } from './nave-contra-asteroides-projetos-qa'
 
@@ -67,17 +66,13 @@ export function lessonBlockTypes(manifest: LearningManifest): string[] {
         ? etapasNave()[(ORDEM_NAVE as readonly string[]).indexOf(manifest.lessonSlug) + 1]
         : manifest.courseSlug === 'desafio-primeiro-jogo'
           ? naveProjects()[number]
-          : meuJeitoProjects()[number]
+          : undefined
+  // O Jogo do Meu Jeito saiu daqui na reescrita de 29/11/2026: o gerador próprio
+  // (`gerar-meu-jeito.ts`) monta a paleta (`blocos.json`) e os objetivos de cada aula.
+  if (source === undefined)
+    throw new Error(`${manifest.courseSlug}: curso fora da edição do Jogo 2D desta lista`)
   const types = new Set<string>()
-  const pending: unknown[] = [
-    source,
-    manifest.sections,
-    manifest.courseSlug === 'o-jogo-do-meu-jeito' && number >= 6
-      ? number === 6
-        ? naveProjects()[5]
-        : meuJeitoProjects()[6]
-      : null,
-  ]
+  const pending: unknown[] = [source, manifest.sections]
   while (pending.length) {
     const value = pending.pop()
     if (typeof value === 'string') {
@@ -86,15 +81,6 @@ export function lessonBlockTypes(manifest: LearningManifest): string[] {
     }
     if (Array.isArray(value)) pending.push(...value)
     else if (value && typeof value === 'object') pending.push(...Object.values(value))
-  }
-  if (manifest.courseSlug === 'o-jogo-do-meu-jeito' && number >= 6) {
-    for (const type of [
-      'sz_g2d_create_image_sprite',
-      'sz_g2d_load_spritesheet',
-      'sz_g2d_animate_sprite',
-    ])
-      types.add(type)
-    if (number >= 7) types.add('sz_g2d_spawn_image_in_group')
   }
   for (const type of types)
     if (!catalog.has(type))
