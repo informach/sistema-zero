@@ -1,5 +1,15 @@
 # Checkpoint de execução — fase 1 inteira
 
+**01/12 — Admin browser920 passou; espera caduca do CI geral localizada.**
+Run46779668540 concluiu passo de recuperação Admin com sucesso: ACK perdido,
+recarga, cancelled,21casos e isolamento de alvo/operador. Workflow/capturas ainda
+pendentes para aceite047001. CI25dd/Kids falhou em art-slots: esperavaPOST
+pinta-submission, mas trace comprovaPOSTpinta-document-delivery200 eUIenviada.
+Revisão somente leitura confirmou espera obsoleta; trocado apenas predicado,
+preservandoPOST/ok/GETlegado. Nova prova dirigida no GitHub antecipa retorno,
+sem alterar CI global/gates. Variáveis A6 preservadas só emextra.staging,
+pois produção não as possui (leitura somente); configuração36/232 passou.
+
 **01/12 — namespace histórico corrigido; staging ainda sem A6 implantada.**
 046001 funcionalmente resolvida: binding histórico + proveniência por linha
 no Members; certificados/legado/rating ambíguos preservados. Hub só apaga appeals

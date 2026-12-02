@@ -3,9 +3,6 @@ import { preserve } from 'railway/iac'
 // Apenas nomes. Valores e referências permanecem no Railway de cada ambiente.
 const common: Record<string, string[]> = {
   hub: [
-    // A6: referências provisionadas no staging sem reiniciar serviços; worker Auth segue false.
-    'AUTH_BASE_URL',
-    'AUTH_INTERNAL_TOKEN',
     'ADULT_BFF_BASE_URL',
     'DATABASE_POOL_MAX',
     'DATABASE_URL',
@@ -189,9 +186,6 @@ const common: Record<string, string[]> = {
     'R2_SECRET_ACCESS_KEY',
   ],
   auth: [
-    'ADULT_REMOVAL_V2_ENABLED',
-    'HUB_BASE_URL',
-    'HUB_INTERNAL_TOKEN',
     'STUDIO_PRO_RUNTIME_TOKEN',
     'STUDIO_PRO_RUNTIME_URL',
     'AUTH_HMAC_SECRET',
@@ -537,7 +531,8 @@ const extra: Record<string, Record<string, string[]>> = {
   staging: {
     'arquipelago-api': [],
     'live-recorder': [],
-    hub: [],
+    // A6: criadas apenas no staging, sem deploy. Não declarar preserve em produção.
+    hub: ['AUTH_BASE_URL', 'AUTH_INTERNAL_TOKEN'],
     catalog: [],
     referrals: [],
     payments: [],
@@ -547,7 +542,7 @@ const extra: Record<string, Record<string, string[]>> = {
     'api-gateway': ['INSTITUTIONS_HMAC_SECRET', 'INSTITUTIONS_INTERNAL_TOKEN', 'INSTITUTIONS_URL'],
     fiscal: [],
     marketing: [],
-    auth: [],
+    auth: ['ADULT_REMOVAL_V2_ENABLED', 'HUB_BASE_URL', 'HUB_INTERNAL_TOKEN'],
     messaging: [],
     'marketing-app': [],
     helpdesk: [],

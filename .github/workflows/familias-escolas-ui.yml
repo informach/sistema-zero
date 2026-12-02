@@ -33,6 +33,12 @@ jobs:
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Recuperação de análise e remoção adulta, confirmação e isolamento da sessão
         run: node packages/admin/tests/adult-removal-browser.mjs
+      - name: Instalar Chromium da prova Pinta e Estúdio
+        working-directory: packages/community-kids
+        run: node node_modules/@playwright/test/cli.js install chromium
+      - name: Envio do desenho da aula, continuidade e uso real no jogo
+        working-directory: packages/community-kids
+        run: bun run e2e:art-slots
       - name: Catálogo familiar responsivo e retomada de preparação
         run: node packages/admin/tests/family-catalog-browser.mjs
       - name: Direitos de acesso, concessão manual e retomada da operação
@@ -55,6 +61,9 @@ jobs:
         if: always()
         with:
           name: catalogo-familias-${{ github.sha }}
-          path: .cache/fase1-familias
+          path: |
+            .cache/fase1-familias
+            packages/community-kids/.cache/art-slots-results
+            packages/community-kids/.cache/art-slots-*.png
           if-no-files-found: ignore
           retention-days: 7

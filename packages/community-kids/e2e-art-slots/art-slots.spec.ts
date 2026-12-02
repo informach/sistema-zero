@@ -414,7 +414,7 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   await page.setViewportSize({ width: 1440, height: 900 })
   const enviarODesenho = async () => {
     const envio = page.waitForResponse(
-      (r) => r.url().includes('/pinta-submission') && r.request().method() === 'POST',
+      (r) => r.url().includes('/pinta-document-delivery') && r.request().method() === 'POST',
       { timeout: 30_000 },
     )
     await page.getByRole('button', { name: 'Enviar meu desenho' }).click()
