@@ -7,8 +7,10 @@
  *
  * - reconcilia por `(entityId, generation)` do kernel: nova geração é outra réplica;
  * - efeitos confirmados são apresentados uma única vez por `effectId` enquanto estiver ligado;
- * - o kernel aplica a entrada só no tick em que ela chega: com a tecla segurada, o andar é
- *   reenviado a cada tick (o pulo vale uma vez, no tick do aperto);
+ * - o kernel aplica a entrada só no tick em que ela chega e o canal de controle pode perder
+ *   pacotes: depois da primeira tecla, o estado do andar (inclusive parado) é reenviado a cada
+ *   tick, então uma soltura perdida na rede não deixa o herói deslizando (o pulo vale uma vez);
+ * - um handle que a ponte invalidou (troca de execução sem aviso) é trocado por uma réplica nova;
  * - no restart da execução (avisado pela ponte), recria as réplicas do último estado confirmado;
  * - `detach` remove as réplicas e cancela as assinaturas.
  *
@@ -35,6 +37,10 @@ import { game2dAdvancedControls } from './game2dAdvancedRuntimeBridge'
 /** Quantos `effectId` o adaptador lembra; a sala reenvia no máximo os 50 mais recentes. */
 const PRESENTED_EFFECT_MEMORY = 1024
 
+const stale = (error: unknown) =>
+  error instanceof PresentationError &&
+  (error.code === 'STALE_HANDLE' || error.code === 'UNKNOWN_HANDLE')
+
 interface Bound {
   readonly generation: number
   readonly handle: LocalEntityHandle
@@ -54,7 +60,7 @@ export function createGame2dAdvancedAdapter(runtime: Game2dAdvancedRuntimeBridge
   const presented = new Set<string>()
   let last: ParticipantState | null = null
   let queued: PlayerInput[] = []
-  /** O último andar com a tecla segurada (x diferente de zero), reenviado a cada tick. */
+  /** O estado do andar (x, inclusive 0), reenviado a cada tick depois da primeira tecla. */
   let walking: PlayerInput | null = null
   let seq = 0
   let subscriptions: Unsubscribe[] = []
@@ -80,10 +86,8 @@ export function createGame2dAdvancedAdapter(runtime: Game2dAdvancedRuntimeBridge
       const view = authorizedView(entity, state, definitionIndex)
       const current = bound.get(entity.entityId)
       if (current && current.generation === entity.generation) {
-        runtime.applyReplica(current.handle, view)
-        continue
-      }
-      if (current) runtime.removeReplica(current.handle)
+        if (applyOrForget(current.handle, view)) continue
+      } else if (current) removeOrForget(current.handle)
       bound.set(entity.entityId, {
         generation: entity.generation,
         handle: runtime.createReplica(view),
@@ -91,8 +95,30 @@ export function createGame2dAdvancedAdapter(runtime: Game2dAdvancedRuntimeBridge
     }
     for (const [entityId, current] of [...bound]) {
       if (seen.has(entityId)) continue
-      runtime.removeReplica(current.handle)
+      removeOrForget(current.handle)
       bound.delete(entityId)
+    }
+  }
+
+  /** Aplica; se a ponte já invalidou o handle, a réplica precisa nascer de novo. */
+  function applyOrForget(
+    handle: LocalEntityHandle,
+    view: Parameters<typeof runtime.applyReplica>[1],
+  ) {
+    try {
+      runtime.applyReplica(handle, view)
+      return true
+    } catch (error) {
+      if (stale(error)) return false
+      throw error
+    }
+  }
+
+  function removeOrForget(handle: LocalEntityHandle) {
+    try {
+      runtime.removeReplica(handle)
+    } catch (error) {
+      if (!stale(error)) throw error
     }
   }
 
@@ -100,7 +126,7 @@ export function createGame2dAdvancedAdapter(runtime: Game2dAdvancedRuntimeBridge
     if (!attached) return
     if (input.action === movementAction) {
       // Andar segurado continua valendo nos ticks seguintes; soltar (x = 0) para.
-      walking = input.values[0] !== 0 ? { ...input, values: [input.values[0]!, 0] } : null
+      walking = { ...input, values: [input.values[0]!, 0] }
       // A sala aceita uma entrada por tick: no mesmo tick vale o andar mais novo, e um pulo pedido
       // nesse tick não se perde.
       const previous = queued.findIndex((item) => item.action === movementAction)

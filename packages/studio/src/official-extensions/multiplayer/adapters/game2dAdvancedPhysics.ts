@@ -78,8 +78,10 @@ export function campaignKernelPhysics(
       maxSpeed: 2 * jumpSpeed,
     },
     movingPlatform: {
-      // Na campanha x = início + sen(t·velocidade)·alcance: o pico é alcance·velocidade px/s.
-      speed: (platform.range * platform.speed) / px,
+      // Na campanha x = início + sen(t·velocidade)·alcance (período 2π/velocidade). O kernel vai e
+      // volta em velocidade constante: a velocidade MÉDIA do seno (2·alcance·velocidade/π)
+      // mantém o mesmo período e o mesmo curso.
+      speed: (2 * platform.range * platform.speed) / Math.PI / px,
       range: platform.range / px,
     },
     jumpHeight: (jumpSpeed * jumpSpeed) / (2 * gravity),
@@ -92,9 +94,10 @@ export const GAME_2D_ADVANCED_KERNEL_PHYSICS = campaignKernelPhysics()
 export const CAMPAIGN_KERNEL_DIFFERENCES: readonly string[] = [
   'Tempo de coiote, buffer de pulo e corte do pulo ao soltar o botão (o kernel pula só no chão).',
   'Correr, água, nado e escada: as regras online usam só o andar.',
-  'A plataforma móvel do kernel vai e volta em velocidade constante; a da campanha segue um seno.',
+  'A plataforma móvel do kernel vai e volta em velocidade constante (mesmo período e curso); a da campanha segue um seno, mais rápida no meio e mais lenta nas pontas.',
   'A plataforma do kernel não carrega o herói: ele fica por contato e atrito.',
   'Pisada em inimigo, casco e estrela não existem nas regras online desta etapa.',
+  'O teto de velocidade do kernel só vale nos ticks com entrada; por isso o andar é reenviado a cada tick.',
 ]
 
 /** Unidades e eixos do Jogo 2D Avançado: 16 px por unidade, y para baixo, origem no centro. */

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { afterAll, describe, expect, test } from 'bun:test'
 import type { PlayerInput } from '@sistemazero/core/multiplayer'
 import {
   type AuthorizedEntityView,
@@ -8,6 +8,7 @@ import {
 import {
   createGameKitWindow,
   type GameKitWindow,
+  restoreGameKitCanvas,
 } from './__fixtures__/game2dAdvanced/gameKitWindow'
 import { advancedRules } from './__fixtures__/game2dAdvanced/rules'
 import { GAME_2D_ADVANCED_PRESENTATION } from './game2dAdvancedPhysics'
@@ -16,6 +17,8 @@ import {
   type Game2dAdvancedReplicaAppearance,
   game2dAdvancedControls,
 } from './game2dAdvancedRuntimeBridge'
+
+afterAll(restoreGameKitCanvas)
 
 const APPEARANCE: Game2dAdvancedReplicaAppearance[] = [
   { w: 12, h: 15, color: '#38bdf8', ownColor: '#facc15' },
@@ -145,10 +148,57 @@ describe('ponte de apresentação do Jogo 2D Avançado', () => {
     expect(() => bridge.applyReplica(old, view(1))).toThrow('execução anterior')
     const fresh = bridge.createReplica(view(1))
     expect(fresh.generation).toBe(old.generation + 1)
-    window.takeDrawCalls()
     window.frame()
     expect(window.drawnCharacters().filter((item) => item.color === '#facc15')).toHaveLength(1)
-    expect(window.takeDrawCalls()).toBeGreaterThan(0)
+    // O placar sobreviveu ao restart da execução.
+    expect(window.hudTexts()).toEqual(['Pontos: 2'])
+  })
+
+  test('restart pela prévia sem a fábrica embrulhada ainda desenha, uma vez', async () => {
+    const window = createGameKitWindow()
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(advancedRules('competitive-action')),
+    })
+    await window.run() // o anfitrião NÃO embrulhou a fábrica
+    for (let index = 0; index < 3; index++) bridge.restart()
+    bridge.createReplica(view(1))
+    window.frame()
+    expect(window.drawnCharacters().filter((item) => item.color === '#facc15')).toHaveLength(1)
+  })
+
+  test('a fábrica da criança que lança erro não apaga o desenho da partida', async () => {
+    const window = createGameKitWindow()
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(advancedRules('competitive-action')),
+    })
+    const broken = () => {
+      window.soloFactory()
+      throw new Error('erro no Ao iniciar')
+    }
+    window.api.runProject(bridge.projectFactory(broken))
+    window.api.start()
+    await new Promise((done) => setTimeout(done, 0))
+    window.api.restartGame()
+    bridge.createReplica(view(1))
+    window.frame()
+    expect(window.drawnCharacters().filter((item) => item.color === '#facc15')).toHaveLength(1)
+    expect(window.drawnCharacters().some((item) => item === window.global('cenario'))).toBe(true)
+  })
+
+  test('um adaptador novo recebe a tecla que já estava segurada', async () => {
+    const { bridge, window } = await setup()
+    window.key('ArrowRight', 'keydown')
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    expect(inputs.map(({ action, values }) => [action, values])).toEqual([['move', [1, 0]]])
   })
 
   test('teclado vira andar e pular das regras; pausa e perda de foco soltam tudo', async () => {

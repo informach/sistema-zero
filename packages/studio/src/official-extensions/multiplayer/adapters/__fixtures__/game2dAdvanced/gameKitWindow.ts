@@ -36,12 +36,24 @@ export interface GameKitWindow {
   lastCreated(): GameKitEntity | null
   /** Quantos tremores de câmera o motor recebeu. */
   shakes(): number
+  /** Textos desenhados pelo HUD no último quadro. */
+  hudTexts(): readonly string[]
   /** Chamadas de desenho no contexto do palco desde a última leitura. */
   takeDrawCalls(): number
 }
 
 const contexts = new WeakMap<object, { calls: number }>()
+let originalGetContext: PropertyDescriptor | undefined
 let canvasPatched = false
+
+/** Devolve o `getContext` original do happy-dom (chame no `afterAll` de quem usa a janela). */
+export function restoreGameKitCanvas() {
+  if (!canvasPatched) return
+  const prototype = globalThis.HTMLCanvasElement?.prototype
+  if (prototype && originalGetContext)
+    Object.defineProperty(prototype, 'getContext', originalGetContext)
+  canvasPatched = false
+}
 
 /**
  * O happy-dom devolve `null` em `getContext('2d')`. Instala UMA vez um contexto que conta as
@@ -52,6 +64,7 @@ function patchCanvas() {
   canvasPatched = true
   const canvasClass = globalThis.HTMLCanvasElement
   if (!canvasClass) throw new Error('O teste precisa do DOM do happy-dom (test-setup.ts).')
+  originalGetContext = Object.getOwnPropertyDescriptor(canvasClass.prototype, 'getContext')
   Object.defineProperty(canvasClass.prototype, 'getContext', {
     configurable: true,
     writable: true,
@@ -159,6 +172,13 @@ export function createGameKitWindow(): GameKitWindow {
     created = createCharacter(options)
     return created
   }
+  let texts: string[] = []
+  let collectingTexts: string[] | null = null
+  const drawText = api.drawText
+  api.drawText = (value, x, y, size, color) => {
+    collectingTexts?.push(String(value))
+    drawText(value, x, y, size, color)
+  }
   let shakes = 0
   const cameraShake = api.cameraShake
   api.cameraShake = (...args: unknown[]) => {
@@ -190,10 +210,13 @@ export function createGameKitWindow(): GameKitWindow {
       const pending = [...frames.entries()]
       for (const [id] of pending) frames.delete(id)
       collecting = []
+      collectingTexts = []
       for (const [, callback] of pending) callback(time)
       drawn.length = 0
       drawn.push(...collecting)
       collecting = null
+      texts = collectingTexts
+      collectingTexts = null
     },
     key(key, type, repeat = false) {
       for (const listener of [...(listeners.get(type) ?? [])]) listener({ key, repeat })
@@ -207,6 +230,7 @@ export function createGameKitWindow(): GameKitWindow {
     drawnCharacters: () => drawn,
     lastCreated: () => created,
     shakes: () => shakes,
+    hudTexts: () => texts,
     takeDrawCalls() {
       const element = canvas()
       const counter = element ? contexts.get(element) : undefined

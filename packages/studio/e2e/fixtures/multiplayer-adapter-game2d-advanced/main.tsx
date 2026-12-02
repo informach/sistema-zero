@@ -66,6 +66,13 @@ function createFrameWindow(host: HTMLElement, slot: PlayerSlot): FrameWindow {
   let drawn: GameKitEntity[] = []
   let created: GameKitEntity | null = null
   let shakes = 0
+  let texts: string[] = []
+  let collectingTexts: string[] = []
+  const drawText = api.drawText
+  api.drawText = (value, x, y, size, color) => {
+    collectingTexts.push(String(value))
+    drawText(value, x, y, size, color)
+  }
   const drawCharacter = api.drawCharacter
   const createCharacter = api.createCharacter
   const cameraShake = api.cameraShake
@@ -85,6 +92,8 @@ function createFrameWindow(host: HTMLElement, slot: PlayerSlot): FrameWindow {
     if (!iframe.isConnected) return
     drawn = collecting
     collecting = []
+    texts = collectingTexts
+    collectingTexts = []
     win.requestAnimationFrame(swap)
   }
   win.requestAnimationFrame(swap)
@@ -125,6 +134,7 @@ function createFrameWindow(host: HTMLElement, slot: PlayerSlot): FrameWindow {
     drawnCharacters: () => drawn,
     lastCreated: () => created,
     shakes: () => shakes,
+    hudTexts: () => texts,
     takeDrawCalls: () => 0,
   }
 }

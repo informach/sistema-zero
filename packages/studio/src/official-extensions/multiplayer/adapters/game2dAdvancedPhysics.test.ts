@@ -26,8 +26,13 @@ describe('física da campanha mapeada para o kernel', () => {
       (CAMPAIGN_PHYSICS.pulo * CAMPAIGN_PHYSICS.pulo) / (2 * CAMPAIGN_PHYSICS.gravidade),
       10,
     )
-    // Plataforma do catálogo: alcance de 64 px e pico de 64 px/s.
-    expect(physics.movingPlatform).toEqual({ speed: 4, range: 4 })
+    // Plataforma do catálogo: alcance de 64 px; velocidade média do seno, que mantém o período
+    // da campanha (2π/velocidade s): 4·range/speed = 2π.
+    expect(physics.movingPlatform.range).toBe(4)
+    expect((4 * physics.movingPlatform.range) / physics.movingPlatform.speed).toBeCloseTo(
+      2 * Math.PI,
+      10,
+    )
     expect(physics.hero.maxSpeed).toBeGreaterThanOrEqual(physics.hero.jumpSpeed)
     expect(CAMPAIGN_KERNEL_DIFFERENCES.length).toBeGreaterThan(0)
   })

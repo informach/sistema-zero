@@ -1,8 +1,9 @@
-import { describe, expect, test } from 'bun:test'
+import { afterAll, describe, expect, test } from 'bun:test'
 import type { PlayerSlot } from '@sistemazero/core/multiplayer'
 import { PresentationError } from '../adapter-runtime-contract'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
 import { LocalRoomError, NETWORK_PRESETS } from '../simulator/types'
+import { restoreGameKitCanvas } from './__fixtures__/game2dAdvanced/gameKitWindow'
 import {
   type AdvancedMatch,
   type AdvancedSeat,
@@ -17,15 +18,20 @@ import {
 } from './__fixtures__/game2dAdvanced/rules'
 import { GAME_2D_ADVANCED_KERNEL_PHYSICS } from './game2dAdvancedPhysics'
 
+afterAll(restoreGameKitCanvas)
+
 const compiled = new Map<AdvancedRulesVariant, unknown>()
-async function open(variant: AdvancedRulesVariant = 'competitive-action', bad = false) {
+async function open(
+  variant: AdvancedRulesVariant = 'competitive-action',
+  bad: boolean | 'unstable-mobile' = false,
+) {
   const kernel = await qualifiedKernel()
   if (!compiled.has(variant))
     compiled.set(variant, (await compileAdvancedRules(variant, kernel.hash)).rules)
   return openAdvancedMatch({
     rules: compiled.get(variant),
     kernel,
-    network: bad ? NETWORK_PRESETS['bad-wifi'] : undefined,
+    network: bad ? NETWORK_PRESETS[bad === true ? 'bad-wifi' : bad] : undefined,
   })
 }
 
@@ -99,7 +105,7 @@ describe('adaptador do Jogo 2D Avançado com o kernel real e quatro janelas', ()
       const xs: number[] = []
       const rides: number[] = []
       const heights: number[] = []
-      await run(match, 75, () => {
+      await run(match, 150, () => {
         xs.push(entity(match, 50).position[0])
         rides.push(entity(match, 4).position[0] - entity(match, 50).position[0])
         heights.push(entity(match, 4).position[1])
@@ -163,6 +169,54 @@ describe('adaptador do Jogo 2D Avançado com o kernel real e quatro janelas', ()
       const stopped = entity(match, 1).position[0]
       await run(match, 5)
       expect(entity(match, 1).position[0]).toBe(stopped)
+      finish(match)
+    } finally {
+      await match.close()
+    }
+  }, 120_000)
+
+  test('celular instável: soltar a tecla em chão livre para o herói, mesmo com pacote perdido', async () => {
+    const match = await open('competitive-action', 'unstable-mobile')
+    try {
+      await run(match, 3)
+      for (let tap = 0; tap < 10; tap++) {
+        // Andadas para a direita: sem a soltura, o herói correria sem parar (e voltaria pelos
+        // espinhos em laço). A rede instável atrasa o estado confirmado em mais de um segundo,
+        // por isso as esperas vão até três segundos; a tecla fica segurada o bastante para o
+        // andar chegar ao kernel.
+        match.seat(3).window.key('ArrowRight', 'keydown')
+        await run(match, 12)
+        match.seat(3).window.key('ArrowRight', 'keyup')
+        // Primeiro o estado confirmado mostra o toque (andando); depois, a soltura (parado).
+        let waited = 0
+        while (entity(match, 3).velocity[0] === 0 && waited < 90) {
+          await run(match, 1)
+          waited++
+        }
+        expect(entity(match, 3).velocity[0], `toque ${tap}: o toque não chegou`).not.toBe(0)
+        waited = 0
+        while (entity(match, 3).velocity[0] !== 0 && waited < 90) {
+          await run(match, 1)
+          waited++
+        }
+        expect(entity(match, 3).velocity[0], `toque ${tap}: ainda andando`).toBe(0)
+        await run(match, 6)
+        expect(entity(match, 3).velocity[0], `toque ${tap}: voltou a andar`).toBe(0)
+      }
+      finish(match)
+    } finally {
+      await match.close()
+    }
+  }, 180_000)
+
+  test('a ponte limpa com o adaptador ligado: ele troca os handles e segue apresentando', async () => {
+    const match = await open()
+    try {
+      await run(match, 3)
+      // Uma troca de execução sem aviso: os handles do adaptador morrem.
+      match.seat(2).host.clear()
+      await run(match, 3)
+      expect(match.seat(2).record.errors).toEqual([])
       finish(match)
     } finally {
       await match.close()
@@ -279,11 +333,17 @@ describe('adaptador do Jogo 2D Avançado com o kernel real e quatro janelas', ()
       // Recomeço da sala: nada duplicado e o handle da rodada anterior não vale.
       const previous = match.seat(1).record.bound.get(1)!.handle
       const previousView = match.seat(1).record.views.get(1)!
+      // Seta segurada durante o recomeço: o adaptador novo já recebe o andar.
+      match.seat(1).window.key('ArrowRight', 'keydown')
       await match.resetRoom()
       await run(match, 3)
       expect(() => match.seat(1).host.applyReplica(previous, previousView)).toThrow(
         'execução anterior',
       )
+      const startX = entity(match, 1).position[0]
+      await run(match, 6)
+      expect(entity(match, 1).position[0]).toBeGreaterThan(startX + 0.5)
+      match.seat(1).window.key('ArrowRight', 'keyup')
       finish(match)
     } finally {
       await match.close()

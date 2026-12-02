@@ -11,7 +11,8 @@
  *   desenha; os anteriores ficam inertes até o próximo reset do projeto, que os apaga;
  * - `runProject`/`restartGame` de um projeto com fábrica apagam todos os ganchos: o anfitrião
  *   passa a fábrica do projeto por `host.projectFactory(fn)`, que registra os ganchos da ponte de
- *   novo a cada execução da fábrica (como o `GAME_2D_ADVANCED_LIFECYCLE` já faz com `runProject`);
+ *   novo a cada execução da fábrica, mesmo quando a fábrica da criança lança erro. Se o anfitrião
+ *   não embrulhar a fábrica, o `host.restart()` registra de novo por conta própria;
  * - o motor não tem "destruir personagem": remover a réplica é parar de desenhá-la e soltá-la;
  * - a ponte não registra `onGameStart` nem chama `runProject`.
  */
@@ -201,6 +202,8 @@ export function createGame2dAdvancedRuntimeBridge(
   const held = new Set<string>()
   let seq = 0
   let lastX = 0
+  /** Quantas vezes a fábrica embrulhada rodou (para saber se o restart já registrou os ganchos). */
+  let factoryRuns = 0
 
   const alive = () => {
     if (disposed)
@@ -411,6 +414,11 @@ export function createGame2dAdvancedRuntimeBridge(
     subscribeInput(listener) {
       alive()
       inputListeners.add(listener)
+      // Um adaptador novo (recomeço da sala) recebe a tecla que já está segurada.
+      if (controls.movement && horizontal() !== 0) {
+        seq++
+        listener({ seq, tick: 0, action: controls.movement.action, values: [horizontal(), 0] })
+      }
       return () => {
         inputListeners.delete(listener)
       }
@@ -424,15 +432,24 @@ export function createGame2dAdvancedRuntimeBridge(
     },
     projectFactory(factory) {
       return () => {
-        factory()
-        // A fábrica roda depois do reset do projeto, que apagou todos os ganchos.
-        if (!disposed) registerHooks()
+        factoryRuns++
+        try {
+          factory()
+        } finally {
+          // A fábrica roda depois do reset do projeto, que apagou todos os ganchos; um erro da
+          // criança não pode deixar a partida sem desenho.
+          if (!disposed) registerHooks()
+        }
       }
     },
     restart() {
       alive()
       dropAll(true)
+      const runs = factoryRuns
       api.restartGame()
+      // Fábrica sem embrulho (ou projeto sem fábrica): os ganchos são registrados aqui. Os
+      // anteriores, se ainda existirem, ficam inertes pelo token.
+      if (factoryRuns === runs) registerHooks()
       emitLifecycle('restart')
     },
     stop() {

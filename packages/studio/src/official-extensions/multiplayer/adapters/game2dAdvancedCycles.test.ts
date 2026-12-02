@@ -1,7 +1,10 @@
-import { expect, test } from 'bun:test'
+import { afterAll, expect, test } from 'bun:test'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
+import { restoreGameKitCanvas } from './__fixtures__/game2dAdvanced/gameKitWindow'
 import { type AdvancedMatch, openAdvancedMatch, SLOTS } from './__fixtures__/game2dAdvanced/match'
 import { compileAdvancedRules } from './__fixtures__/game2dAdvanced/rules'
+
+afterAll(restoreGameKitCanvas)
 
 interface Sample {
   cycle: number

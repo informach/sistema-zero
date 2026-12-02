@@ -192,8 +192,12 @@ test('partida ao vivo: réplicas pintadas, andar e pular pelo teclado real, plat
     expect(after.heroes[slot]![0]).toBeCloseTo(before.heroes[slot]![0], 2)
   }
   expect(after.platformX).not.toBe(before.platformX)
-  for (const [slot, shown] of Object.entries(after.privateShown))
+  for (const [slot, shown] of Object.entries(after.privateShown)) {
     for (const entity of shown) if (entity.keys.length) expect(entity.ownerSlot).toBe(Number(slot))
+    // E o próprio herói de cada janela traz o campo privado do dono.
+    const own = shown.find((entity) => entity.entityId === Number(slot))
+    expect(own?.keys).toContain('private.token')
+  }
   expect(after.misplaced).toBe(0)
   expect(after.errors).toEqual([])
   for (const theme of ['escuro', 'claro']) {
