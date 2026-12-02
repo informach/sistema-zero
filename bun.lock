@@ -1182,6 +1182,8 @@
         "@sistemazero/core": "workspace:*",
         "@sistemazero/molda-cenarios-core": "workspace:*",
         "@sistemazero/molda-cenarios-motor": "workspace:*",
+        "@sistemazero/multiplayer-client": "workspace:*",
+        "@sistemazero/multiplayer-sim": "workspace:*",
         "@sistemazero/ui": "workspace:*",
         "@webcontainer/api": "^1.6.4",
         "@xterm/addon-fit": "^0.11.0",
