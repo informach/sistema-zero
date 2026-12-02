@@ -23,6 +23,7 @@ import { DrizzleFinancialSourceJournal } from '../../../payments/src/infrastruct
 import { DrizzlePaymentRepository } from '../../../payments/src/infrastructure/persistence/drizzle/payment.repository'
 import { DrizzleSubscriptionRepository } from '../../../payments/src/infrastructure/persistence/drizzle/subscription.repository'
 import { migrate } from '../../../payments/tests/drizzle-migrator'
+import { FinancialSourceNotificationWorker } from '../../src/application/grant-entitlement/financial-source-notification.worker'
 import { GrantEntitlementService } from '../../src/application/grant-entitlement/grant-entitlement.service'
 import { PrepareFinancialPurchaseService } from '../../src/application/grant-entitlement/prepare-financial-purchase.service'
 import { ReceiveFinancialPurchaseService } from '../../src/application/grant-entitlement/receive-financial-purchase.service'
@@ -40,6 +41,7 @@ import { DrizzleEntitlementRepository } from '../../src/infrastructure/persisten
 import { DrizzleEntitlementAccessReader } from '../../src/infrastructure/persistence/drizzle/entitlement-access.reader'
 import { DrizzleEntitlementAdminUnitOfWork } from '../../src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
 import { DrizzleFinancialSourceUnitOfWork } from '../../src/infrastructure/persistence/drizzle/financial-source.transaction'
+import { DrizzleFinancialSourceNotificationQueue } from '../../src/infrastructure/persistence/drizzle/financial-source-notification-queue.repository'
 import { DrizzleGrantEntitlementUnitOfWork } from '../../src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
 import { DrizzlePurchaseContractRepository } from '../../src/infrastructure/persistence/drizzle/purchase-contract.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
@@ -423,6 +425,68 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       expect((await reader.readMany([item.id], new Date())).get(item.id)?.resolution.status).toBe(
         'inactive',
       )
+    })
+
+    test('the durable worker follows actual Payments refund authority and a paid replay cannot reopen the course', async () => {
+      const f = await fixture()
+      await f.receiver(members).execute(f.grant, f.context)
+      const entitlements = new DrizzleEntitlementRepository(members.db),
+        before = await entitlements.listByUserId(f.grant.userId),
+        queue = new DrizzleFinancialSourceNotificationQueue(members.db),
+        old = f.grant.financialPurchase.reference
+      await queue.record(old, f.context)
+      const payments = new DrizzlePaymentRepository(money.db),
+        paid = await payments.findById(f.grant.paymentId)
+      if (!paid) throw new Error('Missing actual paid source')
+      paid.refund({
+        providerRefundId: `worker-refund-${crypto.randomUUID()}`,
+        refundedAt: new Date(),
+      })
+      await payments.save(paid)
+      const worker = new FinancialSourceNotificationWorker(queue, f.reconciler(other))
+      try {
+        expect(await worker.runOnce()).toBe(1)
+        const [completed] = await members.sql`
+          select state,observed_source_version::int as observed from members.financial_source_notifications where event_id=${old.eventId}`
+        expect(completed).toMatchObject({ state: 'completed' })
+        expect(completed!.observed).toBeGreaterThan(old.sourceVersion)
+        const item = before[0]!
+        const reader = new DrizzleEntitlementAccessReader(members.db, f.grant.userId)
+        expect((await reader.readMany([item.id], new Date())).get(item.id)?.resolution.status).toBe(
+          'inactive',
+        )
+        expect(await queue.record(old, f.context)).toEqual({ duplicate: true })
+        expect(await worker.runOnce()).toBe(0)
+        expect((await reader.readMany([item.id], new Date())).get(item.id)?.resolution.status).toBe(
+          'inactive',
+        )
+        expect(
+          (await entitlements.listByUserId(f.grant.userId)).map((row) => row.toSnapshot()),
+        ).toEqual(before.map((row) => row.toSnapshot()))
+      } finally {
+        await worker.stop()
+      }
+    })
+
+    test('a real recovered original awaiting first delivery stays in the queue without fabricating a grant', async () => {
+      const f = await fixture(),
+        queue = new DrizzleFinancialSourceNotificationQueue(members.db),
+        before = await f.counts()
+      await queue.record(f.grant.financialPurchase.reference, f.context)
+      const worker = new FinancialSourceNotificationWorker(queue, f.reconciler())
+      try {
+        expect(await worker.runOnce()).toBe(1)
+        const [pending] = await members.sql`
+          select state,last_reason,outcome from members.financial_source_notifications where event_id=${f.grant.financialPurchase.reference.eventId}`
+        expect(pending).toMatchObject({
+          state: 'pending',
+          last_reason: 'FIRST_DELIVERY_REQUIRED',
+          outcome: null,
+        })
+        expect(await f.counts()).toEqual(before)
+      } finally {
+        await worker.stop()
+      }
     })
 
     test('a recovered commercial definition cannot replace the delivered contract before another money lookup', async () => {
