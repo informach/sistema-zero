@@ -81,7 +81,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-06 | Kernel 3D e controladores | 05 | [x] [Evidência](../../../qa/multiplayer/MP-06.md), `77753259b` |
 | MP-07 | Previsão, turno privado e rewind | 05,06 | [x] [Evidência](../../../qa/multiplayer/MP-07.md), `17bbbaa82` |
 | MP-08 | Compilador comum | 04-07 | [x] [Evidência](../../../qa/multiplayer/MP-08.md), `3071318e6` |
-| MP-09 | Esquema, migrations e rig | 01,03 | [x] [Recibo e revisão](../../../qa/multiplayer/MP-09.md) |
+| MP-09 | Esquema, migrations e rig | 01,03 | [x] [Recibo e revisão](../../../qa/multiplayer/MP-09.md), `f6b62dace` |
 | MP-10 | Autoria e inventário | 09 | [x] [a21d616c6](../../../qa/multiplayer/MP-10-progresso.md) |
 | MP-11 | Política temporal | 03,09,10 | [ ] |
 | MP-12 | Benefícios e snapshots | 11 | [ ] [Checkpoint de contratos e revisão](../../../qa/multiplayer/MP-12-progresso.md) |
