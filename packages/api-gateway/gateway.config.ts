@@ -29,6 +29,7 @@ import {
 } from './src/infrastructure/config/pinta-causal-routes'
 import { scholarshipGatewayRoutes } from './src/infrastructure/config/scholarship-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
+import { supportRoutingGatewayRoutes } from './src/infrastructure/config/support-routing-routes'
 
 /**
  * Config declarativa do gateway. Adicionar/expor um serviço = editar este arquivo
@@ -1729,6 +1730,7 @@ const config: GatewayConfigInput = {
     }),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),
+    ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
