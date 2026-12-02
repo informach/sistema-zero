@@ -6,7 +6,7 @@ import {
   type GrantSource,
   type ResourceRef,
 } from '@sistemazero/core/access-rights'
-import type { ActivityLibraryKind } from '@sistemazero/core/activity-library'
+import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
 import {
   type FamilyOfferBenefits,
   FamilyOfferBenefitsSchema,
@@ -24,8 +24,8 @@ export type FamilyBenefitGrantsInput = Readonly<{
   beneficiary: GrantBeneficiary
   startsAt: string
   endsAt: string | null
-  /** Catálogo publicado da biblioteca (P1-10); a espécie sozinha não identifica o recurso. */
-  libraryIds: Readonly<Partial<Record<ActivityLibraryKind, string>>>
+  /** Id da biblioteca publicada (P1-10) por slug; o slug sozinho não identifica o recurso. */
+  libraryIds: Readonly<Partial<Record<ActivityLibrarySlug, string>>>
   /** Id estável de cada concessão (o mesmo no retry do fulfillment). */
   grantId: (resource: ResourceRef) => string
 }>

@@ -1,4 +1,4 @@
-import type { ActivityLibraryKind } from '@sistemazero/core/activity-library'
+import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
 import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
@@ -61,9 +61,9 @@ export interface FamilyAuthority {
   ): Promise<boolean>
   coverage(familyId: string): Promise<FamilyQuoteCoverage>
 }
-/** P1-10 (L1): id publicado de cada biblioteca; nunca inventado pelo checkout. */
+/** P1-10 (L1): id da biblioteca publicada com esse slug; nunca inventado pelo checkout. */
 export interface LibraryDirectory {
-  publishedLibraryId(kind: ActivityLibraryKind): Promise<string | null>
+  publishedLibraryId(slug: ActivityLibrarySlug): Promise<string | null>
 }
 /** P1-16 (W1): ingresso de oficina já precificado, com a linha da cotação e o componente V2. */
 export interface WorkshopQuotes {

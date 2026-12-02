@@ -1,5 +1,18 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — frente Claude Code (ex-P1-10) retoma a P1-10 por ordem da usuária.**
+A usuária mandou seguir para a P1-10 enquanto a coordenação confere a A1+A2
+etapa1; etapa2 da A1+A2 continua parada. Decisões da usuária: bibliotecas livres
+criadas no Admin (Escolar/Autonomia eram exemplos), venda só depois de a equipe
+publicar a biblioteca com ≥1 atividade vigente, uma aprovação editorial de
+revisor ≠ autor por hash, alcance ponta a ponta e adaptador do funil ligado por
+esta frente. Assume: Core activity-library (slug livre no lugar do enum de dois
+tipos); commit pequeno e isolado nos consumidores comerciais da P1-05
+(family-commerce/benefits, family-quote, commerce/family-order, Members
+family-benefit-grants, funil family-order/ports+wiring+gateway-adapters); a
+próxima migration Members depois de0205 (conferir journal antes do db:generate);
+Gateway activity-library-routes; Admin app/admin/bibliotecas. Nada em staging.
+
 **02/12 — root corrigiu053 na fonte; classificação continua suspensa até gates.**
 Comando reconstruído/request_hash e result_hash versionado completo, efeitos
 UUIDs/conjunto único ligados à captura. SQL pré-binding calcula hash real e

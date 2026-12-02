@@ -42,4 +42,15 @@ describe('cobertura familiar por licença', () => {
     ])
       expect(FamilyOfferBenefitsSchema.safeParse({ ...library, ...patch }).success).toBe(false)
   })
+  test('a biblioteca é qualquer slug criado pela autoria, nunca uma lista fixa de tipos', () => {
+    const library = {
+      ...empty,
+      libraryProfileCapacity: 2,
+      includesNewLibraryPublications: true,
+    }
+    for (const slug of ['matematica', 'biblia', 'autonomy_coexistence', 'ciencias-6-ano'])
+      expect(FamilyOfferBenefitsSchema.safeParse({ ...library, library: slug }).success).toBe(true)
+    for (const slug of ['', 'a', 'Matemática', 'com espaço', '-inicio', 'fim-', 'x'.repeat(61)])
+      expect(FamilyOfferBenefitsSchema.safeParse({ ...library, library: slug }).success).toBe(false)
+  })
 })

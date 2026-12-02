@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
   FAMILY_QUOTE_ELIGIBILITY_POLICY,
+  FAMILY_QUOTE_MAX_LIBRARIES,
   FamilyPricingQuoteSchema,
   FamilyQuoteCoverageSchema,
   unitMatchesBenefits,
@@ -165,6 +166,27 @@ describe('cotação familiar: renovação, unidade e cobertura congeladas', () =
           { library: 'school', coveredProfiles: 1 },
           { library: 'school', coveredProfiles: 2 },
         ],
+      }).success,
+    ).toBe(false)
+    expect(
+      FamilyQuoteCoverageSchema.safeParse({
+        ...coverage,
+        admittedProfiles: 2,
+        libraries: [
+          { library: 'matematica', coveredProfiles: 1 },
+          { library: 'biblia', coveredProfiles: 2 },
+          { library: 'school', coveredProfiles: 2 },
+        ],
+      }).success,
+    ).toBe(true)
+    expect(
+      FamilyQuoteCoverageSchema.safeParse({
+        ...coverage,
+        admittedProfiles: 2,
+        libraries: Array.from({ length: FAMILY_QUOTE_MAX_LIBRARIES + 1 }, (_, index) => ({
+          library: `biblioteca-${index}`,
+          coveredProfiles: 1,
+        })),
       }).success,
     ).toBe(false)
     expect(

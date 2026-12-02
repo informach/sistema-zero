@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ActivityLibraryKindSchema } from '../activity-library/materials'
+import { ActivityLibrarySlugSchema } from '../activity-library/materials'
 
 const capacity = z.number().int().min(0).max(100_000)
 
@@ -13,7 +13,7 @@ export const FamilyOfferBenefitsSchema = z
     globalCommunity: z.boolean(),
     freeTools: z.boolean(),
     game: z.boolean(),
-    library: ActivityLibraryKindSchema.nullable(),
+    library: ActivityLibrarySlugSchema.nullable(),
     includesNewLibraryPublications: z.boolean(),
   })
   .superRefine((benefits, ctx) => {

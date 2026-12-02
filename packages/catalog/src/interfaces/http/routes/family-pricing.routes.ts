@@ -1,3 +1,5 @@
+import { ACTIVITY_LIBRARY_SLUG_PATTERN } from '@sistemazero/core/activity-library'
+import { FAMILY_QUOTE_MAX_LIBRARIES } from '@sistemazero/core/family-commerce'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IDENTITY_UUID_PATTERN, IdentityUuidSchema } from '@sistemazero/core/identity'
 import { Elysia, t } from 'elysia'
@@ -36,12 +38,16 @@ export function familyPricingRoutes(deps: {
       libraries: t.Array(
         t.Object(
           {
-            library: t.Union([t.Literal('school'), t.Literal('autonomy_coexistence')]),
+            library: t.String({
+              minLength: 2,
+              maxLength: 60,
+              pattern: ACTIVITY_LIBRARY_SLUG_PATTERN.source,
+            }),
             coveredProfiles: profiles,
           },
           { additionalProperties: false },
         ),
-        { maxItems: 2 },
+        { maxItems: FAMILY_QUOTE_MAX_LIBRARIES },
       ),
     },
     { additionalProperties: false },

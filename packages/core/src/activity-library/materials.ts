@@ -1,8 +1,16 @@
 import { z } from 'zod'
 import { ContentRefSchema, Sha256Schema } from '../contracts'
 
-export const ACTIVITY_LIBRARY_KINDS = ['school', 'autonomy_coexistence'] as const
-export const ActivityLibraryKindSchema = z.enum(ACTIVITY_LIBRARY_KINDS)
+/**
+ * Identificador estável de uma biblioteca criada pela autoria (Escolar, Matemática, Bíblia...).
+ * Não existe lista fixa de tipos: a biblioteca é um registro do Members, e o slug só a nomeia.
+ */
+export const ACTIVITY_LIBRARY_SLUG_PATTERN = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/
+export const ActivityLibrarySlugSchema = z
+  .string()
+  .min(2)
+  .max(60)
+  .regex(ACTIVITY_LIBRARY_SLUG_PATTERN)
 export const ActivityToolSchema = z.enum(['studio', 'pinta', 'molda', 'pensa'])
 export const ActivityDeviceSchema = z.enum(['desktop', 'tablet', 'phone'])
 export const ActivityFormatSchema = z.enum(['build', 'complete', 'adapt'])
@@ -35,7 +43,7 @@ export const PublicationFichaRefSchema = z
   .strictObject({ ...referenceFields, kind: z.literal('publication_ficha') })
   .readonly()
 export type ActivityProjectRef = z.infer<typeof ActivityProjectRefSchema>
-export type ActivityLibraryKind = z.infer<typeof ActivityLibraryKindSchema>
+export type ActivityLibrarySlug = z.infer<typeof ActivityLibrarySlugSchema>
 
 /** Reference binding only. The owning material store must verify the native document and its hash. */
 export const MaterialRefSchema = z.union([

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ACTIVITY_LIBRARY_KINDS, ActivityLibraryKindSchema } from '../activity-library/materials'
+import { ActivityLibrarySlugSchema } from '../activity-library/materials'
 import { InstantSchema, PolicyVersionSchema, Sha256Schema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 import { type FamilyOfferBenefits, FamilyOfferBenefitsSchema } from './benefits'
@@ -23,6 +23,8 @@ export const FAMILY_PRICE_INCREASE_NOTICE_DAYS = 30
 export const FAMILY_COVERAGE_CLOCK_SKEW_SECONDS = 30
 
 const profileCount = z.number().int().min(0).max(100_000)
+/** Bibliotecas são livres (P1-10); o teto só limita a cotação, sem lista fixa de tipos. */
+export const FAMILY_QUOTE_MAX_LIBRARIES = 20
 
 /**
  * Cobertura vigente da família, informada pelo checkout interno a partir das fontes
@@ -43,10 +45,10 @@ export const FamilyQuoteCoverageSchema = z
     libraries: z
       .array(
         z
-          .strictObject({ library: ActivityLibraryKindSchema, coveredProfiles: profileCount })
+          .strictObject({ library: ActivityLibrarySlugSchema, coveredProfiles: profileCount })
           .readonly(),
       )
-      .max(ACTIVITY_LIBRARY_KINDS.length)
+      .max(FAMILY_QUOTE_MAX_LIBRARIES)
       .readonly(),
   })
   .superRefine((coverage, ctx) => {

@@ -8,7 +8,7 @@ import {
 } from './content'
 import { ActivityDraftCriterionSchema } from './criteria'
 import {
-  type ActivityLibraryKindSchema,
+  type ActivityLibrarySlugSchema,
   ActivityProjectRefSchema,
   LearnerDocumentRefSchema,
 } from './materials'
@@ -80,7 +80,7 @@ export const ActivityDraftContentSchema = z
 export type ActivityDraftContent = z.infer<typeof ActivityDraftContentSchema>
 
 export function emptyActivityDraftContent(
-  libraryKind: z.infer<typeof ActivityLibraryKindSchema>,
+  libraryKind: z.infer<typeof ActivityLibrarySlugSchema>,
   title: string,
 ): ActivityDraftContent {
   return ActivityDraftContentSchema.parse({

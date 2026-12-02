@@ -6,7 +6,7 @@ import {
   ActivityAssetRefSchema,
   ActivityDeviceSchema,
   ActivityFormatSchema,
-  ActivityLibraryKindSchema,
+  ActivityLibrarySlugSchema,
   ActivityProjectRefSchema,
   ActivityToolSchema,
   HomeActivityGuideRefSchema,
@@ -202,7 +202,7 @@ export type ActivityVariant = z.infer<typeof ActivityVariantSchema>
 /** Complete editorial content. This schema is not a publication or a proof of pedagogical quality. */
 export const ActivityPublicationContentSchema = z
   .strictObject({
-    libraryKind: ActivityLibraryKindSchema,
+    libraryKind: ActivityLibrarySlugSchema,
     title,
     description,
     objectives: z.array(ActivityObjectiveSchema).min(1).max(20).readonly(),
