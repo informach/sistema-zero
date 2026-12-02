@@ -1,5 +1,6 @@
 import type { InstitutionEnrollmentView } from '@sistemazero/core/institutions'
 import { redirect } from 'next/navigation'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { offerMaxProfiles } from '@/lib/planos'
 import { resolveProfileAllowance } from '@/lib/profile-allowance'
 import { getMeReadonly } from '@/server/auth'
@@ -25,7 +26,7 @@ export const dynamic = 'force-dynamic'
  */
 export default async function ContaPage() {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const [options, enrollments, profilesRes, allowanceRes, meRes, codeOffers, community] =
     await Promise.all([
       readFamilyPlanOptions().catch(() => null),

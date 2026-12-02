@@ -36,6 +36,20 @@ describe('ImpersonationBanner', () => {
     expect((await screen.findByRole('alert')).textContent).toContain('Serviço indisponível.')
   })
 
+  test('na área dos pais, a faixa identifica a leitura sem oferecer ativação de escrita', () => {
+    render(
+      <ImpersonationBanner
+        studentName="Responsável"
+        actorName="Equipe"
+        mode="readonly"
+        allowWrite={false}
+      />,
+    )
+    expect(screen.getByText(/somente leitura/)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Ativar edição' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Encerrar' })).toBeTruthy()
+  })
+
   test('write usa aviso explícito e permite rebaixar para readonly', async () => {
     const request = failingFetch()
     render(<ImpersonationBanner studentName="Rafa" actorName="Ana" mode="write" />)
