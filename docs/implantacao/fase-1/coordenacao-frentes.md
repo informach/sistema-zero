@@ -1,7 +1,7 @@
 # Coordenação das frentes — fase 1
 
 **02/12 — etapa 2 A1+A2, área E0 (seções e action-check) entregue para conferência.**
-Commit por área na staging (SHA no registro do push). Sem migration nova (journal
+Commit f6df83f23 na staging. Sem migration nova (journal
 Members segue em 0206). Arquivos: Members learner-subject.ts, lesson-section-gate.ts,
 learning-storage-request.ts (supportRefusal), learning/members/internal routes,
 composition-root (LearnerSectionProgressionService composto), serviços de aula/ebook/
