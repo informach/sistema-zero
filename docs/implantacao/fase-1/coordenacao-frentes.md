@@ -1,5 +1,26 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — foco da coordenação corrigido pela direção: P1-05.**
+A implementação P1-02 continua com a outra sessão. A coordenação aguardará sua
+entrega para revisar e integrar; não retoma sua implementação agora. A frente
+ex-P1-05 recebeu P1-09. O trabalho ativo desta coordenadora é a recuperação
+financeira P1-05, começando por recusas/recibos/retomada/alerta de crédito no
+Funnel, conforme plano2026-12-02-recusa-recuperacao-credito-p1-05.md. Sem
+alterar0028 e sem tocar a P1-02. UNKNOWN e assinatura recuperável continuam
+preservados; período inicial depende do Payments canônico. Todos os ajustes
+P1-05 permanecem com a coordenação. Nenhuma venda ou cobrança real autorizada.
+
+**02/12 — recusa de crédito durável: Payments0033 com a coordenação.**
+Fetch readonly confirmou staging c8ce62b4d: outra frente assumiu Members0203;
+Payments continua na0032. A coordenação reserva somente a próxima0033 Payments,
+gerada pelo Drizzle, para ampliar o CHECK de credit_applications com refused.
+É a própria operação financeira, sem razão paralelo ou débito: recusa de saldo
+e reserva positiva passam a ser mutuamente exclusivas e duráveis pela operação.
+Código novo CREDIT_RESERVATION_REFUSED distingue a decisão gravada da resposta
+antiga CREDIT_NOT_AVAILABLE, que não prova ausência de reserva concorrente.
+Produtor e migration precisam estar implantados antes do consumidor; não
+conviver com binários antigos de reserva. Sem ativação comercial ou produção.
+
 **02/12 — repasse publicado e regressões do CI em correção pela coordenação.**
 115087e59 publica o repasse P1-09 e mantém a P1-05 financeira com root. P1-03
 está entregue para integração, ainda sem aceite real D1–D4/P1-02; os controles

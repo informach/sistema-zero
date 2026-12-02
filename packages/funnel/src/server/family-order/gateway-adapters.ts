@@ -10,6 +10,7 @@ import { readPaymentError } from '../payment-creation'
 import {
   type CatalogQuotes,
   type ChargeResult,
+  CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
   FamilyOrderConflictError,
@@ -93,34 +94,43 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
 }
 
 export function gatewayCredits(gateway: GatewayClient): CreditsPort {
+  function receipt(result: GatewayResult) {
+    const { code } = readPaymentError(result.status, result.body)
+    if (result.status === 422 && code === 'CREDIT_RESERVATION_REFUSED')
+      throw new CreditRefusedError('not_available', 'Crédito insuficiente para este pedido.')
+    if (result.status === 409 && code === 'CREDIT_APPLICATION_CONFLICT')
+      throw new CreditRefusedError('conflict', 'A aplicação de crédito precisa de revisão.')
+    const parsed = CreditApplicationReceiptSchema.safeParse(result.body)
+    if (result.status < 200 || result.status >= 300 || !parsed.success)
+      throw new OrderDependencyUnavailableError('payments', 'Crédito não pôde ser conferido.')
+    return parsed.data
+  }
+  async function transition(applicationId: string, action: 'apply' | 'release') {
+    const value = receipt(
+      await gateway.postSigned(
+        `/payments/credit-applications/${encodeURIComponent(applicationId)}/${action}`,
+        {},
+      ),
+    )
+    if (value.application.id !== applicationId)
+      throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente.')
+    return value
+  }
   return {
     async reserve(command) {
-      return read(
-        'payments',
-        await gateway.postSigned('/payments/credit-applications', command),
-        CreditApplicationReceiptSchema,
+      const value = receipt(await gateway.postSigned('/payments/credit-applications', command))
+      const application = value.application
+      if (
+        application.operationId !== command.operationId ||
+        application.accountId !== command.accountId ||
+        application.orderId !== command.orderId ||
+        application.amountCents !== command.amountCents
       )
+        throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente.')
+      return value
     },
-    async apply(applicationId) {
-      return read(
-        'payments',
-        await gateway.postSigned(
-          `/payments/credit-applications/${encodeURIComponent(applicationId)}/apply`,
-          {},
-        ),
-        CreditApplicationReceiptSchema,
-      )
-    },
-    async release(applicationId) {
-      return read(
-        'payments',
-        await gateway.postSigned(
-          `/payments/credit-applications/${encodeURIComponent(applicationId)}/release`,
-          {},
-        ),
-        CreditApplicationReceiptSchema,
-      )
-    },
+    apply: (applicationId) => transition(applicationId, 'apply'),
+    release: (applicationId) => transition(applicationId, 'release'),
   }
 }
 

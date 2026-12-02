@@ -19,10 +19,10 @@ import {
 } from '@sistemazero/core/family-commerce'
 import {
   type ChargeResult,
+  CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
   type FamilyAuthority,
-  FamilyOrderConflictError,
   FamilyOrderValidationError,
   type LibraryDirectory,
   type MembersDelivery,
@@ -466,8 +466,10 @@ type CreditFailure = Readonly<{
  * inclusive devolver o recibo da mesma operação e recusar a transição depois do fim.
  */
 export function inMemoryCredits(balance: number) {
+  const calls: CreditFailure['call'][] = []
   const applications = new Map<string, CreditApplicationReceipt['application']>()
   const byOperation = new Map<string, string>()
+  const refused = new Map<string, ReserveCreditCommand>()
   let available = balance
   let failure: CreditFailure | null = null
   const receipt = (id: string): CreditApplicationReceipt => {
@@ -476,6 +478,7 @@ export function inMemoryCredits(balance: number) {
     return { application, availableCents: available }
   }
   async function guarded(call: CreditFailure['call'], run: () => CreditApplicationReceipt) {
+    calls.push(call)
     const unavailable = new OrderDependencyUnavailableError('payments', 'Payments fora do ar.')
     if (failure?.call === call && failure.mode === 'down') throw unavailable
     const result = run()
@@ -485,7 +488,7 @@ export function inMemoryCredits(balance: number) {
   function finish(id: string, state: 'applied' | 'released') {
     const current = receipt(id).application
     if (current.state !== 'reserved' && current.state !== state)
-      throw new FamilyOrderConflictError('A aplicação de crédito já terminou de outro jeito.')
+      throw new CreditRefusedError('conflict', 'A aplicação de crédito já terminou de outro jeito.')
     if (current.state === 'reserved') {
       if (state === 'released') available += current.amountCents
       applications.set(id, { ...current, state, updatedAt: new Date().toISOString() })
@@ -495,10 +498,22 @@ export function inMemoryCredits(balance: number) {
   const port: CreditsPort = {
     reserve: (command: ReserveCreditCommand) =>
       guarded('reserve', () => {
+        const negative = refused.get(command.operationId)
+        if (
+          negative &&
+          (negative.accountId !== command.accountId ||
+            negative.orderId !== command.orderId ||
+            negative.amountCents !== command.amountCents)
+        )
+          throw new CreditRefusedError('conflict', 'Esta operação já foi usada com outro pedido.')
+        if (negative)
+          throw new CreditRefusedError('not_available', 'Crédito insuficiente para este pedido.')
         const known = byOperation.get(command.operationId)
         if (known) return receipt(known)
-        if (available < command.amountCents)
-          throw new FamilyOrderValidationError('Crédito insuficiente para este pedido.')
+        if (available < command.amountCents) {
+          refused.set(command.operationId, command)
+          throw new CreditRefusedError('not_available', 'Crédito insuficiente para este pedido.')
+        }
         available -= command.amountCents
         const id = randomUUID()
         const at = new Date().toISOString()
@@ -521,6 +536,7 @@ export function inMemoryCredits(balance: number) {
   return {
     port,
     applications,
+    calls,
     available: () => available,
     states: () => [...applications.values()].map((item) => item.state),
     /** Encerra por fora (simula uma divergência que só uma pessoa resolve). */

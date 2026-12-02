@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import {
   type ComponentFulfillmentReceipt,
+  type CreditApplicationReceipt,
   type FamilyOrderState,
   type FulfillmentOperationState,
   fundingGroups,
@@ -9,9 +10,10 @@ import {
 import type { PurchasedOfferComponent } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
-import { creditDecision } from './family-order/plan'
+import { creditDecision, creditRequiresReview } from './family-order/plan'
 import {
   type CatalogQuotes,
+  CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
   type FamilyAuthority,
@@ -126,6 +128,8 @@ export type FamilyOrderView = Readonly<{
 /** Pedido pago sem entrega, com o que a operação precisa para agir. */
 export type FamilyOrderAttention = FamilyOrderView &
   Readonly<{
+    /** Financial observation and operational review stay separate. */
+    credit: Readonly<{ state: OrderDetail['order']['creditState']; requiresReview: boolean }>
     operations: readonly Readonly<{
       componentId: string
       generation: number
@@ -166,9 +170,20 @@ function errorText(error: unknown) {
   return error instanceof Error ? error.message : String(error)
 }
 
-/** Recusa definitiva (4xx do pedido), diferente de serviço fora do ar. */
-function definitive(error: unknown) {
-  return error instanceof FamilyOrderConflictError || error instanceof FamilyOrderValidationError
+function assertOrderCredit(
+  receipt: CreditApplicationReceipt,
+  order: OrderDetail['order'],
+  applicationId?: string,
+) {
+  const application = receipt.application
+  if (
+    application.operationId !== stableUuid(order.id, 'credit') ||
+    application.accountId !== order.accountId ||
+    application.orderId !== order.id ||
+    application.amountCents !== order.appliedCreditCents ||
+    (applicationId !== undefined && application.id !== applicationId)
+  )
+    throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente do pedido.')
 }
 
 function view(detail: OrderDetail): FamilyOrderView {
@@ -326,6 +341,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       await deps.store.settle(orderId, deps.clock())
       return
     }
+    if (creditRequiresReview(detail.components)) return
     if (detail.order.creditState === 'pending') {
       let reserved: Awaited<ReturnType<CreditsPort['reserve']>>
       try {
@@ -335,17 +351,27 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
           orderId,
           amountCents: detail.order.appliedCreditCents,
         })
+        assertOrderCredit(reserved, detail.order)
       } catch (error) {
-        if (!definitive(error)) throw error
-        // Nada foi reservado e nada foi cobrado: o pedido acaba aqui e a família fica livre.
-        await deps.store.closeUncharged(orderId, 'canceled', deps.clock())
-        await deps.store.creditReleased(orderId, deps.clock())
-        throw error
+        if (!(error instanceof CreditRefusedError)) throw error
+        if (
+          error.reason === 'not_available' &&
+          (await deps.store.creditReservationRefused(orderId, deps.clock()))
+        ) {
+          throw new FamilyOrderValidationError(error.message)
+        }
+        await deps.store.holdCredit(
+          orderId,
+          `O Payments recusou reservar o crédito: ${error.message}`,
+          deps.clock(),
+        )
+        return
       }
       await deps.store.attachCredit(orderId, reserved.application.id, deps.clock())
       detail = await detailOrThrow(orderId)
     }
     const { order } = detail
+    if (creditRequiresReview(detail.components)) return
     if (order.creditState !== 'reserved' || !order.creditApplicationId) return
     const decision = creditDecision(detail)
     if (decision === 'wait') return
@@ -356,8 +382,9 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
           ? await deps.credits.apply(order.creditApplicationId)
           : await deps.credits.release(order.creditApplicationId)
       application = receipt.application
+      assertOrderCredit(receipt, order, order.creditApplicationId)
     } catch (error) {
-      if (!definitive(error)) throw error
+      if (!(error instanceof CreditRefusedError)) throw error
       // Recusa definitiva com dinheiro possivelmente já recebido: uma pessoa precisa conferir.
       deps.log('family_order.credit_refused', { orderId, decision, message: errorText(error) })
       await deps.store.holdCredit(
@@ -785,6 +812,10 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         const detail = await detailOrThrow(id)
         orders.push({
           ...view(detail),
+          credit: {
+            state: detail.order.creditState,
+            requiresReview: creditRequiresReview(detail.components),
+          },
           operations: detail.operations
             .filter((item) => item.state !== 'completed')
             .map((item) => ({

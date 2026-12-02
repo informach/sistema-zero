@@ -248,6 +248,23 @@ export function createFamilyOrderStore(db: Database) {
       .where(and(eq(orderFundings.orderId, orderId), eq(orderFundings.state, 'pending'), where))
   }
 
+  async function hasAttemptedCharge(tx: Tx, orderId: string) {
+    const [live] = await tx
+      .select({ id: orderCharges.id })
+      .from(orderCharges)
+      .where(
+        and(
+          eq(orderCharges.orderId, orderId),
+          or(
+            inArray(orderCharges.state, ['dispatched', 'paid']),
+            and(eq(orderCharges.state, 'pending'), isNotNull(orderCharges.attemptedAt)),
+          ),
+        ),
+      )
+      .limit(1)
+    return live !== undefined
+  }
+
   return {
     async findByIdempotency(accountId: string, idempotencyKey: string) {
       const [row] = await db
@@ -398,6 +415,11 @@ export function createFamilyOrderStore(db: Database) {
     /** O Payments recusou de vez o crédito: os componentes que dependem dele vão para revisão. */
     async holdCredit(orderId: string, reason: string, now: Date) {
       await change(orderId, now, async (tx) => {
+        const [current] = await tx
+          .select({ state: familyOrders.creditState })
+          .from(familyOrders)
+          .where(eq(familyOrders.id, orderId))
+        if (!current || (current.state !== 'pending' && current.state !== 'reserved')) return
         await tx
           .update(purchasedComponents)
           .set({
@@ -637,23 +659,38 @@ export function createFamilyOrderStore(db: Database) {
       })
     },
 
+    /** Só a recusa durável do Payments prova que esta operação nunca reservou crédito. */
+    async creditReservationRefused(orderId: string, now: Date): Promise<boolean> {
+      return change(orderId, now, async (tx) => {
+        const [order] = await tx.select().from(familyOrders).where(eq(familyOrders.id, orderId))
+        if (
+          order?.creditState !== 'pending' ||
+          order.creditApplicationId ||
+          !['awaiting_payment', 'canceled', 'expired'].includes(order.state) ||
+          (await hasAttemptedCharge(tx, orderId))
+        )
+          return false
+        await tx
+          .update(familyOrders)
+          .set({
+            state: order.state === 'expired' ? 'expired' : 'canceled',
+            creditState: 'released',
+            updatedAt: now,
+          })
+          .where(eq(familyOrders.id, orderId))
+        await tx
+          .update(orderCharges)
+          .set({ state: 'failed', updatedAt: now })
+          .where(and(eq(orderCharges.orderId, orderId), eq(orderCharges.state, 'pending')))
+        await failFundings(tx, orderId)
+        return true
+      })
+    },
+
     /** A missing dispatch receipt does not prove that an attempted charge was never created. */
     async closeUncharged(orderId: string, state: 'canceled' | 'expired', now: Date) {
       return change(orderId, now, async (tx) => {
-        const [live] = await tx
-          .select({ id: orderCharges.id })
-          .from(orderCharges)
-          .where(
-            and(
-              eq(orderCharges.orderId, orderId),
-              or(
-                inArray(orderCharges.state, ['dispatched', 'paid']),
-                and(eq(orderCharges.state, 'pending'), isNotNull(orderCharges.attemptedAt)),
-              ),
-            ),
-          )
-          .limit(1)
-        if (live) return false
+        if (await hasAttemptedCharge(tx, orderId)) return false
         const [order] = await tx
           .update(familyOrders)
           .set({ state, updatedAt: now })
@@ -706,6 +743,9 @@ export function createFamilyOrderStore(db: Database) {
           and(
             lt(familyOrders.updatedAt, cutoff),
             isNull(familyOrders.snapshotInvalidAt),
+            notExists(sql`(select 1 from ${purchasedComponents}
+              where ${purchasedComponents.orderId}=${familyOrders.id}
+              and ${purchasedComponents.creditCents}>0 and ${purchasedComponents.reviewReason} is not null)`),
             or(
               eq(familyOrders.creditState, 'pending'),
               and(
@@ -842,6 +882,10 @@ export function createFamilyOrderStore(db: Database) {
         .where(
           or(
             eq(familyOrders.state, 'needs_review'),
+            sql`exists (select 1 from ${orderFundings} f
+              inner join ${purchasedComponents} c on c.order_id=f.order_id and c.component_id=f.component_id
+              where f.order_id=${familyOrders.id} and f.source_kind='payment' and f.state='confirmed'
+              and f.confirmed_at < ${before} and c.funding_state='pending')`,
             sql`exists (select 1 from ${fulfillmentOperations} where ${fulfillmentOperations.orderId} = ${familyOrders.id} and ${fulfillmentOperations.state} <> 'completed' and ${fulfillmentOperations.createdAt} < ${before})`,
             sql`exists (select 1 from ${orderCycles} where ${orderCycles.orderId} = ${familyOrders.id} and ${orderCycles.state} = 'awaiting_period' and ${orderCycles.createdAt} < ${before})`,
             sql`exists (select 1 from ${purchasedComponents} where ${purchasedComponents.orderId} = ${familyOrders.id} and ${purchasedComponents.fundingState} = 'funded' and ${purchasedComponents.fundedAt} < ${before} and not exists (select 1 from ${fulfillmentOperations} where ${fulfillmentOperations.orderId} = ${purchasedComponents.orderId} and ${fulfillmentOperations.componentId} = ${purchasedComponents.componentId}))`,

@@ -1,5 +1,12 @@
 # Implementação da fase 1
 
+**Direção posterior02/12:** implementação P1-02 fica com a sessão externa;
+esta coordenação só a revisa/integra após a entrega. Foco ativo root: correções
+financeiras P1-05. Bloco crédito corrigido localmente com recusa durável na
+operação Payments e encerramento atômico no Funnel;293 testes/1319 asserções.
+Revisão final/tipos/SQL remotos/implantação e demais achados ainda pendentes.
+P1-09 já tem publicações parciais observadas c8ce62b4d, sem aceite presumido.
+
 Direção vigente02/12: a frente externa que entregou P1-05 recebe **P1-09 — bolsas
 próprias**, conforme docs/implantacao/fase-1/repasse-implementacao-p1-09.md.
 Correções/revisão/integração P1-05 ficam exclusivamente com a coordenação;
