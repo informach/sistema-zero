@@ -1,5 +1,20 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — root prepara fonte Payments para reconciliar avulsos (unidade1).**
+Reserva: GetPaymentService, POST /payments/lookup e rota Gateway payments-lookup.
+Somente leitura por consumidor/chave já existentes, HMAC/resign e consumidor
+funnel na borda. Não chama Efí nem escreve pagamento/recibo/outbox. RED0/1;
+HTTP94/346, SQL real1/4 e Gateway66/848,161 testes sem falhas/skips; revisão
+readonly sem achados. Sem DDL. Consumidor/agendamento/correlação ainda faltam
+na unidade2 do plano2026-12-02-reconciliacao-avulsos-p1-05.md; não fechar o achado
+ou P1-05. Nenhuma outra sessão deve corrigir essa recuperação financeira.
+
+Bolsas5ba73e5d4: sete SQL46860527933 e interfaces46860527952 verdes. Artefatos
+inspecionados1024/768/390/320, com leitura e ações sem corte.1440 está no meio
+da transição e não é prova final visual. Tipos46860527983 tem três grupos
+verdes e interfaces em andamento. CI geral e rollout ainda não concluídos.
+P1-09 continua in_progress, dependências/seed/aceite mantidos. P1-02 externa.
+
 **02/12 — repasse externo P1-09 recebido; quatro ajustes da root preparados/publicados.**
 Entrega geral permanece in_progress, sem CI completo/aceite integrado presumido.
 Privacidade96d38f80a, autorizaçãoe0805666e e avisosa3d6d5b4e publicados. Último

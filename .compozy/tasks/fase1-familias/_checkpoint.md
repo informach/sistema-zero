@@ -1,5 +1,19 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — fonte canônica de consulta financeira preparada (P1-05, unidade1).**
+Payments POST /payments/lookup lê consumidor/chave original no agregado atual,
+com HMAC e sem Efí/gravação. Gateway rota exata HMAC só funnel. Não encontrado
+não prova ausência de efeito. RED HTTP0/1; GREEN HTTP94/346, SQL real1/4 em
+banco GUID próprio e Gateway66/848:161 testes/1198 asserções, revisão limpa.
+Sem DDL/produção/consumidor ainda. Próximo bloco: correlação, claim justo e
+fila independente no Funnel, com provas de aviso/resposta perdidos. P1-05 aberta.
+
+Bolsas5ba73e5d4: sete SQL46860527933 e interfaces46860527952 aprovados. Imagens
+do diálogo conferidas em1024/768/390/320: termos legíveis e CTA sem corte;
+1440 capturado durante a animação, não usado como prova final de aparência.
+Tipos46860527983: financeiro/identidade/aprendizagem aprovados, interfaces ainda
+rodando; CI geral sem conclusão. P1-09 permanece aberta, P1-02 externa.
+
 **02/12 — revisão051: quatro achados corrigidos no código; P1-09 aberta.**
 Termos congelados aparecem na decisão/histórico do Admin, sem notas; recibos
 anteriores enriquecidos só pela concessão imutável, sem regravar/hash/programa

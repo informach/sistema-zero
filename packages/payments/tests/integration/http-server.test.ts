@@ -941,6 +941,96 @@ describe('HTTP server', () => {
     expect(res.status).toBe(400)
   })
 
+  test('lookup canônico pela chave original lê o estado atual sem nova cobrança e sem IDOR', async () => {
+    const { app, repo } = buildApp()
+    const key = 'lookup-original-001'
+    const created = await app.handle(
+      new Request('http://localhost/payments', {
+        method: 'POST',
+        headers: postHeaders(PIX_BODY, { key }),
+        body: PIX_BODY,
+      }),
+    )
+    expect(created.status).toBe(201)
+    const payment = [...repo.byId.values()][0]
+    if (!payment) throw new Error('Pagamento do teste ausente.')
+    const paidAt = new Date('2026-12-01T12:05:00.000Z')
+    payment.markPaid(paidAt)
+    await repo.save(payment)
+    const path = '/payments/lookup'
+    const body = JSON.stringify({ idempotencyKey: key })
+    const response = await app.handle(
+      new Request(`http://localhost${path}`, {
+        method: 'POST',
+        headers: postHeaders(body, { path, key: '' }),
+        body,
+      }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      id: payment.id,
+      consumerId: 'sys-a',
+      status: 'PAID',
+      paidAt: paidAt.toISOString(),
+    })
+    expect(repo.byId.size).toBe(1)
+    const other = await app.handle(
+      new Request(`http://localhost${path}`, {
+        method: 'POST',
+        headers: postHeaders(body, { path, key: '', consumerId: 'sys-b', secret: 'secret-b' }),
+        body,
+      }),
+    )
+    expect(other.status).toBe(404)
+    const tampered = JSON.stringify({ idempotencyKey: 'lookup-tampered-001' })
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            headers: postHeaders(body, { path, key: '' }),
+            body: tampered,
+          }),
+        )
+      ).status,
+    ).toBe(401)
+    const missing = JSON.stringify({ idempotencyKey: 'lookup-missing-001' })
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            headers: postHeaders(missing, { path, key: '' }),
+            body: missing,
+          }),
+        )
+      ).status,
+    ).toBe(404)
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body,
+          }),
+        )
+      ).status,
+    ).toBe(401)
+    const invalid = JSON.stringify({ idempotencyKey: 'short' })
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, {
+            method: 'POST',
+            headers: postHeaders(invalid, { path, key: '' }),
+            body: invalid,
+          }),
+        )
+      ).status,
+    ).toBe(400)
+  })
+
   test('GET /payments/:id é escopado por consumidor (sem IDOR)', async () => {
     const { app } = buildApp()
     const created = await app.handle(

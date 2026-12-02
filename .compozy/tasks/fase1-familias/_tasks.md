@@ -1,5 +1,10 @@
 # Implementação da fase 1
 
+02/12: P1-05 fonte de consulta canônica preparada: HTTP94/346, SQL1/4,
+Gateway66/848; revisão limpa. Consumidor e retomada ainda pendentes, sem fechar
+o achado. P1-09/5ba passou sete SQL e interfaces; imagens conferidas. Tipos e
+CI geral ainda sem aprovação completa. P1-02 segue externa.
+
 02/12: quatro achados da revisão051 corrigidos no código. Final dirigido76/413
 (SQL28, HTTP/SDK34, Core7, Admin7), zero falhas/skips. Termos congelados no Admin;
 browser de cinco larguras ampliado, execução/tipos/SQL/CI do novo SHA pendentes.

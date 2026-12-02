@@ -1634,6 +1634,16 @@
           "scope": "Two independent timer lanes, bounded5 credit attempts, SQL SKIP LOCKED selection and recency before RPC; parallel3+3 proof. Recency never financial proof; same Payments idempotency, unknown protection and review exclusion. No DDL, charge dispatch, family adapter change, sale activation or P1-05 completion."
         },
         {
+          "kind": "canonical_payment_lookup_producer",
+          "plan": "docs/superpowers/plans/2026-12-02-reconciliacao-avulsos-p1-05.md",
+          "red": "0pass/1fail_missing_lookup_route",
+          "paymentsHttp": { "passed": 94, "failed": 0, "assertions": 346 },
+          "paymentsSql": { "passed": 1, "failed": 0, "assertions": 4 },
+          "gateway": { "passed": 66, "failed": 0, "assertions": 848 },
+          "independentReview": "no_findings_readonly",
+          "scope": "Producer unit only. Current aggregate read by existing consumer/key, signed lookup body, no provider/write/new ledger. Gateway HMAC/resign only funnel. HTTP body tampering refused. 404 is not proof of no execution. Consumer correlation, bounded fair claims and separate recovery lane remain unit2; no P1-02 implementation, sale or P1-05 completion. Remote qualification pending."
+        },
+        {
           "kind": "unplanned_verified_cycle_attention",
           "plan": "docs/superpowers/plans/2026-12-02-ciclos-sem-entrega-p1-05.md",
           "red": "SQL0pass/1fail: older verified paid cycle has no incremental operation and disappears",
@@ -1697,6 +1707,7 @@
           "core": { "passed": 7, "failed": 0, "assertions": 34 },
           "admin": { "passed": 7, "failed": 0, "assertions": 46 },
           "independentReview": "unwrap_partial_and_community_wording_corrected; no_remaining_delta_findings",
+          "remoteQualification": "5ba73e5d4: seven_SQL_passed_run46860527933; interfaces_passed_run46860527952; screenshots_inspected_1024_768_390_320; 1440_mid_transition_not_final_visual_evidence; three_type_groups_passed_run46860527983_interfaces_pending; full_CI_rollout_not_qualified",
           "scope": "Frozen award scope/renewal shown in Admin decision/history with existing tokens. Prior receipts enriched only from immutable award, no receipt/hash rewrite/current-program fallback. CI fixture now uses authorization and verifies SQLSTATE23514; unambiguous private markers and per-case scholarship queue/clock/log isolation in exclusive GUID test DB. No DDL, production mutations, grants/emails or P1-02 implementation. Browser five-width scenario added, execution/visual inspection plus remote types/SQL/CI pending; P1-09 stays in_progress."
         },
         {

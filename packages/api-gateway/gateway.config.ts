@@ -539,6 +539,15 @@ const config: GatewayConfigInput = {
       // pollando a cada 3s — dimensionado p/ pico de lançamento.
       rateLimit: { max: 3000, windowMs: 60_000, by: 'principal' },
     },
+    {
+      id: 'payments-lookup',
+      methods: ['POST'],
+      pathPattern: '/payments/lookup',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      upstreamAuth: 'resign',
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
     // Assinatura de cartão (checkout recorrente do funil). Mesmo perfil do
     // `payments-create` (HMAC de borda + resign); o path repassa como está —
     // o payments serve `POST /subscriptions` direto. Síncrona na Efí (plano +
