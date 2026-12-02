@@ -1,0 +1,85 @@
+{
+  "name": "Studio — objetivos do Meu Jeito atual",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/studio-meu-jeito-20261202"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "qualify": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 20,
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=8192"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "path": "operator",
+            "sparse-checkout": "ops/studio-meu-jeito"
+          }
+        },
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "9abf2a3f7d7216172616a59ac6e46ff61aed5cf6",
+            "path": "code"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Aplicar a mesma prova já presente na staging",
+          "run": "git apply ../operator/ops/studio-meu-jeito/source.patch",
+          "working-directory": "code"
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile",
+          "working-directory": "code"
+        },
+        {
+          "name": "Conferir todos os testes Blockly do Studio",
+          "run": "bun --no-env-file test --cwd packages/studio src/blockly > ../studio-blockly-tests.log 2>&1",
+          "working-directory": "code"
+        },
+        {
+          "name": "Conferir tipos do Studio",
+          "run": "bun run --cwd packages/studio typecheck > ../studio-types.log 2>&1",
+          "working-directory": "code"
+        },
+        {
+          "name": "Conferir estilo sem mudar testes",
+          "run": "bun x --no-install biome ci packages/studio/src/blockly/__tests__/toolboxRestrict.test.ts > ../studio-style.log 2>&1",
+          "working-directory": "code"
+        },
+        {
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "studio-meu-jeito-${{ github.run_id }}",
+            "path": "studio-blockly-tests.log\nstudio-types.log\nstudio-style.log",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
