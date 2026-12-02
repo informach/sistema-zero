@@ -1,4 +1,4 @@
-import { TEAM_ROLES } from '@sistemazero/core/identity'
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
@@ -99,6 +99,41 @@ export function supportRoutingGatewayRoutes(transforms: Route['transforms']): Ro
       authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+  ]
+}
+
+/**
+ * Canais próprios do Atendimento (P1-14).
+ * - Criança: relato protegido, só pela sessão de estudo (a política kids libera este POST exato);
+ *   recibo apenas, sem leitura posterior.
+ * - Afastar alguém de um caso protegido é da administração e fica auditado (a rota explícita
+ *   vence o curinga `helpdesk-write` da equipe).
+ */
+export function supportChannelsHelpdeskRoutes(transforms: Route['transforms']): Route[] {
+  return [
+    {
+      id: 'helpdesk-learner-protected-report',
+      methods: ['POST'],
+      pathPattern: '/helpdesk/learner/protected-reports',
+      service: 'helpdesk',
+      auth: JWT,
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 5, windowMs: 10 * 60_000, by: 'principal' },
+      maxBodyBytes: 16 * 1024,
+    },
+    {
+      id: 'helpdesk-ticket-exclusions',
+      methods: ['POST'],
+      pathPattern: '/helpdesk/tickets/:id/exclusions',
+      service: 'helpdesk',
+      auth: JWT,
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1_024,
+      audit: {},
     },
   ]
 }
