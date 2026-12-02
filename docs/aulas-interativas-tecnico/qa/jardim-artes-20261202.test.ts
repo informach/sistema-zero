@@ -45,9 +45,16 @@ describe('Jardim: continuidade da arte publicada em 02/12/2026', () => {
         ...(check.rule.checkpoints ?? []).map((p) => p.expect),
       ]
       for (const e of expectations) {
-        if (e.target.kind !== 'value' || e.target.path !== 'flor.image.url') continue
-        expect(compareExecutionValue(open, e.compare, e.value)).toBe(e.compare === 'contains')
-        expect(compareExecutionValue(closed, e.compare, e.value)).toBe(e.compare !== 'contains')
+        if (e.target.kind !== 'value' || !e.target.path.startsWith('flor.image')) continue
+        const named = e.target.path === 'flor.imageName'
+        const expectsOpen = e.value === 'flor-aberta' || e.compare === 'contains'
+        expect(compareExecutionValue(named ? 'flor-aberta' : open, e.compare, e.value)).toBe(
+          expectsOpen,
+        )
+        expect(compareExecutionValue(named ? 'flor-fechada' : closed, e.compare, e.value)).toBe(
+          !expectsOpen,
+        )
+        expect(named).toBe(true)
         checked++
       }
     }
