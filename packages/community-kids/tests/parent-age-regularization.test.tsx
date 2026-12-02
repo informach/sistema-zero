@@ -54,7 +54,7 @@ function receipt(call: Call) {
 async function confirm() {
   const checkbox = await screen.findByRole('checkbox')
   fireEvent.click(checkbox)
-  fireEvent.click(screen.getByRole('button', { name: 'Registrar declaração', exact: true }))
+  fireEvent.click(screen.getByRole('button', { name: 'Registrar declaração' }))
 }
 afterEach(() => {
   globalThis.fetch = originalFetch
