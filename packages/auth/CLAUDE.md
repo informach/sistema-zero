@@ -1116,6 +1116,14 @@ Espelha o padrão do payments (3 camadas, `infrastructure/observability/sentry.t
   então faça o rollout do código que depende do índice. Em falha, remova o índice inválido com
   `DROP INDEX CONCURRENTLY IF EXISTS ...` antes de tentar novamente. Rollback do código não exige
   remover o índice; se a remoção for necessária, também deve ser concorrente e fora de transação.
+- **Migração operacional Auth (02/12/2026):** `db:migrate` chama `scripts/migrate.ts`:
+  migrador oficial do Drizzle, journal `drizzle.auth_migrations`, uma conexão e lock de
+  implantação; depois verifica/cria índices parciais de pedidos com CONCURRENTLY fora da TX.
+  A espera usa `pg_try_advisory_lock` entre statements encerradas, pois espera bloqueante
+  mantém snapshot e pode produzir deadlock com índice concorrente. A0049/0050 anterior
+  foi regenerada oficialmente somente após prova READ ONLY de nunca aplicada nos dois
+  ambientes; originais arquivados e hashes recusados pelo runner. Histórico aplicado
+  permanece imutável. Guia completo: `docs/implantacao/fase-1/migracao-auth-indices-operacionais.md`.
 - E2E manual: suba `auth` (3002) + `gateway` (3000) e:
   `POST /auth/register` → recebe tokens; rota protegida com `Authorization: Bearer
   <access>` → 200; token inválido → 401; role/status insuficientes → 403.

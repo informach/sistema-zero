@@ -1928,9 +1928,6 @@ export const profileCreationIntents = auth.table(
   },
   (t): PgTableExtraConfigValue[] => [
     unique('profile_creation_intents_request_uq').on(t.userId, t.requestId),
-    index('profile_creation_intents_unacknowledged_idx')
-      .on(t.userId, t.requestId)
-      .where(sql`${t.acknowledgedAt} is null`),
     unique('profile_creation_intents_allocation_uq').on(t.allocationId),
     unique('profile_creation_intents_reservation_uq').on(t.reservationOperationId),
     foreignKey({
@@ -2046,9 +2043,6 @@ export const profileAdmissionChanges = auth.table(
   },
   (t): PgTableExtraConfigValue[] => [
     unique('profile_admission_changes_request_uq').on(t.userId, t.requestId),
-    index('profile_admission_changes_unacknowledged_idx')
-      .on(t.userId, t.requestId)
-      .where(sql`${t.acknowledgedAt} is null`),
     foreignKey({
       name: 'profile_admission_changes_attempt_fk',
       columns: [t.attemptId, t.profileId],

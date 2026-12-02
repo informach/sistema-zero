@@ -67,3 +67,4 @@ jobs:
             packages/community-kids/.cache/art-slots-*.png
           if-no-files-found: ignore
           retention-days: 7
+          include-hidden-files: true

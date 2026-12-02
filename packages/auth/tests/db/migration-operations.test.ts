@@ -1,0 +1,274 @@
+import { describe, expect, test } from 'bun:test'
+import { createHash, randomUUID } from 'node:crypto'
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { basename, dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { drizzle } from 'drizzle-orm/postgres-js'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import postgres from 'postgres'
+import { z } from 'zod'
+import { migrateAuthDatabase } from '../../scripts/migrate'
+import {
+  ensureProfileRequestIndexes,
+  PROFILE_REQUEST_INDEXES,
+  SUPERSEDED_AUTH_MIGRATIONS,
+} from '../../scripts/migration-operations'
+
+const configuredUrl = Bun.env.FAMILY_IDENTITY_TEST_DATABASE_URL
+if (Bun.env.FAMILY_IDENTITY_TEST_REQUIRED === '1' && !configuredUrl)
+  throw new Error('FAMILY_IDENTITY_TEST_DATABASE_URL é obrigatória nesta bateria SQL.')
+if (configuredUrl) {
+  const parsed = new URL(configuredUrl)
+  if (
+    !['postgres:', 'postgresql:'].includes(parsed.protocol) ||
+    !['localhost', '127.0.0.1', '[::1]'].includes(parsed.hostname) ||
+    !['/fase1_auth', '/marketing_review_tests'].includes(parsed.pathname)
+  )
+    throw new Error('A prova de migração exige PostgreSQL local descartável identificado.')
+}
+
+type Sql = ReturnType<typeof postgres>
+const migrationsFolder = fileURLToPath(
+  new URL('../../src/infrastructure/persistence/drizzle/migrations', import.meta.url),
+)
+const originalFolder = fileURLToPath(
+  new URL(
+    '../../../../docs/implantacao/fase-1/evidencias/p1-02/auth-0049-0050-original',
+    import.meta.url,
+  ),
+)
+
+async function withDatabase(run: (sql: Sql, url: string) => Promise<void>) {
+  if (!configuredUrl) throw new Error('URL ausente.')
+  const base = new URL(configuredUrl)
+  base.pathname = '/postgres'
+  const admin = postgres(base.toString(), { max: 1, connect_timeout: 3, onnotice: () => {} })
+  const name = `auth_migration_qa_${randomUUID().replaceAll('-', '')}`
+  if (!/^auth_migration_qa_[a-f0-9]{32}$/.test(name)) throw new Error('Nome inválido.')
+  let created = false
+  let sql: Sql | null = null
+  try {
+    await admin.unsafe(`create database "${name}"`)
+    created = true
+    base.pathname = `/${name}`
+    sql = postgres(base.toString(), { max: 1, connect_timeout: 3, onnotice: () => {} })
+    await run(sql, base.toString())
+  } finally {
+    try {
+      if (sql) await sql.end({ timeout: 3 })
+      if (created) await admin.unsafe(`drop database "${name}"`)
+    } finally {
+      await admin.end({ timeout: 3 })
+    }
+  }
+}
+
+async function failure(run: () => Promise<unknown>): Promise<unknown> {
+  try {
+    await run()
+  } catch (error) {
+    return error
+  }
+  throw new Error('A operação deveria ter sido recusada.')
+}
+
+async function journal(sql: Sql) {
+  return sql<{ hash: string; created_at: string }[]>`
+    select hash, created_at::text from drizzle.auth_migrations order by created_at, id`
+}
+
+async function removeTemporaryFixture(directory: string, namePrefix: string) {
+  const target = resolve(directory)
+  if (dirname(target) !== resolve(tmpdir()) || !basename(target).startsWith(namePrefix))
+    throw new Error('Diretório temporário inválido.')
+  await rm(target, { recursive: true, force: true })
+}
+
+function databaseCode(error: unknown): string | null {
+  let item = error
+  const visited = new Set<unknown>()
+  while (typeof item === 'object' && item !== null && !visited.has(item)) {
+    visited.add(item)
+    if ('code' in item && typeof item.code === 'string') return item.code
+    item = 'cause' in item ? item.cause : null
+  }
+  return null
+}
+
+describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real', () => {
+  test('serializa dois migradores completos concorrentes sem duplicar o histórico', async () => {
+    await withDatabase(async (sql, url) => {
+      await Promise.all([migrateAuthDatabase(url), migrateAuthDatabase(url)])
+      const entries = await journal(sql)
+      expect(entries).toHaveLength(50)
+      expect(new Set(entries.map((entry) => entry.hash)).size).toBe(50)
+      await ensureProfileRequestIndexes(sql)
+    })
+  }, 45_000)
+
+  test('limita espera por ALTER TABLE, reverte o DDL e permite nova tentativa após liberar a tabela', async () => {
+    const prefix = await mkdtemp(join(tmpdir(), 'auth-migration-prefix-'))
+    try {
+      await cp(migrationsFolder, prefix, { recursive: true })
+      const originalJournal = z
+        .object({
+          entries: z.array(z.object({ idx: z.number() }).passthrough()),
+        })
+        .passthrough()
+        .parse(JSON.parse(await readFile(join(originalFolder, '_journal.json'), 'utf8')))
+      // Owned disposable fixture only; no repository migration/journal is edited.
+      await writeFile(
+        join(prefix, 'meta/_journal.json'),
+        JSON.stringify({
+          ...originalJournal,
+          entries: originalJournal.entries.filter((e) => e.idx <= 48),
+        }),
+      )
+      await withDatabase(async (sql, url) => {
+        await migrate(drizzle(sql), {
+          migrationsFolder: prefix,
+          migrationsTable: 'auth_migrations',
+          migrationsSchema: 'drizzle',
+        })
+        const before = await journal(sql)
+        expect(before).toHaveLength(49)
+        const holder = postgres(url, { max: 1, connect_timeout: 3, onnotice: () => {} })
+        try {
+          await holder`begin`
+          await holder`lock table auth.profile_admission_changes in access share mode`
+          const started = performance.now()
+          const rejected = await failure(() => migrateAuthDatabase(url))
+          expect(databaseCode(rejected)).toBe('55P03')
+          expect(performance.now() - started < 12_000).toBe(true)
+          expect(await journal(sql)).toEqual(before)
+          const [state] = await sql<
+            { execution: string | null; closed: string | null; ack: number }[]
+          >`
+            select to_regclass('auth.adult_removal_execution')::text as execution,
+              to_regclass('auth.closed_profile_requests')::text as closed,
+              (select count(*)::int from information_schema.columns where table_schema='auth'
+                and table_name='profile_admission_changes' and column_name='acknowledged_at') as ack`
+          expect(state).toEqual({ execution: null, closed: null, ack: 0 })
+        } finally {
+          await holder`rollback`
+          await holder.end({ timeout: 3 })
+        }
+        await migrateAuthDatabase(url)
+        expect(await journal(sql)).toHaveLength(50)
+      })
+    } finally {
+      await removeTemporaryFixture(prefix, 'auth-migration-prefix-')
+    }
+  }, 45_000)
+
+  test('migra oficialmente, valida índices concorrentes e repete sem mudar o journal', async () => {
+    await withDatabase(async (sql, url) => {
+      await migrateAuthDatabase(url)
+      const first = await journal(sql)
+      expect(first).toHaveLength(50)
+      const indices = await sql<{ name: string; valid: boolean; ready: boolean }[]>`
+        select c.relname as name, i.indisvalid as valid, i.indisready as ready
+        from pg_index i join pg_class c on c.oid=i.indexrelid
+        join pg_namespace n on n.oid=c.relnamespace
+        where n.nspname='auth' and c.relname in ${sql(PROFILE_REQUEST_INDEXES.map((s) => s.name))}
+        order by c.relname`
+      expect(indices).toEqual(
+        PROFILE_REQUEST_INDEXES.map((s) => ({ name: s.name, valid: true, ready: true })).sort(
+          (a, b) => a.name.localeCompare(b.name),
+        ),
+      )
+      await migrateAuthDatabase(url)
+      expect(await journal(sql)).toEqual(first)
+      // A definition with the same keys but reversed sort order is not silently adopted.
+      await sql`drop index concurrently auth.profile_creation_intents_unacknowledged_idx`
+      await sql`create index concurrently profile_creation_intents_unacknowledged_idx
+        on auth.profile_creation_intents(user_id desc,request_id) where acknowledged_at is null`
+      const [before] = await sql<{ oid: string }[]>`
+        select 'auth.profile_creation_intents_unacknowledged_idx'::regclass::oid::text as oid`
+      const rejected = await failure(() => ensureProfileRequestIndexes(sql))
+      expect(rejected instanceof Error && rejected.message.includes('definição inesperada')).toBe(
+        true,
+      )
+      const [after] = await sql<{ oid: string }[]>`
+        select 'auth.profile_creation_intents_unacknowledged_idx'::regclass::oid::text as oid`
+      expect(after).toEqual(before)
+      expect(await journal(sql)).toEqual(first)
+    })
+  }, 45_000)
+
+  test('recupera somente o índice próprio inválido deixado por CREATE CONCURRENTLY interrompido', async () => {
+    await withDatabase(async (sql, url) => {
+      await migrateAuthDatabase(url)
+      const before = await journal(sql)
+      await sql`drop index concurrently auth.profile_creation_intents_unacknowledged_idx`
+      const holder = postgres(url, { max: 1, connect_timeout: 3, onnotice: () => {} })
+      try {
+        await holder`begin`
+        await holder`lock table auth.profile_creation_intents in row exclusive mode`
+        await sql`set statement_timeout='300ms'`
+        const interrupted = await failure(
+          () =>
+            sql`create index concurrently profile_creation_intents_unacknowledged_idx
+            on auth.profile_creation_intents using btree(user_id,request_id)
+            where acknowledged_at is null`,
+        )
+        expect(interrupted instanceof postgres.PostgresError && interrupted.code).toBe('57014')
+        const [invalid] = await sql<{ valid: boolean }[]>`
+          select indisvalid as valid from pg_index
+          where indexrelid='auth.profile_creation_intents_unacknowledged_idx'::regclass`
+        expect(invalid?.valid).toBe(false)
+      } finally {
+        await holder`rollback`
+        await holder.end({ timeout: 3 })
+        await sql`set statement_timeout='5000ms'`
+      }
+      await ensureProfileRequestIndexes(sql)
+      const [repaired] = await sql<{ valid: boolean; ready: boolean }[]>`
+        select indisvalid as valid, indisready as ready from pg_index
+        where indexrelid='auth.profile_creation_intents_unacknowledged_idx'::regclass`
+      expect(repaired).toEqual({ valid: true, ready: true })
+      expect(await journal(sql)).toEqual(before)
+    })
+  }, 45_000)
+
+  test('recusa banco com a cadeia original aplicada de verdade, preservando journal e dados', async () => {
+    const historical = await mkdtemp(join(tmpdir(), 'auth-migration-original-'))
+    try {
+      await cp(migrationsFolder, historical, { recursive: true })
+      await rm(join(historical, '0049_family_requests_and_removal_schedule.sql'))
+      await cp(join(originalFolder, '_journal.json'), join(historical, 'meta/_journal.json'))
+      for (const entry of SUPERSEDED_AUTH_MIGRATIONS) {
+        const filename = `${entry.tag}.sql`
+        const original = await readFile(join(originalFolder, filename))
+        expect(createHash('sha256').update(original).digest('hex')).toBe(entry.hash)
+        await cp(join(originalFolder, filename), join(historical, filename))
+      }
+      await withDatabase(async (sql, url) => {
+        // Official ORM migrator, original bytes/journal and untouched 0000–0048.
+        await migrate(drizzle(sql), {
+          migrationsFolder: historical,
+          migrationsTable: 'auth_migrations',
+          migrationsSchema: 'drizzle',
+        })
+        const before = await journal(sql)
+        expect(before).toHaveLength(51)
+        for (const entry of SUPERSEDED_AUTH_MIGRATIONS)
+          expect(before.some((row) => row.hash === entry.hash)).toBe(true)
+        const id = randomUUID()
+        await sql`insert into auth.closed_profile_requests(user_id,kind,request_id,closed_at)
+          values (${id},'create',${randomUUID()},now())`
+        const rejected = await failure(() => migrateAuthDatabase(url))
+        expect(
+          rejected instanceof Error && rejected.message.includes('não pode ser aplicada'),
+        ).toBe(true)
+        expect(await journal(sql)).toEqual(before)
+        const [retained] = await sql<{ count: number }[]>`
+          select count(*)::int as count from auth.closed_profile_requests where user_id=${id}`
+        expect(retained?.count).toBe(1)
+      })
+    } finally {
+      await removeTemporaryFixture(historical, 'auth-migration-original-')
+    }
+  }, 45_000)
+})

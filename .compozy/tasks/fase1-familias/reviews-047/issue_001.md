@@ -1,5 +1,5 @@
 ---
-status: pending
+status: resolved
 file: packages/admin/src/app/admin/usuarios/adult-removal-dialog.tsx
 line: 70
 severity: medium
@@ -31,4 +31,12 @@ de usuários. Implementada página privada por referência, sem depender da linh
 do usuário; reload/fechar/reabrir consultam o servidor. Página e regressão Admin
 15/82, review limpo; browser real ampliado ainda pendente, por isso não fechar
 a issue com base apenas na primeira fixture.
+
+Qualificação final deste achado: noSHAb6b74f233 o passo de browserAdmin do
+run46782642109 passou com a página durável, recarga após finalização, reabertura
+e isolamento. Capturas1280/320 inspecionadas sem transbordo; animação da captura
+neutralizada apenas no harness. Tipos46782642029 passaram nas quatro lanes e
+SQL46782642170 passou nos sete serviços. A falha posterior do workflow de
+interfaces é no gabarito da fixturePinta e segue separada, sem aceitá-la como verde.
+047001 resolvida;046002/003, A8 e qualificação da fase continuam abertas.
 

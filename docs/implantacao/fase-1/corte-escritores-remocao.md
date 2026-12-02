@@ -1,0 +1,95 @@
+# Corte dos escritores antes de ativar a remoção adulta
+
+Inventário da coordenação para046002, conferido em01/12 por revisão de código.
+Não é uma implementação ou homologação da cerca. A issue continua aberta.
+O propósito comercial é preservar a identidade, o trabalho e o estudo da
+criança com B depois da saída de A, inclusive quando os UUIDs coincidem.
+
+## Decisões obrigatórias do corte
+
+1. O sujeito dos dados precisa ser discriminado como `adult_account/A` ou
+   `learner_profile/P`. Ator que autoriza, criador histórico e conta financeira
+   permanecem distintos. Igualdade de UUID, audiência atual do curso/espaço e
+   ausência de um campo não classificam sujeito. Não introduzir fallback.
+2. A cerca terminal adulta deve ser persistida na mesma transação da limpeza
+   e usar o mesmo protocolo de locks de todos os escritores. O namespace é
+   parte da chave. Não usar a cerca antiga de conta inteira para remover
+   seletivamente o adulto: vários escritores infantis a consultam pelo criador.
+3. Revalidar o sujeito e a cerca dentro do efeito SQL, depois da espera pelos
+   locks. Uma checagem HTTP anterior não impede uma escrita atrasada. Onde há
+   uma janela de autoridade atual, preservar o prazo original até o último
+   efeito; não renovar a prova depois de esperar.
+4. Colisões físicas de adulto e perfil precisam ser tratadas na persistência.
+   Não basta acrescentar um argumento à função se a chave única continua
+   confundindo os dois sujeitos. Legado sem classificação exige revisão;
+   não preencher namespace pelo catálogo atual durante migração ou GET.
+5. Jobs, callbacks, commits de arquivo e efeitos da moderação entram no corte.
+   Trabalho infantil financiado/criado por A continua pertencendo à criança.
+   Reconciliação financeira e limpeza precisam de propósito operacional próprio;
+   uma exceção genérica à cerca não é aceitável.
+
+## Members: caminhos que precisam fechar juntos
+
+| Conjunto | Código e situação confirmada |
+|---|---|
+| Contexto preparado | `learning-storage-context.ts` e `learning-lesson-context.ts` já levam identidade infantil, janela, binding e proveniência ao efeito. Não substituíram todos os consumidores legados. |
+| Contrato legado | `domain/ports/learning-repository.port.ts:LearningOwner` contém apenas usuário e conta. `learning-owner-lock.ts` usa members-account → creation-quota e consulta a cerca global. Precisa ser substituído pelo caminho qualificado no corte A1+A2. |
+| Jornada adulta | `adult-profile.repository`, `adult-journey.repository::freezeGranted` e `creator-journey-course-grants` precisam participar da cerca. Captura coletiva tem ordem própria de locks de tabelas: não adicionar locks de conta depois delas, criando ciclo com award. |
+| Gamificação | `award`, `claimMission`, férias, liga e gasto de moedas possuem proteções diferentes. Incluir a concessão idempotente de inventário; audiência do curso em AwardInput não prova namespace do ator. |
+| Avatar e quarto | `avatar.repository`, `room.repository` e `morada-house.repository` ainda têm escritas diretas. Arquipélago reutiliza lockLearningOwner e precisa preservar a criança mesmo quando o UUID coincide. |
+| Aprendizagem antiga | `learning.repository`, quiz e submissão usam o lock antigo; progresso, posição de vídeo, certificado e avaliação têm caminhos sem a mesma barreira. restorePrevious/markReviewed perdem a identidade discriminada. |
+| Arquivos | `creations.repository`, `pinta-causal-store`, `pinta-palette-write-state` e `studio-sealed-write-state` precisam cercar reserva e commit/publicação tardia, não só o upload. Métodos que recebem apenas usuário/item precisam de sujeito qualificado. |
+| Pensa e IA | Projetos, operações, equipe, voz, checkpoints, recompensas, builder e uso de IA possuem ordens de locks e papéis financeiros próprios. Audience opcional em PensaActor/StudioAiActor não deve virar classificação implícita. |
+
+A composição ainda usa os repositórios antigos de aprendizagem em caminhos
+reais. Não fechar046002 por alterar apenas os adapters preparados. A integração
+de leitores/escritores A1+A2 continua conjunta, incluindo os demais produtores
+de fatos acima e os efeitos que ocorrem sem request de navegador.
+
+## Hub: identidade, estado e arquivos
+
+O Actor atual tem userId/accountId/kidsContext e papel/status derivados dos
+headers confiáveis. Ainda não oferece um sujeito discriminado com proveniência
+Auth atual e janela. Portas de escrita reduzem esse contexto a IDs/snapshots.
+
+| Conjunto | Escritores a abranger |
+|---|---|
+| Conteúdo | create/update de thread e comentário; adoção, atualização, movimentação e toque de showcase. |
+| Interação | add/remove de reação e markSeen. Reação trava conteúdo; leitura faz UPSERT direto. Ambos têm chaves físicas que não distinguem sujeito adulto/perfil. |
+| Moderação | Report, appeal, visto, mute/ban e respectivas remoções. Moderador e sujeito alvo são identidades diferentes. Não classificar o alvo pela audiência atual do espaço. |
+| Anexos | register/create e vínculo aos posts/comentários. ownerId sem namespace não basta para a remoção seletiva. |
+| Publicação e jobs | prepare/finalizeStudioPublication, showcase-delivery, studio-event, notificações e recompensas. Proteção parcial por conta não cobre todos os caminhos. |
+
+`content-lock.ts` organiza conta/reserva → thread → comentário/interação.
+`assertStudioAccount` e a cerca antiga são usados apenas em parte da publicação;
+o guard global antes do handler não serializa o efeito. O protocolo novo precisa
+de ordem comum pelo sujeito, preservando a ordem de conteúdo já existente.
+
+R2 faz parte da transação operacional: há upload de imagem anterior ao registro
+de metadados e PUTs já assinados podem chegar depois da requisição. Exigir
+intentos vinculados ao sujeito e compensação/limpeza de objetos tardios.
+Não apagar prefixos do criador A para limpar trabalhos de crianças.
+
+## Provas de fechamento
+
+- Escritor real iniciado antes da cerca termina antes da limpeza; uma escrita
+  posterior não recria dados, mesmo com autorização/URL de upload anterior.
+- Repetição devolve resultado terminal idempotente. Não transformar um resíduo
+  que reapareceu em sucesso pelo recibo antigo.
+- UUID adulto igual ao perfil: adulto é cercado; infantil continua operando.
+  Perfil criado ou pago por A continua com B, sem usar B como novo criador.
+- Captura coletiva da Jornada não ressuscita concessões nem inverte locks.
+  Jobs infantis continuam e reconciliação financeira pode encerrar obrigações.
+- Objetos R2 tardios são identificados e limpos por intento/sujeito; nenhuma
+  limpeza alcança material infantil por coincidência de UUID ou origem.
+- Todos os escritores antigos são retirados ou seguem o protocolo completo.
+  Conferir DI, rotas, workers e versões realmente implantadas, além dos testes.
+
+046003 é outra barreira: definir a destinação dos dados retidos e a política
+qualificada antes de aceitar um recibo como finalização. Preservação infantil
+comprovada não é resíduo adulto; contagem retained>0 não pode ser tratada sem
+classificação. A existência das credenciais do worker não qualifica a política.
+
+O teste real A→B e a limpeza de QA já foram solicitados pela direção, mas
+continuam pendentes dessas garantias e da implantação dos SHAs/migrations.
+As variáveis de staging estão preparadas e a execução automática permanece false.

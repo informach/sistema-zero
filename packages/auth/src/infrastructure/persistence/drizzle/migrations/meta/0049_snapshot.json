@@ -1,5 +1,5 @@
 {
-  "id": "a330cc74-de94-4361-82c6-54ad8b5e9d53",
+  "id": "511d0b87-dc21-48aa-9b1b-49915f6d3a15",
   "prevId": "c9683caa-bb47-4272-81cd-d18d415e112b",
   "version": "7",
   "dialect": "postgresql",
@@ -318,6 +318,121 @@
         "adult_removal_cases_payload_ck": {
           "name": "adult_removal_cases_payload_ck",
           "value": "(\"auth\".\"adult_removal_cases\".\"scope_snapshot\" is not null and \"auth\".\"adult_removal_cases\".\"payload_purged_at\" is null and \"auth\".\"adult_removal_cases\".\"payload_purge_operation_id\" is null and \"auth\".\"adult_removal_cases\".\"payload_purge_reason\" is null) or (\"auth\".\"adult_removal_cases\".\"scope_snapshot\" is null and \"auth\".\"adult_removal_cases\".\"payload_purged_at\" is not null and isfinite(\"auth\".\"adult_removal_cases\".\"payload_purged_at\") and \"auth\".\"adult_removal_cases\".\"payload_purged_at\">=\"auth\".\"adult_removal_cases\".\"expires_at\" and \"auth\".\"adult_removal_cases\".\"payload_purge_operation_id\" is not null and \"auth\".\"adult_removal_cases\".\"payload_purge_reason\" is not null and \"auth\".\"adult_removal_cases\".\"payload_purge_reason\"='retention')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "auth.adult_removal_execution": {
+      "name": "adult_removal_execution",
+      "schema": "auth",
+      "columns": {
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "next_attempt_at": {
+          "name": "next_attempt_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attempt_count": {
+          "name": "attempt_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_attempt_at": {
+          "name": "last_attempt_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_failure_code": {
+          "name": "last_failure_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_token": {
+          "name": "lease_token",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "adult_removal_execution_due_idx": {
+          "name": "adult_removal_execution_due_idx",
+          "columns": [
+            {
+              "expression": "state",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "next_attempt_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "adult_removal_execution_operation_id_adult_removal_operations_id_fk": {
+          "name": "adult_removal_execution_operation_id_adult_removal_operations_id_fk",
+          "tableFrom": "adult_removal_execution",
+          "tableTo": "adult_removal_operations",
+          "schemaTo": "auth",
+          "columnsFrom": [
+            "operation_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "adult_removal_execution_state_ck": {
+          "name": "adult_removal_execution_state_ck",
+          "value": "\"auth\".\"adult_removal_execution\".\"state\" in ('pending','review') and \"auth\".\"adult_removal_execution\".\"attempt_count\" between 1 and 2147483647"
+        },
+        "adult_removal_execution_lease_ck": {
+          "name": "adult_removal_execution_lease_ck",
+          "value": "(\"auth\".\"adult_removal_execution\".\"lease_token\" is null) = (\"auth\".\"adult_removal_execution\".\"lease_until\" is null) and (\"auth\".\"adult_removal_execution\".\"lease_until\" is null or (isfinite(\"auth\".\"adult_removal_execution\".\"lease_until\") and \"auth\".\"adult_removal_execution\".\"lease_until\" > \"auth\".\"adult_removal_execution\".\"last_attempt_at\"))"
+        },
+        "adult_removal_execution_time_ck": {
+          "name": "adult_removal_execution_time_ck",
+          "value": "isfinite(\"auth\".\"adult_removal_execution\".\"next_attempt_at\") and isfinite(\"auth\".\"adult_removal_execution\".\"last_attempt_at\") and \"auth\".\"adult_removal_execution\".\"next_attempt_at\" >= \"auth\".\"adult_removal_execution\".\"last_attempt_at\""
+        },
+        "adult_removal_execution_code_ck": {
+          "name": "adult_removal_execution_code_ck",
+          "value": "\"auth\".\"adult_removal_execution\".\"last_failure_code\" is null or \"auth\".\"adult_removal_execution\".\"last_failure_code\" ~ '^[A-Z][A-Z0-9_]{0,95}$'"
         }
       },
       "isRLSEnabled": false
@@ -4685,30 +4800,7 @@
           "notNull": false
         }
       },
-      "indexes": {
-        "profile_admission_changes_unacknowledged_idx": {
-          "name": "profile_admission_changes_unacknowledged_idx",
-          "columns": [
-            {
-              "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "request_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"auth\".\"profile_admission_changes\".\"acknowledged_at\" is null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
+      "indexes": {},
       "foreignKeys": {
         "profile_admission_changes_attempt_fk": {
           "name": "profile_admission_changes_attempt_fk",
@@ -5410,30 +5502,7 @@
           "notNull": false
         }
       },
-      "indexes": {
-        "profile_creation_intents_unacknowledged_idx": {
-          "name": "profile_creation_intents_unacknowledged_idx",
-          "columns": [
-            {
-              "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "request_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"auth\".\"profile_creation_intents\".\"acknowledged_at\" is null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
+      "indexes": {},
       "foreignKeys": {
         "profile_creation_intents_profile_id_profiles_id_fk": {
           "name": "profile_creation_intents_profile_id_profiles_id_fk",

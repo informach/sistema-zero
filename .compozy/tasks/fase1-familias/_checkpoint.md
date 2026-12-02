@@ -1,5 +1,22 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — índices Auth seguros preparados; A7 adicional recebida para revisão.**
+CI recusou corretamente índices transacionais da0049. Preflight READONLY nos
+dois ambientes provou0049/0050 nunca aplicadas; originais byte-idênticos arquivados,
+trecho regenerado oficialmente e prefixo0000–0048 intacto. Runner usa migrador
+oficial e índicesCONCURRENTLY verificados fora daTX, semDDLno boot. SQL8/29
+inclui dois runners reais, rollback por lock, interrupção/reparo e recusa da
+cadeia original aplicada. Regressão família/criação359/1874 passou. Imagem
+Docker inclui scripts; prova remota imagem/SQL/tipos/CI permanece obrigatória.
+Guia migracao-auth-indices-operacionais.md. Gatefalse e A→B/limpezaQA pendentes.
+047001 agora resolvida por browserAdminb6/run46782642109, tipos46782642029 e
+SQL46782642170; capturas320/1280 inspecionadas. Interfaces global falhou depois
+na fixturePinta: helper usava gabarito3D na aula da nave. Corrigido para o gabarito
+declarado pela própria fixture, sem relaxar validador/asserções; novo E2E obrigatório.
+Entrega A7 adicionalf092 recebida; revisão aponta404 tratado como prova de legado
+e consentimentos esperando leituraMembers. Ajustes são da coordenação após integrar.
+P1-02/A7/A8 e046002/003 continuam abertos; nenhuma produção ou purga remota.
+
 **01/12 — entrega A7 externa integrada e provas ajustadas pela coordenação.**
 cd05e81d1/6bc2e4312 revisados, merge sem conflito sobre os ajustes locais.
 Auth monta consentimentos/cadastro parentais e padroniza parâmetroid. Removidas

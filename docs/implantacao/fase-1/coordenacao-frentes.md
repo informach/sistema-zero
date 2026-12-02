@@ -1,5 +1,15 @@
 # Coordenação das frentes — fase 1
 
+**Reserva da coordenação: correção do trecho Auth0049/0050 não aplicado.**
+Preflight READ ONLY de02/12,01:08UTC comprovou ambas ausentes nos journals de
+staging e produção; tabelas alvo vazias em staging e ausentes em produção.
+CI recusou índices transacionais da0049. A coordenadora preserva os originais
+auditáveis e regenera esse trecho pelo Drizzle, mantendo0000–0048 intactas;
+os índices passam ao fluxo operacional CONCURRENTLY. Nenhuma frente deve
+gerar ou aplicar migration Auth enquanto essa correção não for integrada.
+Não reescrever histórico aplicado nem desabilitar o guard. Ambientes externos
+que tenham aplicado o trecho substituído deverão falhar fechados, sem falso ACK.
+
 Entrega A7cd05e81d1/6bc2e4312 recebida e integrada pela coordenação com revisão
 do código, correção das fixtures semnevers e prova conjunta real do roteador.
 RED de colisãoMemoirist confirmado, GREENHTTP+scanner147/614, SQLparental33/197,

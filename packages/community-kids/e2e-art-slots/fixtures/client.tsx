@@ -255,10 +255,13 @@ function atalhosDoEnsaio(fixture: Fixture) {
     async blocosDoGabarito(aula: string) {
       const { studio, projectId, storage, atual } = await projetoDaAula(aula)
       if (!atual) throw new Error('O Estúdio da aula ainda não guardou o projeto neste navegador')
-      const gabarito = (await (await fetch('/gabarito-peca.json')).json()) as Record<
-        string,
-        unknown
-      >
+      if (!fixture.gabarito) throw new Error('O curso desta prova não declarou seu gabarito.')
+      const response = await fetch(fixture.gabarito)
+      if (!response.ok)
+        throw new Error(`Não foi possível abrir o gabarito: HTTP ${response.status}`)
+      const gabarito: unknown = await response.json()
+      if (typeof gabarito !== 'object' || gabarito === null || Array.isArray(gabarito))
+        throw new Error('Gabarito inválido para o projeto desta aula.')
       const conferido = await studio.validateCloudProjectSnapshot(
         { ...gabarito, id: projectId, name: atual.name, assets: atual.assets },
         { expectedId: projectId },

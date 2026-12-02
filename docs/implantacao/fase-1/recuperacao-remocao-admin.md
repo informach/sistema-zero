@@ -5,6 +5,13 @@ contas de responsáveis; não é a retirada da área de cursos para adultos.
 Os direitos, guardas e a preservação das crianças continuam sujeitos às
 demais revisões da fase. A área dos responsáveis permanece na proposta.
 
+**Qualificação do achado047001:** b6b74f233 passou o passo browserAdmin do
+run46782642109, incluindo página durável e recuperação depois da finalização.
+Capturas1280/320 inspecionadas, com identidade do Console e sem transbordo.
+Tipos46782642029/quatro lanes e SQL46782642170/sete serviços passaram.
+O workflow de interfaces falhou posteriormente na fixturePinta; portanto,
+somente este achado está encerrado, sem declarar o conjunto verde ou implantado.
+
 ## Consulta e privacidade
 
 GET `/auth/admin/adult-removal/targets/:id/recovery` procura a operação
