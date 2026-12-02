@@ -1,5 +1,18 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — nova direção: coordenação fecha P1-02/P1-03/P1-05/P1-09; outra frente P1-14.**
+A usuária pediu terminar implementação, conferência, entrega e conclusão das
+quatro etapas. A coordenação assume as pendências, preserva trabalho entregue
+e registra aceite somente com provas integradas. A usuária confirmou uma
+sessão já na P1-10; a suspensão anterior foi superada por essa orientação.
+Para outra sessão, fica o repasse P1-14 em
+repasse-p1-14-ajuda-recados-moderacao.md: ajuda, recados e moderação, sem tocar
+identidade, direitos, checkout, bolsas ou autoria das demais frentes. Reservar
+arquivos compartilhados antes de editar. A P1-14 pode avançar nos contratos
+reais disponíveis; dependências P1-02/P1-03/P1-11 exigem aceite integrado, sem
+destinatários fictícios ou autorização fabricada. Não há nova liberação de
+venda ou produção. Ajustes, integração e aceite seguem com a coordenação.
+
 **02/12 — esclarecimento da usuária: bibliotecas formam um catálogo aberto.**
 Escolar e Autonomia/Convivência eram exemplos, não dois tipos obrigatórios nem
 uma lista fechada. O Sistema Zero deve poder criar novas bibliotecas pelo Admin,
