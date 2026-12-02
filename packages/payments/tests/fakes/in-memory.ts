@@ -40,6 +40,7 @@ import type {
   WebhookDeliveryRepository,
 } from '../../src/domain/ports/webhook-delivery.port'
 import type { WebhookInbox } from '../../src/domain/ports/webhook-inbox.port'
+import type { SubscriptionBillingSource } from '../../src/domain/subscription/billing-origin'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import type { Money } from '../../src/domain/value-objects/money'
 import type { Logger } from '../../src/infrastructure/logging/logger'
@@ -508,6 +509,7 @@ export class FakePixGateway implements PaymentGateway {
 
   async getSubscription(providerSubscriptionId: string): Promise<ProviderSubscription> {
     return {
+      billingSource: this.subscriptionBillingSources.get(providerSubscriptionId),
       amountInCents: this.recurringAmounts.get(providerSubscriptionId),
       providerSubscriptionId,
       status: this.subscriptionStatus,
@@ -517,6 +519,8 @@ export class FakePixGateway implements PaymentGateway {
   }
 
   subscriptionNextExecution?: string
+  /** Explicit factual fixture only. Tolerant history never guesses first identity/calendar. */
+  readonly subscriptionBillingSources = new Map<string, SubscriptionBillingSource>()
   readonly recurringAmounts = new Map<string, bigint>()
   preparationCount = 0
   activationCount = 0

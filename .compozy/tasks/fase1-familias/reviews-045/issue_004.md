@@ -17,8 +17,20 @@ licença e confirmação posterior idempotente sem débito novo. Fixtures positi
 fornecem período explicitamente; o contrato com o produtor atual sem período
 continua testado. Review independente final limpo do consumidor.
 
-**Permanece pending:** origem/âncora factual no Payments, calendário Efí,
-captura inicial/renovações/recovery e provas de mês/leap/fora de ordem. Não
-requalificar períodos antigos estimados só pela instalação deste código.
-Todos os ajustes pertencem à coordenadora. Não é aceite da P1-05.
+**02/12 — corrigida no código; pending somente qualificação remota/rollout.**
+0034/12eddbefc persiste origem imutável;0035_cultured_epoch agenda a retomada,
+ambas geradas oficialmente, sem backfill estimado. PrimeiraID da criação ou
+preparação; legado só pelo fato pricing/COMPLETED cruzado, nunca history mínimo.
+Mesma resolução estrita em criação/notificação/retry/recovery/conferência,
+EOM original/dia numérico, política civil SP versionada. PAID/NULL/review são
+confirmáveis sem segundo payment.paid, inclusive inbox consumido/pai cancelado.
+Audit usa versão atestada depois das próprias escritas, preservando CAS externo.
+
+Payments513/1553 +SQL215/912, Funnel219/962 +SQL60/460, probe3serviços/DBs3/65:
+1010 testes/3952 asserções sem falhas/skips nos conjuntos citados; opt-in de
+business-audience é separado no CI canônico. Probeusa serviços/repos/outbox
+reais e somente Efí simulada, sem API financeira real. Revisões independentes
+corrigidas. Não requalificar VERIFIED histórico nem inferir datas de origem.
+Fonte12ed passou quatro tipos46870938325 e seteSQL46870938253; unidade2 ainda
+exige novo SHA/gates/rollout. Isso não aceita P1-05 nem fecha reviews052/001.
 

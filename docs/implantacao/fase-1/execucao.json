@@ -1648,9 +1648,23 @@
           "scope": "Canonical PAID/paidAt, consumer/currency and tuple/value correlation; same charge adoption and existing confirmation/delivery ledger. Missing/invalid/404 preserves UNKNOWN without new charge, cancellation or fabricated dates. Fair SQL recency claim max5 and third independent timer lane; covers lost creation response plus webhook, mixed credit, webhook race and disjoint3+3 claims. No P1-02 implementation. Remote consumer gates/rollout, 045004 and actual integrated acceptance pending; P1-05 stays open."
         },
         {
+          "kind": "canonical_initial_subscription_period_source",
+          "plan": "docs/superpowers/plans/2026-12-02-periodo-original-assinatura-p1-05.md",
+          "originCommit": "12eddbefc4c50c864ef6815f4aa1343a182f84cc",
+          "migration": "Payments0035_cultured_epoch_generated_nullable_operational_timestamp_and_partial_index_only",
+          "paymentsNonSql": { "passed": 513, "failed": 0, "assertions": 1553 },
+          "paymentsSql": { "passed": 215, "failed": 0, "assertions": 912 },
+          "funnelContractAndLegacy": { "passed": 219, "failed": 0, "assertions": 962 },
+          "funnelSql": { "passed": 60, "failed": 0, "assertions": 460 },
+          "threeServiceSqlProbe": { "passed": 3, "failed": 0, "assertions": 65 },
+          "independentReview": "creation_raw_NULL_recovery_self_version_and_cleanup_findings_corrected_readonly_review_no_execution",
+          "scope": "Universal factual first identity; canonical EOM/numeric SP calendar; historical origin only from immutable pricing or exact COMPLETED receipt cross payment. All period producers share strict source/version fences; PAID/NULL and REVIEW repair independently from financial inbox and active parent, via existing period_confirmed outbox only. SQL CAS/refund, fair3+3 and restart5+1; actual Payments/Funnel/Members services/repositories in three private databases, only provider and named external stages simulated. Legacy/current first wire both tested. No real provider call or production. All cited local sets pass without skips; business-audience opt-ins remain canonical-CI-only. New remote gates/rollout and reviews052/001 still pending; P1-05 stays in_progress."
+        },
+        {
           "kind": "canonical_subscription_origin_unit1",
           "plan": "docs/superpowers/plans/2026-12-02-periodo-original-assinatura-p1-05.md",
           "migration": "Payments0034_wide_wither_generated_nullable_column_only_no_estimated_backfill",
+          "remoteQualification": "source12eddbefc_all_four_types_run46870938325_and_seven_SQL_services_run46870938253_passed_full_CI_and_rollout_pending",
           "sql": { "passed": 4, "failed": 0, "assertions": 16 },
           "unitAndRegression": { "passed": 90, "failed": 0, "assertions": 291 },
           "independentReview": "two_findings_corrected_with_tests_no_remaining_findings_readonly",
@@ -1678,7 +1692,9 @@
         }
       ],
       "limitations": [
-        "Full coordinator review pending; integrated dependencies P1-02/P1-03 and complete P1-05 scenarios remain required."
+        "Full coordinator review pending; integrated dependencies P1-02/P1-03 and complete P1-05 scenarios remain required.",
+        "reviews052/001: existing FirstChargeSetup cancels recoverable first charge or unknown attempt after24h; root corrects next. Sale remains disabled.",
+        "Dedicated delivery credential and qualification of legacy recurring contracts without recoverable first-charge origin remain required before release; new period-source remote gates and actual runtime SHA still pending."
       ]
     },
     {

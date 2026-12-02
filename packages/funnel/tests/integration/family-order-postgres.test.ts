@@ -516,13 +516,24 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   })
 
   describe('assinatura', () => {
-    test('primeiro ciclo sem período aguarda confirmação sem inventar vigência a partir da captura', async () => {
+    test.each([
+      true,
+      false,
+    ])('primeiro ciclo sem período aguarda confirmação sem inventar vigência a partir da captura (legado=%s)', async (legacy) => {
       const ctx = setup([MONTHLY_PLAN, MONTHLY_EXTRA])
       const order = await ctx.create()
       expect(ctx.payments.calls).toHaveLength(1)
       const { paymentId, subscriptionId } = ctx.payments.subscription()
-      const event = paymentEvents.firstCyclePaid(paymentId, subscriptionId, PAID_AT)
-      expect('cycleAccess' in event.data).toBe(false)
+      const current = paymentEvents.firstCyclePaid(paymentId, subscriptionId, PAID_AT)
+      const event = legacy
+        ? {
+            ...current,
+            data: Object.fromEntries(
+              Object.entries(current.data).filter(([key]) => key !== 'cycleAccess'),
+            ),
+          }
+        : current
+      expect('cycleAccess' in event.data).toBe(!legacy)
       expect(await ctx.webhook(event)).toBe(200)
       const view = await ctx.status(order.orderId)
       expect(view.state).toBe('paid_pending_fulfillment')

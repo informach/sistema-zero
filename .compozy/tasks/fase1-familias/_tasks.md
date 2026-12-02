@@ -1,5 +1,10 @@
 # Implementação da fase 1
 
+02/12:045004 tem produtor/retomada/probe corrigidos no código,1010/3952 locais
+verdes; nova qualificação remota e rollout ainda requeridos. P1-05 continua
+em andamento: próximo ajuste root reviews052/001 (setup cancela recusa/24h),
+token específico e legados sem origem. P1-02 segue externa até sua entrega.
+
 02/12: P1-05/045004 unidade1 (origem/calendário internos), SQL4/16 e regressão90/291,
 dois achados corrigidos/revisão posterior limpa; ainda exige integração completa
 dos produtores e retomada PAID na unidade2. P1-05 segue em andamento.

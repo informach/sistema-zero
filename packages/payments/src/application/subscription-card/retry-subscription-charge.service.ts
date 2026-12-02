@@ -21,7 +21,7 @@ import {
   type PendingSubscriptionOperationView,
   pendingOperationView,
 } from '../mappers/subscription-view'
-import { subscriptionCycleAccess } from '../subscription-recovery/subscription-period'
+import { ResolveSubscriptionPeriodService } from '../subscription-recovery/resolve-subscription-period.service'
 import { SubscriptionOperationInProgressError } from './update-subscription-card.service'
 
 export interface RetrySubscriptionIntentView {
@@ -62,6 +62,12 @@ export class RetrySubscriptionChargeService {
     private readonly gateway: PaymentGateway,
     private readonly cycles: HandleSubscriptionNotificationService,
     private readonly clock: () => Date = () => new Date(),
+    private readonly periods: ResolveSubscriptionPeriodService = new ResolveSubscriptionPeriodService(
+      subscriptions,
+      gateway,
+      undefined,
+      clock,
+    ),
   ) {}
 
   async createIntent(
@@ -271,14 +277,11 @@ export class RetrySubscriptionChargeService {
     const started = this.clock()
     const source = await this.gateway.getSubscription(providerId)
     const charge = await this.gateway.getCardCharge(chargeId)
-    const now = this.clock()
-    const proof = subscriptionCycleAccess({
-      providerSubscription: source,
-      providerSubscriptionId: providerId,
-      providerPaymentId: chargeId,
-      intervalMonths: subscription.intervalMonths,
-      observedAt: now,
+    const proof = await this.periods.resolve(subscription, chargeId, {
+      source,
+      observedAt: started,
     })
+    const now = this.clock()
     if (
       source.status !== 'ACTIVE' ||
       charge.providerPaymentId !== chargeId ||

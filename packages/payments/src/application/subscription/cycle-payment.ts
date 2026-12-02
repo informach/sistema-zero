@@ -49,16 +49,19 @@ export function buildCyclePayment(input: {
 
   payment.registerProviderCharge({ providerPaymentId: chargeId })
 
-  if (status === 'PAID' && input.cycleAccess)
+  if (status === 'PAID')
     payment.confirmSubscriptionChargePaid({
       subscriptionId: subscription.id,
       provider: subscription.provider,
       providerPaymentId: chargeId,
       amount,
       paidAt,
-      access: input.cycleAccess,
+      access: input.cycleAccess ?? {
+        version: 1,
+        kind: 'REVIEW_REQUIRED',
+        reason: 'PERIOD_UNAVAILABLE',
+      },
     })
-  else if (status === 'PAID') payment.markPaid(paidAt)
   else if (status === 'FAILED')
     payment.markFailed(input.failureReason ?? 'Cobrança recorrente recusada pelo provedor')
   // PENDING (em análise): fica PENDING; a reconciliação/notificação fecha depois.

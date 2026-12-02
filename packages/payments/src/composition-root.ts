@@ -31,6 +31,7 @@ import { RecoveryCoordinatorService } from './application/subscription-recovery/
 import { RecoveryNoticeService } from './application/subscription-recovery/recovery-notice.service'
 import { RecoveryPolicyService } from './application/subscription-recovery/recovery-policy.service'
 import { RecoverySourceService } from './application/subscription-recovery/recovery-source.service'
+import { ResolveSubscriptionPeriodService } from './application/subscription-recovery/resolve-subscription-period.service'
 import { ResolveSupersededRecoveryService } from './application/subscription-recovery/resolve-superseded-recovery.service'
 import { ReviewHistoricalAdmissionService } from './application/subscription-recovery/review-historical-admission.service'
 import type { Env } from './infrastructure/config/env'
@@ -65,6 +66,8 @@ import { DrizzleSubscriptionAdminReadRepository } from './infrastructure/persist
 import { DrizzleSubscriptionBillingRepository } from './infrastructure/persistence/drizzle/subscription-billing.repository'
 import { DrizzleSubscriptionMyReadRepository } from './infrastructure/persistence/drizzle/subscription-my-read.repository'
 import { DrizzleSubscriptionOperationRepository } from './infrastructure/persistence/drizzle/subscription-operation.repository'
+import { DrizzleSubscriptionOriginReader } from './infrastructure/persistence/drizzle/subscription-origin.reader'
+import { DrizzleSubscriptionPeriodQueue } from './infrastructure/persistence/drizzle/subscription-period.queue'
 import { DrizzleSubscriptionPlanRegistry } from './infrastructure/persistence/drizzle/subscription-plan-registry.repository'
 import { DrizzleSubscriptionRecoveryRepository } from './infrastructure/persistence/drizzle/subscription-recovery.repository'
 import { DrizzleWebhookDeliveryRepository } from './infrastructure/persistence/drizzle/webhook-delivery.repository'
@@ -78,6 +81,7 @@ import { RecoveryAdmissionWorker } from './infrastructure/workers/recovery-admis
 import { RecoveryCaseWorker } from './infrastructure/workers/recovery-case-worker'
 import { RefundReconciliationWorker } from './infrastructure/workers/refund-reconciliation-worker'
 import { SubscriptionCancellationWorker } from './infrastructure/workers/subscription-cancellation-worker'
+import { SubscriptionPeriodReconciliationWorker } from './infrastructure/workers/subscription-period-reconciliation-worker'
 import { SubscriptionReconciliationWorker } from './infrastructure/workers/subscription-reconciliation-worker'
 import { WebhookDeliveryWorker } from './infrastructure/workers/webhook-delivery-worker'
 import { createServer } from './interfaces/http/server'
@@ -212,11 +216,6 @@ export function createApplication(env: Env): Application {
     pixKey: env.EFI_PIX_KEY,
   })
 
-  const reconciliationWorker = new ReconciliationWorker(payments, gateway, logger, {
-    intervalMs: env.RECONCILE_INTERVAL_MS,
-    batchSize: env.RECONCILE_BATCH_SIZE,
-  })
-
   const webhookWorker = new WebhookDeliveryWorker(webhookDeliveries, consumers, logger, {
     intervalMs: env.WEBHOOK_DELIVERY_INTERVAL_MS,
     batchSize: env.WEBHOOK_DELIVERY_BATCH_SIZE,
@@ -242,12 +241,42 @@ export function createApplication(env: Env): Application {
     logger,
   )
   const getPayment = new GetPaymentService(payments)
+  const subscriptionPeriods = new ResolveSubscriptionPeriodService(
+    subscriptions,
+    gateway,
+    new DrizzleSubscriptionOriginReader(db),
+  )
+  const confirmSubscriptionPeriod = new ConfirmSubscriptionPeriodService(
+    payments,
+    subscriptions,
+    gateway,
+    undefined,
+    subscriptionPeriods,
+  )
   const handleSubscriptionNotification = new HandleSubscriptionNotificationService(
     subscriptions,
     payments,
     gateway,
     webhookInbox,
     logger,
+    undefined,
+    subscriptionPeriods,
+  )
+  const reconciliationWorker = new ReconciliationWorker(
+    payments,
+    gateway,
+    logger,
+    {
+      intervalMs: env.RECONCILE_INTERVAL_MS,
+      batchSize: env.RECONCILE_BATCH_SIZE,
+    },
+    handleSubscriptionNotification,
+  )
+  const subscriptionPeriodReconciliationWorker = new SubscriptionPeriodReconciliationWorker(
+    new DrizzleSubscriptionPeriodQueue(db),
+    confirmSubscriptionPeriod,
+    logger,
+    { intervalMs: env.RECONCILE_INTERVAL_MS, batchSize: env.RECONCILE_BATCH_SIZE },
   )
   const firstChargeSetup = new FirstChargeSetupService(
     subscriptions,
@@ -269,6 +298,7 @@ export function createApplication(env: Env): Application {
     },
     logger,
     firstChargeSetup,
+    confirmSubscriptionPeriod,
   )
   // A leitura por e-mail habilita o cancelamento SELF-SERVICE do
   // assinante (executeForEmail — "minhas assinaturas").
@@ -360,6 +390,8 @@ export function createApplication(env: Env): Application {
     subscriptionOperations,
     gateway,
     handleSubscriptionNotification,
+    undefined,
+    subscriptionPeriods,
   )
   const recoveryCaseWorker = recoveryNotices
     ? new RecoveryCaseWorker(
@@ -487,11 +519,7 @@ export function createApplication(env: Env): Application {
       gateway,
       handleSubscriptionNotification,
     ),
-    confirmSubscriptionPeriod: new ConfirmSubscriptionPeriodService(
-      payments,
-      subscriptions,
-      gateway,
-    ),
+    confirmSubscriptionPeriod,
     resolveSupersededRecovery: new ResolveSupersededRecoveryService(
       recoveryCases,
       new DrizzleRecoveryResolutionRepository(db),
@@ -499,6 +527,8 @@ export function createApplication(env: Env): Application {
       subscriptions,
       subscriptionOperations,
       gateway,
+      undefined,
+      subscriptionPeriods,
     ),
     reviewHistoricalAdmission: new ReviewHistoricalAdmissionService(
       payments,
@@ -541,6 +571,7 @@ export function createApplication(env: Env): Application {
       outboxPoller.start()
       reconciliationWorker.start()
       refundReconciliationWorker.start()
+      subscriptionPeriodReconciliationWorker.start()
       subscriptionReconciliationWorker.start()
       firstChargeSetupWorker.start()
       subscriptionCancellationWorker.start()
@@ -645,6 +676,7 @@ export function createApplication(env: Env): Application {
         chargeWorker.stop(),
         reconciliationWorker.stop(),
         refundReconciliationWorker.stop(),
+        subscriptionPeriodReconciliationWorker.stop(),
         subscriptionReconciliationWorker.stop(),
         firstChargeSetupWorker.stop(),
         subscriptionCancellationWorker.stop(),

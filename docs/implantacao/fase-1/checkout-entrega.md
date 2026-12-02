@@ -26,7 +26,8 @@ nova e as portas da família (P1-02) recusam o pedido. Nenhuma cobrança real fo
    mudou. O dinheiro, a operação de entrega e os estados são gravados na **mesma transação**.
 5. **Entrega.** Uma operação por pedido, componente e geração. Uma geração só sai depois que as
    anteriores daquele componente foram concluídas, porque ela é a versão da fonte no Members.
-6. **Ciclo (30 s).** Retoma entregas, conclui crédito interrompido e vence compras abandonadas.
+6. **Ciclo (30 s).** Filas independentes retomam entrega, crédito e consulta de avulsos.
+   Só vence intenção comprovadamente não executada; tempo não encerra cobrança incerta.
 
 ### O que falta é derivado do que está gravado
 
@@ -38,7 +39,7 @@ chave e ciclo completam o que um processo interrompido deixou, sem duplicar.
 | Interrupção | Como se resolve |
 |---|---|
 | Crédito reservado, aplicado ou devolvido, mas com a resposta perdida | Mesma chave, webhook ou ciclo repetem a chamada, que é idempotente. |
-| Cobrança criada, mas com a resposta perdida | A mesma chave repete a mesma cobrança. Se o `payment.paid` chegar antes, o Funnel pergunta ao Payments (`GET /payments/:id`) a qual cobrança ele pertence. Só adota se pedido, cobrança, tipo e valor conferirem e a cobrança tiver sido tentada. Isso só acontece quando nem o pedido nem o fluxo antigo reconhecem o pagamento. |
+| Cobrança criada, mas com a resposta perdida | Preserva a mesma chave e consulta os fatos existentes. Webhook desconhecido lê `GET /payments/:id`; avulso tentado sem aviso usa `POST /payments/lookup` com consumidor/chave originais. Só adota a mesma cobrança após conferir pedido, cobrança, tipo, valor e tentativa registrada. Ausência/404 não autoriza outro débito. |
 | Members fora do ar ou resposta perdida depois da entrega | O ciclo repete a mesma operação, e o Members devolve o mesmo recibo. |
 | Réplica lenta termina depois de outra | `attempts` é a cerca: só quem tem a reivindicação grava. A exceção é um recibo `completed`, que é verdade no Members em qualquer tentativa. |
 
@@ -47,22 +48,31 @@ chave e ciclo completam o que um processo interrompido deixou, sem duplicar.
 Cada pagamento da assinatura vira uma linha em `order_cycles`, com o `paymentId` como chave.
 Reentrega, com qualquer `x-delivery-id`, não cria outra.
 
-- **Primeiro ciclo.** O Payments **não envia `cycleAccess`** na captura inicial: ele só confere o
-  período nas renovações. A vigência segue o contrato aceito no snapshot: a licença nova começa no
-  financiamento confirmado (`new_license.startsOn = financing_confirmed`) e dura um intervalo
-  contratado, no calendário de São Paulo. Isso só vale para o primeiro pagamento, já confirmado, e
-  sem `cycleAccess`. Se vier `REVIEW_REQUIRED`, nada é calculado.
+- **Primeiro ciclo.** Exige `VERIFIED_PERIOD`, assim como a renovação. Sem fonte, o produtor
+  atual registra `REVIEW_REQUIRED`; captura histórica sem `cycleAccess` também aguarda prova.
+  Dinheiro fica confirmado, período `awaiting_period`, sem licença calculada pelo Funnel.
+  A confirmação posterior emite apenas `payment.subscription_period_confirmed`.
 - **Renovação.** Só entrega com `VERIFIED_PERIOD`. Com `REVIEW_REQUIRED`, o dinheiro fica gravado
   como `awaiting_period`, aparece em `attention` e **não gasta geração**. O evento
   `payment.subscription_period_confirmed` libera a entrega.
 - **Ciclo antigo que chega depois de um mais novo** fica registrado, mas não volta a vigência.
 - **Assinatura sem `firstPayment` na resposta** (permitido pelo Payments) é reconhecida pelo id.
 
-> **Para conferência da coordenação.** O guia da entrega diz que não se estima um ciclo para
-> aprovar um pagamento incompleto. Aqui o pagamento está confirmado, e o período vem do contrato
-> aceito, não de uma estimativa do ciclo da operadora. Se a decisão for exigir prova da operadora
-> também no primeiro ciclo, o Payments precisa enviar o período na captura inicial. Até lá, sem a
-> regra do contrato, **nenhum plano mensal pago seria entregue**.
+O Payments conserva `subscriptions.billing_origin`: primeira cobrança factual, plano, intervalo,
+proveniência e calendário original imutáveis. A criação/preparação identifica a primeira cobrança;
+um GET estrito confirma sua criação e o vínculo. No legado, só preço inicial factual ou recibo
+COMPLETED original cruzado com seu pagamento; nunca mínimo/posição do histórico ou contador.
+Último dia original permanece último dia; dia numérico apenas se limita em meses curtos.
+Limites semiabertos à meia-noite de America/Sao_Paulo são política versionada do Sistema Zero
+(`EFI_CIVIL_SP_V1`); a documentação Efí define o dia de cobrança, não esse horário de licença.
+Captura tardia não muda os limites. Período VERIFIED antigo não é substituído automaticamente.
+
+Retomada de PAID sem período independe do inbox financeiro e do pai continuar ativo: fila SQL
+com recência, SKIP LOCKED e até5 consultas por rodada, sem novo débito ou outro payment.paid.
+Conferência administrativa usa a mesma origem. Sem prova, o operador não informa datas livres;
+preserva dinheiro, acompanha a dependência e qualifica a origem. Antes de produção, inventariar
+legados sem origem recuperável e resolver seu atendimento; não estimar backfill. Pagamento de
+ciclo já encerrado precisa da destinação financeira da P1-07, sem deslocar o mês por conveniência.
 
 ## Recusa, vencimento e pagamento atrasado
 
@@ -110,6 +120,14 @@ recebe a **lista de perfis**: precisa confirmar a autoridade e que todos são da
 
 ## Provas
 
+**Coordenação02/12, período canônico:** Payments513/1553 unit/app/http e215/912
+SQL; Funnel219/962 contrato/legado e60/460 SQL; probe com três bancos3/65.
+1010 testes/3952 asserções verdes nesses conjuntos, sem falhas/skips. O opt-in
+business-audience usa seu banco separado no CI canônico. Fonte0034/12eddbefc
+passou quatro tipos/sete SQL;0035 e os produtores novos ainda exigem qualificação
+remota/rollout. P1-05 não aceita, venda desligada. O quadro abaixo é histórico
+da entrega anterior; não substitui esses gates nem as dependências reais.
+
 | Prova | Onde | Resultado local (01/12) |
 |---|---|---|
 | **Probe da P1-05:** pagamento entregue duas vezes → `{grantCount: 1, sourceTermsPreserved: true, operationStatus: 'completed'}`. Também plano mensal com o aviso real do primeiro ciclo e renovação, ambos repetidos | `packages/funnel/tests/proposta/p1-05.test.ts` | 2/2, 27 verificações (Funnel e Members completo em outro processo, migrations oficiais) |
@@ -127,7 +145,10 @@ foi reforçado. Agora os testes acusam as 12. As provas com banco rodam no GitHu
 
 **Dublês rotulados:** família, escolha de perfis e cobertura (P1-02); id da biblioteca (P1-10);
 ingresso (P1-16); Payments na borda HTTP (nenhuma cobrança real); e saldo de crédito. O dublê do
-Members valida o comando com o schema real e exige a versão seguinte da fonte. No probe, um
+Members valida o comando com o schema real e exige a versão seguinte da fonte. No probe atual,
+Payments também usa serviços, repositórios e outbox reais em banco descartável;
+somente a Efí é simulada. Fonte indisponível, confirmação do mesmo ciclo e renovação
+EOM atravessam os três serviços. Família/perfis continuam dublês rotulados. Um
 repassador faz o papel do Gateway (injeta o token e o consumer). As rotas reais do Gateway têm teste
 de configuração próprio, mas não estão nesse percurso.
 
@@ -143,7 +164,7 @@ de configuração próprio, mas não estão nesse percurso.
 | C1 | P1-06/P1-07 | Emissão de crédito e razão completo | `issue()` sem rota. Ninguém tem crédito na staging. |
 | A1 | P1-21 | Venda ativada | `FAMILY_COMMERCE_ENABLED=false`. |
 
-**Decisões pendentes:** a vigência do primeiro ciclo (acima) e um token próprio para a rota de
+**Pendência de segurança/implantação:** um token próprio para a rota de
 entrega do Members. Hoje ela aceita o `INTERNAL_API_TOKEN` geral, que Auth e Hub também têm, e o
 `x-consumer-id` é só um cabeçalho. Um token próprio exige variável nova no Railway.
 
@@ -153,7 +174,7 @@ carência, troca e cancelamento (P1-06); estorno (`payment.refunded`) e crédito
 
 ## Procedimento: pagamento confirmado sem entrega
 
-1. Consultar `POST /api/internal/family-orders/attention`. Cada pedido traz os componentes, o motivo
+1. Consultar `POST /api/internal/family-orders/attention` e percorrer `nextCursor`. Cada pedido traz os componentes, o motivo
    da revisão, a dependência e as operações abertas, com `attempts` e `lastError`.
 2. Conferir no log do Funnel: `order.paid_without_delivery`, `family_order.fulfillment_retry`,
    `family_order.resume_failed`, `family_order.credit_refused`, `family_order.payment_not_adopted`

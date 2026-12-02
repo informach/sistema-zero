@@ -27,6 +27,7 @@ export class ReconciliationWorker {
     private readonly gateway: PaymentGateway,
     private readonly logger: Logger,
     private readonly options: ReconciliationWorkerOptions,
+    private readonly cycles?: { handlePayment(paymentId: string): Promise<void> },
   ) {}
 
   start(): void {
@@ -58,6 +59,11 @@ export class ReconciliationWorker {
       )
       for (const payment of stale) {
         try {
+          if (payment.subscriptionId) {
+            if (!this.cycles) throw new Error('Recurring settlement handler is not configured')
+            await this.cycles.handlePayment(payment.id)
+            continue
+          }
           const charge = await this.consult(payment)
           if (!charge) continue
           if (charge.status === 'PAID') {

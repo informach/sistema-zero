@@ -13,6 +13,7 @@ import {
 import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { FakePixGateway } from '../fakes/in-memory'
+import { observedOrigin, setBillingSource } from '../fakes/subscription-billing-source'
 import { prepareTestDatabase } from './test-database'
 
 const url = await prepareTestDatabase('sistemazero_confirm_period_test')
@@ -74,6 +75,7 @@ for (const firstChargeAmountInCents of [undefined, 4850])
         })
         subscription.registerProviderSubscription(providerId)
         if (firstChargeAmountInCents) subscription.registerFirstCharge(chargeId)
+        observedOrigin(subscription, chargeId, new Date('2026-10-16T12:00:00Z'))
         subscription.activate()
         subscription.recordCharge('qa-prior', new Date('2026-09-16T12:00:00Z'))
         await subscriptions.save(subscription)
@@ -96,7 +98,7 @@ for (const firstChargeAmountInCents of [undefined, 4850])
         gateway.cardStatus = 'PAID'
         gateway.overrideAmountInCents = BigInt(firstChargeAmountInCents ?? 9700)
         gateway.subscriptionStatus = 'ACTIVE'
-        gateway.setSubscriptionCharges(providerId, [
+        setBillingSource(gateway, providerId, 'qa-plan', 1, [
           { chargeId, status: 'PAID', createdAt: new Date('2026-10-16T12:00:00Z') },
         ])
         service = new ConfirmSubscriptionPeriodService(payments, subscriptions, gateway, () => time)
@@ -112,7 +114,7 @@ for (const firstChargeAmountInCents of [undefined, 4850])
         const saved = (await payments.findById(command.paymentId))!.toSnapshot()
         expect(saved.cycleAccess).toMatchObject({
           kind: 'VERIFIED_PERIOD',
-          period: { startsAt: '2026-10-16T12:00:00.000Z', endsAt: '2026-11-16T12:00:00.000Z' },
+          period: { startsAt: '2026-10-16T03:00:00.000Z', endsAt: '2026-11-16T03:00:00.000Z' },
         })
         expect(saved.paidAt?.toISOString()).toBe('2026-10-24T10:00:00.000Z')
         expect(saved.periodConfirmation).toEqual({
@@ -141,9 +143,9 @@ for (const firstChargeAmountInCents of [undefined, 4850])
         gateway.failGetCardChargeIds.add(chargeId)
         expect(await failureOf(service.execute(command))).toBeInstanceOf(Error)
         gateway.failGetCardChargeIds.clear()
-        gateway.setSubscriptionCharges(providerId, [{ chargeId, status: 'PAID' }])
+        setBillingSource(gateway, providerId, 'qa-plan', 1, [{ chargeId, status: 'PAID' }])
         expect(await failureOf(service.execute(command))).toBeInstanceOf(Error)
-        gateway.setSubscriptionCharges(providerId, [
+        setBillingSource(gateway, providerId, 'qa-plan', 1, [
           { chargeId, status: 'PAID', createdAt: new Date('2026-10-16T12:00:00Z') },
         ])
         gateway.overrideAmountInCents = 9800n

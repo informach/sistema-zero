@@ -94,8 +94,10 @@ Revisão sem novos achados. Próximo SHA ainda aguarda tipos/SQL/CI/implantaçã
   nova cobrança.045001/002 corrigidas na staging.
 - Assinatura com primeira cobrança recusada continua recuperável: não cancelar
   para forçar outra compra.045003 corrigida e avulsos bloqueados no retry.
-- Primeiro período só com fonte canônica Payments. O Funnel já conserva
-  awaiting_period, sem paidAt+interval.045004 permanece aberta no produtor.
+- Primeiro período só com fonte canônica Payments.045004 tem produtor e retomada
+  corrigidos,1010/3952 locais verdes; falta qualificação remota/rollout. O Funnel
+  conserva awaiting_period sem paidAt+interval. reviews052/001 é pendência distinta
+  do setup promocional antigo; root corrige a seguir, P1-05 continua em andamento.
 - Snapshot bruto inválido impede crédito/despacho;045005 corrigida. Não reabrir
   como novo achado o hash após normalização, também já corrigido.
 

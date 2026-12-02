@@ -37,6 +37,12 @@ export class FirstChargeSetupService {
     let stored = await this.required(subscription.id)
     stored.registerProviderSubscription(prepared.providerSubscriptionId)
     stored.registerFirstCharge(prepared.firstChargeId)
+    stored.registerBillingOrigin({
+      chargeId: prepared.firstChargeId,
+      source: 'PREPARE_RESPONSE',
+      reference: stored.id,
+      recordedAt: this.clock().toISOString(),
+    })
     await this.subscriptions.save(stored)
     stored = await this.required(subscription.id)
     const payment = buildCyclePayment({

@@ -30,3 +30,8 @@ no retry até recuperação paga; snapshot inválido impede reserva/despacho e
 fica fora da fila financeira. SQL34/231, com RED dos dois sintomas, e revisão
 independente final limpa. Migration Funnel0028 oficial. Somente004, período
 financeiro inicial canônico, permanece pendente. Não é aceite da P1-05.
+
+02/12:004 corrigida no código e no probe dos três bancos; mantém pendência de
+qualificação remota/rollout do novo produtor.1010/3952 locais sem falhas/skips
+nos conjuntos explicitados. Não é aceite da P1-05: reviews052/001 registra
+regra anterior do setup, e dependências/segurança operacional continuam.

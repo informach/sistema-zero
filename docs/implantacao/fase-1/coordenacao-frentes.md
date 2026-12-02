@@ -1,5 +1,30 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — fonte045004 completa, aguardando publicação/qualificação remota.**
+Origem0034/12eddbefc: quatro tipos46870938325 e sete SQL46870938253 verdes.
+Unidade2 usa0035_cultured_epoch gerada, somente carimbo/índice operacional.
+PrimeiraID factual nos dois produtores; calendário estrito original, retomada
+PAID/NULL/review independente do inbox/pai ativo, sem segundo recebimento.
+SQLprova CAS contraestorno, réplica3+3 e retomada5+1 apósreinício. Fonteunit/app
+513/1553, PaymentsSQL215/912, Funnelcontratos219/962 eSQL60/460, probe3DB3/65:
+1010 testes/3952 asserções verdes. Efí simulada; nenhuma cobrança/mensagem real.
+Revisão apontou formato oficial de criação, NULL no coordenador, autoancoragem
+versus versão do audit e limpeza de filhos: corrigidos. Encerramento stdin
+permite cleanup no Windows; erros de todos os filhos/bancos são preservados.
+Três GUIDs Payments próprios de runs anteriores foram conferidos/removidos sem
+força; nova execução encerrou banco corretamente. Não apagar dados de outra frente.
+045004 mantém aceite remoto pendente; P1-05 fica em andamento. Próximo ajuste
+root: reviews052, cancelamento de primeira cobrança recuperável/24h no setup.
+Token de entrega e qualificação de legados continuam gates operacionais.
+P1-02 externa permanece intocada até entrega; P1-09 em andamento e sem aceite.
+
+**02/12 — reserva root unidade2 de045004: Payments0035.**
+Origem0034 publicada12eddbefc.0035 reservada somente para carimbo operacional
+payments.period_next_attempt_at e índice parcial dos ciclos PAID sem período.
+Claim curto SKIP LOCKED antes de GET, lote máximo5 e recência durável; não usa
+updatedAt/paidAt nem muda estado/versão financeira para agendar. Produtores,
+conferência e reconciliação em ajuste local; ainda sem aceite ou gates próprios.
+
 **02/12 — unidade1 de045004 preparada pela coordenação; sem aceite do período.**
 0034_wide_wither gerada, somente subscriptions.billing_origin nullable;
 snapshot/journal conferidos, sem backfill. Domínio conserva identidade/âncora

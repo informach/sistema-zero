@@ -169,6 +169,8 @@ export const payments = paymentsSchema.table(
     failureReason: text('failure_reason'),
     cycleAccess: jsonb('cycle_access').$type<SubscriptionCycleAccess>(),
     periodConfirmation: jsonb('period_confirmation').$type<PeriodConfirmationAudit>(),
+    // Operational claim, deliberately excluded from aggregate snapshots and financial dates.
+    periodNextAttemptAt: timestamp('period_next_attempt_at', { withTimezone: true }),
     priorFailureReason: text('prior_failure_reason'),
     priorFailedAt: timestamp('prior_failed_at', { withTimezone: true }),
     // Assinatura-pai quando o pagamento é um ciclo recorrente (senão null).
@@ -186,6 +188,11 @@ export const payments = paymentsSchema.table(
     check('payments_reporting_audience_check', sql`${t.reportingAudience} in ('kids', 'adult')`),
     uniqueIndex('payments_consumer_idem_uq').on(t.consumerId, t.idempotencyKey),
     index('payments_status_idx').on(t.status),
+    index('payments_pending_period_idx')
+      .on(t.periodNextAttemptAt.asc().nullsFirst(), t.createdAt, t.id)
+      .where(
+        sql`${t.status} = 'PAID' and ${t.method} = 'CREDIT_CARD' and ${t.subscriptionId} is not null and ${t.providerPaymentId} is not null and (${t.cycleAccess} is null or ${t.cycleAccess}->>'kind' = 'REVIEW_REQUIRED')`,
+      ),
     index('payments_pending_refunds_idx')
       .on(t.updatedAt)
       .where(

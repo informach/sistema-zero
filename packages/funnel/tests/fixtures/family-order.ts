@@ -38,7 +38,7 @@ export const QUOTED_AT = '2026-12-01T12:00:00.000Z'
 export const PAYER = {
   name: 'Responsável Teste',
   email: 'responsavel@example.invalid',
-  document: '00000000000',
+  document: '52998224725',
   phone: '11999999999',
   birth: '1990-01-01',
   address: {
@@ -55,7 +55,7 @@ export const CARD = { token: 'tok', brand: 'visa', last4: '4242' }
 /**
  * Corpos do webhook com os mesmos campos que o Payments envia. O teste de contrato
  * (`family-order-payments-contract.test.ts`) compara estes corpos com os eventos reais do Payments:
- * a captura inicial da assinatura **não** traz `cycleAccess`.
+ * o produtor atual marca a captura inicial sem prova com `REVIEW_REQUIRED`.
  */
 export const paymentEvents = {
   oneTimePaid: (paymentId: string, paidAt: string) => ({
@@ -78,6 +78,7 @@ export const paymentEvents = {
       txid: null,
       paidAt,
       subscriptionId,
+      cycleAccess: { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' } as const,
     },
   }),
   renewalPaid: (

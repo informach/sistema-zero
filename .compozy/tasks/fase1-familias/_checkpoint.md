@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — P1-05/045004, produtor e retomada completos no código (unidade2).**
+0035_cultured_epoch gerada só para carimbo operacional/índice, sem backfill.
+950 testes de Payments/Funnel/probe +60 SQLFunnel:1010/3952 verdes sem skips
+nesses conjuntos; business-audience fica no banco próprio do CI canônico.
+Revisão independente corrigida, com fonte real nos três bancos do probe e Efí
+simulada. Gates/remoto/rollout da unidade2 ainda pendentes.0034/12eddbefc tem
+quatro tipos46870938325 e sete SQL46870938253 verdes, CIgeral ainda pendente.
+Próximo ajuste root é reviews052/001: FirstChargeSetup cancela recusa/24h.
+P1-05 não aceita; token específico e inventário de legados também pendentes.
+P1-02 não reaberta: só revisar depois de entrega da sessão externa.
+
 **02/12 — P1-05/045004, origem/calendário internos preparados (unidade1).**
 Payments0034_wide_wither nullable, sem backfill; modelo/parse estritos e calendário
 original EOM/dia numérico em SP. SQL4/16, regressão90/291; dois achados corrigidos

@@ -120,7 +120,11 @@ describe('P1-05: contrato com o Payments', () => {
         paidAt: PAID_AT,
       }),
     )
-    expect(first.cycleAccess).toBeUndefined()
+    expect(first.cycleAccess).toEqual({
+      version: 1,
+      kind: 'REVIEW_REQUIRED',
+      reason: 'PERIOD_UNAVAILABLE',
+    })
     expect(first.subscriptionId).toBe(owner.id)
     expect(fields(first)).toEqual(
       fields(paymentEvents.firstCyclePaid('p', 's', PAID_AT.toISOString()).data),

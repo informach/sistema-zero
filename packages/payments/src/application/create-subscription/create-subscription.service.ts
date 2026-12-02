@@ -22,6 +22,7 @@ import type { Logger } from '../../infrastructure/logging/logger'
 import { type SubscriptionView, toSubscriptionView } from '../mappers/subscription-view'
 import { markPaymentNotCreated } from '../payment-creation-outcome'
 import { buildCyclePayment } from '../subscription/cycle-payment'
+import { ConfirmSubscriptionPeriodService } from '../subscription-recovery/confirm-subscription-period.service'
 import type { CreateSubscriptionCommand } from './create-subscription.command'
 import type { FirstChargeSetupService } from './first-charge-setup.service'
 import { PlanChangeCreditService } from './plan-change-credit.service'
@@ -55,6 +56,11 @@ export class CreateSubscriptionService {
     private readonly config: CreateSubscriptionConfig,
     private readonly logger: Logger,
     private readonly firstChargeSetup?: FirstChargeSetupService,
+    private readonly periodConfirmation: ConfirmSubscriptionPeriodService = new ConfirmSubscriptionPeriodService(
+      payments,
+      subscriptions,
+      gateway,
+    ),
   ) {
     this.credits = new PlanChangeCreditService(payments, subscriptions, gateway)
   }
@@ -311,6 +317,13 @@ export class CreateSubscriptionService {
     })
 
     subscription.registerProviderSubscription(created.providerSubscriptionId)
+    if (created.firstChargeId)
+      subscription.registerBillingOrigin({
+        chargeId: created.firstChargeId,
+        source: 'CREATE_RESPONSE',
+        reference: subscription.id,
+        recordedAt: new Date().toISOString(),
+      })
     if (created.status === 'ACTIVE') subscription.activate()
 
     // 1ª cobrança (quando a resposta de criação a expõe): cria o pagamento-ciclo
@@ -332,6 +345,17 @@ export class CreateSubscriptionService {
 
     await this.subscriptions.save(subscription)
     if (cyclePayment) await this.payments.save(cyclePayment)
+    if (cyclePayment?.status === 'PAID') {
+      try {
+        await this.periodConfirmation.executeObserved(cyclePayment.id)
+      } catch {
+        // Money and the original identity are already durable. Retry only GETs.
+        this.logger.warn('subscription.created.period_pending', {
+          subscriptionId: subscription.id,
+          paymentId: cyclePayment.id,
+        })
+      }
+    }
 
     this.logger.info('subscription.created', {
       subscriptionId: subscription.id,

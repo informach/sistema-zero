@@ -60,10 +60,10 @@ nova âncora. Fonte: https://dev.efipay.com.br/docs/api-cobrancas/assinatura/.
 
 - [x] Remover cálculo `paidAt + interval` do Funnel como prova financeira.
   Pagamento sem período fica `awaiting_period`, sem licença recorrente falsa.
-- [ ] Inspecionar o produtor Payments existente e registrar primeiro período
+- [x] Inspecionar o produtor Payments existente e registrar primeiro período
   com identidade da captura e origem da âncora/regra. Preferir o mecanismo
   canônico de ciclos já existente. Nenhuma API financeira real nos testes.
-- [ ] Provar captura atrasada, último dia, fevereiro bissexto, limite exato e
+- [x] Provar captura atrasada, último dia, fevereiro bissexto, limite exato e
   passagem à renovação seguinte. Não fechar a issue004 sem fonte real.
 
 **Avanço confirmado:**0032/0028 oficiais; execução financeira56/162,
@@ -73,7 +73,7 @@ Reviews independentes limpas dos deltas. Hash confere JSON persistido, antes
 de normalização trim; RED reproduziu adulteração que antes passava. Não é
 prova do provedor financeiro real nem aceite de oferta.
 
-**Próximo ajuste da004, ainda não implementado:** persistir no Payments a
+**Diretriz da004, implementada na fonte em02/12:** persistir no Payments a
 identidade da primeira cobrança e âncora factual vinculada à assinatura,
 intervalo observado e versão de calendário. GET Efí fornece history.created_at;
 paidAt/createdAt do agregado/contador local não provam essa âncora. Resolver
@@ -84,6 +84,13 @@ criação/notificação/retry/recovery/confirmação sem novo débito. Migrar so
 por avanço oficial reservado e provas adversariais; nenhum backfill estimado.
 
 ## Verificação e implantação
+
+02/12: plano complementar2026-12-02-periodo-original-assinatura-p1-05.md
+registra produtor e retomada com0034/0035 geradas,1010 testes/3952 asserções
+locais verdes e probe de três bancos reais. Fonte12eddbefc qualificada em
+tipos/SQL; novo corte ainda precisa gates/rollout.045004 permanece pending
+somente nessa qualificação, sem aceite da P1-05. reviews052 registra o setup
+antigo que cancela recusa/24h e será corrigido pela própria coordenação.
 
 ### Diagnóstico factual045004, confirmado02/12 (sem implementação do produtor)
 

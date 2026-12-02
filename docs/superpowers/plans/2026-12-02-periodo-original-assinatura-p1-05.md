@@ -62,27 +62,55 @@ Arquivos: criação normal/two-step, novo serviço de resolução e leitor de or
 legada, notification/cycle-payment, retry/recovery/confirm-period, composição,
 reconciliação de pagamentos e assinaturas, agregado de pagamento/outbox.
 
-- [ ] Persistir primeiraID explícita nos dois caminhos antes de depender do GET.
-- [ ] Reutilizar uma resolução canônica em todos os produtores de ciclos;
+- [x] Persistir primeiraID explícita nos dois caminhos antes de depender do GET.
+- [x] Reutilizar uma resolução canônica em todos os produtores de ciclos;
   retirar INITIAL_CAPTURE decidido por cyclesCompleted.
-- [ ] Confirmar PAID sem período ou REVIEW_REQUIRED por prova fresca. Separar
+- [x] Confirmar PAID sem período ou REVIEW_REQUIRED por prova fresca. Separar
   enriquecimento da dedupe financeira e não recontar ciclo já pago.
-- [ ] Retomar pagamentos com período pendente por cursor durável/fairness,
+- [x] Retomar pagamentos com período pendente por recência durável/fairness,
   inclusive assinatura cancelada/expirada; reconciliador genérico não pode
   liquidar ciclo recorrente por markPaid ignorando a origem.
-- [ ] Provar consulta indisponível após pagamento, retomada/reinício, notificação
+- [x] Provar consulta indisponível após pagamento, retomada/reinício, notificação
   duplicada, legado cruzado, captura tardia, estorno concorrente e CAS perdido.
-- [ ] Revisão independente do delta, correções pela própria coordenação.
+- [x] Revisão independente do delta, correções pela própria coordenação.
 
 ## 3. Contrato integrado, gates e entrega
 
-- [ ] Probe real Payments → Funnel → Members: aguarda período, confirma, entrega
+- [x] Probe real Payments → Funnel → Members: aguarda período, confirma, entrega
   uma licença; renovação seguinte e repetição não duplicam direitos/dinheiro.
 - [ ] Suítes dirigidas e regressão pertinente local; tipos, SQL e CI globais no
   GitHub, sem compilar tipos/build/browser localmente nem cancelar gates.
 - [ ] Atualizar issue045004/roteiro/controles somente com evidência observada;
   registrar rollout e SHA real separadamente de fonte publicada. Sem declarar
   P1-05 aceita com dependências P1-02/P1-03 ainda pendentes.
+
+**Unidade2, fonte preparada02/12:**0035_cultured_epoch gerada somente para carimbo
+operacional nullable/índice parcial. Primeira geração local inédita foi descartada
+antes de uso/publicação: conferência detectou campo incorreto no predicado;
+schema corrigido e artefatos regenerados sobre0034, sem editar DDL/journal.
+Snapshot e clock conferidos. Fonte inicial12eddbefc passou quatro tipos46870938325
+e sete SQL46870938253; nova unidade ainda requer seus próprios gates e rollout.
+
+Provas finais locais: Payments513/1553 sem SQL +215/912 SQL em20arquivos;
+Funnel219/962 contrato/legado +60/460 SQL; probe de três serviços/DBs3/65.
+Total1010 testes/3952 asserções sem falhas/skips nesses conjuntos. Cinco opt-ins
+de business-audience têm banco próprio no CI canônico, fora do SQL local citado.
+Só Efí/etapas externas rotuladas são dublês no probe; criação, repos/outbox
+Payments, webhook/pedido Funnel e concessões Members são reais. Nenhum provedor
+financeiro real, bolsa, envio ou produção foi acionado.
+
+Revisão corrigiu formato oficial charge.id/first_execution, legado PAID/NULL no
+coordenador, versão anterior à própria autoancoragem e limpeza após erro de filho.
+Fonte histórica de primeiro ciclo sem cycleAccess continua coberta por caso SQL
+próprio, além do REVIEW_REQUIRED atual. Encerramento por stdin substitui SIGTERM
+que não entrega shutdown JS no Windows; três bancos GUID próprios remanescentes
+foram conferidos sem sessões e removidos, sem força. Execução posterior limpou o
+novo banco. Não limpar namespaces/contas de outras frentes.
+
+**Pendência separada P1-05/reviews052:** FirstChargeSetup ainda cancela por recusa
+inicial/24h; é regra anterior a esta unidade e será corrigida pela root a seguir.
+P1-05 não está aceita. Inventário/qualificação de legados sem origem, token próprio
+da entrega, P1-02/P1-03 e gates/rollout continuam necessários antes da liberação.
 
 ## Implantação e reversão
 
