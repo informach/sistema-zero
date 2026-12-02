@@ -5377,6 +5377,7 @@ export const learningHistoryDecisions = members.table(
     planId: uuid('plan_id').notNull(),
     subjectId: uuid('subject_id').notNull(),
     requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    resultHash: varchar('result_hash', { length: 64 }).notNull(),
     planHash: varchar('plan_hash', { length: 64 }).notNull(),
     sourceHash: varchar('source_hash', { length: 64 }).notNull(),
     identityHash: varchar('identity_hash', { length: 64 }).notNull(),
@@ -5422,6 +5423,7 @@ export const learningHistoryDecisions = members.table(
       'learning_history_decisions_hash_check',
       sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.planHash} ~ '^[a-f0-9]{64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.identityHash} ~ '^[a-f0-9]{64}$'`,
     ),
+    check('learning_history_decisions_result_hash_check', sql`${t.resultHash} ~ '^[a-f0-9]{64}$'`),
     check(
       'learning_history_decisions_evidence_check',
       sql`jsonb_typeof(${t.identityRecords})='array' and jsonb_array_length(${t.identityRecords})=1`,

@@ -1,4 +1,5 @@
 import {
+  LESSON_HISTORY_FILLABLE_SOURCES,
   LESSON_HISTORY_SOURCES,
   type LessonHistoryLesson,
   type LessonHistorySource,
@@ -35,6 +36,7 @@ interface SourceDefinition {
 }
 
 const rowDigest = sql.raw(`encode(sha256(convert_to(to_jsonb(t)::text,'UTF8')),'hex')`)
+const fillable = new Set<LessonHistorySource>(LESSON_HISTORY_FILLABLE_SOURCES)
 const direct = (table: SQL | object, provenance: boolean): SourceDefinition => ({
   from: sql`${table} t`,
   lesson: sql.raw('t.lesson_id'),
@@ -68,14 +70,25 @@ const userColumn = sql.raw('t.user_id')
 const unbound = (lesson: SQL) =>
   sql`not exists (select 1 from ${learningLessonSubjects} bound where bound.subject_id=t.user_id and bound.lesson_id=${lesson})`
 
-function branch(key: LessonHistorySource, filter: SubjectFilter, onlyUnbound: boolean) {
+function branch(
+  key: LessonHistorySource,
+  filter: SubjectFilter,
+  onlyUnbound: boolean,
+  expectedAccount?: string,
+) {
   const source = SOURCES[key]
-  return sql`select ${key}::text as source, t.user_id as subject_id, ${source.lesson} as lesson_id, ${rowDigest} as digest, ${source.account} as account from ${source.from} where ${filter(userColumn)}${onlyUnbound ? sql` and ${unbound(source.lesson)}` : sql``}`
+  const normalized =
+    expectedAccount && fillable.has(key)
+      ? sql`encode(sha256(convert_to((case when t.account_id is null
+        then jsonb_set(to_jsonb(t), '{account_id}', to_jsonb(${expectedAccount}::uuid))
+        else to_jsonb(t) end)::text,'UTF8')),'hex')`
+      : rowDigest
+  return sql`select ${key}::text as source, t.user_id as subject_id, ${source.lesson} as lesson_id, ${rowDigest} as digest, ${source.account} as account${expectedAccount ? sql`, ${normalized} as expected_digest` : sql``} from ${source.from} where ${filter(userColumn)}${onlyUnbound ? sql` and ${unbound(source.lesson)}` : sql``}`
 }
 
-function facts(filter: SubjectFilter, onlyUnbound: boolean) {
+function facts(filter: SubjectFilter, onlyUnbound: boolean, expectedAccount?: string) {
   return sql`select f.* from (${sql.join(
-    LESSON_HISTORY_SOURCES.map((key) => branch(key, filter, onlyUnbound)),
+    LESSON_HISTORY_SOURCES.map((key) => branch(key, filter, onlyUnbound, expectedAccount)),
     sql` union all `,
   )}) f`
 }
@@ -104,12 +117,13 @@ const lessonFilter = (ids: readonly string[]) =>
   )})`
 
 /** Per (subject, lesson) summary with a SQL hash of sorted row digests. */
-function summary(facts: SQL, extraWhere: SQL = sql``) {
+function summary(facts: SQL, extraWhere: SQL = sql``, transformation = false) {
   return sql`select u.subject_id as "subjectId", u.lesson_id as "lessonId", ${countColumns},
       count(*) filter (where u.source='lessonEvidence' and u.account is null)::int as "nullLessonEvidence",
       count(*) filter (where u.source='studioSubmissions' and u.account is null)::int as "nullStudioSubmissions",
       coalesce((array_agg(distinct u.account order by u.account) filter (where u.account is not null))[1:64], '{}'::uuid[]) as "provenanceAccounts",
       encode(sha256(convert_to(jsonb_agg(jsonb_build_array(u.source,u.digest) order by u.source,u.digest)::text,'UTF8')),'hex') as "sourceHash"
+      ${transformation ? sql`, encode(sha256(convert_to(jsonb_agg(jsonb_build_array(u.source,u.expected_digest) order by u.source,u.expected_digest)::text,'UTF8')),'hex') as "expectedAfterHash"` : sql``}
     from (${facts}) u where true ${extraWhere}
     group by u.subject_id, u.lesson_id
     order by u.subject_id, u.lesson_id`
@@ -198,6 +212,23 @@ export async function readLessonHistoryFacts(
   lessonIds: readonly string[],
 ) {
   return readSubject(tx, subjectId, lessonIds, false)
+}
+
+/** Raw and sole authorized post-state share ONE statement snapshot, before any write can wait. */
+export async function readLessonHistoryTransformation(
+  tx: ConversationHistoryTransaction,
+  subjectId: string,
+  lessonIds: readonly string[],
+  creator: string,
+) {
+  const result = new Map<string, { before: LessonHistoryLesson; expectedAfterHash: string }>()
+  if (!lessonIds.length) return result
+  const rows = await tx.execute<SummaryRow & { expectedAfterHash: string }>(
+    summary(facts(inSubjects([subjectId]), true, creator), lessonFilter(lessonIds), true),
+  )
+  for (const row of rows)
+    result.set(row.lessonId, { before: toLesson(row), expectedAfterHash: row.expectedAfterHash })
+  return result
 }
 
 async function readSubject(

@@ -1,3 +1,5 @@
+import { Sha256Schema } from '@sistemazero/core/contracts'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   type ClassifyLessonHistory,
   ClassifyLessonHistorySchema,
@@ -31,7 +33,11 @@ import {
   lessonHistoryKindFits,
   readLessonHistoryCourseFits,
 } from './learning-history-preview.reader'
-import { readLessonHistoryFacts, readLessonHistorySubject } from './learning-history-source'
+import {
+  readLessonHistoryFacts,
+  readLessonHistorySubject,
+  readLessonHistoryTransformation,
+} from './learning-history-source'
 import {
   courses,
   learningHistoryDecisions as decisions,
@@ -47,38 +53,100 @@ type Decision = typeof decisions.$inferSelect
 type Kind = 'adult_account' | 'learner_profile'
 type Effect = LessonHistoryDecisionView['effects'][number]
 
-const AssignmentsSchema = z
+const EffectsSchema = z
   .array(
     z.strictObject({
-      subjectKind: z.enum(['adult_account', 'learner_profile']),
-      lessonIds: z.array(z.string()).min(1),
+      lessonId: IdentityUuidSchema,
+      beforeHash: Sha256Schema,
+      afterHash: Sha256Schema,
+      filled: z.strictObject({
+        lessonEvidence: z.number().int().nonnegative(),
+        studioSubmissions: z.number().int().nonnegative(),
+      }),
     }),
   )
-  .max(2)
-const EffectsSchema = z.array(
-  z.strictObject({
-    lessonId: z.string(),
-    beforeHash: z.string(),
-    afterHash: z.string(),
-    filled: z.strictObject({ lessonEvidence: z.number(), studioSubmissions: z.number() }),
-  }),
-)
+  .max(2000)
 
 function commandHash(actor: string, command: ClassifyLessonHistory) {
   return sha256Hex(canonicalJson({ purpose: 'classify_lesson_history_v1', actor, command }))
 }
 
+/** Versioned immutable result, deliberately independent of current destination/identity facts. */
+function resultHash(row: Omit<Decision, 'resultHash'>) {
+  return sha256Hex(
+    canonicalJson({
+      purpose: 'lesson_history_result_v1',
+      id: row.id,
+      planId: row.planId,
+      subjectId: row.subjectId,
+      requestHash: row.requestHash,
+      planHash: row.planHash,
+      sourceHash: row.sourceHash,
+      identityHash: row.identityHash,
+      identityRecords: row.identityRecords,
+      state: row.state,
+      creatorAccountSnapshotId: row.creatorAccountSnapshotId,
+      adultLessonCount: row.adultLessonCount,
+      learnerLessonCount: row.learnerLessonCount,
+      assignments: row.assignments,
+      effects: row.effects,
+      learnerGate: row.learnerGate,
+      reason: row.reason,
+      replacesId: row.replacesId,
+      actorId: row.actorId,
+      actorSessionSnapshotId: row.actorSessionSnapshotId,
+      actorVersion: row.actorVersion,
+      actorRole: row.actorRole,
+      authorityCheckedAt: row.authorityCheckedAt,
+      authorityValidUntil: row.authorityValidUntil,
+      createdAt: row.createdAt,
+    }),
+  )
+}
+
 /** Stored evidence is re-verified on every read; a mismatch is a conflict, never a repaired view. */
 export function lessonHistoryDecisionView(row: Decision): LessonHistoryDecisionView {
-  const records = HistoryIdentityRecordsSchema.parse(row.identityRecords),
+  const rebuilt = ClassifyLessonHistorySchema.safeParse({
+      id: row.id,
+      planId: row.planId,
+      subjectId: row.subjectId,
+      expectedPlanHash: row.planHash,
+      expectedSourceHash: row.sourceHash,
+      expectedIdentityHash: row.identityHash,
+      replaces: row.replacesId,
+      reason: row.reason,
+      confirmLearnerHistory: row.learnerGate,
+      decision: {
+        state: row.state,
+        ...(row.state === 'classified'
+          ? { basis: 'reviewed_lesson_history', assignments: row.assignments }
+          : {}),
+      },
+    }),
+    identity = HistoryIdentityRecordsSchema.safeParse(row.identityRecords),
+    result = EffectsSchema.safeParse(row.effects)
+  if (
+    !rebuilt.success ||
+    !identity.success ||
+    !result.success ||
+    commandHash(row.actorId, rebuilt.data) !== row.requestHash ||
+    row.resultHash !== resultHash(row)
+  )
+    throw new HistoryClassificationConflictError()
+  const records = identity.data,
     record = records[0],
-    assignments = AssignmentsSchema.parse(row.assignments),
-    effects = EffectsSchema.parse(row.effects)
+    assignments =
+      rebuilt.data.decision.state === 'classified' ? rebuilt.data.decision.assignments : [],
+    effects = result.data,
+    assignedIds = new Set(assignments.flatMap((assignment) => assignment.lessonIds))
   if (
     records.length !== 1 ||
     !record ||
     record.id !== row.subjectId ||
-    sha256Hex(canonicalHistoryIdentityRecords(records)) !== row.identityHash
+    sha256Hex(canonicalHistoryIdentityRecords(records)) !== row.identityHash ||
+    assignedIds.size !== effects.length ||
+    new Set(effects.map((effect) => effect.lessonId)).size !== effects.length ||
+    effects.some((effect) => !assignedIds.has(effect.lessonId))
   )
     throw new HistoryClassificationConflictError()
   const count = (kind: Kind) =>
@@ -192,6 +260,14 @@ export class DrizzleLessonHistoryClassificationRepository
             )
               throw new HistoryClassificationConflictError()
             const decision = lessonHistoryDecisionView(previous)
+            if (
+              decision.effects.some(
+                (effect) =>
+                  item.lessons.find((lesson) => lesson.lessonId === effect.lessonId)?.sourceHash !==
+                  effect.beforeHash,
+              )
+            )
+              throw new HistoryClassificationConflictError()
             assertSourceCurrent()
             return { decision, state: 'replayed' as const }
           }
@@ -273,6 +349,20 @@ export class DrizzleLessonHistoryClassificationRepository
           ] as const) {
             if (!lessonIds.length) continue
             const owner = creatorOf(kind)
+            // Freeze raw and expected normalized hashes in ONE snapshot, before INSERT may wait.
+            const transformation = await readLessonHistoryTransformation(
+              tx,
+              command.subjectId,
+              lessonIds,
+              owner,
+            )
+            for (const lessonId of lessonIds) {
+              if (
+                transformation.get(lessonId)?.before.sourceHash !==
+                captured.get(lessonId)?.sourceHash
+              )
+                throw new HistoryClassificationConflictError()
+            }
             await tx.insert(learningLessonSubjects).values(
               lessonIds.map((lessonId) => ({
                 subjectId: command.subjectId,
@@ -315,6 +405,7 @@ export class DrizzleLessonHistoryClassificationRepository
                 }
               if (
                 !current ||
+                current.sourceHash !== transformation.get(lessonId)?.expectedAfterHash ||
                 canonicalJson(current.counts) !== canonicalJson(before.counts) ||
                 filled.lessonEvidence !== before.nullProvenance.lessonEvidence ||
                 filled.studioSubmissions !== before.nullProvenance.studioSubmissions ||
@@ -332,7 +423,7 @@ export class DrizzleLessonHistoryClassificationRepository
             }
           }
           assertSourceCurrent()
-          await tx.insert(decisions).values({
+          const decisionRecord: Omit<Decision, 'resultHash'> = {
             id: command.id,
             planId: command.planId,
             subjectId: command.subjectId,
@@ -357,7 +448,10 @@ export class DrizzleLessonHistoryClassificationRepository
             authorityCheckedAt: new Date(authority.checkedAt),
             authorityValidUntil: new Date(authority.validUntil),
             createdAt: at,
-          })
+          }
+          await tx
+            .insert(decisions)
+            .values({ ...decisionRecord, resultHash: resultHash(decisionRecord) })
           // A second read in a later statement: a concurrent legacy writer that committed meanwhile
           // changes the hash and rolls back the whole decision.
           const again = await readLessonHistoryFacts(tx, command.subjectId, chosen)

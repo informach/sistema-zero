@@ -22,7 +22,10 @@ import { LessonHistoryLearnerGateRequiredError } from '../../src/domain/learning
 import { assertLegacyPurgeHasNoCanonicalLearners } from '../../src/infrastructure/persistence/drizzle/canonical-learner-profile'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { assertLearningFactProvenance } from '../../src/infrastructure/persistence/drizzle/learning-fact-provenance'
-import { DrizzleLessonHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/learning-history-classification.repository'
+import {
+  DrizzleLessonHistoryClassificationRepository,
+  lessonHistoryDecisionView,
+} from '../../src/infrastructure/persistence/drizzle/learning-history-classification.repository'
 import { DrizzleLessonHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/learning-history-plan.repository'
 import {
   DrizzleLessonHistoryPreviewReader,
@@ -39,6 +42,7 @@ import {
   lessonEvidence,
   studioSubmissions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleVideoPositionRepository } from '../../src/infrastructure/persistence/drizzle/video-position.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const base = Date.parse('2026-12-02T12:00:00Z'),
@@ -778,6 +782,123 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         id: randomUUID(),
       })
       expect(ok.decision.effects[0]?.filled).toEqual({ lessonEvidence: 2, studioSubmissions: 1 })
+    })
+
+    test.each([
+      'assignment',
+      'effect-hash',
+      'effect-duplicate',
+      'actor-version',
+    ] as const)('recibo alterado em %s é recusado na leitura e no replay', async (change) => {
+      const r = subjectRange(),
+        learner = r.id(1),
+        creator = randomUUID(),
+        first = await lesson('kids'),
+        second = await lesson('kids')
+      await allFacts(learner, creator, first)
+      await allFacts(learner, creator, second)
+      const plan = await capture(r.after, 1),
+        operator = proof(),
+        record = learnerRecord(learner, creator),
+        inspection = inspectionFor(operator, [record]),
+        input = command(plan, learner, record, learnerDecision([first.lessonId, second.lessonId]), {
+          confirmLearnerHistory: true,
+        })
+      await classifier().classify(inspection, input)
+      if (change === 'assignment')
+        await current()
+          .sql`update members.learning_history_decisions set assignments=jsonb_set(assignments,'{0,lessonIds,0}',to_jsonb(${randomUUID()}::text)) where id=${input.id}`
+      if (change === 'effect-hash')
+        await current()
+          .sql`update members.learning_history_decisions set effects=jsonb_set(effects,'{0,afterHash}',to_jsonb(${'f'.repeat(64)}::text)) where id=${input.id}`
+      if (change === 'effect-duplicate')
+        await current()
+          .sql`update members.learning_history_decisions set effects=jsonb_build_array(effects->0,effects->0) where id=${input.id}`
+      if (change === 'actor-version')
+        await current()
+          .sql`update members.learning_history_decisions set actor_version=actor_version+1 where id=${input.id}`
+      const [row] = await current()
+        .db.select()
+        .from(learningHistoryDecisions)
+        .where(eq(learningHistoryDecisions.id, input.id))
+      if (!row) throw new Error('Decisão ausente')
+      expect(() => lessonHistoryDecisionView(row)).toThrow(HistoryClassificationConflictError)
+      expect(await rejectionOf(classifier().classify(inspection, input))).toBeInstanceOf(
+        HistoryClassificationConflictError,
+      )
+    })
+
+    test.each([
+      false,
+      true,
+    ])('writer real durante binding não vira baseline (origem preenchida=%s)', async (alreadyFilled) => {
+      const r = subjectRange(),
+        learner = r.id(1),
+        creator = randomUUID(),
+        target = await lesson('kids')
+      await allFacts(learner, creator, target, alreadyFilled ? creator : null)
+      const plan = await capture(r.after, 1),
+        operator = proof(),
+        record = learnerRecord(learner, creator),
+        input = command(plan, learner, record, learnerDecision([target.lessonId]), {
+          confirmLearnerHistory: true,
+        }),
+        lock = `history-binding-test:${randomUUID()}`,
+        blocker = await current().sql.reserve()
+      let work: Promise<unknown> | undefined
+      let held = false
+      try {
+        const [session] = await blocker`select pg_backend_pid() as pid`
+        if (!session) throw new Error('Sessão ausente')
+        await blocker`select pg_advisory_lock(hashtextextended(${lock},0))`
+        held = true
+        await current().sql.unsafe(
+          `create function members.history_binding_test_pause() returns trigger language plpgsql as $$begin perform pg_advisory_xact_lock(hashtextextended('${lock}',0));return new;end$$`,
+        )
+        await current().sql.unsafe(
+          `create trigger history_binding_test_pause before insert on members.learning_lesson_subjects for each row when (new.subject_id='${learner}'::uuid) execute function members.history_binding_test_pause()`,
+        )
+        work = rejectionOf(classifier().classify(inspectionFor(operator, [record]), input))
+        const deadline = Date.now() + 1500
+        let observed = false
+        while (Date.now() < deadline) {
+          const [waiting] = await current()
+            .sql`select exists(select 1 from pg_stat_activity where datname=current_database() and ${session.pid}=any(pg_blocking_pids(pid)) and query like '%learning_lesson_subjects%') as present`
+          if (waiting?.present) {
+            observed = true
+            break
+          }
+          await Bun.sleep(5)
+        }
+        if (!observed) throw new Error('INSERT não alcançou a barreira SQL')
+        const writer = new DrizzleVideoPositionRepository(current().db)
+        await writer.upsert(learner, target.lessonId, target.courseId, 95, clock())
+        await blocker`select pg_advisory_unlock(hashtextextended(${lock},0))`
+        held = false
+        expect(await work).toBeInstanceOf(HistoryClassificationConflictError)
+        expect(await writer.findPosition(learner, target.lessonId)).toBe(95)
+        expect(await counts('bindings', learner)).toBe(0)
+        expect(await counts('decisions', learner)).toBe(0)
+        const [row] = await current()
+          .sql`select account_id from members.lesson_evidence where user_id=${learner} and lesson_id=${target.lessonId}`
+        expect(row?.account_id).toBe(alreadyFilled ? creator : null)
+        expect(
+          (
+            await current()
+              .db.select()
+              .from(canonicalLearnerProfiles)
+              .where(eq(canonicalLearnerProfiles.profileId, learner))
+          ).length,
+        ).toBe(0)
+      } finally {
+        if (held) await blocker`select pg_advisory_unlock(hashtextextended(${lock},0))`
+        await work
+        await current().sql.unsafe(
+          'drop trigger if exists history_binding_test_pause on members.learning_lesson_subjects',
+        )
+        await current().sql.unsafe('drop function if exists members.history_binding_test_pause()')
+        blocker.release()
+      }
     })
 
     test('cobertura conta pares sem binding por fonte e as decisões vigentes', async () => {

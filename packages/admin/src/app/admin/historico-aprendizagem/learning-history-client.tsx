@@ -186,7 +186,7 @@ export function LearningHistoryClient() {
     } catch (cause) {
       const message = learningHistoryErrorMessage(cause as ApiError)
       failure = all.length
-        ? `${message} As decisões da lista abaixo foram registradas; as outras não foram enviadas.`
+        ? `${message} Os resultados recebidos estão listados abaixo. Confira a captura para verificar os demais itens.`
         : message
     }
     if (!mounted.current) return

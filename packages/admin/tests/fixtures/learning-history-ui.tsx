@@ -1,9 +1,10 @@
 import { afterEach, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
-import type {
-  ClassifyLessonHistory,
-  LessonHistoryPreview,
-  LessonHistorySubjectPreview,
+import {
+  type ClassifyLessonHistory,
+  ClassifyLessonHistoryBatchSchema,
+  type LessonHistoryPreview,
+  type LessonHistorySubjectPreview,
 } from '@sistemazero/core/learning-identity'
 
 if (typeof document === 'undefined') GlobalRegistrator.register({ url: 'http://admin.test/' })
@@ -256,4 +257,74 @@ test('lote recusado pelo servidor mantém o aviso e o motivo digitado', async ()
   const alert = document.querySelector('[role="alert"]')?.textContent ?? ''
   expect(alert.includes('Não consegui confirmar a sua autorização agora')).toBe(true)
   expect((document.getElementById('lh-reason') as HTMLTextAreaElement).value).toBe(motivo)
+})
+
+test('resposta perdida no segundo lote não afirma que decisões não confirmadas deixaram de ser enviadas', async () => {
+  const subjects = Array.from({ length: 51 }, (_, index) =>
+    subject(
+      `${(index + 8).toString(16).padStart(8, '0')}-1111-4111-8111-111111111111`,
+      'adult_account',
+    ),
+  )
+  const committed = new Set<string>()
+  let batches = 0
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input)
+      if (url.endsWith('/cobertura'))
+        return reply({
+          checkedAt: '2026-12-02T12:00:00.000Z',
+          unboundSubjects: 51 - committed.size,
+          unboundLessons: 51 - committed.size,
+          bySource: {},
+          heads: { classified: committed.size, needsReview: 0 },
+        })
+      if (url.endsWith('/preview'))
+        return reply({
+          ...preview,
+          subjects: subjects.map((row) => ({
+            ...row,
+            currentDecisionId: committed.has(row.subjectId) ? planId : null,
+          })),
+          totals: { ...preview.totals, subjects: 51, proposedAdult: 51, proposedLearner: 0 },
+        })
+      if (url.endsWith(`/plans/${planId}`)) return reply(plan)
+      if (url.endsWith('/decisions') && init?.method === 'POST') {
+        const { items } = ClassifyLessonHistoryBatchSchema.parse(JSON.parse(String(init.body)))
+        batches++
+        for (const item of items) committed.add(item.subjectId)
+        if (batches === 2) throw new TypeError('Resposta perdida depois de gravar')
+        return reply({
+          results: items.map((item) => ({
+            id: item.id,
+            subjectId: item.subjectId,
+            state: 'recorded',
+            decision: {},
+          })),
+        })
+      }
+      return reply({}, 404)
+    },
+    { preconnect: originalFetch.preconnect },
+  )
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  roots.push({ root, container })
+  await act(async () => root.render(<LearningHistoryClient />))
+  await settle()
+  await type('lh-plan', planId)
+  await click(button('Abrir'))
+  await type('lh-reason', 'Conferência administrativa dos fatos originais de aula.')
+  await click(button('Registrar 51 decisões'))
+  expect(batches).toBe(2)
+  expect(committed.size).toBe(51)
+  const alert = document.querySelector('[role="alert"]')?.textContent ?? ''
+  expect(alert.includes('não foram enviadas')).toBe(false)
+  expect(alert.includes('Confira a captura')).toBe(true)
+  expect(
+    [...document.querySelectorAll<HTMLInputElement>('input[aria-label^="Incluir"]')].some(
+      (item) => item.checked,
+    ),
+  ).toBe(false)
 })

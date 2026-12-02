@@ -1,6 +1,6 @@
 # Classificação qualificada dos fatos de aula antigos (P1-02, A1+A2 etapa 1)
 
-Status em 02/12/2026: código, migration e provas locais entregues para a revisão da coordenação.
+Status em 02/12/2026: entrega f4216447a revisada pela coordenação; correções053 preparadas.
 **Nada foi executado na staging.** A P1-02 continua aberta. Esta etapa não muda nenhuma rota de
 aluno: o caminho nativo por sujeito continua sem consumidor público.
 
@@ -76,11 +76,15 @@ A transação, em ordem:
 4. Toma o advisory do sujeito, faz `FOR UPDATE` no item e o CAS do head por `replaces`.
 5. Toma `courses SHARE`, na mesma ordem dos writers nativos. Confere de novo, por aula, o hash vivo,
    o curso e a proveniência.
-6. Insere os bindings e preenche só `account_id IS NULL` em `lesson_evidence` e
-   `studio_submissions`. Recalcula as contagens e o hash depois do efeito; ele precisa bater com o
-   capturado.
-7. Grava a decisão. Uma segunda leitura, num statement posterior, confere o hash de novo e faz o
-   upsert do head.
+6. Antes do INSERT de binding, um statement calcula o hash real e o hash esperado
+   após a única transformação permitida: preencher `account_id IS NULL` em
+   `lesson_evidence` e `studio_submissions`. O real precisa bater com a captura.
+   Depois do efeito, exige o hash esperado original, inclusive quando nada foi
+   preenchido. Mudança de posição/payload com a mesma contagem não vira baseline.
+7. Grava a decisão com `result_hash`. Uma segunda leitura, num statement posterior,
+   confere o hash esperado de novo e faz o upsert do head. Leitura/replay
+   reconstrói o comando e confere `request_hash`, selo versionado do resultado
+   completo e correspondência única assignments↔effects, com `beforeHash` ligado à captura.
 
 Janela vencida, CAS falho, fonte alterada ou divergência desfazem tudo: bindings, preenchimentos,
 perfil canônico e decisão. Nenhum HTTP roda sob trava. Nada é apagado, e nenhum dado de aluno é
@@ -150,7 +154,8 @@ itens já gravados sempre voltam.
 Pré-requisitos:
 - o SHA desta entrega implantado no Members, Gateway e Admin da staging, conferido no job de
   deploy, nunca presumido pelo Git;
-- a `0204` aplicada pelo preDeploy (conferir `drizzle.__drizzle_migrations` e as quatro tabelas);
+- a `0204` e a `0205` aplicadas pelo preDeploy (conferir hash/carimbo em
+  `drizzle.members_migrations`, as quatro tabelas e `result_hash`);
 - o Auth em `f1e2417e6` ou posterior.
 
 1. Entrar no Admin da staging com uma conta admin real, numa sessão regular sem suporte, e abrir
@@ -163,6 +168,9 @@ Pré-requisitos:
 5. **Crianças:** reabrir a captura pelo código e marcar só as crianças. No passo próprio, conferir
    as crianças e famílias bloqueadas, confirmar e registrar.
 6. Repetir com "Começar depois de" (a página preenche com o `upperBound`) até a captura vir vazia.
+   Se uma pessoa tiver mais1000aulas, reabrir a mesma captura e decidir os restos
+   com o novo `replaces` antes de avançar: o cursor depois da pessoa não a inclui
+   novamente. A cobertura global final detecta qualquer restante.
 7. Critério para a etapa 2: a cobertura chega a zero, ou restam só sujeitos `needs_review` e aulas
    bloqueadas, cada um com a justificativa registrada para regularização. Se a cobertura responder
    503 por escala, registrar e decidir com a direção a leitura operacional equivalente.
@@ -192,9 +200,31 @@ diferença entre a cobertura e as decisões.
 - Typecheck de Core, Members, Gateway e Admin sem erros; Biome limpo nos pacotes tocados.
 
 Pendentes:
-- os runs remotos deste SHA;
+- os runs remotos do SHA corrigido pela coordenação;
 - a execução na staging (coordenação);
 - a etapa 2 (corte conjunto dos consumidores e retirada dos writers antigos).
+
+## Revisão da coordenação —053
+
+Dois achados reproduzidos e corrigidos pela coordenação: integridade incompleta
+do recibo (quatro adulterações SQL) e escritor real de vídeo durante o INSERT
+do binding. RED10/5→GREEN16/111, incluindo origem já preenchida/fills0 e rollback
+do perfil canônico. Regressão conjunta com armazenamento nativo290/1331, serviço/
+rotas/proposta14/114 e Admin7/45 verdes. Revisão independente do delta sem achados.
+Mensagem do Admin sobre resposta perdida também corrigida: teste de51adultos,
+dois lotes, com o segundo gravado sem resposta; não afirma ausência de envio.
+
+0205_soft_jocasta foi gerada pelo db:generate: somente result_hash NOTNULL e CHECK,
+sem default/backfill. Preflight readonly da staging (Members9376) confirmou
+tabelas0204 ausentes e zero decisões. Se outro ambiente já tiver decisões sem
+selo qualificado, parar antes da0205: não gerar hashes retroativos sobre fatos
+não comprovados.0204 e prefixo do journal permanecem intactos.
+
+CI f421:16jobs+ci verdes, incluindo A8 f39503698/620eca45c (ancestrais conferidos).
+Deploy falhou502 na consulta do baseline antes de Railway; o cliente já tinha
+retentativa limitada. Novo código precisa seus gates; não publicar f421 com
+achados conhecidos nem contornar o baseline por deploy direto. P1-02 permanece
+aberta, etapa2/P1-10 paradas até cobertura qualificada.
 
 ## Revisão independente de `3075ad251` (02/12/2026)
 

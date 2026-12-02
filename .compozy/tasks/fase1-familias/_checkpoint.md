@@ -1,5 +1,13 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — entrega parcial P1-02/A1+A2 etapa1 revisada pela coordenação.**
+f421 integrado;16jobs+ci aprovados, deploy502 baseline antesRailway. Dois
+residuais053 reproduzidos/corrigidos;0205 oficial só result_hash/CHECK,0204
+preservada. SQL16/111, conjuntoSQL290/1331, Members14/114, Admin7/45 e Gateway2/48
+verdes; revisão independente limpa. Fonte nova precisa gates/deploy; nenhuma
+classificação remota. Sessão admin real disponível. P1-02 aberta; etapa2/P1-10
+aguardam cobertura qualificada. Ajustes são da coordenação.
+
 **02/12 —9376b8f14 publicado, conferência de banco e inventário registrados.**
 Sete SQL46889007250 verdes, três tipos46889007109 verdes/interfaces em execução;
 CI geral46889007134 executando, sem aceite presumido. Readonly confirma0203,

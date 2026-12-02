@@ -1,5 +1,29 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — root corrigiu053 na fonte; classificação continua suspensa até gates.**
+Comando reconstruído/request_hash e result_hash versionado completo, efeitos
+UUIDs/conjunto único ligados à captura. SQL pré-binding calcula hash real e
+esperado no mesmo snapshot; somente NULL→origem em duas fontes. Comparação
+pós-efeito não adota writer concorrente como baseline.0205_soft_jocasta gerada
+só colunaNOTNULL/CHECK, sem backfill/default;0204 e journal prefixo preservados.
+RED SQL10/5→16/111; regressão armazenamento+classificação290/1331, Members14/114,
+Admin7/45 e Gateway2/48 verdes. Revisão independente do delta limpa. Frase do
+Admin sobre ACK perdido corrigida com prova51adultos/dois lotes. Sessão regular
+superadmin disponível no navegador; nenhuma classificação remota executada.
+Gates do novo SHA, deploy verificado e cobertura continuam pendentes. Não reabrir
+etapa2/P1-10 nem devolver ajustes à implementadora. P1-02 não concluída.
+
+**02/12 — entrega formal A1+A2 etapa1 recebida; root corrige reviews053.**
+f4216447a integrado FF no checkout da coordenação.16 jobs+ci aprovados em
+46896331611; deploy502 no baseline antes de Railway, log conferido. SQLlocal10/91,
+Members14/114, Admin7/45 e Gateway2/48 verdes. Revisão achou dois residuais:
+recibo sem integridade completa e writer de vídeo concorrente aceito como
+baseline. Quatro adulterações+barreira/escritor real dão REDSQL10/5. Root é dona
+dos ajustes; não devolver implementação à frente. Members0205 reservada apenas
+para selo próprio result_hash, por gerador oficial;0204 imutável. Preflight
+readonly confirma Members9376, tabelas0204 ausentes/zero decisões. Etapa2/P1-10
+permanecem paradas até correção, gates, implantação e cobertura qualificada.
+
 **02/12 — conferência operacional somente leitura após9376b8f14.**
 Evidência: evidencias/2026-12-02-conferencia-comercial.json. SSH com RRreadonly,
 statement_timeout8s e lock_timeout2s, sem API Efí/mutação/PII. Members0203 confere

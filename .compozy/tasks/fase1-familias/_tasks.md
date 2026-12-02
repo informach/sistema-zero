@@ -1,5 +1,9 @@
 # Implementação da fase 1
 
+02/12: P1-02 A1+A2 etapa1 entregue f421; root revisou e corrigiu053.0205 oficial,
+SQL290/1331 e demais testes dirigidos verdes, revisão limpa. Gates/implantação/
+classificação ainda pendentes, P1-02 aberta e etapa2/P1-10 aguardando cobertura.
+
 02/12:9376 fonte publicada; sete SQL verdes, tipos interfaces/CIgeral pendentes.
 Banco staging confirma0203 e quatro templates ativos de bolsa, zero envios/
 concessões. Produção readonly: dois contratos sem origem recuperável pelo novo
