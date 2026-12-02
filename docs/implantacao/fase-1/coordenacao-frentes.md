@@ -1,5 +1,22 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — conferência visual e correção de indisponibilidade parental.**
+5547762a4 passou a etapa de navegador do percurso por guarda em320/390/768/1280.
+Artifact15568299058/hash67c16a578eeaf5672b44358e88e9c4587b937f96d3cfdc7635f9459fb8ea177c
+baixado; inspecionadas Família320/1280, Progresso320/768, Permissões390 e Início1280,
+mantendo fontes/CSS/identidade e sem transbordo. O workflow46806963926 falhou
+depois na fixture de criação, que ainda recusava o novo GET/api/parents/learners;
+fixture atualizada explicitamente, mantendo recusa de rotas inesperadas. Novo
+workflow obrigatório, sem confundir a etapa visual aprovada com suíte inteira.
+
+Revisão das fontes confirmou que o jogo parental ainda filtra por conta/grade
+legada; não reutilizar isso para B. Também achou queda de cobertura convertida
+em família sem jogo: unavailable parcial ou SID ausente agora produz null;
+semana/limite propagam DireitoIndisponivelError424. Ausência confirmada continua
+Set vazio, sem alterar a licença/decisão de uso. RED3falhas→GREEN37/133, incluindo
+dois HTTPreais424; revisão independente limpa. Não encerra P1-03/P1-02 ou qualifica
+o relatório do jogo para B. Nenhuma migration, ativaçãoV2 ou remoção remota.
+
 **02/12 — páginas parentais por guarda preparadas; aceite integrado pendente.**
 Início/Família/ficha/acompanhamento/menu usam diretório atual. B sem compra
 alcança o relatório local sem lista financeira, privado só principal+ação,

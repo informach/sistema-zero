@@ -54,6 +54,20 @@ function leitor(
 }
 
 describe('direito positivo ao jogo (P1-03)', () => {
+  test('cobertura indisponível de um perfil não vira ausência de licença nem lista parcial', async () => {
+    const source: LeitorDoDireito = {
+      ...leitor(async () => liberado(0)),
+      lerCobertura: async () => ({
+        profiles: [
+          { state: 'covered', profileId: PERFIL, sourceGrantIds: [PERFIL], validUntil: null },
+          { state: 'unavailable', profileId: OUTRO },
+        ],
+      }),
+    }
+    expect(
+      await new DireitoAoJogo({ leitor: source }).daFamilia(responsavel, [PERFIL, OUTRO]),
+    ).toBeNull()
+  })
   test('a sessão da criança vai ao Members com conta, perfil e sessão; liberado só com fonte', async () => {
     let agora = 1_000_000
     const chamadas: unknown[] = []
@@ -110,7 +124,7 @@ describe('direito positivo ao jogo (P1-03)', () => {
   test('cobertura do responsável por perfil e casas cobertas; falha não mostra nada', async () => {
     const direito = new DireitoAoJogo({ leitor: leitor(async () => liberado(0)) })
     expect([...((await direito.daFamilia(responsavel, [PERFIL, OUTRO])) ?? [])]).toEqual([PERFIL])
-    expect(await direito.daFamilia({ ...responsavel, sessaoId: null }, [PERFIL])).toEqual(new Set())
+    expect(await direito.daFamilia({ ...responsavel, sessaoId: null }, [PERFIL])).toBeNull()
     expect([...((await direito.casasCobertas([PERFIL, OUTRO])) ?? [])]).toEqual([PERFIL])
     const semMembers = new DireitoAoJogo({ leitor: null })
     expect(await semMembers.daFamilia(responsavel, [PERFIL])).toBeNull()

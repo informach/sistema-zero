@@ -21,7 +21,12 @@ Members prova a sessão de novo no Auth). Nunca por ausência de classificação
 - Cartão do tempo livre e semana da família: `POST /members/internal/arquipelago/cobertura`
   (responsável na própria sessão, `read_progress` atual por perfil no Auth). Visitas de amigos:
   `POST /members/internal/arquipelago/cobertura-das-casas` (só o fato de licença do anfitrião).
-  Cobertura indisponível = nenhuma criança vê / nenhuma casa aparece.
+  Semana/limite: cobertura indisponível (inclusive resultado individual unavailable ou sem SID)
+  responde424DIREITO_INDISPONIVEL, sem afirmar falta de licença ou publicar conjunto parcial.
+  Set vazio permanece ausência confirmada; visita de casas mantém sua regra de não mostrar na falha.
+  RED3casos e GREEN37/133 em quatro suítes, incluindo HTTP real424 de semana/limite. Revisão
+  independente limpa. Não qualifica namespace/proveniência do relatório para B: o BFF/perfisDaConta
+  e os limites por conta ainda precisam do corte próprio. Não fecha P1-03 ou P1-02.
 - Testadores do jogo na staging recebem a fonte pela concessão manual do Admin (Direitos de acesso).
 - Testes: `tests/unit/acesso.test.ts`, `tests/unit/direito-ao-jogo.test.ts`,
   `tests/unit/direito-familia-amigos.test.ts` e `tests/integration/direito.test.ts`.

@@ -138,5 +138,15 @@ as externas conservam sua autoridade própria:
 | Ferramentas | GuardianCoverageService, conservando not_authorized/not_covered/unavailable. Falha não vira owned=false. |
 | Jogos publicados | O HubGateway antigo só recebe UUID/data, sem namespace do sujeito; não assumir essa qualificação no novo retrato nem fazer HTTP dentro do snapshot SQL. |
 
+O relatório do Arquipélago também tem fronteira própria: BFF perfisProntos
+ainda lê a grade legada e ServicoDaFamilia usa perfisDaConta do login atual.
+Isso não qualifica histórico de P para B. A consulta de cobertura indisponível
+antes virava família sem jogo, tanto por null como por estado individual
+unavailable descartado. Agora a coleta falha integralmente e semana/limite
+respondem424DIREITO_INDISPONIVEL; Set vazio continua ausência confirmada. RED3,
+GREEN37/133 em quatro suítes, com dois HTTPreais424 e revisão final limpa.
+Não altera acesso, namespace, histórico ou licença; não é o corte do módulo
+parental do jogo nem conclusão da P1-03/P1-02.
+
 Os escritores/leitores de aprendizagem A1+A2 continuam exigindo corte conjunto.
 Este canal não ativa a coorte, não executa a remoção A→B nem altera o gate V2.
