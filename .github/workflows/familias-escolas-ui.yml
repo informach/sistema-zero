@@ -59,6 +59,8 @@ jobs:
         run: node packages/admin/tests/guardianship-policies-browser.mjs
       - name: Autorizações na identidade visual dos responsáveis
         run: node packages/community-kids/tests/parent-consent-browser.mjs
+      - name: Ajuda da criança, pedido guardado, relato protegido e recados do filho
+        run: node packages/community-kids/tests/help-routing-browser.mjs
       - name: Convites e gestão de responsáveis na identidade visual Kids
         run: node packages/community-kids/tests/guardian-management-browser.mjs
       - name: Criação familiar, recuperação de pedidos e escolha da família administrável
