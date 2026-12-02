@@ -121,7 +121,13 @@ export async function openLocalRoom(
   const control = (body: RoomRequestBody) =>
     request(body, ROOM_CONTROL_DEADLINE_MS).then(() => undefined)
 
-  await request({ method: 'open', config }, ROOM_SETUP_DEADLINE_MS)
+  try {
+    await request({ method: 'open', config }, ROOM_SETUP_DEADLINE_MS)
+  } catch (error) {
+    // Sala que não abriu não deixa Worker para trás.
+    close('A sala de teste não abriu.', false)
+    throw error
+  }
 
   return {
     get snapshot() {

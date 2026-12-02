@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import race2d from '../../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import race3d from '../../../../multiplayer-sim/tests/fixtures/3d-race.json'
 import cards from '../../../../multiplayer-sim/tests/fixtures/rules/cards.json'
+import voxel from '../../../../multiplayer-sim/tests/fixtures/voxel-coop.json'
 import { MultiplayerSimulatorPanel } from '../../../src/official-extensions/multiplayer/simulator/panel'
 import { openLocalRoom } from '../../../src/official-extensions/multiplayer/simulator/roomClient'
 import type { RoomSnapshot } from '../../../src/official-extensions/multiplayer/simulator/roomProtocol'
@@ -20,6 +21,7 @@ const SCENARIOS = {
   cooperation: { label: 'Cooperação 2D', rules: race2d },
   cards: { label: 'Cartas ocultas', rules: cards },
   race3d: { label: 'Corrida 3D', rules: race3d },
+  voxel: { label: 'Blocos 3D', rules: voxel },
 } as const
 type ScenarioId = keyof typeof SCENARIOS
 

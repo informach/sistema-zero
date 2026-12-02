@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import voxel from '../../../../../multiplayer-sim/tests/fixtures/voxel-coop.json'
 import { roomConfig, SCENARIOS } from './__tests__/scenarios'
-import { createLocalRoom } from './controller'
+import { createLocalRoom, FRAME_COMMAND_LIMIT } from './controller'
 import {
   type LocalRoomController,
   LocalRoomError,
@@ -336,6 +336,115 @@ describe('sala local: pausa, reset e descarte', () => {
     } finally {
       await room.dispose()
     }
+  }, 30_000)
+})
+
+describe('sala local: achados da revisão', () => {
+  test('muitas ações no mesmo tick não derrubam a sala: o frame leva no máximo 32', async () => {
+    const room = await opened(SCENARIOS.cooperation2d.rules, [1, 2])
+    try {
+      const id = 'a0000000-0000-4000-8000-0000000000aa'
+      for (let index = 0; index < 33; index++)
+        room.view(1).sendAction({ action: 'fire', operationId: id })
+      await room.step(5)
+      expect(room.status).toBe('running')
+      expect(room.journal().every((frame) => frame.commands.length <= FRAME_COMMAND_LIMIT)).toBe(
+        true,
+      )
+      expect(room.journal().flatMap((frame) => frame.commands)).toHaveLength(33)
+    } finally {
+      await room.dispose()
+    }
+    // Com duplicatas da rede: 16 ações por vaga em duas vagas.
+    const busy = await opened(SCENARIOS.cooperation2d.rules, [1, 2], slow(100, { duplicate: 0.5 }))
+    try {
+      for (let index = 0; index < 16; index++)
+        for (const slot of [1, 2]) busy.view(slot).sendAction({ action: 'fire' })
+      await busy.step(30)
+      await settle(busy)
+      expect(busy.status).toBe('running')
+      expect(busy.stats().network.duplicated).toBeGreaterThan(0)
+      expect(busy.journal().every((frame) => frame.commands.length <= FRAME_COMMAND_LIMIT)).toBe(
+        true,
+      )
+      expect(busy.stats().queues.pendingActions).toBe(0)
+    } finally {
+      await busy.dispose()
+    }
+  }, 60_000)
+
+  test('controle e ação fora das regras são recusados na hora e a sala continua', async () => {
+    const room = await opened(SCENARIOS.cooperation2d.rules, [1, 2])
+    try {
+      const view = room.view(1)
+      for (const values of [[5, 5], [1], [0.5, 0.5, 0.5]])
+        await expectCode(() => view.sendInput({ action: 'move', values }), 'INVALID_INPUT')
+      await expectCode(
+        () => view.sendInput({ action: 'acao-que-nao-existe', values: [] }),
+        'INVALID_INPUT',
+      )
+      // UUID maiúsculo (36 caracteres) passa no formato do protocolo, mas não no do kernel.
+      await expectCode(
+        () =>
+          view.sendAction({ action: 'fire', operationId: 'A0000000-0000-4000-8000-000000000001' }),
+        'INVALID_INPUT',
+      )
+      await expectCode(() => view.sendAction({ action: 'fire', values: [1] }), 'INVALID_INPUT')
+      view.sendInput({ action: 'move', values: [1, 0] })
+      await room.step(5)
+      expect(room.status).toBe('running')
+      expect(room.stats().liveKernelInstances).toBe(3)
+    } finally {
+      await room.dispose()
+    }
+  }, 30_000)
+
+  test('quem entra no meio da partida não faz o passo esperar a previsão compilar', async () => {
+    const room = await opened(voxel, [1, 3])
+    try {
+      await room.join(2)
+      await room.step()
+      expect(room.stats().players).toEqual([1, 2, 3])
+      // O passo terminou antes da previsão do novo jogador ficar pronta.
+      expect(room.view(2).current().connected).toBe(false)
+      for (let tick = 0; tick < 60 && !room.view(2).current().connected; tick++) {
+        await new Promise((resolve) => setTimeout(resolve, 20))
+        await room.step()
+      }
+      const view = room.view(2).current()
+      expect(view.connected).toBe(true)
+      expect(view.confirmed!.privateState.playerSlot).toBe(2)
+      await room.step(3)
+      expect(room.view(2).current().confirmed!.publicState.tick).toBe(room.stats().tick)
+      expect(room.status).toBe('running')
+    } finally {
+      await room.dispose()
+    }
+  }, 30_000)
+
+  test('recomeçar mantém a internet escolhida para cada jogador', async () => {
+    const room = await opened(SCENARIOS.cooperation2d.rules, [1, 2])
+    try {
+      room.injectNetwork(NETWORK_PRESETS['bad-wifi'], 2)
+      await room.reset()
+      await room.start()
+      expect(room.view(2).current().network).toEqual(NETWORK_PRESETS['bad-wifi'])
+      expect(room.view(1).current().network).toEqual(NETWORK_PRESETS.ideal)
+    } finally {
+      await room.dispose()
+    }
+  }, 30_000)
+
+  test('descartar durante o começo deixa a sala descartada, nunca parada por erro', async () => {
+    const room = await createLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules))
+    await room.join(1)
+    await room.join(2)
+    const starting = room.start().catch(() => undefined)
+    await room.dispose()
+    await starting
+    expect(room.status).toBe('disposed')
+    expect(room.stats().failure).toBeNull()
+    expect(room.stats().liveKernelInstances).toBe(0)
   }, 30_000)
 })
 

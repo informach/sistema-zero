@@ -97,7 +97,11 @@ export function movementValues(
   direction: { x: number; y: number },
 ): number[] {
   const values =
-    controls.dimension === '3d' ? [direction.x, -direction.y] : [direction.x, direction.y]
+    controls.dimension === '2d'
+      ? [direction.x, direction.y]
+      : controls.movement.axes === 3
+        ? [direction.x, 0, -direction.y]
+        : [direction.x, -direction.y]
   while (values.length < controls.movement.arity) values.push(0)
   return values.slice(0, controls.movement.arity)
 }

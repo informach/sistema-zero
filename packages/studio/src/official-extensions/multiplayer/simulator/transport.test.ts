@@ -138,16 +138,26 @@ describe('rede simulada da sala local', () => {
     expect(network.queuedInputs(2)).toBe(1)
   })
 
-  test(`a fila de estados de uma conexão não passa de ${limits.maxConnectionSendQueueBytes} bytes`, () => {
-    const network = createVirtualNetwork({ seed: 1, profile: profile({ latencyMs: 1000 }) })
+  test(`a fila de envio de uma conexão não passa de ${limits.maxConnectionSendQueueBytes} bytes`, () => {
     const big = snapshot(1, 60 * 1024)
+    // Só atraso: o que já saiu está a caminho, não na fila de envio. Nada estoura.
+    const slow = createVirtualNetwork({ seed: 1, profile: profile({ latencyMs: 1000 }) })
+    for (let index = 0; index < 100; index++) expect(slow.sendSnapshot(1, big)).toBe(true)
+    expect(slow.downlink(1).sendQueueBytes).toBe(0)
+    expect(slow.downlink(1).messages).toBe(100)
+    // Perda: o reenvio segura o pacote e os seguintes na fila, até estourar.
+    const lossy = createVirtualNetwork({ seed: 1, profile: profile({ latencyMs: 200, loss: 0.5 }) })
     let accepted = 0
-    while (network.sendSnapshot(1, big)) accepted++
-    const size = new TextEncoder().encode(JSON.stringify(big)).byteLength
-    expect(accepted).toBe(Math.floor(limits.maxConnectionSendQueueBytes / size))
+    while (lossy.sendSnapshot(1, big)) {
+      accepted++
+      expect(lossy.downlink(1).sendQueueBytes).toBeLessThanOrEqual(
+        limits.maxConnectionSendQueueBytes,
+      )
+      if (accepted > 1000) throw new Error('a fila de envio nunca estourou')
+    }
     // A conexão que estourou foi esvaziada: nada fica pela metade.
-    expect(network.downlink(1)).toEqual({ messages: 0, bytes: 0 })
-    expect(network.sendSnapshot(1, snapshot(2))).toBe(true)
+    expect(lossy.downlink(1)).toEqual({ messages: 0, bytes: 0, sendQueueBytes: 0 })
+    expect(lossy.sendSnapshot(1, snapshot(2))).toBe(true)
   })
 
   test('perfis fora dos limites são recusados; cada vaga pode ter o seu', () => {

@@ -19,8 +19,9 @@ import { LocalRoomError, type NetworkProfile, PLAYER_SLOTS } from './types'
  *   envio se mantém, e uma duplicata é um reenvio que chega logo depois do original.
  *
  * Filas com recusa explícita, nos limites de `MULTIPLAYER_LIMITS_V1`: controles por jogador em
- * trânsito (`maxQueuedInputsPerPlayer`) e bytes de estado esperando entrega por conexão
- * (`maxConnectionSendQueueBytes`). O teto de ações pendentes por sala fica no controlador, que
+ * trânsito (`maxQueuedInputsPerPlayer`) e bytes de estado na fila de envio de cada conexão
+ * (`maxConnectionSendQueueBytes`): o que um reenvio ou a ordem do canal ainda segura, não o que
+ * já está a caminho. O teto de ações pendentes por sala fica no controlador, que
  * sabe quando uma ação foi respondida.
  */
 
@@ -53,6 +54,11 @@ export interface NetworkCounters {
 
 interface Packet<T> {
   due: number
+  /**
+   * Quando o pacote sai da fila de envio para o fio. No canal confiável, um pacote segurado por
+   * reenvio ou pela ordem fica na fila; o que já saiu está a caminho e não conta na fila.
+   */
+  departAt: number
   order: number
   message: T
   bytes: number
@@ -115,7 +121,8 @@ export interface VirtualNetwork {
   clear(): void
   queuedInputs(slot: PlayerSlot): number
   queuedCommands(): number
-  downlink(slot: PlayerSlot): { messages: number; bytes: number }
+  /** Estados a caminho de um jogador; `sendQueueBytes` é só o que ainda espera para sair. */
+  downlink(slot: PlayerSlot): { messages: number; bytes: number; sendQueueBytes: number }
   readonly counters: Readonly<NetworkCounters>
 }
 
@@ -147,19 +154,20 @@ export function createVirtualNetwork(options: {
     bytes: number,
   ) {
     counters.sent++
-    let due = now + profile.latencyMs + jitter(profile)
+    const flight = profile.latencyMs + jitter(profile)
+    let due = now + flight
     while (roll(profile.loss)) {
       counters.lost++
       due += Math.max(MIN_RETRANSMIT_MS, 2 * profile.latencyMs)
     }
     due = Math.max(due, ordered.get(channel) ?? 0)
     ordered.set(channel, due)
-    queue.push({ due, order: order++, message, bytes })
+    queue.push({ due, departAt: due - flight, order: order++, message, bytes })
     if (roll(profile.duplicate)) {
       counters.duplicated++
       const again = due + 1
       ordered.set(channel, again)
-      queue.push({ due: again, order: order++, message, bytes })
+      queue.push({ due: again, departAt: again - flight, order: order++, message, bytes })
     }
   }
 
@@ -198,11 +206,18 @@ export function createVirtualNetwork(options: {
         counters.reordered++
         due += TICK_MS * (1 + Math.floor(next() * 3))
       }
-      up.push({ due, order: order++, message: { kind: 'input', slot, input }, bytes })
+      up.push({
+        due,
+        departAt: now,
+        order: order++,
+        message: { kind: 'input', slot, input },
+        bytes,
+      })
       if (roll(profile.duplicate)) {
         counters.duplicated++
         up.push({
           due: due + jitter(profile) + TICK_MS,
+          departAt: now,
           order: order++,
           message: { kind: 'input', slot, input },
           bytes,
@@ -217,7 +232,10 @@ export function createVirtualNetwork(options: {
       const queue = down.get(slot) ?? []
       down.set(slot, queue)
       const bytes = encoder.encode(JSON.stringify(snapshot)).byteLength
-      const waiting = queue.reduce((total, packet) => total + packet.bytes, 0)
+      // Conta só a fila de envio (o que ainda não saiu), não o que já está a caminho.
+      const waiting = queue
+        .filter((packet) => packet.departAt > now)
+        .reduce((total, packet) => total + packet.bytes, 0)
       if (waiting + bytes > limits.maxConnectionSendQueueBytes) {
         // Como a sala real: a conexão que não acompanha cai e volta com um estado novo.
         // Nada é descartado em silêncio: o jogador fica em "precisa sincronizar".
@@ -270,6 +288,9 @@ export function createVirtualNetwork(options: {
       return {
         messages: queue.length,
         bytes: queue.reduce((total, packet) => total + packet.bytes, 0),
+        sendQueueBytes: queue
+          .filter((packet) => packet.departAt > now)
+          .reduce((total, packet) => total + packet.bytes, 0),
       }
     },
   }

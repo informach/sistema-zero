@@ -45,8 +45,10 @@ describe('sala local no Worker', () => {
           JSON.stringify(snapshot),
         ),
       ).toBe(false)
-      const id = await client.sendAction(1, { action: 'deal' })
-      expect(id).toMatch(/^[0-9a-f-]{36}$/)
+      // 'deal' é disparada pela fase, não pelo jogador: a sala recusa e continua.
+      const refused = await client.sendAction(1, { action: 'deal' }).catch((reason) => reason)
+      expect((refused as LocalRoomError).code).toBe('INVALID_INPUT')
+      expect(client.snapshot!.stats.status).toBe('running')
       await client.step(2)
     } finally {
       await client.dispose()
@@ -81,6 +83,23 @@ describe('sala local no Worker', () => {
     expect(client.snapshot!.stats.failure).toBe('RUNTIME_BUDGET_EXCEEDED')
     expect(client.snapshot!.stats.liveKernelInstances).toBe(0)
   })
+})
+
+test('uma sala que não abre não deixa o Worker vivo', async () => {
+  let worker: ReturnType<typeof fakeWorker> | undefined
+  const error = await openLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules), {
+    createWorker: () => {
+      worker = fakeWorker((request) => ({
+        id: request.id,
+        ok: false,
+        error: { code: 'INVALID_INPUT', message: 'regras inválidas' },
+        snapshot: null,
+      }))
+      return worker as unknown as Worker
+    },
+  }).catch((reason) => reason)
+  expect(error).toBeInstanceOf(LocalRoomError)
+  expect(worker!.terminated).toBe(true)
 })
 
 describe('relógio da sala local', () => {

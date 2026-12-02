@@ -1,6 +1,7 @@
 import {
   type ConfirmedSnapshot,
   canonicalRulesBytes,
+  decodeActionValues,
   type KernelCommand,
   type KernelEffect,
   type KernelEvent,
@@ -39,6 +40,7 @@ import {
   type LocalRoomStats,
   type LocalRoomStatus,
   NETWORK_PRESETS,
+  type NetworkProfile,
   PLAYER_SLOTS,
   type PlayerView,
   type PlayerViewState,
@@ -71,6 +73,10 @@ export const REWIND_WINDOW_TICKS = Math.floor(
 )
 const INPUT_WINDOW_TICKS = limits.authoritativeHz * 2
 const PROCESS_GENERATION = 1
+/** Teto de comandos num frame do kernel (`KernelFrame.commands`, maxItems 32). */
+export const FRAME_COMMAND_LIMIT = 32
+/** O `operationId` que o kernel aceita (`native/src/session.rs`, `uuid`): hexadecimal minúsculo. */
+const KERNEL_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 const decoder = new TextDecoder()
 const readState = (bytes: Uint8Array): PublicState => JSON.parse(decoder.decode(bytes))
@@ -126,6 +132,8 @@ interface Seat {
   actions: Map<string, ActionRecord>
   listeners: Set<(state: PlayerViewState) => void>
   needsResync: boolean
+  /** A previsão está sendo criada fora do passo (compilar o kernel leva mais que um tick). */
+  connecting: boolean
 }
 
 export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoomController> {
@@ -157,6 +165,10 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
   let state: PublicState | null = null
   let cursor = 0
   let lastServerSeq = new Map<PlayerSlot, number>()
+  /** Ações que chegaram à autoridade além do teto de um frame: entram nos próximos, em ordem. */
+  let backlog: UplinkCommand[] = []
+  /** Perfis de rede escolhidos por vaga; sobrevivem ao recomeço da rodada. */
+  const profiles = new Map<PlayerSlot, NetworkProfile>()
   let lastTimeout: string | null = null
   /**
    * Época de cada vaga. O estado público só lista as vagas ocupadas, então a sala (o anfitrião
@@ -197,6 +209,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
   }
 
   function fail(error: unknown) {
+    if (status === 'disposed') return
     failure =
       error instanceof SimulationError || error instanceof PredictionError
         ? error.code
@@ -221,6 +234,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       actions: new Map(),
       listeners: new Set(),
       needsResync: false,
+      connecting: false,
     }
   }
 
@@ -289,6 +303,31 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     seat.clientTick = first.publicState.tick
   }
 
+  /**
+   * Cria a previsão de uma vaga fora do passo: compilar o kernel leva mais que o prazo de um tick,
+   * e quem entra no meio da partida não pode atrasar os outros. Até ficar pronta, a vaga não
+   * manda controle nem recebe estado; depois, recebe o próximo estado confirmado normalmente.
+   */
+  function connectLater(seat: Seat, first: ConfirmedSnapshot, gen: number) {
+    seat.connecting = true
+    connect(seat, first, gen)
+      .catch((error) => {
+        if (gen === generation && seats.get(seat.slot) === seat) fail(error)
+      })
+      .finally(() => {
+        seat.connecting = false
+        if (gen === generation && seats.get(seat.slot) === seat) notify(seat)
+      })
+  }
+
+  /** O controle ou a ação existe nas regras, é de entrada e tem os valores no formato delas. */
+  function validAction(action: string, values: readonly number[]): boolean {
+    const definition = rules.ok
+      ? rules.value.actions.find((item) => item.id === action && item.trigger === 'input')
+      : undefined
+    return definition !== undefined && decodeActionValues(definition.arguments, values).ok
+  }
+
   function epochOf(slot: PlayerSlot): number {
     return (
       state?.seatEpochs.find((item) => item.playerSlot === slot)?.epoch ?? epochs.get(slot) ?? 1
@@ -341,9 +380,16 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       if (input && prediction.nextInputTick === tick) prediction.queueInput(input)
       else if (prediction.nextInputTick <= tick) prediction.advanceTo(tick)
     } catch (error) {
-      if (!(error instanceof PredictionError) || error.code !== 'PREDICTION_RESYNC_REQUIRED')
-        throw error
-      // O histórico de 2 s encheu: o jogador espera o próximo estado confirmado.
+      if (error instanceof PredictionError && error.code === 'PREDICTION_RESYNC_REQUIRED') {
+        // O histórico de 2 s encheu: o jogador espera o próximo estado confirmado.
+        seat.needsResync = true
+        return
+      }
+      // A previsão é do jogador, não da sala: se ela quebrar, só esta vaga recomeça a prever a
+      // partir do próximo estado confirmado. A autoridade e os outros jogadores seguem.
+      console.error('[multiplayer-simulator] a previsão do jogador parou', error)
+      seat.prediction?.dispose()
+      seat.prediction = null
       seat.needsResync = true
     }
   }
@@ -372,6 +418,10 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
         inputs.set(input.playerSlot, input)
         continue
       }
+      backlog.push(message)
+    }
+    // Teto do frame: o que passar fica para os próximos ticks, na ordem de chegada.
+    for (const message of backlog.splice(0, FRAME_COMMAND_LIMIT)) {
       if (!players.has(message.slot) || message.seatEpoch !== epochOf(message.slot)) continue
       cursor++
       commands.push({
@@ -450,7 +500,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
   }
 
   /** Aplica o resultado dos eventos: quem saiu sai, quem entrou ganha visão; pendente espera. */
-  async function settleEvents(result: SimulationStepResult, gen: number) {
+  function settleEvents(result: SimulationStepResult, gen: number) {
     for (const outcome of result.eventOutcomes) {
       if (outcome.kind === 'player-left' && outcome.accepted) {
         epochs.set(outcome.playerSlot, outcome.seatEpoch + 1)
@@ -466,6 +516,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           seats.delete(seat.slot)
         }
         lastServerSeq.delete(outcome.playerSlot)
+        backlog = backlog.filter((message) => message.slot !== outcome.playerSlot)
       }
       if (outcome.kind === 'player-joined') {
         if (outcome.accepted) {
@@ -473,7 +524,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           roster.add(outcome.playerSlot)
           const seat = newSeat(outcome.playerSlot, outcome.seatEpoch)
           seats.set(seat.slot, seat)
-          await connect(seat, recipient(result, seat), gen)
+          connectLater(seat, recipient(result, seat), gen)
         } else if (outcome.code !== 'ADMISSION_PENDING') {
           // Recusa definitiva (não é a janela de admissão): o pedido sai da fila.
           pendingJoins.delete(outcome.playerSlot)
@@ -488,7 +539,12 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
   /** Entrega o que chegou a cada jogador: estado confirmado, efeitos e resultados. */
   function clientsReceive() {
     for (const seat of seats.values()) {
-      if (!seat.prediction) continue
+      if (!seat.prediction) {
+        // Previsão quebrada: recomeça a partir do estado confirmado mais novo que chegou.
+        const arrived = network.takeDownlink(seat.slot).at(-1)
+        if (arrived && !seat.connecting) connectLater(seat, arrived, generation)
+        continue
+      }
       for (const snapshot of network.takeDownlink(seat.slot)) {
         const before = seat.latest?.publicState.tick ?? -1
         seat.prediction.acceptConfirmed(snapshot)
@@ -521,10 +577,11 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     const result = sim!.stepFrame(frame)
     remember(frame)
     state = readState(result.publicState)
-    await settleEvents(result, gen)
+    settleEvents(result, gen)
     if (gen !== generation) return
     for (const seat of seats.values()) {
-      if (!seat.prediction || !result.privateStates.has(seat.slot)) continue
+      if (seat.connecting || !result.privateStates.has(seat.slot)) continue
+      if (!seat.prediction && !seat.needsResync) continue
       if (!network.sendSnapshot(seat.slot, recipient(result, seat))) seat.needsResync = true
     }
     clientsReceive()
@@ -564,8 +621,11 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
         if (status !== 'running' || !seat.prediction)
           throw new LocalRoomError('WRONG_STATUS', 'A partida ainda não começou para este jogador.')
         const values = [...(input.values ?? [])]
-        if (!parsePlayerInput({ seq: 1, tick: 1, action: input.action, values }).ok)
-          throw new LocalRoomError('INVALID_INPUT', 'Controle fora do formato do protocolo.')
+        if (
+          !parsePlayerInput({ seq: 1, tick: 1, action: input.action, values }).ok ||
+          !validAction(input.action, values)
+        )
+          throw new LocalRoomError('INVALID_INPUT', 'Controle fora do formato das regras.')
         if (network.queuedInputs(slot) >= limits.maxQueuedInputsPerPlayer)
           throw new LocalRoomError(
             'INPUT_QUEUE_FULL',
@@ -585,8 +645,12 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           entityId: request.entityId ?? null,
           values: [...(request.values ?? [])],
         }
-        if (!parseRuleCommand(command).ok)
-          throw new LocalRoomError('INVALID_INPUT', 'Ação fora do formato do protocolo.')
+        if (
+          !parseRuleCommand(command).ok ||
+          !KERNEL_UUID.test(command.operationId) ||
+          !validAction(command.action, command.values)
+        )
+          throw new LocalRoomError('INVALID_INPUT', 'Ação fora do formato das regras.')
         const known = seat.actions.get(command.operationId)
         if (!known && pendingActions() >= limits.maxPendingCommandsPerRoom)
           throw new LocalRoomError(
@@ -641,7 +705,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       failure,
       queues: {
         inputs: bySlot((slot) => network.queuedInputs(slot)),
-        commands: network.queuedCommands(),
+        commands: network.queuedCommands() + backlog.length,
         pendingActions: pendingActions(),
         downlinkMessages: bySlot((slot) => network.downlink(slot).messages),
         downlinkBytes: bySlot((slot) => network.downlink(slot).bytes),
@@ -656,6 +720,8 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     for (const seat of seats.values()) seat.listeners.clear()
     seats.clear()
     network = createVirtualNetwork({ seed: networkSeed, profile: baseProfile })
+    for (const [slot, profile] of profiles) network.setProfile(profile, slot)
+    backlog = []
     state = null
     cursor = 0
     lastServerSeq = new Map()
@@ -748,14 +814,18 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           status = 'running'
           notifyAll()
         } catch (error) {
-          fail(error)
+          if (gen === generation) fail(error)
+          else disposeInstances()
           throw error
         }
       })
     },
     injectNetwork(profile, slot) {
       alive()
-      network.setProfile(profile, slot === undefined ? undefined : slotOf(slot))
+      const target = slot === undefined ? undefined : slotOf(slot)
+      network.setProfile(profile, target)
+      for (const each of target === undefined ? PLAYER_SLOTS : [target])
+        profiles.set(each, network.profile(each))
     },
     step(ticks = 1) {
       alive()

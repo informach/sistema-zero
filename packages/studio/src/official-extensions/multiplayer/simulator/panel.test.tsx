@@ -5,7 +5,7 @@ import { MultiplayerSimulatorPanel } from './panel'
 import { simulatorCopy, simulatorCopyKeys } from './panelCopy'
 import type { LocalRoomClient } from './roomClient'
 import type { RoomSnapshot } from './roomProtocol'
-import { simulatorControls } from './rulesControls'
+import { movementValues, simulatorControls } from './rulesControls'
 import type { LocalRoomConfig, LocalRoomStats, PlayerSlot } from './types'
 
 afterEach(cleanup)
@@ -153,6 +153,17 @@ describe('painel de teste do Multiplayer', () => {
     expect(simulatorControls(SCENARIOS.turns2d.rules).choiceLabel('hand', 'card', 2)).toBe(
       'Carta 3',
     )
+    // Para cima na tela: y em 2D; em 3D é ir para a frente (z negativo), com 2 ou 3 eixos.
+    const up = { x: 0, y: 1 }
+    expect(
+      movementValues({ dimension: '2d', movement: { action: 'm', arity: 2, axes: 2 } }, up),
+    ).toEqual([0, 1])
+    expect(
+      movementValues({ dimension: '3d', movement: { action: 'm', arity: 3, axes: 2 } }, up),
+    ).toEqual([0, -1, 0])
+    expect(
+      movementValues({ dimension: '3d', movement: { action: 'm', arity: 3, axes: 3 } }, up),
+    ).toEqual([0, 0, -1])
   })
 
   test('textos nas duas línguas, com as mesmas chaves, sem travessão nem "IA"', () => {

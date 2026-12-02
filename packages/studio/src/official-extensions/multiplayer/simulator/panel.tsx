@@ -79,6 +79,10 @@ function SimulatorRoom({
   const [pressed, setPressed] = useState<ReadonlySet<Direction>>(new Set())
   const clock = useRef<RoomClock | null>(null)
   const held = useRef(new Set<Direction>())
+  /** Um toque de teclado no direcional: vale por um passo. */
+  const pulse = useRef(new Set<Direction>())
+  /** Quem está andando: ao soltar, a sala manda o controle parado (o kernel guarda a velocidade). */
+  const moving = useRef<PlayerSlot | null>(null)
   const focusedRef = useRef(focused)
   focusedRef.current = focused
   const onSnapshotRef = useRef(onSnapshot)
@@ -128,14 +132,26 @@ function SimulatorRoom({
       if (!client) return
       const slot = focusedRef.current
       const movement = controls.movement
-      if (movement && held.current.size && snapshot?.views[slot]) {
-        const x = (held.current.has('right') ? 1 : 0) - (held.current.has('left') ? 1 : 0)
-        const y = (held.current.has('up') ? 1 : 0) - (held.current.has('down') ? 1 : 0)
-        if (x || y)
-          await client.sendInput(slot, {
+      if (movement) {
+        const pressedNow = new Set([...held.current, ...pulse.current])
+        pulse.current.clear()
+        const x = (pressedNow.has('right') ? 1 : 0) - (pressedNow.has('left') ? 1 : 0)
+        const y = (pressedNow.has('up') ? 1 : 0) - (pressedNow.has('down') ? 1 : 0)
+        const send = (target: PlayerSlot, direction: { x: number; y: number }) =>
+          client.sendInput(target, {
             action: movement.action,
-            values: movementValues({ dimension: controls.dimension, movement }, { x, y }),
+            values: movementValues({ dimension: controls.dimension, movement }, direction),
           })
+        // Soltou a tecla (ou trocou de jogador): manda o controle parado uma vez.
+        const stopped = moving.current
+        if (stopped !== null && (stopped !== slot || !(x || y))) {
+          moving.current = null
+          if (snapshot?.views[stopped]) await send(stopped, { x: 0, y: 0 })
+        }
+        if ((x || y) && snapshot?.views[slot]) {
+          await send(slot, { x, y })
+          moving.current = slot
+        }
       }
       await client.step(ticks)
     },
@@ -214,15 +230,20 @@ function SimulatorRoom({
       event.preventDefault()
     }
   }
-  const onKeyUp = (event: React.KeyboardEvent) => {
-    const direction = KEY_DIRECTION[event.key]
-    if (direction) held.current.delete(direction)
-  }
   useEffect(() => {
-    // Tecla solta fora do painel (ou a janela perdeu o foco) não deixa o jogador andando sozinho.
+    // A tecla é solta onde o foco estiver (mesmo fora do painel), e a janela que perde o foco
+    // solta todas: o jogador nunca fica andando sozinho.
+    const keyUp = (event: KeyboardEvent) => {
+      const direction = KEY_DIRECTION[event.key]
+      if (direction) held.current.delete(direction)
+    }
     const release = () => held.current.clear()
+    window.addEventListener('keyup', keyUp)
     window.addEventListener('blur', release)
-    return () => window.removeEventListener('blur', release)
+    return () => {
+      window.removeEventListener('keyup', keyUp)
+      window.removeEventListener('blur', release)
+    }
   }, [])
 
   const roster = new Set(snapshot?.stats.players ?? [])
@@ -254,18 +275,9 @@ function SimulatorRoom({
     else held.current.delete(direction)
     setPressed(new Set(held.current))
   }
-  /** Enter ou Espaço num botão do direcional: um passo naquela direção. */
+  /** Enter ou Espaço num botão do direcional: um passo naquela direção, e depois para. */
   const tap = (direction: Direction) => {
-    const movement = controls.movement
-    if (!movement || !client) return
-    const x = direction === 'right' ? 1 : direction === 'left' ? -1 : 0
-    const y = direction === 'up' ? 1 : direction === 'down' ? -1 : 0
-    void act(() =>
-      client.sendInput(focusedRef.current, {
-        action: movement.action,
-        values: movementValues({ dimension: controls.dimension, movement }, { x, y }),
-      }),
-    )
+    pulse.current.add(direction)
   }
   const pad = (direction: Direction, label: string, symbol: string) => (
     <button
@@ -302,7 +314,6 @@ function SimulatorRoom({
       aria-labelledby="sz-mp-sim-title"
       data-sz-mp-simulator=""
       onKeyDown={onKeyDown}
-      onKeyUp={onKeyUp}
     >
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">

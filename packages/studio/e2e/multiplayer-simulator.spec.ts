@@ -189,6 +189,71 @@ test('painel real com o kernel real: entrar, começar, mover pelo teclado, pausa
   expect(await lastInput(page, 2)).toBeNull()
 })
 
+/** Velocidade horizontal confirmada do personagem de uma vaga (entidade dona da vaga com corpo). */
+const speed = async (page: Page, slot: number) => {
+  const view = (await proof(page)).snapshot?.views[slot]
+  const own = view?.confirmed?.publicState.entities.find(
+    (entity) =>
+      entity.ownerSlot === slot && Array.isArray((entity as { velocity?: number[] }).velocity),
+  ) as { velocity: number[] } | undefined
+  return own ? Math.abs(own.velocity[0]!) : null
+}
+
+test('soltar a tecla para o personagem, mesmo com o foco fora do painel', async ({ page }) => {
+  await open(page)
+  await start(page)
+  await page.locator('[data-sz-mp-focus="1"]').focus()
+  await page.keyboard.press('2')
+  await page.keyboard.down('ArrowRight')
+  await expect.poll(() => speed(page, 2), { timeout: 10_000 }).toBeGreaterThan(0)
+  // O foco sai do painel antes de soltar a tecla.
+  await page.getByRole('button', { name: 'Cartas ocultas' }).focus()
+  await page.keyboard.up('ArrowRight')
+  await expect.poll(() => speed(page, 2), { timeout: 10_000 }).toBe(0)
+  // Um toque de teclado no direcional anda um passo e para sozinho.
+  const before = (await lastInput(page, 2)) ?? 0
+  await page.locator('[data-sz-mp-pad="right"]').focus()
+  await page.keyboard.press('Enter')
+  await expect
+    .poll(async () => (await lastInput(page, 2)) ?? 0, { timeout: 10_000 })
+    .toBeGreaterThan(before)
+  await expect.poll(() => speed(page, 2), { timeout: 10_000 }).toBe(0)
+})
+
+test('entrar no meio da partida não para a sala', async ({ page }) => {
+  await open(page)
+  await start(page)
+  const tick = (await proof(page)).snapshot!.stats.tick
+  await page.getByRole('button', { name: 'Entrar: Jogador 3' }).click()
+  // O 2D desta sala só admite no lobby: o pedido espera, sem ocupar vaga e sem parar a sala.
+  await expect
+    .poll(async () => (await proof(page)).snapshot?.stats.tick ?? 0)
+    .toBeGreaterThan(tick + 30)
+  expect((await proof(page)).snapshot!.stats.status).toBe('running')
+  await expect(page.locator('[data-sz-mp-seat="3"]')).toContainText('Esperando para entrar')
+})
+
+test('entrar na janela de ponto seguro: o novo jogador ganha visão e a sala segue', async ({
+  page,
+}) => {
+  await open(page)
+  await page.getByRole('button', { name: 'Blocos 3D' }).click()
+  await expect.poll(async () => (await proof(page)).scenario).toBe('voxel')
+  await expect(page.locator('[data-sz-mp-status="lobby"]')).toBeVisible({ timeout: 30_000 })
+  await expect.poll(async () => (await proof(page)).snapshot?.stats.players ?? []).toEqual([1, 2])
+  await start(page)
+  // A fase cooperativa admite nos primeiros 30 ticks (1 s).
+  await page.getByRole('button', { name: 'Entrar: Jogador 3' }).click()
+  await expect.poll(async () => (await proof(page)).snapshot?.stats.players).toEqual([1, 2, 3])
+  await expect
+    .poll(async () => (await proof(page)).snapshot?.views[3]?.confirmed?.privateState.playerSlot, {
+      timeout: 15_000,
+    })
+    .toBe(3)
+  expect((await proof(page)).snapshot!.stats.status).toBe('running')
+  expect((await proof(page)).snapshot!.stats.liveKernelInstances).toBe(4)
+})
+
 test.describe('toque', () => {
   test.use({ hasTouch: true })
   test('tocar escolhe o jogador, o direcional move e o botão pede a ação', async ({ page }) => {
