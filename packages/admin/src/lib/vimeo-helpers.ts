@@ -31,13 +31,15 @@ export function canonicalVimeoDomains(domains: readonly string[]): string[] {
   ].sort()
 }
 
-/** Prioriza caption PT > qualquer PT > ativo > primeiro (régua da referência). */
+/** Prefere a faixa PT ativa para não reutilizar legendas de uma versão anterior do vídeo. */
 export function pickTranscriptTrack<T extends { language: string; type: string; active: boolean }>(
   tracks: T[],
 ): T | null {
   if (tracks.length === 0) return null
   const isPt = (lang: string) => lang.toLowerCase().startsWith('pt')
   return (
+    tracks.find((t) => t.active && t.type === 'captions' && isPt(t.language)) ??
+    tracks.find((t) => t.active && isPt(t.language)) ??
     tracks.find((t) => t.type === 'captions' && isPt(t.language)) ??
     tracks.find((t) => isPt(t.language)) ??
     tracks.find((t) => t.active) ??

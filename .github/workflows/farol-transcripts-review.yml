@@ -1,0 +1,35 @@
+name: Farol — regressão das transcrições
+on:
+  push:
+    branches: [fix/farol-transcricoes-20261202]
+permissions:
+  contents: read
+jobs:
+  transcripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Provar a regressão na seleção anterior
+        shell: bash
+        run: |
+          cp packages/admin/src/lib/vimeo-helpers.ts /tmp/vimeo-helpers-fixed.ts
+          git show 7db40b31e0564cbdf186f52cb4f47b52b9a4bc59:packages/admin/src/lib/vimeo-helpers.ts > packages/admin/src/lib/vimeo-helpers.ts
+          set +e
+          bun --no-env-file test packages/admin/tests/vimeo-helpers.test.ts --test-name-pattern 'usa a legenda PT ativa' > /tmp/regression.txt 2>&1
+          result=$?
+          set -e
+          cat /tmp/regression.txt
+          cp /tmp/vimeo-helpers-fixed.ts packages/admin/src/lib/vimeo-helpers.ts
+          test "$result" -ne 0
+          grep -q '1 fail' /tmp/regression.txt
+      - name: Conferir a seleção corrigida e as regras existentes
+        run: |
+          bun --no-env-file test packages/admin/tests/vimeo-helpers.test.ts
+          bunx --no-install biome check packages/admin/src/lib/vimeo-helpers.ts packages/admin/tests/vimeo-helpers.test.ts
