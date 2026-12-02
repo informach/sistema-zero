@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { cleanup, render, waitFor } from '@testing-library/react'
+import { act, cleanup, render, waitFor } from '@testing-library/react'
 
 /**
  * "Bolsas da família" (P1-09): a rota do BFF só serve a sessão própria do responsável e remonta a
@@ -25,7 +25,7 @@ const item = {
   renewable: true,
 }
 const parent = { status: 'active', kids: { kind: 'parent' } }
-const context = (id = FAMILY) => ({ params: Promise.resolve({ id }) })
+const context = (id: string = FAMILY) => ({ params: Promise.resolve({ id }) })
 
 function route(user: unknown, reply: { status: number; body: unknown }) {
   const calls: string[] = []
@@ -108,8 +108,7 @@ describe('P1-09: bolsas da família na área dos pais', () => {
       expect(text.includes('A equipe pode renovar antes do fim.')).toBe(true)
       cleanup()
       bolsas = { items: [] }
-      const empty = render(<FamilyScholarships names={new Map()} />)
-      await new Promise((resolve) => setTimeout(resolve, 20))
+      const empty = await act(async () => render(<FamilyScholarships names={new Map()} />))
       expect(empty.container.textContent).toBe('')
     } finally {
       globalThis.fetch = original

@@ -43,7 +43,7 @@ const TOKEN = 'p109-token-interno'
  */
 describe.skipIf(!accessRightsDatabaseUrl)('P1-09: probe das bolsas próprias', () => {
   let database: { connection: DbConnection; close(): Promise<void> }
-  let server: Elysia
+  let server: Pick<Elysia, 'handle'>
   const now = new Date('2027-01-10T15:00:00.000Z')
   const roles = new Map<string, 'staff' | 'admin'>()
   const sessions = new Map<string, string>()

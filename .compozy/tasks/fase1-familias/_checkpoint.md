@@ -1,5 +1,16 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — P1-05 publicada em três blocos; remediação de CI P1-09 pronta.**
+Crédito17ae7af32, paginação9b6883f26 e filas5cf8b062a publicados na staging.
+SQL46846390426 aprovou sete serviços; financeiro/identidade tipos46846390339
+aprovados. Geral/rollout pendentes. Remediação root de quatro testes P1-09:
+RowList/tupla, handle Elysia, params específicos e ID negativo; sem casts novos
+ou runtime. MembersSQL/probe13/210, Kids3/22 e Admin4/15,20 testes; revisão limpa.
+Act substitui20ms e elimina aviso React no fixture. Novo SHA precisa tipos.
+Controle P1-09 in_progress/publicado, não aceito; full review/visual/integração
+real ainda necessários. P1-02 intacta, aguardar entrega da sessão externa.
+P1-05 ainda precisa045004, pagamento sem aviso e ciclo sem entrega incremental.
+
 **02/12 — filas independentes P1-05 preparadas para publicação.**
 runCycle só entrega, runFinancialCycle retoma até5 créditos; timer separado por
 fila. claimCreditDue marca recência antes de RPC sob SKIP LOCKED, sem DDL ou

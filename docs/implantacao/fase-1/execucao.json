@@ -1629,7 +1629,8 @@
           "sql": { "passed": 48, "failed": 0, "assertions": 369 },
           "contractAndLegacy": { "passed": 152, "failed": 0, "assertions": 646 },
           "independentReview": "no_new_blockers_readonly_no_execution",
-          "remoteQualification": "pending_new_commit_types_sql_and_rollout",
+          "publishedCommit": "5cf8b062a34a39f674a63c74c6ed900b3c271d1f",
+          "remoteQualification": "all_seven_SQL_services_passed_run46846390426; financial_identity_types_passed_run46846390339; learning_P1-09_test_types_failed_and_interfaces_running; full_CI_and_rollout_pending",
           "scope": "Two independent timer lanes, bounded5 credit attempts, SQL SKIP LOCKED selection and recency before RPC; parallel3+3 proof. Recency never financial proof; same Payments idempotency, unknown protection and review exclusion. No DDL, charge dispatch, family adapter change, sale activation or P1-05 completion."
         }
       ],
@@ -1673,14 +1674,46 @@
       "dependencies": ["P1-02", "P1-03", "P1-04"],
       "requirements": ["R28", "R35", "R45", "R57", "R77"],
       "acceptance": ["T01", "T02", "T17"],
-      "status": "pending",
-      "evidence": [],
-      "limitations": [],
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "external_implementation_publication_observed",
+          "commits": [
+            "064d17026",
+            "c8ce62b4d",
+            "cf7381c7e",
+            "e152464aa",
+            "141e71cde",
+            "586f40043",
+            "8ab3d7eb0"
+          ],
+          "scope": "Observed Core, Members0203/service, Gateway, Admin, Kids and probe publications. Source delivery is distinct from coordinator full review, browser and integrated acceptance; no grant, email, sale or production operation presumed."
+        },
+        {
+          "kind": "coordinator_ci_type_remediation",
+          "sourceRun": 46844545776,
+          "files": [
+            "members/tests/db/scholarships.test.ts",
+            "members/tests/proposta/p1-09.test.ts",
+            "community-kids/tests/family-scholarships.test.tsx",
+            "admin/tests/scholarships-bff.test.ts"
+          ],
+          "membersSql": { "passed": 13, "failed": 0, "assertions": 210 },
+          "kids": { "passed": 3, "failed": 0, "assertions": 22 },
+          "admin": { "passed": 4, "failed": 0, "assertions": 15 },
+          "independentReview": "no_findings_readonly_no_execution",
+          "remoteQualification": "pending_corrected_commit_types",
+          "scope": "Test types corrected without new casts/suppressions, SQL assertions preserved, typed route keys and negative IDs preserved. Replaced arbitrary20ms wait with act in existing Kids fixture; no React warning in directed run. No product runtime/schema/API or P1-02 change. SQL Auth/staff producers remain labelled doubles here; full P1-09 acceptance not claimed."
+        }
+      ],
+      "limitations": [
+        "Coordinator full commercial/technical review, browser proof and integrated P1-02/P1-03/P1-04 acceptance remain pending."
+      ],
       "assignment": {
         "assignedOn": "2026-12-02",
         "assignee": "frente externa que implementou P1-05",
         "handoff": "docs/implantacao/fase-1/repasse-implementacao-p1-09.md",
-        "implementationState": "assigned_not_yet_started_or_delivered",
+        "implementationState": "published_pending_coordinator_full_review",
         "acceptanceState": "pending_real_P1-02_P1-03_P1-04_integration",
         "correctionsOwner": "coordenação"
       }

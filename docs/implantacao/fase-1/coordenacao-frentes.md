@@ -1,5 +1,28 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — P1-09: tipos de teste corrigidos e verificados localmente.**
+Os quatro testes assumidos abaixo foram ajustados sem casts novos ou suppressions;
+SQL Members/probe13/210, Kids3/22 e Admin4/15,20 testes sem falhas/skips. A espera
+arbitrária20ms do fixture Kids foi trocada por act; sem aviso React no novo run.
+Revisão independente readonly sem achados. Não mudou runtime/schema/API das bolsas
+ou P1-02. Controle P1-09 agora registra implementação publicada, ainda in_progress
+com full review/aceite integrado pendentes, em vez de não iniciada. Tipos do SHA
+corrigido ainda requerem GitHub; não afirmar correção da compilação por teste Bun.
+
+P1-05 filas5cf8b062a publicada: SQL46846390426 aprovou os SETE serviços. Tipos
+financeiro/identidade46846390339 aprovados; aprendizagem ainda falhou nos mesmos
+testes P1-09, interfaces em andamento. CI completo/rollout ainda pendentes.
+Sem inferir implantação a partir de push ou aprovação SQL.
+
+**02/12 — coordenação assume correções de tipos nos testes P1-09.**
+CI46844545776 apontou quatro arquivos de teste: Members scholarships.test.ts e
+proposta/p1-09.test.ts, Kids family-scholarships.test.tsx e Admin
+scholarships-bff.test.ts. A coordenação assume somente esses ajustes de tipos,
+sem runtime/schema/rotas das bolsas: RowList não é tupla/array simples de
+matcher; handle do servidor composto não deve ser anotado como Elysia vazio;
+helpers de params preservam chaves específicas e aceitam entradas negativas.
+Não é full review nem aceite P1-09. P1-02 continua aguardando entrega externa.
+
 **02/12 — filas P1-05 independentes prontas localmente, sem DDL.**
 runCycle só entrega; runFinancialCycle retoma até5 créditos. O timer30s inicia
 as duas filas com flags independentes, entrega primeiro; falha/espera no

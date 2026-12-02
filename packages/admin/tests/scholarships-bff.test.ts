@@ -46,7 +46,7 @@ const award = {
   createdAt: at,
   updatedAt: at,
 }
-const params = (value: Record<string, string>) => ({ params: Promise.resolve(value) })
+const params = <T extends Record<string, string>>(value: T) => ({ params: Promise.resolve(value) })
 const post = (url: string, body: unknown) =>
   new Request(url, { method: 'POST', body: JSON.stringify(body) })
 

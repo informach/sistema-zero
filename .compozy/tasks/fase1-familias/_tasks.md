@@ -1,5 +1,11 @@
 # Implementação da fase 1
 
+02/12, integração: três correções P1-05 publicadas17ae/9b68/5cf8; sete SQL
+aprovados no último bloco, CI geral/rollout pendentes. Quatro testes P1-09
+ajustados pela coordenação (20testes/247asserções), tipos corrigidos ainda por
+confirmar no GitHub. P1-09 passa a in_progress/publicado, sem full review/aceite.
+P1-02 segue externa; nenhuma implementação dela retomada pela coordenação.
+
 P1-05,02/12: filas de entrega/retomada financeira separadas, lote de crédito5,
 recência SQL antes do RPC para avançar além dos mesmos casos com falha. SQL48/369
 e contratos152/646, revisão sem novos achados. Publicação/tipos/SQL/rollout do

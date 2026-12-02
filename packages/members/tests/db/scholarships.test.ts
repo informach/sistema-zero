@@ -558,7 +558,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
       select table_name as name from information_schema.columns
       where table_schema = 'members' and table_name like 'scholarship_%'
         and column_name in ('payment_id', 'subscription_id', 'invoice_id', 'referral_code')`
-    expect(tables).toEqual([])
+    expect(tables.length).toBe(0)
   }, 60_000)
 
   test('justificativa restrita não sai nas visões da equipe, financeira, familiar nem nos logs', async () => {
@@ -679,11 +679,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
     expect(view.items).toEqual([
       expect.objectContaining({ awardId: award.id, state: 'ended', renewable: false }),
     ])
-    const [{ total }] = (await database.connection.sql<{ total: number }[]>`
-      select count(*)::int as total from members.scholarship_notifications where award_id = ${award.id} and state = 'sent'`) as [
-      { total: number },
-    ]
-    expect(total).toBe(3)
+    const [notificationCount] = await database.connection.sql<{ total: number }[]>`
+      select count(*)::int as total from members.scholarship_notifications where award_id = ${award.id} and state = 'sent'`
+    expect(notificationCount?.total).toBe(3)
     now = new Date('2027-01-10T15:00:00.000Z')
   }, 60_000)
 })
