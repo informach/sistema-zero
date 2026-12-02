@@ -391,17 +391,135 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
-  return app
-    .use(
-      deps.studyAccess
-        ? studyAccessRoutes({
-            service: deps.studyAccess,
-            tokenIssuer: deps.tokenIssuer,
-            trustProxy: deps.env.TRUST_PROXY,
-            trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
-          })
-        : new Elysia(),
+  if (deps.studyAccess)
+    app.use(
+      studyAccessRoutes({
+        service: deps.studyAccess,
+        tokenIssuer: deps.tokenIssuer,
+        trustProxy: deps.env.TRUST_PROXY,
+        trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+      }),
     )
+  if (deps.institutionLinks)
+    app.use(
+      institutionLinksRoutes({
+        service: deps.institutionLinks,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.adultRemovalPurpose)
+    app.use(
+      adultRemovalPurposeRoutes({
+        service: deps.adultRemovalPurpose,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.adultRemovalCases)
+    app.use(
+      adultRemovalCaseRoutes({
+        service: deps.adultRemovalCases,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.adultRemovalPreflight)
+    app.use(
+      adultRemovalPreflightRoutes({
+        service: deps.adultRemovalPreflight,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.conversationDeliveryLifecycle)
+    app.use(
+      conversationDeliveryLifecycleRoutes({
+        service: deps.conversationDeliveryLifecycle,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.staffRecipientDirectory)
+    app.use(
+      staffRecipientDirectoryRoutes({
+        service: deps.staffRecipientDirectory,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.historyIdentityInspection)
+    app.use(
+      historyIdentityInspectionRoutes({
+        service: deps.historyIdentityInspection,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.staffAccessRightsAuthority)
+    app.use(
+      staffAccessRightsAuthorityRoutes({
+        service: deps.staffAccessRightsAuthority,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.learnerCertificateIdentity)
+    app.use(
+      learnerCertificateIdentityRoutes({
+        service: deps.learnerCertificateIdentity,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.ownParentSession)
+    app.use(
+      ownParentSessionRoutes({
+        service: deps.ownParentSession,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.ownRegularSession)
+    app.use(
+      ownRegularSessionRoutes({
+        service: deps.ownRegularSession,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.staffLearningPreview)
+    app.use(
+      staffLearningPreviewRoutes({
+        service: deps.staffLearningPreview,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.staffConversationAuthority)
+    app.use(
+      staffConversationAuthorityRoutes({
+        service: deps.staffConversationAuthority,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.learnerStorage)
+    app.use(
+      learnerStorageRoutes({
+        service: deps.learnerStorage,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.consentPolicies)
+    app.use(
+      consentPoliciesRoutes({
+        service: deps.consentPolicies,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.consents)
+    app.use(
+      consentStateRoutes({
+        service: deps.consents,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.readGuardianAuthorization)
+    app.use(
+      guardianAuthorizationRoutes({
+        service: deps.readGuardianAuthorization,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  return app
     .use(healthRoutes(deps.readiness))
     .use(deps.staffOperations ? staffRoutes(deps.staffOperations) : new Elysia())
     .use(
@@ -444,14 +562,6 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(
-      deps.institutionLinks
-        ? institutionLinksRoutes({
-            service: deps.institutionLinks,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
       impersonationRoutes({
         trustProxy: deps.env.TRUST_PROXY,
         trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
@@ -461,139 +571,11 @@ export function createServer(deps: HttpDeps) {
     )
     .use(profilesRoutes(deps.profiles))
     .use(
-      deps.adultRemovalPurpose
-        ? adultRemovalPurposeRoutes({
-            service: deps.adultRemovalPurpose,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.adultRemovalCases
-        ? adultRemovalCaseRoutes({
-            service: deps.adultRemovalCases,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.adultRemovalPreflight
-        ? adultRemovalPreflightRoutes({
-            service: deps.adultRemovalPreflight,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.conversationDeliveryLifecycle
-        ? conversationDeliveryLifecycleRoutes({
-            service: deps.conversationDeliveryLifecycle,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.staffRecipientDirectory
-        ? staffRecipientDirectoryRoutes({
-            service: deps.staffRecipientDirectory,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.historyIdentityInspection
-        ? historyIdentityInspectionRoutes({
-            service: deps.historyIdentityInspection,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.staffAccessRightsAuthority
-        ? staffAccessRightsAuthorityRoutes({
-            service: deps.staffAccessRightsAuthority,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.learnerCertificateIdentity
-        ? learnerCertificateIdentityRoutes({
-            service: deps.learnerCertificateIdentity,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.ownParentSession
-        ? ownParentSessionRoutes({
-            service: deps.ownParentSession,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.ownRegularSession
-        ? ownRegularSessionRoutes({
-            service: deps.ownRegularSession,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.staffLearningPreview
-        ? staffLearningPreviewRoutes({
-            service: deps.staffLearningPreview,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.staffConversationAuthority
-        ? staffConversationAuthorityRoutes({
-            service: deps.staffConversationAuthority,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.learnerStorage
-        ? learnerStorageRoutes({
-            service: deps.learnerStorage,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
       learnerProfileDetailsRoutes({
         service: deps.learnerProfileDetails,
         tokenIssuer: deps.tokenIssuer,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
-    )
-    .use(
-      deps.consentPolicies
-        ? consentPoliciesRoutes({
-            service: deps.consentPolicies,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.consents
-        ? consentStateRoutes({
-            service: deps.consents,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
-    )
-    .use(
-      deps.readGuardianAuthorization
-        ? guardianAuthorizationRoutes({
-            service: deps.readGuardianAuthorization,
-            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
-          })
-        : new Elysia(),
     )
     .use(
       accessIdentityRoutes({

@@ -45,6 +45,9 @@ import { ReadAdultRemovalPreflightService } from '../../src/application/internal
 import { ReadAdultRemovalPurposeService } from '../../src/application/internal/read-adult-removal-purpose.service'
 import { ReadAdultRemovalRecoveryService } from '../../src/application/internal/read-adult-removal-recovery.service'
 import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
+import { ReadLearnerCertificateIdentityService } from '../../src/application/internal/read-learner-certificate-identity.service'
+import { ReadOwnParentSessionService } from '../../src/application/internal/read-own-parent-session.service'
+import { ReadOwnRegularSessionService } from '../../src/application/internal/read-own-regular-session.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
@@ -159,6 +162,9 @@ function buildApp(
     parentProfileDetails?: HttpDeps['parentProfileDetails']
     parentLearnerDirectory?: HttpDeps['parentLearnerDirectory']
     adultRemovalFinalizations?: { read(id: string): Promise<null> }
+    ownRegularSession?: HttpDeps['ownRegularSession']
+    ownParentSession?: HttpDeps['ownParentSession']
+    learnerCertificateIdentity?: HttpDeps['learnerCertificateIdentity']
     adultRemovalRecovery?: HttpDeps['adultRemovalRecovery']
   } = {},
 ) {
@@ -349,6 +355,9 @@ function buildApp(
   }
   const app = createServer({
     staffRecipientDirectory: opts.staffRecipientDirectory,
+    ownRegularSession: opts.ownRegularSession,
+    ownParentSession: opts.ownParentSession,
+    learnerCertificateIdentity: opts.learnerCertificateIdentity,
     conversationDeliveryLifecycle: opts.conversationDeliveryLifecycle,
     adultRemovalPreflight: opts.adultRemovalPreflight,
     adultRemovalPurpose: opts.adultRemovalPurpose,
@@ -4672,4 +4681,61 @@ test('política de responsabilidade está registrada e recusa origem não admini
         )
       ).status,
     ).toBe(403)
+})
+
+test('as três fontes próprias são compostas sem espalhar o guard privado para health ou login', async () => {
+  let calls = 0
+  const { app } = buildApp({
+    ownRegularSession: new ReadOwnRegularSessionService({
+      async read(request) {
+        calls++
+        return { state: 'denied', request }
+      },
+    }),
+    ownParentSession: new ReadOwnParentSessionService({
+      async read(request) {
+        calls++
+        return { state: 'denied', request }
+      },
+    }),
+    learnerCertificateIdentity: new ReadLearnerCertificateIdentityService({
+      async read(request) {
+        calls++
+        return { state: 'denied', request }
+      },
+    }),
+  })
+  const actor = { userId: randomUUID(), sessionId: randomUUID() },
+    cases = [
+      { path: 'own-regular-session', body: { purpose: 'own_regular_session', actor } },
+      { path: 'own-parent-session', body: { purpose: 'own_parent_session', actor } },
+      {
+        path: 'learner-certificate-identity',
+        body: {
+          purpose: 'learner_certificate_identity',
+          actor: { ...actor, profileId: randomUUID() },
+        },
+      },
+    ]
+  for (const item of cases) {
+    const path = `/auth/internal/${item.path}`
+    expect((await app.handle(post(path, item.body))).status).toBe(401)
+    expect(
+      (
+        await app.handle(
+          post(path, item.body, {
+            'x-internal-token': INTERNAL_TOKEN,
+            'x-auth-user-id': actor.userId,
+          }),
+        )
+      ).status,
+    ).toBe(401)
+    const response = await app.handle(post(path, item.body, { 'x-internal-token': INTERNAL_TOKEN }))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toEqual({ state: 'denied', request: item.body })
+  }
+  expect(calls).toBe(3)
+  expect((await app.handle(new Request('http://localhost/health'))).status).toBe(200)
+  expect((await app.handle(post('/auth/login', {}))).status).toBe(400)
 })

@@ -545,6 +545,8 @@ const extra: Record<string, Record<string, string[]>> = {
       'INSTITUTIONS_URL',
       // P1-05: par exclusivo Gateway/Members criado só no staging, sem deploy.
       'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+      // P1-10: mesmo par Admin/Gateway criado na staging; recebe no próximo deploy com gates.
+      'ADMIN_HMAC_SECRET',
     ],
     fiscal: [],
     marketing: [],
@@ -566,7 +568,7 @@ const extra: Record<string, Record<string, string[]>> = {
       'MEMBERS_COMMERCE_DELIVERY_TOKEN',
     ],
     'helpdesk-app': [],
-    admin: ['COURSE_PUBLICATION_SOURCE_TOKEN'],
+    admin: ['COURSE_PUBLICATION_SOURCE_TOKEN', 'ADMIN_HMAC_SECRET'],
     'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     'palco-gravacao': [],
     institutions: [],

@@ -1,3 +1,23 @@
+## Coordenação — fontes Auth e configuração da biblioteca, 02/12/2026
+
+Integrei P1-14 até c27dadc2a e publiquei c1a98a342, incluindo as fontes próprias
+regular/parental e de certificado infantil (b4a207380). SQL conjunto 24/157;
+P1-02/03/05/09 continuam em andamento, sem aceite final. O CI revelou TS2590 pela
+cadeia de plugins opcionais; registro independente por plugin e HTTP146/645
+qualificados nesta unidade. Os quatro erros anteriores de tipos e o caso adicional
+de tupla no teste do Arquipélago foram corrigidos; conferir CI do próximo SHA.
+
+ADMIN_HMAC_SECRET criado com mesmo valor em Admin/Gateway somente na staging,
+sem deploy. CORS testes-privado atualizado/relido com checksum preservando regras
+existentes após corrigir o merge que retirava a origem do Admin. Nenhuma cobrança,
+bolsa, mensagem ou arquivo real criado. Runtime aguarda deploy com gates e aceite.
+
+Reservas Members: 0208 Help publicada; 0209 rating nativo gerada/qualificada pela
+frente E6; 0210 reservada para índices de certificado por namespace, geração oficial
+sem DML. A purga v3 só poderá gerar a próxima depois de integrar essas duas.
+A coordenação assume captura de origem/autoridade em HelpRequestService; frente de
+conversas fecha writer+status+rota+evento na mesma TX e adapta o aceite SQL.
+
 # Coordenação das frentes — fase 1
 
 **02/12 — integração da unidade comercial e coordenação de novas migrations.**

@@ -28,3 +28,13 @@ durante a leitura. Bases GUID descartáveis removidas. Revisão independente das
 fontes de sessão não encontrou bloqueadores. Isso não conclui a P1-02: consumidores,
 corte dos escritores, aceite integrado e conferência da staging permanecem abertos.
 Não houve operação em produção, cobrança, bolsa ou mensagem real.
+
+
+Após integrar as três fontes, o CI encontrou o limite TS2590 na composição do
+servidor: a cadeia de plugins opcionais multiplicava uniões de rotas. A composição
+passou a registrar cada plugin opcional independentemente, como já faziam as
+rotas de autoridade familiar. Nenhuma asserção ou supressão de tipos foi adicionada.
+A suíte HTTP completa passou 146 testes/645 verificações, incluindo as três fontes
+montadas juntas e a ausência de propagação do guard privado para health/login.
+A bateria SQL conjunta das fontes e regressões passou 24 testes/157 verificações.
+O novo SHA ainda precisa confirmar o typecheck no GitHub.

@@ -79,3 +79,19 @@ A projeção infantil usa uma lista própria de campos. Exclui solução, guias 
 A revisão independente encontrou três problemas estruturais: solução privada de outra variante podia aparecer no baseline, a escolha interna do ponto de partida ainda era mutável e os guias eram exigidos para audiências inexistentes. Os três casos foram reproduzidos com testes falhando e corrigidos. Contratos e projeção têm 18 testes e 77 asserções aprovados. A distinção artefato/ação também foi conferida na revisão.
 
 Depois do B1–B4, as provas são: Core 30 testes (`activity-library.test.ts` 18, `activity-library-authoring.test.ts` 12); Members `tests/proposta/p1-10.test.ts` 9 em PostgreSQL real (os cinco cenários do plano mais material sem licença, material sem confirmação, `SELF_REVIEW` e prévia vencida, publicação sem aprovação, replay do `requestId`, biblioteca sem atividade, entrega comercial e retirada), `tests/db/activity-library-delivery-lock.test.ts` 2 e `tests/activity-library-routes.test.ts` 5; Gateway 2; funil 3; Admin BFF 8, tela 5 e o teste de navegador `tests/activity-library-browser.mjs` em cinco larguras. Nenhuma atividade real foi publicada; a P1-10 permanece `in_progress` até a revisão da coordenação, o aceite da P1-03 e os aceites humanos.
+
+## Configuração conferida pela coordenação em 02/12/2026
+
+O par `ADMIN_HMAC_SECRET` foi criado com o mesmo valor no Admin e no Gateway da
+staging, sem disparar deploy. O segredo não está neste repositório. O inventário
+`.railway/variables.ts` preserva o par somente na staging; os processos recebem a
+configuração no próximo deploy aprovado pelos gates. Produção não foi alterada.
+
+O CORS do bucket `testes-privado` foi atualizado e relido com sucesso para liberar
+`x-amz-checksum-sha256` na regra `admin-direct-upload`. A prévia revelou que o script
+anterior retiraria uma origem de download já usada pelo Admin; o merge foi corrigido
+antes de aplicar. Agora preserva origens, métodos, cabeçalhos e regras existentes;
+a confirmação compara a configuração inteira, tolerando a ordem da API S3.
+O teste de regressão falhou com o merge antigo e passou com a correção; oito testes
+CORS privados/públicos passaram. A atualização não enviou arquivos nem substitui o
+aceite do fluxo de materiais no navegador e a revisão integrada da P1-10.
