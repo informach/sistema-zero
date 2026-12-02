@@ -24,7 +24,6 @@ JARDIM_OUT=./out /tmp/blender-venv/bin/python build_all.py               # os qu
 JARDIM_OUT=./out /tmp/blender-venv/bin/python build_all.py -- regador-azul
 cd ../../..
 bun docs/design/jardim-secreto/gerar-artes.ts --remover-antigos          # otimiza, publica, modelos.json
-bun docs/aulas-interativas-tecnico/qa/gerar-jardim-quiz-artes.ts         # o regador, o personagem e a pedra do quiz
 bun docs/aulas-interativas-tecnico/qa/gerar-jardim-secreto.ts            # aulas e projetos portáteis
 ```
 
