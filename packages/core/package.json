@@ -35,6 +35,7 @@
     "./errors": "./src/errors/index.ts",
     "./result": "./src/result/index.ts",
     "./http": "./src/http/index.ts",
+    "./http/await-with-signal": "./src/http/await-with-signal.ts",
     "./studio": "./src/studio/index.ts",
     "./staff": "./src/staff/index.ts",
     "./studio/*": "./src/studio/*.ts",
