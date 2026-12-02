@@ -59,9 +59,15 @@ duplicata concorrente, corrida real com edição de nascimento e B sem compra.
 Core3/22, domínio18/48; transportes parentais34/254; UI parental40/155, incluindo
 editor e páginas reais com transporte controlado. Gateway3/170. Revisão independente
 encontrou404 desconhecido convertido em recusa; corrigido e coberto em GET/POST.
-Navegador320/390/768/1280 está preparado no ensaio existente do cadastro, incluindo
-declaração explícita e releitura. Sua execução/inspeção e tipos do novo SHA ainda
-são obrigatórios. Teste controlado não qualifica Next/Auth implantados.
+Navegador320/390/768/1280 passou no run46813740596/job143230101482 do012d8a408,
+incluindo declaração explícita e releitura. Artifact15572811861 teve SHA256
+7641bb7a00c92233cbf7e69dcfd97bb566821b24c58359552c6bbd3b131854a1 conferido;
+inspecionadas capturas320/1280 e recibo320. O título do novo cartão foi então
+alinhado ao sz-display dos demais cartões; o editor orienta a reconferência
+atual após salvar e deixou de anunciar comunidade adulta fora desta proposta.
+Esses ajustes visuais/textuais exigem nova execução. A tipagem de dois fixtures
+Core apontada no CI foi corrigida pelos tipos reais, sem casts. Novos tipos
+e teste controlado não substituem o percurso Next/Auth implantado.
 
 O bloco ainda depende de qualificação remota e do aceite integrado. Não aprova
 política operacional nem ativa recursos sociais. Corte A1+A2, critérios046002/003,

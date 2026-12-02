@@ -1,5 +1,42 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — interface012 aprovada; journal Members exige reconciliação histórica.**
+SQL46813740659: sete suítes aprovadas. ImagemAuth46813740625 aprovada.
+Interfaces46813740596/job143230101482 aprovada; artifact15572811861/hash
+7641bb7a00c92233cbf7e69dcfd97bb566821b24c58359552c6bbd3b131854a1 conferido,
+capturas cadastro320/1280 e declaração registrada320 inspecionadas. Ajustado
+depois título do cartão à tipografia existente e copy do editor à reconferência
+atual; removida oferta adulta fora da proposta. Regressão33/138. FixturesCore
+tipados3/22. Novo SHA precisa qualificação; não encerrar A7/A8/P1-02.
+
+Preflight oficial readJournal/classifyJournal executado com metadados SSH em
+RRREADONLY05:05–05:07UTC: Auth/Hub sem skips; Members tem0059_wouldSkip e dois
+hashes desconhecidos. Evidência:
+[staging-journal-preflight-20261202.json](evidencias/staging-journal-preflight-20261202.json).
+Revisão Git identificou exatamente0059 original em452e1a86f (SQL/carimbo
+corrigidos historicamente por73b02d57e) e0091_sai_o_apoio_das_secoes em5572ba3fc,
+depois retirada emcfd6fd600. Não são CRLF. A0091 antiga só remove support_block_ids
+e NÃO substitui a0091 atual, que também cria zappy_student_notebook. Conferir
+efeitos atuais e ensaiar linhagem antes de aceitar reconciliação. Não editar
+journal/SQL aplicado nem reexecutar0059 destrutiva. Gate0177 de produção separado.
+
+**02/12 — roteiro remoto reconferido às05:01–05:04UTC; não liberado.**
+SSH com snapshot RRREADONLY confirmou Auth/Members/Hub ainda emd560c24; Gateway
+SUCCESS tambémd560c24. Auth0048/0049, Members0202 e Hub0030 não estão no journal
+nem têm as tabelas esperadas. Evidência sanitizada em
+[staging-remocao-readiness-20261202.json](evidencias/staging-remocao-readiness-20261202.json).
+Variáveis verificadas por leitura privada: chaves presentes, tokens cruzados
+correspondem e ADULT_REMOVAL_V2_ENABLED=false. Nenhum valor secreto exposto.
+Não executar A→B/limpeza antes de deploy e critérios046002/003/A1+A2.
+
+012d8a408 publicado após integrar sem conflito os nove commits externos até
+269302610 (delta líquido documental, runtime preservado). CI de imagemAuth
+46813740625 aprovado; SQL46813740659 em andamento, Auth e cinco outras suítes
+aprovadas na consulta. Tipos46813740652 acharam duas inferências largas nos
+fixtures Core, agora anotados pelos contratos reais, sem casts. Core3/22/Biome
+aprovados; próxima publicação exige novos tipos. Interfaces46813740596 e CI
+global46813740734 ainda não qualificam a entrega. Nenhum aceite de fase presumido.
+
 **02/12 — A7: regularização etária parental preparada, sem aceite de implantação.**
 Percurso Core/Auth/DI/GET+POST/Gateway/BFF/Kids na ficha privada: principal+ação,
 SID atual e login recente; declaração educativa insuficiente, sem admissão,

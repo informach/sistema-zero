@@ -15,12 +15,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { GuideBalloon } from '@/components/kids/parent-guide'
 import { POLITICA_PRIVACIDADE_URL } from '@/lib/links'
-import {
-  ADULT_COMMUNITY_INSTAGRAM,
-  ADULT_COMMUNITY_INSTAGRAM_URL,
-  isProfileAgeRestricted,
-  profileAgeMessage,
-} from '@/lib/profile-age'
+import { isProfileAgeRestricted, profileAgeMessage } from '@/lib/profile-age'
 import type { ProfileView } from '@/lib/types'
 
 const JSON_HEADERS = { 'content-type': 'application/json' }
@@ -289,23 +284,15 @@ export function ProfileForm({
             />
             {canonical && birthDateChanged ? (
               <p role="status" className="mt-1 font-semibold text-xs">
-                Mudar a data pede uma nova conferência da idade pela equipe antes de liberar novos
-                acessos. O perfil e o que a criança já fez continuam.
+                Mudar a data pede uma nova conferência da idade antes de liberar novos acessos.
+                Depois de salvar, confira a situação em Nascimento e declaração do responsável. O
+                perfil e o que a criança já fez continuam.
               </p>
             ) : null}
             <p className="mt-1 text-muted-foreground text-xs">
               A data mostra a idade da criança para a equipe e faz a plataforma avisar você quando
               ela completar 18 anos. Ela nunca aparece para outras crianças, e só os responsáveis
-              editam. Para conhecer a comunidade de adultos, fale com a gente no Instagram{' '}
-              <a
-                href={ADULT_COMMUNITY_INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-primary underline underline-offset-2"
-              >
-                {ADULT_COMMUNITY_INSTAGRAM}
-              </a>
-              .
+              editam.
             </p>
           </Field>
 

@@ -158,7 +158,7 @@ function ForProfile({ profileId }: { profileId: string }) {
       aria-labelledby={headingId}
       className="kids-carta mx-auto mb-6 flex w-full max-w-xl flex-col gap-4 p-6"
     >
-      <h2 id={headingId} className="font-bold font-display text-lg">
+      <h2 id={headingId} className="sz-display font-extrabold text-lg">
         Nascimento e declaração do responsável
       </h2>
       <p className="text-muted-foreground text-sm">

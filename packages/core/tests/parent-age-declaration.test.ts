@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  type DeclareExistingProfileAgeCommand,
   DeclareExistingProfileAgeCommandSchema,
   ParentAgeDeclarationReceiptSchema,
+  type ParentAgeRegularizationView,
   ParentAgeRegularizationViewSchema,
 } from '../src/assurance/parent-age-declaration'
 
@@ -13,7 +15,7 @@ const terms = {
   bodySha256: 'a'.repeat(64),
   rationale: 'Declaração do nascimento para participação educativa restrita.',
 }
-const command = {
+const command: DeclareExistingProfileAgeCommand = {
   requestId: '44444444-4444-4444-8444-444444444444',
   expectedProfileAgeVersion: 3,
   expectedGuardianVersion: 4,
@@ -25,7 +27,7 @@ const command = {
     confirmation: 'i_declare_birth_date_for_this_child',
   },
 }
-const view = {
+const view: ParentAgeRegularizationView = {
   profileId,
   label: 'Lua',
   birthDate: '2016-04-10',

@@ -1,5 +1,15 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — estado remoto conferido05:01UTC.**
+Auth/Members/Hub por SSH readonly e Gateway por deploySUCCESS seguemd560c24.
+Auth0048/0049, Members0202, Hub0030 ausentes por hash/timestamp/tabela; prova
+sanitizada em docs/implantacao/fase-1/evidencias/staging-remocao-readiness-20261202.json.
+Chaves/tokenrefs de staging conferidas privadamente e V2false. Sem A→B/limpeza.
+012d8a408 contém fluxo etário e correções, após incorporar269302610 sem conflito.
+ImagemAuth aprovada; SQL/tipos/interfaces globais em qualificação. TiposCore
+apontaram dois fixtures com literais inferidos como string; corrigidos pelos
+tipos reais e Core3/22 verde. Novo SHA precisa tipos próprios, sem cast/supressão.
+
 **02/12 — A7: regularização etária ligada no percurso, qualificação remota pendente.**
 Novo guia regularizacao-etaria-parental.md: Core/Auth/Gateway/BFF/ficha Kids,
 principal+ação/SID/login recente, declaração insuficiente e recibo histórico,
