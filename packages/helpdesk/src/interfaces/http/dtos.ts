@@ -4,6 +4,7 @@ import {
   TICKET_CATEGORIES,
   TICKET_PORTALS,
   TICKET_PRIORITIES,
+  TICKET_PURPOSES,
   TICKET_STATUSES,
   TRIAGE_FILTERS,
 } from '@sistemazero/helpdesk-contracts'
@@ -27,6 +28,8 @@ const TICKET_PRIORITY = t.Union(TICKET_PRIORITIES.map((value) => t.Literal(value
 
 // Área do aluno que abriu o chamado (espelha o `audience` do member-shell).
 const TICKET_PORTAL = t.Union(TICKET_PORTALS.map((value) => t.Literal(value)))
+// P1-14: canal próprio escolhido no portal; o servidor classifica a finalidade.
+const TICKET_PURPOSE = t.Union(TICKET_PURPOSES.map((value) => t.Literal(value)))
 const TICKET_SLA_FILTER = t.Union([
   t.Literal('attention'),
   t.Literal('at_risk'),
@@ -50,7 +53,17 @@ export const TicketsQuery = t.Object({
   q: t.Optional(t.String({ minLength: 1, maxLength: 200 })),
   limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100 })),
   cursor: t.Optional(t.String({ minLength: 1, maxLength: 1024 })),
+  protection: t.Optional(t.Literal('protected')),
 })
+
+/** P1-14: afastar uma pessoa da equipe de um caso protegido (citada ou em conflito). */
+export const TicketExclusionBody = t.Object(
+  {
+    accountId: UUID,
+    reason: t.Union([t.Literal('accused'), t.Literal('conflict')]),
+  },
+  { additionalProperties: false },
+)
 
 export const TicketPatchBody = t.Object({
   status: t.Optional(TICKET_STATUS),
@@ -94,7 +107,23 @@ export const CustomerTicketCreateBody = t.Object({
   category: t.Optional(TICKET_CATEGORY),
   // Injetado pelo BFF a partir da config compilada do app (o cliente não escolhe).
   portal: t.Optional(TICKET_PORTAL),
+  purpose: t.Optional(TICKET_PURPOSE),
 })
+
+/**
+ * P1-14: relato protegido da criança. Estrito: nada de acusado, responsável ou destinatário no
+ * corpo; a equipe protegida faz a triagem.
+ */
+export const LearnerReportBody = t.Object(
+  {
+    idempotencyKey: UUID,
+    body: t.String({ minLength: 1, maxLength: 4_000 }),
+    about: t.Optional(
+      t.Union([t.Literal('adult'), t.Literal('child'), t.Literal('content'), t.Literal('other')]),
+    ),
+  },
+  { additionalProperties: false },
+)
 
 export const CustomerTicketMessageBody = t.Object({
   idempotencyKey: UUID,

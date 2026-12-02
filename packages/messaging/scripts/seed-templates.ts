@@ -2289,6 +2289,33 @@ export const seeds = [
       footerNote: 'Você recebeu este e-mail porque abriu um chamado na Ajuda do Sistema Zero.',
     }),
   },
+  // P1-14 (02/12/2026): aviso do caso protegido (privacidade e denúncia). Sem assunto e sem trecho:
+  // quem lê a caixa de e-mail pode não ser quem abriu o relato. Só o link autenticado da Ajuda.
+  // Enviado pelo helpdesk (consumer HMAC `helpdesk`) pela mesma outbox do `helpdesk-reply`.
+  {
+    key: 'helpdesk-reply-protegido',
+    channel: 'email' as const,
+    name: 'Resposta no atendimento protegido (e-mail, só o link)',
+    subject: 'Há uma resposta no seu atendimento',
+    variables: ['saudacao', 'link'],
+    body: emailLayout({
+      preheader: 'A equipe do Sistema Zero respondeu ao seu atendimento.',
+      title: '{{saudacao}} Há uma resposta para você',
+      content: [
+        p('A equipe do <strong>Sistema Zero</strong> respondeu ao seu atendimento.'),
+        p(
+          'Para proteger a sua conversa, a resposta fica só na área de Ajuda, com o seu login. Ela não aparece neste e-mail.',
+        ),
+        ctaButton('Ver a resposta', '{{link}}'),
+        divider,
+        small(
+          'Este e-mail é só um aviso. Para continuar a conversa, use a Ajuda pelo botão acima: respostas a este e-mail podem virar um chamado separado.',
+        ),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque abriu um atendimento na Ajuda do Sistema Zero.',
+    }),
+  },
   // Convite para a equipe de uma instituição (Famílias e Escolas, lote 11, 28/11/2026). Enviado
   // pelo serviço `institutions` (consumer HMAC `institutions`) ao convidar e ao reenviar.
   // CONTRATO de variáveis (docs/familias-e-escolas/contratos/lote-11-api.md): `instituicao`

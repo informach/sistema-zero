@@ -167,6 +167,27 @@ export class WallClosedError extends DomainError {
   }
 }
 
+/**
+ * P1-14: o responsável recusou a publicação de criações da criança nos espaços do Sistema Zero.
+ * A entrega privada à equipe continua disponível. → 403.
+ */
+export class SocialPublicationRefusedError extends DomainError {
+  readonly code = 'SOCIAL_PUBLICATION_REFUSED'
+  constructor(
+    message = 'Seu responsável escolheu não publicar criações no Mural. Você pode enviar o projeto só para a equipe ver.',
+  ) {
+    super(message)
+  }
+}
+
+/** P1-14: não deu para conferir a escolha do responsável agora; nada é publicado. → 503. */
+export class PublicationConsentUnavailableError extends DomainError {
+  readonly code = 'PUBLICATION_CONSENT_UNAVAILABLE'
+  constructor(message = 'Não deu para publicar agora. Tente de novo em instantes.') {
+    super(message)
+  }
+}
+
 /** Escola sem o ano no vínculo da criança (regra adotada 60). → 403. */
 export class WallGradeMissingError extends DomainError {
   readonly code = 'WALL_GRADE_MISSING'

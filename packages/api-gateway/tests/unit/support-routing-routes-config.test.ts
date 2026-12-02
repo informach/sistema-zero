@@ -66,3 +66,24 @@ test('equipe: rota do recado no curinga dos recados e resumo da fila só para a 
     expect(kidsMayAccess(parent(), path, 'GET', ID)).toBe(false)
   }
 })
+
+test('atendimento: relato protegido só da criança; afastar do caso só a administração', () => {
+  const report = registry.resolve('POST', '/helpdesk/learner/protected-reports', 'v1')?.route
+  expect(report?.id).toBe('helpdesk-learner-protected-report')
+  expect(report?.service).toBe('helpdesk')
+  expect(report?.maxBodyBytes).toBeGreaterThan(0)
+  expect(kidsMayAccess(student(), '/helpdesk/learner/protected-reports', 'POST', ID)).toBe(true)
+  // A criança continua sem o portal adulto e sem a fila da equipe.
+  for (const [method, path] of [
+    ['GET', '/helpdesk/learner/protected-reports'],
+    ['POST', '/helpdesk/portal/tickets'],
+    ['GET', '/helpdesk/portal/tickets'],
+    ['GET', '/helpdesk/tickets'],
+  ] as const)
+    expect(kidsMayAccess(student(), path, method, ID)).toBe(false)
+  const exclusion = registry.resolve('POST', `/helpdesk/tickets/${ID}/exclusions`, 'v1')?.route
+  expect(exclusion?.id).toBe('helpdesk-ticket-exclusions')
+  expect(exclusion?.authorize?.roles).toEqual(['superadmin', 'admin'])
+  expect(exclusion?.audit).toBeDefined()
+  expect(kidsMayAccess(parent(), `/helpdesk/tickets/${ID}/exclusions`, 'POST', ID)).toBe(false)
+})

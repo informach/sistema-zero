@@ -8,6 +8,9 @@ import {
   KNOWLEDGE_AUDIENCES,
   KNOWLEDGE_INDEX_STATES,
   KNOWLEDGE_PRODUCTS,
+  TICKET_PROTECTIONS,
+  TICKET_PURPOSES,
+  TICKET_REQUESTER_KINDS,
   TRIAGE_KINDS,
 } from '@sistemazero/helpdesk-contracts'
 import { sql } from 'drizzle-orm'
@@ -15,10 +18,12 @@ import {
   type AnyPgColumn,
   bigserial,
   boolean,
+  check,
   index,
   integer,
   jsonb,
   pgSchema,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -59,6 +64,12 @@ export const ticketCategoryEnum = helpdesk.enum('ticket_category', [
   'outro',
 ])
 export const ticketPriorityEnum = helpdesk.enum('ticket_priority', ['baixa', 'normal', 'alta'])
+// P1-14: finalidade (canais próprios), proteção e quem abriu. Ver `helpdesk-contracts`.
+export const ticketPurposeEnum = helpdesk.enum('ticket_purpose', [...TICKET_PURPOSES])
+export const ticketProtectionEnum = helpdesk.enum('ticket_protection', [...TICKET_PROTECTIONS])
+export const ticketRequesterKindEnum = helpdesk.enum('ticket_requester_kind', [
+  ...TICKET_REQUESTER_KINDS,
+])
 export const aiStatusEnum = helpdesk.enum('ai_status', [
   'idle',
   'pending',
@@ -174,8 +185,17 @@ export const tickets = helpdesk.table(
     // Categoria escolhida por humano NUNCA é sobrescrita pela IA.
     categoryManual: boolean('category_manual').notNull().default(false),
     priority: ticketPriorityEnum('priority'),
+    // P1-14: canal próprio. Privacidade e denúncia são protegidos (CHECK abaixo).
+    purpose: ticketPurposeEnum('purpose').notNull().default('support'),
+    protection: ticketProtectionEnum('protection').notNull().default('standard'),
+    /** Sujeito do atendimento formal: a conta (padrão) ou o perfil no relato da criança. */
+    subjectKind: text('subject_kind').notNull().default('account'),
+    subjectId: uuid('subject_id'),
+    requesterKind: ticketRequesterKindEnum('requester_kind').notNull().default('adult_account'),
+    /** Só no relato protegido da criança: o perfil que relatou (nunca a conta responsável). */
+    requesterProfileId: uuid('requester_profile_id'),
     requesterName: text('requester_name'),
-    requesterEmail: text('requester_email').notNull(),
+    requesterEmail: text('requester_email'),
     requesterAccountId: uuid('requester_account_id'),
     assignedTo: uuid('assigned_to'),
     assignedToName: text('assigned_to_name'),
@@ -232,6 +252,50 @@ export const tickets = helpdesk.table(
     index('tickets_ai_claim_idx')
       .on(t.aiStatus, t.aiNextAttemptAt)
       .where(sql`${t.aiStatus} in ('pending', 'processing')`),
+    index('tickets_protection_idx')
+      .on(t.protection, t.lastMessageAt)
+      .where(sql`${t.protection} = 'protected'`),
+    check(
+      'tickets_protection_check',
+      sql`(${t.purpose} in ('privacy', 'safety')) = (${t.protection} = 'protected')`,
+    ),
+    check(
+      'tickets_subject_check',
+      sql`${t.subjectKind} in ('account', 'family', 'profile', 'order', 'security_case') and (${t.subjectKind} = 'account' or ${t.subjectId} is not null)`,
+    ),
+    // A criança só abre relato protegido, sem e-mail e sem conta dona (não aparece no portal
+    // do responsável); o adulto sempre tem e-mail.
+    check(
+      'tickets_requester_check',
+      sql`(${t.requesterKind} = 'adult_account' and ${t.requesterEmail} is not null and ${t.requesterProfileId} is null) or (${t.requesterKind} = 'learner_profile' and ${t.requesterEmail} is null and ${t.requesterAccountId} is null and ${t.requesterProfileId} is not null and ${t.protection} = 'protected' and ${t.source} = 'portal' and ${t.subjectKind} = 'profile' and ${t.subjectId} = ${t.requesterProfileId})`,
+    ),
+    // Caso protegido nunca entra na IA nem na resposta automática.
+    check(
+      'tickets_protected_ai_check',
+      sql`${t.protection} = 'standard' or (${t.aiStatus} in ('idle', 'skipped') and ${t.aiSummary} is null and ${t.aiDraft} is null and ${t.aiClassification} is null and ${t.handlingMode} = 'human')`,
+    ),
+  ],
+)
+
+/**
+ * P1-14: pessoa da equipe afastada de um caso protegido (citada ou com conflito de interesse).
+ * O afastado não vê o caso na fila, no detalhe, nas notas nem nas contagens por caso.
+ */
+export const ticketAccessExclusions = helpdesk.table(
+  'ticket_access_exclusions',
+  {
+    ticketId: uuid('ticket_id')
+      .notNull()
+      .references(() => tickets.id, { onDelete: 'cascade' }),
+    accountId: uuid('account_id').notNull(),
+    reason: text('reason').notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.ticketId, t.accountId] }),
+    check('ticket_access_exclusions_reason_check', sql`${t.reason} in ('accused', 'conflict')`),
+    index('ticket_access_exclusions_account_idx').on(t.accountId),
   ],
 )
 

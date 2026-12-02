@@ -20,6 +20,7 @@ import { GetShowcaseDeliveryService } from '../src/application/showcase/get-show
 import { ShowcaseService } from '../src/application/showcase/showcase.service'
 import { ThreadService } from '../src/application/threads/thread.service'
 import type { AttachmentLimits } from '../src/domain/attachment/attachment'
+import type { PublicationConsentSource } from '../src/domain/ports/publication-consent.port'
 import type { StudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
 import { noopStudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
 import { MicroCache } from '../src/infrastructure/cache/micro-cache'
@@ -68,6 +69,8 @@ export function buildApp(
     studioArtifacts?: StudioArtifactGateway
     /** Contas já cercadas por exclusão (simula a barreira durável do Postgres). */
     deletedAccountIds?: string[]
+    /** P1-14: escolha do responsável sobre publicar (dublê do Auth `consent-state`). */
+    publicationConsent?: PublicationConsentSource
   } = {},
 ) {
   const repo = new InMemoryCommunityAdminRepository()
@@ -120,6 +123,7 @@ export function buildApp(
     new ShowcaseService(repo, threadRepo, members, clock, () => randomUUID(), access, {
       channelSlug: opts.showcaseWallChannelSlug ?? 'parede',
       adultWalls: new Set(['mural-dos-criadores-adulto']),
+      consent: opts.publicationConsent,
     })
   const moderationService = new ModerationService(
     threadRepo,

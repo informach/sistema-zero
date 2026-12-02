@@ -888,23 +888,53 @@ function LessonSectionsContent({
     }
     setSending(true)
     try {
-      const result = await apiSend<{ threadId: string }>(
-        `/api/members/lessons/${encodeURIComponent(lesson.id)}/section-help`,
-        'POST',
-        {
-          sectionId: section.id,
-          body: help.trim(),
-          requestId: helpRequest.current.id,
-          ...(helpSpoken ? { spoken: true } : {}),
-        },
-        { 'x-sz-viewer': player?.viewerId ?? '' },
-      )
+      let threadId: string | null
+      let pending = false
+      if (player?.helpRouting) {
+        // P1-14: o servidor decide quem responde a partir da aula e da parte conferidas.
+        const result = await apiSend<
+          | { state: 'delivered'; conversationId: string }
+          | { state: 'route_pending' }
+          | { state: 'canceled' }
+        >(
+          '/api/members/help-requests',
+          'POST',
+          {
+            operationId: helpRequest.current.id,
+            purpose: 'activity_help',
+            origin: { kind: 'lesson_section', lessonId: lesson.id, sectionId: section.id },
+            body: help.trim(),
+            ...(helpSpoken ? { spoken: true } : {}),
+          },
+          { 'x-sz-viewer': player.viewerId ?? '' },
+        )
+        threadId = result.state === 'delivered' ? result.conversationId : null
+        pending = result.state === 'route_pending'
+        if (pending)
+          setHelpStatus(
+            'Sua pergunta ficou guardada. Um adulto da sua família vai escolher quem responde. Ela aparece nos seus recados.',
+          )
+      } else {
+        const result = await apiSend<{ threadId: string }>(
+          `/api/members/lessons/${encodeURIComponent(lesson.id)}/section-help`,
+          'POST',
+          {
+            sectionId: section.id,
+            body: help.trim(),
+            requestId: helpRequest.current.id,
+            ...(helpSpoken ? { spoken: true } : {}),
+          },
+          { 'x-sz-viewer': player?.viewerId ?? '' },
+        )
+        threadId = result.threadId
+      }
       setHelp('')
       setHelpSpoken(false)
-      setHelpStatus(
-        `Pedido enviado. A resposta aparecerá ${player?.helpThread?.label ?? 'nos seus recados'}.`,
-      )
-      setHelpThreadId(result.threadId)
+      if (!pending)
+        setHelpStatus(
+          `Pedido enviado. A resposta aparecerá ${player?.helpThread?.label ?? 'nos seus recados'}.`,
+        )
+      setHelpThreadId(threadId)
       helpRequest.current = null
       setHelpOpen(false)
     } catch {

@@ -38,6 +38,17 @@ export interface CustomerTicketRepository {
     commandHash: string
     aiEnabled: boolean
   }): Promise<{ ticket: Ticket; message: TicketMessage }>
+  /**
+   * P1-14: relato protegido da criança. Idempotente por (perfil, chave); sem conta dona e sem
+   * automação. Repetir com outro conteúdo é conflito.
+   */
+  createLearnerReport(input: {
+    ticket: Ticket
+    message: TicketMessage
+    ownerKey: string
+    commandKey: string
+    commandHash: string
+  }): Promise<{ ticketId: string }>
   listOwned(filter: CustomerTicketsFilter): Promise<{ items: Ticket[]; total: number }>
   byIdOwned(id: string, owner: CustomerTicketOwner): Promise<Ticket | null>
   appendCustomerMessage(input: {

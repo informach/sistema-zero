@@ -8,6 +8,9 @@ import {
   type TicketCategory,
   type TicketPortal,
   type TicketPriority,
+  type TicketProtection,
+  type TicketPurpose,
+  type TicketRequesterKind,
   type TicketSource,
   type TicketStatus,
   type TriageKind,
@@ -20,6 +23,9 @@ export type {
   TicketCategory,
   TicketPortal,
   TicketPriority,
+  TicketProtection,
+  TicketPurpose,
+  TicketRequesterKind,
   TicketSource,
   TicketStatus,
   TriageKind,
@@ -56,8 +62,18 @@ export interface Ticket {
   /** Categoria escolhida por humano NUNCA é sobrescrita pela IA. */
   categoryManual: boolean
   priority: TicketPriority | null
+  /** P1-14: canal próprio. Privacidade e denúncia são protegidos (só admin, sem IA). */
+  purpose: TicketPurpose
+  protection: TicketProtection
+  /** Sujeito do atendimento formal: a conta (padrão) ou o perfil no relato da criança. */
+  subjectKind: 'account' | 'family' | 'profile' | 'order' | 'security_case'
+  subjectId: string | null
+  requesterKind: TicketRequesterKind
+  /** Só no relato protegido da criança: o perfil que relatou, nunca a conta responsável. */
+  requesterProfileId: string | null
   requesterName: string | null
-  requesterEmail: string
+  /** Nulo só no relato protegido da criança (sem e-mail e sem resposta por e-mail). */
+  requesterEmail: string | null
   /** Conta autenticada que abriu o chamado no portal; nunca vem do corpo HTTP. */
   requesterAccountId: string | null
   assignedTo: string | null
@@ -91,6 +107,21 @@ export interface Ticket {
   triagedAt: Date | null
   createdAt: Date
   updatedAt: Date
+}
+
+/** Escopo do chamado comum (e-mail e portal de atendimento geral). */
+export const STANDARD_TICKET_SCOPE = {
+  purpose: 'support' as TicketPurpose,
+  protection: 'standard' as TicketProtection,
+  subjectKind: 'account' as Ticket['subjectKind'],
+  subjectId: null as string | null,
+  requesterKind: 'adult_account' as TicketRequesterKind,
+  requesterProfileId: null as string | null,
+}
+
+/** Caso protegido: fora da IA, da resposta automática e da equipe comum. */
+export function isProtectedTicket(ticket: Pick<Ticket, 'protection'>): boolean {
+  return ticket.protection === 'protected'
 }
 
 export const TICKET_STATUSES = SHARED_TICKET_STATUSES
