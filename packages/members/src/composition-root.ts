@@ -1463,6 +1463,19 @@ export async function createApplication(env: Env): Promise<Application> {
   const learningHistory = createLearningHistory({ db, env, clock, logger })
   // P1-10: bibliotecas de atividades (autoria no Admin, diretório da venda, leitura infantil).
   const activityLibrary = createActivityLibrary({ db, env, clock, access: accessRights.learner })
+  // P1-14: ajuda, recados e roteamento (módulo próprio; ver support-routing.composition.ts).
+  const supportRouting = createSupportRouting({
+    db,
+    sql: connection.sql,
+    env,
+    clock,
+    logger,
+    threads: teacherThreads,
+    lessons: learning,
+    activities: activityLibrary.learner,
+    guardianAuthority,
+    learnerSubject,
+  })
   // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
   const familyProfileSources = new FamilyProfileSourcesService(
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
@@ -1501,6 +1514,7 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
     ...scholarships.httpDeps,
+    ...supportRouting.httpDeps,
     ...learningHistory.httpDeps,
     ...activityLibrary.httpDeps,
     coursePromotion:
@@ -2002,6 +2016,7 @@ export async function createApplication(env: Env): Promise<Application> {
       publicationWorker?.start()
       accessRights.start()
       scholarships.start()
+      supportRouting.start()
       if (studioBuilder.executionAvailable || studioBuilder.adultExecutionAvailable)
         studioBuilderCoordinator.start()
       stopLiveRecording = liveRecording?.start()
@@ -2084,6 +2099,7 @@ export async function createApplication(env: Env): Promise<Application> {
       if (bootCycleTimer) clearTimeout(bootCycleTimer)
       await accessRights.stop()
       await scholarships.stop()
+      await supportRouting.stop()
       await studioBuilderCoordinator.stop()
       await stopLiveRecording?.()
       if (adultJourneySeed) await adultJourneySeed
@@ -2117,3 +2133,4 @@ import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle
 import { createLearnerSubjectFactory } from './interfaces/http/learner-subject'
 import { createLearningHistory } from './learning-history.composition'
 import { createScholarships } from './scholarships.composition'
+import { createSupportRouting } from './support-routing.composition'

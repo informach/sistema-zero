@@ -13,6 +13,7 @@ import {
 } from '@sistemazero/core/http'
 import { type Logger, serializeError } from '@sistemazero/core/logging'
 import { SCHOLARSHIP_ERROR_STATUS } from '@sistemazero/core/scholarships'
+import { HELP_ERROR_STATUS } from '@sistemazero/core/support-routing'
 import {
   ACTIVITY_LIBRARY_ERROR_STATUS,
   ActivityPublicationRefusedError,
@@ -43,6 +44,7 @@ export type { ErrorEnvelope }
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
   ...SCHOLARSHIP_ERROR_STATUS,
+  ...HELP_ERROR_STATUS,
   ...ACTIVITY_LIBRARY_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,

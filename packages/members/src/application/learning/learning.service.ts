@@ -1,6 +1,6 @@
 import { liveLessonCompletionIssues } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
-import { awaitWithSignal } from '@sistemazero/core/http'
+import { awaitWithSignal, ForbiddenError } from '@sistemazero/core/http'
 import {
   defaultLessonSection,
   type LessonLearningReport,
@@ -130,8 +130,43 @@ export class LearningService {
     return { ok: true }
   }
   /**
-   * Pedido de ajuda da fase. `requestId` torna o reenvio idempotente; `spoken` = a criança falou e
-   * o servidor transcreveu (voz para texto). Ausente = digitado.
+   * Origem conferida do pedido de ajuda da fase: aula publicada com acesso, seção alcançável e o
+   * contexto que acompanha a dúvida. O roteamento da P1-14 decide o destino a partir daqui.
+   */
+  async helpOrigin(
+    actor: LearningActor,
+    subject: LearnerGateSubject,
+    lessonId: string,
+    sectionId: string,
+  ) {
+    const lesson = await this.requireLesson(actor, lessonId)
+    const progress = await this.gate.assertSection(subject, lesson, sectionId)
+    const section = playbackLessonStructure(lesson, await this.structure(lesson)).sections.find(
+      (s) => s.id === sectionId,
+    )
+    if (!section) throw new LessonNotFoundError('Seção não encontrada')
+    const course = await this.courses.findCourseById(lesson.courseId)
+    if (!course) throw new LessonNotFoundError()
+    return {
+      audience: course.audience,
+      courseId: lesson.courseId,
+      lessonId,
+      title: `${lesson.title} · ${section.title}`.slice(0, 300),
+      helpContext: {
+        courseSlug: course.slug,
+        lessonId,
+        sectionId,
+        sectionTitle: section.title,
+        revision: progress?.revision ?? null,
+        pending: progress?.sections.find((s) => s.id === sectionId)?.pending ?? [],
+      },
+    }
+  }
+
+  /**
+   * Pedido de ajuda da fase do adulto (curso adulto e cursos para pais). `requestId` torna o
+   * reenvio idempotente; `spoken` = falou e o servidor transcreveu. A criança não usa este caminho:
+   * o pedido dela passa pelo roteamento (`/members/help-requests`, P1-14), que decide o destino.
    */
   async help(
     actor: LearningActor,
@@ -142,14 +177,9 @@ export class LearningService {
     options: { requestId?: string; spoken?: boolean } = {},
   ) {
     const { requestId, spoken } = options
-    const lesson = await this.requireLesson(actor, lessonId)
-    const progress = await this.gate.assertSection(subject, lesson, sectionId)
-    const section = playbackLessonStructure(lesson, await this.structure(lesson)).sections.find(
-      (s) => s.id === sectionId,
-    )
-    if (!section) throw new LessonNotFoundError('Seção não encontrada')
-    const course = await this.courses.findCourseById(lesson.courseId)
-    if (!course) throw new LessonNotFoundError()
+    if ((await subject.storage.resolve()).kind === 'learner_profile')
+      throw new ForbiddenError('O pedido de ajuda da criança passa pelo "Preciso de ajuda".')
+    const origin = await this.helpOrigin(actor, subject, lessonId, sectionId)
     const threadId = await this.teacherThreads.studentPostByContext({
       dedupeId: requestId
         ? deterministicSourceId(
@@ -157,21 +187,14 @@ export class LearningService {
             `${actor.userId}:${lessonId}:${sectionId}:${requestId}`,
           )
         : undefined,
-      helpContext: {
-        courseSlug: course.slug,
-        lessonId,
-        sectionId,
-        sectionTitle: section.title,
-        revision: progress?.revision ?? null,
-        pending: progress?.sections.find((s) => s.id === sectionId)?.pending ?? [],
-      },
+      helpContext: origin.helpContext,
       ...actor,
-      audience: course.audience,
+      audience: origin.audience,
       contextType: 'lesson_section',
       contextRef: `${lessonId}:${sectionId}`,
       lessonId,
-      courseId: lesson.courseId,
-      title: `${lesson.title} · ${section.title}`.slice(0, 300),
+      courseId: origin.courseId,
+      title: origin.title,
       authorName: null,
       body,
       spoken: spoken === true,

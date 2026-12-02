@@ -76,6 +76,7 @@ import type {
   StudioProBuilderResult,
   StudioProRevision,
 } from '@sistemazero/core/studio'
+import type { HelpOrigin } from '@sistemazero/core/support-routing'
 import type {
   MimeDaPublicacao,
   PerfilDePublicacao,
@@ -5729,6 +5730,147 @@ export const activityRevisionWithdrawals = members.table(
   ],
 )
 
+/**
+ * P1-14: pedido de ajuda da criança. A rota é decidida no servidor; o texto fica aqui só enquanto
+ * o pedido não foi entregue (pendente ou entregando) e depois vive no recado.
+ */
+export const helpRequests = members.table(
+  'help_requests',
+  {
+    id: uuid('id').primaryKey(),
+    operationId: uuid('operation_id').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    profileId: uuid('profile_id').notNull(),
+    /** Conta responsável da sessão de estudo (snapshot do recado, como na ajuda da aula). */
+    accountId: uuid('account_id').notNull(),
+    purpose: text('purpose').notNull(),
+    originKind: text('origin_kind').notNull(),
+    origin: jsonb('origin').$type<HelpOrigin>().notNull(),
+    /** Como o recado é gravado, montado no servidor a partir da origem conferida. */
+    delivery: jsonb('delivery').$type<Record<string, unknown>>().notNull(),
+    body: text('body'),
+    spoken: boolean('spoken').notNull().default(false),
+    state: text('state').notNull(),
+    pendingReason: text('pending_reason'),
+    /** Decisão de destino gravada ao entrar em entrega (o ciclo conclui com ela). */
+    route: jsonb('route').$type<Record<string, unknown>>(),
+    conversationId: uuid('conversation_id'),
+    messageId: uuid('message_id').notNull(),
+    version: integer('version').notNull().default(1),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('help_requests_operation_uq').on(t.profileId, t.operationId),
+    unique('help_requests_message_uq').on(t.messageId),
+    check('help_requests_hash_check', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+    check('help_requests_purpose_check', sql`${t.purpose} in ('activity_help', 'general_help')`),
+    check(
+      'help_requests_origin_check',
+      sql`${t.originKind} in ('lesson_section', 'activity', 'workshop_occurrence', 'institution_assignment', 'general') and (${t.purpose} = 'general_help') = (${t.originKind} = 'general')`,
+    ),
+    check(
+      'help_requests_state_check',
+      sql`${t.state} in ('route_pending', 'delivering', 'delivered', 'canceled')`,
+    ),
+    check(
+      'help_requests_pending_check',
+      sql`(${t.state} = 'route_pending') = (${t.pendingReason} is not null) and (${t.pendingReason} is null or ${t.pendingReason} in ('principal_required', 'principal_not_active'))`,
+    ),
+    check(
+      'help_requests_delivered_check',
+      sql`(${t.state} = 'delivered') = (${t.conversationId} is not null) and (${t.state} in ('delivering', 'delivered')) = (${t.route} is not null)`,
+    ),
+    check(
+      'help_requests_body_check',
+      sql`(${t.state} in ('route_pending', 'delivering')) = (${t.body} is not null) and (${t.body} is null or char_length(${t.body}) between 1 and 8000)`,
+    ),
+    check(
+      'help_requests_counters_check',
+      sql`${t.version} >= 1 and ${t.attempts} >= 0 and (${t.state} = 'delivering' or ${t.leaseUntil} is null)`,
+    ),
+    index('help_requests_profile_idx').on(t.profileId, t.state, t.createdAt),
+    index('help_requests_delivery_idx').on(t.state, t.nextAttemptAt),
+  ],
+)
+
+/**
+ * P1-14: rota de cada recado de ajuda (uma por conversa), ligada pelo id da conversa, que a
+ * migração das conversas preserva. Sem FK para as tabelas de recados (núcleo da P1-02).
+ */
+export const helpRoutes = members.table(
+  'help_routes',
+  {
+    conversationId: uuid('conversation_id').primaryKey(),
+    subjectKind: text('subject_kind').notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    purpose: text('purpose').notNull(),
+    originKind: text('origin_kind').notNull(),
+    origin: jsonb('origin').$type<HelpOrigin>().notNull(),
+    ownerKind: text('owner_kind').notNull(),
+    ownerInstitutionId: uuid('owner_institution_id'),
+    responsibleAdultId: uuid('responsible_adult_id'),
+    state: text('state').notNull(),
+    reason: text('reason').notNull(),
+    policyVersion: text('policy_version').notNull(),
+    affiliationVersion: integer('affiliation_version'),
+    version: integer('version').notNull().default(1),
+    firstRequestId: uuid('first_request_id')
+      .notNull()
+      .references(() => helpRequests.id, { onDelete: 'restrict' }),
+    decidedAt: timestamp('decided_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('help_routes_subject_check', sql`${t.subjectKind} = 'profile'`),
+    check(
+      'help_routes_owner_check',
+      sql`(${t.ownerKind} = 'platform' and ${t.ownerInstitutionId} is null) or (${t.ownerKind} = 'institution' and ${t.ownerInstitutionId} is not null)`,
+    ),
+    check(
+      'help_routes_state_check',
+      sql`${t.state} in ('assigned', 'institution_coordination_queue', 'escalated')`,
+    ),
+    check(
+      'help_routes_reason_check',
+      sql`${t.reason} in ('origin_owner', 'no_active_affiliation', 'principal_selected')`,
+    ),
+    check('help_routes_version_check', sql`${t.version} >= 1`),
+    index('help_routes_subject_idx').on(t.subjectId),
+  ],
+)
+
+/** P1-14: histórico do roteamento, só acréscimos e sem o texto do pedido. */
+export const helpRouteEvents = members.table(
+  'help_route_events',
+  {
+    id: uuid('id').primaryKey(),
+    requestId: uuid('request_id')
+      .notNull()
+      .references(() => helpRequests.id, { onDelete: 'restrict' }),
+    conversationId: uuid('conversation_id'),
+    kind: text('kind').notNull(),
+    reason: text('reason'),
+    actorKind: text('actor_kind').notNull(),
+    actorId: uuid('actor_id'),
+    occurredAt: timestamp('occurred_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'help_route_events_kind_check',
+      sql`${t.kind} in ('pending', 'routed', 'delivered', 'retried', 'canceled')`,
+    ),
+    check(
+      'help_route_events_actor_check',
+      sql`${t.actorKind} in ('learner', 'guardian', 'system')`,
+    ),
+    index('help_route_events_request_idx').on(t.requestId, t.occurredAt),
+    index('help_route_events_conversation_idx').on(t.conversationId, t.occurredAt),
+  ],
+)
+
 export const schema = {
   learningPreferences,
   learningLessonSubjects,
@@ -5753,6 +5895,9 @@ export const schema = {
   scholarshipBudgetReservations,
   scholarshipOperations,
   scholarshipNotifications,
+  helpRequests,
+  helpRoutes,
+  helpRouteEvents,
   cenarioPublicacoes,
   cenarioPublicacaoArquivos,
   cenarioPerfisPublicados,
