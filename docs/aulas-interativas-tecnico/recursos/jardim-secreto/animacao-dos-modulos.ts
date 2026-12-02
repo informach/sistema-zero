@@ -70,28 +70,33 @@ export const animacoes = [
         escala: 2.6,
         ancora: [32, 62],
       })
-      // A sombra do regador fica no chão (sai da arte e vira uma camada própria, que encolhe
-      // quando ele sobe).
-      const semSombra = arte['regador-azul']!.replace(/<ellipse cx="47" cy="77"[^>]*\/>/, '')
-      if (semSombra === arte['regador-azul']) throw new Error('A sombra do regador mudou na arte')
+      // As artes do regador e das flores vêm do ediSVG (02/12/2026), num viewBox quatro vezes maior
+      // que o do jogo e com folga em volta: a escala e a âncora estão nesse viewBox. O regador novo
+      // não tem sombra; a dele é uma camada própria no chão, que encolhe quando ele sobe.
       const sombra = c.forma(
         'Sombra do regador',
         'ellipse',
-        { cx: 257, cy: 442, rx: 47, ry: 9, fill: '#244d50', opacity: 0.15 },
-        [257, 442],
+        { cx: 257, cy: 436, rx: 44, ry: 9, fill: '#244d50', opacity: 0.15 },
+        [257, 436],
       )
-      const regador = c.svg('Regador', semSombra, { x: 255, y: 400, escala: 1.3, ancora: [45, 45] })
+      const regador = c.svg('Regador', arte['regador-azul']!, {
+        x: 255,
+        y: 400,
+        escala: 0.4,
+        ancora: [200, 176],
+      })
+      // A âncora das flores é o meio do monte de terra, que fica no chão.
       const fechada = c.svg('Flor fechada', arte['flor-fechada']!, {
         x: 345,
         y: 400,
-        escala: 1.3,
-        ancora: [60, 137],
+        escala: 0.32,
+        ancora: [240, 560],
       })
       const aberta = c.svg('Flor aberta', arte['flor-aberta']!, {
         x: 345,
         y: 400,
-        escala: 1.3,
-        ancora: [60, 137],
+        escala: 0.32,
+        ancora: [240, 560],
         opacidade: 0,
       })
       const gota = 'M0-7C4-1 5 3 0 6C-5 3-4-1 0-7Z'

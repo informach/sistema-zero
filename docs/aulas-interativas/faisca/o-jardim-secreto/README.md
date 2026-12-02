@@ -89,3 +89,9 @@ bun test packages/members/tests/integration/jardim-missao-import.test.ts
 O navegador de QA usa Chrome local (`SZ_CHECK_CHROMIUM` permite outro caminho). `qa/jardim-browser.ts` roda os objetivos no executor real; aceita dimensão e cenário (`correto`, `sem-memoria`, `sem-decisao`, `sem-movimento`, `renomeada` e, só no 3D, `sem-guarda`: sem o `Se não ganhou`, apenas o objetivo `uma-vez` reprova).
 
 Identidades reservadas pelo seed: `jornada-faisca-missao` e `jornada-faisca-missao-adulto`. A autoria deve preservar os UUIDs e as duas aulas planejadas; não cadastrar um curso duplicado nem alterar o outline histórico do seed para mudar títulos de apresentação.
+
+## Artes de 02/12/2026
+
+Regador e flores 2D foram refeitos no ediSVG. Fontes, SVGs, projetos inicial e final, exemplos da Aula 1, animação do módulo e PDF usam as artes novas. Os exemplos 2D usam a revisão `fa15ca00-0001-…`; exemplos já guardados são imutáveis. A Aula 2 e seus modelos 3D foram preservados.
+
+Os antigos quizzes `jardim-height`, `jardim-memory` e `jardim-view` e sua prévia foram retirados da autoria vigente. A cópia local das artes do quiz não reabre esses recursos em produção. A experiência vigente é o jogo incorporado ao manifesto. Os vídeos finais existentes são preservados; a regravação da Aula 1 continua como entrega editorial posterior.

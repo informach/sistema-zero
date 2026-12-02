@@ -23,7 +23,10 @@ const d = (process.argv[2] ?? '2d') as JardimDimensao,
   scenario = process.argv[3] ?? 'correto'
 if (!['2d', '3d'].includes(d)) throw Error('Dimensão inválida')
 // `regador:x,z` tem dois-pontos, que o Windows não aceita em nome de pasta.
-const dir = resolve(root, `.cache/jardim-check-${d}-${scenario.replace(/[^\w-]+/g, '_')}`)
+const dir = resolve(
+  root,
+  `.cache/jardim-check-${d}-${scenario.replace(/[^\w-]+/g, '_')}${process.env.SZ_JARDIM_PROJECT ? '-legado' : ''}`,
+)
 mkdirSync(dir, { recursive: true })
 const driver = Bun.resolveSync(
   'playwright-core',
@@ -43,7 +46,9 @@ for (const f of readdirSync(runtime))
       )
     writeFileSync(resolve(dir, f), s)
   }
-const p = montarProjetoJardim(d, 'posicao'),
+const p: ReturnType<typeof montarProjetoJardim> = process.env.SZ_JARDIM_PROJECT
+    ? JSON.parse(readFileSync(process.env.SZ_JARDIM_PROJECT, 'utf8'))
+    : montarProjetoJardim(d, 'posicao'),
   scope = '__sz0123456789abcdef01234567'
 let js = p.files['script.js']
 if (scenario === 'sem-memoria') js = js.replaceAll('temRegador = true', 'temRegador = false')

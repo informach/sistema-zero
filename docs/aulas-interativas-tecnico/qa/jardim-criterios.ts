@@ -3,7 +3,7 @@ import type {
   ExecutionStep,
 } from '../../../packages/core/src/learning/project-execution'
 import type { SectionProjectCheck } from '../../../packages/core/src/learning/section-progression'
-import { JARDIM_ASSETS_2D, type JardimDimensao, type JardimEtapa } from './jardim-projeto'
+import type { JardimDimensao, JardimEtapa } from './jardim-projeto'
 
 const equal = (path: string, value: string | number | boolean): ExecutionExpectation => ({
   target: { kind: 'value', path },
@@ -54,11 +54,9 @@ export function jardimChecks(d: JardimDimensao, part: JardimEtapa): SectionProje
           compare: open ? 'equals' : 'notEquals',
           value: true,
         }
-      : {
-          target: { kind: 'value', path: 'flor.image.url' },
-          compare: open ? 'contains' : 'notContains',
-          value: JARDIM_ASSETS_2D.find((a) => a.name === 'flor-aberta')!.dataUrl.slice(-180),
-        }
+      // Identidade semântica mantida pelo motor ao criar/trocar a imagem. Vale
+      // também para projetos guardados antes da troca das artes, sem comparar SVGs.
+      : equal('flor.imageName', open ? 'flor-aberta' : 'flor-fechada')
   const movements: ExecutionStep[] = []
   const checkpoints: { afterStep: number; expect: ExecutionExpectation }[] = []
   for (const [i, key] of (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'] as const).entries()) {
