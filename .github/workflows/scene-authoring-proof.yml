@@ -1,0 +1,78 @@
+{
+  "name": "Cenas — consistência das fontes de autoria",
+  "on": {
+    "push": {
+      "branches": [
+        "ops/scene-authoring-proof-20261202"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "docs": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 20,
+      "steps": [
+        {
+          "uses": "actions/checkout@v5",
+          "with": {
+            "ref": "96f5fc5d331c565892c08e39ff2ff070d85d78b0"
+          }
+        },
+        {
+          "uses": "oven-sh/setup-bun@v2",
+          "with": {
+            "bun-version": "1.3.11"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v4",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.13"
+          }
+        },
+        {
+          "name": "Instalar dependências congeladas",
+          "run": "bun install --frozen-lockfile"
+        },
+        {
+          "name": "Validar os manifestos reais",
+          "run": "bun docs/aulas-interativas-tecnico/qa/validar-manifestos.ts > docs-manifests.log 2>&1"
+        },
+        {
+          "name": "Validar falas sem regenerar",
+          "if": "always()",
+          "run": "bun docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts --check > docs-voices.log 2>&1"
+        },
+        {
+          "name": "Validar roteiros",
+          "if": "always()",
+          "run": "python3 docs/aulas-interativas-tecnico/validar-roteiros.py > docs-scripts.log 2>&1"
+        },
+        {
+          "name": "Provar geração, cursos e vocabulário",
+          "if": "always()",
+          "run": "bun --no-env-file test docs/aulas-interativas-tecnico/qa > docs-tests.log 2>&1"
+        },
+        {
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "scene-authoring-${{ github.run_id }}",
+            "path": "docs-manifests.log\ndocs-voices.log\ndocs-scripts.log\ndocs-tests.log",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
