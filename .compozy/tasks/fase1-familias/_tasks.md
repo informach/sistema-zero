@@ -1,5 +1,11 @@
 # Implementação da fase 1
 
+02/12: sete achados complementares P1-05 corrigidos no código. Último bloco
+recupera avulsos pela fonte real sem nova cobrança: SQL59/450, contratos112/484
+e legado107/478, revisão limpa. Consumidor ainda requer gates remotos;045004 e
+aceite integrado permanecem. P1-09 quatro tipos/SQL/interfaces verdes; CI geral
+reprovou teste Messaging (corrigido e906) e desktop Windows, sem bypass.
+
 02/12: P1-05 fonte de consulta canônica preparada: HTTP94/346, SQL1/4,
 Gateway66/848; revisão limpa. Consumidor e retomada ainda pendentes, sem fechar
 o achado. P1-09/5ba passou sete SQL e interfaces; imagens conferidas. Tipos e

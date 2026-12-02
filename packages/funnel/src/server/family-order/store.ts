@@ -733,6 +733,37 @@ export function createFamilyOrderStore(db: Database) {
      * Marca a rodada antes do RPC: erro não mantém os primeiros pedidos sempre na frente.
      * Recência só agenda retomada; a operação idempotente do Payments continua sendo a cerca.
      */
+    /** Recência agenda leituras; nunca constitui prova financeira ou liberação de UNKNOWN. */
+    async claimPaymentLookups(input: Readonly<{ cutoff: Date; now: Date; limit: number }>) {
+      return db.transaction(async (tx) => {
+        const rows = await tx
+          .select()
+          .from(orderCharges)
+          .where(
+            and(
+              eq(orderCharges.kind, 'one_time'),
+              inArray(orderCharges.state, ['pending', 'dispatched', 'failed']),
+              isNotNull(orderCharges.attemptedAt),
+              lt(orderCharges.updatedAt, input.cutoff),
+            ),
+          )
+          .orderBy(asc(orderCharges.updatedAt), asc(orderCharges.id))
+          .limit(input.limit)
+          .for('update', { skipLocked: true })
+        if (rows.length)
+          await tx
+            .update(orderCharges)
+            .set({ updatedAt: input.now })
+            .where(
+              inArray(
+                orderCharges.id,
+                rows.map((row) => row.id),
+              ),
+            )
+        return rows
+      })
+    },
+
     async claimCreditDue(input: Readonly<{ cutoff: Date; now: Date; limit: number }>) {
       const { cutoff, now, limit } = input
       const charge = (condition: SQL) =>

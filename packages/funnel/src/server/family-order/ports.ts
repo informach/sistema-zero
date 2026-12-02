@@ -120,7 +120,11 @@ export type PaymentOrigin = Readonly<{
   amountCents: number
   subscriptionId: string | null
 }>
+/** Fato positivo do agregado atual; a data vem do Payments, nunca do relógio da consulta. */
+export type PaidOneTimePayment = PaymentOrigin & Readonly<{ paymentId: string; paidAt: Date }>
 export interface PaymentsPort {
+  /** Ausência ou pagamento ainda não pago não provam que a criação nunca aconteceu. */
+  lookupPaidOneTime(idempotencyKey: string): Promise<PaidOneTimePayment | null>
   createOneTime(
     input: Readonly<{
       idempotencyKey: string

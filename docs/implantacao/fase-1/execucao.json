@@ -1634,6 +1634,19 @@
           "scope": "Two independent timer lanes, bounded5 credit attempts, SQL SKIP LOCKED selection and recency before RPC; parallel3+3 proof. Recency never financial proof; same Payments idempotency, unknown protection and review exclusion. No DDL, charge dispatch, family adapter change, sale activation or P1-05 completion."
         },
         {
+          "kind": "canonical_one_time_payment_recovery_consumer",
+          "plan": "docs/superpowers/plans/2026-12-02-reconciliacao-avulsos-p1-05.md",
+          "producerCommit": "7ba5c351004a3aaca6370641c1fe144c5e712360",
+          "producerQualification": "four_type_groups_run46862475699_and_seven_SQL_run46862475626_passed",
+          "migration": "Funnel0030_brief_eddie_brock_generated_index_only",
+          "red": "0pass/1fail_paid_without_webhook_stayed_awaiting_payment",
+          "sql": { "passed": 59, "failed": 0, "assertions": 450 },
+          "contracts": { "passed": 112, "failed": 0, "assertions": 484 },
+          "v1Regression": { "passed": 107, "failed": 0, "assertions": 478 },
+          "independentReview": "no_findings_readonly",
+          "scope": "Canonical PAID/paidAt, consumer/currency and tuple/value correlation; same charge adoption and existing confirmation/delivery ledger. Missing/invalid/404 preserves UNKNOWN without new charge, cancellation or fabricated dates. Fair SQL recency claim max5 and third independent timer lane; covers lost creation response plus webhook, mixed credit, webhook race and disjoint3+3 claims. No P1-02 implementation. Remote consumer gates/rollout, 045004 and actual integrated acceptance pending; P1-05 stays open."
+        },
+        {
           "kind": "canonical_payment_lookup_producer",
           "plan": "docs/superpowers/plans/2026-12-02-reconciliacao-avulsos-p1-05.md",
           "red": "0pass/1fail_missing_lookup_route",
@@ -1696,6 +1709,19 @@
       "acceptance": ["T01", "T02", "T17"],
       "status": "in_progress",
       "evidence": [
+        {
+          "kind": "scholarship_global_ci_test_remediation",
+          "qualifiedCommit": "5ba73e5d4b515cf9fb4102ede83924ef8f6dd3a6",
+          "typesRun": 46860527983,
+          "sqlRun": 46860527933,
+          "interfacesRun": 46860527952,
+          "focusedResult": "all_four_type_groups_seven_SQL_services_and_interfaces_passed",
+          "fullCiRun": 46860527928,
+          "fullCiResult": "not_passed_messaging_test_type_and_two_desktop_windows_tests",
+          "testCorrectionCommit": "e906da72e5eee0d69336ebdc2f0f1d36c7957c66",
+          "messagingCopy": { "passed": 2, "failed": 0, "assertions": 61 },
+          "scope": "Regex capture narrowed without cast before assertion; no template seed or email. Desktop worker Node22/pipe ACL failures recorded outside finance/scholarship delta, no bypass or global CI/rollout acceptance. P1-09 stays in_progress."
+        },
         {
           "kind": "coordinator_scholarship_frozen_terms_and_review051_close",
           "review": ".compozy/tasks/fase1-familias/reviews-051",

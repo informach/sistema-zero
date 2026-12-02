@@ -1,5 +1,22 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — retomada canônica de avulsos corrigida no código (P1-05, unidade2).**
+Fonte7ba5c3510 publicada, quatro tipos46862475699 e sete SQL46862475626 verdes.
+Funnel confirma tupla/valor/BRL/paidAt original, adota a mesma cobrança se a
+resposta se perdeu e reutiliza ledger/confirmPayment.404/erro/divergência não
+liberam UNKNOWN nem nova cobrança. Lote5/recência SQL e terceira fila do timer;
+0030_brief_eddie_brock gerada só índice. RED0/1→SQL59/450; contratos112/484 e
+legado107/478,278 testes verdes, revisão independente limpa. Novo SHA precisa
+tipos/SQL/CI/rollout. Sete achados complementares têm correção no código;045004
+e aceite real P1-02/P1-03 continuam abertos. Venda não ativada, P1-05 aberta.
+
+Bolsas5ba: quatro tipos, sete SQL e interfaces aprovados. CI geral46860527928
+falhou em Messaging test (captura regex string|undefined) e dois testes do
+desktop Windows. Messaging corrigido isoladamente eme906da72e,2/61 verdes;
+confirmação de tipos global ainda necessária. Desktop: worker Node22 e ACL de
+pipe, fora do delta financeiro/bolsas, registrados sem bypass. P1-09 não aceita
+integralmente. P1-02 continua com a outra sessão até sua entrega.
+
 **02/12 — fonte canônica de consulta financeira preparada (P1-05, unidade1).**
 Payments POST /payments/lookup lê consumidor/chave original no agregado atual,
 com HMAC e sem Efí/gravação. Gateway rota exata HMAC só funnel. Não encontrado

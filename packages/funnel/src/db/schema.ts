@@ -591,6 +591,11 @@ export const orderCharges = funil.table(
     uniqueIndex('order_charges_payment_uq').on(t.paymentId).where(sql`${t.paymentId} is not null`),
     index('order_charges_subscription_idx').on(t.subscriptionId),
     index('order_charges_order_idx').on(t.orderId),
+    index('order_charges_lookup_due_idx')
+      .on(t.updatedAt, t.id)
+      .where(
+        sql`${t.kind} = 'one_time' and ${t.state} in ('pending', 'dispatched', 'failed') and ${t.attemptedAt} is not null`,
+      ),
     check('order_charges_kind_check', sql`${t.kind} in ('subscription', 'one_time')`),
     check(
       'order_charges_initial_outcome_check',

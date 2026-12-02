@@ -186,6 +186,13 @@ const PaymentWithOrigin = z.object({
   subscriptionId: z.uuid().nullish(),
   metadata: z.object({ familyOrderId: z.uuid(), chargeId: z.uuid() }),
 })
+const CanonicalPaymentLookup = PaymentWithOrigin.extend({
+  consumerId: z.literal('funnel'),
+  currency: z.literal('BRL'),
+  amountInCents: z.string().regex(/^[1-9]\d{0,11}$/),
+  status: z.enum(['PENDING', 'PAID', 'FAILED', 'EXPIRED', 'CANCELED', 'REFUNDED']),
+  paidAt: z.iso.datetime().nullable(),
+})
 
 function customer({ address, ...payer }: PayerData) {
   const { complement, ...required } = address
@@ -194,6 +201,36 @@ function customer({ address, ...payer }: PayerData) {
 
 export function gatewayPayments(gateway: GatewayClient): PaymentsPort {
   return {
+    async lookupPaidOneTime(idempotencyKey) {
+      const result = await gateway.postSigned('/payments/lookup', { idempotencyKey })
+      if (result.status === 404) return null
+      const parsed = result.status === 200 ? CanonicalPaymentLookup.safeParse(result.body) : null
+      if (!parsed?.success)
+        throw new OrderDependencyUnavailableError(
+          'payments',
+          'Fonte do pagamento não pôde ser conferida.',
+        )
+      const payment = parsed.data
+      if (payment.subscriptionId)
+        throw new OrderDependencyUnavailableError(
+          'payments',
+          'A fonte não corresponde a uma compra avulsa.',
+        )
+      if (payment.status !== 'PAID') return null
+      if (!payment.paidAt)
+        throw new OrderDependencyUnavailableError(
+          'payments',
+          'Pagamento sem data canônica de confirmação.',
+        )
+      return {
+        paymentId: payment.id,
+        orderId: payment.metadata.familyOrderId,
+        chargeId: payment.metadata.chargeId,
+        amountCents: Number(payment.amountInCents),
+        subscriptionId: null,
+        paidAt: new Date(payment.paidAt),
+      }
+    },
     async createOneTime(input) {
       return oneTimeResult(
         await gateway.createPayment(

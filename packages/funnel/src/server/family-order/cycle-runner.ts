@@ -2,7 +2,7 @@ import type { FamilyOrderService } from '../checkout-components'
 
 /** Cada fila mantém sua própria execução; lentidão financeira não ocupa a fila de entregas. */
 export function familyOrderCycleTick(
-  orders: Pick<FamilyOrderService, 'runCycle' | 'runFinancialCycle'>,
+  orders: Pick<FamilyOrderService, 'runCycle' | 'runFinancialCycle' | 'runPaymentRecoveryCycle'>,
   log: (message: string, meta?: Record<string, unknown>) => void,
 ): () => void {
   const lanes = [
@@ -11,6 +11,11 @@ export function familyOrderCycleTick(
       event: 'family_order.financial_cycle',
       running: false,
       run: () => orders.runFinancialCycle(),
+    },
+    {
+      event: 'family_order.payment_recovery_cycle',
+      running: false,
+      run: () => orders.runPaymentRecoveryCycle(),
     },
   ]
   async function run(lane: (typeof lanes)[number]) {

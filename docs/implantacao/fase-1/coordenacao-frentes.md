@@ -1,5 +1,32 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — root conclui no código o achado de avulsos pagos sem aviso.**
+Produtor7ba5c3510: quatro tipos46862475699 e sete SQL46862475626 aprovados.
+Consumidor correlaciona fonte canônica e reutiliza a cobrança/ledger existentes;
+ausência/erro/mismatch não provam ausência de execução. Fila própria do timer,
+limite5 e recência sob SKIP LOCKED;0030_brief_eddie_brock gerada só para índice.
+SQL59/450, contratos112/484, legado107/478:278 testes sem falhas/skips, revisão
+independente sem achados. Código do consumidor aguarda publicação/gates/rollout.
+Sete achados complementares corrigidos no código;045004/período inicial e
+aceite integrado continuam abertos, P1-05/venda não liberadas. P1-02 externa.
+
+**P1-09 — CI geral encontrado e ajuste da coordenação registrado.**
+5ba passou quatro tipos, sete SQL e interfaces; CI46860527928 reprovou
+Messaging/tests/scholarship-copy.test.ts:29 por captura regex opcional.
+Root corrigiu sem cast eme906da72e, teste2/61 verde; tipos globais aguardados.
+O mesmo CI reprovou dois testes desktop-windows: transfer/extract com worker
+Node22 e autenticação mútua por ACL de pipe. Fora do delta das bolsas/finanças;
+não remover jobs, cancelar runs ou declarar CI completo/rollout homologados.
+Repasse e quatro correções051 mantidos, P1-09 continua em andamento.
+
+**02/12 — reserva root da unidade2 financeira: Funnel0030.**
+Produtor lookup publicado7ba5c3510. Retomada de avulsos no Funnel com lote5,
+recência SQL e fila independente de crédito/entrega. Próxima migration livre
+0030 reservada somente para índice updated_at/id das cobranças avulsas tentadas
+não pagas, gerada pelo script oficial. Não alterar0028/0029 nem gerarDDL por
+outra frente. RED SQL confirmou pedido pago sem aviso permanecendo pendente.
+Código e provas adversariais ainda em andamento; P1-05 não concluída.
+
 **02/12 — root prepara fonte Payments para reconciliar avulsos (unidade1).**
 Reserva: GetPaymentService, POST /payments/lookup e rota Gateway payments-lookup.
 Somente leitura por consumidor/chave já existentes, HMAC/resign e consumidor

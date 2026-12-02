@@ -386,6 +386,8 @@ type PaymentBehavior =
 
 /** Payments simulado só na borda HTTP, idempotente pela chave (nenhuma cobrança é real). */
 export function recordingPayments() {
+  const paidByKey = new Map<string, PaymentOrigin & { paymentId: string; paidAt: Date }>()
+  const paidLookups: string[] = []
   const calls: { kind: ChargeKind; idempotencyKey: string; amountCents: number }[] = []
   /** Cobranças que existem no Payments, inclusive as que tiveram a resposta perdida. */
   const created: (PaymentOrigin & { kind: ChargeKind; paymentId: string })[] = []
@@ -425,6 +427,10 @@ export function recordingPayments() {
     }
   }
   const port: PaymentsPort = {
+    async lookupPaidOneTime(key: string) {
+      paidLookups.push(key)
+      return paidByKey.get(key) ?? null
+    },
     createOneTime: async (input) => charge('one_time', input),
     createSubscription: async (input) => charge('subscription', input),
     async origin(paymentId) {
@@ -442,6 +448,8 @@ export function recordingPayments() {
   }
   return {
     port,
+    paidByKey,
+    paidLookups,
     calls,
     created,
     behavior,

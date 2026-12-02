@@ -2,6 +2,47 @@ import { describe, expect, test } from 'bun:test'
 import { familyOrderCycleTick } from '../../src/server/family-order/cycle-runner'
 
 describe('P1-05: filas de entrega e recuperação financeira independentes', () => {
+  test('consulta canônica pendente não segura crédito/entrega nem sobrepõe a própria fila', async () => {
+    const recovery = Promise.withResolvers<void>(),
+      finished = Promise.withResolvers<void>()
+    const rounds = [Promise.withResolvers<void>(), Promise.withResolvers<void>()]
+    let deliveries = 0,
+      credits = 0,
+      lookups = 0
+    const tick = familyOrderCycleTick(
+      {
+        runCycle: async () => {
+          deliveries++
+          return 1
+        },
+        runFinancialCycle: async () => {
+          credits++
+          return 1
+        },
+        runPaymentRecoveryCycle: async () => {
+          lookups++
+          await recovery.promise
+          return 1
+        },
+      },
+      (event) => {
+        if (event === 'family_order.financial_cycle') rounds[credits - 1]?.resolve()
+        if (event === 'family_order.payment_recovery_cycle') finished.resolve()
+      },
+    )
+    try {
+      tick()
+      await rounds[0]?.promise
+      tick()
+      await rounds[1]?.promise
+      expect(deliveries).toBe(2)
+      expect(credits).toBe(2)
+      expect(lookups).toBe(1)
+    } finally {
+      recovery.resolve()
+      await finished.promise
+    }
+  })
   test('Payments pendente não bloqueia entregas novas nem cria retomadas sobrepostas', async () => {
     const credit = Promise.withResolvers<void>()
     const financialFinished = Promise.withResolvers<void>()
@@ -10,6 +51,7 @@ describe('P1-05: filas de entrega e recuperação financeira independentes', () 
     let attempts = 0
     const tick = familyOrderCycleTick(
       {
+        runPaymentRecoveryCycle: async () => 0,
         runCycle: async () => {
           deliveries[delivered]?.resolve()
           delivered++
@@ -48,6 +90,7 @@ describe('P1-05: filas de entrega e recuperação financeira independentes', () 
     let attempts = 0
     const tick = familyOrderCycleTick(
       {
+        runPaymentRecoveryCycle: async () => 0,
         runCycle: async () => {
           deliveries++
           await delivery.promise
@@ -83,6 +126,7 @@ describe('P1-05: filas de entrega e recuperação financeira independentes', () 
     const events: string[] = []
     const tick = familyOrderCycleTick(
       {
+        runPaymentRecoveryCycle: async () => 0,
         runCycle: async () => {
           deliveries++
           return 1

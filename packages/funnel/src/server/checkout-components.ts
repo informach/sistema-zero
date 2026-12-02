@@ -164,6 +164,9 @@ export const PAID_WITHOUT_DELIVERY_ALERT_MS = 5 * 60_000
 const CREDIT_RESUME_MS = 2 * 60_000
 /** No máximo5 créditos por rodada; RPCs financeiros reais têm timeout próprio no Gateway. */
 const FINANCIAL_BATCH = 5
+/** Leitura canônica tem fila e orçamento próprios, independentes da retomada de crédito. */
+const PAYMENT_LOOKUP_IDLE_MS = 2 * 60_000
+const PAYMENT_LOOKUP_BATCH = 5
 /** Compra sem nenhuma cobrança registrada: depois disso a família volta a poder comprar. */
 export const STALE_ORDER_MS = 24 * 60 * 60_000
 
@@ -543,9 +546,52 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     return creditOrders.length
   }
 
+  async function recoverPayments() {
+    const now = deps.clock()
+    const charges = await deps.store.claimPaymentLookups({
+      cutoff: new Date(now.getTime() - PAYMENT_LOOKUP_IDLE_MS),
+      now,
+      limit: PAYMENT_LOOKUP_BATCH,
+    })
+    for (const charge of charges) {
+      try {
+        const payment = await deps.payments.lookupPaidOneTime(charge.idempotencyKey)
+        if (!payment) continue
+        if (
+          payment.orderId !== charge.orderId ||
+          payment.chargeId !== charge.id ||
+          payment.amountCents !== charge.amountCents ||
+          payment.subscriptionId !== null ||
+          (charge.paymentId !== null && charge.paymentId !== payment.paymentId) ||
+          !Number.isFinite(payment.paidAt.getTime()) ||
+          payment.paidAt.getTime() > deps.clock().getTime()
+        )
+          throw new OrderDependencyUnavailableError(
+            'payments',
+            'Pagamento divergente da cobrança original.',
+          )
+        if (charge.paymentId === null && !(await deps.store.adoptPayment(payment, deps.clock())))
+          continue
+        await confirmPayment(charge, {
+          paymentId: payment.paymentId,
+          paidAt: payment.paidAt,
+          access: null,
+        })
+      } catch (error) {
+        deps.log('family_order.payment_recovery_failed', {
+          orderId: charge.orderId,
+          chargeId: charge.id,
+          message: errorText(error),
+        })
+      }
+    }
+    return charges.length
+  }
+
   return {
     /** Retomada financeira tem fila própria; não segura a entrega de quem já está financiado. */
     runFinancialCycle: resumeOrders,
+    runPaymentRecoveryCycle: recoverPayments,
 
     /** Somente entregas pendentes; devolve as operações reivindicadas. */
     async runCycle(limit = 50): Promise<number> {

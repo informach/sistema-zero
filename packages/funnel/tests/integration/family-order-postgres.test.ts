@@ -147,6 +147,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       input,
       logs,
       cycle: async () => {
+        await service.runPaymentRecoveryCycle()
         await service.runFinancialCycle()
         return service.runCycle()
       },
@@ -196,6 +197,49 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       .orderBy(fulfillmentOperations.componentId, fulfillmentOperations.generation)
   const generations = async (orderId: string) =>
     (await operationsOf(orderId)).map((item) => `${item.generation}:${item.state}`).sort()
+
+  async function removeOrders(ids: string[]) {
+    if (!ids.length) return
+    await db.transaction(async (tx) => {
+      await tx.delete(fulfillmentOperations).where(inArray(fulfillmentOperations.orderId, ids))
+      await tx.delete(orderCycles).where(inArray(orderCycles.orderId, ids))
+      await tx.delete(componentAcceptances).where(inArray(componentAcceptances.orderId, ids))
+      await tx.delete(orderFundings).where(inArray(orderFundings.orderId, ids))
+      await tx.delete(orderCharges).where(inArray(orderCharges.orderId, ids))
+      await tx.delete(purchasedComponents).where(inArray(purchasedComponents.orderId, ids))
+      await tx.delete(familyOrders).where(inArray(familyOrders.id, ids))
+    })
+  }
+
+  test('consultas canônicas avançam em lote5 e reivindicações concorrentes não repetem o lote', async () => {
+    const contexts: ReturnType<typeof setup>[] = [],
+      ids: string[] = []
+    try {
+      for (let index = 0; index < 6; index++) {
+        const ctx = setup([ANNUAL_LIBRARY])
+        ids.push((await ctx.create()).orderId)
+        contexts.push(ctx)
+      }
+      const first = contexts[0]
+      if (!first) throw new Error('Cenários ausentes.')
+      now = new Date('2026-12-01T12:10:00.000Z')
+      expect(await first.service.runPaymentRecoveryCycle()).toBe(5)
+      expect(await first.service.runPaymentRecoveryCycle()).toBe(1)
+      expect(new Set(first.payments.paidLookups).size).toBe(6)
+      for (const ctx of contexts) expect(ctx.payments.calls).toHaveLength(1)
+      now = new Date('2026-12-01T12:30:00.000Z')
+      const claim = { now, cutoff: new Date('2026-12-01T12:28:00.000Z'), limit: 3 }
+      const claims = await Promise.all([
+        first.store.claimPaymentLookups(claim),
+        first.store.claimPaymentLookups(claim),
+      ])
+      expect(claims.map((items) => items.length)).toEqual([3, 3])
+      expect(new Set(claims.flat().map((item) => item.id)).size).toBe(6)
+      expect(claims.flat().every((item) => ids.includes(item.orderId))).toBe(true)
+    } finally {
+      await removeOrders(ids)
+    }
+  }, 60_000)
 
   test('retomada financeira limita o lote e avança além dos pedidos que continuam falhando', async () => {
     const source = inMemoryCredits(10000)
@@ -247,16 +291,99 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(new Set(parallel.flat()).size).toBe(6)
       expect(ids.every((id) => parallel.flat().includes(id))).toBe(true)
     } finally {
-      if (ids.length)
-        await db.transaction(async (tx) => {
-          await tx.delete(componentAcceptances).where(inArray(componentAcceptances.orderId, ids))
-          await tx.delete(orderFundings).where(inArray(orderFundings.orderId, ids))
-          await tx.delete(orderCharges).where(inArray(orderCharges.orderId, ids))
-          await tx.delete(purchasedComponents).where(inArray(purchasedComponents.orderId, ids))
-          await tx.delete(familyOrders).where(inArray(familyOrders.id, ids))
-        })
+      await removeOrders(ids)
     }
   }, 60000)
+
+  test.each([
+    ['open', 0],
+    ['lost', 0],
+    ['lost', 5_000],
+  ] as const)(
+    'avulso pago sem webhook, criação %s e crédito %d, é recuperado uma vez',
+    async (creation, creditCents) => {
+      const ctx = setup([ANNUAL_LIBRARY], creditCents)
+      ctx.payments.behavior.one_time = creation
+      const order = await ctx.create({ creditCents })
+      const payment = ctx.payments.created.find((item) => item.kind === 'one_time')
+      const call = ctx.payments.calls.find((item) => item.kind === 'one_time')
+      if (!payment || !call) throw new Error('Cobrança original ausente.')
+      ctx.payments.paidByKey.set(call.idempotencyKey, { ...payment, paidAt: new Date(PAID_AT) })
+      now = new Date('2026-12-01T12:10:00.000Z')
+      await ctx.cycle()
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      expect(ctx.payments.calls).toHaveLength(1)
+      expect(ctx.members.commands).toHaveLength(1)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(
+        detail?.fundings.find((item) => item.sourceKind === 'payment')?.confirmedAt?.toISOString(),
+      ).toBe(PAID_AT)
+      expect(ctx.credits.states()).toEqual(creditCents > 0 ? ['applied'] : [])
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, PAID_AT))).toBe(200)
+      await ctx.cycle()
+      expect(ctx.members.commands).toHaveLength(1)
+      expect(await operationsOf(order.orderId)).toHaveLength(1)
+    },
+    60_000,
+  )
+
+  test('webhook e reconciliação concorrentes deixam uma entrega e não repetem cobrança', async () => {
+    const ctx = setup([ANNUAL_LIBRARY])
+    const order = await ctx.create()
+    const payment = ctx.payments.created.find((item) => item.kind === 'one_time')
+    const call = ctx.payments.calls.find((item) => item.kind === 'one_time')
+    if (!payment || !call) throw new Error('Cobrança original ausente.')
+    ctx.payments.paidByKey.set(call.idempotencyKey, { ...payment, paidAt: new Date(PAID_AT) })
+    now = new Date('2026-12-01T12:10:00.000Z')
+    expect(
+      (
+        await Promise.all([
+          ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, PAID_AT)),
+          ctx.service.runPaymentRecoveryCycle(),
+        ])
+      )[0],
+    ).toBe(200)
+    await ctx.cycle()
+    expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    expect(ctx.members.receipts.size).toBe(1)
+    expect(await operationsOf(order.orderId)).toHaveLength(1)
+    expect(ctx.payments.calls).toHaveLength(1)
+  }, 60_000)
+
+  test.each([
+    'missing',
+    'amount',
+    'origin',
+    'identity',
+    'future',
+  ] as const)('consulta %s mantém UNKNOWN e não cria financiamento sem fonte compatível', async (kind) => {
+    const ctx = setup([ANNUAL_LIBRARY])
+    ctx.payments.behavior.one_time = 'lost'
+    const order = await ctx.create()
+    try {
+      const payment = ctx.payments.created.find((item) => item.kind === 'one_time')
+      const call = ctx.payments.calls.find((item) => item.kind === 'one_time')
+      if (!payment || !call) throw new Error('Cobrança original ausente.')
+      if (kind !== 'missing')
+        ctx.payments.paidByKey.set(call.idempotencyKey, {
+          ...payment,
+          amountCents: kind === 'amount' ? payment.amountCents + 1 : payment.amountCents,
+          orderId: kind === 'origin' ? randomUUID() : payment.orderId,
+          chargeId: kind === 'identity' ? randomUUID() : payment.chargeId,
+          paidAt: new Date(kind === 'future' ? '2026-12-02T12:05:00.000Z' : PAID_AT),
+        })
+      now = new Date('2026-12-01T12:10:00.000Z')
+      await ctx.cycle()
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.charges).toMatchObject([{ state: 'pending', paymentId: null }])
+      expect(detail?.fundings).toMatchObject([{ state: 'pending', confirmedAt: null }])
+      expect(ctx.payments.calls).toHaveLength(1)
+      expect(ctx.members.commands).toHaveLength(0)
+      expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
+    } finally {
+      await removeOrders([order.orderId])
+    }
+  }, 60_000)
 
   describe('cenários do aceite', () => {
     test('1 e 2: mensal, anual e oficina com vigências próprias; aviso repetido e fora de ordem, uma licença', async () => {

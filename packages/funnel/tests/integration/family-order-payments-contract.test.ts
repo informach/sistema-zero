@@ -69,6 +69,47 @@ describe('P1-05: contrato com o Payments', () => {
     return event.toPayload()
   }
 
+  function oneTimePayment(metadata: Record<string, unknown> = {}): {
+    id: string
+    idempotencyKey: string
+    markPaid(at: Date): void
+    pullEvents(): Event[]
+  } {
+    return payments.PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: payments.Money.fromCents(19_900),
+      method: payments.PaymentMethod.pix(),
+      idempotencyKey: payments.IdempotencyKey.create(randomUUID()),
+      metadata,
+    })
+  }
+
+  test('consulta canônica aceita o mapper atual do Payments e conserva o instante original', async () => {
+    const metadata = { familyOrderId: randomUUID(), chargeId: randomUUID() }
+    const payment = oneTimePayment(metadata)
+    payment.markPaid(PAID_AT)
+    const view: unknown = payments.toPaymentView(payment)
+    const fetchImpl: typeof fetch = Object.assign(async () => Response.json(view), {
+      preconnect() {},
+    })
+    const port = gatewayPayments(
+      createGatewayClient({
+        baseUrl: 'http://payments.test',
+        consumerId: 'funnel',
+        hmacSecret: 'segredo-de-teste',
+        fetchImpl,
+      }),
+    )
+    expect(await port.lookupPaidOneTime(payment.idempotencyKey)).toEqual({
+      paymentId: payment.id,
+      orderId: metadata.familyOrderId,
+      chargeId: metadata.chargeId,
+      amountCents: 19_900,
+      subscriptionId: null,
+      paidAt: PAID_AT,
+    })
+  })
+
   test('a captura inicial da assinatura não traz cycleAccess; a renovação traz', () => {
     const owner = subscription()
     const first = paidEvent(
@@ -101,13 +142,7 @@ describe('P1-05: contrato com o Payments', () => {
   })
 
   test('cobrança única paga e os eventos de encerramento têm os campos que o funil lê', async () => {
-    const payment = payments.PaymentAggregate.create({
-      consumerId: 'funnel',
-      amount: payments.Money.fromCents(19_900),
-      method: payments.PaymentMethod.pix(),
-      idempotencyKey: payments.IdempotencyKey.create(randomUUID()),
-      metadata: {},
-    })
+    const payment = oneTimePayment()
     payment.markPaid(PAID_AT)
     expect(fields(paidEvent(payment))).toEqual(
       fields(paymentEvents.oneTimePaid('p', PAID_AT.toISOString()).data),

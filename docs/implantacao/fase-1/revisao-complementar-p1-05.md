@@ -57,6 +57,21 @@ remotos e rollout do novo delta ainda pendentes. Demais achados continuam aberto
 
 ## Regras vinculantes e estado conferido
 
+**02/12 — sete achados complementares com correção no código.** A leitura de
+avulso pago sem aviso usa POST /payments/lookup, publicado7ba5c3510, com HMAC
+e consumidor/chave originais. O Funnel consulta fora da TX, correlaciona
+identidade/valor/BRL/paidAt e reutiliza adoção/financiamento/entrega existentes.
+Ausência, erro ou divergência preservam UNKNOWN. Não há nova cobrança/cancelamento
+ou paidAt inventado. Lote5, recência sob SKIP LOCKED e terceira fila independente
+de crédito/entrega; Funnel0030_brief_eddie_brock gerada somente para o índice.
+
+RED SQL0/1; GREEN SQL59/450 (inclui resposta perdida, crédito, webhook concorrente,
+origem/valor/data divergentes e claims3+3), contratos112/484 e legado107/478:
+278 testes,1412 asserções, zero falhas/skips. Revisão independente sem achados.
+Produtor7ba aprovou sete SQL46862475626 e quatro tipos46862475699. O consumidor
+novo ainda precisa publicação/tipos/SQL/CI/rollout.045004 do produtor de período
+inicial e o aceite real P1-02/P1-03 permanecem abertos; P1-05 não está concluída.
+
 Ciclos sem entrega incremental corrigidos no código02/12: registro verificado
 com componente recorrente financiado e sem operação própria aparece após5min,
 com paymentId/paidAt/período/componentIds e requires_review. Não se presume
@@ -91,7 +106,7 @@ como aprovação das regras acima; não houve cobrança ou operação remota.
 
 | Pendência | Evidência no código atual | Correção pertencente à coordenação |
 |---|---|---|
-| Avulso pago depende de um webhook que pode chegar a DEAD | `payments/.../webhook-delivery-worker.ts` preserva retries de ciclos, não todos os avulsos; `checkout-components::resumeOrders` não consulta a cobrança registrada | Reconciliação por leitura canônica, correlacionada e agendada; sem recriar cobrança nem inventar paidAt/período |
+| Avulso pago depende de um webhook que pode chegar a DEAD | `payments/.../webhook-delivery-worker.ts` preserva retries de ciclos, não todos os avulsos; a base de `checkout-components::resumeOrders` não consultava a cobrança registrada | Corrigido no código: lookup canônico por consumidor/chave, correlação, adoção da mesma cobrança se resposta perdida, lote5 justo e fila independente. Sem recriar cobrança/data; ausência/erro preservam UNKNOWN. Qualificação remota do consumidor pendente |
 | Dinheiro confirmado com crédito pendente não aparece no alerta | `family-order/store::attention` exige componente funded ou operação/ciclo já criado | Incluir financiamento monetário confirmado do próprio componente há mais de5min, mesmo com crédito ainda pendente |
 | ErroHTTP genérico de crédito vira recusa financeira definitiva | Na base revisada, `gatewayCredits` usa o leitor genérico;409/404/400 podem encerrar pedido | Corrigido no código: somente422/CREDIT_RESERVATION_REFUSED durável e409/CREDIT_APPLICATION_CONFLICT; demais resultados permanecem incertos; recibos correlacionados. Código antigo não é prova |
 | Crédito retido continua na retomada automática | `holdCredit` não altera pending/reserved; `creditDue` volta a selecionar | Suspensão operacional durável, sem afirmar saldo aplicado/liberado, visível para revisão e fora da retomada automática |

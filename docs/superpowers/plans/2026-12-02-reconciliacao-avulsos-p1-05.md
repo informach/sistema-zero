@@ -36,22 +36,22 @@ este checklist registra o código e suas provas locais, não antecipa gates.
 
 ## Unidade 2 — retomada do pedido pelo fato financeiro
 
-- [ ] PaymentsPort.lookupOneTime e adaptador usam gateway.postSigned na rota
+- [x] PaymentsPort.lookupOneTime e adaptador usam gateway.postSigned na rota
   nova. Correlacionar consumer=funnel, BRL, id/key buscada, metadata order/charge,
   valor, ausência de assinatura e paidAt real. JSON inválido/erro/mismatch falham
   fechados; nunca newDate() como substituto para paidAt.
-- [ ] Claim SQL de avulsos tentados pendentes/despachados/encerrados não pagos,
+- [x] Claim SQL de avulsos tentados pendentes/despachados/encerrados não pagos,
   sob SKIP LOCKED, recência antes do HTTP, teto5 e ordem updated_at/id. Índice
   se necessário por migration oficial seguinte, sem tocar0028/0029 publicadas.
-- [ ] Leitura fora da TX; adotar mesma cobrança quando resposta se perdeu;
+- [x] Leitura fora da TX; adotar mesma cobrança quando resposta se perdeu;
   confirmar por recordPayment existente e entregar pelo ledger existente. Não
   criar/cancelar cobrança nem assinatura. Evento/reconciliação concorrentes são
   idempotentes; pagamento tardio de pedido encerrado permanece em revisão.
-- [ ] Recuperação monetária não deve bloquear outras filas: fila/timer próprios
+- [x] Recuperação monetária não deve bloquear outras filas: fila/timer próprios
   ou agendamento equivalente com flags independentes, preservando crédito e
   entrega. Provar justiça, dois claims disjuntos e leitura lenta sem bloquear
   entrega/crédito. Falhas seguem para alerta sem expor dados do pagamento.
-- [ ] REDs de aviso perdido e resposta+aviso perdidos; GREEN por rotas reais,
+- [x] REDs de aviso perdido e resposta+aviso perdidos; GREEN por rotas reais,
   banco real, confirmação uma vez, falhas/mismatch/404 sem nova cobrança e
   regressões de crédito/recusa/UNKNOWN/período. Registrar evidências e gates.
 
@@ -62,3 +62,23 @@ alterar migrations publicadas, não ativar venda ou presumir aceite completo.
 Core/Payments/Funnel/Gateway seguem seus contratos e identidade existentes.
 Context7 oficial Elysia/Drizzle e código de Payments via Octocode conferidos;
 nenhuma mudança na integração Efí nesta fonte de leitura local.
+
+## Qualificação local da unidade2
+
+RED SQL0/1; GREEN SQL59/450, contratos112/484 e legado107/478,278 testes sem
+falhas/skips. Revisão independente readonly sem achados. Canonical mapper real
+Payments aceito pelo consumidor; confirmação/adopção e webhook concorrentes
+conservam uma entrega. Erros/ausência/divergência não iniciam cobrança.
+Funnel0030_brief_eddie_brock gerada oficialmente: somente índice parcial
+updated_at/id, sem backfill ou mudança de0028/0029. when é relógio e excede0029.
+
+Implantação: Payments lookup e Gateway primeiro; depois Funnel/index/worker.
+Produtor antigo404 permanece incerto e não causa nova cobrança. O preDeploy
+aplica o índice. Pode haver bloqueio curto de escrita durante CREATE INDEX;
+verificar execução no rollout. Rollback do consumidor ignora o índice, sem
+reverter fatos financeiros ou apagar recibos. Não rodar DROP em ambiente real
+por este checklist; retirada do índice, se necessária, tem migration própria.
+
+Produtor7ba aprovou quatro tipos46862475699 e sete SQL46862475626. Publicação,
+tipos/SQL/CI/rollout do consumidor continuam necessários. Este checklist local
+não antecipa esses gates.045004 e aceite real P1-02/P1-03 permanecem abertos.
