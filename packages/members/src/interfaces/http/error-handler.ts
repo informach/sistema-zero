@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/bun'
+import type { ActivityPublicationIssue } from '@sistemazero/core/activity-library'
 import type { PintaPaletteHead } from '@sistemazero/core/creations/pinta-palette-writer'
 import { DomainError } from '@sistemazero/core/errors'
 import type { HelpValidationIssue } from '@sistemazero/core/help'
@@ -12,6 +13,10 @@ import {
 } from '@sistemazero/core/http'
 import { type Logger, serializeError } from '@sistemazero/core/logging'
 import { SCHOLARSHIP_ERROR_STATUS } from '@sistemazero/core/scholarships'
+import {
+  ACTIVITY_LIBRARY_ERROR_STATUS,
+  ActivityPublicationRefusedError,
+} from '../../domain/activity-library/errors'
 import {
   CenarioArquivoAusenteError,
   CenarioArquivoSaindoError,
@@ -38,6 +43,7 @@ export type { ErrorEnvelope }
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
   ...SCHOLARSHIP_ERROR_STATUS,
+  ...ACTIVITY_LIBRARY_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,
   CENARIOS_INDISPONIVEIS: 424,
@@ -228,6 +234,7 @@ export function buildErrorResponse(input: {
       | { problemas: string[] }
       | { digests: string[] }
       | { familias: string[] }
+      | { issues: readonly ActivityPublicationIssue[] }
     careerLock?: {
       reason: 'future-tier' | 'foundation-first' | 'tier-reward'
       requiredLevel?: string
@@ -274,6 +281,16 @@ export function buildErrorResponse(input: {
       body: {
         ...envelope(error.code, error.message),
         details: { currentRevision: error.currentRevision },
+      },
+    }
+  }
+  // Recusa da autoria de atividades: o Admin aponta cada falta pelo caminho no conteúdo.
+  if (error instanceof ActivityPublicationRefusedError) {
+    return {
+      status: DOMAIN_STATUS[error.code] ?? 422,
+      body: {
+        ...envelope(error.code, error.message),
+        ...(error.issues.length > 0 ? { details: { issues: error.issues.slice(0, 200) } } : {}),
       },
     }
   }

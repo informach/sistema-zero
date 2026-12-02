@@ -1,5 +1,14 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — P1-10 B2: Members0206_milky_microbe (frente Claude Code ex-P1-10).**
+Journal da staging conferido (terminava em0205_soft_jocasta); db:generate criou
+só as dez tabelas novas da biblioteca (activity_libraries/operations/activities/
+drafts/draft_authors/previews/materials/editorial_reviews/revisions/
+revision_withdrawals), FKs com nomes ≤63 e dois índices; nenhuma tabela anterior
+alterada. Assume também members/schema.ts (agregado), error-handler (códigos da
+autoria) e o passo SQL Members do ci.yml/familias-escolas-sql.yml
+(tests/proposta/p1-10.test.ts). Ainda sem DI/rotas/Gateway/funil (B3).
+
 **02/12 — frente Claude Code (ex-P1-10) retoma a P1-10 por ordem da usuária.**
 A usuária mandou seguir para a P1-10 enquanto a coordenação confere a A1+A2
 etapa1; etapa2 da A1+A2 continua parada. Decisões da usuária: bibliotecas livres

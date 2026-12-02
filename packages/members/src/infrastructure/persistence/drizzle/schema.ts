@@ -5457,6 +5457,272 @@ export const learningHistoryHeads = members.table(
   ],
 )
 
+// ── P1-10: bibliotecas de atividades (autoria, prévia, revisão editorial e revisões) ──────────
+// A biblioteca é livre (qualquer assunto) e nomeada por um slug imutável. Revisões publicadas
+// são imutáveis por contrato do código (nenhum caminho faz UPDATE em `activity_revisions`);
+// a retirada é uma linha própria. Material só existe com licença e audiência declaradas.
+export const activityLibraries = members.table(
+  'activity_libraries',
+  {
+    id: uuid('id').primaryKey(),
+    slug: varchar('slug', { length: 60 }).notNull().unique(),
+    title: varchar('title', { length: 120 }).notNull(),
+    description: varchar('description', { length: 2000 }).notNull(),
+    curriculumFramework: varchar('curriculum_framework', { length: 200 }),
+    state: text('state').notNull(),
+    version: integer('version').notNull(),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
+    createdBy: uuid('created_by').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'activity_libraries_slug_check',
+      sql`${t.slug} ~ '^[a-z0-9]+([-_][a-z0-9]+)*$' and char_length(${t.slug}) between 2 and 60`,
+    ),
+    check('activity_libraries_title_check', sql`char_length(btrim(${t.title})) >= 3`),
+    check('activity_libraries_state_check', sql`${t.state} in ('draft','published','archived')`),
+    check('activity_libraries_version_check', sql`${t.version} >= 1`),
+    check(
+      'activity_libraries_published_check',
+      sql`${t.state} <> 'published' or ${t.publishedAt} is not null`,
+    ),
+  ],
+)
+
+/** Ledger de idempotência de todos os comandos da autoria (replay só do mesmo comando). */
+export const activityLibraryOperations = members.table(
+  'activity_library_operations',
+  {
+    requestId: uuid('request_id').primaryKey(),
+    kind: varchar('kind', { length: 40 }).notNull(),
+    actorId: uuid('actor_id').notNull(),
+    fingerprint: varchar('fingerprint', { length: 64 }).notNull(),
+    result: jsonb('result').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'activity_library_operations_fingerprint_check',
+      sql`${t.fingerprint} ~ '^[a-f0-9]{64}$'`,
+    ),
+  ],
+)
+
+export const activities = members.table(
+  'activities',
+  {
+    id: uuid('id').primaryKey(),
+    libraryId: uuid('library_id')
+      .notNull()
+      .references(() => activityLibraries.id, { onDelete: 'restrict' }),
+    currentRevisionId: uuid('current_revision_id').references(
+      (): AnyPgColumn => activityRevisions.id,
+      { onDelete: 'restrict' },
+    ),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('activities_library_idx').on(t.libraryId)],
+)
+
+export const activityDrafts = members.table(
+  'activity_drafts',
+  {
+    id: uuid('id').primaryKey(),
+    activityId: uuid('activity_id')
+      .notNull()
+      .unique()
+      .references(() => activities.id, { onDelete: 'restrict' }),
+    version: integer('version').notNull(),
+    content: jsonb('content').notNull(),
+    contentSha256: varchar('content_sha256', { length: 64 }).notNull(),
+    state: text('state').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('activity_drafts_version_check', sql`${t.version} >= 1`),
+    check('activity_drafts_state_check', sql`${t.state} in ('active','archived')`),
+    check('activity_drafts_sha_check', sql`${t.contentSha256} ~ '^[a-f0-9]{64}$'`),
+  ],
+)
+
+/** Quem escreveu o rascunho (criou ou salvou): base da regra "revisor diferente do autor". */
+export const activityDraftAuthors = members.table(
+  'activity_draft_authors',
+  {
+    draftId: uuid('draft_id')
+      .notNull()
+      .references(() => activityDrafts.id, { onDelete: 'cascade' }),
+    actorId: uuid('actor_id').notNull(),
+    firstAt: timestamp('first_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.draftId, t.actorId] })],
+)
+
+export const activityPreviews = members.table(
+  'activity_previews',
+  {
+    id: uuid('id').primaryKey(),
+    draftId: uuid('draft_id')
+      .notNull()
+      .references(() => activityDrafts.id, { onDelete: 'restrict' }),
+    draftVersion: integer('draft_version').notNull(),
+    libraryVersion: integer('library_version').notNull(),
+    content: jsonb('content').notNull(),
+    contentSha256: varchar('content_sha256', { length: 64 }).notNull(),
+    ready: boolean('ready').notNull(),
+    issues: jsonb('issues').notNull(),
+    materials: jsonb('materials').notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('activity_previews_draft_idx').on(t.draftId, t.createdAt),
+    check('activity_previews_sha_check', sql`${t.contentSha256} ~ '^[a-f0-9]{64}$'`),
+  ],
+)
+
+export const activityMaterials = members.table(
+  'activity_materials',
+  {
+    id: uuid('id').primaryKey(),
+    sha256: varchar('sha256', { length: 64 }).notNull().unique(),
+    mime: varchar('mime', { length: 100 }).notNull(),
+    bytes: integer('bytes').notNull(),
+    audience: text('audience').notNull(),
+    title: varchar('title', { length: 160 }).notNull(),
+    licenseRef: varchar('license_ref', { length: 200 }).notNull(),
+    licenseNote: varchar('license_note', { length: 2000 }).notNull(),
+    state: text('state').notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    reservedUntil: timestamp('reserved_until', { withTimezone: true }).notNull(),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true }),
+  },
+  (t) => [
+    check('activity_materials_sha_check', sql`${t.sha256} ~ '^[a-f0-9]{64}$'`),
+    check('activity_materials_bytes_check', sql`${t.bytes} between 1 and 52428800`),
+    check(
+      'activity_materials_audience_check',
+      sql`${t.audience} in ('learner','guardian','professional','reviewer')`,
+    ),
+    check(
+      'activity_materials_license_check',
+      sql`char_length(btrim(${t.licenseRef})) > 0 and char_length(btrim(${t.licenseNote})) > 0`,
+    ),
+    check(
+      'activity_materials_state_check',
+      sql`(${t.state} = 'reserved' and ${t.confirmedAt} is null) or (${t.state} = 'confirmed' and ${t.confirmedAt} is not null)`,
+    ),
+  ],
+)
+
+export const activityEditorialReviews = members.table(
+  'activity_editorial_reviews',
+  {
+    id: uuid('id').primaryKey(),
+    previewId: uuid('preview_id')
+      .notNull()
+      .references(() => activityPreviews.id, { onDelete: 'restrict' }),
+    contentSha256: varchar('content_sha256', { length: 64 }).notNull(),
+    reviewerId: uuid('reviewer_id').notNull(),
+    decision: text('decision').notNull(),
+    summary: varchar('summary', { length: 4000 }).notNull(),
+    criteria: jsonb('criteria').notNull(),
+    qualification: jsonb('qualification').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('activity_editorial_reviews_reviewer_uq').on(t.previewId, t.reviewerId),
+    check(
+      'activity_editorial_reviews_decision_check',
+      sql`${t.decision} in ('approved','changes_requested')`,
+    ),
+    check(
+      'activity_editorial_reviews_approved_check',
+      sql`${t.decision} <> 'approved' or ${t.qualification} = '[]'::jsonb`,
+    ),
+  ],
+)
+
+export const activityRevisions = members.table(
+  'activity_revisions',
+  {
+    id: uuid('id').primaryKey(),
+    activityId: uuid('activity_id')
+      .notNull()
+      .references((): AnyPgColumn => activities.id, { onDelete: 'restrict' }),
+    libraryId: uuid('library_id')
+      .notNull()
+      .references(() => activityLibraries.id, { onDelete: 'restrict' }),
+    number: integer('number').notNull(),
+    title: varchar('title', { length: 160 }).notNull(),
+    content: jsonb('content').notNull(),
+    contentSha256: varchar('content_sha256', { length: 64 }).notNull(),
+    materials: jsonb('materials').notNull(),
+    previewId: uuid('preview_id')
+      .notNull()
+      .references(() => activityPreviews.id, { onDelete: 'restrict' }),
+    reviewId: uuid('review_id')
+      .notNull()
+      .unique()
+      .references(() => activityEditorialReviews.id, { onDelete: 'restrict' }),
+    publishedBy: uuid('published_by').notNull(),
+    approvedBy: uuid('approved_by').notNull(),
+    publishedAt: timestamp('published_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('activity_revisions_number_uq').on(t.activityId, t.number),
+    check('activity_revisions_number_check', sql`${t.number} >= 1`),
+    check('activity_revisions_sha_check', sql`${t.contentSha256} ~ '^[a-f0-9]{64}$'`),
+  ],
+)
+
+export const activityRevisionWithdrawals = members.table(
+  'activity_revision_withdrawals',
+  {
+    revisionId: uuid('revision_id').primaryKey(),
+    reason: text('reason').notNull(),
+    impact: varchar('impact', { length: 2000 }).notNull(),
+    replacementRevisionId: uuid('replacement_revision_id'),
+    blocksExecution: boolean('blocks_execution').notNull(),
+    withdrawnBy: uuid('withdrawn_by').notNull(),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    // Nomes explícitos: os gerados passariam dos 63 caracteres e o PostgreSQL os truncaria.
+    foreignKey({
+      name: 'activity_withdrawals_revision_fk',
+      columns: [t.revisionId],
+      foreignColumns: [activityRevisions.id],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'activity_withdrawals_replacement_fk',
+      columns: [t.replacementRevisionId],
+      foreignColumns: [activityRevisions.id],
+    }).onDelete('restrict'),
+    check(
+      'activity_revision_withdrawals_reason_check',
+      sql`${t.reason} in ('correction','pedagogical_error','safety','retired')`,
+    ),
+    check(
+      'activity_revision_withdrawals_blocks_check',
+      sql`${t.blocksExecution} = (${t.reason} = 'safety')`,
+    ),
+    check('activity_revision_withdrawals_impact_check', sql`char_length(btrim(${t.impact})) >= 20`),
+    check(
+      'activity_revision_withdrawals_replacement_check',
+      sql`${t.replacementRevisionId} is null or ${t.replacementRevisionId} <> ${t.revisionId}`,
+    ),
+  ],
+)
+
 export const schema = {
   learningPreferences,
   learningLessonSubjects,
@@ -5633,6 +5899,16 @@ export const schema = {
   cenarioLotes,
   cenarioRevisoes,
   cenarioRetratos,
+  activityLibraries,
+  activityLibraryOperations,
+  activities,
+  activityDrafts,
+  activityDraftAuthors,
+  activityPreviews,
+  activityMaterials,
+  activityEditorialReviews,
+  activityRevisions,
+  activityRevisionWithdrawals,
 }
 
 // Linha-tipo (importado por testes/seed se útil).
