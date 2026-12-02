@@ -310,15 +310,31 @@ export async function r2DigestPrivateObject(
     if (name === 'NoSuchKey' || name === 'NotFound') return null
     throw error
   }
-  if ((result.ContentLength ?? 0) > maxBytes) throw new ObjectTooLargeError()
+  if ((result.ContentLength ?? 0) > maxBytes) {
+    // Não deixa a conexão presa num corpo que não vamos ler.
+    await result.Body?.transformToWebStream()
+      .cancel()
+      .catch(() => undefined)
+    throw new ObjectTooLargeError()
+  }
   if (!result.Body) return null
   const digest = await digestStream(result.Body.transformToWebStream(), maxBytes)
   return { ...digest, contentType: result.ContentType ?? null }
 }
 
+/** Cabeçalho que o navegador manda no PUT quando a URL prende o SHA-256 do corpo. */
+export const SHA256_CHECKSUM_HEADER = 'x-amz-checksum-sha256'
+/** O S3/R2 recebe o SHA-256 em base64; os nossos registros guardam em hexadecimal. */
+export const sha256HexToBase64 = (hex: string) => Buffer.from(hex, 'hex').toString('base64')
+
 export interface R2PresignPrivatePutInput {
   key: string
   contentType: string
+  /**
+   * SHA-256 (hex) do corpo esperado. Presente, entra na assinatura e o R2 recusa outro conteúdo
+   * (o cabeçalho precisa estar liberado no CORS do bucket privado: `admin-direct-upload`).
+   */
+  checksumSha256?: string
   /**
    * Tamanho exato (bytes). Quando presente, entra na ASSINATURA (`content-length`
    * em `signableHeaders`): o R2 recusa um PUT cujo corpo tenha tamanho diferente.
@@ -348,17 +364,25 @@ export async function r2PresignPrivatePut(
   const cfg = requirePrivateR2Config()
   const key = normalizeKey(input.key)
   const pinLength = typeof input.contentLength === 'number' && input.contentLength > 0
+  const checksum = input.checksumSha256 ? sha256HexToBase64(input.checksumSha256) : null
   const command = new PutObjectCommand({
     Bucket: cfg.bucket,
     Key: key,
     ContentType: input.contentType,
     ...(pinLength ? { ContentLength: input.contentLength } : {}),
+    ...(checksum ? { ChecksumSHA256: checksum } : {}),
   })
+  const signed = ['content-type']
+  if (pinLength) signed.push('content-length')
+  if (checksum) signed.push(SHA256_CHECKSUM_HEADER)
   const uploadUrl = await getSignedUrl(getClient(cfg), command, {
     expiresIn: input.expiresInSeconds ?? 3600,
     // `content-length` assinado só quando temos o tamanho → o browser SEMPRE manda
     // o Content-Length casando com o arquivo, então o R2 prende o teto de verdade.
-    signableHeaders: new Set(pinLength ? ['content-type', 'content-length'] : ['content-type']),
+    // O checksum fica no CABEÇALHO assinado (não na query): o R2 recusa o corpo cujo SHA-256
+    // não bate, então a URL não serve para trocar os bytes depois da confirmação.
+    signableHeaders: new Set(signed),
+    ...(checksum ? { unhoistableHeaders: new Set([SHA256_CHECKSUM_HEADER]) } : {}),
   })
   return { key, uploadUrl }
 }

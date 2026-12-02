@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/core
 
+## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
+
+`activity-library` (puro): `ActivityLibrarySlugSchema` é slug LIVRE (2..60; `school` e
+`autonomy_coexistence` são só exemplos). Não recrie um enum de tipos: benefícios, cotação
+(`FAMILY_QUOTE_MAX_LIBRARIES = 20`, sem repetição), concessões e diretório usam o slug.
+- `library.ts`: visão e comandos com `requestId`/`expectedVersion`; `curriculumFramework`
+  (ex. `BNCC`) é a política que exige referência curricular. O conteúdo não tem `libraryKind`.
+- `publication-readiness.ts`: `diagnoseActivityDraft(content, library)` → faltas por caminho;
+  `qualifyEditorialReview` (ponto de partida que já cumpre tudo, lacuna autoral ausente, solução
+  que não cumpre, inconclusivo); `ACTIVITY_SERVER_REFUSAL_CODES` só o servidor emite.
+- `drafts.ts`: o publicar leva `reviewId` (nunca `reviewed: true`), `previewId` e `contentSha256`.
+- `materials.ts`: licença mora no registro do material (`licenseRef` + `licenseNote`), não na
+  referência; `ACTIVITY_MATERIAL_CONFIRM_CONSUMER = 'admin-bff'`.
+Guia: `docs/implantacao/fase-1/bibliotecas.md`. Testes: `activity-library{,-authoring}.test.ts`.
+
 ## Histórico de aulas: comandos e visões (02/12/2026)
 
 learning-identity/lesson-history: LESSON_HISTORY_SOURCES (as 11 fontes),

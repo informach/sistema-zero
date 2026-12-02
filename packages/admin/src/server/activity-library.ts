@@ -1,7 +1,6 @@
 import 'server-only'
 import {
   ACTIVITY_MATERIAL_MAX_BYTES,
-  type ActivityMaterialRecord,
   ActivityMaterialRecordSchema,
   ActivityPublicationIssueSchema,
   ChangeActivityLibraryStateCommandSchema,
@@ -18,14 +17,19 @@ import {
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import { canWriteRole } from '@/lib/types'
 import { normalizeUpstreamError } from '@/lib/upstream'
 import { ObjectTooLargeError } from './activity-material-digest'
 import { adminSignedFetch } from './admin-hmac'
 import { forwardUpstream } from './forward'
 import { type GatewayResponse, gatewayFetch } from './gateway'
-import { MediaNotConfiguredError, r2DigestPrivateObject, r2PresignPrivatePut } from './r2'
-import { getSession } from './session'
+import { requireLocalAdminSession } from './local-admin-session'
+import {
+  MediaNotConfiguredError,
+  r2DigestPrivateObject,
+  r2PresignPrivatePut,
+  SHA256_CHECKSUM_HEADER,
+  sha256HexToBase64,
+} from './r2'
 
 /**
  * Bibliotecas de atividades no Admin (P1-10). O BFF só confere o formato pelo Core (campo a mais
@@ -160,8 +164,9 @@ const UPLOAD_SECONDS = 3_600
 export const listActivityMaterials = () => gatewayFetch(`${BASE}/activity-materials`)
 
 /**
- * Reserva o material (com a licença) e devolve o PUT assinado com tipo e tamanho presos na
- * assinatura. Material já confirmado com o mesmo conteúdo não precisa subir de novo.
+ * Reserva o material (com a licença) e devolve o PUT assinado com tipo, tamanho e SHA-256 presos
+ * na assinatura: a mesma URL não troca os bytes depois da confirmação. Material já confirmado com
+ * o mesmo conteúdo não precisa subir de novo.
  */
 export async function reserveActivityMaterial(body: unknown): Promise<Result> {
   const value = command(ReserveActivityMaterialCommandSchema, body)
@@ -181,13 +186,21 @@ export async function reserveActivityMaterial(body: unknown): Promise<Result> {
       key: activityMaterialKey(material.data.sha256),
       contentType: material.data.mime,
       contentLength: material.data.bytes,
+      checksumSha256: material.data.sha256,
       expiresInSeconds: UPLOAD_SECONDS,
     })
     return {
       status: reserved.status,
       body: {
         material: material.data,
-        upload: { url: uploadUrl, method: 'PUT', headers: { 'content-type': material.data.mime } },
+        upload: {
+          url: uploadUrl,
+          method: 'PUT',
+          headers: {
+            'content-type': material.data.mime,
+            [SHA256_CHECKSUM_HEADER]: sha256HexToBase64(material.data.sha256),
+          },
+        },
       },
     }
   } catch (error) {
@@ -197,53 +210,48 @@ export async function reserveActivityMaterial(body: unknown): Promise<Result> {
   }
 }
 
-const ConfirmBodySchema = z.strictObject({ materialId: IdentityUuidSchema })
+const ConfirmBodySchema = z.strictObject({
+  materialId: IdentityUuidSchema,
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+})
 
 /**
- * Confirma o material só depois de reler o objeto do bucket e conferir SHA-256, tamanho e tipo
- * contra a reserva. A sessão precisa ser da administração (a leitura da reserva passa pela
- * borda com o JWT); a confirmação segue assinada como `admin-bff`.
+ * Confirma o material depois de reler o objeto `activity-materials/<sha256>` do bucket e mandar
+ * ao Members os fatos MEDIDOS (SHA-256, tamanho e tipo): o Members confere contra a reserva e
+ * recusa o que não bate. Exige a sessão estrita da administração (token conferido, uma renovação,
+ * mesma origem), porque a assinatura `admin-bff` não passa pelas regras de escrita da borda.
  */
 export async function confirmActivityMaterial(body: unknown): Promise<Result> {
   const value = command(ConfirmBodySchema, body)
   if (!value) return invalid('Pedido de confirmação inválido.')
-  const session = await getSession()
-  if (session?.status !== 'active' || !canWriteRole(session.role))
-    return refused(403, 'FORBIDDEN', 'Só a administração envia materiais.')
-  const listed = await listActivityMaterials()
-  if (listed.status >= 400) return listed
-  const records = z.array(ActivityMaterialRecordSchema).safeParse(listed.body)
-  if (!records.success)
-    return refused(502, 'UPSTREAM_ERROR', 'A lista de materiais voltou num formato inesperado.')
-  const record = records.data.find(
-    (item) => item.id.toLowerCase() === value.materialId.toLowerCase(),
-  )
-  if (!record) return notFound('Não encontramos este material.')
-  if (record.state === 'confirmed') return { status: 200, body: record }
-  const checked = await readUploaded(record)
-  if (checked) return checked
+  const session = await requireLocalAdminSession('Só a administração envia materiais.')
+  if (session instanceof NextResponse) return { status: session.status, body: await session.json() }
+  const measured = await readUploaded(value.sha256)
+  if ('status' in measured) return measured
   return adminSignedFetch('/members/internal/activity-libraries/materials/confirm', {
-    body: { materialId: record.id, sha256: record.sha256, mime: record.mime, bytes: record.bytes },
+    body: { materialId: value.materialId, ...measured },
   })
 }
 
-/** `null` quando o objeto confere com a reserva; senão, a recusa. */
-async function readUploaded(record: ActivityMaterialRecord): Promise<Result | null> {
+type Measured = { sha256: string; mime: string; bytes: number }
+
+/** Os fatos do objeto guardado, ou a recusa quando ele falta ou não confere com o pedido. */
+async function readUploaded(sha256: string): Promise<Measured | Result> {
   try {
     const digest = await r2DigestPrivateObject(
-      activityMaterialKey(record.sha256),
+      activityMaterialKey(sha256),
       ACTIVITY_MATERIAL_MAX_BYTES,
     )
     if (!digest)
       return refused(409, 'MATERIAL_NOT_UPLOADED', 'O arquivo ainda não chegou. Envie de novo.')
-    const type = digest.contentType?.split(';')[0]?.trim().toLowerCase() ?? null
-    if (digest.sha256 !== record.sha256 || digest.bytes !== record.bytes || type !== record.mime)
+    const mime = digest.contentType?.split(';')[0]?.trim().toLowerCase() ?? ''
+    if (digest.sha256 !== sha256 || !mime)
       return refused(
         422,
         'MATERIAL_UNVERIFIED',
         'O arquivo enviado não confere com o reservado. Envie de novo.',
       )
-    return null
+    return { sha256: digest.sha256, mime, bytes: digest.bytes }
   } catch (error) {
     if (error instanceof ObjectTooLargeError)
       return refused(422, 'MATERIAL_UNVERIFIED', 'O arquivo passou do tamanho máximo.')

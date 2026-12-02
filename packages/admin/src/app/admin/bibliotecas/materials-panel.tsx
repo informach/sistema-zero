@@ -112,6 +112,9 @@ export function MaterialsPanel({
         requestId: ids.current.idFor(JSON.stringify(body)),
         ...body,
       })
+      // A reserva respondeu: a próxima tentativa pede outra (o replay devolveria esta, com o
+      // prazo dela, e uma reserva vencida nunca mais confirmaria).
+      ids.current.settle()
       if (reserved.upload) {
         setStep('upload')
         const put = await fetch(reserved.upload.url, {
@@ -121,9 +124,11 @@ export function MaterialsPanel({
         })
         if (!put.ok) throw new Error('upload')
         setStep('confirm')
-        await activityRequest('/materials/confirm', 'POST', { materialId: reserved.material.id })
+        await activityRequest('/materials/confirm', 'POST', {
+          materialId: reserved.material.id,
+          sha256: reserved.material.sha256,
+        })
       }
-      ids.current.settle()
       setNotice(
         reserved.upload ? 'Material enviado e confirmado.' : 'Este arquivo já estava confirmado.',
       )

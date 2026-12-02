@@ -1,5 +1,14 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Pedido familiar: biblioteca publicada pelo Members (P1-10, 02/12/2026)
+
+`gatewayLibraryDirectory` (`family-order/gateway-adapters.ts`, ligado em `wiring.ts`) pergunta
+`POST /members/internal/activity-libraries/published {slug}` (HMAC `funnel`). `null` é resposta
+de verdade (biblioteca não publicada, o pedido recusa com a dependência); status ou corpo fora de
+`PublishedActivityLibraryAnswerSchema`, ou slug trocado, é indisponibilidade
+(`OrderDependencyUnavailableError`), nunca "não publicada". A porta pendente da P1-10 saiu; família
+(P1-02) e ingresso (P1-16) continuam pendentes. Teste: `tests/unit/family-order-library-directory.test.ts`.
+
 ## Período recorrente exige prova explícita, inclusive no primeiro ciclo
 
 Não existe initialCyclePeriod/paidAt+interval no consumidor. Ciclo sem
@@ -2206,7 +2215,7 @@ libera a intenção como rejeição comprovada; 409 incerto/timeout conserva o d
 ## Pedido familiar V2 com vários componentes (P1-05, 01/12/2026)
 
 Guia: `docs/implantacao/fase-1/checkout-entrega.md`. Nada disso libera venda: as portas da família
-(P1-02), da biblioteca publicada (P1-10) e do ingresso (P1-16) recusam com 503 e o nome da
+(P1-02) e do ingresso (P1-16) recusam com 503 e o nome da
 dependência, e o Catalog não cota com `FAMILY_COMMERCE_ENABLED=false`.
 
 - **Código:** serviço em `src/server/checkout-components.ts`; em `src/server/family-order/`, as

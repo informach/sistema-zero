@@ -408,3 +408,10 @@ export function pendingRequestIds() {
     },
   }
 }
+
+/** O currículo vira um código no servidor (sem espaços): BNCC, BNCC-2018. */
+export function curriculumFrameworkProblem(value: string): string | undefined {
+  return /\s/.test(value.trim())
+    ? 'Sem espaços no nome do currículo (por exemplo, BNCC ou BNCC-2018).'
+    : undefined
+}

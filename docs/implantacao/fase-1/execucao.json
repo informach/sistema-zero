@@ -2398,10 +2398,39 @@
           "independentFindings": 3,
           "corrected": 3,
           "qualification": "Rascunho incompleto explícito, conteúdo estrutural, vínculos de materiais, critérios de artefato/ação, construção e experimentação, projeção infantil sem solução/guias/regras privadas. Não qualifica pedagogia, formato nativo, currículo, dispositivo, licença ou publicação real."
+        },
+        {
+          "kind": "activity_library_authoring_end_to_end_local",
+          "guide": "docs/implantacao/fase-1/bibliotecas.md",
+          "commits": [
+            "7d579dd29",
+            "26ea8b8c5",
+            "3cb0e8f1e",
+            "c3f706bd0",
+            "531d91d45",
+            "410d7e068",
+            "9d83180d7"
+          ],
+          "migration": "members/0206_milky_microbe",
+          "corePassed": 30,
+          "membersProbeP110Passed": 9,
+          "membersRoutesPassed": 5,
+          "membersDeliveryLockPassed": 2,
+          "gatewayConfigPassed": 2,
+          "funnelDirectoryPassed": 3,
+          "adminBffPassed": 8,
+          "adminUiPassed": 10,
+          "adminBrowser": "tests/activity-library-browser.mjs, cinco larguras, OK",
+          "adminSuitePassed": 1263,
+          "failed": 0,
+          "independentReview": "B4 9d83180d7: 9 achados (5 importantes, 4 menores), todos corrigidos com RED/GREEN no fechamento B5",
+          "qualification": "Biblioteca livre por slug; publicação só com atividade vigente e só então o id para a venda; revisão editorial por outra pessoa sobre o hash da prévia; publicação com CAS e prévia atual; retirada com motivo; material com licença, SHA-256 preso no PUT e confirmação pelo BFF com sessão estrita; leitura infantil composta sem rota. Não publica atividade real, não qualifica pedagogia, conteúdo vendável nem execução nativa."
         }
       ],
       "limitations": [
-        "Persistência, qualificador real, publicação, APIs, editor/player e conteúdo continuam abertos. Não conclui P1-10."
+        "Qualificação nativa (native_check) e player/rota infantil ficam para a P1-11; conteúdo vendável é da P1-19; edições de coleção adiadas.",
+        "Na staging: criar ADMIN_HMAC_SECRET (Admin e Gateway) antes de .railway/variables.ts e liberar x-amz-checksum-sha256 no CORS admin-direct-upload do bucket privado; sem isso a confirmação de material responde 503 ou o envio é barrado.",
+        "Aceite da coordenação, aceite da P1-03 e aceites humanos pendentes. Não conclui P1-10."
       ]
     },
     {

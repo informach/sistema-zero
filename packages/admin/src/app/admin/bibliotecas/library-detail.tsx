@@ -24,6 +24,7 @@ import {
   activityErrorIssues,
   activityErrorMessage,
   activityRequest,
+  curriculumFrameworkProblem,
   formatDateTime,
   LIBRARY_STATE_LABELS,
   type LibraryActivitySummary,
@@ -73,6 +74,7 @@ export function LibraryDetail({
     setFramework(library.curriculumFramework ?? '')
   }, [library])
 
+  const frameworkProblem = curriculumFrameworkProblem(framework)
   const changed =
     title.trim() !== library.title ||
     description.trim() !== library.description ||
@@ -206,6 +208,7 @@ export function LibraryDetail({
               label="Currículo de referência"
               htmlFor="library-edit-framework"
               hint="Opcional. Com ele, toda atividade precisa citar uma referência dele."
+              error={frameworkProblem}
             >
               <Input
                 id="library-edit-framework"
@@ -229,7 +232,12 @@ export function LibraryDetail({
               <div className="sm:col-span-2">
                 <Button
                   type="submit"
-                  disabled={!changed || title.trim().length < 3 || busy !== null}
+                  disabled={
+                    !changed ||
+                    title.trim().length < 3 ||
+                    frameworkProblem !== undefined ||
+                    busy !== null
+                  }
                 >
                   {busy === 'save' ? <Spinner /> : null} Salvar os dados
                 </Button>

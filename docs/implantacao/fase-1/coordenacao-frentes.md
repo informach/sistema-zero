@@ -22,6 +22,26 @@ compra independente preservada e perda atual de autoridade; falta a nova asserç
 de indisponibilidade e a qualificação remota do conjunto. As etapas continuam abertas.
 
 
+**02/12 — P1-10 B5 (fechamento): reserva e entrega para conferência.**
+Reservados e editados só arquivos desta frente: packages/admin bibliotecas (telas,
+BFF src/server/activity-library.ts, src/lib/activity-library.ts), src/server/r2.ts
+(opção nova checksumSha256 no presign privado, sem mudar as chamadas existentes;
+o corpo de objeto grande demais agora é fechado), scripts/r2-cors-private.ts (só
+acrescenta x-amz-checksum-sha256 à regra admin-direct-upload; nunca tira), testes
+do Admin, docs bibliotecas.md/contratos-runtime.md, CLAUDE.md de Core/Members/
+Gateway/Funil/Admin (seções P1-10 novas no topo; nota antiga do funil corrigida),
+comentário do consumidor em members activity-library.composition.ts, execucao.json
+(evidência P1-10) e checkpoint. Conferido antes: sem entregas não publicadas nesses
+arquivos (staging em e4e4336d5). Revisão independente do B4 9d83180d7: 9 achados,
+todos com RED/GREEN. Pedido à coordenação, na staging: (1) criar ADMIN_HMAC_SECRET
+(24+ caracteres, mesmo valor) no Admin e no Gateway e então registrar em
+.railway/variables.ts; (2) em packages/admin, `bun scripts/r2-cors-private.ts`
+(confere) e `--apply` por bucket privado para liberar x-amz-checksum-sha256. Sem (2)
+o envio de material é barrado no preflight; sem (1) a confirmação responde 503.
+Aviso: `biome ci .` acusa formatação em
+docs/implantacao/fase-1/evidencias/2026-12-02-classificacao-aprendizagem.json
+(arquivo da coordenação, não tocado). P1-10 continua in_progress.
+
 **02/12 — P1-10 B4 (Admin): reserva de arquivos antes de editar.**
 Frente Claude Code reserva: packages/admin src/server/activity-library.ts (BFF novo),
 src/server/admin-hmac.ts (assinatura HMAC admin-bff para a confirmação interna de

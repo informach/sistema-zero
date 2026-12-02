@@ -23,6 +23,7 @@ import {
   activityErrorIssues,
   activityErrorMessage,
   activityRequest,
+  curriculumFrameworkProblem,
   formatDateTime,
   LIBRARY_STATE_LABELS,
   pendingRequestIds,
@@ -136,7 +137,12 @@ function NewLibraryForm({
     effectiveSlug.length > 0 && (!SLUG.test(effectiveSlug) || effectiveSlug.length < 2)
       ? 'Letras minúsculas, números e hífen, de 2 a 60.'
       : undefined
-  const ready = title.trim().length >= 3 && effectiveSlug.length >= 2 && slugProblem === undefined
+  const frameworkProblem = curriculumFrameworkProblem(curriculumFramework)
+  const ready =
+    title.trim().length >= 3 &&
+    effectiveSlug.length >= 2 &&
+    slugProblem === undefined &&
+    frameworkProblem === undefined
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
@@ -207,6 +213,7 @@ function NewLibraryForm({
             label="Currículo de referência"
             htmlFor="library-framework"
             hint="Opcional. Com ele (por exemplo, BNCC), toda atividade precisa citar uma referência."
+            error={frameworkProblem}
           >
             <Input
               id="library-framework"

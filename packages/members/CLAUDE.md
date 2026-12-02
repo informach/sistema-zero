@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/members
 
+## Biblioteca de atividades: autoria, publicação e venda (P1-10, 02/12/2026)
+
+Migration `0206_milky_microbe`: `activity_libraries` (slug único e imutável, state, version,
+curriculum_framework), `activity_library_operations` (ledger do `requestId`: ator, tipo,
+impressão, resultado), `activities`, `activity_drafts`, `activity_draft_authors` (quem salvou:
+base do `SELF_REVIEW`), `activity_previews`, `activity_materials` (sha256, público, licença),
+`activity_editorial_reviews`, `activity_revisions` (imutáveis, `UNIQUE (activity_id, number)`) e
+`activity_revision_withdrawals` (CHECK: `blocks_execution` só em `safety`).
+- `DrizzleActivityLibraryRepository`: replay só do mesmo comando e ator; travas operação →
+  biblioteca → atividade → rascunho. Publicar confere versão do rascunho, ponteiro vigente,
+  prévia atual pelo hash e aprovação de outra pessoa da mesma prévia. Biblioteca só publica com
+  atividade vigente (`LIBRARY_NOT_PUBLISHABLE`), e só ela responde id para a venda.
+- `activity-library.composition.ts` (só variáveis existentes) → rotas da equipe
+  `/members/admin/activity-*` e `/library-activities/:id/revisions` (equipe lê; escrita de
+  `TEAM_ADMIN_ROLES` com sessão própria regular; `private, no-store`) e internas HMAC:
+  `/members/internal/activity-libraries/materials/confirm` (consumidor `admin-bff`) e
+  `/published` (consumidor `funnel`). A rota confere `x-consumer-id`.
+- `ActivityLearnerService` está composto SEM rota (player é P1-11): decisão de acesso por pedido,
+  revisão fixada, só variantes `home` e materiais `learner`; `safety` bloqueia.
+- Entrega comercial (`purchase-fulfillment.repository.ts`) recusa concessão `activity_library` de
+  biblioteca não publicada (FOR SHARE depois das travas do ledger); replay mantém o recibo.
+- Testes: `tests/proposta/p1-10.test.ts` (SQL real, `ACCESS_RIGHTS_TEST_DATABASE_URL`),
+  `tests/db/activity-library-delivery-lock.test.ts`, `tests/activity-library-routes.test.ts`.
+  `tests/support/activity-library-fixture.ts` publica uma biblioteca pelo fluxo real (usada também
+  pelo probe da P1-05). Guia: `docs/implantacao/fase-1/bibliotecas.md`.
+
 ## A1+A2 etapa 2, área E0: seções e action-check nativos (02/12/2026)
 
 Sujeito por requisição: createLearnerSubjectFactory (learner-subject.ts) sobre

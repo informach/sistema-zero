@@ -65,6 +65,8 @@ type Server = {
   reviews: EditorialReviewView[]
   revisions: ActivityRevisionView[]
   materials: ActivityMaterialRecord[]
+  /** Quantos PUTs ao R2 ainda falham (rede caída, URL vencida). */
+  failPuts?: number
   previewIssues: ActivityPublicationIssue[]
   reviewRefusal: { status: number; code: string; message: string } | null
 }
@@ -86,7 +88,13 @@ function serve(server: Server, sent: Sent[]) {
         ? (JSON.parse(init.body) as Record<string, unknown>)
         : undefined
     sent.push({ url, method, body: body ?? (init?.body ? 'binary' : undefined) })
-    if (url.startsWith('https://r2.test/')) return new Response(null, { status: 200 })
+    if (url.startsWith('https://r2.test/')) {
+      if ((server.failPuts ?? 0) > 0) {
+        server.failPuts = (server.failPuts ?? 0) - 1
+        return new Response(null, { status: 403 })
+      }
+      return new Response(null, { status: 200 })
+    }
     const path = url.replace('/api/activity-library', '')
     if (path === '/libraries' && method === 'GET') return reply(server.libraries)
     if (path === '/libraries' && method === 'POST') {
@@ -459,6 +467,135 @@ test('prévia com faltas mostra onde falta; revisão pela autora mostra a recusa
   expect(button('Publicar a atividade').disabled).toBe(true)
 })
 
+function readyDraftState(overrides: Partial<Server> = {}) {
+  const draft: ActivityDraftView = {
+    id: draftId,
+    activityId,
+    libraryId,
+    version: 3,
+    content: emptyActivityDraftContent('Regra'),
+    state: 'active',
+    updatedAt: at,
+  }
+  const preview: ActivityPreviewView = {
+    id: previewId,
+    draftId,
+    draftVersion: 3,
+    libraryVersion: 1,
+    contentSha256: sha('c'),
+    ready: true,
+    issues: [],
+    createdAt: at,
+  }
+  return server({
+    libraries: [libraryView({ activityCount: 1 })],
+    draft,
+    previews: [preview],
+    reviews: [approvedReview],
+    ...overrides,
+  })
+}
+const approvedReview: EditorialReviewView = {
+  id: reviewId,
+  previewId,
+  contentSha256: sha('c'),
+  reviewerId: colleague,
+  decision: 'approved',
+  summary: 'Projeto base sem a regra; a solução cumpre.',
+  criteria: [],
+  createdAt: at,
+}
+
+test('prévia de outra versão da biblioteca aparece desatualizada e não publica', async () => {
+  serve(readyDraftState({ libraries: [libraryView({ activityCount: 1, version: 2 })] }), [])
+  await render(true)
+  await click(button('Matemática no 3º ano'))
+  await click(button('Regra'))
+  // O Members recusa PREVIEW_STALE quando a biblioteca mudou depois da prévia.
+  expect(text().includes('Desatualizada: a biblioteca mudou depois dela')).toBe(true)
+  expect(text().includes('Prévia aprovada. Pode publicar.')).toBe(false)
+  expect(button('Publicar a atividade').disabled).toBe(true)
+})
+
+test('revisão mais nova pedindo mudanças segura a publicação, mesmo com aprovação antiga', async () => {
+  const third = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
+  serve(
+    readyDraftState({
+      reviews: [
+        approvedReview,
+        {
+          ...approvedReview,
+          id: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+          reviewerId: third,
+          decision: 'changes_requested',
+          summary: 'Falta o guia da família.',
+          createdAt: '2026-12-02T13:00:00.000Z',
+        },
+      ],
+    }),
+    [],
+  )
+  await render(true)
+  await click(button('Matemática no 3º ano'))
+  await click(button('Regra'))
+  expect(text().includes('A revisão mais recente pede mudanças.')).toBe(true)
+  expect(button('Publicar a atividade').disabled).toBe(true)
+})
+
+test('a substituta de uma retirada só oferece revisões posteriores', async () => {
+  const revision = (number: number, id: string): ActivityRevisionView => ({
+    id,
+    activityId,
+    libraryId,
+    number,
+    title: 'Regra',
+    contentSha256: sha(String(number)),
+    previewId,
+    reviewId,
+    publishedBy: me,
+    approvedBy: colleague,
+    publishedAt: at,
+    current: number === 3,
+    withdrawal: null,
+  })
+  const ids = [
+    'e1111111-1111-4111-8111-111111111111',
+    'e2222222-2222-4222-8222-222222222222',
+    'e3333333-3333-4333-8333-333333333333',
+  ]
+  serve(readyDraftState({ revisions: ids.map((id, index) => revision(index + 1, id)) }), [])
+  await render(true)
+  await click(button('Matemática no 3º ano'))
+  await click(button('Regra'))
+  const options = (id: string) =>
+    [...(document.getElementById(`withdraw-${id}-replacement`) as HTMLSelectElement).options].map(
+      (option) => option.textContent,
+    )
+  await click(buttons('Retirar esta revisão')[0] as HTMLButtonElement)
+  expect(options(ids[2] as string)).toEqual(['Nenhuma'])
+  await click(button('Cancelar'))
+  const last = buttons('Retirar esta revisão').at(-1) as HTMLButtonElement
+  await click(last)
+  expect(options(ids[0] as string)).toEqual(['Nenhuma', 'Revisão 3', 'Revisão 2'])
+})
+
+test('currículo de referência com espaço é apontado no campo e não envia', async () => {
+  const sent: Sent[] = []
+  serve(server({ libraries: [libraryView()] }), sent)
+  await render(true)
+  await click(button('Matemática no 3º ano'))
+  await type('library-edit-framework', 'BNCC 2018')
+  expect(text().includes('Sem espaços no nome do currículo')).toBe(true)
+  expect(button('Salvar os dados').disabled).toBe(true)
+  await click(button('Todas as bibliotecas'))
+  await click(button('Nova biblioteca'))
+  await type('library-title', 'Ciências')
+  await type('library-framework', 'BNCC 2018')
+  expect(text().includes('Sem espaços no nome do currículo')).toBe(true)
+  expect(button('Criar a biblioteca').disabled).toBe(true)
+  expect(sent.filter((row) => row.method !== 'GET')).toEqual([])
+})
+
 test('envio de material exige licença, envia direto e confirma depois de subir', async () => {
   const sent: Sent[] = []
   serve(server(), sent)
@@ -500,9 +637,41 @@ test('envio de material exige licença, envia direto e confirma depois de subir'
   expect(reserve.licenseRef).toBe('CC-BY-4.0')
   expect(reserve.licenseNote).toBe('Guia escrito pela equipe.')
   expect(/^[0-9a-f]{64}$/.test(String(reserve.sha256))).toBe(true)
-  expect(sent.find((row) => row.url.endsWith('/materials/confirm'))?.body).toEqual({ materialId })
+  expect(sent.find((row) => row.url.endsWith('/materials/confirm'))?.body).toEqual({
+    materialId,
+    sha256: reserve.sha256,
+  })
   expect(text().includes('Material enviado e confirmado.')).toBe(true)
   expect(text().includes('Confirmado')).toBe(true)
+})
+
+test('envio que falha depois da reserva tenta de novo com outro pedido de reserva', async () => {
+  const sent: Sent[] = []
+  serve(server({ failPuts: 1 }), sent)
+  await render(true)
+  await click(button('Materiais'))
+  const input = document.getElementById('material-file') as HTMLInputElement
+  const file = new File(['conteudo do guia'], 'guia.pdf', { type: 'application/pdf' })
+  await act(async () => {
+    Object.defineProperty(input, 'files', { value: [file], configurable: true })
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await settle()
+  await type('material-license', 'CC-BY-4.0')
+  await type('material-license-note', 'Guia escrito pela equipe.')
+  await click(button('Enviar material'))
+  await settle()
+  expect(text().includes('O envio do arquivo falhou. Tente de novo.')).toBe(true)
+  await click(button('Enviar material'))
+  await settle()
+  // A reserva já respondeu: repetir o mesmo requestId devolveria a reserva antiga (com o prazo
+  // dela), e a confirmação recusaria "reserva venceu" para sempre.
+  const reserves = sent
+    .filter((row) => row.url.endsWith('/materials/reserve'))
+    .map((row) => (row.body as { requestId: string }).requestId)
+  expect(reserves.length).toBe(2)
+  expect(reserves[0] === reserves[1]).toBe(false)
+  expect(text().includes('Material enviado e confirmado.')).toBe(true)
 })
 
 test('retirar uma revisão pede impacto e confirmação, e manda a vigente esperada', async () => {
